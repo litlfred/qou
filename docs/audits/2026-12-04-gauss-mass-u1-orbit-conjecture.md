@@ -340,3 +340,8 @@ on the fibre line, by ħ_q. Two ways out remain open (owner's call, nothing chan
 1. The per-loop plane is not the fibre line. For example, both axes are Reeb-like, or the
    radius is the heat-time scale (on a cone, r ~ √t), not a spatial axis.
 2. The flat Clause A is kept as is, and the ħ_q gap is a correction at the next order.
+
+**Owner card ~19:57Z: "Record both, wire none".** `PerLoopPlaneFibreLine` (angle weight 1, radial
+weight q⁻²) gives a₀ = q/(4π) (`leadingCoeff_of_fibreLine`). It sits beside `PerLoopPlaneReeb`
+(a₀ = 1/(4π)), and `reeb_fibreLine_agree_iff` shows the two agree iff q = 1. Neither has an
+instance, and Clause A is unchanged.

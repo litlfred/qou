@@ -98,5 +98,32 @@ theorem eq_flat_of_reeb (wAngle wRadial t : ℝ) [PerLoopPlaneReeb wAngle wRadia
     (ht : 0 < t) : anisoLeadingCoeff wAngle wRadial t = flatLeadingCoeff := by
   rw [leadingCoeff_of_reeb wAngle wRadial t ht, flatLeadingCoeff, leadingCoeff_eq 1 one_pos]
 
+/-- **Hypothesis (no instance), the alternative.** The per-loop plane is the fibre line of
+`O(−1)` over Bring's curve. Its angle is the Reeb circle, with Dirac weight `1`, and its radius
+`r∂_r` is a non-Reeb direction, with Dirac weight `q⁻¹`, so Laplacian weight `q⁻²`
+(`QOU.Core.DiracHorizontalVerticalWeights.dirac_split`). Owner card ~19:57Z: *"Record both,
+wire none"*. -/
+class PerLoopPlaneFibreLine (q wAngle wRadial : ℝ) : Prop where
+  angle_is_reeb_weight : wAngle = 1
+  radial_dirac_weight : wRadial = q⁻¹ ^ 2
+
+/-- **Under the fibre-line hypothesis, `a₀ = q/(4π)`.** -/
+theorem leadingCoeff_of_fibreLine (q wAngle wRadial t : ℝ)
+    [h : PerLoopPlaneFibreLine q wAngle wRadial] (hq : 0 < q) (ht : 0 < t) :
+    anisoLeadingCoeff wAngle wRadial t = q / (4 * π) := by
+  rw [h.angle_is_reeb_weight, h.radial_dirac_weight, aniso_mixed hq ht]
+
+/-- The two hypotheses agree only at `q = 1` (for `q > 0`). -/
+theorem reeb_fibreLine_agree_iff {q : ℝ} (hq : 0 < q) :
+    PerLoopPlaneReeb 1 (q⁻¹ ^ 2) ↔ q = 1 := by
+  constructor
+  · intro h
+    have h2 := h.radial_unrescaled
+    have : q ^ 2 = 1 := by
+      have hq0 : q ≠ 0 := hq.ne'
+      field_simp at h2; linarith
+    nlinarith [sq_nonneg (q - 1), sq_nonneg (q + 1)]
+  · rintro rfl; exact ⟨rfl, by norm_num⟩
+
 end PerLoopPlane
 end QOU.Archimedean
