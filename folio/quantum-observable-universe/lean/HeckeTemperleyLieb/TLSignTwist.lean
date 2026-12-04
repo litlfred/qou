@@ -21,7 +21,8 @@ categories and the modular closure*, Adv. Math. 150 (2000) 151–201, and Brugui
 2. `qIntBal_neg`: `[n]_{−ζ} = (−1)^{n+1}·[n]_ζ`. Hence `qdim_neg`: the quantum dimension of the
    simple `f_j` changes by `(−1)^j`, the Frobenius–Schur sign of spin `j/2`; and `sMatrix_neg`:
    `S_{ij}(−ζ) = (−1)^{(i+1)(j+1)+1}·S_{ij}(ζ)`. **Traces do see the sign.** But
-   `colourWeight_sign_blind`: the colour weights `w_k = [k+1]/[2]^k` (N13 trace of `P_k`) do not.
+   `colourWeight_sign_blind`: the colour weights `w_k = [k+1]/[2]^k` (N13 trace of `P_k`) do not, and
+   `electronUnit_sign_blind`: neither does the electron ring mass `[4]/q³`.
 3. `neg_isPrimitiveRoot_of_even`: if `ℓ = k + 2` is even, `−ζ = ζ^{ℓ+1}` is again a primitive
    `2ℓ`-th root, so the twisted matrix is the `S`-matrix at a Galois conjugate root and is
    nondegenerate (`sMatrix_neg_det_ne_zero_of_even`). At even level both signs are modular and
@@ -113,6 +114,17 @@ theorem sMatrix_neg (ζ : Rˣ) (k : ℕ) (i j : Fin (k + 1)) :
 theorem colourWeight_sign_blind (ζ : Rˣ) (k : ℕ) :
     qIntBal (-ζ) (k + 1) * qIntBal ζ 2 ^ k = qIntBal ζ (k + 1) * qIntBal (-ζ) 2 ^ k := by
   rw [qdim_neg, show (2 : ℕ) = 1 + 1 from rfl, qdim_neg ζ 1, mul_pow, ← pow_mul]
+  ring
+
+/-- **The electron unit is blind to the sign.** The ring mass `m_e = [4]/q³` (balanced bracket,
+`= (q²+1)(q⁴+1)/q⁶`) is unchanged by `ζ ↦ −ζ`. -/
+theorem electronUnit_sign_blind (ζ : Rˣ) :
+    qIntBal (-ζ) 4 * (((-ζ) ^ (-3 : ℤ) : Rˣ) : R) = qIntBal ζ 4 * ((ζ ^ (-3 : ℤ) : Rˣ) : R) := by
+  rw [qIntBal_neg, zpow_neg, zpow_neg, show (3 : ℤ) = ((3 : ℕ) : ℤ) from rfl, zpow_natCast,
+    zpow_natCast, neg_pow, ← inv_pow, ← inv_pow, inv_neg, neg_pow ζ⁻¹ 3, Units.val_mul]
+  have : (((-1 : Rˣ) ^ 3 : Rˣ) : R) = -1 := by
+    rw [Units.val_pow_eq_pow_val, Units.val_neg, Units.val_one]; norm_num
+  rw [this]
   ring
 
 end Traces

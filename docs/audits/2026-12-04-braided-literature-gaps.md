@@ -43,7 +43,7 @@ simple column `b'` (Coste–Gannon, Ng–Schauenburg, Dong–Lin–Ng, for this 
 | Chirality and hypercharge bits (qou-h0zz, qou-n24q) | For `sl₃` the Kazhdan–Wenzl twist is a cube root of unity, not a sign, so it cannot be a ±1 bit. The Witt-group route is item 6 (a sibling thread owns it) |
 | N30 colour factor `(−q⁻¹)^{n₊}` | The `−q⁻¹` is the same `q ↦ −q` substitution as the sign twist on the `sl₂` part; whether N30's sign is a convention or a choice depends on this |
 | N13 Markov parameter `z = q³/(q²+1)` | `z(−q) = −z(q)`: the mass channel itself sees the sign, while the colour weights (N16) do not (Derived for the weights) |
-| Electron weight `m_e = [4]/q³` | If the bracket is balanced, `[4]_{−q}/(−q)³ = [4]_q/q³`, so the electron unit would be sign-blind. Which bracket convention production uses (see `QOU/Core/QIntegerConventionBridge.lean`) must be checked before this is stated |
+| Electron weight `m_e = [4]/q³` | Production uses the balanced bracket (`m_e = (q²+1)(q⁴+1)/q⁶`, e.g. `computations/probes/ring_binding/ring_binding_probe.py`), so the electron ring mass is sign-blind (Derived: `electronUnit_sign_blind`). The energy unit `U = m_e/f`, `f = q²(q²−1)/(q⁴+1)`, is even in `q` too |
 | Gauge group = `Aut⊗(τ)` (Doplicher–Roberts tension, earlier audit E5) | Müger/Deligne: the symmetric part of a braided category is its Müger centre, `≅ Rep(G, z)`. A transparent invertible object of dimension `−1` generates `sVec`, Deligne's `z` (fermion parity). So the odd-level twist is the choice between a modular and a spin (super-modular) category (Reading; twist `θ_k` not computed here) |
 | Q_β gaps, mass-tower ledger rows | No direct link found beyond the sign-blind colour weights |
 
