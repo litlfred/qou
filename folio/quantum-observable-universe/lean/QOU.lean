@@ -2942,3 +2942,5 @@ import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
 import QOU.Transcendental.MassTheory.FormCTwoLoopNormalisation
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.CouplerChartCancellation
+import QOU.Core.KowalskiWeylIndependence
+import QOU.Transcendental.Zeta.KowalskiWeylAngles
