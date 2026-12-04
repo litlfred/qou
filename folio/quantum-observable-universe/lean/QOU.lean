@@ -1183,6 +1183,7 @@ import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
+import QOU.Transcendental.Nuclear.FiveTwoCollisionExact
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly

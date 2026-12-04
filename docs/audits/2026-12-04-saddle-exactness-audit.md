@@ -40,12 +40,11 @@ now has a bean under qou-sdx0.
    (`PlancherelNormalisationAndScaleBounds.saddleQuadPoly`, bean qou-hgm6). The zero of the
    full series has no exact form; `SaddleOffsetBarGrade` rests on a numerical probe for
    it. Related open gap qou-q86o.
-2. **5₂ saddle-pair collision φ₀** (qou-sdx2). `FiveTwoEnvelopeInstance` locates it by IVT
-   and quotes c* = −0.7422176659 "measured" on a grid; the uniqueness is carried as a
-   hypothesis (`hcoll`). The pieces for an exact form are already there:
-   `collQuartic t = t⁴ − 2t³ + 7t² − 6t + 1` on the real root path, strictly monotone.
-   Target: state cos φ₀ as an algebraic number (resultant with the 5₂ cubic) and
-   discharge `hcoll`.
+2. **5₂ saddle-pair collision φ₀** (qou-sdx2) — **now exact**. The collision quartic
+   E = t⁴ − 2t³ + 7t² − 6t + 1 is w² + 6w + 1 in w = t² − t, so t* = (1 + √(8√2 − 11))/2
+   and cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4, a root of 16c⁴ − 48c³ + 28c² + 12c − 31.
+   `FiveTwoCollisionExact.lean` proves every zero of `pairDisc` has that cosine and
+   φ₀ = arccos c*; the grid decimal is gone from `FiveTwoEnvelopeInstance`.
 3. **Nine-strand β connected saddle** (qou-sdx3). No location at all: the content is the
    named hypothesis class `NineStrandSaddleFactorises` (C9-F weights pinned by the owner's
    tap). Target: the critical equations of the 9-strand potential and their solution.
