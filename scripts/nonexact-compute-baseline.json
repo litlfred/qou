@@ -1496,7 +1496,7 @@
 "literal": 1
 },
 "computations/deuteron_two_body_kernel_overshoot_probe.py": {
-"rootfind": 2
+"measured_inverse": 2
 },
 "computations/dilog_archimedean_partB_probe.py": {
 "quadrature": 1,
@@ -2596,8 +2596,8 @@
 "rootfind": 1
 },
 "computations/probes/alpha_em_two_term_q0_pull_probe.py": {
-"precision": 1,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 1
 },
 "computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.py": {
 "precision": 1
@@ -3310,8 +3310,8 @@
 "rootfind": 1
 },
 "computations/probes/ew_vev_gaps_probe.py": {
-"precision": 1,
-"rootfind": 2
+"measured_inverse": 2,
+"precision": 1
 },
 "computations/probes/experimental_constants_codata2022_crosscheck_probe.py": {
 "precision": 1
@@ -4340,7 +4340,7 @@
 "precision": 1
 },
 "computations/probes/mu_kashaev_reading_probe.py": {
-"rootfind": 2,
+"measured_inverse": 2,
 "truncation": 3
 },
 "computations/probes/mu_p_full_hecke_weights_probe.py": {
@@ -4359,9 +4359,9 @@
 "quadrature": 2
 },
 "computations/probes/muon_fbor_poincare_and_worldline_loop_probe.py": {
+"measured_inverse": 2,
 "precision": 2,
-"quadrature": 2,
-"rootfind": 2
+"quadrature": 2
 },
 "computations/probes/muon_pin_lepton_ladder_rederivation_probe.py": {
 "precision": 1,
@@ -4498,8 +4498,8 @@
 "precision": 1
 },
 "computations/probes/nucleon_charge_dressed_words_probe.py": {
-"precision": 1,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 1
 },
 "computations/probes/nucleon_crossing_mirror_bar_tworow_closure_scale_probe.py": {
 "precision": 2
@@ -5612,8 +5612,8 @@
 "precision": 1
 },
 "computations/probes/substrate_consistency_window_q_from_alpha_em_probe.py": {
-"precision": 1,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 1
 },
 "computations/probes/substrate_parameter_locality_varying_constants_probe.py": {
 "precision": 2
@@ -6349,8 +6349,9 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_c3_imq_qstar_ladder_amplification_probe.py": {
+"measured_inverse": 1,
 "precision": 1,
-"rootfind": 2
+"rootfind": 1
 },
 "computations/qbeta/qbeta_c3_jhopf_q0_vs_q1_comparison.py": {
 "truncation": 2
@@ -7066,8 +7067,9 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_qstar_closed_form_dilog_probe.py": {
+"measured_inverse": 1,
 "precision": 1,
-"rootfind": 3
+"rootfind": 2
 },
 "computations/qbeta/qbeta_quantum_trace_rank_family_probe.py": {
 "precision": 1,
@@ -7252,8 +7254,8 @@
 "rootfind": 3
 },
 "computations/qbeta/toroidal_harmonics.py": {
-"precision": 2,
-"rootfind": 1
+"measured_inverse": 1,
+"precision": 2
 },
 "computations/qbeta/weak_scale_crossing_count_nv_probe.py": {
 "precision": 1

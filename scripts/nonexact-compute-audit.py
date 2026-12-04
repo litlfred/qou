@@ -245,7 +245,11 @@ def ratchet(res: dict, rebaseline: bool) -> int:
                 new.append(f)
                 continue
             for c, n in h.items():
-                if n > b.get(c, 0):
+                allowed = b.get(c, 0)
+                if c == "measured_inverse":
+                    # re-labelling a root find as a measured inverse is a move, not growth
+                    allowed += max(0, b.get("rootfind", 0) - h.get("rootfind", 0))
+                if n > allowed:
                     grew.append((f, c, b.get(c, 0), n))
         for f, b in base.items():
             for c, n in b.items():
