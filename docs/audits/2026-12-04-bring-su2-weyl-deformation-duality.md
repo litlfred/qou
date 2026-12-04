@@ -285,3 +285,41 @@ fixed. (Derived.)
 Not derived, and the next step: why the basepoint should be a simplex vertex rather than another
 orbit, and whether anything outside `S₅` (the photon product, the Reeb orientation) prefers the
 simplex over its dual.
+
+## Addendum 4 (2026-12-04): the leftover bit as a Dynkin end and an energy sign
+
+**Literature.** Michel's theorem (L. Michel 1971; review Gaeta–Morando,
+arXiv math-ph/0207002): a point whose isotropy is maximal and isolated in its
+stratum is a critical point of every invariant smooth function. Generalized
+coherent states (Perelomov; Klyachko, arXiv quant-ph/0206012): the highest-weight
+orbit, with parabolic stabilizer, is the "most classical" orbit.
+
+| # | Result | Label | Where |
+|---|---|---|---|
+| E1 | Stabilizer of `(1,1,1,1,-4)` in S₅ is the S₄ fixing index 4 | Derived | `vtx5_stab_iff` |
+| E2 | `vtx5 ∝ ω₄`, `omega1 = (4,-1,-1,-1,-1) ∝ ω₁`; `-ω₁` is in the ω₄ orbit, `ω₁` is not | Derived | `neg_omega1_in_orbit`, `omega1_not_in_orbit` |
+| E3 | p₃ = Σx³ is −60 on the simplex orbit and +60 on the dual simplex | Derived | `orbit_cubic_sign` |
+| E4 | On Σx=0, Σx²=20 over any ordered field, −60 ≤ p₃ ≤ 60 | Derived | `cubic_le_sixty`, `neg_sixty_le_cubic` |
+| E5 | A det −1 map preserves no nonzero basis-determinant volume (char ≠ 2); so ℍ has no S₅-invariant tetraplectic form, only a sign-twisted one | Derived | `no_invariant_volume` |
+| E6 | "Largest flag" W(A₂) ⊂ W(A₃) ⊂ W(A₄) gives rules 1 and 2 up to W; the end-node choice (ω₁ vs ω₄, −w₀) is left | Derived given the principle; the principle is Conditional | this addendum |
+| E7 | A Landau energy b·p₃ selects the simplex for b > 0 and the dual simplex for b < 0: the chirality bit is the sign of the cubic coupling | Reading (b not derived; Bring sets p₃ = 0) | this addendum |
+| E8 | Photon H₃ = Hecke(W(A₂)) sits at step 2 of the flag | Reading | this addendum |
+
+Open: a source for the sign of b. Candidates: convention-D trace, hypercharge
+sign (`quaternion-conjugation-orientation`). Bean `qou-mdod` stays open.
+
+## Addendum 5 (2026-12-04): braids onto 2I, the deformed sign, the parameter Klein group
+
+All in `QOU/BringsSurface/BringBraidIcosahedral.lean`, lean-direct exit 0, standard axioms only.
+
+| # | Result | Label | Lean |
+|---|---|---|---|
+| F1 | Hecke character: σ ↦ q or −q⁻¹ (deformed sign) | Derived | `hecke_char_eigen` |
+| F2 | Every character of S₅ squares to 1 (U(1) angles 0, π only) | Derived | `perm_char_sq` |
+| F3 | S=[[1,1],[0,1]], T=[[1,0],[−1,1]] satisfy the braid relation over ℤ/5 | Derived | `braid_rel` |
+| F4 | a=−S, b=ST satisfy a⁵=b³=(ab)²=−1 | Derived | `icosa_rel` |
+| F5 | S, T generate SL(2,𝔽₅), of order 120 | Derived | `generates`, `card_SL` |
+| F6 | SL(2,𝔽₅) ≅ 2I, 2I/±1 ≅ A₅: chain B₃ ↠ 2I ⊂ SU(2), 2I ↠ A₅ ⊂ S₅ | Derived (classical, cited, not in Lean) | — |
+| F7 | conj ∘ inversion = inversion ∘ conj = bar; inversion fixes the unit circle | Derived | `inversion_comp_conj`, `conj_comp_inversion`, `inversion_fixed_iff` |
+| F8 | Unit circle: unitary braid reps (σ* = σ⁻¹); real line: self-adjoint (σ* = σ); the corpus's real q₀ sits on the second locus | Reading (Jones, Wenzl) | — |
+| F9 | The photon's B₃ at real q₀ uses the mod-5 map | Not established (image infinite at q₀) | — |

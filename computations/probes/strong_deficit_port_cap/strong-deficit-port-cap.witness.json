@@ -1,0 +1,156 @@
+{
+  "description": "Strong-part deficit vs vertex port count P (diagnostic; preregistered P=3,4,6; P=4 not blind). Corpus Coulomb. AME2020 comparison only.",
+  "exploratory": true,
+  "q0Anchor": "proton",
+  "bean": "qou-h1e0",
+  "results": {
+    "P=3": {
+      "all": {
+        "n": 2548,
+        "mean_abs": "0.3012",
+        "median_abs": "0.31253",
+        "mean_signed": "-0.28626"
+      },
+      "2-16": {
+        "n": 71,
+        "mean_abs": "0.32147",
+        "median_abs": "0.15742",
+        "mean_signed": "0.17304"
+      },
+      "17-56": {
+        "n": 327,
+        "mean_abs": "0.22399",
+        "median_abs": "0.23229",
+        "mean_signed": "-0.21494"
+      },
+      "57-150": {
+        "n": 1083,
+        "mean_abs": "0.28923",
+        "median_abs": "0.28797",
+        "mean_signed": "-0.28923"
+      },
+      "151-400": {
+        "n": 1067,
+        "mean_abs": "0.33567",
+        "median_abs": "0.33593",
+        "mean_signed": "-0.33567"
+      },
+      "bulk_need_over_strong_mean": "1.2958",
+      "residual_per_nucleon_A_ge_16": {
+        "mean_MeV": "2.4306",
+        "rms_MeV": "2.4679",
+        "fit_const_asym_surf": [
+          "4.1345",
+          "-10.192",
+          "-6.6982"
+        ],
+        "R2": "0.8882"
+      },
+      "Pb208": {
+        "strong": "1768.67",
+        "C": "685.05",
+        "B": "1083.63",
+        "Bame": "1636.43"
+      }
+    },
+    "P=4": {
+      "all": {
+        "n": 2548,
+        "mean_abs": "0.059663",
+        "median_abs": "0.038324",
+        "mean_signed": "0.058166"
+      },
+      "2-16": {
+        "n": 71,
+        "mean_abs": "0.49545",
+        "median_abs": "0.25084",
+        "mean_signed": "0.49266"
+      },
+      "17-56": {
+        "n": 327,
+        "mean_abs": "0.10704",
+        "median_abs": "0.079328",
+        "mean_signed": "0.09598"
+      },
+      "57-150": {
+        "n": 1083,
+        "mean_abs": "0.044131",
+        "median_abs": "0.042067",
+        "mean_signed": "0.044131"
+      },
+      "151-400": {
+        "n": 1067,
+        "mean_abs": "0.03191",
+        "median_abs": "0.032726",
+        "mean_signed": "0.03191"
+      },
+      "bulk_need_over_strong_mean": "0.97246",
+      "residual_per_nucleon_A_ge_16": {
+        "mean_MeV": "-0.36673",
+        "rms_MeV": "0.48759",
+        "fit_const_asym_surf": [
+          "0.66886",
+          "-7.2275",
+          "-3.9238"
+        ],
+        "R2": "0.629"
+      },
+      "Pb208": {
+        "strong": "2357.35",
+        "C": "685.05",
+        "B": "1672.31",
+        "Bame": "1636.43"
+      }
+    },
+    "P=6": {
+      "all": {
+        "n": 2548,
+        "mean_abs": "0.71927",
+        "median_abs": "0.71646",
+        "mean_signed": "0.71919"
+      },
+      "2-16": {
+        "n": 71,
+        "mean_abs": "0.8399",
+        "median_abs": "0.60427",
+        "mean_signed": "0.83711"
+      },
+      "17-56": {
+        "n": 327,
+        "mean_abs": "0.64827",
+        "median_abs": "0.63012",
+        "mean_signed": "0.64827"
+      },
+      "57-150": {
+        "n": 1083,
+        "mean_abs": "0.6928",
+        "median_abs": "0.69271",
+        "mean_signed": "0.6928"
+      },
+      "151-400": {
+        "n": 1067,
+        "mean_abs": "0.75987",
+        "median_abs": "0.75606",
+        "mean_signed": "0.75987"
+      },
+      "bulk_need_over_strong_mean": "0.6536",
+      "residual_per_nucleon_A_ge_16": {
+        "mean_MeV": "-5.7956",
+        "rms_MeV": "5.8102",
+        "fit_const_asym_surf": [
+          "-6.8465",
+          "-1.3135",
+          "5.2139"
+        ],
+        "R2": "0.3678"
+      },
+      "Pb208": {
+        "strong": "3515.24",
+        "C": "685.05",
+        "B": "2830.19",
+        "Bame": "1636.43"
+      }
+    }
+  },
+  "elapsed_s": 17.7
+}

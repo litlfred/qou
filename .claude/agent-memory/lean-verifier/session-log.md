@@ -628,3 +628,9 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - BASELINE: hooks never ran. `setup-elan-symlinks.sh` + (mkdir trick) `setup-lean-toolchain.sh` 57 s; throwaway fetch of head 7c61a1ba876 2m01s; streamed extract WITH paper tree + `--transform 's,^content/,folio/,'` 52 s (PIPESTATUS 0 0); gap addon 11 s; refresh addon 2m11s (3961 srcsha). Disk 16G -> 31G used.
 - STABLE: srcsha stamps live at `<Mod>.olean.srcsha` (sha256 of source), not `<Mod>.srcsha`. `BridgeADeligneGauge` and `LagrangianKZIdentification` are Mathlib-only cones, own-fresh by stamp; `lean-direct-cone.sh` reports both up-to-date. Namespaces are `QOU.Mass.*` despite the `MassTheory/` path.
 - TRAP: `lean-library-sweep.py --report --only-exact X` prints the selection line under EVERY package (incl. UGB with "11 dirty"); the UGB block's counts are about UGB, not X.
+
+- 2026-12-04 (IsospinStabilizerG5, Mathlib-only file): container had NO toolchain and NO `.lake`. GitHub release zip
+  `leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` 27 s (730 MB), unzipped to `/opt/lean`, no elan needed —
+  call `lean` by path. Cache head now `7c61a1ba876` (24 parts) on `cat/folio-assistant-sci/lake-cache/qou-v4-24-0`; streamed
+  with `--exclude='content/*' --exclude='folio/*'` (Mathlib-only file needs no paper oleans): fetch 1m37s, 3975 package
+  oleans, disk 16→22 G. LEAN_PATH = the 8 root `.lake/packages/*/.lake/build/lib/lean`. File: exit 0, 1.8 s.

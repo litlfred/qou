@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (85-dps quantum-6j + Cholesky Kirchhoff + FCC simplicial Stokes)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-03T14:57:44.997219+00:00",
-  "commitSha": "211b11fb9d1184cf09b547c090f8c21cad801fe8",
+  "computedAt": "2026-12-04T01:30:32.306051+00:00",
+  "commitSha": "a0ab130d7f6a4c4acd4c6a69d9e59fd39b17ac9e",
   "assertions": [
     {
       "name": "k2_slot1_85dps_matches_10804_witness",
@@ -27,6 +27,14 @@
       "passed": true,
       "tolerance": "1e-75",
       "source": "Tr((I_A + beta_SM * L_{K_A})^{-1}) Cholesky identity vs Cushion.dropOne"
+    },
+    {
+      "name": "grouped_evaluator_matches_per_simplex_reference",
+      "computed": "6.81671050048885e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "eval_nuclide_3d (integer-grouped) vs eval_nuclide_3d_reference on 214 nuclides, max relative deviation over every mpf field"
     },
     {
       "name": "k4_alpha_simplex_exact_counts",
@@ -86,11 +94,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 37443,
+  "durationMs": 28288,
   "computation": "tetrahedral-3d-electrical-stokes-binding-table-probe",
   "scriptFile": "tetrahedral_3d_electrical_stokes_binding_table_probe.py",
-  "scriptHash": "ec352431d43a",
-  "scriptCommitSha": "211b11fb9d1184cf09b547c090f8c21cad801fe8",
+  "scriptHash": "9cbf26ac8398",
+  "scriptCommitSha": "5b0d4b8d9f463c2a7d3f77e8df61d97eded70551",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
