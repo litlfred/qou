@@ -224,4 +224,52 @@ theorem vtx5_not_conj_neg :
 theorem neg_perm_comm (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
     (fun i => -(x (σ i))) = fun i => (fun j => -x j) (σ i) := rfl
 
+
+/-! ### The cubic Chevalley invariant decides the orbit
+
+`p₃ = Σ xᵢ³` is `S₅`-invariant and odd under `x ↦ -x`. It takes the value
+`-60` on `vtx5` and `+60` on `-vtx5`, so the simplex/dual-simplex choice
+is the same as the sign of the cubic invariant at the basepoint. -/
+
+theorem cubic_perm (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
+    ∑ i, x (σ i) ^ 3 = ∑ i, x i ^ 3 := Equiv.sum_comp σ (fun i => x i ^ 3)
+
+theorem cubic_neg (x : Fin 5 → ℤ) : ∑ i, (-x i) ^ 3 = -∑ i, x i ^ 3 := by
+  rw [← Finset.sum_neg_distrib]; congr 1; funext i; ring
+
+theorem vtx5_cubic : ∑ i, vtx5 i ^ 3 = -60 := by decide
+
+/-- Any point in the `S₅`-orbit of `vtx5` has cubic invariant `-60`; any
+point in the orbit of `-vtx5` has `+60`. -/
+theorem orbit_cubic_sign (σ : Equiv.Perm (Fin 5)) :
+    ∑ i, vtx5 (σ i) ^ 3 = -60 ∧ ∑ i, (-vtx5 (σ i)) ^ 3 = 60 := by
+  refine ⟨(cubic_perm σ vtx5).trans vtx5_cubic, ?_⟩
+  rw [cubic_neg, cubic_perm σ vtx5, vtx5_cubic]; norm_num
+
+
+/-! ### The two end nodes of the A₄ diagram
+
+In the trace-free `ℤ⁵` (scaled by 5), the fundamental weight of the last
+node is `vtx5 = (1,1,1,1,-4)` and that of the first node is
+`omega1 = (4,-1,-1,-1,-1)`. `-omega1` lies in the `S₅`-orbit of `vtx5`, while
+`omega1` itself does not, since its cubic invariant is `+60`. So the two
+ends of the diagram give the two orbits that `-1` swaps. -/
+
+def omega1 : Fin 5 → ℤ := ![4, -1, -1, -1, -1]
+
+theorem neg_omega1_in_orbit :
+    (fun i => -omega1 i) = fun i => vtx5 (Equiv.swap (0 : Fin 5) 4 i) := by
+  funext i; fin_cases i <;> rfl
+
+theorem omega1_cubic : ∑ i, omega1 i ^ 3 = 60 := by decide
+
+theorem omega1_not_in_orbit (σ : Equiv.Perm (Fin 5)) :
+    (fun i => vtx5 (σ i)) ≠ omega1 := by
+  intro h
+  have h2 : ∑ i, (fun i => vtx5 (σ i)) i ^ 3 = ∑ i, omega1 i ^ 3 := by rw [h]
+  have h3 := (orbit_cubic_sign σ).1
+  simp only at h2
+  rw [h3, omega1_cubic] at h2
+  norm_num at h2
+
 end QOU.BringsSurface.BringConeA5Obstruction
