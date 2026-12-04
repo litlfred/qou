@@ -2668,6 +2668,9 @@ import QOU.Transcendental.BraidKnotOctonion.UnknotReal
 import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 import QOU.Nuclear.TetrahedronEdgeQWeylBridge
 import QOU.MassTheory.QTetrahedronAlgebraBridge
+import QOU.MassTheory.RacahSumIntegrality
+import QOU.MassTheory.ReadingThreeChebyshevPeriod
+import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
