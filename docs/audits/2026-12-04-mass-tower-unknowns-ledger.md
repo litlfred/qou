@@ -198,3 +198,26 @@ Framing and winding separate these pairs as well (Lean, same file, sorry-free):
 So options (a), (b), (c) all separate every pair. Whether option (d), colour
 content, separates W/μ and Z/τ is open: it needs the colour factor of #11308 on
 σ₁⁴, σ₁⁶ and the two lepton words (asked of S4).
+
+## Addendum: option (e), the weak slot V ⊗ V* (S4 lead), tested
+
+S4 (#11308 §6a): colour content is 1 on W, μ, Z, τ (all colourless), so option (d)
+separates only the meson/electron pair. S4's lead (e): the boson strand reads
+V ⊗ V* instead of V. For sl₂, V* ≅ V through the pivotal structure, so this is the
+2-cable of each boson strand, and def:mass-identity itself is unchanged.
+
+Probe `computations/probes/meson_electron/weak_slot_cable_probe.py` (exact sympy,
+calibrated so m(σ₁²) = m(σ₁σ₂σ₁) = [4]/q³):
+
+| Word | mass |
+|---|---|
+| W = σ₁⁴ = μ = σ₁⁴σ₂⁻¹ | (q²+1)(q⁸+q⁴−q²+1)/q¹² |
+| Z = σ₁⁶ = τ = σ₁⁶σ₂⁻¹ | (q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸ |
+| W cabled, V⊗V on both strands | (q²+1)²(q²⁴−q²²+2q²⁰−2q¹⁸+3q¹⁶−2q¹⁴+4q¹²−4q¹⁰+4q⁸−3q⁶+3q⁴−2q²+1)/q⁴⁰ |
+| meson cabled | (q²+1)²(q¹²−q¹⁰+2q⁸+2q⁴−q²+1)/q²⁰ |
+
+So (e) separates W from μ (and the meson from the electron). At q = 1 the cabled W
+gives 16 = dim(V⊗V)², against 4 for μ. The reason it separates is that the cable
+changes the link class, so (e) is a change of the boson words (register row N12,
+owned by the register and electroweak threads), not a new reading of the mass.
+It needs a card there. Framing caveat: the blackboard framing of the cable is used.
