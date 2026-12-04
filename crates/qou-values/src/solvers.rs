@@ -421,14 +421,33 @@ pub fn e0_base_mev_at(m_e: &Float, q: &Float) -> Float {
     Float::with_val(prec, m_e / Float::with_val(prec, q * &q_minus_1))
 }
 
-/// Canonical tower-summed hadronic scale `E_0^{\mathrm{full}} = m_e / (q(q - 1)(1 - \hbar_q^2))`
-/// (`qbeta_e0.py::canonical`).
+/// Tower-summed order-zero scale `E_0^{\mathrm{full}} = m_e / (q(q - 1)(1 - \hbar_q^2))`.
+/// BACKUP since the owner ruling of 2026-12-04 (U-1 = class unit); the canonical scale is
+/// [`e0_class_unit_mev_at`] (`qbeta_e0.py::canonical`).
 pub fn e0_tower_mev_at(m_e: &Float, q: &Float) -> Float {
     let prec = q.prec();
     let one = f_i64(prec, 1);
     let hbar = &one - Float::with_val(prec, &one / q);
     let denom_tower = &one - Float::with_val(prec, &hbar * &hbar);
     e0_base_mev_at(m_e, q) / denom_tower
+}
+
+/// U-1 class factor `u = q(q + 1)/(q^4 + 1)`: the electron's rewrite share is `f = q(q - 1) u`.
+pub fn u1_class_factor_at(q: &Float) -> Float {
+    let prec = q.prec();
+    let one = f_i64(prec, 1);
+    let q2 = Float::with_val(prec, q * q);
+    let q4 = Float::with_val(prec, &q2 * &q2);
+    let num = Float::with_val(prec, q * Float::with_val(prec, q + &one));
+    Float::with_val(prec, num / Float::with_val(prec, &q4 + &one))
+}
+
+/// CANONICAL scale (owner ruling 2026-12-04, U-1 on the braid class): `m_e / f / (1 - \hbar_q^2)`
+/// with `f = q^2 (q^2 - 1)/(q^4 + 1)` the rewrite share of the electron's class mass
+/// (`QOU.Observations.E0BraidClassUnit`). Equals `e0_tower_mev_at / u`.
+pub fn e0_class_unit_mev_at(m_e: &Float, q: &Float) -> Float {
+    let prec = q.prec();
+    Float::with_val(prec, e0_tower_mev_at(m_e, q) / u1_class_factor_at(q))
 }
 
 /// Derived per-nat electron log-energy unit `m_e / (-\ln \tau_e)` (`\tau_e = q^3(q^4+1)/(q^2+1)^2`).
@@ -460,7 +479,7 @@ pub fn q_beta_base_mev_at(m_e: &Float, q: &Float) -> Float {
     let q2p1 = Float::with_val(prec, &q2 + &one);
     let denom = Float::with_val(prec, &q4 * q2p1.pow(3));
     let eps_flavour = (Float::with_val(prec, &q2 - &one) * poly / denom).abs();
-    eps_flavour * e0_tower_mev_at(m_e, q)
+    eps_flavour * e0_class_unit_mev_at(m_e, q)
 }
 
 /// Exact `H_3(q)` 6x6 Frobenius Gram determinant `\det G_D(q)` at canonical Convention-D Markov

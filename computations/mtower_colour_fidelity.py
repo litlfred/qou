@@ -218,7 +218,7 @@ def main() -> int:
     # Exact closed-form tail (`MassStatesDownstreamReal.colour_weight_tail_hasSum`), replacing mp.nsum:
     T_exact = colour_weight_tail_closed_mpf(q, K)
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
-    e0 = qbeta_e0.tower_summed(q=q)
+    e0 = qbeta_e0.canonical(q=q)  # U-1 class unit, tower-summed (owner ruling 2026-12-04)
     m_e = mp.mpf(str(CODATA.M_E_MEV))
     # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
     # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
