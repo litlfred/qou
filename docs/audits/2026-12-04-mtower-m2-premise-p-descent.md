@@ -120,3 +120,31 @@ hold non-trivially only if the trace used for the mass kills the Ω¹ block. Cav
 Markov trace on the jet level sees Ω¹ is the open question of qou-m2tr. Q6 (carried form, colour
 measure): closed in the paper since the 2026-12-04 N16 derivation (colour weights τ(P_k) read at
 level k, def:mass-tower-colour-fidelity item 3); nothing to add here.
+
+## 6. qou-m2tr: the transient trace is the Ω¹-coloured invariant
+
+Setting: C ribbon, A_{n+1} = J¹(A_n) = A_n ⊕ Ω¹_n with ℓ, r morphisms of C (prop:jet-prolongation,
+braiding naturality). The mass integrand of a braid β ∈ B_k at level n+1 is β acting on
+A_{n+1}^{⊗k}, and the mass is its (quantum/Markov) trace.
+
+1. A_{n+1}^{⊗k} = ⊕_{S ⊆ {1..k}} (sector with Ω¹ in the positions S). By naturality of the braiding,
+   β maps sector S to sector π_β(S), π_β the underlying permutation. The trace of a block that maps
+   one summand to a different summand is 0, so only sectors with π_β(S) = S contribute: S is a
+   union of cycles of π_β, i.e. a set of link components.
+2. Hence tr α^{(n+1)}(L) = Σ_{colourings c: components → {A_n, Ω¹_n}} J_c(L), the Reshetikhin–Turaev
+   invariant with each component coloured by A_n or Ω¹_n (additivity of the ribbon trace on ⊕).
+   The descended part is the all-A_n colouring (= tr α^{(n)}, prop:descended-counted-once); the
+   transient trace is the sum over colourings with at least one Ω¹_n component.
+3. For a knot (one component): transient trace = J_{Ω¹_n}(K). For the unknot: qdim Ω¹_n.
+
+**Consequence.** conj:descended-level-zero (all transients traceless, for every word and level)
+holds iff every mixed colouring sum vanishes; at the unknot it requires qdim Ω¹_n = 0 for all n, and
+for all knots J_{Ω¹_n}(K) = 0, i.e. Ω¹_n is negligible (zero in the semisimplification), at least
+on knots. In the commutative model of lem:descent, A = O(G) and Ω¹_{A/R} ≅ A ⊗ 𝔤* is free of rank
+dim G, so qdim Ω¹ = dim G · qdim A (symmetric case), nonzero whenever qdim A ≠ 0. There the
+conjecture fails at the unknot, level 1.
+
+Status: argument in prose (standard: RT invariants are additive in colours of a component; Turaev,
+Quantum invariants of knots and 3-manifolds, ch. I). Lean has the one-strand case
+(`vacuum_transient_trace`); the sector decomposition of A^{⊗k} under β is not formalised. Not
+established for the QOU A itself (noncommutative, not finite; Markov normalisation).
