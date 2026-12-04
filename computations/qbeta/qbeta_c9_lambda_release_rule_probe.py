@@ -230,6 +230,138 @@ def main():
         "anchors": r8,
         "note": "Principled: A1 and A2. t_Omega anchor was seen while drafting (post hoc). Reading only.",
     }
+    # ---- round 9: three derivations (preregistration round9-three-derivations) ----
+    c_e = te[1]
+
+    def score(z):
+        if z <= 0 or z >= 1:
+            return {"Z": fmt(z), "note": "not in (0,1): no positive temperature"}
+        lam_x = me / (-mp.log(z))
+        qb = lam_x * release_R2
+        return {"Z": fmt(z), "Lambda_over_me": fmt(lam_x / me), "Q_beta_MeV": fmt(qb, 20),
+                "rel_err_pct": fmt(100 * (qb / qb_exp - 1), 8)}
+
+    # D1: tower limit along the charge +1 sector 2u - (3+m) = 1
+    d1_direct = {}
+    for m in (0, 2, 4, 6):
+        n = 3 + m
+        u = (n + 1) // 2
+        tw = word_matrix_traces(q, e_word, n)
+        d1_direct[str(m)] = score(tw[u] / mp.binomial(n, u))
+    d1_closed = {}
+    for m in (0, 2, 4, 6, 20, 100, 1000, 10000):
+        n = 3 + m
+        u = (n + 1) // 2
+        z = c_e * mp.fsum(mp.binomial(m, u - a) for a in range(4) if 0 <= u - a <= m) / mp.binomial(n, u)
+        d1_closed[str(m)] = score(z)
+    d1_limit = score(c_e / 2)
+    # D2: quantum-dimension normalisation
+    d2_n3 = score(c_e / qbinom(3, 1, q))
+    d2_tower = {}
+    for m in (0, 2, 4, 6, 20, 100):
+        n = 3 + m
+        u = (n + 1) // 2
+        z = c_e * mp.fsum(mp.binomial(m, u - a) for a in range(4) if 0 <= u - a <= m) / qbinom(n, u, q)
+        d2_tower[str(m)] = score(z)
+    # D3: the other cost-minimal lepton words, sector by sector
+    words = {
+        "V0^2V1": WORD,
+        "V0V1V0": [(0, 1), (1, -1), (1, 1), (2, -1), (0, 1), (1, -1)],
+        "V1V0^2": [(1, 1), (2, -1), (0, 1), (1, -1), (0, 1), (1, -1)],
+    }
+    d3 = {}
+    for k, w in words.items():
+        tw = word_matrix_traces(q, w, N)
+        rr = mp.log(tw[2] / tw[3])
+        d3[k] = {"t_L_2ups": fmt(tw[2]), "t_Omega_3ups": fmt(tw[3]),
+                 "all_sectors": {str(u): fmt(tw[u], 20) for u in range(N + 1)},
+                 "R2_release_over_Lambda": fmt(rr), "R2_on_ruled_unit_rel_err_pct":
+                 fmt(100 * (lam * rr / qb_exp - 1), 8)}
+    res["round9"] = {
+        "preregistration": "docs/audits/2026-12-03-c9-lambda-round9-three-derivations-preregistration.md",
+        "electron_sector_trace_c": fmt(c_e),
+        "D1_tower_direct": d1_direct,
+        "D1_tower_closed_form": d1_closed,
+        "D1_limit_c_over_2": d1_limit,
+        "D2_qdim_n3": d2_n3,
+        "D2_qdim_tower": d2_tower,
+        "D3_words": d3,
+        "note": "Readings only. D1 limit arithmetic was done while drafting (disclosed).",
+    }
+    # ---- round 10: core clock (statistical dimension) + dimension-normalised rules ----
+    def qi(m):
+        return (q**m - q**(-m)) / (q - 1 / q)
+
+    release_R1 = 2 * lnq
+    Ds = {"A1_[2]": qi(2), "A2_[2]^2": qi(2)**2, "A3_[2]^3": qi(2)**3,
+          "A4_[2]^6": qi(2)**6, "A5_[4]": qi(4), "A6_[4]^2": qi(4)**2}
+    r10a = {}
+    errs = []
+    for k, D in Ds.items():
+        lam_x = me / mp.log(D)
+        cell = {"D": fmt(D), "Lambda_over_me": fmt(lam_x / me)}
+        for rn, rel in (("R1", release_R1), ("R2", release_R2)):
+            qb = lam_x * rel
+            e = 100 * (qb / qb_exp - 1)
+            errs.append(e)
+            cell[rn + "_rel_err_pct"] = fmt(e, 8)
+        r10a[k] = cell
+    b1 = mp.log((tL / mp.binomial(6, 2)) / (tO / mp.binomial(6, 3)))
+    b2 = mp.log((tL / qbinom(6, 2, q)) / (tO / qbinom(6, 3, q)))
+    r10b = {}
+    for k, rel in (("B1_classical_dim", b1), ("B2_quantum_dim", b2)):
+        qb = lam * rel
+        e = 100 * (qb / qb_exp - 1)
+        errs.append(e)
+        r10b[k] = {"release_over_Lambda": fmt(rel), "rel_err_pct": fmt(e, 8)}
+    # chance of >=1 of 14 cells within 10 %: log-uniform over observed spread of Q/Q_exp
+    ratios = [1 + e / 100 for e in errs if e > -100]
+    lo, hi = min(ratios), max(ratios)
+    p1 = (mp.log(mp.mpf("1.1")) - mp.log(mp.mpf("0.9"))) / (mp.log(hi) - mp.log(lo))
+    p1 = min(p1, 1)
+    res["round10"] = {
+        "preregistration": "docs/audits/2026-12-04-c9-lambda-round10-core-clock-and-functionals-preregistration.md",
+        "route_A_statistical_dimension": r10a,
+        "route_B_dimension_normalised": r10b,
+        "cells": len(errs),
+        "cells_within_10pct": sum(1 for e in errs if abs(e) < 10),
+        "chance_at_least_one_within_10pct": fmt(1 - (1 - p1) ** len(errs), 6),
+        "note": "Readings only.",
+    }
+    # ---- round 11: thermodynamic anchor quantities of the K-weighted Gibbs state ----
+    states = {
+        "spin_half": [(1, 1, 0), (1, 1, 1)],                 # (n, mult, u) on 1 strand
+        "full_3strand": [(3, 1, 0), (3, 3, 1), (3, 3, 2), (3, 1, 3)],
+        "spin_three_half": [(3, 1, 0), (3, 1, 1), (3, 1, 2), (3, 1, 3)],
+    }
+    r11 = {}
+    errs11 = []
+    for name, lev in states.items():
+        w = [(m, q ** (2 * u - n), -(2 * u - n) * lnq) for n, m, u in lev]
+        Zs = mp.fsum(m * x for m, x, _ in w)
+        E = mp.fsum(m * x * h for m, x, h in w) / Zs
+        S = -mp.fsum(m * (x / Zs) * mp.log(x / Zs) for m, x, _ in w)
+        cell = {"Z": fmt(Zs), "mean_energy": fmt(E), "entropy": fmt(S),
+                "check_S_eq_lnZ_plus_E": fmt(S - (mp.log(Zs) + E))}
+        for qn, val in (("E", abs(E)), ("S", S)):
+            lam_x = me / val
+            for rn, rel in (("R1", release_R1), ("R2", release_R2)):
+                e = 100 * (lam_x * rel / qb_exp - 1)
+                errs11.append(e)
+                cell[qn + "_" + rn + "_rel_err_pct"] = fmt(e, 8)
+            cell[qn + "_Lambda_over_me"] = fmt(lam_x / me)
+        r11[name] = cell
+    ratios11 = [1 + e / 100 for e in errs11 if e > -100]
+    p11 = min(1, (mp.log(mp.mpf("1.1")) - mp.log(mp.mpf("0.9"))) / (mp.log(max(ratios11)) - mp.log(min(ratios11))))
+    res["round11"] = {
+        "preregistration": "docs/audits/2026-12-04-c9-lambda-round11-thermodynamic-anchor-preregistration.md",
+        "targets": {"R1_Lambda_over_me": fmt(qb_exp / (me * release_R1)), "R2_Lambda_over_me": fmt(qb_exp / (me * release_R2)), "R1_lnD": fmt(me * release_R1 / qb_exp), "R2_lnD": fmt(me * release_R2 / qb_exp)},
+        "states": r11,
+        "cells": len(errs11),
+        "cells_within_10pct": sum(1 for e in errs11 if abs(e) < 10),
+        "chance_at_least_one_within_10pct": fmt(1 - (1 - p11) ** len(errs11), 6),
+        "note": "Readings only.",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -241,6 +373,9 @@ def main():
     print("R2 needs Lambda/me", res["round7"]["R2_needed_Lambda_over_me"])
     print("within3", res["round7"]["selection_check"]["cells_within_3pct"])
     print("round8", res["round8"])
+    print("round9", res["round9"])
+    print("round10", res["round10"])
+    print("round11", res["round11"])
     print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
