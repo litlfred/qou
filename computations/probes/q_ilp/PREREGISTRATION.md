@@ -47,3 +47,13 @@ No empirical value enters. Mathematics only; model units.
 - **P6 (ring weight).** Weight w_s = tr_D(word_s) = Σ_λ y_λ χ_λ(word_s), convention D
   (SU(2) hook-content weights, Σ y_λ f^λ = 1), exact at q0. Report whether every feasible
   w_s > 0. If so, Z_w(q0) = Σ w_s q0^(-cost). Prediction: the ILP optimum's share stays < 1/2.
+
+## Addendum 2 (2026-12-04, owner ruling "A, explore B as probe", before the run)
+
+Ruling A: the ILP pick is the ground state; Z(q0) gives its spread. Probe B (labelled, not
+production): average chain observables over Z(q0).
+
+- **P7.** Observables O(s): the Markov trace tr_D(word_s) and the cost. Report O at the ILP
+  optimum, the Z-average <O> and the Z-spread sqrt(<O²> − <O>²), for weight 1 and for the
+  trace weight. Prediction: <cost> exceeds the ILP cost by more than one spread under weight 1.
+  No prediction for tr_D.

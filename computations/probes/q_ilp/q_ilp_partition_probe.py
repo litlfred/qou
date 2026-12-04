@@ -142,6 +142,20 @@ def main() -> int:
     for s in feas:
         lev_w[cost[s]] = lev_w.get(cost[s], fmpq(0)) + w[s] * Q0 ** (-cost[s])
 
+    # P7: Z-averages (probe B) of tr_D and cost, weight 1 and trace weight
+    def zavg(weight):
+        W = {s: weight(s) * Q0 ** (-cost[s]) for s in feas}
+        tot = sum(W.values(), fmpq(0))
+        res = {}
+        for name, O in (("trD", lambda s: w[s]), ("cost", lambda s: fmpq(cost[s]))):
+            m1 = sum((W[s] * O(s) for s in feas), fmpq(0)) / tot
+            m2 = sum((W[s] * O(s) ** 2 for s in feas), fmpq(0)) / tot
+            res[name] = (m1, m2 - m1 ** 2)
+        return res
+    avg1 = zavg(lambda s: fmpq(1))
+    avgw = zavg(lambda s: w[s])
+    opt_tr = [w[tuple(s)] for s in ilp_opt]
+
     def f(x, d=6):
         return arb(x.p) / arb(x.q) if isinstance(x, fmpq) else x
     out = {
@@ -160,6 +174,10 @@ def main() -> int:
         "P6_prediction_share_lt_half": share_w < fmpq(1, 2),
         "P6_level_shares_weighted": {str(c): f(lev_w[c] / Zw).mid().str(6) for c in sorted(lev_w)},
         "P6_weights_min_max": [f(min(w.values())).mid().str(8), f(max(w.values())).mid().str(8)],
+        "P7_trD_at_ilp_optima": [f(x).mid().str(10) for x in opt_tr],
+        "P7_weight1": {k: {"mean": f(v[0]).mid().str(10), "spread": f(v[1]).sqrt().mid().str(10)} for k, v in avg1.items()},
+        "P7_traceweight": {k: {"mean": f(v[0]).mid().str(10), "spread": f(v[1]).sqrt().mid().str(10)} for k, v in avgw.items()},
+        "P7_prediction_cost_mean_gt_ilp_plus_spread": bool(f(avg1["cost"][0] - cmin) > f(avg1["cost"][1]).sqrt()),
         "Z_times_q^cmax_coeffs_desc_cost": coeffs,
         "seconds": round(time.time() - t0, 1),
     }
