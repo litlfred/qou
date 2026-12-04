@@ -99,3 +99,35 @@ error is. The open item is the radial-node rule for the q-Bessel shells.
   Once #11330 merges, the #11260 audit should cite it.
 - The depth failure in D9 and the r₀ = λ̄_π radius in #11271 are one open item: the corpus
   radius law.
+
+## D11. Labelled diagnostic: continuum-safe smoothing and the radius (owner card 2026-12-04)
+
+Owner card choice *"Yes, as a labelled diagnostic"* on "Run the soft-surface test at a fitted
+radius to see if radius alone fixes it?". Probe `kruppa_radius_probe.py`, witness
+`shell-coulomb-attribution-kruppa-radius.witness.json`, preregistered (addendum D11, D11c added
+before the full run). D9b geometry with Kruppa's (1998) continuum-safe Strutinsky: the smoothed
+free-box levels are subtracted. Heavy baseline 12.68 MeV, light 9.37 MeV. **Nothing is wired;
+D11b uses a fitted radius and is a Reading.**
+
+| case | r₀ (fm) | δE at 28, 50, 82, 126 (ħω, A = 208) | bound levels A = 208 | heavy RMS | light RMS | ²⁰⁸Pb δB |
+|---|---|---|---|---|---|---|
+| D11a production | 1.414 (λ̄_π) | +0.07, −0.35, −0.71, +0.46 | 112 | 13.62 | 9.40 | +1.2 MeV |
+| D11b fitted (Reading) | 1.200 | +0.46, +0.17, +0.10, −3.06 | 106 | 14.18 | 9.91 | +14.8 MeV |
+| D11c corpus FCC packing | 1.172 | +0.52, +0.26, +0.27, −3.81 | 96 | 14.84 | 9.98 | +17.7 MeV |
+
+- **P15 holds.** The continuum-safe smoothing removes the D9 blow-up (light band 57–65 → 9.4 MeV),
+  so that part of D9's failure was the method. The heavy band is still slightly worse (13.62).
+- **P16 and P17 fail.** A smaller radius does not help: the heavy RMS rises (14.18 fitted,
+  14.84 FCC), 126 becomes strongly bound but 28, 50 and 82 lose their minima. So **the radius
+  alone does not fix the shells, and a fitted radius is worse than today's production**
+  (owner question "if fitted, is it no worse than current?": no).
+- **What it points to (post-run reading).** The number of bound levels at A = 208 *falls* as the
+  radius shrinks (112 → 106 → 96), although the depth rises. With a 1.41 fm fold the surface
+  is a large fraction of a small nucleus, so the well loses volume faster than it gains depth;
+  in every case 1,856–2,430 of the 4,968 proton/neutron species have more nucleons than bound
+  levels. The pion-range surface (now the named premise `CrossingStrandBondRangeHypothesis`,
+  PR #11342) is the binding constraint, not r₀. A surface about half as thick (the fitted
+  folded-Yukawa 0.8 fm) is what the literature uses; the corpus has no derived reason for a
+  shorter range. Open: does the bond range per crossing strand shrink with the number of
+  strands crossing (`strands_compose`: k strands give range λ̄_π/k), and is k = 2 forced at the
+  surface? That would give 0.71 fm without a fit. Not tested here.
