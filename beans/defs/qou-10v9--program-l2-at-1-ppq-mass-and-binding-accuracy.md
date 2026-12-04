@@ -7,7 +7,7 @@ priority: critical
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:54Z
-updated_at: 2026-12-02T06:10:54Z
+updated_at: 2026-12-04T09:41:05Z
 ---
 
 Programme root for the L2 / 1 ppQ target. Anchor document: `docs/audits/2026-09-08-l2-1ppq-research-program-gaps.md`.
@@ -55,3 +55,8 @@ Applicability review: ~36 stale in-progress children reset to todo (claims were 
 
 
 - **2026-12-02T05:40Z (`merge-steward`):** Landed **`PR #10831`** (Child H `qou-mpzw` `completed`: `MathlibExt/Electrical/TopologicalFoldingRebound.lean` + `QOU/Core/ElectricalFoldingRebound.lean` + `high-energy-impact-folding-rebound` in Chapter 6 + 80-dps proton witness + `mtower-colour-fidelity.witness.json` refresh + `ACCURACY.md` Table 3.6, `cec404b891e5` -> **`2d3540c8cc9f264e17660a521a3ace7c3bcf2cd6`**, `rebase`).
+
+
+
+## 2026-12-04 — accuracy campaign (epic qou-2tzh)
+Ranked unknowns: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/project-thread-0y7yza). Measured: binding error 97-98 % strong part (one factor ~1.29 above A=16; Coulomb roughly right); composite beta- 99 % binding difference, <1 % free-neutron Q_n; scorecard beta row (59.9 %) is on the lattice-Coulomb binding, production gives 176 % (qou-isow); Q_alpha 98 % binding difference. Ranked gaps: (1) extensive strong deficit qou-h1e0/qou-brng; (2) asymmetry + pairing qou-o16c/qou-r6r0/qou-ymc9; (3) shell qou-jn4w; (4) free-neutron Q_beta x2.40 = y3 x1.76 (Markov-excluded) * scale x1.37; (5) g_A/V_ud unassigned; (6) m_mu held; (7) deuteron/Gap A owner reading call; (8) qou-533j/qou-alds structural; (9) page fixes qou-isow/qou-ewhv. m_tau/m_e and alpha are measurement-limited. Literature gap qou-zghj.
