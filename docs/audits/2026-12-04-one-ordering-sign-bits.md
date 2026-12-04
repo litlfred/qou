@@ -59,3 +59,19 @@ neutrino) is the lex order on the isospin pair, and it is tied to C by the same 
 **Owner ruling 2026-12-04 (16:27Z): "Two bits, record both, adopt none".** Not fixed by any ordering: the value of each bit. Adopting χ or C, or the unit-circle reading,
 is the owner's choice. Still to derive: the relative signs (the constants in
 `equivariant_sign_eq`) for each row.
+
+## The product bit χ·C and the pion (owner, 16:28Z: "chiral / second bit -> pion?")
+
+The time flip sends a letter s to s⁻¹ and the eigenline swap sends it to −s⁻¹, so their
+product is s ↦ −s. That is again a Hecke letter, at parameter −q (`neg_letter`). On a braid
+word it acts by (−1)^length (`word_neg`). So:
+
+- even words are blind to it (`even_word_blind`): the meson σ₁², the pion's Hopf word σ₀^{±2},
+  and the lepton ladder T(2,2k);
+- odd words change sign (`odd_word_flips`): the electron σ₀σ₁σ₀;
+- `meson_electron_separated`: the product bit tells the meson from the electron, which the
+  mass identity (link class only) cannot do (qou-wp3y).
+
+So the second bit does see the pion, but only through its product with χ, and it gives a
+**grading**, not an energy. A chiral energy term built on this grading (as GMOR does with the
+condensate) would be a new definition, so it needs the owner's tap. Its size is not derived here.

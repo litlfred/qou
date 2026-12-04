@@ -237,4 +237,53 @@ theorem one_bit_on_diagonal (s₁ s₂ : ℤˣ → ℤˣ) (h₁ : ∀ o, s₁ (-
     (s₁ o, s₂ o) = (s₁ 1 * o, s₂ 1 * o) := by
   rw [equivariant_sign_eq s₁ h₁, equivariant_sign_eq s₂ h₂]
 
+/-! ## 7. The product of the two bits reads writhe parity (meson vs electron) -/
+
+section ProductBit
+
+variable {A : Type*} [Ring A]
+
+/-- A Hecke letter at parameter `q`: `s² = (q − q⁻¹)s + 1`. -/
+def IsLetter {K : Type*} [Field K] [Algebra K A] (q : K) (s : A) : Prop :=
+  s * s = (q - q⁻¹) • s + 1
+
+/-- The product of the time flip `s ↦ s⁻¹` and the eigenline swap `s ↦ −s⁻¹` is `s ↦ −s`. It
+is again a Hecke letter, at parameter `−q`. -/
+theorem neg_letter {K : Type*} [Field K] [Algebra K A] {q : K} {s : A} (hs : IsLetter q s) :
+    IsLetter (-q) (-s) := by
+  unfold IsLetter at *
+  rw [neg_mul_neg, hs, inv_neg, smul_neg]
+  congr 1
+  rw [show -q - -q⁻¹ = -(q - q⁻¹) by ring, neg_smul, neg_neg]
+
+/-- On a braid word the product bit acts by `(−1)^length`. -/
+theorem word_neg (l : List A) : (l.map (fun s => -s)).prod = (-1) ^ l.length * l.prod := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.map_cons, List.prod_cons, List.length_cons, ih, pow_succ]
+    have hc : a * (-1 : A) ^ l.length = (-1) ^ l.length * a :=
+      ((Commute.neg_one_left a).pow_left l.length).symm.eq
+    rw [← mul_assoc, neg_mul, hc]
+    simp [mul_assoc]
+
+/-- Even words (the meson `σ²`, the lepton ladder `T(2,2k)`) are blind to the product bit. -/
+theorem even_word_blind (l : List A) (h : Even l.length) :
+    (l.map (fun s => -s)).prod = l.prod := by
+  rw [word_neg, h.neg_one_pow, one_mul]
+
+/-- Odd words (the electron `σ₀σ₁σ₀`) change sign under the product bit. -/
+theorem odd_word_flips (l : List A) (h : Odd l.length) :
+    (l.map (fun s => -s)).prod = -l.prod := by
+  rw [word_neg, h.neg_one_pow, neg_one_mul]
+
+/-- The meson `σ₁σ₁` and the electron `σ₀σ₁σ₀` are separated by the product bit, even though
+the mass identity reads only their link class. -/
+theorem meson_electron_separated (s₀ s₁ : A) :
+    ([s₁, s₁].map (fun s => -s)).prod = [s₁, s₁].prod ∧
+      ([s₀, s₁, s₀].map (fun s => -s)).prod = -[s₀, s₁, s₀].prod :=
+  ⟨even_word_blind _ ⟨1, rfl⟩, odd_word_flips _ ⟨1, rfl⟩⟩
+
+end ProductBit
+
 end QOU.StandardModel.OneOrderingSignBits
