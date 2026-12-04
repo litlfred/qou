@@ -4,14 +4,16 @@ Milestone qou-sdx0, beans qou-sdx7 / qou-sdx12. Written by `scripts/drain-litera
 
 Each row is a decimal that compute used to type in and now reads from `computations/named_inputs.json` **with its typed value unchanged**. The typed digits are not a correct rounding or truncation of the AME2020 (or CODATA 2022) value they name: an older AME edition, a different u, or a typo. Correcting one changes compute output, so each is the owner's call (bean qou-sdx12).
 
-199 names, sorted by relative difference.
+205 names, sorted by relative difference.
 
 | Name | Typed | AME2020 | Relative difference | How | Used in |
 |---|---|---|---|---|---|
 | `AME2020_QBETA_Bi210_MEV` | 1.163 | 1.1611549 | 0.0016 | last digit off | `computations/level1-qvalues.py` |
+| `AME2020_QBETA_H3_MEV` | 0.01861 | 0.01859202 | 0.00097 | last digit off | `crates/hecke-engine/src/main.rs` |
 | `AME2020_QBETA_He6_MEV` | 3.508 | 3.5052147 | 0.00079 | last digit off | `computations/branching-qvalue-chain.py`, `computations/categorical_q_decay_ba_low_isotopes.py`, `computations/garside-irrep-qvalues.py`, `computations/markov-free-energy-qvalues.py` |
 | `AME2020_BA_Pm145_MEV` | 8.3040 | 8.3026583 | 0.00016 | older edition or typo | `computations/all-elements-knot-table.py`, `computations/generate-appendix-table-v2.py`, `computations/generate-appendix-table.py` |
 | `AME2020_BA_Ge74_MEV` | 8.7264 | 8.7252011 | 0.00014 | older edition or typo | `computations/all-elements-knot-table.py`, `computations/generate-appendix-table-v2.py`, `computations/generate-appendix-table.py` |
+| `AME2020_QBETA_Sr90_MEV` | 0.54590 | 0.5459674 | 0.00012 | older edition or typo | `crates/hecke-engine/src/main.rs` |
 | `AME2020_B_Be9_MEV_2DP` | 58.17 | 58.1640237 | 0.0001 | last digit off | `computations/crt_markov.py` |
 | `AME2020_B_Li5_MEV` | 26.328 | 26.3306625 | 0.0001 | last digit off | `computations/mass_sweep_wiring_status.py`, `computations/run_jones_markov_atlas_all_atoms.py` |
 | `AME2020_B_He6_MEV_5DP` | 29.26836 | 29.2711194 | 9.4e-5 | older edition or typo | `computations/phase5/phase3c_a5_a7_knot_volume_targets.py` |
@@ -79,7 +81,7 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_B_B8_MEV` | 37.7375 | 37.7372408 | 6.9e-6 | last digit off | `computations/delta_lambda_imme_triplet.py` |
 | `AME2020_BA_Sc45_MEV` | 8.6190 | 8.618941 | 6.8e-6 | last digit off | `computations/all-elements-knot-table.py`, `computations/generate-appendix-table-v2.py`, `computations/generate-appendix-table.py` |
 | `AME2020_BA_Cu63_MEV` | 8.7522 | 8.7521404 | 6.8e-6 | last digit off | `computations/all-elements-knot-table.py`, `computations/generate-appendix-table-v2.py`, `computations/generate-appendix-table.py` |
-| `AME2020_B_H2_MEV_5DP_ALT2` | 2.22458 | 2.2245662 | 6.2e-6 | last digit off | `computations/sweeps/low_isotope_binding_sweep.py` |
+| `AME2020_B_H2_MEV_5DP_ALT3` | 2.22458 | 2.2245662 | 6.2e-6 | last digit off | `computations/sweeps/low_isotope_binding_sweep.py` |
 | `AME2020_B_B11_MEV_5DP_ALT3` | 76.20550 | 76.2050553 | 5.8e-6 | older edition or typo | `computations/mass_sweep_wiring_status.py` |
 | `AME2020_B_B10_MEV_4DP_ALT2` | 64.7512 | 64.750835 | 5.6e-6 | older edition or typo | `computations/sweeps/low_isotope_binding_sweep.py` |
 | `AME2020_B_B11_MEV_5DP_ALT2` | 76.20548 | 76.2050553 | 5.6e-6 | older edition or typo | `computations/categorical_q_decay_ba_low_isotopes.py` |
@@ -118,7 +120,7 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_ATOMIC_MASS_Cs133_MEV` | 123800.872 | 123800.644851 | 1.8e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Sn120_MEV` | 111688.399 | 111688.194705 | 1.8e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Nb93_MEV` | 86541.895 | 86541.7388059 | 1.8e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
-| `AME2020_NUCLEAR_MASS_Na23_MEV` | 21409.175 | 21409.2135436 | 1.8e-6 | older edition or typo | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Na23_MEV_3DP` | 21409.175 | 21409.2135436 | 1.8e-6 | older edition or typo | `computations/knot-particle-generation.py` |
 | `AME2020_ATOMIC_MASS_Ba138_MEV` | 128458.145 | 128457.924508 | 1.7e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Ag107_MEV` | 99581.627 | 99581.4623983 | 1.7e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_F19_MEV_3DP_ALT2` | 17696.929 | 17696.9005256 | 1.6e-6 | older edition or typo | `computations/generate-appendix-table-v2.py` |
@@ -146,7 +148,7 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_ATOMIC_MASS_V51_MEV` | 47453.970 | 47453.9961842 | 5.5e-7 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_B_He3_MEV_7DP` | 7.7180375 | 7.71804132 | 4.9e-7 | older edition or typo | `computations/per_atom_rho_deviation.py` |
 | `AME2020_B_Ne20_MEV_4DP` | 160.6449 | 160.644824 | 4.7e-7 | last digit off | `computations/sweeps/low_isotope_binding_sweep.py` |
-| `AME2020_NUCLEAR_MASS_Fe56_MEV` | 52089.801 | 52089.776672 | 4.7e-7 | older edition or typo | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Fe56_MEV_3DP_ALT2` | 52089.801 | 52089.776672 | 4.7e-7 | older edition or typo | `computations/knot-particle-generation.py` |
 | `AME2020_B_Be8_MEV_5DP` | 56.49951 | 56.4994848 | 4.5e-7 | last digit off | `computations/mass_sweep_wiring_status.py`, `computations/per_atom_audit_witnesses.py`, `computations/per_atom_rho_deviation.py`, `computations/prototype_gs_nf_shell_binding.py`, `computations/run_jones_markov_atlas_all_atoms.py` |
 | `AME2020_ATOMIC_MASS_Co59_MEV` | 54895.898 | 54895.922281 | 4.4e-7 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_B_He4_MEV_6DP_ALT2` | 28.295674 | 28.2956624 | 4.1e-7 | older edition or typo | `computations/binding_alpha_shift_witness.py` |
@@ -156,11 +158,11 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_ATOMIC_MASS_Se80_MEV` | 74441.790 | 74441.7688102 | 2.8e-7 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Ne20_MEV_3DP` | 18622.835 | 18622.8401422 | 2.8e-7 | older edition or typo | `computations/unified-mass-molecular.py` |
 | `AME2020_ATOMIC_MASS_Si28_MEV_3DP_ALT2` | 26060.349 | 26060.342107 | 2.6e-7 | older edition or typo | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
-| `AME2020_NUCLEAR_MASS_Si28_MEV` | 26053.195 | 26053.1881217 | 2.6e-7 | older edition or typo | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Si28_MEV_3DP_ALT2` | 26053.195 | 26053.1881217 | 2.6e-7 | older edition or typo | `computations/knot-particle-generation.py` |
 | `AME2020_B_H3_MEV_7DP_ALT2` | 8.4817984 | 8.4817962 | 2.6e-7 | older edition or typo | `computations/per_atom_rho_deviation.py` |
 | `AME2020_B_Ca40_MEV_5DP` | 342.05210 | 342.052184 | 2.5e-7 | older edition or typo | `computations/mass_sweep_wiring_status.py`, `computations/per_atom_audit_witnesses.py` |
 | `Q_BETA_MEV_AME_7DP` | 0.7823336 | 0.78233341 | 2.4e-7 | last digit off (hand-placed) | `computations/evaluate_fmap_impact.py` |
-| `AME2020_NUCLEAR_MASS_Al27_MEV` | 25126.507 | 25126.50095 | 2.4e-7 | older edition or typo | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Al27_MEV_3DP_ALT2` | 25126.507 | 25126.50095 | 2.4e-7 | older edition or typo | `computations/knot-particle-generation.py` |
 | `AME2020_B_F19_MEV_5DP` | 147.80140 | 147.8013648 | 2.4e-7 | older edition or typo | `computations/mass_sweep_wiring_status.py` |
 | `AME2020_B_Ne20_MEV_5DP` | 160.64486 | 160.644824 | 2.2e-7 | older edition or typo | `computations/mass_sweep_wiring_status.py`, `computations/per_atom_audit_witnesses.py`, `computations/per_atom_rho_deviation.py`, `computations/prototype_gs_nf_shell_binding.py` |
 | `AME2020_ATOMIC_MASS_P31_MEV_3DP_ALT2` | 28851.883 | 28851.8766709 | 2.2e-7 | older edition or typo | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
@@ -172,7 +174,7 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_B_Ca40_MEV_5DP_ALT2` | 342.05212 | 342.052184 | 1.9e-7 | older edition or typo | `computations/per_atom_rho_deviation.py` |
 | `AME2020_ATOMIC_MASS_Li7_MEV_3DP_ALT2` | 6535.367 | 6535.36583069 | 1.8e-7 | last digit off | `computations/unified-mass-molecular.py` |
 | `AME2020_ATOMIC_MASS_Ca40_MEV_3DP_ALT2` | 37224.924 | 37224.9177461 | 1.7e-7 | older edition or typo | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
-| `AME2020_NUCLEAR_MASS_Be9_MEV` | 8392.750 | 8392.7513881 | 1.7e-7 | last digit off | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Be9_MEV_3DP` | 8392.750 | 8392.7513881 | 1.7e-7 | last digit off | `computations/knot-particle-generation.py` |
 | `AME2020_B_C12_MEV_5DP` | 92.16172 | 92.1617352 | 1.6e-7 | last digit off | `computations/binding_fewbody_bondcount.py`, `computations/binding_wn_multianchor_tower_refute.py` |
 | `AME2020_ATOMIC_MASS_Be9_MEV` | 8394.794 | 8394.7953839 | 1.6e-7 | last digit off | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py`, `computations/unified-mass-molecular.py` |
 | `AME2020_B_C12_MEV_5DP_ALT2` | 92.16175 | 92.1617352 | 1.6e-7 | last digit off | `computations/bw_chirality_isotopes.py`, `computations/categorical_q_decay_ba_low_isotopes.py`, `computations/mass_sweep_wiring_status.py`, `computations/per_atom_audit_witnesses.py`, `computations/per_atom_rho_deviation.py`, `computations/prototype_gs_nf_shell_binding.py` |
@@ -182,15 +184,16 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_ATOMIC_MASS_Ar40_MEV_3DP` | 37224.719 | 37224.7242488 | 1.4e-7 | older edition or typo | `computations/unified-mass-molecular.py` |
 | `AME2020_ATOMIC_MASS_Mg24_MEV_3DP_ALT2` | 22341.922 | 22341.9249108 | 1.3e-7 | last digit off | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_P31_MEV_3DP` | 28851.873 | 28851.8766709 | 1.3e-7 | older edition or typo | `computations/unified-mass-molecular.py` |
+| `AME2020_ATOMIC_MASS_Au197_MEV` | 183473.176 | 183473.198681 | 1.2e-7 | older edition or typo | `crates/hecke-engine/src/bin/v19_nuclear_mass.rs` |
 | `AME2020_ATOMIC_MASS_At210_MEV` | 195601.766 | 195601.789682 | 1.2e-7 | older edition or typo | `computations/generate-appendix-table-v2.py` |
-| `AME2020_NUCLEAR_MASS_Ne20_MEV` | 18617.728 | 18617.7301527 | 1.2e-7 | last digit off | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Ne20_MEV_3DP` | 18617.728 | 18617.7301527 | 1.2e-7 | last digit off | `computations/knot-particle-generation.py` |
 | `AME2020_ATOMIC_MASS_Ne20_MEV_3DP_ALT2` | 18622.838 | 18622.8401422 | 1.2e-7 | last digit off | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Ar40_MEV_3DP_ALT2` | 37224.720 | 37224.7242488 | 1.1e-7 | older edition or typo | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py` |
-| `AME2020_NUCLEAR_MASS_C12_MEV` | 11174.862 | 11174.8632509 | 1.1e-7 | last digit off | `computations/knot-particle-generation.py` |
-| `AME2020_NUCLEAR_MASS_O16_MEV` | 14895.079 | 14895.0806657 | 1.1e-7 | last digit off | `computations/knot-particle-generation.py` |
-| `AME2020_NUCLEAR_MASS_Mg24_MEV` | 22335.795 | 22335.7929234 | 9.3e-8 | last digit off | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_C12_MEV_3DP` | 11174.862 | 11174.8632509 | 1.1e-7 | last digit off | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_O16_MEV_3DP` | 14895.079 | 14895.0806657 | 1.1e-7 | last digit off | `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_Mg24_MEV_3DP_ALT2` | 22335.795 | 22335.7929234 | 9.3e-8 | last digit off | `computations/knot-particle-generation.py` |
 | `AME2020_ATOMIC_MASS_Cl35_MEV` | 32573.283 | 32573.2800983 | 8.9e-8 | last digit off | `computations/unified-mass-molecular.py` |
-| `AME2020_NUCLEAR_MASS_F19_MEV` | 17692.300 | 17692.301535 | 8.7e-8 | last digit off | `computations/first-20-elements.py`, `computations/knot-particle-generation.py` |
+| `AME2020_NUCLEAR_MASS_F19_MEV_3DP` | 17692.300 | 17692.301535 | 8.7e-8 | last digit off | `computations/first-20-elements.py`, `computations/knot-particle-generation.py` |
 | `AME2020_B_C12_MEV_6DP` | 92.161728 | 92.1617352 | 7.8e-8 | older edition or typo | `computations/delta_lambda_borromean_ascaling.py`, `computations/entanglement_binding_variants.py`, `computations/mass_at_3A_proper.py`, `computations/multi_level_jet_sum.py`, `computations/probes/adjacent_vs_full_probe.py` |
 | `AME2020_ATOMIC_MASS_Si28_MEV_3DP` | 26060.344 | 26060.342107 | 7.3e-8 | last digit off | `computations/unified-mass-molecular.py` |
 | `AME2020_NUCLEAR_MASS_N15_MEV` | 13968.935 | 13968.9360012 | 7.2e-8 | last digit off | `computations/knot-particle-generation.py` |
@@ -198,12 +201,15 @@ Each row is a decimal that compute used to type in and now reads from `computati
 | `AME2020_ATOMIC_MASS_C12_MEV_3DP_ALT2` | 11177.930 | 11177.9292446 | 6.8e-8 | last digit off | `computations/unified-mass-molecular.py` |
 | `AME2020_ATOMIC_MASS_Fe56_MEV` | 52103.066 | 52103.0626447 | 6.4e-8 | older edition or typo | `computations/generate-appendix-table-v2.py` |
 | `AME2020_ATOMIC_MASS_Cr52_MEV` | 48382.277 | 48382.2738853 | 6.4e-8 | older edition or typo | `computations/generate-appendix-table-v2.py` |
+| `AME2020_NUCLEAR_MASS_Fe56_MEV_3DP` | 52089.780 | 52089.776672 | 6.4e-8 | older edition or typo | `crates/hecke-engine/src/bin/v19_nuclear_mass.rs` |
 | `AME2020_B_H2_MEV_8DP` | 2.22456607 | 2.2245662 | 5.8e-8 | last digit off (hand-placed) | `computations/binding_depth_stratified_knot_weighted.py`, `computations/binding_depth_stratified_selfconj.py`, `computations/deuteron_real_sdp.py` |
+| `AME2020_NUCLEAR_MASS_Sn120_MEV` | 111662.639 | 111662.644757 | 5.2e-8 | older edition or typo | `crates/hecke-engine/src/bin/v19_nuclear_mass.rs` |
 | `AME2020_B_H2_MEV_8DP_ALT2` | 2.22456612 | 2.2245662 | 3.6e-8 | older edition or typo | `computations/per_atom_rho_deviation.py` |
 | `AME2020_ATOMIC_MASS_K39_MEV` | 36294.464 | 36294.4628497 | 3.2e-8 | last digit off | `computations/first-20-elements.py`, `computations/generate-appendix-table-v2.py`, `computations/unified-mass-molecular.py` |
 | `AME2020_BA_C12_MEV_8DP` | 7.68014481 | 7.6801446 | 2.7e-8 | older edition or typo | `computations/b_over_a_evaluator.py` |
 | `AME2020_NUCLEAR_MASS_He3_MEV` | 2808.39160743 | 2808.39153216 | 2.7e-8 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |
 | `AME2020_NUCLEAR_MASS_Li6_MEV_6DP` | 5601.518600 | 5601.51850593 | 1.7e-8 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |
-| `AME2020_NUCLEAR_MASS_He4_MEV` | 3727.379378 | 3727.37933285 | 1.2e-8 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |
+| `AME2020_NUCLEAR_MASS_He4_MEV_6DP` | 3727.379378 | 3727.37933285 | 1.2e-8 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |
 | `AME2020_NUCLEAR_MASS_H2_MEV` | 1875.61294257 | 1875.6129314 | 6.0e-9 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |
+| `AME2020_NUCLEAR_MASS_Pb208_MEV` | 193687.122 | 193687.12314 | 5.9e-9 | last digit off | `crates/hecke-engine/src/bin/v19_nuclear_mass.rs` |
 | `AME2020_NUCLEAR_MASS_H3_MEV` | 2808.92113298 | 2808.92112313 | 3.5e-9 | older edition or typo | `computations/audits/canonical_a_k_magnitude_audit.py` |

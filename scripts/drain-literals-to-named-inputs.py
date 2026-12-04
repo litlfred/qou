@@ -158,8 +158,8 @@ DER = {
 DER['VOL_4_1'] = (3*mp.clsin(2, 2*mp.pi/3), 'Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)')
 for k, (v, cf) in DER.items(): add(k, v, 'derived', 'closed form', cf)
 # q0 snapshots (master parameter: snapshot only, never changed here)
-add('Q0_PROTON_PIN', '1.1099785827513808075916690956107688798744991218736', 'q0-snapshot',
-    'q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)', 'q₀ (proton pin) as typed')
+add('Q0_PROTON_PIN', '1.1099785827513808075916690956107688798744991218736', 'q0-snapshot',  # derived proton-pin cut, not measured
+    'q₀ proton-pin cut: DERIVED, not measured (computations/substrate/q_parameter.py; certified ball in qou_substrate/exact.py, PR 11486); typed snapshot only', 'q₀ (proton pin) as typed')
 add('Q0_MUON_PIN_LEGACY', '1.1099785955573347', 'q0-snapshot', 'legacy q₀ (muon CAL-2 pin)', 'legacy q₀ (muon pin) as typed')
 add('Q0_MUON_PIN_CODATA2018', '1.1099785955541805', 'q0-snapshot', 'legacy q₀ (CODATA-2018 muon pin, #2603 witness)', 'legacy q₀ (CODATA-2018 muon pin) as typed')
 
@@ -473,12 +473,65 @@ def write_flag_report(inputs, hit, names):
     REPORT.write_text("\n".join(out) + "\n")
 
 
+# ---------------------------------------------------------------- Rust (workspace crates)
+RUST_CRATE = "qou-named-inputs"
+RUST_MOD = "qou_named_inputs"
+RS_MASK = re.compile(r"//[^\n]*|/\*.*?\*/|r#*\"(?:.|\n)*?\"#*|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])'", re.S)
+
+
+def workspace_members():
+    txt = (ROOT / "Cargo.toml").read_text()
+    block = txt.split("members = [", 1)[1].split("]", 1)[0]
+    return set(re.findall(r'"crates/([^"]+)"', block))
+
+
+def rust_sites(a):
+    members = workspace_members() - {RUST_CRATE}
+    out = []
+    for f in a.files_for("rust"):
+        crate = f.split("/")[1]
+        if crate not in members:
+            continue
+        text = (ROOT / f).read_text()
+        masked = RS_MASK.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+        lines = text.splitlines()
+        for m in a.RS_FLOAT.finditer(masked):
+            tok = m.group(0)
+            if tok.endswith("f32"):
+                continue  # an f32 site would need a cast: left for the f64 work (sdx6)
+            lit = re.sub(r"_?f64$", "", tok)
+            if a.sig_digits(lit) < 4:
+                continue
+            ln = masked.count("\n", 0, m.start())
+            out.append(dict(f=f, lang="rust", crate=crate, start=m.start(), end=m.end(),
+                            lit=lit.replace("_", ""), raw=tok, sig=a.sig_digits(lit), src=lines[ln].strip()))
+    return out
+
+
+def rewrite_rust(path, sites, names):
+    text = path.read_text()
+    for s in sorted(sites, key=lambda s: s["start"], reverse=True):
+        assert text[s["start"]:s["end"]] == s["raw"], (path, s)
+        text = text[:s["start"]] + f"{RUST_MOD}::" + names[(s["match"][0], s["lit"])] + text[s["end"]:]
+    path.write_text(text)
+
+
+def add_rust_dependency(crate):
+    toml = ROOT / "crates" / crate / "Cargo.toml"
+    txt = toml.read_text()
+    if RUST_CRATE in txt:
+        return
+    dep = f'{RUST_CRATE} = {{ path = "../{RUST_CRATE}" }}  # named inputs (milestone qou-sdx0, bean sdx7)\n'
+    txt = re.sub(r"(?m)^\[dependencies\]\n", lambda m: m.group(0) + dep, txt, count=1)
+    toml.write_text(txt)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
     a = audit_module()
-    sites = literal_sites(a)
+    sites = literal_sites(a) + rust_sites(a)
     for s in sites:
         s["match"] = classify(s)
     hit = [s for s in sites if s["match"]]
@@ -510,7 +563,11 @@ def main():
     for s in hit:
         by_file[s["f"]].append(s)
     for f, ss in by_file.items():
-        rewrite(ROOT / f, ss, names)
+        if ss[0].get("lang") == "rust":
+            rewrite_rust(ROOT / f, ss, names)
+            add_rust_dependency(ss[0]["crate"])
+        else:
+            rewrite(ROOT / f, ss, names)
     print(f"rewrote {len(hit)} sites in {len(by_file)} files; table {len(inputs)} names")
     write_flag_report(inputs, hit, names)
     return 0
