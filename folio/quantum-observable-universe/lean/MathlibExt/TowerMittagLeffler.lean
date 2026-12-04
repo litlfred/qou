@@ -124,6 +124,43 @@ theorem shift_surjective_of_lift (I : ∀ n, Submodule R (N n))
   simp only [shift, hl]
   abel
 
+/-- **Sandwich criterion.** If every image `img k n` contains a fixed submodule `J n` and the
+quotient `N n ⧸ J n` is Artinian, the tower is Mittag-Leffler. Typical use: `J n` is the image
+of a norm map, and the quotient is a finitely generated group killed by `|G|`, hence finite. -/
+theorem mittagLeffler_of_sandwich (J : ∀ n, Submodule R (N n)) (hJ : ∀ k n, J n ≤ img q k n)
+    [∀ n, IsArtinian R (N n ⧸ J n)] : MittagLeffler q := by
+  intro n
+  let f : ℕ →o (Submodule R (N n ⧸ J n))ᵒᵈ :=
+    ⟨fun k => OrderDual.toDual ((img q k n).map (J n).mkQ),
+      fun _ _ h => Submodule.map_mono (img_antitone q n h)⟩
+  obtain ⟨K, hK⟩ := IsArtinian.monotone_stabilizes f
+  refine ⟨K, fun k hk => ?_⟩
+  have e : (img q K n).map (J n).mkQ = (img q k n).map (J n).mkQ := hK k hk
+  have e' := congrArg (Submodule.comap (J n).mkQ) e
+  rw [Submodule.comap_map_mkQ, Submodule.comap_map_mkQ, sup_eq_right.2 (hJ K n),
+    sup_eq_right.2 (hJ k n)] at e'
+  exact e'.symm
+
+/-- Surjective transition maps: every image is everything. -/
+theorem img_eq_top_of_surjective (hs : ∀ n, Function.Surjective (q n)) :
+    ∀ k n, img q k n = ⊤
+  | 0, _ => rfl
+  | k + 1, n => by
+    rw [img_succ, img_eq_top_of_surjective hs k (n + 1), Submodule.map_top,
+      LinearMap.range_eq_top.2 (hs n)]
+
+/-- A map of towers sends images into images. -/
+theorem map_img_le {A : ℕ → Type*} [∀ n, AddCommGroup (A n)] [∀ n, Module R (A n)]
+    (qA : ∀ n, A (n + 1) →ₗ[R] A n) (f : ∀ n, A n →ₗ[R] N n)
+    (hf : ∀ n x, f n (qA n x) = q n (f (n + 1) x)) :
+    ∀ k n, (img qA k n).map (f n) ≤ img q k n
+  | 0, _ => le_top
+  | k + 1, n => by
+    rw [img_succ, img_succ]
+    have hc : (f n).comp (qA n) = (q n).comp (f (n + 1)) := LinearMap.ext (hf n)
+    rw [← Submodule.map_comp, hc, Submodule.map_comp]
+    exact Submodule.map_mono (map_img_le qA f hf k (n + 1))
+
 /-- **`lim¹` vanishes on a Mittag-Leffler tower.** Every sequence is a shift. -/
 theorem shift_surjective_of_mittagLeffler (hML : MittagLeffler q) (c : ∀ n, N n) :
     ∃ a, c = shift q a := by

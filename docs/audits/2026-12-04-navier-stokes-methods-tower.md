@@ -32,6 +32,8 @@ rank 6, which is a reading of Apéry's criterion, not a new input.
 * `mittagLeffler_of_isArtinian`, `shift_surjective_of_finiteDimensional`,
   `shift_surjective_of_finite`: Artinian levels, finite-dimensional levels over a field, and
   finite abelian levels are all Mittag-Leffler.
+* `mittagLeffler_of_sandwich`, `img_eq_top_of_surjective`, `map_img_le`: images that all
+  contain a fixed submodule with Artinian quotient stabilise; tower maps send images into images.
 * `two_adic_not_shift`: on `ℤ ←×2 ℤ ←×2 ⋯`, `(1,0,1,0,…)` is not a shift, because a solution
   would make the 2-adic number `Σ 4ᵏ = −1/3` an integer. So integral towers can carry `lim¹`.
 
@@ -39,19 +41,37 @@ rank 6, which is a reading of Apéry's criterion, not a new input.
 
 * `isLimCoboundary_of_finiteDimensional_invariants`: on a slash tower of `ℚ`-vector spaces
   whose invariants are finite-dimensional at every level, level-wise coboundaries glue.
+* `isLimCoboundary_of_finite_group`: over `ℤ`, with one finite group, onto transition maps
+  and finitely generated levels, level-wise coboundaries glue (norm sandwich).
 
 All sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound` only.
 
 ## Consequence for the RH restatement
 
 PR #11394 left one room for a nontrivial functional equation on the tower: `lim¹` of the
-invariants (or `SL₂(ℤ)` on `ℙ¹(ℚ)` directly). This PR closes that room for every tower with
-finite-dimensional rational invariants. In particular the Habiro levels tensored with `ℚ`,
-`ℚ[q]/((q;q)_n)`, have dimension `n(n+1)/2`, so over `ℚ` there is no room. The room that is
-left is integral: `ℤ[q]/((q;q)_n)` over `ℤ`, where the obstruction is `p`-adic, which fits the
-Habiro ring's description through its `p`-adic completions. The next concrete step is to
-compute the stable images of the integral Habiro invariant tower for one small group (the bar
-involution, or `(ℤ/N)ˣ` at fixed `N`) and see whether they stabilise.
+invariants (or `SL₂(ℤ)` on `ℙ¹(ℚ)` directly). This PR closes that room in two cases.
+
+* **Over `ℚ`** (`isLimCoboundary_of_finiteDimensional_invariants`): finite-dimensional
+  rational invariants at every level. The Habiro levels tensored with `ℚ`,
+  `ℚ[q]/((q;q)_n)`, have dimension `n(n+1)/2`, so there is no room.
+* **Over `ℤ`, one finite group** (`isLimCoboundary_of_finite_group`, follow-up from Carl's
+  pick "integral Habiro stable images"): if a single finite group `G` acts, the transition
+  maps are onto, and the levels are finitely generated, the norm `Σ_γ x|γ` of a lift of an
+  invariant `x` is an invariant at any higher level that maps to `|G|·x`. So every image of
+  the invariant tower contains the norms, the quotient by the norms is a finitely generated
+  group killed by `|G|` (hence finite), and the images stop shrinking
+  (`mittagLeffler_of_sandwich`). So `lim¹ = 0` even integrally. This covers the integral
+  Habiro levels `ℤ[q]/((q;q)_n)` (free of rank `n(n+1)/2`, transition maps onto) under the bar
+  involution `q ↦ q⁻¹`, or under `(ℤ/N)ˣ` at a fixed `N`.
+
+What can still survive, by Milnor's sequence, is `lim H¹` of the levels, and with one finite
+group each `H¹` is killed by `|G|`: torsion only. A non-torsion functional equation on the
+tower therefore needs a group that acts through finite quotients that grow with the level
+(the cyclotomic/Galois tower `(ℤ/N)ˣ` with `N` growing, `SL₂(ℤ/N)` with `N` growing, an
+Iwasawa-type situation), or an infinite group acting directly (`SL₂(ℤ)` on `ℙ¹(ℚ)`). The
+2-adic example `two_adic_not_shift` shows integral `lim¹` exists in general, so the
+remaining room is real but must come from growing groups. Next concrete step: test the
+cyclotomic tower with growing `N` for Mittag-Leffler failure.
 
 ## Not done
 
