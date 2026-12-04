@@ -62,8 +62,9 @@ TOWER_FACTOR_DOC = (
     "1/(1 - hbar_q^2), taken from qbeta_bar_branch_refuted_probe.py:88 "
     "('tower-summed, as ruled'); the series itself is an OPEN derivation "
     "(bean qou-y3bm), canonical by the 2026-09-03 full-tower ruling. "
-    "Closed form q^2/(2q-1); it is the self-pairing reading of the jet-up step, "
-    "the Frobenius (bar) pairing gives q/(q^2-q+1): "
+    "Closed form q^2/(2q-1). The corpus Frobenius dual forces the weight hbar^2 per "
+    "level with the all-plus sign, given the hbar_q jet coordinate (a bar pairing "
+    "would give q/(q^2-q+1)): "
     "docs/audits/2026-12-04-e0-tower-sum-filament-length.md, "
     "Lean QOU.Nuclear.TowerFactorStructure."
 )

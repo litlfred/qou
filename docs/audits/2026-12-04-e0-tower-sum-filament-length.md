@@ -66,33 +66,46 @@ never derives. So the question "is `√ℏ_q` the right filament length" reduces
 
 * **(D1) Mode.** Why E₀'s channel is the `k = 1` mode. Not derived. (`k = 2` would give
   `1/(1 − ℏ²[2]²) = 1.041` at `q₀`.)
-* **(D2) Pairing.** See §4.
+* **(D2) Pairing.** Settled within the corpus in §4: the corpus Frobenius dual gives `+ℏ_q²`, given the
+  `ℏ_q` jet coordinate.
 
-## 4. The new lead: the pairing in the jet-up step fixes both weight and sign
+## 4. The pairing in the jet-up step: the corpus definition forces `+ℏ²` (D2 settled within the corpus)
 
 `prop:jet-tower-convergence` says the `ℏ_q²` per level comes from each jet-up step "pairing a Kähler
-form with its Frobenius dual". The weight depends on which pairing (Lean, same file):
+form with its Frobenius dual". The corpus defines that dual (`def:frobenius-dual-h3`): for
+`K = Σ c_j b_j` in NF, `K^∨` is the element with `⟨K^∨, b_j⟩_F = c_j` under the **bilinear**
+Markov-trace pairing (non-degenerate on `H₃/rad tr_M ≅ TL₃`). Then
+
+  `⟨K^∨, K⟩_F = Σ_j c_j ⟨K^∨, b_j⟩_F = Σ_j c_j²`
+
+whatever the Gram matrix is (`frobeniusDual_pair_self`). It is a sum of squares of the coefficients,
+never barred. A level-`n` step with the single jet coefficient `ℏ_q^n` therefore has weight `ℏ_q^{2n}`
+(`frobeniusDual_single`), and over an ordered field the weight is `≥ 0` (`frobeniusDual_pair_nonneg`).
+So **the corpus's own mechanism gives the ruled weight `ℏ_q²` and the ruled all-plus sign; it cannot
+produce the dissipative sign.** The dissipative sign belongs to the `q`-heat resolvent (#11039), a
+different object from the Frobenius pairing.
+
+For comparison, two pairings the corpus does not use (Lean, same file):
 
 | pairing of a step of weight `ℏ_q` | weight per level | tower factor | at `q₀` | bar-invariant |
 |---|---|---|---|---|
-| with itself (sesquilinear, real `q`; Haar state without twist) | `+ℏ_q²` | `q²/(2q − 1)` (ruled) | 1.009915 | no |
-| with its convention-D Frobenius dual (`σ⁻¹ = σ − h`, the bar image) | `ℏ_q ℏ_{q⁻¹} = −Δ₂` | `q/(q² − q + 1)` | 0.989221 | yes |
-| with itself under a modular half-twist `q` (KMS) | `+Δ₂` | `q/(−q² + 3q − 1)` | 1.011017 | yes |
+| corpus Frobenius dual (bilinear, coefficient duality) | `+ℏ_q²` | `q²/(2q − 1)` (ruled) | 1.009915 | no |
+| bar image (dual basis `σ ↦ σ⁻¹` of the symmetrising form `τ(T_w) = δ_{w,1}`) | `ℏ_q ℏ_{q⁻¹} = −Δ₂` | `q/(q² − q + 1)` | 0.989221 | yes |
+| self-pairing with a modular half-twist `q` (KMS) | `+Δ₂` | `q/(−q² + 3q − 1)` | 1.011017 | yes |
 
-Here `Δ₂ = qℏ_q² = (q − 1)²/q` is the corpus step `Δ₊Δ₋` (`QStepIdentities`). The values are listed for
-scale only and are not scored or compared with data.
+`Δ₂ = qℏ_q² = (q − 1)²/q` is the corpus step `Δ₊Δ₋` (`QStepIdentities`). The values are for scale only
+and are not scored or compared with data.
 
-Reading of the table, kept as a reading: taken literally, the corpus mechanism (Frobenius dual) gives
-the bar-invariant weight `Δ₂` *with the dissipative sign*. That is the sign of the `q`-heat equation
-(#11039), and its denominator is the sixth cyclotomic polynomial. The ruled factor is what a positive
-(Haar-type) pairing without modular twist gives, which also explains its all-plus sign. So the
-ruled tower and the dissipative backups are not two arbitrary sign choices. They are the self-pairing
-and the Frobenius pairing of the same jet-up step.
+**What is still assumed (the remaining datum):** that the level-`n` jet-up state has the single NF
+coefficient `ℏ_q^n`, i.e. that the jet coordinate of the step is `ℏ_q` (item 1 makes `q = 1/(1 − ℏ_q)`,
+so the coefficients of `q` in that coordinate are all 1, and item 4 is then exactly the tower). The
+recursive brane tower `A_{n+1} = Sym(Ω¹_{A_n})` carries no `ℏ` grading of its own and states that a
+Frobenius form on `A_n`, `n ≥ 1`, is not required (`def:recursive-brane-tower`). So the weight is
+derived from the pairing **given** the `ℏ_q`-adic jet coordinate; the coordinate itself (versus, e.g.,
+`q − 1` or `h`) is the one open input. In `q − 1` the same argument would give `1/(1 − (q−1)²)`.
 
-**Missing datum, stated exactly:** which bilinear/sesquilinear form realises "Frobenius dual" in
-`A_{n+1} = A_n ⊗ Ω¹(A_n)`. Fixing it fixes the per-level weight and its sign together. The ruled
-choice corresponds to the self-pairing. Changing the tower factor is a master-parameter-class change
-and needs Carl's own tap; nothing here proposes one.
+Changing the tower factor is a master-parameter-class change and needs Carl's own tap; nothing here
+proposes one.
 
 ## 5. Overclaim sites (`qou-b7w0`)
 
@@ -112,15 +125,14 @@ correction), and the dashboard role (3e607223c). Two stale sentences remain in
 ## 6. `qou-6tos`
 
 `N21` (`Q_β(n)` as unit) is retired into U-1 (#11328), and the unit is `m_e/f` times the tower factor.
-What is left of `6tos` is exactly `qou-y3bm`/`qou-mc6a` (data D1, D2 above). Recommendation: close `6tos`
+What is left of `6tos` is exactly `qou-y3bm`/`qou-mc6a` (datum D1 and the jet coordinate of §4). Recommendation: close `6tos`
 as superseded by `y3bm`, with a pointer here. This is left to the beans owner (M5 agreed to close it if
 M4 agrees).
 
 ## 7. Next leads (this thread keeps deriving)
 
-* D2: compute the Frobenius dual of a Kähler 1-form in the corpus's `Ω¹` of the Hecke/`U_q` jet tower
-  (`recursive-brane-tower`) explicitly, at level 1, and read off which pairing the existing definitions
-  already use.
+* Jet coordinate: find the corpus object that fixes the jet coordinate of a brane step as `ℏ_q`
+  (candidates: the backward step `Δ₋` of `QStepIdentities`, the `ℏ`-adic filtration of `U_ℏ`).
 * D1: identify the Laplacian mode of the decay channel from the electron's class (Hopf link, two
   components) and test whether `k = 1` is forced.
 * Parity: test whether any jet grading built from θ-covariant steps (`h`, `1 − q⁻²`) reproduces the

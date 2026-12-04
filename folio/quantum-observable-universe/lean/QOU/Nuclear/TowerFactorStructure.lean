@@ -30,7 +30,12 @@ measured value, no `q₀`, no limit, no `sorry`.
    So after the U-1 ruling the tower factor is the **only** θ-breaking factor in the canonical
    scale; the defect comes from `ℏ_q` itself (`hbar_theta`: `ℏ_{−q} = 1 + q⁻¹`).
 
-Human-readable equivalents of each item are in the audit doc §2.
+7. Pairing (`frobeniusDual_pair_self`): with the corpus Frobenius dual (`def:frobenius-dual-h3`),
+   a state paired with its dual gives the sum of squares of its NF coefficients, so a jet-up step
+   with coefficient `ℏ_q^n` has weight `ℏ_q^{2n}` with the all-plus sign. The bar pairing would
+   give `−Δ₂` (`hbar_mul_bar`); the corpus does not use it.
+
+Human-readable equivalents of each item are in the audit doc §2 and §4.
 -/
 
 set_option autoImplicit false
@@ -128,19 +133,45 @@ theorem towerFactor_not_theta_homogeneous :
 /-! ## The pairing datum: which form pairs a jet-up step with its dual
 
 `prop:jet-tower-convergence` says the weight `ℏ_q²` per level comes from each jet-up step
-"pairing a Kähler form with its Frobenius dual". The weight of the pairing depends on the form:
+"pairing a Kähler form with its Frobenius dual". The corpus defines the Frobenius dual
+(`def:frobenius-dual-h3`) by `⟨K^∨, b_j⟩_F = c_j` for `K = Σ c_j b_j` in NF, with the
+**bilinear** Markov-trace pairing. Then `⟨K^∨, K⟩_F = Σ c_j²` whatever the Gram matrix is
+(`frobeniusDual_pair_self`): a sum of squares of coefficients, never barred. For a level-`n`
+state with the single jet coefficient `ℏ_q^n` this is `ℏ_q^{2n}`, all plus
+(`frobeniusDual_single`, `frobeniusDual_pair_nonneg`). So the corpus's own mechanism gives the
+ruled weight and the ruled sign; it cannot give the dissipative sign.
 
-* **self-pairing** (sesquilinear at real `q`, no twist): `ℏ_q · ℏ_q = ℏ_q²`, the ruled weight;
-* **bar pairing** (the convention-D Frobenius dual of `σ` is `σ⁻¹ = σ − h`, the bar image, so a
-  step of weight `w(q)` meets `w(q⁻¹)`): `ℏ_q · ℏ_{q⁻¹} = −Δ₂` with `Δ₂ = q ℏ_q² = (q−1)²/q`
-  (`hbar_mul_bar`), bar-invariant (`delta2_bar`);
-* the all-plus tower in `Δ₂` (a modular half-twist `q` on the self-pairing gives `+Δ₂`).
-
-Closed forms: self `q²/(2q − 1)`; `+Δ₂`: `q/(−q² + 3q − 1)`; `−Δ₂`: `q/(q² − q + 1)`, the
-sixth cyclotomic polynomial (`tower_delta2_plus`, `tower_delta2_minus`). The ruled factor is the
-self-pairing one; it is the only one of the three that is not bar-invariant
-(`towerFactor_not_bar_invariant`). Which pairing the jet-up step uses is the missing datum.
+For comparison, two pairings the corpus does NOT use:
+* a step `w(q)` met by its **bar image** `w(q⁻¹)` (the dual basis `σ ↦ σ⁻¹` of the symmetrising
+  form `τ(T_w) = δ_{w,1}`): `ℏ_q · ℏ_{q⁻¹} = −Δ₂`, `Δ₂ = q ℏ_q² = (q−1)²/q` (`hbar_mul_bar`),
+  bar-invariant (`delta2_bar`), tower `q/(q² − q + 1)` (`tower_delta2_minus`);
+* a modular half-twist `q` on the self-pairing: `+Δ₂`, tower `q/(−q² + 3q − 1)`
+  (`tower_delta2_plus`).
+The ruled factor is the only one of the three that is not bar-invariant
+(`towerFactor_not_bar_invariant`).
 -/
+
+/-- **The corpus Frobenius dual pairs a state with itself as the sum of squares of its NF
+coefficients.** `φ = ⟨K^∨, ·⟩_F` is any linear functional with `φ(b_j) = c_j`; then
+`φ(K) = Σ c_j²`. No Gram matrix and no bar enter. -/
+theorem frobeniusDual_pair_self {R M ι : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (s : Finset ι) (b : ι → M) (c : ι → R) (φ : M →ₗ[R] R) (hφ : ∀ j ∈ s, φ (b j) = c j) :
+    φ (∑ j ∈ s, c j • b j) = ∑ j ∈ s, c j ^ 2 := by
+  rw [map_sum]
+  refine sum_congr rfl fun j hj => ?_
+  rw [map_smul, hφ j hj, smul_eq_mul, sq]
+
+/-- A level-`n` state with the single jet coefficient `ℏ_q^n` has self-pairing `ℏ_q^{2n}`. -/
+theorem frobeniusDual_single {M : Type*} [AddCommGroup M] [Module K M] (q : K) (n : ℕ) (b : M)
+    (φ : M →ₗ[K] K) (hφ : φ b = hbar q ^ n) :
+    φ (hbar q ^ n • b) = (hbar q ^ 2) ^ n := by
+  rw [map_smul, hφ, smul_eq_mul, ← pow_mul, ← pow_add]; ring_nf
+
+/-- Over an ordered field the self-pairing weight is nonnegative: this mechanism forces the
+all-plus sign. -/
+theorem frobeniusDual_pair_nonneg {L ι : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
+    (s : Finset ι) (c : ι → L) : 0 ≤ ∑ j ∈ s, c j ^ 2 :=
+  sum_nonneg fun j _ => sq_nonneg (c j)
 
 /-- `Δ₂ = q ℏ_q² = (q − 1)²/q`. -/
 def delta2 (q : K) : K := q * hbar q ^ 2
