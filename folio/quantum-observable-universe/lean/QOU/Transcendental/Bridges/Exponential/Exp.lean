@@ -38,6 +38,12 @@ namespace QOU.Transcendental.Bridges.Exponential.Exp
 open QOU.Core.ExpStep QOU.Core.ArchimedeanStep
 open QOU.Transcendental.Realisation.CutRealisation Filter Finset
 
+/-- The divided powers on `ℚ` are the classical ones: `γₖ(x) = xᵏ/k!`. This
+is where the factorial is first inverted (the archimedean layer). -/
+theorem γ_eq (k : ℕ) (x : ℚ) : γ.dpow k x = x ^ k / k.factorial := by
+  rw [DividedPowers.RatAlgebra.dpow_eq_inv_fact_smul _ γ Submodule.mem_top, smul_eq_mul,
+    Ring.inverse_eq_inv', div_eq_mul_inv, mul_comm]
+
 /-- **Bridge.** For rational `x`, `Real.exp x` is the value of the exponential
 cut `expStep x`. -/
 theorem exp_eq_value (x : ℚ) : Real.exp x = value (expStep x) := by
@@ -51,6 +57,9 @@ theorem exp_eq_value (x : ℚ) : Real.exp x = value (expStep x) := by
     funext n
     rw [expStep_realStage]
     push_cast
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [γ_eq]
+    push_cast
     rfl
   rw [h3] at h2
   exact tendsto_nhds_unique h1 h2
@@ -61,11 +70,13 @@ theorem abs_exp_sub_partialSum_le (x : ℚ) {n : ℕ} (hn : 2 * |x| ≤ n) :
     |Real.exp x - ((∑ k ∈ range n, x ^ k / k.factorial : ℚ) : ℝ)|
       ≤ ((2 * |x| ^ n / n.factorial : ℚ) : ℝ) := by
   have h := abs_sub_le_rate (expStep x) n
-  rw [exp_eq_value, ← expStep_realStage]
-  have hr : (expStep x).rate n = 2 * |x| ^ n / n.factorial := by
-    show expRate x n = _
-    exact expRate_of_le x hn
-  rw [← hr]
+  have hs : (∑ k ∈ range n, x ^ k / k.factorial : ℚ) = (expStep x).realStage n := by
+    rw [expStep_realStage]
+    exact Finset.sum_congr rfl fun k _ => (γ_eq k x).symm
+  have hr : (2 * |x| ^ n / n.factorial : ℚ) = (expStep x).rate n := by
+    show _ = expRate x n
+    rw [expRate_of_le x hn, γ_eq, mul_div_assoc]
+  rw [exp_eq_value, hs, hr]
   exact h
 
 end QOU.Transcendental.Bridges.Exponential.Exp
