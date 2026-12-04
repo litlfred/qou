@@ -4,8 +4,8 @@ description: >-
   Keep a finished strangler finished. Use when a commit or PR touches Lean or a
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
-  boundary, generic base ring, MathlibExt namespace, divided powers, Coev
-  routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
+  divided powers, Coev routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -53,6 +53,11 @@ compares against an origin/main that is ahead of HEAD.
   if the file is typed over ℝ/ℂ in substance, it belongs behind the boundary.
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
+- **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the
+  file to Core over a commutative ring (keep names with `export`), re-prove
+  convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
+  per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
+  See `qou-lean-rules` §7e.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
