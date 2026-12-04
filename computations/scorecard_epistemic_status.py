@@ -98,9 +98,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
     # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
     "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
-             "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
-             "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
-             "identity's residual (the 12 would need to be 11.99955)"),
+             "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
+             "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
+             "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -166,18 +166,22 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) "
-                     "(prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) "
-                     "from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology"),
+                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
+                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
+                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
+                     "the 1-loop factor by EmFermionLoopFourTopology"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
-    "alpha_seifert": ("Conditional", SEIFERT, "Conditional/unproved",
-                      "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open"),
+    # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
+    # (Seifert -160 sigma, Witten -3052 sigma); labelled backups, not Conditional.
+    "alpha_seifert": ("Unclassified", SEIFERT, "Conditional/unproved",
+                      "retired backup (owner, 2026-12-04): refuted as an exact formula at -160 sigma; "
+                      "kappa_Seifert = q^8/(Delta_T(2,9) Delta_T(3,5)) kept as mathematics (MMR / torsion term)"),
     "alpha_legacy_cs": ("Unclassified", MASTER_ATLAS, 'obs["alpha_em_inv_cs"]',
-                        "legacy baseline; no corpus artefact classifies it"),
+                        "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; inherits its conditional additive form"),
+                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -321,15 +325,18 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "delta_m_np": ["conj:decay-energy-scale"],
-    "alpha_form_b": ["conj:em-coupling-form-b-additive"],
-    "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
-    "m_mu": ["conj:proton-borromean-assembly"],
+    # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
+    # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
+    "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
+    # row tests the lepton relation.
+    "m_mu": ["conj:muon-lepton-relation"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
     "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
-    "alpha_seifert": ["conj:seifert-gram-jacobian"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],

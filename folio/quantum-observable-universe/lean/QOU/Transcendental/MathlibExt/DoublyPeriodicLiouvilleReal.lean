@@ -12,7 +12,7 @@ set_option autoImplicit false
 Transcendental/analytic companion to `MathlibExt/DoublyPeriodicLiouville.lean`.
 -/
 
-namespace QOU.MathlibExt.DoublyPeriodicLiouville
+namespace DoublyPeriodicLiouville
 
 open Complex Bornology Submodule Module
 
@@ -113,4 +113,4 @@ theorem eq_const_mul_of_entire_ratio {Φ Ψ : ℂ → ℂ} {b : Basis (Fin 2) �
   obtain ⟨c, hc⟩ := ratio_const_of_entire_ratio hr hper
   exact ⟨c, fun z hz => (div_eq_iff hz).mp (hc z)⟩
 
-end QOU.MathlibExt.DoublyPeriodicLiouville
+end DoublyPeriodicLiouville

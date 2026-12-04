@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-math-0611399v4",
     "dir": "library/arxiv-math-0611399v4",
-    "pdf": "library/arxiv-math-0611399v4/arxiv-math-0611399v4.pdf",
-    "stage": "candidates",
-    "pages": 17,
-    "sections": 12,
-    "arxiv": "math/0611399v4"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "$6j$-symbols, hyperbolic structures and the volume conjecture",

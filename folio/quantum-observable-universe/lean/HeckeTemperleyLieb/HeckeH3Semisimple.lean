@@ -4,7 +4,7 @@ import MathlibExt.MatrixSemisimple
 /-!
 # QOU.Machinery.HeckeH3Semisimple — Prop-level semisimplicity of H₃(q)
 
-The corollary unlocked by `QOU.MathlibExt.MatrixSemisimple` (which
+The corollary unlocked by `MatrixSemisimple` (which
 fills the division-ring case of Mathlib's `proof_wanted
 IsSemisimpleRing.matrix`): transferring `IsSemisimpleRing` along the
 explicit rank-3 Wedderburn isomorphism `wedderburn₃` of
@@ -26,7 +26,7 @@ variable {K : Type*} [Field K]
 /-- **H₃(q) is a semisimple ring at every Wenzl-generic parameter
     (sorry-free):** transfer along the explicit Wedderburn isomorphism,
     with the matrix factor supplied by
-    `QOU.MathlibExt.MatrixSemisimple`. -/
+    `MatrixSemisimple`. -/
 theorem isSemisimpleRing_H3A (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
     (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     IsSemisimpleRing (H3A K (q - q⁻¹)) :=
