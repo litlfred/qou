@@ -176,3 +176,25 @@ Negative for the gap. The largest-symmetry rule is decided and census-free, but 
 replacing them, and gives `Q_β = 0`. Flavour (p vs n) cannot come from a symmetry-maximising
 rule; it needs a rule that breaks colour `S₃` down to the `S₂` of uud/udd. Bean `qou-99qc`
 stays open.
+
+---
+
+## 7. CORRECTION (2026-12-04, same day) — the scored element and the Q_β claim
+
+A red-team pass on this thread found two errors in §0, §4 and §6.3. Both were mine.
+
+- **The scored element is not `nuc11_interleaved`.** Since 2026-11-20 the dashboard scores
+  `V³` for **both** nucleons, and the proton/neutron split comes from the flavour weighting of
+  conjecture C1 (`QOU.QBeta.DecayConjectures`, PR #8617): `Q_β = |ε_n − ε_p|·E₀ = 0.3254339287`
+  MeV, conditional on C1–C3, none proved. `nuc11_interleaved` (0.6519 MeV) is unscored history.
+  I took the premise from AGENTS.md, which is stale on this point, and did not check the witness
+  (`per-observable-100x-status.witness.json`, row `Q_beta`).
+- **So prediction 4 and §6.3's "Q_β = 0" are wrong about the scoring path.** `Q_β = 0` holds for
+  the plain trace difference of identical words (`photonPair_trace_n_eq_p`), not for the scored
+  C1 functional. Rule S selects `V³`, which **is** the currently scored element, so its effect on
+  the scored Q_β is **none**: 0.3254 MeV (−58.40 %), still conditional on C1–C3.
+- **What survives.** Rule S is decided and picks `V³`; `|Sym| = 48` vs 12; the census letters are
+  outside the γγ set; maximal symmetry does not derive flavour (flavour still rests on C1).
+- **The 12-crossing bound was unnecessary.** `folio/quantum-observable-universe/lean/QOU/MassTheory/GammaGammaNeutralSelectionAllN.lean` already proves that the neutral photon-term
+  words are exactly `V^k` at every length, so the candidate set is `{V^k}` without a bound.
+  The symmetry comparison itself was only computed for `k ≤ 6`.
