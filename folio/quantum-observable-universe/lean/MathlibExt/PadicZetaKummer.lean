@@ -8,7 +8,7 @@ Fix a prime `p` and an even residue class `i` with `(p − 1) ∤ i`. Along the 
 
 `ζ*(1 − k) = −(1 − p^{k−1}) B_k / k`
 
-satisfy Kummer's congruences (`MathlibExt.KummerAdams.kummerCongruence`, proved for every prime
+satisfy Kummer's congruences (`KummerAdams.kummerCongruence`, proved for every prime
 and every level): if `p^{e−1} ∣ n − n'` then the values agree to `p`-adic order `p^{−e}`
 (`padicNorm_zetaReg_weight_sub_le`). This is a statement about `padicNorm` on `ℚ` and nothing
 else: no topology, no completion.
@@ -28,9 +28,9 @@ Cor. 5.14.
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.Infra.PadicZetaKummer
+namespace PadicZetaKummer
 
-open QOU.Infra.Kummer
+open Kummer
 
 /-- The admissible residue classes: `i ≥ 2` even with `(p − 1) ∤ i`. For `p = 2` the condition
 `(p − 1) ∤ i` is never met, so an admissible class forces `p` odd. -/
@@ -68,7 +68,7 @@ lemma padicNorm_le_of_congrModPow {e : ℕ} {a b : ℚ} (h : CongrModPow p e a b
   rw [hab, padicNorm.div, padicNorm.mul, (padicNorm.int_eq_one_iff d).2 hd, div_one]
   have hn : padicNorm p (n : ℚ) ≤ 1 := padicNorm.of_int n
   have hpe : padicNorm p ((p : ℚ) ^ e) = ((p : ℚ)⁻¹) ^ e :=
-    QOU.Infra.VonStaudt.padicNorm_p_pow e
+    VonStaudt.padicNorm_p_pow e
   rw [hpe]
   calc ((p : ℚ)⁻¹) ^ e * padicNorm p (n : ℚ) ≤ ((p : ℚ)⁻¹) ^ e * 1 :=
         mul_le_mul_of_nonneg_left hn (pow_nonneg (inv_nonneg.2 (Nat.cast_nonneg _)) _)
@@ -80,7 +80,7 @@ theorem padicNorm_zetaReg_weight_sub_le (hi : Admissible p i) {e : ℕ} (he : 1 
     (hdiv : ((p : ℤ) ^ (e - 1)) ∣ ((n : ℤ) - n')) :
     padicNorm p (zetaReg p (weight p i n) - zetaReg p (weight p i n')) ≤ ((p : ℚ)⁻¹) ^ e := by
   apply padicNorm_le_of_congrModPow
-  apply QOU.Infra.KummerAdams.kummerCongruence p e _ _ he (hi.two_le_weight n)
+  apply KummerAdams.kummerCongruence p e _ _ he (hi.two_le_weight n)
     (hi.two_le_weight n') (hi.even_weight n) (hi.even_weight n') (hi.not_dvd_weight n)
   rw [Nat.modEq_iff_dvd]
   have hp1 : 1 ≤ p := hp.out.one_le
@@ -90,4 +90,4 @@ theorem padicNorm_zetaReg_weight_sub_le (hi : Admissible p i) {e : ℕ} (he : 1 
   push_cast [Nat.cast_sub hp1]
   exact mul_dvd_mul_left _ (dvd_neg.2 hdiv)
 
-end QOU.Infra.PadicZetaKummer
+end PadicZetaKummer
