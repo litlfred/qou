@@ -136,7 +136,7 @@ read the proof of them.
 No class, axiom or `sorry` stands in for any of these. They are open **in this
 repository**; per the correction above, they are not open in the literature.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [kimlee2018] Palestine J. Math. 7 (2018), Special Issue I, 11-17, Prop. 3.1
 -/
 

@@ -30,9 +30,13 @@ rank-one model `LaurentModel.laurentModel` shows the restated class has a nonzer
 **The KZ model case is derived, not assumed.** For the 𝔰𝔩₂ Knizhnik–Zamolodchikov connection
 on two points, the `quad` and `shadow_involution` fields are theorems:
 `QOU.Mass.KohnoTwoPoint.kzExchange_quad` and `kzExchange_shadow_involution` (sorry-free; the
-`braid`/`far_comm` fields are vacuous for one generator). For `n ≥ 3` the braid relation needs
-holonomy over configuration space (bean `qou-9634`); and that the substrate connection *is* KZ is
-open (bean `qou-d0qq`). The polynomial `F(σ)` is the eigenvalue relation of the monodromy of a
+`braid`/`far_comm` fields are vacuous for one generator). For every `n` the KZ monodromy satisfies
+the Hecke and braid relations and is conjugate to Jimbo's `Ř` (`KohnoAssembly.kz_conj_jimbo`,
+`kz_conj_jimbo_real`; sorry-free, standard axioms only). A class whose fields are the KZ transport,
+and which implies this one, is `KZGeom.KZMonodromyTower` (`KZMonodromyTower.heckeMonodromy`). It is
+open that the substrate connection *is* KZ (bean `qou-d0qq`: P1–P3 for the aether connection;
+`KZPullbackGeneratorsKZ` at `n = 3`). No scalar-holonomy connection can be it
+(`KZPullbackTrivial.not_of_image_scalar`). The polynomial `F(σ)` is the eigenvalue relation of the monodromy of a
 flat connection; "curvature" in older text means this.
 
 What the file **derives** from the class (sorry-free, unconditional given the instance):
@@ -65,12 +69,15 @@ namespace QOU.Mass
 open QOU.MathlibExt.OcneanuTrace
 
 /-- **Conjecture (Step 2 as monodromy).** For a Markov-trace tower `T : MarkovTrace R A` over a
-commutative ring `R`, with generators `T.g i`, a unit `q : Rˣ`, and a ring map `ε : A →+* B`: the
-generators are the monodromies of the substrate connection around the branch points of the colour
-cubic, so they satisfy the Hecke quadratic with `h = q − q⁻¹` and the braid and far-commutation
-relations of the braid group; and `ε` lies over the specialisation `q ↦ 1`, which makes each shadow
-generator an involution (the Picard–Lefschetz transposition on the two colliding roots,
-`shadow_involution`). -/
+commutative ring `R`, with generators `T.g i`, a unit `q : Rˣ`, and a ring map `ε : A →+* B`:
+**the Hecke presentation of the tower, plus a shadow over `q ↦ 1`.** The fields are the Hecke
+quadratic with `h = q − q⁻¹`, the braid and far-commutation relations, and `ε(q) = 1`. Nothing
+here refers to a connection: the Hecke tower itself inhabits the class (`LaurentModel.laurentModel`),
+and on that instance the shadow sends every generator to `1`, the trivial character, not a
+transposition. The geometric statement, that the generators are monodromies, is the stronger class
+`KZGeom.KZMonodromyTower`, which implies this one. That the classical colour-cubic monodromy is a
+transposition is a separate, numerically measured fact (`colour_cubic_branch_monodromy_probe.py`),
+not a consequence of these fields. -/
 class HeckeMonodromy {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (T : MarkovTrace R A) (q : Rˣ) {B : Type*} [Ring B] (ε : A →+* B) : Prop where
   /-- The Hecke quadratic on every generator, with `h = q − q⁻¹`. -/
@@ -236,7 +243,8 @@ instance laurentModel : HeckeMonodromy tower qU evalOne where
   far_comm := fun _ _ _ => rfl
   shadow_at_one := evalOne_T 1
 
-/-- The model's shadow ring is not zero. -/
+/-- The model's shadow ring `ℤ` is not zero. This is a statement about `ℤ` alone; it does not
+show that `evalOne` is a nonzero map. -/
 theorem shadow_nontrivial : Nontrivial ℤ := inferInstance
 
 end HeckeMonodromy.LaurentModel

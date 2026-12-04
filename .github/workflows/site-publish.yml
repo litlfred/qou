@@ -53,9 +53,14 @@ permissions:
 
 jobs:
   # Hourly, only when main changed (owner, 2026-12-04: "republish main site,
-  # pdf once an hour (if changed)"). A scheduled run compares main's head with
-  # the head of this workflow's last run that got as far as publishing
-  # (success or failure, not cancelled) and stops here when they match.
+  # pdf once an hour (if changed)"). A scheduled run stops here when
+  #   - a preview (a run of this workflow on any other branch) is queued or
+  #     running: the reusable workflow's concurrency group keeps one waiting
+  #     run per repository, so a queued main run would cancel the preview
+  #     (PR 11446's preview was lost twice that way). Main waits an hour.
+  #   - main's head equals the head of the last run whose publish job
+  #     actually ran (success or failure). Runs that stopped here do not
+  #     count, so a skipped hour is picked up by the next one.
   # A dispatch always runs.
   changed:
     runs-on: ubuntu-24.04
@@ -67,29 +72,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           WF: site-publish.yml
-          # Extended regex over changed paths; empty means any change counts.
-          PATHS: ""
         run: |
           set -euo pipefail
           say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
           [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?branch=main&status=completed&per_page=50" \
-            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].head_sha // \"\"")
-          [ -n "$last" ] || { say true "no earlier run: publishing"; exit 0; }
+          api="repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs"
+          for st in queued waiting pending requested in_progress; do
+            p=$(gh api "$api?status=$st&per_page=50" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.head_branch != \"main\")][0] | select(.) | \"\\(.head_branch) (run \\(.id))\"")
+            [ -z "$p" ] || { say false "preview $p is $st: main waits for the next hour so it is not cancelled"; exit 0; }
+          done
+          last=""
+          for id in $(gh api "$api?branch=main&status=completed&per_page=30" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\") | .id"); do
+            ran=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" \
+              --jq '[.jobs[] | select(.name | test("publish$")) | select(.name | test("qa") | not) | select(.conclusion == "success" or .conclusion == "failure")] | length')
+            if [ "$ran" -gt 0 ]; then last=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq .head_sha); break; fi
+          done
+          [ -n "$last" ] || { say true "no earlier publish found: publishing"; exit 0; }
           [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to republish"; exit 0; }
-          [ -n "$PATHS" ] || { say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12}"; exit 0; }
-          files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" --jq '.files[].filename' 2>/dev/null) \
-            || { say true "cannot compare ${last:0:12}...${GITHUB_SHA:0:12}: publishing"; exit 0; }
-          n=$(printf '%s\n' "$files" | grep -c . || true)
-          if [ "$n" -ge 300 ] || printf '%s\n' "$files" | grep -Eq "$PATHS"; then
-            say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12} and touched the watched paths"
-          else
-            say false "main moved, but none of $n changed file(s) is a watched path"
-          fi
+          say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12}"
 
   publish:
     needs: changed
     if: needs.changed.outputs.run == 'true'
-    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@700921f6b5babb4b3809d5e9f136eb73b52989f2 # index.lock.json
+    uses: litlfred/cat-harness-tools/.github/workflows/folio-site-publish.yml@0d2ce3829c8c0037f62a5a87f7b88295bca65ebf # index.lock.json
     with:
       plan: ${{ inputs.plan == true }}
