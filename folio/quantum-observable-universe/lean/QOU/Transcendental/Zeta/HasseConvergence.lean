@@ -3,6 +3,9 @@ import QOU.Transcendental.Zeta.HasseNegativeIntegers
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.Complex.LocallyUniformLimit
+import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # Convergence of the Hasse–Sondow series, and its value
@@ -25,12 +28,18 @@ algebraic fact in `MathlibExt.HasseNewtonZeta`: `e^t(1 − e^t)^n ∈ (t^n)`.
 * `hasSum_hasse_zeta`: for `Re s > 1` the series sums to `(1 − 2^{1−s}) ζ(s)`. Proof: sum the
   kernels under the Mellin integral to get `e^{−t}/(1 + e^{−t})`, whose Mellin transform is
   `Γ(s) Σ_k (−1)^k (k+1)^{−s}` (Dirichlet `η`), and `η = (1 − 2^{1−s}) ζ`.
+* `delta_succ_sub_one`: the shift recurrence `Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)`,
+  from `(k+1) C(n,k) = (n+1) C(n,k) − n C(n−1,k)`.
+* `norm_delta_sub_nat_le`: `‖Δ_n(t − i)‖ ≤ 2^i Γ(Re t)/‖Γ(t)‖ (n+1)^i` for `Re t > 0`, so
+  `Δ_n(s)` grows at most polynomially in `n` for every `s`.
+* `hasseConvergesEverywhere`: the series converges absolutely for every `s ∈ ℂ`.
+* `differentiable_hasse`: its sum is entire (locally uniform bounds on compact balls).
+* `hasseZetaIdentity`: it equals `(1 − 2^{1−s}) ζ(s)` for every `s ≠ 1`, by the identity
+  principle on the connected set `ℂ \ {1}`.
 
-**Still open here, named as Props with citations:** convergence for every `s`
-(`HasseConvergesEverywhere`), and the identity for all `s ≠ 1` (`HasseZetaIdentity`). The second
-follows from the first by analytic continuation. For `Re s ≤ 0`, `s ∉ −ℕ`, the Mellin bound
-is unavailable, and the proof needs a Nörlund–Rice contour estimate showing that `Δ_n(s)` grows
-subexponentially in `n`.
+The step from `Re s > 0` to all of `ℂ` uses only the binomial recurrence, not a Nörlund–Rice
+contour estimate. The analytic input is the Mellin bound at `Re s > 0` and the uniqueness of
+holomorphic continuation.
 -/
 
 namespace QOU.Transcendental.Zeta.HasseConvergence
@@ -301,18 +310,193 @@ theorem hasSum_hasse_zeta {s : ℂ} (hs : 1 < s.re) :
   · funext n; field_simp
   · field_simp
 
-/-! ## What remains: named statements with citations -/
+/-! ## The full statements (both proved below) -/
 
 /-- **Hasse (1930), Sondow (1994)**: the Hasse series converges for every complex `s`.
-Proved here for `Re s > 0` (`summable_hasse`) and at `s = −m` (`hasSum_hasse_neg_nat`). -/
+Proved below as `hasseConvergesEverywhere`. -/
 def HasseConvergesEverywhere : Prop :=
   ∀ s : ℂ, Summable fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s
 
 /-- **Hasse (1930), Sondow (1994)**: the Hasse series sums to `(1 − 2^{1−s}) ζ(s)` for all
-`s ≠ 1`. Proved here for `Re s > 1` (`hasSum_hasse_zeta`) and at `s = −m`
-(`hasSum_hasse_neg_nat`). -/
+`s ≠ 1`. Proved below as `hasseZetaIdentity`. -/
 def HasseZetaIdentity : Prop :=
   ∀ s : ℂ, s ≠ 1 → HasSum (fun n : ℕ => (1 / 2 : ℂ) ^ (n + 1) * delta n s)
     ((1 - 2 ^ (1 - s)) * riemannZeta s)
+
+
+/-! ## Convergence for every `s`: a three-term recurrence in `s ↦ s − 1`
+
+Multiplying `(k+1)^{−s}` by `k+1` shifts `s` to `s − 1`. On binomial coefficients,
+`(k+1) C(n,k) = (n+1) C(n,k) − n C(n−1,k)`, so
+`Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)` (`delta_succ_sub_one`). Starting from the uniform
+bound for `Re s > 0`, each step down costs one factor of `n + 1`:
+`‖Δ_n(s − i)‖ ≤ 2^i Γ(Re s)/‖Γ(s)‖ · (n+1)^i` (`norm_delta_sub_nat_le`). Polynomial growth
+against `2^{−n}` gives convergence everywhere. No contour integral is needed. -/
+
+theorem delta_zero (s : ℂ) : delta 0 s = 1 := by simp [delta]
+
+/-- **The shift recurrence**: `Δ_{m+1}(s − 1) = (m+2) Δ_{m+1}(s) − (m+1) Δ_m(s)`. -/
+theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
+    delta (m + 1) (s - 1) = (m + 2 : ℂ) * delta (m + 1) s - (m + 1 : ℂ) * delta m s := by
+  have hB : (m + 1 : ℂ) * delta m s = ∑ k ∈ range (m + 1 + 1),
+      (m + 1 : ℂ) * ((-1 : ℂ) ^ k * (m.choose k : ℂ) * ((k : ℂ) + 1) ^ (-s)) := by
+    rw [Finset.sum_range_succ, Nat.choose_succ_self, delta, Finset.mul_sum]; simp
+  rw [hB, delta, delta, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun k hk => ?_
+  have hk' : k ≤ m + 1 := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
+  have hc : (m.choose k : ℂ) * (m + 1) = ((m + 1).choose k : ℂ) * ((m + 1 : ℂ) - k) := by
+    have := congrArg (fun x : ℕ => (x : ℂ)) (Nat.choose_mul_succ_eq m k)
+    push_cast [Nat.cast_sub hk'] at this; exact this
+  have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+  have hp : ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s) := by
+    rw [show -(s - 1) = 1 + -s by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
+  rw [hp]
+  linear_combination ((-1 : ℂ) ^ k * ((k : ℂ) + 1) ^ (-s)) * hc
+
+/-- One step down in `s` costs one factor of `n + 1`. -/
+theorem norm_delta_sub_one_le {t : ℂ} {C : ℝ} {i : ℕ}
+    (h : ∀ m : ℕ, ‖delta m t‖ ≤ C * ((m : ℝ) + 1) ^ i) (n : ℕ) :
+    ‖delta n (t - 1)‖ ≤ 2 * C * ((n : ℝ) + 1) ^ (i + 1) := by
+  have hC : 1 ≤ C := by simpa [delta_zero] using h 0
+  rcases n with _ | m
+  · simp [delta_zero]; linarith
+  · rw [delta_succ_sub_one]
+    have h1 := h (m + 1)
+    have h2 := h m
+    push_cast at h1 ⊢
+    have hm : ((m : ℝ) + 1) ^ i ≤ ((m : ℝ) + 1 + 1) ^ i :=
+      pow_le_pow_left₀ (by positivity) (by linarith) i
+    calc ‖(m + 2 : ℂ) * delta (m + 1) t - (m + 1 : ℂ) * delta m t‖
+        ≤ ‖(m + 2 : ℂ)‖ * ‖delta (m + 1) t‖ + ‖(m + 1 : ℂ)‖ * ‖delta m t‖ := by
+          rw [← norm_mul, ← norm_mul]; exact norm_sub_le _ _
+      _ ≤ ((m : ℝ) + 2) * (C * ((m : ℝ) + 1 + 1) ^ i) + ((m : ℝ) + 1) * (C * ((m : ℝ) + 1) ^ i) := by
+          have e1 : ‖(m + 2 : ℂ)‖ = (m : ℝ) + 2 := by
+            rw [show (m + 2 : ℂ) = ((m + 2 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
+            push_cast; ring
+          have e2 : ‖(m + 1 : ℂ)‖ = (m : ℝ) + 1 := by
+            rw [show (m + 1 : ℂ) = ((m + 1 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
+            push_cast; ring
+          rw [e1, e2]
+          gcongr
+      _ ≤ 2 * C * ((m : ℝ) + 1 + 1) ^ (i + 1) := by
+          rw [pow_succ]
+          have hC0 : 0 ≤ C := by linarith
+          nlinarith [mul_le_mul_of_nonneg_left hm (show 0 ≤ C * ((m : ℝ) + 1) by positivity),
+            pow_nonneg (show (0 : ℝ) ≤ (m : ℝ) + 1 + 1 by positivity) i]
+
+/-- The constant `Γ(Re t)/‖Γ(t)‖` of the uniform bound. -/
+noncomputable def gammaRatio (t : ℂ) : ℝ := Real.Gamma t.re / ‖Complex.Gamma t‖
+
+/-- **Polynomial growth of the forward differences**: for `Re t > 0` and every `i`,
+`‖Δ_n(t − i)‖ ≤ 2^i Γ(Re t)/‖Γ(t)‖ · (n+1)^i`. -/
+theorem norm_delta_sub_nat_le {t : ℂ} (ht : 0 < t.re) (i : ℕ) (n : ℕ) :
+    ‖delta n (t - i)‖ ≤ 2 ^ i * gammaRatio t * ((n : ℝ) + 1) ^ i := by
+  induction i generalizing n with
+  | zero => simpa [gammaRatio] using norm_delta_le n ht
+  | succ i ih =>
+    have := norm_delta_sub_one_le (t := t - i) (C := 2 ^ i * gammaRatio t) ih n
+    rw [show t - ((i + 1 : ℕ) : ℂ) = t - i - 1 by push_cast; ring, pow_succ]
+    linarith
+
+/-- The majorant `2^{−n−1} A (n+1)^i` is summable. -/
+theorem summable_majorant (A : ℝ) (i : ℕ) :
+    Summable fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * (A * ((n : ℝ) + 1) ^ i) := by
+  have h := (summable_nat_add_iff 1).2
+    (summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) i (r := 1 / 2) (by norm_num))
+  refine (h.mul_left A).congr fun n => ?_
+  push_cast; ring
+
+/-- **The Hasse–Sondow series converges absolutely for every complex `s`.** -/
+theorem summable_norm_hasse (s : ℂ) :
+    Summable fun n : ℕ => ‖(1 / 2 : ℂ) ^ (n + 1) * delta n s‖ := by
+  obtain ⟨i, hi⟩ := exists_nat_gt (-s.re)
+  have ht : 0 < (s + i).re := by simp; linarith
+  refine (summable_majorant (2 ^ i * gammaRatio (s + i)) i).of_nonneg_of_le
+    (fun _ => norm_nonneg _) fun n => ?_
+  rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
+  have := norm_delta_sub_nat_le ht i n
+  rw [add_sub_cancel_right] at this
+  exact mul_le_mul_of_nonneg_left this (by positivity)
+
+theorem hasseConvergesEverywhere : HasseConvergesEverywhere := fun s =>
+  (summable_norm_hasse s).of_norm
+
+/-! ## The identity for all `s ≠ 1`, by analytic continuation -/
+
+theorem differentiable_delta (n : ℕ) : Differentiable ℂ (delta n) := by
+  unfold delta
+  refine Differentiable.fun_sum fun k _ => (differentiable_const _).mul
+    (differentiable_id.neg.const_cpow (Or.inl ?_))
+  norm_cast
+
+theorem continuousOn_gammaRatio : ContinuousOn gammaRatio {t : ℂ | 0 < t.re} := by
+  intro t ht
+  have ht : 0 < t.re := ht
+  have hR : ContinuousAt (fun t : ℂ => Real.Gamma t.re) t :=
+    ((Real.differentiableAt_Gamma fun m => by
+      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+      linarith).continuousAt).comp Complex.continuous_re.continuousAt
+  have hC : ContinuousAt (fun t : ℂ => ‖Complex.Gamma t‖) t :=
+    (Complex.differentiableAt_Gamma t fun m h => by
+      have := congrArg Complex.re h; simp at this
+      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+      linarith).continuousAt.norm
+  exact (hR.div hC (norm_ne_zero_iff.2 (Complex.Gamma_ne_zero_of_re_pos ht))).continuousWithinAt
+
+/-- The Hasse sum is an entire function. -/
+theorem differentiable_hasse :
+    Differentiable ℂ fun s => ∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s := by
+  intro s₀
+  obtain ⟨i, hi⟩ := exists_nat_gt (1 - s₀.re)
+  set c : ℂ := s₀ + i
+  have hK : Metric.closedBall c (1 / 2) ⊆ {t : ℂ | 0 < t.re} := fun t ht => by
+    have h1 := Complex.abs_re_le_norm (t - c)
+    rw [← dist_eq_norm] at h1
+    have h2 : dist t c ≤ 1 / 2 := ht
+    have hc : c.re = s₀.re + i := by simp [c]
+    simp only [Set.mem_setOf_eq, Complex.sub_re] at h1 ⊢
+    rw [abs_le] at h1
+    linarith [h1.1]
+  obtain ⟨A, hA⟩ := (isCompact_closedBall c (1 / 2)).exists_bound_of_continuousOn
+    (continuousOn_gammaRatio.mono hK)
+  have hU : DifferentiableOn ℂ (fun s => ∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s)
+      (Metric.ball s₀ (1 / 2)) := by
+    refine Complex.differentiableOn_tsum_of_summable_norm (summable_majorant (2 ^ i * A) i)
+      (fun n => ((differentiable_delta n).const_mul _).differentiableOn) Metric.isOpen_ball
+      fun n w hw => ?_
+    have hwK : w + i ∈ Metric.closedBall c (1 / 2) := by
+      rw [Metric.mem_closedBall, dist_add_right]; exact le_of_lt hw
+    have hpos : 0 < (w + i).re := hK hwK
+    have hb := norm_delta_sub_nat_le hpos i n
+    rw [add_sub_cancel_right] at hb
+    have hg : gammaRatio (w + i) ≤ A := (le_abs_self _).trans (by simpa using hA _ hwK)
+    rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
+    refine mul_le_mul_of_nonneg_left (hb.trans ?_) (by positivity)
+    gcongr
+  exact hU.differentiableAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self (by norm_num)))
+
+/-- **Hasse (1930), Sondow (1994)**: for every `s ≠ 1`,
+`Σ_n 2^{−n−1} Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s} = (1 − 2^{1−s}) ζ(s)`. Both sides are
+holomorphic on `ℂ \ {1}`, which is connected, and they agree for `Re s > 1`. -/
+theorem hasseZetaIdentity : HasseZetaIdentity := by
+  intro s hs
+  have hU : IsPreconnected ({1}ᶜ : Set ℂ) :=
+    (isConnected_compl_singleton_of_one_lt_rank (by simp) _).isPreconnected
+  have hopen : IsOpen ({1}ᶜ : Set ℂ) := isOpen_compl_singleton
+  have hf : AnalyticOnNhd ℂ (fun s => ∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s) {1}ᶜ :=
+    differentiable_hasse.differentiableOn.analyticOnNhd hopen
+  have hg : AnalyticOnNhd ℂ (fun s => (1 - 2 ^ (1 - s)) * riemannZeta s) {1}ᶜ := by
+    refine DifferentiableOn.analyticOnNhd (fun z hz => ?_) hopen
+    exact ((differentiableAt_const _).sub ((differentiableAt_const _).sub
+      differentiableAt_id |>.const_cpow (Or.inl two_ne_zero))).mul
+      (differentiableAt_riemannZeta hz) |>.differentiableWithinAt
+  have hev : (fun s => ∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s) =ᶠ[nhds (2 : ℂ)]
+      fun s => (1 - 2 ^ (1 - s)) * riemannZeta s := by
+    have : {s : ℂ | 1 < s.re} ∈ nhds (2 : ℂ) :=
+      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by norm_num)
+    filter_upwards [this] with z hz using (hasSum_hasse_zeta hz).tsum_eq
+  have := hf.eqOn_of_preconnected_of_eventuallyEq hg hU (by norm_num) hev hs
+  rw [← this]
+  exact (hasseConvergesEverywhere s).hasSum
 
 end QOU.Transcendental.Zeta.HasseConvergence
