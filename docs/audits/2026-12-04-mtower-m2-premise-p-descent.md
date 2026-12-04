@@ -86,3 +86,24 @@ mass-theory.ts.
 - The noncommutative case of lem:descent (connection restriction) is open; the telescoping uses it.
 - Whether the transient parts of the actual mass integrand are traceless (needs the jet integrands).
 - P+ itself, and the orientation, remain adopted.
+
+## 4. P+ has a ring-level twin with no order and no archimedean step
+
+Lean `QOU/MassTheory/MTower/SlotStatisticTAdic.lean` (any commutative ring; no sorry).
+
+Put t = q⁻¹ (q > 1 is the t-adic regime). From E(q²x) = (1 + qx)E(x) and B(q²x)(1 − qx) = B(x),
+with P_n = ∏_{k≤n}(1 − t^{2k}):
+- `excl_coeff`: e_n P_n = t^{n²} e_0; `bos_coeff`: b_n P_n = tⁿ b_0.
+- At the fugacity x = q = 1/K₀: `excl_term_at_q` e_{n+1} q^{n+1} P_{n+1} = t^{(n+1)n} e_0, while
+  `bos_term_at_q` b_n qⁿ P_n = b_0 for every n.
+- `levelProd_constantCoeff`: P_n is a unit of ℤ⟦t⟧ (constant coefficient 1). So the bosonic terms at
+  x = q keep constant coefficient b_0 and do not tend to 0: the bosonic series diverges t-adically at
+  x = q. The exclusion terms have order ≥ n(n−1), so the exclusion series converges there, and at
+  every x = q^d.
+
+The t-adic radius of B is |q|, the same point as its first archimedean pole. So principle 5 can be
+replaced by a ring statement: **(T) the slot series converges at every fugacity of the base ring
+ℤ[q, q⁻¹], in the t-adic topology.** (T) needs no ordering and no archimedean step, and fits the
+MassInRing ruling (mass valued in the ring) and the base-ring strangler. It is still a principle,
+not a derivation from the axioms: a word whose fugacity has t-adic valuation ≤ −1 would make (T)
+a consequence of ring-valued masses, and no such word has been exhibited (not checked).
