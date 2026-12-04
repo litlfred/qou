@@ -112,7 +112,13 @@ Blocked on user. _(thread to update)_
 Blocked on user. _(thread to update)_
 
 ### Ingest Miller's law sources into skills — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9
-Waiting on user: triage of 208 flagged places. _(thread to update)_
+- **Purpose:** apply Miller's law (chunk capacity: target 3 to 5 groups, warn above 7) to UI, SDLC, classification, outlines, overviews, API reference, decision cards, QA reports and charts, as skills, processes and tools in the KG, from ingested and verified sources.
+- **Status:** done and merged. cat-harness #1462 (chunk-capacity methodology, skill, I/O contracts, Tool node, 25 recorded sources, required "show the mockup" step, clean-mockup rule), cat-harness #1470 (regenerated the 25 manifest.jsonld), cat-harness-tools #2616 (`check:chunk-capacity`, report-only) and #2623 (precheck runs the per-entry library sibling check), folio-assistant-core #936 (data-viz rules).
+- **Open PRs:** none. **Branches:** cat-harness `claude/project-thread-dgb71m`, `claude/ui-library-jsonld-regen-20261204`; cat-harness-tools `claude/library-sibling-precheck-20261204` (all merged).
+- **Beans:** epic `folio-assistant-mpi3` with children igt9, 6ldt, yu7c, sou2, 2cyi, gwm4, njpy, pw6c, 5xly, 8hsl, gg1j, zoxb, akz1, n1zq, and k7rq (wire chunk-capacity into the BPMN tasks that group, compare or report; group 4, reports, is owned by the QA-page thread cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi).
+- **Waiting on user:** triage of the 208 places `check:chunk-capacity` flagged in cat-harness (group, exempt or leave), and whether the thread can be closed.
+- **Next step:** after triage, per-layer threads land bean k7rq's skill links in their BPMNs.
+- **Updated:** 2026-12-04T15:15Z
 
 ### Add QA check for skill I/O contracts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRWSNNg8BTz4ki6QWTP1PdY
 Blocked on user. _(thread to update)_
