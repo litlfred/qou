@@ -355,5 +355,7 @@
    6
   ]
  ],
- "seconds": 42.7
+ "durationSeconds": 30.0,
+ "q0Anchor": "proton",
+ "q0AnchorReason": "sign tests at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
 }

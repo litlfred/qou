@@ -221,6 +221,8 @@ try:
                     w = w / (3 + 4 * q**2 * (q**2 - 1) / ((q**4 + 1) * (q**2 + 1)))
                 return w - mp_me
 
+            # reference-literal-intentional: Newton starting guess for findroot, not a q0 value;
+            # the root is the proton-pinned q0 whatever seed lands in its basin.
             q = _mp.findroot(_resid, _mp.mpf("1.0633633" if _SHADOW_DERIVED_WE else "1.10997858"))
             _mp.mp.dps = max(prev, dps)
             return +q
@@ -277,6 +279,8 @@ try:
             mp_me = _mp.mpf(MASS_RATIO_P_E_STR)
             q = _mp.findroot(
                 lambda x: _proton_identity_residual(x, vol, mp_me, True),
+                # reference-literal-intentional: Newton starting guess, not a q0 value;
+                # the root is the proton-pinned q0 whatever seed lands in its basin.
                 _mp.mpf("1.10997859"),
             )
             _mp.mp.dps = max(prev, dps)
