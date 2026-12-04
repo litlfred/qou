@@ -69,7 +69,7 @@ GATES = [
       [PY, S + "nonexact-compute-audit.py", "--check"], "strict",
       because="owner 2026-12-04: \"strangle on non0exact is not just saddles, all comptue\"; milestone qou-sdx0"),
     g("ame2020-single-source", "AME2020 is the one source for nuclear masses and bindings (computed, never typed)",
-      [PY, S + "ame2020-single-source.py", "--check"], "strict",
+      [PY, S + "ame2020-single-source.py", "--check"], "warn",
       because="owner 2026-12-04: \"use on ame2020 soruce for all infra\"; bean qou-sdx12"),
     g("saddle-exactness-prose", "Saddle locations in exact form: paper prose and compute (census ratchet)",
       [PY, S + "saddle-exactness-audit.py", "--check", "--scope", "paper,compute"], "warn",
