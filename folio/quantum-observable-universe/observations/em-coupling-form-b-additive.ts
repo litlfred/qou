@@ -1,0 +1,13 @@
+import { conjecture } from "../../schema/builders";
+
+/**
+ * Hypothesis behind a conditional row of the accuracy scorecard (owner, 2026-12-04:
+ * "condtional needs conjecture in a paper and llinked in things like accuracy dashboard").
+ * Axiomatised as a content-bearing Lean class with no instance.
+ */
+export default conjecture({
+  label: "conj:em-coupling-form-b-additive",
+  title: "Additive Form-B assembly of the fine-structure constant",
+  lean: { ref: "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass" },
+  tags: ["alpha-em"],
+});
