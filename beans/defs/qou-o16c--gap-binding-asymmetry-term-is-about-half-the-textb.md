@@ -1,13 +1,16 @@
 ---
 # qou-o16c
 title: 'GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-04T06:50:21Z
+updated_at: 2026-12-04T10:05:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
 
 ## 2026-12-04 light-band finding (PR #11229)
 Light band (A<=16) +17.3% is the asymmetry defect: |N-Z|<=1 rows are -8.2% (underbound), |N-Z|>=2 rows +28.8%. Model isobar slope ~1/3 of needed; like-nucleon edges (0.788 x pn) carry the surplus (post hoc: like=0 gives -4.6%, diagnostic only). Pairing part: odd-odd far rows +62%. Audit docs/audits/2026-12-04-light-band-overbinding.md.
+
+## 2026-12-04 Pauli-ladder result (PR #11262, issue #11261)
+Residual split: missing isobar curvature 8.30 MeV per (N-Z)^2/A (model 10.96 of 19.26); model has no odd-even staggering. Pauli filling of a spin-paired ladder (Lean PauliLadderSymmetry.lean, Derived) with Fermi-gas spacing at the corpus radius-law density (Reading; radius law underived) gives a_kin = (9pi/8)^(2/3) m_pi^2/(6 m_N) = 8.025 MeV -> remaining curvature 0.28; mean-field odd-even A*(D3e-D3o) predicted 32.1, measured 31.6/35.5. Pairing gap at odd centres NOT derived (needs G). Q_beta- median 176% -> 68%. Total binding worse (29.7 -> 32.6%) because of qou-h1e0. Nothing wired; wiring needs a Lean conjecture class + owner call. Audit docs/audits/2026-12-04-pauli-ladder-asymmetry-and-odd-even.md.
