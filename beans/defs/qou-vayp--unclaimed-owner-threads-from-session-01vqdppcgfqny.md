@@ -1,10 +1,10 @@
 ---
 # qou-vayp
 title: 'Unclaimed owner threads from session_01VQDpPcGfQnYtGnKTekPURH: intro fast-pass, observer intent/Out(A), test particles'
-status: todo
+status: completed
 type: task
 created_at: 2026-12-04T17:45:27Z
-updated_at: 2026-12-04T21:30:00Z
+updated_at: 2026-12-04T23:06:00Z
 ---
 
 Owner raised these in session_01VQDpPcGfQnYtGnKTekPURH (2026-11-25..27); that session never ran them (child spawns were refused). Knot VC (qou-yvgk, qou-pc7n), dilog/Bloch (qou-eao2) and Lawvere squeeze (qou-rc4t) were taken by other sessions and are NOT in scope here.
@@ -16,3 +16,4 @@ Source text: the owner's chat gist is on litlfred/qou-private branch claude/clev
 
 2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Item 2 (Intent defects) and item 3 (test particles) were already done on main: docs/audits/2026-11-27-observer-intent-outer-automorphisms.md, QOU/Core/HeckeGoldmanIwahori.lean, QOU/Core/IntentHolonomy.lean, def:observation now an intent (w_p, delta q_p) with w_p in h W_1, Intent.lean imported by QOU.lean. Item 1: owner card 18:21Z 'Fix q0 wording, draft the rest'. Intro already reads the proton pin; two Physical Observations sentences fixed in PR #11440. Abstract source non-empty. Structural proposals on a second card. Not touched: def:three-calibration-discipline still defines ideal CAL-2 via m_mu/m_e (core definition, owner's own call).
 PR #11440 (q0 wording) merged 2026-12-04. Second card: owner chose 'Worked miniature only', drafted as PR #11446 (Hopf link from braid word to number; braid figure generated from the word, per owner 'need figure of braids'). Held for owner review. Close when #11446 merges.
+PR #11446 merged 2026-12-04 23:05Z on the owner's 'Merge'. Closed. Still owner-only, not done here: def:three-calibration-discipline (ideal CAL-2 via m_mu/m_e).
