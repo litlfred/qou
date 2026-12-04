@@ -486,9 +486,53 @@ def precompute_complex_for_a(
         if (x % 2, y % 2, z % 2) not in ((0, 0, 0), (1, 1, 0))
     ]
 
+    # Grouped structure for `eval_nuclide_3d` (exact integer counting): every cap is a
+    # function of vertex degrees only, `cap_v = min(1, 3 / deg)`, so a simplex's cap is fixed
+    # by the sorted tuple of its vertices' effective degrees `max(3, deg)`. Summing integer
+    # multiplicities per tuple, then multiplying once by the cap, is the same sum as the
+    # per-simplex loop of `eval_nuclide_3d_reference`.
+    eff = [max(3, deg[i]) for i in range(a_val)]
+    cap_of_deg = {d: min(one, three / mp.mpf(d)) for d in set(eff)}
+    edge_key_val: dict[tuple, mp.mpf] = {}
+    for u, v in edges:
+        key = tuple(sorted((eff[u], eff[v])))
+        if key not in edge_key_val:
+            edge_key_val[key] = mp.sqrt(cap_of_deg[key[0]] * cap_of_deg[key[1]])
+    tri_key_val: dict[tuple, mp.mpf] = {}
+    for i, j, k in triangles:
+        key = tuple(sorted((eff[i], eff[j], eff[k])))
+        if key not in tri_key_val:
+            tri_key_val[key] = (cap_of_deg[key[0]] * cap_of_deg[key[1]] * cap_of_deg[key[2]]) ** (one / three)
+    tet_key_val: dict[tuple, mp.mpf] = {}
+    for i, j, k, m in tetrahedra:
+        key = tuple(sorted((eff[i], eff[j], eff[k], eff[m])))
+        if key not in tet_key_val:
+            tet_key_val[key] = (
+                cap_of_deg[key[0]] * cap_of_deg[key[1]] * cap_of_deg[key[2]] * cap_of_deg[key[3]]
+            ) ** (one / four)
+    grouped = {
+        "edges": [(u, v, tuple(sorted((eff[u], eff[v])))) for u, v in edges],
+        "tris": [(i, j, k, tuple(sorted((eff[i], eff[j], eff[k])))) for i, j, k in triangles],
+        "tets": [
+            (i, j, k, m, tuple(sorted((eff[i], eff[j], eff[k], eff[m]))))
+            for i, j, k, m in tetrahedra
+        ],
+        "hinges": [
+            (t1, t2, tuple(sorted((eff[u], eff[v]))))
+            for (u, v), tlist in edge_tets.items()
+            if len(tlist) >= 2
+            for idx1, t1 in enumerate(tlist)
+            for t2 in tlist[idx1 + 1:]
+        ],
+        "edge_val": edge_key_val,
+        "tri_val": tri_key_val,
+        "tet_val": tet_key_val,
+    }
+
     return {
         "A": a_val,
         "pts": pts,
+        "grouped": grouped,
         "edges": edges,
         "E": len(edges),
         "F": len(triangles),
@@ -523,6 +567,112 @@ def assign_wigner_isospin(comp: dict, z_val: int) -> list[bool]:
 
 
 def eval_nuclide_3d(
+    comp: dict,
+    z_val: int,
+    b_pair: mp.mpf,
+    w_like_ratio: mp.mpf,
+    rho_q1: mp.mpf,
+    eta_tv: mp.mpf,
+    e_coul_beta: mp.mpf,
+    e_coul_cas: mp.mpf,
+    fullword_ratio: dict[int, mp.mpf] | None = None,
+) -> dict[str, mp.mpf | int]:
+    """Grouped form of `eval_nuclide_3d_reference`: the same five sums, counted exactly.
+
+    Each simplex weight is (cap of its degree tuple) x (a constant), and each Coulomb term is
+    `sqrt(2 / d2)` for an integer `d2`. So every sum is `sum_key count(key) * value(key)` with
+    integer counts gathered in Python ints and one mpf multiply per distinct key, instead of
+    one mpf multiply-add per simplex or proton pair. The value is the same sum; only the
+    order of floating additions changes (agreement is checked in `main`).
+    """
+    a_val = comp["A"]
+    grp = comp["grouped"]
+    is_p = assign_wigner_isospin(comp, z_val)
+    cnt_pn: dict[tuple, int] = {}
+    cnt_like: dict[tuple, int] = {}
+    n_pn_edges = 0
+    for u, v, key in grp["edges"]:
+        if is_p[u] != is_p[v]:
+            n_pn_edges += 1
+            cnt_pn[key] = cnt_pn.get(key, 0) + 1
+        else:
+            cnt_like[key] = cnt_like.get(key, 0) + 1
+    ev = grp["edge_val"]
+    e_sum = b_pair * mp.fsum(c * ev[k] for k, c in cnt_pn.items()) + (
+        b_pair * w_like_ratio
+    ) * mp.fsum(c * ev[k] for k, c in cnt_like.items())
+
+    cnt_f: dict[tuple, int] = {}
+    n_active_faces = 0
+    for i, j, k, key in grp["tris"]:
+        if int(is_p[i]) + int(is_p[j]) + int(is_p[k]) in (1, 2):
+            n_active_faces += 1
+            cnt_f[key] = cnt_f.get(key, 0) + 1
+    f_sum = (b_pair * rho_q1) * mp.fsum(c * grp["tri_val"][k] for k, c in cnt_f.items())
+
+    cnt_t: dict[tuple, int] = {}
+    n_alpha_tets = 0
+    for i, j, k, m, key in grp["tets"]:
+        if int(is_p[i]) + int(is_p[j]) + int(is_p[k]) + int(is_p[m]) == 2:
+            n_alpha_tets += 1
+            cnt_t[key] = cnt_t.get(key, 0) + 1
+    w_tet = b_pair * (rho_q1**2)
+    t_sum = w_tet * mp.fsum(c * grp["tet_val"][k] for k, c in cnt_t.items())
+
+    cnt_h: dict[tuple, int] = {}
+    n_active_hinges = 0
+    for t1, t2, key in grp["hinges"]:
+        if (
+            int(is_p[t1[0]]) + int(is_p[t1[1]]) + int(is_p[t1[2]]) + int(is_p[t1[3]]) == 2
+            and int(is_p[t2[0]]) + int(is_p[t2[1]]) + int(is_p[t2[2]]) + int(is_p[t2[3]]) == 2
+        ):
+            n_active_hinges += 1
+            cnt_h[key] = cnt_h.get(key, 0) + 1
+    h_sum = (w_tet * eta_tv) * mp.fsum(c * ev[k] for k, c in cnt_h.items())
+
+    # Coulomb: count proton pairs per integer squared distance d2.
+    pts = comp["pts"]
+    p_pts = [pts[idx] for idx in range(a_val) if is_p[idx]]
+    cnt_d2: dict[int, int] = {}
+    for ii in range(len(p_pts)):
+        xi, yi, zi = p_pts[ii]
+        for jj in range(ii + 1, len(p_pts)):
+            xj, yj, zj = p_pts[jj]
+            d2 = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
+            cnt_d2[d2] = cnt_d2.get(d2, 0) + 1
+    two = mp.mpf(2)
+    coul_geom = mp.fsum(c * mp.sqrt(two / mp.mpf(d2)) for d2, c in cnt_d2.items())
+
+    b_strong = e_sum + f_sum + t_sum + h_sum
+    b_strong_no_hinge = e_sum + f_sum + t_sum
+    strong_source = "graph"
+    if fullword_ratio is not None and a_val in fullword_ratio:
+        b_strong = fullword_ratio[a_val] * b_pair
+        b_strong_no_hinge = b_strong
+        strong_source = f"full {3 * a_val}-strand word (Markov arm, bond-only)"
+    coul_beta = e_coul_beta * coul_geom
+    coul_cas = e_coul_cas * coul_geom
+    return {
+        "n_pn_edges": n_pn_edges,
+        "n_active_faces": n_active_faces,
+        "n_alpha_tets": n_alpha_tets,
+        "n_active_hinges": n_active_hinges,
+        "e_sum_MeV": e_sum,
+        "f_sum_MeV": f_sum,
+        "t_sum_MeV": t_sum,
+        "h_sum_MeV": h_sum,
+        "b_strong_MeV": b_strong,
+        "coul_geom_sum": coul_geom,
+        "coul_beta_MeV": coul_beta,
+        "coul_cas_MeV": coul_cas,
+        "b_pred_beta_MeV": b_strong - coul_beta,
+        "b_pred_cas_MeV": b_strong - coul_cas,
+        "b_pred_no_hinge_beta_MeV": b_strong_no_hinge - coul_beta,
+        "strong_source": strong_source,
+    }
+
+
+def eval_nuclide_3d_reference(
     comp: dict,
     z_val: int,
     b_pair: mp.mpf,
@@ -755,6 +905,11 @@ def main() -> int:
             "(owner ruled against scoring this, 2026-12-03: it mixes levels across the A = 4/5 seam)"
         ),
     )
+    ap.add_argument(
+        "--reference-all",
+        action="store_true",
+        help="check the grouped evaluator against the per-simplex reference on every nuclide",
+    )
     args = ap.parse_args()
 
     t0 = time.monotonic()
@@ -958,6 +1113,28 @@ def main() -> int:
                 e_coul_cas_mev,
                 fullword_ratio=fullword_ratio,
             )
+
+    # Grouped evaluator vs the per-simplex reference loop, on every A <= 12 nuclide and every
+    # 25th of the rest (the reference costs ~10 ms per heavy nuclide; the full set is the
+    # `--reference-all` arm). Fields compared: every mpf in the returned dict.
+    ref_keys = sorted(eval_3d_cache)
+    ref_sample = [k for k in ref_keys if sum(k) <= 12] + [
+        k for idx, k in enumerate(ref_keys) if sum(k) > 12 and (args.reference_all or idx % 25 == 0)
+    ]
+    grouped_vs_reference_max_rel = mp.mpf(0)
+    for z_i, n_i in ref_sample:
+        ref = eval_nuclide_3d_reference(
+            comp_by_a[z_i + n_i], z_i, b_pair_mev, w_like_ratio, rho_q1, eta_tv,
+            e_coul_beta_mev, e_coul_cas_mev, fullword_ratio=fullword_ratio,
+        )
+        new = eval_3d_cache[(z_i, n_i)]
+        for fld, rv in ref.items():
+            if isinstance(rv, mp.mpf):
+                dev = abs(new[fld] - rv) / max(abs(rv), mp.mpf(1))
+                grouped_vs_reference_max_rel = max(grouped_vs_reference_max_rel, dev)
+            elif new[fld] != rv:
+                grouped_vs_reference_max_rel = mp.mpf(1)
+    grouped_vs_reference_n = len(ref_sample)
 
     def b3d_beta_of(z_i: int, n_i: int) -> mp.mpf:
         if z_i + n_i < 2:
@@ -1720,6 +1897,16 @@ def main() -> int:
         expected="0",
         tolerance="1e-75",
         source="Tr((I_A + beta_SM * L_{K_A})^{-1}) Cholesky identity vs Cushion.dropOne",
+    )
+    wb.add_assertion(
+        "grouped_evaluator_matches_per_simplex_reference",
+        computed=fmt(grouped_vs_reference_max_rel, 15),
+        expected="0",
+        tolerance="1e-75",
+        source=(
+            f"eval_nuclide_3d (integer-grouped) vs eval_nuclide_3d_reference on "
+            f"{grouped_vs_reference_n} nuclides, max relative deviation over every mpf field"
+        ),
     )
     wb.add_assertion(
         "k4_alpha_simplex_exact_counts",
