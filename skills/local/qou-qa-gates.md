@@ -55,9 +55,9 @@ runs every source-level Lean audit and writes one record per gate to
 `test/results/lean-qa/<gate>.json`, in the shared `counts` vocabulary.
 
 - **Before a commit that touches `.lean`:** `python3 scripts/lean-qa.py --fast`
-  (also run by `scripts/check-sidecars.sh`). It runs the four drain-only
-  ratchets: transcendental boundary, divided powers, base ring (§7c), MathlibExt
-  namespace. Red means this tree added something across a line that only drains.
+  (also run by `scripts/check-sidecars.sh`). It runs the five drain-only
+  ratchets: transcendental boundary, Coev routing, divided powers, base ring
+  (§7c), MathlibExt namespace. Red means this tree added something across a line that only drains.
   Fix at the source; never rebaseline to grow a baseline.
 - **On publish:** `qa-writer.sh lean-audits` runs `--all` (32 gates: ratchets,
   vacuity and self-assumption, axioms and claims, conventions and names, and two
@@ -67,6 +67,19 @@ runs every source-level Lean audit and writes one record per gate to
   census is WARN unless its output is clean. A gate that cannot start, or needs
   `LEAN_PATH` this checkout lacks, is UNKNOWN, never PASS.
 - `python3 scripts/lean-qa.py --list` names every gate; `--gate <id>` runs one.
+- **Coev routing (owner, 2026-11-27 and 2026-11-30).** One non-constructive
+  axiom, Lawvere `coev = 0` (`Coev` in `QOU/Core/LawvereCut.lean`), and no
+  theorem takes `[Coev E]`. [`scripts/coev-routing-audit.py`](../../scripts/coev-routing-audit.py)
+  counts the declarations in `QOU/Transcendental/` that use classical choice
+  (`Classical.choose`, `open Classical`, …) or take a limit or supremum
+  (`tsum`, `limUnder`, `sSup`, `iSup`, …) without naming the cut layer
+  (`Located`, `WithinResolution`, `AdicCut`, `Coev`). Drain one by (a) an
+  explicit rate, so locatedness is a theorem, (b) a `WithinResolution ε`
+  statement, or (c) `[Coev E]` on a named conjecture; then `--shrink`. A
+  module the transcendental-boundary strangler moves in brings its entries
+  with `--admit-moved <module>` (refused unless git shows the rename). Any
+  `[Coev]` binder outside a named conjecture fails with no baseline. Changing
+  the `Coev` class, or what counts as the axiom, is an axiom change: owner's card.
 
 **Per-block QA is published too.** `qa-writer.sh block-qa` runs
 [`scripts/block-qa-export.py`](../../scripts/block-qa-export.py) over every
