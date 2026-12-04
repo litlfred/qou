@@ -18,4 +18,7 @@ export default conjecture({
     "filtration",
     "computational-shortcut",
   ],
+  authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN, depends on a false upstream. `confLevel`, `klrTopDegree` free fields; `:= 0, 0` satisfies it. Evidence cited is empirical (k ≤ 7).", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+  ],
 });
