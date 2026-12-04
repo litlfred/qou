@@ -69,6 +69,11 @@ import QOU.Core.PeriodTranscendenceCuts
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.CutArithmetic
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
+import QOU.Core.AlgebraicRootCut
+import QOU.Transcendental.Realisation.AlgebraicRootRealisation
+import QOU.Core.PolynomialCut
+import QOU.Transcendental.Realisation.PolynomialCutRealisation
+import QOU.Core.VolumeConjectureCuts
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile

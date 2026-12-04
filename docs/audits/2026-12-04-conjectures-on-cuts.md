@@ -53,6 +53,17 @@ RH thread: one RH statement, not two.
   real-number statement (transcendence of `Vol(4₁)`, `Vol(Borromean)`;
   algebraic independence of `π` with `S`, `G`; `1, π², S` linearly independent).
 
+### Volume conjecture batch (owner 21:56Z: algebraic stays algebraic)
+- `Core/AlgebraicRootCut.lean`: algebraic numbers as root-isolation cuts
+  (rational bisection, rate `(b−a)/2ⁿ`); realisation: the real point is a root.
+- `Core/PolynomialCut.lean`: `P(c)` for `P ∈ ℚ[X]`; realisation `P(x)`.
+- `Core/VolumeConjectureCuts.lean`: `cosCut N` (largest root of Chebyshev
+  `U`/fourth-kind on `[1 − 25/N², 1]`), `kashaevCut N` (`J_N(4₁)` as an integer
+  polynomial in it), and `VolumeConjectureFourOneCut`: for `2πa < Vol < 2πb`,
+  eventually `exp(Na) < J_N < exp(Nb)`, compared by rational probes. No log, no √.
+  Next: identify `cosCut N` with `cos(2π/N)` (realisation) and derive the cut
+  statement from the proved `tendsto_log_kashaev_vol`.
+
 ### Still to do (waiting on bridges)
 
 Coev: none of these needs `[Coev]`. Where no rate is known the statement is a
