@@ -6,6 +6,7 @@ import MathlibExt.QuantumModularCocycle
 import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.Algebra.Group.Opposite
 import MathlibExt.KummerAdams
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
 /-!
 # The `SL₂(ℤ)` divided-power tower and the Eisenstein period cocycle
@@ -13,7 +14,7 @@ import MathlibExt.KummerAdams
 **Setting.** The weight-`k` period polynomials of level one live in degree-`w` homogeneous
 polynomials, `w = k − 2`, with `SL₂(ℤ)` acting by `(P|γ)(X, Y) = P(aX + bY, cX + dY)`. Over `ℤ`
 the right lattice is not `Sym^w(ℤ²)` but the **divided powers** `Γ^w(ℤ²)`, spanned by
-`X^{[i]} Y^{[w−i]} = X^i Y^{w−i}/(i!(w−i)!)` (Ash–Stevens 1986). The point of this file: in that
+`X^{[i]} Y^{[w−i]}` with `i! (w−i)! · X^{[i]} Y^{[w−i]} = X^i Y^{w−i}` (`eval_dp`; Ash–Stevens 1986). The point of this file: in that
 basis the rational part of the Eisenstein period function has coordinates
 `ζ(1−n) ζ(1−(k−n)) = (B_n/n)(B_{k−n}/(k−n))`, so von Staudt–Clausen, Adams and Kummer act on the
 cocycle coordinate by coordinate, and the cocycle lives in the profinite tower
@@ -32,7 +33,7 @@ cocycle coordinate by coordinate, and the cocycle lives in the profinite tower
   through `SL₂(ℤ/N)`**), `CongrLat.of_dvd` (**reductions are compatible for `N ∣ M`**).
 
 **(2) The Eisenstein period cocycle.**
-* `eisF k = G_k(x, y)/(xy)`, `G_k = Σ B_n B_{k−n}/(n!(k−n)!) xⁿ y^{k−n}`: the rational period
+* `eisF k = G_k(x, y)/(xy)`, `G_k = Σ B_n B_{k−n} x^{[n]} y^{[k−n]}` (divided powers on `ℚ`, `dpQ`): the rational period
   function of `G_k`, as a function on `ℚ²`, acted on by `fslash` (compatible with `subst`:
   `eval_subst`). Its Laurent terms force a module with poles: `FnMod = Fn / lineSupp`
   (functions modulo those supported on finitely many rational lines), `modSlash`.
@@ -52,7 +53,8 @@ cocycle coordinate by coordinate, and the cocycle lives in the profinite tower
 
 **Denominators.**
 * `eisCoeff_eq_dpCoeff`: the divided-power coordinates of the polynomial part of `F_k` are
-  `dpCoeff k n = (B_n/n)(B_{k−n}/(k−n))`.
+  `dpCoeff k n = (B_n/n)(B_{k−n}/(k−n))` (stated through `γ_{n−1}(1) = n γ_n(1)`, no factorial
+  inverted).
 * `dpCoeff_vonStaudt`: `p² n (k−n) · dpCoeff k n` is `p`-integral for every prime `p`
   (von Staudt–Clausen, `MathlibExt.VonStaudtClausen`).
 * `dpCoeff_padicNorm_le_one`: `dpCoeff k n` is `p`-integral when `(p−1) ∤ n, k − n`
@@ -75,7 +77,7 @@ Ann. Sci. ÉNS 44 (2011); J. Bellaïche, S. Dasgupta, *The p-adic L-functions of
 series*, Compositio Math. 151 (2015).
 -/
 
-namespace QOU.Infra.DividedPowerSL2
+namespace DividedPowerSL2
 
 open MvPolynomial Finset
 
@@ -101,9 +103,17 @@ lemma subst_mul (γ δ : Matrix (Fin 2) (Fin 2) ℤ) :
   try simp only [C_add, C_mul]
   ring
 
-/-- The divided-power basis vector `X^{[i]} Y^{[w-i]} = X^i Y^{w-i} / (i! (w-i)!)`. -/
-noncomputable def dp (w i : ℕ) : Pol :=
-  C (((i.factorial : ℚ) * ((w - i).factorial : ℚ))⁻¹) * X 0 ^ i * X 1 ^ (w - i)
+open Classical in
+/-- The divided-power structure on `Pol`, a `ℚ`-algebra: `P^{[n]} = Pⁿ/n!` (Mathlib
+`RatAlgebra.dividedPowers` on the unit ideal; it is the only divided-power structure there,
+`RatAlgebra.dividedPowers_unique`). All statements below go through its `dpow`; no factorial is
+inverted in this file's lattice statements. -/
+noncomputable def dpPol : DividedPowers (⊤ : Ideal Pol) := DividedPowers.RatAlgebra.dividedPowers ⊤
+
+lemma mem_top_pol (P : Pol) : P ∈ (⊤ : Ideal Pol) := Submodule.mem_top
+
+/-- The divided-power basis vector `X^{[i]} Y^{[w-i]}`. -/
+noncomputable def dp (w i : ℕ) : Pol := dpPol.dpow i (X 0) * dpPol.dpow (w - i) (X 1)
 
 /-- The divided-power lattice `Γ^w(ℤ²)`: the `ℤ`-span of the `dp w i`, `i ≤ w`. -/
 def lattice (w : ℕ) : Submodule ℤ Pol := Submodule.span ℤ {P | ∃ i ≤ w, P = dp w i}
@@ -112,49 +122,20 @@ lemma dp_mem (w i : ℕ) (hi : i ≤ w) : dp w i ∈ lattice w :=
   Submodule.subset_span ⟨i, hi, rfl⟩
 
 /-- Product of divided powers: `X^{[s]}Y^{[m-s]} · X^{[t]}Y^{[n-t]} =
-C(s+t,s) C(m+n-s-t, m-s) · X^{[s+t]}Y^{[m+n-s-t]}`. -/
+C(s+t,s) C(m+n-s-t, m-s) · X^{[s+t]}Y^{[m+n-s-t]}` (the divided-power axiom `mul_dpow`). -/
 lemma dp_mul_dp (m n s t : ℕ) (hs : s ≤ m) (ht : t ≤ n) :
     dp m s * dp n t =
       (((s + t).choose s * (m + n - (s + t)).choose (m - s) : ℕ) : ℤ) • dp (m + n) (s + t) := by
   have e1 : m + n - (s + t) = (m - s) + (n - t) := by omega
-  have e2 : m + n - (s + t) - (m - s) = n - t := by omega
-  have h1 := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right s t)
-  have h2 := Nat.choose_mul_factorial_mul_factorial (show m - s ≤ m + n - (s + t) by omega)
-  rw [Nat.add_sub_cancel_left] at h1
-  rw [e2] at h2
-  rw [zsmul_eq_mul]
   simp only [dp]
-  rw [e1, pow_add, pow_add]
-  have key : ((s.factorial : ℚ) * ((m - s).factorial : ℚ))⁻¹ *
-      ((t.factorial : ℚ) * ((n - t).factorial : ℚ))⁻¹ =
-      (((s + t).choose s * ((m - s) + (n - t)).choose (m - s) : ℕ) : ℚ) *
-        (((s + t).factorial : ℚ) * (((m - s) + (n - t)).factorial : ℚ))⁻¹ := by
-    rw [← e1]
-    have h1' : ((s + t).choose s : ℚ) * s.factorial * t.factorial = (s + t).factorial := by
-      exact_mod_cast h1
-    have h2' : ((m + n - (s + t)).choose (m - s) : ℚ) * (m - s).factorial * (n - t).factorial =
-        (m + n - (s + t)).factorial := by exact_mod_cast h2
-    rw [← h1', ← h2']
-    have : (s.factorial : ℚ) ≠ 0 := by positivity
-    have : (t.factorial : ℚ) ≠ 0 := by positivity
-    have : ((m - s).factorial : ℚ) ≠ 0 := by positivity
-    have : ((n - t).factorial : ℚ) ≠ 0 := by positivity
-    have : ((s + t).choose s : ℚ) ≠ 0 := by
-      exact_mod_cast (Nat.choose_pos (Nat.le_add_right s t)).ne'
-    have : ((m + n - (s + t)).choose (m - s) : ℚ) ≠ 0 := by
-      exact_mod_cast (Nat.choose_pos (show m - s ≤ m + n - (s + t) by omega)).ne'
-    push_cast
-    field_simp
-  have hC : ((((s + t).choose s * ((m - s) + (n - t)).choose (m - s) : ℕ) : ℤ) : Pol) =
-      C ((((s + t).choose s * ((m - s) + (n - t)).choose (m - s) : ℕ) : ℚ)) := by
-    simp
-  rw [hC]
-  have hL : (C (((s.factorial : ℚ) * ((m - s).factorial : ℚ))⁻¹) * X 0 ^ s * X 1 ^ (m - s) *
-      (C (((t.factorial : ℚ) * ((n - t).factorial : ℚ))⁻¹) * X 0 ^ t * X 1 ^ (n - t)) : Pol) =
-      (C (((s.factorial : ℚ) * ((m - s).factorial : ℚ))⁻¹ *
-        ((t.factorial : ℚ) * ((n - t).factorial : ℚ))⁻¹) : Pol) *
-        (X 0 ^ s * X 0 ^ t) * (X 1 ^ (m - s) * X 1 ^ (n - t)) := by rw [C_mul]; ring
-  rw [hL, key, C_mul]; ring
+  rw [e1, zsmul_eq_mul]
+  have h0 := dpPol.mul_dpow (m := s) (n := t) (mem_top_pol (X 0))
+  have h1 := dpPol.mul_dpow (m := m - s) (n := n - t) (mem_top_pol (X 1))
+  calc dpPol.dpow s (X 0) * dpPol.dpow (m - s) (X 1) *
+        (dpPol.dpow t (X 0) * dpPol.dpow (n - t) (X 1))
+      = (dpPol.dpow s (X 0) * dpPol.dpow t (X 0)) *
+          (dpPol.dpow (m - s) (X 1) * dpPol.dpow (n - t) (X 1)) := by ring
+    _ = _ := by rw [h0, h1]; push_cast; ring
 
 /-- `Γ^m · Γ^n ⊆ Γ^{m+n}`: the divided-power lattices are closed under multiplication. -/
 lemma lattice_mul {m n : ℕ} {x y : Pol} (hx : x ∈ lattice m) (hy : y ∈ lattice n) :
@@ -177,42 +158,34 @@ lemma lattice_mul {m n : ℕ} {x y : Pol} (hx : x ∈ lattice m) (hy : y ∈ lat
 /-- The linear form `aX + bY`. -/
 noncomputable def lf (a b : ℤ) : Pol := C (a : ℚ) * X 0 + C (b : ℚ) * X 1
 
-/-- `(aX + bY)^{[i]} = Σ_s a^s b^{i-s} X^{[s]} Y^{[i-s]}` (binomial theorem). -/
+/-- `(aX + bY)^{[i]} = Σ_s a^s b^{i-s} X^{[s]} Y^{[i-s]}` (the divided-power axioms `dpow_add`,
+`dpow_mul`). -/
 lemma lf_dpow_eq (a b : ℤ) (i : ℕ) :
-    C ((i.factorial : ℚ)⁻¹) * lf a b ^ i =
-      ∑ s ∈ range (i + 1), (a ^ s * b ^ (i - s)) • dp i s := by
-  rw [lf, add_pow, mul_sum]
-  refine sum_congr rfl fun s hs => ?_
-  have hsi : s ≤ i := Nat.lt_succ_iff.mp (mem_range.mp hs)
-  have h1 := Nat.choose_mul_factorial_mul_factorial hsi
-  have h1' : (i.choose s : ℚ) * s.factorial * (i - s).factorial = i.factorial := by
-    exact_mod_cast h1
-  have hk : ((i.factorial : ℚ)⁻¹) * (i.choose s : ℚ) =
-      ((s.factorial : ℚ) * ((i - s).factorial : ℚ))⁻¹ := by
-    rw [← h1']
-    have : (s.factorial : ℚ) ≠ 0 := by positivity
-    have : ((i - s).factorial : ℚ) ≠ 0 := by positivity
-    have : (i.choose s : ℚ) ≠ 0 := by exact_mod_cast (Nat.choose_pos hsi).ne'
-    field_simp
-  rw [zsmul_eq_mul, dp]
-  have hc : ((i.choose s : ℕ) : Pol) = C (i.choose s : ℚ) := by simp
-  rw [hc, mul_pow, mul_pow, ← C_pow, ← C_pow]
-  have hz : (((a ^ s * b ^ (i - s) : ℤ)) : Pol) = C (((a : ℚ) ^ s * (b : ℚ) ^ (i - s))) := by
-    simp
-  rw [hz]
-  rw [← hk, C_mul, C_mul]; ring
+    dpPol.dpow i (lf a b) = ∑ s ∈ range (i + 1), (a ^ s * b ^ (i - s)) • dp i s := by
+  rw [lf, dpPol.dpow_add (mem_top_pol _) (mem_top_pol _),
+    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  refine sum_congr rfl fun s _ => ?_
+  rw [dpPol.dpow_mul (mem_top_pol _), dpPol.dpow_mul (mem_top_pol _), dp, zsmul_eq_mul,
+    map_intCast, map_intCast]
+  push_cast
+  ring
 
-lemma lf_dpow_mem (a b : ℤ) (i : ℕ) : C ((i.factorial : ℚ)⁻¹) * lf a b ^ i ∈ lattice i := by
+lemma lf_dpow_mem (a b : ℤ) (i : ℕ) : dpPol.dpow i (lf a b) ∈ lattice i := by
   rw [lf_dpow_eq]
   exact sum_mem fun s hs => Submodule.smul_mem _ _
     (dp_mem _ _ (Nat.lt_succ_iff.mp (mem_range.mp hs)))
 
+/-- `subst γ` is a `ℚ`-algebra map, so it commutes with the divided powers. -/
+lemma subst_dpow (γ : Matrix (Fin 2) (Fin 2) ℤ) (n : ℕ) (P : Pol) :
+    subst γ (dpPol.dpow n P) = dpPol.dpow n (subst γ P) := by
+  rw [DividedPowers.RatAlgebra.dpow_eq_inv_fact_smul _ dpPol (mem_top_pol _),
+    DividedPowers.RatAlgebra.dpow_eq_inv_fact_smul _ dpPol (mem_top_pol _), map_smul, map_pow]
+
 lemma subst_dp (γ : Matrix (Fin 2) (Fin 2) ℤ) (w i : ℕ) :
-    subst γ (dp w i) = (C ((i.factorial : ℚ)⁻¹) * lf (γ 0 0) (γ 0 1) ^ i) *
-      (C (((w - i).factorial : ℚ)⁻¹) * lf (γ 1 0) (γ 1 1) ^ (w - i)) := by
-  simp only [dp, map_mul, map_pow, subst_X, MvPolynomial.algHom_C, MvPolynomial.algebraMap_eq,
-    lf, mul_inv]
-  ring
+    subst γ (dp w i) = dpPol.dpow i (lf (γ 0 0) (γ 0 1)) *
+      dpPol.dpow (w - i) (lf (γ 1 0) (γ 1 1)) := by
+  rw [dp, map_mul, subst_dpow, subst_dpow, subst_X, subst_X]
+  rfl
 
 /-- **The divided-power lattice is `SL₂(ℤ)`-stable** (indeed `M₂(ℤ)`-stable). -/
 theorem subst_mem (γ : Matrix (Fin 2) (Fin 2) ℤ) {w : ℕ} {P : Pol} (hP : P ∈ lattice w) :
@@ -261,7 +234,7 @@ lemma CongrLat.of_dvd {N M : ℤ} {w : ℕ} {P Q : Pol} (hNM : N ∣ M) (h : Con
   exact ⟨c • R, Submodule.smul_mem _ c hR, by rw [e, mul_smul]⟩
 
 lemma lf_dpow_congr {N a b a' b' : ℤ} (ha : a ≡ a' [ZMOD N]) (hb : b ≡ b' [ZMOD N]) (i : ℕ) :
-    CongrLat N i (C ((i.factorial : ℚ)⁻¹) * lf a b ^ i) (C ((i.factorial : ℚ)⁻¹) * lf a' b' ^ i) := by
+    CongrLat N i (dpPol.dpow i (lf a b)) (dpPol.dpow i (lf a' b')) := by
   rw [lf_dpow_eq, lf_dpow_eq]
   have hd : ∀ s, N ∣ a ^ s * b ^ (i - s) - a' ^ s * b' ^ (i - s) := fun s =>
     (Int.ModEq.dvd ((ha.pow s).mul (hb.pow (i - s))).symm)
@@ -295,9 +268,9 @@ theorem subst_congrLat (γ : Matrix (Fin 2) (Fin 2) ℤ) {N : ℤ} {w : ℕ} {P 
   obtain ⟨R, hR, e⟩ := h
   exact ⟨subst γ R, subst_mem γ hR, by rw [← map_sub, e, map_zsmul]⟩
 
-end QOU.Infra.DividedPowerSL2
+end DividedPowerSL2
 
-namespace QOU.Infra.DividedPowerSL2
+namespace DividedPowerSL2
 
 open MvPolynomial Finset QOU.Infra.QuantumModular
 
@@ -394,9 +367,9 @@ lemma lineSupp_slash (γ : SL2Z) {F : Fn} (hF : F ∈ lineSupp) : fslash γ F �
     push_cast
     linear_combination e
 
-end QOU.Infra.DividedPowerSL2
+end DividedPowerSL2
 
-namespace QOU.Infra.DividedPowerSL2
+namespace DividedPowerSL2
 
 open Finset QOU.Infra.QuantumModular
 
@@ -603,9 +576,9 @@ lemma cocycleOf_t (hPQ : P = Q) :
 
 end Presentation
 
-end QOU.Infra.DividedPowerSL2
+end DividedPowerSL2
 
-namespace QOU.Infra.DividedPowerSL2
+namespace DividedPowerSL2
 
 open Finset QOU.Infra.QuantumModular
 
@@ -656,11 +629,34 @@ end BernoulliValues
 
 /-! ## The Eisenstein period function -/
 
-/-- `B_n B_{k−n} / (n! (k−n)!)`. -/
-noncomputable def eisCoeff (k n : ℕ) : ℚ :=
-  bernoulli n * bernoulli (k - n) / ((n.factorial : ℚ) * ((k - n).factorial : ℚ))
+open Classical in
+/-- The divided-power structure on `ℚ` (Mathlib `RatAlgebra.dividedPowers` on the unit ideal):
+`γ_n(1)` is the divided power `1^{[n]}`, the number with `n! · γ_n(1) = 1`. -/
+noncomputable def dpQ : DividedPowers (⊤ : Ideal ℚ) := DividedPowers.RatAlgebra.dividedPowers ⊤
 
-/-- `G_k(x, y) = Σ_n B_n B_{k−n}/(n!(k−n)!) xⁿ y^{k−n}`, the degree-`k` part of
+lemma mem_top_rat (a : ℚ) : a ∈ (⊤ : Ideal ℚ) := Submodule.mem_top
+
+lemma factorial_mul_dpQ_one (n : ℕ) : (n.factorial : ℚ) * dpQ.dpow n 1 = 1 := by
+  simpa using dpQ.factorial_mul_dpow_eq_pow (n := n) (mem_top_rat 1)
+
+/-- The divided power `γ_n(1)` is the unique `c` with `n! · c = 1`. -/
+lemma dpQ_one_eq {n : ℕ} {c : ℚ} (hc : (n.factorial : ℚ) * c = 1) : dpQ.dpow n 1 = c :=
+  mul_left_cancel₀ (Nat.cast_ne_zero.2 n.factorial_ne_zero)
+    ((factorial_mul_dpQ_one n).trans hc.symm)
+
+/-- `γ_{n−1}(1) = n · γ_n(1)` (the divided-power axiom `mul_dpow` with `dpow_one`). -/
+lemma dpQ_one_pred {n : ℕ} (hn : 1 ≤ n) : dpQ.dpow (n - 1) 1 = (n : ℚ) * dpQ.dpow n 1 := by
+  have h := dpQ.mul_dpow (m := 1) (n := n - 1) (mem_top_rat 1)
+  rw [dpQ.dpow_one (mem_top_rat 1), one_mul, show 1 + (n - 1) = n by omega,
+    Nat.choose_one_right] at h
+  exact h
+
+/-- `B_n B_{k−n} γ_n(1) γ_{k−n}(1)`: the coefficient of `xⁿ y^{k−n}` in
+`Σ_n B_n B_{k−n} x^{[n]} y^{[k−n]}` (divided powers; `n! (k−n)!` times it is `B_n B_{k−n}`). -/
+noncomputable def eisCoeff (k n : ℕ) : ℚ :=
+  bernoulli n * bernoulli (k - n) * dpQ.dpow n 1 * dpQ.dpow (k - n) 1
+
+/-- `G_k(x, y) = Σ_n B_n B_{k−n} x^{[n]} y^{[k−n]}`, the degree-`k` part of
 `β(x) β(y)` with `β(z) = z/(eᶻ − 1)`. -/
 noncomputable def eisG (k : ℕ) (v : ℚ × ℚ) : ℚ :=
   ∑ n ∈ range (k + 1), eisCoeff k n * v.1 ^ n * v.2 ^ (k - n)
@@ -746,9 +742,34 @@ lemma eisensteinURel_of {k : ℕ}
   rw [show x - y - x = -y by ring]
   exact h x y hx hy hxy
 
-end QOU.Infra.DividedPowerSL2
+/-- Clearing the three pole denominators `x y (x − y)` without a field tactic. -/
+lemma urel_clear {x y A B C : ℚ} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x - y ≠ 0)
+    (H : (x - y) * A + y * B - x * C = 0) :
+    (x * y)⁻¹ * A + ((x - y) * x)⁻¹ * B + (-y * (x - y))⁻¹ * C = 0 := by
+  rw [mul_inv, mul_inv, mul_inv, inv_neg]
+  linear_combination (x⁻¹ * y⁻¹ * (x - y)⁻¹) * H - x⁻¹ * y⁻¹ * A * mul_inv_cancel₀ hxy -
+    (x - y)⁻¹ * x⁻¹ * B * mul_inv_cancel₀ hy + y⁻¹ * (x - y)⁻¹ * C * mul_inv_cancel₀ hx
 
-namespace QOU.Infra.DividedPowerSL2
+/-- The second relation from its cleared (polynomial) form `(x − y) G(x, y) + y G(x − y, x)
+− x G(−y, x − y) = 0`. -/
+lemma eisensteinURel_of_cleared {k : ℕ}
+    (h : ∀ x y : ℚ, (x - y) * eisG k (x, y) + y * eisG k (x - y, x) - x * eisG k (-y, x - y) = 0) :
+    EisensteinURel k :=
+  eisensteinURel_of fun x y hx hy hxy => urel_clear hx hy hxy (h x y)
+
+/-- The divided powers `γ_n(1)`, `n ≤ 12`. -/
+lemma dpQ_values :
+    dpQ.dpow 0 1 = 1 ∧ dpQ.dpow 1 1 = 1 ∧ dpQ.dpow 2 1 = 1 / 2 ∧ dpQ.dpow 3 1 = 1 / 6 ∧
+    dpQ.dpow 4 1 = 1 / 24 ∧ dpQ.dpow 5 1 = 1 / 120 ∧ dpQ.dpow 6 1 = 1 / 720 ∧
+    dpQ.dpow 7 1 = 1 / 5040 ∧ dpQ.dpow 8 1 = 1 / 40320 ∧ dpQ.dpow 9 1 = 1 / 362880 ∧
+    dpQ.dpow 10 1 = 1 / 3628800 ∧ dpQ.dpow 11 1 = 1 / 39916800 ∧
+    dpQ.dpow 12 1 = 1 / 479001600 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  exact dpQ_one_eq (by norm_num [Nat.factorial])
+
+end DividedPowerSL2
+
+namespace DividedPowerSL2
 
 open Finset QOU.Infra.QuantumModular
 
@@ -758,47 +779,47 @@ set_option linter.unusedSimpArgs false
 
 theorem eisensteinURel_four : EisensteinURel 4 := by
   obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12⟩ := bernoulli_values
-  refine eisensteinURel_of fun x y hx hy hxy => ?_
-  have hy' : -y ≠ 0 := neg_ne_zero.mpr hy
-  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, Nat.factorial, b0, b1, b2, b3, b4,
-    b5, b6, b7, b8, b9, b10, b11, b12, Nat.reduceSub, Nat.reduceAdd, Nat.cast_one, zero_add]
-  field_simp
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12⟩ := dpQ_values
+  refine eisensteinURel_of_cleared fun x y => ?_
+  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, b0, b1, b2, b3, b4,
+    b5, b6, b7, b8, b9, b10, b11, b12, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
+    Nat.reduceSub, Nat.reduceAdd, zero_add]
   ring
 
 theorem eisensteinURel_six : EisensteinURel 6 := by
   obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12⟩ := bernoulli_values
-  refine eisensteinURel_of fun x y hx hy hxy => ?_
-  have hy' : -y ≠ 0 := neg_ne_zero.mpr hy
-  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, Nat.factorial, b0, b1, b2, b3, b4,
-    b5, b6, b7, b8, b9, b10, b11, b12, Nat.reduceSub, Nat.reduceAdd, Nat.cast_one, zero_add]
-  field_simp
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12⟩ := dpQ_values
+  refine eisensteinURel_of_cleared fun x y => ?_
+  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, b0, b1, b2, b3, b4,
+    b5, b6, b7, b8, b9, b10, b11, b12, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
+    Nat.reduceSub, Nat.reduceAdd, zero_add]
   ring
 
 theorem eisensteinURel_eight : EisensteinURel 8 := by
   obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12⟩ := bernoulli_values
-  refine eisensteinURel_of fun x y hx hy hxy => ?_
-  have hy' : -y ≠ 0 := neg_ne_zero.mpr hy
-  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, Nat.factorial, b0, b1, b2, b3, b4,
-    b5, b6, b7, b8, b9, b10, b11, b12, Nat.reduceSub, Nat.reduceAdd, Nat.cast_one, zero_add]
-  field_simp
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12⟩ := dpQ_values
+  refine eisensteinURel_of_cleared fun x y => ?_
+  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, b0, b1, b2, b3, b4,
+    b5, b6, b7, b8, b9, b10, b11, b12, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
+    Nat.reduceSub, Nat.reduceAdd, zero_add]
   ring
 
 theorem eisensteinURel_ten : EisensteinURel 10 := by
   obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12⟩ := bernoulli_values
-  refine eisensteinURel_of fun x y hx hy hxy => ?_
-  have hy' : -y ≠ 0 := neg_ne_zero.mpr hy
-  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, Nat.factorial, b0, b1, b2, b3, b4,
-    b5, b6, b7, b8, b9, b10, b11, b12, Nat.reduceSub, Nat.reduceAdd, Nat.cast_one, zero_add]
-  field_simp
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12⟩ := dpQ_values
+  refine eisensteinURel_of_cleared fun x y => ?_
+  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, b0, b1, b2, b3, b4,
+    b5, b6, b7, b8, b9, b10, b11, b12, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
+    Nat.reduceSub, Nat.reduceAdd, zero_add]
   ring
 
 theorem eisensteinURel_twelve : EisensteinURel 12 := by
   obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11, b12⟩ := bernoulli_values
-  refine eisensteinURel_of fun x y hx hy hxy => ?_
-  have hy' : -y ≠ 0 := neg_ne_zero.mpr hy
-  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, Nat.factorial, b0, b1, b2, b3, b4,
-    b5, b6, b7, b8, b9, b10, b11, b12, Nat.reduceSub, Nat.reduceAdd, Nat.cast_one, zero_add]
-  field_simp
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12⟩ := dpQ_values
+  refine eisensteinURel_of_cleared fun x y => ?_
+  simp only [eisG, eisCoeff, sum_range_succ, sum_range_zero, b0, b1, b2, b3, b4,
+    b5, b6, b7, b8, b9, b10, b11, b12, d0, d1, d2, d3, d4, d5, d6, d7, d8, d9, d10, d11, d12,
+    Nat.reduceSub, Nat.reduceAdd, zero_add]
   ring
 
 /-- `EisensteinURel k` for every even `4 ≤ k ≤ 12`. -/
@@ -859,26 +880,28 @@ theorem eisCocycle_exists_of_periodRelations (hPR : EisensteinPeriodRelations) {
 noncomputable def dpCoeff (k n : ℕ) : ℚ :=
   (bernoulli n / n) * (bernoulli (k - n) / ((k - n : ℕ) : ℚ))
 
-/-- `B_n B_{k−n}/(n!(k−n)!) = dpCoeff k n / ((n−1)! (k−n−1)!)`: in the divided-power basis of
-`Γ^{k−2}`, the coefficients of the polynomial part of `F_k` are exactly `dpCoeff k n`. -/
+/-- `B_n B_{k−n} γ_n(1) γ_{k−n}(1) = dpCoeff k n · γ_{n−1}(1) γ_{k−n−1}(1)`: in the divided-power
+basis of `Γ^{k−2}`, the coefficients of the polynomial part of `F_k` are exactly `dpCoeff k n`. -/
 lemma eisCoeff_eq_dpCoeff {k n : ℕ} (hn : 1 ≤ n) (hnk : n + 1 ≤ k) :
-    eisCoeff k n = dpCoeff k n * (((n - 1).factorial : ℚ) * ((k - n - 1).factorial : ℚ))⁻¹ := by
-  have h1 : (n : ℚ) * ((n - 1).factorial : ℚ) = (n.factorial : ℚ) := by
-    exact_mod_cast Nat.mul_factorial_pred (by omega)
-  have h2 : ((k - n : ℕ) : ℚ) * ((k - n - 1).factorial : ℚ) = ((k - n).factorial : ℚ) := by
-    exact_mod_cast Nat.mul_factorial_pred (by omega)
+    eisCoeff k n = dpCoeff k n * dpQ.dpow (n - 1) 1 * dpQ.dpow (k - n - 1) 1 := by
   have hn0 : (n : ℚ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
   have hkn0 : ((k - n : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (show k - n ≠ 0 by omega)
-  have : ((n - 1).factorial : ℚ) ≠ 0 := by positivity
-  have : ((k - n - 1).factorial : ℚ) ≠ 0 := by positivity
-  rw [eisCoeff, dpCoeff, ← h1, ← h2]
-  field_simp
+  rw [eisCoeff, dpCoeff, dpQ_one_pred hn, show k - n - 1 = (k - n) - 1 from rfl,
+    dpQ_one_pred (n := k - n) (by omega)]
+  set P := bernoulli n * bernoulli (k - n) * dpQ.dpow n 1 * dpQ.dpow (k - n) 1
+  linear_combination (-(P * (((k - n : ℕ) : ℚ) * ((k - n : ℕ) : ℚ)⁻¹))) * mul_inv_cancel₀ hn0 -
+    P * mul_inv_cancel₀ hkn0
 
-/-- The divided-power basis vector evaluates to `x^i y^{w−i}/(i!(w−i)!)`. -/
+/-- The divided-power basis vector evaluated at `(x, y)`, times `i! (w−i)!`, is `x^i y^{w−i}`. -/
 lemma eval_dp (w i : ℕ) (x y : ℚ) :
-    MvPolynomial.eval ![x, y] (dp w i) =
-      ((i.factorial : ℚ) * ((w - i).factorial : ℚ))⁻¹ * x ^ i * y ^ (w - i) := by
-  simp [dp]
+    ((i.factorial : ℚ) * ((w - i).factorial : ℚ)) * MvPolynomial.eval ![x, y] (dp w i) =
+      x ^ i * y ^ (w - i) := by
+  have e0 := dpPol.factorial_mul_dpow_eq_pow (n := i) (mem_top_pol (MvPolynomial.X 0))
+  have e1 := dpPol.factorial_mul_dpow_eq_pow (n := w - i) (mem_top_pol (MvPolynomial.X 1))
+  have h : ((i.factorial : Pol) * ((w - i).factorial : Pol)) * dp w i =
+      MvPolynomial.X 0 ^ i * MvPolynomial.X 1 ^ (w - i) := by
+    rw [dp, ← e0, ← e1]; ring
+  simpa using congrArg (MvPolynomial.eval ![x, y]) h
 
 /-- **Adams–von Staudt integrality.** If `(p − 1) ∤ n` and `(p − 1) ∤ k − n` (both even, `≥ 2`),
 the divided-power coordinate `dpCoeff k n` is `p`-integral. -/
@@ -886,9 +909,9 @@ theorem dpCoeff_padicNorm_le_one {p : ℕ} [Fact p.Prime] {k n : ℕ} (hn2 : 2 �
     (hpn : ¬ (p - 1) ∣ n) (hkn2 : 2 ≤ k - n) (hkne : Even (k - n)) (hpkn : ¬ (p - 1) ∣ (k - n)) :
     padicNorm p (dpCoeff k n) ≤ 1 := by
   rw [dpCoeff, padicNorm.mul]
-  exact mul_le_one₀ (QOU.Infra.KummerAdams.padicNorm_bernoulli_div_le_one n hn2 hne hpn)
+  exact mul_le_one₀ (KummerAdams.padicNorm_bernoulli_div_le_one n hn2 hne hpn)
     (padicNorm.nonneg _)
-    (QOU.Infra.KummerAdams.padicNorm_bernoulli_div_le_one (k - n) hkn2 hkne hpkn)
+    (KummerAdams.padicNorm_bernoulli_div_le_one (k - n) hkn2 hkne hpkn)
 
 /-- **The von Staudt–Clausen denominator.** For every prime `p` and `1 ≤ n < k`,
 `p² · n · (k − n) · dpCoeff k n = (p B_n)(p B_{k−n})` is `p`-integral. -/
@@ -898,19 +921,22 @@ theorem dpCoeff_vonStaudt {p : ℕ} [Fact p.Prime] {k n : ℕ} (hn : n ≠ 0) (h
   have hkn0 : ((k - n : ℕ) : ℚ) ≠ 0 := by exact_mod_cast hkn
   have : ((p : ℚ) * n) * ((p : ℚ) * ((k - n : ℕ) : ℚ)) * dpCoeff k n =
       ((p : ℚ) * bernoulli n) * ((p : ℚ) * bernoulli (k - n)) := by
-    rw [dpCoeff]; field_simp
+    rw [dpCoeff]
+    set Q := (p : ℚ) * bernoulli n * ((p : ℚ) * bernoulli (k - n))
+    linear_combination (Q * (((k - n : ℕ) : ℚ) * ((k - n : ℕ) : ℚ)⁻¹)) * mul_inv_cancel₀ hn0 +
+      Q * mul_inv_cancel₀ hkn0
   rw [this, padicNorm.mul]
-  exact mul_le_one₀ (QOU.Infra.VonStaudt.padicNorm_p_mul_bernoulli_le_one n) (padicNorm.nonneg _)
-    (QOU.Infra.VonStaudt.padicNorm_p_mul_bernoulli_le_one (k - n))
+  exact mul_le_one₀ (VonStaudt.padicNorm_p_mul_bernoulli_le_one n) (padicNorm.nonneg _)
+    (VonStaudt.padicNorm_p_mul_bernoulli_le_one (k - n))
 
 /-! ## The tower: Kummer compatibility of the regularised coordinates -/
 
-open QOU.Infra.Kummer in
+open Kummer in
 /-- A congruence mod `p^e` survives multiplication by a `p`-integral rational. -/
 lemma congrModPow_mul_left {p : ℕ} [hp : Fact p.Prime] {e : ℕ} {a b c : ℚ}
     (h : CongrModPow p e a b) (hc : padicNorm p c ≤ 1) : CongrModPow p e (c * a) (c * b) := by
   obtain ⟨N, d, hd, hab⟩ := h
-  have hden := QOU.Infra.VonStaudt.not_dvd_den_of_padicNorm_le_one hc
+  have hden := VonStaudt.not_dvd_den_of_padicNorm_le_one hc
   have hpz : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp.out
   refine ⟨c.num * N, c.den * d, fun hdvd => ?_, ?_⟩
   · rcases hpz.dvd_or_dvd hdvd with h1 | h1
@@ -922,9 +948,9 @@ lemma congrModPow_mul_left {p : ℕ} [hp : Fact p.Prime] {e : ℕ} {a b c : ℚ}
     rw [← mul_sub, hab]
     conv_lhs => rw [← Rat.num_div_den c]
     push_cast
-    field_simp
+    ring
 
-open QOU.Infra.Kummer in
+open Kummer in
 lemma congrModPow_neg {p e : ℕ} {a b : ℚ} (h : CongrModPow p e (-a) (-b)) : CongrModPow p e a b := by
   obtain ⟨N, d, hd, hab⟩ := h
   refine ⟨-N, d, hd, ?_⟩
@@ -933,13 +959,13 @@ lemma congrModPow_neg {p e : ℕ} {a b : ℚ} (h : CongrModPow p e (-a) (-b)) : 
 
 /-- The `p`-regularised coordinate `(B_n/n) · (1 − p^{k−n−1}) B_{k−n}/(k−n)`. -/
 noncomputable def dpCoeffReg (p k n : ℕ) : ℚ :=
-  (bernoulli n / n) * QOU.Infra.KummerAdams.X p (k - n)
+  (bernoulli n / n) * KummerAdams.X p (k - n)
 
 lemma dpCoeffReg_eq (p k n : ℕ) :
     dpCoeffReg p k n = (1 - (p : ℚ) ^ (k - n - 1)) * dpCoeff k n := by
-  simp only [dpCoeffReg, dpCoeff, QOU.Infra.KummerAdams.X]; ring
+  simp only [dpCoeffReg, dpCoeff, KummerAdams.X]; ring
 
-open QOU.Infra.Kummer in
+open Kummer in
 /-- **The tower (Kummer compatibility).** Fix the divided-power index `n` (even, `(p−1) ∤ n`).
 For even weights `k ≡ k' (mod (p − 1) p^{e−1})` with `(p − 1) ∤ k − n`, the regularised
 coordinates agree mod `p^e`: the reductions mod `p^e` of the `(1 − p^{k−n−1})`-regularised
@@ -953,10 +979,10 @@ theorem dpCoeffReg_congr (p : ℕ) [Fact p.Prime] {e k k' n : ℕ} (he : 1 ≤ e
   have hmod : k - n ≡ k' - n [MOD (p - 1) * p ^ (e - 1)] :=
     Nat.ModEq.add_right_cancel' n (by rwa [Nat.sub_add_cancel (by omega),
       Nat.sub_add_cancel (by omega)])
-  have hK := QOU.Infra.KummerAdams.kummerCongruence p e (k - n) (k' - n) he (by omega) (by omega)
+  have hK := KummerAdams.kummerCongruence p e (k - n) (k' - n) he (by omega) (by omega)
     (hev k (by omega) hke) (hev k' (by omega) hk'e) hpk hmod
-  rw [QOU.Infra.KummerAdams.zetaReg_eq_neg_X, QOU.Infra.KummerAdams.zetaReg_eq_neg_X] at hK
+  rw [KummerAdams.zetaReg_eq_neg_X, KummerAdams.zetaReg_eq_neg_X] at hK
   exact congrModPow_mul_left (congrModPow_neg hK)
-    (QOU.Infra.KummerAdams.padicNorm_bernoulli_div_le_one n hn2 hne hpn)
+    (KummerAdams.padicNorm_bernoulli_div_le_one n hn2 hne hpn)
 
-end QOU.Infra.DividedPowerSL2
+end DividedPowerSL2
