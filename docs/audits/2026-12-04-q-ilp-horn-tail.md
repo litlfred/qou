@@ -63,3 +63,26 @@ every state outside the old box costs at least 46.
 Probe B (labelled, not production) moved: ⟨tr_D⟩ 0.386 → 0.564 and ⟨cost⟩ 39 → 63 under weight 1; under the trace weight
 ⟨tr_D⟩ 0.66 → 1.19. The Z tail bound certifies Z, not these averages: tr_D grows with the state, so ⟨tr_D⟩ needs its own
 tail bound (|tr_D(s)| ≤ Σ_λ y_λ dim_λ · ‖ρ(word_s)‖) before it can be quoted. Production values are unaffected.
+
+## Spectral relation: the k₂ loop is an arc test (Carl, Dec 4 4:20 PM ET)
+
+The single-strand recurrence (A, B, C) → (C, A + XC, B − XC), X = h², has characteristic polynomial
+(λ − 1)(λ² + (X + 1)λ + 1). At q₀ the quadratic factor has roots e^{±iθ} with cos θ = −(X + 1)/2 (θ = 2.11981820…), so
+every strand vector is CO[k] = U · (1, cos kθ, sin kθ) for a fixed 3×3 matrix U (solved in arb from k = 0, 1, 2 and
+checked at k = 7). For fixed (m, k₀, k₁) each of the five block tests is therefore c₀ + c₁ cos(k₂θ) + c₂ sin(k₂θ) > 0,
+i.e. k₂θ mod 2π lies in an arc. The feasible k₂ are the intersection of ≤ 5 arcs, read off a pre-sorted angle list by
+bisection; Z picks them up from prefix sums of q^{−2k₂}. Every arc endpoint's two neighbours are re-tested directly,
+and the arc radius is asserted below a quarter of the minimal angular gap, so the count is certified, not sampled.
+Blocks with c₀ − |c| > 0 (or c₀ + |c| < 0) are decided for every angle using a rigorous upper bound on |c|.
+
+`computations/probes/q_ilp/q_ilp_box_spectral.py` reproduces the fast enumerator exactly:
+
+| box (K, M) | feasible | Z_box(q₀) | fast enumerator | spectral |
+|---|---|---|---|---|
+| (24, 8) | 21 088 | 2.9475218582891568805 | — | 0.3 s |
+| (48, 16) | 1 264 930 | 3.2084170975678741253 | 1338 s | 6 s |
+| (96, 32) | 26 669 001 | 3.2144216115071331062 | — | 86 s |
+
+With the certified tail at (96, 32) (1.0242 × 10⁻⁵ · Z_box(12, 4) = 1.88 × 10⁻⁵):
+**Z(q₀) ∈ [3.214422, 3.214441]** (relative width 6 × 10⁻⁶). The ILP optimum is still cost 30.
+Precision: 512 bits at (96, 32); every sign decided by its ball, no direct-scan fallbacks.
