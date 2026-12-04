@@ -24,6 +24,11 @@ export default conjecture({
   },
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict EMPIRICAL-IN-STATEMENT. A definition whose E_{0,beta} is the CODATA Q_beta; the Lean file is import-only; binding errors are large (4He -69%). Kept for the record; not to be reworked on its old basis.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-16",
       body: "The headline 0.184% mean error is on TOTAL atomic mass with a CODATA nucleon baseline. On binding energy (same Table 3) the assembly gives D +3.7% but 3H -50.9%, 3He -22.3%, 4He -69.2%, 6Li -41.3%, 7Li -40.1%, 9Be -35.5%. The 'zero empirical fits' wording was replaced: no parameter is tuned, but E_{0,beta} is the CODATA Q_beta (CAL-2 proxy), not the ruled z_D base. Mass-pipeline flag; numbers unchanged.",

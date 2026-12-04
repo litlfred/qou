@@ -141,6 +141,7 @@ import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonWordsCatMap
 import QOU.Observations.LeptonMassAtI
 import QOU.Observations.LeptonColouredBurau
+import QOU.Observations.LeptonTwoColourTorus
 import QOU.Observations.ColouredLadderTwist
 import QOU.Observations.VolumeOrderRule
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
@@ -1142,6 +1143,7 @@ import QOU.Nuclear.StokesIndexCount52
 import QOU.Nuclear.TetIndexDegree
 import QOU.Nuclear.TetIndexTriality
 import QOU.Nuclear.TetBlockFactorisation
+import QOU.Nuclear.FiveTwoWSeries
 import QOU.Nuclear.FiveTwoIndexBase
 import QOU.Nuclear.FiveTwoDegree0
 import QOU.Nuclear.FiveTwoDegree1
@@ -2692,3 +2694,5 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 -- and triangles number C(A,3) on the complete graph, at most A*C(d,2) at in-degree <= d.
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Audit.ConjectureAuditChunkC

@@ -21,6 +21,11 @@ export default conjecture({
     "predictive-content",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A meta-claim over an undefined set of observables; the Lean value is free; it cites the stale CAL-2 pin for q0 (flag only, q0 changes need Carl).",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): of the\n[three-calibration discipline](#def:three-calibration-discipline)" },
     {
       kind: "status",
