@@ -24,6 +24,11 @@ Modes
              (newly in scope, not newly written)
   --check    exit 1 if any (file, class) count is above the baseline (NEW or
              GREW), or if a count dropped and the baseline was not shrunk (STALE)
+  --triage   group the NEW/GREW findings by top directory and route: files
+             that type ℝ/ℂ (or bind RCLike) go to the transcendental-boundary
+             thread, the rest are restated over a ring here
+  --selftest run the scanner on built-in fixtures (comments, strings, char
+             literals, nested comments) and exit 1 on any miscount
 
 Post-merge QA, not a pre-merge gate (owner ruling 2026-11-27: the KG JSON-LD
 check is the only red gate before a merge). Run it on `main` after a merge (skill
@@ -64,6 +69,9 @@ def strip_comments(src: str) -> str:
             i += 1; continue
         if src.startswith("--", i):
             j = src.find("\n", i); i = n if j < 0 else j; continue
+        # Lean char literals '"' and '\"' must not open or close a string.
+        if src.startswith("'\"'", i) or src.startswith("'\\\"'", i):
+            out.append("' '"); i += 3 if src[i + 1] == '"' else 4; continue
         if src[i] == '"':
             j = i + 1
             while j < n and src[j] != '"':
@@ -71,6 +79,37 @@ def strip_comments(src: str) -> str:
             out.append('""'); i = j + 1; continue
         out.append(src[i]); i += 1
     return "".join(out)
+
+
+ANALYTIC_TYPE_RE = re.compile(r"ℝ|ℂ|\bReal\b|\bComplex\b|\[\s*(?:RCLike|IsROrC)\s")
+
+
+def count(code: str) -> dict:
+    c = {k: len(rx.findall(code)) for k, rx in RX.items()}
+    return {k: v for k, v in c.items() if v}
+
+
+SELFTEST = [
+    # (source, expected counts)
+    ("variable {K : Type*} [Field K]\nexample : True := by field_simp", {"field-class": 1, "field-tactic": 1}),
+    ("-- [Field K] field_simp\n/- [Field K] /- nested -/ field_simp -/\nexample := 1", {}),
+    ('def s := "[Field K] field_simp"\nexample := 1', {}),
+    ("def c := '\"'\nvariable [Field K]\ndef d := \"x\"", {"field-class": 1}),
+    ("def c := '\\\"'\nvariable [DivisionRing K] [LinearOrderedField L]", {"field-class": 2}),
+    ("theorem field_simp_free : True := trivial\nvariable [CommRing R] [IsField R]", {}),
+    ("variable [ Field K ]  -- spaced binder\n", {"field-class": 1}),
+]
+
+
+def selftest() -> int:
+    bad = 0
+    for src, want in SELFTEST:
+        got = count(strip_comments(src))
+        if got != want:
+            bad += 1
+            print(f"FAIL {src!r}: got {got}, want {want}")
+    print(f"selftest: {len(SELFTEST) - bad}/{len(SELFTEST)} passed")
+    return 1 if bad else 0
 
 
 def analytic_modules():
@@ -87,8 +126,7 @@ def scan():
         if rel.startswith(".lake/") or rel.startswith(BOUNDARY) or rel in skip:
             continue
         code = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
-        c = {k: len(rx.findall(code)) for k, rx in RX.items()}
-        c = {k: v for k, v in c.items() if v}
+        c = count(code)
         if c:
             hits[rel] = c
     return hits
@@ -126,8 +164,31 @@ def totals(d):
     return {k: sum(v.get(k, 0) for v in d.values()) for k in CLASSES}
 
 
+def triage(hits, base):
+    grew, _ = compare(hits, base)
+    files = sorted({f for f, *_ in grew})
+    groups = {}
+    for f in files:
+        code = strip_comments((LEAN / f).read_text(encoding="utf-8", errors="replace"))
+        route = "boundary" if ANALYTIC_TYPE_RE.search(code) else "ring"
+        top = "/".join(f.split("/")[:2]) if f.startswith("QOU/") else f.split("/")[0]
+        g = groups.setdefault(top, {"ring": 0, "boundary": 0, "markers": 0})
+        g[route] += 1
+        g["markers"] += sum(hits.get(f, {}).values()) - sum(base.get(f, {}).values())
+    print(f"{'directory':40s} {'ring':>5s} {'bound':>5s} {'markers':>7s}")
+    for top, g in sorted(groups.items(), key=lambda x: -(x[1]["ring"] + x[1]["boundary"])):
+        print(f"{top:40s} {g['ring']:5d} {g['boundary']:5d} {g['markers']:7d}")
+    print(f"total: {sum(g['ring'] for g in groups.values())} to restate over a ring, "
+          f"{sum(g['boundary'] for g in groups.values())} typed ℝ/ℂ (route to the boundary thread)")
+    return 0
+
+
 def main():
+    if "--selftest" in sys.argv:
+        return selftest()
     hits = scan()
+    if "--triage" in sys.argv:
+        return triage(hits, load())
     if "--write" in sys.argv:
         if BASELINE.exists():
             print(f"refusing: {BASELINE.relative_to(ROOT)} exists; use --shrink")
