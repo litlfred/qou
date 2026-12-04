@@ -8,6 +8,6 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:alpha-em-two-loop-bloch-schwinger",
   title: "Two-loop Bloch–Schwinger fixed point for the fine-structure constant",
-  lean: { ref: "qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass" },
+  lean: { ref: "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned" },
   tags: ["fine-structure-constant", "two-loop", "bloch-group"],
 });

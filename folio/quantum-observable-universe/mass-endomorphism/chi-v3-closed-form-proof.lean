@@ -72,7 +72,7 @@ noncomputable def chi_V3_difference_polynomial (q : ℝ) : ℝ :=
   -(q^5 + q^3 - q - q⁻¹) / 4
 
 -- Ref: [leitner2026] rem:chi-v3-closed-form-proof
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1987] doi:10.2307/1971403
 /-- **Closed form for `χ_(3)(β_n) − χ_(3)(β_p)`** (factored). -/
 theorem chi_V3_difference_eq_factored (q : ℝ) (hq : q ≠ 0) :
     chi_V3_beta_n q - chi_V3_beta_p q

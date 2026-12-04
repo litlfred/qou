@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-2505.22900v2",
     "dir": "library/arxiv-2505.22900v2",
-    "pdf": "library/arxiv-2505.22900v2/arxiv-2505.22900v2.pdf",
-    "stage": "candidates",
-    "pages": 10,
-    "sections": 10,
-    "arxiv": "2505.22900v2"
+    "stage": "candidates"
   },
   "type": "article",
   "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",

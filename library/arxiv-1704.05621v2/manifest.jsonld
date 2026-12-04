@@ -9,29 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-1704.05621v2",
-  "contains": [
-    "library/arxiv-1704.05621v2/sections/sec-front-matter",
-    "library/arxiv-1704.05621v2/sections/sec-000",
-    "library/arxiv-1704.05621v2/sections/sec-001",
-    "library/arxiv-1704.05621v2/sections/sec-002",
-    "library/arxiv-1704.05621v2/sections/sec-003",
-    "library/arxiv-1704.05621v2/sections/sec-004",
-    "library/arxiv-1704.05621v2/sections/sec-005"
-  ],
+  "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "PROOF OF CHAPOTON’S CONJECTURE ON NEWTON POLYGONS OF q-EHRHART POLYNOMIALS — Recently, Chapoton found a q-analog of Ehrhart polynomials, which are polynomials in x whose coeﬃcients are rational\n\n**PROOF OF CHAPOTON’S CONJECTURE ON NEWTON POLYGONS OF q-EHRHART POLYNOMIALS**\n\n*JANG SOO KIM AND U-KEUN SONG*\n\n13 pp, 7 sections.\n\n**Abstract.** Recently, Chapoton found a q-analog of Ehrhart polynomials, which are polynomials in x whose coeﬃcients are rational functions in q. Chapoton conjectured the shape of the Newton polygon of the n umerator of the q-Ehrhart polynomial of an order polytope. In this paper, we p rove Chapoton’s conjecture.\n\n**Outline.** Front matter; 1 Introduction; 2 The main result; 3 Some properties of linear extensions; 4 Proof of Theorem ??; Acknowledgement; References\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1.1: Let M be a polytope satisfying the following conditions:\n- Theorem 3.5: ] also shows a nice q-analog of the Ehrhart-Macdonald reciprocity:\n- Theorem 2.5: Let P be a naturally labeled poset on {1, 2, . . . , m}. Let b1 ≤ b2 ≤\n- Proposition 2.2: Let P be a poset on {1, 2, . . . , m}. Suppose that P is naturally\n- Proposition 2.2: implies that for a naturally labeled poset P on {1, 2, . . . , m}, we\n- Proposition 2.4: Let P be a poset on {1, 2, . . . , m} such that P is naturally",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -47,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-1704.05621v2",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-1704.05621v2.pdf",
     "source_sha256": "22311cc263e08d5135f99dc22217959e336abbf68c617939755a944ea5975832",
-    "pages": 13,
-    "arxiv": {
-      "id": "1704.05621",
-      "version": "2",
-      "primary_class": "math.CO",
-      "stamp_date": "4 Jun 2018"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

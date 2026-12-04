@@ -37,7 +37,7 @@ LaTeX label: `conj:knot-factor-frobenius-pairing`
 
 namespace QOU.BraidKnot
 
-open QOU.MathlibExt QOU.Hecke.KnotFactor
+open MathlibExt QOU.Hecke.KnotFactor
 
 /-- **Knot-factor Frobenius pairing on a `K`-algebra `A`.**  A cyclic linear
     trace `markovTrace`, a pairing trace `pairingTrace`, and a central element

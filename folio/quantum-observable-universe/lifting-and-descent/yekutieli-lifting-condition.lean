@@ -117,7 +117,7 @@ universe w' w v u
 open CategoryTheory Opposite
 open QOU.CentralExtension
 open QOU.CentralExtension.CechGerbe
-open QOU.MathlibExt.StackGerbe
+open StackGerbe
 open MathlibExt.GerbeCentralExtensionAndCocycleComparison
 open MathlibExt.StackGerbeCentralExtensionTheorem417
 

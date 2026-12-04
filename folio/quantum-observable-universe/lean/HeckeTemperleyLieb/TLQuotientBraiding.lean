@@ -24,7 +24,7 @@ by negligible morphisms. This file connects the two.
   modular data of `TLQuotientModularData`.
 
 Not proved here: these maps assembled into Mathlib's `BraidedCategory` and
-`QOU.MathlibExt.BalancedCategory` on one category containing every strand count; that needs the
+`MathlibExt.BalancedCategory` on one category containing every strand count; that needs the
 `MonoidalCategory` structure on the glued category.
 
 No empirical input; everything is over an arbitrary field with `A ≠ 0`, `δ = A² + A⁻²`.

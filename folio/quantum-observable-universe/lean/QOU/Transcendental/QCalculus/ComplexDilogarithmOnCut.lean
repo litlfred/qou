@@ -173,6 +173,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Complex
 
