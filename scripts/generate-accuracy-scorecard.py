@@ -90,6 +90,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
+    ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -413,6 +414,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     aqi = loaded["computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json"]["data"]
     asp = loaded["computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json"]["data"]
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
+    pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -447,8 +449,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "within-3-sigma": "within 3σ", "discrepant": "discrepant", "not-compared": "not compared",
     }
 
+    # A Conditional row names the paper conjectures it rests on (owner, 2026-12-04: "condtional
+    # needs conjecture in a paper and llinked in things like accuracy dashboard"). The list comes
+    # from the epistemic-status witness; a hypothesis with no paper conjecture yet is said so.
+    def _conj_md(rid: str) -> str:
+        r = es_rows.get(rid, {})
+        if r.get("status") != "Conditional":
+            return ""
+        links = [f"[`{c['label']}`]({c['md']})" for c in r.get("conjectures", [])]
+        out = " on " + ", ".join(links) if links else ""
+        if r.get("conjecture_missing"):
+            out += f" (no paper conjecture yet for {r['conjecture_missing']})"
+        return out
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**"
+        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -599,6 +614,24 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mean(b_rels) * HUNDRED, 2)}%` | `{_fmt_fixed(_median(b_rels) * HUNDRED, 2)}%` | "
             f"`{_fmt_ppq(_median(b_rels))}` | `{_fmt_fixed(bpa_pred, 3)}` | `{_fmt_fixed(bpa_exp, 3)}` |"
         )
+
+    cond_ledger_rows: list[str] = []
+    for _rid, _r in es_rows.items():
+        if _r["status"] != "Conditional":
+            continue
+        _cj = _r.get("conjectures", [])
+        cond_ledger_rows.append(
+            f"| `{_rid}` | " + ("; ".join(f"[{c['title']}]({c['md']}) (`{c['label']}`)" for c in _cj) or "—") + " | "
+            + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
+            + (_r.get("conjecture_missing") or "—") + " |"
+        )
+    plb = pl["binding"]
+    binding_band_rows.append(
+        f"| Pauli-ladder variant: $B_{{\\mathrm{{pred}}}}$ minus the two-species ladder energy at $d = 8\\varepsilon_F/(3A)$ "
+        f"(all $A \\ge 2$) | `{int(plb['count'])}` | `{int(plb['conditional_bound'])}/{int(plb['count'])}` | "
+        f"`{_fmt_fixed(_m(plb['conditional_mean_abs_pct']), 2)}%` | `{_fmt_fixed(_m(plb['conditional_median_abs_pct']), 2)}%` | "
+        f"`{_fmt_ppq(_m(plb['conditional_median_abs_pct']) / HUNDRED)}` | — | {_st('binding_pauli_ladder')} |"
+    )
 
     # ── Zero-Fit 3D q-Tetrahedral Simplicial Network (3.2c) ───────────────────
     t3d_bands = t3d["ame2020_band_comparison_2542"]
@@ -1280,12 +1313,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         )
     t3d_qb_b = t3d_qbeta["zero_fit_3d_beta_coulomb"]
     t3d_qb_n = int(t3d_qbeta["n_composite_transitions"])
+    plq = pl["composite_qbeta"]
+    plq_n = int(plq["count"])
+    for _k, _lbl, _rid, _diag in (
+        ("production", "**Production binding $B_{\\mathrm{pred}}$ ($A \\ge 2$)**", "q_beta_composite_production",
+         "the binding every other row of this page uses; no asymmetry or odd-even term, so isobars are too flat"),
+        ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
+         "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+    ):
+        beta_band_rows.append(
+            f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
+            f"`{_fmt_fixed(_m(plq[_k + '_mean_abs_pct']), 1)}%` | **`{_fmt_fixed(_m(plq[_k + '_median_abs_pct']), 1)}%`** | "
+            f"`{_fmt_ppq(_m(plq[_k + '_median_abs_pct']) / HUNDRED)}` | {_st(_rid)}: {_diag} |"
+        )
     beta_band_rows.append(
         f"| **3D $q$-Tetrahedral Simplicial ($A \\ge 2$, $\\beta$-gap)** | `{t3d_qb_n}` | "
         f"`{int(t3d_qb_b['exothermic'])}/{t3d_qb_n}` | `{_fmt_fixed(_m(t3d_qb_b['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"**`{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`** | "
         f"`{_fmt_ppq(_m(t3d_qb_b['median_abs_rel_err']))}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
+        f"{_st('tetrahedral_3d_simplicial')}: 3D $\\beta$-gap binding of the simplicial probe (not the production binding); 3D Coulomb + Wigner quartet symmetry cuts median error from `{_fmt_fixed(_m(t3d_qbeta['legacy_1d_ruled']['median_abs_rel_err']) * HUNDRED, 1)}%` to `{_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}%`; discrete shell steps remain |"
     )
 
     # ── Category 5: Alpha-decay Gamow WKB & 1,051 derived Q_alpha ────────────
@@ -1967,6 +2013,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_BETA_COMPOSITE": f"{len(beta_records) - 1:,}",
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
+        "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
+        "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
+        "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
+                                          if r["status"] == "Conditional" and not r.get("conjectures"))),
         "QBETA_BASE_MEV": _fmt_fixed(qbeta_base, 6),
         "NV_CROSSING": f"{int(nint(nv_crossing)):,}",
         "NV_PRED_6": _fmt_fixed(nv_pred, 6),
@@ -2039,7 +2089,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     def _made(rid: str | None) -> str:
         st = _status(rid) if rid else "Unclassified"
-        return _ref(st.lower(), st.lower())
+        cell = _ref(st.lower(), st.lower())
+        r = es_rows.get(rid or "", {})
+        if st == "Conditional":
+            # Paper-internal links to the conjectures the row rests on (owner, 2026-12-04).
+            links = [f"[{c['label'].split(':', 1)[1]}](#{c['label']})" for c in r.get("conjectures", [])]
+            if links:
+                cell += " on " + ", ".join(links)
+            if r.get("conjecture_missing"):
+                cell += " (hypothesis not yet stated as a conjecture)" if not links else " and an unstated hypothesis"
+        return cell
 
     def _agree(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -2121,12 +2180,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_agree('q_beta_nine_strand', n9_pull)} |"
         ),
         (
-            f"| $\\beta^-$ decays of nuclei, 1D chain | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
+            f"| $\\beta^-$ decays of nuclei, production binding | ${int(plq['production_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['production_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_composite_production')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
+            f"| $\\beta^-$ decays of nuclei, production binding with Pauli ladder | ${int(plq['conditional_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['conditional_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
+            f"| $\\beta^-$ decays of nuclei, 1D chain (ruled law, superseded binding) | ${n_beta_comp_exo}$ of ${n_beta_comp}$ | "
             f"${n_beta_comp}$ of ${n_beta_comp}${_src('ame2020')} | median ${_fmt_fixed(beta_comp_med * HUNDRED, 0)}\\%$ in $Q$ | "
             f"{_made('hecke_1d_chain')} | {_agg([x['pull'] for x in beta_records if x['A'] >= 2])} |"
         ),
         (
-            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral $\\beta$-gap reading (not production) | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
             f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
         ),
@@ -2146,6 +2215,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Binding, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ (3D $q$-tetrahedral) | 3D simplicial | AME2020{_src('ame2020')} | "
             f"median ${_fmt_fixed(_median(all_b_rels) * HUNDRED, 2)}\\%$ (${_fmt_fixed(_mean(all_b_rels) * HUNDRED, 2)}\\%$ mean) | "
             f"{_made('tetrahedral_3d_simplicial')} | {_agg([x['b_pull'] for x in nuclide_records])} |"
+        ),
+        (
+            f"| Binding, all ${int(plb['count'])}$ nuclides, with Pauli ladder | 3D simplicial + ladder | AME2020{_src('ame2020')} | "
+            f"median ${_fmt_fixed(_m(plb['conditional_median_abs_pct']), 2)}\\%$ (${_fmt_fixed(_m(plb['conditional_mean_abs_pct']), 2)}\\%$ mean) | "
+            f"{_made('binding_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all ${len(nuclide_records)}$ nuclides with $A \\ge 2$ | 3D simplicial | AME2020{_src('ame2020')} | "

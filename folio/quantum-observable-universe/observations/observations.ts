@@ -116,6 +116,27 @@ export default chapter({
         "atom-mass-full-hecke-table-data",
       ],
     }),
+    // Owner, 2026-12-04: "condtional needs conjecture in a paper and llinked in things like
+    // accuracy dashboard... conditonallity should be clear". One conjecture per hypothesis
+    // behind a Conditional row of the accuracy scorecard; each row links here.
+    section({
+      title: "Hypotheses behind the conditional predictions",
+      label: "sec:conditional-prediction-hypotheses",
+      blocks: [
+        "conditional-hypotheses-intro",
+        "pauli-ladder-fermi-spacing",
+        "coulomb-cell-fibre-steps",
+        "watson-fcc-thomson-blob-coulomb",
+        "alpha-em-two-loop-bloch-schwinger",
+        "electroweak-vev-fixed-point",
+        "weak-axial-cabibbo-cayley",
+        "neutron-lifetime-weak-bridge",
+        "nine-strand-saddle-factorises",
+        "nine-strand-hopf-quantum",
+        "weyl-balanced-finite-qdilog-scale",
+        "tritium-mirror-coulomb-closure",
+      ],
+    }),
     section({
       title: "Mass predictions vs Feynman amplitudes",
       label: "sec:mass-predictions-method-feynman-qou-comparison",

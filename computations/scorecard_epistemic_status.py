@@ -30,6 +30,7 @@ Usage: python3 computations/scorecard_epistemic_status.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -83,6 +84,8 @@ MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
+PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
+MASS_TABLE_PY = "computations/mass_table_comprehensive.py"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
 
@@ -126,6 +129,23 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
+    # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
+    # CONDOITIONAL too if improves (or w/in same scale)". Production binding minus the Pauli-ladder
+    # occupation energy at the radius-law Fermi spacing. Q_beta median 167 % -> 62 %; total
+    # binding mean 30.4 % -> 33.6 % (same scale). conj:pauli-ladder-fermi-spacing.
+    "binding_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                             "production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); "
+                             "conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) "
+                             "and on the production binding's own port cap and spectral measure; no fitted parameter"),
+    "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                            "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
+                            "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
+    # 2026-12-04 owner tap "production binding model, both labelled" (bean qou-isow): the composite
+    # Q_beta- row on the production binding B_pred, beside the ruled-law 1D row and the 3D beta-gap row.
+    "q_beta_composite_production": ("Conditional", MASS_TABLE_PY, "TetrahedralSimplicialEvaluator",
+                                    "composite Q_beta- = Q_n + B_pred(A, Z+1) - B_pred(A, Z) on the production binding "
+                                    "(strong part minus corpus Coulomb); inherits its three-strand port cap and linear "
+                                    "spectral measure"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -280,6 +300,67 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 }
 
 
+# Conditional row -> the paper conjectures it rests on (owner, 2026-12-04: "condtional needs
+# conjecture in a paper and llinked in things like accuracy dashboard... conditonallity should be
+# clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
+# Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
+# the scorecard and dashboard as "no paper conjecture yet" for the missing part.
+CONJECTURES: dict[str, list[str]] = {
+    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing"],
+    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing"],
+    "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
+    "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum"],
+    "q_beta_nine_strand_weyl_sinh": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
+                                     "conj:weyl-balanced-finite-qdilog-scale"],
+    "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
+    "v_weak": ["conj:electroweak-vev-fixed-point"],
+    "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
+    "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
+    "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
+    "tau_n_bare": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                   "conj:neutron-lifetime-weak-bridge"],
+    "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                      "conj:neutron-lifetime-weak-bridge"],
+}
+# Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
+NOT_YET: dict[str, str] = {
+    "binding_pauli_ladder": "the production binding's three-strand port cap and linear spectral measure",
+    "q_beta_pauli_ladder": "the production binding's three-strand port cap and linear spectral measure",
+    "q_beta_nine_strand": "C9-Λe, the electron anchor of the release temperature",
+}
+
+
+def _unescape(s: str) -> str:
+    try:
+        return json.loads(f'"{s}"')
+    except json.JSONDecodeError:
+        return s
+
+
+def _conjecture_index() -> dict[str, dict[str, str]]:
+    """conj: label -> {md, lean_ref, title} for every conjecture block in the qou folio."""
+    import re
+    out: dict[str, dict[str, str]] = {}
+    for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
+        txt = ts.read_text(encoding="utf-8")
+        if "conjecture(" not in txt:
+            continue
+        lab = re.search(r'label:\s*"(conj:[^"]+)"', txt)
+        if not lab:
+            continue
+        ref = re.search(r'ref:\s*"([^"]+)"', txt)
+        title = re.search(r'title:\s*\n?\s*"((?:[^"\\]|\\.)*)"', txt)
+        out[lab.group(1)] = {"md": str(ts.with_suffix(".md").relative_to(REPO)),
+                             "lean_ref": ref.group(1) if ref else "",
+                             "title": _unescape(title.group(1)) if title else lab.group(1)}
+    return out
+
+
 def main() -> int:
     failures: list[str] = []
     rows_out: dict[str, dict[str, str]] = {}
@@ -297,6 +378,32 @@ def main() -> int:
         rows_out[rid] = {"status": status, "derivation_status": concept,
                          "derivation_status_iri": f"{SKOS_SCHEME}/{concept}",
                          "basis": basis, "basis_excerpt": excerpt, "gloss": gloss}
+    conj_index = _conjecture_index()
+    missing: list[str] = []
+    for rid, labels in CONJECTURES.items():
+        if rid not in rows_out:
+            failures.append(f"{rid}: conjecture map names an unknown row")
+            continue
+        if rows_out[rid]["status"] != "Conditional":
+            failures.append(f"{rid}: conjecture map on a {rows_out[rid]['status']} row")
+    for rid, r in rows_out.items():
+        if r["status"] != "Conditional":
+            continue
+        conj = []
+        for lab in CONJECTURES.get(rid, []):
+            c = conj_index.get(lab)
+            if c is None:
+                failures.append(f"{rid}: {lab} is not a conjecture block in the folio")
+            elif not c["lean_ref"]:
+                failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
+            else:
+                conj.append({"label": lab, **c})
+        r["conjectures"] = conj
+        if not conj:
+            r["conjecture_missing"] = "every hypothesis"
+            missing.append(rid)
+        elif rid in NOT_YET:
+            r["conjecture_missing"] = NOT_YET[rid]
     for f in failures:
         print("FAIL", f)
 
@@ -319,6 +426,7 @@ def main() -> int:
     })
     wb.add_data("rows", rows_out)
     wb.add_data("counts", counts)
+    wb.add_data("conditional_without_paper_conjecture", missing)
     wb.add_assertion("every_basis_present_and_quoting", computed=str(len(failures)), expected="0",
                      tolerance="0", source="each basis file exists and contains its excerpt")
     wb.save({"q0Anchor": "independent",
