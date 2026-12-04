@@ -128,3 +128,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-04 — owner ruling + new exclusion (PR #11305)
 Owner card 15:21Z: W with Λ³W ≅ 𝟙 stays a named hypothesis (no colour axiom datum, no reuse of flavour W, K0 not counted). New exclusion (argument, not yet Lean; gap map §3b): Rep U_q(sl₂) at generic q has no three-dimensional Hecke-type object — V_j⊗V_j has 2j+1 distinct braiding eigenvalues, and 𝟙³, V⊕𝟙 fail. So W must come from outside the single-fibre category. Once W exists, Kazhdan–Wenzl (1993) pins the colour category to Rep U_q(sl₃) twisted by ω ∈ ℤ/3: a gerbe route (qou-y7vg) must produce a ℤ/3 class.
+Update (same day): the exclusion is now Lean, `QOU/StandardModel/HeckeTypeColourExclusion.lean` (0 sorry; the U_q(sl₂) eigenvalue formula is the cited input), PR #11305 head 498617095ac.
