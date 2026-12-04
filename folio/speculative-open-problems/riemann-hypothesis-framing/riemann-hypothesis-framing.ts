@@ -15,6 +15,7 @@ export default chapter({
         "rh-reeb-spectral-dictionary",
         "rh-surreal-bound",
         "rh-where-analysis-enters",
+        "rh-char-p-gamma",
       ],
     }),
   ],
