@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:51Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T15:35:00Z
 parent: qou-8lxd
 ---
 
@@ -31,3 +31,6 @@ Tower status [reading: qou-ggdk]: MIXED — RT at a root of unity is a fibre-lev
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — S2 generation test bears on T(2,8) (S4 electroweak sibling)
+S2 (PR #11313) reports that its S5 generation test, if applied to all carriers, excludes T(2,8). That is S2's conditional finding, not a ruling: Carl's tap of 2026-12-04 keeps both 4₁ and T(2,8) open for the Higgs. Recorded here so the m_H work sees it. Gap map: `docs/audits/2026-12-04-electroweak-gap-map.md`.
