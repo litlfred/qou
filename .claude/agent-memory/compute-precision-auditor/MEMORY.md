@@ -844,3 +844,5 @@ small container. Pre-fix B moved only at the float64 floor (²H 8.5e-17, ⁴He 1
   (6 RED, all pre-existing; my file in 0 lines). TRAP: the prompt's "MEMORY.md is 237 lines"
   was stale (834). TRAP: a "before" arm that OOMs writes nothing, so the diff you read is
   after-vs-after; check the producer exit code before trusting a 0-move diff.
+
+- [LP-dual validator flags](lp-dual-validator-flags.md) — TRAP: the 6 linprog-flagged witnesses are NOT re-routable to lp_dual_solver (different LP form)
