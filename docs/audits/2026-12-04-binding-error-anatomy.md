@@ -107,3 +107,35 @@ overbinds by 49 %, so the cap is not the whole story below A = 16.
 Next derivation question: whether a port count of 4 follows from the FCC tetrahedral
 structure (each site sits in 4 up-tetrahedra and 4 down-tetrahedra) rather than the 3-edge
 colouring. That is the open part of `qou-h1e0`; the choice of P is an owner call.
+
+## Can the lattice fix P? (owner card 2026-12-04, "Try to derive P from the lattice")
+
+**Literature and corpus.** The port cap has no derivation in the corpus. The 2026-12-02 review
+(Gap 5, P2) records that "why each nucleon has 6 usable ports, and why only up-tetrahedra count,
+are still assumptions". `QOU/Nuclear/FccUpTetrahedraCounting.lean` (sorry-free) proves the lattice
+facts: every site lies in exactly four up-tetrahedra (`mem_verts_iff_base`), and two distinct
+up-tetrahedra share no edge (`eq_of_two_common_vertices`). So a site's 12 edges split into 4
+groups of 3, one group per up-tetrahedron. The textbook FCC tiling (tetrahedra and octahedra)
+gives the same counts: 12 edges, 8 tetrahedra (4 up and 4 down) and 6 octahedra per site.
+
+**Result: scope-(a) negative.** The lattice supplies several per-site integers, and each one can
+be read as a port count:
+
+| reading of a "port" | P | fixes P from the lattice alone? |
+|---|---|---|
+| one edge group (the 3 edges of one up-tetrahedron) | 3 | no: needs "a nucleon binds through one cell" |
+| one edge per up-tetrahedron | 4 | no: needs "one bond per cell" and "up, not down" |
+| 6 strand ports (2026-12-02 review) | 6 | no |
+| one edge per tetrahedron, up and down | 8 | no |
+| every edge | 12 (no cap) | no |
+
+Inversion swaps up- and down-tetrahedra, so "only up" is itself a choice. The production 3 can be
+read as one up-tetrahedron's edges, which is as lattice-natural as 4. Choosing among these rows
+by the binding residual would be selection against the target, so I do not choose one. The
+lattice narrows P to this list; it does not fix P. A derivation needs a rule, from the strand
+picture, that says what a port attaches to (an edge, a cell, or a strand). Measured values
+(P = 3, 4, 6 above) are monotone in P, so P = 8 and P = 12 overshoot further.
+
+What would decide it: a derived port-to-cell rule from the nucleon's strand content, for example
+the Lean `port_cluster` per-port expectation in `computations/probes/mtower/f9d_port_cluster.lean`,
+evaluated on one FCC up-tetrahedron. That is the next step on `qou-h1e0`.
