@@ -1,5 +1,35 @@
 {
  "schema": "base-ring-exceptions/v1",
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
- "files": {}
+ "files": {
+  "QOU/Confinement/KIndependenceNearOne.lean": {
+   "field-class": 1,
+   "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring",
+   "pr": "#TBD"
+  },
+  "QOU/Nuclear/CoulombShellShapeFactor.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "reason": "the shell energy ½ΣΣ PᵢPⱼ/max(rᵢ,rⱼ) and f² divide by arbitrary positive radii and charges; the dilation and charge-scale invariances are statements about that division",
+   "pr": "#TBD"
+  },
+  "QOU/Nuclear/WeylBalancedReleaseParity.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "reason": "the bar-parity family s^k·(s − s⁻¹) is quantified over every s > 1 with s⁻¹ and integer powers, so every element above 1 must be invertible",
+   "pr": "#TBD"
+  },
+  "QOU/Nuclear/ExchangeSignFromTensor.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "reason": "§5 Rayleigh-quotient bound divides by an arbitrary spectral gap (any positive element), which is the statement",
+   "pr": "#TBD"
+  },
+  "QOU/Nuclear/IsospinCountLogShape.lean": {
+   "field-class": 2,
+   "field-tactic": 4,
+   "reason": "the log-like functional's secant bounds 1 − r⁻¹ ≤ L r ≤ r − 1 are quantified over every r > 0, so every positive element must be invertible",
+   "pr": "#TBD"
+  }
+ }
 }
