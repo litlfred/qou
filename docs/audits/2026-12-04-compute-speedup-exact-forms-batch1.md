@@ -149,8 +149,11 @@ lexicographically) gives:
 | continuum mirror rows | unchanged | unchanged |
 | probe wall time | 34 s | 6 s |
 
-The Watson rows are scored in `ACCURACY.md`, so the probe switch is held for the owner. The
-patch is saved at `/mnt/project-files/compute-speedup/watson-exact-table-and-multistart.patch`.
+The Watson rows are scored in `ACCURACY.md`, so the switch was put to the owner, who chose
+option A, "Switch, multi-start search" (2026-12-04, recorded in
+`docs/coordination/owner-rulings.md`). The probe now uses the exact table and the multi-start
+search; the 76 × 152 quadrature is kept as a reference behind `--reference-quadrature`
+(110 × 220 grid), and `ACCURACY.md` carries the new Watson row.
 
 ## Process change
 
