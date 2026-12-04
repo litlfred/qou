@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-11-29T10:26:31Z
+updated_at: 2026-12-04T16:40:00Z
 parent: qou-8lxd
 ---
 
@@ -125,3 +125,6 @@ Ready PR opened: https://github.com/litlfred/qou/pull/9228 (head 5978c1eb262, Re
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — owner ruling + new exclusion (PR #11305)
+Owner card 15:21Z: W with Λ³W ≅ 𝟙 stays a named hypothesis (no colour axiom datum, no reuse of flavour W, K0 not counted). New exclusion (argument, not yet Lean; gap map §3b): Rep U_q(sl₂) at generic q has no three-dimensional Hecke-type object — V_j⊗V_j has 2j+1 distinct braiding eigenvalues, and 𝟙³, V⊕𝟙 fail. So W must come from outside the single-fibre category. Once W exists, Kazhdan–Wenzl (1993) pins the colour category to Rep U_q(sl₃) twisted by ω ∈ ℤ/3: a gerbe route (qou-y7vg) must produce a ℤ/3 class.
