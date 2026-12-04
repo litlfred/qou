@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Projection
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.ExtensionClass — the topological charge as a splitting obstruction
+# ExtensionClass — the topological charge as a splitting obstruction
 
 Beans `qou-fngs`, `qou-zut2`. The corpus reaches its topological integer **two**
 ways, neither of them homotopy theory. A third candidate was on the books; this
@@ -86,7 +86,7 @@ somewhere. It is just not nonzero here.
 -- Ref: [leitner2026] quantum-observable-universe/information-theory
 -/
 
-namespace QOU.Mathlib.ExtensionClass
+namespace ExtensionClass
 
 open QOU.SelfDualSES
 
@@ -454,4 +454,4 @@ theorem heckeSES_isSplit_of_ordered {R : Type u} [Field R] [LinearOrder R]
     IsSplit (heckeSES f q) :=
   heckeSES_isSplit f q q⁻¹ hquad (isUnit_iff_ne_zero.mpr (twoQ_ne_zero_of_ordered hq))
 
-end QOU.Mathlib.ExtensionClass
+end ExtensionClass
