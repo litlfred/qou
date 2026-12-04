@@ -208,9 +208,6 @@
    "MaassWaveformHalf.periodic": [
     "limit-existence"
    ],
-   "eulerGamma": [
-    "limit-existence"
-   ],
    "type6": [
     "limit-existence"
    ]
