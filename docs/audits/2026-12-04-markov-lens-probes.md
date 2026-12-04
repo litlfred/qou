@@ -61,3 +61,40 @@ about that.
 `MarkovLensBernoulliTwist.lean`: generic `[Field R]` for items 1–4, `ℝ` only for
 `fluxElectron_not_multiple` (needs evaluation at `q = 2, 3`). Not claimed in Lean: that
 `fluxElectron` is the flux of `σ₀σ₁σ₀` (that step is the sympy check E1).
+
+## Round 2 (owner: "try all")
+
+### Probe D: `[E,F]` as the exclusion process's own `U_q(sl₂)` symmetry
+
+Literature: the ASEP generator commutes with a `U_q(sl₂)` action (Sandow–Schütz, Europhys.
+Lett. 26 (1994) 7); self-duality is built from it (Schütz, J. Stat. Phys. 86 (1997) 1265).
+Preregistered in `PREREGISTRATION.md` Round 2 (`a943969e4`); probe
+`markov_lens_symmetry_probe.py`.
+
+| Check | Verdict |
+|---|---|
+| D0 `μ_{ρ_D}(N) = q^{2N−3}/[2]³` on all four sectors | yes: Bernoulli(`ρ_D`) is the `K`-twist on the whole space |
+| D1 `tr_{N=0} = tr_{N=3} = χ_(3)`, `tr_{N=1} = tr_{N=2}` | yes (Schur–Weyl) |
+| D2 full functional `F = Tr(K^{⊗3}Δ³[E,F]·)/[2]³` is `k·ε` (prereg) | **no**, scope (a) negative |
+| D3 `F = −ε + (q³−q⁻³)[3]_q·χ_(3)/[2]³` | **yes**, exact; Lean `fullEF_eq_neg_eps_add_extreme` |
+| D4 `ε = −h(χ_(3) + χ_(2,1))/[2]³` | yes (restates the corpus formula) |
+
+Reading of D3: on the nucleon weight spaces `Δ³[E,F] = [2T₃]_q = ±1`, so in `ε` the commutator
+is exactly the isospin sign and carries no `q`. The only place `[E,F]` would add `q`-dependence is
+the extreme weights `|T₃| = 3/2`, which the nucleon restriction discards. So the open C1 sentence
+sharpens from "why `[E,F]`" to "why restrict the `U_q`-symmetric trace to `|T₃| = ½`". That is a
+real reduction, not a closure.
+
+### R2: superdiffusivity and `ν_q`
+
+Balázs–Seppäläinen, *Order of current variance and diffusivity in the asymmetric simple
+exclusion process*, Ann. Math. 171 (2010) 1237–1265, arXiv:math/0608400: current variance of
+order `t^{2/3}`, so no finite Green–Kubo viscosity for 1-D ASEP at fixed asymmetry.
+
+Wording check, by grep over `folio/quantum-observable-universe/**/*.md` for viscosity, `ν_q`,
+Green–Kubo and transport coefficient near ASEP / exclusion / Markov / hydrodynamic: **no block
+calls `ν_q` a transport coefficient of the Hecke chain.** `ν_q = ħ_q/2 = (q−1)/(2q)` is defined
+microscopically (`planck-reynolds.md`, `qns-unit-layers.md`), and the intro says only that the
+Markov trace "induces a discrete quantum diffusion process" (`intro-key-results.md`). So the
+corpus is already consistent with the theorem. No content change proposed; the citation is
+recorded here and on bean `qou-wtgy` for whoever next writes about the chain's hydrodynamics.
