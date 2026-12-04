@@ -64,6 +64,8 @@ Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
 | `dim V = 2` from `C(n,2) = 1` (T0) | `AtomicityFromSelfDuality.dim_two_of_choose_two_eq_one` | proved |
 | `sp₂ = sl₂` (T6 closeable core) | `AtomicitySelfDualToSymplectic.sp_fin_one_eq_sl` | proved |
 | Lie rank is a Lie-equivalence invariant (infinite field) | `AtomicityLieChain.rank_eq_of_lieEquiv` (new) | proved |
+| Every additive grading of braid words (group hom `B_n → A`, `A` abelian) is a power of the writhe; so a third flavour grading orthogonal to `(n, T₃)` cannot be additive on `B_n` (`qou-n6ls`, proved-neg for that route) | `BraidAbelianGradings.hom_eq_zpow_writhe` (new) | proved |
+| `C(n,2) = 3 ⟺ n = 3`: pure-braid linking numbers give a rank-3 additive grading exactly on 3 strands (lead for `qou-n6ls`; `H¹(P_n) = ℤ^{C(n,2)}`, Arnold 1969, not formalised) | `BraidAbelianGradings.choose_two_eq_three_iff` (new) | proved (arithmetic); lead |
 | `A` annihilates the pairing `ε(x,y) = xᵀJy` as a derivation ⟺ `A ∈ 𝔰𝔭(l)`; so T6 reduces to "Lie(G) annihilates ε" | `AtomicityFormInvariance.annihilates_iff_mem_sp`, `selfDualToSymplectic_of_annihilates` (new) | proved |
 | Every Lie subalgebra of `𝔰𝔭(2)` has rank ≤ 1 (T3 at the Lie level, no `rank Sp(2m) = m` hypothesis) | `AtomicityLieChain.rank_le_one_of_le_sl` (new) | proved |
 
