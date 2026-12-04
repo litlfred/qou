@@ -177,3 +177,45 @@ Here `P₄ = 1 + h² + 2hz + h³z` and `P₆ = 1 + 3h² + h⁴ + 3hz + 4h³z + h
 3. **The label is determined by the block characters** for `q` not a primitive 3rd, 4th or 6th root
    of unity (Lean L5: `det = (q² + 1)(q⁴ + q² + 1)/q³`). At those roots, `[2]_q` or `[3]_q` vanishes
    and the label carries more than the characters.
+
+## 9. The meson as quark + antiquark: the mixed-orientation skein
+
+N30's labelled mass already reads the antiquark strand as the dual `W̄`. In the
+Reshetikhin–Turaev calculus, a strand labelled `W̄` pointing up is the same as a strand labelled
+`W` pointing down. This section reads the antiquark strand of the meson `σ₀²` that way, as the
+**reversed** strand, and asks what follows.
+
+**Mixed skein.** Use the full HOMFLY skein of the annulus (Hadji–Morton 2009), which is graded by
+the bidegree `(a, b)` = (up strands, down strands). Write `x` for the framing factor of a positive
+kink. Planar normalisation gives `x = δz`, `x⁻¹ = δ(z − h)`, consistent with `δ = (x − x⁻¹)/h`.
+
+Between oppositely oriented strands the geometric crossing `σ` is an oriented *negative* crossing.
+So the skein relation reads `σ⁻¹ − σ = h e`, where `e` is the turnback. That gives
+`σ² = 1 − h σe = 1 − h x⁻¹ e`. The closure of `1` is `A₁Ā₁`, one core curve in each direction. The
+closure of `e` is an inessential loop, `δ`. So
+
+  label(q q̄ meson) = `A₁Ā₁ − h δ x⁻¹`, in bidegree (1,1);
+  planar shadow = `δ²(1 + h² − hz)`.
+
+That planar value is exactly the shadow of the mirror word `σ₀⁻²` (section 8's probe). It agrees
+with **L7**: reversing one strand negates both crossing signs, so the closure is the negative Hopf
+link, `lk = −1`.
+
+**Consequences.**
+
+1. **L9 (Lean).** With the antiquark strand reversed, `def:mass-identity` itself gives the meson
+   `q⁶ · m(σ₀²) = q⁶ · m(e)`. That is `(q²+1)(q⁴+1)` against the electron's `(q²+1)(q⁴+1)/q⁶`.
+   The two differ whenever `q⁶ ≠ 1`. So the meson/electron coincidence comes from orienting both
+   meson strands the same way. It is not forced by the mass.
+2. **The electron and the meson have different bidegrees,** `(3,0)` against `(1,1)`, so their
+   annular labels differ for this reason as well.
+3. **L8 (Lean), triality.** The centre `ω` of `SU(3)` acts on bidegree `(a,b)` by `ω^{a−b}`. A
+   colour singlet can exist only when `3 ∣ a − b`. Baryons `(3,0)` and mesons `(1,1)` qualify;
+   single quarks `(1,0)` and diquarks `(2,0)` do not. So N30's singlet coordinate exists exactly on
+   triality-zero bidegrees. This extends the section-6 statement (baryons only) to mesons.
+
+**Tension with the corpus.** N9 says "reversing every crossing gives the antiparticle", which is
+mirror reflection. N30 reads the antiquark colour label as the dual, which is orientation reversal.
+For the meson, these two readings give different masses: the reversed-strand reading gives `q⁶ m(e)`.
+Which reading the meson's weak part uses is a named-choice question (N9/N26), so it is Carl's call.
+Nothing here changes a definition.

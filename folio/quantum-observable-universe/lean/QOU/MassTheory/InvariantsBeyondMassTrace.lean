@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
 # QOU.MassTheory.InvariantsBeyondMassTrace
@@ -340,6 +341,72 @@ theorem proton_perm_one : wordPerm protonW = 1 := by decide +kernel
 theorem fig8_cycleType : (wordPerm fig8W).cycleType = {3} := by decide +kernel
 
 end L6
+
+/-! ## L7–L9: the meson as quark + antiquark (one strand reversed) -/
+
+section L7
+
+/-- Linking number of the two-component closure of `σ₁^w` on two strands (`w` even): half the
+sum of the signs of the inter-component crossings. With both strands upward every crossing
+has sign `+1`; reversing one strand negates every inter-component crossing sign. -/
+def lkTwoStrand (w : ℤ) (reversed : Bool) : ℤ := (if reversed then -w else w) / 2
+
+/-- **L7.** The meson word `σ₁²` closes to the positive Hopf link (`lk = 1`) when both strands
+point up, and to the negative Hopf link (`lk = −1`) when the antiquark strand is reversed.
+(Two-component two-crossing links are classified by their linking number, so the reversed
+closure is the negative Hopf link, the closure of `σ₁⁻²`.) -/
+theorem meson_lk : lkTwoStrand 2 false = 1 ∧ lkTwoStrand 2 true = -1 := by decide
+
+end L7
+
+section L8
+
+/-- **L8 (triality).** Let `ω` be a primitive cube root of unity, the centre of `SU(3)` acting on
+`W` by `ω` and on `W̄` by `ω⁻¹`, hence on a word with `a` up-strands and `b` down-strands by
+`ω^(a−b)`. A colour-singlet vector can exist only if `ω^(a−b) = 1`, i.e. `3 ∣ a − b`. -/
+theorem singlet_needs_triality_zero {K : Type*} [Field K] {V : Type*} [AddCommGroup V]
+    [Module K V] (ω : K) (k : ℕ) (v : V) (hv : v ≠ 0) (hfix : ω ^ k • v = v) : ω ^ k = 1 := by
+  by_contra hne
+  have : (ω ^ k - 1) • v = 0 := by rw [sub_smul, hfix, one_smul, sub_self]
+  exact hv ((smul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hne))
+
+/-- For a primitive cube root of unity, `ω^k = 1 ↔ 3 ∣ k`. -/
+theorem cube_root_pow_eq_one_iff {K : Type*} [Field K] (ω : K) (hω : IsPrimitiveRoot ω 3)
+    (k : ℕ) : ω ^ k = 1 ↔ 3 ∣ k :=
+  hω.pow_eq_one_iff_dvd k
+
+/-- Bidegrees `a − b`: meson `(1,1)` → 0, baryon `(3,0)` → 3, single quark `(1,0)` → 1,
+diquark `(2,0)` → 2. Only the meson and the baryon have triality zero. -/
+theorem triality_table : 3 ∣ (1 - 1 : ℕ) ∧ 3 ∣ (3 - 0 : ℕ) ∧ ¬ 3 ∣ (1 - 0 : ℕ) ∧
+    ¬ 3 ∣ (2 - 0 : ℕ) := by decide
+
+end L8
+
+section L9
+
+variable {R : Type*} [Field R]
+
+/-- Two-strand Ocneanu weights (convention D), as in `MesonElectronMassCoincidence`. -/
+def y2 (q : R) : R := (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
+def y11 (q : R) : R := q ^ 2 / (q ^ 2 + 1) ^ 2
+
+/-- Normalised two-strand trace of `σ₁^w`. -/
+def trace2 (q : R) (w : ℤ) : R := y2 q * q ^ w + y11 q * (-q⁻¹) ^ w
+
+/-- Framing-corrected two-strand mass of `σ₁^w`: `[2]² q^{−2w} tr₂(σ₁^w)` (def:mass-identity). -/
+def mass2 (q : R) (w : ℤ) : R := (q + q⁻¹) ^ 2 * (q ^ (2 * w))⁻¹ * trace2 q w
+
+/-- **L9.** The reversed-strand meson (negative Hopf link, writhe `−2`) has mass `q⁶` times the
+same-orientation meson (positive Hopf link), which is the electron's mass. So with the antiquark
+strand read as the dual (reversed) strand, `def:mass-identity` alone separates the meson from the
+electron whenever `q⁶ ≠ 1`. -/
+theorem mass2_reversed_meson (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    mass2 q (-2) = q ^ 6 * mass2 q 2 := by
+  simp [mass2, trace2, y2, y11, zpow_neg]
+  field_simp
+  ring
+
+end L9
 
 end QOU.MassTheory.InvariantsBeyondMassTrace
 
