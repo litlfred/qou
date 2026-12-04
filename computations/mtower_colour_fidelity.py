@@ -23,7 +23,8 @@ at most (A-1) f(1) T(K).
 Coloured traces: computations/mtower_fusion_engine.py (fusion-basis q-6j engine, arb balls), cross-checked here
 against the F6b engine at k = 1, 2, 3 on every piece.
 
-MeV multiplier: Q_beta(n) = m_n - m_p - m_e (codata_2022_source), the same unit F10h/F11b used. The ruled trace-pipeline
+MeV multiplier (owner card 2026-12-04): the ruled energy unit U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1). Q_beta(n) =
+m_n - m_p - m_e (codata_2022_source), the unit F10h/F11b used, is kept as an unscored comparison. The ruled trace-pipeline
 row of ACCURACY.md Table 3.2a uses the tower-summed E_0 (qbeta_e0.tower_summed) instead; the witness carries both,
 and the chart-free ratios B_3/B_2, B_4/B_2 do not depend on the choice. Neither unit is derived (lead, F12 O7).
 
@@ -70,7 +71,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 X = F2C.X
 K_DEFAULT = 20
-MEV_UNIT = "Q_beta(n)"          # the one place the scorecard's MeV unit is chosen (owner call, F12 O7)
+MEV_UNIT = "U1_me_over_f"       # the one place the scorecard's MeV unit is chosen (owner card 2026-12-04: N21 -> U-1)
 NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
 AME_PATH = REPO / "computations" / "data" / "ame2020.json"
 
@@ -218,11 +219,15 @@ def main() -> int:
     # Exact closed-form tail (`MassStatesDownstreamReal.colour_weight_tail_hasSum`), replacing mp.nsum:
     T_exact = colour_weight_tail_closed_mpf(q, K)
     qbeta = mp.mpf(str(CODATA.Q_BETA_MEV_DERIVED_FROM_AME))
-    e0 = qbeta_e0.tower_summed(q=q)
+    e0 = qbeta_e0.canonical(q=q)  # U-1 class unit, tower-summed (owner ruling 2026-12-04)
     m_e = mp.mpf(str(CODATA.M_E_MEV))
     # Owner 2026-11-30: Q_beta(n) is the scored unit (a calibration choice); E0_tower (posited, the ruled
     # row's unit) and m_e are shown as labelled, unscored alternatives. The scored unit is MEV_UNIT above.
-    units = {"Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
+    # Owner card 2026-12-04 ("Apply all three", PR #11328): the binding unit is the ruled energy unit
+    # U-1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1), tower-summed; Q_beta(n) (a measured value) is kept as a comparison only.
+    # Same tower factor 1/(1 - hbar_q^2), hbar_q = 1 - 1/q, as qbeta_e0.canonical (PR #11327).
+    u1 = m_e * (q ** 4 + 1) / (q ** 2 * (q ** 2 - 1)) / (1 - (1 - 1 / q) ** 2)
+    units = {"U1_me_over_f": u1, "Q_beta(n)": qbeta, "E0_tower": e0, "m_e": m_e}
 
     cs = ("P", "G")
     rows, Bdim = [], {}
@@ -266,8 +271,8 @@ def main() -> int:
                   "B4_over_B2": fmt(ame_binding_mev(2, 4) / ame_binding_mev(1, 2), 12)}
 
     for r in rows:
-        print(f"  {r['nucleus']:>4} {r['cell']}: B = {mp.nstr(mp.mpf(r['B_MeV_Q_beta(n)']), 10)} MeV (Q_beta)"
-              f" +/- {mp.nstr(mp.mpf(r['err_MeV_Q_beta(n)']), 3)}   AME {r['AME_B_MeV']}")
+        print(f"  {r['nucleus']:>4} {r['cell']}: B = {mp.nstr(mp.mpf(r['B_MeV_' + MEV_UNIT]), 10)} MeV ({MEV_UNIT})"
+              f" +/- {mp.nstr(mp.mpf(r['err_MeV_' + MEV_UNIT]), 3)}   AME {r['AME_B_MeV']}")
     print("  ratios:", json.dumps(ratios), " AME:", json.dumps(ame_ratios))
 
     wb = (WitnessBuilder("mtower-colour-fidelity", engine="mpmath+python-flint-arb")
@@ -329,7 +334,8 @@ def main() -> int:
                    "letters": [[mp.nstr(c, 30), mp.nstr(d, 30), g] for c, d, g in X.shift(w)[0]],
                    "letter_meaning": "(c, d, g) = c s_g + d in H_n(q); s_g - h = sigma_g^-1"}
               for nm, w in pieces.items()})
-          .add_data("unit_roles", {"Q_beta(n)": "scored (calibration choice, owner 2026-11-30)",
+          .add_data("unit_roles", {"U1_me_over_f": "scored (ruled energy unit U-1 = m_e/f, owner card 2026-12-04)",
+                                   "Q_beta(n)": "unscored comparison (measured value; was the scored unit 2026-11-30 to 2026-12-04)",
                                    "E0_tower": "unscored alternative (posited; the ruled trace row's unit)",
                                    "m_e": "unscored alternative (calibration input m_e)"})
           .add_data("ame_ratios", ame_ratios)

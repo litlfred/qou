@@ -1,0 +1,178 @@
+{
+  "q0": "1.1099785827513808075916690956107688798744991218736",
+  "exact": {
+    "U-1 canonical m_e/f/(1-hbar^2) (PR #11327)": {
+      "g(q)": "(q + 1)*(2*q - 1)/(q**4 + 1)",
+      "g(1)": "1",
+      "lim cell/m_e": "2"
+    },
+    "U-1 class unit m_e/f (adopted 2026-12-04)": {
+      "g(q)": "q**2*(q + 1)/(q**4 + 1)",
+      "g(1)": "1",
+      "lim cell/m_e": "2"
+    },
+    "E0 (backup, was U-1)": {
+      "g(q)": "q",
+      "g(1)": "1",
+      "lim cell/m_e": "2"
+    },
+    "E0 tower": {
+      "g(q)": "(2*q - 1)/q",
+      "g(1)": "1",
+      "lim cell/m_e": "2"
+    },
+    "T5 closure m_e/(h z^2) [post-hoc Reading]": {
+      "g(q)": "q**5*(q + 1)/(q**2 + 1)**2",
+      "g(1)": "1/2",
+      "lim cell/m_e": "4"
+    },
+    "free electron m_e/tau_e": {
+      "g(q)": "q**3*(q**4 + 1)/((q - 1)*(q**2 + 1)**2)",
+      "g(1)": "oo",
+      "lim cell/m_e": "0"
+    },
+    "ruled m_e/(-ln tau_e)": {
+      "g(q)": "-(3*log(q) + log(q**4 + 1) - log(q**4 + 2*q**2 + 1))/(q - 1)",
+      "g(1)": "oo",
+      "lim cell/m_e": "0"
+    }
+  },
+  "units_q0_me": {
+    "U-1 canonical m_e/f/(1-hbar^2) (PR #11327)": "8.89440527685464",
+    "U-1 class unit m_e/f (adopted 2026-12-04)": "8.80708724185187",
+    "E0 (backup, was U-1)": "8.1917611721945",
+    "E0 tower": "8.27297854510401",
+    "T5 closure m_e/(h z^2) [post-hoc Reading]": "12.7423529896432",
+    "free electron m_e/tau_e": "1.44682942722432",
+    "ruled m_e/(-ln tau_e)": "2.70727902560515"
+  },
+  "needed": [
+    {
+      "target": "C9-H: cell = Q_beta = D - m_e",
+      "D_MeV": "0.7823334093",
+      "U_need_me": "7.336485145",
+      "U_need_over_E0": "0.895593",
+      "nearest": "E0 (backup, was U-1)",
+      "nearest_miss_pct": "11.66"
+    },
+    {
+      "target": "total D, no EM",
+      "D_MeV": "1.29333236",
+      "U_need_me": "12.12847813",
+      "U_need_over_E0": "1.48057",
+      "nearest": "T5 closure m_e/(h z^2) [post-hoc Reading]",
+      "nearest_miss_pct": "5.061"
+    },
+    {
+      "target": "strong, model EM pair only",
+      "D_MeV": "1.66033236",
+      "U_need_me": "15.57009269",
+      "U_need_over_E0": "1.9007",
+      "nearest": "T5 closure m_e/(h z^2) [post-hoc Reading]",
+      "nearest_miss_pct": "-18.16"
+    },
+    {
+      "target": "strong, model EM total density",
+      "D_MeV": "1.84433236",
+      "U_need_me": "17.29558881",
+      "U_need_over_E0": "2.11134",
+      "nearest": "T5 closure m_e/(h z^2) [post-hoc Reading]",
+      "nearest_miss_pct": "-26.33"
+    },
+    {
+      "target": "strong, Cottingham GLR 1.87",
+      "D_MeV": "1.87",
+      "U_need_me": "17.53629215",
+      "U_need_over_E0": "2.14072",
+      "nearest": "T5 closure m_e/(h z^2) [post-hoc Reading]",
+      "nearest_miss_pct": "-27.34"
+    },
+    {
+      "target": "strong, lattice BMW 2.52",
+      "D_MeV": "2.52",
+      "U_need_me": "23.63179476",
+      "U_need_over_E0": "2.88482",
+      "nearest": "T5 closure m_e/(h z^2) [post-hoc Reading]",
+      "nearest_miss_pct": "-46.08"
+    }
+  ],
+  "closure_g_drift": "1.42715862032",
+  "checks": [
+    {
+      "name": "tau_e = h z^2 + z = q^3(q^4+1)/(q^2+1)^2",
+      "pass": true
+    },
+    {
+      "name": "P1 U-1 canonical m_e/f/(1-hbar^2) (PR #11327): lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
+      "name": "P1 U-1 class unit m_e/f (adopted 2026-12-04): lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
+      "name": "P1 E0 (backup, was U-1): lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
+      "name": "P1 E0 tower: lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
+      "name": "P1 T5 closure m_e/(h z^2) [post-hoc Reading]: lim cell/m_e == 2/g(1)",
+      "pass": true
+    },
+    {
+      "name": "P1 E0 limit 2",
+      "pass": true
+    },
+    {
+      "name": "P1 closure limit 4",
+      "pass": true
+    },
+    {
+      "name": "POST class unit limit 2 (added after the 2026-12-04 U-1 ruling)",
+      "pass": true
+    },
+    {
+      "name": "POST canonical unit limit 2",
+      "pass": true
+    },
+    {
+      "name": "P1 free-electron limit 0",
+      "pass": true
+    },
+    {
+      "name": "P2 C9-H need in [7.2, 7.5]",
+      "pass": true
+    },
+    {
+      "name": "P2 total need in [12.0, 12.3]",
+      "pass": true
+    },
+    {
+      "name": "P3 every strong target needs >= 15 m_e",
+      "pass": true
+    },
+    {
+      "name": "P3 no candidate within 10% of a strong target",
+      "pass": true
+    },
+    {
+      "name": "P3 strong ratio to E0 in [1.9, 2.9]",
+      "pass": true
+    },
+    {
+      "name": "P4 E0, tower, closure within 15% of C9-H need",
+      "pass": false
+    },
+    {
+      "name": "P4 none within 5% of C9-H need",
+      "pass": true
+    },
+    {
+      "name": "P5 closure: count 4 > 2 but U(q0) < E0(q0)",
+      "pass": false
+    }
+  ]
+}
