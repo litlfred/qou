@@ -20,6 +20,11 @@ export default conjecture({
     "conditional",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. Restates a definition; the Lean is a self-assuming projection. Kept for the record; not to be reworked on its old basis.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - Joint action discharge: [Joint motivic-Galois $\\times$ braid action commutes on cells with a central factorisation](#prop:joint-galois-braid-discharged)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - Small-cases verification: [Two-filtration bridge map verified at small partitions ($n \\leq 4$)](#prop:two-filtration-bridge-small-cases)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): **Comparison, not a consequence.**\n[General orbit-sum identity: $\\sum_k \\mathrm{Cl}_3(2\\pi k/N) = -(N^2-1)/N^2 \\cdot \\zeta(3)$ at every $N \\geq 2$](#prop:cyclotomic-cl3-orbit-sum-general)\nand\n[Trilogarithm imaginary part at $\\zeta_n$: closed form $(n - 1)(n - 2)\\pi^3 / (3 n^3)$ for every root of unity](#prop:cyclotomic-trilog-imaginary-closed-form)\ncount the depth-3 content over $\\mathbb{Q}(\\zeta_N)$ for prime $N$ as\n$\\lfloor (N - 1)/2 \\rfloor - 1$ new real numbers. That these pair with\nchiral-pair cells of some $H_n(q)$ would need the realisation $\\Phi$ above;\nit does not follow from this conjecture as stated." },

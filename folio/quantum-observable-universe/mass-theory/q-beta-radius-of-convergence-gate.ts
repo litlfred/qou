@@ -34,6 +34,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict EMPIRICAL-IN-STATEMENT. c_k for k >= 4 are calibrated to CODATA, u_substrate is a decimal at the stale pin, and the Lean has two axioms. Kept for the record; not to be reworked on its old basis.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body: `**Base ring (§7c) — \`ℝ\` is load-bearing.** The subject is a *radius of convergence* and a pole location on the real line, and \`u_substrate\` is a hard-coded decimal (\`0.008517234550156142\`). A radius of convergence is a metric notion and a decimal literal is an archimedean evaluation; neither survives passage to a generic commutative ring.`,

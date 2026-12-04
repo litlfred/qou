@@ -11,6 +11,9 @@
     "qbeta_decay_sdp_extended_ck"
   ],
   "physical_proton": [
+    "dirac_point_probe",
+    "shell_coulomb_attribution_probe",
+    "square_well_probe",
     "A_operator_extract_reduced",
     "_habiro_coefficient_extract",
     "a3_branching_asymmetry_vs_required_probe",

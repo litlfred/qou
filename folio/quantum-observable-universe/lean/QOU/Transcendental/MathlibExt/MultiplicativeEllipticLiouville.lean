@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
-import MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
 /-!
 # Multiplicative Elliptic Liouville and Theta-Multiplier Rigidity on `ℂ*`

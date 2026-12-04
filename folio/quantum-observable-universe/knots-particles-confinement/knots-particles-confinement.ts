@@ -153,6 +153,8 @@ export default chapter({
         "helion",
         "alpha-particle",
         "graviton",
+        "lepton-ladder-relation",
+        "electron-higgs-conjugation",
         "muon-braid-closure-figure",
         "figure-eight-braid-closure-figure",
         "tau-candidates-braid-closure-figure",

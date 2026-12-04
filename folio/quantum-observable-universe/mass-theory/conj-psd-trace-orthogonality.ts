@@ -9,6 +9,11 @@ export default conjecture({
   cites: [],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict VACUOUS-LEAN. The carrier is met by two empty families (theorem psdTraceOrthogonalityHolds_vacuous); the md disjointness is immediate from row counts, and the growth claim rests on two points at q0 (A = 4, 6).",
+    },
+    {
       kind: "status",
       date: "2026-05-25",
       body:
