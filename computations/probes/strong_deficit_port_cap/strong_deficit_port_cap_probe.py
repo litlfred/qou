@@ -36,6 +36,7 @@ assert SRC.count(NEEDLE) == 1
 def patched(P: int):
     ns = dict(TB.__dict__)
     ns["PORTS"] = mp.mpf(P)
+    ns["CAP_PORTS"] = P  # the exact cap budget the evaluator's radical ids use
     exec(SRC.replace(NEEDLE, "PORTS / mp.mpf(max(1, deg[i]))"), ns)
     return ns["precompute_complex_for_a"]
 

@@ -24,8 +24,78 @@ Mathematical & Lean backing:
 """
 from __future__ import annotations
 
+from collections import Counter
+from fractions import Fraction
 from functools import lru_cache
 import mpmath as mp
+
+
+# ── Exact radicals (2026-12-04, milestone qou-sdx0) ──────────────────────
+# A radical id names the real number r^(1/k) (k = 1: r itself), r = p/q ∈ Q_{>0} in lowest
+# terms; ids are interned small ints so exact counting stays cheap.  Integer
+# combinations of radicals are evaluated with Arb balls (python-flint) whose
+# radius is a proof, then rounded once to the working precision.
+# Port budget of a vertex cap, min(1, CAP_PORTS/deg) (Conditional "per-nucleon
+# port budget", owner card 2026-12-04).  Probes vary it by rebinding this name.
+CAP_PORTS = 3
+
+_RADICAL_IDS: dict = {}
+_RADICALS: list = []
+_RADICAL_BALLS: dict = {}
+_RADICAL_MPF: dict = {}
+
+
+def radical_id(k: int, p: int, q: int) -> int:
+    """Interned id of (p/q)^(1/k)."""
+    from math import gcd
+    g = gcd(p, q)
+    key = (k, p // g, q // g)
+    rid = _RADICAL_IDS.get(key)
+    if rid is None:
+        rid = len(_RADICALS)
+        _RADICALS.append(key)
+        _RADICAL_IDS[key] = rid
+    return rid
+
+
+def _radical_ball(rid: int, prec: int):
+    from flint import arb, fmpq
+    hit = _RADICAL_BALLS.get((rid, prec))
+    if hit is None:
+        k, p, q = _RADICALS[rid]
+        x = arb(fmpq(p, q))
+        hit = x if k == 1 else x.sqrt() if k == 2 else x.root(k)
+        _RADICAL_BALLS[(rid, prec)] = hit
+    return hit
+
+
+def radical_sum(counts) -> mp.mpf:
+    """Σ n_id · radical(id), certified to the working precision."""
+    from flint import arb, ctx
+    from qou_substrate.exact import _certified, ball_to_mpf
+
+    items = [(rid, n) for rid, n in counts.items() if n]
+    if not items:
+        return mp.mpf(0)
+
+    def build():
+        acc = arb(0)
+        prec = ctx.prec
+        for rid, n in items:
+            acc += n * _radical_ball(rid, prec)
+        return acc
+
+    return ball_to_mpf(_certified(build, mp.mp.dps), mp.mp.dps)
+
+
+def radical_mpf(rid: int) -> mp.mpf:
+    """The radical as an mpf, certified to the working precision (cached)."""
+    key = (rid, mp.mp.dps)
+    v = _RADICAL_MPF.get(key)
+    if v is None:
+        v = radical_sum({rid: 1})
+        _RADICAL_MPF[key] = v
+    return v
 
 
 def _hahn_exton_raw(
@@ -419,32 +489,31 @@ def precompute_complex_for_a(
                 tetrahedra.append((i, j, k, m))
 
     cap_v = [min(one, three / mp.mpf(max(1, deg[i]))) for i in range(a_val)]
-    # A cap depends on its vertices' degrees only, so each product-and-root is evaluated once
-    # per ordered degree tuple (same operands in the same order, so the same rounded value)
-    # instead of once per simplex: ~600k mpf powers per mass-table run become a few hundred.
-    eff = [max(3, deg[i]) for i in range(a_val)]
-    memo: dict[tuple, mp.mpf] = {}
+    # EXACT (2026-12-04, qou-sdx0): a cap is the k-th root of the rational
+    # Π cap_q, cap_q = min(1, CAP_PORTS/deg), an algebraic number named by an
+    # interned radical id.  Every sum below is an INTEGER combination of a few
+    # hundred such radicals: evaluate() counts ids exactly and turns the
+    # combination into a certified Arb ball once.  The mpf in each tuple is
+    # that radical's certified value, kept for the probes that read it.
+    cap_q = [min(Fraction(1), Fraction(CAP_PORTS, max(1, deg[i]))) for i in range(a_val)]
+    memo: dict[tuple, int] = {}
 
-    def _root(key: tuple, idxs: tuple, expo: mp.mpf | None) -> mp.mpf:
-        val = memo.get(key)
-        if val is None:
-            prod = cap_v[idxs[0]]
-            for ix in idxs[1:]:
-                prod = prod * cap_v[ix]
-            val = mp.sqrt(prod) if expo is None else prod ** expo
-            memo[key] = val
-        return val
+    def _key(k: int, idxs: tuple) -> int:
+        mk = (k, *sorted(cap_q[ix] for ix in idxs))
+        rid = memo.get(mk)
+        if rid is None:
+            prod = Fraction(1)
+            for c in mk[1:]:
+                prod *= c
+            rid = memo[mk] = radical_id(k, prod.numerator, prod.denominator)
+        return rid
 
-    third, quarter = one / three, one / four
-    edge_caps = [(u, v, _root((2, eff[u], eff[v]), (u, v), None)) for u, v in edges]
-    tri_caps = [
-        (i, j, k, _root((3, eff[i], eff[j], eff[k]), (i, j, k), third))
-        for i, j, k in triangles
-    ]
-    tet_caps = [
-        (i, j, k, m, _root((4, eff[i], eff[j], eff[k], eff[m]), (i, j, k, m), quarter))
-        for i, j, k, m in tetrahedra
-    ]
+    edge_keys = [_key(2, (u, v)) for u, v in edges]
+    tri_keys = [_key(3, (i, j, k)) for i, j, k in triangles]
+    tet_keys = [_key(4, (i, j, k, m)) for i, j, k, m in tetrahedra]
+    edge_caps = [(u, v, radical_mpf(ky)) for (u, v), ky in zip(edges, edge_keys)]
+    tri_caps = [(i, j, k, radical_mpf(ky)) for (i, j, k), ky in zip(triangles, tri_keys)]
+    tet_caps = [(i, j, k, m, radical_mpf(ky)) for (i, j, k, m), ky in zip(tetrahedra, tet_keys)]
 
     edge_tets: dict[tuple[int, int], list[tuple[int, int, int, int]]] = {
         e: [] for e in edges
@@ -457,24 +526,31 @@ def precompute_complex_for_a(
     hinge_caps: list[
         tuple[int, int, tuple[int, int, int, int], tuple[int, int, int, int], mp.mpf]
     ] = []
+    hinge_keys: list[tuple] = []
     for (u, v), tlist in edge_tets.items():
         if len(tlist) >= 2:
-            ch = _root((2, eff[u], eff[v]), (u, v), None)
+            hk = _key(2, (u, v))
+            ch = radical_mpf(hk)
             for idx1 in range(len(tlist)):
                 for idx2 in range(idx1 + 1, len(tlist)):
                     hinge_caps.append((u, v, tlist[idx1], tlist[idx2], ch))
+                    hinge_keys.append(hk)
 
     inv_dist_rows: list[list[mp.mpf]] = []
+    inv_d2_rows: list[list[int]] = []  # exact: 1/dist = √(2/d²), radical ids
     for i in range(a_val):
         xi, yi, zi = pts[i]
         row: list[mp.mpf] = []
+        dkey_row: list[int] = []
         for j in range(i + 1, a_val):
             xj, yj, zj = pts[j]
             d2 = (xi - xj) ** 2 + (yi - yj) ** 2 + (zi - zj) ** 2
             if d2 not in inv_d_cache:
-                inv_d_cache[d2] = mp.sqrt(two / mp.mpf(d2))
+                inv_d_cache[d2] = radical_mpf(radical_id(2, 2, d2))
             row.append(inv_d_cache[d2])
+            dkey_row.append(radical_id(2, 2, d2))
         inv_dist_rows.append(row)
+        inv_d2_rows.append(dkey_row)
 
     p_pref = [
         idx
@@ -488,19 +564,19 @@ def precompute_complex_for_a(
     ]
     p_order = p_pref + n_pref
     max_z = min(a_val, 120)
-    coul_steps: list[mp.mpf] = []
+    coul_by_z_exact: list[Counter] = [Counter()]
     for k in range(max_z):
         ik = p_order[k]
-        coul_steps.append(
-            mp.fsum(
-                inv_dist_rows[p_order[m]][ik - p_order[m] - 1]
-                if p_order[m] < ik
-                else inv_dist_rows[ik][p_order[m] - ik - 1]
-                for m in range(k)
-            )
+        step = Counter(
+            inv_d2_rows[p_order[m]][ik - p_order[m] - 1]
+            if p_order[m] < ik
+            else inv_d2_rows[ik][p_order[m] - ik - 1]
+            for m in range(k)
         )
-    coul_by_z = [mp.fsum(coul_steps[:z_c]) for z_c in range(max_z + 1)]
-    sum_all_ce = mp.fsum(ce for _, _, ce in edge_caps)
+        coul_by_z_exact.append(coul_by_z_exact[-1] + step)
+    coul_by_z = [radical_sum(c) for c in coul_by_z_exact]
+    sum_all_ce_exact = Counter(edge_keys)
+    sum_all_ce = radical_sum(sum_all_ce_exact)
 
     return {
         "A": a_val,
@@ -515,7 +591,12 @@ def precompute_complex_for_a(
         "tet_caps": tet_caps,
         "hinge_caps": hinge_caps,
         "inv_dist_rows": inv_dist_rows,
+        "inv_d2_rows": inv_d2_rows,
         "coul_by_z": coul_by_z,
+        "edge_keys": edge_keys,
+        "tri_keys": tri_keys,
+        "tet_keys": tet_keys,
+        "hinge_keys": hinge_keys,
         "p_pref": p_pref,
         "n_pref": n_pref,
     }
@@ -684,45 +765,47 @@ class TetrahedralSimplicialEvaluator:
                 is_p[idx] = True
 
         b_like = self.b_pair_mev * self.w_like_ratio
-        pn_ce = mp.fsum(
-            ce for u, v, ce in comp["edge_caps"] if is_p[u] != is_p[v]
-        )
+        # Exact: each sum is an integer combination of radicals (see
+        # precompute_complex_for_a); count the keys, then one certified ball.
+        ek, tk, qk, hk = comp["edge_keys"], comp["tri_keys"], comp["tet_keys"], comp["hinge_keys"]
+        pn_ce = radical_sum(Counter(
+            ek[n] for n, (u, v, _ce) in enumerate(comp["edge_caps"]) if is_p[u] != is_p[v]
+        ))
         e_sum = b_like * comp["sum_all_ce"] + (self.b_pair_mev - b_like) * pn_ce
 
         w_face = self.b_pair_mev * self.rho_q1
-        f_sum = w_face * mp.fsum(
-            cf
-            for i, j, k, cf in comp["tri_caps"]
+        f_sum = w_face * radical_sum(Counter(
+            tk[n]
+            for n, (i, j, k, _cf) in enumerate(comp["tri_caps"])
             if (is_p[i] + is_p[j] + is_p[k]) in (1, 2)
-        )
+        ))
 
         w_tet = self.b_pair_mev * (self.rho_q1**2)
-        t_sum = w_tet * mp.fsum(
-            ct
-            for i, j, k, m, ct in comp["tet_caps"]
+        t_sum = w_tet * radical_sum(Counter(
+            qk[n]
+            for n, (i, j, k, m, _ct) in enumerate(comp["tet_caps"])
             if (is_p[i] + is_p[j] + is_p[k] + is_p[m]) == 2
-        )
+        ))
 
-        h_sum = self.w_hinge * mp.fsum(
-            ch
-            for _u, _v, t1, t2, ch in comp["hinge_caps"]
+        h_sum = self.w_hinge * radical_sum(Counter(
+            hk[n]
+            for n, (_u, _v, t1, t2, _ch) in enumerate(comp["hinge_caps"])
             if (is_p[t1[0]] + is_p[t1[1]] + is_p[t1[2]] + is_p[t1[3]]) == 2
             and (is_p[t2[0]] + is_p[t2[1]] + is_p[t2[2]] + is_p[t2[3]]) == 2
-        )
+        ))
 
         coul_by_z = comp["coul_by_z"]
         if z_val < len(coul_by_z):
             coul_geom = coul_by_z[z_val]
         else:
             p_indices = [idx for idx in range(a_val) if is_p[idx]]
-            inv_rows = comp["inv_dist_rows"]
-            coul_geom = mp.mpf(0)
+            d2_rows = comp["inv_d2_rows"]
+            cnt: Counter = Counter()
             for ii in range(len(p_indices)):
                 i = p_indices[ii]
-                ri = inv_rows[i]
-                coul_geom += mp.fsum(
-                    ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices))
-                )
+                ri = d2_rows[i]
+                cnt.update(ri[p_indices[jj] - i - 1] for jj in range(ii + 1, len(p_indices)))
+            coul_geom = radical_sum(cnt)
 
         b_strong = e_sum + f_sum + t_sum + h_sum
         coul_cas = self.e_coul_cas_mev * coul_geom
