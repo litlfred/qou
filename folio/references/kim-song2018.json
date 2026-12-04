@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1704.05621v2",
     "dir": "library/arxiv-1704.05621v2",
-    "pdf": "library/arxiv-1704.05621v2/arxiv-1704.05621v2.pdf",
-    "stage": "candidates",
-    "pages": 13,
-    "sections": 7,
-    "arxiv": "1704.05621v2"
+    "stage": "candidates"
   },
   "type": "article-journal",
   "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
