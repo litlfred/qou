@@ -600,3 +600,5 @@ So N20, N24, N25 are three generators acting on (x, f), and the binding sign (th
 fixes one product of them. Next: find which products are already fixed by derived facts
 (x ∈ (0,1] by Cauchy–Schwarz on the centre chart; vacuum mass 0 by N18), to see how many bits
 are really free.
+
+**Applied (owner card 23:36Z, "Apply both rewordings")**: N13 and N25 reworded in `intro-named-choices.md` and `mtower-assumed-principles.md` (item 10); count unchanged.
