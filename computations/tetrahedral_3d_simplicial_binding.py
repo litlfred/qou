@@ -318,15 +318,28 @@ def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     return a_val
 
 
-def build_fcc_shell_ordering(max_a: int = 430) -> list[tuple[int, int, int]]:
-    """Deterministic FCC `{x + y + z even}` shell ordering around `(1/2, 1/2, 1/2)`."""
+def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tuple[int, int, int]]:
+    """Deterministic FCC `{x + y + z even}` shell ordering around the tetrahedral hole `(1/2, 1/2, 1/2)`.
+
+    Production (owner, 2026-12-04, "change production to fold by layers"): sites are
+    grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
+    7, ... about the hole. Their cumulative sizes are 4, 16, 40, 80, 140, 224, the
+    oscillator closures (Cook's FCC model). Within a layer, partial layers fill compactly:
+    nearest the hole first, then most contacts (F1; owner card 2026-12-04, "Switch to F1").
+    `layers=False` gives the previous radial ordering (Euclidean shells about
+    the hole, closures 4, 16, 28, 44, 68, 80, ...), kept for comparison.
+    Audit: docs/audits/2026-12-04-tetra-fold-magic-shell.md.
+    """
     cands: list[tuple[int, int, int, int]] = []
     rad = 9
     for x in range(-rad, rad + 2):
         for y in range(-rad, rad + 2):
             for z in range(-rad, rad + 2):
                 if (x + y + z) % 2 == 0:
-                    d2_4 = (2 * x - 1) ** 2 + (2 * y - 1) ** 2 + (2 * z - 1) ** 2
+                    if layers:
+                        d2_4 = abs(2 * x - 1) + abs(2 * y - 1) + abs(2 * z - 1)
+                    else:
+                        d2_4 = (2 * x - 1) ** 2 + (2 * y - 1) ** 2 + (2 * z - 1) ** 2
                     cands.append((d2_4, x, y, z))
     shells: dict[int, list[tuple[int, int, int]]] = {}
     for d2_4, x, y, z in cands:
@@ -346,13 +359,23 @@ def build_fcc_shell_ordering(max_a: int = 430) -> list[tuple[int, int, int]]:
     for d2_4 in sorted(shells.keys()):
         rem = shells[d2_4][:]
         while rem and len(ordered) < max_a:
-            rem.sort(
-                key=lambda pt: (
-                    -nn_to_core(pt),
-                    abs(pt[0]) + abs(pt[1]) + abs(pt[2]),
-                    pt,
+            if layers:
+                # compact partial layers: nearest the hole first, then most contacts (F1)
+                rem.sort(
+                    key=lambda pt: (
+                        (2 * pt[0] - 1) ** 2 + (2 * pt[1] - 1) ** 2 + (2 * pt[2] - 1) ** 2,
+                        -nn_to_core(pt),
+                        pt,
+                    )
                 )
-            )
+            else:
+                rem.sort(
+                    key=lambda pt: (
+                        -nn_to_core(pt),
+                        abs(pt[0]) + abs(pt[1]) + abs(pt[2]),
+                        pt,
+                    )
+                )
             best = rem.pop(0)
             ordered.append(best)
             placed.add(best)
