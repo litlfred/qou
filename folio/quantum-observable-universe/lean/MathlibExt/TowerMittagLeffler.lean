@@ -310,6 +310,49 @@ theorem p_adic_not_shift (p : ℤ) (hp : 3 ≤ p) :
   have hlt : (b 0).natAbs < p.natAbs ^ (b 0).natAbs := Nat.lt_pow_self hp1
   omega
 
+/-- Partial `p`-adic sums `s m = Σ_{j<m} p^j c_j`. -/
+def padicPartial (p : ℤ) (c : ℕ → ℤ) : ℕ → ℤ
+  | 0 => 0
+  | m + 1 => padicPartial p c m + p ^ m * c m
+
+theorem shift_pTower_apply (p : ℤ) (a : ℕ → ℤ) (n : ℕ) :
+    shift (pTower p) a n = a n - p * a (n + 1) := by
+  simp [shift, pTower]
+
+/-- **`lim¹` of `ℤ ←×p ℤ ←×p ⋯` is `ℤ_p/ℤ`.** A sequence `c` is a shift iff its `p`-adic sum
+`Σ p^j c_j` is an integer `z`, i.e. iff some integer `z` is congruent to every partial sum
+`Σ_{j<m} p^j c_j` modulo `p^m`. The solution is then `a n = (z − s n)/p^n`, the `p`-adic tail
+`Σ_{j≥0} p^j c_{n+j}`. So the class of `c` in `lim¹` is the `p`-adic number `Σ p^j c_j`
+modulo `ℤ`: the obstruction to gluing is exactly a `p`-adic integer that is not a rational
+integer. Stated with congruences, so no `ℤ_p` and no limits are needed. -/
+theorem isShift_pTower_iff (p : ℤ) (hp : p ≠ 0) (c : ℕ → ℤ) :
+    (∃ a : ℕ → ℤ, c = shift (pTower p) a) ↔
+      ∃ z : ℤ, ∀ m, p ^ m ∣ z - padicPartial p c m := by
+  constructor
+  · rintro ⟨a, ha⟩
+    have hrec : ∀ n, c n = a n - p * a (n + 1) := fun n => by
+      rw [ha, shift_pTower_apply]
+    have hsum : ∀ m, a 0 = padicPartial p c m + p ^ m * a m := fun m => by
+      induction m with
+      | zero => simp [padicPartial]
+      | succ m ih =>
+        rw [ih, padicPartial, hrec m, pow_succ]; ring
+    refine ⟨a 0, fun m => ⟨a m, ?_⟩⟩
+    rw [hsum m]; ring
+  · rintro ⟨z, hz⟩
+    let a : ℕ → ℤ := fun n => (z - padicPartial p c n) / p ^ n
+    have ha : ∀ n, p ^ n * a n = z - padicPartial p c n := fun n =>
+      Int.mul_ediv_cancel' (hz n)
+    refine ⟨a, funext fun n => ?_⟩
+    rw [shift_pTower_apply]
+    have hpn : p ^ n ≠ 0 := pow_ne_zero n hp
+    apply mul_left_cancel₀ hpn
+    have h1 := ha (n + 1)
+    rw [pow_succ] at h1
+    have e : p ^ n * (a n - p * a (n + 1)) = p ^ n * a n - p ^ n * p * a (n + 1) := by ring
+    rw [e, ha n, h1, padicPartial]
+    ring
+
 end TwoAdic
 
 end QOU.Infra.TowerML

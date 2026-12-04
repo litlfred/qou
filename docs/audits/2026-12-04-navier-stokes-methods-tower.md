@@ -34,6 +34,9 @@ rank 6, which is a reading of Apéry's criterion, not a new input.
   finite abelian levels are all Mittag-Leffler.
 * `mittagLeffler_of_sandwich`, `img_eq_top_of_surjective`, `map_img_le`: images that all
   contain a fixed submodule with Artinian quotient stabilise; tower maps send images into images.
+* `isShift_pTower_iff`: on `ℤ ←×p ℤ ←×p ⋯`, `c` is a shift iff some integer `z` is congruent to
+  every partial sum `Σ_{j<m} p^j c_j` mod `p^m`, i.e. iff the `p`-adic sum `Σ p^j c_j` is an
+  integer. So `lim¹ = ℤ_p/ℤ` exactly, with the class of `c` given by `Σ p^j c_j`.
 * `p_adic_not_shift`: on `ℤ ←×p ℤ ←×p ⋯` (`p ≥ 3`), the constant sequence 1 is not a shift.
 * `two_adic_not_shift`: on `ℤ ←×2 ℤ ←×2 ⋯`, `(1,0,1,0,…)` is not a shift, because a solution
   would make the 2-adic number `Σ 4ᵏ = −1/3` an integer. So integral towers can carry `lim¹`.
