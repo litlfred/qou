@@ -1,5 +1,4 @@
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Tactic.Push
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Tactic.LinearCombination
@@ -16,9 +15,8 @@ Algebraic lemmas extracted from the polylogarithm family of `QOU/Transcendental/
 (per-theorem transcendental strangler, bean `qou-tnz8`; owner 2026-12-04: "take
 'algebraic looking' proofs", and §7e of `skills/local/qou-lean-rules.md`). In their
 source files they were stated over `ℝ` or `ℂ`. Nothing in them uses analysis, so they
-hold over any commutative ring (the inequalities over any ordered commutative ring),
-with each denominator `d` replaced by an explicit inverse `e`, `d · e = 1`. The ℝ-valued
-callers instantiate `e := d⁻¹` with `mul_inv_cancel₀`.
+hold over any field (the inequalities over any ordered field), and the source files
+re-export them under their old names.
 
 What they say, in words:
 
@@ -28,13 +26,21 @@ What they say, in words:
   (from `FiveTwoAbelFiveTerm`).
 * **The 5₂ cubic's Galois orbit.** If `x³ − 2x² − x + 1 = 0` then `1/(1−x)` and
   `(x−1)/x` are roots too (the order-3 Möbius map `z ↦ (z−1)/z` permutes the roots),
-  and for a root with `1 < 2x` and `x < 1` the three reduced arguments `1/(2−x)`,
-  `x/(x+1)` and `(1−x)/x` lie strictly between `0` and `1` (from `FiveTwoAbelFiveTerm`).
+  and for a root in `(1/2, 1)` the three reduced arguments `1/(2−x)`, `x/(x+1)` and
+  `(1−x)/x` lie in `(0,1)` (from `FiveTwoAbelFiveTerm`).
+* **Bloch–Wigner five-term arguments.** For `x, y ∉ {0, 1}` with `x ≠ y`, the
+  arguments `y/x`, `(1−x⁻¹)/(1−y⁻¹)` and `(1−x)/(1−y)` of the five-term relation avoid
+  `0` and `1` (from `BlochWignerFiveTermInstance`).
+* **Base ring.** The cubic orbit holds over any commutative ring
+  (`root_of_mul_one_sub_eq_one`, `root_of_mul_eq_sub_one`) and the index shifts over any
+  additive group. The other statements are about quotients `a/b`, so they sit in one
+  `[Field K]` section, with no `field_simp`: each proof is a `linear_combination` over
+  `b · b⁻¹ = 1`.
 * **Kashaev index shifts.** Reindexing a finite sum from `Icc (m+1) k` to `Ico m k`
   (from `Clausen`).
 
-The analytic statements they serve (Abel's identity for the Rogers dilogarithm and the
-Clausen saddle bounds) stay in
+The analytic statements they serve (Abel's identity for the Rogers dilogarithm, the
+Bloch–Wigner five-term relation, the Clausen saddle bounds) stay in
 `QOU/Transcendental/`.
 
 No `sorry`, no axiom, no empirical input.
@@ -43,7 +49,6 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.Core.PolylogArgumentAlgebra
 
 /-! ## The Galois orbit of the 5₂ cubic, over a commutative ring -/
-
 
 section Orbit
 
@@ -69,84 +74,136 @@ theorem root_of_mul_eq_sub_one {x y v : R} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
 
 end Orbit
 
-/-! ## Abel's five-term arguments, over a commutative ring -/
+/-! ## Statements about quotients, over a field
 
-section FiveTermRing
+One `[Field K]` binder for the whole section. The ℝ- and ℂ-valued callers in
+`QOU/Transcendental/` use these under their old names. -/
 
-variable {R : Type*} [CommRing R] {x y e : R}
+section FieldForms
 
-/-- The left inner argument's complement: if `(1 − xy) e = 1`, then
-`1 − x(1−y) e = (1−x) e`, i.e. `1 − x(1−y)/(1−xy) = (1−x)/(1−xy)`. -/
-theorem one_sub_inner_left (he : (1 - x * y) * e = 1) :
-    1 - x * (1 - y) * e = (1 - x) * e := by
-  linear_combination -he
+variable {K : Type*} [Field K]
 
-/-- The right inner argument's complement: if `(1 − xy) e = 1`, then
-`1 − y(1−x) e = (1−y) e`. -/
-theorem one_sub_inner_right (he : (1 - x * y) * e = 1) :
-    1 - y * (1 - x) * e = (1 - y) * e := by
-  linear_combination -he
+/-! ### Bloch–Wigner five-term arguments -/
 
-end FiveTermRing
+section BlochWignerArgs
 
-section FiveTermOrdered
+variable {x y : K} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
+include hx0 hx1 hy0 hy1 hxy
 
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {x y d e : R}
+set_option linter.unusedSectionVars false in
+/-- `(1 − x⁻¹)/(1 − y⁻¹) = (1−x)y/((1−y)x)`. -/
+theorem f4_eq : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
+  have hB : (1 : K) - y⁻¹ ≠ 0 := sub_ne_zero.2 fun h => hy1 (by
+    rw [← inv_inv y, ← h, inv_one])
+  have hD : (1 - y) * x ≠ 0 := mul_ne_zero (sub_ne_zero.2 (Ne.symm hy1)) hx0
+  rw [div_eq_div_iff hB hD]
+  linear_combination (-(1 - y)) * mul_inv_cancel₀ hx0 + (1 - x) * mul_inv_cancel₀ hy0
 
-/-- The inverse of a positive element is positive: `0 < d` and `d e = 1` give `0 < e`. -/
-theorem pos_of_mul_eq_one (hd : 0 < d) (he : d * e = 1) : 0 < e := by
-  by_contra hc
-  push_neg at hc
-  nlinarith
+set_option linter.unusedSectionVars false in
+/-- `1 − (1−x)y/((1−y)x) = (x−y)/((1−y)x)`. -/
+theorem one_sub_f4 : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
+  have hD : (1 - y) * x ≠ 0 := mul_ne_zero (sub_ne_zero.2 (Ne.symm hy1)) hx0
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination -(mul_inv_cancel₀ hD)
+
+/-- The three non-trivial arguments of the five-term relation avoid `0` and `1`. -/
+theorem args_ok :
+    (y / x ≠ 0 ∧ y / x ≠ 1) ∧
+    ((1 - x⁻¹) / (1 - y⁻¹) ≠ 0 ∧ (1 - x⁻¹) / (1 - y⁻¹) ≠ 1) ∧
+    ((1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1) := by
+  have hA : (1 : K) - x ≠ 0 := sub_ne_zero.2 (Ne.symm hx1)
+  have hB : (1 : K) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  have hZ : x - y ≠ 0 := sub_ne_zero.2 hxy
+  refine ⟨⟨div_ne_zero hy0 hx0, ?_⟩, ⟨?_, ?_⟩, ⟨div_ne_zero hA hB, ?_⟩⟩
+  · intro h; rw [div_eq_one_iff_eq hx0] at h; exact hxy h.symm
+  · rw [f4_eq hx0 hx1 hy0 hy1 hxy]; exact div_ne_zero (mul_ne_zero hA hy0) (mul_ne_zero hB hx0)
+  · intro h
+    have h2 := one_sub_f4 hx0 hx1 hy0 hy1 hxy
+    rw [← f4_eq hx0 hx1 hy0 hy1 hxy, h, sub_self] at h2
+    exact div_ne_zero hZ (mul_ne_zero hB hx0) h2.symm
+  · intro h; rw [div_eq_one_iff_eq hB] at h; exact hxy (by linear_combination -h)
+
+end BlochWignerArgs
+
+/-! ### Abel's five-term arguments -/
+
+section FiveTerm
+
+variable {x y : K}
+
+/-- The left inner argument's complement: `1 − x(1−y)/(1−xy) = (1−x)/(1−xy)`. -/
+theorem one_sub_inner_left (hd : 1 - x * y ≠ 0) :
+    1 - x * (1 - y) / (1 - x * y) = (1 - x) / (1 - x * y) := by
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination -(mul_inv_cancel₀ hd)
+
+/-- The right inner argument's complement: `1 − y(1−x)/(1−xy) = (1−y)/(1−xy)`. -/
+theorem one_sub_inner_right (hd : 1 - x * y ≠ 0) :
+    1 - y * (1 - x) / (1 - x * y) = (1 - y) / (1 - x * y) := by
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  linear_combination -(mul_inv_cancel₀ hd)
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `1 − x·y > 0` on the open unit square: the denominator every inner argument
 shares. -/
 theorem one_sub_mul_pos (hx0 : 0 < x) (hx1 : x < 1) (_hy0 : 0 < y) (hy1 : y < 1) :
     0 < 1 - x * y := by nlinarith
 
-/-- The left inner argument `x(1−y)/(1−xy)` is positive. -/
-theorem inner_left_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1)
-    (he : (1 - x * y) * e = 1) : 0 < x * (1 - y) * e :=
-  mul_pos (mul_pos hx0 (by linarith)) (pos_of_mul_eq_one (one_sub_mul_pos hx0 hx1 hy0 hy1) he)
+/-- The left inner argument is positive. -/
+theorem inner_left_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
+    0 < x * (1 - y) / (1 - x * y) :=
+  div_pos (mul_pos hx0 (by linarith)) (one_sub_mul_pos hx0 hx1 hy0 hy1)
 
 /-- The left inner argument is below `1`. -/
-theorem inner_left_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1)
-    (he : (1 - x * y) * e = 1) : x * (1 - y) * e < 1 := by
-  have hpos := pos_of_mul_eq_one (one_sub_mul_pos hx0 hx1 hy0 hy1) he
-  have h := one_sub_inner_left (x := x) (y := y) he
-  have : 0 < (1 - x) * e := mul_pos (by linarith) hpos
+theorem inner_left_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
+    x * (1 - y) / (1 - x * y) < 1 := by
+  have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
+  have h := one_sub_inner_left (x := x) (y := y) (ne_of_gt hd)
+  have : 0 < (1 - x) / (1 - x * y) := div_pos (by linarith) hd
   linarith
 
-/-- The right inner argument `y(1−x)/(1−xy)` is positive. -/
-theorem inner_right_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1)
-    (he : (1 - x * y) * e = 1) : 0 < y * (1 - x) * e :=
-  mul_pos (mul_pos hy0 (by linarith)) (pos_of_mul_eq_one (one_sub_mul_pos hx0 hx1 hy0 hy1) he)
+/-- The right inner argument is positive. -/
+theorem inner_right_pos (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
+    0 < y * (1 - x) / (1 - x * y) :=
+  div_pos (mul_pos hy0 (by linarith)) (one_sub_mul_pos hx0 hx1 hy0 hy1)
 
 /-- The right inner argument is below `1`. -/
-theorem inner_right_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1)
-    (he : (1 - x * y) * e = 1) : y * (1 - x) * e < 1 := by
-  have hpos := pos_of_mul_eq_one (one_sub_mul_pos hx0 hx1 hy0 hy1) he
-  have h := one_sub_inner_right (x := x) (y := y) he
-  have : 0 < (1 - y) * e := mul_pos (by linarith) hpos
+theorem inner_right_lt_one (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
+    y * (1 - x) / (1 - x * y) < 1 := by
+  have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
+  have h := one_sub_inner_right (x := x) (y := y) (ne_of_gt hd)
+  have : 0 < (1 - y) / (1 - x * y) := div_pos (by linarith) hd
   linarith
 
-/-- For `1 < 2x` and `x < 1`, the three reduced arguments `1/(2−x)`, `x/(x+1)` and
-`(1−x)/x` lie strictly between `0` and `1`; each denominator is given with its inverse.
-The bound `1 < 2x` is needed for the third. -/
-theorem root_bounds {e₁ e₂ e₃ : R} (h2x : 1 < 2 * x) (hhi : x < 1)
-    (h₁ : (2 - x) * e₁ = 1) (h₂ : (x + 1) * e₂ = 1) (h₃ : x * e₃ = 1) :
-    (0 < e₁ ∧ e₁ < 1) ∧ (0 < x * e₂ ∧ x * e₂ < 1)
-      ∧ (0 < (1 - x) * e₃ ∧ (1 - x) * e₃ < 1) := by
-  have hx0 : 0 < x := by linarith
-  have p₁ := pos_of_mul_eq_one (by linarith : (0 : R) < 2 - x) h₁
-  have p₂ := pos_of_mul_eq_one (by linarith : (0 : R) < x + 1) h₂
-  have p₃ := pos_of_mul_eq_one hx0 h₃
-  refine ⟨⟨p₁, ?_⟩, ⟨mul_pos hx0 p₂, ?_⟩, ⟨mul_pos (by linarith) p₃, ?_⟩⟩
-  · nlinarith [mul_pos (by linarith : (0 : R) < 1 - x) p₁]
-  · nlinarith
-  · nlinarith [mul_pos (by linarith : (0 : R) < 2 * x - 1) p₃]
+/-- For `1/2 < x < 1`, the three reduced arguments `1/(2−x)`, `x/(x+1)` and
+`(1−x)/x` lie in `(0,1)`. The bound `1/2 < x` is needed for the third. -/
+theorem root_bounds (hlo : 1 / 2 < x) (hhi : x < 1) :
+    (0 < 1 / (2 - x) ∧ 1 / (2 - x) < 1) ∧ (0 < x / (x + 1) ∧ x / (x + 1) < 1)
+      ∧ (0 < (1 - x) / x ∧ (1 - x) / x < 1) := by
+  have hx0 : (0 : K) < x := by linarith [show (0 : K) < 1 / 2 by norm_num]
+  have h2 : (0 : K) < 2 - x := by linarith
+  have h1 : (0 : K) < x + 1 := by linarith
+  have h1x : (0 : K) < 1 - x := by linarith
+  refine ⟨⟨div_pos one_pos h2, ?_⟩, ⟨div_pos hx0 h1, ?_⟩, ⟨div_pos h1x hx0, ?_⟩⟩
+  · rw [div_lt_one h2]; linarith
+  · rw [div_lt_one h1]; linarith
+  · rw [div_lt_one hx0]; linarith [show (1 : K) = 2 * (1 / 2) by norm_num]
 
-end FiveTermOrdered
+/-- The second root of the 5₂ cubic, `1/(1−x)`, for a root below `1`. -/
+theorem root_inv_one_sub (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0) (hhi : x < 1) :
+    (1 / (1 - x)) ^ 3 - 2 * (1 / (1 - x)) ^ 2 - (1 / (1 - x)) + 1 = 0 :=
+  root_of_mul_one_sub_eq_one hx (one_div_mul_cancel (ne_of_gt (by linarith)))
+
+/-- The third root of the 5₂ cubic, `(x−1)/x`, for a root above `1/2`. -/
+theorem root_sub_div (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0) (hlo : 1 / 2 < x) :
+    ((x - 1) / x) ^ 3 - 2 * ((x - 1) / x) ^ 2 - ((x - 1) / x) + 1 = 0 := by
+  have h0 : x ≠ 0 := ne_of_gt (by linarith [show (0 : K) < 1 / 2 by norm_num])
+  exact root_of_mul_eq_sub_one hx (inv_mul_cancel₀ h0) (div_mul_cancel₀ _ h0)
+
+end FiveTerm
+
+end FieldForms
 
 /-! ## Kashaev index shifts, over an additive commutative group -/
 

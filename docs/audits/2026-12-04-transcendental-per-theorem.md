@@ -47,6 +47,10 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 - definitions: analytic 940, algebraic 1659
 - total debt: 8399
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 69
+- theorems: algebraic 4291 (of which naming ℝ/ℂ 2311), analytic-proof 430, archimedean 4879
+- definitions: analytic 940, algebraic 1851
+- total debt: 8743
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
 
 ## By directory
 
@@ -97,6 +101,10 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidKnotOctonion` | 176 | 790 | 64 | 1002 | 1694 |
 | `MathlibExt` | 118 | 336 | 59 | 684 | 969 |
 | `Nuclear` | 126 | 309 | 36 | 741 | 964 |
+| `MassTheory` | 254 | 1367 | 109 | 1150 | 2410 |
+| `BraidKnotOctonion` | 176 | 788 | 64 | 1002 | 1692 |
+| `Nuclear` | 126 | 377 | 36 | 741 | 1032 |
+| `MathlibExt` | 118 | 326 | 59 | 684 | 959 |
 | `BraidsAndKnots` | 69 | 512 | 71 | 340 | 869 |
 | `QCalculus` | 59 | 155 | 10 | 361 | 472 |
 | `Observations` | 35 | 127 | 21 | 178 | 294 |
@@ -231,7 +239,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `QCalculus/ComplexRogersDilog.lean` | 10 (10) | 0 | 22 | 31 |
 | `BraidKnotOctonion/FiveTwoNinthPower.lean` | 18 (3) | 2 | 11 | 30 |
 | `Nuclear/C1ConnectionAlgebraicIdentities.lean` | 23 (2) | 1 | 7 | 30 |
-| `MassTheory/BlochWignerFiveTermInstance.lean` | 10 (7) | 8 | 12 | 29 |
 | `Observations/QCltMarkovSpectralMeasure.lean` | 13 (5) | 0 | 17 | 29 |
 | `BraidKnotOctonion/WhiteheadSaddleClausen.lean` | 0 (0) | 0 | 28 | 27 |
 | `MathlibExt/LocalCocycleTransport.lean` | 6 (0) | 0 | 22 | 27 |
@@ -241,6 +248,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidsAndKnots/ZigZag.lean` | 15 (6) | 0 | 12 | 26 |
 | `BraidsAndKnots/YoungDiagramPincerRemainderBounds.lean` | 10 (2) | 4 | 13 | 26 |
 | `BraidsAndKnots/ZigZag.lean` | 18 (7) | 0 | 9 | 26 |
+| `MassTheory/BlochWignerFiveTermInstance.lean` | 7 (7) | 8 | 12 | 26 |
 | `MassTheory/KohnoTwoPoint.lean` | 13 (1) | 0 | 14 | 26 |
 | `MathlibExt/CechChernClassReal.lean` | 1 (0) | 2 | 24 | 26 |
 | `Observations/QCltMarkovJonesRoot.lean` | 13 (6) | 2 | 12 | 26 |
