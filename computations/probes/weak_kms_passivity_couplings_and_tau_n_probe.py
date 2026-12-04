@@ -340,6 +340,14 @@ def main() -> int:
     tau_n_bb_z = (tau_n_bb_s - tau_n_pdg_s) / tau_n_pdg_unc_s
 
     tau_n_dirac_s = one / (rate_pref_s_m1 * f_c_dirac_point)
+
+    # Radiative factor of the standard rate law (owner card 2026-12-04 "Add RC input"): a QED
+    # input of the rate law like f, not a model output and not fitted. Outer delta_R' = 0.014902
+    # (Sirlin 1967 / Wilkinson), inner Delta_R^V = 0.02467 (Czarnecki-Marciano-Sirlin 2018,
+    # arXiv:1802.01804). Lean: NeutronLifetimeWeakBridgeClass.radCorr. Labelled, unscored.
+    rad_corr = (one + mp.mpf("0.014902")) * (one + mp.mpf("0.02467"))
+    tau_n_bare_rc_s = tau_n_bare_s / rad_corr
+    tau_n_bb_rc_s = tau_n_bb_s / rad_corr
     tau_n_dirac_rel = (tau_n_dirac_s - tau_n_pdg_s) / tau_n_pdg_s
 
     # Self-consistent 9-strand Q_beta = 2 * (8 G m_e) * ln q_0 cross-check:
@@ -431,6 +439,9 @@ def main() -> int:
             "tau_n_behrens_buhring_rel_pct": fmt_mp(tau_n_bb_rel * hundred, 12),
             "tau_n_behrens_buhring_z_pull": fmt_mp(tau_n_bb_z, 12),
             "tau_n_point_dirac_s": fmt_mp(tau_n_dirac_s),
+            "rad_corr_input": fmt_mp(rad_corr, 12),
+            "tau_n_bare_with_rad_corr_s": fmt_mp(tau_n_bare_rc_s),
+            "tau_n_behrens_buhring_with_rad_corr_s": fmt_mp(tau_n_bb_rc_s),
             "tau_n_point_dirac_rel_pct": fmt_mp(tau_n_dirac_rel * hundred, 12),
             "tau_n_9strand_bare_s": fmt_mp(tau_n_9strand_bare_s),
             "tau_n_9strand_behrens_buhring_s": fmt_mp(tau_n_9strand_bb_s),
