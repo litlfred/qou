@@ -361,3 +361,30 @@ Prediction P10: the corpus C ≈ −0.11 ħω is close to the Nilsson value −2
 126 at A = 208, and the heavy-band (A > 40) detrended RMS falls below 10.31 MeV.
 Prediction P11: D10b does at least as well as D10a on both criteria.
 Results are Conditional (range class and the C premise), never Derived. Nothing wired.
+## Addendum 2026-12-04 19:20Z: D13, is the D12 shell energy really twice too large? (before any run)
+
+D12 called the shell energy "about twice too large" by comparing ²⁰⁸Pb's δB = +10.2 MeV with the
+3.5–6.3 MeV magic dip of the *detrended* residual (D1). That comparison is not like for like:
+
+- Literature first. Strutinsky shell corrections for ²⁰⁸Pb are about −10 to −14 MeV (Brack,
+  Damgaard, Jensen, Pauli, Strutinsky, Wong, Rev. Mod. Phys. 44 (1972) 320; Möller, Nix, Myers,
+  Swiatecki 1995 FRDM tables). The D12a value, −10.2 MeV, sits inside that range.
+- In every mass formula the liquid-drop coefficients are refitted *with* the shell term present,
+  because the Strutinsky δE has a smooth A- and (N−Z)-dependent part. D9–D12 added δE to a
+  residual already detrended *without* it, so that smooth part was counted as error.
+- Coordinator lead checked structurally: the D12 shell sum counts each (n, l, j, m) level once per
+  species; it is not built from a doubled word W†W, so the centre-average fix of PR #11420 has no
+  counterpart here.
+
+D13 (D12a geometry exactly: range λ̄_π/2, production radius, corpus C, Kruppa smoothing): refit
+the same four-term smooth basis (A, A^{2/3}, (N−Z)²/A, Z(Z−1)/A^{1/3}) to (B_pred − B_AME) + δB
+and compare its heavy-band (A > 40) RMS with the 12.68 MeV baseline (the same basis refitted
+without δB). The smooth basis is a diagnostic detrend, as in D1; no coefficient enters the compute.
+
+Predictions:
+- P20: the re-detrended heavy RMS is below 12.68 MeV.
+- P21: the re-detrended magic-distance bins (D1's binning) show a smaller magic dip than D1's
+  3.5 MeV (Z) / 6.3 MeV (N).
+If P20 holds, the D12 shell energy improves the binding table once its smooth part is absorbed,
+Conditional on CrossingStrandBondRangeHypothesis and the C premise; wiring would still need an
+owner card, since production has no refitted liquid-drop part to absorb it.
