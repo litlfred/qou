@@ -46,11 +46,53 @@ def conv(w):
     return [(1, arb(mp.nstr(d, MC.WORK_DPS)), g) for c, d, g in X.shift(w)[0]]
 
 
+CHART = os.environ.get("QOU_MTOWER_CHART", "herm")
+
+
+def _channel_traces(word, k, n, h):
+    """Per-channel traces {J: (d_J, A^n tr_{M_J} rho(W))}; copied from the engine of PR 11420
+    (channel_traces_hecke, owner 2026-12-04 ~18:08Z, E_Z = conditional expectation onto the centre)."""
+    from flint import arb as _arb, arb_mat
+    A_, B_ = E.framing(k)
+    letters = [(g, (1 + d / h) * B_, (-d / h) / B_) for c, d, g in word]
+    out = {}
+    for J, plist in E._paths(k, n).items():
+        dJ = len(plist); cols = None
+        for g, cp, cm in letters:
+            Lsp = E._sparse_pair(k, n, g)[J]; new = []
+            for j in range(dJ):
+                if cols is None:
+                    v = arb_mat(dJ, 1)
+                    for r, a, b in Lsp[j]:
+                        v[r, 0] = a * cp + b * cm
+                else:
+                    v = None
+                    for r, a, b in Lsp[j]:
+                        t = cols[r] * (a * cp + b * cm)
+                        v = t if v is None else v + t
+                new.append(v)
+            cols = new
+        tr = _arb(dJ) if cols is None else sum((cols[i][i, 0] for i in range(dJ)), _arb(0))
+        out[J] = (dJ, A_ ** n * tr)
+    return out
+
+
+def _centre_pair(cw, k, n):
+    ch = _channel_traces(cw, k, n, H)
+    j = sum((E.qint(J + 1) * t for J, (d, t) in ch.items()), arb(0))
+    num = sum((E.qint(J + 1) * t * t / d for J, (d, t) in ch.items()), arb(0))
+    return MC.to_mp(j), MC.to_mp(num)
+
+
 def M(w, n):
     tot = mp.mpf(0); out = []
-    cw, cdw = conv(w), conv(X.dag(w) + w)
+    cw = conv(w)
+    cdw = conv(X.dag(w) + w) if CHART == "herm" else None
     for k in range(1, K + 1):
-        a = MC.to_mp(E.J_hecke(cw, k, n, H)); b = MC.to_mp(E.J_hecke(cdw, k, n, H))
+        if CHART == "herm":
+            a = MC.to_mp(E.J_hecke(cw, k, n, H)); b = MC.to_mp(E.J_hecke(cdw, k, n, H))
+        else:
+            a, b = _centre_pair(cw, k, n)
         r = br(k + 1) ** n * b / a ** 2
         tot += tau[k] * (f(1 / r) - f1); out.append(tot)
     return out
@@ -63,7 +105,7 @@ MG = M(F2C.WG, 3)
 w, edges = word(A, MASK); n = A + 2
 MA = M(w, n)
 B = [A * MG[j] - MA[j] for j in range(K)]
-res = {"A": A, "mask": MASK, "loop_edges": edges, "n": n, "cost": len(w), "K": K,
+res = {"chart": CHART, "A": A, "mask": MASK, "loop_edges": edges, "n": n, "cost": len(w), "K": K,
        "B_by_K": [mp.nstr(x, 15) for x in B], "seconds": round(time.time() - t0)}
 print(json.dumps(res), flush=True)
-json.dump(res, open(os.path.join(HERE, "states", f"state-{A}-{MASK}.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(HERE, "states", (f"state-{A}-{MASK}.json" if CHART == "herm" else f"state-{CHART}-K{K}-{A}-{MASK}.json")), "w"), indent=1)
