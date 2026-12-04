@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Quaternion
 import Mathlib.Algebra.Star.Unitary
 import Mathlib.GroupTheory.SpecificGroups.Alternating
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # Bring's `A₅` cannot act on the model cone by triad-respecting maps
@@ -271,5 +274,64 @@ theorem omega1_not_in_orbit (σ : Equiv.Perm (Fin 5)) :
   simp only at h2
   rw [h3, omega1_cubic] at h2
   norm_num at h2
+
+
+/-! ### The cubic invariant is extremal exactly at the two end-node orbits
+
+On the trace-free sphere over any ordered field `Σ x = 0, Σ x² = 20`, the cubic invariant
+lies in `[-60, 60]`. The value `-60` is attained on the simplex orbit
+(`vtx5`) and `+60` on the dual simplex (`omega1`). So a Landau-type energy
+`b · p₃` with `b > 0` is minimised on the simplex orbit and with `b < 0`
+on the dual simplex: the chirality bit is the sign of the cubic coupling.
+Proof: each coordinate is at most `4` (Cauchy–Schwarz), and
+`t³ = 2t² + 7t + 4 + (t + 1)²(t - 4)`. -/
+
+section Ordered
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem coord_le_four (a b c d e : K) (h1 : a + b + c + d + e = 0)
+    (h2 : a^2 + b^2 + c^2 + d^2 + e^2 = 20) : a ≤ 4 := by
+  nlinarith [sq_nonneg (b - c), sq_nonneg (b - d), sq_nonneg (b - e), sq_nonneg (c - d),
+    sq_nonneg (c - e), sq_nonneg (d - e), sq_nonneg (a - 4)]
+
+theorem cube_le (t : K) (ht : t ≤ 4) : t^3 ≤ 2*t^2 + 7*t + 4 := by
+  nlinarith [mul_nonneg (sq_nonneg (t + 1)) (sub_nonneg.mpr ht)]
+
+theorem cubic_le_sixty (a b c d e : K) (h1 : a + b + c + d + e = 0)
+    (h2 : a^2 + b^2 + c^2 + d^2 + e^2 = 20) :
+    a^3 + b^3 + c^3 + d^3 + e^3 ≤ 60 := by
+  have ha := cube_le a (coord_le_four a b c d e h1 h2)
+  have hb := cube_le b (coord_le_four b a c d e (by linarith) (by linarith))
+  have hc := cube_le c (coord_le_four c a b d e (by linarith) (by linarith))
+  have hd := cube_le d (coord_le_four d a b c e (by linarith) (by linarith))
+  have he := cube_le e (coord_le_four e a b c d (by linarith) (by linarith))
+  nlinarith
+
+theorem neg_sixty_le_cubic (a b c d e : K) (h1 : a + b + c + d + e = 0)
+    (h2 : a^2 + b^2 + c^2 + d^2 + e^2 = 20) :
+    -60 ≤ a^3 + b^3 + c^3 + d^3 + e^3 := by
+  have := cubic_le_sixty (-a) (-b) (-c) (-d) (-e) (by linarith) (by nlinarith)
+  nlinarith
+
+end Ordered
+
+/-! ### No invariant volume under an orientation-reversing map
+
+On `ℍ ⊃ S³ = SU(2)` the odd elements of `S₅` act with determinant `-1`.
+A linear map of determinant `-1` cannot preserve a nonzero multiple of a
+basis determinant (characteristic `≠ 2`). So `ℍ` carries no
+`S₅`-invariant volume (tetraplectic) form, only a sign-twisted one. -/
+
+theorem no_invariant_volume {M ι : Type*} [AddCommGroup M] [Module R M]
+    [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R M) (h2 : (2:R) ≠ 0)
+    (f : M →ₗ[R] M) (hf : LinearMap.det f = -1) (c : R) (hc : c ≠ 0) :
+    ¬ ∀ v : ι → M, c * b.det (f ∘ v) = c * b.det v := by
+  intro h
+  have := h b
+  rw [Module.Basis.det_comp, Module.Basis.det_self, hf] at this
+  have : c * 2 = 0 := by linear_combination -this
+  rcases mul_eq_zero.mp this with h' | h'
+  · exact hc h'
+  · exact h2 h'
 
 end QOU.BringsSurface.BringConeA5Obstruction
