@@ -1,0 +1,148 @@
+---
+# qou-cohd
+title: 'Handoff: QOU project coordinator, swarm state (2026-12-04; every thread keeps its own section)'
+status: in-progress
+type: task
+priority: high
+tags:
+    - handoff
+    - stability
+created_at: 2026-12-04T15:20:00Z
+updated_at: 2026-12-04T15:20:00Z
+parent: qou-s028
+---
+
+User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here".
+
+**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THIS bean first and resumes without asking the user again. Earlier ledger (2026-11-25 swarm, other sessions): qou-bes8. Parent epic: qou-s028.
+
+**How to update.** Edit ONLY your own section below (or append a new one). Mount beans (`bash scripts/mount-fsh-guts.sh`), edit `beans/defs/qou-cohd--*.md`, then `bun folio-assistant/cat-harness-tools/scripts/branch-store.ts push --id beans`. On `conflict`: re-mount, re-apply your section, retry. Never rewrite another thread's section. Each section: thread title + link, purpose, status, open PRs, branches, beans, waiting on user, next step, updated-at (UTC).
+
+## 0. Standing user rules (the coordinator must apply these)
+
+- **Merge delegation** until about **14:05Z 2026-12-05**: merge thread (https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) may merge anything functionally and mechanically ready on qou, asking each sibling whether its PR is complete; any doubt goes to a card in the project chat. It may also label (release / ready-to-merge) and merge green PRs on cat-harness, cat-harness-tools, folio-assistant-core, folio-assistant-sci, fhir-harness, smart-base. Excluded: drafts, failing checks, who-iris, repo settings or secrets. mathlib4 fork PRs and who-iris still need the user. Rebase-merge by default. Repin as needed (consented).
+- 2026-12-04 15:03Z: user said "merge all green and ready" and tapped merge for 11289, 11281, 11260, 11270, 11279, 11266. 11275/11276 (E₀ wording) wait on the user's W_e choice.
+- **Never close** qou-99qc, qou-g0jn, qou-r75d. **Keep PR 10883 held.**
+- **No empirical inputs in formal proofs.** Compute/accuracy improvements may be wired only as CONDITIONAL rows linked to a compiled Lean conjecture class, never as Derived. "Negligible but derived changes should be implemented"; "wire what we can".
+- **Literature first**, always, before deriving or exploring a gap.
+- **fsh-guts is the Recycle Bin.** Never delete; nothing leaves a KG without the user's explicit consent. Deletion guard warns, never blocks.
+- Key results go in the chapter intro; a recovered classical formula gets a remark.
+- Any child thread with a new result (positive or negative) opens a PR without asking.
+- **Cards need full context** (author-editor shape: what is decided, blast radius, default if unanswered, recommendation as judgement; per option means / costs / risks / commits to; one Recommended; prose mirror first). Every post that needs the user names the exact thread link, PR, bean and action in a table. Cards are unreliable, so the post must stand alone.
+- **10-minute swarm updates** via the scheduled task "Swarm update" (re-arm with send_later each time; do NOT cancel even when quiet): beans worked, PRs, milestones, idle threads, what to queue. Goal: drain beans.
+- Threads post short milestone updates in their own thread. Keep chipping away at compute/error gaps.
+- Coordinator keeps THIS bean current; always give the bean LINK in chat.
+- Any agent-developed content needs blind round-trip QA; mechanical QA must be RUN before adjudication; every QA message actionable.
+- INDEX.md is user-authored; README.md is generated from it.
+
+## 1. Pending user actions
+
+| Action | Where |
+|---|---|
+| Enable GitHub Pages for litlfred/mathlib4 | repo settings |
+| Switch litlfred/mathlib4 default branch to `main` (then mathlib4 thread publishes root site) | repo settings |
+| Allow arxiv.org under Network access | environment settings |
+| Install Claude GitHub App on who-iris | https://github.com/apps/claude/installations/select_target |
+| Triage 208 Miller's-law flagged places | thread https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9 |
+| Pick W_e candidate (U-1 q(q−1), T5 closure unit, U-2 tr_D(e)) and E₀ classical-limit card | PR 11276 / thread https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87 |
+
+## 2. Open math blockers (beans)
+
+- n–p strong unit ×2; G5 isospin state (exchange sign); Coulomb shape A≥5.
+- y₃ for Q_β ε; C9-Λ scale Λ; strong deficit (qou-h1e0), asymmetry (qou-o16c), pairing (qou-r6r0), shell N=50/82/126 (qou-jn4w); extensive term (qou-brng).
+- τ_n: qou-serz, qou-jbnv. S-poly: qou-sp1t. Electron mass: qou-2k68. KZ n=3 parked: qou-undc. Leitner/UGB Dist(G): qou-y5ov, qou-rako.
+- h⁶ all-orders bound: conditional via UniformClusterDecay (PR 11203).
+- Red-team: spectral sequence stops at E3/E5/E7; no c_k tail bound (qou-533j, qou-alds).
+
+## 3. Merged 2026-12-04 (for context)
+
+11245, 11255 (repin), 11262, 11268, 11269, 11274, 11277, 11281, 11289; cat-harness 1458/1459/1467/1471; cat-harness-tools 2625.
+
+## 4. Platform chain in flight
+
+core 945 → folio-assistant 3229 → sci 264/270, plus phone menu fix (cat-harness-tools 2627, cat-harness 1472) → one repin → site publish.
+
+## 5. Thread sections (each thread fills in its own)
+
+Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coordinator's best guess until the thread overwrites it.
+
+### Merge green PRs and repin — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2
+Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 11266, then 11271, 11272, 11298, 11303 when complete. _(thread to update)_
+
+### Derive the extensive many-body binding term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuUHqejjrhbTAErX3LqqJfop
+PRs: 11260 (W6 Conditional row). Beans: qou-brng. _(thread to update)_
+
+### Research where electron mass comes from — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7ETXk3PT5RgNUyAyhjRBph
+PRs: 11298. Beans: qou-2k68. _(thread to update)_
+
+### Test stability against quantum pressure term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJzGbcpNmnXfiujzTRrp8N6
+PRs: 11303. Waiting on user: Madelung remark yes/no. _(thread to update)_
+
+### Derive shell structure and Coulomb shape — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfkGzP8AaWeNcLJqEunww5
+PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered positions with pion range. _(thread to update)_
+
+### Close neutron–proton splitting and Q_β gap — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBBtVdcPqGYZhjoS3j4Nyuz
+PRs: 11270. Blocked on user input. _(thread to update)_
+
+### Settle g_A and V_ud comparison — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg
+PRs: 11279. Beans: qou-serz, qou-jbnv. _(thread to update)_
+
+### Run research campaign on accuracy and beta decay gaps — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuYChEsCWhmuyd3iUVSAApY7
+PRs: 11266. _(thread to update)_
+
+### Derive the E0 energy scale — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
+PRs: 11275, 11276. Waiting on user: W_e candidate + classical-limit card. _(thread to update)_
+
+### Derive spin-orbit strength from framing twist — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN3Ac8saDhXoNYtwDZs7GiT
+PRs: 11272 (negative). _(thread to update)_
+
+### Fix mathlib4 sidebar and module tables — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi
+_(thread to update)_
+
+### Report mathlib4 fork narrative backfill status — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMRCcEtgxDAFvjwPTofjtbp
+Blocked on user (Pages / default branch). _(thread to update)_
+
+### Ingest Leitner arXiv paper fully into Lean — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDLrKVngXNjPXScCmSiqNxU
+PRs: 11218 (draft?). Beans: qou-y5ov, qou-rako. _(thread to update)_
+
+### Mock up single per-block menu icon — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuM6N4NTsfhCgQBkKes6APsS
+Blocked on user. _(thread to update)_
+
+### Link standard repo pages from landing page — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuFeXDpvu3gozadLspzcUNmr
+Blocked on user. _(thread to update)_
+
+### Ingest Miller's law sources into skills — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9
+Waiting on user: triage of 208 flagged places. _(thread to update)_
+
+### Add QA check for skill I/O contracts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRWSNNg8BTz4ki6QWTP1PdY
+Blocked on user. _(thread to update)_
+
+### Add Python API docs and mirror Rust updates — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN28Zv4KzmaL4h2kXxoLfiA
+_(thread to update)_
+
+### Tie API schemas to Lean definitions — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWywUoJGsUSgEjrzv22u9no
+_(thread to update)_
+
+### Speed up compute with exact formulas — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN7mwzT3AeLoZg9kwyYZ6X8
+_(thread to update)_
+
+### Find a forcing principle for C9-Λ — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9yybf7WfeSDWLdHP72s5wQ
+Blocked on user. _(thread to update)_
+
+### Update business-process docs for fsh-guts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu3jfKQHi22kGhnWnyw8zDYP
+Blocked on user. _(thread to update)_
+
+### Visualize tetrahedra folding and Bring's surface — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSFwtcp52PGJnsXYToojYqq
+Blocked on user. _(thread to update)_
+
+### Derive the n–p break — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuX7oWMfvV5AhowqEXKrG7Kw
+Blocked on user. _(thread to update)_
+
+### Sweep stale language from the paper — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJPKkx1jRWCt7HivjZWWCcR
+PRs: 11106 (draft). _(thread to update)_
+
+### Mock up q-tetrahedra visuals — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuT7XbizojwT3LGGK7QtsaNL
+_(thread to update)_
+
+### Maintain coordinator handoff bean (this bean's keeper) — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr
+Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:20Z: bean created, siblings asked to fill sections.
