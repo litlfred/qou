@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-04T19:00:00Z
 parent: qou-5vkl
 ---
 
@@ -34,3 +34,5 @@ completed and close the issue. Otherwise record what is still open here.
 Plan: fix each at the producer (no baseline widening, no hand-edited JSON). The hadron-knot-table witness needs an owner decision because its producer cannot currently be re-run.
 
 Work: project thread "Fix red precision gates on main", session https://claude.ai/code/session_01Qmmkt7BsFU1kJyGSrrwHB7
+
+2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): kept open. scripts/precision-gates.sh on main 001b11413 (qou_substrate installed) exits 1 with 4 reds: q0-anchor refill ratchet, import-time dps ratchet, reference-literal ratchet, mpf json encoder ratchet. The gates that #9302 turned green have regressed, so this is not settled.
