@@ -119,11 +119,6 @@
     "classical-choice"
    ]
   },
-  "BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": {
-   "clausenCos3": [
-    "limit-existence"
-   ]
-  },
   "BraidsAndKnots/FuchsianAnalytic.lean": {
    "series": [
     "limit-existence"
@@ -167,11 +162,6 @@
    ],
    "surrealLimitTransferHyperreal": [
     "classical-choice"
-   ]
-  },
-  "MassTheory/AlphaEmFormCConditionalContent.lean": {
-   "deltaB3": [
-    "limit-existence"
    ]
   },
   "MassTheory/HyperbolicMetric.lean": {
@@ -311,11 +301,6 @@
    ],
    "surrealLog": [
     "classical-choice"
-   ]
-  },
-  "QCalculus/ComplexDilogarithm.lean": {
-   "cLiTwo": [
-    "limit-existence"
    ]
   },
   "QCalculus/GaroufalidisWheelerFigureEight.lean": {
