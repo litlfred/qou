@@ -31,10 +31,10 @@ open Filter Topology
 /-- `log q / (q − 1) → 1` as `q → 1`, `q ≠ 1`: the slope of `log` at 1. -/
 theorem log_div_sub_one_tendsto :
     Tendsto (fun q : ℝ => Real.log q / (q - 1)) (𝓝[≠] 1) (𝓝 1) := by
-  have h := (Real.hasDerivAt_log (one_ne_zero)).tendsto_slope
+  have h := hasDerivAt_iff_tendsto_slope.mp (Real.hasDerivAt_log (one_ne_zero (α := ℝ)))
   simp only [inv_one] at h
   refine h.congr' (Eventually.of_forall fun q => ?_)
-  simp [slope_def_field, Real.log_one, div_eq_mul_inv, mul_comm]
+  simp [slope_def_field, Real.log_one]
 
 /-- Algebraic rewriting of the cell, valid for every `q` (division by zero is zero). -/
 theorem cell_rewrite (m q gq : ℝ) :
