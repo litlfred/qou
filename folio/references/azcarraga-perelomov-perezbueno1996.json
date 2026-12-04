@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "azcarraga-perelomov-perezbueno1996",
+  "type": "article-journal",
+  "title": "The Schouten–Nijenhuis bracket, cohomology and generalized Poisson structures",
+  "author": [
+    {
+      "family": "de Azcárraga",
+      "given": "J. A."
+    },
+    {
+      "family": "Perelomov",
+      "given": "A. M."
+    },
+    {
+      "family": "Pérez Bueno",
+      "given": "J. C."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and General",
+  "volume": "29",
+  "page": "7993-8009",
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}

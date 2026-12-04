@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takhtajan1994",
+  "type": "article-journal",
+  "title": "On foundation of the generalized Nambu mechanics",
+  "author": [
+    {
+      "family": "Takhtajan",
+      "given": "Leon"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "160",
+  "page": "295-315",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "note": "Transcribed 2026-12-04 from the bibliography of fothleitner2003 (arXiv:math/0104104v3), where it is cited, so the paper's citations resolve in the KG. Not checked against Crossref in this session (network blocked); review status stays unreviewed until a human validates it."
+}
