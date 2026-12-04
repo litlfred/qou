@@ -70,12 +70,19 @@ def main(argv):
         deficit = G4 - v
         lead = mp.pi ** 2 / Q
         horn2 = lead + mp.pi ** 4 / (12 * Q ** 2)
+        proved_C = mp.mpf(2500)
+        row_proved = {
+            "Q_ge_200": bool(Q >= 200),
+            "proved_bound": mp.nstr(proved_C / Q ** 2, 8) if Q >= 200 else None,
+            "within_proved_bound": bool(abs(deficit - lead) <= proved_C / Q ** 2) if Q >= 200 else None,
+        }
         row = {
             "c": c, "n": n, "Q": str(Q), "w": mp.nstr(w, 25), "volume": mp.nstr(v, 25),
             "deficit": mp.nstr(deficit, 20),
             "res1_times_Q2": mp.nstr((deficit - lead) * Q ** 2, 12),
             "res2_times_Q3": mp.nstr((deficit - horn2) * Q ** 3, 12),
         }
+        row.update(row_proved)
         if snap is not None:
             M = snap.copy(); M.dehn_fill((1, n), 1)
             row["snappy_volume"] = str(M.volume())
@@ -89,11 +96,21 @@ def main(argv):
         kept = [r["c"] for r in rows if mp.mpf(r["volume"]) <= vs]
         prune.append({"V_star": vstar, "crossings_kept": kept,
                       "Q_cut_leading": mp.nstr(mp.pi ** 2 / (G4 - vs), 10)})
+    # Certified pruning (Lean: TwistFillingNZ.twist_crossing_bound, Q >= 200):
+    # (2c-3)^2 + 1 <= 4 (pi^2 + 12.5)/(4G - V*).
+    certified = []
+    for vstar in ("3.6", "3.65", "3.66"):
+        vs = mp.mpf(vstar)
+        bound = 4 * (mp.pi ** 2 + mp.mpf(2500) / 200) / (G4 - vs)
+        cmax_cert = int((mp.sqrt(bound - 1) + 3) / 2)
+        certified.append({"V_star": vstar, "crossing_cut": max(cmax_cert, 15),
+                          "note": "twist knots with Q>=200 (c>=15) and volume <= V* have c <= crossing_cut"})
     out = {
         "producer": "computations/probes/twist_filling_horn/twist_filling_horn.py",
         "inputs": "exact: filling polynomial, Bloch–Wigner, Q=((2c-3)^2+1)/4; no measured values",
         "pi4_over_12": mp.nstr(mp.pi ** 4 / 12, 15),
-        "rows": rows, "pruning": prune,
+        "proved": "Lean TwistFillingNZ.nzDeficit_twist: |4G - V - pi^2/Q| <= 2500/Q^2 for Q >= 200",
+        "rows": rows, "pruning": prune, "certified_pruning": certified,
     }
     Path(__file__).with_name("twist-filling-horn.witness.json").write_text(
         json.dumps(out, indent=1, ensure_ascii=False) + "\n")

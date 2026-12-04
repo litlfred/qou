@@ -480,6 +480,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
+import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound

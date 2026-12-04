@@ -46,14 +46,31 @@ If `gd(x) = x` this integrates to `V = 4G − |x|²`; and `|x|² = 4π²/(k² + 
 (`k = 4n+1`). The correction `gd(x) − x = −x³/6 + …` gives `−b⁴/12` with `b² ≈ π²/Q`, hence `π⁴/(12Q²)`.
 Numerically `V(x) − 4G + |x|² = O(|x|⁴)` (probe).
 
-## Proof programme for `NZDeficit` (explicit `C`, `Q₀`)
+## `NZDeficit` is proved (Lean, `TwistFillingNZ.lean`, sorry-free, standard axioms only)
 
-A. `HasDerivAt` for `t ↦ V(i e^{t x₀})` (Lobachevsky chain rule; reuse `LobachevskyDerivative`,
-   `KummerRadial` ray pattern).
-B. Complex bounds `|gd x − x| ≤ K₁|x|³`, `|sech x − 1| ≤ K₂|x|²` on `|x| ≤ r`.
-C. Root location: contraction for `x = (2πi − i(gd x − x))/(k + i)` on a ball of radius `~2π/|k|`.
-D. Assemble: `|4G − V − π²/Q| ≤ C/Q²` for `Q ≥ Q₀`; small `c` (4₁, 5₂) separately from the exact
-   constants already in qou.
+Carl: "prove the hypothesis", "wire up when proved", "recompute".
+
+A. `hasDerivAt_D_comp`: `d/dt D(γ) = log|γ| Im(γ′/(γ−1)) − log|1−γ| Im(γ′/γ)` on the upper half plane,
+   from `KummerRadial.kummer` and `Li₂′ = −log(1−z)/z`.
+B. `norm_sch_sub_one_le`: `|sech y − 1| ≤ 4|y|²`; `norm_ell_sub_le`: `|ℓ(y) − iπ/2 − iy| ≤ 4|y|³` (`|y| ≤ 1/4`).
+C. `hasDerivAt_Vx_ray` (Schläfli-type identity on the ray) and `volume_quadratic_bound`:
+   `|V(x) − V(0) + |x|²| ≤ 16|x|⁴`.
+D. `exists_filling_root`: Banach contraction for `x = (2πi − φ(x))/(k + i)` on `|x| ≤ 1/4`, `k² + 1 ≥ 800`;
+   `fillRoot_polynomial`: the root gives `w = i eˣ` with `w^(4n+1)(w+1) = w − 1`.
+E. `nz_twist_bound`, `nzDeficit_twist`: **`|4G − V(n) − π²/Q| ≤ 2500/Q²` for every `Q ≥ 200`**
+   (`Vx_zero`: `V(0) = 4·Cl₂(π/2) = 4G`).
+
+Wired (`twist_crossing_bound`, `twistVol_lt`): unconditional census cut
+`(2c−3)² + 1 ≤ 4(π² + 12.5)/(4G − V*)` for `Q ≥ 200`, and `V(n) < Vol(W)` for `Q ≥ 260`.
+
+Recompute (`twist_filling_horn.py --cmax 60 --snappy`): all 45 rows with `Q ≥ 200` sit inside the proved
+bound; certified cuts `V* = 3.6 → c ≤ 20`, `3.65 → c ≤ 41`, `3.66 → c ≤ 77`. The probe's actual
+last-kept crossing at `V* = 3.65` is 28: the proved constant 2500 is loose against the true ≈ 8.12
+(`π⁴/12`). Tightening it (sharper sech/ℓ constants, second-order term) is the next step.
+
+Scope: `V(n)` is defined as the Bloch–Wigner volume at the contraction root. Identification with the
+hyperbolic volume of the filled manifold is Thurston's hyperbolic Dehn filling (cited, not used in proofs);
+`c < 15` (`Q < 200`, i.e. 4₁ … 14₁) is outside the proved range.
 
 ## Literature
 

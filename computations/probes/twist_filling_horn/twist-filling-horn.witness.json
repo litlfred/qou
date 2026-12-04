@@ -2,6 +2,7 @@
  "producer": "computations/probes/twist_filling_horn/twist_filling_horn.py",
  "inputs": "exact: filling polynomial, Bloch–Wigner, Q=((2c-3)^2+1)/4; no measured values",
  "pi4_over_12": "8.11742425283354",
+ "proved": "Lean TwistFillingNZ.nzDeficit_twist: |4G - V - pi^2/Q| <= 2500/Q^2 for Q >= 200",
  "rows": [
   {
    "c": 4,
@@ -12,6 +13,9 @@
    "deficit": "1.6339791638895688102",
    "res1_times_Q2": "4.88319106725",
    "res2_times_Q3": "-21.0225157063",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "2.0298832128"
   },
   {
@@ -23,6 +27,9 @@
    "deficit": "0.83574028837809289745",
    "res1_times_Q2": "7.21436504546",
    "res2_times_Q3": "-11.2882400922",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "2.8281220883"
   },
   {
@@ -34,6 +41,9 @@
    "deficit": "0.49989914782573207623",
    "res1_times_Q2": "7.75572665143",
    "res2_times_Q3": "-7.41480082873",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.1639632289"
   },
   {
@@ -45,6 +55,9 @@
    "deficit": "0.3321181450677612363",
    "res1_times_Q2": "7.92997021606",
    "res2_times_Q3": "-5.71734812161",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.3317442316"
   },
   {
@@ -56,6 +69,9 @@
    "deficit": "0.23665713043485984035",
    "res1_times_Q2": "8.00375480167",
    "res2_times_Q3": "-4.83095167454",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.4272052463"
   },
   {
@@ -67,6 +83,9 @@
    "deficit": "0.17720223041383247042",
    "res1_times_Q2": "8.04117137701",
    "res2_times_Q3": "-4.30828748415",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.48666014630"
   },
   {
@@ -78,6 +97,9 @@
    "deficit": "0.13766638597350034277",
    "res1_times_Q2": "8.06262219423",
    "res2_times_Q3": "-3.97314924856",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.52619599074"
   },
   {
@@ -89,6 +111,9 @@
    "deficit": "0.1100424581968330853",
    "res1_times_Q2": "8.07604494803",
    "res2_times_Q3": "-3.74482708515",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.55381991851"
   },
   {
@@ -100,6 +125,9 @@
    "deficit": "0.089979836149735045412",
    "res1_times_Q2": "8.08500802693",
    "res2_times_Q3": "-3.58199296254",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.5738825406"
   },
   {
@@ -111,6 +139,9 @@
    "deficit": "0.07494845891697647102",
    "res1_times_Q2": "8.09129871683",
    "res2_times_Q3": "-3.46163352071",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.5889139178"
   },
   {
@@ -122,6 +153,9 @@
    "deficit": "0.063395113924062336103",
    "res1_times_Q2": "8.09589023613",
    "res2_times_Q3": "-3.37007361393",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.60046726278"
   },
   {
@@ -133,6 +167,9 @@
    "deficit": "0.054323202164105804737",
    "res1_times_Q2": "8.09934887944",
    "res2_times_Q3": "-3.29875564414",
+   "Q_ge_200": false,
+   "proved_bound": null,
+   "within_proved_bound": null,
    "snappy_volume": "3.60953917454"
   },
   {
@@ -144,6 +181,9 @@
    "deficit": "0.047069329304417947241",
    "res1_times_Q2": "8.10202238178",
    "res2_times_Q3": "-3.24209385775",
+   "Q_ge_200": true,
+   "proved_bound": "0.056420354",
+   "within_proved_bound": true,
    "snappy_volume": "3.6167930474"
   },
   {
@@ -155,6 +195,9 @@
    "deficit": "0.041177968498319464552",
    "res1_times_Q2": "8.10413397293",
    "res2_times_Q3": "-3.1963123164",
+   "Q_ge_200": true,
+   "proved_bound": "0.043222496",
+   "within_proved_bound": true,
    "snappy_volume": "3.6226844082"
   },
   {
@@ -166,6 +209,9 @@
    "deficit": "0.036327892018376945454",
    "res1_times_Q2": "8.10583239275",
    "res2_times_Q3": "-3.15878187199",
+   "Q_ge_200": true,
+   "proved_bound": "0.0336672",
+   "within_proved_bound": true,
    "snappy_volume": "3.62753448469"
   },
   {
@@ -177,6 +223,9 @@
    "deficit": "0.032287293191976742203",
    "res1_times_Q2": "8.10721993009",
    "res2_times_Q3": "-3.12762492129",
+   "Q_ge_200": true,
+   "proved_bound": "0.026612094",
+   "within_proved_bound": true,
    "snappy_volume": "3.6315750835"
   },
   {
@@ -188,6 +237,9 @@
    "deficit": "0.028885484586171962415",
    "res1_times_Q2": "8.10836886353",
    "res2_times_Q3": "-3.10147083665",
+   "Q_ge_200": true,
+   "proved_bound": "0.021311737",
+   "within_proved_bound": true,
    "snappy_volume": "3.63497689212"
   },
   {
@@ -199,6 +251,9 @@
    "deficit": "0.025994524847798572835",
    "res1_times_Q2": "8.10933148099",
    "res2_times_Q3": "-3.07929968709",
+   "Q_ge_200": true,
+   "proved_bound": "0.017267549",
+   "within_proved_bound": true,
    "snappy_volume": "3.63786785186"
   },
   {
@@ -210,6 +265,9 @@
    "deficit": "0.023516982908079320437",
    "res1_times_Q2": "8.11014639424",
    "res2_times_Q3": "-3.06033953978",
+   "Q_ge_200": true,
+   "proved_bound": "0.014138652",
+   "within_proved_bound": true,
    "snappy_volume": "3.6403453938"
   },
   {
@@ -221,6 +279,9 @@
    "deficit": "0.02137760293652430563",
    "res1_times_Q2": "8.11084263707",
    "res2_times_Q3": "-3.04399728884",
+   "Q_ge_200": true,
+   "proved_bound": "0.011687363",
+   "within_proved_bound": true,
    "snappy_volume": "3.64248477377"
   },
   {
@@ -232,6 +293,9 @@
    "deficit": "0.019517510552537338177",
    "res1_times_Q2": "8.11144239491",
    "res2_times_Q3": "-3.02981103736",
+   "Q_ge_200": true,
+   "proved_bound": "0.0097449835",
+   "within_proved_bound": true,
    "snappy_volume": "3.64434486616"
   },
   {
@@ -243,6 +307,9 @@
    "deficit": "0.017890111650349709499",
    "res1_times_Q2": "8.11196286519",
    "res2_times_Q3": "-3.01741667147",
+   "Q_ge_200": true,
+   "proved_bound": "0.0081898405",
+   "within_proved_bound": true,
    "snappy_volume": "3.64597226506"
   },
   {
@@ -254,6 +321,9 @@
    "deficit": "0.016458141280839214856",
    "res1_times_Q2": "8.11241755178",
    "res2_times_Q3": "-3.00652398191",
+   "Q_ge_200": true,
+   "proved_bound": "0.0069328848",
+   "within_proved_bound": true,
    "snappy_volume": "3.64740423543"
   },
   {
@@ -265,6 +335,9 @@
    "deficit": "0.01519150817018541747",
    "res1_times_Q2": "8.11281718237",
    "res2_times_Q3": "-2.99689933382",
+   "Q_ge_200": true,
+   "proved_bound": "0.0059080669",
+   "within_proved_bound": true,
    "snappy_volume": "3.6486708685"
   },
   {
@@ -276,6 +349,9 @@
    "deficit": "0.014065698787269597042",
    "res1_times_Q2": "8.11317036969",
    "res2_times_Q3": "-2.98835290683",
+   "Q_ge_200": true,
+   "proved_bound": "0.005065792",
+   "within_proved_bound": true,
    "snappy_volume": "3.64979667792"
   },
   {
@@ -287,6 +363,9 @@
    "deficit": "0.013060580871957286301",
    "res1_times_Q2": "8.1134840953",
    "res2_times_Q3": "-2.98072917602",
+   "Q_ge_200": true,
+   "proved_bound": "0.0043683974",
+   "within_proved_bound": true,
    "snappy_volume": "3.6508017958"
   },
   {
@@ -298,6 +377,9 @@
    "deficit": "0.01215949608892388845",
    "res1_times_Q2": "8.11376406856",
    "res2_times_Q3": "-2.9738997248",
+   "Q_ge_200": true,
+   "proved_bound": "0.0037869822",
+   "within_proved_bound": true,
    "snappy_volume": "3.65170288062"
   },
   {
@@ -309,6 +391,9 @@
    "deficit": "0.011348564615917092638",
    "res1_times_Q2": "8.11401499636",
    "res2_times_Q3": "-2.96775775796",
+   "Q_ge_200": true,
+   "proved_bound": "0.003299153",
+   "within_proved_bound": true,
    "snappy_volume": "3.65251381209"
   },
   {
@@ -320,6 +405,9 @@
    "deficit": "0.010616146913326044887",
    "res1_times_Q2": "8.11424078817",
    "res2_times_Q3": "-2.96221386981",
+   "Q_ge_200": true,
+   "proved_bound": "0.002887402",
+   "within_proved_bound": true,
    "snappy_volume": "3.65324622980"
   },
   {
@@ -331,6 +419,9 @@
    "deficit": "0.0099524233390679242569",
    "res1_times_Q2": "8.11444471354",
    "res2_times_Q3": "-2.9571927493",
+   "Q_ge_200": true,
+   "proved_bound": "0.0025379261",
+   "within_proved_bound": true,
    "snappy_volume": "3.65390995337"
   },
   {
@@ -342,6 +433,9 @@
    "deficit": "0.0093490630124651963404",
    "res1_times_Q2": "8.1146295244",
    "res2_times_Q3": "-2.95263059197",
+   "Q_ge_200": true,
+   "proved_bound": "0.0022397575",
+   "within_proved_bound": true,
    "snappy_volume": "3.65451331370"
   },
   {
@@ -353,6 +447,9 @@
    "deficit": "0.0087989609081491374709",
    "res1_times_Q2": "8.11479755078",
    "res2_times_Q3": "-2.9484730505",
+   "Q_ge_200": true,
+   "proved_bound": "0.0019841171",
+   "within_proved_bound": true,
    "snappy_volume": "3.6550634158"
   },
   {
@@ -364,6 +461,9 @@
    "deficit": "0.008296027571115627949",
    "res1_times_Q2": "8.11495077648",
    "res2_times_Q3": "-2.94467359927",
+   "Q_ge_200": true,
+   "proved_bound": "0.0017639294",
+   "within_proved_bound": true,
    "snappy_volume": "3.6555663491"
   },
   {
@@ -375,6 +475,9 @@
    "deficit": "0.0078350197498315943188",
    "res1_times_Q2": "8.11509089923",
    "res2_times_Q3": "-2.94119221994",
+   "Q_ge_200": true,
+   "proved_bound": "0.0015734549",
+   "within_proved_bound": true,
    "snappy_volume": "3.65602735696"
   },
   {
@@ -386,6 +489,9 @@
    "deficit": "0.0074114030934421842569",
    "res1_times_Q2": "8.11521937903",
    "res2_times_Q3": "-2.937994338",
+   "Q_ge_200": true,
+   "proved_bound": "0.0014080095",
+   "within_proved_bound": true,
    "snappy_volume": "3.65645097362"
   },
   {
@@ -397,6 +503,9 @@
    "deficit": "0.0070212401578266578981",
    "res1_times_Q2": "8.11533747718",
    "res2_times_Q3": "-2.93504995679",
+   "Q_ge_200": true,
+   "proved_bound": "0.0012637482",
+   "within_proved_bound": true,
    "snappy_volume": "3.6568411366"
   },
   {
@@ -408,6 +517,9 @@
    "deficit": "0.0066610985253604217488",
    "res1_times_Q2": "8.11544628794",
    "res2_times_Q3": "-2.93233294834",
+   "Q_ge_200": true,
+   "proved_bound": "0.0011374979",
+   "within_proved_bound": true,
    "snappy_volume": "3.6572012782"
   },
   {
@@ -419,6 +531,9 @@
    "deficit": "0.0063279750130056091417",
    "res1_times_Q2": "8.11554676455",
    "res2_times_Q3": "-2.92982046914",
+   "Q_ge_200": true,
+   "proved_bound": "0.0010266265",
+   "within_proved_bound": true,
    "snappy_volume": "3.65753440170"
   },
   {
@@ -430,6 +545,9 @@
    "deficit": "0.006019232827588542826",
    "res1_times_Q2": "8.1156397405",
    "res2_times_Q3": "-2.92749247648",
+   "Q_ge_200": true,
+   "proved_bound": "0.00092893973",
+   "within_proved_bound": true,
    "snappy_volume": "3.6578431439"
   },
   {
@@ -441,6 +559,9 @@
    "deficit": "0.0057325492006711123204",
    "res1_times_Q2": "8.11572594727",
    "res2_times_Q3": "-2.92533132591",
+   "Q_ge_200": true,
+   "proved_bound": "0.00084260018",
+   "within_proved_bound": true,
    "snappy_volume": "3.65812982751"
   },
   {
@@ -452,6 +573,9 @@
    "deficit": "0.0054658715522227740953",
    "res1_times_Q2": "8.11580602896",
    "res2_times_Q3": "-2.92332143468",
+   "Q_ge_200": true,
+   "proved_bound": "0.00076606228",
+   "within_proved_bound": true,
    "snappy_volume": "3.65839650516"
   },
   {
@@ -463,6 +587,9 @@
    "deficit": "0.0052173806315665606338",
    "res1_times_Q2": "8.11588055455",
    "res2_times_Q3": "-2.92144899905",
+   "Q_ge_200": true,
+   "proved_bound": "0.00069802059",
+   "within_proved_bound": true,
    "snappy_volume": "3.6586449961"
   },
   {
@@ -474,6 +601,9 @@
    "deficit": "0.0049854593945565937464",
    "res1_times_Q2": "8.11595002827",
    "res2_times_Q3": "-2.91970175586",
+   "Q_ge_200": true,
+   "proved_bound": "0.00063736809",
+   "within_proved_bound": true,
    "snappy_volume": "3.65887691731"
   },
   {
@@ -485,6 +615,9 @@
    "deficit": "0.004768666618890978147",
    "res1_times_Q2": "8.11601489819",
    "res2_times_Q3": "-2.91806878056",
+   "Q_ge_200": true,
+   "proved_bound": "0.00058316243",
+   "within_proved_bound": true,
    "snappy_volume": "3.6590937101"
   },
   {
@@ -496,6 +629,9 @@
    "deficit": "0.0045657144506894387756",
    "res1_times_Q2": "8.11607556367",
    "res2_times_Q3": "-2.91654031553",
+   "Q_ge_200": true,
+   "proved_bound": "0.00053459855",
+   "within_proved_bound": true,
    "snappy_volume": "3.6592966623"
   },
   {
@@ -507,6 +643,9 @@
    "deficit": "0.0043754492268296405295",
    "res1_times_Q2": "8.11613238152",
    "res2_times_Q3": "-2.91510762352",
+   "Q_ge_200": true,
+   "proved_bound": "0.00049098625",
+   "within_proved_bound": true,
    "snappy_volume": "3.65948692748"
   },
   {
@@ -518,6 +657,9 @@
    "deficit": "0.0041968350379934249053",
    "res1_times_Q2": "8.11618567138",
    "res2_times_Q3": "-2.91376286218",
+   "Q_ge_200": true,
+   "proved_bound": "0.00045173188",
+   "within_proved_bound": true,
    "snappy_volume": "3.65966554167"
   },
   {
@@ -529,6 +671,9 @@
    "deficit": "0.004028939593727653642",
    "res1_times_Q2": "8.1162357203",
    "res2_times_Q3": "-2.91249897619",
+   "Q_ge_200": true,
+   "proved_bound": "0.00041632318",
+   "within_proved_bound": true,
    "snappy_volume": "3.65983343712"
   },
   {
@@ -540,6 +685,9 @@
    "deficit": "0.0038709220282756491671",
    "res1_times_Q2": "8.11628278661",
    "res2_times_Q3": "-2.91130960434",
+   "Q_ge_200": true,
+   "proved_bound": "0.00038431679",
+   "within_proved_bound": true,
    "snappy_volume": "3.65999145468"
   },
   {
@@ -551,6 +699,9 @@
    "deficit": "0.0037220223484849799907",
    "res1_times_Q2": "8.11632710335",
    "res2_times_Q3": "-2.91018899907",
+   "Q_ge_200": true,
+   "proved_bound": "0.00035532783",
+   "within_proved_bound": true,
    "snappy_volume": "3.6601403544"
   },
   {
@@ -562,6 +713,9 @@
    "deficit": "0.0035815522758398769503",
    "res1_times_Q2": "8.11636888118",
    "res2_times_Q3": "-2.9091319568",
+   "Q_ge_200": true,
+   "proved_bound": "0.0003290213",
+   "within_proved_bound": true,
    "snappy_volume": "3.6602808244"
   },
   {
@@ -573,6 +727,9 @@
    "deficit": "0.0034488872760082163091",
    "res1_times_Q2": "8.11640831091",
    "res2_times_Q3": "-2.90813375721",
+   "Q_ge_200": true,
+   "proved_bound": "0.00030510478",
+   "within_proved_bound": true,
    "snappy_volume": "3.6604134894"
   },
   {
@@ -584,6 +741,9 @@
    "deficit": "0.0033234596031148176093",
    "res1_times_Q2": "8.11644556571",
    "res2_times_Q3": "-2.90719011039",
+   "Q_ge_200": true,
+   "proved_bound": "0.00028332239",
+   "within_proved_bound": true,
    "snappy_volume": "3.66053891711"
   },
   {
@@ -595,6 +755,9 @@
    "deficit": "0.0032047522137325489699",
    "res1_times_Q2": "8.11648080303",
    "res2_times_Q3": "-2.90629711053",
+   "Q_ge_200": true,
+   "proved_bound": "0.00026344962",
+   "within_proved_bound": true,
    "snappy_volume": "3.66065762450"
   },
   {
@@ -606,6 +769,9 @@
    "deficit": "0.0030922934284869255014",
    "res1_times_Q2": "8.11651416632",
    "res2_times_Q3": "-2.90545119539",
+   "Q_ge_200": true,
+   "proved_bound": "0.00024528907",
+   "within_proved_bound": true,
    "snappy_volume": "3.6607700833"
   },
   {
@@ -617,6 +783,9 @@
    "deficit": "0.002985652238123585643",
    "res1_times_Q2": "8.11654578645",
    "res2_times_Q3": "-2.90464911064",
+   "Q_ge_200": true,
+   "proved_bound": "0.00022866672",
+   "within_proved_bound": true,
    "snappy_volume": "3.66087672447"
   },
   {
@@ -628,6 +797,9 @@
    "deficit": "0.0028844341666280638165",
    "res1_times_Q2": "8.11657578304",
    "res2_times_Q3": "-2.90388787842",
+   "Q_ge_200": true,
+   "proved_bound": "0.00021342884",
+   "within_proved_bound": true,
    "snappy_volume": "3.66097794254"
   }
  ],
@@ -707,6 +879,23 @@
     28
    ],
    "Q_cut_leading": "711.9705811"
+  }
+ ],
+ "certified_pruning": [
+  {
+   "V_star": "3.6",
+   "crossing_cut": 20,
+   "note": "twist knots with Q>=200 (c>=15) and volume <= V* have c <= crossing_cut"
+  },
+  {
+   "V_star": "3.65",
+   "crossing_cut": 41,
+   "note": "twist knots with Q>=200 (c>=15) and volume <= V* have c <= crossing_cut"
+  },
+  {
+   "V_star": "3.66",
+   "crossing_cut": 77,
+   "note": "twist knots with Q>=200 (c>=15) and volume <= V* have c <= crossing_cut"
   }
  ]
 }
