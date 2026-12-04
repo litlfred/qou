@@ -31,7 +31,7 @@ set_option autoImplicit false
 
 namespace VoltageGraph.Recover
 
-open MulAction Equiv QOU.RiemannSurface.CombinatorialMapQuotient QOU.RiemannSurface.VoltageLift
+open MulAction Equiv CombinatorialMapQuotient VoltageLift
 
 variable {G D : Type*} [Group G] [MulAction G D]
 

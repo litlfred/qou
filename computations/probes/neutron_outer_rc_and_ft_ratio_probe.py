@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Outer radiative correction to neutron decay, and the tau_n / Ft ratio (bean qou-j0m5 lead).
 
-Companion of `QOU/StandardModel/NeutronOuterRadiativeCorrection.lean`.
+Companion of `QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean`.
 
 1. Sirlin's outer function g(E, E_m) (Sirlin, Phys. Rev. 164 (1967) 1767), averaged over the
    neutron electron spectrum p E (E_m - E)^2 without a Fermi function, the convention of
