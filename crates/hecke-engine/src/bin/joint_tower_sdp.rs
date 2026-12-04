@@ -163,7 +163,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, 1, 1]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(0.51099895),
+            b_ame_mev: Some(0.51099895069), // electron mass m_e, CODATA 2022 (not a binding energy; field name kept)
         },
         // ─── ℓ = 1  nucleon ────────────────────────────────────
         RegistryEntry {
@@ -203,7 +203,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::ManualHistoricalVolumeMatch,
-            b_ame_mev: Some(8.4818),
+            b_ame_mev: Some(8.481796284), // AME2020 B(3H), mass-excess route
         },
         RegistryEntry {
             name: "helium3-3He",
@@ -212,7 +212,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![-1, 2, -1, 2, -1, 2]),
             rho_factor: 2,
             methodology: cert::Methodology::ManualHistoricalVolumeMatch,
-            b_ame_mev: Some(7.7180),
+            b_ame_mev: Some(7.718041308), // AME2020 B(3He), mass-excess route
         },
         // ─── canonical atom-braid recipe — D, T, ³He via atom_braid_word_3A ─
         //
@@ -255,7 +255,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(8.4818),
+            b_ame_mev: Some(8.481796284), // AME2020 B(3H), mass-excess route
         },
         RegistryEntry {
             name: "helium3-canonical-3A",
@@ -273,7 +273,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 2,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(7.7180),
+            b_ame_mev: Some(7.718041308), // AME2020 B(3He), mass-excess route
         },
         // ─── ℓ = 3  helium-4 (canonical atom_braid_word_3A(2,2)) ─
         //
@@ -307,7 +307,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 4,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(28.2957),
+            b_ame_mev: Some(28.295662378), // AME2020 B(4He), mass-excess route
         },
         // ─── ℓ = 4  lithium-6 (canonical atom_braid_word_3A(3,3)) ─
         //

@@ -19,8 +19,8 @@ use std::time::Instant;
 use std::collections::HashMap;
 
 const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
-const M_E_MEV: f64 = 0.51099895000;
+const MASS_RATIO_MU_E: f64 = 206.7682827; // CODATA 2022, allascii.txt "muon-electron mass ratio" (was the 2018 value 206.7682830)
+const M_E_MEV: f64 = 0.51099895069; // CODATA 2022, allascii.txt "electron mass energy equivalent in MeV" (was the 2018 value 0.51099895000)
 
 fn compute_q0() -> f64 {
     let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();

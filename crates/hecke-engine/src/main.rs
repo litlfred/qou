@@ -495,7 +495,7 @@ fn main() {
             // Numerically: log_q × κ_q = ln × κ  (the ln(q) cancels), so the
             // final Q-value prediction is unchanged from the bare-ln formulation.
             let ln_q = engine.q.ln();
-            let kappa_q = 0.510999 / 3.0 * ln_q;  // κ_q = ln(q) × m_e/3
+            let kappa_q = 0.51099895069 / 3.0 * ln_q;  // κ_q = ln(q) × m_e/3, m_e CODATA 2022 (was truncated to 0.510999)
             let f_deg2 = 0.5904_f64; let f_pauli = 0.6382_f64;
             let magic = [2,8,20,28,50,82,126];
             let shell_degree = |n: usize| -> usize {
@@ -567,7 +567,7 @@ fn main() {
             //
             // The neutrino term vanishes: S_q(unknot) = 1, ln(1) = 0.
 
-            let m_e_mev = 0.510999_f64;
+            let m_e_mev = 0.51099895069_f64; // CODATA 2022 (was truncated to 0.510999)
             let kappa = m_e_mev / 3.0;                     // κ = m_e / 3
             let hbar_q = 1.0 - engine.qi;                  // ℏ_q = 1 − q⁻¹
 
@@ -729,13 +729,13 @@ fn main() {
             println!("    |ΔS(D)| × κ = {:.6} MeV", delta_binding_D.abs() * kappa);
             println!();
 
-            // Deuterium binding energy: B = m_p + m_n − m_D = 2.22457 MeV
-            let b_deuterium_exp = 2.22457_f64;
+            // Deuterium binding energy, AME2020 mass-excess route (library/mass_1.mas20.txt): 2.224566229 MeV
+            let b_deuterium_exp = 2.224566229_f64; // AME2020 (was rounded to 2.22457)
             let b_deuterium_pred = delta_binding_D.abs() * kappa;
             let err_d = (b_deuterium_pred - b_deuterium_exp) / b_deuterium_exp * 100.0;
             println!("  Deuterium binding energy:");
             println!("    B(D)_pred = |ΔS(D)| × κ = {:.6} MeV", b_deuterium_pred);
-            println!("    B(D)_exp  = 2.22457 MeV");
+            println!("    B(D)_exp  = 2.224566229 MeV (AME2020)");
             println!("    Error: {:+.1}%", err_d);
             println!();
 
@@ -762,8 +762,8 @@ fn main() {
             // Method: same log-ratio transfer-matrix approach as L0 `qvalues`,
             // but with 3A strands and quark-level type classification.
 
-            let m_e_mev = 0.510999_f64;            // electron rest mass (CODATA 2022)
-            let q_neutron_mev = 0.78233341_f64;    // Q(n→p e⁻ ν̄) (CODATA 2022)
+            let m_e_mev = 0.51099895069_f64;     // electron rest mass, CODATA 2022 (was truncated to 0.510999)
+            let q_neutron_mev = 0.78233355931_f64; // Q(n→p e⁻ ν̄) = m_n − m_p − m_e, CODATA 2022 (was 0.78233341, the 2018 value)
             let min_q_threshold = 0.001_f64;        // MeV, filter near-zero noise
 
             let ln_q = engine.q.ln();
