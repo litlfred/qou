@@ -40,7 +40,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace FiveTwoRogersReflection
 
-open _root_.QPochhammer _root_.DilogReflection
+open QOU.QPochhammer _root_.DilogReflection
 open _root_.DilogReflection
 
 /-- The Rogers dilogarithm, built from the corpus's real `LiTwo`. -/
