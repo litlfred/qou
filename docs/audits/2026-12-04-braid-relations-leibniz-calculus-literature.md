@@ -23,6 +23,21 @@ No empirical value enters any statement below.
 
 Human statement: *the braid relation and the Leibniz rule are the same equation.*
 
+`QOU/Core/BraidCounit.lean` (lead 2 of the list below, Lebed braided systems):
+
+* `sigmaMu_braid_iff_assoc`: `σ(x⊗y) = e⊗xy` is braided iff the product is associative
+  (unit `e`, a form with `φ e = 1`).
+* `mixedBraid_iff_mul`: with `σ_A(x⊗y) = 1⊗xy` and `σ_C(x⊗y) = ε(x)Δ(y)`, a left counit,
+  `Δ1 = 1⊗1` and `ε1 = 1`, the mixed relation `σ_A,₁σ_C,₂σ_A,₁ = σ_C,₂σ_A,₁σ_C,₂` holds iff
+  `ε` is multiplicative.
+* `not_mixedBraided_of_blocks`: if `ef = 0` and `ε(e)ε(f) ≠ 0`, the mixed relation fails for
+  every such `Δ`. Applied to the block idempotents of `H_n/rad` with nonzero trace weights:
+  the trace is not a bialgebra counit, as a braid statement.
+
+Human statement: *Hopf counit and Frobenius trace differ by one mixed braid relation; a trace
+that sees two blocks breaks it.* The two hypotheses that a weak Hopf algebra drops
+(`ε` multiplicative, `Δ1 = 1⊗1`) are exactly the ones this test uses.
+
 ## Ranked reading list
 
 | # | Source | What it gives | QOU use | Label |
