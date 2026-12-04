@@ -28,7 +28,7 @@ not settled here, so every result in this file holds for the move set that inclu
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, §2.5 (closure and Markov moves)
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 open FreeGroup QOU.MathlibExt.Braid QOU.MathlibExt.MarkovMoves
 
@@ -268,4 +268,4 @@ theorem reidemeisterEquiv_of_markovEquiv {p q : Tot BraidGroup}
   | symm _ _ _ ih => exact ih.symm
   | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

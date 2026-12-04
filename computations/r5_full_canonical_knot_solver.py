@@ -74,6 +74,7 @@ from codata_constants import (  # noqa: E402
     AME_B_HE3_MEV_VALIDATION,
 )
 from experimental_constants import M_E_MEV  # noqa: E402
+from hecke_h3_exact_fingerprint import exact_fingerprint  # noqa: E402
 from klr_canonical_basis_filter import (  # noqa: E402
     build_cemetery_fingerprints as _build_cemetery_generic,
 )
@@ -410,6 +411,17 @@ def build_cemetery_for_b3(L_max: int, q: mp.mpf = Q0) -> set[tuple[str, ...]]:
     return _build_cemetery_generic(fp_at, B3_LETTERS, L_max)
 
 
+def build_exact_cemetery_for_b3(L_max: int) -> set[tuple]:
+    """Cemetery as exact H_3(Z[q^±1]) images (identity and σ_g^k, k ≤ L_max).
+
+    Used as the dedup / cemetery key in `solve_atom_b3` (2026-12-04, PR #11407
+    follow-up): the exact fingerprint gives the same partition as
+    `chi_fingerprint` at q₀ for L_max = 6, 8, 10
+    (`hecke-h3-exact-fingerprint.witness.json`), with integers only and
+    without evaluating discarded words."""
+    return _build_cemetery_generic(exact_fingerprint, B3_LETTERS, L_max)
+
+
 def _compute_derived_multiterm_offset_mev(Z: int, N: int) -> mp.mpf:
     """Compute derived T2/T3 brane-tower (if convergent) + T4 Frobenius offset.
 
@@ -511,6 +523,7 @@ def solve_atom_b3(
     wenzl = load_wenzl_weights(3, Q0)
     blocks = hoefsmit_h3_blocks(Q0)
     cemetery_fps = build_cemetery_for_b3(L_max, Q0)
+    cemetery_exact = build_exact_cemetery_for_b3(L_max)
     multi_term_offset = _compute_derived_multiterm_offset_mev(int(atom["Z"]), int(atom["N"]))
 
     print(f"\n──── {name} (Z={atom['Z']}, N={atom['N']}, B_AME={mp.nstr(B_AME, 10)} MeV) ────")
@@ -520,7 +533,7 @@ def solve_atom_b3(
           f"fingerprints precomputed (σ_1^±k / σ_2^±k for k ∈ [1, {L_max}])")
 
     candidates: list[dict[str, Any]] = []
-    seen_fingerprints: set[tuple[str, ...]] = set()
+    seen_exact: set[tuple] = set()
     n_seen = 0
     n_cemetery_killed = 0
     n_dedup_killed = 0
@@ -531,15 +544,17 @@ def solve_atom_b3(
                   f"{len(candidates)} kept, "
                   f"{n_cemetery_killed} cemetery, "
                   f"{n_dedup_killed} dedup", flush=True)
-        ev = evaluate_b3_braid(word, Q0, blocks=blocks)
-        fp = chi_fingerprint(ev)
-        if is_cemetery_fingerprint(fp, cemetery_fps):
+        # Dedup / cemetery on the exact Hecke image; evaluate at q₀ only the kept words.
+        xfp = exact_fingerprint(word)
+        if xfp in cemetery_exact:
             n_cemetery_killed += 1
             continue
-        if fp in seen_fingerprints:
+        if xfp in seen_exact:
             n_dedup_killed += 1
             continue
-        seen_fingerprints.add(fp)
+        seen_exact.add(xfp)
+        ev = evaluate_b3_braid(word, Q0, blocks=blocks)
+        fp = chi_fingerprint(ev)
         markov = markov_trace_h3(ev, wenzl)
         score = cost_for_candidate(
             ev, markov, B_AME, multi_term_offset_mev=multi_term_offset
