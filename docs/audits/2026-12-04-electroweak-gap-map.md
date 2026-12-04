@@ -316,6 +316,46 @@ two-component link") without `T(2,8)`'s self-conjugacy failure. It is a split li
 with named choice N26 (fewest crossings, components = constituents) unless the unknot is read as a
 constituent. **Research lead only; `4₁` and `T(2,8)` both stay open.**
 
+### 7d. Can the two parts of `4₁ ⊔ ○` still be bound? (Carl, 2026-12-04 11:20 ET)
+
+Carl asked whether a split link can still be "entangled" through attractive forces or quantum
+pressure, read along the full q-tower. Two answers, depending on what is read.
+
+**Topology: no, at every level of the tower.** Every isotopy invariant of a split union factorises.
+The Jones polynomial gives `V(4₁ ⊔ ○) = (−A² − A⁻²)·V(4₁)` (§7c), and the same holds for every
+coloured Jones level and for the whole Kontsevich integral, `Z(L₁ ⊔ L₂) = Z(L₁) ⊔ Z(L₂)`, so every
+finite-type (jet-level) invariant of the pair is that of the parts (Bar-Natan 1995, §1;
+Ohtsuki 2002, Ch. 6). All Milnor `μ̄` invariants vanish on a split link. No term at any jet level
+couples the two components. In the tower itself the free strand is what the level inclusion
+`H_n ⊂ H_{n+1}` adds: an element of `H_3` read in `H_4` closes to its own closure `⊔ ○`, and the trace
+picks up the factor `[2]`. So `4₁ ⊔ ○` is `4₁` seen one level up, with no new invariant.
+
+**Energy on the word: yes, through the unsigned channel.** The corpus binding energy
+(`prop:brunnian-binding-channel`, `def:crossing-energy`) is read on the word, not on the isotopy
+class. Its mutual part is `½(n₊ − n₋)(q + q⁻¹) + ½(n₊ + n₋)(q − q⁻¹)`. For the four-strand word
+`σ₀σ₁σ₂⁻¹σ₁σ₀⁻¹σ₂⁻¹` the closure components are strands `{0,2,3}` (the `4₁` part) and `{1}` (the
+unknot), and exactly two crossings are mutual, one of each sign
+(`computations/probes/higgs_split_link_mutual_crossings.py`): `n₊ = n₋ = 1`, `lk = 0`. The signed
+channel vanishes and the unsigned channel gives `q − q⁻¹ > 0` for `q > 1`. That is one minimal
+Brunnian bond, the same pairwise pattern as inside the `³He`/`⁴He` carrier `L6a4`.
+
+The bond is forced, not chosen. In any four-strand word that uses every generator, the
+one-strand component must cross some other strand (a strand that never crosses stays at one
+position and the two generators touching that position never occur). Two closed components cross
+an even number of times, and `lk = 0` gives `n₊ = n₋`. So `n₊ = n₋ ≥ 1`: at least one coordination
+unit, and the word found has exactly one.
+
+**Reading.** The free strand is unbound as topology and bound as energy, by the sign-blind
+(Coulomb, `sinh`) channel. This is the corpus's own mechanism for "attraction without linking".
+Under the N-table thread's proposed rule (one strand per constituent, shortest word using every
+generator) the unknot strand is a constituent with exactly one bond. The price is that the binding
+energy is a word quantity: the split diagram of `4₁ ⊔ ○` with the strand kept apart has none. The
+binding term is not an isotopy invariant, which `prop:brunnian-binding-channel` already accepts for
+nuclei. **Research lead; `4₁` and `T(2,8)` stay open.**
+
+-- Ref: [barnatan1995] D. Bar-Natan, On the Vassiliev knot invariants, Topology 34 (1995) 423–472.
+-- Ref: [ohtsuki2002] T. Ohtsuki, Quantum Invariants, World Scientific (2002), Ch. 6.
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by

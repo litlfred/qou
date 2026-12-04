@@ -206,4 +206,35 @@ theorem hypercharge_sign_is_neutrino_isospin (c : Charges ℚ) (hp : IsSU5Patter
   simp only [charge, twoT3, hyp, hL, hQ, hy3]
   constructor <;> constructor <;> intro h <;> linarith
 
+/-! ## The neutral lepton from a massless photon
+
+On `5 = C ⊕ V` with `Q(α) = T₃ + α·Y₀`, `Y₀ = diag(−2,−2,−2,3,3)`, the isospin doublet of `5`
+has charges `½ + 3α` and `−½ + 3α`, and the lepton doublet of `5̄` has their negatives. A Higgs
+doublet in `5` breaks `SU(2) × U(1)` to the photon's `U(1)` only if its vacuum component is
+neutral, that is, only if the photon stays massless. So "the photon is massless" and "one lepton
+is neutral" are the same condition, `α = ±1/6`. -/
+
+/-- Charges of the isospin doublet of `5` under `Q(α)`. -/
+def higgsCharges (α : ℚ) : ℚ × ℚ := (1 / 2 + 3 * α, -1 / 2 + 3 * α)
+
+/-- Charges of the lepton doublet of `5̄`. -/
+def leptonCharges (α : ℚ) : ℚ × ℚ := (-(1 / 2 + 3 * α), -(-1 / 2 + 3 * α))
+
+/-- **A neutral Higgs vacuum ⟺ a neutral lepton ⟺ `α = ±1/6`.** -/
+theorem neutral_higgs_iff_neutral_lepton (α : ℚ) :
+    ((higgsCharges α).1 = 0 ∨ (higgsCharges α).2 = 0) ↔
+      ((leptonCharges α).1 = 0 ∨ (leptonCharges α).2 = 0) := by
+  simp only [higgsCharges, leptonCharges, neg_eq_zero]
+
+theorem neutral_higgs_iff_alpha (α : ℚ) :
+    ((higgsCharges α).1 = 0 ∨ (higgsCharges α).2 = 0) ↔ (α = -1 / 6 ∨ α = 1 / 6) := by
+  simp only [higgsCharges]
+  constructor
+  · rintro (h | h)
+    · left; linarith
+    · right; linarith
+  · rintro (h | h)
+    · left; rw [h]; norm_num
+    · right; rw [h]; norm_num
+
 end QOU.StandardModel.TwistChargeAnomalyReduction
