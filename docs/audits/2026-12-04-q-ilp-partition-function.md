@@ -1,0 +1,43 @@
+# The reading-3 ILP as the crystal limit of a q-partition function
+
+Date 2026-12-04. Probe: `computations/probes/q_ilp/q_ilp_partition_probe.py`, preregistration
+`computations/probes/q_ilp/PREREGISTRATION.md` (committed before the run, a1e08f0ef).
+Owner: "should ILP be q-ILPs somehow? using correct metrics".
+
+## Literature
+
+- Maslov dequantisation / tropical limit: the minimum of a linear cost over lattice points is the
+  leading exponent of the generating function sum q^(-c.x) (Barvinok, *Integer points in polyhedra*, EMS 2008).
+- Crystal limit: at q = 0 canonical bases become lattice points of string / MV polytopes and
+  q-transition maps become piecewise-linear (Kashiwara; Kamnitzer, Annals 2010); for the 3D R /
+  tetrahedron equation as a PBW transition matrix see Kuniba–Okado–Yamada, SIGMA 9 (2013) 049.
+- q-weighted lattice-point counts: Chapoton, *q-analogues of Ehrhart polynomials*, arXiv:1301.1844.
+- Reading list: project file `ilp-polytope-qtet-2026-12-04/reading-list.md`.
+
+## Object
+
+Same 1944 states, reading-3 constraints and cost as `photon_pair_chain_hadic_probe.py`.
+Z(q) = sum over feasible s of q^(-cost(s)), weight 1, exact in Z[q, q^-1].
+
+Feasible states: 40 (same set at q0 and under the (q-1)-adic germ). By cost c:
+
+| c | 30 | 34 | 36 | 38 | 40 | 42 | 44 | 46 | 48 | 50 | 52 | 56 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N(c) | 2 | 1 | 6 | 2 | 3 | 6 | 6 | 3 | 2 | 6 | 1 | 2 |
+| share of Z(q0) | 0.157 | 0.052 | **0.252** | 0.068 | 0.083 | 0.135 | 0.109 | 0.044 | 0.024 | 0.058 | 0.008 | 0.010 |
+
+## Checks (all as preregistered)
+
+- P1 pass: the leading term of Z as q -> infinity is 2 q^-30, the ILP optimum (cost 30, states (3,3,3,1,2), (3,3,3,2,1)).
+- P2 pass (prediction held): the ILP optimum carries 15.7 % of Z(q0), not a majority.
+- P3 pass (prediction held): the modal level at q0 is cost 36 (6 states, 25.2 %), above the ILP optimum.
+- P4: the ILP optimum reaches half of Z only for q >= q_dom = 1.34323759061080847..., above q0 = 1.10998.
+- P5 pass: the feasible set is the same at q0 and under the germ reading.
+
+## Reading
+
+The ILP is exactly the crystal (q -> infinity) leading term of the q-partition function, so it
+is not wrong; but at q0 it is not the dominant term. Any claim that the ILP state is "the" state
+at q0 therefore rests on the crystal limit, not on q0. Weight 1 is the only choice made here; a
+ring weight (Markov trace ratio, quantum dimension) could change the shares and is the next probe.
+No production number changes. No empirical value enters.
