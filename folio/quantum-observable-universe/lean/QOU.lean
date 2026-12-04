@@ -2710,3 +2710,5 @@ import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
+import QOU.Core.HeatKernelDividedPower
+import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
