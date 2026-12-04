@@ -1,4 +1,6 @@
 import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
@@ -177,5 +179,65 @@ theorem even_part_rot_times_conway (σ : R →+* R) {E t c : R} (hE : σ E = E) 
   ring
 
 end Projection
+
+/-! ## Invariance under the centre average `E_Z` (PR #11420)
+
+`E_Z` is linear and unital. The skein resolution is a linear identity with scalar
+coefficients, so it passes through any such map unchanged; and the Conway coefficient is a
+quotient of the two channel characters (Binet form), which `E_Z` keeps exactly. -/
+
+section CentreAverage
+
+/-- Conway polynomials commute with ring maps. -/
+theorem conwayT2_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : R) :
+    ∀ n : ℕ, f (conwayT2 z n) = conwayT2 (f z) n
+  | 0 => by simp
+  | 1 => by simp
+  | n + 2 => by
+    rw [conwayT2_succ_succ, conwayT2_succ_succ, map_add, map_mul, conwayT2_map f z n,
+      conwayT2_map f z (n + 1)]
+
+/-- **The skein resolution passes through any scalar-linear map** (in particular the centre
+conditional expectation `E_Z`, linear over the coefficient ring `R ∋ h`):
+`E(σⁿ⁺¹) = ∇ₙ(h) • E(1) + ∇ₙ₊₁(h) • E(σ)`. For `E_Z`, `E(1) = 1`. -/
+theorem centre_avg_pow {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
+    [AddCommGroup M] [Module R M] {z : R} {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1)
+    (E : A →ₗ[R] M) (n : ℕ) :
+    E (s ^ (n + 1)) = conwayT2 z n • E 1 + conwayT2 z (n + 1) • E s := by
+  rw [hecke_pow_eq hs n, ← conwayT2_map (algebraMap R A), ← conwayT2_map (algebraMap R A)]
+  have key : algebraMap R A (conwayT2 z n) + algebraMap R A (conwayT2 z (n + 1)) * s
+      = conwayT2 z n • (1 : A) + conwayT2 z (n + 1) • s := by
+    simp [Algebra.smul_def]
+  rw [key, map_add, map_smul, map_smul]
+
+/-- The deuteron word under `E_Z`: `E(σ³) = h • E(1) + (1 + h²) • E(σ)`, the same `∇₃`. -/
+theorem centre_avg_cube {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
+    [AddCommGroup M] [Module R M] {z : R} {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1)
+    (E : A →ₗ[R] M) :
+    E (s ^ 3) = z • E 1 + (1 + z ^ 2) • E s := by
+  have := centre_avg_pow hs E 2
+  rwa [conwayT2_two, conwayT2_three] at this
+
+variable {K : Type*} [Field K]
+
+/-- **Binet form.** The channel characters of `σ` are `q` and `−q⁻¹`, and
+`(q + q⁻¹) ∇ₙ(q − q⁻¹) = qⁿ − (−q⁻¹)ⁿ`. So `∇ₙ(h)` is the quotient of the two central
+character differences, the data `E_Z` keeps (`t_J/d_J` on each channel). -/
+theorem conwayT2_binet (q : K) (hq : q ≠ 0) :
+    ∀ n : ℕ, (q + q⁻¹) * conwayT2 (q - q⁻¹) n = q ^ n - (-q⁻¹) ^ n
+  | 0 => by simp
+  | 1 => by simp
+  | n + 2 => by
+    rw [conwayT2_succ_succ, mul_add, conwayT2_binet q hq n, mul_left_comm,
+      conwayT2_binet q hq (n + 1)]
+    have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    linear_combination (-(q ^ n - (-q⁻¹) ^ n)) * h1
+
+/-- The trefoil at `σ`'s two channels: `(q + q⁻¹)(1 + h²) = q³ + q⁻³`. -/
+theorem trefoil_channel_quotient (q : K) (hq : q ≠ 0) :
+    (q + q⁻¹) * (1 + (q - q⁻¹) ^ 2) = q ^ 3 + q⁻¹ ^ 3 := by
+  field_simp; ring
+
+end CentreAverage
 
 end QOU.MassTheory.DeuteronConwaySkeinJet

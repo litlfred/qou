@@ -50,6 +50,19 @@ as the shared open of the octahedral and Magnus routes.
 7. **Centre average (PR #11420).** `H₂(q)` is commutative, so `E_Z` is the identity on the
    deuteron channel word, and `[j]_q[j+1]_q` is central. Nothing here changes under `E_Z`.
 
+## 2b. Re-check under the centre average `E_Z` (PR #11420, adopted 18:09Z)
+
+* `centre_avg_pow` / `centre_avg_cube`: for any map `E` linear over the coefficient ring
+  (`E_Z` is one), `E(σ³) = h·E(1) + (1 + h²)·E(σ)`. The skein resolution, and so `g₂ = 1`
+  with zero tail, passes through `E_Z` unchanged.
+* `conwayT2_binet`: `(q + q⁻¹)∇ₙ(q − q⁻¹) = qⁿ − (−q⁻¹)ⁿ`. The channel characters of `σ` are
+  `q` and `−q⁻¹`, so `∇₃(h) = (q³ + q⁻³)/(q + q⁻¹)` is a quotient of central character data,
+  exactly what `E_Z` keeps (`t_J/d_J` per channel).
+* Scope: this is the rotational tier (`E⁺ = m_e[3][4]/3`). The mass-tower G cell (²H 0.522 MeV
+  after the ×0.7136 from `E_Z`) is a different producer. The rotational tier with `∇₃` gives
+  2.2238 MeV, 4.26× the G-cell value, so a derived deuteron at the right size exists outside
+  the tower; the tower's under-binding is specific to the tower. Handed to sibling M1.
+
 ## 3. Forward numbers (proton pin, no fit)
 
 | reading | MeV | vs AME 2.2245662 |
