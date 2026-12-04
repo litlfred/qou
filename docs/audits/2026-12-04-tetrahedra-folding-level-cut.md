@@ -1,0 +1,82 @@
+# Tetrahedra folding: convergence and per-level error cut for Vol(4₁)
+
+Date: 2026-12-04. Owner question (Carl): *"can we see convergence by working on
+tetrahedra folding? use Navier–Stokes to bound errors better?"*
+
+## Literature first
+
+- Kashaev (1997): the 4₁ invariant is `⟨4₁⟩_N = Σ_{k<N} ∏_{j≤k} |1 − ζ_N^j|²`.
+- Andersen–Hansen (2006), doi:10.1142/S0218216506004555: volume conjecture for 4₁,
+  with `⟨4₁⟩_N ~ 3^{−1/4} N^{3/2} e^{N·Vol(4₁)/2π}`.
+- Garoufalidis–Zagier (Res. Math. Sci. 10, 2023): the full asymptotic series; its
+  first correction is `11π/(36√3)/N` (in qou: `QOU/Observations/FigureEightKashaevOscillation.lean`).
+- Detcherry–Kalfagianni–Yang (Quantum Topol. 9, 2018, arXiv:1701.07818): Turaev–Viro
+  (6j state sum) of the 4₁ complement grows at the same rate. This is the literal
+  "tetrahedra" (6j-symbol) form of the same limit.
+
+## What was already in qou
+
+The 4₁ volume conjecture is proved sorry-free in Lean:
+`QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean`
+(`tendsto_log_kashaev_vol`), together with the exact argmax `⌊5N/6⌋`
+(`KashaevArgmax`), Gaussian tails (`KashaevTailBound`), the peak value to `O(1/N)`
+(`KashaevLogAsymptotic`) and the constant `3^{−1/4}` (`KashaevCSigma`).
+
+Tetrahedra reading: 4₁ is two regular ideal tetrahedra. The Kashaev term is a square,
+`g_k = (∏_{j≤k} 2 sin(jπ/N))²`, one factor per tetrahedron (`log_kashaevProd`). The
+ratio `g_{k+1}/g_k = (2 sin θ)²` crosses 1 exactly at `θ = π/6, 5π/6`, the angles
+set by the regular tetrahedron's dihedral angle `π/3`, and the peak carries
+`Vol(4₁) = 2·3Λ(π/3)`, one `3Λ(π/3)` per tetrahedron.
+
+## New in this PR
+
+`QOU/Transcendental/BraidKnotOctonion/KashaevLevelCut.lean` (sorry-free) turns the
+limit into an explicit statement at each level `N ≥ 6`:
+
+    L_N ≤ Vol(4₁) ≤ R_N,
+    L_N = (2π/N) log⟨4₁⟩_N − (2π/N) log N − 4E(N),
+    R_N = (2π/N) log⟨4₁⟩_N + 4E(N) + (10π/3N) log 2,
+
+with `E(N) = masterErr N` (explicit, `O(log N / N)`). The new step is the right
+side: the squeeze's lower envelope is `−2·Cl₂(x_N)` at the moving grid point; the
+mean value theorem with `Cl₂′ = −log(2 sin(t/2)) ≥ −log 2` pays for the offset
+`5π/3 − x_N ≤ 5π/3N`. This is the per-level cut `{L_N | R_N}` in the
+surreal/quantale error bookkeeping. Theorems: `vol41_mem_level_cut`,
+`abs_two_pi_log_kashaev_sub_vol_le`.
+
+## Probe (numerical, not a proof)
+
+`computations/probes/kashaev_level_cut/level_cut_table.py` (mpmath, 60 digits):
+
+| N | (2π/N)log⟨4₁⟩_N − Vol | band below | band above | ⟨4₁⟩_N / AH model − 1 |
+|---|---|---|---|---|
+| 96 | 0.431 | 4.47 | 3.85 | 5.9e-3 |
+| 768 | 0.0793 | 0.890 | 0.779 | 7.2e-4 |
+| 3072 | 0.0241 | 0.278 | 0.244 | 1.8e-4 |
+
+The band is about ten times the true gap. That is expected: the true gap is
+dominated by `(3π/N) log N` from the `N^{3/2}` prefactor. After dividing by the
+Andersen–Hansen model, the relative error is `0.5545/N` at `N = 3072`, matching
+the Garoufalidis–Zagier coefficient `11π/(36√3) = 0.5542`.
+
+## Navier–Stokes: verdict
+
+No gain for 4₁. The q-NS tools (#11364 triad signs, #11367 eigenvalue cut,
+#11378 triple-product positivity) control energy transfer among triads
+`(k, m, n)` with `|m − n| ≤ k ≤ m + n`. The Kashaev sum is a single chain,
+`g_{k+1} = (2 sin θ_{k+1})² g_k`, with no triads, and its tails are already
+Gaussian (`e^{−c d²/N}`, `KashaevTailBound`), stronger than any spectral cut.
+The error beyond the band is the asymptotic series itself, whose coefficients
+qou already has exactly; that, not NS, is the tool for sharper bounds.
+
+Where NS could connect (research lead, not done): the Turaev–Viro form sums 6j
+symbols over admissible colour triads, the same triangle condition as the q-NS
+triads, and the q-NS triple products `h(P_k P_m P_n)` are q-3j squares. Positivity
+of the 6j sum at real `q` (Bonzom–Dupuis–Girelli–Livine, arXiv:1402.2323) is the
+natural place for the q-NS positivity route to bite.
+
+## Not done
+
+- The sharp `O(1/N²)` band for `(2π/N)(log⟨4₁⟩_N − (3/2) log N + (1/4) log 3)`
+  needs `KashaevFullSum` + `KashaevCSigma` packaged per level.
+- No change to q₀ or any pin; no Kashaev→q₀ swap.
