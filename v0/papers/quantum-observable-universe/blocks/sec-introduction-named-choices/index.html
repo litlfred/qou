@@ -62,7 +62,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">en/quantum-observable-universe/#sec:introduction-named-choices</a>.</p>
 <section class="fa-node-text">
 <p><strong>Named choices.</strong></p>
-<p>Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are <strong>23</strong> active choices, numbered N1 to N29 (N6, N7, N10, N14, N22 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and <code class="language-math math-inline">q_0</code> from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.</p>
+<p>Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are <strong>21</strong> active choices, numbered N1 to N29 (N6, N7, N10, N14, N16, N19, N21, N22 and N27 are retired: merged into another row or derived). The three calibrations, which fix the scale and <code class="language-math math-inline">q_0</code> from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.</p>
 <table>
 <thead>
 <tr>
@@ -152,9 +152,15 @@ addEventListener("DOMContentLoaded", () => {
 <td>—</td>
 </tr>
 <tr>
-<td>Mass tower (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, items 1–10; each relaxable)</td>
-<td>N16–N21</td>
-<td>N16 one-row colour tower · N17 extensivity · N18 piece-locality · N19 cluster decomposition · N20 positivity of the slot product · N21 binding unit <code class="language-math math-inline">Q_\beta(n)</code>.</td>
+<td></td>
+<td>N30</td>
+<td>The colour factor of a hadron in the <a href="../../../../../en/quantum-observable-universe/#def:labelled-mass-trace">labelled mass</a> is read on its colour-singlet channel: a baryon word acts on <code class="language-math math-inline">\Lambda^3 W \cong \mathbf 1</code> by <code class="language-math math-inline">(-q^{-1})^{n_+}(-q)^{n_-}</code>, the Hopf meson by <code class="language-math math-inline">q^{-16/3}</code>. Rows that use the labelled mass are Conditional on it; <code class="language-math math-inline">q_0</code> is unchanged.</td>
+<td>N13</td>
+</tr>
+<tr>
+<td>Mass tower (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>; each relaxable)</td>
+<td>N17, N18, N20</td>
+<td>N17 slot-level additivity (the slot functional is the logarithm of the slot product) · N18 piece-locality on the canonical decomposition of a link (split components, then prime pieces), which is extensivity of the mass under <code class="language-math math-inline">\#</code> and <code class="language-math math-inline">\sqcup</code> · N20 positivity of the slot product.</td>
 <td>—</td>
 </tr>
 <tr>
@@ -177,6 +183,24 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td></td>
+<td>N16</td>
+<td>Derived: the colour-<code class="language-math math-inline">k</code> slot is computed on the <code class="language-math math-inline">k</code>-cable through <code class="language-math math-inline">P_k</code>, so its weight is the N13 trace of <code class="language-math math-inline">P_k</code> at level <code class="language-math math-inline">k</code>, <code class="language-math math-inline">\tau(P_k) = [k+1]_q/[2]_q^{\,k}</code>; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on <code class="language-math math-inline">K_0</code> (<a href="../../../../../en/quantum-observable-universe/#def:mass-tower-su-q2-valued"><code class="language-math math-inline">K_0</code>-valued mass</a>).</td>
+<td>N13</td>
+</tr>
+<tr>
+<td></td>
+<td>N19</td>
+<td>Derived: cluster decomposition is N18 on the split part of the canonical decomposition.</td>
+<td>N18</td>
+</tr>
+<tr>
+<td></td>
+<td>N21</td>
+<td>Merged into the energy unit: binding energies are in the unit <code class="language-math math-inline">U = m_e/f</code>, <code class="language-math math-inline">f = q^2(q^2-1)/(q^4+1)</code> (owner ruling 2026-12-04); <code class="language-math math-inline">Q_\beta(n)</code> is a comparison value only.</td>
+<td>—</td>
+</tr>
+<tr>
+<td></td>
 <td>N10</td>
 <td>Merged into the quark strand N9: the down quark is the second weight of <code class="language-math math-inline">V</code>.</td>
 <td>N9</td>
@@ -190,8 +214,8 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td></td>
 <td>N22</td>
-<td>Derived: the stretch criterion follows from N19, N24, N25 (<a href="../../../../../en/quantum-observable-universe/#def:mass-tower-colour-fidelity">colour–fidelity chart</a>).</td>
-<td>N19, N24, N25</td>
+<td>Derived: the stretch criterion follows from N18, N24, N25 (<a href="../../../../../en/quantum-observable-universe/#def:mass-tower-colour-fidelity">colour–fidelity chart</a>).</td>
+<td>N18, N24, N25</td>
 </tr>
 <tr>
 <td></td>
@@ -224,7 +248,15 @@ addEventListener("DOMContentLoaded", () => {
 </tr>
 <tr>
 <td>The stretch criterion for binding (former N22)</td>
-<td>N19, N24, N25</td>
+<td>N18, N24, N25</td>
+</tr>
+<tr>
+<td>The colour weights <code class="language-math math-inline">w_k = \tau(P_k)</code> (former N16)</td>
+<td>N13, with rank two derived</td>
+</tr>
+<tr>
+<td>Cluster decomposition (former N19)</td>
+<td>N18</td>
 </tr>
 <tr>
 <td>The Molien colour measure on the slot (<a href="../../../../../en/quantum-observable-universe/#rem:mtower-assumed-principles">assumed principles</a>, item 11)</td>
@@ -253,6 +285,10 @@ addEventListener("DOMContentLoaded", () => {
 <tr>
 <td>Muon <code class="language-math math-inline">T(2,4)</code> and tau <code class="language-math math-inline">T(2,6)</code> (former N6, N7)</td>
 <td>N5</td>
+</tr>
+<tr>
+<td>The proton's colour factor is <code class="language-math math-inline">1</code> and the meson's is not, in the <a href="../../../../../en/quantum-observable-universe/#def:labelled-mass-trace">labelled mass</a></td>
+<td>N30</td>
 </tr>
 </tbody>
 </table>

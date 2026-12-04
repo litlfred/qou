@@ -22,5 +22,7 @@
   ],
   "dcterms:issued": "2005",
   "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
+  "bibo:volume": "11",
+  "bibo:pages": "539–571",
   "dcterms:identifier": "https://arxiv.org/abs/math/0305113"
 }

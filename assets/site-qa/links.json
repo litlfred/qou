@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 87385,
+ "pages": 87564,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2347,12 +2347,28 @@
    "href": "../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger/index.html",
+   "href": "../../../../../en/lean/QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-alpha-preformation-unity/index.html",
+   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-baryon-number-superselection/index.html",
+   "href": "../../../../../en/lean/QOU/StandardModel/BaryonNumberSuperselection.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume/index.html",
    "href": "../../../../../en/mass-theory/algebraic-geometric-dilog-equivalence.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-binding-qbeta-complex-volume/index.html",
    "href": "../../../../../en/mass-theory/block-multiplicativity-v-free.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-bond-uses-one-fundamental-port/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element/index.html",
@@ -2411,6 +2427,14 @@
    "href": "../../../../../en/stochastic-mechanics/bar-involution-table4-data.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-colour-fidelity-bond-premise/index.html",
+   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-coulomb-cell-fibre-steps/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/CoulombCellFibreSteps.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure/index.html",
    "href": "../../../../../en/quantum-observable-universe/p-from-braid-mirror.md"
   },
@@ -2419,8 +2443,24 @@
    "href": "../../../../../en/quantum-observable-universe/t-from-trace-cyclicity.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-decay-energy-scale/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-decay-functional-weight-trace/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion/index.html",
    "href": "../../../../../en/mass-endomorphism/categorical-neutrality-saturated-shells.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point/index.html",
+   "href": "../../../../../en/lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-em-coupling-form-b-additive/index.html",
+   "href": "../../../../../en/lean/QOU/StandardModel/AlphaEmConditionalReduction.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-h2s-angle-s3-braid-holonomy/index.html",
@@ -2503,6 +2543,10 @@
    "href": "../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-linear-spectral-measure/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/ProductionBindingHypotheses.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-lusztig-canonical-basis-q-eq-1/index.html",
    "href": "../../../../../en/quantum-observable-universe/reverse-limit-q-to-infinity.md"
   },
@@ -2547,6 +2591,34 @@
    "href": "../../../../../en/quantum-observable-universe/n-v-tower-depth-ninety.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-neutron-lifetime-weak-bridge/index.html",
+   "href": "../../../../../en/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-neutron-outer-radiative-dressing/index.html",
+   "href": "../../../../../en/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-electron-anchor/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandC9LambdaAnchor.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-hopf-quantum/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-saddle-factorises/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandBetaAmplitude.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-nine-strand-saddle-factorises/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-nucleon-elements-gamma-gamma-base/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror/index.html",
    "href": "../../../../../en/braids-and-knots/bar-involution.md"
   },
@@ -2567,6 +2639,14 @@
    "href": "../../../../../en/nuclear-interactions/t-from-trace-cyclicity.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-pauli-ladder-fermi-spacing/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/PauliLadderSymmetry.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation/index.html",
    "href": "../../../../../en/lifting-and-descent/recursive-brane-tower.md"
   },
@@ -2581,6 +2661,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-poincare-lefschetz-borromean/index.html",
    "href": "../../../../../en/quantum-observable-universe/borromean-bloch-group-element.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-proton-borromean-assembly/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/ProtonBorromeanAssembly.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-proton-normaliser-kl-coordinate/index.html",
@@ -2643,8 +2727,40 @@
    "href": "../../../../../en/quantum-observable-universe/rho-k-graded-expansion.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-ruled-trace-deuteron-bond/index.html",
+   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-seifert-gram-jacobian/index.html",
+   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-stokes-dt-bps-bridge/index.html",
    "href": "../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-three-strand-port-cap/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/ProductionBindingHypotheses.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-tritium-mirror-coulomb-closure/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-uniform-sphere-fcc-charge/index.html",
+   "href": "../../../../../en/lean/QOU/Observations/ConditionalRowConjectures.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-watson-fcc-thomson-blob-coulomb/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley/index.html",
+   "href": "../../../../../en/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-weyl-balanced-finite-qdilog-scale/index.html",
+   "href": "../../../../../en/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-whipple-rotation-intertwining/index.html",
@@ -4833,6 +4949,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-0912.3701v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1001.0586v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1001.0586v3"
+  },
+  {
+   "page": "v0/references/arxiv-1001.0586v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1001.0586v3/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1001.2180v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1001.2180v2"
   },
@@ -5529,6 +5653,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1207.6711v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1208.1586v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1208.1586v4"
+  },
+  {
+   "page": "v0/references/arxiv-1208.1586v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1208.1586v4/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1208.1663v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1208.1663v2"
   },
@@ -5601,6 +5733,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1211.7094v2/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1301.1844v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1301.1844v2"
+  },
+  {
+   "page": "v0/references/arxiv-1301.1844v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1301.1844v2/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1301.6953v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1301.6953v1"
   },
@@ -5623,6 +5763,14 @@
   {
    "page": "v0/references/arxiv-1302.3288v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1302.3288v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-1302.6298v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1302.6298v3"
+  },
+  {
+   "page": "v0/references/arxiv-1302.6298v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1302.6298v3/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-1303.0720v2/index.html",
@@ -5769,12 +5917,28 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1402.4615v3/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-14022323v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-14022323v1"
+  },
+  {
+   "page": "v0/references/arxiv-14022323v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-14022323v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1403.4021v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1403.4021v2"
   },
   {
    "page": "v0/references/arxiv-1403.4021v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1403.4021v2/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-1403.7482v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1403.7482v1"
+  },
+  {
+   "page": "v0/references/arxiv-1403.7482v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1403.7482v1/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-1404.0331v1/index.html",
@@ -5913,6 +6077,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1411.6062v2/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1411.7824v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1411.7824v1"
+  },
+  {
+   "page": "v0/references/arxiv-1411.7824v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1411.7824v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1412.4229v4/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1412.4229v4"
   },
@@ -5927,6 +6099,14 @@
   {
    "page": "v0/references/arxiv-1412.4711v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1412.4711v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-1501.00855v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1501.00855v1"
+  },
+  {
+   "page": "v0/references/arxiv-1501.00855v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1501.00855v1/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-1501.01574v3/index.html",
@@ -6209,6 +6389,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1606.01832v3/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1606.01978v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1606.01978v2"
+  },
+  {
+   "page": "v0/references/arxiv-1606.01978v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1606.01978v2/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1607.01632v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1607.01632v2"
   },
@@ -6367,6 +6555,14 @@
   {
    "page": "v0/references/arxiv-1704.02352v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1704.02352v2/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-1704.05621v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1704.05621v2"
+  },
+  {
+   "page": "v0/references/arxiv-1704.05621v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1704.05621v2/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-1704.06561v2/index.html",
@@ -7689,6 +7885,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2505.02719v2/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-2505.22900v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2505.22900v2"
+  },
+  {
+   "page": "v0/references/arxiv-2505.22900v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2505.22900v2/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-2506.10206v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2506.10206v2"
   },
@@ -8697,6 +8901,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0304010v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-math-0305113v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0305113v3"
+  },
+  {
+   "page": "v0/references/arxiv-math-0305113v3/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0305113v3/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-math-0305275v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0305275v1"
   },
@@ -9111,6 +9323,14 @@
   {
    "page": "v0/references/arxiv-math-0611181v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611181v2/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-math-0611399v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611399v4"
+  },
+  {
+   "page": "v0/references/arxiv-math-0611399v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611399v4/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-math-0611504v1/index.html",

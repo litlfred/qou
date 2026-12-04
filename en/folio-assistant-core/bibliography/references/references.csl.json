@@ -3280,6 +3280,30 @@
     "note": "The uploaded file is the authors' posted text dated 19 June 2020. Uses: Theorem 3.8 (Ehrhart), Theorem 4.1 (Ehrhart–Macdonald reciprocity). Bibliography section F. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/ccd.pdf); PDF stays in qou-private."
   },
   {
+    "id": "beck-kunze2025",
+    "type": "article",
+    "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+    "author": [
+      {
+        "family": "Beck",
+        "given": "Matthias"
+      },
+      {
+        "family": "Kunze",
+        "given": "Thomas"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2505.22900",
+    "note": "arXiv:2505.22900. Ingested at library/arxiv-2505.22900v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Preprint; the ingested copy is v2 (stamped 3 May 2026). Thm 2: cha^λ_P(q,x) = Σ_v ρ^λ_v(q) ((q−1)x+1)^{λ(v)} (Brion vertex cones); Thm 3: poles at n-th roots of unity, n = |λ(primitive edge direction)|; Thm 9/12: rational polytopes (q-quasipolynomials) and reciprocity."
+  },
+  {
     "id": "beem-dimofte-pasquetti2014",
     "type": "article-journal",
     "title": "Holomorphic Blocks in Three Dimensions",
@@ -6100,6 +6124,38 @@
     "note": "arXiv:hep-th/0006183v1 (23 Jun 2000, 22 pp; preprint UPRF-00-04, Parma). Wilson RG solution of the fine-tuning of non-invariant couplings in SU(2) Yang-Mills at one loop. Metadata read from page 1, not verified against a publisher record. PDF library/arxiv-hep-th-0006183v1/."
   },
   {
+    "id": "bonzom-dupuis-girelli-livine2014",
+    "type": "article",
+    "title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+    "author": [
+      {
+        "family": "Bonzom",
+        "given": "Valentin"
+      },
+      {
+        "family": "Dupuis",
+        "given": "Maïté"
+      },
+      {
+        "family": "Girelli",
+        "given": "Florian"
+      },
+      {
+        "family": "Livine",
+        "given": "Etera R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1402.2323",
+    "note": "arXiv:1402.2323. Ingested at library/arxiv-14022323v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (Feb 2014; the PDF carries no arXiv stamp, so the library slug is arxiv-14022323v1). Physics paper. SL(2,C) as Heisenberg double of SU(2) with the sl_2 classical r-matrix deforms the ISO(3) loop-gravity phase space; Gauss constraint = hyperbolic cosine law on triangles, flatness = consistent gluing in hyperbolic space; Section 'Quantization' points to U_q(su(2)) with q real."
+  },
+  {
     "id": "borasoy-meissner-1995",
     "type": "article",
     "title": "Chiral Lagrangians for Baryons Coupled to Massive Spin-1 Fields",
@@ -8482,6 +8538,30 @@
     "note": "PDF library/arxiv-2301.08311v4/2301.08311v4.pdf — arXiv:2301.08311v4 [math.SG], stamped 17 Sep 2024; id year is the arXiv submission. One idea taken: Floer cohomology is invariant under local mutation *up to a change of local systems* — the object is not invariant, it is invariant after twisting, which is the shape of `QOU.DqTwist.dq_eq_twist_comp`. The technical core (SFT compactness, moduli of broken maps) is not importable."
   },
   {
+    "id": "chapoton2016",
+    "type": "article-journal",
+    "title": "$q$-analogues of Ehrhart polynomials",
+    "author": [
+      {
+        "family": "Chapoton",
+        "given": "Frédéric"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Edinburgh Mathematical Society (2)",
+    "volume": "59",
+    "issue": "2",
+    "page": "339–358",
+    "URL": "https://arxiv.org/abs/1301.1844",
+    "note": "arXiv:1301.1844. Ingested at library/arxiv-1301.1844v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data as cited in Beck–Kunze 2025 ref. [8] (library/arxiv-2505.22900v2); not checked against the journal. Thm 2.1: for (Q, λ) positive and generic, W_λ(nQ,q)=Σ_{x∈nQ} q^{λ(x)} = L_{Q,λ}([n]_q) for a polynomial L ∈ Q(q)[x] of degree max_Q λ, via 1+(q−1)[n]_q = q^n. Thm 2.5: q-Ehrhart reciprocity at [−n]_q. Conj. 4.3 (Newton polygon, order polytopes) proved in kim-song2018."
+  },
+  {
     "id": "chari1994guide",
     "type": "book",
     "title": "A Guide to Quantum Groups",
@@ -8505,6 +8585,30 @@
     "publisher": "Cambridge University Press",
     "ISBN": "978-0-521-55884-6",
     "URL": "https://doi.org/10.1017/CBO9780511622670"
+  },
+  {
+    "id": "charles-livine2015",
+    "type": "article",
+    "title": "Closure constraints for hyperbolic tetrahedra",
+    "author": [
+      {
+        "family": "Charles",
+        "given": "Christoph"
+      },
+      {
+        "family": "Livine",
+        "given": "Etera R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1501.00855",
+    "note": "arXiv:1501.00855. Ingested at library/arxiv-1501.00855v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (5 Jan 2015). Physics paper with geometric content: two closure constraints (compact, SU(2) normals; non-compact, SB(2,C) triangular matrices) each determine a unique hyperbolic tetrahedron up to translations on the one-sheet hyperboloid, hence are equivalent."
   },
   {
     "id": "charlier-claeys2015",
@@ -8590,6 +8694,34 @@
     "DOI": "10.1007/BF02557246",
     "URL": "https://arxiv.org/abs/math/9908165",
     "note": "arXiv:math/9908165, Theor. Math. Phys. 120 (1999) 1245-1259. Constructs the non-commutative multiplicative shear/cross-ratio q-Weyl algebra on ideal triangulations and its flip automorphisms via the non-compact quantum dilogarithm."
+  },
+  {
+    "id": "chen-engel-glotzer2010",
+    "type": "article",
+    "title": "Dense crystalline dimer packings of regular tetrahedra",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Elizabeth R."
+      },
+      {
+        "family": "Engel",
+        "given": "Michael"
+      },
+      {
+        "family": "Glotzer",
+        "given": "Sharon C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1001.0586",
+    "note": "arXiv:1001.0586. Ingested at library/arxiv-1001.0586v3/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v3 (25 Jul 2010); journal data not verified here and left out. Densest known (2010) tetrahedron packing φ = 4000/4671 = 0.856347…, a double-dimer (triangular dipyramid) crystal, optimal within a three-parameter family (analytic); Monte Carlo compressions of 4–16 tetrahedra are numerical evidence only."
   },
   {
     "id": "chen1957",
@@ -9937,6 +10069,26 @@
     },
     "URL": "https://arxiv.org/abs/2201.05665",
     "note": "Survey of Widom's random-matrix work, opening with the sine-kernel Fredholm determinant (the bulk emptiness-formation probability) and Widom's asymptotic answering Dyson, then the Tracy–Widom edge distributions and ASEP. Used in qou-k5r5 as the pin for Widom's sine-kernel determinant references and the sine-vs-Airy (bulk-vs-edge) regime split. Context/survey, not a primary rate computation for the Plancherel linear statistic. PDF library/arxiv-2201.05665v1/."
+  },
+  {
+    "id": "costantino2007",
+    "type": "article",
+    "title": "$6j$-symbols, hyperbolic structures and the volume conjecture",
+    "author": [
+      {
+        "family": "Costantino",
+        "given": "Francesco"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0611399",
+    "note": "arXiv:math/0611399. Ingested at library/arxiv-math-0611399v4/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v4 (30 Oct 2007); journal data not verified here and left out. Thm 1.2/3.9: for hyperbolic-type 6-tuples, lim (1/n) log|ev_n 6j| = 2 Vol(T) for the hyperbolic truncated tetrahedron with dihedral angles |2π(θ_i−1/2)| (Murakami–Yano–Ushijima volume). Thm 1.5/4.8: Gukov-type generalized volume conjecture for fundamental shadow links in #(S²×S¹)."
   },
   {
     "id": "costin2020",
@@ -12856,6 +13008,34 @@
     "note": "PDF library/13116841v1/"
   },
   {
+    "id": "dupuis-girelli-livine2014",
+    "type": "article",
+    "title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+    "author": [
+      {
+        "family": "Dupuis",
+        "given": "Maïté"
+      },
+      {
+        "family": "Girelli",
+        "given": "Florian"
+      },
+      {
+        "family": "Livine",
+        "given": "Etera R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1403.7482",
+    "note": "arXiv:1403.7482. Ingested at library/arxiv-1403.7482v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (28 Mar 2014). Physics paper. Spinor parametrisation of the SL(2,C) (q real) deformed loop-gravity phase space, with braided SU(2) action at vertices."
+  },
+  {
     "id": "dusenbury2025",
     "type": "thesis",
     "title": "On the Garoufalidis-Kashaev state-integral invariant",
@@ -14827,25 +15007,6 @@
     "note": "PDF library/1-s20-s009731651830061x-main/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
-    "id": "flag2024",
-    "type": "article",
-    "title": "FLAG Review 2024",
-    "author": [
-      {
-        "literal": "FLAG Working Group"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2024
-        ]
-      ]
-    },
-    "URL": "https://arxiv.org/abs/2411.04268",
-    "note": "arXiv:2411.04268. Table 3 gives the nucleon isovector axial charge 1.263(10) for Nf = 2+1+1 and 1.265(20) for Nf = 2+1. Added 2026-12-04 (bean qou-j0m5)."
-  },
-  {
     "id": "flapan2000",
     "type": "book",
     "title": "When Topology Meets Chemistry: A Topological Look at Molecular Chirality",
@@ -14867,6 +15028,26 @@
     "ISBN": "978-0-521-66482-0",
     "URL": "https://doi.org/10.1017/CBO9780511626272",
     "publisher-place": "Cambridge"
+  },
+  {
+    "id": "flag2024",
+    "type": "article-journal",
+    "title": "FLAG Review 2024",
+    "author": [
+      {
+        "literal": "Flavour Lattice Averaging Group (FLAG)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1103/nfzp-p5dn",
+    "URL": "https://arxiv.org/abs/2411.04268",
+    "note": "arXiv:2411.04268; DOI 10.1103/nfzp-p5dn. Quark masses m_u, m_d (MS-bar, 2 GeV) and the statement that the QCD/QED separation is convention dependent. Verified from the arXiv page in issue #11257 (2026-12-04). Table 3 gives the nucleon isovector axial charge 1.263(10) for Nf = 2+1+1 and 1.265(20) for Nf = 2+1 (bean qou-j0m5)."
   },
   {
     "id": "fock-goncharov2009",
@@ -24329,6 +24510,34 @@
     "note": "Verified DOI 10.1080/10586458.1993.10504264. Held at library/52036/. Rated supporting in bean qou-xjfp non-arXiv library triage (symmetric criticality and Möbius energy of torus knots and links)."
   },
   {
+    "id": "kim-song2018",
+    "type": "article-journal",
+    "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+    "author": [
+      {
+        "family": "Kim",
+        "given": "Jang Soo"
+      },
+      {
+        "family": "Song",
+        "given": "U-Keun"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Electronic Journal of Combinatorics",
+    "volume": "25",
+    "issue": "2",
+    "page": "P2.51",
+    "URL": "https://arxiv.org/abs/1704.05621",
+    "note": "arXiv:1704.05621. Ingested at library/arxiv-1704.05621v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data as cited in Beck–Kunze 2025 ref. [11]. Thm 2.5: Newton polygon of [m]_q! E_P(x) = C(b_1,…,b_m; C(m+1,2)) with b_i the sorted maximal-chain lengths; Prop 2.2: E_P(x) = Σ_{π∈L(P)} q^{maj π}/[m]_q! Π_i ([i−des π]_q + q^{i−des π} x)."
+  },
+  {
     "id": "kim2020-arith-cs1",
     "type": "chapter",
     "title": "Arithmetic Chern-Simons Theory I",
@@ -25813,6 +26022,65 @@
     "container-title": "arXiv preprint",
     "URL": "https://arxiv.org/abs/1203.4538",
     "note": "arXiv:1203.4538. Added 2026-05-19 from library/ gap audit. Fits QOU's Surreal Numbers appendix content (alongside berarducci-mantova2018, ehrlich2012, gonshor1986). Potential citation target."
+  },
+  {
+    "id": "kuniba-okado2012",
+    "type": "article-journal",
+    "title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
+    "author": [
+      {
+        "family": "Kuniba",
+        "given": "Atsuo"
+      },
+      {
+        "family": "Okado",
+        "given": "Masato"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Journal of Physics A: Mathematical and Theoretical",
+    "volume": "45",
+    "page": "465206",
+    "URL": "https://arxiv.org/abs/1208.1586",
+    "note": "arXiv:1208.1586. Ingested at library/arxiv-1208.1586v4/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data as cited in Kuniba–Okado–Yamada 2013 ref. [13]. 3D R = intertwiner of A_q(SL_3) Fock modules for the cubic Coxeter relation (Kapranov–Voevodsky), solving the tetrahedron equation; Thm 3.4: 3D K for the quartic Coxeter relation of A_q(Sp_{2n}), first solution of the Isaev–Kulish 3D reflection equation; matrix elements polynomial in q, with combinatorial (q=0 / tropical) and birational counterparts."
+  },
+  {
+    "id": "kuniba-okado-yamada2013",
+    "type": "article-journal",
+    "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+    "author": [
+      {
+        "family": "Kuniba",
+        "given": "Atsuo"
+      },
+      {
+        "family": "Okado",
+        "given": "Masato"
+      },
+      {
+        "family": "Yamada",
+        "given": "Yasuhiko"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+    "volume": "9",
+    "page": "049",
+    "DOI": "10.3842/SIGMA.2013.049",
+    "URL": "https://arxiv.org/abs/1302.6298",
+    "note": "arXiv:1302.6298. Ingested at library/arxiv-1302.6298v3/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Journal data printed on the article. Thm 5: the transition matrix γ between PBW bases of U_q^+(g) for two reduced words of w_0 equals the intertwiner Φ between the irreducible A_q(g)-modules F_i ≅ F_j (γ = Φ); for A_2 this is the 3D R of the tetrahedron equation (Sergeev)."
   },
   {
     "id": "kuenzer-mathas2003",
@@ -37199,6 +37467,54 @@
     "note": "arXiv:2509.04267 [math.GT]. Crossref-verified DOI 10.1016/j.geomphys.2026.105985. Held at library/arxiv-2509.04267v3/. Rated supporting in the bean qou-jl8h library relevance triage (quantum cocycle invariants from Yang-Baxter cohomology)."
   },
   {
+    "id": "saito2014-qboson",
+    "type": "article",
+    "title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",
+    "author": [
+      {
+        "family": "Saito",
+        "given": "Yoshihisa"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1411.7824",
+    "note": "arXiv:1411.7824. Ingested at library/arxiv-1411.7824v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (28 Nov 2014); journal data not verified here. Uniform proof of the Kuniba–Okado–Yamada theorem via Kashiwara's q-boson algebra B_q(g) (the algebra used to build the crystal B(∞)) and the Drinfeld pairing: F_i ≅ U_q^+(g) as B_q(g)-modules (Thm 4.2.5), PBW basis = natural Fock basis (Thm 4.3.2)."
+  },
+  {
+    "id": "salisbury-schultze-tingley2017",
+    "type": "article",
+    "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+    "author": [
+      {
+        "family": "Salisbury",
+        "given": "Ben"
+      },
+      {
+        "family": "Schultze",
+        "given": "Adam"
+      },
+      {
+        "family": "Tingley",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1606.01978",
+    "note": "arXiv:1606.01978. Ingested at library/arxiv-1606.01978v2/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v2 (10 Mar 2017); journal data not verified here. B(∞) realised on Kostant partitions (Lusztig data) for each reduced word of w_0; Thm 4.5: for 'simply braided' reduced words the Kashiwara operators f_i act by a bracketing rule; such words exist in every type except possibly E_8, F_4, G_2."
+  },
+  {
     "id": "samoilenka-shnir2017",
     "type": "article-journal",
     "title": "Fractional Hopfions in the Faddeev-Skyrme model with a symmetry breaking potential",
@@ -39524,8 +39840,10 @@
       ]
     },
     "container-title": "Selecta Mathematica (N.S.)",
+    "volume": "11",
+    "page": "539–571",
     "URL": "https://arxiv.org/abs/math/0305113",
-    "note": "arXiv:math/0305113. Theorem 1.0.1 gives the asymptotics of U_q(sl_2) 6j symbols for spherical tetrahedra with edge lengths l_ab = 2 pi (k j_ab + 1/2)/r(k); Section 9 states the hyperbolic case at real q with Gram matrix G_-(l)_ab = -cosh(l_ab). Not ingested: arxiv.org is blocked from the agent container (2026-12-03); read through a web reader. Journal volume, pages and DOI not verified here and left out."
+    "note": "arXiv:math/0305113. Volume and pages as cited in Dupuis–Girelli–Livine 2014 ref. [10] (library/arxiv-1403.7482v1); DOI not verified. Ingested at library/arxiv-math-0305113v3/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Theorem 1.0.1 gives the asymptotics of U_q(sl_2) 6j symbols for spherical tetrahedra with edge lengths l_ab = 2 pi (k j_ab + 1/2)/r(k); Section 9 (Thm 9.0.6) states the hyperbolic case at real q with Gram matrix G_-(l)_ab = -cosh(l_ab), without proof; Prop 4.1.1 is the q-Schulten–Gordon three-term recursion."
   },
   {
     "id": "tegmark2000",

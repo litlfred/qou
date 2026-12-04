@@ -1625,6 +1625,16 @@ PB  - Springer
 ER  - 
 
 TY  - JOUR
+ID  - beck-kunze2025
+AU  - Beck, Matthias
+AU  - Kunze, Thomas
+TI  - A closer look at Chapoton's $q$-Ehrhart polynomials
+PY  - 2025
+DA  - 2025
+UR  - https://arxiv.org/abs/2505.22900
+ER  - 
+
+TY  - JOUR
 ID  - beem-dimofte-pasquetti2014
 AU  - Beem, Christopher
 AU  - Dimofte, Tudor
@@ -3031,6 +3041,18 @@ UR  - https://arxiv.org/abs/hep-th/0006183
 ER  - 
 
 TY  - JOUR
+ID  - bonzom-dupuis-girelli-livine2014
+AU  - Bonzom, Valentin
+AU  - Dupuis, Maïté
+AU  - Girelli, Florian
+AU  - Livine, Etera R.
+TI  - Deformed phase space for 3d loop gravity and hyperbolic discrete geometries
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1402.2323
+ER  - 
+
+TY  - JOUR
 ID  - borasoy-meissner-1995
 AU  - Borasoy, B.
 AU  - Meissner, Ulf-G.
@@ -4184,6 +4206,20 @@ DA  - 2023
 UR  - https://arxiv.org/abs/2301.08311
 ER  - 
 
+TY  - JOUR
+ID  - chapoton2016
+AU  - Chapoton, Frédéric
+TI  - $q$-analogues of Ehrhart polynomials
+T2  - Proceedings of the Edinburgh Mathematical Society (2)
+PY  - 2016
+DA  - 2016
+VL  - 59
+IS  - 2
+SP  - 339
+EP  - 358
+UR  - https://arxiv.org/abs/1301.1844
+ER  - 
+
 TY  - BOOK
 ID  - chari1994guide
 AU  - Chari, Vyjayanthi
@@ -4194,6 +4230,16 @@ DA  - 1994
 PB  - Cambridge University Press
 SN  - 978-0-521-55884-6
 UR  - https://doi.org/10.1017/CBO9780511622670
+ER  - 
+
+TY  - JOUR
+ID  - charles-livine2015
+AU  - Charles, Christoph
+AU  - Livine, Etera R.
+TI  - Closure constraints for hyperbolic tetrahedra
+PY  - 2015
+DA  - 2015
+UR  - https://arxiv.org/abs/1501.00855
 ER  - 
 
 TY  - JOUR
@@ -4233,6 +4279,17 @@ SP  - 1245
 EP  - 1259
 DO  - 10.1007/BF02557246
 UR  - https://arxiv.org/abs/math/9908165
+ER  - 
+
+TY  - JOUR
+ID  - chen-engel-glotzer2010
+AU  - Chen, Elizabeth R.
+AU  - Engel, Michael
+AU  - Glotzer, Sharon C.
+TI  - Dense crystalline dimer packings of regular tetrahedra
+PY  - 2010
+DA  - 2010
+UR  - https://arxiv.org/abs/1001.0586
 ER  - 
 
 TY  - JOUR
@@ -4896,6 +4953,15 @@ TI  - Harold Widom's work in random matrix theory
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2201.05665
+ER  - 
+
+TY  - JOUR
+ID  - costantino2007
+AU  - Costantino, Francesco
+TI  - $6j$-symbols, hyperbolic structures and the volume conjecture
+PY  - 2007
+DA  - 2007
+UR  - https://arxiv.org/abs/math/0611399
 ER  - 
 
 TY  - BOOK
@@ -6314,6 +6380,17 @@ PY  - 2013
 DA  - 2013
 ER  - 
 
+TY  - JOUR
+ID  - dupuis-girelli-livine2014
+AU  - Dupuis, Maïté
+AU  - Girelli, Florian
+AU  - Livine, Etera R.
+TI  - Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1403.7482
+ER  - 
+
 TY  - THES
 ID  - dusenbury2025
 AU  - Dusenbury, Amelia Palmer
@@ -7287,15 +7364,6 @@ TI  - Constant term formulas for refined enumerations of Gog and Magog trapezoid
 DO  - 10.1016/j.jcta.2018.04.008
 ER  - 
 
-TY  - JOUR
-ID  - flag2024
-AU  - FLAG Working Group
-TI  - FLAG Review 2024
-PY  - 2024
-DA  - 2024
-UR  - https://arxiv.org/abs/2411.04268
-ER  - 
-
 TY  - BOOK
 ID  - flapan2000
 AU  - Flapan, Erica
@@ -7306,6 +7374,16 @@ PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511626272
 SN  - 978-0-521-66482-0
 UR  - https://doi.org/10.1017/CBO9780511626272
+ER  - 
+
+TY  - JOUR
+ID  - flag2024
+AU  - Flavour Lattice Averaging Group (FLAG)
+TI  - FLAG Review 2024
+PY  - 2024
+DA  - 2024
+DO  - 10.1103/nfzp-p5dn
+UR  - https://arxiv.org/abs/2411.04268
 ER  - 
 
 TY  - JOUR
@@ -11954,6 +12032,20 @@ DO  - 10.1080/10586458.1993.10504264
 UR  - https://doi.org/10.1080/10586458.1993.10504264
 ER  - 
 
+TY  - JOUR
+ID  - kim-song2018
+AU  - Kim, Jang Soo
+AU  - Song, U-Keun
+TI  - Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials
+T2  - Electronic Journal of Combinatorics
+PY  - 2018
+DA  - 2018
+VL  - 25
+IS  - 2
+SP  - P2.51
+UR  - https://arxiv.org/abs/1704.05621
+ER  - 
+
 TY  - CHAP
 ID  - kim2020-arith-cs1
 AU  - Kim, Minhyong
@@ -12713,6 +12805,34 @@ T2  - arXiv preprint
 PY  - 2012
 DA  - 2012
 UR  - https://arxiv.org/abs/1203.4538
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-okado2012
+AU  - Kuniba, Atsuo
+AU  - Okado, Masato
+TI  - Tetrahedron and 3D reflection equations from quantized algebra of functions
+T2  - Journal of Physics A: Mathematical and Theoretical
+PY  - 2012
+DA  - 2012
+VL  - 45
+SP  - 465206
+UR  - https://arxiv.org/abs/1208.1586
+ER  - 
+
+TY  - JOUR
+ID  - kuniba-okado-yamada2013
+AU  - Kuniba, Atsuo
+AU  - Okado, Masato
+AU  - Yamada, Yasuhiko
+TI  - A common structure in PBW bases of the nilpotent subalgebra of $U_q(\mathfrak{g})$ and quantized algebra of functions
+T2  - SIGMA. Symmetry, Integrability and Geometry: Methods and Applications
+PY  - 2013
+DA  - 2013
+VL  - 9
+SP  - 049
+DO  - 10.3842/SIGMA.2013.049
+UR  - https://arxiv.org/abs/1302.6298
 ER  - 
 
 TY  - JOUR
@@ -17601,6 +17721,26 @@ UR  - https://doi.org/10.1016/j.geomphys.2026.105985
 ER  - 
 
 TY  - JOUR
+ID  - saito2014-qboson
+AU  - Saito, Yoshihisa
+TI  - Quantized coordinate rings, PBW-type bases and $q$-boson algebras
+PY  - 2014
+DA  - 2014
+UR  - https://arxiv.org/abs/1411.7824
+ER  - 
+
+TY  - JOUR
+ID  - salisbury-schultze-tingley2017
+AU  - Salisbury, Ben
+AU  - Schultze, Adam
+AU  - Tingley, Peter
+TI  - Combinatorial descriptions of the crystal structure on certain PBW bases
+PY  - 2017
+DA  - 2017
+UR  - https://arxiv.org/abs/1606.01978
+ER  - 
+
+TY  - JOUR
 ID  - samoilenka-shnir2017
 AU  - Samoilenka, A.
 AU  - Shnir, Ya.
@@ -18807,6 +18947,9 @@ TI  - $6j$ symbols for $U_q(\mathfrak{sl}_2)$ and non-Euclidean tetrahedra
 T2  - Selecta Mathematica (N.S.)
 PY  - 2005
 DA  - 2005
+VL  - 11
+SP  - 539
+EP  - 571
 UR  - https://arxiv.org/abs/math/0305113
 ER  - 
 

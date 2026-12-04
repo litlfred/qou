@@ -224,6 +224,36 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0704.1313v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0305113v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0305113v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0305113v3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0611399v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "$6j$-symbols, hyperbolic structures and the volume conjecture",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611399v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-0611399v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1301.1844v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "$q$-analogues of Ehrhart polynomials",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1301.1844v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1301.1844v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9511320v1",
       "@type": [
         "fabio:Work",
@@ -347,6 +377,26 @@
       "dcterms:abstract": "In this paper, we review the representation theory of the inﬁnite symmetric group, and we extend the works of Kerov and Vershik by proving that the irreducible characters of S∞always satisfy a central limit theorem. Hence, for any point of the Thoma simplex, the corresponding measures on the levels Yn of the Young graph have a property of gaussian concentration. By using the Robinson-Schensted-Knuth algorithm and the theory of Pitman operators, we relate these results to the properties of certain random per- mutations obtained by riﬄe shuﬄes, and to the behaviour of random walks conditioned to stay in a Weyl chamber.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1105.0091v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1105.0091v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2505.22900v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2505.22900v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2505.22900v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1302.6298v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1302.6298v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1302.6298v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ram1991-frobenius-formula",
@@ -3867,6 +3917,20 @@
       "dcterms:publisher": "Springer"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/beck-kunze2025",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+      "dcterms:creator": [
+        "Beck, Matthias",
+        "Kunze, Thomas"
+      ],
+      "dcterms:issued": "2025",
+      "dcterms:identifier": "https://arxiv.org/abs/2505.22900"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/beem-dimofte-pasquetti2014",
       "@type": [
         "fabio:Work",
@@ -6312,6 +6376,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/0006183"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bonzom-dupuis-girelli-livine2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+      "dcterms:creator": [
+        "Bonzom, Valentin",
+        "Dupuis, Maïté",
+        "Girelli, Florian",
+        "Livine, Etera R."
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1402.2323"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/borasoy-meissner-1995",
       "@type": [
         "fabio:Work",
@@ -8426,6 +8506,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/2301.08311"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/chapoton2016",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "$q$-analogues of Ehrhart polynomials",
+      "dcterms:creator": [
+        "Chapoton, Frédéric"
+      ],
+      "dcterms:issued": "2016",
+      "dcterms:isPartOf": "Proceedings of the Edinburgh Mathematical Society (2)",
+      "bibo:volume": "59",
+      "bibo:issue": "2",
+      "bibo:pages": "339–358",
+      "dcterms:identifier": "https://arxiv.org/abs/1301.1844"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chari1994guide",
       "@type": [
         "fabio:Work",
@@ -8440,6 +8537,20 @@
       "dcterms:publisher": "Cambridge University Press",
       "bibo:isbn": "978-0-521-55884-6",
       "dcterms:identifier": "https://doi.org/10.1017/CBO9780511622670"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/charles-livine2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Closure constraints for hyperbolic tetrahedra",
+      "dcterms:creator": [
+        "Charles, Christoph",
+        "Livine, Etera R."
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:identifier": "https://arxiv.org/abs/1501.00855"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/charlier-claeys2015",
@@ -8529,6 +8640,21 @@
       "bibo:pages": "1245-1259",
       "bibo:doi": "10.1007/BF02557246",
       "dcterms:identifier": "https://arxiv.org/abs/math/9908165"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/chen-engel-glotzer2010",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Dense crystalline dimer packings of regular tetrahedra",
+      "dcterms:creator": [
+        "Chen, Elizabeth R.",
+        "Engel, Michael",
+        "Glotzer, Sharon C."
+      ],
+      "dcterms:issued": "2010",
+      "dcterms:identifier": "https://arxiv.org/abs/1001.0586"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/chen1957",
@@ -9219,6 +9345,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bq28-r2r7"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1501.00855v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Closure constraints for hyperbolic tetrahedra",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1501.00855v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1501.00855v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/codata2022",
       "@type": [
         "fabio:Work",
@@ -9461,6 +9597,16 @@
       "dcterms:abstract": "From the simplest point of view, transseries are a new kind of ex- pansion for real-valued functions. But transseries constitute much more than that—they have a very rich (algebraic, combinatorial, analytic) structure. The set of transseries is a large ordered ﬁeld, extending the real number ﬁeld, and endowed with additional operations such as expo- nential, logarithm, derivative, integral, composition. Over the course of the last 20 years or so, transseries have emerged in several areas of math- ematics: asymptotic analysis, model theory, computer algebra, surreal numbers. This paper is an exposition for the non-specialist mathemati- cian. All a mathematician needs to know in order to apply transseries.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-0801.4877v5/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0801.4877v5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1606.01978v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1606.01978v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1606.01978v2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1103.2082v1",
@@ -9886,6 +10032,19 @@
       ],
       "dcterms:issued": "2022",
       "dcterms:identifier": "https://arxiv.org/abs/2201.05665"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/costantino2007",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "$6j$-symbols, hyperbolic structures and the volume conjecture",
+      "dcterms:creator": [
+        "Costantino, Francesco"
+      ],
+      "dcterms:issued": "2007",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0611399"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/costin2020",
@@ -10711,6 +10870,26 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1606.00639v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-14022323v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Deformed phase space for 3d loop gravity and hyperbolic discrete geometries",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-14022323v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-14022323v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1403.7482v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1403.7482v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1403.7482v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1407.1950v1",
       "@type": [
         "fabio:Work",
@@ -10968,6 +11147,16 @@
       "bibo:pages": "327-348",
       "bibo:doi": "10.1007/978-3-0348-8268-2_19",
       "dcterms:identifier": "https://doi.org/10.1007/978-3-0348-8268-2_19"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1001.0586v3",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Dense crystalline dimer packings of regular tetrahedra",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1001.0586v3/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1001.0586v3"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9304063v2",
@@ -12596,6 +12785,21 @@
         "Girelli, Florian"
       ],
       "dcterms:issued": "2013"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dupuis-girelli-livine2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+      "dcterms:creator": [
+        "Dupuis, Maïté",
+        "Girelli, Florian",
+        "Livine, Etera R."
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1403.7482"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/on-the-garoufalidis-kashaev-state-integral-invariant",
@@ -14335,19 +14539,6 @@
       "bibo:doi": "10.1016/j.jcta.2018.04.008"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/flag2024",
-      "@type": [
-        "fabio:Work",
-        "bibo:Article"
-      ],
-      "dcterms:title": "FLAG Review 2024",
-      "dcterms:creator": [
-        "FLAG Working Group"
-      ],
-      "dcterms:issued": "2024",
-      "dcterms:identifier": "https://arxiv.org/abs/2411.04268"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/flapan2000",
       "@type": [
         "fabio:Work",
@@ -14362,6 +14553,20 @@
       "bibo:doi": "10.1017/CBO9780511626272",
       "bibo:isbn": "978-0-521-66482-0",
       "dcterms:identifier": "https://doi.org/10.1017/CBO9780511626272"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/flag2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "FLAG Review 2024",
+      "dcterms:creator": [
+        "Flavour Lattice Averaging Group (FLAG)"
+      ],
+      "dcterms:issued": "2024",
+      "bibo:doi": "10.1103/nfzp-p5dn",
+      "dcterms:identifier": "https://arxiv.org/abs/2411.04268"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0311245v7",
@@ -23315,6 +23520,24 @@
       "dcterms:identifier": "https://doi.org/10.1080/10586458.1993.10504264"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kim-song2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+      "dcterms:creator": [
+        "Kim, Jang Soo",
+        "Song, U-Keun"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Electronic Journal of Combinatorics",
+      "bibo:volume": "25",
+      "bibo:issue": "2",
+      "bibo:pages": "P2.51",
+      "dcterms:identifier": "https://arxiv.org/abs/1704.05621"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kim2020-arith-cs1",
       "@type": [
         "fabio:Work",
@@ -24646,6 +24869,42 @@
       "dcterms:abstract": "We show that the quantum R matrix for symmetric tensor representations of Uq(A(1) n ) satisﬁes the sum rule required for its stochastic interpretation under a suitable gau ge. Its matrix elements at a special point of the spectral parameter are found to factorize into the f orm that naturally extends Povolotsky’s local transition rate in the q-Hahn process for n = 1. Based on these results we formulate new discrete and continuous time integrable Markov processes on a one-dimensio nal chain in terms of n species of particles obeying asymmetric stochastic dynamics. Bethe ansatz e igenvalues of the Markov matrices are also given.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08304v4/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1604.08304v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-okado2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Okado, Masato"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:isPartOf": "Journal of Physics A: Mathematical and Theoretical",
+      "bibo:volume": "45",
+      "bibo:pages": "465206",
+      "dcterms:identifier": "https://arxiv.org/abs/1208.1586"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kuniba-okado-yamada2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+      "dcterms:creator": [
+        "Kuniba, Atsuo",
+        "Okado, Masato",
+        "Yamada, Yasuhiko"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+      "bibo:volume": "9",
+      "bibo:pages": "049",
+      "bibo:doi": "10.3842/SIGMA.2013.049",
+      "dcterms:identifier": "https://arxiv.org/abs/1302.6298"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-0309426v2",
@@ -32618,6 +32877,16 @@
       "bibo:doi": "10.1007/BF01404455"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1704.05621v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1704.05621v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1704.05621v2"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/przytycki2007knothistory",
       "@type": [
         "fabio:Work",
@@ -33005,6 +33274,16 @@
       ],
       "dcterms:issued": "2026",
       "dcterms:identifier": "https://github.com/litlfred/qou/pull/1896"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1411.7824v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1411.7824v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1411.7824v1"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-0103325v4",
@@ -34422,6 +34701,19 @@
       "dcterms:identifier": "https://doi.org/10.1016/j.geomphys.2026.105985"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/saito2014-qboson",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",
+      "dcterms:creator": [
+        "Saito, Yoshihisa"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:identifier": "https://arxiv.org/abs/1411.7824"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1712.04212v4",
       "@type": [
         "fabio:Work",
@@ -34436,6 +34728,21 @@
       "dcterms:abstract": "In this paper, we consider a concentration of measure problem on Riemannian manifolds with boundary. We study con- centration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition around zero, which is called bound- ary concentration phenomena. We ﬁrst examine relation between boundary concentration phenomena and large spectral gap phe- nomena of Dirichlet eigenvalues of Laplacian. We will obtain ana- logue of the Gromov-V. D. Milman theorem and the Funano-Shioya theorem for closed manifolds. Furthermore, to capture boundary concentration phenomena, we introduce a new invariant called the observable inscribed radius. We will formulate comparison theo- rems for such invariant under a lower Ricci curvature bound, and a lower mean curvature bound for the boundary. Based on such com- parison theorems, we investigate various boundary concentration phenomena of sequences of manifolds with boundary. In the present paper, we consider a concentration of measure problem on manifolds with boundary. We study concentration phenomena of non-negative 1-Lipschitz functions with Dirichlet boundary condition. 1.1. Motivations. Let us recall the following well-known fact: The normalized volume measure on the n-dimensional unit sphere concen- trates around the equator when n is large. One can rephrase this fact as follows: The normalized volume measure on the n-dimensional unit hemisphere concentrates around the boundary when n is large. We call a triple X = (X, dX, µX) a (smooth) metric measure space with boundary when X is a connected complete Riemannian manifold Date: August 16, 2018.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1712.04212v4/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1712.04212v4"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/salisbury-schultze-tingley2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+      "dcterms:creator": [
+        "Salisbury, Ben",
+        "Schultze, Adam",
+        "Tingley, Peter"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:identifier": "https://arxiv.org/abs/1606.01978"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/samoilenka-shnir2017",
@@ -37145,6 +37452,8 @@
       ],
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "Selecta Mathematica (N.S.)",
+      "bibo:volume": "11",
+      "bibo:pages": "539–571",
       "dcterms:identifier": "https://arxiv.org/abs/math/0305113"
     },
     {
@@ -37414,6 +37723,16 @@
       ],
       "dcterms:issued": "1997",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9712256"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1208.1586v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1208.1586v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1208.1586v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/conway-sloane1991",

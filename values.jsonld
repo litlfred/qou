@@ -424,8 +424,8 @@
    "usedIn": [
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
-   "formatted": "180",
-   "value": "175.86672075800000000",
+   "formatted": "170",
+   "value": "166.77727094400000000",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.beta_composite_median_err_pct"

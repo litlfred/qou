@@ -118,6 +118,21 @@ UR  - https://arxiv.org/abs/0704.1313
 AB  - We prove that if a ﬁnite order knot invariant does not disting uish mutant knots, then the corresponding weight system depends on the interse ction graph of a chord diagram rather than on the diagram itself. The convers e statement is easy and well known. We discuss relationship between our res ults and certain Lie algebra weight systems.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-math-0305113v3
+TI  - $6j$ symbols for $U_q(\mathfrak{sl}_2)$ and non-Euclidean tetrahedra
+ER  - 
+
+TY  - GEN
+ID  - arxiv-math-0611399v4
+TI  - $6j$-symbols, hyperbolic structures and the volume conjecture
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1301.1844v2
+TI  - $q$-analogues of Ehrhart polynomials
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-hep-ph-9511320v1
 AU  - 1, B. Borasoy a
@@ -191,6 +206,16 @@ TI  - A central limit theorem for the characters of the infinite symmetric group
 DA  - D:20181022
 UR  - https://arxiv.org/abs/1105.0091
 AB  - In this paper, we review the representation theory of the inﬁnite symmetric group, and we extend the works of Kerov and Vershik by proving that the irreducible characters of S∞always satisfy a central limit theorem. Hence, for any point of the Thoma simplex, the corresponding measures on the levels Yn of the Young graph have a property of gaussian concentration. By using the Robinson-Schensted-Knuth algorithm and the theory of Pitman operators, we relate these results to the properties of certain random per- mutations obtained by riﬄe shuﬄes, and to the behaviour of random walks conditioned to stay in a Weyl chamber.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-2505.22900v2
+TI  - A closer look at Chapoton's $q$-Ehrhart polynomials
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1302.6298v3
+TI  - A common structure in PBW bases of the nilpotent subalgebra of $U_q(\mathfrak{g})$ and quantized algebra of functions
 ER  - 
 
 TY  - GEN
@@ -1975,6 +2000,11 @@ DO  - 10.1103/bq28-r2r7
 UR  - https://doi.org/10.1103/bq28-r2r7
 ER  - 
 
+TY  - GEN
+ID  - arxiv-1501.00855v1
+TI  - Closure constraints for hyperbolic tetrahedra
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-math-0110009v3
 AU  - Cohn, By Henry
@@ -2039,6 +2069,11 @@ TI  - G.A. Edgar, Department of Mathematics, The Ohio State University
 DA  - D:20241126
 UR  - https://arxiv.org/abs/0801.4877
 AB  - From the simplest point of view, transseries are a new kind of ex- pansion for real-valued functions. But transseries constitute much more than that—they have a very rich (algebraic, combinatorial, analytic) structure. The set of transseries is a large ordered ﬁeld, extending the real number ﬁeld, and endowed with additional operations such as expo- nential, logarithm, derivative, integral, composition. Over the course of the last 20 years or so, transseries have emerged in several areas of math- ematics: asymptotic analysis, model theory, computer algebra, surreal numbers. This paper is an exposition for the non-specialist mathemati- cian. All a mathematician needs to know in order to apply transseries.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1606.01978v2
+TI  - Combinatorial descriptions of the crystal structure on certain PBW bases
 ER  - 
 
 TY  - JOUR
@@ -2303,6 +2338,16 @@ UR  - https://arxiv.org/abs/1606.00639
 AB  - We review product form blocking measures in the general fram ework of nearest neighbor asymmetric one dimensional misanthrop e processes. This class includes exclusion, zero range, bricklayers, an d many other models. We characterize the cases when such measures exist i n inﬁnite volume, and when ﬁnite boundaries need to be added. By lookin g at inter-particle distances, we extend the construction to so me 0-1 valued particle systems e.g., q-ASEP and the Katz-Lebowitz-Spohn process, even outside the misanthrope class. Along the way we provide a ful l ergodic decomposition of the product blocking measure into compone nts that are characterized by a non-trivial conserved quantity. Substi tuting in sim- ple exclusion and zero range has an interesting consequence : a purely probabilistic proof of the Jacobi triple product, a famous i dentity that mostly occurs in number theory and the combinatorics of part itions. Sur- prisingly, here it follows very naturally from the exclusio n – zero range correspondence.
 ER  - 
 
+TY  - GEN
+ID  - arxiv-14022323v1
+TI  - Deformed phase space for 3d loop gravity and hyperbolic discrete geometries
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1403.7482v1
+TI  - Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1407.1950v1
 AU  - Dehollain
@@ -2330,6 +2375,11 @@ ID  - deligne-mostow-1986
 AU  - DELIGNE, PIERRE
 TI  - Monodromy of hypergeometric functions and non-lattice integral monodromy
 DA  - D:20260116
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1001.0586v3
+TI  - Dense crystalline dimer packings of regular tetrahedra
 ER  - 
 
 TY  - JOUR
@@ -6461,6 +6511,11 @@ AB  - We introduce an n-species totally asymmetric zero range process ( n-TAZRP)
 ER  - 
 
 TY  - GEN
+ID  - arxiv-1704.05621v2
+TI  - Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials
+ER  - 
+
+TY  - GEN
 ID  - bujack-et-al-2022-the-non-riemannian-nature-of-perceptual-co
 AU  - PSYCHOLOGICAL
 AU  - SCIENCEMS, COGNITIVE
@@ -6556,6 +6611,11 @@ TI  - Estimating the spectral gap of a trace-class Markov operator
 DA  - D:20190408
 UR  - https://arxiv.org/abs/1704.00850
 AB  - The utility of a Markov chain Monte Carlo algorithm is, in large part, determined by the size of the spectral gap of the corresponding Markov operator. However, calculating (and even approximating) the spectral gaps of practical Monte Carlo Markov chains in statistics has proven to be an extremely difﬁcult and often insurmountable task, especially when these chains move on continuous state spaces. In this paper, a method for accurate estimation of the spectral gap is developed for general state space Markov chains whose operators are non-negative and trace-class. The method is based on the fact that the second largest eigenvalue (and hence the spectral gap) of such operators can be bounded above and below by simple functions of the power sums of the eigenvalues. These power sums often have nice integral representations. A classical Monte Carlo method is proposed to estimate these integrals, and a simple sufﬁcient condition for ﬁnite variance is provided. This leads to asymptotically valid conﬁdence intervals for the second largest eigenvalue (and the spectral gap) of the Markov operator. In contrast with previously existing techniques, our method is not based on a near-stationary version of the Markov chain, which, paradoxically, cannot be obtained in a principled manner without bounds on the spectral gap. On the other hand, it can be quite expensive from a computational standpoint. The efﬁciency of the method is studied both theoretically and empirically.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1411.7824v1
+TI  - Quantized coordinate rings, PBW-type bases and $q$-boson algebras
 ER  - 
 
 TY  - JOUR
@@ -7561,6 +7621,11 @@ TI  - 6j symbols for the modular double, quantum hyperbolic geometry, and supers
 DA  - D:20130430
 UR  - https://arxiv.org/abs/1202.4698
 AB  - We revisit the deﬁnition of the 6j symbols from the modular double of Uq(sl(2, R)), referred to as b-6j symbols. Our new results are (i) the identiﬁcation of particularly natural normal- ization conditions, and (ii) new integral representations for this object. This is used to brieﬂy discuss possible applications to quantum hyperbolic geometry, and to the study of certain supersymmetric gauge theories. We show, in particular, that the b-6j symbol has leading semiclassical asymptotics given by the volume of a non-ideal tetrahedron. We furthermore observe a close relation with the problem to quantize natural Darboux coordinates for moduli spaces of ﬂat connections on Riemann surfaces related to the Fenchel-Nielsen coordinates. Our new integral representations ﬁnally indicate a possible interpretation of the b-6j sym- bols as partition functions of non-abelian three-dimensional N = 2 supersymmetric gauge theories.
+ER  - 
+
+TY  - GEN
+ID  - arxiv-1208.1586v4
+TI  - Tetrahedron and 3D reflection equations from quantized algebra of functions
 ER  - 
 
 TY  - GEN

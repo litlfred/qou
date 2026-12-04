@@ -12,13 +12,13 @@
   }
  ],
  "current": {
-  "pages": 87231,
+  "pages": 87389,
   "counts": {
    "siteNav": 0,
-   "search": 76971,
-   "navbarRow": 76971,
-   "rail": 79636,
-   "translationMeta": 5194
+   "search": 77106,
+   "navbarRow": 77106,
+   "rail": 79771,
+   "translationMeta": 5222
   },
   "dirs": [
    "ar",
@@ -35,6 +35,7 @@
    "figure-provenance",
    "folio-assistant-core",
    "folio-assistant-sci",
+   "fothleitner2003-quaternionic-flags",
    "fr",
    "id-lookup",
    "lean",
@@ -62,13 +63,13 @@
   ]
  },
  "candidate": {
-  "pages": 87380,
+  "pages": 87559,
   "counts": {
    "siteNav": 0,
-   "search": 77097,
-   "navbarRow": 77097,
-   "rail": 79762,
-   "translationMeta": 5216
+   "search": 77199,
+   "navbarRow": 77199,
+   "rail": 79877,
+   "translationMeta": 5254
   },
   "dirs": [
    "ar",
