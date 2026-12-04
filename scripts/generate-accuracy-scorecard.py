@@ -1179,10 +1179,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
     )
     tri15 = n9sv["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
-    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    # Owner card 2026-12-04 (16:41Z): scored on the production derived Coulomb under chi_pp = chi_nn;
+    # the AME-mirror value only restates the neutron row (qValueTritium_eq_kinematic).
+    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_Coul_MeV"])
     tri_exp = _m(tri15["Q_beta_3H_AME2020_measured_atomic_MeV"])
-    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_rel_err_pct"]) / HUNDRED
-    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_pull_sigma"])
+    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_rel_err_pct"]) / HUNDRED
+    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_production_pull_sigma"])
+    tri_coul = _m(tri15["Delta_E_Coul_production_derived_MeV"])
+    tri_ame_restate = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    tri_coul_q0sq = _m(tri15["Delta_E_Coul_cell_q0sq_MeV"])
+    tri_q0sq = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_Coul_MeV"])
+    tri_q0sq_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_cell_q0sq_rel_err_pct"])
     tri_wat = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV"])
     tri_wat_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct"])
     tri_fcc = _m(tri15["Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV"])
@@ -1192,8 +1199,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"($\\Delta B_{{\\mathrm{{strong+Tellegen}}}} \\equiv 0$ on $K_3$) | "
         f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
-        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
+        f"{_st('q_beta_tritium_15_strand')}: $Q_\\beta({{}}^3\\mathrm{{H}}) = Q_\\beta(n) - (B({{}}^3\\mathrm{{H}}) - B({{}}^3\\mathrm{{He}}))$ is kinematic (`qValueTritium_eq_kinematic`); "
+        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and strong charge symmetry $\\chi_{{pp}} = \\chi_{{nn}}$ (`StrongChargeSymmetryK3`), "
+        f"scored on the production derived Coulomb at cell coefficient $c = 1$ (main) `{_fmt_fixed(tri_coul, 5)} MeV` (owner card 2026-12-04); "
+        f"with the owner-tapped cell $c = q_0^2$ (PR #11344, not yet merged) $\\Delta E_C$ = `{_fmt_fixed(tri_coul_q0sq, 5)} MeV` gives "
+        f"`{_fmt_fixed(tri_q0sq, 5)} MeV` (`{_fmt_fixed(tri_q0sq_pct, 2, signed=True)}%`); the AME2020 mirror split `0.76375 MeV` gives "
+        f"`{_fmt_fixed(tri_ame_restate, 5)} MeV`, which only restates the neutron row; "
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )

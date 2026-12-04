@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:14:09.685361+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "computedAt": "2026-12-04T18:55:21.020132+00:00",
+  "commitSha": "0cc40f909a144ae06b1169c9294d927b8bf8384b",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 105,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "79ce2a103119",
-  "scriptCommitSha": "fa9ae275d33b11bf86bd14033a8ab825a8630709",
+  "scriptHash": "99a2f7a1b534",
+  "scriptCommitSha": "0cc40f909a144ae06b1169c9294d927b8bf8384b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [
@@ -164,24 +166,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -192,24 +183,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "ka_rows": {
         "status": "Selected",
@@ -566,24 +546,13 @@
         "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
         "conjectures": [
           {
-            "label": "conj:decay-functional-weight-trace",
-            "md": "folio/quantum-observable-universe/observations/decay-functional-weight-trace.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
-            "title": "C1: the decay functional is the weight-space trace"
-          },
-          {
-            "label": "conj:nucleon-elements-gamma-gamma-base",
-            "md": "folio/quantum-observable-universe/observations/nucleon-elements-gamma-gamma-base.md",
-            "lean_ref": "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
-            "title": "C2: the nucleon elements are the γγ base"
-          },
-          {
             "label": "conj:decay-energy-scale",
             "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
             "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
             "title": "C3: the β-decay energy scale"
           }
-        ]
+        ],
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
       },
       "q_beta_nine_strand": {
         "status": "Conditional",
@@ -626,8 +595,8 @@
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-        "basis_excerpt": "class TritiumMirrorCoulombClosure",
-        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and TritiumMirrorCoulombClosure",
+        "basis_excerpt": "class StrongChargeSymmetryK3",
+        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04",
         "conjectures": [
           {
             "label": "conj:weyl-balanced-finite-qdilog-scale",
@@ -638,8 +607,8 @@
           {
             "label": "conj:tritium-mirror-coulomb-closure",
             "md": "folio/quantum-observable-universe/observations/tritium-mirror-coulomb-closure.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandConditionalDischarge.TritiumMirrorCoulombClosure",
-            "title": "Tritium endpoint from the mirror Coulomb difference"
+            "lean_ref": "qou:QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3",
+            "title": "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle"
           }
         ]
       },

@@ -44,7 +44,7 @@ Generic over `[Field K]` with no ordering and no archimedean structure, per the
 §7c base-ring convention.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Matrix
 
@@ -167,4 +167,4 @@ theorem blockWeight_eq (t : (∀ i, Matrix (J i) (J i) K) →ₗ[K] K)
 
 end Weighted
 
-end QOU.MathlibExt
+end MathlibExt
