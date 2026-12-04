@@ -794,7 +794,7 @@
   "QOU/Transcendental/Observations/QCltMarkovJonesLawS.lean": 14,
   "QOU/Transcendental/Observations/QCltMarkovJonesPositivity.lean": 7,
   "QOU/Transcendental/Observations/QCltMarkovJonesRoot.lean": 26,
-  "QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean": 23,
+  "QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean": 18,
   "QOU/Transcendental/Observations/QCltMarkovSpectralMeasure.lean": 29,
   "QOU/Transcendental/Observations/QVolumeCarrier.lean": 2,
   "QOU/Transcendental/Observations/collatz_three_forms.lean": 15,

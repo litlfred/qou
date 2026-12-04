@@ -9,10 +9,10 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 ## Totals
 
 - modules: 955; already at target (debt 0, ≤ 1 archimedean): 85
-- theorems: algebraic 4308 (of which naming ℝ/ℂ 2320), analytic-proof 429, archimedean 4878
+- theorems: algebraic 4303 (of which naming ℝ/ℂ 2315), analytic-proof 429, archimedean 4878
 - definitions: analytic 940, algebraic 1848
-- total debt: 8759
-- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 0
+- total debt: 8754
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 1
 
 ## By directory
 
@@ -24,7 +24,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MathlibExt` | 118 | 336 | 59 | 684 | 969 |
 | `BraidsAndKnots` | 69 | 512 | 71 | 340 | 869 |
 | `QCalculus` | 59 | 155 | 10 | 361 | 472 |
-| `Observations` | 35 | 157 | 21 | 178 | 324 |
+| `Observations` | 35 | 152 | 21 | 178 | 319 |
 | `StandardModel` | 18 | 169 | 13 | 68 | 234 |
 | `FluidDynamics` | 19 | 138 | 13 | 91 | 223 |
 | `BringsSurface` | 18 | 72 | 7 | 61 | 125 |
@@ -137,7 +137,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MathlibExt/MultipleZetaReal.lean` | 13 (5) | 2 | 9 | 23 |
 | `Nuclear/FiveTwoPairSaddle.lean` | 5 (5) | 0 | 19 | 23 |
 | `Nuclear/FiveTwoTransport.lean` | 13 (13) | 0 | 11 | 23 |
-| `Observations/QCltMarkovJonesSymmetric.lean` | 23 (15) | 0 | 0 | 23 |
 | `BraidKnotOctonion/CechPLComplex.lean` | 17 (11) | 0 | 6 | 22 |
 | `BraidKnotOctonion/RivinAffineSliceStrictConcavity.lean` | 9 (9) | 2 | 12 | 22 |
 | `BraidsAndKnots/KZPentagon.lean` | 5 (3) | 4 | 14 | 22 |
@@ -188,6 +187,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MassTheory/A4InterfaceMagnitude.lean` | 12 (11) | 3 | 4 | 18 |
 | `MassTheory/DiprotonResponseClosedForm.lean` | 15 (14) | 0 | 4 | 18 |
 | `MassTheory/OrthoschemeTiling.lean` | 1 (1) | 0 | 18 | 18 |
+| `Observations/QCltMarkovJonesSymmetric.lean` | 18 (10) | 0 | 0 | 18 |
 | `StandardModel/FormBVersusCSTowerClassicalLimit.lean` | 7 (5) | 1 | 11 | 18 |
 | `BraidKnotOctonion/BorromeanVolume.lean` | 3 (0) | 0 | 15 | 17 |
 | `BraidKnotOctonion/PLAlexander.lean` | 15 (13) | 0 | 3 | 17 |
