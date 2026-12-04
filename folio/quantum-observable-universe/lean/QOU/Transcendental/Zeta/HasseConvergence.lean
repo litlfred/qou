@@ -145,14 +145,14 @@ theorem norm_tsum_hasse_le {s : ℂ} (hs : 0 < s.re) :
 
 /-! ## The negative integers: the series is a finite sum -/
 
-open QOU.Infra.HasseNewton in
+open HasseNewton in
 /-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
 theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
   rw [delta, d]; push_cast
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [neg_neg, Complex.cpow_natCast]
 
-open QOU.Infra.HasseNewton in
+open HasseNewton in
 /-- **At `s = −m` the Hasse series converges to `(1 − 2^{1+m}) ζ(−m)`**: its terms vanish for
 `n > m` (the Newton filtration), and the finite sum is `H(m)`. -/
 theorem hasSum_hasse_neg_nat (m : ℕ) :
