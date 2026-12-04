@@ -1,14 +1,14 @@
 ---
 # qou-atsd-t3
 title: 'T3: rank Sp(2m)=m — m=1 torus fully pinned (lower + torus-upper + self-centralizing over a field); remaining gap = MAXIMALITY via connected-reductive structure theory (root count)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-atomicity
 created_at: 2026-07-26T00:55:56Z
-updated_at: 2026-11-29T10:23:22Z
+updated_at: 2026-12-04T16:40:00Z
 parent: qou-8lxd
 ---
 
@@ -40,3 +40,10 @@ Was in-progress with no bean update since 2026-07-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — T3 bypassed on the Lie route (PR #11307, head d8f9dd8)
+`QOU/Confinement/AtomicityLieChain.lean` (sorry-free, standard axioms):
+- `rank_eq_of_lieEquiv`: Lie rank is invariant under Lie equivalence (infinite field).
+- `rank_le_one_of_le_sl`: every Lie subalgebra of sl(Fin1⊕Fin1) has rank ≤ 1 (transport to sl(Fin 2) + `sl2_subalgebra_rank_le_one`).
+- `jetTowerChain_of_selfDual`: jet-tower chain conditional only on `SelfDualToSymplectic` (T6) and `RankGroupEqRankLie` (T4). No `rank Sp(2m)=m` hypothesis.
+General-m `rank Sp(2m)=m` is no longer on the atomicity critical path. Close on merge.
