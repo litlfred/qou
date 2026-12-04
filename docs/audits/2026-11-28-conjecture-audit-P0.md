@@ -76,7 +76,7 @@ No block was deleted. Every non-OK block carries a dated `authorNotes` entry poi
 
 ## Not done in this chunk
 
-- Relabels (brunnian-property-of-borromean and t-from-trace-cyclicity to proposition; weinberg-angle-categorical retired) change labels that other blocks cite, so they are put to Carl on a decision card rather than applied.
+- Relabels: brunnian-property-of-borromean and t-from-trace-cyclicity were already promoted to `proposition` on main (2026-11-29) before this PR landed. weinberg-angle-categorical is retired with a `deprecated` note (2026-12-04, standing pick of the recommended option).
 - `prop:`/`thm:` blocks in the P0 chapters that are really conjectures were not swept (brief item 6); left for a follow-up.
 - KG gate: the local platform mount reported all 4,288 nodes of the paper stale, including blocks this PR does not touch, so the check could not be read here. `authorNotes` are not in the `.jsonld`; the one node this PR can move is `conj:photon-stopping-depth` (new `lean.ref`). Regenerate that node at merge.
 
