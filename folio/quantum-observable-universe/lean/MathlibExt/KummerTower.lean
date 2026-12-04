@@ -43,9 +43,9 @@ about the critical line.
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.KummerTower
+namespace KummerTower
 
-open QOU.Infra.Kummer QOU.Infra.KummerLevels
+open Kummer KummerLevels
 open QOU.Infra.QuantumModular QOU.Infra.QuantumModular.Tower
 
 variable (p : ℕ) [hp : Fact p.Prime]
@@ -68,7 +68,8 @@ def ideal (e : ℕ) : AddSubgroup ℚ where
     rw [sub_zero] at hx hy ⊢
     rw [hx, hy]
     push_cast
-    field_simp
+    rw [div_add_div _ _ hd0 hd0']
+    ring
   neg_mem' := by
     rintro x ⟨n, d, hd, hx⟩
     refine ⟨-n, d, hd, ?_⟩
@@ -181,4 +182,4 @@ theorem kummer_mismatch_mem (k : ℕ → ℕ)
   exact kummerCongruence_coprime p (n + 1) (k (n + 1)) (k n) (by omega) (h2 _) (h2 _)
     (hev _) (hev _) (hφ _) (hpk _) (hpk _) hc
 
-end QOU.Infra.KummerTower
+end KummerTower

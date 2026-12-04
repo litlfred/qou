@@ -27,9 +27,9 @@ and Prop. 15.2 (Adams); J. C. Adams, *On some properties of Bernoulli's numbers*
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.Infra.KummerAdams
+namespace KummerAdams
 
-open Finset QOU.Infra.VonStaudt QOU.Infra.Kummer QOU.Infra.KummerLevels
+open Finset VonStaudt Kummer KummerLevels
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -60,7 +60,8 @@ theorem padicNorm_voronoi_div_le (hp5 : 5 ≤ p) (e E v m : ℕ) (hE : e + v ≤
   have hid : ((c : ℚ) ^ K - 1) * X p K - (c : ℚ) ^ (K - 1) * (W p E c K : ℚ) =
       (((c : ℚ) ^ K - 1) * ((1 - (p : ℚ) ^ (K - 1)) * bernoulli K) -
         (K : ℚ) * (c : ℚ) ^ (K - 1) * (W p E c K : ℚ)) / K := by
-    unfold X; field_simp
+    unfold X
+    linear_combination ((c : ℚ) ^ (K - 1) * (W p E c K : ℚ)) * mul_inv_cancel₀ hK0
   rw [hid, padicNorm.div, hnK, div_le_iff₀ (pow_pos inv_pos' v), ← pow_add]
   exact h.trans (pow_le_pow_of_le_one inv_nonneg' inv_le_one' hE)
 
@@ -232,4 +233,4 @@ theorem kummerCongruence (p : ℕ) [hp : Fact p.Prime] : KummerCongruence p := b
     subst hkeq
     exact padicNorm_zetaReg_sub_le_pow' hp5 e he k' t hk'2 hk'e hk'd
 
-end QOU.Infra.KummerAdams
+end KummerAdams
