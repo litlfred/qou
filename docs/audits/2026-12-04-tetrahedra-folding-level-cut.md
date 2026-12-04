@@ -211,3 +211,14 @@ values. Closed-form bound: every tower term ≤ its area part. Literature identi
 - Fix: `KashaevWindowAssembly` called `abs_sum_Icc_tilted_sub_le` under `open MathlibExt`, which
   resolved to `QOU.MathlibExt` inside the `QOU.Knot…` namespace; now `_root_.MathlibExt.…`.
 - `KashaevSharpBand` header updated (no longer "open").
+
+## Explicit constant cut (Carl "next", 20:20Z; card option 1)
+
+- `KashaevConstantCut.lean` (sorry-free): for every `N ≥ 100`, window `12(W+1) ≤ N`:
+  `g·G·(1−U) ≤ ⟨4₁⟩_N ≤ g·G·(1+U)` with `U = cutU N W` closed form (`kashaev_mem_model_cut`);
+  log and volume cuts with centre `ζ_N → −¼ log 3` (`log_kashaev_constant_cut`,
+  `vol41_mem_constant_cut`, `tendsto_cutCentre`), valid when `U < 1`.
+- Numerics (probes `constant_cut_table.py`, `constant_cut_uscan.py`): best `U` is 11 at `N=10⁵`,
+  2.2 at `10⁶`, 0.70 at `10⁷`, 0.08 at `10⁹`. So the lower half is useful only from `N ≈ 10⁷`.
+  Bottleneck: cubic Taylor term `W³/N²` vs tails needing `W² ≳ N log N`. Fix = put the cubic term
+  in the model (the `1/N` correction), not constant tuning.
