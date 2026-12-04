@@ -55,10 +55,10 @@ M_E_MEV = float(_M_E_MEV)
 
 # Experimental binding energies, AME 2020 / NIST (MeV)
 B_EXP_MEV: dict[str, float] = {
-    "D":   _NI.AME2020_B_H2_MEV_6DP,
-    "T":   _NI.AME2020_B_H3_MEV_6DP,
-    "³He": _NI.AME2020_B_He3_MEV_6DP_ALT2,
-    "⁴He": _NI.AME2020_B_He4_MEV_6DP_ALT2,
+    "D":   _NI.AME2020_B_H2_MEV,
+    "T":   _NI.AME2020_B_H3_MEV,
+    "³He": _NI.AME2020_B_He3_MEV,
+    "⁴He": _NI.AME2020_B_He4_MEV,
 }
 
 # Map nucleus label -> (Z, N) for the magic_A dispatch. The Candidate

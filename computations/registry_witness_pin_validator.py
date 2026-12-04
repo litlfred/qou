@@ -245,12 +245,12 @@ def self_test() -> int:
     good = {"data": {"rows": [
         {"Z": 1, "N": 0, "A": 1, "B_AME_MeV": _NI.M_P_MEV_2DP},
         {"Z": 0, "N": 1, "A": 1, "B_AME_MeV": 939.57},
-        {"Z": 1, "N": 1, "A": 2, "B_AME_MeV": _NI.AME2020_B_H2_MEV_7DP},
+        {"Z": 1, "N": 1, "A": 2, "B_AME_MeV": _NI.AME2020_B_H2_MEV},
     ]}}
     bad = {"data": {"rows": [
-        {"Z": 1, "N": 1, "A": 2, "B_AME_MeV": _NI.AME2020_B_H2_MEV_7DP},
-        {"Z": 1, "N": 2, "A": 3, "B_AME_MeV": _NI.AME2020_B_H3_MEV_7DP},
-        {"Z": 2, "N": 1, "A": 3, "B_AME_MeV": _NI.AME2020_B_He3_MEV_8DP},  # <- the incident
+        {"Z": 1, "N": 1, "A": 2, "B_AME_MeV": _NI.AME2020_B_H2_MEV},
+        {"Z": 1, "N": 2, "A": 3, "B_AME_MeV": _NI.AME2020_B_H3_MEV},
+        {"Z": 2, "N": 1, "A": 3, "B_AME_MeV": _NI.AME2020_B_He3_MEV},  # <- the incident
     ]}}
     path = "data.rows.2.B_AME_MeV"
     claimed = nuclide_from_name("B_2H_AME_MeV")

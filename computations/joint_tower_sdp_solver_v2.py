@@ -67,7 +67,7 @@ REGISTRY_PHASE_3B = [
         "constituents": ["proton", "neutron"],     # 2-nucleon
         "binding_link": "L_H (Hopf)",
         "rho_factor": 1,
-        "B_AME_MeV": _NI.AME2020_B_H2_MEV_4DP,
+        "B_AME_MeV": _NI.AME2020_B_H2_MEV,
         "methodology": "manual-historical-volume-match",
     },
     {
@@ -91,7 +91,7 @@ REGISTRY_PHASE_3B = [
         "constituents": ["proton", "proton", "neutron"],
         "binding_link": "L6a4 (link)",
         "rho_factor": 2,
-        "B_AME_MeV": _NI.AME2020_B_He3_MEV_4DP,
+        "B_AME_MeV": _NI.AME2020_B_He3_MEV,
         "methodology": "manual-historical-volume-match",
     },
 ]

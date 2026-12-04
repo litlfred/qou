@@ -218,11 +218,11 @@ def main() -> int:
         "3He":  (2, 1, 3, float(AME_B_HE3_MEV_VALIDATION)),
         "4He":  (2, 2, 4, float(AME_B_HE4_MEV_VALIDATION)),
         "6Li":  (3, 3, 6, float(AME_B_LI6_MEV_VALIDATION)),
-        "7Li":  (3, 4, 7, _NI.AME2020_B_Li7_MEV_5DP_ALT2),
-        "9Be":  (4, 5, 9, _NI.AME2020_B_Be9_MEV_5DP_ALT4),
-        "11B":  (5, 6, 11, _NI.AME2020_B_B11_MEV_5DP),
-        "12C":  (6, 6, 12, _NI.AME2020_B_C12_MEV_5DP_ALT2),
-        "16O":  (8, 8, 16, _NI.AME2020_B_O16_MEV_5DP_ALT2),
+        "7Li":  (3, 4, 7, _NI.AME2020_B_Li7_MEV),
+        "9Be":  (4, 5, 9, _NI.AME2020_B_Be9_MEV),
+        "11B":  (5, 6, 11, _NI.AME2020_B_B11_MEV),
+        "12C":  (6, 6, 12, _NI.AME2020_B_C12_MEV),
+        "16O":  (8, 8, 16, _NI.AME2020_B_O16_MEV),
     }
 
     chirality_map = {
