@@ -169,3 +169,14 @@ trace, which is why the strand count drops out. Its suggestion: the jet-level
 reading of the level-weight energy (#9945), where the strand count is the jet
 level, is the natural separator. That is option (c). It still changes
 def:mass-identity, so it needs the owner's own tap.
+
+## Addendum: a fourth separator, colour content (S4, PR #11308)
+
+`ColourContentMesonProbe.lean` (PR #11308), built on the colour-on-strand-slots
+model, gives the meson a colour factor F = X/Y with
+X − Y = (t²−1)(t⁸−1)(t¹²+t⁶+1)(t⁸+t²+1), q = t³. So F > 1 away from q = 1, but
+only at second order. The electron's factor is 1, and the proton singlet channel
+is exactly 1, so q₀ does not move. Colour content separates the meson from the
+electron without changing the link-class reading of def:mass-identity, so unlike
+(a)–(c) it is not a core-definition change. It cannot be the binding scale.
+Status: lead, owned by S4; this ledger tracks it as option (d) for qou-wp3y.
