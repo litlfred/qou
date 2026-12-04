@@ -225,3 +225,38 @@ Nothing here changes a definition.
 
 **Owner ruling (21:32Z).** *"Record both, adopt none."* N9 and N26 are unchanged. The mirror
 reading and the reversed-strand reading are both recorded here, with Lean L7–L9.
+
+## 10. Antiparticles: crossing reversal acts on the mass as `q ↦ q⁻¹`
+
+Probe: `probes/invariants_beyond_mass/mirror_bar.py`. Lean: L10 (`mass3_mirror`, `mass3_electron`).
+
+**Result (Lean L10).** On the `(2,1)` block, `ρ(σ)⁻¹` at `q` equals `ρ(σ)` at `q⁻¹`, on the nose
+(`s1m_mul_inv`, `s2m_mul_inv`). The convention-D weights `y₃, y₂₁` are invariant under
+`q ↦ q⁻¹`, and crossing reversal negates the writhe. So for **every** three-strand word,
+
+  m(β̄)(q) = m(β)(q⁻¹),
+
+where `β̄` is the corpus antiparticle (`def:antiparticle`, every crossing reversed). The two-strand
+formula behaves the same way for every `w` (probe).
+
+| word | m(β) | m(β̄) = m(β)(q⁻¹) | ratio |
+|---|---|---|---|
+| electron | `(q²+1)(q⁴+1)/q⁶` | `(q²+1)(q⁴+1)` | `q⁶` |
+| muon | `(q²+1)(q⁸+q⁴−q²+1)/q¹²` | `q²(q²+1)(q⁸−q⁶+q⁴+1)` | not a power of `q` |
+| tau | `(q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸` | `q⁴(q²+1)(q⁴+1)(q⁸−q⁶+1)` | not a power of `q` |
+| proton `(σ₀σ₁⁻¹)³` | `−(q²+1)(q¹²−3q¹⁰+2q⁸−4q⁶+2q⁴−3q²+1)/q⁷` | same | 1 |
+| `4₁` | `(q²+1)(q⁸−q⁶+q⁴−q²+1)/q⁵` | same | 1 |
+
+**Consequences.**
+
+1. At any real `q ≠ ±1`, the current definition gives every charged lepton a different mass from
+   its antilepton. For the muon and the tau the difference is not even a unit. The proton and
+   `4₁` words are their own mirrors up to conjugation, so their masses are equal.
+2. The corpus already assumes the masses are equal: pair creation is written `2m_e`
+   (`time-reversal-energy-barrier`), and the CPT theorem of relativistic QFT requires it. The
+   current readout contradicts that.
+3. The corpus also reads crossing reversal as time reversal (`def:positron-knot`, Feynman–
+   Stueckelberg). L10 says time reversal on the word is the same as `q ↦ q⁻¹` on the value.
+   **Readout option (not adopted):** read an antiparticle at `q⁻¹`, i.e.
+   `m_obs(β̄) := m(β̄)(q⁻¹) = m(β)(q)`. Then particle and antiparticle masses are equal by L10, no
+   matter value moves, and q₀ is unchanged. This changes how masses are read, so it is Carl's call.

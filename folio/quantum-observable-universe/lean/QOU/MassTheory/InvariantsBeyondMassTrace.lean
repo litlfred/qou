@@ -409,5 +409,86 @@ theorem mass2_reversed_meson (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
 
 end L9
 
+/-! ## L10: crossing reversal acts on the mass as `q ↦ q⁻¹` -/
+
+section L10
+
+variable {K : Type*} [Field K]
+
+/-- `σ₁, σ₂` on the `(2,1)` block of `H₃` (`σ` has eigenvalues `q, −q⁻¹`). -/
+def s1m (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 1, -q⁻¹]
+def s2m (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 1; 0, q]
+
+/-- The inverse of `σ` at `q` is `σ` at `q⁻¹`, on both generators. -/
+theorem s1m_mul_inv (q : K) (hq : q ≠ 0) : s1m q * s1m q⁻¹ = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [s1m, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    field_simp
+theorem s2m_mul_inv (q : K) (hq : q ≠ 0) : s2m q * s2m q⁻¹ = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [s2m, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    field_simp
+
+/-- Image of a three-strand word on the `(2,1)` block. -/
+def evalM (q : K) : Word → Matrix (Fin 2) (Fin 2) K
+  | [] => 1
+  | (i, s) :: w => (if i then (if s then s2m q else s2m q⁻¹)
+      else (if s then s1m q else s1m q⁻¹)) * evalM q w
+
+/-- Crossing reversal (the corpus antiparticle map, `def:antiparticle`). -/
+def mirror (w : Word) : Word := w.map (fun x => (x.1, !x.2))
+
+theorem evalM_mirror (q : K) (w : Word) : evalM q (mirror w) = evalM q⁻¹ w := by
+  induction w with
+  | nil => rfl
+  | cons x w ih =>
+    obtain ⟨i, s⟩ := x
+    cases i <;> cases s <;> simp_all [evalM, mirror]
+
+theorem writhe_mirror (w : Word) : writhe (mirror w) = -writhe w := by
+  induction w with
+  | nil => rfl
+  | cons x w ih =>
+    obtain ⟨i, s⟩ := x
+    cases s <;> simp_all [writhe, mirror] <;> ring
+
+/-- Convention-D weights (no `(1,1,1)` block). -/
+def y3 (q : K) : K := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
+def y21 (q : K) : K := q ^ 2 / (q ^ 2 + 1) ^ 2
+
+/-- Framing-corrected three-strand mass (`def:mass-identity`):
+`[2]³ q^{−2w} (y₃ q^w + y₂₁ tr ρ₍₂,₁₎(β))`, `w` the writhe. -/
+def mass3 (q : K) (w : Word) : K :=
+  (q + q⁻¹) ^ 3 * q ^ (-2 * writhe w) * (y3 q * q ^ writhe w + y21 q * (evalM q w).trace)
+
+theorem y3_inv (q : K) (hq : q ≠ 0) : y3 q⁻¹ = y3 q := by
+  simp only [y3]; field_simp; ring
+theorem y21_inv (q : K) (hq : q ≠ 0) : y21 q⁻¹ = y21 q := by
+  simp only [y21]; field_simp; ring
+
+/-- **L10.** For every three-strand word, the mass of its antiparticle (crossing reversal) is
+its own mass with `q` replaced by `q⁻¹`. -/
+theorem mass3_mirror (q : K) (hq : q ≠ 0) (w : Word) :
+    mass3 q (mirror w) = mass3 q⁻¹ w := by
+  simp only [mass3, evalM_mirror, writhe_mirror, y3_inv q hq, y21_inv q hq, inv_inv,
+    inv_zpow']
+  ring_nf
+
+/-- The electron word `σ₁σ₂σ₁`. -/
+def electronWord : Word := [(false, true), (true, true), (false, true)]
+
+/-- **L10, electron.** `m(e⁻) = (q²+1)(q⁴+1)/q⁶` and `m(e⁺) = (q²+1)(q⁴+1)`: the positron is
+`q⁶` times the electron. They agree only if `q⁶ = 1`. -/
+theorem mass3_electron (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    mass3 q electronWord = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 6 ∧
+    mass3 q (mirror electronWord) = (q ^ 2 + 1) * (q ^ 4 + 1) := by
+  constructor
+  · simp [mass3, electronWord, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two]
+    field_simp
+    ring
+  · simp [mass3, electronWord, mirror, evalM, writhe, s1m, s2m, y3, y21, Matrix.trace_fin_two]
+    field_simp
+    ring
+
+end L10
+
 end QOU.MassTheory.InvariantsBeyondMassTrace
 
