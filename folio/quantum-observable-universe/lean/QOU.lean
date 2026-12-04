@@ -504,6 +504,7 @@ import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
+import QOU.Transcendental.BraidKnotOctonion.BorromeanSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture

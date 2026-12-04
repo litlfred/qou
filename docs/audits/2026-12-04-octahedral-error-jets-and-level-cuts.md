@@ -237,3 +237,57 @@ Open: the remaining `O(N^{−1/2})` comes from comparing sums with integrals (th
 and the `+4`); Poisson summation (exponentially small error) and the quartic curvature
 term would bring the band to the formal series' `h/6 + O(h³)`. The odd Laplace terms
 vanish identically by step 2.
+
+## Sharp band for the Borromean sum (Lean, `BorromeanSharpBand.lean`, sorry-free)
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**Human statement** (`borromeanKashaev_band`). Let `N ≥ 48`, `h = π/N`, `G = Cl₂(π/2)`
+(Catalan's constant), and `⟨B⟩_N = Σ_l T_l` the Borromean Kashaev sum of
+`BorromeanVolume.lean`. Let `W` be a window with `l₀ + W + 1 ≤ N`, `N ≤ 2(l₀ − W) + 1`,
+`(τ + h)² < 2`, `τ + 2h ≤ π/2` (`τ = 2(W+1)h`, `l₀ = ⌊(3N−1)/4⌋`) and `L_W > 0`. Then
+
+    c_N − e_N + log(L_W/(√N/2)) ≤ log⟨B⟩_N − 4NG/π − (3/2) log N + 2 log 2
+                                ≤ c_N + e_N + log(U_N/(√N/2)),
+
+with `c_N = borCentre N`, `e_N = borPeakErr N`, `U_N = borUpper N`, `L_W = borLower N W`
+all closed-form (sines, cosines, logs, exponentials, square roots of `N`, `W`, `π`).
+`eightG_mem_borromean_sharp_cut` multiplies by `2π/N`: `8G` (two regular ideal
+octahedra) lies in an explicit interval of width `O(N^{−3/2})`.
+
+Proof steps:
+
+1. **Exact term identity.** `log T_l = 4 log g_l − log g_{2l+1−N} − 2 log N`
+   (the full product `∏_{j<N} 2 sin(jπ/N) = N`).
+2. **Exact step.** `log T_{l+1} − log T_l = 2φ(u_l)`, `u_l = (2l+2−N)h`,
+   `φ(u) = 4 log(2cos(u/2)) − log(2 sin u) − log(2 sin(u+h))`.
+3. **Derivative.** `−φ′(u) = 1/sin u + cos(u/2+h)/(cos(u/2) sin(u+h))` (two cotangent
+   identities). So `−φ′ ≥ 1` everywhere, `−φ′ ≥ 2 − 3h` for `u ≤ 2π/3`,
+   `−φ′ ≤ 2/(1 − (τ+h)²/2)` within `τ` of `π/2`, and `φ(π/2) = −log cos h ∈ [0, 1/cos h − 1]`.
+4. **Gaussian sums** on both sides of `l₀` (`u_{l₀} − π/2 ∈ [0, 3h/2]`), reusing
+   `GaussianSumBounds.lean`. The drift `φ(π/2) ≠ 0` costs the factor `e^{2ηN}`, `η = 1/cos h − 1`,
+   which is `1 + O(1/N)`.
+5. **Peak value** (`abs_log_borromeanPeak_sub_le`, `N ≥ 12`): Kashaev pins at `l₀` and
+   `i₀ = 2l₀+1−N`, Taylor of `Λ` at `3π/4` and at `π/2` (`Λ(π/2) = 0`). The linear terms
+   cancel exactly against `2θ₀ − θᵢ` offsets, leaving
+   `log T_{l₀} = 4NG/π + log N − log 2 + c_N ± e_N`, `e_N = O(1/N²)`.
+
+Numbers (`computations/probes/octahedral_level_cut/borromean_sharp_band_table.py`,
+`W` chosen to maximise the lower end; every constant as defined in Lean):
+
+| N | lower | true | upper | 8G cut width |
+|---|---|---|---|---|
+| 48 | −2.705 | 0.0347 | 1.381 | 5.3e−1 |
+| 128 | −0.848 | 0.0129 | 0.671 | 7.5e−2 |
+| 512 | −0.327 | 0.0032 | 0.322 | 8.0e−3 |
+| 2048 | −0.147 | 0.0008 | 0.168 | 9.6e−4 |
+| 8192 | −0.070 | 0.0002 | 0.086 | 1.2e−4 |
+
+The band holds on both sides from `N = 48`. The true value tracks `25h/48` from the
+formal series. For comparison the `BorromeanLevelCut` width is at least
+`(2π/N)·log N + (12π/N)·log 2` (`0.036` at `N = 2048`), so the sharp cut is about 37×
+tighter there and the ratio grows like `√N·log N`.
+
+Open: as for Whitehead, the remaining `O(N^{−1/2})` is sum-versus-integral (the `+4`,
+`−3` and the `N e^{−2hW′(W′+1)}` tail); Poisson summation and the cubic/quartic
+curvature terms would bring it to the series `25h/48 + 9h²/64 + …`.
