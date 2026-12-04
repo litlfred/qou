@@ -272,8 +272,16 @@ standard three, no `sorry`).
 | D5 | At a simplex-vertex basepoint, `S₄` acts on the tangent space as the tetrahedral group `T_d`. Maximal point stabilizers (`C₃ᵥ`, order 6) occur at the 4 vertex directions and the 4 face directions. These are **two different orbits, swapped by `u ↦ −u`** (`vtx_not_conj_neg`). So with this basepoint Bring distinguishes `u` from `−u`, the left-handed from the right-handed polarization line. The icosahedral picture cannot do this, because there every orbit is closed under `u ↦ −u`. | **Derived (Lean for the orbit step)**, given the basepoint rule |
 | D6 | Joining the two: the photon puts `u` on the Reeb axis `i`. Bring's maximal-stabilizer rule puts `u` on a vertex (or a face) direction of the basepoint tetrahedron. Making both hold is one condition on the identification: align the Reeb axis at the basepoint with a tetrahedral vertex. The photon's free `λ` is then a rotation about that axis, which the stabilizer `C₃ᵥ` cuts down to a finite set (rotations by `2π/3`, plus three mirror planes). | **Conditional** on two selection rules (simplex-vertex basepoint; maximal stabilizer for `u`) and on the corpus reading that Breit–Wheeler "perpendicular" means Hermitian orthogonal |
 
-Not derived, and the next step: (i) why the basepoint should be a simplex vertex rather than
-another orbit; (ii) whether vertex versus face carries a physical left/right asymmetry or is a
-labelling. Point (ii) is a red flag to check: the antipodal basepoint `−v` has the same
-stabilizer, and changing the identity from `v` to `−v` may swap the vertex and face orbits. If
-it does, D5 is a choice and not a prediction.
+**Red flag checked: D5 is a labelling, not a prediction.** The map `p ↦ −p` commutes with all of
+`S₅`, because it is the scalar `−1`. It carries the quaternion structure with identity `v` to the one
+with identity `−v`. On tangent spaces it is `w ↦ −w`, so it swaps vertex and face directions. Hence
+"`u` on a vertex" at basepoint `v` and "`u` on a face" at basepoint `−v` describe the same structure.
+What D5 does show is that **the global chirality bit is exactly the choice between the two
+`S₅`-orbits of basepoints**: the 5 simplex vertices `(1,1,1,1,−4)` or the 5 antivertices
+`(−1,−1,−1,−1,4)`. These are different `S₅`-orbits, and nothing in `S₅` exchanges them. So the
+bit moves from "which polarization line is left-handed" to "simplex or dual simplex". It is not
+fixed. (Derived.)
+
+Not derived, and the next step: why the basepoint should be a simplex vertex rather than another
+orbit, and whether anything outside `S₅` (the photon product, the Reeb orientation) prefers the
+simplex over its dual.
