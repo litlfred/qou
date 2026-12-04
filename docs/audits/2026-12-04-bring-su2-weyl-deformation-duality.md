@@ -307,3 +307,19 @@ orbit, with parabolic stabilizer, is the "most classical" orbit.
 
 Open: a source for the sign of b. Candidates: convention-D trace, hypercharge
 sign (`quaternion-conjugation-orientation`). Bean `qou-mdod` stays open.
+
+## Addendum 5 (2026-12-04): braids onto 2I, the deformed sign, the parameter Klein group
+
+All in `QOU/BringsSurface/BringBraidIcosahedral.lean`, lean-direct exit 0, standard axioms only.
+
+| # | Result | Label | Lean |
+|---|---|---|---|
+| F1 | Hecke character: σ ↦ q or −q⁻¹ (deformed sign) | Derived | `hecke_char_eigen` |
+| F2 | Every character of S₅ squares to 1 (U(1) angles 0, π only) | Derived | `perm_char_sq` |
+| F3 | S=[[1,1],[0,1]], T=[[1,0],[−1,1]] satisfy the braid relation over ℤ/5 | Derived | `braid_rel` |
+| F4 | a=−S, b=ST satisfy a⁵=b³=(ab)²=−1 | Derived | `icosa_rel` |
+| F5 | S, T generate SL(2,𝔽₅), of order 120 | Derived | `generates`, `card_SL` |
+| F6 | SL(2,𝔽₅) ≅ 2I, 2I/±1 ≅ A₅: chain B₃ ↠ 2I ⊂ SU(2), 2I ↠ A₅ ⊂ S₅ | Derived (classical, cited, not in Lean) | — |
+| F7 | conj ∘ inversion = inversion ∘ conj = bar; inversion fixes the unit circle | Derived | `inversion_comp_conj`, `conj_comp_inversion`, `inversion_fixed_iff` |
+| F8 | Unit circle: unitary braid reps (σ* = σ⁻¹); real line: self-adjoint (σ* = σ); the corpus's real q₀ sits on the second locus | Reading (Jones, Wenzl) | — |
+| F9 | The photon's B₃ at real q₀ uses the mod-5 map | Not established (image infinite at q₀) | — |
