@@ -2713,3 +2713,4 @@ import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Core.HeatKernelDividedPower
 import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
+import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
