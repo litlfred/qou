@@ -42,6 +42,24 @@ def passing_ks(q, kmax: int):
     return out
 
 
+def qint(x, n: int):
+    return sum(x ** i for i in range(n))
+
+
+def segment_L(x, a: int, c: int, X):
+    """Chapoton's q-Ehrhart polynomial of the segment [a, a+c] in base x, at the variable X
+    (Lean: QOU.MassTheory.QEhrhart.chapoton_segment, L([n]_x) = sum_{j=na}^{n(a+c)} x^j)."""
+    y = 1 + (x - 1) * X
+    return y ** a * (1 + x * X * sum(y ** i for i in range(c)))
+
+
+def k_factor(q, n: int):
+    """Single-strand k factor for k = 3k', k' in [1, n] (valid while 3 | k is the rule, k <= 22 at q0):
+    sum_{k'=1}^n q^-6k' = L_{[0,1]}([n]_x) - 1 with x = q^-6 (Chapoton segment case)."""
+    x = q ** -6
+    return segment_L(x, 0, 1, qint(x, n)) - 1
+
+
 def z_capped(q, kmax: int, mmax: int, exceptions=()):
     """Z = (sum_{k allowed, k<=kmax} q^-2k)^3 * sum_{m0 m1 even, m<=mmax} q^-4(m0+m1) + sum_exc q^-cost.
     Valid where the joint reading-3 constraint factorises (verified for kmax <= 12, mmax <= 4 with the
@@ -77,5 +95,7 @@ if __name__ == "__main__":
     exc = [s for s in w["feasible"] if (s[3] * s[4]) % 2 == 1]
     out["z_product_formula_equals_enumeration_k12_m4"] = (z_capped(q0, 12, 4, exc) == Zenum)
     out["exceptions"] = exc
+    out["chapoton_k_factor_equals_direct_sum_n_le_7"] = all(
+        k_factor(q0, n) == sum(q0 ** (-6 * j) for j in range(1, n + 1)) for n in range(1, 8))
     print(json.dumps(out, indent=1))
     (Path(__file__).parent / "reading3_closed_form.witness.json").write_text(json.dumps(out, indent=1) + "\n")
