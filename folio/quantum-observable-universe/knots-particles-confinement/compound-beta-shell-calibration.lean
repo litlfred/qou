@@ -26,17 +26,21 @@ namespace QOU.BraidKnot
 structure CompoundBetaChain (K : Type*) where
   A_magic : ℕ
   chain_Q_MeV : List K           -- Q-values along the chain
+  /-- The calibration energy `E_0` in MeV: a **named empirical input** (reference value
+  0.782 MeV, the measured neutron β-decay energy), supplied with the data and never
+  fixed inside a proof. -/
+  E_0_MeV : K
   is_magic_crossing : List Bool  -- whether each step crosses the shell
 
-/-- The reference E_0 is exactly `782/1000` MeV (an exact rational, read in any field). -/
-def CompoundBetaChain.reference_E_0_MeV {K : Type*} [Field K] (_ : CompoundBetaChain K) : K :=
-  782 / 1000
+/-- The reference `E_0` of a chain: its named empirical input `E_0_MeV`. -/
+def CompoundBetaChain.reference_E_0_MeV {K : Type*} (chain : CompoundBetaChain K) : K :=
+  chain.E_0_MeV
 
 
 /-! Both formulas below were `theorem … : ∃ x : Float, x = <rhs> := ⟨_, rfl⟩`
     until 2026-08-21, which asserted nothing; they are `def`s. Since 2026-12-04
-    (bean qou-sdx11) they are stated over any field `K` instead of `Float`, so
-    `ring` and exact rationals apply. -/
+    (bean qou-sdx11) they are stated over any field `K` instead of `Float`, and
+    `E_0` is a named input of the chain rather than a typed-in `0.782`. -/
 
 /-- The Q-value of a magic-crossing β-decay:
     `Q_beta = E_0 * (|tr_M(parent)| - |tr_M(daughter)| - |tr_M(e^- + \bar\nu)|)`.
@@ -55,10 +59,10 @@ def compoundBetaYTarget {K : Type*} [Field K]
     (chain.reference_E_0_MeV * (chain.A_magic : K))
 
 /-- **Single-calibration framework invariant.**
-    The framework uses only E_0 = 0.782 MeV as archimedean input. -/
+    The framework's one archimedean input is the chain's named `E_0`. -/
 -- Ref: [leitner2026] prop:compound-beta-shell-calibration
-theorem single_calibration_framework {K : Type*} [Field K] (chain : CompoundBetaChain K) :
-    chain.reference_E_0_MeV = (782 / 1000 : K) := by
+theorem single_calibration_framework {K : Type*} (chain : CompoundBetaChain K) :
+    chain.reference_E_0_MeV = chain.E_0_MeV := by
   rfl
 
 end QOU.BraidKnot
