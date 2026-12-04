@@ -427,5 +427,56 @@
   "cells_within_10pct": 0,
   "chance_at_least_one_within_10pct": "0.462615",
   "note": "Readings only."
+ },
+ "round11": {
+  "preregistration": "docs/audits/2026-12-04-c9-lambda-round11-thermodynamic-anchor-preregistration.md",
+  "targets": {
+   "R1_Lambda_over_me": "7.33648655133960969143168451552",
+   "R2_Lambda_over_me": "0.97199276444815564773295121228",
+   "R1_lnD": "0.136305027345467492798327419005",
+   "R2_lnD": "1.02881424283826364637826891549"
+  },
+  "states": {
+   "spin_half": {
+    "Z": "2.01089686670712229975249197809",
+    "mean_energy": "-0.0108476483939581462697052195151",
+    "entropy": "0.687733176500215729768657507926",
+    "check_S_eq_lnZ_plus_E": "1.33638235504609782307026823358e-51",
+    "E_R1_rel_err_pct": "1156.5399",
+    "E_R2_rel_err_pct": "9384.2145",
+    "E_Lambda_over_me": "92.1858787898189616513354339114",
+    "S_R1_rel_err_pct": "-80.180536",
+    "S_R2_rel_err_pct": "49.594971",
+    "S_Lambda_over_me": "1.45405228971047947929835669135"
+   },
+   "full_3strand": {
+    "Z": "8.13147614462218576126555274528",
+    "mean_energy": "-0.0325429451818744388091156585452",
+    "entropy": "2.06319952950064718930597252378",
+    "check_S_eq_lnZ_plus_E": "0.0",
+    "E_R1_rel_err_pct": "318.84662",
+    "E_R2_rel_err_pct": "3061.4048",
+    "E_Lambda_over_me": "30.7286262632729872171118113038",
+    "S_R1_rel_err_pct": "-93.393512",
+    "S_R2_rel_err_pct": "-50.13501",
+    "S_Lambda_over_me": "0.484684096570159826432785563782"
+   },
+   "spin_three_half": {
+    "Z": "4.1096824112079411617605687891",
+    "mean_energy": "-0.0537742715802950267195137544702",
+    "entropy": "1.35957148173001725214374615558",
+    "check_S_eq_lnZ_plus_E": "0.0",
+    "E_R1_rel_err_pct": "153.47629",
+    "E_R2_rel_err_pct": "1813.2091",
+    "E_Lambda_over_me": "18.5962537587666493549238282301",
+    "S_R1_rel_err_pct": "-89.974413",
+    "S_R2_rel_err_pct": "-24.328051",
+    "S_Lambda_over_me": "0.735525872260521051523691366257"
+   }
+  },
+  "cells": 12,
+  "cells_within_10pct": 0,
+  "chance_at_least_one_within_10pct": "0.285319",
+  "note": "Readings only."
  }
 }

@@ -328,6 +328,40 @@ def main():
         "chance_at_least_one_within_10pct": fmt(1 - (1 - p1) ** len(errs), 6),
         "note": "Readings only.",
     }
+    # ---- round 11: thermodynamic anchor quantities of the K-weighted Gibbs state ----
+    states = {
+        "spin_half": [(1, 1, 0), (1, 1, 1)],                 # (n, mult, u) on 1 strand
+        "full_3strand": [(3, 1, 0), (3, 3, 1), (3, 3, 2), (3, 1, 3)],
+        "spin_three_half": [(3, 1, 0), (3, 1, 1), (3, 1, 2), (3, 1, 3)],
+    }
+    r11 = {}
+    errs11 = []
+    for name, lev in states.items():
+        w = [(m, q ** (2 * u - n), -(2 * u - n) * lnq) for n, m, u in lev]
+        Zs = mp.fsum(m * x for m, x, _ in w)
+        E = mp.fsum(m * x * h for m, x, h in w) / Zs
+        S = -mp.fsum(m * (x / Zs) * mp.log(x / Zs) for m, x, _ in w)
+        cell = {"Z": fmt(Zs), "mean_energy": fmt(E), "entropy": fmt(S),
+                "check_S_eq_lnZ_plus_E": fmt(S - (mp.log(Zs) + E))}
+        for qn, val in (("E", abs(E)), ("S", S)):
+            lam_x = me / val
+            for rn, rel in (("R1", release_R1), ("R2", release_R2)):
+                e = 100 * (lam_x * rel / qb_exp - 1)
+                errs11.append(e)
+                cell[qn + "_" + rn + "_rel_err_pct"] = fmt(e, 8)
+            cell[qn + "_Lambda_over_me"] = fmt(lam_x / me)
+        r11[name] = cell
+    ratios11 = [1 + e / 100 for e in errs11 if e > -100]
+    p11 = min(1, (mp.log(mp.mpf("1.1")) - mp.log(mp.mpf("0.9"))) / (mp.log(max(ratios11)) - mp.log(min(ratios11))))
+    res["round11"] = {
+        "preregistration": "docs/audits/2026-12-04-c9-lambda-round11-thermodynamic-anchor-preregistration.md",
+        "targets": {"R1_Lambda_over_me": fmt(qb_exp / (me * release_R1)), "R2_Lambda_over_me": fmt(qb_exp / (me * release_R2)), "R1_lnD": fmt(me * release_R1 / qb_exp), "R2_lnD": fmt(me * release_R2 / qb_exp)},
+        "states": r11,
+        "cells": len(errs11),
+        "cells_within_10pct": sum(1 for e in errs11 if abs(e) < 10),
+        "chance_at_least_one_within_10pct": fmt(1 - (1 - p11) ** len(errs11), 6),
+        "note": "Readings only.",
+    }
     out = _HERE.with_name("qbeta-c9-lambda-release-rule.witness.json")
     atomic_write_json(out, res, indent=1)
     print(out)
@@ -341,6 +375,7 @@ def main():
     print("round8", res["round8"])
     print("round9", res["round9"])
     print("round10", res["round10"])
+    print("round11", res["round11"])
     print("within10", res["round7"]["selection_check"]["cells_within_10pct"])
 
 
