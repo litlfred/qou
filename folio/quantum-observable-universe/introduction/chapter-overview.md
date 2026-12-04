@@ -23,11 +23,32 @@ where $\psi^{\ast} = \int_A \circ S(\psi)$ is the adjoint section. The Lagrangia
 $$
   \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q),
 $$
-and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The action is stated to split into three terms, each a scalar in $R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ ([canonical action](#prop:qou-canonical-action)):
+and every categorical action arises in this way, as the trace of a single Lagrangian endomorphism. The [canonical action](#prop:qou-canonical-action) adds one summand built from the Frobenius form, since no power of $\mathcal{D}_\nabla$ depends on $\int_A$ ([powers of the Dirac operator](#prop:dirac-power-expansion)):
 $$
-  \mathfrak{S}_q = \underbrace{\textstyle\mathrm{tr}\bigl(q \cdot R_{\int}\bigr)}_{\text{curvature of } \int_A} + \underbrace{\textstyle\int_A \mathrm{tr}_A\bigl( F_\nabla \wedge_q \star_q F_\nabla \bigr)}_{\text{curvature of } \nabla} + \underbrace{\textstyle\int_A S(\psi)\cdot\mathcal{D}_\nabla\psi}_{\text{coupling of the state } \psi}.
+  \mathfrak{S}_q = \mathrm{tr}(\mathcal{L}_q) + \mathrm{tr}\bigl(q \cdot R_{\int}\bigr) = \underbrace{\textstyle\mathrm{tr}\bigl(q \cdot R_{\int}\bigr)}_{\text{curvature of } \int_A} + \underbrace{\textstyle\mathrm{tr}\bigl(\mathcal{D}_\nabla^{2}\bigr)}_{\text{linear in the curvature of } \nabla} + \underbrace{\textstyle\int_A S(\psi)\cdot\mathcal{D}_\nabla\psi}_{\text{coupling of the state } \psi} \;\in R.
 $$
-Here $R_{\int} \in \mathrm{End}_{\mathbf{C}}(A)$ is the **Frobenius–Ricci endomorphism**, the curvature of the Frobenius form $\int_A \colon A \to \mathbf{1}$; $F_\nabla = \nabla \circ \nabla \colon A \to A \otimes \Omega^2(A)$ is the curvature of the connection; and the third term is the Frobenius pairing of the state $\psi \colon \mathbf{1} \to A$ with $\mathcal{D}_\nabla\psi$, the trace of the rank-one endomorphism $\mathcal{D}_\nabla \circ \psi \circ \psi^{\ast}$. Read physically, the three terms are the gravity term, the Yang–Mills term and the matter term. The gravity reading is a [named choice](#sec:introduction-named-choices) (N28): it needs a rank-four frame that the axioms do not supply. The Yang–Mills reading needs the product $\wedge_q$, which is not yet defined. The split itself is stated, not proved: expanding the Dirac operator gives $\mathcal{D}_\nabla^{2} = q^{-2}\nabla^2 + q^{-1}\hbar_q(\nabla\,\iota_\xi\nabla + \iota_\xi\nabla\,\nabla) + \hbar_q^{2}(\iota_\xi\nabla)^2$ with $\hbar_q = 1 - q^{-1}$, in which the connection curvature enters linearly and $R_{\int}$ does not enter ([powers of the Dirac operator](#prop:dirac-power-expansion)). Varying $\mathfrak{S}_q$ in $\nabla$ gives a Yang–Mills-type equation, and varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$; the Einstein-type equation is taken as a hypothesis ([variational equations](#prop:variational-equations)).
+
+**Where each object lives.** Every symbol in the action is a morphism or an object of the rigid braided monoidal category $\mathbf{C}$, or a scalar in its ground ring.
+
+| Symbol | What it is | Where it lives |
+|---|---|---|
+| $\mathbf{1}$ | the monoidal unit | an object of $\mathbf{C}$ |
+| $R = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ | the ground ring (commutative) | scalars |
+| $A$ | the [Frobenius--Hopf aether](#def:frobenius-hopf-aether): an algebra with product $\mu$, unit $\eta$ and antipode $S$ | an object of $\mathbf{C}$ |
+| $q$ | the [aether parameter](#def:aether-parameter) | $R$ |
+| $\int_A$ | the Frobenius form | a morphism $A \to \mathbf{1}$ |
+| $\psi$ | the state | a morphism $\mathbf{1} \to A$ |
+| $S$ | the antipode, so $S(\psi) = S \circ \psi$ | a morphism $A \to A$ |
+| $\nabla$ | the connection | a morphism $A \to A \otimes \Omega^1(A)$, read through its representative in $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $\xi$ | the [Reeb derivation](#def:categorical-reeb-derivation) $\varphi - \mathrm{id}_A$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $\iota_\xi\nabla$ | $\nabla$ contracted with $\xi$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $\mathcal{D}_\nabla$ | the [Dirac operator](#def:categorical-dirac-operator) $q^{-1}\nabla + (1-q^{-1})\,\iota_\xi\nabla$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $\mathcal{L}_q$ | the [Lagrangian](#def:categorical-lagrangian) $\mathcal{D}_\nabla^2 + \psi^* \otimes \mathcal{D}_\nabla\psi$, with $\psi^* = \int_A \circ \mu \circ (S(\psi) \otimes \mathrm{id}_A) \colon A \to \mathbf{1}$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $R_{\int}$ | the Frobenius--Ricci endomorphism, the curvature of $\int_A$ | $\mathrm{End}_{\mathbf{C}}(A)$ |
+| $\mathrm{tr}$ | the categorical trace $\mathrm{ev}_A \circ \mathrm{swap} \circ (- \otimes \mathrm{id}_{A^\vee}) \circ \mathrm{coev}_A$ | a map $\mathrm{End}_{\mathbf{C}}(A) \to R$ |
+| $\mathfrak{S}_q$ | the action | $R$ |
+
+The third term is the trace of the rank-one endomorphism $\mathcal{D}_\nabla \circ \psi \circ \psi^{*}$. The middle term expands as $\mathrm{tr}(\mathcal{D}_\nabla^{2}) = q^{-2}\,\mathrm{tr}(\nabla^2) + 2q^{-1}\hbar_q\,\mathrm{tr}(\nabla\,\iota_\xi\nabla) + \hbar_q^{2}\,\mathrm{tr}\bigl((\iota_\xi\nabla)^2\bigr)$ with $\hbar_q = 1 - q^{-1}$: the curvature of the connection enters linearly, and a Yang–Mills term quadratic in it first appears in $\mathrm{tr}(\mathcal{D}_\nabla^{4})$. Read physically, the first term is the gravity term and the third the matter term. The gravity reading is a [named choice](#sec:introduction-named-choices) (N28): it needs a rank-four frame that the axioms do not supply. Varying $\mathfrak{S}_q$ in $\nabla$ gives a Yang–Mills-type equation, and varying in $\psi$ gives the transport equation $\mathcal{D}_\nabla\psi = 0$; the Einstein-type equation is taken as a hypothesis ([variational equations](#prop:variational-equations)).
 
 [*Models of QOUs*](#chap:models-qou) examines concrete archimedean, $p$-adic, and finite-field realisations. The archimedean model maps directly to physical reality; non-archimedean models supply arithmetic analogues. This establishes the genus-four state space—:refterm[Bring's surface]{#brings-surface}.
 
