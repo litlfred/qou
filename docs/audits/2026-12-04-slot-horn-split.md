@@ -47,3 +47,26 @@ At q₀ the area bound alone is loose for large `n` (ratio 118 at n = 20, 6·10�
 carries a cubic exponent `≈ −s² n³/18` (`s = log q₀ ≈ 0.104`). So for the slot the volume part is not a
 small correction; the certified tail uses the exact ratio, and the horn split supplies the structure
 (area = divided powers, volume = even-zeta jet), not the tail itself.
+
+## Algebraic repacking (Carl, 19:36Z: "track area/vol around π, what Q̄ fills in for volume, how to pack volume")
+
+`QOU/Core/HornAlgebraicRepack.lean` (any commutative ring, unit `q`, no ℝ):
+
+| Theorem | Statement |
+|---|---|
+| `S_eval_mul_sub` | `S_n(q + q⁻¹)(q − q⁻¹) = q^{n+1} − q^{−(n+1)}` (Mathlib Vieta–Fibonacci `S`) |
+| `prod_sub_inv_pow_eq` | `∏_{j≤k}(q^j − q^{−j}) = (q − q⁻¹)ᵏ ∏ ⟨j⟩`, `⟨j⟩ = S_{j−1}(q + q⁻¹)` |
+| `prod_sub_inv_pow_eq_area_mul_volume` | `= ((q − q⁻¹)ᵏ k!) · ∏ ⟨j⟩/j` |
+| `volume_at_classical` | `∏ S_{j−1}(2) = k!` |
+| `qPochSelf_sq_eq`, `slotCoeff_eq_area_volume` | `e_n = p^{n²−Σj}/(hⁿ ∏⟨j⟩)`, `h = q − q⁻¹` |
+
+`QOU/Transcendental/MassTheory/HornRepackReal.lean`: `prod_two_sin_eq` (`∏ 2 sin(jh) = (2 sin h)ᵏ ∏ S_{j−1}(2 cos h)`),
+`prod_two_sinh_eq`, `isIntegral_volume_factor` and `isIntegral_area_base` (at `h = rπ` both horn pieces are
+algebraic integers, via Mathlib's Niven integrality of `2 cos(rπ)`).
+
+Reading: at a finite level both pieces are in Q̄ (algebraic integers); `π` enters only when the area is renormalised
+from `2 sin h` to `2h`. In the `h`-variable the volume is `Σ cₙ(j^{2n} − 1)h^{2n}` with `cₙ = −ζ(2n)/(nπ^{2n})`
+rational (`−1/6, −1/180, −1/2835`); numerically at N = 50, k = 20 the jet error goes 7e−2 (1 order) → 5e−12 (12 orders).
+The weight-two period appears only after packing all orders. Same identity at real `q`: area `hᵏ`, volume the quantum factorial.
+
+Lean env note: `Mathlib/NumberTheory/Niven.olean` was missing from the lake cache; built locally.
