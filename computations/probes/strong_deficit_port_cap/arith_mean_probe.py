@@ -19,7 +19,7 @@ rows = [(int(e["Z"]), int(e["N"]), mp.mpf(str(e["binding_energy_total_keV"])) / 
 ev = TB.TetrahedralSimplicialEvaluator(q_at(85), mp.mpf(str(M_E_MEV)), mp.mpf(s["m_p_pred_MeV"]), max_a=430)
 out = []
 for Z, N, Bame in rows:
-    st = ev.evaluate(Z, N)["b_strong_MeV"]; C = mp.mpf(coulomb_energy_mev(Z, Z + N))
+    st = ev.evaluate(Z, N)["b_strong_MeV"]; C = mp.mpf(coulomb_energy_mev(Z, Z + N, cell="one"))
     out.append({"A": Z + N, "B": st - C, "Bame": Bame})
 r = {"all": S.stats(out, "B")}
 for lo, hi in [(2, 16), (17, 56), (57, 150), (151, 400)]:

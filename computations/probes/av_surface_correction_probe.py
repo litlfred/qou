@@ -92,7 +92,7 @@ def main() -> int:
         if not t:
             continue
         B = t[0]
-        E_C = float(coulomb_energy_mev(Z, A))
+        E_C = float(coulomb_energy_mev(Z, A, cell="one"))
         resid = a_V * A - E_C - B          # what a surface term would have to absorb
         a_S = resid / A ** (2.0 / 3.0)     # EXTRACTED, one free parameter
         rows.append({"name": name, "Z": Z, "N": N, "A": A, "B": B, "B_per_A": B / A,
