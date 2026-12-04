@@ -7,6 +7,7 @@ import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.Algebra.Group.Opposite
 import MathlibExt.KummerAdams
 import Mathlib.RingTheory.DividedPowers.RatAlgebra
+import Mathlib.RingTheory.PowerSeries.WellKnown
 
 /-!
 # The `SL₂(ℤ)` divided-power tower and the Eisenstein period cocycle
@@ -38,18 +39,20 @@ cocycle coordinate by coordinate, and the cocycle lives in the profinite tower
   `eval_subst`). Its Laurent terms force a module with poles: `FnMod = Fn / lineSupp`
   (functions modulo those supported on finitely many rational lines), `modSlash`.
 * `eisF_add_slash_S`: **`F_k | (1 + S) = 0` for every even `k ≥ 4`** (proved in general).
-* `EisensteinURel k`: `F_k | (1 + U + U²) = 0` as rational functions. **Proved for
-  `k = 4, 6, 8, 10, 12`** (`eisensteinURel_le_twelve`, exact computation);
-  **the general case is the named cited Prop `EisensteinPeriodRelations`** (Zagier 1991,
-  Kohnen–Zagier 1984), not proved here.
+* `EisensteinURel k`: `F_k | (1 + U + U²) = 0` as rational functions. **Proved for every
+  even `k ≥ 4`** (`eisensteinURel`, `eisensteinPeriodRelations`; Zagier 1991, Kohnen–Zagier
+  1984). The proof is one identity of formal power series: with `β(t) = t/(eᵗ − 1)` and
+  `a + b + c = 0`, multiplying `e^{at} e^{bt} e^{ct} = 1` by `β(at) β(bt) β(ct)` and using
+  `β(zt)(e^{zt} − 1) = zt` gives `beta_three_term`; its degree-`(k+1)` coefficient is the cyclic
+  identity `a G_k(b, c) + b G_k(c, a) + c G_k(a, b) = 0` (`eisG_cyclic`), because `B_{k−1} = 0`.
+  The cases `k ≤ 12` are also checked by exact computation (`eisensteinURel_le_twelve`).
 * `Gbar = ⟨s, u | s⁴, s² = u³⟩` with `rho : Gbar →* SL₂(ℤ)` (`s ↦ S`, `u ↦ U`). That `rho` is
   an isomorphism is classical (Serre, *Trees*) and is **not** formalised or used.
   `cocycleOf`: a cocycle from generator values satisfying the period relations, built as a
   homomorphism into affine maps; `isCocycle_cocycleOf` uses the `IsCocycle` API of
   `MathlibExt.QuantumModularCocycle`.
 * `eisCocycle`, `eisCocycle_spec`: the cocycle with `h(s) = h(u) = F_k` and `h(T) = 0`
-  (parabolic at `∞`); `eisCocycle_exists_le_twelve` unconditionally for `k ≤ 12`,
-  `eisCocycle_exists_of_periodRelations` for all `k` under the cited Prop.
+  (parabolic at `∞`); `eisCocycle_exists`: **unconditionally for every even `k ≥ 4`**.
 
 **Denominators.**
 * `eisCoeff_eq_dpCoeff`: the divided-power coordinates of the polynomial part of `F_k` are
@@ -716,12 +719,13 @@ theorem eisF_add_slash_S {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) :
 def EisensteinURel (k : ℕ) : Prop :=
   eisF k + fslash Umat (eisF k) + fslash Umat (fslash Umat (eisF k)) ∈ lineSupp
 
-/-- **Named cited result (not proved here in general).** For every even `k ≥ 4` the rational
+/-- **The second period relation for all even weights.** For every even `k ≥ 4` the rational
 Eisenstein period function satisfies `F_k | (1 + U + U²) = 0` as a rational function.
 Reference: D. Zagier, *Periods of modular forms and Jacobi theta functions*, Invent. Math. 104
 (1991) 449–465 (period function of `G_k`); W. Kohnen, D. Zagier, *Modular forms with rational
-periods*, in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249. Proved below for
-`k ≤ 12` by computation. -/
+periods*, in *Modular Forms* (Durham 1983), Ellis Horwood (1984) 197–249. **Proved below**
+(`eisensteinPeriodRelations`) from the Bernoulli generating series; `k ≤ 12` also by exact
+computation. -/
 def EisensteinPeriodRelations : Prop := ∀ k, 4 ≤ k → Even k → EisensteinURel k
 
 /-- Shared reduction: it suffices to check the identity at points off the three lines. -/
@@ -831,6 +835,105 @@ theorem eisensteinURel_le_twelve {k : ℕ} (hk4 : 4 ≤ k) (hk12 : k ≤ 12) (hk
   exacts [eisensteinURel_four, eisensteinURel_six, eisensteinURel_eight, eisensteinURel_ten,
     eisensteinURel_twelve]
 
+/-! ### The second period relation for every even `k ≥ 4` -/
+
+section AllWeights
+
+open PowerSeries
+
+/-- The Bernoulli generating series `β(t) = t/(eᵗ − 1) = Σ B_n t^{[n]}` over `ℚ`. -/
+noncomputable abbrev betaQ : PowerSeries ℚ := bernoulliPowerSeries ℚ
+
+lemma coeff_betaQ (n : ℕ) : coeff n betaQ = bernoulli n * dpQ.dpow n 1 := by
+  rw [show betaQ = bernoulliPowerSeries ℚ from rfl, bernoulliPowerSeries, coeff_mk,
+    Algebra.algebraMap_self_apply,
+    dpQ_one_eq (c := ((n.factorial : ℚ))⁻¹)
+      (mul_inv_cancel₀ (Nat.cast_ne_zero.2 n.factorial_ne_zero)), div_eq_mul_inv]
+
+/-- The degree-`k` coefficient of `β(bt) β(ct)` is `G_k(b, c)`. -/
+lemma coeff_rescale_betaQ_mul (k : ℕ) (b c : ℚ) :
+    coeff k (rescale b betaQ * rescale c betaQ) = eisG k (b, c) := by
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, eisG]
+  refine sum_congr rfl fun n _ => ?_
+  simp only [coeff_rescale, coeff_betaQ, eisCoeff]
+  ring
+
+/-- **The three-term identity for `β`.** For `a + b + c = 0`,
+`t·Σ a β(bt)β(ct) + t²·Σ a b β(ct) + abc t³ = 0` in `ℚ⟦t⟧`: it is `β(at)β(bt)β(ct)` times
+`e^{at} e^{bt} e^{ct} − 1 = 0`, using `β(zt)(e^{zt} − 1) = zt`. -/
+lemma beta_three_term (a b c : ℚ) (habc : a + b + c = 0) :
+    X * (C a * (rescale b betaQ * rescale c betaQ) + C b * (rescale c betaQ * rescale a betaQ) +
+        C c * (rescale a betaQ * rescale b betaQ)) +
+      X ^ 2 * (C a * C b * rescale c betaQ + C b * C c * rescale a betaQ +
+        C c * C a * rescale b betaQ) +
+      X ^ 3 * (C a * C b * C c) = (0 : PowerSeries ℚ) := by
+  have hβ : ∀ z : ℚ, rescale z betaQ * (rescale z (exp ℚ) - 1) = C z * X := by
+    intro z
+    have := congrArg (rescale z) (bernoulliPowerSeries_mul_exp_sub_one ℚ)
+    rwa [map_mul, map_sub, map_one, rescale_X] at this
+  have hexp : rescale a (exp ℚ) * rescale b (exp ℚ) * rescale c (exp ℚ) = 1 := by
+    rw [exp_mul_exp_eq_exp_add, exp_mul_exp_eq_exp_add, habc, rescale_zero]
+    simp
+  have ha := hβ a
+  have hb := hβ b
+  have hc := hβ c
+  linear_combination (rescale a betaQ * rescale b betaQ * rescale c betaQ) * hexp
+    - (rescale b betaQ * rescale c betaQ + rescale b betaQ * (rescale b (exp ℚ) - 1) * rescale c betaQ
+        + C c * X * rescale b betaQ
+        + rescale b betaQ * (rescale b (exp ℚ) - 1) * (rescale c betaQ * (rescale c (exp ℚ) - 1))) * ha
+    - (rescale c betaQ * rescale a betaQ + C a * X * rescale c betaQ
+        + rescale c betaQ * (rescale c (exp ℚ) - 1) * rescale a betaQ
+        + C a * X * (rescale c betaQ * (rescale c (exp ℚ) - 1))) * hb
+    - (rescale a betaQ * rescale b betaQ + C b * X * rescale a betaQ
+        + rescale a betaQ * (rescale a (exp ℚ) - 1) * rescale b betaQ + C a * X * (C b * X)) * hc
+
+lemma bernoulli_pred_eq_zero {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) : bernoulli (k - 1) = 0 := by
+  have hodd : Odd (k - 1) := by obtain ⟨j, rfl⟩ := hk; exact ⟨j - 1, by omega⟩
+  rw [bernoulli_eq_bernoulli'_of_ne_one (by omega), bernoulli'_odd_eq_zero hodd (by omega)]
+
+/-- **The cyclic identity** `a G_k(b, c) + b G_k(c, a) + c G_k(a, b) = 0` for `a + b + c = 0`
+and every even `k ≥ 4`: the degree-`(k+1)` coefficient of `beta_three_term`. -/
+theorem eisG_cyclic {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) (a b c : ℚ) (habc : a + b + c = 0) :
+    a * eisG k (b, c) + b * eisG k (c, a) + c * eisG k (a, b) = 0 := by
+  have h := congrArg (coeff (k + 1)) (beta_three_term a b c habc)
+  have hB := bernoulli_pred_eq_zero hk hk4
+  simp only [map_add, map_zero, coeff_succ_X_mul, coeff_X_pow_mul', mul_assoc, coeff_C_mul,
+    coeff_rescale_betaQ_mul, coeff_rescale, coeff_betaQ, coeff_C,
+    show 2 ≤ k + 1 by omega, show 3 ≤ k + 1 by omega, if_true,
+    show k + 1 - 2 = k - 1 by omega, hB, show k + 1 - 3 ≠ 0 by omega, if_false] at h
+  linear_combination h
+
+lemma eisG_neg_fst {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) (a b : ℚ) :
+    eisG k (-a, b) = eisG k (a, b) := by
+  refine sum_congr rfl fun n hn => ?_
+  have hnk : n ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hn)
+  rcases Nat.even_or_odd n with he | ho
+  · simp [he.neg_pow]
+  · simp [eisCoeff, bernoulli_mul_eq_zero_of_odd hk hk4 hnk ho]
+
+lemma eisG_neg_snd {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) (a b : ℚ) :
+    eisG k (a, -b) = eisG k (a, b) := by
+  refine sum_congr rfl fun n hn => ?_
+  have hnk : n ≤ k := Nat.lt_succ_iff.mp (mem_range.mp hn)
+  rcases Nat.even_or_odd n with he | ho
+  · have : Even (k - n) := (Nat.even_sub hnk).2 (iff_of_true hk he)
+    simp [this.neg_pow]
+  · simp [eisCoeff, bernoulli_mul_eq_zero_of_odd hk hk4 hnk ho]
+
+/-- **The second period relation for every even `k ≥ 4`** (Zagier 1991; Kohnen–Zagier 1984),
+proved: `F_k | (1 + U + U²) = 0` as rational functions. -/
+theorem eisensteinURel {k : ℕ} (hk4 : 4 ≤ k) (hk : Even k) : EisensteinURel k := by
+  refine eisensteinURel_of_cleared fun x y => ?_
+  have h := eisG_cyclic hk hk4 (x - y) (-x) y (by ring)
+  rw [eisG_neg_fst hk hk4, eisG_neg_snd hk hk4] at h
+  rw [show eisG k (-y, x - y) = eisG k (y, x - y) from eisG_neg_fst hk hk4 y (x - y)]
+  linear_combination h
+
+theorem eisensteinPeriodRelations : EisensteinPeriodRelations :=
+  fun _ hk4 hk => eisensteinURel hk4 hk
+
+end AllWeights
+
 /-! ## The Eisenstein cocycle -/
 
 lemma eisF_mk_S {k : ℕ} (hk : Even k) (hk4 : 4 ≤ k) :
@@ -864,7 +967,16 @@ theorem eisCocycle_exists_le_twelve {k : ℕ} (hk4 : 4 ≤ k) (hk12 : k ≤ 12) 
       h (PresentedGroup.of Gen.u * (PresentedGroup.of Gen.s)⁻¹) = 0 :=
   ⟨_, eisCocycle_spec k hke hk4 (eisensteinURel_le_twelve hk4 hk12 hke)⟩
 
-/-- For every even `k ≥ 4`, conditional on the cited period relations. -/
+/-- **The Eisenstein cocycle exists for every even `k ≥ 4`**, unconditionally. -/
+theorem eisCocycle_exists {k : ℕ} (hk4 : 4 ≤ k) (hke : Even k) :
+    ∃ h : Gbar → FnMod, IsCocycle (slashComap modSlash rho) h ∧
+      h (PresentedGroup.of Gen.s) = (eisF k : FnMod) ∧
+      h (PresentedGroup.of Gen.u) = (eisF k : FnMod) ∧
+      h (PresentedGroup.of Gen.u * (PresentedGroup.of Gen.s)⁻¹) = 0 :=
+  ⟨_, eisCocycle_spec k hke hk4 (eisensteinURel hk4 hke)⟩
+
+/-- For every even `k ≥ 4`, from `EisensteinPeriodRelations` (now a theorem,
+`eisensteinPeriodRelations`; kept for its earlier callers). -/
 theorem eisCocycle_exists_of_periodRelations (hPR : EisensteinPeriodRelations) {k : ℕ}
     (hk4 : 4 ≤ k) (hke : Even k) :
     ∃ h : Gbar → FnMod, IsCocycle (slashComap modSlash rho) h ∧
