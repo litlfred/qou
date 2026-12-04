@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-04T07:53:54Z
-updated_at: 2026-12-04T10:00:00Z
+updated_at: 2026-12-04T15:50:00Z
 ---
 
 E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.
@@ -19,3 +19,5 @@ Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12
 2026-12-04T13:25Z: T4 (PR #11275). The pole of E0 cancels the order-1 zero of the weak amplitude ε at q=1. So Q_β/m_e → −3/4: the pole belongs to the decay, not the electron. The pole order is forced; g=q is still a choice. With the free-electron unit, Q_β → 0 (−92.7 % at q0). Next: the U-1 content PR.
 
 2026-12-04T13:35Z: Owner chose "Leave open, record both". U-1 content PR #11276 is open (no numbers change). T5, post-hoc, in #11275: closing the electron takes 1 Hecke rewrite + 2 Markov peels. Its rewrite channel h z² has an order-1 zero. The unit m_e/(h z²) has g = q⁵(q+1)/(q²+1)², not q. It gives Q_β 0.5012 MeV (−35.9 %). It is a Reading and unscored; it needs preregistration before any adoption.
+
+2026-12-04T15:50Z (PR #11275, thread "Explore where electron mass comes from"; prereg 870c1bbd1): T7-T9 all held. T7: Markov traces respect θ (σ↦−σ, q↦−q); weights h z² and τ_e are odd, E0's q(q−1) is neither. Q_β/m_e at q→±1: E0 −3/4/0, closure unit ∓3/2. T8: the one rewrite in the electron closure acts on the two inter-loop crossings; its h-channel MERGES the two loops (2→1), not a self-reconnection; third crossing is the only kink. T9 (Lean QOU/Observations/E0ParityNoGo.lean): θ-homogeneous w=(q−1)g forces g(−1)=0, so U-1's g=q has no Hecke reason; q(q−1) = even sector + q⁻¹·odd sector of the resolvent. Closure unit not scored: Λ_cl/E0 = (q²+1)²/(q⁴(q+1)) uniform, r(q0)=1.5555. OPEN: owner call on adopting a θ-respecting unit.
