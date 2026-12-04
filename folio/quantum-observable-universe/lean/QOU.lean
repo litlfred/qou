@@ -406,6 +406,7 @@ import QOU.Transcendental.MassTheory.Fig8RamakrishnanRigidity
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.Fig8TowerCuts
 import QOU.Transcendental.MassTheory.Fig8MotivicPeriodMap
+import QOU.Transcendental.MassTheory.Li2ZetaSixSeries
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference
