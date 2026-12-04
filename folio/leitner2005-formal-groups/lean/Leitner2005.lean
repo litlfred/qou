@@ -7,6 +7,7 @@ import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.DistFiltration
 import Leitner2005.Thesis.DistMultBasis
 import Leitner2005.Thesis.DistPresentation
+import Leitner2005.Thesis.DistPresentationFull
 import Leitner2005.Thesis.DistProduct
 import Leitner2005.Thesis.Errata
 import Leitner2005.Thesis.ErrataFormalGroupLaw
@@ -48,7 +49,9 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
   (Lemma 6.2.11);
 * `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
-  (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13).
+  (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13);
+* `Thesis.DistPresentationFull` (imports `QOU`): Prop. 5.2.2 without the basis hypothesis, the
+  basis supplied by Prop. 5.1.3.
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.
