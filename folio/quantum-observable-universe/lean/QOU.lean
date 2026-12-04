@@ -2715,6 +2715,7 @@ import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
 import QOU.Transcendental.MassTheory.GaussMassPolarSplit
+import QOU.Transcendental.MassTheory.PhiKohnoNormalisation
 import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
