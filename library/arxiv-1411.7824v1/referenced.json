@@ -1,0 +1,180 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Quantized coordinate rings, PBW-type bases and $q$-boson algebras",
+    "version": "v1",
+    "document_number": "arXiv:1411.7824v1",
+    "date": "2014",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1411.7824v1.pdf",
+    "sha256": "80d75f0092ae4a1afa9ed02875de82db16eaad675165f95452a2ec659ec24e03",
+    "bytes": 317428,
+    "mtime": "2026-12-04T16:44:21Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "1.1.",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "1.2.",
+      "page": 1
+    },
+    {
+      "level": 2,
+      "title": "1.3.",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "2. Preliminaries",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.1. Basic notations",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.2. Quantized universal enveloping algebras",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "2.3. Braid group actions on quantized enveloping algebras",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "2.4. PBW-type bases",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "2.5. The q-boson algebras",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "3. Quantized coordinate rings",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "3.1. Definition of quantized coordinate rings",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "3.2. RTT relations I",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "3.3. Mutually commutative families",
+      "page": 8
+    },
+    {
+      "level": 2,
+      "title": "3.4. RTT relations II",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "3.5. Other mutually commutative families",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "3.6. Generalized q-boson algebras",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "4. Tensor product modules over Aq",
+      "page": 12
+    },
+    {
+      "level": 2,
+      "title": "4.1. Fock modules",
+      "page": 12
+    },
+    {
+      "level": 2,
+      "title": "4.2. Tensor product modules",
+      "page": 13
+    },
+    {
+      "level": 2,
+      "title": "4.3. KOY theorem",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "5. Drinfeld paring",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "5.1. Definition",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "5.2. Reconstruction of ( , )D",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "6. A proof of Theorem 4.3.2",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "6.1. A pairing between Fi and Uq-",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "6.2. The case of sl2",
+      "page": 20
+    },
+    {
+      "level": 2,
+      "title": "6.3. A proof of Theorem 4.3.2",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 25
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1411.7824"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. Licence not confirmed (export.arxiv.org refused). The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

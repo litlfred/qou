@@ -9,44 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-math-0305113v3",
-  "contains": [
-    "library/arxiv-math-0305113v3/sections/sec-front-matter",
-    "library/arxiv-math-0305113v3/sections/sec-000",
-    "library/arxiv-math-0305113v3/sections/sec-001",
-    "library/arxiv-math-0305113v3/sections/sec-002",
-    "library/arxiv-math-0305113v3/sections/sec-003",
-    "library/arxiv-math-0305113v3/sections/sec-004",
-    "library/arxiv-math-0305113v3/sections/sec-005",
-    "library/arxiv-math-0305113v3/sections/sec-006",
-    "library/arxiv-math-0305113v3/sections/sec-007",
-    "library/arxiv-math-0305113v3/sections/sec-008",
-    "library/arxiv-math-0305113v3/sections/sec-009",
-    "library/arxiv-math-0305113v3/sections/sec-010",
-    "library/arxiv-math-0305113v3/sections/sec-011",
-    "library/arxiv-math-0305113v3/sections/sec-012",
-    "library/arxiv-math-0305113v3/sections/sec-013",
-    "library/arxiv-math-0305113v3/sections/sec-014",
-    "library/arxiv-math-0305113v3/sections/sec-015",
-    "library/arxiv-math-0305113v3/sections/sec-016",
-    "library/arxiv-math-0305113v3/sections/sec-017",
-    "library/arxiv-math-0305113v3/sections/sec-018",
-    "library/arxiv-math-0305113v3/sections/sec-019",
-    "library/arxiv-math-0305113v3/sections/sec-020"
-  ],
+  "title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA — W e relate the semiclassical asymptotics of the 6 j symbols for the quantized enveloping algebra Uq(sl2) at q a root of unity (resp.\n\n**6j SYMBOLS FOR Uq(sl2) AND NON-EUCLIDEAN TETRAHEDRA**\n\n*YUKA U. TAYLOR AND CHRISTOPHER T. WOODW ARD*\n\n34 pp, 22 sections.\n\n**Abstract.** W e relate the semiclassical asymptotics of the 6 j symbols for the quantized enveloping algebra Uq(sl2) at q a root of unity (resp. q real positive) to the geometry of spherical (resp. hyperbolic) tetrahedra .\n\n**Outline.** Front matter; 1 Introduction; 2 Background; 2.1 The quantum group Uq(sl2); 2.2 The 6j symbols; 2.3 Asymptotics for q = 1; 2.4 Non-Euclidean tetrahedra; 3 Geometry of conformal blocks; 4 A non-degenerate tetrahedron; 4.1 The Schulten-Gordon recursion; 4.2 Second-order recursion for the asymptotic ; 4.3 Euclidean limit of the 6j symbol; 4.4 Euclidean limit of the asymptotic formula; 4.5 All edge lengths equal; 5 A degenerate tetrahedron with non-degenerate; 6 One face degenerate; 7 Colinear vertices or degenerate edges; 8 The classically forbidden case\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1.0.1: Let r > 2, j12, . . . , j34 ∈ [0, (r − 2)/2] ∩ Z/2 and\n- Theorem 4.1.2: Let K be a compact subset of TS and 1 ≤ a < b ≤ 4. There\n- Theorem 4.2.1: Let K be a compact subset of T +\n- Theorem 4.5.1: Let j12(k), . . . , j34(k) ∈ Z/2 be functions of k such that lab(k) =\n- Theorem 4.5.2: Let r > 2, j12(k), . . . , j34(k) ∈ [0, (r − 2)/2] ∩ Z/2 be functions\n- Theorem 5.0.4: Let jab(k) ∈ [0, (r − 2)/2] ∩ Z/2 be a sequence of labels such",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -62,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-math-0305113v3",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-math-0305113v3.pdf",
     "source_sha256": "7b42bc025aa8212ee2880bb0771cc3486ccafab5a798485a8a3b8501eaf86edf",
-    "pages": 34,
-    "arxiv": {
-      "id": "math/0305113",
-      "version": "3",
-      "primary_class": null,
-      "stamp_date": "13 May 2005"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }
