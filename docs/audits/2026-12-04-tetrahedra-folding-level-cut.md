@@ -173,3 +173,11 @@ over `F` forces `q₀` algebraic over `F`. `q0_algebraic_over_pi_of_not_fig8Peri
 if `π, Vol(4₁)` are not algebraically independent (and `π` is transcendental, cited
 Lindemann), every `q₀` locked to `Vol(4₁)` by a non-degenerate rational pin is algebraic
 over `ℚ(π)`. A statement about numbers; no measured value enters.
+
+## Gabriel's horn split (Carl, 19:16Z)
+
+`KashaevHornSplit.lean` (sorry-free): `log ∏_{j≤k}(2 sin(jπ/N))² = 2(log k! + k log(2π/N)) +
+2Σ log sinc(jπ/N)`. Area (cusp, weight one, log-divergent) is carried exactly by the divided
+powers `k!`; the bulk (volume, summable) is nonpositive and classically a series of even zeta
+values. Closed-form bound: every tower term ≤ its area part. Literature identity
+`Cl₂(θ) = θ − θ log|θ| + Σ ζ(2n)θ^{2n+1}/(n(2n+1)(2π)^{2n})`, checked to 30 digits at π/3 and 5π/6.
