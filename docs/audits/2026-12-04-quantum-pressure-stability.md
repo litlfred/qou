@@ -69,15 +69,22 @@ All six preregistered expectations held. Reproduce: `python3 computations/probes
    (differences of Q), never through the bulk value −q·ħ_q², which is a normalisation (tower
    proposition (a)).
 
-## Classical-formula remark (owner rule 2026-12-03)
+## Classical-formula remark (owner rule 2026-12-03; added on owner approval 2026-12-04)
 
 The bulk value −q·ħ_q² = −(q^{1/2} − q^{−1/2})² is the categorical form of the Madelung
-prefactor −ħ²/2: quantum pressure ∝ ħ², gone in the classical limit. Worth a remark beside
-`prop:discrete-quantum-pressure` (f). Not added here: content change, owner call.
+factor ħ²: quantum pressure ∝ ħ², gone in the classical limit. Added as
+`rem:discrete-quantum-pressure-madelung-factor` beside `prop:discrete-quantum-pressure`.
+
+## Lean
+
+`QOU/FluidDynamics/QuantumPressureStability.lean`, generic field, sorry-free (lean-direct exit 0,
+`#print axioms`: propext, Classical.choice, Quot.sound only): `scaleLevel_smul`,
+`scaleLevel_ratio_smul`, `scaleLevel_one_div_of_calib` (S1), `qp_smul_weights`,
+`two_sub_qtwo_eq_neg_q_hbar_sq`, `two_sub_qtwo_at_one`, `qp_chain_boundary`,
+`bulk_force_eq_zero`, `boundary_force_eq_one` (S2).
 
 ## Not done
 
-No production change, no wiring, no content edit, no Lean (the identities used are already
-proved in `DiscreteQuantumPressure.lean` and the tower file; −(q−1)²/q = −q(1 − 1/q)² is `ring`).
+No production change, no wiring.
 Note a name collision found on the way: "Madelung" in `aufbau_*` scripts is the n + ℓ filling
 rule, unrelated to Madelung hydrodynamics.
