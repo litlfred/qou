@@ -116,3 +116,22 @@ be selection against the target.
 2. Derive the l² coefficient D; the scalar q-oscillator gives an l² term (2026-07-06 audit), so
    its coefficient may be computable from q₀.
 3. Revisit r₀ = λ̄_π against the pressure-radius growth law (`coulomb-pshell-wired` arc).
+
+## D5. The corpus Dirac spin-orbit point (follow-up "Derive", preregistered addendum)
+
+The corpus already fixes one point as a §3b-cond class,
+`QOU.MassTheory.RadialSpinOrbitReductionHypothesis` (`FramingSpinOrbitDiracScale.lean`):
+C = −(q₀ − 1) = −0.1100 from the Dirac cross term and D = −(q₀ − 1)/4 = −0.0275 (premise:
+Woods–Saxon flatness, Nilsson μ = 1/2). That class proves 7/7 gap dominance. Probe
+`dirac_point_probe.py`, heavy band A > 40, detrended RMS before 10.31 MeV:
+
+| point | δE at 28, 50, 82, 126 (ħω) | heavy RMS after | light RMS after | ²⁰⁸Pb δB |
+|---|---|---|---|---|
+| class (C, D) = (−(q₀−1), −(q₀−1)/4) | −0.08, −0.58, −0.84, **+0.04** | 11.15 | 10.46 | +4.0 MeV |
+| bare Dirac D = −(q₀−1)² | +0.23, −0.12, −0.62, −1.06 | 9.84 | 10.64 | +8.4 MeV |
+
+P5 failed: at the class point the Strutinsky shell energy does not bind 126 (gap dominance and a
+negative shell energy are different criteria), and adding it at coefficient 1 makes both bands
+worse. P6 failed: the bare-Dirac point lowers the heavy RMS, but the same Lean file proves it
+fails 28 against 40, and choosing it by the residual would be selection against the target. Not
+adopted. Scope (a): neither corpus point supplies a shell energy that the binding table supports.
