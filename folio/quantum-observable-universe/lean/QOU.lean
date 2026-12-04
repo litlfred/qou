@@ -393,6 +393,8 @@ import QOU.BraidsAndKnots.FigureEightSelfDuality
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
+import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
@@ -2692,6 +2694,7 @@ import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
 import QOU.Core.NivenDividedPowerCore
 import QOU.Core.FourOneShapeDilogJet
+import QOU.Core.OctahedralShapeDilogJet
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
