@@ -347,12 +347,11 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
     rw [← hL_rest, ← heq, hΩ0]
   have hHopf : NineStrandHopfQuantum mn mp me ΔF :=
     (hopf_iff_omega_massless mn mp me (E.restEnergy E.sixUnknots) ΔF).2 hΩ0
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, 1, kWeight q 2 3 * tc, 1,
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], rfl, hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   have hQ : qValue mn mp me = 2 * Λ * L q :=
     @qbeta_eq_release R K _ _ L Λ q mn mp me ΔF hFact hHopf
   exact ⟨⟨hΩ0, hneq⟩, hHopf, hFact, hRel, hQ⟩
@@ -388,13 +387,11 @@ theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRi
     unfold kWeight
     change q ^ 6 * (q⁻¹) ^ 6 = 1
     rw [← mul_pow, mul_inv_cancel, one_pow]
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, kWeight q 3 6, kWeight q 2 3 * tc,
-      kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)),
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], by rw [hpair, hk36], hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, hpair, hk36, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   exact ⟨hadd, hpair, hk36, hFact, hRel⟩
 
 /-- Partial trace `tr_B : Matrix (α × β) (α × β) R → Matrix α α R` across the torus cut

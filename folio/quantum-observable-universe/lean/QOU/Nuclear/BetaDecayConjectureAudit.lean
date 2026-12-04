@@ -13,7 +13,7 @@ false, so the paper must not call it a conjecture, and the real hypothesis lives
 
 | class | result here |
 |---|---|
-| `NineStrandSaddleFactorises` (C9-F) | `↔ ΔF = 2Λ·L(q)`: the existential carries nothing beyond the value |
+| `NineStrandSaddleFactorises` (C9-F) | `↔ ΔF = 2Λ·L(q)` (existential form; now pinned, content = the grading) |
 | `NineStrandHopfQuantum` (C9-H) | `↔ Q_β = ΔF`: it says the release is the `Q`-value |
 | `DecayFunctionalIsWeightTrace` (C1) | inhabited for the functional it names: a definition |
 | `NucleonElementsAreGammaGammaBase` (C2) | inhabited for the elements it names: a choice |
@@ -36,19 +36,15 @@ section NineStrand
 
 variable {R K : Type*} [CommRing R] [CommRing K]
 
-/-- **C9-F says only `ΔF = 2Λ·L(q)`.** The existential over the saddle weights is always
-witnessed (take every weight `1` and `Z_p = q²`), and every witness gives the same release
-(`nine_strand_release`). So the class is equivalent to the value of the release. -/
+/-- **C9-F is the value of the pinned release.** Before the 2026-12-04 pin, the class
+quantified over all saddle weights; every witness gave the same release (`nine_strand_release`)
+and the all-`1` witness always existed, so it was equivalent to `ΔF = 2Λ·L(q)`. With the weights
+pinned (`NineStrandSaddleFactorises`, owner card 2026-12-04) the equivalence is
+`pinned_release`, and the conjectural content is the grading that the pin names. -/
 theorem saddleFactorises_iff (L : UnitLog R K) (Λ : K) (q : Rˣ) (ΔF : K) :
     NineStrandSaddleFactorises L Λ q ΔF ↔ ΔF = 2 * Λ * L q := by
-  constructor
-  · rintro ⟨κ, Zn, ZΩ, Zp, ZL, hp, hl, hΔ⟩
-    rw [hΔ]
-    exact nine_strand_release L Λ q κ Zn ZΩ Zp ZL hp hl
-  · intro h
-    refine ⟨⟨1, 1, 1, q ^ 2, 1, by rw [mul_one], rfl, ?_⟩⟩
-    rw [nine_strand_release L Λ q 1 1 1 (q ^ 2) 1 (by rw [mul_one]) rfl]
-    exact h
+  rw [← pinned_release L Λ q]
+  exact ⟨fun h => h.factorises, fun h => ⟨h⟩⟩
 
 /-- **C9-H says only `Q_β = ΔF`.** With the kinematic `Q`-value `m_n − m_p − m_e`, the class
 `m_n − m_p = m_e + ΔF` is the statement that the core release is the `Q`-value. -/
