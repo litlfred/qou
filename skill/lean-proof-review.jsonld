@@ -10,9 +10,11 @@
       "title": "Lean 4 Proof & Reservoir Style Review (`lean-proof-review`)",
       "description": "Review Lean 4 formalizations for mathematical soundness, statement integrity, vacuity freedom, §7c base-ring generality, and Mathlib4 / Lean Reservoir community style (`#lint`, `BP001`–`BP009`). Records structured verdicts in per-block `.qa.json` sidecars and `docs/audits/lean-vacuity-review-ledger.json`.",
       "instructionsPath": "skills/local/lean-proof-review.md",
-      "instructionLines": 94,
+      "instructionLines": 96,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

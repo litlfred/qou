@@ -10,9 +10,11 @@
       "title": "Session Task Manager (`beans`)",
       "description": "Maintain and display work-in-progress task lists using the TodoWrite tool. Track implementation progress, open computations, missing Lean files, and blocked items across content blocks.",
       "instructionsPath": "skills/local/todo-manager.md",
-      "instructionLines": 151,
+      "instructionLines": 153,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

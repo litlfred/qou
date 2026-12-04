@@ -232,7 +232,7 @@
 </h1>
     
 
-<p><code class="language-plaintext highlighter-rouge">Process_RustCratesAndValues</code> · strict (defaulted) · 5 step(s)</p>
+<p><code class="language-plaintext highlighter-rouge">Process_RustCratesAndValues</code> · strict (defaulted) · 6 step(s)</p>
 
 <p>Author, verify, and register Rust crates in QOU’s top-level Cargo workspace (<code class="language-plaintext highlighter-rouge">Cargo.toml</code> + <code class="language-plaintext highlighter-rouge">crates/*</code>), and evaluate 80-dps proton-pinned witnessed values via <code class="language-plaintext highlighter-rouge">crates/qou-values</code> and <code class="language-plaintext highlighter-rouge">Clarabel.rs</code> MPFR (<code class="language-plaintext highlighter-rouge">rev = "37f06c3"</code>).</p>
 
@@ -298,7 +298,7 @@
 </h2>
     
 
-<p>Every one of the 5 step(s) is documented.</p>
+<p>Every one of the 6 step(s) is documented.</p>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -321,6 +321,12 @@
       <td>Compute / Rust authoring agent</td>
       <td>—</td>
       <td>Run <code class="language-plaintext highlighter-rouge">bun run scripts/gen-crate-tools.ts</code> (<code class="language-plaintext highlighter-rouge">--check</code>) to regenerate <code class="language-plaintext highlighter-rouge">tool-defs/crates.json</code> and <code class="language-plaintext highlighter-rouge">tool-defs/crate-*/crate-*.json</code> (<code class="language-plaintext highlighter-rouge">tool-definition/v1</code>), then verify <code class="language-plaintext highlighter-rouge">bun run cat check:tools</code> exits 0.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_LeanRefCheck"></a><strong>Design API &amp; schema: reuse first, tie to Lean</strong><br /><code class="language-plaintext highlighter-rouge">Task_LeanRefCheck</code></td>
+      <td>Compute / Rust authoring agent</td>
+      <td>—</td>
+      <td>Before adding a JSON Schema or a public API type, find the one existing schema it belongs in and extend it; a new schema needs a recorded reason, and several unrelated schemas are not stitched together (skill <a href="https://github.com/litlfred/cat-harness/blob/main/skills/kg/kg-core/data-modelling.md"><code class="language-plaintext highlighter-rouge">data-modelling</code></a> §6a, requirement <code class="language-plaintext highlighter-rouge">req:skill-io-contract#reuse-first</code>). Then every public API function and JSON Schema field that means a Lean definition names it: <code class="language-plaintext highlighter-rouge">x-leanRef</code> (+ optional <code class="language-plaintext highlighter-rouge">x-leanRole</code>) on a schema property, a <code class="language-plaintext highlighter-rouge">lean-ref: pkg:Decl [role]</code> line on a Rust/Python/TypeScript function (owner, issue #11069, option A). Run <code class="language-plaintext highlighter-rouge">python3 scripts/lean-ref-check.py --strict</code>; an unresolved schema or API tag fails. The report feeds the “Tied to Lean” table on the generated Rust API hub (<code class="language-plaintext highlighter-rouge">scripts/build-rust-api-site.py --lean-refs</code>), so the published page is derived from this step, not written by hand.</td>
     </tr>
     <tr>
       <td><a id="step-Task_ApproveWitnesses"></a><strong>Approve witness refresh card</strong><br /><code class="language-plaintext highlighter-rouge">Task_ApproveWitnesses</code></td>

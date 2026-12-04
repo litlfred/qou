@@ -10,9 +10,11 @@
       "title": "Semantic Ontologist (Ambiguity Detection, Glossary & Mathlib4 Type Alignment)",
       "description": "Semantic Ontologist — audits narrative `.md` blocks and `defines: [...]` glossary slugs under `folio/` for mathematical ambiguity, maps paper terminology to Mathlib4 / Two-Tier Reservoir / QOU Lean 4 identifiers, and enforces `:defterm` / `:refterm` + universe polymorphism (`BP005c`) before formalization proceeds.",
       "instructionsPath": "skills/local/ontologist.md",
-      "instructionLines": 92,
+      "instructionLines": 94,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

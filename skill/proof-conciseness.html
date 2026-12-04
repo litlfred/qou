@@ -7,7 +7,7 @@
 <title>Proof Conciseness · Skill</title>
 <link rel="alternate" type="application/ld+json" href="proof-conciseness.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-conciseness.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-conciseness","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-conciseness","title":"Proof Conciseness","description":"Tighten narrative (human-readable) proofs without changing mathematical content. Targets verbose prose patterns in `.md` proof files — padding phrases, re-explained elementary steps, redundant restatement, long case analyses that collapse into tables. Complements proof-simplifier (Lean tactics) and readability-editing (chapter prose); this skill operates on the proof block's `.md` specifically and preserves every logical step.","instructionsPath":"skills/local/proof-conciseness.md","instructionLines":277,"hasInstructions":true,"hasIOContract":false,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proof-conciseness.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proof-conciseness","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proof-conciseness","title":"Proof Conciseness","description":"Tighten narrative (human-readable) proofs without changing mathematical content. Targets verbose prose patterns in `.md` proof files — padding phrases, re-explained elementary steps, redundant restatement, long case analyses that collapse into tables. Complements proof-simplifier (Lean tactics) and readability-editing (chapter prose); this skill operates on the proof block's `.md` specifically and preserves every logical step.","instructionsPath":"skills/local/proof-conciseness.md","instructionLines":279,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -42,9 +42,11 @@ td .iri { font-size: 0.8em; }
 <tr><th>title</th><td>Proof Conciseness</td></tr>
 <tr><th>description</th><td>Tighten narrative (human-readable) proofs without changing mathematical content. Targets verbose prose patterns in <code>.md</code> proof files — padding phrases, re-explained elementary steps, redundant restatement, long case analyses that collapse into tables. Complements proof-simplifier (Lean tactics) and readability-editing (chapter prose); this skill operates on the proof block&#39;s <code>.md</code> specifically and preserves every logical step.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/proof-conciseness.md</td></tr>
-<tr><th>instructionLines</th><td>277</td></tr>
+<tr><th>instructionLines</th><td>279</td></tr>
+<tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
+<tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
-<tr><th>hasIOContract</th><td>false</td></tr>
+<tr><th>hasIOContract</th><td>true</td></tr>
 <tr><th>ambiguous</th><td>true</td></tr>
 </table>
 

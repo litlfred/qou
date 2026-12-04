@@ -10,9 +10,11 @@
       "title": "Bibliography QA Skill",
       "description": "Bibliography quality-assurance agent — validates every reference in folio/schema/references.ts against five QA checks: URL availability, URL resolution, metadata completeness, citation coverage, and screenshot/image evidence.  Generates bib-qa.json consumed by the standalone bib-qa.html dashboard.",
       "instructionsPath": "skills/local/bib-qa.md",
-      "instructionLines": 606,
+      "instructionLines": 608,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

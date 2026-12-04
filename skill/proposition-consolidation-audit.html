@@ -7,7 +7,7 @@
 <title>/proposition-consolidation-audit · Skill</title>
 <link rel="alternate" type="application/ld+json" href="proposition-consolidation-audit.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proposition-consolidation-audit","title":"/proposition-consolidation-audit","description":"Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit \"specialisation of\"/\"case of\"/\"corollary of\" wording in `.md`, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.","instructionsPath":"skills/local/proposition-consolidation-audit.md","instructionLines":317,"hasInstructions":true,"hasIOContract":false,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/proposition-consolidation-audit","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"proposition-consolidation-audit","title":"/proposition-consolidation-audit","description":"Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit \"specialisation of\"/\"case of\"/\"corollary of\" wording in `.md`, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.","instructionsPath":"skills/local/proposition-consolidation-audit.md","instructionLines":319,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -42,9 +42,11 @@ td .iri { font-size: 0.8em; }
 <tr><th>title</th><td>/proposition-consolidation-audit</td></tr>
 <tr><th>description</th><td>Scan a chapter (or the whole paper) for propositions/theorems/lemmas that overlap structurally — same boxed equation under different parametrisations, near-identical proof skeletons, explicit &quot;specialisation of&quot;/&quot;case of&quot;/&quot;corollary of&quot; wording in <code>.md</code>, or high-overlap on (uses, cites, tags). Reports candidates for consolidation: parent → corollary, true duplicates, mergeable statements. Run after large-scale chapter work or when the user notices the exposition has accreted special cases.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/proposition-consolidation-audit.md</td></tr>
-<tr><th>instructionLines</th><td>317</td></tr>
+<tr><th>instructionLines</th><td>319</td></tr>
+<tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
+<tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
-<tr><th>hasIOContract</th><td>false</td></tr>
+<tr><th>hasIOContract</th><td>true</td></tr>
 <tr><th>ambiguous</th><td>true</td></tr>
 </table>
 

@@ -10,9 +10,11 @@
       "title": "/pending-show — what is this session working on?",
       "description": "Show the current session's pending work — beans list + ledger intent. Read-only.",
       "instructionsPath": "skills/local/pending-show.md",
-      "instructionLines": 56,
+      "instructionLines": 58,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

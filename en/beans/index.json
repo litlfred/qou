@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1811,
+      "count": 1815,
       "unit": "open beans"
     }
   },
@@ -11742,8 +11742,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:57Z",
-      "updatedAt": "2026-12-04T07:53:57Z",
-      "preview": "Every construction step proved flavour-blind (photonPair_trace_n_eq_p, neutrality, max-symmetry rule). Q_beta exists only via DecayFunctionalIsWeightTrace (C1). Related qou-99qc. Report D.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).",
+      "updatedAt": "2026-12-04T08:06:21Z",
+      "preview": "Every construction step proved flavour-blind (photonPair_trace_n_eq_p, neutrality, max-symmetry rule). Q_beta exists only via DecayFunctionalIsWeightTrace (C1). Related qou-99qc. Report D.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (commit 26bf9820a, PR #11213): C1 narrowed to one condition, proved as iff: isWeightTrace_iff_eq_epsIs",
       "file": "beans/defs/qou-1j51--gap-flavour-p-vs-n-rests-on-c1-with-no-instance.md",
       "page": "qou-1j51/"
     },
@@ -19159,8 +19159,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:55Z",
-      "updatedAt": "2026-12-04T07:53:55Z",
-      "preview": "atom-knot-mass-derivation.lean:104 GbSpectralSequenceCollapseAtE2 := (2 = 2); gb_spectral_sequence_h3_probe finds d4 != 0. Retire to fsh-guts needs consent. Related qou-6qbv, qou-sw8n. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).",
+      "updatedAt": "2026-12-04T08:20:23Z",
+      "preview": "atom-knot-mass-derivation.lean:104 GbSpectralSequenceCollapseAtE2 := (2 = 2); gb_spectral_sequence_h3_probe finds d4 != 0. Retire to fsh-guts needs consent. Related qou-6qbv, qou-sw8n. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (e27e386a4, PR #11213): length-filtered SS pages exact over Q(q): n=2 E3, n=3 E5, n=4 E7 (deg<=2",
       "file": "beans/defs/qou-533j--gap-step-7-gb-spectral-sequence-collapse-is-22-pro.md",
       "page": "qou-533j/"
     },
@@ -21930,7 +21930,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:55Z",
-      "updatedAt": "2026-12-04T08:04:58Z",
+      "updatedAt": "2026-12-04T08:09:31Z",
       "preview": "constants._solve_q_proton_f64 solves m_p/m_e = 2(Vol41/hbar^2)F_Bor - 12; 12 called fitted in partition-sum-proton-residual.md. Vol41/hbar^2 is postulated (CAL-2 def). AGENTS vs ACCURACY disagree on what CAL-2 is (owner card). Reports B, E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n2026-12-04: no derivation of 2, [3]_q!/q^3 or -12 (readings/ru",
       "file": "beans/defs/qou-694w--gap-q0-proton-pin-carries-factor-2-f-bor-normalisa.md",
       "page": "qou-694w/"
@@ -27394,6 +27394,21 @@
       "page": "qou-8plu/"
     },
     {
+      "id": "qou-8pt8",
+      "title": "Probe: E0 from the stationary current of the electron word (Markov lens R1)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:55:31Z",
+      "updatedAt": "2026-12-04T08:55:31Z",
+      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R1. Gap qou-b7w0: E0 needs an electron weight vanishing to first order at q=1; static traces cannot. Dynamical observables (currents, drift) of the Hecke/ASEP chain vanish at q=1. Exact check (e0_current.out.txt): no natural current equals q(q-1). Next: exact stationary current of sigma0 sigma1 sigma0 on 3 sites under Bernoulli(rho_D),",
+      "file": "beans/defs/qou-8pt8--probe-e0-from-the-stationary-current-of-the-electr.md",
+      "page": "qou-8pt8/"
+    },
+    {
       "id": "qou-8q0u",
       "title": "Rust hecke-engine: stale muon q0 in doc-comments + gp_cross_validate bin (f64 Q_0 already proton; NO production muon literal)",
       "status": "completed",
@@ -32086,8 +32101,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:56Z",
-      "updatedAt": "2026-12-04T07:53:56Z",
-      "preview": "SkewSYT ConvergenceBound only instance refl, C_q sized to data (cite Feray-Meliot arXiv 1001.2180); jet-tower-uniform-delta-max instance delta=0 (retire needs consent); jet_convergence carrier free data. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).",
+      "updatedAt": "2026-12-04T08:20:24Z",
+      "preview": "SkewSYT ConvergenceBound only instance refl, C_q sized to data (cite Feray-Meliot arXiv 1001.2180); jet-tower-uniform-delta-max instance delta=0 (retire needs consent); jet_convergence carrier free data. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (e27e386a4, PR #11213): coherent weights => f exact, no C_q; Kerov/Feray-Meli",
       "file": "beans/defs/qou-alds--gap-step-8-convergence-bounds-vacuous-or-fitted.md",
       "page": "qou-alds/"
     },
@@ -34125,8 +34140,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-04T07:53:54Z",
-      "preview": "E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).",
+      "updatedAt": "2026-12-04T08:06:52Z",
+      "preview": "E0 = m_e/(q(q-1)) and tower 1/(1-hbar_q^2) posited (owner 2026-11-22: candidate scale). Called derived in rem:energy-scale-planck, qbeta_e0_is_derived_probe.py, dashboard role (role fixed 3e607223c). Content blocks need owner consent. Related qou-y3bm. Report E.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (PR #11213, 37c64c239): Nega",
       "file": "beans/defs/qou-b7w0--gap-e0-energy-scale-underived-three-sites-call-it.md",
       "page": "qou-b7w0/"
     },
@@ -53791,6 +53806,21 @@
       "page": "qou-jluq/"
     },
     {
+      "id": "qou-jm0v",
+      "title": "Probe: flavour C1 as two-species exclusion current (Markov lens R3)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:55:31Z",
+      "updatedAt": "2026-12-04T08:55:31Z",
+      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R3. Gap qou-1j51: C1 needs [E,F] together with K^{⊗3} twist. Two-species exclusion with Markov-forced weights diag(1,q^2,q^4) carries both. Test: exact 3-site stationary u-minus-d current functional on V^3 vs eps_flavour(V^3) = -h tr V^3/[2]^3. Check Borodin-Bufetov color-position symmetry (arXiv:1905.04692) first; it may force zero. T",
+      "file": "beans/defs/qou-jm0v--probe-flavour-c1-as-two-species-exclusion-current.md",
+      "page": "qou-jm0v/"
+    },
+    {
       "id": "qou-jm52",
       "title": "Roth step 2, analytic half: Taylor smallness at the rational point",
       "status": "completed",
@@ -60905,8 +60935,8 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-04T07:53:54Z",
-      "preview": "Pairing degenerate under D (exists_nonzero_wtrace_orthogonal); int_A = eps assumed never built; equality with |tr_M| unformalised; 'modulus = bar-even' sentence false (owner excision 2026-11-15), needs consent. Report C.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).",
+      "updatedAt": "2026-12-04T08:06:21Z",
+      "preview": "Pairing degenerate under D (exists_nonzero_wtrace_orthogonal); int_A = eps assumed never built; equality with |tr_M| unformalised; 'modulus = bar-even' sentence false (owner excision 2026-11-15), needs consent. Report C.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (commit 26bf9820a, PR #11213): steps 1-2 (quotient, nondegenerate trac",
       "file": "beans/defs/qou-mlun--gap-mass-tr-m-needs-frobenius-hopf-structure-on-h.md",
       "page": "qou-mlun/"
     },
@@ -73046,12 +73076,12 @@
       "title": "GAP: UGB Theorem 2 and Buchberger for a general free R-algebra (not only k<G>)",
       "status": "todo",
       "type": "task",
-      "priority": "",
+      "priority": "normal",
       "parent": "",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:07:21Z",
-      "updatedAt": "2026-12-04T07:07:21Z",
+      "updatedAt": "2026-12-04T08:26:20Z",
       "preview": "From the 2026-12-04 backfill. Proved: UGB.UnitalGroebner.MainTheorem.theorem2_free (free algebra, S-polynomial hypothesis) and Leitner2005.DistPresentation.compositionDiamond_of_unit_lc. Stated: UGB.UnitalGroebner.Defs (Defs 3.4-5.3 in the paper's generality, incl. IsGroebnerBasis = Def 5.1). Open: (1) Def 5.1 (representation) <=> normal forms are a basis, in k<G>; (2) Theorem 2 and Theorem 8 for ",
       "file": "beans/defs/qou-rako--gap-ugb-theorem-2-and-buchberger-for-a-general-fre.md",
       "page": "qou-rako/"
@@ -73310,6 +73340,21 @@
       "preview": "The factorization theorem underlying the corpus's entire GK bilinear-block programme (4_1 and 5_2 both worked) has no bibliography entry, while the downstream GK and GGM papers do.\n\n**From the source**\n- Thm. 1.1 — The one-dimensional state integral I_{A,B}(b) equals a finite sum of products of a q-series and a q-tilde-series, obtained by residues from the factorized form of Phi_b, with generating",
       "file": "beans/defs/qou-rcr0--add-reference-for-stateintegralsqseriespdf-at-conj.md",
       "page": "qou-rcr0/"
+    },
+    {
+      "id": "qou-rd4t",
+      "title": "Lean: weighted dependency graphs to remove (r-1)! from QClt cumulant bound (Markov lens R4)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:55:31Z",
+      "updatedAt": "2026-12-04T08:55:31Z",
+      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R4. Gap qou-alds. QCltMarkovCumulantBound.lean has an extra (r-1)! so FMN Cor. 30 stays cited. Feray, Weighted dependency graphs, EJP 23 (2018), arXiv:1605.03836: spanning-tree sum gives the FMN shape. Formalise it to make the QClt Berry-Esseen chain unconditional. Does not by itself bound the Q_beta c_k ladder. Tier: Derived-tool.",
+      "file": "beans/defs/qou-rd4t--lean-weighted-dependency-graphs-to-remove-r-1-from.md",
+      "page": "qou-rd4t/"
     },
     {
       "id": "qou-rdbr",
@@ -86822,6 +86867,21 @@
       "page": "qou-wt60/"
     },
     {
+      "id": "qou-wtgy",
+      "title": "Cite Balazs-Seppalainen superdiffusivity for nu_q bare-only (Markov lens R2)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T08:55:32Z",
+      "updatedAt": "2026-12-04T08:55:32Z",
+      "preview": "Survey /mnt/project-files/markov-integrability-lens/survey.md §R2. Balazs, Seppalainen, Ann. Math. 171 (2010) 1237, arXiv:math/0608400: 1-D ASEP at fixed asymmetry has current variance t^{2/3}; Green-Kubo viscosity diverges. So finite nu_q at q0 is bare, not transport (1-D lattice only). Add reference entry, ingest, check no block calls nu_q a chain transport coefficient. Owner sign-off for any co",
+      "file": "beans/defs/qou-wtgy--cite-balazs-seppalainen-superdiffusivity-for-nu-q.md",
+      "page": "qou-wtgy/"
+    },
+    {
       "id": "qou-wtny",
       "title": "SW-3: dimension identity Σ_{λ⊢n} d_λ² = n! (RSK)",
       "status": "completed",
@@ -90078,7 +90138,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:07:21Z",
-      "updatedAt": "2026-12-04T07:56:16Z",
+      "updatedAt": "2026-12-04T08:24:19Z",
       "preview": "From the 2026-12-04 Lean backfill of the leitner2005 folio (issue #11200 thread). No Lean object Dist(G) (distribution algebra of a formal group) exists yet, so these 13 blocks have no honest Lean statement: lem:product-lemma (6.2.11), lem:commutator-lemma (6.2.6), prop:change-of-coordinates (6.3.1), prop:commutative-model (6.2.2), prop:morphism-to-skew-poisson (6.3.3), prop:skew-poisson-from-grou",
       "file": "beans/defs/qou-y5ov--gap-thesis-statements-that-need-distg-of-a-formal.md",
       "page": "qou-y5ov/"
@@ -92542,7 +92602,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T07:53:54Z",
-      "updatedAt": "2026-12-04T07:53:54Z",
+      "updatedAt": "2026-12-04T08:09:31Z",
       "preview": "lean/HeckeTemperleyLieb/HeckeMonodromy.lean:74 fields = Hecke presentation + eps(q)=1; instance shadow is trivial character; docstring overclaims Picard-Lefschetz. Real open statement KZPullbackGeneratorsKZ (qou-d0qq). kz_conj_jimbo now kernel-checked (257f1b446), so docstring l.33 and qou-9634 are stale. Report A.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04",
       "file": "beans/defs/qou-z5xp--gap-heckemonodromy-class-carries-no-geometric-cont.md",
       "page": "qou-z5xp/"
@@ -99974,8 +100034,8 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 41,
-    "openTotal": 1811,
+    "orphanOpen": 45,
+    "openTotal": 1815,
     "coveredOpen": 1762,
     "duplicateIds": 0
   }

@@ -10,9 +10,11 @@
       "title": "QOU work-plan policy (beans)",
       "description": "\"Beans are the tracker and GitHub issues are intake only: the branch-mounted beans store, priorities, claiming, and closing rules for qou.\"",
       "instructionsPath": "skills/local/qou-work-plan.md",
-      "instructionLines": 595,
+      "instructionLines": 597,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

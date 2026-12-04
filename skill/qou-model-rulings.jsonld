@@ -10,9 +10,11 @@
       "title": "QOU model rulings: photon, aether, symmetric crystals",
       "description": "\"Standing owner rulings on what the QOU model's objects are: the photon form (fourth term σ₀σ₁⁻¹), aether and brane terminology, and the symmetric-crystal (KLR / Kashiwara) authoring shortcuts. Read before touching photons, terminology or the Hecke reduction engine.\"",
       "instructionsPath": "skills/local/qou-model-rulings.md",
-      "instructionLines": 103,
+      "instructionLines": 105,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

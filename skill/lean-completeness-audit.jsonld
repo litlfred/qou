@@ -10,9 +10,11 @@
       "title": "Lean Completeness & Subgraph Hygiene Audit (`lean-completeness-audit`)",
       "description": "Audit Lean 4 formalization completeness, root reachability, `lean.ref` integrity, Two-Tier Reservoir subgraph purity, vacuity freedom, and witness freshness across `folio/` using `lean-static-census.py`, `lean-kg-detangler.py`, `lean-best-practices-lint.py`, `lean-root-coverage-audit.py`, `dead-lean-pointer-audit.py`, and `folio/pipeline/lean-vacuity-axiom-audit.ts`.",
       "instructionsPath": "skills/local/lean-completeness-audit.md",
-      "instructionLines": 71,
+      "instructionLines": 73,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -7,7 +7,7 @@
 <title>Pickup Skill · Skill</title>
 <link rel="alternate" type="application/ld+json" href="pickup.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/pickup.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/pickup","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"pickup","title":"Pickup Skill","description":"Pick up / continue work on one or more existing open PRs efficiently. Resolves each PR's REAL branch + title + checklist + reviews + CI in one batched pass, classifies CI as billing-vs-real, then dispatches one worktree sub-agent per PR with a filled-in brief, and applies the safe class of review-nit fixes (eval→ast.literal_eval, dead-code/unused-var removal, etc.). Use when the user says \"pick up PR N\", \"continue 1543/1576/1571\", \"work these PRs\", \"address the review on PR N\", or \"take over PR N\".","instructionsPath":"skills/local/pickup.md","instructionLines":181,"hasInstructions":true,"hasIOContract":false,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/pickup.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/pickup","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"pickup","title":"Pickup Skill","description":"Pick up / continue work on one or more existing open PRs efficiently. Resolves each PR's REAL branch + title + checklist + reviews + CI in one batched pass, classifies CI as billing-vs-real, then dispatches one worktree sub-agent per PR with a filled-in brief, and applies the safe class of review-nit fixes (eval→ast.literal_eval, dead-code/unused-var removal, etc.). Use when the user says \"pick up PR N\", \"continue 1543/1576/1571\", \"work these PRs\", \"address the review on PR N\", or \"take over PR N\".","instructionsPath":"skills/local/pickup.md","instructionLines":183,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -42,9 +42,11 @@ td .iri { font-size: 0.8em; }
 <tr><th>title</th><td>Pickup Skill</td></tr>
 <tr><th>description</th><td>Pick up / continue work on one or more existing open PRs efficiently. Resolves each PR&#39;s REAL branch + title + checklist + reviews + CI in one batched pass, classifies CI as billing-vs-real, then dispatches one worktree sub-agent per PR with a filled-in brief, and applies the safe class of review-nit fixes (eval→ast.literal_eval, dead-code/unused-var removal, etc.). Use when the user says &quot;pick up PR N&quot;, &quot;continue 1543/1576/1571&quot;, &quot;work these PRs&quot;, &quot;address the review on PR N&quot;, or &quot;take over PR N&quot;.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/pickup.md</td></tr>
-<tr><th>instructionLines</th><td>181</td></tr>
+<tr><th>instructionLines</th><td>183</td></tr>
+<tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
+<tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
-<tr><th>hasIOContract</th><td>false</td></tr>
+<tr><th>hasIOContract</th><td>true</td></tr>
 <tr><th>ambiguous</th><td>true</td></tr>
 </table>
 

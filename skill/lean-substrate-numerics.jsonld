@@ -10,9 +10,11 @@
       "title": "QOU Substrate Numerics Skill",
       "description": "Numerical bracket lemmas for the QOU substrate constant `substrate_q ≈ 1.1097` and its derived quantities (`Real.sqrt substrate_q`, `q^(±1/2)`).  Acts as the canonical entry point whenever a Lean goal mentions `Real.sqrt substrate_q`, `substrate_q ^ (1/2 : ℝ)`, or related half-power expressions.",
       "instructionsPath": "skills/local/lean-substrate-numerics.md",
-      "instructionLines": 128,
+      "instructionLines": 130,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

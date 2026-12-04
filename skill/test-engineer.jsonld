@@ -9,9 +9,11 @@
       "name": "test-engineer",
       "title": "Test Engineer Skill",
       "instructionsPath": "skills/local/test-engineer.md",
-      "instructionLines": 150,
+      "instructionLines": 152,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

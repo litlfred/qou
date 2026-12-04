@@ -7,7 +7,7 @@
 <title>bib-photo-ingestion-watcher · Skill</title>
 <link rel="alternate" type="application/ld+json" href="bib-photo-ingestion-watcher.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/bib-photo-ingestion-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/bib-photo-ingestion-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"bib-photo-ingestion-watcher","title":"bib-photo-ingestion-watcher","description":"Integration-watcher for bib physical-review issues. When a page photo is uploaded to a `bib-physical-review` issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result in Lean (per-paper package, wrapper-for-overlap), confirm the QOU usage matches the source, run machine + agent bib validation, then set the reference status to `validated` and refresh the reference's human-review record. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.","instructionsPath":"skills/local/bib-photo-ingestion-watcher.md","instructionLines":55,"hasInstructions":true,"hasIOContract":false,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/bib-photo-ingestion-watcher.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/bib-photo-ingestion-watcher","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"bib-photo-ingestion-watcher","title":"bib-photo-ingestion-watcher","description":"Integration-watcher for bib physical-review issues. When a page photo is uploaded to a `bib-physical-review` issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result in Lean (per-paper package, wrapper-for-overlap), confirm the QOU usage matches the source, run machine + agent bib validation, then set the reference status to `validated` and refresh the reference's human-review record. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.","instructionsPath":"skills/local/bib-photo-ingestion-watcher.md","instructionLines":57,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -42,9 +42,11 @@ td .iri { font-size: 0.8em; }
 <tr><th>title</th><td>bib-photo-ingestion-watcher</td></tr>
 <tr><th>description</th><td>Integration-watcher for bib physical-review issues. When a page photo is uploaded to a <code>bib-physical-review</code> issue (or an in-repo source passage is agent-identified), OCR/read it, formalise the cited result in Lean (per-paper package, wrapper-for-overlap), confirm the QOU usage matches the source, run machine + agent bib validation, then set the reference status to <code>validated</code> and refresh the reference&#39;s human-review record. Use when processing a bib-physical-review issue that has an attached photo, or when ingesting an uploaded paper.</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/bib-photo-ingestion-watcher.md</td></tr>
-<tr><th>instructionLines</th><td>55</td></tr>
+<tr><th>instructionLines</th><td>57</td></tr>
+<tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
+<tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
-<tr><th>hasIOContract</th><td>false</td></tr>
+<tr><th>hasIOContract</th><td>true</td></tr>
 <tr><th>ambiguous</th><td>true</td></tr>
 </table>
 

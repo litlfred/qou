@@ -10,9 +10,11 @@
       "title": "Calibration and fitting in QOU",
       "description": "\"QOU's instance of the fitting discipline: the model-by-default ruling, no fitting except CAL-1/2/3, the canonical derivation chain cheat sheet, and the ≈ convention with its surreal-equality form.\"",
       "instructionsPath": "skills/local/calibration-and-fitting.md",
-      "instructionLines": 440,
+      "instructionLines": 442,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

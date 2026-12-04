@@ -10,9 +10,11 @@
       "title": "/build-pdf",
       "description": "Builds the PDF locally in the workspace (main monolithic PDF and split per-chapter PDFs), and verifies the build is actually clean — errors, undefined references, and the preflight gate — rather than just producing a file.",
       "instructionsPath": "skills/local/build-pdf.md",
-      "instructionLines": 171,
+      "instructionLines": 173,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

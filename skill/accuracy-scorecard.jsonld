@@ -10,9 +10,11 @@
       "title": "accuracy-scorecard",
       "description": "Redisplay, regenerate, HTML-stage, or QA-gate QOU's 80-dps observational accuracy scorecard (`ACCURACY.md`) across all 5 empirical categories and the `1 ppQ` precision floor.",
       "instructionsPath": "skills/local/accuracy-scorecard.md",
-      "instructionLines": 61,
+      "instructionLines": 63,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

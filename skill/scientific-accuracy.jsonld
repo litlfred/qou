@@ -9,9 +9,11 @@
       "name": "scientific-accuracy",
       "title": "Scientific Accuracy Skill",
       "instructionsPath": "skills/local/scientific-accuracy.md",
-      "instructionLines": 429,
+      "instructionLines": 431,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -15,7 +15,7 @@
       "touchesWorkPlan": false,
       "relaxable": true,
       "incoming": [
-        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_3"
+        "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_LeanRef"
       ],
       "outgoing": [
         "https://litlfred.github.io/qou/process/Process_RustCratesAndValues#flow/Flow_NoWrite",

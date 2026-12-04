@@ -10,9 +10,11 @@
       "title": "Gröbner Basis Skill",
       "description": "Compute Gröbner bases for non-commutative algebras (Hecke, braid group, TL category) using Singular letterplace or Python hecke_division.py. Reduce nuclear braid words, compute Markov traces, extract Q-values.",
       "instructionsPath": "skills/local/groebner-basis.md",
-      "instructionLines": 114,
+      "instructionLines": 116,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -10,9 +10,11 @@
       "title": "/dispatch-merge",
       "description": "Run the /prepare-merge workflow in a background agent (rebase, integrate, one-voice, Lean, request reviews) so the main session stays free; the agent stops before the merge and reports readiness for the human's go.",
       "instructionsPath": "skills/local/dispatch-merge.md",
-      "instructionLines": 15,
+      "instructionLines": 17,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -2,31 +2,23 @@
  "$schema": "site-parity-report/v1",
  "outcome": "published-with-shortfall",
  "shortfall": [
-  "directories the current root serves and the candidate does not: lean/, qa-data/",
-  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
+  "directories the current root serves and the candidate does not: lean/",
+  "directories the current root serves and the candidate does not: accuracy/, bach2013-double-slit/, code/, content/, drafts/, fred2005-formal-groups/, lean/, papers/, payload/, python-api/, rust-api/, schema-docs/, slices/ (against the last clean publish)"
  ],
  "droppedByRuling": [
   {
    "what": "cat-harness-tools/",
    "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "code/",
-   "ruling": "owner, 2026-11-10: the base IG's pages should not be in an IG's site, only cross referenced — another layer's pages are linked on its own site, not copied into a scoped (IG) site"
-  },
-  {
-   "what": "the theme's side bar (#site-nav)",
-   "ruling": "owner, 2026-10-15, \"Replace sidebar after build\": the rail pass replaces the theme's side bar on every page (one rail everywhere)"
   }
  ],
  "current": {
-  "pages": 87821,
+  "pages": 87119,
   "counts": {
-   "siteNav": 2,
-   "search": 76860,
-   "navbarRow": 76860,
+   "siteNav": 0,
+   "search": 76880,
+   "navbarRow": 76880,
    "rail": 79545,
-   "translationMeta": 5934
+   "translationMeta": 5176
   },
   "dirs": [
    "ar",
@@ -35,11 +27,12 @@
    "attestation",
    "cat-harness",
    "cat-harness-tools",
-   "code",
+   "computations",
    "contributing",
    "directory",
    "en",
    "es",
+   "figure-provenance",
    "folio-assistant-core",
    "folio-assistant-sci",
    "fr",
@@ -48,9 +41,10 @@
    "leitner2005-formal-groups",
    "ns",
    "process",
-   "qa-data",
+   "qou",
    "quantum-observable-universe",
    "ru",
+   "simulators",
    "skill",
    "speculative-open-problems",
    "tools",
@@ -68,13 +62,13 @@
   ]
  },
  "candidate": {
-  "pages": 87110,
+  "pages": 87154,
   "counts": {
    "siteNav": 0,
-   "search": 76871,
-   "navbarRow": 76871,
-   "rail": 79536,
-   "translationMeta": 5170
+   "search": 76901,
+   "navbarRow": 76901,
+   "rail": 79566,
+   "translationMeta": 5183
   },
   "dirs": [
    "ar",

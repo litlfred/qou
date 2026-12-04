@@ -10,9 +10,11 @@
       "title": "QOU `q + q⁻¹` Substitution Skill",
       "description": "Discharge QOU substrate-window polynomial inequalities in `q` and `q⁻¹` using the universal `s := q + q⁻¹` substitution and the AM-GM rewrite `q + q⁻¹ - 2 = (q - 1)² / q`.  Standard tactic ladder for `qIntReal`, `qFactReal`, and Hecke-eigenvalue bounds on the substrate interval `q ∈ (1, 3/2)`.",
       "instructionsPath": "skills/local/lean-q-substitution.md",
-      "instructionLines": 145,
+      "instructionLines": 147,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

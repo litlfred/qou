@@ -10,9 +10,11 @@
       "title": "Bean Coordination",
       "description": "Pointer to the bean-based session work-plan system (the `beans` CLI flat-file issue tracker, data under `.beans/`). Operational usage lives in todo-manager.md / session-intent.md; the generic coordinator/orchestrator logic is owned upstream by the folio-assistant repository.",
       "instructionsPath": "skills/local/bean-coordination.md",
-      "instructionLines": 70,
+      "instructionLines": 72,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

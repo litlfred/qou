@@ -10,9 +10,11 @@
       "title": "Delivery Summary",
       "description": "Post-delivery summary with server restart command and viewer links",
       "instructionsPath": "skills/local/delivery-summary.md",
-      "instructionLines": 180,
+      "instructionLines": 182,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

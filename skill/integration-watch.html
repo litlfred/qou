@@ -7,7 +7,7 @@
 <title>/integration-watch — dispatcher for the 5 integration watchers · Skill</title>
 <link rel="alternate" type="application/ld+json" href="integration-watch.jsonld">
 <script type="application/ld+json">
-{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/integration-watch.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/integration-watch","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"integration-watch","title":"/integration-watch — dispatcher for the 5 integration watchers","description":"Dispatcher for the `/integration-watch` slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).","instructionsPath":"skills/local/integration-watch.md","instructionLines":226,"hasInstructions":true,"hasIOContract":false,"ambiguous":true}]}
+{"@context":"https://litlfred.github.io/qou/qou.context.jsonld","@id":"https://litlfred.github.io/qou/skill/integration-watch.jsonld","partOf":"https://litlfred.github.io/qou/qou.jsonld","@graph":[{"@id":"https://litlfred.github.io/qou/skill/integration-watch","@type":"https://litlfred.github.io/bootstrap/v0/ns/Skill","name":"integration-watch","title":"/integration-watch — dispatcher for the 5 integration watchers","description":"Dispatcher for the `/integration-watch` slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).","instructionsPath":"skills/local/integration-watch.md","instructionLines":228,"inputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json","outputSchema":"https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json","hasInstructions":true,"hasIOContract":true,"ambiguous":true}]}
 </script>
 <style>
 :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fff; --muted: #6e6e73; --line: #d2d2d7; }
@@ -42,9 +42,11 @@ td .iri { font-size: 0.8em; }
 <tr><th>title</th><td>/integration-watch — dispatcher for the 5 integration watchers</td></tr>
 <tr><th>description</th><td>Dispatcher for the <code>/integration-watch</code> slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).</td></tr>
 <tr><th>instructionsPath</th><td>skills/local/integration-watch.md</td></tr>
-<tr><th>instructionLines</th><td>226</td></tr>
+<tr><th>instructionLines</th><td>228</td></tr>
+<tr><th>inputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json</a></td></tr>
+<tr><th>outputSchema</th><td><a class="iri" href="https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json">https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json</a></td></tr>
 <tr><th>hasInstructions</th><td>true</td></tr>
-<tr><th>hasIOContract</th><td>false</td></tr>
+<tr><th>hasIOContract</th><td>true</td></tr>
 <tr><th>ambiguous</th><td>true</td></tr>
 </table>
 

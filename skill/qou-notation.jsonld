@@ -10,9 +10,11 @@
       "title": "QOU notation and naming",
       "description": "\"QOU's naming convention (LaTeX label to QOU.* declaration), glossary blocks and defterm/refterm, category-theory notation, the notation register and collision rules, and the Hecke-skein σᵢ convention.\"",
       "instructionsPath": "skills/local/qou-notation.md",
-      "instructionLines": 169,
+      "instructionLines": 171,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

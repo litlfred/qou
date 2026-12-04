@@ -1955,6 +1955,24 @@
       "bibo:pages": "845-917"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/baxter1972",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Partition function of the eight-vertex lattice model",
+      "dcterms:creator": [
+        "Baxter, Rodney J."
+      ],
+      "dcterms:issued": "1972",
+      "dcterms:isPartOf": "Annals of Physics",
+      "bibo:volume": "70",
+      "bibo:issue": "1",
+      "bibo:pages": "193-228",
+      "bibo:doi": "10.1016/0003-4916(72)90335-1",
+      "dcterms:identifier": "https://doi.org/10.1016/0003-4916(72)90335-1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bazhanov-mangazeev-sergeev2008",
       "@type": [
         "fabio:Work",
@@ -6711,6 +6729,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1207.4990"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/delduca-dixon-maltoni2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "New color decompositions for gauge amplitudes at tree and loop level",
+      "dcterms:creator": [
+        "Del Duca, Vittorio",
+        "Dixon, Lance",
+        "Maltoni, Fabio"
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "571",
+      "bibo:pages": "51-70",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-ph/9910563"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/deleaval-kriegler2024",
       "@type": [
         "fabio:Work",
@@ -8545,6 +8581,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9408041"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/faddeev1996",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "How algebraic Bethe ansatz works for integrable model",
+      "dcterms:creator": [
+        "Faddeev, Ludwig D."
+      ],
+      "dcterms:issued": "1996",
+      "dcterms:isPartOf": "Symétries quantiques (Les Houches, 1995)",
+      "dcterms:identifier": "https://arxiv.org/abs/hep-th/9605187"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/falbel-koseleff-rouillier2013",
       "@type": [
         "fabio:Work",
@@ -9278,6 +9328,22 @@
       ],
       "dcterms:issued": "2003",
       "dcterms:identifier": "https://arxiv.org/abs/math/0305275"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/francis-graham2006",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Centres of Hecke algebras: the Dipper–James conjecture",
+      "dcterms:creator": [
+        "Francis, Andrew",
+        "Graham, John"
+      ],
+      "dcterms:issued": "2006",
+      "dcterms:isPartOf": "Journal of Algebra",
+      "bibo:volume": "306",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0603314"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/franecki-kapranov-1999",
@@ -11223,6 +11289,21 @@
       "bibo:isbn": "978-0521312059"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/goodman-delaharpe-jones1989",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Coxeter Graphs and Towers of Algebras",
+      "dcterms:creator": [
+        "Goodman, Frederick M.",
+        "de la Harpe, Pierre",
+        "Jones, Vaughan F. R."
+      ],
+      "dcterms:issued": "1989",
+      "dcterms:publisher": "Springer-Verlag"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gorbunov2024",
       "@type": [
         "fabio:Work",
@@ -11963,6 +12044,25 @@
       "dcterms:publisher": "Springer",
       "bibo:doi": "10.1007/978-3-642-61458-3",
       "bibo:isbn": "978-3-642-61458-3"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/habegger-lin1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The classification of links up to link-homotopy",
+      "dcterms:creator": [
+        "Habegger, Nathan",
+        "Lin, Xiao-Song"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Journal of the American Mathematical Society",
+      "bibo:volume": "3",
+      "bibo:issue": "2",
+      "bibo:pages": "389-419",
+      "bibo:doi": "10.1090/S0894-0347-1990-1026062-0",
+      "dcterms:identifier": "https://doi.org/10.1090/S0894-0347-1990-1026062-0"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/habegger-masbaum2000",
@@ -15784,6 +15884,23 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/krammer2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Braid groups are linear",
+      "dcterms:creator": [
+        "Krammer, Daan"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "155",
+      "bibo:issue": "1",
+      "bibo:pages": "131-156",
+      "dcterms:identifier": "https://annals.math.princeton.edu/2002/155-1/p03"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/krasnov2021",
       "@type": [
         "fabio:Work",
@@ -16307,6 +16424,23 @@
       "bibo:issue": "1",
       "bibo:pages": "93-108",
       "bibo:doi": "10.4310/AJM.1999.v3.n1.a5"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lawrence1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Homological representations of the Hecke algebra",
+      "dcterms:creator": [
+        "Lawrence, Ruth J."
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "135",
+      "bibo:issue": "1",
+      "bibo:pages": "141-191",
+      "dcterms:identifier": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lawvere1963",
@@ -18997,6 +19131,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/0111205"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/muger2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "From subfactors to categories and topology II. The quantum double of tensor categories and subfactors",
+      "dcterms:creator": [
+        "Müger, Michael"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
+      "bibo:volume": "180",
+      "bibo:issue": "1-2",
+      "bibo:pages": "159-219",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0111205"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/muller1993",
       "@type": [
         "fabio:Work",
@@ -20406,6 +20557,25 @@
       ],
       "dcterms:issued": "2011",
       "dcterms:identifier": "https://arxiv.org/abs/1109.3255"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pasquier-saleur1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Common structures between finite systems and conformal field theories through quantum groups",
+      "dcterms:creator": [
+        "Pasquier, Vincent",
+        "Saleur, Hubert"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Nuclear Physics B",
+      "bibo:volume": "330",
+      "bibo:issue": "2-3",
+      "bibo:pages": "523-556",
+      "bibo:doi": "10.1016/0550-3213(90)90122-T",
+      "dcterms:identifier": "https://doi.org/10.1016/0550-3213(90)90122-T"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pastawski2015",
@@ -22710,6 +22880,22 @@
       ],
       "dcterms:issued": "2019",
       "dcterms:identifier": "https://arxiv.org/abs/1909.06744"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/shum1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Tortile tensor categories",
+      "dcterms:creator": [
+        "Shum, Mei Chee"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Journal of Pure and Applied Algebra",
+      "bibo:volume": "93",
+      "bibo:issue": "1",
+      "bibo:pages": "57-110"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/silliman1963",
@@ -25534,6 +25720,24 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/yang1967",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Some exact results for the many-body problem in one dimension with repulsive delta-function interaction",
+      "dcterms:creator": [
+        "Yang, Chen Ning"
+      ],
+      "dcterms:issued": "1967",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "19",
+      "bibo:issue": "23",
+      "bibo:pages": "1312-1315",
+      "bibo:doi": "10.1103/PhysRevLett.19.1312",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.19.1312"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/yang2020",
       "@type": [
         "fabio:Work",
@@ -25944,6 +26148,25 @@
       "dcterms:publisher": "American Mathematical Society",
       "dcterms:isPartOf": "Quanta of Maths",
       "bibo:pages": "659-675"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zamolodchikov-zamolodchikov1979",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Factorized S-matrices in two dimensions as the exact solutions of certain relativistic quantum field theory models",
+      "dcterms:creator": [
+        "Zamolodchikov, Alexander B.",
+        "Zamolodchikov, Alexei B."
+      ],
+      "dcterms:issued": "1979",
+      "dcterms:isPartOf": "Annals of Physics",
+      "bibo:volume": "120",
+      "bibo:issue": "2",
+      "bibo:pages": "253-291",
+      "bibo:doi": "10.1016/0003-4916(79)90391-9",
+      "dcterms:identifier": "https://doi.org/10.1016/0003-4916(79)90391-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zauner-verstraete2016",

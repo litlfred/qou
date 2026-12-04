@@ -9,9 +9,11 @@
       "name": "html-rendering-qc",
       "title": "HTML Rendering QC",
       "instructionsPath": "skills/local/html-rendering-qc.md",
-      "instructionLines": 101,
+      "instructionLines": 103,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

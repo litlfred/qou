@@ -10,9 +10,11 @@
       "title": "QOU environment: MCP, Lean setup and caches",
       "description": "\"Starting MCP servers on demand, Lean setup, the local Mathlib cache and the lake-cache restore recipe with its measurements, the retired remote MCP server, and the session-start hook.\"",
       "instructionsPath": "skills/local/qou-environment.md",
-      "instructionLines": 504,
+      "instructionLines": 506,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

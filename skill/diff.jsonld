@@ -10,9 +10,11 @@
       "title": "Diff — Content Block Change Report",
       "description": "Show per-block content changes with viewer links, changelog, and undo impact analysis",
       "instructionsPath": "skills/local/diff.md",
-      "instructionLines": 128,
+      "instructionLines": 130,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -2558,6 +2558,21 @@ AB  - Using Buchberger-Shirshov Algorithm and Composition-Diamond lemma we obtai
 ER  - 
 
 TY  - JOUR
+ID  - baxter1972
+AU  - Baxter, Rodney J.
+TI  - Partition function of the eight-vertex lattice model
+T2  - Annals of Physics
+PY  - 1972
+DA  - 1972
+VL  - 70
+IS  - 1
+SP  - 193
+EP  - 228
+DO  - 10.1016/0003-4916(72)90335-1
+UR  - https://doi.org/10.1016/0003-4916(72)90335-1
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0706.3077v2
 AU  - Bazhanov, Vladimir V.
 AU  - Mangazeev, Vladimir V.
@@ -7589,6 +7604,21 @@ UR  - https://arxiv.org/abs/1207.4990
 ER  - 
 
 TY  - JOUR
+ID  - delduca-dixon-maltoni2000
+AU  - Del Duca, Vittorio
+AU  - Dixon, Lance
+AU  - Maltoni, Fabio
+TI  - New color decompositions for gauge amplitudes at tree and loop level
+T2  - Nuclear Physics B
+PY  - 2000
+DA  - 2000
+VL  - 571
+SP  - 51
+EP  - 70
+UR  - https://arxiv.org/abs/hep-ph/9910563
+ER  - 
+
+TY  - JOUR
 ID  - deleaval-kriegler2024
 AU  - Deleaval, Luc
 AU  - Kriegler, Christoph
@@ -9499,6 +9529,16 @@ EP  - 135
 UR  - https://arxiv.org/abs/hep-th/9408041
 ER  - 
 
+TY  - CPAPER
+ID  - faddeev1996
+AU  - Faddeev, Ludwig D.
+TI  - How algebraic Bethe ansatz works for integrable model
+T2  - Symétries quantiques (Les Houches, 1995)
+PY  - 1996
+DA  - 1996
+UR  - https://arxiv.org/abs/hep-th/9605187
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-hep-th-9610193v1
 AU  - Faddeev∗♯, L.
@@ -10313,6 +10353,18 @@ TI  - Hyperbolic volume of representations of fundamental groups of cusped 3-man
 DA  - D:20210917
 UR  - https://arxiv.org/abs/math/0305275
 AB  - Let W be a compact manifold and let ρ be a representation of its fundamental group into PSL(2, C). Then the volume of ρ is deﬁned by taking any ρ-equivariant map from the universal cover f W to H3 and then by integrating the pull-back of the hyperbolic volume form on a fundamental domain. It turns out that such a volume does not depend on the choice of the equivariant map. Dunﬁeld extended this construction to the case of a non-compact (cusped) manifold M, but he did not prove the volume is well-deﬁned in all cases. We prove here that the volume of a representation is always well- deﬁned and depends only on the representation. Moreover, we show that this volume can be easily computed by straightening any ideal triangulation of M. We show that the volume of a representation is bounded from above by the relative simplicial volume of M. Finally, we prove a rigidity theorem for representations of the fundamental group of a hyperbolic manifold. Namely, we prove that if M is hyperbolic and vol(ρ) = vol(M) then ρ is discrete and faithful.
+ER  - 
+
+TY  - JOUR
+ID  - francis-graham2006
+AU  - Francis, Andrew
+AU  - Graham, John
+TI  - Centres of Hecke algebras: the Dipper–James conjecture
+T2  - Journal of Algebra
+PY  - 2006
+DA  - 2006
+VL  - 306
+UR  - https://arxiv.org/abs/math/0603314
 ER  - 
 
 TY  - JOUR
@@ -12378,6 +12430,17 @@ DO  - 10.1017/CBO9780511629143
 SN  - 978-0521312059
 ER  - 
 
+TY  - BOOK
+ID  - goodman-delaharpe-jones1989
+AU  - Goodman, Frederick M.
+AU  - de la Harpe, Pierre
+AU  - Jones, Vaughan F. R.
+TI  - Coxeter Graphs and Towers of Algebras
+PY  - 1989
+DA  - 1989
+PB  - Springer-Verlag
+ER  - 
+
 TY  - JOUR
 ID  - gorbunov2024
 AU  - Gorbunov, Sergei M.
@@ -13207,6 +13270,22 @@ DA  - 1996
 PB  - Springer
 DO  - 10.1007/978-3-642-61458-3
 SN  - 978-3-642-61458-3
+ER  - 
+
+TY  - JOUR
+ID  - habegger-lin1990
+AU  - Habegger, Nathan
+AU  - Lin, Xiao-Song
+TI  - The classification of links up to link-homotopy
+T2  - Journal of the American Mathematical Society
+PY  - 1990
+DA  - 1990
+VL  - 3
+IS  - 2
+SP  - 389
+EP  - 419
+DO  - 10.1090/S0894-0347-1990-1026062-0
+UR  - https://doi.org/10.1090/S0894-0347-1990-1026062-0
 ER  - 
 
 TY  - JOUR
@@ -17227,6 +17306,20 @@ TI  - Tannakian categories of perverse sheaves on abelian varieties
 ER  - 
 
 TY  - JOUR
+ID  - krammer2002
+AU  - Krammer, Daan
+TI  - Braid groups are linear
+T2  - Annals of Mathematics
+PY  - 2002
+DA  - 2002
+VL  - 155
+IS  - 1
+SP  - 131
+EP  - 156
+UR  - https://annals.math.princeton.edu/2002/155-1/p03
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2104.01786v1
 AU  - Krasnov, Kirill
 TI  - Spin(11, 3), particles and octonions
@@ -17771,6 +17864,20 @@ IS  - 1
 SP  - 93
 EP  - 108
 DO  - 10.4310/AJM.1999.v3.n1.a5
+ER  - 
+
+TY  - JOUR
+ID  - lawrence1990
+AU  - Lawrence, Ruth J.
+TI  - Homological representations of the Hecke algebra
+T2  - Communications in Mathematical Physics
+PY  - 1990
+DA  - 1990
+VL  - 135
+IS  - 1
+SP  - 141
+EP  - 191
+UR  - https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923
 ER  - 
 
 TY  - JOUR
@@ -20676,6 +20783,20 @@ AB  - We give a pedagogical survey of those aspects of the abstract representati
 ER  - 
 
 TY  - JOUR
+ID  - muger2003
+AU  - Müger, Michael
+TI  - From subfactors to categories and topology II. The quantum double of tensor categories and subfactors
+T2  - Journal of Pure and Applied Algebra
+PY  - 2003
+DA  - 2003
+VL  - 180
+IS  - 1-2
+SP  - 159
+EP  - 219
+UR  - https://arxiv.org/abs/math/0111205
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-0111205v1
 AU  - Müger∗, Michael
 TI  - arXiv:math/0111205v1 [math.CT] 19 Nov 2001
@@ -22203,6 +22324,22 @@ TI  - Floer cohomology in the mirror of the projective plane and a binodal cubic
 PY  - 2011
 DA  - 2011
 UR  - https://arxiv.org/abs/1109.3255
+ER  - 
+
+TY  - JOUR
+ID  - pasquier-saleur1990
+AU  - Pasquier, Vincent
+AU  - Saleur, Hubert
+TI  - Common structures between finite systems and conformal field theories through quantum groups
+T2  - Nuclear Physics B
+PY  - 1990
+DA  - 1990
+VL  - 330
+IS  - 2-3
+SP  - 523
+EP  - 556
+DO  - 10.1016/0550-3213(90)90122-T
+UR  - https://doi.org/10.1016/0550-3213(90)90122-T
 ER  - 
 
 TY  - JOUR
@@ -24867,6 +25004,19 @@ TI  - Springer correspondence for symmetric spaces
 PY  - 2019
 DA  - 2019
 UR  - https://arxiv.org/abs/1909.06744
+ER  - 
+
+TY  - JOUR
+ID  - shum1994
+AU  - Shum, Mei Chee
+TI  - Tortile tensor categories
+T2  - Journal of Pure and Applied Algebra
+PY  - 1994
+DA  - 1994
+VL  - 93
+IS  - 1
+SP  - 57
+EP  - 110
 ER  - 
 
 TY  - JOUR
@@ -28163,6 +28313,21 @@ AB  - We demonstrate that the pushforward of the product of Haar measures by the
 ER  - 
 
 TY  - JOUR
+ID  - yang1967
+AU  - Yang, Chen Ning
+TI  - Some exact results for the many-body problem in one dimension with repulsive delta-function interaction
+T2  - Physical Review Letters
+PY  - 1967
+DA  - 1967
+VL  - 19
+IS  - 23
+SP  - 1312
+EP  - 1315
+DO  - 10.1103/PhysRevLett.19.1312
+UR  - https://doi.org/10.1103/PhysRevLett.19.1312
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2009.03688v6
 AU  - Yang, Lei
 TI  - E 8 -singularity, invariant theory and modular forms
@@ -28647,6 +28812,22 @@ DA  - 2010
 PB  - American Mathematical Society
 SP  - 659
 EP  - 675
+ER  - 
+
+TY  - JOUR
+ID  - zamolodchikov-zamolodchikov1979
+AU  - Zamolodchikov, Alexander B.
+AU  - Zamolodchikov, Alexei B.
+TI  - Factorized S-matrices in two dimensions as the exact solutions of certain relativistic quantum field theory models
+T2  - Annals of Physics
+PY  - 1979
+DA  - 1979
+VL  - 120
+IS  - 2
+SP  - 253
+EP  - 291
+DO  - 10.1016/0003-4916(79)90391-9
+UR  - https://doi.org/10.1016/0003-4916(79)90391-9
 ER  - 
 
 TY  - JOUR

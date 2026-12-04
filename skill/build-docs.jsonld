@@ -10,9 +10,11 @@
       "title": "/build-docs",
       "description": "Builds the Lean HTML documentation (doc-gen4) locally in the workspace.",
       "instructionsPath": "skills/local/build-docs.md",
-      "instructionLines": 34,
+      "instructionLines": 36,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

@@ -10,9 +10,11 @@
       "title": "Online Sequence, Knot-Census & Number-Theory Database Protocol",
       "description": "Mandatory online integer-sequence, knot/link-census, number-theory, and high-precision constant-recognition lookup protocol (OEIS JSON API, KnotInfo / LinkInfo / SnapPy / Regina, LMFDB, and >= 80 dps PSLQ) for QOU computational and mathematical research (owner directive 2026-11-28, bean qou-oeis).",
       "instructionsPath": "skills/local/online-sequence-and-knot-databases.md",
-      "instructionLines": 60,
+      "instructionLines": 62,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

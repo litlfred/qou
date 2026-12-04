@@ -10,9 +10,11 @@
       "title": "QOU site and GitHub workflows",
       "description": "\"The deprecated gh-pages site, what each GitHub workflow on qou actually does (all dispatch-only), what is on the gh-pages branch, and where the retired workflows went.\"",
       "instructionsPath": "skills/local/qou-site-and-workflows.md",
-      "instructionLines": 120,
+      "instructionLines": 122,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

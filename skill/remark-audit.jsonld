@@ -10,9 +10,11 @@
       "title": "Remark Audit Skill",
       "description": "Audit remarks for provable content. Every remark must interpret a categorical/mathematical statement that can be formalized in Lean. Detects dangling remarks (no `interprets` link), ambiguous physics terms, and missing formalization.",
       "instructionsPath": "skills/local/remark-audit.md",
-      "instructionLines": 177,
+      "instructionLines": 179,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

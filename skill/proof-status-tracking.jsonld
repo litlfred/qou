@@ -10,9 +10,11 @@
       "title": "Proof Status Tracking",
       "description": "Track formalization status, per-block QA sidecars (<block>.qa.json), Lean static declaration/sorry/axiom censuses, KG import-DAG & Reservoir library readiness, and Python computation witness staleness across folio/.",
       "instructionsPath": "skills/local/proof-status-tracking.md",
-      "instructionLines": 87,
+      "instructionLines": 89,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

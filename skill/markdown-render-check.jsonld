@@ -9,9 +9,11 @@
       "name": "markdown-render-check",
       "title": "Markdown Render Check",
       "instructionsPath": "skills/local/markdown-render-check.md",
-      "instructionLines": 212,
+      "instructionLines": 214,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

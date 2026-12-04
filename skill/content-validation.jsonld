@@ -9,9 +9,11 @@
       "name": "content-validation",
       "title": "Content Validation Skill",
       "instructionsPath": "skills/local/content-validation.md",
-      "instructionLines": 297,
+      "instructionLines": 299,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

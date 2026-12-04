@@ -5147,6 +5147,31 @@
     "note": "arXiv:1203.6531"
   },
   {
+    "id": "baxter1972",
+    "type": "article-journal",
+    "title": "Partition function of the eight-vertex lattice model",
+    "author": [
+      {
+        "family": "Baxter",
+        "given": "Rodney J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "container-title": "Annals of Physics",
+    "volume": "70",
+    "issue": "1",
+    "page": "193-228",
+    "DOI": "10.1016/0003-4916(72)90335-1",
+    "URL": "https://doi.org/10.1016/0003-4916(72)90335-1",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Star-triangle / Yang–Baxter relation in the eight-vertex model (survey row E1)."
+  },
+  {
     "id": "arxiv-0706.3077v2",
     "type": "article-journal",
     "title": "Exact solution of the Faddeev-Volkov model",
@@ -15501,6 +15526,37 @@
     "note": "Survey of Toeplitz-determinant asymptotics WITH error terms: the strong Szegő limit theorem (smooth symbol → exponentially small remainder via the Borodin–Okounkov identity), Fisher–Hartwig singularities (jump/arc symbol → ALGEBRAIC power-law remainder), Toeplitz+Hankel, double-scaling. §11 (p49–53) treats the moving soft edge as a DOUBLE-SCALING limit (Painlevé II/Airy) and identifies the Poissonized Plancherel determinant (Gessel) as exactly this problem, citing Baik–Deift–Johansson. PDF library/arxiv-1207.4990v3/."
   },
   {
+    "id": "delduca-dixon-maltoni2000",
+    "type": "article-journal",
+    "title": "New color decompositions for gauge amplitudes at tree and loop level",
+    "author": [
+      {
+        "family": "Del Duca",
+        "given": "Vittorio"
+      },
+      {
+        "family": "Dixon",
+        "given": "Lance"
+      },
+      {
+        "family": "Maltoni",
+        "given": "Fabio"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": "571",
+    "page": "51-70",
+    "URL": "https://arxiv.org/abs/hep-ph/9910563",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Colour-ordered / trace-basis decomposition (survey row A10: Reading only, not applicable to formal statements). arXiv:hep-ph/9910563."
+  },
+  {
     "id": "deleaval-kriegler2024",
     "type": "article",
     "title": "q-variational Hormander functional calculus and Schrodinger and wave maximal estimates",
@@ -19365,6 +19421,27 @@
     "note": "arXiv:hep-th/9408041 (1994 Varenna Course CXXVII lectures; IOS Press 1996, pp. 117-135), treating the compact q-Pochhammer dilogarithm S(w) = (w; q)_infty in integrable lattice models. Disambiguated 2026-11-24 (bean qou-1buz): the earlier record grafted co-author R. M. Kashaev from faddeev_kashaev1994 and DOI 10.1007/BF02101594 (Commun. Math. Phys. 169, 1-23, 1995, which is Krob-Leclerc on quasideterminants). Four works were conflated across inline Lean `-- Ref: [faddeev1994]` comments: (1) compact pentagon (x;q)_infty: faddeev_kashaev1994 (Mod. Phys. Lett. A 9(5), 427-434, 1994, DOI 10.1142/S0217732394000447; note 10.1142/S0217732394002793 on QOU/Archimedean/DilogPart* is spurious); (2) compact S(w) Varenna lectures: this entry (faddeev1994, hep-th/9408041); (3) modular double and noncompact integral quantum dilogarithm Phi_b: faddeev1995 (Lett. Math. Phys. 34, 249-254, 1995, DOI 10.1007/BF01872779, hep-th/9504111 — the true source for QOU/Archimedean/DilogPart* and QOU/MathlibExt/*Dilogarithm*); (4) Liouville modular-double Phi_b: faddeev-kashaev-volkov2000 (Commun. Math. Phys. 219, 199-219, 2001, hep-th/0006107)."
   },
   {
+    "id": "faddeev1996",
+    "type": "paper-conference",
+    "title": "How algebraic Bethe ansatz works for integrable model",
+    "author": [
+      {
+        "family": "Faddeev",
+        "given": "Ludwig D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": "Symétries quantiques (Les Houches, 1995)",
+    "URL": "https://arxiv.org/abs/hep-th/9605187",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Quantum inverse scattering method: R-matrix, transfer matrix and Bethe ansatz (survey rows A9, E1). arXiv:hep-th/9605187."
+  },
+  {
     "id": "arxiv-hep-th-9610193v1",
     "type": "article-journal",
     "title": "KNOTS AND PARTICLES",
@@ -21020,6 +21097,32 @@
     "URL": "https://arxiv.org/abs/math/0305275",
     "abstract": "Let W be a compact manifold and let ρ be a representation of its fundamental group into PSL(2, C). Then the volume of ρ is deﬁned by taking any ρ-equivariant map from the universal cover f W to H3 and then by integrating the pull-back of the hyperbolic volume form on a fundamental domain. It turns out that such a volume does not depend on the choice of the equivariant map. Dunﬁeld extended this construction to the case of a non-compact (cusped) manifold M, but he did not prove the volume is well-deﬁned in all cases. We prove here that the volume of a representation is always well- deﬁned and depends only on the representation. Moreover, we show that this volume can be easily computed by straightening any ideal triangulation of M. We show that the volume of a representation is bounded from above by the relative simplicial volume of M. Finally, we prove a rigidity theorem for representations of the fundamental group of a hyperbolic manifold. Namely, we prove that if M is hyperbolic and vol(ρ) = vol(M) then ρ is discrete and faithful.",
     "note": "arXiv:math/0305275"
+  },
+  {
+    "id": "francis-graham2006",
+    "type": "article-journal",
+    "title": "Centres of Hecke algebras: the Dipper–James conjecture",
+    "author": [
+      {
+        "family": "Francis",
+        "given": "Andrew"
+      },
+      {
+        "family": "Graham",
+        "given": "John"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "container-title": "Journal of Algebra",
+    "volume": "306",
+    "URL": "https://arxiv.org/abs/math/0603314",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Centre of the type-A Hecke algebra = symmetric polynomials in the Jucys–Murphy elements (survey row E6). arXiv:math/0603314; journal pages not verified."
   },
   {
     "id": "arxiv-math-9909088v1",
@@ -25313,6 +25416,37 @@
     "note": "Sign-sequence presentation of $\\mathbf{No}$: every surreal number is a function $\\alpha \\to \\{+,-\\}$ for some ordinal $\\alpha$.  Provides the canonical grading used to lift braid words to surreals via Hecke eigenspace choices."
   },
   {
+    "id": "goodman-delaharpe-jones1989",
+    "type": "book",
+    "title": "Coxeter Graphs and Towers of Algebras",
+    "author": [
+      {
+        "family": "Goodman",
+        "given": "Frederick M."
+      },
+      {
+        "family": "de la Harpe",
+        "given": "Pierre"
+      },
+      {
+        "family": "Jones",
+        "given": "Vaughan F. R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "publisher": "Springer-Verlag",
+    "collection-title": "Mathematical Sciences Research Institute Publications",
+    "collection-number": "14",
+    "publisher-place": "New York",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Bratteli diagrams and towers of algebras (survey row A6)."
+  },
+  {
     "id": "gorbunov2024",
     "type": "article-journal",
     "title": "Rate of convergence in the central limit theorem for the determinantal point process with Bessel kernel",
@@ -27043,6 +27177,35 @@
     "publisher-place": "Berlin, Heidelberg",
     "edition": "2",
     "collection-title": "Texts and Monographs in Physics"
+  },
+  {
+    "id": "habegger-lin1990",
+    "type": "article-journal",
+    "title": "The classification of links up to link-homotopy",
+    "author": [
+      {
+        "family": "Habegger",
+        "given": "Nathan"
+      },
+      {
+        "family": "Lin",
+        "given": "Xiao-Song"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Mathematical Society",
+    "volume": "3",
+    "issue": "2",
+    "page": "389-419",
+    "DOI": "10.1090/S0894-0347-1990-1026062-0",
+    "URL": "https://doi.org/10.1090/S0894-0347-1990-1026062-0",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). String links up to link-homotopy via pure braids; Milnor mu-bar invariants as the complete invariants (survey row A4). Metadata checked against ams.org."
   },
   {
     "id": "habegger-masbaum2000",
@@ -34972,6 +35135,30 @@
     "note": "PDF library/disssubmission/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "krammer2002",
+    "type": "article-journal",
+    "title": "Braid groups are linear",
+    "author": [
+      {
+        "family": "Krammer",
+        "given": "Daan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "155",
+    "issue": "1",
+    "page": "131-156",
+    "URL": "https://annals.math.princeton.edu/2002/155-1/p03",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Faithfulness of the Lawrence–Krammer representation for all n (survey row A3). Metadata checked against the Annals page."
+  },
+  {
     "id": "arxiv-2104.01786v1",
     "type": "article-journal",
     "title": "Spin(11, 3), particles and octonions",
@@ -36025,6 +36212,30 @@
     "page": "93-108",
     "DOI": "10.4310/AJM.1999.v3.n1.a5",
     "note": "The Poincare-sphere WRT invariant as an Eichler integral of a weight-3/2 false theta; flat-connection asymptotics via near-modularity. Foundation of the Sigma(2,3,5) keystone false-theta machinery. NOT READ AT FULL TEXT IN-REPO and not needed for it: `hikami2005brieskorn` (library/arxiv-math-ph-0405028v2/0405028v2.pdf) restates the Poincare-sphere result as its Theorem 10, attributed to this paper, and generalises it to all Sigma(p1,p2,p3). Every host carrying this paper is EGRESS_BLOCKED from the remote execution environment (math.huji.ac.il, people.mpim-bonn.mpg.de, arxiv.org, doi.org), so read Hikami instead unless the PDF is uploaded. RELEVANCE TO c_sigma: the Brieskorn asymptotic has the shape sqrt(N) * sum_l S_l e^{i CS N}, with S_l the Reidemeister torsion (Hikami section 6) and the exponential a PHASE only since Vol = 0 -- so it is the non-hyperbolic analogue of c_sigma = k |tau_DG|^{-1/2}, with a different N-power and no Lobachevsky saddle. The two must not be conflated."
+  },
+  {
+    "id": "lawrence1990",
+    "type": "article-journal",
+    "title": "Homological representations of the Hecke algebra",
+    "author": [
+      {
+        "family": "Lawrence",
+        "given": "Ruth J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "135",
+    "issue": "1",
+    "page": "141-191",
+    "URL": "https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-135/issue-1/Homological-representations-of-the-Hecke-algebra/cmp/1104201923",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Homological braid representations on configurations of points; the two-point case is the Lawrence–Krammer representation (survey row A3). Metadata checked against Project Euclid."
   },
   {
     "id": "lawvere1963",
@@ -43604,6 +43815,30 @@
     "note": "arXiv:math/0203206"
   },
   {
+    "id": "muger2003",
+    "type": "article-journal",
+    "title": "From subfactors to categories and topology II. The quantum double of tensor categories and subfactors",
+    "author": [
+      {
+        "family": "Müger",
+        "given": "Michael"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "180",
+    "issue": "1-2",
+    "page": "159-219",
+    "URL": "https://arxiv.org/abs/math/0111205",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). The Drinfeld centre of a spherical fusion category is modular (survey row B7; not applicable at generic q). arXiv:math/0111205."
+  },
+  {
     "id": "arxiv-math-0111205v1",
     "type": "article-journal",
     "title": "arXiv:math/0111205v1 [math.CT] 19 Nov 2001",
@@ -46488,6 +46723,35 @@
     },
     "URL": "https://arxiv.org/abs/1109.3255",
     "note": "PDF library/arxiv-1109.3255v2/1109.3255v2.pdf — arXiv:1109.3255v2 [math.SG], stamped 13 Feb 2014; id year is the arXiv submission. Cited with a caveat: its 'twisting sheaf O(1)' is a FALSE COGNATE for the QOU twist `T_q` — Serre twist shifts a grading, `T_q` deforms the identity by an idempotent. What does connect is the ℤ-graded coordinate ring ⊕ H⁰(O(n)) as a template for where a grading on spectral-sequence pages could come from, which is the input `BarGradedCollapse` does not supply for the Gröbner filtration."
+  },
+  {
+    "id": "pasquier-saleur1990",
+    "type": "article-journal",
+    "title": "Common structures between finite systems and conformal field theories through quantum groups",
+    "author": [
+      {
+        "family": "Pasquier",
+        "given": "Vincent"
+      },
+      {
+        "family": "Saleur",
+        "given": "Hubert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Nuclear Physics B",
+    "volume": "330",
+    "issue": "2-3",
+    "page": "523-556",
+    "DOI": "10.1016/0550-3213(90)90122-T",
+    "URL": "https://doi.org/10.1016/0550-3213(90)90122-T",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). U_q(sl_2)-symmetric open XXZ chain = Temperley–Lieb Hamiltonian (survey row A9)."
   },
   {
     "id": "pastawski2015",
@@ -51785,6 +52049,29 @@
     },
     "URL": "https://arxiv.org/abs/1909.06744",
     "note": "PDF library/arxiv-1909.06744v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  },
+  {
+    "id": "shum1994",
+    "type": "article-journal",
+    "title": "Tortile tensor categories",
+    "author": [
+      {
+        "family": "Shum",
+        "given": "Mei Chee"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Journal of Pure and Applied Algebra",
+    "volume": "93",
+    "issue": "1",
+    "page": "57-110",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Framed tangles form the free tortile (ribbon) category on one object (Shum's theorem; survey row B5). Volume and pages from the standard citation (nLab 'Shum's theorem'); DOI not verified."
   },
   {
     "id": "arxiv-hep-th-9212088v1",
@@ -58100,6 +58387,31 @@
     "note": "arXiv:2603.25236"
   },
   {
+    "id": "yang1967",
+    "type": "article-journal",
+    "title": "Some exact results for the many-body problem in one dimension with repulsive delta-function interaction",
+    "author": [
+      {
+        "family": "Yang",
+        "given": "Chen Ning"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "19",
+    "issue": "23",
+    "page": "1312-1315",
+    "DOI": "10.1103/PhysRevLett.19.1312",
+    "URL": "https://doi.org/10.1103/PhysRevLett.19.1312",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Origin of the Yang–Baxter equation as the consistency condition of factorised scattering (survey row E1)."
+  },
+  {
     "id": "arxiv-2009.03688v6",
     "type": "article-journal",
     "title": "E 8 -singularity, invariant theory and modular forms",
@@ -59061,6 +59373,35 @@
     "collection-title": "Clay Mathematics Proceedings",
     "collection-number": 11,
     "note": "Foundational definition of quantum modular forms — functions on ℚ whose obstruction to modularity under SL₂(ℤ) (esp. $x \\mapsto -1/x$) extends analytically; for knots the Kashaev / colored-Jones asymptotics near roots of unity are quantum-modular. The $q \\mapsto \\tilde{q}$ modular-partner transformation + the $\\sqrt{2\\pi/\\hbar}$ radial-asymptotic prefactor are the conjectural frame for the QOU $Q_\\beta$ $c_k$ $\\sqrt{u}/\\varepsilon$ bar-involution (the bar-odd $a_1$ as the odd part under the modular S-transform). See docs/audits/2026-06-13-qbeta-heat-fmap-symbolic-and-literature.md."
+  },
+  {
+    "id": "zamolodchikov-zamolodchikov1979",
+    "type": "article-journal",
+    "title": "Factorized S-matrices in two dimensions as the exact solutions of certain relativistic quantum field theory models",
+    "author": [
+      {
+        "family": "Zamolodchikov",
+        "given": "Alexander B."
+      },
+      {
+        "family": "Zamolodchikov",
+        "given": "Alexei B."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "container-title": "Annals of Physics",
+    "volume": "120",
+    "issue": "2",
+    "page": "253-291",
+    "DOI": "10.1016/0003-4916(79)90391-9",
+    "URL": "https://doi.org/10.1016/0003-4916(79)90391-9",
+    "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Factorised S-matrices and the Zamolodchikov–Faddeev algebra (survey row E1)."
   },
   {
     "id": "zauner-verstraete2016",

@@ -34218,6 +34218,11 @@
           "size": "86.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/BorromeanMilnorTriple.lean",
+          "bytes": 5647,
+          "size": "5.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/BraidGroup.lean",
           "bytes": 4297,
           "size": "4.2 KB"
@@ -34241,6 +34246,11 @@
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/BraidedBlockShiftTrace.lean",
           "bytes": 12797,
           "size": "12.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/BraidedStrandAction.lean",
+          "bytes": 7330,
+          "size": "7.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/BranchingPushforwardMultiplicativity.lean",
@@ -117778,6 +117788,11 @@
           "size": "784 B"
         },
         {
+          "path": "references/baxter1972.json",
+          "bytes": 699,
+          "size": "699 B"
+        },
+        {
           "path": "references/bazhanov-mangazeev-sergeev2008.json",
           "bytes": 1197,
           "size": "1.2 KB"
@@ -119178,6 +119193,11 @@
           "size": "1.5 KB"
         },
         {
+          "path": "references/delduca-dixon-maltoni2000.json",
+          "bytes": 841,
+          "size": "841 B"
+        },
+        {
           "path": "references/deleaval-kriegler2024.json",
           "bytes": 803,
           "size": "803 B"
@@ -119723,6 +119743,11 @@
           "size": "1.3 KB"
         },
         {
+          "path": "references/faddeev1996.json",
+          "bytes": 663,
+          "size": "663 B"
+        },
+        {
           "path": "references/faddeev_kashaev1994.json",
           "bytes": 1178,
           "size": "1.2 KB"
@@ -119941,6 +119966,11 @@
           "path": "references/francaviglia2003.json",
           "bytes": 688,
           "size": "688 B"
+        },
+        {
+          "path": "references/francis-graham2006.json",
+          "bytes": 757,
+          "size": "757 B"
         },
         {
           "path": "references/franecki-kapranov-1999.json",
@@ -120528,6 +120558,11 @@
           "size": "687 B"
         },
         {
+          "path": "references/goodman-delaharpe-jones1989.json",
+          "bytes": 787,
+          "size": "787 B"
+        },
+        {
           "path": "references/gorbunov2024.json",
           "bytes": 996,
           "size": "996 B"
@@ -120721,6 +120756,11 @@
           "path": "references/haag1996.json",
           "bytes": 508,
           "size": "508 B"
+        },
+        {
+          "path": "references/habegger-lin1990.json",
+          "bytes": 869,
+          "size": "869 B"
         },
         {
           "path": "references/habegger-masbaum2000.json",
@@ -121833,6 +121873,11 @@
           "size": "646 B"
         },
         {
+          "path": "references/krammer2002.json",
+          "bytes": 676,
+          "size": "676 B"
+        },
+        {
           "path": "references/krasnov2021.json",
           "bytes": 997,
           "size": "997 B"
@@ -121991,6 +122036,11 @@
           "path": "references/lawrence-zagier-1999.json",
           "bytes": 1532,
           "size": "1.5 KB"
+        },
+        {
+          "path": "references/lawrence1990.json",
+          "bytes": 889,
+          "size": "889 B"
         },
         {
           "path": "references/lawvere1963.json",
@@ -122858,6 +122908,11 @@
           "size": "879 B"
         },
         {
+          "path": "references/muger2003.json",
+          "bytes": 761,
+          "size": "761 B"
+        },
+        {
           "path": "references/muller1993.json",
           "bytes": 944,
           "size": "944 B"
@@ -123286,6 +123341,11 @@
           "path": "references/pascaleff2011.json",
           "bytes": 1165,
           "size": "1.1 KB"
+        },
+        {
+          "path": "references/pasquier-saleur1990.json",
+          "bytes": 815,
+          "size": "815 B"
         },
         {
           "path": "references/pastawski2015.json",
@@ -124021,6 +124081,11 @@
           "path": "references/shoji2019.json",
           "bytes": 819,
           "size": "819 B"
+        },
+        {
+          "path": "references/shum1994.json",
+          "bytes": 693,
+          "size": "693 B"
         },
         {
           "path": "references/silliman1963.json",
@@ -124863,6 +124928,11 @@
           "size": "812 B"
         },
         {
+          "path": "references/yang1967.json",
+          "bytes": 779,
+          "size": "779 B"
+        },
+        {
           "path": "references/yang2015icosahedron.json",
           "bytes": 388,
           "size": "388 B"
@@ -125003,6 +125073,11 @@
           "size": "1.1 KB"
         },
         {
+          "path": "references/zamolodchikov-zamolodchikov1979.json",
+          "bytes": 863,
+          "size": "863 B"
+        },
+        {
           "path": "references/zauner-verstraete2016.json",
           "bytes": 788,
           "size": "788 B"
@@ -125079,8 +125154,8 @@
         },
         {
           "path": "schema/references.ts",
-          "bytes": 137292,
-          "size": "134.1 KB"
+          "bytes": 137679,
+          "size": "134.5 KB"
         },
         {
           "path": "schema/subject-audiences.ts",

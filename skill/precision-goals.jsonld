@@ -10,9 +10,11 @@
       "title": "Precision goals",
       "description": "\"QOU's two-leg precision goal (compute precision ≤ 1 ppQ, per-observable accuracy σ_pred ≤ σ_exp/100), the q₀ anchor convention (CODATA 2022 muon pin) and their history. Read before any precision-affecting work.\"",
       "instructionsPath": "skills/local/precision-goals.md",
-      "instructionLines": 1382,
+      "instructionLines": 1384,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

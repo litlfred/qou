@@ -10,9 +10,11 @@
       "title": "/integration-watch — dispatcher for the 5 integration watchers",
       "description": "Dispatcher for the `/integration-watch` slash command. Routes to one or more of the six concrete integration watchers / audits (proof-integration-watcher, canonical-watcher, compute-integration-watcher, detangler-integration-watcher, one-voice-integration-watcher, proposition-consolidation-audit). With no argument, lists the available watchers and asks the user which to invoke. With arguments, dispatches the named watchers in parallel (each gets its own Monitor, queue, ledger, and PR-subscription set).",
       "instructionsPath": "skills/local/integration-watch.md",
-      "instructionLines": 226,
+      "instructionLines": 228,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

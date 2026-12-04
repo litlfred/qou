@@ -10,9 +10,11 @@
       "title": "fsh-guts is the Recycle Bin",
       "description": "\"fsh-guts is the Recycle Bin: the default way to get rid of old content. Never delete; never delete anything from a KG without the owner's explicit consent. How to retire content (scripts/retire-to-fsh-guts.sh), how the deletion guard checks it, and how to record consent.\"",
       "instructionsPath": "skills/local/fsh-guts-recycle-bin.md",
-      "instructionLines": 158,
+      "instructionLines": 160,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

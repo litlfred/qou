@@ -10,9 +10,11 @@
       "title": "/prepare-merge-auto — Autonomous merge pipeline",
       "description": "Full autonomous prepare-merge → resolve → merge pipeline. Coordinates with sibling PRs, resolves review comments, asks structured questions only when blocked, then merges.",
       "instructionsPath": "skills/local/prepare-merge-auto.md",
-      "instructionLines": 423,
+      "instructionLines": 425,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]

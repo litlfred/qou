@@ -10,9 +10,11 @@
       "title": "idle-backlog",
       "description": "While idle or waiting on a long-running async task (Lean build, compute script, CI run, background agent), pull the applicable backlog in priority order and work non-conflicting items instead of stalling. Generalises AGENTS.md's 5-minute idle trigger into a reusable skill. Use whenever blocked on an async wait with no substantive output to produce.",
       "instructionsPath": "skills/local/idle-backlog.md",
-      "instructionLines": 60,
+      "instructionLines": 62,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
       "hasInstructions": true,
-      "hasIOContract": false,
+      "hasIOContract": true,
       "ambiguous": true
     }
   ]
