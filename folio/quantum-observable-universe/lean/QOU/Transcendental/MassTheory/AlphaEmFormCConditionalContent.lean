@@ -1,25 +1,16 @@
 import QOU.Transcendental.MassTheory.AlphaEmTwoLoopBlochSchwinger
 import Mathlib.Analysis.PSeries
+import QOU.Core.AlphaEmFormCConditionalContent
 
 /-!
-# What the Form C conditional (`AlphaEmTwoLoopBlochSchwingerClass`) actually asserts
+# What the Form C conditional (`AlphaEmTwoLoopBlochSchwingerClass`) actually asserts: the archimedean step
 
-`AlphaEmTwoLoopBlochSchwingerClass q δ α` is the carrier of the "Form C" two-loop
-Bloch-`B₃` reading of `1/α_EM` (audit
-`docs/audits/2026-11-24-alpha-em-two-loop-bloch-schwinger-l4t2-9y43.md`, candidate
-`C1`, quoted there at `−0.16σ` against CODATA 2022). Its prose says `δ` is the
-weight-3 defect `Δ_{B₃}(q) = ζ(3) − Li₃(q⁻²)`. **The class does not say that:**
-`δ` is a free real parameter, constrained only by `0 ≤ δ`.
+The algebraic part of this module lives in `QOU.Core.AlphaEmFormCConditionalContent` (same namespace, same
+declaration names). This file keeps what needs the real place.
 
-This file proves that, as a consequence, the class is equivalent to a *formula
-for `δ` in terms of `α`* (`class_iff`): for given `q > 1` and `α > 0`, exactly one
-`δ` satisfies it, namely `deltaReq q α`, and it does whenever that number is
-`≥ 0` (`class_of_deltaReq_nonneg`). So the class is a one-parameter envelope that
-any `α` in range satisfies by choosing `δ`; it does not encode the Form C claim.
-The Form C claim is the identification `δ = ζ(3) − Li₃(q⁻²)`, which no Lean
-declaration currently states.
+The real place enters through `habiroNorm_pos` (kept with it, because their statements or proofs are analytic or use it: `deltaReq`, `fixedPoint_iff_delta`, `class_iff`, `class_of_deltaReq_nonneg`, `delta_unique`, `deltaB3`, `deltaB3_summable`, `deltaB3_nonneg`, `deltaB3_one`, `FormCPinned`, `formCPinned_iff`). Every declaration whose statement and proof are algebraic lives in Core.
 
-Nothing here is a statement about measured `α`; `α` is a real variable.
+Archimedean step: T2 habiroNorm_pos
 -/
 
 set_option autoImplicit false
@@ -31,11 +22,6 @@ open QOU.QInteger (qIntBal)
 open QOU.Archimedean.BringSchwingerNormalizationDerivation (habiroNorm hHecke)
 open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
 
-/-- The part of the fixed-point equation that does not involve `δ`. -/
-noncomputable def restTerm (q α : ℝ) : ℝ :=
-  (q * qIntBal q 9 * qIntBal q 10 + (2 * 4) / bringSurfaceArea) +
-    α * habiroNorm q * (1 - (hHecke q) ^ 2 * α)
-
 /-- The unique `δ` compatible with a given `(q, α)`. -/
 noncomputable def deltaReq (q α : ℝ) : ℝ :=
   (Real.pi * firstBetti 4 / habiroNorm q) * ((1 / α - restTerm q α) / α ^ 2)
@@ -44,9 +30,6 @@ theorem habiroNorm_pos {q : ℝ} (hq : 0 < q) : 0 < habiroNorm q := by
   unfold habiroNorm
   have : 0 < q⁻¹ := inv_pos.2 hq
   positivity
-
-theorem firstBetti_four_pos : 0 < firstBetti 4 := by
-  unfold firstBetti; norm_num
 
 /-- The fixed-point equation pins `δ`: it holds iff `δ = deltaReq q α`. -/
 theorem fixedPoint_iff_delta {q δ α : ℝ} (hq : 0 < q) (hα : α ≠ 0) :
@@ -95,24 +78,9 @@ theorem delta_unique {q δ δ' α : ℝ} (h : AlphaEmTwoLoopBlochSchwingerClass 
     (h' : AlphaEmTwoLoopBlochSchwingerClass q δ' α) : δ = δ' :=
   ((class_iff q δ α).1 h).2.2.2.trans ((class_iff q δ' α).1 h').2.2.2.symm
 
-
-/-! ## Pinning `δ` to the weight-3 defect
-
-`deltaB3 q = Σ_{n ≥ 1} (1 − q^{−2n}) / n³`, which is `ζ(3) − Li₃(q⁻²)` written as one
-series. Every term is `≥ 0` for `q ≥ 1`, so the defect is `≥ 0` without any
-analysis, and it vanishes at `q = 1`. -/
-
 /-- The weight-3 defect `ζ(3) − Li₃(q⁻²)` as a single series. -/
 noncomputable def deltaB3 (q : ℝ) : ℝ :=
   ∑' n : ℕ, (1 - (q ^ 2)⁻¹ ^ (n + 1)) / ((n + 1 : ℕ) : ℝ) ^ 3
-
-theorem deltaB3_term_nonneg {q : ℝ} (hq : 1 ≤ q) (n : ℕ) :
-    0 ≤ (1 - (q ^ 2)⁻¹ ^ (n + 1)) / ((n + 1 : ℕ) : ℝ) ^ 3 := by
-  apply div_nonneg _ (by positivity)
-  have h1 : (q ^ 2)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hq)
-  have h0 : 0 ≤ (q ^ 2)⁻¹ := by positivity
-  have : (q ^ 2)⁻¹ ^ (n + 1) ≤ 1 := pow_le_one₀ h0 h1
-  linarith
 
 theorem deltaB3_summable {q : ℝ} (hq : 1 ≤ q) :
     Summable fun n : ℕ => (1 - (q ^ 2)⁻¹ ^ (n + 1)) / ((n + 1 : ℕ) : ℝ) ^ 3 := by
