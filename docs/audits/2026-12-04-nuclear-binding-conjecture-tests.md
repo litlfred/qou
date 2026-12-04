@@ -273,3 +273,18 @@ higher K (K = 8 at A = 4 exceeds this container's memory). Nothing wired; the co
 - Colour-fidelity row to a flagged backup (card recommended option, taken on the standing rule): the row is now
   Unclassified, labelled backup, and out of the conjecture map. Reason: P forces 2 and 3 (proved), and neither the
   whole word nor any closed web through K₄ comes near 3.81 and 12.72 at K = 6.
+
+## Addendum: the webs under the centre average E_Z (exploratory, not preregistered)
+
+Coordinator suggestion, after PR 11420 put E_Z (conditional expectation onto the centre) into the mass-tower chart.
+Probe option `QOU_MTOWER_CHART=centre`; states `states/state-centre-K*.json`.
+
+- K = 6, all 11 webs: B₂ changes sign between K = 5 and 6 (0.024 → −0.073), so every ratio at K ≤ 6 is a ratio
+  to a near-zero denominator (B₄/B₂ "12.2" at K = 6 is this artefact, not a match). Not usable.
+- E_Z does see topology: at fixed K the A = 4 webs spread widely (K = 3: B₄/B₂ from 0.17 to 1.49).
+- Higher K (A ≤ 3): B₂ = −0.200 (K = 12, last step 0.003); B₃(path) = −0.665, B₃(K₃) = −0.909 (K = 10, last step
+  0.02). All negative: the whole cluster word is **anti-bound** under E_Z. Ratios at K = 10: B₃/B₂ = 3.49 (path),
+  4.77 (K₃); AME 3.81. Not adopted: the sign is wrong, and neither web is picked by the q-ILP on anything but
+  crossings (which picks the path).
+- A = 4 at K = 8 runs out of memory (15 GB) even alone under E_Z; the channel-trace route stores d_J² entries per
+  channel, which at n = 6 is no smaller than the doubled word.
