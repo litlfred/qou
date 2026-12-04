@@ -200,3 +200,30 @@ energy itself), so the two can be compared on one footing. Nothing wired.
 
 Coordinator lead (centre average E_Z, PR #11420): checked structurally, not applicable; the shell
 sum counts each (n, l, j, m) state once per species and has no doubled word W†W.
+
+## D14. Removing the double count: radial placement plus the shell term (owner: "fix")
+
+Preregistered (addendum D14). Probe `radial_plus_shell_probe.py`, witness
+`shell-coulomb-attribution-radial-plus-shell.witness.json`. Both placements evaluated here with the
+production pieces (strong part minus corpus Coulomb); 2,484 measured nuclides with A ≥ 16.
+
+| model | detrended heavy RMS (MeV) | mean abs. error | magic dip Z (MeV) | magic dip N (MeV) |
+|---|---|---|---|---|
+| production (layer fold, F1) | 12.68 | 30.69 % | +3.90 (overbound) | −1.97 |
+| radial placement | 10.31 | 30.03 % | −4.31 | −7.88 |
+| **radial + D12a shell term** | **9.73** | 30.31 % | **+0.65** | −2.38 |
+| layer fold + shell term (double count) | 14.45 | 30.97 % | +8.86 | +3.53 |
+
+- **P22 holds:** radial + shell has the lowest detrended heavy RMS of the four (9.73 against 12.68).
+- **P23 holds:** mean error 30.31 % against production's 30.69 % (radial alone is 30.03 %).
+- **P24 fails narrowly:** the Z dip falls from 3.90 to 0.65 MeV, but the N dip is 2.38 against 1.97.
+- Reading: the shell term does on the radial placement what the layer fold does by placement,
+  and does it better (RMS 9.73 vs 12.68), with magic-Z binding almost exactly right. On top of the
+  layer fold it double counts (14.45).
+
+Status: the shell term is Conditional on `CrossingStrandBondRangeHypothesis` (range λ̄_π/2 via
+`StrandPairBondRange.pair_range`) and on the C premise of `RadialSpinOrbitReductionHypothesis`.
+Method choices, not fitted to this table: Strutinsky width 1.2 ħω and order M = 2 (standard,
+Brack et al. 1972), Kruppa continuum subtraction, depth E_F + S̄ from production. Switching
+production back to the radial placement reverses the 2026-12-04 layer-fold ruling, so it is put
+to the owner on a card. Nothing wired here.
