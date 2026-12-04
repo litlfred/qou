@@ -239,8 +239,7 @@
 "precision": 3
 },
 "computations/atlas_render_canonical_table.py": {
-"precision": 2,
-"truncation": 1
+"precision": 2
 },
 "computations/atom_bond_dimension_measure.py": {
 "precision": 2
@@ -426,9 +425,6 @@
 },
 "computations/balanced_head_dominance_binding_period_probe.py": {
 "precision": 1
-},
-"computations/bar_involution.py": {
-"truncation": 2
 },
 "computations/bar_symmetry_three_candidates.py": {
 "precision": 1
@@ -856,8 +852,7 @@
 "precision": 1
 },
 "computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py": {
-"precision": 3,
-"truncation": 27
+"precision": 3
 },
 "computations/deltalambda/borromean_sublink_channel_sum_probe.py": {
 "literal": 1
@@ -6101,9 +6096,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/q_spectral_truncation_tower.py": {
-"truncation": 4
-},
 "computations/qbeta/_h4_route_ladder_scan.py": {
 "literal": 2
 },
@@ -7593,9 +7585,6 @@
 "computations/term7_height6_partition_enum.py": {
 "precision": 1
 },
-"computations/test_bar_involution.py": {
-"truncation": 5
-},
 "computations/test_lepton_tower_bend.py": {
 "precision": 1
 },
@@ -7971,9 +7960,6 @@
 "precision": 52,
 "rootfind": 2
 },
-"tools/qou-substrate/python/qou_substrate/divided_power.py": {
-"truncation": 7
-},
 "tools/qou-substrate/python/qou_substrate/precision.py": {
 "precision": 2
 },
@@ -7995,19 +7981,12 @@
 "precision": 4
 },
 "tools/qou-substrate/tests/test_vol_4_1_exact.py": {
-"literal": 3,
-"truncation": 1
+"literal": 3
 }
 },
 "rust": {
 "crates/gs-basis/src/lib.rs": {
 "truncation": 1
-},
-"crates/gs-basis/src/peel/bratteli_two_row.rs": {
-"truncation": 2
-},
-"crates/gs-basis/src/scalar.rs": {
-"truncation": 9
 },
 "crates/gs-basis/src/shirshov.rs": {
 "truncation": 1
@@ -8195,8 +8174,7 @@
 "literal": 34
 },
 "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
-"float": 8,
-"truncation": 6
+"float": 8
 },
 "crates/hecke-engine/src/laurent_poly_q.rs": {
 "float": 3,
@@ -8303,9 +8281,6 @@
 },
 "crates/qou-values/src/lib.rs": {
 "float": 1
-},
-"crates/qou-values/src/main.rs": {
-"truncation": 10
 },
 "crates/qou-values/src/registry.rs": {
 "truncation": 2
