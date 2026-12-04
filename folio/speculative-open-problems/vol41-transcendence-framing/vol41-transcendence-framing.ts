@@ -14,6 +14,7 @@ export default chapter({
         "vol41-function-field-analogue",
         "vol41-circle-tetrahedron-ladder",
         "vol41-relations-ladder",
+        "vol41-horn-and-complex-volume",
       ],
     }),
   ],
