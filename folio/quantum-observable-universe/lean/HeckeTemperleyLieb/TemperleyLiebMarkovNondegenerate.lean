@@ -496,6 +496,48 @@ theorem tau_jw_of_isUnit (hε : δ * ε = 1) (n : ℕ) (hg : ∀ k ≤ n, IsUnit
       T.tr_markov, ih, smul_eq_mul, show qint δ (n + 3) = δ * qint δ (n + 2) - qint δ (n + 1) from rfl]
     linear_combination (-(ε * ε ^ (n + 1))) * hc + (-(qint δ (n + 2) * ε ^ (n + 1))) * hε
 
+/-- Iterated inclusion `TL_{r+1} → TL_{r+m+1}`. -/
+noncomputable def inclIter (r : ℕ) : ∀ m : ℕ, TLFin K δ r →ₐ[K] TLFin K δ (r + m)
+  | 0 => AlgHom.id K _
+  | (m + 1) => (incl δ (r + m)).comp (inclIter r m)
+
+theorem aug_inclIter (r m : ℕ) (x : TLFin K δ r) :
+    augmentation K δ adjFin (inclIter (δ := δ) r m x) = augmentation K δ adjFin x := by
+  induction m with
+  | zero => rfl
+  | succ m ih => exact (aug_incl δ (r + m) _).trans ih
+
+/-- **An element killing every generator, of trace `0`, stays in the radical at every
+higher level.** -/
+theorem tau_inclIter_mul {r : ℕ} {p : TLFin K δ r} (hp : ∀ i, p * e K δ adjFin i = 0)
+    (hτ : T.τ r p = 0) (m : ℕ) (y : TLFin K δ (r + m)) :
+    T.τ (r + m) (inclIter (δ := δ) r m p * y) = 0 := by
+  induction m with
+  | zero =>
+    show T.τ r (p * y) = 0
+    rw [mul_eq_aug_smul hp, map_smul, hτ, smul_zero]
+  | succ m ih =>
+    set X := inclIter (δ := δ) r m p
+    show T.τ (r + m + 1) (incl δ (r + m) X * y) = 0
+    have hy : y ∈ LinearMap.range (incl δ (r + m)).toLinearMap ⊔ JJ δ (r + m) := by
+      rw [sup_eq_top δ _ (hProp δ _)]; exact Submodule.mem_top
+    obtain ⟨y, hy', z, hz, rfl⟩ := Submodule.mem_sup.mp hy
+    obtain ⟨c, rfl⟩ := hy'
+    clear hy
+    rw [mul_add, map_add]
+    have h1 : T.τ (r + m + 1) (incl δ (r + m) X * incl δ (r + m) c) = 0 := by
+      rw [← map_mul, T.tr_incl]; exact ih c
+    simp only [AlgHom.toLinearMap_apply]
+    rw [h1, zero_add]
+    induction hz using Submodule.span_induction with
+    | mem w hw =>
+      obtain ⟨a, b, rfl⟩ := hw
+      rw [← mul_assoc, ← mul_assoc, ← map_mul, T.tr_comm, ← mul_assoc, ← map_mul,
+        T.tr_markov, T.tr_comm, mul_assoc, ih, mul_zero]
+    | zero => rw [mul_zero, map_zero]
+    | add a b _ _ ha hb => rw [mul_add, map_add, ha, hb, add_zero]
+    | smul r' a _ ha => rw [mul_smul_comm, map_smul, ha, smul_zero]
+
 end MarkovRing
 
 section Markov
@@ -576,48 +618,6 @@ theorem nondegenerate_succ (hε : δ * ε = 1) (n : ℕ) (hn : Nondegenerate T n
     rw [hpx, (mul_eq_zero.mp h0).resolve_right htau, zero_smul]
   calc x = (1 - jw δ (n + 1)) * x + jw δ (n + 1) * x := by rw [sub_mul, one_mul, sub_add_cancel]
     _ = 0 := by rw [R3 _ hJ, R4, add_zero]
-
-/-- Iterated inclusion `TL_{r+1} → TL_{r+m+1}`. -/
-noncomputable def inclIter (r : ℕ) : ∀ m : ℕ, TLFin K δ r →ₐ[K] TLFin K δ (r + m)
-  | 0 => AlgHom.id K _
-  | (m + 1) => (incl δ (r + m)).comp (inclIter r m)
-
-theorem aug_inclIter (r m : ℕ) (x : TLFin K δ r) :
-    augmentation K δ adjFin (inclIter (δ := δ) r m x) = augmentation K δ adjFin x := by
-  induction m with
-  | zero => rfl
-  | succ m ih => exact (aug_incl δ (r + m) _).trans ih
-
-/-- **An element killing every generator, of trace `0`, stays in the radical at every
-higher level.** -/
-theorem tau_inclIter_mul {r : ℕ} {p : TLFin K δ r} (hp : ∀ i, p * e K δ adjFin i = 0)
-    (hτ : T.τ r p = 0) (m : ℕ) (y : TLFin K δ (r + m)) :
-    T.τ (r + m) (inclIter (δ := δ) r m p * y) = 0 := by
-  induction m with
-  | zero =>
-    show T.τ r (p * y) = 0
-    rw [mul_eq_aug_smul hp, map_smul, hτ, smul_zero]
-  | succ m ih =>
-    set X := inclIter (δ := δ) r m p
-    show T.τ (r + m + 1) (incl δ (r + m) X * y) = 0
-    have hy : y ∈ LinearMap.range (incl δ (r + m)).toLinearMap ⊔ JJ δ (r + m) := by
-      rw [sup_eq_top δ _ (hProp δ _)]; exact Submodule.mem_top
-    obtain ⟨y, hy', z, hz, rfl⟩ := Submodule.mem_sup.mp hy
-    obtain ⟨c, rfl⟩ := hy'
-    clear hy
-    rw [mul_add, map_add]
-    have h1 : T.τ (r + m + 1) (incl δ (r + m) X * incl δ (r + m) c) = 0 := by
-      rw [← map_mul, T.tr_incl]; exact ih c
-    simp only [AlgHom.toLinearMap_apply]
-    rw [h1, zero_add]
-    induction hz using Submodule.span_induction with
-    | mem w hw =>
-      obtain ⟨a, b, rfl⟩ := hw
-      rw [← mul_assoc, ← mul_assoc, ← map_mul, T.tr_comm, ← mul_assoc, ← map_mul,
-        T.tr_markov, T.tr_comm, mul_assoc, ih, mul_zero]
-    | zero => rw [mul_zero, map_zero]
-    | add a b _ _ ha hb => rw [mul_add, map_add, ha, hb, add_zero]
-    | smul r' a _ ha => rw [mul_smul_comm, map_smul, ha, smul_zero]
 
 /-- **Necessity.** -/
 theorem not_nondegenerate (hε : δ * ε = 1) (n : ℕ)
