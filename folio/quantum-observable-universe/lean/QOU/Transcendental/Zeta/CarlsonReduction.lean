@@ -2,20 +2,22 @@ import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.Topology.Algebra.Order.Floor
+import QOU.Transcendental.Zeta.CarlsonTheorem
 
 /-!
 # The Carlson reduction: `ζ` on the left half-plane from its rational values
 
 Carlson's theorem says a function holomorphic on `Re z > 0`, continuous on `Re z ≥ 0`, of
-exponential type `< π` there, and zero at every natural number, is zero. It is cited here as
-the class `CarlsonTheorem` (Carlson 1914; Boas, *Entire functions*, §9.2). It is not in Mathlib.
+exponential type `< π` there, and zero at every natural number, is zero (Carlson 1914; Boas,
+*Entire functions*, §9.2). It is not in Mathlib; it is proved in
+`QOU.Transcendental.Zeta.CarlsonTheorem` from Mathlib's Phragmén–Lindelöf principle, and
+recorded here as `carlsonTheorem : CarlsonTheorem`.
 
-* `eq_of_eq_on_nat`: under `CarlsonTheorem`, two such functions with the same values at `ℕ`
-  agree on `Re z ≥ 0`.
+* `eq_of_eq_on_nat`: two such functions with the same values at `ℕ` agree on `Re z ≥ 0`.
 * `zetaCarlson s = ζ(−s)/Γ(1+s)` is holomorphic on `Re s > −1` (`differentiableAt_zetaCarlson`),
   and its values at `n ∈ ℕ` are the rational numbers `(−1)ⁿ B_{n+1}/((n+1)·n!)`
   (`zetaCarlson_nat`), with no analysis.
-* `zeta_neg_eq_of_interpolation`: given `CarlsonTheorem` and one growth hypothesis,
+* `zeta_neg_eq_of_interpolation`: given one growth hypothesis,
   `ZetaCarlsonType` (`ζ(−s)/Γ(1+s)` has type `< π` on `Re s ≥ 0`), `ζ` on `Re s ≤ 0` is
   `Γ(1+s)` times the unique type-`< π` interpolation of those rational values.
 * `not_exp_type_zeta_neg`: the normalisation by `Γ(1+s)` is needed. `ζ(−n)` grows like a
@@ -24,15 +26,18 @@ the class `CarlsonTheorem` (Carlson 1914; Boas, *Entire functions*, §9.2). It i
 
 `ZetaCarlsonType` is true for every `τ > π/2`, by the functional equation
 `ζ(−s)/Γ(1+s) = −2 (2π)^{−1−s} sin(πs/2) ζ(1+s)` and the logarithmic growth of `ζ` on
-`Re = 1`; it is left as a named hypothesis.
+`Re = 1`; it is left as a named hypothesis. Discharging it needs a growth bound for `ζ` on
+`Re s ≥ 1` away from `s = 1` (any bound `‖ζ(σ + it)‖ ≤ C e^{ε|t|}` with `ε < π/2` would do);
+Mathlib has no vertical-line growth estimate for `riemannZeta`.
 
-The two analytic inputs are therefore one cited theorem of complex analysis (Carlson, a
-Phragmén–Lindelöf argument) and one growth bound. The data being interpolated are rational.
+The analytic inputs are therefore one theorem of complex analysis (Carlson, proved in
+`CarlsonTheorem.lean` from Phragmén–Lindelöf) and one named growth bound. The data being
+interpolated are rational.
 
 Archimedean step: T1 QOU.Transcendental.Zeta.CarlsonReduction.ZetaCarlsonType
-(it rests on the cited, ζ-independent `CarlsonTheorem`).
+(the only remaining hypothesis; Carlson's theorem itself is proved).
 
-Sorry-free; `CarlsonTheorem` and `ZetaCarlsonType` are hypotheses, not axioms.
+Sorry-free; `ZetaCarlsonType` is a hypothesis, not an axiom.
 -/
 
 namespace QOU.Transcendental.Zeta.CarlsonReduction
@@ -45,10 +50,15 @@ def HasTypeOnRight (F : ℂ → ℂ) (τ : ℝ) : Prop :=
 
 /-- **Carlson's theorem** (Carlson 1914; Boas, *Entire functions*, Thm 9.2.1; Titchmarsh,
 *Theory of functions*, §5.81), in the special case of a type bound on the whole half-plane. -/
-class CarlsonTheorem : Prop where
-  eq_zero : ∀ (F : ℂ → ℂ) (τ : ℝ), τ < Real.pi →
+def CarlsonTheorem : Prop :=
+  ∀ (F : ℂ → ℂ) (τ : ℝ), τ < Real.pi →
     DifferentiableOn ℂ F {z | 0 < z.re} → ContinuousOn F {z | 0 ≤ z.re} →
     HasTypeOnRight F τ → (∀ n : ℕ, F n = 0) → ∀ z : ℂ, 0 ≤ z.re → F z = 0
+
+/-- **Carlson's theorem holds**, proved from Phragmén–Lindelöf in
+`QOU.Transcendental.Zeta.CarlsonTheorem.carlson`. -/
+theorem carlsonTheorem : CarlsonTheorem := fun F τ hτ hd hc ht h0 =>
+  QOU.Transcendental.Zeta.CarlsonTheorem.carlson F τ hτ hd hc ht h0
 
 theorem hasTypeOnRight_sub {F G : ℂ → ℂ} {τ σ : ℝ} (hF : HasTypeOnRight F τ)
     (hG : HasTypeOnRight G σ) : HasTypeOnRight (F - G) (max τ σ) := by
@@ -70,13 +80,13 @@ theorem hasTypeOnRight_sub {F G : ℂ → ℂ} {τ σ : ℝ} (hF : HasTypeOnRigh
 /-- **Uniqueness of type-`< π` interpolation.** Two functions holomorphic on `Re z > 0`,
 continuous on `Re z ≥ 0`, of exponential type `< π` there, that agree at every natural
 number agree on the whole closed half-plane. -/
-theorem eq_of_eq_on_nat [CarlsonTheorem] {F G : ℂ → ℂ} {τ σ : ℝ} (hτ : τ < Real.pi)
+theorem eq_of_eq_on_nat {F G : ℂ → ℂ} {τ σ : ℝ} (hτ : τ < Real.pi)
     (hσ : σ < Real.pi) (hFd : DifferentiableOn ℂ F {z | 0 < z.re})
     (hGd : DifferentiableOn ℂ G {z | 0 < z.re}) (hFc : ContinuousOn F {z | 0 ≤ z.re})
     (hGc : ContinuousOn G {z | 0 ≤ z.re}) (hF : HasTypeOnRight F τ) (hG : HasTypeOnRight G σ)
     (h : ∀ n : ℕ, F n = G n) : ∀ z : ℂ, 0 ≤ z.re → F z = G z := by
   intro z hz
-  have := CarlsonTheorem.eq_zero (F - G) (max τ σ) (max_lt hτ hσ) (hFd.sub hGd)
+  have := carlsonTheorem (F - G) (max τ σ) (max_lt hτ hσ) (hFd.sub hGd)
     (hFc.sub hGc) (hasTypeOnRight_sub hF hG) (fun n => by simp [h n]) z hz
   exact sub_eq_zero.mp this
 
@@ -113,14 +123,15 @@ theorem zetaCarlson_nat (n : ℕ) :
 /-- The single analytic input: `ζ(−s)/Γ(1+s)` has exponential type `< π` on `Re s ≥ 0`.
 True with any `τ > π/2` (functional equation: `ζ(−s)/Γ(1+s) = −2(2π)^{−1−s} sin(πs/2) ζ(1+s)`,
 and `ζ(1+s)` grows at most logarithmically on `Re s ≥ 0` away from `s = 0`;
-Titchmarsh, *The theory of the Riemann zeta-function*, §3.5). Cited, not proved here. -/
+Titchmarsh, *The theory of the Riemann zeta-function*, §3.5). Named, not proved here: Mathlib
+has no vertical-line growth bound for `riemannZeta`. -/
 def ZetaCarlsonType : Prop := ∃ τ : ℝ, τ < Real.pi ∧ HasTypeOnRight zetaCarlson τ
 
 /-- **The continuation of `ζ` to the left half-plane is determined by its rational values at
-the negative integers, given one growth bound.** Under Carlson's theorem and the type bound,
+the negative integers, given one growth bound.** By Carlson's theorem and the type bound,
 any `G` holomorphic on `Re s > 0`, continuous on `Re s ≥ 0`, of type `< π`, with
 `G(n) = (−1)ⁿ B_{n+1}/((n+1)·n!)`, gives `ζ(−s) = Γ(1+s)·G(s)` for every `Re s ≥ 0`. -/
-theorem zeta_neg_eq_of_interpolation [CarlsonTheorem] (hζ : ZetaCarlsonType) {G : ℂ → ℂ}
+theorem zeta_neg_eq_of_interpolation (hζ : ZetaCarlsonType) {G : ℂ → ℂ}
     {σ : ℝ} (hσ : σ < Real.pi) (hGd : DifferentiableOn ℂ G {z | 0 < z.re})
     (hGc : ContinuousOn G {z | 0 ≤ z.re}) (hG : HasTypeOnRight G σ)
     (hval : ∀ n : ℕ, G n = ((-1 : ℚ) ^ n * bernoulli (n + 1) / ((n + 1) * n.factorial) : ℚ)) :
