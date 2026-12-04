@@ -22,7 +22,7 @@ for the Schouten bracket [vaisman1994] and is not formalised here.
 The multivector `ξ` lives in Mathlib's exterior algebra, contraction is Mathlib's
 `CliffordAlgebra.contractLeft` at the zero quadratic form, and every field `K` works.
 
-Status: **proposed erratum**, awaiting the author's adjudication (issue #11246).
+Status: **erratum, adjudicated by the author** on 2026-12-04 (issue #11246): Lemma 3.4 is false as stated.
 -/
 
 namespace FothLeitner2003.RankErratum
