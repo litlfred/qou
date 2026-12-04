@@ -80,4 +80,28 @@ theorem mass2_unknot (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
   field_simp
   ring
 
+/-- **`W` and `μ` share one link class.** The `W` slot word `σ₁⁴` (two strands) and the muon
+word `σ₁⁴σ₂⁻¹` both close to `T(2,4)`, so the braid-class mass is equal. -/
+theorem mass_W_eq_mu (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    mass2 q 4 = massWord q 3 (r21a q * r21a q * r21a q * r21a q * r21bInv q) := by
+  rw [massWord_tau q hq h2]
+  simp [mass2, trace2, y2, y11]
+  field_simp
+  ring
+
+/-- **`Z` and `τ` share one link class.** The `Z` slot word `σ^6` (two strands) and the tau
+word `σ₁⁶σ₂⁻¹` both close to `T(2,6)`: mass `(q²+1)(q⁴+1)(q⁸−q²+1)/q¹⁸`. -/
+theorem mass_Z_eq_tau (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+    mass2 q 6 = (q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 8 - q ^ 2 + 1) / q ^ 18 ∧
+    massWord q 5 (r21a q * r21a q * r21a q * r21a q * r21a q * r21a q * r21bInv q) =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * (q ^ 8 - q ^ 2 + 1) / q ^ 18 := by
+  constructor
+  · simp [mass2, trace2, y2, y11]
+    field_simp
+    ring
+  · simp [massWord, MassReadingForced.y3, MassReadingForced.y21, r21a, r21bInv_eq,
+      Matrix.trace_fin_two]
+    field_simp
+    ring
+
 end QOU.Observations.MesonElectronMassCoincidence
