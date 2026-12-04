@@ -35,3 +35,12 @@ Polar form and phase split agree with direct evaluation to < 1e-80.
 - Masbaum form is worse for modulus bounds: max-term rate of the outer sum ≈ 0.95 (`masbaum_rate.py`; inner Σ_k|[n,k]| gives 0.612). So the q-binomial horn route does not beat 0.4846.
 - Ohtsuki form, summing over j first (V_i = Σ_j ζ^{−ij}/(ζ)_j², then max_i |V_i/(ζ)_i|): measured rate ≈ 0.454–0.456 from N = 150, 300, 600 (`inner_sum_rate.py`), against termwise 0.4846 and true 0.4501. Almost all the cancellation is in the one-variable j-sum.
 - After reflection, V_i is a 4₁-amplitude sum Σ_{m≥i} (−1)^m w^{4im−2m(m+1)} S_m² with a linear-in-m phase drift over the √N-wide 4₁ peak. Summation by parts only removes polynomial factors; the exponential gain needs a contour shift, i.e. the horn asymptotic at complex angle (complex dilogarithm). That is the next analytic step, and it is one-dimensional.
+
+## Follow-up 2: the inner sum obeys an exact cyclic recurrence
+File `QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence.lean` (sorry-free).
+- F(y) = Σ_{j<N} y^j/(ζ;ζ)_j² satisfies (1−y)F(y) − 2F(ζy) + F(ζ²y) = −1/N² on y^N = 1 (`innerF_rec`).
+- O_N = N²ζ Σ_i (F(ζ^{−i}) − T_i)/(ζ;ζ)_i (`ohtsukiSum_eq_innerF`).
+- Transfer-matrix roots factor: |λ±| = 1/(2 sin(πi/2N)), 1/(2 cos(πi/2N)); so F should follow the level-2N horn product.
+  Measured K_N = max_i |F(ζ^{−i})|·∏_{k≤i}2 sin(πk/2N) = 1.014, 1.047, 1.003, 1.002 (N = 30…240).
+- Conditional on that horn law (`norm_ohtsukiSum_le_of_innerF`), the rate drops to max_a (2Λ(πa/2)+Λ(πa))/π = 0.45876, saddle 4 sin(πa/2) sin(πa) = 1. True value 0.45011; the remaining 0.0087 is cancellation in the outer i-sum.
+- Open: prove the horn law for F (transfer matrix tracking + an a priori bound on F(1); |F(1)| → 1 numerically). Elementary: no complex dilogarithm needed.
