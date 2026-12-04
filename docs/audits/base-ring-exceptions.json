@@ -32,60 +32,6 @@
    "pr": "#11432",
    "reason": "Haar budget sign for 0 < q: the statement is an inequality over a strictly ordered field and divides by positive q-numbers; its ring core is OqSU2BudgetLittleQJacobi (CommRing, IsUnit hypotheses)."
   },
-  "HeckeTemperleyLieb/TLBraidedModular.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the braid-derived S-matrix equals S via the vacuum and cable rows; S-matrix nondegeneracy itself is over a domain"
-  },
-  "HeckeTemperleyLieb/TLCableLoop.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the cable recursion and cable_trace are over a commutative ring with A and [k] units"
-  },
-  "HeckeTemperleyLieb/TLGaussSumModulus.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "upstream-bound: level_functional_equation_and_modulus uses braid_modular_relation of TLBraidedModular, which is field-bound at a primitive root of unity; the Gauss-sum identity itself is over a commutative ring"
-  },
-  "HeckeTemperleyLieb/TLHopfLinkRow.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; the Hopf trace and e·p·e identity are over a commutative ring with A and [k] units"
-  },
-  "HeckeTemperleyLieb/TLSlideIso.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): slide isomorphisms on capEmb/tens of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
-  },
-  "HeckeTemperleyLieb/TLSpinChainMarkovTrace.lean": {
-   "field-class": 1,
-   "field-tactic": 8,
-   "pr": "#11601",
-   "reason": "the vacuum row from the spin-chain Markov trace is field-bound at a primitive root of unity (as TLVacuumRowFromJonesWenzl); the U_q(sl₂) spin-chain representation itself is restatable with q a unit (follow-up)"
-  },
-  "HeckeTemperleyLieb/TLTensorCorner.lean": {
-   "field-class": 1,
-   "field-tactic": 4,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): tensor corners on capEmb/MvN of TLCupCapCorner and TLQuotientTensor, field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
-  },
-  "HeckeTemperleyLieb/TLVacuumRowFromJonesWenzl.lean": {
-   "field-class": 1,
-   "pr": "#11601",
-   "reason": "at a primitive root of unity the q-integers [m] are nonzero, and nonzero implies invertible (needed for the Jones–Wenzl projectors) only over a field; ring form vacuum_row_eq_sMatrix_of_isUnit is over a commutative ring"
-  },
-  "HeckeTemperleyLieb/TLZigzag.lean": {
-   "field-class": 1,
-   "field-tactic": 7,
-   "pr": "#11601",
-   "reason": "semisimplification chain (bean hkmt): mvn_slide builds on MvN and capEmb of TLCupCapCorner and TLQuotientBraiding, which are field-bound exceptions (#11438); only δ a unit is used here, so it moves with that chain"
-  },
-  "HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
-   "field-class": 2,
-   "pr": "#11601",
-   "reason": "Markov-trace nondegeneracy of TL_{n+1}(δ) is an iff with [k] ≠ 0, whose converse needs nonzero ⇒ unit, i.e. a field; the ring forms jw_spec_of_isUnit, tau_jw_of_isUnit, inclIter and tau_inclIter_mul are over a commutative ring"
-  },
   "MathlibExt/Electrical/Exhaustion.lean": {
    "field-class": 1,
    "pr": "#11432",
@@ -185,16 +131,6 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
-  "MathlibExt/GaussSumSpectralDual.lean": {
-   "field-class": 2,
-   "pr": "#11573",
-   "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
-  },
-  "MathlibExt/HasseDavenportTwo.lean": {
-   "field-class": 1,
-   "pr": "#11573",
-   "reason": "Hasse-Davenport for a character of order two over a finite field: Mathlib's gaussSum, jacobiSum and quadraticChar take a finite field F (cyclic F^×, the square-root count and the substitution x = (1+y)/2 need 2 invertible in F). The coefficient ring R stays a commutative domain."
-  },
   "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
    "field-class": 2,
    "field-tactic": 3,
@@ -206,12 +142,6 @@
    "pr": "#11519",
    "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
   },
-  "QOU/BraidsAndKnots/GammaGammaEndpointSelection.lean": {
-   "field-class": 17,
-   "field-tactic": 3,
-   "pr": "#11596",
-   "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
-  },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
    "pr": "#11409",
@@ -222,10 +152,10 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
-  "QOU/Core/BracketCut.lean": {
+  "QOU/MassTheory/OcneanuCoherentTower.lean": {
    "field-class": 1,
-   "pr": "#11510",
-   "reason": "Located cuts over a strictly ordered field: the cut structure Cut K of QOU.Core.LawvereCut (main) is stated over [Field K], and the located modulus divides ε by the arbitrary positive bracket width 2T₀ + 1; a strictly ordered comm ring in which every positive element is a unit is already a field. The divided powers go through Mathlib DividedPowers (dpK); no field tactic."
+   "pr": "#11638",
+   "reason": "Part 1 is a statement about a quotient (CoherentBranching.fraction, defined over a field) and consumes sum_addable_ocneanuWeight, which is proved by polynomial interpolation in z over an infinite field; Part 2 (trace binding) is already over a CommRing."
   },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
@@ -255,17 +185,6 @@
    "field-tactic": 1,
    "pr": "#11409",
    "reason": "the bar-parity family s^k·(s − s⁻¹) is quantified over every s > 1 with s⁻¹ and integer powers, so every element above 1 must be invertible"
-  },
-  "QOU/Observations/ConnectorStokesJacobian.lean": {
-   "field-class": 11,
-   "field-tactic": 3,
-   "pr": "#11556",
-   "reason": "The 1/12 Taylor squeeze (taylor4, key_identity_alg, stokesNumerator, stokesJacobian_sub_hbar_bounds_alg) is an ordered-field inequality with rational numerals down to 1/1152, instantiated only at ℝ in QOU/Transcendental; hbarQAlg, the cancellation and the Â² identity are already over a CommRing."
-  },
-  "QOU/Observations/RydbergContentLadder.lean": {
-   "field-class": 1,
-   "pr": "#11552",
-   "reason": "Upstream-bound on SeminormalRep: murphyProd_twoRow_pauli evaluates HeckeTemperleyLieb.SeminormalRep.seminormalRep, which is defined over a field; every other theorem in the file is over a (strictly ordered) CommRing."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
