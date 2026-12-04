@@ -31,7 +31,8 @@ open Pairs
 
 /-! ## (A) triangular ⇒ independent (F16t, for any linearly ordered key) -/
 
-theorem linearIndependent_of_triangular' {ι P 𝕜 β : Type*} [Fintype ι] [Field 𝕜] [LinearOrder β]
+theorem linearIndependent_of_triangular' {ι P 𝕜 β : Type*} [Fintype ι] [CommRing 𝕜] [NoZeroDivisors 𝕜]
+    [LinearOrder β]
     (v : ι → P → 𝕜) (p : ι → P) (κ : ι → β) (hdiag : ∀ d, v d (p d) ≠ 0)
     (htri : ∀ d d', v d' (p d) ≠ 0 → d' = d ∨ κ d' < κ d) : LinearIndependent 𝕜 v := by
   classical

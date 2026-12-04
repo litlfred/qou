@@ -35,6 +35,7 @@ export default conjecture({
     "conjectural-framing",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE step. \"By Schur's lemma H is constant on each isotypic component\": Schur gives H = id ⊗ M_λ on V_λ ⊗ ℂ^{m_λ}, scalar only when the multiplicity m_λ = 1. The isotypic components of L²(M, Ω) under a finite group are infinite-dimensional (m_λ = ∞), so M_λ is an operator, not a number, and no finite table results.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-08-24",

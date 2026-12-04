@@ -390,7 +390,7 @@ theorem classical_flip_poly_rank_two (n : ℕ) :
   · rintro rfl; decide
 
 /-- No natural number has square `2`, so `(n : K)² - 2 ≠ 0` over any characteristic-zero field. -/
-theorem nat_sq_sub_two_ne_zero {K : Type*} [Field K] [CharZero K] (n : ℕ) :
+theorem nat_sq_sub_two_ne_zero {K : Type*} [CommRing K] [CharZero K] (n : ℕ) :
     (n : K) ^ 2 - 2 ≠ 0 := by
   intro h
   have h2 : ((n ^ 2 : ℕ) : K) = ((2 : ℕ) : K) := by
@@ -430,7 +430,7 @@ theorem koide_classical_match_forces_two {K : Type*} [Field K] [CharZero K] (n :
   · rintro rfl; norm_num
 
 /-- Non-unitary rank-3 Bichon bilinear form `E₃(x)` on `K³`. -/
-def E3 {K : Type*} [Field K] (x : K) : Matrix (Fin 3) (Fin 3) K :=
+def E3 {K : Type*} [CommRing K] (x : K) : Matrix (Fin 3) (Fin 3) K :=
   !![0, 1, 0; x, 0, 0; 0, 0, 1]
 
 /-- Explicit inverse of `E₃(x)` for `x ≠ 0`. -/
@@ -471,7 +471,7 @@ def Estd {K : Type*} [Field K] (q : K) : Matrix (Fin 2) (Fin 2) K :=
   !![0, 1; -q⁻¹, 0]
 
 /-- Explicit inverse of `E_std(q)`. -/
-def EstdInv {K : Type*} [Field K] (q : K) : Matrix (Fin 2) (Fin 2) K :=
+def EstdInv {K : Type*} [CommRing K] (q : K) : Matrix (Fin 2) (Fin 2) K :=
   !![0, -q; 1, 0]
 
 /-- **Rational `n = 2` `SU_q(2)` skew-duality:** at `n = 2`, `E_std(q)` satisfies

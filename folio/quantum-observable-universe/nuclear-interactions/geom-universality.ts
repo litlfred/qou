@@ -20,6 +20,7 @@ export default conjecture({
     "frobenius-pairing",
   ],
   authorNotes: [
+    { kind: "deprecated", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE (uniqueness). Conditions (1) additivity and (3) normalisation do not determine Geom: knot signature σ is additive under #, σ(○) = σ(4₁) = 0 (4₁ is amphichiral) and σ(3₁) = ±2, so Geom + σ also satisfies (1) and (3). Condition (2) \"for some fibre functor τ\" is not defined. The Lean context field `claim_universality` is therefore unsatisfiable on the real knot monoid; it is a projection, not a proof. Lean: `QOU.BraidKnot.GeomUniversalityContext.false_of_extra_invariant` — any context with a second additive invariant vanishing on ○ and 4₁ but not everywhere is inconsistent. The knot signature is such an invariant (σ(4₁)=0, σ(3₁)=±2); that topological input is cited, not formalised.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",

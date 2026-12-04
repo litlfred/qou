@@ -15,9 +15,6 @@
   "MathlibExt/AlienDerivation.lean": [
    "QOU.Mathlib.AlienDerivation"
   ],
-  "MathlibExt/AlternatingZetaTwo.lean": [
-   "QOU.MathlibExt"
-  ],
   "MathlibExt/AntiInvolutionPalindrome.lean": [
    "QOU.AntiInvolutionPalindrome"
   ],

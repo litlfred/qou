@@ -1,7 +1,7 @@
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import QOU.Transcendental.MassTheory.ThreeSubstantiveMathlibFillersReal
 import QOU.Transcendental.MassTheory.ClausenDoubleAngleSeries
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 
 /-!
 # The Cl₂ pentagon, from the Bloch–Wigner five-term relation

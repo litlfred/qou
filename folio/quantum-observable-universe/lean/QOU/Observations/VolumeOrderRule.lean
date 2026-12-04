@@ -29,7 +29,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The volume-order rule: generation `1` (muon) and `2` (tau) carry the first and second
 hyperbolic knot volumes, which are positive and strictly ordered. -/
-structure Rule (K : Type*) [Field K] [LinearOrder K] where
+structure Rule (K : Type*) [CommRing K] [LinearOrder K] where
   vol1 : K
   vol2 : K
   pos1 : 0 < vol1
