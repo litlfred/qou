@@ -229,3 +229,37 @@ Dropping the factorisation moves both ratios up, as predicted. B₄/B₂ falls i
 [2, 4.5]. B₃/B₂ lands on the edge of [1.5, 2.5]: inside at K = 8, just outside at K = 6, so it is not
 converged in K. The chain stays far from ⁴He (4.3 against 12.7). As preregistered, reaching it needs closed
 loops (step 2: q-ILP topology). Nothing is wired.
+
+## Addendum: closed-web step 2, topology over the q-ILP (preregistered, 585054ccc)
+
+Probe `computations/probes/mtower_closed_web/closed_web_qilp_probe.py`, aggregate witness
+`closed-web-qilp.witness.json`, K = 6. States: the path bond graph plus every subset of the K_A loop edges, loop
+bonds as Birman–Ko–Lee band words on the strand triple (i, j, j+1) (reduces to `bond(i)` on the path, checked).
+
+| A | loop edges | crossings | B_A/B₂ |
+|---|---|---|---|
+| 3 | none (path) | 30 | 2.586 |
+| 3 | (0,2) = K₃ | 42 | 2.650 |
+| 4 | none (path) | 42 | 4.258 |
+| 4 | one loop edge | 54–60 | 4.215–4.289 |
+| 4 | two loop edges | 66–72 | 4.228–4.298 |
+| 4 | all three = K₄ | 84 | 4.249 |
+
+AME: 3.81, 12.72. Piece-local P: 2, 3.
+
+Preregistered checks:
+1. R1 (q-ILP, fewest crossings) picks the path at A = 3 and 4, reproducing step 1 exactly. **Held.**
+2. Loops add binding. **Failed.** Closing loops moves B_A by at most 2.5 % (A = 3) and 1 % (A = 4), in both
+   directions; K₄ is not above the path.
+3. Windows K₃ ∈ [2.6, 4.5]: 2.650, held (at the edge). K₄ ∈ [4.5, 9]: 4.249, **failed**.
+4. R3 (Z(q₀) average, weight 1, labelled probe): 2.600 and 4.261, at the path. Held; the path carries 78 % and
+   52 % of Z(q₀).
+
+R2 (energy pick) is not well defined at K = 6: every B_A changes sign with K (positive for K ≤ 2, negative from
+K = 4), so "largest binding" depends on the truncation. Its formal pick at K = 6 is the (0,3) web, ratio 4.215.
+
+Reading. At K ≤ 6 the colour-fidelity tower does not see the bond topology: every web on four nucleons gives
+B₄/B₂ = 4.25 ± 0.04, a third of AME. The departure from P (2 → 2.59, 3 → 4.26) comes from evaluating the whole
+word, not from loops. So the q-ILP cannot select a saturated web through this functional at this truncation;
+the topology dependence the owner points to (shell saturation) has to enter through another operator, or at
+higher K (K = 8 at A = 4 exceeds this container's memory). Nothing wired; the colour-fidelity row stays as is.
