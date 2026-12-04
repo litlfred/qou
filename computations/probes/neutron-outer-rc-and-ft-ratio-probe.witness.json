@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T13:37:21.877379+00:00",
-  "commitSha": "acc9a2ff395171b43731493d86ee5e2ed03d9d31",
+  "computedAt": "2026-12-04T17:22:27.343817+00:00",
+  "commitSha": "3b5ac2be25cf91a87139633a755a827985701b38",
   "assertions": [
     {
       "name": "outer_correction_reproduces_cms2019_eq17",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 76,
+  "durationMs": 68,
   "computation": "neutron-outer-rc-and-ft-ratio-probe",
   "scriptFile": "neutron_outer_rc_and_ft_ratio_probe.py",
-  "scriptHash": "68ecfa9b4de1",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "d66795b652d5",
+  "scriptCommitSha": "0bbc9e0f403aea8e97e18d9281167cdf9ce7db07",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,10 +47,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

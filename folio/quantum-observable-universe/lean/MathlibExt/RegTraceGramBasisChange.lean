@@ -56,7 +56,7 @@ which is the correct statement and is weaker.  Nothing here touches the `q`-part
 Schur elements live, so this is **not** a proof of Geck–Pfeiffer 7.2.6.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix
 
@@ -165,4 +165,4 @@ theorem regTraceGram_det_eq_sq_mul_prod_matrix
 
 end Composed
 
-end QOU.MathlibExt
+end MathlibExt

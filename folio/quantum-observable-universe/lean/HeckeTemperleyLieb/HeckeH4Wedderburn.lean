@@ -32,7 +32,7 @@ so only `q ≠ 0` remains.
 **Semisimplicity note:** the Prop-level corollary
 `IsSemisimpleRing (H4A K (q - q⁻¹))` is derived in `HeckeH4Semisimple` by
 transfer along this isomorphism, with the matrix factors supplied by
-`QOU.MathlibExt.MatrixSemisimple`.  The explicit isomorphism below is the
+`MatrixSemisimple`.  The explicit isomorphism below is the
 stronger statement.
 
 HONESTY (STRICT, §"Axiomatization is NOT a Proof"): every declaration below

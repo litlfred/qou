@@ -9,39 +9,9 @@
   "@type": [
     "cat-harness:SourceDocument"
   ],
-  "title": "arxiv-1606.01978v2",
-  "contains": [
-    "library/arxiv-1606.01978v2/sections/sec-front-matter",
-    "library/arxiv-1606.01978v2/sections/sec-000",
-    "library/arxiv-1606.01978v2/sections/sec-001",
-    "library/arxiv-1606.01978v2/sections/sec-002",
-    "library/arxiv-1606.01978v2/sections/sec-003",
-    "library/arxiv-1606.01978v2/sections/sec-004",
-    "library/arxiv-1606.01978v2/sections/sec-005",
-    "library/arxiv-1606.01978v2/sections/sec-006",
-    "library/arxiv-1606.01978v2/sections/sec-007",
-    "library/arxiv-1606.01978v2/sections/sec-008",
-    "library/arxiv-1606.01978v2/sections/sec-009",
-    "library/arxiv-1606.01978v2/sections/sec-010",
-    "library/arxiv-1606.01978v2/sections/sec-011",
-    "library/arxiv-1606.01978v2/sections/sec-012",
-    "library/arxiv-1606.01978v2/sections/sec-013",
-    "library/arxiv-1606.01978v2/sections/sec-014",
-    "library/arxiv-1606.01978v2/sections/sec-015"
-  ],
+  "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
+  "contains": [],
   "provenance": "ingested",
-  "narrative": [
-    {
-      "text": "COMBINATORIAL DESCRIPTIONS OF THE CRYSTAL STRUCTURE ON CERTAIN PBW BASES — Using the theory of PBW bases, one can realize the crystal B(∞ ) for any semisimple Lie algebra over C using Kostant\n\n**COMBINATORIAL DESCRIPTIONS OF THE CRYSTAL STRUCTURE ON CERTAIN PBW BASES**\n\n*BEN SALISBURY, ADAM SCHULTZE, AND PETER TINGLEY*\n\n24 pp, 17 sections.\n\n**Abstract.** Using the theory of PBW bases, one can realize the crystal B(∞ ) for any semisimple Lie algebra over C using Kostant partitions as the underlying set. In fact there are many such realizations, one for each reduced e xpression for the longest element of the Weyl group. There is an algorithm to calculate the actions of the crystal operators, but it can be quite complicated. Here we s how that, for certain reduced expressions, the crystal operators can also be desc ribed by a much simpler bracketing rule. We give conditions describing these reduc ed expressions, and show that there is at least one example in every type except possib ly E8, F4 and G2. We then discuss some examples.\n\n**Outline.** Front matter; 1 Introduction; 2 Background; 2.1 Crystals; 2.2 Reduced expressions and convex orders; 2.3 PBW bases and enumerations of B() by Kosta; 3 Examples: Calculating crystal operators on P; 4 Results; 4.1 Simply braided words and bracketing rules; 4.2 Existence of simply braided words; 4.3 Bracketing rules in rank 2; 4.4 General bracketing rules; 5 Examples: Calculating crystal operators usin; 5.1 Type An; 5.2 Type Dn; 5.3 Types Bn and Cn; References\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.5: There is a bijection between R(w0) and convex orders on Φ +: if\n- Theorem 2.12: For i ∈ R(w0), SpanA(Bi) = L(∞) and Bi + qL(∞) = B(∞).\n- Theorem 4.5: Fix i ∈ I and assume i ∈ R(w0) simply braided for i. Then, for any\n- Proposition 2.2: For all b ∈ B(∞) and all i ⁄= j in I, we have\n- Proposition 4.15: The following is a complete list of good enumerations of I =\n- Corollary 2.3: For any ﬁxed i ∈ I and b ∈ B(∞), the subset of B(∞)",
-      "lang": "en",
-      "state": "draft",
-      "drafted_by": {
-        "kind": "script",
-        "id": "scripts/summarize-library.py"
-      },
-      "drafted_at": "2026-12-04"
-    }
-  ],
   "inSubgraph": "https://litlfred.github.io/qou/directory/library",
   "licenceRecord": {
     "status": "unknown",
@@ -57,19 +27,10 @@
   },
   "meta": {
     "doc_id": "arxiv-1606.01978v2",
-    "title_source": "slug",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
     "source_file": "arxiv-1606.01978v2.pdf",
     "source_sha256": "51cd3cea6735e04e674a9af2c97729a83208e7331b072fe1d6dc13127c521ecf",
-    "pages": 24,
-    "arxiv": {
-      "id": "1606.01978",
-      "version": "2",
-      "primary_class": "math.QA",
-      "stamp_date": "10 Mar 2017"
-    },
-    "doi": null,
-    "document_class": "math",
-    "extractor_validated": true,
-    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+    "disposition": "referenced source — recorded, text withheld by licence"
   }
 }

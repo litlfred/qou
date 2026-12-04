@@ -4,11 +4,7 @@
   "library": {
     "docId": "arxiv-1208.1586v4",
     "dir": "library/arxiv-1208.1586v4",
-    "pdf": "library/arxiv-1208.1586v4/arxiv-1208.1586v4.pdf",
-    "stage": "candidates",
-    "pages": 26,
-    "sections": 19,
-    "arxiv": "1208.1586v4"
+    "stage": "candidates"
   },
   "type": "article-journal",
   "title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
