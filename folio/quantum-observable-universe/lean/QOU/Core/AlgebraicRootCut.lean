@@ -72,8 +72,7 @@ theorem interval_props (hab : a ≤ b) (n : ℕ) :
     obtain ⟨-, h2, -, h4⟩ := step_fst_le P _ ih.1
     refine ⟨h2, ?_⟩
     show (step P (interval P a b n)).2 - (step P (interval P a b n)).1 = _
-    rw [h4, ih.2, pow_succ]
-    field_simp
+    rw [h4, ih.2, pow_succ, div_div]
 
 theorem interval_sign (hs : P.eval a * P.eval b ≤ 0) (n : ℕ) :
     P.eval (interval P a b n).1 * P.eval (interval P a b n).2 ≤ 0 := by
