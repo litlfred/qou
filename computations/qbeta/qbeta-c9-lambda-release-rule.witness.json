@@ -372,5 +372,60 @@
    }
   },
   "note": "Readings only. D1 limit arithmetic was done while drafting (disclosed)."
+ },
+ "round10": {
+  "preregistration": "docs/audits/2026-12-04-c9-lambda-round10-core-clock-and-functionals-preregistration.md",
+  "route_A_statistical_dimension": {
+   "A1_[2]": {
+    "D": "2.01089686670712229975249197809",
+    "Lambda_over_me": "1.43147358811557317134166736063",
+    "R1_rel_err_pct": "-80.488295",
+    "R2_rel_err_pct": "47.272042"
+   },
+   "A2_[2]^2": {
+    "D": "4.04370620853252198940201933568",
+    "Lambda_over_me": "0.715736794057786585670833680313",
+    "R1_rel_err_pct": "-90.244148",
+    "R2_rel_err_pct": "-26.363979"
+   },
+   "A3_[2]^3": {
+    "D": "8.13147614462218576126555274528",
+    "Lambda_over_me": "0.477157862705191057113889120209",
+    "R1_rel_err_pct": "-93.496098",
+    "R2_rel_err_pct": "-50.909319"
+   },
+   "A4_[2]^6": {
+    "D": "66.120904290559686086121757916",
+    "Lambda_over_me": "0.238578931352595528556944560104",
+    "R1_rel_err_pct": "-96.748049",
+    "R2_rel_err_pct": "-75.45466"
+   },
+   "A5_[4]": {
+    "D": "4.1096824112079411617605687891",
+    "Lambda_over_me": "0.707540952139855727682227418734",
+    "R1_rel_err_pct": "-90.355861",
+    "R2_rel_err_pct": "-27.207179"
+   },
+   "A6_[4]^2": {
+    "D": "16.8894895209919171910638702186",
+    "Lambda_over_me": "0.353770476069927863841113709367",
+    "R1_rel_err_pct": "-95.177931",
+    "R2_rel_err_pct": "-63.60359"
+   }
+  },
+  "route_B_dimension_normalised": {
+   "B1_classical_dim": {
+    "release_over_Lambda": "1.86278493202059315695321286631",
+    "rel_err_pct": "229.40014"
+   },
+   "B2_quantum_dim": {
+    "release_over_Lambda": "1.87537269247430493551915197005",
+    "rel_err_pct": "231.62606"
+   }
+  },
+  "cells": 14,
+  "cells_within_10pct": 0,
+  "chance_at_least_one_within_10pct": "0.462615",
+  "note": "Readings only."
  }
 }
