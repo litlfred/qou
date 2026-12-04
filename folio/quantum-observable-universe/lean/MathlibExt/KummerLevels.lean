@@ -26,7 +26,7 @@ formula and Euler's theorem.
   right side depends on `k` only modulo `φ(p^e)`, by Euler's theorem. Choosing `c` with
   `c^k ≢ 1 (mod p)`, possible exactly when `(p − 1) ∤ k`, gives the congruence.
 
-What remains of `KummerCongruence p` is the class `p ∣ k`, which needs Adams' theorem.
+The classes `p ∣ k` (and Adams' theorem) are in `MathlibExt.KummerAdams`.
 
 Reference: L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 83, Cor. 5.14;
 the Voronoi congruence is in K. Ireland and M. Rosen, *A Classical Introduction to Modern Number
@@ -394,7 +394,8 @@ theorem congrModPow_of_padicNorm_le (e : ℕ) {a b : ℚ}
   field_simp
 
 /-- **`KummerCongruence p` at every level, for every prime `p`, when `p ∤ k, k'`.** The named
-Prop `KummerCongruence p` differs only by also covering the classes `p ∣ k` (Adams). -/
+Prop `KummerCongruence p` also covers the classes `p ∣ k`; see
+`MathlibExt.KummerAdams.kummerCongruence`. -/
 theorem kummerCongruence_coprime (p : ℕ) [hp : Fact p.Prime] :
     ∀ e k k' : ℕ, 1 ≤ e → 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k →
       ¬ p ∣ k' → k ≡ k' [MOD (p - 1) * p ^ (e - 1)] →
