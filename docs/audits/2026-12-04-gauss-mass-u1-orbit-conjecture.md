@@ -112,3 +112,25 @@ is the same even/odd split as the inversion parity of the Bloch-defect jet.
 **Caution (not adopted):** replacing 2t by [2]_q t would give a₀ = 1/(2π[2]_q). Form C already
 has H = [2]_q/(8π), so the two [2]_q would cancel. That changes a core formula and needs
 Carl's own tap. The diffusive limit of the q-walk is not formalised.
+
+### Two braid steps that close to a loop (Carl, 2:18 PM) and the χ card
+
+Carl: "two braid steps to define something that closes to loop (like neutrino)". Card answer
+(~19:18Z): the preference corresponds to the **chirality bit χ**, as a conjecture.
+
+The corpus neutrino is the unknot: the empty word on one strand, with ν_L and ν_R^σ told apart
+by framing, not by knot type. The two steps of the walk are the two Markov stabilisations of
+that unknot: σ₁ (weight q) or σ₁⁻¹ (weight q⁻¹) on two strands. Each one closes to the unknot,
+with framing +1 or −1. Summed with their weights they give q + q⁻¹ = [2]_q. This is also the
+quantum trace of K = diag(q, q⁻¹) on the two-dimensional representation, i.e. the loop value
+(quantum dimension) of the unknot. So:
+
+- **"two choices → a loop":** the loop value [2]_q is the sum over the two stabilisations
+  (`QWalkHeatFactor.rate_eq`). At q = 1 it is the heat factor 2.
+- **"preference → a sign":** the weighted difference q − q⁻¹ is bar-odd (`firstMoment_inv`).
+  It reverses exactly when the framing ±1, and so ν_L ↔ ν_R^σ, is swapped. Reading it as χ is
+  the conjecture (owner card). χ's **value** stays open: q > 1 fixes sign(ħ), but whether
+  that sign is "left" is a convention the corpus has not fixed.
+
+Not adopted into compute or core. A Lean statement of the stabilisation and framing
+correspondence would need the corpus Markov trace and is left as the next step.
