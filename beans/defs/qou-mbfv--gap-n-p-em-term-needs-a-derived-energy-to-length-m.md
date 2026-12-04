@@ -56,3 +56,6 @@ The pion length class λ̄_π in α·ħc/(c·λ̄) is not forced by the word. GA
 
 ## 2026-12-03 — EM energy unit and magnetic sign (PR #11056, issue #11053)
 The EM unit is not open: α·m_π (nucleus) and α·m_N (#10923) are one unit, since only α·ħc⟨1/r⟩ is physical; the open number is the cell c (ruled q₀², Conditional). H-cell at c=q₀²: Coulomb EM(n−p) = −0.3700 MeV. Magnetic term EXCLUDED as a source of missing EM (scope b, sign): same −1/3 charge-spin factor but the opposite operator sign, so it raises m_n−m_p (Lean NucleonEMMagneticSign.magnetic_opposes_coulomb, sorry-free). Arm (Gaussian, m_N/3): +0.0101 MeV, total −0.3599. Left: self-energy r ≥ 0.58, or H-cell wrong. Audit docs/audits/2026-12-03-np-em-unit-and-magnetic-sign.md.
+
+## 2026-12-04 — PR #11173 (issue #11172)
+Coulomb law S (radius from the shared q-Hankel lattice, one length): 0p orbital is smaller than 0s (0.954), radius shrinks, p-shell splits +41..+56 %. Scope (a) negative; brackets the truth with the volume law. n–p strong part vs literature: 2.12 cells (Cottingham) to 2.86 (lattice); ×2 stays a Reading; literature mechanism is one-body. Audit docs/audits/2026-12-04-coulomb-same-lattice-radius-and-np-unit-literature.md.
