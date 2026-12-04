@@ -396,6 +396,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.BorromeanLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLevelCut
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
@@ -2414,6 +2415,7 @@ import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
 import QOU.Transcendental.MathlibExt.CompositeEulerMaclaurin
 import QOU.Transcendental.MathlibExt.SinCubeBounds
 import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.GaussianSumBounds
 import QOU.Transcendental.MathlibExt.GaussianSumBound
 import QOU.Transcendental.MathlibExt.GaussianThetaBound
 import QOU.Transcendental.MathlibExt.GaussianTiltedSum
