@@ -94,6 +94,34 @@ The bean's routes so far:
 explain $m_e/M_{\mathrm{Pl}}$ or $m_e/v$. Those need a mechanism worth about 51.5 e-folds
 (P3), and nothing in the corpus produces one.
 
+## 5a. Lean requirements on the electron weight (2026-12-04, second pass)
+
+File: [`QOU/Observations/ElectronInertiaBalance.lean`](../../folio/quantum-observable-universe/lean/QOU/Observations/ElectronInertiaBalance.lean).
+Checked with `lean -DautoImplicit=false -s 65536` against the restored cache: exit 0, and
+`#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound` (no `sorryAx`).
+No empirical number appears. Here `L` is the localisation coefficient of the scale balance
+(`L = ħ²/(2m)` in hydrogen). It was written `τ` in §5; renamed to avoid the E₀ thread's
+`τ_e`, which is the electron trace.
+
+| Result | Statement | What it narrows |
+|---|---|---|
+| `ratio_of_inertia` | `L = (ħc)²/(2W)` gives ground level `−α²W/2` | the Rydberg ratio holds for every `W` |
+| `inertia_of_ratio` | the ratio forces `L·W = (ħc)²/2` | `L` and `W` are one target, not two |
+| `requirement_corpus_units` | with `ħ_q c_q = 1/q`: `L·W = 1/(2q²)` | the single equation a derivation must meet |
+| `u1_excludes_regular_loc` | U-1, `W = q(q−1)`: no `L` regular at `q = 1` meets it | scope (b); invariant: the zero of `W` at `q = 1` |
+| `u1_excludes_markovD_loc` | U-1: no `L` with denominator `q^a(q²+1)^b` | no single Markov trace at `z_D` can be `L` |
+| `t5_excludes_regular_loc` | T5, `W = h z_D² = q⁵(q−1)(q+1)/(q²+1)²`: same exclusion | every `W` carrying `(q−1)` forces a pole in `L` |
+| `locU2_mul_W`, `locU2_at_one` | U-2, `W = tr_D(e)`: `L = (q²+1)²/(2q⁵(q⁴+1))`, `L(1) = 1` | U-2 is the only candidate with a regular `L` |
+| `u2_excludes_markovD_loc` | U-2: no `L` with denominator `q^a(q²+1)^b` | `L` needs a `1/(q⁴+1)` factor no single `z_D` trace has |
+
+What remains to derive:
+
+1. Either `W` with a `(q − 1)` factor (U-1, T5, anything forced by Q_β's T4) together with an `L`
+   that has a pole at `q = 1`, or a `W` regular at `q = 1` such as U-2.
+2. For U-2, an object in the corpus whose value is `(q²+1)²/(2q⁵(q⁴+1))`. It is not a single
+   Markov trace at `z_D`; a ratio of traces, or a `q²`-integer `[2]_{q²} = q² + q⁻²`, is needed.
+3. Nothing here picks `W_e`. The choice of `W_e` stays the owner's decision (PR #11276).
+
 ## 6. Proposed next steps (not started; owner's call)
 
 1. Formalize-first: state $\tau_e W_e = 1/(2q^2)$ as a Lean conjecture class on the scale
