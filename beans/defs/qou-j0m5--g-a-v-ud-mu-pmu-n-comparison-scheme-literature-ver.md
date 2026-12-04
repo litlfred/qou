@@ -3,8 +3,9 @@
 title: 'g_A / V_ud / mu_p/mu_n comparison scheme: literature verdict'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-04T09:49:27Z
-updated_at: 2026-12-04T09:49:27Z
+updated_at: 2026-12-04T13:38:32Z
 parent: qou-2tzh
 ---
 
@@ -44,3 +45,6 @@ tau_n consequence (Reading, comparison side only): the probe's tau_n = G_F^2 m_e
 1. Rescore the g_A row against FLAG 2024 2+1+1 with a Reading label, keeping lambda as a second column.
 2. Retitle the V_ud row as the Cabibbo-angle miss and add |V_us|.
 3. Leave tau_n scored as is; record the scheme note.
+
+
+2026-12-04 leads: outer correction probe done (0.015035062 vs CMS 0.015035; tau_n 929.82 -> 916.04 s, +4.29 %). tau_n/Ft ratio: lambda_eff 1.276393, model (1+3g^2) -2.82 % (z -34) since ratio keeps delta_RC^lambda. Lean class OuterRadiativeDressingClass written (compile check running). Inner box + axial RC split to qou-serz.
