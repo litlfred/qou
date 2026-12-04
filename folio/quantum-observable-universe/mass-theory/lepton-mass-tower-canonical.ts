@@ -16,6 +16,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. An 'exists a formula' claim with a free class and a def ... : True; superseded by def:mass-identity and the lepton-word ruling. Kept for the record; not to be reworked on its old basis.",
+    },
+    {
       kind: "status",
       date: "2026-06-30",
       body:

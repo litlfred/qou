@@ -34,6 +34,11 @@ export default conjecture({
   },
   authorNotes: [
     {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict FALSE. For the electron Vol(Hopf) = 0 would give m_e = 0, but def:mass-identity gives m_e = [4]/q^3 != 0; per-isotope fit with two Lean axioms and a trivial instance using CODATA m_e; md already says superseded. Kept for the record; not to be reworked on its old basis.",
+    },
+    {
       kind: "note",
       date: "2026-08-08",
       body:

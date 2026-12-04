@@ -17,6 +17,11 @@ export default conjecture({
       ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict KNOWN-THEOREM. The braid half is proved in-repo (markov_trace_eq_tau_mul_knotFactor); the binding half is a definition compared with AME, with E_0 fixed by neutron beta decay, an empirical value.",
+    },
+    {
       kind: "status",
       date: "2026-11-22",
       body: "Markov instance proved: the Markov trace is now a linear functional on `QOU.Hecke.IwahoriHecke K q n` (`heckeMarkovTrace`, via σ_i ↦ s σ_i with s² = q, s h = q − 1), and `markovKnotFactor` / `markov_trace_eq_tau_mul_knotFactor` give tr_M x = τ(x κ) with κ central, for q ≠ 0 and every splitting (block `prop:markov-trace-hecke-functional`, sorry-free). `lean.ref` now points at that instance. The braid half of this conjecture is therefore a theorem for the Markov trace. The binding half (comparison against AME2020) is still open.",
