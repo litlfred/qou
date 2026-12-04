@@ -111,3 +111,22 @@ complete-graph coordination is excluded by saturation.
 - H2 for sizes ≥ 4 (round 9 measures size 4; U6 predicts its sign and size).
 - That the production `hecke_flint.bond` word has the Lean bond shape (PR 11182 covers the identity).
 - Which capture graph production uses for A ≥ 5. If it is complete, B2 applies to it.
+
+## Addendum (2026-12-04 ~03:40Z): U6 scored
+
+Size-4 values from the sequential-capture thread (round 9; A = 5, pnpnp, T4 = {(0,4),(1,4),(2,4),(3,4)},
+proton-pin q0, z_D, 80 digits; over and under identical to 75 digits; witnesses
+`sequential-capture-quadruple-{over,under}.witness.json`, branch `claude/project-thread-qc2vig`):
+pairs +4.750044675e-5 (all 6), triples −7.405748393e-7 (all 4), T4 +7.241964338e-9.
+
+- U6a held: K(T4) − 1 > 0, so the sign alternates again (+, −, + at sizes 2, 3, 4 into one receiver).
+- U6b held: 7.24e-9 is 0.61 × the predicted 1.18e-8, inside the factor-3 window.
+- The decay ratio falls: c3/c2 = 0.0156, c4/c3 = 0.00978. Faster than geometric at size 4.
+
+Consequence for B1, Conditional (an extrapolation, not a bound): if the ratio stays at or below
+0.00978 for every size ≥ 4, the crude lattice-animal condition 3edρ < 1 holds for d ≤ 12.5. That
+just covers fcc coordination d = 12. With ρ = 0.0156 it would cover only d ≤ 7. Whether the ratio
+keeps falling at size 5 is not measured.
+
+The geometric KP model on the complete graph gives A_max = 235 with these values (sequential-capture
+thread). That remains a finite window, consistent with B2.
