@@ -118,7 +118,8 @@ theorem haar_aeval_symm (hq : ∀ n, qSqNum q n ≠ 0) (g : K[X]) (A B : K[X]) :
     | zero => intro A B; simp
     | succ n ih =>
       intro A B
-      rw [pow_succ', Module.End.mul_apply, ev_Lp, haarState_poly_lap_symm q hq, ← ev_Lp, ev_comm,
+      rw [pow_succ', Module.End.mul_apply, ev_Lp,
+        haarState_poly_lap_symm q (fun n => IsUnit.mk0 _ (hq n)), ← ev_Lp, ev_comm,
         ih, ← pow_succ', pow_succ, Module.End.mul_apply]
   induction g using Polynomial.induction_on' with
   | add f g hf hg => simp only [map_add, LinearMap.add_apply, mul_add, add_mul, hf, hg]
