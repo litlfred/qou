@@ -1,0 +1,57 @@
+{
+  "pdf": "main.pdf",
+  "total_pages": 9,
+  "outputs": [
+    {
+      "slug": "quaternionic-matrices",
+      "title": "Quaternionic matrices and flags",
+      "pages": [
+        3,
+        3
+      ],
+      "path": "quaternionic-matrices.pdf"
+    },
+    {
+      "slug": "quatrisson-structures",
+      "title": "Quatrisson and tetraplectic structures",
+      "pages": [
+        4,
+        6
+      ],
+      "path": "quatrisson-structures.pdf"
+    },
+    {
+      "slug": "errata",
+      "title": "Errata",
+      "pages": [
+        7,
+        6
+      ],
+      "path": "errata.pdf"
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary of Definitions",
+      "pages": [
+        7,
+        9
+      ],
+      "path": "glossary.pdf"
+    },
+    {
+      "slug": "front-matter",
+      "title": "Front matter (introduction, notation, glossary, index)",
+      "pages": null,
+      "path": "front-matter.pdf",
+      "page_segments": [
+        [
+          1,
+          2
+        ]
+      ],
+      "bundled_chapters": [
+        "glossary"
+      ]
+    }
+  ]
+}
