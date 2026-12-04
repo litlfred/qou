@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:11:43.010221+00:00",
-  "commitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "computedAt": "2026-12-04T16:55:44.320664+00:00",
+  "commitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f845c876cd3c",
-  "scriptCommitSha": "4d50044c7136d05e3cf322ac8c25f6f12cbf43c9",
+  "scriptHash": "63c90648d5c1",
+  "scriptCommitSha": "bddc02d468bc504781d59b1d6302800c312b7a78",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -120,13 +120,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "docs/audits/2026-11-28-muon-mass-relation.md",
         "basis_excerpt": "CAL-2 is a calibration (#9952)",
-        "gloss": "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that identity's residual (the 12 would need to be 11.99955)",
+        "gloss": "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)",
         "conjectures": [
           {
-            "label": "conj:proton-borromean-assembly",
-            "md": "folio/quantum-observable-universe/observations/proton-borromean-assembly.md",
-            "lean_ref": "qou:QOU.AppendixQValues.ProtonBorromeanAssembly",
-            "title": "Proton Borromean mass assembly"
+            "label": "conj:muon-lepton-relation",
+            "md": "folio/quantum-observable-universe/observations/muon-lepton-relation.md",
+            "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
+            "title": "Lepton relation for the muon mass"
           }
         ]
       },
@@ -382,13 +382,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) (prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology",
+        "gloss": "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture (formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology",
         "conjectures": [
           {
-            "label": "conj:em-coupling-form-b-additive",
-            "md": "folio/quantum-observable-universe/observations/em-coupling-form-b-additive.md",
-            "lean_ref": "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass",
-            "title": "Additive Form-B assembly of the fine-structure constant"
+            "label": "conj:alpha-em-two-loop-bloch-schwinger",
+            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ]
       },
@@ -403,20 +403,18 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass",
+            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ]
       },
       "alpha_seifert": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json",
         "basis_excerpt": "Conditional/unproved",
-        "gloss": "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open",
-        "conjectures": [],
-        "conjecture_missing": "the Seifert determinant ratio as the Chern-Simons Gram Jacobian"
+        "gloss": "retired backup (owner, 2026-12-04): refuted as an exact formula at -160 sigma; kappa_Seifert = q^8/(Delta_T(2,9) Delta_T(3,5)) kept as mathematics (MMR / torsion term)"
       },
       "alpha_legacy_cs": {
         "status": "Unclassified",
@@ -424,7 +422,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/master_atlas_jacobian_80dps.py",
         "basis_excerpt": "obs[\"alpha_em_inv_cs\"]",
-        "gloss": "legacy baseline; no corpus artefact classifies it"
+        "gloss": "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"
       },
       "rydberg_form_b": {
         "status": "Conditional",
@@ -432,13 +430,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; inherits its conditional additive form",
+        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; one-loop truncation of Form C",
         "conjectures": [
           {
-            "label": "conj:em-coupling-form-b-additive",
-            "md": "folio/quantum-observable-universe/observations/em-coupling-form-b-additive.md",
-            "lean_ref": "qou:QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass",
-            "title": "Additive Form-B assembly of the fine-structure constant"
+            "label": "conj:alpha-em-two-loop-bloch-schwinger",
+            "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
+            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
+            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ]
       },
@@ -453,7 +451,7 @@
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
             "md": "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass",
+            "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
         ]
@@ -727,8 +725,8 @@
           {
             "label": "conj:baryon-number-superselection",
             "md": "folio/quantum-observable-universe/observations/baryon-number-superselection.md",
-            "lean_ref": "qou:QOU.StandardModel.BaryonSector.BaryonNumberSuperselection",
-            "title": "Baryon-number superselection and the proton ground state"
+            "lean_ref": "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection",
+            "title": "Baryon number modulo three and the proton ground state"
           }
         ]
       },
@@ -917,13 +915,12 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 4,
-      "Conditional": 32,
-      "Unclassified": 6
+      "Conditional": 31,
+      "Unclassified": 7
     },
     "conditional_without_paper_conjecture": [
       "ruled_trace_2h",
       "colour_fidelity_tower",
-      "alpha_seifert",
       "dd_mirror_split_fcc",
       "be8_wkb_width"
     ]

@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:baryon-number-superselection",
-  title: "Baryon-number superselection and the proton ground state",
-  lean: { ref: "qou:QOU.StandardModel.BaryonSector.BaryonNumberSuperselection" },
+  title: "Baryon number modulo three and the proton ground state",
+  lean: { ref: "qou:QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection" },
   tags: ["proton-decay"],
 });
