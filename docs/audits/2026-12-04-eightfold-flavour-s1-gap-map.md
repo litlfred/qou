@@ -1,0 +1,110 @@
+# Eightfold flavour SU(3), octet/decuplet and GMO — S1 gap map (2026-12-04)
+
+Stability epic `qou-5vkl`, sibling S1 (fronts `8f-flavour`, `8f-atomicity`, `8f-tseries`).
+Brief: `/mnt/project-files/stability-sm-8fold-2026-12-04/briefs.md` §S1.
+Measured against `main` at `673c10b84` (2026-12-04 15:00Z).
+
+## 0. Bottom line
+
+- **`N = 3` is postulated, not derived.** The owner answered `qou-j3w6` on 2026-11-27
+  (option A): the flavour fundamental `W` with `Λ³W ≅ 𝟙` and `Hom(𝟙, W ⊗ W) = 0` is an
+  axiom datum (`def:flavoured-quantum-observable-universe`,
+  `QOU/Core/FlavouredQuantumObservableUniverse.lean`). Every single-fibre route to a
+  3-dimensional flavour object is closed by a proved invariant (cheat sheet §4-A, seven
+  exclusions plus the fibre-functor closure of #6458). The only framework-native route
+  still open is the non-neutral Tannakian gerbe `qou-y7vg`.
+- **Given `W`, the multiplets are now read off from `W` in Lean** (this PR,
+  `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`): `Sym³W` has 10 monomials whose
+  weights are exactly the decuplet's, `W^{⊗3}` = 10 + 8 + 8 + 1 at the level of weights,
+  `W ⊗ W^∨` = 8 + 1, and with two flavours only the `Δ` quartet survives. Tier
+  **standard**: true of any `SU(3)`, not evidence for the framework.
+- **GMO at operator level, first order, is proved** for the general spurion operator on
+  `End W` (`firstOrder_gmo_adjoint`). The `(I, Y)` ansatz of
+  `GellMannOkuboIdentity.lean` is what the operator produces, not an assumption. The
+  second-order spurion `ε T A T` moves `4m_K − 3m_η − m_π` by `−2ε(t − t_s)²`
+  (`secondOrder_gmo_defect`): a shape whose sign is the sign of an unfixed `ε`. Tier
+  standard. GMO stays withdrawn as a derivation target (zero discriminating power).
+- **Atomicity T2 is wired** (this PR, `QOU/Confinement/AtomicitySelfDualChain.lean`):
+  self-duality skeleton ⟹ the jet tower is a chain, conditional on the two named premises
+  `hEmbed` (Tannakian `G ↪ Sp(V)`) and `hRankSp` (T3).
+
+## 1. Literature first
+
+| Source | What it gives | Use here |
+|---|---|---|
+| Gell-Mann, Phys. Rev. 125 (1962) 1067; Okubo, Prog. Theor. Phys. 27 (1962) 949 | first-order octet breaking ⇒ GMO | the operator form proved in §2 |
+| Coleman–Glashow, PRL 6 (1961) 423 | EM octet sum rule | already Lean (`USpinColemanGlashowLambdaSigma`) |
+| Gavrilik, hep-ph/0103325 (`library/arxiv-hep-ph-0103325v4`, eq. 17); Gavrilik–Kachurik–Tertychnyj, hep-ph/9807559 | q-deformed GMO `[3]M_Λ + M_Σ = [2](q⁻¹M_N + qM_Ξ)` from `U_q(su₄) ⊃ U_q(su₃)` | prior art for any q-GMO; audited 2026-08-04 as **fitting** (q scanned / fitted). Not wired |
+| Fulton–Harris, *Representation Theory* §15 | `Sym³ℂ³`, `ℂ³ ⊗ ℂ³*` weights | the standard-tier statements of §2 |
+
+## 2. Gap map
+
+Tiers as in `docs/sm-eightfold-derivation-cheat-sheet.md` §2.
+
+### Proved
+
+| Item | Lean | Tier |
+|---|---|---|
+| `Λ³W ≅ 𝟙` at a fibre ⟹ `dim W = 3` | `FlavourVolumeForcesDimThree`, `VolumeFormDegree.degree_three_forces_rank_three` | standard (on the datum) |
+| `dim Sym³W = 10`, `dim End₀W = 8`, from the datum | `FlavourFundamentalMultiplets.symCube_card_of_flavour_volume`, `adjoint_card_of_flavour_volume` (new) | standard |
+| Weights of `Sym³W` = decuplet; `Ω⁻ = sss` unique | `symCube_weights_perm_decuplet`, `omega_minus_is_sss` (new) | standard |
+| `W^{⊗3}` weights = 10 + 8 + 8 + 1; `W ⊗ W^∨` = 8 + 1, zero weight ×3 | `tensorCube_weights_perm`, `adjoint_weights_perm_octet`, `adjoint_zero_weight_count` (new) | standard |
+| Two flavours give only the `Δ` quartet; `Σ*, Ξ*, Ω⁻` need `s` | `isospin_symCube_weights_perm_delta`, `strange_decuplet_members_carry_s` (new) | standard |
+| First-order GMO for the general spurion operator on `End W` | `firstOrder_gmo_adjoint` (new) | standard |
+| Second-order spurion defect `−2ε(t − t_s)²` | `secondOrder_gmo_defect` (new) | standard (shape only) |
+| GMO / decuplet equal spacing hold for any first-order ansatz | `GellMannOkuboIdentity`, `DecupletEqualSpacing` | proved-neg as targets |
+| Second-order GMO under-determined (2 equations, 3 unknowns) | `GellMannOkuboSecondOrder` | proved-neg |
+| `Λ`, `Σ⁰` share weight `(0,0)`; no weight function separates them | `OctetWeightDegeneracy` | standard |
+| `Λ`–`Σ⁰` split by rank-1 Hecke sub-idempotents `e_Λ`, `e_{Σ⁰}` inside `e_{(2,1)}` | `USpinColemanGlashowLambdaSigma` | derived (operator) |
+| `End_{H₂}(S^{(2,1)})` is 2-dim, spanned by `P_Λ, P_{Σ⁰}` | `LambdaSigmaTwoChannelBracketAndUSpinSynthesis` | standard |
+| Nonet mixing unconstrained by the octet ansatz | `NonetMixingUnconstrained` | proved (content-bearing target) |
+| Gluon (3,1) octet from rank 2 + R-TL | #10814 | derived |
+| `dim V = 2` from `C(n,2) = 1` (T0) | `AtomicityFromSelfDuality.dim_two_of_choose_two_eq_one` | proved |
+| `sp₂ = sl₂` (T6 closeable core) | `AtomicitySelfDualToSymplectic.sp_fin_one_eq_sl` | proved |
+
+### Conditional (named open premise)
+
+| Item | Premise | Lean |
+|---|---|---|
+| Self-duality ⟹ jet-tower chain (T2) | `hEmbed`, `hRankSp` (hypotheses, no instance) | `AtomicitySelfDualChain.self_dual_gives_jetTowerChain` (new) |
+| Rank-1 ⟹ jet-tower chain | `RankOneImpliesSingleGenerator` (open class) | `AtomicityRankOneToSingleObject` |
+| Group rank = Lie rank | `RankGroupEqRankLie` (open class) | `AtomicityGroupRank` |
+| Every flavour-SU(3) result above | the axiom datum `W` | `FlavouredQuantumObservableUniverse` |
+
+### Open
+
+| Item | Bean | Cheapest next step |
+|---|---|---|
+| Framework-native `W` (gerbe route) | `qou-y7vg`, `qou-8pl3` | decide whether `Out(SU(3)) = ℤ/2` obstructs every gerbe route |
+| Flavour `SU(3)` = colour `SU(3)`? | `qou-cb3r` | none cheap; no object-level gate separates them (#5819) |
+| q-deformed operator GMO in Lean (octet ⋅ isospin projectors of the weighted Murphy operator) | new bean (this PR) | restrict to the `uud` (3-dim) and `uds` (6-dim) weight blocks; probe `computations/flavour_strange_strand/octet_gmo_operator_probe.py` |
+| Flavour order `u < d < s` (sets the q-GMO sign) | — (audit 2026-11-21 §4) | open, no route |
+| GMO deviation ≈ 6 % | `qou-8pl2` | needs a derived second-order coefficient `ε`; currently none |
+| Strangeness / charm as knot charges | `qou-yw3v`, `qou-n6ls`, `qou-10zv`, `qou-wyy9` | blocked on a framework-native `W` |
+| `rank Sp(2m) = m`, connected reductive (T3, T4) | `qou-atsd-t3`, `qou-atsd-t4` | Mathlib maximal-torus theory (multi-session) |
+| Bring-surface flavour routes | `qou-8pl1`, `qou-9l0d`, `qou-ak28`, `qou-ys29`, `qou-vhv6`, `qou-uq5x` | research leads, no Lean target |
+| T-series: freeze-out, mass-chain certificate | `qou-db6w`, `qou-qhrw`, `qou-s16e` | outside S1's flavour scope; untouched |
+
+### False / negative
+
+| Item | Evidence |
+|---|---|
+| "Reproducing GMO is evidence for QOU" | `gmo_cannot_discriminate` |
+| Weighted Murphy operator orders `Λ` above `Σ` (data: `Σ − Λ ≈ 77` MeV) | probe only, audit 2026-11-21 §2 (scope (a): this operator) |
+| A 3-dim fibre functor gives `8 ⊕ 1` | `FibreFunctorDimensionNotCategorical` |
+| Any single-fibre `N = 3` route (seven routes) | cheat sheet §4-A table |
+
+## 3. Bean actions
+
+- `qou-atsd-t0` → completed: `dim_two_of_choose_two_eq_one` and
+  `degree_two_forces_rank_two` are on `main`.
+- `qou-atsd-t2`, `qou-3oi0` → in progress on this PR; complete when it merges.
+  `qou-3oi0`'s blocker `qou-j3w6` was answered on 2026-11-27.
+- `qou-8pl2`, `qou-atsd-t6`, `qou-8pl3` → notes added; stay open.
+- New: the q-deformed operator-GMO Lean bean.
+
+## 4. Not changed
+
+No content block, axiom or definition is changed. `prop:borromean-decuplet` still points
+its `lean.ref` at `RowCapObstruction`; repointing it to the new file is a content change
+left for the owner's card.
