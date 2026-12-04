@@ -421,3 +421,17 @@ classical-point data Δ(0) = 0, Δ'(0) = ζ(2) and Δ'' ~ log x. Form C's open i
 antiderivative of the mean thermal charge. This narrows the claim but does not prove it.
 Why three antiderivatives (weight 3 = B₃ = dim of the Bring link UT(Σ₄)) is the open
 question. It is not derived.
+
+## Update: exact q-walk kernel and the Φ period step (2026-12-04, late)
+
+- `QOU/Transcendental/MassTheory/QWalkHeatKernel.lean` (proved, standard axioms only):
+  P_t(n) = e^{−[2]_q t} qⁿ I_{|n|}(2t); Σₙ P_t(n) zⁿ = exp(t(qz + q⁻¹z⁻¹ − [2]_q));
+  total mass 1; Doob factorisation P_t = qⁿ e^{−([2]_q−2)t} P_t^{flat};
+  diagonal P_t(0) = e^{−[2]_q t} I₀(2t); [2]_q − 2 = (q−1)²/q.
+  Sources: Feller Vol. II §II.7; Watson §2.1, §3.7; Doob 1984.
+- `QOU/Transcendental/MassTheory/PhiVanishingCyclePeriod.lean` (proved, standard axioms only):
+  the π in μ₁ = 1/(π b₁) and the π in a₀ = 1/(4π) both come from the 2πi period of dq/q;
+  the Φ equation holds iff there are g = 4 vanishing cycles (2 channels × 2).
+  Still open: the Mumford degeneration link and the Kohno dx/y normalisation.
+  No `GermPeriodShare` instance is added. Details: `docs/audits/2026-12-04-phi-germ-route-step.md`.
+- Nothing is wired into compute.
