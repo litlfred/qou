@@ -4,6 +4,7 @@ import Leitner2005.RingTheory.FormalGroup.DualNumberLaws
 import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
+import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
 import Leitner2005.Thesis.DistFiltration
 import Leitner2005.Thesis.DistMultBasis
@@ -51,6 +52,8 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
   (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13);
+* `Thesis.DistCommutativeModel` (imports `QOU`): the commutative model `C_x` for 1-geometric
+  coordinates (Prop. 6.2.2);
 * `Thesis.DistCommutator` (imports `QOU`): commutators of ordered words in the presentation
   (Lemma 6.2.6);
 * `Thesis.DistPresentationFull` (imports `QOU`): Prop. 5.2.2 without the basis hypothesis, the
