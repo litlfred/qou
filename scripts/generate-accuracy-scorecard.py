@@ -1069,7 +1069,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
