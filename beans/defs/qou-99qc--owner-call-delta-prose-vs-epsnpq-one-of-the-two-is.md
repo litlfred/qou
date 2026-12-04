@@ -9086,3 +9086,7 @@ Conclusion: any density functional can give any y3; no rule on record fixes it. 
 Preregistered (18278c7c0) before computing. Neutral arm-B γγ words ≤ 12 crossings are exactly V¹…V⁶. Rule S (largest Whitten-group symmetry, 3 components, non-split) is decided: V³ (Borromean, |Sym| = 48 = index 2 in Γ₃, cut out by ε₁ε₂ε₃ = sgn π) beats V⁶ (12). It drops the five census letters instead of replacing them; p = n, Δ = 0, Q_β = 0. Maximal symmetry is flavour-blind; flavour needs a rule breaking colour S₃ to S₂. Reading only; no Lean, nothing wired. Bean stays open.
 
 CORRECTION 2026-12-04 (26527974a): the 'Q_β = 0' above is wrong for the scoring path. V³ is already the scored element (both nucleons, C1 flavour weighting); Rule S leaves Q_β at 0.3254 MeV, conditional on C1–C3.
+
+
+## 2026-12-04 — PR #11270 (issue #11257): octet test of the flavour cell
+The n−p flavour cell 2E₀ ln q₀ fails on the baryon octet at ×1 and ×2 (scope a). Any f(K)·tr(w) with the isospin Cartan q^{H1} gives Ξ/N = 1 exactly; lattice QCDSF 2016 gives 1.59(17), 3.6σ away. Σ:N:Ξ = [2]_q:1:1 is Selected (needs q^{H1} and a linear Cartan difference). A flavour rule needs an operator that sees which strand carries s. computations/probes/np_qbeta_strangle/octet_unit/.
