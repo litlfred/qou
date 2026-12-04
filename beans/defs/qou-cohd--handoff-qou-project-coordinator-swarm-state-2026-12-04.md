@@ -136,7 +136,13 @@ Blocked on user. _(thread to update)_
 Blocked on user. _(thread to update)_
 
 ### Derive the n–p break — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuX7oWMfvV5AhowqEXKrG7Kw
-Blocked on user. _(thread to update)_
+- **Purpose:** derive the neutron–proton mass break (no empirical inputs in proofs).
+- **Status:** PR #11052 merged 2026-12-03 (issue #11051): the strands' own-cloud EM energy on the H-cell gives factor 3/2; c-free EM(n−p) −0.551 MeV (total density) vs −0.367 (pair only). Total n−p with strong cell 2E₀ ln q₀ is 0.32 MeV vs 1.293. Scope (a), nothing wired, no Lean.
+- **Open PRs:** none. **Branch:** claude/project-thread-9xznye (merged).
+- **Beans:** none new; the remaining blocker is the "n–p strong unit" item in §2.
+- **Waiting on user:** card "Where should a quark's own-cloud EM energy be booked?" (Keep both arms, recommended / total density / pair only).
+- **Next step:** derive the energy unit multiplying the forced 2 ln q flavour cell (needs ×2.11 under total density, ×1.90 under pair only).
+- **Updated:** 2026-12-04T15:15Z
 
 ### Sweep stale language from the paper — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJPKkx1jRWCt7HivjZWWCcR
 PRs: 11106 (draft). _(thread to update)_
