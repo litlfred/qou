@@ -441,6 +441,35 @@ theorem cd_ladder :
     (cdAltB 3 = true ∧ cdAltB 4 = false) := by
   decide +kernel
 
+/-- Inner product of two signed basis vectors `s₁ e_i`, `s₂ e_j`. -/
+def sip (u v : ℤ × ℕ) : ℤ := if u.2 = v.2 then u.1 * v.1 else 0
+
+/-- Polarised composition law `⟨ab, cd⟩ + ⟨ad, cb⟩ = 2⟨a,c⟩⟨b,d⟩` on all basis quadruples. By
+multilinearity this is `N(xy) = N(x) N(y)` for all elements (over a field with `2 ≠ 0`). -/
+def cdCompB (n : ℕ) : Bool :=
+  (List.range (2 ^ n)).all fun a => (List.range (2 ^ n)).all fun b =>
+    (List.range (2 ^ n)).all fun c => (List.range (2 ^ n)).all fun d =>
+      sip (cdMul n a b) (cdMul n c d) + sip (cdMul n a d) (cdMul n c b) ==
+        2 * (if a = c then 1 else 0) * (if b = d then 1 else 0)
+
+/-- **Hurwitz on the doubling**: the norm is multiplicative for `ℝ, ℂ, ℍ, 𝕆` and fails for the
+sedenions. -/
+theorem cd_composition : cdCompB 3 = true ∧ cdCompB 4 = false := by
+  decide +kernel
+
+/-- **The cross products.** On `Im ℍ` (`n = 2`) and `Im 𝕆` (`n = 3`), distinct imaginary units
+anticommute and multiply to a third imaginary unit with index `x ⊕ y`, and each squares to `−1`.
+In `n = 3` the 7 triples `{x, y, x ⊕ y}` are the lines of the Fano plane. -/
+def crossB (n : ℕ) : Bool :=
+  (List.range (2 ^ n)).all fun x => (List.range (2 ^ n)).all fun y =>
+    (x == 0 || y == 0) ||
+      (if x = y then cdMul n x y == (-1, 0)
+       else (cdMul n x y).1 == -(cdMul n y x).1 && (cdMul n x y).2 == x ^^^ y &&
+         (cdMul n x y).2 != 0)
+
+theorem cross_products : crossB 2 = true ∧ crossB 3 = true := by
+  decide +kernel
+
 /-! ## 6. The degree-five branch: covers of degree 5 and their Galois closures
 
 A transitive generating vector `(c₁, c₂, c₃)` in `S₅` with `c₁ c₂ c₃ = 1` is the monodromy of a

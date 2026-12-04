@@ -106,6 +106,12 @@ category with associator `φ = dF`, which satisfies the pentagon automatically (
 outside Lean (not committed) also finds that the hexagons hold for every `n`, `R` is a bicharacter
 only for `n ≤ 2`, and `F` is a 2-cocycle only for `n ≤ 2`.
 
+`cd_composition`: the polarised composition law `⟨ab, cd⟩ + ⟨ad, cb⟩ = 2⟨a,c⟩⟨b,d⟩` holds on
+every basis quadruple for `n = 3` and fails for `n = 4` (Hurwitz: the norm is multiplicative
+exactly for `ℝ, ℂ, ℍ, 𝕆`). `cross_products`: on `Im ℍ` and `Im 𝕆` distinct imaginary units
+anticommute and multiply to the unit of index `x ⊕ y` (the Fano-plane lines for `n = 3`), and each
+squares to `−1`. This is the trivalent vertex of the `SO(3)_q` and `(G₂)_q` families (§7).
+
 **Negative.** Every Cayley–Dickson `φ` is a coboundary, so the doubling never produces a
 cohomologically new pentagon solution, and nothing in `ℝ → ℂ → ℍ → 𝕆` forces the number 5. The
 "5" of the owner's pattern is the 5 bracketings of four objects (§3); the first pentagon solution
