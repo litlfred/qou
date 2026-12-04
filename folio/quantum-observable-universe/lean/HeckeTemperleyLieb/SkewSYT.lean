@@ -1003,9 +1003,15 @@ noncomputable def branchingFraction
     the fraction of "new" Wedderburn weight is O(1/k),
     and the q-deformation contributes O(h²) per new level.
 
-    For our q₀ ≈ 1.110: C_q ≈ h² × [2]_q ≈ 0.088,
-    so at k = 8: |error| ≤ 0.088/5 = 0.018,
-    consistent with the numerical error of 0.008 at k = 9. -/
+    The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
+    k = 8 bound 0.088/5 = 0.018, has no support: the weights
+    d_q(lam)² / [k]_q! are not coherent across levels (at q = 2,
+    f_{(3)}^{(k)} = 4/33, 457/2085, 150893/690697 for k = 3, 4, 5), so
+    the fraction depends on k and no rate is derived for them. With
+    coherent Kerov / Féray–Méliot weights the fraction is exactly
+    constant in k, so |f_μ^{(k)} - f_μ^{(0)}| = 0 with no C_q
+    (`QOU.Archimedean.CoherentBranching.fraction_exact`,
+    `kerovFraction4_eq`, HeckeTemperleyLieb/CoherentBranchingFraction.lean). -/
 -- Ref: [vershik-kerov1977] https://doi.org/10.1007/BF01106153 — classical
 --       Plancherel concentration / limit-shape argument being q-adapted
 -- Mathlib gap: q-Plancherel analysis (Kerov-Vershik q-analogue).
@@ -1102,8 +1108,9 @@ instance knotInvariantConvergence_refl (k : ℕ) (hk : k ≥ 4)
 
     where H_n is the n-th harmonic number.
     For K = 12: H_9 ≈ 2.83, so cumulative error ≤ 2.83 × C_q.
-    At q₀: 2.83 × 0.088 ≈ 0.25 MeV — consistent with the
-    observed mass table residuals of 0.05-2.7 MeV. -/
+    The numerical value C_q ≈ 0.088 has no support (see §11: the
+    d_q²/[k]_q! weights are not coherent), so the product
+    2.83 × 0.088 ≈ 0.25 MeV is not a derived bound. -/
 /-- **Cumulative-error harmonic bound — typeclass.**
     Per-`(K, C_q)` witness that the cumulative error from levels
     4 to K is bounded by `H_{K-3} · C_q`, where `H_n` is the
