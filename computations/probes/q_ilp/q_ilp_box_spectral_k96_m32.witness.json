@@ -7,9 +7,15 @@
  "n_passing_k": 45,
  "n_feasible": 26669001,
  "Z_box_q0": "3.2144216115071331062",
- "Z_box_q0_rad": "[7.59e-147 +/- 2.08e-150]",
+ "Z_box_q0_rad": "[1.73e-148 +/- 6.88e-153]",
+ "probeB_trD_numerator": "1.8537089960835315968",
+ "probeB_trD_mean_box": "0.576685083701",
+ "probeB_numerator_tail_le": "[20634.8 +/- 0.0492]",
+ "m_block_ratio_le": 0.006496981380568932,
+ "Z_tail_le": "[1.88179e-5 +/- 2.02e-11]",
+ "probeB_trD_mean_certified_err_le": "[6419.43 +/- 1.15e-3]",
  "pairs_needing_direct_scan": 0,
  "endpoint_rechecks": 2649413,
- "seconds_char_tables": 46.4,
- "seconds_states": 86.3
+ "seconds_char_tables": 46.9,
+ "seconds_states": 83.9
 }
