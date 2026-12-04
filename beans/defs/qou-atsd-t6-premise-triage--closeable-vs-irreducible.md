@@ -68,3 +68,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-04 — measured (S1)
 The closeable core `sp₂ = sl₂` is on main: `QOU/Confinement/AtomicitySelfDualToSymplectic.lean` `sp_fin_one_eq_sl` (sorry-free). The remaining inputs, `RankGroupEqRankLie` and the Tannakian `G ↪ Sp(V)` (`hEmbed`), are the irreducible premises, now threaded into the chain by `AtomicitySelfDualChain` ([#11307](https://github.com/litlfred/qou/pull/11307), branch `claude/eightfold-flavour-su3-gmo-2026-12-04`). Stays open on those.
+
+## 2026-12-04 — T6 reduced to annihilation (PR #11307, head 25186ac)
+`QOU/Confinement/AtomicityFormInvariance.lean` (sorry-free, standard axioms): `annihilates_iff_mem_sp`
+(A kills ε(x,y)=xᵀJy as a derivation ⟺ A ∈ sp(l), any l) and `selfDualToSymplectic_of_annihilates`.
+The remaining T6 content is only: Lie(Tannaka G) annihilates the morphism ε : V⊗V→𝟙 (group → Lie passage).
