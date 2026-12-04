@@ -59,9 +59,11 @@ Archimedean step: T1 `rogersL_fiveTerm` (T1: analyticity in a continuous variabl
 
 namespace QOU.QBeta.FiveTwoAbelFiveTerm
 
-/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over a
-field); they are re-exported here under their old names. -/
-export QOU.Core.PolylogArgumentAlgebra (one_sub_mul_pos one_sub_inner_left one_sub_inner_right inner_left_pos inner_left_lt_one inner_right_pos inner_right_lt_one root_bounds root_inv_one_sub root_sub_div)
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra`, over a
+commutative ring with each denominator given with an explicit inverse; they are
+re-exported here. The field forms used below are read off with `div_eq_mul_inv`. -/
+export QOU.Core.PolylogArgumentAlgebra (one_sub_mul_pos inner_left_pos inner_left_lt_one inner_right_pos
+  inner_right_lt_one root_bounds root_of_mul_one_sub_eq_one root_of_mul_eq_sub_one)
 
 open QOU.QPochhammer QOU.Archimedean QOU.QBeta.FiveTwoRogersReflection
 open Filter Topology
@@ -87,7 +89,9 @@ theorem log_one_sub_inner_left (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : 
     Real.log (1 - x * (1 - y) / (1 - x * y))
       = Real.log (1 - x) - Real.log (1 - x * y) := by
   have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
-  rw [one_sub_inner_left (ne_of_gt hd), Real.log_div (by linarith) (ne_of_gt hd)]
+  rw [(show 1 - x * (1 - y) / (1 - x * y) = (1 - x) / (1 - x * y) by
+      simpa only [div_eq_mul_inv] using QOU.Core.PolylogArgumentAlgebra.one_sub_inner_left (mul_inv_cancel₀ (ne_of_gt hd))),
+    Real.log_div (by linarith) (ne_of_gt hd)]
 
 theorem log_inner_right (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1) :
     Real.log (y * (1 - x) / (1 - x * y))
@@ -100,7 +104,9 @@ theorem log_one_sub_inner_right (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 :
     Real.log (1 - y * (1 - x) / (1 - x * y))
       = Real.log (1 - y) - Real.log (1 - x * y) := by
   have hd := one_sub_mul_pos hx0 hx1 hy0 hy1
-  rw [one_sub_inner_right (ne_of_gt hd), Real.log_div (by linarith) (ne_of_gt hd)]
+  rw [(show 1 - y * (1 - x) / (1 - x * y) = (1 - y) / (1 - x * y) by
+      simpa only [div_eq_mul_inv] using QOU.Core.PolylogArgumentAlgebra.one_sub_inner_right (mul_inv_cancel₀ (ne_of_gt hd))),
+    Real.log_div (by linarith) (ne_of_gt hd)]
 
 /-! ### Derivatives of the two inner arguments -/
 
@@ -144,10 +150,15 @@ theorem hasDerivAt_abelAux (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 
   have hdne : 1 - x * y ≠ 0 := ne_of_gt hd
   have hxy0 : 0 < x * y := mul_pos hx0 hy0
   have hxy1 : x * y < 1 := by nlinarith
-  have hl0 := inner_left_pos hx0 hx1 hy0 hy1
-  have hl1 := inner_left_lt_one hx0 hx1 hy0 hy1
-  have hr0 := inner_right_pos hx0 hx1 hy0 hy1
-  have hr1 := inner_right_lt_one hx0 hx1 hy0 hy1
+  have hinv := mul_inv_cancel₀ hdne
+  have hl0 : 0 < x * (1 - y) / (1 - x * y) := by
+    simpa only [div_eq_mul_inv] using inner_left_pos hx0 hx1 hy0 hy1 hinv
+  have hl1 : x * (1 - y) / (1 - x * y) < 1 := by
+    simpa only [div_eq_mul_inv] using inner_left_lt_one hx0 hx1 hy0 hy1 hinv
+  have hr0 : 0 < y * (1 - x) / (1 - x * y) := by
+    simpa only [div_eq_mul_inv] using inner_right_pos hx0 hx1 hy0 hy1 hinv
+  have hr1 : y * (1 - x) / (1 - x * y) < 1 := by
+    simpa only [div_eq_mul_inv] using inner_right_lt_one hx0 hx1 hy0 hy1 hinv
   -- the five pieces
   have t1 := hasDerivAt_rogersL hx0 hx1
   have t2 : HasDerivAt (fun _ : ℝ => rogersL y) 0 x := hasDerivAt_const x _
@@ -160,7 +171,10 @@ theorem hasDerivAt_abelAux (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 
   -- split every log, and rewrite the two complements
   rw [log_inner_left hx0 hx1 hy0 hy1, log_one_sub_inner_left hx0 hx1 hy0 hy1,
     log_inner_right hx0 hx1 hy0 hy1, log_one_sub_inner_right hx0 hx1 hy0 hy1,
-    one_sub_inner_left hdne, one_sub_inner_right hdne,
+    (show 1 - x * (1 - y) / (1 - x * y) = (1 - x) / (1 - x * y) by
+      simpa only [div_eq_mul_inv] using QOU.Core.PolylogArgumentAlgebra.one_sub_inner_left (mul_inv_cancel₀ hdne)),
+    (show 1 - y * (1 - x) / (1 - x * y) = (1 - y) / (1 - x * y) by
+      simpa only [div_eq_mul_inv] using QOU.Core.PolylogArgumentAlgebra.one_sub_inner_right (mul_inv_cancel₀ hdne)),
     Real.log_mul (ne_of_gt hx0) (ne_of_gt hy0)]
   have hx1' : (1 : ℝ) - x ≠ 0 := by linarith
   have hy1' : (1 : ℝ) - y ≠ 0 := by linarith
@@ -235,7 +249,8 @@ theorem tendsto_inner_left_zero (hy0 : 0 < y) (hy1 : y < 1) :
       · norm_num
     simpa using hc.tendsto.mono_left nhdsWithin_le_nhds
   · filter_upwards [mem_Ioo_nhdsWithin] with t ht
-    exact inner_left_pos ht.1 ht.2 hy0 hy1
+    simpa only [div_eq_mul_inv] using inner_left_pos ht.1 ht.2 hy0 hy1
+      (mul_inv_cancel₀ (ne_of_gt (one_sub_mul_pos ht.1 ht.2 hy0 hy1)))
 
 theorem tendsto_inner_right_zero (_hy0 : 0 < y) :
     Tendsto (fun t : ℝ => y * (1 - t) / (1 - t * y)) (𝓝[>] (0 : ℝ)) (𝓝 y) := by
@@ -300,7 +315,12 @@ theorem numerators_of_root {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
       ∧ (7 * (2 * rogersL x - rogersL (x / (x + 1))) = 5 * (Real.pi ^ 2 / 6))
       ∧ (7 * (-(2 * (Real.pi ^ 2 / 6)) + 2 * rogersL x + rogersL ((1 - x) / x))
         = -(Real.pi ^ 2 / 6)) := by
-  obtain ⟨⟨hq0, hq1⟩, ⟨hr0, hr1⟩, ⟨hs0, hs1⟩⟩ := root_bounds hlo hhi
+  have hb : (0 < 1 / (2 - x) ∧ 1 / (2 - x) < 1) ∧ (0 < x / (x + 1) ∧ x / (x + 1) < 1)
+      ∧ (0 < (1 - x) / x ∧ (1 - x) / x < 1) := by
+    simpa only [div_eq_mul_inv, one_mul] using
+      root_bounds (x := x) (by linarith) hhi (mul_inv_cancel₀ (by linarith : (2 : ℝ) - x ≠ 0))
+        (mul_inv_cancel₀ (by linarith : x + 1 ≠ 0)) (mul_inv_cancel₀ (by linarith : x ≠ 0))
+  obtain ⟨⟨hq0, hq1⟩, ⟨hr0, hr1⟩, ⟨hs0, hs1⟩⟩ := hb
   have hx0 : (0 : ℝ) < x := by linarith
   have h2 : (2 : ℝ) - x ≠ 0 := by intro h; linarith [h ▸ (rfl : (2:ℝ) - x = 2 - x)]
   have h2' : (0 : ℝ) < 2 - x := by linarith
