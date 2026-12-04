@@ -31,13 +31,15 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Binding trace lies in the `|τ| ≥ 2` confined regime** for every positive unit `u > 0`. -/
 theorem binding_trace_ge_two {u : K} (hu : 0 < u) : 2 ≤ 2 * qCosh u := by
-  have h := reeb_growth_one_le_cosh hu
+  have h := reeb_growth_one_le_cosh hu (isUnit_iff_ne_zero.mpr hu.ne')
+    (isUnit_iff_ne_zero.mpr two_ne_zero)
   linarith
 
 /-- **The binding transfer discriminant is `4 · qSinh(u)²`.** -/
 theorem binding_discriminant_eq_four_sinh_sq {u : K} (hu : u ≠ 0) :
     (2 * qCosh u) ^ 2 - 4 = 4 * qSinh u ^ 2 := by
-  linear_combination 4 * reeb_growth_hyperbola u hu
+  linear_combination 4 * reeb_growth_hyperbola u (isUnit_iff_ne_zero.mpr hu)
+    (isUnit_iff_ne_zero.mpr two_ne_zero)
 
 /-- **Confinement: the binding discriminant is non-negative.** -/
 theorem binding_discriminant_nonneg {u : K} (hu : u ≠ 0) :
@@ -48,7 +50,7 @@ theorem binding_discriminant_nonneg {u : K} (hu : u ≠ 0) :
 /-- **The binding growth tower lives on the `I_ν` Laurent hyperbola:** `qCosh u ^ 2 - qSinh u ^ 2 = 1`. -/
 theorem binding_on_growth_hyperbola {u : K} (hu : u ≠ 0) :
     qCosh u ^ 2 - qSinh u ^ 2 = 1 :=
-  reeb_growth_hyperbola u hu
+  reeb_growth_hyperbola u (isUnit_iff_ne_zero.mpr hu) (isUnit_iff_ne_zero.mpr two_ne_zero)
 
 /-- **Binding trace square decomposition (`qou-kyik`).** -/
 theorem binding_trace_sq_eq_four_add_four_sinh_sq {u : K} (hu : u ≠ 0) :

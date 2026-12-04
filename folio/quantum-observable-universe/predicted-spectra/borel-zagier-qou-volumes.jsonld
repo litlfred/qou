@@ -29,7 +29,7 @@
     "K-theory",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.MassTheory.BorelZagierQouVolumes",
+  "leanRef": "qou:QOU.Transcendental.Volumes.QOUVolumesLinIndep",
   "text": "borel-zagier-qou-volumes.md",
   "provenance": "authored"
 }

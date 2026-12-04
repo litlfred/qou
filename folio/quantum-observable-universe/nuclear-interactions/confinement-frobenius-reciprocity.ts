@@ -26,6 +26,7 @@ export default conjecture({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: INTENT-MISMATCH. The Lean is honest linear algebra, but the load-bearing hypothesis is stationarity x* = G⁻¹u* on the active set. For a linear program the primal x* and dual y* satisfy no such relation; it is the KKT condition of a quadratic objective ½xᵀGx. And ⟨O⟩_T is defined by the pairing, so \"reciprocity\" is a definition.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",

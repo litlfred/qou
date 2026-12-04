@@ -40,7 +40,7 @@ namespace QOU.Gravity.StressEnergyConservation
 
 section Noether
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {𝔤 Mi Mc Mp : Type*} [AddCommGroup 𝔤] [Module K 𝔤]
   [AddCommGroup Mi] [Module K Mi] [AddCommGroup Mc] [Module K Mc] [AddCommGroup Mp] [Module K Mp]
 
@@ -117,7 +117,7 @@ end Forcing
 
 section Obstruction
 
-variable {K : Type*} [Field K] {n : Type*} [Fintype n] [DecidableEq n]
+variable {K : Type*} [CommRing K] {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- **Obstruction.** With the trace pairing `⟨S, X⟩ = tr(S X)` on `Mₙ(K)`, a commutator generator pairs
 trivially with the identity: `⟨1, YZ − ZY⟩ = 0`. -/

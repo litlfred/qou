@@ -13,7 +13,7 @@ applied to two dimensionless numbers:
 * electromagnetic: `−E · a · Q`, where `a` is the coupling (`α_em`) and `Q` is the charge-pair gap
   (`1/3` for `uud` against `udd`).
 
-Here `L`, `a`, `Q` and `E` are elements of an arbitrary field. No logarithm and no numerical value
+Here `L`, `a`, `Q` and `E` are elements of an arbitrary commutative ring; division is by units. No logarithm and no numerical value
 enters.
 
 ## What is proved
@@ -35,7 +35,7 @@ whatever scale is chosen.
 
 namespace QOU.Nuclear.NucleonSplitScaleRatio
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Flavour term of the split under the energy map `E`. -/
 def flavourTerm (E L : R) : R := E * (2 * L)
@@ -43,18 +43,25 @@ def flavourTerm (E L : R) : R := E * (2 * L)
 /-- Electromagnetic term of the split under the same energy map `E`. -/
 def emTerm (E a Q : R) : R := -(E * (a * Q))
 
-/-- The ratio of the two terms does not depend on the energy map. -/
-theorem flavour_over_em (E L a Q : R) (hE : E ≠ 0) (ha : a ≠ 0) (hQ : Q ≠ 0) :
-    flavourTerm E L / emTerm E a Q = -(2 * L / (a * Q)) := by
-  unfold flavourTerm emTerm
-  field_simp
+/-- The ratio of the two terms does not depend on the energy map. Division is by units:
+`Ring.inverse x` is the inverse of a unit `x`, so over a field this is `flavour / em`. -/
+theorem flavour_over_em (E L a Q : R) (hE : IsUnit E) (ha : IsUnit a) (hQ : IsUnit Q) :
+    flavourTerm E L * Ring.inverse (emTerm E a Q) = -(2 * L * Ring.inverse (a * Q)) := by
+  have haQ : IsUnit (a * Q) := ha.mul hQ
+  have hem : IsUnit (emTerm E a Q) := by unfold emTerm; exact (hE.mul haQ).neg
+  apply hem.mul_right_cancel
+  have h1 := Ring.inverse_mul_cancel _ hem
+  have h2 := Ring.inverse_mul_cancel _ haQ
+  unfold emTerm flavourTerm at *
+  linear_combination (E * (2 * L)) * h1 - (E * (2 * L)) * h2
 
 /-- Fixing the electromagnetic term to `t` fixes the flavour term. -/
-theorem flavour_of_em (E L a Q t : R) (ha : a ≠ 0) (hQ : Q ≠ 0)
+theorem flavour_of_em (E L a Q t : R) (ha : IsUnit a) (hQ : IsUnit Q)
     (ht : emTerm E a Q = t) :
-    flavourTerm E L = -(2 * L / (a * Q)) * t := by
+    flavourTerm E L = -(2 * L * Ring.inverse (a * Q)) * t := by
   unfold flavourTerm emTerm at *
   rw [← ht]
-  field_simp
+  have h2 := Ring.inverse_mul_cancel _ (ha.mul hQ)
+  linear_combination (-(E * (2 * L))) * h2
 
 end QOU.Nuclear.NucleonSplitScaleRatio
