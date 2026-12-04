@@ -22,6 +22,18 @@ transfers along a solution are non-negative (as in the positive dyadic models of
 the literature) is the open question; here it is a named hypothesis wherever it
 is used.
 
+**Caveat from the eigenbasis (PR #11364, `docs/audits/2026-12-04-qns-triad-eigenbasis-signs.md`).**
+In the little q-Jacobi eigenbasis the candidate coupling is *not* forward-only in
+the mode index: its Haar matrix element is `(λ_k − λ_m − λ_n)·h(P_k P_m P_n)`,
+supported on the triangle `|m − n| ≤ k ≤ m + n`, and it backscatters. If the
+triple products are positive (checked numerically there, not proved), the
+transfer is one-way up the eigenvalue `λ`, not up the index. Summed over the
+three roles it gives `−(λ_k + λ_m + λ_n)·h(P_k P_m P_n)`, so it is the dissipative
+budget, not an energy-conserving advection. So the sign hypothesis of
+`cutFlux_nonneg` **cannot be read off this coupling**. The theorems below hold as
+stated; what changes is that no known qou coupling is yet shown to satisfy their
+hypotheses. A cut by eigenvalue rather than by index is the natural next model.
+
 ## Results
 
 Field level, no order needed:
@@ -61,7 +73,9 @@ comes back (`cutFlux_nonneg`).
   energy (the dyadic-model analogue is a theorem in the literature for positive
   forward couplings; for qou it is open).
 * That the q-NS transfers are non-negative along a solution, or that they have
-  the pairwise form `τ i l`.
+  the pairwise form `τ i l`. For the candidate coupling this fails in the
+  index ordering (PR #11364); the energy-conserving q-NS advection is not yet
+  defined in the corpus.
 * Part A itself.
 
 ## References
