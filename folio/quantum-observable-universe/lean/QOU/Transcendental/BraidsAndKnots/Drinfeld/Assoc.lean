@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 
 /-!
@@ -39,11 +40,6 @@ variable {L : Type} [Fintype L] [DecidableEq L]
 
 theorem nonResonant_tB (S T : Finset L) : NonResonant (c • tB ℂ 2 S T) := by
   rw [tB_intCast]; exact nonResonant_cast hc _
-
-omit Ψ hc in
-theorem commute_smul_tB_diag (S T : Finset L) (a : Matrix (Fin 2) (Fin 2) ℂ) :
-    Commute (diag L a) (c • tB ℂ 2 S T) :=
-  ((commute_tB_diag S T a).symm).smul_right c
 
 /-- `Φ(ℏ t_{S,T}, ℏ t_{T,U})` on `V^{⊗L}`. -/
 def ΦB (S T U : Finset L) : EndL L :=

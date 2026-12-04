@@ -398,6 +398,7 @@ import QOU.BraidsAndKnots.Drinfeld.Reindex
 import QOU.BraidsAndKnots.Drinfeld.LegBlocks
 import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
