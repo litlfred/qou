@@ -160,3 +160,26 @@ search; the 76 × 152 quadrature is kept as a reference behind `--reference-quad
 `skills/local/compute-author.md` §5.0: never a bare `json.dump` in a script that imports
 mpmath; write through `qou_substrate.witness.atomic_write_json`. The
 `mpf_json_encoder_audit.py` ratchet only allows its baseline to shrink.
+
+### 5. The Thomson minima are proved global, not just found
+
+**Literature.** Minimising a sum of positive pair weights over Z-subsets is a quadratic 0-1
+problem. The standard exact method is branch and bound with the Gilmore (1962) / Lawler (1963)
+bound. No corpus script solved this placement exactly: `computations/universal-ilp.py` is an
+H₃ operator enumeration, not a site placement.
+
+**Certificate.** `computations/audits/thomson_minimum_bnb_certificate.py` runs the probe,
+records every placement with more than 16 sites (16 and fewer are already enumerated in full),
+and runs branch and bound in integer arithmetic. Each pair energy is bracketed by
+`floor`/`ceil` of `w·10^14` from the probe's own mpf values, so a pruned node is pruned by an
+exact inequality. It proves every Z-subset has energy at least `E* − 2P·10^-14` MeV
+(below `4e-12` MeV here).
+
+| case | result |
+|---|---|
+| all 16 placements with 23, 27, 39, 40 sites (mirror pairs 23Mg/23Na, 27Si/27Al, 39Ca/39K, both pair energies; 40Ca both shells) | proved global minimum, 4,665 to 772,691 nodes, 39 s total |
+| sanity check: a deliberately bad placement | counterexample found, as required |
+| 208Pb (208 sites, Z = 82) | not attempted; unscored heavy benchmark |
+
+So every scored Watson and continuum mirror row now rests on a proved minimum. The probe itself
+is unchanged.
