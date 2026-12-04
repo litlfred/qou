@@ -90,3 +90,25 @@ separate them: change the genus (the ladder 4 moves) or change the Laplacian nor
 - Lean (lean-direct, LEAN_NUM_THREADS=1): `QOU.Transcendental.MassTheory.GaussMassPolarSplit`
   OK, sorry-free, standard axioms. Added to `QOU.lean`.
 - Transcendental: the file lives in `QOU/Transcendental/`.
+
+## Addendum: the 2 as [2]_q, and preference as a sign (Carl, 2026-12-04 2:17–2:18 PM)
+
+Carl: "2 is a normalisation → [2]_q as part of a probability-like reading?" and "of two choices
+gives a preference; preference is what corresponds to the … sign".
+
+`QOU/Core/QWalkHeatFactor.lean` (Core, no ℝ, sorry-free): the lattice Laplacian is the
+nearest-neighbour walk with step weights 1, 1. With weights q (step +1) and q⁻¹ (step −1):
+
+- total rate and variance rate are both q + q⁻¹ = [2]_q (`rate_eq`, `secondMoment_eq`);
+- the drift is q − q⁻¹ (`firstMoment_eq`), the **preference** between the two choices;
+- at q = 1: variance rate 2, drift 0, i.e. the heat factor of ∂_t = Δ (`secondMoment_at_one`);
+- under the inversion q ↦ q⁻¹ the rate is unchanged (`secondMoment_inv`) and the drift changes
+  sign (`firstMoment_inv`).
+
+As probabilities the two steps have p± = q^{±1}/[2]_q, and the drift per step is
+(q − q⁻¹)/(q + q⁻¹) = tanh ħ. So its sign is sign(ħ), the one bit the bar involution flips. It
+is the same even/odd split as the inversion parity of the Bloch-defect jet.
+
+**Caution (not adopted):** replacing 2t by [2]_q t would give a₀ = 1/(2π[2]_q). Form C already
+has H = [2]_q/(8π), so the two [2]_q would cancel. That changes a core formula and needs
+Carl's own tap. The diffusive limit of the q-walk is not formalised.
