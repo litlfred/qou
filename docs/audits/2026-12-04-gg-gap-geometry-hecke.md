@@ -137,3 +137,33 @@ LEAN_PATH comes from `scripts/lean-direct-env.sh`. All runs used
    limit (`kzBraidRep_zero_σ`, a transposition), but a single tower at fixed `κ` does not carry it.
    A family over `κ` would be needed.
 4. Bean `qou-9634` can be re-titled to record that it is closed on the KZ side, if the owner agrees.
+
+## 3. Front C follow-up (PR #11624): the repair, an instance, and what it forces
+
+**The old class is empty at `m ≥ 2`.** `KZMonodromyTower` asks for `φ m : A →+* End((ℂ²)^{⊗(m+1)})`
+on the whole tower. Since the class derives the Hecke relations for every generator, `φ m` is a
+finite-dimensional representation of `H_∞(q)`. At generic `q` that is a sum of the two characters,
+because every other Specht module of `H_n` has dimension `≥ n − 1`. So the generators would commute,
+but the KZ monodromies do not. This is a remark; the Specht-dimension input is not in Lean.
+
+**Repair, Derived.** `KZMonodromyTowerLevel` (`KZMonodromyTowerLevel.lean`) puts `φ m` on `T.H m`.
+It still implies `HeckeMonodromy`, and the old class maps into it (`ofGlobal`).
+
+**Instance, Derived.** `KZMonodromyTowerInstance.kzInstance` gives an instance at every `κ` with
+`e^{2πiκ}` not a root of unity. The tower is the Jimbo image tower
+(`BraidKnotOctonion/JimboImageTower.lean`), i.e. `TL_∞ = H_∞/rad(tr_D)` inside `End((ℂ²)^{⊗∞})`.
+Its trace is the convention-D quantum trace. Each level map is conjugation by the Kohno
+intertwiner. Axioms: `propext`, `Classical.choice`, `Quot.sound`. Limit: at fixed `κ` the shadow
+`ε` is forced to be trivial, because over `ℂ` a ring map with `q·1 ↦ 1`, `q ≠ 1`, lands in `0`.
+
+**What it forces, Derived (implication).** `KZForcesConventionD.markov_param_eq_D_or_q` proves
+that in any instance at generic `κ`, `χ z = q` (the trivial-character trace) or
+`χ z = q³/(q² + 1)`.
+
+**Effect on red-team row 3b ("z_D: mass channel conditional on N = 2").** Before this, row 3b had
+two separate inputs: `dim V = 2` (step 1's definitional choice) and the choice of Markov trace
+(convention D). If the aether connection is the KZ connection on `V = ℂ²`, the second input is no
+longer free. The only non-trivial Markov parameter such a tower admits is `z_D`. So row 3b's
+condition becomes the single choice "aether = KZ on `ℂ²`" (step 2, `qou-d0qq`). `N = 2` is part
+of that choice, not removed by it. The row stays conditional, now on one named choice instead of
+two. Nothing is wired. `QSubstrate.markovParameter` (still convention C) is untouched.
