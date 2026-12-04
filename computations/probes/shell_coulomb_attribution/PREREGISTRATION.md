@@ -79,3 +79,39 @@ i.e. e_{nlj} + C ħω(A) (l·s). C is the class premise of RadialSpinOrbitReduct
 Prediction P8: D8 makes 28, 50, 82, 126 shell-correction minima (δE < 0 at each) and lowers the
 heavy-band detrended RMS below 10.31 MeV. If it holds, the result is Conditional on the class's
 C premise, never Derived.
+
+## Addendum 2026-12-04 15:45Z (written before the run of `folded_yukawa_probe.py`)
+
+D7/D8 left 126 unbound at both ends of the radial shape (oscillator, sharp wall) and pointed to a
+finite surface thickness. The brief's next step is to get that thickness from the corpus pion
+range rather than from a Woods–Saxon diffuseness.
+
+Literature first. The folded-Yukawa single-particle potential (Bolsterli, Fiset, Nix, Norton 1972;
+Möller & Nix 1981; Möller et al. FRDM 1995) is exactly this construction: a sharp uniform sphere
+folded with a normalised Yukawa kernel e^{−s/a}/(4π a² s). There a = 0.8 fm is fitted. Woods–Saxon
+fits (Bohr–Mottelson vol. 1, §2-4) give a diffuseness a_WS ≈ 0.65 fm, i.e. a 10–90 % surface
+thickness t ≈ 4.39 a_WS ≈ 2.4 fm (Hofstadter's charge t ≈ 2.3 fm). Strutinsky with a finite well
+needs the continuum discretised; the standard device is a large box (Brack et al. 1972).
+
+D9. Shape: f(r) = the Yukawa fold, range λ̄_π (the corpus CAL-3 length; no new constant), of the
+uniform ball of radius R = λ̄_π A^{1/3} (the production radius). Closed form, μ = 1/λ̄_π:
+f(r) = 1 − (1 + μR) e^{−μR} sinh(μr)/(μr) for r ≤ R, f(r) = (μR cosh μR − sinh μR) e^{−μr}/(μr)
+for r ≥ R. Potential V(r) = −V₀ f(r). Depth from the corpus alone: V₀ = E_F + S̄(A), E_F the
+Fermi energy of symmetric matter at the production density ρ = 3/(4π λ̄_π³), S̄(A) the mean
+production B_pred/A over the isobars at A (production value, not AME). Radial equation solved
+by finite differences in a box R_box = R + 8 λ̄_π (continuum discretised), l ≤ 16, the same KEEP,
+Strutinsky γ = 1.2 ħω(A), M = 2 as D3/D7/D8. D9a: no l·s. D9b: plus C ħω(A) (l·s) with the
+corpus C = −(q₀ − 1), exactly as D8 (only the radial shape changes). The solver is float64
+(diagnostic levels); the comparison statistics are mpmath.
+
+Predictions (written before any run):
+- P9 (surface): the 10–90 % thickness of f at A = 208 exceeds 3.0 fm, i.e. the pion range is
+  at least 25 % too diffuse against the literature t ≈ 2.4 fm (λ̄_π = 1.41 fm against the fitted
+  folded-Yukawa a = 0.8 fm).
+- P10 (D9a): without l·s the heavy-band (A > 40) detrended RMS is not lowered below 10.31 MeV.
+- P11 (D9b): with the corpus C, 28, 50 and 82 are shell minima at A = 208 (δE < 0) but 126 is
+  still not (δE(126) ≥ 0), and the heavy RMS is not lowered below 10.31 MeV.
+If P11 fails in the good direction (all four bound and RMS lowered), the result is Conditional
+on the C premise of RadialSpinOrbitReductionHypothesis and on the bond-range premise (each
+crossing strand decays as e^{−r/λ̄_π}), never Derived. Every number is reported as measured; no
+point is chosen.
