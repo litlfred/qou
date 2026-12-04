@@ -115,7 +115,7 @@ include hq
 /-- `h(P_k · L f) = λ_k h(P_k f)` for `f ∈ K[ζ]`. -/
 theorem haarState_jacobi_mul_lap (k : ℕ) (F : K[X]) :
     haarState q ((Pj k) * lap q (ev q F)) = lam q k * haarState q ((Pj k) * ev q F) := by
-  rw [haarState_poly_lap_symm q hq, lap_ev_jacobiPoly, mul_smul_comm, map_smul, smul_eq_mul,
+  rw [haarState_poly_lap_symm q (fun n => (hq n).isUnit), lap_ev_jacobiPoly, mul_smul_comm, map_smul, smul_eq_mul,
     ev_comm]
 
 /-- **Exact triad law.** `h(P_k Γ(P_m, P_n)) = (λ_k − λ_m − λ_n) h(P_k P_m P_n)`. -/
@@ -133,8 +133,8 @@ theorem haarState_gamma_jacobi (k m n : ℕ) :
 theorem haarState_pair_jacobi_self (n : ℕ) :
     haarState q (pairC q (Pj n) (Pj n)) =
       -((q : K)⁻¹ * (q : K)⁻¹) * (lam q n * haarState q ((Pj n) * (Pj n))) := by
-  rw [pairC, haarState_budget_poly q hq, lap_ev_jacobiPoly, mul_smul_comm, map_smul,
-    smul_eq_mul]
+  rw [pairC, haarState_budget_poly q (fun n => (hq n).isUnit), lap_ev_jacobiPoly, mul_smul_comm,
+    map_smul, smul_eq_mul, qi_eq_inv]
 
 end Law
 

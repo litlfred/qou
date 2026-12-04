@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "pavlov-faddeev1972",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/znsl2505.pdf",
+  "sha256": "c8affd0a9632a863d218e6e445b8a04df9521eefa56b838bb2270f5663a8be16"
+ },
+ "provenance": {
+  "title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)",
+  "authors": "Boris S. Pavlov; Ludwig D. Faddeev",
+  "year": 1972
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

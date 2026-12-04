@@ -1,0 +1,204 @@
+{
+ "max_crossings": 12,
+ "reachable_words": 29211,
+ "neutral_words": 6,
+ "rows": [
+  {
+   "word": "s0s1^-1",
+   "crossings": 2,
+   "components": 1,
+   "split": false,
+   "solution_type": "contains degenerate tetrahedra",
+   "volume": "-2.56 E-7",
+   "identify": [],
+   "note": "not hyperbolic: isotopy class from literature, see results.md"
+  },
+  {
+   "word": "s0s1^-1s0s1^-1",
+   "crossings": 4,
+   "components": 1,
+   "split": false,
+   "solution_type": "all tetrahedra positively oriented",
+   "volume": "2.02988321282",
+   "identify": [
+    "m004(0,0)",
+    "4_1(0,0)",
+    "K2_1(0,0)",
+    "K4a1(0,0)",
+    "otet02_00001(0,0)"
+   ],
+   "isometry_group": "D4",
+   "isometry_order": 8,
+   "cusp_maps_diagonal_pm1": true,
+   "Sym_in_Gamma_order": 4,
+   "Gamma_order": 4,
+   "colour_perms": [
+    [
+     0
+    ]
+   ],
+   "amphicheiral": true
+  },
+  {
+   "word": "s0s1^-1s0s1^-1s0s1^-1",
+   "crossings": 6,
+   "components": 3,
+   "split": false,
+   "solution_type": "all tetrahedra positively oriented",
+   "volume": "7.32772475342",
+   "identify": [
+    "t12067(0,0)(0,0)(0,0)",
+    "6^3_2(0,0)(0,0)(0,0)",
+    "L6a4(0,0)(0,0)(0,0)",
+    "ooct02_00005(0,0)(0,0)(0,0)"
+   ],
+   "isometry_group": "Z/2 x octahedral group",
+   "isometry_order": 48,
+   "cusp_maps_diagonal_pm1": true,
+   "Sym_in_Gamma_order": 48,
+   "Gamma_order": 96,
+   "colour_perms": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "amphicheiral": true
+  },
+  {
+   "word": "s0s1^-1s0s1^-1s0s1^-1s0s1^-1",
+   "crossings": 8,
+   "components": 1,
+   "split": false,
+   "solution_type": "all tetrahedra positively oriented",
+   "volume": "12.350906209",
+   "identify": [
+    "8_18(0,0)",
+    "K8a12(0,0)"
+   ],
+   "isometry_group": "D8",
+   "isometry_order": 16,
+   "cusp_maps_diagonal_pm1": true,
+   "Sym_in_Gamma_order": 4,
+   "Gamma_order": 4,
+   "colour_perms": [
+    [
+     0
+    ]
+   ],
+   "amphicheiral": true
+  },
+  {
+   "word": "s0s1^-1s0s1^-1s0s1^-1s0s1^-1s0s1^-1",
+   "crossings": 10,
+   "components": 1,
+   "split": false,
+   "solution_type": "all tetrahedra positively oriented",
+   "volume": "17.0857094830",
+   "identify": [
+    "10_123(0,0)",
+    "K10a121(0,0)"
+   ],
+   "isometry_group": "D10",
+   "isometry_order": 20,
+   "cusp_maps_diagonal_pm1": true,
+   "Sym_in_Gamma_order": 4,
+   "Gamma_order": 4,
+   "colour_perms": [
+    [
+     0
+    ]
+   ],
+   "amphicheiral": true
+  },
+  {
+   "word": "s0s1^-1s0s1^-1s0s1^-1s0s1^-1s0s1^-1s0s1^-1",
+   "crossings": 12,
+   "components": 3,
+   "split": false,
+   "solution_type": "all tetrahedra positively oriented",
+   "volume": "21.631598679",
+   "identify": [
+    "L12a1882(0,0)(0,0)(0,0)"
+   ],
+   "isometry_group": "D12",
+   "isometry_order": 24,
+   "cusp_maps_diagonal_pm1": true,
+   "Sym_in_Gamma_order": 12,
+   "Gamma_order": 96,
+   "colour_perms": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     0,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     2,
+     0,
+     1
+    ],
+    [
+     2,
+     1,
+     0
+    ]
+   ],
+   "amphicheiral": true
+  }
+ ],
+ "primary_candidates": [
+  "s0s1^-1s0s1^-1s0s1^-1",
+  "s0s1^-1s0s1^-1s0s1^-1s0s1^-1s0s1^-1s0s1^-1"
+ ],
+ "rule_S_max_order": 48,
+ "rule_S_winners": [
+  "s0s1^-1s0s1^-1s0s1^-1"
+ ],
+ "rule_S_decided": true,
+ "checks": {
+  "every_hyperbolic_symmetry_acts_by_diagonal_pm1_cusp_maps": true,
+  "borromean_identified_as_6^3_2": true,
+  "census_quark_block_not_gamma_gamma": true
+ }
+}
