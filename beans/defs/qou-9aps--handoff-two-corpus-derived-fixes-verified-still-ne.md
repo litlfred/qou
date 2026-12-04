@@ -1,11 +1,11 @@
 ---
 # qou-9aps
 title: 'HANDOFF: two corpus-derived fixes verified still-needed on main but UNPUSHED — the force-with-lease push was denied; patches inline'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-04T17:45:49Z
-updated_at: 2026-12-04T18:45:00Z
+updated_at: 2026-12-04T21:30:00Z
 ---
 
 Written at session close. Both fixes were **made, committed and re-verified as still
@@ -183,3 +183,4 @@ hygiene rule with a comment; fix 2 is comment-only. Neither moves a number, so t
 PR is reviewable by reading it.
 
 2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Both patches applied verbatim on a fresh branch: PR #11434. Close when it merges.
+PR #11434 merged into main 2026-12-04. Closed.

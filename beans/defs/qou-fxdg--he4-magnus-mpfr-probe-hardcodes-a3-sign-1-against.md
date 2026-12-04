@@ -1,11 +1,11 @@
 ---
 # qou-fxdg
 title: he4_magnus_mpfr_probe hardcodes A3 sign = -1 against its own witness, and would erase the 14-field Wenzl column it cannot compute
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-12-04T17:52:20Z
-updated_at: 2026-12-04T18:45:00Z
+updated_at: 2026-12-04T21:30:00Z
 ---
 
 ## What is live on main
@@ -135,3 +135,4 @@ in. Same commit `8530ca74206` is also the last to touch
 `he4_magnus_mpfr_probe.py`, leaving the hardcode in place.
 
 2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Producer fixed in PR #11435: A2/A3 signs read from the sibling witnesses; the mpfr probe now writes he4-magnus-omega2-sign-mpfr.witness.json (the September recommendation), so it can no longer clobber the sparse probe's Wenzl column. Pre-existing on main: its --gate fails (sign disagree) because atom_braid_word_3A(1,2) no longer matches the committed triton witness, see qou-za3q. Close when #11435 merges.
+PR #11435 merged into main 2026-12-04. Closed.
