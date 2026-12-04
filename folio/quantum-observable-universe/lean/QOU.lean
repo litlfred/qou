@@ -2694,3 +2694,5 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 -- and triangles number C(A,3) on the complete graph, at most A*C(d,2) at in-degree <= d.
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
+import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Audit.ConjectureAuditChunkC

@@ -11,6 +11,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; NOT-A-CONJECTURE.** `canonical` instance inhabits the class outright (already found, 2026-09-04). m = Vol/ℏ_q² is the superseded substrate density (see skein-mass-relation deprecation). \"No diquark is stable\" conflicts with conj:color-superconductivity-borromean. Milnor link-homotopy fact is correct. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
+    {
+      kind: "caveat",
       date: "2026-11-24",
       body: "Formalisation audit (`qou-x60n`): `2026-09-04-borromean-quark-carriers-trivial.lean` (`T3`) shows the canonical `BorromeanQuark` class is inhabited outright via `is_baryon_realisation := True`.",
       see: "docs/audits/2026-09-04-borromean-quark-carriers-trivial.lean",
