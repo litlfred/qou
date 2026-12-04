@@ -2734,6 +2734,8 @@ import QOU.Transcendental.MassTheory.PerLoopPlaneFromPhi
 import QOU.Transcendental.MassTheory.PhiVanishingCyclePeriod
 import QOU.MassTheory.BringMaximalDegeneration
 import QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods
+import QOU.MassTheory.BringTwoAdicReduction
+import QOU.Transcendental.MassTheory.BringTwoAdicVanishingPeriods
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.FormCTwoLoopStructure
