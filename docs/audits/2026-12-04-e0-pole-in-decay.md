@@ -59,3 +59,12 @@ reason, from the electron's own closure, for the factor q − 1. It does not giv
 
 Probe: `computations/qbeta/e0_electron_closure_probe.py`. Choosing between these units by their
 misses would be a fit; the comparison is reported, not used.
+
+## T6: the (2,1) block of the electron is empty
+
+In the seminormal (2,1) representation of H₃(q), χ_(2,1)(σ₁σ₂σ₁) = 0 exactly (sympy; it is the
+longest element, and its 2×2 matrix is traceless for every q). Under convention D, y_(1³) = 0, so
+τ_e = y_(3) χ_(3) = q³ · (q⁴+1)/(q²+1)². The electron closure sits entirely in the trivial block, and
+its weight y_(3) = (q⁴+1)/(q²+1)² is regular at q = 1 (value 1/2). So the (2,1) block contributes
+nothing to τ_e at any q. It cannot supply the pole factor q − 1, U-1's g = q, or the Q_β deficit. The
+rewrite channel h z² of T5 is a channel of the Markov peel, not a Wedderburn block. Derived.
