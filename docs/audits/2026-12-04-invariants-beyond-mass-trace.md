@@ -265,3 +265,14 @@ formula behaves the same way for every `w` (probe).
 `def:antiparticle-mass-readout`, Lean class `AntiparticleReadout` (no instance), and the theorem
 `antiparticle_mass_eq` (given N32, `m_obs(β̄) = m_obs(β)` for every matter word). Register 22 → 23
 active.
+
+**Follow-up (23:10Z).**
+
+- **L9′ (`mass2_mirror`).** On two strands, `m(σ₁^{−w})(q) = m(σ₁^w)(q⁻¹)` for every integer `w`.
+  So N32 covers the two-strand words as well: the pions `σ₀^{±2}`, `W = σ₀⁴` and `Z = σ₀⁶`.
+- **Scored rows.** `ACCURACY.md` has no row that scores an antiparticle mass. Its "mirror" rows are
+  isospin mirror nuclei, not crossing reversal. The production pion is the half-`4₁` word
+  (`unified_meson_mass_formula.py`), not `σ₀^{±2}`. So no row changes status under N32.
+- **Corpus precedent.** `computations/bar_involution.py` already names the Kazhdan–Lusztig bar
+  involution (`q ↦ q⁻¹`, `T_w ↦ T_{w⁻¹}⁻¹`) as charge conjugation. N32 is that involution applied to
+  the readout, and L10 / L9′ are its proof on the mass.

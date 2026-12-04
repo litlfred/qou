@@ -407,6 +407,17 @@ theorem mass2_reversed_meson (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
   field_simp
   ring
 
+/-- The two-strand weights are invariant under `q ↦ q⁻¹`. -/
+theorem y2_inv (q : R) (hq : q ≠ 0) : y2 q⁻¹ = y2 q := by simp only [y2]; field_simp; ring
+theorem y11_inv (q : R) (hq : q ≠ 0) : y11 q⁻¹ = y11 q := by simp only [y11]; field_simp; ring
+
+/-- **L9′ (two strands, every `w`).** The antiparticle `σ₁^{−w}` of `σ₁^w` has mass
+`m(σ₁^w)(q⁻¹)`: on two strands too, crossing reversal acts on the mass as `q ↦ q⁻¹`
+(pions `σ₁^{±2}`, `W = σ₁⁴`, `Z = σ₁⁶`). -/
+theorem mass2_mirror (q : R) (hq : q ≠ 0) (w : ℤ) : mass2 q (-w) = mass2 q⁻¹ w := by
+  simp only [mass2, trace2, y2_inv q hq, y11_inv q hq, inv_inv, inv_zpow', neg_inv]
+  rw [show q + q⁻¹ = q⁻¹ + q by ring, neg_neg, mul_neg]
+
 end L9
 
 /-! ## L10: crossing reversal acts on the mass as `q ↦ q⁻¹` -/
