@@ -18,7 +18,7 @@ import pytest
 
 import qou_substrate
 
-MODULES = ["codata", "constants", "divided_power", "divided_powers", "precision", "witness"]
+MODULES = ["codata", "constants", "divided_power", "divided_powers", "library", "precision", "witness"]
 PYPROJECT = Path(__file__).resolve().parent.parent / "pyproject.toml"
 
 
