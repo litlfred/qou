@@ -35,7 +35,7 @@ through `Γ_p` at the finite place, the `p`-adic twin of Chowla–Selberg.
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.MathlibExt.MoritaGamma
+namespace MoritaGamma
 
 open Finset PadicInt
 
@@ -453,4 +453,4 @@ class GrossKoblitz (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) : Prop where
     gaussSum ((D.ω ^ a)⁻¹.ringHomComp (algebraMap ℤ_[p] D.K)) D.ψ =
       -(D.π ^ a * algebraMap ℤ_[p] D.K (gammaZp hp2 t))
 
-end QOU.MathlibExt.MoritaGamma
+end MoritaGamma

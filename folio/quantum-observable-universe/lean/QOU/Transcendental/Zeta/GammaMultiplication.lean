@@ -30,7 +30,7 @@ algebra (roots of unity) plus Euler reflection.
 
 namespace QOU.Transcendental.Zeta.GammaMultiplication
 
-open Complex Finset QOU.MathlibExt.RootsOfUnityProduct
+open Complex Finset RootsOfUnityProduct
 open scoped Real Topology
 
 noncomputable section

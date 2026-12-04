@@ -29,7 +29,7 @@ Bohr–Mollerup). Everything else here is proved from Mathlib:
 
 namespace QOU.Transcendental.Zeta.GammaStandard
 
-open QOU.MathlibExt.GammaRational Complex
+open GammaRational Complex
 open scoped Real
 
 noncomputable section

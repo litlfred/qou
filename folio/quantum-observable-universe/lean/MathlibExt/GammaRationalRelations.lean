@@ -28,7 +28,7 @@ generate, and `saturation` its saturation (`v` with `k • v` a relation for som
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.MathlibExt.GammaRational
+namespace GammaRational
 
 noncomputable section
 
@@ -97,4 +97,4 @@ theorem admissible_of_not_int (a : ℚ) (h : ∀ z : ℤ, a ≠ z) : Admissible 
 
 end
 
-end QOU.MathlibExt.GammaRational
+end GammaRational
