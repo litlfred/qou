@@ -1,4 +1,4 @@
-The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is used in the convention U-1 stated below, and every quantity scaled by it holds in that convention.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. Since the owner ruling of 2026-12-04 it is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
 
 ## Candidate form
 
@@ -18,7 +18,16 @@ At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
 This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline (`QOU.Transcendental.Observations.E0ScaleChart`: `scale_ne_of_regular_electron`, `tauE_chart_ne_e0`, `massChart_ne_e0`).
 
-**Convention U-1.** The electron weight in the energy chart is taken to be $e_E(q) = q(q-1)$, so the unit is $E_0$. The electron word $\sigma_0\sigma_1\sigma_0$ is reduced and undergoes no Hecke rewrite, and its trace $\tau_e = q^3(q^4+1)/(q^2+1)^2$ is regular and non-zero at $q = 1$; the free electron therefore supplies no factor $1/(q(q-1))$, and U-1 is a convention, not a property of the electron.
+**Convention U-1 (owner ruling 2026-12-04).** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
+
+$$
+  \frac{[4]}{q^3} = \frac{q^4-1}{q^4} + \frac{(q^2+1)^2}{q^6},
+  \qquad
+  f(q) = \frac{q^2(q^2-1)}{q^4+1} = q(q-1)\,u(q),
+  \quad u(q) = \frac{q(q+1)}{q^4+1},
+$$
+
+where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$ (`QOU.Observations.E0BraidClassUnit`). U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not (`QOU.Observations.E0ParityNoGo`). U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
 
 ## What the pole does
 
@@ -31,11 +40,11 @@ $$
   \frac{\varepsilon(q)}{q(q-1)} = \frac{(q+1)\,P(q)}{q^5(q^2+1)^3} \;\longrightarrow\; -\tfrac{3}{4} \quad (q \to 1).
 $$
 
-So the factor $q - 1$ of $e_E$ belongs to the decay process: it is exactly what keeps $\mathfrak{Q}_\beta$ finite in the classical limit. The remaining factor $q$ is not forced; any unit $m_e/\bigl((q-1)g(q)\bigr)$ with $g(1) \neq 0$ does the same.
+So the factor $q - 1$ of $e_E$ is exactly what keeps $\mathfrak{Q}_\beta$ finite in the classical limit; under U-1 it is the zero of the rewrite share $f$. Any unit $m_e/\bigl((q-1)g(q)\bigr)$ with $g(1) \neq 0$ does the same; U-1 has $g = q\,u(q)$, and $\mathfrak{Q}_\beta/m_e \to -\tfrac34$ at both $q = 1$ and $q = -1$.
 
 Two classical limits are recorded as readings, and which one is right is an open modelling choice:
 
-1. **Finite.** With U-1 (or any $g$ with $g(1) \neq 0$), $\lvert\mathfrak{Q}_\beta\rvert \to \tfrac34\,m_e\,/\,g(1)$, which is $\tfrac34\,m_e$ for $g = q$.
+1. **Finite.** With U-1 (or any $g$ with $g(1) \neq 0$), $\lvert\mathfrak{Q}_\beta\rvert \to \tfrac34\,m_e\,/\,g(1)$, which is $\tfrac34\,m_e$ for U-1 and for its backup $E_0$.
 2. **Vanishing.** With the free-electron unit $m_e/\tau_e$, $\mathfrak{Q}_\beta/m_e = (q-1)(q+1)P/\bigl(q^7(q^2+1)(q^4+1)\bigr) \to 0$.
 
 **Input-error propagation.**
