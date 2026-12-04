@@ -194,7 +194,7 @@ values. Closed-form bound: every tower term ≤ its area part. Literature identi
 - `Fig8MotivicPeriodMap.lean`: `li2Zeta6Re = (1/36)L²` (period π²/36, `D₂ = 0`),
   `li2Zeta6Im = (1/2)f₂` (period Vol/2, `D₂ = 1/2`), `D₂_li2m_eq_zero_iff`,
   `D₂_eq_zero_of_per_eq_rat_pi_sq` (under the conjecture). The identity
-  `Li₂(ζ₆) = π²/36 + i·Vol/2` itself is cited, not re-proved from `NeumannChernSimonsRogers.dilog`.
+  `Li₂(ζ₆) = π²/36 + i·Vol/2` is now proved as a series (`Li2ZetaSixSeries.hasSum_li2_zeta6`, from Mathlib's Bernoulli Fourier series, B₂(1/6) = 1/36).
 - Speculative block `rem:vol41-horn-and-complex-volume`.
 - Assessment: exposition gains are clear (one ladder: area = weight 1 closed form, CS = π²,
   volume = f₂). The attack is narrowed to the f₂ / bulk-limit sector, not closed.

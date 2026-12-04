@@ -57,7 +57,7 @@ theorem kernel_of_not_conjecture (h : ¬ Fig8PeriodConjecture) :
 /-! ## The complex-volume split: area/CS sector = `ker D₂`, volume sector = `f₂`
 
 `Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2` (classical: `Re Li₂(e^{iθ}) = π²/6 − θ(2π − θ)/4`,
-`Im Li₂(e^{iθ}) = Cl₂(θ)`, `Vol(4₁) = 2·Cl₂(π/3)`; cited, not re-proved here). Its two real
+`Im Li₂(e^{iθ}) = Cl₂(θ)`, `Vol(4₁) = 2·Cl₂(π/3)`; proved as a series in `Li2ZetaSixSeries.hasSum_li2_zeta6`). Its two real
 components are the periods of two elements of weight two, one in each sector. -/
 
 /-- The Chern–Simons (area) sector of weight two: pure `L²`, no new primitive. -/
