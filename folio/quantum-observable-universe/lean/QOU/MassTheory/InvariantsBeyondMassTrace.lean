@@ -38,8 +38,12 @@ invariants one might add to it. Each has a plain-language statement.
   different polynomials (L4 below: they differ already at `h = 0`, where they are the power
   sums `p₁²` and `p₁p₂` of the cycle types). The planar evaluation (the Markov trace) sends both to
   the same value up to the factor of one positive kink (`δz` in Ocneanu normalisation:
-  electron `δ²z(1 + hz)`, meson `δ(1 + hz)`). The skein reduction is cited (Turaev 1988;
-  Morton–Aiston 1998), not formalised; L4 proves only that the two classes differ.
+  electron `δ²z(1 + hz)`, meson `δ(1 + hz)`). The skein reduction is cited (Turaev, solid torus;
+  Aiston–Morton 1997), not formalised; L4 proves only that the two classes differ.
+
+* **N31 (named choice, Carl's tap 2026-12-04).** `AnnularParticleLabel` is the conjecture class
+  (no instance) for reading a particle's label beside its mass as this annular class; given it,
+  the meson and the electron carry different labels. The mass is unchanged.
 
 Scope: L1 and L2 are group theory valid for any representation over any commutative ring.
 L3 checks the numerical agreement of the two counts; the Lefschetz and Macbeath theorems
@@ -226,7 +230,49 @@ theorem mesonAnnular_ne_electronAnnular : mesonAnnular ≠ electronAnnular := by
     | .h => (0 : ℤ) | .A1 => 2 | .A2 => 3 | .A3 => 5)) hEq
   simp [mesonAnnular, electronAnnular] at this
 
+/-- **Planar shadow.** The planar evaluation (the Markov trace with the Ocneanu
+normalisation `E_n(x) = δⁿ tr(x)`, `tr(σ₁⋯σ_{m−1}) = z^{m−1}`) sends the core curve `A_m` to
+`δ^m z^{m−1}` and `h` to `h`. -/
+noncomputable def planarEval {K : Type*} [CommRing K] (h δ z : K) :
+    MvPolynomial AnnVar ℤ →+* K :=
+  MvPolynomial.eval₂Hom (Int.castRingHom K) (fun v => match v with
+    | .h => h | .A1 => δ | .A2 => δ ^ 2 * z | .A3 => δ ^ 3 * z ^ 2)
+
+/-- **The mass is the planar shadow.** The planar evaluations of the electron and the meson
+differ by exactly one positive-kink factor `δz`, which the framing correction of
+`def:mass-identity` removes; the annular classes themselves differ (L4). -/
+theorem planarEval_electron_eq_kink_mul_meson {K : Type*} [CommRing K] (h δ z : K) :
+    planarEval h δ z electronAnnular = δ * z * planarEval h δ z mesonAnnular := by
+  simp [planarEval, electronAnnular, mesonAnnular]
+  ring
+
 end L4
+
+/-! ## N31: the annular particle label (named choice, conjecture class) -/
+
+section N31
+
+/-- **Named choice N31, the annular particle label** (conjecture class, no instance).
+Beside its mass, a word on `n` strands carries the class `label n w` of its closure in the solid
+torus around the braid axis, in the HOMFLY skein of the annulus (Turaev's polynomial ring on the
+core curves `A_m`). The fields record the two values that the skein relation `σ² = hσ + 1` gives
+(cited reduction: Aiston–Morton 1997, closure map H_n → skein of the annulus; Turaev, Conway module of the solid torus): the meson `σ₁²` on two strands has class `A₁² + h A₂`, the electron
+`σ₁σ₂σ₁` on three strands has class `A₁A₂ + h A₃`. -/
+class AnnularParticleLabel (label : ℕ → Word → MvPolynomial AnnVar ℤ) : Prop where
+  meson_class : label 2 [(false, true), (false, true)] = mesonAnnular
+  electron_class : label 3 [(false, true), (true, true), (false, true)] = electronAnnular
+
+/-- **Given N31, the meson and the electron carry different labels**, although their masses agree
+(their closures are the same Hopf link). -/
+theorem meson_label_ne_electron_label (label : ℕ → Word → MvPolynomial AnnVar ℤ)
+    [AnnularParticleLabel label] :
+    label 2 [(false, true), (false, true)]
+      ≠ label 3 [(false, true), (true, true), (false, true)] := by
+  rw [AnnularParticleLabel.meson_class (label := label),
+    AnnularParticleLabel.electron_class (label := label)]
+  exact mesonAnnular_ne_electronAnnular
+
+end N31
 
 end QOU.MassTheory.InvariantsBeyondMassTrace
 

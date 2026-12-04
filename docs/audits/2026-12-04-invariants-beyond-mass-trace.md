@@ -103,7 +103,7 @@ stabilised meson. What does separate them, without changing anything else, is th
 braid **in the solid torus around the braid axis**, not in the plane.
 
 **Derivation.** The HOMFLY skein of the annulus is the polynomial ring on the core curves `A_m`
-(the closure of `σ₁⋯σ_{m−1}`, winding `m` times around the axis) (Turaev 1988; Morton–Aiston 1998).
+(the closure of `σ₁⋯σ_{m−1}`, winding `m` times around the axis) (Turaev, Conway module of the solid torus; Aiston–Morton 1997, held in `library/hecidem`; Hadji–Morton 2009 for the full skein).
 With the skein relation `σ² = hσ + 1`:
 
 - meson `σ₁²` (2 strands) `= 1 + hσ₁`, annular class `A₁² + h A₂`;
@@ -130,3 +130,12 @@ partition = how the components share it, χ_λ = channel content. Mass forgets t
 
 **Status.** Derived (skein reduction cited, inequality in Lean). Using the annular class as the
 labelled observable beside `def:mass-identity` is a core-definition choice, so it is Carl's call.
+
+## 7. Owner ruling (2026-12-04 20:22Z)
+
+Carl tapped *"Named conditional beside mass"*. Applied: block `def:annular-particle-label`
+(`folio/quantum-observable-universe/mass-endomorphism/annular-particle-label.md`), named choice
+N31 (register 21 → 22 active, ratchet baseline admitted on the card), Lean conjecture class
+`AnnularParticleLabel` (no instance) with `meson_label_ne_electron_label` and the planar-shadow
+theorem `planarEval_electron_eq_kink_mul_meson`. `def:mass-identity` and q₀ are unchanged; no
+scored row uses the label yet.
