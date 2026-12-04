@@ -86,7 +86,7 @@ if __name__ == "__main__":
                 gaps[str(Nm)] = {"chains": len(m), "model_mean_MeV": mp.nstr(mp.fsum(m) / len(m), 4),
                                  "ame_mean_MeV": mp.nstr(mp.fsum(a) / len(a), 4)}
         res[tag]["S2n_drop_at_magic_N"] = gaps
-        print(tag, json.dumps(res[tag], indent=1), flush=True)
+        print(tag, res[tag], flush=True)
     atomic_write_json(os.path.join(HERE, "layer-vs-radial.witness.json"), {
         "schema": "witness/v1", "q0Anchor": "proton",
         "description": "Production binding with layer (taxicab, oscillator closures 4,16,40,80,140) vs radial FCC placement; AME2020 comparison only.",
