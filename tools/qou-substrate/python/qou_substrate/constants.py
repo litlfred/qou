@@ -42,7 +42,6 @@ Anchor-choice rationale: observations/substrate-anchor-alternatives.md,
 docs/audits/2026-05-28-mu-p-tension-substrate-floor.md.
 """
 
-import math
 
 from .codata import codata as _codata
 
@@ -249,16 +248,16 @@ if __name__ == "__main__":
     print(f"  s          = {S_SKEIN:.15f} ± {S_SKEIN_ERR:.2e}")
     print(f"  [2]_q      = {TWO_Q:.15f} ± {TWO_Q_ERR:.2e}")
     print(f"  tanh(ln q) = {TANH_LN_Q:.15f} ± {TANH_LN_Q_ERR:.2e}")
-    print(f"  [9]_q      = {q_int(9):.10f} ± {q_int_err(9):.2e}")
-    print(f"  [10]_q     = {q_int(10):.10f} ± {q_int_err(10):.2e}")
+    print(f"  [9]_q      = {_mp.nstr(q_int(9), 12)} ± {q_int_err(9):.2e}")
+    print(f"  [10]_q     = {_mp.nstr(q_int(10), 12)} ± {q_int_err(10):.2e}")
     alpha = Q_INV / (q_int(9) * q_int(10))
     inv_alpha = 1.0 / alpha
     # α error: dα/dq involves all three factors
-    alpha_err = alpha * math.sqrt((Q_INV_ERR/Q_INV)**2
+    alpha_err = alpha * _mp.sqrt((Q_INV_ERR/Q_INV)**2
                                   + (q_int_err(9)/q_int(9))**2
                                   + (q_int_err(10)/q_int(10))**2)
-    print(f"  α          = {alpha:.10f} ± {alpha_err:.2e}")
-    print(f"  1/α        = {inv_alpha:.6f} ± {inv_alpha**2 * alpha_err:.4f}")
+    print(f"  α          = {_mp.nstr(alpha, 12)} ± {_mp.nstr(alpha_err, 3)}")
+    print(f"  1/α        = {_mp.nstr(inv_alpha, 10)} ± {_mp.nstr(inv_alpha**2 * alpha_err, 4)}")
     _ainv = _codata("inverse fine-structure constant")
     print(f"  CODATA 1/α = {_ainv.value_str} ± {_ainv.uncertainty_str}")
     print(f"  Rational:    {Q_RAT_NUM}/{Q_RAT_DEN}")
