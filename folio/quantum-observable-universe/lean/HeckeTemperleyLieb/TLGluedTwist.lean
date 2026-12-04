@@ -15,7 +15,7 @@ compatible with the cup map (`twistQ_capQ`).
 * `twistIsoG`: `θ` is a natural automorphism of the identity functor of `GObj`, with inverse
   built from `twistInvQ`.
 
-This is the twist datum of `QOU.MathlibExt.BalancedCategory` on `GObj`; the balancing axiom
+This is the twist datum of `MathlibExt.BalancedCategory` on `GObj`; the balancing axiom
 needs the monoidal structure and is `twistQ_balance` once that exists.
 
 No empirical input; everything is over an arbitrary field with `A ≠ 0`, `δ = A² + A⁻²`.

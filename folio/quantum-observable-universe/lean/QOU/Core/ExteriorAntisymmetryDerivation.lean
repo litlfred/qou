@@ -53,7 +53,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.ExteriorAntisymmetryDerivation
 
-open CategoryTheory MonoidalCategory BraidedCategory QOU.MathlibExt
+open CategoryTheory MonoidalCategory BraidedCategory MathlibExt
 
 universe v u
 

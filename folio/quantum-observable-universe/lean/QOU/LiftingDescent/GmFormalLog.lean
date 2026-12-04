@@ -80,7 +80,15 @@ theorem formalLog_pow {f : K⟦X⟧} (hf : constantCoeff f ≠ 0) (n : ℕ) :
 /-- **The energy series is the invariant derivative of the formal logarithm.** -/
 theorem invLogDeriv_eq (f : K⟦X⟧) :
     QOU.MassTheory.EnergyReadingTower.invLogDeriv f = (1 + X) * d⁄dX K (formalLog f) := by
-  rw [derivative_formalLog, QOU.MassTheory.EnergyReadingTower.invLogDeriv, mul_assoc]
+  have hinv : Ring.inverse f = f⁻¹ := by
+    by_cases h : constantCoeff f = 0
+    · have hf : ¬ IsUnit f := fun hu =>
+        (isUnit_iff_ne_zero.mp (PowerSeries.isUnit_iff_constantCoeff.mp hu)) h
+      rw [Ring.inverse_non_unit _ hf, PowerSeries.inv_eq_zero.mpr h]
+    · have := Ring.inverse_mul_cancel_left f f⁻¹
+        (PowerSeries.isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr h))
+      rwa [PowerSeries.mul_inv_cancel f h, mul_one] at this
+  rw [derivative_formalLog, QOU.MassTheory.EnergyReadingTower.invLogDeriv, mul_assoc, hinv]
 
 /-- **`log(1 + t) = Σ_{k≥1} (−1)^{k+1} tᵏ/k`.** -/
 theorem coeff_formalLog_one_add_X (k : ℕ) (hk : k ≠ 0) :

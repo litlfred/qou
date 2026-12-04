@@ -16,7 +16,7 @@ import QOU.Nuclear.IotaOddSaddleOffsetAmphichiral
 # High-Energy Impact $q$-Tetrahedron Folding, Non-Abelian Yekutieli Stokes Cost, and Stiffened Rebound
 
 Closes the topological folding-energy gap in `prop:high-energy-impact-folding-rebound` by deriving
-`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`MathlibExt.YekutieliIntegration`)
+`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`YekutieliIntegration`)
 coupled to **covariant parallel / Kron star–mesh elimination** (`MathlibExt.Electrical.StarMesh`
 and `MathlibExt.Electrical.TopologicalFoldingRebound`), strictly over `[Group G]`, `[CommRing R]`,
 and `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0 sorry`, `0` `ℝ`/`ℂ` imports):
@@ -67,7 +67,7 @@ open Finset
 open scoped Matrix
 open MathlibExt.Electrical
 open QOU.Core.QStep
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 
 /-! ## §1. Primary Geometry: $q$-Tetrahedron Hinge-Fold Over an Edge (`Δ_q³ --e₁₂--> Δ_q²`) -/
 

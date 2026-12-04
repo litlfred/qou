@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T15:49:34.904711+00:00",
-  "commitSha": "09273972229e7cf9b8135486f235f3b586bfbe5d",
+  "computedAt": "2026-12-04T18:17:14.388711+00:00",
+  "commitSha": "208f1cb91a8542947092b10ce5e7cf194d085906",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "bf6a5bd4cc55",
-  "scriptCommitSha": "9b26334add4ceb7790599457028db8a4c95af779",
+  "scriptHash": "e757e2502298",
+  "scriptCommitSha": "3e607223c665aee2f671602191a5dbb7ed8c847b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -143,7 +143,7 @@
       },
       {
         "obs": "Q_beta",
-        "role": "derived (CAL-1+CAL-2)",
+        "role": "conditional on C1-C3 (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
         "pred_MeV": "0.349878974933",
         "codata_MeV": "0.782333559310",
         "sigma_exp_MeV": "3.80000e-7",
@@ -158,8 +158,8 @@
         "note": null,
         "beats_1x_experimental": false,
         "beats_100x_experimental": false,
-        "source_witness": "Q_N2 from qbeta-ck-cache.witness.json (deepest DERIVED-tier rung). c_2 = -1 PROVED via qou:QOU.BraidKnot.q_beta_categorical_precision_ladder + Kashiwara N2_factor. Higher c_k are tier='cal-anchored' (extracted from CODATA Q_β, circular, q₀-dependent) — cached for downstream reuse but NOT credited as a prediction. See deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md and qbeta-scaling-bridge-investigation.witness.json. ⚠ CONVENTION FRAME: this prediction was built in Markov convention C, which the owner ruling of 2026-08-15 EXCISED in favour of D (z = q³/(q²+1)). The induced error is NOT quantified here and that is deliberate: qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame counterpart exists to difference against — this figure is currently UNREPRODUCIBLE under the canonical convention. Re-derivation is tracked as bean qou-cds1 and is not a z-swap (the 2026-08-30 bar-weight prune showed the obstruction is the offset, not z). Applies to the m_n and Δ_pn rows too, which are derived from this value. 🟧 CONDITIONAL ON CONJECTURES, NOT A DERIVED PREDICTION (owner 2026-11-20, qou-99qc option B; and: rulings are temporary conjectures). Q_beta = |eps_n - eps_p|*E0 on the gamma-gamma base V^3 (same word for both nucleons, PR #8564), with eps the T^3 components of Tr(K^x3 .)/[2]^3 = the z_D Markov trace (PR #8586): eps_flavour(V^3) = -0.0769805346013, E0 = 4.5450317634 MeV (tower-summed, posited). The value holds IF conjectures C1 (decay functional = weight-trace difference), C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) hold; QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives it from them (PR #8617). None of C1-C3 is proved. Calibrated: closed form vs explicit weight-space traces, gap 1.13195988485333904593863991136097397258531639976739227369783e-72. Zero c_k rungs (qou-cds1). Same value as the ruled-base cell (0.3498789749 MeV): the change is the label, not the number. The photon is the owner-ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1, and V^3 = gamma(0,0,qh) gamma(0,0,-q^-1 h) for both nucleons (photon_product_eq_borWord). The plain trace difference is 0 for EVERY photon pair, all six weights free (DecayConjectures.photonPair_trace_n_eq_p). The value here is scored on the two-term Lagrangian trace (CategoricalLagrangianTwoTermBridge): the Cartan K-weighted term gives this base, and the matter term (quark-charge insertion, owner-ruled covariant all-pairs Q12+Q23+Q13, connected part) adds exactly 0 on V^3 (deltaT_allPairs_connected_eq_zero), so the two-term score equals this value. The raw (static) all-pairs charge term, -0.0565 MeV, is a labelled unscored row (two_term_qed_diagnostics.alternatives_not_scored). 🛑 SCOPE: a BASE with no ladder, OUTSIDE the ladder cap (F_required ~ 2.40 > 1, LadderFactorBound). The value was NOT blind (np-splitting audit 2026-11-15 §18/§21 already recorded 0.3254 MeV). UNSCORED HISTORY: nuc11_interleaved (0.6519 MeV), delta_S (0.4491 MeV); retired z = 1 laddered value 0.782334410278 MeV.",
-        "sigma_source": "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA validation value — Q_β is derived, not CAL-3)",
+        "source_witness": "Scored value: the conditional zero-rung base (see note below); the C-frame cache rung Q_N2 from qbeta-ck-cache.witness.json is NOT scored. In that cache c_2 = -1 is STRUCTURAL (no fit, no CODATA, no q₀; the Lean N2_factor is a bare def re-read by `ring`), not proved. Higher c_k are tier='cal-anchored' (extracted from CODATA Q_β, circular, q₀-dependent) — cached for downstream reuse but NOT credited as a prediction. See deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md and qbeta-scaling-bridge-investigation.witness.json. ⚠ CONVENTION FRAME: this prediction was built in Markov convention C, which the owner ruling of 2026-08-15 EXCISED in favour of D (z = q³/(q²+1)). The induced error is NOT quantified here and that is deliberate: qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame counterpart exists to difference against — this figure is currently UNREPRODUCIBLE under the canonical convention. Re-derivation is tracked as bean qou-cds1 and is not a z-swap (the 2026-08-30 bar-weight prune showed the obstruction is the offset, not z). Applies to the m_n and Δ_pn rows too, which are derived from this value. 🟧 CONDITIONAL ON CONJECTURES, NOT A DERIVED PREDICTION (owner 2026-11-20, qou-99qc option B; and: rulings are temporary conjectures). Q_beta = |eps_n - eps_p|*E0 on the gamma-gamma base V^3 (same word for both nucleons, PR #8564), with eps the T^3 components of Tr(K^x3 .)/[2]^3 = the z_D Markov trace (PR #8586): eps_flavour(V^3) = -0.0769805346013, E0 = 4.5450317634 MeV (tower-summed, posited). The value holds IF conjectures C1 (decay functional = weight-trace difference), C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) hold; QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives it from them (PR #8617). None of C1-C3 is proved. Calibrated: closed form vs explicit weight-space traces, gap 1.13195988485333904593863991136097397258531639976739227369783e-72. Zero c_k rungs (qou-cds1). Same value as the ruled-base cell (0.3498789749 MeV): the change is the label, not the number. The photon is the owner-ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1, and V^3 = gamma(0,0,qh) gamma(0,0,-q^-1 h) for both nucleons (photon_product_eq_borWord). The plain trace difference is 0 for EVERY photon pair, all six weights free (DecayConjectures.photonPair_trace_n_eq_p). The value here is scored on the two-term Lagrangian trace (CategoricalLagrangianTwoTermBridge): the Cartan K-weighted term gives this base, and the matter term (quark-charge insertion, owner-ruled covariant all-pairs Q12+Q23+Q13, connected part) adds exactly 0 on V^3 (deltaT_allPairs_connected_eq_zero), so the two-term score equals this value. The raw (static) all-pairs charge term, -0.0565 MeV, is a labelled unscored row (two_term_qed_diagnostics.alternatives_not_scored). 🛑 SCOPE: a BASE with no ladder, OUTSIDE the ladder cap (F_required ~ 2.40 > 1, LadderFactorBound). The value was NOT blind (np-splitting audit 2026-11-15 §18/§21 already recorded 0.3254 MeV). UNSCORED HISTORY: nuc11_interleaved (0.6519 MeV), delta_S (0.4491 MeV); retired z = 1 laddered value 0.782334410278 MeV.",
+        "sigma_source": "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA comparison value — Q_β is the CAL-2 proxy, not CAL-3)",
         "compute_truncation_ppb": "2.858e-51",
         "compute_output_dps": 60,
         "two_term_qed_diagnostics": {
