@@ -55,6 +55,10 @@ import QOU.Core.MatrixPolynomialConj
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign

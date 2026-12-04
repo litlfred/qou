@@ -3,7 +3,9 @@
 Carl (20:37Z): conjectures are restated on cuts too. Carl (20:47Z): group the
 transcendentals by family. This note lists the cut vocabulary (merged-ready,
 proved) and the **draft** restatements, one governing conjecture per family.
-The drafts are not adopted: restating a conjecture needs Carl's own tap.
+**Adopted** by Carl's own tap, 2026-12-04 21:01Z ("Adopt all families as
+drafted"): the cut forms are the primary statements; the real-number forms are
+proved-equivalent views. Ledger row in `docs/coordination/owner-rulings.md`.
 
 ## 1. Vocabulary (this PR, proved, no sorry, no axiom)
 
@@ -28,7 +30,21 @@ the statement off ℝ. Archimedean step: T2 `exists_unique_real` (reused).
 Littlewood's RH bound equals `MertensSqrtBound` (main, #11394). Agreed with the
 RH thread: one RH statement, not two.
 
-## 2. Draft restatements by family (need Carl's tap)
+## 2. Restatements by family (adopted)
+
+### Done in this PR
+- `QOU/Core/AlternatingSeriesStep.lean`: period cuts with no analysis, the
+  `X`-adic tower `Σ (−1)ᵏ aₖ Xᵏ` at `X = 1` with Leibniz's rate `aₙ` (proved over
+  ℚ). Instances: Catalan `G`; `S` with `Cl₂(π/3) = (√3/2)·S`.
+- `QOU/Core/PeriodConjectureCuts.lean`: primary statements
+  `BorromeanVolumeIrrationalCut`, `FigureEightVolumeIrrationalCut` (`3S² ≠ q²`,
+  no `√3` needed), `FigureEightBorromeanLinIndepCut`.
+- `Bridges/Periods/Catalan.lean`, `Bridges/Periods/ClausenPiThird.lean`:
+  `catalanConstant_eq_value`, `clausenPiThird_eq`, and the three equivalences
+  with `BorromeanVolumeIrrational`, `FigureEightVolumeIrrational`,
+  `FigureEightBorromeanLinIndep`.
+
+### Still to do (waiting on bridges)
 
 Coev: none of these needs `[Coev]`. Where no rate is known the statement is a
 plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
