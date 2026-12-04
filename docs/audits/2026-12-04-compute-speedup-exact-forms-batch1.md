@@ -105,6 +105,53 @@ volatile keys excluded. Measured:
 The committed Coulomb witness differs from both runs in number formatting only (`0.5` against
 `0.500…0`, one trailing zero), so that witness is left as committed. No `ACCURACY.md` row moves.
 
+### 4. Watson FCC: exact table derived; switching the probe moves a scored row (owner decision)
+
+**Literature.** Asad (arXiv:1210.4725, eq. 11–12) gives the axis `G(2n,0,0)` exactly. Joyce and
+Delves (J. Stat. Phys. 145, 2011) give a five-term recurrence in `n` for general `w` (abstract only,
+paywalled). Inoue (J. Math. Phys. 15, 1974) and Morita (J. Phys. A 8, 1975) are cited for
+"`G000`, `G200`, `G220` determine all sites", but no readable page states the general recurrence.
+Zhugayevych (J. Phys. A 58, 2025, eq. 27–28) gives the generic extra identity: integration by parts
+in the Fourier variable. He calls its use on face-centred lattices "unclear".
+
+**Derivation.** With `H(r) = (1/π³)∫cos…/(3−λ)²` (fixed up to an additive constant, gauge
+`H(0)=0`), integrating `∂_{k_i}` over the torus gives `4 r_i G(r) + Σ_e e_i H(r+e) = 0`, and `H`
+obeys `12H − ΣH = 4G`. Together with the Poisson equation, these fix every site strictly inside the
+box `max|r_i| ≤ L` from `G(0)` and `G(2,0,0)` alone. This was measured by modular rank at
+`L = 6, 10, 14`: the undetermined values all lie on the outer face. So `G(2,2,0)` is not needed as a
+seed. Code: `computations/fcc_lattice_green_exact.py`, an exact sparse elimination over ℚ, which
+takes 0.3 s for the 489 sites with `max|r_i| ≤ 16`.
+
+**Checks (preregistered as item 2):**
+- Poisson holds exactly over ℚ at every interior site.
+- The axis values equal Asad's recurrence exactly for `n ≤ 8`.
+- All ten triples previously identified by PSLQ are reproduced. They are now derived.
+- Against the probe's 76 × 152 quadrature, the worst difference is `5.8e-70`, at (16,16,0).
+  Against a 110 × 220 quadrature, it is under `1.7e-110` at every site. So the 76 × 152 grid is
+  the inexact side, and the 80-digit agreement in the preregistration holds against the finer grid.
+
+**Finding: the Thomson minimiser picks ground states by rounding noise.** For more than 16 sites
+the probe uses a single greedy start plus single swaps. The greedy key compared raw potentials,
+with no tolerance, so sites tied by symmetry were separated by noise. Measured on 39K/39Ca:
+- The exact table alone flips the Watson state for Z = 20.
+- A tolerance-aware tie-break alone flips the continuum state.
+- In both cases the single start stops in a higher local minimum than the lowest one found from
+  all 39 seeds.
+
+A multi-start version (every site as a seed up to 64 sites, keeping the lowest energy, ties broken
+lexicographically) gives:
+
+| row | committed | multi-start + exact table |
+|---|---:|---:|
+| Watson mirror median error | 6.07 % | 5.69 % |
+| Watson mirror mean error | 7.58 % | 7.38 % |
+| 39K/39Ca Watson split | 7.835 MeV | 7.719 MeV (lower-energy state) |
+| continuum mirror rows | unchanged | unchanged |
+| probe wall time | 34 s | 6 s |
+
+The Watson rows are scored in `ACCURACY.md`, so the probe switch is held for the owner. The
+patch is saved at `/mnt/project-files/compute-speedup/watson-exact-table-and-multistart.patch`.
+
 ## Process change
 
 `skills/local/compute-author.md` §5.0: never a bare `json.dump` in a script that imports
