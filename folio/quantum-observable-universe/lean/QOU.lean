@@ -74,6 +74,10 @@ import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Core.PolynomialCut
 import QOU.Transcendental.Realisation.PolynomialCutRealisation
 import QOU.Core.VolumeConjectureCuts
+import QOU.Core.MonomialAlgebraicCut
+import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
+import QOU.Core.GammaMonomialCuts
+import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
