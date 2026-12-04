@@ -7,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-27T14:17:38Z
-updated_at: 2026-12-04T15:55:00Z
+updated_at: 2026-12-04T22:20:00Z
 parent: qou-10v9
 ---
 
@@ -52,3 +52,9 @@ Bisect over main: B_pp_strong = 2.12836 MeV up to 7db032fb482^ and 0.434439 MeV 
 | kaon-pion status | qou-3l2l | "Settle the kaon-pion ratio status" (blocked, prodded) |
 | L2 1ppq | — | "L2 1 PPQ derivation and gaps" (working) |
 | issue triage (41 mirrored issues) | tag issue-mirror-2026-12-04 | cmsg_01CLiYvjTLE97k3bqmy2GDQMM2LVjpXar8DEvKzVRA19LK (new) |
+
+## Fitted inputs to derive (owner card 2026-12-04 21:54Z, "Label as fitted; derive later")
+Labelled in PR litlfred/qou#11576; derivations tracked in:
+- `qou-694w`: proton-pin offset 12 (q0 master parameter; value change needs Carl's tap)
+- `qou-alds`: C_q ≈ 0.088 in SkewSYT ConvergenceBound
+- `qou-sdx13`: c_S fitted to 4He B/A (parent qou-sdx0)
