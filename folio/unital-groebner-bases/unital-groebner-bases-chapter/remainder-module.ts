@@ -3,15 +3,12 @@ import { definition } from "../../schema/builders";
 export default definition({
   label: "def:remainder-module",
   title: "Definition 4",
-  lean: {
-    ref: "ugb:UGB.GrobnerShirshov.isNormalForm",
-    validation: "not_checked",
-  },
+  lean: { ref: "ugb:UGB.UnitalGroebner.Defs.remainderModuleTilde", validation: "leanok" },
   tags: ["groebner-basis", "remainder"],
   meta: {
     paperNumber: "4",
     paperLocation: "§2, p. 4",
-    formalStatus: "related-different-statement",
+    formalStatus: "states-definition",
   },
   uses: ["def:admissible-system", "def:leading-term-data"],
   authorNotes: [
@@ -23,7 +20,12 @@ export default definition({
     {
       kind: "caveat",
       date: "2026-11-28",
-      body: "**Formal status: the linked Lean is a related statement, not this definition.** `UGB.GrobnerShirshov.isNormalForm` says that no monomial of an element is reducible by a rewriting system. It is related to membership in $\\tilde{O}$, but it does not define the $R$-submodules $O(I)$ and $\\tilde{O}(I)$ of $A$ for an arbitrary subset $I$.",
+      body: "*Superseded 2026-12-04 by the next note; kept as the record of the 2026-11-28 state.* **Formal status: the linked Lean is a related statement, not this definition.** `UGB.GrobnerShirshov.isNormalForm` says that no monomial of an element is reducible by a rewriting system. It is related to membership in $\\tilde{O}$, but it does not define the $R$-submodules $O(I)$ and $\\tilde{O}(I)$ of $A$ for an arbitrary subset $I$.",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-04",
+      body: "**Formal status: the definition is stated in Lean, compiled sorry-free.** `remainderModule` and `remainderModuleTilde` in `UGB.UnitalGroebner.Defs` state $O(I)$ and $\\tilde{O}(I)$ of Definition 4, and `remainderModuleTilde_free` proves the closing sentence (\"Clearly $\\tilde{O}(I)$ is a free $R$-module\") with the explicit basis `remainderModuleTildeBasis`.",
     },
   ],
 });

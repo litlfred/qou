@@ -101,10 +101,29 @@ def hahn_exton_on_lattice(nu, k, step):
     extra = int(mp.ceil(k * k * mp.log10(mp.mpf(step)))) + 20 if k < 0 else 20
     with mp.workdps(mp.mp.dps + extra):
         p = 1 / mp.mpf(step)
-        return +_hahn_exton_raw(mp.mpf(nu), p ** k, p * p)
+        return +_hahn_exton_raw(mp.mpf(nu), p ** k, p * p, prefactor=_qp_ratio(mp.mpf(nu), step))
 
 
-def _hahn_exton_raw(nu, x, Q):
+_QP_RATIO_CACHE = {}
+
+
+def _qp_ratio(nu, step):
+    """(Q^{ν+1};Q)_∞/(Q;Q)_∞ at Q = (1/step)², cached per (ν, step): it does not depend on
+    the lattice point, so it is computed once at the highest precision requested so far and
+    rounded to the active precision on reuse."""
+    key = (mp.nstr(nu, 30), str(step))
+    hit = _QP_RATIO_CACHE.get(key)
+    if hit is None or hit[0] < mp.mp.dps:
+        p = 1 / mp.mpf(step)
+        Q = p * p
+        hit = (mp.mp.dps, mp.qp(Q ** (nu + 1), Q) / mp.qp(Q, Q))
+        _QP_RATIO_CACHE[key] = hit
+    return +hit[1]
+
+
+def _hahn_exton_raw(nu, x, Q, prefactor=None):
+    """Hahn–Exton series; `prefactor` = (Q^{ν+1};Q)_∞/(Q;Q)_∞ (computed here when None,
+    the reference path)."""
     a = Q ** (nu + 1)
     s = mp.mpf(0)
     t = mp.mpf(1)
@@ -122,7 +141,9 @@ def _hahn_exton_raw(nu, x, Q):
             s += t_next
             break
         t = t_next
-    return x ** nu * mp.qp(a, Q) / mp.qp(Q, Q) * s
+    if prefactor is None:
+        prefactor = mp.qp(a, Q) / mp.qp(Q, Q)
+    return x ** nu * prefactor * s
 
 
 def shell_f(radii, weights):
