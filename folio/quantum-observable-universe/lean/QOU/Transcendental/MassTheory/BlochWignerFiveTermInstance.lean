@@ -5,7 +5,6 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
-import QOU.Core.PolylogArgumentAlgebra
 
 /-!
 # Bloch–Wigner satisfies the five-term relation
@@ -52,10 +51,6 @@ Archimedean step: T1 `fiveSum_eq_zero` (T1: analyticity in a continuous variable
 open Complex QOU.MathlibExt
 
 namespace QOU.Archimedean.FiveTermProof
-
-/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over a
-field); they are re-exported here under their old names. -/
-export QOU.Core.PolylogArgumentAlgebra (f4_eq one_sub_f4 args_ok)
 
 /-- Neumann–Zagier formula. -/
 noncomputable def DNZ (z : ℂ) : ℝ := (cLiTwoExt z).im + Real.log ‖z‖ * Complex.arg (1 - z)
@@ -299,6 +294,17 @@ section Args
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
 
+set_option linter.unusedSectionVars false in
+theorem f4_eq : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
+  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  have : y - 1 ≠ 0 := sub_ne_zero.2 hy1
+  field_simp; ring
+
+set_option linter.unusedSectionVars false in
+theorem one_sub_f4 : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
+  have : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  field_simp; ring
+
 /-- The `x`-gradient coefficient of the five-term sum vanishes. -/
 theorem gradX_zero :
     cD x * 1 + cD (y / x) * (y * -(x ^ 2)⁻¹)
@@ -377,6 +383,22 @@ theorem im_comb2 {a b c e : ℂ} (h : -a + b - c + e = 0) (v : ℂ) :
 section Deriv
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
+
+theorem args_ok :
+    (y / x ≠ 0 ∧ y / x ≠ 1) ∧
+    ((1 - x⁻¹) / (1 - y⁻¹) ≠ 0 ∧ (1 - x⁻¹) / (1 - y⁻¹) ≠ 1) ∧
+    ((1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1) := by
+  have hA : (1 : ℂ) - x ≠ 0 := sub_ne_zero.2 (Ne.symm hx1)
+  have hB : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
+  have hZ : x - y ≠ 0 := sub_ne_zero.2 hxy
+  refine ⟨⟨div_ne_zero hy0 hx0, ?_⟩, ⟨?_, ?_⟩, ⟨div_ne_zero hA hB, ?_⟩⟩
+  · intro h; rw [div_eq_one_iff_eq hx0] at h; exact hxy h.symm
+  · rw [f4_eq hx0 hx1 hy0 hy1 hxy]; exact div_ne_zero (mul_ne_zero hA hy0) (mul_ne_zero hB hx0)
+  · intro h
+    have h2 := one_sub_f4 hx0 hx1 hy0 hy1 hxy
+    rw [← f4_eq hx0 hx1 hy0 hy1 hxy, h, sub_self] at h2
+    exact div_ne_zero hZ (mul_ne_zero hB hx0) h2.symm
+  · intro h; rw [div_eq_one_iff_eq hB] at h; exact hxy (by linear_combination -h)
 
 theorem hasFDerivAt_fiveSum_fst : HasFDerivAt (fun w => fiveSum w y) (0 : ℂ →L[ℝ] ℝ) x := by
   obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0 hx1 hy0 hy1 hxy
@@ -518,6 +540,7 @@ theorem fiveSum_eq_zero {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠
   rw [hc, fiveSum_ofReal_snd hx0 hx1 hy00 hy01 hxy0]
 
 end QOU.Archimedean.FiveTermProof
+
 
 namespace QOU.Archimedean.FiveTermProof
 

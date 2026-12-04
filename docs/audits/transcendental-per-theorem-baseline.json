@@ -334,7 +334,7 @@
   "QOU/Transcendental/MassTheory/BlochRigidity/Rigidity.lean": 3,
   "QOU/Transcendental/MassTheory/BlochRigidity/Smooth.lean": 23,
   "QOU/Transcendental/MassTheory/BlochSuslinComplex.lean": 3,
-  "QOU/Transcendental/MassTheory/BlochWignerFiveTermInstance.lean": 26,
+  "QOU/Transcendental/MassTheory/BlochWignerFiveTermInstance.lean": 29,
   "QOU/Transcendental/MassTheory/BlochWignerLobachevskyLowerHalf.lean": 2,
   "QOU/Transcendental/MassTheory/BlochWignerMathlibFiller.lean": 3,
   "QOU/Transcendental/MassTheory/BlochWignerPositive.lean": 11,
