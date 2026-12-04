@@ -7,7 +7,7 @@ Relocated behind `QOU/Transcendental/` (`qou-dk7p`); uses the generic-field fini
 identity `sum_telescope_field` from `MathlibExt.MultipleZeta`.
 -/
 
-namespace QOU.MathlibExt.MZV
+namespace MZV
 
 open Finset Filter Topology
 open scoped ENNReal
@@ -121,4 +121,4 @@ theorem mzv_two_one : mzv [2, 1] = mzv [3] := by
     ENNReal.ofReal_eq_ofReal_iff (mzv_nonneg _) (mzv_nonneg _)] at key
   exact key
 
-end QOU.MathlibExt.MZV
+end MZV

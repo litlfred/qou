@@ -4,4 +4,4 @@ on the Bring surface of genus $g = 4$, with $h = q - q^{-1}$, $H_q$ the Habiro n
 
 Under the conjecture $\alpha$ is a root of the two-loop Bring cubic. The tree term, the zero mode $2/(3\pi)$ and the one-loop factor are the pieces used by the Form B row; the hypothesis added here is that the two-loop term is this Bloch defect with this tiling measure.
 
-Lean: class `AlphaEmTwoLoopBlochSchwingerClass` and theorem `alpha_em_two_loop_cubic_and_tiling_measure` in [`AlphaEmTwoLoopBlochSchwinger.lean`](../lean/QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean).
+Lean: `FormCPinned` (the class `AlphaEmTwoLoopBlochSchwingerClass` with the defect fixed to $\zeta(3) - \mathrm{Li}_3(q^{-2})$) in [`AlphaEmFormCConditionalContent.lean`](../lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent.lean); it excludes the [Form B assembly](#conj:em-coupling-form-b-additive) (`formB_formC_exclusive` in [`AlphaEmFormBFormCExclusive.lean`](../lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean)).

@@ -13,7 +13,7 @@ namespace RTL.Gen
 
 open RTL
 
-variable {𝕜 : Type*} [Field 𝕜]
+variable {𝕜 : Type*} [CommRing 𝕜]
 
 /-! ### Balance and pairing on runs -/
 
@@ -137,7 +137,7 @@ theorem prod_popAcc (F : ℕ × ℕ → 𝕜) (G : ℕ → 𝕜) (c : ℕ) :
 /-! ### B2: ρ(Uᵢ) is the closed form -/
 
 /-- The arc weight of a pair in a diagram on N strands (the classification of `TLDiagram.arcs`). -/
-def pairVal (q : 𝕜) (N : ℕ) (x y : Fin N → Fin 2) (e : ℕ × ℕ) : 𝕜 :=
+noncomputable def pairVal (q : 𝕜) (N : ℕ) (x y : Fin N → Fin 2) (e : ℕ × ℕ) : 𝕜 :=
   arcVal q x y (if e.2 < N then (ArcType.cap, e.1, e.2)
     else if N ≤ e.1 then (ArcType.cup, N + N - 1 - e.2, N + N - 1 - e.1)
     else (ArcType.through, e.1, N + N - 1 - e.2))
