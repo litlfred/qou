@@ -167,6 +167,26 @@ reading 3 at q0.** So at A = 5 through length 6, nothing passes above the pair b
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
+## Why the long-cycle words fail: the failure is local (probe `strand_routing_locality`)
+
+Every A = 5 word above the pair bound that fails reading 3 at q0 at a level m ≤ 8 (450 words,
+lengths 5 and 6) was cut down to its letters V(s) with s ≤ 6, i.e. the letters inside the first
+three nucleons, and evaluated as an A = 3 bond word.
+
+* 444 of 444 restricted words also fail, and share a failing cell (λ, m) with the A = 5 word.
+  The other 6 A = 5 words fail only above level 8.
+* For the 316 words with no letter V7 (no bond crossing strand 8), the level ≤ 8 characters of the
+  A = 5 word are exactly proportional to those of the restricted A = 3 word (agreement to 12
+  digits), with a positive ratio between 0.0114 and 0.0815. This is the Markov property of the
+  trace: letters on strands ≥ 9 contribute one positive scalar to every low-level character.
+* The 128 words with V7 are not proportional, but their ratios at the failing cells are still
+  positive (0.0131 to 0.128), so the sign of the failure is inherited.
+
+So a long-cycle word above the pair bound fails because its first three nucleons already form a
+failing A = 3 word, and adding nucleons multiplies the low-level characters by a positive factor,
+which cannot fix a sign. Witness: `computations/probes/strand_routing_locality/strand-routing-locality.witness.json`.
+Nothing fitted; AME not read.
+
 ## Next derivation step
 
 Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5 with
