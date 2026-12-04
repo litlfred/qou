@@ -363,6 +363,46 @@ self-conjugacy (§7).
 -- Ref: [barnatan1995] D. Bar-Natan, On the Vassiliev knot invariants, Topology 34 (1995) 423–472.
 -- Ref: [ohtsuki2002] T. Ohtsuki, Quantum Invariants, World Scientific (2002), Ch. 6.
 
+### 7e. Pursued: longer words, and the forced bond in Lean (Carl, "pursue", 2026-12-04 11:25 ET)
+
+**Search.** `computations/probes/higgs_lk0_tl_search.py` computes the Kauffman bracket in the
+Temperley–Lieb algebra with exact integer Laurent polynomials (about 100× faster than the state
+sum; it reproduces §7c on `N = 4`, length ≤ 7). Runs: three strands up to length 11, four strands up
+to 9, five strands up to 8 (outputs `higgs_lk0_tl_search.N3L11.txt`, `.N4L9.txt`, `.N5L8.txt`).
+Every symmetric two-component `lk = 0` class found is listed here; each has Alexander polynomial
+`0` (reduced Burau), as a split link must:
+
+| Word | Jones / `d` | Reading | Mutual crossings |
+|---|---|---|---|
+| `σ₀σ₁σ₀⁻¹σ₂` (and 3-, 5-strand forms) | `1` | unlink | — |
+| `σ₀σ₁⁻¹σ₂σ₀σ₂⁻¹σ₁⁻¹` (and a 5-strand form) | `V(4₁)` | `4₁ ⊔ ○` | `n₊ = n₋ = 1` |
+| `σ₀³σ₁σ₂⁻³σ₁⁻¹` | `V(3₁)·V(3₁*)` | square knot `3₁ # 3₁*` `⊔ ○` | `n₊ = n₋ = 1` |
+| `σ₀²σ₁⁻²σ₂σ₀σ₂⁻¹σ₁⁻¹` | `V(6₃)` | `6₃ ⊔ ○` | `n₊ = n₋ = 1` |
+
+(`d = −A² − A⁻²`. The free component is a single strand in each word, hence unknotted, so the
+other component's Jones is the quotient. Identifications are by Jones polynomial and are not
+proved isotopies.) **No non-split candidate appears in this range.** The pattern is fixed: an
+amphichiral knot plus one free strand, held by exactly one Brunnian bond. `4₁` is the smallest such
+knot, so `4₁ ⊔ ○` stays the minimal candidate. The square knot is the knot of a trefoil and its
+mirror, i.e. a particle–antiparticle pair joined by connected sum.
+
+**Lean** (`HiggsSplitLinkBond.lean`). `never_crossed_absent`: a strand that takes part in no
+crossing never moves, and no letter touches its position. So in a word that uses every generator,
+every strand is crossed. `fig8Split_components`, `fig8Split_mutual`: in the `4₁ ⊔ ○` word, strand `1`
+closes alone and meets the rest in exactly one positive and one negative crossing.
+`mutual_energy`, `mutual_energy_pos`: the mutual energy is `q − q⁻¹ > 0` for `q > 1`.
+
+**What stays open.** Under the N-table thread's drafted pure-braid rule the `○` is not a bound
+constituent, and the `4₁` part is not a pure-braid constituent at all (§7d). Whether a bond that is
+not an isotopy invariant may bind a particle is a modelling choice. The corpus already makes that
+choice for nuclei (`prop:brunnian-binding-channel`).
+
+**Y sign (sign front, PR #11357, `OneOrderingSignBits.lean`).** The `T₃` order acts like the
+Clifford order: `Y` is flipped by `(34)`, flipped by `c`, and fixed by both together. So the
+hypercharge sign is tied to the complex bit `C`, not to the time bit `χ`. At real `q₀` these are
+two independent bits, and on the unit circle they merge. The one sign input left for Check A
+(§5a) is `C`, which is on Carl's card in the sign thread.
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
