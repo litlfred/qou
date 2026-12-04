@@ -118,3 +118,14 @@ labelled rate-law input, or call the law tree-level.
 | EW vev | **unique fixed point derived** for q ≥ 1.0118 |
 | g_A + Cabibbo | classical limits derived (5/4; no mixing); unitarity means V_ub = 0 |
 | τ_n bridge | tree-level law named "standard" → restate |
+
+## 3. Owner decisions applied (cards, 2026-12-04 16:40–16:41Z)
+
+| card | applied |
+|---|---|
+| C1 definition, C2 selection | `def:decay-functional-weight-trace`, `def:nucleon-elements-gamma-gamma-base`; rows `q_beta_free_neutron`, `m_n`, `delta_m_np` rest on `conj:decay-energy-scale` plus the named open reading |
+| Pin saddle weights in C9-F | `NineStrandSaddleFactorises` now names the core sectors `kWeight q 1 3` / `kWeight q 2 3` with charge-graded lepton weight 1; `pinned_release`; C9-H prose is `Q_β = ΔF` |
+| Restate as χpp = χnn, re-score | class `StrongChargeSymmetryK3` replaces `TritiumMirrorCoulombClosure`; `tritium_qbeta_of_charge_symmetry`; row scored on the production derived Coulomb |
+| Add RC input, state V_ub = 0 | `NeutronLifetimeWeakBridgeClass` takes `radCorr`; labelled unscored τ_n with the radiative factor (bare 922.85 s, with f_C 894.11 s); Cabibbo block names V_ub = 0 |
+
+**Tritium re-score.** The production derived Coulomb difference (`coulomb_energy.mirror_displacement_mev(2, 1, 3)`, shape "derived") is ΔE_C = 0.94817 MeV. With the Weyl-balanced neutron release 0.78156 MeV this gives Q_β(³H) = −0.16661 MeV: the model, under charge symmetry and its own Coulomb, predicts tritium stable. The production Coulomb at A = 3 exceeds the whole measured mirror split (0.764 MeV) and the literature's Coulomb part (≈ 0.65–0.69 MeV) by about 40 %. That is a finding about the A = 3 Coulomb term, reported here, not fitted.

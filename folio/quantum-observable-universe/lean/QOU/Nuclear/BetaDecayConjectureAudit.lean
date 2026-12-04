@@ -17,7 +17,7 @@ false, so the paper must not call it a conjecture, and the real hypothesis lives
 | `NineStrandHopfQuantum` (C9-H) | `↔ Q_β = ΔF`: it says the release is the `Q`-value |
 | `DecayFunctionalIsWeightTrace` (C1) | inhabited for the functional it names: a definition |
 | `NucleonElementsAreGammaGammaBase` (C2) | inhabited for the elements it names: a choice |
-| `TritiumMirrorCoulombClosure` | inhabited for `dE := E(³He) − E(³H)`: a definition; the hypothesis is `χpp = χnn` |
+| `TritiumMirrorCoulombClosure` (replaced) | was inhabited for `dE := E(³He) − E(³H)`; the hypothesis is now `StrongChargeSymmetryK3` (`χpp = χnn`) |
 | `ElectroweakVevFixedPointClassP` | the fixed point is **unique** when `H < 3ℏ_q²·T` (derived) |
 | `WeakAxialAndCabibboCayleyClass` | classical limit `g_A⁽⁰⁾(1) = 5/4` (derived) |
 
@@ -100,12 +100,6 @@ section Tritium
 open QOU.Nuclear.NineStrandConditionalDischarge
 
 variable {K : Type*} [CommRing K]
-
-/-- **The tritium class is a definition.** `TritiumMirrorCoulombClosure dE E_H E_He` holds as soon
-as `dE` is named `E_He − E_H`. -/
-theorem tritiumMirrorCoulombClosure_of_def (E_H3 E_He3 : K) :
-    TritiumMirrorCoulombClosure (E_He3 - E_H3) E_H3 E_He3 :=
-  ⟨rfl⟩
 
 /-- **The tritium endpoint is kinematic.** With nuclear masses `2m_n + m_p − B(³H)` and
 `m_n + 2m_p − B(³He)`, `Q_β(³H) = Q_β(n) − (B(³H) − B(³He))` for every value of the bindings.

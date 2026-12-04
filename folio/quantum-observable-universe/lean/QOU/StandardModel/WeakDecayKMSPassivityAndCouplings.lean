@@ -398,7 +398,7 @@ theorem neutron_lifetime_weak_bridge_derived
     have hsq : 0 ≤ (gAZero q) ^ 2 := sq_nonneg _
     linarith
   have hrhs_pos :
-      0 < α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace := by
+      0 < α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr := by
     have ha4 : 0 < α_v ^ 4 := pow_pos ew.alpha_v_pos 4
     have hm5 : 0 < m_e ^ 5 := pow_pos inst.me_pos 5
     exact mul_pos (mul_pos (mul_pos (mul_pos (mul_pos ha4 hm5) hvud) hgA_pos) inst.phaseSpace_pos)
