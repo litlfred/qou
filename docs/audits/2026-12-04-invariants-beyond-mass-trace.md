@@ -276,3 +276,36 @@ active.
 - **Corpus precedent.** `computations/bar_involution.py` already names the Kazhdan–Lusztig bar
   involution (`q ↦ q⁻¹`, `T_w ↦ T_{w⁻¹}⁻¹`) as charge conjugation. N32 is that involution applied to
   the readout, and L10 / L9′ are its proof on the mass.
+
+## 11. Spin channels of the mass (Casimir split, candidate I4)
+
+Probe: `probes/invariants_beyond_mass/spin_channels.py`. Lean: L11 (`mass3_spin_split`).
+
+For three strands, `V^{⊗3} = V_{3/2} ⊕ 2V_{1/2}` (Casimir eigenspaces). The convention-D weights are
+quantum dimensions: `y₃ = [4]/[2]³` and `y₂₁ = [2]/[2]³`. So the mass is the quantum trace split by
+spin:
+
+  m(β) = [4] q^{−w} + [2] q^{−2w} χ₍₂,₁₎(β),
+
+where the first term is the spin-3/2 part and the second is the spin-1/2 part.
+
+The spin-3/2 block is one-dimensional, so by L1 it reads only the writhe `w`. Every other piece of
+braid data sits in the spin-1/2 channel.
+
+| word (writhe) | spin-3/2 part | spin-1/2 part |
+|---|---|---|
+| electron (3) | `(q²+1)(q⁴+1)/q⁶` (all of `m_e`) | `0` |
+| muon (3) | `(q²+1)(q⁴+1)/q⁶` (equal to `m_e`) | `−(q²−1)(q²+1)(q⁴+q²+1)(q⁴−q²+1)/q¹²` |
+| tau (5) | `(q²+1)(q⁴+1)/q⁸` | `−(q²−1)(q²+1)(q⁴+1)(q⁸+1)/q¹⁸` |
+| proton (0) | `(q²+1)(q⁴+1)/q³` | `−(q²+1)(q⁴−q²+1)(q⁸−2q⁶−2q²+1)/q⁷` |
+| `4₁` (0) | `(q²+1)(q⁴+1)/q³` | `(q²+1)(q⁸−2q⁶+q⁴−2q²+1)/q⁵` |
+
+**Reading (not adopted).**
+
+- The electron's whole mass sits in the spin-3/2 channel. Its spin-1/2 character is 0 (section 2).
+- The electron and the muon have the same writhe, so they have the same spin-3/2 part. The muon
+  differs from the electron only through the spin-1/2 channel. For `q > 1` that part is negative,
+  so the muon comes out *lighter* than the electron under the current definition. This is the
+  known "least-trace ladder" problem (`MassReadingForced`), now located in one channel.
+- So the Casimir split is the invariant that says *where* a generation's mass difference lives:
+  in the spin-1/2 (`(2,1)`) channel. The spin-3/2 channel only counts crossings.

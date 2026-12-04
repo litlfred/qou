@@ -499,6 +499,26 @@ theorem mass3_electron (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     field_simp
     ring
 
+/-- **L11 (spin channels).** `V^{⊗3} = V_{3/2} ⊕ 2V_{1/2}`, and the convention-D weights are
+`y₃ = [4]/[2]³`, `y₂₁ = [2]/[2]³`. So the mass splits as
+`m(β) = [4] q^{−w} + [2] q^{−2w} tr ρ₍₂,₁₎(β)`: a spin-`3/2` part that reads only the writhe
+`w`, plus a spin-`1/2` part that carries all the other braid data. Here
+`[2] = q + q⁻¹` and `[4] = (q + q⁻¹)(q² + q⁻²)`. -/
+theorem mass3_spin_split (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) (w : Word) :
+    mass3 q w = (q + q⁻¹) * (q ^ 2 + q⁻¹ ^ 2) * q ^ (-writhe w)
+      + (q + q⁻¹) * q ^ (-2 * writhe w) * (evalM q w).trace := by
+  have hz : q ^ (-2 * writhe w) * q ^ writhe w = q ^ (-writhe w) := by
+    rw [← zpow_add₀ hq]; ring_nf
+  simp only [mass3, y3, y21]
+  rw [← hz]
+  field_simp
+
+/-- Words with the same writhe have the same spin-`3/2` part; the electron (`σ₁σ₂σ₁`, `w = 3`)
+and the muon (`σ₁⁴σ₂⁻¹`, `w = 3`) differ only in the spin-`1/2` channel. -/
+def muonWord : Word := [(false, true), (false, true), (false, true), (false, true), (true, false)]
+
+theorem electron_muon_same_writhe : writhe electronWord = 3 ∧ writhe muonWord = 3 := by decide
+
 end L10
 
 /-! ## N32: antiparticles are read at `q⁻¹` (named readout rule, conjecture class) -/
