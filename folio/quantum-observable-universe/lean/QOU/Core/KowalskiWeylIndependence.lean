@@ -54,6 +54,14 @@ The first branch is not excluded by the Galois group alone: for `g = 1` the poly
 the supersingular case is handled separately (Kowalski 2008, §2; Girstmair 1999 for
 relations among roots in general).
 
+## Part C. Embeddings, families and counting
+
+* `isOfFinOrder_of_unitsMap`: an injective ring hom reflects roots of unity among units.
+* `FrobeniusFamily`, `FullWeyl`, `SupersingularType`, `HasRelation`: a family of
+  `L`-polynomials indexed by finite samples, and the three properties of a member.
+* `card_hasRelation_le`: at each stage, members with a nontrivial relation number at most
+  those without full Weyl action plus those of supersingular type (from `beta_independent`).
+
 Sorry-free. No real numbers, no analysis, no field hypothesis.
 -/
 
@@ -337,5 +345,80 @@ theorem beta_independent {q : Rˣ} {α : ι → Rˣ}
     omega
 
 end PartB
+
+section PartC
+
+/-! ### Part C: maps, families and the counting step
+
+`isOfFinOrder_of_unitsMap` lets the dichotomy pass through an embedding of the root ring
+(e.g. into `ℂ`). The family statements are the finite-level counting behind Kowalski's
+theorem: at each stage, a member with a nontrivial relation either lacks full Weyl action
+or is of supersingular type. The limit along the stages is the archimedean step, in
+`QOU.Transcendental.Zeta.KowalskiFamilyLimit`. -/
+
+/-- An injective ring hom reflects roots of unity among units. -/
+theorem isOfFinOrder_of_unitsMap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
+    (hφ : Function.Injective φ) {x : Rˣ} (h : IsOfFinOrder (Units.map (φ : R →* S) x)) :
+    IsOfFinOrder x := by
+  obtain ⟨k, hk, hx⟩ := isOfFinOrder_iff_pow_eq_one.mp h
+  refine isOfFinOrder_iff_pow_eq_one.mpr ⟨k, hk, Units.ext (hφ ?_)⟩
+  have := congrArg (fun u : Sˣ => (u : S)) hx
+  simpa [Units.val_pow_eq_pow_val, map_pow] using this
+
+/-- A family of `L`-polynomials, one for each parameter `t`: each member has its root ring
+`R t` (e.g. the splitting field), `q t`, and roots `α t j` (`j < g`). `sample m` is the finite
+set of parameters at stage `m` (e.g. the `𝔽_{p}`-points of the base for the `m`-th prime). -/
+structure FrobeniusFamily (g : ℕ) where
+  Param : Type
+  sample : ℕ → Finset Param
+  R : Param → Type
+  ring : ∀ t, CommRing (R t)
+  q : ∀ t, (R t)ˣ
+  α : ∀ t, Fin g → (R t)ˣ
+
+attribute [instance] FrobeniusFamily.ring
+
+variable {g : ℕ} (F : FrobeniusFamily g)
+
+/-- Member `t` has full Weyl Galois action: all sign flips and a transitive set of pair
+permutations are ring automorphisms of `R t`. This holds when the Galois group of the
+splitting field of `L_t(T)` is all of `W(C_g)`. -/
+def FullWeyl (t : F.Param) : Prop :=
+  (∀ i, Nonempty (SymplecticFlip (F.q t) (F.α t) i)) ∧
+    ∀ i j : Fin g, ∃ π : Equiv.Perm (Fin g), π i = j ∧ Nonempty (RootPermutation (F.q t) (F.α t) π)
+
+/-- Member `t` is of supersingular type: every `βⱼ` is a root of unity. -/
+def SupersingularType (t : F.Param) : Prop := ∀ i, IsOfFinOrder (beta (F.q t) (F.α t) i)
+
+/-- Member `t` has a nontrivial relation among its `βⱼ` modulo roots of unity. -/
+def HasRelation (t : F.Param) : Prop :=
+  ∃ n : Fin g → ℤ, n ≠ 0 ∧ IsOfFinOrder (∏ j, beta (F.q t) (F.α t) j ^ n j)
+
+/-- **The counting step, at each stage.** If no `q t` is a root of unity, the members of
+`sample m` with a nontrivial relation number at most those without full Weyl action plus
+those of supersingular type. -/
+theorem card_hasRelation_le [DecidableEq F.Param] [DecidablePred (fun t => ¬ FullWeyl F t)]
+    [DecidablePred (SupersingularType F)] [DecidablePred (HasRelation F)]
+    (hq : ∀ t, ¬ IsOfFinOrder (F.q t)) (m : ℕ) :
+    ((F.sample m).filter (HasRelation F)).card ≤
+      ((F.sample m).filter (fun t => ¬ FullWeyl F t)).card +
+        ((F.sample m).filter (SupersingularType F)).card := by
+  have hsub : (F.sample m).filter (HasRelation F) ⊆
+      (F.sample m).filter (fun t => ¬ FullWeyl F t) ∪ (F.sample m).filter (SupersingularType F) := by
+    intro t ht
+    rw [Finset.mem_filter] at ht
+    rw [Finset.mem_union, Finset.mem_filter, Finset.mem_filter]
+    by_contra hcon
+    push_neg at hcon
+    obtain ⟨hfull, hns⟩ := hcon
+    have hfull := hfull ht.1
+    have hns := hns ht.1
+    obtain ⟨n, hn, hrel⟩ := ht.2
+    unfold SupersingularType at hns
+    push_neg at hns
+    exact hn (beta_independent hfull.1 hfull.2 (hq t) hns n hrel)
+  exact (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
+
+end PartC
 
 end QOU.Core.KowalskiWeylIndependence
