@@ -1,0 +1,151 @@
+# M1: the centre chart is a chi-square distance, and the P-cell anti-binding is a strand-count artefact
+
+Date: 2026-12-04. Mass-tower sibling M1 (many-body coupler, U-mb, open question Q1). Stacked on
+PR #11420 (centre projection E_Z in production). Shadow results only: nothing is wired, and the one
+production question this raises is on the owner's card.
+
+## Summary
+
+1. **Theorem.** In the centre chart, `1/x_k^Z(W) = Σ_J π_J²/μ_J = 1 + χ²(π ‖ μ)`, where
+   `π_J = [J+1] t_J / J_k(W)` is the word's channel distribution and `μ_J = [J+1] d_J / [k+1]ⁿ` is
+   Plancherel. Fusing with more strands pushes both through one Markov kernel, so by data processing
+   the chart can only rise: `x^Z(1 ⊗ W) ≥ x^Z(W)` and `x^Z(Y₁ ⊗ Y₂) ≥ x^Z(Y₁) x^Z(Y₂)`.
+   The herm chart is exactly neutral under both. Lean
+   `QOU/MassTheory/CentreFusionDataProcessing.lean`, sorry-free, over any ordered field.
+2. **P cell explained.** Production reads `b(Y) = M_n(Y) − M_{n+1}(bond·(1 ⊗ Y))`, comparing the
+   nucleon on `n` strands with the bond on `n + 1`. So `b = L − D`, where `D ≥ 0` is the spectator
+   dilution (zero in herm) and `L` is what the bond letters do. At K = 12, the P-cell bond letters
+   **bind** (p: L = +0.366, n: L = +0.521), and `D` (0.556, 0.644) is the entire anti-binding.
+3. **Closed webs re-read.** The #11366 centre-chart webs (`B_A = A·M_3(G) − M_{A+2}(W_A)`, "all
+   anti-bound") carry the same artefact, `−A·D_A`. With every nucleon read on the web's own strand
+   space, A = 2, 3, 4 bind at every K, but the ratios are **B3/B2 ≈ 1.2–1.5 and B4/B2 ≈ 1.2–1.7**,
+   below even the bond count (2, 3). The large K = 6–8 web ratios (5.95, 12.2) came from B2
+   crossing zero. Recorded negative: the closed chain web is not the many-body coupler.
+4. **Saturated fraction = ℏ_q² (qou-brng): refuted for every derived form on file.** In the
+   production bond-count form, B/A saturates at b(G) by construction. At the pin, b(G)/(ℏ_q² m_N) is
+   0.079 (herm), 0.057 (E_Z) and 0.121 (E_Z read on a common strand space). An identity in q that fails
+   at one q is false. The Lean dichotomy (binding is O(ℏ_q²), `QOU.Mass.BindingMassRung`) stands; the
+   exact rung has no mechanism.
+
+## 1. The chart as a chi-square distance
+
+At colour k a word W on n strands acts on `V_k^{⊗n} = ⊕_J V_J ⊗ M_J`. Write `t_J` for its trace on
+`M_J` (`d_J = dim M_J`) and `J_k(W) = Σ_J [J+1] t_J`. PR #11420 defines
+
+`x_k^Z = J_k(W)² / ([k+1]ⁿ Σ_J [J+1] t_J²/d_J)`.
+
+With `π_J = [J+1] t_J / J_k(W)` (sums to 1, entries can be negative: p and n have negative weight
+on some channels) and `μ_J = [J+1] d_J/[k+1]ⁿ` (sums to 1, positive at real q > 0),
+
+`1/x_k^Z = Σ_J π_J²/μ_J = 1 + χ²(π ‖ μ)`  (Lean `chiSum_channel`).
+
+So `x^Z = 1` exactly when the word's channel distribution is Plancherel (the idle word), and the slot
+`f(x) − f(1)` measures how far the word concentrates its trace on particular channels.
+
+**Fusion is a Markov kernel.** Adding an idle strand sends channel J to J' ∈ J ⊗ k with
+`K(J → J') = [J'+1]/([J+1][k+1])`. The entries are positive at real q > 0, and the rows sum to 1 by the
+q-Clebsch–Gordan count `Σ_{J'} [J'+1] = [J+1][k+1]`. The trace of `1 ⊗ W` on `M_{J'}` is the sum of
+`t_J` over the `M_J` it contains, so `π(1 ⊗ W) = K π(W)`, and Plancherel goes to Plancherel. Both
+identities are checked channel by channel in the probe (error ≤ 1e-60 at every piece and k ≤ 12).
+Tensor products are the same, with the kernel `(J₁, J₂) → J`.
+
+**Data processing** (Lean `chiSum_push_le`, the column lemma `col_le` is weighted Cauchy–Schwarz and
+allows signed π): `S(Kπ ‖ Kμ) ≤ S(π ‖ μ)`. Consequences:
+
+- `x^Z(1 ⊗ W) ≥ x^Z(W)` (`inv_chiSum_le_inv_push`);
+- `S(fused) ≤ S₁ S₂`, i.e. `x^Z(Y₁ ⊗ Y₂) ≥ x^Z(Y₁) x^Z(Y₂)` (`chiSum_prod`, `chiSum_fused_le_mul`).
+  In herm, the Markov trace factorises and `x` is exactly multiplicative;
+- for the monotone slot `f` (checked on (0, 1]), the dilution `D = Σ τ_k [f(x(1 ⊗ Y)) − f(x(Y))]` is
+  `≥ 0` (`dilution_nonneg`).
+
+Why herm and E_Z differ: the Markov trace is compatible with `H_n ⊂ H_{n+1}` (the Markov property),
+so the herm chart does not see idle strands. The conditional expectation onto the centre is not: the
+centre of `H_n` is not inside the centre of `H_{n+1}`, and `E_Z` forgets which piece a channel came
+from. The information lost is exactly the χ² drop.
+
+## 2. Production bond terms: dilution versus bond letters
+
+Probe `computations/probes/mtower/m1_centre_chart_fusion_loss_probe.py`, output
+`m1_centre_chart_fusion_loss_probe.K12.out.txt` (q₀, 90 digits, fusion engine). Decomposition
+`b(Y) = L − D`:
+
+| piece | chart | D (spectator dilution) | L (bond letters) | b = L − D |
+|---|---|---|---|---|
+| p | herm | 0 (1e-61) | +0.0212 | +0.0212 |
+| p | centre | 0.5564 | +0.3663 | −0.1901 |
+| n | herm | 0 (6e-61) | −0.0023 | −0.0023 |
+| n | centre | 0.6436 | +0.5211 | −0.1224 |
+| G | herm | 0 (4e-60) | +0.1609 | +0.1609 |
+| G | centre | 0.1297 | +0.2445 | +0.1148 |
+
+Read: in the centre chart the bond letters bind every cell, P included, and more strongly than in
+herm. The P cell anti-binds only because p and n sit far from Plancherel (χ² ≈ 1.5–6 by k), and one
+idle strand removes most of that distance (χ² ≈ 0.4–1.1). G is near Plancherel at low k (χ² ≈ 2e-6
+at k = 1), so its dilution is smaller.
+
+Production consequence if the bond were read on a common strand space (`b = L`): the G-cell deuteron
+in U-1 goes from 0.522 MeV to 0.2445 × 4.547 = 1.112 MeV (AME 2.2246). The G-cell ratios stay
+2, 2, 3 (bond count). Whether to make that change is the owner's choice (card), because it changes
+the production binding formula. The choice is decided on the Markov-compatibility argument, not on
+the miss.
+
+## 3. Closed webs on a common strand space
+
+Probe `computations/probes/mtower/m1_closed_web_ambient_reference_probe.py`, output
+`m1_closed_web_ambient_reference_probe.out.txt`. Input: `B_by_K` from the #11366 centre-chart state
+files (copied to `m1_inputs/`). `x_k(G ⊗ 1^m)` comes from pushing G's channel distribution through m
+kernels, checked against the engine on padded words at k ≤ 3. `B_A^amb = B_A + A·D_A`.
+
+| K | web B2 | ambient B2 | ambient B3/B2 | ambient B4/B2 |
+|---|---|---|---|---|
+| 3 | 0.2468 | 0.2574 | 1.358 | 1.132 |
+| 4 | 0.1755 | 0.3720 | 1.290 | 1.267 |
+| 5 | 0.0236 | 0.2712 | 1.480 | 1.669 |
+| 6 | −0.0727 | 0.1769 | 1.308 | 1.334 |
+| 8 | −0.1612 | 0.0936 | 1.271 | 1.390 |
+
+(path webs, mask 0; AME 3.81 and 12.72; bond count 2 and 3). With loop edges (A = 3 mask 1,
+A = 4 mask 7) the ambient B turns slightly negative: loop bonds cost more than they bind. The ambient
+B2 falls with K (0.26 at K = 3, 0.06 at K = 12): the chain web's binding is not converged in K, and it is
+sub-additive in A. Recorded negative for the closed web as the coupler.
+
+## 4. What is left for the many-body coupler
+
+- The Ursell bookkeeping: with B({i}) = 0, `B₄ − 6B₂ = 4u₃ + u₄` (symmetric nuclei). AME needs
+  `u₃ ≈ +1.43`, `u₄ ≈ +9.24` MeV. Every coupler on file gives `u₃ < 0` or ratios capped near the pair
+  count. In the centre chart the only intrinsically many-body term is the fusion loss, and its sign is
+  fixed (theorem above): it anti-binds whenever pieces are read on fewer strands than the whole.
+- So the missing datum is unchanged in kind: a coupler that concentrates the whole nucleus's channel
+  distribution (raises its χ² from Plancherel) by more than the pieces' fusion loss, with positive
+  connected 3- and 4-body parts. Neither the bond letter nor the closed chain web does this.
+- Cross-check from "Pin the deuteron h2 gap exactly" (#11448): the rotational-tier deuteron
+  E⁺∇₃(h) = 2.2238 MeV is linear over the coefficient ring, so E_Z leaves it unchanged. The tower's
+  under-binding is specific to the tower.
+
+## Literature
+
+- I. Csiszár, *Information-type measures of difference of probability distributions and indirect
+  observations*, Studia Sci. Math. Hungar. 2 (1967): data processing for f-divergences (χ² is the
+  f-divergence with f(t) = (t − 1)²).
+- M. Pimsner, S. Popa, *Entropy and index for subfactors*, Ann. Sci. ÉNS 19 (1986): conditional
+  expectations on towers of algebras and the information they discard.
+- V. F. R. Jones, *Index for subfactors*, Invent. Math. 72 (1983); Goodman–de la Harpe–Jones (1989),
+  Ch. 2: the Markov property of the trace on `H_n ⊂ H_{n+1}`.
+- Library rescan (grep of all 949 Library entries for chi-square, data processing, f-divergence,
+  conditional expectation, Pimsner, Ursell, three-body force). Relevant hits:
+  Pimsner–Popa itself (`library/…/asens-1986-4-19-1-57-0`, the entropy of a conditional expectation
+  is the information it discards, the same direction as §1); *On orthogonal systems, two-sided bases
+  and regular subfactors* (arXiv 1904.05612: conditional expectations and their Pimsner–Popa bases);
+  *Cluster expansions: necessary and sufficient convergence conditions* (J. Stat. Phys. 2022, the
+  Ursell bookkeeping of §4); *Nuclear effective field theory: status and perspectives*
+  (arXiv 1906.12122) and *Modern theory of nuclear forces* (arXiv 0811.1338): in chiral EFT,
+  two-nucleon forces alone under-bind ³H and ⁴He and a three-nucleon force is required. That is the
+  same shape as the missing positive `u₃` here. No Library paper treats chi-square or data
+  processing on Hecke towers.
+
+## Status
+
+- Lean: `QOU/MassTheory/CentreFusionDataProcessing.lean`, 10 declarations (2 definitions, 8 theorems), sorry-free, axioms
+  `[propext, Classical.choice, Quot.sound]`, ordered-field base ring.
+- U-mb stays open, with the missing datum named in §4. The P-cell flag from #11420 is explained.
+- Owner card: read bond terms on a common strand space (b = L) or keep the per-piece reading.
