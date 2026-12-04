@@ -1,6 +1,6 @@
 The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV (owner ruling 2026-11-22; corrected 2026-12-04). It consumes no $\beta$-decay calibration. It has a natural interpretation in terms of the $q$-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single $\sigma_i^2 \to h\sigma_i + \mathbf{1}$.
 
-## Derived form
+## Candidate form
 
 $$
   \boxed{
@@ -15,6 +15,8 @@ $$
 $$
 
 At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
+
+This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline (`QOU.Transcendental.Observations.E0ScaleChart`: `scale_ne_of_regular_electron`, `tauE_chart_ne_e0`, `massChart_ne_e0`).
 
 **Input-error propagation.**
 The input errors are CAL-1 $\sigma_{m_e}/m_e \approx 0.3$ ppb and CAL-2 $\sigma_{q_0}/q_0 \approx 1.22$ ppb. The $q_0$ amplification factor is $\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09$ at $q_0 = 1.110$.
@@ -32,7 +34,7 @@ This yields $\sigma_{E_0} \approx 5.7 \times 10^{-8}$ MeV. This error is negligi
 
 A historical calibrated $E_0$ definition used CAL-3 ($\mathfrak{Q}_\beta$) as input via $E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155$ MeV. This form is no longer used in the prediction pipeline. It consumes CAL-3 as input rather than treating it as a prediction.
 
-The 0.74% gap between the candidate $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV stems from the brane-tower truncation residual at $N=0$. By the structural bound, this residual is $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$ at $N=0$.
+The candidate $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV differ by 0.74%. One reading attributes the gap to the brane-tower truncation residual at $N=0$, which the structural bound puts at $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$; this reading is not a derivation of the gap.
 
 ## Physical meaning
 
@@ -57,7 +59,7 @@ Using the three $q$-constants $c_q, \hbar_q, t_P$, the categorical three-calibra
 | Input | $H^k$ degree | What it fixes | In $q$-Planck units |
 |-------|:-----------:|--------------|---------------------|
 | $m_e$ | $H^0$ | The mass unit | $E_0/(c_q^2 \hbar_q)$ (the size) |
-| $m_\mu/m_e$ | $H^1$ | $q_0$ | The shape (dimensionless) |
-| $\mathfrak{Q}_\beta(n)$ | $H^2$ | The $\beta$-decay scale | $E_0$ in MeV |
+| $m_\mu/m_e$ (proxy for $\mathfrak{D}_\beta$) | $H^1$ | $q_0$ | The shape (dimensionless) |
+| $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale (CAL-3) | A ratio; fixes no unit |
 
-Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. The mass scale $E_0$ sets the correspondence between the $q$-Planck system and SI units. The $1\%$ residual between $E_0$ and $m_e c_q^2 \hbar_q$ represents the brane tower contribution.
+Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3. Reading the $1\%$ residual between $E_0$ and $m_e c_q^2 \hbar_q$ as the brane-tower contribution is an interpretation, not a derivation.
