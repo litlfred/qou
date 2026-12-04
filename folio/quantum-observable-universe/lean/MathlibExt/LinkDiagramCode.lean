@@ -50,7 +50,7 @@ not claimed here. Polyak's minimal generating sets are the reference for that co
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, Ch. 2–3 (closure, Markov)
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 universe u
 
@@ -265,4 +265,4 @@ def braidClosure {m : ℕ} (w : List (Fin m × Bool)) : Code (Fin (w.length + 1)
   js := (Finset.univ.val : Multiset (Fin w.length)).bind (fun k => letterJoins k (w.get k).1) +
     (Finset.univ.val : Multiset (Fin (m + 1))).map fun p => ((Fin.last _, p), (0, p), 1)
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

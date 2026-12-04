@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "wakayama-yamasaki2005",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0503120v2.pdf",
+  "sha256": "da42e1ab8805e91492283ba9269606497026a2710a60115f14e912e0633ad1eb"
+ },
+ "provenance": {
+  "title": "Integral representations of q-analogues of the Hurwitz zeta function",
+  "authors": "Masato Wakayama; Yoshinori Yamasaki",
+  "year": 2005
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}
