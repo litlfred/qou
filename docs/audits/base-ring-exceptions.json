@@ -131,6 +131,11 @@
    "pr": "#11432",
    "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "MathlibExt/GaussSumSpectralDual.lean": {
+   "field-class": 2,
+   "pr": "#11573",
+   "reason": "Gauss and Jacobi sums over a finite field: Mathlib's gaussSum and jacobiSum take a multiplicative character of a finite field F (the field structure supplies F^× as a cyclic group and the character orthogonality), so the binder is the hypothesis of the Mathlib API, not a division in this file."
+  },
   "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
    "field-class": 2,
    "field-tactic": 3,
