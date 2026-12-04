@@ -2723,4 +2723,5 @@ import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.Transcendental.MassTheory.PerLoopPlaneFromPhi
+import QOU.Transcendental.MassTheory.PhiVanishingCyclePeriod
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
