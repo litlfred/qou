@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
-import QOU.Core.BlochWignerArgumentAlgebra
+import QOU.Core.PolylogArgumentAlgebra
 
 /-!
 # Bloch–Wigner satisfies the five-term relation
@@ -52,7 +52,10 @@ Archimedean step: T1 `fiveSum_eq_zero` (T1: analyticity in a continuous variable
 open Complex QOU.MathlibExt
 
 namespace QOU.Archimedean.FiveTermProof
-open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
+
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over a
+field); they are re-exported here under their old names. -/
+export QOU.Core.PolylogArgumentAlgebra (f4_eq one_sub_f4 args_ok)
 
 /-- Neumann–Zagier formula. -/
 noncomputable def DNZ (z : ℂ) : ℝ := (cLiTwoExt z).im + Real.log ‖z‖ * Complex.arg (1 - z)
@@ -292,12 +295,6 @@ theorem log_norm_div {a b : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
     Real.log ‖a / b‖ = Real.log ‖a‖ - Real.log ‖b‖ := by
   rw [norm_div, Real.log_div (norm_ne_zero_iff.2 ha) (norm_ne_zero_iff.2 hb)]
 
-/-! The cross-ratio algebra of the five arguments (`f4_eq`, `one_sub_f4`, `args_ok`)
-lives in `QOU.Core.BlochWignerArgumentAlgebra`, over a commutative ring (inverses by
-`Ring.inverse`, unit hypotheses); the names are kept here by `export`, and the proofs
-below read them in field notation with `Ring.inverse_eq_inv`. -/
-export QOU.Core.BlochWignerArgumentAlgebra (f4_eq one_sub_f4 args_ok)
-
 section Args
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
@@ -317,12 +314,10 @@ theorem gradX_zero :
   set LY := Real.log ‖y‖
   set LB := Real.log ‖1 - y‖
   set LZ := Real.log ‖x - y‖
-  have h4c : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
-    simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using one_sub_f4 hx0.isUnit hB.isUnit
   rw [cD_eq (g := 1 - x) rfl rfl rfl,
     cD_eq (f := y / x) (g := (x - y) / x) (by field_simp) (log_norm_div hy0 hx0)
       (log_norm_div hZ hx0),
-    cD_eq (g := (x - y) / ((1 - y) * x)) h4c
+    cD_eq (g := (x - y) / ((1 - y) * x)) (one_sub_f4 hx0 hx1 hy0 hy1 hxy)
       (by rw [log_norm_div (mul_ne_zero hA hy0) (mul_ne_zero hB hx0), log_norm_mul hA hy0,
         log_norm_mul hB hx0])
       (by rw [log_norm_div hZ (mul_ne_zero hB hx0), log_norm_mul hB hx0]),
@@ -347,12 +342,10 @@ theorem gradY_zero :
   set LY := Real.log ‖y‖
   set LB := Real.log ‖1 - y‖
   set LZ := Real.log ‖x - y‖
-  have h4c : 1 - (1 - x) * y / ((1 - y) * x) = (x - y) / ((1 - y) * x) := by
-    simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using one_sub_f4 hx0.isUnit hB.isUnit
   rw [cD_eq (g := 1 - y) rfl rfl rfl,
     cD_eq (f := y / x) (g := (x - y) / x) (by field_simp) (log_norm_div hy0 hx0)
       (log_norm_div hZ hx0),
-    cD_eq (g := (x - y) / ((1 - y) * x)) h4c
+    cD_eq (g := (x - y) / ((1 - y) * x)) (one_sub_f4 hx0 hx1 hy0 hy1 hxy)
       (by rw [log_norm_div (mul_ne_zero hA hy0) (mul_ne_zero hB hx0), log_norm_mul hA hy0,
         log_norm_mul hB hx0])
       (by rw [log_norm_div hZ (mul_ne_zero hB hx0), log_norm_mul hB hx0]),
@@ -367,26 +360,26 @@ end Args
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean.FiveTermProof
-open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
-/-! `im_comb`/`im_comb2` are the `Im`-instances of `addHom_comb`/`addHom_comb2` in
-`QOU.Core.BlochWignerArgumentAlgebra` (any additive map out of a commutative ring); the
-old names are kept as aliases and applied with `φ = Complex.imAddGroupHom`. -/
-alias im_comb := QOU.Core.BlochWignerArgumentAlgebra.addHom_comb
-alias im_comb2 := QOU.Core.BlochWignerArgumentAlgebra.addHom_comb2
+theorem im_comb {a b c e : ℂ} (h : a + b - c + e = 0) (v : ℂ) :
+    (a * v).im - 0 + (b * v).im - (c * v).im + (e * v).im = 0 := by
+  have h2 := congrArg (fun K => (K * v).im) h
+  simp only [add_mul, sub_mul, Complex.add_im, Complex.sub_im, zero_mul, Complex.zero_im] at h2
+  linarith
+
+theorem im_comb2 {a b c e : ℂ} (h : -a + b - c + e = 0) (v : ℂ) :
+    0 - (a * v).im + (b * v).im - (c * v).im + (e * v).im = 0 := by
+  have h2 := congrArg (fun K => (K * v).im) h
+  simp only [add_mul, sub_mul, neg_mul, Complex.add_im, Complex.sub_im, Complex.neg_im, zero_mul,
+    Complex.zero_im] at h2
+  linarith
 
 section Deriv
 variable {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1) (hxy : x ≠ y)
 include hx0 hx1 hy0 hy1 hxy
 
 theorem hasFDerivAt_fiveSum_fst : HasFDerivAt (fun w => fiveSum w y) (0 : ℂ →L[ℝ] ℝ) x := by
-  obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0.isUnit
-    (sub_ne_zero.2 (Ne.symm hx1)).isUnit hy0.isUnit (sub_ne_zero.2 (Ne.symm hy1)).isUnit
-    (sub_ne_zero.2 hxy).isUnit
-  simp only [Ring.inverse_eq_inv, ← div_eq_mul_inv] at h30 h31 h40 h41 h50 h51
-  have hf4 : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
-    simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-      f4_eq hx0.isUnit hy0.isUnit (sub_ne_zero.2 (Ne.symm hy1)).isUnit
+  obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0 hx1 hy0 hy1 hxy
   have hB : (1 : ℂ) - y⁻¹ ≠ 0 := by
     intro h; apply hy1; have := sub_eq_zero.1 h; exact (inv_eq_one.1 this.symm)
   have d1 := hasFDerivAt_blochD hx0 hx1
@@ -401,23 +394,16 @@ theorem hasFDerivAt_fiveSum_fst : HasFDerivAt (fun w => fiveSum w y) (0 : ℂ �
   convert h using 1
   · ext v
     have g := gradX_zero hx0 hx1 hy0 hy1 hxy
-    rw [← hf4] at g
+    rw [← f4_eq hx0 hx1 hy0 hy1 hxy] at g
     simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,
       ContinuousLinearMap.sub_apply, DLin_apply, ContinuousLinearMap.coe_comp',
       Function.comp_apply, ContinuousLinearMap.mul_apply', Complex.imCLM_apply]
-    have := im_comb Complex.imAddGroupHom g v
-    simp only [Complex.coe_imAddGroupHom] at this
+    have := im_comb g v
     simp only [mul_one, div_eq_mul_inv] at this ⊢
     linarith [this]
 
 theorem hasFDerivAt_fiveSum_snd : HasFDerivAt (fun w => fiveSum x w) (0 : ℂ →L[ℝ] ℝ) y := by
-  obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0.isUnit
-    (sub_ne_zero.2 (Ne.symm hx1)).isUnit hy0.isUnit (sub_ne_zero.2 (Ne.symm hy1)).isUnit
-    (sub_ne_zero.2 hxy).isUnit
-  simp only [Ring.inverse_eq_inv, ← div_eq_mul_inv] at h30 h31 h40 h41 h50 h51
-  have hf4 : (1 - x⁻¹) / (1 - y⁻¹) = (1 - x) * y / ((1 - y) * x) := by
-    simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-      f4_eq hx0.isUnit hy0.isUnit (sub_ne_zero.2 (Ne.symm hy1)).isUnit
+  obtain ⟨⟨h30, h31⟩, ⟨h40, h41⟩, ⟨h50, h51⟩⟩ := args_ok hx0 hx1 hy0 hy1 hxy
   have hB : (1 : ℂ) - y⁻¹ ≠ 0 := by
     intro h; apply hy1; have := sub_eq_zero.1 h; exact (inv_eq_one.1 this.symm)
   have hB1 : (1 : ℂ) - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
@@ -437,21 +423,19 @@ theorem hasFDerivAt_fiveSum_snd : HasFDerivAt (fun w => fiveSum x w) (0 : ℂ �
   simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,
     ContinuousLinearMap.sub_apply, DLin_apply, ContinuousLinearMap.coe_comp',
     Function.comp_apply, ContinuousLinearMap.mul_apply', Complex.imCLM_apply]
-  rw [← div_eq_mul_inv (1 - x⁻¹), hf4, ← div_eq_mul_inv (1 - x)]
+  rw [← div_eq_mul_inv (1 - x⁻¹), f4_eq hx0 hx1 hy0 hy1 hxy, ← div_eq_mul_inv (1 - x)]
   have e4 : (1 - x⁻¹) * (- - -(y ^ 2)⁻¹ / (1 - y⁻¹) ^ 2)
       = (1 - x⁻¹) * (-((1 - y⁻¹) ^ 2)⁻¹ * (y ^ 2)⁻¹) := by ring
   have e5 : (1 - x) * (- -1 / (1 - y) ^ 2) = (1 - x) * ((1 - y) ^ 2)⁻¹ := by ring
   rw [e4, e5]
   rw [mul_one] at g
-  have h2 := im_comb2 Complex.imAddGroupHom g v
-  simp only [Complex.coe_imAddGroupHom] at h2
+  have h2 := im_comb2 g v
   linarith
 
 end Deriv
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean.FiveTermProof
-open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 theorem blochD_ofReal (r : ℝ) : blochD (r : ℂ) = 0 := by
   unfold blochD
@@ -535,9 +519,7 @@ theorem fiveSum_eq_zero {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠
 
 end QOU.Archimedean.FiveTermProof
 
-
 namespace QOU.Archimedean.FiveTermProof
-open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- On the upper half plane `blochD` is the corpus's `BlochWigner_lob`. -/
 theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z := by
@@ -548,7 +530,6 @@ theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z :
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean
-open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- **Bloch–Wigner satisfies Suslin's five-term relation** — a proved instance
 of `BlochWignerFiveTerm`, for the Bloch–Wigner function `blochD` on all of `ℂ`. -/
