@@ -144,8 +144,8 @@ theorem one_add_mul_eulerOp_formalLogOneAdd :
     intro m
     rw [← map_natCast (algebraMap ℚ (PowerSeries R)), ← map_mul]
     congr 1
-    rw [Nat.add_sub_cancel]
-    field_simp
+    rw [Nat.add_sub_cancel, ← mul_div_assoc,
+      mul_div_cancel_left₀ _ (by exact_mod_cast Nat.succ_ne_zero m)]
   cases n with
   | zero =>
     rw [coeff_zero_one_add_C_mul_X_mul, coeff_eulerOp, PowerSeries.coeff_C_mul,
