@@ -1,0 +1,2003 @@
+{
+ "inputs": {
+  "ALPHA_EM_INV_CODATA2022": {
+   "value": "137.035999177",
+   "kind": "measured",
+   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "quantity": "ALPHA_EM_INV_CODATA2022",
+   "match": "rounded",
+   "reference": "137.035999177",
+   "reference_key": "ALPHA_EM_INV_CODATA2022"
+  },
+  "AME2020_ATOMIC_MASS_Al27_MEV": {
+   "value": "25133.143",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 27Al, MeV",
+   "match": "truncated",
+   "reference": "25133.143936346715678",
+   "reference_key": "AME2020_ATOMIC_MASS_Al27_MEV"
+  },
+  "AME2020_ATOMIC_MASS_B11_MEV": {
+   "value": "10255.103",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 11B, MeV",
+   "match": "rounded",
+   "reference": "10255.102848183135818",
+   "reference_key": "AME2020_ATOMIC_MASS_B11_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Be9_MEV": {
+   "value": "8394.794",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 9Be, MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "8394.7953838982551906",
+   "reference_key": "AME2020_ATOMIC_MASS_Be9_MEV"
+  },
+  "AME2020_ATOMIC_MASS_C12_MEV_3DP": {
+   "value": "11177.929",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 12C, MeV",
+   "match": "rounded",
+   "reference": "11177.92924464",
+   "reference_key": "AME2020_ATOMIC_MASS_C12_MEV"
+  },
+  "AME2020_ATOMIC_MASS_C12_MEV_3DP_ALT2": {
+   "value": "11177.930",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 12C, MeV",
+   "match": "near: 0.76 units of the last typed digit from AME2020",
+   "reference": "11177.92924464",
+   "reference_key": "AME2020_ATOMIC_MASS_C12_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Ca40_MEV": {
+   "value": "37224.918",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 40Ca, MeV",
+   "match": "rounded",
+   "reference": "37224.917746149822962",
+   "reference_key": "AME2020_ATOMIC_MASS_Ca40_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Cl35_MEV": {
+   "value": "32573.283",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 35Cl, MeV",
+   "match": "near: 2.9 units of the last typed digit from AME2020",
+   "reference": "32573.280098314237422",
+   "reference_key": "AME2020_ATOMIC_MASS_Cl35_MEV"
+  },
+  "AME2020_ATOMIC_MASS_F19_MEV": {
+   "value": "17696.901",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 19F, MeV",
+   "match": "rounded",
+   "reference": "17696.90052556360855",
+   "reference_key": "AME2020_ATOMIC_MASS_F19_MEV"
+  },
+  "AME2020_ATOMIC_MASS_He4_MEV": {
+   "value": "3728.401",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 4He, MeV",
+   "match": "rounded",
+   "reference": "3728.4013307525797384",
+   "reference_key": "AME2020_ATOMIC_MASS_He4_MEV"
+  },
+  "AME2020_ATOMIC_MASS_K39_MEV": {
+   "value": "36294.464",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 39K, MeV",
+   "match": "near: 1.2 units of the last typed digit from AME2020",
+   "reference": "36294.462849686557686",
+   "reference_key": "AME2020_ATOMIC_MASS_K39_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Li7_MEV_3DP": {
+   "value": "6535.366",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 7Li, MeV",
+   "match": "rounded",
+   "reference": "6535.3658306924606414",
+   "reference_key": "AME2020_ATOMIC_MASS_Li7_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Li7_MEV_3DP_ALT2": {
+   "value": "6535.367",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 7Li, MeV",
+   "match": "near: 1.2 units of the last typed digit from AME2020",
+   "reference": "6535.3658306924606414",
+   "reference_key": "AME2020_ATOMIC_MASS_Li7_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Mg24_MEV": {
+   "value": "22341.922",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 24Mg, MeV",
+   "match": "near: 2.9 units of the last typed digit from AME2020",
+   "reference": "22341.924910781889983",
+   "reference_key": "AME2020_ATOMIC_MASS_Mg24_MEV"
+  },
+  "AME2020_ATOMIC_MASS_N14_MEV": {
+   "value": "13043.781",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 14N, MeV",
+   "match": "rounded",
+   "reference": "13043.780868913685221",
+   "reference_key": "AME2020_ATOMIC_MASS_N14_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Na23_MEV": {
+   "value": "21414.836",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 23Na, MeV",
+   "match": "near: 1.5 units of the last typed digit from AME2020",
+   "reference": "21414.834532019603224",
+   "reference_key": "AME2020_ATOMIC_MASS_Na23_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Ne20_MEV": {
+   "value": "18622.838",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 20Ne, MeV",
+   "match": "near: 2.1 units of the last typed digit from AME2020",
+   "reference": "18622.840142220218477",
+   "reference_key": "AME2020_ATOMIC_MASS_Ne20_MEV"
+  },
+  "AME2020_ATOMIC_MASS_O16_MEV": {
+   "value": "14899.169",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 16O, MeV",
+   "match": "rounded",
+   "reference": "14899.16865734551875",
+   "reference_key": "AME2020_ATOMIC_MASS_O16_MEV"
+  },
+  "AME2020_ATOMIC_MASS_Si28_MEV": {
+   "value": "26060.344",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u",
+   "quantity": "atomic mass 28Si, MeV",
+   "match": "near: 1.9 units of the last typed digit from AME2020",
+   "reference": "26060.34210701984363",
+   "reference_key": "AME2020_ATOMIC_MASS_Si28_MEV"
+  },
+  "AME2020_BA_Ac227_MEV": {
+   "value": "7.6510",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 227Ac, MeV",
+   "match": "near: 2.9 units of the last typed digit from AME2020",
+   "reference": "7.6507084",
+   "reference_key": "AME2020_BA_Ac227_MEV"
+  },
+  "AME2020_BA_Al27_MEV": {
+   "value": "8.3316",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 27Al, MeV",
+   "match": "rounded",
+   "reference": "8.3315533",
+   "reference_key": "AME2020_BA_Al27_MEV"
+  },
+  "AME2020_BA_Ar40_MEV": {
+   "value": "8.5954",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 40Ar, MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "8.5952594",
+   "reference_key": "AME2020_BA_Ar40_MEV"
+  },
+  "AME2020_BA_B10_MEV_3DP": {
+   "value": "6.475",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 10B, MeV",
+   "match": "rounded",
+   "reference": "6.4750835",
+   "reference_key": "AME2020_BA_B10_MEV"
+  },
+  "AME2020_BA_B10_MEV_4DP": {
+   "value": "6.4752",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 10B, MeV",
+   "match": "near: 1.2 units of the last typed digit from AME2020",
+   "reference": "6.4750835",
+   "reference_key": "AME2020_BA_B10_MEV"
+  },
+  "AME2020_BA_B11_MEV_3DP": {
+   "value": "6.928",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 11B, MeV",
+   "match": "rounded",
+   "reference": "6.9277323",
+   "reference_key": "AME2020_BA_B11_MEV"
+  },
+  "AME2020_BA_B11_MEV_4DP": {
+   "value": "6.9277",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 11B, MeV",
+   "match": "rounded",
+   "reference": "6.9277323",
+   "reference_key": "AME2020_BA_B11_MEV"
+  },
+  "AME2020_BA_Ba138_MEV": {
+   "value": "8.3937",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 138Ba, MeV",
+   "match": "near: 2.8 units of the last typed digit from AME2020",
+   "reference": "8.3934222",
+   "reference_key": "AME2020_BA_Ba138_MEV"
+  },
+  "AME2020_BA_Be8_MEV": {
+   "value": "7.062",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 8Be, MeV",
+   "match": "rounded",
+   "reference": "7.0624356",
+   "reference_key": "AME2020_BA_Be8_MEV"
+  },
+  "AME2020_BA_Be9_MEV_3DP": {
+   "value": "6.463",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 9Be, MeV",
+   "match": "rounded",
+   "reference": "6.4626693",
+   "reference_key": "AME2020_BA_Be9_MEV"
+  },
+  "AME2020_BA_Be9_MEV_4DP": {
+   "value": "6.4628",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 9Be, MeV",
+   "match": "near: 1.3 units of the last typed digit from AME2020",
+   "reference": "6.4626693",
+   "reference_key": "AME2020_BA_Be9_MEV"
+  },
+  "AME2020_BA_Bi209_MEV": {
+   "value": "7.8480",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 209Bi, MeV",
+   "match": "rounded",
+   "reference": "7.8479869",
+   "reference_key": "AME2020_BA_Bi209_MEV"
+  },
+  "AME2020_BA_C12_MEV": {
+   "value": "7.6801",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 12C, MeV",
+   "match": "rounded",
+   "reference": "7.6801446",
+   "reference_key": "AME2020_BA_C12_MEV"
+  },
+  "AME2020_BA_Ca40_MEV": {
+   "value": "8.5513",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 40Ca, MeV",
+   "match": "rounded",
+   "reference": "8.5513046",
+   "reference_key": "AME2020_BA_Ca40_MEV"
+  },
+  "AME2020_BA_Ce140_MEV": {
+   "value": "8.3765",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 140Ce, MeV",
+   "match": "near: 2.0 units of the last typed digit from AME2020",
+   "reference": "8.3763045",
+   "reference_key": "AME2020_BA_Ce140_MEV"
+  },
+  "AME2020_BA_Cl35_MEV": {
+   "value": "8.5203",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 35Cl, MeV",
+   "match": "rounded",
+   "reference": "8.520279",
+   "reference_key": "AME2020_BA_Cl35_MEV"
+  },
+  "AME2020_BA_Co59_MEV": {
+   "value": "8.7680",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 59Co, MeV",
+   "match": "rounded",
+   "reference": "8.7680379",
+   "reference_key": "AME2020_BA_Co59_MEV"
+  },
+  "AME2020_BA_Cr52_MEV": {
+   "value": "8.7760",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 52Cr, MeV",
+   "match": "rounded",
+   "reference": "8.7759946",
+   "reference_key": "AME2020_BA_Cr52_MEV"
+  },
+  "AME2020_BA_Cu63_MEV": {
+   "value": "8.7522",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 63Cu, MeV",
+   "match": "near: 0.6 units of the last typed digit from AME2020",
+   "reference": "8.7521404",
+   "reference_key": "AME2020_BA_Cu63_MEV"
+  },
+  "AME2020_BA_Eu153_MEV": {
+   "value": "8.2290",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 153Eu, MeV",
+   "match": "near: 3.0 units of the last typed digit from AME2020",
+   "reference": "8.2287011",
+   "reference_key": "AME2020_BA_Eu153_MEV"
+  },
+  "AME2020_BA_F19_MEV": {
+   "value": "7.7790",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 19F, MeV",
+   "match": "rounded",
+   "reference": "7.7790192",
+   "reference_key": "AME2020_BA_F19_MEV"
+  },
+  "AME2020_BA_Fe56_MEV": {
+   "value": "8.7903",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 56Fe, MeV",
+   "match": "truncated",
+   "reference": "8.7903563",
+   "reference_key": "AME2020_BA_Fe56_MEV"
+  },
+  "AME2020_BA_Ga69_MEV": {
+   "value": "8.7246",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 69Ga, MeV",
+   "match": "rounded",
+   "reference": "8.7245798",
+   "reference_key": "AME2020_BA_Ga69_MEV"
+  },
+  "AME2020_BA_H2_MEV_3DP": {
+   "value": "1.112",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 2H, MeV",
+   "match": "rounded",
+   "reference": "1.1122831",
+   "reference_key": "AME2020_BA_H2_MEV"
+  },
+  "AME2020_BA_H2_MEV_4DP": {
+   "value": "1.1122",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 2H, MeV",
+   "match": "truncated",
+   "reference": "1.1122831",
+   "reference_key": "AME2020_BA_H2_MEV"
+  },
+  "AME2020_BA_H3_MEV": {
+   "value": "2.827",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 3H, MeV",
+   "match": "rounded",
+   "reference": "2.8272654",
+   "reference_key": "AME2020_BA_H3_MEV"
+  },
+  "AME2020_BA_He3_MEV_3DP": {
+   "value": "2.573",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 3He, MeV",
+   "match": "rounded",
+   "reference": "2.57268044",
+   "reference_key": "AME2020_BA_He3_MEV"
+  },
+  "AME2020_BA_He3_MEV_4DP": {
+   "value": "2.5727",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 3He, MeV",
+   "match": "rounded",
+   "reference": "2.57268044",
+   "reference_key": "AME2020_BA_He3_MEV"
+  },
+  "AME2020_BA_He4_MEV_3DP": {
+   "value": "7.074",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 4He, MeV",
+   "match": "rounded",
+   "reference": "7.0739156",
+   "reference_key": "AME2020_BA_He4_MEV"
+  },
+  "AME2020_BA_He4_MEV_4DP": {
+   "value": "7.0739",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 4He, MeV",
+   "match": "rounded",
+   "reference": "7.0739156",
+   "reference_key": "AME2020_BA_He4_MEV"
+  },
+  "AME2020_BA_I127_MEV": {
+   "value": "8.4455",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 127I, MeV",
+   "match": "rounded",
+   "reference": "8.445482",
+   "reference_key": "AME2020_BA_I127_MEV"
+  },
+  "AME2020_BA_K39_MEV": {
+   "value": "8.5570",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 39K, MeV",
+   "match": "rounded",
+   "reference": "8.5570258",
+   "reference_key": "AME2020_BA_K39_MEV"
+  },
+  "AME2020_BA_Kr84_MEV": {
+   "value": "8.7172",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 84Kr, MeV",
+   "match": "near: 2.5 units of the last typed digit from AME2020",
+   "reference": "8.7174473",
+   "reference_key": "AME2020_BA_Kr84_MEV"
+  },
+  "AME2020_BA_La139_MEV": {
+   "value": "8.3780",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 139La, MeV",
+   "match": "rounded",
+   "reference": "8.3779987",
+   "reference_key": "AME2020_BA_La139_MEV"
+  },
+  "AME2020_BA_Li6_MEV_3DP": {
+   "value": "5.332",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 6Li, MeV",
+   "match": "rounded",
+   "reference": "5.3323312",
+   "reference_key": "AME2020_BA_Li6_MEV"
+  },
+  "AME2020_BA_Li6_MEV_4DP": {
+   "value": "5.3325",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 6Li, MeV",
+   "match": "near: 1.7 units of the last typed digit from AME2020",
+   "reference": "5.3323312",
+   "reference_key": "AME2020_BA_Li6_MEV"
+  },
+  "AME2020_BA_Li7_MEV_3DP": {
+   "value": "5.606",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 7Li, MeV",
+   "match": "rounded",
+   "reference": "5.6064401",
+   "reference_key": "AME2020_BA_Li7_MEV"
+  },
+  "AME2020_BA_Li7_MEV_4DP": {
+   "value": "5.6063",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 7Li, MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "5.6064401",
+   "reference_key": "AME2020_BA_Li7_MEV"
+  },
+  "AME2020_BA_Mg24_MEV": {
+   "value": "8.2607",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 24Mg, MeV",
+   "match": "rounded",
+   "reference": "8.2607103",
+   "reference_key": "AME2020_BA_Mg24_MEV"
+  },
+  "AME2020_BA_Mn55_MEV": {
+   "value": "8.7649",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 55Mn, MeV",
+   "match": "near: 1.2 units of the last typed digit from AME2020",
+   "reference": "8.7650247",
+   "reference_key": "AME2020_BA_Mn55_MEV"
+  },
+  "AME2020_BA_N14_MEV": {
+   "value": "7.4756",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 14N, MeV",
+   "match": "rounded",
+   "reference": "7.4756148",
+   "reference_key": "AME2020_BA_N14_MEV"
+  },
+  "AME2020_BA_Na23_MEV": {
+   "value": "8.1115",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 23Na, MeV",
+   "match": "rounded",
+   "reference": "8.1114936",
+   "reference_key": "AME2020_BA_Na23_MEV"
+  },
+  "AME2020_BA_Nb93_MEV": {
+   "value": "8.6641",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 93Nb, MeV",
+   "match": "truncated",
+   "reference": "8.6641849",
+   "reference_key": "AME2020_BA_Nb93_MEV"
+  },
+  "AME2020_BA_Nd142_MEV": {
+   "value": "8.3460",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 142Nd, MeV",
+   "match": "rounded",
+   "reference": "8.346031",
+   "reference_key": "AME2020_BA_Nd142_MEV"
+  },
+  "AME2020_BA_Ne20_MEV": {
+   "value": "8.0325",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 20Ne, MeV",
+   "match": "near: 2.6 units of the last typed digit from AME2020",
+   "reference": "8.0322412",
+   "reference_key": "AME2020_BA_Ne20_MEV"
+  },
+  "AME2020_BA_Ni58_MEV": {
+   "value": "8.7322",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 58Ni, MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "8.7320621",
+   "reference_key": "AME2020_BA_Ni58_MEV"
+  },
+  "AME2020_BA_O16_MEV": {
+   "value": "7.9762",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 16O, MeV",
+   "match": "rounded",
+   "reference": "7.9762072",
+   "reference_key": "AME2020_BA_O16_MEV"
+  },
+  "AME2020_BA_P31_MEV": {
+   "value": "8.4812",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 31P, MeV",
+   "match": "rounded",
+   "reference": "8.4811677",
+   "reference_key": "AME2020_BA_P31_MEV"
+  },
+  "AME2020_BA_Pb208_MEV": {
+   "value": "7.8675",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 208Pb, MeV",
+   "match": "rounded",
+   "reference": "7.867453",
+   "reference_key": "AME2020_BA_Pb208_MEV"
+  },
+  "AME2020_BA_Po209_MEV": {
+   "value": "7.8352",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 209Po, MeV",
+   "match": "rounded",
+   "reference": "7.8351882",
+   "reference_key": "AME2020_BA_Po209_MEV"
+  },
+  "AME2020_BA_Pr141_MEV": {
+   "value": "8.3540",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 141Pr, MeV",
+   "match": "rounded",
+   "reference": "8.3539852",
+   "reference_key": "AME2020_BA_Pr141_MEV"
+  },
+  "AME2020_BA_Ra226_MEV": {
+   "value": "7.6620",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 226Ra, MeV",
+   "match": "rounded",
+   "reference": "7.6619636",
+   "reference_key": "AME2020_BA_Ra226_MEV"
+  },
+  "AME2020_BA_Rb85_MEV": {
+   "value": "8.6974",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 85Rb, MeV",
+   "match": "rounded",
+   "reference": "8.6974416",
+   "reference_key": "AME2020_BA_Rb85_MEV"
+  },
+  "AME2020_BA_S32_MEV": {
+   "value": "8.4932",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 32S, MeV",
+   "match": "near: 0.7 units of the last typed digit from AME2020",
+   "reference": "8.4931301",
+   "reference_key": "AME2020_BA_S32_MEV"
+  },
+  "AME2020_BA_Sb121_MEV": {
+   "value": "8.4820",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 121Sb, MeV",
+   "match": "truncated",
+   "reference": "8.4820574",
+   "reference_key": "AME2020_BA_Sb121_MEV"
+  },
+  "AME2020_BA_Sc45_MEV": {
+   "value": "8.6190",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 45Sc, MeV",
+   "match": "near: 0.59 units of the last typed digit from AME2020",
+   "reference": "8.618941",
+   "reference_key": "AME2020_BA_Sc45_MEV"
+  },
+  "AME2020_BA_Si28_MEV": {
+   "value": "8.4477",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 28Si, MeV",
+   "match": "rounded",
+   "reference": "8.4477445",
+   "reference_key": "AME2020_BA_Si28_MEV"
+  },
+  "AME2020_BA_Sm152_MEV": {
+   "value": "8.2440",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 152Sm, MeV",
+   "match": "truncated",
+   "reference": "8.2440645",
+   "reference_key": "AME2020_BA_Sm152_MEV"
+  },
+  "AME2020_BA_Sr88_MEV": {
+   "value": "8.7326",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 88Sr, MeV",
+   "match": "rounded",
+   "reference": "8.7325958",
+   "reference_key": "AME2020_BA_Sr88_MEV"
+  },
+  "AME2020_BA_Th232_MEV": {
+   "value": "7.6150",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 232Th, MeV",
+   "match": "rounded",
+   "reference": "7.6150338",
+   "reference_key": "AME2020_BA_Th232_MEV"
+  },
+  "AME2020_BA_Ti48_MEV": {
+   "value": "8.7230",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 48Ti, MeV",
+   "match": "rounded",
+   "reference": "8.7230122",
+   "reference_key": "AME2020_BA_Ti48_MEV"
+  },
+  "AME2020_BA_U238_MEV": {
+   "value": "7.5701",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 238U, MeV",
+   "match": "rounded",
+   "reference": "7.5701262",
+   "reference_key": "AME2020_BA_U238_MEV"
+  },
+  "AME2020_BA_V51_MEV": {
+   "value": "8.7420",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 51V, MeV",
+   "match": "truncated",
+   "reference": "8.7420852",
+   "reference_key": "AME2020_BA_V51_MEV"
+  },
+  "AME2020_BA_Xe132_MEV": {
+   "value": "8.4275",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 132Xe, MeV",
+   "match": "near: 1.2 units of the last typed digit from AME2020",
+   "reference": "8.4276229",
+   "reference_key": "AME2020_BA_Xe132_MEV"
+  },
+  "AME2020_BA_Y89_MEV": {
+   "value": "8.7138",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 89Y, MeV",
+   "match": "near: 2.1 units of the last typed digit from AME2020",
+   "reference": "8.714011",
+   "reference_key": "AME2020_BA_Y89_MEV"
+  },
+  "AME2020_BA_Zn64_MEV": {
+   "value": "8.7357",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 64Zn, MeV",
+   "match": "near: 2.1 units of the last typed digit from AME2020",
+   "reference": "8.7359057",
+   "reference_key": "AME2020_BA_Zn64_MEV"
+  },
+  "AME2020_BA_Zr90_MEV": {
+   "value": "8.7098",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "binding energy per nucleon 90Zr, MeV",
+   "match": "near: 1.7 units of the last typed digit from AME2020",
+   "reference": "8.7099699",
+   "reference_key": "AME2020_BA_Zr90_MEV"
+  },
+  "AME2020_B_Al27_MEV": {
+   "value": "224.95",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 27Al, MeV",
+   "match": "rounded",
+   "reference": "224.9519391",
+   "reference_key": "AME2020_B_Al27_MEV"
+  },
+  "AME2020_B_Ar36_MEV": {
+   "value": "306.72",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 36Ar, MeV",
+   "match": "rounded",
+   "reference": "306.7167456",
+   "reference_key": "AME2020_B_Ar36_MEV"
+  },
+  "AME2020_B_B10_MEV_2DP": {
+   "value": "64.75",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 10B, MeV",
+   "match": "rounded",
+   "reference": "64.750835",
+   "reference_key": "AME2020_B_B10_MEV"
+  },
+  "AME2020_B_B10_MEV_3DP": {
+   "value": "64.750",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 10B, MeV",
+   "match": "truncated",
+   "reference": "64.750835",
+   "reference_key": "AME2020_B_B10_MEV"
+  },
+  "AME2020_B_B10_MEV_4DP": {
+   "value": "64.7511",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 10B, MeV",
+   "match": "near: 2.6 units of the last typed digit from AME2020",
+   "reference": "64.750835",
+   "reference_key": "AME2020_B_B10_MEV"
+  },
+  "AME2020_B_B12_MEV": {
+   "value": "79.5746",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12B, MeV",
+   "match": "truncated",
+   "reference": "79.5746844",
+   "reference_key": "AME2020_B_B12_MEV"
+  },
+  "AME2020_B_B8_MEV": {
+   "value": "37.7375",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 8B, MeV",
+   "match": "near: 2.6 units of the last typed digit from AME2020",
+   "reference": "37.7372408",
+   "reference_key": "AME2020_B_B8_MEV"
+  },
+  "AME2020_B_Be8_MEV_4DP": {
+   "value": "56.4995",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 8Be, MeV",
+   "match": "rounded",
+   "reference": "56.4994848",
+   "reference_key": "AME2020_B_Be8_MEV"
+  },
+  "AME2020_B_Be8_MEV_5DP": {
+   "value": "56.49951",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 8Be, MeV",
+   "match": "near: 2.5 units of the last typed digit from AME2020",
+   "reference": "56.4994848",
+   "reference_key": "AME2020_B_Be8_MEV"
+  },
+  "AME2020_B_Be9_MEV_2DP": {
+   "value": "58.17",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 9Be, MeV",
+   "match": "near: 0.6 units of the last typed digit from AME2020",
+   "reference": "58.1640237",
+   "reference_key": "AME2020_B_Be9_MEV"
+  },
+  "AME2020_B_Be9_MEV_3DP": {
+   "value": "58.165",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 9Be, MeV",
+   "match": "near: 0.98 units of the last typed digit from AME2020",
+   "reference": "58.1640237",
+   "reference_key": "AME2020_B_Be9_MEV"
+  },
+  "AME2020_B_C12_MEV_2DP": {
+   "value": "92.16",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "rounded",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_3DP": {
+   "value": "92.162",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "rounded",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_3DP_ALT2": {
+   "value": "92.163",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "near: 1.3 units of the last typed digit from AME2020",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_4DP": {
+   "value": "92.1617",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "rounded",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_4DP_ALT2": {
+   "value": "92.1618",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "near: 0.65 units of the last typed digit from AME2020",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_5DP": {
+   "value": "92.16172",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "near: 1.5 units of the last typed digit from AME2020",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C12_MEV_5DP_ALT2": {
+   "value": "92.16175",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 12C, MeV",
+   "match": "near: 1.5 units of the last typed digit from AME2020",
+   "reference": "92.1617352",
+   "reference_key": "AME2020_B_C12_MEV"
+  },
+  "AME2020_B_C13_MEV_2DP": {
+   "value": "97.11",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 13C, MeV",
+   "match": "rounded",
+   "reference": "97.1080435",
+   "reference_key": "AME2020_B_C13_MEV"
+  },
+  "AME2020_B_C13_MEV_4DP": {
+   "value": "97.1081",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 13C, MeV",
+   "match": "near: 0.56 units of the last typed digit from AME2020",
+   "reference": "97.1080435",
+   "reference_key": "AME2020_B_C13_MEV"
+  },
+  "AME2020_B_C9_MEV": {
+   "value": "39.0366",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 9C, MeV",
+   "match": "near: 2.1 units of the last typed digit from AME2020",
+   "reference": "39.036809700000005",
+   "reference_key": "AME2020_B_C9_MEV"
+  },
+  "AME2020_B_Ca40_MEV_2DP": {
+   "value": "342.05",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 40Ca, MeV",
+   "match": "rounded",
+   "reference": "342.052184",
+   "reference_key": "AME2020_B_Ca40_MEV"
+  },
+  "AME2020_B_Ca40_MEV_3DP": {
+   "value": "342.052",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 40Ca, MeV",
+   "match": "rounded",
+   "reference": "342.052184",
+   "reference_key": "AME2020_B_Ca40_MEV"
+  },
+  "AME2020_B_Cl35_MEV": {
+   "value": "298.21",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 35Cl, MeV",
+   "match": "rounded",
+   "reference": "298.209765",
+   "reference_key": "AME2020_B_Cl35_MEV"
+  },
+  "AME2020_B_F19_MEV_2DP": {
+   "value": "147.80",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 19F, MeV",
+   "match": "rounded",
+   "reference": "147.80136479999998",
+   "reference_key": "AME2020_B_F19_MEV"
+  },
+  "AME2020_B_F19_MEV_4DP": {
+   "value": "147.8013",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 19F, MeV",
+   "match": "truncated",
+   "reference": "147.80136479999998",
+   "reference_key": "AME2020_B_F19_MEV"
+  },
+  "AME2020_B_H2_MEV_3DP": {
+   "value": "2.224",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 2H, MeV",
+   "match": "truncated",
+   "reference": "2.2245662",
+   "reference_key": "AME2020_B_H2_MEV"
+  },
+  "AME2020_B_H2_MEV_5DP": {
+   "value": "2.22458",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 2H, MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "2.2245662",
+   "reference_key": "AME2020_B_H2_MEV"
+  },
+  "AME2020_B_H2_MEV_6DP": {
+   "value": "2.224566",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 2H, MeV",
+   "match": "rounded",
+   "reference": "2.2245662",
+   "reference_key": "AME2020_B_H2_MEV"
+  },
+  "AME2020_B_H2_MEV_7DP": {
+   "value": "2.2245662",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 2H, MeV",
+   "match": "rounded",
+   "reference": "2.2245662",
+   "reference_key": "AME2020_B_H2_MEV"
+  },
+  "AME2020_B_H3_MEV_3DP": {
+   "value": "8.482",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3H, MeV",
+   "match": "rounded",
+   "reference": "8.4817962",
+   "reference_key": "AME2020_B_H3_MEV"
+  },
+  "AME2020_B_H3_MEV_4DP": {
+   "value": "8.4818",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3H, MeV",
+   "match": "rounded",
+   "reference": "8.4817962",
+   "reference_key": "AME2020_B_H3_MEV"
+  },
+  "AME2020_B_H3_MEV_5DP": {
+   "value": "8.48180",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3H, MeV",
+   "match": "rounded",
+   "reference": "8.4817962",
+   "reference_key": "AME2020_B_H3_MEV"
+  },
+  "AME2020_B_H3_MEV_6DP": {
+   "value": "8.481798",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3H, MeV",
+   "match": "near: 1.8 units of the last typed digit from AME2020",
+   "reference": "8.4817962",
+   "reference_key": "AME2020_B_H3_MEV"
+  },
+  "AME2020_B_H3_MEV_7DP": {
+   "value": "8.4817962",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3H, MeV",
+   "match": "rounded",
+   "reference": "8.4817962",
+   "reference_key": "AME2020_B_H3_MEV"
+  },
+  "AME2020_B_He3_MEV_3DP": {
+   "value": "7.718",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3He, MeV",
+   "match": "rounded",
+   "reference": "7.71804132",
+   "reference_key": "AME2020_B_He3_MEV"
+  },
+  "AME2020_B_He3_MEV_4DP": {
+   "value": "7.7180",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3He, MeV",
+   "match": "rounded",
+   "reference": "7.71804132",
+   "reference_key": "AME2020_B_He3_MEV"
+  },
+  "AME2020_B_He3_MEV_6DP": {
+   "value": "7.718043",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3He, MeV",
+   "match": "near: 1.7 units of the last typed digit from AME2020",
+   "reference": "7.71804132",
+   "reference_key": "AME2020_B_He3_MEV"
+  },
+  "AME2020_B_He3_MEV_8DP": {
+   "value": "7.71804132",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 3He, MeV",
+   "match": "rounded",
+   "reference": "7.71804132",
+   "reference_key": "AME2020_B_He3_MEV"
+  },
+  "AME2020_B_He4_MEV_3DP": {
+   "value": "28.296",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 4He, MeV",
+   "match": "rounded",
+   "reference": "28.2956624",
+   "reference_key": "AME2020_B_He4_MEV"
+  },
+  "AME2020_B_He4_MEV_4DP": {
+   "value": "28.2957",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 4He, MeV",
+   "match": "rounded",
+   "reference": "28.2956624",
+   "reference_key": "AME2020_B_He4_MEV"
+  },
+  "AME2020_B_He4_MEV_7DP": {
+   "value": "28.2956624",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 4He, MeV",
+   "match": "rounded",
+   "reference": "28.2956624",
+   "reference_key": "AME2020_B_He4_MEV"
+  },
+  "AME2020_B_He6_MEV": {
+   "value": "29.2712",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 6He, MeV",
+   "match": "near: 0.81 units of the last typed digit from AME2020",
+   "reference": "29.271119400000003",
+   "reference_key": "AME2020_B_He6_MEV"
+  },
+  "AME2020_B_K39_MEV": {
+   "value": "333.72",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 39K, MeV",
+   "match": "rounded",
+   "reference": "333.7240062",
+   "reference_key": "AME2020_B_K39_MEV"
+  },
+  "AME2020_B_Li5_MEV": {
+   "value": "26.328",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 5Li, MeV",
+   "match": "near: 2.7 units of the last typed digit from AME2020",
+   "reference": "26.3306625",
+   "reference_key": "AME2020_B_Li5_MEV"
+  },
+  "AME2020_B_Li6_MEV_3DP": {
+   "value": "31.994",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 6Li, MeV",
+   "match": "rounded",
+   "reference": "31.993987199999996",
+   "reference_key": "AME2020_B_Li6_MEV"
+  },
+  "AME2020_B_Li6_MEV_4DP": {
+   "value": "31.9941",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 6Li, MeV",
+   "match": "near: 1.1 units of the last typed digit from AME2020",
+   "reference": "31.993987199999996",
+   "reference_key": "AME2020_B_Li6_MEV"
+  },
+  "AME2020_B_Li7_MEV_2DP": {
+   "value": "39.24",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 7Li, MeV",
+   "match": "truncated",
+   "reference": "39.2450807",
+   "reference_key": "AME2020_B_Li7_MEV"
+  },
+  "AME2020_B_Li7_MEV_3DP": {
+   "value": "39.245",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 7Li, MeV",
+   "match": "rounded",
+   "reference": "39.2450807",
+   "reference_key": "AME2020_B_Li7_MEV"
+  },
+  "AME2020_B_Mg24_MEV": {
+   "value": "198.26",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 24Mg, MeV",
+   "match": "rounded",
+   "reference": "198.25704720000003",
+   "reference_key": "AME2020_B_Mg24_MEV"
+  },
+  "AME2020_B_N14_MEV_2DP": {
+   "value": "104.66",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 14N, MeV",
+   "match": "rounded",
+   "reference": "104.6586072",
+   "reference_key": "AME2020_B_N14_MEV"
+  },
+  "AME2020_B_N14_MEV_3DP": {
+   "value": "104.659",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 14N, MeV",
+   "match": "rounded",
+   "reference": "104.6586072",
+   "reference_key": "AME2020_B_N14_MEV"
+  },
+  "AME2020_B_N14_MEV_4DP": {
+   "value": "104.6589",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 14N, MeV",
+   "match": "near: 2.9 units of the last typed digit from AME2020",
+   "reference": "104.6586072",
+   "reference_key": "AME2020_B_N14_MEV"
+  },
+  "AME2020_B_N15_MEV_2DP": {
+   "value": "115.49",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 15N, MeV",
+   "match": "rounded",
+   "reference": "115.49190449999999",
+   "reference_key": "AME2020_B_N15_MEV"
+  },
+  "AME2020_B_N15_MEV_4DP": {
+   "value": "115.4919",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 15N, MeV",
+   "match": "rounded",
+   "reference": "115.49190449999999",
+   "reference_key": "AME2020_B_N15_MEV"
+  },
+  "AME2020_B_Na23_MEV": {
+   "value": "186.56",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 23Na, MeV",
+   "match": "rounded",
+   "reference": "186.5643528",
+   "reference_key": "AME2020_B_Na23_MEV"
+  },
+  "AME2020_B_Ne20_MEV_2DP": {
+   "value": "160.65",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 20Ne, MeV",
+   "match": "near: 0.52 units of the last typed digit from AME2020",
+   "reference": "160.64482400000002",
+   "reference_key": "AME2020_B_Ne20_MEV"
+  },
+  "AME2020_B_Ne20_MEV_4DP": {
+   "value": "160.6449",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 20Ne, MeV",
+   "match": "near: 0.76 units of the last typed digit from AME2020",
+   "reference": "160.64482400000002",
+   "reference_key": "AME2020_B_Ne20_MEV"
+  },
+  "AME2020_B_Ne21_MEV": {
+   "value": "167.4060",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 21Ne, MeV",
+   "match": "rounded",
+   "reference": "167.4059856",
+   "reference_key": "AME2020_B_Ne21_MEV"
+  },
+  "AME2020_B_Ne22_MEV_2DP": {
+   "value": "177.77",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 22Ne, MeV",
+   "match": "rounded",
+   "reference": "177.7702432",
+   "reference_key": "AME2020_B_Ne22_MEV"
+  },
+  "AME2020_B_Ne22_MEV_4DP": {
+   "value": "177.7700",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 22Ne, MeV",
+   "match": "near: 2.4 units of the last typed digit from AME2020",
+   "reference": "177.7702432",
+   "reference_key": "AME2020_B_Ne22_MEV"
+  },
+  "AME2020_B_O16_MEV_2DP": {
+   "value": "127.62",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "rounded",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O16_MEV_3DP": {
+   "value": "127.619",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "rounded",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O16_MEV_3DP_ALT2": {
+   "value": "127.621",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "near: 1.7 units of the last typed digit from AME2020",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O16_MEV_4DP": {
+   "value": "127.6193",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "rounded",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O16_MEV_5DP": {
+   "value": "127.61929",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "near: 2.5 units of the last typed digit from AME2020",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O16_MEV_5DP_ALT2": {
+   "value": "127.61931",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 16O, MeV",
+   "match": "truncated",
+   "reference": "127.6193152",
+   "reference_key": "AME2020_B_O16_MEV"
+  },
+  "AME2020_B_O17_MEV": {
+   "value": "131.76",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 17O, MeV",
+   "match": "rounded",
+   "reference": "131.7623947",
+   "reference_key": "AME2020_B_O17_MEV"
+  },
+  "AME2020_B_O18_MEV": {
+   "value": "139.81",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 18O, MeV",
+   "match": "rounded",
+   "reference": "139.8077658",
+   "reference_key": "AME2020_B_O18_MEV"
+  },
+  "AME2020_B_P31_MEV": {
+   "value": "262.92",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 31P, MeV",
+   "match": "rounded",
+   "reference": "262.9161987",
+   "reference_key": "AME2020_B_P31_MEV"
+  },
+  "AME2020_B_S32_MEV": {
+   "value": "271.78",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 32S, MeV",
+   "match": "rounded",
+   "reference": "271.7801632",
+   "reference_key": "AME2020_B_S32_MEV"
+  },
+  "AME2020_B_Si28_MEV": {
+   "value": "236.54",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json)",
+   "quantity": "total binding energy 28Si, MeV",
+   "match": "rounded",
+   "reference": "236.53684600000002",
+   "reference_key": "AME2020_B_Si28_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_B10_MEV": {
+   "value": "9324.436",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 10B (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "truncated",
+   "reference": "9324.4366531201893266",
+   "reference_key": "AME2020_NUCLEAR_MASS_B10_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_B11_MEV": {
+   "value": "10252.547",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 11B (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "truncated",
+   "reference": "10252.547853429685818",
+   "reference_key": "AME2020_NUCLEAR_MASS_B11_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_Be9_MEV": {
+   "value": "8392.750",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 9Be (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 1.4 units of the last typed digit from AME2020",
+   "reference": "8392.7513880954951906",
+   "reference_key": "AME2020_NUCLEAR_MASS_Be9_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_C12_MEV": {
+   "value": "11174.862",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 12C (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 1.3 units of the last typed digit from AME2020",
+   "reference": "11174.86325093586",
+   "reference_key": "AME2020_NUCLEAR_MASS_C12_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_C13_MEV": {
+   "value": "12109.482",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 13C (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "rounded",
+   "reference": "12109.482363994021481",
+   "reference_key": "AME2020_NUCLEAR_MASS_C13_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_F19_MEV": {
+   "value": "17692.300",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 19F (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 1.5 units of the last typed digit from AME2020",
+   "reference": "17692.30153500739855",
+   "reference_key": "AME2020_NUCLEAR_MASS_F19_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_Li6_MEV": {
+   "value": "5601.518",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 6Li (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "truncated",
+   "reference": "5601.5185059308813632",
+   "reference_key": "AME2020_NUCLEAR_MASS_Li6_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_Li7_MEV": {
+   "value": "6533.833",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 7Li (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "rounded",
+   "reference": "6533.8328338403906414",
+   "reference_key": "AME2020_NUCLEAR_MASS_Li7_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_Mg24_MEV": {
+   "value": "22335.795",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 24Mg (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 2.1 units of the last typed digit from AME2020",
+   "reference": "22335.792923373609983",
+   "reference_key": "AME2020_NUCLEAR_MASS_Mg24_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_N14_MEV": {
+   "value": "13040.203",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 14N (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "truncated",
+   "reference": "13040.203876258855221",
+   "reference_key": "AME2020_NUCLEAR_MASS_N14_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_N15_MEV": {
+   "value": "13968.935",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 15N (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 1.0 units of the last typed digit from AME2020",
+   "reference": "13968.936001241580309",
+   "reference_key": "AME2020_NUCLEAR_MASS_N15_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_Ne20_MEV": {
+   "value": "18617.728",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 20Ne (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 2.2 units of the last typed digit from AME2020",
+   "reference": "18617.730152713318477",
+   "reference_key": "AME2020_NUCLEAR_MASS_Ne20_MEV"
+  },
+  "AME2020_NUCLEAR_MASS_O16_MEV": {
+   "value": "14895.079",
+   "kind": "measured",
+   "source": "AME2020 (qou-mass/src/qou_mass/data/ame2020.json) x CODATA-2022 u, minus Z m_e",
+   "quantity": "nuclear mass 16O (atomic − Z m_e, electron binding neglected), MeV",
+   "match": "near: 1.7 units of the last typed digit from AME2020",
+   "reference": "14895.08066573999875",
+   "reference_key": "AME2020_NUCLEAR_MASS_O16_MEV"
+  },
+  "CATALAN": {
+   "value": "0.915965594177219015054603514932",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Catalan G",
+   "match": "rounded",
+   "reference": "0.91596559417721901505",
+   "reference_key": "CATALAN"
+  },
+  "E_EULER": {
+   "value": "2.718281828",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "e",
+   "match": "rounded",
+   "reference": "2.7182818284590452354",
+   "reference_key": "E_EULER"
+  },
+  "G_A_PDG": {
+   "value": "1.2754",
+   "kind": "measured",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "± 0.0013 (PDG 2024)",
+   "match": "rounded",
+   "reference": "1.2754",
+   "reference_key": "G_A_PDG"
+  },
+  "HBAR_C_MEV_FM_CODATA2022": {
+   "value": "197.3269804",
+   "kind": "measured",
+   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "quantity": "HBAR_C_MEV_FM_CODATA2022",
+   "match": "rounded",
+   "reference": "197.3269804",
+   "reference_key": "HBAR_C_MEV_FM_CODATA2022"
+  },
+  "LOG10_2": {
+   "value": "0.30103",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "log₁₀ 2",
+   "match": "rounded",
+   "reference": "0.30102999566398119521",
+   "reference_key": "LOG10_2"
+  },
+  "LOG2_10": {
+   "value": "3.3219",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "log₂ 10",
+   "match": "rounded",
+   "reference": "3.3219280948873623479",
+   "reference_key": "LOG2_10"
+  },
+  "M_ETA_MEV_PDG2024": {
+   "value": "547.86",
+   "kind": "measured",
+   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "quantity": "M_ETA_MEV_PDG2024",
+   "match": "rounded",
+   "reference": "547.862",
+   "reference_key": "M_ETA_MEV_PDG2024"
+  },
+  "M_E_MEV_11DP": {
+   "value": "0.51099895069",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "M_E_MEV",
+   "match": "rounded",
+   "reference": "0.51099895069",
+   "reference_key": "M_E_MEV"
+  },
+  "M_E_MEV_6DP": {
+   "value": "0.510998",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "M_E_MEV",
+   "match": "truncated",
+   "reference": "0.51099895069",
+   "reference_key": "M_E_MEV"
+  },
+  "M_H1_MEV_VALIDATION": {
+   "value": "938.783",
+   "kind": "measured",
+   "source": "computations/substrate/codata_constants.py",
+   "quantity": "M_H1_MEV_VALIDATION",
+   "match": "rounded",
+   "reference": "938.7830731",
+   "reference_key": "M_H1_MEV_VALIDATION"
+  },
+  "M_K_PM_MEV_VALIDATION": {
+   "value": "493.68",
+   "kind": "measured",
+   "source": "computations/substrate/codata_constants.py",
+   "quantity": "± 0.013 MeV (26 ppm)",
+   "match": "rounded",
+   "reference": "493.677",
+   "reference_key": "M_K_PM_MEV_VALIDATION"
+  },
+  "M_MU_MEV": {
+   "value": "105.6583755",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "M_MU_MEV",
+   "match": "rounded",
+   "reference": "105.6583755",
+   "reference_key": "M_MU_MEV"
+  },
+  "M_PI_0_MEV_VALIDATION": {
+   "value": "134.9768",
+   "kind": "measured",
+   "source": "computations/substrate/codata_constants.py",
+   "quantity": "± 0.0005 MeV (3.7 ppm)",
+   "match": "rounded",
+   "reference": "134.9768",
+   "reference_key": "M_PI_0_MEV_VALIDATION"
+  },
+  "M_PI_PM_MEV_VALIDATION": {
+   "value": "139.57",
+   "kind": "measured",
+   "source": "computations/substrate/codata_constants.py",
+   "quantity": "± 0.00018 MeV (1.3 ppb)",
+   "match": "rounded",
+   "reference": "139.57039",
+   "reference_key": "M_PI_PM_MEV_VALIDATION"
+  },
+  "M_P_MEV_2DP": {
+   "value": "938.27",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "M_P_MEV",
+   "match": "rounded",
+   "reference": "938.27208943",
+   "reference_key": "M_P_MEV"
+  },
+  "M_P_MEV_3DP": {
+   "value": "938.272",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "M_P_MEV",
+   "match": "rounded",
+   "reference": "938.27208943",
+   "reference_key": "M_P_MEV"
+  },
+  "M_P_OVER_M_E_CODATA2022": {
+   "value": "1836.152",
+   "kind": "measured",
+   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "quantity": "M_P_OVER_M_E_CODATA2022",
+   "match": "truncated",
+   "reference": "1836.152673426",
+   "reference_key": "M_P_OVER_M_E_CODATA2022"
+  },
+  "M_Z_GEV_PDG2024": {
+   "value": "91.188",
+   "kind": "measured",
+   "source": "CODATA 2022 / PDG 2024 (named here)",
+   "quantity": "M_Z_GEV_PDG2024",
+   "match": "rounded",
+   "reference": "91.188",
+   "reference_key": "M_Z_GEV_PDG2024"
+  },
+  "PI": {
+   "value": "3.141592653589793",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "π",
+   "match": "rounded",
+   "reference": "3.1415926535897932385",
+   "reference_key": "PI"
+  },
+  "Q0_MUON_PIN_LEGACY": {
+   "value": "1.10997859555733",
+   "kind": "q0-snapshot",
+   "source": "legacy q₀ (muon CAL-2 pin)",
+   "quantity": "legacy q₀ (muon pin) as typed",
+   "match": "rounded",
+   "reference": "1.1099785955573347",
+   "reference_key": "Q0_MUON_PIN_LEGACY"
+  },
+  "Q0_PROTON_PIN_10DP": {
+   "value": "1.1099785828",
+   "kind": "q0-snapshot",
+   "source": "q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)",
+   "quantity": "q₀ (proton pin) as typed",
+   "match": "rounded",
+   "reference": "1.1099785827513808076",
+   "reference_key": "Q0_PROTON_PIN"
+  },
+  "Q0_PROTON_PIN_16DP": {
+   "value": "1.1099785827513808",
+   "kind": "q0-snapshot",
+   "source": "q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)",
+   "quantity": "q₀ (proton pin) as typed",
+   "match": "rounded",
+   "reference": "1.1099785827513808076",
+   "reference_key": "Q0_PROTON_PIN"
+  },
+  "Q0_PROTON_PIN_49DP": {
+   "value": "1.1099785827513808075916690956107688798744991218736",
+   "kind": "q0-snapshot",
+   "source": "q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)",
+   "quantity": "q₀ (proton pin) as typed",
+   "match": "rounded",
+   "reference": "1.1099785827513808076",
+   "reference_key": "Q0_PROTON_PIN"
+  },
+  "Q0_PROTON_PIN_8DP": {
+   "value": "1.10997858",
+   "kind": "q0-snapshot",
+   "source": "q₀ proton pin (computations/substrate/q_parameter.py; witness q0Value)",
+   "quantity": "q₀ (proton pin) as typed",
+   "match": "rounded",
+   "reference": "1.1099785827513808076",
+   "reference_key": "Q0_PROTON_PIN"
+  },
+  "Q_BETA_MEV_AME": {
+   "value": "0.78233341",
+   "kind": "measured",
+   "source": "computations/codata_2022_source.py",
+   "quantity": "Q_BETA_MEV_AME",
+   "match": "rounded",
+   "reference": "0.78233341",
+   "reference_key": "Q_BETA_MEV_AME"
+  },
+  "SQRT2": {
+   "value": "1.414213562373095",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "√2",
+   "match": "rounded",
+   "reference": "1.4142135623730950488",
+   "reference_key": "SQRT2"
+  },
+  "VOL_4_1_10DP": {
+   "value": "2.0298832128",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_11DP": {
+   "value": "2.02988321282",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_12DP": {
+   "value": "2.029883212819",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_14DP": {
+   "value": "2.02988321281931",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_15DP": {
+   "value": "2.029883212819307",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_16DP": {
+   "value": "2.0298832128193072",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "truncated",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_4DP": {
+   "value": "2.0299",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_6DP": {
+   "value": "2.029883",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_4_1_7DP": {
+   "value": "2.0298832",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(4₁) = 3·Cl₂(2π/3) = 6·Л(π/3)",
+   "match": "rounded",
+   "reference": "2.02988321281930725",
+   "reference_key": "VOL_4_1"
+  },
+  "VOL_6_2": {
+   "value": "4.400833",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "SnapPy 6_2 volume",
+   "match": "rounded",
+   "reference": "4.400832516123046",
+   "reference_key": "VOL_6_2"
+  },
+  "VOL_8_11_15DP": {
+   "value": "8.286316817806592",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "SnapPy 8_11 volume",
+   "match": "truncated",
+   "reference": "8.286316817806593",
+   "reference_key": "VOL_8_11"
+  },
+  "VOL_8_11_15DP_ALT2": {
+   "value": "8.286316817806593",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "SnapPy 8_11 volume",
+   "match": "rounded",
+   "reference": "8.286316817806593",
+   "reference_key": "VOL_8_11"
+  },
+  "VOL_8_11_7DP": {
+   "value": "8.2863168",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "SnapPy 8_11 volume",
+   "match": "rounded",
+   "reference": "8.286316817806593",
+   "reference_key": "VOL_8_11"
+  },
+  "VOL_BORROMEAN_10DP": {
+   "value": "7.3277247534",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_11DP": {
+   "value": "7.32772475342",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_15DP": {
+   "value": "7.327724753417752",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_4DP": {
+   "value": "7.3277",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_7DP": {
+   "value": "7.3277247",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "truncated",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_7DP_ALT2": {
+   "value": "7.3277248",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_BORROMEAN_9DP": {
+   "value": "7.327724753",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Borromean) = 8G",
+   "match": "rounded",
+   "reference": "7.3277247534177521204",
+   "reference_key": "VOL_BORROMEAN"
+  },
+  "VOL_THREE_TWIST_10DP": {
+   "value": "2.8281220883",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "± 1e-12",
+   "match": "rounded",
+   "reference": "2.828122088330783",
+   "reference_key": "VOL_THREE_TWIST"
+  },
+  "VOL_THREE_TWIST_5DP": {
+   "value": "2.82812",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "± 1e-12",
+   "match": "rounded",
+   "reference": "2.828122088330783",
+   "reference_key": "VOL_THREE_TWIST"
+  },
+  "VOL_THREE_TWIST_6DP": {
+   "value": "2.828122",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "± 1e-12",
+   "match": "rounded",
+   "reference": "2.828122088330783",
+   "reference_key": "VOL_THREE_TWIST"
+  },
+  "VOL_THREE_TWIST_7DP": {
+   "value": "2.8281220",
+   "kind": "derived",
+   "source": "computations/substrate/experimental_constants.py",
+   "quantity": "± 1e-12",
+   "match": "truncated",
+   "reference": "2.828122088330783",
+   "reference_key": "VOL_THREE_TWIST"
+  },
+  "VOL_WHITEHEAD": {
+   "value": "3.663862376708876",
+   "kind": "derived",
+   "source": "closed form",
+   "quantity": "Vol(Whitehead) = 4G",
+   "match": "rounded",
+   "reference": "3.6638623767088760602",
+   "reference_key": "VOL_WHITEHEAD"
+  }
+ },
+ "$comment": "Named inputs for compute (milestone qou-sdx0, bean sdx7). Each value is the digit string a file used to carry inline; `reference` is the registry / AME2020 / closed-form value it was identified with, `match` how the typed digits relate to it. Written by scripts/drain-literals-to-named-inputs.py. Values here are inputs for compute only and never enter a formal proof."
+}

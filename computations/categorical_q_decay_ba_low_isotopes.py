@@ -45,6 +45,9 @@ where Q_β(n) is the third structural input.
 Output: categorical-q-decay-ba-low-isotopes.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -375,7 +378,7 @@ def main():
         "1H": 0.0,                          # convention: single nucleon ⇒ B = 0
         "D": float(AME_B_DEUTERON_MEV_VALIDATION), "T": float(AME_B_TRITIUM_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),
         "6Li": float(AME_B_LI6_MEV_VALIDATION), "7Li": 39.24453, "9Be": 58.16498, "11B": 76.20548,
-        "12C": 92.16175, "16O": 127.61929,
+        "12C": _NI.AME2020_B_C12_MEV_5DP_ALT2, "16O": _NI.AME2020_B_O16_MEV_5DP,
     }
 
     layer1 = []

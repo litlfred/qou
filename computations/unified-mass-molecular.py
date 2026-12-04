@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 #!/usr/bin/env python3
@@ -217,24 +220,24 @@ print()
 isotopes = [
     (1, 0, "H",   938.783),
     (2, 2, "He",  float(M_HE4_ATOMIC_MEV_VALIDATION)),
-    (3, 4, "Li",  6535.367),
-    (4, 5, "Be",  8394.794),
-    (5, 6, "B",  10255.103),
-    (6, 6, "C",  11177.930),
-    (7, 7, "N",  13043.781),
-    (8, 8, "O",  14899.169),
-    (9, 10,"F",  17696.901),
+    (3, 4, "Li",  _NI.AME2020_ATOMIC_MASS_Li7_MEV_3DP_ALT2),
+    (4, 5, "Be",  _NI.AME2020_ATOMIC_MASS_Be9_MEV),
+    (5, 6, "B",  _NI.AME2020_ATOMIC_MASS_B11_MEV),
+    (6, 6, "C",  _NI.AME2020_ATOMIC_MASS_C12_MEV_3DP_ALT2),
+    (7, 7, "N",  _NI.AME2020_ATOMIC_MASS_N14_MEV),
+    (8, 8, "O",  _NI.AME2020_ATOMIC_MASS_O16_MEV),
+    (9, 10,"F",  _NI.AME2020_ATOMIC_MASS_F19_MEV),
     (10,10,"Ne", 18622.835),
     (11,12,"Na", 21414.830),
     (12,12,"Mg", 22341.908),
-    (13,14,"Al", 25133.143),
-    (14,14,"Si", 26060.344),
+    (13,14,"Al", _NI.AME2020_ATOMIC_MASS_Al27_MEV),
+    (14,14,"Si", _NI.AME2020_ATOMIC_MASS_Si28_MEV),
     (15,16,"P",  28851.873),
     (16,16,"S",  29781.800),
-    (17,18,"Cl", 32573.283),
+    (17,18,"Cl", _NI.AME2020_ATOMIC_MASS_Cl35_MEV),
     (18,22,"Ar", 37224.719),
-    (19,20,"K",  36294.464),
-    (20,20,"Ca", 37224.918),
+    (19,20,"K",  _NI.AME2020_ATOMIC_MASS_K39_MEV),
+    (20,20,"Ca", _NI.AME2020_ATOMIC_MASS_Ca40_MEV),
 ]
 
 print("§1. ATOMIC MASSES")

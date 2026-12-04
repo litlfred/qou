@@ -27,6 +27,9 @@ uses the canonical `bring_color_weighted`, matching #2485 exactly.
 
 Run:  python3 -u computations/probes/h6_deuteron_free_word_chi_lambda_probe.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import math
 import sys
 import time
@@ -54,7 +57,7 @@ def log(msg):
 
 
 # β-decay Q-value calibration E₀ (free-neutron), per prop:categorical-mass-markov.
-E_0_MEV = 0.78233341
+E_0_MEV = _NI.Q_BETA_MEV_AME
 B_D_AME_MEV = float(AME_B_DEUTERON_MEV_VALIDATION)  # AME2020 deuteron binding (audit comparison only)
 
 

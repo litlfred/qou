@@ -127,6 +127,9 @@ Notes
   `t_zero_alt_sym_magnitude`), so B/A simplifies algebraically.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import mpmath  # display-only: mpmath.nstr in f-strings (mpf has no float __format__ on mpmath 1.3.0)
 
 import sys as _sys
@@ -158,7 +161,7 @@ from codata_constants import M_E_MEV  # CODATA-2022 full precision
 from experimental_constants import ALPHA_EM_INV  # noqa: E402
 
 ALPHA_EM = 1.0 / ALPHA_EM_INV
-HBARC_MEV_FM = 197.3269804  # ℏc in MeV·fm (CODATA 2022)
+HBARC_MEV_FM = _NI.HBAR_C_MEV_FM_CODATA2022  # ℏc in MeV·fm (CODATA 2022)
 R_0_FM = 1.2  # nuclear radius constant: R = r_0 · A^{1/3}
 
 # Hadronic energy unit, E_0 = m_e / (q_0 (q_0 - 1))

@@ -28,6 +28,9 @@ Usage:
     python3 per_atom_rho_deviation.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -284,9 +287,9 @@ def main() -> int:
 
     ALPHA_CHAIN = [
         # (sym, n_alpha, n_pairs, B_AME_MeV)
-        ("8Be",   2,  1,  56.49951),
-        ("12C",   3,  3,  92.16175),
-        ("16O",   4,  6, 127.61929),
+        ("8Be",   2,  1,  _NI.AME2020_B_Be8_MEV_5DP),
+        ("12C",   3,  3,  _NI.AME2020_B_C12_MEV_5DP_ALT2),
+        ("16O",   4,  6, _NI.AME2020_B_O16_MEV_5DP),
         ("20Ne",  5, 10, 160.64486),
         ("24Mg",  6, 15, 198.25690),
         ("40Ca", 10, 45, 342.05212),
