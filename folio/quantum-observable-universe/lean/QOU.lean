@@ -310,6 +310,7 @@ import QOU.StandardModel.Particles.Composites
 import QOU.StandardModel.Particles.Gluon
 import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.ThetaQcdFramingCp
+import QOU.StandardModel.ColourSingletFramingPhase
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
 -- is entailed by Q (GMN at I3=0 pins Y uniquely, so it discriminates nothing);
