@@ -4,4 +4,4 @@ The cell volume $\ell^3/\sqrt2$ is a property of the lattice, and $\tfrac35 Z(Z-
 
 Lean: class `UniformSphereFccCharge` and theorem `UniformSphereFccCharge.he3` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean).
 
-Also stated (main, 2026-12-04) as class `UniformSphereFccCharge` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean): the site-volume form, with `ball_volume_eq_sites`. One formulation should be retired to the bin; the owner's call.
+A second Lean form of this conjecture (`QOU.Observations.ConditionalRowConjectures`) was moved to the Recycle Bin by the owner's card tap of 2026-12-04 ("Keep tapped forms, bin the others").

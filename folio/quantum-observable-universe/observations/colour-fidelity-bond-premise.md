@@ -4,4 +4,4 @@ Under the premise the binding is piece-local: in cell G every bond is the same p
 
 Lean: class `ColourFidelityBondPremise` and theorem `ColourFidelityBondPremise.ratios` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean).
 
-Also stated (main, 2026-12-04) as class `ColourFidelityBondPremise` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean): the premise as stated, with `binding_zero_of_unit_ratios`; the premise is refuted above. One formulation should be retired to the bin; the owner's call.
+A second Lean form of this conjecture (`QOU.Observations.ConditionalRowConjectures`) was moved to the Recycle Bin by the owner's card tap of 2026-12-04 ("Keep tapped forms, bin the others").

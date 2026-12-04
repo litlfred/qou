@@ -263,3 +263,13 @@ B₄/B₂ = 4.25 ± 0.04, a third of AME. The departure from P (2 → 2.59, 3 �
 word, not from loops. So the q-ILP cannot select a saturated web through this functional at this truncation;
 the topology dependence the owner points to (shell saturation) has to enter through another operator, or at
 higher K (K = 8 at A = 4 exceeds this container's memory). Nothing wired; the colour-fidelity row stays as is.
+
+## Addendum: two card outcomes (2026-12-04, ~18:30Z)
+
+- Owner tap "Keep tapped forms, bin the others": the four duplicate classes of
+  `QOU/Observations/ConditionalRowConjectures.lean` (`RuledTraceBond`, `ColourFidelityBondPremise`,
+  `UniformSphereFccCharge`, `AlphaPreformationUnity`) went to the Recycle Bin (fsh-guts
+  `retired-lean/observations/`, commit 57cbe57e90b); the file keeps `SeifertIsGramJacobian`.
+- Colour-fidelity row to a flagged backup (card recommended option, taken on the standing rule): the row is now
+  Unclassified, labelled backup, and out of the conjecture map. Reason: P forces 2 and 3 (proved), and neither the
+  whole word nor any closed web through K₄ comes near 3.81 and 12.72 at K = 6.

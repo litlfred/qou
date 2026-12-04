@@ -123,10 +123,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
-    "colour_fidelity_tower": ("Conditional", COLOUR_FIDELITY, "adopted provisionally",
-                              "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P "
-                              "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
-                              "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
+    # Owner-thread card 2026-12-04 (taken on the standing rule): the bond premise P forces B3/B2 = 2, B4/B2 = 3
+    # (proved); the whole word (2.59, 4.26) and every closed web up to K4 (4.21-4.30) stay far from 3.81, 12.72.
+    "colour_fidelity_tower": ("Unclassified", COLOUR_FIDELITY, "adopted provisionally",
+                              "BACKUP, retired 2026-12-04: the bond premise P forces B3/B2 = 2, B4/B2 = 3 (proved, "
+                              "NuclearBindingConjectures.ColourFidelityBondPremise.ratios); the whole cluster word and "
+                              "every closed web through K4 give B4/B2 4.21-4.30 at K = 6 (AME 12.72); not scored"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
     # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
@@ -341,7 +343,6 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
     "alpha_seifert": ["conj:seifert-gram-jacobian"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
@@ -352,9 +353,6 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     # Stated 2026-12-04 (thread "Test the nuclear binding conjectures"); were NOT_YET.
-    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
-    "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],

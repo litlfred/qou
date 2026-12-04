@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T17:34:03.960595+00:00",
-  "commitSha": "585054ccc696f31e749b5a1bb4dabcc1d137136f",
+  "computedAt": "2026-12-04T18:27:11.156865+00:00",
+  "commitSha": "602ff264742a1cb07e20fd54a9e96234e1487b32",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "9e25a7affb09",
-  "scriptCommitSha": "e437286602c86e39b88d68a055370f3514181f8b",
+  "scriptHash": "14e1b01f6694",
+  "scriptCommitSha": "94e353a9f6567fbd32274876f31faeaa194ef7a5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -236,20 +236,12 @@
         ]
       },
       "colour_fidelity_tower": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "status": "Unclassified",
+        "derivation_status": "unclassified",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "docs/audits/2026-11-30-mtower-colour-fidelity-production.md",
         "basis_excerpt": "adopted provisionally",
-        "gloss": "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower",
-        "conjectures": [
-          {
-            "label": "conj:colour-fidelity-bond-premise",
-            "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
-            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise",
-            "title": "The colour-fidelity bond premise"
-          }
-        ]
+        "gloss": "BACKUP, retired 2026-12-04: the bond premise P forces B3/B2 = 2, B4/B2 = 3 (proved, NuclearBindingConjectures.ColourFidelityBondPremise.ratios); the whole cluster word and every closed web through K4 give B4/B2 4.21-4.30 at K = 6 (AME 12.72); not scored"
       },
       "hecke_1d_chain": {
         "status": "Unclassified",
@@ -976,8 +968,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 32,
-      "Unclassified": 7
+      "Conditional": 31,
+      "Unclassified": 8
     },
     "conditional_without_paper_conjecture": []
   },

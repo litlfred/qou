@@ -4,4 +4,4 @@ Under the bound, $\Gamma \le \Gamma_{\mathrm{WKB}}$ (proved). A width above the 
 
 Lean: class `AlphaPreformationUnity`, theorems `AlphaPreformationUnity.width_le`, `width_le_wkb` and `no_preformation_of_width_gt` in [`NuclearBindingConjectures.lean`](../lean/QOU/Nuclear/NuclearBindingConjectures.lean).
 
-Also stated (main, 2026-12-04) as class `AlphaPreformationUnity` in [`ConditionalRowConjectures.lean`](../lean/QOU/Observations/ConditionalRowConjectures.lean): the earlier $S = 1$ form, superseded by the owner's restatement as the bound. One formulation should be retired to the bin; the owner's call.
+A second Lean form of this conjecture (`QOU.Observations.ConditionalRowConjectures`) was moved to the Recycle Bin by the owner's card tap of 2026-12-04 ("Keep tapped forms, bin the others").
