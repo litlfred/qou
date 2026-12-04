@@ -19,7 +19,7 @@ parent: qou-tnz0
 
 Dec 4 2026 the RH thread (cmsg_01CLiYvjTLE97k3bqmy2GDQM6NhBgrQehrPrA5vVAjLPvD) merged new analytic modules in QOU/Transcendental/Zeta whose archimedean-theorem count exceeds the transcendental-per-theorem ratchet's one-per-module rule. Card cmsg_01CLiYvjTLE97k3bqmy2GDQMRxa5KNZvUEc7415imgey3t "Admit with debt bean" (recommended option, applied under Carl's standing rule via the coordinator, 22:34Z). Each PR body carries a `Strangler-admit: transcendental-per-theorem <n> — <module>` line.
 
-Admitted (initial): HasseConvergence 26 (#11465), ContinuationBoundary 6 (#11498), CarlsonTheorem 24, CarlsonReduction 10, ZetaGrowth 7 (#11505), HasseFractionalDividedPower 14 (#11509). Further RH-thread PRs append their modules here.
+Admitted (initial): HasseConvergence 26 (#11465), ContinuationBoundary 6 (#11498), CarlsonTheorem 24, CarlsonReduction 10, ZetaGrowth 7 (#11505), HasseFractionalDividedPower 14 (#11509). Also: PadicZetaKummer 9 (#11497); ArchimedeanExpCut 2, ArchimedeanGammaCut 3 (#11510); GammaMultiplication 11, GammaStandardRelations 11 (#11515); GammaKnownCases 57 (#11566); GammaGaussSpectralDual 5, KloostermanSelbergDual 2 (#11573); BraidSpectralConjectures 3 (#11554); SpectralLinearIndependence 11 (#11562); JonesRootOfUnityWeights 7, HaberlandPairing 5, WeilPositivity 9 (#11570). Base-ring reviewed exceptions: Core/BracketCut (#11510), FunctionField/ThakurGammaFinite (#11557), GaussSumSpectralDual (#11573).
 
 ## To do
 
