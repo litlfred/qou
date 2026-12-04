@@ -10,6 +10,7 @@ The model takes three measured inputs: the electron mass, the proton-to-electron
 | Nucleon axial coupling $g_A^{(0)}$ (vs lattice; Reading) | $1.25450$ | $1.263$ \cite{flag2024} | $-0.7\%$ ($0.8\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[within 1σ]{#estimate-status-within-1-sigma} |
 | Cabibbo angle $\|V_{ud}\|$ | $0.97906$ | $0.97373$ \cite{pdg2024} | $+0.5\%$ ($17.2\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Free-neutron lifetime $\tau_n^{f_C}$ (s) | $929.82$ | $878.4$ \cite{pdg2024} | $+5.9\%$ ($102.8\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
+| Free-neutron lifetime $\tau_n^{f_C,\mathrm{out}}$ (s) | $916.04$ | $878.4$ \cite{pdg2024} | $+4.3\%$ ($75.3\sigma$) | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron mass (MeV) | $939.1085$ | $939.5654$ \cite{codata2022} | $-486$ ppm | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron–proton mass difference (MeV) | $0.8364$ | $1.2933$ \cite{codata2022} | $-35.3\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
 | Neutron $\beta$-decay $Q$-value (MeV) | $0.3254$ | $0.7823$ \cite{codata2022} | $-58.4\%$ | :refterm[conditional]{#estimate-status-conditional} | :refterm[discrepant]{#estimate-status-discrepant} |
