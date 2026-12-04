@@ -119,11 +119,6 @@
     "classical-choice"
    ]
   },
-  "BraidKnotOctonion/WhiteheadVolumeConjecture.lean": {
-   "catalanG": [
-    "limit-existence"
-   ]
-  },
   "BraidsAndKnots/Cl3Zeta5PslqIndependence.lean": {
    "clausenCos3": [
     "limit-existence"
@@ -259,16 +254,6 @@
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
-   ]
-  },
-  "MathlibExt/ClausenFunctionMathlibFiller.lean": {
-   "Cl_2": [
-    "limit-existence"
-   ]
-  },
-  "MathlibExt/DilogarithmArchimedeanLimit.lean": {
-   "LiTwo": [
-    "limit-existence"
    ]
   },
   "MathlibExt/MultipleZetaReal.lean": {
