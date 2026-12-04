@@ -165,5 +165,7 @@ if __name__ == "__main__":
             "module": "computations/pbw_a2_transition_q0.py",
             "claim_nodes": ["arxiv-1606.01978v2#theorem:2.12", "arxiv-1606.01978v2#lemma:2.16"],
             "arithmetic": "exact, sympy rational functions in an indeterminate q",
+            "q0Anchor": "independent",
+            "q0AnchorReason": "q is a formal indeterminate (limit q -> 0 only); q0 is never read",
             "W": W, "results": out}, indent=1, ensure_ascii=False, default=str) + "\n")
         print("wrote", out_path)

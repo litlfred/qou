@@ -8,6 +8,8 @@
   "arxiv-1606.01978v2#lemma:4.20"
  ],
  "arithmetic": "exact integers",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "integer combinatorics on Lusztig data of B(inf); no q enters",
  "results": {
   "A2": {
    "word": [

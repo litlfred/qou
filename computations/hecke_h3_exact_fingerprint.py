@@ -141,5 +141,9 @@ if __name__ == "__main__":
             "module": "computations/hecke_h3_exact_fingerprint.py",
             "compares": "computations/r5_full_canonical_knot_solver.chi_fingerprint (q0, 8 decimals)",
             "arithmetic": "exact integers (Laurent coefficients)",
+            # the exact fingerprint is q-free; the comparison evaluates the current
+            # filter at r5's q0 (proton anchor), so the witness carries that anchor
+            "q0Anchor": "proton",
+            "q0Value": __import__("mpmath").nstr(__import__("r5_full_canonical_knot_solver").Q0, 50),
             "results": res}, indent=1) + "\n")
         print("wrote", out)

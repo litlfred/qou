@@ -688,5 +688,7 @@ if __name__ == "__main__":
                             "arxiv-1606.01978v2#lemma:2.17", "arxiv-1606.01978v2#lemma:4.19",
                             "arxiv-1606.01978v2#lemma:4.20"],
             "arithmetic": "exact integers",
+            "q0Anchor": "independent",
+            "q0AnchorReason": "integer combinatorics on Lusztig data of B(inf); no q enters",
             "results": rep}, indent=1, ensure_ascii=False) + "\n")
         print("wrote", out)

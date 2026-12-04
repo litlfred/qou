@@ -5,6 +5,8 @@
   "arxiv-1606.01978v2#lemma:2.16"
  ],
  "arithmetic": "exact, sympy rational functions in an indeterminate q",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "q is a formal indeterminate (limit q -> 0 only); q0 is never read",
  "W": 6,
  "results": {
   "forced_normalisation": {
