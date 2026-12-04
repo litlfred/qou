@@ -3177,7 +3177,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pdg2024" },
   // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
   { id: "flag2024" },
-  { id: "wilkinson1982" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3644,10 +3643,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bonzom-dupuis-girelli-livine2014" },
   { id: "dupuis-girelli-livine2014" },
   { id: "charles-livine2015" },
-
-  // ── Odd-even mass staggering in light nuclei (T=1 pairing row light band, bean qou-r6r0) ──
-  { id: "satula-dobaczewski-nazarewicz1998" },
-  { id: "bertsch-bertulani-nazarewicz2009" },
+  { id: "weil1952" },
+  { id: "bombieri2000" },
+  { id: "haberland1983" },
+  { id: "kohnen-zagier1984" },
+  { id: "pasol-popa2013" },
+  { id: "kleiman1968" },
+  { id: "grothendieck1969-standard" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
