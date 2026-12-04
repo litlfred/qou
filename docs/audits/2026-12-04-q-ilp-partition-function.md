@@ -82,6 +82,26 @@ Crystal reading: Kuniba–Okado (arXiv:1208.1586) show the 3D R / K matrix eleme
 q = 0 limit equals the tropicalisation of birational maps. That is the same "combinatorial = q → 0 / tropical
 limit of a q-polynomial object" structure as ILP = leading term of Z here.
 
+## Polytope check (Chapoton Thm 2.1 / Beck–Kunze) and the exact closed form
+
+Question (coordinator, for the owner's "dispatch siblings on all"): are the feasible states the lattice points
+of a polytope with a cost that differs at the two ends of every edge?
+
+- **Not a polytope.** In k the feasible set is the cone 3ℤ_{>0}; in m it is the parity class "not both odd",
+  a union of cosets of 2ℤ² inside ℤ²_{>0}. Only the old box made it look like cube × diamond.
+- **Genericity fails where it matters.** On the would-be diamond the cost 4(m0+m1) is constant on the edge
+  (1,2)–(2,1). That tie is exactly why the ILP has two optima, (3,3,3,1,2) and (3,3,3,2,1).
+- **Chapoton applies to the k factor.** With k = 3k', k' ∈ [1, n] (dilation n = tower cap), the k factor is
+  (q^-6 [n]_{q^-6})³ with [n]_x = (1 − x^n)/(1 − x): a polynomial in the q-integer, Chapoton's form.
+  The m factor is a Brion cone sum over a parity class.
+- **Exact closed form (verified).** For caps k ≤ 3n, m ≤ M:
+
+  Z_{n,M}(q) = (q^-6 [n]_{q^-6})³ · Σ_{1≤m0,m1≤M, m0·m1 even} q^{-4(m0+m1)} + E(q),
+
+  where E collects the exceptional states. At n = 4, M = 4 this equals the enumerated Z exactly (rational
+  arithmetic at q0), with E = q0^-74 + q0^-80 from the two states (12,12,9,1,1) and (12,12,12,1,1).
+  So the 4096-box enumeration is replaced by a product formula plus a short exception list.
+
 ## Reading
 
 The ILP is exactly the crystal (q -> infinity) leading term of the q-partition function, so it
