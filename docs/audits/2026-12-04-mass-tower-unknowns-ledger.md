@@ -488,3 +488,102 @@ ramblings..."* (msg `cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC`; rulin
   anti-binds: ²H −0.010 → −0.555, ⁴He +0.076 → −1.971 MeV. The P-cell sign is a flag for the coupler
   work, not a reason to revert (no choosing by miss).
 - **Backup**: `QOU_MTOWER_CHART=herm` reproduces the former chart.
+
+## M5 pass (2026-12-04, evening): the averaging check and the remaining rows
+
+Thread "Derive the remaining mass-tower named choices" (sibling M5, bean qou-nt06). Lean:
+`QOU/MassTheory/CentreAveragingRing.lean` (Mathlib, sorry-free, checked with Lean 4.24.0).
+
+### Is E_Z divided-power friendly? (owner averaging ruling, 2026-12-04 ~18:08Z)
+
+Divided powers live over a commutative ring R where integers need not be invertible. On one
+channel block M_J of dimension d_J the answer is exact:
+
+- `tracial_eq_smul_trace`: every R-linear functional φ with φ(AB) = φ(BA) is φ(E₁₁)·tr. So a
+  conjugation average has no freedom beyond one scalar per block.
+- `isUnit_card_of_tracial_state`: if moreover φ(1) = 1, then d_J is a unit of R. So the
+  normalised average E_Z exists on a block **iff** d_J is invertible in R. On the production
+  ring (char 0) it is; over ℤ[q^±1] it is not, for any block with d_J > 1.
+- `avgR_conj`, `avgR_one`, `trace_avgR`: with d_J invertible, E_Z over R is conjugation
+  invariant, unital and trace preserving (the field file's lemmas, now over R).
+- `avgR_central_smul`: central elements pass through E_Z, so every divided power γₘ(z) of the
+  twist that exists in R does too. This is the divided-power compatibility the ruling asks for;
+  it needs no extra condition.
+- `chart_cleared`: the chart x^Z = (Σ w t)² / (Σ w d · Σ w t²/d) equals N/D with N, D ring
+  expressions in w, t, d. So the chart (the only place E_Z enters compute) is defined over
+  R[1/D] for one element D, without inverting the block dimensions one by one.
+
+Result: E_Z is divided-power friendly in the sense that matters (it commutes with every divided
+power of the twist, and the chart needs one localisation, at D). The normalisation 1/d_J is
+not divided-power: it is a plain integer denominator, unavoidable for a normalised average
+(uniqueness lemma). The Hecke class sum without normalisation (route 2(c)) is integral but is a
+different object (it keeps cross terms).
+
+Compute paths: the chart R̂_k is computed only in `computations/mtower_colour_fidelity.py`
+(through `mtower_fusion_engine.py`); with this PR its default is the centre chart. Every other
+mass compute reads the Markov trace τ = (centre state with weights [J+1]) ∘ E_Z, which is
+unchanged by E_Z. So every compute path uses E_Z.
+
+### N13: the trace property is now forced; only Markov compatibility remains
+
+With the observable read through E_Z (owner ruling above), the mass functional is conjugation
+invariant by construction. By `tracial_eq_smul_trace` it is then a state on the centre: one
+weight c_J per block. What N13 still fixes is the weights c_J ∝ [J+1], i.e. compatibility with
+the inclusion TL_n ⊂ TL_{n+1} (Markov property; then z = q³/(q²+1) is forced by
+prop:markov-trace-frobenius-selection). Proposal: reword N13 as "the centre state is Markov
+(compatible with the tower)". This narrows N13; it does not retire it. Owner's tap.
+
+### N25: the domain question is closed by Cauchy–Schwarz
+
+On the centre chart, x_k = 1/R̂_k = cos²θ_k, the squared cosine between the channel vectors
+(√(w_J d_J)) and (√(w_J/d_J) t_J) (`CentreAveraging.channel_cauchy_schwarz`). So 0 < x_k ≤ 1
+always, and x_k = 1 exactly when E_Z(W) is a scalar. The orientation 1/R̂_k is therefore the
+unique one whose fugacity is a fidelity in (0,1]; the other orientation gives R̂_k ≥ 1. What
+remains of N25 is the F12e content: modulo the Gaussian term Θ, the orientation is an overall
+sign of f, and that sign times N24 is the stretch ruling. Proposal: reword N25 as "the slot
+fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]". Narrowing, not retirement. Owner's tap.
+
+### N20: its stated reason does not bite on the chart's range (flag)
+
+N20 selects the exclusion statistic because its slot product is positive for every positive
+fugacity, while the bosonic product Π(1 − x q^{−(2m+1)})⁻¹ has poles at x = q^{2m+1}. Since
+x_k ≤ 1 < q on the centre chart, `boson_slot_factor_pos` shows the bosonic factors are positive
+on every fugacity the chart produces. So positivity on the realised range does not select
+exclusion; N20 only bites for fugacities x ≥ q, which never occur. Item 11 (Molien measure,
+derived given N20) inherits this. No proposal yet: N20 needs another reason (or a no-go). Next
+lead: the q-difference equation of the slot (SlotDividedPower.lean) on the whole x-line, and
+whether the bosonic slot fails the divided-power expansion E(x) at x = −q.
+
+### N17, N18
+
+No narrowing in this pass. Leads kept: N17 from the K_0 additivity of the slot gas (each slot
+site a TL idempotent; is the slot functional a state on K_0 of the slot algebra?); N18 from
+E_Z on connected sums (E_Z of a #-sum word is the tensor of the pieces' averages on the
+channel decomposition, which would make the chart multiplicative and f additive only up to
+the slot nonlinearity).
+
+### Markov stabilisation on the centre chart (bean qou-jkyz): not fixed, and no longer universal
+
+Probe `computations/probes/mtower/m5_centre_stab_probe.py` (output `m5_centre_stab_probe.K3.out.txt`,
+q₀, k = 1..3). It evaluates R̂^Z_k on W and on W σ_n^{±1}. The stabilisation code was checked
+against the herm chart, which reproduces the known universal factor c₊ = 3.0051383 at k = 1
+(4.4977 at k = 2) for every word.
+
+| word | k | R̂^Z | stab₊ ratio | stab₋ ratio |
+|---|---|---|---|---|
+| σ₀² (Hopf, meson) | 1 | 1.0259 | 1.9288 | 3.0339 |
+| σ₀σ₁σ₀ (electron, also Hopf) | 1 | 1.9786 | 2.1595 | 3.3787 |
+| σ₀³ (trefoil) | 1 | 2.1388 | 2.2284 | 3.6907 |
+| G cell | 1 | 1.0000021 | 1.3440 | 1.7918 |
+
+Findings:
+- The centre chart is a conjugacy invariant, but not a Markov invariant: the stabilisation ratio
+  depends on the word, so unlike the herm chart it cannot be normalised by a universal c₊.
+- So the centre chart is not a link invariant: the meson σ₀² and the electron σ₀σ₁σ₀ close to
+  the same Hopf link and get R̂^Z_1 = 1.026 vs 1.979.
+- Production is unaffected: no production piece contains a stabilisation (witness note
+  `stabilisation`), and the scored G-cell numbers are unchanged. But the chart may only be called
+  a braid-class (conjugacy) invariant, never a link invariant.
+- qou-jkyz stays open. Lead: a Markov-compatible average, E_Z composed with the tower conditional
+  expectation E_n : TL_{n+1} → TL_n (E_n(x σ_n) = z x for x ∈ TL_n, Jones 1983), so that a
+  stabilised word averages back to z times the original.
