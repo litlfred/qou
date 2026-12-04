@@ -153,3 +153,56 @@ in each Coxeter plane is the 12 vertices of an icosahedron's `I₂(5)` projectio
 swaps the two planes as it swaps `T₁, T₂`. If true, that is a Derived map from Bring's pentad
 points to the icosahedral `A₅ ⊂ SO(3)` of the Klein bridge; if false, the `S₅`-to-`2I` route goes
 only through `E₈` (Coble), and should be recorded as such.
+
+## Addendum (2026-12-04): rotating Bring into `SU(2)`, and what survives `q`-deformation
+
+The owner's follow-up asks for the construction that takes the quadric
+`x₁² + x₂² + x₃² + x₄² = 1`, passes to complex coordinates, and "rotates" Bring into `SU(2)`,
+keeping the group structure under deformation quantization, and whether the
+[Frobenius pairing](../../folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md)
+and the [categorical Dirac operator](../../folio/quantum-observable-universe/quantum-universes/../quantum-observable-universes/categorical-dirac-operator.md)
+can be tracked through it.
+
+### Literature (read first)
+
+- Podleś \cite{podles1995}, Theorem 2.1: for `q ∈ (−1, 1) ∖ {0}` the subgroups of `SU_q(2)` are
+  exactly `SU_q(2)`, `U(1)` and the cyclic `ℤ_n`. Proposition 2.4: at `q = −1` the list also has
+  `β⁻¹(W)` for `W` tetrahedral, octahedral and icosahedral (case h, `I_φ`). Read from the arXiv
+  PDF, Section 2.
+- Kirillov–Ostrik \cite{kirillov-ostrik2002}: at roots of unity, "finite subgroups" of quantum
+  `SU(2)` are commutative algebras in the fusion category of `\widehat{sl}_2` at level `k`; they are
+  classified by ADE graphs, and `E₈` occurs at `k = 28`, `q = e^{πi/30}`, `30` the Coxeter number
+  of `E₈`.
+- Woronowicz \cite{woronowicz1987}: the Haar state `h_q` of `SU_q(2)` is invariant under the unitary
+  antipode `R` and is a KMS state for the modular automorphism, not a trace.
+- Dąbrowski–Landi–Sitarz–van Suijlekom–Várilly \cite{dabrowski-landi-sitarz-vansuijlekom-varilly2005}:
+  a Dirac operator on `SU_q(2)` equivariant under `U_q(su(2)) ⊗ U_q(su(2))` with the classical
+  spectrum.
+
+### Results
+
+| # | Statement | Label |
+|---|---|---|
+| R9 | Bring lies in the hyperplane `Σ xᵢ = 0 ≅ ℂ⁴` on the null quadric `Σ xᵢ² = 0`. In matrix coordinates that quadric is `det M = 0` (rank-one `2×2` matrices, the cone over `ℙ¹ × ℙ¹`), and the smooth fibre `Σ xᵢ² = 1` is `det M = 1`, i.e. `SL(2, ℂ)`, with real points `S³ = SU(2)`. So "rotating Bring into `SU(2)`" is the deformation `Σ xᵢ² = ε`, from the cone carrying Bring (`ε = 0`) to the group (`ε ≠ 0`). Bring itself sits on the `ε = 0` cone, not on the group. | **Derived** (coordinate identity) |
+| R10 | `S₅` acts on this family by real permutation matrices, so it preserves `Σ xᵢ²` and the real sphere `S³`. On the hyperplane its determinant is the sign (the permutation representation is this `4`-dimensional piece plus the trivial line). Even elements act in `SO(4) = (SU(2) × SU(2))/±1` by `M ↦ g M h⁻¹`, with `A₅` acting through `2 ⊗ 2'` of `2I`. Odd elements reverse orientation, so they exchange the two `SU(2)` factors (left ↔ right multiplication, i.e. composition with `M ↦ M⁻¹`). This is the same swap `T₁ ↔ T₂` as R4 and R7, now on the group. | **Derived** |
+| R11 | The `A₅` symmetry does not survive deformation quantization as a group of symmetries for `0 < |q| < 1`: by Podleś Theorem 2.1 the only finite subgroups of `SU_q(2)` there are cyclic, so `2I` is not a quantum subgroup. It does survive at `q = −1` (Podleś Prop. 2.4(h)) and, in the module-category sense, at `q = e^{πi/30}` (Kirillov–Ostrik, `E₈` at level 28). So "preserve the group structure" is possible only at those special `q`. | **Derived** (cited theorems) |
+| R12 | Frobenius pairing. The corpus pairing on `𝒪(SU(2))` is the Haar `L²` pairing; its `q`-version is `⟨a, b⟩_q = h_q(ab)`. The parity of R10 becomes the unitary antipode `R`, an anti-automorphism. Since `h_q ∘ R = h_q`, it sends `⟨a, b⟩_q` to `⟨R(b), R(a)⟩_q`, the opposite pairing. Because `h_q` is KMS rather than tracial, the opposite pairing equals the original only after the modular automorphism. So the parity is a symmetry of the `q`-Frobenius pairing up to the modular twist, and an exact symmetry only at `q = 1`. | **Derived** from Woronowicz; the reading of the twist as a "parity anomaly" is a **Reading** |
+| R13 | Dirac operator. The DLSSV operator commutes with the two-sided `U_q(su(2))` action, so it is compatible with the `q`-image of the even part (`SO(4)`). An orientation-reversing symmetry classically sends the Dirac operator on `S³` to its negative, and the `SU(2)` spectrum is symmetric, so the odd part acts on the spectrum. For `q ≠ ±1` there is no `2I` to act (R11), so restricting the Dirac spectrum to `A₅`-invariants is defined only at `q = 1`, `q = −1`, or through the `E₈` module category at level 28. Not checked: whether the corpus's categorical Dirac operator `q⁻¹∇ + (1 − q⁻¹)ι_ξ∇` agrees with DLSSV. | **Conditional** on that identification; no Lean class yet, so it is **not wired** |
+
+### What this means for the owner's question
+
+- The rotation exists and is classical (R9, R10). The S₅ parity on the pentad, on the two icosahedral
+  `SO(3)`s and on `SU(2)` is one and the same left/right swap.
+- Under deformation quantization the group structure that carries Bring's symmetry is preserved only
+  at special `q` (R11). For generic `q`, what survives is the two-sided `U_q(su(2))` symmetry, the
+  Haar pairing, and the parity as the antipode, up to the modular twist (R12).
+- So the Frobenius pairing can be tracked through; the Dirac operator can be tracked through only
+  after identifying the corpus operator with DLSSV (R13).
+
+### Next test
+
+1. Compare the categorical Dirac operator with the DLSSV operator on `𝒪(SU_q(2))`.
+2. At `q = 1`, compute the `A₅`-invariant Dirac spectrum through the `E₈` Molien series of `2I`,
+   `(1 + t³⁰)/((1 − t¹²)(1 − t²⁰))`. Then check whether the level-28 `E₈` exponents reproduce it at
+   `q = e^{πi/30}`. Preregistered prediction: the invariant spins are the `E₈` exponents
+   `1, 7, 11, 13, 17, 19, 23, 29` (as `2j + 1`), each shifted by `30`.
