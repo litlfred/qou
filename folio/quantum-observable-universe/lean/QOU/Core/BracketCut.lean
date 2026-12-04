@@ -1,7 +1,8 @@
 import QOU.Core.LawvereCut
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
+import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
 
@@ -20,8 +21,9 @@ holds the algebra of that, over any ordered field `K`.
   `T` (`|S (n+1) − S n| ≤ T n − T (n+1)`), the brackets `[S n − T n, S n + T n]` are nested,
   so `ev` holds with no limit (`seriesBracket_le`, `abs_sub_le_of_step`).
 * **The divided-power tail bracket** (`dpPartial`, `dpTail`, `dpTail_step`,
-  `located_dpCut`): for `Σ c_j x^j / j!` with `|c_j| ≤ C` and `2|x| ≤ n₀ + 2`, the partial sums
-  from index `n₀` on and the tail majorant `2C |x|^{N+1}/(N+1)!` satisfy the step condition, and
+  `located_dpCut`): for `Σ c_j x^{[j]}` (divided powers `dpK`, Mathlib `RatAlgebra.dividedPowers`,
+  `j! · x^{[j]} = x^j`) with `|c_j| ≤ C` and `2|x| ≤ n₀ + 2`, the partial sums from index `n₀` on
+  and the tail majorant `2C |x|^{[N+1]}` satisfy the step condition, and
   the majorant halves at each step. Over an archimedean `K` the cut is located with modulus
   `n` such that `(1/2)^n (2 T₀ + 1) < ε`.
 
@@ -102,38 +104,69 @@ def seriesCut (S T : ℕ → K) (hT : ∀ n, 0 ≤ T n)
 
 /-! ## The divided-power tail bracket -/
 
-/-- Partial sum `Σ_{j ≤ n + n₀} c_j x^j / j!`. -/
-def dpPartial (c : ℕ → K) (x : K) (n₀ n : ℕ) : K :=
-  ∑ j ∈ Finset.range (n + n₀ + 1), c j * x ^ j / (j.factorial : K)
+variable (K) in
+open Classical in
+/-- The divided-power structure on the ordered field `K` (a `ℚ`-algebra): Mathlib's
+`RatAlgebra.dividedPowers` on the unit ideal, `x^{[n]}` with `n! · x^{[n]} = xⁿ`. -/
+noncomputable def dpK : DividedPowers (⊤ : Ideal K) := DividedPowers.RatAlgebra.dividedPowers ⊤
 
-/-- Tail majorant `2 C |x|^{N+1} / (N+1)!` at `N = n + n₀`. -/
-def dpTail (C x : K) (n₀ n : ℕ) : K :=
-  2 * C * |x| ^ (n + n₀ + 1) / ((n + n₀ + 1).factorial : K)
+lemma mem_top_K (a : K) : a ∈ (⊤ : Ideal K) := Submodule.mem_top
+
+lemma dpK_fact (n : ℕ) (a : K) : (n.factorial : K) * (dpK K).dpow n a = a ^ n :=
+  (dpK K).factorial_mul_dpow_eq_pow (mem_top_K a)
+
+/-- `(N + 1) · a^{[N+1]} = a · a^{[N]}` (the axiom `mul_dpow` with `dpow_one`). -/
+lemma dpK_succ (N : ℕ) (a : K) :
+    ((N + 1 : ℕ) : K) * (dpK K).dpow (N + 1) a = a * (dpK K).dpow N a := by
+  have h := (dpK K).mul_dpow (m := 1) (n := N) (mem_top_K a)
+  rw [(dpK K).dpow_one (mem_top_K a), Nat.choose_one_right, add_comm 1 N] at h
+  exact h.symm
+
+lemma dpK_nonneg (n : ℕ) {a : K} (ha : 0 ≤ a) : 0 ≤ (dpK K).dpow n a := by
+  have hf : (0 : K) < n.factorial := by exact_mod_cast n.factorial_pos
+  refine le_of_mul_le_mul_left ?_ hf
+  rw [mul_zero, dpK_fact]
+  positivity
+
+lemma dpK_abs (n : ℕ) (a : K) : |(dpK K).dpow n a| = (dpK K).dpow n |a| := by
+  have hf : (0 : K) < n.factorial := by exact_mod_cast n.factorial_pos
+  refine mul_left_cancel₀ hf.ne' ?_
+  rw [dpK_fact, ← abs_pow, ← dpK_fact n a, abs_mul, abs_of_pos hf]
+
+/-- Partial sum `Σ_{j ≤ n + n₀} c_j x^{[j]}`. -/
+noncomputable def dpPartial (c : ℕ → K) (x : K) (n₀ n : ℕ) : K :=
+  ∑ j ∈ Finset.range (n + n₀ + 1), c j * (dpK K).dpow j x
+
+/-- Tail majorant `2 C |x|^{[N+1]}` at `N = n + n₀`. -/
+noncomputable def dpTail (C x : K) (n₀ n : ℕ) : K :=
+  2 * C * (dpK K).dpow (n + n₀ + 1) |x|
 
 theorem dpTail_nonneg {C : K} (hC : 0 ≤ C) (x : K) (n₀ n : ℕ) : 0 ≤ dpTail C x n₀ n := by
   unfold dpTail
-  positivity
+  exact mul_nonneg (by positivity) (dpK_nonneg _ (abs_nonneg x))
 
 /-- The majorant halves at each step once `2|x| ≤ n₀ + 2`. -/
 theorem dpTail_succ_le {C x : K} (hC : 0 ≤ C) {n₀ : ℕ} (hx : 2 * |x| ≤ n₀ + 2) (n : ℕ) :
     dpTail C x n₀ (n + 1) ≤ dpTail C x n₀ n / 2 := by
   unfold dpTail
   set N := n + n₀ + 1
-  have hN : n + 1 + n₀ + 1 = N + 1 := by omega
-  rw [hN, Nat.factorial_succ, pow_succ]
-  have hfac : (0 : K) < (N.factorial : K) := by exact_mod_cast Nat.factorial_pos N
+  rw [show n + 1 + n₀ + 1 = N + 1 by omega]
+  have hd := dpK_nonneg N (abs_nonneg x)
   have hN1 : (0 : K) < ((N + 1 : ℕ) : K) := by positivity
   have hxN : |x| ≤ ((N + 1 : ℕ) : K) / 2 := by
     have : ((N + 1 : ℕ) : K) = (n : K) + n₀ + 2 := by push_cast [N]; ring
     rw [this]
     have : (0 : K) ≤ n := Nat.cast_nonneg n
     linarith
-  rw [Nat.cast_mul, div_le_iff₀ (by positivity)]
-  have hA : 0 ≤ 2 * C * |x| ^ N := by positivity
-  calc 2 * C * (|x| ^ N * |x|) = (2 * C * |x| ^ N) * |x| := by ring
-    _ ≤ (2 * C * |x| ^ N) * (((N + 1 : ℕ) : K) / 2) := mul_le_mul_of_nonneg_left hxN hA
-    _ = 2 * C * |x| ^ N / (N.factorial : K) / 2 * (((N + 1 : ℕ) : K) * (N.factorial : K)) := by
-        field_simp
+  have key : (dpK K).dpow (N + 1) |x| ≤ (dpK K).dpow N |x| / 2 := by
+    refine le_of_mul_le_mul_left ?_ hN1
+    rw [dpK_succ]
+    calc |x| * (dpK K).dpow N |x| ≤ ((N + 1 : ℕ) : K) / 2 * (dpK K).dpow N |x| :=
+          mul_le_mul_of_nonneg_right hxN hd
+      _ = ((N + 1 : ℕ) : K) * ((dpK K).dpow N |x| / 2) := by ring
+  calc 2 * C * (dpK K).dpow (N + 1) |x| ≤ 2 * C * ((dpK K).dpow N |x| / 2) :=
+        mul_le_mul_of_nonneg_left key (by positivity)
+    _ = 2 * C * (dpK K).dpow N |x| / 2 := by ring
 
 /-- **The step condition for a divided-power series.** -/
 theorem dp_step {c : ℕ → K} {C x : K} (hc : ∀ j, |c j| ≤ C) {n₀ : ℕ} (hx : 2 * |x| ≤ n₀ + 2)
@@ -145,19 +178,17 @@ theorem dp_step {c : ℕ → K} {C x : K} (hc : ∀ j, |c j| ≤ C) {n₀ : ℕ}
   have hidx : n + 1 + n₀ + 1 = (n + n₀ + 1) + 1 := by omega
   rw [hidx, Finset.sum_range_succ, add_sub_cancel_left]
   set N := n + n₀ + 1
-  have hfac : (0 : K) < (N.factorial : K) := by exact_mod_cast Nat.factorial_pos N
-  have hterm : |c N * x ^ N / (N.factorial : K)| ≤ C * |x| ^ N / (N.factorial : K) := by
-    rw [abs_div, abs_mul, abs_pow, abs_of_pos hfac]
-    gcongr
-    exact hc N
-  have hT : dpTail C x n₀ n = 2 * (C * |x| ^ N / (N.factorial : K)) := by
+  have hterm : |c N * (dpK K).dpow N x| ≤ C * (dpK K).dpow N |x| := by
+    rw [abs_mul, dpK_abs]
+    exact mul_le_mul_of_nonneg_right (hc N) (dpK_nonneg N (abs_nonneg x))
+  have hT : dpTail C x n₀ n = 2 * (C * (dpK K).dpow N |x|) := by
     unfold dpTail; ring
-  calc |c N * x ^ N / (N.factorial : K)| ≤ C * |x| ^ N / (N.factorial : K) := hterm
+  calc |c N * (dpK K).dpow N x| ≤ C * (dpK K).dpow N |x| := hterm
     _ = dpTail C x n₀ n - dpTail C x n₀ n / 2 := by rw [hT]; ring
     _ ≤ dpTail C x n₀ n - dpTail C x n₀ (n + 1) := by linarith
 
-/-- The divided-power cut of `Σ c_j x^j / j!`. -/
-def dpCut (c : ℕ → K) (C x : K) (hc : ∀ j, |c j| ≤ C) (n₀ : ℕ) (hx : 2 * |x| ≤ n₀ + 2) : Cut K :=
+/-- The divided-power cut of `Σ c_j x^{[j]}`. -/
+noncomputable def dpCut (c : ℕ → K) (C x : K) (hc : ∀ j, |c j| ≤ C) (n₀ : ℕ) (hx : 2 * |x| ≤ n₀ + 2) : Cut K :=
   seriesCut (dpPartial c x n₀) (dpTail C x n₀)
     (dpTail_nonneg (le_trans (abs_nonneg _) (hc 0)) x n₀) (dp_step hc hx)
 
