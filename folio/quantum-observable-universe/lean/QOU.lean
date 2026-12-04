@@ -57,6 +57,12 @@ import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
 import QOU.Core.LacunaryRecurrence
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
+import QOU.Core.ConjectureCutForms
+import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
