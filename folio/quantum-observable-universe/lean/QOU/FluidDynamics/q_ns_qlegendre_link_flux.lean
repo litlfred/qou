@@ -61,6 +61,11 @@ at `δ·z` infinite, i.e. `s ~ log(1/δ)/δ`, which is further out. So on this l
 cut-off comes **before** the coupling edge: energy that reaches the edge on this link arrives as
 an infinitesimal multiple of `A²·b²`.
 
+**Now proved.** Both scales are proved as inequalities with explicit constants, without
+logarithms, in `q_ns_qlegendre_scales`: `rho_crossover_bounds` (`ρ_s` of exact order
+`((s+1)δ)^{-2}` while `(s+1)δ ≤ 1/2`), `rho_tail_bound`, and `Rc_le_beyond` / `Rc_ge_before`
+(the coupling is of order one exactly while `δ·2^k` is, with `s+1 ≍ k/δ`).
+
 ## Not established
 
 * That the link rate is the q-NS energy budget of the receiving mode (the nonlinear term is not
