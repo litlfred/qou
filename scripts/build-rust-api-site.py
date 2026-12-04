@@ -56,6 +56,27 @@ RUSTDOC_CHROME_CSS = (
     "height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}\n"
 )
 
+# Doc comments write maths as $...$ and $$...$$, as the paper does, but
+# rustdoc prints it as raw text (owner, 2026-12-04: "latex render issues").
+# Appended to rustdoc's main script, which every page loads, this pulls in the
+# KaTeX the rest of the site uses and renders the doc text. Code spans are
+# skipped by auto-render, so `$` in code stays as written.
+RUSTDOC_KATEX_MARK = "/* qou: KaTeX in rustdoc */"
+KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/"
+RUSTDOC_KATEX_JS = (
+    "\n" + RUSTDOC_KATEX_MARK + "\n"
+    "(function(){if(window.__qouKatex)return;window.__qouKatex=1;"
+    "var B=" + json.dumps(KATEX) + ";"
+    "function s(u,f){var e=document.createElement('script');e.src=u;e.defer=true;e.onload=f;document.head.appendChild(e);}"
+    "var l=document.createElement('link');l.rel='stylesheet';l.href=B+'katex.min.css';document.head.appendChild(l);"
+    "function go(){var m=document.querySelector('main')||document.body;"
+    "renderMathInElement(m,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],"
+    "ignoredClasses:['code-header','src-line-numbers'],throwOnError:false});}"
+    "s(B+'katex.min.js',function(){s(B+'contrib/auto-render.min.js',function(){"
+    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();});});"
+    "})();\n"
+)
+
 
 def lean_linker(lean_site: Path | None, out: Path):
     """name -> href into the site's Lean render, from its own index (names.json
@@ -159,6 +180,10 @@ def main() -> int:
         text = css.read_text(encoding="utf-8")
         if RUSTDOC_CHROME_MARK not in text:
             css.write_text(text + RUSTDOC_CHROME_CSS, encoding="utf-8")
+    for js in out.glob("static.files/main-*.js"):
+        text = js.read_text(encoding="utf-8")
+        if RUSTDOC_KATEX_MARK not in text:
+            js.write_text(text + RUSTDOC_KATEX_JS, encoding="utf-8")
 
     repo = json.loads((ROOT / "qou.json").read_text(encoding="utf-8")).get("repository", "")
     rows, documented = [], 0
