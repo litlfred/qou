@@ -1127,7 +1127,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$2\\sinh(\\tau/2)$-normalized quantum dilogarithm ($0$ circular $\\mathcal{{I}}_9$) | "
         f"`{_fmt_fixed(n9s_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9s_rel)}` | `{_fmt_ppq(n9s_rel)}` | `{_fmt_fixed(n9s_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand_weyl_sinh')}: conditional on `C9-F`, `C9-H` and `WeylBalancedFiniteQDilogScale` (`τ`-normalized arm gives `0.78121 MeV`, "
+        f"{_st('q_beta_nine_strand_weyl_sinh')}: the scale $\\Lambda = 8G\\,m_e$ is the same one selected among corpus scales in the row above (this row is that row $\\times 1.000206$), and the $2\\sinh(\\tau/2)$ normaliser was chosen among four that bar parity allows (red team, issue #11257; owner card 2026-12-04); also conditional on `C9-F`, `C9-H` and `WeylBalancedHermitianScale` (`τ`-normalized arm gives `0.78121 MeV`, "
         f"`-0.14%`; unshifted asymmetric `PExp` refuted at `+4.45%`–`+10.04%`); gives $m_n = {_fmt_fixed(n9s_mn, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_mn_ppm, 2, signed=True)} ppm`) and $\\Delta m_{{np}} = {_fmt_fixed(n9s_dm, 6)}\\;\\mathrm{{MeV}}$ "
         f"(`{_fmt_fixed(n9s_dm_ppm, 1, signed=True)} ppm`); agreement [discrepant]({gl_rel}) |"
@@ -1147,7 +1147,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
         f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
-        f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
+        f"conditional on `C9-F`, `C9-H`, the selected Weyl-balanced scale above and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
