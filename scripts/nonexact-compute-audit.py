@@ -15,6 +15,8 @@ Clusters (each hit is one code token, comments and strings excluded):
   identify    pslq identify findpoly (a closed form guessed from digits)
   quadrature  quad quadgl quadts dblquad nsum odeint solve_ivp simpson trapz ...
   grid        linspace / logspace / meshgrid (scanning for a location)
+  measured_inverse  a root find whose target is a measured value, marked
+              `# measured-inverse: <reason>` on its line (never exact by nature)
   truncation  identifiers containing `trunc` (series cut at a fixed order)
   precision   mp.dps / mp.prec / getcontext().prec (a value only to N digits)
   literal     float literals with 4+ significant digits (a number typed in)
@@ -99,6 +101,7 @@ def scan_python(text: str) -> dict[str, int]:
         toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
         return out
+    lines = text.split("\n")
     sig = [t for t in toks if t.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT,
                                              tokenize.INDENT, tokenize.DEDENT)]
     for i, tok in enumerate(sig):
@@ -119,6 +122,12 @@ def scan_python(text: str) -> dict[str, int]:
                 continue
             for c, names in NAMES.items():
                 if tok.string in names:
+                    # A solve whose target is a MEASURED value (a diagnostic: "what
+                    # parameter would reproduce experiment") can never be exact; it is
+                    # counted in its own cluster, flagged by a `# measured-inverse:`
+                    # comment on the line (qou-sdx8, owner card 2026-12-04).
+                    if c == "rootfind" and "measured-inverse:" in lines[tok.start[0] - 1]:
+                        c = "measured_inverse"
                     out[c] = out.get(c, 0) + 1
             if "trunc" in tok.string.lower():
                 out["truncation"] = out.get("truncation", 0) + 1

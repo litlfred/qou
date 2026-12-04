@@ -171,8 +171,8 @@ def main() -> int:
                      (alpha_em, "kappa = alpha_em(0)"), (mpf(0), "kappa = 0")]:
         P(f"  {lab:28s} kappa={mp.nstr(kap, 8):>12s} " + miss(fixed(T, -1, hbar ** 2, kap)))
     # 1-sigma window in kappa
-    lo = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp + sig), a_v)
-    hi = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp - sig), a_v)
+    lo = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp + sig), a_v)  # measured-inverse: target is the measured N_exp +- sigma
+    hi = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp - sig), a_v)  # measured-inverse: target is the measured N_exp +- sigma
     P(f"  1-sigma window kappa in [{mp.nstr(lo, 8)}, {mp.nstr(hi, 8)}];  relative to m_p/v: "
       f"[{mp.nstr(lo / a_v, 6)}, {mp.nstr(hi / a_v, 6)}]")
 
