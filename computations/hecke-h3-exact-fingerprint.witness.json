@@ -1,0 +1,36 @@
+{
+ "module": "computations/hecke_h3_exact_fingerprint.py",
+ "compares": "computations/r5_full_canonical_knot_solver.chi_fingerprint (q0, 8 decimals)",
+ "arithmetic": "exact integers (Laurent coefficients)",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "results": [
+  {
+   "L_max": 6,
+   "n_words": 1432,
+   "n_classes_current": 552,
+   "n_classes_exact": 552,
+   "same_partition": true,
+   "same_cemetery_kills": true,
+   "n_cemetery_killed": 56
+  },
+  {
+   "L_max": 8,
+   "n_words": 13088,
+   "n_classes_current": 2556,
+   "n_classes_exact": 2556,
+   "same_partition": true,
+   "same_cemetery_kills": true,
+   "n_cemetery_killed": 512
+  },
+  {
+   "L_max": 10,
+   "n_words": 118056,
+   "n_classes_current": 11006,
+   "n_classes_exact": 11006,
+   "same_partition": true,
+   "same_cemetery_kills": true,
+   "n_cemetery_killed": 2828
+  }
+ ]
+}
