@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import atomic_write_json
 from pathlib import Path
 
 from mpmath import mp, mpf, log, sqrt, nstr, matrix, eye
@@ -286,5 +287,5 @@ res = dict(schema="np-qbeta-octet-unit/v1", q0Anchor="proton", q0=ser(q), dps=mp
            model_ratios=ser(ratio), model_absolute={f"{k}:x{m}": ser(v) for (k, m), v in absolute.items()},
            comparison_ratios=ser(verdict_ratio), comparison_absolute=ser(verdict_abs),
            checks=[dict(name=n_, ok=o) for n_, o in checks])
-(HERE / "result.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+atomic_write_json(HERE / "result.json", res, indent=1, ensure_ascii=False)
 (HERE / "octet_unit_probe.out.txt").write_text("\n".join(lines) + "\n")
