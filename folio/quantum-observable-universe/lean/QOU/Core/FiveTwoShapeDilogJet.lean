@@ -1,4 +1,6 @@
 import QOU.Core.FourOneShapeDilogJet
+import Mathlib.Algebra.Polynomial.Reverse
+import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 /-!
 # The quantum-dilogarithm jet at the 5₂ shape: plastic exceptional units, no denominators, folding
@@ -29,14 +31,14 @@ every coefficient lies in `ℤ[t]`, and the explicit values for `m ≤ 8` are be
 
 **Folding = inversion parity.** The slot pairs `(t, t⁻¹)` and `(t³, t⁻³)` are inversion pairs,
 the 5₂ analogue of the folded pair of 4₁ tetrahedra. For `m ≥ 1`,
-`Li_{−m}(z⁻¹) = (−1)^{m+1} Li_{−m}(z)` (`liTInv_parity_*`, `liTCubeInv_parity_*`, `m ≤ 8`; the
-abstract mechanism is `FourOneShapeDilogJet.inversion_parity`). Ohtsuki's potential enters the
+`Li_{−m}(z⁻¹) = (−1)^{m+1} Li_{−m}(z)` for **every** `m` (`negPolylogUnit_inv`, from the Eulerian
+palindromy `reflect_eq`; explicit instances `liTInv_parity_*` for `m ≤ 8`). Ohtsuki's potential enters the
 pairs with signs `(+, +)` and `(+, −)`, so
 
 * at **even** `m ≥ 2` (the indices `m = 2n − 2` of the Faddeev orders `ħ^{2n−1}`, `n ≥ 2`) the pair
   `(t, t⁻¹)` **cancels exactly** and the pair `(t³, t⁻³)` doubles:
-  `jet_m = 2·Li_{−m}(t³) − Li_{−m}(t²)` (`ohtsukiJet_even_*`);
-* at **odd** `m` the roles swap: `jet_m = 2·Li_{−m}(t) − Li_{−m}(t²)` (`ohtsukiJet_odd_*`).
+  `jet_m = 2·Li_{−m}(t³) − Li_{−m}(t²)` (`ohtsukiJet_even`, all even `m ≥ 2`);
+* at **odd** `m` the roles swap: `jet_m = 2·Li_{−m}(t) − Li_{−m}(t²)` (`ohtsukiJet_odd`, all odd `m`).
 
 **The Hessian prime.** The only other denominator in Ohtsuki's `κ_i` is the Hessian factor
 `2y₀ + 1 = 2t + 3`, of norm `23` (`hessian_norm`): `(2t + 3)(4t² − 6t + 5) = 23`. It is the
@@ -91,6 +93,110 @@ theorem negPolylogUnit_unique {z u u' : R} (h : (1 - z) * u = 1) (h' : (1 - z) *
   rw [this]
 
 end Generic
+
+/-! ## Eulerian palindromy, for every `m`
+
+`P_{m+1}`'s coefficients satisfy `p_{m+1}(k+1) = (k+1)·p_m(k+1) + (m+1−k)·p_m(k)`
+(`coeff_succ_succ`), `P_m` has degree `≤ m + 1`, and for `m ≥ 1` the coefficients are symmetric,
+`p_m(m+1−i) = p_m(i)` (`coeff_symm`). So `X^{m+1}·P_m(1/X) = P_m(X)` (`reflect_eq`), which is the
+inversion relation `Li_{−m}(1/z) = (−1)^{m+1} Li_{−m}(z)` at every order. -/
+
+section Palindromy
+
+theorem coeff_succ_zero (m : ℕ) : (negPolylogNum (m + 1)).coeff 0 = 0 := by
+  rw [negPolylogNum, coeff_X_mul_zero]
+
+theorem coeff_succ_succ (m k : ℕ) : (negPolylogNum (m + 1)).coeff (k + 1)
+    = (k + 1 : ℤ) * (negPolylogNum m).coeff (k + 1) + ((m : ℤ) + 1 - k) * (negPolylogNum m).coeff k := by
+  rw [negPolylogNum, coeff_X_mul, sub_mul, one_mul, add_mul, coeff_add, coeff_sub, coeff_derivative]
+  rcases k with _ | k
+  · simp [mul_comm]
+  · rw [coeff_X_mul, coeff_derivative, ← Polynomial.C_eq_natCast, coeff_C_mul]
+    push_cast; ring
+
+/-- `P_m` has degree at most `m + 1`. -/
+theorem coeff_eq_zero_of_lt : ∀ (m i : ℕ), m + 1 < i → (negPolylogNum m).coeff i = 0
+  | 0, i, h => by
+    rw [negPolylogNum_zero, coeff_X]; exact if_neg (by omega)
+  | m + 1, i, h => by
+    obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
+    rw [coeff_succ_succ, coeff_eq_zero_of_lt m (k + 1) (by omega),
+      coeff_eq_zero_of_lt m k (by omega)]
+    ring
+
+/-- **Eulerian palindromy.** For `m ≥ 1`, `p_m(m + 1 − i) = p_m(i)` for `i ≤ m + 1`. -/
+theorem coeff_symm : ∀ (m : ℕ), 1 ≤ m → ∀ i, i ≤ m + 1 →
+    (negPolylogNum m).coeff (m + 1 - i) = (negPolylogNum m).coeff i
+  | 0, h, _, _ => absurd h (by norm_num)
+  | 1, _, i, hi => by
+    rw [negPolylogNum_one]
+    rcases i with _ | _ | _ | i
+    · simp [coeff_X]
+    · simp [coeff_X]
+    · simp [coeff_X]
+    · omega
+  | m + 2, _, i, hi => by
+    have S := coeff_symm (m + 1) (by omega)
+    have V := coeff_eq_zero_of_lt (m + 1)
+    have R := coeff_succ_succ (m + 1)
+    have R0 := coeff_succ_zero (m + 1)
+    have top : (negPolylogNum (m + 2)).coeff (m + 2 + 1) = 0 := by
+      rw [R (m + 2), V (m + 2 + 1) (by omega)]; push_cast; ring
+    rcases i with _ | k
+    · rw [Nat.sub_zero, top, R0]
+    · rcases Nat.lt_or_ge k (m + 2) with hk | hk
+      · obtain ⟨j, hjk⟩ : ∃ j, j + k = m + 1 := ⟨m + 1 - k, by omega⟩
+        rw [show m + 2 + 1 - (k + 1) = j + 1 by omega, R j, R k]
+        have h1 := S k (by omega)
+        have h2 := S (k + 1) (by omega)
+        rw [show m + 1 + 1 - k = j + 1 by omega] at h1
+        rw [show m + 1 + 1 - (k + 1) = j by omega] at h2
+        rw [h1, h2]
+        have hz : (j : ℤ) + k = m + 1 := by exact_mod_cast hjk
+        push_cast
+        linear_combination ((negPolylogNum (m + 1)).coeff k - (negPolylogNum (m + 1)).coeff (k + 1)) * hz
+      · have hk' : k = m + 2 := by omega
+        subst hk'
+        rw [show m + 2 + 1 - (m + 2 + 1) = 0 by omega, R0, top]
+
+theorem reflect_eq (m : ℕ) (hm : 1 ≤ m) : reflect (m + 1) (negPolylogNum m) = negPolylogNum m := by
+  ext i
+  rw [coeff_reflect]
+  rcases Nat.lt_or_ge (m + 1) i with h | h
+  · rw [revAt_eq_self_of_lt h]
+  · rw [revAt_le h, coeff_symm m hm i h]
+
+theorem natDegree_le (m : ℕ) : (negPolylogNum m).natDegree ≤ m + 1 :=
+  natDegree_le_iff_coeff_eq_zero.mpr fun i hi => coeff_eq_zero_of_lt m i (by exact_mod_cast hi)
+
+/-- **Palindromy, evaluated.** If `z·w = 1` then `z^{m+1}·P_m(w) = P_m(z)` for `m ≥ 1`. -/
+theorem eval_inv_mul_pow {R : Type*} [CommRing R] {z w : R} (hzw : z * w = 1) (m : ℕ) (hm : 1 ≤ m) :
+    (negPolylogNum m).eval₂ (Int.castRingHom R) w * z ^ (m + 1)
+      = (negPolylogNum m).eval₂ (Int.castRingHom R) z := by
+  letI : Invertible z := ⟨w, by rw [mul_comm]; exact hzw, hzw⟩
+  have hw : w = ⅟z := rfl
+  have := eval₂_reflect_mul_pow (Int.castRingHom R) z (m + 1) (negPolylogNum m) (natDegree_le m)
+  rw [reflect_eq m hm, ← hw] at this
+  exact this
+
+end Palindromy
+
+section GenericInv
+
+variable {R : Type*} [CommRing R]
+
+/-- **Inversion parity at every order.** If `z·w = 1` and both `1 − z`, `1 − w` are units, then
+`Li_{−m}(w) = (−1)^{m+1}·Li_{−m}(z)` for every `m ≥ 1` (from `eval_inv_mul_pow`). -/
+theorem negPolylogUnit_inv {z w u u' : R} (hzw : z * w = 1) (hu : (1 - z) * u = 1)
+    (hu' : (1 - w) * u' = 1) (m : ℕ) (hm : 1 ≤ m) :
+    negPolylogUnit m w u' = (-1) ^ (m + 1) * negPolylogUnit m z u := by
+  have hu'' : (1 - w) * (-z * u) = 1 := by linear_combination hu + u * hzw
+  rw [negPolylogUnit_unique hu' hu'' m]
+  unfold negPolylogUnit
+  rw [← eval_inv_mul_pow hzw m hm]
+  ring
+
+end GenericInv
 
 /-! ## The plastic unit and Ohtsuki's five arguments -/
 
@@ -502,6 +608,32 @@ theorem ohtsukiJet_odd_five : ohtsukiJet 5 t = 2 * liT 5 t - liTSq 5 t := by
 /-- Odd index `7`: the pair `(t³, t⁻³)` cancels exactly. -/
 theorem ohtsukiJet_odd_seven : ohtsukiJet 7 t = 2 * liT 7 t - liTSq 7 t := by
   rw [ohtsukiJet, liTInv_parity_seven ht, liTCubeInv_parity_seven ht]; ring
+
+
+/-! ## Folding at every order -/
+
+/-- `Li_{−m}(t⁻¹) = (−1)^{m+1} Li_{−m}(t)` for every `m ≥ 1`. -/
+theorem liTInv_parity (m : ℕ) (hm : 1 ≤ m) : liTInv m t = (-1) ^ (m + 1) * liT m t :=
+  negPolylogUnit_inv (t_mul_inv ht) (unit_t ht) (unit_tInv ht) m hm
+
+/-- `Li_{−m}(t⁻³) = (−1)^{m+1} Li_{−m}(t³)` for every `m ≥ 1`. -/
+theorem liTCubeInv_parity (m : ℕ) (hm : 1 ≤ m) : liTCubeInv m t = (-1) ^ (m + 1) * liTCube m t :=
+  negPolylogUnit_inv (tCube_mul_inv ht) (unit_tCube ht) (unit_tCubeInv ht) m hm
+
+/-- **Every even order:** the folded pair `(t, t⁻¹)` cancels exactly. -/
+theorem ohtsukiJet_even (m : ℕ) (he : Even m) (hm : 2 ≤ m) :
+    ohtsukiJet m t = 2 * liTCube m t - liTSq m t := by
+  have hs : (-1 : R) ^ (m + 1) = -1 := by rw [pow_succ, he.neg_one_pow, one_mul]
+  rw [ohtsukiJet, liTInv_parity ht m (by omega), liTCubeInv_parity ht m (by omega), hs]
+  ring
+
+/-- **Every odd order:** the pair `(t³, t⁻³)` cancels exactly. -/
+theorem ohtsukiJet_odd (m : ℕ) (ho : Odd m) :
+    ohtsukiJet m t = 2 * liT m t - liTSq m t := by
+  have hm : 1 ≤ m := by obtain ⟨k, rfl⟩ := ho; omega
+  have hs : (-1 : R) ^ (m + 1) = 1 := ho.add_one.neg_one_pow
+  rw [ohtsukiJet, liTInv_parity ht m hm, liTCubeInv_parity ht m hm, hs]
+  ring
 
 end Slots
 
