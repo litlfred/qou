@@ -1,0 +1,1823 @@
+{
+ "compositions": [
+  {
+   "f": "V@0",
+   "g": "V@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "h",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "e⁻@1",
+   "kind": "overlap",
+   "at": "a·b·cb",
+   "zero": false,
+   "content": "-h",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "μ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "τ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "-h*(h**2 + 2)",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "-(h**2 + 1)*(h**6 + 6*h**4 + 9*h**2 + 1)",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": []
+  },
+  {
+   "f": "V@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "-(h**2 + 1)*(h**6 + 6*h**4 + 9*h**2 + 1)",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "a[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@0",
+     "-h"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "[a]ba",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "ab[a]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "a[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@0",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "[a]ba",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "ab[a]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "a[b]a",
+   "zero": false,
+   "content": "h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@0",
+     "-h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "[a]ba",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "ab[a]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "a[b]a",
+   "zero": false,
+   "content": "h**4 + 3*h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@0",
+     "-h**4 - 3*h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "[a]ba",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "ab[a]",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "a[b]a",
+   "zero": false,
+   "content": "h**6 + 5*h**4 + 6*h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@0",
+     "-h**6 - 5*h**4 - 6*h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@1",
+   "g": "4₁@0",
+   "kind": "overlap",
+   "at": "bc·b·a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "β_Bor@0",
+   "kind": "overlap",
+   "at": "bc·b·a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]cb",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "bc[b]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "b[c]b",
+   "zero": false,
+   "content": "1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@1",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]cb",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "bc[b]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "b[c]b",
+   "zero": false,
+   "content": "h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@1",
+     "-h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]cb",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "bc[b]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "b[c]b",
+   "zero": false,
+   "content": "h**4 + 3*h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@1",
+     "-h**4 - 3*h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "e⁻@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]cb",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "bc[b]",
+   "zero": false,
+   "content": "-h**6 - 5*h**4 - 6*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "e⁻@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "b[c]b",
+   "zero": false,
+   "content": "h**6 + 5*h**4 + 6*h**2 + 1",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "π⁺@1",
+     "-h**6 - 5*h**4 - 6*h**2 - 1"
+    ]
+   ]
+  },
+  {
+   "f": "μ@0",
+   "g": "V@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "e⁻@1",
+   "kind": "overlap",
+   "at": "a·b·cb",
+   "zero": false,
+   "content": "1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "μ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "h*(h**2 + 2)",
+   "terms": 5,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "τ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "h",
+   "terms": 5,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h**2*(h**2 + 2)",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "W@0",
+     "-h**2*(h**2 + 2)"
+    ]
+   ]
+  },
+  {
+   "f": "μ@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h*(h**2 + 1)*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h**2*(h**2 + 2)",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "W@1",
+     "-h**2*(h**2 + 2)"
+    ]
+   ]
+  },
+  {
+   "f": "μ@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "μ@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h*(h**2 + 1)*(h**2 + 2)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "V@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "e⁻@1",
+   "kind": "overlap",
+   "at": "a·b·cb",
+   "zero": false,
+   "content": "1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "μ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "h",
+   "terms": 5,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "τ@1",
+   "kind": "overlap",
+   "at": "a·b·c",
+   "zero": false,
+   "content": "h*(h**2 + 1)*(h**2 + 3)",
+   "terms": 5,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h**2 + 1",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h*(h**4 + 3*h**2 + 1)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h**2*(h**2 + 1)*(h**2 + 3)",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "Z@0",
+     "-h**2*(h**2 + 1)*(h**2 + 3)"
+    ]
+   ]
+  },
+  {
+   "f": "τ@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h*(h**2 + 1)*(h**2 + 3)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "[a]b",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "a[b]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h*(h**4 + 3*h**2 + 1)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h**2*(h**2 + 1)*(h**2 + 3)",
+   "terms": 2,
+   "multiple_of": [
+    [
+     "Z@1",
+     "-h**2*(h**2 + 1)*(h**2 + 3)"
+    ]
+   ]
+  },
+  {
+   "f": "τ@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h*(h**2 + 1)*(h**2 + 3)",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]c",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "τ@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "b[c]",
+   "zero": false,
+   "content": "h",
+   "terms": 3,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "4₁@0",
+   "kind": "overlap",
+   "at": "c·b·a",
+   "zero": false,
+   "content": "h",
+   "terms": 7,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "β_Bor@0",
+   "kind": "overlap",
+   "at": "c·b·a",
+   "zero": false,
+   "content": "1",
+   "terms": 7,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "4₁@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "1",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "b[a]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@0",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]a",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "4₁@0",
+   "kind": "overlap",
+   "at": "c·b·a",
+   "zero": false,
+   "content": "1",
+   "terms": 7,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "β_Bor@0",
+   "kind": "overlap",
+   "at": "c·b·a",
+   "zero": false,
+   "content": "h**2",
+   "terms": 7,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "π⁺@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "W@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "Z@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "c[b]",
+   "zero": false,
+   "content": "h*(h**2 + 1)",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "β_Bor@1",
+   "g": "H@2",
+   "kind": "inclusion",
+   "at": "[c]b",
+   "zero": false,
+   "content": "h",
+   "terms": 4,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@0",
+   "g": "π⁺@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@0",
+   "g": "W@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@0",
+   "g": "Z@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@0",
+   "g": "H@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@1",
+   "g": "π⁺@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@1",
+   "g": "W@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "-1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@1",
+   "g": "Z@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "-h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "T₃@1",
+   "g": "H@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "-h**4 - 3*h**2 - 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "π⁺@0",
+   "g": "T₃@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "π⁺@1",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "W@0",
+   "g": "T₃@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "W@1",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "Z@0",
+   "g": "T₃@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "h**2 + 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "Z@1",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "h**2 + 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "H@0",
+   "g": "T₃@0",
+   "kind": "inclusion",
+   "at": "[a]",
+   "zero": false,
+   "content": "h**4 + 3*h**2 + 1",
+   "terms": 1,
+   "multiple_of": []
+  },
+  {
+   "f": "H@1",
+   "g": "T₃@1",
+   "kind": "inclusion",
+   "at": "[b]",
+   "zero": false,
+   "content": "h**4 + 3*h**2 + 1",
+   "terms": 1,
+   "multiple_of": []
+  }
+ ],
+ "relations": [
+  {
+   "words": [
+    "V@0",
+    "μ@0",
+    "τ@0"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**4 - 3*h**2 - 1",
+    "h**2 + 1"
+   ]
+  },
+  {
+   "words": [
+    "V@1",
+    "μ@1",
+    "τ@1"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**4 - 3*h**2 - 1",
+    "h**2 + 1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "π⁺@0",
+    "W@0"
+   ],
+   "coeffs": [
+    "-h",
+    "-1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "π⁺@0",
+    "Z@0"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 2)",
+    "-h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "π⁺@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 1)*(h**2 + 3)",
+    "-h**4 - 3*h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "W@0",
+    "Z@0"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "W@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 2)",
+    "-h**4 - 3*h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@0",
+    "Z@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**4 - 3*h**2 - 1",
+    "h**2 + 1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "π⁺@1",
+    "W@1"
+   ],
+   "coeffs": [
+    "-h",
+    "-1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "π⁺@1",
+    "Z@1"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 2)",
+    "-h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "π⁺@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 1)*(h**2 + 3)",
+    "-h**4 - 3*h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "W@1",
+    "Z@1"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "W@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "-h*(h**2 + 2)",
+    "-h**4 - 3*h**2 - 1",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "T₃@1",
+    "Z@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "-h",
+    "-h**4 - 3*h**2 - 1",
+    "h**2 + 1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@0",
+    "W@0",
+    "Z@0"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@0",
+    "W@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "h**2 + 2",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@0",
+    "Z@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "1",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "h**2 + 2"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@1",
+    "W@1",
+    "Z@1"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@1",
+    "W@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "h**2 + 2",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@1",
+    "Z@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "1",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "h**2 + 2"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@2",
+    "W@2",
+    "Z@2"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@2",
+    "W@2",
+    "H@2"
+   ],
+   "coeffs": [
+    "h**2 + 2",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "π⁺@2",
+    "Z@2",
+    "H@2"
+   ],
+   "coeffs": [
+    "1",
+    "-(h**2 + 1)*(h**2 + 3)",
+    "h**2 + 2"
+   ]
+  },
+  {
+   "words": [
+    "W@0",
+    "Z@0",
+    "H@0"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "W@1",
+    "Z@1",
+    "H@1"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  },
+  {
+   "words": [
+    "W@2",
+    "Z@2",
+    "H@2"
+   ],
+   "coeffs": [
+    "1",
+    "-h**2 - 2",
+    "1"
+   ]
+  }
+ ]
+}
