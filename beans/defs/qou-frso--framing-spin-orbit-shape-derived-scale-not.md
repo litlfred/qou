@@ -123,3 +123,6 @@ audit `docs/audits/2026-12-04-spin-orbit-strength-from-twist.md`, probe
 - Ratio 2 fails at every τ′ (best 5/7); gap test needs μ in 0.10–0.85, MHO ²⁰⁸Pb has μ ≈ 0.34.
   Scope (a), gap criterion. So l·s needs a source independent of the orbit-orbit deformation.
 - Status stays todo: the scale C remains underived.
+
+## 2026-12-04 Dirac edge words (PR 11272, 3de7173f4)
+Reading R-D (iota_xi = log ribbon twist). Dirac letters keep braid + far commutation, break Hecke quadratic and inverse on all H3/H4 blocks. Only orbit-spin edge sigma^k carries l.s. xi-abs: C=-tau(k+2tau), D=-tau^2, mu=0.0945 (k=2); xi-rel mu=0. Gap: xi-abs 6/7 only at k_N 0.075..0.085 (not adopted); derived k_N=tau(1+tau)=0.115 gives 4/7. Open: the edge-energy unit (what sets k_N in hbar-omega); R-D itself not derived. Stays todo.
