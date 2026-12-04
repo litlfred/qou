@@ -136,7 +136,7 @@ non-simple-root `U_q(sl₃)` coproduct and were not run.
 The axiom datum `W` is the ruled position. The only framework-native 3-dimensional space
 in sight is the multiplicity space of spin 1 in `V^{⊗4}` (the `(3,1)` block of TL₄, size 3),
 whose commutant unit group contains `U(3)` (`conj:sm-gauge-truncation`, 2026-12-01 ruling).
-It is already read as the gluon block (colour). Reading flavour as a commutant (global)
+It is already read as the gluon block (colour). **Proved** (`SpinMultiplicityThreeUnique.spinMult_eq_three_iff`): it is the only 3-dimensional multiplicity space of any `V^{⊗n}`, so no other Schur–Weyl commutant supplies a separate flavour 3. Owner card 2026-12-04: keep as a lead, `W` stays postulated. Reading flavour as a commutant (global)
 symmetry on such multiplicity spaces is a lead, not a derivation: it is not an object of
 the category, and identifying it with the flavour `W` would merge flavour and colour, which
 needs the owner's tap.
