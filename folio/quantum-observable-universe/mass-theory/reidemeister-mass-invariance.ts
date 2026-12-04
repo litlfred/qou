@@ -20,6 +20,11 @@ export default conjecture({
   authorNotes: [
     {
       kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A physical reading of Reidemeister invariance; exact R-II invariance of the unframed weight is false (Delta = (q - q^{-1}) eps != 0); the md uses the stale Vol(4_1)/hbar_q^2 relation and rho_q.",
+    },
+    {
+      kind: "note",
       date: "2026-11-24",
       body: "Dependency cycle cut (`dcy4`): removed forward post-wall remark `rem:hydrogen-orbitals` from `uses[]` (`predicted-spectra` applies this conjecture rather than supplying a premise).",
     },
