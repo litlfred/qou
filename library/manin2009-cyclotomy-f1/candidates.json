@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "manin2009-cyclotomy-f1",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0809.1564v2.pdf",
+  "sha256": "d7186fe82b27d90d6c075cbe81303277cac4332ad54a3fcefe0d2870eaeed55c"
+ },
+ "provenance": {
+  "title": "Cyclotomy and analytic geometry over F_1",
+  "authors": "Yuri I. Manin",
+  "year": 2009
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

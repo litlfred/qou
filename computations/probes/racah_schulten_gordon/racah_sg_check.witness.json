@@ -41,5 +41,7 @@
    }
   ],
   "constant_power": false
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
 }
