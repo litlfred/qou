@@ -243,3 +243,72 @@ def logsine_phi_integral(a_over_pi, b_over_pi):
     la = lobachevsky(a).mid if a != 0 else mp.mpf(0)
     lb = lobachevsky(b).mid
     return la - lb - (elem(b) - elem(a))
+
+
+# ── Exact symbolic integrals and sums (sympy), in place of quad / nsum ──────────────
+
+def _sp():
+    import sympy as sp
+    return sp
+
+
+def u_hat_exact(pieces, k: int):
+    """Chebyshev-U coefficient (2/pi) int_0^pi h(2 cos t) sin(k t) sin t dt, EXACT.
+
+    ``pieces`` is a list of (expr, a, b) with expr a sympy expression in
+    ``T`` (the symbol below) for h(2 cos t) on [a, b]; a piecewise h (e.g.
+    |2 cos t|, sign(cos t)) is given as its elementary pieces split at the
+    kink. Every integrand is a polynomial in t times products of sin/cos of
+    integer multiples of t, so sympy returns the exact antiderivative: no
+    quadrature, no step size. Returns a sympy number (rational combination of
+    1/pi and rationals)."""
+    sp = _sp()
+    total = sum(sp.integrate(e * sp.sin(k * T) * sp.sin(T), (T, a, b)) for e, a, b in pieces)
+    return sp.simplify(2 / sp.pi * total)
+
+
+def rational_series_exact(term, m=None):
+    """sum_{m>=0} term(m) for a rational term, EXACT, by its partial-sum closed form.
+
+    sympy's partial fractions turn the partial sum S_M into a closed rational
+    function of M (telescoping), whose limit is exact. Returns (limit, S_M)."""
+    sp = _sp()
+    if m is None:
+        m = sp.Symbol("m", integer=True, nonnegative=True)
+    M = sp.Symbol("M", integer=True, nonnegative=True)
+    S = sp.simplify(sp.summation(sp.apart(term(m), m), (m, 0, M)))
+    return sp.limit(S, M, sp.oo), S
+
+
+def to_mpf(x):
+    """A sympy exact number as an mpf at the working precision."""
+    return mp.mpf(_sp().N(x, mp.mp.dps + 10))
+
+
+def _make_T():
+    sp = _sp()
+    return sp.Symbol("t", real=True)
+
+
+try:
+    T = _make_T()
+except ImportError:  # sympy absent: the exact-integral helpers are unavailable
+    T = None
+
+
+def _h_pieces():
+    """sympy pieces of the h(2 cos t) functions the Delta-lambda CLT files use."""
+    sp = _sp()
+    half = sp.pi / 2
+    omega = (4 / sp.pi) * (sp.cos(T) * (sp.pi / 2 - T) + sp.sin(T))  # VKLS limit shape
+    return {
+        "Omega": [(omega, 0, sp.pi)],
+        "absx": [(2 * sp.cos(T), 0, half), (-2 * sp.cos(T), half, sp.pi)],  # |2 cos t|
+        "x2": [((2 * sp.cos(T)) ** 2, 0, sp.pi)],
+        "sign_cos": [(sp.Integer(1), 0, half), (sp.Integer(-1), half, sp.pi)],
+    }
+
+
+def u_hat_named(name: str, k: int):
+    """u_hat_exact for a named h (Omega, absx, x2, sign_cos), as an mpf."""
+    return to_mpf(u_hat_exact(_h_pieces()[name], k))

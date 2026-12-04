@@ -1256,7 +1256,6 @@
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_area_fluctuation_scale.py": {
 "precision": 1,
-"quadrature": 1,
 "rootfind": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_area_symmetry.py": {
@@ -1287,8 +1286,7 @@
 "precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_deficit_rates.py": {
-"precision": 1,
-"quadrature": 1
+"precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_delta_ratio_structure.py": {
 "precision": 1
@@ -1327,14 +1325,10 @@
 "precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_io_leading_cs.py": {
-"precision": 1,
-"quadrature": 1
+"precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_jensen_route.py": {
 "precision": 1
-},
-"computations/deltalambda/wlambda_covariance_epic_M1_kappa_analytic_IO.py": {
-"quadrature": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_kappa_cancellation.py": {
 "precision": 1,
@@ -1342,7 +1336,6 @@
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_kappa_derivation.py": {
 "precision": 1,
-"quadrature": 1,
 "rootfind": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_kappa_large_n_sampler.py": {
@@ -1360,7 +1353,6 @@
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_kappa_structure.py": {
 "precision": 1,
-"quadrature": 2,
 "rootfind": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_kendall_route.py": {
@@ -1402,8 +1394,7 @@
 "precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_po72_leading_constants.py": {
-"precision": 1,
-"quadrature": 1
+"precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_pointwise_bound_insufficiency.py": {
 "precision": 1
@@ -1449,8 +1440,7 @@
 "precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_tvok_vA_leading_constant.py": {
-"precision": 1,
-"quadrature": 2
+"precision": 1
 },
 "computations/deltalambda/wlambda_covariance_epic_M1_widom_arc_toeplitz_constant_probe.py": {
 "precision": 1
