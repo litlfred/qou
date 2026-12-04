@@ -56,6 +56,6 @@ neutrino) is the lex order on the isospin pair, and it is tied to C by the same 
   C = M and everything is **one bit** (`one_bit_on_diagonal`). Reading chirality on the unit
   circle is a core-definition choice (owner's tap).
 
-Not fixed by any ordering: the value of each bit. Adopting χ or C, or the unit-circle reading,
+**Owner ruling 2026-12-04 (16:27Z): "Two bits, record both, adopt none".** Not fixed by any ordering: the value of each bit. Adopting χ or C, or the unit-circle reading,
 is the owner's choice. Still to derive: the relative signs (the constants in
 `equivariant_sign_eq`) for each row.
