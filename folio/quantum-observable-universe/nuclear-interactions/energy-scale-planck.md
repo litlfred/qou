@@ -1,4 +1,4 @@
-The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV (owner ruling 2026-11-22; corrected 2026-12-04). It consumes no $\beta$-decay calibration. It has a natural interpretation in terms of the $q$-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single $\sigma_i^2 \to h\sigma_i + \mathbf{1}$.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It has a natural interpretation in terms of the $q$-deformed Planck scale: it represents the energy of one Hecke reduction step. This is the physical cost of resolving a single $\sigma_i^2 \to h\sigma_i + \mathbf{1}$.
 
 ## Candidate form
 

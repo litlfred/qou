@@ -1108,8 +1108,9 @@ instance knotInvariantConvergence_refl (k : ℕ) (hk : k ≥ 4)
 
     where H_n is the n-th harmonic number.
     For K = 12: H_9 ≈ 2.83, so cumulative error ≤ 2.83 × C_q.
-    At q₀: 2.83 × 0.088 ≈ 0.25 MeV — consistent with the
-    observed mass table residuals of 0.05-2.7 MeV. -/
+    The numerical value C_q ≈ 0.088 has no support (see §11: the
+    d_q²/[k]_q! weights are not coherent), so the product
+    2.83 × 0.088 ≈ 0.25 MeV is not a derived bound. -/
 /-- **Cumulative-error harmonic bound — typeclass.**
     Per-`(K, C_q)` witness that the cumulative error from levels
     4 to K is bounded by `H_{K-3} · C_q`, where `H_n` is the
