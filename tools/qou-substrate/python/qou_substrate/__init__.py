@@ -1,6 +1,9 @@
 """qou-substrate — pure-Python substrate infrastructure for the Quantum Observable Universe.
 
-Three modules, no Rust dependency, ~1,100 LOC total:
+Pure Python, no Rust dependency. The modules most callers need are below;
+``codata`` (the CODATA table read exactly from NIST's text file),
+``divided_power`` and ``divided_powers`` complete the package. Each module
+declares its public API in ``__all__``.
 
 - ``qou_substrate.constants``  — the substrate parameter ``q_0`` and its
   derived constants (``HA = q - q^-1``, ``E_CROSS``, ``TWO_Q``, ``LN_Q``,
@@ -21,7 +24,8 @@ the caller needs a symbol not flattened here.
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+# Keep equal to `version` in pyproject.toml; tests/test_public_api.py checks it.
+__version__ = "0.1.2"
 
 # ── Substrate constants ─────────────────────────────────────────────
 from .constants import (

@@ -99,3 +99,15 @@ def todd_dp_eval_mp(t: "mp.mpf", order: int = 36) -> "mp.mpf":
             total += coeff * gamma_n
         gamma_n = (gamma_n * t) / mp.mpf(n + 1)  # gamma_{n+1}(t) = (t / (n+1)) * gamma_n(t)
     return total
+
+
+# The public API of this module: what `from qou_substrate.divided_powers import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "dyadic_todd_int_table",
+    "bernoulli_prime_table",
+    "bernoulli_minus_table",
+    "hurwitz_moments_from_cumulants",
+    "todd_dp_eval_mp",
+]
