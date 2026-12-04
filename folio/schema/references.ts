@@ -3501,6 +3501,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-peters-snyder2017" },
   // ── FCC nuclear lattice, Watson triple integrals, & resistor-network lattice Green's functions (2026-12-02) ──
   { id: "cook-dallacasa1987" },
+  { id: "michel1971" },
+  { id: "gaeta-morando2002" },
+  { id: "hafstad-teller1938" },
+  { id: "bijker-iachello2014" },
+  { id: "bijker-iachello2020" },
+  { id: "bijker-iachello2021ne20" },
   { id: "watson1939-triple" },
   { id: "cserti2000" },
   // ── Arithmetic Chern–Simons theory & multi-boundary link entanglement (2026-12-02) ──
