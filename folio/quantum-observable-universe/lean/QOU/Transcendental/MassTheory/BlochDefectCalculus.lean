@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.PSeries
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
 
 /-!
 # The calculus of the weight-three defect `ζ(3) − Li₃(e^{−x})`
@@ -36,6 +37,10 @@ These are exactly the six fields of `DefectCalculus` (`BlochDefectJetAssembly`),
 them into the exact `ħ`-expansion of `ζ(3) − Li₃(q⁻²)`: no estimate, the remainder is the
 explicit Bernoulli jet. The inhabitant and the unconditional `BlochDefectJetExpansion` are in
 `BlochDefectCalculusInstance`.
+
+`F0_convergesTo`, `F1_convergesTo`: `F(y)` and `F₁(y)` are located cuts for every `y ≥ 0`, by the
+rate `2/(n+1)` of their inverse-square majorants (coev routing, route (a), owner ruling
+2026-11-30).
 
 No real number enters except through `exp` and `log` of the variable; no measured value.
 -/
@@ -251,6 +256,25 @@ theorem deltaB3_exp_half (y : ℝ) :
 theorem deltaB3_exp_half_fun :
     (fun y => AlphaEmFormCConditionalContent.deltaB3 (exp (y / 2))) = F0 :=
   funext deltaB3_exp_half
+
+/-! ## `F` and `F₁` as located cuts -/
+
+/-- **`F(y) = ζ(3) − Li₃(e^{−y})` is a located cut for `y ≥ 0`, by the rate `2/(n+1)`**
+(coev routing, route (a)): `|g0 n y| ≤ 1/(n+1)³ ≤ 1/(n+1)²`. -/
+theorem F0_convergesTo {y : ℝ} (hy : 0 ≤ y) :
+    QOU.Core.CutLimit.ConvergesTo (fun n => ∑ k ∈ Finset.range n, g0 k y) (F0 y) :=
+  QOU.Transcendental.InvSquareRateLocatedCut.convergesTo_tsum_of_abs_le_inv_sq fun k => by
+    have hk : (1 : ℝ) ≤ (k : ℝ) + 1 := by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
+    have h3 : 1 / ((k : ℝ) + 1) ^ 3 ≤ 1 / ((k : ℝ) + 1) ^ 2 :=
+      one_div_pow_le_one_div_pow_of_le hk (by norm_num)
+    exact (Real.norm_eq_abs _ ▸ abs_g0_le k hy).trans h3
+
+/-- **`F₁(y) = Li₂(e^{−y})` is a located cut for `y ≥ 0`, by the rate `2/(n+1)`**
+(coev routing, route (a)): `|g1 n y| ≤ 1/(n+1)²`. -/
+theorem F1_convergesTo {y : ℝ} (hy : 0 ≤ y) :
+    QOU.Core.CutLimit.ConvergesTo (fun n => ∑ k ∈ Finset.range n, g1 k y) (F1 y) :=
+  QOU.Transcendental.InvSquareRateLocatedCut.convergesTo_tsum_of_abs_le_inv_sq fun k =>
+    Real.norm_eq_abs _ ▸ abs_g1_le k hy
 
 end BlochDefectCalculus
 end QOU.Archimedean
