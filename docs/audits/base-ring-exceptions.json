@@ -1,5 +1,74 @@
 {
- "schema": "base-ring-exceptions/v1",
- "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
- "files": {}
+  "schema": "base-ring-exceptions/v1",
+  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
+  "files": {
+    "HeckeTemperleyLieb/TLNegligibleQuotient.lean": {
+      "field-class": 3,
+      "reason": "Quotient of the Temperley–Lieb tower by the negligible ideal at a primitive root of unity, and its list of simples; semisimplification needs a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLSemisimpleQuotient.lean": {
+      "field-class": 1,
+      "reason": "Which Jones–Wenzl projectors survive semisimplification at a root of unity; semisimplification and simple objects need a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLQuotientModularData.lean": {
+      "field-class": 3,
+      "reason": "Braiding and S/T modular data on the semisimplified Temperley–Lieb quotient; a modular category over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLQuotientTensor.lean": {
+      "field-class": 1,
+      "reason": "Tensor product on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLQuotientBraiding.lean": {
+      "field-class": 1,
+      "field-tactic": 1,
+      "reason": "Braiding and balancing twist on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLRectangularHom.lean": {
+      "field-class": 2,
+      "reason": "Hom spaces between simples of the semisimplified Temperley–Lieb tower (quotient by negligible morphisms), as vector spaces over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLCupCapCorner.lean": {
+      "field-class": 3,
+      "field-tactic": 1,
+      "reason": "Completeness of the simples of the semisimplified Temperley–Lieb tower; classifying simple idempotents up to equivalence needs a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLGlued.lean": {
+      "field-class": 3,
+      "reason": "The glued K-linear category of the semisimplified Temperley–Lieb tower over all strand counts; built on the negligible quotient over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLGluedTensor.lean": {
+      "field-class": 4,
+      "reason": "Tensor of morphisms in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLGluedAssoc.lean": {
+      "field-class": 3,
+      "field-tactic": 8,
+      "reason": "Associativity of the tensor in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLGluedMonoidal.lean": {
+      "field-class": 1,
+      "reason": "Linear monoidal structure on the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/TLGluedTwist.lean": {
+      "field-class": 1,
+      "reason": "Twist as a natural automorphism of the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt).",
+      "pr": "#PENDING"
+    },
+    "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
+      "field-class": 4,
+      "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed).",
+      "pr": "#PENDING"
+    }
+  }
 }
