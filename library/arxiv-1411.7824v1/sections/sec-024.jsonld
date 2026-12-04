@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1411.7824v1/sections/sec-024",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "A proof of Theorem 4.3.2",
+  "pageStart": 20,
+  "pageEnd": 20,
+  "contains": [
+    "library/arxiv-1411.7824v1/blocks/prose-sec-024"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1411.7824v1",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1411.7824v1",
+  "provenance": "ingested"
+}

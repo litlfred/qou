@@ -78,9 +78,12 @@ Rule applied (owner ruling, 2026-11-28): Lean counts only when it has a human-re
 - KNOWN-THEOREM: 2
 - KNOWN-CONJECTURE: 2
 
-## Not done
+## Follow-up (2026-12-04)
 
-- `lean.ref` of the two formalized blocks still points at the old free-real classes; re-pointing them needs a KG regen and is left to the merge thread.
-- 5₂ volume: no series definition in Lean.
+- `lean.ref` of `conj:single-volume-irrationality` now points at `QOU.Transcendental.Volumes.QOUVolumesIrrational`, and `conj:borel-zagier-qou-volumes` at `QOUVolumesLinIndep`.
+- Vol(5₂) is defined as `volFiveTwoBloch` = 3·Σ D(z) over the roots of z³ − z² + 1 with Im z > 0 (one root, z ≈ 0.87744 + 0.74486 i, 3D(z) = 2.828122088…, checked with mpmath to 25 digits). The one-root count and Vol(5₂) = 3D(z) are cited (Neumann–Zagier; SnapPea), not proved in Lean.
+- Found while checking the corpus first: the older carriers `QOU.Archimedean.SingleVolumeIrrational` and `BorelZagierQOU` (`HyperbolicVolumeTranscendence.lean`) use decimal literals for Vol(4₁) and Vol(5₂). Decimals are rational, so both classes are false by construction (`QOU/Audit/OldVolumeCarriersRefuted.lean`). `HyperbolicVolumeIndependence` there fails for the same reason (degree-1 relation). That module is not imported from `QOU.lean` (it pulls in `MathlibExt.ClausenFunctionMathlibFiller`, which clashes with the QOU copy), so the refutation file is standalone.
+
+## Not done
 - Quantum-universality refutation (n = 2) is argued here, not in Lean (needs SU(4) non-commutativity and closure lemmas).
 - The colocated `shell-closure-nf-term-count.lean` still has `instance canonical` (the compiled copy under `lean/QOU/Observations/` already has `def`).

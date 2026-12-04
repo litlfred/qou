@@ -1,0 +1,946 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1411.7824v1",
+ "source": {
+  "file": "arxiv-1411.7824v1.pdf",
+  "sha256": "80d75f0092ae4a1afa9ed02875de82db16eaad675165f95452a2ec659ec24e03",
+  "bytes": 317428,
+  "pages": 25,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1411.7824",
+   "version": "1",
+   "primary_class": "math.QA",
+   "stamp_date": "28 Nov 2014"
+  },
+  "doi": null,
+  "title": "QUANTIZED COORDINATE RINGS, PBW-TYPE BASES AND q-BOSON ALGEBRAS",
+  "authors_raw": "YOSHIHISA SAITO",
+  "title_lines": [
+   "QUANTIZED COORDINATE RINGS, PBW-TYPE BASES AND",
+   "q-BOSON ALGEBRAS"
+  ],
+  "abstract": "In [KOY], Kuniba, Okado and Yamada proved that the transitio n matrix of PBW-type bases of the positive-half of the quantized univ ersal enveloping algebra Uq(g) coincides with a matrix coe\ufb03cients of the intertwiner betw een certain irreducible modules over the quantized coordinate ring Aq(g) introduced by Soibelman [S]. In the present article, we give a new proof of their result, by using representation theory of the q-boson algebra, and the Drinfeld paring of Uq(g).",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20180812095508-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "QUANTIZED COORDINATE RINGS, PBW-TYPE BASES AND q-BOSON ALGEBRAS",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "QUANTIZED COORDINATE RINGS, PBW-TYPE BASES AND q-BOSON ALGEBRAS",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "1.1.",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "1.2.",
+   "page": 1,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "1.3.",
+   "page": 2,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 3,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Basic notations",
+   "page": 3,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Quantized universal enveloping algebras",
+   "page": 3,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Braid group actions on quantized enveloping algebras",
+   "page": 4,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "PBW-type bases",
+   "page": 5,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "The q-boson algebras",
+   "page": 6,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 1,
+   "title": "Quantized coordinate rings",
+   "page": 6,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Definition of quantized coordinate rings",
+   "page": 6,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "RTT relations I",
+   "page": 7,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Mutually commutative families",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 2,
+   "title": "RTT relations II",
+   "page": 9,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Other mutually commutative families",
+   "page": 10,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Generalized q-boson algebras",
+   "page": 10,
+   "source": "outline",
+   "number": "3.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "Tensor product modules over Aq",
+   "page": 12,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Fock modules",
+   "page": 12,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Tensor product modules",
+   "page": 13,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "KOY theorem",
+   "page": 15,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "Drinfeld paring",
+   "page": 16,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Definition",
+   "page": 16,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Reconstruction of ( , )D",
+   "page": 18,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "A proof of Theorem 4.3.2",
+   "page": 20,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "A pairing between Fi and Uq-",
+   "page": 20,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "The case of sl2",
+   "page": 20,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "A proof of Theorem 4.3.2",
+   "page": 22,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 25,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 605,
+   "n_words": 92,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-001-11",
+   "number": null,
+   "title": "1.1.",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 2127,
+   "n_words": 396,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-002-12",
+   "number": null,
+   "title": "1.2.",
+   "level": 2,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1522,
+   "n_words": 294,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-003-13",
+   "number": null,
+   "title": "1.3.",
+   "level": 2,
+   "page_start": 2,
+   "page_end": 3,
+   "n_chars": 2651,
+   "n_words": 487,
+   "label_start": "2",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-004-2-preliminaries",
+   "number": "2",
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-005-21-basic-notations",
+   "number": "2.1",
+   "title": "Basic notations",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 884,
+   "n_words": 190,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-006-22-quantized-universal-enveloping-algebras",
+   "number": "2.2",
+   "title": "Quantized universal enveloping algebras",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 2648,
+   "n_words": 622,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-007-23-braid-group-actions-on-quantized-enveloping-a",
+   "number": "2.3",
+   "title": "Braid group actions on quantized enveloping algebras",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 1062,
+   "n_words": 239,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-008-24-pbw-type-bases",
+   "number": "2.4",
+   "title": "PBW-type bases",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 2432,
+   "n_words": 593,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-009-25-the-q-boson-algebras",
+   "number": "2.5",
+   "title": "The q-boson algebras",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1844,
+   "n_words": 393,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-010-3-quantized-coordinate-rings",
+   "number": "3",
+   "title": "Quantized coordinate rings",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-011-31-definition-of-quantized-coordinate-rings",
+   "number": "3.1",
+   "title": "Definition of quantized coordinate rings",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1324,
+   "n_words": 264,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-012-32-rtt-relations-i",
+   "number": "3.2",
+   "title": "RTT relations I",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1558,
+   "n_words": 328,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-013-33-mutually-commutative-families",
+   "number": "3.3",
+   "title": "Mutually commutative families",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2501,
+   "n_words": 509,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-014-34-rtt-relations-ii",
+   "number": "3.4",
+   "title": "RTT relations II",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2256,
+   "n_words": 450,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-015-35-other-mutually-commutative-families",
+   "number": "3.5",
+   "title": "Other mutually commutative families",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 10,
+   "n_chars": 700,
+   "n_words": 139,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-016-36-generalized-q-boson-algebras",
+   "number": "3.6",
+   "title": "Generalized q-boson algebras",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 4442,
+   "n_words": 974,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-017-4-tensor-product-modules-over-aq",
+   "number": "4",
+   "title": "Tensor product modules over Aq",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "12",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-018-41-fock-modules",
+   "number": "4.1",
+   "title": "Fock modules",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1283,
+   "n_words": 256,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-019-42-tensor-product-modules",
+   "number": "4.2",
+   "title": "Tensor product modules",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 5344,
+   "n_words": 1132,
+   "label_start": "13",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-020-43-koy-theorem",
+   "number": "4.3",
+   "title": "KOY theorem",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 1633,
+   "n_words": 343,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-021-5-drinfeld-paring",
+   "number": "5",
+   "title": "Drinfeld paring",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 120,
+   "n_words": 25,
+   "label_start": "16",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-022-51-definition",
+   "number": "5.1",
+   "title": "Definition",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 18,
+   "n_chars": 4530,
+   "n_words": 1025,
+   "label_start": "16",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-023-52-reconstruction-of-d",
+   "number": "5.2",
+   "title": "Reconstruction of ( , )D",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 20,
+   "n_chars": 2178,
+   "n_words": 480,
+   "label_start": "18",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-024-6-a-proof-of-theorem-432",
+   "number": "6",
+   "title": "A proof of Theorem 4.3.2",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 20,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "20",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-025-61-a-pairing-between-fi-and-uq",
+   "number": "6.1",
+   "title": "A pairing between Fi and Uq-",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 20,
+   "n_chars": 992,
+   "n_words": 236,
+   "label_start": "20",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-026-62-the-case-of-sl2",
+   "number": "6.2",
+   "title": "The case of sl2",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 4081,
+   "n_words": 915,
+   "label_start": "20",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-027-63-a-proof-of-theorem-432",
+   "number": "6.3",
+   "title": "A proof of Theorem 4.3.2",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 4075,
+   "n_words": 1040,
+   "label_start": "22",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-028-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 25,
+   "page_end": 25,
+   "n_chars": 2231,
+   "n_words": 355,
+   "label_start": "25",
+   "label_end": "25"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 29,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 30,
+  "chars_total": 55023,
+  "furniture_lines_stripped": 0
+ }
+}

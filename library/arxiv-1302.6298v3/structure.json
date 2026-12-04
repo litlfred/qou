@@ -1,0 +1,827 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1302.6298v3",
+ "source": {
+  "file": "arxiv-1302.6298v3.pdf",
+  "sha256": "ea50f3161eece08cfa27656697cc1bd0e576b9da9ff85b4f189469bdb399d347",
+  "bytes": 583848,
+  "pages": 23,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-04T16:44:21Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1302.6298",
+   "version": "3",
+   "primary_class": "math.QA",
+   "stamp_date": "19 Jul 2013"
+  },
+  "doi": "10.3842/SIGMA.2013.049",
+  "title": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions \u22c6",
+  "authors_raw": "Atsuo KUNIBA \u2020, Masato OKADO \u2021 and Yasuhiko YAMADA \u00a7",
+  "title_lines": [
+   "A Common Structure in PBW Bases",
+   "of the Nilpotent Subalgebra of Uq(g)",
+   "and Quantized Algebra of Functions \u22c6"
+  ],
+  "abstract": "For a finite-dimensional simple Lie algebra g, let U + q (g) be the positive part of the quantized universal enveloping algebra, andAq(g) be the quantized algebra of functions. We show that the transition matrix of the PBW bases ofU + q (g) coincides with the intertwiner between the irreducible Aq(g)-modules labeled by two different reduced expressions of the longest element of the Weyl group of g. This generalizes the earlier result by Sergeev on A2 related to the tetrahedron equation and endows a new representation theoretical interpretation with the recent solution to the 3D reflection equation for C2. Our proof is based on a realization of U + q (g) in a quotient ring of Aq(g).",
+  "docinfo": {
+   "Author": "",
+   "CreationDate": "D:20211130043233Z",
+   "Creator": "LaTeX with hyperref package",
+   "Producer": "pdfTeX-1.40.12",
+   "Title": ""
+  },
+  "title_raw": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions \u22c6",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "A Common Structure in PBW Bases of the Nilpotent Subalgebra of Uq(g) and Quantized Algebra of Functions \u22c6",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Quantized enveloping algebra Uq(g)",
+   "page": 3,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "Definition",
+   "page": 3,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 2,
+   "title": "PBW basis",
+   "page": 3,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Quantized algebra of functions Aq(g)",
+   "page": 4,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Definition",
+   "page": 4,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Right quotient ring Aq(g)S",
+   "page": 6,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Realization by generators and relations",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "An-1 case",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "Cn case",
+   "page": 8,
+   "source": "outline",
+   "number": "3.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "G2 case",
+   "page": 9,
+   "source": "outline",
+   "number": "3.3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 1,
+   "title": "Representations of Aq(g)",
+   "page": 9,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "General remarks",
+   "page": 9,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "A2 case",
+   "page": 10,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "C2 case",
+   "page": 11,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 2,
+   "title": "G2 case",
+   "page": 12,
+   "source": "outline",
+   "number": "4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Main theorem",
+   "page": 13,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Definitions of AB and AB",
+   "page": 14,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Proof of Theorem 5 for rank 2 cases",
+   "page": 14,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "14"
+  },
+  {
+   "level": 2,
+   "title": "Explicit formulae for rank 2 cases: Proof of Proposition 2",
+   "page": 16,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 3,
+   "title": "A2 case",
+   "page": 16,
+   "source": "outline",
+   "number": "5.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 3,
+   "title": "C2 case",
+   "page": 17,
+   "source": "outline",
+   "number": "5.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "G2 case",
+   "page": 18,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 21,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1796,
+   "n_words": 265,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 4791,
+   "n_words": 822,
+   "label_start": null,
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-21-definition",
+   "number": "2.1",
+   "title": "Definition",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1071,
+   "n_words": 191,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-002-2-quantized-enveloping-algebra-uqg",
+   "number": "2",
+   "title": "Quantized enveloping algebra Uq(g)",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 1028,
+   "n_words": 188,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-003-22-pbw-basis",
+   "number": "2.2",
+   "title": "PBW basis",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 4,
+   "n_chars": 1353,
+   "n_words": 272,
+   "label_start": "3",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-3-quantized-algebra-of-functions-aqg",
+   "number": "3",
+   "title": "Quantized algebra of functions Aq(g)",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-005-31-definition",
+   "number": "3.1",
+   "title": "Definition",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 6,
+   "n_chars": 3681,
+   "n_words": 685,
+   "label_start": "4",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-006-32-right-quotient-ring-aqgs",
+   "number": "3.2",
+   "title": "Right quotient ring Aq(g)S",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 4362,
+   "n_words": 823,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-33-realization-by-generators-and-relations",
+   "number": "3.3",
+   "title": "Realization by generators and relations",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 1629,
+   "n_words": 286,
+   "label_start": "8",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-332-cn-case",
+   "number": "3.3.2",
+   "title": "Cn case",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 785,
+   "n_words": 152,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-009-333-g2-case",
+   "number": "3.3.3",
+   "title": "G2 case",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 747,
+   "n_words": 137,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-010-4-representations-of-aqg",
+   "number": "4",
+   "title": "Representations of Aq(g)",
+   "level": 1,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-011-41-general-remarks",
+   "number": "4.1",
+   "title": "General remarks",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2660,
+   "n_words": 453,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-012-42-a2-case",
+   "number": "4.2",
+   "title": "A2 case",
+   "level": 2,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1874,
+   "n_words": 355,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-013-43-c2-case",
+   "number": "4.3",
+   "title": "C2 case",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 1885,
+   "n_words": 379,
+   "label_start": "11",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-014-44-g2-case",
+   "number": "4.4",
+   "title": "G2 case",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 2503,
+   "n_words": 510,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-015-5-main-theorem",
+   "number": "5",
+   "title": "Main theorem",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 142,
+   "n_words": 30,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-016-51-definitions-of-ab-and-ab",
+   "number": "5.1",
+   "title": "Definitions of AB and AB",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 14,
+   "n_chars": 1083,
+   "n_words": 225,
+   "label_start": "14",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-017-52-proof-of-theorem-5-for-rank-2-cases",
+   "number": "5.2",
+   "title": "Proof of Theorem 5 for rank 2 cases",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 16,
+   "n_chars": 2895,
+   "n_words": 634,
+   "label_start": "14",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-018-53-explicit-formulae-for-rank-2-cases-proof-of-p",
+   "number": "5.3",
+   "title": "Explicit formulae for rank 2 cases: Proof of Proposition 2",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 828,
+   "n_words": 160,
+   "label_start": "16",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-019-531-a2-case",
+   "number": "5.3.1",
+   "title": "A2 case",
+   "level": 3,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 2757,
+   "n_words": 558,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-020-532-c2-case",
+   "number": "5.3.2",
+   "title": "C2 case",
+   "level": 3,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 761,
+   "n_words": 128,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-021-54-g2-case",
+   "number": "5.4",
+   "title": "G2 case",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 21,
+   "n_chars": 6493,
+   "n_words": 1292,
+   "label_start": "18",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-022-6-discussion",
+   "number": "6",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 3517,
+   "n_words": 716,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-023-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 3845,
+   "n_words": 565,
+   "label_start": "22",
+   "label_end": "23"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 25,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 25,
+  "chars_total": 52486,
+  "furniture_lines_stripped": 0
+ }
+}

@@ -1,10 +1,9 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Commute
 import Mathlib.Tactic.LinearCombination
 
 /-!
@@ -16,7 +15,8 @@ potential and the stationary balance `Q = E − V`).
 
 This file states the discrete, volume-free form of the quantum pressure. The data are a
 finite vertex type `V`, edge weights `κ : V → V → K`, and an amplitude `a : V → K` over an
-arbitrary field `K`. No metric, volume, density per unit volume, manifold, `ℝ` or `q₀`
+arbitrary commutative ring `K` (`x⁻¹`, `a / b` read as `Ring.inverse x`, `a * Ring.inverse b`;
+over a field these are the usual inverse and quotient, and `x ≠ 0` becomes `IsUnit x`). No metric, volume, density per unit volume, manifold, `ℝ` or `q₀`
 enters. With the Laplacian `(Δa)_A = Σ_B κ_AB (a_B − a_A)` the quantum pressure is
 
   `Q_A(a) := −(Δa)_A / a_A = −Σ_B κ_AB (a_B/a_A − 1)`,
@@ -27,7 +27,7 @@ a function of the edge ratios `a_B/a_A` only. Its gradient is the edge cochain
 What is proved (sorry-free):
 
 * `qp_eq_ratio` — `Q` depends only on the ratios `a_B/a_A`.
-* `qp_smul` — scale invariance `Q(c·a) = Q(a)` for `c ≠ 0`.
+* `qp_smul` — scale invariance `Q(c·a) = Q(a)` for `c` a unit.
 * `qp_boxProd` — additivity on the Cartesian product graph with the product amplitude:
   `Q_{(A,A')}(a ⊗ b) = Q_A(a) + Q_{A'}(b)`.
 * `two_mul_sum_sq_qp` — the Fisher / Dirichlet identity
@@ -54,7 +54,7 @@ namespace QOU.FluidDynamics.DiscreteQuantumPressure
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 section Graph
 
@@ -64,43 +64,46 @@ variable {V : Type*} [Fintype V]
 def lap (κ : V → V → K) (a : V → K) (A : V) : K := ∑ B, κ A B * (a B - a A)
 
 /-- Discrete quantum pressure `Q_A = −(Δa)_A / a_A`. -/
-def qp (κ : V → V → K) (a : V → K) (A : V) : K := -(lap κ a A) / a A
+noncomputable def qp (κ : V → V → K) (a : V → K) (A : V) : K :=
+  -(lap κ a A) * Ring.inverse (a A)
 
 /-- `Q_A` is a function of the edge ratios `a_B / a_A` alone. -/
-theorem qp_eq_ratio (κ : V → V → K) (a : V → K) (A : V) (hA : a A ≠ 0) :
-    qp κ a A = -∑ B, κ A B * (a B / a A - 1) := by
+theorem qp_eq_ratio (κ : V → V → K) (a : V → K) (A : V) (hA : IsUnit (a A)) :
+    qp κ a A = -∑ B, κ A B * (a B * Ring.inverse (a A) - 1) := by
+  have h1 : a A * Ring.inverse (a A) = 1 := Ring.mul_inverse_cancel _ hA
   unfold qp lap
-  rw [neg_div, Finset.sum_div]
+  rw [neg_mul, Finset.sum_mul]
   congr 1
   refine Finset.sum_congr rfl fun B _ => ?_
-  rw [mul_div_assoc, sub_div, div_self hA]
+  linear_combination (-κ A B) * h1
 
 /-- Scale invariance: rescaling the amplitude by `c ≠ 0` leaves the pressure unchanged. -/
-theorem qp_smul (κ : V → V → K) (a : V → K) (c : K) (hc : c ≠ 0) (A : V) :
+theorem qp_smul (κ : V → V → K) (a : V → K) (c : K) (hc : IsUnit c) (A : V) :
     qp κ (fun B => c * a B) A = qp κ a A := by
   unfold qp lap
   have h : ∑ B, κ A B * (c * a B - c * a A) = c * ∑ B, κ A B * (a B - a A) := by
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun B _ => by ring
-  rw [h]
-  by_cases ha : a A = 0
-  · simp [ha]
-  · rw [neg_div, neg_div, mul_div_mul_left _ _ hc]
+  have h1 : c * Ring.inverse c = 1 := Ring.mul_inverse_cancel _ hc
+  rw [h, Ring.mul_inverse_rev]
+  linear_combination (-(∑ B, κ A B * (a B - a A)) * Ring.inverse (a A)) * h1
 
 /-- Bohm's stationary balance: if the amplitude satisfies `−Δa + V a = E a` at `A`, the
 quantum pressure there is `E − V_A`, so the quantum force cancels the force of `V`. -/
 theorem qp_eq_of_stationary (κ : V → V → K) (a : V → K) (Vp : V → K) (E : K) (A : V)
-    (hA : a A ≠ 0) (h : -lap κ a A + Vp A * a A = E * a A) :
+    (hA : IsUnit (a A)) (h : -lap κ a A + Vp A * a A = E * a A) :
     qp κ a A = E - Vp A := by
   unfold qp
+  have h1 : a A * Ring.inverse (a A) = 1 := Ring.mul_inverse_cancel _ hA
   have h' : -lap κ a A = (E - Vp A) * a A := by linear_combination h
-  rw [h', mul_div_assoc, div_self hA, mul_one]
+  rw [h']
+  linear_combination (E - Vp A) * h1
 
 /-- Fisher / Dirichlet identity: for a symmetric `κ` and a nowhere-zero amplitude,
 `2 Σ_A a_A² Q_A = Σ_A Σ_B κ_AB (a_A − a_B)²`. Over an ordered field with `κ ≥ 0` the
 right side is `≥ 0`. -/
 theorem two_mul_sum_sq_qp (κ : V → V → K) (hsym : ∀ A B, κ A B = κ B A) (a : V → K)
-    (ha : ∀ A, a A ≠ 0) :
+    (ha : ∀ A, IsUnit (a A)) :
     2 * ∑ A, a A ^ 2 * qp κ a A = ∑ A, ∑ B, κ A B * (a A - a B) ^ 2 := by
   have hL : ∀ A, a A * lap κ a A = ∑ B, κ A B * (a A * (a B - a A)) := by
     intro A
@@ -110,8 +113,8 @@ theorem two_mul_sum_sq_qp (κ : V → V → K) (hsym : ∀ A B, κ A B = κ B A)
   have h1 : ∀ A, a A ^ 2 * qp κ a A = -(a A * lap κ a A) := by
     intro A
     unfold qp
-    calc a A ^ 2 * (-(lap κ a A) / a A) = -(a A * lap κ a A) * (a A / a A) := by ring
-      _ = -(a A * lap κ a A) := by rw [div_self (ha A), mul_one]
+    have e : a A * Ring.inverse (a A) = 1 := Ring.mul_inverse_cancel _ (ha A)
+    linear_combination (-(a A * lap κ a A)) * e
   have hswap : ∑ A, ∑ B, κ A B * (a A * (a B - a A)) =
       ∑ A, ∑ B, κ A B * (a B * (a A - a B)) := by
     rw [Finset.sum_comm]
@@ -130,7 +133,7 @@ theorem two_mul_sum_sq_qp (κ : V → V → K) (hsym : ∀ A B, κ A B = κ B A)
 /-- Fusion graph: if the edge weights are the multiplicities `N_AB` of `− ⊗ X` and the
 amplitude is a quantum dimension, multiplicativity `Σ_B N_AB d_B = d_X d_A` makes the
 pressure `Q_A = deg(A) − d_X`. -/
-theorem qp_fusion (N : V → V → K) (d : V → K) (dX : K) (A : V) (hA : d A ≠ 0)
+theorem qp_fusion (N : V → V → K) (d : V → K) (dX : K) (A : V) (hA : IsUnit (d A))
     (hmult : ∑ B, N A B * d B = dX * d A) :
     qp N d A = (∑ B, N A B) - dX := by
   unfold qp lap
@@ -138,7 +141,9 @@ theorem qp_fusion (N : V → V → K) (d : V → K) (dX : K) (A : V) (hA : d A �
     simp_rw [mul_sub]
     rw [Finset.sum_sub_distrib, hmult, Finset.sum_mul]
   have h' : -(dX * d A - (∑ B, N A B) * d A) = ((∑ B, N A B) - dX) * d A := by ring
-  rw [h, h', mul_div_assoc, div_self hA, mul_one]
+  have e : d A * Ring.inverse (d A) = 1 := Ring.mul_inverse_cancel _ hA
+  rw [h, h']
+  linear_combination ((∑ B, N A B) - dX) * e
 
 end Graph
 
@@ -165,12 +170,14 @@ theorem lap_boxProd (κ : V → V → K) (μ : W → W → K) (a : V → K) (b :
 
 /-- Additivity: on `G □ H` with the product amplitude, the pressures add. -/
 theorem qp_boxProd (κ : V → V → K) (μ : W → W → K) (a : V → K) (b : W → K)
-    (A : V) (A' : W) (hA : a A ≠ 0) (hA' : b A' ≠ 0) :
+    (A : V) (A' : W) (hA : IsUnit (a A)) (hA' : IsUnit (b A')) :
     qp (boxProd κ μ) (fun p => a p.1 * b p.2) (A, A') = qp κ a A + qp μ b A' := by
+  have e1 : a A * Ring.inverse (a A) = 1 := Ring.mul_inverse_cancel _ hA
+  have e2 : b A' * Ring.inverse (b A') = 1 := Ring.mul_inverse_cancel _ hA'
   unfold qp
-  rw [lap_boxProd]
-  field_simp
-  ring
+  rw [lap_boxProd, Ring.mul_inverse_rev]
+  linear_combination (-(lap κ a A) * Ring.inverse (a A)) * e2 +
+    (-(lap μ b A') * Ring.inverse (b A')) * e1
 
 end Product
 
@@ -179,19 +186,22 @@ section Sl2
 /-- Bulk vertex of a chain whose amplitude obeys `d_{n} + d_{n+2} = t·d_{n+1}` (for
 `U_q(sl₂)` with `X` the fundamental, `t = [2]_q = d_X`): the pressure at `n + 1` is
 `2 − t`. -/
-theorem qp_chain_bulk (d : ℕ → K) (t : K) (n : ℕ) (hd : d (n + 1) ≠ 0)
+theorem qp_chain_bulk (d : ℕ → K) (t : K) (n : ℕ) (hd : IsUnit (d (n + 1)))
     (hrec : d n + d (n + 2) = t * d (n + 1)) :
-    -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) / d (n + 1) = 2 - t := by
+    -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) * Ring.inverse (d (n + 1)) = 2 - t := by
   have h : -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) = (2 - t) * d (n + 1) := by
     linear_combination -hrec
-  rw [h, mul_div_assoc, div_self hd, mul_one]
+  have e : d (n + 1) * Ring.inverse (d (n + 1)) = 1 := Ring.mul_inverse_cancel _ hd
+  rw [h]
+  linear_combination (2 - t) * e
 
 /-- With `q = s²`, the bulk pressure `2 − [2]_q = 2 − (q + q⁻¹)` is `−(s − s⁻¹)²`, minus the
 square of the balanced step `s − s⁻¹ = q^{1/2} − q^{−1/2}`. -/
-theorem two_sub_qtwo (s : K) (hs : s ≠ 0) :
-    2 - (s ^ 2 + (s ^ 2)⁻¹) = -(s - s⁻¹) ^ 2 := by
-  field_simp
-  ring
+theorem two_sub_qtwo (s : K) (hs : IsUnit s) :
+    2 - (s ^ 2 + Ring.inverse (s ^ 2)) = -(s - Ring.inverse s) ^ 2 := by
+  have e : s * Ring.inverse s = 1 := Ring.mul_inverse_cancel _ hs
+  rw [← Ring.inverse_pow]
+  linear_combination (-2 : K) * e
 
 end Sl2
 
@@ -205,13 +215,13 @@ def lapOn (s : Finset V) (κ : V → V → K) (a : V → K) (A : V) : K :=
 
 /-- Star–mesh (one-vertex Kron) elimination of `v`: the new weight between `A` and `B` is
 `κ_AB + κ_Av κ_vB / D_v`, with `D_v = Σ_C κ_vC`. -/
-def starMesh (κ : V → V → K) (v : V) : V → V → K :=
-  fun A B => κ A B + κ A v * κ v B / ∑ C, κ v C
+noncomputable def starMesh (κ : V → V → K) (v : V) : V → V → K :=
+  fun A B => κ A B + κ A v * κ v B * Ring.inverse (∑ C, κ v C)
 
 /-- If the amplitude has zero Laplacian at `v` (no current injected there), eliminating `v`
 by star–mesh leaves the Laplacian at every other vertex unchanged. -/
 theorem lapOn_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v v = 0)
-    (hD : ∑ C, κ v C ≠ 0) (hharm : lap κ a v = 0) :
+    (hD : IsUnit (∑ C, κ v C)) (hharm : lap κ a v = 0) :
     lapOn (Finset.univ.erase v) (starMesh κ v) a A = lap κ a A := by
   set D := ∑ C, κ v C with hDdef
   have hv : ∑ B, κ v B * (a B - a A) = D * (a v - a A) := by
@@ -226,20 +236,20 @@ theorem lapOn_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v 
   have hv' : ∑ B ∈ Finset.univ.erase v, κ v B * (a B - a A) = D * (a v - a A) := by
     rw [← hv, ← Finset.add_sum_erase _ _ (Finset.mem_univ v), hvv, zero_mul, zero_add]
   unfold lapOn starMesh lap
-  have hsplit : ∑ B ∈ Finset.univ.erase v, (κ A B + κ A v * κ v B / D) * (a B - a A) =
+  have hsplit : ∑ B ∈ Finset.univ.erase v, (κ A B + κ A v * κ v B * Ring.inverse D) * (a B - a A) =
       ∑ B ∈ Finset.univ.erase v, κ A B * (a B - a A) +
-        κ A v / D * ∑ B ∈ Finset.univ.erase v, κ v B * (a B - a A) := by
+        κ A v * Ring.inverse D * ∑ B ∈ Finset.univ.erase v, κ v B * (a B - a A) := by
     rw [Finset.mul_sum, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun B _ => by ring
+  have e : D * Ring.inverse D = 1 := Ring.mul_inverse_cancel _ hD
   rw [hsplit, hv', ← Finset.add_sum_erase _ _ (Finset.mem_univ v)]
-  field_simp
-  ring
+  linear_combination (κ A v * (a v - a A)) * e
 
 /-- Consequently the quantum pressure at every vertex other than `v` is unchanged by
 eliminating a zero-pressure vertex `v`. -/
 theorem qp_starMesh (κ : V → V → K) (a : V → K) (v A : V) (hvv : κ v v = 0)
-    (hD : ∑ C, κ v C ≠ 0) (hharm : lap κ a v = 0) :
-    -(lapOn (Finset.univ.erase v) (starMesh κ v) a A) / a A = qp κ a A := by
+    (hD : IsUnit (∑ C, κ v C)) (hharm : lap κ a v = 0) :
+    -(lapOn (Finset.univ.erase v) (starMesh κ v) a A) * Ring.inverse (a A) = qp κ a A := by
   rw [lapOn_starMesh κ a v A hvv hD hharm]
   rfl
 
@@ -261,24 +271,26 @@ up-eigenvector at `A` with eigenvalue `c`, rescaling level `n` by `g n` changes 
 pressure at `A` only through the level ratio `g (n+1) / g n`. So the level offset of
 the pressure is a normalisation choice, not an invariant of the tower. -/
 theorem qp_levelGauge (κ : V → V → K) (a : V → K) (lvl : V → ℕ) (g : ℕ → K) (c : K)
-    (A : V) (hgr : ∀ B, κ A B ≠ 0 → lvl B = lvl A + 1) (hA : a A ≠ 0)
-    (hg : g (lvl A) ≠ 0) (heig : ∑ B, κ A B * a B = c * a A) :
-    qp κ (fun B => g (lvl B) * a B) A = (∑ B, κ A B) - g (lvl A + 1) / g (lvl A) * c := by
-  refine qp_fusion κ _ _ A (mul_ne_zero hg hA) ?_
+    (A : V) (hgr : ∀ B, κ A B ≠ 0 → lvl B = lvl A + 1) (hA : IsUnit (a A))
+    (hg : IsUnit (g (lvl A))) (heig : ∑ B, κ A B * a B = c * a A) :
+    qp κ (fun B => g (lvl B) * a B) A =
+      (∑ B, κ A B) - g (lvl A + 1) * Ring.inverse (g (lvl A)) * c := by
+  refine qp_fusion κ _ _ A (hg.mul hA) ?_
   have hB : ∀ B, κ A B * (g (lvl B) * a B) = g (lvl A + 1) * (κ A B * a B) := by
     intro B
     by_cases h : κ A B = 0
     · simp [h]
     · rw [hgr B h]; ring
+  have e : g (lvl A) * Ring.inverse (g (lvl A)) = 1 := Ring.mul_inverse_cancel _ hg
   simp_rw [hB]
   rw [← Finset.mul_sum, heig]
-  field_simp
+  linear_combination (-(g (lvl A + 1) * c * a A)) * e
 
 /-- **Intra-level force.** For two vertices sharing an up-eigenvalue `c` (two diagrams
 of one level), the quantum force `Q B - Q A` is the difference of their up-degrees:
 it depends on neither the eigenvalue nor the amplitude. -/
 theorem qp_force_eq_deg_sub (κ : V → V → K) (a : V → K) (c : K) (A B : V)
-    (hA : a A ≠ 0) (hB : a B ≠ 0)
+    (hA : IsUnit (a A)) (hB : IsUnit (a B))
     (heA : ∑ C, κ A C * a C = c * a A) (heB : ∑ C, κ B C * a C = c * a B) :
     qp κ a B - qp κ a A = (∑ C, κ B C) - (∑ C, κ A C) := by
   rw [qp_fusion κ a c B hB heB, qp_fusion κ a c A hA heA]; ring
@@ -290,7 +302,7 @@ degree difference minus `c - c'`. For Markov weights (`c = 1`) and standard
 dimensions (`c' = 1`) on the Young lattice the degree difference is
 `#addable - #removable = 1`, so the two pressures carry the same force. -/
 theorem qp_up_sub_down (κ : V → V → K) (ω f : V → K) (c c' : K) (A : V)
-    (hω : ω A ≠ 0) (hf : f A ≠ 0)
+    (hω : IsUnit (ω A)) (hf : IsUnit (f A))
     (hup : ∑ B, κ A B * ω B = c * ω A) (hdn : ∑ B, κ B A * f B = c' * f A) :
     qp κ ω A - qp (fun X Y => κ Y X) f A
       = ((∑ B, κ A B) - (∑ B, κ B A)) - (c - c') := by
