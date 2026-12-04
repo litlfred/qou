@@ -23,3 +23,9 @@ Sub-epic P1.AEM of PROGRAM: L2 at 1 ppQ (mass and binding accuracy) (work-plan r
 
 ## Claim reset 2026-11-22
 In-progress only through an untouched batch PR / no live branch (applicability review, thread "Coordinate the L2 1-ppQ derivation plan"; plan doc /mnt/project-files/l2-1ppq-coordination/). Reset to todo under the stalled-claim policy; nothing in the work was judged. Re-claim if you pick it up.
+
+## 2026-12-04 — α_EM chain and meson leg (thread "Derive the α_EM chain and meson leg", PR litlfred/qou#11619)
+
+- Canonical form: settled by owner card 2026-12-04 16:53Z (Form C is the conjecture, Form B its one-loop truncation; Seifert and Witten CS arms retired to labelled backups). The uncited `AlphaEmGluonOctetConjecture` class is gone from main. For qou-aemx: recommend completion once #11619 merges.
+- The m_K/m_π row uses the Form B cubic (not the Witten tower its text claimed); Form C would move it by −3.5e-5 ppb. Its +51.43 ppb is entirely the (3,4) pair and the EM addend (qou-mk34, qou-mkem).
+- New Lean `QOU/EightfoldWay/ParabolicPairFamily.lean`: α tree and meson core are P_N = [N]_q[N+1]_q at N = 9 and N = 3; all-N Clebsch–Gordan count and parabolic index proved over a comm ring; each selection is one integer. Audit `docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md`.
