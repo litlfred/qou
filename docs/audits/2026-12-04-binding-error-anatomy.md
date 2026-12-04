@@ -182,3 +182,28 @@ missing factor in the bond weight `b_pair` would look like. The light band is a 
 problem (it is overbound and wants less). Matching 1.29 to a nearby constant would be
 numerology and is not done here; the bond weight's open piece is the Peter–Weyl shell weight
 `q^{2−k}` in `q·M₁(q⁻¹)` (2026-12-02 review P3), which has no derivation on record.
+
+## Target 1: the shell factor in the bond weight (coordinator 2026-12-04)
+
+**Literature and corpus.** `prop:spectral-loop-current-scale-bridge` derives the shell sum
+`S₂(x) = Σ_{k≥1} k² x^{k−1} = (1+x)/(1−x)³` exactly (vacuum mode drops out, linear ladder,
+geometric weights `x^{k−1}`), and lists three geometric candidates: `M₁(q⁻¹)`, `q·M₁(q⁻¹)` and
+`M₁(q⁻²)`. The Peter–Weyl reading (`k² = dim` of the spin-`j` block of `L²(SU(2))`) is the
+2026-12-02 review's P3. The weight `x = q⁻¹` and the prefactor `q` have no derivation on record.
+
+**How the production factor was chosen.** `QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean`
+§3 encloses the deuteron prediction over AME for two of the candidates: `q·M₁(q⁻¹)·b₁(²H)` gives
+1.007–1.009 and `M₁(q⁻¹)·b₁(²H)` gives 0.907–0.909. Production uses `q·M₁`, the one that lands
+on ²H. Between candidates that differ by the factor `q`, that is a selection against a measured
+value (the deuteron), not a derivation. I flag it; I do not change it.
+
+**Consequence for the 1.29.** The bond weight is effectively normalised on the two-body system.
+Above A = 16 the strong part is short by a near-constant 1.25–1.31. So the bulk is missing
+binding beyond a ²H-normalised pairwise bond, which is the corpus's open extensive (super-pairwise)
+term (`qou-brng`; AGENTS.md "extensive-term frontier"). It is not a shell-weight effect: the
+recorded candidates move the bond by `q` (1.11) or by a factor of about 8 (`M₁(q⁻²)`), and any
+alternative chosen because it gives 1.29 would be a fit.
+
+**Status.** Scope-(a) negative for "the shell factor closes the bulk deficit". The derivable
+question that remains is the weight `x = q⁻¹` and the prefactor from first principles; until then
+the bond scale should be labelled as deuteron-selected wherever it is quoted.
