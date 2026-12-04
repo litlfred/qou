@@ -369,4 +369,98 @@ theorem refined_equal_blocks (q qi cp cn : R) (hq : q * qi = 1) :
   rw [trace_V3B_eq_V3A q qi hq, chi21]
   ring
 
+/-! ## 6. C2 transport: the weight-space traces of `V^k` are `1 + χ_std(V^k)` for every `k`
+
+C2 (`NucleonElementsAreGammaGammaBase`) needs the reading-3 selection, proved on the Hoefsmit
+`H₃` blocks (`GammaGammaSelectionAllK.frobeniusSelected_all_eq_borromean`: the selected word is
+`vertexPow 3`), transported to the weight-space matrices. The selection criterion reads only the
+sign of the standard-block character `χ_std(V^k)`, the trace of `V^k` in any 2-dimensional
+representation where `V` has trace `t = −1 − h²` and determinant `1` (`2 cos θ = −1 − h²` in the
+corpus). Here: on both weight spaces, `V` satisfies `(V − 1)(V² − tV + 1) = 0`
+(`VA_cubic`, `VB_cubic`), hence `tr V^k = 1 + C_k(t)` for **every** `k`, with `C_k` the
+Chebyshev-type sequence `C₀ = 2`, `C₁ = t`, `C_(k+2) = t·C_(k+1) − C_k` (`trace_VA_pow`,
+`trace_VB_pow`). So the feasibility predicate `0 ≤ χ_std(V^k)` is the same predicate as
+`1 ≤ tr_{W_p}(V^k)` and as `1 ≤ tr_{W_n}(V^k)`, with no bound on `k`, and the selected element on
+each weight space is `V³` (`V3A`, `V3B`). What C2 still needs beyond this is the reading that the
+nucleon element *is* the selected word (ruled, reading 3), not a transport step.
+-/
+
+/-- The standard-block character of `V^k`: `C₀ = 2`, `C₁ = t`, `C_(k+2) = t·C_(k+1) − C_k`. -/
+def chebC (t : R) : ℕ → R
+  | 0 => 2
+  | 1 => t
+  | k + 2 => t * chebC t (k + 1) - chebC t k
+
+/-- `V` on `W_p` satisfies `(V − 1)(V² − tV + 1) = 0`, `t = −1 − (q − qi)²`. -/
+theorem VA_cubic (q qi : R) (hq : q * qi = 1) :
+    VA q qi * VA q qi * VA q qi =
+      ((-1 - (q - qi) ^ 2) + 1) • (VA q qi * VA q qi) - ((-1 - (q - qi) ^ 2) + 1) • VA q qi + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [VA, Ap1, Ap2Inv, Matrix.mul_apply, Fin.sum_univ_three, Matrix.add_apply,
+      Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply]
+  all_goals (first | ring1 | linear_combination (1) * hq | linear_combination (q^2 - 2*q*qi + qi^2) * hq | linear_combination (q^3 - 2*q^2*qi + q*qi^2) * hq | linear_combination (q^2*qi - 2*q*qi^2 + qi^3) * hq | linear_combination (q^3*qi - 3*q^2*qi^2 + 3*q*qi^3 - qi^4 + 1) * hq | linear_combination (-q^4 + 3*q^3*qi - 3*q^2*qi^2 + q*qi^3 + 1) * hq | linear_combination (-(1)) * hq | linear_combination (-(q^2 - 2*q*qi + qi^2)) * hq | linear_combination (-(q^3 - 2*q^2*qi + q*qi^2)) * hq | linear_combination (-(q^2*qi - 2*q*qi^2 + qi^3)) * hq | linear_combination (-(q^3*qi - 3*q^2*qi^2 + 3*q*qi^3 - qi^4 + 1)) * hq | linear_combination (-(-q^4 + 3*q^3*qi - 3*q^2*qi^2 + q*qi^3 + 1)) * hq)
+
+/-- `V` on `W_n` satisfies the same cubic. -/
+theorem VB_cubic (q qi : R) (hq : q * qi = 1) :
+    VB q qi * VB q qi * VB q qi =
+      ((-1 - (q - qi) ^ 2) + 1) • (VB q qi * VB q qi) - ((-1 - (q - qi) ^ 2) + 1) • VB q qi + 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [VB, Bn1, Bn2Inv, Matrix.mul_apply, Fin.sum_univ_three, Matrix.add_apply,
+      Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply]
+  all_goals (first | ring1 | linear_combination (1) * hq | linear_combination (-(1)) * hq)
+
+/-- A matrix satisfying the cubic has traces `1 + C_k(t)` once they match for `k = 0, 1, 2`. -/
+theorem trace_pow_of_cubic (t : R) (X : Matrix (Fin 3) (Fin 3) R)
+    (hX : X * X * X = (t + 1) • (X * X) - (t + 1) • X + 1)
+    (h0 : trace (1 : Matrix (Fin 3) (Fin 3) R) = 1 + chebC t 0)
+    (h1 : trace X = 1 + chebC t 1) (h2 : trace (X * X) = 1 + chebC t 2) (k : ℕ) :
+    trace (X ^ k) = 1 + chebC t k := by
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    match k with
+    | 0 => simpa using h0
+    | 1 => simpa using h1
+    | 2 => simpa [pow_two] using h2
+    | k + 3 =>
+      have hrec : X ^ (k + 3) = (t + 1) • X ^ (k + 2) - (t + 1) • X ^ (k + 1) + X ^ k := by
+        have e3 : X ^ (k + 3) = X ^ k * (X * X * X) := by
+          rw [pow_add, pow_succ, pow_two, mul_assoc]
+        have e2 : X ^ (k + 2) = X ^ k * (X * X) := by rw [pow_add, pow_two]
+        have e1 : X ^ (k + 1) = X ^ k * X := pow_succ X k
+        rw [e3, e2, e1, hX, Matrix.mul_add, Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_smul,
+          mul_one]
+      rw [hrec, Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul,
+        ih (k + 2) (by omega), ih (k + 1) (by omega), ih k (by omega)]
+      simp only [chebC, smul_eq_mul]
+      ring
+
+/-- **`tr_{W_p}(V^k) = 1 + χ_std(V^k)` for every `k`.** -/
+theorem trace_VA_pow (q qi : R) (hq : q * qi = 1) (k : ℕ) :
+    trace (VA q qi ^ k) = 1 + chebC (-1 - (q - qi) ^ 2) k := by
+  apply trace_pow_of_cubic _ _ (VA_cubic q qi hq)
+  · simp [chebC]; ring
+  · simp [chebC, VA, Ap1, Ap2Inv, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+    (first | ring1 | linear_combination hq | linear_combination -hq | linear_combination 2 * hq | linear_combination -2 * hq)
+  · simp [chebC, VA, Ap1, Ap2Inv, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+    (first | ring1 | linear_combination (2*q^2 - 4*q*qi + 2*qi^2) * hq | linear_combination (-(2*q^2 - 4*q*qi + 2*qi^2)) * hq)
+
+/-- **`tr_{W_n}(V^k) = 1 + χ_std(V^k)` for every `k`.** -/
+theorem trace_VB_pow (q qi : R) (hq : q * qi = 1) (k : ℕ) :
+    trace (VB q qi ^ k) = 1 + chebC (-1 - (q - qi) ^ 2) k := by
+  apply trace_pow_of_cubic _ _ (VB_cubic q qi hq)
+  · simp [chebC]; ring
+  · simp [chebC, VB, Bn1, Bn2Inv, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+    (first | ring1 | linear_combination hq | linear_combination -hq | linear_combination 2 * hq | linear_combination -2 * hq)
+  · simp [chebC, VB, Bn1, Bn2Inv, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
+    (first | ring1 | linear_combination (0) * hq | linear_combination (-(0)) * hq)
+
+/-- The selected element `vertexPow 3` evaluates to `V³` on each weight space. -/
+theorem V3A_eq_pow (q qi : R) : V3A q qi = VA q qi ^ 3 := by
+  simp [V3A, pow_succ, mul_assoc]
+
+theorem V3B_eq_pow (q qi : R) : V3B q qi = VB q qi ^ 3 := by
+  simp [V3B, pow_succ, mul_assoc]
+
 end QOU.QBeta.FlavourC1LabelledTrace

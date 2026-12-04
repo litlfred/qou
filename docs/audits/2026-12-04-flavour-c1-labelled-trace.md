@@ -110,6 +110,8 @@ axiom, no `ℝ`, no `field_simp`, no measured value. Polynomial identities use
 | 5 | `CartanRefinedLabelledDecay` (class, no instance) | Named choice: decay functional = refined labelled mass(n) − mass(p) |
 | 5 | `cartanRefined_eq_colour_C1`, `cartanRefined_C1` | Under the class, `ε = F·C1`; with `F = 1` exactly C1 |
 | 5 | `refined_equal_blocks` | Any Cartan-refined functional on `V³` is `(c_n·qi − c_p·q)(χ₍₃₎ + χ₍₂,₁₎)`: equal block weights |
+| 6 | `VA_cubic`, `VB_cubic` | On both weight spaces `V` satisfies `(V − 1)(V² − tV + 1) = 0`, `t = −1 − h²` |
+| 6 | `trace_VA_pow`, `trace_VB_pow`, `V3A_eq_pow` | `tr_{W_p}(V^k) = tr_{W_n}(V^k) = 1 + C_k(t)` for every `k` (`C₀ = 2`, `C₁ = t`, Chebyshev recursion) |
 
 Verification: `lean -DautoImplicit=false -s 65536` exits 0 on the restored cache (cone built
 with `scripts/lean-direct-cone.sh`); `#print axioms` on thirteen main declarations gives
@@ -124,6 +126,17 @@ nucleon sectors are the q-permutation module `M^{(2,1)}`. The coefficients come 
 which are p/n-blind, so the functional is `F·C1`. Within span`{EF, FE}`, the only Cartan
 element (up to scale) is `EF − FE = [E,F]`. So the `[E,F]` shape is forced by "the insertion is
 Cartan". What stays underived is input (ii): that the decay functional is a difference of masses.
+
+### C2 transport (§6)
+
+The reading-3 selection (`frobeniusSelected_all_eq_borromean`, all `k`) reads only the sign of
+`χ_std(V^k)`, the trace of `V^k` in a 2-dimensional block where `V` has trace `t = −1 − h²` and
+determinant `1`. On both weight spaces `tr V^k = 1 + C_k(t)` for every `k`, with `C_k` that
+character. So the feasibility predicate transports to `1 ≤ tr_{W_p}(V^k)` (equivalently
+`tr_{W_n}`) with no bound on `k`, and the selected element on each weight space is `V³ = VA³`,
+`VB³`. This removes the `k ≤ 10` transport step named in `NucleonElementsAreGammaGammaBase`'s
+docstring. What C2 still asserts is the reading itself, that the nucleon element is the selected
+word (reading 3, ruled). C3 (`E₀`) is untouched here.
 
 ## 7. Status for front G
 
