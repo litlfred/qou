@@ -54,4 +54,48 @@ theorem kernel_of_not_conjecture (h : ¬ Fig8PeriodConjecture) :
   obtain ⟨p, hp, hne⟩ := h
   exact ⟨p, hne, hp⟩
 
+/-! ## The complex-volume split: area/CS sector = `ker D₂`, volume sector = `f₂`
+
+`Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2` (classical: `Re Li₂(e^{iθ}) = π²/6 − θ(2π − θ)/4`,
+`Im Li₂(e^{iθ}) = Cl₂(θ)`, `Vol(4₁) = 2·Cl₂(π/3)`; cited, not re-proved here). Its two real
+components are the periods of two elements of weight two, one in each sector. -/
+
+/-- The Chern–Simons (area) sector of weight two: pure `L²`, no new primitive. -/
+theorem D₂_li2m_eq_zero_iff (c r : ℚ) : D₂ (li2m c r) = 0 ↔ c = 0 := by
+  rw [D₂_li2m]
+  constructor
+  · intro h; exact (MvPolynomial.C_eq_zero).mp h
+  · rintro rfl; simp
+
+/-- Motivic real part of `Li₂(ζ₆)`: `(1/36)·L²`. -/
+noncomputable def li2Zeta6Re : MotAlg := li2m 0 (1 / 36)
+
+/-- Motivic imaginary part of `Li₂(ζ₆)`: `(1/2)·f₂`. -/
+noncomputable def li2Zeta6Im : MotAlg := li2m (1 / 2) 0
+
+theorem per_li2Zeta6Re : per li2Zeta6Re = Real.pi ^ 2 / 36 := by
+  rw [li2Zeta6Re, per_li2m]; push_cast; ring
+
+theorem per_li2Zeta6Im : per li2Zeta6Im = QOU.Knot.FigureEightVolume.VOL_4_1 / 2 := by
+  rw [li2Zeta6Im, per_li2m]; push_cast; ring
+
+/-- The real part sits in the area/CS sector (`D₂ = 0`). -/
+theorem D₂_li2Zeta6Re : D₂ li2Zeta6Re = 0 := (D₂_li2m_eq_zero_iff 0 _).2 rfl
+
+/-- The imaginary part carries the new primitive (`D₂ = 1/2`). -/
+theorem D₂_li2Zeta6Im : D₂ li2Zeta6Im = MvPolynomial.C (1 / 2 : ℚ) := D₂_li2m _ _
+
+/-- **Under the conjecture, a period in `ℚ·π²` is pure area/CS.** If `per ξ = r·π²` then
+`D₂ ξ = 0`: no volume enters. (A Chern–Simons-type number, defined mod `π²`, therefore carries
+no `f₂` content.) -/
+theorem D₂_eq_zero_of_per_eq_rat_pi_sq (h : Fig8PeriodConjecture) {ξ : MotAlg} {r : ℚ}
+    (he : per ξ = (r : ℝ) * Real.pi ^ 2) : D₂ ξ = 0 := by
+  have h2 : per ξ = per (li2m 0 r) := by rw [he, per_li2m]; push_cast; ring
+  rw [D₂_eq_of_per_eq h h2, D₂_li2m]; simp
+
+/-- The area/CS sector has period in `ℚ·π²` (unconditional; the converse is
+`D₂_eq_zero_of_per_eq_rat_pi_sq`, under the conjecture). -/
+theorem per_li2m_of_c_zero (r : ℚ) : per (li2m 0 r) = (r : ℝ) * Real.pi ^ 2 := by
+  rw [per_li2m]; push_cast; ring
+
 end QOU.Archimedean.Fig8Motive
