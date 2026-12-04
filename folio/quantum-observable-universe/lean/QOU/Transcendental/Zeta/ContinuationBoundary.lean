@@ -29,7 +29,7 @@ its analytic inputs and its algebra.
   continuation: the Hasse sum is entire and agrees with `(1 − 2^{1−s}) ζ(s)` on `Re s > 1`.
 
 Everything else is algebra: the binomial shift recurrence
-`Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)` (`delta_succ_sub_one`) moves the one strip
+`Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)` (`QOU.Core.NewtonDifferenceStep.newtonDiff_succ_natMul`) moves the one strip
 estimate to every `s`, at the cost of a polynomial factor `(n+1)^i`, which the weight `2^{−n}`
 absorbs. The values at `s = −m` are finite sums, with no analysis at all
 (`hasSum_hasse_neg_nat`).
@@ -90,7 +90,16 @@ theorem norm_delta_sub_nat_le {t : ℂ} (ht : 0 < t.re) (i n : ℕ) :
   induction i generalizing n with
   | zero => simpa using I.strip_bound ht n
   | succ i ih =>
-    have := norm_delta_sub_one_le (t := t - i) (C := 2 ^ i * I.B t) ih n
+    have := QOU.Core.NewtonDifferenceStep.size_newtonDiff_succ_natMul_le (R := ℂ) (S := ℝ)
+      (fun z => ‖z‖) (fun _ => norm_nonneg _) (fun a b => norm_sub_le a b)
+      (fun m a => le_of_eq (by dsimp only; rw [norm_mul, Complex.norm_natCast]))
+      (f := fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i))) (C := 2 ^ i * I.B t) ih n
+    have hf : (fun k : ℕ => ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-(t - i))) =
+        fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i - 1)) := funext fun k => by
+      rw [show -(t - i - 1) = 1 + -(t - i) by ring, Complex.cpow_add _ _ (by norm_cast),
+        Complex.cpow_one]
+    rw [hf] at this
+    change ‖delta n (t - i - 1)‖ ≤ _ at this
     rw [show t - ((i + 1 : ℕ) : ℂ) = t - i - 1 by push_cast; ring, pow_succ]
     linarith
 
