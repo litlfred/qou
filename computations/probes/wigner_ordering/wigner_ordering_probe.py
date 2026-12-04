@@ -20,6 +20,8 @@ import mpmath as mp
 from sympy import Rational, N as symN
 from sympy.physics.quantum.cg import CG
 
+from qou_substrate.witness import atomic_write_json
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 mp.mp.dps = 40
@@ -352,5 +354,5 @@ chk("W4 model weights: every sector's ground has f_max weight >= 0.9 and f_max =
 
 out["checks"] = checks
 out["n_pass"] = sum(1 for c in checks if c[1])
-(HERE / "wigner-ordering.result.json").write_text(json.dumps(out, indent=1))
+atomic_write_json(HERE / "wigner-ordering.result.json", out)
 print(f"{out['n_pass']}/{len(checks)} pass")
