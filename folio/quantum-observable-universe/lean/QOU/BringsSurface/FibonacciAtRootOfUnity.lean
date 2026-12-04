@@ -159,6 +159,24 @@ theorem fib_pentagon_of_primitive_five {ζ : K} (h : IsPrimitiveRoot ζ 5) :
   field_simp
   linear_combination -1 * hg
 
+/-- **Link to `pentad_fibonacci`**: `[3]⁻¹ = ζ + ζ⁴` for the same `ζ`, so the solution
+`A = [3]⁻¹` here is the solution `A = ζ + ζ⁴` of `DegreeFiveForcing.pentad_fibonacci`. -/
+theorem qdim3_inv {ζ : K} (h : IsPrimitiveRoot ζ 5) : (qdim3 ζ)⁻¹ = ζ + ζ ^ 4 := by
+  have h5 : ζ ^ 5 = 1 := h.pow_eq_one
+  have hinv : ζ⁻¹ = ζ ^ 4 :=
+    inv_eq_of_mul_eq_one_right (by rw [← pow_succ']; exact h5)
+  -- `[3] ([3] − 1) = [3]² − [3] = 1`
+  have hd : qdim3 ζ * (qdim3 ζ - 1) = 1 := by linear_combination qdim3_golden h
+  rw [inv_eq_of_mul_eq_one_right hd]
+  unfold qdim3
+  rw [hinv]; ring
+
+/-- `fib_pentagon_of_primitive_five` and `pentad_fibonacci` give the same pentagon solution. -/
+theorem fib_pentagon_of_primitive_five_eq_pentad {ζ : K} (h : IsPrimitiveRoot ζ 5) :
+    FibPentagon (qdim3 ζ)⁻¹ 1 (qdim3 ζ)⁻¹ (-(qdim3 ζ)⁻¹) 1 ↔
+      FibPentagon (ζ + ζ ^ 4) 1 (ζ + ζ ^ 4) (-(ζ + ζ ^ 4)) 1 := by
+  rw [qdim3_inv h]
+
 /-- The same statement as Mac Lane's pentagon on all `2⁹` label choices. -/
 theorem isPentagon_of_primitive_five {ζ : K} (h : IsPrimitiveRoot ζ 5) :
     IsPentagon (fibF (qdim3 ζ)⁻¹ 1 (qdim3 ζ)⁻¹ (-(qdim3 ζ)⁻¹) 1) :=
