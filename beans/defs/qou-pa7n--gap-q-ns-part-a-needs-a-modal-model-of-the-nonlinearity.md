@@ -7,7 +7,7 @@ priority: normal
 tags:
     - needs-owner
 created_at: 2026-11-27T18:05:00Z
-updated_at: 2026-12-04T16:41:15Z
+updated_at: 2026-12-04T16:59:27Z
 parent: qou-a3n3
 ---
 
@@ -62,3 +62,5 @@ Parent `qou-innq` -> `qou-a3n3`. The old parent `qou-innq` is a task; its parent
 2026-12-04: PR #11356. Scales now PROVED in Lean (q_ns_qlegendre_scales, no logs): window n^2 delta/24 <= nu*lambda <= 24 n^2 delta; rho_s of exact order ((s+1)delta)^-2; coupling of order one exactly while delta*2^k is (s+1 ~ k/delta). Chain model (q_ns_chain_cut_flux): cut balance, one-way flux for nonnegative transfers, non-infinitesimal shallow loss forces non-infinitesimal flux into the window. Part A OPEN: shallow loss and transfer signs along a solution unproved.
 
 2026-12-04: PR #11367 eigenvalue cut (q_ns_eigenvalue_cut.lean, sorry-free). Role coeff lambda_k-lambda_m-lambda_n (#11364): at most one gainer per triad, top by eigenvalue and by index; deep never feeds shallow gains across any eigenvalue cut; gain forces m^2+n^2<576k^2 (kdelta<=1/2). Assumes triple products >=0 (numerical only). Gamma is dissipative budget, not advection. Part A OPEN.
+
+2026-12-04: PR #11378 audit. Blocking lemma for the eigenvalue-cut gain rule: h(p_k p_m p_n) >= 0 (nonnegative linearisation of zeta-monic little q-Legendre). Exact-rational check: 0/146 negative zeta-monic (55/146 negative x-monic); corpus jacobiPoly is positive multiple of zeta-monic for q^2>1. Askey criterion fails (negative diagonal coeffs). Proof route = q-CG tensor decomposition (Koornwinder), not in corpus. Part A OPEN.
