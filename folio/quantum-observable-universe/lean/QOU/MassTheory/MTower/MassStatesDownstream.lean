@@ -158,7 +158,9 @@ variable {K : Type*} [Field K]
 theorem colour_weight_is_qdim_ratio (q : K) (hq : q ≠ 0) (hd : q - q⁻¹ ≠ 0) (k : ℕ) :
     qi (q + q⁻¹) (k + 1) / qi (q + q⁻¹) 2 ^ k =
       ((q ^ (k + 1) - (q ^ (k + 1))⁻¹) / (q - q⁻¹)) / (q + q⁻¹) ^ k := by
-  rw [qdim_bridge q hq hd (k + 1), (qi_vals (q + q⁻¹)).2.2.1]
+  have hb := qdim_bridge (Units.mk0 q hq) (isUnit_iff_ne_zero.mpr (by simpa using hd)) (k + 1)
+  simp only [Units.val_inv_eq_inv_val, Units.val_mk0, Ring.inverse_eq_inv'] at hb
+  rw [hb, (qi_vals (q + q⁻¹)).2.2.1, inv_pow, div_eq_mul_inv _ (q - q⁻¹)]
 
 /-- **Level independence.** The normalised Markov value of `P_k ⊗ 1` (one more strand) equals that
 of `P_k`: `qdim(V_k) δ / δ^{k+1} = qdim(V_k)/δ^k`. -/
