@@ -374,3 +374,31 @@ question never arises on it.
    would make radial weight 1 a theorem. That is a core-definition change.
 4. *Accept the fibre line.* Then a₀ = q/(4π) and μ₁ = q/(8π), which changes downstream
    compute. That is a core change.
+
+### All four routes explored (Carl 2:59 PM "explore alll"; card ~19:59Z: separate routes)
+
+1. **Separate routes (adopted by owner card).** `QOU/MassTheory/PerLoopMeasureBettiRoute.lean`:
+   b₁ = 2 − χ = 8 comes from the tiling, so μ₁ = 1/(p·b₁) = 1/(8p) (`bettiMeasure_eq`). The flat
+   heat route gives the same value (`routes_agree`), and the two coincide iff g = 4
+   (`agree_iff_genus_four`). The fibre-line heat value q/(8p) agrees with the Betti value iff
+   q = 1 (`fibreLine_agree_iff`). μ₁ no longer depends on the plane, and compute is unchanged.
+2. **J-symmetric Dirac: not a core change.** `DiracHorizontalVerticalWeights`: the corpus
+   D_∇ is defined on A with one Reeb derivation and has **no radial direction**. Its two cone
+   extensions, `coneDiracH` (radial weight q⁻¹) and `coneDiracJ` (radial weight 1, J-symmetric),
+   both restrict to D_∇ (`cone_extensions_restrict`) and differ by ħ_q∇_R
+   (`cone_extensions_diff`). So the earlier "contradiction" came from an unstated choice of
+   extension. The corpus does not fix the radial weight, and choosing `coneDiracJ` would be a
+   new cone definition, not a change to `def:categorical-dirac-operator`.
+3. **Let Φ decide.** `QOU/Transcendental/MassTheory/PerLoopPlaneFromPhi.lean` (no instance of
+   `GermPeriodShare` added). If Φ holds, μ₁ is the Betti value, and the plane's angle is the
+   Reeb circle, then the radial weight is 1 (`radial_weight_of_phi`). The fibre line then
+   forces q = 1 (`fibreLine_refuted_by_phi`). So for q ≠ 1, at most two of {Φ, the Betti route,
+   the fibre line} hold. **Φ plus the adopted Betti route selects the Reeb plane and
+   `coneDiracJ`.**
+4. **Accept the fibre line.** a₀ = q/(4π) and μ₁ = q/(8π). That is incompatible with the
+   adopted Betti route (item 1) and, for q ≠ 1, with Φ plus the Betti route (item 3).
+   Downstream it would rewire H, c₂, three Lean consumers and 16 paper blocks. The compute
+   impact (probe, information only) is +469 ppb.
+
+**Consistent picture:** Betti route (adopted) + Reeb plane + J-symmetric cone extension. Φ
+remains the only open input linking it to the heat kernel. Nothing is wired.

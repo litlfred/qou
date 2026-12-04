@@ -2722,3 +2722,4 @@ import QOU.Core.QWalkDoobTransform
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute
+import QOU.Transcendental.MassTheory.PerLoopPlaneFromPhi
