@@ -8,7 +8,7 @@ tags:
     - mathlib-gap
     - bring-foundations
 created_at: 2026-11-27T22:05:07Z
-updated_at: 2026-12-03T22:56:10Z
+updated_at: 2026-12-04T00:53:44Z
 parent: qou-6qbv
 blocking:
     - qou-yslf
@@ -30,3 +30,6 @@ Regular-map case done: S5RegularMapTorus.no_S5_regular_map_on_torus (sorry-free,
 2026-12-03: step (ii) combinatorial Riemann-Hurwitz proved, CombinatorialRiemannHurwitz.lean (PR #11143, 298c77364). Steps (i) voltage converse and (iii) planar product-one remain.
 
 2026-12-03: step (i) voltage converse proved, MathlibExt/VoltageRecover.lean (0a802d6f3, PR #11143). Only step (iii) planar product-one relation remains.
+
+
+2026-12-04: hMono proved for S5 voltage hypermaps (PR #11159, dc632bd3d): S5HypermapGenus.egv_of_planar_genus_one and s5_voltage_least_genus_four (4 <= g modulo hTorus). Remaining: hTorus (no unbranched genus-1 S5 cover of a genus-1 base; needs abelian holonomy). Keep open.
