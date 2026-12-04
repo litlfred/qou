@@ -101,6 +101,7 @@ import QOU.Transcendental.Bridges.Exponential.Exp
 import QOU.Transcendental.Bridges.Exponential.Trig
 import QOU.Core.OddPowerStep
 import QOU.Core.QGammaStep
+import QOU.Core.QGammaAtlas
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.Pi
