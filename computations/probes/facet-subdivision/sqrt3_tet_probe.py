@@ -37,8 +37,11 @@ def run(qv, centre):
         sh = [v for v in f if v in g]
         if len(sh) != 2: continue
         for v in sh:
+            # In triangle (v, P_f, P_g) the weight on leg v-P_f is the cotangent of the angle at P_g, which is
+            # opposite that leg (length a_vf). Corrected 2026-12-04 (issue #11170): this line used a_vg for the
+            # leg v-P_f, i.e. the two leg weights were swapped, which made the q-barycentre mesh look negative at q = 2.
             a_fg, a_vf, a_vg = d[(f, g)], d[(v, f)], d[(v, g)]
-            for key, opp, o1, o2 in [(('P', f, g), a_fg, a_vf, a_vg), (('v', v, f), a_vg, a_fg, a_vf), (('v', v, g), a_vf, a_fg, a_vg)]:
+            for key, opp, o1, o2 in [(('P', f, g), a_fg, a_vf, a_vg), (('v', v, f), a_vf, a_fg, a_vg), (('v', v, g), a_vg, a_fg, a_vf)]:
                 W[key] = W.get(key, 0) + cotan(opp, o1, o2)/2
     neg = {str(k): mp.nstr(w, 8) for k, w in W.items() if w <= 0}
     return min(W.values()), len(W), neg
