@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 12.2,
+  "output_sha256": "a1837db9496a6ddcccea77cd250cca6ab70d429b9103214664910d8e994b47a8",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:124  mom_one  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:126  mom_zero  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:128  mom_two  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsGeneral.lean:130  mom_three  (proof is `simp`/`unfold` over local def(s): mom)\n  folio/quantum-observable-universe/lean/QOU/Observations/RydbergContentLadder.lean:157  knLevel_one  (proof is `simp`/`unfold` over local def(s): knLevel, qHalfInt)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:257  singPart_eq_zero_of_vol_zero  (proof is `simp`/`unfold` over local def(s): singPart)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:265  eval_eq_wAlg_of_vol_zero  (proof is `simp`/`unfold` over local def(s): eval)\n  folio/quantum-observable-universe/lean/QOU/Observations/InhomogeneousLeptonLoopResolvent.lean:385  reidemeisterDisc41_eq_wCoord  (proof is `simp`/`unfold` over local def(s): reidemeisterDisc41, wCoord)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCollatz.lean:539  skein_divisibility  (proof is `simp`/`unfold` over local def(s): qi3)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCollatz.lean:543  contraction_gap  (proof is `simp`/`unfold` over local def(s): qi3)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCollatz.lean:547  coprime  (proof is `simp`/`unfold` over local def(s): qi3)\n  folio/quantum-observable-universe/lean/QOU/Observations/QCollatz.lean:553  fundamental_odd_step  (proof is `simp`/`unfold` over local def(s): qi3)\n  folio/quantum-observable-universe/lean/QOU/Observations/LeptonMassAtI.lean:63  P_mul_P  (proof is `simp`/`unfold` over local def(s): P)\n  ... and 5035 more",
+  "counts": {
+    "warn": 1
+  }
+}

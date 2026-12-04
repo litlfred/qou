@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "constant-def-under-axiom",
+  "title": "A `def` that discards its argument under an axiom",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-constant-def-under-axiom-audit.py",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 1.1,
+  "output_sha256": "1894276013343418963562c1d51963238f87dcd198a89ff5827ad2f2823c9104",
+  "output_head": "selftest: PASS (flagged ['widget'])\nroot: folio/quantum-observable-universe/lean/QOU\nconstant-bodied argument-discarding defs: 28\naxioms: 0\nflagged: 0",
+  "counts": {
+    "pass": 1
+  }
+}
