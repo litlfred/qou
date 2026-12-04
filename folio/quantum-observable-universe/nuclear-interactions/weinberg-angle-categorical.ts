@@ -21,6 +21,7 @@ export default conjecture({
   ],
   uses: ["def:coulomb-charge", "rem:flavor-charge-assignments"],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE (definition), negative result. cos θ_W, sin θ_W are *defined* (\":=\"), with a square root that does not exist in a general ring R. The .md's own evaluation gives cot θ_W = q⁻⁴ ≈ 0.659 against 1.82, and proposes adjusting multiplicities until it matches, which would be a fit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",
       date: "2026-11-22",

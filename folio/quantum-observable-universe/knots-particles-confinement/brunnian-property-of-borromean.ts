@@ -14,6 +14,7 @@ export default proposition({
   ],
   cites: ["kawauchi1996", "dgkmsv2009"],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: KNOWN-THEOREM. Borromean rings are Brunnian (classical; Kawauchi 1996). The .md contains a complete braid-level proof. Lean \"proof\" projects the claim from a `LinkEquivalence` class field (self-assuming).", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-11-29",
