@@ -348,3 +348,54 @@ unbinds the deuteron, driven entirely by high colours. **Verdict: the bar dagger
 structurally but fails the binding sign; N23 stays a named choice.** The remaining route is
 the Elrifai–Morton super summit set average (finite, conjugation-invariant, keeps the herm
 dagger and Cauchy–Schwarz). No card: nothing to adopt.
+
+## N23 route 2: the super summit set (Elrifai–Morton)
+
+Literature first. Garside (*The braid group and other groups*, Quart. J. Math. 20, 1969)
+gives the left normal form Δ^p A₁⋯A_r; Elrifai–Morton (*Algorithms for positive braids*,
+Quart. J. Math. 45, 1994) define the super summit set SSS(W), the finite set of conjugates of
+minimal canonical length, reach it by cycling and decycling, and show it is connected under
+conjugation by simple elements. Franco–González-Meneses (*Conjugacy problem for braid groups
+and Garside groups*, J. Algebra 266, 2003) give the minimal-simple-element closure; Gebhardt
+(*A new approach to the conjugacy problem in Garside groups*, J. Algebra 292, 2005) the ultra
+summit set USS ⊆ SSS; Gebhardt–González-Meneses (*Cyclic sliding*, J. Symb. Comp. 45, 2010)
+the sliding-circuit set SC ⊆ USS. SSS(W) depends only on the conjugacy class, so any
+function averaged over it is a class invariant. Word reversal is an anti-automorphism of Bₙ,
+so the herm chart is a function of the braid element (not of the word spelling); only
+conjugation moves it.
+
+Code: `computations/probes/meson_electron/garside_sss.py` (exact: normal form, cycling,
+decycling, SSS by BFS over all n! simple conjugators; every representative checked against
+the Burau matrix at t = 3/7 and against the traces of its first n powers) and
+`n23_sss_probe.py` (fusion engine at q₀, herm chart on each SSS representative).
+
+Scope: only the G cell is made of braid letters. The P-cell words (p, n) contain the letter
+s − h/2, which is a Hecke-algebra element, not a braid, so the SSS route does not apply to
+them. The scored ruled-trace row uses cell G.
+
+| piece | strands | production word in SSS? | SSS = USS = SC size | herm M over SSS (K = 6) |
+|---|---|---|---|---|
+| G = (σ₀σ₁⁻¹)³ | 3 | yes (inf −3, sup 3) | 4 | −0.755203 on all 4 (= production) |
+| bond.G | 4 | no (production has inf −4, sup 4; SSS has inf −3, sup 3) | 12 | three values, 4 each: −0.940196, −0.987720, −0.993106; production −0.916087 |
+
+At K = 6: b(G) = +0.16088 (production) against +0.21847 (SSS average). At K = 7 and K = 8 the bond term is unchanged to 7 digits (0.1608838 production, 0.2184712 SSS; the high colours cancel between G and bond.G), so b(G) has converged; the earlier K = 20 production value is 0.1609. A K = 20 SSS run did not finish in 30 minutes and was stopped; it is not needed for the verdict. Output: `computations/probes/meson_electron/n23_sss_probe.K8.out.txt`.
+
+**Verdict (shadow, nothing scored).** The SSS average is conjugation-invariant, keeps the herm
+dagger and Cauchy–Schwarz (every x_k ≤ 1), and keeps the G cell bound, raising b(G) by about a
+third. It does **not** close N23 outright: the herm chart is not constant on SSS(bond.G) (three
+values, and SSS = USS = SC here, so no smaller canonical set picks one), so the route replaces
+"fixed presentation" by "uniform weight on the super summit set". That is still a named choice,
+but a canonical one (the counting measure on a class invariant) rather than a word. Adopting it
+changes the production chart, so it is the owner's call.
+
+## N24/N25: the sign pair
+
+Corpus first. F12e (`docs/audits/2026-12-01-mtower-f12e-stokes-orientation-s2.md`) shows by the
+Jacobi triple product that the orientation x ↦ 1/x acts as f ↦ Θ − f with Θ ≥ 0 a Gaussian
+term, so modulo Θ the orientation N25 is the overall sign of f, the same kind of bit as N24.
+The product of the two signs is the sign of every binding at once, and that sign is the
+owner's stretch ruling (2026-12-01 ~00:24Z, `owner-rulings.md` row 492; Lean
+`TowerRatioSign.lean`). Nothing derived in the corpus fixes it, and fixing it from the
+measured sign of the deuteron binding would be a fit. **Result: no narrowing.** The pair stays
+grouped; its content is one sign bit (the stretch ruling) plus one Θ bit (whether the Gaussian
+term enters, which decides boundedness). Merging the rows would relabel, not remove, a choice.
