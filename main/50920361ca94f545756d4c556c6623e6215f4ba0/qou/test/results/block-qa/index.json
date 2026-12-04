@@ -1,0 +1,1 @@
+{"$schema": "qou-block-qa-index/v1", "commit": "75c84af34ed3464d9bdef58eb9e06f37ce24cd24", "families": {"proof-lean": "Narrative proof <-> Lean", "proof-integrity": "Proof integrity", "statement": "Statement and proof wall", "one-voice": "One voice", "exposition": "Exposition (Milnor)", "q-usage": "q usage", "glossary": "Glossary and Lean links", "other": "Other"}, "blocks": {}}

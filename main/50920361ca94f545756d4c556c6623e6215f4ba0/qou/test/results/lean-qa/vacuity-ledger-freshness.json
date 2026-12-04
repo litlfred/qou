@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger-freshness",
+  "title": "Ledger verdicts not older than the file they judge",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-vacuity-ledger-freshness-audit.py --strict",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 0.4,
+  "output_sha256": "b8e9976ab3aaf1a6a23e31aab188452ff25849a9e9287a1470efd4763f2121ed",
+  "output_head": "entries                                   : 313\n  invariant holds                         : 0\n  STALE (verdict predates the sha it cites): 0\n  file_sha matches no revision of the file : 134\n  no reviewed_at (freshness uncheckable)   : 179",
+  "counts": {
+    "pass": 1
+  }
+}

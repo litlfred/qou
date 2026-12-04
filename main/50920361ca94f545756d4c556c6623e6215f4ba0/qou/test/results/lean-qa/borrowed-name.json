@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "borrowed-name",
+  "title": "Theorems named after an external result they do not prove",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-borrowed-name-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 61.7,
+  "output_sha256": "672c6877f54190999b3aa76672e8b1f3de480a3f61a8a533c1e2a4cbc11940dd",
+  "output_head": "         borrowed : Hoefsmit\n         local    : quantumTwo\n         proof cites: h2, hinv, unfold\n         stmt     : theorem quantumTwo_at_silver_ratio_squared : (quantumTwo (1 + Real.sqrt 2))^2 = 8\nadvisory folio/quantum-observable-universe/stochastic-mechanics/markov-closure-map-axiomatic.lean:88  track_C_c_3_eq_neg_two\n         borrowed : Jones, Markov\n         local    : MarkovClosureMap2Strand, TrackCReducedAxiom\n         proof cites: q\n         stmt     : theorem track_C_c_3_eq_neg_two (q : ℝ) [MarkovClosureMap2Strand] [TrackCReducedAxiom q] : MarkovClosureMap2Strand.jones_at_one 2 = -2\nadvisory folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.lean:115  qWeyl_commutation\n         borrowed : Weyl\n         local    : Lhat, Mhat\n         stmt     : theorem qWeyl_commutation (q : F) (f : F → F) : Lhat q (Mhat f) = fun m => q * Mhat (Lhat q f) m\nborrowed-name audit: 321 CRITICAL, 233 major, 2090 advisory",
+  "counts": {
+    "warn": 1
+  }
+}

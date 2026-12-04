@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "coev-routing",
+  "title": "Coev routing (non-constructive content in QOU/Transcendental/ goes through a rate, a resolution or a named [Coev] conjecture)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-27, 2026-11-30, epic qou-dk7p",
+  "command": "python3 scripts/coev-routing-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 19.2,
+  "output_sha256": "634baa55d1d6755d6401299414a9359f9a6d21713918312a8ef473dbcf58c9e1",
+  "output_head": "NEW       MassTheory/VolumeIrrationalityStatements.lean::catalanConstant  ['limit-existence']\nNEW       MassTheory/VolumeIrrationalityStatements.lean::clausenPiThird  ['limit-existence']\nNEW       MathlibExt/QPochhammerTheta.lean::jacobiTheta  ['limit-existence']\nunrouted transcendental quantities in QOU/Transcendental/: 93 (baseline 90), new 3, gone 0; [Coev] binders outside a named conjecture: 0",
+  "counts": {
+    "fail": 1
+  }
+}
