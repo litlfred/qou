@@ -645,3 +645,27 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+---
+
+## CLOSE-OUT 2026-12-04T15:57:44Z — zero consumers RE-CONFIRMED on current main
+
+Re-measured on `main` `36dceb9d9b7` (9622 commits after the finding was first recorded):
+`WenzlTowerStep` has **40 occurrences across .lean files and still zero instance-hypothesis
+positions.**
+
+🛑 **Trap for whoever re-measures this.** `grep -rn '\[WenzlTowerStep' --include=*.lean`
+returns **3 hits, and all three are false** — they are docstrings in
+`HeckeBraidedPresentationRank.lean` (:377, :386) and
+`QOU/Nuclear/TraceNondegeneracyInsufficient.lean` (:77) that **quote the grep command
+itself**. I counted them as real consumers on first pass and had to retract it within the
+same session. The detector's own documentation is inside its search space.
+
+So the decision stays the clean binary it was: **retire `WenzlTowerStep` (~7 files), or leave
+it.** Recommendation on record remains *leave it* — the five prose sites were corrected, which
+removed the harm; and the earlier case for retiring rested on a misattribution of
+`CoxeterCarrierEquiv.lean:73` (that line is about the `Set.univ`-indexed
+`QOU.IwahoriHecke.Defn.IwahoriHecke`, bean `qou-img9`, **not** this carrier) that was
+retracted.
+
+Owner decision, unchanged. Status left `todo`.
