@@ -1,0 +1,15 @@
+{
+ "KMAX": 24,
+ "MMAX": 8,
+ "prec_bits": 256,
+ "theta": "2.1198182027158950901",
+ "cos_theta": "-0.52185310426626099470",
+ "n_passing_k": 9,
+ "n_feasible": 21088,
+ "Z_box_q0": "2.9475218582891568805",
+ "Z_box_q0_rad": "[5.85e-73 +/- 1.05e-76]",
+ "pairs_needing_direct_scan": 0,
+ "endpoint_rechecks": 7506,
+ "seconds_char_tables": 2.2,
+ "seconds_states": 0.3
+}
