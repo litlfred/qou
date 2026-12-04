@@ -2,11 +2,10 @@
 # qou-b5ic
 title: 'GAP: no action of Bring''s S5/A5 on the model cone''s chirality units u'
 status: todo
-pr: 8196
 type: task
 priority: normal
 created_at: 2026-11-15T12:00:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T06:47:02Z
 parent: qou-8lxd
 ---
 
@@ -42,3 +41,5 @@ PR #7818. Stays `todo` (open, rule 13a).
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+2026-12-04 (thread Bring/SU(2), PR 11197): PARTIAL. A homomorphism from Bring's S5 to the isometries of an S^3 does exist: coordinate permutation preserves sum x_i and sum x_i^2, so S5 acts on the real fibre {sum x=0, sum x^2=1} = S^3 (whose complexification is SL(2,C)) and on Bring (Lean: onUnitSlice_perm, onBring_perm in QOU/BringsSurface/BringA4ChevalleySlice.lean, sorry-free). Even part acts as (2I x 2I')/±1, u -> g u h^{-1}, so it is two-sided, not left multiplication; odd elements reverse orientation (det = sign) and swap the two sides. STILL OPEN: the isometry from this S^3 to BringCone R = Quaternion R is a choice, and left 2I placement only follows after that choice. Does not fix u (as this bean already says). Audit docs/audits/2026-12-04-bring-su2-weyl-deformation-duality.md R9-R10.
