@@ -34,6 +34,9 @@ give a bound for every A, and if not, why not?
 
 ### Lean (sorry-free, no measured input): `QOU/MassTheory/ReceiverUnitCount.lean`
 
+lean-direct (`-DautoImplicit=false -s 65536`) exit 0 against the restored cache; `#print axioms`
+on all six declarations: propext, Classical.choice, Quot.sound only.
+
 | theorem | statement |
 |---|---|
 | `sum_choose_two_range` | complete capture: same-receiver pairs ∑_{j<A} C(j,2) = C(A,3) |
