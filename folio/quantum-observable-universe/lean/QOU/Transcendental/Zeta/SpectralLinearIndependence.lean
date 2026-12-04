@@ -56,7 +56,7 @@ Sorry-free. The named Props and the class `InghamLI` carry no instance.
 
 namespace QOU.Transcendental.Zeta.SpectralLinearIndependence
 
-open QOU.Infra.MertensConvolution QOU.Transcendental.Zeta.MertensForm
+open QOU.Infra.MertensConvolution MertensFunction QOU.Transcendental.Zeta.MertensForm
 
 /-! ## Geometric side: primes -/
 

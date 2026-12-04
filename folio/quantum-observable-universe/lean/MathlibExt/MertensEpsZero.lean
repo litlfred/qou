@@ -9,7 +9,7 @@ confused.
 * `MertensSqrtBound` (in `MathlibExt.MertensConvolutionBound`): for every `k ≥ 1`,
   `M(n)^{2k} ≤ C n^{k+1}`, i.e. `M(n) = O(n^{1/2+ε})` for every `ε > 0`. By Littlewood (1912)
   it is equivalent to the Riemann hypothesis, and it is open.
-* `MertensEpsZeroBound` (here): `M(n)^2 ≤ C n` for one constant `C`, i.e. `|M(n)| = O(√n)`.
+* `MertensEpsZeroBound` (here, namespace `MertensFunction`): `M(n)^2 ≤ C n` for one constant `C`, i.e. `|M(n)| = O(√n)`.
   This is the `ε = 0` strengthening, the bounded form of the Mertens conjecture. Ingham (1942)
   showed it fails if the ordinates of the zeros of `ζ` are `ℚ`-linearly independent, and
   Odlyzko–te Riele (1985) disproved the original Mertens conjecture `|M(n)| < √n`. Whether
@@ -19,7 +19,9 @@ Proved here: the `ε = 0` bound implies the `ε`-form. The converse is not claim
 Sorry-free, axiom-free; only `ℕ` and `ℤ`.
 -/
 
-namespace QOU.Infra.MertensConvolution
+namespace MertensFunction
+
+open QOU.Infra.MertensConvolution
 
 /-- **The `ε = 0` Mertens bound**, cleared of roots: one constant `C` with `M(n)^2 ≤ C n` for all
 `n`, i.e. `|M(n)| ≤ √C · √n`. -/
@@ -45,4 +47,4 @@ theorem MertensEpsZeroBound.mertensSqrtBound (h : MertensEpsZeroBound) : Mertens
         mul_le_mul_of_nonneg_left hn (by positivity)
     _ = ((C ^ k : ℕ) : ℤ) * (n : ℤ) ^ (k + 1) := by push_cast; ring
 
-end QOU.Infra.MertensConvolution
+end MertensFunction
