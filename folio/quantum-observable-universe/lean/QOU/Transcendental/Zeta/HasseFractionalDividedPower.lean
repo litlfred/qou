@@ -30,7 +30,7 @@ At natural index everything is algebra (`MathlibExt.HasseDividedPower`):
   the divided-power denominators, is `Γ`.
 
 **Ramanujan's master theorem, Hasse instance** (`ramanujan_hasse`). With
-`F_n(t) = e^{−t}(1 − e^{−t})^n = Σ_N φ_n(N) (−t)^N/N!` (`MathlibExt.HasseDividedPower.coeff_F`),
+`F_n(t) = e^{−t}(1 − e^{−t})^n = Σ_N φ_n(N) (−t)^N/N!` (`MathlibExt.HasseDividedPower.factorial_mul_coeff_F`),
 `∫₀^∞ t^{s−1} F_n(t) dt = Γ(s) φ̃_n(−s)` where `φ̃_n(z) = Σ_k (−1)^k C(n,k)(k+1)^z` is the
 finite exponential sum extending `φ_n`. The Γ-integral evaluates the coefficient sequence at the
 index `−s`. Proved here directly: `F_n` is a finite sum of exponentials and each
@@ -158,9 +158,9 @@ theorem delta_eq_integral_dividedPower (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
 
 /-- At `s = 1`: `Δ_n(1) = ∫₀¹ u^n du = 1/(n+1)`. -/
 theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
-  have h := QOU.Infra.HasseDividedPower.hasseTerm_one n
+  have h := HasseDividedPower.hasseTerm_one n
   have h1 := congrArg (fun q : ℚ => (q : ℂ)) h.1
-  simp only [QOU.Infra.HasseDividedPower.hasseTermOne] at h1
+  simp only [HasseDividedPower.hasseTermOne] at h1
   push_cast at h1
   rw [delta, ← h1]
   refine Finset.sum_congr rfl fun k _ => ?_
@@ -172,15 +172,15 @@ theorem delta_one (n : ℕ) : delta n 1 = 1 / ((n : ℂ) + 1) := by
 /-- **`Δ_n(−m) = φ_n(m) = (−1)^n n! S(m+1, n+1)`**: at negative integers the Hasse term is the
 coefficient sequence of `F_n`. -/
 theorem delta_neg_nat (n m : ℕ) :
-    delta n (-(m : ℂ)) = (QOU.Infra.HasseNewton.d n m : ℂ) ∧
-      (QOU.Infra.HasseNewton.d n m : ℂ) =
+    delta n (-(m : ℂ)) = (HasseNewton.d n m : ℂ) ∧
+      (HasseNewton.d n m : ℂ) =
         (-1 : ℂ) ^ n * (n.factorial : ℂ) * (Nat.stirlingSecond (m + 1) (n + 1) : ℂ) := by
   constructor
-  · rw [delta, QOU.Infra.HasseNewton.d]
+  · rw [delta, HasseNewton.d]
     push_cast
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [neg_neg, cpow_natCast]
-  · have := congrArg (fun q : ℚ => (q : ℂ)) (QOU.Infra.HasseDividedPower.d_eq_stirlingSecond n m)
+  · have := congrArg (fun q : ℚ => (q : ℂ)) (HasseDividedPower.d_eq_stirlingSecond n m)
     simpa using this
 
 /-- The finite exponential sum `φ̃_n(z) = Σ_k (−1)^k C(n,k)(k+1)^z` extending `φ_n` from `ℕ`
@@ -188,21 +188,21 @@ to `ℂ`. -/
 noncomputable def phiExt (n : ℕ) (z : ℂ) : ℂ :=
   ∑ k ∈ Finset.range (n + 1), (-1 : ℂ) ^ k * (n.choose k : ℂ) * ((k : ℂ) + 1) ^ z
 
-theorem phiExt_natCast (n m : ℕ) : phiExt n m = (QOU.Infra.HasseNewton.d n m : ℂ) := by
+theorem phiExt_natCast (n m : ℕ) : phiExt n m = (HasseNewton.d n m : ℂ) := by
   rw [← neg_neg (m : ℂ), phiExt]
   exact (delta_neg_nat n m).1
 
 /-- **Ramanujan's master theorem, Hasse instance.** `F_n(t) = e^{−t}(1 − e^{−t})^n` has Taylor
-coefficients `φ_n(N)(−1)^N/N!` (formal side, `MathlibExt.HasseDividedPower.coeff_F`), and its
+coefficients `φ_n(N)(−1)^N/N!` (formal side, `MathlibExt.HasseDividedPower.factorial_mul_coeff_F`), and its
 Mellin transform is `Γ(s) φ̃_n(−s)` for `Re s > 0`. Proved directly: `F_n` is a finite sum of
 exponentials (`kernel_expand`) and `∫ t^{s−1} e^{−(k+1)t} dt = Γ(s)(k+1)^{−s}`. -/
 theorem ramanujan_hasse (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     mellin (fun t => (kernel n t : ℂ)) s = Gamma s * phiExt n (-s) ∧
-      ∀ N : ℕ, PowerSeries.coeff N (QOU.Infra.HasseDividedPower.F n) =
-        QOU.Infra.HasseNewton.d n N * (-1 : ℚ) ^ N / (N.factorial : ℚ) ∧
-        phiExt n N = (QOU.Infra.HasseNewton.d n N : ℂ) :=
+      ∀ N : ℕ, (N.factorial : ℚ) * PowerSeries.coeff N (HasseDividedPower.F n) =
+        HasseNewton.d n N * (-1 : ℚ) ^ N ∧
+        phiExt n N = (HasseNewton.d n N : ℂ) :=
   ⟨by rw [mellin_kernel n hs]; rfl,
-    fun N => ⟨QOU.Infra.HasseDividedPower.coeff_F n N, phiExt_natCast n N⟩⟩
+    fun N => ⟨HasseDividedPower.factorial_mul_coeff_F n N, phiExt_natCast n N⟩⟩
 
 /-- **Ramanujan's master theorem** (Hardy, *Ramanujan*, Cambridge 1940, ch. XI), as a named
 statement. If `φ` is holomorphic on `Re z > −δ` with Hardy's growth bound

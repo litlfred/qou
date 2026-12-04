@@ -2,6 +2,7 @@ import MathlibExt.HasseNewtonZeta
 import Mathlib.Combinatorics.Enumerative.Stirling
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
 
 /-!
 # The Hasse differences in divided powers
@@ -12,35 +13,40 @@ The Hasse–Sondow term `Δ_n(s) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s}` ha
 that statement: everything at integer index, over `ℚ`, with no analysis.
 
 **The coefficient side (Stirling numbers of the second kind).** With
-`φ_n(N) = d(n, N) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^N` (`QOU.Infra.HasseNewton.d`):
+`φ_n(N) = d(n, N) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^N` (`HasseNewton.d`):
 
 * `d_eq_stirlingSecond`: `φ_n(N) = (−1)^n n! S(N+1, n+1)`.
 * `d_succ`: the shift recurrence `φ_{n+1}(N+1) = (n+2) φ_{n+1}(N) − (n+1) φ_n(N)`. It is the
   Stirling recurrence, and the same identity as `Δ_n(s−1) = (n+1)Δ_n(s) − nΔ_{n−1}(s)` under
   `Δ_n(s) = φ_n(−s)`.
-* `coeff_F`: `F_n(t) = e^{−t}(1 − e^{−t})^n = Σ_N φ_n(N) (−t)^N/N!` in `ℚ⟦t⟧`, and
+* `factorial_mul_coeff_F`: `F_n(t) = e^{−t}(1 − e^{−t})^n = Σ_N φ_n(N) (−t)^N/N!` in `ℚ⟦t⟧`,
+  stated as `N! [t^N] F_n = φ_n(N) (−1)^N`, and
   `X_pow_dvd_F`: `F_n ∈ (t^n)`. So `φ_n(N) = 0` for `N < n` (`d_eq_zero_of_lt`, in
   `HasseNewtonZeta`).
 
 **The integrand side (Stirling numbers of the first kind).** With
 `ℓ = −log(1 − u) = Σ_{N ≥ 1} u^N/N` (`ell`):
 
-* `coeff_dividedPower_ell`: `γ_m(ℓ) = ℓ^m/m! = Σ_N c(N, m) u^N/N!`, `c` the unsigned
-  Stirling numbers of the first kind.
-* `dividedPower_mul`: `γ_a γ_b = C(a+b, a) γ_{a+b}` at natural index, in any `ℚ`-algebra.
+* `dividedPower`: `γ_m(ℓ)` is Mathlib's divided-power structure on the ideal `(u)` of `ℚ⟦u⟧`
+  (`DividedPowers.RatAlgebra.dividedPowers`), so `m! γ_m(ℓ) = ℓ^m` (`factorial_mul_dividedPower`).
+* `factorial_mul_coeff_dividedPower`: `N! [u^N] γ_m(ℓ) = c(N, m)`, `c` the unsigned Stirling
+  numbers of the first kind (`γ_m(ℓ) = Σ_N c(N, m) u^N/N!`).
+* `dividedPower_mul`: `γ_a γ_b = C(a+b, a) γ_{a+b}` at natural index (Mathlib's divided-power
+  law).
 * `formalIntegral_X_pow`: the integral `∫₀¹` on polynomials is the divided-power step
   `u^N ↦ 1/(N+1)`.
 * `hasseTerm_one`: `Δ_n(1) = Σ_k (−1)^k C(n,k)/(k+1) = 1/(n+1) = ∫₀¹ u^n du`.
 * `formalIntegral_trunc`: the integer-index Hasse sum truncated at `M`,
-  `Σ_{N < M} c(N, m)/(N! (N+n+1))`, is `∫₀¹ u^n · trunc_M γ_m(ℓ)`.
+  `Σ_{N < M} [u^N]γ_m(ℓ)/(N+n+1)` with `N! [u^N]γ_m(ℓ) = c(N, m)`, is `∫₀¹ u^n · trunc_M γ_m(ℓ)`.
 
-Sorry-free, axiom-free, no analysis.
+No factorial is inverted in a statement: every coefficient identity is in the factorial-multiplied
+form `N! [t^N] f = …`, and `γ_m` is Mathlib's divided power. Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.HasseDividedPower
+namespace HasseDividedPower
 
 open PowerSeries Finset Nat
-open QOU.Infra.HasseNewton (d d_eq_zero_of_lt coeff_E_mul_one_sub_E_pow X_pow_dvd)
+open HasseNewton (d d_eq_zero_of_lt factorial_mul_coeff_E_mul_one_sub_E_pow X_pow_dvd)
 
 /-! ## The coefficient side: `φ_n(N)` and Stirling numbers of the second kind -/
 
@@ -93,9 +99,10 @@ theorem d_eq_stirlingSecond (n N : ℕ) :
 /-- The Newton kernel `F_n(t) = e^{−t}(1 − e^{−t})^n` as a formal power series. -/
 noncomputable def F (n : ℕ) : ℚ⟦X⟧ := rescale (-1 : ℚ) (exp ℚ * (1 - exp ℚ) ^ n)
 
-/-- **`F_n(t) = Σ_N φ_n(N) (−t)^N/N!`.** -/
-theorem coeff_F (n N : ℕ) : coeff N (F n) = d n N * (-1 : ℚ) ^ N / (N ! : ℚ) := by
-  rw [F, coeff_rescale, coeff_E_mul_one_sub_E_pow]; ring
+/-- **`F_n(t) = Σ_N φ_n(N) (−t)^N/N!`**, factorial-multiplied: `N! [t^N] F_n = φ_n(N) (−1)^N`. -/
+theorem factorial_mul_coeff_F (n N : ℕ) :
+    (N ! : ℚ) * coeff N (F n) = d n N * (-1 : ℚ) ^ N := by
+  rw [F, coeff_rescale, ← factorial_mul_coeff_E_mul_one_sub_E_pow]; ring
 
 /-- **`F_n ∈ (t^n)`**: the Newton filtration. -/
 theorem X_pow_dvd_F (n : ℕ) : (X : ℚ⟦X⟧) ^ n ∣ F n := by
@@ -106,10 +113,9 @@ theorem X_pow_dvd_F (n : ℕ) : (X : ℚ⟦X⟧) ^ n ∣ F n := by
 
 /-- `φ_n(N)` as the coefficient of `F_n`: `φ_n(N) = (−1)^N N! [t^N] F_n`. -/
 theorem d_eq_coeff_F (n N : ℕ) : d n N = (-1 : ℚ) ^ N * (N ! : ℚ) * coeff N (F n) := by
-  rw [coeff_F]
-  have hN : (N ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos N).ne'
-  field_simp
-  rw [← pow_mul, mul_comm N 2, pow_mul]; simp
+  have h := factorial_mul_coeff_F n N
+  have h1 : ((-1 : ℚ) ^ N) ^ 2 = 1 := by rw [← pow_mul, mul_comm N 2, pow_mul]; simp
+  linear_combination (-(-1 : ℚ) ^ N) * h - d n N * h1
 
 /-! ## The integrand side: `ℓ = −log(1 − u)` and Stirling numbers of the first kind -/
 
@@ -123,86 +129,90 @@ theorem derivative_ell : d⁄dX ℚ ell = geom := by
   ext N
   rw [coeff_derivative, ell, geom, coeff_mk, coeff_mk, if_neg (Nat.succ_ne_zero N)]
   have : (N : ℚ) + 1 ≠ 0 := by positivity
-  push_cast; field_simp
+  push_cast
+  rw [one_div, inv_mul_cancel₀ this]
 
 theorem constantCoeff_ell : constantCoeff ell = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, ell, coeff_mk, if_pos rfl]
 
-/-- The first-kind Stirling recurrence, summed: `c(N+1, m+1)/N! = Σ_{i ≤ N} c(i, m)/i!`. -/
-theorem stirlingFirst_succ_div (m N : ℕ) :
-    (stirlingFirst (N + 1) (m + 1) : ℚ) / (N ! : ℚ) =
-      ∑ i ∈ range (N + 1), (stirlingFirst i m : ℚ) / (i ! : ℚ) := by
-  induction N with
-  | zero => simp [stirlingFirst_succ_succ]
-  | succ N ih =>
-    rw [Finset.sum_range_succ, ← ih, stirlingFirst_succ_succ (N + 1) m, Nat.factorial_succ]
-    have h1 : (N ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos N).ne'
-    have h2 : ((N : ℚ) + 1) ≠ 0 := by positivity
-    push_cast
-    field_simp
+/-- `(1 − u)·(1/(1 − u)) = 1`. -/
+theorem one_sub_X_mul_geom : (1 - X) * geom = 1 := by
+  ext N
+  rw [sub_mul, one_mul, map_sub, coeff_one]
+  rcases N with _ | N
+  · simp [geom]
+  · rw [coeff_succ_X_mul, geom, coeff_mk, coeff_mk, sub_self, if_neg (Nat.succ_ne_zero N)]
 
-/-- **`ℓ^m = m! Σ_N c(N, m) u^N/N!`.** -/
-theorem coeff_ell_pow (m N : ℕ) :
-    coeff N (ell ^ m) = (m ! : ℚ) * (stirlingFirst N m : ℚ) / (N ! : ℚ) := by
+/-- **`N! [u^N] ℓ^m = m! c(N, m)`**, i.e. `ℓ^m = m! Σ_N c(N, m) u^N/N!`, with `c` the unsigned
+Stirling numbers of the first kind. Proof: `(1 − u)(ℓ^{m+1})' = (m+1) ℓ^m` and the recurrence
+`c(N+1, m+1) = N c(N, m+1) + c(N, m)`. -/
+theorem factorial_mul_coeff_ell_pow (m N : ℕ) :
+    (N ! : ℚ) * coeff N (ell ^ m) = (m ! : ℚ) * (stirlingFirst N m : ℚ) := by
   induction m generalizing N with
   | zero =>
     rcases N with _ | N
     · simp
     · rw [pow_zero, coeff_one, if_neg (Nat.succ_ne_zero N)]; simp
   | succ m ih =>
-    rcases N with _ | N
-    · rw [coeff_zero_eq_constantCoeff_apply, map_pow, constantCoeff_ell]; simp
-    · have hD := congrArg (coeff N) ((d⁄dX ℚ).leibniz_pow ell (m + 1))
-      rw [coeff_derivative, derivative_ell, Nat.add_sub_cancel] at hD
-      have hR : coeff N ((m + 1 : ℕ) • ell ^ m • geom) =
-          (m + 1 : ℚ) * ∑ i ∈ range (N + 1), coeff i (ell ^ m) := by
-        rw [nsmul_eq_mul, smul_eq_mul, Nat.cast_succ, ← mul_assoc]
-        rw [show ((m : ℚ⟦X⟧) + 1) = C ((m : ℚ) + 1) by simp, mul_assoc, coeff_C_mul,
-          coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-        simp [geom]
-      rw [hR] at hD
-      simp_rw [ih] at hD
-      have hS := stirlingFirst_succ_div m N
-      have h1 : (N ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos N).ne'
-      have h2 : ((N : ℚ) + 1) ≠ 0 := by positivity
-      have hsum : ∑ i ∈ range (N + 1), (m ! : ℚ) * (stirlingFirst i m : ℚ) / (i ! : ℚ) =
-          (m ! : ℚ) * ((stirlingFirst (N + 1) (m + 1) : ℚ) / (N ! : ℚ)) := by
-        rw [hS, Finset.mul_sum]; simp_rw [mul_div_assoc]
-      rw [hsum] at hD
-      rw [Nat.factorial_succ (m), Nat.factorial_succ N]
+    -- `(1 − u)(ℓ^{m+1})' = (m+1) ℓ^m`
+    have hder : (1 - X) * d⁄dX ℚ (ell ^ (m + 1)) = C ((m : ℚ) + 1) * ell ^ m := by
+      rw [Derivation.leibniz_pow, derivative_ell, Nat.add_sub_cancel, nsmul_eq_mul, smul_eq_mul]
+      rw [show ((m + 1 : ℕ) : ℚ⟦X⟧) = C ((m : ℚ) + 1) by simp]
+      calc (1 - X) * (C ((m : ℚ) + 1) * (ell ^ m * geom))
+          = C ((m : ℚ) + 1) * ell ^ m * ((1 - X) * geom) := by ring
+        _ = C ((m : ℚ) + 1) * ell ^ m := by rw [one_sub_X_mul_geom, mul_one]
+    induction N with
+    | zero =>
+      rw [coeff_zero_eq_constantCoeff_apply, map_pow, constantCoeff_ell]; simp
+    | succ N ihN =>
+      have hc := congrArg (coeff N) hder
+      rw [sub_mul, one_mul, map_sub, coeff_C_mul, coeff_derivative] at hc
+      have hprev : (N ! : ℚ) * coeff N (X * d⁄dX ℚ (ell ^ (m + 1))) =
+          (N : ℚ) * ((N ! : ℚ) * coeff N (ell ^ (m + 1))) := by
+        rcases N with _ | N
+        · simp
+        · rw [coeff_succ_X_mul, coeff_derivative, Nat.factorial_succ]; push_cast; ring
+      rw [Nat.factorial_succ, stirlingFirst_succ_succ N m, Nat.factorial_succ m]
       push_cast
-      field_simp
-      field_simp at hD
-      linear_combination hD
+      rw [Nat.factorial_succ m] at ihN
+      push_cast at ihN
+      have := ih N
+      linear_combination (N ! : ℚ) * hc + hprev + (N : ℚ) * ihN + ((m : ℚ) + 1) * this
 
-/-- The divided power `γ_m(ℓ) = ℓ^m/m!`. -/
-noncomputable def dividedPower (m : ℕ) : ℚ⟦X⟧ := C (1 / (m ! : ℚ)) * ell ^ m
+open Classical in
+/-- The divided power `γ_m(ℓ)`, from Mathlib's divided-power structure on the ideal `(u)` of
+`ℚ⟦u⟧` (over a `ℚ`-algebra it is unique, `γ_m(x) = x^m/m!`). -/
+noncomputable def dividedPower (m : ℕ) : ℚ⟦X⟧ :=
+  (DividedPowers.RatAlgebra.dividedPowers (Ideal.span {(X : ℚ⟦X⟧)})).dpow m ell
 
-/-- **`γ_m(ℓ) = Σ_N c(N, m) u^N/N!`**: the divided powers of `−log(1 − u)` are the exponential
-generating functions of the Stirling numbers of the first kind. -/
-theorem coeff_dividedPower_ell (m N : ℕ) :
-    coeff N (dividedPower m) = (stirlingFirst N m : ℚ) / (N ! : ℚ) := by
-  rw [dividedPower, coeff_C_mul, coeff_ell_pow]
-  have : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
-  field_simp
+open Classical in
+theorem ell_mem : ell ∈ Ideal.span {(X : ℚ⟦X⟧)} := by
+  rw [Ideal.mem_span_singleton, X_dvd_iff, constantCoeff_ell]
 
-/-- **The divided-power law at natural index**: `γ_a(x) γ_b(x) = C(a+b, a) γ_{a+b}(x)` in any
-`ℚ`-algebra, with `γ_a(x) = x^a/a!`. The complex-index version is the Beta law. -/
-theorem dividedPower_mul {A : Type*} [CommRing A] [Algebra ℚ A] (x : A) (a b : ℕ) :
-    algebraMap ℚ A (1 / (a ! : ℚ)) * x ^ a * (algebraMap ℚ A (1 / (b ! : ℚ)) * x ^ b) =
-      ((a + b).choose a : A) * (algebraMap ℚ A (1 / ((a + b) ! : ℚ)) * x ^ (a + b)) := by
-  have hab : ((a + b).choose a : ℚ) * (1 / ((a + b) ! : ℚ)) = 1 / (a ! : ℚ) * (1 / (b ! : ℚ)) := by
-    have h := Nat.choose_mul_factorial_mul_factorial (Nat.le_add_right a b)
-    rw [Nat.add_sub_cancel_left] at h
-    have ha : (a ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos a).ne'
-    have hb : (b ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos b).ne'
-    have hc : ((a + b) ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos _).ne'
-    field_simp
-    exact_mod_cast h
-  have := congrArg (algebraMap ℚ A) hab
-  rw [map_mul, map_mul, map_natCast] at this
-  rw [pow_add]
-  linear_combination (-(x ^ a * x ^ b)) * this
+open Classical in
+/-- `m! γ_m(ℓ) = ℓ^m`. -/
+theorem factorial_mul_dividedPower (m : ℕ) : (m ! : ℚ⟦X⟧) * dividedPower m = ell ^ m :=
+  DividedPowers.factorial_mul_dpow_eq_pow _ ell_mem
+
+open Classical in
+/-- **`γ_m(ℓ) = Σ_N c(N, m) u^N/N!`**, factorial-multiplied: `N! [u^N] γ_m(ℓ) = c(N, m)`. The
+divided powers of `−log(1 − u)` are the exponential generating functions of the Stirling
+numbers of the first kind. -/
+theorem factorial_mul_coeff_dividedPower (m N : ℕ) :
+    (N ! : ℚ) * coeff N (dividedPower m) = (stirlingFirst N m : ℚ) := by
+  have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
+  have h := factorial_mul_coeff_ell_pow m N
+  rw [← factorial_mul_dividedPower, show ((m ! : ℕ) : ℚ⟦X⟧) = C (m ! : ℚ) by simp,
+    coeff_C_mul] at h
+  apply mul_left_cancel₀ hm
+  linear_combination h
+
+open Classical in
+/-- **The divided-power law at natural index**: `γ_a γ_b = C(a+b, a) γ_{a+b}` (Mathlib's
+`DividedPowers.mul_dpow`). The complex-index version is the Beta law. -/
+theorem dividedPower_mul (a b : ℕ) :
+    dividedPower a * dividedPower b = ((a + b).choose a : ℚ⟦X⟧) * dividedPower (a + b) :=
+  (DividedPowers.RatAlgebra.dividedPowers _).mul_dpow ell_mem
 
 /-! ## The integral `∫₀¹` on polynomials -/
 
@@ -235,8 +245,7 @@ theorem hasseTerm_one (n : ℕ) :
     have h' : ((n : ℚ) + 1) * (n.choose k : ℚ) = ((n + 1).choose (k + 1) : ℚ) * ((k : ℚ) + 1) := by
       exact_mod_cast h
     have hk1 : ((k : ℚ) + 1) ≠ 0 := by positivity
-    field_simp
-    rw [pow_succ]
+    rw [div_eq_div_iff hk1 hn, pow_succ]
     linear_combination (-1 : ℚ) ^ k * h'
   rw [hasseTermOne, Finset.sum_congr rfl hk, ← Finset.sum_div, Finset.sum_neg_distrib]
   -- `Σ_{j ≤ n+1} (−1)^j C(n+1, j) = 0`
@@ -248,20 +257,20 @@ theorem hasseTerm_one (n : ℕ) :
   simp only [pow_zero, Nat.choose_zero_right, Nat.cast_one, mul_one] at h0'
   have : ∑ k ∈ range (n + 1), (-1 : ℚ) ^ (k + 1) * ((n + 1).choose (k + 1) : ℚ) = -1 := by
     linarith
-  rw [this]; field_simp
+  rw [this, neg_neg]
 
-/-- **The integer-index Hasse sum, truncated**: `Σ_{N < M} c(N, m)/(N! (N+n+1))` is the
-integral `∫₀¹ u^n · trunc_M γ_m(ℓ)(u) du`. At `M → ∞` this is `Δ_n(m+1)`
+open Classical in
+/-- **The integer-index Hasse sum, truncated**: `Σ_{N < M} [u^N]γ_m(ℓ)/(N+n+1)` (where
+`N! [u^N]γ_m(ℓ) = c(N, m)`, `factorial_mul_coeff_dividedPower`) is the integral
+`∫₀¹ u^n · trunc_M γ_m(ℓ)(u) du`. At `M → ∞` this is `Δ_n(m+1)`
 (`QOU.Transcendental.Zeta.HasseFractionalDividedPower`). -/
 theorem formalIntegral_trunc (n m M : ℕ) :
     formalIntegral (Polynomial.X ^ n * trunc M (dividedPower m)) =
-      ∑ N ∈ range M, (stirlingFirst N m : ℚ) / ((N ! : ℚ) * ((N : ℚ) + n + 1)) := by
+      ∑ N ∈ range M, coeff N (dividedPower m) / ((N : ℚ) + n + 1) := by
   rw [trunc, Finset.mul_sum, map_sum, ← Nat.Ico_zero_eq_range]
   refine Finset.sum_congr rfl fun N _ => ?_
-  rw [Polynomial.X_pow_mul_monomial, formalIntegral_monomial, coeff_dividedPower_ell]
-  have h1 : (N ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos N).ne'
-  have h2 : ((N : ℚ) + n + 1) ≠ 0 := by positivity
+  rw [Polynomial.X_pow_mul_monomial, formalIntegral_monomial]
   push_cast
-  rw [div_div, add_comm (N : ℚ) n]
+  rw [add_comm (N : ℚ) n]
 
-end QOU.Infra.HasseDividedPower
+end HasseDividedPower
