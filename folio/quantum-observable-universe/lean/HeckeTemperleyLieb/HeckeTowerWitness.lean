@@ -84,9 +84,11 @@ constant, and in particular not `⊤`. The proof is by the collapse map — if
 level see `HeckeTowerStrict.heckeIncl_range_lt_top` and
 `HeckeTowerStrictSharp.finrank_range_heckeIncl`. The collapse map below sends
 every generator to the same element, so it cannot do this itself.
-🛑 **Still open:** strict growth at generic `(R, h)` (bean `qou-styr`); the
-obstruction is `HeckeTowerWitnessStrict.eq_of_braid_of_comm` — no commutative
-target separates two stages. Do not read `twH_mono` as strict growth — it is `≤`.
+**At generic `(R, h)`** (every nontrivial commutative ring, every `h`) strict
+growth is `HeckeTowerGenericStrict.twH_lt_succ_generic` (bean `qou-styr`). By
+`HeckeTowerWitnessStrict.eq_of_braid_of_comm` no commutative target can separate
+two stages, so the separator there is non-commutative: the coset representation on
+`ℕ →₀ R[z]/(z² - h z - 1)`. `twH_mono` itself is `≤`.
 
 **And the obvious repair does not work** — this is proved below, not merely
 suspected. The corpus does hold a rank-6 separating candidate with its basis
