@@ -1,14 +1,14 @@
 ---
 # qou-ozyt
 title: Lean-prove the colour-cubic discriminant assertions (palindromic, reciprocal, disc = -2^7*5^4)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T16:10:00Z
 parent: qou-8lxd
 ---
 
@@ -134,3 +134,6 @@ so the cone has to be built with lean-direct first.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8168, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-04 — completed (S3 sibling, stability epic qou-5vkl)
+All three assertions are Lean theorems on main (`673c10b84`): palindromic `w_cubic_of_palindromic`; reciprocal `disc_inv_mul` and `colourDiscriminant_reciprocal`; discriminants in `BraidKnotOctonion/ColourCubicDiscriminantValues.lean` — reduced cubic `reducedCubic_discr = −80000 = −2⁷·5⁴`, sextic `colourSextic_discr_factored = −2¹⁹·5¹⁰`, trinomial `saddleTrinomial_discr = −8/25`. The mis-attributing docstring in `ColourCubicDiscriminant.lean` is corrected on main. Gap map: `docs/audits/2026-12-04-colour-qcd-strong-cp-gap-map.md` (PR #11305).

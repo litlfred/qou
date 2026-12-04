@@ -5,7 +5,7 @@ status: todo
 type: feature
 priority: medium
 created_at: 2026-11-23T20:06:00Z
-updated_at: 2026-11-29T10:26:04Z
+updated_at: 2026-12-04T16:10:00Z
 parent: qou-sm8w
 ---
 
@@ -31,3 +31,6 @@ parent: qou-sm8w
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — CP-even step now conditional only on Λ³W ≅ 𝟙 (PR #11305)
+`QOU/StandardModel/ColourSingletFramingPhase.lean` (0 sorry, standard axioms). Full twist on the H₃(q) Specht modules is q⁶ / 1 / q⁻⁶ (explicit seminormal check for (2,1)). Ribbon axiom + θ_𝟙 = id + Λ³W ≅ 𝟙 fix the three-strand normalisation ν = q⁶, giving framing phases decuplet q¹², octet q⁶, singlet 1. `colorSectorCPEvenOfSinglet` builds `ColorSectorCPEven` from the computed singlet twist (θ = 0, not π, at every q), replacing the assumed mirror pair; octet and decuplet are not CP-even at real q > 0, q ≠ 1. Tier standard. Still open: the colour object W on the Hecke space (qou-ni4b), smallness |θ| < 10⁻¹⁰, confinement (qou-1jqd), multi-baryon singlets (A,A,A) (bean qou-c3kt).

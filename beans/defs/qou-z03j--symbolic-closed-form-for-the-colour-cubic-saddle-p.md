@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-09-06T09:30:03Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-04T16:10:00Z
 parent: qou-8lxd
 ---
 
@@ -112,3 +112,6 @@ corpus-grep checklist exists to catch, not a completed bean.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8173, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-06: "CORRECT(qou-z03j): most of what I called new, the corpus already had Lean-proved -- and I missed it with a filename filt"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-04 — re-measured (S3 sibling): recommend closing
+The palindromic chain sextic → 16w³+24w²−13w+2 → 32t³−50t+25 → u³−u+2/5 is proved on main as `colourSextic_eq_trinomial_chain` (`BraidKnotOctonion/ColourCubicDiscriminant.lean`), with the unit-circle pair explained there. Left open only because this bean asks for a read before closing. Gap map PR #11305.
