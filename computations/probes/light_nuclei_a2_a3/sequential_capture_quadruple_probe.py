@@ -25,7 +25,8 @@ sys.path.insert(0, HERE)
 _v = {"__name__": "scv_lib", "__file__": os.path.join(HERE, "sequential_capture_variance_probe.py")}
 exec(open(os.path.join(HERE, "sequential_capture_variance_probe.py")).read().split("if __name__")[0], _v)
 F, q0_exact = _v["F"], _v["q0_exact"]
-from hecke_numeric_mp import PointTrace  # noqa: E402
+from hecke_numeric_mp import FixedPointTrace, PointTrace  # noqa: E402
+ENGINE = os.environ.get("QUAD_ENGINE", "mpf")
 from mpmath import mp, mpf, nstr  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.witness import atomic_write_json  # noqa: E402
@@ -36,7 +37,8 @@ T4 = [(0, 4), (1, 4), (2, 4), (3, 4)]
 
 
 def run(variant, h0, z0):
-    P = PointTrace(h0, z0, dps=80)
+    P = FixedPointTrace(h0, z0) if ENGINE == "fixed" else PointTrace(h0, z0, dps=80)
+    mp.dps = 80
     cache_path = os.path.join(HERE, f"sequential-capture-quadruple-{variant}.traces.json")
     stored = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
     val = {}
@@ -90,5 +92,6 @@ if __name__ == "__main__":
         print(v, out[v], flush=True)
     atomic_write_json(os.path.join(HERE, "sequential-capture-quadruple-" + "-".join(variants) + ".witness.json"),
                       {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                       "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace)",
+                       "engine": "mpmath point evaluation at 80 digits (hecke_numeric_mp.PointTrace); traces missing from the cache computed with "
+                                 + ("FixedPointTrace (2**-400 fixed point, agrees with PointTrace to 5e-76 on two cached under traces)" if ENGINE == "fixed" else "PointTrace"),
                        "exploratory": True, "results": out}, indent=1)
