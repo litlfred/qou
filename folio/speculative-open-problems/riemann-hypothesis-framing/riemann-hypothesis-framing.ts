@@ -15,6 +15,7 @@ export default chapter({
         "rh-reeb-spectral-dictionary",
         "rh-surreal-bound",
         "rh-kummer-padic-lim1",
+        "rh-adelic-split",
       ],
     }),
   ],
