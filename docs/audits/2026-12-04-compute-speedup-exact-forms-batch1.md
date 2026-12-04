@@ -82,6 +82,29 @@ were profiled with `cProfile`:
   `G(2,2,0)`), check it against the 86 consistent sites, then replace the grid. That would take
   this probe from 34 s to about 17 s (the Thomson search remains).
 
+### 3. Batch 2: caching inside the shared simplicial module, all numbers byte-identical
+
+Two changes in `computations/tetrahedral_3d_simplicial_binding.py`, the second also in
+`computations/probes/coulomb_shape_factor_qbessel_probe.py`:
+
+- The cap roots in `precompute_complex_for_a` are memoised by the ordered tuple of effective
+  vertex degrees, keeping the operand order, so every root is the same mpf as before.
+- The Hahn–Exton prefactor `(Q^{ν+1};Q)_∞ / (Q;Q)_∞` does not depend on the lattice point, so
+  it is computed once per `(ν, step)` and reused (`_qp_ratio`, recomputed if the working
+  precision rises). The series part is unchanged.
+
+Preregistered check: same as item 1, a witness diff against the old code in the same container,
+volatile keys excluded. Measured:
+
+| producer | old | new | witness diff |
+|---|---:|---:|---|
+| `tetrahedral_3d_electrical_stokes_binding_table_probe.py` | 29 s | 25 s | 0 values changed |
+| `mass_table_comprehensive.py` | 41 s | 26 s | 0 values changed |
+| `coulomb_shape_factor_qbessel_probe.py` | 38 s | 4 s | 0 values changed |
+
+The committed Coulomb witness differs from both runs in number formatting only (`0.5` against
+`0.500…0`, one trailing zero), so that witness is left as committed. No `ACCURACY.md` row moves.
+
 ## Process change
 
 `skills/local/compute-author.md` §5.0: never a bare `json.dump` in a script that imports
