@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 7.6,
+  "output_sha256": "eb7cb8faeee73ffba8bd8916356f735dad02e65b29f77b478db944da8985b41d",
+  "output_head": "STALE BraidKnotOctonion/PLParamSample.lean  field-tactic: 5 -> 0  (run --shrink)\nSTALE BraidKnotOctonion/PLSampleGeom.lean  field-tactic: 6 -> 0  (run --shrink)\nSTALE BraidKnotOctonion/PLTies.lean  field-tactic: 2 -> 0  (run --shrink)\nSTALE MathlibExt/BorelCaratheodory.lean  field-tactic: 2 -> 0  (run --shrink)\nSTALE MathlibExt/BorelSingularity.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/BraidsAndKnots/MuPCarrierOrderWindow.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE QOU/Confinement/parity_regime_selection.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Core/MarkovBondRule.lean  field-class: 2 -> 1  (run --shrink)\nSTALE QOU/Core/MarkovBondRule.lean  field-tactic: 6 -> 0  (run --shrink)\nSTALE QOU/Core/MarkovUnusedGenerator.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Observations/QBirchSwinnertonDyer.lean  field-tactic: 1 -> 0  (run --shrink)\nSTALE scratch_lean.lean  field-class: 1 -> 0  (run --shrink)\nSTALE scratch_lean.lean  field-tactic: 2 -> 0  (run --shrink)\nalgebraic side: 1767 files (baseline 1253); totals {'field-class': 3890, 'field-tactic': 4006}; grew 824, stale 17",
+  "counts": {
+    "fail": 1
+  }
+}
