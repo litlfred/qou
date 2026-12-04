@@ -20,7 +20,10 @@
   "interprets": "papers/speculative-open-problems/blocks/rem-rh-quantum-modular-continuation",
   "cites": [
     "references/ginzburg-kumar1993",
-    "references/zagier2010"
+    "references/zagier2010",
+    "references/edge1978",
+    "references/braden-disney-hogg-2022",
+    "references/bruggeman-choie-diamantis2018"
   ],
   "tags": [
     "riemann-hypothesis",
