@@ -111,3 +111,15 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8181, closed o
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-04 — Reading R-J (twist on total J) tested; ratio C/D = 2 fails at any scale
+
+Thread "Derive spin-orbit strength from framing twist", branch `claude/project-thread-apl8ju`,
+audit `docs/audits/2026-12-04-spin-orbit-strength-from-twist.md`, probe
+`computations/probes/spin_orbit_from_twist/` (preregistered).
+- Derived (sympy): the q-oscillator rotational term is −ln θ_l at O(τ); putting the spin on the
+  same ribbon (rotational term on J) gives C = −2τ, D = −τ, ratio exactly 2 (Nilsson μ = 1).
+- At τ = ln q₀: 2/7 hits (exact q-forms), 3/7 (Nilsson form), heavy RMS 10.31 → 19.1 / 42.5. Fails, as predicted.
+- Ratio 2 fails at every τ′ (best 5/7); gap test needs μ in 0.10–0.85, MHO ²⁰⁸Pb has μ ≈ 0.34.
+  Scope (a), gap criterion. So l·s needs a source independent of the orbit-orbit deformation.
+- Status stays todo: the scale C remains underived.
