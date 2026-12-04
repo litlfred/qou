@@ -1,0 +1,45 @@
+identity words: 10976  by length: {3: 2, 4: 2, 6: 8, 7: 14, 8: 14, 9: 44, 10: 100, 11: 154, 12: 330, 13: 728, 14: 1344, 15: 2662, 16: 5574}
+leading order k: {2: 9640, 3: 1276, 4: 60}
+L 1-10: 184 words
+  leading-order sign (flavour-phys / zero / spin-phys): 24 45 115
+  sign at q0 (flavour-phys / equal / spin-phys): 38 2 144
+  largest |w0-w1| at q0, flavour-physical, both channels bind: 221222112 w0=0.0082285937 w1=0.001454546 gap=0.00677405 = 1.517 x V(2)^3 gap; k=3
+  largest |w0-w1| at q0, spin-physical, both channels bind: 212221122 w0=0.0056742024 w1=0.019590446 gap=0.0139162 = 3.117 x V(2)^3 gap; k=3
+L 11-14: 2556 words
+  leading-order sign (flavour-phys / zero / spin-phys): 89 455 2012
+  sign at q0 (flavour-phys / equal / spin-phys): 379 1 2176
+  largest |w0-w1| at q0, flavour-physical, both channels bind: 221222222112 w0=0.017035252 w1=0.0030153505 gap=0.0140199 = 3.14 x V(2)^3 gap; k=3
+  largest |w0-w1| at q0, spin-physical, both channels bind: 212111221122 w0=0.0044568898 w1=0.023738737 gap=0.0192818 = 4.318 x V(2)^3 gap; k=3
+L 15-16: 8236 words
+  leading-order sign (flavour-phys / zero / spin-phys): 540 1467 6229
+  sign at q0 (flavour-phys / equal / spin-phys): 1471 1 6764
+  largest |w0-w1| at q0, flavour-physical, both channels bind: 221222222222112 w0=0.030197805 w1=0.0081576513 gap=0.0220402 = 4.936 x V(2)^3 gap; k=3
+  largest |w0-w1| at q0, spin-physical, both channels bind: 2121222222222222 w0=0.018145136 w1=0.054812088 gap=0.036667 = 8.211 x V(2)^3 gap; k=2
+overall largest |w0-w1| at q0 (any sign, no binding filter): 2121212121212121 0.230272 = 51.57 x V(2)^3
+leading-order classes with k=4 or more, flavour-physical, both a>0:
+   111122222211 4 7.333333333 6.444444444
+   112112221221 4 1.83333334 1.611111127
+   121112222211 4 7.666666668 4.555555559
+   122111212221 4 3.333333333 2.444444444
+   122211122211 4 7.333333333 6.444444444
+   122221112211 4 7.666666668 4.555555559
+   122222211111 4 7.333333333 6.444444444
+   211121222112 4 3.333333333 2.444444444
+   211211122122 4 1.833333327 1.611111096
+   221111112222 4 7.333333333 6.444444444
+   221111122212 4 7.666666665 4.555555552
+   221112221112 4 7.333333333 6.444444444
+   221122211112 4 7.666666665 4.555555552
+   222221111112 4 7.333333333 6.444444444
+   12212122112121 4 7.333333333 6.444444444
+   21211221212211 4 7.33333334 6.44444446
+   21212211212112 4 7.333333333 6.444444444
+   22112121122121 4 7.333333327 6.444444429
+   1122112122112212 4 1.833333333 1.611111111
+   1211221121221122 4 1.833333333 1.611111111
+   1221122121122112 4 3.833333333 0.9444444444
+   2112211212211221 4 3.833333333 0.9444444444
+PASS S1 every identity word, L<=16, has integral leading order k >= 2
+PASS S2 no word is physical under both readings (sign is +1, -1 or 0 by construction)
+PASS S3 no word has |w0-w1|(q0) >= 122 x that of V(2)^3
+FAIL S4 reverse-swap preserves (w0, w1) at q0
