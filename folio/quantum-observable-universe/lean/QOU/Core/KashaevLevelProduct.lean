@@ -51,7 +51,7 @@ commutative ring, ordered where signs are needed. Nothing here knows about `sin`
   only `0 ≤ C ≤ 1`, `0 ≤ S` and positivity of the `x`. `levelProd_add_le` turns
   factor bounds into bounds on the level products.
 * Small helper lemmas moved out of `QOU/Transcendental/` (re-exported there under their
-  old names): `mul_pred_le_of_le`, `sum_Ico_one_telescope`, `cell_defect_width_nonneg`,
+  old names): `mul_pred_le_of_le`, `osc_le`, `sum_Ico_one_telescope`, `cell_defect_width_nonneg`,
   `leading_match_forces_hbar_sq` (the last two restated over a commutative ring:
   `⅟2` for `1/2`, units for non-zero denominators).
 
@@ -207,6 +207,14 @@ theorem sineSeq_log_concave (c s : K) (j : ℕ) :
   nlinarith [sq_nonneg s]
 
 /-! ### Small helpers moved out of `QOU/Transcendental/` -/
+
+/-- The composite Euler–Maclaurin oscillation step, in ring form (was the private
+`osc_bound_le` of `KashaevAsymptotic`, stated there with `a = 1/h²`, `b = 1/S²`,
+`c = 1/θ²`, `d = 1/T²`, `k = h²/12`): if `k ≥ 0`, `a ≤ b` and `c ≥ 0`, then
+`k·((a − b) − (c − d)) ≤ k·d`. -/
+theorem osc_le {k a b c d : K} (hk : 0 ≤ k) (hab : a ≤ b) (hc : 0 ≤ c) :
+    k * ((a - b) - (c - d)) ≤ k * d :=
+  mul_le_mul_of_nonneg_left (by linarith) hk
 
 /-- `d(d−1) ≥ (W+1)W` once `d ≥ W+1` (was in `KashaevBeyondWindow`). -/
 theorem mul_pred_le_of_le {W d : ℕ} (hd : W + 1 ≤ d) :
