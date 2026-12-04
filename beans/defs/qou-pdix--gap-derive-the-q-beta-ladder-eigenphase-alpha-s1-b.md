@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-12-04T17:56:47Z
+updated_at: 2026-12-04T17:58:04Z
 parent: qou-avtq
 ---
 
@@ -3528,3 +3528,31 @@ ASK-OWNER directive gates it.
 
 **Status unchanged (`todo`, rule 13a): the conjecture is unclosed.** This append
 is record-keeping only; nothing about `α` moved today.
+
+
+### 2026-12-04, same session — three corrections to the append immediately above
+
+Verified directly against `origin/main` after a parallel re-read caught them.
+
+  1. **The NAMESPACE did not move; only the directory did.** The append above says
+     *"it moved `QBeta` → `Nuclear`"*, which misreads as a namespace change. The
+     landed file declares `namespace QOU.QBeta.ModularDoubleLocusSeparation`
+     (line 83, closed line 153) — **unchanged**. Only the path moved to
+     `QOU/Nuclear/`. So the declarations are still reached as
+     `QOU.QBeta.ModularDoubleLocusSeparation.*`, and a `lean.ref` or import
+     written against `QOU.Nuclear.…` would not resolve. Directory and namespace
+     disagree in the landed file; that is how it is on `main`, not a defect to
+     "fix" without checking who imports it (today: nobody).
+  2. **Two dates, eight days apart.** The port commit `c523d9bf116` is dated
+     **2026-11-15**; #7441 was closed **2026-11-23T20:46:27Z**. The append above
+     gives only the closure date beside the commit, which invites reading them as
+     one event.
+  3. **The staleness had a longer run than the append implies, and is worse than
+     a date slip.** The 2026-09-19 entry carries
+     `<!-- ported 2026-11-15 from PR #7441 … -->` at line 3394 — it was brought
+     into the beans store **the same day as the port commit** — and this bean was
+     then updated on **2026-11-20, 2026-11-21 and 2026-11-29** without any of
+     them recording the landing. Worse for a cold reader: that entry sits
+     *physically after* the three 2026-10-10 entries while dated 2026-09-19, so
+     scanning the tail meets **"#7441 OPENED … Subscribed"** as the most
+     recent-looking PR state in the file. Append-ordering, not just content.
