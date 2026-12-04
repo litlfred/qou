@@ -160,3 +160,36 @@ rewrite channel of the Hopf link that does not depend on the braid chosen. It is
 So two different principles pick two different units. Representative independence picks
 m_e/(a h) = m_e q³/(q²−1). Agreement with E₀ at q = 1 picks m_e/(h z). Neither is derived from
 the axioms as *the* electron unit; this is the open choice in the owner card.
+
+## T12 (preregistered, all predictions held): the braid is fixed by the class
+
+Owner card 15:41Z: *"Keep U-1, derive the braid first"*. Preregistration:
+[2026-12-04-electron-unit-braid-class-preregistration.md](2026-12-04-electron-unit-braid-class-preregistration.md)
+(commit `61c40a247`; algebra sketched by hand while writing it, so not blind). Probe:
+`computations/qbeta/e0_braid_class_unit_probe.py`. Lean: `QOU/Observations/E0BraidClassUnit.lean`
+(no `sorry`; propext, Classical.choice, Quot.sound).
+
+**The axiom already answers "which braid".** `def:mass-identity` reads mass on braid *classes* through
+(1+q²)ⁿ q^{−n−2w} tr = [2]ⁿ q^{−2w} tr = [2]·I(β), the invariant of T11 (a = q⁻², taking the branch
+with a(1) = 1). So the unit must come from the class, and the strand count of T10 drops out.
+
+| Test | Result | Label |
+|---|---|---|
+| T12a | class prefactor = [2]ⁿ q^{−2w}; electron class mass (q²+1)(q⁴+1)/q⁶ = [4]/q³ | Derived |
+| T12b | two-variable class mass [2](a h + a/z) is the same for σ₁², σ₁σ₂σ₁ and a negatively stabilised 4-braid; m_e = m_rw + m_free with m_rw = (q⁴−1)/q⁴, m_free = (q²+1)²/q⁶ | Derived (Lean `hopf_class_mass_indep`, `electron_mass_split`, `split_parts`) |
+| T12c | rewrite fraction f = m_rw/m_e = q²(q²−1)/(q⁴+1) = h z/(h z+1); even in q; f = q(q−1)·u, u = q(q+1)/(q⁴+1), u(1) = 1 | Derived (Lean `rewrite_fraction_eq`, `rewrite_fraction_even`, `u_at_one`) |
+| T12d | Λ_f = m_e/f = E₀/u. Q_β/m_e → −3/4 at q = +1 and at q = −1 | Derived (identity); Reading (that Λ_f is the unit) |
+
+Comparison only: Λ_f/E₀ = 1/u = 1.0751 at q₀.
+
+### Reading
+
+U-1's wording was "E₀ is the unit in which the rewritten part weighs m_e". Read on the braid class,
+as `def:mass-identity` requires, that sentence defines Λ_f = m_e/f exactly, with no choice of braid.
+E₀ is Λ_f with u = q(q+1)/(q⁴+1) set to its classical value 1. This explains both pieces of U-1:
+the factor q − 1 is the order-1 zero of the rewrite share, and the factor q is what is left of
+q²(q+1)/(q⁴+1) after the truncation u → 1. The truncation is also what breaks the q ↦ −q symmetry
+(T9): f is even, but q(q−1) is not.
+
+Still a choice: identifying the unit with "the scale whose rewrite share is m_e". Replacing E₀ by
+Λ_f would move every E₀ row by 1/u (7.5 % at q₀). That is the owner's call.
