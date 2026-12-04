@@ -1,0 +1,14 @@
+[package]
+name = "qou-constants"
+version = "0.1.0"
+edition = "2021"
+description = "CODATA and AME reference values for the QOU crates, generated from the KG library entries (library/codata-*, library/ame-2020) as exact decimal strings with uncertainty, edition and role. No floats."
+license = "MIT"
+repository = "https://github.com/litlfred/qou"
+
+[features]
+default = []
+# Select CODATA 2018 instead of 2022 as `qou_constants::codata`.
+codata-2018 = []
+
+[dependencies]
