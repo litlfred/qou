@@ -316,11 +316,27 @@ rust-api)
   TGT=${CARGO_TARGET_DIR:-/tmp/qou-shared-cargo-target}
   rm -rf "$TGT/doc"
   set +e
-  CARGO_TARGET_DIR="$TGT" CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} nice -n 15 cargo doc --no-deps --lib 2>&1 \
-    | grep -E '^(warning: `[^`]+` \(lib doc\) generated|error|\s*Finished|\s*Generated)'
-  rc=${PIPESTATUS[0]}
+  # Every crate gets pages (owner, 2026-12-04: "why not all crates linked?"):
+  # the whole workspace, libraries and binaries, then each crate the workspace
+  # excludes (a binding built for its own target), documented on the host from
+  # its own manifest into the same doc tree, so one search covers them all. A
+  # crate whose rustdoc fails is still listed by the hub, with that reason.
+  docrun() {
+    CARGO_TARGET_DIR="$TGT" CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-2} nice -n 15 cargo doc --no-deps --keep-going "$@" 2>&1 \
+      | grep -E '^(warning: `[^`]+` \((lib|bin "[^"]+") doc\) generated|error|\s*Finished|\s*Generated)'
+    return "${PIPESTATUS[0]}"
+  }
+  docrun --workspace
+  rc=$?
+  [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc --workspace exited $rc; the hub lists every crate and links only the pages that were written"
+  for m in crates/*/Cargo.toml; do
+    d=${m%/Cargo.toml}
+    grep -q "\"$d\"" Cargo.toml && ! sed -n '/^exclude/,/\]/p' Cargo.toml | grep -q "\"$d\"" && continue
+    docrun --manifest-path "$m"
+    rc=$?
+    [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc for $d (outside the workspace) exited $rc"
+  done
   set -e
-  [ "$rc" = 0 ] || echo "::warning::site-step rust-api: cargo doc exited $rc; the hub lists every crate and links only the pages that were written"
   python3 -I scripts/build-rust-api-site.py --out "$DIR/en/rust-api" --doc "$TGT/doc"
   ;;
 repo-files)

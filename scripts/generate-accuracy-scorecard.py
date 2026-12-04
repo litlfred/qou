@@ -573,8 +573,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("Very Low-$A$ ($2\\text{--}16$)", lambda a: 2 <= a <= 16, "Light cluster regime; magic-shell & halo effects dominate"),
         ("Low/Mid-$A$ ($17\\text{--}56$)", lambda a: 17 <= a <= 56, "Approach to iron peak ($B_{\\mathrm{AME}}/A \\to 8.79\\;\\mathrm{MeV}$)"),
         ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "3D $\\Lambda_{\\mathrm{FCC}}$ simplicial saturation plateau ($B/A \\approx 8.2\\;\\mathrm{MeV}$)"),
-        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "3D inverse-distance Coulomb-softened heavy regime ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
-        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral table (`~0.049%` mean / `0.047%` med; `~0.042%` binding share)"),
+        ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "Heavy regime, corpus Coulomb ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
+        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral strong part minus corpus Coulomb (owner card 2026-12-04)"),
     ]
 
     mass_band_rows: list[str] = []
@@ -1790,7 +1790,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
-            f"**`~99.95%` rest-mass accuracy** (`~0.042%` binding share + `-486 ppm` constituent $m_n$) | "
+            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `-486 ppm` constituent $m_n$) | "
             f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
         ),
         (
@@ -2263,6 +2263,11 @@ def dashboard_manifest() -> str:
 
 _HEADLINES: dict[str, Any] = {}
 
+# qou_substrate is an in-repo package (tools/qou-substrate), not on PyPI: put it on
+# the path so the scorecard runs from a bare checkout, as the QA writer does in CI.
+_SUBSTRATE = REPO_ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE.is_dir() and str(_SUBSTRATE) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE))
 from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
 
 

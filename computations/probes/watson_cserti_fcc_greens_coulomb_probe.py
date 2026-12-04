@@ -51,6 +51,11 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from fcc_lattice_green_exact import (  # noqa: E402
+    WatsonFccExactEvaluator,
+    asad_axis_triple,
+    poisson_residual_exact,
+)
 from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     build_fcc_shell_ordering,
     solve_form_b_alpha,
@@ -62,6 +67,8 @@ set_compute_dps(WORK_DPS)
 mp.mp.dps = WORK_DPS
 
 AME_JSON_PATH = COMP / "data" / "ame2020.json"
+
+MULTISTART_MAX_SITES = 64
 
 MIRROR_PAIRS: list[tuple[str, int, int, int]] = [
     ("3H/3He", 1, 2, 3),
@@ -138,7 +145,12 @@ def build_origin_fcc_shells(max_a: int = 260) -> list[tuple[int, int, int]]:
 
 
 class WatsonFccGreensEvaluator:
-    """High-precision pure-mpmath evaluator for I_FCC(l, m, n) on D_3 (`2 | l + m + n`).
+    """REFERENCE ONLY since 2026-12-04 (run with `--reference-quadrature`). The probe now uses
+    the exact rational table `fcc_lattice_green_exact.WatsonFccExactEvaluator`; at 76 x 152
+    this quadrature is off by up to 5.8e-70 at the far sites (measured against the exact
+    table and against a 110 x 220 grid, which agree to < 1e-100).
+
+    High-precision pure-mpmath evaluator for I_FCC(l, m, n) on D_3 (`2 | l + m + n`).
 
     Integrates z in [0, pi] analytically via the exact Poisson-kernel Fourier identity
         (1/pi) int_0^pi cos(n z) / (A - B cos z) dz = (B / (A + sqrt(A^2 - B^2)))^|n| / sqrt(A^2 - B^2),
@@ -260,40 +272,62 @@ def thomson_ground_state(
         assert best_e is not None
         return best_e, best_comb
 
-    best_pair = min(
-        ((k_mat[i][j], -(sites[i][0] ** 2 + sites[i][1] ** 2 + sites[i][2] ** 2), i, j)
-         for i in range(n) for j in range(i + 1, n)),
-        key=lambda item: item[0],
-    )
-    chosen = {best_pair[2], best_pair[3]}
-    pot = [k_mat[i][best_pair[2]] + k_mat[i][best_pair[3]] for i in range(n)]
-
-    while len(chosen) < z_protons:
-        nxt = min(
-            (i for i in range(n) if i not in chosen),
-            key=lambda i: (pot[i], -(sites[i][0] ** 2 + sites[i][1] ** 2 + sites[i][2] ** 2), i),
+    # Multi-start local search (2026-12-04): greedy fill + single-swap descent from every
+    # site as a seed, keep the lowest energy (ties within eps -> lexicographically smallest
+    # configuration). The former single-start greedy broke exact symmetric ties on rounding
+    # noise and could stop in a higher local minimum (39K/39Ca, Z = 20).
+    def _descend(start: int) -> tuple[mpf, list[int]]:
+        chosen_s = {start}
+        pot_s = [k_mat[i][start] for i in range(n)]
+        while len(chosen_s) < z_protons:
+            nxt = min(
+                (i for i in range(n) if i not in chosen_s),
+                key=lambda i: (mp.nint(pot_s[i] / eps), i),
+            )
+            chosen_s.add(nxt)
+            for i in range(n):
+                pot_s[i] += k_mat[i][nxt]
+        while True:
+            best_gain = zero
+            best_swap: tuple[int, int] | None = None
+            for u in sorted(chosen_s):
+                for v in range(n):
+                    if v in chosen_s:
+                        continue
+                    gain = pot_s[u] - (pot_s[v] - k_mat[v][u])
+                    if gain > best_gain + eps:
+                        best_gain = gain
+                        best_swap = (u, v)
+            if best_swap is None:
+                break
+            u_rem, v_add = best_swap
+            chosen_s.remove(u_rem)
+            chosen_s.add(v_add)
+            for i in range(n):
+                pot_s[i] += k_mat[i][v_add] - k_mat[i][u_rem]
+        cs = sorted(chosen_s)
+        e_s = mp.fsum(
+            k_mat[cs[a]][cs[b]] for a in range(z_protons) for b in range(a + 1, z_protons)
         )
-        chosen.add(nxt)
-        for i in range(n):
-            pot[i] += k_mat[i][nxt]
+        return e_s, cs
 
-    while True:
-        best_gain = zero
-        best_swap: tuple[int, int] | None = None
-        out_nodes = [j for j in range(n) if j not in chosen]
-        for u in sorted(chosen):
-            for v in out_nodes:
-                gain = pot[u] - (pot[v] - k_mat[v][u])
-                if gain > best_gain + eps:
-                    best_gain = gain
-                    best_swap = (u, v)
-        if best_swap is None:
-            break
-        u_rem, v_add = best_swap
-        chosen.remove(u_rem)
-        chosen.add(v_add)
-        for i in range(n):
-            pot[i] += k_mat[i][v_add] - k_mat[i][u_rem]
+    best_e_ms: mpf | None = None
+    chosen_list: list[int] = []
+    # Every site is a seed up to MULTISTART_MAX_SITES; above that (208Pb only) the seeds are
+    # the two ends of the lowest-energy pair, as in the former single-start search.
+    if n <= MULTISTART_MAX_SITES:
+        seeds = list(range(n))
+    else:
+        i0, j0 = min(
+            ((i, j) for i in range(n) for j in range(i + 1, n)),
+            key=lambda ij: (mp.nint(k_mat[ij[0]][ij[1]] / eps), ij),
+        )
+        seeds = [i0, j0]
+    for start in seeds:
+        e_s, cs = _descend(start)
+        if best_e_ms is None or e_s < best_e_ms - eps or (abs(e_s - best_e_ms) <= eps and cs < chosen_list):
+            best_e_ms, chosen_list = e_s, cs
+    chosen = set(chosen_list)
 
     ch_sorted = sorted(chosen)
     total_e = mp.fsum(
@@ -345,11 +379,16 @@ def main() -> int:
     d_bor_catalan_fm = eight * g_catalan * hbar_c_mev_fm / m_p_mev
     d_cd_sublattice_fm = mp.sqrt(two) * d_bor_fm
 
-    ev = WatsonFccGreensEvaluator(n_theta=76, n_rho=152, max_coord=16)
-    quad_000 = ev.quadrature_raw(0, 0, 0)
-    quad_110 = ev.quadrature_raw(1, 1, 0)
-    err_quad_000 = abs(quad_000 - ev.I_exact_000)
-    err_quad_110 = abs(quad_110 - ev.I_exact_110)
+    ev = WatsonFccExactEvaluator(max_coord=16)
+    exact_table_sites = len(ev.table)
+    exact_poisson_failures = poisson_residual_exact(ev.table)
+    exact_axis_mismatches = sum(
+        1 for n in range(9) if asad_axis_triple(n) != ev.table[(2 * n, 0, 0)]
+    )
+    if "--reference-quadrature" in sys.argv:
+        ref = WatsonFccGreensEvaluator(n_theta=110, n_rho=220, max_coord=16)
+        ref_err = max(abs(ref.quadrature_raw(*k) - ev.I_fcc(*k)) for k in ev.table)
+        print(f"reference 110x220 polar quadrature vs exact table: max |diff| = {mp.nstr(ref_err, 5)}")
 
     g_comb_000 = ev.I_exact_000 / four
     g_comb_110 = ev.I_exact_110 / four
@@ -585,8 +624,9 @@ def main() -> int:
             "R_nn_cserti_resistor": s85(r_nn_cserti),
             "G_tilde_FCC_000_inv_fm": s85(g_tilde_000_inv_fm),
             "G_tilde_FCC_110_inv_fm": s85(g_tilde_110_inv_fm),
-            "polar_quadrature_err_000": s85(err_quad_000),
-            "polar_quadrature_err_110": s85(err_quad_110),
+            "exact_table_sites_max_coord_16": exact_table_sites,
+            "exact_table_poisson_failures_over_Q": exact_poisson_failures,
+            "exact_table_asad_axis_mismatches_n_le_8": exact_axis_mismatches,
             "max_12nn_poisson_residual": s85(max_poisson_err),
             "poisson_12nn_residuals": poisson_checks,
             "continuum_asymptotic_ratio_at_12_8_4": s85(continuum_ratio_far),
@@ -652,11 +692,18 @@ def main() -> int:
         source="Cserti (2000) 6 * R_nn = 6 * 2(G_comb(0) - G_comb(1,1,0)) == 1",
     )
     wb.add_assertion(
-        "polar_quadrature_matches_watson_origin_80dps",
-        computed=s85(err_quad_000),
+        "exact_table_satisfies_12nn_poisson_over_Q",
+        computed=str(exact_poisson_failures),
         expected="0",
-        tolerance="1e-80",
-        source="Analytic-z + folded polar Gauss-Legendre matches exact Watson I_FCC(0) to < 1e-80",
+        tolerance="0",
+        source="Rational table (fcc_lattice_green_exact) satisfies 12 G - sum G == 4 delta exactly over Q at every interior site",
+    )
+    wb.add_assertion(
+        "exact_table_matches_asad_axis_recurrence",
+        computed=str(exact_axis_mismatches),
+        expected="0",
+        tolerance="0",
+        source="G(2n,0,0), n <= 8, equals Asad (arXiv:1210.4725) eq. 11-12 exactly",
     )
     wb.add_assertion(
         "discrete_12nn_poisson_equation_80dps",
