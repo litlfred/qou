@@ -741,6 +741,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "brieskorn1970" },
   { id: "slodowy1980" },
   { id: "shcherbak1988" },
+  { id: "podles1995" },
+  { id: "kirillov-ostrik2002" },
   { id: "yang2015icosahedron" },
   { id: "caradot2018" },
 
