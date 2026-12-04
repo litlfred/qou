@@ -11,6 +11,8 @@ framework; **framework** means it uses a QOU identification.
 
 ## Literature first
 
+- A simple closed curve on a closed orientable surface separates iff it is null-homologous; a separating curve is null-homotopic iff one side is a disk (Epstein 1966; Farb–Margalit, *A Primer on Mapping Class Groups*, §1.3).
+
 - Element orders of `S₅` are the lcm of the parts of partitions of 5: `{1,…,6}` (standard).
 - Milnor fibre of `z^a + w^b` has monodromy of order `lcm(a,b)` (Milnor 1968, *Singular points
   of complex hypersurfaces*; Brieskorn–Pham). The fibre of `z² + w^{2k}` is the fibre surface of
@@ -28,7 +30,7 @@ framework; **framework** means it uses a QOU identification.
 | G1 | On the ruled even ladder `T(2,2k)` (e, μ, τ = Hopf, `T(2,4)`, `T(2,6)`), the cyclic test and the monodromy test of `prop:s5-equivariant-torus-knots` coincide (`lcm(2,2k) = 2k`) and pass **exactly** for `k = 1, 2, 3` | `qou-xtcl` | **proved** | standard (group theory) | `QOU/StandardModel/EvenLeptonLadderS5Equivariance.lean` (`even_ladder_S5_test_iff`) |
 | G2 | Genus bound `g ≤ 4` on the even ladder admits `k ≤ 5` (five links); equivariance is strictly stronger (`k = 4, 5` pass genus, fail the test) | `qou-xtcl` | **proved** (arithmetic on Seifert data) | standard | same file (`genus_bound_admits`, `equivariance_strictly_stronger`) |
 | G3 | Three generations | `qou-x4qm`, `qou-7opd` | **conditional** on `EquivariantGenerationBridge` (no instance): "a generation is carried by `T(2,2k)` iff the `S₅` test passes" | framework | same file (`generation_count_three_of_bridge`) |
-| G4 | Why the bridge holds (physical meaning of equivariance) | `qou-x4qm` (i) | **open** | framework | — |
+| G4 | Bridge reduced: on the even ladder the separating-essential premise (each boundary curve of the Seifert surface is an essential separating curve on `Σ₄`) gives exactly `k = 1,2,3`, the same set as the `S₅` test; on the odd ladder the two disagreed. `SeparatingEssentialGenerationBridge` implies `EquivariantGenerationBridge`. Without separation (connected complement) the count is four. Smallest remaining premise: the embedding keeps each link component null-homologous on `Σ₄`, as in `S³` (separating ⇔ null-homologous) | `qou-x4qm` (i) | **conditional** on that one premise; why it holds is **open** | standard counting, framework premise | `QOU/BringsSurface/EvenLadderEssentialCurves.lean` |
 | G5 | `T(2,8)` Higgs candidate fails the same test (`S₅` has no element of order 8) | `qou-pgzo` | **proved** (the group fact); relevance depends on whether the test applies to all carriers | standard | `no_order_eight` |
 | G6 | Hopf meson `σ₁²` and electron `σ₁σ₂σ₁` have equal mass `[4]/q³`; mirror meson `σ₁⁻²` has `q⁶·m(e)` | (S4 flag, `qou-kl39`) | **proved** | standard (link invariant) | `QOU/Observations/MesonElectronMassCoincidence.lean` |
 | G7 | Mass reads only the link class, so it cannot separate a meson and a lepton with the same closure, nor e and μ under the least-trace words | `def:mass-identity` | **open**; any fix (read strand count, jet level or a normal form) is a core-definition change and needs Carl's own tap | framework | `MassReadingForced.lean`, G6 |
@@ -48,6 +50,7 @@ framework; **framework** means it uses a QOU identification.
   branch-point count now agree at three, which they did not on the odd ladder. The bridge G4 is
   still asserted, not derived, and the 2026-10-10 owner decision ("adopt no criterion") stands:
   nothing here adopts a criterion. The bean stays open on G4.
+- The bridge is reduced to one topological premise (G4): each lepton component stays null-homologous on the aether. Two independent premises now give the same three links.
 - S4's flag on the mass identity is confirmed in Lean (G6). It does not change any definition.
 
 ## Bean recommendations (not enacted without evidence of landed work)
