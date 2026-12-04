@@ -36,6 +36,13 @@ insertion is the sign `2T₃`.
    probe returns for the stationary displacement current of `σ₀σ₁σ₀` (stochastic gauge `σ/q`)
    is not a constant multiple of `e_E = q(q−1)` on `q > 1`.
 
+## Probe D (`[E,F]` as the `U_q(sl₂)` symmetry of the exclusion process)
+
+6. `fullEF_eq_neg_eps_add_extreme`: the full-space functional `Tr(K^{⊗3}Δ³[E,F]·M)/[2]³`
+   equals `−ε_flavour` plus `(q³ − q⁻³)[3]_q·χ_(3)/[2]³`. On the nucleon weight spaces `[E,F]`
+   is exactly the isospin sign `±1`, so it carries no `q`-dependence there; the open part of C1
+   is the restriction to `|T₃| = ½`, not the commutator.
+
 ## What is NOT claimed
 
 * Item 5 takes `J_e` as a closed form. That it is the flux of `σ₀σ₁σ₀` is an exact sympy
@@ -87,6 +94,36 @@ theorem epsFlavourV3_eq_bernoulli (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
         - rhoD q ^ 2 * (1 - rhoD q) *
           trace (QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.borromeanV3A q) :=
   epsN_sub_epsP_eq_bernoulli q hq hq2 _ _
+
+
+/-! ### Probe D: `[E,F]` as the exclusion process's `U_q(sl₂)` symmetry
+
+On three sites `Δ³[E,F] = (K^{⊗3} − K^{−⊗3})/(q − q⁻¹)` acts on the `N`-particle sector by
+`[2N−3]_q`. With sector traces `t₀ … t₃` (`t₀ = t₃ = χ_(3)` by Schur–Weyl, probe check D1) the
+full-space functional `Tr(K^{⊗3}Δ³[E,F]·M)/[2]³` is `fullEF`. -/
+
+/-- Balanced q-integer `[m]_q = (q^m − q^{−m})/(q − q⁻¹)`, as a polynomial for `m = 1, 3`. -/
+def qint3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
+
+/-- `Σ_N μ_{ρ_D}(N)[2N−3]_q t_N`, with `μ_{ρ_D}(N) = q^{2N−3}/[2]³` (sector weights). -/
+def fullEF (q t₀ t₁ t₂ t₃ : R) : R :=
+  (q⁻¹ ^ 3 * (-qint3 q) * t₀ + q⁻¹ * (-1) * t₁ + q * 1 * t₂ + q ^ 3 * qint3 q * t₃) / qd2 q ^ 3
+
+/-- On the nucleon sectors (`2T₃ = ±1`) the symmetry `[E,F]` is the isospin sign, so the full
+`U_q` functional is `−ε` plus an extreme-weight (`|T₃| = 3/2`) term carried by `χ_(3)` alone. -/
+theorem fullEF_eq_neg_eps_add_extreme (q t₀ t₁ t₂ : R) :
+    fullEF q t₀ t₁ t₂ t₀ =
+      -((q⁻¹ * t₁ - q * t₂) / qd2 q ^ 3) + (q ^ 3 - q⁻¹ ^ 3) * qint3 q * t₀ / qd2 q ^ 3 := by
+  unfold fullEF
+  ring
+
+/-- `qint3` is `[3]_q`. -/
+theorem qint3_eq (q : R) (hq : q ≠ 0) (hq1 : q - q⁻¹ ≠ 0) :
+    qint3 q = (q ^ 3 - q⁻¹ ^ 3) / (q - q⁻¹) := by
+  rw [eq_div_iff hq1]
+  unfold qint3
+  field_simp
+  ring
 
 /-- ASEP per-bond stationary current at density `ρ`, right rate `1`, left rate `q⁻²`. -/
 def perBondCurrent (q : R) : R := rhoD q * (1 - rhoD q) * (1 - q⁻¹ ^ 2)
