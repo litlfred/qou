@@ -1,0 +1,132 @@
+# Invariants beyond "mass = trace" (SU_q(2) / Hecke / Bring), Dec 4 2026
+
+Carl's question (Dec 4, 19:26 UTC, voice): "there was a research question related to algebraic
+invariants on SU_q(2) / Bring's, and things like mass as trace ... needed other invariants."
+
+## 1. Where the question came from
+
+No single bean carries that wording. Three live threads ask it, in different words:
+
+| Source | What it says | Status |
+|---|---|---|
+| Epic **qou-wp3y** (meson/electron coincidence), PR #11313, Lean `QOU/Observations/MesonElectronSeparatingInvariants.lean` | Mass is a Markov trace, so it reads only the link class. The meson σ₁² and the electron σ₁σ₂σ₁ close to the same Hopf link, so mass cannot separate them: another invariant is needed. | Conditional fix wired as N30 (colour-singlet channel, PR #11362) |
+| Bean **qou-q377** (hypercharge second invariant), `docs/audits/2026-08-02-hypercharge-second-invariant-milnor.md`, Lean `StandardModel/SecondCrossingInvariant.lean` | Hypercharge needs a second invariant independent of writhe; Milnor μ̄₁₂₃ selected. | Separation proved, normalisation open |
+| `docs/audits/2026-12-04-bring-su2-weyl-deformation-duality.md` | Bring ↔ SU(2) via W(A₄) = S₅, McKay ℤ/5 ⊂ SU(2); Haar is KMS not tracial (R12). | Dec 4, Derived + Readings |
+
+This note reads the question as: **list the algebraic invariants available beyond the one mass
+trace, derive what each one can and cannot see, and say what each would compute physically.**
+No measured values are used anywhere below.
+
+## 2. The structural fact that governs everything
+
+On H_n(q) (generic q, semisimple) the traces form a vector space with basis the irreducible
+characters χ_λ, λ ⊢ n (dimension p(n)). The Markov (Ocneanu) trace is one point in it:
+
+  tr_M = Σ_λ w_λ(z) χ_λ, with w_λ the Ocneanu weights (quantum dimensions up to normalisation).
+
+So "mass = trace" keeps one weighted sum and throws away the rest of the vector (χ_λ(β))_λ.
+Every candidate below is either (a) another vector in that space, (b) a non-linear function of the
+block images ρ_λ(β), or (c) data the trace forgets by construction (strand count, framing,
+presentation).
+
+**Derived no-go (checked by computation, `probes/invariants_beyond_mass/h3_block_characters.py`).** In B₃ the electron
+σ₁σ₂σ₁ is conjugate to σ₁²σ₂, the Markov stabilisation of the meson σ₁². All three block
+characters agree:
+
+| word in H₃ | χ_(3) | χ_(1,1,1) | χ_(2,1) |
+|---|---|---|---|
+| electron σ₁σ₂σ₁ | q³ | −q⁻³ | 0 |
+| stabilised meson σ₁²σ₂ | q³ | −q⁻³ | 0 |
+
+So **no conjugation invariant at fixed strand count separates them**, not just no link invariant.
+Any separating invariant must read the strand count n (the tower level), the framing, or a
+normal form. This sharpens the qou-wp3y statement: the extra invariant cannot be "another trace on
+H₃", it must be a datum of the tower H₂ ⊂ H₃.
+
+## 3. Candidate invariants and what each computes
+
+| # | Invariant | Algebraic definition | What it can see | Physical reading (proposal, not adopted) |
+|---|---|---|---|---|
+| I1 | Block characters χ_λ(β) | trace of ρ_λ(β) on each Hecke irrep | full cocenter class of β in H_n | channel content: how much of the state lives in each symmetry channel. N30's colour-singlet rule is exactly "keep the λ = (1ⁿ) (antisymmetric) block". |
+| I2 | Block determinants det ρ_λ(β) | 1-dim characters of B_n | **only the writhe w(β)**: det_λ(β) = (q^{m₊}(−q⁻¹)^{m₋})^{w}, m₊ − m₋ = χ^λ_{S_n}(transposition) | an additive U(1) charge (writhe). Derived: determinants add nothing beyond writhe. For λ = (2,1): det = (−1)^w, a parity bit. |
+| I3 | Higher power traces χ_λ(β^k), k ≥ 1 | Newton sums of the eigenvalues of ρ_λ(β) | the spectrum of the transfer operator in each block | excitation spectrum of the bound state per channel; mass is the dimension-weighted k = 1 term. Example: V₀ = σ₁σ₂⁻¹ gives 4₁ = V₀², Borromean V₀³, 8₁₈ = V₀⁴ as power traces; on (2,1), det V₀ = 1 and tr V₀^k = Chebyshev in tr V₀ = ±(q² − 1 + q⁻²). |
+| I4 | Quantum Casimir of U_q(sl₂) | central C, eigenvalue on V_N proportional to q^{N+1} + q^{−N−1} | the spin decomposition of V^{⊗n} under the closure | spin / angular momentum content; the ribbon twist θ_N is its exponentiated form, so it is the framing-dependent part that def:mass-identity divides out. |
+| I5 | Quantum dimensions [N+1]_q and Ocneanu weights w_λ | trace of the identity per block | multiplicity of each channel | degeneracy / statistical weight of a channel; these are the weights that combine I1 into the mass trace. |
+| I6 | Unnormalised (level-reading) trace | Tr over V^{⊗n} without the Markov normalisation | **strand count n** (gains a factor per stabilisation) | the tower level, so lepton number read from the strand slot. This is the only family here that separates meson from electron without a colour label (matches the "L on module/strand slot" research path, kept open by Carl). |
+| I7 | Milnor μ̄₁₂₃ | degree-2 link-homotopy invariant | triple linking, independent of pairwise linking | hypercharge's second invariant (qou-q377, already in corpus). Zero on 2-component links, so it cannot help meson vs electron. |
+| I8 | Haar–KMS modular data on O_q(SU(2)) | h(ab) = h(b ν(a)), ν(α) = q²α | weights of the torus action (the modular spectrum q^{2k}) | ordering / "temperature" of the observable; the twist by which the Frobenius pairing fails to be symmetric (Dec 4 duality doc R12). The averaging step (Hecke class sum / Ocneanu / Haar–KMS) is owned by the mass-tower thread. |
+| I9 | S₅ Lefschetz numbers on Bring | tr(g on H⁰(Ω)) = χ_{std⊗sgn}(g); fixed points = 2 − 2χ(g) | fixed-point count of each symmetry | number of configurations left fixed by each symmetry: a selection-rule count. Values below. |
+| I10 | Arithmetic invariants of Bring | Jac(Bring) ~ E⁴; j(E), conductor (corpus: 50) | the isogeny class of the colour curve | no physical reading proposed; the 50a1 check is still open (bring-symmetry-quotients note). |
+
+### I9 values (derived by hand from the character table, cross-checked with Riemann–Hurwitz)
+
+std⊗sgn on the seven S₅ classes, and the number of fixed points of g on Bring:
+
+| class | e | (12) | (12)(34) | (123) | (123)(45) | (1234) | (12345) |
+|---|---|---|---|---|---|---|---|
+| χ_{std⊗sgn} | 4 | −2 | 0 | 1 | 1 | 0 | −1 |
+| fixed points 2 − 2χ | (χ = −6) | 6 | 2 | 0 | 0 | 2 | 4 |
+
+Check against the (2,4,5) orbit sizes 60, 30, 24: each of the 10 transpositions fixes 60/10 = 6
+points; each of the 15 C₄'s fixes 30/15 = 2 points, and (12)(34) lies in exactly one C₄, so 2; each
+of the 6 C₅'s fixes 24/6 = 4 points; elements of order 3 and 6 fix nothing. All agree.
+
+## 4. What this says
+
+1. Everything a trace can say is the vector (χ_λ(β))_λ (I1); mass keeps one weighted sum of it.
+   The colour-singlet rule N30 is already "use a different vector in that space".
+2. Determinants (I2) look new but read only writhe. Derived, so they can be dropped as candidates.
+3. Spectral data (I3) is the honest "more than the trace" at fixed n: it is the transfer-operator
+   spectrum per channel, and it already organises the 4₁ / Borromean / 8₁₈ family.
+4. The meson/electron split cannot come from any of I1–I5 or I7 (Section 2 no-go). It needs I6
+   (strand count) or a channel label (N30). That choice is a core-definition change and stays Carl's.
+5. Bring's symmetry invariants (I9) are exact integers; they would enter as selection-rule counts,
+   not as masses.
+
+## 5. Lean (each has a plain-language equivalent)
+
+File: `folio/quantum-observable-universe/lean/QOU/MassTheory/InvariantsBeyondMassTrace.lean`,
+sorry-free, axioms `[propext, Classical.choice, Quot.sound]`; L3 by `decide +kernel` over `S₅`.
+L3 compares Macbeath's fixed-point count for the generating vector `((0 1), y, (0 1 2 3 4))` with
+`2 − 2χ_{std⊗sgn}`.
+
+
+- L1: "The determinant of any Hecke irrep on a braid depends only on the writhe." (I2)
+- L2: "σ₁σ₂σ₁ and σ₁²σ₂ have equal characters in every irrep of H₃." (Section 2 no-go)
+- L3: "Each S₅ element fixes 2 − 2χ_{std⊗sgn}(g) points of Bring's curve", with the table above. (I9)
+- L4: "The annular classes of the meson and the electron are different." (Section 6)
+
+## 6. The separating invariant: the annular (solid-torus) class
+
+Section 2 shows no conjugation invariant at fixed strand count separates the electron from the
+stabilised meson. What does separate them, without changing anything else, is the closure of the
+braid **in the solid torus around the braid axis**, not in the plane.
+
+**Derivation.** The HOMFLY skein of the annulus is the polynomial ring on the core curves `A_m`
+(the closure of `σ₁⋯σ_{m−1}`, winding `m` times around the axis) (Turaev 1988; Morton–Aiston 1998).
+With the skein relation `σ² = hσ + 1`:
+
+- meson `σ₁²` (2 strands) `= 1 + hσ₁`, annular class `A₁² + h A₂`;
+- electron `σ₁σ₂σ₁ ∼ σ₁²σ₂ = σ₂ + hσ₁σ₂` (3 strands), annular class `A₁A₂ + h A₃`.
+
+These are different polynomials (Lean L4). At `h = 0` they are the power sums of the cycle types,
+`p₁²` and `p₁p₂`: the meson's two components each wind once around the axis, the electron's wind
+twice and once. The planar evaluation (the Markov trace, so the mass) collapses the annulus onto the
+plane. In Ocneanu normalisation (`E_n(x) = δ^{n−1} tr(x)`) it gives meson `δ(1 + hz)` and electron
+`δ²z(1 + hz)`, equal up to one positive-kink factor `δz`, which is exactly what the framing
+correction in `def:mass-identity` removes.
+
+**What it unifies.** The annular class in degree `n` has the basis `Q_λ` (closures of the Hecke
+idempotents, `λ ⊢ n`). Its coordinates are the block characters χ_λ (I1); its degree is the strand
+count (I6); its `h = 0` shadow is the axis winding (the third separator in
+`MesonElectronSeparatingInvariants.lean`); and N30's colour-singlet rule reads one coordinate of it
+(`λ = (1ⁿ)`). The mass is its planar shadow. So the three separating options listed in qou-wp3y
+(strand count, writhe/framing, winding) and the colour route N30 are all projections of one invariant.
+
+**Physical reading (proposal, not adopted).** The braid axis is the closure direction (the
+cyclic time / fibre direction of the closure). The annular class records how the particle's
+worldlines wind around it: total winding = tower level (lepton-number reading), winding
+partition = how the components share it, χ_λ = channel content. Mass forgets the axis.
+
+**Status.** Derived (skein reduction cited, inequality in Lean). Using the annular class as the
+labelled observable beside `def:mass-identity` is a core-definition choice, so it is Carl's call.

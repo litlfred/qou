@@ -1,0 +1,232 @@
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.Algebra.MvPolynomial.Eval
+
+/-!
+# QOU.MassTheory.InvariantsBeyondMassTrace
+
+The mass identity is a Markov trace. This file proves three exact facts about the
+invariants one might add to it. Each has a plain-language statement.
+
+* **L1 (determinants read only the writhe).** If two group elements `a, b` satisfy the
+  braid relation `a b a = b a b`, then every homomorphism to a commutative group takes the
+  same value on `a` and on `b`. So the determinant of any matrix representation of the
+  three-strand braid group, evaluated on a braid word, depends only on the writhe
+  (the signed letter count): `det ρ(w) = (det ρ(σ₁))^{writhe w}`.
+* **L2 (electron = stabilised meson in every representation).** The electron word
+  `σ₁σ₂σ₁` is conjugate to `σ₁²σ₂`, the Markov stabilisation of the meson word `σ₁²`
+  (already in the free group: `σ₁σ₂σ₁ = σ₁⁻¹ (σ₁σ₁σ₂) σ₁`). So every class function,
+  in particular every character `tr ρ(·)` of every matrix representation, agrees on them.
+  No invariant of three-strand braids up to conjugation separates the electron from the
+  stabilised meson; a separating invariant must read the strand count, the framing, or a
+  colour label.
+* **L3 (fixed points of Bring's symmetries).** Bring's curve is the `S₅`-cover of the
+  sphere with branching data `(2,4,5)`, generating vector `x = (0 1)`, `y`, `z = (0 1 2 3 4)`
+  with `x y z = 1`. Macbeath's formula counts the fixed points of `g ≠ 1` as
+  `|C(g)| · Σᵢ #{k : 0 < k < mᵢ, cᵢ^k ∼ g} / mᵢ`. For every non-identity class this equals
+  `2 − 2χ(g)`, where `χ(g) = sign(g)·(#fix_{Fin 5}(g) − 1)` is the character of
+  `std ⊗ sgn` (the representation on holomorphic differentials). Counts by class:
+  `(01)`: 6, `(01)(23)`: 2, `(012)`: 0, `(012)(34)`: 0, `(0123)`: 2, `(01234)`: 4.
+  The check is a finite computation (`decide`) over the 120 permutations.
+
+* **L4 (the annular class separates them).** In the HOMFLY skein of the annulus
+  (Turaev: the polynomial ring on the core curves `A_m`, `A_m` winding `m` times), the skein
+  relation `σ² = hσ + 1` sends the meson `σ₁²` (two strands) to `A₁² + h A₂` and the electron
+  `σ₁σ₂σ₁ ∼ σ₁²σ₂ = σ₂ + h σ₁σ₂` (three strands) to `A₁A₂ + h A₃`. The two classes are
+  different polynomials (L4 below: they differ already at `h = 0`, where they are the power
+  sums `p₁²` and `p₁p₂` of the cycle types). The planar evaluation (the Markov trace) sends both to
+  the same value up to the factor of one positive kink (`δz` in Ocneanu normalisation:
+  electron `δ²z(1 + hz)`, meson `δ(1 + hz)`). The skein reduction is cited (Turaev 1988;
+  Morton–Aiston 1998), not formalised; L4 proves only that the two classes differ.
+
+Scope: L1 and L2 are group theory valid for any representation over any commutative ring.
+L3 checks the numerical agreement of the two counts; the Lefschetz and Macbeath theorems
+that give them their geometric meaning are cited, not formalised. No real numbers and no
+measured values occur.
+
+Write-up: `docs/audits/2026-12-04-invariants-beyond-mass-trace.md`; bean qou-wp3y.
+**Ground ring**: any `CommRing` (L1, L2); `ℤ` (L3).
+-/
+
+namespace QOU.MassTheory.InvariantsBeyondMassTrace
+
+/-! ## L1: homomorphisms to commutative groups read only the writhe -/
+
+section L1
+
+variable {G A : Type*} [Group G] [CommGroup A]
+
+/-- If `a b a = b a b` then any homomorphism to a commutative group identifies `a` and `b`. -/
+theorem hom_eq_of_braid (φ : G →* A) {a b : G} (h : a * b * a = b * a * b) :
+    φ a = φ b := by
+  have h' := congrArg φ h
+  simp only [map_mul] at h'
+  -- in a commutative group: φa² φb = φb² φa
+  have : φ a * (φ a * φ b) = φ b * (φ a * φ b) := by
+    calc φ a * (φ a * φ b) = φ a * φ b * φ a := by rw [mul_comm (φ a) (φ a * φ b)]
+      _ = φ b * φ a * φ b := h'
+      _ = φ b * (φ a * φ b) := by rw [mul_assoc, mul_comm (φ a) (φ b)]
+  exact mul_right_cancel this
+
+/-- A three-strand braid word: letters `(i, s)` with `i = false` for `σ₁`, `true` for `σ₂`,
+and `s = true` for a positive crossing. -/
+abbrev Word := List (Bool × Bool)
+
+/-- Evaluate a word given images of the two generators. -/
+def eval (a b : G) : Word → G
+  | [] => 1
+  | (i, s) :: w => (if i then (if s then b else b⁻¹) else (if s then a else a⁻¹)) * eval a b w
+
+/-- Writhe: the number of positive letters minus the number of negative letters. -/
+def writhe : Word → ℤ
+  | [] => 0
+  | (_, s) :: w => (if s then 1 else -1) + writhe w
+
+/-- **L1.** A homomorphism to a commutative group, on a braid word, is `φ(σ₁)^writhe`. -/
+theorem hom_eval_eq_zpow_writhe (φ : G →* A) {a b : G} (h : a * b * a = b * a * b)
+    (w : Word) : φ (eval a b w) = φ a ^ writhe w := by
+  have hab := hom_eq_of_braid φ h
+  induction w with
+  | nil => simp [eval, writhe]
+  | cons x w ih =>
+    obtain ⟨i, s⟩ := x
+    cases i <;> cases s <;>
+      simp [eval, writhe, map_mul, ih, hab, zpow_add, zpow_neg, zpow_one]
+
+/-- **L1 for determinants.** For any representation of the braid relation by invertible
+matrices over a commutative ring, `det ρ(w) = (det ρ(σ₁))^{writhe w}`. -/
+theorem det_eval_eq_zpow_writhe {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    {a b : (Matrix n n R)ˣ} (h : a * b * a = b * a * b) (w : Word) :
+    Units.map (Matrix.detMonoidHom : Matrix n n R →* R) (eval a b w)
+      = Units.map (Matrix.detMonoidHom : Matrix n n R →* R) a ^ writhe w :=
+  hom_eval_eq_zpow_writhe (Units.map (Matrix.detMonoidHom : Matrix n n R →* R)) h w
+
+end L1
+
+/-! ## L2: the electron and the stabilised meson are conjugate -/
+
+section L2
+
+variable {G : Type*} [Group G]
+
+/-- `σ₁σ₂σ₁ = σ₁⁻¹ (σ₁σ₁σ₂) σ₁`, already in the free group. -/
+theorem electron_conj_stabMeson (a b : G) : a * b * a = a⁻¹ * (a * a * b) * a := by
+  group
+
+/-- **L2.** Every class function agrees on the electron word and the stabilised meson. -/
+theorem classFun_electron_eq_stabMeson {X : Type*} (f : G → X)
+    (hf : ∀ g x, f (g⁻¹ * x * g) = f x) (a b : G) : f (a * b * a) = f (a * a * b) := by
+  rw [electron_conj_stabMeson, hf]
+
+/-- **L2 for characters.** For every representation by invertible matrices over a
+commutative ring, the traces of the electron word and the stabilised meson word agree. -/
+theorem trace_electron_eq_stabMeson {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
+    (a b : (Matrix n n R)ˣ) :
+    Matrix.trace ((a * b * a : (Matrix n n R)ˣ) : Matrix n n R)
+      = Matrix.trace ((a * a * b : (Matrix n n R)ˣ) : Matrix n n R) := by
+  refine classFun_electron_eq_stabMeson
+    (fun u : (Matrix n n R)ˣ => Matrix.trace (u : Matrix n n R)) ?_ a b
+  intro g x
+  simp only [Units.val_mul]
+  rw [Matrix.trace_mul_comm, ← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul]
+
+end L2
+
+/-! ## L3: fixed points of `S₅` on Bring's curve -/
+
+section L3
+
+open Equiv
+
+/-- The order-2 generator `x = (0 1)`. -/
+def gx : Perm (Fin 5) := swap 0 1
+
+/-- The order-5 generator `z = (0 1 2 3 4)`, `i ↦ i + 1`. -/
+def gz : Perm (Fin 5) := finRotate 5
+
+/-- The order-4 generator `y = x⁻¹ z⁻¹`, so that `x y z = 1`. -/
+def gy : Perm (Fin 5) := gx⁻¹ * gz⁻¹
+
+theorem gen_product : gx * gy * gz = 1 := by decide +kernel
+
+theorem gx_order : gx ^ 2 = 1 ∧ gx ≠ 1 := by decide +kernel
+theorem gy_order : gy ^ 4 = 1 ∧ gy ^ 2 ≠ 1 := by decide +kernel
+theorem gz_order : gz ^ 5 = 1 ∧ gz ≠ 1 := by decide +kernel
+
+/-- Conjugacy in `S₅`, decided by search. -/
+def conj (g h : Perm (Fin 5)) : Bool := decide (∃ k : Perm (Fin 5), k * g * k⁻¹ = h)
+
+/-- Size of the centraliser. -/
+def centSize (g : Perm (Fin 5)) : ℕ :=
+  (Finset.univ.filter (fun k : Perm (Fin 5) => k * g = g * k)).card
+
+/-- `#{k : 0 < k < m, c^k ∼ g}`. -/
+def powConjCount (c : Perm (Fin 5)) (m : ℕ) (g : Perm (Fin 5)) : ℕ :=
+  ((Finset.range m).filter (fun k => 0 < k ∧ conj (c ^ k) g)).card
+
+/-- Macbeath's fixed-point count for the cover with generating vector `(gx, gy, gz)`,
+branch orders `(2, 4, 5)`, written with a common denominator `20 = lcm(2,4,5)`:
+`fix(g) = |C(g)| (10·n₂ + 5·n₄ + 4·n₅) / 20`. -/
+def macbeathFix (g : Perm (Fin 5)) : ℤ :=
+  (centSize g * (10 * powConjCount gx 2 g + 5 * powConjCount gy 4 g
+    + 4 * powConjCount gz 5 g) / 20 : ℕ)
+
+/-- Character of `std ⊗ sgn`: `sign(g) · (#fixed points on Fin 5 − 1)`. -/
+def chiStdSgn (g : Perm (Fin 5)) : ℤ :=
+  (Perm.sign g : ℤ) * ((Finset.univ.filter (fun i => g i = i)).card - 1 : ℤ)
+
+/-- Class representatives of the six non-identity classes of `S₅`. -/
+def reps : List (Perm (Fin 5)) :=
+  [swap 0 1, swap 0 1 * swap 2 3, swap 0 1 * swap 1 2,
+   swap 0 1 * swap 1 2 * swap 3 4, swap 0 1 * swap 1 2 * swap 2 3, finRotate 5]
+
+/-- The division by `20` in `macbeathFix` is exact on every non-identity class. -/
+theorem macbeath_numerator_dvd : ∀ g ∈ reps,
+    (centSize g * (10 * powConjCount gx 2 g + 5 * powConjCount gy 4 g
+      + 4 * powConjCount gz 5 g)) % 20 = 0 := by
+  decide +kernel
+
+/-- **L3.** For every non-identity class, Macbeath's count equals `2 − 2χ_{std⊗sgn}`. -/
+theorem macbeathFix_eq_lefschetz : ∀ g ∈ reps, macbeathFix g = 2 - 2 * chiStdSgn g := by
+  decide +kernel
+
+/-- The fixed-point counts by class: 6, 2, 0, 0, 2, 4. -/
+theorem fixed_point_table : reps.map macbeathFix = [6, 2, 0, 0, 2, 4] := by decide +kernel
+
+/-- The identity: `χ(1) = 4 = genus`, and `2 − 2·4 = −6` is Bring's Euler characteristic. -/
+theorem chiStdSgn_one : chiStdSgn 1 = 4 ∧ 2 - 2 * chiStdSgn 1 = -6 := by decide +kernel
+
+end L3
+
+/-! ## L4: the annular classes of the meson and the electron differ -/
+
+section L4
+
+open MvPolynomial
+
+/-- Variables: `h`, then the core curves `A₁, A₂, A₃` of the annulus. -/
+inductive AnnVar | h | A1 | A2 | A3
+  deriving DecidableEq
+
+/-- Annular class of the meson `σ₁²`: `A₁² + h A₂`. -/
+noncomputable def mesonAnnular : MvPolynomial AnnVar ℤ :=
+  X .A1 ^ 2 + X .h * X .A2
+
+/-- Annular class of the electron `σ₁σ₂σ₁`: `A₁A₂ + h A₃`. -/
+noncomputable def electronAnnular : MvPolynomial AnnVar ℤ :=
+  X .A1 * X .A2 + X .h * X .A3
+
+/-- **L4.** The two annular classes are different. Proof: evaluate at `h = 0`,
+`A₁ = 2`, `A₂ = 3`, `A₃ = 5` (giving `4` and `6`). -/
+theorem mesonAnnular_ne_electronAnnular : mesonAnnular ≠ electronAnnular := by
+  intro hEq
+  have := congrArg (MvPolynomial.eval (fun v : AnnVar => match v with
+    | .h => (0 : ℤ) | .A1 => 2 | .A2 => 3 | .A3 => 5)) hEq
+  simp [mesonAnnular, electronAnnular] at this
+
+end L4
+
+end QOU.MassTheory.InvariantsBeyondMassTrace
+
