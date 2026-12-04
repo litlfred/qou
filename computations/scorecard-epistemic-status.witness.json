@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:21:31.885506+00:00",
-  "commitSha": "e07e55bf5891249846bea42f698b290d3a1e107c",
+  "computedAt": "2026-12-04T16:31:31.938107+00:00",
+  "commitSha": "69ba1cbae84bdbe11238f1ab15757d970e9569dd",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "82a938378410",
-  "scriptCommitSha": "8aab8ad7574c59ea16be60b0b5a3a11b1c6d3bff",
+  "scriptHash": "172df414608c",
+  "scriptCommitSha": "89a6708b7b9ea261911b6a571ea5f48311bc7fc1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -353,12 +353,12 @@
         "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
       },
       "q_beta_nine_strand_weyl_sinh": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-        "basis_excerpt": "class WeylBalancedFiniteQDilogScale",
-        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0 with Weyl-balanced 2 sinh(tau/2)-normalized quantum dilogarithm (bar-even u <-> u^-1, 0 circular I_9); conditional on C9-F, C9-H and WeylBalancedFiniteQDilogScale"
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
+        "basis_excerpt": "Selected, not Conditional",
+        "gloss": "9-strand KMS release 2 (8 G_q^sinh m_e) ln q0; the scale Lambda = 8G m_e was chosen among corpus scales (this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones (red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"
       },
       "q_beta_tritium_15_strand": {
         "status": "Conditional",
@@ -366,7 +366,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
         "basis_excerpt": "class TritiumMirrorCoulombClosure",
-        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on WeylBalancedFiniteQDilogScale and TritiumMirrorCoulombClosure"
+        "gloss": "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) (Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"
       },
       "v_weak": {
         "status": "Conditional",
@@ -548,8 +548,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 13,
-      "Selected": 4,
-      "Conditional": 31,
+      "Selected": 5,
+      "Conditional": 30,
       "Unclassified": 6
     }
   },

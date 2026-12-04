@@ -235,7 +235,7 @@ theorem det_twoPortCoupled (d δ g : R) :
 
 /-- Over any strict ordered field, every nonzero gyrator coupling `g ≠ 0` strictly boosts the
 deuteron port determinant above `1`: `1 < det(I₂ + G_gyr(g))`. -/
-theorem one_lt_det_deuteronGyrator {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem one_lt_det_deuteronGyrator {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {g : K} (hg : g ≠ 0) :
     1 < (1 + deuteronGyrator g).det := by
   rw [det_one_add_deuteronGyrator]
@@ -341,7 +341,7 @@ Over any strict ordered field `K`:
    `(1 + g²)² < 1 + 2 * (2 g²) + Δ_cyc` whenever `g ≠ 0` and `g² < 2`, so the 3-body residual
    determinant ratio lies strictly above `1` (`b₃(K₃) > 0`). -/
 theorem three_body_residual_sign_dichotomy
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {g12 g23 g Δ_cyc : K}
     (hg12 : g12 ≠ 0) (hg23 : g23 ≠ 0) (hg : g ≠ 0) (hg_lt : g ^ 2 < 2) (hΔ : 0 ≤ Δ_cyc) :
     (1 + openChainP3Gyrator g12 g23).det <
