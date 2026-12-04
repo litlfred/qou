@@ -18,7 +18,7 @@ denominator without division. Here the slot coefficient is the quotient
 
 and in any ordered field:
 
-* `slotCoeff_sandwich`: `p^{n²} / ((1 − p²)ⁿ n!) ≤ e_n ≤ p^{n²−Σ_{i<n} i} / ((1 − p²)ⁿ n!)`;
+* `slotCoeff_sandwich`: `e_n (1 − p²)ⁿ n! p^{Σ_{i<n} i} ≤ p^{n²} ≤ e_n (1 − p²)ⁿ n!` (multiplied out);
 * `slotCoeff_succ`, `slotRatio_succ_le`: `e_{n+1} = e_n · r_n`, `r_n = p^{2n+1}/(1 − p^{2n+2})`
   antitone in `n`;
 * `slot_tail_le`: **certified truncation**. For `x ≥ 0`, if `ρ = x·r_{N+1} < 1`, every finite piece
@@ -41,34 +41,28 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- The slot's Euler divided power `e_n = p^{n²} / ∏_{i=1}^{n} (1 − p^{2i})`. -/
 def slotCoeff (p : K) (n : ℕ) : K := p ^ (n ^ 2) / qPochSelf (p ^ 2) n
 
-/-- **Horn sandwich for the slot coefficients.** For `0 ≤ p < 1`,
+/-- **Horn sandwich for the slot coefficients**, multiplied out (no factorial is inverted).
+For `0 ≤ p < 1`,
 
-    p^{n²} / ((1 − p²)ⁿ n!)  ≤  e_n  ≤  p^{n²} / ((1 − p²)ⁿ n! p^{Σ_{i<n} i}).
+    e_n · (1 − p²)ⁿ n! p^{Σ_{i<n} i}  ≤  p^{n²}  ≤  e_n · (1 − p²)ⁿ n!.
 
 The area `1/((1 − p²)ⁿ n!)` is the classical divided power; the bulk `∏ [i]_{p²}/i` lies in
 `[p^{Σ i}, 1]`. -/
 theorem slotCoeff_sandwich {p : K} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
-    p ^ (n ^ 2) / ((1 - p ^ 2) ^ n * (n.factorial : K)) ≤ slotCoeff p n ∧
-      slotCoeff p n ≤
-        p ^ (n ^ 2) / ((1 - p ^ 2) ^ n * ((n.factorial : K) * p ^ (∑ i ∈ range n, i))) := by
-  have hpp : 0 < 1 - p ^ 2 := by nlinarith
-  have hc : 0 < (1 - p ^ 2) ^ n := pow_pos hpp n
+    p ^ (n ^ 2) ≤ slotCoeff p n * ((1 - p ^ 2) ^ n * (n.factorial : K)) ∧
+      slotCoeff p n * ((1 - p ^ 2) ^ n * ((n.factorial : K) * p ^ (∑ i ∈ range n, i))) ≤
+        p ^ (n ^ 2) := by
   have hden := qPochSelf_sq_pos hp0 hp1 n
-  unfold slotCoeff
-  rw [qPochSelf_eq] at hden ⊢
-  have hnum : 0 ≤ p ^ (n ^ 2) := pow_nonneg hp0 _
+  have hS := qPochSelf_sq_sandwich hp0 hp1.le n
+  have he : 0 ≤ slotCoeff p n := div_nonneg (pow_nonneg hp0 _) hden.le
+  have hmul : slotCoeff p n * qPochSelf (p ^ 2) n = p ^ (n ^ 2) := by
+    unfold slotCoeff
+    exact div_mul_cancel₀ _ hden.ne'
   constructor
-  · apply div_le_div_of_nonneg_left hnum hden
-    exact mul_le_mul_of_nonneg_left (qFact_le_factorial hp0 hp1.le n) hc.le
-  · rcases hp0.lt_or_eq with hpos | hzero
-    · apply div_le_div_of_nonneg_left hnum
-      · exact mul_pos hc (mul_pos (Nat.cast_pos.mpr (Nat.factorial_pos n)) (pow_pos hpos _))
-      · exact mul_le_mul_of_nonneg_left (factorial_mul_pow_le_qFact hp0 n) hc.le
-    · subst hzero
-      rcases Nat.eq_zero_or_pos n with rfl | hn
-      · simp [qFact]
-      · have : (0 : K) ^ (n ^ 2) = 0 := zero_pow (by positivity)
-        simp [this]
+  · rw [← hmul]
+    exact mul_le_mul_of_nonneg_left hS.2 he
+  · rw [← hmul]
+    exact mul_le_mul_of_nonneg_left hS.1 he
 
 /-- The ratio `r_n = e_{n+1}/e_n = p^{2n+1} / (1 − p^{2n+2})`. -/
 def slotRatio (p : K) (n : ℕ) : K := p ^ (2 * n + 1) / (1 - (p ^ 2) ^ (n + 1))
