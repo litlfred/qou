@@ -33,13 +33,23 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import re
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CRATES = ROOT / "tool-defs" / "crates.json"
+
+
+RUSTDOC_CHROME_MARK = "/* qou: site chrome in rustdoc */"
+RUSTDOC_CHROME_CSS = (
+    "\n" + RUSTDOC_CHROME_MARK + "\n"
+    "body.rustdoc{flex-wrap:wrap}\n"
+    "body.rustdoc>.fa-page-bar{flex:0 0 100%;max-width:100%}\n"
+    "@media (min-width:701px){body.rustdoc>.sidebar{"
+    "top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px));"
+    "height:calc(100vh - var(--fa-staging-offset,0px) - var(--fa-page-bar-h,0px))}}\n"
+)
 
 
 def esc(s: str) -> str:
@@ -51,20 +61,18 @@ def ident(name: str) -> str:
     return name.replace("-", "_")
 
 
-def default_members() -> set[str]:
-    """Paths in the root Cargo.toml's `default-members`: what `cargo doc` builds."""
-    text = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
-    m = re.search(r"^default-members\s*=\s*\[(.*?)\]", text, re.S | re.M)
-    return set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+def page_dirs(c: dict) -> list[str]:
+    """Where rustdoc writes a crate's pages: its library, else each binary."""
+    dirs = [ident(c.get("libName") or c["name"])]
+    dirs += [ident(b["name"]) for b in c.get("bins", []) if b.get("name")]
+    return list(dict.fromkeys(dirs))
 
 
-def no_pages_reason(c: dict, defaults: set[str]) -> str:
-    """Why a crate the graph registers has no API pages."""
-    if not c.get("workspaceMember", True):
-        return "outside the workspace: a binding built for its own target"
-    if c.get("path") not in defaults:
-        return "not a default workspace member: a binding built for its own target"
-    return "binary only, no library"
+def no_pages_reason(c: dict) -> str:
+    """Why a crate the graph registers has no API pages: rustdoc wrote none for
+    it at publish (every crate is documented, so this is a failed build)."""
+    where = "outside the workspace" if not c.get("workspaceMember", True) else "a workspace member"
+    return f"rustdoc failed for this crate at publish ({where}); see the Site publish log"
 
 
 def main() -> int:
@@ -89,20 +97,35 @@ def main() -> int:
             else:
                 shutil.copy2(entry, dest)
 
+    # The site's chrome lands in rustdoc's own body, which is a flex ROW
+    # (sidebar | main). Injected there, the full-width site bar became a third
+    # column and took half the window, squeezing the docs (owner, 2026-12-04:
+    # "bad render"). Give the bar a line of its own, and keep rustdoc's sticky
+    # sidebar below the bar once the bar sticks. Appended to rustdoc's own
+    # stylesheet so it reaches every page; the general fix belongs in the
+    # platform's page-layout.css, which does not yet know rustdoc's body.
+    for css in out.glob("static.files/rustdoc-*.css"):
+        text = css.read_text(encoding="utf-8")
+        if RUSTDOC_CHROME_MARK not in text:
+            css.write_text(text + RUSTDOC_CHROME_CSS, encoding="utf-8")
+
     repo = json.loads((ROOT / "qou.json").read_text(encoding="utf-8")).get("repository", "")
-    defaults = default_members()
     rows, documented = [], 0
     for c in sorted(crates, key=lambda c: c["name"]):
         name = c["name"]
-        page = out / ident(name) / "index.html"
+        found = [d for d in page_dirs(c) if (out / d / "index.html").is_file()]
         src = f"https://github.com/{repo}/tree/main/{c['path']}" if repo else ""
-        if page.is_file():
+        if found:
             documented += 1
-            link = f'<a href="{esc(ident(name))}/index.html"><code>{esc(name)}</code></a>'
-            status = "API"
+            link = f'<a href="{esc(found[0])}/index.html"><code>{esc(name)}</code></a>'
+            status = f'<a href="{esc(found[0])}/index.html">API</a>'
+            more = found[1:]
+            if more:
+                bins = ", ".join(f'<a href="{esc(d)}/index.html">{esc(d)}</a>' for d in more)
+                status += f"<details><summary>{len(more)} binar{'y' if len(more) == 1 else 'ies'}</summary>{bins}</details>"
         else:
             link = f"<code>{esc(name)}</code>"
-            status = esc(no_pages_reason(c, defaults))
+            status = esc(no_pages_reason(c))
         feats = ", ".join(c.get("defaultFeatures", []))
         rows.append(
             "<tr>"
@@ -131,9 +154,9 @@ th {{ font-weight: 600; }}
 <body>
 <h1>Rust API</h1>
 <p>The Rust crates of this repository, as the <code>tools</code> knowledge graph registers them
-(<code>tool-defs/crates.json</code>). Each library crate links to its API pages, built by
-<code>cargo doc --no-deps --lib</code> at publish. {documented} of {len(crates)} crates have pages;
-the others are listed with the reason they have none.</p>
+(<code>tool-defs/crates.json</code>). Every crate links to its API pages, built by
+<code>cargo doc</code> at publish, libraries and binaries alike, including the bindings the workspace builds for their own targets. {documented} of {len(crates)} crates have pages;
+a crate without pages is listed with the reason.</p>
 <p>Search across every documented crate from any crate's page.</p>
 <table>
 <thead><tr><th>Crate</th><th>Version</th><th>Description</th><th>Default features</th><th>Pages</th><th>Source</th></tr></thead>
