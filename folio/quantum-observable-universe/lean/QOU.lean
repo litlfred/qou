@@ -56,6 +56,7 @@ import QOU.Core.CutApply
 import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
+import QOU.Core.AdelicMassPlaces
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.CutApplyOrder
 import QOU.Core.LogCutOrder
