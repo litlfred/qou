@@ -32,7 +32,7 @@ def PLHomeomorphic (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrder
     MapsTo g Y X ∧ InvOn g f X Y
 
 /-- The boundary of the simplex on `τ` over `𝕜`. -/
-def simplexBoundarySet (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+def simplexBoundarySet (𝕜 : Type*) [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
     {E : Type*} [AddCommGroup E] [Module 𝕜 E] (τ : Finset E) : Set E :=
   ⋃ s ∈ {s : Finset E | s.Nonempty ∧ s ⊂ τ}, convexHull 𝕜 (s : Set E)
 

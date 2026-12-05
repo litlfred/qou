@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import Mathlib.CategoryTheory.Monoidal.Category
 
@@ -31,16 +32,6 @@ open CategoryTheory MonoidalCategory Finset QOU.KZ.FuchsianFormal QOU.KZ.BlockRe
 
 /-! ### Unitors -/
 
-/-- Legs of `𝟙 ⊗ X`. -/
-def leftLegs (X : Obj) : Leaves (tensor unit X) ≃ Leaves X := Equiv.emptySum _ _
-/-- Legs of `X ⊗ 𝟙`. -/
-def rightLegs (X : Obj) : Leaves (tensor X unit) ≃ Leaves X := Equiv.sumEmpty _ _
-
-theorem equivariant_reidx {X Y : Obj} (e : Leaves X ≃ Leaves Y) :
-    Equivariant (X := X) (Y := Y) (reidx e) := by
-  intro a _
-  rw [ρ_eq_diag, ρ_eq_diag, reidx_diag]
-
 /-- A reindexing as an isomorphism of `D_ℏ`. -/
 def reidxIso {X Y : Obj} (e : Leaves X ≃ Leaves Y) : X ≅ Y where
   hom := ⟨reidx e, equivariant_reidx e⟩
@@ -52,28 +43,9 @@ def reidxIso {X Y : Obj} (e : Leaves X ≃ Leaves Y) : X ≅ Y where
     show reidx e * reidx e.symm = 1
     rw [reidx_mul, Equiv.symm_trans_self, reidx_refl])
 
-theorem one_unit_apply (x y : Idx unit) : (1 : Matrix (Idx unit) (Idx unit) ℂ) x y = 1 := by
-  rw [Matrix.one_apply, if_pos (Subsingleton.elim x y)]
-
 /-- The tensor product of morphisms. -/
 def tensHom {X₁ Y₁ X₂ Y₂ : Obj} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : tensor X₁ X₂ ⟶ tensor Y₁ Y₂ :=
   ⟨kron f.1 g.1, equivariant_kron f.2 g.2⟩
-
-theorem leftUnitor_natural {X Y : Obj} (f : X ⟶ Y) :
-    reidx (leftLegs Y) * kron (1 : Matrix (Idx unit) (Idx unit) ℂ) f.1 =
-      f.1 * reidx (leftLegs X) := by
-  ext y x
-  rw [reidx_mul_apply, mul_reidx_apply]
-  rw [kron_apply, Matrix.one_apply, if_pos (Subsingleton.elim _ _), one_mul]
-  rfl
-
-theorem rightUnitor_natural {X Y : Obj} (f : X ⟶ Y) :
-    reidx (rightLegs Y) * kron f.1 (1 : Matrix (Idx unit) (Idx unit) ℂ) =
-      f.1 * reidx (rightLegs X) := by
-  ext y x
-  rw [reidx_mul_apply, mul_reidx_apply]
-  rw [kron_apply, Matrix.one_apply, if_pos (Subsingleton.elim _ _), mul_one]
-  rfl
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 

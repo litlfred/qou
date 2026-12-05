@@ -1,0 +1,15 @@
+S3 e         cycles=3  T_D(q=1)=  8  2^c=  8  OK
+S3 (12)      cycles=2  T_D(q=1)=  4  2^c=  4  OK
+S3 (123)     cycles=1  T_D(q=1)=  2  2^c=  2  OK
+S4 e         cycles=4  T_D(q=1)= 16  2^c= 16  OK
+S4 (12)      cycles=3  T_D(q=1)=  8  2^c=  8  OK
+S4 (12)(34)  cycles=2  T_D(q=1)=  4  2^c=  4  OK
+S4 (123)     cycles=2  T_D(q=1)=  4  2^c=  4  OK
+S4 (1234)    cycles=1  T_D(q=1)=  2  2^c=  2  OK
+corpus n=3 weights at q=1: [4]=4, [2]=2  (match lambda1-lambda2+1)
+12, 144, 1/12, 1/144 are not powers of 2 (exponents -20..20 shown; Lean proves all)
+[3][4] at q=1 = 12
+Hopf word sigma_0^+2: T_D = (q**2 + 1)*(q**4 + 1)/q**2,  T_D(1) = 4  (= 2^2, closure has 2 components)
+Hopf word sigma_0^-2: T_D = (q**2 + 1)*(q**4 + 1)/q**4,  T_D(1) = 4  (= 2^2, closure has 2 components)
+N26: pion and kaon both carry the Hopf class. A function of the word gives ratio 1 (same chirality); for this trace the mirror pair gives q^(+-2). Neither is [3][4].
+ALL CHECKS PASS

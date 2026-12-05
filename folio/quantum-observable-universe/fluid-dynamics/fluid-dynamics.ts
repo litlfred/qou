@@ -25,6 +25,7 @@ export default chapter({
         "brane-fluid",
         "madelung-fluid",
         "discrete-quantum-pressure",
+        "discrete-quantum-pressure-madelung-factor",
         "tower-quantum-pressure",
         "madelung-acoustic-metric",
         "madelung-divisor-topology",

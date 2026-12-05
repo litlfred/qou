@@ -38,9 +38,10 @@ and the five-term relation — the other five hypotheses — remain open; see
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoRogersReflection
+namespace FiveTwoRogersReflection
 
-open QOU.QPochhammer QOU.Archimedean
+open QOU.QPochhammer _root_.DilogReflection
+open _root_.DilogReflection
 
 /-- The Rogers dilogarithm, built from the corpus's real `LiTwo`. -/
 noncomputable def rogersL (x : ℝ) : ℝ :=
@@ -94,4 +95,4 @@ theorem rogersL_deriv_symm (x : ℝ) :
   rw [show (1 : ℝ) - (1 - x) = x by ring]
   ring
 
-end QOU.QBeta.FiveTwoRogersReflection
+end FiveTwoRogersReflection

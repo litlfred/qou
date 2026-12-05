@@ -221,8 +221,21 @@ def _qhankel_shape_factor_str() -> str:
 
 
 def qhankel_shape_factor() -> "mp.mpf":
-    """f = 0.520011… evaluated at the active mp.mp.dps from the pre-registered witness."""
-    return mp.mpf(_qhankel_shape_factor_str())
+    """f = 0.520011…, the 0s q-Hankel shape factor (ν = ½, lattice step 1/q₀), at the
+    active mp.mp.dps.
+
+    EXACT (2026-12-04, milestone qou-sdx0): a certified cut over the whole lattice
+    (computations/qhankel_shape_exact.py), no longer the probe witness's 60-digit
+    string, which was right to 49 digits only (its lattice tail was cut at a
+    heuristic 1e-30).  The pre-registered definition is unchanged; the witness
+    stays the record of the pre-registration (`_qhankel_shape_factor_str`)."""
+    from q_parameter import q_at
+    from qhankel_shape_exact import qhankel_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    q0 = to_fraction(q_at(dps + 20))
+    return qhankel_shape_factor_cached(Fraction(1, 2), q0, dps)
 
 
 @functools.lru_cache(maxsize=None)
@@ -236,7 +249,18 @@ def pshell_shape_factor(Z: int) -> "mp.mpf":
     """Derived 0s²0p^(Z−2) shape factor f(Z), 3 ≤ Z ≤ 8, at the active mp.mp.dps."""
     if not 3 <= Z <= P_SHELL_MAX_Z:
         raise ValueError(f"p-shell filling covers 3 <= Z <= {P_SHELL_MAX_Z}, got Z={Z}")
-    return mp.mpf(_pshell_shape_factor_strs()[str(Z)])
+    # EXACT (2026-12-04, milestone qou-sdx0): the pre-registered density, 2 electrons
+    # in 0s (ν = ½) and Z − 2 in 0p (ν = 3/2), n = 0, step 1/q₀, as a certified cut
+    # over the whole lattice (computations/qhankel_shape_exact.py).  The witness
+    # strings (`_pshell_shape_factor_strs`, lattice tail cut at 1e-25) agree to
+    # ≥ 40 digits and remain the record of the pre-registration.
+    from q_parameter import q_at
+    from qhankel_shape_exact import mixed_shape_factor_cached
+    from qou_substrate.exact import to_fraction
+    from fractions import Fraction
+    dps = mp.mp.dps
+    comps = ((Fraction(2, Z), Fraction(1, 2)), (Fraction(Z - 2, Z), Fraction(3, 2)))
+    return mixed_shape_factor_cached(comps, to_fraction(q_at(dps + 20)), dps)
 
 
 def uniform_ball_shape_factor() -> "mp.mpf":

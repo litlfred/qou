@@ -173,7 +173,7 @@ theorem haarMoment_eq (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (m : ℕ
   rw [← qSqNum_eq_jk] at hm
   have h1 : qSqNum q m ≠ 0 := qSqNum_ne_zero_of_not_root q hp m
   have h2 : (1 : K) - ((q : K) * q) ^ (m + 1) ≠ 0 := fun h0 => hp m (sub_eq_zero.mp h0).symm
-  rw [haarMoment, div_eq_div_iff h1 h2]
+  rw [haarMoment_eq_div, div_eq_div_iff h1 h2]
   linear_combination (-(q : K)) ^ m * hm
 
 /-- `h(P(ζ) ζ^i) = Σ_j P_j h(ζ^{j+i})`. -/

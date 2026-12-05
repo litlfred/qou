@@ -176,7 +176,7 @@ theorem Cl_2_zero_consistent_with_pentagon
 theorem not_cl_2_pentagonIdentity : ¬ Cl_2_PentagonIdentity := by
   intro h
   have e := h.pentagon_holds_modulo_2pi (Real.pi / 2) 0 0
-  have hneg := QOU.Archimedean.Cl_2_neg (Real.pi / 2)
+  have hneg := BlochWignerLobachevsky.Cl_2_neg (Real.pi / 2)
   have hpos := QOU.Knot.Cl_2_pi_div_two_pos
   simp only [sub_zero, zero_sub, Cl_2_zero] at e
   linarith

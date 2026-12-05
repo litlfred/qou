@@ -29,9 +29,11 @@ theorem radial_weights_hasSum (q : ℝ) (hq : 1 < q) :
   have h2 : q ^ 2 - 1 ≠ 0 := by nlinarith
   field_simp
 
-/-- Real-order wrapper for `markov_param_convD_field`. -/
+/-- Real-order wrapper for `markov_param_convD_units`. -/
 theorem markov_param_convD (q : ℝ) (hq : 0 < q) :
-    q - 1 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) :=
-  markov_param_convD_field q hq.ne' (by positivity) (by positivity)
+    q - 1 / (q + q⁻¹) = q ^ 3 / (q ^ 2 + 1) := by
+  have h := markov_param_convD_units (Units.mk0 q hq.ne')
+    (Units.mk0 (q ^ 2 + 1) (by positivity)) rfl
+  simpa [Ring.inverse_eq_inv', div_eq_mul_inv] using h
 
 end QOU.BraidKnot.MTowerPrefactor

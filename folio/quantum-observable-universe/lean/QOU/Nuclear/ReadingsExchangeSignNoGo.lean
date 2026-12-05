@@ -69,7 +69,7 @@ end Ring
 
 section Order
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Physical sign under the flavour reading: the `T = 0` channel (weight `w₀`) lies below `T = 1`. -/
 def FlavourPhysical (E0 w0 w1 : R) : Prop := -E0 * w0 < -E0 * w1

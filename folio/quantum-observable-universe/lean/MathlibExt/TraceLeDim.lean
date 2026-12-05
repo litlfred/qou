@@ -9,17 +9,17 @@ Issue #8985 (the `q = 1` shadow of the sign of the partition-weight binding log-
 
 ## Main results
 
-* `QOU.MathlibExt.trace_eq_sum_inner` — the trace of an endomorphism of a finite-dimensional
+* `MathlibExt.trace_eq_sum_inner` — the trace of an endomorphism of a finite-dimensional
   inner-product space is `∑ i, ⟪b i, T (b i)⟫` for any orthonormal basis `b`.
-* `QOU.MathlibExt.norm_trace_le_finrank` — if `U` preserves norms then `‖tr U‖ ≤ finrank V`.
-* `QOU.MathlibExt.norm_trace_eq_finrank_iff` — equality holds iff `U = c • id` with `‖c‖ = 1`.
-* `QOU.MathlibExt.norm_trace_lt_finrank_of_not_scalar` — the strict form.
-* `QOU.MathlibExt.abs_trace_eq_finrank_iff_real` — over `ℝ` (orthogonal maps, Young's
+* `MathlibExt.norm_trace_le_finrank` — if `U` preserves norms then `‖tr U‖ ≤ finrank V`.
+* `MathlibExt.norm_trace_eq_finrank_iff` — equality holds iff `U = c • id` with `‖c‖ = 1`.
+* `MathlibExt.norm_trace_lt_finrank_of_not_scalar` — the strict form.
+* `MathlibExt.abs_trace_eq_finrank_iff_real` — over `ℝ` (orthogonal maps, Young's
   orthogonal form): `|tr O| = n ↔ O = id ∨ O = -id`.
-* `QOU.MathlibExt.norm_trace_rep_lt_finrank` — for a norm-preserving representation
+* `MathlibExt.norm_trace_rep_lt_finrank` — for a norm-preserving representation
   `ρ : G →* End V` whose kernel lies in a subgroup `K` and whose image is centreless,
   `‖tr ρ g‖ < finrank V` for every `g ∉ K`.
-* `QOU.MathlibExt.norm_trace_perm_rep_lt_finrank_of_sign_eq_neg_one` — the `S_k` case with
+* `MathlibExt.norm_trace_perm_rep_lt_finrank_of_sign_eq_neg_one` — the `S_k` case with
   `K = A_k`: an odd permutation has `‖tr ρ w‖ < finrank V`.
 
 ## Route
@@ -40,7 +40,7 @@ Those facts are not proved here. Nothing in this file is evaluated at `q₀`; it
 statement only.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Module
 
@@ -197,4 +197,4 @@ theorem norm_trace_perm_rep_lt_finrank_of_sign_eq_neg_one {k : ℕ}
 
 end Rep
 
-end QOU.MathlibExt
+end MathlibExt

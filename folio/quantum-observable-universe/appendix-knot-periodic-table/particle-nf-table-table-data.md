@@ -15,6 +15,7 @@ discussion is in
 | $L_+$ (:refterm[Coxeter step]{#coxeter-step}) | unknot (closure in $B_3$) | $\sigma_0\sigma_1$ | — | — | — | $+1$ | — | — | $+1.000$ |
 | $L_-$ (:refterm[Coxeter step]{#coxeter-step}) | unknot (closure in $B_3$) | $\sigma_1\sigma_0$ | — | — | — | — | $+1$ | — | $+1.000$ |
 | $e^-$ | Hopf link (closure in $B_3$) | $\sigma_0\sigma_1\sigma_0$ | — | — | — | — | — | $+1$ | $+1.000$ |
-| $e^+$ | mirror Hopf link | $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ | $-0.218$ | $+0.044$ | $+0.044$ | $-0.209$ | $-0.209$ | $+1$ | $+0.451$ |
+| $e^+$ | Hopf link (closure in $B_3$) | $\sigma_0\sigma_1\sigma_0$ (dual weights) | — | — | — | — | — | $+1$ | $+1.000$ |
+| $e^-_T$ (time-reversed $e^-$) | mirror Hopf link | $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ | $-0.218$ | $+0.044$ | $+0.044$ | $-0.209$ | $-0.209$ | $+1$ | $+0.451$ |
 | $\mathfrak{u}$ | unknot $(+)$ | $\sigma_0$ | — | $+1$ | — | — | — | — | $+1.000$ |
 | $\mathfrak{d}$ | unknot $(-)$ | $\sigma_0^{-1}$ | $-0.209$ | $+1$ | — | — | — | — | $+0.791$ |

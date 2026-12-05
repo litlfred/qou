@@ -73,7 +73,7 @@ noncomputable def wPoly (q : K) (mu : YoungDiagram) : Polynomial K :=
 
 @[simp] theorem wPoly_eval (q z : K) (mu : YoungDiagram) :
     (wPoly q mu).eval z = ocneanuWeight q z mu := by
-  rw [wPoly, eval_mul, eval_C, ocneanuNumPoly_eval, ocneanuWeight, div_eq_mul_inv, mul_comm]
+  rw [wPoly, eval_mul, eval_C, ocneanuNumPoly_eval, ocneanuWeight_eq_div, div_eq_mul_inv, mul_comm]
 
 /-! ## The Wenzl lattice -/
 
@@ -108,7 +108,7 @@ weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanu
 theorem ocneanuWeight_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0)
     (mu : YoungDiagram) :
     ocneanuWeight q (wenzlZ q r) mu = wenzlWeight r (q ^ 2) mu := by
-  rw [ocneanuWeight, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal, nPart,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal, nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl ?_

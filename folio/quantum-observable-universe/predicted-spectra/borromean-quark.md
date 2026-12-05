@@ -9,7 +9,7 @@ $$
    \oplus  \mathcal{L}_H,
 $$
 
-*where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) localize in the red, green, and blue color tubes, respectively. The "up" and "down" quark flavours correspond to the crossing orientation of each unknot within the Borromean structure.*
+*where the unknots $\nu_r$, $\nu_g$, $\nu_b$ ([neutrino](#def:neutrino-knot)) localize in the red, green, and blue color tubes, respectively. The "up" and "down" quark flavours are the strand weights $T_3 = \pm\tfrac12$ of the unknots within the Borromean structure.*
 
 **Borromean rather than Hopf.**
 
@@ -27,14 +27,14 @@ $$
 
 By the topological mass formula $\mathfrak{m} = \mathrm{Vol}(K) / \hbar_q^2$, the baryon mass derives entirely from the Borromean linking, not from the constituent unknots. This matches the standard QCD result: roughly $99\%$ of the :refterm[proton]{#categorical-proton}'s $938$ MeV derives from gluon binding energy, while quark Higgs masses contribute only roughly $10$ MeV.
 
-**Up and down from crossing orientation.**
+**Up and down from the strand weight.**
 
-Within $\mathcal{B}_3$, the cyclic symmetry of the color tubes relates the three components. The $S_3$ permutation symmetry acts on the color assignment $(r, g, b)$. Breaking this symmetry into a $2 + 1$ partition yields two components with one crossing orientation (up quarks) and one with the reversed orientation (:refterm[down quark]{#down-quark}):
+Within $\mathcal{B}_3$, the cyclic symmetry of the color tubes relates the three components. The $S_3$ permutation symmetry acts on the color assignment $(r, g, b)$. Breaking this symmetry into a $2 + 1$ partition yields two components with one strand weight (up quarks) and one with the other (:refterm[down quark]{#down-quark}):
 
-- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with positive crossing orientation within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
-- **Down quark** ($d$): Unknot in a color tube with negative (reversed) crossing orientation within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
+- **:refterm[Up quark]{#up-quark}** ($u$): Unknot in a color tube with strand weight $T_3 = +\tfrac12$ within $\mathcal{B}_3$. It contributes $+2/3$ to the proton charge.
+- **Down quark** ($d$): Unknot in a color tube with strand weight $T_3 = -\tfrac12$ within $\mathcal{B}_3$. It contributes $-1/3$ to the proton charge.
 
-The proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ exhibits the $2 + 1$ partition: two positive-orientation unknots and one negative. The :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ exhibits the $1 + 2$ partition.
+The proton $\mathfrak{p} = [\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ exhibits the $2 + 1$ partition: two up-weight unknots and one down-weight. The :refterm[neutron]{#categorical-neutron} $\mathfrak{n} = [\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ exhibits the $1 + 2$ partition.
 
 **Crossing orientation is not writhe.**
 The $\pm$ labels denote the exponent sign of the braid generator at each crossing of $\mathcal{B}_3$ (explicitly, $\sigma_i$ for positive and $\sigma_i^{-1}$ for negative). The generator index $i \in \{0, 1\}$ identifies which adjacent pair of strands crosses, independently of the sign. These crossings occur between distinct strands, not as self-crossings of any single strand. In the standard braid projection, each strand maintains zero self-writhe. The free neutrino remains the same unknot drawn outside any Borromean context. All three pairwise linking numbers vanish (the Brunnian property), while the triple Milnor invariant $\bar{\mu}_{123} = \pm 1$ encodes confinement.

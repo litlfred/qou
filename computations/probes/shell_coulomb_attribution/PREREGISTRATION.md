@@ -79,3 +79,214 @@ i.e. e_{nlj} + C ħω(A) (l·s). C is the class premise of RadialSpinOrbitReduct
 Prediction P8: D8 makes 28, 50, 82, 126 shell-correction minima (δE < 0 at each) and lowers the
 heavy-band detrended RMS below 10.31 MeV. If it holds, the result is Conditional on the class's
 C premise, never Derived.
+
+## Addendum 2026-12-04 15:45Z (written before the run of `folded_yukawa_probe.py`)
+
+D7/D8 left 126 unbound at both ends of the radial shape (oscillator, sharp wall) and pointed to a
+finite surface thickness. The brief's next step is to get that thickness from the corpus pion
+range rather than from a Woods–Saxon diffuseness.
+
+Literature first. The folded-Yukawa single-particle potential (Bolsterli, Fiset, Nix, Norton 1972;
+Möller & Nix 1981; Möller et al. FRDM 1995) is exactly this construction: a sharp uniform sphere
+folded with a normalised Yukawa kernel e^{−s/a}/(4π a² s). There a = 0.8 fm is fitted. Woods–Saxon
+fits (Bohr–Mottelson vol. 1, §2-4) give a diffuseness a_WS ≈ 0.65 fm, i.e. a 10–90 % surface
+thickness t ≈ 4.39 a_WS ≈ 2.4 fm (Hofstadter's charge t ≈ 2.3 fm). Strutinsky with a finite well
+needs the continuum discretised; the standard device is a large box (Brack et al. 1972).
+
+D9. Shape: f(r) = the Yukawa fold, range λ̄_π (the corpus CAL-3 length; no new constant), of the
+uniform ball of radius R = λ̄_π A^{1/3} (the production radius). Closed form, μ = 1/λ̄_π:
+f(r) = 1 − (1 + μR) e^{−μR} sinh(μr)/(μr) for r ≤ R, f(r) = (μR cosh μR − sinh μR) e^{−μr}/(μr)
+for r ≥ R. Potential V(r) = −V₀ f(r). Depth from the corpus alone: V₀ = E_F + S̄(A), E_F the
+Fermi energy of symmetric matter at the production density ρ = 3/(4π λ̄_π³), S̄(A) the mean
+production B_pred/A over the isobars at A (production value, not AME). Radial equation solved
+by finite differences in a box R_box = R + 8 λ̄_π (continuum discretised), l ≤ 16, the same KEEP,
+Strutinsky γ = 1.2 ħω(A), M = 2 as D3/D7/D8. D9a: no l·s. D9b: plus C ħω(A) (l·s) with the
+corpus C = −(q₀ − 1), exactly as D8 (only the radial shape changes). The solver is float64
+(diagnostic levels); the comparison statistics are mpmath.
+
+Predictions (written before any run):
+- P9 (surface): the 10–90 % thickness of f at A = 208 exceeds 3.0 fm, i.e. the pion range is
+  at least 25 % too diffuse against the literature t ≈ 2.4 fm (λ̄_π = 1.41 fm against the fitted
+  folded-Yukawa a = 0.8 fm).
+- P10 (D9a): without l·s the heavy-band (A > 40) detrended RMS is not lowered below 10.31 MeV.
+- P11 (D9b): with the corpus C, 28, 50 and 82 are shell minima at A = 208 (δE < 0) but 126 is
+  still not (δE(126) ≥ 0), and the heavy RMS is not lowered below 10.31 MeV.
+If P11 fails in the good direction (all four bound and RMS lowered), the result is Conditional
+on the C premise of RadialSpinOrbitReductionHypothesis and on the bond-range premise (each
+crossing strand decays as e^{−r/λ̄_π}), never Derived. Every number is reported as measured; no
+point is chosen.
+
+## Addendum 2026-12-04 16:05Z: D11, labelled diagnostic (owner card "Yes, as a labelled diagnostic")
+
+D9 failed for two separable reasons: Strutinsky smoothing over box continuum states, and a shallow
+well from the production radius. D11 separates them. Nothing is wired; D11b uses a fitted radius
+and is a **Reading** only (owner rule Dec 1: never add a fitted parameter to the compute).
+
+Continuum-safe smoothing (Kruppa 1998, Phys. Lett. B 431, 237): the smooth level count is the
+smoothed count of the box levels of V minus that of the free box (V = 0, same box, same l ≤ 16),
+Ñ(λ) = Σᵢ dᵢ n((λ − eᵢ)/γ) − Σⱼ dⱼ n((λ − e⁰ⱼ)/γ), and likewise Ẽ. Shell sum over the lowest
+levels of V. The l·s shift C ħω(A) (l·s) is applied to the levels of V only (as D9b). γ, M as D9.
+
+- D11a: D9b geometry (radius λ̄_π A^{1/3}, range λ̄_π, corpus C), Kruppa smoothing.
+- D11b: the same with the literature radius r₀ = 1.2 fm (fitted, comparison only); depth
+  V₀ = E_F(ρ = 3/(4π r₀³)) + S̄(A); range λ̄_π unchanged.
+
+Predictions:
+- P15 (D11a): the light-band blow-up disappears (light RMS after < 15 MeV), but the heavy RMS is
+  still not below 12.68 MeV (the shallow well remains).
+- P16 (D11b): heavy RMS below 12.68 MeV, and 28, 50, 82, 126 all shell minima at A = 208. If it
+  fails, fitting the radius is not worth an owner card.
+
+D11c (added 16:03Z, before the full D11 run; spot values of D11a/b at A = 40 and 208 had been
+seen while debugging the energy cut, none at this radius): the corpus α-WKB FCC packing radius
+r₀ = (3/(4π√2))^{1/3} · (3/2) λ̄_π = 1.172 fm (Table 3.5a; density 0.148 fm⁻³), from the
+Coulomb-radius thread. It is a corpus length, not a fit, but it is not yet the production
+radius law. Prediction P17: same criterion as P16.
+
+## Addendum 2026-12-04 16:30Z: D12, surface range from the production bond rule (before any run)
+
+Disclosure: this addendum was written after D11 and after noting that the fitted folded-Yukawa
+range is 0.8 fm. The number of strands is not chosen here: it is production's existing bond
+rule. `BondFundamentalPortConjecture.portCap_two_eq_cap3Strand`: production bonds use p = 2
+ports, one conjugate strand pair. Under `CrossingStrandBondRangeHypothesis` (owner ruling
+2026-12-04, PR #11342), `strands_compose` gives a k-strand bond the amplitude amp(r)^k = amp(k·r),
+i.e. range λ̄_π/k. With k = p = 2 the bond range is λ̄_π/2 = 0.707 fm. (Reading W6, p = 1, would
+give k = 1, which is D9/D11.) Everything else as D11 (Kruppa smoothing, corpus C, depth rule).
+
+- D12a: radius λ̄_π (production). D12b: radius 1.172 fm (corpus FCC packing, not production).
+
+Predictions: P18: D12a heavy RMS below 12.68 MeV. P19: D12b has 28, 50, 82, 126 all shell
+minima at A = 208. (My honest expectation is that P18 fails, because the depth stays shallow
+at the production radius, and that P19 holds at most partly.) Conditional on
+CrossingStrandBondRangeHypothesis and the C premise of RadialSpinOrbitReductionHypothesis if
+anything holds; nothing is wired without an owner card.
+
+## Addendum 2026-12-05 09:40Z: D13, why the D12a shell energy is about twice too large (before any run)
+
+Context. D12a (folded-Yukawa well, range λ̄_π/2, production radius, corpus C, Kruppa smoothing)
+makes 28, 50, 82, 126 shell minima at A = 208 and binds exactly 126 levels, but adding its shell
+energy at coefficient 1 raises the heavy-band detrended RMS 12.68 → 14.81 MeV, and ²⁰⁸Pb gains
+10.2 MeV against a 3.5–6.3 MeV magic underbinding (#11271, measured on the radial-placement
+baseline). D12 named three untested reasons: the Strutinsky width, the depth rule, and shell
+structure already present in the layered F1 placement. D13 tests the first and the third. No
+constant is chosen; every arm is a diagnostic and every number is reported.
+
+Literature (comparison and method only). Strutinsky plateau condition: the smoothed energy must
+be stationary in the width γ over a range around γ ≈ ħω (Brack, Damgaard, Jensen, Pauli,
+Strutinsky, Wong, Rev. Mod. Phys. 44 (1972) 320; Brack & Pauli, Nucl. Phys. A207 (1973) 401).
+For finite wells the plateau is recovered by subtracting the free-box spectrum (Kruppa, Phys.
+Lett. B 431 (1998) 237; Vertse, Kruppa, Nazarewicz, Phys. Rev. C 61 (2000) 064317). A
+macroscopic part that already contains shell-like oscillations double counts the Strutinsky
+correction (the reason FRDM fits its macroscopic part to a smooth liquid drop: Möller, Nix,
+Myers, Swiatecki, At. Data Nucl. Data Tables 59 (1995) 185).
+
+- D13a (width plateau). D12a geometry with γ/ħω(A) ∈ {1.0, 1.2, 1.5, 1.8}. Report δE at
+  28, 40, 50, 82, 126 (A = 208), ²⁰⁸Pb δB and the heavy and light RMS for each.
+  Prediction P20: a plateau exists: ²⁰⁸Pb δB changes by less than 25 % across γ ∈ [1.2, 1.8] ħω,
+  and no γ in the set brings the heavy RMS below 12.68 MeV. If P20 holds, the width is not the
+  cause.
+- D13b (double counting with F1). Apply the same D12a δB (computed once, with today's depth rule)
+  to two production baselines that differ only in FCC placement: today's F1 layer fill
+  (`mass-table-comprehensive.witness.json` at 673c10b84) and the radial placement it replaced
+  (same file at 985bae2e9). Each baseline is detrended with its own smooth fit, as in D1.
+  Measure on each baseline the magic underbinding (mean detrended residual of nuclei with magic Z
+  or N ≥ 20, minus the mean of nuclei 2–4 away from every magic number), the heavy RMS before
+  and after adding δB, and the labelled least-squares scale s* = ⟨r̃, δB⟩/⟨δB, δB⟩ (a diagnostic
+  of size, never adopted).
+  Prediction P21: on the radial baseline D12a δB lowers the heavy RMS, while on F1 it does not;
+  and the F1 magic underbinding is smaller than the radial one. If P21 holds, the "twice too
+  large" is double counting with the layered placement, and the shell term belongs on a
+  shell-free macroscopic baseline (an owner question, not a choice made here).
+  If P21 fails on the radial baseline as well, double counting is not the cause.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C
+premise of `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `depth_and_deformation_probe.py`): D14, depth rule versus missing deformation
+
+Context. D13 measured the D12a shell energy on the shell-free radial baseline (985bae2e9): the
+heavy RMS falls only 10.31 → 10.25 MeV and the labelled size diagnostic is s* = +0.53, so the
+term points the right way but is about twice too large on average. D13 left the depth rule
+untested. D14 tests it and one more candidate named in the literature.
+
+Literature (comparison and method only).
+- Depth. In a Woods–Saxon-type well the level spacing near the Fermi surface scales roughly as
+  √V₀ / R (Bohr & Mottelson, Nuclear Structure I, §2-4). Today's rule V₀ = E_F + S̄(A) sits
+  between the two physical bounds E_F (zero separation energy) and E_F + S̄. Over that range
+  √V₀ changes by about 10 %, so a scaling argument says depth cannot supply a factor 2.
+- Deformation. Every arm so far is spherical. Mid-shell nuclei are deformed, and a spherical
+  Strutinsky correction overestimates their (positive, underbinding) shell energy; the ground
+  state shell correction is lowered by the deformation energy, typically by several MeV in the
+  rare-earth and actinide regions (Myers & Swiatecki, Nucl. Phys. 81 (1966) 1, which damps the
+  spherical shell term away from closed shells for this reason; Möller, Nix, Myers, Swiatecki,
+  ADNDT 59 (1995) 185, whose E_mic is taken at the deformed minimum). Spherical shell correction
+  for ²⁰⁸Pb, where deformation is zero, is about −12 to −13 MeV in those tables.
+
+Arms (all on the radial baseline, D12a geometry: folded-Yukawa well, range λ̄_π/2, production
+radius λ̄_π, corpus C, Kruppa smoothing γ = 1.2 ħω; F1 reported alongside for completeness).
+- D14a (depth). Recompute the shell energy with V₀ = E_F (S̄ set to 0) and compare with today's
+  V₀ = E_F + S̄. Report ²⁰⁸Pb δB, the heavy RMS before and after, and s* for both.
+  Prediction P22: s* differs between the two depths by less than 0.15, and ²⁰⁸Pb δB by less
+  than 20 %. If P22 holds, the depth rule is not the cause.
+- D14b (deformation fingerprint). With today's depth, split the heavy band (A > 40) into
+  near-closed (Z or N within 2 of a magic number ≥ 28) and mid-shell (Z and N both at least 6
+  from every magic number ≥ 8). Report s* on each subset, the mean shell energy (−δB) on each,
+  and the fraction of mid-shell nuclei with positive shell energy.
+  Prediction P23: s*(near-closed) ≥ 0.75, s*(mid-shell) < 0.5, and more than half of the
+  mid-shell nuclei carry positive (underbinding) spherical shell energy. If P23 holds, the
+  average "twice too large" is mainly the missing deformation, and the derived next step is a
+  deformed (quadrupole-minimised) well, not a rescaling. If P23 fails, deformation is not the
+  main cause and the excess must be looked for elsewhere.
+
+No constant is chosen. s* is a labelled diagnostic and is never adopted. Status of anything that
+holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
+`RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `frdm_refit_probe.py`): D15, shell term on a refit smooth baseline
+
+Owner ruling (card, 2026-12-05, option A "Contact-dependent budget + FRDM base"): the shell
+term sits on a shell-free macroscopic baseline, as in FRDM. D13 and D14 added the shell energy
+to residuals whose smooth part had been fit *without* it, so the smooth average of the shell
+energy (mean +5.6 MeV mid-shell, D14b) was never absorbed. FRDM fits its macroscopic
+coefficients to B_exp minus the microscopic energy (Möller, Nix, Myers, Swiatecki, ADNDT 59
+(1995) 185, §2). D15 does the same with the D1 smooth basis.
+
+- D15a. D12a shell energy, today's depth, γ = 1.2 ħω. Refit the D1 smooth basis to
+  (B_pred + δB − B_AME) on each baseline (radial 985bae2e9, F1 673c10b84). Report heavy and
+  light RMS against the D1 detrend without δB, ²⁰⁸Pb residual before and after.
+- D15b (labelled diagnostic, never adopted). Joint least squares of the smooth basis plus one
+  coefficient s on δB; report s*.
+
+Prediction P24: on the radial baseline the D15a heavy RMS is at least 0.5 MeV below the D1
+value (10.31 MeV), and the D15b s* lies in [0.75, 1.3]. If P24 holds, the "twice too large"
+was the unabsorbed smooth part of the shell energy, and the term at coefficient 1 is
+consistent with an FRDM-style baseline. If it fails, the excess is in the shell term itself.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C
+premise of `RadialSpinOrbitReductionHypothesis`. Nothing is wired; the smooth basis is the D1
+diagnostic detrend, not a production macroscopic formula.
+
+## Addendum 2026-12-05 (written before any run of `budget_baseline_probe.py`): D16, shell term on the contact-dependent bond budget
+
+Input. The binding-scale thread's contact-dependent budget (PR #11764, commit d05fbc7c6,
+`computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json`), keys
+`per_nucleus_Rb_half_radial` (radial FCC placement, shell-free) and `per_nucleus_Rb_half`
+(layered F1 placement), column B_Rb_half − C_corpus. The two placements share every occupied
+site for A ≤ 68. The budget has a smooth −12 % shortfall above A = 16, so a raw comparison is
+dominated by it; the shell term is therefore judged on the D15 refit, and the raw numbers are
+reported without a prediction. No scale is adopted, for the budget or for the shell term.
+
+- D16a. D12a shell energy (unchanged). For each placement, the D1 smooth basis is fit to
+  B_budget − B_AME (D1) and to B_budget + δB − B_AME (D15-style). Report heavy and light RMS,
+  the ²⁰⁸Pb residual, and the joint s* (diagnostic).
+- D16b. The same split restricted to A ≥ 69, where the placements differ.
+
+Prediction P25: on the radial budget, joint s* lies in [0.75, 1.3] and the refit heavy RMS is
+at least 0.5 MeV below the D1 value. Prediction P26: on the layered budget, joint s* for
+A ≥ 69 is lower than the radial value for A ≥ 69 by at least 0.3 (the layered placement
+double counts). If P25 holds, the shell term at coefficient 1 carries over from the diagnostic
+production baseline to a budget derived bond by bond.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis`, the C premise
+of `RadialSpinOrbitReductionHypothesis`, and the budget's own classes (`BondShareIsContactCount`,
+W6). Nothing is wired.

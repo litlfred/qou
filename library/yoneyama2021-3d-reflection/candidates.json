@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "yoneyama2021-3d-reflection",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2103.01105v2.pdf",
+  "sha256": "92235076f4e8cbd4c573cce625f64c98ea86962e2a88024db20cd82ee34a29af"
+ },
+ "provenance": {
+  "title": "Boundary from bulk integrability in three dimensions: 3D reflection maps from tetrahedron maps",
+  "year": 2021
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

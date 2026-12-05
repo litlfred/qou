@@ -18,7 +18,7 @@ TODO upstream: `Mathlib.Topology.Baire.Lemmas` — `Set.Countable.dense_compl` o
 
 set_option autoImplicit false
 
-namespace QOU.Common
+namespace PeriodicDense
 
 /-- **A countable subset of `ℂ` has dense complement.** `sᶜ = ⋂_{x ∈ s} {x}ᶜ`, a countable
 intersection of dense open sets in a Baire space without isolated points. -/
@@ -33,4 +33,4 @@ theorem dense_compl_of_countable {s : Set ℂ} (hs : s.Countable) : Dense sᶜ :
   exact dense_biInter_of_isOpen (fun x _ => isOpen_compl_singleton) hs
     (fun x _ => dense_compl_singleton x)
 
-end QOU.Common
+end PeriodicDense
