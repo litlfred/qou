@@ -28,7 +28,6 @@ class JetOrderIndependence where
 
 namespace SurrealParallelTransportBound
 
-variable {E : TransportErrorData}
 
 /-! ### The residual vacuity, stated as a theorem rather than left as a trap
 
