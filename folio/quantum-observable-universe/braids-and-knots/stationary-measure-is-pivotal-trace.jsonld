@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-stationary-measure-is-pivotal-trace",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:stationary-measure-is-pivotal-trace",
+  "kind": "remark",
+  "title": "The stationary measure is the normalised pivotal trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "exclusion-process",
+    "convention-d",
+    "markov-trace",
+    "pivotal-trace",
+    "monte-carlo"
+  ],
+  "leanRef": "qou:QOU.QBeta.MarkovLensBernoulliTwist.pivotalTrace_div_eq_expectation_three",
+  "text": "stationary-measure-is-pivotal-trace.md",
+  "provenance": "authored"
+}
