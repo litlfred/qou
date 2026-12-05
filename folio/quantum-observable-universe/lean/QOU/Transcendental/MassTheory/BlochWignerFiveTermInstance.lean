@@ -49,6 +49,7 @@ The rigidity class `BlochSuslinRigidity` is instantiated for `blochD` in
 open Complex QOU.MathlibExt
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- Neumann–Zagier formula. -/
 noncomputable def DNZ (z : ℂ) : ℝ := (cLiTwoExt z).im + Real.log ‖z‖ * Complex.arg (1 - z)
@@ -364,6 +365,7 @@ end Args
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 theorem im_comb {a b c e : ℂ} (h : a + b - c + e = 0) (v : ℂ) :
     (a * v).im - 0 + (b * v).im - (c * v).im + (e * v).im = 0 := by
@@ -456,6 +458,7 @@ end Deriv
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 theorem blochD_ofReal (r : ℝ) : blochD (r : ℂ) = 0 := by
   unfold blochD
@@ -541,6 +544,7 @@ end QOU.Archimedean.FiveTermProof
 
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- On the upper half plane `blochD` is the corpus's `BlochWigner_lob`. -/
 theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z := by
@@ -551,6 +555,7 @@ theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z :
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- **Bloch–Wigner satisfies Suslin's five-term relation** — a proved instance
 of `BlochWignerFiveTerm`, for the Bloch–Wigner function `blochD` on all of `ℂ`. -/

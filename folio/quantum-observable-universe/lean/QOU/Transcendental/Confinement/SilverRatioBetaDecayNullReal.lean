@@ -71,11 +71,10 @@ theorem crossing_energy_eq_one_iff (q : ℝ) (hq : 0 < q) :
 /-- **The unit-crossing-energy point is not on the unit circle.** -/
 theorem crossing_energy_one_not_on_unit_circle (q : ℝ) (hq : 0 < q)
     (h : crossingEnergy q = 1) : |q| ≠ 1 := by
-  rw [crossing_energy_eq_one_iff q hq] at h
-  have hs_pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-  rw [abs_of_pos hq, h]
-  intro hcontra
-  linarith
+  rw [abs_of_pos hq]
+  rintro rfl
+  unfold crossingEnergy heckeSkein at h
+  norm_num at h
 
 /-- `ℏ_q → 1` as `q → ∞`. -/
 theorem tendsto_hbarQ_atTop :

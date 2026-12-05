@@ -16,11 +16,23 @@ export default definition({
   title: "Flavoured quantum observable universe",
   defines: ["flavoured-quantum-observable-universe", "flavour-fundamental"],
   uses: ["def:quantum-observable-universe", "prop:schur-weyl-eightfold"],
+  cites: ["greenberg1964"],
   lean: {
     ref: "qou:QOU.FlavouredQuantumObservableUniverse",
   },
   tags: ["eightfold", "flavour", "axiom-datum", "volume-form"],
   authorNotes: [
+    {
+      kind: "refined-framing",
+      date: "2026-12-05",
+      body:
+        "Owner ruling 2026-12-05 (card option B): W is the colour fundamental; " +
+        "flavour is derived from the strand labels (u, d = weights of V; s = the " +
+        "generation-two down strand) and flavour SU(3) is approximate. The defined " +
+        "term 'flavour fundamental' and the Lean identifiers (flavourObj, ...) keep " +
+        "their names until the eightfold results are re-based on the derived triple. " +
+        "Record: docs/audits/2026-12-05-colour-vs-flavour-w.md.",
+    },
     {
       kind: "status",
       date: "2026-11-27",
