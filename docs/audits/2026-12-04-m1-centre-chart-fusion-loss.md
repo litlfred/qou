@@ -208,7 +208,7 @@ three-body Borromean letter binds and this four-body letter does not, at the col
 
 **⁴He by the block route, any number of cables** (`computations/probes/mtower/m1_brunnian_block4_probe.py`, left-comb
 basis ((c₀c₁)_{e₁}c₂)_{e₂}…; each pure generator A_g^± = σ_g^{±2} is built once as an arb_mat on the path basis; output
-`m1_brunnian_block4_probe.4He.K6.out.txt`). It reproduces the direct k = 1 value exactly.
+`m1_brunnian_block4_probe.4He.K5.out.txt`; k = 5 took 59 min). It reproduces the direct k = 1 value exactly.
 
 | k | x(split) | x(+B4-Com) | u₄ cumulative |
 |---|---|---|---|
@@ -216,12 +216,12 @@ basis ((c₀c₁)_{e₁}c₂)_{e₂}…; each pure generator A_g^± = σ_g^{±2}
 | 2 | 0.1578 | 0.2724 | −0.1153 |
 | 3 | 0.3029 | 0.2499 | −0.0917 |
 | 4 | 0.6583 | 0.1329 | +0.0503 |
+| 5 | 0.9087 | 0.0391 | +0.1903 |
 
-The sign flips to binding at k = 4. Tail past k = 4: |Σ_{k>4}| ≤ f(1)Σ_{k>4}τ_k = 0.8231 × 0.4884 = 0.402 (proved). So
-u₄ ∈ [−0.352, 0.452] dimensionless, that is **at most 2.06 MeV** in U-1. B4-Com is Brunnian on four cables, so its whole
+The sign flips to binding at k = 4. Tail past k = 5: |Σ_{k>5}| ≤ f(1)Σ_{k>5}τ_k = 0.8231 × 0.2942 = 0.242 (proved). So
+u₄ ∈ [−0.052, 0.432] dimensionless, that is **at most 1.97 MeV** in U-1 (at k = 4 the bound was 2.06 MeV). B4-Com is Brunnian on four cables, so its whole
 binding is the connected u₄, and AME's u₄ is ≈ 9.24 MeV. **The four-body Brunnian letter therefore cannot carry ⁴He's
-connected four-body binding: it gives at most 22 % of it, whatever the higher colours do.** (k = 4 took 8 min; k = 5 is
-running to tighten the interval.)
+connected four-body binding: it gives at most 21 % of it, whatever the higher colours do.**
 
 **Search for a derived weight of the Brunnian channel (§4 open datum).** Corpus grep (folio, skills, qou-mass, Library) for
 Borromean / Brunnian / L6a4 with weight, amplitude, coefficient. Result: no inter-nucleon Brunnian weight is derived on file.
@@ -242,7 +242,7 @@ So there is one candidate, and it is not a weight. ρ_k at q₀ is 0.720, −0.0
 k = 1..5 (³He alike). It changes sign and grows without bound, because the Markov state on the Hecke algebra at real
 q₀ > 1 is not positive on braid words. **Blocked.** The exact missing datum is a positive state on the cabled Hecke
 algebra at q₀ (or a unitary normalisation of the braid letters) in which the coupler's share is a number in [0, 1]. Nothing
-was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was stopped with the container. The k = 4 bound stands.
+was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was rerun afterwards (table above).
 
 **The polar (unitary) normalisation** (`computations/probes/mtower/m1_brunnian_unitary_probe.py`, output `.K8.out.txt`).
 At real q₀ each R-letter is diagonal on channels with real eigenvalue ±q^{…}. Its polar part is sign(λ), and the q-6j
