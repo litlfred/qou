@@ -33,3 +33,18 @@ pairing"; it does not say shell structure is absent.
 Per-nuclide scatter of about 3 MeV (deformation, local pairing, shell) and the mean offset -0.87 MeV. Next honest test:
 narrow the window to exactly-magic daughters and split by even/odd, and check whether the scatter correlates with
 the production binding's own residual in neighbouring isotopes.
+
+## Addendum: charge-symmetrised strong term (coordination with PR 12045, qou-1pig)
+Preregistered in `MIRROR_PREREGISTRATION.md`. Replacing the production strong term L by its mirror average
+(parameter-free) in parent and daughter, on the n = 45 transitions where both mirrors are in the table (near
+N = Z only; the mirror of a neutron-rich nuclide is beyond the proton drip line):
+
+| | before | after |
+|---|---|---|
+| median relative Q error | 37.5 % | 106.7 % |
+| rms residual (MeV) | 3.24 | 6.98 |
+
+Mean shift +5.0 MeV, rms 5.8 MeV; corr(r, shift) = 0.18. **T1 FAIL, T2 FAIL (scope a).** The asymmetry of the
+production strong term is large (about 6 MeV per step) and mirror-averaging it does not move the Q residual
+toward AME, so the 12045 asymmetry cannot be the source of the 3 MeV scatter by this correction. Caveat: n = 45 near
+N = Z only, so it says nothing about neutron-rich parents. The charge-symmetric placement rule remains the open derivation.
