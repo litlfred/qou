@@ -30,3 +30,8 @@ Lean: `BondShareIsContactCount share s` already takes s as a parameter, so S4 is
 S4 result known when this is written: flat z_D over-binds the heavy table (weighted 8.95 % against S0 4.56 %), because 12 z_D = 7.35 exceeds the W6 bulk budget 6. S5 is a candidate built from two corpus constants only, z_D and the W6 budget 6, with no free parameter, but it was proposed AFTER seeing S4, so it is exploratory and not evidence:
 - S5: edge (u,v) share = min(z_D, 6 / max(deg u, deg v)), degrees counted on the edge list of the complex. In the bulk (degree 12) this is 1/2; at low degree it is z_D.
 Prediction fixed now: ²H −37 % (as S4, degree 1), mean over 2548 between S0 and S4, weighted error not above S0's 4.56 % + 1 point. Nothing is wired; scope (a).
+
+## Amendment 3 (2026-12-05 20:40Z, before the S6 run)
+Coordinator routing: compare S5 with the cell-level rule of PR 12151 on the same 2548 nuclei with the same Coulomb column (`coulomb_energy_mev`) and shell.
+- S6 (rule N1 of PR 12151, not mine): one share per nucleus, s = z_D^min(1, n_t/n_e), n_t = number of triangles and n_e = number of edges of the complex. No parameter.
+Both S5 and S6 were motivated by looking at earlier failures, so neither is evidence; S5 was proposed after S4, S6 after the share-vs-A trend. Comparison fixed now: mean, median and weighted error over 2548; band medians A 2–16, 17–56, 57–150, ≥151; light rows ²H ³H ³He ⁴He. Decision rule for "which is better": lower weighted error AND lower |median signed| in the A ≥ 57 bands; if they split, say so and name the split. Nothing is wired.
