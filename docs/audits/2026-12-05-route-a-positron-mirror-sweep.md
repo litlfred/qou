@@ -90,6 +90,11 @@ brace balance checked on all changed `.md`.
    ...). Their theorems stay true of the mirror word; the fix is a rename
    (`antiparticle` → `timeReversal`, `positron` → `electronTimeReversed`) plus a weighted
    `antiparticle` on `(word, weights)`. Needs a Lean build, so it is its own PR.
+   **Done in PR #11788** (user tap 2026-12-05 "Yes, rename and add"): `timeReversal`,
+   weighted `antiparticle`, and the mirror word renamed `electronTimeReversed` in seven Lean
+   files. Still open: `Composites.Meson.positive` keys `π⁻`/`K⁻` to the crossing sign;
+   `prop:antiparticle-crossing-reversal` and the electroweak-triplet block still read C as
+   crossing reversal (content claims, for the owner).
 2. **`conj:p-from-braid-mirror`** reads the mirror as parity P; the ruling reads it as
    time reversal T. The two readings conflict; not resolved here.
 3. **`conj:symmetric-crystal-pair-production`**: which crystal step produces dual weights.

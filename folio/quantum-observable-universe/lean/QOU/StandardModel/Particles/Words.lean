@@ -103,7 +103,9 @@ instance : Neg StrandWeight := ⟨fun w => ⟨-w.t3, -w.baryon, -w.hypercharge�
 @[simp] theorem neg_hypercharge (w : StrandWeight) : (-w).hypercharge = -w.hypercharge := rfl
 
 @[simp] theorem neg_neg (w : StrandWeight) : - -w = w := by
-  cases w; simp only [Neg.neg, _root_.neg_neg]
+  cases w
+  show StrandWeight.mk (- -_) (- -_) (- -_) = _
+  simp only [_root_.neg_neg]
 
 /-- The charge read from a weight, `Q = T₃ + Y/2`. -/
 def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge / 2
