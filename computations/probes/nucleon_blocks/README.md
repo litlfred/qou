@@ -35,3 +35,9 @@ Bond words are not block diagonal in μ. `bond_diagonal_blocks` returns their di
 `nucleon-block-cache.json` holds the exact data: nucleon irreps of σ₀, σ₁ and of V(0)³ with their charpolys, every local skew module (rows, generators, P, P⁻¹), the multiplicity table for A ≤ 5, and the exact block charpolys of the γγ prefix for A = 3, 4, 5.
 
 Nothing is fitted, AME is not read, and no selection is made.
+
+## Spectral coordinates and cluster fusion (PR #11673)
+
+- `spectral_variety.py`: the block-trace formula tr_λ(x^k) = Σ_S M(j,|S|) ∏ P_k(c_a, d_a) ∏ u_a^k, its ⌊A/2⌋ linear relations per k, and the relation ideal. The coordinate ring is Q(q)[e_1..e_A]. The Lean file is `QOU/Nuclear/NucleonSpectralVariety.lean`, where `trace_jet_relation` proves the relations for every A.
+- `cluster_fusion.py`: the two-row characters of a bonded nucleus at any A. The bonded cluster (a few nucleons) is computed once on the sparse GT word and then fused by Clebsch–Gordan with the closed-form characters of the free remainder. This matches the full GT characters at A = 3 and 4 and runs A = 56 in 0.06 s; the largest two-row λ there has a 49-digit dimension. The Markov ratio of a local bond does not depend on the spectator nucleons, because the Markov trace is multiplicative; the individual characters do depend on them.
+- QA: `relation_residuals(chars, A)` checks the linear relations that every producer of nucleus-word λ-traces must satisfy. A bond across a junction breaks them.
