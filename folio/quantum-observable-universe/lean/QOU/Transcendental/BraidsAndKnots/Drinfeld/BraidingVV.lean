@@ -60,78 +60,12 @@ end Annihilate
 
 section Hecke
 
-/-- The flip of the two legs of `V ⊗ V`. -/
-abbrev PV : EndL (Leaves (tensor V V)) := flipL ℂ 2 (Sum.inl ()) (Sum.inr ())
-
-theorem PV_mul_PV : PV * PV = 1 := by
-  rw [PV, flipL, permL_mul, Equiv.swap_mul_self]
-  ext y x
-  simp [permL, permMat, Matrix.one_apply, eq_comm]
-
-theorem reidx_swapLegs_VV : reidx (swapLegs V V) = PV := by
-  have key : ∀ x y : Idx (tensor V V),
-      (x = y ∘ swapLegs V V) ↔ (x ∘ Equiv.swap (Sum.inl ()) (Sum.inr ()) = y) := by
-    intro x y
-    constructor
-    · rintro rfl; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [swapLegs]
-    · rintro rfl; funext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [swapLegs]
-  ext y x
-  simp only [reidx, PV, flipL, permL, permMat, Matrix.of_apply, key]
-
-theorem bL_VV : bL V V = {Sum.inl ()} := by
-  ext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [bL]
-
-theorem bR_VV : bR V V = {Sum.inr ()} := by
-  ext k; rcases k with ⟨⟩ | ⟨⟩ <;> simp [bR]
-
-/-- On `V ⊗ V` the `sl₂` block Casimir is `t = P − ½`. -/
-theorem tsl_VV : tsl (bL V V) (bR V V) = PV - (1 / 2 : ℂ) • 1 := by
-  have h := tB_eq_tsl (disj_bLR V V)
-  rw [bL_VV, bR_VV] at h ⊢
-  rw [tB, sum_singleton, sum_singleton, card_singleton] at h
-  rw [eq_sub_of_add_eq h.symm, card_singleton]; norm_num
-
 /-- `exp(iπ r·1) = e^{iπr}·1`. -/
 theorem expi_smul_one {L : Type*} [Fintype L] [DecidableEq L] (r : ℂ) :
     expi (r • (1 : EndL L)) = Complex.exp (Real.pi * Complex.I * r) • 1 := by
   unfold expi
   rw [smul_smul, ← Algebra.algebraMap_eq_smul_one, ← NormedSpace.algebraMap_exp_comm,
     ← Complex.exp_eq_exp_ℂ, Algebra.algebraMap_eq_smul_one]
-
-/-- The two spectral projections of the flip. -/
-def Pp : EndL (Leaves (tensor V V)) := (1 / 2 : ℂ) • (1 + PV)
-def Pm : EndL (Leaves (tensor V V)) := (1 / 2 : ℂ) • (1 - PV)
-
-theorem Pp_mul_PV : Pp * PV = Pp := by
-  rw [Pp, Matrix.smul_mul, Matrix.add_mul, PV_mul_PV, Matrix.one_mul, add_comm]
-
-theorem Pm_mul_PV : Pm * PV = -Pm := by
-  rw [Pm, Matrix.smul_mul, Matrix.sub_mul, PV_mul_PV, Matrix.one_mul, ← smul_neg, neg_sub]
-
-theorem Pp_add_Pm : Pp + Pm = 1 := by
-  rw [Pp, Pm, ← smul_add]; module
-
-theorem PV_eq : PV = Pp - Pm := by
-  rw [Pp, Pm]; module
-
-theorem Pp_mul_Pp : Pp * Pp = Pp := by
-  show Pp * ((1 / 2 : ℂ) • (1 + PV)) = Pp
-  rw [Matrix.mul_smul, Matrix.mul_add, Matrix.mul_one, Pp_mul_PV, ← two_smul ℂ Pp, smul_smul]
-  norm_num
-
-theorem Pm_mul_Pm : Pm * Pm = Pm := by
-  show Pm * ((1 / 2 : ℂ) • (1 - PV)) = Pm
-  rw [Matrix.mul_smul, Matrix.mul_sub, Matrix.mul_one, Pm_mul_PV, sub_neg_eq_add, ← two_smul ℂ Pm,
-    smul_smul]
-  norm_num
-
-theorem Pp_mul_Pm : Pp * Pm = 0 := by
-  conv_lhs => rw [show (Pm : EndL _) = (1 / 2 : ℂ) • (1 - PV) from rfl]
-  rw [Matrix.mul_smul, Matrix.mul_sub, Matrix.mul_one, Pp_mul_PV, sub_self, smul_zero]
-
-theorem Pm_mul_Pp : Pm * Pp = 0 := by
-  conv_lhs => rw [show (Pp : EndL _) = (1 / 2 : ℂ) • (1 + PV) from rfl]
-  rw [Matrix.mul_smul, Matrix.mul_add, Matrix.mul_one, Pm_mul_PV, add_neg_cancel, smul_zero]
 
 variable (c : ℂ)
 
@@ -253,25 +187,6 @@ transcendental `ℏ`. Only the rescaled braiding `s·β` satisfies the Hecke rel
 which is why `ribbon_hecke_dimension_scaled` is used. -/
 
 section Unscaled
-
-theorem Pp_ne_zero : Pp ≠ 0 := by
-  intro h
-  have := congrFun (congrFun h (fun _ => 0)) (fun _ => 0)
-  have hc : (fun _ : Leaves (tensor V V) => (0 : Fin 2)) ∘ ⇑(Equiv.swap (Sum.inl ()) (Sum.inr ()))
-      = fun _ => 0 := rfl
-  simp [Pp, PV, permL, permMat] at this
-  rw [if_pos hc] at this
-  norm_num at this
-
-theorem Pm_ne_zero : Pm ≠ 0 := by
-  intro h
-  set y : Idx (tensor V V) := Sum.elim (fun _ => 0) (fun _ => 1)
-  have hy : ¬ (y ∘ Equiv.swap (Sum.inl ()) (Sum.inr ()) = y) := by
-    intro e
-    have := congrFun e (Sum.inl ())
-    simp [y] at this
-  have := congrFun (congrFun h y) y
-  simp [Pm, PV, permL, permMat, hy] at this
 
 theorem not_hecke_unscaled (c : ℂ) (hc : Transcendental ℚ c) :
     ¬ ∃ r : ℂ, βmat c V V - βinv c V V = r • 1 := by
