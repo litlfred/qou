@@ -52,6 +52,10 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.FHWExponentWindowAlgebra
+import QOU.Core.IntraOrderingInvarianceConfinement
+import QOU.Core.FreeEnergyReadingIsSignedBlocks
+import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.HyperrealLimitTransferAlgebra
 import QOU.Core.BranchIntegerPinningAlgebra
 import QOU.Core.PhiQConvergenceAlgebra
