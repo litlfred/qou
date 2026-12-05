@@ -24,6 +24,7 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogReflection
 
 open QOU.QPochhammer
 

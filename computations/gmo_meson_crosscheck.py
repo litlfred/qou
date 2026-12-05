@@ -59,6 +59,9 @@ and the crossing energy, not just the quantum dimensions.
 
 This script computes the meson-octet quantum dimensions as functions
 of q and checks the GMO relation at q = q₀ ≈ 1.11."""
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from fractions import Fraction
 import math
@@ -128,9 +131,9 @@ def casimir_su3(lam1, lam2):
 
 print("\n=== Gell-Mann-Okubo cross-check (experimental) ===")
 # Experimental masses (MeV):
-m_pi = 139.57  # charged pion
-m_K = 493.68   # charged kaon
-m_eta = 547.86  # eta
+m_pi = _NI.M_PI_PM_MEV_VALIDATION  # charged pion
+m_K = _NI.M_K_PM_MEV_VALIDATION   # charged kaon
+m_eta = _NI.M_ETA_MEV_PDG2024  # eta
 
 gmo_lhs = 4 * m_K**2
 gmo_rhs = 3 * m_eta**2 + m_pi**2

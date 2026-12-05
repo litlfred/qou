@@ -37,7 +37,7 @@ noncomputable def catTerm (k : ℕ) : ℝ :=
   Real.sin (((k : ℝ) + 1) * (π / 2)) / ((k : ℝ) + 1) ^ 2
 
 theorem catalan_eq_tsum :
-    QOU.Archimedean.Catalan_constant = ∑' k, catTerm k := rfl
+    ClausenFunctionMathlibFiller.Catalan_constant = ∑' k, catTerm k := rfl
 
 theorem norm_catTerm_le (k : ℕ) : ‖catTerm k‖ ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
   have hk : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
@@ -141,7 +141,7 @@ theorem catS24_eq : (∑ i ∈ Finset.range 24, catTerm i)
 /-- **Certified bound on the Catalan constant.** The exact rational 24-term
     partial sum approximates `G = Cl₂(π/2)` within `1/24`. -/
 theorem abs_Catalan_sub_le :
-    |QOU.Archimedean.Catalan_constant
+    |ClausenFunctionMathlibFiller.Catalan_constant
       - (102476291858462752 / 111983464450883025 : ℝ)| ≤ 1 / 24 := by
   have hsplit := summable_catTerm.sum_add_tsum_nat_add 24
   rw [catalan_eq_tsum, ← hsplit, catS24_eq, add_sub_cancel_left]
@@ -150,7 +150,7 @@ theorem abs_Catalan_sub_le :
 /-- `|G − 9159655942 / 10^10| < 1/20` — the Catalan carrier meets its standard
     10-digit rational approximation. -/
 theorem abs_Catalan_sub_decimal_lt :
-    |QOU.Archimedean.Catalan_constant - (9159655942 : ℝ) / 10 ^ 10| < 1 / 20 := by
+    |ClausenFunctionMathlibFiller.Catalan_constant - (9159655942 : ℝ) / 10 ^ 10| < 1 / 20 := by
   have h := abs_Catalan_sub_le
   rw [abs_le] at h
   rw [abs_lt]
@@ -159,11 +159,11 @@ theorem abs_Catalan_sub_decimal_lt :
 /-- `Cl₂(π/2) > 0` — the Catalan constant is positive, straight from the
     certified interval (`RAT − 1/24 > 0`). The boundary-exclusion input the
     Borromean B4 extremum analysis needs. -/
-theorem Cl_2_pi_div_two_pos : 0 < QOU.Archimedean.Cl_2 (π / 2) := by
+theorem Cl_2_pi_div_two_pos : 0 < ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
   have h := abs_Catalan_sub_le
   rw [abs_le] at h
-  have hC : QOU.Archimedean.Catalan_constant
-      = QOU.Archimedean.Cl_2 (π / 2) := rfl
+  have hC : ClausenFunctionMathlibFiller.Catalan_constant
+      = ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
   rw [hC] at h
   linarith [h.1]
 
@@ -171,13 +171,13 @@ theorem Cl_2_pi_div_two_pos : 0 < QOU.Archimedean.Cl_2 (π / 2) := by
     `Vol_Borromean = 8·Cl₂(π/2)` meets the `8G` rational approximation.
     (bean qou-8gv9) -/
 theorem abs_Vol_Borromean_sub_lt :
-    |QOU.Archimedean.Vol_Borromean - (73277247534 : ℝ) / 10 ^ 10| < 2 / 5 := by
+    |ClausenFunctionMathlibFiller.Vol_Borromean - (73277247534 : ℝ) / 10 ^ 10| < 2 / 5 := by
   have h := abs_Catalan_sub_le
   rw [abs_le] at h
-  have hV : QOU.Archimedean.Vol_Borromean
-      = 8 * QOU.Archimedean.Cl_2 (π / 2) := rfl
-  have hC : QOU.Archimedean.Catalan_constant
-      = QOU.Archimedean.Cl_2 (π / 2) := rfl
+  have hV : ClausenFunctionMathlibFiller.Vol_Borromean
+      = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
+  have hC : ClausenFunctionMathlibFiller.Catalan_constant
+      = ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
   rw [hC] at h
   rw [hV, abs_lt]
   constructor <;> linarith [h.1, h.2]

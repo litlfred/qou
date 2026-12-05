@@ -38,7 +38,7 @@ namespace QOU.BraidKnot.TwInverseLength
 open QOU.Hecke.TwBasis QOU.Hecke.IwahoriHecke QOU.Hecke.SymmetricCoxeter Equiv
 open QOU.BraidKnot.HeckeMurphy
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-! ### The filtration by length -/
 

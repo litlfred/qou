@@ -232,10 +232,9 @@ truncation is what turns the bound from linear into the square root of `RothArit
 proved by induction on the `Finset` rather than by `map_sum`. -/
 theorem coe_sum_withTop {ι : Type*} (s : Finset ι) (f : ι → ℚ) :
     ((∑ i ∈ s, f i : ℚ) : WithTop ℚ) = ∑ i ∈ s, ((f i : ℚ) : WithTop ℚ) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, WithTop.coe_add, ih]
+  | cons a s ha ih => rw [Finset.sum_cons, Finset.sum_cons, WithTop.coe_add, ih]
 
 /-- Subtraction against a `WithTop ℚ` upper summand.
 

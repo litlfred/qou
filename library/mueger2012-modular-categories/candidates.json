@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "mueger2012-modular-categories",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1201.6593v2.pdf",
+  "sha256": "82f8884057ed3d5fa2f5d55c00460d7b34d3a830a1d87f0262b1d56ae0976daf"
+ },
+ "provenance": {
+  "title": "Modular categories",
+  "year": 2012
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -40,7 +40,8 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace FiveTwoRogersReflection
 
-open QOU.QPochhammer QOU.Archimedean
+open QOU.QPochhammer _root_.DilogReflection
+open _root_.DilogReflection
 
 /-- The Rogers dilogarithm, built from the corpus's real `LiTwo`. -/
 noncomputable def rogersL (x : ℝ) : ℝ :=
