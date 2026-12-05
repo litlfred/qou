@@ -1050,13 +1050,15 @@ theorem tl42Iso_adj_mul (q : R) : tl42IsoAdj q * tl42Iso q = dT q • (1 : Matri
   ext a b; fin_cases a <;> fin_cases b <;>
     simp [Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
 
-/-! ### Over `ℝ`, `qi = q⁻¹`, `q > 1` -/
+/-! ### Over an ordered field `K`, `qi = q⁻¹`, `q > 1` -/
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Hoefsmit's seminormal `σ_k` on `(4,2)`, Young's normalisation. -/
-noncomputable def young42 (k : Fin 5) (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
+noncomputable def young42 (k : Fin 5) (q : K) : Matrix (Fin 9) (Fin 9) K :=
   (dY q)⁻¹ • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q, youngP_5 q] k
 
-theorem dY_ne_zero (q : ℝ) (hq : 1 < q) : dY q ≠ 0 := by
+theorem dY_ne_zero (q : K) (hq : 1 < q) : dY q ≠ 0 := by
   have h0 : q ≠ 0 := by positivity
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + 1 ≠ 0 := by positivity
@@ -1064,7 +1066,7 @@ theorem dY_ne_zero (q : ℝ) (hq : 1 < q) : dY q ≠ 0 := by
   have h4 : q ^ 2 + q + 1 ≠ 0 := by positivity
   simp [dY, h0, h1, h2, h3, h4]
 
-theorem dT_ne_zero (q : ℝ) (hq : 1 < q) : dT q ≠ 0 := by
+theorem dT_ne_zero (q : K) (hq : 1 < q) : dT q ≠ 0 := by
   have h0 : q ≠ 0 := by positivity
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + 1 ≠ 0 := by positivity
@@ -1073,7 +1075,7 @@ theorem dT_ne_zero (q : ℝ) (hq : 1 < q) : dT q ≠ 0 := by
   simp [dT, h1, h2, h3, h4]
 
 /-- **Intertwining**: `tl42Iso · σ_1^{TL} = σ_1^{(4,2)} · tl42Iso`. -/
-theorem intertwine_1 (q : ℝ) (hq : 1 < q) :
+theorem intertwine_1 (q : K) (hq : 1 < q) :
     tl42Iso q * (q • 1 - tlE1S6D2 q q⁻¹) = young42 0 q * tl42Iso q := by
   have hq0 : q ≠ 0 := by positivity
   have h := intertwineP_1 q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -1082,7 +1084,7 @@ theorem intertwine_1 (q : ℝ) (hq : 1 < q) :
     inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_2^{TL} = σ_2^{(4,2)} · tl42Iso`. -/
-theorem intertwine_2 (q : ℝ) (hq : 1 < q) :
+theorem intertwine_2 (q : K) (hq : 1 < q) :
     tl42Iso q * (q • 1 - tlE2S6D2 q q⁻¹) = young42 1 q * tl42Iso q := by
   have hq0 : q ≠ 0 := by positivity
   have h := intertwineP_2 q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -1091,7 +1093,7 @@ theorem intertwine_2 (q : ℝ) (hq : 1 < q) :
     inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_3^{TL} = σ_3^{(4,2)} · tl42Iso`. -/
-theorem intertwine_3 (q : ℝ) (hq : 1 < q) :
+theorem intertwine_3 (q : K) (hq : 1 < q) :
     tl42Iso q * (q • 1 - tlE3S6D2 q q⁻¹) = young42 2 q * tl42Iso q := by
   have hq0 : q ≠ 0 := by positivity
   have h := intertwineP_3 q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -1100,7 +1102,7 @@ theorem intertwine_3 (q : ℝ) (hq : 1 < q) :
     inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_4^{TL} = σ_4^{(4,2)} · tl42Iso`. -/
-theorem intertwine_4 (q : ℝ) (hq : 1 < q) :
+theorem intertwine_4 (q : K) (hq : 1 < q) :
     tl42Iso q * (q • 1 - tlE4S6D2 q q⁻¹) = young42 3 q * tl42Iso q := by
   have hq0 : q ≠ 0 := by positivity
   have h := intertwineP_4 q q⁻¹ (mul_inv_cancel₀ hq0)
@@ -1109,7 +1111,7 @@ theorem intertwine_4 (q : ℝ) (hq : 1 < q) :
     inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_5^{TL} = σ_5^{(4,2)} · tl42Iso`. -/
-theorem intertwine_5 (q : ℝ) (hq : 1 < q) :
+theorem intertwine_5 (q : K) (hq : 1 < q) :
     tl42Iso q * (q • 1 - tlE5S6D2 q q⁻¹) = young42 4 q * tl42Iso q := by
   have hq0 : q ≠ 0 := by positivity
   have h := intertwineP_5 q q⁻¹ (mul_inv_cancel₀ hq0)
