@@ -47,7 +47,7 @@ import MathlibExt.TauRhoHodgeLiftInterface
 
 namespace QOU.Archimedean.TauRhoHodgeNaturality
 
-open Matrix QOU.Archimedean.TauRhoHodgeLiftInterface
+open Matrix TauRhoHodgeLiftInterface
 
 variable {g : ℕ} {W Wbar : Matrix (Fin g) (Fin g) ℂ}
 
