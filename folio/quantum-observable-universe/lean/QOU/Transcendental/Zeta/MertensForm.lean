@@ -4,7 +4,7 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 /-!
 # The Riemann hypothesis in its non-analytic Mertens form
 
-`QOU.Infra.MertensConvolution.MertensSqrtBound` is a statement about integers only: the
+`MertensConvolution.MertensSqrtBound` is a statement about integers only: the
 partial sums `M(n)` of the convolution inverse `μ` of `ζ` in the Dirichlet ring satisfy
 `M(n)^{2k} ≤ C n^{k+1}` for every `k ≥ 1`. Littlewood (1912) proved that this is equivalent
 to the Riemann hypothesis (Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed.,
@@ -18,7 +18,7 @@ classical theorem not yet formalised in Mathlib, not a QOU conjecture. Under it,
 
 namespace QOU.Transcendental.Zeta.MertensForm
 
-open QOU.Infra.MertensConvolution
+open MertensConvolution
 
 /-- **Littlewood's theorem (cited, not formalised).** Mathlib's `RiemannHypothesis` holds iff
 the Mertens function satisfies the square-root bound `MertensSqrtBound`.

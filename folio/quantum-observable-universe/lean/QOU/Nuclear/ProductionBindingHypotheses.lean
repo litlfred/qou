@@ -71,6 +71,12 @@ theorem pairWeight_eq {K : Type*} [Field K] {q me b1 pairWeight : K}
     [h : LinearSpectralMeasure K q me b1 pairWeight]
     (hq0 : q ≠ 0) (hq1 : q ≠ 1) (hqm : q ≠ -1) (hq2 : 1 + q ^ 2 ≠ 0) :
     pairWeight = me * ((1 + q) / (hbarQ q) ^ 3) * b1 := by
-  rw [h.pair_eq, (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 hq0 hq1 hqm hq2).2.1]
+  have h1q : IsUnit (1 - q) := isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (Ne.symm hq1))
+  have hpq : IsUnit (1 + q) := isUnit_iff_ne_zero.mpr (by
+    intro h; apply hqm; linear_combination h)
+  have hk := (spectral_pole_enhances_k1_by_inv_hbar_cubed.2.1 (isUnit_iff_ne_zero.mpr hq0) h1q hpq
+    (isUnit_iff_ne_zero.mpr hq2)).2.1
+  rw [Ring.inverse_eq_inv'] at hk
+  rw [h.pair_eq, hk, div_eq_mul_inv]
 
 end QOU.Nuclear.ProductionBindingHypotheses

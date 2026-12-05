@@ -39,7 +39,7 @@ open QOU.BraidKnot.CompositionMurphy QOU.BraidKnot.HeckeMurphy
 open QOU.BraidKnot.CompositionCosetSum QOU.BraidKnot.CompositionEigenPower
 open QOU.Hecke.SymmetricCoxeter QOU.Hecke.TwBasis Equiv
 
-variable {n : ℕ} (K : Type*) [Field K] (q : K)
+variable {n : ℕ} (K : Type*) [CommRing K] (q : K)
 
 /-- **The coset reduction.**  Every `x_μ · T_a` is a `q`-power multiple of the one
 attached to `a`'s distinguished representative. -/

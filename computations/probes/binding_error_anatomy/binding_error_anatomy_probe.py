@@ -112,12 +112,12 @@ def d5(out, ev):
 
 
 def d6(out):
-    """D6: replace the evaluator Coulomb with the corpus Coulomb `coulomb_energy.coulomb_energy_mev(Z, A)`
+    """D6: replace the evaluator Coulomb with the corpus Coulomb `coulomb_energy.coulomb_energy_mev(Z, A, cell="one")`
     (CAL-3 length lambda-bar_pi * A^(1/3), alpha derived from q0, derived shapes for A <= 16, ball above).
     No measured value enters; the strong part is unchanged."""
     from coulomb_energy import coulomb_energy_mev
     for o in out:
-        o["Ccorp"] = mp.mpf(coulomb_energy_mev(o["Z"], o["A"]))
+        o["Ccorp"] = mp.mpf(coulomb_energy_mev(o["Z"], o["A"], cell="one"))
     def stats(sel):
         errs = sorted(abs(o["E"] + o["F"] + o["T"] + o["H"] - o["Ccorp"] - o["Bame"]) / o["Bame"] for o in sel)
         sgn = mp.fsum((o["E"] + o["F"] + o["T"] + o["H"] - o["Ccorp"] - o["Bame"]) / o["Bame"] for o in sel) / len(sel)

@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 /-!
 # QOU.Mass.RogersSzegoInhabited — `FollowsRogersSzego` is non-vacuous
 
-`QOU.Mass.BindingQHermiteOscillator.FollowsRogersSzego` (#2800) is the §3b conjecture class
+`BindingQHermiteOscillator.FollowsRogersSzego` (#2800) is the §3b conjecture class
 encoding the standard Rogers–Szegő / continuous q-Hermite three-term recurrence. Its
 downstream consequences (q→1 collapse, even/odd vanishing) were proved abstractly, but the
 class had **no exhibited model** — so those theorems were conditional on inhabitation.
@@ -21,7 +21,7 @@ family; the inhabited recurrence here is the Lean home of that kernel.
 Ground ring `ℝ`. Self-contained (imports only `BindingQHermiteOscillator`).
 -/
 
-namespace QOU.Mass.BindingQHermiteOscillator
+namespace BindingQHermiteOscillator
 
 /-- The **Rogers–Szegő sequence defined by its three-term recurrence**
 `H_0 = 1`, `H_1 = 1+t`, `H_{n+2} = (1+t)H_{n+1} − (1−q^{n+1})·t·H_n`. -/
@@ -89,4 +89,4 @@ theorem rsSeq_even_at_neg_one (q : ℝ) (j : ℕ) :
     rw [h2, rsSeq_neg_one_step q (2 * j), ih, Finset.prod_range_succ]
     ring
 
-end QOU.Mass.BindingQHermiteOscillator
+end BindingQHermiteOscillator

@@ -83,7 +83,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.LogTrigonometric
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory intervalIntegral Set
-open QOU.Archimedean QOU.Archimedean.IdealTetrahedronConcavity
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
 
 /-! ### 1. `Λ` is the primitive of `−log(2 sin)`
 

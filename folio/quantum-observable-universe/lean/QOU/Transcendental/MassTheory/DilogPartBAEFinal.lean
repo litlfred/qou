@@ -25,6 +25,7 @@ Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits, Lebesgue `volume`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology MeasureTheory
 open scoped ENNReal

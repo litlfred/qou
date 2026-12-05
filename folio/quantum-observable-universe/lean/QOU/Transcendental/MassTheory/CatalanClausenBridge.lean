@@ -38,9 +38,12 @@ the *other* half of that identity's bridge, so the residual gap is now exactly t
 integral representation and nothing else.
 -/
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint
+open _root_.ClausenFunctionMathlibFiller
 
 
 theorem cos_nat_mul_pi' (k : Nat) : Real.cos ((k : Real) * Real.pi) = (-1)^k := by

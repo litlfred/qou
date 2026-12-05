@@ -1,4 +1,5 @@
 import QOU.Core.ReebWeightGrading
+import Mathlib.Tactic.Linarith
 
 /-!
 # QOU.Core.ReebStepReadings
@@ -90,36 +91,53 @@ end Generic
 
 section Ordered
 
-variable {R A : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A] [Algebra R A]
+variable {R A : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [Ring A]
+  [Algebra R A]
 variable (𝒜 : ℤ → Submodule R A) [GradedAlgebra 𝒜]
 
-/-- A number above one has no nonzero integer power equal to one. -/
-theorem zpow_ne_one_of_one_lt {x : R} (hx : 1 < x) {k : ℤ} (hk : k ≠ 0) : x ^ k ≠ 1 := by
+/-- A unit above one has no nonzero integer power equal to one. -/
+theorem zpow_ne_one_of_one_lt {x : Rˣ} (hx : 1 < (x : R)) {k : ℤ} (hk : k ≠ 0) : x ^ k ≠ 1 := by
+  have hnat : ∀ m : ℕ, m ≠ 0 → x ^ m ≠ 1 := fun m hm h1 => by
+    have h := one_lt_pow₀ hx hm
+    rw [← Units.val_pow_eq_pow_val, h1, Units.val_one] at h
+    exact lt_irrefl _ h
   intro h1
-  rcases lt_or_gt_of_ne hk with hneg | hpos
-  · have := zpow_lt_one_of_neg₀ hx hneg
-    rw [h1] at this
-    exact lt_irrefl _ this
-  · have := one_lt_zpow₀ hx hpos
-    rw [h1] at this
-    exact lt_irrefl _ this
+  rcases Int.eq_nat_or_neg k with ⟨m, rfl | rfl⟩
+  · exact hnat m (by exact_mod_cast hk) (by simpa only [zpow_natCast] using h1)
+  · refine hnat m (by intro hm; exact hk (by simp [hm])) ?_
+    rw [zpow_neg, zpow_natCast, inv_eq_one] at h1
+    exact h1
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem val_zpow_eq_one_of_step_periodic [NoZeroSMulDivisors R A] (u : Rˣ) {n : ℤ} {a : A}
     (ha : a ∈ 𝒜 n) (ha0 : a ≠ 0) {Ω : ℕ} (hper : (⇑(step 𝒜 u))^[Ω] a = a) :
-    (u : R) ^ ((Ω : ℤ) * n) = 1 := by
+    u ^ ((Ω : ℤ) * n) = 1 := by
   have h := zpow_eq_one_of_step_periodic 𝒜 u ha ha0 hper
   rw [zpow_mul, zpow_natCast]
-  simpa only [Units.val_zpow_eq_zpow_val, Units.val_pow_eq_pow_val] using h
+  exact Units.val_eq_one.mp h
 
-/-- **A dilation step is never periodic on a charged sector.** Over an ordered field, if
-`1 < u`, the weight `n` is nonzero and `Ω ≠ 0`, then `Ω` applications of `φ_u` move every
-nonzero element of weight `n`. -/
+/-- **A dilation step is never periodic on a charged sector.** Over a strictly ordered
+commutative ring, if `1 < u`, the weight `n` is nonzero and `Ω ≠ 0`, then `Ω` applications of
+`φ_u` move every nonzero element of weight `n`. -/
 theorem step_not_periodic_of_one_lt [NoZeroSMulDivisors R A] (u : Rˣ) (hu : 1 < (u : R))
     {n : ℤ} (hn : n ≠ 0) {a : A} (ha : a ∈ 𝒜 n) (ha0 : a ≠ 0) {Ω : ℕ} (hΩ : Ω ≠ 0) :
     (⇑(step 𝒜 u))^[Ω] a ≠ a := fun hper =>
   zpow_ne_one_of_one_lt hu (mul_ne_zero (by exact_mod_cast hΩ) hn)
     (val_zpow_eq_one_of_step_periodic 𝒜 u ha ha0 hper)
+
+/-- The inverse of a unit in `(0, 1)` is above one. -/
+theorem one_lt_val_inv {u : Rˣ} (hu0 : 0 < (u : R)) (hu : (u : R) < 1) :
+    1 < ((u⁻¹ : Rˣ) : R) := by
+  have hm : (u : R) * ((u⁻¹ : Rˣ) : R) = 1 := Units.mul_inv u
+  have hv0 : 0 < ((u⁻¹ : Rˣ) : R) := by
+    by_contra h
+    push_neg at h
+    have : (u : R) * ((u⁻¹ : Rˣ) : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hu0.le h
+    linarith
+  by_contra h
+  push_neg at h
+  have : (u : R) * ((u⁻¹ : Rˣ) : R) < 1 := by nlinarith
+  linarith
 
 /-- The same for a contracting step, `0 < u < 1`. -/
 theorem step_not_periodic_of_lt_one [NoZeroSMulDivisors R A] (u : Rˣ) (hu0 : 0 < (u : R))
@@ -127,7 +145,7 @@ theorem step_not_periodic_of_lt_one [NoZeroSMulDivisors R A] (u : Rˣ) (hu0 : 0 
     (hΩ : Ω ≠ 0) : (⇑(step 𝒜 u))^[Ω] a ≠ a := fun hper => by
   have h1 := val_zpow_eq_one_of_step_periodic 𝒜 u ha ha0 hper
   have hk : (Ω : ℤ) * n ≠ 0 := mul_ne_zero (by exact_mod_cast hΩ) hn
-  apply zpow_ne_one_of_one_lt ((one_lt_inv₀ hu0).mpr hu) hk
+  apply zpow_ne_one_of_one_lt (one_lt_val_inv hu0 hu) hk
   rw [inv_zpow, h1, inv_one]
 
 /-- **The thermal step is never periodic on a charged sector** when `1 < q`: the thermal
@@ -135,12 +153,21 @@ circle and the charge circle are different steps. -/
 theorem thermalStep_not_periodic [NoZeroSMulDivisors R A] (q : Rˣ) (hq : 1 < (q : R))
     {n : ℤ} (hn : n ≠ 0) {a : A} (ha : a ∈ 𝒜 n) (ha0 : a ≠ 0) {Ω : ℕ} (hΩ : Ω ≠ 0) :
     (⇑(thermalStep 𝒜 q))^[Ω] a ≠ a := by
-  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
-  have hval : (((q ^ 2)⁻¹ : Rˣ) : R) = ((q : R) ^ 2)⁻¹ := by
-    rw [Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
-  apply step_not_periodic_of_lt_one 𝒜 _ ?_ ?_ hn ha ha0 hΩ
-  · rw [hval]; exact inv_pos.mpr (pow_pos hq0 2)
-  · rw [hval]; exact inv_lt_one_of_one_lt₀ (one_lt_pow₀ hq two_ne_zero)
+  have hq2 : 1 < ((q ^ 2 : Rˣ) : R) := by
+    rw [Units.val_pow_eq_pow_val]; exact one_lt_pow₀ hq two_ne_zero
+  have hq20 : 0 < ((q ^ 2 : Rˣ) : R) := lt_trans zero_lt_one hq2
+  have hm : ((q ^ 2 : Rˣ) : R) * (((q ^ 2)⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
+  have hi0 : 0 < (((q ^ 2)⁻¹ : Rˣ) : R) := by
+    by_contra h
+    push_neg at h
+    have : ((q ^ 2 : Rˣ) : R) * (((q ^ 2)⁻¹ : Rˣ) : R) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos hq20.le h
+    linarith
+  apply step_not_periodic_of_lt_one 𝒜 _ hi0 ?_ hn ha ha0 hΩ
+  by_contra h
+  push_neg at h
+  have : ((q ^ 2 : Rˣ) : R) * 1 < ((q ^ 2 : Rˣ) : R) * (((q ^ 2)⁻¹ : Rˣ) : R) := by nlinarith
+  linarith
 
 end Ordered
 

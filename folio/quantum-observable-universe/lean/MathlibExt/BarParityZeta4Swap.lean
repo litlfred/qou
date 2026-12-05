@@ -49,7 +49,7 @@ Generic field, no archimedean structure (§7c). No `c_k` wired.
 -- Ref: [leitner2026] docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md
 -/
 
-namespace QOU.QBeta.BarParityZeta4Swap
+namespace BarParityZeta4Swap
 
 variable {R : Type*} [Field R]
 
@@ -179,4 +179,4 @@ theorem ggm_eq100_axis_mirror_invariant {a b : R} (c : R) (h100 : -b = -a) :
   subst hab
   rfl
 
-end QOU.QBeta.BarParityZeta4Swap
+end BarParityZeta4Swap

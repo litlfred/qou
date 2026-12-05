@@ -64,7 +64,7 @@ def colourless (labels : List StrandLabel) : Bool :=
   labels.all (fun l => l.colour == .trivial)
 
 /-- The labelled mass: colour factor times weak mass (Deligne-product factorisation). -/
-def labelledMass {K : Type*} [Field K] (colourFactor weakMass : K) : K :=
+def labelledMass {K : Type*} [CommRing K] (colourFactor weakMass : K) : K :=
   colourFactor * weakMass
 
 /-- Braid letters `(i, ε)`: generator index and sign. -/
@@ -75,8 +75,8 @@ def nPos (w : List Letter) : ℕ := (w.filter (fun x => decide (0 < x.2))).lengt
 def nNeg (w : List Letter) : ℕ := (w.filter (fun x => decide (x.2 < 0))).length
 
 /-- The scalar by which a 3-strand word acts on the singlet `Λ³W` (Hecke normalisation). -/
-def singletScalar {K : Type*} [Field K] (q : K) (w : List Letter) : K :=
-  (-q⁻¹) ^ nPos w * (-q) ^ nNeg w
+noncomputable def singletScalar {K : Type*} [CommRing K] (q : K) (w : List Letter) : K :=
+  (-Ring.inverse q) ^ nPos w * (-q) ^ nNeg w
 
 /-- The Borromean baryon word `(σ₀σ₁⁻¹)³`. -/
 def borromean : List Letter := [(0, 1), (1, -1), (0, 1), (1, -1), (0, 1), (1, -1)]
@@ -84,15 +84,15 @@ def borromean : List Letter := [(0, 1), (1, -1), (0, 1), (1, -1), (0, 1), (1, -1
 /-- **Named choice N30, the colour-singlet channel rule** (conjecture class, no instance).
 `F` assigns a colour factor to every coloured word. The rule says: a colourless word has factor
 `1`; a baryon word has its singlet scalar; the Hopf meson has the singlet twist `t⁻¹⁶`. -/
-class ColourSingletChannelRule {K : Type*} [Field K] (t : K)
+class ColourSingletChannelRule {K : Type*} [CommRing K] (t : K)
     (F : List StrandLabel → List Letter → K) : Prop where
   colourless_one : ∀ labels w, colourless labels = true → F labels w = 1
   baryon_singlet : ∀ w, F [quark, quark, quark] w = singletScalar (t ^ 3) w
-  meson_singlet : F [quark, antiquark] [(0, 1), (0, 1)] = (t ^ 16)⁻¹
+  meson_singlet : F [quark, antiquark] [(0, 1), (0, 1)] = Ring.inverse (t ^ 16)
 
 /-- **Reduction.** On colourless words the labelled mass is the weak mass; with every weak label
 `V` this is the current mass of `def:mass-identity`. -/
-theorem labelledMass_colourless {K : Type*} [Field K] (t : K)
+theorem labelledMass_colourless {K : Type*} [CommRing K] (t : K)
     (F : List StrandLabel → List Letter → K) [ColourSingletChannelRule t F]
     (labels : List StrandLabel) (w : List Letter) (m : K) (h : colourless labels = true) :
     labelledMass (F labels w) m = m := by
@@ -102,26 +102,27 @@ theorem labelledMass_colourless {K : Type*} [Field K] (t : K)
 theorem borromean_counts : nPos borromean = 3 ∧ nNeg borromean = 3 := by decide
 
 /-- **The proton singlet factor is `1`**, so `q₀` does not move. -/
-theorem proton_colour_factor_one {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
+theorem proton_colour_factor_one {K : Type*} [CommRing K] (t : K) (ht : IsUnit t)
     (F : List StrandLabel → List Letter → K) [ColourSingletChannelRule t F] :
     F [quark, quark, quark] borromean = 1 := by
   rw [ColourSingletChannelRule.baryon_singlet (t := t) (F := F), singletScalar,
     borromean_counts.1, borromean_counts.2]
-  have hq : t ^ 3 ≠ 0 := pow_ne_zero 3 ht
-  rw [← mul_pow]
-  field_simp
+  rw [← mul_pow, neg_mul_neg, Ring.inverse_mul_cancel _ (ht.pow 3), one_pow]
 
 /-- **The meson is separated from the electron.** The electron is colourless (factor `1`); the
 Hopf meson has factor `t⁻¹⁶`, which is `≠ 1` for `t > 0`, `t ≠ 1`. -/
-theorem meson_colour_factor_ne_one {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem meson_colour_factor_ne_one {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (t : K) (ht : 0 < t) (h1 : t ≠ 1)
     (F : List StrandLabel → List Letter → K) [ColourSingletChannelRule t F] :
     F [quark, antiquark] [(0, 1), (0, 1)] ≠ 1 := by
   rw [ColourSingletChannelRule.meson_singlet (t := t) (F := F)]
   intro h
   have h16 : t ^ 16 = 1 := by
-    have hne : t ^ 16 ≠ 0 := pow_ne_zero 16 ht.ne'
-    exact inv_eq_one.mp h
+    by_cases hu : IsUnit (t ^ 16)
+    · calc t ^ 16 = t ^ 16 * Ring.inverse (t ^ 16) := by rw [h, mul_one]
+        _ = 1 := Ring.mul_inverse_cancel _ hu
+    · rw [Ring.inverse_non_unit _ hu] at h
+      exact absurd h zero_ne_one
   exact h1 ((pow_eq_one_iff_of_nonneg ht.le (by norm_num)).mp h16)
 
 /-- The electron (three lepton strands) and the meson differ in colour content. -/
