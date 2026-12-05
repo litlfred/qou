@@ -45,3 +45,19 @@ q-CG proton.
   was identified, and none was searched for by matching the measured g_A. It depends on the coproduct
   convention chosen for the isospin lowering, which the corpus does not fix.
 So "g_A is the n↔p relabel element" is, on this operator, a third inequivalent q-version of 5/3.
+
+## Addendum 2: mirror convention, q-Wigner–Eckart on the n↔p pair, and where the operators sit (`mirror_we_probe.py`)
+- **Convention is fixed by the mirror postulate.** With the corpus coproduct, `n = Δ(F)_iso p` is fixed by the
+  mirror action `T_i = Ř_i^spin ⊗ (Ř_i^iso)⁻¹` (defect 1e-51). The opposite coproduct gives defects 0.72 and 0.68.
+  So the relabel element 1.655342 of the previous addendum stands under the postulate. (The postulate is the
+  corpus's, from `ga_qcg_state_derivation/RESULT.md`; it is not proved here and not stated in Lean yet.)
+- **Do the three q-versions of 5/3 collapse? No (Negative, scope a).** 1.655342 (relabel), 1.685813 (`G`),
+  1.715159 (`[5]/[3]`) stay distinct under the fixed convention.
+- **q-Wigner–Eckart for the n↔p pair, on the iso-projected rank-one operators.** T₃(n)/T₃(p) = −q² to 12 digits.
+  The charged/neutral ratio `⟨p|T₊|n⟩/⟨p|T₃|p⟩` is 1.118024 for the iso-only projected operator and 1.118030
+  for the full projected axial operator (difference 6e-6, from p not being a product state). So the projected
+  operator has one q-CG function in the n↔p channel: an invariant reduced element exists for it. The undeformed
+  operator's ratio is 0.981925, a different number, because it is not rank one.
+- **Operator-algebra location (commutator norms with the mirror action, q₀):** undeformed `Σσ_zτ₃`: 1.672;
+  projected rank-one `G′`: 0.92 and 1.13; isospin lowering `Δ(F)`: 1e-51. Only the lowering lies in the
+  commutant of the braid action. Neither axial operator does.
