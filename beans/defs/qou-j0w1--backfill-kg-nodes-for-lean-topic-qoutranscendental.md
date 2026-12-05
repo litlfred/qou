@@ -16,3 +16,6 @@ Library modules in topic `QOU.Transcendental` with no block in the paper: 392 ne
 - Process per batch: read Lean, write block, gen-block-jsonld, run-validate, qa-sweep, then a blind round-trip QA by a separate agent (batch 1: 12 defects found and fixed).
 - Known false positive: term-linking wants "ideal" (ideal tetrahedron) linked to the ring-ideal glossary entry.
 - Left for later: FigureEightDeformedMeridianWindingReal (its generic parent BraidKnotOctonion.FigureEightDeformedMeridianWinding also needs a block, in another topic).
+
+## 2026-12-05 batch 2
+PR 11793 (same branch), commit f208a7991. Blocks: prop:five-two-volume-constant, lem:five-two-shape-bounds, lem:five-two-angles-exceed-two-ninths-pi, prop:figure-eight-volume-below-five-two. FiveTwoAngleSum triaged internal. Coverage for QOU.Transcendental is now 64 covered / 905 needs-block / 2 internal. Blind QA found no math errors, and its 11 wording fixes are applied. Deferred: the Clausen, ClausenValueBounds, WhiteheadSaddleClausen and BlochWigner* modules, until tnz8 PRs 11689 and 11655 land, because they move those modules to Core. Next: FiveTwoNinthPower is covered; remaining 5₂ modules are MathlibExt.FiveTwo* and Nuclear.FiveTwo* (check S-MX PR 11666 renames first).
