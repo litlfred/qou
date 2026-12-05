@@ -71,7 +71,7 @@ Energy = s·edges(uncapped) + cells − Coulomb_beta + shell, with Coulomb_beta 
 - **⁴He is not a shell artefact:** the production shell term is 0 for ⁴He (and ¹⁶O, ⁴⁰Ca); it is nonzero only near magic closures (⁵⁶Ni 11.6 MeV). ⁴He stays −17 to −22 % for every z_D rule.
 - **Per-fused-cell exponent (N5, N6):** no better than N1, ⁴He moves the wrong way as declared in advance (−19.4, −21.7 vs −16.9), and N6 breaks ³H and ³He (+7.7, +16.3 %). Counting tetrahedra adds nothing.
 - **Light nuclei are already right in production** (²H +2.4, ³H +7.7, ⁴He −4.4 % with the port-capped edges): the share question for the lightest nuclei is what the production cap already does, and my uncapped-edge decomposition is a different assembly from it.
-- **Net:** the edge share cannot be isolated from the Coulomb convention. No share rule here is supported once Coulomb is taken from the evaluator. Nothing wired; the hypothesis-only Lean class `QOU/Nuclear/EdgeShareIsMarkovPowerOfCells.lean` is written but **uncompiled** (no Lean toolchain in this session), so it is not eligible for a Conditional row.
+- **Net:** the edge share cannot be isolated from the Coulomb convention. No share rule here is supported once Coulomb is taken from the evaluator. Nothing wired; the hypothesis-only Lean class `QOU/Nuclear/EdgeShareIsMarkovPowerOfCells.lean` is written (compiled in addendum 5).
 - **Next (judgement):** fix the Coulomb convention first (which of corpus vs `coul_beta` is the production term, bean qou-brng territory), then rerun the share test in one fixed assembly; ask the owner thread rather than choose here.
 
 ## Addendum 4: one assembly on the corpus Coulomb (preregistered in `PREREGISTRATION_CORPUS_COULOMB.md`; probe `corpus_coulomb_probe.py`, witness `corpus-coulomb-share.witness.json`)
@@ -91,4 +91,14 @@ Assembly: s·edges(uncapped) + cells − `coulomb_energy_mev` (+ shell in column
 - **Not an improvement over uniform z_D in the bulk** (R1 median |err| 6.0 vs N1 5.5): the rule's evidence is the light end, where N1 fixes three nuclei R1 misses by 20 to 37 points.
 - **⁴He is the only miss and it is not shell:** shell = 0 there. It is the one nucleus where the production port cap (⁴He −4.4 %) and the uncapped-edge assembly differ most, so this decomposition, not the share, is the likelier cause; not tested.
 - Checks: 24 (4 rules × 2 columns × 3 criteria); columns duplicate each other, so 12 independent. N1 passes C2 and C3, passes C1 for 3 of 4 nuclei.
-- Nothing wired. The Lean class stays uncompiled.
+- Nothing wired. The Lean class compiled in addendum 5.
+
+## Addendum 5: N1 in the production capped assembly, and the Lean class compiled (preregistered in `PREREGISTRATION_CAPPED.md`; probe `capped_probe.py`, witness `capped-share.witness.json`)
+All numbers use the corpus `coulomb_energy_mev`; shell is 0 for A ≤ 40. Columns: **P** production capped edges + capped cells; **U** uncapped edges × N1 + cells (addendum 4); **K** N1 on uncapped edge weights + the production capped cells.
+
+- **Production cells equal the uncapped cells exactly** (²H–⁴⁰Ca: `b_strong − Σ c_e w_e` = `cells(bond_share=0)`), so **K ≡ U to every printed digit**. The port cap acts on edges only; there is no separate "capped cells" assembly to move ⁴He. The declared prediction (K ≈ U means the miss is the share) is what happened.
+- **What the production cap implies for the share:** s_eff = Σ c_e w_e / Σ w_e is **1.00** for ³H and ⁴He (edges uncapped there), **0.49** at ¹⁶O and **0.39** at ⁴⁰Ca. N1 gives 0.85, 0.72, 0.64, 0.61. So production's cap already is an edge-share rule, and it gives ⁴He a share of 1 where N1 gives 0.72.
+- **Errors, corpus Coulomb:** ²H +2.4 (P and N1), ³H +7.7 (P) / −3.6 (N1), ³He +8.4 / −4.0, **⁴He −6.3 (P) / −18.8 (N1)**, ¹⁶O −17.3 / −5.5, ⁴⁰Ca −20.6 / −0.3. Over A = 5..40: P median signed **−15.7 %**, median |err| 15.9 %, worst per-A band 20.9 %; N1 +0.4 %, 5.5 %, 8.4 %.
+- **Conclusion on ⁴He:** the miss is the share, not the decomposition: the cap's s_eff = 1 for the 6-edge, all-t=2 ⁴He complex is what reproduces it, and N1's exponent n_t/n_e = 4/6 gives 0.72. A rule must give ⁴He ≈ 1 and ¹⁶O ≈ 0.5 and ⁴⁰Ca ≈ 0.4; N1 satisfies the first only at ²H/³H. N1 improves the bulk over production's cap by 15 points of median error and loses 12 points at ⁴He. Cell content as n_t/n_e does not put ⁴He at 1 (its edges are each in two of four triangles: ratio 0.67); a rule on tetrahedra (⁴He is exactly one tetrahedron) is the untested candidate, but N6 (6 n_tet/n_e) gives s = z_D at ⁴He, which is worse.
+- **Lean:** `QOU/Nuclear/EdgeShareIsMarkovPowerOfCells.lean` compiles under `scripts/lean-verify.sh` (lean-direct, exit 0, sorry-free). Class only, no instance, shape not derived.
+- **Not wired.** A Conditional row would need the owner's go and a rerun of the 2542-nucleus table; the evidence for N1 is the light end plus bulk bias, and it makes ⁴He worse than production.
