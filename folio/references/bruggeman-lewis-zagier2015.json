@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bruggeman-lewis-zagier2015",
+  "type": "book",
+  "title": "Period functions for Maass wave forms and cohomology",
+  "author": [
+    {
+      "family": "Bruggeman",
+      "given": "Roelof"
+    },
+    {
+      "family": "Lewis",
+      "given": "John"
+    },
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "container-title": "Memoirs of the American Mathematical Society",
+  "volume": "237",
+  "number": "1118",
+  "note": "Referenced source (text withheld, fair use): library/bruggeman-lewis-zagier2015/. Uploaded copy: pfmw-coh130826.pdf."
+}

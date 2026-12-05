@@ -1,8 +1,8 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:03:31.789204+00:00",
-  "commitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
+  "computedAt": "2026-12-04T18:44:59.288616+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -30,7 +30,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "a524ad0db5aa",
@@ -46,7 +46,8 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

@@ -439,10 +439,18 @@ def main() -> int:
             y_lambda_at_q0_mpmath_convention_C_HISTORICAL as _yC)
         cprod = {k: mp.mpf(str(v)) for k, v in _yC(n, q).items()}
         tgt = cprod[(1, 1, 1)] / cprod[(3,)]
-        def f(N):
-            y = y_lambda_su_n(3, q, N)
-            return y[(1, 1, 1)] / y[(3,)] - tgt
-        Nstar = mp.findroot(f, mp.mpf("2.6"))
+        # Exact form (bean qou-sdx8): y_(1^3)/y_(3) = [N-1][N-2]/([N+1][N+2]) by
+        # hook-content, so with X = q^(2N) the condition is the QUADRATIC
+        #   (1 - t q^6) X^2 + (t - 1)(q^2 + q^4) X + (q^6 - t) = 0,  t = target,
+        # and N* = log X / (2 log q). The root is the unique one in
+        # [q^4, q^6] (2 <= N <= 3), certified by interval arithmetic.
+        from exact_algebraic import certified_real_root
+        t_ = tgt
+        Xstar = certified_real_root(
+            [1 - t_ * q ** 6, (t_ - 1) * (q ** 2 + q ** 4), q ** 6 - t_], q ** 4, q ** 6)
+        Nstar = mp.log(Xstar) / (2 * mp.log(q))
+        y_chk = y_lambda_su_n(3, q, Nstar)
+        assert abs(y_chk[(1, 1, 1)] / y_chk[(3,)] - tgt) < mp.mpf(10) ** (-mp.mp.dps + 10)
         print(f" C's y_(1³)/y_(3)          = {mp.nstr(tgt, 12)}")
         print(f" real N reproducing it     = {mp.nstr(Nstar, 12)}")
         print(" NON-INTEGER, between SU(2) and SU(3): C was not an SU(N)")

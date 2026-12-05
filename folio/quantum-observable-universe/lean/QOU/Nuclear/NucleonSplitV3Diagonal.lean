@@ -40,6 +40,8 @@ Point 2 is a symmetry of the word `(σ₁σ₂⁻¹)³`, not of its conjugacy cl
 enters. Generic `[Field R]`.
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.NucleonSplitV3Diagonal
 
 open Matrix

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pavlov-faddeev1972",
+  "type": "article-journal",
+  "title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)",
+  "author": [
+    {
+      "family": "Pavlov",
+      "given": "Boris S."
+    },
+    {
+      "family": "Faddeev",
+      "given": "Ludwig D."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1972
+      ]
+    ]
+  },
+  "container-title": "Zapiski Nauchnykh Seminarov LOMI",
+  "volume": "27",
+  "page": "161-193",
+  "note": "Referenced source (text withheld, fair use): library/pavlov-faddeev1972/. Uploaded copy: znsl2505.pdf (two identical copies also uploaded)."
+}

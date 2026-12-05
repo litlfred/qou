@@ -89,7 +89,7 @@ theorem bringCumulativeShells_subset_magicLadder :
     ∀ x ∈ bringCumulativeShells, x ∈ magicLadder := by
   intro x hx
   rw [bringCumulativeShells_eq] at hx
-  unfold magicLadder QOU.Common.magicSet
+  unfold magicLadder MagicNumbers.magicSet
   -- x ∈ {2, 8, 20, 28, 50, 82} ⇒ x ∈ {2, 8, 20, 28, 50, 82, 126}
   fin_cases hx <;> simp
 
@@ -212,11 +212,11 @@ def magicIndex (n : ℕ) : Option ℕ :=
 theorem magicAt_magicIndex (n : ℕ) (hn : n ∈ magicLadder) :
     magicAt (magicIndex n).get! = some n := by
   -- Ref: [leitner2026] rem:torus-knot-shell-binding
-  -- `magicLadder` is the `Finset`-coercion of `QOU.Common.magicSet`; unfold to
+  -- `magicLadder` is the `Finset`-coercion of `MagicNumbers.magicSet`; unfold to
   -- the `insert`-chain, turn membership into the 7-way disjunction via
   -- `Finset.mem_insert`/`mem_singleton`, then discharge each concrete value by
   -- `decide` (`magicAt ∘ magicIndex` is computable on each magic number).
-  unfold magicLadder QOU.Common.magicSet at hn
+  unfold magicLadder MagicNumbers.magicSet at hn
   simp only [Finset.coe_insert, Set.mem_insert_iff, Finset.coe_singleton,
     Set.mem_singleton_iff, Finset.mem_insert, Finset.mem_singleton,
     Finset.mem_coe] at hn
@@ -389,7 +389,7 @@ theorem shellSizes_cumulative_match_magic :
 theorem bring_partial_subsumes_magic :
     ∀ n ∈ ({2, 8, 20, 28, 50, 82} : Set ℕ), n ∈ magicLadder := by
   intro n hn
-  unfold magicLadder QOU.Common.magicSet
+  unfold magicLadder MagicNumbers.magicSet
   rcases hn with h | h | h | h | h | h
   all_goals (subst h; simp)
 

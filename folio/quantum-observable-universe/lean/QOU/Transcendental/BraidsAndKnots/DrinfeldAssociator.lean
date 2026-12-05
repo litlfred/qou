@@ -29,6 +29,9 @@ existing theorem of `QOU/KZ`.
 The second half of the file restates the `Φ` toolkit that `D_ℏ` uses (`ΦN`, the associator
 with non-resonant arguments) for an arbitrary associator, with the same signatures as the KZ
 lemmas, so that `QOU/KZ/Drinfeld/*` is built over any `Ψ : Associator`.
+
+Archimedean step: T2 kz (the KZ instance of the associator laws, from KZ holonomy
+`AssociatorKZ.kz_associator`). Every other declaration here is a consequence of the laws.
 -/
 
 universe u
