@@ -9,9 +9,9 @@
   The block previously read sublimation off `Ext¹_{H_n(q)}(V_asym, V_sym) ≠ 0`.
   That group is zero: `H_n(q)` is semisimple away from roots of unity, so every
   short exact sequence of its modules splits
-  (`QOU.Mathlib.ExtensionClass.isSplit_of_isSemisimpleRing`), and the sym/asym
+  (`ExtensionClass.isSplit_of_isSemisimpleRing`), and the sym/asym
   pair splits on the Hecke quadratic alone once `[2]_q` is a unit
-  (`QOU.Mathlib.ExtensionClass.heckeSES_isSplit`) — the same `[2]_q` the two
+  (`ExtensionClass.heckeSES_isSplit`) — the same `[2]_q` the two
   critical temperatures above divide by.  `SublimationCondition` below keeps a
   bare `Prop` field for the condition and asserts nothing about its content.
 
