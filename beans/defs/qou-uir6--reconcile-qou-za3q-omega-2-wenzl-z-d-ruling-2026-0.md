@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-11T07:23:25Z
-updated_at: 2026-10-11T07:39:44Z
+updated_at: 2026-12-05T09:22:31Z
 parent: qou-slz5
 ---
 
@@ -37,3 +37,6 @@ Probe `computations/deltalambda/magnus_omega2_window_scan_probe.py` + witness `m
 **Precision.** Traces are central-FD germs (EPS 1e-50 at 70 dps) → ~1e-20 relative despite 60 printed digits. Cancellation margin |P|/Σw|tr| at z=0 is 1.45e-3 (A=3), 1.36e-5 (A=4), ≥4.4e-1 (A=2); all signs determined against a 1e-15 floor. Root uncertainty from that floor: δz ≤ 5e-14.
 
 **Reading (agent's, not a finding).** z_D's (−,−,−) is NOT an artifact of leaving the window: the same pattern holds on ~99 % of [0,h]. The Plancherel-like (−,+,+) survives only on a sliver of width z_T ≈ 0.4 % of the window next to the Molien endpoint z=0, where |P| is small (3e-4, 3e-7). So under options (ii)/(iii) of the entry above, moving into the window does not by itself produce the A=2→3 sign change except within ~0.4 % of the Molien end; any statement that it does would have to select that sliver, which is selection against the target. Nothing here selects a z.
+
+
+**Handover 2026-12-05.** The scan (magnus_omega2_window_scan_probe, 30/30) shows Ω₂ is (−,−,−) on ~99% of [0,h], so the recorded qou-za3q result stands across the window. **The owner decision is still open and was deferred**: the user picked only the factorisation (qou-5zl1). The no-op is safe; nothing is wired.

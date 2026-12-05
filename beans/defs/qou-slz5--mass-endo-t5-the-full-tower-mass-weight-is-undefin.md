@@ -5,7 +5,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-10-10T06:48:53Z
-updated_at: 2026-10-11T07:39:15Z
+updated_at: 2026-12-05T09:22:31Z
 ---
 
 Thread (session https://claude.ai/code/session_01ST9RpvTF7JHNdUNafrjf9J). OWNER DECISION gating this thread: D7 (docs/coordination/2026-09-05-owner-gated-bean-triage.md, 2026-09-07) puts mass/binding on the full tower, but production tr_M_via_wenzl_bridge still applies D's two-row cap (keeps 0.0434% of H_12 at 4He). No full-tower mass weight is defined. Candidates: Molien (ruled only for Phi_k), C y_λ (excised), Ocneanu N≠2 (changes the trace).
@@ -101,3 +101,10 @@ Probe `computations/deltalambda/binding_functional_window_probe.py` (+witness, 2
 - **h/2:** the colour-blind pn letter σ − h/2 = (σ + σ⁻¹)/2 has trace exactly z − h/2, which is 0 at the sign-twist fixed point. With colour weighting the D factor at h/2 is hδ/4 = 7.19e-5, and B_log(D) = 39.9 MeV there. So the colour weight δ is the only thing that keeps B_log finite at h/2. This is an observation for qou-wktw, not a selection.
 - **B_lin = Q_β P_p^Z P_n^N (1 − Π(z + d_k)).** It is defined everywhere and keeps the nucleon structure. Its sign is sign(P_p^Z P_n^N). It is > 0 for all four atoms exactly on z ∈ (z_n, h], where z_n = 0.910019 h is the in-window root of P_n (closed form in the witness). That interval is a candidate selector, but it is CHOSEN, not derived: it needs the empirical sign "D, T, ³He, ⁴He are bound", which is a comparison-boundary input. B_lin is the corpus's refuted intensive law (binding_canonical banner), and positivity says nothing about magnitude.
 - **Derived vs chosen:** derived, conditional on the factorisation: (i) the log-ratio functional is blind to the nucleon words; (ii) the signed log-ratio has no real point on the window for A = 2..4. Not derived: any z. The only interval this probe finds, (z_n, h], is a sign-of-data selection under the linear law.
+
+
+**Handover 2026-12-05.** The weight is constrained but no selector is derived.
+- Proved (FullTowerTraceWindow.lean): any positive coherent tower trace is Ocneanu at z∈[0,h], with h=q−q⁻¹. Quantum Plancherel d_q²/D² is **not coherent**, which excludes it.
+- The literature's 'Hecke Plancherel' is z=0 (Molien).
+- B_lin>0 for all four nuclei holds only on (0.910h, h]. That interval is **chosen, not derived**, so do not wire it.
+- Open: a derived selector of z inside [0,h], and the h/2 sign-twist fixed point as a candidate. Neither has been argued.

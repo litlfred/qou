@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T08:33:27Z
-updated_at: 2026-10-10T13:11:46Z
+updated_at: 2026-12-05T09:22:31Z
 parent: qou-5vkl
 ---
 
@@ -294,3 +294,9 @@ Owner chose A + B + C: (A) demote the trivial QOU.BraidKnot.MarkovTraceAxioms an
 - (B) markov_trace_stabilise (k-fold: trace·z^k) and markov_trace_disjoint_stabilise are proved sorry-free from the canonical class's fields; chainProductMarkovTrace shows the class is satisfiable. Scope: these hold for the chain-list model only, which is the class's sole inhabitant per z.
 - STILL OPEN (bean stays open): it is not formalised that the Hecke-algebra trace of a braid equals the chain-list trace. MarkovDisjointStabilisation is itself trivially inhabited and is NOT discharged. markov_pair_z2 has 4 unused hypotheses.
 - lean-direct exit 0 on all changed files and reverse importers; axioms are standard only. The QOU.BraidKnot aggregator could not be verified (HookSumThicknessBound.olean is missing from the cache). The .qa.json sidecars for the two blocks are stale (qa-sweep not run).
+
+
+**Handover 2026-12-05.** A, B and C are done (d635dca69c): MarkovTraceAxioms is canonical, MarkovScalarPins is deprecated, and the stabilise lemmas are proved. Remaining gaps:
+1. MarkovDisjointStabilisation is trivially inhabited, so it needs content.
+2. markov_pair_z2 carries unused hypotheses (check with lean_minimal_hypotheses).
+3. The bridge from the Hecke trace to the chain-list trace is tracked in qou-0fmb.

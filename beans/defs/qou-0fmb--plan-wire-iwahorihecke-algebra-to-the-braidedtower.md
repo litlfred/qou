@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-10-04T15:22:05Z
+updated_at: 2026-12-05T09:22:32Z
 parent: qou-59vq
 ---
 
@@ -382,3 +382,6 @@ subtraction), and anything about the `Set.univ`-indexed `Defn.IwahoriHecke`.
 `paper-assistant` MCP server failed to connect (`ENOENT … start-folio-assistant.sh`).
 Paths 1–6 are greps and share the blind spot path 0 covers, so "nothing connected
 them" rests on lexical search plus reading both files.
+
+
+**Handover 2026-12-05.** Still open: the bridge from QOU.Hecke.MarkovTraceAxioms (the canonical class after qou-ekga) to the chain-list trace used by the atom words. qou-5zl1's T4 needs this.
