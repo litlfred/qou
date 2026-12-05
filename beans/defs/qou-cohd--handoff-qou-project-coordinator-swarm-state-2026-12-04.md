@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T09:15:00Z
+updated_at: 2026-12-05T09:35:00Z
 parent: qou-s028
 ---
 
@@ -369,3 +369,37 @@ Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans)
 | qou-sdx6 | production compute exact over ℚ(q) | follows the compute-speedup thread's next step |
 
 Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
+
+
+## 7. Outside sessions (the second swarm, outside this project's threads)
+
+The user pasted this index into the project chat at 2026-12-05 09:22Z (message cmsg_011bkBLBMGfXd4kzKFRJBWKu15CdHFCXyg95SFxB7kHz1e). The outside swarm keeps it in the repo (see 7b), so it is not copied here. Thread links in it point into that swarm's own project. "Carl" in it is that swarm's name for the owner; read it as "the user".
+
+### 7a. Cross-check against this project's threads (handoff thread, 09:30Z)
+
+- **Same beans, two owners. Let the outside thread own these and drop them from section 6's queue:** qou-1j51 → "Research flavour C1 from the labelled trace" (PR 11747); qou-sdx6 → "production-compute-exact"; qou-cds1 → "Derive the Q_β ladder under convention D" (11616, 11731); qou-h1e0 → "Derive the missing strong binding" (11745); qou-o16c → "Derive the isospin asymmetry term" (11744); qou-r6r0 → "Tabulate remaining binding and β-decay errors"; qou-brng → "L2 1 PPQ" (11734), "bond-word positive basis" (11703) and "1/A scaling" (11728).
+- **Partial overlap, so coordinate before starting ours:**
+  - qou-frso (spin-orbit unit k_N in ħω) and qou-fcct (radius law): the isospin-asymmetry thread's next step is "Pauli-ladder spacing d without the radius law, from oscillator shells with a derived ħω".
+  - qou-fcct / qou-694w: "Resolve the mu-p anchor tension" (11735), front H "q0 pin from 41" (done), and the not-yet-written "coulomb-radius-alpha-preformation".
+  - qou-tcl1 / qou-tcl3 (EM ranks of n–p): M6 "n–p splitting sign" says nothing is left in that sector except the unit U(q₀); see also 11717 (EM length) and the not-yet-written "np-em-length-gap".
+  - qou-ku91 / qou-2k68 (electron weight): M6 says the unit U(q₀) belongs to "the electron-mass/E₀ thread". That is our finished electron-mass thread and the outside M4 "E0 tower sum and filament length" (11699/11700, bean qou-mc6a), which is a second claim on the same unit.
+- **Still ours alone:** qou-jn4w (shell D10, after 11684); qou-serz + qou-jbnv (inner γW box); qou-z5xp; qou-w8es; qou-nt08.
+- **Two merge managers.** Outside "QOU beans/PRs merge management" (PRs 3229, 8150, …) and "Land the platform chain" (11724, 3229) both claim folio-assistant 3229, and so does our merge thread. Their rule is "only the merge thread merges". Proposed split: theirs merges the outside swarm's PRs plus 3229/11724; ours merges only PRs from this project's threads (11684, 11106 after review, and the like). Our delegation ends about 14:05Z anyway.
+- **Need the user's own tap (axiom, core definition, master parameter, owner-rulings row):**
+  - 11696: drop the aether antipode axiom S∘S = id. Its title says "owner tapped merge"; confirm the tap exists before merging.
+  - 11727: q-NS skew advection, "(owner ruling)"; confirm.
+  - 11740: owner-rulings row, graviton stays undefined.
+  - 11733: M5 N17 reword, blocked on the tap "Reword N17".
+  - 11730: per-fermion words; "if the owner restores the top row" of the knot-particle dictionary.
+  - 11699 (closed) → 11700: per-state sector normalisation, N33. It moves scored rows (Q_β 0.948 MeV, +21 %; m_n +177 ppm; about +0.62 MeV per neutron in isotope masses). It is marked "do not merge" while stacked, so it needs the owner's tap.
+  - qou-mc6a (owner call, no PR): is L_q = √ħ_q the filament length? It fixes E₀.
+  - KZ thread: the model choice "aether shadow = colour-cubic cover" needs an owner card.
+
+### 7b. Where the outside index lives (watch, 09:35Z)
+
+- Bean **qou-hd05** (`beans/defs/qou-hd05--handoff-qou-swarm-state-2026-12-05.md`, pushed 09:20Z, merged onto the beans branch as #11750) is the outside swarm's handoff. It says it supersedes this bean's per-section layout. Read both: qou-hd05 for the outside threads, this bean for this project's threads.
+- Index and one note per thread: `docs/coordination/handover-2026-12-05/` on PR **#11748**, branch `claude/swarm-handover-2026-12-05`. Resume: `reset; cd ~/space_cats/qou && git fetch && git switch claude/swarm-handover-2026-12-05 && git pull`
+- Counts at 09:22Z: 45 threads with notes (17 working, 3 blocked, 23 review_ready, 2 done) and 55 "not yet written".
+- Rule in qou-hd05 that affects merging: "Dec 5 09:02Z: merge all ready even if CI red, fix forward." Only their merge thread merges qou.
+- Also new on the beans branch: qou-60re (O'Hara route 1 on signed nucleon terms, WIP handover), qou-x3iv Part 19 (pretzel block orthogonality).
+
