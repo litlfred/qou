@@ -97,9 +97,9 @@ tableau (for `λ ∪ μ = (λ + μ)'`), which is not built here.
 
 namespace QOU.LRFusion
 
--- Single source of truth: QOU.Common.magicSet (see PR #501
+-- Single source of truth: MagicNumbers.magicSet (see PR #501
 -- review). Re-exported here for local ergonomics.
-abbrev magicSet : Finset ℕ := QOU.Common.magicSet
+abbrev magicSet : Finset ℕ := MagicNumbers.magicSet
 
 /-- Both `Z` and `N` are saturated. -/
 def DoubleMagic (Z N : ℕ) : Prop := Z ∈ magicSet ∧ N ∈ magicSet

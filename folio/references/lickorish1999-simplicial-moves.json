@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lickorish1999-simplicial-moves",
+  "type": "paper-conference",
+  "title": "Simplicial moves on complexes and manifolds",
+  "author": [
+    {
+      "family": "Lickorish",
+      "given": "W. B. R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "container-title": "Geometry & Topology Monographs 2 (Proceedings of the Kirbyfest)",
+  "page": "299-320",
+  "note": "Referenced source (text withheld, fair use): library/lickorish1999-simplicial-moves/. Uploaded copy: gtm-1999-02-016p.pdf."
+}

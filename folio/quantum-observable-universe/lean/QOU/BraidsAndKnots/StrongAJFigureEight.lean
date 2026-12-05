@@ -71,7 +71,7 @@ noncomputable section
 
 namespace QOU.Machinery.StrongAJFigureEight
 
-open QOU.Machinery.QuantumTorus
+open _root_.QuantumTorus
 
 variable {A : Type*} [CommRing A] [MulSemiringAction Ldeg A]
 

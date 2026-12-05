@@ -245,8 +245,18 @@ theorem protonPin_spinOrbit_couplings_placement
     (12203 / 10000 : K) < ρ ∧ ρ < (12205 / 10000 : K) ∧
     InMayerJensenIntruderCone (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) ∧
     InZeroFPSevenMagicGapChamber (1 : K) (ρ * ((q - 1) / 2)) (11 / 500) := by
-  have ⟨hsimp_rho, _, _, htv_gt, htv_lt⟩ :=
-    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 hq_lo hq_hi hρ0 hρsq
+  have hqpos : 0 < q := lt_of_lt_of_le (by norm_num) hq_lo
+  have h3u : IsUnit (qThree q) :=
+    isUnit_iff_ne_zero.mpr (by unfold qThree; rw [Ring.inverse_eq_inv']; positivity)
+  have h4u : IsUnit (qFour q) :=
+    isUnit_iff_ne_zero.mpr (by unfold qFour; rw [Ring.inverse_eq_inv']; positivity)
+  have ⟨hsimp_rho, _, _, htv_gt', htv_lt'⟩ :=
+    shermanMorrisonSpectralCushion_and_qtet_enclosures.2.2 (by linarith only [hq_lo])
+      (by linarith only [hq_hi])
+      (isUnit_iff_ne_zero.mpr hqpos.ne') h3u h4u hρ0 hρsq
+  have htv_gt : (1 / 10 : K) < turaevViroHinge q := by linarith only [htv_gt']
+  have htv_lt : turaevViroHinge q < (11 / 100 : K) := by linarith only [htv_lt']
+  simp only [Ring.inverse_eq_inv', inv_pow] at hsimp_rho
   let qL : K := 110997 / 100000
   let qU : K := 110998 / 100000
   have hq43 : (43 / 39 : K) < q := lt_of_lt_of_le (by norm_num) hq_lo

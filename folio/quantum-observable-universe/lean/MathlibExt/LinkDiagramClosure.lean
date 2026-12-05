@@ -18,7 +18,7 @@ position. The value of the closure is the weighted trace
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, Ch. 2–3 (closure, Markov)
 -/
 
-namespace QOU.MathlibExt.PL.Diagram
+namespace PLDiagram
 
 open Finset
 
@@ -171,4 +171,4 @@ theorem value_braidClosure {m : ℕ} (w : List (Fin m × Bool)) :
   rw [hl]
   simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
-end QOU.MathlibExt.PL.Diagram
+end PLDiagram

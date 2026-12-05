@@ -38,7 +38,7 @@ Symmetric Gaussian window assembly for the Kashaev saddle sum.
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.MathlibExt
+open Real MathlibExt
 
 /-- The window error of `abs_sum_Icc_tilted_sub_le`, named. -/
 noncomputable def gaussWindowErr (a L : ℝ) (W : ℕ) : ℝ :=

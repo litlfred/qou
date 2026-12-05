@@ -73,7 +73,7 @@ throughout):
      each 3D harmonic-oscillator shell `(N + 1)(N + 2) = 2(N + 1) + N(N + 1)` across the
      `|S₃| = 3! = 6` Borromean spin-orbit threshold (`N(N + 1) > 3! ↔ N ≥ 3`) evaluates
      **by theorem** to `[2, 8, 20, 28, 50, 82, 126] = QOU.Conjectures.magicNumbers`
-     (`toFinset = QOU.Common.magicSet`), paired with an unconditional proof of word-length
+     (`toFinset = MagicNumbers.magicSet`), paired with an unconditional proof of word-length
      histogram palindromicity `isPalindromeHistogram (gsLengthHistogram A)` for **all `A : ℕ`**.
 
 -- Ref: [kassel2008] C. Kassel, V. Turaev, Braid Groups, GTM 247 (2008), §2.5.
@@ -1166,12 +1166,12 @@ def derivedNuclearMagicClosure (K : ℕ) : ℕ :=
 /-- **Derived nuclear magic closures `[2, 8, 20, 28, 50, 82, 126]` (`0` hardcoded magic numbers, `0 sorry`):**
 proves that `derivedNuclearMajorShellCap` evaluates to `[2, 6, 12, 8, 22, 32, 44]` and
 `derivedNuclearMagicClosure` evaluates to `[2, 8, 20, 28, 50, 82, 126]`, matching both
-`QOU.Conjectures.magicNumbers` (`List ℕ`) and `QOU.Common.magicSet` (`Finset ℕ`). -/
+`QOU.Conjectures.magicNumbers` (`List ℕ`) and `MagicNumbers.magicSet` (`Finset ℕ`). -/
 theorem derived_nuclear_magic_eq_canonical :
     ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMajorShellCap) = [2, 6, 12, 8, 22, 32, 44] ∧
       ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure) = [2, 8, 20, 28, 50, 82, 126] ∧
       ([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure) = QOU.Conjectures.magicNumbers ∧
-      (([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure).toFinset) = QOU.Common.magicSet := by
+      (([0, 1, 2, 3, 4, 5, 6].map derivedNuclearMagicClosure).toFinset) = MagicNumbers.magicSet := by
   exact ⟨by decide, by decide, by decide, by decide⟩
 
 /-- Palindromicity predicate on a word-length degree histogram. -/

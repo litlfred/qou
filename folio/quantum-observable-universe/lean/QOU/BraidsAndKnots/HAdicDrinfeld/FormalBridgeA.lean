@@ -51,7 +51,8 @@ and `Φ(B, A) = Φ(A, B)⁻¹` for a rational associator (Drinfeld's (5.12)). Ji
 
 ## Not proved here
 
-* `DrinfeldJimboConj N Φ` for `N ≥ 4`. From `c³` on, `Φ` has degree-3 terms with `ζ(3)`-type
+* *(Superseded: `DrinfeldKohnoThree.drinfeldKohnoCited` proves `DrinfeldJimboConj N Φ` for
+  every `N` and every associator modulo degree `N`.)* `DrinfeldJimboConj N Φ` for `N ≥ 4`. From `c³` on, `Φ` has degree-3 terms with `ζ(3)`-type
   coefficients in the KZ associator; a rational `Φ` must be chosen there, and the statement that
   the traces do not depend on that choice is not proved here. The `N = 3` traces above use the
   stage-1 `Φ = 1 + [X, Y]/24` of `RationalAssociator`, and only that `Φ`.
@@ -156,7 +157,11 @@ The claim ids below are not numeric, so `cited-result-audit.py` (which matches
 `#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's
 `candidates.json`.
 
-Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B -/
+Cited result: drinfeld1991-quasitriangular#theorem:A, drinfeld1991-quasitriangular#theorem:B
+
+**Now proved** in `DrinfeldKohnoThree.drinfeldKohnoCited`, for every `N`, by rigidity of the Hecke
+algebra `H₃(q)` (the Casimir of `H₃` is the intertwiner); the weight condition is part of what is
+proved there. -/
 def DrinfeldKohnoCited (N : ℕ) : Prop :=
   ∀ Φ : FreeAlgebra ℚ (Fin 2), IsAssociatorMod N Φ → DrinfeldJimboConj N Φ
 

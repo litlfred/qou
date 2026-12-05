@@ -16,8 +16,8 @@ The Wu experiment found a strong forward-backward asymmetry in ${}^{60}\mathrm{C
 
 **Connection to the $\mathbb{Z}/2$ of beta decay.**
 
-The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. It applies charge conjugation $\hat{C}$ by exchanging the :refterm[electron]{#electron-knot} $e^- = \sigma_0\sigma_1\sigma_0$ with the :refterm[positron]{#positron-knot} $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$.
+The involution $q \leftrightarrow q^{-1}$ exchanges $\beta^- \leftrightarrow \beta^+$. It acts as the combined $\widehat{CP}$ operation. It applies parity $\mathcal{P}$ by mirroring all crossings. On the electron word $e^- = \sigma_0\sigma_1\sigma_0$ it returns the mirror $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, which is the time-reversed electron, not the :refterm[positron]{#positron-knot}: charge conjugation $\hat{C}$ is the [antiparticle](#def:antiparticle) map, which keeps the word and dualises the strand weights, and the involution does not act on weights. Reading it as $\widehat{CP}$ therefore needs the weight dualisation added by hand.
 
 - $\mathcal{P}$ alone is violated because $q \neq q^{-1}$.
-- $\hat{C}$ alone is violated because the electron and positron differ in mass ordering.
+- $\hat{C}$ alone cannot be read off here: the electron and positron share a word, so every Markov trace, and the mass, agrees between them.
 - $\widehat{CP}$ is conserved to leading order because $q \leftrightarrow q^{-1}$ is a symmetry of the Iwahori–Hecke algebra.

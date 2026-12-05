@@ -2466,6 +2466,78 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "wagner2025" },
 
+  // ── Upload backlog review (referenced sources, fair use; 2026-12-04) ──
+  { id: "souriau1997-structure" },
+  { id: "caianiello1981-maximal-acceleration" },
+  { id: "beliakova-blanchet2000" },
+  { id: "rudyak2001-pl-structures" },
+  { id: "jaco-rubinstein2002-0efficient" },
+  { id: "schunck2003-tetrahedral" },
+  { id: "rowell2005-unitary-mtc" },
+  { id: "rouquier2005-qschur" },
+  { id: "ostrik2005-slq2-nonsemisimple" },
+  { id: "ito-terwilliger2006-drg" },
+  { id: "funk-neubauer2008-tridiagonal" },
+  { id: "van-meel-frenkel-charbonneau2008" },
+  { id: "mueger2012-modular-categories" },
+  { id: "sandulescu-negrea-dukelsky-johnson2012" },
+  { id: "tagami-shimizu-dudek2013" },
+  { id: "cook2013-quantum-nucleodynamics" },
+  { id: "qi-et-al2014-geiger-nuttall" },
+  { id: "ropke-et-al2014-bound-clusters" },
+  { id: "tagami-shimizu2014-zr" },
+  { id: "sambataro-sandulescu2015-four-body" },
+  { id: "xu-et-al2015-po212" },
+  { id: "qi2016-alpha-probe" },
+  { id: "riane-david2017-sierpinski" },
+  { id: "yang-et-al2019-alpha-doubly-magic" },
+  { id: "qi-liotta-wyss2020-single-particle-unit" },
+  { id: "yoneyama2021-3d-reflection" },
+  { id: "habbestad-neshveyev2021-subproduct" },
+  { id: "doty-giaquinto2022-partial-tl" },
+  { id: "sun-yagi2022-cluster-tetrahedron" },
+  { id: "inoue-kuniba-terashima2023" },
+  { id: "garcia-redondo-et-al2025-effective-resistance" },
+  { id: "inoue-kuniba2025-butterfly" },
+  { id: "hudoba-de-badyn-summers2026" },
+  { id: "niu-kamien2026-laves" },
+  { id: "xu-zhao2026-tetrahedral-mass" },
+  { id: "hatcher-3manifolds-notes" },
+  { id: "sergeev1997-functional-tetrahedron" },
+  { id: "blanchet1998-hecke-modular" },
+  { id: "cairns1951-schoenflies" },
+  { id: "brown1960-schoenflies" },
+  { id: "duval-kook-lee-martin-simplicial-resistance" },
+  { id: "conway-torquato2006-tetrahedra" },
+  { id: "gromada2020-thesis" },
+  { id: "lickorish1999-simplicial-moves" },
+  { id: "hales-jordan-curve" },
+  { id: "bryant-pl-topology" },
+  { id: "tverberg-jordan-curve" },
+  { id: "zeeman1963-combinatorial-topology" },
+
+  // ── RH-route literature + Bost–Connes 1995 (referenced sources, fair use; 2026-12-04 intake) ──
+  { id: "bost-connes1995" },
+  { id: "lewis-zagier2001" },
+  { id: "kaneko-kurokawa-wakayama2002" },
+  { id: "wakayama-yamasaki2005" },
+  { id: "manin2009-cyclotomy-f1" },
+  { id: "bettin-conrey2013" },
+  { id: "bruggeman-choie-diamantis2018" },
+  { id: "garoufalidis-zagier2018-nahm" },
+  { id: "bijaoui-et-al2020-fishburn" },
+  { id: "connes-consani2020-weil-archimedean" },
+  { id: "connes-consani-moscovici2023" },
+  { id: "suzuki2026-screw" },
+  { id: "cherednik1998-qzeta" },
+  { id: "connes1999-trace-formula" },
+  { id: "mayer1991-selberg" },
+  { id: "lax-phillips1974-scattering" },
+  { id: "zagier1991-utrecht-modular-forms" },
+  { id: "bruggeman-lewis-zagier2015" },
+  { id: "pavlov-faddeev1972" },
+  { id: "manin1973-periods" },
+
   { id: "ormeno-martin-ryom-hansen" },
 
   { id: "hammer2019" },
@@ -2868,7 +2940,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Six PDFs uploaded together (commit a12f83c4cd), all cluster-expansion
   // literature. They bear on the arc's live open problem — the super-pairwise
   // extensive term — because that is exactly the vocabulary
-  // QOU.MassTheory.MayerThreeBodySign and QOU.Mass.PairwiseCumulantVanishing
+  // QOU.MassTheory.MayerThreeBodySign and PairwiseCumulantVanishing
   // are stated in. jansen2022cluster is the load-bearing one: its §3.1 records
   // the classical alternating-sign property of the Ursell functions, whose
   // hypothesis is a NON-NEGATIVE pair potential — and the paper's own subject

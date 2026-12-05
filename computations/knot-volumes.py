@@ -16,6 +16,9 @@ Output:
 Dependencies:
     pip install snappy
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -84,7 +87,7 @@ KNOT_REGISTRY = [
         # the muon's identity with the Higgs that gives it mass.
         "name": "Vol(4_1) — figure-eight (Higgs field / mass mechanism)",
         "manifold": "4_1",
-        "expected": 2.02988321281931,
+        "expected": _NI.VOL_4_1_14DP,
         "tolerance": _tol(1e-10),
         "source": "OEIS A091518, 2·Cl₂(π/3) = 6Λ(π/3)",
         "unit": "volume",
