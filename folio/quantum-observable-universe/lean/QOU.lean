@@ -160,10 +160,8 @@ import QOU.Core.UniformShuntPressure
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
-import QOU.Core.SuqHaarReal
 import QOU.Core.SqueezeModulus
 import QOU.Core.SpuriousClosureBinding
-import QOU.Core.SlotOriginReal
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RelativeReebDatum
