@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 #!/usr/bin/env python3
@@ -80,12 +83,12 @@ sensitivity = (q**2 - 1) / (q**2 + 1) + 5 * (q**2 + 1) / (q**2 - 1)
 
 # ── Self-deformation for each nucleus ────────────────────────────
 nuclei = [
-    {"name": "³H",   "A": 3,   "p": 1,  "n": 2,   "obs_yr": 12.32,   "obs_err": 0.02},
+    {"name": "³H",   "A": 3,   "p": 1,  "n": 2,   "obs_yr": _NI.HALFLIFE_H3_YR_NNDC,   "obs_err": 0.02},
     {"name": "¹⁴C",  "A": 14,  "p": 6,  "n": 8,   "obs_yr": 5730.0,  "obs_err": 40.0},
-    {"name": "⁶⁰Co", "A": 60,  "p": 27, "n": 33,  "obs_yr": 5.2714,  "obs_err": 0.0006},
-    {"name": "⁹⁰Sr", "A": 90,  "p": 38, "n": 52,  "obs_yr": 28.79,   "obs_err": 0.06},
-    {"name": "¹³⁷Cs","A": 137, "p": 55, "n": 82,  "obs_yr": 30.17,   "obs_err": 0.16},
-    {"name": "²¹⁰Bi","A": 210, "p": 83, "n": 127, "obs_days": 5.012, "obs_err": 0.005},
+    {"name": "⁶⁰Co", "A": 60,  "p": 27, "n": 33,  "obs_yr": _NI.HALFLIFE_CO60_YR,  "obs_err": 0.0006},
+    {"name": "⁹⁰Sr", "A": 90,  "p": 38, "n": 52,  "obs_yr": _NI.HALFLIFE_SR90_YR,   "obs_err": 0.06},
+    {"name": "¹³⁷Cs","A": 137, "p": 55, "n": 82,  "obs_yr": _NI.HALFLIFE_CS137_YR,   "obs_err": 0.16},
+    {"name": "²¹⁰Bi","A": 210, "p": 83, "n": 127, "obs_days": _NI.HALFLIFE_BI210_D, "obs_err": 0.005},
 ]
 
 for nuc in nuclei:

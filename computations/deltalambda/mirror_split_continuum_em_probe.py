@@ -177,7 +177,7 @@ def main() -> int:
         # shape="uniform_ball": this probe's pred is the (3/5) uniform-sphere form,
         # so the algebraic-rescale cross-check must compare like with like. The
         # canonical default is the derived q-Hankel f at A <= 4 (bean qou-usft).
-        c = mp.mpf(str(mirror_displacement_mev(Z2, Z1, A, shape="uniform_ball")))
+        c = mp.mpf(str(mirror_displacement_mev(Z2, Z1, A, shape="uniform_ball", cell="one")))
         r = s / p
         rows.append((nm, A, float(s), float(p), float(r), float(s / c)))
         ratios.append(r)

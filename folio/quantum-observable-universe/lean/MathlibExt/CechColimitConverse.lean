@@ -45,9 +45,9 @@ equivalence closure.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
-open CategoryTheory Opposite Limits QOU.CentralExtension
+open CategoryTheory Opposite Limits _root_.CentralExtension
 
 variable {C : Type u} [Category.{v} C]
 
@@ -257,13 +257,13 @@ theorem cechClass_eq_one_iff (𝒰 : Cover.{w'} X) (h𝒰 : Cov 𝒰) (c : TwoCo
 
 end Converse
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
 /-! ### The cover-independent lifting criterion -/
 
-namespace QOU.CentralExtension.PresheafCentralExtension
+namespace CentralExtension.PresheafCentralExtension
 
-open CategoryTheory Opposite QOU.CentralExtension QOU.CentralExtension.CechGerbe
+open CategoryTheory Opposite _root_.CentralExtension CentralExtension.CechGerbe
 
 variable {C : Type u} [Category.{v} C]
 variable {X : C} {𝒜 𝓔 𝒢 : Cᵒᵖ ⥤ GrpCat.{w}} (E : PresheafCentralExtension 𝒜 𝓔 𝒢)
@@ -303,4 +303,4 @@ theorem cechObstruction_eq_one_iff :
       simp only [TwoCocycle.one, one_mul] at this ⊢
       exact this⟩
 
-end QOU.CentralExtension.PresheafCentralExtension
+end CentralExtension.PresheafCentralExtension

@@ -19,7 +19,7 @@ section PolyTrick
 
 set_option linter.unusedSectionVars false
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 /-- Evaluation of a polynomial over `S` at the central element `c ∈ K`. -/
@@ -74,7 +74,7 @@ end PolyTrick
 
 section ShiftK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 variable (K) in
@@ -141,7 +141,7 @@ end ShiftK
 
 section Step2
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 theorem evK_compKK_eq_evT (c : K) {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S]
     [IsScalarTower ℚ K S] (Φ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) (h : FreeAlgebra ℚ (Fin 2))
@@ -195,7 +195,7 @@ end Step2
 
 section Proj
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {M N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {M N : ℕ}
 
 theorem word_eq_zero_of_le (w : List (Fin 6)) (hw : M ≤ w.length) :
     (w.map (t M)).prod = 0 := by
@@ -260,7 +260,7 @@ end Proj
 
 section Step3
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 theorem FFK_anti {m n : ℕ} (h : m ≤ n) : FFK K n ≤ FFK K m := by
   rintro _ ⟨z, rfl⟩
@@ -424,7 +424,7 @@ end Step3
 
 section Step4
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **Step (4), with an invariant.** Shifting `Ψ₀ ≡ 1 (FFK 1)` successively by `exp(c_i h_i)`,
 `i ∈ s`, `h_i ∈ FF d`, keeps any predicate `Q` that each single shift keeps, and gives
@@ -435,10 +435,9 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
     (hQ : ∀ i Ψ, Q Ψ → Q (compKK Ψ (GK (h i) n (c i))))
     {Ψ₀ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)} (hΨ₀ : Q Ψ₀) (h1 : Ψ₀ - 1 ∈ FFK K 1) :
     ∃ Ψ, Q Ψ ∧ Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K (d + 1) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨Ψ₀, hΨ₀, by simp⟩
-  | @insert a s ha ih =>
+  | cons a s ha ih =>
     obtain ⟨Ψ, hΨ, hmem⟩ := ih
     have hsum : ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K 1 :=
       Submodule.sum_mem _ fun i _ => tmul_mem_FFK _ (FF_anti hd (hh i))
@@ -448,7 +447,7 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
       rw [e]; exact add_mem (add_mem (FFK_anti (by omega) hmem) hsum) h1
     refine ⟨compKK Ψ (GK (h a) n (c a)), hQ a Ψ hΨ, ?_⟩
     have hc := compKK_congr hd hn (hh a) hΨ1 (c a)
-    rw [Finset.sum_insert ha]
+    rw [Finset.sum_cons]
     have e : compKK Ψ (GK (h a) n (c a)) - Ψ₀ - (c a ⊗ₜ h a + ∑ i ∈ s, c i ⊗ₜ h i) =
         (compKK Ψ (GK (h a) n (c a)) - Ψ - c a ⊗ₜ h a) + (Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i) := by
       abel
@@ -520,7 +519,7 @@ theorem assocLin_eq_zero_of_mem_FF {N : ℕ} {y : FreeAlgebra ℚ (Fin 2)} (hy :
   · simp [assocLin, hz (m 3) (m 5), hz (m2 0 1) (m2 4 5), hz (m 0) (m 3), hz (m 0) (m2 3 4),
       hz (m2 1 3) (m 5)]
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 theorem linFF_contract_eq_zero {w : K ⊗[ℚ] FF d} (hw : KerK K d w) (μ : K →ₗ[ℚ] ℚ) :
     linFF d (contract μ (FF d) w) = 0 := by
@@ -552,7 +551,7 @@ end Bridge
 
 section Induction
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N d : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N d : ℕ}
 
 /-- **The induction step of gap B1, core form.** Let `d ≥ 1`, `d + 1 ≤ N ≤ n`, `2 ≤ n`,
 `ε(E) = ε(Φ) = 1`, and let `1 ⊗ Φ + z` (`z ∈ K ⊗ FF d`) be a `K`-associator in `U4 N`. Suppose

@@ -69,8 +69,8 @@ universe w' w v u
 namespace MathlibExt.StackGerbeCentralExtensionTheorem417
 
 open CategoryTheory Opposite
-open QOU.CentralExtension
-open QOU.CentralExtension.CechGerbe
+open _root_.CentralExtension
+open CentralExtension.CechGerbe
 open StackGerbe
 open MathlibExt.GerbeCentralExtensionAndCocycleComparison
 

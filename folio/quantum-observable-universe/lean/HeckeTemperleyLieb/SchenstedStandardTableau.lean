@@ -24,7 +24,8 @@ and Identity-I cardinality (`Σ_{λ⊢n} (f^λ)² = n!`) build on it.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 open YoungDiagram Finset
 
 /-- The **recording shape** of a word: the Young diagram of the (standard-labelled)
@@ -87,4 +88,4 @@ noncomputable def insertWordSYT (w : List ℕ) : StandardYoungTableau (recording
       rw [hfin, Finset.coe_Icc]
     exact himg ▸ hinj.bijOn_image
 
-end QOU.Mathlib.Schensted
+end Schensted

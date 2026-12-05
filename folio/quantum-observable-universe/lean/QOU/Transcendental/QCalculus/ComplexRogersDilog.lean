@@ -11,7 +11,7 @@ The five-term (pentagon) identity for a complex dilogarithm is the analytic
 input the 5₂ sum-rule lane is missing (bean `qou-xblo`). Its standard proof is:
 differentiate in one variable, show the derivative vanishes identically, then
 pin the constant. The algebraic half of step one is
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
+`FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
 analytic half**, namely that `cRogersL` really has the derivative that lemma
 assumes:
 
@@ -34,9 +34,12 @@ formality.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5 (Rogers `R`, and `R(z;p,q)`)
+
+Archimedean step: T1 `hasDerivAt_cRogersL` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogarithmDeriv
 import QOU.Transcendental.QCalculus.ComplexDilogarithmInversion
+import QOU.Core.DilogArgumentMaps
 
 namespace QOU.MathlibExt
 
@@ -62,7 +65,7 @@ theorem one_sub_ne_zero_of_mem_slitPlane {z : ℂ} (h : (1 : ℂ) - z ∈ slitPl
 The `Li₂` term contributes `−log(1−z)/z` and the `½·log·log` term contributes
 `½·log(1−z)/z − ½·log z/(1−z)`; the two `log(1−z)/z` pieces combine to halve it.
 This is exactly the `rogersDeriv` that
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
+`FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
 theorem hasDerivAt_cRogersL {z : ℂ} (hz : z ∈ notCut) (hz0 : z ≠ 0)
     (hs : z ∈ slitPlane) (hs1 : (1 : ℂ) - z ∈ slitPlane) :
     HasDerivAt cRogersL
@@ -180,20 +183,12 @@ theorem clog_div_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
   push_cast
   ring
 
-/-- **On `0 < x, y < 1` every pentagon argument is a positive real.**
-
-The five are `x`, `y`, `(1−x)/(1−xy)`, `1−xy`, `(1−y)/(1−xy)`, and the two
-`1 − aᵢ` that the Rogers derivative also needs are `x(1−y)/(1−xy)` and
-`y(1−x)/(1−xy)`. Positivity of all of them is what makes the log expansions
-unconditional there. -/
-theorem pentagon_args_pos {x y : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
-    (hy0 : 0 < y) (hy1 : y < 1) :
-    0 < 1 - x * y ∧ 0 < (1 - x) / (1 - x * y) ∧ 0 < (1 - y) / (1 - x * y)
-      ∧ 0 < x * (1 - y) / (1 - x * y) ∧ 0 < y * (1 - x) / (1 - x * y) := by
-  have hxy : x * y < 1 := by nlinarith
-  have h0 : 0 < 1 - x * y := by linarith
-  refine ⟨h0, div_pos (by linarith) h0, div_pos (by linarith) h0,
-    div_pos (by nlinarith) h0, div_pos (by nlinarith) h0⟩
+/-! **On `0 < x, y < 1` every pentagon argument is a positive real.** The five are
+`x`, `y`, `(1−x)/(1−xy)`, `1−xy`, `(1−y)/(1−xy)`, and the two `1 − aᵢ` that the Rogers
+derivative also needs are `x(1−y)/(1−xy)` and `y(1−x)/(1−xy)`. Their positivity
+(`pentagon_args_pos`) is order algebra, proved over an ordered commutative ring in
+`QOU.Core.DilogArgumentMaps` and re-exported here. -/
+export QOU.Core.DilogArgumentMaps (pentagon_args_pos)
 
 /-- **The three log expansions hold on the positive real square.**
 

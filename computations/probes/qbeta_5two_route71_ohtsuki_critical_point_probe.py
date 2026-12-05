@@ -43,7 +43,7 @@ formalized here.
 import json
 import pathlib
 
-from mpmath import (fabs, im, mp, mpc, mpf, nstr, pi, polylog, polyroots, re)
+from mpmath import (fabs, im, mp, mpc, mpf, nstr, pi, polylog, re)
 
 # The corpus's own recorded value: qou-mass/_internal/knot_volumes.py,
 # `_SNAPPY_HP_50` -- SnapPy high-precision, 50 dps.  NOT a typed-from-memory
@@ -66,8 +66,11 @@ def main() -> int:
     gates = []
     vol = mpf(VOL_5_2_SNAPPY_50)
 
-    oh = polyroots(OHTSUKI_CUBIC, maxsteps=2000, extraprec=9000)
-    co = polyroots(CORPUS_CUBIC, maxsteps=2000, extraprec=9000)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    oh = all_roots_mp(OHTSUKI_CUBIC)
+    co = all_roots_mp(CORPUS_CUBIC)
 
     # ---- G1: the critical system eliminates to x^3 = (1-x)^2 ---------------
     resid = []

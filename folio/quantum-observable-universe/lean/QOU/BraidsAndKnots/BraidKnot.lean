@@ -187,6 +187,7 @@ import BraidKnotOctonion.AJFigureEight
 import BraidKnotOctonion.AJFigureEightCertificate
 import BraidKnotOctonion.AJFigureEightTelescope
 import BraidKnotOctonion.AJFigureEightAnnihilation
+import BraidKnotOctonion.AJFiveTwoAnnihilation
 import BraidKnotOctonion.AJTrefoil
 import BraidKnotOctonion.AJTrefoilAnnihilation
 import QOU.BraidsAndKnots.DeuteronWitness

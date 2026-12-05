@@ -45,7 +45,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def h (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def h (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
 def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 

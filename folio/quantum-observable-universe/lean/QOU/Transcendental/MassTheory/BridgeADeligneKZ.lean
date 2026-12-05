@@ -34,7 +34,7 @@ No hypothesis is placed on the Lagrangian connection beyond its monodromy.
 
 namespace QOU.Mass.BridgeADeligneKZ
 
-open QOU.Mass.BridgeADeligneGauge QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.BridgeADeligneGauge QOU.Mass.KohnoAssembly _root_.KZHolonomy
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Complex
 

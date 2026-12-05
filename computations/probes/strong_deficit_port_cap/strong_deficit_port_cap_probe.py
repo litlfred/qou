@@ -2,7 +2,7 @@
 
 Diagnostic only; production keeps P = 3. Readings P = 3, 4, 6 are preregistered in
 PREREGISTRATION.md (P = 4 is NOT blind). Each is scored against AME2020 with the corpus
-Coulomb `coulomb_energy.coulomb_energy_mev(Z, A)`. No measured value enters the model; AME is
+Coulomb `coulomb_energy.coulomb_energy_mev(Z, A, cell="one")`. No measured value enters the model; AME is
 the comparison target only. mpmath throughout.
 """
 from __future__ import annotations
@@ -36,6 +36,7 @@ assert SRC.count(NEEDLE) == 1
 def patched(P: int):
     ns = dict(TB.__dict__)
     ns["PORTS"] = mp.mpf(P)
+    ns["CAP_PORTS"] = P  # the exact cap budget the evaluator's radical ids use
     exec(SRC.replace(NEEDLE, "PORTS / mp.mpf(max(1, deg[i]))"), ns)
     return ns["precompute_complex_for_a"]
 
@@ -75,7 +76,7 @@ if __name__ == "__main__":
         for i, (Z, N, Bame) in enumerate(rows):
             A = Z + N
             st = ev.evaluate(Z, N)["b_strong_MeV"]
-            C = mp.mpf(coulomb_energy_mev(Z, A))
+            C = mp.mpf(coulomb_energy_mev(Z, A, cell="one"))
             out.append({"Z": Z, "N": N, "A": A, "S": st, "B": st - C, "C": C, "Bame": Bame})
             if i % 500 == 0:
                 print(f"[{time.time()-T0:6.1f}s] P={P} {i}/{len(rows)}", flush=True)

@@ -40,7 +40,7 @@ Everything is sorry-free and over a general commutative ring.
 -- Ref: [leitner2006] Thm. 3.7
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 open MvPowerSeries
 
 noncomputable section
@@ -486,4 +486,4 @@ theorem cartier (hb0 : b 0 = 1) :
 end Cartier
 
 end
-end QOU.FormalGroups
+end FormalGroups
