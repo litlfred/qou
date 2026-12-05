@@ -42,7 +42,7 @@ exists in the interior of the polytope.
 
 namespace QOU.Archimedean.NZVolumeCritical
 
-open Real Matrix Filter Topology QOU.Archimedean QOU.Archimedean.BlochWignerPositive
+open Real Matrix Filter Topology QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.BlochWignerPositive
 
 set_option linter.unusedSimpArgs false
 

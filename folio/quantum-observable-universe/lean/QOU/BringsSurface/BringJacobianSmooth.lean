@@ -31,7 +31,7 @@ namespace QOU.BringsSurface.BringJacobianSmooth
 
 open Finset
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- The `3 × 3` minor of the Jacobian of `(p₁, p₂, p₃)` on columns `i, j, k`. -/
 def jacMinor (x : Fin 5 → K) (i j k : Fin 5) : K :=

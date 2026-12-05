@@ -28,7 +28,7 @@ Ground ring: `Field K` with `q ≠ 0` for the palindromy (the exponent is a `ℤ
 power, `q⁻¹` is algebraic — §7c wall-safe); the first-moment identity is `ℤ`-valued.
 -/
 
-namespace QOU.AntiInvolutionPalindrome
+namespace AntiInvolutionPalindrome
 
 open Finset
 
@@ -76,4 +76,4 @@ theorem first_moment_zero_of_antiInvolution
     ring
   omega
 
-end QOU.AntiInvolutionPalindrome
+end AntiInvolutionPalindrome

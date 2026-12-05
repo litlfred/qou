@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "andre2004-motifs",
+  "type": "book",
+  "title": "Une introduction aux motifs (motifs purs, motifs mixtes, périodes)",
+  "author": [
+    {
+      "family": "André",
+      "given": "Yves"
+    }
+  ],
+  "collection-title": "Panoramas et Synthèses",
+  "volume": "17",
+  "publisher": "Société Mathématique de France",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "note": "Grothendieck's period conjecture (chapters on periods); mixed Tate motives and MZVs. Cited for the umbrella over the braid period conjecture and Rohrlich–Lang (rem:rh-braid-period-conjecture)."
+}

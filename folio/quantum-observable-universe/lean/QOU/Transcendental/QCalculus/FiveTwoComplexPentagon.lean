@@ -598,7 +598,7 @@ conditional on exactly one thing: the region. -/
 
 section Constant
 
-open QOU.QPochhammer QOU.QBeta.FiveTwoRogersReflection QOU.QBeta.FiveTwoAbelFiveTerm
+open QOU.QPochhammer FiveTwoRogersReflection FiveTwoAbelFiveTerm
 
 /-- The complex `Li₂` series at a real argument is the real one — same series,
 termwise. -/
@@ -1520,7 +1520,7 @@ evaluations in. -/
 
 section Reflection
 
-open QOU.QBeta.FiveTwoRogersReflection
+open FiveTwoRogersReflection
 
 /-- `rogersDomain` is invariant under `z ↦ 1 − z`: the involution swaps the two
 cuts `(−∞,0]` and `[1,∞)`. -/

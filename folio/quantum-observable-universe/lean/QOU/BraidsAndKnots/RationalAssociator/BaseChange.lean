@@ -3,7 +3,7 @@ import QOU.BraidsAndKnots.RationalAssociator.AssociatorInduction
 namespace QOU.BraidsAndKnots.RationalAssociator
 open TensorProduct
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 section EvalK
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]

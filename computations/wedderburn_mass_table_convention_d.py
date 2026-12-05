@@ -53,6 +53,8 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
+from closed_form_cuts import clausen2 as clausen2_cut  # noqa: E402
 set_compute_dps(50)
 
 from qou_substrate.constants import q_at  # mpmath-native proton pin; NOT the f64 `Q`
@@ -332,7 +334,10 @@ def main() -> int:
     #       beta_2 = −2[3]_q, [3]_q re-derived as (q³−q⁻³)/(q−q⁻¹) rather than
     #                the expanded q²+1+q⁻²
     #       beta_3 = h_A²,   re-derived as q² − 2 + q⁻² rather than (q−1/q)²
-    G_series = mp.nsum(lambda k: (-1) ** k / (2 * k + 1) ** 2, [0, mp.inf])
+    # Second closed form for G: Cl₂(π/2) by its Bernoulli jet with proved
+    # remainder (closed_form_cuts; Lean Polylog/Clausen.lean), not the
+    # extrapolated Dirichlet-beta series sum.
+    G_series = clausen2_cut(Fraction(1, 2)).mid
     redrv = {
         "alpha": (ALPHA, M_E * 8 * G_series),
         "beta2": (BETA2, -2 * (Q ** 3 - Q ** -3) / (Q - Q ** -1)),

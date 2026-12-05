@@ -88,7 +88,8 @@ canonical one — the equation holds by `rfl` — so what the local `def` adds i
 only the binding of `q` to the context.  It is kept for that reason; the
 identity records that no second convention is in play here. -/
 theorem qInt_eq_canonical (k : ℕ) :
-    qIntBal (ctx := ctx) k = QOU.QInteger.qIntBal ctx.q k := rfl
+    qIntBal (ctx := ctx) k = QOU.QInteger.qIntBal ctx.q k :=
+  (QOU.QInteger.qIntBal_def ctx.q k).symm
 
 /-- Claim (i) as a **definition**: the q-deformed Kolmogorov spectrum
     `E_q(k) = C_q · ε^{2/3} · [k]_q^{−5/3} / ([k]_q / k)`. -/

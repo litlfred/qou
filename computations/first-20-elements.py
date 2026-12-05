@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """First 20 elements: QOU knot-generation mass vs AME2020/CODATA."""
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 import sys
@@ -38,26 +41,26 @@ m_e = M_E_MEV                             # electron (CODATA 2022)
 
 # (Z, N, symbol, name, B/A in MeV from AME2020, observed atomic mass MeV)
 elements = [
-    ( 1,  0, "H-1",   "Hydrogen",     0.0000,    938.783),
-    ( 2,  2, "He-4",  "Helium",       7.0739,   float(M_HE4_ATOMIC_MEV_VALIDATION)),
-    ( 3,  4, "Li-7",  "Lithium",      5.6063,   6535.366),
-    ( 4,  5, "Be-9",  "Beryllium",    6.4628,   8394.794),
-    ( 5,  6, "B-11",  "Boron",        6.9277,  10252.547),
-    ( 6,  6, "C-12",  "Carbon",       7.6801,  float(M_C12_ATOMIC_MEV_VALIDATION)),
-    ( 7,  7, "N-14",  "Nitrogen",     7.4756,  13043.781),
-    ( 8,  8, "O-16",  "Oxygen",       7.9762,  14899.169),
-    ( 9, 10, "F-19",  "Fluorine",     7.7790,  17692.300),
-    (10, 10, "Ne-20", "Neon",         8.0325,  18622.838),
-    (11, 12, "Na-23", "Sodium",       8.1115,  21414.836),
-    (12, 12, "Mg-24", "Magnesium",    8.2607,  22341.922),
-    (13, 14, "Al-27", "Aluminium",    8.3316,  25132.892),
-    (14, 14, "Si-28", "Silicon",      8.4477,  26060.349),
-    (15, 16, "P-31",  "Phosphorus",   8.4812,  28851.883),
-    (16, 16, "S-32",  "Sulfur",       8.4932,  29789.154),
-    (17, 18, "Cl-35", "Chlorine",     8.5203,  32573.454),
-    (18, 22, "Ar-40", "Argon",        8.5954,  37224.720),
-    (19, 20, "K-39",  "Potassium",    8.5570,  36294.464),
-    (20, 20, "Ca-40", "Calcium",      8.5513,  37224.924),
+    ( 1,  0, "H-1",   "Hydrogen",     0.0000,    _NI.AME2020_ATOMIC_MASS_H1_MEV),
+    ( 2,  2, "He-4",  "Helium",       _NI.AME2020_BA_He4_MEV,   float(M_HE4_ATOMIC_MEV_VALIDATION)),
+    ( 3,  4, "Li-7",  "Lithium",      _NI.AME2020_BA_Li7_MEV,   _NI.AME2020_ATOMIC_MASS_Li7_MEV),
+    ( 4,  5, "Be-9",  "Beryllium",    _NI.AME2020_BA_Be9_MEV,   _NI.AME2020_ATOMIC_MASS_Be9_MEV),
+    ( 5,  6, "B-11",  "Boron",        _NI.AME2020_BA_B11_MEV,  _NI.AME2020_NUCLEAR_MASS_B11_MEV),
+    ( 6,  6, "C-12",  "Carbon",       _NI.AME2020_BA_C12_MEV,  float(M_C12_ATOMIC_MEV_VALIDATION)),
+    ( 7,  7, "N-14",  "Nitrogen",     _NI.AME2020_BA_N14_MEV,  _NI.AME2020_ATOMIC_MASS_N14_MEV),
+    ( 8,  8, "O-16",  "Oxygen",       _NI.AME2020_BA_O16_MEV,  _NI.AME2020_ATOMIC_MASS_O16_MEV),
+    ( 9, 10, "F-19",  "Fluorine",     _NI.AME2020_BA_F19_MEV,  _NI.AME2020_NUCLEAR_MASS_F19_MEV),
+    (10, 10, "Ne-20", "Neon",         _NI.AME2020_BA_Ne20_MEV,  _NI.AME2020_ATOMIC_MASS_Ne20_MEV),
+    (11, 12, "Na-23", "Sodium",       _NI.AME2020_BA_Na23_MEV,  _NI.AME2020_ATOMIC_MASS_Na23_MEV),
+    (12, 12, "Mg-24", "Magnesium",    _NI.AME2020_BA_Mg24_MEV,  _NI.AME2020_ATOMIC_MASS_Mg24_MEV),
+    (13, 14, "Al-27", "Aluminium",    _NI.AME2020_BA_Al27_MEV,  25132.892),
+    (14, 14, "Si-28", "Silicon",      _NI.AME2020_BA_Si28_MEV,  _NI.AME2020_ATOMIC_MASS_Si28_MEV),
+    (15, 16, "P-31",  "Phosphorus",   _NI.AME2020_BA_P31_MEV,  _NI.AME2020_ATOMIC_MASS_P31_MEV),
+    (16, 16, "S-32",  "Sulfur",       _NI.AME2020_BA_S32_MEV,  29789.154),
+    (17, 18, "Cl-35", "Chlorine",     _NI.AME2020_BA_Cl35_MEV,  32573.454),
+    (18, 22, "Ar-40", "Argon",        _NI.AME2020_BA_Ar40_MEV,  _NI.AME2020_ATOMIC_MASS_Ar40_MEV),
+    (19, 20, "K-39",  "Potassium",    _NI.AME2020_BA_K39_MEV,  _NI.AME2020_ATOMIC_MASS_K39_MEV),
+    (20, 20, "Ca-40", "Calcium",      _NI.AME2020_BA_Ca40_MEV,  _NI.AME2020_ATOMIC_MASS_Ca40_MEV),
 ]
 
 print()

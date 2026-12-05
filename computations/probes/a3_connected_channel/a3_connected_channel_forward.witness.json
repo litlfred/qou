@@ -1,0 +1,36 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/a3_connected_channel/a3_connected_channel_forward.py",
+ "audit_only": true,
+ "free_parameters": 0,
+ "q0Anchor": "proton",
+ "convention": "D",
+ "reads_measured_values": false,
+ "result": {
+  "2": {
+   "C_A": "1.04370620853252",
+   "E_plus_MeV": "2.13063837805",
+   "B_MeV": "2.22376050331"
+  },
+  "3": {
+   "C_A": "1.61477574334106",
+   "E_plus_MeV": "4.5996184569",
+   "B_MeV": "7.42735231283"
+  },
+  "4": {
+   "C_A": "3.39810773532818",
+   "E_plus_MeV": "8.2971487661",
+   "B_MeV": "28.1946054032"
+  },
+  "5": {
+   "C_A": "9.17078207640652",
+   "E_plus_MeV": "13.5884918505",
+   "B_MeV": "124.617097508"
+  },
+  "6": {
+   "C_A": "30.6540816213976",
+   "E_plus_MeV": "20.9963559179",
+   "B_MeV": "643.62400806"
+  }
+ }
+}

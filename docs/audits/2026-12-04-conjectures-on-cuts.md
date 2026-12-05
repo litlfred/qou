@@ -97,6 +97,16 @@ plain `Prop` (that *is* the conjecture); where a rate is known it is a theorem.
 - **G1.** `RohrlichLangConjecture` (#11515) becomes: admissible `v` with
   `IsAlgebraicCut (gammaMonomialCut v)` lies in the saturation. Needs the
   Γ-at-rationals bridge (Gauss product, tnz1).
+  *Status (rohrlich-lang-cuts branch):* the hypothesis side is done.
+  `Core/MonomialAlgebraicCut` (`MonomialAlgebraicCut f c`: a Laurent monomial in
+  cuts is algebraic, via the homogenised polynomial, no division) with
+  `Realisation/MonomialAlgebraicRealisation.monomialAlgebraicCut_iff`;
+  `Core/GammaMonomialCuts` (`gammaCut`, `piGammaCuts`, `GammaMonomialAlgebraicCut b a m`
+  for positive rational arguments, squared to clear `π^{1/2}`) with
+  `Bridges/Gamma/GammaMonomial.gammaMonomialAlgebraicCut_iff`
+  (↔ `IsAlgebraic ℚ (√π^b ∏ Γ(aⱼ)^{mⱼ})`). The final assembly against
+  `RohrlichLangConjecture` waits on #11515 (translation reduces admissible
+  arguments to `(0,1]`).
 
 ### Liouville: no governing conjecture
 - **L1.** Only `IsIrrationalCut` plus an approximation-speed shape (irrationality

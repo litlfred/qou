@@ -122,7 +122,7 @@ theorem dprod_push (hs : HeckeFamily N a b s) {i j : ℕ} (hji : j ≤ i) :
     ∀ m, j + m ≤ N → i + 2 ≤ j + m → dprod s j m * s (i + 1) = s i * dprod s j m := by
   intro m
   induction m with
-  | zero => intro _ h; omega
+  | zero => intro _ h; exact absurd h (by omega)
   | succ m ih =>
     intro hN him
     by_cases hlt : i + 2 ≤ j + m

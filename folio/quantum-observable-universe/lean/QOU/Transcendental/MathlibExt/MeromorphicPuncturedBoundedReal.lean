@@ -36,7 +36,7 @@ Verified `lean`-direct against the pinned Mathlib `Meromorphic` cone. Sorry-free
 
 open Filter Topology Bornology
 
-namespace QOU.QBeta.MeromorphicPuncturedBounded
+namespace MeromorphicPuncturedBounded
 
 /-- **Local bounded ⇒ order ≥ 0.** A bound on a *punctured neighborhood* `𝓝[≠] z` alone
 forces `meromorphicOrderAt f z ≥ 0`: a negative-order point would send `f → ∞` on `𝓝[≠] z`
@@ -80,4 +80,4 @@ theorem norm_le_of_bounded_on_punctured {g : ℂ → ℂ} {C : ℝ}
     (hana.continuousAt.norm.tendsto).mono_left nhdsWithin_le_nhds
   exact le_of_tendsto htend (hpunc z)
 
-end QOU.QBeta.MeromorphicPuncturedBounded
+end MeromorphicPuncturedBounded

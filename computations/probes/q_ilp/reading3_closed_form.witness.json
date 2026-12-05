@@ -77,5 +77,7 @@
    1
   ]
  ],
- "chapoton_k_factor_equals_direct_sum_n_le_7": true
+ "chapoton_k_factor_equals_direct_sum_n_le_7": true,
+ "q0Anchor": "proton",
+ "q0AnchorReason": "evaluates at q0 = 1.109978582751380808, the proton pin to 18 digits"
 }

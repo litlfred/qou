@@ -6,6 +6,7 @@ mpmath throughout; float() appears only in display.
 """
 import json, os, sys
 from mpmath import mp, mpf, sqrt, cbrt, matrix, lu_solve, nstr
+from qou_substrate.witness import atomic_write_json
 
 mp.dps = 50
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -127,15 +128,16 @@ def main():
     out["M6_diag_coeffs"] = dict(asym=nstr(c[0], 6), pairing=nstr(c[1], 6), coulomb=nstr(c[2], 6), const=nstr(c[3], 6))
     out["M6_rms_after_shapes_MeV"] = nstr(sqrt(sum(r ** 2 for r in res) / n), 6)
     out["M6_median_rel_after_shapes_with_Qn_exp"] = nstr(median([abs(r) / t["q_exp"] for r, t in zip(res, T)]), 5)
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, default=str))
     checks = {
         "n_transitions_is_1009": n == 1009,
         "ame_frame_closes_below_1e-3_MeV": max(abs(t["gap"]) for t in T) < mpf("1e-3"),
         "squared_error_shares_sum_to_one": abs(sq_qn / tot + sq_db / tot + cross / tot - 1) < mpf("1e-30"),
     }
-    json.dump(dict(description="Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
-                   q0Anchor="proton", checks=checks, allPassed=all(checks.values()), data=out),
-              open(os.path.join(HERE, f"composite-beta-error-split-{col}.witness.json"), "w"), indent=1)
+    atomic_write_json(os.path.join(HERE, f"composite-beta-error-split-{col}.witness.json"),
+                      dict(description="Composite beta-minus Q error split (diagnostic only; prereg PREREGISTRATION.md)",
+                           q0Anchor="proton", checks=checks, allPassed=all(checks.values()), data=out),
+                      indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":
