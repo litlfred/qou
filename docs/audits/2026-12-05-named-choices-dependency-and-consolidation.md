@@ -80,3 +80,7 @@ Count: 29 active. Option A (rows 1 to 5): **24**. Option B (A plus N37 as conven
 ## 5. Not done
 
 No derivation of N29, N1, N2, N13, N12, N15, N18, N20, N25, N28 or N42 was found, and none was claimed. The pure-braid derivation of N3, N5, N8, N26 is not carried out here. The N4 reduction does not fix which Borromean strand carries the down weight, and its charges rest on `HyperchargeInputs`, which has no instance.
+
+## 6. Applied (owner tap, 2026-12-05 14:30Z: Option B)
+
+The register now has **24** active rows. Applied: N4 retired as derived; N1+N2, N12+N15, N35+N36 each one row; N37 marked a convention and not counted. **N17 is not yet retired**: its derivation is PR #11733, which waits on its own tap, so retiring it here would cite a proof not on `main`. When #11733 lands the count is 23, the figure on the card. IDs are not renumbered; merged IDs keep their names in the combined row.
