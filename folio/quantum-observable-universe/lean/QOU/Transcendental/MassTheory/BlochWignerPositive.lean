@@ -36,7 +36,7 @@ A single evaluation of `D`, no limit, no `[Coev E]` instance, no numerical value
 
 namespace QOU.Archimedean.BlochWignerPositive
 
-open Real QOU.Archimedean QOU.Archimedean.FiveTermProof
+open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof
 open QOU.Archimedean.NahmBlochBridge QOU.Archimedean.LeptonBundleNahm QOU.Archimedean.NeumannZagierBloch
 open QOU.Archimedean.NahmRegulator QOU.Archimedean.LeptonBundleRegulator
 

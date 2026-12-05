@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "habbestad-neshveyev2021-subproduct",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2111.10911v2.pdf",
+  "sha256": "7971e8b7f527a5cf494d267c460d668be19fbad4cda293e800bd18c570a9acb1"
+ },
+ "provenance": {
+  "title": "Subproduct systems with quantum group symmetry",
+  "year": 2021
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

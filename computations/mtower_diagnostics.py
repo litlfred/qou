@@ -33,6 +33,7 @@ mp.mp.dps = WORK_DPS
 
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from closed_form_cuts import geometric_bracket_sum  # noqa: E402
 
 PRODUCTION = REPO / "computations" / "mtower-colour-fidelity.witness.json"
 
@@ -107,7 +108,9 @@ def main() -> int:
     pdata = prod["data"]
     K = int(prod["parameters"]["K"])
     tau = [br(k + 1) / br(2) ** k for k in range(0, K + 1)]          # tau(P_0) = 1
-    markov_total = mp.nsum(lambda k: br(k + 1) / br(2) ** k, [0, mp.inf])
+    # Σ_k [k+1] t^k at t = 1/[2] in closed form 1/((1 − qt)(1 − t/q)) (the
+    # generating function of the q-integers), not an extrapolated sum.
+    markov_total = geometric_bracket_sum(q)
     recompute_dev = mp.mpf(0)
     for nm, pc in pdata["pieces"].items():
         rh = [mp.mpf(v) for v in pc["R_hat_by_k"]]

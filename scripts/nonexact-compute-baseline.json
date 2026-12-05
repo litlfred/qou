@@ -66,7 +66,7 @@
 "truncation": 4
 },
 "computations/all-elements-knot-table.py": {
-"literal": 90
+"literal": 27
 },
 "computations/all_nuclides_sdp_admissibility_mp.py": {
 "precision": 3
@@ -147,9 +147,6 @@
 "computations/alpha_em/alpha_em_flat_torus_maxwell_perloop_probe.py": {
 "quadrature": 1
 },
-"computations/alpha_em/alpha_em_gauss_bonnet_measure_probe.py": {
-"literal": 2
-},
 "computations/alpha_em/alpha_em_nonD_index_route_probe.py": {
 "quadrature": 1
 },
@@ -201,9 +198,6 @@
 "computations/alpha_em_loop_measure_consistency_probe.py": {
 "rootfind": 1
 },
-"computations/alpha_em_no_pi_correction_probe.py": {
-"literal": 1
-},
 "computations/alpha_em_schwinger_ladder_probe.py": {
 "precision": 2
 },
@@ -242,7 +236,7 @@
 "precision": 3
 },
 "computations/atom_mass_derived.py": {
-"literal": 9
+"literal": 8
 },
 "computations/atom_mass_full_hecke_qdeformed.py": {
 "literal": 13
@@ -269,9 +263,6 @@
 },
 "computations/audits/borromean_convention_by_evaluation.py": {
 "precision": 2
-},
-"computations/audits/canonical_a_k_magnitude_audit.py": {
-"literal": 6
 },
 "computations/audits/canonical_chain_condition_walk_probe.py": {
 "precision": 1
@@ -411,9 +402,6 @@
 "computations/averaged_block_swap_binding.py": {
 "precision": 1
 },
-"computations/b_over_a_evaluator.py": {
-"literal": 4
-},
 "computations/b_over_a_v5_unified.py": {
 "precision": 2
 },
@@ -444,16 +432,7 @@
 "computations/barparity/crossing_energy_bar_split_probe.py": {
 "precision": 1
 },
-"computations/beta-decay-from-q.py": {
-"literal": 5
-},
 "computations/binding_a3plus_arccosh_growth_split.py": {
-"literal": 1
-},
-"computations/binding_alpha_shift_witness.py": {
-"literal": 4
-},
-"computations/binding_bring_enhancement_compare.py": {
 "literal": 1
 },
 "computations/binding_canonical.py": {
@@ -471,29 +450,17 @@
 "computations/binding_crossing_moment_viability.py": {
 "precision": 1
 },
-"computations/binding_depth_stratified_knot_weighted.py": {
-"literal": 1
-},
 "computations/binding_depth_stratified_lr.py": {
 "literal": 1
 },
 "computations/binding_depth_stratified_rust.py": {
 "literal": 1
 },
-"computations/binding_depth_stratified_selfconj.py": {
-"literal": 1
-},
-"computations/binding_edge_set_selection.py": {
-"literal": 2
-},
 "computations/binding_energy_ungated_deuteron_measurement.py": {
 "precision": 1
 },
 "computations/binding_factor_f_pair_count.py": {
 "literal": 1
-},
-"computations/binding_fewbody_bondcount.py": {
-"literal": 6
 },
 "computations/binding_is_not_a_link_invariant_probe.py": {
 "precision": 1
@@ -519,24 +486,15 @@
 "computations/binding_wn_frobenius_dual_probe.py": {
 "literal": 2
 },
-"computations/binding_wn_multianchor_tower_refute.py": {
-"literal": 4
-},
 "computations/boiling_freezing_scan.py": {
-"literal": 7,
+"literal": 5,
 "precision": 1
-},
-"computations/borromean-axial-coupling.py": {
-"literal": 1
 },
 "computations/borromean_binding_recompute.py": {
 "precision": 2
 },
 "computations/borromean_chi_independent_crosscheck.py": {
 "precision": 1
-},
-"computations/borromean_kashaev_positive_sum_probe.py": {
-"literal": 1
 },
 "computations/borromean_markov_trace_h_expansion_50dps.py": {
 "precision": 3
@@ -555,7 +513,7 @@
 "literal": 3
 },
 "computations/branching-qvalue-chain.py": {
-"literal": 2
+"literal": 1
 },
 "computations/branching_q_threading_probe.py": {
 "precision": 1
@@ -605,9 +563,6 @@
 "computations/build_term7_s_crystal_4he_chain.py": {
 "literal": 1
 },
-"computations/bw_chirality_isotopes.py": {
-"literal": 5
-},
 "computations/canonical_isospin_pyhecke.py": {
 "literal": 1
 },
@@ -621,11 +576,8 @@
 "literal": 2
 },
 "computations/canonical_plus_multibrane.py": {
-"literal": 2,
+"literal": 1,
 "truncation": 6
-},
-"computations/canonical_tower.py": {
-"literal": 2
 },
 "computations/canonical_tr_m_three_path_comparison.py": {
 "precision": 1
@@ -636,32 +588,23 @@
 "computations/canonical_trm_reference.py": {
 "precision": 2
 },
-"computations/casimir_d6_qcorrection_structure.py": {
-"literal": 1
-},
 "computations/casimir_jet_order_derivation.py": {
 "precision": 2
 },
 "computations/casimir_xi_2_dig_deeper.py": {
 "literal": 2
 },
-"computations/catalan_binding.py": {
-"literal": 1
-},
 "computations/categorical_q_decay_ba_low_isotopes.py": {
-"literal": 13
+"literal": 6
 },
 "computations/ch-bond-writhe-lp.py": {
-"literal": 4
+"literal": 1
 },
 "computations/chain_bond_arrangement_dependence_probe.py": {
 "precision": 1
 },
-"computations/charm_frobenius_block_projection_probe.py": {
-"literal": 1
-},
 "computations/check_conversion.py": {
-"literal": 5,
+"literal": 2,
 "precision": 1
 },
 "computations/chi_4he_binding_lossless.py": {
@@ -729,7 +672,7 @@
 "precision": 1
 },
 "computations/codata_masses.py": {
-"literal": 5
+"literal": 4
 },
 "computations/codata_reconciliation.py": {
 "precision": 1
@@ -768,12 +711,11 @@
 },
 "computations/crt_markov.py": {
 "fit": 1,
-"literal": 26,
+"literal": 1,
 "precision": 4
 },
 "computations/crystal_lattice_geometry.py": {
-"fit": 2,
-"literal": 1
+"fit": 2
 },
 "computations/cyclotomic_depth3_dimension_pslq.py": {
 "identify": 2
@@ -790,11 +732,7 @@
 "computations/deligne_stable_range_binding_period_probe.py": {
 "precision": 1
 },
-"computations/delta_lambda_binding_full_evaluation.py": {
-"literal": 2
-},
 "computations/delta_lambda_borromean_ascaling.py": {
-"literal": 5,
 "precision": 1
 },
 "computations/delta_lambda_categorical_verification.py": {
@@ -812,25 +750,16 @@
 "fit": 4
 },
 "computations/delta_lambda_imme_quartet.py": {
-"literal": 10
+"literal": 6
 },
 "computations/delta_lambda_imme_triplet.py": {
-"literal": 16
+"literal": 4
 },
 "computations/delta_lambda_k_star_search_phase5d_5.py": {
 "precision": 1
 },
-"computations/delta_lambda_l1_ceiling_sign_prune.py": {
-"literal": 5
-},
-"computations/delta_lambda_magnitude_deficit_profile.py": {
-"literal": 5
-},
 "computations/delta_lambda_q_sweep_2row_dominance.py": {
 "literal": 1
-},
-"computations/delta_lambda_shape_probe.py": {
-"literal": 2
 },
 "computations/delta_lambda_v_hat_z_transfer_phase5d_4.py": {
 "precision": 1
@@ -884,9 +813,6 @@
 },
 "computations/deltalambda/deltalambda_demazure_subcrystal_magnitude_probe.py": {
 "truncation": 2
-},
-"computations/deltalambda/deltalambda_extensivity_gap_synthesis_probe.py": {
-"literal": 2
 },
 "computations/deltalambda/deltalambda_graded_two_anchor_nogo_probe.py": {
 "precision": 1
@@ -1072,7 +998,7 @@
 "precision": 1
 },
 "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py": {
-"literal": 11
+"literal": 8
 },
 "computations/deltalambda/plancherel_density_u_probe.py": {
 "precision": 1
@@ -1221,10 +1147,10 @@
 "precision": 1
 },
 "computations/deltalambda/vol4_4he_snappy_falsification_probe.py": {
-"literal": 3
+"literal": 1
 },
 "computations/deltalambda/vol_t_he3_snappy_probe.py": {
-"literal": 6
+"literal": 4
 },
 "computations/deltalambda/wlambda_binding_a3_mirror_selection.py": {
 "precision": 1
@@ -1468,9 +1394,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/deltalambda/wlambda_level_selection_kA_probe.py": {
-"literal": 9
-},
 "computations/derivation_chain.py": {
 "literal": 5
 },
@@ -1478,16 +1401,13 @@
 "precision": 1
 },
 "computations/derive-stable-n.py": {
-"literal": 5
+"literal": 4
 },
 "computations/derive_b2.py": {
 "literal": 1
 },
-"computations/derive_binding_bond_sum.py": {
-"literal": 1
-},
 "computations/derive_e_0_lp_dual_h3.py": {
-"literal": 7
+"literal": 5
 },
 "computations/derived_chi_catalogue_matrix_m_mpfr.py": {
 "precision": 6
@@ -1501,9 +1421,6 @@
 },
 "computations/deuteron_from_scratch_ledger.py": {
 "precision": 1
-},
-"computations/deuteron_real_sdp.py": {
-"literal": 1
 },
 "computations/deuteron_two_body_kernel_overshoot_probe.py": {
 "rootfind": 2
@@ -1531,9 +1448,6 @@
 "precision": 1
 },
 "computations/e_hartree_round24_molecular_reuse.py": {
-"literal": 2
-},
-"computations/eigenvalue_reeb_extension_h4_h5.py": {
 "literal": 1
 },
 "computations/eightfold/level3_su3_channel_probe.py": {
@@ -1546,7 +1460,7 @@
 "quadrature": 4
 },
 "computations/em_linking_cusp_geometry_probe.py": {
-"literal": 13
+"literal": 10
 },
 "computations/em_linking_derived_c0_is_invisible_to_the_series_probe.py": {
 "rootfind": 2
@@ -1563,12 +1477,6 @@
 "computations/em_linking_zero_mean_closes_c0_probe.py": {
 "quadrature": 2,
 "rootfind": 4
-},
-"computations/entanglement_binding_variants.py": {
-"literal": 5
-},
-"computations/evaluate_fmap_impact.py": {
-"literal": 1
 },
 "computations/extend_y_lambda_at_q0_from_wenzl.py": {
 "precision": 1
@@ -1593,7 +1501,7 @@
 "identify": 1
 },
 "computations/first-20-elements.py": {
-"literal": 37
+"literal": 3
 },
 "computations/flavor_dependent_cusp_shape.py": {
 "precision": 2,
@@ -1606,14 +1514,13 @@
 "literal": 1
 },
 "computations/fr_pullback_k1_k2_test.py": {
-"literal": 3
+"literal": 1
 },
 "computations/free-neutron-decay.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/from_scratch/derive_he3.py": {
-"literal": 3
+"literal": 2
 },
 "computations/from_scratch/derive_t_h5.py": {
 "literal": 2
@@ -1621,21 +1528,17 @@
 "computations/fusion_process_joint_h15_lp.py": {
 "precision": 1
 },
-"computations/garside-irrep-qvalues.py": {
-"literal": 1
-},
 "computations/gb_depth_period_bring_fig8.py": {
 "precision": 1
 },
 "computations/gb_residue_tower.py": {
-"literal": 2,
 "precision": 4
 },
 "computations/generate-appendix-table-v2.py": {
-"literal": 182
+"literal": 56
 },
 "computations/generate-appendix-table.py": {
-"literal": 92
+"literal": 29
 },
 "computations/generate-knot-plots.py": {
 "grid": 5
@@ -1649,9 +1552,6 @@
 "computations/gg_rank_depends_on_z_not_basis_probe.py": {
 "precision": 1
 },
-"computations/gmo_meson_crosscheck.py": {
-"literal": 3
-},
 "computations/graded_reference_simplex_basis_span_probe.py": {
 "precision": 1
 },
@@ -1664,30 +1564,21 @@
 "computations/gs_tower_jet_degree_body_order_probe.py": {
 "precision": 1
 },
-"computations/h2-integer-lp.py": {
-"literal": 1
-},
-"computations/h2-molecular-binding.py": {
-"literal": 4
-},
 "computations/h2o_angle_activeset_gb.py": {
 "fit": 2,
-"literal": 3
+"literal": 1
 },
 "computations/h2o_angle_gb_truncation_inverse.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h2o_angle_knot_correction.py": {
-"literal": 2
+"literal": 1
 },
 "computations/h2o_angle_q2_symmetric_block.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h2o_bond_angle_magnitude_vsepr.py": {
-"fit": 2,
-"literal": 2
+"fit": 2
 },
 "computations/h4_residual_higher_precision_pslq.py": {
 "identify": 2
@@ -1728,7 +1619,7 @@
 "identify": 1
 },
 "computations/hbond_categorical_action.py": {
-"literal": 6,
+"literal": 4,
 "precision": 1
 },
 "computations/hbond_vdw_energy_ladder.py": {
@@ -1749,9 +1640,6 @@
 },
 "computations/hecke/hoefsmit_mpfr.py": {
 "precision": 1
-},
-"computations/hecke_core_legacy.py": {
-"literal": 1
 },
 "computations/hecke_gs_confluence_range.py": {
 "quadrature": 4
@@ -1795,17 +1683,8 @@
 "precision": 1,
 "truncation": 2
 },
-"computations/jet_tower_delta_max.py": {
-"literal": 1
-},
-"computations/joint_tower_sdp_solver_v2.py": {
-"literal": 2
-},
-"computations/jpsi_boundstate_mass_probe.py": {
-"literal": 3
-},
 "computations/kahler_lift.py": {
-"literal": 5
+"literal": 4
 },
 "computations/kashaev_state_sum.py": {
 "precision": 1
@@ -1819,9 +1698,6 @@
 "computations/keystone_wlambda_defect_dn_subleading.py": {
 "precision": 2
 },
-"computations/kl_betti_cell_dependence_probe.py": {
-"literal": 1
-},
 "computations/kms_length_dynamics_exclusion_probe.py": {
 "precision": 1
 },
@@ -1829,10 +1705,10 @@
 "precision": 1
 },
 "computations/knot-particle-generation.py": {
-"literal": 40
+"literal": 5
 },
 "computations/knot-volumes.py": {
-"literal": 4
+"literal": 3
 },
 "computations/knot_operator_census_group_actions.py": {
 "precision": 1
@@ -1910,7 +1786,6 @@
 "fit": 3
 },
 "computations/level1-qvalues.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/lever1_borel_half_singularity_probe.py": {
@@ -1934,9 +1809,6 @@
 },
 "computations/linking_weight_canonical_object_lwfix.py": {
 "precision": 1
-},
-"computations/live_channels.py": {
-"literal": 1
 },
 "computations/log_channel_does_not_rescue_simplex_basis_probe.py": {
 "precision": 1
@@ -1962,26 +1834,17 @@
 "computations/m_p_borromean_verification_50dps.py": {
 "precision": 1
 },
-"computations/m_p_m_e_li2q.py": {
-"literal": 3
-},
 "computations/m_sym_error_budget.py": {
 "precision": 3
 },
-"computations/m_tau_census_sweep.py": {
-"literal": 1
-},
 "computations/m_tau_volume_target_probe.py": {
-"literal": 8
+"literal": 5
 },
 "computations/madelung_sdp_filling_order.py": {
 "fit": 1
 },
 "computations/manybody_term_admissible_window_probe.py": {
 "precision": 1
-},
-"computations/markov-free-energy-qvalues.py": {
-"literal": 1
 },
 "computations/markov/beta_rate_skein_power_audit.py": {
 "precision": 1
@@ -1994,9 +1857,6 @@
 },
 "computations/markov/markov_pipeline_cross_validator.py": {
 "precision": 3
-},
-"computations/markov/markov_trace_axiomatic_multi_atom.py": {
-"literal": 2
 },
 "computations/markov/markov_trace_canonical.py": {
 "precision": 1
@@ -2034,20 +1894,17 @@
 "literal": 1
 },
 "computations/mass_at_3A_proper.py": {
-"literal": 7,
+"literal": 1,
 "precision": 2
 },
 "computations/mass_binding_dashboard.py": {
 "precision": 2
 },
-"computations/mass_endomorphism.py": {
-"literal": 6
-},
 "computations/mass_formula_6term_mpfr_50dps.py": {
 "precision": 1
 },
 "computations/mass_sweep_wiring_status.py": {
-"literal": 22
+"literal": 10
 },
 "computations/mass_table_comprehensive.py": {
 "precision": 2
@@ -2139,7 +1996,7 @@
 "precision": 1
 },
 "computations/meson/positive_braid_hyperbolicity_by_length.py": {
-"literal": 3
+"literal": 1
 },
 "computations/meson/satellite_cable_escapes_the_bound_probe.py": {
 "precision": 1
@@ -2154,13 +2011,10 @@
 "literal": 1
 },
 "computations/meson_em_residual_alpha_em.py": {
-"literal": 6
+"literal": 5
 },
 "computations/meson_em_sinh_closed_form.py": {
 "truncation": 4
-},
-"computations/meson_h6_typed_trace.py": {
-"literal": 1
 },
 "computations/meson_habiro_c2_off_integer_pivot.py": {
 "identify": 1
@@ -2171,9 +2025,6 @@
 "computations/meson_mass_from_hecke.py": {
 "precision": 1
 },
-"computations/meson_symmetry_and_bar_involution.py": {
-"literal": 3
-},
 "computations/mesons/baryon_octet_diquark_gmo_probe.py": {
 "precision": 2
 },
@@ -2182,8 +2033,7 @@
 "rootfind": 3
 },
 "computations/metallic_q_illustration.py": {
-"grid": 2,
-"literal": 1
+"grid": 2
 },
 "computations/metallic_q_jones_sign_sweep.py": {
 "grid": 6
@@ -2230,26 +2080,24 @@
 "precision": 6
 },
 "computations/molecular-frobenius-lp.py": {
-"literal": 4
+"literal": 1
 },
 "computations/molecular-trefoil-scan.py": {
-"literal": 4
+"literal": 1
 },
 "computations/molecular_angle_derive_related.py": {
-"fit": 2,
-"literal": 3
+"fit": 2
 },
 "computations/molecular_angle_master_table.py": {
 "fit": 3,
-"literal": 3
+"literal": 1
 },
 "computations/molecular_angle_symmetric_block_general.py": {
-"fit": 2,
-"literal": 3
+"fit": 2
 },
 "computations/molecular_braid_angle_table.py": {
 "fit": 2,
-"literal": 2
+"literal": 1
 },
 "computations/mp_habiro_c4_keystone_probe.py": {
 "rootfind": 2
@@ -2291,7 +2139,7 @@
 "precision": 4
 },
 "computations/multi_level_jet_sum.py": {
-"literal": 8
+"literal": 1
 },
 "computations/multiterm_cost_deuteron_hopf_probe.py": {
 "precision": 1
@@ -2309,18 +2157,15 @@
 "identify": 1,
 "precision": 1
 },
-"computations/neutrino_mass_volume_exclusion.py": {
-"literal": 1
-},
 "computations/never_raises_dps_audit.py": {
 "precision": 4
 },
 "computations/nicer_mass_radius_qou_silver_kink.py": {
 "grid": 1,
-"literal": 9
+"literal": 3
 },
 "computations/no_free_parameter_certificate.py": {
-"literal": 4
+"literal": 3
 },
 "computations/nontracial_weight_does_not_restore_rank_probe.py": {
 "precision": 1
@@ -2359,9 +2204,6 @@
 },
 "computations/ocneanu_weights.py": {
 "precision": 1
-},
-"computations/one_loop_torsion.py": {
-"literal": 1
 },
 "computations/onedim/_xxz_momentum_ed.py": {
 "precision": 1
@@ -2433,21 +2275,16 @@
 "computations/pauli_ladder_conditional.py": {
 "precision": 1
 },
-"computations/pbw_crystal_bracketing.py": {
-"truncation": 3
-},
 "computations/per_atom_audit_witnesses.py": {
-"literal": 16
+"literal": 10
 },
 "computations/per_atom_rho_deviation.py": {
-"literal": 10,
 "precision": 1
 },
 "computations/per_basis_row_invariants_probe.py": {
 "precision": 1
 },
 "computations/per_braid_tower.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/per_nucleon_shift_derivation.py": {
@@ -2466,14 +2303,11 @@
 "computations/phase5/phase3_deuteron_tritium_h_expansion.py": {
 "precision": 2
 },
-"computations/phase5/phase3_triton_binding_convention_b.py": {
-"literal": 1
-},
 "computations/phase5/phase3c_a5_a7_knot_volume_targets.py": {
-"literal": 10
+"literal": 5
 },
 "computations/pn_alpha_lp_dual.py": {
-"literal": 2
+"literal": 1
 },
 "computations/pn_letter_causal_test_probe.py": {
 "precision": 1
@@ -2500,14 +2334,8 @@
 "computations/probe_9b_manybody_expansion.py": {
 "precision": 1
 },
-"computations/probe_binding_measure_search.py": {
-"literal": 1
-},
 "computations/probe_collective_binding_residual.py": {
 "precision": 1
-},
-"computations/probe_content_energy_signed_phase.py": {
-"literal": 1
 },
 "computations/probe_he4_canonical_tr_m_fingerprint.py": {
 "literal": 8
@@ -2584,7 +2412,7 @@
 "precision": 1
 },
 "computations/probes/adjacent_vs_full_probe.py": {
-"literal": 9
+"literal": 1
 },
 "computations/probes/aj_two_saddle_bar_parity_convd_probe.py": {
 "precision": 1
@@ -2684,8 +2512,7 @@
 "precision": 1
 },
 "computations/probes/arrow_a_stateintegral_saddle.py": {
-"fit": 2,
-"literal": 4
+"fit": 2
 },
 "computations/probes/asymmetry_pairing_residual/beta_q_check_probe.py": {
 "precision": 1
@@ -2695,9 +2522,6 @@
 },
 "computations/probes/asymmetry_pairing_residual/residual_split_probe.py": {
 "precision": 1
-},
-"computations/probes/atom_closure_geometry_probe.py": {
-"literal": 1
 },
 "computations/probes/atom_intra_block_is_not_a_braid_probe.py": {
 "precision": 1
@@ -2710,9 +2534,6 @@
 },
 "computations/probes/atomic_trace_and_ribbon_hypercharge_probe.py": {
 "precision": 2
-},
-"computations/probes/av_surface_correction_probe.py": {
-"literal": 1
 },
 "computations/probes/awzero_asymptotics_probe.py": {
 "precision": 3,
@@ -2728,7 +2549,7 @@
 "precision": 2
 },
 "computations/probes/b3_is_the_deuteron_deficit_probe.py": {
-"literal": 2
+"literal": 1
 },
 "computations/probes/b3_sign_one_root_probe.py": {
 "precision": 1
@@ -2747,10 +2568,6 @@
 },
 "computations/probes/beta3_deviation_is_isolated_to_the_coefficient_probe.py": {
 "precision": 1
-},
-"computations/probes/beta_decay_conjecture_tests_probe.py": {
-"precision": 1,
-"rootfind": 3
 },
 "computations/probes/beta_pair_creation_word/beta_pair_creation_word_probe.py": {
 "precision": 1
@@ -2778,7 +2595,7 @@
 "literal": 1
 },
 "computations/probes/binding_energy_scale_probe.py": {
-"literal": 5
+"literal": 4
 },
 "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
 "fit": 3,
@@ -2795,9 +2612,6 @@
 },
 "computations/probes/binding_qdiff_scalar_kernel_parity_exclusion_probe.py": {
 "precision": 1
-},
-"computations/probes/binding_qgaussian_ell1_ceiling_measurement.py": {
-"literal": 1
 },
 "computations/probes/binding_scaling_endtoend_probe.py": {
 "precision": 1
@@ -3208,9 +3022,6 @@
 "computations/probes/delta_bar_anchor_writhe_layout_isospin_probe.py": {
 "precision": 2
 },
-"computations/probes/delta_lambda_bar_involution_probe.py": {
-"literal": 2
-},
 "computations/probes/delta_lambda_closure_tl_support_probe.py": {
 "precision": 1
 },
@@ -3228,9 +3039,6 @@
 },
 "computations/probes/deuteron_trefoil_writhe_interface_probe.py": {
 "precision": 1
-},
-"computations/probes/difference_knot_binding_probe.py": {
-"literal": 2
 },
 "computations/probes/dilog_partb_wp1_residual_uniformity_probe.py": {
 "quadrature": 1
@@ -3256,7 +3064,6 @@
 "truncation": 4
 },
 "computations/probes/dynamic_pn_occupancy_probe.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/probes/e0_convention_ladder_probe.py": {
@@ -3342,9 +3149,6 @@
 "precision": 1,
 "quadrature": 1
 },
-"computations/probes/ew_higgs_sdp_probe.py": {
-"literal": 6
-},
 "computations/probes/ew_interface_knot_probe.py": {
 "precision": 1
 },
@@ -3403,9 +3207,6 @@
 "computations/probes/figure_eight_rotated_3d_index_pin_probe.py": {
 "precision": 1,
 "truncation": 6
-},
-"computations/probes/finite_q_volume_conjecture_probe.py": {
-"literal": 4
 },
 "computations/probes/fivetwo_ak_state_integral.py": {
 "quadrature": 2
@@ -3746,9 +3547,6 @@
 "computations/probes/h4_gpmt_cumulant_ratio_and_lp_support_probe.py": {
 "precision": 2
 },
-"computations/probes/h6_deuteron_free_word_chi_lambda_probe.py": {
-"literal": 1
-},
 "computations/probes/habiro_frobenius_conjugate_orbit_probe.py": {
 "truncation": 2
 },
@@ -3853,9 +3651,6 @@
 },
 "computations/probes/interface_classicalisation_and_bondset_probe.py": {
 "precision": 1
-},
-"computations/probes/interface_operator_pairwise_ceiling_probe.py": {
-"literal": 2
 },
 "computations/probes/interleaving_cross_term_q_adic_order_probe.py": {
 "precision": 1
@@ -4064,7 +3859,6 @@
 "quadrature": 1
 },
 "computations/probes/local_hamiltonian/exact_atom_trace.py": {
-"literal": 10,
 "precision": 1
 },
 "computations/probes/local_hamiltonian/jensen_tower_gap.py": {
@@ -4308,18 +4102,6 @@
 "computations/probes/mtower/f19_jw_block_probe.py": {
 "precision": 1
 },
-"computations/probes/mtower/f1_chiral_sign_probe.py": {
-"literal": 10
-},
-"computations/probes/mtower/f1_derived_pair_probe.py": {
-"literal": 10
-},
-"computations/probes/mtower/f1_orientation_probe.py": {
-"literal": 10
-},
-"computations/probes/mtower/f1_pair_options_probe.py": {
-"literal": 10
-},
 "computations/probes/mtower/f1_qbase_jensen_vacuum_probe.py": {
 "precision": 1
 },
@@ -4434,9 +4216,6 @@
 },
 "computations/probes/nf_categorical_mass_vs_canonical_trace_probe.py": {
 "precision": 1
-},
-"computations/probes/nf_channel_exact_repair_options_probe.py": {
-"literal": 1
 },
 "computations/probes/nf_vs_canonical_word_order_probe.py": {
 "precision": 1
@@ -4676,9 +4455,6 @@
 "computations/probes/one_loop_ambiguity_group_probe.py": {
 "rootfind": 1
 },
-"computations/probes/one_loop_c_sigma_percusp_dissolution_probe.py": {
-"literal": 1
-},
 "computations/probes/one_loop_ohtsuki_5_2_crosscheck_probe.py": {
 "rootfind": 1
 },
@@ -4688,9 +4464,6 @@
 },
 "computations/probes/one_loop_triangulation_invariance_probe.py": {
 "precision": 2
-},
-"computations/probes/one_loop_vs_nu_sdp_probe.py": {
-"literal": 1
 },
 "computations/probes/ontological_transcription_counting_tower_probe.py": {
 "precision": 1,
@@ -4902,7 +4675,7 @@
 "quadrature": 1
 },
 "computations/probes/qbeta_5two_colored_tower_barodd_qstar_probe.py": {
-"literal": 2
+"literal": 1
 },
 "computations/probes/qbeta_5two_enhanced_dilog_probe.py": {
 "rootfind": 1
@@ -5503,9 +5276,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/probes/rho_binding_constancy_probe.py": {
-"literal": 2
-},
 "computations/probes/rho_k_h3a_co_casimir_perknot_rerun.py": {
 "literal": 1
 },
@@ -5760,7 +5530,7 @@
 "truncation": 2
 },
 "computations/probes/the_binding_arc_was_measured_in_float64_probe.py": {
-"literal": 4,
+"literal": 3,
 "precision": 2
 },
 "computations/probes/the_character_closure_block_and_a_lean_file_publish_convention_c_probe.py": {
@@ -5819,9 +5589,6 @@
 },
 "computations/probes/torus_word_right_line_share_probe.py": {
 "precision": 1
-},
-"computations/probes/tower_e0_pole_conditioning_probe.py": {
-"literal": 3
 },
 "computations/probes/tower_multiplicity_vs_growth_probe.py": {
 "precision": 1
@@ -6067,7 +5834,7 @@
 "precision": 1
 },
 "computations/prototype_gs_nf_shell_binding.py": {
-"literal": 9
+"literal": 4
 },
 "computations/ptolemy/ptolemy_duality_hermitian_form.py": {
 "precision": 1,
@@ -6090,7 +5857,6 @@
 "rootfind": 2
 },
 "computations/q0_provenance_audit.py": {
-"literal": 2,
 "truncation": 5
 },
 "computations/q0_value_drift_audit.py": {
@@ -6100,7 +5866,6 @@
 "rootfind": 2
 },
 "computations/q_beta_complex_q_test1_phaseA_v2.py": {
-"literal": 6,
 "rootfind": 1
 },
 "computations/q_pinning_50_digit.py": {
@@ -6173,9 +5938,6 @@
 },
 "computations/qbeta/demazure_length_cannot_carry_decay_probe.py": {
 "precision": 1
-},
-"computations/qbeta/descartes_lambda_shape_upper_half_plane.py": {
-"literal": 2
 },
 "computations/qbeta/dt_d1b_nz_triangulation_invariance_pincer_probe.py": {
 "precision": 1
@@ -6404,9 +6166,6 @@
 },
 "computations/qbeta/qbeta_c3_complex_habiro_cross_anchor_probe.py": {
 "precision": 1
-},
-"computations/qbeta/qbeta_c3_continuum_vol41_anchor_blind_probe.py": {
-"literal": 1
 },
 "computations/qbeta/qbeta_c3_cross_anchor_exactness_probe.py": {
 "precision": 1
@@ -6840,9 +6599,6 @@
 "computations/qbeta/qbeta_flavour_split_series_probe.py": {
 "precision": 1
 },
-"computations/qbeta/qbeta_fmap_saddle_assignment_probe.py": {
-"literal": 2
-},
 "computations/qbeta/qbeta_framed_splitting_order_probe.py": {
 "precision": 1
 },
@@ -6921,7 +6677,7 @@
 "quadrature": 1
 },
 "computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py": {
-"literal": 3,
+"literal": 2,
 "precision": 1
 },
 "computations/qbeta/qbeta_hoefsmit_stage_b_per_block_ck_probe.py": {
@@ -7049,7 +6805,7 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_nine_strand_stinespring_volume_probe.py": {
-"precision": 2
+"precision": 1
 },
 "computations/qbeta/qbeta_no_regime_of_validity_probe.py": {
 "precision": 1
@@ -7258,7 +7014,6 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_t3_multiknot_binding_probe.py": {
-"literal": 2,
 "precision": 1
 },
 "computations/qbeta/qbeta_t4_stokes3_crux_probe.py": {
@@ -7389,7 +7144,7 @@
 "precision": 1
 },
 "computations/registry_witness_pin_validator.py": {
-"literal": 6
+"literal": 1
 },
 "computations/rho_f_volume_binding_gap.py": {
 "precision": 1
@@ -7398,7 +7153,7 @@
 "precision": 2
 },
 "computations/rho_k_graded_atomic_mass.py": {
-"literal": 8
+"literal": 7
 },
 "computations/rho_k_h3a_co_casimir.py": {
 "precision": 1
@@ -7418,9 +7173,6 @@
 "computations/rt_w_sqrt2_jet_order_validation.py": {
 "precision": 1
 },
-"computations/run_jones_markov_atlas_all_atoms.py": {
-"literal": 3
-},
 "computations/s5_so3_su2_u1_fiber_action.py": {
 "precision": 1
 },
@@ -7429,9 +7181,6 @@
 },
 "computations/schurweyl/ocneanu_weight_convention_d_support.py": {
 "precision": 1
-},
-"computations/shell_binding_transfer_matrix.py": {
-"literal": 4
 },
 "computations/sigma_all_evaluator.py": {
 "literal": 7
@@ -7444,9 +7193,6 @@
 },
 "computations/sigma_shell_characterization.py": {
 "precision": 1
-},
-"computations/sinh_bar_antisymmetric_partner.py": {
-"literal": 2
 },
 "computations/skein_proton_canonical.py": {
 "precision": 1
@@ -7536,9 +7282,6 @@
 "computations/substrate/whipple_gamma_constant_gridverify.py": {
 "precision": 1
 },
-"computations/substrate/whipple_observable_ratio_probe.py": {
-"literal": 5
-},
 "computations/substrate/witness_constant_staleness.py": {
 "literal": 1,
 "precision": 1
@@ -7562,21 +7305,12 @@
 "computations/sw_period_qinvolution_identification_probe.py": {
 "precision": 1
 },
-"computations/sweeps/light_isotope_sweep.py": {
-"literal": 1
-},
-"computations/sweeps/low_isotope_binding_sweep.py": {
-"literal": 21
-},
 "computations/sweeps/mass_table_bring_phi_q_h4_sweep.py": {
 "literal": 1,
 "precision": 1
 },
 "computations/sweeps/paper_six_term_isotope_sweep.py": {
 "literal": 1
-},
-"computations/t35-weak-vertex.py": {
-"literal": 5
 },
 "computations/tau_hat_n_proton_realisation.py": {
 "precision": 1
@@ -7612,7 +7346,7 @@
 "precision": 1
 },
 "computations/test_q0_migration_tolerance_triage.py": {
-"literal": 5
+"literal": 3
 },
 "computations/test_tr_m_atom_q_param.py": {
 "literal": 2
@@ -7648,18 +7382,12 @@
 "computations/tritium_h5_psd_feasibility_witness.py": {
 "literal": 7
 },
-"computations/two_filtration_bridge_small_cases.py": {
-"literal": 1
-},
 "computations/two_quark_active_set_mahler_sweep.py": {
 "grid": 4
 },
 "computations/two_quark_hopf_vs_borromean_sdp.py": {
 "grid": 4,
-"literal": 3
-},
-"computations/two_quark_volume_weighted_clean.py": {
-"literal": 3
+"literal": 2
 },
 "computations/two_row_vs_higher_row_binding_split.py": {
 "precision": 1
@@ -7671,10 +7399,7 @@
 "precision": 1
 },
 "computations/unified-mass-molecular.py": {
-"literal": 23
-},
-"computations/unified_lift.py": {
-"literal": 2
+"literal": 1
 },
 "computations/unified_low_isotope_predictor.py": {
 "literal": 4
@@ -7715,16 +7440,13 @@
 "precision": 1
 },
 "computations/whitehead_c0_tower.py": {
-"fit": 1,
-"literal": 2
+"fit": 1
 },
 "computations/whitehead_c0_tower_hi.py": {
-"fit": 1,
-"literal": 1
+"fit": 1
 },
 "computations/whitehead_c_sigma.py": {
-"fit": 1,
-"literal": 1
+"fit": 1
 },
 "computations/whitehead_c_sigma_fig8_calib.py": {
 "precision": 1
@@ -7733,7 +7455,6 @@
 "precision": 1
 },
 "computations/whitehead_c_sigma_torsion.py": {
-"literal": 1,
 "precision": 1
 },
 "computations/whitehead_factor_hi.py": {
@@ -7748,17 +7469,10 @@
 },
 "computations/whitehead_saddle.py": {
 "fit": 1,
-"literal": 1,
 "quadrature": 1
-},
-"computations/whitehead_van_der_veen.py": {
-"literal": 1
 },
 "computations/whitehead_vdv_lemma1.py": {
 "precision": 1
-},
-"computations/whitehead_volume_search.py": {
-"literal": 2
 },
 "computations/wide_isotope_window_test_probe.py": {
 "precision": 1
@@ -7789,17 +7503,11 @@
 "precision": 1,
 "rootfind": 3
 },
-"docs/audits/scripts/he4_magic_8G_provenance.py": {
-"literal": 3
-},
 "docs/audits/scripts/keystone_h3_h5_lift_block_shift.py": {
 "precision": 1
 },
 "docs/audits/scripts/keystone_qbessel_plancherel_precheck.py": {
-"literal": 6
-},
-"docs/audits/scripts/keystone_qdeform_character_robustness.py": {
-"literal": 1
+"literal": 5
 },
 "docs/audits/scripts/keystone_wlambda_C_n_closed_form.py": {
 "precision": 1
@@ -7808,13 +7516,10 @@
 "literal": 1
 },
 "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py": {
-"literal": 11
+"literal": 10
 },
 "docs/audits/scripts/mu_p_carrier_order_window_probe.py": {
 "precision": 1
-},
-"docs/audits/scripts/pyhecke_native_h3_crosscheck.py": {
-"literal": 1
 },
 "docs/audits/scripts/qbeta_action_pin_refine.py": {
 "precision": 1,
@@ -8095,8 +7800,7 @@
 "literal": 1
 },
 "crates/hecke-engine/src/bin/h9_beta.rs": {
-"float": 25,
-"literal": 5
+"float": 25
 },
 "crates/hecke-engine/src/bin/hecke.rs": {
 "float": 1
@@ -8107,7 +7811,7 @@
 },
 "crates/hecke-engine/src/bin/joint_tower_sdp.rs": {
 "float": 8,
-"literal": 15,
+"literal": 12,
 "rootfind": 1,
 "truncation": 4
 },
@@ -8155,27 +7859,27 @@
 },
 "crates/hecke-engine/src/bin/v14_irrep.rs": {
 "float": 50,
-"literal": 3
+"literal": 2
 },
 "crates/hecke-engine/src/bin/v15_molecular.rs": {
 "float": 20,
-"literal": 3
+"literal": 2
 },
 "crates/hecke-engine/src/bin/v16_tensor.rs": {
 "float": 19,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v17_allparts.rs": {
 "float": 18,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v18_pergen.rs": {
 "float": 21,
-"literal": 3
+"literal": 1
 },
 "crates/hecke-engine/src/bin/v19_nuclear_mass.rs": {
 "float": 14,
-"literal": 57
+"literal": 29
 },
 "crates/hecke-engine/src/bin/v6.rs": {
 "float": 44,
@@ -8206,7 +7910,7 @@
 },
 "crates/hecke-engine/src/gram.rs": {
 "float": 107,
-"literal": 34
+"literal": 32
 },
 "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
 "float": 8,
@@ -8221,7 +7925,7 @@
 },
 "crates/hecke-engine/src/main.rs": {
 "float": 90,
-"literal": 22
+"literal": 2
 },
 "crates/hecke-engine/src/operator_selection_lp.rs": {
 "float": 15,
@@ -8236,7 +7940,7 @@
 },
 "crates/hecke-engine/src/provenance.rs": {
 "float": 7,
-"literal": 6
+"literal": 4
 },
 "crates/hecke-engine/src/rational_round.rs": {
 "float": 9,

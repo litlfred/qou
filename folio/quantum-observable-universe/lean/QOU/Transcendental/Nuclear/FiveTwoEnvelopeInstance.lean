@@ -214,7 +214,7 @@ carries `0 < x.im`, i.e. **strictly** `sin φ > 0`, and `envelopeS_total` needs 
 derivative on `Ico 0 π`, which contains `φ = 0`. The endpoint is handled
 separately: `sin φ = 0` with `0 ≤ φ < π` forces `φ = 0`, where `x = 1` and the
 fact is `Im y > 0` outright. Dropping the `Ico` hypothesis and working on the
-open interval would have left a hole exactly at the point the transport starts
+open interval would have left a hole exactly at the point transport starts
 from. -/
 
 theorem pairIm_pos {φ : ℝ} (h : pairDisc φ < 0) : 0 < pairIm φ := by

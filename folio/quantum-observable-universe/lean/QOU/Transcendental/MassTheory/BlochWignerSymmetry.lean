@@ -53,6 +53,8 @@ Archimedean (ℂ → ℝ).
 -/
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 open Complex
 

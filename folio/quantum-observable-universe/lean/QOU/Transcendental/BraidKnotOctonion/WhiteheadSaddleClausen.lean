@@ -199,8 +199,8 @@ theorem catalanG_eq_clausen_pi_div_two :
   have hevensum : (∑' k : ℕ, g (2 * k)) = QOU.Knot.WhiteheadVC.catalanG := by
     unfold QOU.Knot.WhiteheadVC.catalanG
     exact tsum_congr heven_eq
-  have hCl : QOU.Archimedean.Cl_2 (π / 2) = ∑' k : ℕ, g k := by
-    simp only [hgdef, QOU.Archimedean.Cl_2]
+  have hCl : ClausenFunctionMathlibFiller.Cl_2 (π / 2) = ∑' k : ℕ, g k := by
+    simp only [hgdef, ClausenFunctionMathlibFiller.Cl_2]
   rw [QOU.Knot.clausen_eq_series (θ := π / 2) ⟨by linarith, by linarith⟩,
       hCl, ← hcombine, hevensum, hoddsum, add_zero]
 
