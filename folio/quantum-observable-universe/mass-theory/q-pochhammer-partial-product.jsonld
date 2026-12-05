@@ -32,7 +32,7 @@
   "defines": [
     "q-pochhammer-partial-product"
   ],
-  "leanRef": "qou:QOU.QPochhammer.partialProduct",
+  "leanRef": "qou:QPochhammer.partialProduct",
   "text": "q-pochhammer-partial-product.md",
   "leanSource": "q-pochhammer-partial-product.lean",
   "provenance": "authored"
