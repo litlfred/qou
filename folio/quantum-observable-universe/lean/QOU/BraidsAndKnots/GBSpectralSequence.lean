@@ -21,7 +21,9 @@ not preserved by the Hochschild differential at `n = 3`.
 `GBSpectralSequenceCollapsesAtE2` is likewise abstract. For the
 length-filtered Hochschild sequence it does **not** describe `H₃`: there
 `d₄ ≠ 0` and the sequence stabilises at `E₅`
-(`computations/probes/gb_spectral_sequence_h3_probe.py`, exact).
+(`computations/probes/gb_spectral_sequence_h3_probe.py`, exact). The
+degree-one row at `n = 3` (`d₂`, `d₄ ≠ 0`, `E₅ = E_∞`) is proved in
+`QOU.BraidKnot.LengthSpectralSequence.H3.h3_degree_one_row`.
 -/
 
 namespace QOU.BraidKnot
@@ -109,7 +111,8 @@ class GBSpectralSequenceCollapsesAtE2 (R : Type u) [CommRing R]
     $H_n(q)$ the collapse is false: $d_2 \neq 0$ for $n = 2, 3, 4$,
     where the sequence stabilises at $E_3$, $E_5$, $E_7$ respectively
     (exact over $\mathbb{Q}(q)$; $n = 2$ formalised in
-    `LengthSpectralSequence.hecke2_lengthDerivation_no_lift`). What
+    `LengthSpectralSequence.hecke2_lengthDerivation_no_lift`, the degree-one
+    row at $n = 3$ in `LengthSpectralSequence.H3.h3_degree_one_row`). What
     does hold unconditionally is finite convergence, $E_r = E_\infty$
     for $r > (k+2)N$. $E_\infty$ carries no jet data: in degree 0 it
     is the centre ($p(n)$ classes, fixed by Wedderburn), and in
