@@ -67,7 +67,7 @@ Both preregistered predictions fail, as expected. The model puts 8Be bound by 4.
 ## Tests and Lean
 
 * New test enabled and run: alpha-multiple differences in the production binding, fails (below).
-* New Lean statement: not written. No Lean toolchain is installed in this container and a restore is about 1.8 GB; an unverified Lean file is not committed. `Δ² = 1` on the 2-dimensional Hecke block would be a small `ring` lemma over a commutative ring.
+* New Lean statement: written. `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HalfTwistTwoDimBlock.lean` proves, over any field with `q ≠ 0` and `q² + 1 ≠ 0`, that the explicit 2-dimensional block satisfies the Hecke and braid relations and that the half-twist σ₀σ₁σ₀ has Δ² = 1, trace 0 and determinant −1. Verified with `lean -DautoImplicit=false -s 65536` against the restored cache, exit 0, no warnings; `#print axioms` on the five main theorems shows only `propext`, `Classical.choice`, `Quot.sound`; no `sorry`. The `lake build` was not run (it evicts the restored cache).
 * No empirical value enters any proof; the AME ratios above are comparison data only.
 
 ## Not done
