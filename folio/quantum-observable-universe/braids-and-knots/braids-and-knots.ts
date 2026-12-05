@@ -133,6 +133,7 @@ export default chapter({
             "substrate-massive-regime",
             "tl-is-the-xxz-chain",
             "exclusion-forces-convention-d",
+            "stationary-measure-is-pivotal-trace",
             "chi-sym-alt-closed-form",
           ],
         }),
