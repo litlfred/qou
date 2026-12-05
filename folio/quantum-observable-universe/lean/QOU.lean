@@ -55,6 +55,8 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.LogCutOrder
+import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.FHWExponentWindowAlgebra
 import QOU.Core.IntraOrderingInvarianceConfinement
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
