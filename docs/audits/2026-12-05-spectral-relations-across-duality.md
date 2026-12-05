@@ -89,8 +89,11 @@ U_q(sl₂)-module M (any commutative ring, q a unit):
 3. `jm_casimir_every_n`: telescoping over the tower V^{⊗n} gives
    (q² − 1)J + (1 + q⁻²) = q^{n−1}C for every n, with no hypothesis. This was `jm_casimir_operator`,
    previously derived from the assumed `TwoRowJimboData`.
-4. `jimboOfCasimirSpectrum` / `jimboTower`: over a field with q of infinite order, Lagrange
-   idempotents in C build `TwoRowJimboData` for every n. The JM field `J_eq` is now proved.
+4. `jimboOfCasimirSpectrum` / `jimboTower`: over any commutative ring where q² − 1 and the
+   differences of Casimir eigenvalues are units (a field with q of infinite order is one case),
+   Lagrange idempotents in C build `TwoRowJimboData` for every n. The JM field `J_eq` is now
+   proved. The Lagrange basis is hand-built over the ring (`eq_zero_of_eval_nodes`,
+   `sum_lagBasis`), so no `Field` enters.
 
 The one remaining input is the Casimir minimal polynomial on V^{⊗n}:
 ∏_k (C − cas(n − 2k)) = 0 (`hnod`). The naive induction from Q(C′, c) = C′² − [2]cC′ + c² + h² fails
