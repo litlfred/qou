@@ -456,7 +456,7 @@
   "QOU/Transcendental/MassTheory/LobachevskyDerivativeAnalytic.lean": 3,
   "QOU/Transcendental/MassTheory/LogEnergyUniqueness.lean": 2,
   "QOU/Transcendental/MassTheory/MTower/ColourFidelityReal.lean": 13,
-  "QOU/Transcendental/MassTheory/MTower/ContactSpectralFunctionalReal.lean": 8,
+  "QOU/Transcendental/MassTheory/MTower/ContactSpectralFunctionalReal.lean": 4,
   "QOU/Transcendental/MassTheory/MTower/FaceTermsReal.lean": 1,
   "QOU/Transcendental/MassTheory/MTower/InversionDual.lean": 1,
   "QOU/Transcendental/MassTheory/MTower/KenyonChainKronReal.lean": 10,
