@@ -46,3 +46,17 @@ Preregistration [`PREREGISTRATION_INTERFACE.md`](../../computations/probes/facet
 **I1 held (the model fails): a linear facet-capacitor network does not reproduce the 0.9 % interface-twist drop.** With the twist scaling one facet's capacitance by f = 1.793449 (open path), the closed triangle gives (2f+1)/3 = 1.52897, a **14.75 %** drop against the observed 0.879 % (1.777686/1.793449). So the interface effect is about 17 times smaller than any linear network with equal facets allows; the same conclusion as S2 for the closing letter. The intra-node twist is context independent in the capacitor picture by construction (series factor on a node), matching the constant 1.440435, but that is not a test. Reading: the walk's cycle effect is a ~1 % perturbation of a clamped-potential (Markov) quantity, not network sharing.
 
 **Owner note 21:06Z: "positive real q not 1 gives direction."** This corrects my E1 wording. Evenness of ½Q²/C under Q → −Q only excludes a direction from the *sign of the transferred charge*. The orientation label (σ versus σ⁻¹) enters through the capacitance itself: S3 gives share(σ⁻¹) − share(σ) = −h with h = q − 1/q, which is odd under q → 1/q and vanishes at q = 1 (z_D(1) = ½ for both). So for real q > 1 the facet has an orientation-odd part C_± = C̄ ± h/2 (in the share units of the walk), and E_± = Q²/2C_± differ at first order in ln q (h ≈ 2 ln q). That is the same asymmetry PR 12145 found as T-S1 (backward letters cheaper at z_D, tie exactly under bar-symmetrisation). Consistent, and it means "forward-only" is a statement about the sign of h, not about anything a capacitor adds. Not tested here: a q → 1 scan of the PR 12145 search (their code fixes q = q₀); that would show the A⁺/A⁻ gap closing linearly in h.
+
+## Addendum 3: can epsilon and g be derived? (owner question, 2026-12-05)
+
+Preregistration: `computations/probes/facet_capacitor/PREREGISTRATION_EPS_G.md` (written before the run). Probe and output: `eps_g_probe.py`, `eps_g_probe.out.txt`.
+
+**Literature first.** Parallel-plate capacitance is textbook (C = epsilon A / g). The corpus neither defines a permittivity nor a facet gap; the two Planck lengths it carries (q/(q-1) = 10.09 and sqrt(q)(q-1) = 0.116, from the E0 audit) are both unrelated to a facet gap.
+
+**S1 verified (sympy).** Under (epsilon, g) -> (s epsilon, s g): C and U at fixed V are invariant, the force at fixed V and at fixed Q both scale as 1/s. So transfer depends on epsilon/g only; a force needs one more datum, a unit of potential or charge.
+
+**S2: no derivation, and the free datum is one number.** Fixing a unit charge energy is a premise, not a derivation: P1 (Q^2/2C = E0) gives epsilon a E0 = 0.7071 (tet-oct) / 0.4714 (tet-tet); P2 (Q^2/2C = h E0) gives 3.382 / 2.255. Against 12 corpus candidates (1, q, 1/q, q-1, hbar_q, hbar_q^2, h, 1/2, z_D, q(q-1), 1/(q(q-1)), [2]) there are 4 x 12 = 48 trials and 0 hits within 1 %. The values of P1 are algebraic by construction (1/sqrt2, sqrt2/3), so a match would have been a coincidence.
+
+**S3.** g enters the remark only through ln(1/delta) in the wedge. No corpus length fixes delta; the two Planck lengths were not tried further, since no target exists that would test them.
+
+**Verdict.** epsilon/g and the charge unit are free data, fixable only by a named premise (a unit-charge energy in units of U-1). The remark must say so and may not call them derived. Open item: bean for deriving them; premise candidates P1/P2 stay Readings.
