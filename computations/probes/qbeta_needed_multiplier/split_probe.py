@@ -9,6 +9,5 @@ eps = (x-1)*P/(3*q**7)
 E00 = me/(q*(q-1)); R = T/(abs(eps)*E00)
 flow = (x-1)*x**3*(x-1)**3/(3*q**7); main = (x-1)*(4*x**3-3*x**2+3*x-1)/(3*q**7)
 out = dict(R=str(R), eps_per_state=str(eps), flow_part=str(flow), main_part=str(main), flow_share=str(flow/abs(eps)),
-           dimW_needed=str(3/R), q_power_needed=str(mp.log(1/R)/mp.log(q)),
-           main_poly_needed=str(R*(4*x**3-3*x**2+3*x-1)-(x**3*(x-1)**3)*0))
+           dimW_needed=str(3/R), q_power_needed=str(mp.log(1/R)/mp.log(q)))
 json.dump(out, open(pathlib.Path(__file__).with_name('split_result.json'), 'w'), indent=1); print(json.dumps(out, indent=1))
