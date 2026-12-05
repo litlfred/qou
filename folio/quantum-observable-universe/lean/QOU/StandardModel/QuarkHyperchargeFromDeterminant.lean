@@ -244,4 +244,26 @@ theorem nucleon_charges {yV yW h : K} [hin : HyperchargeInputs yV yW h] :
   · exact Or.inl ⟨by linear_combination hi + hrel, by linear_combination -hi + hrel⟩
   · exact Or.inr ⟨by linear_combination -hi + hrel, by linear_combination hi + hrel⟩
 
+/-! ## The neutral-lepton input is exactly `6 yQ = ± 1` -/
+
+/-- **Converse of `six_yQ_eq_pm`:** with a trivialised determinant and `2 h = 1`, `L` has a neutral
+member iff `6 yQ = ± 1`. Under the normalisation `n = 30 Y_Q` of `HyperchargeWittClass`, `6 yQ = ± 1`
+is `n = ± 5`, which `HyperchargeWittClass.glue_iff` shows is the isotropy of the diagonal `ℤ/6` at
+U(1) level one. So "one neutral lepton" and "the `ℤ/6` glue at level one" are one input. -/
+theorem neutral_lepton_iff_six_yQ [IsDomain K] {yV yW h : K} (hdet : detCharge yV yW = 0)
+    (hh : 2 * h = 1) :
+    (∃ i, leptonCharge yV yW h i = 0) ↔ (6 * yQ yV yW = 1 ∨ 6 * yQ yV yW = -1) := by
+  constructor
+  · intro hn
+    haveI : HyperchargeInputs yV yW h := ⟨hdet, hh, hn⟩
+    exact six_yQ_eq_pm (h := h)
+  · have hrel := yL_eq_neg_three_yQ hdet
+    rintro (h6 | h6)
+    · refine ⟨0, ?_⟩
+      simp only [leptonCharge, Matrix.cons_val_zero]
+      linear_combination hrel - h * h6 + 3 * yQ yV yW * hh
+    · refine ⟨1, ?_⟩
+      simp only [leptonCharge, Matrix.cons_val_one, Matrix.cons_val_zero]
+      linear_combination hrel - h * h6 + 3 * yQ yV yW * hh
+
 end QOU.StandardModel.QuarkHyperchargeFromDeterminant
