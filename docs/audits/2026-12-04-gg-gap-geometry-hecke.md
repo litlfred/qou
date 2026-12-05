@@ -189,3 +189,23 @@ At one fixed κ the scalars are ℂ, so a ring map with q ↦ 1 lands in the zer
 What it does not do: the shadow is the trivial character at q = 1, not the Picard–Lefschetz
 transposition (as for `LaurentHeckeMonodromy`). Aether = KZ stays a named choice; nothing is
 wired; q₀ untouched. Axioms: propext, Classical.choice, Quot.sound.
+
+### 4a. The transposition shadow
+
+`BraidKnotOctonion/JimboImageTowerPermShadow.lean` gives a second shadow of the same R-tower, with
+`εP : AR →ₐ[R] A1`, where A1 is the Jimbo image tower at q = 1 over ℚ. That tower is the permutation
+action of S_{n+1} on (ℚ²)^{⊗(n+1)}.
+
+- **What εP does:** level n sends ρ_n(x) to the image of x at q = 1. This is well defined because
+  Jimbo's action over R itself, `jR`, determines both. The levels are glued by
+  `Subalgebra.iSupLift`.
+- **The theorems:**
+  - `εP_g`: εP(g_n) is the generator of A1.
+  - `gA1_matrix`: at level n+1 that generator is the flip of tensor factors n and n+1 (`rCheck_one`).
+  - `εP_g_sq`: εP(g_n)² = 1.
+  - `εP_g_ne_one`: εP(g_n) ≠ 1, because its trace is z(1) = 1/2 while tr 1 = 1.
+  - So each generator's shadow is a transposition, not the trivial character.
+- **Use in the KZ files:** `kzFamilyInstance` and `heckeMonodromy_family` now take any shadow ε
+  over q ↦ 1, and both εAR and εP qualify.
+- **Not proved:** that the colour-cubic monodromy is this transposition is still the measured
+  probe fact. Nothing is wired.
