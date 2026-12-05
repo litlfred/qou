@@ -489,3 +489,9 @@ Owner card "Build the action via 2I". On the H^0(B,K) cone the reflection c acts
 Odd permutations reverse the cone orientation instead (det = sgn, all 120 checked).
 Scope-(a) negative: the cone chirality cannot see c. Open: the value of the sign bit; a
 cone with non-central c is not excluded. Keep this bean open.
+
+## 2026-12-05 — u and d words (PR #11730)
+Owner card "Derive separate u and d words". Current dictionary: no separate words; u, d share
+the generation-k B3 strand word, differ by K = q^{2T3}. Under word x weight masses,
+det M_u det M_d = (prod m_k)^2 (a square), so arg det M = 0 over an ordered ring (qou-3aii).
+Gap: no generation-3 up-type row in Table 4; without it the sign is not forced.
