@@ -40,6 +40,10 @@ absorbed into `φ m`, so no separate gauge field is needed.
 
 ## What this does NOT do
 
+* **It cannot have an instance at level `m ≥ 2`**: `φ m` is defined on all of `A`, so it is a
+  finite-dimensional representation of `H_∞(q)`, which at generic `q` is a sum of characters and
+  makes the KZ monodromies commute. `KZMonodromyTowerLevel` is the level-wise repair
+  (`KZMonodromyTowerLevel.ofGlobal` maps this class into it).
 * It gives **no instance**. An instance needs a tower `A` that embeds in the KZ monodromy algebras
   of all levels, and it needs the substrate ("aether") connection to *be* this KZ connection. The
   second is the open content of beans `qou-d0qq` (P1–P3 for the aether connection, triple-collision
@@ -58,7 +62,7 @@ over `ℂ`, where the connection lives.
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl
 open Complex
 

@@ -378,7 +378,7 @@ fn main() {
     let q: f64 = hecke_engine::gram::Q_0;
     let engine = HeckeEngine::new(q);
 
-    let q_neutron_mev = 0.78233341_f64;  // Q(n→p e⁻ ν̄) CODATA 2022
+    let q_neutron_mev = 0.78233355931_f64;  // Q(n→p e⁻ ν̄) = m_n − m_p − m_e, CODATA 2022 (was 0.78233341, the 2018 value labelled 2022)
 
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║  H₉(q) BORROMEAN β-DECAY OF ³H AT QUARK LEVEL             ║");

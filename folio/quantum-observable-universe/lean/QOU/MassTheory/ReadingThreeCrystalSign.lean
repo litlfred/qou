@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.MassTheory.ReadingThreeChebyshevPeriod
 import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.IntervalCases
@@ -30,20 +30,21 @@ They do not tropicalise from `q = 0` leading terms. The companion probe
 `q = 0` and `q = ∞` leading-term readings give the same 27 states (`k` even, `m = (2,2)`), which
 exclude both ILP optima; the `q = 1` reading gives 72 states; `q₀` gives the 40 of the audit.
 
-Over a generic linearly ordered field `K`; no `sorry`, no axiom, no measured value.
+Over a generic strictly ordered commutative ring `K` (`q⁻¹ = Ring.inverse q`, `q` a unit); no `sorry`, no axiom, no measured value.
 -/
 
 namespace QOU.MassTheory.ReadingThreeCrystalSign
 
 open QOU.MassTheory.ReadingThreeChebyshev
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `s = q² − 1 + q⁻² = 1 + (q − q⁻¹)²`: `s ≥ 1`, `s = 1` iff `q = ±1`, and `s ≥ 2` iff
 `|q − q⁻¹| ≥ 1`. -/
-theorem s_eq (q : K) (hq : q ≠ 0) : q ^ 2 - 1 + q⁻¹ ^ 2 = 1 + (q - q⁻¹) ^ 2 := by
-  field_simp; ring
+theorem s_eq (q : K) (hq : IsUnit q) :
+    q ^ 2 - 1 + Ring.inverse q ^ 2 = 1 + (q - Ring.inverse q) ^ 2 := by
+  linear_combination 2 * Ring.mul_inverse_cancel q hq
 
 /-- **`q = 1` reading: `0 ≤ c_k(1) ↔ 3 ∣ k`.** -/
 theorem cheb_at_one_nonneg_iff (k : ℕ) : 0 ≤ cheb (1 : K) k ↔ 3 ∣ k := by

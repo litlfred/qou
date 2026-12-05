@@ -1,0 +1,26 @@
+q0 = 1.109978582751380807591669   [2]_q = 2.0108968667071222998   [2]_q/2 - 1 = 0.00544843
+
+baseline  mu1 = 1/(8 pi)
+  H = 0.0800110440961107  c2 = 0.000877818935977
+  1/alpha = 137.0359991736957606848707
+  shift vs baseline = 0.0 (0.0 ppb)
+  [comparison only] 1/alpha - CODATA = -3.30424e-9 (-0.024112 ppb)
+
+variant   mu1 = 1/(4 pi [2]_q)
+  H = 0.0795774715459477  c2 = 0.000868331071258
+  1/alpha = 137.0359960102812602720792
+  shift vs baseline = -3.16341e-6 (-23.085 ppb)
+  [comparison only] 1/alpha - CODATA = -3.16672e-6 (-23.109 ppb)
+
+corpus q-heat (dt = q^-2 Lap)  mu1 = q^2/(8 pi)
+  H = 0.0985778032390583  c2 = 0.00133248810662
+  1/alpha = 137.0361346421715917695335
+  shift vs baseline = 0.000135468 (988.56 ppb)
+  [comparison only] 1/alpha - CODATA = 0.000135465 (988.54 ppb)
+
+mixed Reeb x horizontal plane  mu1 = q/(8 pi)
+  H = 0.0888105453302592  c2 = 0.00108151897438
+  1/alpha = 137.0360633768223767850374
+  shift vs baseline = 6.42031e-5 (468.51 ppb)
+  [comparison only] 1/alpha - CODATA = 6.41998e-5 (468.49 ppb)
+

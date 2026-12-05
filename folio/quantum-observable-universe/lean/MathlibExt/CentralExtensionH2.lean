@@ -42,7 +42,7 @@ group-level (single-object groupoid) case.
 
 -- Ref: [yekutieli2010] Def 4.15, Thm 4.17 (group-level case)
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 section H2
 
@@ -154,4 +154,4 @@ theorem obstructionClass_eq_one_iff :
 
 end Obstruction
 
-end QOU.CentralExtension
+end CentralExtension

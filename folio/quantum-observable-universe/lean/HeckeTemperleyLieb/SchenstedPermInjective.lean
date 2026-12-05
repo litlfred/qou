@@ -29,7 +29,8 @@ Injectivity only. Surjectivity — the genuinely remaining half — and the card
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open Equiv (Perm)
 
@@ -64,4 +65,4 @@ theorem insertWordRec_wordOfPerm_ne {n : ℕ} {σ τ : Perm (Fin n)} (hne : σ �
     insertWordRec (wordOfPerm σ) ≠ insertWordRec (wordOfPerm τ) :=
   fun h => hne (insertWordRec_wordOfPerm_injective h)
 
-end QOU.Mathlib.Schensted
+end Schensted

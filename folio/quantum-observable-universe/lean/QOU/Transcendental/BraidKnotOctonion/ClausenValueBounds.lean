@@ -21,6 +21,8 @@
 
   -- Ref: [thurston1978] The geometry and topology of three-manifolds
   -- Ref: [zagier1986] DOI 10.1007/BFb0084581
+
+Archimedean step: T2 `abs_Cl_2_pi_div_three_sub_le` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import Mathlib.Analysis.PSeries
@@ -36,7 +38,7 @@ noncomputable def cl2Term (k : ℕ) : ℝ :=
   Real.sin (((k : ℝ) + 1) * (π / 3)) / ((k : ℝ) + 1) ^ 2
 
 theorem cl2_pi3_eq_tsum :
-    QOU.Archimedean.Cl_2 (π / 3) = ∑' k, cl2Term k := rfl
+    ClausenFunctionMathlibFiller.Cl_2 (π / 3) = ∑' k, cl2Term k := rfl
 
 /-- Shifted inverse squares are summable. -/
 theorem summable_one_div_add_one_sq :
@@ -193,7 +195,7 @@ theorem sqrt_three_lt : Real.sqrt 3 < (17320509 : ℝ) / 10 ^ 7 := by
 /-- **Certified bound on the Clausen value.** The exact rational-times-`√3`
     24-term partial sum approximates `Cl₂(π/3)` within `1/24`. -/
 theorem abs_Cl_2_pi_div_three_sub_le :
-    |QOU.Archimedean.Cl_2 (π / 3)
+    |ClausenFunctionMathlibFiller.Cl_2 (π / 3)
       - (414173156523019011 / 707846096282124800 : ℝ) * Real.sqrt 3|
       ≤ 1 / 24 := by
   have hsplit := summable_cl2Term.sum_add_tsum_nat_add 24
@@ -213,7 +215,7 @@ theorem abs_VOL_4_1_sub_decimal_lt :
   have h2 := sqrt_three_lt
   rw [abs_le] at h
   have hV : FigureEightVolume.VOL_4_1
-      = 2 * QOU.Archimedean.Cl_2 (π / 3) := rfl
+      = 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) := rfl
   have hD : FigureEightVolume.VOL_4_1_decimal
       = (2029883212819307250042405108549 : ℝ) / 10 ^ 30 := rfl
   rw [hV, hD, abs_lt]

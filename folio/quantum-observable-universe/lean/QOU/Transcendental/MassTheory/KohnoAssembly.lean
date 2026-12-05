@@ -15,14 +15,14 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 This file assembles the rigidity route of docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md
 §5 into one theorem, **with no hypotheses**. Gap 1 of §5.1 (the Hecke quadratic for the KZ
-generator) is `QOU.Mass.KZHolonomy.LocalMonodromy.kzBraidRep_sigma_isHeckeQuad`; gaps 2 and 3
+generator) is `KZHolonomy.LocalMonodromy.kzBraidRep_sigma_isHeckeQuad`; gaps 2 and 3
 (continuity of the Wedderburn matrix units through `q = 1`, and the base point) are
 `QOU.SchurWeyl.JMProjectorContinuity`. `kz_conj_jimbo` is first proved conditionally on the
 quadratic (`KZQuad`), and `kzQuad_holds` then discharges it.
 
 ## Conventions (checked against the source, not assumed)
 
-* The KZ representation is `QOU.Mass.KZHolonomy.kzBraidRep ρ κ c`, built from the transport of
+* The KZ representation is `KZHolonomy.kzBraidRep ρ κ c`, built from the transport of
   the KZ form with coupling `κ`; its generator, rescaled by `s = e^{2πiκc}`, satisfies the Hecke
   quadratic with **`q = e^{2πiκ}`** (`KZTwoStrandHecke`). Note `2πiκ`, not `iπκ`: with the
   corpus's normalisation of `kzForm`, the coupling of the real pin `q₀` is
@@ -81,7 +81,7 @@ namespace QOU.Mass.KohnoAssembly
 
 open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
 open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
-open QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 
 /-! ## The Jimbo generator as a function of `q` -/
@@ -452,7 +452,7 @@ theorem kz_conj_jimbo_σ (c : ℂ) {L : ℝ} (H1 : ∀ t ∈ Icc (0 : ℝ) L, KZ
 
 /-! ## Discharging H1: gap 1 is closed
 
-`QOU.Mass.KZHolonomy.kzBraidRep_sigma_isHeckeQuad` (local monodromy, `LocalMonodromy.lean`)
+`KZHolonomy.kzBraidRep_sigma_isHeckeQuad` (local monodromy, `LocalMonodromy.lean`)
 proves the Hecke quadratic for every generator, every `ρ`, every `κ, c`, on `≥ 2` strands. -/
 
 /-- **H1 holds unconditionally.** -/

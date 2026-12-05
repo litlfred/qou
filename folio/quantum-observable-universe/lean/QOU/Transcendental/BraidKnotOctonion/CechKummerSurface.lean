@@ -45,7 +45,7 @@ universe w' w v u
 
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 variable {C : Type u} [Category.{v} C]
 
@@ -114,10 +114,10 @@ theorem CechH2.map_one (𝒰 : Cover.{w'} X) (h𝒰 : Cov 𝒰) :
 
 end ColimitMap
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CechGerbe
 
@@ -208,4 +208,4 @@ theorem bring_kummer_trivial_iff [D : KummerSurfaceData X n Cov]
   rw [kummer_class_trivial_iff n 𝒰 h𝒰 γ ξ hξ (-6) hχ, dvd_neg]
   exact_mod_cast Iff.rfl
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

@@ -57,7 +57,9 @@ generator-for-generator, and the separation is inherited from
 parameter `h = q - q⁻¹`.  The generic-`R`, generic-`h` case is **not** settled
 here and the commutativity argument above says why it is not merely unproved:
 any separator for it must be non-commutative, and `HeckeTowerWitness` has no
-non-commutative model at generic `h`.
+non-commutative model at generic `h`. **Update (2026-12-04, bean `qou-styr`):** one now exists,
+the coset representation in `HeckeTowerGenericStrict`, and `twH_lt_succ_generic` proves strict
+growth for every nontrivial commutative ring and every `h`.
 -/
 
 namespace QOU.SchurWeyl.HeckeTowerWitnessStrict

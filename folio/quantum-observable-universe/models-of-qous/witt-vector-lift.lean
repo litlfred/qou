@@ -5,7 +5,7 @@ import QOU.LiftingDescent.FormalGroupLaw
 
 Content sibling for `def:witt-vector-lift`. A lift of a formal group law `H` over `S` along a
 ring map `φ : R →+* S` is a formal group law `G` over `R` whose reduction along `φ` is `H`
-(`QOU.FormalGroups.FormalGroupLaw.IsLift`). The Witt vector lift is the case
+(`FormalGroups.FormalGroupLaw.IsLift`). The Witt vector lift is the case
 `φ : W(k) → k`, the reduction of the Witt vectors of a perfect field `k` of characteristic
 `p` to `k`. Mathlib's Witt vectors are not in the olean cone used here, so the declaration is
 stated for a general `φ`.
@@ -22,7 +22,7 @@ constructs no lift.
 
 namespace QOU
 
-open QOU.FormalGroups
+open _root_.FormalGroups
 
 /-- A lift of the formal group law `H` over `S` along `φ : R →+* S`. With `φ : W(k) → k` this
 is a Witt vector lift. -/

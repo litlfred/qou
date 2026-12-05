@@ -38,8 +38,7 @@ for lam in b.base.two_row(N):
     order = [pos[tuple(r)] for r in b.base.tableau_rows(lam)]
     dx[lam] = [P[T].get(T, 0) for T in order]
     for k, Kword in enumerate(Kw):
-        Kc = nb.sparse_word_gt(F, lam2, Kword)
-        dg = [mp.fsum(P[j].get(T, 0) * v for j, v in Kc[T].items()) for T in range(len(P))]
+        dg, _err = nb.prefix_word_diagonal_fixed(F, lam2, P, Kword)  # fixed-point engine (PR 11673), error <= 2e-72
         diags[k][lam] = [dg[T] for T in order]
     nb._GTC.clear()
 

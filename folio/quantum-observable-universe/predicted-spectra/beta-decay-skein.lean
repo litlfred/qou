@@ -127,7 +127,8 @@ def BetaMinusDecay.Q_q (d : BetaMinusDecay) : ℝ :=
 /-- A beta-plus decay: conjugate T̄_{3,5} insertion at the converting u-quark.
     Mirror of β⁻ under q ↔ q⁻¹.
 
-    Produces: daughter nucleus + positron e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹ + neutrino K_{0_1}. -/
+    Produces: daughter nucleus + positron e⁺ (the electron word σ₀σ₁σ₀ with dual strand
+    weights, Route A 2026-12-05) + neutrino K_{0_1}. -/
 -- Ref: [leitner2026] §6/beta-decay-skein, §6/force-knot-identification
 structure BetaPlusDecay where
   /-- The parent nucleus. -/
@@ -140,7 +141,7 @@ structure BetaPlusDecay where
   p_dec : daughter.p = parent.p - 1
   /-- The daughter has one more neutron. -/
   n_inc : daughter.n = parent.n + 1
-  /-- The positron mass (e⁺ = σ₀⁻¹σ₁⁻¹σ₀⁻¹); same as electron mass. -/
+  /-- The positron mass; same as the electron mass, since the positron keeps the electron word. -/
   m_e : ℝ
   m_e_pos : 0 < m_e
 

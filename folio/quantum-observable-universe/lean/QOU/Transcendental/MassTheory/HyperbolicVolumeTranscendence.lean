@@ -46,6 +46,7 @@ to algebraic independence of hyperbolic volumes:
 open QOU.KnotTheory QOU.KnotRegistry
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 /-! ## §0  Catalan's constant (used in `vol_B3 := 8 · G`)
 

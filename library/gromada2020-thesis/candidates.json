@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "gromada2020-thesis",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/dis.pdf",
+  "sha256": "2543fcc3e2663b6c6c586dde1a2781265b0781754855870b1913147f64407261"
+ },
+ "provenance": {
+  "title": "Compact matrix quantum groups and their representation categories",
+  "year": 2020
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}
