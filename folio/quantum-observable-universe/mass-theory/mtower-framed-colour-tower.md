@@ -1,4 +1,4 @@
-*Let $J^{\mathrm{fr}}_k(x) = [2]_q^{\,k\,n}\,W_k(x)$ be the blackboard-framed spin-$k/2$ quantum trace of the closure of $x \in B_n$ at convention D \cite{reshetikhin-turaev1990}, and let $\theta_k = q^{k(k+1)}$. At colour $k = 1$: if $X$ lies below a cut, the bond letter $l = a\,s + b\,s'$ (with $\tau(s) = z$, $\tau(s') = \bar z$) times the upper piece $Y$ lies above it, and the trace factorises across the cut, then*
+*Let $J^{\mathrm{fr}}_k(x) = [2]_q^{\,k\,n}\,W_k(x)$ be the blackboard-framed spin-$k/2$ quantum trace of the closure of $x \in B_n$ at the canonical Markov parameter $z = q^3/(q^2+1)$ \cite{reshetikhin-turaev1990}, and let $\theta_k = q^{k(k+1)}$. At colour $k = 1$: if $X$ lies below a cut, the bond letter $l = a\,s + b\,s'$ (with $\tau(s) = z$, $\tau(s') = \bar z$) times the upper piece $Y$ lies above it, and the trace factorises across the cut, then*
 
 $$
   J^{\mathrm{fr}}_1(X\,l\,Y) = J^{\mathrm{fr}}_1(X)\,J^{\mathrm{fr}}_1(Y)\,\frac{\beta_1}{[2]_q},

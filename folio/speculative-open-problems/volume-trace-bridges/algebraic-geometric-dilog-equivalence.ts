@@ -9,9 +9,9 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:dilogarithm-archimedean-limit",
-    "conj:binding-qbeta-complex-volume",
-    "prop:phi-b-unitary-bar-odd",
+    "quantum-observable-universe:conj:dilogarithm-archimedean-limit",
+    "quantum-observable-universe:conj:binding-qbeta-complex-volume",
+    "quantum-observable-universe:prop:phi-b-unitary-bar-odd",
   ],
   cites: [
     "kashaev1997",

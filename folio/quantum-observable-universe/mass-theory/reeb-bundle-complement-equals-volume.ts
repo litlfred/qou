@@ -17,10 +17,8 @@ export default conjecture({
     "mass-volume",
     "markov-trace",
   ],
-  foreshadows: ["conj:mass-volume-factorization"],
   uses: [
     "prop:six-canonical-knot-operators",
-    "conj:mass-volume-factorization",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:mass-volume-factorization` (owner: propagation runs both ways). The statement is conditional on it and is not proved; the Lean `ReebBundleComplementEqualsVolume` is the identity as a predicate, not a theorem taking `MassVolumeFactorization` as a hypothesis. Flip back when `conj:mass-volume-factorization` is proved." },

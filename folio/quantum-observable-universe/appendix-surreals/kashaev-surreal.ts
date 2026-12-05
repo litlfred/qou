@@ -18,7 +18,7 @@ export default conjecture({
     "asymptotics",
   ],
   uses: [
-    "rem:kashaev-volume-density",
+    "speculative-open-problems:rem:kashaev-volume-density",
     "conj:kashaev-volume-conjecture",
     "def:surreal-blowup-calculus",
     "def:ecalle-borel-resummation",

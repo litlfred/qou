@@ -1,31 +1,27 @@
-> **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used
-> below is the structurally-wrong leading-order ansatz; the operator-valued
-> form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md));
-> the canonical replacement is the operator-valued $A^\lambda_{\mu, \nu}(I)$
-> graded expansion [graded expansion of $\rho_K$](rho-k-graded-expansion.md).
+*Speculative.* This block is stated with the scalar density $\rho_q = 1/\hbar_q^{2}$, the leading-order ansatz of the main monograph. There the mass is carried by the operator-valued [mass endomorphism tower](quantum-observable-universe:conj:mass-endomorphism-tower) and the graded expansion of [$\rho_K$](quantum-observable-universe:prop:rho-k-graded-expansion). The identification below is kept as a speculation.
 
-**Conjecture (Algebraic-geometric dilogarithm equivalence) (conditional on [shared-denominator cusp holonomy](#conj:shared-denominator-cusp-holonomy)).**
+**Conjecture (Algebraic-geometric dilogarithm equivalence) (conditional on [shared-denominator cusp holonomy](quantum-observable-universe:conj:shared-denominator-cusp-holonomy)).**
 *The categorical Markov trace of the nonabelian multiplicative integral
 over a lifted transient crossing
-([mass identity](#def:mass-identity))
+([mass identity](quantum-observable-universe:def:mass-identity))
 evaluates algebraically to a rational function in $\mathbb{Z}[q^{1/2},
 q^{-1/2}, x]$ governed by the $q$-Pochhammer partial product
 $\Phi_n(x; q) = \prod_{k=0}^{n-1}(1 - x q^k)^{-1}$
-([q-Pochhammer partial product](#def:q-pochhammer-partial-product)).
+([q-Pochhammer partial product](quantum-observable-universe:def:q-pochhammer-partial-product)).
 Under the Archimedean realization $\tau_{\mathrm{arch}}$
-([archimedean realization functor](#def:archimedean-realization-functor)):*
+([archimedean realization functor](quantum-observable-universe:def:archimedean-realization-functor)):*
 
 1. *(**Pole-to-cusp bijection.**) The roots
    $\{x = q^{-k} : k = 0, \dots, n-1\}$ of the denominator
    $(x; q)_n$ are in bijection with the $n$ ideal tetrahedra of a
    hyperbolic triangulation of the $\Phi_q$-piece $K_S$ of the lifted
    transient crossing
-   ([Φ$_q$-piece](#def:phi-q-piece)), the root of index $k$ labelling
+   ([Φ$_q$-piece](quantum-observable-universe:def:phi-q-piece)), the root of index $k$ labelling
    the tetrahedron whose shape parameter it seeds.*
 
 2. *(**Asymptotic Bloch–Wigner.**) The asymptotic of the partial
    product under Faddeev's scaling
-   ([Archimedean limit](#conj:dilogarithm-archimedean-limit))
+   ([Archimedean limit](quantum-observable-universe:conj:dilogarithm-archimedean-limit))
    recovers the Bloch–Wigner dilogarithm $D(z)$ at the matched shape
    parameter, so*
 
@@ -72,14 +68,14 @@ figure-eight $4_1$ these disagree: the triangulation has **2** tetrahedra and
 clause (1) fixes the geometric *object* the roots label without fixing the
 *count*, and no clause here should be read as asserting that the Hecke depth
 equals the tetrahedron count — that identification is asserted in
-[thurston-relaxation](#sec:thurston-relaxation) as the "GB-PL bijection" and
+[thurston-relaxation](quantum-observable-universe:sec:thurston-relaxation) as the "GB-PL bijection" and
 is not established here.
 
 ## Relation to the structural form of Kashaev
 
 The conjecture is the **QOU-native, partial-product** form of the
 Kashaev–Murakami–Murakami theorem
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)).
+([Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)).
 Kashaev–MM pass through the colored Jones polynomial at roots of
 unity; the present conjecture passes through the **explicit shared
 denominator**:
@@ -100,8 +96,8 @@ schemes.
 ## Conjectural standing
 
 This result is downstream of
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) and
-([Archimedean limit](#conj:dilogarithm-archimedean-limit)), so it is
+([Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture)) and
+([Archimedean limit](quantum-observable-universe:conj:dilogarithm-archimedean-limit)), so it is
 necessarily a **conjecture** — propagation of conjectural backing
 forbids promotion to `proposition`/`theorem`.
 
@@ -156,7 +152,7 @@ hypothesis:
 1. (**Unimodular readout.**) At the identified argument the $\Phi_b$
    value is the pure phase $e^{i S(q_0)}$ — the leak is the argument of
    a $\sigma$-unitary
-   ([unitary phases are bar-odd](#prop:phi-b-unitary-bar-odd)).
+   ([unitary phases are bar-odd](quantum-observable-universe:prop:phi-b-unitary-bar-odd)).
 
 2. (**Zero crossing — conditional on a sign flip the data does not
    establish.**) *If* $S$ changes sign between the anchors, continuity of
@@ -185,7 +181,7 @@ self-duality $\Phi_{b^{-1}} = \Phi_b$, unitarity
 $\lvert \Phi_b \rvert = 1$, the inversion relation, and
 $\sigma$-unitarity $\Phi_b \cdot \overline{\Phi_b} = 1$ — hold for the
 defined object unconditionally. By the rigidity clause of
-([unitary phases are bar-odd](#prop:phi-b-unitary-bar-odd)), the
+([unitary phases are bar-odd](quantum-observable-universe:prop:phi-b-unitary-bar-odd)), the
 fibre-branch $\Phi_b$ is an intrinsically bar-odd carrier.
 
 Of the two analytic identifications behind the construction, the
@@ -210,7 +206,7 @@ The identification of the bar-odd face with the decay observable
 $\mathfrak{Q}_\beta = \mathrm{Im}\,\mathfrak{V}$ — and with it any
 "decay equals binding" reading of the Gram-ghost mode — is conditional
 on the complex-volume unification
-([binding–$Q_\beta$ complex volume](#conj:binding-qbeta-complex-volume)).
+([binding–$Q_\beta$ complex volume](quantum-observable-universe:conj:binding-qbeta-complex-volume)).
 $\Phi_b$ touches binding **only** through that unproven channel
 identity; no statement here assumes it. The channel is taken as an
 explicit hypothesis ($u(q_0)$ map + deformed volume + the identity

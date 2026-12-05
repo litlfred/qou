@@ -4,7 +4,7 @@ export default remark({
   label: "rem:soft-confinement-at-q0",
   title:
     "Soft confinement level $\\ell_*(q_0)$ from Plancherel decay",
-  interprets: "rem:frobenius-packing-density",
+  interprets: "def:confinement-level",
   tags: [
     "confinement",
     "plancherel",
@@ -13,5 +13,5 @@ export default remark({
     "truncation",
     "substrate-parameter",
   ],
-  uses: ["rem:frobenius-packing-density"],
+  uses: ["def:confinement-level"],
 });

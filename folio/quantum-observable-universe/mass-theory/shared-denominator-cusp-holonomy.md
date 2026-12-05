@@ -55,7 +55,7 @@ equations.
 ## Proof sketch (modulo the upstream conjectures)
 
 Assume
-([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
+([algebraic-geometric dilog equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence))
 and
 ([Archimedean limit](#conj:dilogarithm-archimedean-limit)).
 
@@ -78,7 +78,7 @@ and
    the corresponding shape parameter.
 
 4. **Bridge.** Under the
-   [algebraic-geometric equivalence](#conj:algebraic-geometric-dilog-equivalence)'s
+   [algebraic-geometric equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence)'s
    pole-to-cusp bijection, the algebraic root $x = q_0^{-k}$ matches
    cusp $k$, and Step 2 identifies the singularity of the algebraic
    $\Phi_n$ with the singularity of $\mathrm{Li}_2$ at $z_k$ — which
@@ -119,7 +119,7 @@ empirically supporting the $O(1)$ claim.
 
 This conjecture is the **shared-denominator** statement that the
 existing
-([Φ$_q$-tower JSJ bridge](#rem:phi-q-tower-jsj-bridge)) already
+([Φ$_q$-tower JSJ bridge](speculative-open-problems:rem:phi-q-tower-jsj-bridge)) already
 asserts implicitly: the JSJ piecewise sum
 $\sum_S \mathrm{Vol}(K_S)$ is computed from the algebraic
 $\sum_S \Phi_q(\lvert V_S\rvert)$ at exactly the cusps prescribed by
@@ -133,7 +133,7 @@ locus.
 ## Discussion
 
 Stated conditional on
-([algebraic-geometric dilog equivalence](#conj:algebraic-geometric-dilog-equivalence))
+([algebraic-geometric dilog equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence))
 and
 ([Archimedean limit](#conj:dilogarithm-archimedean-limit)). The
 shared-denominator statement is a conditional result over a hypothesis

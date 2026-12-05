@@ -12,7 +12,7 @@
   ],
   "label": "tbl:q-beta-spectral-bridge-table-data",
   "kind": "table",
-  "title": "Numerical comparison of Form A counit and Form B transfer-matrix $\\mathfrak{Q}_\\beta$ evaluations at $q_0$",
+  "title": "Numerical comparison of the counit and transfer-matrix log-ratio $\\mathfrak{Q}_\\beta$ evaluations at $q_0$",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-beta-spectral-bridge"
   ],

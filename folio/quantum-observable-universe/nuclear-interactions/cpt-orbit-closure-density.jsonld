@@ -14,7 +14,6 @@
   "kind": "conjecture",
   "title": "CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-frobenius-packing-density",
     "papers/quantum-observable-universe/blocks/conj-symmetric-crystal-pair-production"
   ],
   "cites": [

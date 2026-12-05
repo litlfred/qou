@@ -1,4 +1,4 @@
-> **Superseded.** The scalar :refterm[aether]{#aether} density $\rho_q = 1/\hbar_q^2$ used below is the structurally-wrong leading-order ansatz; the operator-valued form supersedes it ([`mass-endomorphism-tower`](mass-endomorphism-tower.md)).
+*Speculative.* This block is stated with the scalar density $\rho_q = 1/\hbar_q^{2}$, the leading-order ansatz of the main monograph. There the mass is carried by the operator-valued [mass endomorphism tower](quantum-observable-universe:conj:mass-endomorphism-tower). The identification below is kept as a speculation.
 
 The topological mass formula $\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2$ is exactly a volume $\times$ density product.
 
@@ -18,7 +18,7 @@ Physically, $\rho_q$ measures the categorical drag cost of transporting a closed
 
 ### The Kashaev bridge
 
-The [Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture) bridges the archimedean continuous volume and the algebraic discrete Markov trace: it identifies the continuous hyperbolic volume $\mathrm{Vol}(K)$ with the Kashaev limit $2\pi \lim_{N \to \infty} \log\lvert J_{N}(K;\,e^{2\pi i/N})\rvert / N$, an asymptotic limit of colored Markov traces evaluated within the Hecke algebra.
+The [Kashaev–Murakami–Murakami volume conjecture](quantum-observable-universe:conj:kashaev-volume-conjecture) bridges the archimedean continuous volume and the algebraic discrete Markov trace: it identifies the continuous hyperbolic volume $\mathrm{Vol}(K)$ with the Kashaev limit $2\pi \lim_{N \to \infty} \log\lvert J_{N}(K;\,e^{2\pi i/N})\rvert / N$, an asymptotic limit of colored Markov traces evaluated within the Hecke algebra.
 
 ### Inverting the ontology
 
@@ -38,4 +38,4 @@ $$
   \Bigr].
 $$
 
-No continuous inputs remain. Every constituent is a discrete Hecke trace evaluated at roots of unity. The finite categorical evaluation operates precisely at the non-asymptotic aether value $q_0 \approx 1.11$, avoiding the $N \to \infty$ continuum idealization entirely.
+Each input on the right is a coloured Jones polynomial, a finite Hecke trace evaluated at a root of unity. The limit $N \to \infty$ is still taken, so the formula does not by itself give a finite evaluation at the aether value $q_0 \approx 1.11$; whether such a finite evaluation exists is the open question this remark poses.

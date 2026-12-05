@@ -9,7 +9,6 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "rem:frobenius-packing-density",
     "conj:symmetric-crystal-pair-production",
   ],
   cites: [

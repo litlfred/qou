@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:collision-lagrangian-height",
-  title: "The LP dual of reading 3 as a collision height",
+  title: "The LP dual of Frobenius positivity as a collision height",
   interprets: "prop:collision-no-metastability",
   uses: [
     "def:collision-transition",

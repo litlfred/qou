@@ -1,6 +1,6 @@
 **(a) Photonic, four-photon, and $A = 1$ single-hadron $H_3(q_0)$ normal forms and LP-dual shadow invariants** (all rows carry full-Wedderburn radical shadow coordinate $u_{(1,1,1)}^* = \text{null}$ on $[0, +\infty)$ and $6 \times 6$ NF-Gram net shadow price $y_0^{*,\mathrm{NF}} = 0$):
 
-| Channel / State | $H_3(q_0)$ Normal Form $[c_{\mathbf{1}}, c_{\sigma_0}, c_{\sigma_1}, c_{L_+}, c_{L_-}, c_{e^-}]$ | $\operatorname{tr}_M(W)$ | $\operatorname{net}(W)$ | $U(1)$ Neutral | $\min_{\lambda \vdash_2 3} \frac{\chi^\lambda}{\dim\lambda}$ | Reading 3 ($m = 1..3$) | $y_0^{*,\mathrm{quot}}$ | $(u_{(3)}^{*,\mathrm{quot}}, u_{(2,1)}^{*,\mathrm{quot}})$ | Status |
+| Channel / State | $H_3(q_0)$ Normal Form $[c_{\mathbf{1}}, c_{\sigma_0}, c_{\sigma_1}, c_{L_+}, c_{L_-}, c_{e^-}]$ | $\operatorname{tr}_M(W)$ | $\operatorname{net}(W)$ | $U(1)$ Neutral | $\min_{\lambda \vdash_2 3} \frac{\chi^\lambda}{\dim\lambda}$ | Frobenius positivity ($m = 1..3$) | $y_0^{*,\mathrm{quot}}$ | $(u_{(3)}^{*,\mathrm{quot}}, u_{(2,1)}^{*,\mathrm{quot}})$ | Status |
 |---|---|---:|---:|---|---:|---|---:|---|---|
 | $\gamma(0,0,0) = \mathbf{1}$ | `[1, 0, 0, 0, 0, 0]` | `1.000000000000` | `1.000000000000` | Yes (`3`-unlink) | `+1.000000000` | Pass | `0.494595773` | `(0.021386, 0)` | Theorem |
 | $\gamma_+ = \gamma(0,0,q_0 h_{\mathrm{A}})$ | `[1, -0.04851296, 0, +0.23205245, 0, 0]` | `1.057386081530` | `1.183539498762` | Yes (termwise) | `+0.878902706` | Pass | `0.434701564` | `(0.301891, 0)` | Theorem |
@@ -17,7 +17,7 @@
 
 **(b) Full-strand $A = 2 \ldots 4$ ($6, 9, 12$-strand) colour-valence $\gamma\gamma$-bonded nuclear braids** ($M_{\mathrm{T3}}(A) = 3\lfloor A/2 \rfloor$; unfitted log-trace energy $B_A = -E_0^{\mathrm{tower}} \ln r_A$ at $E_0^{\mathrm{tower}} = 4.227483355629\;\mathrm{MeV}$, *Conditional*):
 
-| Nuclide ($3A$ strands) | Nucleon Cell | Bond Graph & Transport | Bonds $M$ | $r_A = \frac{\operatorname{tr}_M(\text{bound})}{\operatorname{tr}_M(\text{free})}$ | Reading 3 ($m = 1..3A$) | $B_A^{\mathrm{tower}}$ (keV) | $B_{\mathrm{AME}}$ (MeV) | Rel. Error | Status |
+| Nuclide ($3A$ strands) | Nucleon Cell | Bond Graph & Transport | Bonds $M$ | $r_A = \frac{\operatorname{tr}_M(\text{bound})}{\operatorname{tr}_M(\text{free})}$ | Frobenius positivity ($m = 1..3A$) | $B_A^{\mathrm{tower}}$ (keV) | $B_{\mathrm{AME}}$ (MeV) | Rel. Error | Status |
 |---|---|---|---:|---:|---|---:|---:|---:|---|
 | ${}^2\mathrm{H}$ ($6$) | Bare $\gamma\gamma$ $V^3$ | $K_2$ pair `(0,1)` | `1` | `0.998497160633` | Pass (`+0.9915`) | `+6.358` | `2.22457` | `-99.71%` | Conditional |
 | ${}^2\mathrm{H}$ ($6$) | Typed `pn` | $K_2$ pair `(0,1)` | `1` | `1.000611191407` | Fail ($m=3,4$) | `-2.583` | `2.22457` | `-100.12%` | Conditional |
@@ -32,7 +32,7 @@
 
 **(c) Exploratory multi-strand $\gamma\gamma$ channels** (*Exploratory / Unselected* — reported without target selection):
 
-| Exploratory Channel | Strand & Vertex Census | Passing Words / Pairs | Representative Word & Algebraic Reduction | $\operatorname{tr}_M(W)$ or $r_A$ Range | Reading 3 Verdict | Unfitted Observable Range | Status |
+| Exploratory Channel | Strand & Vertex Census | Passing Words / Pairs | Representative Word & Algebraic Reduction | $\operatorname{tr}_M(W)$ or $r_A$ Range | Frobenius-positivity verdict | Unfitted Observable Range | Status |
 |---|---|---|---|---|---|---|---|
 | $H_4(q_0)$ flavoured nucleon census | $n = 4$, $L \le 6$ in $\{V_0, V_1\}$ (`126` words) | `12` single-nucleon words | $V_0^3$, $V_1^3$ ($L=3$); $V_0 V_1 V_0 V_1$, $V_1 V_0 V_1 V_0$ ($L=4$); `8` words at $L=6$ | $\operatorname{tr}_M \in [0.994257, 1.032898]$; $E_{4\to 3}(z)$ $\operatorname{net} \in [0.988547, 1.107037]$ | `12 / 126` pass ($m = 1..4$) | Production targets $\operatorname{net}(\mathfrak{p}) = 0.895470$, $\operatorname{net}(\mathfrak{n}) = 0.708263$ | Exploratory / Unselected |
 | $H_8(q_0)$ flavoured deuteron pairs | $n = 8$, $12^2$ pairs $\times$ $6$ bonds $V(3)^k, V(2)^k$ | `288 / 864` (`144` with $V(3)^3$, `282` bound) | $(V_0^3, V_0^3) \cdot V(3)^3$ ($r = 0.998497160633$) to $(V_0^3, V_0^6) \cdot V(3)^3$ | $r \in [0.998419657, 1.000000000]$ | `288 / 864` pass ($m = 1..8$) | $B^{\mathrm{tower}} \in [-7.9 \times 10^{-93},\, +6.686]\;\mathrm{keV}$ | Exploratory / Unselected |

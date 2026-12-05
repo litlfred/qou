@@ -53,7 +53,7 @@ formal power series in $x$.
 ## Relation to the JSJ archimedean bridge
 
 The conjecture
-[Φ$_q$-tower JSJ archimedean bridge](#rem:phi-q-tower-jsj-bridge)
+[Φ$_q$-tower JSJ archimedean bridge](speculative-open-problems:rem:phi-q-tower-jsj-bridge)
 states that under $\tau_{\mathrm{arch}}$ each algebraic stratum $S$
 maps to a JSJ piece of $\widehat\beta$, with the algebraic value
 $\mathrm{Li}_2^q(-|\hat V_S|)$ τ-realising to $\rho_q \cdot \mathrm{Vol}_{\mathrm{hyp}}(S^3 \setminus K_S)$.

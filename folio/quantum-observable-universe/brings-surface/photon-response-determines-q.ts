@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:photon-response-determines-q",
-  title: "The one-photon Markov-trace response determines $q$ under convention D",
+  title: "The one-photon Markov-trace response determines $q$ under the canonical Markov trace",
   lean: { ref: "qou:QOU.PhotonJet.audible_q" },
   uses: ["def:photon"],
   cites: ["kassel2008"],

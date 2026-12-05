@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:topological-mass-formula",
+  interprets: "quantum-observable-universe:conj:topological-mass-formula",
   label: "rem:kashaev-volume-density",
   title: "Topological mass as volume $\\times$ density, via the Kashaev limit",
   tags: [
@@ -14,7 +14,7 @@ export default remark({
     "non-archimedean",
   ],
   uses: [
-    "rem:body-asymptotics-catalog",
+    "quantum-observable-universe:rem:body-asymptotics-catalog",
   ],
   cites: ["kashaev1997", "murakami-murakami2001"],
 });

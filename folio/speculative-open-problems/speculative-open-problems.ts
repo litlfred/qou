@@ -21,7 +21,8 @@ export default paper({
     "Birch and Swinnerton-Dyer conjecture, the P versus NP problem, and the " +
     "Collatz problem, together with cross-problem surreal-number and " +
     "Kummer-obstruction comparison tables, and a speculative $q$-deformed " +
-    "geometric Langlands chapter that contains no proved Langlands result. " +
+    "geometric Langlands chapter that contains no proved Langlands result, " +
+    "and a chapter reading hyperbolic volume as a limit of Markov traces. " +
     "None of these formulations proves, " +
     "settles, or reduces the corresponding classical problem. Proved algebraic " +
     "identities---crossing-energy positivity, finite-field Hasse--Weil bounds, " +
@@ -49,6 +50,7 @@ export default paper({
     chapterRef({ dir: "p-vs-np-framing" }),
     chapterRef({ dir: "collatz-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "volume-trace-bridges" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

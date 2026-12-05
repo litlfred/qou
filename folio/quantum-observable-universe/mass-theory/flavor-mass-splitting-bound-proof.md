@@ -30,7 +30,7 @@ Two ingredients:
      \frac{1}{3},
    $$
  The aether factor of the proposition equals $1/3$ of the
- bound expression times the convention-D Skein factor
+ bound expression times the Skein factor of the canonical Markov trace
  $q(q^2+1)/(q^4+1)$. That factor is at most $1$ for $q > 0$,
  because
  $$

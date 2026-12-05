@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Kashaev limit as the archimedean realization functor",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
+    "papers/speculative-open-problems/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor",
   "cites": [

@@ -12,7 +12,7 @@
   ],
   "label": "prop:photon-response-determines-q",
   "kind": "proposition",
-  "title": "The one-photon Markov-trace response determines $q$ under convention D",
+  "title": "The one-photon Markov-trace response determines $q$ under the canonical Markov trace",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon"
   ],

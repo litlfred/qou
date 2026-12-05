@@ -18,7 +18,7 @@ export default remark({
     "def:ecalle-borel-resummation",
     "def:birthday-grading",
     "def:classical-limit-functor",
-    "rem:kashaev-volume-density",
+    "speculative-open-problems:rem:kashaev-volume-density",
   ],
   cites: [
     "alling1987",

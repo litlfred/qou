@@ -22,7 +22,7 @@ and $q^2 + 1 \neq 0$. Then
 $\mathrm{tr}_z p_+ = (q^{-1} + z)/(q + q^{-1})$; items 1 and 2 follow, and item 3 is the
 substitution $z = z_D$. $\square$
 
-**Scope.** Convention D gives both channels nonzero weight, so it does not choose the
+**Scope.** The canonical Markov trace, at $z_D$, gives both channels nonzero weight, so it does not choose the
 channel a matter strand pair occupies. This is a negative about the Markov trace at $z_D$
 only. The one trace that removes a channel, the augmentation $z = q$, removes the
 $-q^{-1}$ (Fermi) channel.

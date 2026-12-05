@@ -12,7 +12,7 @@
   ],
   "label": "conj:q-beta-spectral-bridge",
   "kind": "conjecture",
-  "title": "$\\mathfrak{Q}_\\beta$ spectral bridge: Form A (NF counit) and Form B (transfer-matrix log-ratio) are the same observable in different bases",
+  "title": "$\\mathfrak{Q}_\\beta$ spectral bridge: the normal-form counit and the transfer-matrix log-ratio are the same observable in different bases",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic"
   ],

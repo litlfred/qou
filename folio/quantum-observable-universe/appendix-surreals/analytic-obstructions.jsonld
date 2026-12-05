@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/def-ecalle-borel-resummation",
     "papers/quantum-observable-universe/blocks/def-birthday-grading",
     "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
-    "papers/quantum-observable-universe/blocks/rem-kashaev-volume-density"
+    "papers/speculative-open-problems/blocks/rem-kashaev-volume-density"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
   "cites": [

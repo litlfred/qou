@@ -139,7 +139,7 @@ theorem for $4_1$ and explicitly computable via Neumann–Zagier; the two
 open inputs — the map $u(q_0)$ and the channel identity — are taken as a
 hypothesis, the deformed-volume channel hypothesis.
 Composed with the argument identification of
-([algebraic-geometric dilogarithm equivalence](../mass-theory/algebraic-geometric-dilog-equivalence.md)),
+([algebraic-geometric dilogarithm equivalence](speculative-open-problems:conj:algebraic-geometric-dilog-equivalence)),
 three statements are derived from these two hypotheses: the fibre-branch $\Phi_b$ phase at the
 identified argument **is** the deformed Chern–Simons part; the $\Phi_b$
 readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
@@ -187,7 +187,7 @@ Conditional on the unification, the framework's mass/binding chapter and
 its $\beta$-decay chapter form **one derivation**: compute the complex
 defect $\mathfrak{V}(K)$ once. Its real part yields every binding energy. Its
 imaginary part yields every $Q$-value. The $\mathfrak{Q}_\beta$ residual
-($-43.16\%$ at the $z = q^3/(q^2+1)$ Markov-trace base; $+0.17\%$ under the $z = 1$ coordinate-sum Form A) and the binding $\Delta_\lambda$ gap become the *same* unclosed
+($-43.16\%$ at the $z = q^3/(q^2+1)$ Markov-trace base; $+0.17\%$ under the retired $z = 1$ coordinate sum) and the binding $\Delta_\lambda$ gap become the *same* unclosed
 object — the imaginary and real parts of one defect — rather than two
 independent open problems.
 

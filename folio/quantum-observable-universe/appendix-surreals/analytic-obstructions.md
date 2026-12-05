@@ -91,7 +91,7 @@ Three narrow obstructions do bite:
 
 2. **Hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$**. Used
    for cross-checking the Kashaev–Murakami–Murakami volume conjecture
-   ([Kashaev volume--density](#rem:kashaev-volume-density)).
+   ([Kashaev volume--density](speculative-open-problems:rem:kashaev-volume-density)).
    Hyperbolic geometry requires conformal structure on
    $\mathbb{CP}^1$ and metric completion of a universal cover
    — neither is native to $\mathbf{No}$. A surreal
