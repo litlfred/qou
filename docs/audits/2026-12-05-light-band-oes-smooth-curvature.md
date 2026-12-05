@@ -62,3 +62,30 @@ signature while the model's own smooth curvature already supplies it, and adding
 1. Leave open; record in `qou-r6r0`. Default.
 2. Preregister a Z−N test: restrict to N = Z ± 2 nuclei vs the rest, to see whether the Z excess is
    Wigner-like.
+
+## Follow-up D19: is the Z excess N≈Z structure? (no)
+
+Preregistration `PREREGISTRATION_ZN.md` (committed before the run); probe `zn_wigner_split_probe.py`;
+witness `light-band-oes-zn-wigner-split.witness.json`. A 17–56, signature in MeV, near = |N−Z| ≤ 2
+(about 100 centres per direction), far = |N−Z| > 2 (about 190).
+
+| | AME N | AME Z | AME Z−N | model N | model Z | model Z−N |
+|---|---|---|---|---|---|---|
+| near | 1.468 | 1.763 | 0.295 | 2.724 | 3.263 | 0.539 |
+| far | 0.591 | 1.469 | 0.879 | 0.039 | −0.046 | −0.084 |
+
+| | prediction | measured | verdict |
+|---|---|---|---|
+| P33 | AME Z−N near/far ≥ 1.5 | 0.34 | **failed**: the Z excess is in the far group, not at N≈Z |
+| P34 | model near/far ≤ 1.2 | −6.4 (model far is ≈ 0) | held trivially |
+| P35 | ≥ 70 % of the shortfall in the near group | −16 % | **failed** |
+
+The A 57–150 band gives the same ordering (near/far 0.80, share 2 %).
+
+**Reading.** The Wigner-type explanation of the Z−N residual is not supported. A sharper fact
+shows up: the model's staggering signature is concentrated near N = Z (2.7–3.3 MeV, against AME
+1.5–1.8) and is essentially zero away from it (0.04), while AME keeps 0.6 (N) and 1.5 (Z) there.
+So the 1.05 MeV band mean in the main table is an average of an over-large near-N=Z signature and a
+missing far-from-N=Z one; it does not mean the smooth curvature is right at each nucleus. Why the
+model's far-group curvature vanishes is not diagnosed here (scope-(a): a diagnostic, no
+structural exclusion). Nothing wired.
