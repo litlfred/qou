@@ -112,3 +112,37 @@ Reading: the split stated in section 3 is consistent with the independent comput
 
 **Trial count.** 11 + 8 = 19 closed manifolds, exact recognition (no floating-point volume used). **Scope of any negative:** (a).
 **Not claimed even if all predictions hold:** that the S²(2,4,5) match explains or derives anything about Bring's S₅ symmetry. It is a coincidence of one Seifert base, recorded as an observation.
+
+## 10. Results of the Dehn-filling probe (run after commit eee1c75ca)
+
+Probe [`hyperbolic_knot_dehn_filling_probe.py`](../../computations/probes/hyperbolic_knot_dehn_filling_probe.py), data `hyperbolic-knot-dehn-filling.json`. SnapPy 3.3.2 builds the filling, Regina 7.4.1 recognises the closed manifold. Regina names are for the **unoriented** manifold, so mirror images carry the same name. A second pass with `simplifyExhaustive` (not in the committed script) was used for the rows marked †.
+
+| Filling | Regina result | H₁ | Prediction |
+|---|---|---|---|
+| 4₁ slope −1 | Seifert over S²(2,3,7) | 0 | P4 holds |
+| 4₁ slope +1 | unrecognised (also after exhaustive search) | 0 | not verified by Regina; follows from amphichirality of 4₁ (the +1 and −1 fillings are mirror images), an argument and not a measurement |
+| 4₁ slope +2 † | **Seifert over S²(2,4,5)** | ℤ₂ | P4 holds. This is the same base orbifold as the S₅ quotient of Bring's surface |
+| 4₁ slope −2 | unrecognised | ℤ₂ | not verified; mirror of +2 by amphichirality |
+| 4₁ slope ±3 | unrecognised | ℤ₃ | **P4 not verified** (S²(3,3,4) is the literature claim, not reproduced here) |
+| 4₁ slope 0 | torus bundle (`T×I` glued) | ℤ | as expected |
+| 4₁ slope ±4 | graph manifold (two Seifert pieces glued) | ℤ₄ | as expected |
+| 4₁ slope ±5 | unrecognised, SnapPy volume 0.9814 (positive) | ℤ₅ | P4 consistent with hyperbolic, not independently certified |
+| Borromean (+1,+1,+1) | **S³/P₁₂₀ (Poincaré sphere)** | 0 | P5 holds |
+| Borromean (−1,−1,−1) | **S³/P₁₂₀ (Poincaré sphere)** | 0 | P5 holds |
+| Borromean, five of six mixed sign choices | Seifert over S²(2,3,7), i.e. Σ(2,3,7) | 0 | P5 holds (not S³/2I). The sixth, (1,1,−1), was unrecognised and equals (1,−1,1) by permuting the three components, a symmetry argument and not a measurement |
+
+SnapPy volumes of the closed fillings are meaningless for the non-hyperbolic ones (zero or ±1e-6) and are not used.
+
+**Reading.** Two hyperbolic knot complements that the corpus already uses for masses are the two basic ways to reach the SU(2)-quotient world by small surgery:
+- the **Borromean rings** (nucleon word) give the Poincaré sphere S³/2I at (±1,±1,±1) and Σ(2,3,7) at mixed signs;
+- the **figure-eight knot** (muon anchor) gives Σ(2,3,7) at ±1 and a Seifert space over S²(2,4,5) at ±2.
+
+**What this does not show.** It does not derive a mass, a symmetry or a generation label. The S²(2,4,5) match to Bring's S₅ quotient is a coincidence of one Seifert base, and S²(2,4,5) is also the base of other manifolds. The Poincaré-sphere match for the Borromean rings is a classical fact (Kirby–Scharlemann), reproduced here by exact recognition. Whether either has any bearing on A₅ or S₅ acting on the aether is not tested and is not claimed.
+
+## 11. Answers (hyperbolic)
+
+1. **Hyperbolic knots already in the corpus pictures.** 4₁ (Vol 2.0299, muon), Borromean L6a4 (Vol 7.3277 = 8G, nucleon), and four hand-assigned census knots, 8₁₁ (8.2863, ³H), 5₂ (2.8281), 6₂ (4.4008), 6₃ (5.6930). The census assignments are selection by volume against measured binding, which the no-fitting directive counts as a fit, so they are not candidates for a derived shell-closure operator.
+2. **On SU(2).** Via Dehn surgery the two corpus knots reach S³/2I (Borromean, ±(1,1,1)) and Σ(2,3,7) (both). No other hyperbolic knot is selected by anything in the corpus.
+3. **On Bring.** The corpus rule is Seifert genus ≤ 4, which admits infinitely many hyperbolic knots, so it selects none in particular. The only structural contact found is the S²(2,4,5) base at figure-eight surgery ±2.
+4. **Shell closures.** A different hyperbolic knot would change the volume term, but nothing in the corpus says which knot, and choosing one because its volume fits a shell-closure binding jump is selection against the target. The probe supplies no such selection rule.
+5. **Default.** Nothing here is wired; no named choice changes.
