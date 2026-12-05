@@ -100,5 +100,7 @@
   "not_claimed": [
     "No reading is selected or adopted; replacing C1 or the normalisation is the owner's card.",
     "The measured Q_beta is a comparison column only."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -78,5 +78,7 @@
    "C2_L2_mirror_median_below_q0sq": true,
    "C3_L2_WKB_within_1dex": false
   }
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -25,9 +25,10 @@ def C_of(A,letters):
 import mpmath as mm; mm.mp.dps=30
 sys.path[:0]=[str(HERE.parents[1]), str(HERE.parents[2] / 'qou-mass/src/qou_mass/_internal')]
 from q_parameter import Q_MP
+from codata_constants import M_E_MEV  # noqa: E402
 q0=sp.Float(str(Q_MP),40)
 def J(A): x=sp.Rational(3*A,2); return qint(x)*qint(x+1)
-me=0.51099895
+me=float(M_E_MEV)
 for A in (3,4):
     alts={'T(A,A+1) prereg':list(range(A-1))*(A+1),
           'Delta^2 * s1':list(range(A-1))*A+[0],
