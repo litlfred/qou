@@ -112,3 +112,23 @@ the single-bond count above, this shows that the like-bond j = 0 channel at prod
 A pairing strength of the right size needs a like-pair interaction about 8–9× stronger than b_pair(1 − w_like/pn) in the
 pair channel, or a pairing mechanism outside the bond weights. Neither is in the corpus, so qou-r6r0 stays open with these
 two routes closed.
+
+## A stronger like-pair channel: the T = 1 interface scalar
+
+Preregistered in `T1_INTERFACE_PREREGISTRATION.md`, committed before the run. The test was not blind: the target size was
+already known. The reading "one completed like pair forms one T = 1 two-nucleon interface" was named before U-1 was evaluated,
+and the ±30 % pass window was fixed beforehand.
+
+* Channel: μ₊ = (z + q⁻¹)/(q + q⁻¹), the isospin-triplet interface scalar of H₂(q) (prop:isospin-singlet-binds-more).
+  It lies outside the bond weights. μ₊(q₀) = 0.752702.
+* Scale: the ruled unit U-1 = m_e/f = 4.500412 MeV (owner ruling 2026-12-04). No other scale is tried.
+* **P = −U-1·ln μ₊ = 1.2785 MeV.** Target for A > 56: 1.16–1.22 (+5 % to +10 %). Inside the window, so the test passes.
+  For A 17–56 the target is 2.12 (−40 %), so the light band carries more odd-even than one interface.
+* Other corpus scales, for the record only: 8G·m_e gives 1.064 and Λ_e gives 0.393. They are not candidates.
+
+Effect on composite β⁻ (`score.py`, per_transition.json): the median goes 62.2 % → 59.0 % (production + Pauli → + pairing),
+and the exothermic count goes 771 → 773. By band: A ≤ 56 33.8 → 36.2 %, 57–150 51.0 → 47.2 %, A > 150 190.8 → 172.9 %. The gain is small
+because the smooth base (≈ 1.6 MeV) and the shell scatter (rms ≈ 3 MeV) still dominate small Q values.
+
+Status: a reading, not wired. Per the owner's Conditional rule it improves compute and is physically faithful (T = 1, J = 0
+pairing), so it is a candidate Conditional row. That needs a paper conjecture and a Lean class first.
