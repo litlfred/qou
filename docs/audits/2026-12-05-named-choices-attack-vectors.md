@@ -53,7 +53,7 @@ From a read-only survey; I did not open most proofs. Paths relative to `folio/qu
 | N30 to N33 | MT/ColourFidelity, SM/ColourSingletFramingPhase | none | SM/ChargeConjugationTrace | none | none |
 | N40 | MT/JonesWenzlPaths | none | q-integers | MX/LadderContinuedFraction (unverified) | none |
 
-Groebner and electrical-network results are used only for N1 to N3, N13 and N17 to N25. For nine groups (N29, N5, N8 to N9, N26, N12, N15, N28, N30 to N33, N34 to N42) neither is used at all. Star-triangle equals braid relation R3 is `MX/StarTriangleDuality` (docs/audits/2026-12-01-electrical-collision-network-triage.md).
+Groebner results turn up only for N1 to N3, N13 and N35 to N36 (a possible use). Electrical-network results turn up only for N13, N17 to N25, N28 and N40. Every other cell above reads none found (the survey searched by name and did not open most proofs). Star-triangle equals braid relation R3 is `MX/StarTriangleDuality` (docs/audits/2026-12-01-electrical-collision-network-triage.md).
 
 ## 3. Most promising next steps
 
