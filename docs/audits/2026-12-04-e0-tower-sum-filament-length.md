@@ -107,6 +107,35 @@ derived from the pairing **given** the `ℏ_q`-adic jet coordinate; the coordina
 Changing the tower factor is a master-parameter-class change and needs Carl's own tap; nothing here
 proposes one.
 
+## 4b. The jet coordinate and the mode (Dec 5, second pass)
+
+**Jet coordinate.** Of the corpus `q`-steps (`def:q-step`: `Δ₊ = q − 1`, `Δ₋ = ℏ_q`, `h`), the generator
+`q` has a full jet tower only in `Δ₋`. There `q = Σ_n Δ₋ⁿ`, with every level populated by coefficient 1
+(`q_partial`). In `Δ₊` it is `q = 1 + Δ₊` (`q_forward`): two levels and then nothing, so the Frobenius
+self-pairing tower stops at `1 + Δ₊²`. That is the terminating picture `qou-y3bm` asked to reconcile. In
+`h`, `q` has no rational expansion at all. The bar involution swaps the two steps (`ℏ_{q⁻¹} = −Δ₊`), and the
+full tower of `q⁻¹` in `Δ₊` is the bar image of the ruled one (`qinv_forward_partial`, `tower_bar`).
+So the 2026-09-03 full-tower ruling ("make use of the full tower") picks out `Δ₋ = ℏ_q` as the one step
+in which every jet level of the generator is populated. This is a reading of the ruling, not a new
+choice.
+
+**Mode (D1).** In the Frobenius/jet picture (§2 item 4, §4) the tower is the self-pairing of the
+generator's jet expansion, and no Laplacian mode index occurs. The Laplacian picture
+(`prop:brane-tower-q-laplacian-decay`) agrees with it exactly at `k = 1`, because `[1]_q = 1`, the
+trivial isotypic mode. So D1 is not an extra datum in the Frobenius picture. It only arises if one starts
+from the Laplacian tower.
+
+**What is left, as one statement:** E₀'s tower is the Frobenius self-pairing of the jet expansion of the
+generator `q` in its full-tower coordinate. That it is `q`'s expansion, and not that of another element
+(for example the class mass `[4]/q³`), is the one remaining input. With it, `1/(1 − ℏ_q²) = q²/(2q − 1)` is
+derived from corpus definitions (`def:q-step`, `def:frobenius-dual-h3`) and the full-tower ruling.
+
+**From front G (flavour C1, PR 11622).** If β-decay is read as a difference of Cartan-refined labelled
+masses, the proton's refined mass is the `uud` piece of the trace, while the `q₀` proton pin uses the whole
+trace. That reading cannot share the mass-channel unit without moving the pin, so the n−p difference needs
+its own unit (C3). The refined reading does not remove E₀; it makes E₀ the unit of the sector-resolved
+channel. See `docs/audits/2026-12-04-flavour-c1-labelled-trace.md`.
+
 ## 5. Overclaim sites (`qou-b7w0`)
 
 The three sites named in `qou-b7w0` were already corrected on Dec 4 (red team E):

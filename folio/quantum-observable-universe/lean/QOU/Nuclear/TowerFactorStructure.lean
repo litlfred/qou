@@ -209,4 +209,29 @@ its denominator vanishes; at `q = 3` it is `9/5`, at `q = 1/3` it is `−1/3`. -
 theorem towerFactor_not_bar_invariant : towerFactorQ 3 ≠ towerFactorQ 3⁻¹ := by
   unfold towerFactorQ; norm_num
 
+/-! ## The jet coordinate: why the step is `ℏ_q = Δ₋`
+
+Of the corpus `q`-steps `Δ₊ = q − 1`, `Δ₋ = ℏ_q`, `h` (`def:q-step`), the generator `q` has a
+full jet tower only in `Δ₋`: `q = Σ_n Δ₋ⁿ`, every level populated with coefficient `1`
+(`q_partial`). In `Δ₊` it is `q = 1 + Δ₊` (`q_forward`): two levels, then zero, so the
+Frobenius self-pairing tower of `q` stops at `1 + Δ₊²` (the terminating picture). The bar
+involution swaps the two: `ℏ_{q⁻¹} = −Δ₊` (`hbar_bar`), so the full tower of `q⁻¹` in `Δ₊` is
+the bar image of the ruled tower (`tower_bar`). Reading: the 2026-09-03 full-tower ruling
+("make use of the full tower") selects the coordinate in which the generator's every jet level
+is populated, which is `Δ₋ = ℏ_q`.
+-/
+
+/-- In the forward step the generator has two jet levels: `q = 1 + Δ₊`. -/
+theorem q_forward (q : K) : q = 1 + (q - 1) := by ring
+
+/-- `q⁻¹` has the full alternating tower in `Δ₊`: `(1 + Δ₊)·Σ_{n<N}(−Δ₊)ⁿ = 1 − (−Δ₊)ᴺ`. -/
+theorem qinv_forward_partial (q : K) (N : ℕ) :
+    (1 + (q - 1)) * ∑ n ∈ range N, (-(q - 1)) ^ n = 1 - (-(q - 1)) ^ N := by
+  have := mul_neg_geom_sum (-(q - 1)) N
+  rw [sub_neg_eq_add] at this; exact this
+
+/-- Bar image of the ruled tower denominator: `1 − ℏ_{q⁻¹}² = 1 − Δ₊²`. -/
+theorem tower_bar (q : K) : 1 - hbar q⁻¹ ^ 2 = 1 - (q - 1) ^ 2 := by
+  rw [hbar_bar]; ring
+
 end QOU.Nuclear.TowerFactorStructure
