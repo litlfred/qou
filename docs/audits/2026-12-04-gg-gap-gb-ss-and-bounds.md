@@ -120,7 +120,13 @@ So no ladder exists to put a tail bound on. Nothing was wired.
 
 ## What remains open
 
-- `n ≥ 5` pages. Also the `d_{2(n−1)}` pattern, which is a guess from `n = 2, 3, 4`.
+- `n ≥ 5` pages. **Update (2026-12-05):** the `d_{2(n−1)}` guess is false. The degree-one row at `n = 5`
+  (`computations/probes/gb_spectral_sequence_degree_one_row_probe.py`, exact mod two primes at two random
+  `h`) has `E₁^{*,1}` of weights `−9:2, −8:1, −7:1, −6:2, 0:1`, with `d₂` (rank 6 in total), `d₄` (rank 1, weight `−9`)
+  and `d₁₀` (rank 1, weight `−8`). The last nonzero differential out of degree 1 is `d₂, d₄, d₆, d₁₀` for
+  `n = 2, 3, 4, 5`; every differential seen is even. The same probe recomputes `n = 4` directly (no forcing
+  argument): weights `−5:2` (`d₂`), `−4:1` (`d₆`), `0:1` (`d₂`). The centre of `NC_n` has dimension `p(n)` for
+  `n ≤ 5`, so no differential leaves degree 0. Open: `n = 6`, and a reason for the long-lived class.
 - ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
   `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
   It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
