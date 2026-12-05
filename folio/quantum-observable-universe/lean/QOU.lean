@@ -1638,6 +1638,7 @@ import QOU.Nuclear.BlockSimilarityInvariants
 import QOU.Nuclear.TwoRowSpinDuality
 import QOU.Nuclear.SpectralDualityTransfer
 import QOU.Nuclear.SpectralDualityTransferThree
+import QOU.Nuclear.JimboEveryN
 import QOU.Nuclear.TwoRowContentSum
 import QOU.MassTheory.MirrorPairBondScaling
 import QOU.Nuclear.CubicSaddleDiscriminant
