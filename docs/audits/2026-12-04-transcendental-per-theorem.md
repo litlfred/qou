@@ -28,9 +28,9 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 - total debt: 8746
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
 - modules: 976; already at target (debt 0, ≤ 1 archimedean): 89
-- theorems: algebraic 3397 (of which naming ℝ/ℂ 1854), analytic-proof 224, archimedean 6131
+- theorems: algebraic 3379 (of which naming ℝ/ℂ 1843), analytic-proof 224, archimedean 6131
 - definitions: analytic 1527, algebraic 1305
-- total debt: 8833
+- total debt: 8815
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 77
 
 ## By directory
@@ -46,6 +46,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MassTheory` | 259 | 995 | 28 | 1674 | 2449 |
 | `MassTheory` | 259 | 977 | 28 | 1674 | 2431 |
 | `MassTheory` | 259 | 995 | 28 | 1674 | 2449 |
+| `MassTheory` | 259 | 977 | 28 | 1674 | 2431 |
 | `BraidKnotOctonion` | 176 | 491 | 33 | 1330 | 1684 |
 | `Nuclear` | 126 | 339 | 23 | 792 | 1032 |
 | `MathlibExt` | 118 | 267 | 49 | 751 | 957 |
