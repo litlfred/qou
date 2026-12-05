@@ -52,6 +52,6 @@ theorem sigma_carries_Lvec (σ : Equiv.Perm (Fin 5)) (j : Fin 5) (a : ZMod 3) :
   · have : σ⁻¹ i = j := by rw [h]; simp
     simp [h, this]; ring
   · have : σ⁻¹ i ≠ j := fun h' => h (by rw [← h']; simp)
-    simp [h]
+    simp [h, this]
 
 end QOU.StandardModel.OddElementActsByMinusOnL
