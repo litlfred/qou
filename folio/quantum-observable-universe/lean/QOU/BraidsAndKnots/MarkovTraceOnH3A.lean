@@ -140,7 +140,7 @@ Contrast `QOU.Hecke.MarkovTraceH2.contextH2`, whose `cyclic` and
 `trace_prod_gen` are free. Here both carry content, so a result quantified over
 `MarkovTraceContext` is now being tested against a structure where the trace
 symmetry is a theorem and the pair-product law is an actual computation. -/
-noncomputable def contextH3 : QOU.Shared.MarkovTraceContext where
+def contextH3 : QOU.Shared.MarkovTraceContext where
   R := ℚ
   ringR := inferInstance
   invR := inferInstance

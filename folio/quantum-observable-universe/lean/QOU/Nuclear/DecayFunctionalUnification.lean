@@ -71,27 +71,27 @@ namespace QOU.QBeta
 variable {F : Type*} [Field F] [CharZero F]
 
 /-- The substrate variable `h = q − 1/q`. -/
-noncomputable def hOf (q : F) : F := q - 1 / q
+def hOf (q : F) : F := q - 1 / q
 
 /-- The counit (augmentation) of the short decay element, `ε(Δ_S) = h²/2 − h`.
 Corpus closed form; `qbeta-counit-closed-form.md`. -/
-noncomputable def counitDelta (q : F) : F := (hOf q) ^ 2 / 2 - hOf q
+def counitDelta (q : F) : F := (hOf q) ^ 2 / 2 - hOf q
 
 /-- The Markov trace of the short decay element at Markov parameter `z`,
 `tr_M^z(Δ_S) = h²/2 − h·z`. Corpus closed form. -/
-noncomputable def traceDelta (q z : F) : F := (hOf q) ^ 2 / 2 - hOf q * z
+def traceDelta (q z : F) : F := (hOf q) ^ 2 / 2 - hOf q * z
 
 /-- The canonical hadronic energy scale `𝔈₀ = m_e/(q(q−1))` — the corpus's
 derived trace→MeV conversion, fixed by CAL-1 and CAL-2 alone. -/
-noncomputable def E0 (me q : F) : F := me / (q * (q - 1))
+def E0 (me q : F) : F := me / (q * (q - 1))
 
 /-- The ladder's leading term `Q_A = m_e·|q²−2q−1|·(q+1)/(2q³)`, written with the
 sign it carries on the substrate branch (`q² − 2q − 1 < 0` for `q` near `q₀`), so
 the identity below is an equation and not an equation-up-to-sign. -/
-noncomputable def QA (me q : F) : F := me * (-(q ^ 2 - 2 * q - 1)) * (q + 1) / (2 * q ^ 3)
+def QA (me q : F) : F := me * (-(q ^ 2 - 2 * q - 1)) * (q + 1) / (2 * q ^ 3)
 
 /-- The ladder phase `α = (z−1)h/2`. -/
-noncomputable def alphaOf (q z : F) : F := (z - 1) * hOf q / 2
+def alphaOf (q z : F) : F := (z - 1) * hOf q / 2
 
 omit [CharZero F] in
 /-- The trace evaluated at `z = 1` **is** the counit. The two corpus closed

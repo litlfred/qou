@@ -32,7 +32,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 namespace Polygon
 
 /-- **A vertex lies only on its own two edges.** -/
-lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon E} (h : P.IsSimple)
+lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon ℝ E} (h : P.IsSimple)
     {i j : Fin (P.n + 1)} (hv : P.v j ∈ P.edge i) : i = j ∨ P.next i = j := by
   by_contra hcon
   push_neg at hcon
@@ -44,7 +44,7 @@ lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon E} (h : P.IsSimple)
   · exact hmem
 
 /-- A point on two distinct edges of a simple polygon is their shared vertex. -/
-lemma IsSimple.mem_inter_edge {P : Polygon E} (h : P.IsSimple) {i j : Fin (P.n + 1)}
+lemma IsSimple.mem_inter_edge {P : Polygon ℝ E} (h : P.IsSimple) {i j : Fin (P.n + 1)}
     (hij : i ≠ j) {z : E} (hz : z ∈ P.edge i ∩ P.edge j) :
     (j = P.next i ∧ z = P.v j) ∨ (i = P.next j ∧ z = P.v i) := by
   rw [h.2 i j hij] at hz
@@ -53,7 +53,7 @@ lemma IsSimple.mem_inter_edge {P : Polygon E} (h : P.IsSimple) {i j : Fin (P.n +
   · exact Or.inr ⟨h2, hz⟩
   · exact absurd hz (Set.notMem_empty z)
 
-variable (M : Polygon E) (c : E)
+variable (M : Polygon ℝ E) (c : E)
 
 /-- **Deleting a vertex keeps a polygon simple**, when the triangle it cuts off is clear. -/
 theorem isSimple_of_isSimple_subdivideLast (hQ : (M.subdivideLast c).IsSimple)
@@ -202,14 +202,14 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E) (m : Fin L.k) (M : Polygon E) (c : E)
+variable (L : PolygonalLink ℝ E) (m : Fin L.k) (M : Polygon ℝ E) (c : E)
 
 /-- **Deleting a vertex from a link.** If component `m` of `L` is `M.subdivideLast c`, and the
 triangle `convexHull {x, y, c}` (where `[x, y]` is `M`'s closing edge) meets the link only in the
 two edges `[x, c]`, `[c, y]`, then replacing the component by `M` gives a link. -/
 noncomputable def dropLast (hm : L.comp m = M.subdivideLast c)
     (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
-      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) : PolygonalLink E :=
+      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) : PolygonalLink ℝ E :=
   have hQ : (M.subdivideLast c).IsSimple := hm ▸ L.simple m
   have hnew : segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0) ⊆ (L.comp m).carrier := by
     rw [hm, ← M.subdivideLast_edge_castSucc_last c, ← M.subdivideLast_edge_last c]

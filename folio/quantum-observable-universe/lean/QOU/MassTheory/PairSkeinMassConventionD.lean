@@ -66,7 +66,7 @@ noncomputable def hD (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 noncomputable def zD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- The crossing generator `σ ∈ H₂(q)`. -/
-noncomputable def sig (q : R) : H2A R (hD q) := ⟨0, 1⟩
+def sig (q : R) : H2A R (hD q) := ⟨0, 1⟩
 
 /-- The inverse crossing `σ⁻¹ = σ − h`. -/
 noncomputable def sigInv (q : R) : H2A R (hD q) := ⟨-(hD q), 1⟩

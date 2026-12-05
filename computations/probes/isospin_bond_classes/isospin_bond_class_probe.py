@@ -42,6 +42,7 @@ sys.path.insert(0, str(REPO / "computations"))
 
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import numpy as np  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
@@ -50,7 +51,7 @@ from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # 
 from pauli_ladder_conditional import ladder_shift  # noqa: E402
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM  # noqa: E402
 
-mp.mp.dps = 30
+set_compute_dps(30)
 MT = REPO / "computations/mass-table-comprehensive.witness.json"
 AME = REPO / "computations/data/ame2020.json"
 OUT = HERE / "isospin-bond-classes.witness.json"

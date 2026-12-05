@@ -33,7 +33,7 @@ Consequence, in any ordered commutative ring (no division, no `ℝ`, no limits):
 * `qPochSelf_sq_sandwich`: `(1 − p²)ⁿ n! p^{Σ_{i<n} i} ≤ (p²;p²)_n ≤ (1 − p²)ⁿ n!` for `0 ≤ p ≤ 1`.
 
 The quotient forms (the sandwich for `e_n`, the ratio `r_n`, the certified tail) divide, so they
-live with the real evaluation in `QOU/Transcendental/MassTheory/SlotCoeffBounds.lean`.
+live with the real evaluation in `QOU/Core/SlotCoeffBounds.lean`.
 
 The real-`q` reading of the bulk (`[j]_{p²}/j = p^{j−1} · sinhc(sj)/sinhc(s)`, `p = e^{−s}`,
 the `sinh` analogue of `sin = x · sinc`) is in

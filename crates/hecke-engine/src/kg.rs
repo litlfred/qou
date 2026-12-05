@@ -46,6 +46,12 @@ pub fn value_f64(v: &CodataValue) -> f64 {
     to_f64(&dec(v.value))
 }
 
+/// `Q(n -> p e- nu-bar) = m_n - m_p - m_e` in MeV, the difference taken in exact rational
+/// arithmetic on the KG decimal strings and rounded to `f64` once.
+pub fn neutron_beta_q_mev() -> f64 {
+    to_f64(&(dec(codata::M_N_MEV.value) - dec(codata::M_P_MEV.value) - dec(codata::M_E_MEV.value)))
+}
+
 /// AME2020 total binding energy `B(Z, N)` in MeV, or `None` if the row is absent or estimated.
 pub fn ame_binding_mev(z: u16, n: u16) -> Option<f64> {
     let row = qou_constants::ame2020_by_zn(z, n)?;
@@ -70,6 +76,11 @@ pub fn ame_nuclear_mass_mev(z: u16, n: u16) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn neutron_beta_q_is_the_previously_typed_value() {
+        assert_eq!(neutron_beta_q_mev(), to_f64(&dec("0.78233355931")));
+    }
 
     #[test]
     fn dec_is_exact() {

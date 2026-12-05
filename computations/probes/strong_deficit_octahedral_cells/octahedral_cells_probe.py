@@ -20,8 +20,9 @@ COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"),
                 os.path.join(COMP, "..", "tools", "qou-substrate", "python")]
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 import tetrahedral_3d_simplicial_binding as TB  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402

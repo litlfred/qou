@@ -16,8 +16,9 @@ from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools/qou-substrate/python"))
-from mpmath import mp, mpf, clsin, pi, findroot, nstr
-mp.dps = 60
+from mpmath import mp, mpf, clsin, pi, findroot, nstr  # measured-inverse: import of the solver used for the measured-mass inversions below
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 from qou_substrate.constants import MASS_RATIO_P_E_STR, MASS_RATIO_MU_E_STR
 from m_p_substrate_identity_50dps import F_Bor
 
@@ -27,8 +28,8 @@ M_EXP = mpf(MASS_RATIO_MU_E_STR)
 hb = lambda q: 1 - 1 / q
 M = lambda q: VOL / hb(q) ** 2
 
-q_p = findroot(lambda q: 2 * (M(q) * F_Bor(q) - 6) - P_EXP, mpf("1.10998"))
-q_mu = findroot(lambda q: M(q) - M_EXP, mpf("1.10998"))
+q_p = findroot(lambda q: 2 * (M(q) * F_Bor(q) - 6) - P_EXP, mpf("1.10998"))  # measured-inverse: pin q from the measured proton mass (comparison only)
+q_mu = findroot(lambda q: M(q) - M_EXP, mpf("1.10998"))  # measured-inverse: pin q from the measured muon mass (comparison only)
 w = lambda q: q + 1 / q - 2
 
 t_M = M(q_p) / M_EXP - 1                          # muon factor must go DOWN by t_M
@@ -37,7 +38,7 @@ g_F = (P_EXP / 2 + 6) / (M(q_mu) * F_Bor(q_mu))    # F_Bor dressing at the muon 
 rho_max = 2 * (g_F - 1) / w(q_mu)                  # Lean offConstant_weight_le
 # shared dressing: M -> g*M in BOTH identities; both pins then agree at q_star
 F_need = (P_EXP / 2 + 6) / M_EXP
-q_star = findroot(lambda q: F_Bor(q) - F_need, mpf("1.10998"))
+q_star = findroot(lambda q: F_Bor(q) - F_need, mpf("1.10998"))  # measured-inverse: q at which the dressing meets the measured masses (comparison only)
 g_shared = M_EXP / M(q_star)
 rho_max_half = 2 * (g_F - 1) / (q_mu ** mpf("0.5") + q_mu ** mpf("-0.5") - 2)
 

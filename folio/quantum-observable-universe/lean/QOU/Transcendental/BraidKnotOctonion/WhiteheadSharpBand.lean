@@ -50,13 +50,14 @@
 
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
+import QOU.Core.SharpBandPeaks
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — the term pin: `log S_{M,k}` through two Kashaev terms -/
 
@@ -363,23 +364,10 @@ theorem log_whiteheadTerm_succ_sub {M k : ℕ} (hk : k < M) :
   push_cast at hlog
   linarith [hlog]
 
-/-- The peak index `k₀ = ⌊M/2⌋`. -/
-def whPeak (M : ℕ) : ℕ := M / 2
-
 theorem whOffset_peak_add (M j : ℕ) :
     whOffset M (whPeak M + j) = ((2 * (j : ℝ)) + (2 * (whPeak M : ℝ) + 1 - M))
       * (π / ((2 * M + 1 : ℕ) : ℝ)) / 2 := by
   unfold whOffset; push_cast; ring
-
-/-- `2k₀ + 1 − M ∈ {0, 1}`. -/
-theorem peak_parity (M : ℕ) :
-    0 ≤ 2 * (whPeak M : ℝ) + 1 - M ∧ 2 * (whPeak M : ℝ) + 1 - M ≤ 1 := by
-  unfold whPeak
-  have h1 : M ≤ 2 * (M / 2) + 1 := by omega
-  have h2 : 2 * (M / 2) ≤ M := by omega
-  have h1' : (M : ℝ) ≤ 2 * ((M / 2 : ℕ) : ℝ) + 1 := by exact_mod_cast h1
-  have h2' : 2 * ((M / 2 : ℕ) : ℝ) ≤ M := by exact_mod_cast h2
-  constructor <;> linarith
 
 /-- **Gaussian majorant on the right of the peak** (global, every `m`):
 `log S_{k₀+m} ≤ log S_{k₀} − κ_N h·m(m−1)`. -/
@@ -595,7 +583,7 @@ theorem whiteheadKashaev_le_peak_mul {M : ℕ} (hM1 : 1 ≤ M) :
       push_cast
       have hx : (0:ℝ) ≤ x := by positivity
       nlinarith
-    have hG := QOU.MathlibExt.sum_exp_neg_mul_succ_sq_le ha0 n
+    have hG := MathlibExt.sum_exp_neg_mul_succ_sq_le ha0 n
     linarith
   have hA : whRight M ≤ S0 * (2 + Real.sqrt (π / a) / 2) := by
     unfold whRight
@@ -645,7 +633,7 @@ theorem peak_mul_le_whiteheadKashaev {M W : ℕ} (hW : whPeak M + W ≤ M)
     unfold whRight
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
       (fun m hm _ => (whiteheadTerm_pos (by have := Finset.mem_range.mp hm; omega)).le)
-  have hG := QOU.MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb W
+  have hG := MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb W
   have hA : S0 * (Real.sqrt (π / b) / 2 - whTail M W) ≤ whRight M := by
     calc S0 * (Real.sqrt (π / b) / 2 - whTail M W)
         ≤ S0 * ∑ m ∈ Finset.range (W + 1), Real.exp (-b * (m : ℝ) ^ 2) :=

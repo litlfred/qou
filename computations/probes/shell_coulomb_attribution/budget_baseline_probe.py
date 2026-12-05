@@ -21,9 +21,10 @@ import kruppa_radius_probe as K  # noqa: E402
 import shell_energy_scale_probe as S  # noqa: E402
 import frdm_refit_probe as R  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)
 BUDGET_SHA = "9e8b0c702"  # main (PR #11792); rows identical to d05fbc7c6, checked
 BUDGET = "computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json"
 

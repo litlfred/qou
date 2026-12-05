@@ -82,10 +82,10 @@ namespace PolygonalLink
 /-! ## Replacing one component, up to Δ-equivalence -/
 
 /-- The point set of the components other than `m`. -/
-def rest (L : PolygonalLink E) (m : Fin L.k) : Set E :=
+def rest (L : PolygonalLink ℝ E) (m : Fin L.k) : Set E :=
   ⋃ (i : Fin L.k) (_ : i ≠ m), (L.comp i).carrier
 
-lemma carrier_eq_union (L : PolygonalLink E) (m : Fin L.k) :
+lemma carrier_eq_union (L : PolygonalLink ℝ E) (m : Fin L.k) :
     L.carrier = (L.comp m).carrier ∪ L.rest m := by
   ext z
   simp only [carrier, rest, mem_iUnion, mem_union, exists_prop]
@@ -100,17 +100,17 @@ lemma carrier_eq_union (L : PolygonalLink E) (m : Fin L.k) :
 
 /-- **Reaching a component.** Some link Δ-equivalent to `L` is `L` with component `m` replaced
 by `P` (the components keep their indices). -/
-def Reaches (L : PolygonalLink E) (m : Fin L.k) (P : Polygon E) : Prop :=
-  ∃ L' : PolygonalLink E, DeltaEquiv L L' ∧
+def Reaches (L : PolygonalLink ℝ E) (m : Fin L.k) (P : Polygon ℝ E) : Prop :=
+  ∃ L' : PolygonalLink ℝ E, DeltaEquiv L L' ∧
     ∃ hk : L.k = L'.k, ∀ i, L'.comp (Fin.cast hk i) = Function.update L.comp m P i
 
-lemma Reaches.refl (L : PolygonalLink E) (m : Fin L.k) : L.Reaches m (L.comp m) :=
+lemma Reaches.refl (L : PolygonalLink ℝ E) (m : Fin L.k) : L.Reaches m (L.comp m) :=
   ⟨L, Relation.EqvGen.refl _, rfl, fun i => by simp⟩
 
 /-- **Chaining.** The second step only needs to know the new component and the rest. -/
-theorem Reaches.trans' {L : PolygonalLink E} {m : Fin L.k} {P Q : Polygon E}
+theorem Reaches.trans' {L : PolygonalLink ℝ E} {m : Fin L.k} {P Q : Polygon ℝ E}
     (h1 : L.Reaches m P)
-    (h2 : ∀ (L' : PolygonalLink E) (m' : Fin L'.k), L'.comp m' = P → L'.rest m' = L.rest m →
+    (h2 : ∀ (L' : PolygonalLink ℝ E) (m' : Fin L'.k), L'.comp m' = P → L'.rest m' = L.rest m →
       L'.Reaches m' Q) : L.Reaches m Q := by
   obtain ⟨L', hd, hk, hc⟩ := h1
   have hm' : L'.comp (Fin.cast hk m) = P := by rw [hc]; simp
@@ -136,14 +136,14 @@ theorem Reaches.trans' {L : PolygonalLink E} {m : Fin L.k} {P Q : Polygon E}
   · rw [Function.update_of_ne (fun h => hi (Fin.cast_injective _ h)), Function.update_of_ne hi,
       hoth i hi]
 
-lemma Reaches.congr {L : PolygonalLink E} {m : Fin L.k} {l l' : List E} {h : 3 ≤ l.length}
+lemma Reaches.congr {L : PolygonalLink ℝ E} {m : Fin L.k} {l l' : List E} {h : 3 ≤ l.length}
     (e : l = l') (hr : L.Reaches m (Polygon.ofList l h)) :
     L.Reaches m (Polygon.ofList l' (e ▸ h)) := by
   subst e; exact hr
 
 /-! ## The four steps in list form -/
 
-variable (L : PolygonalLink E) (m : Fin L.k)
+variable (L : PolygonalLink ℝ E) (m : Fin L.k)
 
 /-- Insert a point of the closing edge. -/
 theorem reaches_insert (x y c : E) (t : List E) (h : 3 ≤ (x :: (t ++ [y])).length)

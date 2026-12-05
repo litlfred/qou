@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from flint import arb, ctx, fmpq  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
@@ -19,12 +20,64 @@ mp = P.mp
 
 
 def coulomb_selfenergy_ball_gauss(R, s):
-    """(1/π)∫|F(k)|² dk with F = 3 j1(kR)/(kR)·exp(−k²s²/2); equals E_C/(Z²e²)."""
-    def f(k):
-        x = k * R
-        j1x = (mp.sin(x) - x * mp.cos(x)) / x ** 3 if x > mp.mpf("1e-8") else mp.mpf(1) / 3 - x ** 2 / 30
-        return (3 * j1x) ** 2 * mp.e ** (-(k * s) ** 2)
-    return mp.quad(f, [0, 1 / R, 10 / R, 50 / R, mp.inf]) / mp.pi
+    """(1/π)∫|F(k)|² dk with F = 3 j1(kR)/(kR)·exp(−k²s²/2); equals E_C/(Z²e²).
+
+    Closed form (replaces the former k-quadrature). By Parseval this is
+    (1/2)∫∫ rho(r) rho(r') erf(|r−r'|/(2s))/|r−r'|, the erf kernel being the Coulomb kernel
+    folded with exp(−k²s²). For a uniform ball of radius R the pair-distance density has
+    p(d)/d = 3d/R³ − 9d²/(4R⁴) + 3d⁴/(16R⁶) on [0, 2R], so with alpha = 1/(2s)
+        E = (1/2) Σ_m c_m ∫_0^{2R} d^m erf(alpha d) dd,
+    and  ∫_0^L d^m erf(alpha d) = L^{m+1} erf(alpha L)/(m+1)
+         − 2 alpha/(√π (m+1)) · γ((m+2)/2, alpha² L²)/(2 alpha^{m+2}),
+    with γ the lower incomplete gamma function."""
+    al, L = 1 / (2 * s), 2 * R
+    tot = mp.mpf(0)
+    for m, c in ((1, 3 / R ** 3), (2, -mp.mpf(9) / (4 * R ** 4)), (4, mp.mpf(3) / (16 * R ** 6))):
+        tot += c * (L ** (m + 1) * mp.erf(al * L) / (m + 1)
+                    - 2 * al / (mp.sqrt(mp.pi) * (m + 1)) * mp.gammainc(mp.mpf(m + 2) / 2, 0, (al * L) ** 2)
+                    / (2 * al ** (m + 2)))
+    return tot / 2
+
+
+def _ball(x):
+    """Exact arb ball of an mpf (dyadic rational, no rounding)."""
+    man, ex = x.man_exp
+    return arb(fmpq(int(man) * 2 ** ex)) if ex >= 0 else arb(fmpq(int(man), 2 ** (-ex)))
+
+
+def _ball_of_selfenergy(R, s):
+    """Same closed form as coulomb_selfenergy_ball_gauss, on arb balls (certified enclosure)."""
+    al, L = 1 / (2 * s), 2 * R
+    tot = arb(0)
+    for m, c in ((1, 3 / R ** 3), (2, -arb(9) / (4 * R ** 4)), (4, arb(3) / (16 * R ** 6))):
+        z = (al * L) ** 2
+        tot += c * (L ** (m + 1) * (al * L).erf() / (m + 1)
+                    - 2 * al / (arb.pi().sqrt() * (m + 1)) * z.gamma_lower(arb(m + 2) / 2) / (2 * al ** (m + 2)))
+    return tot / 2
+
+
+def certified_sigma_cut(R, target, lo, hi, dps):
+    """sigma with E(R, sigma) = target, by a certified cut: the smoothed-ball self-energy is strictly
+    decreasing in sigma (Gaussian smoothing of a positive-definite kernel), and every comparison is
+    decided on arb balls, so each retained bracket provably contains the root. Cuts until the bracket
+    is below 10^-dps; no floating-point root finder is involved. Returns the bracket midpoint (mpf)."""
+    with ctx.workprec(int(dps * 3.33) + 64):
+        Rb, tb = _ball(R), _ball(target)
+        lo_b, hi_b = _ball(lo), _ball(hi)
+        if not (bool(_ball_of_selfenergy(Rb, lo_b) > tb) and bool(_ball_of_selfenergy(Rb, hi_b) < tb)):
+            raise ArithmeticError("bracket does not isolate the root")
+        tol = arb(10) ** (-dps)
+        while bool((hi_b - lo_b) > tol):
+            mid = (lo_b + hi_b) / 2
+            v = _ball_of_selfenergy(Rb, mid)
+            if bool(v > tb):
+                lo_b = mid
+            elif bool(v < tb):
+                hi_b = mid
+            else:
+                raise ArithmeticError("ball too wide to decide the cut; raise precision")
+        mid = (lo_b + hi_b) / 2
+        return mp.mpf(mid.mid().str(int(dps) + 5, radius=False))
 
 
 def main() -> int:
@@ -60,7 +113,7 @@ def main() -> int:
     # Post-hoc variant (NOT preregistered, labelled as such): use the exact folded self-energy
     # for Coulomb and re-impose the A = 3 anchor on it (solve σ so E_exact(3) = 3/(5 q0² 3^{1/3})).
     target3 = mp.mpf(3) / 5 / (q0 ** 2 * mp.cbrt(3))
-    sig_x = mp.findroot(lambda t: coulomb_selfenergy_ball_gauss(cfcc * mp.cbrt(3), t) - target3, sig)
+    sig_x = certified_sigma_cut(cfcc * mp.cbrt(3), target3, sig / 4, sig * 4, 45)
     ex_rows, eX = [], []
     for nm, z1, z2, A in P.MIR.PAIRS:
         split = P.MIR.split_ame(z1, z2, A)

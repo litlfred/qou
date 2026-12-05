@@ -26,7 +26,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.Core.MertensEpsForm
 
-open QOU.Infra.MertensConvolution
+open MertensConvolution
 
 /-- `M(n)^{2q} ≤ C · n^{q+2p}` for every rational `ε = p/q > 0`, i.e.
 `|M(n)| ≤ C' n^{1/2 + p/q}`. -/

@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Core.NatMulPowBound
 
 /-!
 # Form C and q-walk series as located cuts, with explicit rates
@@ -51,14 +52,6 @@ theorem deltaB2_convergesTo {q : ℝ} (hq : 1 ≤ q ^ 2) :
   linarith
 
 /-! ### The KMS mean charge -/
-
-/-- `n ρⁿ ≤ ρ/(1 − ρ)²` for `0 ≤ ρ < 1`: one term of `Σ n ρⁿ`. -/
-theorem nat_mul_pow_le {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (n : ℕ) :
-    (n : ℝ) * ρ ^ n ≤ ρ / (1 - ρ) ^ 2 := by
-  have hn : ‖ρ‖ < 1 := by rwa [Real.norm_eq_abs, abs_of_nonneg h0]
-  have hs := hasSum_coe_mul_geometric_of_norm_lt_one hn
-  rw [← hs.tsum_eq]
-  exact hs.summable.le_tsum n (fun j _ => by positivity)
 
 /-- **The KMS mean charge is a quotient of located cuts** for `q > 1`: numerator and
 denominator converge by explicit geometric rates, and the quotient is `1/(q² − 1)`. -/

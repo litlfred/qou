@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
@@ -32,7 +33,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
 from substrate.q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 AME_D_MEV = mp.mpf("2.2245662")  # comparison only (AME2020 deuteron binding)
 
 

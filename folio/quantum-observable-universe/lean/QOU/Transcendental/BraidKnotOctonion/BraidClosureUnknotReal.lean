@@ -32,7 +32,7 @@ noncomputable def sVert (k : ℕ) : R3 :=
 
 noncomputable def sYZ (k : ℕ) : ℝ × ℝ := if k < 2 * m then S k else (-a, 0)
 
-noncomputable def strandPoly : Polygon R3 := polyOf (N := 2 * m + 2) fun i => sVert m a S i
+noncomputable def strandPoly : Polygon ℝ R3 := polyOf (N := 2 * m + 2) fun i => sVert m a S i
 
 lemma strandPoly_n : (strandPoly m a S).n = 2 * m + 4 := rfl
 

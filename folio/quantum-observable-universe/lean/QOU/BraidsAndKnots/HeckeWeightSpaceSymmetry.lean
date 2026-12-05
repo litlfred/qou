@@ -124,10 +124,10 @@ theorem Δ_conj₂ (q qi : R) (hq : q * qi = 1) :
 def gens (X Y : M3 R) : Fin 2 → M3 R := ![X, Y]
 
 /-- `σ₀ ↦ A₁, σ₁ ↦ A₂` (the `(2,1)` weight space). -/
-noncomputable def ρp (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
+def ρp (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
   FreeAlgebra.lift R (gens (A₁ q qi) (A₂ q qi))
 /-- `σ₀ ↦ A₂, σ₁ ↦ A₁` (the `(1,2)` weight space). -/
-noncomputable def ρn (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
+def ρn (q qi : R) : FreeAlgebra R (Fin 2) →ₐ[R] M3 R :=
   FreeAlgebra.lift R (gens (A₂ q qi) (A₁ q qi))
 
 theorem ρn_eq_conj (q qi : R) (hq : q * qi = 1) (x : FreeAlgebra R (Fin 2)) :
@@ -162,7 +162,7 @@ def unitA₁ (q qi : R) (hq : q * qi = 1) : (M3 R)ˣ :=
   ⟨A₁ q qi, A₁ q qi - (q - qi) • 1, hecke₁ q qi hq, hecke₁' q qi hq⟩
 
 /-- The photon `γ(φ)` as a free-algebra element, with `σ₁⁻¹` written `σ₁ - h`. -/
-noncomputable def freePhoton (q qi : R) (c : QOU.Photon.Colour R) : FreeAlgebra R (Fin 2) :=
+def freePhoton (q qi : R) (c : QOU.Photon.Colour R) : FreeAlgebra R (Fin 2) :=
   1 + c.phi0 • FreeAlgebra.ι R 0 + c.phi1 • FreeAlgebra.ι R 1 +
     c.phi01 • (FreeAlgebra.ι R 0 * (FreeAlgebra.ι R 1 - algebraMap R _ (q - qi)))
 

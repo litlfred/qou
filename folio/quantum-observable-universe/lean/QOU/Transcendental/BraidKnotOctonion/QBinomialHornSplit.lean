@@ -1,3 +1,4 @@
+import QOU.Core.BinomialProductDiv
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 
@@ -28,17 +29,6 @@ Archimedean step: T2 log_qBinomSin_horn
 namespace QOU.Knot.FigureEightVolume
 
 open Real Finset
-
-/-- `∏_{j<k} (n − j)/(j + 1) = C(n, k)`. -/
-theorem prod_range_div_eq_choose (n : ℕ) : ∀ k, k ≤ n →
-    ∏ j ∈ range k, (((n - j : ℕ) : ℝ) / ((j + 1 : ℕ) : ℝ)) = (n.choose k : ℝ)
-  | 0, _ => by simp
-  | k + 1, hk => by
-    rw [prod_range_succ, prod_range_div_eq_choose n k (by omega)]
-    have h := Nat.choose_succ_right_eq n k
-    have hk1 : ((k + 1 : ℕ) : ℝ) ≠ 0 := by positivity
-    rw [mul_div_assoc', div_eq_iff hk1]
-    exact_mod_cast h.symm
 
 /-- The modulus of the Gaussian binomial `[n,k]` at `q = e^{2πi/N}`, as a sine ratio. -/
 noncomputable def qBinomSin (N n k : ℕ) : ℝ :=

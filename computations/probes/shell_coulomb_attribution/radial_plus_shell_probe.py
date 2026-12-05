@@ -19,13 +19,14 @@ import folded_yukawa_probe as F  # noqa: E402
 import kruppa_radius_probe as K  # noqa: E402
 import redetrend_shell_probe as RD  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import tetrahedral_3d_simplicial_binding as T  # noqa: E402
 from coulomb_energy import coulomb_energy_mev  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)
 
 
 def placement_B(rows, layers, mp_pred):

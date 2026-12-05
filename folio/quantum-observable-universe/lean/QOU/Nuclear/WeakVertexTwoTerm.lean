@@ -66,11 +66,11 @@ variable {K : Type*} [Field K] [CharZero K]
 /-! ## 1. The three-dimensional weight space -/
 
 /-- `ρ(σ₀)` on `W_{+1} = span(uud, udu, duu)` (and `ρ(σ₁)` on `W_{−1}`), Jimbo `Ř`. -/
-noncomputable def A (q : K) : Matrix (Fin 3) (Fin 3) K :=
+def A (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![q, 0, 0; 0, 0, 1; 0, 1, q - q⁻¹]
 
 /-- `ρ(σ₁)` on `W_{+1}` (and `ρ(σ₀)` on `W_{−1}`). -/
-noncomputable def B (q : K) : Matrix (Fin 3) (Fin 3) K :=
+def B (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
 
 /-- `1 + q² + q⁴ = vᵀv` for `v = (1, q, q²)`. -/
@@ -81,7 +81,7 @@ def vvT (q : K) : Matrix (Fin 3) (Fin 3) K :=
   !![1, q, q ^ 2; q, q ^ 2, q ^ 3; q ^ 2, q ^ 3, q ^ 4]
 
 /-- The trivial-isotypic idempotent `P₃ = v vᵀ / (q⁴ + q² + 1)`, `v = (1, q, q²)`. -/
-noncomputable def P3 (q : K) : Matrix (Fin 3) (Fin 3) K :=
+def P3 (q : K) : Matrix (Fin 3) (Fin 3) K :=
   (nrm q)⁻¹ • vvT q
 
 theorem vvT_mul_vvT (q : K) : vvT q * vvT q = nrm q • vvT q := by
@@ -174,16 +174,16 @@ theorem trace_BA_pow_five (q : K) (hq : q ≠ 0) : ((B q * A q) ^ 5).trace = q ^
 
 /-- The expectation onto the commutant: `E(Q) = Σ_λ (Tr(Q P_λ)/Tr P_λ) P_λ`,
 with `P₍₃₎ = P₃` (trace 1) and `P₍₂₁₎ = 1 − P₃` (trace 2). -/
-noncomputable def Eproj (q : K) (Q : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
+def Eproj (q : K) (Q : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
   (diagonal Q * P3 q).trace • P3 q +
     ((diagonal Q * (1 - P3 q)).trace / 2) • (1 - P3 q)
 
 /-- The connected part: `E(Q) − (Tr Q / 3)·1`. -/
-noncomputable def Econn (q : K) (Q : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
+def Econn (q : K) (Q : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
   Eproj q Q - ((diagonal Q).trace / 3) • (1 : Matrix (Fin 3) (Fin 3) K)
 
 /-- `κ(Q) = Tr(Q P₃) − Tr Q / 3`, the connected coefficient on the trivial block. -/
-noncomputable def kappa (q : K) (Q : Fin 3 → K) : K :=
+def kappa (q : K) (Q : Fin 3 → K) : K :=
   (diagonal Q * P3 q).trace - (diagonal Q).trace / 3
 
 theorem kappa_eq (q : K) (Q : Fin 3 → K) (hn : nrm q ≠ 0) :
@@ -233,22 +233,22 @@ theorem trace_Econn_BA_pow_five (q : K) (Q : Fin 3 → K) (hq : q ≠ 0) (hn : n
 /-! ## 4. The two-term form factor -/
 
 /-- `[2]_q = q + q⁻¹`. -/
-noncomputable def qd2 (q : K) : K := q + q⁻¹
+def qd2 (q : K) : K := q + q⁻¹
 
 /-- One-term trace of `(σ₀σ₁)⁵` on `V^{⊗3}`: `W_{±3}` contribute `q^{±3}·q¹⁰`, `W_{±1}` contribute
 `q^{±1}·(q¹⁰ − 1)`. -/
-noncomputable def tOne (q : K) : K :=
+def tOne (q : K) : K :=
   (q ^ 3 * q ^ 10 + q⁻¹ ^ 3 * q ^ 10 + q * ((A q * B q) ^ 5).trace +
     q⁻¹ * ((B q * A q) ^ 5).trace) / qd2 q ^ 3
 
 /-- Connected (second) term: `W_{±3}` are one-dimensional and contribute `0`; `Qp`, `Qm` are the
 charge insertions on `W_{+1}`, `W_{−1}`. -/
-noncomputable def tTwo (q : K) (Qp Qm : Fin 3 → K) : K :=
+def tTwo (q : K) (Qp Qm : Fin 3 → K) : K :=
   (q * (Econn q Qp * (A q * B q) ^ 5).trace + q⁻¹ * (Econn q Qm * (B q * A q) ^ 5).trace) /
     qd2 q ^ 3
 
 /-- The two-term form factor `𝒲₂ = t₁ + c_em·t₂`. -/
-noncomputable def twoTerm (q c : K) (Qp Qm : Fin 3 → K) : K :=
+def twoTerm (q c : K) (Qp Qm : Fin 3 → K) : K :=
   tOne q + c * tTwo q Qp Qm
 
 /-- **The one-term part is the convention-D closed form** `𝒲(q) = q²(q¹² + q⁸ − 1)/(q² + 1)²`. -/
@@ -282,10 +282,10 @@ Charges `quark (u, d) = (2/3, −1/3)`, `lepton (ν, e⁻) = (0, −1)` (the aud
 `(1/9, −5/9, −5/9)`. This colouring is an example; nothing selects it. -/
 
 /-- `Q_pair` on `W_{+1}`, lepton on strand 0. -/
-noncomputable def QpLeptonFirst : Fin 3 → K := ![-2 / 9, -2 / 9, -8 / 9]
+def QpLeptonFirst : Fin 3 → K := ![-2 / 9, -2 / 9, -8 / 9]
 
 /-- `Q_pair` on `W_{−1}`, lepton on strand 0. -/
-noncomputable def QmLeptonFirst : Fin 3 → K := ![1 / 9, -5 / 9, -5 / 9]
+def QmLeptonFirst : Fin 3 → K := ![1 / 9, -5 / 9, -5 / 9]
 
 theorem tTwo_lepton_first (q : K) (hq : q ≠ 0) (hn : nrm q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     tTwo q QpLeptonFirst QmLeptonFirst =
