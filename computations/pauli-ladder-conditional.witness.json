@@ -1,13 +1,13 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:53:19.184134+00:00",
-  "commitSha": "3518da7256a6368a5d2cc45cd51fc4ffb9cef182",
+  "computedAt": "2026-12-05T11:23:37.116240+00:00",
+  "commitSha": "ae93a5439579809b2705fd8350f6e02c0342ffc4",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
-      "computed": "8.02505340083",
-      "expected": "8.02505340083",
+      "computed": "11.6770861499",
+      "expected": "11.6770861499",
       "passed": true,
       "tolerance": "0",
       "source": "sym_energy_even with d = 8 eps_F/(3A)"
@@ -21,6 +21,14 @@
       "source": "mass-table-comprehensive summary"
     },
     {
+      "name": "t1_pair_bonus_in_preregistered_window",
+      "computed": "1.27850292191",
+      "expected": "1.20",
+      "passed": true,
+      "tolerance": "0.36",
+      "source": "computations/probes/beta_isospin_step/T1_INTERFACE_PREREGISTRATION.md"
+    },
+    {
       "name": "qbeta_set_size",
       "computed": "1009",
       "expected": "1009",
@@ -30,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "a524ad0db5aa",
-  "scriptCommitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
+  "scriptHash": "36d15bcbd878",
+  "scriptCommitSha": "647f9af6f271a8fe2b040d1b07b41cb3e7433cac",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,6 +52,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
@@ -54,14 +63,14 @@
     ],
     "reproduce": "python3 -u computations/pauli_ladder_conditional.py"
   },
-  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).",
+  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (FCC network density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow). Also the composite Q_beta- row with the T = 1 interface pair bonus on top; Conditional on conj:t1-interface-pairing (owner card 2026-12-05).",
   "data": {
     "hypothesis": {
       "conjecture": "conj:pauli-ladder-fermi-spacing",
       "lean_class": "QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
       "derived_part": "ladder identities sym_energy_even, delta3_even_centre, delta3_odd_centre (PauliLadderSymmetry.lean)",
       "readings": [
-        "radius law R = lambda_pi A^(1/3) (coulomb_energy.R0_FM)",
+        "Fermi density of the FCC bond network: R = r0_FCC A^(1/3), r0_FCC = (3/(4 pi sqrt2))^(1/3) (3/2) lambda_pi (owner tap 2026-12-04)",
         "Fermi-gas level spacing d = 8 eps_F / (3A)"
       ],
       "no_fit": "no parameter fitted, scanned or chosen against data"
@@ -69,48 +78,73 @@
     "inputs": {
       "m_N_model_MeV": "938.690305867037",
       "lambda_pi_fm": "1.41381693076304",
-      "eps_F_MeV": "24.0751602024836",
-      "a_kin_MeV": "8.02505340082786",
-      "qbeta_free_neutron_model_MeV": "0.325433928734692"
+      "r0_fermi_fcc_fm": "1.17206015343023",
+      "eps_F_MeV": "35.0312584496374",
+      "a_kin_MeV": "11.6770861498791",
+      "qbeta_free_neutron_model_MeV": "0.349878974933204"
     },
     "binding": {
       "count": 2542,
       "production_mean_abs_pct": "30.005661",
       "production_median_abs_pct": "31.653191",
-      "conditional_mean_abs_pct": "33.278691",
-      "conditional_median_abs_pct": "34.19693",
-      "conditional_within_10pct": 13,
-      "conditional_bound": 2541,
+      "conditional_mean_abs_pct": "35.004183",
+      "conditional_median_abs_pct": "35.402774",
+      "conditional_within_10pct": 4,
+      "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-31.1533",
-        "A_17_to_56": "-26.1481",
-        "A_57_to_150": "-31.6537",
-        "A_151_plus": "-37.2279"
+        "A_2_to_16": "-45.8759",
+        "A_17_to_56": "-27.9823",
+        "A_57_to_150": "-32.7699",
+        "A_151_plus": "-38.7616"
       }
+    },
+    "t1_pairing": {
+      "conjecture": "conj:t1-interface-pairing",
+      "lean_class": "QOU.Nuclear.T1InterfacePairing.PairBonus",
+      "derived_part": "beta- shifts +P (odd-odd), -P (even-even), 0 (odd A): qbeta_shift_* (T1InterfacePairing.lean)",
+      "readings": [
+        "P = -U1 ln mu_plus: one T = 1 interface per completed like pair",
+        "U1 = m_e/f (owner ruling 2026-12-04), the only scale tried"
+      ],
+      "not_blind": "the target pair bonus (1.16-1.22 MeV for A > 56) was known before the preregistered test",
+      "light_band_shortfall": "A 17-56 needs about 2.12 MeV; P is about 40 % short there",
+      "q0": "1.1099785827513808076",
+      "mu_plus": "0.75270211325196540159",
+      "U1_MeV": "4.5004123392215908533",
+      "P_MeV": "1.2785029219143958803"
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "609.28957",
-      "production_median_abs_pct": "173.43493",
-      "production_exothermic": 273,
+      "production_mean_abs_pct": "607.2636",
+      "production_median_abs_pct": "173.48655",
+      "production_exothermic": 276,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "73.285",
-        "A_17_to_56": "84.2995",
-        "A_57_to_150": "160.908",
-        "A_151_plus": "460.652"
+        "A_2_to_16": "73.1829",
+        "A_17_to_56": "84.1652",
+        "A_57_to_150": "160.4",
+        "A_151_plus": "458.603"
       },
-      "conditional_mean_abs_pct": "246.98892",
-      "conditional_median_abs_pct": "76.881696",
-      "conditional_exothermic": 721,
+      "conditional_mean_abs_pct": "207.07714",
+      "conditional_median_abs_pct": "46.431501",
+      "conditional_exothermic": 947,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "25.5708",
-        "A_17_to_56": "38.6111",
-        "A_57_to_150": "59.0848",
-        "A_151_plus": "176.871"
+        "A_2_to_16": "27.5628",
+        "A_17_to_56": "24.7009",
+        "A_57_to_150": "35.6555",
+        "A_151_plus": "112.555"
+      },
+      "conditional_pair_mean_abs_pct": "206.48036",
+      "conditional_pair_median_abs_pct": "42.937218",
+      "conditional_pair_exothermic": 957,
+      "conditional_pair_median_abs_pct_by_band": {
+        "A_2_to_16": "27.5628",
+        "A_17_to_56": "25.1329",
+        "A_57_to_150": "35.2765",
+        "A_151_plus": "109.844"
       }
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads the proton-pinned production mass table; evaluates mu_plus and U1 at the proton q0"
 }
