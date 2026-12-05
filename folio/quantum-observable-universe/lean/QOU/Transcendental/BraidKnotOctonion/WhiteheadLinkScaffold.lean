@@ -151,7 +151,7 @@ class VdVWhiteheadLemma4 : Prop where
     `(2π/N)·log ‖J_N‖ → 4·Cl₂(π/2) = 4G = Vol(L5a1)`.
 
     **The squeeze is no longer hand-rolled.**  It is
-    `QOU.MathlibExt.tendsto_log_div_of_sandwich` — *a sub-exponential sandwich
+    `MathlibExt.tendsto_log_div_of_sandwich` — *a sub-exponential sandwich
     does not move an exponential growth rate* — instantiated at
 
         m N = majorant N / N^p ,   S N = ‖J_N‖ ,   c N = N^p ,
@@ -180,7 +180,7 @@ theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
   have h2pi : (0:ℝ) < 2 * π := by linarith
   obtain ⟨p, hp⟩ := VdVWhiteheadLemma4.phase_cost
   -- `log N / N → 0`, the one analytic fact, borrowed rather than re-proved
-  have hlogN := QOU.MathlibExt.tendsto_log_natCast_div_atTop
+  have hlogN := MathlibExt.tendsto_log_natCast_div_atTop
   -- restate the hypothesis in the `log(·)/N` normalisation the lemma uses
   have hMaj' : Filter.Tendsto
       (fun N : ℕ => Real.log (whiteheadLinkMajorant N) / (N:ℝ))
@@ -193,7 +193,7 @@ theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
   have key : Filter.Tendsto
       (fun N : ℕ => Real.log ‖whiteheadLinkKashaev N‖ / (N:ℝ))
       Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2 / (2 * π))) := by
-    refine QOU.MathlibExt.tendsto_log_div_of_sandwich
+    refine MathlibExt.tendsto_log_div_of_sandwich
       (m := fun N : ℕ => whiteheadLinkMajorant N / (N:ℝ) ^ p)
       (c := fun N : ℕ => (N:ℝ) ^ p) ?_ ?_ ?_ ?_ ?_ ?_
     · filter_upwards [Filter.eventually_ge_atTop 1] with N hN

@@ -27,6 +27,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 namespace QOU.Archimedean
 
 open Real Complex QOU.MathlibExt QOU.QPochhammer
+open _root_.MathlibExt
 
 /-- **`LiTwo(−1) = −π²/12`.** The corpus's series at `x = −1` is exactly the
 alternating `ζ(2)`, termwise. -/

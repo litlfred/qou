@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:tritium-mirror-coulomb-closure",
-  title: "Tritium endpoint from the mirror Coulomb difference",
-  lean: { ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.TritiumMirrorCoulombClosure" },
+  title: "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle",
+  lean: { ref: "qou:QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3" },
   tags: ["beta-decay", "tritium", "mirror-nuclei"],
 });
