@@ -128,6 +128,7 @@ export default chapter({
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
         "folded-yukawa-shell-term",
+        "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
         "site-packed-charge",
         "watson-fcc-thomson-blob-coulomb",

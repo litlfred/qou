@@ -133,9 +133,9 @@ because the smooth base (≈ 1.6 MeV) and the shell scatter (rms ≈ 3 MeV) stil
 Status: wired as a Conditional row (owner card 2026-12-05, "A: Yes, as a Conditional row"). Paper conjecture
 `conj:t1-interface-pairing` (`folio/quantum-observable-universe/observations/t1-interface-pairing.md`); Lean class
 `QOU.Nuclear.T1InterfacePairing.PairBonus`, no instance, with the β⁻ shifts +P / −P / 0 proved sorry-free (`qbeta_shift_*`).
-The row is computed in mpmath by `computations/pauli_ladder_conditional.py` (key `conditional_pair`, median 59.04 %,
-773/1009 exothermic) and shown in ACCURACY.md §3.4b beside the Pauli-ladder headline (62.2 %), which stays the headline.
-Production binding is unchanged; nothing is labelled Derived. The light band does not improve: A 17–56 median 38.8 % → 39.5 %
+The row is computed in mpmath by `computations/pauli_ladder_conditional.py` (key `conditional_pair`, median 42.94 %,
+957/1009 exothermic on the FCC-density Pauli ladder; 59.04 % / 773 on the earlier radius-law ladder) and shown in ACCURACY.md §3.4b beside the Pauli-ladder headline (46.4 %), which stays the headline.
+Production binding is unchanged; nothing is labelled Derived. The light band does not improve: A 17–56 median 38.8 % → 39.5 % on the radius-law ladder (FCC density: 24.7 % → 25.1 %)
 in the producer's banding (A 17–56 needs about 2.12 MeV of pair bonus, so P is about 40 % short there); A 2–16 28.99 % → 25.55 %,
 57–150 50.97 % → 47.23 %, A ≥ 151 190.8 % → 172.9 %. (The band figures above from `score.py` use different band edges.)
 
@@ -158,3 +158,6 @@ light-band target, which is selection against the data.
 
 Both papers are open access on arXiv. They are not yet in `library/`: arxiv.org is blocked from this container (403 at the
 proxy, 2026-12-05), so ingestion waits on network access.
+
+
+Restore note (2026-12-05): the pairing row was overwritten when `647f9af6f` (Pauli density = FCC, rebuilt from PR 11366) landed after PR 11746; it was re-applied on the FCC-density ladder. The Pauli-only median is now 46.4 % and +pairing 42.9 %; P (1.2785 MeV) is unchanged.
