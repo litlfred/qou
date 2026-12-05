@@ -42,7 +42,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 /-- The point at parameter `u` on edge `i`. -/
 def seg (i : Fin (P.n + 1)) (u : ℝ) : E := (1 - u) • P.v i + u • P.v (P.next i)
@@ -122,10 +122,10 @@ end Polygon
 /-- **A polygonal link from jointly injective pieces.** If no two half-open pieces of the
 components (in the same or in different components) share a point, the components form a
 polygonal link. -/
-def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon E)
+def PolygonalLink.ofPieceInjective (k : ℕ) (C : Fin k → Polygon ℝ E)
     (h : ∀ (a b : Fin k) (i : Fin ((C a).n + 1)) (j : Fin ((C b).n + 1)) (u u' : ℝ),
       u ∈ Ico (0 : ℝ) 1 → u' ∈ Ico (0 : ℝ) 1 → (C a).seg i u = (C b).seg j u' → a = b) :
-    (hC : ∀ a, (C a).PieceInjective) → PolygonalLink E := fun hC =>
+    (hC : ∀ a, (C a).PieceInjective) → PolygonalLink ℝ E := fun hC =>
   { k := k
     comp := C
     simple := fun a => (C a).isSimple_of_pieceInjective (hC a)

@@ -88,9 +88,53 @@ end Linear
 
 section Ratios
 
+variable {F : Type*} [Field F]
+
+/-- **The C1 sum rule.** Dividing `trace_splits` by the free trace: the `T = 1` and `T = 0`
+ratios of composition C1 sum to the bare γγ ratio `μ_G = tr(W·G)/tr(W)`. -/
+theorem channel_ratio_sum (tPlus tMinus tG tW : F) (hsplit : tPlus + tMinus = tG) :
+    tPlus / tW + tMinus / tW = tG / tW := by
+  rw [← add_div, hsplit]
+
+/-- **The C4/C5 average.** With channel weights `w_T = tr(W·P_T)/tr(W)` and relative ratios
+`μ_Tʳᵉˡ = tr(W·G·P_T)/tr(W·P_T)`, the bare ratio is their weighted sum. -/
+theorem relative_channel_average (tPlus tMinus tWPlus tWMinus tW : F)
+    (hWp : tWPlus ≠ 0) (hWm : tWMinus ≠ 0) :
+    (tWPlus / tW) * (tPlus / tWPlus) + (tWMinus / tW) * (tMinus / tWMinus)
+      = (tPlus + tMinus) / tW := by
+  field_simp
+
 end Ratios
 
 section Order
+
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+/-- In a sum rule `μ₊ + μ₋ = μ_G`, the `T = 1` channel is unbound and the `T = 0` channel
+has positive ratio only if `μ₋ < μ_G − 1`. -/
+theorem minus_lt_of_signPattern (μp μm μG : F) (hsum : μp + μm = μG) (hp : 1 < μp) :
+    μm < μG - 1 := by
+  linarith
+
+/-- Contrapositive: if the `T = 0` ratio is at least `μ_G − 1`, the `T = 1` channel is
+bound or marginal (`μ₊ ≤ 1`). -/
+theorem plus_le_one_of_minus_ge (μp μm μG : F) (hsum : μp + μm = μG) (hm : μG - 1 ≤ μm) :
+    μp ≤ 1 := by
+  linarith
+
+/-- **At least one relative channel is unbound.** A convex combination with positive
+weights that exceeds `1` has a term exceeding `1`. -/
+theorem some_channel_unbound_of_bare_unbound (wp wm μp μm μG : F)
+    (hwp : 0 < wp) (hwm : 0 < wm) (hw : wp + wm = 1) (havg : wp * μp + wm * μm = μG)
+    (hG : 1 < μG) : 1 < μp ∨ 1 < μm := by
+  by_contra h
+  push_neg at h
+  obtain ⟨hp, hm⟩ := h
+  have : wp * μp + wm * μm ≤ wp * 1 + wm * 1 := by
+    have h1 : wp * μp ≤ wp * 1 := mul_le_mul_of_nonneg_left hp (le_of_lt hwp)
+    have h2 : wm * μm ≤ wm * 1 := mul_le_mul_of_nonneg_left hm (le_of_lt hwm)
+    linarith
+  linarith
 
 end Order
 

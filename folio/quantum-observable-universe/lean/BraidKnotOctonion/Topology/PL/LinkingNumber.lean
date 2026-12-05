@@ -40,11 +40,11 @@ local notation "E3" => Fin 3 → ℝ
 
 /-! ## Telescoping around a polygon -/
 
-lemma sum_next {M : Type*} [AddCommMonoid M] (P : Polygon E3) (g : Fin (P.n + 1) → M) :
+lemma sum_next {M : Type*} [AddCommMonoid M] (P : Polygon ℝ E3) (g : Fin (P.n + 1) → M) :
     ∑ i, g (P.next i) = ∑ i, g i :=
   Equiv.sum_comp (finRotate (P.n + 1)) g
 
-lemma telescope (P : Polygon E3) (g : Fin (P.n + 1) → ℤ) :
+lemma telescope (P : Polygon ℝ E3) (g : Fin (P.n + 1) → ℤ) :
     ∑ i, (g (P.next i) - g i) = 0 := by
   rw [Finset.sum_sub_distrib, sum_next, sub_self]
 
@@ -88,9 +88,9 @@ lemma iota_eq_zero_of_disjoint {p q a b c : E3}
 /-! ## Edge sums and subdivision -/
 
 /-- The sum of `F` over the oriented edges of a polygon. -/
-def edgeSum (P : Polygon E3) (F : E3 → E3 → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
+def edgeSum (P : Polygon ℝ E3) (F : E3 → E3 → ℤ) : ℤ := ∑ i, F (P.v i) (P.v (P.next i))
 
-lemma edgeSum_subdivideLast (P : Polygon E3) (c : E3) (F : E3 → E3 → ℤ) :
+lemma edgeSum_subdivideLast (P : Polygon ℝ E3) (c : E3) (F : E3 → E3 → ℤ) :
     edgeSum (P.subdivideLast c) F =
       edgeSum P F - F (P.v (Fin.last _)) (P.v 0) + F (P.v (Fin.last _)) c + F c (P.v 0) := by
   have h0 : (0 : Fin (P.n + 2)) = (0 : Fin (P.n + 1)).castSucc := rfl
@@ -113,11 +113,11 @@ lemma edgeSum_subdivideLast (P : Polygon E3) (c : E3) (F : E3 → E3 → ℤ) :
 /-! ## The cone count -/
 
 /-- The signed intersection of `Q` with the cone over `P` from `o`. -/
-noncomputable def lkCone (o : E3) (P Q : Polygon E3) : ℤ :=
+noncomputable def lkCone (o : E3) (P Q : Polygon ℝ E3) : ℤ :=
   ∑ j, ∑ i, iota (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))
 
 /-- **The cone count does not depend on the cone point** (general position). -/
-theorem lkCone_indep (o o' : E3) (P Q : Polygon E3)
+theorem lkCone_indep (o o' : E3) (P Q : Polygon ℝ E3)
     (hgen : ∀ i j, GenPos6 (Q.v j) (Q.v (Q.next j)) o o' (P.v i) (P.v (P.next i))) :
     lkCone o P Q = lkCone o' P Q := by
   -- the tetrahedron identity on `o o' a b`, rearranged
@@ -161,7 +161,7 @@ theorem lkCone_indep (o o' : E3) (P Q : Polygon E3)
 
 /-- **A Δ-move of `P` does not change the cone count**, when its triangle misses `Q`
 (general position). -/
-theorem lkCone_delta_left (o c : E3) (P Q : Polygon E3)
+theorem lkCone_delta_left (o c : E3) (P Q : Polygon ℝ E3)
     (hgen : ∀ j, GenPos6 (Q.v j) (Q.v (Q.next j)) o (P.v (Fin.last _)) c (P.v 0))
     (hdisj : ∀ j, Disjoint (segment ℝ (Q.v j) (Q.v (Q.next j)))
       (convexHull ℝ {P.v (Fin.last _), c, P.v 0})) :
@@ -195,7 +195,7 @@ theorem lkCone_delta_left (o c : E3) (P Q : Polygon E3)
 
 /-- **A Δ-move of `Q` does not change the cone count**, when its triangle misses `P`
 (general position). -/
-theorem lkCone_delta_right (o z : E3) (P Q : Polygon E3)
+theorem lkCone_delta_right (o z : E3) (P Q : Polygon ℝ E3)
     (hgen : ∀ i, GenPos6 (Q.v (Fin.last _)) z (Q.v 0) o (P.v i) (P.v (P.next i)))
     (hdisj : ∀ i, Disjoint (segment ℝ (P.v i) (P.v (P.next i)))
       (convexHull ℝ {Q.v (Fin.last _), z, Q.v 0})) :
@@ -229,7 +229,7 @@ theorem lkCone_delta_right (o z : E3) (P Q : Polygon E3)
 
 /-- **The cone count is symmetric** (general position): counting `Q` against the cone over `P`
 from `o` gives the same as counting `P` against the cone over `Q` from `o'`. -/
-theorem lkCone_symm (o o' : E3) (P Q : Polygon E3)
+theorem lkCone_symm (o o' : E3) (P Q : Polygon ℝ E3)
     (hgen : ∀ i j, GenPos6 o' (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i))) :
     lkCone o P Q = lkCone o' Q P := by
   have key : ∀ i j, iota (Q.v j) (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)) -

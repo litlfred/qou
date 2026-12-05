@@ -45,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Polygon
 
-variable {Q : Polygon E}
+variable {Q : Polygon ℝ E}
 
 /-- At each vertex the two incident edges do not point the same way. -/
 lemma IsSimple.not_sameRay (hQ : Q.IsSimple) (i : Fin (Q.n + 1)) :
