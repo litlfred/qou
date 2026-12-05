@@ -758,18 +758,6 @@ theorem nrm3_sq (x₁ x₂ x₃ : ℝ) :
     nrm3 x₁ x₂ x₃ ^ 2 = x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2 :=
   Real.sq_sqrt (by positivity)
 
-/-- **`|det3| ≤ ‖a‖ ‖b‖ ‖c‖`.** -/
-theorem abs_det3_le (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) :
-    |det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃|
-      ≤ nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ * nrm3 c₁ c₂ c₃ := by
-  have hprod : nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ * nrm3 c₁ c₂ c₃
-      = Real.sqrt ((a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) * (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2)
-          * (c₁ ^ 2 + c₂ ^ 2 + c₃ ^ 2)) := by
-    unfold nrm3
-    rw [← Real.sqrt_mul (by positivity), ← Real.sqrt_mul (by positivity)]
-  rw [hprod, ← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (det3_sq_le a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃)
-
 /-! ### §9b  The Gauss integrand is dominated by the Möbius mutual integrand -/
 
 /-- **The pointwise domination.**
@@ -786,6 +774,17 @@ theorem gaussIntegrand_le_mutualIntegrand
     (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) (hc : 0 < nrm3 c₁ c₂ c₃) :
     |det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃| / nrm3 c₁ c₂ c₃ ^ 3
       ≤ nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ / nrm3 c₁ c₂ c₃ ^ 2 := by
+  /- **`|det3| ≤ ‖a‖ ‖b‖ ‖c‖`.** -/
+  have abs_det3_le (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) :
+      |det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃|
+        ≤ nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ * nrm3 c₁ c₂ c₃ := by
+    have hprod : nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ * nrm3 c₁ c₂ c₃
+        = Real.sqrt ((a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) * (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2)
+            * (c₁ ^ 2 + c₂ ^ 2 + c₃ ^ 2)) := by
+      unfold nrm3
+      rw [← Real.sqrt_mul (by positivity), ← Real.sqrt_mul (by positivity)]
+    rw [hprod, ← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt (det3_sq_le a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃)
   have hle := abs_det3_le a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃
   calc |det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃| / nrm3 c₁ c₂ c₃ ^ 3
       ≤ (nrm3 a₁ a₂ a₃ * nrm3 b₁ b₂ b₃ * nrm3 c₁ c₂ c₃) / nrm3 c₁ c₂ c₃ ^ 3 := by
@@ -864,31 +863,29 @@ noncomputable def separatedLink (m : M) (R : ℝ) : LinkEmbedding M 2 where
     rw [if_neg hij]; positivity
   sep_self := by intro i s t; simp [pointKnot]
 
-theorem separatedLink_hasUniformSeparation (m : M) (R : ℝ) :
-    LinkEmbedding.HasUniformSeparation (separatedLink m R) (1 + |R|) := by
-  refine ⟨by positivity, ?_⟩
-  intro i j hij s t
-  show (1 + |R|) ≤ (if i = j then 0 else 1 + |R|)
-  rw [if_neg hij]
-
-/-- The pair energy of `separatedLink` is at most `1 / (1 + |R|)²` — §3's own
-    `innerPairEnergy_le`, with the constant integrand discharging its
-    measurability hypothesis. -/
-theorem innerPairEnergy_separatedLink_le (m : M) (R s : ℝ) :
-    (separatedLink m R).innerPairEnergy 0 1 s ≤ 1 / (1 + |R|) ^ 2 := by
-  have hconst : (fun t => (separatedLink m R).mutualIntegrand 0 1 s t)
-      = fun _ : ℝ => 1 / (1 + |R|) ^ 2 := by
-    funext t
-    show 1 / ((separatedLink m R).sep 0 s 1 t) ^ 2 = 1 / (1 + |R|) ^ 2
-    rw [show (separatedLink m R).sep 0 s 1 t
-        = (if (0 : Fin 2) = 1 then 0 else 1 + |R|) from rfl,
-      if_neg (by decide : ¬ (0 : Fin 2) = 1)]
-  exact LinkEmbedding.innerPairEnergy_le _ (separatedLink_hasUniformSeparation m R)
-    (by decide) s (by rw [hconst]; exact measurable_const)
-
 /-- **Every sufficiently small positive value is realised.** -/
 theorem innerPairEnergy_separatedLink_small (m : M) {ε : ℝ} (hε : 0 < ε) (s : ℝ) :
     ∃ R : ℝ, (separatedLink m R).innerPairEnergy 0 1 s ≤ ε := by
+  /- The pair energy of `separatedLink` is at most `1 / (1 + |R|)²` — §3's own
+      `innerPairEnergy_le`, with the constant integrand discharging its
+      measurability hypothesis. -/
+  have innerPairEnergy_separatedLink_le (m : M) (R s : ℝ) :
+      (separatedLink m R).innerPairEnergy 0 1 s ≤ 1 / (1 + |R|) ^ 2 := by
+    have separatedLink_hasUniformSeparation (m : M) (R : ℝ) :
+        LinkEmbedding.HasUniformSeparation (separatedLink m R) (1 + |R|) := by
+      refine ⟨by positivity, ?_⟩
+      intro i j hij s t
+      show (1 + |R|) ≤ (if i = j then 0 else 1 + |R|)
+      rw [if_neg hij]
+    have hconst : (fun t => (separatedLink m R).mutualIntegrand 0 1 s t)
+        = fun _ : ℝ => 1 / (1 + |R|) ^ 2 := by
+      funext t
+      show 1 / ((separatedLink m R).sep 0 s 1 t) ^ 2 = 1 / (1 + |R|) ^ 2
+      rw [show (separatedLink m R).sep 0 s 1 t
+          = (if (0 : Fin 2) = 1 then 0 else 1 + |R|) from rfl,
+        if_neg (by decide : ¬ (0 : Fin 2) = 1)]
+    exact LinkEmbedding.innerPairEnergy_le _ (separatedLink_hasUniformSeparation m R)
+      (by decide) s (by rw [hconst]; exact measurable_const)
   refine ⟨1 / ε, le_trans (innerPairEnergy_separatedLink_le m (1 / ε) s) ?_⟩
   rw [abs_of_pos (by positivity : (0:ℝ) < 1 / ε)]
   rw [div_le_iff₀ (by positivity)]
@@ -1182,28 +1179,6 @@ reached from the charge side as well. In particular this is **not** a prediction
 of `b3_asym`; it is a statement about where any such prediction would have to
 come from. -/
 
-/-- **The channel's `b₃` depends only on the pair and triple separations.**
-
-    Note `Lquad` is unconstrained: `BindingMap.b3` is built from `pair` and
-    `triple` alone, so the four-component assembly does not enter. -/
-theorem mobius_b3_congr_of_sep_eq
-    (Lpair Lpair' : LinkEmbedding M 4)
-    (Ltriple Ltriple' : Fin 4 → LinkEmbedding M 4)
-    (Lquad Lquad' : LinkEmbedding M 4) (s : ℝ) (i j k : Fin 4)
-    (hp : ∀ i' j' t, Lpair'.sep i' s j' t = Lpair.sep i' s j' t)
-    (ht : ∀ k' i' j' t, (Ltriple' k').sep i' s j' t = (Ltriple k').sep i' s j' t) :
-    (mobiusCrossingModel Lpair' Ltriple' Lquad' s).toBindingMap.b3 i j k
-      = (mobiusCrossingModel Lpair Ltriple Lquad s).toBindingMap.b3 i j k := by
-  have e1 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' i j s (hp i j)
-  have e2 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' i k s (hp i k)
-  have e3 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' j k s (hp j k)
-  have t1 := innerPairEnergy_congr_of_sep_eq (Ltriple k) (Ltriple' k) i j s (ht k i j)
-  have t2 := innerPairEnergy_congr_of_sep_eq (Ltriple j) (Ltriple' j) i k s (ht j i k)
-  have t3 := innerPairEnergy_congr_of_sep_eq (Ltriple i) (Ltriple' i) j k s (ht i j k)
-  simp only [QOU.Mass.PairwiseCumulantVanishing.BindingMap.b3,
-    CrossingModel.toBindingMap, CrossingModel.tripleMutual, mobiusCrossingModel,
-    e1, e2, e3, t1, t2, t3]
-
 /-- **THE CHARGE-SIDE LOCALISATION.** Two instantiations whose `b₃` differ must
     differ in their pair or triple separations.
 
@@ -1217,6 +1192,27 @@ theorem mobius_b3_differs_forces_sep_differ
       ≠ (mobiusCrossingModel Lpair Ltriple Lquad s).toBindingMap.b3 i j k) :
     ¬ ((∀ i' j' t, Lpair'.sep i' s j' t = Lpair.sep i' s j' t) ∧
        (∀ k' i' j' t, (Ltriple' k').sep i' s j' t = (Ltriple k').sep i' s j' t)) := by
+  /- **The channel's `b₃` depends only on the pair and triple separations.**
+
+      Note `Lquad` is unconstrained: `BindingMap.b3` is built from `pair` and
+      `triple` alone, so the four-component assembly does not enter. -/
+  have mobius_b3_congr_of_sep_eq
+      (Lpair Lpair' : LinkEmbedding M 4)
+      (Ltriple Ltriple' : Fin 4 → LinkEmbedding M 4)
+      (Lquad Lquad' : LinkEmbedding M 4) (s : ℝ) (i j k : Fin 4)
+      (hp : ∀ i' j' t, Lpair'.sep i' s j' t = Lpair.sep i' s j' t)
+      (ht : ∀ k' i' j' t, (Ltriple' k').sep i' s j' t = (Ltriple k').sep i' s j' t) :
+      (mobiusCrossingModel Lpair' Ltriple' Lquad' s).toBindingMap.b3 i j k
+        = (mobiusCrossingModel Lpair Ltriple Lquad s).toBindingMap.b3 i j k := by
+    have e1 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' i j s (hp i j)
+    have e2 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' i k s (hp i k)
+    have e3 := innerPairEnergy_congr_of_sep_eq Lpair Lpair' j k s (hp j k)
+    have t1 := innerPairEnergy_congr_of_sep_eq (Ltriple k) (Ltriple' k) i j s (ht k i j)
+    have t2 := innerPairEnergy_congr_of_sep_eq (Ltriple j) (Ltriple' j) i k s (ht j i k)
+    have t3 := innerPairEnergy_congr_of_sep_eq (Ltriple i) (Ltriple' i) j k s (ht i j k)
+    simp only [QOU.Mass.PairwiseCumulantVanishing.BindingMap.b3,
+      CrossingModel.toBindingMap, CrossingModel.tripleMutual, mobiusCrossingModel,
+      e1, e2, e3, t1, t2, t3]
   rintro ⟨hp, ht⟩
   exact hne (mobius_b3_congr_of_sep_eq Lpair Lpair' Ltriple Ltriple' Lquad Lquad' s i j k hp ht)
 

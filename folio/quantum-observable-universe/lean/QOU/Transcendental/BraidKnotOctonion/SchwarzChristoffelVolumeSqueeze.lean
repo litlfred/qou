@@ -129,58 +129,6 @@ theorem integral_scHalfLogChord_window (a b : ℝ) :
     (∫ u in a..b, scHalfLogChord u) = scPrimitive b - scPrimitive a :=
   integral_log_sin_window a b
 
-/-- First derivative $g'(\theta) = \cos\theta / \sin\theta = \cot\theta$ on $(0, \pi)$. -/
-theorem hasDerivAt_scHalfLogChord {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
-    HasDerivAt scHalfLogChord (Real.cos θ / Real.sin θ) θ := by
-  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
-  have h2s : 2 * Real.sin θ ≠ 0 := ne_of_gt (by linarith)
-  have hinner : HasDerivAt (fun t : ℝ => 2 * Real.sin t) (2 * Real.cos θ) θ :=
-    (Real.hasDerivAt_sin θ).const_mul 2
-  convert hinner.log h2s using 1
-  field_simp
-
-/-- Second derivative $g''(\theta) = -1 / \sin^2\theta = -\csc^2\theta < 0$ on $(0, \pi)$. -/
-theorem hasDerivAt_cot_neg_csc_sq {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
-    HasDerivAt (fun t : ℝ => Real.cos t / Real.sin t) (-(1 / Real.sin θ ^ 2)) θ := by
-  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
-  have hd := (Real.hasDerivAt_cos θ).div (Real.hasDerivAt_sin θ) hs.ne'
-  convert hd using 1
-  have hpyth := Real.sin_sq_add_cos_sq θ
-  field_simp [hs.ne']
-  linarith [hpyth]
-
-theorem csc_sq_neg_on_Ioo {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
-    -(1 / Real.sin θ ^ 2) < 0 := by
-  have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
-  exact neg_neg_of_pos (one_div_pos.mpr (sq_pos_of_pos hs))
-
-/-- **Global Strict Concavity of `scHalfLogChord` on $(0, \pi)$ (Zero $\pi / 2$ Split):**
-Because $g'(\theta) = \cot\theta$ has strictly negative derivative $-\csc^2\theta < 0$ everywhere on
-$(0, \pi)$, $g(\theta) = \log(2\sin\theta)$ is strictly concave across the entire open interval
-$(0, \pi)$. -/
-theorem strictConcaveOn_scHalfLogChord :
-    StrictConcaveOn ℝ (Set.Ioo 0 π) scHalfLogChord := by
-  have hcont : ContinuousOn scHalfLogChord (Set.Ioo 0 π) := fun θ hθ =>
-    (hasDerivAt_scHalfLogChord hθ.1 hθ.2).continuousAt.continuousWithinAt
-  have hcot_cont : ContinuousOn (fun t : ℝ => Real.cos t / Real.sin t) (Set.Ioo 0 π) :=
-    fun θ hθ => (hasDerivAt_cot_neg_csc_sq hθ.1 hθ.2).continuousAt.continuousWithinAt
-  have hcot_anti : StrictAntiOn (fun t : ℝ => Real.cos t / Real.sin t) (Set.Ioo 0 π) := by
-    refine strictAntiOn_of_deriv_neg (convex_Ioo 0 π) hcot_cont fun θ hθ => ?_
-    rw [isOpen_Ioo.interior_eq] at hθ
-    rw [(hasDerivAt_cot_neg_csc_sq hθ.1 hθ.2).deriv]
-    exact csc_sq_neg_on_Ioo hθ.1 hθ.2
-  have hderiv_anti : StrictAntiOn (deriv scHalfLogChord) (interior (Set.Ioo 0 π)) := by
-    rw [isOpen_Ioo.interior_eq]
-    refine hcot_anti.congr fun θ hθ => ?_
-    exact (hasDerivAt_scHalfLogChord hθ.1 hθ.2).deriv.symm
-  exact hderiv_anti.strictConcaveOn_of_deriv (convex_Ioo 0 π) hcont
-
-/-- Concavity on every closed subinterval `[a, b] ⊆ (0, π)`. -/
-theorem concaveOn_scHalfLogChord_Icc {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b) (hb : b < π) :
-    ConcaveOn ℝ (Set.Icc a b) scHalfLogChord :=
-  strictConcaveOn_scHalfLogChord.concaveOn.subset
-    (fun _ hx => ⟨lt_of_lt_of_le ha hx.1, lt_of_le_of_lt hx.2 hb⟩) (convex_Icc a b)
-
 /-! ## §3. Eliminating the `7×` Singular Blow-Up (`scUpperSlack` & `scLowerSlack`) -/
 
 /-- Tight Hermite–Hadamard upper slack `-G(π/N) + (π log 2)/(2N)` (`0` `log(sin(π/N))` blow-up). -/
@@ -225,43 +173,6 @@ theorem scUpperSlack_nonneg {N : ℕ} (hN : 6 ≤ N) : 0 ≤ scUpperSlack N := b
   have hterm2 : 0 ≤ π * Real.log 2 / (2 * (N : ℝ)) := by positivity
   linarith
 
-theorem scLowerSlack_nonneg {N : ℕ} (hN : 6 ≤ N) : 0 ≤ scLowerSlack N := by
-  unfold scLowerSlack
-  have hpi := Real.pi_pos
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have h6N : (6 : ℝ) ≤ N := by exact_mod_cast hN
-  have hstep : π / (2 * (N : ℝ)) ≤ π / 6 := by
-    have : (6 : ℝ) ≤ 2 * (N : ℝ) := by linarith
-    exact div_le_div_of_nonneg_left hpi.le (by positivity) this
-  have hg := scHalfLogChord_nonpos_of_le_pi_div_six (by positivity) hstep
-  have hh : 0 ≤ π / (2 * (N : ℝ)) := by positivity
-  nlinarith
-
-/-- **Exact `7×` Singular Blow-Up Elimination Identity (`scUpperSlack_eliminates_seven_x_blowup`):**
-For every `N ≥ 6`, `masterErr N` exceeds `scUpperSlack N` by the strictly positive quantity
-`8 * (π / N) * |log(2 sin(π / N))| + (13 / 2) * (π / N) * log 2`. -/
-theorem scUpperSlack_eliminates_seven_x_blowup {N : ℕ} (hN : 6 ≤ N) :
-    masterErr N - scUpperSlack N =
-        8 * (π / N) * |scHalfLogChord (π / N)| + (13 / 2) * (π / N) * Real.log 2 ∧
-      scUpperSlack N < masterErr N := by
-  have hpi := Real.pi_pos
-  have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have h6N : (6 : ℝ) ≤ N := by exact_mod_cast hN
-  have hstep : π / (N : ℝ) ≤ π / 6 := by gcongr
-  have hG : scPrimitive (π / N) ≤ 0 := scPrimitive_nonpos_of_le_pi_div_six (by positivity) hstep
-  have habsG : |scPrimitive (π / N)| = -scPrimitive (π / N) := abs_of_nonpos hG
-  have heq : masterErr N - scUpperSlack N =
-      8 * (π / N) * |scHalfLogChord (π / N)| + (13 / 2) * (π / N) * Real.log 2 := by
-    unfold masterErr scUpperSlack scPrimitive scHalfLogChord at *
-    rw [habsG]
-    field_simp
-    ring
-  refine ⟨heq, ?_⟩
-  have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hpos2 : 0 < (13 / 2 : ℝ) * (π / N) * Real.log 2 := by positivity
-  have hnn1 : 0 ≤ 8 * (π / N) * |scHalfLogChord (π / N)| := by positivity
-  linarith
-
 /-- **All-`k` Turning-Point-Free Schwarz–Christoffel Prefix-Sum Bounds (`sc_prefixSum_bounds_all_k`):**
 Instantiates `hermiteHadamard_prefixSum_slack_bounds` across **all** `0 ≤ k ≤ N - 1` (`N ≥ 6`)
 without splitting at `π / 2`. -/
@@ -270,6 +181,64 @@ theorem sc_prefixSum_bounds_all_k {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1)
         (π / N) * prefixGridSum scHalfLogChord (π / N) k - scPrimitive ((k : ℝ) * (π / N)) ∧
       (π / N) * prefixGridSum scHalfLogChord (π / N) k - scPrimitive ((k : ℝ) * (π / N)) ≤
         scUpperSlack N := by
+  have scLowerSlack_nonneg {N : ℕ} (hN : 6 ≤ N) : 0 ≤ scLowerSlack N := by
+    unfold scLowerSlack
+    have hpi := Real.pi_pos
+    have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h6N : (6 : ℝ) ≤ N := by exact_mod_cast hN
+    have hstep : π / (2 * (N : ℝ)) ≤ π / 6 := by
+      have : (6 : ℝ) ≤ 2 * (N : ℝ) := by linarith
+      exact div_le_div_of_nonneg_left hpi.le (by positivity) this
+    have hg := scHalfLogChord_nonpos_of_le_pi_div_six (by positivity) hstep
+    have hh : 0 ≤ π / (2 * (N : ℝ)) := by positivity
+    nlinarith
+  /- **Global Strict Concavity of `scHalfLogChord` on $(0, \pi)$ (Zero $\pi / 2$ Split):**
+  Because $g'(\theta) = \cot\theta$ has strictly negative derivative $-\csc^2\theta < 0$ everywhere on
+  $(0, \pi)$, $g(\theta) = \log(2\sin\theta)$ is strictly concave across the entire open interval
+  $(0, \pi)$. -/
+  have strictConcaveOn_scHalfLogChord :
+      StrictConcaveOn ℝ (Set.Ioo 0 π) scHalfLogChord := by
+    have csc_sq_neg_on_Ioo {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
+        -(1 / Real.sin θ ^ 2) < 0 := by
+      have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
+      exact neg_neg_of_pos (one_div_pos.mpr (sq_pos_of_pos hs))
+    /- Second derivative $g''(\theta) = -1 / \sin^2\theta = -\csc^2\theta < 0$ on $(0, \pi)$. -/
+    have hasDerivAt_cot_neg_csc_sq {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
+        HasDerivAt (fun t : ℝ => Real.cos t / Real.sin t) (-(1 / Real.sin θ ^ 2)) θ := by
+      have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
+      have hd := (Real.hasDerivAt_cos θ).div (Real.hasDerivAt_sin θ) hs.ne'
+      convert hd using 1
+      have hpyth := Real.sin_sq_add_cos_sq θ
+      field_simp [hs.ne']
+      linarith [hpyth]
+    /- First derivative $g'(\theta) = \cos\theta / \sin\theta = \cot\theta$ on $(0, \pi)$. -/
+    have hasDerivAt_scHalfLogChord {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
+        HasDerivAt scHalfLogChord (Real.cos θ / Real.sin θ) θ := by
+      have hs : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 hπ
+      have h2s : 2 * Real.sin θ ≠ 0 := ne_of_gt (by linarith)
+      have hinner : HasDerivAt (fun t : ℝ => 2 * Real.sin t) (2 * Real.cos θ) θ :=
+        (Real.hasDerivAt_sin θ).const_mul 2
+      convert hinner.log h2s using 1
+      field_simp
+    have hcont : ContinuousOn scHalfLogChord (Set.Ioo 0 π) := fun θ hθ =>
+      (hasDerivAt_scHalfLogChord hθ.1 hθ.2).continuousAt.continuousWithinAt
+    have hcot_cont : ContinuousOn (fun t : ℝ => Real.cos t / Real.sin t) (Set.Ioo 0 π) :=
+      fun θ hθ => (hasDerivAt_cot_neg_csc_sq hθ.1 hθ.2).continuousAt.continuousWithinAt
+    have hcot_anti : StrictAntiOn (fun t : ℝ => Real.cos t / Real.sin t) (Set.Ioo 0 π) := by
+      refine strictAntiOn_of_deriv_neg (convex_Ioo 0 π) hcot_cont fun θ hθ => ?_
+      rw [isOpen_Ioo.interior_eq] at hθ
+      rw [(hasDerivAt_cot_neg_csc_sq hθ.1 hθ.2).deriv]
+      exact csc_sq_neg_on_Ioo hθ.1 hθ.2
+    have hderiv_anti : StrictAntiOn (deriv scHalfLogChord) (interior (Set.Ioo 0 π)) := by
+      rw [isOpen_Ioo.interior_eq]
+      refine hcot_anti.congr fun θ hθ => ?_
+      exact (hasDerivAt_scHalfLogChord hθ.1 hθ.2).deriv.symm
+    exact hderiv_anti.strictConcaveOn_of_deriv (convex_Ioo 0 π) hcont
+  /- Concavity on every closed subinterval `[a, b] ⊆ (0, π)`. -/
+  have concaveOn_scHalfLogChord_Icc {a b : ℝ} (ha : 0 < a) (_hab : a ≤ b) (hb : b < π) :
+      ConcaveOn ℝ (Set.Icc a b) scHalfLogChord :=
+    strictConcaveOn_scHalfLogChord.concaveOn.subset
+      (fun _ hx => ⟨lt_of_lt_of_le ha hx.1, lt_of_le_of_lt hx.2 hb⟩) (convex_Icc a b)
   have hpi := Real.pi_pos
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hN0 : (N : ℝ) ≠ 0 := hNpos.ne'
@@ -364,6 +333,30 @@ theorem sc_prefixSum_bounds_all_k {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1)
     nlinarith
 
 theorem tendsto_scUpperSlack : Filter.Tendsto scUpperSlack Filter.atTop (nhds 0) := by
+  /- **Exact `7×` Singular Blow-Up Elimination Identity (`scUpperSlack_eliminates_seven_x_blowup`):**
+  For every `N ≥ 6`, `masterErr N` exceeds `scUpperSlack N` by the strictly positive quantity
+  `8 * (π / N) * |log(2 sin(π / N))| + (13 / 2) * (π / N) * log 2`. -/
+  have scUpperSlack_eliminates_seven_x_blowup {N : ℕ} (hN : 6 ≤ N) :
+      masterErr N - scUpperSlack N =
+          8 * (π / N) * |scHalfLogChord (π / N)| + (13 / 2) * (π / N) * Real.log 2 ∧
+        scUpperSlack N < masterErr N := by
+    have hpi := Real.pi_pos
+    have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h6N : (6 : ℝ) ≤ N := by exact_mod_cast hN
+    have hstep : π / (N : ℝ) ≤ π / 6 := by gcongr
+    have hG : scPrimitive (π / N) ≤ 0 := scPrimitive_nonpos_of_le_pi_div_six (by positivity) hstep
+    have habsG : |scPrimitive (π / N)| = -scPrimitive (π / N) := abs_of_nonpos hG
+    have heq : masterErr N - scUpperSlack N =
+        8 * (π / N) * |scHalfLogChord (π / N)| + (13 / 2) * (π / N) * Real.log 2 := by
+      unfold masterErr scUpperSlack scPrimitive scHalfLogChord at *
+      rw [habsG]
+      field_simp
+      ring
+    refine ⟨heq, ?_⟩
+    have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+    have hpos2 : 0 < (13 / 2 : ℝ) * (π / N) * Real.log 2 := by positivity
+    have hnn1 : 0 ≤ 8 * (π / N) * |scHalfLogChord (π / N)| := by positivity
+    linarith
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds tendsto_masterErr ?_ ?_
   · filter_upwards [Filter.eventually_ge_atTop 6] with N hN
     exact scUpperSlack_nonneg hN
@@ -382,29 +375,6 @@ theorem tendsto_scLowerSlack : Filter.Tendsto scLowerSlack Filter.atTop (nhds 0)
   ring
 
 /-! ## §4. Short Volume-Conjecture Corollaries for $4_1$ and $\mathcal{B}_3$ via `scLinearComb_squeeze` -/
-
-/-- **Single-Line Multi-Window Squeeze for $4_1$ (`[(+2, k)]`):**
-Applies `scLinearComb_squeeze` to `figureEightWeights k`, bounding the scaled Kashaev term-log
-with asymmetric upper slack `2 * scUpperSlack N` (zero `log(sin(π/N))` blow-up!). -/
-theorem figureEight_term_sc_squeeze {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1) :
-    -2 * scLowerSlack N ≤
-        (π / N) * Real.log (kashaevProd N k) - 2 * scPrimitive ((k : ℝ) * (π / N)) ∧
-      (π / N) * Real.log (kashaevProd N k) - 2 * scPrimitive ((k : ℝ) * (π / N)) ≤
-        2 * scUpperSlack N := by
-  have hsq := scLinearComb_squeeze scPrimitive scHalfLogChord (π / N)
-    (scLowerSlack N) (scUpperSlack N) (figureEightWeights k) fun p hp => by
-      simp only [figureEightWeights, List.mem_singleton] at hp
-      subst hp
-      exact sc_prefixSum_bounds_all_k hN hkN
-  simp only [scDiscreteComb_figureEight, scPrimitiveComb_figureEight,
-    scAsymLowerErr_figureEight, scAsymUpperErr_figureEight] at hsq
-  have hlog : (π / N) * Real.log (kashaevProd N k) =
-      2 * ((π / N) * prefixGridSum scHalfLogChord (π / N) k) := by
-    rw [log_kashaevProd (by omega : k < N)]
-    unfold prefixGridSum scHalfLogChord
-    ring
-  rw [hlog]
-  exact ⟨by linarith [hsq.1], by linarith [hsq.2]⟩
 
 /-- **Single-Line Multi-Window Squeeze for $\mathcal{B}_3$ (`[(+8, l), (-2, N - 1), (-2, 2l + 1 - N)]`):**
 Applies the **exact same** `scLinearComb_squeeze` theorem to `borromeanWeights N l`, replacing
@@ -442,6 +412,28 @@ upper slack `4 * scUpperSlack N`. -/
 theorem tendsto_figureEight_via_scHermiteHadamard :
     Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (kashaev N))
       Filter.atTop (nhds (2 * QOU.Archimedean.Cl_2 (π / 3))) := by
+  /- **Single-Line Multi-Window Squeeze for $4_1$ (`[(+2, k)]`):**
+  Applies `scLinearComb_squeeze` to `figureEightWeights k`, bounding the scaled Kashaev term-log
+  with asymmetric upper slack `2 * scUpperSlack N` (zero `log(sin(π/N))` blow-up!). -/
+  have figureEight_term_sc_squeeze {N k : ℕ} (hN : 6 ≤ N) (hkN : k ≤ N - 1) :
+      -2 * scLowerSlack N ≤
+          (π / N) * Real.log (kashaevProd N k) - 2 * scPrimitive ((k : ℝ) * (π / N)) ∧
+        (π / N) * Real.log (kashaevProd N k) - 2 * scPrimitive ((k : ℝ) * (π / N)) ≤
+          2 * scUpperSlack N := by
+    have hsq := scLinearComb_squeeze scPrimitive scHalfLogChord (π / N)
+      (scLowerSlack N) (scUpperSlack N) (figureEightWeights k) fun p hp => by
+        simp only [figureEightWeights, List.mem_singleton] at hp
+        subst hp
+        exact sc_prefixSum_bounds_all_k hN hkN
+    simp only [scDiscreteComb_figureEight, scPrimitiveComb_figureEight,
+      scAsymLowerErr_figureEight, scAsymUpperErr_figureEight] at hsq
+    have hlog : (π / N) * Real.log (kashaevProd N k) =
+        2 * ((π / N) * prefixGridSum scHalfLogChord (π / N) k) := by
+      rw [log_kashaevProd (by omega : k < N)]
+      unfold prefixGridSum scHalfLogChord
+      ring
+    rw [hlog]
+    exact ⟨by linarith [hsq.1], by linarith [hsq.2]⟩
   have hpi := Real.pi_pos
   have hlogN : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N)
       Filter.atTop (nhds 0) := by
