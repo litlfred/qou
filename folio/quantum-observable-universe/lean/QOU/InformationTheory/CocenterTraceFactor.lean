@@ -18,7 +18,7 @@ homological home of the magnitude/decision split. The magnitude functional
 
 **Shared trace abstraction (unification with `Machinery.BilinearTraceCyclicity`).**
 The cyclicity hypothesis is the single predicate
-`QOU.Machinery.BilinearTrace.IsCyclic τ := ∀ x y, τ (x·y) = τ (y·x)` — the same
+`BilinearTrace.IsCyclic τ := ∀ x y, τ (x·y) = τ (y·x)` — the same
 "a functional is a trace" abstraction the Gram-symmetry / character-decomposition
 machinery uses. That file supplies the *constructors* of cyclic functionals — a
 matrix character `χ_λ = trace ∘ ρ_λ` is cyclic (`isCyclic_trace_comp`), and a
@@ -46,7 +46,7 @@ Base ring generic `{R : Type*} [CommRing R]` (§7c: no archimedean structure). -
 
 namespace QOU.Information
 
-open QOU.Machinery.BilinearTrace (IsCyclic)
+open BilinearTrace (IsCyclic)
 
 variable (R : Type*) [CommRing R] (A : Type*) [Ring A] [Algebra R A]
 
@@ -62,7 +62,7 @@ variable {R A}
 /-- **A trace functional kills `[A,A]` (sorry-free).**  Any linear `τ` that is
     `IsCyclic` (`τ(ab) = τ(ba)`) vanishes on every generator `a·b − b·a`, hence on
     their span `[A,A]`. The hypothesis is the shared
-    `Machinery.BilinearTrace.IsCyclic` predicate. -/
+    `BilinearTrace.IsCyclic` predicate. -/
 theorem commutatorSubmodule_le_ker_of_trace (τ : A →ₗ[R] R)
     (hτ : IsCyclic (⇑τ)) :
     commutatorSubmodule R A ≤ LinearMap.ker τ := by

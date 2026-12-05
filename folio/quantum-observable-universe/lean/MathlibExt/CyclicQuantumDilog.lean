@@ -1,7 +1,7 @@
 /-
 # Finite cyclic quantum dilogarithm + N-periodic shift (Φ_b workplan result L2)
 
-Building on **L1** (`QOU.QBeta.CyclotomicDilogCollapse.cyclotomic_collapse`,
+Building on **L1** (`CyclotomicDilogCollapse.cyclotomic_collapse`,
 `∏_{k<N}(1 - x·ζ^k) = 1 - x^N` at a primitive `N`-th root of unity), this file
 defines the **finite cyclic quantum dilogarithm** and proves its shift structure
 (PR #3768, bean `qou-nyvu`).
@@ -41,10 +41,10 @@ the §7c base-ring convention.
 -/
 import MathlibExt.CyclotomicDilogCollapse
 
-namespace QOU.QBeta.CyclicQuantumDilog
+namespace CyclicQuantumDilog
 
 open Finset
-open QOU.QBeta.CyclotomicDilogCollapse
+open CyclotomicDilogCollapse
 
 variable {K : Type*} [Field K]
 
@@ -158,4 +158,4 @@ theorem cyclicDilog_periodic {ζ : K} {N : ℕ} (hN : 0 < N)
     have : ζ ^ (n + 1) * x = ζ * (ζ ^ n * x) := by ring
     rw [this, cyclicDilog_shift hN hζ, ih]
 
-end QOU.QBeta.CyclicQuantumDilog
+end CyclicQuantumDilog

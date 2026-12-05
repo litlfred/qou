@@ -2,7 +2,8 @@
 """Branching fractions H_k(q) -> H_3(q) under two weight families; exact arithmetic only.
 
 Bean qou-alds. SkewSYT.ConvergenceBound (HeckeTemperleyLieb/SkewSYT.lean §11) asserts
-|f_k - f_inf| <= C_q/(k-3) with C_q ~ 0.088 sized against a numerical error.  Here
+|f_k - f_inf| <= C_q/(k-3) with C_q ~ 0.088 sized against a numerical error (a FITTED
+INPUT, owner ruling 2026-12-04; this probe does not use it).  Here
 
     f_mu^(k) = sum_{lam |- k} w_k(lam) m_mu^lam / sum_nu sum_lam w_k(lam) m_nu^lam,
     m_mu^lam = number of skew SYT of shape lam/mu (paths mu -> lam in the Young graph).
