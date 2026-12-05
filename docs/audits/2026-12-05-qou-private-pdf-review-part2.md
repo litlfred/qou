@@ -98,3 +98,13 @@ The paper gives all-order radial asymptotics of Nahm sums at roots of unity and 
 ## Recommendation (my judgement, not a finding)
 
 Run T1 on the triangle version first (cheapest, uses the existing PR 12115 complexes, and either closes a speculative lead for the edge share or retires it) and T4 second (exact, minutes). T2 is worth running only to record that the model has no localised N = Z term. Do not run T5 yet. Nothing here needs an owner decision; if nothing is done, the papers stay held as references and no number moves.
+
+## Results (run after the preregistration above, 2026-12-05)
+
+**T4 PASSED.** Probe `computations/probes/laves_24cell_cosets/laves_24cell_cosets_probe.py`, output `probe.out.txt`, exact arithmetic over Q(sqrt 5) (Fractions, no floats). Generators: (1+i+j+k)/2 and (phi + phi^-1 i + j)/2. Measured: |2I| = 120; |2T| = 24 (the 24 Hurwitz units, found inside 2I); 5 conjugates of 2T; 5 distinct left-coset partitions and 5 distinct right-coset partitions, none shared, 10 in all, each into 5 pieces of 24. This is the preregistered prediction and matches the paper's "ten partitions, two families of five". One extra fact, not preregistered: the left and right partitions use the **same 25 distinct 24-cells** (a left coset of H is a right coset of a conjugate of H), so the two chiral families differ in how the 25 cells are grouped into fives, not in the cells. Scope: a consistency check of the paper's geometry against 2I; it derives nothing about generations.
+
+**T3** stands as written (arithmetic only).
+
+**T2 NOT RUN.** The model's B(Z,N) for Zr (A = 76 to 90) is not available as one production function: the merged binding is assembled inside the edge-share probes (strong contact budget, edge share, Coulomb, shell term), and a faithful reconstruction by me would risk misstating production. The edge-share thread should run it from their 2548-nucleus table: it needs only B for Z in {38, 40}, N in {36..46}. Prediction unchanged (no peak).
+
+**T1 handed to the part 3 reader thread** (they are running the triangle-level test); the graph-version prediction (K4: 1/2 against s* 1.14; bulk 1/6 against 0.614) was sent to them. T5 deferred.
