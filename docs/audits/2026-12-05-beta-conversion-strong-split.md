@@ -110,7 +110,7 @@ reproduced for Z ≤ N to 9.7e-7 MeV). Production is not changed.
 | M4 all nuclei with AME binding, median rel. error | 3547 | 31.94 % | 31.67 % |
 
 Both predictions held: M1 drops (×11), and M3 is unchanged. Under M the mirror split is the corpus
-Coulomb difference alone. Its remaining 1.4 MeV error has the same sign throughout the examples
-(model above AME, e.g. ⁷Be/⁷Li 2.10 vs 1.64 MeV, ³⁹K/³⁹Ca 6.85 vs 7.31 the other way only at
-A = 39–41 where it is −0.2 to −0.5 MeV), which is the Coulomb-shape question of `qou-922d` / PR #10975,
+Coulomb difference alone. Its remaining error changes sign with A: for A ≤ 17 the model is above
+AME (⁷Be/⁷Li 2.10 vs 1.64 MeV, ¹⁵O/¹⁵N 3.79 vs 3.54), for A ≥ 23 below (³⁹Ca/³⁹K 6.85 vs 7.31, ⁴¹Sc/⁴¹Ca
+7.09 vs 7.28). That crossover is the Coulomb shape and radius question of `qou-922d` / PR #10975,
 not a strong-part question. Rule M does not touch the +3 MeV β⁻ constant (§4).

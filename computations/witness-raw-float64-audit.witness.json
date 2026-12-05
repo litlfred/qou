@@ -139,9 +139,9 @@
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "eac6299ee91d",
   "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
-  "commitSha": "258a4aec03da978a50399599e9422c4fc2b17252",
+  "commitSha": "3713d66e414f14656b1e021497976bb5db41cd21",
   "engine": "python",
-  "computedAt": "2026-12-05T09:51:20.364796+00:00",
+  "computedAt": "2026-12-05T09:56:28.557366+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
