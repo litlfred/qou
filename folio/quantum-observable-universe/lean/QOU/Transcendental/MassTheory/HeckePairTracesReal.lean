@@ -1,12 +1,13 @@
 import QOU.MassTheory.HeckePairTraces
-import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
+import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.Transcendental.MassTheory.PairOddWindowReal
 
 /-!
 # QOU.Transcendental.MassTheory.HeckePairTracesReal — `ℝ` Orthogonal & `Real.sqrt`/`logb` Layer
 
 Transports the `[CommRing K]` Young seminormal pair traces of `QOU/MassTheory/HeckePairTraces.lean`
-to Hoefsmit's `Real.sqrt`-rescaled orthogonal basis `orth42` (`HoefsmitOrth42Real`) and
+to Hoefsmit's orthogonal basis `orth42` (`QOU.Core.HeckeBlockHoefsmitOrth42`, over any Euclidean
+ordered field; here at `ℝ` with any square-root structure `[EuclideanSqrt ℝ]`, e.g. `Real.sqrt`) and
 instantiates the `Real.logb` (`PairOddBoundReal`) and `Real.sqrt` (`PairOddWindowReal`) wrappers.
 -/
 
@@ -113,6 +114,8 @@ theorem hecke_pair_all_odd_fail_window
 end Real
 
 /-! ### Hoefsmit's orthogonal form over `ℝ` -/
+
+variable [QOU.Core.EuclideanSqrt ℝ]
 
 noncomputable def orthInv (k : Fin 5) (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
   orth42 k q - (q - q⁻¹) • 1

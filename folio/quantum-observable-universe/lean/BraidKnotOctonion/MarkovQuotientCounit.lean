@@ -53,8 +53,9 @@ representatives.
 
 * It does not construct any Hopf or bialgebra structure on `H_n/rad`; it rules out the one in
   which the descended trace is the counit.
-* It does not identify `H_n/rad` with `TL_n(δ)` by a presentation; the corpus has the
-  dimension (`catalan (n+1)`) and the block decomposition, not that isomorphism.
+* It does not identify `H_n/rad` with `TL_n(δ)` by a presentation. (That isomorphism is now
+  `JimboKernelGeneric.tlTraceQuotEquiv`; the Frobenius data transported to `TL` are in
+  `TraceQuotFrobeniusGram`, section `TemperleyLieb`.)
 * It does not relate `ρ(β)` for a braid `β` to an element here; the argument `x` is any
   element of the Hecke algebra.
 
