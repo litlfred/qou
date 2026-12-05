@@ -41,6 +41,10 @@ with `r` p21 nucleons in spin `j` is the U_q(sl₂) coupling count `M(j, r)`. So
   `tr_λ(x^k)` for every `k`, because these are `Σ_r M(j_λ, r) E_r^{(k)}`.
 * `nucleon_character_jet_vanishes`: the reason, for every `A` — the SU(2) character of an `A`-nucleon
   pattern is divisible by `χ_{1/2}^A`, so its jets of order `< A` vanish at the element of order 4.
+* `charB_coup`, `trace_jet_relation`: for every `A`, the character of a nucleon pattern expands in
+  irreducible characters with the Clebsch–Gordan multiplicities `coup`, and any block traces of the form
+  `T J = Σ_r coup(pattern A r) J · E r` satisfy `Σ_J T J · χ_J^{(i)}(0) = 0` for all `i < A`.
+  `coup_eq_M_le_five` identifies `coup` with the path counts `M` for `A ≤ 5`.
 
 No `sorry`, no axioms, no measured values. Archimedean step: none (all statements are ring identities).
 
@@ -186,9 +190,9 @@ With `X = χ_{1/2}`, the SU(2) character of twice-spin `n` is the Chebyshev poly
 Both nucleon types have odd twice-spin (p21: 1, p3: 3), and `X` divides `U 1` and `U 3`. So the
 character `∏_a U s_a` of any `A`-nucleon pattern is divisible by `X^A`, and every derivative of order
 `< A` vanishes at `X = 0` (the SU(2) element of order 4). The linear relations above are these
-vanishing jets, read in the basis of the `U J`. The step "multiplicities `M` = coefficients of
-`∏ U s_a` in the `U J` basis" is checked by `decide` above for `A ≤ 5` and numerically to `A = 10`
-(`spectral_variety.py`, V2); its general Lean proof is open. -/
+vanishing jets, read in the basis of the `U J`. Section `CharacterExpansion` below proves this for
+every `A`: `charB_coup` expands the character of a nucleon pattern with the Clebsch–Gordan
+multiplicities `coup`, and `trace_jet_relation` gives the relations among the block traces. -/
 
 open Polynomial in
 /-- SU(2) character of twice-spin `n` as a polynomial in `X = χ_{1/2}`. -/
@@ -232,5 +236,167 @@ theorem nucleon_character_jet_vanishes (l : List ℕ) (hl : ∀ s ∈ l, s = 1 �
   rw [← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add]
   rw [X_pow_dvd_iff] at h
   rw [h i hi, smul_zero]
+
+section CharacterExpansion
+open Polynomial
+
+/-- Character of a multiplicity vector supported below `B`. -/
+noncomputable def charB (B : ℕ) (f : ℕ → ℤ) : ℤ[X] := ∑ J ∈ Finset.range B, f J • U J
+
+/-- Tensoring with spin 1/2 (twice-spin 1): `J ↦ J ± 1`. -/
+def step1 (f : ℕ → ℤ) (J : ℕ) : ℤ := (if 1 ≤ J then f (J - 1) else 0) + f (J + 1)
+
+theorem charB_step1 (B : ℕ) (f : ℕ → ℤ) (hf : ∀ J, B ≤ J → f J = 0) :
+    charB (B + 1) (step1 f) = U 1 * charB B f := by
+  unfold charB step1
+  simp only [add_smul, Finset.sum_add_distrib, Finset.mul_sum]
+  -- first sum: shift
+  have h1 : ∑ J ∈ Finset.range (B + 1), (if 1 ≤ J then f (J - 1) else 0) • U J
+      = ∑ J ∈ Finset.range B, f J • U (J + 1) := by
+    rw [Finset.sum_range_succ']
+    simp
+  -- second sum
+  have h2 : ∑ J ∈ Finset.range (B + 1), f (J + 1) • U J
+      = ∑ J ∈ Finset.range B, (if 1 ≤ J then f J • U (J - 1) else 0) := by
+    rw [Finset.sum_range_succ, hf (B + 1) (by omega), zero_smul, add_zero]
+    cases B with
+    | zero => simp
+    | succ B =>
+      rw [Finset.sum_range_succ' (fun J => if 1 ≤ J then f J • U (J - 1) else 0)]
+      simp only [le_add_iff_nonneg_left, zero_le, if_true, Nat.add_sub_cancel, nonpos_iff_eq_zero,
+        one_ne_zero, if_false, add_zero]
+      rw [Finset.sum_range_succ, hf (B + 1) le_rfl, zero_smul, add_zero]
+  rw [h1, h2, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun J _ => ?_)
+  rcases J with _ | J
+  · simp [U, mul_comm]
+  · simp only [Nat.add_sub_cancel, le_add_iff_nonneg_left, zero_le, if_true]
+    rw [mul_smul_comm, U_one_mul, smul_add]
+
+theorem step1_support (B : ℕ) (f : ℕ → ℤ) (hf : ∀ J, B ≤ J → f J = 0) :
+    ∀ J, B + 1 ≤ J → step1 f J = 0 := by
+  intro J hJ
+  unfold step1
+  rw [hf (J + 1) (by omega), if_pos (by omega), hf (J - 1) (by omega)]; simp
+
+theorem charB_extend (B : ℕ) (g : ℕ → ℤ) (hg : ∀ J, B ≤ J → g J = 0) :
+    ∀ k, charB (B + k) g = charB B g
+  | 0 => rfl
+  | (k + 1) => by
+      unfold charB at *
+      rw [← add_assoc, Finset.sum_range_succ, hg (B + k) (by omega), zero_smul, add_zero]
+      exact charB_extend B g hg k
+
+/-- Tensoring with spin 3/2 (twice-spin 3): `U 3 = U 1 ^ 3 − 2 U 1`. -/
+def step3 (f : ℕ → ℤ) (J : ℕ) : ℤ := step1 (step1 (step1 f)) J - 2 * step1 f J
+
+theorem U_three_cube : U 3 = U 1 * (U 1 * U 1) - 2 * U 1 := by
+  simp only [U]; ring
+
+theorem charB_sub (B : ℕ) (f g : ℕ → ℤ) : charB B (fun J => f J - g J) = charB B f - charB B g := by
+  unfold charB; rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl (fun J _ => sub_smul _ _ _)
+
+theorem charB_two_mul (B : ℕ) (f : ℕ → ℤ) : charB B (fun J => 2 * f J) = 2 * charB B f := by
+  unfold charB; rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun J _ => ?_)
+  rw [zsmul_eq_mul, zsmul_eq_mul]; push_cast; ring
+
+theorem charB_step3 (B : ℕ) (f : ℕ → ℤ) (hf : ∀ J, B ≤ J → f J = 0) :
+    charB (B + 3) (step3 f) = U 3 * charB B f := by
+  have h1 := step1_support B f hf
+  have h2 : ∀ J, B + 2 ≤ J → step1 (step1 f) J = 0 := step1_support (B + 1) _ h1
+  unfold step3
+  rw [charB_sub, charB_two_mul, show B + 3 = (B + 2) + 1 from rfl, charB_step1 (B + 2) _ h2,
+    show B + 2 = (B + 1) + 1 from rfl, charB_step1 (B + 1) _ h1, charB_step1 B f hf,
+    show B + 1 + 1 + 1 = (B + 1) + 2 from rfl, charB_extend (B + 1) _ h1 2, charB_step1 B f hf,
+    U_three_cube]
+  ring
+
+/-- Multiplicities of the U_q(sl₂) spins in a tensor product of nucleon spins (twice-spin 1 or 3),
+computed by Clebsch–Gordan. -/
+def coup : List ℕ → ℕ → ℤ
+  | [] => fun J => if J = 0 then 1 else 0
+  | s :: l => if s = 1 then step1 (coup l) else step3 (coup l)
+
+theorem coup_support : ∀ (l : List ℕ) (J : ℕ), 3 * l.length + 1 ≤ J → coup l J = 0
+  | [], J, hJ => by simp [coup]; omega
+  | s :: l, J, hJ => by
+      have ih := coup_support l
+      simp only [List.length_cons] at hJ
+      unfold coup
+      split_ifs
+      · exact step1_support (3 * l.length + 1) _ ih J (by omega)
+      · unfold step3
+        have a := step1_support _ _ ih
+        have b := step1_support _ _ a
+        have c := step1_support _ _ b
+        rw [c J (by omega), a J (by omega)]; simp
+
+/-- The character of a nucleon pattern, expanded in irreducible characters, has the Clebsch–Gordan
+multiplicities `coup l` as coefficients. -/
+theorem charB_coup : ∀ l : List ℕ, (∀ s ∈ l, s = 1 ∨ s = 3) →
+    charB (3 * l.length + 1) (coup l) = (l.map U).prod
+  | [], _ => by simp [charB, coup, U]
+  | s :: l, hl => by
+      have ih := charB_coup l (fun t ht => hl t (by simp [ht]))
+      have hs := hl s (by simp)
+      simp only [List.length_cons, List.map_cons, List.prod_cons]
+      unfold coup
+      rcases hs with rfl | rfl
+      · rw [if_pos rfl, show 3 * (l.length + 1) + 1 = (3 * l.length + 1 + 1) + 2 by ring,
+          charB_extend _ _ (step1_support _ _ (coup_support l)) 2,
+          charB_step1 _ _ (coup_support l), ih]
+      · rw [if_neg (by norm_num), show 3 * (l.length + 1) + 1 = (3 * l.length + 1) + 3 by ring,
+          charB_step3 _ _ (coup_support l), ih]
+
+/-- The jet weight of the spin-`J/2` character at the element of order 4. -/
+noncomputable def jetWeight (i J : ℕ) : ℤ := (derivative^[i] (U J)).eval 0
+
+theorem jet_relation (l : List ℕ) (hl : ∀ s ∈ l, s = 1 ∨ s = 3) (i : ℕ) (hi : i < l.length) :
+    ∑ J ∈ Finset.range (3 * l.length + 1), coup l J * jetWeight i J = 0 := by
+  have hc := congrArg (fun p => (derivative^[i] p).eval 0) (charB_coup l hl)
+  simp only [charB, iterate_derivative_sum, eval_finset_sum, iterate_derivative_smul, eval_smul,
+    smul_eq_mul] at hc
+  rw [show ∑ J ∈ Finset.range (3 * l.length + 1), coup l J * jetWeight i J
+      = ∑ J ∈ Finset.range (3 * l.length + 1), coup l J * (derivative^[i] (U J)).eval 0 from rfl, hc]
+  have h := X_pow_dvd_nucleon_character l hl
+  rw [← coeff_zero_eq_eval_zero, coeff_iterate_derivative, zero_add]
+  rw [X_pow_dvd_iff] at h
+  rw [h i hi, smul_zero]
+
+/-- The nucleon pattern with `r` p21 nucleons (twice-spin 1) and `A − r` p3 nucleons (twice-spin 3). -/
+def pattern (A r : ℕ) : List ℕ := List.replicate r 1 ++ List.replicate (A - r) 3
+
+/-- **Linear relations among the two-row block traces, every `A`.** If the trace on spin `J/2` is
+`T J = Σ_{r ≤ A} coup (pattern A r) J · E r` for any values `E r` in a commutative ring (the
+symmetric nucleon sums), then `Σ_J T J · jetWeight i J = 0` for every `i < A`. -/
+theorem trace_jet_relation {R : Type*} [CommRing R] (A : ℕ) (E : ℕ → R) (i : ℕ) (hi : i < A) :
+    ∑ J ∈ Finset.range (3 * A + 1),
+      (∑ r ∈ Finset.range (A + 1), (coup (pattern A r) J : R) * E r) * (jetWeight i J : R) = 0 := by
+  simp only [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero (fun r hr => ?_)
+  have hr' : r ≤ A := Nat.lt_succ_iff.mp (Finset.mem_range.mp hr)
+  have hlen : (pattern A r).length = A := by simp [pattern]; omega
+  have hpat : ∀ s ∈ pattern A r, s = 1 ∨ s = 3 := by
+    intro s hs
+    simp only [pattern, List.mem_append, List.mem_replicate] at hs
+    rcases hs with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> simp
+  have h := jet_relation (pattern A r) hpat i (by omega)
+  rw [hlen] at h
+  have h' := congrArg (Int.cast : ℤ → R) h
+  push_cast at h'
+  rw [← h']
+  refine Finset.sum_congr rfl (fun J _ => ?_)
+  ring
+
+/-- The Clebsch–Gordan multiplicities agree with the path-count multiplicities `M` used above
+(checked for `A ≤ 5`, every pattern and every spin). -/
+theorem coup_eq_M_le_five :
+    ∀ A ∈ Finset.range 6, ∀ r ∈ Finset.range (A + 1), ∀ J ∈ Finset.range (3 * A + 1),
+      coup (pattern A r) J = M A r J := by
+  decide +kernel
+
+end CharacterExpansion
 
 end QOU.Nuclear.NucleonSpectralVariety

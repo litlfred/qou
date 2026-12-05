@@ -25,10 +25,9 @@ export default proposition({
         "Lean: `QOU.Nuclear.NucleonSpectralVariety` — `trace_pow_eq_chebP` (part 1), " +
         "`det_list_prod_of_det_eq_neg_one` (part 2), `trace_kronecker_pow` and `blockTrace_eq_chebP` " +
         "(part 3), `blockTrace_perm` (part 4), `linear_relation_A2` … `linear_relation_A5` and " +
-        "`nucleon_character_jet_vanishes` (part 5). Part 5 is proved for A ≤ 5 by `decide`; for general A " +
-        "the vanishing of the character jets is proved, and the identification of the coupling counts with " +
-        "the coefficients of the character product is checked to A = 10 in " +
-        "`computations/probes/nucleon_blocks/spectral_variety.py` (V2). Owner request 2026-12-04 " +
+        "`nucleon_character_jet_vanishes`, `charB_coup` and `trace_jet_relation` (part 5, every A; " +
+        "`coup_eq_M_le_five` matches the Clebsch–Gordan multiplicities with the path counts for A ≤ 5, and " +
+        "`computations/probes/nucleon_blocks/spectral_variety.py` (V2) checks them to A = 10). Owner request 2026-12-04 " +
         "(thread \"Extract nucleon blocks for fast compute\").",
       see: "computations/probes/nucleon_blocks/README.md",
     },
