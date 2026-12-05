@@ -19,12 +19,23 @@ mp = P.mp
 
 
 def coulomb_selfenergy_ball_gauss(R, s):
-    """(1/π)∫|F(k)|² dk with F = 3 j1(kR)/(kR)·exp(−k²s²/2); equals E_C/(Z²e²)."""
-    def f(k):
-        x = k * R
-        j1x = (mp.sin(x) - x * mp.cos(x)) / x ** 3 if x > mp.mpf("1e-8") else mp.mpf(1) / 3 - x ** 2 / 30
-        return (3 * j1x) ** 2 * mp.e ** (-(k * s) ** 2)
-    return mp.quad(f, [0, 1 / R, 10 / R, 50 / R, mp.inf]) / mp.pi
+    """(1/π)∫|F(k)|² dk with F = 3 j1(kR)/(kR)·exp(−k²s²/2); equals E_C/(Z²e²).
+
+    Closed form (replaces the former k-quadrature). By Parseval this is
+    (1/2)∫∫ rho(r) rho(r') erf(|r−r'|/(2s))/|r−r'|, the erf kernel being the Coulomb kernel
+    folded with exp(−k²s²). For a uniform ball of radius R the pair-distance density has
+    p(d)/d = 3d/R³ − 9d²/(4R⁴) + 3d⁴/(16R⁶) on [0, 2R], so with alpha = 1/(2s)
+        E = (1/2) Σ_m c_m ∫_0^{2R} d^m erf(alpha d) dd,
+    and  ∫_0^L d^m erf(alpha d) = L^{m+1} erf(alpha L)/(m+1)
+         − 2 alpha/(√π (m+1)) · γ((m+2)/2, alpha² L²)/(2 alpha^{m+2}),
+    with γ the lower incomplete gamma function."""
+    al, L = 1 / (2 * s), 2 * R
+    tot = mp.mpf(0)
+    for m, c in ((1, 3 / R ** 3), (2, -mp.mpf(9) / (4 * R ** 4)), (4, mp.mpf(3) / (16 * R ** 6))):
+        tot += c * (L ** (m + 1) * mp.erf(al * L) / (m + 1)
+                    - 2 * al / (mp.sqrt(mp.pi) * (m + 1)) * mp.gammainc(mp.mpf(m + 2) / 2, 0, (al * L) ** 2)
+                    / (2 * al ** (m + 2)))
+    return tot / 2
 
 
 def main() -> int:

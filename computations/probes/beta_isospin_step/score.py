@@ -8,7 +8,7 @@ eps=float(__import__('json').load(open(__import__('pathlib').Path(__file__).reso
 def lad(n,d): m=n//2; return d*m*(m-1) if n%2==0 else d*m*m
 def sh(N,Z):
     a=N+Z; d=8*eps/(3*a); mr=a/4; return lad(N,d)+lad(Z,d)-2*d*mr*(mr-1)
-ME=float(M_E_MEV); DNP_T=float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION); DNP_M=0.8364328794247058; P=1.278502922
+ME=float(M_E_MEV); DNP_T=float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION); DNP_M=0.8364328794247058; P=float(json.load(open(pathlib.Path(__file__).with_name('t1_interface_pairing_result.json')))['P_pred_MeV'])
 res={'prod':[], 'pauli':[], 'pauli+pair':[]}; exo={k:0 for k in res}; bands={}
 for o in O:
     Z,N=o['Z'],o['N']; p=by[(Z,N)]; d=by[(Z+1,N-1)]
