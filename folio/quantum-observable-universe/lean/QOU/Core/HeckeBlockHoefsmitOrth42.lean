@@ -1,5 +1,4 @@
-import Mathlib.Data.Real.Sqrt
-import QOU.MassTheory.HoefsmitOrth42
+import QOU.Core.EuclideanSqrt
 import QOU.MassTheory.YoungTL6
 
 /-!
@@ -24,22 +23,27 @@ namespace QOU.Mass.HoefsmitOrth42
 
 open QOU.Mass.YoungTL6
 
-/-- Hoefsmit's `a = h/(1 − q^{−2ρ})`. -/
-noncomputable def hA (ρ : ℤ) (q : ℝ) : ℝ := (q - q⁻¹) / (1 - q ^ (-2 * ρ))
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [QOU.Core.EuclideanSqrt K]
 
+omit [QOU.Core.EuclideanSqrt K] in
+/-- Hoefsmit's `a = h/(1 − q^{−2ρ})`. -/
+noncomputable def hA (ρ : ℤ) (q : K) : K := (q - q⁻¹) / (1 - q ^ (-2 * ρ))
+
+omit [QOU.Core.EuclideanSqrt K] in
 /-- Hoefsmit's `a′ = h/(1 − q^{2ρ})`. -/
-noncomputable def hA' (ρ : ℤ) (q : ℝ) : ℝ := (q - q⁻¹) / (1 - q ^ (2 * ρ))
+noncomputable def hA' (ρ : ℤ) (q : K) : K := (q - q⁻¹) / (1 - q ^ (2 * ρ))
 
 /-- Hoefsmit's off-diagonal `b = √|aa′ + 1|`. -/
-noncomputable def hB (ρ : ℤ) (q : ℝ) : ℝ := Real.sqrt |hA ρ q * hA' ρ q + 1|
+noncomputable def hB (ρ : ℤ) (q : K) : K := QOU.Core.EuclideanSqrt.sqrt |hA ρ q * hA' ρ q + 1|
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem hA_m4 (q : ℝ) (hq : 1 < q) : hA (-4) q = (-1) / ((q) * (q ^ 2 + 1) * (q ^ 4 + 1)) := by
+theorem hA_m4 (q : K) (hq : 1 < q) : hA (-4) q = (-1) / ((q) * (q ^ 2 + 1) * (q ^ 4 + 1)) := by
   have h0 : q ≠ 0 := by positivity
   have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
   have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
@@ -55,18 +59,19 @@ theorem hA_m4 (q : ℝ) (hq : 1 < q) : hA (-4) q = (-1) / ((q) * (q ^ 2 + 1) * (
   have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
   have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
   have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)) (show (0:ℝ) < q ^ 4 + 1 by positivity)))]
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)) (show (0:K) < q ^ 4 + 1 by positivity)))]
   simp only [hA]; norm_num
   field_simp <;> ring
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem hA'_m4 (q : ℝ) (hq : 1 < q) : hA' (-4) q = (q ^ 7) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
+theorem hA'_m4 (q : K) (hq : 1 < q) : hA' (-4) q = (q ^ 7) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
   have h0 : q ≠ 0 := by positivity
   have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
   have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
@@ -82,8 +87,398 @@ theorem hA'_m4 (q : ℝ) (hq : 1 < q) : hA' (-4) q = (q ^ 7) / ((q ^ 2 + 1) * (q
   have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
   have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
   have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) (show (0:ℝ) < q ^ 4 + 1 by positivity)))]
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 + 1 by positivity) (show (0:K) < q ^ 4 + 1 by positivity)))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_m3 (q : K) (hq : 1 < q) : hA (-3) q = (-1) / ((q) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 - q + 1 by nlinarith)) (show (0:K) < q ^ 2 + q + 1 by positivity)))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_m3 (q : K) (hq : 1 < q) : hA' (-3) q = (q ^ 5) / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_m2 (q : K) (hq : 1 < q) : hA (-2) q = (-1) / ((q) * (q ^ 2 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_m2 (q : K) (hq : 1 < q) : hA' (-2) q = (q ^ 3) / ((q ^ 2 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (show (0:K) < q ^ 2 + 1 by positivity))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_m1 (q : K) (hq : 1 < q) : hA (-1) q = (-1) / ((q)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (show (0:K) < q by positivity))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_m1 (q : K) (hq : 1 < q) : hA' (-1) q = q := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_p1 (q : K) (hq : 1 < q) : hA 1 q = q := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_p1 (q : K) (hq : 1 < q) : hA' 1 q = (-1) / ((q)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (show (0:K) < q by positivity))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_p2 (q : K) (hq : 1 < q) : hA 2 q = (q ^ 3) / ((q ^ 2 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (show (0:K) < q ^ 2 + 1 by positivity))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_p2 (q : K) (hq : 1 < q) : hA' 2 q = (-1) / ((q) * (q ^ 2 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_p3 (q : K) (hq : 1 < q) : hA 3 q = (q ^ 5) / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_p3 (q : K) (hq : 1 < q) : hA' 3 q = (-1) / ((q) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 - q + 1 by nlinarith)) (show (0:K) < q ^ 2 + q + 1 by positivity)))]
+  simp only [hA']; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA_p4 (q : K) (hq : 1 < q) : hA 4 q = (q ^ 7) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 + 1 by positivity) (show (0:K) < q ^ 4 + 1 by positivity)))]
+  simp only [hA]; norm_num
+  field_simp <;> ring
+
+omit [QOU.Core.EuclideanSqrt K] in
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 100000 in
+set_option linter.unreachableTactic false in
+set_option linter.unusedTactic false in
+set_option linter.unnecessarySeqFocus false in
+set_option linter.unusedSimpArgs false in
+theorem hA'_p4 (q : K) (hq : 1 < q) : hA' 4 q = (-1) / ((q) * (q ^ 2 + 1) * (q ^ 4 + 1)) := by
+  have h0 : q ≠ 0 := by positivity
+  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
+  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
+  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
+  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
+  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
+  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
+  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
+  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
+  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
+  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)) (show (0:K) < q ^ 4 + 1 by positivity)))]
   simp only [hA']; norm_num
   field_simp <;> ring
 
@@ -93,7 +488,7 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem hA_m3 (q : ℝ) (hq : 1 < q) : hA (-3) q = (-1) / ((q) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+theorem hB_m4_sq (q : K) (hq : 1 < q) : hB (-4) q ^ 2 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) * (q ^ 4 - q ^ 3 + q ^ 2 - q + 1) * (q ^ 4 + q ^ 3 + q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2) := by
   have h0 : q ≠ 0 := by positivity
   have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
   have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
@@ -109,400 +504,24 @@ theorem hA_m3 (q : ℝ) (hq : 1 < q) : hA (-3) q = (-1) / ((q) * (q ^ 2 - q + 1)
   have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
   have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
   have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith)) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_m3 (q : ℝ) (hq : 1 < q) : hA' (-3) q = (q ^ 5) / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_m2 (q : ℝ) (hq : 1 < q) : hA (-2) q = (-1) / ((q) * (q ^ 2 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_m2 (q : ℝ) (hq : 1 < q) : hA' (-2) q = (q ^ 3) / ((q ^ 2 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (show (0:ℝ) < q ^ 2 + 1 by positivity))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_m1 (q : ℝ) (hq : 1 < q) : hA (-1) q = (-1) / ((q)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (show (0:ℝ) < q by positivity))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_m1 (q : ℝ) (hq : 1 < q) : hA' (-1) q = q := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_p1 (q : ℝ) (hq : 1 < q) : hA 1 q = q := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_p1 (q : ℝ) (hq : 1 < q) : hA' 1 q = (-1) / ((q)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (show (0:ℝ) < q by positivity))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_p2 (q : ℝ) (hq : 1 < q) : hA 2 q = (q ^ 3) / ((q ^ 2 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (show (0:ℝ) < q ^ 2 + 1 by positivity))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_p2 (q : ℝ) (hq : 1 < q) : hA' 2 q = (-1) / ((q) * (q ^ 2 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_p3 (q : ℝ) (hq : 1 < q) : hA 3 q = (q ^ 5) / ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_p3 (q : ℝ) (hq : 1 < q) : hA' 3 q = (-1) / ((q) * (q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith)) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA_p4 (q : ℝ) (hq : 1 < q) : hA 4 q = (q ^ 7) / ((q ^ 2 + 1) * (q ^ 4 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) (show (0:ℝ) < q ^ 4 + 1 by positivity)))]
-  simp only [hA]; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hA'_p4 (q : ℝ) (hq : 1 < q) : hA' 4 q = (-1) / ((q) * (q ^ 2 + 1) * (q ^ 4 + 1)) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
-  rw [eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)) (show (0:ℝ) < q ^ 4 + 1 by positivity)))]
-  simp only [hA']; norm_num
-  field_simp <;> ring
-
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 100000 in
-set_option linter.unreachableTactic false in
-set_option linter.unusedTactic false in
-set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedSimpArgs false in
-theorem hB_m4_sq (q : ℝ) (hq : 1 < q) : hB (-4) q ^ 2 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) * (q ^ 4 - q ^ 3 + q ^ 2 - q + 1) * (q ^ 4 + q ^ 3 + q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2) := by
-  have h0 : q ≠ 0 := by positivity
-  have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have n6 : q ^ 6 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have n8 : q ^ 8 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have m2 : 1 - q ^ 2 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
-  have m4 : 1 - q ^ 4 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
-  have m6 : 1 - q ^ 6 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (6:ℕ) ≠ 0); linarith
-  have m8 : 1 - q ^ 8 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (8:ℕ) ≠ 0); linarith
-  have f1 : q ^ 2 + 1 ≠ 0 := by positivity
-  have f2 : q ^ 4 + 1 ≠ 0 := by positivity
-  have f3 : q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
-  have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
-  have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
   have hr : hA (-4) q * hA' (-4) q + 1 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) * (q ^ 4 - q ^ 3 + q ^ 2 - q + 1) * (q ^ 4 + q ^ 3 + q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) ^ 2) := by
     rw [hA_m4 q hq, hA'_m4 q hq, div_mul_div_comm,
-      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)) (show (0:ℝ) < q ^ 4 + 1 by positivity)))
-        (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) (show (0:ℝ) < q ^ 4 + 1 by positivity)))),
-      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)) (show (0:ℝ) < q ^ 4 + 1 by positivity)))
-        (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) (show (0:ℝ) < q ^ 4 + 1 by positivity)))) (ne_of_gt (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:ℝ) < q ^ 4 + 1 by positivity) 2)))]
+      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)) (show (0:K) < q ^ 4 + 1 by positivity)))
+        (ne_of_gt (mul_pos (show (0:K) < q ^ 2 + 1 by positivity) (show (0:K) < q ^ 4 + 1 by positivity)))),
+      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)) (show (0:K) < q ^ 4 + 1 by positivity)))
+        (ne_of_gt (mul_pos (show (0:K) < q ^ 2 + 1 by positivity) (show (0:K) < q ^ 4 + 1 by positivity)))) (ne_of_gt (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:K) < q ^ 4 + 1 by positivity) 2)))]
     ring
-  rw [hB, Real.sq_sqrt (abs_nonneg _), hr,
-    abs_of_pos (div_pos (mul_pos (mul_pos (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)) (show (0:ℝ) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)])) (show (0:ℝ) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity))
-      (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:ℝ) < q ^ 4 + 1 by positivity) 2)))]
+  rw [hB, QOU.Core.EuclideanSqrt.sq_sqrt (abs_nonneg _), hr,
+    abs_of_pos (div_pos (mul_pos (mul_pos (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)) (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)])) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity))
+      (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:K) < q ^ 4 + 1 by positivity) 2)))]
 
-theorem hB_m4_pos (q : ℝ) (hq : 1 < q) : 0 < hB (-4) q := by
+theorem hB_m4_pos (q : K) (hq : 1 < q) : 0 < hB (-4) q := by
   have h := hB_m4_sq q hq
   have hpos : 0 < hB (-4) q ^ 2 := by
-    rw [h]; exact div_pos (mul_pos (mul_pos (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)) (show (0:ℝ) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)])) (show (0:ℝ) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity))
-      (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:ℝ) < q ^ 4 + 1 by positivity) 2))
-  have hnn : 0 ≤ hB (-4) q := Real.sqrt_nonneg _
+    rw [h]; exact div_pos (mul_pos (mul_pos (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)) (show (0:K) < q ^ 4 - q ^ 3 + q ^ 2 - q + 1 by nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)])) (show (0:K) < q ^ 4 + q ^ 3 + q ^ 2 + q + 1 by positivity))
+      (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:K) < q ^ 4 + 1 by positivity) 2))
+  have hnn : 0 ≤ hB (-4) q := QOU.Core.EuclideanSqrt.sqrt_nonneg _
   refine lt_of_le_of_ne hnn fun h0 => ?_
   rw [← h0] at hpos; simp at hpos
 
@@ -512,7 +531,7 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem hB_m3_sq (q : ℝ) (hq : 1 < q) : hB (-3) q ^ 2 = (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / ((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) := by
+theorem hB_m3_sq (q : K) (hq : 1 < q) : hB (-3) q ^ 2 = (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / ((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) := by
   have h0 : q ≠ 0 := by positivity
   have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
   have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
@@ -528,24 +547,24 @@ theorem hB_m3_sq (q : ℝ) (hq : 1 < q) : hB (-3) q ^ 2 = (q ^ 2 + 1) ^ 2 * (q ^
   have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
   have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
   have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
   have hr : hA (-3) q * hA' (-3) q + 1 = (q ^ 2 + 1) ^ 2 * (q ^ 4 + 1) / ((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) := by
     rw [hA_m3 q hq, hA'_m3 q hq, div_mul_div_comm,
-      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith)) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))
-        (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))),
-      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith)) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))
-        (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity)))) (ne_of_gt (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:ℝ) < q ^ 2 + q + 1 by positivity) 2)))]
+      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 - q + 1 by nlinarith)) (show (0:K) < q ^ 2 + q + 1 by positivity)))
+        (ne_of_gt (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)))),
+      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 - q + 1 by nlinarith)) (show (0:K) < q ^ 2 + q + 1 by positivity)))
+        (ne_of_gt (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity)))) (ne_of_gt (mul_pos (pow_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:K) < q ^ 2 + q + 1 by positivity) 2)))]
     ring
-  rw [hB, Real.sq_sqrt (abs_nonneg _), hr,
-    abs_of_pos (div_pos (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (show (0:ℝ) < q ^ 4 + 1 by positivity))
-      (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:ℝ) < q ^ 2 + q + 1 by positivity) 2)))]
+  rw [hB, QOU.Core.EuclideanSqrt.sq_sqrt (abs_nonneg _), hr,
+    abs_of_pos (div_pos (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (show (0:K) < q ^ 4 + 1 by positivity))
+      (mul_pos (pow_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:K) < q ^ 2 + q + 1 by positivity) 2)))]
 
-theorem hB_m3_pos (q : ℝ) (hq : 1 < q) : 0 < hB (-3) q := by
+theorem hB_m3_pos (q : K) (hq : 1 < q) : 0 < hB (-3) q := by
   have h := hB_m3_sq q hq
   have hpos : 0 < hB (-3) q ^ 2 := by
-    rw [h]; exact div_pos (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (show (0:ℝ) < q ^ 4 + 1 by positivity))
-      (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:ℝ) < q ^ 2 + q + 1 by positivity) 2))
-  have hnn : 0 ≤ hB (-3) q := Real.sqrt_nonneg _
+    rw [h]; exact div_pos (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (show (0:K) < q ^ 4 + 1 by positivity))
+      (mul_pos (pow_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:K) < q ^ 2 + q + 1 by positivity) 2))
+  have hnn : 0 ≤ hB (-3) q := QOU.Core.EuclideanSqrt.sqrt_nonneg _
   refine lt_of_le_of_ne hnn fun h0 => ?_
   rw [← h0] at hpos; simp at hpos
 
@@ -555,7 +574,7 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem hB_m2_sq (q : ℝ) (hq : 1 < q) : hB (-2) q ^ 2 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2) := by
+theorem hB_m2_sq (q : K) (hq : 1 < q) : hB (-2) q ^ 2 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2) := by
   have h0 : q ≠ 0 := by positivity
   have n2 : q ^ 2 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (2:ℕ) ≠ 0); linarith
   have n4 : q ^ 4 - 1 ≠ 0 := by have := one_lt_pow₀ hq (by norm_num : (4:ℕ) ≠ 0); linarith
@@ -571,43 +590,43 @@ theorem hB_m2_sq (q : ℝ) (hq : 1 < q) : hB (-2) q ^ 2 = (q ^ 2 - q + 1) * (q ^
   have f4 : q ^ 2 - q + 1 ≠ 0 := by nlinarith
   have f5 : q ^ 4 + q ^ 3 + q ^ 2 + q + 1 ≠ 0 := by positivity
   have f6 : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 ≠ 0 := by
-    nlinarith [mul_pos (by positivity : (0:ℝ) < q ^ 3) (by linarith : (0:ℝ) < q - 1)]
+    nlinarith [mul_pos (by positivity : (0:K) < q ^ 3) (by linarith : (0:K) < q - 1)]
   have hr : hA (-2) q * hA' (-2) q + 1 = (q ^ 2 - q + 1) * (q ^ 2 + q + 1) / ((q ^ 2 + 1) ^ 2) := by
     rw [hA_m2 q hq, hA'_m2 q hq, div_mul_div_comm,
-      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)))
-        (ne_of_gt (show (0:ℝ) < q ^ 2 + 1 by positivity))),
-      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)))
-        (ne_of_gt (show (0:ℝ) < q ^ 2 + 1 by positivity))) (ne_of_gt (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2))]
+      div_add_one (mul_ne_zero (ne_of_gt (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)))
+        (ne_of_gt (show (0:K) < q ^ 2 + 1 by positivity))),
+      div_eq_div_iff (mul_ne_zero (ne_of_gt (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)))
+        (ne_of_gt (show (0:K) < q ^ 2 + 1 by positivity))) (ne_of_gt (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2))]
     ring
-  rw [hB, Real.sq_sqrt (abs_nonneg _), hr,
-    abs_of_pos (div_pos (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity))
-      (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2))]
+  rw [hB, QOU.Core.EuclideanSqrt.sq_sqrt (abs_nonneg _), hr,
+    abs_of_pos (div_pos (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity))
+      (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2))]
 
-theorem hB_m2_pos (q : ℝ) (hq : 1 < q) : 0 < hB (-2) q := by
+theorem hB_m2_pos (q : K) (hq : 1 < q) : 0 < hB (-2) q := by
   have h := hB_m2_sq q hq
   have hpos : 0 < hB (-2) q ^ 2 := by
-    rw [h]; exact div_pos (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity))
-      (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2)
-  have hnn : 0 ≤ hB (-2) q := Real.sqrt_nonneg _
+    rw [h]; exact div_pos (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity))
+      (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2)
+  have hnn : 0 ≤ hB (-2) q := QOU.Core.EuclideanSqrt.sqrt_nonneg _
   refine lt_of_le_of_ne hnn fun h0 => ?_
   rw [← h0] at hpos; simp at hpos
 
 /-- The diagonal rescaling from Young's normalisation to Hoefsmit's orthogonal one. -/
-noncomputable def hoefsmitD (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
+noncomputable def hoefsmitD (q : K) : Matrix (Fin 9) (Fin 9) K :=
   Matrix.diagonal ![hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2, hB (-3) q ^ 2 * hB (-2) q ^ 2, hB (-3) q * hB (-2) q ^ 2, hB (-3) q * hB (-2) q ^ 2, hB (-2) q ^ 2, hB (-2) q, hB (-3) q * hB (-2) q, hB (-2) q, 1]
 
 /-- Its inverse. -/
-noncomputable def hoefsmitDInv (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
+noncomputable def hoefsmitDInv (q : K) : Matrix (Fin 9) (Fin 9) K :=
   Matrix.diagonal ![(hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2)⁻¹, (hB (-3) q ^ 2 * hB (-2) q ^ 2)⁻¹, (hB (-3) q * hB (-2) q ^ 2)⁻¹, (hB (-3) q * hB (-2) q ^ 2)⁻¹, (hB (-2) q ^ 2)⁻¹, (hB (-2) q)⁻¹, (hB (-3) q * hB (-2) q)⁻¹, (hB (-2) q)⁻¹, (1)⁻¹]
 
-theorem hoefsmitD_mul_inv (q : ℝ) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 1 := by
+theorem hoefsmitD_mul_inv (q : K) (hq : 1 < q) : hoefsmitD q * hoefsmitDInv q = 1 := by
   have bm4 : hB (-4) q ≠ 0 := (hB_m4_pos q hq).ne'
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
   rw [hoefsmitD, hoefsmitDInv, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
   congr 1; funext i; fin_cases i <;> simp <;> field_simp
 
-theorem hoefsmitD_inv_mul (q : ℝ) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
+theorem hoefsmitD_inv_mul (q : K) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q = 1 := by
   have bm4 : hB (-4) q ≠ 0 := (hB_m4_pos q hq).ne'
   have bm3 : hB (-3) q ≠ 0 := (hB_m3_pos q hq).ne'
   have bm2 : hB (-2) q ≠ 0 := (hB_m2_pos q hq).ne'
@@ -615,7 +634,7 @@ theorem hoefsmitD_inv_mul (q : ℝ) (hq : 1 < q) : hoefsmitDInv q * hoefsmitD q 
   congr 1; funext i; fin_cases i <;> simp <;> field_simp
 
 /-- Hoefsmit's orthogonal `σ_{k+1}` on `(4,2)`, exactly as in `hoefsmit_mpmath.py`. -/
-noncomputable def orth42 (k : Fin 5) (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
+noncomputable def orth42 (k : Fin 5) (q : K) : Matrix (Fin 9) (Fin 9) K :=
   ![!![hA 1 q, 0, 0, 0, 0, 0, 0, 0, 0;
       0, hA 1 q, 0, 0, 0, 0, 0, 0, 0;
       0, 0, hA 1 q, 0, 0, 0, 0, 0, 0;
@@ -662,60 +681,65 @@ noncomputable def orth42 (k : Fin 5) (q : ℝ) : Matrix (Fin 9) (Fin 9) ℝ :=
       0, 0, 0, 0, 0, 0, hB (-3) q, hA' (-3) q, 0;
       0, 0, 0, 0, 0, 0, 0, 0, hA 1 q]] k
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val0 (q : ℝ) (hq : 1 < q) :
+theorem val0 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q ^ 2*(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA 1 q := by
   rw [hA_p1 q hq, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   simp only [dY]; ring
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val1 (q : ℝ) (hq : 1 < q) :
+theorem val1 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (-(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-1) q := by
-  rw [hA_m1 q hq, eq_div_iff (ne_of_gt (show (0:ℝ) < q by positivity)),
+  rw [hA_m1 q hq, eq_div_iff (ne_of_gt (show (0:K) < q by positivity)),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val2 (q : ℝ) (hq : 1 < q) :
+theorem val2 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (-(q ^ 2 + 1)*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-2) q := by
-  rw [hA_m2 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity))),
+  rw [hA_m2 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val3 (q : ℝ) (hq : 1 < q) :
+theorem val3 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q ^ 4*(q ^ 2 + 1)*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA' (-2) q := by
-  rw [hA'_m2 q hq, eq_div_iff (ne_of_gt (show (0:ℝ) < q ^ 2 + 1 by positivity)),
+  rw [hA'_m2 q hq, eq_div_iff (ne_of_gt (show (0:K) < q ^ 2 + 1 by positivity)),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val4 (q : ℝ) (hq : 1 < q) :
+theorem val4 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 := by
   rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), mul_one]
   all_goals (simp only [dY] <;> ring)
@@ -726,43 +750,46 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val5 (q : ℝ) (hq : 1 < q) :
+theorem val5 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 3*(q ^ 2 + q + 1) ^ 3) = hB (-2) q ^ 2 := by
-  rw [hB_m2_sq q hq, eq_div_iff (ne_of_gt (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2)),
+  rw [hB_m2_sq q hq, eq_div_iff (ne_of_gt (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2)),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val6 (q : ℝ) (hq : 1 < q) :
+theorem val6 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (-(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA (-3) q := by
-  rw [hA_m3 q hq, eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith)) (show (0:ℝ) < q ^ 2 + q + 1 by positivity))),
+  rw [hA_m3 q hq, eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 - q + 1 by nlinarith)) (show (0:K) < q ^ 2 + q + 1 by positivity))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val7 (q : ℝ) (hq : 1 < q) :
+theorem val7 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q ^ 6*(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) = hA' (-3) q := by
-  rw [hA'_m3 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) (show (0:ℝ) < q ^ 2 + q + 1 by positivity))),
+  rw [hA'_m3 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) (show (0:K) < q ^ 2 + q + 1 by positivity))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val8 (q : ℝ) (hq : 1 < q) :
+theorem val8 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 := by
   rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), mul_one]
   all_goals (simp only [dY] <;> ring)
@@ -773,43 +800,46 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val9 (q : ℝ) (hq : 1 < q) :
+theorem val9 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 4*(q ^ 4 + 1) ^ 3) = hB (-3) q ^ 2 := by
-  rw [hB_m3_sq q hq, eq_div_iff (ne_of_gt (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:ℝ) < q ^ 2 + q + 1 by positivity) 2))),
+  rw [hB_m3_sq q hq, eq_div_iff (ne_of_gt (mul_pos (pow_pos (show (0:K) < q ^ 2 - q + 1 by nlinarith) 2) (pow_pos (show (0:K) < q ^ 2 + q + 1 by positivity) 2))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val10 (q : ℝ) (hq : 1 < q) :
+theorem val10 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (-(q ^ 2 + 1)*(q ^ 4 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA (-4) q := by
-  rw [hA_m4 q hq, eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:ℝ) < q by positivity) (show (0:ℝ) < q ^ 2 + 1 by positivity)) (show (0:ℝ) < q ^ 4 + 1 by positivity))),
+  rw [hA_m4 q hq, eq_div_iff (ne_of_gt (mul_pos (mul_pos (show (0:K) < q by positivity) (show (0:K) < q ^ 2 + 1 by positivity)) (show (0:K) < q ^ 4 + 1 by positivity))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val11 (q : ℝ) (hq : 1 < q) :
+theorem val11 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q ^ 8*(q ^ 2 + 1)*(q ^ 4 + 1)*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = hA' (-4) q := by
-  rw [hA'_m4 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) (show (0:ℝ) < q ^ 4 + 1 by positivity))),
+  rw [hA'_m4 q hq, eq_div_iff (ne_of_gt (mul_pos (show (0:K) < q ^ 2 + 1 by positivity) (show (0:K) < q ^ 4 + 1 by positivity))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
+omit [QOU.Core.EuclideanSqrt K] in
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 100000 in
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val12 (q : ℝ) (hq : 1 < q) :
+theorem val12 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 2 + 1) ^ 2*(q ^ 4 + 1) ^ 2*(q ^ 2 - q + 1) ^ 2*(q ^ 2 + q + 1) ^ 2) = 1 := by
   rw [inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq), mul_one]
   all_goals (simp only [dY] <;> ring)
@@ -820,9 +850,9 @@ set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
-theorem val13 (q : ℝ) (hq : 1 < q) :
+theorem val13 (q : K) (hq : 1 < q) :
     (dY q)⁻¹ * (q*(q ^ 2 - q + 1) ^ 3*(q ^ 2 + q + 1) ^ 3*(q ^ 4 - q ^ 3 + q ^ 2 - q + 1)*(q ^ 4 + q ^ 3 + q ^ 2 + q + 1)) = hB (-4) q ^ 2 := by
-  rw [hB_m4_sq q hq, eq_div_iff (ne_of_gt (mul_pos (pow_pos (show (0:ℝ) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:ℝ) < q ^ 4 + 1 by positivity) 2))),
+  rw [hB_m4_sq q hq, eq_div_iff (ne_of_gt (mul_pos (pow_pos (show (0:K) < q ^ 2 + 1 by positivity) 2) (pow_pos (show (0:K) < q ^ 4 + 1 by positivity) 2))),
     mul_assoc, inv_mul_eq_iff_eq_mul₀ (dY_ne_zero q hq)]
   all_goals (simp only [dY] <;> ring)
 
@@ -833,7 +863,7 @@ set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_1^{Young} = σ_1^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_1 (q : ℝ) (hq : 1 < q) :
+theorem orth_intertwine_1 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 0 q = orth42 0 q * hoefsmitD q := by
   ext a b; fin_cases a <;> fin_cases b
   · simp [hoefsmitD, young42, youngP_1, orth42, Matrix.diagonal_mul,
@@ -1015,7 +1045,7 @@ set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_2^{Young} = σ_2^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_2 (q : ℝ) (hq : 1 < q) :
+theorem orth_intertwine_2 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 1 q = orth42 1 q * hoefsmitD q := by
   ext a b; fin_cases a <;> fin_cases b
   · simp [hoefsmitD, young42, youngP_2, orth42, Matrix.diagonal_mul,
@@ -1203,7 +1233,7 @@ set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_3^{Young} = σ_3^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_3 (q : ℝ) (hq : 1 < q) :
+theorem orth_intertwine_3 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 2 q = orth42 2 q * hoefsmitD q := by
   ext a b; fin_cases a <;> fin_cases b
   · simp [hoefsmitD, young42, youngP_3, orth42, Matrix.diagonal_mul,
@@ -1389,7 +1419,7 @@ set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_4^{Young} = σ_4^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_4 (q : ℝ) (hq : 1 < q) :
+theorem orth_intertwine_4 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 3 q = orth42 3 q * hoefsmitD q := by
   ext a b; fin_cases a <;> fin_cases b
   · simp [hoefsmitD, young42, youngP_4, orth42, Matrix.diagonal_mul,
@@ -1577,7 +1607,7 @@ set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option linter.unusedSimpArgs false in
 /-- **Young to Hoefsmit**: `hoefsmitD · σ_5^{Young} = σ_5^{orth} · hoefsmitD`. -/
-theorem orth_intertwine_5 (q : ℝ) (hq : 1 < q) :
+theorem orth_intertwine_5 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 4 q = orth42 4 q * hoefsmitD q := by
   ext a b; fin_cases a <;> fin_cases b
   · simp [hoefsmitD, young42, youngP_5, orth42, Matrix.diagonal_mul,
