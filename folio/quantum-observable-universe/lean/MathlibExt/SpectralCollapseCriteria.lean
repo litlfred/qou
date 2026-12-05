@@ -65,7 +65,7 @@ this file exists downstream of.
 namespace SpectralCollapseCriteria
 
 open SpectralSequence PagedSpectralSequence
-open QOU.SelfDualSES
+open SelfDualSES
 
 universe u v
 

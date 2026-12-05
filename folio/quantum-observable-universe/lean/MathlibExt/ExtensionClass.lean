@@ -88,7 +88,7 @@ somewhere. It is just not nonzero here.
 
 namespace ExtensionClass
 
-open QOU.SelfDualSES
+open SelfDualSES
 
 universe u v
 
@@ -407,7 +407,7 @@ normalisation `phase-transition-boundary` actually uses. -/
 
     The inverse is carried as a hypothesis `q * u = 1` rather than written
     `q⁻¹`, because `R_q = ℤ[q, q⁻¹]` is a ring with no `Inv` instance even
-    though `q` is invertible in it (`QOU.GroundRing`).
+    though `q` is invertible in it (`GroundRing`).
 
     In the corpus's normalisation `(σ − q)(σ + q⁻¹) = 0`
     (`rem:hecke-algebra-from-braiding`) the eigenvalue difference is
