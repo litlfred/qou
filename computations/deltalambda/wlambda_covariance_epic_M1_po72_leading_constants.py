@@ -49,6 +49,10 @@ separately).
 """
 from __future__ import annotations
 import mpmath as mp
+import sys as _sys_cfc
+from pathlib import Path as _Path_cfc
+_sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
+from closed_form_cuts import u_hat_named  # noqa: E402
 
 mp.mp.dps = 50
 
@@ -71,9 +75,12 @@ def Omega_hat_closed(k):
 
 
 def hat_integral(fun_of_2cos, k):
-    """Numerical check: (2/pi) int_0^pi f(2cos t) sin(kt) sin t dt, split at pi/2 for the |.| kink."""
-    return (2 / mp.pi) * mp.quad(
-        lambda t: fun_of_2cos(t) * mp.sin(k * t) * mp.sin(t), [0, mp.pi / 2, mp.pi])
+    """Independent check: (2/pi) int_0^pi f(2cos t) sin(kt) sin t dt as an EXACT sympy
+    antiderivative split at the |.| kink (was mp.quad). Milestone qou-sdx0, bean sdx9."""
+    return u_hat_named(_HAT_NAME[fun_of_2cos.__name__], k)
+
+
+_HAT_NAME = {"absx_2cos": "absx", "omega_2cos": "Omega"}
 
 
 def absx_2cos(t):

@@ -51,7 +51,7 @@ noncomputable abbrev quantumDim (q : ℝ) (n : ℕ) : ℝ := qNum q n
 
 /-- At q = 1, the quantum number reduces to n. -/
 theorem qNum_at_one (n : ℕ) : qNum 1 n = (n : ℝ) := by
-  simp only [qNum, QOU.QInteger.qIntBalCl]; simp
+  simp only [qNum, QOU.QInteger.qIntBalCl, QOU.QInteger.qIntBal_def]; simp
 
 /-- The quantum number `[n]_q` is positive for `q > 0`, `q ≠ 1`, `n ≥ 1`.
 
@@ -62,6 +62,7 @@ theorem qNum_pos {q : ℝ} {n : ℕ} (hq : 0 < q) (hq1 : q ≠ 1) (hn : 0 < n) :
     0 < qNum q n := by
   simp only [qNum, QOU.QInteger.qIntBalCl]
   simp only [hq1, ↓reduceIte]
+  rw [QOU.QInteger.qIntBal_def]
   have hqi : 0 < q⁻¹ := inv_pos.mpr hq
   by_cases hq_gt : 1 < q
   · -- q > 1: numerator > 0, denominator > 0

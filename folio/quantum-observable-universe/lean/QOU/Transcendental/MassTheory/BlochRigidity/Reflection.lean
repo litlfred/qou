@@ -12,6 +12,7 @@ derivative kernel `cD` is invariant under `w ↦ 1 − w`, and the sum vanishes 
 open Complex
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- The derivative kernel is symmetric under `z ↦ 1 − z`. -/
 theorem cD_one_sub (z : ℂ) : cD (1 - z) = cD z := by

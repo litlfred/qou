@@ -57,10 +57,9 @@ theorem tr_finset_sum (tr : A → R)
     (htr_add : ∀ p q : A, tr (p + q) = tr p + tr q) (htr_zero : tr 0 = 0)
     {ι : Type*} (s : Finset ι) (F : ι → A) :
     tr (∑ i ∈ s, F i) = ∑ i ∈ s, tr (F i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => simpa using htr_zero
-  | insert i s hi ih => rw [Finset.sum_insert hi, htr_add, ih, Finset.sum_insert hi]
+  | cons i s hi ih => rw [Finset.sum_cons, htr_add, ih, Finset.sum_cons]
 
 section Algebra
 

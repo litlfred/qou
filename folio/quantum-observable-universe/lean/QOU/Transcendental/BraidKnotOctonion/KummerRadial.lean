@@ -43,7 +43,7 @@ import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
 namespace QOU.Knot.KummerRadial
 
-open Real Complex QOU.Archimedean QOU.Knot.IdealTet
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Knot.IdealTet
 
 /-- The ray through `e^{iφ}`. -/
 noncomputable def ray (φ r : ℝ) : ℂ := (r : ℂ) * Complex.exp ((φ : ℂ) * Complex.I)

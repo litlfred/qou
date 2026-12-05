@@ -78,7 +78,10 @@ def mahler_measure_polynomial(coeffs):
         return mp.mpf(0)
     if len(rev) == 1:
         return mp.log(abs(rev[0]))
-    roots = mp.polyroots(rev)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(rev, multiplicity=True)
     total = mp.log(abs(rev[0]))
     for r in roots:
         abs_r = abs(r)

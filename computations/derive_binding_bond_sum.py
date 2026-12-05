@@ -30,6 +30,9 @@ Those need the 2-nucleon sub-braid trace differences (next step).
 Compares to AME. NO fit; AME used only for the final comparison.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 from math import comb
@@ -120,7 +123,7 @@ def main() -> int:
     wb.add_data("per_atom", results)
     wb.add_data("bond_count_A_growth", float(g))
     wb.add_data("intensive_A_growth_for_comparison", 1.65)
-    wb.add_data("ame_A_growth", 12.72)
+    wb.add_data("ame_A_growth", _NI.AME_B_RATIO_He4_OVER_H2)
     wb.add_assertion(
         name="bond_sum_improves_A_growth_over_intensive",
         computed=str(int(g > 1.65)),
