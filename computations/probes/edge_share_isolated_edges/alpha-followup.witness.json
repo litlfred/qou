@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-05T22:10:51.092028+00:00",
-  "commitSha": "df1fa37759371c9d0274e50c3d128660d58d50be",
+  "computedAt": "2026-12-05T22:15:25.110028+00:00",
+  "commitSha": "317116d9fb13fc87e4098f86f86e9ad81f11abab",
   "assertions": [
     {
       "name": "S4_zD",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 7,
   "computation": "alpha-followup",
   "scriptFile": "alpha_followup_probe.py",
-  "scriptHash": "63996a447e2d",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "09b78aed3ed3",
+  "scriptCommitSha": "33eaff90e6b0a80bb78bd5f2a16af82702b02792",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -87,13 +87,13 @@
         "mean_node_degree": "3.0"
       },
       "8": {
-        "max_node_share_weight": "1.8110155565396107",
-        "mean_node_share_weight": "1.4658171422051447",
+        "max_node_share_weight": "1.811",
+        "mean_node_share_weight": "1.4658",
         "mean_node_degree": "4.5"
       },
       "16": {
-        "max_node_share_weight": "1.8416407864998736",
-        "mean_node_share_weight": "1.4708203932499369",
+        "max_node_share_weight": "1.8416",
+        "mean_node_share_weight": "1.4708",
         "mean_node_degree": "6.0"
       }
     }

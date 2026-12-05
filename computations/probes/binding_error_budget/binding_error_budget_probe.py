@@ -37,7 +37,7 @@ if not os.path.exists(CACHE):
         bw = F(wit[(Z, N)]["B_pred_MeV"]); shell = bw - (eu / 2 + face + tet + hin - Cc)
         worst = max(worst, abs(shell) if A < 16 else 0)
         out.append({"Z": Z, "N": N, "edge_unc": str(eu), "face": str(face), "tet": str(tet), "hinge": str(hin), "Cc": str(Cc),
-                    "shell": str(shell), "Bwit": str(bw), "Bame": str(F(e["binding_energy_total_keV"]) / 1000)})
+                    "shell": str(shell), "n_t": len(comp["tri_caps"]), "n_e": len(comp["edge_caps"]), "Bwit": str(bw), "Bame": str(F(e["binding_energy_total_keV"]) / 1000)})
         if len(out) % 300 == 0: print(f"[{time.time()-T0:6.0f}s] {len(out)} A={A}", flush=True)
     json.dump({"zD": str(zD), "rows": out, "max_abs_shell_below_A16": str(worst)}, open(CACHE, "w"))
 print("rows cached", flush=True)
