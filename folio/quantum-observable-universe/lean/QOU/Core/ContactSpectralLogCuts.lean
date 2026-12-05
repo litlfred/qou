@@ -26,7 +26,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.Core.ContactSpectralLogCuts
 
-open QOU.Core.OddModulus QOU.Core.LogCutOrder QOU.MassTheory.MTower.ContactSpectralFunctional
+open QOU.Core.OddModulus QOU.Core.CutApplyOrder QOU.Core.LogCutOrder QOU.MassTheory.MTower.ContactSpectralFunctional
 
 /-- **Triangle versus pairwise, on cuts.** `log (1+3z)² < log (1+2z)³` for rational `z > 0`. -/
 theorem triangle_sub_pairwise_cut {z : ℚ} (hz : 0 < z) :

@@ -1,4 +1,5 @@
 import QOU.Core.OddModulus
+import QOU.Core.CutApplyOrder
 
 /-!
 # QOU.Core.LogCutOrder — strict order of the log cut at rational arguments
@@ -7,8 +8,8 @@ Strangler shard S2 (2026-12-05), stacked on `QOU.Core.OddModulus`. A real inequa
 `log a < log b` between logs of positive rationals is stated here on cuts: some
 accepted *upper* probe of `logCut a` lies strictly below some accepted *lower* probe of
 `logCut b`. This is the separation order used by the conjecture cut forms
-(`CutLt` in `QOU.Core.VolumeConjectureCuts`, PR 11578); it is spelled out here as
-`CutBelow` so that this file does not wait on that PR.
+(`CutBelow` in `QOU.Core.CutApplyOrder`, the same as `CutLt` in
+`QOU.Core.VolumeConjectureCuts`, PR 11578).
 
 * `logPoint_lt`: `y = (a−1)/(a+1)` is strictly increasing on `a > 0`.
 * `stage_gap`: every stage `Sₙ₊₁` of the artanh tower gains at least `2(y' − y)`
@@ -28,11 +29,7 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.Core.LogCutOrder
 
-open QOU.Core.LawvereCut QOU.Core.OddPowerStep QOU.Core.OddModulus Finset
-
-/-- **Strict order on cuts.** An accepted upper probe of `c` lies strictly below an
-accepted lower probe of `d`. Same as `VolumeConjectureCuts.CutLt`. -/
-def CutBelow (c d : Cut ℚ) : Prop := ∃ q r : ℚ, c.upper q ∧ d.lower r ∧ q < r
+open QOU.Core.LawvereCut QOU.Core.OddPowerStep QOU.Core.OddModulus QOU.Core.CutApplyOrder Finset
 
 /-- `y = (a−1)/(a+1)` is strictly increasing on `a > 0`. -/
 theorem logPoint_lt {a b : ℚ} (ha : 0 < a) (hab : a < b) : logPoint a < logPoint b := by
