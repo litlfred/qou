@@ -101,6 +101,8 @@ import QOU.Core.PeriodTranscendenceCuts
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.CutArithmetic
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
+import QOU.Core.CutArithmeticSigned
+import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
@@ -2252,6 +2254,7 @@ import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MesonLabelEmbeddings
+import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -2772,6 +2775,7 @@ import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.Nuclear.StrandRoutingReductionBound
 import QOU.Nuclear.ReadingThreeTraceFloor
+import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
