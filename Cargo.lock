@@ -484,6 +484,7 @@ dependencies = [
  "num-integer",
  "num-rational",
  "num-traits",
+ "qou-constants",
  "rayon",
  "rug",
  "rustc-hash",
@@ -835,6 +836,9 @@ dependencies = [
 [[package]]
 name = "qou-constants"
 version = "0.1.0"
+dependencies = [
+ "rug",
+]
 
 [[package]]
 name = "qou-gg-cli"

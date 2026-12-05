@@ -11,6 +11,8 @@ excluded):
     (>= 6 significant digits), with the edition and slug it should come from;
   * a literal of the substrate pin q0 (`1.1099...`, `1.10998`, `1.1097`): q0 is derived from
     CAL-1/CAL-2 and must be solved, not typed;
+  * (a line carrying `// provenance-ok: <reason>` is skipped: a solver seed, or a modulus
+    such as q* that is near q0 but is not q0)
   * a doc comment naming a data file (`allascii.txt`, `mass_1.mas20`, `values.json`) with no
     link on the line.
 
@@ -134,6 +136,12 @@ def scan() -> list[dict]:
                                                "and add a `data-ref: qou.library.<entry>.<slug>` tag."})
                 continue
             code = s.split("//")[0]
+            # An explicit waiver on the line itself, with a reason: a solver SEED is not a
+            # pin, and a nearby modulus (the decay-sector q*) is not q0. A waiver with no
+            # reason after the colon is ignored.
+            waiver = line.split("provenance-ok:", 1)[1].strip() if "provenance-ok:" in line else ""
+            if waiver:
+                continue
             for m in LIT.finditer(code):
                 lit = m.group(1)
                 if Q0.match(lit):
