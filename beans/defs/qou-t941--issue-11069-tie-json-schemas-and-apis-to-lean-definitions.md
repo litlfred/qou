@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ Private artifact page: https://claude.ai/artifact/R7JT6P2hgFEcrRUEtW7mHT (existi
 | Rust `hecke_engine::gr
 
 [... truncated; see the issue]
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. Done: lean-ref check and tags (#11070, #11120), Rust hub table and layout (#11235, #11250), BPMN step (#11241), source-link tags and inherited coverage (#11323). Open: Python API chips (needs #11252 rows), sending satisfies: to cat-harness I/O contracts (needs Carl's card), official markovZ declaration (14 copies), coverage backlog (1,742 items, 38 tagged).

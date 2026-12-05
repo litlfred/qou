@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -41,3 +41,5 @@ The **199 degenerate** `proof-no-self-assuming-projection` defects, fully triage
 1. **Preferred — restate to derive** (`§3b-cond` item 5): rewrite the class so its fields are the *sub-hypotheses 
 
 [... truncated; see the issue]
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open (stale since 2026-06). #4846/#4882 closed the 201-queue and found 84 more; open: apply restate/demote per candidate, adjudicate the 23, and the section 3b owner calls. Needs a recount of proof-no-self-assuming-projection on current main before any work.
