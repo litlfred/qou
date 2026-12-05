@@ -35,3 +35,9 @@ Prediction fixed now: ²H −37 % (as S4, degree 1), mean over 2548 between S0 a
 Coordinator routing: compare S5 with the cell-level rule of PR 12151 on the same 2548 nuclei with the same Coulomb column (`coulomb_energy_mev`) and shell.
 - S6 (rule N1 of PR 12151, not mine): one share per nucleus, s = z_D^min(1, n_t/n_e), n_t = number of triangles and n_e = number of edges of the complex. No parameter.
 Both S5 and S6 were motivated by looking at earlier failures, so neither is evidence; S5 was proposed after S4, S6 after the share-vs-A trend. Comparison fixed now: mean, median and weighted error over 2548; band medians A 2–16, 17–56, 57–150, ≥151; light rows ²H ³H ³He ⁴He. Decision rule for "which is better": lower weighted error AND lower |median signed| in the A ≥ 57 bands; if they split, say so and name the split. Nothing is wired.
+
+## Amendment 4 (written before any S7 number exists)
+
+Hypothesis H7: S5 (6-port budget, bulk) and S6 (cell count, light) are one rule in two regimes: share = min(S6 share, S5 share), i.e. capped by both the cell count and the 6-port budget. Variant S7 is exactly that min, no new parameter, no refit. Same 2548 nuclei, shell, corpus coulomb_energy_mev.
+Supported only if ALL hold: (a) weighted error <= S5's 2.08%; (b) |signed error| <= 5% for 2H, 3H, 3He; (c) median |signed| in each A>=57 band <= S5's (1.62, 1.27).
+Failing any is a negative (scope a). Caveat attached to any outcome: S5's 6 was chosen after seeing bulk data, so S7 inherits "picked after seeing the data"; a pass is a consistency result, not a derivation. A pass would also not shrink 4He (-18.8 under S6).
