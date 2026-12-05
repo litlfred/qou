@@ -687,6 +687,7 @@ export default chapter({
         "five-two-ohtsuki-growth-rate",
         "five-two-unit-circle-root-structure",
         "five-two-saddle-pair-collision",
+        "five-two-level-seven-log-correction",
         "rogers-dilogarithm-reflection",
         "rogers-abel-five-term",
         "five-two-branch-data-reflection-sum",
