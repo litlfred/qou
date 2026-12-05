@@ -57,3 +57,19 @@ Rule N1: s = z_D^min(1, n_t/n_e), n_t triangles and n_e edges of the PR 12115 co
 - **Look-elsewhere:** 2 rules, motivated by a trend seen first. Spearman over all nuclei (post hoc) is only 0.21, so the rise with A is captured but the nucleus-to-nucleus scatter of s\* is not.
 - **Pentagon check and q-6j / 12-strand cell weight: not done.** The rules define no cell-weight object, so there is nothing to test against the pentagon; a rule whose exponent is a q-6j or 12-strand-cell weight would need the native engine. Per the coordinator, PR 12147's finding that z_D at bulk cuts median error 10.8 → 3.2 % (A ≤ 60) is consistent with the bulk limit.
 - **Next (judgement):** (1) rerun with the shell term to see whether ⁴He is a shell artefact; (2) derive the exponent from a Markov step per fused cell rather than per triangle per edge; (3) Lean class "an edge's share is z_D^(completed cells per edge, capped)" before any Conditional row. Nothing wired.
+
+## Addendum 3: shell term and per-fused-cell exponent (preregistered in `PREREGISTRATION_SHELL.md`; probe `shell_probe.py`, witness `shell-share.witness.json`)
+Energy = s·edges(uncapped) + cells − Coulomb_beta + shell, with Coulomb_beta and shell read from the production `evaluate(Z,N)`. 9 checks, 0 parameters. N5 = z_D^min(1,(n_t+n_tet)/n_e), N6 = z_D^min(1,6 n_tet/n_e).
+
+| A = 5..40 | R0 ½ | R1 z_D | N1 | N5 | N6 |
+|---|---|---|---|---|---|
+| median signed error (all) | **−2.1 %** | +8.2 % | +8.6 % | +8.3 % | +8.7 % |
+| wins vs R0 | n/a | 25 % | 22 % | 24 % | 22 % |
+| ⁴He | −26.8 | −21.7 | −16.9 | −19.4 | −21.7 |
+
+- **The earlier bulk support for z_D does not survive a different Coulomb term.** Addendum 1 and the main table used the corpus `coulomb_energy_mev` (¹⁶O 12.07 MeV, ⁴⁰Ca 55.11 MeV). The production evaluator's `coul_beta` is 3 to 4 times smaller (3.04 and 16.33 MeV). With the smaller Coulomb, ½ is nearly unbiased (−2.1 %, median |err| 4.4 %) and every z_D-based rule over-binds by +8 %. So "s\* = z_D at A ≥ 28 to 0.2 %" is a compensation between the share and the Coulomb convention (the 10× Coulomb cancellation is already on record, `binding-error-anatomy`), **not** independent support for z_D in the bulk. I withdraw the reading "bulk wants z_D" from the first two sections; what stays is the preregistered results as measured under the corpus Coulomb.
+- **⁴He is not a shell artefact:** the production shell term is 0 for ⁴He (and ¹⁶O, ⁴⁰Ca); it is nonzero only near magic closures (⁵⁶Ni 11.6 MeV). ⁴He stays −17 to −22 % for every z_D rule.
+- **Per-fused-cell exponent (N5, N6):** no better than N1, ⁴He moves the wrong way as declared in advance (−19.4, −21.7 vs −16.9), and N6 breaks ³H and ³He (+7.7, +16.3 %). Counting tetrahedra adds nothing.
+- **Light nuclei are already right in production** (²H +2.4, ³H +7.7, ⁴He −4.4 % with the port-capped edges): the share question for the lightest nuclei is what the production cap already does, and my uncapped-edge decomposition is a different assembly from it.
+- **Net:** the edge share cannot be isolated from the Coulomb convention. No share rule here is supported once Coulomb is taken from the evaluator. Nothing wired; the hypothesis-only Lean class `QOU/Nuclear/EdgeShareIsMarkovPowerOfCells.lean` is written but **uncompiled** (no Lean toolchain in this session), so it is not eligible for a Conditional row.
+- **Next (judgement):** fix the Coulomb convention first (which of corpus vs `coul_beta` is the production term, bean qou-brng territory), then rerun the share test in one fixed assembly; ask the owner thread rather than choose here.
