@@ -21,17 +21,19 @@ The unweighted mean is dominated by weakly bound proton-rich nuclei (relative er
 
 **P1** holds (exact by construction). **P2 fails**: the rules move the weighted error by 1.5 to 3 points, not under 1. **P3 holds**: R0's error is very asymmetric between N>Z (signed −0.7 %) and N<Z (signed +87 %).
 
-## The finding that matters: the asymmetry masks a weak Coulomb column
-For the 92 pairs (Z<N, same A) the model displacement B(Z,N) − B(N,Z) is, with a symmetric strong part, only the Coulomb difference. Mean absolute error against AME2020:
+## Displacement test, two Coulomb columns (REVISED after sibling correction)
+For 92 pairs (Z<N, same A) the model displacement B(Z,N) − B(N,Z) with a symmetric strong part is the Coulomb difference alone. Mean absolute error against AME2020:
 
-* symmetric S (R1/R2, Coulomb column only): **19.7 MeV**, the model gives roughly one tenth of the measured displacement (A=5: 0.40 vs 6.59 MeV; A=21: 2.5 vs 22.9; A=49: 6.8 vs 60.6).
-* production S (asymmetric): **8.4 MeV**.
+| Coulomb column | symmetric S (R1/R2) | production S (asymmetric) |
+|---|---|---|
+| lattice `coul_cas` (evaluator column) | 19.7 MeV (model gives ~1/10 of AME) | 8.4 MeV |
+| corpus `coulomb_energy_mev` (production since 2026-12-04) | **5.0 MeV** (model/AME ≈ 0.7 to 0.8) | 17.1 MeV (overshoots) |
 
-So production's charge asymmetry in S supplies most of the displacement energy that the lattice Coulomb column (`coul_cas`) lacks. This is the same cancellation recorded in the binding error anatomy (Coulomb ×10 too weak), now located: a charge-symmetric rule alone does not improve binding, it exposes the Coulomb deficit. The 7.2 % weighted figure for R1 should not be read as an improvement, since it is a different cancellation.
+**First version of this audit was wrong.** It used the lattice column, concluded that production's asymmetry masks a Coulomb that is ten times too weak, and recommended waiting for a Coulomb repair. The Coulomb-unit sibling pointed out that production uses the corpus column; repeated with it (`charge-symmetry-rules-corpus-coulomb.witness.json`), the sign of the conclusion reverses: the charge-asymmetric strong term now *adds* an unphysical displacement (17.1 MeV error) and a symmetric rule cuts the displacement error from 17.1 to 5.0 MeV. The remaining shortfall (ratio 0.75 at A ≈ 45 to 59) is the known radius A-dependence (beans usft/922d), not a placement issue.
+
+Binding-weighted error with the corpus column: R0 20.9 %, R1 18.8 %, R2 23.9 % (A ≥ 17: 21.0 / 18.9 / 24.1). Caveat: this combines the raw evaluator strong term with the corpus Coulomb, which production's pipeline may rescale, so the absolute 20 % is not the production figure; the displacement figures are unaffected by that since S cancels in R1/R2.
 
 ## Implication for the beans
-* `qou-1pig` / `qou-o16c`: a symmetric placement rule is required by charge symmetry, but cannot be adopted before Coulomb is repaired, otherwise the mirror pairs get worse (displacement error 8.4 → 19.7 MeV). Order of work: Coulomb scale (unit), then symmetric placement, then asymmetry/pairing terms.
-* `qou-r6r0` pairing and `qou-jn4w` shell are untouched by this probe.
-* The choice between R1 and R2 is not decided by derivation (both are symmetric); the preferred one is an owner call and must not be chosen by the weighted error.
-
-Not established: that coul_cas is the Coulomb term of the corpus now in production for A ≥ 5 (the p-shell derived f(Z) is wired in other PRs); the displacement test should be repeated with that column.
+* `qou-1pig` / `qou-o16c`: a charge-symmetric placement rule is supported by data on the production Coulomb column (displacement error 17.1 to 5.0 MeV), and is required by charge symmetry. R1 (minority-first) and R2 (mirror average) both achieve it; the choice between them is not derived and is an owner call, not to be made by the weighted error (R1 18.8 % vs R2 23.9 %).
+* `qou-r6r0` pairing and `qou-jn4w` shell are untouched.
+* Not wired: adopting a rule changes production binding and needs the owner's go and a Conditional row with a Lean class.
