@@ -678,3 +678,21 @@ prime piece of the canonical decomposition, extended multiplicatively (multiplic
 construction; uses N18); (ii) coideal (q-Onsager) subalgebras of U_q(sl₂), whose commutants are
 blob / type-B TL algebras with their own Markov traces (annular, Geck–Lambropoulou); (iii) monomial
 charts with the domain question of N25 reopened.
+4. **Barycentric (owner "quantum Berry center" = barycentric).** Take the channel law
+   π_J = [J+1] t_J / J_k(W) as barycentric coordinates on the simplex of channel idempotents, with
+   barycentre the Plancherel law μ_J = [J+1] d_J/[k+1]ⁿ. The centre chart is already a distance from
+   the barycentre: 1/x^Z = 1 + χ²(π‖μ). `m5_barycentric_probe.py` tests the Rényi family
+   (α = ½, 1 (= exp KL, the log / divided-power form), 2, 3): on Hopf # Hopf the #-ratio is
+   0.95–0.995, not 1; on most words π has negative entries (t_J < 0), so the log barycentre is
+   not even defined. The channel law is a signed measure, so barycentric divergences are the
+   wrong tool unless a positive law is found first.
+5. **Geometric barycentre of the spectrum (Fuglede–Kadison determinant).** Δ_τ(W) = exp τ(log|W|)
+   is the τ-weighted geometric mean of the spectrum, conjugation invariant and multiplicative for
+   *every* product, Δ(AB) = Δ(A)Δ(B) (Fuglede–Kadison 1952). But a conjugation-invariant
+   homomorphism from B_n to the positive reals factors through the abelianisation B_n → ℤ, so on
+   braid words Δ = Δ(σ)^{writhe}: only the writhe survives. Multiplicativity under all products is
+   too strong; the right requirement is multiplicativity under # only.
+
+So far the only #-multiplicative, conjugation-invariant charts found are the coloured-Jones
+monomials (family 2), which lose x ≤ 1, and E_Z applied per prime piece (route (i)), which is
+multiplicative by construction.
