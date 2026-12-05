@@ -24,8 +24,10 @@ export default remark({
     "endomorphism",
     "substrate-parameter",
     "falsifiability",
+    "fitted-input",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-04", body: "Fitted input (owner ruling 2026-12-04, \"Label as fitted; derive later\"): the active proton pin $m_p/m_e = 2(\\mathrm{Vol}(4_1)/\\hbar_q^2)F_{\\mathrm{Bor}}(q) - 12$ carries the offset $12$ as a fitted input beside CAL-1/2/3; it is not derived (the factor $2$ and the $q^{-3}$ normaliser are asserted readings). $q_0$ keeps its value. Derivation is tracked in bean `qou-694w`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ; see [rem:breit-wheeler-vertex](#rem:breit-wheeler-vertex)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([RJ canonical inner product](#prop:rj-canonical-inner-product))" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([symbolic Q-value](#prop:neutron-qvalue-symbolic))" },
