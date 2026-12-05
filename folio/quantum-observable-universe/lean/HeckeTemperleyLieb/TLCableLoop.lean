@@ -40,28 +40,34 @@ open QOU.HeckeTemperleyLieb.TLMeridian
 
 section TLAbstract
 
-variable {K : Type*} [Field K] {R : Type*} [Ring R] [Algebra K R] {δ A : K}
+variable {K : Type*} [CommRing K] {R : Type*} [Ring R] [Algebra K R] {δ A : K}
 
 variable (A) in
 /-- `σ(x) = A − A⁻¹x`. -/
-noncomputable def cr (x : R) : R := A • 1 - A⁻¹ • x
+noncomputable def cr (x : R) : R := A • 1 - Ring.inverse A • x
 
 variable (A) in
 /-- `σ(x)⁻¹ = A⁻¹ − A x`. -/
-noncomputable def crI (x : R) : R := A⁻¹ • 1 - A • x
+noncomputable def crI (x : R) : R := Ring.inverse A • 1 - A • x
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 include hA hδ
 
 theorem cr_mul_crI {x : R} (hx : x * x = δ • x) : cr A x * crI A x = 1 := by
   unfold cr crI
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hx, smul_smul]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (A^2 + Ring.inverse A^2) * e
 
 theorem crI_mul_cr {x : R} (hx : x * x = δ • x) : crI A x * cr A x = 1 := by
   unfold cr crI
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hx, smul_smul]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (A^2 + Ring.inverse A^2) * e
 
 /-- `x σ(y) σ(x) = −x y`. -/
 theorem capL {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
@@ -69,7 +75,10 @@ theorem capL {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
   unfold cr
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, hx,
     ← mul_assoc, hxyx]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-A^2 - Ring.inverse A^2) * e
+  · linear_combination (-1) * e
 
 /-- `x σ(y)⁻¹ σ(x)⁻¹ = −x y`. -/
 theorem capLI {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
@@ -77,7 +86,10 @@ theorem capLI {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
   unfold crI
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, hx,
     ← mul_assoc, hxyx]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-A^2 - Ring.inverse A^2) * e
+  · linear_combination (-1) * e
 
 /-- `σ(x) σ(y) x = −y x`. -/
 theorem capR {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
@@ -85,7 +97,10 @@ theorem capR {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
   unfold cr
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, hx,
     ← mul_assoc, hxyx]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-(A ^ 2 + Ring.inverse A ^ 2)) * e
+  · linear_combination (-1) * e
 
 /-- `σ(x)⁻¹ σ(y)⁻¹ x = −y x`. -/
 theorem capRI {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
@@ -93,19 +108,26 @@ theorem capRI {x y : R} (hx : x * x = δ • x) (hxyx : x * y * x = x) :
   unfold crI
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, hx,
     ← mul_assoc, hxyx]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-A^2 - Ring.inverse A^2) * e
+  · linear_combination (-1) * e
 
 /-- `σ(x)·x = −A⁻³ x`. -/
-theorem cr_mul_self {x : R} (hx : x * x = δ • x) : cr A x * x = -(A⁻¹ ^ 3) • x := by
+theorem cr_mul_self {x : R} (hx : x * x = δ • x) : cr A x * x = -(Ring.inverse A ^ 3) • x := by
   unfold cr
   simp only [sub_mul, smul_mul_assoc, one_mul, hx, smul_smul]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-A) * e
 
 /-- `σ(x)⁻¹·x = −A³ x`. -/
 theorem crI_mul_self {x : R} (hx : x * x = δ • x) : crI A x * x = -(A ^ 3) • x := by
   unfold crI
   simp only [sub_mul, smul_mul_assoc, one_mul, hx, smul_smul]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-Ring.inverse A) * e
 
 /-- The braid relation for the positive-loop crossings of a Temperley–Lieb pair. -/
 theorem cr_braid {a b : R} (ha : a * a = δ • a) (hb : b * b = δ • b) (haba : a * b * a = a)
@@ -113,7 +135,12 @@ theorem cr_braid {a b : R} (ha : a * a = δ • a) (hb : b * b = δ • b) (haba
   unfold cr
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     ← mul_assoc, ha, hb, haba, hbab]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · linear_combination (-Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · ring
+  · ring
 
 end TLAbstract
 
@@ -121,13 +148,13 @@ end TLAbstract
 
 section Slides
 
-variable {K : Type*} [Field K] {R : Type*} [Ring R] [Algebra K R] {δ A : K}
-  (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) {a b X : R}
+variable {K : Type*} [CommRing K] {R : Type*} [Ring R] [Algebra K R] {δ A : K}
+  (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) {a b X : R}
   (ha : a * a = δ • a) (hb : b * b = δ • b) (haba : a * b * a = a) (hbab : b * a * b = b)
 
 variable (A) in
 /-- The crossing `σ(x)` as a unit. -/
-noncomputable def crU (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) {x : R} (hx : x * x = δ • x) : Rˣ :=
+noncomputable def crU (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) {x : R} (hx : x * x = δ • x) : Rˣ :=
   ⟨cr A x, crI A x, cr_mul_crI hA hδ hx, crI_mul_cr hA hδ hx⟩
 
 include hA hδ ha hb haba hbab
@@ -251,7 +278,7 @@ theorem slide_conj_right (hX : Commute X b)
 omit hδ ha hb haba hbab in
 theorem eq_of_cr (x : R) : x = A ^ 2 • (1 : R) - A • cr A x := by
   unfold cr
-  simp only [smul_sub, smul_smul, mul_inv_cancel₀ hA, one_smul, sq]
+  simp only [smul_sub, smul_smul, Ring.mul_inverse_cancel _ hA, one_smul, sq]
   abel
 
 /-- **Naturality across a passed cup.** If `X` commutes with `b`, then `a` commutes with
@@ -275,7 +302,7 @@ end Slides
 
 section Tower
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 
 theorem crossing_eq_cr {m : ℕ} (i : Fin m) : crossing δ A i = cr A (e K δ adjFin i) := rfl
 
@@ -289,7 +316,7 @@ theorem adj_low (m : ℕ) :
 
 /-- **Cup slide for the Hopf word** (`hW` form). `e ι(W) σ ι(W) = e σ` on the top strand pair,
 `W = hopfW m`. -/
-theorem cup_hopf (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ m : ℕ,
+theorem cup_hopf (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) : ∀ m : ℕ,
     e K δ adjFin (Fin.last m) * incl δ m (hopfW δ A m) * crossing δ A (Fin.last m) *
         incl δ m (hopfW δ A m)
       = e K δ adjFin (Fin.last m) * crossing δ A (Fin.last m)
@@ -311,7 +338,7 @@ theorem cup_hopf (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ m : ℕ,
     simpa only [mul_one, mul_assoc, crossing_eq_cr] using key
 
 /-- **Cup slide for the passing loop.** `e ι(loop n c) σ ι(loop n c) = e σ`. -/
-theorem cup_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ c : ℕ,
+theorem cup_loop (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : ∀ c : ℕ,
     e K δ adjFin (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c) *
         crossing δ A (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c)
       = e K δ adjFin (Fin.last (n + c + 1)) * crossing δ A (Fin.last (n + c + 1))
@@ -341,7 +368,7 @@ theorem cup_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ 
     simpa only [mul_one, mul_assoc, crossing_eq_cr, crossingInv_eq_crI] using key
 
 /-- **Cup slide**, loop form: `e · ι(loop n c) · loop n (c+1) = e`. -/
-theorem cup_loop_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ) :
+theorem cup_loop_loop (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n c : ℕ) :
     e K δ adjFin (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c) *
         loop δ A n (c + 1) = e K δ adjFin (Fin.last (n + c + 1)) := by
   show _ * _ * (crossing δ A (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c) *
@@ -350,7 +377,7 @@ theorem cup_loop_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ)
     crossing_mul_crossingInv hA hδ, mul_one]
 
 /-- **Cup slide for the Hopf word, right.** `ι(W) σ ι(W) e = σ e`. -/
-theorem hopf_cup (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ m : ℕ,
+theorem hopf_cup (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) : ∀ m : ℕ,
     incl δ m (hopfW δ A m) * crossing δ A (Fin.last m) * incl δ m (hopfW δ A m) *
         e K δ adjFin (Fin.last m)
       = crossing δ A (Fin.last m) * e K δ adjFin (Fin.last m)
@@ -371,7 +398,7 @@ theorem hopf_cup (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ m : ℕ,
     simpa only [mul_one, mul_assoc, crossing_eq_cr] using key
 
 /-- **Cup slide for the passing loop, right.** `ι(loop n c) σ ι(loop n c) e = σ e`. -/
-theorem loop_cup_cr (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ c : ℕ,
+theorem loop_cup_cr (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : ∀ c : ℕ,
     incl δ (n + c + 1) (loop δ A n c) * crossing δ A (Fin.last (n + c + 1)) *
         incl δ (n + c + 1) (loop δ A n c) * e K δ adjFin (Fin.last (n + c + 1))
       = crossing δ A (Fin.last (n + c + 1)) * e K δ adjFin (Fin.last (n + c + 1))
@@ -401,7 +428,7 @@ theorem loop_cup_cr (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : �
     simpa only [mul_one, mul_assoc, crossing_eq_cr, crossingInv_eq_crI] using key
 
 /-- **Cup slide**, right loop form: `ι(loop n c) · loop n (c+1) · e = e`. -/
-theorem loop_loop_cup (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ) :
+theorem loop_loop_cup (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n c : ℕ) :
     incl δ (n + c + 1) (loop δ A n c) * loop δ A n (c + 1) * e K δ adjFin (Fin.last (n + c + 1))
       = e K δ adjFin (Fin.last (n + c + 1)) := by
   show _ * (crossing δ A (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c) *
@@ -409,7 +436,7 @@ theorem loop_loop_cup (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ)
   have h1 : crossingInv δ A (Fin.last (n + c + 1)) * e K δ adjFin (Fin.last (n + c + 1))
       = (-(A ^ 3)) • e K δ adjFin (Fin.last (n + c + 1)) := crI_mul_self hA hδ (e_sq' δ _)
   have h2 : crossing δ A (Fin.last (n + c + 1)) * e K δ adjFin (Fin.last (n + c + 1))
-      = (-(A⁻¹ ^ 3)) • e K δ adjFin (Fin.last (n + c + 1)) := cr_mul_self hA hδ (e_sq' δ _)
+      = (-(Ring.inverse A ^ 3)) • e K δ adjFin (Fin.last (n + c + 1)) := cr_mul_self hA hδ (e_sq' δ _)
   calc _ = incl δ (n + c + 1) (loop δ A n c) * crossing δ A (Fin.last (n + c + 1)) *
         incl δ (n + c + 1) (loop δ A n c) *
         (crossingInv δ A (Fin.last (n + c + 1)) * e K δ adjFin (Fin.last (n + c + 1))) := by
@@ -417,7 +444,8 @@ theorem loop_loop_cup (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ)
     _ = (-(A ^ 3)) • (crossing δ A (Fin.last (n + c + 1)) * e K δ adjFin (Fin.last (n + c + 1))) := by
           rw [h1, mul_smul_comm, loop_cup_cr hA hδ n c]
     _ = _ := by
-          rw [h2, smul_smul, show -A ^ 3 * -A⁻¹ ^ 3 = (1 : K) by field_simp, one_smul]
+          rw [h2, smul_smul, show -A ^ 3 * -Ring.inverse A ^ 3 = (1 : K) by
+            rw [neg_mul_neg, ← mul_pow, Ring.mul_inverse_cancel _ hA, one_pow], one_smul]
 
 /-- An element commuting with `e_i` commutes with `σ_i` and `σ_i⁻¹`. -/
 theorem commute_crossing {m : ℕ} {y : TLFin K δ m} {i : Fin m}
@@ -430,7 +458,7 @@ theorem commute_crossingInv {m : ℕ} {y : TLFin K δ m} {i : Fin m}
 
 /-- **Naturality on the cable.** A cap between two cable strands that the loop passes commutes
 with the loop. -/
-theorem loop_comm_cable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ (c k : ℕ)
+theorem loop_comm_cable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : ∀ (c k : ℕ)
     (hk1 : 1 ≤ k) (hk : k + 1 ≤ c),
     Commute (e K δ adjFin (⟨n + k, by omega⟩ : Fin (n + c + 1))) (loop δ A n c)
   | 0, k, _, hk => absurd hk (by omega)
@@ -471,7 +499,7 @@ end Tower
 
 section Cable
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 
 variable (δ) in
 /-- The right shift `TL_{m+1} → TL_{n+m+2}`, `e_i ↦ e_{n+1+i}`: the algebra of the cable
@@ -506,7 +534,7 @@ noncomputable def cable (n : ℕ) : ∀ b : ℕ, TLFin K δ (n + b)
   | b + 1 => incl δ (n + b) (cable n b) * loop δ A n b
 
 /-- The top cap commutes with `ι(ι Z) · ι(loop n c) · loop n (c+1)`. -/
-theorem top_commute (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ) (Z : TLFin K δ (n + c))
+theorem top_commute (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n c : ℕ) (Z : TLFin K δ (n + c))
     : Commute (e K δ adjFin (Fin.last (n + c + 1)))
       (incl δ (n + c + 1) (incl δ (n + c) Z * loop δ A n c) * loop δ A n (c + 1)) := by
   have hZ := (incl_incl_commute δ (n + c) Z).symm
@@ -522,7 +550,7 @@ theorem top_commute (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ) (
 
 /-- **Naturality on the whole cable.** Every element of the cable algebra commutes with the
 cable: `sh(x) · C_{m+1} = C_{m+1} · sh(x)`. -/
-theorem sh_commute_cable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) :
+theorem sh_commute_cable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) :
     ∀ (m : ℕ) (x : TLFin K δ m), Commute (sh δ n m x) (cable δ A n (m + 1)) := by
   intro m
   induction m with
@@ -555,7 +583,7 @@ end Cable
 
 section Rec
 
-variable {K : Type*} [Field K] {δ A ε : K}
+variable {K : Type*} [CommRing K] {δ A ε : K}
 
 /-- If `e_i p = 0` for every generator then `y p = aug(y) • p`. -/
 theorem mul_eq_aug_smul_left {m : ℕ} {p : TLFin K δ m} (hp : ∀ i, e K δ adjFin i * p = 0)
@@ -608,18 +636,18 @@ theorem pr_mul_wB (n m : ℕ) (hS : JWSpec δ m) : pr δ n m * wB δ n m = wB δ
   rw [wB, ← mul_assoc, ← (blk_commute_pr n m).eq, mul_assoc, pr_idem n m hS]
 
 theorem pr_succ (n m : ℕ) : pr δ n (m + 1) = incl δ (n + m + 1) (pr δ n m) -
-    (qint δ (m + 1) / qint δ (m + 2)) • (incl δ (n + m + 1) (pr δ n m) *
+    (qint δ (m + 1) * Ring.inverse (qint δ (m + 2))) • (incl δ (n + m + 1) (pr δ n m) *
       e K δ adjFin (Fin.last (n + m + 1)) * incl δ (n + m + 1) (pr δ n m)) := by
-  rw [pr, jw_succ, map_sub, map_smul, map_mul, map_mul, sh_incl, sh_last]; rfl
+  rw [pr, jw_succ_inverse, map_sub, map_smul, map_mul, map_mul, sh_incl, sh_last]; rfl
 
 theorem wB_succ (n m : ℕ) : wB δ n (m + 1) = incl δ (n + m + 1) (wB δ n m) -
-    (qint δ (m + 1) / qint δ (m + 2)) • (incl δ (n + m + 1) (wB δ n m) *
+    (qint δ (m + 1) * Ring.inverse (qint δ (m + 2))) • (incl δ (n + m + 1) (wB δ n m) *
       e K δ adjFin (Fin.last (n + m + 1)) * incl δ (n + m + 1) (pr δ n m)) := by
   rw [wB, pr_succ, blk_succ, mul_sub, mul_smul_comm, wB, map_mul]
   simp only [mul_assoc]
 
 /-- **Top absorption.** `e · C_{c+2} = ι(ι C_c) · e`. -/
-theorem top_absorb (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n c : ℕ) (Z : TLFin K δ (n + c)) :
+theorem top_absorb (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n c : ℕ) (Z : TLFin K δ (n + c)) :
     e K δ adjFin (Fin.last (n + c + 1)) *
         (incl δ (n + c + 1) (incl δ (n + c) Z * loop δ A n c) * loop δ A n (c + 1))
       = incl δ (n + c + 1) (incl δ (n + c) Z) * e K δ adjFin (Fin.last (n + c + 1)) := by
@@ -642,11 +670,11 @@ theorem cable_succ (n b : ℕ) :
     cable δ A n (b + 1) = incl δ (n + b) (cable δ A n b) * loop δ A n b := rfl
 
 /-- First term: the meridian of the new loop closes off with the scalar `λ`. -/
-theorem term_one (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε = 1) (n m : ℕ)
+theorem term_one (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hε : δ * ε = 1) (n m : ℕ)
     (hSn : JWSpec δ n) :
     T.τ (n + m + 1 + 1) (incl δ (n + m + 1) (wB δ n m) *
         (incl δ (n + m + 1) (cable δ A n (m + 1)) * loop δ A n (m + 1)))
-      = ε * ((A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)) * cH A T n m) := by
+      = ε * ((A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)) * cH A T n m) := by
   rw [← mul_assoc, ← map_mul, trace_loop T hA hδ hε n m, T.tr_comm]
   congr 1
   have h1 : incl δ (n + m) (omegaC δ A n m) * blk δ n m
@@ -657,7 +685,7 @@ theorem term_one (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε =
     map_smul, smul_eq_mul]
 
 /-- Second term: the cap on the new strand closes the outer loop. -/
-theorem term_two (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
+theorem term_two (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
     T.τ (n + m + 1 + 1) (incl δ (n + m + 1) (wB δ n m) * e K δ adjFin (Fin.last (n + m + 1)) *
         incl δ (n + m + 1) (pr δ n m) *
         (incl δ (n + m + 1) (cable δ A n (m + 1)) * loop δ A n (m + 1)))
@@ -674,16 +702,16 @@ theorem term_two (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm
   exact T.tr_markov _ _
 
 /-- **The recursion, first half.** `H_{m+1} = ε λ H_m − c_{m+1} ε R_m`. -/
-theorem rec_H (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε = 1) (n m : ℕ)
+theorem rec_H (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hε : δ * ε = 1) (n m : ℕ)
     (hSn : JWSpec δ n) (hSm : JWSpec δ m) :
-    cH A T n (m + 1) = ε * ((A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)) * cH A T n m)
-      - qint δ (m + 1) / qint δ (m + 2) * (ε * cR A T n m) := by
+    cH A T n (m + 1) = ε * ((A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)) * cH A T n m)
+      - qint δ (m + 1) * Ring.inverse (qint δ (m + 2)) * (ε * cR A T n m) := by
   show T.τ (n + m + 1 + 1) (wB δ n (m + 1) *
       (incl δ (n + m + 1) (cable δ A n (m + 1)) * loop δ A n (m + 1))) = _
   rw [wB_succ, sub_mul, map_sub, smul_mul_assoc, map_smul, smul_eq_mul, term_one T hA hδ hε n m hSn,
     term_two T hA hδ n m hSm]
 
-theorem term_R (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
+theorem term_R (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
     T.τ (n + m + 1 + 1) (incl δ (n + m + 1) (wB δ n m) * e K δ adjFin (Fin.last (n + m + 1)) *
         incl δ (n + m + 1) (pr δ n m) * incl δ (n + m + 1) (cable δ A n (m + 1)))
       = ε * cH A T n m := by
@@ -696,8 +724,8 @@ theorem term_R (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm :
   rfl
 
 /-- **The recursion, second half.** `R_{m+1} = (1 − c_{m+1} ε) H_m`. -/
-theorem rec_R (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
-    cR A T n (m + 1) = (1 - qint δ (m + 1) / qint δ (m + 2) * ε) * cH A T n m := by
+theorem rec_R (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n m : ℕ) (hSm : JWSpec δ m) :
+    cR A T n (m + 1) = (1 - qint δ (m + 1) * Ring.inverse (qint δ (m + 2)) * ε) * cH A T n m := by
   show T.τ (n + m + 1 + 1) (wB δ n (m + 1) * incl δ (n + m + 1) (cable δ A n (m + 1))) = _
   rw [wB_succ, sub_mul, map_sub, smul_mul_assoc, map_smul, smul_eq_mul, ← map_mul, T.tr_incl,
     term_R T hA hδ n m hSm]
@@ -705,16 +733,16 @@ theorem rec_R (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n m : ℕ) (hSm : 
   ring
 
 /-- `(A^{2N} + A^{−2N})·[p+N] = [p+2N] + [p]`. -/
-theorem lam_mul_qint (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ N p : ℕ,
-    (A ^ (2 * N) + A⁻¹ ^ (2 * N)) * qint δ (p + N) = qint δ (p + 2 * N) + qint δ p
+theorem lam_mul_qint (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) : ∀ N p : ℕ,
+    (A ^ (2 * N) + Ring.inverse A ^ (2 * N)) * qint δ (p + N) = qint δ (p + 2 * N) + qint δ p
   | 0, p => by simp only [mul_zero, pow_zero, add_zero]; ring
   | 1, p => by rw [mul_one, ← hδ, qint_add_two]; ring
   | N + 2, p => by
-    have hAB : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
-    have hΛ : A ^ (2 * (N + 2)) + A⁻¹ ^ (2 * (N + 2)) =
-        δ * (A ^ (2 * (N + 1)) + A⁻¹ ^ (2 * (N + 1))) - (A ^ (2 * N) + A⁻¹ ^ (2 * N)) := by
+    have hAB : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
+    have hΛ : A ^ (2 * (N + 2)) + Ring.inverse A ^ (2 * (N + 2)) =
+        δ * (A ^ (2 * (N + 1)) + Ring.inverse A ^ (2 * (N + 1))) - (A ^ (2 * N) + Ring.inverse A ^ (2 * N)) := by
       rw [hδ]
-      linear_combination (-(A * A⁻¹ + 1) * (A⁻¹ ^ (2 * N) + A ^ (2 * N))) * hAB
+      linear_combination (-(A * Ring.inverse A + 1) * (Ring.inverse A ^ (2 * N) + A ^ (2 * N))) * hAB
     have ih1 := lam_mul_qint hA hδ (N + 1) (p + 1)
     have ih0 := lam_mul_qint hA hδ N (p + 2)
     rw [show p + 1 + (N + 1) = p + (N + 2) by ring,
@@ -733,14 +761,14 @@ theorem cH_zero (n : ℕ) : cH A T n 0 = T.τ (n + 1) (wQ δ (n + 1) * hopfW δ 
   show T.τ (n + 1) (incl δ n (jw δ n) * sh δ n 0 (jw δ 0) * (incl δ n 1 * hopfW δ A (n + 1))) = _
   rw [show jw δ 0 = 1 from rfl, map_one, map_one, mul_one, one_mul]; rfl
 
-theorem cable_trace_aux (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε = 1) (n : ℕ)
-    (hn : ∀ k ≤ n, qint δ (k + 1) ≠ 0) : ∀ m : ℕ, (∀ k ≤ m, qint δ (k + 1) ≠ 0) →
+theorem cable_trace_aux (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hε : δ * ε = 1) (n : ℕ)
+    (hn : ∀ k ≤ n, IsUnit (qint δ (k + 1))) : ∀ m : ℕ, (∀ k ≤ m, IsUnit (qint δ (k + 1))) →
       δ ^ (n + m + 2) * cH A T n m = qint δ ((n + 2) * (m + 2)) ∧
         qint δ (m + 1) * (δ ^ (n + m + 2) * cR A T n m) = qint δ (m + 2) * qint δ ((n + 2) * (m + 1))
   | 0, _ => by
     have h := hopf_trace T hA hδ hε (n + 1) (fun k hk => hn k (by omega))
     have hl := lam_mul_qint hA hδ (n + 2) 0
-    have hτ := tau_jw T hε n hn (fun j hj => jw_spec δ j (fun k hk => hn k (by omega)))
+    have hτ := tau_jw_of_isUnit T hε n hn (fun j hj => jw_spec_of_isUnit δ j (fun k hk => hn k (by omega)))
     have hpow : δ ^ (n + 1) * ε ^ (n + 1) = 1 := by rw [← mul_pow, hε, one_pow]
     simp only [show n + 1 + 1 = n + 2 from rfl] at h
     simp only [zero_add, qint_zero, add_zero] at hl
@@ -752,39 +780,39 @@ theorem cable_trace_aux (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ
       linear_combination (δ * qint δ (n + 2)) * hpow
   | m + 1, hm => by
     obtain ⟨ih1, ih2⟩ := cable_trace_aux hA hδ hε n hn m (fun k hk => hm k (by omega))
-    have hSn := jw_spec δ n hn
-    have hSm := jw_spec δ m (fun k hk => hm k (by omega))
+    have hSn := jw_spec_of_isUnit δ n hn
+    have hSm := jw_spec_of_isUnit δ m (fun k hk => hm k (by omega))
     have eH := rec_H T hA hδ hε n m hSn hSm
     have eR := rec_R T hA hδ n m hSm
-    have hq2 : qint δ (m + 2) ≠ 0 := hm (m + 1) le_rfl
-    have hcq : qint δ (m + 1) / qint δ (m + 2) * qint δ (m + 2) = qint δ (m + 1) :=
-      div_mul_cancel₀ _ hq2
+    have hq2 : IsUnit (qint δ (m + 2)) := hm (m + 1) le_rfl
+    have hcq : qint δ (m + 1) * Ring.inverse (qint δ (m + 2)) * qint δ (m + 2) = qint δ (m + 1) := by
+      rw [mul_assoc, Ring.inverse_mul_cancel _ hq2, mul_one]
     have cheb := lam_mul_qint hA hδ (n + 2) ((n + 2) * (m + 1))
     rw [show (n + 2) * (m + 1) + (n + 2) = (n + 2) * (m + 2) by ring,
       show (n + 2) * (m + 1) + 2 * (n + 2) = (n + 2) * (m + 3) by ring,
       show 2 * (n + 2) = 2 * n + 4 by ring] at cheb
     have hq3 := qint_add_two δ (m + 1)
     simp only [show m + 1 + 2 = m + 3 from rfl, show m + 1 + 1 = m + 2 from rfl] at hq3
-    set c := qint δ (m + 1) / qint δ (m + 2)
+    set c := qint δ (m + 1) * Ring.inverse (qint δ (m + 2))
     set D := δ ^ (n + m + 2)
     have hcr : c * (D * cR A T n m) = qint δ ((n + 2) * (m + 1)) := by
-      apply mul_left_cancel₀ hq2
+      apply hq2.mul_left_cancel
       linear_combination (D * cR A T n m) * hcq + ih2
     rw [show n + (m + 1) + 2 = n + m + 2 + 1 by ring, pow_succ,
       show (n + 2) * (m + 1 + 2) = (n + 2) * (m + 3) by ring,
       show (n + 2) * (m + 1 + 1) = (n + 2) * (m + 2) by ring,
       show m + 1 + 1 = m + 2 from rfl, show m + 1 + 2 = m + 3 from rfl, eH, eR]
     refine ⟨?_, ?_⟩
-    · linear_combination ((A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)) * D * cH A T n m
-        - c * D * cR A T n m) * hε + (A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)) * ih1 - hcr + cheb
+    · linear_combination ((A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)) * D * cH A T n m
+        - c * D * cR A T n m) * hε + (A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)) * ih1 - hcr + cheb
     · linear_combination (-(c * qint δ (m + 2) * D * cH A T n m)) * hε
         - (D * cH A T n m) * hcq + (qint δ (m + 2) * δ - qint δ (m + 1)) * ih1
         - qint δ ((n + 2) * (m + 2)) * hq3
 
 /-- **The cabled Hopf trace.** For any Markov trace with `δε = 1`, the Hopf link of `p_n` on
 `n + 1` strands with `p_m` on `m + 1` strands is `δ^{n+m+2}·τ = [(n+2)(m+2)]`. -/
-theorem cable_trace (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (hε : δ * ε = 1) (n m : ℕ)
-    (hn : ∀ k ≤ n, qint δ (k + 1) ≠ 0) (hm : ∀ k ≤ m, qint δ (k + 1) ≠ 0) :
+theorem cable_trace (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (hε : δ * ε = 1) (n m : ℕ)
+    (hn : ∀ k ≤ n, IsUnit (qint δ (k + 1))) (hm : ∀ k ≤ m, IsUnit (qint δ (k + 1))) :
     δ ^ (n + m + 2) * cH A T n m = qint δ ((n + 2) * (m + 2)) :=
   (cable_trace_aux T hA hδ hε n hn m hm).1
 
@@ -807,11 +835,11 @@ theorem cable_row_eq_sMatrix (ω : Kˣ) (k : ℕ) (hζ : IsPrimitiveRoot (ω ^ 2
     (hm : m + 1 ≤ k) :
     (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) ^ (n + m + 2) * cH (ω : K) T n m =
       sMatrix (ω ^ 2) k ⟨n + 1, by omega⟩ ⟨m + 1, by omega⟩ := by
-  have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + (ω : K)⁻¹ ^ 2 := by
-    rw [Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
-  have hg : ∀ j ≤ k - 1, qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1) ≠ 0 :=
-    fun j hj => by rw [qint_eq_qInt]; exact qInt_ne_zero k hζ (by omega) (by omega)
-  rw [cable_trace T ω.ne_zero hδ hε n m (fun j hj => hg j (by omega))
+  have hδ : ((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K) = (ω : K) ^ 2 + Ring.inverse (ω : K) ^ 2 := by
+    rw [Ring.inverse_eq_inv', Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, inv_pow]
+  have hg : ∀ j ≤ k - 1, IsUnit (qint (((ω ^ 2 : Kˣ) : K) + (((ω ^ 2)⁻¹ : Kˣ) : K)) (j + 1)) :=
+    fun j hj => by rw [qint_eq_qInt]; exact (qInt_ne_zero k hζ (by omega) (by omega)).isUnit
+  rw [cable_trace T ω.isUnit hδ hε n m (fun j hj => hg j (by omega))
     (fun j hj => hg j (by omega)), qint_eq_qInt]
   rfl
 

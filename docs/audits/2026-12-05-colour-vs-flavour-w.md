@@ -33,3 +33,7 @@ So, given N36, the octet-and-decuplet results of the eightfold chapter and the c
 **Default if unanswered:** nothing changes, and the double reading stays flagged in the register (N30, N35).
 
 **Recommendation (judgement):** B. It keeps one rank-3 axiom, puts it where the Standard Model has an exact symmetry, and derives flavour as an approximate one, matching the literature above. A is the cheapest fallback.
+
+## Ruling
+
+Owner card 2026-12-05 09:56Z: **B**. Applied: N34 and N35 reworded, the flavoured definition and the eightfold table updated, ruling recorded. Still open (step two): restate the eightfold multiplet results (`Sym³W` decuplet, octet, GMO, PR #11307, `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`) on the derived flavour triple, and decide whether to rename the defined term and the Lean identifiers.

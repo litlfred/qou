@@ -50,6 +50,9 @@
   },
   "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
    "truncation": "--truncate-for-repo elides witness LISTS for repo size and records it in the witness; no numeric cut"
+  },
+  "crates/hecke-engine/src/gram_exact.rs": {
+   "float": "f64 appears only at the API boundary: an f64 input is read exactly as a dyadic rational (BigRational::from_float), all arithmetic is exact over Q, and the result is rounded once to the nearest f64 for the existing f64 API in gram.rs; no float arithmetic"
   }
  }
 }

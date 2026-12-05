@@ -172,7 +172,7 @@ def markovZ (s : R) : R := s ^ 6 / (s ^ 4 + 1)
 def heckeH (s : R) : R := s ^ 2 - (s ^ 2)⁻¹
 
 /-- Substrate Planck parameter `ℏ_q = 1 − q⁻¹` (in `s`: `1 − s⁻²`). -/
-def hbarQ (s : R) : R := QOU.Core.QStep.stepBwd (s ^ 2)⁻¹
+def hbarQ (s : R) : R := QStep.stepBwd (s ^ 2)⁻¹
 /-- Quantum integer `[2]_q = q + q⁻¹` (in `s`: `s² + s⁻²`). -/
 def quantumTwo (s : R) : R := s ^ 2 + (s ^ 2)⁻¹
 

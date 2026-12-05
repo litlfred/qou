@@ -100,7 +100,7 @@ accounting is not. **Do not cite this file as verifying `c(σ_atom) = A + 1`.**
 -- permutation, standard in any treatment of symmetric groups.
 -/
 
-namespace QOU.MassTheory
+namespace OrbitCount
 
 open Equiv Equiv.Perm Finset
 
@@ -599,4 +599,4 @@ theorem orbitDefect_swap_mul_of_not_sameCycle {σ : Perm α} {a b : α} (h : a �
   rw [hinv] at hs
   omega
 
-end QOU.MassTheory
+end OrbitCount

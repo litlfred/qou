@@ -46,9 +46,9 @@ The carrier is the **braid word**, not the knot type. This is forced:
 $L$ cannot factor
 through the unframed knot type, since the mirror must move the carrier and the
 unknot is amphichiral. It is also the convention of
-[Antiparticles from crossing reversal](#prop:antiparticle-crossing-reversal), which takes the mirror to be
+[Crossing reversal agrees with time reversal on traces](#prop:antiparticle-crossing-reversal), which takes the mirror to be
 $\sigma_i \mapsto \sigma_i^{-1}$ on braid words, records that it
-*preserves the knot type*, and reads it as time reversal.
+*preserves the knot type*, and notes that it agrees with time reversal on traces.
 
 The braid words are $\nu_e = \sigma_1$ and, under the three-strand electron assignment
 ([electron](#def:electron-knot)), $e^- = \sigma_0\sigma_1\sigma_0$, with

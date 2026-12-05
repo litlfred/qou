@@ -416,3 +416,84 @@ mean a separate surface energy term is needed.
 
 Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise
 of `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+## Addendum 2026-12-04 15:10Z (written before `folded_surface_probe.py` exists)
+
+D9. Surface thickness from folding, no fitted constant. The mean-field shape is the production
+nucleon density folded with the bond range: V(r) ∝ ∫ ρ(r') e^{−|r−r'|/λ̄_π} / |r−r'| d³r',
+with ρ the uniform sphere of radius R = λ̄_π A^{1/3} (D9a) and the production layered placement
+(F1 fold order) smeared at its own lattice spacing (D9b). The edge thickness is measured as the
+Woods–Saxon diffuseness a of the folded profile (least-squares shape match of the 10–90 % fall,
+depth and radius free, which is a measurement of the derived profile, not a fit to data).
+
+Literature comparison only (Woods & Saxon 1954; Bohr–Mottelson vol. I §2-4): potential
+diffuseness a ≈ 0.65 fm, density diffuseness ≈ 0.55 fm.
+
+Prediction P9: the Yukawa fold of range λ̄_π gives a ≳ 1.0 fm at A = 208 (an edge roughly twice the
+empirical one), i.e. the pion-range fold is too soft. If P9 holds, a shell test on this profile is
+expected to behave like the oscillator end (D5) and leave 126 unbound; that shell test (D10) is
+preregistered separately only if P9 fails.
+
+## Addendum 2026-12-05 09:20Z (written before `folded_well_shell_probe.py` exists)
+
+D10. Shell correction in the folded well at half the pion range. Shape f(r): the production
+uniform ball R = λ̄_π A^{1/3} folded with a Yukawa of range λ̄_π/2 (the D9 closed form), V(r) =
+−V₀ f(r)/f(0). Range λ̄_π/2 is Conditional on class `StrandDecayMultiplies`
+(BondStrandDecay.lean). Depth from the corpus, not a fit: V₀ = E_F + S, with E_F the Fermi energy
+of one nucleon species at the production density 3/(4π λ̄_π³) and S = production B_pred/A
+(mean over nuclides within ±2 of A). Levels by Numerov with Sturm node counting in a box of
+radius R + 6 fm (the box discretises the continuum); Coulomb omitted for protons, as in D3–D8.
+Strutinsky as before (γ = 1.2 ħω(A), M = 2). δE(A, n) computed on an A grid of 20 points from
+16 to 270 and interpolated linearly in A at fixed n (δE at fixed n is smooth in A).
+
+- D10a: spin-orbit C ħω(A)·(l·s), C = −(q₀ − 1), as in D8.
+- D10b: Thomas form, V_so(r) = C ħω(A) g(r)(l·s) with g ∝ −(1/r) df/dr normalised to unit
+  density-weighted mean, so its average strength equals D10a's.
+
+Prediction P10: the corpus C ≈ −0.11 ħω is close to the Nilsson value −2κ ≈ −0.13, and a
+0.53 fm edge sits between the oscillator and the square well, so in D10a δE < 0 at 28, 50, 82 and
+126 at A = 208, and the heavy-band (A > 40) detrended RMS falls below 10.31 MeV.
+Prediction P11: D10b does at least as well as D10a on both criteria.
+Results are Conditional (range class and the C premise), never Derived. Nothing wired.
+## Addendum 2026-12-04 19:20Z: D13, is the D12 shell energy really twice too large? (before any run)
+
+D12 called the shell energy "about twice too large" by comparing ²⁰⁸Pb's δB = +10.2 MeV with the
+3.5–6.3 MeV magic dip of the *detrended* residual (D1). That comparison is not like for like:
+
+- Literature first. Strutinsky shell corrections for ²⁰⁸Pb are about −10 to −14 MeV (Brack,
+  Damgaard, Jensen, Pauli, Strutinsky, Wong, Rev. Mod. Phys. 44 (1972) 320; Möller, Nix, Myers,
+  Swiatecki 1995 FRDM tables). The D12a value, −10.2 MeV, sits inside that range.
+- In every mass formula the liquid-drop coefficients are refitted *with* the shell term present,
+  because the Strutinsky δE has a smooth A- and (N−Z)-dependent part. D9–D12 added δE to a
+  residual already detrended *without* it, so that smooth part was counted as error.
+- Coordinator lead checked structurally: the D12 shell sum counts each (n, l, j, m) level once per
+  species; it is not built from a doubled word W†W, so the centre-average fix of PR #11420 has no
+  counterpart here.
+
+D13 (D12a geometry exactly: range λ̄_π/2, production radius, corpus C, Kruppa smoothing): refit
+the same four-term smooth basis (A, A^{2/3}, (N−Z)²/A, Z(Z−1)/A^{1/3}) to (B_pred − B_AME) + δB
+and compare its heavy-band (A > 40) RMS with the 12.68 MeV baseline (the same basis refitted
+without δB). The smooth basis is a diagnostic detrend, as in D1; no coefficient enters the compute.
+
+Predictions:
+- P20: the re-detrended heavy RMS is below 12.68 MeV.
+- P21: the re-detrended magic-distance bins (D1's binning) show a smaller magic dip than D1's
+  3.5 MeV (Z) / 6.3 MeV (N).
+If P20 holds, the D12 shell energy improves the binding table once its smooth part is absorbed,
+Conditional on CrossingStrandBondRangeHypothesis and the C premise; wiring would still need an
+owner card, since production has no refitted liquid-drop part to absorb it.
+
+## Addendum 2026-12-04 19:35Z: D14, remove the double count (owner, verbatim: "fix")
+
+D13 showed the tetrahedral-layer fold already carries most of the shell binding, so the D12
+shell term on top counts it twice. The fix to test: the radial placement (the pre-2026-12-04
+production ordering, `build_fcc_shell_ordering(layers=False)`, which D1 found smooth with magic
+nuclei underbound) plus the D12a shell energy (range λ̄_π/2, production radius, corpus C, Kruppa).
+Everything else in B_pred is production (strong part from TetrahedralSimplicialEvaluator minus
+corpus Coulomb), as in `tetra_fold_magic/layer_vs_radial_compare.py`. Nothing is wired: the
+layer fold is an owner ruling, so any switch goes to an owner card.
+
+Predictions (before any run):
+- P22: detrended heavy-band (A > 40) RMS of radial + shell is below production's 12.68 MeV.
+- P23: mean |B_pred − B_AME|/B_AME over the measured set is no worse than production's.
+- P24: the magic-distance dip of radial + shell is smaller in size than production's
+  (Z: +3.9 MeV overbound; N: 2.0 MeV underbound).

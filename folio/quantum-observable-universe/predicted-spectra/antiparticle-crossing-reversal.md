@@ -1,8 +1,8 @@
-The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is time reversal; the [antiparticle](#def:antiparticle) is the dual-weight map, so the [positron](#def:positron-knot) is the electron word with dual weights, and the mirror word is the time-reversed electron.
+The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is the mirror; time reversal $T$ is braid inversion, and the two take the same value on every Markov trace and agree as words on palindromes such as the electron ([crossing reversal and orientation reversal](#conj:p-from-braid-mirror)). The [antiparticle](#def:antiparticle) is the dual-weight map, so the [positron](#def:positron-knot) is the electron word with dual weights, and the mirror word is the time-reversed electron.
 
 **Statement.**
 
-1. **Crossing reversal is time reversal.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the time-reversed hadron $\mathfrak{H}^{\sigma}$ of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
+1. **Crossing reversal agrees with time reversal on traces.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the mirror hadron $\mathfrak{H}^{\sigma}$, which has the same trace values as the time-reversed hadron of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
 2. **Crossing energy sign reversal.** The [crossing energy](#def:crossing-energy) of $\mathfrak{H}$ is
 
    $$
@@ -10,7 +10,7 @@ The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:elect
      \qquad \epsilon_i \in \{q, -q^{-1}\}.
    $$
 
-   The crossing energy of the antihadron satisfies
+   The crossing energy of the time-reversed hadron satisfies
 
    $$
      \mathfrak{E}_{\mathrm{cross}}(\mathfrak{H}^{\sigma}) = -\mathfrak{E}_{\mathrm{cross}}(\mathfrak{H})
@@ -21,4 +21,4 @@ The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:elect
 3. **:refterm[Coulomb charge]{#coulomb-charge} reversal.** The antisymmetric component of the crossing energy determines the Coulomb channel. This reverses sign: $Q(\mathfrak{H}^{\sigma}) = -Q(\mathfrak{H})$. For the proton the Borromean word is conjugate to its mirror, so $\mathfrak{p}^{\sigma}$ has the same word and the same trace as $\mathfrak{p}$; the antiproton is distinguished by its dual weights, not by $\sigma$.
 4. **Topological mass invariance.** The mirror operation preserves the knot type and its hyperbolic volume. The topological mass of a particle equals that of its time reversal (and, the word being unchanged, of its antiparticle): $m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) = m_{\mathrm{topological}}(\mathfrak{H})$.
 
-**Scope of item 3.** The quantity $Q$ in item 3 is the Coulomb channel of [the Coulomb charge](#def:coulomb-charge), which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, $(\sigma_0\sigma_1\sigma_0)^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$), so the antilepton closes to the same link with its orientation reversed. The electric-charge sign of the antilepton is this orientation reversal; the electric charge itself lives on the module ([what a lepton word carries](#rem:lepton-word-gauge-ledger)).
+**Scope of item 3.** The quantity $Q$ in item 3 is the Coulomb channel of [the Coulomb charge](#def:coulomb-charge), which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, $(\sigma_0\sigma_1\sigma_0)^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$), so the mirror closes to the same link with its orientation reversed; this is the time-reversed lepton, not the antilepton. The antilepton keeps the lepton's word, and the sign of its electric charge comes from the [antiparticle](#def:antiparticle) map, which dualises the whole strand weight (weak isospin, baryon number and hypercharge together). Dualising weak isospin alone would give the positron charge $0$. The electric charge itself lives on the module ([what a lepton word carries](#rem:lepton-word-gauge-ledger)).

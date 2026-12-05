@@ -1,0 +1,106 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:15:30.866476+00:00",
+  "commitSha": "51f4e795303b764c5fc189b9ecff777f1bf80708",
+  "assertions": [
+    {
+      "name": "prediction_P20",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D13"
+    },
+    {
+      "name": "prediction_P21",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D13"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 6,
+  "computation": "shell-coulomb-attribution-redetrend",
+  "scriptFile": "redetrend_shell_probe.py",
+  "scriptHash": "bd3fcece0181",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/redetrend_shell_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/redetrend_shell_probe.py"
+  },
+  "description": "D13: D12a shell energy with the smooth basis refitted (re-detrended); diagnostic only, nothing wired.",
+  "data": {
+    "rms_heavy_before": "12.6849619492",
+    "rms_heavy_after": "14.4480910215",
+    "rms_light_before": "9.36818058677",
+    "rms_light_after": "9.2454896039",
+    "binned_Z_before": {
+      "0": "1.68232745381",
+      "1": "4.73323052391",
+      "2": "4.06197550325",
+      "3": "4.81665795725",
+      "4": "-2.2135794476"
+    },
+    "binned_Z_after": {
+      "0": "5.80331897356",
+      "1": "7.09191445865",
+      "2": "5.208397325",
+      "3": "4.73673655228",
+      "4": "-3.05291460892"
+    },
+    "binned_N_before": {
+      "0": "-1.93314582774",
+      "1": "0.257341585755",
+      "2": "-1.13448922355",
+      "3": "1.20292701365",
+      "4": "0.0347270682525"
+    },
+    "binned_N_after": {
+      "0": "2.69157140511",
+      "1": "3.52616818775",
+      "2": "0.957134892524",
+      "3": "2.30219567886",
+      "4": "-0.838378365422"
+    },
+    "coef_before": {
+      "A": "-5.32415527097",
+      "A^2/3": "9.79833502262",
+      "(N-Z)^2/A": "11.8729050577",
+      "Z(Z-1)/A^1/3": "0.0991074024663"
+    },
+    "coef_after": {
+      "A": "-5.27560154331",
+      "A^2/3": "9.51683060954",
+      "(N-Z)^2/A": "11.8010809113",
+      "Z(Z-1)/A^1/3": "0.0960573116689"
+    },
+    "dB_Pb208": "10.1615703961",
+    "residual_Pb208_before": "11.0559562201",
+    "residual_Pb208_after": "25.0884253803",
+    "mean_dB": "-3.01967254248",
+    "dip_Z_before": "-3.89590690141",
+    "dip_Z_after": "-8.85623358248",
+    "dip_N_before": "1.967872896",
+    "dip_N_after": "-3.52994977054"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

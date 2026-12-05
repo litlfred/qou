@@ -38,7 +38,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -100,4 +101,4 @@ theorem rskPair_injective {n : ℕ} : Function.Injective (rskPair (n := n)) := b
   exact wordOfPerm_injective
     (word_eq_of_insertWordRec_eq (wordOfPerm σ) (wordOfPerm τ) hlen hrec)
 
-end QOU.Mathlib.Schensted
+end Schensted

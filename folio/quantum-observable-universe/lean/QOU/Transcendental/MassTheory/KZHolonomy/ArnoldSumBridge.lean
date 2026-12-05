@@ -21,7 +21,7 @@ bridge followed by a Core lemma.
 No `sorry`, no axiom, no empirical input.
 -/
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
@@ -40,4 +40,4 @@ theorem coe_arnoldSum (P : Fin n → Fin n → (Fin n → ℂ) →L[ℝ] ℂ)
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
   rw [← ContinuousLinearMap.coe_coe (P a b), hP, QOU.Core.ArnoldFormLinear.pairDiff_apply]
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

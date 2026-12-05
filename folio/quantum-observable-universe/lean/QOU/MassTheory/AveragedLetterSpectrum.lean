@@ -62,7 +62,7 @@ namespace QOU.MassTheory
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- `h = q − q⁻¹`, the Hecke deformation parameter. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2]_q = q + q⁻¹`. -/
 noncomputable def qTwo (q : K) : K := q + q⁻¹
 
