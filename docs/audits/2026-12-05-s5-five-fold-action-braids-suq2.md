@@ -57,3 +57,52 @@ Not claimed: that k ↦ −k of the generation label equals the S₅/A₅ bit (o
 ## Untested leads (named, not run)
 - Whether SU_q(3) / three-row shapes at q a 10th root carry the 3 ⊕ 3′ with Fibonacci-type fusion (would need convention D relaxed).
 - Averaging over words (needs the γγ/SDP outcome set, bean qou-ales), as in the braided-averaging audit.
+
+# Parts B–D: other coherence relations (relay from coordinator, 2026-12-05)
+Probe `computations/probes/s5_averaging/coherence_probe.py`, output `coherence_out.txt` (exact, sympy algebraics). Nothing wired.
+
+## Literature (first; cited from memory, not re-read)
+Mac Lane 1963 (pentagon, K5 automatic); Stasheff 1963 / Loday 2004 (associahedra, sylvester map S_n → binary trees);
+Kazhdan–Wenzl 1993, Ostrik 2003 (Fibonacci / Yang–Lee, rank-2 classification); Zamolodchikov 1980, Kapranov–Voevodsky 1994,
+Baez–Neuchl 1996 (tetrahedron equation, braided monoidal 2-categories); Manin–Schechtman 1989 (higher Bruhat orders).
+
+## Preregistration (before the run)
+- **B1 (hexagon consequence).** On the Fibonacci fusion space with F² = 1, F = [[a,b],[b,−a]], a = φ⁻¹, b² = a, the Yang–Baxter
+  relation for B₁ = diag(1,x), B₂ = F B₁ F has non-trivial solutions x = R_τ/R_1 that are primitive 10th roots, and the
+  Yang–Lee data (φ ↦ 1−φ) gives the Galois-conjugate solutions. Negative if no non-trivial root, or if the roots are not 10th roots.
+  This is necessary for the hexagons, not sufficient (full hexagons not run).
+- **B2.** Mirror (complex conjugation, x ↦ 1/x) maps each solution pair to itself; the √5-swap maps Fib ↔ YL. Together Z/4 = (Z/10)^×
+  acts on the four braided Fibonacci-type structures, as F₂₀/D₁₀ ⊂ S₅ does on the pentad.
+- **C1.** The pentagon K4 (5 triangulations) has flip-graph symmetry D₅ of order 10 and D₅ ⊂ A₅ on its 5 vertices; the order-4 map
+  i ↦ 2i is odd and exchanges sides with diagonals (pentagon ↔ pentagram, ratio φ ↦ 1−φ). Negative if any of rotation/reflection is odd.
+- **C2.** K5 has 14 vertices, 21 edges, symmetry D₆ (order 12), and 14 = number of binary-tree shapes of S₄ (sylvester quotient 24 → 14).
+- **D.** Permutohedra: S₄ f-vector (24,36,14,1) (Zamolodchikov polytope); S₅ (120,240,150,30,1).
+
+## Results (all passed)
+| Item | Result |
+|---|---|
+| B1 | cubic = (x−1)·(quadratic) over ℚ(√5). Fib: x = e^{±3πi/5}; Yang–Lee: x = e^{±πi/5}. All four are roots of Φ₁₀ |
+| B2 | mirror = x ↔ x̄ within each pair; Galois φ ↦ 1−φ takes the Fib pair to the YL pair. Z/4 acts on {Fib, Fib̄, YL, ȲL} |
+| C1 | D₅ even in A₅ (rotation, reflection); i ↦ 2i odd, order 4, sends sides to diagonals |
+| C2 | K4: 5 vertices, 5 edges, D₅; K5: 14 vertices, 21 edges, D₆; S₄ → 14 tree shapes |
+| D | S₄ (24,36,14,1); S₅ (120,240,150,30,1) |
+
+## Reading
+- **The five-fold symmetry is already the pentagon relation.** K4's flip graph is a 5-cycle with D₅ ⊂ A₅. The normaliser F₂₀ = Gal(ℚ(ζ₅)) ⋉ ℤ/5
+  adds the odd element i ↦ 2i, which swaps pentagon and pentagram (φ ↦ 1−φ). So the S₅-parity bit, the √5 swap, and the
+  Fibonacci ↔ Yang–Lee exchange are the same ℤ/2, now seen from the pentagon itself and from the Yang–Baxter solutions
+  (B1/B2), not only from the Bring curve. This is a structural coincidence of the same Galois group, not a derivation that the
+  Bring odd element acts as the Galois swap on braided data (the generation-label identification remains open).
+- **Mirror and parity are different elements.** Mirror = complex conjugation = g = −1 = even; parity = g = ±3 (odd). Consistent with the earlier
+  finding that conjugation is realised by even permutations only.
+- **K5 vs S₅.** K5 is a quotient of the S₄ permutohedron (24 → 14), not of S₅; the 3-dimensional coherence data live on 4 objects/strands.
+  S₅ appears one level up (4-dimensional permutohedron, 120 vertices), the polytope of the five-strand tetrahedron-type
+  relations. K5 holds automatically (Mac Lane), so it gives no constraint.
+- **Zamolodchikov / tetrahedron.** The S₄ polytope (24,36,14,1) has 6 squares and 8 hexagons; solving the tetrahedron equation needs a braided
+  monoidal 2-category (Kapranov–Voevodsky). Nothing in the corpus supplies one, so no test was run. Lead only.
+
+## Verdict
+Scope (a). No gap closes and no number moves. Gain: the √5-swap / odd-permutation / Fib ↔ YL identification now has an exact
+check on the braiding side (B1, B2) and a geometric one on the pentagon (C1). Not run: the full hexagon equations, SU(2)_3 Frobenius–Schur
+indicators, any tetrahedron-equation solution. No Lean written: no new statement beyond the already-compiled `FibonacciAtRootOfUnity.lean`
+was verified; a hypothesis-only class for B1 would only restate a computation done here with sympy, not a compiled proof.
