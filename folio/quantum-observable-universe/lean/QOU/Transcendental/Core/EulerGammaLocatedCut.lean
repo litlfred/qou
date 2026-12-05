@@ -15,7 +15,10 @@ is a limit whose existence is not witnessed. The two Mathlib sequences
   `0 < (Hₙ − log n) − γ < log(n+1) − log n ≤ 1/n ≤ 2/(n+1)`,
 
 and `n = 0` is covered by `γ < 2/3`. Hence `|aₙ − γ| ≤ 2/(n+1)` and the sequence
-cut is located (`eulerGamma_convergesTo`), modulus `N > 2/ε`.
+cut is located (`eulerGamma_convergesTo`, the module's one statement), modulus
+`N > 2/ε`.
+
+Archimedean step: T2 eulerGamma_convergesTo
 
 No `[Coev E]`, no `axiom`, no empirical value.
 -/
@@ -28,30 +31,31 @@ open QOU.Core.CutLimit QOU.Transcendental.InvSquareSeriesLocatedCut Filter Real
 noncomputable def gammaSeq (n : ℕ) : ℝ :=
   (∑ k ∈ Finset.range n, (1 : ℝ) / (k + 1)) - Real.log n
 
-theorem gammaSeq_eq (n : ℕ) : gammaSeq n = (harmonic n : ℝ) - Real.log n := by
-  simp [gammaSeq, harmonic]
-
-theorem eulerGamma_eq :
-    QOU.MassTheory.McSpiritRolenModularResurgence.eulerGamma = eulerMascheroniConstant := by
-  have h : Tendsto gammaSeq atTop (nhds eulerMascheroniConstant) := by
-    simpa [funext gammaSeq_eq] using tendsto_harmonic_sub_log
-  exact h.limUnder_eq
-
-theorem log_succ_sub_log_le (n : ℕ) (hn : 1 ≤ n) :
-    Real.log ((n : ℝ) + 1) - Real.log n ≤ 2 / ((n : ℝ) + 1) := by
-  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  rw [← Real.log_div (by positivity) hn0.ne']
-  have hlog := Real.log_le_sub_one_of_pos (show 0 < ((n : ℝ) + 1) / n by positivity)
-  have h1 : ((n : ℝ) + 1) / n - 1 = 1 / n := by field_simp; ring
-  have h2 : 1 / (n : ℝ) ≤ 2 / ((n : ℝ) + 1) := by
-    rw [div_le_div_iff₀ hn0 (by positivity)]
+/-- **`γ` (`eulerGamma`) is a located cut, by the rate `2/(n+1)`.** -/
+theorem eulerGamma_convergesTo :
+    ConvergesTo gammaSeq QOU.MassTheory.McSpiritRolenModularResurgence.eulerGamma := by
+  have hseq : ∀ n, gammaSeq n = (harmonic n : ℝ) - Real.log n := fun n => by
+    simp [gammaSeq, harmonic]
+  -- `eulerGamma` is Mathlib's `eulerMascheroniConstant`.
+  have heq : QOU.MassTheory.McSpiritRolenModularResurgence.eulerGamma
+      = eulerMascheroniConstant := by
+    have h : Tendsto gammaSeq atTop (nhds eulerMascheroniConstant) := by
+      simpa [funext hseq] using tendsto_harmonic_sub_log
+    exact h.limUnder_eq
+  -- `log(n+1) − log n ≤ 2/(n+1)` for `n ≥ 1`.
+  have hlog : ∀ n : ℕ, 1 ≤ n → Real.log ((n : ℝ) + 1) - Real.log n ≤ 2 / ((n : ℝ) + 1) := by
+    intro n hn
+    have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
+    have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+    rw [← Real.log_div (by positivity) hn0.ne']
+    have hl := Real.log_le_sub_one_of_pos (show 0 < ((n : ℝ) + 1) / n by positivity)
+    have h1 : ((n : ℝ) + 1) / n - 1 = 1 / n := by field_simp; ring
+    have h2 : 1 / (n : ℝ) ≤ 2 / ((n : ℝ) + 1) := by
+      rw [div_le_div_iff₀ hn0 (by positivity)]
+      linarith
     linarith
-  linarith
-
-/-- **The rate.** `|(Hₙ − log n) − γ| ≤ 2/(n+1)` for every `n`. -/
-theorem abs_gammaSeq_sub_le (n : ℕ) :
-    |gammaSeq n - eulerMascheroniConstant| ≤ 2 / ((n : ℝ) + 1) := by
+  rw [heq]
+  refine convergesTo_of_rate (C := 2) fun n => ?_
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have h1 := one_half_lt_eulerMascheroniConstant
     have h2 := eulerMascheroniConstant_lt_two_thirds
@@ -63,14 +67,8 @@ theorem abs_gammaSeq_sub_le (n : ℕ) :
     have hhi := eulerMascheroniConstant_lt_eulerMascheroniSeq' n
     rw [eulerMascheroniSeq', if_neg (Nat.pos_iff_ne_zero.mp hn)] at hhi
     rw [eulerMascheroniSeq] at hlo
-    have hrate := log_succ_sub_log_le n hn
-    rw [gammaSeq_eq, abs_of_pos (by linarith)]
+    have hrate := hlog n hn
+    rw [hseq, abs_of_pos (by linarith)]
     linarith
-
-/-- **`γ` (`eulerGamma`) is a located cut, by the rate `2/(n+1)`.** -/
-theorem eulerGamma_convergesTo :
-    ConvergesTo gammaSeq QOU.MassTheory.McSpiritRolenModularResurgence.eulerGamma := by
-  rw [eulerGamma_eq]
-  exact convergesTo_of_rate abs_gammaSeq_sub_le
 
 end QOU.Transcendental.EulerGammaLocatedCut
