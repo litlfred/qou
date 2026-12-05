@@ -205,7 +205,13 @@ PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 - **Updated:** 2026-12-04T15:15Z
 
 ### Add QA check for skill I/O contracts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRWSNNg8BTz4ki6QWTP1PdY
-Blocked on user. _(thread to update)_
+- **Purpose:** every skill declares an I/O contract (owner 2026-12-04): a QA check, then a backfill across all harnesses. Cores: the markdown `message` root in bootstrap (`https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json`); `target`, `findings`, `change-set` in cat-harness, each extending it by `$ref`. KG requirement `req:skill-io-contract`; kg-audit criteria `skill-contract-declared` (critical) and `skill-contract-cohesive`.
+- **Status:** done. All 9 PRs merged 2026-12-04 08:17–08:22Z: bootstrap-tools #105, bootstrap #63, cat-harness-tools #2617, cat-harness #1464, folio-assistant-core #938, folio-assistant-sci #266, fhir-harness #467, smart-base #459, qou #11243 (119 local skills; rulings rows in owner-rulings.md).
+- **Open PRs:** none. **Branches:** `claude/project-thread-o4hjoo` in each repo (merged).
+- **Beans:** none (the work was tracked by issues: qou #11242, bootstrap #62, bootstrap-tools #104).
+- **Waiting on user:** who-iris (5 skills) cannot be pushed until the Claude GitHub App is installed on litlfred/who-iris.
+- **Next step:** once the app is installed, backfill who-iris. When the QA-report thread lands optional `source`/`run`/`fix` fields on kg-qa/v1 `KgFindingSchema`, align the cat-harness `findings` core with it.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Add Python API docs and mirror Rust updates — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN28Zv4KzmaL4h2kXxoLfiA
 - **Purpose:** Python API pages (pdoc, at /en/python-api/, in the site chrome beside the left nav rail and listed on the shared API hub), the same link tags as Rust, one constants source shared with Rust (the KG tables), and a cleanup of the core Python libraries (qou-substrate, pyhecke, qou-mass, witness-schema). Issue litlfred/qou#11252. Design: /mnt/project-files/python-api-docs/design.md.
