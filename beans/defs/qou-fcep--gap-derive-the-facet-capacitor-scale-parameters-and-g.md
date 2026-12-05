@@ -20,3 +20,5 @@ Task: derive ε and g from corpus objects, or rule out a route with an explicit 
 Origin: the capacitor thread had no beans CLI in its container, so this bean was opened from the handoff thread.
 
 Try result (capacitor thread, 2026-12-05 22:50Z): g is not free in the discrete-exterior-calculus reading. With plates at the circumcentres of the two cells (premise D, a Reading), g(tet-oct) = sqrt6/4 a, g(tet-tet) = sqrt6/6 a, and area/g reproduces C = a/sqrt2 and 3a/(2 sqrt2), ratio 2/3 (sympy, exact; probe computations/probes/facet_capacitor/dec_gap_probe.py, audit Addendum 4, PR in review). Still free: epsilon (the Hodge material constant), the hinge cut-off delta, and the unit of potential or charge for forces. Corpus premises for epsilon (unit-charge energy E0 or h E0) gave 0 hits in 48 trials. Bean stays todo.
+
+Update (capacitor thread, 2026-12-05 23:05Z): q-deformed plate ratios (10 preregistered q-number / Kennelly-weight expressions of the geometric 2/3) do not reach the contact-share candidates z_D or 1/2: 0 hits within 1 % in 9 trials (probe qplate_probe.py, audit Addendum 5). Scope (a). Does not touch epsilon, delta or the force unit.
