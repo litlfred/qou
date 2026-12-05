@@ -135,3 +135,30 @@ the restriction of the irreducible `V(2)` to Z3 ⊂ torus and is the same at eve
 `q₀ > 1`. Caveat (theirs, and mine): this is an equality of Z3-characters only; no
 U_q-equivariant identification exists, and V4 / A5 still do not survive (Podleś). Net: the canonical
 content "1 + oriented doublet" persists at `q₀`; the A4 cyclic triple (Addendum 2) does not.
+
+## Addendum 4: preregistered tabulation, run (split case)
+
+`computations/probes/su2_bring_generation_label/prym_stabiliser_tabulation.py` (exact, mod 3).
+Module: `D ⊕ D`, `D = V_std(F₃) ⊗ sgn`, S5 acting diagonally. This is the **split** extension only;
+the corpus proves its facts for every extension of D by D but does not say which one is
+`Pic⁰[3]`, so the non-split case is not covered. Nonzero classes: 6560.
+
+| stabiliser order | contains V4 | contains Z3 | classes | S5-orbits |
+|---|---|---|---|---|
+| 1 | no | no | 5040 | 42 |
+| 2 | no | no | 720 | 12 |
+| 3 | no | yes | 480 | 12 |
+| 4 | no | no | 120 | 4 |
+| 6 | no | yes | 160 | 8 |
+| 12 | **yes** | yes | **40** | **4** |
+
+* V4 occurs only with stabiliser of order 12 (`A4`, 5 conjugates, each fixing the 8 nonzero classes
+  the corpus records: 5 × 8 = 40). It never occurs with a smaller stabiliser.
+* **Preregistered prediction partly refuted:** the A4-stabilised classes are 4 S5-orbits of size 10,
+  not one. They become a single orbit only modulo the multiplicity-space symmetry `GL₂(F₃)`
+  (the 8 nonzero vectors of an A4-fixed plane are one GL₂(F₃)-orbit), which is a symmetry of the
+  split module but not of `Pic⁰[3]` unless the extension is split. So "L with stabiliser A4 is
+  canonical up to S5" is false as stated; it is canonical up to the choice of one of 4 orbits.
+* Consequence for the generation label: the cyclic-Z3 unlabelled triple exists for exactly the
+  40 classes with stabiliser A4 (0.6 % of the nonzero classes); picking one is a choice of 1 in 4
+  orbits (split case), then labelling needs Z3 broken.
