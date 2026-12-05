@@ -76,3 +76,18 @@ Shell-excluded, A ≤ 60 for TS; mirror pairs top out at A = 80; TA uses the cit
 * **Few-body shares near 1 have no trace mechanism** (only the port cap). The post-hoc uniform share s\* of PR 12151 (0.98 at ²H falling to 0.614 at A ≥ 28) is therefore not explained by the lone-edge result for light nuclei. I have not rechecked it.
 * **Effect on TS1 here:** the bulk match to z_D now has a derived lone-edge reading, but the Conditional row stays at ½ (owner card 2026-12-05 20:51Z, "Keep ½, search derivation first"). Any row needs a Lean class naming the share as the lone-edge Markov weight, and the corpus Coulomb column (the match does not hold on the lattice column, per the Stokes thread).
 * **Literature (read in part, abstracts and opening sections only):** q-deformed sp(4) pairing and T² terms exist in nucl-th/0703068 with q fitted per (N, T₀); the q-Casimir [J][J+1] is standard in nucl-th/9512017, 9605013, 0311097, with both real-q (sinh) and phase-q (sin) forms. For a phase q, [n]_q is bounded, so the TC/TA exponential overshoot here is a property of real q > 1. Not tested: a phase-q trial.
+
+## Uploaded literature read (21:40Z): does any paper FIX q or a share by a rule?
+
+Verdict: no rule for our real-q share or Coulomb/Casimir q. One micro rule for a phase-q parameter exists.
+
+| Paper | What it gives | Fixes q / share by a rule? |
+|---|---|---|
+| nucl-th/0703068 (Bahri, Sviratcheva et al., sp_q(4) pairing) | q-deformed pairing, T^2 | No. Per-nucleus kappa solved from E_exp; kappa=0 where model overbinds; strengths fixed. Fit. |
+| nucl-th/9512017 (Bonatsos et al., review) | su_q(2) rotor, tau with q=e^{i tau} | One micro link: tau = sqrt(3/B), B = (8N^2+22N-15)-type function of valence pair number N (eq. 20.13, via hybrid model). tau falls toward midshell. It is a phase-q (bounded) parameter for rotational spectra, not our real q>1, and it was matched to fitted tau. Not transferable to binding. |
+| nucl-th/9605013 (Minkov et al., beta/gamma bands) | su_q(2) band fits | No. tau fitted (Gauss-Newton). |
+| nucl-th/0311097 (Bonatsos et al., Hamiltonians) | q-Casimir [l][l+1] expansions | No. Model-form choices, least-squares parameters. |
+| math/0405508 (Geck-Lambropoulou, type B Markov traces) | Markov trace with free parameter z, uniquely fixed by z (and y_i in type B) | No. z is an input; the trace is determined once z is chosen. Supports "z_D is a choice, not forced", but gives no selection rule. |
+| quant-ph/0603069 (Wocjan-Yard, Jones polynomial) | q = e^{2 pi i/l} root of unity, trace weights follow from q | Root of unity only (phase q). Our q0 is real, so no. |
+
+Consequences for the audit: share row stays 1/2; no paper supplies a Markov-weight selection rule. Literature q is phase-type everywhere, which strengthens the earlier flag that the real-q>1 exponential overshoot is specific to our setting; a phase-q trial of [T][T+1] remains untested. Nothing wired.
