@@ -35,7 +35,8 @@ struct Args {
     max_n: Option<usize>,
 
     /// q_0 substrate parameter (numerical) for Wedderburn-block PSD evaluation.
-    #[arg(long, default_value_t = 1.1097)]
+    /// Defaults to the solved proton pin (`gram::Q_0`, pinned to `qou_constants::q0::proton`).
+    #[arg(long, default_value_t = hecke_engine::gram::Q_0)]
     q0: f64,
 
     /// Skip Wedderburn-block PSD evaluation (faster).
@@ -632,11 +633,10 @@ fn main() {
         deprecated: cert::DeprecationNote {
             reason: "The PSD evaluation at q_0 is f64 and stays f64, because \
                      its rounding is not the dominant error and is not close \
-                     to being it. The default q_0 = 1.1097 is 251 ppm from the \
-                     canonical proton pin 1.1099785827513808, so the INPUT \
-                     error exceeds binary64 rounding by ~12 orders of \
-                     magnitude; an mpmath rewrite would refine 1e-16 \
-                     arithmetic underneath a 2.5e-4 input. Measured on the \
+                     to being it. Until 2026-12-05 the default q_0 was a hand-typed \
+                     value 251 ppm from the canonical proton pin; it is now the \
+                     solved proton pin (gram::Q_0, owner ruling 2026-12-05). \
+                     Measured on the pre-2026-12-05 \
                      emitted spectra: 169 Wedderburn blocks, of which 118 were \
                      actually evaluated (d_lambda 1..462) and 51 were SKIPPED \
                      by --max-dim-psd (d_lambda 616..7700, empty eigenvalue \
