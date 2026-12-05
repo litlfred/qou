@@ -1003,7 +1003,9 @@ noncomputable def branchingFraction
     the fraction of "new" Wedderburn weight is O(1/k),
     and the q-deformation contributes O(h²) per new level.
 
-    The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
+    FITTED INPUT (owner ruling 2026-12-04, "Label as fitted; derive
+    later"; bean qou-alds): the value below was sized to data, not
+    derived. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
     k = 8 bound 0.088/5 = 0.018, has no support: the weights
     d_q(lam)² / [k]_q! are not coherent across levels (at q = 2,
     f_{(3)}^{(k)} = 4/33, 457/2085, 150893/690697 for k = 3, 4, 5), so
@@ -1108,7 +1110,8 @@ instance knotInvariantConvergence_refl (k : ℕ) (hk : k ≥ 4)
 
     where H_n is the n-th harmonic number.
     For K = 12: H_9 ≈ 2.83, so cumulative error ≤ 2.83 × C_q.
-    The numerical value C_q ≈ 0.088 has no support (see §11: the
+    The numerical value C_q ≈ 0.088 is a FITTED INPUT (sized to data;
+    owner ruling 2026-12-04, bean qou-alds) and has no support (see §11: the
     d_q²/[k]_q! weights are not coherent), so the product
     2.83 × 0.088 ≈ 0.25 MeV is not a derived bound. -/
 /-- **Cumulative-error harmonic bound — typeclass.**

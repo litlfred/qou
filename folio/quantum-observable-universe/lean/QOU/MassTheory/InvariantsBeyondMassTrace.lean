@@ -590,5 +590,131 @@ theorem antiparticle_mass_eq (q : K) (hq : q ≠ 0) (matter : Word → Prop) (mO
 
 end N32
 
+/-! ## L12. Bring's curve and the elliptic curve 50a1: point counts
+
+Braden and Disney-Hogg (arXiv:2208.13692, Prop. "JB Q-isogeny class") prove that the
+Jacobian of the `ℙ⁴` model of Bring's curve is `ℚ`-isogenous to `E⁴` with `E` in the isogeny
+class 50a. An isogeny `Jac B ~ E⁴` forces `p + 1 − #B(𝔽_p) = 4·a_p(E)` at every prime of good
+reduction. We check this by counting, at `p = 7` and `p = 11`.
+
+Human statement: *Bring's curve has no points over 𝔽₇ and 24 over 𝔽₁₁, and the elliptic curve
+50a1, `y² + xy + y = x³ − x − 2`, has trace of Frobenius 2 at 7 and −3 at 11; so
+`p + 1 − #B(𝔽_p)` equals `4·a_p` at both primes.* This is a check, not a proof of the isogeny. -/
+section L12
+
+/-- Affine solutions over `𝔽_p` of `Σxᵢ = Σxᵢ² = Σxᵢ³ = 0` in five variables (the cone over
+Bring's curve, the origin included). -/
+def bringAffineCount (p : ℕ) : ℕ :=
+  let r := List.range p
+  r.foldl (fun acc a => r.foldl (fun acc b => r.foldl (fun acc c => r.foldl (fun acc d =>
+    r.foldl (fun acc e =>
+      if (a+b+c+d+e) % p = 0 ∧ (a^2+b^2+c^2+d^2+e^2) % p = 0 ∧
+          (a^3+b^3+c^3+d^3+e^3) % p = 0
+      then acc+1 else acc) acc) acc) acc) acc) 0
+
+/-- Affine points over `𝔽_p` of the Weierstrass curve `[a₁,a₂,a₃,a₄,a₆]`. -/
+def weierstrassAffineCount (p : ℕ) (a1 a2 a3 a4 a6 : ℤ) : ℕ :=
+  let r := List.range p
+  r.foldl (fun acc x => r.foldl (fun acc y =>
+    if ((y:ℤ)^2 + a1*x*y + a3*y - (x^3 + a2*x^2 + a4*x + a6)) % p = 0 then acc+1 else acc)
+    acc) 0
+
+/-- Bring's curve has no `𝔽₇`-points: the cone is only the origin. -/
+theorem bring_F7 : bringAffineCount 7 = 1 := by decide +kernel
+
+/-- Bring's curve has `24` points over `𝔽₁₁`: the cone has `1 + 10·24` points. -/
+theorem bring_F11 : bringAffineCount 11 = 1 + 10 * 24 := by decide +kernel
+
+/-- 50a1 has `5` affine points over `𝔽₇`, so `a₇ = 7 − 5 = 2`. -/
+theorem e50a1_F7 : weierstrassAffineCount 7 1 0 1 (-1) (-2) = 5 := by decide +kernel
+
+/-- 50a1 has `14` affine points over `𝔽₁₁`, so `a₁₁ = 11 − 14 = −3`. -/
+theorem e50a1_F11 : weierstrassAffineCount 11 1 0 1 (-1) (-2) = 14 := by decide +kernel
+
+/-- The isogeny check: `p + 1 − #B(𝔽_p) = 4·a_p(50a1)` at `p = 7, 11`. -/
+theorem bring_trace_eq_four_ap :
+    ((7:ℤ) + 1 - 0 = 4 * (7 - 5)) ∧ ((11:ℤ) + 1 - 24 = 4 * (11 - 14)) := by norm_num
+
+end L12
+
+/-! ## L13. Lead 1: the transfer spectrum at three strands adds nothing beyond mass and writhe
+
+Human statement: *on the two-dimensional Hecke block, every braid word acts by a matrix of
+determinant `(−1)^length`, so its two eigenvalues are the roots of `x² − χ x + (−1)^length`,
+`χ` its block character. The power traces `χ(βᵏ)` then obey
+`χ(βᵏ⁺²) = χ(β)·χ(βᵏ⁺¹) − (−1)^length·χ(βᵏ)`. With the spin split (L11), the mass of every
+iterate `βᵏ` is a function of the mass and the writhe of `β`.* -/
+section L13
+
+variable {K : Type*} [Field K]
+
+theorem evalM_append (q : K) (u v : Word) : evalM q (u ++ v) = evalM q u * evalM q v := by
+  induction u with
+  | nil => simp [evalM]
+  | cons x u ih => simp [evalM, ih, Matrix.mul_assoc]
+
+theorem writhe_append (u v : Word) : writhe (u ++ v) = writhe u + writhe v := by
+  induction u with
+  | nil => simp [writhe]
+  | cons x u ih => simp [writhe, ih]; ring
+
+/-- `β` iterated `k` times. -/
+def wpow (w : Word) (k : ℕ) : Word := (List.replicate k w).flatten
+
+theorem evalM_wpow (q : K) (w : Word) (k : ℕ) : evalM q (wpow w k) = (evalM q w) ^ k := by
+  induction k with
+  | zero => simp [wpow, evalM]
+  | succ k ih =>
+    rw [pow_succ', ← ih, wpow, List.replicate_succ, List.flatten_cons, evalM_append]; rfl
+
+theorem writhe_wpow (w : Word) (k : ℕ) : writhe (wpow w k) = k * writhe w := by
+  induction k with
+  | zero => simp [wpow, writhe]
+  | succ k ih =>
+    rw [wpow, List.replicate_succ, List.flatten_cons, writhe_append]
+    rw [show writhe (List.replicate k w).flatten = writhe (wpow w k) from rfl, ih]; push_cast; ring
+
+theorem det_evalM (q : K) (hq : q ≠ 0) (w : Word) :
+    (evalM q w).det = (-1) ^ w.length := by
+  induction w with
+  | nil => simp [evalM]
+  | cons x w ih =>
+    obtain ⟨i, s⟩ := x
+    have h1 : ∀ r : K, r ≠ 0 → (s1m r).det = -1 := fun r hr => by
+      simp [s1m, Matrix.det_fin_two, hr]
+    have h2 : ∀ r : K, r ≠ 0 → (s2m r).det = -1 := fun r hr => by
+      simp [s2m, Matrix.det_fin_two, hr]
+    have hq' : q⁻¹ ≠ 0 := inv_ne_zero hq
+    cases i <;> cases s <;> simp [evalM, Matrix.det_mul, ih, h1, h2, hq, hq', pow_succ]
+
+/-- Cayley–Hamilton on a `2 × 2` matrix, read on power traces. -/
+theorem trace_pow_rec (M : Matrix (Fin 2) (Fin 2) K) (k : ℕ) :
+    (M ^ (k + 2)).trace = M.trace * (M ^ (k + 1)).trace - M.det * (M ^ k).trace := by
+  have hCH : M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) K) := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.trace_fin_two, Matrix.det_fin_two] <;> ring
+  have : M ^ (k + 2) = M.trace • M ^ (k + 1) - M.det • M ^ k := by
+    rw [show k + 2 = k + 1 + 1 from rfl, pow_succ, pow_succ, Matrix.mul_assoc, hCH]
+    simp [Matrix.mul_sub]
+  rw [this, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
+
+/-- **L13.** The block-character tower of the iterates of a three-strand word obeys a
+two-term recurrence whose only inputs are `χ(β)` and the length parity. -/
+theorem block_trace_tower (q : K) (hq : q ≠ 0) (w : Word) (k : ℕ) :
+    (evalM q (wpow w (k + 2))).trace
+      = (evalM q w).trace * (evalM q (wpow w (k + 1))).trace
+        - (-1) ^ w.length * (evalM q (wpow w k)).trace := by
+  rw [evalM_wpow, evalM_wpow, evalM_wpow, trace_pow_rec, det_evalM q hq]
+
+/-- The writhe and the length have the same parity, so `(−1)^length = (−1)^writhe`. -/
+theorem neg_one_pow_length (w : Word) : ((-1 : K) ^ w.length) = (-1) ^ writhe w := by
+  induction w with
+  | nil => simp [writhe]
+  | cons x w ih =>
+    obtain ⟨i, s⟩ := x
+    cases s <;> simp [writhe, zpow_add₀ (show (-1 : K) ≠ 0 by norm_num), pow_succ, ih]
+
+end L13
+
 end QOU.MassTheory.InvariantsBeyondMassTrace
 

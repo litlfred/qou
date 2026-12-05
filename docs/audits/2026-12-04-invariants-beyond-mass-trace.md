@@ -56,7 +56,7 @@ H₃", it must be a datum of the tower H₂ ⊂ H₃.
 | I7 | Milnor μ̄₁₂₃ | degree-2 link-homotopy invariant | triple linking, independent of pairwise linking | hypercharge's second invariant (qou-q377, already in corpus). Zero on 2-component links, so it cannot help meson vs electron. |
 | I8 | Haar–KMS modular data on O_q(SU(2)) | h(ab) = h(b ν(a)), ν(α) = q²α | weights of the torus action (the modular spectrum q^{2k}) | ordering / "temperature" of the observable; the twist by which the Frobenius pairing fails to be symmetric (Dec 4 duality doc R12). The averaging step (Hecke class sum / Ocneanu / Haar–KMS) is owned by the mass-tower thread. |
 | I9 | S₅ Lefschetz numbers on Bring | tr(g on H⁰(Ω)) = χ_{std⊗sgn}(g); fixed points = 2 − 2χ(g) | fixed-point count of each symmetry | number of configurations left fixed by each symmetry: a selection-rule count. Values below. |
-| I10 | Arithmetic invariants of Bring | Jac(Bring) ~ E⁴; j(E), conductor (corpus: 50) | the isogeny class of the colour curve | no physical reading proposed; the 50a1 check is still open (bring-symmetry-quotients note). |
+| I10 | Arithmetic invariants of Bring | Jac(Bring) ~ E⁴; j(E), conductor (corpus: 50) | the isogeny class of the colour curve | closed Dec 5 (§15): Jac(Bring) is ℚ-isogenous to (50a)⁴, and 50a1 is the corpus colour curve. |
 
 ### I9 values (derived by hand from the character table, cross-checked with Riemann–Hurwitz)
 
@@ -392,3 +392,52 @@ Convention D (rank two) gives weight only to blocks with at most two rows:
    of the electron have the same mass but different labels. So N31 is a function of the *chosen
    word*: it needs the corpus words (N5, N26, N12), including their strand count and stabilisation
    signs, to be fixed, as they are. This caveat belongs in the N31 block.
+
+## 15. Lead 7: Jac(Bring) ~ (50a)⁴, so each strand carries the colour curve (Lean L12)
+
+Point counts of the ℙ⁴ model (Σxᵢ = Σxᵢ² = Σxᵢ³ = 0) over 𝔽_p give
+p + 1 − #B(𝔽_p) = 4·a_p(50a1) at all 43 primes 7 ≤ p < 200 (probe
+`probes/invariants_beyond_mass/bring_50a1_point_counts.py`; 50b1, the √5-twist, fails at p = 7).
+The isogeny itself is a theorem: Braden–Disney-Hogg, *Bring's curve: old and new*
+(arXiv:2208.13692, already in `library/arxiv-2208.13692v1`), Prop. "JB Q-isogeny class": the
+quotient B/A₄ is in class 50a and Jac(B) ~_ℚ (50a)⁴. Lean L12 checks the counts at p = 7
+(no points) and p = 11 (24 points) against a₇ = 2, a₁₁ = −3, by `decide +kernel`.
+
+Reading. The corpus already identifies the colour cubic with 50a1 (`color-elliptic.md`, Lean
+`ColourCubicIso50a1`) and the strand differentials with pullbacks from the elliptic quotients
+B/Alt(i) (`strands-are-bring-elliptic-quotients.md`). So the strand curve and the colour curve are
+ℚ-isogenous: every strand charge lives on the colour curve, up to isogeny. This is an arithmetic
+identity, not a prediction; no number enters any proof.
+
+## 16. Lead 1: the transfer spectrum at three strands is fixed by mass and writhe (Lean L13)
+
+On the (2,1) block each word acts with determinant (−1)^length = (−1)^writhe, so its eigenvalues
+are the roots of x² − χx + (−1)^w. Cayley–Hamilton gives
+χ(β^{k+2}) = χ(β)·χ(β^{k+1}) − (−1)^w·χ(β^k) (`block_trace_tower`). With the spin split (L11),
+χ(β) is a function of m(β) and w, so the whole iterate tower m(βᵏ) is a function of (m(β), w(β)).
+Derived negative: at three strands the transfer spectrum carries no information beyond mass and
+writhe. New information needs n ≥ 4 (two or more two-dimensional-or-larger blocks).
+
+## 17. Lead 4: S₅ selection rules for one strand-charge quantum
+
+Mostly already in the corpus (`bring-harmonic-types.md`: quotient genera and the 19 × 7 table).
+New here (probe `s5_strand_charge_selection.py`, character theory only):
+
+- Emitting or absorbing one strand-charge quantum H⁰(K) = [2,1³] takes a channel ρ to the
+  constituents of ρ ⊗ [2,1³]. From the trivial channel only [2,1³] is reachable; from sgn only
+  [4,1]; [5] → [5] and [5] → [1⁵] are forbidden.
+- Sym² H⁰(K) = [5] + [4,1] + [3,2]; Λ² H⁰(K) = [3,1²]. By Max Noether the kernel of
+  Sym² H⁰(K) → H⁰(K²) is the one invariant quadric Σxᵢ² = 0, so
+  H⁰(K²) = [4,1] + [3,2] (dimension 9 = 3g − 3) has no S₅-invariant.
+- Reading: the S₅-symmetric aether has no symmetric deformation (its quadratic differentials
+  have no invariant), so Bring's shape carries no free continuous parameter. This agrees with the
+  (2,4,5) triangle orbifold having no moduli.
+
+## 18. Lead 6: no scored row can read the N31 label yet
+
+The label separates same-mass pairs (meson/electron, W/μ, Z/τ), but no scorecard row reads a
+mass the label would change: the charged pion is calibration input 3, and m_K/m_π is a Selected
+row whose channel premise (V₂ ⊠ Sym² W₃*) is not derived from meson braid words. Under the
+conditional-promotion rule (improves compute and is more faithful) there is nothing to wire, so
+no conj block or CONJECTURES entry was added. Open path: derive the m_K/m_π channel premise from
+the annular labels of the two meson words.

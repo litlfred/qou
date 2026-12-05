@@ -52,7 +52,7 @@ Reduction of the Whitehead link saddle non-cancellation bound to chirped Gaussia
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real MathlibExt
+open Real _root_.MathlibExt
 
 /-- The positive outer weight `w_N(n) = (2n+1)·Σ_k S_{n,k}`. -/
 noncomputable def whiteheadOuterWeight (N n : ℕ) : ℝ :=
