@@ -1,5 +1,15 @@
 {
  "files": {
+  "BraidKnotOctonion/JimboImageTowerHighestWeight.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Field-bound upstream: the highest-weight character is glued over the Jimbo image tower, which is built from JimboActionKernel.jimbo over a field. hwSub, hwHom and strandBraid_col are over a comm ring."
+  },
+  "BraidKnotOctonion/JimboImageTowerLaurent.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
+  },
   "BraidKnotOctonion/JimboImageTower.lean": {
    "field-class": 1,
    "pr": "#11624",

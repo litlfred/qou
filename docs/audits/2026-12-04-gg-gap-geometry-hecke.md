@@ -167,3 +167,91 @@ longer free. The only non-trivial Markov parameter such a tower admits is `z_D`.
 condition becomes the single choice "aether = KZ on `ℂ²`" (step 2, `qou-d0qq`). `N = 2` is part
 of that choice, not removed by it. The row stays conditional, now on one named choice instead of
 two. Nothing is wired. `QSubstrate.markovParameter` (still convention C) is untouched.
+
+## 4. Front C: the shadow as a κ-family (stacked on #11624)
+
+At one fixed κ the scalars are ℂ, so a ring map with q ↦ 1 lands in the zero ring and the shadow of
+`kzInstance` is `PUnit`. With the coupling as a variable the shadow is nontrivial:
+
+- `BraidKnotOctonion/JimboImageTowerHighestWeight.lean` — e₀⊗⋯⊗e₀ is an eigenvector of every Jimbo
+  braiding, so the (v₀, v₀) entry is a ring map `hwA` on the Jimbo image tower, σ ↦ q (the
+  one-row, highest-weight character).
+- `BraidKnotOctonion/JimboImageTowerLaurent.lean` — the convention-D Temperley–Lieb tower over
+  R = ℤ[q, q⁻¹, (q²+1)⁻¹] (`towerR`, inside the tower over Frac R), with an R-valued trace
+  (`MarkovTraceFamily.tr_baseMap_mem_range`, no choice in a def), z = z_D, and the shadow
+  `εAR = εR ∘ hwR : AR → ℤ[1/2]` with every generator ↦ 1. Also: evaluation R → F at any
+  transcendental x, and its extension to Frac R.
+- `QOU/Transcendental/MassTheory/KZMonodromyTowerFamily.lean` — `kzFamilyInstance`:
+  `KZMonodromyTowerLevel towerR qU εAR χ κ c φ U` for every κ with e^{2πiκ} transcendental (all but
+  countably many κ). `heckeMonodromy_family`: `HeckeMonodromy` with the nontrivial shadow, because
+  the generators are KZ monodromies.
+
+What it does not do: the shadow is the trivial character at q = 1, not the Picard–Lefschetz
+transposition (as for `LaurentHeckeMonodromy`). Aether = KZ stays a named choice; nothing is
+wired; q₀ untouched. Axioms: propext, Classical.choice, Quot.sound.
+
+### 4a. The transposition shadow
+
+`BraidKnotOctonion/JimboImageTowerPermShadow.lean` gives a second shadow of the same R-tower, with
+`εP : AR →ₐ[R] A1`, where A1 is the Jimbo image tower at q = 1 over ℚ. That tower is the permutation
+action of S_{n+1} on (ℚ²)^{⊗(n+1)}.
+
+- **What εP does:** level n sends ρ_n(x) to the image of x at q = 1. This is well defined because
+  Jimbo's action over R itself, `jR`, determines both. The levels are glued by
+  `Subalgebra.iSupLift`.
+- **The theorems:**
+  - `εP_g`: εP(g_n) is the generator of A1.
+  - `gA1_matrix`: at level n+1 that generator is the flip of tensor factors n and n+1 (`rCheck_one`).
+  - `εP_g_sq`: εP(g_n)² = 1.
+  - `εP_g_ne_one`: εP(g_n) ≠ 1, because its trace is z(1) = 1/2 while tr 1 = 1.
+  - So each generator's shadow is a transposition, not the trivial character.
+- **Use in the KZ files:** `kzFamilyInstance` and `heckeMonodromy_family` now take any shadow ε
+  over q ↦ 1, and both εAR and εP qualify.
+- **Not proved:** that the colour-cubic monodromy is this transposition is still the measured
+  probe fact. Nothing is wired.
+
+### 4b. The colour-cubic side: every branch point is a Morse branch point
+
+`BraidKnotOctonion/ColourCubicMorseBranch.lean` proves, by exact certificates over any
+commutative ring of characteristic zero, everything about the colour cubic that the probe's
+"local monodromy is a transposition" rests on:
+- **disc_of_critical:** Δ = a·P + b·∂ₓP, so wherever two sheets meet, Δ(z) = 0.
+- **curve_smooth:** 10 = a·P + b·∂ₓP + c·∂_zP, so the curve has no singular point.
+- **no_triple_root:** 20 = a·P + b·∂ₓP + c·∂²ₓP, so three sheets never meet.
+- **disc_simple_roots:** 8000 = u·Δ + v·Δ′, so there are six distinct branch points.
+- **morse_branch_point:** at every critical point of z, ∂²ₓP ≠ 0 and ∂_zP ≠ 0.
+
+What remains is one classical step and one model choice:
+- **Classical step (algebraic part now proved, §4c; archimedean step cited):** the square-root local model. A nondegenerate
+  critical value of a one-dimensional projection has local monodromy equal to the swap of the two
+  meeting sheets (Picard–Lefschetz in dimension one; Arnold, Gusein-Zade and Varchenko, Vol. II,
+  Ch. 1). Mathlib has no branched-cover monodromy to formalise it with.
+- **Model choice (not proved):** that the aether shadow is the colour-cubic cover.
+
+The probe's numerical continuation is now a check of the classical step, not the evidence for it.
+
+### 4c. The square-root local model, algebraically (Carl, Dec 4 8:23 PM ET: "try to do the last formalization")
+
+Mathlib's `Henselian` module is not in our olean cache, so the formal implicit function theorem
+was written directly:
+
+- **`MathlibExt/PowerSeriesHensel.lean`** (namespace `PowerSeries.Hensel`, any commutative ring):
+  Hensel's lemma for `R⟦X⟧`. If `f ∈ R⟦X⟧[Y]` reduces mod `X` to a polynomial with a simple root
+  `w₀` (`f̄(w₀) = 0`, `f̄′(w₀)` a unit), the Newton iterates `w ↦ w − f(w)·f′(w)⁻¹` converge
+  `X`-adically to a root with constant term `w₀` (`root_spec`). Constructive: no completeness
+  instance, no choice beyond `Ring.inverse`.
+- **`BraidKnotOctonion/ColourCubicSquareRootModel.lean`** (any commutative ring): at a critical point
+  `P = ∂ₓP = 0` with `a = 3x₀ + z₀ + 1 = ∂²ₓP/2`, `b = ∂_zP`, put `z = z₀ − a b s²`. Then
+  `P(x₀ + b s w, z₀ − a b s²) = b² s² f(w)` with `f ≡ a(w² − 1) mod s`, so Hensel gives `w(0) = 1`.
+  Proved: `sheetPlus_root`, `sheetMinus_root` (the mirror `σ: s ↦ −s` fixes `z`),
+  `coeff_one_sheet_sub` (`x₊ − x₋ = 2bs + O(s²)`), `cubic_factor`
+  (`P(Y, z) = (Y − x₊)(Y − x₋)(Y − x₃)` over `R⟦s⟧`), `constantCoeff_thirdSheet` (`x₃(0) = x₀ − a`),
+  and `transposition`: with `∂²ₓP` and `2∂_zP` units, the three sheets are as stated and `σ` swaps
+  `x₊ ↔ x₋` and fixes `x₃`. Over a char-0 field the unit hypotheses are `morse_branch_point`.
+
+Remaining, now exactly one archimedean step (cited): the series converge (they are algebraic) and
+continuing `s = √((z₀ − z)/(ab))` once around `z₀` is `s ↦ −s`, so the loop monodromy is `σ`.
+The model choice "aether shadow = colour-cubic cover" is unchanged (not proved, not wired).
+Literature: Eisenbud, *Commutative Algebra*, Thm. 7.3 (Hensel); Arnold–Gusein-Zade–Varchenko
+Vol. II Ch. 1 (Picard–Lefschetz). The Newton proof is standard; nothing here is new mathematics,
+it is the formal record that the transposition shadow needs only the one cited step.

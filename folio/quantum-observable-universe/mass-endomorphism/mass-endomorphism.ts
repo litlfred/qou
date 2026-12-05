@@ -120,6 +120,7 @@ export default chapter({
         "categorical-mass-markov",
         "kz-connection-sl2",
         "kz-connection-sl2-remark",
+        "kz-forces-convention-d",
         "categorical-mass-markov-proof",
         "categorical-mass-markov-comparison",
         "markov-trace-gibbs-free-energy",
