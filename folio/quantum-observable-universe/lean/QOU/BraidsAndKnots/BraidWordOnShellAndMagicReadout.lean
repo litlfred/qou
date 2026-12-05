@@ -46,7 +46,7 @@ throughout):
      relations, and `𝓑₃`-dressed Wedderburn LP-cone stability (`AtomicAndHadronicLpStabilityCommRing`)
      into `IsFreeElectronOnShell` and `IsBoundElectronOnShell` (plus specialization of
      `BringHKData.onShell`), proving `ofLevelWord n` is bound on-shell under `𝓑₃`-dressed
-     pairing while refuting bare `σ₀⁻¹`, positron `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, trefoil `(σ₀σ₁)²`, and
+     pairing while refuting bare `σ₀⁻¹`, time-reversed electron `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, trefoil `(σ₀σ₁)²`, and
      negative-curl `σ₀σ₁σ₀σ₂⁻¹`.
 
 2. **§2 — Direct Braid-Word Readout of `(n, ℓ, m_ℓ, s)` & Pauli `2n²` Capacity:**
@@ -163,8 +163,8 @@ theorem exponentSum_evalSignedGenInBraidGroup {m : ℕ} (w : List (SignedBraidGe
 def electronGroundCore : SignedArtinWord :=
   [(0, true), (1, true), (0, true)]
 
-/-- Positron mirror braid word `e⁺ = σ₀⁻ σ₁⁻ σ₀⁻` in `B₃`. -/
-def positronGroundCore : SignedArtinWord :=
+/-- Time-reversed electron braid word `e⁻ᵀ = σ₀⁻ σ₁⁻ σ₀⁻` in `B₃` (mirror; not the positron under Route A). -/
+def electronTimeReversedGroundCore : SignedArtinWord :=
   [(0, false), (1, false), (0, false)]
 
 /-- 4-crossing trefoil word `σ₀⁺ σ₁⁺ σ₀⁺ σ₁⁺` in `B₃` (1-component knot, off-shell for `e⁻`). -/
@@ -471,9 +471,9 @@ theorem boundElectronOnShell_dressed_and_bare_refuted
   exact hbound.2 hbare_ann
 
 /-- **Explicit topological off-shell refutations** across four distinct braid failure modes:
-positron mirror `σ₀⁻σ₁⁻σ₀⁻`, 1-component trefoil `(σ₀σ₁)²`, bare `σ₀⁻`, and negative curl `σ₀σ₁σ₀σ₂⁻`. -/
+time-reversed electron `σ₀⁻σ₁⁻σ₀⁻`, 1-component trefoil `(σ₀σ₁)²`, bare `σ₀⁻`, and negative curl `σ₀σ₁σ₀σ₂⁻`. -/
 theorem offShell_braid_words_refuted :
-    ¬ IsTopologicalElectronWord positronGroundCore ∧
+    ¬ IsTopologicalElectronWord electronTimeReversedGroundCore ∧
       ¬ IsTopologicalElectronWord trefoilB3Word ∧
       ¬ IsTopologicalElectronWord bareInverseCrossing ∧
       ¬ IsTopologicalElectronWord negCurlElectronAttempt := by
