@@ -76,3 +76,12 @@ So "g_A is the n↔p relabel element" is, on this operator, a third inequivalent
   the vertex does. Open.
 Verdict: the folding word does not determine g_A on the nucleon side; the missing pieces are C-FW1 and a vertex rule.
 Nothing here was selected against the measured value.
+
+## Addendum 4: what the weak vertex does to the singlet pair (`pair_channel_probe.py`, negative, scope a)
+Question: does `1 − d = 1/[2]²` (the singlet share) follow from a vertex rule, so that `d = [3]/([3]+1)` is fixed without data?
+Assertion stated first (`PREREGISTRATION_singlet.md`): the vertex acts on a strand pair through `A₂ = Σσ_zτ₃`, annihilates the singlet, and so couples only to the triplet share `d`.
+- **q = 1:** `⟨A₂⟩` is 0 in every channel with a spin singlet or spin-t0 and ±2 only in the charged (t±,t±) channels. The assertion holds exactly.
+- **q₀ (corpus coproduct):** charged channels stay ±2, but the singlet–singlet diagonal is 0.0216169 (and −0.0216169 for singlet–t0, +0.0216169 for t0–t0). The q-deformed singlet is **not** annihilated by the undeformed `A₂`. Pre-registered prediction P1 fails at q₀.
+- **Reading:** channel weights alone do not fix the element. `d` is a q-trace weight of the triplet channel; nothing here shows it multiplies a proton-state matrix element. A vertex rule (which operator, which state, which trace) is still needed, together with C-FW1 for the lepton strands. Combined with Addendum 3 (V0³ is the identity on mirror-fixed p, n), the corpus does not derive `d` as a weak-vertex factor.
+- **Literature (from memory, not freshly searched):** V−A gives `g_A = 5/3` in the non-relativistic quark model; the observed depletion is relativistic lower-component dynamics, not a group-theoretic channel weight. So the triplet reading of `d` is a coincidence-level reading until a vertex rule is derived.
+Nothing was selected against the measured value.
