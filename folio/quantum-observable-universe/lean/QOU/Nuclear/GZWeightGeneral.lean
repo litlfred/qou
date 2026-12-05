@@ -38,13 +38,13 @@ namespace QOU.QBeta.GZWeightGeneral
 `trivial`-connection predicate, `κ(σ) = 3/2` iff `σ` is trivial, else `0` (GZ eq. 3.7).
 The `3/2` is the Kashaev `N^{3/2}`-prefactor exponent — universal across knots, indexed
 only by triviality of the flat connection. -/
-noncomputable def kappaGZ {Conn : Type*} (isTrivial : Conn → Prop)
+def kappaGZ {Conn : Type*} (isTrivial : Conn → Prop)
     [DecidablePred isTrivial] (σ : Conn) : ℚ :=
   if isTrivial σ then 3 / 2 else 0
 
 /-- The **Borel characteristic exponent** of a Stokes ray joining `σ, σ′` is the GZ
 weight difference `b = κ(σ) − κ(σ′)`. -/
-noncomputable def weightDiffGZ {Conn : Type*} (isTrivial : Conn → Prop)
+def weightDiffGZ {Conn : Type*} (isTrivial : Conn → Prop)
     [DecidablePred isTrivial] (σ σ' : Conn) : ℚ :=
   kappaGZ isTrivial σ - kappaGZ isTrivial σ'
 

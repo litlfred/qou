@@ -95,14 +95,14 @@ variable (V : FreeFinModuleCat R)
 instance : Module.Free R V.obj := V.2.1
 instance : Module.Finite R V.obj := V.2.2
 
-noncomputable def dual : FreeFinModuleCat R :=
+def dual : FreeFinModuleCat R :=
   ⟨ModuleCat.of R (Module.Dual R V.obj), inferInstanceAs (Module.Free R (Module.Dual R V.obj)),
     inferInstanceAs (Module.Finite R (Module.Dual R V.obj))⟩
 
 noncomputable def coeval : 𝟙_ (FreeFinModuleCat R) ⟶ V ⊗ dual V :=
   ModuleCat.ofHom <| coevalFree V.obj
 
-noncomputable def eval : dual V ⊗ V ⟶ 𝟙_ (FreeFinModuleCat R) :=
+def eval : dual V ⊗ V ⟶ 𝟙_ (FreeFinModuleCat R) :=
   ModuleCat.ofHom <| contractLeft R V.obj
 
 private theorem coevaluation_evaluation :
