@@ -16,7 +16,7 @@ base points (the half-turns of an ordered configuration), not loops.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open CategoryTheory
 
@@ -65,4 +65,4 @@ theorem conjMonodromy_of_generated (x₀ : X)
 
 end LocalCocycle
 
-end QOU.MathlibExt
+end MathlibExt

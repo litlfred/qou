@@ -55,7 +55,7 @@ because it uses `Circle.exp`, `Complex.arg`, and `Real.pi` (per the strangler-bo
 
 set_option autoImplicit false
 
-namespace QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
+namespace CechChernGoodCoverLift
 
 open CategoryTheory Opposite TopologicalSpace Complex Filter Topology
 open QOU.CentralExtension
@@ -960,4 +960,4 @@ theorem principalCircleChernCechH2Hom_eq_zero_iff {U : I → Opens X} (hU : IsGo
 
 end PrincipalCircleChernBridge
 
-end QOU.Transcendental.MathlibExt.CechChernGoodCoverLift
+end CechChernGoodCoverLift

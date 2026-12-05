@@ -1,9 +1,11 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Algebra.Order.Field.Power
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Ring.Basic
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -46,22 +48,44 @@ namespace QOU.Nuclear.WignerContentOrdering
 
 open Finset
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+/- Division is `Ring.inverse` by units, and the Hecke parameter is a unit `q : Rˣ` (§7c base-ring
+restatement; over a field these are the original statements). -/
+local notation "inv" => Ring.inverse
 
 /-! ### 1. Pair-space decomposition -/
 
 /-- Any pair weights `(c₀, c₁, c₂)` on `L = 0, 1, 2` decompose as `α·1 + β·P^r + γ·(l·l)`. -/
-theorem pair_decomposition (c₀ c₁ c₂ : R) :
-    let γ := (c₂ - c₀) / 3
-    let β := (c₀ + c₂ - 2 * c₁ - γ) / 4
+theorem pair_decomposition (h3 : IsUnit (3 : R)) (h4 : IsUnit (4 : R)) (c₀ c₁ c₂ : R) :
+    let γ := (c₂ - c₀) * inv 3
+    let β := (c₀ + c₂ - 2 * c₁ - γ) * inv 4
     let α := c₀ - β + 2 * γ
     (α + β - 2 * γ = c₀) ∧ (α - β - γ = c₁) ∧ (α + β + γ = c₂) := by
-  refine ⟨?_, ?_, ?_⟩ <;> ring
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have e4 := Ring.mul_inverse_cancel _ h4
+  intro γ β α
+  refine ⟨?_, ?_, ?_⟩
+  all_goals simp only [α, β, γ]
+  · ring
+  · linear_combination (-4*c₀*Ring.inverse 3*Ring.inverse 4 + c₀*Ring.inverse 3
+      + 2*c₀*Ring.inverse 4 - c₀ + 4*c₂*Ring.inverse 3*Ring.inverse 4 - c₂*Ring.inverse 3
+      + 2*c₂*Ring.inverse 4 - 4*c₁*Ring.inverse 4 + c₁) * e3
+      + (3*Ring.inverse 3*(c₀*Ring.inverse 3 - c₀ - c₂*Ring.inverse 3 + c₁)) * e4
+  · linear_combination (-c₀ + c₂) * e3
 
 /-- The contact force `(1, 0, 2/5)` has `β = 2/5`, `γ = −1/5`, so `−γ/β = 1/2`. -/
-theorem contact_coeffs :
-    ((2 / 5 : R) - 1) / 3 = -1 / 5 ∧ ((1 : R) + 2 / 5 - 2 * 0 - (-1 / 5)) / 4 = 2 / 5 := by
-  constructor <;> ring
+theorem contact_coeffs (h3 : IsUnit (3 : R)) (h4 : IsUnit (4 : R)) (h5 : IsUnit (5 : R)) :
+    ((2 : R) * inv 5 - 1) * inv 3 = -1 * inv 5 ∧
+      ((1 : R) + 2 * inv 5 - 2 * 0 - (-1 * inv 5)) * inv 4 = 2 * inv 5 := by
+  have e3 := Ring.mul_inverse_cancel _ h3
+  have e4 := Ring.mul_inverse_cancel _ h4
+  have e5 := Ring.mul_inverse_cancel _ h5
+  constructor
+  · linear_combination (-5*Ring.inverse 3*Ring.inverse 5 + Ring.inverse 3 - Ring.inverse 5) * e3
+      + (3*Ring.inverse 3^2) * e5
+  · linear_combination (5*Ring.inverse 4*Ring.inverse 5 - Ring.inverse 4 + 2*Ring.inverse 5) * e4
+      + (-4*Ring.inverse 4^2) * e5
 
 /-! ### 2. Content sums and the elementary dominance step -/
 
@@ -126,23 +150,40 @@ theorem contentSum_lt_boxMove (f : ℕ → ℕ) {i j k : ℕ}
   energy_lt_boxMove _ Int.cast_strictMono f hij hjk hj hfij
 
 /-- Hecke case: `w c = q^(2c)` (eigenvalue of the multiplicative Jucys–Murphy element on a box of
-content `c`), `1 < q`.  The ordering survives the deformation. -/
-theorem heckeJM_lt_boxMove (q : R) (hq : 1 < q) (f : ℕ → ℕ) {i j k : ℕ}
+content `c`), `1 < q`, for a unit `q : Rˣ`.  The ordering survives the deformation. -/
+theorem unit_zpow_pos (q : Rˣ) (hq : 0 < (q : R)) (n : ℤ) : 0 < ((q ^ n : Rˣ) : R) := by
+  rcases n with m | m
+  · rw [Int.ofNat_eq_coe, zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hq m
+  · rw [zpow_negSucc]
+    have h1 : ((q ^ (m + 1) : Rˣ) : R) * (((q ^ (m + 1))⁻¹ : Rˣ) : R) = 1 := Units.mul_inv _
+    rw [Units.val_pow_eq_pow_val] at h1
+    exact pos_of_mul_pos_right (by rw [h1]; exact one_pos) (pow_pos hq _).le
+
+theorem heckeJM_lt_boxMove (q : Rˣ) (hq : 1 < (q : R)) (f : ℕ → ℕ) {i j k : ℕ}
     (hij : i < j) (hjk : j < k) (hj : 1 ≤ f j) (hfij : f j ≤ f i) :
-    energy (fun c : ℤ => q ^ (2 * c)) f k < energy (fun c : ℤ => q ^ (2 * c)) (boxMove f i j) k := by
+    energy (fun c : ℤ => ((q ^ (2 * c) : Rˣ) : R)) f k <
+      energy (fun c : ℤ => ((q ^ (2 * c) : Rˣ) : R)) (boxMove f i j) k := by
   apply energy_lt_boxMove _ _ f hij hjk hj hfij
   intro a b hab
-  exact zpow_lt_zpow_right₀ hq (by omega)
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, 2 * (b - a) = (n : ℤ) + 1 := ⟨(2 * (b - a) - 1).toNat, by omega⟩
+  have e : q ^ (2 * b) = q ^ (2 * a) * q ^ ((n : ℤ) + 1) := by
+    rw [← zpow_add, ← hn]; ring_nf
+  have hn1 : ((n : ℤ) + 1) = ((n + 1 : ℕ) : ℤ) := by push_cast; ring
+  show ((q ^ (2 * a) : Rˣ) : R) < ((q ^ (2 * b) : Rˣ) : R)
+  rw [e, hn1, zpow_natCast, Units.val_mul, Units.val_pow_eq_pow_val]
+  have h1 : 1 < (q : R) ^ (n + 1) := one_lt_pow₀ hq (by omega)
+  have hp := unit_zpow_pos q (by linarith) (2 * a)
+  nlinarith
 
 /-! ### 3. The `L` term threshold -/
 
 /-- With attractive scale `w > 0`, `β > 0` and `γ ≤ 0`, the energy
 `E(c, Λ) = −w (β c + (γ/2) Λ)` (`Λ = L(L+1)`) is lower for the diagram with larger content
-whenever `β (c₁ − c₂) > (−γ/2)(Λ₁ − Λ₂)`. -/
+whenever `β (c₁ − c₂) > (−γ/2)(Λ₁ − Λ₂)` (`/2` is `Ring.inverse 2`). -/
 theorem energy_lt_of_threshold (w β γ c₁ c₂ Λ₁ Λ₂ : R) (hw : 0 < w)
-    (hthr : (-γ / 2) * (Λ₁ - Λ₂) < β * (c₁ - c₂)) :
-    -w * (β * c₁ + γ / 2 * Λ₁) < -w * (β * c₂ + γ / 2 * Λ₂) := by
-  have h : 0 < β * (c₁ - c₂) - (-γ / 2) * (Λ₁ - Λ₂) := by linarith
+    (hthr : (-γ * inv 2) * (Λ₁ - Λ₂) < β * (c₁ - c₂)) :
+    -w * (β * c₁ + γ * inv 2 * Λ₁) < -w * (β * c₂ + γ * inv 2 * Λ₂) := by
+  have h : 0 < β * (c₁ - c₂) - (-γ * inv 2) * (Λ₁ - Λ₂) := by linarith
   nlinarith [mul_pos hw h]
 
 end QOU.Nuclear.WignerContentOrdering

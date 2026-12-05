@@ -24,7 +24,9 @@
     "prediction",
     "endomorphism",
     "substrate-parameter",
-    "falsifiability"
+    "falsifiability",
+    "fitted-input",
+    "named-reading"
   ],
   "text": "calibration-inputs.md",
   "provenance": "authored"

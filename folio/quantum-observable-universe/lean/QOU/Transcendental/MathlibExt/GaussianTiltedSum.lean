@@ -29,7 +29,7 @@ import QOU.Transcendental.MathlibExt.GaussianThetaBound
 Whole-line tilted discrete Gaussian sum via completion of the square.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real
 
@@ -106,4 +106,4 @@ theorem tsum_tilted_gaussian_pos {a L : ℝ} (ha : 0 < a) :
     Real.exp_pos _
   linarith
 
-end QOU.MathlibExt
+end MathlibExt

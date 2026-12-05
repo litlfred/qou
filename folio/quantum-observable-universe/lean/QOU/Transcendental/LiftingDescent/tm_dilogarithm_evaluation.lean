@@ -88,7 +88,7 @@ class TmDivisorChartInputs : Prop where
     multiplicative-integral norm evaluates to the q-dilogarithm
     integral at `z_i`.  Needs Yekutieli multiplicative integration
     evaluated for a connection on `E_i`. The corpus has the discrete layer
-    (`QOU.MathlibExt.YekutieliIntegration`), the continuum Stokes theorem
+    (`YekutieliIntegration`), the continuum Stokes theorem
     only as the class `NonAbelianStokes`, and the abstract `∇_q`
     (`CategoricalQConnection.nabla_q`), but no explicit connection on `E_i`
     whose integral is computed. -/

@@ -42,7 +42,7 @@
 
   UPDATE 2026-08-08 — the `Λ` half of that note was stale and is corrected.
   It read "T1-T2, still open — the corpus has `Cl_2` in
-  `ClausenFunctionMathlibFiller` but no `Λ`".  In fact `QOU.Archimedean.Lob`
+  `ClausenFunctionMathlibFiller` but no `Λ`".  In fact `BlochWignerLobachevsky.Lob`
   (`= Cl_2 (2*t)/2`) already existed in `BlochWignerLobachevsky`, and **T1 is now
   done**: `Λ'' = -cot` — the identity this docstring states in prose above and
   whose absence was the stated reason `Λ` could not appear — is proved in
@@ -77,7 +77,7 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+namespace IdealTetrahedronConcavity
 
 open Real
 
@@ -248,4 +248,4 @@ theorem det_eq_one_at_octahedron :
       - (-(Real.cos regularOctahedron.γ / Real.sin regularOctahedron.γ)) ^ 2 = 1 :=
   hessian_det_eq_one regularOctahedron
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity

@@ -74,6 +74,7 @@ SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
 COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
+DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
@@ -120,6 +121,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
+    "deuteron_counit_skein": ("Conditional", DEUTERON_SKEIN, "skein reading wired by owner",
+                              "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 "
+                              "(g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the "
+                              "counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z "
+                              "'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open"),
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
@@ -146,6 +152,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "class BondUsesOneFundamentalPort",
                                     "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
                                     "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+    # 2026-12-05 (user tap "Yes, wire as Conditional", route A): bonds keep the bulk share 1/2 at
+    # every contact, cells keep the production cap (reading R-b). Reading, not derived. Bean qou-h1e0.
+    "binding_contact_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+                               "class BondShareIsContactCount",
+                               "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); "
+                               "flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); "
+                               "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -231,10 +244,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class TritiumMirrorCoulombClosure",
+                                 "class StrongChargeSymmetryK3",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -322,12 +335,10 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                            "conj:decay-energy-scale"],
-    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-            "conj:decay-energy-scale"],
-    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                   "conj:decay-energy-scale"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -339,6 +350,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding"],
     "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
@@ -362,6 +374,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
 }
 
 

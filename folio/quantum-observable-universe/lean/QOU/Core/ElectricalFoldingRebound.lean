@@ -16,7 +16,7 @@ import QOU.Nuclear.IotaOddSaddleOffsetAmphichiral
 # High-Energy Impact $q$-Tetrahedron Folding, Non-Abelian Yekutieli Stokes Cost, and Stiffened Rebound
 
 Closes the topological folding-energy gap in `prop:high-energy-impact-folding-rebound` by deriving
-`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`MathlibExt.YekutieliIntegration`)
+`ΔE_fold` directly from **discrete Non-Abelian Yekutieli Stokes** (`YekutieliIntegration`)
 coupled to **covariant parallel / Kron star–mesh elimination** (`MathlibExt.Electrical.StarMesh`
 and `MathlibExt.Electrical.TopologicalFoldingRebound`), strictly over `[Group G]`, `[CommRing R]`,
 and `[Field K] [LinearOrder K] [IsStrictOrderedRing K]` (`0 sorry`, `0` `ℝ`/`ℂ` imports):
@@ -67,7 +67,7 @@ open Finset
 open scoped Matrix
 open MathlibExt.Electrical
 open QOU.Core.QStep
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 
 /-! ## §1. Primary Geometry: $q$-Tetrahedron Hinge-Fold Over an Edge (`Δ_q³ --e₁₂--> Δ_q²`) -/
 
@@ -351,7 +351,7 @@ theorem unitK4_hinge_anisotropy_tensor {K : Type*}
     hC_par, hwing.2.2.2.2.2.2.2.1⟩
 
 private lemma qinv_pos_of_mul_eq_one {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qinv : K} (hq : q * qinv = 1) (hq_pos : 0 < q) : 0 < qinv := by
   by_contra hle
   push_neg at hle
@@ -970,7 +970,7 @@ def turnaroundDepthSq {K : Type*} [Field K] (ρ E_res : K) : K :=
   2 * E_res / ρ
 
 /-- Squared restoring force at turnaround `F_turn² = 2 ρ E_res` (`0` square roots). -/
-def turnaroundForceSq {K : Type*} [Field K] (ρ E_res : K) : K :=
+def turnaroundForceSq {K : Type*} [CommRing K] (ρ E_res : K) : K :=
   2 * ρ * E_res
 
 /-- **Stiffened rebound wall comparison (`0 < ρ ≤ ρ_fold`, `0 < E_res`).** -/

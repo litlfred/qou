@@ -10,6 +10,9 @@ The compute-integration-watcher I9 audit therefore classifies this
 script as `ok_acknowledged_anchor` rather than as a registry-bypass
 violation.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
@@ -307,17 +310,17 @@ def binding_probe(Z, N, cross_mode, *, m_pp=None, m_pn=None, m_nn=None,
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  2.22452),
-        ("T",    1, 2,  8.481821),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV_5DP),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV_6DP_ALT2),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
         ("6Li",  3, 3, 32.0),
-        ("7Li",  3, 4, 39.244529),
-        ("9Be",  4, 5, 58.1650),
-        ("10B",  5, 5, 64.750),
-        ("12C",  6, 6, 92.161728),
-        ("14N",  7, 7, 104.659),
-        ("16O",  8, 8, 127.619),
+        ("7Li",  3, 4, _NI.AME2020_B_Li7_MEV_6DP),
+        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV_4DP_ALT2),
+        ("10B",  5, 5, _NI.AME2020_B_B10_MEV_3DP),
+        ("12C",  6, 6, _NI.AME2020_B_C12_MEV_6DP),
+        ("14N",  7, 7, _NI.AME2020_B_N14_MEV_3DP),
+        ("16O",  8, 8, _NI.AME2020_B_O16_MEV_3DP),
     ]
 
     print("=" * 116)

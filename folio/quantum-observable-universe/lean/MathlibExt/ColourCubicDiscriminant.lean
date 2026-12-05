@@ -29,7 +29,7 @@ Base ring §7c: `CommRing R` for the sum of squares, `Field K` for the reciproci
 -- Ref: [leitner2026] folio/quantum-observable-universe/mass-theory/hecke-monodromy-step-two.md
 -/
 
-namespace QOU.Mass.ColourCubicDiscriminant
+namespace ColourCubicDiscriminant
 
 section Generic
 
@@ -75,4 +75,4 @@ theorem colourDiscriminant_root_iff_inv {z : K} (hz : z ≠ 0) :
 
 end Field
 
-end QOU.Mass.ColourCubicDiscriminant
+end ColourCubicDiscriminant

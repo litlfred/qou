@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "A scattering theory for automorphic functions",
+    "date": "1974",
+    "publisher": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/SEDP_1973-1974____A21_0.pdf",
+    "sha256": "3bd28ded0ccadc55b4b01c323d5d76be7bf6aea65960e9f40b1b6c0af0c18f46",
+    "bytes": 545015,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/SEDP_1973-1974____A21_0.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "http://www.numdam.org/item?id=SEDP_1973-1974____A21_0"
+    }
+  ]
+}

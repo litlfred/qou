@@ -86,7 +86,7 @@ import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 
 namespace QOU.Knot.MultiTetVolumeConcave
 
-open QOU.Archimedean
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 open QOU.Knot.AngleStructureUniqueness
 
 set_option linter.unusedVariables false

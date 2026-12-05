@@ -40,7 +40,7 @@ Yekutieli, *Central Extensions of Gerbes* (arXiv 0801.0083, held at
 
 universe w
 
-namespace QOU.MathlibExt.StackGerbe
+namespace StackGerbe
 
 open CategoryTheory Opposite
 
@@ -197,4 +197,4 @@ theorem exists_liftAlong_iff :
     exact ⟨liftAlongOfCocycle π hπ P s hG hU hE hEs e he, cocycleSection e,
       liftAlongOfCocycle_section π hπ P s hG hU hE hEs e he⟩
 
-end QOU.MathlibExt.StackGerbe
+end StackGerbe
