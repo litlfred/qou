@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1883,
+      "count": 1882,
       "unit": "open beans"
     }
   },
@@ -15476,14 +15476,14 @@
     {
       "id": "qou-3d49",
       "title": "Prove or refute conj:descended-level-zero (descended mass at jet level 0 only)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-mfx2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T18:18:25Z",
-      "updatedAt": "2026-11-30T18:18:25Z",
+      "updatedAt": "2026-12-04T23:45:00Z",
       "preview": "Demoted from prop:descended-level-zero on 2026-11-30 (owner: \"be honest in paper. if needs to be a conj. make it so\"; F9 card option 1, applied by the M_tower lead). No proof exists: the Lean ref QOU.LiftingDescent.descended_level_zero names the claim as an open Prop (see bean qou-lo1t), and there is no narrative proof. It rests on conj:mass-endomorphism-tower and prf:topological-mass. Task: give ",
       "file": "beans/defs/qou-3d49--prove-or-refute-conjdescended-level-zero-descended.md",
       "page": "qou-3d49/"
@@ -52825,14 +52825,14 @@
     {
       "id": "qou-iyy2",
       "title": "Class-axiomatise or demote prop:mass-tower-coefficient-stratification",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-uisz",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:33:49Z",
-      "updatedAt": "2026-11-29T16:33:49Z",
+      "updatedAt": "2026-12-04T23:45:00Z",
       "preview": "prop:mass-tower-coefficient-stratification is now stated conditional on conj:unified-curvature-rank-mass-formula (added to uses) and no longer claims uniqueness or absence of fitting. Under AGENTS.md 3b it must either carry the conjecture as a Lean class hypothesis (3b-cond) or become a conjecture. Its Lean proves only stratum depth <= 4. Decide and do; check alpha-k-derivation-procedure and chira",
       "file": "beans/defs/qou-iyy2--class-axiomatise-or-demote-propmass-tower-coeffici.md",
       "page": "qou-iyy2/"
@@ -60139,6 +60139,21 @@
       "preview": "## Summary of Changes\n\nSession log closed 2026-10-04 (owner decision 2): open children were reparented to programme epics and prose follow-ups extracted as their own beans. Kept as a record, not deleted.",
       "file": "beans/defs/qou-m2ay--session-canonical-derivation-magnitude-cheat-sheet.md",
       "page": "qou-m2ay/"
+    },
+    {
+      "id": "qou-m2tr",
+      "title": "Are the transient parts of the jet mass integrand traceless? (conj:descended-level-zero)",
+      "status": "todo",
+      "type": "task",
+      "priority": "",
+      "parent": "qou-mfx2",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-04T23:45:00Z",
+      "updatedAt": "2026-12-04T23:45:00Z",
+      "preview": "After qou-3d49 (PR #11621, Carl's card 2026-12-04 23:31Z \"Telescoping + named conj\"), conj:descended-level-zero states exactly: tr((1−τ̂_n) α^(n+1)) = 0 for every n. Task: compute the transient traces of the actual jet integrand α^(n) (needs the jet-level integrands of def:mass-identity), prove or refute. Also open: lem:descent step 2 (connection restriction) for noncommutative A, which prop:desce",
+      "file": "beans/defs/qou-m2tr--are-the-transient-parts-of-the-jet-mass-integrand-traceless.md",
+      "page": "qou-m2tr/"
     },
     {
       "id": "qou-m3ad",
@@ -101461,14 +101476,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 26,
-        "total": 905,
-        "closed": 325,
+        "total": 906,
+        "closed": 326,
         "open": 580,
         "inProgress": 21,
         "todo": 559,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.35911602209944754,
+        "share": 0.3598233995584989,
         "page": "qou-10v9/"
       },
       {
@@ -101494,13 +101509,13 @@
         "status": "todo",
         "epics": 10,
         "total": 573,
-        "closed": 366,
-        "open": 207,
+        "closed": 367,
+        "open": 206,
         "inProgress": 1,
-        "todo": 206,
+        "todo": 205,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6387434554973822,
+        "share": 0.6404886561954625,
         "page": "qou-lpep/"
       },
       {
@@ -101509,14 +101524,14 @@
         "file": "beans/defs/qou-mfx1--milestone-fix-the-mass-formula.md",
         "status": "in-progress",
         "epics": 2,
-        "total": 23,
-        "closed": 7,
+        "total": 24,
+        "closed": 8,
         "open": 16,
         "inProgress": 2,
         "todo": 14,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.30434782608695654,
+        "share": 0.3333333333333333,
         "page": "qou-mfx1/"
       },
       {
@@ -101633,8 +101648,8 @@
       }
     ],
     "orphanOpen": 48,
-    "openTotal": 1883,
-    "coveredOpen": 1825,
+    "openTotal": 1882,
+    "coveredOpen": 1824,
     "duplicateIds": 0
   }
 }
