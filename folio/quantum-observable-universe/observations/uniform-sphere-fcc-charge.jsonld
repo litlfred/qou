@@ -12,11 +12,13 @@
   ],
   "label": "conj:uniform-sphere-fcc-charge",
   "kind": "conjecture",
-  "title": "Uniform-sphere nuclear charge at the FCC site volume",
+  "title": "Uniform-sphere charge on the FCC cell volume",
   "tags": [
-    "nuclear-coulomb"
+    "coulomb",
+    "nuclear-radius",
+    "fcc"
   ],
-  "leanRef": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
   "text": "uniform-sphere-fcc-charge.md",
   "provenance": "authored"
 }

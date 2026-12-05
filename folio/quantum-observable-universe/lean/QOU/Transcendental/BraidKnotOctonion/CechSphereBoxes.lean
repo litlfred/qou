@@ -29,7 +29,7 @@ hemisphere cover to them keeps `H²`.
 Bean `qou-skn4`.
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
@@ -226,4 +226,4 @@ theorem hemi_core_bijective {G : Type} [TopologicalSpace G] [CommGroup G] [IsTop
     exact (n4_iff _ _ _ _ _).2 ⟨vpt m, vpt_mem_core (ne _ h1), vpt_mem_core (ne _ h2),
       vpt_mem_core (ne _ h3), vpt_mem_core (ne _ h4)⟩
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

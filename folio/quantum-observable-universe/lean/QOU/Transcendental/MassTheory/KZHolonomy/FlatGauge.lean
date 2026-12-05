@@ -25,7 +25,7 @@ theory and the corpus's flat transport; no analytic input beyond `IsFlatOn` is u
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Metric _root_.MathlibExt
 
@@ -121,4 +121,4 @@ theorem hasFDerivAt_flatGauge
   simp [radialTransport_self_of_mem hD h₁ y, radialTransport_self_of_mem hD h₂ y, gy]
   abel
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

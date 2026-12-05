@@ -56,46 +56,58 @@ pub enum PinMode {
 
 /// Authoritative CODATA-2022 and PDG-2024 calibration + validation constants (exact digit strings).
 pub mod codata_pdg {
+    //! CODATA and AME values come from `qou-constants` (generated from the KG library entries
+    //! `library/codata-*` and `library/ame-2020`); only PDG values, which have no KG dataset
+    //! yet, are still typed here (issue #11247).
+
+    /// The uncertainty string of a measured value (`"0"` for an exact one).
+    const fn sigma(c: qou_constants::CodataValue) -> &'static str {
+        match c.sigma {
+            Some(s) => s,
+            None => "0",
+        }
+    }
+
     // Three admissible calibration inputs (CAL-1 m_e, CAL-2 m_p/m_e <-> q_0, CAL-3 m_{pi+-})
-    pub const M_E_MEV: &str = "0.51099895069";
-    pub const M_E_SIGMA_MEV: &str = "0.00000000016";
+    pub const M_E_MEV: &str = qou_constants::codata::M_E_MEV.value;
+    pub const M_E_SIGMA_MEV: &str = sigma(qou_constants::codata::M_E_MEV);
 
-    pub const MASS_RATIO_P_E: &str = "1836.152673426";
-    pub const MASS_RATIO_P_E_SIGMA: &str = "0.000000032";
+    pub const MASS_RATIO_P_E: &str = qou_constants::codata::MP_OVER_ME.value;
+    pub const MASS_RATIO_P_E_SIGMA: &str = sigma(qou_constants::codata::MP_OVER_ME);
 
-    pub const M_PI_PM_MEV: &str = "139.57039";
-    pub const M_PI_PM_SIGMA_MEV: &str = "0.00018";
+    pub const M_PI_PM_MEV: &str = qou_constants::pdg2024::M_PI_PM_MEV.value;
+    pub const M_PI_PM_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_PI_PM_MEV);
 
     // External comparison targets ONLY (never upstream model inputs)
-    pub const MASS_RATIO_MU_E: &str = "206.7682827";
-    pub const MASS_RATIO_MU_E_SIGMA: &str = "0.0000046";
-    pub const M_MU_SIGMA_MEV: &str = "0.0000023";
+    pub const MASS_RATIO_MU_E: &str = qou_constants::codata::MMU_OVER_ME.value;
+    pub const MASS_RATIO_MU_E_SIGMA: &str = sigma(qou_constants::codata::MMU_OVER_ME);
+    pub const M_MU_SIGMA_MEV: &str = sigma(qou_constants::codata::M_MU_MEV);
 
-    pub const M_P_EXP_MEV: &str = "938.27208943";
-    pub const M_P_EXP_SIGMA_MEV: &str = "0.00000029";
+    pub const M_P_EXP_MEV: &str = qou_constants::codata::M_P_MEV.value;
+    pub const M_P_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_P_MEV);
 
-    pub const M_N_EXP_MEV: &str = "939.56542194";
-    pub const M_N_EXP_SIGMA_MEV: &str = "0.00000048";
+    pub const M_N_EXP_MEV: &str = qou_constants::codata::M_N_MEV.value;
+    pub const M_N_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_N_MEV);
 
-    pub const DELTA_M_NP_EXP_MEV: &str = "1.29333251";
-    pub const DELTA_M_NP_EXP_SIGMA_MEV: &str = "0.00000038";
+    pub const DELTA_M_NP_EXP_MEV: &str = qou_constants::codata::M_N_MINUS_M_P_MEV.value;
+    pub const DELTA_M_NP_EXP_SIGMA_MEV: &str = sigma(qou_constants::codata::M_N_MINUS_M_P_MEV);
 
-    pub const M_TAU_OVER_M_E_CODATA22: &str = "3477.23";
-    pub const M_TAU_OVER_M_E_CODATA22_SIGMA: &str = "0.23";
-    pub const M_TAU_PDG24_MEV: &str = "1776.93";
-    pub const M_TAU_PDG24_SIGMA_MEV: &str = "0.09";
+    pub const M_TAU_OVER_M_E_CODATA22: &str = qou_constants::codata2022::MTAU_OVER_ME.value;
+    pub const M_TAU_OVER_M_E_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::MTAU_OVER_ME);
+    pub const M_TAU_PDG24_MEV: &str = qou_constants::pdg2024::M_TAU_MEV.value;
+    pub const M_TAU_PDG24_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_TAU_MEV);
 
-    pub const M_K_PM_EXP_MEV: &str = "493.677";
-    pub const M_K_PM_EXP_SIGMA_MEV: &str = "0.013";
+    pub const M_K_PM_EXP_MEV: &str = qou_constants::pdg2024::M_K_PM_MEV.value;
+    pub const M_K_PM_EXP_SIGMA_MEV: &str = sigma(qou_constants::pdg2024::M_K_PM_MEV);
 
-    pub const ALPHA_EM_INV_CODATA22: &str = "137.035999177";
-    pub const ALPHA_EM_INV_CODATA22_SIGMA: &str = "0.000000021";
+    pub const ALPHA_EM_INV_CODATA22: &str = qou_constants::codata2022::ALPHA_INV.value;
+    pub const ALPHA_EM_INV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::ALPHA_INV);
 
-    pub const RYDBERG_HC_EV_CODATA22: &str = "13.605693122990";
-    pub const RYDBERG_HC_EV_CODATA22_SIGMA: &str = "0.000000000015";
+    pub const RYDBERG_HC_EV_CODATA22: &str = qou_constants::codata2022::RYDBERG_HC_EV.value;
+    pub const RYDBERG_HC_EV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::RYDBERG_HC_EV);
 
-    pub const RYDBERG_M_INV_CODATA22: &str = "10973731.568157";
-    pub const RYDBERG_M_INV_CODATA22_SIGMA: &str = "0.000012";
+    pub const RYDBERG_M_INV_CODATA22: &str = qou_constants::codata2022::RYDBERG_M_INV.value;
+    pub const RYDBERG_M_INV_CODATA22_SIGMA: &str = sigma(qou_constants::codata2022::RYDBERG_M_INV);
 
     // Exact 2019 SI definitions for h/e and hc:
     // h = 6.62607015e-34 J*s = 662607015e-42 J*s, e = 1.602176634e-19 C = 1602176634e-28 C
@@ -107,24 +119,24 @@ pub mod codata_pdg {
     pub const FERMI_GF_GEV_INV2: &str = "0.000011663788";
     pub const FERMI_GF_SIGMA_GEV_INV2: &str = "0.000000000006";
     // Note: master_atlas_jacobian_80dps.py reads NIST CODATA-2022 `Fermi coupling constant` = 1.1663787e-5 +- 6e-12
-    pub const FERMI_GF_NIST22_GEV_INV2: &str = "0.000011663787";
-    pub const FERMI_GF_NIST22_SIGMA_GEV_INV2: &str = "0.000000000006";
+    pub const FERMI_GF_NIST22_GEV_INV2: &str = qou_constants::codata2022::FERMI_GF_GEV_INV2.value;
+    pub const FERMI_GF_NIST22_SIGMA_GEV_INV2: &str = sigma(qou_constants::codata2022::FERMI_GF_GEV_INV2);
 
-    pub const PDG_MW_GEV: &str = "80.3692";
-    pub const PDG_MW_SIGMA_GEV: &str = "0.0133";
-    pub const PDG_MZ_GEV: &str = "91.1876";
-    pub const PDG_MZ_SIGMA_GEV: &str = "0.0021";
-    pub const PDG_MH_GEV: &str = "125.20";
-    pub const PDG_MH_SIGMA_GEV: &str = "0.11";
-    pub const PDG_GAMMA_Z_GEV: &str = "2.4955";
-    pub const PDG_GAMMA_Z_SIGMA_GEV: &str = "0.0023";
+    pub const PDG_MW_GEV: &str = qou_constants::pdg2024::M_W_GEV.value;
+    pub const PDG_MW_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_W_GEV);
+    pub const PDG_MZ_GEV: &str = qou_constants::pdg2024::M_Z_GEV.value;
+    pub const PDG_MZ_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_Z_GEV);
+    pub const PDG_MH_GEV: &str = qou_constants::pdg2024::M_H_GEV.value;
+    pub const PDG_MH_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::M_H_GEV);
+    pub const PDG_GAMMA_Z_GEV: &str = qou_constants::pdg2024::GAMMA_Z_GEV.value;
+    pub const PDG_GAMMA_Z_SIGMA_GEV: &str = sigma(qou_constants::pdg2024::GAMMA_Z_GEV);
     pub const PDG_SIN2_THETA_W_MZ: &str = "0.23122";
     pub const PDG_SIN2_THETA_W_MZ_SIGMA: &str = "0.00004";
-    pub const PDG_TAU_N_S: &str = "878.4";
-    pub const PDG_TAU_N_SIGMA_S: &str = "0.5";
+    pub const PDG_TAU_N_S: &str = qou_constants::pdg2024::TAU_N_S.value;
+    pub const PDG_TAU_N_SIGMA_S: &str = sigma(qou_constants::pdg2024::TAU_N_S);
 
-    pub const B_HE4_AME20_MEV: &str = "28.2956624";
-    pub const B_HE4_AME20_SIGMA_MEV: &str = "0.0000008";
+    pub const B_HE4_AME20_MEV: &str = qou_constants::ame2020::B_4HE_MEV.value;
+    pub const B_HE4_AME20_SIGMA_MEV: &str = sigma(qou_constants::ame2020::B_4HE_MEV);
 }
 
 /// Dimensionless Borromean factor `F_Bor(q) = |tr_M(\beta_Bor, q)| [3]_q! / q^3`.

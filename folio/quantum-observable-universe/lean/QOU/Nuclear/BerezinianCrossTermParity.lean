@@ -46,6 +46,7 @@ disjoin. No `c_k` value; nothing wired; no dependency on PR #4140's unmerged
 import QOU.Nuclear.BerezinianSelfAdjointCrossTerm
 
 namespace QOU.QBeta.BerezinianCrossTermParity
+open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R] (σ : R →+* R)
 

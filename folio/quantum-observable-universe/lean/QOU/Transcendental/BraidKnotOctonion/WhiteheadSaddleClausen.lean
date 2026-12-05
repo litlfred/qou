@@ -2,8 +2,8 @@
   Whitehead VC — the saddle-VALUE identity (Clausen), toward discharging the
   `hsaddle` input of `whitehead_vc_of_saddle_value` (bean qou-dw20 / qou-t2sc).
 
-  The saddle sits at `(t*, x*) = (1/2, 1/4)` (validated numerically in
-  `computations/whitehead_saddle.py`).  The continuum saddle value is the
+  The saddle sits at `(t*, x*) = (1/2, 1/4)`, exactly: the critical equation
+  pins `y = π/4` (`WhiteheadChainVolume.whiteheadFunctional_le`).  The continuum saddle value is the
   integral
 
     V = 2π ∫_0^{1/2} [ log 2 + 2 log sin(π(u+1/4)) − log sin(π u) ] du.
@@ -17,6 +17,8 @@
   remaining brick.
 
   Archimedean (ℝ).  -- Ref: [vanderveen2008] arXiv:math/0611181
+
+Archimedean step: T2 `whiteheadS_explicit_saddle_tendsto` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 /-

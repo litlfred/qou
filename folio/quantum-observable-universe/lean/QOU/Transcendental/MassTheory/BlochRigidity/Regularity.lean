@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.MassTheory.BlochRigidity.Algebra
-
+import QOU.Core.RegularityAlgebra
 
 /-!
 # Bloch–Suslin rigidity: analytic proposition R (regularity)
@@ -143,11 +143,6 @@ theorem contDiffOn_integral_kernel {φ : ℂ → ℝ} {U k s : Set ℂ} (hk : Is
   · simp [Set.indicator_of_mem ht, mul_comm]
   · simp [Set.indicator_of_notMem ht, hKs p hp t ht]
 
-theorem contDiff_normSq {n : ℕ∞} : ContDiff ℝ n (fun z : ℂ => Complex.normSq z) := by
-  have hr : ContDiff ℝ n (fun z : ℂ => z.re) := Complex.reCLM.contDiff
-  have hi : ContDiff ℝ n (fun z : ℂ => z.im) := Complex.imCLM.contDiff
-  simpa [Complex.normSq_apply] using (hr.mul hr).add (hi.mul hi)
-
 /-- A continuous-on-`Y` integrand that vanishes off a compact `Y` is integrable. -/
 theorem integrable_of_vanish {F : ℂ → ℝ} {Y : Set ℂ} (hY : IsCompact Y)
     (hF : ContinuousOn F Y) (h0 : ∀ y ∉ Y, F y = 0) : Integrable F := by
@@ -179,10 +174,6 @@ theorem contDiff_invKernel {ψ : ℂ → ℝ} {M : ℝ} (hM : 0 < M) (hψ : Cont
       simp [hψ0 _ this]
   · have hi : ContDiffAt ℝ (⊤ : ℕ∞) (fun w : ℂ => w⁻¹) w := contDiffAt_inv ℝ hw
     exact ((contDiff_normSq.contDiffAt.comp w hi).pow 2).mul (hψ.contDiffAt.comp w hi)
-
-/-- Membership in `{0,1}ᶜ`. -/
-theorem mem_U {z : ℂ} : z ∈ ({0, 1}ᶜ : Set ℂ) ↔ z ≠ 0 ∧ z ≠ 1 := by
-  simp [Set.mem_compl_iff, Set.mem_insert_iff, not_or]
 
 /-- **Regularity core.** Let `φ` be continuous on `{0,1}ᶜ`, inversion-odd and satisfying
 the five-term relation.  Let `X, Y` be compact, with `X, Y ⊆ {0,1}ᶜ` and `X ∩ Y = ∅`, let

@@ -27,7 +27,7 @@ and the first lets the contour integral be taken term by term.
 open scoped Real
 open MeasureTheory Filter Set Topology MeromorphicOn
 
-namespace QOU.Mathlib
+namespace CircleIntegralFinsetSum
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
@@ -152,7 +152,7 @@ theorem exists_finset_factorisation {V K : Set ℂ} (hV : IsOpen V)
   have hmV : MeromorphicOn f V := hfV.meromorphicOn
   -- finitely many zeros, because `K` is compact
   have hfinite : (divisor f V).support.Finite :=
-    QOU.Mathlib.divisor_support_finite_of_subset hf.meromorphicOn hK hVK
+    CircleIntegralFinsetSum.divisor_support_finite_of_subset hf.meromorphicOn hK hVK
   obtain ⟨g, hg, hgne, hEq⟩ := hmV.extract_zeros_poles hord hfinite
   -- the divisor is `≥ 0` because `f` is analytic
   have hDnn : ∀ x, 0 ≤ (divisor f V) x := fun x => hfV.divisor_nonneg x
@@ -170,8 +170,8 @@ theorem exists_finset_factorisation {V K : Set ℂ} (hV : IsOpen V)
     exact fun a ha =>
       (divisor f V).supportWithinDomain ((Set.Finite.mem_toFinset hfinite).1 ha)
   -- upgrade the codiscrete equality to genuine equality
-  haveI : NeBot (codiscreteWithin V) := QOU.Mathlib.codiscreteWithin_neBot hV hVne
-  refine QOU.Mathlib.eqOn_of_eventuallyEq_codiscreteWithin hfV ?_ hVconn ?_
+  haveI : NeBot (codiscreteWithin V) := CircleIntegralFinsetSum.codiscreteWithin_neBot hV hVne
+  refine CircleIntegralFinsetSum.eqOn_of_eventuallyEq_codiscreteWithin hfV ?_ hVconn ?_
   · -- the right-hand side is analytic on `V`
     have : AnalyticOnNhd ℂ (fun z : ℂ => ∏ a ∈ hfinite.toFinset, (z - a) ^ (((divisor f V) a).toNat)) V := by
       refine Finset.analyticOnNhd_fun_prod _ (fun a _ => ?_)
@@ -224,4 +224,4 @@ theorem analyticOrderAt_eq_of_finset_factorisation {V : Set ℂ} (hV : IsOpen V)
 
 end Factorisation
 
-end QOU.Mathlib
+end CircleIntegralFinsetSum

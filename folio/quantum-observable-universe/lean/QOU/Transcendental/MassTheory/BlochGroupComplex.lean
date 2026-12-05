@@ -2,6 +2,7 @@ import QOU.MassTheory.ThreeSubstantiveMathlibFillers
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import QOU.Core.BlochWignerArgumentAlgebra
 
 /-!
 # The pre-Bloch group of `ℂ` and the Bloch–Wigner regulator
@@ -95,23 +96,11 @@ def pentagonSubgroup : AddSubgroup (PreBlochGroup ℂ) :=
 `instance`, so that no `[HasPentagonRelation ℂ]` hypothesis resolves to it silently. -/
 def pentagonRelationComplex : HasPentagonRelation ℂ := ⟨pentagonSubgroup⟩
 
-/-- For admissible `(x, y)`, none of the five arguments is `0` or `1`. -/
-theorem fiveArgs_admissible {x y : ℂ} (h : Admissible x y) :
-    (y / x ≠ 0 ∧ y / x ≠ 1) ∧
-      ((1 - x⁻¹) / (1 - y⁻¹) ≠ 0 ∧ (1 - x⁻¹) / (1 - y⁻¹) ≠ 1) ∧
-      ((1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1) := by
-  obtain ⟨hx0, hx1, hy0, hy1, hxy⟩ := h
-  have hx1' : 1 - x ≠ 0 := sub_ne_zero.2 (Ne.symm hx1)
-  have hy1' : 1 - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  have hxi : 1 - x⁻¹ ≠ 0 := sub_ne_zero.2 (fun h => hx1 (inv_eq_one.1 h.symm))
-  have hyi : 1 - y⁻¹ ≠ 0 := sub_ne_zero.2 (fun h => hy1 (inv_eq_one.1 h.symm))
-  refine ⟨⟨div_ne_zero hy0 hx0, fun h => hxy ?_⟩, ⟨div_ne_zero hxi hyi, fun h => hxy ?_⟩,
-    ⟨div_ne_zero hx1' hy1', fun h => hxy ?_⟩⟩
-  · exact ((div_eq_one_iff_eq hx0).1 h).symm
-  · have := (div_eq_one_iff_eq hyi).1 h
-    exact inv_injective (by linear_combination -this)
-  · have := (div_eq_one_iff_eq hy1').1 h
-    linear_combination -this
+/-! For admissible `(x, y)`, none of the five arguments is `0` or `1`: this is
+`fiveArgs_admissible` of `QOU.Core.BlochWignerArgumentAlgebra` (over a nontrivial
+commutative ring, inverses by `Ring.inverse`; its hypothesis is `Admissible x y` read as
+five units), kept here by `export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (fiveArgs_admissible)
 
 /-! ## Five-term solutions induce maps on `P(ℂ)` -/
 
@@ -133,8 +122,11 @@ theorem pentagonSubgroup_le_ker {f : ℂ → ℝ} (hf : FiveTermSolution f) :
     pentagonSubgroup ≤ (liftFun f).ker := by
   refine (AddSubgroup.closure_le _).2 ?_
   rintro r ⟨x, y, h, rfl⟩
-  obtain ⟨⟨a0, a1⟩, ⟨b0, b1⟩, ⟨c0, c1⟩⟩ := fiveArgs_admissible h
-  obtain ⟨hx0, hx1, hy0, hy1, -⟩ := id h
+  obtain ⟨hx0, hx1, hy0, hy1, hxy⟩ := id h
+  obtain ⟨⟨a0, a1⟩, ⟨b0, b1⟩, ⟨c0, c1⟩⟩ := fiveArgs_admissible ⟨hx0.isUnit,
+    (sub_ne_zero.2 (Ne.symm hx1)).isUnit, hy0.isUnit, (sub_ne_zero.2 (Ne.symm hy1)).isUnit,
+    (sub_ne_zero.2 hxy).isUnit⟩
+  simp only [Ring.inverse_eq_inv, ← div_eq_mul_inv] at a0 a1 b0 b1 c0 c1
   simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, fiveRel, map_add, map_sub,
     liftFun_gen f hx0 hx1, liftFun_gen f hy0 hy1, liftFun_gen f a0 a1,
     liftFun_gen f b0 b1, liftFun_gen f c0 c1]
@@ -207,24 +199,9 @@ theorem deltaL_fiveTerm (ℓ : ℝ →+ ℝ) : FiveTermSolution (deltaL ℓ) := 
 
 /-! ## `log 2` and `log 3` are linearly independent over `ℚ` -/
 
-/-- `2^a 3^b = 2^c 3^d` in `ℕ` forces `a = c` and `b = d`. -/
-private theorem two_three_pow_inj {a b c d : ℕ} (h : 2 ^ a * 3 ^ b = 2 ^ c * 3 ^ d) :
-    a = c ∧ b = d := by
-  have h2 : ∀ m n : ℕ, padicValNat 2 (2 ^ m * 3 ^ n) = m := by
-    intro m n
-    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-    rw [padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd, add_zero]
-    intro hd
-    exact absurd ((Nat.Prime.dvd_of_dvd_pow Nat.prime_two hd)) (by norm_num)
-  have h3 : ∀ m n : ℕ, padicValNat 3 (2 ^ m * 3 ^ n) = n := by
-    intro m n
-    have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    rw [padicValNat.mul (by positivity) (by positivity), padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd, zero_add]
-    intro hd
-    exact absurd ((Nat.Prime.dvd_of_dvd_pow Nat.prime_three hd)) (by norm_num)
-  exact ⟨by rw [← h2 a b, h, h2], by rw [← h3 a b, h, h3]⟩
+/-! `2^a 3^b = 2^c 3^d` in `ℕ` forces `a = c` and `b = d`: `two_three_pow_inj` of
+`QOU.Core.BlochWignerArgumentAlgebra`, kept here by `export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (two_three_pow_inj)
 
 /-- An integer relation `m log 2 + n log 3 = 0` is trivial. -/
 private theorem int_rel_log_two_three {m n : ℤ}

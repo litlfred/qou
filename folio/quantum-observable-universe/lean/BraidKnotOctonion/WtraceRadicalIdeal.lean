@@ -62,7 +62,7 @@ restatement `QOU.SchurWeyl.TraceQuotGeneric` takes only `hq0` and `hq2`.
 
 namespace QOU.SchurWeyl.WtraceRadicalIdeal
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalTwoRow
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 

@@ -1,4 +1,5 @@
 import QOU.Transcendental.Observations.QCltMarkovJonesPositivity
+import QOU.Core.LagrangeSpectralWeight
 
 /-!
 # The law of `S_n` in `TL_{n+1}(δ)` is the spin-chain law, at the Jones parameter
@@ -48,18 +49,18 @@ open QOU.Observations.QCltMarkovSecondMoment QOU.Observations.QCltMarkovSpectral
 open QOU.Observations.QCltMarkovJonesSymmetric QOU.Observations.QCltMarkovJonesPositivity
 open QOU.Observations.QCltMarkovCumulantsGeneral QOU.Observations.QCltBerryEsseenCited
 open QOU.Observations.QCltMarkovCumulantBound
+open QOU.Core.LagrangeSpectralWeight (specWeight_eq_zero_of_not_mem specWeight_indep)
+
+/-! The Lagrange-projector lemmas are algebraic (any field) and live in
+`QOU.Core.LagrangeSpectralWeight`; they are re-exported here under their old names. -/
+export QOU.Core.LagrangeSpectralWeight (specWeight_algHom basis_self basis_ne
+  aeval_basis_eq_zero aeval_basis_eq)
 
 /-! ## 1. Generic facts about spectral laws -/
 
 section Generic
 
 variable {A : Type*} [Ring A] [Algebra ℝ A] (φ : A →ₗ[ℝ] ℝ)
-
-/-- Spectral weights transport along an algebra map intertwining the functionals. -/
-theorem specWeight_algHom {B : Type*} [Ring B] [Algebra ℝ B] (ρ : A →ₐ[ℝ] B) (ψ : B →ₗ[ℝ] ℝ)
-    (hφ : ∀ x, φ x = ψ (ρ x)) (s : A) (Λ : Finset ℝ) (l : ℝ) :
-    specWeight φ s Λ l = specWeight ψ (ρ s) Λ l := by
-  rw [specWeight, specWeight, hφ, aeval_algHom_apply]
 
 /-- **Spectral laws transport along an algebra map intertwining the functionals.** -/
 theorem specMeasure_algHom {B : Type*} [Ring B] [Algebra ℝ B] (ρ : A →ₐ[ℝ] B)
@@ -68,47 +69,9 @@ theorem specMeasure_algHom {B : Type*} [Ring B] [Algebra ℝ B] (ρ : A →ₐ[�
   unfold specMeasure
   congr 1
   funext l
-  exact specWeight_algHom φ ρ ψ hφ s Λ l
+  exact QOU.Core.LagrangeSpectralWeight.specWeight_algHom φ ρ ψ hφ s Λ l
 
 variable {s : A} {Λ₁ Λ₂ : Finset ℝ}
-
-theorem basis_self {Λ : Finset ℝ} {l : ℝ} (hl : l ∈ Λ) : (Lagrange.basis Λ id l).eval l = 1 :=
-  Lagrange.eval_basis_self (v := id) (Set.injOn_id _) hl
-
-theorem basis_ne {Λ : Finset ℝ} {l m : ℝ} (hm : m ∈ Λ) (hml : m ≠ l) :
-    (Lagrange.basis Λ id l).eval m = 0 :=
-  Lagrange.eval_basis_of_ne (v := id) (Ne.symm hml) hm
-
-omit φ in
-/-- If `Λ₁` and `Λ₂` both annihilate `s`, the projector of `λ ∈ Λ₁ \ Λ₂` vanishes:
-`0 = P_λ · nodal_{Λ₂}(s) = nodal_{Λ₂}(λ) P_λ` with `nodal_{Λ₂}(λ) ≠ 0`. -/
-theorem aeval_basis_eq_zero (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
-    (h₂ : aeval s (Lagrange.nodal Λ₂ id) = 0) {l : ℝ} (hl : l ∈ Λ₁) (hl2 : l ∉ Λ₂) :
-    aeval s (Lagrange.basis Λ₁ id l) = 0 := by
-  have h := aeval_eq_sum h₁ (Lagrange.basis Λ₁ id l * Lagrange.nodal Λ₂ id)
-  rw [map_mul, h₂, mul_zero, sum_eq_single l] at h
-  · rw [eval_mul, basis_self hl, one_mul] at h
-    have hne : (Lagrange.nodal Λ₂ id).eval l ≠ 0 := by
-      rw [Lagrange.eval_nodal]
-      exact prod_ne_zero_iff.2 fun m hm => sub_ne_zero.2 fun h => hl2 (by simpa [h] using hm)
-    exact (smul_eq_zero.1 h.symm).resolve_left hne
-  · intro b hb hbl
-    rw [eval_mul, basis_ne hb hbl, zero_mul, zero_smul]
-  · intro h'; exact absurd hl h'
-
-omit φ in
-/-- If `Λ₁` and `Λ₂` both annihilate `s`, the projector of `λ ∈ Λ₁ ∩ Λ₂` is the same for
-both. -/
-theorem aeval_basis_eq (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
-    (h₂ : aeval s (Lagrange.nodal Λ₂ id) = 0) {l : ℝ} (hl1 : l ∈ Λ₁) (hl2 : l ∈ Λ₂) :
-    aeval s (Lagrange.basis Λ₁ id l) = aeval s (Lagrange.basis Λ₂ id l) := by
-  rw [aeval_eq_sum h₂ (Lagrange.basis Λ₁ id l), sum_eq_single l]
-  · rw [basis_self hl1, one_smul]
-  · intro m hm hml
-    by_cases hm1 : m ∈ Λ₁
-    · rw [basis_ne hm1 hml, zero_smul]
-    · rw [aeval_basis_eq_zero h₂ h₁ hm hm1, smul_zero]
-  · intro h; exact absurd hl2 h
 
 theorem specMeasure_eq_inter (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
     (h₂ : aeval s (Lagrange.nodal Λ₂ id) = 0) :
@@ -117,7 +80,7 @@ theorem specMeasure_eq_inter (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
   rw [specMeasure, atomic]
   refine (sum_subset inter_subset_left fun l hl hn => ?_).symm
   have h2 : l ∉ Λ₂ := fun h => hn (mem_inter.2 ⟨hl, h⟩)
-  rw [specWeight, aeval_basis_eq_zero h₁ h₂ hl h2, map_zero, ENNReal.ofReal_zero, zero_smul]
+  rw [specWeight_eq_zero_of_not_mem φ h₁ h₂ hl h2, ENNReal.ofReal_zero, zero_smul]
 
 /-- **The spectral law does not depend on the annihilating set.** -/
 theorem specMeasure_indep (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
@@ -125,7 +88,7 @@ theorem specMeasure_indep (h₁ : aeval s (Lagrange.nodal Λ₁ id) = 0)
   rw [specMeasure_eq_inter φ h₁ h₂, specMeasure_eq_inter φ h₂ h₁, inter_comm]
   refine sum_congr rfl fun l hl => ?_
   rw [mem_inter] at hl
-  rw [specWeight, specWeight, aeval_basis_eq h₂ h₁ hl.1 hl.2]
+  rw [specWeight_indep φ h₂ h₁ hl.1 hl.2]
 
 end Generic
 
