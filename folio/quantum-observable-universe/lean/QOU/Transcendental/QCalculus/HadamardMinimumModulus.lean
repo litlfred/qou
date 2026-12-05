@@ -38,7 +38,7 @@ the exclusion set chosen so that no Cartan/Boutroux lemma is needed.
   inside, and the result is `‖exp(g z)‖ ≤ A' exp(C' ‖z‖^τ)` for every `τ > σ`.
   `exists_polynomial_of_eq_exp_mul_canonicalProduct` then applies the repository's
   Borel–Carathéodory transfer and generalised Liouville
-  (`QOU.Mathlib.HadamardZeroFree.exists_norm_le_of_norm_exp_le`,
+  (`HadamardZeroFree.exists_norm_le_of_norm_exp_le`,
   `exists_polynomial_of_norm_le`) for every `τ > ρ`, and concludes `natDegree ≤ ⌊ρ⌋₊`
   by density. For integer `ρ` no finite-type hypothesis is needed: degree `≤ τ` for every
   `τ > ρ` already forces degree `≤ ρ`.
@@ -50,11 +50,11 @@ the exclusion set chosen so that no Cartan/Boutroux lemma is needed.
   that `f / P` is entire and zero-free, so that `g` exists. Those are the other halves of
   Hadamard's theorem; the theorem here takes the factorisation `f = exp(g) · P` and the
   summability of `‖aₙ‖^{-σ}` (`σ > ρ`) as hypotheses. The summability hypothesis is the
-  conclusion of `QOU.Mathlib.ExponentOfConvergence` stated for a divisor, not yet for an
+  conclusion of `ExponentOfConvergence` stated for a divisor, not yet for an
   enumeration; that bridge is not built here.
 * Finitely many zeros (a polynomial factor) is not covered: `a` is an infinite sequence.
   A finite zero set can be padded only by changing `P`, which this file does not do.
-* The class `HasHadamardFactorization` in `QOU.Mathlib.HadamardFactorization` is not
+* The class `HasHadamardFactorization` in `HadamardFactorization` is not
   discharged by this file.
   (Update 2026-11-20: `QOU.Mathlib.HadamardAssembly` generalises this argument to any
   countable index, finite or empty, and instantiates the class.)
@@ -65,9 +65,9 @@ the exclusion set chosen so that no Cartan/Boutroux lemma is needed.
 
 namespace QOU.Mathlib.HadamardMinimumModulus
 
-open QOU.Mathlib.HadamardFactorization
+open HadamardFactorization
 open QOU.Mathlib.CanonicalProductGrowth
-open QOU.Mathlib.WeierstrassFactorEstimate (expSum)
+open WeierstrassFactorEstimate (expSum)
 
 /-! ## (A) Lower bounds for one primary factor -/
 
@@ -503,8 +503,8 @@ theorem exists_polynomial_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a 
     obtain ⟨A', C', hA', hC', hb⟩ := norm_exp_le_of_eq_exp_mul_canonicalProduct p hg ha hσ0
       (le_trans hpρ hσρ.le) hσp (hs σ hσρ) hτ.le hστ hC hbound hfac
     have hτ0 : 0 ≤ τ := by linarith
-    obtain ⟨K, hK⟩ := QOU.Mathlib.HadamardZeroFree.exists_norm_le_of_norm_exp_le hg hτ0 hC' hA' hb
-    exact QOU.Mathlib.HadamardZeroFree.exists_polynomial_of_norm_le hg hτ0 hK
+    obtain ⟨K, hK⟩ := HadamardZeroFree.exists_norm_le_of_norm_exp_le hg hτ0 hC' hA' hb
+    exact HadamardZeroFree.exists_polynomial_of_norm_le hg hτ0 hK
   obtain ⟨Q, -, hQ⟩ := key (ρ + 1) (by linarith)
   refine ⟨Q, ?_, hQ⟩
   have hdeg : (Q.natDegree : ℝ) ≤ ρ := by

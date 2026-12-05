@@ -68,7 +68,7 @@ open scoped Matrix
 open QOU.QBeta.C1Poles
 open QOU.QBeta.C1Series
 open QOU.QBeta.C1ConnectionAlgebra
-open QOU.Mathlib.MultiplicativeEllipticLiouville
+open MultiplicativeEllipticLiouville
 
 namespace QOU.QBeta.C1Analytic
 

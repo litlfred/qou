@@ -32,7 +32,7 @@ path-ordered exponential").
 
 1. `partBHolonomy_eq_prod` — **Φ_n IS an ordered holonomy.**  The Part-B partial
    product `∏_{k<n}(1 − x qᵏ)⁻¹` equals the discrete Yekutieli holonomy (ordered
-   `List.prod`, `QOU.MathlibExt.YekutieliIntegration.holonomy`) of its scalar segment
+   `List.prod`, `YekutieliIntegration.holonomy`) of its scalar segment
    transports.  This is the τ-shadow identification half of qou-zbcj: the recognisable
    Part-B observable literally *is* an ordered product of segment transports.
 2. `partBHolonomy_reorder_free` — **abelian collapse / τ-shadow order-freedom.**  In the
@@ -71,7 +71,7 @@ builds on (`YekutieliIntegration.lean`) are over a generic `Monoid` / `Group`.
 
 namespace QOU.Archimedean.NaStokesHolonomy
 
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 
 /-- The `k`-th Part-B scalar segment transport, `(1 − x qᵏ)⁻¹` — the τ-shadow of the
     `k`-th local parallel transport of the path-ordered holonomy. -/

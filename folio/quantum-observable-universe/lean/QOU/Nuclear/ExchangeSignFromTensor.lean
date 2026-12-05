@@ -1,3 +1,4 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
@@ -104,7 +105,7 @@ theorem lowering_pos (E ED g : R) (hd : E < ED) (hg : g ≠ 0) : 0 < lowering E 
 s-wave `S = 1` pair (energy `−E0·w`, the same for both channels: a letter that does not split
 them) to a spatial partner state at `ED` above it. No sign is assumed on `g`. The `S = 0` channel has
 no partner (`TensorCouplingSinglet.tensorOp_annihilates_singlet`). -/
-class SpinSpaceTensorCoupling (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R] where
+class SpinSpaceTensorCoupling (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] where
   E0 : R
   w : R
   ED : R
@@ -177,39 +178,56 @@ satisfy the two defining quantum-trace conditions (no rank-0 and no rank-1 part)
 classical rank-2 coupling `(10, −5, 1) ∝ (2, −1, 1/5)` at `q = 1`. -/
 
 section FourStrand
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- `[5]_q · q⁴`, written without division by `q − q⁻¹`. -/
 def five (q : K) : K := q ^ 8 + q ^ 6 + q ^ 4 + q ^ 2 + 1
 
-/-- Quantum dimensions `[1], [3], [5]` of the `J = 0, 1, 2` sectors. -/
-def qdim (q : K) : Fin 3 → K := ![1, q ^ 2 + 1 + q⁻¹ ^ 2, five q / q ^ 4]
+/-- Quantum dimensions `[1], [3], [5]` of the `J = 0, 1, 2` sectors (`inv` = `Ring.inverse`). -/
+noncomputable def qdim (q : K) : Fin 3 → K := ![1, q ^ 2 + 1 + inv q ^ 2, five q * inv q ^ 4]
 
 /-- Eigenvalue of `P s₂ P` on the `J` line of `P V⊗⁴` (exact computation). -/
-def mu (q : K) : Fin 3 → K := ![-1 / (q * (q ^ 2 + 1)), (q ^ 2 - 1) / (q * (q ^ 2 + 1)), q]
+noncomputable def mu (q : K) : Fin 3 → K :=
+  ![-inv q * inv (q ^ 2 + 1), (q ^ 2 - 1) * inv q * inv (q ^ 2 + 1), q]
 
 /-- Tensor coefficients `c_J = ([4][5]/[2], −[5], 1)`. -/
-def tensorCoef (q : K) : Fin 3 → K := ![(q ^ 4 + 1) * five q / q ^ 6, -(five q / q ^ 4), 1]
+noncomputable def tensorCoef (q : K) : Fin 3 → K :=
+  ![(q ^ 4 + 1) * five q * inv q ^ 6, -(five q * inv q ^ 4), 1]
 
 /-- **Derived.** No rank-0 part: `Σ_J [2J+1] c_J = 0`. -/
-theorem tensorCoef_rank0 (q : K) (hq : q ≠ 0) :
+theorem tensorCoef_rank0 (q : K) (hq : IsUnit q) :
     ∑ J, qdim q J * tensorCoef q J = 0 := by
   simp only [Fin.sum_univ_three, qdim, tensorCoef, five, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hq
+  · linear_combination (q^2*Ring.inverse q^4*(q*Ring.inverse q + 1)*(q^4 - q^3 + q^2 - q
+      + 1)*(q^4 + q^3 + q^2 + q + 1)) * e
 
 /-- **Derived.** No rank-1 part: `Σ_J [2J+1] c_J μ_J = 0`. -/
-theorem tensorCoef_rank1 (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
+theorem tensorCoef_rank1 (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
     ∑ J, qdim q J * tensorCoef q J * mu q J = 0 := by
   simp only [Fin.sum_univ_three, qdim, tensorCoef, mu, five, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (Ring.inverse q^4*(q^4 - q^3 + q^2 - q + 1)*(q^4 + q^3 + q^2 + q
+      + 1)*(q^9*Ring.inverse q^6*Ring.inverse (q ^ 2 + 1)
+      + q^8*Ring.inverse q^5*Ring.inverse (q ^ 2 + 1) + q^7*Ring.inverse q^6*Ring.inverse (q ^ 2
+      + 1) - q^7*Ring.inverse q^6 + q^7*Ring.inverse q^4*Ring.inverse (q ^ 2 + 1)
+      + q^6*Ring.inverse q^5*Ring.inverse (q ^ 2 + 1) - q^6*Ring.inverse q^5
+      + q^6*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1) + q^5*Ring.inverse q^4*Ring.inverse (q ^ 2
+      + 1) - q^5*Ring.inverse q^4 + q^5*Ring.inverse q^2*Ring.inverse (q ^ 2 + 1)
+      + q^4*Ring.inverse q^3*Ring.inverse (q ^ 2 + 1) - q^4*Ring.inverse q^3
+      + q^4*Ring.inverse q*Ring.inverse (q ^ 2
+      + 1) - q^3*Ring.inverse q^2 - q^2*Ring.inverse q - q*Ring.inverse q^2*Ring.inverse (q ^ 2
+      + 1) - q - Ring.inverse q*Ring.inverse (q ^ 2 + 1))) * e
+      + (-q^8*Ring.inverse q^11*(q^4 - q^3 + q^2 - q + 1)*(q^4 + q^3 + q^2 + q + 1)) * e2
 
 /-- **Derived.** At `q = 1` the coefficients are `(10, −5, 1)`, the classical rank-2 coupling. -/
 theorem tensorCoef_classical : tensorCoef (1 : ℚ) = ![10, -5, 1] := by
-  funext J; fin_cases J <;> norm_num [tensorCoef, five]
+  funext J; fin_cases J <;> norm_num [tensorCoef, five, Ring.inverse_one]
 
 end FourStrand
 

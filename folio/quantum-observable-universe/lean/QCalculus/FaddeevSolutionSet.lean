@@ -37,7 +37,7 @@
   statement: the classical solution set is `Φ_b · {elliptic}`, and *elliptic*
   carries the regularity that makes the ratio meromorphic. Drop regularity from
   the class and "elliptic" degrades to "doubly periodic", which is far too big.
-  `QOU.MathlibExt.DoublyPeriodicLiouville.const_of_doublyPeriodic` is exactly the
+  `DoublyPeriodicLiouville.const_of_doublyPeriodic` is exactly the
   statement that the gap between them is closed by DIFFERENTIABILITY — so the
   missing hypothesis is precisely the one this file shows the class lacks.
 

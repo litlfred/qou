@@ -16,6 +16,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: TRIVIALLY-SATISFIABLE. I₃ is unconstrained, so I₃ := Q − Y/2 works for any orbit-invariant Y. Any groupoid with two non-isomorphic states of equal writhe satisfies the class. Lean: `QOU.StandardModel.hyperchargeInvariant_of_two_orbits` — the class is inhabited for any (Q, w) with two orbits sharing a w-value, because I₃ is unconstrained.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-07-31",

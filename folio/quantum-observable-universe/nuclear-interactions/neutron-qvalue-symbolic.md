@@ -72,6 +72,15 @@ $$
 
 with $P(q) = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1$. The $\Delta$ value $0.4491$ MeV above is kept as an unscored comparison. Read as $\mathfrak{Q}_\beta$, the scored value gives $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.8364$ MeV ($-35.3\%$).
 
+The scored value is conditional on conjecture C1 (`DecayFunctionalIsWeightTrace`), that the decay functional is the $T^3$ weight-space trace. C1 holds if and only if the weak vertex enters the canonical trace at $z = q^3/(q^2+1)$ over the nucleon charge sector $W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}$ as the isospin commutator $[E, F] = (K - K^{-1})/(q - q^{-1})$ (`QOU.QBeta.FlavourDecayIsospinCommutator.isWeightTrace_iff_eq_epsIso`). Under C1,
+
+$$
+  \varepsilon_{\mathrm{flavour}}(V^3)
+  = -\frac{h\,\chi(V^3)}{[2]_q^3},
+$$
+
+where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trace on $W_{\mathfrak{n}}$ (`epsFlavourV3_eq_neg_h_trace`). All flavour content of the scored functional is the factor $-h/[2]_q^3$. C1 itself remains a conjecture.
+
 ## Retired $z = 1$ coordinate sum (historical cross-check only)
 
 Weighting every basis element by $1$, the Markov trace at $z = 1$, gives the coordinate sum

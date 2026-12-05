@@ -19,7 +19,7 @@ References:
 - [suslin1991] Suslin, *K_3 of a field, and the Bloch group*.
 -/
 
-namespace QOU.Infra.BorelRank
+namespace BorelRank
 
 /-- Borel rank of `K_{2n-1}^{ind}(F) ⊗ ℚ` for a number field with
     `(r_1, r_2)` real-and-complex embeddings.  For `n ≥ 2`:
@@ -41,7 +41,7 @@ def borelRankPredicted (n : ℕ) (r1 r2 : ℕ) : ℕ :=
     Per Gemini review: the previous existence-only field
     `∃ d, d = borelRankPredicted n r1 r2` was vacuous (always
     satisfiable by `⟨borelRankPredicted n r1 r2, rfl⟩`).  Mirrors
-    the meaningful pattern used in `QOU.Infra.Polylogarithm.TheoremA`:
+    the meaningful pattern used in `Polylogarithm.TheoremA`:
     a `rank_witness : ℕ → Prop` predicate that concrete instances
     sharpen plus a verified arithmetic identity at depth `2`
     (where Bloch-Suslin discharges unconditionally) and `3`
@@ -76,4 +76,4 @@ class BorelRank (F : Type*) where
 def cyclotomicBorelRank (K n : ℕ) : ℕ :=
   borelRankPredicted n 0 ((K - 1) / 2)
 
-end QOU.Infra.BorelRank
+end BorelRank

@@ -38,7 +38,7 @@ the definition of a holomorphic action read in one chart; analyticity is derived
 namespace QOU.RiemannSurface.ChartStep
 
 open Filter Topology
-open QOU.RiemannSurface.GermStabiliserCyclic
+open GermStabiliserCyclic
 
 variable {M : Type*} [TopologicalSpace M] {G : Type*} [Group G] [MulAction G M]
   [ContinuousConstSMul G M]

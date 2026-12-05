@@ -89,7 +89,7 @@ theorem Matrix.PosSemidef.trace_mul_eq_zero_iff_mul_eq_zero
   -- no `Mathlib.Analysis.Matrix.Order` import — that import pulls a ~2300-
   -- module analysis cone that is unbuildable in CI budget).  We diagonalise
   -- `A = U · D · Uᴴ` and reduce the claim to the diagonal-zero ⟹ row/col-zero
-  -- lemma already proven in `QOU.MathlibExt.PosSemidefDiagZero`.
+  -- lemma already proven in `PosSemidefDiagZero`.
   --
   -- Strategy:
   --   A = U D Uᴴ  (spectral theorem, U unitary, D = diag(eigenvalues) ≥ 0).
@@ -176,7 +176,7 @@ theorem Matrix.PosSemidef.trace_mul_eq_zero_iff_mul_eq_zero
         · exact absurd h hev0
         · exact h
       have hCij : C i j = 0 :=
-        QOU.MathlibExt.PosSemidefDiagZero.Matrix.PosSemidef.row_zero_of_diag_zero
+        PosSemidefDiagZero.Matrix.PosSemidef.row_zero_of_diag_zero
           hC_psd hCii j
       rw [hCij, mul_zero]
   -- `A * B = U * (D * C) * Uᴴ = 0`.

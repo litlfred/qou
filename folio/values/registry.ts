@@ -964,7 +964,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0_proton: Object.freeze({
       name: "q_0_proton",
       description:
-        "Proton-ratio substrate pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e).",
+        "Proton-ratio substrate pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e; the offset 12 is a FITTED INPUT, owner ruling 2026-12-04, bean qou-694w).",
       symbol: "q_0^{(p)}",
       witnessFile: "computations/master-atlas-80dps.witness.json",
       witnessPath: "data.anchors.q0_proton_80dps",
