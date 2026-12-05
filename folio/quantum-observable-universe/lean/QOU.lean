@@ -217,6 +217,7 @@ import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.DeuteronConwaySkeinJet
 import QOU.MassTheory.LevelWeightOrder
 import QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
 import QOU.Transcendental.MassTheory.ElectronMassChartWeight
@@ -403,6 +404,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.Pentagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.QuasiBialgebra
 import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
+import QOU.BraidsAndKnots.HAdicDrinfeld.ExpTrunc
+import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
+import QOU.BraidsAndKnots.HAdicDrinfeld.DrinfeldKohnoThree
 import QOU.BraidsAndKnots.HeckeAlgebra
 -- `WedderburnConstruction` builds the block-diagonal embedding that
 -- `QOU/HeckeAlgebra/Wedderburn.lean` had left `opaque`.  On the natural index
@@ -439,14 +443,19 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braided
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
 import QOU.BraidsAndKnots.Drinfeld.Category
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
 import QOU.BraidsAndKnots.Drinfeld.Admissible
 import QOU.BraidsAndKnots.Drinfeld.Kron
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
+import QOU.BraidsAndKnots.Drinfeld.Legs
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
+import QOU.BraidsAndKnots.Drinfeld.Casimir
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.LegBlocks
+import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
@@ -456,6 +465,9 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianParam
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 import QOU.BraidsAndKnots.GLnResidues
 import QOU.Transcendental.BraidsAndKnots.KZ4
+import QOU.BraidsAndKnots.KZResidues
+import QOU.BraidsAndKnots.BlockResiduesAlgebra
+import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZComplex
 import QOU.Transcendental.BraidsAndKnots.KZCorner
 import QOU.Transcendental.BraidsAndKnots.KZEdge
@@ -466,11 +478,14 @@ import QOU.Transcendental.BraidsAndKnots.KZHexagon
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
 import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.Transcendental.BraidsAndKnots.KZPentagon
+import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
-import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
+import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.Transcendental.BraidsAndKnots.ZigZag
 import BraidKnotOctonion.CuspShapeBarParity
 import BraidKnotOctonion.FigureEightDeformedMeridianWinding
@@ -823,6 +838,9 @@ import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Core.Elaboration
 import QOU.StandardModel.PathIntegrals
 import QOU.MassTheory.MobiusEnergy
+import QOU.LiftingDescent.DescendedLevelZeroTelescope
+import QOU.LiftingDescent.DescentByNaturality
+import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.Torsion
 import QOU.BringsSurface.BringsSurfaceRoot
 import BraidKnotOctonion.OctonionInvariantObstruction
@@ -1601,6 +1619,11 @@ import HeckeTemperleyLieb.YoungDiagramAddable
 -- the q-Clebsch-Gordan normalisation (qou-0cyu G2) and the Catalan sum (G5).
 import HeckeTemperleyLieb.BallotNumbers
 import QOU.Nuclear.QDimNormalisation
+import QOU.Nuclear.BlockSimilarityInvariants
+import QOU.Nuclear.TwoRowSpinDuality
+import QOU.Nuclear.SpectralDualityTransfer
+import QOU.Nuclear.SpectralDualityTransferThree
+import QOU.Nuclear.TwoRowContentSum
 import QOU.MassTheory.MirrorPairBondScaling
 import QOU.Nuclear.CubicSaddleDiscriminant
 import QOU.Nuclear.G3RealnessConjugationBrick
@@ -2069,6 +2092,7 @@ import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
+import QOU.MassTheory.DeuteronDescentSplit
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import BraidKnotOctonion.DepthOneHookClassification
 import BraidKnotOctonion.BringConjugationChirality
@@ -2161,6 +2185,12 @@ import HeckeTemperleyLieb.HeckeTowerBasicConstructionInstances
 import QOU.BraidsAndKnots.KashiwaraCrystalBasicInstances
 import HeckeTemperleyLieb.MarkovTraceOnHeckeInstances
 import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
+import QOU.BraidsAndKnots.LengthSpectralSequenceH2Obstruction
+import QOU.BraidsAndKnots.LengthSpectralSequenceH3
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
+import QOU.BraidsAndKnots.LengthSpectralSequenceH3Degree2
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import MathlibExt.RSZIsoformalInterfaceInstances
 import HeckeTemperleyLieb.WenzlSchurElementInstances
@@ -2182,6 +2212,8 @@ import QOU.StandardModel.StrandChargesAreHolomorphicDifferentials
 import QOU.StandardModel.BringTwistFlipsHypercharge
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
+import QOU.StandardModel.HyperchargeWittClass
+import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.ColourStrandCount
@@ -2256,6 +2288,7 @@ import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MesonLabelEmbeddings
+import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.NonetMixingUnconstrained
 import QOU.EightfoldWay.ObstructionArithmeticCore
@@ -2612,7 +2645,9 @@ import QOU.MassTheory.MTower.LogDetSubmodular
 import QOU.MassTheory.MTower.FaceTerms
 import QOU.MassTheory.MTower.FramingLevels
 import QOU.MassTheory.MTower.HalfRatioState
+import QOU.MassTheory.MTower.SlotBarCovariance
 import QOU.MassTheory.MTower.SlotOrigin
+import QOU.MassTheory.MTower.SlotStatisticTAdic
 import QOU.MassTheory.MTower.SplayDefect
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
@@ -2770,6 +2805,8 @@ import QOU.Nuclear.KirchhoffTellegenLightBinding
 import QOU.Nuclear.CKMWebPortCapAndModeSum
 import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.Nuclear.StrandRoutingVertexBound
+import QOU.Nuclear.StrandRoutingReductionBound
+import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
@@ -2791,3 +2828,5 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
+import QOU.MassTheory.CentreFusionDataProcessing
+import QOU.MassTheory.CouplerChartCancellation
