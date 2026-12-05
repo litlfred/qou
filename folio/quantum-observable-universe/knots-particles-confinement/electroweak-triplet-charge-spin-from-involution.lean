@@ -635,7 +635,7 @@ all-positive carriers. The prior result named the two ingredients that *might*
 force the label: a **signed** `σ ↔ σ⁻¹` crossing asymmetry, and a second
 baryon/color-trace charge. This section tests the signed `σ ↔ σ⁻¹` route.
 
-**Crossing reversal is time reversal, not charge conjugation** (owner card
+**Crossing reversal (the mirror, equal to time reversal on traces) is not charge conjugation** (owner card
 2026-12-05, Route A: "weights flip"; `def:antiparticle`). `T = σ ↔ σ⁻¹` reverses every
 crossing and negates the signed writhe; the antiparticle map `C` keeps the word and
 dualises the whole strand weight (`T₃`, `B`, `Y`), so electric neutrality is a statement

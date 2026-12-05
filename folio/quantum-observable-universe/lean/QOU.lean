@@ -1243,6 +1243,7 @@ import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
+import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.MarkovMirrorRefutation
 -- D15 Pachner–Pentagon (conj:pachner-pentagon-borromean): §3b conjecture-class
 -- with sorry-free consumer theorems. Wired so CI type-checks it (not an orphan).
@@ -2391,6 +2392,7 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
+import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.HyperchargeWittOrientation
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.BringConjugationOnGm
