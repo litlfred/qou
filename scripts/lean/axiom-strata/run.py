@@ -136,9 +136,9 @@ def read_rows(d: str) -> dict[str, dict]:
                     continue
                 mod, rest = line.split(",", 1)
                 # 4 columns (older scans), 7 (restbits, ncinherited, typenc)
-                # or 8 (databits, bean qou-b18u).
+                # 8 (databits, bean qou-b18u) or 9 (bycontra).
                 n_commas = rest.count(",")
-                extra = 4 if n_commas >= 7 else 3 if n_commas >= 6 else 0
+                extra = 5 if n_commas >= 8 else 4 if n_commas >= 7 else 3 if n_commas >= 6 else 0
                 parts = rest.rsplit(",", 3 + extra)
                 name, kind, bits, nc = parts[:4]
                 if name in rows or name.startswith("_private") or AUTO.search(name):
@@ -146,8 +146,10 @@ def read_rows(d: str) -> dict[str, dict]:
                 r = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
                 if extra:
                     r.update(rb=int(parts[4]), inh=parts[5] == "1", tnc=parts[6] == "1")
-                if extra == 4:
+                if extra >= 4:
                     r["db"] = int(parts[7])
+                if extra == 5:
+                    r["byc"] = parts[8] == "1"
                 rows[name] = r
     return rows
 
@@ -243,6 +245,12 @@ def data_walk(rows: dict[str, dict]) -> dict:
         "s3_zorn_only_in_proofs_without_real": sum(1 for r in s3 if not r["db"] & 32),
         "s3_zorn_only_in_proofs_choice_free_data_without_real":
             sum(1 for r in s3 if not r["db"] & (2 | 32)),
+        # Droppable local classical use whose own term names Classical.byContradiction.
+        # `omega` on a goal it cannot decide emits exactly this; `by_contra` and
+        # `push_neg` can too, so this is an upper bound on the omega cases.
+        "local_classical_droppable_bycontradiction": sum(
+            1 for r in R if r.get("byc") and r["b"] & 128 and r["b"] & 2
+            and not r["rb"] & (2 | 8 | 16 | 32)),
     }
 
 

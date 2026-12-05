@@ -6,7 +6,8 @@ open Lean
 `lean --run AxiomStrata.lean <modules.txt> <out.csv> <prefix>...`
 
 For every declaration of a module under one of the prefixes, one CSV row:
-`module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits`.
+`module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits,bycontra`.
+`bycontra` is 1 when the declaration itself names `Classical.byContradiction`.
 `databits` is the same transitive walk restricted to data positions (theorem
 constants skipped; see `dataChildren`), for bean qou-b18u. The bits are TRANSITIVE except bit 128:
 
@@ -122,7 +123,7 @@ def main (args : List String) : IO Unit := do
   let mut otherAx : Std.HashMap Name (Array Name) := {}
   let mut zf : Std.HashMap Name Nat := {}
   let mut cf : Std.HashMap Name Nat := {}
-  let mut out : Array String := #["module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits"]
+  let mut out : Array String := #["module,name,kind,bits,noncomputable,restbits,ncinherited,typenc,databits,bycontra"]
   let modNames := env.header.moduleNames
   -- iterative post-order DFS
   for (n, ci) in env.constants.map₁.toList do
@@ -182,9 +183,12 @@ def main (args : List String) : IO Unit := do
       | .defnInfo v => v.value.getUsedConstants | .opaqueInfo v => v.value.getUsedConstants | _ => #[]
     let inh := if valc.any (fun c => c != n && isNoncomputable env c) then "1" else "0"
     let tnc := if ci.type.getUsedConstants.any (fun c => isNoncomputable env c || classicalLocal c) then "1" else "0"
+    -- `omega` closing a goal it cannot decide emits `Classical.byContradiction`
+    -- (measured 2026-12-05; bean qou-4ljd asked for this flag).
+    let byc := if ch0.contains `Classical.byContradiction then "1" else "0"
     let (dm', db) := walkData env zornIdx dmemo n ci
     dmemo := dm'
-    out := out.push s!"{modName},{n},{kind},{b},{nc},{rest},{inh},{tnc},{db}"
+    out := out.push s!"{modName},{n},{kind},{b},{nc},{rest},{inh},{tnc},{db},{byc}"
     if kind == "axiom" then otherAx := otherAx.insert n #[]
   IO.FS.writeFile outFile (String.intercalate "\n" out.toList ++ "\n")
   let zl := zf.toList.map fun (k, v) => s!"Z,{k},{v}"
