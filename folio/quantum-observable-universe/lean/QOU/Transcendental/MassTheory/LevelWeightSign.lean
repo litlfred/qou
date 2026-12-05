@@ -2,6 +2,7 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import QOU.Core.LevelWeightSignAlgebra
 
 /-!
 # Sign of the jet-level pole, as `q → 1⁺` (transcendental side)
@@ -20,9 +21,6 @@ hypothesis, not an axiom of the framework; no measured value enters.
 
 namespace QOU.Transcendental.MassTheory.LevelWeightSign
 
-/-- The level pole term `−j/(q − 1)`. -/
-noncomputable def levelPole (j q : ℝ) : ℝ := -j / (q - 1)
-
 /-- **For `j > 0` the level pole is unbounded below as `q → 1⁺`.** -/
 theorem levelPole_unbounded_below {j : ℝ} (hj : 0 < j) (M : ℝ) :
     ∃ q : ℝ, 1 < q ∧ q < 2 ∧ levelPole j q < M := by
@@ -36,10 +34,5 @@ theorem levelPole_unbounded_below {j : ℝ} (hj : 0 < j) (M : ℝ) :
     field_simp
   rw [hval]
   linarith [neg_abs_le M]
-
-/-- **For `j ≤ 0` the level pole is nonnegative on `q > 1`.** -/
-theorem levelPole_nonneg {j q : ℝ} (hj : j ≤ 0) (hq : 1 < q) : 0 ≤ levelPole j q := by
-  unfold levelPole
-  apply div_nonneg <;> linarith
 
 end QOU.Transcendental.MassTheory.LevelWeightSign

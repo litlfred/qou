@@ -73,7 +73,7 @@ section Generic
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `σ₁` on `W_n` (basis `udd, dud, ddu`). -/
 def sm1 (q : K) : Matrix (Fin 3) (Fin 3) K := !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
 /-- `σ₂` on `W_n`. -/

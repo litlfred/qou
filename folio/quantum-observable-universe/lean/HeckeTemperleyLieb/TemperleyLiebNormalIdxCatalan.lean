@@ -43,7 +43,7 @@ covers one branch only); (2) linear independence — a representation of
 `TL_{m+1}(δ)` (e.g. the planar-diagram algebra) separating the normal forms.
 With (1) this file gives `finrank ≤ catalan (m+1)`; with (1) and (2), equality.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebNormalIdxCatalan

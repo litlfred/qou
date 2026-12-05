@@ -1,16 +1,17 @@
 import QOU.Nuclear.NucleonSplitGibbsEnergy
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import QOU.Core.NucleonSplitGibbsEnergyAnalytic
 
 /-!
-# The Gibbs map of the nucleon split: the analytic part
+# The Gibbs map of the nucleon split: the analytic part: the archimedean step
 
-Split off `QOU.Nuclear.NucleonSplitGibbsEnergy` at the transcendental boundary (bean `qou-gfsr`);
-names and namespace unchanged. Here: `log Z` of the two sectors and its split for every common
-factor (`logZ_split`, `logZ_split_hasDerivAt`), the free-energy split `fSplit` and `tsSplit`, the
-derivatives of the four corpus temperatures, and the comparisons of the CAL-1 internal-energy
-splits with their free-energy splits (`uT_lt_fT`, `uTower_lt_fTower`). The rational closed forms
-of `uSplit` stay in `QOU.Nuclear.NucleonSplitGibbsEnergy`.
+The algebraic part of this module lives in `QOU.Core.NucleonSplitGibbsEnergyAnalytic` (same namespace, same
+declaration names). This file keeps what needs the real place.
+
+The real place enters through `logZ_split` (kept with it, because their statements or proofs are analytic or use it: `logZp`, `logZn`, `logZ_split_hasDerivAt`, `uNat_eq`, `uNat_neg`, `uT_eq`, `uTower_eq`, `fSplit`, `tsSplit`, `hasDerivAt_bD`, `hasDerivAt_bNat`, `hasDerivAt_bT`, …). Every declaration whose statement and proof are algebraic lives in Core.
+
+Archimedean step: T2 logZ_split
 -/
 
 namespace QOU.QBeta.NucleonSplitGibbsEnergy
@@ -42,9 +43,6 @@ theorem logZ_split_hasDerivAt (s : ℝ → ℝ) (q : ℝ) (hq : 0 < q)
   rw [this] at hd
   exact hd.congr_of_eventuallyEq heq
 
-/-- Internal-energy split `ΔU = −d(log Z_n − log Z_p)/dβ = −(−2/q)/b'(q)` on `ℝ`. -/
-noncomputable def uSplit (b' q : ℝ) : ℝ := -(-2 / q) / b'
-
 theorem uNat_eq (q : ℝ) (hq : 1 < q) :
     uSplit (-1 / (q - 1) ^ 2) q = -2 * (q - 1) ^ 2 / q := by
   have h1 : q - 1 ≠ 0 := by linarith
@@ -74,8 +72,6 @@ noncomputable def fSplit (b q : ℝ) : ℝ := -(-2 * Real.log q) / b
 
 /-- Sign convention: `F = U − TS`, so `TΔS = ΔU − ΔF`. -/
 noncomputable def tsSplit (b b' q : ℝ) : ℝ := uSplit b' q - fSplit b q
-
-/-! ## The four corpus temperatures, with their derivatives checked -/
 
 theorem hasDerivAt_bD (q : ℝ) (hq : 0 < q) : HasDerivAt Real.log (1 / q) q := by
   simpa [one_div] using Real.hasDerivAt_log hq.ne'

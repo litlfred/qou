@@ -28,7 +28,7 @@ The remaining `bijOn` bridge (`Q̃`'s entry map bijects the cells onto
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 open YoungDiagram List
 
@@ -109,4 +109,4 @@ noncomputable def recordingSSYT (w : List ℕ) :
   toSSYT (shiftT_rowsSorted (insertWordRec_snd_rowsSorted w))
     (shiftT_colStrict (insertWordRec_colStrict w))
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -45,7 +45,7 @@ standard theorems of LR theory and are **not** formalised in this file.
 -- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.9
 -/
 
-namespace QOU.Mathlib
+namespace LittlewoodRichardson
 
 open Finset
 
@@ -418,4 +418,4 @@ theorem lrCoeff_two_one_oneOne : lrCoeff yd2 yd1 yd11 = 0 := by decide
 /-- **A coefficient above one**: `c^{(3,2,1)}_{(2,1)(2,1)} = 2`. -/
 theorem lrCoeff_d21_d21_d321 : lrCoeff yd21 yd21 yd321 = 2 := by decide
 
-end QOU.Mathlib
+end LittlewoodRichardson

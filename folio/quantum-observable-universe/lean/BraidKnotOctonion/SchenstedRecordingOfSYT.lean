@@ -40,7 +40,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -191,4 +192,4 @@ theorem mem_flatten_toRecordingTableau (S : QOU.Mathlib.StandardYoungTableau μ)
   · intro ha
     exact ⟨a + 1, (mem_flatten_toListTableau_iff_Icc S).mpr ⟨by omega, by omega⟩, by omega⟩
 
-end QOU.Mathlib.Schensted
+end Schensted

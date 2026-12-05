@@ -18,7 +18,7 @@ Verified `lean`-direct against pinned Mathlib (exit 0).
 
 open Complex Module
 
-namespace QOU.QBeta.PeriodLatticeBasis
+namespace PeriodLatticeBasis
 
 /-- `v = I·b` and `w = I/b` are ℝ-linearly independent in ℂ exactly when
 `b² ∉ ℝ` (`(b^2).im ≠ 0`). -/
@@ -60,4 +60,4 @@ theorem exists_period_basis {b : ℂ} (hb2 : (b ^ 2).im ≠ 0) :
   · simp [coe_basisOfLinearIndependentOfCardEqFinrank]
   · simp [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-end QOU.QBeta.PeriodLatticeBasis
+end PeriodLatticeBasis

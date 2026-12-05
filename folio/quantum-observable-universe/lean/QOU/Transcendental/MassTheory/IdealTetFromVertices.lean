@@ -36,6 +36,7 @@ import QOU.Transcendental.MassTheory.IdealBoundaryGeodesicPlane
 import QOU.Transcendental.MassTheory.OrthoschemeTiling
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real
 open QOU.Archimedean.HyperbolicVolume

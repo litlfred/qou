@@ -29,9 +29,12 @@ restated field); it is recorded as a conjecture with no instance, and nothing
 here proves or refutes it.
 
 -- Ref: [leitner2026] prop:em-coupling-bring-zero-mode
+
+Archimedean step: T2 `exists_Cl_2_eq_bringZeroModeValue` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Real
 

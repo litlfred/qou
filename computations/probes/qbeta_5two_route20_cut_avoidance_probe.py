@@ -84,15 +84,15 @@ def phi_branch_point():
     Square-root branch point: root separation near it grows like sqrt|dphi|, so a
     truncated constant leaves the roots far further apart than its digit count
     suggests. See the G4 note in Route 19."""
-    u0 = [re(r) for r in polyroots([1, -6, 7, 6, -31], maxsteps=400, extraprec=400)
-          if fabs(im(r)) < mpf(10) ** -30 and mpf(-2) < re(r) < mpf(2)][0]
+    from exact_algebraic import real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    u0 = real_root_in([1, -6, 7, 6, -31], -2, 2).approx()  # u0 = 2 cos phi0, unique in [-2, 2]
     return acos(u0 / 2)
 
 
 def watson_w1():
     """The largest root of w^3 - 2w^2 - w + 1 -- the level-7 ladder's own cubic."""
-    return max(re(r) for r in polyroots([1, -2, -1, 1], maxsteps=400, extraprec=400)
-               if fabs(im(r)) < mpf(10) ** -30)
+    from exact_algebraic import real_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    return real_roots_mp([1, -2, -1, 1])[-1]
 
 
 def roots_x(x):

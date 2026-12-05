@@ -4,7 +4,7 @@ import HeckeTemperleyLieb.Mathlib.StandardYoungTableau
 /-!
 # QOU.Mathlib.MajSYTBridge — `SYTe` is the corpus's standard Young tableau
 
-`QOU.Mathlib.MajStandardization.SYTe μ` presents a standard tableau as an ordering of the cells
+`MajStandardization.SYTe μ` presents a standard tableau as an ordering of the cells
 (`e : Cell μ ≃ Fin |μ|`, increasing along rows and down columns, entries `0, …, |μ|−1`).
 `QOU.Mathlib.StandardYoungTableau μ` presents it as a semistandard tableau whose entry map is a
 bijection of the cells onto `{1, …, |μ|}`.
@@ -21,8 +21,9 @@ Pure finite combinatorics on `ℕ`; nothing archimedean.
 -/
 
 namespace QOU.Mathlib.MajSYTBridge
+open _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
-open Finset YoungDiagram Polynomial QOU.Mathlib.MajStandardization QOU.Mathlib.MajFormula
+open Finset YoungDiagram Polynomial MajStandardization QOU.Mathlib.MajFormula
 
 variable {μ : YoungDiagram}
 

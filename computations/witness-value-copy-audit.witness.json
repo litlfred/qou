@@ -4,12 +4,12 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 375678,
-  "total": 372,
-  "narrow_total": 163,
-  "narrow_files": 105,
-  "shared_total": 209,
-  "files": 253,
+  "indexed_literals": 375515,
+  "total": 371,
+  "narrow_total": 160,
+  "narrow_files": 102,
+  "shared_total": 211,
+  "files": 252,
   "from_deprecated_witness": 0,
   "findings": [
     {
@@ -1109,13 +1109,14 @@
       "line": 75,
       "literal": "7.32772475342",
       "sig_digits": 12,
-      "spread": "NARROW",
+      "spread": "SHARED",
       "witnesses": [
         "computations/meson/meson-braid-syllable-bound.witness.json",
         "computations/probes/gg_atom_word_volumes/gg-atom-word-volumes.witness.json",
-        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json"
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/qbeta/qbeta-c9-lambda-8g-derivation.witness.json"
       ],
-      "witness_count": 3,
+      "witness_count": 5,
       "deprecated_source": false
     },
     {
@@ -1168,13 +1169,14 @@
       "line": 78,
       "literal": "7.32772475342",
       "sig_digits": 12,
-      "spread": "NARROW",
+      "spread": "SHARED",
       "witnesses": [
         "computations/meson/meson-braid-syllable-bound.witness.json",
         "computations/probes/gg_atom_word_volumes/gg-atom-word-volumes.witness.json",
-        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json"
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/qbeta/qbeta-c9-lambda-8g-derivation.witness.json"
       ],
-      "witness_count": 3,
+      "witness_count": 5,
       "deprecated_source": false
     },
     {
@@ -1699,18 +1701,6 @@
         "computations/qbeta-route75-multiknot-gluing-symbolic.witness.json"
       ],
       "witness_count": 6,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
-      "line": 101,
-      "literal": "0.781399236251",
-      "sig_digits": 12,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/ring-mass-alpha-beta.witness.json"
-      ],
-      "witness_count": 1,
       "deprecated_source": false
     },
     {
@@ -3371,7 +3361,7 @@
         "computations/deltalambda/brunnian-route-feasibility.witness.json",
         "computations/generation-count-t29-truncation.witness.json"
       ],
-      "witness_count": 20,
+      "witness_count": 21,
       "deprecated_source": false
     },
     {

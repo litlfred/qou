@@ -308,7 +308,7 @@ theorem haarState_jacobiPoly_orthogonal (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 
     {m n : ℕ} (hmn : m ≠ n) :
     haarState q (ev q (jacobiPoly q m) * ev q (jacobiPoly q n)) = 0 := by
   have hq : ∀ n, qSqNum q n ≠ 0 := qSqNum_ne_zero_of_not_root q hp
-  refine haarState_eigen_orthogonal q hq (lap_ev_jacobiPoly q m) (lap_ev_jacobiPoly q n) ?_
+  refine haarState_eigen_orthogonal q (fun n => (hq n).isUnit) (lap_ev_jacobiPoly q m) (lap_ev_jacobiPoly q n) ?_
   rcases Nat.lt_or_gt_of_ne hmn with h | h
   · exact (lam_injective_of_not_root q hp h).symm
   · exact lam_injective_of_not_root q hp h

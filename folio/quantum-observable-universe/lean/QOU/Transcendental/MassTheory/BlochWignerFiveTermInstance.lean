@@ -44,6 +44,8 @@ The rigidity class `BlochSuslinRigidity` is instantiated for `blochD` in
 
 -- Ref: [zagier1991] Zagier, "Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields" (1991), §2.
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
+
+Archimedean step: T1 `fiveSum_eq_zero` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 open Complex QOU.MathlibExt

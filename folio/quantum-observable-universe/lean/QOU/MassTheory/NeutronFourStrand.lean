@@ -39,6 +39,8 @@ That the ratio `tr_N(w)/tr_P(w)` is the neutron's factor. That is the pre-regist
 stated as `NeutronIdentityLB`; it misses CODATA by +4.46 % (probe).
 -/
 
+noncomputable section
+
 namespace QOU.MassTheory.NeutronFourStrand
 
 open Matrix
