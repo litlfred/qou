@@ -51,3 +51,20 @@ Here `w = q + q⁻¹ − 2 = 0.0108969` at the pin.
 ## Consequence for Route 3
 
 The 2026-11-29 lifts `[3]_q!`, `[3]_q!/q³` and `F_Bor(q)` were measured negatives. Of those, `[3]_q!` and `[3]_q!/q³` are not bar-even and fall outside this class. Item 1 settles every bar-even positive lift at once, including the centred versions such as `[3]_q!/q^{3/2} = [2][3]` (symmetric quantum integers). The surviving class is signed lifts with no linear `w` term, which is the next lead in this thread.
+
+## Addendum: Schur-element lifts of 6 (written down before evaluation)
+
+The candidates come from the Schur elements of `H(S₃)` (trace `τ(T_w) = δ_{w,1}`, relation `(T − q)(T + 1) = 0`): `s_triv = P(q) = (1+q)(1+q+q²)`, `s_sign = P(q)/q³` and `s_(2,1) = (q²+q+1)/q = [3]_v` (`v = q^{1/2}`), checked against `Σ_λ d_λ/s_λ = 1`. Every candidate equals 6 at `q = 1`. The criterion was fixed before evaluation: the linear `w` coefficient must vanish and the departure must be `−2.239e-4`. The table gives the departure `f − 6` at the muon pin.
+
+| Lift | Bar-even | Sign of coefficients | `f − 6` | `(f − 6)/w` |
+|---|---|---|---|---|
+| A: `s_triv` | no | + | +1.052 | +96.5 |
+| A′: `s_sign` | no | + | −0.844 | −77.4 |
+| B: `2/(1/s_triv + 1/s_sign) = 2(w+3)/(w+1)` | yes | rational | −0.0431 | −3.96 (exactly −4 at w → 0) |
+| C: `[2]_v[3]_v` (balanced) | yes | + | +0.0300 | +2.75 |
+| D: `Σ d_λ D_λ = P(q)` | no | + | +1.052 | +96.5 |
+| E: `2 s_(2,1) = 2[3]_v` | yes | + | +0.0218 | +2.0 |
+
+All six fail the linear-term test, missing by a factor of 100 to 5,000. C and E are covered by the Lean no-go. B is the one rational, signed-direction candidate: it goes the right way, but its linear term is −4 where 0 is needed.
+
+**Scope (a).** These Schur-element objects alone do not close the gap. A rational combination built to cancel the linear term would be chosen by its miss, so none is proposed here. The route stays open only for a lift with an independent structural reason for a zero linear `w` term.
