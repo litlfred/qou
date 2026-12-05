@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-12-05T10:45:00Z
+updated_at: 2026-12-05T11:05:00Z
 parent: qou-avtq
 ---
 
@@ -86,3 +86,7 @@ Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change
 
 ## 2026-12-05 phase-space factor f computed term by term (PR #11810, issue #11806)
 Pre-registered (project file beta-rate-law/preregistration.md). f = ∫ pW(W0−W)² F0 L0 (1+ζ_NLO): recoil endpoint −0.379 %, Fermi F0 (Z=1) +3.441 %, finite size −0.002 %, recoil shape + weak magnetism +0.172 % → 1.688813 vs literature 1.6887 (+6.7e-5). Model arm 1.688976; sensitivity to radius 9.7e-5 (×4), α 1.3e-11, g_A −6.7e-8. τ_n moves −0.016 %: the τ_n miss is not in f. The producer's point-Dirac 1.6925 overstates f by 0.22 % (mass-difference endpoint). Lean sorry-free: QOU.Core.BetaRecoilEndpoint (commutative ring), Transcendental NeutronPhaseSpaceIntegral.integral_eq_f0 (closed form of f₀). Comparison side: nucleon masses (W0), κ. Still open here: rate scale μ₀/G_F and |M_q|²; the inner box is qou-serz. Bean stays open (never close).
+
+## 2026-12-05 Lean: 1 + 3 g_A² spin sum (PR #11833)
+
+QOU/Core/BetaSpinSum.lean (sorry-free, generic CommRing): Pauli trace orthogonality, spin sum with no Fermi–GT interference, and the isotropic case 2w(g_V² + 3g_A²). Inputs that stay open: the lepton-tensor isotropy (JTW 1957) and g_A itself. Still open in this bean: the G_F/μ₀ rate scale and |M_q|².
