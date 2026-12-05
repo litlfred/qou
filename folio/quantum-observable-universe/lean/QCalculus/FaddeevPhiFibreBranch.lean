@@ -11,7 +11,7 @@ Together the two branches close gap **G2** (fibre-regime construction) of
 ## What is proved
 
 Building on **L1** (`cyclotomic_collapse`) and **L2**
-(`QOU.QBeta.CyclicQuantumDilog`, in particular the proved boundary-trade
+(`CyclicQuantumDilog`, in particular the proved boundary-trade
 `cyclicDenom_shift_factor` and the root-of-unity periodicity `cyclicDenom_shift`),
 this file:
 
@@ -62,7 +62,7 @@ import MathlibExt.CyclicQuantumDilog
 namespace QOU.QBeta.FaddeevPhiFibreBranch
 
 open Finset
-open QOU.QBeta.CyclicQuantumDilog
+open CyclicQuantumDilog
 
 variable {K : Type*} [Field K]
 
