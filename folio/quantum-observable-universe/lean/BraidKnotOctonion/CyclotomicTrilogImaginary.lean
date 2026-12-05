@@ -23,7 +23,7 @@ set_option autoImplicit false
 
 namespace QOU.BraidKnot.CyclotomicTrilogImaginary
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- Cleared-denominator factorisation of `2 B₃(x)` over any commutative ring `[CommRing R]`. -/
 theorem bernoulli3_cleared {R : Type*} [CommRing R] (x : R) :
