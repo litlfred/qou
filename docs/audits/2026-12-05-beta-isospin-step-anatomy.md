@@ -138,3 +138,23 @@ The row is computed in mpmath by `computations/pauli_ladder_conditional.py` (key
 Production binding is unchanged; nothing is labelled Derived. The light band does not improve: A 17–56 median 38.8 % → 39.5 %
 in the producer's banding (A 17–56 needs about 2.12 MeV of pair bonus, so P is about 40 % short there); A 2–16 28.99 % → 25.55 %,
 57–150 50.97 % → 47.23 %, A ≥ 151 190.8 % → 172.9 %. (The band figures above from `score.py` use different band edges.)
+
+## Light band (A 17–56): what the literature says the shortfall is
+
+The light band needs a pair bonus of about 2.12 MeV and the T = 1 interface supplies 1.28. Literature checked before any
+new term was written down:
+
+* Satuła, Dobaczewski, Nazarewicz, *Odd-even staggering of nuclear masses: pairing or shape effect?*, Phys. Rev. Lett. 81
+  (1998) 3599, [nucl-th/9804060](https://arxiv.org/abs/nucl-th/9804060). In light nuclei the three-point odd-even filter at
+  even centres carries a large single-particle (mean-field level-spacing) contribution, not only pairing.
+* Bertsch, Bertulani, Nazarewicz, Schunck, Stoitsov, *Odd-even mass differences from self-consistent mean field theory*,
+  Phys. Rev. C 79 (2009) 034306, [0812.0747](https://arxiv.org/abs/0812.0747). Same conclusion from self-consistent
+  mean-field calculations.
+
+Conclusion (a reading, scope (a)): the light-band excess of about 0.84 MeV is most likely uneven level spacing between shells,
+which the Fermi-gas Pauli ladder (`conj:pauli-ladder-fermi-spacing`) smooths into d/2. It belongs with the shell term (bean
+`qou-jn4w`), not with a stronger pair bonus. No A-dependent pair bonus is preregistered: its only motivation would be the
+light-band target, which is selection against the data.
+
+Both papers are open access on arXiv. They are not yet in `library/`: arxiv.org is blocked from this container (403 at the
+proxy, 2026-12-05), so ingestion waits on network access.
