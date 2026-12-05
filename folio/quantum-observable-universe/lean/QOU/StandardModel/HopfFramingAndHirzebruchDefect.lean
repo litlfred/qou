@@ -61,6 +61,8 @@ items under the `2026-11-20..22` owner rulings (`docs/coordination/owner-rulings
 -- Ref: [colemanglashow1961] Coleman & Glashow, Phys. Rev. Lett. 6 (1961) 423.
 -/
 
+noncomputable section
+
 namespace QOU.StandardModel.HopfFramingAndHirzebruchDefect
 
 open Matrix

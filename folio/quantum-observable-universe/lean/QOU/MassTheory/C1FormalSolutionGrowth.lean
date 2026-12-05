@@ -18,7 +18,7 @@ multiplier datum `U ∈ ℂ²` (the RSZ-wild residual, beaned).
 **"q-Gevrey ½" here means LEVEL ½ — resolved against RSZ, 2026-08-08.** Ramis–Sauloy–Zhang
 (Astérisque 355 §1.3.2) define *order* `s` by `aₙ = O(Aⁿ q^{s n²/2})` and then say such a
 series has *level* `1/s`. So for `q^{n²}`: **order 2, level ½**. Both are proved in
-`QOU.Mathlib.QGevreyOrder` — `qSquare_gaussian_order_two` and
+`QGevreyOrder` — `qSquare_gaussian_order_two` and
 `qSquare_gaussian_level_half` — and `IsQGevreyOrder` there is RSZ's *order* on the nose.
 This docstring's "q-Gevrey-½" is therefore **correct RSZ terminology for the level**; it
 was never a wrong number, only an unqualified word. It is qualified now.
@@ -59,7 +59,7 @@ def c1FormalDeg (n : ℕ) : ℕ := ∑ m ∈ range n, (2 * m + 1)
 
 /-- **Gaussian growth**: `deg_q(cₙ) = n²`. The C1 formal solution at ∞ has coefficients of
 q-degree `n²`, i.e. growth `q^{n²}` — the divergent (q-Gevrey) behaviour that forces Stokes
-summation. Under `QOU.Mathlib.QGevreyOrder.IsQGevreyOrder` that is order **2**, equivalently RSZ
+summation. Under `QGevreyOrder.IsQGevreyOrder` that is order **2**, equivalently RSZ
 level **½**; see the level/order note in the module docstring. Proof: the sum of the first `n` odd numbers
 is `n²`. -/
 theorem c1FormalDeg_eq_sq (n : ℕ) : c1FormalDeg n = n ^ 2 := by

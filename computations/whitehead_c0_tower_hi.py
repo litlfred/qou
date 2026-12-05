@@ -17,6 +17,9 @@ figure-eight reference, c₀ = −0.285 ≈ −¼ln3).
 Long-compute logging per AGENTS.md (progress lines + ETA).  Audit-only.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import math
@@ -35,7 +38,7 @@ from whitehead_colored_jones import (                         # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
 
-VOL_WHITEHEAD = 3.663862376708876
+VOL_WHITEHEAD = _NI.VOL_WHITEHEAD
 WHITEHEAD = [1, -2, 1, -2, 1]
 
 

@@ -44,6 +44,9 @@ h2o_bond_angle_magnitude_vsepr.py (leading term); reeb_rotation_pn_test.py
 (Reeb-phase machinery).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -60,7 +63,7 @@ from mass_at_3A_proper import _cached_seminormal, Q0_PROTON
 
 UNIT_TOL = 1e-9
 LEADING_DEG = 107.19   # trace-weighted VSEPR leading angle (on main)
-OBSERVED_DEG = 104.5
+OBSERVED_DEG = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
 
 
 def _phases(M):

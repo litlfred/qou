@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "tverberg-jordan-curve",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/tverberg.pdf",
+  "sha256": "05a79f0dc83eada0f3dfcf249f47b640a785b4b5946f92877eb1f5c3a61487d3"
+ },
+ "provenance": {
+  "title": "A proof of the Jordan curve theorem",
+  "year": null
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

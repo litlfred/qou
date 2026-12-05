@@ -31,7 +31,7 @@ import Mathlib.LinearAlgebra.BilinearForm.Basic
 import Mathlib.Data.Complex.Basic
 import Mathlib.Tactic.Linarith
 
-namespace QOU.Mathlib.WallCrossing
+namespace WallCrossing
 
 /-! ### §1  Charge lattice with antisymmetric pairing -/
 
@@ -151,4 +151,4 @@ class KSWallCrossing (L : ChargeLattice) where
     The link is genuinely open and is tracked as bean `qou-xi16`, together
     with the placeholder class field. -/
 
-end QOU.Mathlib.WallCrossing
+end WallCrossing

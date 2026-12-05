@@ -351,7 +351,7 @@ theorem unitK4_hinge_anisotropy_tensor {K : Type*}
     hC_par, hwing.2.2.2.2.2.2.2.1⟩
 
 private lemma qinv_pos_of_mul_eq_one {K : Type*}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qinv : K} (hq : q * qinv = 1) (hq_pos : 0 < q) : 0 < qinv := by
   by_contra hle
   push_neg at hle
@@ -970,7 +970,7 @@ def turnaroundDepthSq {K : Type*} [Field K] (ρ E_res : K) : K :=
   2 * E_res / ρ
 
 /-- Squared restoring force at turnaround `F_turn² = 2 ρ E_res` (`0` square roots). -/
-def turnaroundForceSq {K : Type*} [Field K] (ρ E_res : K) : K :=
+def turnaroundForceSq {K : Type*} [CommRing K] (ρ E_res : K) : K :=
   2 * ρ * E_res
 
 /-- **Stiffened rebound wall comparison (`0 < ρ ≤ ρ_fold`, `0 < E_res`).** -/

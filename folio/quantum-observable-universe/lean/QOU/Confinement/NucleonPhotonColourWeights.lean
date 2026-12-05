@@ -50,6 +50,8 @@ No `sorry`, no axiom, no `native_decide`, no class.
 import QOU.Confinement.PhotonPairNormalForm
 import QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
+noncomputable section
+
 namespace QOU.QuarkState.NucleonPhotonColourWeights
 
 open Matrix

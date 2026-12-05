@@ -352,7 +352,7 @@ def main() -> int:
     # ------------------------------------------------------------------
     # (a) Coupled-vs-Uncoupled Re-Pinning Theorem (80 dps)
     # ------------------------------------------------------------------
-    q_p_coupled = mp.findroot(
+    q_p_coupled = mp.findroot(  # measured-inverse: target is the proton-mass pin
         lambda q: mp.mpf(2) * m_mu_bare(q, vol41) * (mp.mpf(1) - delta_req) * f_bor(q)
         - mp.mpf(12)
         - mp_me,
@@ -421,7 +421,7 @@ def main() -> int:
     ct3_qadj_unproj_kev = e0_kev * hbar_q(q_p) * tr3((q12p + q23p) * vp3)
     ct4_qadj_e21_kev = e0_kev * hbar_q(q_p) * tr3(e21p * (q12p + q23p) * vp3)
 
-    q_p_with_ct3 = mp.findroot(
+    q_p_with_ct3 = mp.findroot(  # measured-inverse: target is the proton-mass pin
         lambda q: m_p_one_term(q, vol41)
         + (mp.mpf(1) / (q * (q - mp.mpf(1))))
         * hbar_q(q)

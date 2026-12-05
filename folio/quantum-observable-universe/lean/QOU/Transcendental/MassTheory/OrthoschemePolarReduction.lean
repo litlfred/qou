@@ -50,7 +50,7 @@ import Mathlib.Analysis.SpecialFunctions.PolarCoord
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory intervalIntegral Set
-open QOU.Archimedean QOU.Archimedean.IdealTetrahedronConcavity
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
 
 /-! ### 1. The radial integral
 

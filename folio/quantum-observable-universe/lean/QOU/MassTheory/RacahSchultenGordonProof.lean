@@ -400,7 +400,8 @@ theorem sum_tZ_eq (hd : (q : K) - (q : K)⁻¹ ≠ 0) (hq : ∀ n : ℕ, 0 < n �
     intro m; induction m with
     | zero => simp [qfactB]
     | succ m ih => rw [qfactB_succ]; exact mul_ne_zero (hq _ (by omega)) ih
-  rw [racahSumB_eq_quotients q hfact]
+  rw [racahSumB_eq_quotients q (fun m => isUnit_iff_ne_zero.2 (hfact m))]
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
   obtain ⟨N, rfl⟩ : ∃ N, n = N + 1 := ⟨n - 1, by omega⟩
   rw [sum_range_succ']
   have t0 : tZ q (j₁ : ℤ) j₂ j₃ j₄ j₅ j₆ (((0 : ℕ) : ℤ) - 1) = 0 := by
@@ -504,7 +505,7 @@ theorem qSchultenGordon_proved {K : Type*} [Field K] (q : Kˣ)
   exact T
 
 /-- Below the bottom of the admissible range the Racah window is empty. -/
-theorem racahSumB_below {K : Type*} [Field K] (q : Kˣ) (j₀ j₂ j₃ j₄ j₅ j₆ : ℕ)
+theorem racahSumB_below {K : Type*} [CommRing K] (q : Kˣ) (j₀ j₂ j₃ j₄ j₅ j₆ : ℕ)
     (h246 : Tri j₂ j₄ j₆) (h345 : Tri j₃ j₄ j₅) (hj₀ : 1 ≤ j₀)
     (hbot : Tri j₀ j₂ j₃ ∧ Tri j₀ j₅ j₆)
     (hbelow : ¬ (Tri (j₀ - 1) j₂ j₃ ∧ Tri (j₀ - 1) j₅ j₆)) :
@@ -552,12 +553,12 @@ theorem racahCol_eq_overlap_proved {K : Type*} [Field K] (q : Kˣ)
     ∀ n, (Tri (j₀ + n) j₂ j₃ ∧ Tri (j₀ + n) j₅ j₆) →
       racahCol q j₂ j₃ j₄ j₅ j₆ (j₀ + n) = racahCol q j₂ j₃ j₄ j₅ j₆ j₀ *
         overlapColumn
-          (colA q hq j₀ j₂ j₃ j₅ j₆ hj₀ ⟨hbot.1.2.2.trans (by omega), hbot.1.2.1⟩
+          (colA q (fun n hn => isUnit_iff_ne_zero.2 (hq n hn)) j₀ j₂ j₃ j₅ j₆ hj₀ ⟨hbot.1.2.2.trans (by omega), hbot.1.2.1⟩
             ⟨hbot.2.2.2.trans (by omega), hbot.2.2.1⟩)
           (fun n => midP q (j₀ + n) j₂ j₃ j₄ j₅ j₆)
           (fun n => coefDn q (j₀ + n) j₂ j₃ j₅ j₆) 0 n := by
   set S := racahCol q j₂ j₃ j₄ j₅ j₆ with hS
-  set A := colA q hq j₀ j₂ j₃ j₅ j₆ hj₀ ⟨hbot.1.2.2.trans (by omega), hbot.1.2.1⟩
+  set A := colA q (fun n hn => isUnit_iff_ne_zero.2 (hq n hn)) j₀ j₂ j₃ j₅ j₆ hj₀ ⟨hbot.1.2.2.trans (by omega), hbot.1.2.1⟩
     ⟨hbot.2.2.2.trans (by omega), hbot.2.2.1⟩ with hA
   set p := overlapColumn A (fun n => midP q (j₀ + n) j₂ j₃ j₄ j₅ j₆)
     (fun n => coefDn q (j₀ + n) j₂ j₃ j₅ j₆) 0 with hp

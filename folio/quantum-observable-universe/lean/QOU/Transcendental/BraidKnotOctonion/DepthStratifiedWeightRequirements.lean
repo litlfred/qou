@@ -42,7 +42,7 @@ Three structural facts, each of which retires or fails to retire a candidate:
 * `phi_eq_zero_of_weights_vanish` — **a weight family that vanishes on the
   depth-`k` stratum makes `Φ_k` identically zero**, whatever the characters.
   This is the invariant that retires `y_λ` for `k ≥ N`: at `N = 2` the
-  hook-content row cap (`Eightfold.RowCapObstruction`; `[N + c]_q = [0]_q = 0`
+  hook-content row cap (`RowCapObstruction`; `[N + c]_q = [0]_q = 0`
   at the cell of content `−N`) forces `y_λ = 0` for every `λ` with more than
   `N` rows, i.e. for every `λ` of depth `≥ N`. The depth-3 chirality channel
   the FR-pullback test probes is therefore *vacuous* under `y_λ`.
@@ -137,7 +137,7 @@ identically — for *every* braid, so the stratum carries no information at all.
 This is the invariant behind the `y_λ` exclusion: at `SU(N)` the Markov/Ocneanu
 weight is `y_λ ∝ ∏_□ [N + c(□)]_q / [h(□)]_q`, and a `λ` with more than `N` rows
 has a cell of content `−N`, contributing `[0]_q = 0`
-(`Eightfold.RowCapObstruction`). Depth `k` means `k + 1` rows, so `y_λ = 0`
+(`RowCapObstruction`). Depth `k` means `k + 1` rows, so `y_λ = 0`
 throughout every stratum of depth `≥ N`. At the production `N = 2` that is
 every stratum from depth 2 up — including the depth-3 chirality channel. -/
 theorem phi_eq_zero_of_weights_vanish (s : Finset ι) (w m c : ι → ℝ)
