@@ -9,7 +9,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-05T10:00:00Z
+updated_at: 2026-12-05T10:45:00Z
 parent: qou-ifwe
 ---
 
@@ -24,3 +24,7 @@ Census (extended scanner, restored cache, 3,466 modules): 571 local-classical de
 ## 2026-12-05T10:00Z (session_0151ZZJx5fqde6sWvRBQrm2u)
 
 Slice 2 on the 35 stratum-changing declarations: PR #11785, issue #11784, triage in docs/audits/2026-12-05-qou-4ljd-local-classical-slice-2.md. 7 moved S2 -> S1 by proof-only edits (tr_finset_sum, dprod_push, strand_far, ConvexOn.sum, ConcaveOn.sum, qPoch_eq_zero_of_pow_eq_one, exists_preimage_sum). New pattern: omega closing a non-arithmetic goal reaches Classical.choice; `exact absurd h (by omega)` does not. 24 others need an added Decidable hypothesis (statement change, owner call) or are classical by content; 3 opaque carriers and instDecEqSYT stay; rescaleAt is gone. Next: plan item 2 (39 classical + Finset.induction sites) and an omega-pattern scan.
+
+## 2026-12-05T10:45Z (session_0151ZZJx5fqde6sWvRBQrm2u)
+
+#11785 merged. Batch 3 (plan item 2) is PR #11825: 18 of the 40 classical + Finset.induction sites moved to Finset.cons_induction in 17 files, proof-only, lean-direct clean. 22 stay: 13 need classical elsewhere in the proof (Finset.filter, DecidableEq), 2 have a rw tied to the insert form, 7 could not be checked in this container (missing Mathlib olean HahnSeries.PowerSeries; HurwitzExpLog and HAdicDrinfeld cones failed to build; PLMapsTopology and SU4FourRowHankelNormalization did not compile before the edit). What remains of this epic is mostly statement changes (add a Decidable hypothesis), an owner call, listed in docs/audits/2026-12-05-qou-4ljd-local-classical-slice-2.md.
