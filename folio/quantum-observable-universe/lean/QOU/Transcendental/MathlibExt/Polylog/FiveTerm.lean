@@ -18,7 +18,7 @@ The derivative-in-`x`-vanishes argument (with `Li₂'(x) = −log(1−x)/x`, Bri
 `hasDerivAt_LiTwo`) and the `x → 0⁺` boundary evaluation are already carried
 out, sorry-free, for the **Rogers** normalisation
 `L(x) = Li₂(x) + ½ log x · log(1−x)` in
-`QOU.QBeta.FiveTwoAbelFiveTerm.rogersL_fiveTerm`. This file does not repeat that
+`FiveTwoAbelFiveTerm.rogersL_fiveTerm`. This file does not repeat that
 analysis: it transports the Rogers form to the `Li₂` form. With
 `A = log x, B = log(1−x), C = log y, D = log(1−y), E = log(1−xy)` every
 half-`log·log` correction splits into `A, …, E`, and the five corrections sum to
@@ -33,10 +33,10 @@ rest is `linear_combination`.
 * `Li₂(1/2) = π²/12 − (log 2)²/2`: `DilogReflection.LiTwo_half` (same file).
 -/
 
-namespace QOU.Transcendental.Polylog.FiveTerm
+namespace Polylog.FiveTerm
 
 open QPochhammer DilogReflection FiveTwoRogersReflection
-open QOU.QBeta.FiveTwoAbelFiveTerm
+open FiveTwoAbelFiveTerm
 
 variable {x y : ℝ}
 
@@ -77,4 +77,4 @@ theorem rogersL_fiveTerm_add (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y 
         + rogersL (y * (1 - x) / (1 - x * y)) := by
   linear_combination rogersL_fiveTerm hx0 hx1 hy0 hy1
 
-end QOU.Transcendental.Polylog.FiveTerm
+end Polylog.FiveTerm

@@ -56,7 +56,7 @@ import QOU.Transcendental.MathlibExt.GaussianSumBounds
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — the term pin: `log S_{M,k}` through two Kashaev terms -/
 
@@ -595,7 +595,7 @@ theorem whiteheadKashaev_le_peak_mul {M : ℕ} (hM1 : 1 ≤ M) :
       push_cast
       have hx : (0:ℝ) ≤ x := by positivity
       nlinarith
-    have hG := QOU.MathlibExt.sum_exp_neg_mul_succ_sq_le ha0 n
+    have hG := MathlibExt.sum_exp_neg_mul_succ_sq_le ha0 n
     linarith
   have hA : whRight M ≤ S0 * (2 + Real.sqrt (π / a) / 2) := by
     unfold whRight
@@ -645,7 +645,7 @@ theorem peak_mul_le_whiteheadKashaev {M W : ℕ} (hW : whPeak M + W ≤ M)
     unfold whRight
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
       (fun m hm _ => (whiteheadTerm_pos (by have := Finset.mem_range.mp hm; omega)).le)
-  have hG := QOU.MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb W
+  have hG := MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb W
   have hA : S0 * (Real.sqrt (π / b) / 2 - whTail M W) ≤ whRight M := by
     calc S0 * (Real.sqrt (π / b) / 2 - whTail M W)
         ≤ S0 * ∑ m ∈ Finset.range (W + 1), Real.exp (-b * (m : ℝ) ^ 2) :=

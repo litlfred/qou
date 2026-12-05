@@ -19,7 +19,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SumIntegralComparisons
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory Set
 
@@ -108,4 +108,4 @@ theorem half_sqrt_sub_tail_le_sum_exp_neg_mul_sq {a : ℝ} (ha : 0 < a) (n : ℕ
   rw [hsplit]
   linarith
 
-end QOU.MathlibExt
+end MathlibExt
