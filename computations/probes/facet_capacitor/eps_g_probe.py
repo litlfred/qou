@@ -20,7 +20,7 @@ for name,Ctarget in (("P1 Q^2/2C=E0, Q=1",lambda E0:1/(2*E0)),("P2 Q^2/2C=h*E0, 
         res.append((name,fac,v)); print(name,fac,"eps*a*E0 =",mp.nstr(v,12))
 # S2 hit test: candidates from corpus objects for eps*a*E0 within 1 %
 cands={"1":1,"q":q,"1/q":1/q,"q-1":q-1,"hbar_q=1-1/q":1-1/q,"hbar_q^2":(1-1/q)**2,"h":h,"1/2":mpf(1)/2,"z_D":q**3/(q**2+1),"q(q-1)":q*(q-1),"1/(q(q-1))":1/(q*(q-1)),"[2]=q+1/q":q+1/q}
-hits=[(n,f,cn) for (n,f,v) in res for cn,cv in cands.items() if abs(v/cv-1)<0.01]
+hits=[(n,f,cn) for (n,f,v) in res for cn,cv in cands.items() if abs(v/cv-1)<mpf("0.01")]
 print("S2 trials: 4 premises/facets x",len(cands),"candidates =",4*len(cands),"; hits:",hits)
 # S3 Planck lengths
 for nm,l in (("q/(q-1)",q/(q-1)),("sqrt(q)(q-1)",sqrt(q)*(q-1))): print("S3 Planck",nm,mp.nstr(l,10))
