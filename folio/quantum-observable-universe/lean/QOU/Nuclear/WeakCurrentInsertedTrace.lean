@@ -1,4 +1,5 @@
 import QOU.Nuclear.FlavourC1LabelledTrace
+import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 
 /-!
 # The weak-current-inserted flavour trace (a reading, not adopted)
@@ -122,5 +123,42 @@ common unit the current-inserted reading is exactly twice C1 in the classical li
 theorem classical_ratio :
     ((1 : R) + 1) ^ 2 + chi21 (1 : R) 1 = 2 * (1 + chi21 (1 : R) 1) ∧ 1 + chi21 (1 : R) 1 = 3 := by
   unfold chi21; rw [trace_V3A_eq]; constructor <;> ring
+
+/-! ## Rate side: the loop carries the axial depletion of `g_A⁽⁰⁾`
+
+The corpus derives `g_A⁽⁰⁾(q) = (5/3)·[3]/[2]²` from the spin-flavour charge `5/3`
+(`SpinFlavour.axial_charge`) and the identity `[2]² − 1 = [3]`
+(`WeakDecayKMSPassivityAndCouplings.axial_reflection_depletion_cleared`). Here both factors are
+read off the current loop: `[2]²` is its eigenvalue on the `χ_(3)` line and `[3]` its excess
+`w ⬝ w` over C1. So the cleared `g_A⁽⁰⁾` identity holds with the loop's own data. This identifies
+the loop's q-structure with the axial coupling's; the factor `5/3` still comes from spin-flavour,
+not from this loop. -/
+
+open QOU.StandardModel in
+/-- The loop eigenvalue on `χ_(3)` is `[2]²` and its excess over C1 is `[3]`, for a unit `q`. -/
+theorem loop_data_unit (q : Rˣ) :
+    J (q : R) ↑q⁻¹ *ᵥ wvec (q : R) ↑q⁻¹ = (qTwoUnit q) ^ 2 • wvec (q : R) ↑q⁻¹ ∧
+      wvec (q : R) ↑q⁻¹ ⬝ᵥ wvec (q : R) ↑q⁻¹ = qThreeUnit q := by
+  have hq : (q : R) * ↑q⁻¹ = 1 := Units.mul_inv q
+  refine ⟨?_, ?_⟩
+  · rw [J_w _ _ hq]; rfl
+  · simp [wvec, dotProduct, Fin.sum_univ_three, qThreeUnit]; ring
+
+open QOU.StandardModel in
+/-- **The axial depletion from the loop**: with `λ` the loop eigenvalue on `χ_(3)` and `w ⬝ w` its
+excess, `3⟨p↑|A|p↑⟩·(λ − 1) = 5⟨p↑|p↑⟩·(w ⬝ w)`, the cleared form of
+`g_A⁽⁰⁾ = (5/3)(1 − λ⁻¹)`. -/
+theorem axial_depletion_from_loop (q : Rˣ) (lam : R)
+    (hlam : J (q : R) ↑q⁻¹ *ᵥ wvec (q : R) ↑q⁻¹ = lam • wvec (q : R) ↑q⁻¹) :
+    3 * (spinFlavourAxialSum : R) * (lam - 1) =
+      5 * (spinFlavourNormSq : R) * (wvec (q : R) ↑q⁻¹ ⬝ᵥ wvec (q : R) ↑q⁻¹) := by
+  obtain ⟨h1, h2⟩ := loop_data_unit (R := R) q
+  -- the middle entry of `w` is `1`, so the eigenvalue is read off there
+  have e : lam = (qTwoUnit q) ^ 2 := by
+    have a := congrFun hlam 1
+    have b := congrFun h1 1
+    simp [wvec] at a b
+    rw [← a, b]
+  rw [e, h2, ← axial_reflection_depletion_cleared]
 
 end QOU.QBeta.WeakCurrentInsertedTrace

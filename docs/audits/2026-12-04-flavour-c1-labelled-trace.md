@@ -225,5 +225,9 @@ q = 1 value Q_β/m_e = 3/4?
   corpus already derives this same q-factor for the axial coupling:
   g_A⁽⁰⁾(q) = (5/3)·[3]/[2]² (`WeakDecayKMSPassivityAndCouplings.gAZero_eq_five_thirds_qThree_div_qTwo_sq`,
   classical value 5/4). The current loop therefore carries the g_A structure. That is a structural reason to
-  read it on the rate side (g_A, τ_n) rather than as Q_β, which agrees with the caveat above. Whether it
-  reproduces g_A⁽⁰⁾ exactly, including the 5/3 SU(6) factor, is not proved here.
+  read it on the rate side (g_A, τ_n) rather than as Q_β, which agrees with the caveat above. Lean
+  `axial_depletion_from_loop` proves the cleared identity 3⟨p↑|A|p↑⟩(λ − 1) = 5⟨p↑|p↑⟩(w·w), where λ is
+  the loop eigenvalue on χ₍₃₎ and w·w its excess. That is g_A⁽⁰⁾ = (5/3)(1 − λ⁻¹) read off the loop's own data.
+  The q-structure of g_A⁽⁰⁾ is the current loop. The 5/3 still comes from the spin-flavour charge, not from
+  the loop. Card outcome (coordinator, standing rule): "Record it, test it on the rate"; C1 is not replaced
+  and nothing is wired.
