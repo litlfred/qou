@@ -118,5 +118,14 @@
     "negative": "with BOTH variables non-real it is false, and the deviation is not even a real multiple of pi^2 -- it has a non-zero imaginary part.",
     "for_the_lane": "reaches the 5_2 pair (y_3, y_1); does not reach (y_1, conj y_1), which is the pair Vol(5_2) needs.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route54_complex_pentagon_probe.py",
+  "scriptHash": "26dd056aefa0",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:28:40.250145+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

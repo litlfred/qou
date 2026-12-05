@@ -742,7 +742,14 @@ def main() -> int:
             # nucleon spacing and is about 10x too weak (owner card 2026-12-04, option C;
             # docs/audits/2026-12-04-binding-error-anatomy.md). The old column is kept as B_3d_cas_MeV.
             E_C_corpus = mp.mpf(coulomb_energy_mev(Z, A))
-            B_pred = r3d["b_strong_MeV"] - E_C_corpus
+            # Mirror rule (owner tap 2026-12-05, Conditional on StrongChargeSymmetric,
+            # QOU/Nuclear/MirrorPlacementSymmetry.lean): the strong part is evaluated with
+            # min(Z, N) protons, so swapping p and n leaves it unchanged. Equal to the evaluator
+            # for Z <= N; for Z > N it is the unique charge-symmetric extension
+            # (eq_mirrorSym_of_symm_of_agree). docs/audits/2026-12-05-beta-conversion-strong-split.md.
+            b_strong_mirror = (r3d["b_strong_MeV"] if Z <= N
+                               else tet_eval.evaluate(N, Z)["b_strong_MeV"])
+            B_pred = b_strong_mirror - E_C_corpus
             B_3d_cas = r3d["b_pred_cas_MeV"]
             B_3d_beta = r3d["b_pred_beta_MeV"]
             B_3d_belt_occ = r3d["b_pred_belt_occ_MeV"]
@@ -812,6 +819,8 @@ def main() -> int:
         # Caveats
         caveats = []
         caveats.append("Family A λ_A (PROVED)")
+        if Z > N and A >= 2:
+            caveats.append("Conditional: mirror rule, strong part at min(Z,N) protons (StrongChargeSymmetric)")
         if Z > 0 and N > 0:
             caveats.append("flavor-split (PROVED)")
         if A >= 2:

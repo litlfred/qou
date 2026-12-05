@@ -43,7 +43,7 @@ literals, zero `sorry`) the exact relationship between:
      Under the explicit radial surface-flatness hypothesis `D = -(q - 1) / 4` alongside
      the Dirac kinetic-normalized spin-orbit coupling `C = -(q - 1)` on the exact rational
      interval `43 / 39 < q < 19 / 17`, all seven closures `{2, 8, 20, 28, 50, 82, 126}`
-     (`QOU.Common.magicSet`) strictly dominate the competing non-magic sub-shell gaps at
+     (`MagicNumbers.magicSet`) strictly dominate the competing non-magic sub-shell gaps at
      `14`, `40`, `64`, `100`, and `114`.
 
 ## References
@@ -288,7 +288,7 @@ class RadialSpinOrbitReductionHypothesis
 
 /-- **Conditional `7/7` Magic-Closure Dominance Theorem (`§3b-cond`, `0 sorry`)**:
     Under `[h : RadialSpinOrbitReductionHypothesis F q]`, every one of the seven magic
-    shell gaps `{2, 8, 20, 28, 50, 82, 126}` (`QOU.Common.magicSet`) in the centroid-subtracted
+    shell gaps `{2, 8, 20, 28, 50, 82, 126}` (`MagicNumbers.magicSet`) in the centroid-subtracted
     Nilsson spectrum strictly dominates both the competing `N = 3` harmonic-oscillator
     sub-closure gap at `40` and the largest spin-orbit sub-shell gaps at `14` (`= 64`)
     and `114`. -/
@@ -330,14 +330,14 @@ def hoCumulative (N : ℕ) : ℕ :=
 def intruderClosure (N : ℕ) : ℕ :=
   hoCumulative N + (2 * N + 4)
 
-/-- **Exact bridge to `QOU.Common.magicSet`**: the three light harmonic closures
+/-- **Exact bridge to `MagicNumbers.magicSet`**: the three light harmonic closures
     `(N = 0, 1, 2 -> 2, 8, 20)` together with the four high-`j` spin-orbit intruder
     closures `(N = 2, 3, 4, 5 -> 28, 50, 82, 126)` equal the canonical seven-element
-    finset `QOU.Common.magicSet`. -/
+    finset `MagicNumbers.magicSet`. -/
 theorem mayer_jensen_closures_eq_magicSet :
     ({hoCumulative 0, hoCumulative 1, hoCumulative 2,
       intruderClosure 2, intruderClosure 3, intruderClosure 4, intruderClosure 5} : Finset ℕ) =
-      QOU.Common.magicSet := by
+      MagicNumbers.magicSet := by
   decide
 
 end NilssonSpectrumAndPrune

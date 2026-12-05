@@ -26,7 +26,9 @@ The figure-eight knot $4_1$ is amphichiral. Its volume $\mathrm{Vol}(4_1) = 2.02
 
 See [Table 3](#tbl:building-block-knots-table3-data).
 
-## Table 4: Antiparticle completion
+## Table 4: Mirror completion
+
+Table 4 lists each word's mirror, which is its time reversal. The [antiparticle](#def:antiparticle) keeps the knot and dualises the strand weights, so it adds no new knot.
 
 See [Table 4](#tbl:building-block-knots-table4-data).
 

@@ -85,7 +85,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace QOU.QBeta.FiveTwoExtendIdentification
 
-open QOU.MathlibExt QOU.Archimedean FiveTwoRogersExtend
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint FiveTwoRogersExtend
 open FiveTwoRogersReflection
 
 /-- The **analytic** Rogers `L`, principal branches. -/

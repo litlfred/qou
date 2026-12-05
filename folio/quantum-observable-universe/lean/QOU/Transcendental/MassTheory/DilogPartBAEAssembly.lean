@@ -32,6 +32,7 @@ Archimedean throughout (`ℝ`): `Real.log`, `atTop` limits.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 

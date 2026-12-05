@@ -126,6 +126,9 @@ after it. No fit; no `B_AME`; nothing wired.
    pyhecke.gram (RADICAL, det G = 0)
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import warnings
@@ -158,7 +161,7 @@ except Exception:  # pragma: no cover
 
 NF = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 NAMES = ["gamma", "s0", "s1", "L+", "L-", "e-"]
-Q_TEST = [1.02, 1.1099785827513808, 1.5, 2.7, 4.0]
+Q_TEST = [1.02, _NI.Q0_PROTON_PIN_16DP, 1.5, 2.7, 4.0]
 
 
 def std_char_numeric(qv: float) -> list:

@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module
@@ -56,23 +56,24 @@ theorem panel_quadratic (α : Type*) [Fintype α] [DecidableEq α] (q : ℕ)
     cliqueAdj α * cliqueAdj α = ((q : ℤ) - 1) • cliqueAdj α + (q : ℤ) • (1 : Matrix α α ℤ) := by
   rw [clique_adj_sq, hq]; push_cast; congr 1 <;> congr 1 <;> ring
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The edge-label update matrix of one crossing, convention `σ ↦ q·1 − e`. -/
-def twistEdge (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; -1, -q⁻¹]
+def twistEdge (q : Kˣ) : Matrix (Fin 2) (Fin 2) K := !![(q : K), 0; -1, -((q⁻¹ : Kˣ) : K)]
 
 /-- The twist-region label obeys the balanced Hecke relation. -/
-theorem twistEdge_sq (q : K) (hq : q ≠ 0) :
-    twistEdge q * twistEdge q = (q - q⁻¹) • twistEdge q + 1 := by
+theorem twistEdge_sq (q : Kˣ) :
+    twistEdge q * twistEdge q = ((q : K) - ((q⁻¹ : Kˣ) : K)) • twistEdge q + 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [twistEdge, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [twistEdge, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    first | ring1 | linear_combination Units.mul_inv q
 
 /-- `(a + b e)(q − e) = (q a) + (−a − q⁻¹ b) e` when `e² = (q + q⁻¹) e`: the update is exact. -/
-theorem twistEdge_mul {A : Type*} [Ring A] [Algebra K A] (q : K) (e : A)
-    (he : e * e = (q + q⁻¹) • e) (a b : K) :
-    (algebraMap K A a + b • e) * (algebraMap K A q - e) =
-      algebraMap K A (q * a) + (-a - q⁻¹ * b) • e := by
-  have h1 : (b • e) * e = (b * (q + q⁻¹)) • e := by rw [smul_mul_assoc, he, smul_smul]
+theorem twistEdge_mul {A : Type*} [Ring A] [Algebra K A] (q : Kˣ) (e : A)
+    (he : e * e = ((q : K) + ((q⁻¹ : Kˣ) : K)) • e) (a b : K) :
+    (algebraMap K A a + b • e) * (algebraMap K A (q : K) - e) =
+      algebraMap K A ((q : K) * a) + (-a - ((q⁻¹ : Kˣ) : K) * b) • e := by
+  have h1 : (b • e) * e = (b * ((q : K) + ((q⁻¹ : Kˣ) : K))) • e := by rw [smul_mul_assoc, he, smul_smul]
   simp only [add_mul, mul_sub, h1, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
     mul_smul_comm, mul_one, map_mul]
   module
