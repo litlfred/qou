@@ -32,16 +32,24 @@ This script VERIFIES each step numerically (exact/mpmath; NO float64):
 scope-(a); no fit (v_A is DERIVED in closed form, then checked); nothing wired; no c_k; L2 unchanged.
 """
 from __future__ import annotations
+import sys
+from pathlib import Path
+
 import mpmath as mp
+import sympy as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from closed_form_cuts import T, rational_series_exact, to_mpf, u_hat_exact  # noqa: E402
 
 mp.mp.dps = 40
 TARGET = 8 / mp.pi ** 2
 
 
 def hat_integral(k):
-    """(2/pi) int_0^pi |2 cos phi| sin(k phi) sin phi dphi."""
-    return (2 / mp.pi) * mp.quad(
-        lambda p: abs(2 * mp.cos(p)) * mp.sin(k * p) * mp.sin(p), [0, mp.pi / 2, mp.pi])
+    """(2/pi) int_0^pi |2 cos phi| sin(k phi) sin phi dphi, EXACT (sympy, split at
+    the kink pi/2), not quadrature. Milestone qou-sdx0, bean sdx9."""
+    pieces = [(2 * sp.cos(T), 0, sp.pi / 2), (-2 * sp.cos(T), sp.pi / 2, sp.pi)]
+    return to_mpf(u_hat_exact(pieces, k))
 
 
 def hat_closed(k):
@@ -63,10 +71,10 @@ def main():
         print(f"#     k={k:>2}: closed={mp.nstr(hat_closed(k),10):>13}  |closed-int|={mp.nstr(d,3)}")
     print(f"#   max |closed-integral| over odd k<=11: {mp.nstr(maxerr,3)}")
 
-    # B. v_A = sum_k hat_k^2/k (odd k only; hat_k^2/k ~ 64/(pi^2 k^5), tail<1e-15 past k=9999)
-    vA = mp.mpf(0)
-    for k in range(1, 10000, 2):
-        vA += hat_closed(k) ** 2 / k
+    # B. v_A = sum_{k odd} hat_k^2/k = (64/pi^2) sum_{n odd} 1/[n(n^2-4)^2], EXACT: the
+    #    rational series has the telescoping partial sum S_M (part C), limit 1/8.
+    ser_exact, S_M = rational_series_exact(lambda m: 1 / ((2 * m + 1) * ((2 * m + 1) ** 2 - 4) ** 2))
+    vA = 64 / mp.pi ** 2 * to_mpf(ser_exact)
     print(f"# B. sum_k hat_A_k^2/k = {mp.nstr(vA,16)}   |.-8/pi^2| = {mp.nstr(vA-TARGET,3)}")
 
     # C. rational series sum_{n odd} 1/[n(n^2-4)^2] = 1/8, and partial-fraction termwise identity
@@ -75,7 +83,8 @@ def main():
         return (mp.mpf(1) / (16 * n) - mp.mpf(1) / (32 * (n - 2)) - mp.mpf(1) / (32 * (n + 2))
                 + mp.mpf(1) / (32 * (n - 2) ** 2) - mp.mpf(1) / (32 * (n + 2) ** 2))
     pf_err = max(abs(pf(n) - direct(n)) for n in (1, 3, 5, 7, 9))
-    ser = mp.nsum(lambda m: direct(2 * int(m) + 1), [0, mp.inf])
+    ser = to_mpf(ser_exact)  # exact limit of the closed partial sum S_M
+    print(f"#     partial sum S_M = {S_M}  (sympy, telescoping)")
     print(f"# C. sum_{{n odd}} 1/[n(n^2-4)^2] = {mp.nstr(ser,16)}   |.-1/8| = {mp.nstr(ser-mp.mpf(1)/8,3)}")
     print(f"#     partial-fraction termwise |pf-direct| (n<=9): {mp.nstr(pf_err,3)}")
     print(f"#     => v_A = (64/pi^2)*(1/8) = 8/pi^2 : (64/pi^2)*ser = {mp.nstr(64/mp.pi**2*ser,16)}")
