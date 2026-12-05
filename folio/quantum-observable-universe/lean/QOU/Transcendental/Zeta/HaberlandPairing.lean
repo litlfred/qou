@@ -1,4 +1,5 @@
 import MathlibExt.PeriodPolynomialPairing
+import QOU.Core.ConjPoly
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import Mathlib.Analysis.SpecialFunctions.Exp
@@ -72,16 +73,6 @@ lemma natDegree_periodPolynomial_le (k : ℕ) (f : ℂ → ℂ) :
   unfold periodPolynomial
   refine natDegree_sum_le_of_forall_le _ _ fun n _ => ?_
   exact (natDegree_C_mul_X_pow_le _ _).trans (Nat.sub_le _ _)
-
-/-- Complex conjugation of the coefficients. -/
-noncomputable def conjPoly (P : ℂ[X]) : ℂ[X] := P.map (starRingEnd ℂ)
-
-lemma natDegree_conjPoly_le {P : ℂ[X]} {w : ℕ} (h : P.natDegree ≤ w) :
-    (conjPoly P).natDegree ≤ w :=
-  (natDegree_map_le).trans h
-
-@[simp] lemma conjPoly_conjPoly (P : ℂ[X]) : conjPoly (conjPoly P) = P := by
-  simp [conjPoly, Polynomial.map_map]
 
 /-- The standard fundamental domain of `SL₂(ℤ)` in the upper half-plane. -/
 def fundamentalDomain : Set ℂ := {z | 0 < z.im ∧ |z.re| ≤ 1 / 2 ∧ 1 ≤ ‖z‖}

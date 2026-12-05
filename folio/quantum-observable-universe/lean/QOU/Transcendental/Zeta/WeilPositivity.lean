@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.MellinTransform
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Complex.CauchyIntegral
+import QOU.Core.RiemannXiAlgebra
 
 /-!
 # Weil positivity and the Riemann hypothesis
@@ -52,27 +53,10 @@ namespace QOU.Transcendental.Zeta.Weil
 open Complex ComplexConjugate
 open scoped ComplexOrder
 
-/-- Riemann's `ξ(s) = ½ s (s - 1) Λ(s)`, written with the entire part `Λ₀` of Mathlib's
-completed zeta function: `Λ(s) = Λ₀(s) - 1/s - 1/(1 - s)` gives `s(s-1)Λ(s) = s(s-1)Λ₀(s) + 1`. -/
-noncomputable def riemannXi (s : ℂ) : ℂ := (s * (s - 1) * completedRiemannZeta₀ s + 1) / 2
-
 theorem differentiable_riemannXi : Differentiable ℂ riemannXi := by
   unfold riemannXi
   exact (((differentiable_id.mul (differentiable_id.sub_const 1)).mul
     differentiable_completedZeta₀).add_const 1).div_const 2
-
-/-- Off `s = 0, 1`, `ξ(s) = ½ s (s - 1) Λ(s)`. -/
-theorem riemannXi_eq {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
-    riemannXi s = s * (s - 1) * completedRiemannZeta s / 2 := by
-  have h1 : (1 : ℂ) - s ≠ 0 := sub_ne_zero.mpr (Ne.symm hs1)
-  have h2 : s - 1 ≠ 0 := sub_ne_zero.mpr hs1
-  rw [riemannXi, completedRiemannZeta_eq]
-  field_simp
-  ring
-
-/-- `ξ(0) = ξ(1) = 1/2`. -/
-theorem riemannXi_zero : riemannXi 0 = 1 / 2 := by simp [riemannXi]
-theorem riemannXi_one : riemannXi 1 = 1 / 2 := by simp [riemannXi]
 
 /-- The multiplicity of `ρ` as a zero of `ξ` (`0` when `ξ(ρ) ≠ 0`). -/
 noncomputable def zeroMult (ρ : ℂ) : ℕ := analyticOrderNatAt riemannXi ρ
@@ -133,10 +117,6 @@ theorem re_half_of_xi_eq_zero (hRH : RiemannHypothesis) {ρ : ℂ} (h : riemannX
     rw [riemannZeta_def_of_ne_zero hne, hΛ, zero_div] at hζ
     exact hζ rfl
   · exact h1
-
-/-- On the critical line, `1 - conj ρ = ρ`. -/
-lemma one_sub_conj_of_re_half {ρ : ℂ} (h : ρ.re = 1 / 2) : 1 - conj ρ = ρ := by
-  apply Complex.ext <;> simp [h]; norm_num
 
 /-- **RH ⇒ Weil positivity.** Every term is `mult(ρ) |ĝ(ρ)|² ≥ 0`. -/
 theorem weilPositivity_of_RH (hRH : RiemannHypothesis) : WeilPositivity := by

@@ -79,7 +79,7 @@ which is candidate E above. It is bar-even with non-negative coefficients, so `p
 
 ## Addendum 3: Garoufalidis–Zagier descendants and rational-point series (conditional)
 
-Lean: `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MuPGZDescendantConditional.lean` (sorry-free).
+Lean: `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPGZDescendantConditional.lean` (sorry-free).
 
 **Literature.** Garoufalidis–Zagier, *Knots, perturbative series and quantum modularity*, arXiv:2111.06645 (held as `library/arxiv-2111.06645v3`). §2.2 covers the four constructions of `Φ^K_{α,σ}` and their arithmetic. §7.1 covers the descendant Habiro-like functions, the rows of the matrix `Φ̂` for 4₁. For every `α ∈ ℚ/ℤ`, `σ ∈ 𝒫_K` and descendant row, the normalised coefficients lie in `F_σ(ζ_c)`, with `F = ℚ(√−3)` for 4₁. They are algebraic.
 
