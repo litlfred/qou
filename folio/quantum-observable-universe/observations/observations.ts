@@ -129,6 +129,7 @@ export default chapter({
         "pauli-ladder-fermi-spacing",
         "folded-yukawa-shell-term",
         "coulomb-cell-fibre-steps",
+        "site-packed-charge",
         "watson-fcc-thomson-blob-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",

@@ -57,6 +57,19 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.CutApplyOrder
+import QOU.Core.LogCutOrder
+import QOU.Core.ContactSpectralLogCuts
+import QOU.Core.ExpCutAdd
+import QOU.Core.ExpLogCut
+import QOU.Core.LogCutAdd
+import QOU.Core.LogCutMulPos
+import QOU.Core.ChainTraceFactorLogCuts
+import QOU.Core.MultiplicityNotExtensiveCuts
+import QOU.Core.FHWExponentWindowAlgebra
+import QOU.Core.IntraOrderingInvarianceConfinement
+import QOU.Core.FreeEnergyReadingIsSignedBlocks
+import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.HyperrealLimitTransferAlgebra
 import QOU.Core.BranchIntegerPinningAlgebra
 import QOU.Core.PhiQConvergenceAlgebra
@@ -1243,6 +1256,7 @@ import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
+import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.MarkovMirrorRefutation
 -- D15 Pachner–Pentagon (conj:pachner-pentagon-borromean): §3b conjecture-class
 -- with sorry-free consumer theorems. Wired so CI type-checks it (not an orphan).
@@ -2391,6 +2405,8 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
+import QOU.StandardModel.MatterHalfFromParity
+import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.HyperchargeWittOrientation
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.StandardModel.BringConjugationOnGm
@@ -2861,7 +2877,6 @@ import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
 import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
 import QOU.Transcendental.MassTheory.MTower.SlotOriginReal
-import QOU.Transcendental.MassTheory.MTower.SplayDefectReal
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
 import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
 import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal

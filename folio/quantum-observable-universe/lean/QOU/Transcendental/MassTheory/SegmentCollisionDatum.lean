@@ -163,26 +163,24 @@ noncomputable def segKernel (d θ s t : ℝ) : ℝ :=
 noncomputable def segEnergy (d θ ℓ : ℝ) : ℝ :=
   ∫ s in (-ℓ)..ℓ, ∫ t in (-ℓ)..ℓ, segKernel d θ s t
 
-/-- Reversing one segment is the reflection `t ↦ −t`. -/
-theorem segKernel_reflect (d θ s t : ℝ) :
-    segKernel d (π - θ) s t = segKernel d θ s (-t) := by
-  simp only [segKernel, Real.cos_pi_sub]
-  ring_nf
-
 /-- **The local O'Hara term is chirality-blind**: `E(π − θ) = E(θ)`. -/
 theorem segEnergy_reflect (d θ ℓ : ℝ) : segEnergy d (π - θ) ℓ = segEnergy d θ ℓ := by
+  /- Reversing one segment is the reflection `t ↦ −t`. -/
+  have segKernel_reflect (d θ s t : ℝ) :
+      segKernel d (π - θ) s t = segKernel d θ s (-t) := by
+    simp only [segKernel, Real.cos_pi_sub]
+    ring_nf
   unfold segEnergy
   congr 1
   funext s
   simp_rw [segKernel_reflect]
   rw [intervalIntegral.integral_comp_neg (fun t => segKernel d θ s t), neg_neg]
 
-/-- Swapping which segment passes over (`d ↦ −d`) leaves the kernel unchanged. -/
-theorem segKernel_neg_d (d θ s t : ℝ) : segKernel (-d) θ s t = segKernel d θ s t := by
-  simp only [segKernel, neg_sq]
-
 /-- **The local O'Hara term is blind to over/under**: `E(−d) = E(d)`. -/
 theorem segEnergy_neg_d (d θ ℓ : ℝ) : segEnergy (-d) θ ℓ = segEnergy d θ ℓ := by
+  /- Swapping which segment passes over (`d ↦ −d`) leaves the kernel unchanged. -/
+  have segKernel_neg_d (d θ s t : ℝ) : segKernel (-d) θ s t = segKernel d θ s t := by
+    simp only [segKernel, neg_sq]
   simp only [segEnergy, segKernel_neg_d]
 
 /-- **A reflection-symmetric energy with a unique minimiser on `(0, π)` selects the
