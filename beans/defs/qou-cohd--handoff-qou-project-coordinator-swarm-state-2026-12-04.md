@@ -70,7 +70,13 @@ Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coo
 Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 11266, then 11271, 11272, 11298, 11303 when complete. _(thread to update)_
 
 ### Derive the extensive many-body binding term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuUHqejjrhbTAErX3LqqJfop
-PRs: 11260 (W6 Conditional row). Beans: qou-brng. _(thread to update)_
+- Purpose: derive the extensive many-body binding term (the ~0.58 MeV per nearest-neighbour contact missing above A = 40).
+- Status: PR 11260 MERGED 2026-12-04 15:53Z (W6 reading: bonds on the 6-port budget, Conditional row on class BondUsesOneFundamentalPort, no instance; binding 7.3 % mean / 5.2 % median after F1; Lean StrandPairCapHalfBudget + BondFundamentalPortConjecture sorry-free). Audit: docs/audits/2026-12-04-extensive-term-per-contact-shape.md.
+- Open PRs: none. Branch: claude/project-thread-w61iew (merged).
+- Beans: qou-brng (open: derive why a bond uses one fundamental port, not a strand pair), qou-h1e0 (strong deficit, open). Do not close either.
+- Waiting on user: nothing.
+- Next step: derive the bond-to-port rule from the sl_3 web, or show it fails (scope a); W6 overbinds light |N−Z|≥2 nuclei (+66 %), which is the asymmetry bean qou-o16c.
+- Updated: 2026-12-05 01:06Z
 
 ### Research where electron mass comes from — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7ETXk3PT5RgNUyAyhjRBph
 PRs: 11298. Beans: qou-2k68. _(thread to update)_
