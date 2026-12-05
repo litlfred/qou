@@ -239,3 +239,21 @@ in 4 S5-orbits (Addendum 4) and does not fix a first member of the cycle. The el
 (`S₄`-invariance of `±L`) which, if adopted, singles out the A4 classes. Whether to adopt it is a
 Reading and not derived. Closed here; the open items are the premise itself and the non-canonical
 starting point of the Z3 cycle.
+
+## Addendum 7: Lean conditional layer (`GenerationLabelConditional.lean`)
+
+File: `folio/quantum-observable-universe/lean/QOU/StandardModel/GenerationLabelConditional.lean`
+(lean-direct exit 0, no `sorry`; axioms propext/choice/Quot.sound only).
+
+Proved: A5 class sizes sum to 60; `⟨Λ²V,Λ²V⟩ = 2` from the tabulated
+character (6,−2,0,1,1), so two distinct irreducible summands; the Z3
+regular-character identity `x²+1+x⁴ = 1+x+x²` when `x³=1` over any
+commutative ring; and the reduction, from the corpus theorem
+`bringAltF3_stabilizer_subspaces`, that S4-sign-invariance of a class in the
+Prym 3-torsion is exactly membership of the A4 line `(a,a,a,a,2a)`.
+
+Not proved, kept as a premise with no instance: `S4SignInvariant v` for the
+physical Prym class. This restates the S4 premise flagged in the audit
+(it is the N37 sign question in other words); nothing here is a ruling and no
+row of the N table is closed. The Z3 labelling choice (first member of the
+cycle) is untouched.
