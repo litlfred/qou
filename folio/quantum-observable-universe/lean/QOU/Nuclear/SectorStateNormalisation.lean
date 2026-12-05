@@ -19,7 +19,8 @@ Stated over a commutative ring with denominators cleared (§7c):
   exactly the K-jump `w_n − w_p`. The production flavour cell `2U ln q` is this with `w_n − w_p`
   read in the log chart, `q − q⁻¹ ↦ 2 ln q`. So the β reading and the cell are one object.
 
-No measured value enters; nothing here is scored.
+Not the zero split: `perState_ne_zero` (contrast `normalised_split_V3_eq_zero`, which drops
+`K^{⊗3}`). No measured value enters; nothing here is scored.
 -/
 
 namespace QOU.Nuclear.SectorStateNormalisation
@@ -57,5 +58,27 @@ theorem share_classical {e x : R} (wn wp : R) (hj : wn - wp = 2 * x)
     (h : 8 * e = shareCleared wn wp 3 3) : 8 * e = 6 * x := by
   rw [h]; unfold shareCleared
   linear_combination 3 * hj
+
+/-! ### Not the zero split
+
+`FlavourWeightSplit.normalised_split_V3_eq_zero` divides each nucleon weight space's *plain*
+trace by its dimension: `t_n/3 − t_p/3 = 0`, because the plain traces agree. The per-state
+functional here keeps the pivotal weight `K^{⊗3}` (`w_n`, `w_p`) inside the trace before
+dividing by `dim W = 3`. It is not the zero split and not the split by the `q`-dimension
+`3q^{±1}` (which is again the plain split). -/
+
+/-- The plain per-dimension split (cleared by `3`) of equal traces is zero. -/
+theorem plainSplit_zero (t : R) : t - t = 0 := sub_self t
+
+/-- With equal traces `t`, the cleared per-state difference is `(w_n − w_p)·t`. -/
+theorem perState_equal_traces (wn wp t : R) : perStateCleared wn wp t t = (wn - wp) * t := by
+  unfold perStateCleared; ring
+
+/-- **The ruled functional is not the zero split.** Over a domain, with equal traces
+`t ≠ 0` and distinct pivotal weights, the per-state difference is non-zero. -/
+theorem perState_ne_zero [IsDomain R] {wn wp t : R} (hw : wn ≠ wp) (ht : t ≠ 0) :
+    perStateCleared wn wp t t ≠ 0 := by
+  rw [perState_equal_traces]
+  exact mul_ne_zero (sub_ne_zero.mpr hw) ht
 
 end QOU.Nuclear.SectorStateNormalisation
