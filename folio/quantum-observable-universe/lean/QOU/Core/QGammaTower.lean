@@ -145,6 +145,31 @@ theorem dpow_succ_mul (X : K) (n : ℕ) (h : qFact q (n + 1) ≠ 0) :
 theorem dpow_mul_fact (X : K) (n : ℕ) (h : qFact q n ≠ 0) : dpow q X n * qFact q n = X ^ n := by
   unfold dpow; field_simp
 
+
+/-- **Symmetry of the q-binomial**: `[k+m choose k] = [k+m choose m]`, when `[k+m]_q! ≠ 0`. -/
+theorem qBinom_comm (k m : ℕ) (h : qFact q (k + m) ≠ 0) : qBinom q k m = qBinom q m k := by
+  have h1 := qBinom_mul_fact q k m
+  have h2 := qBinom_mul_fact q m k
+  rw [add_comm m k] at h2
+  have hk : qFact q k ≠ 0 := fun e => h (by rw [← h1, e]; ring)
+  have hm : qFact q m ≠ 0 := fun e => h (by rw [← h1, e]; ring)
+  have : (qBinom q k m - qBinom q m k) * (qFact q k * qFact q m) = 0 := by
+    linear_combination h1 - h2
+  have hne : qFact q k * qFact q m ≠ 0 := mul_ne_zero hk hm
+  exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hne)
+
+/-- **Bar involution** (`q ↦ q⁻¹`): `q^{n} [n+1]_{q⁻¹} = [n+1]_q`, i.e.
+`[m]_{q⁻¹} = q^{−(m−1)} [m]_q`. -/
+theorem qInt_inv (hq : q ≠ 0) (n : ℕ) : q ^ n * qInt q⁻¹ (n + 1) = qInt q (n + 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have e : qInt q⁻¹ (n + 1 + 1) = 1 + q⁻¹ * qInt q⁻¹ (n + 1) := by
+      rw [show n + 1 + 1 = 1 + (n + 1) by ring, qInt_add]; simp
+    rw [e, qInt_succ q (n + 1), ← ih]
+    field_simp
+    ring
+
 end Field
 
 end QOU.Core.QGammaTower

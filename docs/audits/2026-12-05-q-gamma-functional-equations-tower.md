@@ -17,6 +17,7 @@ Issue #11933. Lean: `QOU/Core/QGammaTower.lean` (new), with `QOU/Core/QGammaStep
 | 4 | `[a+b] = [a] + qᵃ[b]`; `[mn]_q = [m]_q [n]_{q^m}` | **Derived** (`qInt_add`, `qInt_mul`) |
 | 5 | q-binomial as a ratio: `[k+m choose k]·[k]!·[m]! = [k+m]!`, i.e. `Γ_q(k+m+1)/(Γ_q(k+1)Γ_q(m+1))`, division-free, with the q-Pascal recursion | **Derived** (`qBinom_mul_fact`) |
 | 6 | Divided powers `X^{(n)} = Xⁿ/[n]_q!`, `[n+1]·X^{(n+1)} = X·X^{(n)}` | **Derived** (`dpow_succ_mul`, `dpow_mul_fact`), needs `[n]_q! ≠ 0` |
+| 6b | q-binomial symmetry `[k+m choose k] = [k+m choose m]`; bar involution `q^n [n+1]_{q⁻¹} = [n+1]_q` (the integer reflection `q ↦ q⁻¹`) | **Derived** (`qBinom_comm`, `qInt_inv`) |
 | 7 | Analytic multiplication formula for Γ_q (the `n`-fold product over shifts, changing `q` to `q^n`) | **Cited**; item 4 is its integer shadow, the `q ↦ q^m` step |
 | 8 | Reflection: no simple q-Euler reflection; the product `Γ_q(x)Γ_q(1−x)` involves a q-periodic theta factor | **Cited**, not formalised |
 | 9 | Bohr–Mollerup-type uniqueness (log-convex solution of the functional equation with `Γ_q(1)=1`) | **Cited**; the classical case is used in `GammaMultiplication`, the q-case is not formalised |
