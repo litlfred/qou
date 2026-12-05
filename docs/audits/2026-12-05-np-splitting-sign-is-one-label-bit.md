@@ -122,3 +122,32 @@ MeV against 1.293 (×1.36 short), and then `Q_β = 0.437` MeV against 0.782. In 
 sector normalisation, `Q_β = 0.948` MeV (+21 %, the known C9-H excess). These are the existing
 cell numbers. The size gap is the strong unit, as in #11311. No normalisation is adopted.
 Choosing one would change `def:sector-labelled-mass` and needs the owner's card.
+
+## Size, with the model's own EM term (Dec 5, comparison only)
+
+**Correction to the table above.** "×1.36 short" compares the strong cell with the whole measured
+`m_n − m_p`. That treats the EM part as zero. The model has its own EM part, and it has the
+opposite sign (neutron lighter from EM):
+
+| EM row (recorded, not adopted) | EM(n−p), MeV | model total, MeV | strong part needed, MeV | strong cell short by |
+|---|---|---|---|---|
+| H-cell, arm A `c = 1` (np_em_shared_cell) | −0.456 | 0.492 | 1.749 | ×1.84 |
+| H-cell, arm B `c³ = 3/2` | −0.398 | 0.550 | 1.691 | ×1.78 |
+| own cloud, pair only (#11052) | −0.367 | 0.581 | 1.660 | ×1.75 |
+| own cloud, total density (#11052) | −0.551 | 0.397 | 1.844 | ×1.94 |
+
+The strong cell is the per-state value 0.948 MeV. The needed values are measured `m_n − m_p` minus
+the EM row, so they are comparison numbers only. This matches the earlier strong-unit probe
+(`computations/probes/np_strong_unit/`): every strong target needs a unit of at least 15 `m_e`, and
+no derived unit is within 10 % of one. So the size gap is about ×1.8–1.9 in the strong part, not
+×1.36.
+
+**One consistency fact.** The per-state normalisation the owner tapped for
+`def:sector-labelled-mass` (÷ `dim W_s`) is the same rule as criterion N of the EM probe
+(`np_em_shared_cell/PREREGISTRATION.md`). Criterion N excluded the `[2]³` row because at `q = 1` it
+does not give the classical pair sum. So the strong and EM parts of `m_n − m_p` now use one
+normalisation: the expectation in the nucleon's own sector. Before the tap they used two.
+
+**Not used.** The arm-A Coulomb split `ΔE_C(³He − ³H) = 0.9482` MeV is numerically close to the
+strong cell (0.9483 to 0.9485 MeV). The EM length uses the measured pion mass (CAL-3), so this is a
+coincidence between a measured scale and a model scale, not an identity. It is not used.
