@@ -18,7 +18,7 @@ bl = ev.b_pair_mev * ev.w_like_ratio
 w_face, w_tet = ev.b_pair_mev * ev.rho_q1, ev.b_pair_mev * ev.rho_q1**2
 
 
-def parts(Z, N):
+def parts(Z, N, ev=ev):
     """Uncapped (share 1) weighted simplex sums and production capped cell sums."""
     A = Z + N; c = ev.complex_for_a(A); pp, npf = c["p_pref"], c["n_pref"]; isp = [False] * A
     for i in (pp[:Z] if Z <= len(pp) else pp + npf[:Z - len(pp)]): isp[i] = True
@@ -72,10 +72,25 @@ for name, f in S.items():
     res[name] = d
 
 from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+# Radial (shell-free) placement, requested by the shell thread (qou-jn4w): same rule, layers=False.
+ev_rad = TB.TetrahedralSimplicialEvaluator(q_at(85), mp.mpf(str(M_E_MEV)), mp.mpf(summ["m_p_pred_MeV"]), max_a=430)
+ev_rad._fcc_pts = TB.build_fcc_shell_ordering(430, layers=False); ev_rad._comp_cache.clear(); ev_rad._zn_cache.clear()
+rad = []
+for x in rows:
+    e1, c1, cp, sp = parts(x["Z"], x["N"], ev_rad)
+    rad.append((x, mp.mpf(1) / 2 * e1 + cp - x["C"], sp - x["C"]))
+rr = sorted(abs((b - x["B"]) / x["B"]) for x, b, _ in rad)
+res["radial_Rb_half"] = {"T2_mean_abs_pct": mp.nstr(100 * mp.fsum(rr) / len(rr), 4), "T2_median_abs_pct": mp.nstr(100 * rr[len(rr) // 2], 4)}
+for lo, hi in [(2, 16), (17, 56), (57, 150), (151, 400)]:
+    sel = [(b - x["B"]) / x["B"] for x, b, _ in rad if lo <= x["A"] <= hi]
+    res["radial_Rb_half"][f"signed_pct_{lo}-{hi}"] = mp.nstr(100 * mp.fsum(sel) / len(sel), 4)
+per_rad = [[x["Z"], x["N"], mp.nstr(b, 10), mp.nstr(bp, 10)] for x, b, bp in rad]
 per = [[x["Z"], x["N"], mp.nstr(mp.mpf(1) / 2 * x["e1"] + x["cp"] - x["C"], 10)] for x in rows]
 _w = {"probe": "contact_dependent_budget", "beans": ["qou-h1e0", "qou-brng", "qou-jn4w"], "data": res,
       "per_nucleus_Rb_half": {"columns": ["Z", "N", "B_model_MeV = S(R-b, s=1/2) - C_corpus"], "rows": per,
                               "placement": "production FCC shell ordering (build_fcc_shell_ordering, layers=True)"},
+      "per_nucleus_Rb_half_radial": {"columns": ["Z", "N", "B_model_MeV = S(R-b, s=1/2) - C_corpus", "B_production_rule_MeV = S_prod - C_corpus"],
+                                     "rows": per_rad, "placement": "radial FCC ordering (build_fcc_shell_ordering, layers=False), shell-free"},
       "status": "diagnostic; readings preregistered; nothing wired; AME comparison only"}
 _w.setdefault("scriptFile", os.path.basename(__file__))
 _WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton", q0_anchor_reason="evaluator at q_at(85), proton pin")

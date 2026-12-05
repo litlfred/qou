@@ -137,3 +137,9 @@ Lean: `QOU/Nuclear/ContactDependentBudgetConjecture.lean`, class `BondShareIsCon
 
 Open datum for route A: derive why a surface bond keeps the bulk share (the class), and which port count (3 vs
 6) the bond uses; the overall pair-weight scale stays the separate open datum.
+
+**Radial (shell-free) placement, requested by the shell thread (qou-jn4w).** Same rule R-b s=1/2 on the radial FCC
+ordering (`build_fcc_shell_ordering(layers=False)`): mean 12.4 %, median 11.9 %, signed bands +1.9 / −12.9 / −12.0 /
+−11.2 %. The radial and layered (F1) occupied sets coincide for A ≤ 68 and differ above, so only A ≥ 69 moves.
+Per-nucleus array: witness key `per_nucleus_Rb_half_radial` (columns Z, N, B under R-b s=1/2, B under the production
+rule, both minus the corpus Coulomb).
