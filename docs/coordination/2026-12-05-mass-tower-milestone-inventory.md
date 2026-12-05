@@ -36,3 +36,32 @@ size of m_n − m_p, so closing either informs M6 and M4.
 Derive weights before any comparison with AME/CODATA; never choose a reading by its
 miss; named choices, U-1, q₀ and core definitions change only on the owner's own tap;
 no measured value in a proof; a Conditional row needs a compiled Lean class.
+
+## G1 first pass (analysis, not a derivation)
+
+Corpus read: `docs/audits/2026-11-27-electron-categorical-weight.md` §7–§10, §18;
+`QOU/Observations/MassReadingForced.lean`; bean `qou-ku91`.
+
+1. Three electron "weights" coexist and answer different questions:
+   - 1: the hand-placed unit in `m_μ/m_e = Vol(4₁)/ħ_q²` and in the proton facade
+     `m_p/m_e = 2(Vol/ħ_q²·F_Bor − 6)`;
+   - `w_e` (raw trace) and `U_e = 3 − D[4]/[4]` (ring mass), both 3 = 3·lk at q = 1:
+     energy readings `∓q∂_q log`;
+   - `f = q²(q²−1)/(q⁴+1)`: the rewrite share fixing the ruled unit U-1 = m_e/f.
+2. §18 (Lean, sorry-free) shows `def:mass-identity` compares masses by a value
+   `|φ(m)|`, not by an energy reading. Under a value reading, a muon mass of the form
+   `m_e·C` gives `m_μ/m_e = C` with the electron's weight cancelling; under the energy
+   reading the same mass gives `(U_e + U(C))/U_e` (8.32 at q₀ from §10's 20.670 and
+   2.48463), not `C`. So the tension in `qou-ku91` is a mismatch of readings, not a
+   missing factor: the shadow run of §8 divided a value-chart formula by an
+   energy-chart weight.
+3. What this does NOT settle: §18 also shows the muon's own ring mass equals the
+   electron's, so `Vol/ħ_q²` is not a `def:mass-identity` value at all. It is the CAL-2
+   proxy relation (ideal layer). Whether the proton facade's electron term `6·m_e`
+   should be read as a value (weight 1) is therefore the real question, and it is a
+   question about the facade, not about the electron.
+
+Next step: write the claim in point 2 as a statement about the facade (value reading
+of the facade versus `def:mass-identity`), check it against `canonical_mass.py`, and
+only then decide whether a Lean statement says anything non-trivial. Bean `qou-ku91`
+stays open.
