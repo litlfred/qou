@@ -7,6 +7,7 @@ three path steps). This script computes the diagonal of V^3 on every two-row ske
 are negative. float64. Nothing fitted; AME not read.
 """
 import numpy as np, itertools
+from qou_substrate.constants import Q_MP
 def qint(n,q): return (q**n-q**-n)/(q-1/q)
 def local(a,b,q):
     # sequences of 3 row choices from shape (a,b); group by endpoint
@@ -34,7 +35,7 @@ def local(a,b,q):
         V=np.linalg.inv(gens[1])@gens[0]
         out[end]=np.diag(np.linalg.matrix_power(V,3))
     return out
-for q in [1.109978582751380807591669095610768879874,1.3,1.6,2.0,3.0]:
+for q in [float(Q_MP),1.3,1.6,2.0,3.0]:
     mn=9; arg=None
     for a in range(0,40):
         for b in range(0,a+1):

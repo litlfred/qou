@@ -24,7 +24,8 @@ try:
     from q_parameter import q_at  # proton pin
     Q0 = mp.mpf(str(q_at(50)))
 except Exception:  # pragma: no cover - fallback to the recorded 50-digit pin
-    Q0 = mp.mpf("1.10997858275138080")
+    from qou_substrate.constants import Q_50_DIGIT_STR
+    Q0 = mp.mpf(Q_50_DIGIT_STR)
 
 PI = mp.pi  # the period symbol p, read as pi only at evaluation
 

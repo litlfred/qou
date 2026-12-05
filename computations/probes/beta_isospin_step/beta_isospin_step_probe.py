@@ -17,6 +17,7 @@ import mpmath as mp  # noqa: E402
 mp.mp.dps = 30
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from pauli_ladder_conditional import ladder_shift  # noqa: E402
 
@@ -52,7 +53,7 @@ def parts(z: int, n: int) -> dict[str, float]:
     return {"pn_edge": float((ev.b_pair_mev - bl) * pn), "face": float(f), "tet": float(t), "hinge": float(h)}
 
 
-DNP, ME = 1.29333236, 0.51099895  # comparison constants only
+DNP, ME = float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION), float(M_E_MEV)  # comparison constants only
 out = []
 for (z, n), (bp, cp) in sorted(B.items()):
     d = B.get((z + 1, n - 1))

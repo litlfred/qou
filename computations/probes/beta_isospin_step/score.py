@@ -1,12 +1,14 @@
 """Diagnostic: composite beta-minus medians for production, + Pauli ladder, + T=1 pair bonus. E.json = production B and AME B per nuclide (from mass_table witness + ame2020)."""
 import json,statistics as st
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2])); import _path_bridge  # noqa: F401
+from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
 E=json.load(open(__import__('pathlib').Path(__file__).with_name('E.json'))); by={(r['Z'],r['N']):r for r in E}
 O=json.load(open(__import__('pathlib').Path(__file__).with_name('per_transition.json')))
 eps=24.0751602024836
 def lad(n,d): m=n//2; return d*m*(m-1) if n%2==0 else d*m*m
 def sh(N,Z):
     a=N+Z; d=8*eps/(3*a); mr=a/4; return lad(N,d)+lad(Z,d)-2*d*mr*(mr-1)
-ME=0.51099895; DNP_T=1.29333236; DNP_M=0.8364328794247058; P=1.278502922
+ME=float(M_E_MEV); DNP_T=float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION); DNP_M=0.8364328794247058; P=1.278502922
 res={'prod':[], 'pauli':[], 'pauli+pair':[]}; exo={k:0 for k in res}; bands={}
 for o in O:
     Z,N=o['Z'],o['N']; p=by[(Z,N)]; d=by[(Z+1,N-1)]
