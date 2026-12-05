@@ -69,3 +69,23 @@ if __name__ == "__main__" and "--worst" in sys.argv:
     for r in ("R0", "R4"):
         w = sorted(rows.items(), key=lambda kv: -abs(kv[1][r]))[:6]
         print(r, [(zn, mp.nstr(v[r], 4)) for zn, v in w])
+if __name__ == "__main__" and "--paired" in sys.argv:
+    import statistics
+    pop = {zn: v for zn, v in rows.items() if zn[0] + zn[1] <= 40 and ame[zn] / (zn[0] + zn[1]) >= 5}
+    P = {"n": len(pop)}
+    for r in ("R1", "R2", "R3", "R4"):
+        wins = sum(1 for v in pop.values() if abs(v[r]) < abs(v["R0"]))
+        P[r] = {"wins_pct": mp.nstr(100 * mp.mpf(wins) / len(pop), 4)}
+    for r in SH:
+        e = [v[r] for v in pop.values()]
+        P.setdefault(r, {}).update({"median_abs": mp.nstr(statistics.median([abs(x) for x in e]), 5),
+                                    "median_signed": mp.nstr(statistics.median(e), 5),
+                                    "within10": sum(1 for x in e if abs(x) <= 10)})
+    byA = {}
+    for (Z, N), v in pop.items():
+        byA.setdefault(Z + N, []).append(v)
+    P["per_A_median_signed_R0_R4"] = {A: (mp.nstr(statistics.median([x["R0"] for x in vs]), 4), mp.nstr(statistics.median([x["R4"] for x in vs]), 4), len(vs)) for A, vs in sorted(byA.items())}
+    print(json.dumps(P, indent=1))
+    (HERE / "lone-edge-share-paired.witness.json").write_text(json.dumps(
+        {"schema": "witness/v1", "producer": "computations/probes/lone_edge_share/lone_edge_share_probe.py --paired", "audit_only": True,
+         "free_parameters": 0, "reads_measured_values": "comparison column and population cut", "result": P}, indent=1) + "\n")

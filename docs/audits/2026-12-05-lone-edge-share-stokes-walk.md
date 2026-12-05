@@ -34,3 +34,18 @@ Trial count 8 checks, 5 rules; fitted parameters 0; R3 and R4 differ by one conv
 1. Do nothing (default): production stays at s = ½, ²H −48.8 %.
 2. Wire R4 as a Conditional row behind a Lean class "an edge's share is min(1, 2/triangles through it)" (needs the class compiled first, owner go, rerun of the 2542-nucleus table including the shell term). Recommendation (judgement): this one, after the table rerun; it is the only non-fitted rule that fixes the light nuclei without moving the bulk median.
 3. Ask the Stokes thread whether the ordered-product walk gives R4 or R3 (distinguishes them at ⁴He).
+
+## Addendum (paired test, preregistered in `PREREGISTRATION_PAIRED.md` before the run): R4 fails the bulk, R1 passes it
+Population: 162 AME nuclei with 2 ≤ A ≤ 40 and B/A ≥ 5 MeV (exotics excluded by a cut fixed in advance). 8 checks, 4 rules.
+
+| rule | wins vs R0 | median \|err\| | median signed err | within 10 % |
+|---|---|---|---|---|
+| R0 (½) | n/a | 11.0 % | **−10.0 %** | 73 |
+| R1 (z_D) | **75.9 %** | **6.7 %** | **−0.4 %** | 110 |
+| R2 (z_D − h/2) | 83.3 % | 10.6 % | −9.3 % | 75 |
+| R3 (1/t) | 12.3 % | 21.0 % | −21.0 % | 22 |
+| R4 (min(1,2/t)) | 43.2 % | 11.4 % | **+11.4 %** | 63 |
+
+- **R4 fails** (wins 43 % < 60 %): it fixes ²H, ³H, ⁴He but over-binds every A ≥ 6 by about +11 % (per-A medians +8 % to +18 %), because most FCC edges have t ≤ 2 and keep share 1. The recommendation in the verdict above to wire R4 is **withdrawn**; R4 is a light-nucleus fit of shape, not a share law.
+- **R1 passes** and is nearly unbiased in the bulk (−0.4 %) with the shell term still absent from every column, so with production's shell term added it would over-bind; this is not a claim that z_D is the bulk share. R0 is biased −10 % and R2 the same, so the bulk wants about z_D = 0.6127 and not ½, while the lone edge (²H) and a triangle edge (³H) want about 0.98 and 0.90.
+- **Net:** no single share reproduces light and bulk. A geometric rule must give about 1 at t = 0, about 0.9 at t = 1 and about 0.61 in the bulk; min(1, 2/t) gives the first two and ½ in the bulk, z_D gives the bulk and −37 % at ²H. Declared per-A medians are in the witness. Which function of the walk count s(t) the ordered product gives is the open question for the Stokes thread (their PR 12113 probe measures it for 2 and 3 edges), and I have not fitted one.
