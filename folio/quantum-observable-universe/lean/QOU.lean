@@ -182,6 +182,10 @@ import QOU.Core.GaugeFieldFluidDynamics
 import QOU.Core.GammaGammaIsospinChannel
 import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
+import QOU.Core.CoordinationBulkCriterion
+import QOU.Core.IntegerComplementIm
+import QOU.Core.BringCycleCount
+import QOU.Core.Fig8Li2Zeta6Motivic
 import QOU.Core.B3AggSecantCharacterisation
 import QOU.Core.GammaGammaEscapesSingleCrossing
 import QOU.Core.FiveTwoFlattenedPentagon
