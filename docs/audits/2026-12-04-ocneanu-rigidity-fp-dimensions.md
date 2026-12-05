@@ -5,7 +5,7 @@ PR 11641). Source: P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, A
 (2005) 581–642, arXiv math/0203060, held at `library/arxiv-math-0203060v11/` (bib key
 `etingof-nikshych-ostrik2002`).
 
-Lean (sorry-free, standard axioms only, no `ℝ`, no empirical input):
+Lean (sorry-free, standard axioms only, no `ℝ`, no empirical input; stated over integral domains, ordered commutative rings or `ℚ`, so no base-ring strangler crossing):
 
 - `folio/quantum-observable-universe/lean/QOU/BringsSurface/FibonacciOcneanuRigidity.lean`
 - `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLFrobeniusPerronDimension.lean`
@@ -33,17 +33,16 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
 
 | Gap | Result | Lean |
 |---|---|---|
-| Structural reason for the Fibonacci no-go (#11371) | **First order:** at a Fibonacci solution (char ≠ 5) every solution of the linearised pentagon equations is `s·(0, B, −C, 0, 0)`, the tangent of the vertex rescaling gauge; conversely every gauge tangent solves them. So `H³_DY = 0` for Fibonacci in the gauge-fixed coordinates. The linearisation is checked to be the `t`-coefficient by `ring`. | `PentagonTangent`, `pentagon_expand`, `fib_tangent_eq_gauge`, `fib_gauge_tangent` |
-| Same, all orders | Every solution of the twelve pentagon equations over `K⟦ħ⟧` is a constant Fibonacci solution up to the gauge `B ↦ uB`, `C ↦ u⁻¹C` by a unit power series. | `PentagonEqs`, `PentagonEqs.map`, `fib_ocneanu_rigid` |
-| Semion, level 1 | `κ² = 1` over `K⟦ħ⟧`, char ≠ 2, forces `κ` constant: the Kazhdan–Wenzl / Frobenius–Schur sign of `TLSignTwist` cannot be deformed, only chosen. | `semion_rigid_powerSeries` |
-| FP dimension of `τ` | In every ordered field the Galois pair `x + y = 1`, `xy = −1` has exactly one positive member, which is `> 1` and the larger: FPdim τ; Yang–Lee is the negative one. | `fib_fp_unique` |
+| Structural reason for the Fibonacci no-go (#11371) | **First order:** at a Fibonacci solution over a domain with `5 ≠ 0`, every solution of the linearised pentagon equations has `a = d = e = 0` and `Bc + Cb = 0`, i.e. it is `s·(0, B, −C, 0, 0)` with `s = b/B`, the tangent of the vertex rescaling gauge; conversely every gauge tangent solves them. So `H³_DY = 0` for Fibonacci in the gauge-fixed coordinates. The linearisation is checked to be the `t`-coefficient by `ring`. | `PentagonTangent`, `pentagon_expand`, `fib_tangent_eq_gauge`, `fib_gauge_tangent` |
+| Same, all orders | Every solution of the twelve pentagon equations over `R⟦ħ⟧` (`R` a domain, `5 ≠ 0`) is a constant Fibonacci solution up to the gauge `B ↦ uB`, `C ↦ u⁻¹C` by a unit power series. | `PentagonEqs`, `PentagonEqs.map`, `fib_reduce`, `pentagonEqs_of`, `golden_rigid`, `fib_ocneanu_rigid` |
+| Semion, level 1 | `κ² = 1` over `R⟦ħ⟧`, `R` a domain with `2 ≠ 0`, forces `κ` constant: the Kazhdan–Wenzl / Frobenius–Schur sign of `TLSignTwist` cannot be deformed, only chosen. | `semion_rigid_powerSeries` |
+| FP dimension of `τ` | In every ordered commutative ring the Galois pair `x + y = 1`, `xy = −1` has exactly one positive member, which is `> 1` and the larger: FPdim τ; Yang–Lee is the negative one. | `fib_fp_unique` |
 | FP vector at level `k` | `[n] + [n+2] = [2][n+1]`, `[k+2] = 0`, so `([1], …, [k+1])` is a `[2]`-eigenvector of the `A_{k+1}` fusion matrix `N_{f_1}`. | `qIntBal_fusion`, `qIntBal_boundary`, `fusionOne`, `fusion_eigenvector` |
 | Simple current | `[k+1] = 1` at a primitive `2(k+2)`-th root; at `k = 3`, `[4] = 1`. | `qIntBal_simple_current`, `level_three_simple_current` |
 | Algebraic integrality | every `[n]` at a root of unity is integral over `ℤ`; `−(ζ−ζ⁻¹)²` and `dim 𝒞 = Σ[j+1]²` are integral and `−(ζ−ζ⁻¹)² · dim 𝒞 = 2(k+2)` (from `globalDimSq_eq`, already on main). | `isIntegral_qIntBal`, `isIntegral_neg_qDelta_sq`, `globalDim_mul_eq` |
 | Rigidity at **every** level `k` (dimension level) | `U'_{k+2}(ζ + ζ⁻¹) = dim 𝒞 = Σ[j+1]²`: the derivative of the boundary polynomial at the loop value is the global dimension. Hence if `2(k+2) ≠ 0`, every power series `δ(ħ)` with `[k+2]_{δ(ħ)} = 0` and `δ(0) = ζ + ζ⁻¹` is constant. The nondegeneracy that isolates the fusion point is exactly `dim 𝒞 ≠ 0`, the Blanchard–Wassermann hypothesis that ENO remove in char 0. | `derivative_identity` (`(X²−4)U'_n = nV_n − XU_n`), `eval_U`, `eval_V`, `boundary_derivative_eq_globalDim`, `simple_root_rigid`, `loopValue_rigid` |
 | The one direction of the tower | `(Λ³𝔰𝔩₂*)^{𝔰𝔩₂} = R·det` over any commutative ring: every alternating 3-form is `c·det`, `det` is `ad`-invariant (ad is traceless), and the Cartan form `κ(a,[b,c])` is `2·det`. This is `H³_DY(Rep 𝔰𝔩₂)`, the single class `ħ` along which the KZ associator deforms, against `H³ = 0` at fusion points. | `alternating_eq_smul_det`, `det_ad_invariant`, `cartan_eq_two_det`, `invariant_three_forms` |
 | **6j-symbols at `k = 4`, full F-symbol level** | The integer-spin part of `SU(2)_4` (simples `0, 1, 2`, `1⊗1 = 0⊕1⊕2`, `1⊗2 = 1`, `2⊗2 = 0`): Kirillov–Reshetikhin 6j in the square-root-free vertex gauge `Δ(x,y,z)√[z+1]` are 49 rationals. The pentagon holds for all `3⁹` label choices (kernel `decide`). The linearised pentagon system has rank 41 = 49 − 8, with 8 the rank of the gauge map on 11 vertices. In Lean: gauge directions are tangent, and every tangent vector is `gauge (xOf t)` (explicit certificate). So `H³_DY = 0` at `k = 4` is proved, not cited. Cross-check: equals the colour engine's unitary q-6j (PR 11620) conjugated by the vertex gauge, max deviation 6e-30 at generic q. | `Fq`, `pentagon`, `pentagon_K`, `linPent`, `gauge`, `gauge_tangent`, `xOf`, `tangent_eq_gauge` |
-| Link of conventions | `qdim3 (q²)` of `FibonacciAtRootOfUnity` is `qIntBal q 3`. | `qdim3_eq_qIntBal` |
 
 ## Links between unknowns (Readings, not formalised)
 
