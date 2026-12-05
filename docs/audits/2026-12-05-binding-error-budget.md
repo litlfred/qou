@@ -114,3 +114,6 @@ The honest limits: collinearity of the shapes, the fitted counterparts absorb bi
 
 Reproduce: `python3 computations/probes/binding_error_budget/binding_error_budget_probe.py` writes `rows_cache.json` (not committed, about 1 MB),
 then `python3 computations/probes/binding_error_budget/budget_analysis.py`. Needs mpmath, numpy, scipy, python-flint.
+
+## Addendum: edge-share derivation status (PR 12242, issue 12237)
+PR 12238 scored s = z_D^(n_t/n_e) on the full table (6.11 to 3.92 %). PR 12242 (edge-share thread) then tried the Markov step per cell: it reduces the exponent to a cell count but does not derive it, and only triangles, or triangles plus tetrahedra, pass the bulk checks. A word-level check (does a triangle add exactly one Tait crossing, A <= 8) is running in that thread. So in the fix-location table the edge-share row is: size 6.11 to 3.92 % with N3 (uncapped), exponent still underived, owner the edge-share thread.
