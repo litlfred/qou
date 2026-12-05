@@ -1376,6 +1376,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for _k, _lbl, _rid, _diag in (
         ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
          "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+        ("conditional_pair", "**Production binding + Pauli ladder + T = 1 pairing ($A \\ge 2$)**", "q_beta_pauli_pairing",
+         "adds one pair bonus $P = -\\mathrm{U}_1 \\ln \\mu_+ \\approx "
+         f"{_fmt_fixed(_m(pl['t1_pairing']['P_MeV']), 4)}$ MeV per completed like pair (test not blind: target known); "
+         f"light band $A$ 17–56 not helped (median `{_fmt_fixed(_m(plq['conditional_median_abs_pct_by_band']['A_17_to_56']), 1)}%` → "
+         f"`{_fmt_fixed(_m(plq['conditional_pair_median_abs_pct_by_band']['A_17_to_56']), 1)}%`): it needs about 2.12 MeV, so $P$ is about 40 % short there; no shell term"),
     ):
         beta_band_rows.append(
             f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
@@ -2270,6 +2275,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_made('q_beta_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, production binding with Pauli ladder and T = 1 pairing | ${int(plq['conditional_pair_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['conditional_pair_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_pauli_pairing')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
             f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, earlier lattice-Coulomb binding (comparison) | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
             f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
@@ -2358,6 +2368,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "po212_qalpha_err_pct": _hv(abs((po212_q - po212_ame) / po212_ame) * HUNDRED),
         "beta_composite_n": int(t3d_qbeta["n_composite_transitions"]),
         "beta_composite_median_err_pct": _hv(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED),
+        "beta_composite_headline_pauli_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_median_abs_pct"])),
+        "beta_composite_pauli_pairing_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_pair_median_abs_pct"])),
         "beta_composite_lattice_median_err_pct": _hv(_m(t3d_qbeta["zero_fit_3d_beta_coulomb"]["median_abs_rel_err"]) * HUNDRED),
         "alpha_emitters_n": int(t3d_qalpha["n_alpha_emitters"]),
         # Signed residuals (prediction minus measurement), for tables that quote a sign.

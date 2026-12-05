@@ -85,6 +85,7 @@ WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraC
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
 PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
+T1_PAIRING_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
@@ -142,6 +143,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
                             "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
+    # 2026-12-05 owner card "Make the T=1 interface pairing a Conditional beta- row?" -> "A: Yes, as a
+    # Conditional row". One pair bonus P = -U1 ln mu_plus per completed like pair, on top of the Pauli
+    # ladder. Q_beta median 62.2 % -> 59.0 %; light band A 17-56 not helped. conj:t1-interface-pairing.
+    "q_beta_pauli_pairing": ("Conditional", T1_PAIRING_LEAN, "class PairBonus",
+                             "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed "
+                             "like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln "
+                             "mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding"),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
     # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
@@ -349,6 +357,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
