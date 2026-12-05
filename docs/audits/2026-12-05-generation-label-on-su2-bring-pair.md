@@ -239,3 +239,35 @@ in 4 S5-orbits (Addendum 4) and does not fix a first member of the cycle. The el
 (`S₄`-invariance of `±L`) which, if adopted, singles out the A4 classes. Whether to adopt it is a
 Reading and not derived. Closed here; the open items are the premise itself and the non-canonical
 starting point of the Z3 cycle.
+
+## Addendum 8: Kummer / μ₃ / Cartier-dual reading
+
+**Corpus.** Cartier duality exists in Lean only as the formal-group step
+`LiftingDescent/Cartier.lean` (divided-power bialgebra = `Dist` of a formal group law; Leitner 2005 Prop. 4.2.7)
+and the Ĝ_m logarithm (`GmLogMorphism.lean`, `ExpHalfTruncGm.lean`). The
+Prym class enters `BringPrymRiemannRochGenerations.lean` as `kummerClass` with `three_torsion`
+inside a hypothesis class. No file ties the Kummer sequence to the Weil pairing on Pic⁰[3].
+
+**Standard facts used (textbook, not re-derived here; Kummer theory, Mumford *Abelian Varieties* §20,
+Waterhouse, Oort–Tate for order-p group schemes):**
+`1 → μ₃ → G_m → G_m → 1` gives Pic⁰(C)[3] ≅ H¹(C, μ₃) over a base where 3 is invertible, and the
+Weil pairing `e₃ : J[3] × J[3] → μ₃` is alternating, nondegenerate and equivariant for automorphisms of C
+(automorphisms act trivially on μ₃ over ℂ). Cartier dual of Z/3 is μ₃.
+
+**What integration does and does not do.**
+1. Two different Z/3's appear and must not be conflated: the coefficient group μ₃ (target of `e₃`, Kummer
+   kernel) and the symmetry Z3 ⊂ N_{S5}(A4) cycling the A4-fixed triple. The Kummer picture
+   fixes neither a first member of the Z3 cycle nor the class L.
+2. Identifying μ₃ ≅ Z/3 (needed to speak of H¹ with F₃-coefficients, as in the 8-dim module M) requires a
+   primitive root. Lean: `KummerRootChoiceTorsor.sq_is_other_root` proves over any integral domain that the
+   two primitive roots are exchanged by x ↦ x², with `1 + x + x² = 0`. So the choice is a Z/2-torsor,
+   i.e. a sign; in the pairing it is the orientation of `e₃`, the same Z/2 as the L/R parity (N37/G9).
+3. So the Kummer reading **restates** the labelling ambiguity as the sign of the Weil pairing; it does not
+   remove it. A genuine gain would be an independent source of orientation (e.g. complex conjugation on
+   the Bring curve defined over a real form); not found in corpus, not claimed.
+4. The ζ³ = 1 target (N29) is available as the arithmetic of μ₃ itself, but only conditionally on the
+   premise that the Reeb step acts through μ₃; unproved.
+
+Status: conditional only; no ruling recorded; no N row closed. Lean:
+`folio/quantum-observable-universe/lean/QOU/StandardModel/KummerRootChoiceTorsor.lean` (lean-direct exit 0, no sorry).
+Still open: quaternion/octonion readings, adeles/group schemes.
