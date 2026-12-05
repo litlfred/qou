@@ -26,3 +26,10 @@ b_pair's own definition, which this test does not separate.
 
 What would decide it: derive the T(T+1) coefficient from a channel weight (a Casimir eigenvalue ratio, not a dimension),
 then compare. Dimension matching alone is the selection the no-fitting rule warns about.
+
+## Correction (pairing thread, PR 12123, 2026-12-05 20:18Z): unit mismatch, shared-scale reading dropped
+The pairing thread's ×29.7 is in units of ε = b_pair·w_like/4 = 0.449 MeV; the targets above (−26.6, −31.3, −30.5) are in
+b_pair = 2.278 MeV. In one unit they differ by b_pair/ε = 5.07 (about 5.08): the asymmetry target is about 159 ε against
+29.7 ε. The 3.6–9.6 % "match" with dim_q(27) above compared numbers in different units and is **withdrawn**. The
+pairing and asymmetry scales do not share one dim_q(27) factor on this evidence. Verdict above ("not shown, not
+excluded") is superseded: **not shared**, as a scope-(a) statement about dimension matching only.
