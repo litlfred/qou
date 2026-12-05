@@ -55,6 +55,12 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.Cech.CoefficientChange
+import QOU.Core.Cech.DominantCover
+import QOU.Core.Cech.CofinalCover
+import QOU.Core.Cech.SimplicialCohomology
+import QOU.Core.Cech.TetrahedronNerve
+import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.EuclideanSqrt
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.Core.HeckeBlockTLHecke32
