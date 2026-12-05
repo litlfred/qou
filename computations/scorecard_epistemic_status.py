@@ -145,7 +145,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
                                     "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
-                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived; "
+                                    "valence-rule obstruction: a two-body bond is at least a conjugate pair and K4 has no single-strand "
+                                    "neutral orientation (BondPortNeutrality.lean, PR 11863); row kept by owner decision 2026-12-05"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
