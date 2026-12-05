@@ -32,7 +32,7 @@ LaTeX label: `def:weierstrass-projection`
 **Ground ring**: `R_q = ℤ[q, q⁻¹]` embedded into `R_q_rat = ℚ[q, q⁻¹]` (`LaurentPolynomial ℚ`).
 -/
 
-open QOU.GroundRing
+open GroundRing
 
 namespace QOU.MassTheory.WeierstrassProjection
 

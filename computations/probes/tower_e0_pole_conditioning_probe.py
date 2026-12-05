@@ -80,6 +80,9 @@ mpmath at 50 dps so the conditioning claim does not rest on the arithmetic it
 is measuring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import os
@@ -168,9 +171,9 @@ def main() -> int:
     tot_prod = sum(phi_prod)
     print(f"  Φ_q(V̂) (float64, as production computes) = "
           f"{[f'{x:.6g}' for x in phi_prod]}")
-    print(f"     total = {tot_prod:.6g}  ->  E_0 = {938.272 / tot_prod:.6g}")
+    print(f"     total = {tot_prod:.6g}  ->  E_0 = {_NI.M_P_MEV_3DP / tot_prod:.6g}")
     check("phi_q_at_the_calibration_point_is_enormous", tot_prod > 1e6,
-          total=f"{tot_prod:.6g}", e0=f"{938.272 / tot_prod:.6g}",
+          total=f"{tot_prod:.6g}", e0=f"{_NI.M_P_MEV_3DP / tot_prod:.6g}",
           source="Φ_q summed over the proton's two generators exceeds 1e6, "
                  "against the ~3.85 the June witness implies")
 
@@ -263,7 +266,7 @@ def main() -> int:
             "max_V_over_q": mp.nstr(v_max / q, 12),
             "cap_fires": bool(v_max >= cap),
             "phi_q_total_float64_as_production_computes": f"{tot_prod:.12g}",
-            "e0_now": f"{938.272 / tot_prod:.12g}",
+            "e0_now": f"{_NI.M_P_MEV_3DP / tot_prod:.12g}",
             "e0_june_committed": mp.nstr(JUNE_E0_FULL, 16),
             "e0_june_adjacent_committed": mp.nstr(JUNE_E0_ADJACENT, 16),
             "relative_error_amplification": mp.nstr(amp, 10),

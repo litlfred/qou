@@ -7,6 +7,7 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
 import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum
+import QOU.Core.ZPowAnnulusMajorant
 
 /-!
 # The q-theta zero locus — where the C1 connection matrix has its poles
@@ -534,21 +535,15 @@ which is summable — the Weierstrass majorant. -/
 lemma norm_le_annulus (P r R : ℝ) (hP : 0 < P) (hr : 0 < r) (w : ℂ)
     (hw1 : r ≤ ‖w‖) (hw2 : ‖w‖ ≤ R) (n : ℤ) :
     ‖qThetaCTerm P w n‖ ≤ qThetaTerm P R n + qThetaTerm P r n := by
-  have hw0 : (0:ℝ) < ‖w‖ := lt_of_lt_of_le hr hw1
-  have hR : (0:ℝ) < R := lt_of_lt_of_le hw0 hw2
   have key : ‖w‖ ^ n ≤ R ^ n + r ^ n := by
-    rw [zpow_eq_exp _ hw0, zpow_eq_exp _ hR, zpow_eq_exp _ hr]
-    have hlr : Real.log r ≤ Real.log ‖w‖ := Real.log_le_log hr hw1
-    have hlR : Real.log ‖w‖ ≤ Real.log R := Real.log_le_log hw0 hw2
-    rcases le_or_gt 0 n with hn | hn
-    · have hcast : (0:ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
-      have h1 : Real.log ‖w‖ * (n:ℝ) ≤ Real.log R * (n:ℝ) := by nlinarith
-      have h2 := Real.exp_le_exp.mpr h1
-      nlinarith [Real.exp_pos (Real.log r * (n:ℝ))]
-    · have hcast : ((n : ℝ)) ≤ 0 := by exact_mod_cast hn.le
-      have h1 : Real.log ‖w‖ * (n:ℝ) ≤ Real.log r * (n:ℝ) := by nlinarith
-      have h2 := Real.exp_le_exp.mpr h1
-      nlinarith [Real.exp_pos (Real.log R * (n:ℝ))]
+    have hx : 0 < ‖w‖ := lt_of_lt_of_le hr hw1
+    rcases n with k | k
+    · simpa only [Int.ofNat_eq_natCast, zpow_natCast] using
+        QOU.Core.ZPowAnnulusMajorant.pow_le_add_pow hr hw1 hw2 k
+    · simpa only [zpow_negSucc, Ring.inverse_eq_inv] using
+        QOU.Core.ZPowAnnulusMajorant.inverse_pow_le_add_inverse_pow hr hw1 hw2
+          (IsUnit.mk0 _ hr.ne') (IsUnit.mk0 _ hx.ne')
+          (IsUnit.mk0 _ (lt_of_lt_of_le hx hw2).ne') (k + 1)
   rw [norm_qThetaCTerm P hP w n, qThetaTerm, qThetaTerm, qThetaTerm]
   have hPpos : (0:ℝ) < P ^ (-(n * (n + 1))) := zpow_pos hP _
   nlinarith [key, hPpos]

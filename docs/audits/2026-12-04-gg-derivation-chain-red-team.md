@@ -125,3 +125,111 @@ log-energies; which datum CAL-2 is in compute.
 (`qou-d0qq`); Markov existence for n ≥ 5 on the Jones normal form; the Frobenius–Hopf structure on
 H_n/rad; a D-frame c_k ladder (`qou-cds1`); a magnitude criterion beyond reading 3; a reason for three
 strands.
+
+## 6. Follow-up, front B: the Frobenius form on H_n/rad (2026-12-04, evening)
+
+Gap 4 and report C rows 6a and 6c were partly **stale when written**. The quotient was already
+built and proved, sorry-free, over any `CharZero` field, at convention D and generic q:
+
+| Claim | Lean |
+|---|---|
+| rad(tr_D) is a two-sided ideal; tr_D descends to `H_n/rad` | `MarkovTraceQuotient.traceRadicalIdeal`, `TraceQuot`, `quotTrace` |
+| The descended pairing is non-degenerate (right side) | `MarkovTraceQuotient.quot_pairing_nondegenerate` |
+| rad(tr_D) = the sum of the blocks with ≥ 3 rows | `TraceQuotGeneric.mem_rad_iff_twoRow_blocks_vanish`, `traceRadicalIdeal_eq_ker` |
+| `H_n/rad ≃ₐ ∏_{ℓ(λ) ≤ 2} M_{f^λ}(K)`, dimension `catalan (n+1)` | `TraceQuotGeneric.traceQuotEquiv`, `finrank_traceQuot_eq_catalan` |
+| The descended trace is **not** a bialgebra counit | `MarkovQuotientCounit.no_algHom_eq_quotTrace` |
+
+New in `BraidKnotOctonion/TraceQuotFrobeniusGram.lean` (the missing link to the Gram matrix):
+
+**Statement (human).** Let K be a field of characteristic zero and q ∈ K nonzero and not a
+root of unity, and let tr_D be the Ocneanu–Markov trace on H_{n+1}(q) at z = q³/(q²+1). Then
+
+1. tr_D(x) = Σ_{ℓ(λ) ≤ 2} y_λ · tr ρ_λ(x): the three-row blocks have weight zero
+   (`wtrace_eq_weightedTrace`);
+2. under `traceQuotEquiv` the descended trace is the weighted trace Σ_λ y_λ tr(f_λ) on
+   ∏_{ℓ(λ) ≤ 2} M_{f^λ}(K) (`quotTrace_symm_eq_weightedTrace`), with every y_λ ≠ 0
+   (`twoRowWeight_ne_zero`);
+3. in the matrix-unit basis of the quotient, the Gram matrix of (a, b) ↦ tr_D(ab) is
+   `weightedGram y` (`quotTrace_gram_eq_weightedGram`), with determinant
+   ∏_λ (−1)^{f^λ(f^λ−1)/2} y_λ^{(f^λ)²} (`quotGram_det`), which is nonzero
+   (`quotGram_det_ne_zero`);
+4. the descended form is symmetric and non-degenerate on both sides (`quotTrace_comm`,
+   `quot_pairing_nondegenerate_left`).
+
+So H_n/rad with tr_D is a symmetric Frobenius algebra, and G⁻¹ exists there: the master
+formula T^∨ = Σ x_i^* (G⁻¹)_{ij} b_j is well posed on the quotient, though not on H_n(q).
+
+**Revised status.** Row 6a: the degenerate pairing on H_n(q) stands; on H_n/rad it is
+DERIVED non-degenerate, with explicit Gram determinant. Row 6c: `∫_A = ε` holds only for the
+Frobenius-coalgebra counit (content-free), and is **refuted** for a bialgebra counit; the
+"Frobenius–Hopf structure on H_n/rad" item in §5 Research is therefore answered in the
+negative for Hopf and in the positive for Frobenius. Row 6d (mass = |tr_D|) is unchanged: it
+is a definition (`MarkovQuotientCounit.singleLevelMass`), not derived.
+
+### 6.1 What the Frobenius form buys (same evening)
+
+`MathlibExt/WeightedTraceCasimir.lean` (over any commutative ring, weights as units) and its
+transport in `TraceQuotFrobeniusGram.lean` give, for K a field of characteristic zero and q
+generic:
+
+5. **Dual basis and Schur elements.** The matrix units E^λ_{ab} and y_λ⁻¹ E^λ_{ba} are dual
+   bases for tr_D(xy) on H_n/rad (`quotTrace_unit_mul_dualUnit`). So the Schur element of the
+   two-row block λ is 1/y_λ.
+6. **Separability.** The handle element h = Σ_p E_p E_p^∨ acts on block λ as f^λ/y_λ; it is
+   central (`quotHandle_mul_comm`) and a unit (`isUnit_quotHandle`). So (H_n/rad, tr_D) is a
+   separable symmetric Frobenius algebra, which is the input of a 2D open TQFT.
+7. **Genus sums.** tr_D(h^g) = Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ/y_λ)^g (`quotTrace_quotHandle_pow`).
+   Genus one is Σ (f^λ)² = dim H_n/rad (`quotTrace_quotHandle`). Genus zero is the sum rule
+   Σ_{ℓ(λ) ≤ 2} y_λ f^λ = 1 (`twoRow_weight_dim_sum`): under convention D the two-row blocks
+   carry the whole normalisation tr_D(1) = 1.
+
+What this does **not** give: a reason why mass is |tr_D|. The Frobenius structure fixes the
+form up to the weights y_λ, and the weights are the convention-D choice. Row 6d stays a
+definition.
+
+### 6.2 Braids on the quotient (same evening)
+
+8. **The master formula with G⁻¹ explicit.** Every class in H_n/rad is its dual-basis
+   expansion x = Σ_{λ,a,b} tr_D(x · E^{λ∨}_{ab}) E^λ_{ab} (`quot_eq_sum_dualBasis`), with
+   E^{λ∨}_{ab} = y_λ⁻¹ E^λ_{ba}. This is T^∨ = Σ x_i^* (G⁻¹)_{ij} b_j, which has no meaning on
+   H_n(q) under D but holds on the quotient.
+9. **Braid words.** For a word w in the generators σ_i (`braidWord`), its class in H_n/rad is a
+   unit (`isUnit_quotMk_braidWord`); its closure functional is
+   tr_D(w) = Σ_{ℓ(λ) ≤ 2} y_λ tr ρ_λ(w) (`quotTrace_braidWord`); and each Hoefsmit matrix entry
+   is a Frobenius pairing, tr_D([w] · E^{λ∨}_{ab}) = ρ_λ(w)_{ab}
+   (`quotTrace_braidWord_mul_quotDualUnit`). So the form recovers the whole two-row
+   representation of w, not only its trace.
+
+Next: front C's `JimboImageTower` (PR 11624) shows ker ρ_n is the three-row part on the Jimbo
+image. Together with `traceRadicalIdeal_eq_ker` this should identify H_n/rad with the Jimbo
+image (TL_n acting on (K²)^{⊗n}), which `MarkovQuotientCounit` lists as not yet in the corpus.
+
+### 6.3 On Temperley–Lieb (Dec 5)
+
+The identification proposed at the end of §6.2 was already on main:
+`JimboKernelGeneric.tlTraceQuotEquiv` gives TL_{n+1}(q + q⁻¹) ≅ H_{n+1}(q)/rad, with
+e_i ↦ π(q − σ_i), and `ker_jimbo_eq_traceRadicalIdeal_generic` gives ker(Jimbo) = rad. Front C's
+`JimboImageTower` puts these levels in a tower. Transported through that isomorphism
+(`TraceQuotFrobeniusGram`, section `TemperleyLieb`):
+
+10. With the descended Ocneanu trace, TL_{n+1}(q + q⁻¹) is a symmetric algebra
+    (`tlTrace_comm`) whose trace form is non-degenerate (`tl_pairing_nondegenerate`). It is
+    separable: its handle element is central and a unit (`tlHandle_central_isUnit`). Its
+    genus-g sums are Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ/y_λ)^g (`tlTrace_tlHandle_pow`).
+
+So the "Frobenius pairing" step of the chain holds on TL_{n+1}(δ), δ = q + q⁻¹, in its own
+presentation, for q generic in any field of characteristic zero.
+
+### 6.4 No weak-Hopf counit (Dec 5)
+
+11. Let K be an ordered field and q ∈ K with q > 0, q ≠ 1, not a root of unity, and n ≥ 1, so
+    that H_{n+1}(q)/rad has at least two blocks. Then no multiplicative Δ on the block centre
+    K^m has the descended Markov trace f ↦ Σ_λ y_λ f^λ f_λ as a two-sided counit, even a weak
+    one with Δ1 ≠ 1⊗1 allowed (`no_weak_counit_blockCentre`). The proof uses
+    `QOU.Core.BlockWeakCounit.no_weak_counit_of_sum_one` from the braided-Leibniz thread, the
+    positivity of the two-row Ocneanu weights, and the sum rule Σ y_λ f^λ = 1 (§6.1).
+
+This strengthens `MarkovQuotientCounit.no_algHom_eq_quotTrace`, which excludes a bialgebra counit,
+to exclude a weak-Hopf counit on the centre as well. Row 6c is now settled as follows. The
+descended trace is the counit only of the Frobenius coalgebra, and that statement carries no
+information. It is not the counit of any Hopf or weak Hopf structure on the block centre.

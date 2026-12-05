@@ -29,7 +29,7 @@ assumed as an axiom.
 
 namespace QOU.Archimedean.IdealTetVolumeRigidity
 
-open Complex QOU.Archimedean QOU.Archimedean.FiveTermProof
+open Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof
 
 /-- **Rigidity for a volume-type function.** Under continuity, the Bloch–Wigner symmetries and
 the five-term relation, `V` is the multiple of `D` fixed by its value at `i`. -/

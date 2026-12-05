@@ -5,6 +5,7 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
+import QOU.Core.GellMannFormalRoot
 
 set_option autoImplicit false
 
@@ -163,57 +164,31 @@ noncomputable def su3Gen (a : Fin 8) : Matrix (Fin 3) (Fin 3) ℂ :=
 noncomputable def su3StructConst (a b c : Fin 8) : ℂ :=
   (-2 * Complex.I) * traceStructureMap (su3Gen a) (su3Gen b) (su3Gen c)
 
-private theorem trace_mul_su3Gen_formulas (X : Matrix (Fin 3) (Fin 3) ℂ) :
-    Matrix.trace (X * su3Gen 0) = (1 / 2 : ℂ) * (X 0 1 + X 1 0) ∧
-    Matrix.trace (X * su3Gen 1) = (Complex.I / 2) * (X 0 1 - X 1 0) ∧
-    Matrix.trace (X * su3Gen 2) = (1 / 2 : ℂ) * (X 0 0 - X 1 1) ∧
-    Matrix.trace (X * su3Gen 3) = (1 / 2 : ℂ) * (X 0 2 + X 2 0) ∧
-    Matrix.trace (X * su3Gen 4) = (Complex.I / 2) * (X 0 2 - X 2 0) ∧
-    Matrix.trace (X * su3Gen 5) = (1 / 2 : ℂ) * (X 1 2 + X 2 1) ∧
-    Matrix.trace (X * su3Gen 6) = (Complex.I / 2) * (X 1 2 - X 2 1) ∧
-    Matrix.trace (X * su3Gen 7) =
-      ((1 : ℂ) / (2 * ((Real.sqrt 3 : ℝ) : ℂ))) * (X 0 0 + X 1 1 - 2 * X 2 2) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
-  · simp [su3Gen, gellMannLambda, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-    ring
+/-- **Archimedean bridge.** The complex Gell-Mann family is the formal-root family
+    `QOU.Core.GellMannFormalRoot.gellMann` at `i = Complex.I`, `s = √3`, and these values satisfy
+    the formal-root hypotheses `i ^ 2 = -1`, `s ^ 2 = 3` (via `Real.sq_sqrt`), `s` a unit. -/
+theorem su3Gen_eq_coreGellMann :
+    su3Gen = QOU.Core.GellMannFormalRoot.su3Gen Complex.I ((Real.sqrt 3 : ℝ) : ℂ) ∧
+    Complex.I ^ 2 = -1 ∧ (((Real.sqrt 3 : ℝ) : ℂ)) ^ 2 = 3 ∧ IsUnit (((Real.sqrt 3 : ℝ) : ℂ)) := by
+  have hs3_ne : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.mpr (by norm_num)))
+  refine ⟨?_, Complex.I_sq, ?_, isUnit_iff_ne_zero.mpr hs3_ne⟩
+  · funext a
+    simp only [su3Gen, QOU.Core.GellMannFormalRoot.su3Gen, invOf_eq_inv, one_div]
+    congr 1
+    fin_cases a <;>
+      simp [gellMannLambda, QOU.Core.GellMannFormalRoot.gellMann, Ring.inverse_eq_inv']
+  · norm_cast
+    exact Real.sq_sqrt (by norm_num)
 
 /-- Every $\mathfrak{su}(3)_c$ generator $T^a$ is traceless and satisfies Killing trace
     orthonormality $\mathrm{tr}(T^a T^b) = \frac{1}{2}\delta^{ab}$. -/
 theorem su3Gen_trace_zero_and_killing_orthonormal :
     (∀ a : Fin 8, Matrix.trace (su3Gen a) = 0) ∧
     (∀ a b : Fin 8, Matrix.trace (su3Gen a * su3Gen b) = if a = b then (1 / 2 : ℂ) else 0) := by
-  have hs3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-  have hs3_ne : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hs3_pos)
-  have hs3_sq : (((Real.sqrt 3 : ℝ) : ℂ)) ^ 2 = 3 := by
-    norm_cast
-    exact Real.sq_sqrt (by norm_num)
-  refine ⟨?_, ?_⟩
-  · intro a
-    fin_cases a <;>
-      (simp [su3Gen, gellMannLambda, Matrix.trace_fin_three]; try ring)
-  · intro a b
-    rcases trace_mul_su3Gen_formulas (su3Gen a) with ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
-    fin_cases b
-    · change Matrix.trace (su3Gen a * su3Gen 0) = if a = 0 then 1 / 2 else 0
-      rw [h0]; fin_cases a <;> (simp [su3Gen, gellMannLambda]; try norm_num)
-    · change Matrix.trace (su3Gen a * su3Gen 1) = if a = 1 then 1 / 2 else 0
-      rw [h1]; fin_cases a <;>
-        (simp [su3Gen, gellMannLambda]; try (ring_nf; rw [Complex.I_sq]; norm_num))
-    · change Matrix.trace (su3Gen a * su3Gen 2) = if a = 2 then 1 / 2 else 0
-      rw [h2]; fin_cases a <;> (simp [su3Gen, gellMannLambda]; try norm_num)
-    · change Matrix.trace (su3Gen a * su3Gen 3) = if a = 3 then 1 / 2 else 0
-      rw [h3]; fin_cases a <;> (simp [su3Gen, gellMannLambda]; try norm_num)
-    · change Matrix.trace (su3Gen a * su3Gen 4) = if a = 4 then 1 / 2 else 0
-      rw [h4]; fin_cases a <;>
-        (simp [su3Gen, gellMannLambda]; try (ring_nf; rw [Complex.I_sq]; norm_num))
-    · change Matrix.trace (su3Gen a * su3Gen 5) = if a = 5 then 1 / 2 else 0
-      rw [h5]; fin_cases a <;> (simp [su3Gen, gellMannLambda]; try norm_num)
-    · change Matrix.trace (su3Gen a * su3Gen 6) = if a = 6 then 1 / 2 else 0
-      rw [h6]; fin_cases a <;>
-        (simp [su3Gen, gellMannLambda]; try (ring_nf; rw [Complex.I_sq]; norm_num))
-    · change Matrix.trace (su3Gen a * su3Gen 7) = if a = 7 then 1 / 2 else 0
-      rw [h7]; fin_cases a <;>
-        (simp [su3Gen, gellMannLambda]; try (field_simp [hs3_ne]; rw [hs3_sq]; ring))
+  obtain ⟨hb, hi, hs, hu⟩ := su3Gen_eq_coreGellMann
+  rw [hb, one_div, ← invOf_eq_inv]
+  exact QOU.Core.GellMannFormalRoot.su3Gen_trace_zero_and_killing_orthonormal hi hs hu
 
 /-- Explicit non-zero non-Abelian $\mathfrak{su}(3)_c$ structure constants:
     $f^{123} = 1$, $f^{147} = 1/2$, $f^{458} = \sqrt{3}/2$. -/
@@ -245,32 +220,10 @@ theorem su3StructConst_fundamental_examples :
 theorem su3_fierz_trace_completeness (X Y : Matrix (Fin 3) (Fin 3) ℂ) :
     (∑ e : Fin 8, Matrix.trace (X * su3Gen e) * Matrix.trace (Y * su3Gen e)) =
       (1 / 2 : ℂ) * Matrix.trace (X * Y) - (1 / 6 : ℂ) * Matrix.trace X * Matrix.trace Y := by
-  have hs3_pos : (0 : ℝ) < Real.sqrt 3 := Real.sqrt_pos.mpr (by norm_num)
-  have hs3_ne : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt hs3_pos)
-  have hs3_sq : (((Real.sqrt 3 : ℝ) : ℂ)) ^ 2 = 3 := by
-    norm_cast
-    exact Real.sq_sqrt (by norm_num)
-  rcases trace_mul_su3Gen_formulas X with ⟨hx0, hx1, hx2, hx3, hx4, hx5, hx6, hx7⟩
-  rcases trace_mul_su3Gen_formulas Y with ⟨hy0, hy1, hy2, hy3, hy4, hy5, hy6, hy7⟩
-  rw [Fin.sum_univ_eight, hx0, hx1, hx2, hx3, hx4, hx5, hx6, hx7,
-    hy0, hy1, hy2, hy3, hy4, hy5, hy6, hy7]
-  have h7 :
-      ((1 : ℂ) / (2 * ((Real.sqrt 3 : ℝ) : ℂ))) * (X 0 0 + X 1 1 - 2 * X 2 2) *
-        (((1 : ℂ) / (2 * ((Real.sqrt 3 : ℝ) : ℂ))) * (Y 0 0 + Y 1 1 - 2 * Y 2 2)) =
-      (1 / 12 : ℂ) * (X 0 0 + X 1 1 - 2 * X 2 2) * (Y 0 0 + Y 1 1 - 2 * Y 2 2) := by
-    field_simp [hs3_ne]
-    rw [hs3_sq]
-    ring
-  rw [h7]
-  simp only [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  have hi2 : ∀ u v : ℂ, (Complex.I / 2 * u) * (Complex.I / 2 * v) = -(1 / 4 : ℂ) * u * v := by
-    intro u v
-    calc
-      (Complex.I / 2 * u) * (Complex.I / 2 * v)
-          = (Complex.I ^ 2 / 4) * u * v := by ring
-      _ = -(1 / 4 : ℂ) * u * v := by rw [Complex.I_sq]; ring
-  rw [hi2, hi2, hi2]
-  ring
+  obtain ⟨hb, hi, hs, hu⟩ := su3Gen_eq_coreGellMann
+  rw [hb, QOU.Core.GellMannFormalRoot.su3_fierz_trace_completeness hi hs hu,
+    Ring.inverse_eq_inv']
+  norm_num
 
 /-- Cyclic invariance and complete antisymmetry of `su3StructConst`. -/
 theorem su3StructConst_cyclic_and_antisymm (a b c : Fin 8) :
