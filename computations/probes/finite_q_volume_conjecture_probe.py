@@ -18,6 +18,9 @@ Our "finite-q" version replaces the N→∞ limit with evaluation
 at q₀: arg(eigenvalue of K on V_(2,1)) ≈ Vol(K)?
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
@@ -86,13 +89,13 @@ def main():
     print()
 
     knots = [
-        ("4₁ = (σ₁σ₂⁻¹)²", [(1,0,0),(1,-1,1),(1,0,0),(1,-1,1)], 2.0298832128, True),
-        ("Borromean (σ₁⁻¹σ₂)³", [(1,-1,0),(1,0,1)]*3, 7.327724753, True),
+        ("4₁ = (σ₁σ₂⁻¹)²", [(1,0,0),(1,-1,1),(1,0,0),(1,-1,1)], _NI.VOL_4_1_10DP, True),
+        ("Borromean (σ₁⁻¹σ₂)³", [(1,-1,0),(1,0,1)]*3, _NI.VOL_BORROMEAN_9DP, True),
         ("Trefoil e⁻ = σ₁σ₂σ₁", [(1,0,0),(1,0,1),(1,0,0)], 0, False),
         ("Hopf L₊ = σ₁σ₂", [(1,0,0),(1,0,1)], 0, False),
         ("(σ₁σ₂⁻¹)³", [(1,0,0),(1,-1,1)]*3, None, True),
         ("(σ₁σ₂⁻¹)⁴", [(1,0,0),(1,-1,1)]*4, None, True),
-        ("(σ₁⁻¹σ₂)²", [(1,-1,0),(1,0,1)]*2, 2.0298832128, True),
+        ("(σ₁⁻¹σ₂)²", [(1,-1,0),(1,0,1)]*2, _NI.VOL_4_1_10DP, True),
     ]
 
     print(f"  {'Knot':>25s}  {'|λ|=1?':>6s}  {'max|θ|':>8s}  {'Vol':>8s}  {'θ/Vol':>8s}  {'match':>8s}")
@@ -145,7 +148,7 @@ def main():
     # What is θ exactly?
     r41 = eigenvalue_phase_on_standard([(1,0,0),(1,-1,1),(1,0,0),(1,-1,1)], q)
     theta = r41["max_abs_phase"]
-    VOL_41 = 2.0298832128
+    VOL_41 = _NI.VOL_4_1_10DP
 
     # θ = arg(eigenvalue) of (σ₁σ₂⁻¹)² on V_(2,1)
     # Can we express θ in terms of q₀?

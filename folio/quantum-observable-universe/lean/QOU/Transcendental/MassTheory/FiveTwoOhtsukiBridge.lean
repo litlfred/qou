@@ -8,6 +8,7 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.MassTheory.BlochWignerSymmetry
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Core.FiveTwoFormalGaussian
 
 /-!
 # QOU.Archimedean.FiveTwoOhtsukiBridge — shrinking the `5₂` volume-conjecture axiom
@@ -166,8 +167,10 @@ Archimedean (ℝ, ℂ).
 -/
 
 namespace QOU.Archimedean.FiveTwoOhtsukiBridge
+open _root_.BlochWignerLobachevsky
 
-open Complex QOU.Archimedean
+open Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
+open _root_.BlochWignerLobachevsky
 
 /-! ## The shape, and the three non-vanishing facts the cubic already gives
 
@@ -333,6 +336,32 @@ theorem kappaOne_numerator_identity (y : ℂ)
     ((37 / 4) * y ^ 2 - (31 / 6) * y + 35 / 8) * 12696
       = (1650 * y ^ 2 - 3498 * y + 2197) * (2 * y + 1) ^ 3 := by
   linear_combination (-4 * (3300 * y ^ 2 + 7854 * y + 13337)) * h
+
+/-! ### `ω` and `κ₁` are formal-Gaussian data, derived
+
+`QOU.Core.FiveTwoFormalGaussian` does the algebraic half of Ohtsuki's saddle-point
+analysis of his formula (7): the saddle equations are the cubic, the Hessian
+determinant is `−(2y + 1)`, and the Gaussian prefactor and two-loop coefficient are
+rational in `y`. The two theorems below identify them with the constants of this
+file, so `ω²` and `κ₁` are no longer transcriptions. What remains assumed in
+`OhtsukiAsymptotic` is only the analytic half: that the sum is asymptotic to its
+formal Gaussian expansion at this saddle (Poisson summation plus steepest descent). -/
+
+/-- `ω²` is `√−1` times the formal Gaussian prefactor `−1/(det H·(1−x)(1−y)²)`. -/
+theorem ohtsukiOmegaSq_eq_gaussPrefactor {y : ℂ} (h : IsOhtsukiShape y) :
+    ohtsukiOmegaSq y = Complex.I * (-1 / (QOU.Core.FiveTwoFormalGaussian.hessDet
+      (QOU.Core.FiveTwoFormalGaussian.saddleX y) y
+      * (1 - QOU.Core.FiveTwoFormalGaussian.saddleX y) * (1 - y) ^ 2)) := by
+  rw [QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq h.1, ohtsukiOmegaSq]
+  ring
+
+/-- Ohtsuki's printed `κ₁` is the two-loop coefficient plus `9/8`. -/
+theorem kappaOne_eq_twoLoop {y : ℂ} (h : IsOhtsukiShape y) :
+    (1650 * y ^ 2 - 3498 * y + 2197) / 12696 + 1
+      = QOU.Core.FiveTwoFormalGaussian.twoLoop
+          (QOU.Core.FiveTwoFormalGaussian.saddleX y) y + 9 / 8 := by
+  rw [QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1,
+    (QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1).2]
 
 /-! ## (B) — the identity that carries the volume
 

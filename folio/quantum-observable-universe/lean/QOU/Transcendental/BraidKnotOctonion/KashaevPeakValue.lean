@@ -39,7 +39,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- **The join.**  `log(kashaevProd N k)` is twice the log-sine sum, so the
 Euler–Maclaurin expansion of the latter doubles into an expansion of the

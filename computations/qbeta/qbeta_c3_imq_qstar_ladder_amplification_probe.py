@@ -103,7 +103,7 @@ def main() -> int:
     print("      numerator zero — the 'near-singular map' framing is re-scoped (numbers stand).")
 
     # ---- 3. real limit = experimental Q_β ----
-    dq_dQ = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41, qstar), QCOD)
+    dq_dQ = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41, qstar), QCOD)  # measured-inverse: target is the measured Q_beta
     print("\n[3] precision limit is EXPERIMENTAL Q_β, not anchor count:")
     print(f"    dq*/dQ_β = {mp.nstr(dq_dQ,6)}  (Q_BETA_MEV={str(C.Q_BETA_MEV)})")
     print("    ⇒ a more precise neutron Q_β directly sharpens q*; more anchors at same Q_β do not.")

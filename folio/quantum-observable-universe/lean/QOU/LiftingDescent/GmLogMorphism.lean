@@ -8,8 +8,8 @@ import Mathlib.RingTheory.PowerSeries.Trunc
 
 `GmFormalLog.lean` defines `formalLog f = ∫ f′/f` and proves `log (fg) = log f + log g`.
 This file turns that into a statement about **one fixed power series** `L(t) = log(1 + t)`,
-composed with other series by Mathlib's substitution `PowerSeries.subst`, over a field `K` of
-characteristic `0`.
+composed with other series by Mathlib's substitution `PowerSeries.subst`, over a `ℚ`-algebra `K`
+(§7c; a field of characteristic `0` is the special case).
 
 * `derivative_subst`: the **chain rule** `d/dt (f ∘ h) = (f′ ∘ h) · h′` for `h(0) = 0`. Not in
   Mathlib. Proved by splitting `f` into its truncation (a polynomial, where it is
@@ -35,7 +35,9 @@ open PowerSeries
 
 noncomputable section
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [Algebra ℚ K]
+
+attribute [local instance] noZeroSMulDivisors_nat
 
 /-! ### The chain rule for substitution -/
 
@@ -43,19 +45,19 @@ variable {K : Type*} [Field K] [CharZero K]
 def chainDefect (h f : K⟦X⟧) : K⟦X⟧ :=
   d⁄dX K (f.subst h) - (d⁄dX K f).subst h * d⁄dX K h
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem chainDefect_add {h : K⟦X⟧} (hh : HasSubst h) (f g : K⟦X⟧) :
     chainDefect h (f + g) = chainDefect h f + chainDefect h g := by
   simp only [chainDefect, map_add, subst_add hh]
   ring
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem chainDefect_coe {h : K⟦X⟧} (hh : HasSubst h) (p : Polynomial K) :
     chainDefect h (p : K⟦X⟧) = 0 := by
   rw [chainDefect, derivative_coe, subst_coe hh, subst_coe hh, Derivation.map_aeval,
     smul_eq_mul, sub_self]
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem chainDefect_X_pow_mul {h : K⟦X⟧} (hh : HasSubst h) (N : ℕ) (g : K⟦X⟧) :
     chainDefect h (X ^ (N + 1) * g) = h ^ (N + 1) * chainDefect h g := by
   have hone : (1 : K⟦X⟧).subst h = 1 := by rw [← coe_substAlgHom hh, map_one]
@@ -66,7 +68,7 @@ theorem chainDefect_X_pow_mul {h : K⟦X⟧} (hh : HasSubst h) (N : ℕ) (g : K�
     Nat.add_sub_cancel]
   ring
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem chainDefect_eq_zero {h : K⟦X⟧} (h0 : constantCoeff h = 0) (f : K⟦X⟧) :
     chainDefect h f = 0 := by
   have hh : HasSubst h := HasSubst.of_constantCoeff_zero' h0
@@ -84,7 +86,7 @@ theorem chainDefect_eq_zero {h : K⟦X⟧} (h0 : constantCoeff h = 0) (f : K⟦X
     (pow_dvd_pow_of_dvd hXh _).mul_right _
   exact (X_pow_dvd_iff.mp this) m (Nat.lt_succ_self m)
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 /-- **The chain rule** `d/dt (f ∘ h) = (f′ ∘ h) · h′` when `h(0) = 0`. -/
 theorem derivative_subst {h : K⟦X⟧} (h0 : constantCoeff h = 0) (f : K⟦X⟧) :
     d⁄dX K (f.subst h) = (d⁄dX K f).subst h * d⁄dX K h :=
@@ -96,20 +98,26 @@ variable (K) in
 /-- **The logarithm series of `Ĝ_m`**, `L(t) = log(1 + t) = Σ_{k ≥ 1} (−1)^{k+1} tᵏ / k`. -/
 def logSeries : K⟦X⟧ := formalLog (1 + X)
 
+omit [Algebra ℚ K] in
 theorem constantCoeff_one_add {h : K⟦X⟧} (h0 : constantCoeff h = 0) :
-    constantCoeff (1 + h) ≠ 0 := by
-  rw [map_add, map_one, h0, add_zero]; exact one_ne_zero
+    IsUnit (constantCoeff (1 + h)) := by
+  rw [map_add, map_one, h0, add_zero]; exact isUnit_one
 
+omit [Algebra ℚ K] in
 theorem subst_inv_one_add_X {h : K⟦X⟧} (h0 : constantCoeff h = 0) :
-    ((1 + X : K⟦X⟧)⁻¹).subst h = (1 + h)⁻¹ := by
+    (Ring.inverse (1 + X : K⟦X⟧)).subst h = Ring.inverse (1 + h) := by
   have hh : HasSubst h := HasSubst.of_constantCoeff_zero' h0
-  rw [PowerSeries.eq_inv_iff_mul_eq_one (constantCoeff_one_add h0)]
+  have hu : IsUnit (1 + h : K⟦X⟧) :=
+    PowerSeries.isUnit_iff_constantCoeff.mpr (constantCoeff_one_add h0)
   have h1 : (1 + h : K⟦X⟧) = (1 + X : K⟦X⟧).subst h := by
     rw [subst_add hh, subst_X hh, ← coe_substAlgHom hh, map_one]
-  have hX : constantCoeff (1 + X : K⟦X⟧) ≠ 0 := constantCoeff_one_add (constantCoeff_X)
-  rw [h1, ← subst_mul hh, PowerSeries.inv_mul_cancel _ hX, ← coe_substAlgHom hh, map_one]
+  have hX : IsUnit (1 + X : K⟦X⟧) :=
+    PowerSeries.isUnit_iff_constantCoeff.mpr (constantCoeff_one_add constantCoeff_X)
+  symm
+  rw [← mul_one (Ring.inverse _), Ring.inverse_mul_eq_iff_eq_mul _ _ _ hu, h1, ← subst_mul hh,
+    Ring.mul_inverse_cancel _ hX, ← coe_substAlgHom hh, map_one]
 
-omit [CharZero K] in
+omit [Algebra ℚ K] in
 theorem constantCoeff_subst_of_zero {h : K⟦X⟧} (h0 : constantCoeff h = 0) {f : K⟦X⟧}
     (hf : constantCoeff f = 0) : constantCoeff (f.subst h) = 0 := by
   have hh : HasSubst h := HasSubst.of_constantCoeff_zero' h0

@@ -1,0 +1,39 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
+ "computation": "connected-channel-a-ge-3",
+ "audit_only": true,
+ "free_parameters": 0,
+ "reads_measured_values": false,
+ "q0Anchor": "proton",
+ "convention": "D",
+ "result": {
+  "half_twist_cubed": {
+   "R_A": {
+    "2": "1.04370620853252",
+    "3": "2.57059451500123",
+    "4": "6.05592653582409"
+   },
+   "R3_over_R2": "2.46294838",
+   "R4_over_R2": "5.802328746"
+  },
+  "coxeter_cubed": {
+   "R_A": {
+    "2": "1.04370620853252",
+    "3": "0.489160394348158",
+    "4": "2.44346866393984"
+   },
+   "R3_over_R2": "0.468676329",
+   "R4_over_R2": "2.341146047"
+  },
+  "full_twist_times_coxeter": {
+   "R_A": {
+    "2": "1.04370620853252",
+    "3": "1.61477574334106",
+    "4": "3.39810773532818"
+   },
+   "R3_over_R2": "1.547155445",
+   "R4_over_R2": "3.255808682"
+  }
+ }
+}

@@ -176,6 +176,8 @@ export default chapter({
         "complex-volume-intro",
         "binding-qbeta-complex-volume",
         "volume-function-polarization-scope",
+        "figure-eight-leading-complex-volume",
+        "figure-eight-quartic-complex-volume",
         "q-tetrahedron-algebra-leonard-hinge-bridge",
         "q-tetrahedron-algebra-leonard-hinge-bridge-proof",
         "channel-rotation-askey-lit",

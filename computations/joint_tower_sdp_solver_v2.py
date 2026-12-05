@@ -29,6 +29,9 @@ Output:
     the native braid strand count)
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -64,7 +67,7 @@ REGISTRY_PHASE_3B = [
         "constituents": ["proton", "neutron"],     # 2-nucleon
         "binding_link": "L_H (Hopf)",
         "rho_factor": 1,
-        "B_AME_MeV": 2.2246,
+        "B_AME_MeV": _NI.AME2020_B_H2_MEV,
         "methodology": "manual-historical-volume-match",
     },
     {
@@ -88,7 +91,7 @@ REGISTRY_PHASE_3B = [
         "constituents": ["proton", "proton", "neutron"],
         "binding_link": "L6a4 (link)",
         "rho_factor": 2,
-        "B_AME_MeV": 7.7180,
+        "B_AME_MeV": _NI.AME2020_B_He3_MEV,
         "methodology": "manual-historical-volume-match",
     },
 ]
