@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
 
 /-!
@@ -19,6 +19,9 @@ antecedent-asserting `dispersion_derived : Prop` + `dispersion_active` decoy cla
 ## References
 - [leitner2026] §Fluid dynamics / Kelvin dispersion derivation,
   prop:kelvin-dispersion-derivation
+
+Base ring (§7c): the quantities live in any ordered field `K`; no statement
+needs `ℝ` (the real realisation is behind the cut).
 -/
 
 namespace QOU.FluidDynamics
@@ -27,28 +30,28 @@ namespace QOU.FluidDynamics
     `q`-integer `[k]_q`, the operator `zD_q` and the `q`-Laplacian `Δ_q`
     (as their action on the `k`-th mode, valued in the coefficient of
     `zᵏ`), the physical scales, and the dispersion / decay rates. -/
-class KelvinDispersionContext where
+class KelvinDispersionContext (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The `q`-integer `[k]_q`. -/
-  qInt : ℕ → ℝ
+  qInt : ℕ → K
   /-- Coefficient of `zᵏ` in `z D_q (zᵏ)`. The md computes this `= [k]_q`. -/
-  zDq : ℕ → ℝ
+  zDq : ℕ → K
   /-- Coefficient of `zᵏ` in `Δ_q (zᵏ) = -(z D_q)∘(z D_q)(zᵏ)`. -/
-  laplacian : ℕ → ℝ
+  laplacian : ℕ → K
   /-- Quantum of action `ℏ_q > 0`, filament length `L_q > 0`. -/
-  hbar : ℝ
+  hbar : K
   hbar_pos : 0 < hbar
-  Lq : ℝ
+  Lq : K
   Lq_pos : 0 < Lq
   /-- Eigenvalues of the `q`-Laplacian with physical units. -/
-  lam : ℕ → ℝ
+  lam : ℕ → K
   /-- Core radius `a_q`, viscosity `ν_q`, `sqrtΓ_q = Γ_q^{1/2}`, and `√π`. -/
-  sqrtGamma : ℝ
-  aq : ℝ
-  nuq : ℝ
-  sqrtPiConst : ℝ
+  sqrtGamma : K
+  aq : K
+  nuq : K
+  sqrtPiConst : K
   /-- Undamped Kelvin dispersion frequency `ω_k` and damped decay rate `γ_k`. -/
-  omega : ℕ → ℝ
-  gamma : ℕ → ℝ
+  omega : ℕ → K
+  gamma : ℕ → K
   /-- **`q`-derivative ladder.** `z D_q (zᵏ) = [k]_q zᵏ`. -/
   zDq_ladder : ∀ k, zDq k = qInt k
   /-- **Laplacian is `-(zD_q)²`.** -/
@@ -63,27 +66,27 @@ class KelvinDispersionContext where
 /-- **`q`-Laplacian eigenvalue.** `Δ_q(zᵏ) = -[k]_q² zᵏ` — *proved* from the
     `q`-derivative ladder and `Δ_q = -(zD_q)²` ([`prop:kelvin-dispersion-derivation`]). -/
 -- Ref: [leitner2026] prop:kelvin-dispersion-derivation
-theorem kelvin_dispersion_derivation [ctx : KelvinDispersionContext]
+theorem kelvin_dispersion_derivation {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : KelvinDispersionContext K]
     (k : ℕ) :
     ctx.laplacian k = -(ctx.qInt k) ^ 2 := by
   rw [ctx.laplacian_def k, ctx.zDq_ladder k]
 
 /-- **Spectrum with units.** `λ_k = [k]_q² ℏ_q / L_q²`. -/
 -- Ref: [leitner2026] prop:kelvin-dispersion-derivation
-theorem kelvin_spectrum [ctx : KelvinDispersionContext] (k : ℕ) :
+theorem kelvin_spectrum {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : KelvinDispersionContext K] (k : ℕ) :
     ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2 :=
   ctx.spectrum k
 
 /-- **Undamped Kelvin dispersion.** `ω_k ∝ [k]_q / L_q`. -/
 -- Ref: [leitner2026] prop:kelvin-dispersion-derivation
-theorem kelvin_undamped_dispersion [ctx : KelvinDispersionContext] (k : ℕ) :
+theorem kelvin_undamped_dispersion {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : KelvinDispersionContext K] (k : ℕ) :
     ctx.omega k
       = ctx.sqrtGamma / (2 * ctx.sqrtPiConst * ctx.aq) * ctx.qInt k / ctx.Lq :=
   ctx.dispersion k
 
 /-- **Damped decay rate.** `γ_k = ν_q/2 · [k]_q² / L_q²`. -/
 -- Ref: [leitner2026] prop:kelvin-dispersion-derivation
-theorem kelvin_damped_decay [ctx : KelvinDispersionContext] (k : ℕ) :
+theorem kelvin_damped_decay {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : KelvinDispersionContext K] (k : ℕ) :
     ctx.gamma k = ctx.nuq / 2 * (ctx.qInt k) ^ 2 / ctx.Lq ^ 2 :=
   ctx.decay k
 

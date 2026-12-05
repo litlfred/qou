@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
 
 /-!
 # QOU.FluidDynamics.vorticity_lower_bound
@@ -7,6 +7,9 @@ import Mathlib.Data.Real.Basic
 `qou:QOU.FluidDynamics.vorticity_lower_bound`.
 
 This module states the manuscript claim over a context class so the `lean.ref` URI resolves to a real, compiling declaration in the `qou` Lake package (§3b-conditional). See the declaration docstring below for what the term discharges versus what is carried as a context-class axiom.
+
+Base ring (§7c): the quantities live in any ordered field `K`; no statement
+needs `ℝ` (the real realisation is behind the cut).
 -/
 
 namespace QOU.FluidDynamics
@@ -16,17 +19,17 @@ namespace QOU.FluidDynamics
     manuscript-themed typed fields below; the claim asserts a
     pointwise lower bound on `|ω*|` along the weak-limit
     counter-example trajectory. -/
-class VorticityLowerBoundContext where
+class VorticityLowerBoundContext (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The categorical object / monoidal structure. -/
   CategoricalObj : Type
   /-- The substrate parameter `q`. -/
-  q : ℝ
-  /-- The weak-limit vorticity `ω*(t, x) : ℝ`. -/
-  ω_star : ℝ → ℝ → ℝ
-  /-- The vortex-core separation `d(t) : ℝ`. -/
-  d : ℝ → ℝ
-  /-- The lower-bound constant `C : ℝ` (positive). -/
-  C : ℝ
+  q : K
+  /-- The weak-limit vorticity `ω*(t, x) : K`. -/
+  ω_star : K → K → K
+  /-- The vortex-core separation `d(t) : K`. -/
+  d : K → K
+  /-- The lower-bound constant `C : K` (positive). -/
+  C : K
   C_pos : 0 < C
   /-- Proposition: the vorticity has a lower bound near the blowup. -/
   vorticity_bounded_below : Prop
@@ -34,7 +37,7 @@ class VorticityLowerBoundContext where
   bound_active : vorticity_bounded_below
   /-- Manuscript claim — vorticity lower bound near the blowup:
       `|ω*(t, x)| ≥ C / d(t)` along the counter-example trajectory. -/
-  impl_lower_bound : vorticity_bounded_below → ∀ (t x : ℝ), |ω_star t x| ≥ C / d t
+  impl_lower_bound : vorticity_bounded_below → ∀ (t x : K), |ω_star t x| ≥ C / d t
 
 /-- **Content statement** (from manuscript):
 
@@ -47,8 +50,8 @@ filament cores.
 
     The Lean encoding below states the manuscript claim over a context class and discharges it from the class's fields (§3b-conditional). The declaration type-checks as a complete term; the substantive mathematical content is carried by the context-class axioms, and a full derivation from substrate primitives remains pending. -/
 -- Ref: [leitner2026] quantum-observable-universe/fluid-dynamics/vorticity-lower-bound.ts
-theorem vorticity_lower_bound [ctx : VorticityLowerBoundContext] :
-    ∀ (t x : ℝ), |ctx.ω_star t x| ≥ ctx.C / ctx.d t :=
+theorem vorticity_lower_bound {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : VorticityLowerBoundContext K] :
+    ∀ (t x : K), |ctx.ω_star t x| ≥ ctx.C / ctx.d t :=
   ctx.impl_lower_bound ctx.bound_active
 
 end QOU.FluidDynamics
