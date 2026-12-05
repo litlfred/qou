@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-05T09:56:00Z
-updated_at: 2026-12-05T09:56:00Z
+updated_at: 2026-12-05T10:30:00Z
 parent: qou-2tzh
 ---
 
@@ -26,3 +26,7 @@ Also independent of Y (from qou-jbnv): Gram-inverse dual pairing of the axial op
 as a g_A functional; pre-register before computing.
 
 Done when: one of items 1-4 has a model object with a Lean statement, or a scope-(a)/(b) negative is recorded for it.
+
+## 2026-12-05 note from the beta rate-law thread (qou-g0jn, PR #11810)
+- Neutron phase-space factor now computed term by term: f = 1.688813 (model arm 1.688976); tau_n moves -0.016 %, so the tau_n miss is not in f. It sits in g_A, V_ud and the radiative factors; Delta_R^V is the largest open piece.
+- When the tau_n producer is next changed, its literal f = 1.6887 can read neutron-phase-space-factor-probe.witness.json -> f_model.f_model.
