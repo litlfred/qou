@@ -71,10 +71,10 @@ pub struct Generation {
 }
 
 /// The proton pin (`m_p/m_e`) — the production default since 2026-08-07.
-pub const Q0_PROTON: f64 = 1.1099785827513808;
+pub const Q0_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
 /// The muon pin (`m_mu/m_e`) — the ideal-layer CAL-2 proxy, superseded for
 /// production compute. Kept only so an older certificate can be *labelled*.
-pub const Q0_MUON: f64 = 1.1099785955541805;
+pub const Q0_MUON: f64 = qou_named_inputs::Q0_MUON_PIN_CODATA2018;
 
 /// Classify an anchor by DISTANCE, in ppb from the proton pin.
 ///

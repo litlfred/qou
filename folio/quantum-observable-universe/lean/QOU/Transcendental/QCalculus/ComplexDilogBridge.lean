@@ -45,6 +45,7 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Transcendental.MathlibExt.DilogReflection
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
 -- `LiTwo` and its theory live in `QOU.QPochhammer` (in
 -- `QOU/Archimedean/DilogarithmArchimedeanLimit.lean` — the namespace does not

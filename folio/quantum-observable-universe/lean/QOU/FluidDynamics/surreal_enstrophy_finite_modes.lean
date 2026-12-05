@@ -177,13 +177,12 @@ theorem IsFinite.mul {x y : K} (hx : IsFinite x) (hy : IsFinite y) :
 theorem infinitesimal_sum {ι : Type*} (s : Finset ι) (f : ι → K)
     (h : ∀ i ∈ s, Infinitesimal (f i)) :
     Infinitesimal (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using infinitesimal_zero
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact (h a (Finset.mem_insert_self a s)).add
-        (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+  | cons a s ha ih =>
+      rw [Finset.sum_cons]
+      exact (h a (Finset.mem_cons_self a s)).add
+        (ih fun i hi => h i (Finset.mem_cons_of_mem hi))
 
 /-! ### S2 — q-integer perturbation at `q = 1 − ε` -/
 

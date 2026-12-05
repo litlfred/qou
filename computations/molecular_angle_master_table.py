@@ -13,6 +13,9 @@ s-channel, set by central-atom size (sp³/sp²/sp for 2nd-row by steric number;
 pure-p for 3rd-row). No angle is fitted.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -110,9 +113,9 @@ def main() -> None:
         ("NH3",  "N(2)", "AX3E1", "3× σ(ℓ1,q)",       "1× e⁻(ℓ3,q³)",
          "{s,p}", "sp³ 109.47°", h_nh3, 107.0),
         ("H2O",  "O(2)", "AX2E2", "2× σ(ℓ1,q)",       "2× e⁻(ℓ3,q³)",
-         "{s,p}", "sp³ 109.47°", h_h2o, 104.5),
+         "{s,p}", "sp³ 109.47°", h_h2o, _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK),
         ("C2H4", "C(2)", "AX3",   "1× σ²(ℓ2,q²)+2× σ(ℓ1,q)", "—",
-         "{s,p}", "sp² 120°",   h_c2h4, 116.6),   # H–C–H
+         "{s,p}", "sp² 120°",   h_c2h4, _NI.ANGLE_C2H4_HCH_DEG_TEXTBOOK),   # H–C–H
         ("CO2",  "C(2)", "AX2",   "2× σ²(ℓ2,q²)",     "—",
          "{s,p}", "sp 180°",    180.0,  180.0),
         ("H2S",  "S(3)", "AX2E2", "2× σ(ℓ1,q)",       "2× e⁻(ℓ3,q³)",

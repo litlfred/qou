@@ -49,7 +49,8 @@ Everything is over `ℝ` (archimedean — `LiTwo`, `Real.log`, `Real.exp`, and t
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBIteratedLimit
+open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum
 
 open Filter Topology QOU.QPochhammer
 
@@ -263,4 +264,4 @@ theorem wp1_outer_tendsto (x : ℝ) :
       (𝓝 (LiTwo x - Real.pi ^ 2 / 6)) :=
   tendsto_const_nhds.sub tendsto_LiTwo_nhdsWithin_lt_one
 
-end QOU.Archimedean
+end DilogPartBIteratedLimit

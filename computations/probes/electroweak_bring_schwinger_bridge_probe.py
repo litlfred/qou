@@ -169,7 +169,11 @@ def main() -> None:
             - mpf(1)
         )
 
-    alpha_v_root = mp.findroot(ew_cubic, mpf(1) / T_EW)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # 1/a = T_EW - a H (1 - hbar^2 a): s = -1
+    alpha_v_root = schwinger_branch(T_EW, H_hab, hbar_q ** 2, s=-1)
     N_v_pred = mpf(1) / alpha_v_root
     v_pred_gev = N_v_pred * m_p_gev
     G_F_pred = mpf(1) / (mp.sqrt(mpf(2)) * (v_pred_gev ** 2))

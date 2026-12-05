@@ -378,7 +378,7 @@ fn main() {
     let q: f64 = hecke_engine::gram::Q_0;
     let engine = HeckeEngine::new(q);
 
-    let q_neutron_mev = 0.78233341_f64;  // Q(n→p e⁻ ν̄) CODATA 2022
+    let q_neutron_mev = qou_named_inputs::Q_BETA_MEV_AME;  // Q(n→p e⁻ ν̄) CODATA 2022
 
     println!("╔══════════════════════════════════════════════════════════════╗");
     println!("║  H₉(q) BORROMEAN β-DECAY OF ³H AT QUARK LEVEL             ║");
@@ -497,7 +497,7 @@ fn main() {
     println!("  Q(E₀)     = |Δnet| × E₀      = {:.6} MeV", q_e0);
     println!("  Q(tr_alt) = |Δtr_alt| × E₀   = {:.6} MeV", q_alt_e0);
     println!("  Q_exp(³H) = 0.01861 MeV");
-    println!("  err(E₀)   = {:+.1}%", (q_e0 - 0.01861) / 0.01861 * 100.0);
+    println!("  err(E₀)   = {:+.1}%", (q_e0 - qou_named_inputs::Q_TRITIUM_MEV) / qou_named_inputs::Q_TRITIUM_MEV * 100.0);
     println!();
 
     // ── 4. Transfer-matrix comparison (flat L1 for reference) ──
@@ -636,7 +636,7 @@ fn main() {
     println!();
     println!("  Q_exp(³H → ³He) = 0.01861 MeV");
     println!("  E₀ (free neutron) = {:.6} MeV", e0);
-    println!("  Q(Borromean, E₀) = {:.6} MeV  (err {:+.1}%)", q_e0, (q_e0 - 0.01861) / 0.01861 * 100.0);
+    println!("  Q(Borromean, E₀) = {:.6} MeV  (err {:+.1}%)", q_e0, (q_e0 - qou_named_inputs::Q_TRITIUM_MEV) / qou_named_inputs::Q_TRITIUM_MEV * 100.0);
     println!("  Q(flat L1, E₀)   = {:.6} MeV  (for comparison)", log_q_sum.abs() * e0);
     println!("  Q(T₃,₅, E₀)     = {:.6} MeV", q_t35);
     println!();

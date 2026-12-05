@@ -36,6 +36,9 @@ Refs: prop:symmetric-block-domain-weight; tetrahedral-hbond-directions
 (cos θ₀ = −1/3); molecular_angle_symmetric_block_general.py.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -62,7 +65,7 @@ THETA_PURE_P = 90.0                                # orthogonal p-orbitals
 MOLS = [
     ("CH4", "C", 2, 4, 0, "sp3", 109.5),
     ("NH3", "N", 2, 3, 1, "sp3", 107.0),
-    ("H2O", "O", 2, 2, 2, "sp3", 104.5),
+    ("H2O", "O", 2, 2, 2, "sp3", _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK),
     ("H2S", "S", 3, 2, 2, "pure-p", 92.1),
 ]
 
