@@ -12,3 +12,10 @@ Null = hit probability for a random target in [20, 40] with 12 candidates and a 
 Prediction: A and P are within 5.7 percent of each other, but that closeness alone does not identify a structural factor (the
 list contains 30 and 32); an identification needs the normalisation ratio b_pair : eps derived, which is not available.
 Result is Reading-level, nothing wired, no constant chosen by closeness.
+
+## Addendum (before evaluation, coordinator request): Casimir-eigenvalue ratios instead of dimension matches
+Candidates are all ratios C(R)/C(R') between distinct nonzero Casimir values of: SU(3) irreps 8, 10, 27 (C2 = (p^2+q^2+pq+3p+3q)/3 = 3, 6, 8)
+and SU(4) spin-isospin shapes with 4C from `casimir4x` (6: [1,1] = 20; 10: [2] = 36; 4: [1] = 15; 15: [2,1,1] = 4C 32+... computed).
+Trial count: all ordered pairs of the resulting 7 values (42 ratios). Targets: 26.6 to 31.4 (asymmetry), 29.76 (pairing).
+Hit = within 10 percent. Prediction: no Casimir ratio reaches 26, because Casimirs of these small irreps grow quadratically in
+the labels and the largest ratio is 36/3 = 12. A dimension match (dim_q(27) = 29.43) is a different object and is not a Casimir ratio.
