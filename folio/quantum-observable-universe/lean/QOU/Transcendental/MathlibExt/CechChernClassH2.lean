@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal
 import MathlibExt.CechColimitConverse
+import QOU.Core.Cech.OpenCover
 
 /-!
 # The Čech first Chern class as a cohomology class
@@ -266,41 +267,6 @@ end Kummer
 /-! ### The colimit over open covers -/
 
 section Colimit
-
-variable (X) in
-/-- A cover of `X` by opens: a `Cover` of `⊤ : Opens X` whose members cover
-every point. -/
-def IsOpenCover (𝒰 : Cover.{0} (⊤ : Opens X)) : Prop :=
-  ∀ x : X, ∃ i, x ∈ 𝒰.obj i
-
-/-- The common refinement `{Vᵢ ∩ Wⱼ}` of two families of opens of `X`. -/
-def Cover.inter (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) : Cover.{0} (⊤ : Opens X) where
-  ι := 𝒱.ι × 𝒲.ι
-  obj p := 𝒱.obj p.1 ⊓ 𝒲.obj p.2
-  arr _ := homOfLE le_top
-
-/-- `{Vᵢ ∩ Wⱼ}` refines `𝒱`. -/
-def Cover.interLeft (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) : (Cover.inter 𝒱 𝒲).Refines 𝒱 where
-  r := Prod.fst
-  f _ := homOfLE inf_le_left
-  w _ := Subsingleton.elim _ _
-
-/-- `{Vᵢ ∩ Wⱼ}` refines `𝒲`. -/
-def Cover.interRight (𝒱 𝒲 : Cover.{0} (⊤ : Opens X)) : (Cover.inter 𝒱 𝒲).Refines 𝒲 where
-  r := Prod.snd
-  f _ := homOfLE inf_le_right
-  w _ := Subsingleton.elim _ _
-
-theorem isOpenCover_inter {𝒱 𝒲 : Cover.{0} (⊤ : Opens X)} (h𝒱 : IsOpenCover X 𝒱)
-    (h𝒲 : IsOpenCover X 𝒲) : IsOpenCover X (Cover.inter 𝒱 𝒲) := fun x => by
-  obtain ⟨i, hi⟩ := h𝒱 x
-  obtain ⟨j, hj⟩ := h𝒲 x
-  exact ⟨(i, j), ⟨hi, hj⟩⟩
-
-/-- **Open covers are directed** under refinement, by pairwise intersection. -/
-theorem isCoverDirected_open : IsCoverDirected (IsOpenCover X) :=
-  fun 𝒱 𝒲 h𝒱 h𝒲 => ⟨Cover.inter 𝒱 𝒲, isOpenCover_inter h𝒱 h𝒲,
-    ⟨Cover.interLeft 𝒱 𝒲⟩, ⟨Cover.interRight 𝒱 𝒲⟩⟩
 
 variable (𝒰 : Cover.{0} (⊤ : Opens X)) (h𝒰 : IsOpenCover X 𝒰)
   (γ : PresheafOfGroups.OneCocycle (contPresheaf X Circle) 𝒰.obj)
