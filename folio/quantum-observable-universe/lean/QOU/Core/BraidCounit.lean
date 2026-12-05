@@ -126,6 +126,22 @@ theorem mixedBraid_iff_mul (Δ : A →ₗ[R] A ⊗[R] A) (ε : A →ₗ[R] R)
         tmul_smul, smul_smul]
       rw [LinearMap.rTensor_tmul, LinearMap.mulLeft_apply, sigmaC_tmul, hmul, tmul_smul, mul_comm]
 
+/-- **The braid defect is the connected correlator.**  With the counit hypotheses, the two sides
+of the mixed braid relation differ on `x ⊗ y ⊗ 1` by exactly
+`κ₂(x, y) = ε(x y) − ε(x) ε(y)` times `1 ⊗ 1 ⊗ 1`: the failure of local discard is the connected
+two-point function of `ε`. -/
+theorem mixedBraid_defect (Δ : A →ₗ[R] A ⊗[R] A) (ε : A →ₗ[R] R) (hΔ1 : Δ 1 = 1 ⊗ₜ 1)
+    (x y : A) :
+    (sA1 (R := R) ∘ₗ sC2 Δ ε ∘ₗ sA1) (x ⊗ₜ[R] (y ⊗ₜ[R] (1 : A))) -
+      (sC2 Δ ε ∘ₗ sA1 ∘ₗ sC2 Δ ε) (x ⊗ₜ[R] (y ⊗ₜ[R] (1 : A))) =
+      (ε (x * y) - ε x * ε y) • ((1 : A) ⊗ₜ[R] ((1 : A) ⊗ₜ[R] (1 : A))) := by
+  have h1 : ∀ w : A ⊗[R] A, sA1 (R := R) ((1 : A) ⊗ₜ w) = 1 ⊗ₜ w := fun w => by
+    rw [sA1_tmul, LinearMap.mulLeft_one, LinearMap.rTensor_id, LinearMap.id_apply]
+  simp only [LinearMap.comp_apply, sC2, LinearMap.lTensor_tmul, sA1_tmul, sigmaC_tmul, hΔ1,
+    map_smul, LinearMap.rTensor_tmul, LinearMap.mulLeft_apply, mul_one, tmul_smul, h1]
+  rw [smul_smul, mul_comm (ε y) (ε x)]
+  module
+
 /-- **A trace that weights two orthogonal blocks fails the mixed braid test.**  If `e f = 0`
 and `ε e · ε f ≠ 0` (e.g. two central block idempotents of a semisimple quotient such as
 `H_n/rad`, both with nonzero trace weight), then no `Δ` with the hypotheses above makes

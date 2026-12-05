@@ -97,6 +97,20 @@ theorem weak_counit_forces_unit_weights (w : Fin n → K) (hw : ∀ i, 0 < w i)
     · subst hb; simp [off a ha, ha]
   · simp [col a b hb, hb]
 
+/-- **Normalised traces with two or more blocks are never weak counits.**  If the positive
+weights sum to `1` (the Markov sum rule `∑ y_λ f^λ = 1` on the two-row blocks of `H_n/rad`)
+and there are at least two blocks, no multiplicative `Δ` has the trace as two-sided counit. -/
+theorem no_weak_counit_of_sum_one (w : Fin n → K) (hw : ∀ i, 0 < w i) (hsum : ∑ i, w i = 1)
+    (hn : 2 ≤ n) (Δ : (Fin n → K) →ₗ[K] (Fin n × Fin n → K))
+    (hmul : ∀ f g, Δ (f * g) = Δ f * Δ g)
+    (hl : ∀ f j, ∑ a, w a * Δ f (a, j) = f j)
+    (hr : ∀ f j, ∑ b, w b * Δ f (j, b) = f j) : False := by
+  have h1 : ∀ i, w i = 1 := fun i => (weak_counit_forces_unit_weights w hw Δ hmul hl hr i).1
+  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_one] at hsum
+  have : (2 : K) ≤ n := by exact_mod_cast hn
+  linarith
+
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **Converse**: unit weights and the discrete-groupoid `Δ` satisfy the weak counit axioms. -/
 def groupoidΔ : (Fin n → K) →ₗ[K] (Fin n × Fin n → K) where
