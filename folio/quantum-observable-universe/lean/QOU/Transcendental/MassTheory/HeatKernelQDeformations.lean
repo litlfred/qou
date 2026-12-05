@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
+import QOU.Core.QTwoPositive
 
 /-!
 # Two q-deformations of the heat kernel and their leading coefficients
@@ -33,12 +34,6 @@ namespace QOU.Archimedean
 namespace HeatKernelQDeformations
 
 open Real HeatKernelLeadingCoeffGaussian
-
-/-- `[2]_q = q + q⁻¹` over `ℝ`. -/
-noncomputable def qTwo (q : ℝ) : ℝ := q + q⁻¹
-
-theorem qTwo_pos {q : ℝ} (hq : 0 < q) : 0 < qTwo q := by
-  unfold qTwo; positivity
 
 /-- Leading coefficient of the corpus q-heat kernel: `t / M(t/q²)`. -/
 noncomputable def qHeatLeadingCoeff (q t : ℝ) : ℝ := t / gaussMass (t / q ^ 2)

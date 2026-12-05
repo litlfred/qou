@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ZetaValues
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Core.BernoulliTwoEvalOneSixth
 
 /-!
 # `Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2`, as a series
@@ -22,13 +23,6 @@ Archimedean step: T2 hasSum_li2_zeta6
 namespace QOU.Archimedean.Fig8Motive
 
 open Real Complex
-
-theorem bernoulli_two_eval_one_sixth :
-    (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli 2)).eval (1 / 6 : ℝ) = 1 / 36 := by
-  rw [Polynomial.eval_map, Polynomial.bernoulli, Polynomial.eval₂_finset_sum]
-  simp [Finset.sum_range_succ, Polynomial.eval₂_monomial, bernoulli, bernoulli'_one,
-    bernoulli'_two, bernoulli'_zero]
-  norm_num
 
 /-- **Real part.** `Σ_{n≥1} cos(nπ/3)/n² = π²/36`. -/
 theorem hasSum_cos_pi_div_three :
