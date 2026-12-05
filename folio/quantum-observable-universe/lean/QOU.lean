@@ -92,6 +92,7 @@ import QOU.Core.RegularityAlgebra
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.KenyonChainKronRealAlgebra
 import QOU.Core.A4InterfaceMagnitudeAlgebra
+import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
@@ -2157,7 +2158,7 @@ import MathlibExt.RothSelection
 -- Both constants are inert in r, so log b is LINEAR in sum r_h -- which is what lets
 -- the log N on the two sides of b^{mq} <= H_0^{r_0 p} cancel.  The coordinate-vs-house
 -- comparison is Mathlib's basis_repr_norm_le_const_mul_house, so the arc assumes nothing.
-import MathlibExt.RothSiegelBound
+import QOU.Transcendental.MathlibExt.RothSiegelBound
 -- The exchange between the two currencies the chain is stated in.  The selection produces
 -- heights and a threshold N; roth_contradiction_of_normalisation consumes real constants
 -- cH, theta, L' and one inequality.  Every conversion turns out to be a FLOOR on the heights
@@ -2233,7 +2234,7 @@ import HeckeTemperleyLieb.ChannelRangeGrowthClass
 -- for every `k`.  The corpus's averaging rule is the `k = 0` member, pinned only
 -- by the unstated assumption that `w` carries no `q`.  `w_1` is the geometric
 -- mean (zero symmetry term); `k > 1` is the SEMF-signed region.
-import HeckeTemperleyLieb.BarWeightFamily
+import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 -- `SelfConjugateRowCap`: self-conjugacy forces `ell(lambda) = lambda_1`, so the
 -- fibre-dimension cap `ell <= 2` leaves exactly THREE self-conjugate shapes --
 -- (1), (2,1), (2,2), all of size <= 4, and none at any level >= 5.  Relevant
