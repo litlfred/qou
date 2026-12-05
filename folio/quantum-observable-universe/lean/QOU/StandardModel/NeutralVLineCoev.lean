@@ -101,4 +101,15 @@ theorem conjugate_doublet_symmetric [IsDomain K] (yV h : K) :
     · exact ⟨0, by simp [chargeConj]; linear_combination -e⟩
     · exact ⟨1, by simp [chargeConj]; linear_combination -e⟩
 
+/-- **Schur for the doublet.** A diagonal charge `diag(a, b)` commuting with `E` is scalar (`F` gives the same):
+`a = b`. So an abelian charge commuting with the SU(2) action has one value `yV` on all of `V`;
+any SU(2)-equivariant construction (zero modes, coevaluation, Haar integral, Dirac operator on a
+homogeneous space) is blind to that scalar. The split `±h` comes only from `T₃`, so the relation
+`yV = ±h` of N42 compares the commutant scalar with the `T₃` unit and no equivariant datum fixes it. -/
+theorem commutant_scalar (a b : K)
+    (hE : ∀ v : Fin 2 → K, Eop (![a * v 0, b * v 1]) = ![a * (Eop v) 0, b * (Eop v) 1])
+    a = b := by
+  have h := congrFun (hE ![0, 1]) 0
+  simpa [Eop] using h.symm
+
 end QOU.StandardModel.NeutralVLineCoev
