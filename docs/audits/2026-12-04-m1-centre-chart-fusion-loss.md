@@ -312,6 +312,19 @@ over an ordered commutative ring).** Statements in words:
 - `sq_ne_one_of_pow`: a one-channel letter ε qᵉ with ε² = 1, e > 0 and q > 1 has square ≠ 1, so it is not orthogonal.
   The real coupler's letters are of this form on every channel with nonzero Casimir difference.
 
+**Why the split nucleus's chart is high at k ≥ 4: fusion gain** (`computations/probes/mtower/m1_split_chart_fusion_gain_probe.py`,
+output `.K8.out.txt`, ³H = p ⊗ n ⊗ n). Each nucleon's own 3-strand chart falls with colour: x(p) = 0.39, 0.25, 0.35, 0.47,
+0.41, 0.36, 0.32, 0.28 and x(n) = 0.36, 0.29, 0.47, 0.28, 0.19, 0.14, 0.11, 0.08 (k = 1..8). The nucleon block
+coefficients show the same q^{O(J²)} growth on middle channels (at k = 8, r_12(p) ≈ 2.4e7). The split word's chart is
+0.26, 0.21, 0.40, 0.69, 0.85, 0.86, 0.78, 0.66, so the fusion gain x(split)/(x(p)x(n)²) is 5.0, 9.7, 5.1, 18, 57, 121, 214,
+321. Data processing (`CentreFusionDataProcessing.chiSum_fused_le_mul`) proves only that the gain is ≥ 1. Its size comes
+from fusing three far-from-Plancherel distributions through the Markov kernel, which pulls the fused distribution towards
+Plancherel. So the rise of x(split) is not the nucleons approaching Plancherel (they move away). It is the fusion average,
+and it peaks at k ≈ 6 and then falls as the nucleons' own collapse wins.
+Consequence for u₃: the over-binding has two non-unitary sources, the coupler's (above) and the nucleons'. The polar
+reading has so far been applied to the coupler only. Applying it to the nucleon words as well is the consistent test, and
+it is the next step.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
