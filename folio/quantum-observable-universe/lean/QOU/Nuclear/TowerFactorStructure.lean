@@ -234,4 +234,32 @@ theorem qinv_forward_partial (q : K) (N : ℕ) :
 theorem tower_bar (q : K) : 1 - hbar q⁻¹ ^ 2 = 1 - (q - 1) ^ 2 := by
   rw [hbar_bar]; ring
 
+/-! ## Whose jet tower: the generator, not the electron's class mass
+
+The electron's class mass `[4]/q³` (`def:mass-identity`) is a polynomial of degree 6 in `ℏ_q`
+(`classMass_hbar_poly`): `4 − 12ℏ + 22ℏ² − 24ℏ³ + 16ℏ⁴ − 6ℏ⁵ + ℏ⁶`. Its jet tower stops at level 6
+and its coefficients are not units, so its Frobenius self-pairing is a polynomial, not the ruled
+geometric factor. Among the generator `q`, the class mass and the rewrite share `f`, only `q` has
+a full tower with unit coefficients (`q_partial`).
+-/
+
+/-- `[4]_q / q³ = 1 + q⁻² + q⁻⁴ + q⁻⁶`. -/
+theorem classMass_eq {q : K} (hq : q ≠ 0) (h1 : q - q⁻¹ ≠ 0) :
+    (q ^ 4 - (q ^ 4)⁻¹) / (q - q⁻¹) / q ^ 3
+      = 1 + (q⁻¹) ^ 2 + (q⁻¹) ^ 4 + (q⁻¹) ^ 6 := by
+  have hq2 : q ^ 2 - 1 ≠ 0 := by
+    intro h; apply h1; field_simp; linear_combination h
+  field_simp
+  ring
+
+/-- The class mass as a polynomial of degree 6 in `ℏ_q`. -/
+theorem classMass_hbar_poly (q : K) :
+    1 + (1 - hbar q) ^ 2 + (1 - hbar q) ^ 4 + (1 - hbar q) ^ 6
+      = 4 - 12 * hbar q + 22 * hbar q ^ 2 - 24 * hbar q ^ 3 + 16 * hbar q ^ 4
+        - 6 * hbar q ^ 5 + hbar q ^ 6 := by
+  ring
+
+/-- `q⁻¹ = 1 − ℏ_q`, so `classMass_eq` and `classMass_hbar_poly` combine. -/
+theorem inv_eq_one_sub_hbar (q : K) : q⁻¹ = 1 - hbar q := by unfold hbar; ring
+
 end QOU.Nuclear.TowerFactorStructure

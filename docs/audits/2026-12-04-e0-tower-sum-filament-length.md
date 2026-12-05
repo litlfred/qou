@@ -130,6 +130,17 @@ generator `q` in its full-tower coordinate. That it is `q`'s expansion, and not 
 (for example the class mass `[4]/q³`), is the one remaining input. With it, `1/(1 − ℏ_q²) = q²/(2q − 1)` is
 derived from corpus definitions (`def:q-step`, `def:frobenius-dual-h3`) and the full-tower ruling.
 
+**Whose tower (Dec 5, third pass).** The electron's class mass is a polynomial in `ℏ_q`:
+`[4]/q³ = 1 + q⁻² + q⁻⁴ + q⁻⁶ = 4 − 12ℏ + 22ℏ² − 24ℏ³ + 16ℏ⁴ − 6ℏ⁵ + ℏ⁶` (`classMass_eq`,
+`classMass_hbar_poly`). Its jet tower stops at level 6, and its coefficients are not units. The
+rewrite share `f = (1 − q⁻²)/(1 + q⁻⁴)` has `ℏ`-coefficients `0, 1, 3/2, 0, −5/2, −5/2, 7/4, 6, 3, −29/4, …`
+(computed exactly with sympy, not in Lean), so they are not units either. Of the three candidates, only
+the generator `q` has a full tower with unit coefficients. The self-pairing of the class-mass or `f`
+expansion is therefore not the ruled factor, and the tower cannot be read off the electron's own mass.
+It belongs to the generator, which is the aether parameter itself. So the remaining input sharpens to
+this: E₀'s tower factor is a property of `q`, the same for every particle's unit, and not of the electron
+word. That fits its use as a universal factor in `qbeta_e0.canonical`.
+
 **From front G (flavour C1, PR 11622).** If β-decay is read as a difference of Cartan-refined labelled
 masses, the proton's refined mass is the `uud` piece of the trace, while the `q₀` proton pin uses the whole
 trace. That reading cannot share the mass-channel unit without moving the pin, so the n−p difference needs
