@@ -73,6 +73,7 @@ def library_modules() -> list[str]:
 def scan_part(mods: list[str], out: str, tag: str) -> list[str]:
     """Scan `mods` in batches that import cleanly; return the modules that never did."""
     pending, failed, rnd = [mods], [], 0
+    defers: collections.Counter = collections.Counter()  # a module that keeps colliding is a failure
     while pending:
         batch, deferred = pending.pop(0), []
         while batch:
@@ -86,10 +87,19 @@ def scan_part(mods: list[str], out: str, tag: str) -> list[str]:
                 rnd += 1
                 break
             m = COLLIDE.search(p.stderr + p.stdout)
-            if m and m.group(1) in batch:
-                batch.remove(m.group(1)); deferred.append(m.group(1)); continue
-            if m and m.group(2) in batch:
-                batch.remove(m.group(2)); deferred.append(m.group(2)); continue
+            for g in (m.group(1), m.group(2)) if m else ():
+                if g in batch:
+                    batch.remove(g)
+                    defers[g] += 1
+                    # Without this cap, modules that clash with each other (the
+                    # QOU.Transcendental.*Real family, 2026-12-05) are deferred
+                    # forever and the scan never ends.
+                    (failed if defers[g] > 4 else deferred).append(g)
+                    break
+            else:
+                g = None
+            if g:
+                continue
             if len(batch) == 1:
                 failed.append(batch[0]); break
             half = len(batch) // 2
