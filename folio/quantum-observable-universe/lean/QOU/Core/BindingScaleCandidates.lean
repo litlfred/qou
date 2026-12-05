@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import QOU.Core.QStep
+import QOU.Core.RingInverse
 
 /-!
 # The binding scale candidates: the algebraic half
@@ -32,30 +33,7 @@ in the transcendental file.
 
 namespace QOU.Hecke.BindingScaleCandidates
 
-/-! ## Unit bookkeeping for `Ring.inverse` -/
-
-section Inverse
-
-variable {R : Type*} [CommRing R]
-
-theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b := by
-  have hu : IsUnit a := isUnit_of_mul_eq_one a b h
-  calc Ring.inverse a = Ring.inverse a * (a * b) := by rw [h, mul_one]
-    _ = (Ring.inverse a * a) * b := by ring
-    _ = b := by rw [Ring.inverse_mul_cancel a hu, one_mul]
-
-theorem inverse_mul_of_isUnit {a b : R} (ha : IsUnit a) (hb : IsUnit b) :
-    Ring.inverse (a * b) = Ring.inverse a * Ring.inverse b := by
-  apply inverse_eq_of_mul_eq_one
-  have e1 := Ring.mul_inverse_cancel a ha
-  have e2 := Ring.mul_inverse_cancel b hb
-  linear_combination (b * Ring.inverse b) * e1 + e2
-
-theorem inverse_inverse_of_isUnit {a : R} (ha : IsUnit a) : Ring.inverse (Ring.inverse a) = a := by
-  apply inverse_eq_of_mul_eq_one
-  rw [mul_comm]; exact Ring.mul_inverse_cancel a ha
-
-end Inverse
+open QOU.Core.RingInverse
 
 /-! ## §1. The scale candidates as identities in the substrate constants -/
 
