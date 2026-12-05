@@ -33,6 +33,7 @@ cited in two docs and had 0 Lean.
 | K6 | Over any commutative ring with q·q⁻¹ = 1: q⁴P_{E₆}(q+q⁻¹) = Φ₂₄(q), q⁶P_{E₇}(q+q⁻¹) = Φ₃₆(q), q⁸P_{E₈}(q+q⁻¹) = Φ₆₀(q); and the Dynkin matrices satisfy P_{E₈}(E₈) = 0, E₇·P_{E₇}(E₇) = 0, (E₆²−1)P_{E₆}(E₆) = 0. So at a root of Φ₆₀, [2]_q is a root of the E₈ characteristic polynomial. | `coxeter_cyclotomic_E6/E7/E8`, `qint2_root_E8`, `E8_adj_annihilated`, … | Derived |
 | K8 | S-positivity (KO's modular-invariance step, cited: SZ = ZS with Z ≥ 0 forces (S a)_l ≥ 0). For a = e₀ + e_j the sum factors by sum-to-product into two sines at rational multiples of π, so its sign is combinatorial (`sinSign`, read off m mod 2M). Up to level 120, L₀ ⊕ L_j passes twist + S-positivity iff it is D_{2n} or E₆; every twist-only candidate (k = 13, 18, 19, 22, …) is removed. Numerically the same holds to level 399, also for all multi-label subsets (E₈ the only one). | `KirillovOstrikADE.lean` §5: `pairAlgebraLabels_13`, `pairAlgebraLabels_upto_120` | Derived (combinatorial) |
 | K9 | The one archimedean step: `sinSign M m` is the sign of the real sin(πm/M), and `PairPositive k j` ⟺ sin(πn/N) + sin(πn(j+1)/N) ≥ 0 for n = 1..k+1. | `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean`: `sin_eq_sinSign_mul`, `pair_sum_factor`, `pairPositive_iff_real` | Derived (analytic, inside Transcendental/) |
+| K10 | E₈ at level 28 passes S-positivity: the row sum factors as 4 sin(πn/2) cos(3πn/10) cos(πn/6), a product of three combinatorial signs, ≥ 0 for n = 1..29. Each three-label sub-object {0,18,28}, {0,10,28}, {0,10,18} fails, at n = 2, 4, 3, where the E₈ sum vanishes and the dropped term is positive. With pairAlgebraLabels 28 = {28}, the twist + S-positivity list at k = 28 is exactly L₀, D₁₆, E₈. | `KirillovOstrikSPositivityReal.lean`: `e8_row_factor`, `e8_row_nonneg`, `e8_drop10_neg`, `e8_drop18_neg`, `e8_drop28_neg` | Derived |
 | K7 | McKay: Ẽ d = 2d with d the irrep dimensions of 2T, 2O, 2I; Σd² = 24, 48, 120; Σd = 12, 18, 30 = k + 2. | `mcKay_E6/E7/E8` | Derived |
 
 ## Links between unknowns
@@ -50,8 +51,8 @@ cited in two docs and had 0 Lean.
 
 ## Not done (open)
 
-- S-positivity for candidates with 3 or more labels (k = 28, 40, 58, 64, …) in Lean: no
-  sum-to-product shortcut; numerically only E₈ survives to level 399. The existence of Z for an
+- S-positivity for candidates with 3 or more labels at k = 40, 58, 64, … in Lean (k = 28 done, K10);
+  numerically only E₈ survives to level 399. The existence of Z for an
   étale A (KO / Böckenhauer–Evans) is cited.
 - A proof for all k (not just k ≤ 120) of the two-label statement: a number-theoretic argument on
   the sign pattern; not attempted.
