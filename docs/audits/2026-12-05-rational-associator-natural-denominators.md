@@ -68,3 +68,16 @@ Date: 2026-12-05. Bean `qou-rat8` (child of `qou-3fdg`). Lean:
   Nothing here moves that step.
 * Evenness and naturality are compatible through degree 8. Whether an even natural associator
   exists in all degrees is not settled by APŠ (their natural associators need not be even).
+
+## Addendum: degrees 9–11 (modular C++ solver)
+
+* Degree 9 needs no odd part. Degree 10 is solvable: 99 unknowns, 56 822 equations, rank 98, so
+  there is again a one-dimensional `grt₁` direction (`[σ₃, σ₇]`). This was solved modulo four
+  primes; the rationals were reconstructed from three and checked against the fourth.
+* `D(10) = 2¹⁹·3⁷·5²·7·11`. The natural points of the degree-10 line are `t ≡ −1/7 (mod 1)`.
+  The chosen `Φ₁₀` has common denominator `D(10)/6 = 2¹⁸·3⁶·5²·7·11`, and 11 enters in degree
+  10 = p − 1, as APŠ predict.
+* The assembled `Φ` has pentagon and hexagon defects zero modulo degree 11 (checked modulo two
+  primes), and degree 11 needs no odd part (one prime). Lean: `NaturalDenominatorsTen.lean`
+  (`D_ten`, `natural_phiDeg10`).
+* So even and natural stay compatible through degree 10.
