@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T10:52:00Z
+updated_at: 2026-12-05T11:08:00Z
 parent: qou-s028
 ---
 
@@ -423,6 +423,8 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
   - qou-v3oz: the ×2.40 figure is stale; the live value is ×2.236. ACCURACY rows 109, 110, 288, 325 and 452 are stale.
   - qou-ymc9: the +3 MeV comes from the |N−Z| cusp of the simplex counts, a scope-(a) negative.
   - qou-oy1r is completed.
+
+- **11:06Z watch (quiet).** qou-v42n (N42 neutral line): PR #11837, scope-(a) negative. HiggsVacuumResidual, ReebWeightGrading and Furey's minimal left ideal do not pick a neutral line of V, and the Higgs route reduces to N42 again.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
