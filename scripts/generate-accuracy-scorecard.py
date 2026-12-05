@@ -72,6 +72,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/charge-coulomb-tn3he-derived.witness.json", "§2, §3.3a"),
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json", "§3.3a (mirror Coulomb at c = q0^2, conditional)"),
+    ("computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json", "§3.3a (mirror Coulomb site-pair sum, conditional)"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
     ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json", "§3.4a (9-strand Weyl-balanced G_q^sinh & 15-strand 3H mirror-doublet rows, conditional)"),
@@ -400,6 +401,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cc = loaded["computations/charge-coulomb-tn3he-derived.witness.json"]["data"]
     mn = loaded["computations/mirror-nuclei-coulomb-systematics.witness.json"]["data"]
     r5 = loaded["computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json"]["data"]["mirror_systematics_at_R5"]
+    ss_rows = loaded["computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json"]["rows"]
+    ss_err = [_m(r["err"]["D2/a_half"]) for r in ss_rows]
+    ss_by = {r["pair"]: _m(r["err"]["D2/a_half"]) for r in ss_rows}
+    ss_med = _median([abs(e) for e in ss_err])
+    ss_mean = _mean(ss_err)
+    ss_heavy = [e for r, e in zip(ss_rows, ss_err) if int(r["A"]) >= 23]
     bd_top = loaded["computations/beta-decay-from-q.witness.json"]
     bd = bd_top.get("data", bd_top)
     ad = loaded["computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"]["data"]
@@ -1101,6 +1108,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed((_m(r5['ratio_mean']) - 1) * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(_m(r5['ratio_mean']) - 1)}` | "
             f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind; the count 2 is forced by one γγ vertex, PR #11013, and $c = q_0^2$ rather than $1$ rests on the owner's 2026-12-03 ruling that lengths use unsigned holonomy, which is a ruling, not a derivation); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed((1 / _m(r5['pairs'][0]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^7\\mathrm{{Li}}$ `{_fmt_fixed((1 / _m(r5['pairs'][1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed((1 / _m(r5['pairs'][-1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%` on $\\Delta E_C$; ratio still rises with $A$, so $A^{{1/3}}$ is the open part |"
+        ),
+        (
+            f"| Mirror-nuclei Coulomb, site-pair sum ($N={len(ss_rows)}$, $A=3\\text{{--}}39$) | "
+            f"Ratio `{_fmt_fixed(1 + ss_mean, 4)}` | `1.0000` (AME2020 splits) | "
+            f"**`{_fmt_fixed(ss_med * HUNDRED, 2)}%` med** (`{_fmt_fixed(ss_mean * HUNDRED, 2, signed=True)}%` mean) | `{_fmt_ppq(ss_med)}` | "
+            f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are the hypothesis (`SitePackedCharge`); "
+            f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
         ),
         (
             f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "

@@ -1003,9 +1003,10 @@ noncomputable def branchingFraction
     the fraction of "new" Wedderburn weight is O(1/k),
     and the q-deformation contributes O(h²) per new level.
 
-    FITTED INPUT (owner ruling 2026-12-04, "Label as fitted; derive
-    later"; bean qou-alds): the value below was sized to data, not
-    derived. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
+    HISTORICAL FITTED VALUE (owner ruling 2026-12-04, "Label as fitted;
+    derive later"; bean qou-alds; kept as a record, not used): the value
+    below was sized to data, not derived, and is not used by any
+    derivation. The value C_q ≈ h² × [2]_q ≈ 0.088 at q₀ ≈ 1.110, with the
     k = 8 bound 0.088/5 = 0.018, has no support: the weights
     d_q(lam)² / [k]_q! are not coherent across levels (at q = 2,
     f_{(3)}^{(k)} = 4/33, 457/2085, 150893/690697 for k = 3, 4, 5), so

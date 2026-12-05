@@ -57,6 +57,19 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.CutApplyOrder
+import QOU.Core.LogCutOrder
+import QOU.Core.ContactSpectralLogCuts
+import QOU.Core.ExpCutAdd
+import QOU.Core.ExpLogCut
+import QOU.Core.LogCutAdd
+import QOU.Core.LogCutMulPos
+import QOU.Core.ChainTraceFactorLogCuts
+import QOU.Core.MultiplicityNotExtensiveCuts
+import QOU.Core.FHWExponentWindowAlgebra
+import QOU.Core.IntraOrderingInvarianceConfinement
+import QOU.Core.FreeEnergyReadingIsSignedBlocks
+import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.HyperrealLimitTransferAlgebra
 import QOU.Core.BranchIntegerPinningAlgebra
 import QOU.Core.PhiQConvergenceAlgebra
@@ -378,7 +391,7 @@ import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
 -- identity ζ+ζ'+ζ''=0, the CUSP-NUMBER-FREE degeneracy of the edge rows, the
 -- lattice-basis determinant lemmas, and the proof that the per-cusp factor
 -- 2^{(c-1)/2} cancels identically.  Sorry-free, so wired here for CI.
-import QOU.StandardModel.OneLoopEdgeLattice
+import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
@@ -566,6 +579,7 @@ import BraidKnotOctonion.WedderburnUnconditional
 -- on a classical value the corpus had not written down (bean qou-v7ms).
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.Core.Glossary
+import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
@@ -1311,7 +1325,7 @@ import QOU.Confinement.even_tower_continuant_harmonics
 import QOU.FluidDynamics.q_bkm_criterion
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.LambCalculus
-import QOU.FluidDynamics.LambCalculusArchimedean
+import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
@@ -1904,7 +1918,7 @@ import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
-import QOU.Observations.DiophantineBirthdayTrajectory
+import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
 import QOU.Transcendental.BirthdayAxiomAudit
 -- qou-oc4v (§7c split, PR #5113): the depth-stratified FR module was split into
@@ -2392,6 +2406,7 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
+import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.HyperchargeWittOrientation
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
@@ -2863,7 +2878,6 @@ import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
 import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
 import QOU.Transcendental.MassTheory.MTower.SlotOriginReal
-import QOU.Transcendental.MassTheory.MTower.SplayDefectReal
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
 import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
 import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal

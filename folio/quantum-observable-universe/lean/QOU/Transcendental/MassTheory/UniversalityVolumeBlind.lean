@@ -19,6 +19,8 @@ So adding full twists, which is all the universality ruling does between generat
 volume. The generations are volume-degenerate in the convolution picture. A hyperbolic carrier
 (non-zero growth) cannot come from the ladder, so it has to come from a non-central, non-periodic
 factor. No measured value enters.
+
+Archimedean step: T2 `universality_growth_le`
 -/
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
