@@ -12,7 +12,7 @@ formalised here.
 
 namespace Leitner2005.Thesis
 
-open MvPowerSeries QOU.FormalGroups
+open MvPowerSeries FormalGroups
 
 noncomputable section
 

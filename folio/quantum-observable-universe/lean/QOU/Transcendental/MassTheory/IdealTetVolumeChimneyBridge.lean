@@ -73,9 +73,11 @@ import QOU.Transcendental.MassTheory.OrthoschemeTiling
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 
 namespace QOU.Archimedean.IdealTetVolumeChimneyBridge
+open _root_.BlochWignerLobachevsky
 
 open MeasureTheory
-open QOU.Archimedean
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 open QOU.Archimedean.HyperbolicVolume
 
 /-- **The Bloch–Wigner ideal-tetrahedron volume `D(z)` equals the genuine

@@ -40,7 +40,7 @@ constraint this file tests the two conventions against.
 3. `zC_bar_fixed` — convention C (`z = √q/(1+q)`, in the half-power coordinate
    `s`, `s² = q`) is exactly bar-invariant, hence `phaseTwiceC_bar_odd`:
    **the C-frame phase is bar-odd, and it is so by structure.** (The
-   bar-invariance itself is `QOU.QBeta.z_bar_invariant_field`, PR #3449; this
+   bar-invariance itself is `ZBarParity.z_bar_invariant_field`, PR #3449; this
    file only draws the phase consequence.)
 4. `zD_sub_bar_eq_h` — convention D (`z = q³/(q²+1)`) is **not** bar-invariant,
    and its anomaly is exactly `h`:  `z_D - bar(z_D) = q - q⁻¹`.
@@ -86,6 +86,7 @@ import MathlibExt.ZBarParity
 import QOU.Nuclear.CrossingWeightAffine
 
 namespace QOU.QBeta
+open _root_.ZBarParity
 
 /-! ## §1. The general identity: the phase anomaly is `h` times the `z` anomaly -/
 
@@ -138,7 +139,7 @@ variable {F : Type*} [Field F]
 noncomputable def zC (s : F) : F := s / (1 + s ^ 2)
 
 /-- **`z_C` is exactly bar-fixed**: `z_C(s⁻¹) = z_C(s)`. This is
-    `QOU.QBeta.z_bar_invariant_field` (PR #3449) restated on `zC`; only
+    `ZBarParity.z_bar_invariant_field` (PR #3449) restated on `zC`; only
     `s ≠ 0` is needed, since when `1 + s² = 0` both sides are `0` under
     Mathlib's division convention. -/
 theorem zC_bar_fixed (s : F) (hs : s ≠ 0) : zC s⁻¹ = zC s :=

@@ -57,7 +57,7 @@ theorem ev_mul_alphaGamma_ne_zero (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠
   intro h0
   have h1 : ev q P * ((α q * γ q) * (β q * δ q)) = 0 := by rw [← mul_assoc, h0, zero_mul]
   rw [alphaGamma_betaDelta_ev, ← map_mul] at h1
-  have h2 := ev_injective q hp (h1.trans (map_zero _).symm)
+  have h2 := ev_injective q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) (h1.trans (map_zero _).symm)
   have hq0 : (q : K) ≠ 0 := q.ne_zero
   exact mul_ne_zero hP (ne_zero_qX _ _ (mul_ne_zero hq0 hq0)) h2
 
@@ -97,7 +97,7 @@ theorem block_pairing_nondegenerate_left (hp : ∀ m : ℕ, ((q : K) * q) ^ (m +
   obtain ⟨W, hW0, hW⟩ := betaDelta_pow_mul_alphaGamma_pow_ne q hp s
   have h' : ∀ Q : K[X], haarState q (ev q (P * W) * ev q Q) = 0 := fun Q => by
     rw [← block_pairing_eq q s W hW]; exact h Q
-  have := cartan_pairing_nondegenerate' q hp _ h'
+  have := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ h'
   exact (mul_eq_zero.mp this).resolve_right hW0
 
 /-- **Nondegenerate on the right.** -/
@@ -111,7 +111,7 @@ theorem block_pairing_nondegenerate_right (hp : ∀ m : ℕ, ((q : K) * q) ^ (m 
     rw [block_pairing_eq q s W hW, ← map_mul] at this
     rw [← map_mul, show Q * W * P = P * W * Q by ring]
     exact this
-  have := cartan_pairing_nondegenerate' q hp _ h'
+  have := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ h'
   exact (mul_eq_zero.mp this).resolve_right hW0
 
 end QOU.FluidDynamics.BlockLadder

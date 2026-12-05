@@ -7,7 +7,7 @@ import { conjecture } from "../../schema/builders";
  */
 export default conjecture({
   label: "conj:bond-uses-one-fundamental-port",
-  title: "W6: a nuclear bond uses one fundamental port",
+  title: "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port",
   lean: { ref: "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort" },
   tags: ["nuclear-binding"],
 });

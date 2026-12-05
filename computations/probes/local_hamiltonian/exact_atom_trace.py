@@ -21,6 +21,9 @@ hypothesis), and the shift invariance of tr on a generator window. The direct ch
 Run from the repository root:
     python3 computations/probes/local_hamiltonian/exact_atom_trace.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -190,8 +193,8 @@ def tower(V, cap=0.98):
 
 
 # Reference binding energies per nucleon (AME2020, MeV), for ordering only; not an input.
-BA_REF = {"2H": 1.112, "3H": 2.827, "3He": 2.573, "4He": 7.074, "6Li": 5.332, "7Li": 5.606,
-          "8Be": 7.062, "9Be": 6.463, "10B": 6.475, "11B": 6.928, "12C": 7.680}
+BA_REF = {"2H": _NI.AME2020_BA_H2_MEV, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV, "4He": _NI.AME2020_BA_He4_MEV, "6Li": _NI.AME2020_BA_Li6_MEV, "7Li": _NI.AME2020_BA_Li7_MEV,
+          "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV, "10B": _NI.AME2020_BA_B10_MEV, "11B": _NI.AME2020_BA_B11_MEV, "12C": 7.680}
 
 
 def spearman(a, b):

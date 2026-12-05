@@ -27,7 +27,7 @@ import Mathlib.Tactic
 namespace QOU.MassTheory.DeficitRecursionReduction
 
 /-- The normalized trace deficit `D_k = 1 − G_k / b^k` (here `b = [2]`, `G_k = qtr(ρ(w_k))`). -/
-noncomputable def deficit {K : Type*} [Field K] (b : K) (G : ℕ → K) (k : ℕ) : K :=
+def deficit {K : Type*} [Field K] (b : K) (G : ℕ → K) (k : ℕ) : K :=
   1 - G k / b ^ k
 
 /-- **The algebraic reduction (sorry-free).** From the Temperley–Lieb identity **(I)**

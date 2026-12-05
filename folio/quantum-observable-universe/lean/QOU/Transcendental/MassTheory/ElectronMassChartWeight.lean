@@ -73,30 +73,29 @@ theorem hbar_pole_raise (n : ℕ) (q : ℝ) (hq : q ≠ 0) (hq1 : q ≠ 1) :
       field_simp
       ring
 
-/-- `τ_e` has derivative `dTauE` everywhere on `ℝ`. -/
-theorem hasDerivAt_tauE (q : ℝ) : HasDerivAt tauE (dTauE q) q := by
-  have hnum : HasDerivAt (fun x : ℝ => x ^ 3 * (x ^ 4 + 1))
-      (3 * q ^ 2 * (q ^ 4 + 1) + q ^ 3 * (4 * q ^ 3)) q := by
-    have h3 : HasDerivAt (fun x : ℝ => x ^ 3) (3 * q ^ 2) q := by
-      simpa using hasDerivAt_pow 3 q
-    have h4 : HasDerivAt (fun x : ℝ => x ^ 4 + 1) (4 * q ^ 3) q := by
-      simpa using (hasDerivAt_pow 4 q).add_const 1
-    exact h3.mul h4
-  have hden : HasDerivAt (fun x : ℝ => (x ^ 2 + 1) ^ 2) (2 * (q ^ 2 + 1) * (2 * q)) q := by
-    have h2 : HasDerivAt (fun x : ℝ => x ^ 2 + 1) (2 * q) q := by
-      simpa using (hasDerivAt_pow 2 q).add_const 1
-    have := h2.pow 2
-    simpa [mul_comm, mul_assoc, mul_left_comm] using this
-  have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
-  have := hnum.div hden hd
-  unfold tauE dTauE
-  simp only [Ring.inverse_eq_inv]
-  convert this using 1
-  field_simp
-
 /-- **The electron's energy reading is `w_e`:** `q·τ_e'/τ_e = w_e` for `q > 0`. -/
 theorem electron_energy_reading (q : ℝ) (hq : 0 < q) :
     q * deriv tauE q / tauE q = wE q := by
+  /- `τ_e` has derivative `dTauE` everywhere on `ℝ`. -/
+  have hasDerivAt_tauE (q : ℝ) : HasDerivAt tauE (dTauE q) q := by
+    have hnum : HasDerivAt (fun x : ℝ => x ^ 3 * (x ^ 4 + 1))
+        (3 * q ^ 2 * (q ^ 4 + 1) + q ^ 3 * (4 * q ^ 3)) q := by
+      have h3 : HasDerivAt (fun x : ℝ => x ^ 3) (3 * q ^ 2) q := by
+        simpa using hasDerivAt_pow 3 q
+      have h4 : HasDerivAt (fun x : ℝ => x ^ 4 + 1) (4 * q ^ 3) q := by
+        simpa using (hasDerivAt_pow 4 q).add_const 1
+      exact h3.mul h4
+    have hden : HasDerivAt (fun x : ℝ => (x ^ 2 + 1) ^ 2) (2 * (q ^ 2 + 1) * (2 * q)) q := by
+      have h2 : HasDerivAt (fun x : ℝ => x ^ 2 + 1) (2 * q) q := by
+        simpa using (hasDerivAt_pow 2 q).add_const 1
+      have := h2.pow 2
+      simpa [mul_comm, mul_assoc, mul_left_comm] using this
+    have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
+    have := hnum.div hden hd
+    unfold tauE dTauE
+    simp only [Ring.inverse_eq_inv]
+    convert this using 1
+    field_simp
   rw [(hasDerivAt_tauE q).deriv, q_mul_dTauE q (by positivity) (by positivity)]
   have := (tauE_pos q hq).ne'
   field_simp

@@ -18,7 +18,7 @@ namespace QOU.QuantumNetworks
 open scoped Matrix
 open MathlibExt.Electrical
 open QOU.Core.ElectricalFoldingRebound
-open QOU.Core.QStep
+open _root_.QStep
 open YekutieliIntegration
 
 /-- **High-energy impact $q$-tetrahedron folding, Non-Abelian Yekutieli Stokes folding cost,

@@ -8,7 +8,7 @@ Physics-gap front C, follow-up: what does the KZ Step-2 class say about the trac
 Take any instance of `KZMonodromyTowerLevel` at a generic coupling `κ` (`q = e^{2πiκ}` not a root
 of unity), over any commutative ring `R` with `χ : R → ℂ`. Put `e_i = q − g_i ∈ A`.
 
-* `tl_rel` — **`e₀ e₁ e₀ = e₀` holds in `A`.** At each level `m ≥ 2`, `φ m` sends `e_i` to the
+* **`e₀ e₁ e₀ = e₀` holds in `A`** (`SeparatedLevel.tl_of_heckeImages`, algebraic). At each level `m ≥ 2`, `φ m` sends `e_i` to the
   KZ image of the Hecke element `q − σ_i`. By the Kohno comparison that is conjugate to Jimbo's
   `q − Ř_{i,i+1}`, which is the Temperley–Lieb generator on `(ℂ²)^{⊗(m+1)}`, where the relation
   holds. Separation pulls it back to `A`. (The quadratic `e_i² = [2]_q e_i` is the Hecke relation.)
@@ -29,8 +29,9 @@ parameter that such a tower admits. `JimboImageTower.tower` shows that it is rea
 This does not identify the aether connection with KZ (`qou-d0qq`, a named choice); it proves the
 implication "aether = KZ on `ℂ²` ⇒ z ∈ {q, z_D}". Nothing is wired.
 
-Archimedean step: T2 `tl_rel` (through the Kohno comparison `kz_conj_jimbo_complex`); the trace
-computation is algebraic over `R` and lives in `HeckeTemperleyLieb/SeparatedLevelRelations`.
+Archimedean step: T2 `markov_param_eq_D_or_q` (through the Kohno comparison
+`kz_conj_jimbo_complex`); the pull-back of `e₀e₁e₀ = e₀` and the trace computation are algebraic over
+`R` and live in `HeckeTemperleyLieb/SeparatedLevelRelations`.
 
 -- Ref: [jones1983] V. F. R. Jones, Index for subfactors, Invent. Math. 72 (1983) 1–25.
 -- Ref: [jones1987] Jones, Ann. of Math. 126 (1987) 335–388, https://doi.org/10.2307/1971403
@@ -38,7 +39,7 @@ computation is algebraic over `R` and lives in `HeckeTemperleyLieb/SeparatedLeve
 
 namespace QOU.Mass.KZGeom.ForcesD
 
-open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly _root_.KZHolonomy
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.JimboActionKernel
 open QOU.SchurWeyl.JimboKernelGeneric QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.SeparatedLevel
 open Complex
@@ -49,32 +50,11 @@ variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable {T : MarkovTrace R A} {q : Rˣ} {B : Type*} [Ring B] {ε : A →+* B} {χ : R →+* ℂ}
 variable {κ c : ℂ} {φ : ∀ m : ℕ, T.H m →+* Mat m} {U : ∀ m : ℕ, Fin m → ℝ → Mat m}
 
-/-- **`e₀ e₁ e₀ = e₀` in the tower.** At each level `m ≥ 2`, `φ m e_i` is the KZ image of the
-Hecke element `q − σ_i`, which the Kohno comparison conjugates to Jimbo's Temperley–Lieb
-generator, where the relation holds; separation pulls it back. -/
-theorem tl_rel [h : KZMonodromyTowerLevel T q ε χ κ c φ U]
-    (hκ : GenericParameter.NotRootOfUnity (qC κ)) :
-    eA T q 0 * eA T q 1 * eA T q 0 = eA T q 0 := by
-  have hφ : ∀ m i (hi : i < m),
-      φ m ⟨eA T q i, eA_mem i m hi⟩ = kzHeckeC m c κ (tlE (qC κ) m ⟨i, hi⟩) := fun m i hi => by
-    rw [eA_level, map_sub, h.scalar, h.χ_q, KZMonodromyTowerLevel.gen_eq_kzHeckeC (h := h), tlE,
-      map_sub, AlgHom.commutes]
-  have ha : eA T q 0 * eA T q 1 * eA T q 0 ∈ T.H 2 :=
-    mul_mem (mul_mem (eA_mem 0 2 (by omega)) (eA_mem 1 2 (by omega))) (eA_mem 0 2 (by omega))
-  refine h.separating 2 _ _ ha (eA_mem 0 2 (by omega)) ⟨2, fun m hnm _ => ?_⟩
-  have e1 : (⟨eA T q 0 * eA T q 1 * eA T q 0, T.H_mono hnm ha⟩ : T.H m) =
-      ⟨eA T q 0, eA_mem 0 m (by omega)⟩ * ⟨eA T q 1, eA_mem 1 m (by omega)⟩ *
-        ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
-  have e2 : (⟨eA T q 0, T.H_mono hnm (eA_mem 0 2 (by omega))⟩ : T.H m) =
-      ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
-  obtain ⟨W, hW⟩ := exists_isKohno κ c hκ
-  rw [e1, e2, map_mul, map_mul, hφ m 0 (by omega), hφ m 1 (by omega), ← map_mul, ← map_mul,
-    kzHeckeC_eq hW, kzHeckeC_eq hW]
-  congr 1
-  rw [map_mul, map_mul, jimbo_tlE, jimbo_tlE, ← map_mul, ← map_mul, e_adjacent_fin (Or.inl rfl)]
-
 /-- **Convention D is forced.** After `χ`, the Markov parameter is `q` (the trivial-character
-trace) or `q³/(q² + 1)`. -/
+trace) or `q³/(q² + 1)`. The KZ input is that each generator acts as `kzHeckeC` of a Hecke
+generator (`gen_eq_kzHeckeC`) and that `kzHeckeC` is conjugate to Jimbo's representation
+(`kz_conj_jimbo_complex`), where `e₀e₁e₀ = e₀` holds; the rest is
+`SeparatedLevel.markov_param_dichotomy_of_heckeImages` (algebraic). -/
 theorem markov_param_eq_D_or_q [h : KZMonodromyTowerLevel T q ε χ κ c φ U]
     (hκ : GenericParameter.NotRootOfUnity (qC κ)) :
     χ T.z = qC κ ∨ χ T.z = qC κ ^ 3 / (qC κ ^ 2 + 1) := by
@@ -83,10 +63,24 @@ theorem markov_param_eq_D_or_q [h : KZMonodromyTowerLevel T q ε χ κ c φ U]
       rw [← map_mul, Units.mul_inv, map_one]
     rw [h.χ_q] at h1
     exact eq_inv_of_mul_eq_one_right h1
-  have hd := congrArg χ (markov_param_dichotomy_of_tl
-    ((KZMonodromyTowerLevel.heckeMonodromy (h := h)).quad 0) (tl_rel (h := h) hκ))
-  simp only [map_mul, map_sub, map_add, map_one, map_zero, h.χ_q, hqi] at hd
   have hq0 : qC κ ≠ 0 := qC_ne_zero κ
+  have htl : ∀ m (hm : 2 ≤ m),
+      kzHeckeC m c κ (algebraMap ℂ _ (qC κ) - Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m ⟨0, by omega⟩) *
+          kzHeckeC m c κ (algebraMap ℂ _ (qC κ) - Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m ⟨1, by omega⟩) *
+          kzHeckeC m c κ (algebraMap ℂ _ (qC κ) - Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m ⟨0, by omega⟩) =
+        kzHeckeC m c κ (algebraMap ℂ _ (qC κ) - Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m ⟨0, by omega⟩) := by
+    intro m hm
+    obtain ⟨W, hW⟩ := kz_conj_jimbo_complex (m := m) c κ hκ
+    have hc : ∀ x, kzHeckeC m c κ x = conjHom W (jimbo (qC κ) hq0 m x) := fun x =>
+      eq_conjHom_of_intertwines W (by rw [hW x, jimboRep_eq_jimbo])
+    rw [← map_mul, ← map_mul, hc, hc]
+    congr 1
+    change jimbo (qC κ) hq0 m (tlE (qC κ) m ⟨0, by omega⟩ * tlE (qC κ) m ⟨1, by omega⟩ *
+      tlE (qC κ) m ⟨0, by omega⟩) = jimbo (qC κ) hq0 m (tlE (qC κ) m ⟨0, by omega⟩)
+    rw [map_mul, map_mul, jimbo_tlE, jimbo_tlE, ← map_mul, ← map_mul, e_adjacent_fin (Or.inl rfl)]
+  have hd := markov_param_dichotomy_of_heckeImages h.separating q χ h.scalar h.χ_q hqi
+    (mul_inv_cancel₀ hq0) (fun m => kzHeckeC m c κ)
+    (fun m j => KZMonodromyTowerLevel.gen_eq_kzHeckeC (h := h) m j) htl
   have hq21 : qC κ ^ 2 + 1 ≠ 0 := QOU.SchurWeyl.TraceQuotGeneric.hq21_of_notRootOfUnity hκ
   rcases mul_eq_zero.1 hd with h1 | h1
   · left; linear_combination -h1

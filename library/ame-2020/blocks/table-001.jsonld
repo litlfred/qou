@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "library/ame-2020/blocks/table-001",
+  "@type": [
+    "cat-harness:Block",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "AME2020 atomic masses",
+  "headers": [
+    "Nuclide",
+    "Mass excess",
+    "Binding energy/A",
+    "Beta-decay energy",
+    "Atomic mass"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/ame-2020/manifest.jsonld",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/ame-2020/manifest.jsonld",
+  "provenance": "ingested"
+}

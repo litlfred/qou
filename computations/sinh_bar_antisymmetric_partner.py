@@ -68,6 +68,9 @@ Status: EXPLORATORY (per `local/production-vs-exploratory-discipline`).
 This is a structural characterization probe, no production wiring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -282,7 +285,7 @@ def main() -> int:
         "Q_Z_over_Q_H": Q_Z / Q_H,
         "Q_W_over_Q_H": Q_W / Q_H,
         "comparison_P_W_over_P_Z": ew_q[0]["P_m_at_q0"] / ew_q[1]["P_m_at_q0"],
-        "comparison_SM_cos_theta_W": 80.379 / 91.188,
+        "comparison_SM_cos_theta_W": _NI.M_W_GEV_PDG2020 / _NI.M_Z_GEV_PDG2024,
     }
     print(f"  Q_W / Q_Z = sinh(5η) / sinh(7η) = {Q_ratios['Q_W_over_Q_Z']:.6f}")
     print(f"  Q_Z / Q_H = sinh(7η) / sinh(9η) = {Q_ratios['Q_Z_over_Q_H']:.6f}")

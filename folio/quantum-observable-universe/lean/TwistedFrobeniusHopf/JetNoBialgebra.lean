@@ -30,6 +30,7 @@ No `sorry`, no axiom beyond Lean's three.
 -/
 
 namespace QOU.LiftingDescent
+open _root_.JetModuleSplitting
 
 open TensorProduct
 

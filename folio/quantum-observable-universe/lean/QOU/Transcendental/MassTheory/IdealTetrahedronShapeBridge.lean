@@ -58,9 +58,11 @@ import Mathlib.Tactic
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+namespace IdealTetrahedronConcavity
+open _root_.BlochWignerLobachevsky
 
-open QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 /-- **The shape parameter of an ideal tetrahedron is an `AngleTriple`.**
 
@@ -110,4 +112,4 @@ theorem hessian_det_eq_one_ofShape (z : ℂ) (hz : 0 < z.im) :
       - (-(Real.cos t.γ / Real.sin t.γ)) ^ 2 = 1 :=
   hessian_det_eq_one (AngleTriple.ofShape z hz)
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity

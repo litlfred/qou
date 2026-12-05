@@ -484,6 +484,7 @@ dependencies = [
  "num-integer",
  "num-rational",
  "num-traits",
+ "qou-constants",
  "rayon",
  "rug",
  "rustc-hash",
@@ -833,6 +834,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "qou-constants"
+version = "0.1.0"
+dependencies = [
+ "rug",
+]
+
+[[package]]
 name = "qou-gg-cli"
 version = "0.1.0"
 dependencies = [
@@ -860,6 +868,7 @@ dependencies = [
 name = "qou-gg-eval"
 version = "0.1.0"
 dependencies = [
+ "qou-constants",
  "rug",
  "serde",
  "serde_json",
@@ -915,6 +924,7 @@ version = "0.1.0"
 dependencies = [
  "chrono",
  "clap",
+ "qou-constants",
  "rug",
  "serde",
  "serde_json",
