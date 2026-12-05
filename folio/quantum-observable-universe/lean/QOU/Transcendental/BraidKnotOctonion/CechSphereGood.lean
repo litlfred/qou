@@ -27,7 +27,7 @@ the sphere Kummer data built on them, unconditional.
 Bean `qou-skn4`.
 -/
 open CategoryTheory TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 open CechGerbe
@@ -208,4 +208,4 @@ noncomputable def kummerSurfaceData_sphere' (n : ℕ) [NeZero n] :
     KummerSurfaceData S2 n (IsOpenCover (X := S2)) :=
   kummerSurfaceData_sphere n
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech
