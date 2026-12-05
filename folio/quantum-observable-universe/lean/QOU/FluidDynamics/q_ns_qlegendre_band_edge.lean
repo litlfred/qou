@@ -38,7 +38,7 @@ open QOU.FluidDynamics QOU.FluidDynamics.TriadRaising QOU.FluidDynamics.QLegendr
 variable {K : Type*} [Field K]
 
 /-- The coupling in the index-free variable `z = P^{s+1}`. -/
-noncomputable def Rcz (P z : K) : K :=
+def Rcz (P z : K) : K :=
   (z - 1) ^ 2 * P ^ 2 * (P * z - 1) ^ 4 /
     ((P - 1) ^ 2 * (P * z ^ 2 - 1) * (P ^ 2 * z ^ 2 - 1) ^ 2 * (P ^ 3 * z ^ 2 - 1))
 
