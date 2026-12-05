@@ -68,3 +68,11 @@ The candidates come from the Schur elements of `H(S₃)` (trace `τ(T_w) = δ_{w
 All six fail the linear-term test, missing by a factor of 100 to 5,000. C and E are covered by the Lean no-go. B is the one rational, signed-direction candidate: it goes the right way, but its linear term is −4 where 0 is needed.
 
 **Scope (a).** These Schur-element objects alone do not close the gap. A rational combination built to cancel the linear term would be chosen by its miss, so none is proposed here. The route stays open only for a lift with an independent structural reason for a zero linear `w` term.
+
+## Addendum 2: the centre-averaged 6 (E_Z / Hecke class-sum route)
+
+The averaging operation adopted 2026-12-04 projects onto the centre. Its canonical q-lift of `|S₃| = Σ_w w·w⁻¹` is the Hecke Casimir `c = Σ_w T_w T_w^∨` with dual basis `T_w^∨ = q^{−ℓ(w)} T_{w⁻¹}`. This element is central and acts on the irreducible block `λ` by the scalar `d_λ·s_λ`, which equals `|W|` at `q = 1`. Reference: Geck–Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori–Hecke Algebras*, OUP 2000, §7.2. On the trivial block this gives `P(q)`. On the `(2,1)` block that carries `dim V_(2,1) = 2` in the proton identity, it gives
+
+  `d_(2,1)·s_(2,1) = 2(q + 1 + q⁻¹) = 6 + 2w`,
+
+which is candidate E above. It is bar-even with non-negative coefficients, so `positiveDressing_ge_classical` excludes it: it moves the 6 up by `2w ≈ 0.0218` where `−2.24e-4` is needed. **Scope (a):** the centre-averaged lift of 6 is a negative. The E_Z route gives no zero-linear-term reason, and the route stays open only for another averaging.
