@@ -3821,6 +3821,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kondo-saito2009" },
   { id: "lachowska2002" },
   { id: "negron2023" },
+  { id: "clark-morrison-walker2009" },
+  { id: "bigelow-morrison-peters-snyder2012" },
+  { id: "morrison-peters-snyder2011-knot-identities" },
+  { id: "morrison-walker2011-blob" },
+  { id: "morrison-penneys2015-spoke" },
+  { id: "morrison2013-obstruction" },
+  { id: "liu-morrison-penneys2015-1st" },
+  { id: "morrison-walker2014-haagerup-centre" },
+  { id: "izumi-morrison-penneys-peters-snyder2015" },
+  { id: "afzaly-morrison-penneys2015" },
+  { id: "gannon-morrison2016" },
+  { id: "gruen-morrison2018" },
+  { id: "morrison-penneys-plavnik2018" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
