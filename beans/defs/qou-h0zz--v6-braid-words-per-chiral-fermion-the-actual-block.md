@@ -1,7 +1,7 @@
 ---
 # qou-h0zz
 title: 'V6: braid words per chiral fermion -- the actual blocker for T(t)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-10T18:34:14Z
-updated_at: 2026-12-05T10:20:00Z
+updated_at: 2026-12-05T10:21:00Z
 parent: qou-8lxd
 ---
 
@@ -499,3 +499,7 @@ Gap: no generation-3 up-type row in Table 4; without it the sign is not forced.
 ## 2026-12-05 — open sign (PR #11805)
 
 The open sign is the overall sign of charge. Status unchanged on purpose: the user is deciding on a card.
+
+## 2026-12-05 — closed by owner ruling (sign convention)
+
+Owner tapped "Convention, close the gap" (2026-12-05 ~10:19Z): the overall sign of charge is the convention Q_e = −1. Gap closed as a convention, not a derivation. Y = 1/3 remains Conditional on class HyperchargeInputs (PR #11805).
