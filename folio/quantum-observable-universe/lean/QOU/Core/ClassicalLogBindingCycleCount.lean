@@ -18,7 +18,7 @@ transcendental file.
 
 namespace QOU.MassTheory.ClassicalLogBindingCycleCount
 
-open Equiv Equiv.Perm QOU.MassTheory
+open Equiv Equiv.Perm QOU.MassTheory _root_.OrbitCount
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
