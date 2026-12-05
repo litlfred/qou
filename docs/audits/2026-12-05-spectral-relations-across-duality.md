@@ -52,6 +52,19 @@ on `End(V^{⊗3})` with `J = 1 + T₁² + T₂T₁²T₂` and `C` the coproduct 
 (`casimirVVV_eq`), and the reflection sum has only the eigenvalues `q³ + 2q`, `q − q⁻¹` (`Slit_quad`:
 no `(1,1,1)` block). The 8 × 8 checks are brute force (about 3 minutes to compile).
 
+Markov compatibility (M5): `markov_weights_eq_qdim`. Tower consistency (trace on level n+1 restricts
+to level n) is Clebsch–Gordan with V; with Markov scaling `t n m = sⁿ w m`, `s·[2] = 1`, the only
+solutions are `w m = w 0·[m+1]` (`harmonic_eq_chebU`, `chebU_qnum_two`). Hecke dimensions f^λ obey
+the Pascal recursion in the other direction (the multiplicity swap), so an f^λ-normalised centre chart
+(E_Z) cannot be Markov-compatible, and any Markov-compatible one is the Markov trace (x = 1). This
+proves the negative the M5 thread found numerically (stabilisation ratio word-dependent).
+
+Reading 3 on the spin side: `reading3_iff_increasing`. For x in the commutant, the trace on the
+weight space with j copies of v₁ is `t_j = Σ_{k≤j} χ_k(x)`, so `χ_k = t_k − t_{k−1}`, and Frobenius
+positivity of every two-row block is strict increase of the weight-space traces up to the middle
+weight. Worked check at n = 2: `weightTrace_two`. Consequence for the nucleon thread: the degeneration
+of its coordinate ring at q⁶ = 1 is exactly the locus [3] = 0 where `jimboThree` loses its hypothesis.
+
 ## Which open gaps it bears on
 
 | Gap | Bearing | Status |
@@ -60,6 +73,7 @@ no `(1,1,1)` block). The 8 × 8 checks are brute force (about 3 minutes to compi
 | Čech/PL eigenphase (tnz4, PR #11687) | `dick_eq_chebyshevC`: the JM power sums are the same `C_k(tr M)` that `Core/Braid/Eigenpair` uses for `det M = 1`. The Casimir eigenphase is `q^{m+1}`, and the JM power sums are its `C_k`. A dictionary, not a new value. | dictionary |
 | Q_β ×2.04 | C1 is the trace with equal block weights on `V³` (PR #11622). Every central reweighting (JM power sum or Casimir polynomial) is in one family, and equal weights are its spin-blind point. So the ×2.04 cannot come from swapping a JM weight for a Casimir weight. Does not move the number. | no closure |
 | M1 channel weight | Any Hecke-side channel weight built from the JM spectrum is a polynomial in the Casimir of the channel, so it is a spin-channel weight. It does not fix the open Brunnian datum. | no closure |
+| M5 Markov compatibility (N13) | Proved: Markov-compatible block weights are c·[m+1], so Markov compatibility of a centre chart forces the Markov trace. | closed (negative) |
 | n–p Δm size | Central elements act by block scalars, and p and n have the same block content, so every relation here is p/n-blind. Agrees with `labelledMass_p_eq_n` (PR #11622). A size needs a non-central label. | rules out the spectral route |
 
 No measured value entered any proof, nothing was fitted, and no option was chosen by its miss.

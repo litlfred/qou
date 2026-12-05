@@ -57,6 +57,16 @@ the block `(a, b)` satisfies `(∏ q^{2c})² · q^{3n} · q^{−n(n−1)} = q^{m
 identity `θ_{V^{⊗n}} = θ_V^{⊗n} ∘ Δ²` with `θ_{L(m)} = q^{m(m+2)/2}`, squared to stay in `ℤ[q^{±1}]`.
 The JM product goes to the ribbon twist as the JM sum goes to the Casimir.
 
+**Markov compatibility forces the dual dimensions** (`markov_weights_eq_qdim`, mass-tower M5). A
+tower trace on the two-row quotients with Markov scaling has block weights `w 0 · [m+1]`: tower
+consistency is Clebsch–Gordan, whose stationary solutions are `U_m([2]) = [m+1]`. Hecke dimensions
+`f^λ` obey the recursion in the opposite direction, so an `f^λ`-normalised centre chart is not
+Markov-compatible, and a Markov-compatible one is the Markov trace.
+
+**Reading 3 on the spin side** (`reading3_iff_increasing`). A Hecke block character is a difference
+of consecutive weight-space traces, `χ_k(x) = t_k(x) − t_{k−1}(x)`, so Frobenius positivity of every
+two-row block is strict increase of the weight-space traces from the highest weight to the middle.
+
 **An instance of the duality data** (`jimboTwo`). `TwoRowJimboData` (PR #11644) was a named
 hypothesis with no instance. Here it has one at `n = 2`, on `End(V ⊗ V) = Matrix (Fin 4) (Fin 4) R`,
 with `J = 1 + Ř²` (Ř the standard `U_q(sl₂)` R-matrix on `V ⊗ V`, eigenvalues `q`, `−q⁻¹`) and `C`
@@ -337,7 +347,132 @@ theorem jmProd_twist {a b : ℕ} (hab : b ≤ a) :
   push_cast [hab]
   ring
 
-/-! ### 6. An instance of the two-row Jimbo data at `n = 2` -/
+
+/-! ### 6. Markov compatibility forces the dual dimensions (mass-tower M5)
+
+A trace on the tower of two-row quotients assigns a weight `t n m` to (a minimal idempotent of) the
+block of spin `m/2` at level `n`. **Tower consistency** (the trace on level `n+1` restricts to the trace
+on level `n`; branching = Clebsch–Gordan with `V`) reads
+`t n m = t (n+1) (m+1) + t (n+1) (m−1)` (`t n 0 = t (n+1) 1`). **Markov scaling** is
+`t n m = sⁿ · w m`. Together they force `l · w m = w (m+1) + w (m−1)`, `l = s⁻¹`, so
+`w m = w 0 · U_m(l)` (Chebyshev of the second kind), and at the Markov value `l = [2]`,
+`w m = w 0 · [m+1]`: the quantum dimension of the **dual** spin block. Hecke dimensions `f^λ` satisfy
+the Pascal recursion in the other direction (adding a box), which is the multiplicity swap of the
+duality. So a centre chart normalised by `f^λ` (`E_Z`) cannot be Markov-compatible, and a
+Markov-compatible one is the Markov trace. -/
+
+/-- `U_m(l)`: `U₀ = 1, U₁ = l, U_{m+2} = l U_{m+1} − U_m` (character of spin `m/2` at trace `l`). -/
+def chebU (l : R) : ℕ → R
+  | 0 => 1
+  | 1 => l
+  | (k + 2) => l * chebU l (k + 1) - chebU l k
+
+/-- Stationary harmonic weights for the two-row Bratteli diagram with parameter `l`. -/
+def IsStationaryHarmonic (l : R) (w : ℕ → R) : Prop :=
+  l * w 0 = w 1 ∧ ∀ m, l * w (m + 1) = w (m + 2) + w m
+
+/-- **Uniqueness:** a stationary harmonic weight is `w 0 · U_m(l)`. -/
+theorem harmonic_eq_chebU {l : R} {w : ℕ → R} (hw : IsStationaryHarmonic l w) :
+    ∀ m, w m = w 0 * chebU l m
+  | 0 => by simp [chebU]
+  | 1 => by rw [← hw.1, chebU]; ring
+  | (k + 2) => by
+      have h := hw.2 k
+      rw [chebU]
+      have h' : w (k + 2) = l * w (k + 1) - w k := by linear_combination -h
+      rw [h', harmonic_eq_chebU hw (k + 1), harmonic_eq_chebU hw k]
+      ring
+
+/-- **Markov scaling + tower consistency ⇒ stationary harmonic.** -/
+theorem stationary_of_tower {t : ℕ → ℕ → R} {w : ℕ → R} {s l : R} (hsl : s * l = 1)
+    (hscale : ∀ n m, t n m = s ^ n * w m)
+    (h0 : ∀ n, t n 0 = t (n + 1) 1)
+    (hcons : ∀ n m, t n (m + 1) = t (n + 1) (m + 2) + t (n + 1) m) :
+    IsStationaryHarmonic l w := by
+  have key : ∀ (a b : R), s * a = b → a = l * b := fun a b h => by
+    rw [← h, ← mul_assoc, mul_comm l s, hsl, one_mul]
+  refine ⟨?_, fun m => ?_⟩
+  · have h := h0 0
+    rw [hscale, hscale] at h
+    simp only [pow_zero, one_mul, zero_add, pow_one] at h
+    exact (key _ _ h.symm).symm
+  · have h := hcons 0 m
+    rw [hscale, hscale, hscale] at h
+    simp only [pow_zero, one_mul, zero_add, pow_one] at h
+    rw [key (w (m + 2) + w m) (w (m + 1)) (by rw [h]; ring)]
+
+/-- The quantum integers obey the spin-`1/2` Clebsch–Gordan recursion
+`[2]·[k+2] = [k+3] + [k+1]`. -/
+theorem qnum_clebschGordan (k : ℕ) :
+    qnum q 2 * qnum q (k + 2) = qnum q (k + 3) + (qnum q (k + 1) : R) := by
+  have hxy : qp q 1 * qp q (-1) = (1 : R) := by rw [mul_comm]; exact qp_neg_mul q 1
+  have h2 : qnum q 2 = qp q 1 + (qp q (-1) : R) := by
+    simp [qnum, Finset.sum_range_succ]
+  have a2 := qnum_succ q (k + 2)
+  have a1 := qnum_succ q (k + 1)
+  have e1 : qp q ((k + 2 : ℕ) : ℤ) = qp q 1 * (qp q ((k + 1 : ℕ) : ℤ) : R) :=
+    qp_split q _ _ _ (by push_cast; ring)
+  rw [show k + 3 = k + 2 + 1 from rfl, a2, a1, h2, e1]
+  linear_combination (qnum q (k + 1)) * hxy
+
+/-- `U_m([2]) = [m+1]`. -/
+theorem chebU_qnum_two : ∀ m, chebU (qnum q 2) m = (qnum q (m + 1) : R)
+  | 0 => by simp [chebU, qnum]
+  | 1 => by simp [chebU]
+  | (k + 2) => by
+      rw [chebU, chebU_qnum_two (k + 1), chebU_qnum_two k, qnum_clebschGordan]
+      ring
+
+/-- **The quantum dimensions are stationary harmonic** at `l = [2]`. -/
+theorem qnum_isStationaryHarmonic :
+    IsStationaryHarmonic (qnum q 2) (fun m => (qnum q (m + 1) : R)) := by
+  refine ⟨by simp [qnum], fun m => ?_⟩
+  simpa using qnum_clebschGordan q m
+
+/-- **M5: Markov-compatible block weights are the dual quantum dimensions.** Any tower trace on the
+two-row quotients with Markov scaling `t n m = sⁿ w m`, `s·[2] = 1`, has `w m = w 0 · [m+1]`. -/
+theorem markov_weights_eq_qdim {t : ℕ → ℕ → R} {w : ℕ → R} {s : R}
+    (hs : s * qnum q 2 = 1) (hscale : ∀ n m, t n m = s ^ n * w m)
+    (h0 : ∀ n, t n 0 = t (n + 1) 1)
+    (hcons : ∀ n m, t n (m + 1) = t (n + 1) (m + 2) + t (n + 1) m) :
+    ∀ m, w m = w 0 * qnum q (m + 1) := fun m => by
+  rw [harmonic_eq_chebU (stationary_of_tower hs hscale h0 hcons) m, chebU_qnum_two]
+
+
+/-! ### 7. Reading-3 (Frobenius) positivity on the spin side
+
+On `V^{⊗n}` the weight space with `j` copies of `v₁` (weight `n − 2j`) meets `L(n−2k)` in one line
+exactly when `k ≤ j ≤ n − k`. So for an operator `x` commuting with `U_q(sl₂)`, the trace of `x` on
+that weight space is `t j = Σ_{k ≤ min(j, n−j)} χ_k(x)`, with `χ_k` the Hecke block character of
+`(n−k, k)`. Inverting: **`χ_k(x) = t k − t (k−1)`**. Reading 3 (every two-row block character
+positive) is therefore the spin-side statement that the weight-space traces of `x` **strictly
+increase** from the highest weight to the middle. -/
+
+/-- If `t j = Σ_{k ≤ j} χ k` (`j ≤ n/2`), the block characters are consecutive differences. -/
+theorem blockChar_eq_sub {χ t : ℕ → R} (ht : ∀ j, t j = ∑ k ∈ range (j + 1), χ k) (k : ℕ) :
+    χ (k + 1) = t (k + 1) - t k := by
+  rw [ht, ht, sum_range_succ]; ring
+
+/-- **Reading 3 on the spin side.** Over an ordered ring, every block character `χ 0, …, χ K` is
+positive iff `t 0 > 0` and the weight-space traces strictly increase up to `K`. -/
+theorem reading3_iff_increasing {S : Type*} [CommRing S] [PartialOrder S] [IsOrderedRing S]
+    {χ t : ℕ → S} (ht : ∀ j, t j = ∑ k ∈ range (j + 1), χ k) (K : ℕ) :
+    (∀ k ≤ K, 0 < χ k) ↔ (0 < t 0 ∧ ∀ k < K, t k < t (k + 1)) := by
+  have h0 : t 0 = χ 0 := by rw [ht]; simp
+  have hd : ∀ k, χ (k + 1) = t (k + 1) - t k := blockChar_eq_sub ht
+  constructor
+  · intro h
+    refine ⟨h0 ▸ h 0 (Nat.zero_le _), fun k hk => ?_⟩
+    have := h (k + 1) hk
+    rw [hd] at this
+    exact sub_pos.mp this
+  · rintro ⟨h0', hinc⟩ k hk
+    cases k with
+    | zero => exact h0 ▸ h0'
+    | succ k => rw [hd]; exact sub_pos.mpr (hinc k hk)
+
+
+/-! ### 8. An instance of the two-row Jimbo data at `n = 2` -/
 
 section Instance
 
@@ -568,6 +703,16 @@ theorem jimboTwo_operator (s : R) (hs : s * (qp q 1 + qp q (-1)) = 1) :
   rw [jimboTwo_J, jimboTwo_C] at h
   simpa using h
 
+
+/-- **Worked check at `n = 2`.** For `x = α + β·Ř` (the commutant of `U_q(sl₂)` on `V ⊗ V`), the
+weight-space traces are `t 0 = x(v₀₀) = α + βq` and `t 1 = α·2 + β(q − q⁻¹)`, and their difference
+is the antisymmetric block character `α − βq⁻¹` (`Ř` acts by `−q⁻¹` there). -/
+theorem weightTrace_two (α β : R) :
+    let x : M4 R := α • (1 : M4 R) + β • Rcheck q
+    x (0, 0) (0, 0) = α + β * qp q 1 ∧
+      (x (0, 1) (0, 1) + x (1, 0) (1, 0)) - x (0, 0) (0, 0) = α - β * qp q (-1) := by
+  simp [Rcheck, e00, e01, e10, e11]
+  ring
 
 end Instance
 
