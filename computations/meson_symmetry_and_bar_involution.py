@@ -25,6 +25,9 @@ This script explores:
 4. Whether the meson has a different "substrate" than q₀
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -219,8 +222,8 @@ def main():
     print()
     print(f"    If m(π⁰) ∝ net_even = {net_even:.8f}")
     print(f"    Then m(π⁰)/m(π±) ≈ net_even/net = {net_even/(net_even+net_odd):.8f}")
-    print(f"    PDG: m(π⁰)/m(π±) = {135.0/139.57:.8f}")
-    print(f"    Match: {abs(net_even/(net_even+net_odd) - 135.0/139.57):.4f}")
+    print(f"    PDG: m(π⁰)/m(π±) = {135.0/_NI.M_PI_PM_MEV_VALIDATION:.8f}")
+    print(f"    Match: {abs(net_even/(net_even+net_odd) - 135.0/_NI.M_PI_PM_MEV_VALIDATION):.4f}")
     print()
 
     # ── 6. Summary: meson symmetry structure ────────────────────
@@ -261,7 +264,7 @@ def main():
     w.add_data("bar_odd_net", float(net_odd))
     w.add_data("even_odd_ratio", float(net_even/net_odd))
     w.add_data("pi0_pi_pm_predicted", float(net_even/(net_even+net_odd)))
-    w.add_data("pi0_pi_pm_pdg", 135.0/139.57)
+    w.add_data("pi0_pi_pm_pdg", 135.0/_NI.M_PI_PM_MEV_VALIDATION)
     # `charge_conj_neq_bar` was `computed=1, expected=1` (bean `qou-26f2`).
     # The claim — that C and bar are distinct symmetries on the meson braid —
     # is a structural statement this script does not derive, so it stays as

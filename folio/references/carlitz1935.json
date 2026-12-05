@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "carlitz1935",
+  "type": "article-journal",
+  "title": "On certain functions connected with polynomials in a Galois field",
+  "author": [
+    {
+      "family": "Carlitz",
+      "given": "Leonard"
+    }
+  ],
+  "container-title": "Duke Mathematical Journal",
+  "volume": "1",
+  "issued": {
+    "date-parts": [
+      [
+        1935
+      ]
+    ]
+  },
+  "note": "Carlitz exponential, the period π̃, and the factorial built from D_i. Formalised: MathlibExt/FunctionField/CarlitzFactorial.lean. Page range not checked."
+}

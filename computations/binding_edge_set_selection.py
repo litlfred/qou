@@ -43,6 +43,9 @@ EXPLORATORY — no production wiring, no fitted constant, no tier change.
 Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-refute.md §Part 13
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from math import comb
 from pathlib import Path
@@ -58,8 +61,8 @@ from codata_constants import (
 )
 set_compute_dps()  # canonical COMPUTE_DPS (=70) — matches WitnessBuilder precisionMetadata
 
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (8.481821, 1, 3),
-       "3He": (7.718058, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV, 1, 3),
+       "3He": (_NI.AME2020_B_He3_MEV, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
 
 
 def b_strong(B, Z, A):

@@ -115,9 +115,9 @@ def forms(q):
     H = qb(2, q) / (8 * mp.pi)
     T = additive
     alpha_fp = (-T + mp.sqrt(T * T + 4 * H)) / (2 * H)
-    fixed_point = 1 / alpha_fp
+    alpha_inv_fp = 1 / alpha_fp  # closed form: positive root of H a^2 + T a - 1
     return {"tree": tree, "zero_mode": zero_mode, "additive": additive,
-            "plus_oalpha": plus_oalpha, "fixed_point": fixed_point}
+            "plus_oalpha": plus_oalpha, "fixed_point": alpha_inv_fp}
 
 
 def main() -> int:

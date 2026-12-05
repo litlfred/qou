@@ -43,6 +43,9 @@ either a larger effective domain asymmetry or a non-Coulomb kernel, and
 tuning the kernel to hit 104.5° is exactly the magnitude-fit the
 three-calibration / formalize-first discipline forbids.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -80,7 +83,7 @@ def _energy(x, wH, wL, n=1.0):
 
 
 def _minimise(wH, wL, n=1.0):
-    r = minimize(_energy, [np.radians(109.47), np.radians(109.47)],
+    r = minimize(_energy, [np.radians(_NI.TETRAHEDRAL_ANGLE_DEG_2DP), np.radians(_NI.TETRAHEDRAL_ANGLE_DEG_2DP)],
                  args=(wH, wL, n), method="Nelder-Mead",
                  options={"xatol": 1e-7, "fatol": 1e-12})
     return float(np.degrees(r.x[0])), float(np.degrees(r.x[1]))

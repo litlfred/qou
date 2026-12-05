@@ -119,6 +119,7 @@ When a user request arrives, route to the right skill(s):
 | "strangler / ratchet regrew / transcendental boundary / base ring / MathlibExt namespace red / keep it strangled / baseline grew" | `local/strangler-guard` (diff-scoped ratchets: `scripts/strangler-ratchet-diff.py`) | collaborator |
 | "session todos / work plan / what's left / track progress / beans" | `local/todo-manager` (session work-plan via the `beans` CLI) + `local/bean-coordination` | reader |
 | "process feedback / review todos / triage open feedback" | `local/todo-review` (content-feedback triage) | reader |
+| "update the KG / regenerate jsonld / KG check / stale nodes / preview label" | `local/kg-update` (standing swarm step with a contract: regenerate + commit block `.jsonld`, `scripts/kg-update-check.sh --check`, preview decision) | collaborator |
 | "prepare merge auto / auto merge / resolve and merge / ship it" | `local/prepare-merge-auto` (full autonomous merge pipeline: coordinate siblings → prepare-merge → resolve comments → merge) | collaborator |
 | "socratic steering / steer vs gap / known-answer question / intuition seed / tenuous identification / coactive / α-informative / interaction registers" | `local/symbiotic-interaction` (three-register author-input protocol + arc-metrics spec) | reader |
 

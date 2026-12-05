@@ -79,7 +79,7 @@ theorem trMNP_q (q z : R) (hq : q ≠ 0) (htwo : (2 : R) ≠ 0) :
 
 The Hecke parameter `h = q − q⁻¹` is the fundamental **bar-odd** object:
 under the fibre bar involution `q ↦ q⁻¹` it flips sign, `h ↦ −h`. The Markov
-loop parameter `z = √q/(1+q)` is **bar-even** (`QOU.QBeta.z_bar_invariant`,
+loop parameter `z = √q/(1+q)` is **bar-even** (`ZBarParity.z_bar_invariant`,
 fixed under `q ↦ q⁻¹`, i.e. under `h ↦ −h`). So the evaluation map splits
 cleanly, and the split IS the standing reading (owner-granted 2026-07-07,
 registry KC6/KC10): the **bar-even part is the identity/mass term `h²/2`**

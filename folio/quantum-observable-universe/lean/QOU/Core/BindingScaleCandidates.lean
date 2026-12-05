@@ -45,7 +45,7 @@ variable {R : Type*} [CommRing R]
 noncomputable def cQ (q : R) : R := Ring.inverse (q - 1)
 
 /-- `ℏ_q = 1 − q⁻¹`, the substrate Planck parameter (`qou-6bla`). -/
-noncomputable def hbarQ (q : R) : R := QOU.Core.QStep.stepBwd (Ring.inverse q)
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
 
 /-- Quantum integer `[2]_q = q + q⁻¹`. -/
 noncomputable def quantumTwo (q : R) : R := q + Ring.inverse q
@@ -54,7 +54,7 @@ noncomputable def quantumTwo (q : R) : R := q + Ring.inverse q
 noncomputable def markovZ (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- Hecke skein parameter `h = q − q⁻¹`. -/
-noncomputable def heckeH (q : R) : R := QOU.Core.QStep.stepTwo q (Ring.inverse q)
+noncomputable def heckeH (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 
 /-- p–p interface factor `b_pp = z_D` (a positive crossing is one Markov reduction). -/
 noncomputable def fPP (q : R) : R := markovZ q
@@ -79,7 +79,7 @@ theorem isUnit_cube_add (q : R) (hq : IsUnit q) (h21 : IsUnit (q ^ 2 + 1)) :
 Planck-unit product, identically in `q`. -/
 theorem E0_eq_planck (m q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
     E0 m q = m * cQ q ^ 2 * hbarQ q := by
-  unfold E0 cQ hbarQ QOU.Core.QStep.stepBwd
+  unfold E0 cQ hbarQ QStep.stepBwd
   have e1 := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel (q - 1) hq1
   have e3 := Ring.mul_inverse_cancel (q * (q - 1)) (hq.mul hq1)
@@ -98,7 +98,7 @@ theorem E0_eq_planck (m q : R) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) :
 /-- `1 − ℏ_q² = (2q − 1)/q²`. -/
 theorem one_sub_hbarQ_sq (q : R) (hq : IsUnit q) :
     1 - hbarQ q ^ 2 = (2 * q - 1) * Ring.inverse q ^ 2 := by
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   have e1 := Ring.mul_inverse_cancel q hq
   · linear_combination (-2*Ring.inverse q) * e1
 
@@ -176,7 +176,7 @@ theorem E0full_div_E0 (m q : R) (hm : IsUnit m) (hq : IsUnit q) (hq1 : IsUnit (q
 `QOU.Hecke.ClosedFormInterfaceFactors.fNN` carries in the square-root variable. -/
 theorem fNN_eq_markovZ_sub_heckeH (q : R) (hq : IsUnit q) (h21 : IsUnit (q ^ 2 + 1)) :
     fNN q = markovZ q - heckeH q := by
-  unfold fNN markovZ heckeH QOU.Core.QStep.stepTwo
+  unfold fNN markovZ heckeH QStep.stepTwo
   have e1 := Ring.mul_inverse_cancel q hq
   have e2 := Ring.mul_inverse_cancel (q ^ 2 + 1) h21
   have e3 := Ring.mul_inverse_cancel (q ^ 3 + q) (isUnit_cube_add q hq h21)
