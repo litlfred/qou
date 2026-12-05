@@ -225,3 +225,18 @@ All words `σ₁^{a₁} σ₂^{−b₁} … σ₁^{a_k} σ₂^{−b_k}` with `a_
 **Trial count.** 819 words; 25 retriangulations per distinct hyperbolic knot; exact genus per knot; exact (symbolic then rational-at-q₀) matrix products.
 **Scope of any negative:** (a). A knot absent from the list is absent from this family only.
 **No empirical input:** q₀ enters only the sign of one trace; no mass, binding energy or CODATA number is compared.
+
+## 17. Results (probe `computations/probes/hyperbolic_candidate_knots_probe.py`, output `hyperbolic-candidate-knots.json`)
+
+Calibration passed: the reading-3 trace test on `V^m` passes exactly for m = 3 and m = 6 (traces 1.994 and 1.977), matching the 2026-11-25 γγ probe.
+
+819 words gave 37 distinct hyperbolic knots. Applying F-a to F-c and F-f leaves 14 hyperbolic knots of Seifert genus ≤ 4 that are not named in the corpus: 8_5, 8_9, 8_10, 8_16, 8_17, 10_64, 10_79, 10_100, 10_94, 10_91, 10_106, 10_104, 10_99, 10_109. Seven of these have a word of writhe 0 (F-d): 8_9, 8_17, 10_79, 10_91, 10_104, 10_99, 10_109.
+
+**No knot in the family passes F-d and F-e together.** Every writhe-0 word has a negative reading-3 trace (a failing block). So the structural filters give a candidate list, and the strict γγ-neutral plus reading-3 filter gives the empty set in this family.
+
+## 18. Answer, limits
+
+- **Candidates "not seen yet":** the 14 knots above are the candidates that are hyperbolic, Bring-embeddable (genus ≤ 4) and arise as alternating 3-braid closures. The seven with writhe-0 words are the ones that could meet a linking-neutral rule if a different word or representation is used.
+- **Scope (a) only.** The family is alternating 3-braids with exponents 1 to 3 and at most three blocks. It excludes non-alternating 3-braids (5₂ type), Δ²-twisted words, and braids on more than 3 strands (the nuclear words have 3A strands). The empty strict result says nothing outside the family.
+- **Not derived, not wired.** No mass, binding or decay number is attached. Whether any candidate is a dynamics, mass or β-decay operator needs a ruled γγ nuclear word (`qou-ales`). Selecting among the 14 by any measured value would be selection against the target.
+- **Next step offered:** extend to 4-strand words with the H₄ reading-3 test, which is where the nuclear words live.
