@@ -20,6 +20,7 @@ For a Markov trace `T : MarkovTower δ ε` on the Temperley–Lieb tower, with
 * `tau_S_four_step`: `τ(S_{n+1}⁴) = τ(S_n⁴) + 4n v² + 2τ(AXAX) + v(c² + v)`.
 * `tau_S_four`: **`τ(S_{n+1}⁴) = 3v²(n+1)² + (D − 3v²)(n+1) + (2v² − 2κ)`**, for every `n`,
   with `D = v c² − v² + 2κ`.
+* `fourth_cumulant`: `τ(S⁴) − 3τ(S²)²` is affine in `n`, so the excess kurtosis is `O(1/n)`.
 
 At `ε = δ⁻¹` (the spin-chain trace) `2v² − 2κ = 2v` and `D − 3v² = δ² − 9 + 14ε² − 6ε⁴`,
 the closed form found exactly in
@@ -228,6 +229,19 @@ theorem tau_S_four (n : ℕ) :
     rw [tau_S_four_step, ih, h2]
     push_cast
     ring
+
+/-- **The fourth cumulant is extensive.** `τ(S⁴) − 3τ(S²)²` is affine in the number of
+generators: `(D − 3v²)(n+1) + (2v² − 2κ)`. The `n²` terms cancel exactly, so the normalised
+excess kurtosis `κ₄/τ(S²)²` is `(D − 3v²)/(v²(n+1)) + O(1/(n+1)²)`: the `1/A` law, derived. -/
+theorem fourth_cumulant (n : ℕ) :
+    T.τ (n + 1) (S (δ := δ) ε (n + 1) * S ε (n + 1) * S ε (n + 1) * S ε (n + 1)) -
+      3 * T.τ (n + 1) (S ε (n + 1) * S ε (n + 1)) ^ 2 =
+      ((δ * ε - ε ^ 2) * (δ - 2 * ε) ^ 2 - (δ * ε - ε ^ 2) ^ 2 + 2 * (ε ^ 4 - ε ^ 2) -
+        3 * (δ * ε - ε ^ 2) ^ 2) * ((n : K) + 1) +
+      (2 * (δ * ε - ε ^ 2) ^ 2 - 2 * (ε ^ 4 - ε ^ 2)) := by
+  rw [tau_S_four, tau_S_sq]
+  push_cast
+  ring
 
 /-- At the spin-chain value `δε = 1` the constant term is `2v`. -/
 theorem const_of_spin_chain (hε : δ * ε = 1) :
