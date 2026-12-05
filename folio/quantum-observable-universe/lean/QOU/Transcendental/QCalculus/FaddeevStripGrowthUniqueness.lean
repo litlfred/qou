@@ -32,7 +32,7 @@ Verified `lean`-direct against the pinned Mathlib `Meromorphic` cone + the merge
 
 open Complex Filter Topology
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
-open QOU.QBeta.MeromorphicPuncturedBounded
+open MeromorphicPuncturedBounded
 
 namespace QOU.QBeta.FaddeevStripGrowthUniqueness
 

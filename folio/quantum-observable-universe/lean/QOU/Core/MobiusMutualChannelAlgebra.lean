@@ -588,7 +588,7 @@ end LinkEmbedding
 negative. This subsection turns it into a *localisation*, by composing with the
 corpus's own pair-locality theorem.
 
-`QOU.Mass.CrossingModelPairLocality.PairLocal` is the hypothesis that a pair's
+`CrossingModelPairLocality.PairLocal` is the hypothesis that a pair's
 mutual energy is the same measured in isolation, inside a triple, and inside the
 full assembly; `b3_eq_zero_of_pairLocal` shows it forces the connected 3-body
 cumulant to vanish identically, and AME2020 measures `b₃ = +1.4262225` MeV
@@ -620,7 +620,7 @@ make, and it is the open thing. Nor is this a claim about the true arclength-
 weighted energy — see §9f on what `innerPairEnergy` does and does not model. -/
 namespace MobiusMutualChannel
 
-open QOU.Mass.CrossingModelPairLocality
+open CrossingModelPairLocality
 
 variable {M : Type*}
 
