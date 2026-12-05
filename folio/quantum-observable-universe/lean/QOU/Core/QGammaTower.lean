@@ -1,0 +1,148 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# QOU.Core.QGammaTower — the q-Gamma functional equations at integers, and the divided-power tower
+
+The analytic `Γ_q` (Jackson 1905) and its continuation are in `QOU.Core.QGammaStep` and
+`QOU.Core.QGammaAtlas`; this file is the **algebraic shadow** that holds over any commutative
+ring `R` with `q : R`, no ordering and no `ℝ` (§7c). It states, with no `sorry`:
+
+* `qInt`, `qFact`: `[n]_q = Σ_{i<n} qⁱ` and `[n]_q! = Π_{i<n} [i+1]_q`.
+* `qInt_add`: `[a+b] = [a] + qᵃ [b]`; `qInt_mul`: `[mn]_q = [m]_q · [n]_{q^m}` (the discrete
+  core of the multiplication formula: `q ↦ q^m` is the tower step).
+* `qGammaNat`: `Γ_q(n+1) = [n]_q!`, and `qGammaNat_succ`: `Γ_q(n+2) = [n+1]_q Γ_q(n+1)`.
+* `qPoch_eq`: `(q;q)_n = (1−q)ⁿ [n]_q!`, so `Γ_q(n+1) = (q;q)_n/(1−q)ⁿ`: this is the
+  integer-point value that `QGammaStep.stage_at_q` gives from the infinite product.
+* `qBinom` (Pascal recursion) with `qBinom_mul_fact`:
+  `[k+m choose k]_q · [k]_q! · [m]_q! = [k+m]_q!`, i.e. the q-binomial is the ratio
+  `Γ_q(k+m+1)/(Γ_q(k+1) Γ_q(m+1))`, stated division-free.
+* `dpow`: the divided power `X^{(n)} = Xⁿ/[n]_q!` over a field, with
+  `dpow_succ_mul`: `[n+1]_q · X^{(n+1)} = X · X^{(n)}`.
+
+Not here (cited, not formalised): Bohr–Mollerup-type uniqueness of `Γ_q` (Askey 1978; Moak 1981),
+the analytic multiplication formula, the classical limit `q → 1`.
+
+No `sorry`, no axiom, no empirical input.
+-/
+
+namespace QOU.Core.QGammaTower
+
+open Finset
+
+section CommRing
+variable {R : Type*} [CommRing R] (q : R)
+
+/-- `[n]_q = 1 + q + ⋯ + q^{n−1}`. -/
+def qInt (n : ℕ) : R := ∑ i ∈ range n, q ^ i
+
+/-- `[n]_q! = [1]_q [2]_q ⋯ [n]_q`. -/
+def qFact : ℕ → R
+  | 0 => 1
+  | n + 1 => qFact n * qInt q (n + 1)
+
+@[simp] theorem qInt_zero : qInt q 0 = 0 := by simp [qInt]
+@[simp] theorem qInt_one : qInt q 1 = 1 := by simp [qInt]
+@[simp] theorem qFact_zero : qFact q 0 = 1 := rfl
+theorem qFact_succ (n : ℕ) : qFact q (n + 1) = qFact q n * qInt q (n + 1) := rfl
+
+theorem qInt_succ (n : ℕ) : qInt q (n + 1) = qInt q n + q ^ n := by
+  simp [qInt, Finset.sum_range_succ]
+
+/-- `[a + b]_q = [a]_q + qᵃ [b]_q`. -/
+theorem qInt_add (a b : ℕ) : qInt q (a + b) = qInt q a + q ^ a * qInt q b := by
+  induction b with
+  | zero => simp
+  | succ b ih =>
+    rw [← add_assoc, qInt_succ, qInt_succ, ih]; ring
+
+/-- `[m n]_q = [m]_q · [n]_{q^m}`: the multiplication step `q ↦ q^m`. -/
+theorem qInt_mul (m n : ℕ) : qInt q (m * n) = qInt q m * qInt (q ^ m) n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.mul_succ, qInt_add, ih, qInt_succ (q ^ m) n, pow_mul]; ring
+
+/-- **`Γ_q` at the positive integers**: `Γ_q(n+1) = [n]_q!`. -/
+def qGammaNat (n : ℕ) : R := qFact q n
+
+/-- **The q-functional equation at integers**: `Γ_q(n+2) = [n+1]_q Γ_q(n+1)`. -/
+theorem qGammaNat_succ (n : ℕ) :
+    qGammaNat q (n + 1) = qInt q (n + 1) * qGammaNat q n := by
+  simp [qGammaNat, qFact_succ, mul_comm]
+
+/-- `Γ_q(1) = 1`. -/
+theorem qGammaNat_zero : qGammaNat q 0 = 1 := rfl
+
+/-- `(q;q)_n = Π_{i<n} (1 − q^{i+1})`. -/
+def qPoch (n : ℕ) : R := ∏ i ∈ range n, (1 - q ^ (i + 1))
+
+theorem one_sub_pow_eq (n : ℕ) : 1 - q ^ n = (1 - q) * qInt q n := by
+  rw [mul_comm]; exact (geom_sum_mul_neg q n).symm
+
+/-- `(q;q)_n = (1 − q)ⁿ [n]_q!`: the infinite-product `Γ_q` at integers is the q-factorial. -/
+theorem qPoch_eq (n : ℕ) : qPoch q n = (1 - q) ^ n * qFact q n := by
+  induction n with
+  | zero => simp [qPoch]
+  | succ n ih =>
+    have : qPoch q (n + 1) = qPoch q n * (1 - q ^ (n + 1)) := by simp [qPoch, Finset.prod_range_succ]
+    rw [this, ih, one_sub_pow_eq, qFact_succ]; ring
+
+/-- The q-binomial `[k+m choose k]_q`, by the Pascal recursion
+`B(k+1, m+1) = B(k, m+1) + q^{k+1} B(k+1, m)`. -/
+def qBinom : ℕ → ℕ → R
+  | 0, _ => 1
+  | _ + 1, 0 => 1
+  | k + 1, m + 1 => qBinom k (m + 1) + q ^ (k + 1) * qBinom (k + 1) m
+
+/-- **q-binomial = ratio of q-Gammas** (division-free):
+`[k+m choose k]_q · [k]_q! · [m]_q! = [k+m]_q!`. -/
+theorem qBinom_mul_fact (k m : ℕ) :
+    qBinom q k m * qFact q k * qFact q m = qFact q (k + m) := by
+  induction k generalizing m with
+  | zero => simp [qBinom]
+  | succ k ihk =>
+    induction m with
+    | zero => simp [qBinom]
+    | succ m ihm =>
+      have h1 := ihk (m + 1)
+      have hs : qInt q (k + 1 + (m + 1)) = qInt q (k + 1) + q ^ (k + 1) * qInt q (m + 1) :=
+        qInt_add q (k + 1) (m + 1)
+      have e1 : qFact q (k + 1 + (m + 1)) = qFact q (k + m + 1) * qInt q (k + 1 + (m + 1)) := by
+        rw [show k + 1 + (m + 1) = (k + m + 1) + 1 by ring, qFact_succ]
+      have e2 : qFact q (k + (m + 1)) = qFact q (k + m + 1) := by rw [show k + (m + 1) = k + m + 1 by ring]
+      have e3 : qFact q (k + 1 + m) = qFact q (k + m + 1) := by rw [show k + 1 + m = k + m + 1 by ring]
+      rw [e2] at h1
+      rw [e3] at ihm
+      rw [e1, hs, qBinom, qFact_succ q k, qFact_succ q m]
+      rw [qFact_succ q m] at h1
+      rw [qFact_succ q k] at ihm
+      linear_combination (qInt q (k + 1)) * h1 + (q ^ (k + 1) * qInt q (m + 1)) * ihm
+
+end CommRing
+
+section Field
+variable {K : Type*} [Field K] (q : K)
+
+/-- The divided power `X^{(n)} = Xⁿ / [n]_q!`. -/
+noncomputable def dpow (X : K) (n : ℕ) : K := X ^ n / qFact q n
+
+/-- **Divided-power recursion**: `[n+1]_q · X^{(n+1)} = X · X^{(n)}` (when `[n+1]_q! ≠ 0`). -/
+theorem dpow_succ_mul (X : K) (n : ℕ) (h : qFact q (n + 1) ≠ 0) :
+    qInt q (n + 1) * dpow q X (n + 1) = X * dpow q X n := by
+  have hn : qFact q n ≠ 0 := left_ne_zero_of_mul (by rwa [qFact_succ] at h)
+  have hi : qInt q (n + 1) ≠ 0 := right_ne_zero_of_mul (by rwa [qFact_succ] at h)
+  unfold dpow
+  rw [qFact_succ]
+  field_simp
+  ring
+
+/-- `X^{(n)} · [n]_q! = Xⁿ`. -/
+theorem dpow_mul_fact (X : K) (n : ℕ) (h : qFact q n ≠ 0) : dpow q X n * qFact q n = X ^ n := by
+  unfold dpow; field_simp
+
+end Field
+
+end QOU.Core.QGammaTower
