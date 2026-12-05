@@ -784,6 +784,8 @@ import QOU.Core.Elaboration
 import QOU.StandardModel.PathIntegrals
 import QOU.MassTheory.MobiusEnergy
 import QOU.LiftingDescent.DescendedLevelZeroTelescope
+import QOU.LiftingDescent.DescentByNaturality
+import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.Torsion
 import QOU.BringsSurface.BringsSurfaceRoot
 import BraidKnotOctonion.OctonionInvariantObstruction
