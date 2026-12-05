@@ -16,8 +16,16 @@ excluded):
 
 Warn-only by default (exit 0); `--strict` exits 1 when anything is found.
 
+`--baseline` is the ratchet used by scripts/precision-gates.sh: it exits 1 only on a finding
+that is not in `scripts/rust-constant-provenance-baseline.json`, keyed by (file, kind,
+literal) and not by line, so an unrelated edit that moves a line does not count as new. The
+baseline only shrinks: `--write-baseline` refuses to add an entry. `--self-test` checks that
+the detector still fires on planted literals.
+
 Usage:
     python3 scripts/rust-constant-provenance-check.py [--strict] [--json]
+    python3 scripts/rust-constant-provenance-check.py --baseline [--write-baseline]
+    python3 scripts/rust-constant-provenance-check.py --self-test
 """
 from __future__ import annotations
 
@@ -143,12 +151,80 @@ def scan() -> list[dict]:
     return out
 
 
+BASELINE = ROOT / "scripts/rust-constant-provenance-baseline.json"
+
+
+def _key(f: dict) -> tuple:
+    return (f["file"], f["kind"], f.get("literal", ""))
+
+
+def _load_baseline() -> set:
+    if not BASELINE.exists():
+        return set()
+    data = json.loads(BASELINE.read_text())
+    return {tuple(e) for e in data["entries"]}
+
+
+def self_test() -> int:
+    """Plant one literal of each kind and require the scanner to report it."""
+    import tempfile
+    global SCAN
+    saved = SCAN
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".rust-prov-selftest-") as d:
+        f = Path(d) / "planted.rs"
+        f.write_text("const A: f64 = 1.1099785827513808;\n"
+                     "const B: f64 = 0.51099895;\n"
+                     "/// read from allascii.txt\nfn x() {}\n")
+        SCAN = [Path(d)]
+        try:
+            kinds = {x["kind"] for x in scan()}
+        finally:
+            SCAN = saved
+    want = {"q0-literal", "measured-literal"}
+    missing = want - kinds
+    if missing:
+        print(f"self-test FAILED: no {sorted(missing)} finding on planted literals (got {sorted(kinds)})")
+        return 1
+    print(f"self-test ok: planted literals reported as {sorted(kinds)}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--strict", action="store_true", help="exit 1 when anything is found")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--baseline", action="store_true",
+                    help="exit 1 only on findings not in the committed baseline")
+    ap.add_argument("--write-baseline", action="store_true",
+                    help="with --baseline: rewrite the baseline to the current findings (shrink only)")
+    ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
+    if a.self_test:
+        return self_test()
     found = scan()
+    if a.baseline:
+        base = _load_baseline()
+        now = {_key(f) for f in found}
+        new = [f for f in found if _key(f) not in base]
+        gone = base - now
+        if a.write_baseline:
+            if new and BASELINE.exists():
+                print(f"refusing to grow the baseline: {len(new)} new finding(s). Fix them at the source.")
+                for f in new:
+                    print(f"  {f['file']}:{f['line']}: [{f['kind']}] {f['message']}")
+                return 1
+            BASELINE.write_text(json.dumps({
+                "schema": "qou-rust-constant-provenance-baseline/v1",
+                "note": "Tolerated backlog of hand-typed CODATA/AME/q0 literals in Rust (issue #11247). "
+                        "Drains only; scripts/rust-constant-provenance-check.py --baseline blocks new ones.",
+                "entries": sorted(list(k) for k in now)}, indent=1) + "\n")
+            print(f"baseline written: {len(now)} entries ({len(gone)} drained)")
+            return 0
+        for f in new:
+            print(f"NEW {f['file']}:{f['line']}: [{f['kind']}] {f['message']}")
+        print(f"{len(found)} finding(s), {len(base)} in baseline, {len(new)} new, {len(gone)} drained"
+              + (" -- run with --baseline --write-baseline to record the drain" if gone else ""))
+        return 1 if new else 0
     if a.json:
         print(json.dumps(found, indent=1))
     else:
