@@ -1,5 +1,5 @@
 import QOU.BraidsAndKnots.RationalAssociator.KZLevelSix
-import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 
 /-!
 # The KZ associator tower below level seven
@@ -10,7 +10,7 @@ modulo degree `N` for the exponential `e^{X/2}` (cited result: Drinfeld 1991 §5
 associators. Hence the class is equivalent to its levels `N ≥ 7`.
 -/
 
-namespace QOU.Transcendental.KZTowerTarget
+namespace QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 
 open QOU.BraidsAndKnots.RationalAssociator TensorProduct
 
@@ -21,4 +21,4 @@ theorem kzAssociatorExists_of_seven_le (K : Type*) [Field K] [Algebra ℚ K]
     KZAssociatorExists K :=
   ⟨fun N hN => if h : N ≤ 6 then kzAssociatorExists_le_six K N hN h else h7 N (by omega)⟩
 
-end QOU.Transcendental.KZTowerTarget
+end QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
