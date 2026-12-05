@@ -11,7 +11,7 @@ family split 20:50Z): the dilogarithm at an algebraic point is a **period**
 (`Bridges/Periods/`), with harmonic denominators `1/(k+1)²`.
 
 Human statement: for rational `x` with `|x| ≤ 1` (the cusp `x = ±1` included),
-the corpus dilogarithm `QOU.QPochhammer.LiTwo x = Σ x^{k+1}/(k+1)²` is the real
+the corpus dilogarithm `QPochhammer.LiTwo x = Σ x^{k+1}/(k+1)²` is the real
 point of the located cut of its partial sums, with error at most `2/(n+1)` after
 `n` terms (`LiTwo_eq_value`). The tower and the rate are algebraic
 (`QOU.Core.PolylogStep`). Mathlib has no polylogarithm, so the corpus
@@ -39,7 +39,7 @@ theorem summable_liTwo (x : ℝ) (hx : |x| ≤ 1) :
 
 /-- **Bridge.** For rational `|x| ≤ 1`, `LiTwo x = value (liTwoStep x)`. -/
 theorem LiTwo_eq_value (x : ℚ) (hx : |x| ≤ 1) :
-    QOU.QPochhammer.LiTwo x = value (liTwoStep x hx) := by
+    QPochhammer.LiTwo x = value (liTwoStep x hx) := by
   have hx' : |(x : ℝ)| ≤ 1 := by exact_mod_cast hx
   have hlim := (summable_liTwo x hx').hasSum.tendsto_sum_nat
   have h3 := tendsto_realise (liTwoStep x hx)

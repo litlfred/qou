@@ -10,7 +10,7 @@ For `0 < x, y < 1` (Zagier, *The dilogarithm function*, §1, eq. (1.4) in the
       = Li₂((x − xy)/(1 − xy)) + Li₂((y − xy)/(1 − xy))
         + log((1 − x)/(1 − xy)) · log((1 − y)/(1 − xy)).
 
-`Li₂` here is the corpus's real series `QOU.QPochhammer.LiTwo x = Σ_{k≥1} x^k/k²`.
+`Li₂` here is the corpus's real series `QPochhammer.LiTwo x = Σ_{k≥1} x^k/k²`.
 
 ## Where the analysis lives
 
