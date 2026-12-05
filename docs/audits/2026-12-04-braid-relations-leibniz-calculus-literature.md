@@ -48,6 +48,23 @@ that sees two blocks breaks it.* The two hypotheses that a weak Hopf algebra dro
 Human statement: *a trace weighted by quantum dimensions is not a weak counit on the block
 centre; only plain block counting is.*
 
+Connected terms and further leads (Dec 5, 00:20–01:10 UTC):
+
+* `BraidCounit.mixedBraid_defect`: the mixed braid defect on `x⊗y⊗1` is `κ₂(x,y) = ε(xy) − ε(x)ε(y)`.
+* `kappa3_eq_iterated`, `kappa3_braid`: the free cumulant `κ₃ = κ₂(xy,z) − ε(x)κ₂(y,z) − ε(y)κ₂(x,z)`,
+  a combination of braid defects; `kappa3_brunnian`: with all pair defects zero,
+  `κ₃ = ε(xyz) − ε(x)ε(y)ε(z)`; `kappa3_centre`, `kappa3_centre_pos`: in a commutative block chart
+  `κ₃` is the weighted joint centred third moment, positive under the stated block sign condition.
+* `BlockWeakCounit.no_weak_counit_of_sum_one`: a normalised positive trace on ≥ 2 blocks is never a
+  weak counit.
+* `ClusterCumulant`: under the Markov trace with the disjoint-block law, `κ₂` and `κ₃` vanish as soon
+  as one factor is on split strands (cluster property).
+* `HeckeAntisymThree`: degree-3 Woronowicz/Nichols wedge, `X = Σ λ^{ℓ(w)} T_w` with `sᵢX = Xsᵢ = λX`
+  and `X² = (1+λ²)(1+λ²+λ⁴)X` for either root `λ` of `t² = ht + 1`.
+* Majid's braided binomial theorem with divided powers is already on main
+  (`MathlibExt/HasseSchmidtAndQDividedPowerRMatrix`: `q_binomial_braided_pow`,
+  `q_divided_power_braided_binomial`); lead 5 needs no new Lean.
+
 ## Reading as braids-as-processes
 
 | Lean result | Process reading |
