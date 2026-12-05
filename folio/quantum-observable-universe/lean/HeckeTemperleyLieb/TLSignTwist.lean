@@ -259,7 +259,13 @@ end Odd
 
 section Positivity
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- In an ordered commutative ring, the inverse of a positive unit is positive. -/
+theorem inv_unit_pos (q : Kˣ) (hq : 0 < (q : K)) : 0 < ((q⁻¹ : Kˣ) : K) := by
+  have h : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  exact pos_of_mul_pos_right (h ▸ one_pos) hq.le
 
 theorem qIntBal_nonneg (q : Kˣ) (hq : 0 < (q : K)) (n : ℕ) : 0 ≤ qIntBal q n := by
   induction n with
@@ -268,7 +274,7 @@ theorem qIntBal_nonneg (q : Kˣ) (hq : 0 < (q : K)) (n : ℕ) : 0 ≤ qIntBal q 
     simp only [qIntBal]
     have h1 : 0 < ((q ^ (n : ℤ) : Kˣ) : K) := by
       rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hq n
-    have h2 : 0 < ((q⁻¹ : Kˣ) : K) := by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq
+    have h2 : 0 < ((q⁻¹ : Kˣ) : K) := inv_unit_pos q hq
     exact add_nonneg h1.le (mul_nonneg h2.le ih)
 
 /-- **Every quantum dimension is positive at `q > 0`.** -/
@@ -277,7 +283,7 @@ theorem qIntBal_pos (q : Kˣ) (hq : 0 < (q : K)) {n : ℕ} (hn : 1 ≤ n) : 0 < 
   simp only [qIntBal]
   have h1 : 0 < ((q ^ (m : ℤ) : Kˣ) : K) := by
     rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hq m
-  have h2 : 0 < ((q⁻¹ : Kˣ) : K) := by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq
+  have h2 : 0 < ((q⁻¹ : Kˣ) : K) := inv_unit_pos q hq
   exact add_pos_of_pos_of_nonneg h1 (mul_nonneg h2.le (qIntBal_nonneg q hq m))
 
 /-- **Positivity fixes the Kazhdan–Wenzl sign.** At `q > 0` every `[n]_q` (`n ≥ 1`) is positive,
@@ -293,7 +299,7 @@ theorem positivity_fixes_sign (q : Kˣ) (hq : 0 < (q : K)) :
 quantum dimension at `q⁻¹` is positive as well. -/
 theorem positivity_blind_to_inversion (q : Kˣ) (hq : 0 < (q : K)) {n : ℕ} (hn : 1 ≤ n) :
     0 < qIntBal q⁻¹ n :=
-  qIntBal_pos q⁻¹ (by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq) hn
+  qIntBal_pos q⁻¹ (inv_unit_pos q hq) hn
 
 end Positivity
 
