@@ -78,7 +78,9 @@ complement's mirror for A − Z, or average the two orderings) would restore mir
 the corpus already asserts for the edge (#10965). That is a corpus-derived consistency argument, but
 it moves every production `B_pred` number with Z ≠ N, so it waits for the owner (ask-before-changing).
 It would not by itself supply a quadratic symmetry energy; the cusp at N = Z would remain unless the
-mixed-simplex counts are replaced. Bean `qou-ymc9` records both points.
+mixed-simplex counts are replaced. Of the 1013 measured β⁻ transitions only 1 has Z+1 > N, so a
+mirror-symmetric placement leaves the +3 MeV constant unchanged; the constant needs the |N−Z|
+shape on the neutron-rich side replaced. Bean `qou-ymc9` records both points.
 
 ## 5. Light-nucleus side note for `qou-oy1r` (same probe, comparison only)
 
