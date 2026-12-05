@@ -3105,6 +3105,7 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
+import QOU.Core.BlochDefectJetTaylor
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
