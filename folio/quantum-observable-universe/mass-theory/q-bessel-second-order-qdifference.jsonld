@@ -15,7 +15,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prf-q-bessel-c-k-recurrence-cfinite"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.qbessel_second_order_recurrence",
+  "leanRef": "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
   "text": "q-bessel-second-order-qdifference.md",
   "provenance": "authored"
 }

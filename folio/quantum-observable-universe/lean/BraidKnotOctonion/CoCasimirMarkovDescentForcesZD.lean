@@ -56,6 +56,7 @@ LaTeX label: `thm:cocasimir-markov-descent-forces-zd`
 -/
 
 namespace QOU.MassTheory.CoCasimirHecke
+open _root_.PiTensorMonomialBasis
 
 open Finset QOU.SchurWeyl QOU.MassTheory.CoCasimirSurviving
 open QOU.Mathlib (StandardYoungTableau partitionShape)

@@ -3,11 +3,12 @@ import { conjecture } from "../../schema/builders";
 /**
  * Hypothesis behind a conditional row of the accuracy scorecard (owner, 2026-12-04:
  * "condtional needs conjecture in a paper and llinked in things like accuracy dashboard").
- * Axiomatised as a content-bearing Lean class with no instance.
+ * Stated 2026-12-04 (thread "Test the nuclear binding conjectures"); it was listed as
+ * "not yet stated as a conjecture". Axiomatised as a content-bearing Lean class with no instance.
  */
 export default conjecture({
   label: "conj:uniform-sphere-fcc-charge",
-  title: "Uniform-sphere nuclear charge at the FCC site volume",
-  lean: { ref: "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge" },
-  tags: ["nuclear-coulomb"],
+  title: "Uniform-sphere charge on the FCC cell volume",
+  lean: { ref: "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge" },
+  tags: ["coulomb", "nuclear-radius", "fcc"],
 });

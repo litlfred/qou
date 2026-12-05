@@ -5,7 +5,7 @@ import QOU.Transcendental.MassTheory.NahmRegulator
 /-!
 # The regulator of the lepton-bundle and `RᵃL` Bloch classes
 
-Bean `qou-35a8`. The Nahm classes of the `R²L` (`μ`) and `R⁴L` (`τ`) bundles
+Bean `qou-35a8`. The Nahm classes of the `R²L` (control) and `R⁴L` (`μ`) bundles
 (`LeptonBundleNahm`) and the Neumann–Zagier classes of the whole `RᵃL` family
 (`NeumannZagierBloch`, `RaLSymplectic`, `RaLDeterminant`) are algebraic: they are
 defined over any field of characteristic zero, and their membership in the Bloch
@@ -17,8 +17,8 @@ proved five-term relation), and nothing else:
 
 * `regulator_nahmClass`, `regulator_nzClass`: the regulator of a Nahm or
   Neumann–Zagier class is `∑ᵢ D(zᵢ)`, for any solution over `ℂ`.
-* `regulator_muClass`: `D(1/2 + y) + 2·D(y)` at a root of `2y² − 3y + 2 = 0`.
-* `regulator_tauClass`: `2·D(A(s)) + D(B(s)) + 2·D(s)` at a root of
+* `regulator_r2lClass`: `D(1/2 + y) + 2·D(y)` at a root of `2y² − 3y + 2 = 0`.
+* `regulator_muClass`: `2·D(A(s)) + D(B(s)) + 2·D(s)` at a root of
   `s³ − 6s² + 8s − 4 = 0`, with `A(s) = 1/2 + s − s²/4`, `B(s) = 2s − s²`.
 * `regulator_raClass`: for every `a ≥ 3`, the Bloch class `det B • Σ[z]` has
   regulator `det B · ∑ᵢ D(zᵢ)` with `det B ≠ 0`, `|det B| = 2(a − 2)`.
@@ -55,19 +55,19 @@ theorem regulator_nzClass {A B : Matrix ι ι ℤ} (s : NZSolution ℂ ι A B) :
   rw [s.hw' i, h, sub_self] at this
   exact this rfl
 
-/-- **The `μ` regulator.** -/
-theorem regulator_muClass {y : ℂ} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) :
-    regulator (nahmClass (muSolution hy)) = blochD (1 / 2 + y) + 2 * blochD y := by
+/-- **The `R²L` regulator.** -/
+theorem regulator_r2lClass {y : ℂ} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) :
+    regulator (nahmClass (r2lSolution hy)) = blochD (1 / 2 + y) + 2 * blochD y := by
   rw [regulator_nahmClass, Fin.sum_univ_three]
-  simp [muSolution, mkU]
+  simp [r2lSolution, mkU]
   ring
 
-/-- **The `τ` regulator.** -/
-theorem regulator_tauClass {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
-    regulator (nahmClass (tauSolution hs)) =
-      2 * blochD (tauA s) + blochD (tauB s) + 2 * blochD s := by
+/-- **The `μ` regulator.** -/
+theorem regulator_muClass {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) :
+    regulator (nahmClass (muSolution hs)) =
+      2 * blochD (muA s) + blochD (muB s) + 2 * blochD s := by
   rw [regulator_nahmClass, Fin.sum_univ_five]
-  simp [tauSolution, mkU]
+  simp [muSolution, mkU]
   ring
 
 /-- **The `RᵃL` regulator**, every `a ≥ 3`: the Bloch class `det B • Σ[z]` has

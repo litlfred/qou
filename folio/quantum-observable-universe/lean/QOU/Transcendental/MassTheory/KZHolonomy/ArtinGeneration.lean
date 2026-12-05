@@ -33,7 +33,7 @@ No fibration of configuration spaces is used.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set CategoryTheory QOU.MathlibExt _root_.MathlibExt QOU.MathlibExt.Braid Metric
 
@@ -500,4 +500,4 @@ theorem kz_gauge_of_braid_conj' {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
           (ContinuousLinearMap.mul ℝ A (g y)) ∘L kzForm ρ κ c y) y :=
   kz_gauge_of_braid_conj ρ κ c ρ₂ h₂ hω₂ U₂ hU₂ (artin_generation hm) c₀ hc
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

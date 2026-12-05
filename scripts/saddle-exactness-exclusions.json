@@ -19,6 +19,9 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
    "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean": {
+   "ivt": "the zero is located by the exact rational cut (893108/10^7, 893109/10^7); IVT only inhabits it (qou-sdx1)"
   }
  }
 }

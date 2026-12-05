@@ -33,7 +33,7 @@ namespace QOU.QBeta.EigenphaseBarMixedD
 noncomputable def zD (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- Hecke–Skein differential `h(q) = q − q⁻¹` (bar-odd). -/
-noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 /-- Twice the D rung phase, `2α_D(q) = (z_D(q) − 1)·h(q)` — the counit-minus-trace
     gap in the D frame. -/
 noncomputable def twoAlphaD (q : ℝ) : ℝ := (zD q - 1) * heckeH q

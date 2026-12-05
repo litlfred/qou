@@ -158,7 +158,7 @@ noncomputable def s0 : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -inv q]
 noncomputable def s1 : Matrix (Fin 2) (Fin 2) K := !![-inv q, 0; 1, q]
 
 /-- `h = q − q⁻¹`. -/
-noncomputable def hq : K := QOU.Core.QStep.stepTwo q (inv q)
+noncomputable def hq : K := QStep.stepTwo q (inv q)
 /-- `σ₁⁻¹ = σ₁ − h` (from the quadratic relation). -/
 noncomputable def s1inv : Matrix (Fin 2) (Fin 2) K := s1 q - hq q • 1
 
@@ -171,7 +171,7 @@ theorem s0_quad (hq0 : IsUnit q) : s0 q * s0 q = hq q • s0 q + 1 := by
   rw [s0, Matrix.mul_fin_two]
   have e := Ring.mul_inverse_cancel _ hq0
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq]
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -180,7 +180,7 @@ theorem s1_quad (hq0 : IsUnit q) : s1 q * s1 q = hq q • s1 q + 1 := by
   rw [s1, Matrix.mul_fin_two]
   have e := Ring.mul_inverse_cancel _ hq0
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq]
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (1) * e
   · ring
   · linear_combination (1) * e
@@ -189,7 +189,7 @@ theorem braid (hq0 : IsUnit q) : s0 q * s1 q * s0 q = s1 q * s0 q * s1 q := by
   rw [s0, s1, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two, Matrix.mul_fin_two]
   have e := Ring.mul_inverse_cancel _ hq0
   ext i j; fin_cases i <;> fin_cases j <;> simp
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (-q - Ring.inverse q) * e
   · linear_combination (-1) * e
   · linear_combination (1) * e
@@ -203,7 +203,7 @@ theorem s1_mul_s1inv (hq0 : IsUnit q) : s1 q * s1inv q = 1 := by
   rw [s1, s1inv_eq, Matrix.mul_fin_two, Matrix.one_fin_two]
   have e := Ring.mul_inverse_cancel _ hq0
   ext i j; fin_cases i <;> fin_cases j <;> simp
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (1) * e
   · linear_combination (1) * e
 
@@ -215,13 +215,13 @@ theorem V_eq : V q = !![1 - q ^ 2, inv q; -inv q, -inv q ^ 2] := by
 theorem V_trace (hq0 : IsUnit q) : (V q).trace = -(1 + hq q ^ 2) := by
   rw [V_eq, Matrix.trace_fin_two_of, hq]
   have e := Ring.mul_inverse_cancel _ hq0
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (-2) * e
 
 theorem V_det (hq0 : IsUnit q) : (V q).det = 1 := by
   rw [V_eq, Matrix.det_fin_two_of]
   have e := Ring.mul_inverse_cancel _ hq0
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (q*Ring.inverse q + 1) * e
 
 /-- **Quadratic relation of the vertex on the block**: `V² + (1+h²)V + 1 = 0`. -/
@@ -229,7 +229,7 @@ theorem V_quadratic (hq0 : IsUnit q) : V q * V q + (1 + hq q ^ 2) • V q + 1 = 
   rw [V_eq, Matrix.mul_fin_two, Matrix.one_fin_two, hq]
   have e := Ring.mul_inverse_cancel _ hq0
   ext i j; fin_cases i <;> fin_cases j <;> simp
-  all_goals try simp only [QOU.Core.QStep.stepTwo]
+  all_goals try simp only [QStep.stepTwo]
   · linear_combination (2*q^2 - q*Ring.inverse q - 3) * e
   · linear_combination (-2*Ring.inverse q) * e
   · linear_combination (2*Ring.inverse q) * e
