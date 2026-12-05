@@ -419,3 +419,10 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - Held: PR 11751 (regenerated masses). Under U-1 the isotope error rises from 0.84 % to 10.8 %, from a near-cancellation, not a bug.
 - Waiting: rational associator tower (degree-6 pentagon split into ~30 Lean files); missing strong binding (empty FCC octahedra proved, weight zero under the corpus rule; Turaev–Viro next); many-body binding coupler (unitary-q shadow probe consistent; slot function at |q| = 1 open); mu-p tension (all positive lifts ruled out; only signed lifts of 6 remain); spectral duality (Jimbo for every n proved except the Casimir minimal polynomial).
 - Watch: two commits landed on main without a PR ("C9-Λ round 12"), from a session outside this project.
+
+Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
+
+## Thread "Derive inner gamma-W box for neutron lifetime" (cmsg_011bkBLBMGfXd4kzKFRJBWKu2nhRiNquGFkXaFjkBrCcmu), 2026-12-05
+- Status: done, stopped. PR #11766 open (clean, no checks); branch claude/project-thread-iqjv35. Scope-(a) negative for Delta_R^V: model fixes alpha/2pi and log coefficients; 6Qbar = 3Y needs Y = 1/3 (now its own thread); M_Z, m_A, C_Born, A_g have no model counterpart.
+- Beans: qou-serz, qou-jbnv stay open (conjecture). Independent of Y and still undone in qou-jbnv: the Gram-inverse dual pairing of the axial operator on TL_3(q0) (a g_A computation, pre-register first). The tau_n/Ft ratio is already scored (PR 11279).
+- New bean qou-ibx1 (owner ask 09:54Z): scales and hadronic constants of Delta_R^V, independent of Y, plus the Gram-inverse g_A pairing.
