@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T10:35:00Z
+updated_at: 2026-12-05T10:52:00Z
 parent: qou-s028
 ---
 
@@ -415,6 +415,14 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - **10:20Z watch.** New PRs: #11794 (qou-mlun, qou-alds: H_n/rad ≅ TL_n already proved, so drop that item; MassAmplitudeCharacterisation.lean sorry-free; ConvergenceBound has no Lean consumer once #11638 merges), #11783 (qou-dk7p divided-power ratchet 20 → 0), #11793 (qou-j0w1 batch 2, 64 covered). #11746 wires the T=1 pairing as a Conditional row (qou-r6r0, β⁻ median 62.2 → 59.0 %); the light-band shortfall belongs to the shell term (qou-jn4w), per the literature. qou-2k68 G2: f-sum stiffness is a negative. Owner card outcomes: qou-qcip (4.1) and qou-gvuu (8.3) completed; graviton ruled open (qou-9x7m). Triage thread completed qou-42hl, 7jo8, l2fj, oy1r, tleo; gydc recount gives 27 (was 199). The binding/β NONE list loses oy1r (completed), mlun, alds and nvoq (now owned).
 
 - **10:33Z watch.** qou-g0jn is now in progress: the phase-space factor f was computed term by term (PR #11810), f = 1.688813 against literature 1.6887. τ_n moves −0.016 %, so the τ_n miss is not in f (logged in qou-ibx1; Δ_R^V is the largest open piece). qou-jn4w D17 (PR #11809; #11791 merged): the spherical half-gap covers only 48 % of the light-band odd-even staggering. qou-2k68 G2 second pass: the 3/2 is withdrawn, and f-sum functionals in electron-word states are a scope-(b) negative. UI milestone: tocm, ugjg, ur83 and ys57 are completed (gh-pages rebuilt 10:03Z).
+
+- **10:50Z watch.** Merged: #11679 (M6 n–p sign), #11790, #10975 (closes qou-922d), #11785, #11805 (Y = 1/3 Conditional, N41).
+  - New PRs: #11825 (4ljd batch 3), #11828 (3q7t Pauli SU(4) cap, scope-(a) negative), #11829 (fcct σ from strands, Conditional row, owner card 10:41Z), #11833 (g0jn BetaSpinSum.lean), #11831 (N42 neutral line).
+  - qou-h0zz: Q_e = −1 is recorded as a convention (owner, 10:34Z). Deriving the sign stays open. New bean qou-v42n asks for a corpus object that picks a neutral line of V (N42).
+  - qou-iagg: the #11616 ladder is a factorisation of the scored base, so a re-score cannot move Q_β, m_n or Δ_pn. The user is being asked before the bean closes.
+  - qou-v3oz: the ×2.40 figure is stale; the live value is ×2.236. ACCURACY rows 109, 110, 288, 325 and 452 are stale.
+  - qou-ymc9: the +3 MeV comes from the |N−Z| cusp of the simplex counts, a scope-(a) negative.
+  - qou-oy1r is completed.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
