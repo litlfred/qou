@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import QOU.Transcendental.MathlibExt.BorelWatson
 import QOU.Transcendental.MathlibExt.BorelWatsonUniqueness
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Real Filter Asymptotics Complex Bornology
 open scoped Topology Real Nat
@@ -133,4 +133,4 @@ theorem stokesJump_beyondAllOrders {E : Type*} [NormedAddCommGroup E]
           mul_le_mul_of_nonneg_left hx (Real.rpow_nonneg hx0 N)
       _ = C * (x ^ N * Real.exp (-b * x ^ s)) := by ring
 
-end QOU.Mathlib.Borel
+end Borel

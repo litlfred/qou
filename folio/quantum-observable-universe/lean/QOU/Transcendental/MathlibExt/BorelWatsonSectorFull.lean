@@ -30,7 +30,7 @@
 import QOU.Transcendental.MathlibExt.BorelWatsonSectorTransport
 import QOU.Transcendental.MathlibExt.BorelWatsonShiftFull
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Set Complex
 open scoped Real
@@ -54,4 +54,4 @@ theorem watson_uniqueness_sector {E : Type*} [NormedAddCommGroup E]
   rw [hf hz, hg hz]
   exact hFG (sectorTransport_mapsTo ht hz)
 
-end QOU.Mathlib.Borel
+end Borel
