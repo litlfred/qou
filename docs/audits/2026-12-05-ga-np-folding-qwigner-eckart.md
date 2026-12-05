@@ -32,3 +32,16 @@ n↔p matrix element are not defined by an existing producer, and defining one i
 "g_A is that word's coupling" is **open (Conditional at best)**. The missing inputs are (a) a rank-(1,1)
 q-tensor operator whose reduced element equals G, (b) the reason the weak vertex picks the triplet weight d.
 Nothing here selects a form by its score against the measured g_A.
+
+## Addendum: the n↔p relabel element (probe `np_charged_current_probe.py`, `np_result.txt`)
+The corpus folding-word record (`beta-final-fold.json`, PR 11081) says n and p share the core word `V0³` and
+n→p is the strand relabel d→u, with no fold. So the nucleon-side "folding" element is the relabel element of
+the undeformed axial operator, `⟨p↑|Σσ_zτ₊|n↑⟩`, with `n` the normalised q-coproduct isospin lowering of the
+q-CG proton.
+- Sanity at q = 1: 5/3 (exact).
+- At q₀: **1.655342**, against G(q₀) = 1.685813 and [5]/[3] = 1.715159. It is a third value, not either.
+  Scan (q = 1.1025, 1.21, 1.44, 2.25): it falls with q while G rises, so it is not G(q) up to a constant.
+- Negative (scope a): the relabel element of the undeformed operator does not equal G(q); no closed form
+  was identified, and none was searched for by matching the measured g_A. It depends on the coproduct
+  convention chosen for the isospin lowering, which the corpus does not fix.
+So "g_A is the n↔p relabel element" is, on this operator, a third inequivalent q-version of 5/3.
