@@ -476,8 +476,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             out += f" (no paper conjecture yet for {r['conjecture_missing']})"
         return out
 
+    # A row says which other rows it is built on (owner, 2026-12-05: "If something is conditional on
+    # another entry in a table it should say so"). The edges are DEPENDS_ON in the epistemic-status
+    # witness; one that was inferred and not read off the row's basis says "presumed".
+    def _dep_names(rid: str, link) -> list[str]:
+        out = []
+        for d in es_rows.get(rid, {}).get("depends_on", []):
+            nm = es_rows.get(d["row"], {}).get("name", d["row"])
+            out.append(link(d["row"], nm) + ("" if d["verified"] else " (presumed)"))
+        return out
+
+    def _deps_md(rid: str) -> str:
+        names = _dep_names(rid, lambda r, n: n)
+        return ("; depends on rows: " + ", ".join(names)) if names else ""
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}"
+        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}{_deps_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -647,6 +661,34 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
             + (_r.get("conjecture_missing") or "—") + " |"
         )
+    # Row dependency ledger: every row that depends on another or is depended on. The paper copy
+    # defines each row's plain name as a glossary term (slug row-<id>) so the dashboard's
+    # "depends on rows" cells link to it; ACCURACY.md prints the same table with plain names.
+    _dep_rids: list[str] = []
+    for _rid, _r in es_rows.items():
+        if _r.get("depends_on"):
+            _dep_rids.append(_rid)
+            for _d in _r["depends_on"]:
+                if _d["row"] not in _dep_rids:
+                    _dep_rids.append(_d["row"])
+
+    def _ledger(paper: bool) -> str:
+        rows_ = []
+        for _rid in _dep_rids:
+            _r = es_rows[_rid]
+            nm = _r.get("name", _rid)
+            first = f":defterm[{nm}]{{#row-{_rid.replace('_','-')}}}" if paper else nm
+            parts = []
+            for _d in _r.get("depends_on", []):
+                dn = es_rows[_d["row"]].get("name", _d["row"])
+                dl = f":refterm[{dn}]{{#row-{_d['row'].replace('_','-')}}}" if paper else dn
+                parts.append(f"{dl} ({_d['note']}{'' if _d['verified'] else '; presumed, not read off the basis'})")
+            rows_.append(f"| {first} | `{_rid}` | {_r['status']} | " + ("; ".join(parts) or "no other row") + " |")
+        return "\n".join(rows_)
+
+    _DEP_SLUGS[:] = ["row-"+r.replace("_","-") for r in _dep_rids]
+    dep_ledger_md = _ledger(False)
+    dep_ledger_paper = _ledger(True)
     plb = pl["binding"]
     binding_band_rows.append(
         f"| Pauli-ladder variant: $B_{{\\mathrm{{pred}}}}$ minus the two-species ladder energy at $d = 8\\varepsilon_F/(3A)$ "
@@ -1304,6 +1346,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
     mu_G_mu = _m(mmw["G_required_mu"])
     mu_G_A = _m(mmw["G_required_gA"])
+    mmw_gap = _m(mmw["shared_G_gap_rel"])
+    ga_shared = _m(mmw["G_qcg"]) * (ga_pred * 3 / 5)
+    ga_shared_rel = (ga_shared - ga_exp) / ga_exp
+    ga_shared_pull = (ga_shared - ga_exp) / ga_unc
+    ga_shared_lam_rel = (ga_shared - ga_lam) / ga_lam
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
@@ -1315,6 +1362,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"this scheme assignment is a Reading. Against PDG $\\lambda = {_fmt_fixed(ga_lam, 4)} \\pm {_fmt_fixed(ga_lam_unc, 4)}$, which includes "
             f"$\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} \\in [1.4, 2.6]\\,\\%$ (Cirigliano et al. 2022), it is `{_fmt_rel_human(ga_lam_rel)}`, "
             f"`{_fmt_fixed(ga_lam_pull, 1, signed=True)}σ` |"
+        ),
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$, shared-$G$ form | "
+            f"$G(q_0)\\,[3]_{{q_0}}/[2]_{{q_0}}^2$, $G = 3 - 4/[3]_{{q_0}}$ (the magnetic row's $G$ in place of $5/3$) | "
+            f"`{_fmt_fixed(ga_shared, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
+            f"`{_fmt_rel_human(ga_shared_rel)}` | `{_fmt_ppq(ga_shared_rel)}` | `{_fmt_fixed(ga_shared_pull, 1, signed=True)}σ` | "
+            f"{_st('g_a_shared_g')}: on `SharedGWithinLargeNcBand` (`QOU.StandardModel.NucleonMagneticMoment`, no instance). "
+            f"Shown beside the $5/3$ row, not instead of it: the two forms of $G$ differ by "
+            f"`{_fmt_rel_human(mmw_gap)}` in the needed $G$, inside the large-$N_c$ relative band $1/N_c^2$, so neither is selected by accuracy. "
+            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $|V_{{us}}|$; this form does not |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
@@ -2123,6 +2180,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
         "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_md,
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
@@ -2217,6 +2275,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
                 cell += " on " + ", ".join(links)
             if r.get("conjecture_missing"):
                 cell += " (hypothesis not yet stated as a conjecture)" if not links else " and an unstated hypothesis"
+        dnames = _dep_names(rid or "", lambda r_, n: f":refterm[{n}]{{#row-{r_.replace('_','-')}}}")
+        if dnames:
+            cell += "; depends on rows " + ", ".join(dnames)
         return cell
 
     def _agree(rid: str | None, pull: Any) -> str:
@@ -2359,6 +2420,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_paper,
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
         "BINDING_MEAN_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
@@ -2450,8 +2512,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     return rendered, dashboard, errors
 
 
+_DEP_SLUGS: list[str] = []  # glossary slugs row-<id>, set by render_all (the dashboard defines them)
+
+
 def dashboard_manifest() -> str:
-    """The `.ts` manifest of the dashboard block (fixed; written alongside the `.md`)."""
+    """The `.ts` manifest of the dashboard block (written alongside the `.md`)."""
+    defs = "".join(f'    "{x}",\n' for x in _DEP_SLUGS)
     return (
         'import { prose } from "../../schema/builders";\n'
         "\n"
@@ -2465,6 +2531,7 @@ def dashboard_manifest() -> str:
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
         '  uses: ["rem:glossary-estimate-status"],\n'
+        "  defines: [\n" + defs + "  ],\n"
         "});\n"
     )
 

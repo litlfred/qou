@@ -37,7 +37,7 @@ Reference: L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., GTM 8
 Corollary 5.14 and §5.2.
 -/
 
-namespace QOU.Infra.Kummer
+namespace Kummer
 
 open Finset
 
@@ -200,7 +200,7 @@ theorem zetaReg_7_6 : zetaReg 7 6 = 2801/42 := by
 
 /-! ## The first level, for every prime -/
 
-open QOU.Infra.VonStaudt in
+open VonStaudt in
 /-- `‖a − b‖_p ≤ 1/p` gives `a ≡ b (mod p)` in the sense of `CongrModPow`. -/
 theorem congrModPow_one_of_padicNorm_le {p : ℕ} [hp : Fact p.Prime] {a b : ℚ}
     (h : padicNorm p (a - b) ≤ (p : ℚ)⁻¹) : CongrModPow p 1 a b := by
@@ -215,7 +215,7 @@ theorem congrModPow_one_of_padicNorm_le {p : ℕ} [hp : Fact p.Prime] {a b : ℚ
     hy]
   field_simp
 
-open QOU.Infra.VonStaudt in
+open VonStaudt in
 /-- The regularised values are `p`-adically close along `k, k + t(p − 1)` (`p ≥ 5`, `p ∤ k, k'`). -/
 theorem padicNorm_zetaReg_sub_le {p : ℕ} [hp : Fact p.Prime] (hp5 : 5 ≤ p) (k t : ℕ)
     (hk2 : 2 ≤ k) (hke : Even k) (hk : ¬ (p - 1) ∣ k) (hpk : ¬ p ∣ k)
@@ -292,4 +292,4 @@ theorem kummerCongruence_level_one (p : ℕ) [Fact p.Prime] :
   simp only [Nat.sub_self, pow_zero, mul_one] at hkk
   exact kummer_mod_p hk2 hk'2 hke hk'e hk hpk hpk' hkk
 
-end QOU.Infra.Kummer
+end Kummer

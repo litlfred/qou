@@ -1,4 +1,4 @@
-import QOU.MassTheory.HadronicMass
+import QOU.Transcendental.MassTheory.HadronicMassData
 
 
 /-!

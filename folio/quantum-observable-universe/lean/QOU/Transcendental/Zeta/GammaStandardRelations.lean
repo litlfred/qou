@@ -1,5 +1,6 @@
 import MathlibExt.GammaRationalRelations
 import QOU.Transcendental.Zeta.GammaMultiplication
+import QOU.Core.AlgebraicNatCastCpowRat
 import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.RingTheory.Algebraic.Integral
 
@@ -147,16 +148,6 @@ theorem prod_sum_single (b : ℕ → ℚ) (m : ℕ) (hb : ∀ k < m, Gamma (b k 
         rw [Finsupp.support_single_subset hx |> Finset.mem_singleton.mp]
         exact hb k (by have := Finset.mem_range.mp hk; omega)
       · rw [Finsupp.support_single_subset h |> Finset.mem_singleton.mp]; exact hb m (by omega)
-
-/-- `r^q` is algebraic for `r ∈ ℕ`, `q ∈ ℚ`. -/
-theorem isAlgebraic_natCast_cpow_rat (r : ℕ) (q : ℚ) : IsAlgebraic ℚ ((r : ℂ) ^ (q : ℂ)) := by
-  refine IsAlgebraic.of_pow (n := q.den) q.pos ?_
-  rw [← cpow_nat_mul, show (q.den : ℂ) * q = (q.num : ℤ) by
-    have h := Rat.mul_den_eq_num q
-    have h' : ((q : ℂ) * (q.den : ℂ)) = (q.num : ℂ) := by exact_mod_cast h
-    rw [mul_comm]; exact h', cpow_intCast]
-  have : ((r : ℂ) ^ q.num) = algebraMap ℚ ℂ ((r : ℚ) ^ q.num) := by simp
-  rw [this]; exact isAlgebraic_algebraMap _
 
 /-- The multiplication relation evaluates to `2^{(n−1)/2} n^{1/2 − na}`. -/
 theorem gammaMonomialValue_multiplicationRel {n : ℕ} (hn : 1 ≤ n) {a : ℚ}

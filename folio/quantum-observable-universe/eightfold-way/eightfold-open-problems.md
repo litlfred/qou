@@ -17,7 +17,7 @@ the list cannot silently break the pointers.
 | Quantum Schur–Weyl duality $\mathcal{U}_q(\mathfrak{gl}_N) \leftrightarrow H_n(q)$ | standard, [Jimbo's theorem](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}; of the duality only its row-cap consequence is proved | [Schur–Weyl](#prop:schur-weyl-eightfold) |
 | $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$; $\dim \mathrm{Sym}^3(W_3^*) = \binom{5}{3} = 10$; quantum $[3]_q^3 = (q^2 + q^{-2})[5]_q + 2[2]_q[4]_q + 1$; weight tables | traceless/scalar vector-space split, polynomial-module dimension $10 \neq 4$, and generic-$q$ quantum dimension balance **proved**; $\mathrm{SU}(3)_{\mathrm{f}}$ equivariance and applicability **conditional on $N = 3$** | [meson octet](#prop:meson-octet-decomposition), [decuplet](#prop:borromean-decuplet) |
 | $N = 2$ cannot host the eightfold-way decomposition | **standard**, with a proved *arithmetic* instance: $\dim V_{(1^3)}$ is taken to be $\binom{N}{3}$, and $\binom{N}{3} = 0 \iff N < 3$ is proved. For the singlet channel the row cap is now **proved on the actual module**: the alternating part of $(\mathbb{Q}^N)^{\otimes 3}$ is zero if and only if $N < 3$ (pigeonhole one way, a determinant witness the other), with no hook-content formula. The general row cap $\ell(\lambda) \le N$ and the hook-content dimensions of the other channels stay cited, and the $q$-deformed statement rests on the cited flatness, as in the $q$-deformation row | [Schur–Weyl](#prop:schur-weyl-eightfold) |
-| $\dim V = N = 3$ for the flavour fundamental | **postulated**: the framework supplies $\dim V = 2$ and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
+| $\dim V = N = 3$ for the rank-three fundamental $W$ (colour triple since the 2026-12-05 ruling) | **postulated**: the framework supplies $\dim V = 2$ and no $q$ raises the row cap, so $N = 3$ enters as the axiom datum $W$ of [the flavoured definition](#def:flavoured-quantum-observable-universe) ($\Lambda^3 W \cong \mathbf{1}$, $W$ not self-dual). The *obstruction* is proved; a *construction* of $W$ from the :refterm[aether]{#aether} is still missing | item *The $N = 3$ problem* |
 | No object of the single-fibre category reaches $\dim W = 3$ through the $\mathrm{Sym}^2$ gate | **proved**, and at *object* level rather than only for irreducible summands: the Frobenius--Schur count forces a passing $W$ to be a sum of pairwise *distinct* even-dimensional irreps, so $\dim W$ is even, and $3$ is odd | item *The $N = 3$ problem* |
 | Inequivalent fibre functors of the single-fibre category | **standard** \cite{bichon2003}: they exist at every dimension $n \ge 2$ and are real at $q_0$; and **proved** that none of them supplies a one-dimensional summand of $V^{\otimes 3}$ --- the spin-$0$ object is absent by Clebsch--Gordan parity, so the fusion rules, which every fibre functor preserves, exclude $\mathbf{10} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{1}$ at every $n$ | item *The $N = 3$ problem* |
 | Writhe-to-isospin map $w \mapsto I_3$ on the nucleon doublet | derived, scale-free, no fitted parameters, for the writhe of the inter-nucleon arc; the nucleon braid word has writhe $0$ for both nucleons | [flavour charges](#rem:flavor-charge-assignments) |
@@ -36,7 +36,7 @@ the list cannot silently break the pointers.
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
 | Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, and at $N_c = 3$ the colour singlet is unique up to scale (**proved**). **Open**: deriving either input from the braid structure; the Cauchy pairing of spin $3/2$ with the decuplet stays cited | item *Spin--flavour--colour selection rule* |
 | Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation | item *Truncation mechanism* |
-| Three generations | **reduced to one labelled premise**: if a lepton $T(2,n)$ must bound its minimal Seifert surface inside $\Sigma_4$ along an *essential* curve, the admissible windings are exactly $n \in \{3,5,7\}$, $g(\Sigma_4) - 1 = 3$ of them; the same criterion removes $n = 1$ and $n = 9$ (**proved** downstream of the cited curve classification). **Open**: deriving the essentiality premise; and the count is of *sided* curves, since up to the complement involution $k \mapsto 4-k$ there are $2$ types | item *Three generations* |
+| Three generations | **superseded as the generation assignment** (owner ruling 2026-12-05, [named choice](#sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is [proved on that ladder](#prop:three-generations-even-ladder) (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
 
 The chapter cannot do without **$N = 3$**: the meson octet, the baryon
 multiplets, and every quark row of the dictionary are conditional on a
@@ -60,8 +60,8 @@ Gell-Mann--Nishijima relation.
    (the alternating channel
    $\binom{N}{3}$ vanishes iff $N < 3$, and the decuplet dimension forces
    $N = 3$) --- so the obstruction is settled and only the construction is
-   missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the flavour fundamental is
-   *postulated* as the axiom datum $W$ of
+   missing.  In [the flavoured definition](#def:flavoured-quantum-observable-universe), the rank-three fundamental is
+   *postulated* as the axiom datum $W$ (read as the colour triple since 2026-12-05; flavour is derived) of
    [the flavoured definition](#def:flavoured-quantum-observable-universe), with
    condition (iii) kept for $V$; results that use $W$ are consequences of the
    extended axioms, not derivations from the original ones.  *Open:* construct a
@@ -302,6 +302,10 @@ Gell-Mann--Nishijima relation.
    root of unity from QOU axioms exists.
 
 6. **Three generations.**
+   *Superseded as the generation assignment by the even lepton ladder
+   $T(2,2g)$ (named choice N5; owner ruling 2026-12-05); the odd-winding
+   reduction below is kept as the record of the earlier route, and former
+   N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
    generation-independent.  Why there are exactly three generations
    of fermions is a separate open problem (T6), not addressed here.

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T11:31:30.948748+00:00",
-  "commitSha": "9ab37cedc7633bcbece16e5a53879f72cadbb82a",
+  "computedAt": "2026-12-05T14:49:17.858520+00:00",
+  "commitSha": "f029f5eea780013d02c2d0ade65304e06de7cb45",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "13fed9c95810",
-  "scriptCommitSha": "ea6f3b29cbb558911510297ce57a3367414060f8",
+  "scriptHash": "f10b73d46259",
+  "scriptCommitSha": "b6a420cccebfee00263e6c9e6bc8c998dcef9ffb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -97,7 +97,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "CAL-1 anchor",
-        "gloss": "calibration input 1"
+        "gloss": "calibration input 1",
+        "name": "electron mass"
       },
       "m_p": {
         "status": "Calibration",
@@ -105,7 +106,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "CAL-2 numerical anchor",
-        "gloss": "q0 pin; not scored"
+        "gloss": "q0 pin; not scored",
+        "name": "proton-to-electron mass ratio"
       },
       "m_pi": {
         "status": "Calibration",
@@ -113,7 +115,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/calibration",
         "basis": "skills/local/calibration-and-fitting.md",
         "basis_excerpt": "m_π (PDG)",
-        "gloss": "CAL-3 proxy; calibration input 3"
+        "gloss": "CAL-3 proxy; calibration input 3",
+        "name": "charged-pion mass"
       },
       "m_mu": {
         "status": "Conditional",
@@ -129,7 +132,15 @@
             "lean_ref": "qou:QOU.MassTheory.MuonRelation.MuonLeptonRelation",
             "title": "Lepton relation for the muon mass"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "the proton calibration fixes the base point q0"
+          }
+        ],
+        "name": "muon mass"
       },
       "m_tau_over_m_e": {
         "status": "Derived",
@@ -137,7 +148,20 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
         "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
-        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"
+        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
+        "depends_on": [
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "welded to the electron mass"
+          },
+          {
+            "row": "m_mu",
+            "verified": true,
+            "note": "welded to the model muon mass"
+          }
+        ],
+        "name": "tau-to-electron mass ratio"
       },
       "mk_over_mpi": {
         "status": "Selected",
@@ -145,7 +169,8 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived from meson braid words"
+        "gloss": "pair (3,4) and EM addend form are selected; channel premise (V2 x Sym2 W3*) not derived from meson braid words",
+        "name": "kaon-to-pion mass ratio"
       },
       "m_k": {
         "status": "Selected",
@@ -153,7 +178,20 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the m_K/m_pi error; inherits the selection"
+        "gloss": "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the m_K/m_pi error; inherits the selection",
+        "depends_on": [
+          {
+            "row": "mk_over_mpi",
+            "verified": true,
+            "note": "kaon mass is the kaon-to-pion ratio times the pion mass"
+          },
+          {
+            "row": "m_pi",
+            "verified": true,
+            "note": "the pion mass is the multiplier"
+          }
+        ],
+        "name": "charged-kaon mass"
       },
       "m_n": {
         "status": "Conditional",
@@ -170,7 +208,25 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "proton mass plus electron mass plus the beta-decay Q-value"
+          },
+          {
+            "row": "m_e",
+            "verified": true,
+            "note": "proton mass plus electron mass plus the beta-decay Q-value"
+          },
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "inherits the conditional beta-decay Q-value"
+          }
+        ],
+        "name": "neutron mass"
       },
       "delta_m_np": {
         "status": "Conditional",
@@ -187,7 +243,15 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "depends_on": [
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "inherits the conditional beta-decay Q-value"
+          }
+        ],
+        "name": "neutron-proton mass difference"
       },
       "ka_rows": {
         "status": "Selected",
@@ -271,7 +335,15 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding minus the ladder energy"
+          }
+        ],
+        "name": "binding with Pauli ladder"
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -299,7 +371,15 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "binding_pauli_ladder",
+            "verified": true,
+            "note": "composite Q-value computed on the Pauli-ladder binding"
+          }
+        ],
+        "name": "beta-decay Q-values with Pauli ladder"
       },
       "q_beta_pauli_pairing": {
         "status": "Conditional",
@@ -333,7 +413,15 @@
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "q_beta_pauli_ladder",
+            "verified": true,
+            "note": "adds one isospin-one pair bonus to the Pauli-ladder composite"
+          }
+        ],
+        "name": "beta-decay Q-values with Pauli ladder and pairing"
       },
       "binding_w6_fundamental_port": {
         "status": "Unclassified",
@@ -419,7 +507,8 @@
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
-        ]
+        ],
+        "name": "3D tetrahedral production binding"
       },
       "nuclear_rest_mass_3d": {
         "status": "Conditional",
@@ -447,7 +536,25 @@
             "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
             "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": true,
+            "note": "Z proton masses plus N neutron masses minus the 3D binding"
+          },
+          {
+            "row": "m_n",
+            "verified": true,
+            "note": "Z proton masses plus N neutron masses minus the 3D binding"
+          },
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": false,
+            "note": "the 3D binding is presumed to be this row; the basis does not name it"
+          }
+        ],
+        "name": "nuclear rest masses"
       },
       "charge_Q": {
         "status": "Derived",
@@ -471,7 +578,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "one-loop truncation of Form C"
+          }
+        ],
+        "name": "fine-structure constant, Form B"
       },
       "alpha_form_c": {
         "status": "Conditional",
@@ -487,7 +602,8 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "name": "fine-structure constant, Form C"
       },
       "alpha_seifert": {
         "status": "Unclassified",
@@ -519,7 +635,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_b",
+            "verified": true,
+            "note": "uses the Form B alpha"
+          }
+        ],
+        "name": "Rydberg energy, Form B"
       },
       "rydberg_form_c": {
         "status": "Conditional",
@@ -535,7 +659,15 @@
             "lean_ref": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
             "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_c",
+            "verified": true,
+            "note": "uses the Form C alpha"
+          }
+        ],
+        "name": "Rydberg energy, Form C"
       },
       "coulomb_3h_3he": {
         "status": "Unclassified",
@@ -559,7 +691,8 @@
             "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
             "title": "Watson–FCC Thomson ground state with the annular blob"
           }
-        ]
+        ],
+        "name": "helium-3 to tritium Coulomb split"
       },
       "mirror_coulomb": {
         "status": "Unclassified",
@@ -656,7 +789,8 @@
             "title": "C3: the β-decay energy scale"
           }
         ],
-        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements"
+        "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+        "name": "neutron beta-decay Q-value"
       },
       "q_beta_nine_strand": {
         "status": "Conditional",
@@ -714,7 +848,20 @@
             "lean_ref": "qou:QOU.Nuclear.NineStrandConditionalDischarge.StrongChargeSymmetryK3",
             "title": "Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "q_beta_free_neutron",
+            "verified": true,
+            "note": "tritium Q-value is the neutron Q-value minus a Coulomb term"
+          },
+          {
+            "row": "coulomb_3h_3he_watson_fcc",
+            "verified": false,
+            "note": "the Coulomb term is presumed to be this row; the basis does not name it"
+          }
+        ],
+        "name": "tritium beta-decay Q-value"
       },
       "v_weak": {
         "status": "Conditional",
@@ -730,7 +877,15 @@
             "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
             "title": "The electroweak scale is the Bring–Schwinger fixed point"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "m_p",
+            "verified": false,
+            "note": "the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it"
+          }
+        ],
+        "name": "electroweak scale"
       },
       "g_a_zero": {
         "status": "Conditional",
@@ -745,6 +900,23 @@
             "md": "folio/quantum-observable-universe/observations/weak-axial-cabibbo-cayley.md",
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
+          }
+        ],
+        "name": "nucleon axial coupling"
+      },
+      "g_a_shared_g": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "basis_excerpt": "class SharedGWithinLargeNcBand",
+        "gloss": "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, conditional on SharedGWithinLargeNcBand (no instance): the two G's agree within the large-N_c relative band 1/N_c^2",
+        "conjectures": [
+          {
+            "label": "conj:shared-g-within-large-nc-band",
+            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
+            "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
           }
         ]
       },
@@ -762,7 +934,15 @@
             "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedSpinIsospinElement",
             "title": "One spin-isospin element for the magnetic and axial channels"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "shares the coupling G with the axial coupling"
+          }
+        ],
+        "name": "proton-to-neutron moment ratio"
       },
       "v_ud_cayley": {
         "status": "Conditional",
@@ -778,7 +958,8 @@
             "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           }
-        ]
+        ],
+        "name": "Cabibbo matrix element"
       },
       "gamma_p_kms": {
         "status": "Conditional",
@@ -822,7 +1003,25 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ],
+        "name": "neutron lifetime, bare phase space"
       },
       "tau_n_coulomb": {
         "status": "Conditional",
@@ -850,7 +1049,25 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "v_weak",
+            "verified": true,
+            "note": "Fermi constant from the Bring-Schwinger fixed point"
+          },
+          {
+            "row": "g_a_zero",
+            "verified": true,
+            "note": "axial coupling at the base point"
+          },
+          {
+            "row": "v_ud_cayley",
+            "verified": true,
+            "note": "Cabibbo matrix element at the base point"
+          }
+        ],
+        "name": "neutron lifetime, Coulomb phase space"
       },
       "tau_n_outer": {
         "status": "Conditional",
@@ -884,7 +1101,20 @@
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
             "title": "Outer radiative dressing of the neutron-decay electron"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "tau_n_coulomb",
+            "verified": true,
+            "note": "the Coulomb-phase-space lifetime divided by the outer correction"
+          },
+          {
+            "row": "alpha_form_b",
+            "verified": false,
+            "note": "the basis says 'the model alpha' without naming the form"
+          }
+        ],
+        "name": "neutron lifetime with outer correction"
       },
       "bbn_mass5_gap": {
         "status": "Derived",
@@ -1002,7 +1232,15 @@
             "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
             "title": "The α-cluster formation probability is one"
           }
-        ]
+        ],
+        "depends_on": [
+          {
+            "row": "alpha_form_b",
+            "verified": true,
+            "note": "uses the Form B fine-structure constant"
+          }
+        ],
+        "name": "beryllium-8 width"
       },
       "network_cycle_rank_jump": {
         "status": "Derived",
@@ -1033,7 +1271,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 34,
+      "Conditional": 35,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
