@@ -67,3 +67,22 @@ lam = mp.log(q0)
 for k in (2, 3, 4):
     print(f"N12: k={k} T(2,{2*k}) genus {k-1}  bar-odd fraction tanh(2k lambda) =",
           mp.nstr(mp.tanh(2 * k * lam), 15))
+
+# ---- transfer check (N15): the same closure argument on V_{2j}, any spin j -----------------
+for twoj in (1, 2, 3, 4, 5, 6, 7):
+    d = twoj + 1
+    ms = [sp.Rational(twoj, 2) - i for i in range(d)]
+    c = [(-1) ** (twoj // 2 * 0 + i) * q ** (-m) for i, m in enumerate(ms)]   # c_m = (-1)^{j-m} q^{-m}
+    Xj = sp.zeros(d, d)
+    for i in range(d):
+        Xj[i, d - 1 - i] = c[i]
+    bs = sp.symbols(f'b0:{d*d}')
+    B = sp.Matrix(d, d, bs)
+    Mj = (Xj * B * Xj.T).applyfunc(sp.simplify)
+    eqs = [Mj[i, k] for i in range(d) for k in range(d) if i != k] + [Mj[i, i] - Mj[0, 0] for i in range(1, d)]
+    sol = sp.solve(eqs, list(bs), dict=True)[0]
+    diag = [sp.simplify(sol.get(bs[i * d + i], bs[i * d + i]) / sol.get(bs[0], bs[0])) for i in range(d)]
+    expect = [sp.simplify(q ** (-2 * m) / q ** (-2 * ms[0])) for m in ms]
+    expect = [sp.simplify(q ** (2 * (ms[0] - m)) ) for m in ms]
+    ok = all(sp.simplify(a - b) == 0 for a, b in zip(diag, expect))
+    print(f"transfer: dim V = {d}: closure forces A propto q^(-2m) (quantum trace): {ok}")
