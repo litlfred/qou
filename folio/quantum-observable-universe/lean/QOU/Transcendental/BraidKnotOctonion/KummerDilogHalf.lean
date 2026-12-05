@@ -96,7 +96,7 @@ import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 namespace QOU.Knot.Kummer
 
-open Real Complex QOU.Archimedean
+open Real Complex QOU.Archimedean _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-! ### A constancy helper on an open interval -/
 

@@ -47,6 +47,8 @@ not here.
   factor `1/(1−ℏ_q²)` is canonical by ruling, its series open (bean `qou-y3bm`).
 -/
 
+noncomputable section
+
 namespace QOU.QBeta.QBetaErrorBudget
 
 open QOU.QBeta.FlavourWeightSplit

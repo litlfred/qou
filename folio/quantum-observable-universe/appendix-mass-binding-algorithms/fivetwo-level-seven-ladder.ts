@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:fivetwo-level-seven-ladder",
   lean: {
-    ref: "qou:QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators",
+    ref: "qou:FiveTwoLevelSevenLadder.sum_of_numerators",
     validation: "not_checked",
   },
   title:
@@ -23,7 +23,7 @@ export default proposition({
       date: "2026-08-19",
       body:
         "**Proved sorry-free** over a generic `CommRing` — Lean " +
-        "`QOU.QBeta.FiveTwoLevelSevenLadder.sum_of_numerators`, with " +
+        "`FiveTwoLevelSevenLadder.sum_of_numerators`, with " +
         "`numerators_of_five_term` supplying the three numerators " +
         "individually and `numerators_original_form` restating them. `L` is " +
         "an **abstract** function and the reflection identities are explicit " +

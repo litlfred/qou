@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Efficient method for quantum number projection and its application to tetrahedral nuclear states",
+    "version": "arXiv v1",
+    "document_number": "arXiv:1301.3278",
+    "date": "2013",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/1301.3278v1.pdf",
+    "sha256": "bfc6be37ed8e5ac7e93b8c8032dd077851162cb17329aa9bd29ac30cbd8073eb",
+    "bytes": 181495,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/1301.3278v1.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/1301.3278"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export default proposition({
     "nakayama",
     "hecke-algebra",
   ],
-  lean: { ref: "qou:QOU.MassTheory.CategoricalMassMarkov",
+  lean: { ref: "qou:QOU.SchurWeyl.MarkovQuotientCounit.singleLevelMass",
     validation: "not_checked",
   },
   computation: {
@@ -24,7 +24,7 @@ export default proposition({
     requires: ["pyhecke"],
   },
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalMassMarkov is a structure holding an additive endomorphism and a family of sections, with additivity and orbit lemmas only; the equality of single-level categorical mass with |∫_A ρ(β_K)| is not formalised." },
+    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration CategoricalMassMarkov is a structure holding an additive endomorphism and a family of sections, with additivity and orbit lemmas only; the equality of single-level categorical mass with |∫_A ρ(β_K)| is not formalised there. Since 2026-12-04 the lean.ref points at singleLevelMass (BraidKnotOctonion/MarkovQuotientCounit.lean), which states the mass as a definition; no_algHom_eq_quotTrace excludes the former hypothesis ∫_A = ε for a bialgebra counit. Relating ρ(β) on the braid-group carrier to the Hecke carrier there is open." },
     {
       kind: "note",
       body:

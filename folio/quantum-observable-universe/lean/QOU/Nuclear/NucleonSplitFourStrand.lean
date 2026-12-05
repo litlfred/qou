@@ -44,6 +44,8 @@ Sector traces are lepton-coloured traces: invariant under `B₃` conjugation of 
 The identity `L = Δ₄²Δ₃⁻²` is checked in the probe on the block, not proved here.
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.NucleonSplitFourStrand
 
 open Matrix

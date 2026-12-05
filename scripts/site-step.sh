@@ -382,8 +382,13 @@ python-api)
   # on the same hub (issue #11252).
   python3 -c "import pdoc" >/dev/null 2>&1 || python3 -m pip install --quiet pdoc
   python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # Source-link chips on the pages (issue #11069), from the lean-ref check's report.
+  LRC="${TMPDIR:-/tmp}/qou-python-lean-ref-check.json"
+  python3 -I scripts/lean-ref-check.py --out "$LRC" >/dev/null \
+    || echo "::warning::site-step python-api: lean-ref-check failed; the pages have no source-link chips"
   python3 scripts/build-python-api-site.py --out "$DIR/en/python-api" \
     --hub-json "${TMPDIR:-/tmp}/qou-python-api-hub.json" \
+    $( [ -f "$LRC" ] && printf -- '--lean-refs %s --lean-site %s' "$LRC" "$DIR/en/lean" ) \
     || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
   ;;
 repo-files)

@@ -1019,7 +1019,7 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
             (
                 "$\\mathfrak{p}$ (proton, $\\mathcal{L}_1$)",
                 "Borromean $(\\sigma_0\\sigma_1^{-1})^3 \\in B_3$ ($\\mathrm{uud}$)",
-                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P)*",
+                "$m_e\\bigl[2(\\mathrm{Vol}(4_1)/\\hbar_{q_0}^2)F_{\\mathrm{Bor}}(q_0) - 12\\bigr]$; *Calibration Pin (Arm P); offset $12$ fitted*",
                 _pred_cell("atlas_m_p_MeV", "m_p_MeV", "MeV"),
                 "$938.27208943 \\pm 2.9 \\times 10^{-7}\\;\\mathrm{MeV}$ ([codata2022](#cite:codata2022))",
                 _pull_cell("m_p_MeV"),
