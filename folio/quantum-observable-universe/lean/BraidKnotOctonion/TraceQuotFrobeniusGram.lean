@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import BraidKnotOctonion.TraceQuotGeneric
 import MathlibExt.WeightedTraceGram
 import MathlibExt.WeightedTraceCasimir
+import BraidKnotOctonion.JimboKernelGeneric
 
 /-!
 # The Markov Frobenius form on `H_n(q)/rad` is a weighted block trace with invertible Gram
@@ -66,7 +67,7 @@ namespace QOU.SchurWeyl.TraceQuotFrobeniusGram
 open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.TraceQuotGeneric
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
-open MathlibExt
+open _root_.MathlibExt
 
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -367,5 +368,63 @@ theorem quotTrace_braidWord_mul_quotDualUnit {q : K} (hq0 : q ≠ 0)
       = seminormalRep q hq0 hq2 n (partitionShape_card_succ lam.1)
           (braidWord hq0 n w : Hecke K q q⁻¹ n) a b := by
   rw [quotTrace_mul_quotDualUnit, traceQuotEquiv_coe, twoRowProduct_apply]
+
+/-! ## Transport to Temperley–Lieb
+
+`JimboKernelGeneric.tlTraceQuotEquiv` identifies `TL_{n+1}(q + q⁻¹)` with `H_{n+1}(q)/rad`
+(`e_i ↦ π(q − σ_i)`), and `ker(Jimbo) = rad`. So the Frobenius data above live on the
+Temperley–Lieb algebra itself, with the descended Ocneanu trace as its trace. -/
+
+section TemperleyLieb
+
+open QOU.SchurWeyl.JimboKernelGeneric QOU.MathlibExt.TemperleyLieb
+
+/-- **The descended Ocneanu trace on `TL_{n+1}(q + q⁻¹)`.** -/
+noncomputable def tlTrace {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x : TLFin K (q + q⁻¹) n) : K :=
+  quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) (tlTraceQuotEquiv hq0 hq2 n x)
+
+/-- On `TL`, the trace is symmetric. -/
+theorem tlTrace_comm {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x y : TLFin K (q + q⁻¹) n) :
+    tlTrace hq0 hq2 n (x * y) = tlTrace hq0 hq2 n (y * x) := by
+  simp only [tlTrace, map_mul]
+  exact quotTrace_comm hq0 hq2 n _ _
+
+/-- **On `TL_{n+1}(q + q⁻¹)` the trace form is non-degenerate**: a nonzero `x` has some `y`
+with `tr(x y) ≠ 0`. -/
+theorem tl_pairing_nondegenerate {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x : TLFin K (q + q⁻¹) n) (hx : x ≠ 0) :
+    ∃ y, tlTrace hq0 hq2 n (x * y) ≠ 0 := by
+  have hx' : tlTraceQuotEquiv hq0 hq2 n x ≠ 0 := by
+    rwa [ne_eq, map_eq_zero_iff _ (tlTraceQuotEquiv hq0 hq2 n).injective]
+  obtain ⟨y, hy⟩ := quot_pairing_nondegenerate (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+    _ hx'
+  refine ⟨(tlTraceQuotEquiv hq0 hq2 n).symm y, ?_⟩
+  rwa [tlTrace, map_mul, AlgEquiv.apply_symm_apply]
+
+/-- **The handle element of `(TL_{n+1}, tr)`.** -/
+noncomputable def tlHandle {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) : TLFin K (q + q⁻¹) n :=
+  (tlTraceQuotEquiv hq0 hq2 n).symm (quotHandle hq0 hq2 n)
+
+/-- **`(TL_{n+1}(q + q⁻¹), tr)` is separable**: its handle element is central and a unit. -/
+theorem tlHandle_central_isUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    (∀ x, tlHandle hq0 hq2 n * x = x * tlHandle hq0 hq2 n) ∧ IsUnit (tlHandle hq0 hq2 n) := by
+  refine ⟨fun x => ?_, (isUnit_quotHandle hq0 hq2 n).map _⟩
+  apply (tlTraceQuotEquiv hq0 hq2 n).injective
+  simp only [tlHandle, map_mul, AlgEquiv.apply_symm_apply]
+  exact quotHandle_mul_comm hq0 hq2 n _
+
+/-- **Genus sums on `TL_{n+1}`**: `tr(h^g) = Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ / y_λ)^g`. -/
+theorem tlTrace_tlHandle_pow {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (g : ℕ) :
+    tlTrace hq0 hq2 n (tlHandle hq0 hq2 n ^ g)
+      = ∑ lam : TwoRowIdx n, twoRowWeight q n lam * (Fintype.card (TwoRowSYT n lam) : K)
+          * ((Fintype.card (TwoRowSYT n lam) : K) * (twoRowWeight q n lam)⁻¹) ^ g := by
+  rw [tlTrace, tlHandle, map_pow, AlgEquiv.apply_symm_apply, quotTrace_quotHandle_pow]
+
+end TemperleyLieb
 
 end QOU.SchurWeyl.TraceQuotFrobeniusGram
