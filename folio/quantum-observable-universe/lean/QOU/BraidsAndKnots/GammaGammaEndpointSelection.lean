@@ -45,9 +45,9 @@ imports.
    * Central full-twist invariance `reading3Confined_fullTwist_append_iff` and proof that the
      superseded one-component `T(2,5)` word `(σ₀σ₁)²σ₁σ₀ = Δ₃²·V` is unconfined at every `q > 0`
      (`oldT25MesonWord_not_reading3Confined`, `oldT25MesonWord_not_endpoint`).
-   * Electron/positron zero-character boundary `electron_onZeroBoundary_markov` and
-     `positron_onZeroBoundary_markov` (`χ_{(2,1)}(Δ₃^{±1}) = 0` for all `q ≠ 0`), neutral-pair
-     two-photon identity `electron_positron_eq_two_photon_all_blocks`, and Markov-stabilised
+   * Electron / time-reversed electron zero-character boundary `electron_onZeroBoundary_markov` and
+     `electronTimeReversed_onZeroBoundary_markov` (`χ_{(2,1)}(Δ₃^{±1}) = 0` for all `q ≠ 0`), neutral-pair
+     two-photon identity `electron_electronTimeReversed_eq_two_photon_all_blocks`, and Markov-stabilised
      Hopf meson confinement `hopfStabilisedPos_onZeroBoundary_markov` and
      `hopfStabilisedNeg_strictlyInterior_markov`.
 
@@ -241,48 +241,52 @@ end HopfMesonAlgebra
 
 section HopfMesonField
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-/-- Over a field with `1 + h² ≠ 0`, `𝔐_-` is `(1 + h²)` times the conjugate two-strand photon
-`γ(-h/(1 + h²), 0, 0)`. -/
-theorem hopfMesonNeg_eq_scaled_photon (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    hopfMesonNeg q q⁻¹ σ₀ =
-      (1 + stepTwo q q⁻¹ ^ 2) •
-        twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) := by
+/-- With `1 + h²` a unit (`h = stepTwo q qinv`), `𝔐_-` is `(1 + h²)` times the conjugate
+two-strand photon `γ(-h/(1 + h²), 0, 0)`, where `/` is `Ring.inverse`. -/
+theorem hopfMesonNeg_eq_scaled_photon (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    hopfMesonNeg q qinv σ₀ =
+      (1 + stepTwo q qinv ^ 2) •
+        twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) := by
   rw [twoStrandPhoton_eq, hopfMesonNeg, smul_add, smul_smul]
-  have hcancel : (1 + stepTwo q q⁻¹ ^ 2) * (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) =
-      -stepTwo q q⁻¹ := mul_div_cancel₀ (-stepTwo q q⁻¹) h1
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hcancel : (1 + stepTwo q qinv ^ 2) *
+      (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) = -stepTwo q qinv := by
+    linear_combination (-stepTwo q qinv) * hI
   rw [hcancel, neg_smul, sub_eq_add_neg]
 
 /-- Exact two-photon neutral-channel identity: the non-bare conjugate pair
 `γ(h, 0, 0)` and `γ(-h/(1 + h²), 0, 0)` multiplies to `(1 + h²)⁻¹·1` and hence scales to
 the neutral Hopf meson superposition `𝔐_+ + 𝔐_- = (2 + h²)·1`. -/
-theorem twoStrandPhoton_conjugate_pair_mul (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (hσ₀ : σ₀ * σ₀ = stepTwo q q⁻¹ • σ₀ + 1)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    twoStrandPhoton σ₀ σ₁ (stepTwo q q⁻¹) *
-        twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2)) =
-      (1 + stepTwo q q⁻¹ ^ 2)⁻¹ • (1 : A) := by
-  rw [twoStrandPhoton_mul q q⁻¹ σ₀ σ₁ hσ₀]
-  generalize stepTwo q q⁻¹ = h at h1 ⊢
-  have hc1 : 1 + h * (-h / (1 + h ^ 2)) = (1 + h ^ 2)⁻¹ := by
-    field_simp [h1]; ring
-  have hc0 : h + -h / (1 + h ^ 2) + h * h * (-h / (1 + h ^ 2)) = 0 := by
-    field_simp [h1]; ring
+theorem twoStrandPhoton_conjugate_pair_mul (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (hσ₀ : σ₀ * σ₀ = stepTwo q qinv • σ₀ + 1)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    twoStrandPhoton σ₀ σ₁ (stepTwo q qinv) *
+        twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2)) =
+      Ring.inverse (1 + stepTwo q qinv ^ 2) • (1 : A) := by
+  rw [twoStrandPhoton_mul q qinv σ₀ σ₁ hσ₀]
+  generalize stepTwo q qinv = h at h1 ⊢
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hc1 : 1 + h * (-h * Ring.inverse (1 + h ^ 2)) = Ring.inverse (1 + h ^ 2) := by
+    linear_combination (-1 : K) * hI
+  have hc0 : h + -h * Ring.inverse (1 + h ^ 2) + h * h * (-h * Ring.inverse (1 + h ^ 2)) = 0 := by
+    linear_combination (-h) * hI
   rw [hc1, hc0, zero_smul, add_zero]
 
-theorem hopfMeson_neutral_eq_two_photon (q : K) (σ₀ : A) (σ₁ : Aˣ)
-    (hσ₀ : σ₀ * σ₀ = stepTwo q q⁻¹ • σ₀ + 1)
-    (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
-    ((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
-        (twoStrandPhoton σ₀ σ₁ (stepTwo q q⁻¹) *
-          twoStrandPhoton σ₀ σ₁ (-stepTwo q q⁻¹ / (1 + stepTwo q q⁻¹ ^ 2))) =
-      hopfMesonPos q q⁻¹ σ₀ + hopfMesonNeg q q⁻¹ σ₀ := by
-  rw [twoStrandPhoton_conjugate_pair_mul q σ₀ σ₁ hσ₀ h1, hopfMeson_neutral_sum, smul_smul]
-  have hmul : (2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2) *
-      (1 + stepTwo q q⁻¹ ^ 2)⁻¹ = 2 + stepTwo q q⁻¹ ^ 2 :=
-    mul_inv_cancel_right₀ h1 (2 + stepTwo q q⁻¹ ^ 2)
+theorem hopfMeson_neutral_eq_two_photon (q qinv : K) (σ₀ : A) (σ₁ : Aˣ)
+    (hσ₀ : σ₀ * σ₀ = stepTwo q qinv • σ₀ + 1)
+    (h1 : IsUnit (1 + stepTwo q qinv ^ 2)) :
+    ((2 + stepTwo q qinv ^ 2) * (1 + stepTwo q qinv ^ 2)) •
+        (twoStrandPhoton σ₀ σ₁ (stepTwo q qinv) *
+          twoStrandPhoton σ₀ σ₁ (-stepTwo q qinv * Ring.inverse (1 + stepTwo q qinv ^ 2))) =
+      hopfMesonPos q qinv σ₀ + hopfMesonNeg q qinv σ₀ := by
+  rw [twoStrandPhoton_conjugate_pair_mul q qinv σ₀ σ₁ hσ₀ h1, hopfMeson_neutral_sum, smul_smul]
+  have hI := Ring.mul_inverse_cancel _ h1
+  have hmul : (2 + stepTwo q qinv ^ 2) * (1 + stepTwo q qinv ^ 2) *
+      Ring.inverse (1 + stepTwo q qinv ^ 2) = 2 + stepTwo q qinv ^ 2 := by
+    linear_combination (2 + stepTwo q qinv ^ 2) * hI
   rw [hmul]
 
 end HopfMesonField
@@ -297,99 +301,126 @@ inductive H2Block
 
 section H2Confinement
 
-/-- Block characters of `σ₀^n ∈ B₂` (`n : ℤ`) on `H₂(q)`. -/
-def h2Chars {K : Type*} [Field K] (q : K) : BlockCharData K ℤ H2Block where
+/-- Block characters of `σ₀^n ∈ B₂` (`n : ℤ`) on `H₂(q)`, for a unit `q` (powers in `Kˣ`). -/
+def h2Chars {K : Type*} [CommRing K] (q : Kˣ) : BlockCharData K ℤ H2Block where
   char n b :=
     match b with
-    | .sym => q ^ n
-    | .alt => (-q⁻¹) ^ n
+    | .sym => ((q ^ n : Kˣ) : K)
+    | .alt => (((-q⁻¹) ^ n : Kˣ) : K)
 
-/-- Rational two-row (`z = q³/(q² + 1)`) Schur weights on `H₂(q)`. -/
-def h2MarkovWeight {K : Type*} [Field K] (q : K) : H2Block → K
-  | .sym => (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2
-  | .alt => q ^ 2 / (q ^ 2 + 1) ^ 2
+/-- Rational two-row (`z = q³/(q² + 1)`) Schur weights on `H₂(q)`; `/` is `Ring.inverse`. -/
+noncomputable def h2MarkovWeight {K : Type*} [CommRing K] (q : Kˣ) : H2Block → K
+  | .sym => ((q : K) ^ 4 + (q : K) ^ 2 + 1) * Ring.inverse (((q : K) ^ 2 + 1) ^ 2)
+  | .alt => (q : K) ^ 2 * Ring.inverse (((q : K) ^ 2 + 1) ^ 2)
 
-theorem h2MarkovWeight_decomp {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem h2MarkovWeight_decomp {K : Type*} [CommRing K] (q : Kˣ)
+    (hq2 : IsUnit ((q : K) ^ 2 + 1)) :
     h2MarkovWeight q .sym + h2MarkovWeight q .alt = 1 ∧
-      q * h2MarkovWeight q .sym - q⁻¹ * h2MarkovWeight q .alt = q ^ 3 / (q ^ 2 + 1) := by
-  simp only [h2MarkovWeight]
-  refine ⟨by field_simp [hq2]; ring, by field_simp [hq0, hq2]; ring⟩
+      (q : K) * h2MarkovWeight q .sym - ((q⁻¹ : Kˣ) : K) * h2MarkovWeight q .alt =
+        (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) := by
+  have hI := Ring.mul_inverse_cancel _ hq2
+  have hqq : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
+  simp only [h2MarkovWeight, ← Ring.inverse_pow]
+  refine ⟨?_, ?_⟩
+  · linear_combination (((q : K) ^ 2 + 1) * Ring.inverse ((q : K) ^ 2 + 1) + 1) * hI
+  · linear_combination (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) * hI -
+      (q : K) * Ring.inverse ((q : K) ^ 2 + 1) ^ 2 * hqq
 
-theorem h2MarkovWeight_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq0 : q ≠ 0) (b : H2Block) :
+/-- The value of a unit of a nontrivial strictly ordered ring has positive square. -/
+private theorem val_sq_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (u : Kˣ) : 0 < (u : K) ^ 2 :=
+  sq_pos_of_ne_zero (Units.ne_zero u)
+
+/-- `Ring.inverse` of a positive unit is positive. -/
+private theorem inverse_pos_of_isUnit' {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {x : K} (hx : IsUnit x) (h : 0 < x) : 0 < Ring.inverse x := by
+  have hm : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel x hx
+  by_contra h'
+  push_neg at h'
+  have : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h.le h'
+  linarith
+
+theorem h2MarkovWeight_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (hq2 : IsUnit ((q : K) ^ 2 + 1)) (b : H2Block) :
     0 < h2MarkovWeight q b := by
-  have hq2_pos : 0 < q ^ 2 := sq_pos_of_ne_zero hq0
-  have hden_pos : 0 < (q ^ 2 + 1) ^ 2 := by nlinarith
+  have hq2_pos : 0 < (q : K) ^ 2 := val_sq_pos q
+  have hI : 0 < Ring.inverse ((q : K) ^ 2 + 1) := inverse_pos_of_isUnit' hq2 (by linarith)
+  have hden_pos : 0 < Ring.inverse (((q : K) ^ 2 + 1) ^ 2) := by
+    rw [← Ring.inverse_pow]; exact pow_pos hI 2
   cases b with
   | sym =>
     simp only [h2MarkovWeight]
-    have hnum : 0 < q ^ 4 + q ^ 2 + 1 := by nlinarith [sq_nonneg (q ^ 2)]
-    exact div_pos hnum hden_pos
+    have hnum : 0 < (q : K) ^ 4 + (q : K) ^ 2 + 1 := by nlinarith [sq_nonneg ((q : K) ^ 2)]
+    exact mul_pos hnum hden_pos
   | alt =>
     simp only [h2MarkovWeight]
-    exact div_pos hq2_pos hden_pos
+    exact mul_pos hq2_pos hden_pos
 
 /-- Both chiral Hopf mesons `𝔐_+ = σ₀²` (`n = 2`) and `𝔐_- = σ₀⁻²` (`n = -2`) are strictly
-interior on `H₂(q)` for every `q ≠ 0` and every weight `y`. -/
+interior on `H₂(q)` for every unit `q` and every weight `y`. -/
 theorem h2_hopfMesonPos_strictlyInterior
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq0 : q ≠ 0) (y : H2Block → K) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (y : H2Block → K) :
     StrictlyInterior (h2Chars q) y 2 := by
   intro b _
-  have hq2 : 0 < q * q := mul_self_pos.mpr hq0
-  have hqi2 : 0 < -q⁻¹ * -q⁻¹ := mul_self_pos.mpr (neg_ne_zero.mpr (inv_ne_zero hq0))
   cases b with
   | sym =>
-    simp only [h2Chars, zpow_two]
-    exact hq2
+    simp only [h2Chars, show (2 : ℤ) = ((2 : ℕ) : ℤ) by rfl, zpow_natCast,
+      Units.val_pow_eq_pow_val]
+    exact val_sq_pos q
   | alt =>
-    simp only [h2Chars, zpow_two]
-    exact hqi2
+    simp only [h2Chars, show (2 : ℤ) = ((2 : ℕ) : ℤ) by rfl, zpow_natCast,
+      Units.val_pow_eq_pow_val]
+    exact val_sq_pos _
 
 theorem h2_hopfMesonNeg_strictlyInterior
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq0 : q ≠ 0) (y : H2Block → K) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (q : Kˣ) (y : H2Block → K) :
     StrictlyInterior (h2Chars q) y (-2) := by
   intro b _
-  have hq2 : 0 < (q * q)⁻¹ := inv_pos.mpr (mul_self_pos.mpr hq0)
-  have hqi2 : 0 < (-q⁻¹ * -q⁻¹)⁻¹ :=
-    inv_pos.mpr (mul_self_pos.mpr (neg_ne_zero.mpr (inv_ne_zero hq0)))
   cases b with
   | sym =>
-    simp only [h2Chars, zpow_neg, zpow_two]
-    exact hq2
+    simp only [h2Chars, show (-2 : ℤ) = -((2 : ℕ) : ℤ) by rfl, zpow_neg, zpow_natCast,
+      ← inv_pow, Units.val_pow_eq_pow_val]
+    exact val_sq_pos _
   | alt =>
-    simp only [h2Chars, zpow_neg, zpow_two]
-    exact hqi2
+    simp only [h2Chars, show (-2 : ℤ) = -((2 : ℕ) : ℤ) by rfl, zpow_neg, zpow_natCast,
+      ← inv_pow, Units.val_pow_eq_pow_val]
+    exact val_sq_pos _
 
 /-- A single crossing `σ₀` (`n = 1`) fails `Reading3Confined` on `H₂(q)` whenever `y_{(1,1)} > 0`
 and `q > 0`. -/
 theorem h2_single_crossing_not_confined
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) {y : H2Block → K} (hy : 0 < y .alt) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : Kˣ} (hq_pos : 0 < (q : K)) {y : H2Block → K} (hy : 0 < y .alt) :
     ¬ Reading3Confined (h2Chars q) y 1 := by
   intro hc
   have hge := hc .alt hy
+  have hm : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
+  have hqi : 0 < ((q⁻¹ : Kˣ) : K) := by
+    by_contra h
+    push_neg at h
+    have : (q : K) * ((q⁻¹ : Kˣ) : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq_pos.le h
+    linarith
   have hlt : (h2Chars q).char 1 .alt < 0 := by
-    simp only [h2Chars, zpow_one]
-    exact neg_neg_of_pos (inv_pos.mpr hq_pos)
+    simp only [h2Chars, zpow_one, Units.val_neg]
+    exact neg_neg_of_pos hqi
   linarith
 
 /-- **Two-strand Hopf meson tunnelling**: the winding path `1 → σ₀ → σ₀²` (`j ↦ (j : ℤ)`) is
 endpoint-confined at `h2MarkovWeight q`, while its interior single-crossing step `j = 1` is
 unconfined. -/
 theorem h2_hopf_endpoint_tunnel
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq_pos : 0 < q) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : Kˣ} (hq_pos : 0 < (q : K)) (hq2 : IsUnit ((q : K) ^ 2 + 1)) :
     EndpointConfined (h2Chars q) (h2MarkovWeight q) (fun j : ℕ => (j : ℤ)) 2 ∧
       ¬ Reading3Confined (h2Chars q) (h2MarkovWeight q) 1 := by
   have h0 : Reading3Confined (h2Chars q) (h2MarkovWeight q) 0 := by
     intro b _; cases b <;> simp [h2Chars]
   have h2 : Reading3Confined (h2Chars q) (h2MarkovWeight q) 2 :=
     strictlyInterior_imp_reading3Confined
-      (h2_hopfMesonPos_strictlyInterior hq_pos.ne' (h2MarkovWeight q))
-  exact ⟨⟨h0, h2⟩, h2_single_crossing_not_confined hq_pos (h2MarkovWeight_pos hq_pos.ne' .alt)⟩
+      (h2_hopfMesonPos_strictlyInterior q (h2MarkovWeight q))
+  exact ⟨⟨h0, h2⟩, h2_single_crossing_not_confined hq_pos (h2MarkovWeight_pos q hq2 .alt)⟩
 
 end H2Confinement
 
@@ -779,8 +810,10 @@ section TwistLeptonHopf
 /-- Electron half-twist `Δ₃ = σ₀σ₁σ₀ ∈ B₃`. -/
 def electronWord : BraidWord3 := [⟨false, true⟩, ⟨true, true⟩, ⟨false, true⟩]
 
-/-- Positron inverse half-twist `Δ₃⁻¹ = σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃`. -/
-def positronWord : BraidWord3 := [⟨false, false⟩, ⟨true, false⟩, ⟨false, false⟩]
+/-- Time-reversed electron, the inverse half-twist `Δ₃⁻¹ = σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃`. Until 2026-12-05
+this was called the positron word; under Route A (owner card 2026-12-05) the positron is `Δ₃`
+with dual strand weights, and crossing reversal is time reversal. -/
+def electronTimeReversedWord : BraidWord3 := [⟨false, false⟩, ⟨true, false⟩, ⟨false, false⟩]
 
 /-- Central full twist `Δ₃² = (σ₀σ₁)³ ∈ B₃`. -/
 def fullTwistWord : BraidWord3 :=
@@ -802,9 +835,9 @@ theorem stdMat_electronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
     List.prod_nil, mul_one, s0, s1, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
 
-theorem stdMat_positronWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
-    stdMat q positronWord = !![0, -1; -1, 0] := by
-  simp only [stdMat, positronWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
+theorem stdMat_electronTimeReversedWord {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+    stdMat q electronTimeReversedWord = !![0, -1; -1, 0] := by
+  simp only [stdMat, electronTimeReversedWord, crossingMat, List.map_cons, List.map_nil, List.prod_cons,
     List.prod_nil, mul_one, s0inv_eq, s1inv_eq, Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp [hq0]
 
@@ -886,17 +919,17 @@ theorem oldT25MesonWord_not_endpoint
   intro hb
   exact oldT25MesonWord_not_reading3Confined hq_pos hy ((reading3Confined_congr y hb).mp hx.2)
 
-/-- **Universal `q`-invariant zero-character boundary for electron and positron**:
+/-- **Universal `q`-invariant zero-character boundary for the electron and its time reversal**:
 `χ_{(2,1)}(Δ₃) = 0 = χ_{(2,1)}(Δ₃⁻¹)` over every field `K` (`q ≠ 0`). -/
 theorem electron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
     (h3Chars q).char electronWord .std = 0 := by
   simp [h3Chars, stdMat_electronWord hq0, Matrix.trace_fin_two_of]
 
-theorem positron_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
-    (h3Chars q).char positronWord .std = 0 := by
-  simp [h3Chars, stdMat_positronWord hq0, Matrix.trace_fin_two_of]
+theorem electronTimeReversed_hook_char_zero {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
+    (h3Chars q).char electronTimeReversedWord .std = 0 := by
+  simp [h3Chars, stdMat_electronTimeReversedWord hq0, Matrix.trace_fin_two_of]
 
-/-- At the two-row Markov weight (`y_{(1,1,1)} = 0`), both `Δ₃` (`e⁻`) and `Δ₃⁻¹` (`e⁺`) sit
+/-- At the two-row Markov weight (`y_{(1,1,1)} = 0`), both `Δ₃` (`e⁻`) and `Δ₃⁻¹` (`e⁻ᵀ`) sit
 on the zero-character boundary for **every** `q > 0` — they never deconfine at high `q`. -/
 theorem electron_onZeroBoundary_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -914,48 +947,48 @@ theorem electron_onZeroBoundary_markov
   | std => rw [electron_hook_char_zero hq_pos.ne']
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
-theorem positron_onZeroBoundary_markov
+theorem electronTimeReversed_onZeroBoundary_markov
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {q : K} (hq_pos : 0 < q) :
-    OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord := by
+    OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronTimeReversedWord := by
   obtain ⟨_, hstd, hsgn⟩ := h3MarkovWeight_active hq_pos.ne'
-  refine ⟨?_, ⟨.std, hstd, positron_hook_char_zero hq_pos.ne'⟩⟩
+  refine ⟨?_, ⟨.std, hstd, electronTimeReversed_hook_char_zero hq_pos.ne'⟩⟩
   intro b hb
   cases b with
   | triv =>
     have hp : 0 < (q⁻¹) ^ 3 := pow_pos (inv_pos.mpr hq_pos) 3
-    have heq : (h3Chars q).char positronWord .triv = (q⁻¹) ^ 3 := by
-      simp [h3Chars, positronWord, trivVal]; ring
+    have heq : (h3Chars q).char electronTimeReversedWord .triv = (q⁻¹) ^ 3 := by
+      simp [h3Chars, electronTimeReversedWord, trivVal]; ring
     rw [heq]; exact hp.le
-  | std => rw [positron_hook_char_zero hq_pos.ne']
+  | std => rw [electronTimeReversed_hook_char_zero hq_pos.ne']
   | sgn => rw [hsgn] at hb; exact absurd hb (lt_irrefl 0)
 
-/-- Neutral electron–positron pair `Δ₃ · Δ₃⁻¹ = 1` maps to `1` on all three blocks and equals
+/-- The electron times its time reversal, `Δ₃ · Δ₃⁻¹ = 1`, maps to `1` on all three blocks and equals
 the scaled two-photon product `(1 + h²)·γ(h,0,0)·γ(-h/(1+h²),0,0)` across all three blocks of
 `H₃(q)` (contrasting single-electron non-factorisation in `ElectronNotTwoPhoton` and TL-quotient
 factorisation in `ElectronTwoPhotonTL`). -/
-theorem electron_positron_eq_two_photon_all_blocks
+theorem electron_electronTimeReversed_eq_two_photon_all_blocks
     {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) (h1 : 1 + stepTwo q q⁻¹ ^ 2 ≠ 0) :
     let h := stepTwo q q⁻¹
     let b := -h / (1 + h ^ 2)
-    stdMat q (electronWord ++ positronWord) = 1 ∧
+    stdMat q (electronWord ++ electronTimeReversedWord) = 1 ∧
       (1 + h ^ 2) • (QOU.MassTheory.ElectronNotTwoPhoton.photonMat q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.photonMat q b 0 0) = 1 ∧
       (1 + h ^ 2) * (QOU.MassTheory.ElectronNotTwoPhoton.trivPhoton q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.trivPhoton q b 0 0) =
-        trivVal q (electronWord ++ positronWord) ∧
+        trivVal q (electronWord ++ electronTimeReversedWord) ∧
       (1 + h ^ 2) * (QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q h 0 0 *
           QOU.MassTheory.ElectronNotTwoPhoton.signPhoton q b 0 0) =
-        sgnVal q (electronWord ++ positronWord) := by
+        sgnVal q (electronWord ++ electronTimeReversedWord) := by
   dsimp only
-  have hstd_ep : stdMat q (electronWord ++ positronWord) = 1 := by
-    rw [stdMat_append, stdMat_electronWord hq0, stdMat_positronWord hq0,
+  have hstd_ep : stdMat q (electronWord ++ electronTimeReversedWord) = 1 := by
+    rw [stdMat_append, stdMat_electronWord hq0, stdMat_electronTimeReversedWord hq0,
       Matrix.mul_fin_two, Matrix.one_fin_two]
     ext i j; fin_cases i <;> fin_cases j <;> simp
-  have htriv_ep : trivVal q (electronWord ++ positronWord) = 1 := by
-    simp [electronWord, positronWord, trivVal, hq0]
-  have hsgn_ep : sgnVal q (electronWord ++ positronWord) = 1 := by
-    simp [electronWord, positronWord, sgnVal, hq0]
+  have htriv_ep : trivVal q (electronWord ++ electronTimeReversedWord) = 1 := by
+    simp [electronWord, electronTimeReversedWord, trivVal, hq0]
+  have hsgn_ep : sgnVal q (electronWord ++ electronTimeReversedWord) = 1 := by
+    simp [electronWord, electronTimeReversedWord, sgnVal, hq0]
   let uS1 : (Matrix (Fin 2) (Fin 2) K)ˣ :=
     ⟨QOU.MassTheory.ElectronNotTwoPhoton.S1 q,
       QOU.MassTheory.ElectronNotTwoPhoton.S1inv q,
@@ -983,16 +1016,16 @@ theorem electron_positron_eq_two_photon_all_blocks
     simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
   have hqi_quad : (-q⁻¹) * (-q⁻¹) = stepTwo q q⁻¹ • (-q⁻¹) + 1 := by
     simp only [stepTwo, smul_eq_mul]; field_simp [hq0]; ring
+  have h1u : IsUnit (1 + stepTwo q q⁻¹ ^ 2) := isUnit_iff_ne_zero.mpr h1
+  have kmat := twoStrandPhoton_conjugate_pair_mul q q⁻¹ _ uS1
+    (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1u
+  have ktriv := twoStrandPhoton_conjugate_pair_mul q q⁻¹ q (1 : Kˣ) hq_quad h1u
+  have ksgn := twoStrandPhoton_conjugate_pair_mul q q⁻¹ (-q⁻¹) (1 : Kˣ) hqi_quad h1u
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at kmat ktriv ksgn
   refine ⟨hstd_ep, ?_, ?_, ?_⟩
-  · rw [hp_mat, hp_mat, twoStrandPhoton_conjugate_pair_mul q _ uS1
-      (QOU.MassTheory.ElectronNotTwoPhoton.hecke_S0 q hq0) h1, smul_smul,
-      mul_inv_cancel₀ h1, one_smul]
-  · rw [htriv_ep, hp_triv, hp_triv,
-      twoStrandPhoton_conjugate_pair_mul q q (1 : Kˣ) hq_quad h1,
-      smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
-  · rw [hsgn_ep, hp_sgn, hp_sgn,
-      twoStrandPhoton_conjugate_pair_mul q (-q⁻¹) (1 : Kˣ) hqi_quad h1,
-      smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
+  · rw [hp_mat, hp_mat, kmat, smul_smul, mul_inv_cancel₀ h1, one_smul]
+  · rw [htriv_ep, hp_triv, hp_triv, ktriv, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
+  · rw [hsgn_ep, hp_sgn, hp_sgn, ksgn, smul_eq_mul, mul_one, mul_inv_cancel₀ h1]
 
 /-- Markov-stabilised positive Hopf meson `σ₀²σ₁ = σ₀·Δ₃·σ₀⁻¹` is conjugate to `Δ₃` on `(2,1)`
 and sits on the zero-character boundary at `h3MarkovWeight q` for every `q > 0`. -/
@@ -1068,11 +1101,13 @@ theorem gamma_gamma_endpoint_selection
     {q : K} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
     (EndpointConfined (h3Chars q) (h3MarkovWeight q) vertexChain 3 ∧
       ¬ StepwiseConfined (h3Chars q) (h3MarkovWeight q) vertexChain 3) ∧
-    (StrictlyInterior (h2Chars q) (h2MarkovWeight q) 2 ∧
-      StrictlyInterior (h2Chars q) (h2MarkovWeight q) (-2) ∧
-      EndpointConfined (h2Chars q) (h2MarkovWeight q) (fun j : ℕ => (j : ℤ)) 2) ∧
+    (StrictlyInterior (h2Chars (Units.mk0 q (by linarith))) (h2MarkovWeight (Units.mk0 q (by linarith))) 2 ∧
+      StrictlyInterior (h2Chars (Units.mk0 q (by linarith)))
+        (h2MarkovWeight (Units.mk0 q (by linarith))) (-2) ∧
+      EndpointConfined (h2Chars (Units.mk0 q (by linarith)))
+        (h2MarkovWeight (Units.mk0 q (by linarith))) (fun j : ℕ => (j : ℤ)) 2) ∧
     (OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronWord ∧
-      OnZeroBoundary (h3Chars q) (h3MarkovWeight q) positronWord ∧
+      OnZeroBoundary (h3Chars q) (h3MarkovWeight q) electronTimeReversedWord ∧
       OnZeroBoundary (h3Chars q) (h3MarkovWeight q) hopfStabilisedPos ∧
       StrictlyInterior (h3Chars q) (h3MarkovWeight q) hopfStabilisedNeg) ∧
     (((2 + stepTwo q q⁻¹ ^ 2) * (1 + stepTwo q q⁻¹ ^ 2)) •
@@ -1088,16 +1123,20 @@ theorem gamma_gamma_endpoint_selection
     exact this.ne'
   refine ⟨⟨(vertexChain_tunnel_vacuum_borromean hq1 hq2 (h3MarkovWeight q) hstd).1,
       vertexChain_not_stepwise hq1 hq2 (h3MarkovWeight q) hstd (by decide)⟩,
-    ⟨h2_hopfMesonPos_strictlyInterior hq_pos.ne' (h2MarkovWeight q),
-      h2_hopfMesonNeg_strictlyInterior hq_pos.ne' (h2MarkovWeight q),
-      (h2_hopf_endpoint_tunnel hq_pos).1⟩,
+    ⟨h2_hopfMesonPos_strictlyInterior _ _,
+      h2_hopfMesonNeg_strictlyInterior _ _,
+      (h2_hopf_endpoint_tunnel (q := Units.mk0 q hq_pos.ne') hq_pos
+        (isUnit_iff_ne_zero.mpr (by positivity))).1⟩,
     ⟨electron_onZeroBoundary_markov hq_pos,
-      positron_onZeroBoundary_markov hq_pos,
+      electronTimeReversed_onZeroBoundary_markov hq_pos,
       hopfStabilisedPos_onZeroBoundary_markov hq_pos,
       hopfStabilisedNeg_strictlyInterior_markov hq1⟩,
-    hopfMeson_neutral_eq_two_photon q (s0 q)
-      ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
-      (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne')) h1_ne⟩
+    by
+      have k := hopfMeson_neutral_eq_two_photon q q⁻¹ (s0 q)
+        ⟨s1 q, s1inv q, s1_mul_s1inv (isUnit_iff_ne_zero.mpr hq_pos.ne'), s1inv_mul_s1 hq_pos.ne'⟩
+        (by simpa only [hq, Ring.inverse_eq_inv'] using s0_quad (isUnit_iff_ne_zero.mpr hq_pos.ne'))
+        (isUnit_iff_ne_zero.mpr h1_ne)
+      simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using k⟩
 
 end TwistLeptonHopf
 

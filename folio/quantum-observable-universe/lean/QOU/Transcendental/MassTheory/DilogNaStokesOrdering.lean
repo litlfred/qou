@@ -62,6 +62,8 @@ assembly, not a generic-ring identity.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection
+open _root_.DilogPartBIteratedLimit
 
 open Filter Topology QOU.QPochhammer
 

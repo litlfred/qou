@@ -36,12 +36,12 @@ set_option linter.unusedSectionVars false
 
 noncomputable section
 
-variable {F : Type*} [Field F] [DecidableEq F]
+variable {F : Type*} [CommRing F] [Nontrivial F] [DecidableEq F]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A solution of the gluing rows `(A | B)`: shapes `z_j` and `1 − z_j`, all units, with
 `∏_j z_j ^ A_kj (1 − z_j) ^ B_kj = 1` for every row `k`. -/
-structure NZSolution (F : Type*) [Field F] (ι : Type*) [Fintype ι]
+structure NZSolution (F : Type*) [CommRing F] (ι : Type*) [Fintype ι]
     (A B : Matrix ι ι ℤ) where
   /-- The shapes. -/
   w : ι → Fˣ
@@ -124,13 +124,10 @@ theorem det_smul_nzClass_mem_blochGroup (hS : (A * Bᵀ).IsSymm) (s : NZSolution
   · simp [hd]
   have hM := adjugate_mul_isSymm hS hd
   set M := B.adjugate * A
-  have hne : ∀ i, (s.w i : F) ≠ 1 := fun i h => by
-    have := s.hw' i
-    rw [h, sub_self] at this
-    exact (Units.ne_zero _) this
   have hgen : ∀ i, delta (wedge F) (gen (s.w i : F)) =
       wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) := fun i => by
-    rw [delta_gen _ (s.w i).ne_zero (hne i), ← s.hw' i, u_units, u_units]
+    rw [delta_gen _ (s.w i).isUnit (by rw [← s.hw' i]; exact (s.w' i).isUnit), ← s.hw' i,
+      u_units, u_units]
   simp only [BlochGroup, AddMonoidHom.mem_ker, nzClass, ← QuotientAddGroup.mk_zsmul,
     deltaP_mk, map_zsmul, nzSum, map_sum, hgen, Finset.smul_sum]
   have step : ∀ i, B.det • wedge F (Additive.ofMul (s.w i)) (Additive.ofMul (s.w' i)) =

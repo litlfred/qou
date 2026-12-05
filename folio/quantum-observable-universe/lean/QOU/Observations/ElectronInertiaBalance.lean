@@ -1,5 +1,4 @@
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Tactic.FieldSimp
+import Mathlib.RingTheory.Polynomial.Nilpotent
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -9,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 `prop:rydberg-scale-balance` minimises `𝓔(s) = K/s² − κ/s`, giving the ground level
 `−κ²/(4K)` (at `n = 1`, `K = L`). In hydrogen `κ = α·ħc` and `L = ħ²/(2m)`.
 This file states, over a commutative ring for the balance theorems (`2`, `W`, `L`, ... units;
-`/` read as `* Ring.inverse`), and over any field with `2 ≠ 0` for the polynomial exclusions,, what that forces between the electron's
+`/` read as `* Ring.inverse`), and over a nontrivial commutative ring with `2` a unit for the polynomial exclusions, what that forces between the electron's
 rest weight `W` (`= m c²`) and its localisation coefficient `L`:
 
 * `ratio_of_inertia`: if `L = (ħc)²/(2W)` then `E₁ = −α² W/2`, so `E₁/W = −α²/2` for every `W`.
@@ -153,7 +152,7 @@ theorem locU2_at_one : locU2 (1 : ℚ) = 1 := by
 
 section Poly
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **U-1 exclusion.** Write `L = P/Q`. The requirement `L · q(q−1) = 1/(2q²)` clears to
 `2 P X³ (X − 1) = Q`. If `Q(1) ≠ 0` (L regular at `q = 1`) this is impossible.
@@ -167,44 +166,46 @@ theorem u1_excludes_regular_loc (P Q : K[X]) (hQ : Q.eval 1 ≠ 0) :
 
 /-- **T5 exclusion.** The weight `W = h z_D² = q⁵(q−1)(q+1)/(q²+1)²` (a post-hoc candidate
 from the E₀ thread) also vanishes at `q = 1`. Write `L = P/Q`; the requirement
-`L W = 1/(2q²)` clears to `2 P X⁷ (X−1)(X+1) = Q (X²+1)²`. If `Q(1) ≠ 0` and `2 ≠ 0`
+`L W = 1/(2q²)` clears to `2 P X⁷ (X−1)(X+1) = Q (X²+1)²`. If `Q(1) ≠ 0` and `2` is a unit
 this is impossible. Same invariant as U-1: any `W` with a factor `(q − 1)` forces `L` to
 have a pole at `q = 1`. -/
-theorem t5_excludes_regular_loc (P Q : K[X]) (hQ : Q.eval 1 ≠ 0) (h2 : (2 : K) ≠ 0) :
+theorem t5_excludes_regular_loc (P Q : K[X]) (hQ : Q.eval 1 ≠ 0) (h2 : IsUnit (2 : K)) :
     2 * P * X ^ 7 * (X - 1) * (X + 1) ≠ Q * (X ^ 2 + 1) ^ 2 := by
   intro h
   have h1 := congrArg (Polynomial.eval 1) h
-  simp at h1
-  norm_num at h1
-  rcases h1 with h1 | h1
-  · exact hQ h1
-  · exact h2 h1
+  simp only [eval_mul, eval_pow, eval_X, eval_sub, eval_add, eval_one, one_pow, sub_self,
+    mul_zero, zero_mul] at h1
+  have h4 : Q.eval 1 * (2 : K) ^ 2 = 0 := by
+    rw [show (2 : K) = 1 + 1 by norm_num]
+    simpa [eq_comm] using h1
+  exact hQ ((h2.pow 2).mul_left_eq_zero.mp h4)
 
 /-- In particular no `L` with denominator `q^a (q²+1)^b` (the denominators of Markov traces
-at `z_D = q³/(q²+1)`) meets the U-1 requirement, when `2 ≠ 0`. -/
-theorem u1_excludes_markovD_loc (P : K[X]) (a b : ℕ) (h2 : (2 : K) ≠ 0) :
+at `z_D = q³/(q²+1)`) meets the U-1 requirement, when `2` is a unit. -/
+theorem u1_excludes_markovD_loc [Nontrivial K] (P : K[X]) (a b : ℕ) (h2 : IsUnit (2 : K)) :
     2 * P * X ^ 3 * (X - 1) ≠ X ^ a * (X ^ 2 + 1) ^ b := by
   apply u1_excludes_regular_loc
   have h11 : (1 : K) + 1 = 2 := by norm_num
   simp only [eval_mul, eval_pow, eval_X, eval_add, eval_one, one_pow, one_mul, h11]
-  exact pow_ne_zero _ h2
+  exact (h2.pow b).ne_zero
 
 /-- `X⁴ + 1` is coprime to `X`. -/
 theorem isCoprime_X4_X : IsCoprime ((X : K[X]) ^ 4 + 1) X :=
   ⟨1, -(X ^ 3), by ring⟩
 
-/-- `X⁴ + 1` is coprime to `X² + 1` when `2 ≠ 0`. -/
-theorem isCoprime_X4_X2 (h2 : (2 : K) ≠ 0) : IsCoprime ((X : K[X]) ^ 4 + 1) (X ^ 2 + 1) := by
-  refine ⟨C (2⁻¹ : K), -(C (2⁻¹ : K) * (X ^ 2 - 1)), ?_⟩
-  have : C (2⁻¹ : K) * 2 = 1 := by
-    rw [show (2 : K[X]) = C 2 from (map_ofNat C 2).symm, ← C_mul, inv_mul_cancel₀ h2, C_1]
+/-- `X⁴ + 1` is coprime to `X² + 1` when `2` is a unit. -/
+theorem isCoprime_X4_X2 (h2 : IsUnit (2 : K)) : IsCoprime ((X : K[X]) ^ 4 + 1) (X ^ 2 + 1) := by
+  refine ⟨C (Ring.inverse 2 : K), -(C (Ring.inverse 2 : K) * (X ^ 2 - 1)), ?_⟩
+  have : C (Ring.inverse 2 : K) * 2 = 1 := by
+    rw [show (2 : K[X]) = C 2 from (map_ofNat C 2).symm, ← C_mul, Ring.inverse_mul_cancel _ h2,
+      C_1]
   linear_combination this
 
 /-- **U-2 exclusion for Markov-D denominators.** Write `L = P/(X^a (X²+1)^b)`. The U-2
 requirement clears to `2 P X⁵ (X⁴+1) = X^a (X²+1)^(b+2)`, which is impossible: `X⁴+1`
 would divide a product of factors coprime to it. So a `L` meeting U-2 needs a factor
 `1/(q⁴+1) = 1/(q² [2]_{q²})` that no single Markov trace at `z_D` has. -/
-theorem u2_excludes_markovD_loc (P : K[X]) (a b : ℕ) (h2 : (2 : K) ≠ 0) :
+theorem u2_excludes_markovD_loc [Nontrivial K] (P : K[X]) (a b : ℕ) (h2 : IsUnit (2 : K)) :
     2 * P * X ^ 5 * (X ^ 4 + 1) ≠ X ^ a * (X ^ 2 + 1) ^ (b + 2) := by
   intro h
   have hdvd : (X : K[X]) ^ 4 + 1 ∣ X ^ a * (X ^ 2 + 1) ^ (b + 2) :=
@@ -212,10 +213,10 @@ theorem u2_excludes_markovD_loc (P : K[X]) (a b : ℕ) (h2 : (2 : K) ≠ 0) :
   have hcop : IsCoprime ((X : K[X]) ^ 4 + 1) (X ^ a * (X ^ 2 + 1) ^ (b + 2)) :=
     (isCoprime_X4_X.pow_right).mul_right ((isCoprime_X4_X2 h2).pow_right)
   have hu : IsUnit ((X : K[X]) ^ 4 + 1) := hcop.isUnit_of_dvd' dvd_rfl hdvd
-  have hdeg := natDegree_eq_zero_of_isUnit hu
-  have : ((X : K[X]) ^ 4 + 1).natDegree = 4 := by
-    simpa using (natDegree_X_pow_add_C (n := 4) (r := (1 : K)))
-  omega
+  have h4 := (isUnit_iff_coeff_isUnit_isNilpotent.mp hu).2 4 (by norm_num)
+  have hc : ((X : K[X]) ^ 4 + 1).coeff 4 = 1 := by simp [coeff_X_pow, coeff_one]
+  rw [hc] at h4
+  exact not_isNilpotent_one h4
 
 end Poly
 

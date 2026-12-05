@@ -171,6 +171,14 @@ theorem expPoly_smul (x : ℚ) (y : FreeAlgebra ℚ (Fin 2)) (K : ℕ) :
     expPoly (x • y) K = ∑ k ∈ Finset.range K, x ^ k • expTerm y k := by
   simp only [expPoly, expTerm_smul]
 
+/-- Denominator-free form of the exponential term: `k! • e_k = L_y^k(1)`, so
+the (5.16)-exponential is the divided-power series `Σ_k L_y^k(1)^{[k]}` and no
+factorial is inverted inside the free algebra (bean qou-dk7p). -/
+theorem factorial_smul_expTerm (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) :
+    (k.factorial : ℚ) • expTerm y k = (Ly y)^[k] 1 := by
+  have hne : (k.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr k.factorial_ne_zero
+  rw [expTerm, smul_smul, mul_inv_cancel₀ hne, one_smul]
+
 theorem expTerm_zero (y : FreeAlgebra ℚ (Fin 2)) : expTerm y 0 = 1 := by
   simp [expTerm]
 

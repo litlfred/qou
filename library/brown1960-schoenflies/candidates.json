@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "brown1960-schoenflies",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/S0002-9904-1960-10400-4.pdf",
+  "sha256": "51ec0a58ade08e2689a3e1c8bfacdea904a7aa027fc595cd102314cf848a67aa"
+ },
+ "provenance": {
+  "title": "A proof of the generalized Schoenflies theorem",
+  "year": 1960
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}
