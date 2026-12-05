@@ -38,6 +38,27 @@ Human statement: *Hopf counit and Frobenius trace differ by one mixed braid rela
 that sees two blocks breaks it.* The two hypotheses that a weak Hopf algebra drops
 (`ε` multiplicative, `Δ1 = 1⊗1`) are exactly the ones this test uses.
 
+`QOU/Core/BlockWeakCounit.lean` (weak Hopf lead, ordered field):
+
+* `weak_counit_forces_unit_weights`: on the commutative block algebra `K^n` with a positive
+  weighted trace `ε = ∑ wᵢ fᵢ`, a multiplicative `Δ` with `ε` as two-sided counit forces every
+  `wᵢ = 1` and `Δ eᵢ = eᵢ ⊗ eᵢ`. `Δ 1 = 1 ⊗ 1` is not assumed.
+* `unit_weights_weak_counit`: the converse (discrete groupoid on the blocks).
+
+Human statement: *a trace weighted by quantum dimensions is not a weak counit on the block
+centre; only plain block counting is.*
+
+## Reading as braids-as-processes
+
+| Lean result | Process reading |
+|---|---|
+| braid ⟺ Leibniz | A crossing either swaps two strands or lets one act on the other and leave the vacuum `𝟙`. The braid move says the two histories of three pairwise exchanges agree; that is exactly "acting on a composite = acting on each part in turn" (Leibniz). |
+| braid ⟺ self-distributivity | `a ◁ c` = strand `a` after passing under `c`. Reidemeister III: passing under `b` then `c` equals passing under `c` after `b` has also passed under `c` (Wirtinger colourings, racks). |
+| braid ⟺ associativity | `σ_A` = two strands fuse, vacuum on the left. The order of fusions does not change the history. |
+| mixed braid ⟺ ε multiplicative | `σ_C` = discard the left strand (ε) and split the right one (Δ). The mixed move says discarding a fused pair equals discarding each strand: discard is **local**. |
+| block trace fails | The Markov trace is braid **closure**, a global process. Closing a fused process across two sectors is not the product of closures, so closure is not a local discard. |
+| weak counit ⇒ weights 1 | Even allowing the vacuum to be a sum over sectors (`Δ 1 = ∑ eᵢ ⊗ eᵢ`, weak Hopf), a local discard counts each sector once. Quantum-dimension weights belong to closure (loop value), not to deletion. |
+
 ## Ranked reading list
 
 | # | Source | What it gives | QOU use | Label |
