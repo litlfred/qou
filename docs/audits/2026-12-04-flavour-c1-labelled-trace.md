@@ -216,3 +216,60 @@ q = 1 value Q_β/m_e = 3/4?
   whole trace to the proton sector at q = 1 is 8/3; it is recorded and used for nothing. The ×2.04 of
   PR #11668 therefore stays in the reading D1 / C2–C3 or in g(1) (a U-1 change, owner's tap). No
   factor was chosen by its miss.
+
+## 11. The weak-current-inserted trace (Dec 5, a reading, not adopted)
+
+`QOU/Nuclear/WeakCurrentInsertedTrace.lean` (any comm ring, sorry-free) and the exact probe
+`computations/probes/flavour/weak_current_inserted_trace_probe.py`.
+
+* The weak-current loops are Δ(E)Δ(F) on W_p (p → n → p) and Δ(F)Δ(E) on W_n (n → p → n). Here Δ is the
+  coproduct iterated to three strands, and the probe checks that it commutes with both braid generators.
+  In the V3A / V3B basis both loops are the same matrix J = 1 + w wᵀ with w = (q⁻¹, 1, q). Its block
+  weights are [2]² on the χ₍₃₎ line (`J_w`) and 1 on the complement (`J_perp`).
+* Inserting J into the trace gives tr(J V³) = tr V³ + [3] on both weight spaces. So the
+  current-inserted functional is C1 + (q⁻¹ − q)[3]/[2]³, which equals −h([2]² + χ₍₂,₁₎(V³))/[2]³
+  (`currentDecay_blocks`). These are not C1's equal weights (1, 1). The functional lies outside
+  `classicalNum_le_C1` (PR 11677), because [2]² > 1 is not a projector weight.
+* At q = 1 the block sum is 6 against C1's 3 (`classical_ratio`). So in any common unit the classical
+  value is exactly twice C1's: Q_β/m_e = 3/2 under U-1, instead of 3/4.
+* For comparison only: at q₀ the ratio to C1 is 2.0165. Q_β would then be 0.7055 MeV, against the
+  canonical 0.3499 MeV and the measured 0.78233 MeV. This number did not choose anything.
+* Caveat: Q_β is an energy, and the sector-mass difference (N33) is the energy reading. A current loop
+  is shaped like a squared matrix element, which in the standard theory governs the rate (τ_n, g_A),
+  not the Q-value. So this reading needs its own structural justification before it could replace C1.
+  Replacing C1 is a core-definition change and needs the owner's own tap.
+* The other loop order (FE on W_p, EF on W_n) runs through the Δ sectors uuu and ddd rather than the
+  n↔p channel. It is recorded in the probe (classical ratio 1) and not used.
+* **Rate test (structural, no numbers).** The loop's excess over C1 on the χ₍₃₎ line is w·w = [3], and its
+  eigenvalue there is [2]² = 1 + [3]. So the loop's depletion ratio on that line is (J − 1)/J = [3]/[2]². The
+  corpus already derives this same q-factor for the axial coupling:
+  g_A⁽⁰⁾(q) = (5/3)·[3]/[2]² (`WeakDecayKMSPassivityAndCouplings.gAZero_eq_five_thirds_qThree_div_qTwo_sq`,
+  classical value 5/4). The current loop therefore carries the g_A structure. That is a structural reason to
+  read it on the rate side (g_A, τ_n) rather than as Q_β, which agrees with the caveat above. Lean
+  `axial_depletion_from_loop` proves the cleared identity 3⟨p↑|A|p↑⟩(λ − 1) = 5⟨p↑|p↑⟩(w·w), where λ is
+  the loop eigenvalue on χ₍₃₎ and w·w its excess. That is g_A⁽⁰⁾ = (5/3)(1 − λ⁻¹) read off the loop's own data.
+  The q-structure of g_A⁽⁰⁾ is the current loop. The 5/3 still comes from the spin-flavour charge, not from
+  the loop. Card outcome (coordinator, standing rule): "Record it, test it on the rate"; C1 is not replaced
+  and nothing is wired.
+
+## 12. Everything in Lean, and 5/3 as a (2,1)-block eigenweight (Dec 5, Carl: "lean prove all of your assertions… find that 5/3… an eigen weight… one of the blocks")
+
+`QOU/Nuclear/AxialBlockEigenweight.lean` (CommRing; the q = 1 values over ℚ; sorry-free, standard axioms).
+
+* **The probe facts of §11 are now in Lean.** The coproducts Δ²E and Δ²F are defined on (C²)^⊗3.
+  - Their weight-space blocks are one matrix N = !![q⁻¹,1,0;1,0,1;0,1,q] (`E_block`, `F_block`).
+  - N intertwines both braid generators between W_p and W_n (`N_intertwines_*`), and J = N² (`J_eq_N_sq`).
+  - The other loop order runs through uuu and ddd and gives J − 1 on both spaces (`FE_on_Wp`, `E_dn_block`,
+    `F_dn_block`). Its functional is exactly the extra term (q⁻¹ − q)[3]/[2]³, and its classical ratio
+    to C1 is 1 (`otherOrder_eq`, `otherOrder_classical`).
+* **5/3.** The χ₍₃₎ line of W_p is w, and P' = [3]·1 − wwᵀ is [3] times the (2,1)-block projector
+  (`Pp_sq`, `Pp_w`). Compress the one-strand spin σ_z^(i) to the (2,1) block.
+  - It satisfies M'_i² = [3]([3]+a_i)M'_i − a_i[3]²P' (`Mquad1..3`), so its eigenweights on the block
+    are 1 and μ_i = a_i/[3], with Σμ_i = −1 (`a_sum`).
+  - At q = 1 every μ_i is −1/3 (`eigenweights_one`).
+  - ½Σ_i tr(M_i²) = 3 − 4/[3] (`sum_trace_Msq`), which at q = 1 is ½·3·(1 + 1/9) = **5/3**
+    (`axial_eigenweight_one`). This equals the corpus SU(6) value (`eq_spinFlavour_value`).
+* **Why that block sum is g_A** (stated, not in Lean): the SU(6) proton is the S₃-invariant
+  pairing of the spin and isospin (2,1) multiplicity spaces, and σ_z^(i) and τ₃^(i) compress to the
+  same M_i on each. So ⟨Σσ_zτ₃⟩ = ½Σ tr(M_i²).
+* The q-deformation 3 − 4/[3] is not the corpus g_A⁽⁰⁾ = (5/3)(1 − [2]⁻²). It is recorded and not adopted.
