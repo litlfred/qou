@@ -1562,6 +1562,8 @@ import HeckeTemperleyLieb.YoungDiagramAddable
 -- the q-Clebsch-Gordan normalisation (qou-0cyu G2) and the Catalan sum (G5).
 import HeckeTemperleyLieb.BallotNumbers
 import QOU.Nuclear.QDimNormalisation
+import QOU.Nuclear.BlockSimilarityInvariants
+import QOU.Nuclear.TwoRowSpinDuality
 import QOU.MassTheory.MirrorPairBondScaling
 import QOU.Nuclear.CubicSaddleDiscriminant
 import QOU.Nuclear.G3RealnessConjugationBrick
