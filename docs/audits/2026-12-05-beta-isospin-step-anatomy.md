@@ -92,3 +92,23 @@ P ≤ 0.4828 MeV (≤ 40 % of the need). In the bulk the share is ≈ 0.15 MeV (
 pair bonus, and about 13 % in the bulk. Pairing at the observed size has to come from coherence across many levels
 (seniority: Δ = GΩ/2, where Ω counts pair states), not from one bond. That is the next route, and it reuses this quantum as G's
 per-bond unit only if a derivation says so.
+
+## Seniority with the corpus shells (owner card 2026-12-05, "Seniority with corpus shells")
+
+Preregistered in `SENIORITY_PREREGISTRATION.md` (committed before the run). Rule: P = GΩ, where Ω = (N_F+1)(N_F+2)/2 is the
+open corpus oscillator shell and G_τ = 2 Σ_{ττ edges} j0·ce / n_τ² is the pair-state matrix element of the like-bond
+j = 0 channel, for pairs spread over that species' production sites.
+
+| A band | predicted P | needed P (remainder) | ratio |
+|---|---:|---:|---:|
+| 2–16 | 0.316 | 0.23 | 1.4 |
+| 17–56 | 0.220 | 2.12 | 0.10 |
+| 57–150 | 0.158 | 1.16 | 0.14 |
+| 151–300 | 0.129 | 1.22 | 0.11 |
+
+**Negative, as preregistered.** Coherence over the shell (Ω ≈ 10–30) does not beat the 1/n² dilution of a
+nearest-neighbour contact, so seniority built on the bond j = 0 quantum gives only 10–14 % of the bulk pair bonus. Together with
+the single-bond count above, this shows that the like-bond j = 0 channel at production weights cannot be the pairing force.
+A pairing strength of the right size needs a like-pair interaction about 8–9× stronger than b_pair(1 − w_like/pn) in the
+pair channel, or a pairing mechanism outside the bond weights. Neither is in the corpus, so qou-r6r0 stays open with these
+two routes closed.
