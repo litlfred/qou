@@ -140,7 +140,12 @@ So no ladder exists to put a tail bound on. Nothing was wired.
   `δ ∈ Z₄ \ Z₅` with obstruction `2(h² + 3)(h² + 4) = 2[3]_q[2]_q²`, and that neither class is a boundary.
   New: at `[3]_q = 0` the class `δ` survives to `E₅`. `lengthClass_dies_any_n` proves that `d₂` kills the length
   class for every `n`. Certificates: `computations/probes/gb_spectral_sequence_h3_lean_certificates.py`.
-  Still open: the `n = 4` row in Lean (`d₂` rank 3, `d₆`), and the degree-2 row at `n = 3`.
+  `n = 4` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH4.lean`, theorem
+  `h4_degree_one_row_dies_by_E7` (no sorry; ~12 min lean-direct build, mostly the 24×24×24 table). It proves that `L`
+  and the weight-`−5` pair `δ₁, δ₂` do not survive to `E₃`, and that `ε` (weight `−4`) does not survive to `E₇`, with
+  obstruction `h¹⁸ (h² + 2)(h² + 3)(h² + 4)⁵`; none is a boundary. That these four classes span `E₁^{*,1}` and that
+  they survive to `E₂`, `E₆` are exact computations (`gb_spectral_sequence_h4_lean_certificates.py`,
+  `gb_spectral_sequence_degree_one_row_probe.py`), not Lean. Still open: the degree-2 row at `n = 3`.
 - `E₁^{*,2}` at `n = 4` over `ℚ` is exact only through the forcing argument. A direct rational rank was
   not computed.
 - Kerov coherence for all `k` in Lean (the Young graph with hook lengths).
