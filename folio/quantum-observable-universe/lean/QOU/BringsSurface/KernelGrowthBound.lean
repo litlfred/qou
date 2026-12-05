@@ -30,7 +30,7 @@ an overclaim and is withdrawn.** Two independent reasons:
    `qⁿ`, so it is *not* an instance of this theorem regardless of its order.
 2. **Wrong growth shape — the slope.** For a genuine q-difference equation the
    relevant invariant is the **q-Gevrey order** (the Newton polygon's *q-slope*),
-   and `QOU.Mathlib.QGevreyOrder.IsQGevreyOrder q s a` records what that means:
+   and `QGevreyOrder.IsQGevreyOrder q s a` records what that means:
    `‖aₙ‖ ∼ Cⁿ · q^{s·n²/2}` — **super-geometric**, with `n²` in the exponent.
    `growth_bound_depth2` concludes `|Bₙ| ≤ C·Rⁿ`, which is purely geometric. So
    it is precisely the **`s = 0`** corner of that scale and says nothing about a

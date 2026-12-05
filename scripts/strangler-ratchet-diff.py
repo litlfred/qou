@@ -58,7 +58,7 @@ def ratchets() -> dict:
 TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
-COUNT = re.compile(r"^(?P<cls>[\w-]+):\s*(?P<old>\d+)\s*->\s*(?P<new>\d+)")
+COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
 
 
 def git(*a, cwd=ROOT):
@@ -76,8 +76,11 @@ def parse(out: str) -> dict:
         _, path, rest = m.groups()
         c = COUNT.match(rest)
         if c:
-            found[(path, c["cls"])] = int(c["new"])
+            found[(path, c["cls"] or "count")] = int(c["new"])
         else:
+            # Drop a trailing "| <line>: <source>" excerpt: line numbers move
+            # between base and head and must not make an old finding look new.
+            rest = rest.split("|", 1)[0]
             found[(path, re.sub(r"\s+", " ", rest).strip())] = 1
     return found
 
@@ -88,12 +91,16 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
         return None
     r = subprocess.run([sys.executable, str(p), "--check"], cwd=root,
                        capture_output=True, text=True, timeout=600)
+    if r.returncode not in (0, 1):
+        # The ratchet itself failed (traceback, missing tool). Its silence is
+        # not "no findings": an empty base would make every head finding new.
+        raise RuntimeError(f"{script} exited {r.returncode} in {root}: {r.stderr.strip()[-300:]}")
     return parse(r.stdout + r.stderr), r.stdout
 
 
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-{sha[:12]}"
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v2-{sha[:12]}"
     if (cache / ".done").exists():
         return cache
     r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
@@ -103,6 +110,11 @@ def base_tree(sha: str) -> Path | None:
     cache.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
         t.extractall(cache, filter="data") if sys.version_info >= (3, 12) else t.extractall(cache)
+    # Some ratchets list files with `git ls-files` (divided-power-survey.py):
+    # give the extracted tree an index, or they fail and read as empty.
+    for cmd in (["git", "init", "-q"], ["git", "add", "-A"]):
+        if subprocess.run(cmd, cwd=cache, capture_output=True).returncode != 0:
+            return None
     (cache / ".done").write_text(sha)
     return cache
 
@@ -156,6 +168,8 @@ def selftest() -> int:
               "STALE Y.lean field-class: 1 -> 0\nnoise\n")
     got = parse(sample)
     assert got == {("QOU/A.lean", "['analysis']"): 1, ("X/B.lean", "field-class"): 6}, got
+    dp = parse("  NEW   a/Z.lean  | 67: def s := b n / n !\n  GREW  a/T.lean  (10 -> 11)\n")
+    assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
     print("selftest ok")
@@ -180,6 +194,20 @@ def main() -> int:
         return 0 if a.warn else 3
     bad = []
     rs = ratchets()
+    try:
+        bad = check_all(rs, broot)
+    except RuntimeError as e:
+        print(f"strangler-ratchet-diff: UNKNOWN — {e}")
+        return 0 if a.warn else 3
+    for bl in sorted([*(ROOT / "docs/audits").glob("*baseline*.json"),
+                      *(ROOT / "scripts").glob("*baseline*.json")]):
+        bad += [f"baseline: {x}  (baselines only shrink)"
+                for x in baseline_growth(broot, str(bl.relative_to(ROOT)))]
+    return report(bad, sha, rs, a)
+
+
+def check_all(rs: dict, broot: Path) -> list:
+    bad = []
     for gid, script in rs.items():
         h = run_ratchet(ROOT, script)
         if h is None:
@@ -188,14 +216,15 @@ def main() -> int:
         if memo.exists():
             b = ({tuple(k.split("\t", 1)): v for k, v in json.loads(memo.read_text()).items()}, "")
         else:
-            b = run_ratchet(broot, script) or ({}, "")
+            b = run_ratchet(broot, script) or ({}, "")  # absent at base: all new
             memo.write_text(json.dumps({"\t".join(k): v for k, v in b[0].items()}))
         for key, n in sorted(h[0].items()):
             if n > b[0].get(key, 0):
                 bad.append(f"{gid}: {key[0]}  {key[1]}" + (f"  ({b[0].get(key, 0)} -> {n})" if n > 1 else ""))
-    for bl in sorted((ROOT / "docs/audits").glob("*baseline*.json")):
-        bad += [f"baseline: {x}  (baselines only shrink)"
-                for x in baseline_growth(broot, str(bl.relative_to(ROOT)))]
+    return bad
+
+
+def report(bad: list, sha: str, rs: dict, a) -> int:
     if not bad:
         if a.quiet:
             return 0

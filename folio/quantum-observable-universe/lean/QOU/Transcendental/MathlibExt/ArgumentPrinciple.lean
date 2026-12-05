@@ -21,8 +21,8 @@ This is the **argument principle**. It is the least-Analysis-blocked of the thre
 `PentagonRigidity` infra walls (PI-1 Hadamard factorization, PI-2 elliptic
 divisor-degree, PI-3 here): PI-2's degree-zero theorem and PI-1's canonical-product
 zero-counting BOTH reduce to it (`elliptic_divisor_degree_zero` is now proved in
-`QOU.Mathlib.LiouvilleThird` via the annulus version of this theorem,
-`QOU.Mathlib.ArgumentPrincipleAnnulus`; a canonical product's zero count is this
+`LiouvilleThird` via the annulus version of this theorem,
+`ArgumentPrincipleAnnulus`; a canonical product's zero count is this
 integral applied to an entire `f`). The `f'/f`-integrand carries the *analytic*
 content; the RHS is the purely-combinatorial divisor sum.
 
@@ -155,7 +155,7 @@ the CI gate.
 
 open Filter Topology Complex
 
-namespace QOU.Mathlib.ArgumentPrinciple
+namespace ArgumentPrinciple
 
 /-! ### Combinatorial brick: `#zeros − #poles = Σ ord` (analysis-free) -/
 
@@ -685,4 +685,4 @@ theorem entire_zero_count {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R)
     exact (Finset.sum_congr rfl (fun w hw => (Int.toNat_of_nonneg (hnn w hw)).symm))
   rw [key, hZ, Int.cast_natCast]
 
-end QOU.Mathlib.ArgumentPrinciple
+end ArgumentPrinciple
