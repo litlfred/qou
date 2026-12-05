@@ -10,6 +10,7 @@ from __future__ import annotations
 import json, sys, time
 from itertools import product
 from pathlib import Path
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent)); sys.path.insert(0, str(_HERE))
 import photon_pair_chain_hadic_probe as B  # noqa: E402
@@ -189,7 +190,7 @@ def main() -> int:
         ref = json.loads((_HERE / "q_ilp_ehrhart_extend_k12_m4.witness.json").read_text())
         out["matches_ehrhart_extend_k12_m4"] = sorted(map(tuple, ref["feasible"])) == sorted(feas)
         assert out["matches_ehrhart_extend_k12_m4"]
-    txt = json.dumps(out, indent=1)
+    txt = json.dumps(f64_repr_strings(out), indent=1)
     (_HERE / f"q_ilp_box_fast_k{KMAX}_m{MMAX}.witness.json").write_text(txt + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "feasible"}, indent=1))
     return 0

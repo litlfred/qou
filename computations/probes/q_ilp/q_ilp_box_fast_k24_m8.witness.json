@@ -41,6 +41,6 @@
   "all_trD_positive": true
  },
  "cost_min": 30,
- "seconds_char_tables": 29.1,
- "seconds_states": 8.4
+ "seconds_char_tables": "81.1",
+ "seconds_states": "22.9"
 }

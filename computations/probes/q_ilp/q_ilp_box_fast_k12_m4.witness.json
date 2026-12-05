@@ -5403,8 +5403,31 @@
   ]
  ],
  "Z_box_q0_20digits": "183739032553892123861",
+ "P7_probeB": {
+  "weight1": {
+   "trD": {
+    "mean": "0.4541653218",
+    "spread": "0.3810192091"
+   },
+   "cost": {
+    "mean": "50.11861297",
+    "spread": "11.37605278"
+   }
+  },
+  "traceweight": {
+   "trD": {
+    "mean": "0.7738190485",
+    "spread": "0.4319837127"
+   },
+   "cost": {
+    "mean": "51.51006076",
+    "spread": "11.43758001"
+   }
+  },
+  "all_trD_positive": true
+ },
  "cost_min": 30,
- "seconds_char_tables": 13.1,
- "seconds_states": 0.1,
+ "seconds_char_tables": "33.2",
+ "seconds_states": "0.6",
  "matches_ehrhart_extend_k12_m4": true
 }
