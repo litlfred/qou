@@ -21,7 +21,7 @@ Sorry-free, axiom-free; only `ℕ` and `ℤ`.
 
 namespace MertensFunction
 
-open QOU.Infra.MertensConvolution
+open MertensConvolution
 
 /-- **The `ε = 0` Mertens bound**, cleared of roots: one constant `C` with `M(n)^2 ≤ C n` for all
 `n`, i.e. `|M(n)| ≤ √C · √n`. -/
