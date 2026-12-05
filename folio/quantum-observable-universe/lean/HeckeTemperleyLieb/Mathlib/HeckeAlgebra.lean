@@ -1068,7 +1068,7 @@ example : (0 : ℚ) < H4.poincare (-3 / 7 : ℚ) := H4.poincare_pos _
 example : H4.poincare (2 : ℝ) ≠ 0 := H4.poincare_ne_zero 2
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Symmetric Wedderburn projector `e_[4]` for `H_4(q)` over `ℝ`:
     the **length-weighted** coefficient function
     `i ↦ q^{ℓ(i)} / P₄(q)` with `ℓ = lengthFn 4` the Coxeter
@@ -1082,7 +1082,7 @@ noncomputable def H4.blockSym4 {K : Type u} [Field K] [LinearOrder K] [IsStrictO
   fun i =>
     q ^ (lengthFn 4 i) / H4.poincare q
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- Antisymmetric Wedderburn projector `e_[1^4]` for `H_4(q)`:
     `i ↦ (-q⁻¹)^{ℓ(i)} / P₄(q⁻¹)` — sign-block weights at the
     `-q⁻¹` Hecke eigenvalue, normalized by the Poincaré
@@ -1099,18 +1099,18 @@ Stated as the defining identity rather than at a fixed index: per-index values
 depend on the noncomputable basis enumeration, as `blockSym4`'s docstring says, so
 `blockSym4 q 0 = 1 / P(q)` would silently assume the identity permutation sits at
 index `0`. It does not follow from anything here. -/
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
     H4.blockSym4 (2 : ℚ) = fun i => (2 : ℚ) ^ (lengthFn 4 i) / H4.poincare (2 : ℚ) :=
   rfl
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 example :
     H4.blockSym4 (2 : ℝ) = fun i => (2 : ℝ) ^ (lengthFn 4 i) / H4.poincare (2 : ℝ) :=
   rfl
 
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **`S_4` length distribution**: the number of permutations at
     Coxeter length `0,…,6` is `1, 3, 5, 6, 5, 3, 1` (the
     coefficient row of `P₄`; total `24 = 4!`).  Evaluated by
@@ -1132,7 +1132,7 @@ theorem H4.s4_length_card :
       (fun w => coxeterLength w = 6)).card = 1) := by
   decide
 
-open QOU.Mathlib.PermutationEnumeration in
+open PermutationEnumeration in
 /-- **Poincaré sum identity** for the `H_4` basis:
     `Σ_{i} q^{2 ℓ(i)} = P₄(q)` — the squared-length weights over
     the 24 basis indices sum to the `S_4` Poincaré polynomial.

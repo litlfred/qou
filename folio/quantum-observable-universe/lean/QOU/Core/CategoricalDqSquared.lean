@@ -69,7 +69,7 @@ open scoped CategoryTheory CategoryTheory.MonoidalCategory
 --            contains 'QOU.q_param' from QOU.BraidKnot.CasimirShared
 --
 -- Bean `qou-kfcl`.
-open QOU.GroundRing
+open GroundRing
 
 namespace QOU
 

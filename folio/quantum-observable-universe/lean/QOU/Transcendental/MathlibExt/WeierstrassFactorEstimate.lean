@@ -46,7 +46,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Algebra.Order.Ring.GeomSum
 import Mathlib.Algebra.Ring.Regular
 
-namespace QOU.Mathlib.WeierstrassFactorEstimate
+namespace WeierstrassFactorEstimate
 
 open scoped BigOperators
 open intervalIntegral
@@ -314,4 +314,4 @@ theorem norm_one_sub_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 
         rw [intervalIntegral.integral_const_mul, integral_pow_mul_exp_expSumR]
         ring
 
-end QOU.Mathlib.WeierstrassFactorEstimate
+end WeierstrassFactorEstimate

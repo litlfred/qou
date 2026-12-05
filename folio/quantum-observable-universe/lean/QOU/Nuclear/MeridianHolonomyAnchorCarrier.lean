@@ -84,7 +84,7 @@ they order magnitudes), which is the correct wall placement.
 
 namespace QOU.QBeta.MeridianHolonomyAnchorCarrier
 
-open QOU.QBeta.BarParityZeta4Swap
+open BarParityZeta4Swap
 open QOU.Knot.CuspShapeBarParity
 
 /-- **Boost-hyperbola sensitivity identity.** The logarithmic `q`-sensitivity of
