@@ -39376,8 +39376,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 157145,
-          "size": "153.5 KB"
+          "bytes": 157558,
+          "size": "153.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -40035,14 +40035,29 @@
           "size": "6.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean",
+          "bytes": 30100,
+          "size": "29.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/ExpTrunc.lean",
+          "bytes": 5246,
+          "size": "5.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/FormalBridgeA.lean",
-          "bytes": 31445,
-          "size": "30.7 KB"
+          "bytes": 31805,
+          "size": "31.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/FourStrand.lean",
           "bytes": 9350,
           "size": "9.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/HeckeRigidity.lean",
+          "bytes": 3761,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/Hexagon.lean",
@@ -40101,8 +40116,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/Sl2HeckeAndMassTrace.lean",
-          "bytes": 184238,
-          "size": "179.9 KB"
+          "bytes": 179257,
+          "size": "175.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/HabiroAdicCutAndHahnTransseriesError.lean",
@@ -40411,13 +40426,28 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean",
-          "bytes": 24154,
-          "size": "23.6 KB"
+          "bytes": 24234,
+          "size": "23.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH3Degree2.lean",
+          "bytes": 60871,
+          "size": "59.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH4.lean",
-          "bytes": 90565,
-          "size": "88.4 KB"
+          "bytes": 90660,
+          "size": "88.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH4Survival.lean",
+          "bytes": 25038,
+          "size": "24.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH4Table.lean",
+          "bytes": 155929,
+          "size": "152.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LevelSufficiency.lean",
@@ -41183,6 +41213,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/U4NormalForm.lean",
           "bytes": 5021,
           "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/U4NormalFormProduct.lean",
+          "bytes": 14375,
+          "size": "14.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/UniversalDK.lean",
@@ -51055,6 +51090,11 @@
           "size": "4.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ReadingThreeTraceFloor.lean",
+          "bytes": 2862,
+          "size": "2.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ReadingsExchangeSignNoGo.lean",
           "bytes": 5497,
           "size": "5.4 KB"
@@ -51468,6 +51508,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TwoBodyIsovectorCount.lean",
           "bytes": 2952,
           "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/TwoRowContentSum.lean",
+          "bytes": 3951,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TwoRowFrobeniusPullbackWeights.lean",

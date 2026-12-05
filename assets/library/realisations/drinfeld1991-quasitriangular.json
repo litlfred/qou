@@ -17,14 +17,14 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/HAdicDrinfeld/FormalBridgeA.lean",
-      "line": 160
+      "line": 165
      },
      "package": "qou",
      "module": "QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA",
      "href": "en/lean/qou/#/m/QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA/QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA.DrinfeldKohnoCited",
      "description": {
       "layer": "L2",
-      "text": "**The cited Drinfeld–Kohno comparison, on three strands, modulo `h^N`**: every rational\nassociator modulo degree `N` satisfies `DrinfeldJimboConj N`. Deriving this needs Drinfeld 1991\nTheorems A (the KZ associator and its uniqueness up to twist), A″ (a rational associator,\n`Φ = exp P(h t¹², h t²³)` with `P` a rational Lie series) and B (associators over `ℚ` are related\nby twists), together with the twist equivalence of `(U𝔤⟦h⟧, Δ, e^{ht/2}, Φ_KZ)` with `U_h𝔤`, which\nis in Drinfeld 1990, *Quasi-Hopf algebras* (not held), and Kohno 1987. Theorem A″ alone is\nrational existence only and mentions neither `U_h𝔤` nor Jimbo's R-matrix.\n\nThe claim ids below are not numeric, so `cited-result-audit.py` (which matches\n`#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's\n`candidates.json`."
+      "text": "**The cited Drinfeld–Kohno comparison, on three strands, modulo `h^N`**: every rational\nassociator modulo degree `N` satisfies `DrinfeldJimboConj N`. Deriving this needs Drinfeld 1991\nTheorems A (the KZ associator and its uniqueness up to twist), A″ (a rational associator,\n`Φ = exp P(h t¹², h t²³)` with `P` a rational Lie series) and B (associators over `ℚ` are related\nby twists), together with the twist equivalence of `(U𝔤⟦h⟧, Δ, e^{ht/2}, Φ_KZ)` with `U_h𝔤`, which\nis in Drinfeld 1990, *Quasi-Hopf algebras* (not held), and Kohno 1987. Theorem A″ alone is\nrational existence only and mentions neither `U_h𝔤` nor Jimbo's R-matrix.\n\nThe claim ids below are not numeric, so `cited-result-audit.py` (which matches\n`#theorem:<digits>`) does not register them; Theorem A″ has no claim id in the library's\n`candidates.json`.\n\n\n**Now proved** in `DrinfeldKohnoThree.drinfeldKohnoCited`, for every `N`, by rigidity of the Hecke\nalgebra `H₃(q)` (the Casimir of `H₃` is the intertwiner); the weight condition is part of what is\nproved there."
      },
      "usedBy": []
     }

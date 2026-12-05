@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "04b9b39ea93df7fa6ba20c4721755cfb2417c6dde7c236918b9376cadae1b6d3",
+    "sha256": "b80d99ab80c58d339dc3b97b996ca9318bd56b34e3fe7b30d9c45c0554719b1e",
     "entries": 12208,
     "bytes": 74478642
   },
@@ -22,7 +22,7 @@
       "bytes": 19425236,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 53225502
+        "bytes": 53316172
       }
     },
     {
@@ -309,7 +309,7 @@
       "bytes": 1548798,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 4765957
+        "bytes": 4765398
       }
     },
     {
