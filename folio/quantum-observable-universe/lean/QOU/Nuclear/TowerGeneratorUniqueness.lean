@@ -66,14 +66,13 @@ theorem coeff_one_unitTower_sq : coeff 1 ((unitTower : PowerSeries R) ^ 2) = 2 :
 /-! ## The step is forced, and with it the `q ↦ −q` breaking
 
 If `q` has the full unit tower in a step `s`, then `q·(1 − s) = 1` (`unitTower_iff`), so
-`s = 1 − q⁻¹ = ℏ_q` (`step_forced`). The step is not a choice. Since `ℏ_{−q} = 1 + q⁻¹ ≠ ±ℏ_q`,
+`s = 1 − q⁻¹ = ℏ_q` (`step_forced`, with `i = q⁻¹`). The step is not a choice. Since `ℏ_{−q} = 1 + q⁻¹ ≠ ±ℏ_q`,
 the θ-breaking of the tower factor (`TowerFactorStructure.towerFactor_not_theta_homogeneous`) is
 forced by the full-tower ruling plus unit coefficients.
 -/
 
-theorem step_forced {K : Type*} [Field K] {q s : K} (h : q * (1 - s) = 1) : s = 1 - q⁻¹ := by
-  have hq : q ≠ 0 := by rintro rfl; simp at h
-  field_simp
-  linear_combination -h
+theorem step_forced {K : Type*} [CommRing K] {q i s : K} (hi : q * i = 1)
+    (h : q * (1 - s) = 1) : s = 1 - i := by
+  linear_combination (1 - s) * hi - i * h
 
 end QOU.Nuclear.TowerGeneratorUniqueness
