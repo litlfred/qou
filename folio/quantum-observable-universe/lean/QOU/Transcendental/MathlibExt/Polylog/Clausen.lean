@@ -37,7 +37,7 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
   `sin_series_eq_jonquiere_shape` state the identity with that expression written out.
 -/
 
-namespace QOU.Transcendental.Polylog.Clausen
+namespace Polylog.Clausen
 
 open Real Set
 open scoped Nat
@@ -293,4 +293,4 @@ theorem Cl_2_pi_div_two_eq_catalan_series :
   rw [ClausenFunctionMathlibFiller.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
     clausenTwo_pi_div_two]
 
-end QOU.Transcendental.Polylog.Clausen
+end Polylog.Clausen
