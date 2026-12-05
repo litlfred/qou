@@ -286,6 +286,95 @@ and ³He 2.8e-16 (k = 4). s_k falls like q^{−O(k²)}, faster than |ρ_k| grows
 the earlier readings, the derived readings now bracket AME: the unweighted ones over-bind (1.4–3.8×) and the share one
 nearly removes the binding.
 
+**Why the real coupler drives the coupled chart to ≈ 0** (`computations/probes/mtower/m1_brunnian_channel_anatomy_probe.py`,
+output `.K6.out.txt`, ³H). Write x = (Σμr)²/((Σμ)(Σμr²)) with r_J = t_J/d_J and μ_J = [J+1]d_J. Two effects act together.
+(i) Magnitude: the coupled word's block coefficients r_J grow like q^{O(J²)} on the middle channels (at k = 5, r_21 ≈ 1.9e22
+against ≈ 5e5 for the split), so S₂ = Σμr² rises by 1.3e10, 1.2e21, 6.5e32, 4.0e45 at k = 3..6. The coupler has writhe 0,
+but its R-eigenvalues ±q^{(c(c+2)−a(a+2)−b(b+2))/4} do not cancel channel by channel once the q-6j recoupling mixes
+them. (ii) Sign: the r_J alternate in sign across J, and Σμr keeps only 4–7 % of Σ|μr| (k ≥ 3). Together these give
+x ≈ 1e-3 to 4e-4.
+With the polar coupler (|λ| set to 1, recoupling kept), (i) is gone: S₂ falls to 0.09–0.99 of the split's, and only the
+sign cancellation is left (Σμr keeps 20–100 % of Σ|μr|). The coupled chart stays at 0.25, 0.15, 0.12, 0.017, 0.18, 0.09
+for k = 1..6 and does not collapse. So **the collapse to 0 is the non-unitary size of the R-matrix at real q₀**, not
+the three-body topology. The over-binding that remains with the polar letter (2.5–2.9 MeV against 1.81) comes from the
+split nucleus's chart rising to ≈ 0.85 at k ≥ 5, while any scrambling coupler holds the coupled chart near 0.1–0.2.
+
+**Lean (`QOU/MassTheory/CouplerChartCancellation.lean`, sorry-free, axioms propext / Classical.choice / Quot.sound,
+over an ordered commutative ring).** Statements in words:
+- `chart_le_cancel_sq`: for weights μ_J ≥ 0, if |Σ μ_J r_J| ≤ c · Σ μ_J |r_J| (c is the cancellation ratio), then
+  (Σ μ r)² ≤ c² (Σ μ)(Σ μ r²). In chart terms the centre chart is at most c². Check against the probe: the real coupler's
+  c = 0.0659, 0.0562, 0.0464, 0.0406 (k = 3..6) give c² = 4.3e-3, 3.2e-3, 2.2e-3, 1.6e-3, above the observed x = 9.8e-4,
+  8.8e-4, 6.0e-4, 4.3e-4. The polar coupler at k = 4 has c = 0.196, c² = 0.038 ≥ x = 0.017.
+- `abs_trace_le_card`: an orthogonal block (Uᵀ U = 1) has |tr U| ≤ its dimension. `abs_weighted_trace_le`: with
+  block weights w_J ≥ 0, |Σ w_J tr U_J| ≤ Σ w_J dim_J, so an orthogonal coupler's normalised expectation in any positive
+  state lies in [−1, 1]. This is the polar coupler, provided its recoupled letters are orthogonal (checked numerically:
+  ⟨β_u β_u⁻¹⟩ = 1 at every k; the orthogonality of the normalised q-6j matrices at q > 0 is the standard input).
+- `sq_ne_one_of_pow`: a one-channel letter ε qᵉ with ε² = 1, e > 0 and q > 1 has square ≠ 1, so it is not orthogonal.
+  The real coupler's letters are of this form on every channel with nonzero Casimir difference.
+
+**Why the split nucleus's chart is high at k ≥ 4: fusion gain** (`computations/probes/mtower/m1_split_chart_fusion_gain_probe.py`,
+output `.K8.out.txt`, ³H = p ⊗ n ⊗ n). Each nucleon's own 3-strand chart falls with colour: x(p) = 0.39, 0.25, 0.35, 0.47,
+0.41, 0.36, 0.32, 0.28 and x(n) = 0.36, 0.29, 0.47, 0.28, 0.19, 0.14, 0.11, 0.08 (k = 1..8). The nucleon block
+coefficients show the same q^{O(J²)} growth on middle channels (at k = 8, r_12(p) ≈ 2.4e7). The split word's chart is
+0.26, 0.21, 0.40, 0.69, 0.85, 0.86, 0.78, 0.66, so the fusion gain x(split)/(x(p)x(n)²) is 5.0, 9.7, 5.1, 18, 57, 121, 214,
+321. Data processing (`CentreFusionDataProcessing.chiSum_fused_le_mul`) proves only that the gain is ≥ 1. Its size comes
+from fusing three far-from-Plancherel distributions through the Markov kernel, which pulls the fused distribution towards
+Plancherel. So the rise of x(split) is not the nucleons approaching Plancherel (they move away). It is the fusion average,
+and it peaks at k ≈ 6 and then falls as the nucleons' own collapse wins.
+Consequence for u₃: the over-binding has two non-unitary sources, the coupler's (above) and the nucleons'. The polar
+reading has so far been applied to the coupler only. Applying it to the nucleon words as well is the consistent test, and
+it is the next step.
+
+**Polar reading on the nucleons as well** (`computations/probes/mtower/m1_polar_nucleon_probe.py`, output `.K9.out.txt`).
+The engine's nucleon letter is L = αB σ_E + (β/B) σ_E⁻¹ with σ_E = s_k R and s_k = q^{k(k+2)/2}. This was checked: the
+engine's one-letter channel traces are s_k times the block route's R traces, ratio 1.1694 = q₀^{3/2} at k = 1 and
+1.5180 = q₀⁴ at k = 2. On channel c of its strand pair, L is the scalar L_c = αB s_k λ_c + β/(B s_k) λ_c⁻¹, and its polar
+part is sign(L_c). This is the polar decomposition of the letter operator, the same reading as σ ↦ sign(λ) for the
+coupler. Validation: the block route with the real L_c reproduces the engine's nucleon channel traces on every channel at
+k = 1, 2 (difference 0 at working precision). With polar nucleons and the polar coupler:
+
+| k | polar split x | polar coupled x | u₃ cumulative |
+|---|---|---|---|
+| 1 | 0.4467 | 0.4423 | 0.0036 |
+| 2 | 0.3751 | 0.3309 | 0.0322 |
+| 3 | 0.3346 | 0.1368 | 0.1220 |
+| 4 | 0.2942 | 0.0114 | 0.2062 |
+| 5 | 0.2612 | 9.2e-4 | 0.2538 |
+| 6 | 0.2336 | 4.6e-4 | 0.2793 |
+| 7 | 0.2115 | 1.8e-4 | 0.2928 |
+| 8 | 0.1937 | 2.9e-4 | 0.3000 |
+| 9 | 0.1796 | 6.7e-5 | 0.3038 |
+
+With the proved tail past 9 (≤ 0.0235), u₃ ∈ [0.280, 0.327], that is **1.27 to 1.49 MeV in U-1, the same for ³H and ³He**.
+The sign-only letters forget the p/n difference, because the two nucleon words differ only in letter magnitudes. AME's
+connected u₃ is 1.81 (³H) and 1.04 (³He) MeV, mean 1.43. This is the first reading on file that is neither 2–4× too large
+nor 1000× too small, but see the next paragraph: the polar reading is not a braid invariant. It is reported in the order it was derived (the reading was fixed before the comparison, as the
+consistent completion of the coupler-only polar test) and nothing is wired. Open points: (i) the polar reading is not yet
+shown to be Markov compatible or presentation independent, since sign(L_c) is taken letter by letter; (ii) the p/n split
+is lost; (iii) a production row needs Carl's tap.
+
+**The polar reading is not a braid-group representation** (`computations/probes/mtower/m1_polar_braid_relation_probe.py`,
+output `.K4.out.txt`). On three cables of colour k I compared full matrices on every channel. With the real letters, the
+braid relation σ₀σ₁σ₀ = σ₁σ₀σ₁ and B3-Bor = B3-Com (Lean `bor3_eq_com3`) hold exactly, k = 1..4. With the polar
+letters (sign(λ), q-6j recoupling at q₀) both fail. The largest entry difference is 0.016, 0.064, 0.18, 0.35 for the
+braid relation and 0.019, 0.074, 0.16, 0.30 for Bor vs Com, at k = 1..4. The polar letters combine eigenvalues at q = 1
+(signs) with recoupling at q = q₀, which is inconsistent. So the polar u₃ values above (1.27–1.49 MeV with polar
+nucleons, 2.5–2.9 MeV with the polar coupler only) depend on the word chosen, not only on the braid. They are not
+invariants and are not candidates for production as they stand. A consistent unitary version needs the letters and the
+recoupling at the same unitary point, i.e. q on the unit circle. That is a change of master parameter and only Carl can
+make it.
+
+**Shadow probe at a unitary point** (`computations/probes/mtower/m1_unitary_q_probe.py`, output `.K6.out.txt`; exploratory
+only, q₀ is unchanged and nothing is wired). Take q = e^{iθ} with θ = log q₀ = 0.10434, the rotation t ↦ it of q = eᵗ.
+The q-6j recoupling is implemented by the Racah formula for complex q. At real q₀ it matches the engine's recoupling to
+1e-40. At the unitary point, on three cables of colour k = 1..6, the braid relation and B3-Bor = B3-Com hold to 1e-40, and
+the coupler is unitary on every multiplicity space (U†U = 1 to 1e-39). So letters and recoupling taken at the same
+unitary point give a consistent, bounded reading, which the polar reading does not. The coupler's normalised expectation
+(cable-colour Plancherel weights) is real: 0.9986, 0.9748, 0.8505, 0.5090, 0.0433, −0.0479 for k = 1..6.
+A u₃ at this point needs three more pieces, each a modelling choice to be settled before any comparison: the nucleon Hecke
+words at complex q (their coefficients are polynomials in h, which becomes imaginary), the centre chart on complex
+traces (Σ[J+1]|t_J|²/d_J), and the slot function f at |q| = 1.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a

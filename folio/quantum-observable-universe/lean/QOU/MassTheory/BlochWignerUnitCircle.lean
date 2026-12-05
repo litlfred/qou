@@ -39,6 +39,7 @@
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
 
 /-- The Bloch-Wigner dilogarithm on the unit circle:
     `D(e^{iθ}) = Cl_2 θ`, where `Cl_2` is the Clausen function

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:48:34.084568+00:00",
-  "commitSha": "cffd74a55c885f681e17adfdca9adb007a4b9562",
+  "computedAt": "2026-12-05T10:24:03.813416+00:00",
+  "commitSha": "d4ce1a21f4f44aaa148f83042f5fb27f5129616e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "175fea823a72",
-  "scriptCommitSha": "584d6aa3a52a9916a46a3882af5e5fdbc258c93c",
+  "scriptHash": "59ca45adb84f",
+  "scriptCommitSha": "c6f718edf6eb7f4f39be4ea093a4f6892e375752",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -364,6 +364,34 @@
           }
         ]
       },
+      "binding_contact_budget": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+        "basis_excerpt": "class BondShareIsContactCount",
+        "gloss": "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
+        "conjectures": [
+          {
+            "label": "conj:bond-share-is-contact-count",
+            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
+            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
+            "title": "A nuclear bond keeps the bulk share at every contact"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
+      },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -525,7 +553,7 @@
         "derivation_status": "unclassified",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
+        "basis_excerpt": "A^{1/3} an ASSUMPTION",
         "gloss": "not yet classified"
       },
       "mirror_coulomb_cell_q0sq": {
@@ -976,7 +1004,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 33,
+      "Conditional": 34,
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": []

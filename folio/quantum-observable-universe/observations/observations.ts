@@ -43,6 +43,8 @@ export default chapter({
         "s5-equivariant-torus-knots-table-data",
         "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
+        "three-generations-even-ladder",
+        "three-generations-even-ladder-proof",
       ],
     }),
 
@@ -140,6 +142,7 @@ export default chapter({
         "three-strand-port-cap",
         "linear-spectral-measure",
         "bond-uses-one-fundamental-port",
+        "bond-share-is-contact-count",
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "decay-energy-scale",

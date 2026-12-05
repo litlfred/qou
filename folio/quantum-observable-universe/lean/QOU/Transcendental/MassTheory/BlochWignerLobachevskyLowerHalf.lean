@@ -19,6 +19,7 @@ statement on the lower half plane, so that `D` is given by the Λ-sum on all of
 open Complex
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- Below the real axis, `D` is minus the Λ-sum at the conjugate point. -/
 theorem blochD_eq_neg_lob_conj {z : ℂ} (hz : z.im < 0) :
