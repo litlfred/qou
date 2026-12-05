@@ -31,3 +31,5 @@ Follow-up to #9106 / #9107. On 2026-11-22 the owner chose "Prove it, plus fetch 
 - Greenberg 1964 (parastatistics) and Han–Nambu 1965
 
 2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open. #9130 proved the colour-singlet slice at n = 3. Open: the general skew Howe pairing and its citations; Cautis-Kamnitzer-Morrison, Jimbo 1986, Letzter/Kolb, Greenberg, Han-Nambu are not in library/ (owner upload needed).
+
+2026-12-05: row slice and eigen-tensor criterion in PR #11738; general pairing cited by Ref. Open: mixed shape (2,1), library PDFs.
