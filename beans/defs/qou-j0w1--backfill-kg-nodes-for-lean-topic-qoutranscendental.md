@@ -22,3 +22,11 @@ PR 11793 (same branch), commit f208a7991. Blocks: prop:five-two-volume-constant,
 
 ## 2026-12-05 batch 3
 PR 11990. Blocks: lem:rogers-dilogarithm-reflection, thm:rogers-abel-five-term, prop:five-two-branch-data-reflection-sum. Ledger regenerated (main's had drifted); internal dispositions for FigureEightKashaevHabiroReading and FiveTwoAngleSum re-applied, since a changed file hash had dropped them. Coverage 75 / 1029 / 3. Next: the Ohtsuki 5₂ chain (Nuclear.FiveTwo*, MassTheory.FiveTwo*); note that other modules in the topic are being moved by tnz PRs.
+
+## 2026-12-05 batches 4-7 (merged)
+- 11996 Ohtsuki 5_2 growth rate (conditional on OhtsukiAsymptotic + FiveTwoTriangulation; no claim the 5_2 volume conjecture is proved)
+- 11997 unit-circle root structure of the deformed 5_2 cubic (proved)
+- 12000 saddle-pair collision at arccos c* (proved)
+- 12001 level-seven log correction sums to -pi^2 (proved)
+- Finding: FiveTwoLevelSevenBridge.lean / FiveTwoLevelSevenAssembly.lean headers say the 5_2 sum rule is both open and proved, and carry working-log phrases; stale text, not edited.
+- Remaining 5_2 chain: Envelope{Assembly,Instance,Sum,Wiring}, ExtendIdentification, FlattenedPentagon, RootLabelling, Transport, ReflectionDischarged, BranchPinned{,B}, CurveDeriv, DeformedSaddleBranch, StepALogAlgebra, SumRuleIntegrandReal, DiscriminantReal, Horn/Inner*.
