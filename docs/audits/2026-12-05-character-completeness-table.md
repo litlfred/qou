@@ -118,7 +118,8 @@ These are statements about sl₅ acting on the module and about the quotient; th
 
 * **dim H¹(Bring surface) = 2g = 8**, genus 4, with S₅ acting. Sources: `docs/audits/2026-07-12-octonion-recovery-from-genus4-analysis.md` (8 = dim 𝕆, with the warning that "8 dims plus exceptional symmetry ⇒ octonions" is a seductive pattern), `2026-11-25-photon-jet-and-hearing-the-shape.md` (dim ker Δ₁ = 8, exact rank, not Lean), `2026-12-03-discussion-review.md` S13. `S5CharactersOnBringDeformations.lean` (`hochschild_invariants_of_base`) carries the S₅ character table (seven irreps) and counts Hochschild invariants 1, 2, 0, 0, 0.
 * **dim su(3) = 8** is a different 8 (colour adjoint, `2026-11-22-g2-colour-strand-map.md`, `2026-12-01-gluon-meson-selection.md`).
-* Neither feeds the completeness argument: the table uses only Λ(5) and the central ℤ/6. If the user's "eight invariants on SU(2)" is a third object (a functional-equation or cohomological-dimension statement), it was not located by title in `docs/audits`; keyword searches for "Hawkshield" and cohomological dimension found nothing at dimension 8. Open.
+* **Lead (reported by the q-Gamma thread, PR 11938; not independently verified here):** the Bring functional-equation files carry H¹(Γ₄,ℚ) ≅ ℚ⁸ and H¹(A₅,ℚ) = 0, group cohomology of the Bring group. This is a cohomological dimension equal to 2g = 8, and is the best current candidate for the owner's recalled "8". Pointer only; no map to the SM characters is derived.
+* Neither feeds the completeness argument: the table uses only Λ(5) and the central ℤ/6. If the user's "eight invariants on SU(2)" is a third object (a functional-equation or cohomological-dimension statement), the lead above is the candidate. Confirm with the owner.
 
 ## What this table does not cover (so nobody reads it as covering them)
 
