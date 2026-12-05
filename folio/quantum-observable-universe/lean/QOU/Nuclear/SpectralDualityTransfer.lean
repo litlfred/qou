@@ -52,6 +52,11 @@ relations across, two in each direction.
    infinite order in a domain with `q^{2k} ≠ 1`, `p_k` separates the two-row shapes of a fixed `n`
    whenever `D_k` does on the Casimir values; at `k = 1` this is `jm_injective`.
 
+**Categorical form** (`jmProd_twist`). The product of the JM eigenvalues (the full twist `Δ²`) on
+the block `(a, b)` satisfies `(∏ q^{2c})² · q^{3n} · q^{−n(n−1)} = q^{m(m+2)}`, `m = a − b`: the
+identity `θ_{V^{⊗n}} = θ_V^{⊗n} ∘ Δ²` with `θ_{L(m)} = q^{m(m+2)/2}`, squared to stay in `ℤ[q^{±1}]`.
+The JM product goes to the ribbon twist as the JM sum goes to the Casimir.
+
 **An instance of the duality data** (`jimboTwo`). `TwoRowJimboData` (PR #11644) was a named
 hypothesis with no instance. Here it has one at `n = 2`, on `End(V ⊗ V) = Matrix (Fin 4) (Fin 4) R`,
 with `J = 1 + Ř²` (Ř the standard `U_q(sl₂)` R-matrix on `V ⊗ V`, eigenvalues `q`, `−q⁻¹`) and `C`
@@ -60,7 +65,8 @@ matrices; the only hypothesis is that `[2] = q + q⁻¹` is a unit (the semisimp
 `J` and `C` are not defined as spectral elements: `J_eq` and `C_eq` are proved.
 `jimboTwo_operator` is then the operator identity `(q² − 1)(1 + Ř²) + (1 + q⁻²) = q·C` on `V ⊗ V`.
 
-What stays a hypothesis: the decomposition for `n ≥ 3`.
+`SpectralDualityTransferThree` gives the instance at `n = 3` on `V ⊗ V ⊗ V`.
+What stays a hypothesis: the decomposition for `n ≥ 4`.
 
 -- Ref: [jimbo1986] M. Jimbo, A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter
 --   equation, Lett. Math. Phys. 11 (1986) 247–252
@@ -288,7 +294,50 @@ theorem jmPow_eq_iff [IsDomain R] (k : ℕ) (hk : qp q (2 * k) ≠ (1 : R)) {a b
       linear_combination s
     exact mul_left_cancel₀ hk' h2
 
-/-! ### 5. An instance of the two-row Jimbo data at `n = 2` -/
+
+/-! ### 5. Categorical form: the JM product is the ribbon twist -/
+
+/-- **The product of the JM eigenvalues of the two-row diagram `(a, b)`**, `∏_{cells} q^{2c}`: the
+eigenvalue of the full twist `Δ² = L₁L₂⋯Lₙ` (Hecke normalisation) on the block. -/
+def jmProd (a b : ℕ) : R :=
+  (∏ t ∈ range a, qp q (2 * (t : ℤ))) * ∏ t ∈ range b, qp q (2 * (t : ℤ) - 2)
+
+theorem prod_qp_range (f : ℕ → ℤ) (n : ℕ) :
+    ∏ t ∈ range n, qp q (f t) = (qp q (∑ t ∈ range n, f t) : R) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [prod_range_succ, ih, sum_range_succ, qp_add]
+
+theorem sum_range_two_mul (a : ℕ) : ∑ t ∈ range a, 2 * (t : ℤ) = (a : ℤ) * (a - 1) := by
+  induction a with
+  | zero => simp
+  | succ a ih => rw [sum_range_succ, ih]; push_cast; ring
+
+/-- `∏_{cells} q^{2c} = q^{a(a−1) + b(b−3)}`. -/
+theorem jmProd_eq (a b : ℕ) :
+    jmProd q a b = (qp q ((a : ℤ) * (a - 1) + (b : ℤ) * (b - 3)) : R) := by
+  rw [jmProd, prod_qp_range, prod_qp_range, ← qp_add, sum_range_two_mul]
+  congr 1
+  have : ∑ t ∈ range b, (2 * (t : ℤ) - 2) = ∑ t ∈ range b, 2 * (t : ℤ) - 2 * b := by
+    rw [sum_sub_distrib]; simp [mul_comm]
+  rw [this, sum_range_two_mul]
+  ring
+
+/-- **Full twist = ribbon twist, block by block.** With `n = a + b`, `m = a − b`,
+`(∏_{cells} q^{2c})² · q^{3n} · q^{−n(n−1)} = q^{m(m+2)}`.
+Read with `q^{1/2}`: the full braid twist `q^{−n(n−1)/2}·∏ q^{2c}` times `θ_V^{n} = q^{3n/2}` is
+`θ_{L(m)} = q^{m(m+2)/2}`, the categorical identity `θ_{V^{⊗n}} = θ_V^{⊗n} ∘ Δ²` on the spin-`m/2`
+isotypic block. So the multiplicative JM invariant transfers to the twist exactly as the additive
+one (`jm_spectral`) transfers to the Casimir. -/
+theorem jmProd_twist {a b : ℕ} (hab : b ≤ a) :
+    jmProd q a b ^ 2 * qp q (3 * ((a : ℤ) + b)) * qp q (-(((a : ℤ) + b) * ((a : ℤ) + b - 1)))
+      = (qp q (((a - b : ℕ) : ℤ) * (((a - b : ℕ) : ℤ) + 2)) : R) := by
+  rw [jmProd_eq, pow_two, ← qp_add, ← qp_add, ← qp_add]
+  congr 1
+  push_cast [hab]
+  ring
+
+/-! ### 6. An instance of the two-row Jimbo data at `n = 2` -/
 
 section Instance
 
@@ -518,6 +567,7 @@ theorem jimboTwo_operator (s : R) (hs : s * (qp q 1 + qp q (-1)) = 1) :
   have h := jm_casimir_operator q (jimboTwo q s hs)
   rw [jimboTwo_J, jimboTwo_C] at h
   simpa using h
+
 
 end Instance
 

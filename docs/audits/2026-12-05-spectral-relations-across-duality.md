@@ -42,11 +42,21 @@ with `Δ(E)`, `Δ(F)`, `Δ(K)`) and `C` the coproduct cleared Casimir (`casimirV
 same data from any element satisfying the Hecke quadratic. `jimboTwo_operator` is the spectral
 relation as a matrix identity on `V ⊗ V`.
 
+Categorical form: `jmProd_twist`. The product of JM eigenvalues (full twist) on block `(a,b)` gives
+`(∏ q^{2c})² q^{3n} q^{−n(n−1)} = q^{m(m+2)}`, i.e. `θ_{V^{⊗n}} = θ_V^{⊗n} ∘ Δ²` with
+`θ_{L(m)} = q^{m(m+2)/2}`. The JM product goes to the ribbon twist as the JM sum goes to the Casimir.
+
+Three strands (`SpectralDualityTransferThree.lean`): `jimboThree` is a `TwoRowJimboData` instance
+on `End(V^{⊗3})` with `J = 1 + T₁² + T₂T₁²T₂` and `C` the coproduct Casimir, assuming only that
+`[3]` is a unit. Along the way: `C = (3 − 2q⁻² + q⁻⁴) + q⁻¹(q−q⁻¹)²(T₁ + T₂ + T₂T₁T₂)`
+(`casimirVVV_eq`), and the reflection sum has only the eigenvalues `q³ + 2q`, `q − q⁻¹` (`Slit_quad`:
+no `(1,1,1)` block). The 8 × 8 checks are brute force (about 3 minutes to compile).
+
 ## Which open gaps it bears on
 
 | Gap | Bearing | Status |
 |---|---|---|
-| Instance of `TwoRowJimboData` | Instance at `n = 2` over any ring with `[2]` a unit. `n ≥ 3` still a hypothesis; next step is `n = 3` on `V^{⊗3}` (8 × 8, same method: `L₃ = T₂T₁²T₂`). | partly closed |
+| Instance of `TwoRowJimboData` | Instances at `n = 2` (`[2]` a unit) and `n = 3` (`[3]` a unit). `n ≥ 4` still a hypothesis; brute force does not scale, so a general `n` needs the Jones–Wenzl / Ocneanu route. | closed for n ≤ 3 |
 | Čech/PL eigenphase (tnz4, PR #11687) | `dick_eq_chebyshevC`: the JM power sums are the same `C_k(tr M)` that `Core/Braid/Eigenpair` uses for `det M = 1`. The Casimir eigenphase is `q^{m+1}`, and the JM power sums are its `C_k`. A dictionary, not a new value. | dictionary |
 | Q_β ×2.04 | C1 is the trace with equal block weights on `V³` (PR #11622). Every central reweighting (JM power sum or Casimir polynomial) is in one family, and equal weights are its spin-blind point. So the ×2.04 cannot come from swapping a JM weight for a Casimir weight. Does not move the number. | no closure |
 | M1 channel weight | Any Hecke-side channel weight built from the JM spectrum is a polynomial in the Casimir of the channel, so it is a spin-channel weight. It does not fix the open Brunnian datum. | no closure |
