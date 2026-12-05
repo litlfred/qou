@@ -4,8 +4,8 @@ description: >-
   Keep a finished strangler finished. Use when a commit or PR touches Lean or a
   ratchet baseline, when merging a qou PR, when a lean-qa ratchet goes red on
   main, or when starting or closing a strangler migration (transcendental
-  boundary, generic base ring, MathlibExt namespace, divided powers, Coev
-  routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
+  boundary, per-theorem transcendental, generic base ring, MathlibExt namespace,
+  divided powers, Coev routing). Runs every strict lean-qa ratchet diff-scoped, so only crossings the
   change itself adds are reported, and refuses baseline growth.
 ---
 
@@ -36,7 +36,7 @@ with no edit here.
 |---|---|---|
 | Every `git commit` that stages `.lean` or a baseline | run by `scripts/pretooluse-bash-dispatch.sh` as `--base HEAD --warn --quiet` | warning in the session, never blocks (~40 s) |
 | Before sending a PR to the merge thread | `python3 scripts/strangler-ratchet-diff.py` (merge base with origin/main) | fix every line it prints |
-| Merging agent, per PR | same, on the PR head | name findings in the merge report (warning; see below) |
+| Merging agent, per PR | same, on the PR head | **blocks the merge** on exit 1 (see Gate status) |
 | Post-merge sweep on main | `python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
 
 Exit codes: 0 clean, 1 crossing found, 3 merge base unavailable (UNKNOWN, never
@@ -53,6 +53,11 @@ compares against an origin/main that is ahead of HEAD.
   if the file is typed over ℝ/ℂ in substance, it belongs behind the boundary.
 - **mathlibext-namespace:** use the namespace Mathlib would use, or move the
   file out of `MathlibExt/` if it is QOU-specific.
+- **transcendental-per-theorem** (owner 2026-12-04): move algebraic lemmas of the
+  file to Core over a commutative ring (keep names with `export`), re-prove
+  convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
+  per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
+  See `qou-lean-rules` §7e.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
@@ -67,12 +72,26 @@ Never weaken a statement, add `sorry`, an `axiom`, a trivial `True` or
 
 ## Gate status
 
-Today the merge-time run is a **warning**, as the fsh-guts deletion guard is:
-the fast-merge ruling (2026-11-27) allows only `merge:guard` and the JSON-LD KG
-check to block. Whether a diff-scoped strangler crossing should block a merge is
-the owner's call (card asked 2026-12-04, thread "Keep every strangler
-closed"); record the answer in `docs/coordination/owner-rulings.md` and update
-this section and `qou-merge-workflow`.
+**Blocking in the merge queue; warnings everywhere else** (owner card
+2026-12-04, *"Block on merge queue only"*; ledger row in
+`docs/coordination/owner-rulings.md`).
+
+- **Merge queue: BLOCKS.** Before merging a PR, the merging agent runs
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head (merge base with
+  `origin/main`). Exit 1 means the PR adds a NEW crossing or grows a baseline:
+  do not merge it. Send the finding back to the PR's thread and merge the rest
+  of the queue. Baseline growth with a `Strangler-admit:` line in the PR body
+  whose reason is a designed admit (detector widened, module renamed into the
+  boundary) is accepted. Exit 3 (merge base unavailable) is UNKNOWN: deepen the
+  fetch and re-run; never treat it as a pass.
+- **Commit hook and PR checks: warn only.** The PreToolUse commit hook and any
+  per-PR or CI run stay warnings, so a session is never bricked and authors can
+  push work in progress.
+- **Backlog never blocks.** Only what the PR itself adds counts.
+
+Why: in the four hours after the guard landed as warn-only, 38 crossings
+reached main (1 boundary module, 37 base-ring files) from other threads'
+merges.
 
 ## Starting or closing a strangler
 
