@@ -29,3 +29,7 @@ the Laplacian kernel, not a derived Coulomb law; this is a kernel-sensitivity te
   the median |error| over the eight pairs changes by less than 2 percentage points from the 1/r point arm (2.3 %).
 * L4: d needed (point charges) over A=13..39 has spread under 6 % (1/r point arm: 1.50..1.60, about 6 %); report either way.
 * Scope (a) reading only: a pass says the kernel shape is not the source of the heavy drift; it does not derive d.
+
+## Addendum (before the run; no results seen)
+Quadrature cost forced dps 18 for the LGF integrals (parallel `precompute_G.py`, cached to `g_classes.json`); the Poisson check in L1
+is therefore at (0,0,0) and (1,1,0) (all neighbour classes in the cache) rather than (1,1,2),(2,2,0), with threshold 1e-10 unchanged.
