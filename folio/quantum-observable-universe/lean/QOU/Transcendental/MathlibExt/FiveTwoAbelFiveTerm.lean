@@ -57,7 +57,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 Archimedean step: T1 `rogersL_fiveTerm` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.QBeta.FiveTwoAbelFiveTerm
+namespace FiveTwoAbelFiveTerm
 
 /-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra`, over a
 commutative ring with each denominator given with an explicit inverse; they are
@@ -452,4 +452,4 @@ theorem extended_sum {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
   obtain ⟨h1, h2, h3⟩ := extended_targets hx hlo hhi
   linarith
 
-end QOU.QBeta.FiveTwoAbelFiveTerm
+end FiveTwoAbelFiveTerm

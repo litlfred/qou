@@ -54,7 +54,7 @@ The input is the **log-sinc power series** (Lewin (4.23)): for `|x| < π`
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, §4.2, §7.1
 -/
 
-namespace QOU.Transcendental.Polylog.ClausenHorn
+namespace Polylog.ClausenHorn
 
 open Real Set Filter Topology
 open scoped Nat
@@ -514,4 +514,4 @@ theorem Lob_eq_horn {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
   rw [(hasSum_Lob_horn h0 h1).tsum_eq]
   ring
 
-end QOU.Transcendental.Polylog.ClausenHorn
+end Polylog.ClausenHorn

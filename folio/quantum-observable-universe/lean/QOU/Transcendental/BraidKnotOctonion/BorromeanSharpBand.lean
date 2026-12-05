@@ -41,7 +41,7 @@ open Real QOU.Archimedean
 theorem sum_log_two_sin_full {N : ℕ} (hN : 2 ≤ N) :
     ∑ j ∈ Finset.Icc 1 (N - 1), Real.log (2 * Real.sin ((j : ℝ) * (π / N)))
       = Real.log N := by
-  have hfull := QOU.MathlibExt.prod_two_sin_pi_div N (by omega)
+  have hfull := MathlibExt.prod_two_sin_pi_div N (by omega)
   rw [← Real.log_prod]
   · congr 1
     refine Eq.trans ?_ hfull
@@ -651,7 +651,7 @@ theorem sum_exp_neg_mul_mul_pred_le {a : ℝ} (ha : 0 < a) (n : ℕ) :
     push_cast
     have hx : (0:ℝ) ≤ x := by positivity
     nlinarith
-  have hG := QOU.MathlibExt.sum_exp_neg_mul_succ_sq_le ha n
+  have hG := MathlibExt.sum_exp_neg_mul_succ_sq_le ha n
   linarith
 
 /-- **The split at the peak.**  `⟨B⟩_N = Σ_{x<A} T_{l₀−(x+1)} + Σ_{m<N−l₀} T_{l₀+m}`,
@@ -889,7 +889,7 @@ theorem peak_mul_le_borromeanKashaev {N W : ℕ} (hN : 4 ≤ N) (hWr : borPeak N
           rw [Finset.mul_sum]
       _ ≤ _ := Finset.sum_le_sum hterm
       _ ≤ _ := hsub
-  have hG := QOU.MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb0 (W + 1)
+  have hG := MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb0 (W + 1)
   push_cast at hG
   rw [show ((W : ℝ) + 1 + 1) = (W : ℝ) + 2 by ring] at hG
   have hS1 : 1 ≤ S := by
