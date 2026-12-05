@@ -103,4 +103,4 @@ Comparison only: under the per-state reading Q_β(q₀) = 0.948 MeV (+21 %), aga
 scored and 0.782 MeV measured. Also proved by M6: per-state readings of V³ lie in [1 − h⁴[3]/2, 1]
 (`NucleonSectorCountRigidity`), so the sector cannot change the strong count.
 
-Adopting the per-state normalisation for the β reading is a core-definition change and needs Carl's own tap.
+Per-state (÷ dim W) was already chosen for the sector masses on card `cmsg_01CLiYvjTLE97k3bqmy2GDQM47DNt1oPsC1JVWaDYVYv6e` (answered 01:43Z, "Per-state expectation (÷ dim W)"), implemented in PRs #11699 and #11700. M6's result is the derivation behind that choice, and this audit stacks on it. Nothing further is wired here.
