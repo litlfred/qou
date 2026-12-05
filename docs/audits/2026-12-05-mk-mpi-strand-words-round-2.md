@@ -51,14 +51,38 @@ equal values. The only functionals that see more are the `q`-derivatives, such a
 (Murakami), so a ratio of 12 would need a chosen word pair, which §1 says the corpus does not
 have.
 
+## 4. The module route (owner "go", pre-registered as items 4–6)
+
+The corpus already places π and K in **one** module: the octet `8` of
+`meson-octet-decomposition` (`3 ⊗ 3̄ = 8 ⊕ 1`). So "derive which module the kaon and the
+pion carry" has an answer on record, and it is the same module.
+
+- **Module-level functionals** (`dim_q 8`, the Casimir, the ribbon twist) are constant on
+  the weights of one module: ratio 1.
+- **Branching functionals.** Under `8 → sl₂ × u(1)` the pion is at `(I, Y) = (1, 0)` and the
+  kaon at `(1/2, ±1)`. Classical kaon/pion ratios: `dim` 2/3, `I(I+1)` 3/8,
+  `I(I+1) − Y²/4` 1/4, and their inverses. None is 12 or 1/12, and none squares to either
+  (Lean `branching_ratios_ne_twelve`). `Y²` vanishes on the pion, so its ratio is undefined.
+- **The corpus mass operator selects nothing.** `rem:meson-mass-splitting` uses the
+  first-order octet operator `m² = a + bY + c(I(I+1) − Y²/4)`. Lean
+  `first_order_octet_realises_every_ratio`: for **every** ratio `P` there are `(a, c)`, with
+  `b = 0`, giving `m_K²/m_π² = P`. `[3]_q[4]_q` is one point of a one-parameter family, fixed
+  only by the spurion ratio `a/c`. Under GMOR that ratio is `m_s/m̂`, so this is the GMOR iff
+  (`gmor_isospin_quark_ratio_iff`) seen from the octet side.
+
+Scope (a) for the branching list, and a selection statement for the operator. **The two
+routes left after §3, "derive the module" and "derive `μ_s/μ_d`", are one route**: the
+module is fixed (the octet), and the ratio is one number, the strange-to-light breaking
+strength. The corpus records that number as open (`intro-eightfold-status`, "strange mass
+scale (Open)").
+
 ## What is left
 
 The flavour difference between K and π is not on the word. It can only enter through the
 module, that is, a channel or label assignment. The channel route (#9477: four coloured
 isotypes of classical dimension 12 all have `dim_q = [3][4]`) and the fusion route (#11726) are
-both choices. So the open question in `qou-mk34` is now exactly: **derive which module the
-kaon and the pion carry**, or derive `μ_s/μ_d` independently (GMOR iff). Not excluded: a
-non-trace functional with an independently defined module.
+both choices. After §4 the open question in `qou-mk34` is one number: **derive the strange-to-light
+breaking strength** (`a/c`, equivalently `μ_s/μ̂`) independently of `[3]_q[4]_q`.
 
 ## Files
 

@@ -186,3 +186,108 @@ Gaussian); the one-loop constant is `1/4` where 4₁ has `3^{−1/4}`. Numerics
 (`borromean_series_check.py`, N = 64…512) converge to `25/48`, `9/64`, `6173/46080` at each
 order. Here the peak is not inversion-symmetric (the second point carries a `+h` shift), so
 the peak term has even orders too. Formal derivation, not a Lean proof.
+
+## Sharp band for the Whitehead sum (Lean, `WhiteheadSharpBand.lean`, sorry-free)
+
+Human statement (Carl's semantic-equivalence rule): for `N = 2M + 1`, `h = π/N`,
+`k₀ = ⌊M/2⌋`, `G = Cl₂(π/2)`, `P_M = whiteheadKashaev N M`, and any window `W` with
+`k₀ + W ≤ M`, `2(Wh)² < 1` and positive lower factor, for `M ≥ 7`:
+
+    c_N − e_N + log(L_W/√(N/2))  ≤  log P_M − 2NG/π + log 2  ≤  c_N + e_N + log(U_N/√(N/2)),
+
+with every quantity a closed form:
+`U_N = 4 + √(π/(κ_N h))`, `κ_N = sin 2σ/sin²σ = 2cos(h/2)/(1+sin(h/2))`, `σ = π/4 + h/4`;
+`L_W = √(π/b_W) − 2T_W − 2`, `b_W = 2h/(1 − 2(Wh)²)`, `T_W = e^{−b_W(W+1)²}/(b_W(W+1))`;
+`c_N = whCentre M` (explicit, `O(1/N)`) and `e_N = whPeakErr M` (explicit, `O(1/N²)`).
+Both logs are `O(N^{−1/2})`, so `log P_M = 2NG/π − log 2 + O(N^{−1/2})` and
+`fourG_mem_whitehead_sharp_cut` gives a cut for `4G` of width `O(N^{−3/2})`.
+Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+How it is proved:
+1. **Term pin** (`abs_log_whiteheadTerm_sub_main_le`): `log S_{M,k} = log g_{k+M} − log g_k − ½ log N`
+   exactly, then `log_kashaevProd_asymptotic` (from `kashaev_log_sum_asymptotic`) at `k` and
+   `k+M`. No `masterErr` anywhere.
+2. **U_q(su₂) step.** At `q^{2N} = 1`, `[k+M+1] = [M−k]`, so the recurrence collapses to
+   `[k+M choose M]_q = [M choose k]_q`: `whiteheadNum_succ_mul` (exact ratio) and
+   `whiteheadTerm_reflect` (`S_{M,k} = S_{M,M−k}`). The sum is exactly symmetric about `M/2`.
+3. **Strong log-concavity with explicit constants.** `log S_{k+1} − log S_k = 2ψ(t_k)`,
+   `ψ(t) = log sin(σ−t) − log sin(σ+t)`, `ψ′(t) = −sin 2σ/(sin²σ − sin²t)`. Hence
+   `ψ(t) ≤ −κ_N t` for all `t` (global Gaussian majorant) and `ψ(t) ≥ −2t/(1−2τ²)` for
+   `t ≤ τ` (Gaussian minorant in the window).
+4. **Gaussian sums** (`MathlibExt/GaussianSumBounds.lean`): Riemann sums against
+   `∫₀^∞ e^{−ax²} = ½√(π/a)`, with the tail `∫_T^∞ ≤ e^{−aT²}/(aT)`.
+5. **Peak value** (`abs_log_whiteheadPeak_sub_le`): Taylor of `Λ` at `π/4` and `3π/4`
+   (`Λ(π/4) = G/2`, `Λ(3π/4) = −G/2`) gives `log S_{k₀} = 2NG/π − ½ log 2 − ½ log N + c_N ± e_N`.
+   The `−½ log N` (half-product `√N`) cancels the Gaussian width `√(N/2)`.
+
+Numbers (`computations/probes/octahedral_level_cut/whitehead_sharp_band_table.py`,
+`W = ⌊√(N log N)⌋`):
+
+| N | lower | true | upper | 4G cut width |
+|---|---|---|---|---|
+| 129 | −1.350 | 0.0041 | 0.411 | 8.6e−2 |
+| 513 | −0.288 | 0.0010 | 0.225 | 6.3e−3 |
+| 2049 | −0.105 | 0.00026 | 0.118 | 6.8e−4 |
+
+The lower factor is positive from about `N = 129`; below that only the upper band applies.
+For comparison the `WhiteheadLevelCut` width is at least `(2π/N)·log N` (`0.023` at
+`N = 2049`), so the sharp cut is about 35× tighter there and the ratio grows like `√N/log N`.
+
+Open: the remaining `O(N^{−1/2})` comes from comparing sums with integrals (the `−2`
+and the `+4`); Poisson summation (exponentially small error) and the quartic curvature
+term would bring the band to the formal series' `h/6 + O(h³)`. The odd Laplace terms
+vanish identically by step 2.
+
+## Sharp band for the Borromean sum (Lean, `BorromeanSharpBand.lean`, sorry-free)
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**Human statement** (`borromeanKashaev_band`). Let `N ≥ 48`, `h = π/N`, `G = Cl₂(π/2)`
+(Catalan's constant), and `⟨B⟩_N = Σ_l T_l` the Borromean Kashaev sum of
+`BorromeanVolume.lean`. Let `W` be a window with `l₀ + W + 1 ≤ N`, `N ≤ 2(l₀ − W) + 1`,
+`(τ + h)² < 2`, `τ + 2h ≤ π/2` (`τ = 2(W+1)h`, `l₀ = ⌊(3N−1)/4⌋`) and `L_W > 0`. Then
+
+    c_N − e_N + log(L_W/(√N/2)) ≤ log⟨B⟩_N − 4NG/π − (3/2) log N + 2 log 2
+                                ≤ c_N + e_N + log(U_N/(√N/2)),
+
+with `c_N = borCentre N`, `e_N = borPeakErr N`, `U_N = borUpper N`, `L_W = borLower N W`
+all closed-form (sines, cosines, logs, exponentials, square roots of `N`, `W`, `π`).
+`eightG_mem_borromean_sharp_cut` multiplies by `2π/N`: `8G` (two regular ideal
+octahedra) lies in an explicit interval of width `O(N^{−3/2})`.
+
+Proof steps:
+
+1. **Exact term identity.** `log T_l = 4 log g_l − log g_{2l+1−N} − 2 log N`
+   (the full product `∏_{j<N} 2 sin(jπ/N) = N`).
+2. **Exact step.** `log T_{l+1} − log T_l = 2φ(u_l)`, `u_l = (2l+2−N)h`,
+   `φ(u) = 4 log(2cos(u/2)) − log(2 sin u) − log(2 sin(u+h))`.
+3. **Derivative.** `−φ′(u) = 1/sin u + cos(u/2+h)/(cos(u/2) sin(u+h))` (two cotangent
+   identities). So `−φ′ ≥ 1` everywhere, `−φ′ ≥ 2 − 3h` for `u ≤ 2π/3`,
+   `−φ′ ≤ 2/(1 − (τ+h)²/2)` within `τ` of `π/2`, and `φ(π/2) = −log cos h ∈ [0, 1/cos h − 1]`.
+4. **Gaussian sums** on both sides of `l₀` (`u_{l₀} − π/2 ∈ [0, 3h/2]`), reusing
+   `GaussianSumBounds.lean`. The drift `φ(π/2) ≠ 0` costs the factor `e^{2ηN}`, `η = 1/cos h − 1`,
+   which is `1 + O(1/N)`.
+5. **Peak value** (`abs_log_borromeanPeak_sub_le`, `N ≥ 12`): Kashaev pins at `l₀` and
+   `i₀ = 2l₀+1−N`, Taylor of `Λ` at `3π/4` and at `π/2` (`Λ(π/2) = 0`). The linear terms
+   cancel exactly against `2θ₀ − θᵢ` offsets, leaving
+   `log T_{l₀} = 4NG/π + log N − log 2 + c_N ± e_N`, `e_N = O(1/N²)`.
+
+Numbers (`computations/probes/octahedral_level_cut/borromean_sharp_band_table.py`,
+`W` chosen to maximise the lower end; every constant as defined in Lean):
+
+| N | lower | true | upper | 8G cut width |
+|---|---|---|---|---|
+| 48 | −2.705 | 0.0347 | 1.381 | 5.3e−1 |
+| 128 | −0.848 | 0.0129 | 0.671 | 7.5e−2 |
+| 512 | −0.327 | 0.0032 | 0.322 | 8.0e−3 |
+| 2048 | −0.147 | 0.0008 | 0.168 | 9.6e−4 |
+| 8192 | −0.070 | 0.0002 | 0.086 | 1.2e−4 |
+
+The band holds on both sides from `N = 48`. The true value tracks `25h/48` from the
+formal series. For comparison the `BorromeanLevelCut` width is at least
+`(2π/N)·log N + (12π/N)·log 2` (`0.036` at `N = 2048`), so the sharp cut is about 37×
+tighter there and the ratio grows like `√N·log N`.
+
+Open: as for Whitehead, the remaining `O(N^{−1/2})` is sum-versus-integral (the `+4`,
+`−3` and the `N e^{−2hW′(W′+1)}` tail); Poisson summation and the cubic/quartic
+curvature terms would bring it to the series `25h/48 + 9h²/64 + …`.

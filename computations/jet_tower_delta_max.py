@@ -55,7 +55,7 @@ HBAR_Q_SQ = HBAR_Q * HBAR_Q
 
 ATOMS = [
     # (label, Z, N, AME-derived B_total in MeV — for sanity reporting)
-    ("D",    1, 1,  _NI.AME2020_B_H2_MEV_5DP),
+    ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
     ("T",    1, 2,  float(AME_B_TRITIUM_MEV_VALIDATION)),
     ("3He",  2, 1,  float(AME_B_HE3_MEV_VALIDATION)),
 ]

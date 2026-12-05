@@ -52,8 +52,8 @@ def tower(ab, opt):
     return prod + single + z ** 2 * pair
 
 
-BA_REF = {"2H": _NI.AME2020_BA_H2_MEV_3DP, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV_3DP, "4He": _NI.AME2020_BA_He4_MEV_3DP, "6Li": _NI.AME2020_BA_Li6_MEV_3DP, "7Li": _NI.AME2020_BA_Li7_MEV_3DP,
-          "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV_3DP, "10B": _NI.AME2020_BA_B10_MEV_3DP, "11B": _NI.AME2020_BA_B11_MEV_3DP, "12C": 7.680}  # AME2020, ordering only
+BA_REF = {"2H": _NI.AME2020_BA_H2_MEV, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV, "4He": _NI.AME2020_BA_He4_MEV, "6Li": _NI.AME2020_BA_Li6_MEV, "7Li": _NI.AME2020_BA_Li7_MEV,
+          "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV, "10B": _NI.AME2020_BA_B10_MEV, "11B": _NI.AME2020_BA_B11_MEV, "12C": 7.680}  # AME2020, ordering only
 
 
 def spearman(a, b):

@@ -273,10 +273,10 @@ def main() -> int:
     print("\n  [S1] specificity controls (same shape, different cubic):")
     devs = []
     for nm, c in controls:
-        rts = mp.polyroots(c, maxsteps=300, extraprec=300)
-        r3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-15))
-        r1 = next(r for r in rts if mp.im(r) > 0)
-        r2 = next(r for r in rts if mp.im(r) < 0)
+        import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+        _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+        from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+        r3, r1, r2 = all_roots_mp(c)  # real, then Im > 0, then its conjugate
         s = sum(mp.re(saddle_V(y, b)) for y, b in zip([r1, r2, r3], [-1, 1, 1]))
         devs.append((nm, abs(s - tgt)))
         print(f"        {nm:16s} sum ReV = {mp.nstr(s, 15):>20s}   "

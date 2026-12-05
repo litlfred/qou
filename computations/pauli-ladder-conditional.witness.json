@@ -1,8 +1,8 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:48:33.419940+00:00",
-  "commitSha": "cffd74a55c885f681e17adfdca9adb007a4b9562",
+  "computedAt": "2026-12-04T18:44:59.288616+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -21,14 +21,6 @@
       "source": "mass-table-comprehensive summary"
     },
     {
-      "name": "t1_pair_bonus_in_preregistered_window",
-      "computed": "1.27850292191",
-      "expected": "1.20",
-      "passed": true,
-      "tolerance": "0.36",
-      "source": "computations/probes/beta_isospin_step/T1_INTERFACE_PREREGISTRATION.md"
-    },
-    {
       "name": "qbeta_set_size",
       "computed": "1009",
       "expected": "1009",
@@ -38,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "8da7fa4749b0",
-  "scriptCommitSha": "7026069238dc1933312f6f3ea58f330acf933622",
+  "scriptHash": "a524ad0db5aa",
+  "scriptCommitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -55,6 +47,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -63,7 +56,7 @@
     ],
     "reproduce": "python3 -u computations/pauli_ladder_conditional.py"
   },
-  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow). Also the composite Q_beta- row with the T = 1 interface pair bonus on top; Conditional on conj:t1-interface-pairing (owner card 2026-12-05).",
+  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).",
   "data": {
     "hypothesis": {
       "conjecture": "conj:pauli-ladder-fermi-spacing",
@@ -97,21 +90,6 @@
         "A_151_plus": "-37.8025"
       }
     },
-    "t1_pairing": {
-      "conjecture": "conj:t1-interface-pairing",
-      "lean_class": "QOU.Nuclear.T1InterfacePairing.PairBonus",
-      "derived_part": "beta- shifts +P (odd-odd), -P (even-even), 0 (odd A): qbeta_shift_* (T1InterfacePairing.lean)",
-      "readings": [
-        "P = -U1 ln mu_plus: one T = 1 interface per completed like pair",
-        "U1 = m_e/f (owner ruling 2026-12-04), the only scale tried"
-      ],
-      "not_blind": "the target pair bonus (1.16-1.22 MeV for A > 56) was known before the preregistered test",
-      "light_band_shortfall": "A 17-56 needs about 2.12 MeV; P is about 40 % short there",
-      "q0": "1.1099785827513808076",
-      "mu_plus": "0.75270211325196540159",
-      "U1_MeV": "4.5004123392215908533",
-      "P_MeV": "1.2785029219143958803"
-    },
     "composite_qbeta": {
       "count": 1009,
       "production_mean_abs_pct": "610.74963",
@@ -131,19 +109,10 @@
         "A_17_to_56": "38.8327",
         "A_57_to_150": "50.9683",
         "A_151_plus": "190.843"
-      },
-      "conditional_pair_mean_abs_pct": "234.38147",
-      "conditional_pair_median_abs_pct": "59.042454",
-      "conditional_pair_exothermic": 773,
-      "conditional_pair_median_abs_pct_by_band": {
-        "A_2_to_16": "25.5499",
-        "A_17_to_56": "39.4509",
-        "A_57_to_150": "47.2255",
-        "A_151_plus": "172.876"
       }
     }
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "reads the proton-pinned production mass table; evaluates mu_plus and U1 at the proton q0"
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

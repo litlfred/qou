@@ -139,10 +139,10 @@ def main():
         ("⁴He", 2, 2, float(AME_B_HE4_MEV_VALIDATION)),
         ("⁶Li", 3, 3, float(AME_B_LI6_MEV_VALIDATION)),
         ("⁷Li", 3, 4, float(AME_B_LI7_MEV_VALIDATION)),
-        ("⁹Be", 4, 5, _NI.AME2020_B_Be9_MEV_3DP),
-        ("¹²C", 6, 6, _NI.AME2020_B_C12_MEV_3DP_ALT2),
-        ("¹⁶O", 8, 8, _NI.AME2020_B_O16_MEV_3DP_ALT2),
-        ("⁴⁰Ca", 20, 20, _NI.AME2020_B_Ca40_MEV_3DP),
+        ("⁹Be", 4, 5, _NI.AME2020_B_Be9_MEV),
+        ("¹²C", 6, 6, _NI.AME2020_B_C12_MEV),
+        ("¹⁶O", 8, 8, _NI.AME2020_B_O16_MEV),
+        ("⁴⁰Ca", 20, 20, _NI.AME2020_B_Ca40_MEV),
     ]
 
     print("SHELL-BASED BINDING: transfer-matrix unfold approach")

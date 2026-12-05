@@ -558,7 +558,7 @@ witness = {
         "delta_net_float": float(net_n - net_p),  # legacy consumers
         "delta_nu": n_nu - p_nu,
         "delta_e": n_e - p_e,
-        "Q_observed_MeV": _NI.Q_BETA_MEV_AME_5DP,  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
+        "Q_observed_MeV": _NI.Q_BETA_MEV_AME,  # noqa: P31 — comparison-only snapshot in JSON output; live value from experimental_constants.Q_BETA_MEV
     },
 }
 

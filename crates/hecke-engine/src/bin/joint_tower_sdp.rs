@@ -307,7 +307,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 4,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(qou_named_inputs::AME2020_B_He4_MEV_4DP),
+            b_ame_mev: Some(qou_named_inputs::AME2020_B_He4_MEV),
         },
         // ─── ℓ = 4  lithium-6 (canonical atom_braid_word_3A(3,3)) ─
         //
