@@ -1,3 +1,5 @@
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Basic
 import QOU.Nuclear.FccOctahedralCavities
 
 /-!
@@ -37,5 +39,15 @@ theorem cls_ne_of_ne_axis (c : Pt) :
     cls (c.1, c.2.1 + 1, c.2.2) ≠ cls (c.1, c.2.1, c.2.2 + 1) := by
   refine ⟨?_, ?_, ?_⟩ <;> intro h <;> simp [cls, Prod.ext_iff] at h <;>
     obtain ⟨h1, h2⟩ := h <;> omega
+
+
+/-- Reading the four classes as the four spin-isospin states `(s, t) ∈ Bool × Bool` (a Wigner
+quartet), a pair of distinct states differs in spin only, isospin only, or both. Any three
+distinct states, the classes met by one octahedron, contain exactly one pair of each kind. -/
+def kind (a b : Bool × Bool) : ℕ := (if a.1 ≠ b.1 then 1 else 0) + (if a.2 ≠ b.2 then 2 else 0)
+
+theorem three_classes_have_one_pair_of_each_kind :
+    ∀ a b c : Bool × Bool, a ≠ b → a ≠ c → b ≠ c →
+      ({kind a b, kind a c, kind b c} : Finset ℕ) = {1, 2, 3} := by decide
 
 end QOU.Nuclear.OctahedronCosetClasses
