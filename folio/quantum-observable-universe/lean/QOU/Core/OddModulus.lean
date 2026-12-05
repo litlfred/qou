@@ -22,10 +22,10 @@ over `ℚ` with no limits.
 * **Log** (`logCut a = oddCut artanhCoeff 2 ((a−1)/(a+1))`, equal to
   `(logStep a).realCut` for `a > 0`): `logCut_monoOn` and `logCut_uniformOn` on every
   `[lo, hi]` with `0 < lo`.
-* **Arctan** (`arctanCut y`): `arctanCut_uniformOn` on `[lo, hi] ⊂ (−1, 1)`. The arctan
-  coefficients alternate in sign, so stages are not monotone term by term. Its
-  `MonoOn` is the bridge statement `arctanCut_monoOn` in
-  `QOU/Transcendental/Bridges/Periods/ArctanModulus.lean`.
+* **Arctan** (`arctanCut y`): `arctanCut_uniformOn` and `arctanCut_monoOn` on
+  `[lo, hi] ⊂ (−1, 1)`. The coefficients alternate in sign, so the monotonicity proof
+  pairs consecutive terms: each pair `y^p/p − y^{p+2}/(p+2)` is monotone on `[0, 1]`
+  by two polynomial inequalities. No derivative and no ℝ are used.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -286,5 +286,129 @@ theorem arctanCoeff_mul_le (k : ℕ) : |arctanCoeff k| * (2 * k + 1) ≤ 1 := by
 theorem arctanCut_uniformOn {lo hi : ℚ} (hlo : lo ^ 2 < 1) (hhi : hi ^ 2 < 1) :
     Cut.UniformOn arctanCut lo hi :=
   oddCut_uniformOn arctanCoeff_mul_le hlo hhi
+
+/-! ### Arctan monotonicity on cuts, by pairing stages
+
+The arctan coefficients alternate, so we pair them: the even stage `A_{2n}(y)` is
+`Σ_{j<n} g_{4j+1}(y)`, where `g_p(y) = y^p/p − y^{p+2}/(p+2)`. Each `g_p` is monotone on `[0, 1]`
+(`pair_mono`). The proof uses two inequalities: `b^p − a^p ≥ p a^{p−1}(b − a)`, and
+`p(b^{p+2} − a^{p+2}) ≤ (p+2)(b^p − a^p)`. Oddness extends monotonicity to `[−1, 1]`. -/
+
+/-- `b^p − a^p ≥ p a^{p−1}(b − a)` for `0 ≤ a ≤ b`. -/
+theorem pow_sub_pow_ge {a b : ℚ} (ha : 0 ≤ a) (hab : a ≤ b) (p : ℕ) :
+    p * a ^ (p - 1) * (b - a) ≤ b ^ p - a ^ p := by
+  rw [← geom_sum₂_mul, mul_comm (_ * _) (b - a), mul_comm (∑ i ∈ range p, _) (b - a)]
+  refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+  calc (p : ℚ) * a ^ (p - 1) = ∑ _i ∈ range p, a ^ (p - 1) := by
+        rw [sum_const, card_range, nsmul_eq_mul]
+    _ ≤ ∑ i ∈ range p, b ^ i * a ^ (p - 1 - i) := by
+        refine sum_le_sum fun i hi => ?_
+        have hi' : i + (p - 1 - i) = p - 1 := by have := mem_range.mp hi; omega
+        calc a ^ (p - 1) = a ^ i * a ^ (p - 1 - i) := by rw [← pow_add, hi']
+          _ ≤ b ^ i * a ^ (p - 1 - i) :=
+              mul_le_mul_of_nonneg_right (pow_le_pow_left₀ ha hab i) (pow_nonneg ha _)
+
+/-- **One pair is monotone on `[0, 1]`.** `p(b^{p+2} − a^{p+2}) ≤ (p+2)(b^p − a^p)`. -/
+theorem pair_mono {a b : ℚ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) {p : ℕ} (hp : 1 ≤ p) :
+    (p : ℚ) * (b ^ (p + 2) - a ^ (p + 2)) ≤ (p + 2) * (b ^ p - a ^ p) := by
+  have hge := pow_sub_pow_ge ha hab p
+  have hD : 0 ≤ b ^ p - a ^ p := sub_nonneg.mpr (pow_le_pow_left₀ ha hab p)
+  have hp0 : (0 : ℚ) ≤ p := Nat.cast_nonneg p
+  have hb2 : b ^ 2 ≤ 1 := by nlinarith
+  have hap : a ^ p ≤ a ^ (p - 1) := by
+    have e : a ^ p = a * a ^ (p - 1) := by rw [← pow_succ', Nat.sub_add_cancel hp]
+    rw [e]
+    have ha1 : a ≤ 1 := hab.trans hb
+    nlinarith [pow_nonneg ha (p - 1)]
+  have e : (p : ℚ) * (b ^ (p + 2) - a ^ (p + 2))
+      = p * b ^ 2 * (b ^ p - a ^ p) + p * a ^ p * ((b - a) * (b + a)) := by ring
+  rw [e]
+  have t1 : (p : ℚ) * b ^ 2 * (b ^ p - a ^ p) ≤ p * (b ^ p - a ^ p) := by
+    have := mul_le_mul_of_nonneg_right hb2 (mul_nonneg hp0 hD)
+    nlinarith
+  have hba : 0 ≤ b - a := by linarith
+  have hsum : b + a ≤ 2 := by linarith
+  have t2 : (p : ℚ) * a ^ p * ((b - a) * (b + a)) ≤ p * a ^ (p - 1) * (b - a) * 2 := by
+    have h1 : (b - a) * (b + a) ≤ (b - a) * 2 := mul_le_mul_of_nonneg_left hsum hba
+    have h2 : (p : ℚ) * a ^ p ≤ p * a ^ (p - 1) := mul_le_mul_of_nonneg_left hap hp0
+    have h3 : 0 ≤ (p : ℚ) * a ^ p := mul_nonneg hp0 (pow_nonneg ha p)
+    calc (p : ℚ) * a ^ p * ((b - a) * (b + a)) ≤ p * a ^ p * ((b - a) * 2) :=
+          mul_le_mul_of_nonneg_left h1 h3
+      _ ≤ p * a ^ (p - 1) * ((b - a) * 2) :=
+          mul_le_mul_of_nonneg_right h2 (by linarith)
+      _ = p * a ^ (p - 1) * (b - a) * 2 := by ring
+  linarith
+
+theorem arctanCoeff_even (j : ℕ) : arctanCoeff (2 * j) = 1 / (4 * j + 1) := by
+  rw [arctanCoeff, pow_mul, neg_one_sq, one_pow]; push_cast; ring_nf
+
+theorem arctanCoeff_odd (j : ℕ) : arctanCoeff (2 * j + 1) = -(1 / (4 * j + 3)) := by
+  rw [arctanCoeff, pow_succ, pow_mul, neg_one_sq, one_pow]; push_cast; ring_nf
+
+/-- Even arctan stages are monotone on `[0, 1]`. -/
+theorem arctan_even_stage_mono {a b : ℚ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n : ℕ) :
+    S arctanCoeff (2 * n) a ≤ S arctanCoeff (2 * n) b := by
+  induction n with
+  | zero => simp [S]
+  | succ n ih =>
+    have e : ∀ y, S arctanCoeff (2 * (n + 1)) y = S arctanCoeff (2 * n) y
+        + (y ^ (4 * n + 1) / (4 * n + 1) - y ^ (4 * n + 3) / (4 * n + 3)) := fun y => by
+      rw [show 2 * (n + 1) = 2 * n + 1 + 1 by ring, S, sum_range_succ, sum_range_succ, ← S,
+        arctanCoeff_even, show 2 * n + 1 = 2 * n + 1 from rfl, arctanCoeff_odd,
+        show 2 * (2 * n) + 1 = 4 * n + 1 by ring, show 2 * (2 * n + 1) + 1 = 4 * n + 3 by ring]
+      ring
+    rw [e, e]
+    have hp := pair_mono ha hab hb (p := 4 * n + 1) (by omega)
+    have h1 : (0 : ℚ) < 4 * n + 1 := by positivity
+    have h3 : (0 : ℚ) < 4 * n + 3 := by positivity
+    have key : a ^ (4 * n + 1) / (4 * n + 1) - a ^ (4 * n + 3) / (4 * n + 3)
+        ≤ b ^ (4 * n + 1) / (4 * n + 1) - b ^ (4 * n + 3) / (4 * n + 3) := by
+      rw [show 4 * n + 1 + 2 = 4 * n + 3 by ring] at hp
+      push_cast at hp
+      rw [div_sub_div _ _ h1.ne' h3.ne', div_sub_div _ _ h1.ne' h3.ne',
+        div_le_div_iff_of_pos_right (by positivity)]
+      nlinarith
+    linarith
+
+theorem S_neg (c : ℕ → ℚ) (n : ℕ) (y : ℚ) : S c n (-y) = -S c n y := by
+  rw [S, S, ← sum_neg_distrib]
+  refine sum_congr rfl fun k _ => ?_
+  rw [Odd.neg_pow ⟨k, rfl⟩]; ring
+
+/-- Even arctan stages are monotone on `[−1, 1]`. -/
+theorem arctan_even_stage_mono' {a b : ℚ} (ha : -1 ≤ a) (hab : a ≤ b) (hb : b ≤ 1) (n : ℕ) :
+    S arctanCoeff (2 * n) a ≤ S arctanCoeff (2 * n) b := by
+  have h0 : S arctanCoeff (2 * n) 0 = 0 := by simp [S]
+  rcases le_total 0 a with ha0 | ha0
+  · exact arctan_even_stage_mono ha0 hab hb n
+  rcases le_total b 0 with hb0 | hb0
+  · have := arctan_even_stage_mono (neg_nonneg.mpr hb0) (neg_le_neg hab) (by linarith) n
+    rw [S_neg, S_neg] at this
+    linarith
+  · have h1 := arctan_even_stage_mono le_rfl (neg_nonneg.mpr ha0) (by linarith) n
+    have h2 := arctan_even_stage_mono le_rfl hb0 hb n
+    rw [S_neg, h0] at h1
+    rw [h0] at h2
+    linarith
+
+/-- **`arctan` is monotone on cuts** over `[lo, hi] ⊂ (−1, 1)`. -/
+theorem arctanCut_monoOn {lo hi : ℚ} (hlo : lo ^ 2 < 1) (hhi : hi ^ 2 < 1) :
+    Cut.MonoOn arctanCut lo hi := by
+  intro a' b' h1 h2 h3 a b ha hb
+  have hlo' : -1 < lo := by nlinarith
+  have hhi' : hi < 1 := by nlinarith
+  have ha2 : a' ^ 2 < 1 := by nlinarith
+  have hb2 : b' ^ 2 < 1 := by nlinarith
+  rw [arctanCut, oddCut, dif_pos ha2] at ha
+  rw [arctanCut, oddCut, dif_pos hb2] at hb
+  obtain ⟨N, hN⟩ := ha
+  obtain ⟨M, hM⟩ := hb
+  set K := 2 * max N M
+  have hA := hN K (by omega)
+  have hB := hM K (by omega)
+  rw [oddStep_realStage] at hA hB
+  have hm := arctan_even_stage_mono' (by linarith) h2 (by linarith) (max N M)
+  simp only [S] at hm
+  linarith
 
 end QOU.Core.OddModulus
