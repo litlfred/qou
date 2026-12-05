@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T09:40:00Z
+updated_at: 2026-12-05T09:45:00Z
 parent: qou-s028
 ---
 
@@ -408,7 +408,10 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
-- Their message lists open questions for the user's tap; it was cut off after five. Recorded from the paste: (1) binding scale under U-1: close the heavy-nucleus gap by deriving a kinetic term (bond counts proved to grow binding at most ×1.28 from ⁴He to Pb; data needs ×1.53); (2) restore the top-quark row (card cmsg_01CLiYvjTLE97k3bqmy2GDQMYMXEmNbE894YQZnMGiPe92; overrides the Dec 3 ruling); (3) N26 pure-braid rule (closing/grouping N1–N29); (4) next route for the pairing count (card cmsg_01CLiYvjTLE97k3bqmy2GDQM6vdMXFL6uc5NwmpMRmifS1, rec: count j=0 channels in the (3,3) web in Lean); (5) "Settle the kao…" (cut off; likely the m_K/m_π channel premise, invariants-beyond-mass thread).
+- Their message lists open questions for the user's tap; the full list (six) is below. Recorded from the paste: (1) binding scale under U-1: close the heavy-nucleus gap by deriving a kinetic term (bond counts proved to grow binding at most ×1.28 from ⁴He to Pb; data needs ×1.53); (2) restore the top-quark row (card cmsg_01CLiYvjTLE97k3bqmy2GDQMYMXEmNbE894YQZnMGiPe92; overrides the Dec 3 ruling); (3) N26 pure-braid rule (closing/grouping N1–N29); (4) next route for the pairing count (card cmsg_01CLiYvjTLE97k3bqmy2GDQM6vdMXFL6uc5NwmpMRmifS1, rec: count j=0 channels in the (3,3) web in Lean); (5) kaon-pion ratio status: which route to try next; (6) merge strangler crossings under the land-red rule, or keep holding them (merge thread, card cmsg_01CLiYvjTLE97k3bqmy2GDQML7J31cYdt43J5sM77ed5ov). Full list re-sent by the user at 09:29Z (cmsg_011bkBLBMGfXd4kzKFRJBWKuVAzJk8fswmbTRUkJsypEwB).
 - Further open cards found in their notes (`docs/coordination/handover-2026-12-05/*.md` on #11748): N17 reword (cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5, rec "Reword N17 (log derived)"); Form B α ladder two-term cut vs all-loop sum (cmsg_01CLiYvjTLE97k3bqmy2GDQM3oCfVpKU6JYA6q4YhjrXYA, rec all-loop); override the strangler merge block? (cmsg_01CLiYvjTLE97k3bqmy2GDQML7J31cYdt43J5sM77ed5ov); keep fixing 3229's old test failures? (cmsg_01CLiYvjTLE97k3bqmy2GDQMP9Wrw4XnKhDQbVcDQLcM5h); KZ "aether shadow = colour-cubic cover" (no card yet); energy chart U = −q∂_q log m for observed mass (no card); λ∘S = λ∘g modular-law axiom twist (not asked; axiom change).
 - Already tapped per their notes (cleared from our earlier list): 11696 (tap 01:51Z), 11727 (tap 08:41Z, option D), 11740 (graviton tap), 11700 (per-state tap 01:43Z plus "Merge all three" 08:30Z).
 - Their 55 unwritten notes resume after 10:05Z (rate limit), list in `_pending-asks.md`.
+- Held: PR 11751 (regenerated masses). Under U-1 the isotope error rises from 0.84 % to 10.8 %, from a near-cancellation, not a bug.
+- Waiting: rational associator tower (degree-6 pentagon split into ~30 Lean files); missing strong binding (empty FCC octahedra proved, weight zero under the corpus rule; Turaev–Viro next); many-body binding coupler (unitary-q shadow probe consistent; slot function at |q| = 1 open); mu-p tension (all positive lifts ruled out; only signed lifts of 6 remain); spectral duality (Jimbo for every n proved except the Casimir minimal polynomial).
+- Watch: two commits landed on main without a PR ("C9-Λ round 12"), from a session outside this project.
