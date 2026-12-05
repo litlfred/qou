@@ -182,7 +182,14 @@ Blocked on user. _(thread to update)_
 - **Updated:** 2026-12-04T15:14Z
 
 ### Speed up compute with exact formulas — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN7mwzT3AeLoZg9kwyYZ6X8
-_(thread to update)_
+- **Purpose:** make the dashboard/probe computations faster and replace big sums or quadratures with exact closed forms (literature first; old code kept as reference; no silent change to scored numbers). Issue #11190.
+- **Status:** batches 1-2 merged (byte-identical speed-ups: tetrahedral table 43->29 s, mass_table 41->26 s, q-Bessel probe 38->4 s); exact FCC lattice Green table over Q merged; Watson probe switched to it + multi-start Thomson search (owner option A, 2026-12-04; scored row median 6.07 % -> 5.69 %, probe 34->6 s); integer branch-and-bound certificate proves 16/16 Thomson placements are global minima (208Pb not attempted). Speed-up list sent to the Markov/integrability thread.
+- **Open PRs:** none (#11191 and #11239 merged).
+- **Branches:** claude/project-thread-grac95 (merged history only).
+- **Beans:** none of its own; record is docs/audits/2026-12-04-compute-speedup-exact-forms-batch1.md.
+- **Waiting on user:** nothing.
+- **Next step:** speed up `cholesky_trace_inv_mp` (Tr((I+βL)^-1), ~27 % of the tetrahedral table probe): reuse one factorisation across β, or the forest-matrix identity on small graphs; new PR.
+- **Updated:** 2026-12-04T15:20Z
 
 ### Find a forcing principle for C9-Λ — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9yybf7WfeSDWLdHP72s5wQ
 - **Purpose:** derive the KMS scale Λ in the nine-strand Q_β release (C9-Λ, issue #10846); readings only, nothing wired.
