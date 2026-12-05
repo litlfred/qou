@@ -68,3 +68,14 @@ Probe: `computations/probes/np_sign_label_bit_probe.py` (exact sympy, its own Ji
   orientation.
 * Library re-scan (`n-p sign`, `isospin orientation`, `pivotal`): no source derives the flavour
   label of the pivotal line.
+
+## Row for the `qou-pm7s` sign-bit ledger (recorded, not adopted)
+
+Applied under the standing rule on Dec 5 2026, matching the owner ruling of Dec 4 16:27Z
+("Two bits, record both, adopt none"). No corpus label changes.
+
+| Sign | Bean / PR | Flipped by | Relative constant (derived) | Corpus evidence |
+|---|---|---|---|---|
+| `m_n − m_p` on the γγ base | qou-q6pp, #11677 | isospin order (label of the `K = q` line); same bit as the β⁻ vertex crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; `+` ⟺ `d`/`e⁻` on `K = q` ⟺ β⁻ is a positive crossing | `np_sign_gammaGamma`, `splitFactor_flip`, `betaMinus_swapped_pos/neg` |
+
+When #11357 merges, this row goes into `docs/audits/2026-12-04-one-ordering-sign-bits.md`.
