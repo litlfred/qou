@@ -107,3 +107,16 @@ Lean: `QOU/Nuclear/StrongVolumeDeficitAssertions.lean` (lean-direct exit 0, no `
 | 3 one port | `BondUsesOneFundamentalPort` (W6) | `BondFundamentalPortConjecture.lean` | Conditional, no instance |
 
 `junction_mul_eq_oct_mul` proves that routes 1 and 2 cannot both hold unless their extra terms agree on every cluster, so at most one is right. No measured value appears in any statement; the fitted 0.747 MeV stays in the probe. Each weight is to be derived from the corpus before it is compared with that constant. Downstream if an instance is later proved: the binding row and every row using the three-strand cap are re-scored; exposition gains one remark per route; no existing proof changes.
+
+## 7. Route 1 (quartet junction), blind derivation: negative, scope (b)
+
+**Result: Negative (scope b).** Invariant: the ruled `T3` colour-valence cap (a proper 3-coloured
+bond graph on `4m` nucleons has at most `6m` bonds,
+`QOU.MassTheory.NucleusBondValence.card_le_of_proper_colouring`). The `m` disjoint quartets already
+carry `6m` bonds, so any bond set containing them has no inter-quartet bond:
+`QOU.Nuclear.JunctionBondsVanishUnderT3.inter_quartet_bonds_empty` (lean-direct exit 0; axioms
+propext, Classical.choice, Quot.sound; no `sorryAx`). A junction weight therefore cannot come from a
+single-strand bond. What this does **not** exclude: a junction that is not a `T3` bond, for example a
+colour-singlet exchange across two strands. The corpus has no object for it, so the weight
+`JunctionWeightFormula` asks for is **Open**, not refuted. No measured value was used. Route 3 (W6) is the
+route that changes the valence count itself, so it is derived next; route 2 after it.
