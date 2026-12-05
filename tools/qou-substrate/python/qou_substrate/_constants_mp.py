@@ -183,6 +183,10 @@ try:
             |tr_M(β_Bor)| = (4+h²−3h⁴−h⁶)/(h²+4)   (closed form).
         FITTED INPUT: the offset 12 is fitted, not derived (owner ruling
         2026-12-04; bean qou-694w).
+        FACTOR 2: theorem plus named reading (owner tap 2026-12-04,
+        "Yes, as a named reading"): 2·Vol(4_1) = Vol(M_V), the mapping
+        torus of the letter V = σ₁σ₂⁻¹ (m203); Lean PR #11608. No number
+        changes.
         The closed-form tr_M needs no Hecke machinery, so this Newton
         solve is self-contained and exact at any dps. Caller should set
         ``mpmath.mp.dps`` ≥ ``dps`` before further mpmath arithmetic.
