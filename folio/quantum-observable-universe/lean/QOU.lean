@@ -2870,5 +2870,10 @@ import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
+import QOU.Core.HeatKernelDividedPower
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
+import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
+import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.CouplerChartCancellation
