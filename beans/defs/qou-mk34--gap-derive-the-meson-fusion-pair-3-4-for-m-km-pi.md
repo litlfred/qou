@@ -1,11 +1,11 @@
 ---
 # qou-mk34
 title: 'GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)'
-status: completed
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T08:13:33Z
-updated_at: 2026-11-28T10:56:30Z
+updated_at: 2026-12-05T09:08:00Z
 tags:
     - compute-accuracy
 parent: qou-3l2l
@@ -56,3 +56,9 @@ Still open: a definition of K and π in which the labels enter additively, are h
 - 2026-11-27 (PR #9502, second commit): `no_meson_total_ratio_twelve`: for labels in {3,5,7}, no ratio of label sums (max 14/6) and no ratio of label products (max 49/9) between two mesons is 12. Still open: the additive/halved/multiplied reading.
 
 Closed post-merge: landed on `origin/main` in PR #9502 (`32c51829a9dc6887adc237c6d5c4eb243331cda5`).
+
+## 2026-12-05 — remaining routes run (PR #11726)
+- **sl₂ fusion:** `MesonFusionReadingNotSelected.lean` (sorry-free). The rules "fuse with pion" `[3][h]` and "fuse with predecessor" `[h][h−1]` both give the kaon value `[3][4]` and differ at h=5 by `[5]([3]−[4])`. The fusion rule is therefore chosen, and the result is scope-(a).
+- **GMOR:** this route is the existing iff `m_s/m_d = 2[3][4]−1` (an equivalence). It is blocked on the open μ_u and μ_d. The bare torus-knot attempt was already negative.
+- The row stays Selected. Still open: a K/π definition whose mass functional gives `[3][4]` without choosing a channel or a fusion rule, or an independent derivation of `μ_s/μ_d`. **The bean stays open.**
+- **Reopened 2026-12-05.** A post-merge sweep marked this bean `completed` when #9502 merged. The gap is not derived, and AGENTS.md rule 13a forbids closing a bean while its open question stands.
