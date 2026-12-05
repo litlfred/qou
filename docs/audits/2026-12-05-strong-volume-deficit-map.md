@@ -120,3 +120,19 @@ single-strand bond. What this does **not** exclude: a junction that is not a `T3
 colour-singlet exchange across two strands. The corpus has no object for it, so the weight
 `JunctionWeightFormula` asks for is **Open**, not refuted. No measured value was used. Route 3 (W6) is the
 route that changes the valence count itself, so it is derived next; route 2 after it.
+
+## 8. Route 3 (one fundamental port per bond, W6), blind derivation: Open, with the distinguishing region proved
+
+**Result: Open (no derivation of the port count), plus a Derived comparison.** The number of
+density-web ports one bond draws is not fixed by anything in the corpus, and I did not find an
+invariant that fixes it. What is proved, unconditionally and without choosing between the rules
+(`QOU.Nuclear.PortCapOneVsTwoDistinguish`, lean-direct exit 0, axioms propext, Classical.choice,
+Quot.sound):
+- for `0 < d ≤ 3` the W6 share equals the production share, so every alpha-quartet clique and every
+  nucleus with at most 3 contacts per nucleon (`A ≤ 4`) is unchanged by W6;
+- for `d > 3` the W6 share is strictly larger.
+
+So the two rules are told apart only by nucleons with 4 or more contacts. The open question is whether
+a nucleon's binding budget is 3 (it saturates against the 3 partners of its quartet, the Wigner
+reading, which the production cap implements) or 6 (all density-web ports). No measured value was used,
+and choosing by which fits AME2020 would be selection against the target.
