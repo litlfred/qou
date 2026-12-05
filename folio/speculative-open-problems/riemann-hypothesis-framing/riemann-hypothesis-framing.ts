@@ -18,6 +18,7 @@ export default chapter({
         "rh-quantum-modular-continuation",
         "rh-mertens-convolution-form",
         "rh-cech-patching",
+        "rh-braid-period-conjecture",
         "rh-braid-functional-equations",
         "rh-where-analysis-enters",
         "rh-kummer-padic-lim1",

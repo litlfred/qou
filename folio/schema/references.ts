@@ -2090,6 +2090,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "racinet2002" },
   { id: "ihara-kaneko-zagier2006" },
   { id: "furusho2011" },
+  { id: "enriquez2007-cyclotomic" },
+  { id: "andre2004-motifs" },
   { id: "brown2012-mtm-over-z" },
   { id: "goncharov-spradlin-vergu-volovich2010" },
 
