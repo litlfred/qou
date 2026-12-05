@@ -32,7 +32,7 @@ all covers (steps S3–S4). Bean `qou-skn4`.
 -/
 open Topology
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 section Realize
 
@@ -169,4 +169,4 @@ theorem star3_nonempty_iff (i j k : Fin 19) :
   rw [U4_inter3, ← inter_nonempty_iff face4 (by simp : ({i, j, k} : Finset (Fin 19)).Nonempty),
     ← star_set_eq, Set.image_nonempty]
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

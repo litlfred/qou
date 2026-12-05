@@ -25,14 +25,14 @@ T.h = H                       # every helper reads the module-level h at call ti
 p0, p1, p01 = T.p0, T.p1, T.p01
 
 LETTERS = {
-    "V": [1, -2], "e⁻": [1, 2, 1], "e⁺": [-1, -2, -1], "μ": [1, 1, 1, 1, -2],
+    "V": [1, -2], "e⁻": [1, 2, 1], "e⁻ᵀ": [-1, -2, -1], "μ": [1, 1, 1, 1, -2],
     "τ": [1, 1, 1, 1, 1, 1, -2], "β_Bor": [1, -2] * 3, "4₁": [1, -2] * 2, "L₊": [1, 2],
     "M": [1, 2, 1, 2, 2, 1], "T₃": [1, 1, 1],
 }
-LEAN = {"V": "vtx", "γ(φ)": "photon", "e⁻": "electron", "e⁺": "positron", "μ": "muon",
+LEAN = {"V": "vtx", "γ(φ)": "photon", "e⁻": "electron", "e⁻ᵀ": "electronTimeReversed", "μ": "muon",
         "τ": "tau", "β_Bor": "borromean", "4₁": "figEight", "L₊": "lplus", "M": "mword",
         "T₃": "trefoil"}
-SLUG = {"V": "V", "γ(φ)": "photon", "e⁻": "electron", "e⁺": "positron", "μ": "muon",
+SLUG = {"V": "V", "γ(φ)": "photon", "e⁻": "electron", "e⁻ᵀ": "electronTR", "μ": "muon",
         "τ": "tau", "β_Bor": "borromean", "4₁": "figEight", "L₊": "lplus", "M": "mword",
         "T₃": "trefoil"}
 P = {n: T.word(L) for n, L in LETTERS.items()}

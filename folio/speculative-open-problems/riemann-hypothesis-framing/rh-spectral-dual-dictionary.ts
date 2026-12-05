@@ -1,0 +1,20 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:rh-spectral-dual-dictionary",
+  title: "A spectral dual for each open gap: periods against Frobenius, zeros against primes",
+  interprets: "conj:classical-riemann-hypothesis",
+  uses: [
+    "conj:classical-riemann-hypothesis",
+    "rem:rh-mertens-convolution-form",
+  ],
+  lean: {
+    ref: "qou:QOU.Transcendental.Zeta.GammaGaussSpectralDual.gammaTate_of_gaussTate",
+    validation: "leanok",
+  },
+  authorNotes: [
+    { kind: "status", date: "2026-12-04", body: "Owner request (thread \"Restate RH inside QOU in Lean\", 2026-12-04 4:26 PM ET): \"can we use spectral dual formulation to help reformulate open gaps and then attack? ... they all should have a spectral dual\". Rohrlich–Lang attacked in dual form: shared Beta-system algebra proved on both sides (MathlibExt.BetaSystem, MathlibExt.GaussSumSpectralDual, QOU.Transcendental.Zeta.GammaGaussSpectralDual); reflection instance of Deligne/Koblitz–Ogus proved; Stickelberger, Deligne, Hasse–Davenport, Weil's Kloosterman bound cited classes; Rohrlich balanced form and Linnik–Selberg named conjectures, no instance." },
+  ],
+  cites: ["weil1952-jacobi", "stickelberger1890", "koblitz-ogus1979", "deligne-milne-ogus-shih1982", "das2000", "kubert1979", "yamamoto1966", "hasse-davenport1934", "weil1948-kloosterman", "kuznetsov1980", "selberg1965"],
+  tags: ["riemann-hypothesis", "spectral-duality", "gamma-function", "gauss-sums", "rohrlich-lang", "selberg", "speculative"],
+});

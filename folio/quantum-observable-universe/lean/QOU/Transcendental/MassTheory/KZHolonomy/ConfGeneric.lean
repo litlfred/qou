@@ -21,7 +21,7 @@ segment from `x` that meets the subspace ends in `ker φ_x`.
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Complex MeasureTheory Metric
 
@@ -167,4 +167,4 @@ theorem exists_generic_segments {x y : Fin (m + 1) → ℂ} (hx : Generic x) (hy
   rw [e]
   exact generic_segment hy (fun q h => hK (Sum.inr q) h) ⟨by linarith [ht.2], by linarith [ht.1]⟩
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

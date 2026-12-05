@@ -55,7 +55,7 @@ def tetAngleSimplex : Set (ℝ × ℝ × ℝ) :=
 /-- The volume functional on the angle simplex, `Λ(α) + Λ(β) + Λ(γ)`. This is the
 `tetVolLine` of `RivinConcavity` with the line parametrisation stripped off. -/
 noncomputable def tetVol (p : ℝ × ℝ × ℝ) : ℝ :=
-  QOU.Archimedean.Lob p.1 + QOU.Archimedean.Lob p.2.1 + QOU.Archimedean.Lob p.2.2
+  BlochWignerLobachevsky.Lob p.1 + BlochWignerLobachevsky.Lob p.2.1 + BlochWignerLobachevsky.Lob p.2.2
 
 theorem convex_tetAngleSimplex : Convex ℝ tetAngleSimplex := by
   rintro x ⟨hx1, hx2, hx3, hxs⟩ y ⟨hy1, hy2, hy3, hys⟩ a b ha hb hab

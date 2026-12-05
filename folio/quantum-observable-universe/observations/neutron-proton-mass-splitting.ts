@@ -78,5 +78,5 @@ export default proposition({
   lean: { ref: "qou:QOU.NeutronProtonSplitting.splitting_value",
     validation: "not_checked",
   },
-  uses: ["thm:wedderburn-mass-formula"],
+  uses: ["thm:wedderburn-mass-formula", "def:beta-decay-skein"],
 });

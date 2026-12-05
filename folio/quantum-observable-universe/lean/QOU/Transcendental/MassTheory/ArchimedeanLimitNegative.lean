@@ -32,8 +32,10 @@ stays open.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
+open _root_.DilogPartAConvergence
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-! ## The product side -/
 

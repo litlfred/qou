@@ -57,6 +57,9 @@ a value indistinguishable from noise. At 212 bits they resolve to **exactly
 (the second is amphichiral) that f64 could not express.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import datetime
 import hashlib
@@ -76,7 +79,7 @@ HERE = Path(__file__).resolve().parent
 
 # SnapPy volume precision, tracking the mpmath working precision.
 # log2(10) = 3.3219…; +16 bits of guard.
-BITS = int(mp.mp.dps * 3.3219) + 16
+BITS = int(mp.mp.dps * _NI.LOG2_10) + 16
 
 # `ManifoldHP` is fixed at 212 bits by SnapPy — the CS ceiling, not a choice.
 CS_BITS = 212
@@ -214,7 +217,7 @@ def main() -> None:
     # ---- CS for the two closest braids (Vol + i·CS complex-mass scaffold) ----
     # Anything below this is zero to the CS ceiling's own resolution — a
     # structural statement (amphichirality), not a small number.
-    cs_zero_tol = mp.mpf(10) ** (-(int(CS_BITS / 3.3219) - 6))
+    cs_zero_tol = mp.mpf(10) ** (-(int(CS_BITS / _NI.LOG2_10) - 6))
     vj, csj = vol_cs(list(b_jpsi[3]) * b_jpsi[4])
     ve, cse = vol_cs(list(b_etac[3]) * b_etac[4])
 
@@ -223,7 +226,7 @@ def main() -> None:
         if cs is None:
             return ("unavailable", None)
         if abs(cs) < cs_zero_tol:
-            return (f"0 (|CS| < 1e-{int(CS_BITS/3.3219)-6}, zero to the CS ceiling)", True)
+            return (f"0 (|CS| < 1e-{int(CS_BITS/_NI.LOG2_10)-6}, zero to the CS ceiling)", True)
         return (mp.nstr(cs, 24), False)
 
     def cs_witness(cs, is_zero):

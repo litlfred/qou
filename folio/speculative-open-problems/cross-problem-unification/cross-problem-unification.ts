@@ -14,6 +14,7 @@ export default chapter({
         "millennium-unification-table1-data",
         "qou-obstruction-millennium-specializations",
         "skein-filtration-trichotomy",
+        "open-problems-liouville-dichotomies",
       ],
     }),
     section({

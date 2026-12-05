@@ -27,7 +27,7 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
 
 namespace QOU.Knot.FiveTwoVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 
 /-- The 5₂ tetrahedron's three dihedral angles sum to `π` — one of the two
 hypotheses Rivin concavity takes. -/

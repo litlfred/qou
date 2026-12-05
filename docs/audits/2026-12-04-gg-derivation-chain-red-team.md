@@ -219,3 +219,17 @@ e_i ↦ π(q − σ_i), and `ker_jimbo_eq_traceRadicalIdeal_generic` gives ker(J
 
 So the "Frobenius pairing" step of the chain holds on TL_{n+1}(δ), δ = q + q⁻¹, in its own
 presentation, for q generic in any field of characteristic zero.
+
+### 6.4 No weak-Hopf counit (Dec 5)
+
+11. Let K be an ordered field and q ∈ K with q > 0, q ≠ 1, not a root of unity, and n ≥ 1, so
+    that H_{n+1}(q)/rad has at least two blocks. Then no multiplicative Δ on the block centre
+    K^m has the descended Markov trace f ↦ Σ_λ y_λ f^λ f_λ as a two-sided counit, even a weak
+    one with Δ1 ≠ 1⊗1 allowed (`no_weak_counit_blockCentre`). The proof uses
+    `QOU.Core.BlockWeakCounit.no_weak_counit_of_sum_one` from the braided-Leibniz thread, the
+    positivity of the two-row Ocneanu weights, and the sum rule Σ y_λ f^λ = 1 (§6.1).
+
+This strengthens `MarkovQuotientCounit.no_algHom_eq_quotTrace`, which excludes a bialgebra counit,
+to exclude a weak-Hopf counit on the centre as well. Row 6c is now settled as follows. The
+descended trace is the counit only of the Frobenius coalgebra, and that statement carries no
+information. It is not the counit of any Hopf or weak Hopf structure on the block centre.

@@ -54,14 +54,16 @@
   -- Ref: [milnor1982] Hyperbolic geometry: the first 150 years (the regular
   --      ideal simplex maximises volume)
   -- Ref: [leitner2026] beans qou-idvt (T4), qou-7y3g
+
+Archimedean step: T3 `volChart_isMaxOn_regular` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcavity
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
-namespace QOU.Archimedean.IdealTetrahedronConcavity
+namespace IdealTetrahedronConcavity
 
-open QOU.Archimedean Set
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller Set
 
 /-! ### Mathlib-gap fills for `Λ` -/
 
@@ -275,4 +277,4 @@ theorem volChart_max_value :
     ring_nf
   rw [hval, three_Lob_pi_div_three]
 
-end QOU.Archimedean.IdealTetrahedronConcavity
+end IdealTetrahedronConcavity
