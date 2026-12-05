@@ -203,9 +203,13 @@ Frobenius character 2T_ℓ(X/2). These are candidate content blocks; the owner d
 | Centre dimension (3ℓ−1)/2 for sl₂; regular block contributes 3, Steinberg 1; regular block local algebra {1,t,s}, t s = t² = s² = 0 | checked | [arXiv math/0107098](https://arxiv.org/pdf/math/0107098), Cor. 6.2, Thm 5.5; it says this agrees with Kerler |
 | 3p−1 for the K^{2p}=1 version (FGST) | not checked (FGST not opened); consistent with the same block count | none |
 | Ostrik's tensor ideals | partly checked, see §3.4; "exactly three for sl₂" **withdrawn** | Ostrik abstract |
-| Thick tensor ideals of the f.d. category via P¹ | still recalled | none |
-| Hopf-subalgebra and Hopf-ideal lists (§2.9, §3.5), primitive ideals §2.8 | still recalled | none |
-| Linkage, Steinberg and Donkin tensor product theorems, tilting classification | still recalled (standard; Andersen, APW) | none |
+| Steinberg tensor product theorem L(λ₀+λ₁) = L(λ₀) ⊗ Fr*L(λ₁), Steinberg module projective and injective over u_q | checked | Lusztig 1989 Thm 7.4 as restated in [arXiv 2306.14453](https://arxiv.org/pdf/2306.14453) Thm 8.7, Cor. 8.8, intro (any torsion q; sl₂ is the case ℓ_α = ℓ) |
+| Linkage with the ℓ-dilated dot action and translations by ℓ·(root lattice), so for sl₂ the orbit is {±(μ+1)+2ℓm}−1 | checked for ℓ odd, ℓ ≥ h | [arXiv 2304.07796](https://arxiv.org/html/2304.07796v2) §1.4–1.5 (cites Jantzen II.7); even ℓ not covered by that source |
+| Thick tensor ideals of the f.d. category, general g | checked as existing: classified in [Nakano–Vashaw–Yakimov, arXiv 1702.01289](https://arxiv.org/abs/1702.01289) | abstract only. **My "specialisation-closed subsets of P¹ for sl₂" is NOT stated there and is unverified; treat as unconfirmed.** |
+| Right coideal subalgebras of ū_q(sl₂), N odd: ⟨K^r⟩, ⟨K^r,E⟩, ⟨K^r,F̃⟩ (r\|N), the whole algebra, plus the families with E+αF̃+βK | checked | [arXiv 2410.10064](https://arxiv.org/pdf/2410.10064) Thm 4.1. It does not classify Hopf subalgebras or Hopf ideals. |
+| Hopf subalgebras of the finite quotient (N odd): ⟨K^r⟩ (r\|N), ⟨K,E⟩, ⟨K,F̃⟩, whole | derived by me from Thm 4.1 (a (1,K)-skew-primitive E forces K into a Hopf subalgebra); consistent with Gelaki, [arXiv math/9801130](https://arxiv.org/pdf/math/9801130) Lemma 2.8 (non-group Hopf subalgebras of Radford/Taft-type algebras are k⟨a^{N/s}, x⟩) | derivation mine; sources are Thm 4.1 and Lemma 2.8 |
+| Hopf subalgebras and Hopf ideals of generic U_q(sl₂); primitive-ideal list | **not verified** (coideal list at generic q is Vocke's, with a group-like-intersection hypothesis, per 2410.10064) | none |
+| Donkin tensor product theorem for tilting modules, T(n) for ℓ ≤ n ≤ 2ℓ−2 has a two-step Weyl filtration of dim 2ℓ | **not verified**: Ostrik's [arXiv math/9902093](https://arxiv.org/pdf/math/9902093) does not state it; Andersen's original not opened | none |
 | Kerler / Suter / Xiao originals | not opened | none |
 
 ## 6. What is proved here versus recalled
