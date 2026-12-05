@@ -46,3 +46,10 @@ Recommendation: Route A. It is the smaller change, it is forced on the charge si
 ## Probe
 
 `computations/probes/named-choices/positive_pure_three_braids.py` (SnapPy; exact linking numbers).
+
+## Decision and what is left (2026-12-05 08:41Z)
+
+Owner card: *"Route A: weights flip"*. Applied in this PR: antiparticle, positron, antiparticle-crossing-reversal (item 1 and the antiproton line), meson sign reading, up/down quark, proton, knot–particle dictionary, hadron proton example, Borromean quark conjecture, TM knot pairs, N9 in the register, owner-rulings row.
+
+Downstream sites that still write the positron as the mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ or the antiparticle as crossing reversal, each needing a derivation check rather than a text swap (bean qou-nt10):
+`appendix-knot-periodic-table/particle-nf-table.md`, `mass-theory/breit-wheeler-vertex.md`, `predicted-spectra/chirality-trefoil-electron-positron.md`, `predicted-spectra/beta-decay-skein-properties.md`, `predicted-spectra/knot-operator-selection-proof.md` (positron demand profile), `predicted-spectra/fundamental-particles-intro.md`, `predicted-spectra/lepton-number-categorical-properties.md`, `predicted-spectra/parity-violation-skein-interpretation.md`, `nuclear-interactions/two-photon-pair-production.md`, `observations/cp-violation-*.md`.
