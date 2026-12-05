@@ -48,3 +48,18 @@ It does not run any flagged test, and its verdicts are only as deep as each sour
 ## Sources
 
 `2026-12-05-beta-decay-literature-review.md`, `2026-12-05-mass-gap-literature-review.md`, `2026-12-05-coulomb-bond-literature-review.md`, `2026-12-05-uploads-review-part1.md`, `2026-12-05-uploads-review-slice-3.md`, `2026-12-05-qou-private-pdf-review-part2.md`, `2026-12-05-binding-literature-review.md` with parts A to C and `2026-12-05-binding-literature-tests-results.md`; the prior-art side is `2026-12-05-prior-art-coverage-audit.md`.
+
+## Library re-review addendum (2026-12-05, PR 12197)
+
+All 918 ingested library documents were re-reviewed for closure applicability (204 tag-matched in two passes, 714 untagged by structure). **No document gives a derivation rule that closes a gap.** Additions to the rows above; per-document tables and read depth in [`2026-12-05-library-rereview-for-gap-closure.md`](2026-12-05-library-rereview-for-gap-closure.md).
+
+| Gap | Library documents added | What each gives | Verdict | Status of tests |
+|---|---|---|---|---|
+| **Contact budget** | Bezdek–Reid `arxiv-1210.5756v1`, Cohn–Elkies `arxiv-math-0110009v3`, Kamei `9-81` | pure-math ceilings on contacts; edge-weight feasibility LP | requirement (checks only) | Bezdek–Reid run: model edge counts are 0.28 to 0.79 of the ceiling at A = 4 to 208, passes, not binding (model valence 3A/2 is tighter). Others not run |
+| **Heavy Coulomb site sums** | `arxiv-1004.1435v1`, `arxiv-1108.2164`, `arxiv-1504.00792` (FCC lattice Green functions) | lattice kernel G; G(0) − G(nn) = 1 | tool (inference; no Coulomb content) | scratch float64 run: lattice kernel and 1/r agree within about 4 % at shell 1 to 2, grid precision beyond; no Coulomb column used |
+| **Q_β QED part** | `lattice2021-543`, `s10052-020-08615-2`, Cottingham papers | scheme-dependent QED/QCD split of m_n − m_p (QED part about −0.58 to −1.16 MeV, comparison only); charge-factor structure (q_u² − q_d²) | requirement / comparator | linear-in-(q_u² − q_d²) check stated, not run; √5 coincidence carries no information at the stated error |
+| **N30 weak parameter, trace convention** | Markov-trace families `arxiv-1105.0091v1`, `arxiv-1202.5547v1`, `arxiv-1403.4021v2`, `generalised-markov-traces`, `arxiv-2507.19896v1` | one-parameter Markov-trace families | partial (membership test of z_D) | stated, not run: normalisation conversion is the open step |
+| **Q_β ladder / c_k** | Masbaum `0306345v1`, Habiro `arxiv-math-0209324v1` | exact Habiro coefficients for twist knots | partial (cross-check) | stated, not run; applies only if the ladder lies in Habiro's ring |
+| **Weak vertex width** | `jensen-nenciu2006b` | golden-rule width form | requirement | form only |
+| **Octet, m_s/m̂** | `arxiv-hep-ph-0103325v4`, `arxiv-1607.01632v2`, `arxiv-hep-ph-9511320v1` | q-deformed sum rules (q fitted in source) | comparator | covered by mass-gap T1 |
+| **Bond length d** | Möbius energy `arxiv-math-9301212v1`; cusp areas `arxiv-0808.2716v4` | energy is scale-invariant; area inequalities only | context | none fixes a scale |
