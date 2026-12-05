@@ -76,6 +76,15 @@ import QOU.Core.HeckeBlockBondCubicY221
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Core.DigitTower
+import QOU.Core.OpenProblemChecks
+import QOU.Core.BaezDuarteTower
+import QOU.Core.TauComplexity
+import QOU.Core.OpenProblemQSeries
+import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
+import QOU.Transcendental.Bridges.Liouville.OpenProblemDichotomies
+import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy
+import QOU.Transcendental.Bridges.Periods.BaezDuarte
 import QOU.Transcendental.Realisation.RealSqrt
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
