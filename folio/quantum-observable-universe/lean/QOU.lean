@@ -999,6 +999,7 @@ import CompactQuantumMetrics.AlgebraicGnsEmbedding
 import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Transcendental.QCltNonCommutative
 import QOU.Observations.QCltMarkovSecondMoment
+import QOU.Observations.QCltMarkovFourthMoment
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 import MathlibExt.GaussianWindowSum
