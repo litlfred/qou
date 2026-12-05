@@ -1,5 +1,6 @@
 import BraidKnotOctonion.JimboImageTowerHighestWeight
 import BraidKnotOctonion.LaurentHeckeMonodromy
+import HeckeTemperleyLieb.SeparatedLevelRelations
 
 /-!
 # The Jimbo image tower over `ℤ[q, q⁻¹, (q²+1)⁻¹]`, with a shadow over `q ↦ 1`
@@ -270,7 +271,8 @@ end QOU.SchurWeyl.JimboImageTower.Laurent
 
 namespace QOU.SchurWeyl.JimboImageTower.Laurent
 
-open QOU.Mass.LaurentHecke LaurentPolynomial
+open QOU.Mass.LaurentHecke LaurentPolynomial QOU.SchurWeyl JimboActionKernel AlgebraTowerColimit
+open QOU.MathlibExt.SeparatedLevel
 
 variable {F : Type*} [Field F] (x : F) (hx : Transcendental ℤ x)
 include hx
@@ -347,5 +349,50 @@ theorem χK_algebraMap (r : R) : χK x hx (algebraMap R K r) = χR x hx r :=
   IsFractionRing.lift_algebraMap _ _
 
 theorem χK_qK : χK x hx qK = x := by rw [χK_algebraMap, χR_q]
+
+theorem χK_qiK : χK x hx qK⁻¹ = x⁻¹ := by rw [map_inv₀, χK_qK]
+
+/-- Entrywise evaluation carries the Jimbo generator over `K` to the one over `F`. -/
+theorem mapMatrix_jimbo_σ (m : ℕ) (j : Fin m) :
+    (χK x hx).mapMatrix (jimbo qK qK_ne_zero m (Hecke.σ K qK qK⁻¹ m j)) =
+      jimbo x (ne_zero_of_transcendental x hx) m (Hecke.σ F x x⁻¹ m j) := by
+  rw [jimbo_σ, jimbo_σ, RingHom.mapMatrix_apply, strandBraid_map, χK_qiK, χK_qK]
+
+theorem mapMatrix_algebraMap (m : ℕ) (r : K) :
+    (χK x hx).mapMatrix (algebraMap K (MatT (K := K) m) r) =
+      algebraMap F (MatT (K := F) m) (χK x hx r) := by
+  ext a b
+  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Algebra.algebraMap_eq_smul_one,
+    Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+  split_ifs <;> simp
+
+theorem mapMatrix_injective (N : Type*) [Fintype N] [DecidableEq N] :
+    Function.Injective ((χK x hx).mapMatrix (m := N)) := fun _ _ h =>
+  Matrix.ext fun i j => (χK x hx).injective (congrFun (congrFun h i) j)
+
+omit hx in
+/-- Read an element of level `m` of the `R`-tower in level `m` of the tower over `K`. -/
+noncomputable def inclLevel (m : ℕ) :
+    towerR.H m →+* H (GT qK qK_ne_zero) (step qK qK_ne_zero) m where
+  toFun a := ⟨a.1.1, HR_le_H m a.1 a.2⟩
+  map_one' := rfl
+  map_mul' _ _ := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+
+omit hx in
+theorem inclLevel_injective (m : ℕ) : Function.Injective (inclLevel m) := fun _ _ h =>
+  Subtype.ext (Subtype.ext (congrArg (fun x => x.1) h))
+
+omit hx in
+theorem inclLevel_algebraMap (m : ℕ) (r : R) :
+    inclLevel m (algebraMap R (towerR.H m) r) =
+      algebraMap K (H (GT qK qK_ne_zero) (step qK qK_ne_zero) m) (algebraMap R K r) := rfl
+
+omit hx in
+theorem inclLevel_genAt (m : ℕ) (j : Fin m) :
+    inclLevel m (genAt towerR j) =
+      ⟨ψ qK qK_ne_zero m (Hecke.σ K qK qK⁻¹ m j), (mem_H_iff _ _ m _).2 ⟨_, rfl⟩⟩ :=
+  Subtype.ext (ψ_σ qK qK_ne_zero j m j.2).symm
 
 end QOU.SchurWeyl.JimboImageTower.Laurent

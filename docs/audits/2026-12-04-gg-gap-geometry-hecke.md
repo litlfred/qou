@@ -167,3 +167,25 @@ longer free. The only non-trivial Markov parameter such a tower admits is `z_D`.
 condition becomes the single choice "aether = KZ on `ℂ²`" (step 2, `qou-d0qq`). `N = 2` is part
 of that choice, not removed by it. The row stays conditional, now on one named choice instead of
 two. Nothing is wired. `QSubstrate.markovParameter` (still convention C) is untouched.
+
+## 4. Front C: the shadow as a κ-family (stacked on #11624)
+
+At one fixed κ the scalars are ℂ, so a ring map with q ↦ 1 lands in the zero ring and the shadow of
+`kzInstance` is `PUnit`. With the coupling as a variable the shadow is nontrivial:
+
+- `BraidKnotOctonion/JimboImageTowerHighestWeight.lean` — e₀⊗⋯⊗e₀ is an eigenvector of every Jimbo
+  braiding, so the (v₀, v₀) entry is a ring map `hwA` on the Jimbo image tower, σ ↦ q (the
+  one-row, highest-weight character).
+- `BraidKnotOctonion/JimboImageTowerLaurent.lean` — the convention-D Temperley–Lieb tower over
+  R = ℤ[q, q⁻¹, (q²+1)⁻¹] (`towerR`, inside the tower over Frac R), with an R-valued trace
+  (`MarkovTraceFamily.tr_baseMap_mem_range`, no choice in a def), z = z_D, and the shadow
+  `εAR = εR ∘ hwR : AR → ℤ[1/2]` with every generator ↦ 1. Also: evaluation R → F at any
+  transcendental x, and its extension to Frac R.
+- `QOU/Transcendental/MassTheory/KZMonodromyTowerFamily.lean` — `kzFamilyInstance`:
+  `KZMonodromyTowerLevel towerR qU εAR χ κ c φ U` for every κ with e^{2πiκ} transcendental (all but
+  countably many κ). `heckeMonodromy_family`: `HeckeMonodromy` with the nontrivial shadow, because
+  the generators are KZ monodromies.
+
+What it does not do: the shadow is the trivial character at q = 1, not the Picard–Lefschetz
+transposition (as for `LaurentHeckeMonodromy`). Aether = KZ stays a named choice; nothing is
+wired; q₀ untouched. Axioms: propext, Classical.choice, Quot.sound.
