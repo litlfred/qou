@@ -25,6 +25,7 @@ Archimedean throughout (`ℝ`): `Real.rpow`, `Real.log`, Lebesgue `volume`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology Set MeasureTheory
 

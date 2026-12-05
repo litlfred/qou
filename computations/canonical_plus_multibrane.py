@@ -54,6 +54,9 @@ SCOPE & CAVEATS:
      tower is also implemented (`E_0_calibration="proton_tower"`).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p per-nucleon scale
@@ -491,7 +494,7 @@ def binding_canonical_plus_multibrane(
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D", 1, 1, 2.22452),
+        ("D", 1, 1, _NI.AME2020_B_H2_MEV),
     ]
     print("=" * 100)
     print("CANONICAL MARKOV + MULTI-BRANE Φ_q TOWER")

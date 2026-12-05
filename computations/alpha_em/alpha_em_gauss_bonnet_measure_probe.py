@@ -45,6 +45,9 @@ Bring surface: (2,4,5)-triangle group tiling, g=4, chi=-6, Area=12*pi
 (= Gauss-Bonnet 4*pi*(g-1)); see the merged EmCouplingBringZeroMode Lean.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -94,7 +97,7 @@ def main() -> int:
     # Bring specifics
     bring = {"g": 4, "chi": -6, "b1": 8, "Area_over_pi": 12}
     bring_ok = (float(sp.Rational(6, 4) / (12 * sp.pi)) - float(1 / (8 * sp.pi))) == 0 \
-        or abs(6 / (4 * 12 * 3.141592653589793) - 1 / (8 * 3.141592653589793)) < 1e-15
+        or abs(6 / (4 * 12 * _NI.PI) - 1 / (8 * _NI.PI)) < 1e-15
     print(f"\n  Bring: g=4, chi=-6, Area=12pi -> |chi|/(4*Area) = 6/(48pi) = 1/(8pi): {bring_ok}")
 
     ok = bool(gb_area_ok and loop_unit_ok and meas_gb_ok and coincide == [4] and bring_ok)

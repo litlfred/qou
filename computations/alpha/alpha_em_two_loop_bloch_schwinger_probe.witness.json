@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T18:56:58.739702+00:00",
-  "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "computedAt": "2026-12-04T18:38:35.865016+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "four_topology_emfermionloop_cancels_tadpole_to_neg_h_sq",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 9,
   "computation": "alpha_em_two_loop_bloch_schwinger_probe",
   "scriptFile": "alpha_em_two_loop_bloch_schwinger_probe.py",
   "scriptHash": "353cb48893c3",
-  "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,8 +52,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

@@ -38,7 +38,7 @@ theorem assocU4_two : AssocU4 2 (expHalfTrunc 2) (phiPoly (1 / 24)) := by
 theorem GL_two (c : ℚ) : GL 2 (phiPoly c) :=
   FF2_anti (by norm_num : 2 ≤ 3) (GL_three c)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **The KZ hypothesis at level `2`.** Over every field `K` there is a group-like
 `K`-associator modulo `2` for `expHalfTrunc 2`: the base change of `1 + [X, Y]/24`. -/

@@ -29,6 +29,7 @@ volume belongs with a located cut of each `D(zᵢ)` and is not stated here.
 -/
 
 namespace QOU.Archimedean.LeptonBundleRegulator
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.NahmBlochBridge
 open QOU.Archimedean.NeumannZagierBloch QOU.Archimedean.LeptonBundleNahm
