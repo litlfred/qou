@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KZMonodromyTowerInstance
-import BraidKnotOctonion.JimboImageTowerLaurent
+import BraidKnotOctonion.JimboImageTowerPermShadow
 
 /-!
 # A KZ monodromy tower with a classical shadow: the coupling as a variable
@@ -17,13 +17,17 @@ at `κ` acts on it through evaluation `χ : R → ℂ`, `q ↦ e^{2πiκ}`.
   local monodromies.
 * `heckeMonodromy_family` — so `HeckeMonodromy` holds for the `R`-tower with a nontrivial shadow,
   because its generators are KZ monodromies.
+* Both take any shadow `ε` over `q ↦ 1`. Two are built algebraically: `εAR` (to `ℤ[1/2]`, the
+  trivial character) and `εP` (`JimboImageTowerPermShadow`: to the permutation tower at `q = 1`,
+  every generator ↦ the flip of two tensor factors, an involution `≠ 1`: the transposition).
 
 Transcendence of `q = e^{2πiκ}` is what makes evaluation injective on `R`, hence the level maps
 separating. It holds for all but countably many `κ` (Lindemann–Weierstrass makes it hold, for
 example, at every algebraic `κ ∉ ℚ`); nothing here picks a `κ`.
 
-The shadow is the trivial character at `q = 1` (every generator ↦ 1), as in
-`LaurentHeckeMonodromy`; it is not the Picard–Lefschetz transposition. The aether connection is
+With `εP` the shadow of each generator is a transposition, as Picard–Lefschetz predicts for a
+simple branch point; that the colour-cubic monodromy is that transposition is still the separate,
+measured fact (`colour_cubic_branch_monodromy_probe.py`). The aether connection is
 not identified with KZ (`qou-d0qq`); nothing is wired; `q₀` is not touched.
 
 Archimedean step: T2 `kzFamilyInstance` (KZ transport and the Kohno comparison). The `R`-tower,
@@ -56,8 +60,9 @@ noncomputable def φ (W : ∀ m : ℕ, (Mat m)ˣ) (m : ℕ) : towerR.H m →+* M
 
 /-- **The family instance**: the convention-D Temperley–Lieb tower over `ℤ[q, q⁻¹, (q²+1)⁻¹]`,
 acted on by the KZ connection at `κ`, with the shadow `εAR` to `ℤ[1/2]`. -/
-theorem kzFamilyInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) :
-    KZMonodromyTowerLevel towerR qU εAR (χ κ hκ) κ c (φ κ hκ W)
+theorem kzFamilyInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) {Bε : Type*} [Ring Bε]
+    (ε : AR →+* Bε) (hε : ε (algebraMap R AR (qU : R)) = 1) :
+    KZMonodromyTowerLevel towerR qU ε (χ κ hκ) κ c (φ κ hκ W)
       (fun m j => genFund (permRep (R := ℂ) (k := m + 1)) κ c j) where
   transport m j := genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j
   gen m j := by
@@ -84,12 +89,13 @@ theorem kzFamilyInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) :
     have h2 := mapMatrix_injective (qC κ) hκ _ h1
     exact congrArg Subtype.val (inclLevel_injective _
       ((levelEquiv _ _ qK_notRootOfUnity _).symm.injective (Subtype.val_injective h2)))
-  shadow_at_one := εAR_q
+  shadow_at_one := hε
 
 include hκ in
 /-- **`HeckeMonodromy` with a nontrivial shadow, because the generators are KZ monodromies.** -/
-theorem heckeMonodromy_family : HeckeMonodromy towerR qU εAR := by
+theorem heckeMonodromy_family {Bε : Type*} [Ring Bε] (ε : AR →+* Bε)
+    (hε : ε (algebraMap R AR (qU : R)) = 1) : HeckeMonodromy towerR qU ε := by
   obtain ⟨W, hW⟩ := exists_isKohno κ 0 (notRootOfUnity_of_transcendental _ hκ)
-  exact KZMonodromyTowerLevel.heckeMonodromy (h := kzFamilyInstance κ 0 hκ hW)
+  exact KZMonodromyTowerLevel.heckeMonodromy (h := kzFamilyInstance κ 0 hκ hW ε hε)
 
 end QOU.Mass.KZGeom.Family
