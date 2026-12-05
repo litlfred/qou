@@ -21,6 +21,7 @@ import sys
 import time
 from pathlib import Path
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
@@ -274,7 +275,7 @@ def main():
            "notes": ["Timings are single-process wall clock on the run machine; rational GT form is a diagonal "
                      "conjugate of the corpus orthogonal form (same diagonals, traces, charpolys).",
                      "p111 never occurs on a two-row lambda (no vertical 3-strip).", "Nothing fitted; AME not read."]}
-    (HERE / "nucleon-blocks.witness.json").write_text(json.dumps(wit, indent=1, default=str) + "\n", encoding="utf-8")
+    (HERE / "nucleon-blocks.witness.json").write_text(json.dumps(f64_repr_strings(wit), indent=1, default=str) + "\n", encoding="utf-8")
     return 0 if all(c["pass"] for c in CHECKS) else 1
 
 

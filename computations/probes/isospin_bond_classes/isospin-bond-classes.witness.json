@@ -2,270 +2,270 @@
  "bean": "qou-o16c",
  "transitions": 1009,
  "weights_at_q0": {
-  "b_pair": 2.2782801865146656,
-  "like_over_pn": 0.7880974388970852,
-  "w_edge_pn": 0.4827734064324841,
-  "w_face": 2.780348696326052,
-  "w_tet": 3.393058904220171,
-  "w_hinge": 0.36037717121410784
+  "b_pair": "2.2782801865146656",
+  "like_over_pn": "0.7880974388970852",
+  "w_edge_pn": "0.4827734064324841",
+  "w_face": "2.780348696326052",
+  "w_tet": "3.393058904220171",
+  "w_hinge": "0.36037717121410784"
  },
- "free_np_piece_MeV": -0.4569,
+ "free_np_piece_MeV": "-0.4569",
  "fits": {
   "need": {
-   "mean": 15.895,
-   "slope_vs_(N-Z-1)/A": 56.34,
-   "intercept": 4.704,
-   "r": 0.798,
-   "asymmetry_coefficient_a=slope/4": 14.08
+   "mean": "15.895",
+   "slope_vs_(N-Z-1)/A": "56.34",
+   "intercept": "4.704",
+   "r": "0.798",
+   "asymmetry_coefficient_a=slope/4": "14.08"
   },
   "production": {
-   "mean": 7.724,
-   "slope_vs_(N-Z-1)/A": 5.81,
-   "intercept": 6.57,
-   "r": 0.109,
-   "asymmetry_coefficient_a=slope/4": 1.45
+   "mean": "7.646",
+   "slope_vs_(N-Z-1)/A": "6.35",
+   "intercept": "6.384",
+   "r": "0.119",
+   "asymmetry_coefficient_a=slope/4": "1.59"
   },
   "exchangeable": {
-   "mean": 3.626,
-   "slope_vs_(N-Z-1)/A": 16.57,
-   "intercept": 0.336,
-   "r": 0.957,
-   "asymmetry_coefficient_a=slope/4": 4.14
+   "mean": "3.648",
+   "slope_vs_(N-Z-1)/A": "16.55",
+   "intercept": "0.361",
+   "r": "0.957",
+   "asymmetry_coefficient_a=slope/4": "4.14"
   },
   "production+pauli": {
-   "mean": 14.135,
-   "slope_vs_(N-Z-1)/A": 36.24,
-   "intercept": 6.937,
-   "r": 0.552,
-   "asymmetry_coefficient_a=slope/4": 9.06
+   "mean": "14.057",
+   "slope_vs_(N-Z-1)/A": "36.78",
+   "intercept": "6.751",
+   "r": "0.557",
+   "asymmetry_coefficient_a=slope/4": "9.2"
   },
   "exchangeable+pauli": {
-   "mean": 10.037,
-   "slope_vs_(N-Z-1)/A": 46.99,
-   "intercept": 0.703,
-   "r": 0.974,
-   "asymmetry_coefficient_a=slope/4": 11.75
+   "mean": "10.059",
+   "slope_vs_(N-Z-1)/A": "46.97",
+   "intercept": "0.728",
+   "r": "0.974",
+   "asymmetry_coefficient_a=slope/4": "11.74"
   },
   "pn_edges_only": {
-   "mean": 0.67,
-   "slope_vs_(N-Z-1)/A": 0.68,
-   "intercept": 0.536,
-   "r": 0.124,
-   "asymmetry_coefficient_a=slope/4": 0.17
+   "mean": "0.642",
+   "slope_vs_(N-Z-1)/A": "0.7",
+   "intercept": "0.503",
+   "r": "0.117",
+   "asymmetry_coefficient_a=slope/4": "0.18"
   },
   "pauli_only": {
-   "mean": 6.411,
-   "slope_vs_(N-Z-1)/A": 30.43,
-   "intercept": 0.367,
-   "r": 0.954,
-   "asymmetry_coefficient_a=slope/4": 7.61
+   "mean": "6.411",
+   "slope_vs_(N-Z-1)/A": "30.43",
+   "intercept": "0.367",
+   "r": "0.954",
+   "asymmetry_coefficient_a=slope/4": "7.61"
   }
  },
  "bands": {
   "A_2_16": {
    "n": 27,
-   "need": 16.003,
-   "prod": 4.741,
-   "mix": 3.852,
-   "pauli": 8.234,
-   "de": 0.609,
-   "df": 3.133,
-   "dt": 0.923,
-   "dh": 0.076
+   "need": "16.003",
+   "prod": "4.741",
+   "mix": "3.852",
+   "pauli": "8.234",
+   "de": "0.609",
+   "df": "3.133",
+   "dt": "0.923",
+   "dh": "0.076"
   },
   "A_17_56": {
    "n": 175,
-   "need": 14.161,
-   "prod": 6.302,
-   "mix": 3.136,
-   "pauli": 6.092,
-   "de": 0.579,
-   "df": 3.575,
-   "dt": 1.829,
-   "dh": 0.319
+   "need": "14.161",
+   "prod": "6.302",
+   "mix": "3.136",
+   "pauli": "6.092",
+   "de": "0.579",
+   "df": "3.575",
+   "dt": "1.829",
+   "dh": "0.319"
   },
   "A_57_150": {
    "n": 514,
-   "need": 15.478,
-   "prod": 7.865,
-   "mix": 3.515,
-   "pauli": 6.159,
-   "de": 0.685,
-   "df": 4.659,
-   "dt": 2.059,
-   "dh": 0.463
+   "need": "15.478",
+   "prod": "7.55",
+   "mix": "3.543",
+   "pauli": "6.159",
+   "de": "0.626",
+   "df": "4.092",
+   "dt": "2.327",
+   "dh": "0.505"
   },
   "A_151_300": {
    "n": 293,
-   "need": 17.652,
-   "prod": 8.602,
-   "mix": 4.094,
-   "pauli": 6.875,
-   "de": 0.705,
-   "df": 5.239,
-   "dt": 2.147,
-   "dh": 0.51
+   "need": "17.652",
+   "prod": "8.886",
+   "mix": "4.119",
+   "pauli": "6.875",
+   "de": "0.71",
+   "df": "5.219",
+   "dt": "2.382",
+   "dh": "0.575"
   },
   "A_2_300": {
    "n": 1009,
-   "need": 15.895,
-   "prod": 7.724,
-   "mix": 3.626,
-   "pauli": 6.411,
-   "de": 0.67,
-   "df": 4.599,
-   "dt": 2.014,
-   "dh": 0.441
+   "need": "15.895",
+   "prod": "7.646",
+   "mix": "3.648",
+   "pauli": "6.411",
+   "de": "0.642",
+   "df": "4.304",
+   "dt": "2.219",
+   "dh": "0.482"
   }
  },
  "qbeta_scores": {
   "production": {
-   "median_abs_pct": 166.8,
-   "exothermic": 228,
-   "mean_dQ_MeV": -8.627
+   "median_abs_pct": "175.9",
+   "exothermic": 251,
+   "mean_dQ_MeV": "-8.706"
   },
   "exchangeable": {
-   "median_abs_pct": 276.9,
+   "median_abs_pct": "276.8",
    "exothermic": 58,
-   "mean_dQ_MeV": -12.725
+   "mean_dQ_MeV": "-12.703"
   },
   "production+pauli": {
-   "median_abs_pct": 62.2,
-   "exothermic": 771,
-   "mean_dQ_MeV": -2.216
+   "median_abs_pct": "68.2",
+   "exothermic": 732,
+   "mean_dQ_MeV": "-2.295"
   },
   "exchangeable+pauli": {
-   "median_abs_pct": 139.3,
-   "exothermic": 353,
-   "mean_dQ_MeV": -6.314
+   "median_abs_pct": "138.6",
+   "exothermic": 355,
+   "mean_dQ_MeV": "-6.293"
   }
  },
  "local_search": [
   {
    "A": 16,
    "Z": 5,
-   "production": 57.239,
-   "local_optimum": 63.51,
-   "gain": 6.271
+   "production": "57.239",
+   "local_optimum": "63.51",
+   "gain": "6.271"
   },
   {
    "A": 16,
    "Z": 6,
-   "production": 64.156,
-   "local_optimum": 68.755,
-   "gain": 4.599
+   "production": "64.156",
+   "local_optimum": "68.755",
+   "gain": "4.599"
   },
   {
    "A": 16,
    "Z": 7,
-   "production": 67.455,
-   "local_optimum": 72.054,
-   "gain": 4.599
+   "production": "67.455",
+   "local_optimum": "72.054",
+   "gain": "4.599"
   },
   {
    "A": 16,
    "Z": 8,
-   "production": 75.352,
-   "local_optimum": 75.352,
-   "gain": 0.0
+   "production": "75.352",
+   "local_optimum": "75.352",
+   "gain": "0.0"
   },
   {
    "A": 24,
    "Z": 8,
-   "production": 99.578,
-   "local_optimum": 108.615,
-   "gain": 9.037
+   "production": "99.578",
+   "local_optimum": "108.615",
+   "gain": "9.037"
   },
   {
    "A": 24,
    "Z": 9,
-   "production": 107.134,
-   "local_optimum": 113.166,
-   "gain": 6.032
+   "production": "107.134",
+   "local_optimum": "113.166",
+   "gain": "6.032"
   },
   {
    "A": 24,
    "Z": 10,
-   "production": 114.792,
-   "local_optimum": 115.1,
-   "gain": 0.307
+   "production": "114.792",
+   "local_optimum": "115.1",
+   "gain": "0.307"
   },
   {
    "A": 24,
    "Z": 11,
-   "production": 121.2,
-   "local_optimum": 121.2,
-   "gain": 0.0
+   "production": "121.2",
+   "local_optimum": "121.2",
+   "gain": "0.0"
   },
   {
    "A": 24,
    "Z": 12,
-   "production": 126.244,
-   "local_optimum": 126.244,
-   "gain": 0.0
+   "production": "126.244",
+   "local_optimum": "126.244",
+   "gain": "0.0"
   },
   {
    "A": 40,
    "Z": 12,
-   "production": 171.916,
-   "local_optimum": 175.225,
-   "gain": 3.31
+   "production": "171.916",
+   "local_optimum": "175.225",
+   "gain": "3.31"
   },
   {
    "A": 40,
    "Z": 13,
-   "production": 179.987,
-   "local_optimum": 184.091,
-   "gain": 4.104
+   "production": "179.987",
+   "local_optimum": "184.091",
+   "gain": "4.104"
   },
   {
    "A": 40,
    "Z": 14,
-   "production": 191.368,
-   "local_optimum": 192.163,
-   "gain": 0.795
+   "production": "191.368",
+   "local_optimum": "192.163",
+   "gain": "0.795"
   },
   {
    "A": 40,
    "Z": 15,
-   "production": 194.667,
-   "local_optimum": 200.234,
-   "gain": 5.567
+   "production": "194.667",
+   "local_optimum": "200.234",
+   "gain": "5.567"
   },
   {
    "A": 40,
    "Z": 16,
-   "production": 197.965,
-   "local_optimum": 207.416,
-   "gain": 9.45
+   "production": "197.965",
+   "local_optimum": "207.416",
+   "gain": "9.45"
   },
   {
    "A": 40,
    "Z": 17,
-   "production": 206.831,
-   "local_optimum": 210.714,
-   "gain": 3.883
+   "production": "206.831",
+   "local_optimum": "210.714",
+   "gain": "3.883"
   },
   {
    "A": 40,
    "Z": 18,
-   "production": 214.013,
-   "local_optimum": 214.013,
-   "gain": 0.0
+   "production": "214.013",
+   "local_optimum": "214.013",
+   "gain": "0.0"
   },
   {
    "A": 40,
    "Z": 19,
-   "production": 217.311,
-   "local_optimum": 217.311,
-   "gain": 0.0
+   "production": "217.311",
+   "local_optimum": "217.311",
+   "gain": "0.0"
   },
   {
    "A": 40,
    "Z": 20,
-   "production": 220.61,
-   "local_optimum": 220.61,
-   "gain": 0.0
+   "production": "220.61",
+   "local_optimum": "220.61",
+   "gain": "0.0"
   }
  ],
  "note": "diagnostic only; AME2020 is the comparison boundary; nothing fitted or wired"

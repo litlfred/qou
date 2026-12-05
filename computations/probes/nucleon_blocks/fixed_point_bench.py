@@ -15,6 +15,7 @@ import json, sys, time
 from pathlib import Path
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 set_compute_dps(40)  # raise precision before any mpf is built
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
@@ -101,8 +102,8 @@ def main():
     print(json.dumps(r, default=_mpf_json_default), flush=True)
     out.append(r)
     (HERE / "fixed-point-bench.witness.json").write_text(json.dumps(
-        {"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
-         "all_pass": ok}, indent=1, default=_mpf_json_default) + "\n")
+        f64_repr_strings({"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
+         "all_pass": ok}), indent=1, default=_mpf_json_default) + "\n")
     return 0 if ok else 1
 
 
