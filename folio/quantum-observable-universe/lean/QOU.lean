@@ -50,11 +50,22 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 import QOU.Core.Basic
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
+import QOU.Core.CutApply
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.EuclideanSqrt
+import QOU.Core.HeckeBlockHoefsmitOrth42
+import QOU.Core.HeckeBlockTLHecke32
+import QOU.Core.HeckeBlockTLHecke33
+import QOU.Core.HeckeBlockTLHecke41
+import QOU.Core.HeckeBlockTLHecke51
+import QOU.Core.HeckeBlockBondCubicY311
+import QOU.Core.HeckeBlockBondCubicY2111
+import QOU.Core.HeckeBlockBondCubicY221
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Transcendental.Realisation.RealSqrt
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
 import QOU.Core.LacunaryRecurrence
@@ -193,7 +204,7 @@ import QOU.Observations.EnergyScaleOrientation
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
--- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
+-- infrastructure that closes PI-2 of HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
@@ -205,7 +216,7 @@ import QOU.StandardModel.OneLoopEdgeLattice
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
--- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
+-- HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
 -- factor vanishes at an explicit point for every b /= 0, so it is not entire and
@@ -2672,19 +2683,11 @@ import QOU.Transcendental.MassTheory.BaseilhacBenedettiSurgeryReal
 import QOU.Transcendental.MassTheory.BondRecurrenceReal
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
-import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
 import QOU.Transcendental.MassTheory.PairOddBoundReal
 import QOU.Transcendental.MassTheory.PairOddWindowReal
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
-import QOU.Transcendental.MassTheory.BondCubicY2111
-import QOU.Transcendental.MassTheory.BondCubicY221
-import QOU.Transcendental.MassTheory.BondCubicY311
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
-import QOU.Transcendental.MassTheory.TLHecke32
-import QOU.Transcendental.MassTheory.TLHecke33
-import QOU.Transcendental.MassTheory.TLHecke41
-import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
 -- Unified milestone qou-ifwe Wave 4c (QOU/Nuclear 5->0 & BraidKnotOctonion/Topology/PL 4->0) + DP-4/DP-5:
 import BraidKnotOctonion.Topology.PL.GeneralPosition

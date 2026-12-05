@@ -24,9 +24,9 @@ level is trivial (`quantumModular_finite`), is the `lim¹` of the invariants. So
 axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.QuantumModular.Tower
+namespace QuantumModular.Tower
 
-open QOU.Infra.QuantumModular
+open QuantumModular
 
 variable {G : Type*} [Group G] {M : ℕ → Type*} [∀ n, AddCommGroup (M n)]
 
@@ -145,4 +145,4 @@ theorem isLimCoboundary_of_surjective
   (isLimCoboundary_iff T h v hv).2
     (shift_surjective_of_surjective T hsurj _ (mismatch_invariant T h hh v hv))
 
-end QOU.Infra.QuantumModular.Tower
+end QuantumModular.Tower

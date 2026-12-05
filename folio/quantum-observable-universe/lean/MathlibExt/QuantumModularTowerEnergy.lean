@@ -27,9 +27,9 @@ Additive maps between `ℚ`-vector spaces are `ℚ`-linear, so the slash operato
 transition maps need no extra hypothesis. Sorry-free, generic, no analysis.
 -/
 
-namespace QOU.Infra.QuantumModular.Tower
+namespace QuantumModular.Tower
 
-open QOU.Infra.QuantumModular
+open QuantumModular
 
 variable {G : Type*} [Group G] {M : ℕ → Type*} [∀ n, AddCommGroup (M n)]
   [∀ n, Module ℚ (M n)] (T : SlashTower G M)
@@ -60,11 +60,11 @@ theorem isLimCoboundary_of_finiteDimensional_invariants
   have hc := mismatch_invariant T h hh v hv
   let c' : ∀ n, invSub T n := fun n => ⟨mismatch T v n, hc n⟩
   obtain ⟨a, ha⟩ :=
-    QOU.Infra.TowerML.shift_surjective_of_finiteDimensional (invTrans T) c'
+    TowerML.shift_surjective_of_finiteDimensional (invTrans T) c'
   refine ⟨fun n => (a n).1, fun n => (a n).2, ?_⟩
   funext n
   have := congrArg Subtype.val (congrFun ha n)
-  simpa [QOU.Infra.TowerML.shift, shift, invTrans, c'] using this
+  simpa [TowerML.shift, shift, invTrans, c'] using this
 
 section Integral
 
@@ -133,10 +133,10 @@ theorem isLimCoboundary_of_finite_group (hs : ∀ n, Function.Surjective (T.p n)
     (hv : ∀ γ n, h γ n = defect (T.S n) (v n) γ) : IsLimCoboundary T h := by
   let pZ : ∀ n, M (n + 1) →ₗ[ℤ] M n := fun n => (T.p n).toIntLinearMap
   let J : ∀ n, Submodule ℤ (invSubZ T n) := fun n => LinearMap.range (normZ T n)
-  have hJ : ∀ k n, J n ≤ QOU.Infra.TowerML.img (R := ℤ) (N := fun n => ↥(invSubZ T n)) (invTransZ T) k n := by
+  have hJ : ∀ k n, J n ≤ TowerML.img (R := ℤ) (N := fun n => ↥(invSubZ T n)) (invTransZ T) k n := by
     intro k n
-    have htop := QOU.Infra.TowerML.img_eq_top_of_surjective pZ hs k n
-    have hle := QOU.Infra.TowerML.map_img_le (R := ℤ) (N := fun n => ↥(invSubZ T n))
+    have htop := TowerML.img_eq_top_of_surjective pZ hs k n
+    have hle := TowerML.map_img_le (R := ℤ) (N := fun n => ↥(invSubZ T n))
       (invTransZ T) pZ (normZ T) (fun n x => (normZ_comm T n x).symm) k n
     rw [htop, Submodule.map_top] at hle
     exact hle
@@ -158,13 +158,13 @@ theorem isLimCoboundary_of_finite_group (hs : ∀ n, Function.Surjective (T.p n)
   rw [isLimCoboundary_iff T h v hv]
   have hc := mismatch_invariant T h hh v hv
   let c' : ∀ n, invSubZ T n := fun n => ⟨mismatch T v n, hc n⟩
-  obtain ⟨a, ha⟩ := QOU.Infra.TowerML.shift_surjective_of_mittagLeffler (invTransZ T)
-    (QOU.Infra.TowerML.mittagLeffler_of_sandwich (invTransZ T) J hJ) c'
+  obtain ⟨a, ha⟩ := TowerML.shift_surjective_of_mittagLeffler (invTransZ T)
+    (TowerML.mittagLeffler_of_sandwich (invTransZ T) J hJ) c'
   refine ⟨fun n => (a n).1, fun n => (a n).2, ?_⟩
   funext n
   have := congrArg Subtype.val (congrFun ha n)
-  simpa [QOU.Infra.TowerML.shift, shift, invTransZ, c'] using this
+  simpa [TowerML.shift, shift, invTransZ, c'] using this
 
 end Integral
 
-end QOU.Infra.QuantumModular.Tower
+end QuantumModular.Tower

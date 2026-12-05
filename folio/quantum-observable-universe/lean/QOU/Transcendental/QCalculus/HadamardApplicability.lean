@@ -1,7 +1,7 @@
 /-
   Does the Hadamard chain apply to its stated target? — a scoping check.
 
-  WHY THIS FILE EXISTS. `QOU.Mathlib.HadamardFactorization` opens by stating its
+  WHY THIS FILE EXISTS. `HadamardFactorization` opens by stating its
   motivation: the residual leg of `PentagonRigidity.uniqueUpToScalar` reduces to
   "the analytic fact that the canonical minimal Faddeev solution `phiBProd` is
   selected among all `phiBProd·(elliptic)` multiples by a growth/minimality
