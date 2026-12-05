@@ -18,6 +18,11 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 - definitions: analytic 940, algebraic 1851
 - total debt: 8746
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
+- modules: 976; already at target (debt 0, ≤ 1 archimedean): 89
+- theorems: algebraic 3397 (of which naming ℝ/ℂ 1854), analytic-proof 224, archimedean 6131
+- definitions: analytic 1527, algebraic 1305
+- total debt: 8833
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 77
 
 ## By directory
 
@@ -29,6 +34,12 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MathlibExt` | 118 | 266 | 45 | 768 | 968 |
 | `BraidsAndKnots` | 69 | 336 | 22 | 565 | 862 |
 | `QCalculus` | 59 | 144 | 10 | 372 | 472 |
+| `MassTheory` | 259 | 995 | 28 | 1674 | 2449 |
+| `BraidKnotOctonion` | 176 | 491 | 33 | 1330 | 1684 |
+| `Nuclear` | 126 | 339 | 23 | 792 | 1032 |
+| `MathlibExt` | 118 | 267 | 49 | 751 | 957 |
+| `BraidsAndKnots` | 69 | 438 | 17 | 468 | 865 |
+| `QCalculus` | 59 | 132 | 10 | 372 | 460 |
 | `Observations` | 36 | 154 | 12 | 220 | 352 |
 | `StandardModel` | 18 | 142 | 5 | 103 | 233 |
 | `FluidDynamics` | 19 | 135 | 13 | 94 | 223 |
@@ -151,11 +162,10 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidsAndKnots/Drinfeld/BraidingVV.lean` | 8 (1) | 0 | 24 | 31 |
 | `BraidsAndKnots/Drinfeld/Duals.lean` | 14 (3) | 0 | 18 | 31 |
 | `MathlibExt/CechChernGoodCoverLift.lean` | 8 (1) | 2 | 22 | 31 |
-| `QCalculus/ComplexRogersDilog.lean` | 9 (9) | 0 | 23 | 31 |
 | `BraidKnotOctonion/FiveTwoNinthPower.lean` | 12 (1) | 1 | 18 | 30 |
 | `MathlibExt/FiveTwoAbelFiveTerm.lean` | 11 (4) | 1 | 19 | 30 |
 | `Nuclear/C1ConnectionAlgebraicIdentities.lean` | 23 (2) | 1 | 7 | 30 |
-| `MassTheory/BlochWignerFiveTermInstance.lean` | 6 (3) | 0 | 24 | 29 |
+| `QCalculus/ComplexRogersDilog.lean` | 8 (8) | 0 | 23 | 30 |
 | `Observations/QCltMarkovSpectralMeasure.lean` | 8 (4) | 0 | 22 | 29 |
 | `BraidKnotOctonion/PLAmbientIsotopy.lean` | 9 (6) | 11 | 12 | 31 |
 | `BraidsAndKnots/Drinfeld/BraidingVV.lean` | 19 (1) | 8 | 5 | 31 |
@@ -192,10 +202,12 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidKnotOctonion/KashaevTailBound.lean` | 0 (0) | 0 | 25 | 24 |
 | `FluidDynamics/DSSTailMatching.lean` | 16 (13) | 1 | 8 | 24 |
 | `FluidDynamics/KhesinHelicityR3.lean` | 8 (6) | 3 | 14 | 24 |
+| `MassTheory/BlochWignerFiveTermInstance.lean` | 1 (1) | 0 | 24 | 24 |
 | `MassTheory/GammaGammaStageLadder.lean` | 10 (6) | 1 | 14 | 24 |
 | `MassTheory/HyperbolicGeodesicZAxis.lean` | 3 (2) | 0 | 22 | 24 |
 | `MathlibExt/BlochWignerLobachevsky.lean` | 3 (2) | 0 | 22 | 24 |
 | `MathlibExt/ManifoldForms.lean` | 12 (0) | 2 | 11 | 24 |
+| `MathlibExt/ManifoldForms.lean` | 12 (0) | 3 | 10 | 24 |
 | `Nuclear/DLadderRadiusAlgebraicity.lean` | 14 (3) | 1 | 10 | 24 |
 | `BraidKnotOctonion/CechSubdivCover.lean` | 12 (1) | 0 | 12 | 23 |
 | `FluidDynamics/q_ns_enstrophy_order_parameter.lean` | 10 (1) | 0 | 14 | 23 |
@@ -212,6 +224,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `HeckeTemperleyLieb/KZHolonomy/BraidRep.lean` | 15 (0) | 2 | 6 | 22 |
 | `MassTheory/BridgeAStokesNBody.lean` | 5 (3) | 0 | 18 | 22 |
 | `MassTheory/HeckePairTracesReal.lean` | 11 (3) | 0 | 12 | 22 |
+| `MathlibExt/BlochWignerLobachevsky.lean` | 1 (1) | 0 | 22 | 22 |
 | `MathlibExt/Dolbeault.lean` | 4 (4) | 3 | 16 | 22 |
 | `Observations/EnergyScaleMap.lean` | 9 (9) | 0 | 14 | 22 |
 | `BraidKnotOctonion/CechEdgeSubdiv.lean` | 18 (10) | 0 | 4 | 21 |
@@ -341,7 +354,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `BraidKnotOctonion/WhiteheadMajorantRate.lean` | 0 (0) | 0 | 14 | 13 |
 | `BraidsAndKnots/Drinfeld/Braiding.lean` | 5 (3) | 0 | 9 | 13 |
 | `HeckeTemperleyLieb/QBorelResummation.lean` | 12 (12) | 0 | 2 | 13 |
-| `MassTheory/BlochGroupComplex.lean` | 2 (1) | 0 | 12 | 13 |
 | `MassTheory/ComplexDilogReflectionExt.lean` | 10 (8) | 0 | 4 | 13 |
 | `MassTheory/DilogPartBBranchPointLimit.lean` | 0 (0) | 0 | 14 | 13 |
 | `MassTheory/HyperbolicNormalization.lean` | 12 (5) | 1 | 0 | 13 |
@@ -389,6 +401,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `HeckeTemperleyLieb/ForcedLinkNormalisation.lean` | 10 (0) | 0 | 2 | 11 |
 | `HeckeTemperleyLieb/YoungChannelVertex.lean` | 7 (1) | 0 | 5 | 11 |
 | `LiftingDescent/AnalyticChenKZODE.lean` | 0 (0) | 3 | 9 | 11 |
+| `MassTheory/BlochGroupComplex.lean` | 0 (0) | 0 | 12 | 11 |
 | `MassTheory/BlochWignerPositive.lean` | 1 (1) | 0 | 11 | 11 |
 | `MassTheory/ElectronCategoricalEnergy.lean` | 0 (0) | 0 | 12 | 11 |
 | `MassTheory/HyperbolicVolumeInversion.lean` | 6 (5) | 1 | 5 | 11 |
@@ -422,6 +435,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Nuclear/FiveTwoBranchPinnedB.lean` | 3 (3) | 0 | 8 | 10 |
 | `Observations/QCltEsseenSharpFourier.lean` | 4 (3) | 1 | 6 | 10 |
 | `QCalculus/ComplexDilogarithmLanden.lean` | 6 (6) | 0 | 5 | 10 |
+| `Realisation/ConjectureCutRealisation.lean` | 8 (4) | 1 | 2 | 10 |
 | `StandardModel/ElectroweakVevFixedPointDecompositionReal.lean` | 0 (0) | 1 | 10 | 10 |
 | `BraidKnotOctonion/CechKummerSurface.lean` | 6 (0) | 0 | 4 | 9 |
 | `BraidKnotOctonion/FigureEightTriangulation.lean` | 5 (1) | 3 | 2 | 9 |
@@ -485,6 +499,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Nuclear/BondWordOptionsReal.lean` | 1 (0) | 0 | 8 | 8 |
 | `Nuclear/E0ReductionWordCount.lean` | 4 (1) | 0 | 5 | 8 |
 | `Nuclear/SilverRatioCounitExclusionReal.lean` | 0 (0) | 0 | 9 | 8 |
+| `QCalculus/ComplexDilogarithmLanden.lean` | 4 (4) | 0 | 5 | 8 |
 | `QCalculus/FaddeevRatioPeriodic.lean` | 0 (0) | 0 | 9 | 8 |
 | `QCalculus/GaroufalidisWheelerFigureEight.lean` | 3 (3) | 0 | 6 | 8 |
 | `QCalculus/PhiBProdLociDensity.lean` | 0 (0) | 0 | 9 | 8 |
@@ -535,7 +550,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Observations/QCltMarkovJonesPositivity.lean` | 2 (2) | 1 | 5 | 7 |
 | `QCalculus/ComplexDilogarithmDeriv.lean` | 1 (1) | 1 | 6 | 7 |
 | `QCalculus/ComplexDilogarithmUnique.lean` | 5 (3) | 0 | 3 | 7 |
-| `QCalculus/CyclicDilogPentagon.lean` | 4 (0) | 0 | 4 | 7 |
 | `QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean` | 0 (0) | 0 | 8 | 7 |
 | `SqueezeModulus.lean` | 6 (0) | 0 | 2 | 7 |
 | `BraidKnotOctonion/CechNerveValues.lean` | 1 (0) | 0 | 6 | 6 |
@@ -646,7 +660,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `QCalculus/GaroufalidisWheelerSlashReal.lean` | 0 (0) | 5 | 0 | 5 |
 | `QCalculus/HadamardAssembly.lean` | 1 (1) | 0 | 5 | 5 |
 | `QCalculus/PhiBProdZeroIsolation.lean` | 0 (0) | 0 | 6 | 5 |
-| `QCalculus/QuantumDilogarithmReal.lean` | 5 (5) | 0 | 0 | 5 |
 | `BraidKnotOctonion/FiveTwoAngleSum.lean` | 0 (0) | 0 | 5 | 4 |
 | `BraidKnotOctonion/Kashaev.lean` | 0 (0) | 0 | 5 | 4 |
 | `BraidKnotOctonion/KashaevProdEndpoint.lean` | 0 (0) | 0 | 5 | 4 |
@@ -796,6 +809,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `Nuclear/NucleonSplitGibbsCoulomb.lean` | 0 (0) | 0 | 4 | 3 |
 | `Nuclear/PhiBProdStripLowerBound.lean` | 0 (0) | 0 | 4 | 3 |
 | `QCalculus/ComplexDilogBridge.lean` | 0 (0) | 0 | 4 | 3 |
+| `QCalculus/CyclicDilogPentagon.lean` | 0 (0) | 0 | 4 | 3 |
 | `QCalculus/FaddeevQuantumDilogarithm.lean` | 0 (0) | 0 | 4 | 3 |
 | `QCalculus/HabiroZetaFamily.lean` | 3 (2) | 0 | 1 | 3 |
 | `QCalculus/PhiBProdFactorAnalytic.lean` | 0 (0) | 0 | 4 | 3 |
@@ -1082,6 +1096,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `QCalculus/PhiBProdUniquenessComplete.lean` | 0 (0) | 0 | 1 | 0 |
 | `QCalculus/PhiBProdUniquenessFinal.lean` | 0 (0) | 0 | 1 | 0 |
 | `QCalculus/QDilogCoeffHasSumReal.lean` | 0 (0) | 0 | 1 | 0 |
+| `QCalculus/QuantumDilogarithmReal.lean` | 0 (0) | 0 | 0 | 0 |
 | `QCalculus/TowerUrsellConnectedReal.lean` | 0 (0) | 0 | 1 | 0 |
 | `QCltNonCommutative.lean` | 0 (0) | 0 | 1 | 0 |
 | `StandardModel/QuaternionicElectroweakReal.lean` | 0 (0) | 0 | 1 | 0 |

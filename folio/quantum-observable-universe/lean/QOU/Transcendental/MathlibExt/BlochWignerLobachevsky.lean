@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.PSeries
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Core.BlochWignerArgumentAlgebra
 
 /-!
 # The general Bloch–Wigner `D` via Lobachevsky — reaching `5₂`
@@ -350,12 +351,11 @@ theorem arg_mem_Ioo_of_im_pos (w : ℂ) (hw : 0 < w.im) :
       have := Complex.arg_eq_pi_iff.mp h
       exact absurd this.2 (ne_of_gt hw)
 
-/-- **The three angles multiply their shapes to `−1`.**
-`z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`. -/
-theorem tet_shape_prod (z : ℂ) (hz0 : z ≠ 0) (h1z : (1 : ℂ) - z ≠ 0) :
-    z * (1 / (1 - z)) * (1 - 1 / z) = -1 := by
-  field_simp
-  ring
+/-! **The three angles multiply their shapes to `−1`:**
+`z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is
+`tet_shape_prod` of `QOU.Core.BlochWignerArgumentAlgebra` (over a commutative ring,
+inverses by `Ring.inverse`, from `tet_shape_prod_of_inv`), kept here by `export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (tet_shape_prod)
 
 /-- **The dihedral angles of an ideal tetrahedron sum to `π`.**
 
@@ -381,7 +381,8 @@ theorem tetAngles_sum_eq_pi (z : ℂ) (hz : 0 < z.im) :
   obtain ⟨hp2, hl2⟩ := arg_mem_Ioo_of_im_pos _ him2
   obtain ⟨hp3, hl3⟩ := arg_mem_Ioo_of_im_pos _ him3
   -- the arg-sum is `π` as an element of `Real.Angle`
-  have hprod := tet_shape_prod z hz0 h1z
+  have hprod : z * (1 / (1 - z)) * (1 - 1 / z) = -1 := by
+    simpa only [Ring.inverse_eq_inv, one_div] using tet_shape_prod z hz0.isUnit h1z.isUnit
   have hangle : ((z.arg + (1 / (1 - z)).arg + ((1 : ℂ) - 1 / z).arg : ℝ) :
       Real.Angle) = ((Real.pi : ℝ) : Real.Angle) := by
     have e1 : ((z * (1 / (1 - z))).arg : Real.Angle)
@@ -552,18 +553,13 @@ def fiveTwoSaddleCubic {R : Type*} [CommRing R] (y : R) : R :=
 def fiveTwoShapeCubic {R : Type*} [CommRing R] (z : R) : R :=
   z ^ 3 - z ^ 2 + 1
 
-/-- **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
-shape cubic**: if `y ≠ 1` is a root of the saddle cubic, then `z = y/(y−1)` is
-a root of the shape cubic. Stated over a field, since the substitution
-inverts. -/
-theorem landen_root {K : Type*} [Field K] (y : K) (hy : y ≠ 1)
-    (h : fiveTwoSaddleCubic y = 0) :
-    fiveTwoShapeCubic (y / (y - 1)) = 0 := by
-  have hne : y - 1 ≠ 0 := sub_ne_zero.mpr hy
-  unfold fiveTwoShapeCubic
-  field_simp
-  unfold fiveTwoSaddleCubic at h
-  linear_combination h
+/-! **The Landen substitution `z = y/(y−1)` carries the saddle cubic to the
+shape cubic**: if `y ≠ 1` is a root of `fiveTwoSaddleCubic`, then `z = y/(y−1)` is a
+root of `fiveTwoShapeCubic`. This is `landen_root` of
+`QOU.Core.BlochWignerArgumentAlgebra` (stated with the two cubics unfolded, over a
+commutative ring, inverse by `Ring.inverse`, from `landen_root_of_inv`), kept here by
+`export`. -/
+export QOU.Core.BlochWignerArgumentAlgebra (landen_root)
 
 /-- **The real root contributes nothing to `D`.** The Bloch–Wigner function
 vanishes on the reals, so in `Σⱼ D(yⱼ)` only the conjugate pair contributes —
