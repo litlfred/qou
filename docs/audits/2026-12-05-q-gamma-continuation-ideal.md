@@ -49,6 +49,17 @@ a decreasing chain, like the Habiro chain `((q;q)_n)`. Three facts follow by ins
 
 Why this is a reading and not a theorem of the corpus: the chain inclusion and the locus statement are one-line algebra, but `QGammaAtlas` uses `c_j ≠ 0` at rational points and never states an ideal. Formalising 1 and 2 over a general commutative ring is a small task (PR #11938's thread owns Lean).
 
+### How `definedLevels_downward` applies to q-Gamma (Interpretation, hand-checked; added after owner question)
+
+`definedLevels S V f` asks at which levels `n` the defect `f - f|γ` lies in `V n`, for a decreasing chain `V`. Two cases:
+
+1. **The limit function `G_q`.** The shift `a ↦ qa` gives the defect `G_q(a) - G_q(qa)/(1-a)`, which is zero where the equation is read (section 2). So the defect lies in every `V n` and `definedLevels` is all of ℕ. Applied to the limit, the theorem is trivially true and says nothing.
+2. **The stages `P_n`.** From `P_n(qa)(1 - a q^n) = (1-a) P_n(a)` (Lean: `stage_fe`) the defect of stage `n` is
+   `(1-a) P_n(a) - P_n(qa) = - a q^n P_n(qa)`.
+   It lies in the `q`-adic ideal `(q^n)` and, treating `a` as an indeterminate, not in `(q^{n+1})`. So with the chain `V_m = (q^m)` the stage-`n` equation holds exactly on levels `m ≤ n`, and level `n+1` is the first failure. The "depth" of `P_n` is `n`, it grows with the tower, and the limit has infinite depth. This is the intended reading of "the region where it is defined" for the *tower* form, and it is the content of `stage_fe` seen through `definedLevels`.
+
+Not stated or checked in Lean in this form, and the chain `(q^m)` is a choice: whether the Habiro chain `((q;q)_m)` gives the same depth is not checked. The ideals `(c_j)` of this section locate poles; they are not the `V_n` of `definedLevels`.
+
 ### How this meets `definedLevels` (Speculation, labelled)
 
 `definedLevels_downward` is about a chain `V_n` of **subgroups of the function module** and the levels `n` where a functional equation holds modulo `V_n`. The `c_j` chain is a chain of ideals of the **coordinate ring**, whose zero loci cut the domain. They are different objects. A bridge would take the module `M` to be functions on `a`-space with `V_j` = those vanishing to the order forced by `c_j`, so "the equation `G(qa) = (1−a)G(a)` holds modulo `V_j`" would say the poles seen so far are accounted for. I have not found this stated anywhere, and I have not checked that it is true. Do not use it as a premise.
