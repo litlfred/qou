@@ -119,7 +119,7 @@ is wrong; "label" means an underived choice or convention; "measurement" means t
 | shape | asymmetry | model supplies 59/38/15/16 % of AME curvature at A 16-40/41-90/91-150/151+; cusp about 6x too big (-11.4 vs -1.78), quadratic -0.13 vs -1.52 | 12127 | scope-(a); SU(4)/Wigner Casimir fixes the shape but its scale is not derived |
 | shape | pairing | absent; parity classes differ by 2.0 MeV | this audit, 12123 | open |
 | shape | shell | folded-Yukawa term present (rms 1.3 MeV of dDB); residual not shell-localised | 12046 | Conditional term; scatter 3 MeV unexplained |
-| shape | charge asymmetry of the strong term | N<Z error 103.7 % vs N>Z 12.2 % under production placement | 12045/12049 | diagnostic; placement is an owner call |
+| shape | charge asymmetry of the strong term | N<Z error 103.7 % vs N>Z 12.2 % under production placement (562 nuclei, A 5-60) | 12045/12049 | diagnostic; placement is an owner call |
 | shape | Coulomb | corpus cell c = q0^2 now; shape term worth 3.5 points of variance | 11819, 12115 | derived inside corpus |
 | label | g_A form (5/3 vs shared G) | 1.149 % apart, tau_n 916.05 vs 898.91 s | shared-coupling ledger | owner call |
 | label | bond share s = 1/2 at every contact | carries the whole 29 % to 5.4 % improvement | 12115 | Conditional; label, not derived |
