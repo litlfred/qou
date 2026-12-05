@@ -423,4 +423,80 @@ theorem tower_F_nil (n : ℕ) : (tower q n).ρ.F ^ (n + 1) = 0 := by
   | zero => show (0 : R) ^ 1 = 0; simp
   | succ n ih => exact tensorV_F_nil _ ih
 
+section KWeights
+
+open Polynomial
+
+theorem blockdiag_pow (a b : A) (k : ℕ) :
+    (!![a, 0; 0, b] : Matrix (Fin 2) (Fin 2) A) ^ k = !![a ^ k, 0; 0, b ^ k] := by
+  induction k with
+  | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
+  | succ k ih =>
+    rw [pow_succ, ih]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_succ]
+
+theorem aeval_blockdiag (a b : A) (p : R[X]) :
+    aeval (!![a, 0; 0, b] : Matrix (Fin 2) (Fin 2) A) p = !![aeval a p, 0; 0, aeval b p] := by
+  induction p using Polynomial.induction_on' with
+  | add p r hp hr =>
+    rw [map_add, hp, hr, map_add, map_add]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+  | monomial k c =>
+    rw [aeval_monomial, aeval_monomial, aeval_monomial, blockdiag_pow,
+      Matrix.algebraMap_eq_diagonal]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
+
+theorem aeval_smul_eq_comp (c : R) (x : A) (p : R[X]) :
+    aeval (c • x) p = aeval x (p.comp (C c * X)) := by
+  rw [aeval_comp, map_mul, aeval_C, aeval_X, ← Algebra.smul_def]
+
+theorem X_sub_comp_scale (c a : R) :
+    (X - C (c * a)).comp (C c * X) = C c * (X - C a) := by
+  simp [sub_comp, mul_sub, C_mul]
+
+theorem nodal_wPts_comp_up (n : ℕ) :
+    Lagrange.nodal Finset.univ (wPts q n) ∣
+      (Lagrange.nodal Finset.univ (wPts q (n + 1))).comp (C (qp q 1) * X) := by
+  unfold Lagrange.nodal
+  rw [prod_comp]
+  conv_rhs => rw [Fin.prod_univ_castSucc]
+  apply dvd_mul_of_dvd_left
+  have e : ∀ i : Fin (n + 1), (X - C (wPts q (n + 1) i.castSucc)).comp (C (qp q 1) * X) =
+      C (qp q 1) * (X - C (wPts q n i)) := fun i => by
+    rw [← X_sub_comp_scale]; congr 3
+    rw [wPts, wPts, ← qp_add]; congr 1; simp; ring
+  simp only [e, Finset.prod_mul_distrib]
+  exact Dvd.intro_left _ rfl
+
+theorem nodal_wPts_comp_down (n : ℕ) :
+    Lagrange.nodal Finset.univ (wPts q n) ∣
+      (Lagrange.nodal Finset.univ (wPts q (n + 1))).comp (C (qp q (-1)) * X) := by
+  unfold Lagrange.nodal
+  rw [prod_comp]
+  conv_rhs => rw [Fin.prod_univ_succ]
+  apply dvd_mul_of_dvd_right
+  have e : ∀ i : Fin (n + 1), (X - C (wPts q (n + 1) i.succ)).comp (C (qp q (-1)) * X) =
+      C (qp q (-1)) * (X - C (wPts q n i)) := fun i => by
+    rw [← X_sub_comp_scale]; congr 3
+    rw [wPts, wPts, ← qp_add]; congr 1; simp; ring
+  simp only [e, Finset.prod_mul_distrib]
+  exact Dvd.intro_left _ rfl
+
+theorem tower_K_nodal (n : ℕ) :
+    aeval (tower q n).ρ.K (Lagrange.nodal Finset.univ (wPts q n)) = 0 := by
+  induction n with
+  | zero =>
+    show aeval (1 : R) (Lagrange.nodal Finset.univ (wPts q 0)) = 0
+    rw [Lagrange.nodal, Fin.prod_univ_one]
+    simp [wPts]
+  | succ n ih =>
+    show aeval (!![qp q 1 • (tower q n).ρ.K, 0; 0, qp q (-1) • (tower q n).ρ.K]) _ = 0
+    rw [aeval_blockdiag, aeval_smul_eq_comp, aeval_smul_eq_comp]
+    obtain ⟨r1, h1⟩ := nodal_wPts_comp_up (q := q) n
+    obtain ⟨r2, h2⟩ := nodal_wPts_comp_down (q := q) n
+    rw [h1, h2, map_mul, map_mul, ih, zero_mul, zero_mul]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+
+end KWeights
+
 end QOU.Nuclear.JimboEveryN
