@@ -227,8 +227,18 @@ theorem intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
     return "\n".join(out)
 
 
+def core_section(src):
+    """The `q > 1` section over any ordered field `K` (bean qou-tnz3): no square root is needed."""
+    import hecke_block_core as HC
+    i = src.index("/-! ### Over `ℝ`")
+    tail = HC.code_r_to_k(src[i:]).replace(
+        "/-! ### Over `ℝ`, `qi = q⁻¹`, `q > 1` -/",
+        "/-! ### Over an ordered field `K`, `qi = q⁻¹`, `q > 1` -/\n\n" + HC.VAR_FIELD.rstrip("\n"), 1)
+    return src[:i] + tail
+
+
 def main():
-    src = render()
+    src = core_section(render())
     if "--check" in sys.argv:
         ok = OUT.exists() and OUT.read_text() == src
         print(OUT.name, "is current" if ok else "is STALE")
