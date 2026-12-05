@@ -1,0 +1,77 @@
+# Ocneanu rigidity and Frobenius–Perron dimensions in QOU (2026-12-04)
+
+Braided-literature item 4 (survey row 6, `docs/audits/2026-12-04-braided-literature-gaps.md`,
+PR 11641). Source: P. Etingof, D. Nikshych, V. Ostrik, *On fusion categories*, Ann. of Math. 162
+(2005) 581–642, arXiv math/0203060, held at `library/arxiv-math-0203060v11/` (bib key
+`etingof-nikshych-ostrik2002`).
+
+Lean (sorry-free, standard axioms only, no `ℝ`, no empirical input):
+
+- `folio/quantum-observable-universe/lean/QOU/BringsSurface/FibonacciOcneanuRigidity.lean`
+- `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLFrobeniusPerronDimension.lean`
+
+Both compile with `lean --root=.` in a few seconds once `DegreeFiveForcing`,
+`FibonacciAtRootOfUnity` and `TLRootOfUnitySMatrixNondegenerate` are built.
+
+## Literature first
+
+| ENO result | Statement (held text) | Used here as |
+|---|---|---|
+| §2.6, Theorem `van` | `H^i_F(𝒞) = 0` for `i > 0`, any tensor functor between multi-fusion categories (Davydov–Yetter cohomology) | proved in the two smallest cases (below) at `i = 3` |
+| §2.7, Theorems `ocnrig`, `multocnrig` | a fusion category has no nontrivial deformations; finitely many with given fusion rules; defined over a number field | `fib_ocneanu_rigid`, `semion_rigid_powerSeries` |
+| §2.7, Theorem `ocnrigfun` and remark | tensor functors are rigid, so a fusion category has finitely many braidings | Reading for the sign bits (below) |
+| §2.1, Theorem `posi` and remark | `dim 𝒞 ≠ 0` in char 0; totally positive over `ℂ` | `globalDim_mul_eq` (algebraic part) |
+| §8 (`moddivi`) | FP dimension = PF eigenvalue of the integer fusion matrix, an algebraic integer; `dim 𝒞 / dim X` algebraic integer | `fusion_eigenvector`, `isIntegral_qIntBal`, `globalDim_mul_eq` |
+
+Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Quasi-Hopf algebras*
+(1990) for `H³_DY(Rep 𝔤) = (Λ³𝔤)^𝔤`.
+
+## What is now proved
+
+| Gap | Result | Lean |
+|---|---|---|
+| Structural reason for the Fibonacci no-go (#11371) | **First order:** at a Fibonacci solution (char ≠ 5) every solution of the linearised pentagon equations is `s·(0, B, −C, 0, 0)`, the tangent of the vertex rescaling gauge; conversely every gauge tangent solves them. So `H³_DY = 0` for Fibonacci in the gauge-fixed coordinates. The linearisation is checked to be the `t`-coefficient by `ring`. | `PentagonTangent`, `pentagon_expand`, `fib_tangent_eq_gauge`, `fib_gauge_tangent` |
+| Same, all orders | Every solution of the twelve pentagon equations over `K⟦ħ⟧` is a constant Fibonacci solution up to the gauge `B ↦ uB`, `C ↦ u⁻¹C` by a unit power series. | `PentagonEqs`, `PentagonEqs.map`, `fib_ocneanu_rigid` |
+| Semion, level 1 | `κ² = 1` over `K⟦ħ⟧`, char ≠ 2, forces `κ` constant: the Kazhdan–Wenzl / Frobenius–Schur sign of `TLSignTwist` cannot be deformed, only chosen. | `semion_rigid_powerSeries` |
+| FP dimension of `τ` | In every ordered field the Galois pair `x + y = 1`, `xy = −1` has exactly one positive member, which is `> 1` and the larger: FPdim τ; Yang–Lee is the negative one. | `fib_fp_unique` |
+| FP vector at level `k` | `[n] + [n+2] = [2][n+1]`, `[k+2] = 0`, so `([1], …, [k+1])` is a `[2]`-eigenvector of the `A_{k+1}` fusion matrix `N_{f_1}`. | `qIntBal_fusion`, `qIntBal_boundary`, `fusionOne`, `fusion_eigenvector` |
+| Simple current | `[k+1] = 1` at a primitive `2(k+2)`-th root; at `k = 3`, `[4] = 1`. | `qIntBal_simple_current`, `level_three_simple_current` |
+| Algebraic integrality | every `[n]` at a root of unity is integral over `ℤ`; `−(ζ−ζ⁻¹)²` and `dim 𝒞 = Σ[j+1]²` are integral and `−(ζ−ζ⁻¹)² · dim 𝒞 = 2(k+2)` (from `globalDimSq_eq`, already on main). | `isIntegral_qIntBal`, `isIntegral_neg_qDelta_sq`, `globalDim_mul_eq` |
+| Link of conventions | `qdim3 (q²)` of `FibonacciAtRootOfUnity` is `qIntBal q 3`. | `qdim3_eq_qIntBal` |
+
+## Links between unknowns (Readings, not formalised)
+
+1. **Why the tower cannot reach Fibonacci by deformation.** The rational associator tower is an
+   `ħ`-adic deformation of the symmetric category `Rep 𝔰𝔩₂`, which is not fusion; its
+   Davydov–Yetter group `H³_DY = (Λ³𝔤)^𝔤` is one-dimensional, the direction `ħ`. At a fusion
+   point `H³_DY = 0` (ENO `van`). So the tower meets the level-`k` categories only by
+   specialising `ħ = 1/(k+2)`, which is the KZ step and stays in `QOU/Transcendental/`.
+   `no_fib_pentagon_rat` (`√5 ∉ ℚ`) is the arithmetic shadow of this; rigidity is the reason.
+2. **Bar-Natan Conjecture 1 is not closed by ENO.** `GeneralStep.lean` reduces the degree `≥ 6`
+   step to `H⁴_Harr(A^P_hor) = 0` (named hypothesis). ENO `van` gives `H⁴_DY = 0` at every fusion
+   level, but there is no algebraic map from the formal tower to a fusion level (that map is the
+   archimedean KZ evaluation). A route "vanishing at all levels `k` plus density in `ħ`" would
+   still need Kazhdan–Lusztig and an interpolation argument. Recorded as an open route, not a
+   result.
+3. **Sign bits (qou-pm7s, qou-h0zz).** ENO `ocnrigfun`: a fusion category has finitely many braidings
+   and no braiding deforms. Together with `semion_rigid_powerSeries`, each open sign bit (χ, C,
+   KW sign) is a discrete choice: no continuous parameter can interpolate between the two
+   values, so "record both, adopt none" is the correct status until an algebraic argument picks
+   one. This agrees with PR 11641 (sign is an embedding choice at even level).
+4. **Transcendental strangler.** ENO §2.7: every fusion category is defined over a
+   number field, and for quantum-group categories over a cyclotomic one. So every F-symbol,
+   R-symbol and dimension read off a root-of-unity level is an algebraic number, never a
+   transcendental: these quantities belong outside `QOU/Transcendental/` by a theorem, not a
+   convention. Formalised here only for dimensions (`isIntegral_qIntBal`).
+5. **Total positivity.** `−(ζ^a − ζ^{−a})² = 4 sin²(aπ/(k+2)) > 0` in each real embedding, and
+   `globalDim_mul_eq` holds for every primitive root at once, so `dim 𝒞` is totally positive.
+   The sine evaluation is the only archimedean step and is not formalised.
+
+## Not done
+
+- General-level Davydov–Yetter vanishing for the TL F-symbols (6j-symbols) at `k ≥ 4`: needs
+  the 6j-symbols as data in Lean; the Fibonacci and semion cases are the ones the corpus uses.
+- `(Λ³ 𝔰𝔩₂)^{𝔰𝔩₂}` one-dimensional, as Lean: cheap linear algebra, left for a follow-up.
+- The PF theorem itself (uniqueness of the positive eigenvector) for general `k`.
+
+No axiom, core definition or master parameter changes. No production wiring.
