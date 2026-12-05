@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T09:45:00Z
+updated_at: 2026-12-05T09:40:00Z
 parent: qou-s028
 ---
 
@@ -405,6 +405,8 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 
 ### 7c. Watch log
 - 09:45Z, commit 38992e5bd (PR #11758, thread "Derive n–p flavour ranks and EM term"): the weak-current loop J = Δ(E)Δ(F) gives 1.912 MeV per state, but it is a unit change (axial, g_A), excluded by the per-state premise; scope (a) negative. Lean `QOU/Nuclear/NPCurrentLoopUnit.lean`; audit `docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md`. qou-tcl1/tcl3: only the cell c / r_rms stays open (owner: two arms, none adopted). qou-1j51: C1 is a theorem under named choice N33 (a definition, owner card 2026-12-04 23:43Z); left at todo for the owner to close.
+
+- 09:36Z, qou-jn4w (PR #11756, D13): the D12a shell energy is about 2× too large. No width γ fixes the heavy RMS. On F1, ²⁰⁸Pb is already overbound by 11.1 MeV (double counting); on a radial, shell-free baseline s* = +0.53. Owner question: should the shell term sit on a shell-free macroscopic part? Nothing wired.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
