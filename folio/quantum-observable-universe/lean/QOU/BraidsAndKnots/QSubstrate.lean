@@ -1,4 +1,3 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
 import HeckeTemperleyLieb.Common
 import QOU.Core.QStep
@@ -112,10 +111,6 @@ theorem c_q_mul_hbar_q : c_q * hbarQ = 1 / q_0 := by
 noncomputable def markovParameter : ℝ :=
   q_0 ^ 3 / (q_0 ^ 2 + 1)
 
-/-- `√q_0 > 0` (immediate from `q_0 > 0`). -/
-theorem q_0_sqrt_pos : 0 < q_0 ^ ((1 : ℝ) / 2) := by
-  apply Real.rpow_pos_of_pos
-  exact lt_trans one_pos q_0_gt_one
 
 /-- **Operational entropy**: `η_q := (2q_0 - 1) / q_0^3`. -/
 noncomputable def eta_q : ℝ := (2 * q_0 - 1) / q_0 ^ 3

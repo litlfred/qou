@@ -399,6 +399,7 @@ import BraidKnotOctonion.WedderburnUnconditional
 -- on a classical value the corpus had not written down (bean qou-v7ms).
 import QOU.BraidsAndKnots.SeminormalDimSmall
 import QOU.Core.Glossary
+import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
