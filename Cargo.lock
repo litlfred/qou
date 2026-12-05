@@ -484,7 +484,7 @@ dependencies = [
  "num-integer",
  "num-rational",
  "num-traits",
- "qou-named-inputs",
+ "qou-constants",
  "rayon",
  "rug",
  "rustc-hash",
@@ -836,6 +836,9 @@ dependencies = [
 [[package]]
 name = "qou-constants"
 version = "0.1.0"
+dependencies = [
+ "rug",
+]
 
 [[package]]
 name = "qou-gg-cli"
@@ -890,13 +893,6 @@ dependencies = [
  "num-integer",
  "num-rational",
  "num-traits",
-]
-
-[[package]]
-name = "qou-named-inputs"
-version = "0.1.0"
-dependencies = [
- "serde_json",
 ]
 
 [[package]]

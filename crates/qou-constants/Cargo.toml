@@ -11,5 +11,8 @@ default = []
 # Override the KG default edition (library/reference-dataset-defaults.json).
 codata-2018 = []
 codata-2022 = []
+# Solve q0 from the CODATA values at any MPFR precision (module `q0`; needs system GMP + MPFR).
+mpfr = ["dep:rug"]
 
 [dependencies]
+rug = { version = "1.26", optional = true }

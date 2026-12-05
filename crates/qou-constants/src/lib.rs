@@ -23,6 +23,10 @@
 
 mod generated;
 
+/// `q_0` solved from the default-edition CODATA values (never typed). Needs the `mpfr` feature.
+#[cfg(feature = "mpfr")]
+pub mod q0;
+
 pub use generated::{ame2020, codata2018, codata2022, AME_2020_TABLE, CODATA_2018_TABLE, CODATA_2022_TABLE};
 
 /// The default CODATA edition. It is set in the KG file
