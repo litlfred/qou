@@ -64,11 +64,17 @@ places changes, and why, before any number is compared.
 * **`P(1)` is not a count we choose.** `ε_flavour(V³) = (q² − 1)P/(q⁴(q² + 1)³)` is a theorem
   (`QOU.QBeta.FlavourWeightSplit.epsFlavour_V3_eq`), computed from the weight-space traces of the γγ base
   `V³`. `P(1) = −3` is its value, not an input.
-* **The `[2]³` normalisation is forced.** The same file explains why. Convention D's Markov trace is the
-  quantum trace `Tr(K^{⊗3}·)/[2]³`, and `[2]³` is what makes the whole-space trace equal `z_D`. The only
-  other normalisation on record, dividing each weight space by its own dimension (equivalently by its
-  `q`-dimension `3q^{±1}`), gives **zero** (`normalised_split_V3_eq_zero`). So there is no admissible
-  alternative normalisation to try, and none was computed here.
+* **The `[2]³` normalisation is forced for the Markov trace, not for every reading** (scope narrowed
+  2026-12-05 after M6, PR #11677). Convention D's Markov trace is the quantum trace `Tr(K^{⊗3}·)/[2]³`,
+  and `[2]³` is what makes the whole-space (link) trace equal `z_D`. Dividing each weight space's
+  K-weighted trace by its own `q`-dimension `3q^{±1}` cancels the Cartan weight and gives **zero**
+  (`normalised_split_V3_eq_zero`). But a third normalisation exists and was missed in the first version
+  of this section: keep the Cartan weight and divide by the plain dimension `dim W = 3` (a per-state
+  expectation). That gives `([2]³/3)·ε_flavour`, nonzero, with classical value `(8/3)·(3/4) = 2`. M6 found
+  that this is the production flavour cell `2U ln q`, agreeing to 0.013 % at `q₀`. So the factor `8/3`
+  between the D1 reading (3/4) and the cell (2) is the normalisation choice. Which normalisation the β
+  reading uses is part of the reading (D1), not a proved fact; any change goes on Carl's card through M6.
+  It is not scored against the measured `Q_β` here.
 
 That leaves the third place only: the residue `g(1)` of the unit (a U-1 change, Carl's tap), or the
 reading step itself, `Q_β = |ε_flavour(V³)|·E₀` (owner ruling D1 = A, 2026-11-20, conditional on C1–C3).
@@ -77,7 +83,7 @@ This step identifies `ε_flavour` with the decay amplitude; it is a ruling and n
 (`docs/audits/2026-12-02-nine-strand-qbeta-amplitude.md`), does not share this classical value: its
 `Q_β/m_e = 2Λ L(q)/m_e` has its own scale question (C9-Λ). So the β-decay gap is a question about the
 **reading** (D1/C1–C3) or the **unit residue**. It is not a question about the tower, the U-1 refinement,
-the count `P(1)` or the normalisation.
+or the count `P(1)`; the normalisation belongs to the reading (above).
 
 ## 4b. "The tower is q's" is forced, and so is the `q ↦ −q` breaking
 
@@ -112,7 +118,7 @@ the Cartan weight gap of one flipped strand (2) times the fraction of the
 three-strand states that lie in one nucleon sector (3/8). So the classical
 ×2.041 shortfall is a statement about those two counts, or about the unit
 that multiplies them (U-1 residue g(1)). Neither count is fitted; both are
-forced by P(1) and the [2]³ normalisation (§4a).
+fixed by P(1) and, for the Markov-trace reading, the [2]³ normalisation; a per-state reading divides by 3 instead (§4a).
 
 ## 4d. C3's datum and the unit residue g(1) (Dec 5, `QBetaScaleDatum.lean`)
 
