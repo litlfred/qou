@@ -27,9 +27,9 @@ and Prop. 15.2 (Adams); J. C. Adams, *On some properties of Bernoulli's numbers*
 Sorry-free, axiom-free.
 -/
 
-namespace QOU.Infra.KummerAdams
+namespace KummerAdams
 
-open Finset QOU.Infra.VonStaudt QOU.Infra.Kummer QOU.Infra.KummerLevels
+open Finset VonStaudt Kummer KummerLevels
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -232,4 +232,4 @@ theorem kummerCongruence (p : ℕ) [hp : Fact p.Prime] : KummerCongruence p := b
     subst hkeq
     exact padicNorm_zetaReg_sub_le_pow' hp5 e he k' t hk'2 hk'e hk'd
 
-end QOU.Infra.KummerAdams
+end KummerAdams

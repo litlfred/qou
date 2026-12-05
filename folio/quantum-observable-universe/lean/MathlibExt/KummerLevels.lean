@@ -37,9 +37,9 @@ Sorry-free, axiom-free.
 
 open Finset
 
-namespace QOU.Infra.KummerLevels
+namespace KummerLevels
 
-open QOU.Infra.VonStaudt QOU.Infra.Kummer
+open VonStaudt Kummer
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -430,4 +430,4 @@ theorem kummerCongruence_coprime (p : ℕ) [hp : Fact p.Prime] :
     subst hkeq
     exact padicNorm_zetaReg_sub_le_pow hp5 e he k' t hk'2 hk'e hk'd hpk' hpk
 
-end QOU.Infra.KummerLevels
+end KummerLevels
