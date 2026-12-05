@@ -13,7 +13,7 @@ the block-character positivity layer of `def:confined-particle`, updated for the
 meson `𝔐_± = σ₀^{±2} ∈ B₂` (`def:categorical-meson`) and the four-term affine photon
 `γ(φ) = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹` (`QOU.Photon.photon`).
 
-All step operators route through `QOU.Core.QStep` (`h = stepTwo q q⁻¹ = q - q⁻¹`), and every
+All step operators route through `QStep` (`h = stepTwo q q⁻¹ = q - q⁻¹`), and every
 declaration is proved over generic rings or ordered fields (`[CommRing R]`, `[Field K]`,
 `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`) with zero transcendental or real-analysis
 imports.

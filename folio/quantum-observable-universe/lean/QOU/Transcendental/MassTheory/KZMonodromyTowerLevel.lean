@@ -74,7 +74,7 @@ via `localMonodromy_eq`); the Hecke presentation pulled back is algebraic and li
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.MathlibExt.SeparatedLevel
 open Complex
 

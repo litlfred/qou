@@ -91,7 +91,7 @@ namespace QOU.QBeta
 noncomputable def markovZ (q : ℝ) : ℝ := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke parameter `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : ℝ) : ℝ := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 theorem markovZ_pos {q : ℝ} (hq : 0 < q) : 0 < markovZ q := by
   have h1 : (0:ℝ) < q ^ 2 + 1 := by positivity
   exact div_pos (by positivity) h1
