@@ -107,8 +107,23 @@ spin-chain Markov trace of PR #9817, ε = δ⁻¹, S_N = Σ_{i<N}(e_i − ε)):
 Checked by direct evaluation on N = 3..7 at nine values of q (45 points against 3 + 7
 coefficients). Consequence: τ(S⁴)/τ(S²)² = 3 + B/(v²N) + 2/(vN²) → 3 at every q, the
 classical Gaussian. The constant term 2v is q-free. A Markov trace on TL(δ) is fixed by
-(δ, ε), so this is a statement about every `MarkovTower δ δ⁻¹`; the Lean proof (expanding
-S⁴ through the TL relations and the far-apart factorisation) is open. Literature: the
+(δ, ε), so this is a statement about every `MarkovTower δ δ⁻¹`. Literature: the
 classical CLT for local products of a product state is standard (Giri–von Waldenfels
 1978; Goderis–Verbeure–Vets 1989); the q-Gaussian needs q-commuting, not tensor-local,
 generators (Bożejko–Speicher 1991).
+
+### Step 2 in Lean (2026-12-05)
+
+`lean/QOU/Observations/QCltMarkovFourthMoment.lean`, theorem `tau_S_four`, for **every**
+`MarkovTower δ ε` over a field (no hypothesis on ε): with v = δε − ε², c = δ − 2ε,
+κ = ε⁴ − ε², D = vc² − v² + 2κ,
+
+    τ(S_{n+1}⁴) = 3v²(n+1)² + (D − 3v²)(n+1) + (2v² − 2κ).
+
+The proof is the recursion `tau_S_four_step` (16 words of (ιS + X)⁴, reduced by
+cyclicity, X² = cX + v and the Markov property) plus `tau_AXAX_succ`: the alternating
+word is m v² + κ, its two cross terms vanish identically because everything two levels
+down commutes with the top generator, and κ comes from one pair of adjacent generators
+(`tau_YXYX`, using e f e = e). `const_of_spin_chain`: at δε = 1 the constant is 2v, so
+the probe's closed form is the δε = 1 case. Axioms: propext, Classical.choice,
+Quot.sound. No sorry, no empirical input.
