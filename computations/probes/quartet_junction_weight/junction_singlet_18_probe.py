@@ -25,7 +25,7 @@ res = {
     "J0_24_over_J0_22": mp.nstr(J24 / J22, 12),
     "M0": {k: mp.nstr(v, 20) for k, v in M0.items()},
 }
-print(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1, default=_mpf_json_default))
 out = {"probe": "quartet_junction_weight/singlet_18", "prereg": "PREREGISTRATION-singlet.md @37ac723f3", "result": res}
 with open(os.path.join(HERE, "junction-singlet-18.witness.json"), "w") as fh:
     json.dump(q0_stamped(out, "proton"), fh, indent=1, default=_mpf_json_default)
