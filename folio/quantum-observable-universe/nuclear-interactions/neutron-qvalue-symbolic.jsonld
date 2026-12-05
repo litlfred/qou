@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Symbolic $Q$-value of free neutron decay",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
