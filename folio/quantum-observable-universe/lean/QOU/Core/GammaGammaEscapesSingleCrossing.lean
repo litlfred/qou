@@ -85,40 +85,4 @@ theorem interfaceBond_ne_singleCrossing (m : ℕ) (c : Crossing) :
 theorem interfaceBond_three_length_ne_one : (interfaceBond 3).length ≠ 1 := by
   rw [interfaceBond_length]; norm_num
 
-/-! ## 2. The writhe grading is identically trivial on γγ words -/
-
-/-- The writhe grading exponent `e = writhe w / 2` of the `T₃` normalisation. -/
-noncomputable def writheExponent (w : Word) : ℝ := (writhe w : ℝ) / 2
-
-/-- **Every γγ word has grading exponent `0`** — immediate from `writhe_eq_zero`. -/
-theorem writheExponent_eq_zero_of_gammaGamma {w : Word} (h : GammaGammaWord w) :
-    writheExponent w = 0 := by
-  unfold writheExponent
-  rw [writhe_eq_zero h]
-  norm_num
-
-/-- **The writhe normalisation factor is exactly `1` on a γγ word**, for any base. -/
-theorem writhe_normalisation_eq_one_of_gammaGamma {w : Word} (h : GammaGammaWord w) (c : ℝ) :
-    c ^ writheExponent w = 1 := by
-  rw [writheExponent_eq_zero_of_gammaGamma h, Real.rpow_zero]
-
-/-- **The `T₃` / writhe grading is VACUOUS on a γγ word**: it multiplies the channel
-scalar by exactly `1`, so it can neither bind harder nor unbind. This is why the
-`t3_grading_cannot_unbind_pp` obstruction has no purchase on a γγ-selected bond — not
-because the bond defeats it, but because the grading it argues about is trivial there. -/
-theorem t3_grading_vacuous_on_gammaGamma {w : Word} (h : GammaGammaWord w) (μ c : ℝ) :
-    μ * c ^ writheExponent w = μ := by
-  rw [writhe_normalisation_eq_one_of_gammaGamma h c, mul_one]
-
-/-! ## 3. The sign law, and why the obstruction's hypothesis is essential -/
-
-/-- **The obstruction's `μ < 1` hypothesis is essential, not decorative.** For a channel
-scalar above one, carried through a writhe-`0` (γγ) grading, the conclusion of
-`nonneg_writhe_cannot_unbind` is FALSE — so a bond whose trace ratio exceeds one is
-genuinely outside that theorem's scope rather than an unproved case of it. -/
-theorem obstruction_conclusion_false_of_ratio_gt_one {w : Word} (h : GammaGammaWord w)
-    {μ c : ℝ} (hμ : 1 < μ) : ¬ (μ * c ^ writheExponent w < 1) := by
-  rw [t3_grading_vacuous_on_gammaGamma h μ c]
-  exact not_lt.mpr hμ.le
-
 end QOU.Mass.GammaGammaEscapesSingleCrossing
