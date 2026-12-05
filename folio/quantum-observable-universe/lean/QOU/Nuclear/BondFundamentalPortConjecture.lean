@@ -1,3 +1,4 @@
+import Mathlib.Tactic.FieldSimp
 import QOU.Nuclear.StrandPairCapHalfBudget
 
 /-!
