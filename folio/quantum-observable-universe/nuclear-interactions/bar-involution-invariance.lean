@@ -7,9 +7,8 @@
   `q_integer_bar_invariant` is closed by an `inv_pow` / `zpow_neg`
   rewrite chain followed by `field_simp; ring` (citing [kassel1995]
   for the underlying identity).  Step (2) is reduced to
-  `hookLengths_transpose` (axiomatised, pending the
-  `Mathlib.Combinatorics.Young.YoungDiagram.transpose_hookLengths`
-  lemma).  Step (3) — bar-invariance of folded normal forms — is
+  `hookLengths_transpose`, a field of the hypothesis class
+  `PartitionHookData` (an axiom until 2026-12-05).  Step (3) — bar-invariance of folded normal forms — is
   conditional on conj:symmetric-crystal-pair-production
   (axiomatised here as the class `SymmetricCrystalPairProduction n`,
   per AGENTS.md §3b-cond) and has no `sorry` in its proof body.
@@ -96,26 +95,30 @@ Abstracted from the full Hecke-algebra structure: a Plancherel
 weight `w_λ(q)` is determined by the partition's hook lengths via
 `dim_q V_λ = ∏ [h(x)]_q^{−1}` (modulo `[n]_q!` normalisation). -/
 
-/-- Hook-length sequence of a partition (carrier; full structure
-    in `Mathlib.Combinatorics.Young.YoungDiagram`). -/
-axiom Partition (n : ℕ) : Type
+/-- **Partition hook data, as an explicit hypothesis.**
 
-/-- Hook-length list of a partition. -/
-axiom hookLengths {n : ℕ} (lam : Partition n) : List ℕ
-
-/-- The transpose involution (Dynkin fold; cf.
-    cpt-orbit-closure-density.lean). Opaque accessor on the `Partition` carrier;
-    the concrete map is `YoungDiagram.transpose` once `Partition` is wired to
-    Mathlib's `YoungDiagram`. -/
--- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §4 (partition transpose λ ↦ λᵀ)
-axiom partitionTranspose {n : ℕ} : Partition n → Partition n
-
-/-- Hook lengths are preserved by transpose (Mathlib
-    `YoungDiagram.transpose_hookLengths` once available). -/
--- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §4 (hook lengths are permuted by partition transpose λ↦λ^T)
-axiom hookLengths_transpose
-    {n : ℕ} (lam : Partition n) :
+    A carrier of partitions of `n`, their hook-length lists, and the
+    transpose `λ ↦ λᵀ`, with the standard fact that transpose permutes the
+    hook lengths (Fulton 1997 §4).  Until 2026-12-05 these were four
+    `axiom`s; they are now the fields of this class, so Step (2) below is
+    stated for any such data (owner card 2026-12-05, option 2; bean
+    `qou-i6cn`).  The intended instance is Mathlib's `YoungDiagram` with
+    its transpose, once the hook-length permutation lemma is proved there. -/
+-- Ref: [fulton1997] https://doi.org/10.1017/CBO9780511626241 §4 (partition transpose λ ↦ λᵀ; hook lengths are permuted by it)
+class PartitionHookData where
+  /-- Partitions of `n`. -/
+  Partition : ℕ → Type
+  /-- Hook-length list of a partition. -/
+  hookLengths : {n : ℕ} → Partition n → List ℕ
+  /-- The transpose (Dynkin fold; cf. cpt-orbit-closure-density.lean). -/
+  partitionTranspose : {n : ℕ} → Partition n → Partition n
+  /-- Hook lengths are permuted by transpose. -/
+  hookLengths_transpose : ∀ {n : ℕ} (lam : Partition n),
     (hookLengths (partitionTranspose lam)).Perm (hookLengths lam)
+
+open PartitionHookData
+
+variable [PartitionHookData]
 
 /-- The (unnormalised) `q`-deformed Plancherel weight of a
     partition: `w_λ(q) := (∏_{h ∈ hookLengths λ} [h]_q⁻¹)^2`.
@@ -169,27 +172,29 @@ conditional on conj:symmetric-crystal-pair-production.  We
 axiomatise that conjecture as a class (per AGENTS.md §3b-cond)
 and the theorem below has no `sorry` in its proof body. -/
 
-/-- The Hecke normal form carrier (opaque; full structure in
-    `hecke-normal-form.lean`). -/
--- Ref: [kassel2008] Kassel–Turaev, "Braid Groups," GTM 247, §4 (normal forms in H_n)
-axiom HeckeNormalForm (n : ℕ) : Type
+/-- **Hecke normal-form data, as an explicit hypothesis.**
 
-/-- The bar-involution acting on a Hecke normal form (`q ↦ q⁻¹`,
-    crossings reversed). Opaque accessor; the involution is the standard Hecke
-    bar-involution. -/
--- Ref: [kassel2008] Kassel–Turaev, "Braid Groups," GTM 247, §4 (bar-involution q ↦ q⁻¹ on H_n)
-axiom barNormalForm {n : ℕ} : HeckeNormalForm n → HeckeNormalForm n
-
-/-- A predicate isolating those normal forms emitted by the
-    pair-production engine (opaque; its content is the conjectural
-    symmetric-crystal pair-production engine, not a provable proposition). -/
+    The carrier of Hecke normal forms, the bar-involution on it
+    (`q ↦ q⁻¹`, crossings reversed; Kassel–Turaev §4), and the predicate
+    picking out the normal forms emitted by the pair-production engine.
+    Until 2026-12-05 these were three `axiom`s (owner card 2026-12-05,
+    option 2; bean `qou-i6cn`). -/
+-- Ref: [kassel2008] Kassel–Turaev, "Braid Groups," GTM 247, §4 (normal forms in H_n; bar-involution q ↦ q⁻¹)
 -- Ref: [leitner2026] conj:symmetric-crystal-pair-production
-axiom isPairProductionOutput {n : ℕ} : HeckeNormalForm n → Prop
+class HeckeNormalFormData where
+  /-- Hecke normal forms in `H_n`. -/
+  HeckeNormalForm : ℕ → Type
+  /-- The bar-involution on normal forms. -/
+  barNormalForm : {n : ℕ} → HeckeNormalForm n → HeckeNormalForm n
+  /-- Normal forms emitted by the pair-production engine. -/
+  isPairProductionOutput : {n : ℕ} → HeckeNormalForm n → Prop
+
+open HeckeNormalFormData
 
 /-- Class-form axiomatisation of conj:symmetric-crystal-pair-production.
     The single field encodes the conjecture content: every emitted
     normal form is bar-invariant. -/
-class SymmetricCrystalPairProduction (n : ℕ) where
+class SymmetricCrystalPairProduction [HeckeNormalFormData] (n : ℕ) where
   /-- Bar-invariance is enforced by the folded operator pair. -/
   bar_invariant_outputs :
     ∀ T : HeckeNormalForm n,
@@ -199,7 +204,7 @@ class SymmetricCrystalPairProduction (n : ℕ) where
     Type-B-folded normal form is bar-invariant.  Proof body has no
     `sorry`; the only unproved input is the class instance. -/
 theorem normal_form_bar_invariant_conditional
-    {n : ℕ} [inst : SymmetricCrystalPairProduction n]
+    [HeckeNormalFormData] {n : ℕ} [inst : SymmetricCrystalPairProduction n]
     (T : HeckeNormalForm n) (h : isPairProductionOutput T) :
     barNormalForm T = T :=
   inst.bar_invariant_outputs T h
