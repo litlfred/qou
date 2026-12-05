@@ -585,9 +585,21 @@ Findings:
 - Production is unaffected: no production piece contains a stabilisation (witness note
   `stabilisation`), and the scored G-cell numbers are unchanged. But the chart may only be called
   a braid-class (conjugacy) invariant, never a link invariant.
-- qou-jkyz stays open. Lead: a Markov-compatible average, E_Z composed with the tower conditional
+- qou-jkyz: first lead was a Markov-compatible average, E_Z composed with the tower conditional
   expectation E_n : TL_{n+1} → TL_n (E_n(x σ_n) = z x for x ∈ TL_n, Jones 1983), so that a
   stabilised word averages back to z times the original.
+- **Proved (Dec 5, duality-transfer thread, PR #11693, `QOU/Nuclear/SpectralDualityTransfer.lean`,
+  `markov_weights_eq_qdim`, comm ring, sorry-free).** Take a tower trace on the two-row quotients with
+  block weights t n m. Clebsch–Gordan tower consistency (t n (m+1) = t (n+1) (m+2) + t (n+1) m,
+  t n 0 = t (n+1) 1) plus Markov scaling t n m = sⁿ w m with s·[2] = 1 force w m = w 0·[m+1].
+  The Hecke dimensions f^λ run the recursion the other way (the multiplicity swap). So no chart whose
+  denominator uses f^λ-normalised block weights, E_Z included, is Markov-compatible, and the only
+  Markov-compatible weights are the quantum dimensions: the Markov trace itself. On that trace
+  the chart is x = 1. This proves the stabilisation negative above. It also closes the E_Z ∘ E_n lead
+  within the theorem's scope (charts built from a tower trace with block weights): anything that
+  lead produces is Markov-compatible, so it is the Markov trace and gives x = 1. qou-jkyz is
+  therefore a proved no-go, not an open gap. The adopted prime-piece rule (Carl's tap) stays the
+  way the chart is evaluated on links.
 
 ### N20 lead: exclusion vs boson is one more sign of the same kind as N24 and N25
 
