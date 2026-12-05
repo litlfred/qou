@@ -60,5 +60,5 @@ R["g_needed_at_q0_for_exact"] = mp.nstr(me * abs(sp.lambdify(q, sp.cancel(eps/(q
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(R, indent=1))
+    print(json.dumps(R, indent=1, default=str))
     assert R["T4a_order_at_1"] == 1

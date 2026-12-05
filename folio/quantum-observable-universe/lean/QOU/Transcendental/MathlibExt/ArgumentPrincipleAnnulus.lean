@@ -1,7 +1,7 @@
 import QOU.Transcendental.MathlibExt.ArgumentPrinciple
 
 /-!
-# QOU.Mathlib.ArgumentPrincipleAnnulus — the argument principle on an annulus
+# ArgumentPrincipleAnnulus — the argument principle on an annulus
 
 Step 2 of the annulus route to Liouville's third theorem (bean `qou-z4jb`).
 `argument_principle_annulus` counts zeros minus poles, with integer orders, of a
@@ -9,7 +9,7 @@ function meromorphic on the closed annulus `r ≤ ‖z‖ ≤ R` as the differen
 the outer and inner circle integrals of `f'/f`, divided by `2πi`.
 
 It generalises two things already in the corpus: the disc version
-`QOU.Mathlib.ArgumentPrinciple.argument_principle` (same factorisation proof),
+`ArgumentPrinciple.argument_principle` (same factorisation proof),
 and the `ℕ`-multiplicity annulus lemmas in `QOU.QBeta.C1ConnectionPoles`, which
 handle zeros only. Poles are needed for elliptic functions. Two small supporting
 facts are proved here: the closed annulus is connected, and every point of a
@@ -18,7 +18,7 @@ boundary circle is an accumulation point of the annulus. Sorry-free.
 
 open Filter Topology Complex Metric
 
-namespace QOU.Mathlib.ArgumentPrincipleAnnulus
+namespace ArgumentPrincipleAnnulus
 
 /-- The closed annulus `r ≤ ‖z‖ ≤ R` (centre `0`). -/
 def closedAnnulus (r R : ℝ) : Set ℂ := closedBall (0 : ℂ) R \ ball (0 : ℂ) r
@@ -87,7 +87,7 @@ theorem accPt_of_sphere_subset {ρ : ℝ} (hρ : 0 < ρ) {K : Set ℂ}
     exact hθ0 (by rw [hre, hn0]; simp)
   · rw [mem_sphere, dist_zero_right, hφ, norm_mul, norm_exp_ofReal_mul_I, mul_one, hz]
 
-open QOU.Mathlib.ArgumentPrinciple in
+open ArgumentPrinciple in
 /-- **The argument principle on an annulus, with integer orders.** For `f`
 meromorphic on the closed annulus `K = {r ≤ ‖z‖ ≤ R}`, analytic and nonvanishing
 on the two boundary circles, and `S` exactly the interior points where the
@@ -95,7 +95,7 @@ divisor is nonzero,
 
 `(2πi)⁻¹ (∮_{|z|=R} f'/f − ∮_{|z|=r} f'/f) = Σ_{w∈S} ord_w f`.
 
-Same proof as the disc version `QOU.Mathlib.ArgumentPrinciple.argument_principle`:
+Same proof as the disc version `ArgumentPrinciple.argument_principle`:
 global factorisation `f = (∏_{u∈S} (·-u)^{ord_u f})·g` on `K`
 (`MeromorphicOn.extract_zeros_poles`); on each boundary circle
 `f'/f = Σ ord_u (z-u)⁻¹ + g'/g`; every `u ∈ S` lies inside the outer circle
@@ -288,4 +288,4 @@ theorem argument_principle_annulus {f : ℂ → ℂ} {r R : ℝ} (hr : 0 < r) (h
     mul_comm (∑ u ∈ S, (D u : ℂ)) (2 * (Real.pi : ℂ) * Complex.I), ← mul_assoc,
     inv_mul_cancel₀ two_pi_I_ne_zero', one_mul, ← Int.cast_sum]
 
-end QOU.Mathlib.ArgumentPrincipleAnnulus
+end ArgumentPrincipleAnnulus

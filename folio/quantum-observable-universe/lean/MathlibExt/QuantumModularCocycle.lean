@@ -58,7 +58,7 @@ exist only on the whole tower (the inverse limit over levels, or `SL₂(ℤ)` it
 Everything is sorry-free, axiom-free and generic.
 -/
 
-namespace QOU.Infra.QuantumModular
+namespace QuantumModular
 
 variable {G : Type*} [Group G] {M : Type*} [AddCommGroup M]
 
@@ -232,11 +232,11 @@ end Finite
 
 section AutFactor
 
-variable {X : Type*} [MulAction G X] {K : Type*} [Field K]
+variable {X : Type*} [MulAction G X] {K : Type*} [CommRing K]
 
 /-- An automorphy factor `j : G → X → Kˣ`: `j(γδ, x) = j(γ, δ•x) · j(δ, x)` and
 `j(1, x) = 1`. For `SL₂(ℤ)` on `ℙ¹(ℚ)` in weight `k`, `j(γ, x) = (cx + d)^k`. -/
-structure AutFactor (G X K : Type*) [Group G] [MulAction G X] [Field K] where
+structure AutFactor (G X K : Type*) [Group G] [MulAction G X] [CommRing K] where
   /-- The factor `j(γ, x)`. -/
   j : G → X → Kˣ
   /-- `j(1, x) = 1`. -/
@@ -267,9 +267,9 @@ def trivialAutFactor : AutFactor G X K where
 `ζ_N^a` by multiplication, so functions `ℤ/N → K` are functions on the `N`-th roots of unity
 with their Galois action (`σ_u : ζ^a ↦ ζ^{ua}`), in weight `0`. By `quantumModular_finite`,
 Galois functional equations at one level are trivial over `ℚ`. -/
-def unitsZModAutFactor (N : ℕ) (K : Type*) [Field K] : AutFactor (ZMod N)ˣ (ZMod N) K :=
+def unitsZModAutFactor (N : ℕ) (K : Type*) [CommRing K] : AutFactor (ZMod N)ˣ (ZMod N) K :=
   trivialAutFactor
 
 end AutFactor
 
-end QOU.Infra.QuantumModular
+end QuantumModular
