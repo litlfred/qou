@@ -72,3 +72,23 @@ odd-even. Pairing removes only part of the scatter; the rest (rms ≈ 3 MeV) is 
 (1.16–1.22 for A > 56). Sharing all three strand-pair ports would give 1.448, but that multiplicity was named after the
 target was seen, so it is not evidence and is not adopted. No corpus rule fixes the multiplicity yet. The scope-(a) result is
 negative: the pairing strength is still open, with one derived per-bond quantum (0.4828 MeV) on record.
+
+## Counting the j = 0 channels (owner card 2026-12-05, "Count j=0 channels in the web")
+
+**Rule, fixed before scoring.** prop:ckm-web-port-cap-and-mode-sum item 1 says a nucleon's (3,3) web has 3 conjugate
+strand-pair ports and each bond consumes one. A time-reversed (Kramers) like pair has one singlet per strand pair it
+shares, so the j = 0 channels a pair opens equal the strand pairs it shares. In production that number is the cap of the
+edge the pair sits on, because cap(d) = min(1, 3/d) spreads the 3 ports over all d neighbours.
+
+**Count.** `j0_channel_count_probe.py`: the mean edge cap is 0.49, 0.39, 0.35 and 0.32 at A = 16, 40, 100 and 208 (max 0.6). The
+pair gain is the 0.4828 MeV quantum times that share: 0.24, 0.19, 0.17 and 0.15 MeV, against P ≈ 1.2 MeV for A > 56.
+
+**Could a pair concentrate its ports on each other?** The budget forbids it from paying off. Putting all 3 ports on the
+partner gains at most 3 × 0.4828 = 1.45 MeV of j = 0, but it moves 3 port-units of bond weight (≈ 1.8–2.3 MeV each) off the
+other neighbours, a loss of several MeV. So the most-bound arrangement keeps the share at one edge, and the bound is
+P ≤ 0.4828 MeV (≤ 40 % of the need). In the bulk the share is ≈ 0.15 MeV (≈ 13 %).
+
+**Result: negative for this route.** Under the corpus port premise the bond j = 0 channel supplies at most 40 % of the
+pair bonus, and about 13 % in the bulk. Pairing at the observed size has to come from coherence across many levels
+(seniority: Δ = GΩ/2, where Ω counts pair states), not from one bond. That is the next route, and it reuses this quantum as G's
+per-bond unit only if a derivation says so.
