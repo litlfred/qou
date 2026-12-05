@@ -1,5 +1,6 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.FluidDynamics.discrete_vortex_spectrum — discrete vortex mode spectrum
@@ -32,7 +33,8 @@ fields. Synchronised with the chapter sibling
 - [leitner2026] §Fluid dynamics / Discrete vortex spectrum,
   prop:discrete-vortex-spectrum
 
-Base ring (§7c): the quantities live in any ordered field `K`; no statement
+Base ring (§7c): the quantities live in any ordered commutative ring `K`, with every
+denominator cleared (each one is positive); no statement
 needs `ℝ` (the real realisation is behind the cut).
 -/
 
@@ -41,7 +43,7 @@ namespace QOU.FluidDynamics
 /-- Spectral data of a stable vortex filament: the `q`-integer function,
     the physical scales (`ℏ_q`, filament length `L_q`, moment of inertia
     `I_q`), and the load-bearing spectral formulae the md asserts. -/
-class DiscreteVortexSpectrumContext (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+class DiscreteVortexSpectrumContext (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- The substrate parameter `q : K` (`q > 1` in the spectral regime;
       the classical limit is `q = 1`). -/
   q : K
@@ -64,10 +66,10 @@ class DiscreteVortexSpectrumContext (K : Type*) [Field K] [LinearOrder K] [IsStr
   /-- The transition energy `ΔE_{j→j'}` between intensity levels. -/
   deltaE : ℕ → ℕ → K
   /-- **(1) Eigenvalue spectrum.** `λ_k = [k]_q² · ℏ_q / L_q²`. -/
-  spectrum : ∀ k, lam k = (qInt k) ^ 2 * hbar / Lq ^ 2
+  spectrum : ∀ k, lam k * Lq ^ 2 = (qInt k) ^ 2 * hbar
   /-- **(2) Energy levels.** `E_j = ℏ_q/(2 I_q) · [j]_q [j+1]_q`, with the
       level energy reading `qInt n * qInt (n+1)`. -/
-  energy_level : ∀ n, energy n = hbar / (2 * Iq) * (qInt n * qInt (n + 1))
+  energy_level : ∀ n, energy n * (2 * Iq) = hbar * (qInt n * qInt (n + 1))
   /-- **(3) Ladder transitions, selection rule `|j − j'| = 1`.** For levels
       one rung apart (`n+1 = m` or `m+1 = n`) the transition energy is the
       level-energy difference `E_{j'} − E_j`. -/
@@ -87,9 +89,9 @@ class DiscreteVortexSpectrumContext (K : Type*) [Field K] [LinearOrder K] [IsStr
     `discrete_vortex_ladder_rule`, and `discrete_vortex_classical_energy`
     derive non-trivial consequences below. -/
 -- Ref: [leitner2026] prop:discrete-vortex-spectrum
-theorem discrete_vortex_spectrum {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] :
-    (∀ k, ctx.lam k = (ctx.qInt k) ^ 2 * ctx.hbar / ctx.Lq ^ 2) ∧
-    (∀ n, ctx.energy n = ctx.hbar / (2 * ctx.Iq) * (ctx.qInt n * ctx.qInt (n + 1))) ∧
+theorem discrete_vortex_spectrum {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] :
+    (∀ k, ctx.lam k * ctx.Lq ^ 2 = (ctx.qInt k) ^ 2 * ctx.hbar) ∧
+    (∀ n, ctx.energy n * (2 * ctx.Iq) = ctx.hbar * (ctx.qInt n * ctx.qInt (n + 1))) ∧
     (∀ n m, (n + 1 = m ∨ m + 1 = n) → ctx.deltaE n m = ctx.energy m - ctx.energy n) ∧
     (ctx.q = 1 → ∀ k, ctx.qInt k = (k : K)) := by
   exact ⟨ctx.spectrum, ctx.energy_level, ctx.ladder_transition, ctx.classical_limit⟩
@@ -99,21 +101,21 @@ theorem discrete_vortex_spectrum {K : Type*} [Field K] [LinearOrder K] [IsStrict
     differencing the level energies and factoring `ℏ_q / (2 I_q)`. -/
 -- Ref: [leitner2026] prop:discrete-vortex-spectrum
 theorem discrete_vortex_transition_energy
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ) :
-    ctx.energy m - ctx.energy n
-      = ctx.hbar / (2 * ctx.Iq)
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ) :
+    (ctx.energy m - ctx.energy n) * (2 * ctx.Iq)
+      = ctx.hbar
           * (ctx.qInt m * ctx.qInt (m + 1) - ctx.qInt n * ctx.qInt (n + 1)) := by
-  rw [ctx.energy_level m, ctx.energy_level n]; ring
+  linear_combination ctx.energy_level m - ctx.energy_level n
 
 /-- **Ladder selection rule** (md item (3)): for adjacent intensity levels
     (`|j − j'| = 1`, i.e. `n+1 = m` or `m+1 = n`) the transition energy is the
     level-energy difference, with the closed form below. -/
 -- Ref: [leitner2026] prop:discrete-vortex-spectrum
 theorem discrete_vortex_ladder_rule
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ)
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (n m : ℕ)
     (h : n + 1 = m ∨ m + 1 = n) :
-    ctx.deltaE n m
-      = ctx.hbar / (2 * ctx.Iq)
+    ctx.deltaE n m * (2 * ctx.Iq)
+      = ctx.hbar
           * (ctx.qInt m * ctx.qInt (m + 1) - ctx.qInt n * ctx.qInt (n + 1)) := by
   rw [ctx.ladder_transition n m h, discrete_vortex_transition_energy]
 
@@ -122,8 +124,8 @@ theorem discrete_vortex_ladder_rule
     casimir `E_n = ℏ_q/(2 I_q) · n(n+1)`. -/
 -- Ref: [leitner2026] prop:discrete-vortex-spectrum
 theorem discrete_vortex_classical_energy
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (hq : ctx.q = 1) (n : ℕ) :
-    ctx.energy n = ctx.hbar / (2 * ctx.Iq) * ((n : K) * ((n + 1 : ℕ) : K)) := by
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : DiscreteVortexSpectrumContext K] (hq : ctx.q = 1) (n : ℕ) :
+    ctx.energy n * (2 * ctx.Iq) = ctx.hbar * ((n : K) * ((n + 1 : ℕ) : K)) := by
   rw [ctx.energy_level n, ctx.classical_limit hq n, ctx.classical_limit hq (n + 1)]
 
 end QOU.FluidDynamics

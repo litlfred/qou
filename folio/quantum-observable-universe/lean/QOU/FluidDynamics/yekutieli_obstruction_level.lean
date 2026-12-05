@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.Floor.Semiring
 
 /-!
@@ -42,7 +42,7 @@ between the two sides once a terminal `s` is given.
 
 ## Base ring (§7c)
 The argument uses only the order structure and `Nat.floor`, so the Sobolev
-exponent `s` lives in any ordered field `K` with a floor (`FloorSemiring`).
+exponent `s` lives in any ordered commutative ring `K` with a floor (`FloorSemiring`).
 `ℝ` is one instance; nothing here needs it. No `ℝ`.
 
 ## References
@@ -54,7 +54,7 @@ exponent `s` lives in any ordered field `K` with a floor (`FloorSemiring`).
 
 namespace QOU.FluidDynamics
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
 /-- Yekutieli obstruction–Sobolev correspondence at a fixed time.
 
@@ -65,7 +65,7 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSem
     single field `obstruction_iff_exceeds` is the manuscript's mechanism
     (`p3-blowup-yekutieli`): the level-`n` class is nonzero exactly when `n`
     exceeds the Sobolev regularity, so the `n`-th jet is undefined. -/
-class YekutieliObstructionLevel (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+class YekutieliObstructionLevel (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Terminal Sobolev regularity `s(t)` of the velocity field. -/
   sobolev : K
   /-- Regularity is non-negative. -/
@@ -77,7 +77,7 @@ class YekutieliObstructionLevel (K : Type*) [Field K] [LinearOrder K] [IsStrictO
   obstruction_iff_exceeds : ∀ n : ℕ, obstruction n ↔ sobolev < (n : K)
 
 /-- **The Yekutieli obstruction level** `n* = ⌊s⌋ + 1`. -/
-noncomputable def obstructionLevel (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+noncomputable def obstructionLevel (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     [FloorSemiring K] [ctx : YekutieliObstructionLevel K] : ℕ :=
   ⌊ctx.sobolev⌋₊ + 1
 

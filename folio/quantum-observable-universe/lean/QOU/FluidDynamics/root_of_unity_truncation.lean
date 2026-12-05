@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -13,7 +13,7 @@ Synchronised with the chapter sibling
 Ref: [leitner2026] §Fluid dynamics / Root-of-unity truncation,
      conj:root-of-unity-truncation
 
-Base ring (§7c): the quantities live in any ordered field `K`; no statement
+Base ring (§7c): the quantities live in any ordered commutative ring `K`; no statement
 needs `ℝ` (the real realisation is behind the cut).
 -/
 
@@ -35,7 +35,7 @@ namespace QOU.FluidDynamics
     **2026-11-15 (owner decision, PR #7747, bean `qou-fm7s`).** The field
     `leviNonDegenerate` ("the Levi form stays non-degenerate at
     collision") is replaced by `coreBounded` ("`κ(t) = O(1)`"). -/
-class RootOfUnityTruncationContext (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+class RootOfUnityTruncationContext (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Collision time `T*`. -/
   tStar : K
   /-- Universal Bernstein constant `C > 0`. -/
@@ -69,7 +69,7 @@ class RootOfUnityTruncationContext (K : Type*) [Field K] [LinearOrder K] [IsStri
     `lean.ref` target `qou:QOU.FluidDynamics.root_of_unity_truncation_conditional`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation_conditional
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
     (∀ t : K, t < ctx.tStar →
         ctx.coreAspect t ≤ 1 + ctx.C * (ctx.truncationLevel - 1)) ∧
     (ctx.nsBlowsUp ↔ ctx.coreBounded) := by
@@ -80,7 +80,7 @@ theorem root_of_unity_truncation_conditional
     from `[RootOfUnityTruncationContext]`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K] :
     (∀ t : K, t < ctx.tStar →
         ctx.coreAspect t ≤ 1 + ctx.C * (ctx.truncationLevel - 1)) ∧
     (ctx.nsBlowsUp ↔ ctx.coreBounded) := by
@@ -91,7 +91,7 @@ theorem root_of_unity_truncation
     the core aspect ratio to obey `coreAspect t ≤ 1` for all `t < tStar`. -/
 -- Ref: [leitner2026] conj:root-of-unity-truncation
 theorem root_of_unity_truncation_core_at_one
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : RootOfUnityTruncationContext K]
     (hκ : ctx.truncationLevel = 1) (t : K) (ht : t < ctx.tStar) :
     ctx.coreAspect t ≤ 1 := by
   have hb := ctx.core_bound t ht

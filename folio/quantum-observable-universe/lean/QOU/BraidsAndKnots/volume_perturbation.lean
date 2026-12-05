@@ -37,10 +37,11 @@ forbidden by AGENTS.md §3b-cond item 5.  This is corrected:
 
 namespace QOU.BraidKnot
 
-/-! Base ring (§7c): every statement holds over any field `K`; the real value of
+/-! Base ring (§7c): every statement holds over any commutative ring `K`
+(the quotient `1/(t + 1/t)` is stated with its denominator cleared); the real value of
 `Vol(4₁)` is one realisation, behind the cut. No `ℝ`. -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The balanced (symmetric) `q`-integer
     `[m]_q = (q^m − q^{−m}) / (q − q^{−1})`. -/
@@ -55,7 +56,7 @@ theorem qIntSym_zero (q : K) : qIntSym q 0 = 0 := by
 /-- Data of the `volume_perturbation` claim.  All fields are *inputs*
     (the substrate/geometry data, the vertex-volume-perturbation sequence,
     and the separated Markov-peel and strand-amplitude reductions). -/
-class VolumePerturbationContext (K : Type*) [Field K] where
+class VolumePerturbationContext (K : Type*) [CommRing K] where
   /-- Substrate parameter `q : K`. -/
   q : K
   /-- Markov parameter `z = 1 / (√q + 1/√q)`. -/
@@ -70,8 +71,9 @@ class VolumePerturbationContext (K : Type*) [Field K] where
   /-- The square root of `q` as a symbol, `t² = q` (bean `qou-dk7p`). -/
   t : K
   t_sq : t ^ 2 = q
-  /-- Definitional link: the Markov parameter `z = 1 / (t + 1/t)`, `t = √q`. -/
-  z_def : z = 1 / (t + 1 / t)
+  /-- Definitional link: the Markov parameter `z = 1 / (t + 1/t) = t / (t² + 1)`,
+      `t = √q`, stated as `z · (t² + 1) = t`. -/
+  z_def : z * (t ^ 2 + 1) = t
   /-- Reduction 1 (Markov stabilization peel): going from `H_k` to `H_{k+1}`
       contributes a factor `z²` times the Markov-reduced strand amplitude. -/
   markov_peel_factor : ∀ k : ℕ, 4 ≤ k →
@@ -93,26 +95,27 @@ theorem volume_perturbation [ctx : VolumePerturbationContext K] :
   simp only [qIntSym, mul_assoc]
 
 /-- Canonical concrete instance of `VolumePerturbationContext` for any
-    square-root symbol `t₀` (so `q = t₀²`) and volume `Vol₀`. -/
-noncomputable def canonicalVolumePerturbationContext (t₀ Vol₀ : K) :
-    VolumePerturbationContext K where
+    square-root symbol `t₀` (so `q = t₀²`), Markov parameter `z₀` with
+    `z₀ (t₀² + 1) = t₀`, and volume `Vol₀`. -/
+noncomputable def canonicalVolumePerturbationContext (t₀ z₀ Vol₀ : K)
+    (hz : z₀ * (t₀ ^ 2 + 1) = t₀) : VolumePerturbationContext K where
   q := t₀ ^ 2
-  z := 1 / (t₀ + 1 / t₀)
+  z := z₀
   Vol_41 := Vol₀
   δΦ := fun k =>
-    (1 / (t₀ + 1 / t₀)) ^ 2 *
+    z₀ ^ 2 *
       (Vol₀ * QOU.QInteger.qIntBalZ (t₀ ^ 2) ((k : ℤ) - 3))
   strandAmplitude := fun k =>
     Vol₀ * QOU.QInteger.qIntBalZ (t₀ ^ 2) ((k : ℤ) - 3)
   t := t₀
   t_sq := rfl
-  z_def := rfl
+  z_def := hz
   markov_peel_factor := fun _ _ => rfl
   strand_amplitude_eq := fun _ _ => rfl
 
 /-- `VolumePerturbationContext` is non-vacuously inhabitable. -/
 theorem nonempty_volumePerturbationContext : Nonempty (VolumePerturbationContext K) :=
-  ⟨canonicalVolumePerturbationContext 2 1⟩
+  ⟨canonicalVolumePerturbationContext 0 0 1 (by ring)⟩
 
 end QOU.BraidKnot
 
