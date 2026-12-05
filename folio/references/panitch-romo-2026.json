@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "panitch-romo-2026",
+  "type": "article-journal",
+  "title": "On the length conjecture for twist knots",
+  "author": [
+    {
+      "family": "Panitch",
+      "given": "Samuel"
+    },
+    {
+      "family": "Romo",
+      "given": "Mauricio"
+    }
+  ],
+  "URL": "https://arxiv.org/abs/2609.02706",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-04; twist knots as (1,p) fillings of a fixed four-tetrahedron Whitehead triangulation; results for fixed p, no uniformity in p."
+}
