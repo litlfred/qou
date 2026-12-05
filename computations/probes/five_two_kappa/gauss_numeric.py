@@ -1,6 +1,7 @@
 """Numerical formal-Gaussian kappa_i of <5_2>_N at Ohtsuki saddle (mpmath). See gauss_exact.py for the exact Q(y0) version."""
 import mpmath as mp, itertools
-mp.mp.dps=60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 Y=mp.findroot(lambda y:(y-1)**3-y, mp.mpc('0.3376','0.5623'))
 X=1-1/Y
 def Li(n,z):   # n<=1 integer: Li_n(z), rational for n<=0

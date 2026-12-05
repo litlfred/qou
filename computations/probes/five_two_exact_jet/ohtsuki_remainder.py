@@ -2,8 +2,9 @@
 expansion of the 5₂ Kashaev invariant after the κ₁ term. Compares moduli only,
 which is mirror-invariant (mirror = complex conjugation)."""
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from kashaev_masbaum import kashaev
-mp.mp.dps = 80
+set_compute_dps(80)
 y = mp.findroot(lambda y: y**3-3*y**2+2*y-1, mp.mpc('0.34','0.56'))
 x = 1-1/y
 L = mp.polylog

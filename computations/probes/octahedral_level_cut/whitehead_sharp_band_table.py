@@ -6,7 +6,8 @@ log P_M - 2NG/pi + log 2 lies in [lo, hi] with
 window W = floor(sqrt(N log N)).  Width of the 4G cut = (2 pi/N)(hi - lo).
 """
 from mpmath import mp, mpf, sin, cos, pi, log, sqrt, catalan, exp, floor, clsin
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 
 def Lob(t): return clsin(2, 2*t)/2
 def kmain(N, k):

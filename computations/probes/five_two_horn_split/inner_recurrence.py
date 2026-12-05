@@ -1,6 +1,7 @@
 """5₂ inner sum F(y)=Σ_j y^j/(ζ;ζ)_j²: (1) checks the cyclic recurrence; (2) measures K_N = max_i |F(ζ^{-i})|·∏_{k≤i}2sin(πk/2N); (3) the rate max_a (2Λ(πa/2)+Λ(πa))/π."""
 import mpmath as mp
-mp.mp.dps=60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 for N in [30,60,120,240]:
     z=mp.exp(2j*mp.pi/N); P=[mp.mpc(1)]
     for j in range(1,N): P.append(P[-1]*(1-z**j))

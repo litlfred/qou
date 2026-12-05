@@ -94,7 +94,8 @@ for (a,b,p),c in E.items(): coef[p]=coef[p]+c*mom(a,b)
 c=[coef[2*i] for i in range(K//2+1)]
 e98=[Fr(9,8)**i/fact(i) for i in range(len(c))]
 kap=[sum((c[j]*e98[i-j] for j in range(i+1)),F([0,0,0])) for i in range(len(c))]
-mp.mp.dps=30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 y0=mp.findroot(lambda y:(y-1)**3-y, mp.mpc('0.3376','0.5623'))
 for i,k in enumerate(kap):
     print(f"kappa_{i} =",k)

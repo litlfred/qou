@@ -15,6 +15,7 @@ from itertools import permutations
 from pathlib import Path
 
 import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
@@ -23,7 +24,7 @@ import a3_connected_channel_forward as F  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1]))
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION  # noqa: E402
 
-mm.mp.dps = 50
+set_compute_dps(50)
 q, h, z = F.q, F.h, F.z
 
 

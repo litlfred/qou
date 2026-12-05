@@ -16,8 +16,9 @@ from pathlib import Path
 
 _PROBE = Path(__file__).resolve().parents[1] / "deuteron_descent_split" / "deuteron_descent_split_probe.py"
 exec(_PROBE.read_text().replace('if __name__ == "__main__":', 'if False:'))
-mm.mp.dps = 30
-mm.mp.dps=30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
+set_compute_dps(30)
 # Hecke algebra H_n on permutations (tuples), T_s^2 = h T_s + 1
 def smul(p,s):  # p * s_s (swap positions s,s+1)
     l=list(p); l[s],l[s+1]=l[s+1],l[s]; return tuple(l)

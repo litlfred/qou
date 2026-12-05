@@ -8,7 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.pa
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(COMPD, "probes", "strong_deficit_port_cap"))
 import strong_deficit_port_cap_probe as S
 mp, TB = S.mp, S.TB
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(40)
 from coulomb_energy import coulomb_energy_mev
 from q_parameter import q_at
 from codata_constants import M_E_MEV

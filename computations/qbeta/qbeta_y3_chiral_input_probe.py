@@ -9,8 +9,9 @@ CODATA values enter only the comparison lines.  Probe only: writes no witness.
 """
 import sympy as sp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 checks = []
 q = sp.symbols("q", positive=True)
 br = lambda n: (q**n - q**-n)/(q - q**-1)

@@ -11,7 +11,8 @@ COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"),
                 os.path.join(COMP, "..", "tools", "qou-substrate", "python")]
 import mpmath as mp
-mp.mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 from q_parameter import q_at
 Q = mp.mpf(str(q_at()))
 

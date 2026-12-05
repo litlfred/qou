@@ -11,7 +11,7 @@
 use std::time::Instant;
 use std::collections::HashMap;
 
-const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
+const VOL_FIGURE_EIGHT: f64 = qou_named_inputs::VOL_4_1_15DP;
 use std::sync::LazyLock;
 
 /// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
@@ -398,7 +398,7 @@ fn main() {
         let binding = phi_ref - phi_w;
         let e_ev = binding * e_mol;
 
-        let marker = if (e_ev - 4.478).abs() < 0.5 { " <--" } else { "" };
+        let marker = if (e_ev - qou_named_inputs::D0_H2_EV).abs() < 0.5 { " <--" } else { "" };
         eprintln!("  {:>4} {:>14.6e} {:>14.6} {:>10.4}{}",
             k, weighted_tr, phi_w, e_ev, marker);
 

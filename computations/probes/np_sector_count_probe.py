@@ -11,6 +11,7 @@ Run: PYTHONPATH=tools/qou-substrate/python python3 computations/probes/np_sector
 """
 import sympy as sp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 h = q - 1/q
@@ -43,7 +44,7 @@ for k, v in checks.items():
 
 try:
     import qou_substrate.constants as C
-    mp.mp.dps = 40
+    set_compute_dps(40)
     q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(C.M_E_MEV_STR)
     U = (q0**4 + 1) / (q0**2 * (q0**2 - 1)) / (1 - (1 - 1/q0)**2)   # canonical U-1, in m_e
     hq = q0 - 1/q0

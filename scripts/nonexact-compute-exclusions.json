@@ -53,6 +53,9 @@
   },
   "crates/hecke-engine/src/gram_exact.rs": {
    "float": "f64 appears only at the API boundary: an f64 input is read exactly as a dyadic rational (BigRational::from_float), all arithmetic is exact over Q, and the result is rounded once to the nearest f64 for the existing f64 API in gram.rs; no float arithmetic"
+  },
+  "crates/hecke-engine/src/kg.rs": {
+   "float": "the KG-to-f64 boundary: parses KG decimal strings into exact BigRational, does all arithmetic exactly, and rounds to f64 once for the f64 bins; the only f64 here are the return types of that single rounding (API boundary to the deliberate f64 bins)"
   }
  }
 }
