@@ -1,3 +1,4 @@
+import QOU.Core.Sl2Cross
 import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.BeltramiSteadyEuler
 
@@ -54,22 +55,6 @@ def toL3 (v : Fin 3 → ℝ) : L3 := ⟨v 0, v 1, v 2⟩
 
 /-- An `L3` as a coefficient vector. -/
 def ofL3 (u : L3) : Fin 3 → ℝ := ![u.a, u.b, u.c]
-
-/-- The metric cross product of `diag(1,1,s²)`, orientation `(X, Y, V)`, in the basis
-`(X, Y, V)`: pass to the orthonormal frame `(X, Y, V/s)`, take the cross product, and
-pass back. -/
-noncomputable def sl2Cross (s : ℝ) : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) :=
-  LinearMap.mk₂ ℝ
-    (fun u w => ![s * (u 1 * w 2 - u 2 * w 1), s * (u 2 * w 0 - u 0 * w 2),
-      (u 0 * w 1 - u 1 * w 0) / s])
-    (fun _ _ _ => by ext i; fin_cases i <;> simp <;> ring)
-    (fun _ _ _ => by ext i; fin_cases i <;> simp <;> ring)
-    (fun _ _ _ => by ext i; fin_cases i <;> simp <;> ring)
-    (fun _ _ _ => by ext i; fin_cases i <;> simp <;> ring)
-
-theorem sl2Cross_apply (s : ℝ) (u w : Fin 3 → ℝ) :
-    sl2Cross s u w = ![s * (u 1 * w 2 - u 2 * w 1), s * (u 2 * w 0 - u 0 * w 2),
-      (u 0 * w 1 - u 1 * w 0) / s] := rfl
 
 /-- **The left-invariant Lamb identity** on `(sl₂(ℝ), diag(1,1,s²))`:
 `∇_u u = −u × curl u`. -/

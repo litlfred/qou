@@ -28,7 +28,7 @@ open QOU.AppendixSurreals.SurrealField
 So the block's relaxed axiom `dim Hom(1, Ad A) ≤ ε` (with `ε` a positive
 infinitesimal, hence `ε < 1`) forces `dim Hom(1, Ad A) = 0`: it is the strict
 observability axiom, not a relaxation of it. -/
-theorem natCast_le_infinitesimal_eq_zero {K : Type*} [Field K] [LinearOrder K]
+theorem natCast_le_infinitesimal_eq_zero {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] (n : ℕ) (ε : K) (hn : (n : K) ≤ ε) (hε : ε < 1) :
     n = 0 := by
   rcases Nat.eq_zero_or_pos n with h0 | hpos

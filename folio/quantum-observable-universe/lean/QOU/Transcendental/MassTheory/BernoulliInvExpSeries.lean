@@ -1,3 +1,4 @@
+import QOU.Core.IntegerComplementIm
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
@@ -33,10 +34,6 @@ namespace BernoulliInvExpSeries
 
 open Real Complex
 
-
-theorem mem_integerComplement_of_im (z : ℂ) (h : z.im ≠ 0) : z ∈ integerComplement := by
-  rintro ⟨n, hn⟩
-  apply h; rw [← hn]; simp
 
 theorem hasSum_coth (y : ℝ) (hy : 0 < y) :
     HasSum (fun n : ℕ => 2 * y / (y ^ 2 + ((n : ℝ) + 1) ^ 2))
