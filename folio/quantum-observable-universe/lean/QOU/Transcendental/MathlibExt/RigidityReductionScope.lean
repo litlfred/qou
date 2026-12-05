@@ -41,7 +41,7 @@
   minimality principle, or a pinned divisor.
 
   WHICH PARTIALLY REHABILITATES THE HADAMARD DIRECTION. The motivation retracted
-  in `QOU.Mathlib.HadamardFactorization` — "`phiBProd` is selected among its
+  in `HadamardFactorization` — "`phiBProd` is selected among its
   elliptic multiples by a growth/minimality principle" — was reaching for exactly
   this missing input, and was right that one is needed. What was wrong was the
   execution: it aimed Hadamard at `phiBProd`, which is not entire
@@ -54,7 +54,7 @@
 -/
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 
-namespace QOU.Mathlib.RigidityReductionScope
+namespace RigidityReductionScope
 
 open DoublyPeriodicLiouville Module
 
@@ -82,4 +82,4 @@ theorem eq_const_mul_of_hratio {Φ Ψ : ℂ → ℂ} {b : Basis (Fin 2) ℝ ℂ}
     ∃ c, ∀ z, Φ z ≠ 0 → Ψ z = c * Φ z :=
   eq_const_mul_of_entire_ratio hr hper
 
-end QOU.Mathlib.RigidityReductionScope
+end RigidityReductionScope

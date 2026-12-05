@@ -2940,7 +2940,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Six PDFs uploaded together (commit a12f83c4cd), all cluster-expansion
   // literature. They bear on the arc's live open problem — the super-pairwise
   // extensive term — because that is exactly the vocabulary
-  // QOU.MassTheory.MayerThreeBodySign and QOU.Mass.PairwiseCumulantVanishing
+  // QOU.MassTheory.MayerThreeBodySign and PairwiseCumulantVanishing
   // are stated in. jansen2022cluster is the load-bearing one: its §3.1 records
   // the classical alternating-sign property of the Ursell functions, whose
   // hypothesis is a NON-NEGATIVE pair potential — and the paper's own subject
