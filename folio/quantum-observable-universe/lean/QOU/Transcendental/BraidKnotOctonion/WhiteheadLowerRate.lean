@@ -16,7 +16,7 @@ needs.
 * `tendsto_log_whiteheadLinkMajorant_vol` — `(2π/N)·log(majorant N) → 4G`
 
 so `limsup (2π/N)·log‖J_N‖ ≤ 4G` is a fact, not a hypothesis.  Everything still
-open lives on the **other** side.  This file makes that precise: it introduces
+open lives on the **other** side. This file makes that precise: it introduces
 
     WhiteheadLinkLowerRate :   ∀ ε > 0, ∀ᶠ N,  4G − ε ≤ (2π/N)·log‖J_N‖
 
@@ -53,10 +53,10 @@ open Real
 
 /-- The volume target is positive — needed to turn the lower rate into
     positivity of `‖J_N‖`, since `Real.log` is junk-valued at `0`. -/
-theorem vol_borromean_half_pos : 0 < QOU.Archimedean.Vol_Borromean / 2 := by
-  have hV : QOU.Archimedean.Vol_Borromean
-      = 8 * QOU.Archimedean.Cl_2 (π / 2) := rfl
-  have hG : 0 < QOU.Archimedean.Cl_2 (π / 2) := Cl_2_pi_div_two_pos
+theorem vol_borromean_half_pos : 0 < ClausenFunctionMathlibFiller.Vol_Borromean / 2 := by
+  have hV : ClausenFunctionMathlibFiller.Vol_Borromean
+      = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
+  have hG : 0 < ClausenFunctionMathlibFiller.Cl_2 (π / 2) := Cl_2_pi_div_two_pos
   rw [hV]; linarith
 
 /-- **The one-sided rate the volume conjecture actually needs.**
@@ -69,7 +69,7 @@ theorem vol_borromean_half_pos : 0 < QOU.Archimedean.Vol_Borromean / 2 := by
 class WhiteheadLinkLowerRate : Prop where
   /-- For every `ε > 0`, eventually `4G − ε ≤ (2π/N)·log‖J_N‖`. -/
   lower : ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in Filter.atTop,
-    QOU.Archimedean.Vol_Borromean / 2 - ε
+    ClausenFunctionMathlibFiller.Vol_Borromean / 2 - ε
       ≤ (2 * π / (N : ℝ)) * Real.log ‖whiteheadLinkKashaev N‖
 
 /-- Under the lower rate, `‖J_N‖ > 1` eventually — so `Real.log`'s junk value
@@ -78,7 +78,7 @@ theorem eventually_one_lt_norm [WhiteheadLinkLowerRate] :
     ∀ᶠ N : ℕ in Filter.atTop, 1 < ‖whiteheadLinkKashaev N‖ := by
   have hpos := vol_borromean_half_pos
   have hlow := WhiteheadLinkLowerRate.lower
-    (QOU.Archimedean.Vol_Borromean / 4) (by linarith)
+    (ClausenFunctionMathlibFiller.Vol_Borromean / 4) (by linarith)
   have hN : ∀ᶠ N : ℕ in Filter.atTop, 1 ≤ N := Filter.eventually_atTop.2 ⟨1, fun _ h => h⟩
   filter_upwards [hlow, hN] with N hN1 hNpos
   by_contra hcon
@@ -91,11 +91,11 @@ theorem eventually_one_lt_norm [WhiteheadLinkLowerRate] :
   have : (2 * π / (N : ℝ)) * Real.log ‖whiteheadLinkKashaev N‖ ≤ 0 :=
     mul_nonpos_of_nonneg_of_nonpos hcoef.le hlog
   -- but the rate says it is at least `Vol/2 − Vol/4 = Vol/4 > 0`
-  have hquarter : QOU.Archimedean.Vol_Borromean / 2
-      - QOU.Archimedean.Vol_Borromean / 4 = QOU.Archimedean.Vol_Borromean / 4 := by
+  have hquarter : ClausenFunctionMathlibFiller.Vol_Borromean / 2
+      - ClausenFunctionMathlibFiller.Vol_Borromean / 4 = ClausenFunctionMathlibFiller.Vol_Borromean / 4 := by
     ring
   rw [hquarter] at hN1
-  have : (0 : ℝ) < QOU.Archimedean.Vol_Borromean / 4 := by linarith
+  have : (0 : ℝ) < ClausenFunctionMathlibFiller.Vol_Borromean / 4 := by linarith
   linarith
 
 /-- **The Whitehead-link volume conjecture from the one-sided rate**
@@ -110,12 +110,12 @@ theorem eventually_one_lt_norm [WhiteheadLinkLowerRate] :
 theorem whiteheadLink_volume_of_lowerRate [WhiteheadLinkLowerRate] :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log ‖whiteheadLinkKashaev N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   have hmaj := tendsto_log_whiteheadLinkMajorant_vol
   refine tendsto_order.2 ⟨?_, ?_⟩
   · -- below: from the class with `ε = (a − b)/2`
     intro b hb
-    have hε : 0 < (QOU.Archimedean.Vol_Borromean / 2 - b) / 2 := by linarith
+    have hε : 0 < (ClausenFunctionMathlibFiller.Vol_Borromean / 2 - b) / 2 := by linarith
     filter_upwards [WhiteheadLinkLowerRate.lower _ hε] with N hN
     linarith
   · -- above: the triangle bound against the majorant, which converges to `a`
@@ -153,7 +153,7 @@ theorem lowerRate_of_lemma4 [VdVWhiteheadLemma4] : WhiteheadLinkLowerRate where
     have hmaj := tendsto_log_whiteheadLinkMajorant_vol
     -- `(2π/N)·log(majorant) → a`, so eventually it exceeds `a − ε/2`
     have hmajlow : ∀ᶠ N : ℕ in Filter.atTop,
-        QOU.Archimedean.Vol_Borromean / 2 - ε / 2
+        ClausenFunctionMathlibFiller.Vol_Borromean / 2 - ε / 2
           < (2 * π / (N : ℝ)) * Real.log (whiteheadLinkMajorant N) :=
       hmaj.eventually (eventually_gt_nhds (by linarith))
     -- the `N^p` correction is `o(1)`

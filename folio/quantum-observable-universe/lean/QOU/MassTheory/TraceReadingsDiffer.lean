@@ -59,14 +59,14 @@ variable {K : Type*} [Field K] [CharZero K]
 /-- Markov trace of the Borromean braid `(σ₁σ₂⁻¹)³` in `H₃(q)`, convention D
 (`z = q³/(q²+1)`), as a rational function of `q`.  Coefficients from
 `markov_trace_canonical.tr_M_element`; see the module docstring on provenance. -/
-noncomputable def trMBorromean (q : K) : K :=
+def trMBorromean (q : K) : K :=
   (-q^12 + 3*q^10 - 2*q^8 + 4*q^6 - 2*q^4 + 3*q^2 - 1) / (q^8 + 2*q^6 + q^4)
 
 /-- Markov trace of the canonical proton **atom element** — the object
 `atom_braid_word_3A(1,0)` returns, which lies in `H₃(q)` outside the image of
 `ρ : B₃ → H₃(q)` because `2A+1` of its letters are weight-1 averages over
 crossing sign.  This is what production loads as `ρ(proton)`. -/
-noncomputable def trMProtonAtom (q : K) : K :=
+def trMProtonAtom (q : K) : K :=
   (q^22 + q^20 + 2*q^18 + 2*q^16 + 3*q^14 + 2*q^12 + q^10 - q^8 - q^4 - q^2 - 1)
     / (4*q^13 + 8*q^11 + 4*q^9)
 

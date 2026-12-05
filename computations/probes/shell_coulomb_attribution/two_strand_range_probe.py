@@ -53,7 +53,10 @@ def main():
     w = WitnessBuilder("shell-coulomb-attribution-two-strand-range", engine="mpmath")
     w.set_description("D12: Kruppa Strutinsky for the folded-Yukawa well with range lambda_bar_pi/2 "
                       "(production p = 2 bond rule under the bond-range hypothesis); nothing wired.")
-    for k, v in P._fmt(out).items():
+    # float64-intentional: level positions come from a float64 finite-difference radial solve
+    # (grid h = 1/12 fm); the discretisation error dominates float64 rounding, so the witness
+    # values are diagnostic level-structure numbers, never exact or scored quantities.
+    for k, v in P._fmt(out).items():  # float64-intentional (see comment above)
         w.add_data(k, v)
     for k, v in preds.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,

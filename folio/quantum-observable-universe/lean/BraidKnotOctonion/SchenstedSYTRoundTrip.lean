@@ -53,7 +53,8 @@ theorem ext_entry {S T : StandardYoungTableau μ} (h : ∀ i j, S.entry i j = T.
 
 end QOU.Mathlib.StandardYoungTableau
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -130,4 +131,4 @@ theorem sigma_listStandardYT_toListTableau (S : QOU.Mathlib.StandardYoungTableau
       Σ ρ : YoungDiagram, QOU.Mathlib.StandardYoungTableau ρ) = ⟨μ, S⟩ :=
   sigma_ext_entry (shape_toListTableau_eq S) (getD_getD_toListTableau_all S)
 
-end QOU.Mathlib.Schensted
+end Schensted

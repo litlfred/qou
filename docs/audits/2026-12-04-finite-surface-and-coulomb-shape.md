@@ -209,3 +209,201 @@ remains; the depth rule (E_F at the production density) is the untested candidat
 production should carry the shell term on a shell-free macroscopic part (the FRDM practice) is an
 owner question, not decided here. Conditional on `CrossingStrandBondRangeHypothesis` and the C
 premise of `RadialSpinOrbitReductionHypothesis`.
+
+## D14 (2026-12-05): depth rule versus missing deformation, both predictions fail
+
+Preregistered in `computations/probes/shell_coulomb_attribution/PREREGISTRATION.md` (addendum
+D14) before the run; probe `depth_and_deformation_probe.py`, witness
+`shell-coulomb-attribution-depth-and-deformation.witness.json`. D12a geometry, γ = 1.2 ħω.
+
+| arm | ²⁰⁸Pb δB (MeV) | radial heavy RMS 10.31 → | s* (radial, diagnostic) |
+|---|---|---|---|
+| V₀ = E_F + S̄ (today) | +10.16 | 10.25 | +0.53 |
+| V₀ = E_F (S̄ = 0) | +26.45 | 17.98 | −0.00 |
+
+- **P22 fails, and the scaling argument in the preregistration was wrong.** Depth is not a
+  10 % effect: with V₀ = E_F the Fermi level sits near threshold and the N = 126 dip deepens
+  from −0.96 to −4.51 ħω. So the depth rule is a sensitive input, but the only physical
+  alternative tested makes the excess much worse. A shallower well is excluded as the cure;
+  a deeper one has no corpus rule and was not tried.
+- **P23 fails.** The excess is not concentrated mid-shell. s* is 0.52 on near-closed nuclei
+  (733) and 0.59 on mid-shell nuclei (854). Mid-shell spherical shell energy is positive in
+  96 % of cases (mean +5.6 MeV), as the deformation literature says, but the fit does not
+  single those nuclei out. Missing deformation is therefore not the main cause (scope a: this
+  spherical arm alone).
+- **Literature comparison.** ²⁰⁸Pb δB = +10.2 MeV is close to the spherical shell correction
+  in the FRDM tables (about 12–13 MeV of extra binding). So the shell term's size at Pb is
+  about right; the "twice too large" is a uniform factor across the heavy band, measured
+  against a baseline whose smooth part was detrended without the shell term.
+
+Untested next candidate, to be preregistered before any run: re-detrend the baseline with the
+shell term included (the macroscopic part refit on residual minus shell energy, as FRDM refits
+its liquid drop), which removes the smooth average of the shell energy that the current
+comparison double counts. Nothing is wired.
+
+## D15 (2026-12-05): on an FRDM-style refit baseline the shell term fits at coefficient ≈ 1 (P24 holds)
+
+Owner card 2026-12-05 (option A, "Contact-dependent budget + FRDM base"): the shell term sits
+on a shell-free macroscopic baseline. Preregistered as addendum D15 before the run; probe
+`frdm_refit_probe.py`, witness `shell-coulomb-attribution-frdm-refit.witness.json`. The D1
+smooth basis is refit to B_pred + δB − B_AME, as FRDM refits its macroscopic part to
+B_exp − E_mic.
+
+| baseline | heavy RMS, D1 → D15a | light RMS | ²⁰⁸Pb residual | joint s* (diagnostic) |
+|---|---|---|---|---|
+| radial (985bae2e9) | 10.31 → **9.73** | 9.57 → 9.31 | −20.6 → **−6.6** | **0.99** |
+| F1 (673c10b84) | 12.68 → 14.45 | 9.37 → 9.25 | +11.1 → +25.1 | −1.44 |
+
+- **The "twice too large" of D12–D14 was the comparison, not the shell term.** Once the smooth
+  part is refit with the shell energy in it, the free least-squares coefficient on δB is 0.99,
+  so the D12a term at coefficient 1 is what the data want. Nothing was tuned: the range,
+  radius, C, depth and γ are as in D12a.
+- **F1 still double counts.** The layered F1 placement already carries shell-like structure,
+  so on it the term worsens the fit at any refit. This is consistent with D13 and with the
+  owner ruling that the shell term belongs on a shell-free baseline.
+- **Scope.** The smooth basis is the D1 diagnostic detrend, not a production macroscopic
+  formula; a production version needs a derived shell-free macroscopic part (the
+  contact-dependent bond budget the binding-scale thread is preregistering). Status:
+  Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
+  `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## D16 (2026-12-05): shell term on the contact-dependent bond budget (P25 fails narrowly, P26 holds)
+
+Preregistered as addendum D16 before the run; probe `budget_baseline_probe.py`, witness
+`shell-coulomb-attribution-budget-baseline.witness.json`. Baseline: the binding-scale thread's
+contact-dependent budget (PR #11764, d05fbc7c6), 2484 nuclei, D12a shell energy unchanged.
+
+| budget placement | heavy RMS D1 → refit with δB | ²⁰⁸Pb residual | joint s*, all / A ≥ 69 (diagnostic) |
+|---|---|---|---|
+| radial (shell-free) | 12.46 → **11.58** | −25.8 → −11.8 | **1.37** / 1.58 |
+| layered (F1 ordering) | 16.79 → 18.63 | +20.9 → +34.9 | −2.15 / −2.59 |
+
+- **On the shell-free budget the shell term helps** (heavy RMS −0.87 MeV, ²⁰⁸Pb miss halved), and
+  the coefficient the data want is 1.37, just outside the preregistered [0.75, 1.3]. So P25
+  fails on the window, not on direction: on this baseline the term is if anything slightly too
+  small, not twice too large.
+- **P26 holds.** The layered placement double counts here as well (s* −2.59 against +1.58 for
+  A ≥ 69, where the placements differ). This supports the owner ruling on independent input.
+- **Raw comparison is not informative yet.** The budget carries a smooth shortfall (mean signed
+  −134 MeV in the heavy band), so the shell term is judged only after the D1 refit; no scale is
+  adopted for the budget or the shell term.
+
+Status: Conditional on `CrossingStrandBondRangeHypothesis`, the C premise of
+`RadialSpinOrbitReductionHypothesis`, and the budget's classes (`BondShareIsContactCount`, W6).
+Nothing is wired.
+
+## D17 (2026-12-05): odd-even staggering from level spacing (P27 fails low, P28 holds)
+
+Preregistered as addendum D17 before the run; probe `oes_level_spacing_probe.py`, witness
+`shell-coulomb-attribution-oes-level-spacing.witness.json`. Question from the pairing thread
+(PR #11746): is the light band's 0.84 MeV of extra odd-even staggering level spacing?
+
+| band | model ε/2 (MeV) | gap zero (degenerate j) | AME Δ⁽³⁾ even − odd: N / Z / mean |
+|---|---|---|---|
+| 17–56 | **0.59** | 52 % | 0.90 / 1.57 / **1.24** |
+| 57–150 | 0.24 | 67 % | 0.33 / 0.75 / 0.54 |
+| 151–300 | 0.13 | 74 % | 0.17 / 0.52 / 0.34 |
+
+- **P28 holds.** The spherical half-gap falls 2.5× from the light to the medium band and the AME
+  signature 2.3×, so the light-band excess has the band dependence of a level-spacing effect.
+- **P27 fails low.** In A 17–56 the model gives 0.59 MeV against 1.24 (48 %); against the neutron
+  signature alone (0.90) it is 66 %. Half the model gaps are zero because N/2 sits inside a
+  degenerate spherical j level; a deformed field would split those, which is the expected
+  direction of the shortfall. The proton signature is larger than the neutron one in every
+  band, which also contains Coulomb and the N = Z (Wigner) cusp; neither is in this arm.
+- **Reading (scope a).** Level spacing of the same corpus spectrum that gives the shell term
+  supplies about 0.6 MeV of the light-band staggering with nothing fitted, the right size for the
+  0.84 MeV the pairing thread could not place (that figure comes from a β⁻ remainder, so the
+  comparison is order of magnitude). It supports the pairing thread's conclusion that no larger
+  pair bonus is needed. Nothing is wired. Status: Conditional on
+  `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
+## Note 2026-12-05: γγ production forces the two-strand bond
+
+D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;
+axioms propext, Classical.choice, Quot.sound) shows the owner's γγ word-selection ruling forces
+it independently: every γγ word has even length (`gammaGamma_length_even`), so a nonempty γγ bond
+crosses at least two strands, and under `CrossingStrandBondRangeHypothesis` its amplitude is at
+most the two-strand one (`gammaGamma_bond_le_two_strand`, `gammaGamma_bond_at_range`). So the
+range λ̄_π/2 used in D12 follows from two separate corpus rulings, still Conditional on the range
+hypothesis. Literature agrees: one-pion exchange averages out of a closed-shell mean field and
+the scalar two-pion part survives (Ericson & Weise, *Pions and Nuclei*, 1988). No number changes.
+## D13. Is the D12 shell energy twice too large? No: production already carries shell structure
+
+Preregistered (addendum D13). Probe `redetrend_shell_probe.py`, witness
+`shell-coulomb-attribution-redetrend.witness.json`. D12a geometry exactly; the four-term smooth
+basis is refitted with the shell energy present.
+
+- **Literature.** Strutinsky shell corrections for ²⁰⁸Pb are about −10 to −14 MeV (Brack et al.
+  1972; Möller et al. 1995). D12a gives −10.2 MeV, inside that range. The "twice too large" in D12
+  compared it with D1's magic dip, which is not like for like.
+- **P20 fails.** Re-detrended heavy RMS 12.68 → 14.45 MeV (light 9.37 → 9.25). Absorbing the smooth
+  part (mean δB = −3.0 MeV) is not what goes wrong.
+- **P21 fails, and shows why.** Magic-distance bins of the detrended residual on *today's* main
+  (mean residual B_pred − B_AME, MeV, at magic distance 0 and ≥ 4):
+
+| | Z, d = 0 | Z, d ≥ 4 | N, d = 0 | N, d ≥ 4 |
+|---|---|---|---|---|
+| main, no shell term | +1.68 | −2.21 | −1.93 | +0.03 |
+| with D12a shell term | +5.80 | −3.05 | +2.69 | −0.84 |
+
+  D1 (#11271, radial placement) found magic nuclei *underbound* by 3.5 MeV (Z) and 6.3 MeV (N).
+  On today's main, after the tetrahedral-layer fold with F1 fill (owner rulings 2026-12-04),
+  magic-Z nuclei are already **overbound** by 3.9 MeV against their neighbours and magic-N nuclei
+  are underbound by only 2.0 MeV; ²⁰⁸Pb sits at +11.1 MeV before any shell term. So the layered
+  placement already carries most of the shell binding, and a Strutinsky term on top counts it a
+  second time. That is the doubled count, not the size of δE.
+
+Consequence: a shell term can be wired only if it *replaces* the shell structure the layer fold
+already induces, not on top of it. The baselines in D9–D12 (12.68 MeV) all include the layer
+fold, so their "worse" verdicts are partly this double count. Open: separate the layer fold's
+shell energy from its smooth part (e.g. the same Strutinsky average applied to the placement
+energy itself), so the two can be compared on one footing. Nothing wired.
+
+Coordinator lead (centre average E_Z, PR #11420): checked structurally, not applicable; the shell
+sum counts each (n, l, j, m) state once per species and has no doubled word W†W.
+
+## D14. Removing the double count: radial placement plus the shell term (owner: "fix")
+
+Preregistered (addendum D14). Probe `radial_plus_shell_probe.py`, witness
+`shell-coulomb-attribution-radial-plus-shell.witness.json`. Both placements evaluated here with the
+production pieces (strong part minus corpus Coulomb); 2,484 measured nuclides with A ≥ 16.
+
+| model | detrended heavy RMS (MeV) | mean abs. error | magic dip Z (MeV) | magic dip N (MeV) |
+|---|---|---|---|---|
+| production (layer fold, F1) | 12.68 | 30.69 % | +3.90 (overbound) | −1.97 |
+| radial placement | 10.31 | 30.03 % | −4.31 | −7.88 |
+| **radial + D12a shell term** | **9.73** | 30.31 % | **+0.65** | −2.38 |
+| layer fold + shell term (double count) | 14.45 | 30.97 % | +8.86 | +3.53 |
+
+- **P22 holds:** radial + shell has the lowest detrended heavy RMS of the four (9.73 against 12.68).
+- **P23 holds:** mean error 30.31 % against production's 30.69 % (radial alone is 30.03 %).
+- **P24 fails narrowly:** the Z dip falls from 3.90 to 0.65 MeV, but the N dip is 2.38 against 1.97.
+- Reading: the shell term does on the radial placement what the layer fold does by placement,
+  and does it better (RMS 9.73 vs 12.68), with magic-Z binding almost exactly right. On top of the
+  layer fold it double counts (14.45).
+
+Status: the shell term is Conditional on `CrossingStrandBondRangeHypothesis` (range λ̄_π/2 via
+`StrandPairBondRange.pair_range`) and on the C premise of `RadialSpinOrbitReductionHypothesis`.
+Method choices, not fitted to this table: Strutinsky width 1.2 ħω and order M = 2 (standard,
+Brack et al. 1972), Kruppa continuum subtraction, depth E_F + S̄ from production. Switching
+production back to the radial placement reverses the 2026-12-04 layer-fold ruling, so it is put
+to the owner on a card. Nothing wired here.
+
+## Wiring (owner card 2026-12-04 19:34Z, "Switch, as a Conditional row")
+
+Production now places nucleons radially (`build_fcc_shell_ordering(layers=False)` is the default
+again) and adds the shell term of `computations/nuclear_shell_term.py` to `B_pred_MeV` for A ≥ 16
+(column `B_shell_MeV`). The reason is the derivation, not the score: the layer fold builds shell
+closures into the placement, so a shell energy on top of it counts the shell twice (D13); radial
+placement has none of its own, so the shell enters once (D14).
+
+Changes from the D14 probe: the depth uses the nucleus's own pre-shell binding
+(radial strong part minus corpus Coulomb) instead of the mean production B/A at A, so the term
+never reads production; ħ²/m uses the predicted proton mass instead of CODATA m_p. Lean:
+`QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm` (no instance; `range_pair`, `spinOrbit_eq`,
+`deltaB_swap`, `binding_sub_place` proved), `conj:folded-yukawa-shell-term`.
+
+Impact (reported, not the reason): on the 2,542 measured nuclides the production binding mean
+error goes 30.37 % → 30.01 %; on the 2,484 with A ≥ 16 the detrended heavy RMS goes
+12.68 → 9.76 MeV and the magic-Z dip +3.90 → +0.69 MeV (N dip −1.97 → −2.32 MeV).
+δB_shell(²⁰⁸Pb) = 10.16 MeV. Measured with the corpus Coulomb cell c = 1 (PR #11344 not on main).

@@ -32,6 +32,7 @@ requiring upstream Mathlib contributions.
 -/
 
 namespace QOU.Archimedean.PartialClosures
+open _root_.ClausenFunctionMathlibFiller
 
 open SubstantiveFillers
 
@@ -67,7 +68,7 @@ theorem Cl_2_pentagon_consistent_with_zero
 
 /-! ## (3) Faddeev-Kashaev boundary cases -/
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-- **Faddeev-Kashaev at `x = 0`** (already in
     `dilogarithm-archimedean-limit.lean` as the

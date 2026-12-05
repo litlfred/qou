@@ -66,7 +66,7 @@ scope as the two halves it composes.
 
 namespace QOU.SchurWeyl.WtraceRadicalTwoRow
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.HeckeInclusion
 open QOU.SchurWeyl.TableauCells
 

@@ -32,6 +32,7 @@ upstream-Mathlib gap).
 -/
 
 namespace QOU.Archimedean.UpstreamAdditions
+open _root_.ClausenFunctionMathlibFiller
 
 open Complex
 

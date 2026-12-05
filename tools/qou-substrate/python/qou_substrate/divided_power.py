@@ -26,8 +26,9 @@ Every recurrence and closed form in this module is backed by a `0 sorry` `[CommR
    - `plethystic_slot_log_exact(p_num, p_den, x_num, x_den, n_max)`: exact `Fraction` evaluation
      via divide-and-conquer binary splitting over `(x p)^n / (n (1 - p^{2n}))`.
    - `slot_f_commring_mpf(x, q, q_inv, eps)`: evaluates `f(x) = h sum_{m>=0} ln(1 + x q^{-(2m+1)})`
-     (`= -Li_2^q(-x)`) via the `[n]_q` ladder for `|x| < 1/q` (`0` `mp.log1p` calls), matching
-     the raw slot product to full working `mp.dps`.
+     (`= -Li_2^q(-x)`) as `h ln E(x)`, `E(x) = sum_n x^n q^{-n^2} / (q^{-2}; q^{-2})_n` (Euler
+     divided powers), one series for all `x > -q` and one `log1p`; matches the raw slot
+     product to full working `mp.dps`.
 
 4. **Garoufalidis-Gu-Marino `4_1` Wronskian series**
    (`QCalculus.GGMFigureEight.coefAR_succ`, `DR_eq_two`):
@@ -58,7 +59,7 @@ from mpmath import mp, mpf
 #: Divided-power q-exponential coefficient cache `c_n = p^n / (p; p)_n`, keyed by `(mp.prec, q_inv)`.
 _QEXP_DIVIDED_POWER_CACHE: dict = {}
 
-#: Symmetric `[n]_q` ladder cache for `slot_f_commring_mpf`, keyed by `(mp.prec, q)`.
+#: Euler divided-power ladder cache for `slot_f_commring_mpf`, keyed by `(mp.prec, q_inv)`.
 _SLOT_QINT_INV_CACHE: dict = {}
 
 
@@ -260,21 +261,65 @@ def plethystic_slot_log_exact(
     return _binary_split_sum(raw_terms)
 
 
-def _slot_qint_inv_ladder(q: mpf, q_inv: mpf, upto: int) -> list[mpf]:
-    """Cached `[0, 1/(1*[1]_q), 1/(2*[2]_q), ..., 1/(upto*[upto]_q)]` ladder."""
-    key = (mp.prec, q)
+def _slot_euler_divided_power_ladder(q_inv: mpf, upto: int) -> list[mpf]:
+    """Cached `[e_0, ..., e_upto]`, `e_n = p^{n^2} / (p^2; p^2)_n`, `p = q^{-1}`.
+
+    These are the `q`-divided powers of the exclusion product
+    `E(x) = prod_{m>=0} (1 + x p^{2m+1}) = sum_n e_n x^n` (Euler). Recurrence
+    `(1 - p^{2n}) e_n = p^{2n-1} e_{n-1}`, `e_0 = 1`.
+    Lean: `QOU.MTower.ColourFidelity.formalExclusionPexp_coeff_qdiff`.
+    """
+    key = (mp.prec, q_inv)
     st = _SLOT_QINT_INV_CACHE.get(key)
     if st is None:
-        st = {"inv_nq": [mpf(0)], "qp": mpf(1), "qip": mpf(1), "h": q - q_inv}
+        st = {"e": [mpf(1)], "p2n": mpf(1), "p2": q_inv * q_inv}
         _SLOT_QINT_INV_CACHE[key] = st
-    inv_nq = st["inv_nq"]
-    while len(inv_nq) <= upto:
-        n = len(inv_nq)
-        st["qp"] = st["qp"] * q
-        st["qip"] = st["qip"] * q_inv
-        qn = mpf(1) if n == 1 else (st["qp"] - st["qip"]) / st["h"]
-        inv_nq.append(mpf(1) / (mpf(n) * qn))
-    return inv_nq
+    e = st["e"]
+    while len(e) <= upto:
+        # p2n holds p^{2(n-1)} on entry
+        num = q_inv * st["p2n"]          # p^{2n-1}
+        st["p2n"] = st["p2n"] * st["p2"]  # p^{2n}
+        e.append(e[-1] * num / (mpf(1) - st["p2n"]))
+    return e
+
+
+def slot_e_minus_one_mpf(x: mpf, q_inv: mpf, eps: mpf | None = None) -> mpf:
+    """`E(x) - 1 = sum_{n>=1} x^n p^{n^2} / (p^2; p^2)_n`, `p = q^{-1}`.
+
+    Entire in `x` for `0 < p < 1`; one series for every `x`, no crossover. The sum is
+    returned without the leading `1` so `log1p` keeps full relative precision at small `x`.
+    """
+    if eps is None:
+        eps = mpf(10) ** -(mp.dps + 5)
+    total = mpf(0)
+    x_pow = mpf(1)
+    ax = mp.fabs(x)
+    e = _slot_euler_divided_power_ladder(q_inv, 64)
+    for n in range(1, 100_000):
+        if n + 1 >= len(e):
+            e = _slot_euler_divided_power_ladder(q_inv, len(e) * 2)
+        x_pow = x_pow * x
+        total = total + e[n] * x_pow
+        if total != 0:
+            tail = slot_e_tail_bound(e[n + 1], ax, q_inv, n)
+            if tail is not None and tail < eps * mp.fabs(total):
+                return total
+    raise RuntimeError(f"slot divided-power series did not converge at x={mp.nstr(x, 8)}")
+
+
+def slot_e_tail_bound(e_next: mpf, ax: mpf, q_inv: mpf, n_done: int) -> mpf | None:
+    """Certified bound on `sum_{m>n} |e_m x^m|` after summing through `n = n_done`.
+
+    The ratio `r_k = e_{k+1}/e_k = p^{2k+1}/(1 - p^{2k+2})` decreases in `k`, so with
+    `rho = |x| r_{n+1}` the tail is at most `e_{n+1}|x|^{n+1}/(1 - rho)` when `rho < 1`
+    (`None` otherwise). Lean: `QOU.Core.QPochhammerHornSplit.slot_tail_le`
+    (and `slotRatio_succ_le`); horn sandwich of `e_n` in `slotCoeff_sandwich`.
+    """
+    k = n_done + 1
+    rho = ax * q_inv ** (2 * k + 1) / (1 - q_inv ** (2 * k + 2))
+    if rho >= 1:
+        return None
+    return e_next * ax ** k / (1 - rho)
 
 
 def slot_f_commring_mpf(
@@ -285,11 +330,15 @@ def slot_f_commring_mpf(
 ) -> mpf:
     """Evaluate `slotF(q, x) = h * sum_{m>=0} ln(1 + x q^{-(2m+1)}) = -Li_2^q(-x)`.
 
-    Lean: `QOU.MTower.ColourFidelity.formalSlotFSeries` &
-    `one_sub_p_pow_mul_coeff_formalSlotLogSum`.
-    For `0 <= |x| < 1/q`, sums `sum_{n>=1} (-1)^{n-1} x^n / (n [n]_q)` using the cached
-    reciprocal `[n]_q` ladder (`0` `mp.log1p` calls!). For `|x| >= 1/q` (e.g. `x = 1`),
-    switches at the derived `|x| = 1/q` crossover to the geometric `q^{-2}` slot product.
+    Divided powers throughout (owner ruling 2026-12-04): `f(x) = h ln E(x)` with
+    `E(x) = sum_n x^n p^{n^2} / (p^2; p^2)_n`, `p = q^{-1}`, the Euler `q`-divided-power
+    expansion of the exclusion product. One series for every `x > -q`, one `log` at the
+    end; no `|x| = 1/q` crossover and no per-slot `log1p`.
+
+    Lean: `QOU.MTower.ColourFidelity.formalExclusionPexp` (coefficients are the divided
+    powers, `formalExclusionPexp_coeff_qdiff`) and `formalSlotLogSum_logDeriv`
+    (`X d/dX` of the slot logarithm equals the logarithmic derivative of `Xi`, so the
+    slot logarithm is `ln Xi`). Domain: `E(x) > 0` iff `x > -q` (zeros at `x = -q^{2m+1}`).
     """
     if q_inv is None:
         q_inv = mpf(1) / q
@@ -297,31 +346,10 @@ def slot_f_commring_mpf(
         eps = mpf(10) ** -(mp.dps + 5)
     if x == 0:
         return mpf(0)
-    if mp.fabs(x) < q_inv:
-        total = mpf(0)
-        neg_x = -x
-        z_pow = mpf(1)
-        inv_nq = _slot_qint_inv_ladder(q, q_inv, 64)
-        for n in range(1, 50_000):
-            if n >= len(inv_nq):
-                inv_nq = _slot_qint_inv_ladder(q, q_inv, len(inv_nq) * 2)
-            z_pow = z_pow * neg_x  # (-x)^n
-            term = -z_pow * inv_nq[n]  # (-1)^{n-1} x^n / (n [n]_q)
-            total = total + term
-            if mp.fabs(term) < eps:
-                return total
-    # Crossover `|x| >= 1/q`: geometric `q^{-2}` slot continuation
-    h = q - q_inv
-    tot = mpf(0)
-    step = q_inv * q_inv
-    t = x * q_inv
-    for _ in range(100_000):
-        term = mp.log1p(t)
-        tot = tot + term
-        if mp.fabs(term) < eps:
-            break
-        t = t * step
-    return h * tot
+    if x <= -q:
+        raise ValueError("slot_f_commring_mpf: E(x) has zeros at x = -q^(2m+1); need x > -q")
+    em1 = slot_e_minus_one_mpf(x, q_inv, eps)
+    return (q - q_inv) * mp.log1p(em1)
 
 
 # ── 4. Garoufalidis-Gu-Marino 4_1 Wronskian Formal-Series Evaluators ────────

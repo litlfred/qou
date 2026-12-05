@@ -170,6 +170,8 @@ branch point rather than an interior point of the cut, so G1 does not cover it.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `cLiTwoExt_ofReal_eq_primitive` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt
@@ -721,7 +723,7 @@ theorem re_inversion_identity {x : ℝ} (hx : 1 ≤ x) :
     intro s hs hs1
     have hs' : 1 < s := lt_of_le_of_ne hs.1 (Ne.symm hs1)
     exact (hasDerivAt_inversionCombo hs').hasDerivWithinAt
-  have hconst := QOU.Archimedean.constant_of_hasDerivWithinAt_zero_off_point
+  have hconst := ConstantOffOnePoint.constant_of_hasDerivWithinAt_zero_off_point
     (c := 1) hcont hderiv x ⟨hx, by linarith⟩
   have hG1 : G 1 = Real.pi ^ 2 / 3 := by
     simp only [hG, one_div_one, Complex.ofReal_one, re_cLiTwoExt_one, Real.log_one]

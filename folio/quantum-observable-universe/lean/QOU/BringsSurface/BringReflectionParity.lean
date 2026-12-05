@@ -111,7 +111,7 @@ theorem no_real_points (x : Fin 5 → ℚ)
   fin_cases i <;> simp <;> nlinarith
 
 /-- The same over any linearly ordered field (in particular the real closure of `ℚ`). -/
-theorem no_real_points_field {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem no_real_points_field {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (x : Fin 5 → K) (h : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 = 0) :
     ∀ i, x i = 0 := by
   have h0 := sq_nonneg (x 0); have h1 := sq_nonneg (x 1); have h2 := sq_nonneg (x 2)

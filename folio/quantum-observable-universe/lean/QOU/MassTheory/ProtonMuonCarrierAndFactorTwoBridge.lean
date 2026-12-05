@@ -125,14 +125,14 @@ variable {F : Type*} [Field F]
 /-- Field specialization of $h_q = (q + 1)\hbar_q$ linking `QOU.Core.MassInRing.hQ` and `hbarQ`. -/
 theorem hQ_eq_q_add_one_mul_hbarQ {q : F} (hq : q ≠ 0) :
     hQ q = (q + 1) * hbarQ q := by
-  unfold hQ hbarQ QOU.Core.QStep.stepTwo QOU.Core.QStep.stepBwd
+  unfold hQ hbarQ QStep.stepTwo QStep.stepBwd
   field_simp [hq]
   ring
 
 /-- Field specialization of $q\,\hbar_q^2 = q + q^{-1} - 2$ for `QOU.Core.MassInRing.hbarQ`. -/
 theorem q_mul_hbarQ_sq_eq_chord {q : F} (hq : q ≠ 0) :
     q * (hbarQ q) ^ 2 = q + q⁻¹ - 2 := by
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   field_simp [hq]
   ring
 

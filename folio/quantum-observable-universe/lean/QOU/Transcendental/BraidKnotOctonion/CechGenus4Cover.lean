@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4Space
+import QOU.Core.Cech.Genus4DegreeLinear
 
 /-!
 # `H²` of the open-star cover of the genus-4 surface (route R3, step S2b)
@@ -25,10 +26,13 @@ open covers (steps S3–S4), and it does not identify `Surf` with Bring's curve.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S2
+
+The linear algebra of the degree (`deg_sub`, `V2_map`, `deg_map`) now lives in
+`QOU.Core.Cech.Genus4DegreeLinear` (same names; strangler bean `qou-tnz4`).
 -/
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open CechGerbe
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
@@ -46,29 +50,6 @@ theorem star4_nonempty_iff (i j k l : Fin 19) :
   show _ ↔ ∃ f, ({i, j, k, l} : Finset (Fin 19)) ⊆ face4 f
   rw [U4_inter4, ← inter_nonempty_iff face4 (by simp : ({i, j, k, l} : Finset (Fin 19)).Nonempty),
     ← star_set_eq, Set.image_nonempty]
-
-/-! ### Linear algebra of the degree -/
-
-section Lin
-
-variable {A B : Type} [AddCommGroup A] [AddCommGroup B]
-
-theorem deg_sub (V V' : Fin 19 → Fin 19 → Fin 19 → A) :
-    deg (fun i j k => V i j k - V' i j k) = deg V - deg V' := by
-  have h := deg_add (fun i j k => V i j k - V' i j k) V'
-  simp only [sub_add_cancel] at h
-  exact eq_sub_of_add_eq h.symm
-
-theorem V2_map (φ : A →+ B) (V : Fin 19 → Fin 19 → Fin 19 → A) (a b c : Fin 19) :
-    V2 (fun i j k => φ (V i j k)) a b c = φ (V2 V a b c) := by
-  simp only [V2, V1, w1, w2, NerveNormalize.cob]
-  split_ifs <;> simp [map_add, map_sub]
-
-theorem deg_map (φ : A →+ B) (V : Fin 19 → Fin 19 → Fin 19 → A) :
-    deg (fun i j k => φ (V i j k)) = φ (deg V) := by
-  simp only [deg, V2_map, map_sum]
-
-end Lin
 
 /-! ### The degree of a cochain on the star cover -/
 
@@ -174,4 +155,4 @@ theorem degH2_eq_one_iff (c : TwoCocycle U4 (contPresheaf Surf G)) :
   · intro h; exact rel_of_degS_eq _ _ (by rw [degS_one, h])
   · intro h; rw [degS_rel h, degS_one]
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

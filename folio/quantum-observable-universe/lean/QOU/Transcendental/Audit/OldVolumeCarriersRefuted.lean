@@ -16,12 +16,12 @@ and `QOUVolumesLinIndep`, which use exact numbers (`2 Cl₂(π/3)` as a series,
 series as `catalan_G` here, so the Borromean entries agree; the bridge is not
 stated in Lean because `VolumeIrrationalityStatements` (through
 `ClausenFunctionMathlibFiller`) and this module's import cone both declare
-`QOU.Archimedean.Vol_Borromean`, so they cannot be imported together.
+`ClausenFunctionMathlibFiller.Vol_Borromean`, so they cannot be imported together.
 -/
 
 namespace QOU.Audit.ChunkC
 
-open QOU.Archimedean
+open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 
 theorem vol_4_1_eq_rat : vol_4_1 = ((2029883212819307250042405 / 10 ^ 24 : ℚ) : ℝ) := by
   unfold vol_4_1 QOU.KnotRegistry.figureEightEntry

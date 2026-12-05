@@ -51,7 +51,7 @@ namespace QOU.Mass.KohnoAssemblyGL
 
 open QOU.IwahoriHecke.TensorEmbedGL
 open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
-open QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open QOU.Mass.KohnoAssembly (qC qC_ne_zero qC_zero continuous_qC
   countable_rootOfUnity_couplings conj_of_isPreconnected_hecke)
 open Complex Set

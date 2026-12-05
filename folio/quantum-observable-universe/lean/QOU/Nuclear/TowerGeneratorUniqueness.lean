@@ -27,7 +27,7 @@ open PowerSeries
 variable {R : Type*} [CommRing R]
 
 /-- The unit-coefficient tower `Σ ℏⁿ`. -/
-noncomputable def unitTower : PowerSeries R := invUnitsSub (1 : Rˣ)
+def unitTower : PowerSeries R := invUnitsSub (1 : Rˣ)
 
 theorem coeff_unitTower (n : ℕ) : coeff n (unitTower : PowerSeries R) = 1 := by
   simp [unitTower, coeff_invUnitsSub]

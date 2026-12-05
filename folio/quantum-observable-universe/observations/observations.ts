@@ -43,6 +43,8 @@ export default chapter({
         "s5-equivariant-torus-knots-table-data",
         "s5-equivariant-torus-knots-proof",
         "symmetry-preserving-leptons",
+        "three-generations-even-ladder",
+        "three-generations-even-ladder-proof",
       ],
     }),
 
@@ -125,6 +127,7 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "folded-yukawa-shell-term",
         "coulomb-cell-fibre-steps",
         "watson-fcc-thomson-blob-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
@@ -138,6 +141,11 @@ export default chapter({
         "nine-strand-electron-anchor",
         "three-strand-port-cap",
         "linear-spectral-measure",
+        "per-nucleon-port-budget",
+        "uniform-sphere-fcc-charge",
+        "alpha-preformation-unity",
+        "ruled-trace-deuteron-bond",
+        "colour-fidelity-bond-premise",
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
         "decay-functional-weight-trace",
