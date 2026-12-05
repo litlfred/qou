@@ -55,13 +55,15 @@ limits live past the substrate→archimedean wall).
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; bean qou-jplv
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 `wp1_tendsto_of_noResonance` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
 open _root_.DilogPartAConvergence _root_.DilogReflection
 open _root_.DilogPartBBranchPointSum
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **The always-vanishing bulk term.**  For `0 < x` and a scaling with
     `x·qⁿ < 1` (so `qⁿ < 1/x` is bounded) and `q → 1⁺`, the second error term

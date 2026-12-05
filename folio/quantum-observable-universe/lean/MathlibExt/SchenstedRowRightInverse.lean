@@ -38,7 +38,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- The value a reverse insertion displaces is one of the row's entries. -/
 theorem mem_of_rowUninsert_some : ∀ (r : List ℕ) (y z : ℕ), (rowUninsert r y).2 = some z → z ∈ r
@@ -102,4 +102,4 @@ theorem rowInsert_rowUninsert : ∀ (r : List ℕ), r.Sorted (· ≤ ·) → ∀
             rw [hsnd] at hz
             simp at hz
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -2540,6 +2540,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pavlov-faddeev1972" },
   { id: "manin1973-periods" },
 
+  // ── SL₂(Ẑ) divided-power tower and the Eisenstein cocycle (2026-12-04) ──
+  { id: "zagier1991-periods" },
+  { id: "kohnen-zagier1984" },
+  { id: "ash-stevens1986" },
+  { id: "pollack-stevens2011" },
+  { id: "bellaiche-dasgupta2015" },
+
   { id: "ormeno-martin-ryom-hansen" },
 
   { id: "hammer2019" },
@@ -3177,7 +3184,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pdg2024" },
   // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
   { id: "flag2024" },
-  { id: "wilkinson1982" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3644,10 +3650,38 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bonzom-dupuis-girelli-livine2014" },
   { id: "dupuis-girelli-livine2014" },
   { id: "charles-livine2015" },
-
-  // ── Odd-even mass staggering in light nuclei (T=1 pairing row light band, bean qou-r6r0) ──
-  { id: "satula-dobaczewski-nazarewicz1998" },
+  { id: "weil1952" },
+  { id: "bombieri2000" },
+  { id: "haberland1983" },
+  { id: "pasol-popa2013" },
+  { id: "kleiman1968" },
+  { id: "grothendieck1969-standard" },
+  { id: "baezduarte2005" },
+  { id: "burgisser2009" },
+  { id: "calegari-dimitrov-tang2024" },
+  { id: "chang-yu2007" },
+  { id: "das2000" },
+  { id: "davismatiyasevichrobinson1976" },
+  { id: "deligne-milne-ogus-shih1982" },
+  { id: "detcherry-kalfagianni-yang2018" },
+  { id: "goncharov1999" },
+  { id: "hasse-davenport1934" },
+  { id: "koblitz-ogus1979" },
+  { id: "kubert1979" },
+  { id: "kuznetsov1980" },
+  { id: "papanikolas2008" },
+  { id: "phillipsonrojas2010" },
+  { id: "ramakrishnan1989" },
+  { id: "selberg1965" },
+  { id: "shubsmale1995" },
+  { id: "stickelberger1890" },
+  { id: "wade1941" },
+  { id: "weil1948-kloosterman" },
+  { id: "weil1952-jacobi" },
+  { id: "yamamoto1966" },
   { id: "bertsch-bertulani-nazarewicz2009" },
+  { id: "satula-dobaczewski-nazarewicz1998" },
+  { id: "wilkinson1982" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

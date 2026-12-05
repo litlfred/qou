@@ -33,7 +33,7 @@ Scope: every complex coupling `κ` with `q = e^{2πiκ}` not a root of unity, ev
 namespace QOU.Mass.KohnoWeighted
 
 open QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix
-open QOU.SchurWeyl QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
+open QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set Matrix
 
 /-! ## KZ equivariance -/

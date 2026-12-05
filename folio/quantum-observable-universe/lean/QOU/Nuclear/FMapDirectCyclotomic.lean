@@ -21,6 +21,7 @@ proved in `ZBarParity.lean` to preserve the $x=1$ Kashaev double shadow.
 -/
 
 namespace QOU.QBeta
+open _root_.ZBarParity
 
 open Polynomial
 

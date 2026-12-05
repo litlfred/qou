@@ -36,6 +36,8 @@ improper integrand, and still correctly classified External by
 `docs/audits/2026-06-03-lean-axiom-tractability-triage.md`. What this file does supply is
 the *other* half of that identity's bridge, so the residual gap is now exactly the
 integral representation and nothing else.
+
+Archimedean step: T2 `catalan_G_eq_Cl_2_pi_div_two` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky

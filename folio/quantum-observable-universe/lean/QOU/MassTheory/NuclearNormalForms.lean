@@ -23,7 +23,7 @@ namespace QOU.NuclearNormalForms
 variable (q : ℝ) (hq : q > 1)
 
 -- Fundamental quantities
-noncomputable def HA := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def HA := QStep.stepTwo q q⁻¹
 noncomputable def s_skein := q ^ (1/2 : ℝ) - q ^ (-(1/2 : ℝ))
 noncomputable def c_ud := (1 + q^2) / 2
 noncomputable def d_ud := -q * s_skein q / 2

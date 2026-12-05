@@ -348,7 +348,7 @@ noncomputable def murphyIndexEquivRSKCodomain (n : ℕ) :
 the Murphy family actually uses. -/
 noncomputable def murphyIndexEquivPerm (n : ℕ) :
     MurphyIndex n ≃ Equiv.Perm (Fin n) :=
-  (murphyIndexEquivRSKCodomain n).symm.trans (QOU.Mathlib.Schensted.rskEquiv n).symm
+  (murphyIndexEquivRSKCodomain n).symm.trans (Schensted.rskEquiv n).symm
 
 /-- **`lead`** — the leading permutation of a Murphy basis element, taken to be its RSK image.
 
