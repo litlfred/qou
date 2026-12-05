@@ -80,6 +80,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
+    ("computations/binding-qhamiltonian-rotational-scale.witness.json", "§3.2a (deuteron on the counit skein, conditional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
@@ -871,6 +872,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b2_gg = -e0_ruled * mp.log(_m(r2_t3[0]["ratio"]))
         b3_gg = -e0_ruled * mp.log(_m(r3_t3[0]["ratio"]))
         b4_gg = -e0_ruled * mp.log(_m(r4_t3[0]["ratio"]))
+    # Deuteron on the counit skein (conj:deuteron-counit-skein-binding; owner 2026-12-04 "Lean proven wire up").
+    b2_skein = _m(loaded["computations/binding-qhamiltonian-rotational-scale.witness.json"]["data"]
+                  ["deuteron_counit_skein"]["B_skein_MeV"])
     # Chart-free test: any single energy chart cancels in B_A/B_2. UniversalScaleMinimax.no_scale_within_minimax
     # bounds every chart at once: with required scales r_A = B_AME(A)/B_pred(A), no one scale brings 2H and 4He
     # both within t = |r_4 - r_2|/(r_2 + r_4).
@@ -2029,7 +2033,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
             f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1/\\hat R_k(W)) - f(1)\\bigr) \\le 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
             f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(E_Z(W)^\\dagger E_Z(W))/J_k(W)^2$, $E_Z$ the conjugation average onto the centre (owner 2026-12-04); "
-            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
+            f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}; "
+            f"each bond term reads the free nucleon on the bond's own strand space, $b(Y) = M(1 \\otimes Y) - M(\\text{{bond}}\\cdot Y)$ (owner 2026-12-04, common strand space; the centre chart is $1/(1+\\chi^2)$ from Plancherel and an idle strand lowers $\\chi^2$, `QOU.MassTheory.CentreFusionDataProcessing.chiSum_push_le`; backup: the per-piece reading). "
             f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value (owner 2026-11-30; declared a measured anchor under option B′, 2026-12-01), so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
             f"The fidelity chart is evaluated on the conjugation average $E_Z(W) = \\bigoplus_J (t_J/d_J)\\,\\mathrm{{id}}_{{M_J}}$, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant (`QOU.MassTheory.CentreAveraging.avg_conj`; former named choice N23); the former chart on $W^\\dagger W$, which depended on the presentation, is the backup. No stabilisation move occurs in the words. "
             f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, scored until 2026-12-01) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "
@@ -2277,6 +2282,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
+                  "deuteron_counit_skein", 1, 1),
         _bind_row("Deuteron binding, derived colour-fidelity tower, provisional (MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
@@ -2382,6 +2389,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "m_n_rel_ppm": _hv(_m(obs["m_n_MeV"]["rel_ppb"]) / TEN_3),
         "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
         "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
+        "deuteron_counit_skein_binding_keV": _hv(b2_skein * TEN_3),
+        "deuteron_counit_skein_rel_pct": _hv((b2_skein - b2_ame) / b2_ame * HUNDRED),
         # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
         "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
         "q_beta_nine_strand_exp_MeV": _hv(n9_exp),

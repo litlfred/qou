@@ -49,9 +49,9 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
-| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open | this thread |
+| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); missing datum = a positive state on the cabled Hecke algebra at q₀ giving the coupler a share in [0,1] | M1 sibling "Derive the many-body binding coupler" |
 | U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
-| U-rb | Ribbon bond lemma at colour k ≥ 2 | open | this thread |
+| U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
 | U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
 
@@ -486,7 +486,11 @@ ramblings..."* (msg `cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC`; rulin
   0.7136 and the ratios are unchanged (2, 2, 3): ²H 0.731 → 0.522 MeV, ³H/³He 1.462 → 1.044,
   ⁴He 2.194 → 1.565, ¹²C 8.04 → 5.74. The P cell (typed p/n words, unscored) was near zero and now
   anti-binds: ²H −0.010 → −0.555, ⁴He +0.076 → −1.971 MeV. The P-cell sign is a flag for the coupler
-  work, not a reason to revert (no choosing by miss).
+  work, not a reason to revert (no choosing by miss). **Explained (M1, 2026-12-04):** 1/x^Z = 1 + χ² of the
+  word's channel distribution from Plancherel, and an idle strand can only lower χ² (data processing), so
+  reading the nucleon on fewer strands than the bond costs D ≥ 0 (zero in herm). The P-cell bond letters
+  bind (K = 12: p +0.366, n +0.521); D (0.556, 0.644) is the whole anti-binding.
+  See `2026-12-04-m1-centre-chart-fusion-loss.md`.
 - **Backup**: `QOU_MTOWER_CHART=herm` reproduces the former chart.
 
 ## M5 pass (2026-12-04, evening): the averaging check and the remaining rows
