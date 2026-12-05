@@ -18,3 +18,9 @@ Candidates: O, E, O-E, E/O, D+ * O/(O+E), D+ * E/O. Test each for identity with 
 - Also report P vs T at q0 (P = T (q+1)/2) and whether T lies in the Nilsson window kappa 0.05-0.08.
 
 Not covered: any derivation of which function F the corpus coupling actually uses beyond q-1; only the algebra of the proposed decomposition.
+
+## Addendum (coordinator relay 21:07Z, written before the scan is run): q -> 1 scan
+For H3 (blocks (3), (2,1), weights y at the convention-D Jones parameter, same ILP, lengths 2-4, same feasibility and O'Hara cost as forward_only_ilp_probe.py), recompute min E over A+ (forward) and A- (backward) at q = q0, then q = 1 + t (q0 - 1) for t = 0.5, 0.25, 0.1, 0.05, 0.01, and at q = 1/q0. Report gap G(q) = minE(A+) - minE(A-) per length and the ratio G/h with h = q - 1/q. Rules:
+- LINEAR IN h iff G/h varies by less than 10% across t <= 0.25 (reported per length).
+- SIGN FIXED iff G has the same sign for every q > 1 tested and the opposite sign at 1/q0 (the bar-image) at the same length; backward preference is then fixed by sign(h) for real q.
+- If the optimal word at a length changes with q (a different feasible set), report it and do not claim linearity for that length.
