@@ -1,6 +1,6 @@
 # The binding complex has empty octahedral cavities (bean qou-h1e0, 2026-12-05)
 
-Diagnostic only. Nothing is wired; no reading is adopted. Probe
+Diagnostic only. Nothing is wired; no reading is adopted. The derived isospin rule (section below) gives the octahedra zero quartet weight. Probe
 `computations/probes/strong_deficit_octahedral_cells/` (readings preregistered in
 `PREREGISTRATION.md`, pushed in commit 972b9ecb5 before scoring), witness
 `octahedral-cells.witness.json`. Lean: `QOU/Nuclear/FccOctahedralCavities.lean`.
@@ -70,6 +70,37 @@ overbound light band gets worse under every reading).
 - Not addressed: hinges between tetrahedra and octahedra (production hinges are pairs of
   tetrahedra on an edge), the A 12–16 overbinding, and the asymmetry term (qou-o16c), which O-c
   leaves visible (neutron-rich nuclei).
+
+## The isospin rule, derived from the corpus (decides the family without the scores)
+
+The 2p2n rule is not an isospin count. `prop:tetrahedral-simplicial-network-saturation` item 2
+maps the four even-sum vertices of a unit cube, one per FCC sublattice, bijectively onto the four
+spin–isospin cosets of (ℤ/2)² (Wigner SU(4)). Production follows this: protons sit on sublattices
+(0,0,0), (1,1,0), neutrons on the other two. So a quartet tetrahedron is one with **four distinct
+spin–isospin cosets**, and every regular tetrahedron of the lattice is one.
+
+An octahedron has vertices on three sublattices, two each, with the two vertices of one
+sublattice at opposite corners (squared distance 4, `octVerts_adj_or_opp`). Every tetrahedron of
+any triangulation of the octahedron contains one diagonal, so it holds two nucleons of the **same**
+spin–isospin coset and is never a Wigner quartet. Checked by the probe on every virtual
+tetrahedron: 0 of 48 (A = 16), 0 of 264 (56), 0 of 1488 (208), 0 of 1740 (238) have four distinct
+cosets.
+
+Second constraint: item 3 of the same proposition bounds the effective tetrahedron count by
+T_eff ≤ A under 3-strand port sharing. Production has T_eff/A = 0.37 at ²⁰⁸Pb; O-c adds 4·Σc_o
+and gives 1.06 (238U 1.07), over the bound.
+
+**Result.** Under the corpus's own Wigner colouring the octahedra carry no quartet-tetrahedron
+weight: O-b and O-c both reduce to zero, and O-c also breaks T_eff ≤ A. O-b's 2p2n count used
+isospin only and over-counts. So the cavities are real, but the corpus rules fill them with
+nothing. Closing the deficit through them would need a weight for a 6-nucleon octahedral cell
+(three same-coset diagonal pairs), which the corpus does not have. O-c's 6 % is a measurement of
+what such a cell would need to carry (about 4 tetrahedron weights per octahedron), not evidence
+for it, in the same way as P = 4 in the 2026-12-04 audit. Nothing is wired.
+
+Next derivable question: what the q-6j / Turaev–Viro state sum assigns to an octahedron whose
+opposite corners carry the same label (the 4-term 6j-product of a triangulated octahedron with a
+repeated colour). That is a definite algebraic object and does not use the error.
 
 ## The other two places (status unchanged)
 
