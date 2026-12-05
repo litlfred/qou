@@ -37,7 +37,7 @@ At colour k a word W on n strands acts on `V_k^{⊗n} = ⊕_J V_J ⊗ M_J`. Writ
 With `π_J = [J+1] t_J / J_k(W)` (sums to 1, entries can be negative: p and n have negative weight
 on some channels) and `μ_J = [J+1] d_J/[k+1]ⁿ` (sums to 1, positive at real q > 0),
 
-`1/x_k^Z = Σ_J π_J²/μ_J = 1 + χ²(π ‖ μ)`  (Lean `chiSum_channel`).
+`1/x_k^Z = Σ_J π_J²/μ_J = 1 + χ²(π ‖ μ)`  (Lean `channel_form`: with r_J = t_J/d_J and μ_J = [J+1]d_J the chart is the weighted Cauchy–Schwarz ratio (Σμr)²/((Σμ)(Σμr²)); stated over an ordered commutative ring with no division).
 
 So `x^Z = 1` exactly when the word's channel distribution is Plancherel (the idle word), and the slot
 `f(x) − f(1)` measures how far the word concentrates its trace on particular channels.
@@ -49,10 +49,10 @@ q-Clebsch–Gordan count `Σ_{J'} [J'+1] = [J+1][k+1]`. The trace of `1 ⊗ W` o
 identities are checked channel by channel in the probe (error ≤ 1e-60 at every piece and k ≤ 12).
 Tensor products are the same, with the kernel `(J₁, J₂) → J`.
 
-**Data processing** (Lean `chiSum_push_le`, the column lemma `col_le` is weighted Cauchy–Schwarz and
+**Data processing** (Lean `chiSum_push_le`, the column lemma `wcs` is weighted Cauchy–Schwarz, proved from Σᵢⱼ wᵢwⱼ(xᵢ−xⱼ)² ≥ 0 and
 allows signed π): `S(Kπ ‖ Kμ) ≤ S(π ‖ μ)`. Consequences:
 
-- `x^Z(1 ⊗ W) ≥ x^Z(W)` (`inv_chiSum_le_inv_push`);
+- `x^Z(1 ⊗ W) ≥ x^Z(W)` (`chart_le_of_moment_le`, with `push_sum`);
 - `S(fused) ≤ S₁ S₂`, i.e. `x^Z(Y₁ ⊗ Y₂) ≥ x^Z(Y₁) x^Z(Y₂)` (`chiSum_prod`, `chiSum_fused_le_mul`).
   In herm, the Markov trace factorises and `x` is exactly multiplicative;
 - for the monotone slot `f` (checked on (0, 1]), the dilution `D = Σ τ_k [f(x(1 ⊗ Y)) − f(x(Y))]` is
@@ -243,6 +243,35 @@ k = 1..5 (³He alike). It changes sign and grows without bound, because the Mark
 q₀ > 1 is not positive on braid words. **Blocked.** The exact missing datum is a positive state on the cabled Hecke
 algebra at q₀ (or a unitary normalisation of the braid letters) in which the coupler's share is a number in [0, 1]. Nothing
 was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was stopped with the container. The k = 4 bound stands.
+
+**The polar (unitary) normalisation** (`computations/probes/mtower/m1_brunnian_unitary_probe.py`, output `.K8.out.txt`).
+At real q₀ each R-letter is diagonal on channels with real eigenvalue ±q^{…}. Its polar part is sign(λ), and the q-6j
+recoupling (with the √([e+1][g+1]) normalisation) is orthogonal for q > 0. So the polar coupler β_u acts orthogonally on
+every multiplicity space (the check ⟨β_u β_u⁻¹⟩ = 1 holds at every k). In the positive Plancherel state on the cabled
+space, ⟨β_u⟩ = 0.996, 0.927, 0.653, 0.283, 0.100, 0.042, 0.025, 0.018 for k = 1..8: bounded, as required. This agrees with the
+sibling "Find a positive basis for nucleon bond words", which finds the nucleon states positive at q₀ (tr V³ > 0 on both
+blocks). The sign trouble comes from the coupler word, not the nucleons.
+Readings stated before any comparison:
+- w_disp = (1 − ⟨β_u⟩)/2 = ⟨|β_u − 1|²⟩/4 (mean squared displacement) and w_born = 1 − ⟨β_u⟩² (Born). Each is the
+  weight in split·((1 − w) + wβ) with the real β.
+- The polar letter itself, split·β_u, with no weight.
+
+u₃ cumulative to K = 8 (dimensionless; proved tail past 8 is ±0.0417):
+
+| reading | ³H | ³He |
+|---|---|---|
+| w = 1 (real β) | 0.909 | 0.845 |
+| w_disp | 0.684 | 0.636 |
+| w_born | 0.757 | 0.702 |
+| polar letter β_u | 0.596 | 0.590 |
+
+Structural finding: the real coupler's channel traces are 10³–10¹⁵ times the split's from k = 3 on, so in the mixture any
+weight that is not exponentially small gives the same high-colour increments (w_disp and w = 1 differ by under 1e-7 per
+level for k ≥ 4). The weight acts only at k ≤ 3. In U-1 the polar letter gives u₃ ∈ [2.52, 2.90] MeV (³H) and
+[2.49, 2.87] MeV (³He); w_disp and w_born give 2.9–3.6 MeV. AME gives 1.81 and 1.04 MeV. **Every reading still over-binds,
+by 1.4× to 3.5×.** No reading is wired, and none is preferred by its miss. The excess comes from f(x(split)) at k ≥ 4,
+where the split nucleus's chart rises to ≈ 0.85 and any coupler drives the coupled chart close to 0. The missing datum is
+therefore sharper: a reason why a three-body letter should not collapse the coupled chart at high colour.
 
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
