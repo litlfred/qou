@@ -106,6 +106,9 @@ import QOU.Core.PL.LinkShape
 import QOU.Core.PL.LinkPositions
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
+import QOU.Core.Braid.StokesBoundary
+import QOU.Core.Cech.SplitFamily
+import QOU.Core.PL.VertexFunction
 import QOU.Core.EuclideanSqrt
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.Core.HeckeBlockTLHecke32

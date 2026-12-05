@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.PLMoveVertex
 import QOU.Transcendental.BraidKnotOctonion.PLStability
+import QOU.Core.PL.VertexFunction
 
 set_option autoImplicit false
 
@@ -166,9 +167,6 @@ def polyOf {N : ℕ} (V : Fin (N + 3) → E) : Polygon ℝ E := ⟨N + 2, by ome
 
 variable {N : ℕ} (V : Fin (N + 3) → E)
 
-/-- Index of the vertex before the last, `a`. -/
-def iA (N : ℕ) : Fin (N + 3) := (Fin.last (N + 1)).castSucc
-
 lemma polyOf_next_iA : (polyOf V).next (iA N) = Fin.last (N + 2) := by
   have := (polyOf V).next_castSucc_lt (Fin.last (N + 1))
   simpa [iA] using this
@@ -191,9 +189,6 @@ lemma polyOf_edge_core (k : Fin (N + 1)) :
   simp only [Polygon.edge, polyOf_next_core]; rfl
 
 variable {V}
-
-lemma iA_ne_last : iA N ≠ Fin.last (N + 2) := by
-  simp [iA, Fin.ext_iff]
 
 lemma last_ne_zero' : Fin.last (N + 2) ≠ 0 := by
   simp [Fin.ext_iff]
