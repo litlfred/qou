@@ -33,3 +33,6 @@ Parent `qou-91w7` -> `qou-wxhi`. The old parent `qou-91w7` is a task; its parent
 
 ## 2026-12-05 — claimed by thread "Drive the mass tower formula milestone" (PR #11765)
 Status todo → in-progress. First pass (analysis, docs/coordination/2026-12-05-mass-tower-milestone-inventory.md §G1): def:mass-identity compares by value |φ(m)| (MassReadingForced.lean, audit 2026-11-27 §18), so in m_μ/m_e = C the electron weight cancels; the §8 shadow divided a value-chart formula by an energy-chart weight. Not settled: Vol/ħ_q² is not a def:mass-identity value (μ ring mass = e ring mass, §18); the open question moves to whether the proton facade's 6·m_e term is a value reading. No number changed.
+
+## 2026-12-05 10:00Z — second pass (PR #11765): narrowed, stays open
+Live q₀ (Arm P) carries the electron as 12·m_e, a count of values (weight 1), as def:mass-identity's value reading prescribes; w_e never enters the pin, so the 11-27 shadow mixed readings. SU(2) frame tested: ring mass frame-independent (negative, scope a). Open: a value-reading origin of the slope Vol(4₁)/ħ_q² (energy-type object G, PR #9692), same item as the held muon arm (T(2,4) carrier).
