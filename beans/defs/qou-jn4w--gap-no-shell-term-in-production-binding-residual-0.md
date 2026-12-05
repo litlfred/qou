@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T10:01:47Z
+updated_at: 2026-12-05T10:25:31Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -40,3 +40,6 @@ Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps th
 
 
 2026-12-05 D16 (PR #11791, replaces #11773). Shell term on the contact-dependent budget (PR #11764, d05fbc7c6): radial (shell-free) budget, refit heavy RMS 12.46 -> 11.58, Pb208 -25.8 -> -11.8, joint s* 1.37 (P25 fails on its [0.75,1.3] window, right direction); layered budget s* -2.15 (P26 holds: layered placement double counts). Raw budget comparison not informative (smooth -134 MeV shortfall). Nothing wired.
+
+
+2026-12-05 D17 (PR #11809; #11791 merged with D14-D16). Light-band odd-even staggering (pairing thread #11746, 0.84 MeV excess): spherical D12a half-gap eps/2 = 0.59 MeV in A 17-56 vs AME Delta3 even-odd signature 1.24 (N 0.90, Z 1.57): P27 fails low (48 %), 52 % zero gaps (degenerate j; deformation would split). Band fall-off matches (model 2.5x, AME 2.3x; P28 holds). Reading: level spacing supplies ~0.6 MeV with nothing fitted; supports no larger pair bonus. Next candidate: deformed (quadrupole) well for the zero gaps.
