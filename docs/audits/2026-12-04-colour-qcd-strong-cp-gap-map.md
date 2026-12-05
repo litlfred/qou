@@ -72,7 +72,7 @@ framing leaves no residual `θ` at any order in `h = ln q`.
 | CP-even colour framing phase | `tqcp`, `qou-tcpx` | **conditional on `Λ³W ≅ 𝟙`** (today) | `ColourSingletFramingPhase` |
 | `θ = 0`, not `π` | `tqcp` | **conditional on `Λ³W ≅ 𝟙`** (today) | `singlet_theta_zero` |
 | `θ` from framing, every singlet | `tqcp` | **proved exactly 0**, conditional on `W` | `twist_eq_id_of_iso_unit` |
-| `θ̄ = θ + arg det M` | `tqcp` | **conditional**: `arg det M = 0` if masses factor as word × weight; sign not forced without a gen-3 up-type row | PR #11730 |
+| `θ̄ = θ + arg det M` | `tqcp` | **conditional only on the word × weight factorisation**: with the top row restored (owner tap 2026-12-05 09:29Z), `det M_u det M_d = (m₀m₁m₂)² ≥ 0` | PR #11730, `det_square_three_generations` |
 | Three-dim Hecke-type object in `Rep U_q(sl₂)` | `qou-ni4b` | **excluded** (Lean, eigenvalue formula cited) | `HeckeTypeColourExclusion` |
 | `W` = level-3 strand; `Λ³W ≅ 𝟙` by condensing a boson | `qou-ni4b`, `qou-lxh5` | **reduced** to two inputs (level 3, condensation); boson condition proved | `blockBraid_detSq`, `boson_iff` |
 | `arg det(M_u M_d) = 0` with `J_CP ≠ 0` (Hermitian Yukawas) | `qou-tcpx` §2 | **standard**, proved | `Transcendental/StandardModel/StrongCPWritheCancellationAndStringTension.lean` |
@@ -168,8 +168,10 @@ only by the weight `K = q^{2T₃}`. If masses factor as word part × weight part
 (an assumption, not adopted), `det M_u · det M_d = (∏ m_k)² (w₊w₋)ⁿ` is a
 perfect square (`w₊w₋ = 1`), so over an ordered ring `arg det M = 0` whenever
 it is nonzero, with no Hermiticity assumption; with the framing result of §1,
-`θ̄ = 0`. Open: the factorisation assumption, and the missing generation-3
-up-type row (without it the sign is not forced, proved in PR #11730).
+`θ̄ = 0`. Update 09:31Z: the top row (`T₃ = +½`, descent `T(2,6)`) is restored from the
+fibre's weight symmetry (owner tap 09:29Z), so `det M_u det M_d = (m₀m₁m₂)²`
+and the sign gap is closed (`det_square_three_generations`). Open: only the
+factorisation assumption.
 Earlier lead: The framing part is exactly `0`
 (§6). The rest is the phase of the quark mass determinant. In the corpus masses
 are ring elements, e.g. `m_e = [4]_q / q³`, whose bar-phase `m / m̄ = q⁻⁶` is again
