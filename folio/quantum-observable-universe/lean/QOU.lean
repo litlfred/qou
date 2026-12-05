@@ -92,6 +92,7 @@ import QOU.Core.RegularityAlgebra
 import QOU.Core.ColourFidelityRealAlgebra
 import QOU.Core.KenyonChainKronRealAlgebra
 import QOU.Core.A4InterfaceMagnitudeAlgebra
+import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
@@ -159,10 +160,8 @@ import QOU.Core.UniformShuntPressure
 import QOU.Core.TwoChannelTotalBindingFloor
 import QOU.Core.TowerHeightAttack
 import QOU.Core.TowerDissipativeReadings
-import QOU.Core.SuqHaarReal
 import QOU.Core.SqueezeModulus
 import QOU.Core.SpuriousClosureBinding
-import QOU.Core.SlotOriginReal
 import QOU.Core.SingleCrossingAlwaysBinds
 import QOU.Core.RingMassLinkingThreeStrand
 import QOU.Core.RelativeReebDatum
@@ -191,6 +190,9 @@ import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
 import QOU.Core.B3AggSecantCharacterisation
+import QOU.Core.IntegerStabilityAlgebra
+import QOU.Transcendental.MassTheory.B3AggSecantExponent
+import QOU.Transcendental.MassTheory.IntegerStability
 import QOU.Core.GammaGammaEscapesSingleCrossing
 import QOU.Core.FiveTwoFlattenedPentagon
 import QOU.Core.FiveTwoExtendIdentification
@@ -2083,7 +2085,7 @@ import MathlibExt.RothGammaProducer
 import MathlibExt.RothAuxiliaryPolynomial
 import MathlibExt.RothHouseBound
 import MathlibExt.RothAuxiliaryConstruction
-import MathlibExt.RothAuxiliary
+import QOU.Transcendental.MathlibExt.RothAuxiliary
 -- Roth's theorem step 2, arithmetic half: a translated coefficient at a rational
 -- point has denominator dividing prod q_h^{r_h}, so any bound below its reciprocal
 -- forces it to vanish -- which is a lower bound on the index there, the statement
@@ -2136,7 +2138,7 @@ import MathlibExt.RothAssembly
 -- Siegel over Z is in Mathlib and everything from step 2 onward already works over Z.
 -- One O_K-linear vanishing condition is finrank Q K integer ones, so deg(alpha) comes
 -- back into the count and "take m large" becomes m > deg(alpha)/(4 eps^2).
-import MathlibExt.RothAuxiliaryInt
+import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 -- THE CHAIN CLOSES: steps 1 -> 2 -> 3 -> 4 with the coefficient rings agreeing.
 -- Two pieces of glue, both small enough to be invisible and large enough to be wrong:
 -- Siegel states its height bound over R while InRothPolySet wants an integer, so the
@@ -2157,7 +2159,7 @@ import MathlibExt.RothSelection
 -- Both constants are inert in r, so log b is LINEAR in sum r_h -- which is what lets
 -- the log N on the two sides of b^{mq} <= H_0^{r_0 p} cancel.  The coordinate-vs-house
 -- comparison is Mathlib's basis_repr_norm_le_const_mul_house, so the arc assumes nothing.
-import MathlibExt.RothSiegelBound
+import QOU.Transcendental.MathlibExt.RothSiegelBound
 -- The exchange between the two currencies the chain is stated in.  The selection produces
 -- heights and a threshold N; roth_contradiction_of_normalisation consumes real constants
 -- cH, theta, L' and one inequality.  Every conversion turns out to be a FLOOR on the heights
@@ -2233,7 +2235,7 @@ import HeckeTemperleyLieb.ChannelRangeGrowthClass
 -- for every `k`.  The corpus's averaging rule is the `k = 0` member, pinned only
 -- by the unstated assumption that `w` carries no `q`.  `w_1` is the geometric
 -- mean (zero symmetry term); `k > 1` is the SEMF-signed region.
-import HeckeTemperleyLieb.BarWeightFamily
+import QOU.Transcendental.HeckeTemperleyLieb.BarWeightFamily
 -- `SelfConjugateRowCap`: self-conjugacy forces `ell(lambda) = lambda_1`, so the
 -- fibre-dimension cap `ell <= 2` leaves exactly THREE self-conjugate shapes --
 -- (1), (2,1), (2,2), all of size <= 4, and none at any level >= 5.  Relevant

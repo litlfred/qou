@@ -1,0 +1,15 @@
+{
+ "K1": {
+  "kappa": "0.089264529589983434029",
+  "in_window_0.05_0.08": false,
+  "factor_to_premise": "1.623307509",
+  "equals_premise": false
+ },
+ "K2": {
+  "kappa": "0.10997858275138080759",
+  "in_window_0.05_0.08": false,
+  "factor_to_premise": "2.0",
+  "equals_premise": false
+ },
+ "premise": "0.054989291375690403796"
+}

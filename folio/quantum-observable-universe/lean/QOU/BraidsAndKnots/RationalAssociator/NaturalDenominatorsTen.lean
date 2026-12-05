@@ -1066,7 +1066,7 @@ def numDeg10 : List (ℤ × String) :=
   numDeg10_0 ++ numDeg10_1 ++ numDeg10_2 ++ numDeg10_3 ++ numDeg10_4 ++ numDeg10_5
 
 /-- The degree-`10` part `Φ₁₀` of the even natural rational associator. -/
-noncomputable def phiDeg10 : FreeAlgebra ℚ (Fin 2) := ((367873228800 : ℕ) : ℚ)⁻¹ • ofInt numDeg10
+def phiDeg10 : FreeAlgebra ℚ (Fin 2) := ((367873228800 : ℕ) : ℚ)⁻¹ • ofInt numDeg10
 
 /-- **`Φ₁₀` has denominators dividing `D(10)`** (its common denominator is `D(10)/6`). -/
 theorem natural_phiDeg10 : NaturalDeg 10 phiDeg10 :=
