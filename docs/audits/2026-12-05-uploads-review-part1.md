@@ -157,3 +157,100 @@ changing a current statement (second-neighbour sign; weak parameter degeneracy).
 2. Run T1 to T4 once the owner agrees; each is cheap (T4 an exact computation; T1 reuses the
    PR 11819 site-pair code).
 3. Pass row 15 (distance-regular graph spectra) to the spectral-duality thread (PR 11988).
+
+---
+
+# Part 2 (follow-up): the four tests run, ACCESS lines, full-text pass
+
+Probes: `computations/probes/uploads_review_part1/` (`t4_lusztig_b2.py`, `t2_td_orbits.py`, with
+`.out.txt`). Exact arithmetic (sympy, Fraction); no float64 in a result. Nothing is wired.
+
+## Correction to Part 1 before the results
+
+Part 1's T1 said the neighbour-shell sum "reuses the PR 11819 site-pair code". That was wrong.
+PR 11819 is the **Coulomb** site sum (`coulomb_lattice_strand_sum`), a point-charge-type pair sum
+with no neighbour-shell strong interaction. The production binding is a contact count (edges,
+faces, tetrahedra), not a per-neighbour-shell pair energy, so the sign test "first attractive,
+second repulsive, third weak" has no production quantity to be compared with. **T1 as
+preregistered is not runnable.** The part of T1 that is runnable (the spacing d) was run.
+
+## Results
+
+**T1 (spacing only). Cook's d lies inside the Coulomb-needed window.** Cook's nearest-neighbour
+spacing 2.0262 fm is 1.4332 lambda_pi (lambda_pi = 1.41382 fm). The Coulomb site-sum audit
+(`2026-12-05-coulomb-site-sum-heavy-drift.md`, PR 11819) finds the spacing the mirror pairs need is
+1.37 to 1.45 lambda_pi with the smeared charge arm and 1.51 to 1.63 with point charges. The ruled
+3/2 lambda_pi sits between the two windows (above the smeared one, just below the point-charge one); the fold value
+d* = 1.4746 lambda_pi (PR 12063) lies in the smeared window's upper side. Cook's 1.4332 is inside
+the smeared window. Reading: two independently empirical numbers (nuclear density 0.17 fm^-3, and
+the Coulomb mirror displacements) agree on d near 1.43 lambda_pi, 4.5 % below the ruled 3/2. This
+is comparison data only: both depend on measured quantities, so neither can fix d, and choosing
+the arm that lands closer is selection. It does tell the Coulomb d* work (PR 12131/12152) that
+the empirical bracket is [1.37, 1.63] lambda_pi from Coulomb alone and 1.43 from density alone.
+Verdict for rows 22 and 30: unchanged (BENCHMARK), with this number recorded.
+
+**T2 (Td orbit closures). Fails.** Orbits of Td on FCC sites around (1/2,1/2,1/2) have sizes 4, 12,
+12, 12, 4, 24, ... Cumulative counts at orbit boundaries up to 140:
+Euclidean order 4, 16, 28, 32, 44, 68, 80, 92, 104, 116, 140, hitting 2 of the 9 Td-magic numbers
+(16, 32); taxicab order 4, 16, 28, 40, 44, 56, 80, 92, 104, 116, 140, hitting 3 (16, 40, 56). The
+preregistered pass was at least 5 of 9. A random-orbit-order null gives a mean of 1.4 matches, so
+3 is not distinguishable from chance given the 9-in-35 base rate. The Td-magic numbers are about
+single-particle level degeneracy, not about site counting, so this was a weak test. Nothing about
+N = 50, 82 changes. Verdict for rows 9, 28: BENCHMARK, no gap closed.
+
+**T3 (quartet versus pair shape). Not evaluable as preregistered.** The pass criterion needs a map
+from each A bin (PR 12132) to a shell occupancy, which the preregistration never defined. I did not
+invent one. The exact degenerate-level isovector solution is not computed here. Status: open, and
+a defect of my preregistration, not a result. Verdict for row 25 stays BENCHMARK; the useful
+content is the 1 % quartet-condensate accuracy as a target a future pairing term must be compared to.
+
+**T4 (unequal-parameter B2). Hypothesis as written fails, corrected reading holds by symmetry.**
+Exact Plancherel weights for the Hecke algebra of I2(4) with v_1 = x, v_2 = x^r:
+- r = 1: the two mixed one-dimensional channels have equal weight x^2 / (2 (x^2+1)^2).
+- r = 3: weights x^10 / ((x^2+1)^2 (x^4+1)(x^4-x^2+1)) and x^2 / (same), ratio x^8, not equal.
+
+My preregistered pass ("equal at 1:3, not at 1:1") was a misreading of the N30 note, which says the
+mixed channels coincide **when the weak parameter equals the colour parameter**, i.e. r = 1. That
+is what the computation gives, and it is forced by the s_1 <-> s_2 symmetry at r = 1, so it adds no
+information beyond the symmetry. What it does add is the explicit weights, which show the channels
+separate by the factor x^8 at 1:3. So if the weak braid parameter is the colour parameter, N30's
+mixed channels are degenerate; if it is any unequal Lusztig weight, they are not. The choice is
+the owner's, as before. Verdict for row 7: BACKGROUND with the explicit formula, no gap closed.
+
+## ACCESS lines
+
+Added to the remaining 27 bib notes (and the matching `references.bib` lines): licence unverified,
+PDF held only in private qou-private `uploads/`, no full text in public qou, citation only. All 33
+now carry the line. The bib check script could not run here (platform not installed).
+
+## Full-text pass over the 24 abstract-only papers
+
+Extracted full text of each was scanned for the gap vocabulary (nucleus, binding, pairing, shell,
+magic, Coulomb, fine structure, quark/lepton/generation, icosahedron/Bring, figure-eight and
+hyperbolic, group scheme, beta decay, Hopf), and the introduction and every hit with context were
+read. This is a keyword-and-context read, not a line-by-line read of the 3.9 MB; a result needing a
+specific lemma deep in a proof would be missed.
+
+- **Zero hits on every nuclear term** (nucleus, binding, magic, Coulomb, beta decay, neutron,
+  proton) in all pure-mathematics papers: rows 1, 2, 3, 4, 5, 6, 10, 11, 12, 13, 14, 15, 16, 17,
+  18, 20, 23, 24, 26, 27, 29, 32, 33. The only "nucle" strings are "Nuclear Phys. B" in reference
+  lists and "nucleation" in row 19.
+- **Row 16 (Costantino) changes one thing.** Its introduction states that Kashaev's volume
+  conjecture has been checked for the figure-eight knot and the Borromean link, and proves the 6j
+  growth rate equals twice the volume of a hyperbolic truncated tetrahedron (Thm 1.2). That is
+  prior art for why Vol(4_1) and Vol(Borromean) appear in the mass relations: volume is the
+  large-colour growth rate of quantum invariants at roots of unity. QOU evaluates at real
+  q0 = 1.11, so this supports the form, not the number; verdict stays USED/BACKGROUND, but cite it
+  where the volume terms are introduced, and say the root-of-unity regime differs.
+- **Row 18 (Manin).** "Group scheme" occurs in the text only through F1 geometry (121 hits are the
+  string F1). It treats roots of unity as the analytic F1 functions; no group-scheme statement
+  that bears on the generation or gauge-group gap.
+- **Row 12 (Rouquier).** Contains an isomorphism-invariance statement under field automorphisms
+  acting on Hecke parameters and a semisimplicity criterion for complex reflection groups. Possibly
+  relevant to whether q -> q^-1 and Galois conjugates give isomorphic towers; not evaluated.
+- **Row 19 (van Meel).** Confirms the 3d fact the FCC-versus-tetrahedra remark needs (tetrahedral
+  order cannot tile 3d, and the 4d crystal is compatible with its densest Voronoi cell). Numerical
+  simulation; prior art only.
+- **Rows 2 and 4** (exclusion processes, TOP/PL): no connection to any open gap found.
+
+No verdict in the Part 1 table is changed except the Costantino note and the T-results above.
