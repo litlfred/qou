@@ -51,7 +51,7 @@ set_option autoImplicit false
 namespace QOU.Archimedean.NZVolumeInteriorMax
 
 open Real Matrix Filter Topology Set
-open QOU.Archimedean QOU.Archimedean.FiveTermProof QOU.Archimedean.BlochWignerPositive
+open QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof QOU.Archimedean.BlochWignerPositive
 open QOU.Archimedean.NZVolumeCritical
 open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.NahmBlochBridge
 open QOU.Archimedean.NeumannZagierBloch QOU.Archimedean.RaLSymplectic

@@ -47,6 +47,9 @@ L3 correction in the right direction + right order of magnitude.
   classification of which (Z, N) saturates which shell
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -83,11 +86,11 @@ B_AME = {
     "3He":   float(AME_B_HE3_MEV_VALIDATION),
     "4He":  float(AME_B_HE4_MEV_VALIDATION),
     "6Li":  float(AME_B_LI6_MEV_VALIDATION),
-    "7Li":  39.24453,
-    "8Be":  56.49951,
-    "12C":  92.16175,
-    "16O": 127.61929,
-    "20Ne": 160.64486,
+    "7Li":  _NI.AME2020_B_Li7_MEV,
+    "8Be":  _NI.AME2020_B_Be8_MEV,
+    "12C":  _NI.AME2020_B_C12_MEV,
+    "16O": _NI.AME2020_B_O16_MEV,
+    "20Ne": _NI.AME2020_B_Ne20_MEV,
 }
 
 # Kashaev law B_pred via the production rule (per mass_table_ppb.py

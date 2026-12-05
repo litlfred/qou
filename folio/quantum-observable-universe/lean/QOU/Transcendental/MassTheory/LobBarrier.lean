@@ -19,6 +19,7 @@ import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 open Filter Topology Real
 
 namespace QOU.Archimedean.LobBarrier
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- `2 sin t → 0⁺` as `t → 0⁺`. -/
 theorem tendsto_two_sin_nhdsGT :
@@ -39,7 +40,7 @@ theorem tendsto_neg_log_two_sin_atTop :
 pushes every angle away from `0`, so the ascent never reaches a face from
 inside. -/
 theorem tendsto_deriv_Lob_atTop :
-    Tendsto (deriv QOU.Archimedean.Lob) (𝓝[>] 0) atTop := by
+    Tendsto (deriv BlochWignerLobachevsky.Lob) (𝓝[>] 0) atTop := by
   refine tendsto_neg_log_two_sin_atTop.congr' ?_
   filter_upwards [Ioo_mem_nhdsGT Real.pi_pos] with t ht
   exact ((QOU.Knot.Rivin.hasDerivAt_Lob ht.1 ht.2).deriv).symm
@@ -81,8 +82,8 @@ theorem cot_lt_inv {t : ℝ} (h0 : 0 < t) (h1 : t < π / 2) :
 /-- **The Hessian comparison.**  On `(0, π/2)` the curvature `−Λ″(t) = cot t`
 is positive and strictly below `1/t`, the curvature of the entropy `t log t`. -/
 theorem neg_deriv2_Lob_mem {t : ℝ} (h0 : 0 < t) (h1 : t < π / 2) :
-    0 < -deriv (deriv QOU.Archimedean.Lob) t
-      ∧ -deriv (deriv QOU.Archimedean.Lob) t < 1 / t := by
+    0 < -deriv (deriv BlochWignerLobachevsky.Lob) t
+      ∧ -deriv (deriv BlochWignerLobachevsky.Lob) t < 1 / t := by
   have hπ : t < π := by linarith [Real.pi_pos]
   rw [QOU.Knot.Rivin.deriv_deriv_Lob h0 hπ, neg_neg]
   refine ⟨?_, cot_lt_inv h0 h1⟩

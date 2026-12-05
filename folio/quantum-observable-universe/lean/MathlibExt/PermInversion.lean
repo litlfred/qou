@@ -19,7 +19,7 @@ missing the (now-resolved) inversion `(a, a+1)`.
 Pure combinatorics on `Fin n`; §7c-clean; no fit.
 -/
 
-namespace QOU.Mathlib
+namespace PermInversion
 
 open Finset
 
@@ -173,4 +173,4 @@ theorem exists_adjacent_descent_of_ne_one {π : Equiv.Perm (Fin n)} (hπ : π �
   · exact h'
   · exact absurd (π.injective h') (by intro heq; simp only [Fin.ext_iff] at heq; omega)
 
-end QOU.Mathlib
+end PermInversion

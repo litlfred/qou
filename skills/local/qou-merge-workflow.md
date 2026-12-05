@@ -21,6 +21,15 @@ workflow WAY TOO SLOW"*). Recorded in
 - **Before a merge, only three things can block it:** the merge guard run by the
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
   advisory on a non-release merge), and the JSON-LD KG publication check
+  (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+- **Every agent updates the KG; the check is a skill with a contract**
+  (owner, 2026-12-04): [`kg-update`](kg-update.md). Siblings regenerate and
+  commit their `.jsonld` nodes and paste the `KG-UPDATE: PASS` line from
+  `bash scripts/kg-update-check.sh --check` into the PR body; the merging
+  agent re-runs it on the merged tree (train head or rebased PR) and puts the
+  line in the merge report. The `preview` label (staging preview, owner card
+  2026-12-04) is review help, set by the author or reviewer per that skill,
+  and never a merge gate.
   (`gen-block-jsonld --check` on the PR head), plus new strangler crossings
   (next bullet but one; owner card 2026-12-04). Nothing else is a red gate.
 - **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,

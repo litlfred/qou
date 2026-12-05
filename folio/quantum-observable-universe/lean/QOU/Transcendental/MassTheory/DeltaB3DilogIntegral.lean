@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
+
+Archimedean step: T3 `deltaB3_eq_integral_LiTwo` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -17,7 +19,7 @@ whole series, that
 
   `Δ_{B₃}(q) = ∫_{q⁻²}^{1} Li₂(t) dt/t`     (`deltaB3_eq_integral_LiTwo`, `1 ≤ q`),
 
-with `Li₂` the corpus dilogarithm `QOU.QPochhammer.LiTwo`. So the defect is the
+with `Li₂` the corpus dilogarithm `QPochhammer.LiTwo`. So the defect is the
 scale-invariant (`dt/t`) integral of the weight-2 dilogarithm over the window
 `[q⁻², 1]`, and it is `0` at `q = 1` because the window is empty.
 
@@ -35,7 +37,7 @@ set_option autoImplicit false
 namespace QOU.Archimedean
 namespace DeltaB3DilogIntegral
 
-open QOU.QPochhammer (LiTwo)
+open _root_.QPochhammer (LiTwo)
 open QOU.Archimedean.AlphaEmFormCConditionalContent (deltaB3)
 open MeasureTheory intervalIntegral
 

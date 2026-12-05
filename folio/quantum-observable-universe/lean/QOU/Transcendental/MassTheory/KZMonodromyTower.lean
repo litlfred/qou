@@ -62,7 +62,7 @@ over `ℂ`, where the connection lives.
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl
 open Complex
 
