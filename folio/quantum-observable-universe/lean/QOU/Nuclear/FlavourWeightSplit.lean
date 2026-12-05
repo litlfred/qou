@@ -50,6 +50,11 @@ side, and score `Q_β` on the γγ base `V³` with that `ε`. Beans `qou-99qc`, 
   owner's ruling of 2026-11-20, not a theorem here.
 * Anything about the sign of `m_n − m_p` (see the audit, §5).
 * No numerical value enters. Generic `[Field R]` except item 3, which needs an order (§7c).
+
+**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
+(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
+weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
+so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 
 noncomputable section

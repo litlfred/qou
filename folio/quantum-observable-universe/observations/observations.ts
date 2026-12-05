@@ -147,6 +147,7 @@ export default chapter({
         "muon-lepton-relation",
         "baryon-number-superselection",
         "ruled-trace-deuteron-bond",
+        "deuteron-counit-skein-binding",
         "colour-fidelity-bond-premise",
         "seifert-gram-jacobian",
         "uniform-sphere-fcc-charge",

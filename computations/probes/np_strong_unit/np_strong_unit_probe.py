@@ -10,6 +10,7 @@ Run:  PYTHONPATH=computations:tools/qou-substrate/python python3 -u <this file>
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import atomic_write_json
 from pathlib import Path
 
 import sympy as sp
@@ -127,8 +128,8 @@ for n, ok in checks:
     print(f"  {'PASS' if ok else 'MISS'}  {n}")
 print(f"{sum(ok for _, ok in checks)}/{len(checks)}")
 
-(HERE / "result.json").write_text(json.dumps({
+atomic_write_json(HERE / "result.json", {
     "q0": str(q), "exact": exact,
     "units_q0_me": {k: str(nstr(v, 15)) for k, v in vals.items()},
     "needed": table, "closure_g_drift": str(nstr(drift, 12)),
-    "checks": [{"name": n, "pass": ok} for n, ok in checks]}, indent=2) + "\n")
+    "checks": [{"name": n, "pass": ok} for n, ok in checks]}, indent=2, ensure_ascii=True)
