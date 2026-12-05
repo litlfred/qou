@@ -1,5 +1,38 @@
 {
  "files": {
+  "BraidKnotOctonion/AJFiveTwoAnnihilation.lean": {
+   "field-class": 1,
+   "field-tactic": 12,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeJucysMurphySymmetricCenter.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeMixedBlockWeight.lean": {
+   "field-class": 1,
+   "field-tactic": 10,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (70 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeSimpleModules.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (23 errors; first: failed to synthesize NeZero 1). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeTowerNotFaithful.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/HeckeTrivialBlockWeight.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (52 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "BraidKnotOctonion/JimboImageTower.lean": {
    "field-class": 1,
    "pr": "#11624",
@@ -15,15 +48,48 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
+  "BraidKnotOctonion/MarkovTraceEveryStrandCount.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (16 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "BraidKnotOctonion/MassAmplitudeCharacterisation.lean": {
    "field-class": 1,
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
   },
+  "BraidKnotOctonion/PLBall.lean": {
+   "field-class": 4,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "BraidKnotOctonion/PLBarycentric.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "BraidKnotOctonion/PLCone.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "BraidKnotOctonion/PLDerived.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/PLSlice.lean": {
+   "field-class": 3,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
   },
   "BraidKnotOctonion/PLStar.lean": {
    "field-class": 1,
@@ -35,11 +101,41 @@
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
+   "field-class": 1,
+   "field-tactic": 10,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "BraidKnotOctonion/QuantumSl2Irreps.lean": {
+   "field-class": 1,
+   "field-tactic": 11,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "BraidKnotOctonion/QuantumWeylColourSwap.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (84 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/TLKernelThreshold.lean": {
+   "field-class": 1,
+   "field-tactic": 7,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (72 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean": {
    "field-class": 1,
    "field-tactic": 1,
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/Topology/PL/GeneralPosition.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (9 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "BraidKnotOctonion/Topology/PL/Unknot.lean": {
    "field-class": 1,
@@ -52,10 +148,83 @@
    "pr": "#11610",
    "reason": "Frobenius form on the semisimple quotient H_n/rad over a field: it is stated on TraceQuotGeneric's quotient, whose seminormal (Hoefsmit) representations divide by quantum integers, and on its Wedderburn isomorphism with matrix blocks over K; generic q, so no comm-ring restatement exists without rebuilding that upstream construction."
   },
+  "BraidKnotOctonion/WeightSpaceY3IsHeckeIdempotent.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "BraidKnotOctonion/YoungDiagramTailThirdInstance.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize HDiv R R ?m.65). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "CompactQuantumMetrics/HaarMomentKernel.lean": {
+   "field-class": 1,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (18 errors; first: failed to synthesize HPow K ℤ ?m.8). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "CompactQuantumMetrics/OqSU2BudgetSign.lean": {
    "field-class": 1,
    "pr": "#11432",
    "reason": "Haar budget sign for 0 < q: the statement is an inequality over a strictly ordered field and divides by positive q-numbers; its ring core is OqSU2BudgetLittleQJacobi (CommRing, IsUnit hypotheses)."
+  },
+  "CompactQuantumMetrics/OqSU2HaarHankel.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (2 errors; first: Tactic `rewrite` failed: Did not find an occurrence of the pattern (haarState ?q) (zeta ?q ^ ?k) in the target). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "CompactQuantumMetrics/OqSU2HaarPositivity.lean": {
+   "field-class": 5,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (26 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "CompactQuantumMetrics/OqSU2TwistedDerivations.lean": {
+   "field-class": 3,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "CompactQuantumMetrics/PickKernelSOS.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: no [Field]/[DivisionRing] binder to replace; the markers are field_simp (and/or an ordered-field instance) in proofs about quotients, so the statements divide."
+  },
+  "HeckeTemperleyLieb/CoherentBranchingFraction.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize HDiv R R ?m.15). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/HeckeCarrierInstancesAndFormalDischarge.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/MixedCumulantTiltBounds.lean": {
+   "field-class": 2,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize HDiv K K ?m.54). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/MurphyProductTwist.lean": {
+   "field-class": 3,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (15 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/QHeatKernelModeSet.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HPow K ℤ ?m.12). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "HeckeTemperleyLieb/QHeatKernelRecursion.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
    "field-class": 4,
@@ -178,6 +347,12 @@
    "field-class": 2,
    "pr": "#11601",
    "reason": "Markov-trace nondegeneracy of TL_{n+1}(δ) is an iff with [k] ≠ 0, whose converse needs nonzero ⇒ unit, i.e. a field; the ring forms jw_spec_of_isUnit, tau_jw_of_isUnit, inclIter and tau_inclIter_mul are over a commutative ring"
+  },
+  "HeckeTemperleyLieb/hecke_satisfies_blitvic_hypothesis.lean": {
+   "field-class": 4,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "MathlibExt/BesselAiry.lean": {
    "field-class": 8,
@@ -379,6 +554,17 @@
    "pr": "#11896 (base-ring FluidDynamics/MathlibExt batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize Field k). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "MathlibExt/MultipleZeta.lean": {
+   "field-class": 12,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (37 errors; first: failed to synthesize HDiv ℕ K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize IsDomain K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
    "field-class": 2,
    "field-tactic": 3,
@@ -390,10 +576,60 @@
    "pr": "#11519",
    "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
   },
+  "MathlibExt/ZetaTwoCusps.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (2 errors; first: failed to synthesize HDiv K K ?m.5). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/BraidKnot/TowerUrsellConnected.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (8 errors; first: failed to synthesize HDiv K ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/GaroufalidisWheelerPochhammerModule.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (17 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/GaroufalidisWheelerSlash.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize HDiv K K ?m.36). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/HabiroColoredJones.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/HabiroTrefoil.lean": {
+   "field-class": 1,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (48 errors; first: failed to synthesize HDiv K K ?m.20). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/HabiroTrefoilUniversal.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (33 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QCalculus/MasbaumTwistCoefficients.lean": {
+   "field-class": 1,
+   "field-tactic": 4,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (44 errors; first: failed to synthesize Nontrivial K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
   "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
    "field-class": 1,
    "pr": "#11549",
    "reason": "chiral_odd_rank_two is a matrix-rank statement (Matrix.rank, rank_diagonal) over a field; rank as dimension count needs a division ring, so there is no ring core to split off."
+  },
+  "QOU/BraidsAndKnots/ColourFlavourMirrorRow.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (43 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
    "field-class": 1,
@@ -405,6 +641,27 @@
    "field-tactic": 3,
    "pr": "#11596",
    "reason": "Ordered remainder after qou-gg5r 1/5 to 5/5: the 1 < q <= 23/20 vertex-chain sign table, positivity and boundary lemmas (onZeroBoundary, strictlyInterior, full-twist invariance), the ElectronNotTwoPhoton-bound neutral-pair factorisation and the master theorem stay over an ordered field (hub ruling: sign tables that need an order may stay, with a reduced count). All algebra is over a commutative ring with IsUnit q (shrink-only entry)."
+  },
+  "QOU/BraidsAndKnots/JonesMarkovWenzl.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BraidsAndKnots/MarkovMirrorRefutation.lean": {
+   "field-class": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BraidsAndKnots/MirrorTraceBar.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (47 errors; first: failed to synthesize Inv R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BraidsAndKnots/MuPPositiveDressingNoGo.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (28 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/BraidsAndKnots/PhotonSixJ.lean": {
    "field-class": 1,
@@ -421,6 +678,38 @@
    "field-class": 1,
    "pr": "qou-tnz5",
    "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"
+  },
+  "QOU/BraidsAndKnots/SpinSectorMassFormula.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (13 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BringsSurface/BringChiralityBits.lean": {
+   "field-class": 4,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (32 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BringsSurface/BringConeTwoIAction.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (7 errors; first: failed to synthesize HDiv ℕ ℕ K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BringsSurface/EvenLadderMonodromyFixedPoints.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (5 errors; first: failed to synthesize NoZeroDivisors K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/BringsSurface/TorusEvaluationBlockRank.lean": {
+   "field-class": 1,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (1 errors; first: failed to synthesize Nontrivial R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
+  },
+  "QOU/Confinement/AtomicityLieChain.lean": {
+   "field-class": 6,
+   "pr": "#11896 (base-ring sweep batch 3)",
+   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Free K L'). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
