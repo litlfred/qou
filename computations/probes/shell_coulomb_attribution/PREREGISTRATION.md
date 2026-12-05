@@ -290,3 +290,36 @@ production baseline to a budget derived bond by bond.
 Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis`, the C premise
 of `RadialSpinOrbitReductionHypothesis`, and the budget's own classes (`BondShareIsContactCount`,
 W6). Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `oes_level_spacing_probe.py`): D17, odd-even staggering from level spacing
+
+Context. The pairing thread (PR #11746, `docs/audits/2026-12-05-beta-isospin-step-anatomy.md`)
+finds that the light band A 17–56 needs a pair bonus of about 2.12 MeV while the T = 1 interface
+supplies 1.28 MeV; the 0.84 MeV excess was handed to this bean as a level-spacing question.
+
+Literature (method and comparison only). Satuła, Dobaczewski, Nazarewicz, PRL 81 (1998) 3599,
+nucl-th/9804060: the three-point filter Δ⁽³⁾(N) = (−1)^N [2B(N) − B(N−1) − B(N+1)]/2 at odd N
+measures pairing, while at even N it carries in addition about half the spacing ε between the
+last occupied and first empty single-particle level, Δ⁽³⁾(even) − Δ⁽³⁾(odd) ≈ ε/2. Bertsch et al.,
+PRC 79 (2009) 034306, 0812.0747: same conclusion from self-consistent mean field. Both are cited
+from their abstracts; arxiv.org is blocked here, so neither is ingested.
+
+Arms (no pairing, no fitted constant).
+- Model ε/2. For every nucleus with A in a band, even N, the D12a spherical spectrum at that A
+  (folded Yukawa, range λ̄_π/2, production radius, corpus C, today's depth) is split into Kramers
+  pairs; ε is the gap between the last filled and first empty pair at N (zero when N/2 falls
+  inside a degenerate j level). Report the band mean of ε/2, and the same at even Z.
+- AME signature. From AME2020 (not estimated), band means of Δ⁽³⁾ at even-N centres and at odd-N
+  centres, and their difference (likewise in Z).
+- Bands: 17–56, 57–150, 151–300.
+
+Prediction P27: in A 17–56 the model band mean of ε/2 (neutrons and protons averaged) lies within
+±40 % of the AME difference Δ⁽³⁾(even) − Δ⁽³⁾(odd). Prediction P28: both the model ε/2 and the
+AME difference fall by at least a factor 1.5 from A 17–56 to A 57–150. My expectation: the
+spherical model under-predicts mid-shell (degenerate j levels give ε = 0 where a deformed field
+would split them), so P27 may fail low; that would point to deformation rather than to pairing.
+
+Scope: the 0.84 MeV comes from a β⁻ remainder, not from Δ⁽³⁾, so the comparison with it is
+order of magnitude only; the preregistered test is the AME Δ⁽³⁾ signature. Nothing is wired.
+Status if anything holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
+`RadialSpinOrbitReductionHypothesis`.
