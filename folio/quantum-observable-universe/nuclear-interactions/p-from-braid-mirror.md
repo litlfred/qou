@@ -9,7 +9,7 @@
 - *word reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
   which reverses the order of the letters of a braid word.*
 
-This block formerly read the mirror as parity $P$. Under the 2026-12-05 ruling that crossing reversal is time reversal, that reading is withdrawn; parity is not the mirror. Two maps on braid words are now each called time reversal, the mirror here and the word reversal of [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity). They are different maps, and how the two readings fit together is open.
+This block formerly read the mirror as parity $P$. Under the 2026-12-05 ruling that crossing reversal is time reversal, that reading is withdrawn; parity is not the mirror. Two maps on braid words are now each called time reversal, the mirror here and the word reversal of [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity). They are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean `QOU.BraidsAndKnots.TwoTimeReversals`: `four_distinct`, `toFree_cpt`, `markov_cpt_eq_mirror`, `electron_cpt`). Which of the three maps carries the name time reversal is a naming question.
 
 ## The action
 
@@ -92,8 +92,9 @@ The conjecture asserts an involution on braid-group elements, $\beta \mapsto \be
    that the quadratic $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ is invariant under the
    mirror because $\sigma_i^{-1}$ satisfies it too. The section above shows that
    $\sigma_i^{-1}$ satisfies the quadratic at $q^{-1}$, not at $q$.
-2. How the mirror (crossing reversal) and word reversal, both now read as time reversal,
-   relate; and which map plays the role of parity.
+2. Which of crossing reversal, word reversal and their composite (braid inversion) carries the
+   name time reversal, and which map plays the role of parity. How the maps relate is settled
+   above.
 
 ## Cross-references
 
