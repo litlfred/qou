@@ -71,7 +71,7 @@ via `localMonodromy_eq`); every other declaration is the Hecke presentation pull
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.MathlibExt.SeparatedLevel
 open Complex
 
