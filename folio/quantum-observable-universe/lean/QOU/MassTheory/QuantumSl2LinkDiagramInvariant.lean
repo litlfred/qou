@@ -32,7 +32,7 @@ closure of the Whitehead braid (`vdvWhiteheadLinkJones_eq_normValue_of_equiv`).
 namespace QOU.Mass.QuantumSl2.LinkDiagram
 
 open Matrix
-open QOU.MathlibExt.PL.Diagram
+open PLDiagram
 open QOU.Mass.QuantumSl2.MarkovTrace
 open QOU.Mass.QuantumSl2.Markov (rCheckInv rCheck_mul_inv rCheckInv_mul rCheckMat_apply)
 

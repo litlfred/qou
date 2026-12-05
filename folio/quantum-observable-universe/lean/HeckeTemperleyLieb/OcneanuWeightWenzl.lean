@@ -131,7 +131,7 @@ theorem ocneanuWeight_conventionD_eq_schurPrincipal (q : R) (hq : q ≠ 0) (hq21
     (mu : YoungDiagram) :
     ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu
       = schurPrincipal 2 (q ^ 2) mu / (q ^ 2 + 1) ^ mu.cells.card := by
-  rw [ocneanuWeight, ← Finset.prod_div_distrib, schurPrincipal, nPart,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, schurPrincipal, nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl ?_

@@ -305,9 +305,10 @@ and the theorem below says precisely why. -/
 section TwistObstruction
 
 variable {C : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
-  [RightRigidCategory C] [QOU.MathlibExt.BalancedCategory C]
+  [RightRigidCategory C] [MathlibExt.BalancedCategory C]
 
 open QOU.MathlibExt
+open _root_.MathlibExt
 
 /-- **The two traces differ by exactly the twist factor `θ_{Xᘁ} ⊗ θ_X`.**
 

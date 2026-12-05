@@ -33,7 +33,7 @@ set_option autoImplicit false
 
 namespace QOU.PhiQJSJ
 
-open QOU.PhiQPiece QOU.Kashaev
+open PhiQPiece QOU.Kashaev
 
 /-! ## Shared declarations live in `QOU.PhiQJSJ`
 

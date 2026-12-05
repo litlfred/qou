@@ -33,7 +33,7 @@ path is the fibre coordinate of the endpoint of its lift starting at `1`.
 Everything here is general topology; nothing about `ℂ`, connections or braids is used.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Topology Set unitInterval Bundle
 
@@ -355,4 +355,4 @@ end Gauge
 
 end LocalCocycle
 
-end QOU.MathlibExt
+end MathlibExt
