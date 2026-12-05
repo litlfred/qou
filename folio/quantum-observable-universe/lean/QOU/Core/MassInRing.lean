@@ -19,15 +19,18 @@ The canonical muon-anchored identity (`computations/canonical_mass.py`) in units
 Here `v` is the hyperbolic volume `Vol(4₁)` and `tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶)/(h² + 4)`,
 with `h = q − q⁻¹` (convention D, `BraidKnotOctonion/BorromeanMarkovTrace.lean`).
 
-This file states all of it over an **arbitrary field** `F` containing `q` and a symbol `v`.
-The intended instance is `F = ℚ(q, v)`. There are three results.
+This file states all of it over an **arbitrary commutative ring** `F` containing `q` and a symbol
+`v`; division is `Ring.inverse` (owner card 2026-12-04, "Generalize MassInRing"). The intended
+instance is still `F = ℚ(q, v)`, where `Ring.inverse` is `⁻¹`. There are three results.
 
 * `massProton_eq_affine`: `m_p/m_e = A(q)·v − 12`, where the slope `A(q) ∈ ℚ(q)` is explicit.
   All `q`-dependence is rational, and the one transcendental constant `v` enters linearly.
-* `map_massProton`: any ring hom `φ : F →+* K` of fields (evaluation at a point, an embedding
-  into `ℝ`, reduction, …) commutes with the mass. So evaluating is applying a ring hom, and a
+* `map_massProton`: any ring hom `φ : F →+* K` (evaluation at a point, an embedding into `ℝ`,
+  reduction, …) commutes with the mass, provided each inverted quantity (`q`, `h² + 4`, `ℏ_q`) is
+  a unit or zero (automatic over a field). So evaluating is applying a ring hom, and a
   comparison with data is a cut on the image.
-* `trBor_bar`: `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹`.
+* `trBor_bar`: `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹` (`q` a unit or zero; automatic over a
+  field).
 
 **Alignment with the cut core (`QOU.Core.QuantaleCut`).** `NearMap` is a map of near systems,
 and `LCut.map` pushes a cut along it, so `ev` and located `coev` are carried over.
@@ -47,70 +50,132 @@ real and proves a residual against CODATA values inside a theorem.
 
 namespace QOU.Core.MassInRing
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- `h = q − q⁻¹`. -/
-def hQ (q : F) : F := QOU.Core.QStep.stepTwo q q⁻¹
-/-- `ℏ_q = 1 − q⁻¹`. -/
-def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd q⁻¹
+/-- `h = q − q⁻¹` (`Ring.inverse`). -/
+noncomputable def hQ (q : F) : F := QOU.Core.QStep.stepTwo q (Ring.inverse q)
+/-- `ℏ_q = 1 − q⁻¹` (`Ring.inverse`). -/
+noncomputable def hbarQ (q : F) : F := QOU.Core.QStep.stepBwd (Ring.inverse q)
 
 /-- `[3]_q! = [3]_q [2]_q [1]_q` with balanced `q`-integers `[2] = q + q⁻¹`, `[3] = q² + 1 + q⁻²`. -/
-def qFact3 (q : F) : F := (q ^ 2 + 1 + q⁻¹ ^ 2) * (q + q⁻¹)
+noncomputable def qFact3 (q : F) : F := (q ^ 2 + 1 + Ring.inverse q ^ 2) * (q + Ring.inverse q)
 
 /-- `tr_M(β_Bor) = (4 + h² − 3h⁴ − h⁶)/(h² + 4)`. -/
-def trBor (q : F) : F :=
-  (4 + hQ q ^ 2 - 3 * hQ q ^ 4 - hQ q ^ 6) / (hQ q ^ 2 + 4)
+noncomputable def trBor (q : F) : F :=
+  (4 + hQ q ^ 2 - 3 * hQ q ^ 4 - hQ q ^ 6) * Ring.inverse (hQ q ^ 2 + 4)
 
 /-- `F_Bor = tr_M(β_Bor) · [3]_q! / q³`, with no absolute value. -/
-def fBor (q : F) : F := trBor q * qFact3 q / q ^ 3
+noncomputable def fBor (q : F) : F := trBor q * qFact3 q * Ring.inverse (q ^ 3)
 
 /-- `m_μ / m_e = v / ℏ_q²`. -/
-def massMuon (q v : F) : F := v / hbarQ q ^ 2
+noncomputable def massMuon (q v : F) : F := v * Ring.inverse (hbarQ q ^ 2)
 
 /-- `m_p / m_e = 2 (m_μ/m_e · F_Bor − 6)`. -/
-def massProton (q v : F) : F := 2 * (massMuon q v * fBor q - 6)
+noncomputable def massProton (q v : F) : F := 2 * (massMuon q v * fBor q - 6)
 
 /-- The slope `A(q) = 2 · tr_M(β_Bor) · [3]_q! / (q³ ℏ_q²)`, an element of `ℚ(q)`. -/
-def protonSlope (q : F) : F := 2 * trBor q * qFact3 q / (q ^ 3 * hbarQ q ^ 2)
+noncomputable def protonSlope (q : F) : F :=
+  2 * trBor q * qFact3 q * Ring.inverse (q ^ 3 * hbarQ q ^ 2)
 
 /-- **Mass is affine in the volume, with rational slope.** `m_p/m_e = A(q)·v − 12`. -/
 theorem massProton_eq_affine (q v : F) : massProton q v = protonSlope q * v - 12 := by
   unfold massProton massMuon fBor protonSlope
+  rw [Ring.mul_inverse_rev]
   ring
 
-/-- `h(q⁻¹) = −h(q)`. -/
-theorem hQ_inv (q : F) : hQ q⁻¹ = -hQ q := by
+/-- `(x⁻¹)⁻¹ = x` when `x` is a unit or zero (always, over a field). -/
+private theorem inverse_inverse_of {x : F} (hx : IsUnit x ∨ x = 0) :
+    Ring.inverse (Ring.inverse x) = x := by
+  rcases hx with ⟨u, rfl⟩ | rfl
+  · simp [Ring.inverse_unit]
+  · simp
+
+/-- `h(q⁻¹) = −h(q)` (`q` a unit or zero; automatic over a field). -/
+theorem hQ_inv (q : F) (hq : IsUnit q ∨ q = 0) : hQ (Ring.inverse q) = -hQ q := by
   unfold hQ
-  rw [inv_inv]
+  rw [inverse_inverse_of hq]
   ring
 
 /-- **Bar symmetry.** `tr_M(β_Bor)` is invariant under `q ↦ q⁻¹` (it is even in `h`). -/
-theorem trBor_bar (q : F) : trBor q⁻¹ = trBor q := by
+theorem trBor_bar (q : F) (hq : IsUnit q ∨ q = 0) : trBor (Ring.inverse q) = trBor q := by
   unfold trBor
-  rw [hQ_inv]
-  ring
+  rw [hQ_inv q hq]
+  ring_nf
 
 /-- `[3]_q!` is bar-invariant. -/
-theorem qFact3_bar (q : F) : qFact3 q⁻¹ = qFact3 q := by
+theorem qFact3_bar (q : F) (hq : IsUnit q ∨ q = 0) : qFact3 (Ring.inverse q) = qFact3 q := by
   unfold qFact3
-  rw [inv_inv]
+  rw [inverse_inverse_of hq]
   ring
 
 section Evaluation
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+/-- A ring hom commutes with `Ring.inverse` at a unit or at zero (always, between fields). -/
+private theorem map_inverse_of (φ : F →+* K) {x : F} (hx : IsUnit x ∨ x = 0) :
+    φ (Ring.inverse x) = Ring.inverse (φ x) := by
+  rcases hx with hu | rfl
+  · have h1 : φ x * φ (Ring.inverse x) = 1 := by
+      rw [← map_mul, Ring.mul_inverse_cancel _ hu, map_one]
+    have hφ : IsUnit (φ x) := hu.map φ
+    calc φ (Ring.inverse x) = Ring.inverse (φ x) * (φ x * φ (Ring.inverse x)) := by
+          rw [← mul_assoc, Ring.inverse_mul_cancel _ hφ, one_mul]
+      _ = Ring.inverse (φ x) := by rw [h1, mul_one]
+  · simp
+
+private theorem unitOrZero_mul {x y : F} (hx : IsUnit x ∨ x = 0) (hy : IsUnit y ∨ y = 0) :
+    IsUnit (x * y) ∨ x * y = 0 := by
+  rcases hx with hx | rfl
+  · rcases hy with hy | rfl
+    · exact Or.inl (hx.mul hy)
+    · exact Or.inr (mul_zero _)
+  · exact Or.inr (zero_mul _)
+
+private theorem unitOrZero_pow {x : F} (hx : IsUnit x ∨ x = 0) (n : ℕ) :
+    IsUnit (x ^ n) ∨ x ^ n = 0 := by
+  induction n with
+  | zero => exact Or.inl (by simp)
+  | succ n ih => rw [pow_succ]; exact unitOrZero_mul ih hx
+
+/-- The ring-hom images of the building blocks. -/
+private theorem map_blocks (φ : F →+* K) (q : F) (hq : IsUnit q ∨ q = 0)
+    (hh : IsUnit (hQ q ^ 2 + 4) ∨ hQ q ^ 2 + 4 = 0) :
+    φ (hQ q) = hQ (φ q) ∧ φ (hbarQ q) = hbarQ (φ q) ∧ φ (trBor q) = trBor (φ q) ∧
+      φ (qFact3 q) = qFact3 (φ q) ∧ φ (Ring.inverse (q ^ 3)) = Ring.inverse (φ q ^ 3) := by
+  have hφq := map_inverse_of φ hq
+  have hhQ : φ (hQ q) = hQ (φ q) := by
+    simp only [hQ, QOU.Core.QStep.stepTwo, map_sub, hφq]
+  have hb : φ (hbarQ q) = hbarQ (φ q) := by
+    simp only [hbarQ, QOU.Core.QStep.stepBwd, map_sub, map_one, hφq]
+  have hh4 : φ (Ring.inverse (hQ q ^ 2 + 4)) = Ring.inverse (hQ (φ q) ^ 2 + 4) := by
+    rw [map_inverse_of φ hh, map_add, map_pow, hhQ, map_ofNat]
+  refine ⟨hhQ, hb, ?_, ?_, ?_⟩
+  · unfold trBor
+    rw [map_mul, hh4]
+    simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, hhQ]
+  · simp only [qFact3, map_mul, map_add, map_pow, map_one, hφq]
+  · rw [map_inverse_of φ (unitOrZero_pow hq 3), map_pow]
 
 /-- **Evaluation is a ring hom.** Any `φ : F →+* K` sends the ring-valued mass to the mass
-computed from `φ q` and `φ v`. -/
-theorem map_massProton (φ : F →+* K) (q v : F) :
+computed from `φ q` and `φ v`, when `q`, `h² + 4` and `ℏ_q` are each a unit or zero (automatic
+when `F` is a field). -/
+theorem map_massProton (φ : F →+* K) (q v : F) (hq : IsUnit q ∨ q = 0)
+    (hh : IsUnit (hQ q ^ 2 + 4) ∨ hQ q ^ 2 + 4 = 0) (hb : IsUnit (hbarQ q) ∨ hbarQ q = 0) :
     φ (massProton q v) = massProton (φ q) (φ v) := by
-  simp only [massProton, massMuon, fBor, trBor, qFact3, hbarQ, hQ, map_mul, map_sub, map_add,
-    map_div₀, map_inv₀, map_pow, map_one, map_ofNat]
+  obtain ⟨_, hbq, htr, hqf, hq3⟩ := map_blocks φ q hq hh
+  have hb2 : φ (Ring.inverse (hbarQ q ^ 2)) = Ring.inverse (hbarQ (φ q) ^ 2) := by
+    rw [map_inverse_of φ (unitOrZero_pow hb 2), map_pow, hbq]
+  simp only [massProton, massMuon, fBor, map_mul, map_sub, map_ofNat, htr, hqf, hq3, hb2]
 
-theorem map_protonSlope (φ : F →+* K) (q : F) :
+theorem map_protonSlope (φ : F →+* K) (q : F) (hq : IsUnit q ∨ q = 0)
+    (hh : IsUnit (hQ q ^ 2 + 4) ∨ hQ q ^ 2 + 4 = 0) (hb : IsUnit (hbarQ q) ∨ hbarQ q = 0) :
     φ (protonSlope q) = protonSlope (φ q) := by
-  simp only [protonSlope, trBor, qFact3, hbarQ, hQ, map_mul, map_sub, map_add,
-    map_div₀, map_inv₀, map_pow, map_one, map_ofNat]
+  obtain ⟨_, hbq, htr, hqf, _⟩ := map_blocks φ q hq hh
+  have hd : φ (Ring.inverse (q ^ 3 * hbarQ q ^ 2)) = Ring.inverse (φ q ^ 3 * hbarQ (φ q) ^ 2) := by
+    rw [map_inverse_of φ (unitOrZero_mul (unitOrZero_pow hq 3) (unitOrZero_pow hb 2)), map_mul,
+      map_pow, map_pow, hbq]
+  simp only [protonSlope, map_mul, map_ofNat, htr, hqf, hd]
 
 end Evaluation
 
@@ -154,7 +219,7 @@ end Transport
 
 section OrderedMass
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The affine map `x ↦ a·x + b` is `|a|`-Lipschitz for `ordNear`. -/
 def affineNearMap (a b : K) : NearMap (ordNear K) (ordNear K) where
@@ -171,17 +236,27 @@ cut for the volume, `m_p/m_e = a·v − 12` is the pushed cut. -/
 def massCut (a : K) (c : LCut (ordNear K)) : LCut (ordNear K) :=
   c.map (affineNearMap a (-12))
 
-/-- The mass cut is located whenever the volume cut is. -/
-theorem massCut_locatedAt (a : K) {c : LCut (ordNear K)}
+/-- The mass cut is located whenever the volume cut is (the slope `a` a unit or zero;
+automatic over a field). -/
+theorem massCut_locatedAt (a : K) (ha : IsUnit a ∨ a = 0) {c : LCut (ordNear K)}
     (hc : c.LocatedAt (fun ε => 0 < ε)) : (massCut a c).LocatedAt (fun ε => 0 < ε) := by
   refine LCut.map_locatedAt (affineNearMap a (-12)) hc ?_
   intro w hw
-  rcases eq_or_ne a 0 with ha | ha
+  rcases ha with hu | ha
+  · have hau : IsUnit |a| := by
+      rcases abs_choice a with h | h <;> rw [h]
+      · exact hu
+      · exact hu.neg
+    have ha0 : 0 < |a| := abs_pos.mpr hu.ne_zero
+    have e := Ring.mul_inverse_cancel _ hau
+    have hinv : 0 < Ring.inverse |a| := by
+      by_contra h
+      push_neg at h
+      nlinarith
+    refine ⟨w * Ring.inverse |a|, mul_pos hw hinv, le_of_eq ?_⟩
+    show |a| * (w * Ring.inverse |a|) = w
+    linear_combination w * e
   · exact ⟨1, one_pos, by simp [affineNearMap, ha, hw.le]⟩
-  · have h' : |a| ≠ 0 := abs_ne_zero.mpr ha
-    refine ⟨w / |a|, div_pos hw (abs_pos.mpr ha), le_of_eq ?_⟩
-    show |a| * (w / |a|) = w
-    field_simp
 
 end OrderedMass
 

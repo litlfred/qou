@@ -6,7 +6,6 @@ import QOU.Core.MassInRing
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
@@ -15,7 +14,7 @@ set_option autoImplicit false
 /-!
 # Proton–Muon Carrier Algebra, Formal $\widehat{A}$-Genus Series, and Site-vs-Bond Factor `2`
 
-Constructive algebraic companions over `[CommRing R]`, `[Field F]`, and `PowerSeries ℚ`
+Constructive algebraic companions over `[CommRing R]`, `[CommRing F]`, and `PowerSeries ℚ`
 (**zero `sorry`**, **zero custom axioms**, **zero `ℝ`/`ℂ` imports**, **zero decimal literals**)
 for the three structural pieces underlying the proton–muon comparison boundary and light-nuclear
 bond counting:
@@ -25,7 +24,7 @@ bond counting:
      $\hbar_q = 1 - q^{-1}$ to the symmetric Hecke step $h = q - q^{-1} = (q + 1)\hbar_q$,
      the bar-symmetric chord $q\hbar_q^2 = q + q^{-1} - 2$, and the half-step square
      $(u - u^{-1})^2 = u^2 \hbar_{u^2}^2$.
-   - Over `[Field F]`, links `QOU.Core.MassInRing` (`massMuon`, `massProton`, `fBor`) to the
+   - Over `[CommRing F]`, links `QOU.Core.MassInRing` (`massMuon`, `massProton`, `fBor`) to the
      generalized subtraction identity $2\,(m_\mu/m_e)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$,
      proving that at fixed $(q, v)$ the discrepancy between `massMuon q v` and a comparison ratio
      `mmuExp` satisfies $2\,(\mathrm{massMuon}(q, v) - \mathrm{mmuExp})\,F_{\mathrm{Bor}}(q) = 12 - k_{\mathrm{req}}$.
@@ -56,7 +55,7 @@ bond counting:
    - Records the exact polyhedral and crossing-number pairings separating Borromean ($2$ regular
      ideal octahedra $= 2 \times 4 = 8$ quarter-octahedral tetrahedra; $2 \times 6 = 12$ double-link
      crossings) from figure-eight ($2$ regular ideal tetrahedra).
-   - Over `[Field F]`, proves the $H_3(q)$ Iwahori–Hecke generic-degree Plancherel partition of
+   - Over `[CommRing F]`, proves the $H_3(q)$ Iwahori–Hecke generic-degree Plancherel partition of
      unity $P_{(3)}^{\mathrm{Iw}}(q) + 2 P_{(2,1)}^{\mathrm{Iw}}(q) + P_{(1^3)}^{\mathrm{Iw}}(q) = 1$,
      its bar-inversion duality $P_{(1^3)}^{\mathrm{Iw}}(q^{-1}) = P_{(3)}^{\mathrm{Iw}}(q)$,
      and agreement of all four sign-sector Plancherel candidates with $1/6$ at $q = 1$.
@@ -118,35 +117,43 @@ theorem half_step_sq_eq_q_mul_hbarQUnit_sq (u : Rˣ) :
 
 end UnitStepAlgebra
 
-section FieldTensionAlgebra
+section RingTensionAlgebra
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- Field specialization of $h_q = (q + 1)\hbar_q$ linking `QOU.Core.MassInRing.hQ` and `hbarQ`. -/
-theorem hQ_eq_q_add_one_mul_hbarQ {q : F} (hq : q ≠ 0) :
+/-- `x⁻¹ = y` from `x * y = 1`. -/
+private theorem inverse_eq_of_mul_eq_one' {x y : F} (h : x * y = 1) : Ring.inverse x = y := by
+  have hx : IsUnit x := isUnit_of_mul_eq_one _ _ h
+  calc Ring.inverse x = Ring.inverse x * (x * y) := by rw [h, mul_one]
+    _ = y := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx, one_mul]
+
+/-- Ring form of $h_q = (q + 1)\hbar_q$ linking `QOU.Core.MassInRing.hQ` and `hbarQ`
+(`q` a unit). -/
+theorem hQ_eq_q_add_one_mul_hbarQ {q : F} (hq : IsUnit q) :
     hQ q = (q + 1) * hbarQ q := by
+  have hu := Ring.mul_inverse_cancel q hq
   unfold hQ hbarQ QOU.Core.QStep.stepTwo QOU.Core.QStep.stepBwd
-  field_simp [hq]
-  ring
+  linear_combination hu
 
-/-- Field specialization of $q\,\hbar_q^2 = q + q^{-1} - 2$ for `QOU.Core.MassInRing.hbarQ`. -/
-theorem q_mul_hbarQ_sq_eq_chord {q : F} (hq : q ≠ 0) :
-    q * (hbarQ q) ^ 2 = q + q⁻¹ - 2 := by
+/-- Ring form of $q\,\hbar_q^2 = q + q^{-1} - 2$ for `QOU.Core.MassInRing.hbarQ` (`q` a unit). -/
+theorem q_mul_hbarQ_sq_eq_chord {q : F} (hq : IsUnit q) :
+    q * (hbarQ q) ^ 2 = q + Ring.inverse q - 2 := by
+  have hu := Ring.mul_inverse_cancel q hq
   unfold hbarQ QOU.Core.QStep.stepBwd
-  field_simp [hq]
-  ring
+  linear_combination (Ring.inverse q - 2) * hu
 
-/-- Field specialization of $(u - u^{-1})^2 = u^2 \hbar_{u^2}^2$. -/
-theorem half_step_sq_eq_q_mul_hbarQ_sq {u : F} (hu : u ≠ 0) :
-    (u - u⁻¹) ^ 2 = u ^ 2 * (hbarQ (u ^ 2)) ^ 2 := by
-  have hu2 : u ^ 2 ≠ 0 := pow_ne_zero 2 hu
-  rw [q_mul_hbarQ_sq_eq_chord hu2]
-  field_simp [hu]
-  ring
+/-- Ring form of $(u - u^{-1})^2 = u^2 \hbar_{u^2}^2$ (`u` a unit). -/
+theorem half_step_sq_eq_q_mul_hbarQ_sq {u : F} (hu : IsUnit u) :
+    (u - Ring.inverse u) ^ 2 = u ^ 2 * (hbarQ (u ^ 2)) ^ 2 := by
+  have e := Ring.mul_inverse_cancel u hu
+  unfold hbarQ QOU.Core.QStep.stepBwd
+  rw [← Ring.inverse_pow]
+  generalize Ring.inverse u = w at *
+  linear_combination (-u * w ^ 3 + 2 * u * w - w ^ 2) * e
 
 /-- Proton-to-electron mass functional with an arbitrary subtraction parameter $k_{\mathrm{sub}}$:
 $\mathrm{massProtonWithSub}(q, v, k_{\mathrm{sub}}) = 2\,\mathrm{massMuon}(q, v)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$. -/
-def massProtonWithSub (q v kSub : F) : F :=
+noncomputable def massProtonWithSub (q v kSub : F) : F :=
   2 * massMuon q v * fBor q - kSub
 
 /-- At $k_{\mathrm{sub}} = 12$, `massProtonWithSub` coincides with `QOU.Core.MassInRing.massProton`. -/
@@ -166,7 +173,8 @@ theorem two_mul_muon_residual_mul_fBor_eq_twelve_sub_kReq
   unfold massProton at hp
   linear_combination hp - hreq
 
-/-- Relative proton-pinned muon residual in terms of the subtraction shift $12 - k_{\mathrm{req}}$:
+/-- Relative proton-pinned muon residual in terms of the subtraction shift $12 - k_{\mathrm{req}}$
+(`Ring.inverse`; `2`, `mmuExp`, `F_Bor(q)` units):
 $$
   \frac{\mathrm{massMuon}(q, v) - \mathrm{mmuExp}}{\mathrm{mmuExp}}
   = \frac{12 - k_{\mathrm{req}}}{2\,\mathrm{mmuExp}\,F_{\mathrm{Bor}}(q)}.
@@ -175,16 +183,20 @@ theorem muon_rel_error_eq_twelve_sub_kReq_div
     {q v mpRatio mmuExp kReq : F}
     (hp : massProton q v = mpRatio)
     (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
-    (h2 : (2 : F) ≠ 0)
-    (hmu : mmuExp ≠ 0)
-    (hf : fBor q ≠ 0) :
-    (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q) := by
+    (h2 : IsUnit (2 : F))
+    (hmu : IsUnit mmuExp)
+    (hf : IsUnit (fBor q)) :
+    (massMuon q v - mmuExp) * Ring.inverse mmuExp =
+      (12 - kReq) * Ring.inverse (2 * mmuExp * fBor q) := by
   have hdiff := two_mul_muon_residual_mul_fBor_eq_twelve_sub_kReq hp hreq
-  have h2mu : 2 * mmuExp * fBor q ≠ 0 := mul_ne_zero (mul_ne_zero h2 hmu) hf
-  rw [div_eq_div_iff hmu h2mu]
-  linear_combination hdiff * mmuExp
+  have hD : IsUnit (2 * mmuExp * fBor q) := (h2.mul hmu).mul hf
+  have e1 := Ring.mul_inverse_cancel _ hmu
+  have e2 := Ring.mul_inverse_cancel _ hD
+  linear_combination Ring.inverse (2 * mmuExp * fBor q) * hdiff -
+    (massMuon q v - mmuExp) * Ring.inverse mmuExp * e2 +
+    (massMuon q v - mmuExp) * 2 * fBor q * Ring.inverse (2 * mmuExp * fBor q) * e1
 
-end FieldTensionAlgebra
+end RingTensionAlgebra
 
 /-! ### §2. All-Orders Formal Power Series & Cleared-Denominator `[CommRing R]` $\widehat{A}(\ln q)^2$ Split -/
 
@@ -588,68 +600,74 @@ end SiteVsBondFactorTwo
 
 section H3PlancherelCandidates
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- Trivial-representation $(3)$ generic-degree Plancherel weight in asymmetric Iwahori–Hecke $H_3(q)$
-($(T_i - q)(T_i + 1) = 0$): $P_{(3)}^{\mathrm{Iw}}(q) = \frac{1}{(1 + q)(1 + q + q^2)}$. -/
-def plancherelTrivIwahori (q : F) : F :=
-  1 / ((1 + q) * (1 + q + q ^ 2))
+($(T_i - q)(T_i + 1) = 0$): $P_{(3)}^{\mathrm{Iw}}(q) = \frac{1}{(1 + q)(1 + q + q^2)}$
+(`Ring.inverse`). -/
+noncomputable def plancherelTrivIwahori (q : F) : F :=
+  Ring.inverse ((1 + q) * (1 + q + q ^ 2))
 
 /-- Standard-representation $(2, 1)$ generic-degree Plancherel weight per dimension in $H_3(q)$:
 $P_{(2,1)}^{\mathrm{Iw}}(q) = \frac{q}{1 + q + q^2}$ (with multiplicity $f^{(2,1)} = 2$). -/
-def plancherelStdIwahori (q : F) : F :=
-  q / (1 + q + q ^ 2)
+noncomputable def plancherelStdIwahori (q : F) : F :=
+  q * Ring.inverse (1 + q + q ^ 2)
 
 /-- Sign-representation $(1^3)$ generic-degree Plancherel weight in asymmetric Iwahori–Hecke $H_3(q)$:
 $P_{(1^3)}^{\mathrm{Iw}}(q) = \frac{q^3}{(1 + q)(1 + q + q^2)}$. -/
-def plancherelSignIwahori (q : F) : F :=
-  q ^ 3 / ((1 + q) * (1 + q + q ^ 2))
+noncomputable def plancherelSignIwahori (q : F) : F :=
+  q ^ 3 * Ring.inverse ((1 + q) * (1 + q + q ^ 2))
 
 /-- Sign-representation Plancherel weight in the quadratic Hecke convention $(T_i - q)(T_i + q^{-1}) = 0$
 (obtained by $q \mapsto q^2$): $P_{(1^3)}^{\mathrm{quad}}(q) = \frac{q^6}{(1 + q^2)(1 + q^2 + q^4)}$. -/
-def plancherelSignQuadratic (q : F) : F :=
-  q ^ 6 / ((1 + q ^ 2) * (1 + q ^ 2 + q ^ 4))
+noncomputable def plancherelSignQuadratic (q : F) : F :=
+  q ^ 6 * Ring.inverse ((1 + q ^ 2) * (1 + q ^ 2 + q ^ 4))
 
 /-- Balanced reciprocal $q$-factorial weight $1 / [3]_q!$ using `QOU.Core.MassInRing.qFact3`. -/
-def plancherelSignBalanced (q : F) : F :=
-  1 / qFact3 q
+noncomputable def plancherelSignBalanced (q : F) : F :=
+  Ring.inverse (qFact3 q)
 
 /-- **Exact $H_3(q)$ Iwahori–Hecke Plancherel partition of unity:**
-Whenever $(1 + q)(1 + q + q^2) \neq 0$,
+Whenever $1 + q$ and $1 + q + q^2$ are units,
 $$
   P_{(3)}^{\mathrm{Iw}}(q) + 2\,P_{(2,1)}^{\mathrm{Iw}}(q) + P_{(1^3)}^{\mathrm{Iw}}(q) = 1.
 $$ -/
 theorem h3_iwahori_plancherel_sum_eq_one {q : F}
-    (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0) :
+    (h1 : IsUnit (1 + q)) (h2 : IsUnit (1 + q + q ^ 2)) :
     plancherelTrivIwahori q + 2 * plancherelStdIwahori q + plancherelSignIwahori q = 1 := by
   unfold plancherelTrivIwahori plancherelStdIwahori plancherelSignIwahori
-  field_simp [h1, h2]
-  ring
+  rw [Ring.mul_inverse_rev]
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have eE := Ring.mul_inverse_cancel _ h2
+  linear_combination Ring.inverse (1 + q + q ^ 2) * (1 - q + q ^ 2) * e1 + eE
 
 /-- **Bar-inversion duality of the $1$-dimensional $H_3(q)$ Plancherel weights:**
 Under $q \mapsto q^{-1}$, the sign weight $P_{(1^3)}^{\mathrm{Iw}}$ transforms into the trivial
-weight $P_{(3)}^{\mathrm{Iw}}$: $P_{(1^3)}^{\mathrm{Iw}}(q^{-1}) = P_{(3)}^{\mathrm{Iw}}(q)$. -/
-theorem plancherelSignIwahori_inv_eq_triv {q : F}
-    (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0) :
-    plancherelSignIwahori q⁻¹ = plancherelTrivIwahori q := by
+weight $P_{(3)}^{\mathrm{Iw}}$: $P_{(1^3)}^{\mathrm{Iw}}(q^{-1}) = P_{(3)}^{\mathrm{Iw}}(q)$
+(`q` a unit). -/
+theorem plancherelSignIwahori_inv_eq_triv {q : F} (hq : IsUnit q) :
+    plancherelSignIwahori (Ring.inverse q) = plancherelTrivIwahori q := by
   unfold plancherelSignIwahori plancherelTrivIwahori
-  have ha : (q⁻¹) ^ 3 = 1 / q ^ 3 := by field_simp [hq]
-  have hb : 1 + q⁻¹ = (1 + q) / q := by field_simp [hq]; ring
-  have hc : 1 + q⁻¹ + (q⁻¹) ^ 2 = (1 + q + q ^ 2) / q ^ 2 := by field_simp [hq]; ring
-  rw [ha, hc, hb]
-  field_simp [hq, h1, h2]
+  have hu := Ring.mul_inverse_cancel q hq
+  generalize hw : Ring.inverse q = w at hu
+  have e : (1 + w) * (1 + w + w ^ 2) = w ^ 3 * ((1 + q) * (1 + q + q ^ 2)) := by
+    linear_combination (-q ^ 2 * w ^ 2 - 2 * q * w ^ 2 - q * w - 2 * w ^ 2 - 2 * w - 1) * hu
+  have hw3 : Ring.inverse (w ^ 3) = q ^ 3 :=
+    inverse_eq_of_mul_eq_one' (by linear_combination (q ^ 2 * w ^ 2 + q * w + 1) * hu)
+  rw [e, Ring.mul_inverse_rev, hw3]
+  linear_combination (q ^ 2 * w ^ 2 + q * w + 1) * Ring.inverse ((1 + q) * (1 + q + q ^ 2)) * hu
 
-/-- At the classical symmetric-group specialization $q = 1$ (with $6 \neq 0$ in $F$), all four
-sign-sector Plancherel weights coincide with $1 / |S_3| = 1 / 6$. -/
-theorem plancherelSign_candidates_at_one (_h2 : (2 : F) ≠ 0) (_h3 : (3 : F) ≠ 0) :
-    plancherelSignIwahori (1 : F) = 1 / 6 ∧
-    plancherelSignQuadratic (1 : F) = 1 / 6 ∧
-    plancherelSignBalanced (1 : F) = 1 / 6 ∧
-    plancherelTrivIwahori (1 : F) = 1 / 6 := by
+/-- At the classical symmetric-group specialization $q = 1$, all four sign-sector Plancherel
+weights coincide with $1 / |S_3| = 1 / 6$ (`Ring.inverse 6`). -/
+theorem plancherelSign_candidates_at_one :
+    plancherelSignIwahori (1 : F) = Ring.inverse 6 ∧
+    plancherelSignQuadratic (1 : F) = Ring.inverse 6 ∧
+    plancherelSignBalanced (1 : F) = Ring.inverse 6 ∧
+    plancherelTrivIwahori (1 : F) = Ring.inverse 6 := by
   unfold plancherelSignIwahori plancherelSignQuadratic plancherelSignBalanced
     plancherelTrivIwahori qFact3
-  simp only [inv_one]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> { congr 1 <;> ring }
+  simp only [Ring.inverse_one]
+  norm_num
 
 end H3PlancherelCandidates
 
@@ -657,7 +675,7 @@ section BundledPropositionBridge
 
 /-- Bundled constructive statement for `prop:proton-muon-stokes-ahat-and-factor-two`:
 1. Step-carrier factorization $q\,(1 - q^{-1})^2 = q + q^{-1} - 2$ over any `[CommRing R]` and
-   proton–muon subtraction residual identity over any `[Field F]`.
+   proton–muon subtraction residual identity over any `[CommRing F]` (units in place of nonzero).
 2. All-orders formal series identity $(q(X)\,\hbar_q(X)^2)\,\widehat{A}(X)^2 = X^2$ in `PowerSeries ℚ`
    together with low-order Bernoulli coefficients $-(1/12), 1/240, -(1/6048)$.
 3. Exact finite-graph site-versus-bond factor-$2$ handshaking $\sum_{u,v} w(u,v) = 2\sum_{u<v} w(u,v)$
@@ -667,27 +685,28 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
     {R : Type*} [CommRing R] (qU : Rˣ)
     {V : Type*} [Fintype V] [LinearOrder V] (w : V → V → R)
     (hloop : ∀ v : V, w v v = 0) (hsym : ∀ u v : V, w u v = w v u)
-    {F : Type*} [Field F] {q v mpRatio mmuExp kReq : F}
-    (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0)
+    {F : Type*} [CommRing F] {q v mpRatio mmuExp kReq : F}
+    (hq : IsUnit q) (h1 : IsUnit (1 + q)) (h2 : IsUnit (1 + q + q ^ 2))
     (hp : massProton q v = mpRatio)
     (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
-    (h2f : (2 : F) ≠ 0) (hmu : mmuExp ≠ 0) (hf : fBor q ≠ 0) :
+    (h2f : IsUnit (2 : F)) (hmu : IsUnit mmuExp) (hf : IsUnit (fBor q)) :
     ((qU : R) * (hbarQUnit qU) ^ 2 = symmChordUnit qU ∧
-      (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q)) ∧
+      (massMuon q v - mmuExp) * Ring.inverse mmuExp =
+        (12 - kReq) * Ring.inverse (2 * mmuExp * fBor q)) ∧
     ((qSeries * hbarQSeries ^ 2) * ahatSqSeries = PowerSeries.X ^ 2 ∧
       PowerSeries.coeff 2 ahatSqSeries = -(1 / 12) ∧
       PowerSeries.coeff 4 ahatSqSeries = 1 / 240 ∧
       PowerSeries.coeff 6 ahatSqSeries = -(1 / 6048)) ∧
     siteIncidentSum w = 2 * unorderedBondSum w ∧
     (plancherelTrivIwahori q + 2 * plancherelStdIwahori q + plancherelSignIwahori q = 1 ∧
-      plancherelSignIwahori q⁻¹ = plancherelTrivIwahori q) := by
+      plancherelSignIwahori (Ring.inverse q) = plancherelTrivIwahori q) := by
   rcases coeff_ahatSqSeries_low with ⟨_, _, hc2, _, hc4, _, hc6⟩
   exact ⟨⟨q_mul_hbarQUnit_sq_eq_symmChordUnit qU,
       muon_rel_error_eq_twelve_sub_kReq_div hp hreq h2f hmu hf⟩,
     ⟨q_mul_hbarQ_sq_mul_ahatSqSeries_eq_X_sq, hc2, hc4, hc6⟩,
     siteIncidentSum_eq_two_mul_unorderedBondSum w hloop hsym,
     ⟨h3_iwahori_plancherel_sum_eq_one h1 h2,
-      plancherelSignIwahori_inv_eq_triv hq h1 h2⟩⟩
+      plancherelSignIwahori_inv_eq_triv hq⟩⟩
 
 end BundledPropositionBridge
 

@@ -88,7 +88,7 @@ namespace QOU.BraidKnot.HeckeMurphy
 open QOU.Hecke.TwBasis
 open QOU.Hecke.IwahoriHecke (σ)
 
-variable (K : Type*) [Field K] (q : K) (n : ℕ)
+variable (K : Type*) [CommRing K] (q : K) (n : ℕ)
 
 /-- The adjacent transposition `s_i`, as a permutation of `Fin (n+1)`.
 
