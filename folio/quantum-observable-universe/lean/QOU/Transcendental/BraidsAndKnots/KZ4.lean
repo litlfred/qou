@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.KZComplex
+import QOU.BraidsAndKnots.KZResidues
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
@@ -26,66 +27,18 @@ commutes with `P` and `Q`.  Consecutive charts agree at the corners
 
 -- Ref: [drinfeld1990] Leningrad Math. J. 1 (1990) 1419–1457, §2
 -- Ref: [leitner2026] docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md §2 Step 1
+
+The residues `Res`, the pure-braid relations `Res.Rel` and the corner commutations `Rel.c1` …
+`Rel.c5` hold in any ring; they live in `QOU/BraidsAndKnots/KZResidues.lean` (bean `qou-tnz5`).
 -/
 namespace QOU.KZ.KZ4
 open Set
 
 variable {R : Type*} [NormedRing R]
 
-/-- The five residues of the four-point KZ system with poles at `0, x, y, 1`. -/
-structure Res (R : Type*) where
-  t12 : R
-  t13 : R
-  t23 : R
-  t24 : R
-  t34 : R
-
 namespace Res
 
-variable (t : Res R)
-
-/-- `T₁₂₃ = t₁₂ + t₁₃ + t₂₃`. -/
-def T123 : R := t.t12 + t.t13 + t.t23
-
-/-- `T₂₃₄ = t₂₃ + t₂₄ + t₃₄`. -/
-def T234 : R := t.t23 + t.t24 + t.t34
-
-/-- The infinitesimal pure-braid relations needed for flatness. -/
-structure Rel : Prop where
-  r1 : Commute t.t12 t.t34
-  r2 : Commute t.t13 t.t24
-  r3 : Commute t.t12 (t.t13 + t.t23)
-  r4 : Commute t.t23 (t.t12 + t.t13)
-  r5 : Commute t.t23 (t.t24 + t.t34)
-  r6 : Commute t.t24 (t.t23 + t.t34)
-
-variable {t}
-
-theorem Rel.c1 (h : t.Rel) : Commute t.t12 t.T123 := by
-  unfold T123; rw [add_assoc]; exact (Commute.refl _).add_right h.r3
-
-theorem Rel.c2 (h : t.Rel) : Commute t.T123 t.t23 := by
-  unfold T123; exact h.r4.symm.add_left (Commute.refl _)
-
-theorem Rel.c3 (h : t.Rel) : Commute t.t23 t.T234 := by
-  unfold T234; rw [add_assoc]; exact (Commute.refl _).add_right h.r5
-
-theorem Rel.c4 (h : t.Rel) : Commute t.T234 t.t34 := by
-  have h5 := h.r5.eq
-  have h6 := h.r6.eq
-  simp only [mul_add, add_mul] at h5 h6
-  unfold T234 Commute SemiconjBy
-  simp only [mul_add, add_mul]
-  calc t.t23 * t.t34 + t.t24 * t.t34 + t.t34 * t.t34
-      = (t.t23 * t.t24 + t.t23 * t.t34) + (t.t24 * t.t23 + t.t24 * t.t34)
-          - t.t23 * t.t24 - t.t24 * t.t23 + t.t34 * t.t34 := by abel
-    _ = (t.t24 * t.t23 + t.t34 * t.t23) + (t.t23 * t.t24 + t.t34 * t.t24)
-          - t.t23 * t.t24 - t.t24 * t.t23 + t.t34 * t.t34 := by rw [h5, h6]
-    _ = _ := by abel
-
-theorem Rel.c5 (h : t.Rel) : Commute t.t34 t.t12 := h.r1.symm
-
-variable [NormedAlgebra ℂ R] (t)
+variable [NormedAlgebra ℂ R] (t : Res R)
 
 /-- `Ω_x(x, y) = t₁₂/x + t₂₃/(x−y) + t₂₄/(x−1)`. -/
 noncomputable def Ωx (p : ℝ × ℝ) : R :=

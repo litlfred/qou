@@ -52,7 +52,7 @@ is not cosmetic: `A[r]` carries its bounds proof, so `rw` finds no syntactic
 occurrence and silently fails to fire. Recorded because the failure looks like a
 missing lemma and is not one.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebDeltaRule

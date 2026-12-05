@@ -87,6 +87,9 @@ def _solve_q_proton_f64(mp_me, vol, iters=80):
     for q, with |tr_M(β_Bor)| = (4+h²−3h⁴−h⁶)/(h²+4). Self-contained
     (closed-form tr_M ⇒ no Hecke machinery).
 
+    FITTED INPUT: the offset 12 is fitted, not derived (owner ruling
+    2026-12-04, "Label as fitted; derive later"; bean qou-694w).
+
     NO fitted dressing: the multiplicative `habiro_ratio` tower
     (1+46u⁴)(1+4u⁵)(1−29u⁶) briefly lived here (introduced 592eade9,
     PR #3235) and was STRIPPED per the owner ruling of 2026-07-03 —
@@ -102,7 +105,7 @@ def _solve_q_proton_f64(mp_me, vol, iters=80):
         hbar2 = hbar_q ** 2
         trM = abs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
         qf3 = (q**2 + 1 + q**-2) * (q + 1.0 / q)
-        w = 2 * vol / hbar2 * (trM * qf3 / q**3) - 12
+        w = 2 * vol / hbar2 * (trM * qf3 / q**3) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
         if _SHADOW_DERIVED_WE:
             w = w / (3 + 4 * q**2 * (q**2 - 1) / ((q**4 + 1) * (q**2 + 1)))
         return w

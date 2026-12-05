@@ -36,6 +36,9 @@
   }
  },
  "rust": {
+  "crates/qou-named-inputs/build.rs": {
+   "*": "code generator for computations/named_inputs.json; emits the table digit strings, computes nothing"
+  },
   "crates/qou-values/src/main.rs": {
    "truncation": "trunc_str shortens strings for a CLI table; computes nothing"
   },

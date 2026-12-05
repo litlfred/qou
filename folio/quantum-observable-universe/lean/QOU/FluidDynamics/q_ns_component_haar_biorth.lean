@@ -245,13 +245,13 @@ include hq
 
 theorem haar_ibp_plus (x z : OqSU2 K q) :
     haarState q (x * fieldPlus q z) = -haarState q (fieldPlus q x * tw z) := by
-  have h := haarState_fieldPlus_eq_zero q hq (x * z)
+  have h := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (x * z)
   rw [fieldPlus_mul', map_add] at h
   linear_combination h
 
 theorem haar_ibp_minus (x z : OqSU2 K q) :
     haarState q (x * fieldMinus q z) = -haarState q (fieldMinus q x * tw z) := by
-  have h := haarState_fieldMinus_eq_zero q hq (x * z)
+  have h := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (x * z)
   rw [fieldMinus_mul', map_add] at h
   linear_combination h
 
