@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Period functions and cotangent sums",
+    "date": "2013",
+    "publisher": "Algebra & Number Theory",
+    "version": "arXiv v2",
+    "document_number": "arXiv:1111.0931"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/1111.0931v2.pdf",
+    "sha256": "ee472e78ff606211e83c236f5fe9ce6980969df6fc52da9959216e9b9cd260b1",
+    "bytes": 1402024,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/1111.0931v2.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/1111.0931"
+    }
+  ]
+}

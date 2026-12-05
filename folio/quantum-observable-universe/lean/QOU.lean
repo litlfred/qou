@@ -102,6 +102,57 @@ import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Core.LawvereCut
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.Core.CutApply
+import QOU.Core.OddModulus
+import QOU.Core.TrigStep
+import QOU.Core.ArchimedeanStep
+import QOU.Core.MatrixPolynomialConj
+import QOU.Core.EuclideanSqrt
+import QOU.Core.HeckeBlockHoefsmitOrth42
+import QOU.Core.HeckeBlockTLHecke32
+import QOU.Core.HeckeBlockTLHecke33
+import QOU.Core.HeckeBlockTLHecke41
+import QOU.Core.HeckeBlockTLHecke51
+import QOU.Core.HeckeBlockBondCubicY311
+import QOU.Core.HeckeBlockBondCubicY2111
+import QOU.Core.HeckeBlockBondCubicY221
+import QOU.Core.HorizontalTranslationGroup
+import QOU.Core.IdealTetrahedronShapeCycle
+import QOU.Transcendental.Realisation.CutRealisation
+import QOU.Transcendental.Realisation.RealSqrt
+import QOU.Core.CuspExcursion
+import QOU.Core.QLiouville
+import QOU.Core.LacunaryRecurrence
+import QOU.Transcendental.Bridges.Liouville.CuspExcursion
+import QOU.Core.ConjectureCutForms
+import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
+import QOU.Core.ExpStep
+import QOU.Transcendental.Bridges.Exponential.Exp
+import QOU.Transcendental.Bridges.Exponential.Trig
+import QOU.Core.OddPowerStep
+import QOU.Transcendental.Bridges.Periods.Log
+import QOU.Transcendental.Bridges.Periods.Arctan
+import QOU.Transcendental.Bridges.Periods.Pi
+import QOU.Core.CutAtlas
+import QOU.Core.ExpAtlas
+import QOU.Core.TowerProfile
+import QOU.Transcendental.Realisation.AgreeRealisation
+import QOU.Core.GammaStep
+import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Core.ConjectureCutForms
+import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
+import QOU.Core.PeriodTranscendenceCuts
+import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
+import QOU.Core.CutArithmetic
+import QOU.Transcendental.Realisation.CutArithmeticRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Core.QStep
@@ -262,6 +313,7 @@ import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.MuonLeptonRelation
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.DeuteronConwaySkeinJet
 import QOU.MassTheory.LevelWeightOrder
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
@@ -320,6 +372,7 @@ import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 -- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+-- infrastructure that closes PI-2 of HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
@@ -344,6 +397,7 @@ import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 -- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+-- HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
@@ -634,6 +688,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.SecondHexagon
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.BraidsAndKnots.HAdicDrinfeld.FormalBridgeA
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.HAdicDrinfeld.ExpTrunc
+import QOU.BraidsAndKnots.HAdicDrinfeld.HeckeRigidity
+import QOU.BraidsAndKnots.HAdicDrinfeld.DrinfeldKohnoThree
 import QOU.BraidsAndKnots.HeckeAlgebra
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 -- `WedderburnConstruction` builds the block-diagonal embedding that
@@ -706,6 +763,7 @@ import QOU.BraidsAndKnots.Drinfeld.Category
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
 import QOU.BraidsAndKnots.Drinfeld.Admissible
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.BraidsAndKnots.Drinfeld.Kron
@@ -716,12 +774,20 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.Drinfeld.Legs
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
+import QOU.BraidsAndKnots.Drinfeld.Casimir
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.LegBlocks
+import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
+import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
@@ -740,6 +806,9 @@ import QOU.BraidsAndKnots.GLnResidues
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.KZ4
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.KZResidues
+import QOU.BraidsAndKnots.BlockResiduesAlgebra
+import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.Transcendental.BraidsAndKnots.KZComplex
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.KZCorner
@@ -760,16 +829,20 @@ import QOU.Transcendental.BraidsAndKnots.KZIntertwine
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.KZPentagon
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
+import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.Transcendental.BraidsAndKnots.ZigZag
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import BraidKnotOctonion.CuspShapeBarParity
@@ -1476,6 +1549,9 @@ import QOU.StandardModel.PathIntegrals
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.MobiusEnergy
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.LiftingDescent.DescendedLevelZeroTelescope
+import QOU.LiftingDescent.DescentByNaturality
+import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.Torsion
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.BringsSurface.BringsSurfaceRoot
@@ -3034,6 +3110,11 @@ import HeckeTemperleyLieb.BallotNumbers
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Nuclear.QDimNormalisation
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.Nuclear.BlockSimilarityInvariants
+import QOU.Nuclear.TwoRowSpinDuality
+import QOU.Nuclear.SpectralDualityTransfer
+import QOU.Nuclear.SpectralDualityTransferThree
+import QOU.Nuclear.TwoRowContentSum
 import QOU.MassTheory.MirrorPairBondScaling
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Nuclear.CubicSaddleDiscriminant
@@ -3970,6 +4051,7 @@ import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.DeuteronDescentSplit
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import BraidKnotOctonion.DepthOneHookClassification
@@ -4154,6 +4236,12 @@ import HeckeTemperleyLieb.MarkovTraceOnHeckeInstances
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.BraidsAndKnots.LengthSpectralSequenceH2Obstruction
+import QOU.BraidsAndKnots.LengthSpectralSequenceH3
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
+import QOU.BraidsAndKnots.LengthSpectralSequenceH3Degree2
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -4196,6 +4284,8 @@ import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.StandardModel.HyperchargeWittClass
+import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.StrandsAreBringEllipticQuotients
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.StandardModel.BringConjugationOnGm
@@ -4344,6 +4434,7 @@ import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.EightfoldWay.MesonLabelEmbeddings
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -5060,6 +5151,9 @@ import QOU.MassTheory.MTower.HalfRatioState
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.MTower.SlotOrigin
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.MTower.SlotBarCovariance
+import QOU.MassTheory.MTower.SlotOrigin
+import QOU.MassTheory.MTower.SlotStatisticTAdic
 import QOU.MassTheory.MTower.SplayDefect
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.MTower.SuqHaar
@@ -5358,6 +5452,9 @@ import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.RacahSchultenGordonProof
+import QOU.MassTheory.RacahSchultenGordonHalf
+import QOU.MassTheory.RacahSchultenGordonBoundary
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Nuclear.QBetaConventionDBarParity
@@ -5386,6 +5483,8 @@ import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.Nuclear.StrandRoutingReductionBound
+import QOU.Nuclear.ReadingThreeTraceFloor
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
@@ -5416,9 +5515,14 @@ import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.LeptonBundleNahmTauR6L
 import QOU.MassTheory.TetrahedronDimerPacking
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.CentreFusionDataProcessing
+import QOU.MassTheory.CouplerChartCancellation

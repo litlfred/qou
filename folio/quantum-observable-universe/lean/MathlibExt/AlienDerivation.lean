@@ -43,7 +43,7 @@ import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Positivity
 
-namespace QOU.Mathlib.AlienDerivation
+namespace AlienDerivation
 
 /-! ### §1  Pointed derivation algebra (the alien derivative is a family of derivations) -/
 
@@ -130,4 +130,4 @@ theorem borelCoeff_compose (a : ℕ → ℝ) (n : ℕ) :
     (a n / (n ! : ℝ)) / (n ! : ℝ) = doubleBorelCoeff a n := by
   rw [doubleBorelCoeff_eq]
 
-end QOU.Mathlib.AlienDerivation
+end AlienDerivation
