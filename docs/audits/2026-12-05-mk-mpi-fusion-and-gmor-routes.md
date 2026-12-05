@@ -59,3 +59,25 @@ Two ways the row could close:
 - an independent derivation of `μ_s/μ_d`.
 
 Both stay open in `qou-mk34`.
+
+## 3. K and π defined from strands (owner tap 2026-12-05, card `cmsg_01CLiYvjTLE97k3bqmy2GDQMNooGEPNTqJbeW95eS7xQAK`)
+
+Probe: `computations/probes/meson_clasp_jones_trace_ratio_probe.py`, which works in
+exact sympy with no floats. K and π are the corpus clasp words
+`β(n₁,n₂) = σ₁^{n₁}σ₂^{−n₂}σ₁σ₂^{−1}` in `H₃(q)`, with labels (3,5) for K and (3,3)
+for π. The mass functional is the convention-D Markov (Jones) trace
+`T = [4]χ_(3) + [2]χ_(2,1)`; convention D kills the `(1³)` block.
+
+- **The trace ratio is not `[3][4]`.** `T_K/T_π` is an exact rational function
+  that tends to 1 at q = 1. It differs from `[3][4]`, and so do its square, its
+  inverse and its inverse square. Each word has `T(1) = 2`, the same for both.
+  This agrees with `claspHecke21_pion_eq_kaon_at_one`: at q = 1 the labels enter
+  only mod 2.
+- **The energy sees the labels additively, but not as 3 and 4.**
+  `U = −q d/dq log T` at q = 1 gives π: 0, K: 4, (3,7): 8 and (5,5): 0. That is
+  −2 × writhe, so it reads the label difference `n₂ − n₁`. The pion energy is 0,
+  so no ratio of energies is defined, and nothing gives 3 and 4.
+
+Verdict: scope-(a). On the clasp words, neither the canonical trace nor its energy
+gives `[3][4]`, so the row stays Selected. A different K/π word, or a mass
+functional that is not a trace, is not excluded.
