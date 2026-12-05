@@ -49,7 +49,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
-| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); missing datum = a positive state on the cabled Hecke algebra at q₀ giving the coupler a share in [0,1] | M1 sibling "Derive the many-body binding coupler" |
+| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
 | U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
 | U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
 | U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
@@ -589,9 +589,21 @@ Findings:
 - Production is unaffected: no production piece contains a stabilisation (witness note
   `stabilisation`), and the scored G-cell numbers are unchanged. But the chart may only be called
   a braid-class (conjugacy) invariant, never a link invariant.
-- qou-jkyz stays open. Lead: a Markov-compatible average, E_Z composed with the tower conditional
+- qou-jkyz: first lead was a Markov-compatible average, E_Z composed with the tower conditional
   expectation E_n : TL_{n+1} → TL_n (E_n(x σ_n) = z x for x ∈ TL_n, Jones 1983), so that a
   stabilised word averages back to z times the original.
+- **Proved (Dec 5, duality-transfer thread, PR #11693, `QOU/Nuclear/SpectralDualityTransfer.lean`,
+  `markov_weights_eq_qdim`, comm ring, sorry-free).** Take a tower trace on the two-row quotients with
+  block weights t n m. Clebsch–Gordan tower consistency (t n (m+1) = t (n+1) (m+2) + t (n+1) m,
+  t n 0 = t (n+1) 1) plus Markov scaling t n m = sⁿ w m with s·[2] = 1 force w m = w 0·[m+1].
+  The Hecke dimensions f^λ run the recursion the other way (the multiplicity swap). So no chart whose
+  denominator uses f^λ-normalised block weights, E_Z included, is Markov-compatible, and the only
+  Markov-compatible weights are the quantum dimensions: the Markov trace itself. On that trace
+  the chart is x = 1. This proves the stabilisation negative above. It also closes the E_Z ∘ E_n lead
+  within the theorem's scope (charts built from a tower trace with block weights): anything that
+  lead produces is Markov-compatible, so it is the Markov trace and gives x = 1. qou-jkyz is
+  therefore a proved no-go, not an open gap. The adopted prime-piece rule (Carl's tap) stays the
+  way the chart is evaluated on links.
 
 ### N20 lead: exclusion vs boson is one more sign of the same kind as N24 and N25
 
@@ -780,3 +792,27 @@ Result: the derived normaliser is the integer d_J (with Markov weights). The Kos
 cable q-hook normalisers are implemented in `computations/qnormaliser.py` as backups
 (`QOU_MTOWER_QNORM=kf|hook`; default `int`), not wired into production. Lean for them: `qint_sub_eq`
 (q-hook = Gaussian difference up to q^m) and `ballot_hook` (d_J(1) = d_J at k = 1).
+
+### M5 for M1: a bounded Brunnian coupler share from the Markov state (Dec 5)
+
+M1 (#11613, `m1_brunnian_weight_probe.py`) found that the Markov expectation of the Brunnian coupler,
+ρ_k = τ(S β)/τ(S), is unbounded and changes sign at q₀ (³H: 0.72, −0.08, 5.6e3, …). It read this as
+the Markov state not being positive at real q₀. This section shows it is not that. The block weights
+[J+1] are positive at every real q > 0. In the path basis (`mtower_fusion_engine._ops`) and in the
+unitary-normalised trivalent basis (the q-6j route), every letter is a symmetric matrix (checked to
+1e-108 at k ≤ 3). So τ(Aᵀ B) is a positive inner product, and the transpose of a word is the
+reversed word. ρ_k only says that β is not a contraction at real q.
+
+The bounded share needs no new datum. It is the squared cosine
+s_k = τ(Sβ)² / (τ(SSᵀ) τ(βᵀβ)), and 0 ≤ s_k ≤ 1 is weighted Cauchy–Schwarz. The Lean is
+`QOU/MassTheory/CouplerShareCauchySchwarz.lean` (`weighted_cauchy_schwarz`, `share_num_sq_le`;
+ordered commutative ring, sorry-free). The symmetric-letter basis is a numerical input and is not
+proved in Lean. Probe: `computations/probes/mtower/m5_coupler_cs_share_probe.py`, which runs on top of
+#11613. K = 3 output:
+
+- ³H: s₁ = 4.06e-3, s₂ = 2.09e-9, s₃ = 5.26e-12
+- ³He: s₁ = 5.62e-3, s₂ = 1.32e-9, s₃ = 2.00e-10
+- No block has a negative norm entry.
+
+Nothing is wired and nothing is adopted. Whether u₃ should use s_k as its mixture weight is M1's
+call, and it needs Carl's tap if it changes a scored row. It must not be chosen by its miss.
