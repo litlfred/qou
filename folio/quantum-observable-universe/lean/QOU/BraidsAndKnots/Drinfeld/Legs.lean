@@ -1,5 +1,5 @@
 import QOU.BraidsAndKnots.Drinfeld.Category
-import QOU.Transcendental.BraidsAndKnots.BlockResidues
+import QOU.BraidsAndKnots.BlockResiduesAlgebra
 
 /-!
 # The diagonal action on legs, and its compatibility with leg permutations
@@ -40,12 +40,12 @@ theorem permL_mul_leafOp (σ : Equiv.Perm L) (i : L) (a : Matrix (Fin 2) (Fin 2)
   ext y x
   rw [Matrix.mul_apply, Matrix.mul_apply,
     Finset.sum_eq_single (y ∘ σ.symm) (fun z _ hz => by
-      simp only [permL, permMat, Matrix.of_apply]
+      simp only [permL, Matrix.of_apply]
       rw [if_neg (fun h => hz (by rw [← h]; funext t; simp)), zero_mul]) (by simp),
     Finset.sum_eq_single (x ∘ σ) (fun z _ hz => by
-      simp only [permL, permMat, Matrix.of_apply]
+      simp only [permL, Matrix.of_apply]
       rw [if_neg (fun h => hz h.symm), mul_zero]) (by simp)]
-  simp only [permL, permMat, leafOp, Matrix.of_apply, Function.comp_apply, Equiv.apply_symm_apply]
+  simp only [permL, leafOp, Matrix.of_apply, Function.comp_apply, Equiv.apply_symm_apply]
   rw [if_pos (show (y ∘ ⇑σ.symm) ∘ ⇑σ = y by funext t; simp), one_mul]
   rw [if_true, mul_one]
   congr 1

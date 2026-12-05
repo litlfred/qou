@@ -208,7 +208,7 @@ three-body Borromean letter binds and this four-body letter does not, at the col
 
 **⁴He by the block route, any number of cables** (`computations/probes/mtower/m1_brunnian_block4_probe.py`, left-comb
 basis ((c₀c₁)_{e₁}c₂)_{e₂}…; each pure generator A_g^± = σ_g^{±2} is built once as an arb_mat on the path basis; output
-`m1_brunnian_block4_probe.4He.K6.out.txt`). It reproduces the direct k = 1 value exactly.
+`m1_brunnian_block4_probe.4He.K5.out.txt`; k = 5 took 59 min). It reproduces the direct k = 1 value exactly.
 
 | k | x(split) | x(+B4-Com) | u₄ cumulative |
 |---|---|---|---|
@@ -216,12 +216,12 @@ basis ((c₀c₁)_{e₁}c₂)_{e₂}…; each pure generator A_g^± = σ_g^{±2}
 | 2 | 0.1578 | 0.2724 | −0.1153 |
 | 3 | 0.3029 | 0.2499 | −0.0917 |
 | 4 | 0.6583 | 0.1329 | +0.0503 |
+| 5 | 0.9087 | 0.0391 | +0.1903 |
 
-The sign flips to binding at k = 4. Tail past k = 4: |Σ_{k>4}| ≤ f(1)Σ_{k>4}τ_k = 0.8231 × 0.4884 = 0.402 (proved). So
-u₄ ∈ [−0.352, 0.452] dimensionless, that is **at most 2.06 MeV** in U-1. B4-Com is Brunnian on four cables, so its whole
+The sign flips to binding at k = 4. Tail past k = 5: |Σ_{k>5}| ≤ f(1)Σ_{k>5}τ_k = 0.8231 × 0.2942 = 0.242 (proved). So
+u₄ ∈ [−0.052, 0.432] dimensionless, that is **at most 1.97 MeV** in U-1 (at k = 4 the bound was 2.06 MeV). B4-Com is Brunnian on four cables, so its whole
 binding is the connected u₄, and AME's u₄ is ≈ 9.24 MeV. **The four-body Brunnian letter therefore cannot carry ⁴He's
-connected four-body binding: it gives at most 22 % of it, whatever the higher colours do.** (k = 4 took 8 min; k = 5 is
-running to tighten the interval.)
+connected four-body binding: it gives at most 21 % of it, whatever the higher colours do.**
 
 **Search for a derived weight of the Brunnian channel (§4 open datum).** Corpus grep (folio, skills, qou-mass, Library) for
 Borromean / Brunnian / L6a4 with weight, amplitude, coefficient. Result: no inter-nucleon Brunnian weight is derived on file.
@@ -242,7 +242,7 @@ So there is one candidate, and it is not a weight. ρ_k at q₀ is 0.720, −0.0
 k = 1..5 (³He alike). It changes sign and grows without bound, because the Markov state on the Hecke algebra at real
 q₀ > 1 is not positive on braid words. **Blocked.** The exact missing datum is a positive state on the cabled Hecke
 algebra at q₀ (or a unitary normalisation of the braid letters) in which the coupler's share is a number in [0, 1]. Nothing
-was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was stopped with the container. The k = 4 bound stands.
+was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was rerun afterwards (table above).
 
 **The polar (unitary) normalisation** (`computations/probes/mtower/m1_brunnian_unitary_probe.py`, output `.K8.out.txt`).
 At real q₀ each R-letter is diagonal on channels with real eigenvalue ±q^{…}. Its polar part is sign(λ), and the q-6j
@@ -272,6 +272,45 @@ level for k ≥ 4). The weight acts only at k ≤ 3. In U-1 the polar letter giv
 by 1.4× to 3.5×.** No reading is wired, and none is preferred by its miss. The excess comes from f(x(split)) at k ≥ 4,
 where the split nucleus's chart rises to ≈ 0.85 and any coupler drives the coupled chart close to 0. The missing datum is
 therefore sharper: a reason why a three-body letter should not collapse the coupled chart at high colour.
+
+**M5's Cauchy–Schwarz share as the weight** (`computations/probes/mtower/m1_brunnian_share_weight_probe.py`, output
+`.out.txt`). M5 (PR #11701, `QOU/MassTheory/CouplerShareCauchySchwarz.lean`) shows the Markov state is positive at q₀:
+the letters are symmetric and the block weights [J+1] > 0. So the unbounded ρ_k above says only that β is not a
+contraction. M5's bounded share is s_k = τ(Sβ)²/(τ(SSᵀ)τ(βᵀβ)) ∈ [0, 1]. M5's K = 3 values: ³H 4.06e-3, 2.09e-9,
+5.26e-12; ³He 5.62e-3, 1.32e-9, 2.00e-10. With w = s_k in the mixture, u₃ to K = 3 is 3.72e-4 (³H) and 5.10e-4 (³He)
+dimensionless, that is about 2 keV. The full coupler gives 0.43 and 0.37 at the same K. The share is so small that
+s_k·|ρ_k| stays well below 1 through k = 3, so the coupler barely enters. M5's later run gives ³H s_k = 3.5e-19, 7.5e-30, 6.3e-44, 1.6e-61 (k = 4..7)
+and ³He 2.8e-16 (k = 4). s_k falls like q^{−O(k²)}, faster than |ρ_k| grows. Through k = 7, u₃(³H) stays at 3.7214e-4
+(the change from k = 4 on is below 1e-10). So this reading converges to u₃ ≈ 3.7e-4 (³H) and 5.1e-4 (³He), about
+1.7 and 2.3 keV, roughly 1000× below AME. This is recorded, not chosen, and a scored row would need Carl's tap. With
+the earlier readings, the derived readings now bracket AME: the unweighted ones over-bind (1.4–3.8×) and the share one
+nearly removes the binding.
+
+**Why the real coupler drives the coupled chart to ≈ 0** (`computations/probes/mtower/m1_brunnian_channel_anatomy_probe.py`,
+output `.K6.out.txt`, ³H). Write x = (Σμr)²/((Σμ)(Σμr²)) with r_J = t_J/d_J and μ_J = [J+1]d_J. Two effects act together.
+(i) Magnitude: the coupled word's block coefficients r_J grow like q^{O(J²)} on the middle channels (at k = 5, r_21 ≈ 1.9e22
+against ≈ 5e5 for the split), so S₂ = Σμr² rises by 1.3e10, 1.2e21, 6.5e32, 4.0e45 at k = 3..6. The coupler has writhe 0,
+but its R-eigenvalues ±q^{(c(c+2)−a(a+2)−b(b+2))/4} do not cancel channel by channel once the q-6j recoupling mixes
+them. (ii) Sign: the r_J alternate in sign across J, and Σμr keeps only 4–7 % of Σ|μr| (k ≥ 3). Together these give
+x ≈ 1e-3 to 4e-4.
+With the polar coupler (|λ| set to 1, recoupling kept), (i) is gone: S₂ falls to 0.09–0.99 of the split's, and only the
+sign cancellation is left (Σμr keeps 20–100 % of Σ|μr|). The coupled chart stays at 0.25, 0.15, 0.12, 0.017, 0.18, 0.09
+for k = 1..6 and does not collapse. So **the collapse to 0 is the non-unitary size of the R-matrix at real q₀**, not
+the three-body topology. The over-binding that remains with the polar letter (2.5–2.9 MeV against 1.81) comes from the
+split nucleus's chart rising to ≈ 0.85 at k ≥ 5, while any scrambling coupler holds the coupled chart near 0.1–0.2.
+
+**Lean (`QOU/MassTheory/CouplerChartCancellation.lean`, sorry-free, axioms propext / Classical.choice / Quot.sound,
+over an ordered commutative ring).** Statements in words:
+- `chart_le_cancel_sq`: for weights μ_J ≥ 0, if |Σ μ_J r_J| ≤ c · Σ μ_J |r_J| (c is the cancellation ratio), then
+  (Σ μ r)² ≤ c² (Σ μ)(Σ μ r²). In chart terms the centre chart is at most c². Check against the probe: the real coupler's
+  c = 0.0659, 0.0562, 0.0464, 0.0406 (k = 3..6) give c² = 4.3e-3, 3.2e-3, 2.2e-3, 1.6e-3, above the observed x = 9.8e-4,
+  8.8e-4, 6.0e-4, 4.3e-4. The polar coupler at k = 4 has c = 0.196, c² = 0.038 ≥ x = 0.017.
+- `abs_trace_le_card`: an orthogonal block (Uᵀ U = 1) has |tr U| ≤ its dimension. `abs_weighted_trace_le`: with
+  block weights w_J ≥ 0, |Σ w_J tr U_J| ≤ Σ w_J dim_J, so an orthogonal coupler's normalised expectation in any positive
+  state lies in [−1, 1]. This is the polar coupler, provided its recoupled letters are orthogonal (checked numerically:
+  ⟨β_u β_u⁻¹⟩ = 1 at every k; the orthogonality of the normalised q-6j matrices at q > 0 is the standard input).
+- `sq_ne_one_of_pow`: a one-channel letter ε qᵉ with ε² = 1, e > 0 and q > 1 has square ≠ 1, so it is not orthogonal.
+  The real coupler's letters are of this form on every channel with nonzero Casimir difference.
 
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
