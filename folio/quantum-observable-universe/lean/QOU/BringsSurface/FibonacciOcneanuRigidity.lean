@@ -26,7 +26,7 @@ rescaling of the trivalent vertex `τ ⊗ τ → τ` by a unit `λ`, which sends
   transformation. This is `H³_DY = 0` for the Fibonacci category, in the gauge-fixed
   coordinates of `FibPentagon`. `pentagon_expand` checks by `ring` that `PentagonTangent` is
   the `t`-coefficient of `PentagonEqs (A + t a) … (E + t e)`.
-* **All orders** (`fib_ocneanu_rigid`): over `K⟦ħ⟧`, every solution of the twelve pentagon
+* **All orders** (`fib_ocneanu_rigid`): over `R⟦ħ⟧` (`R` an integral domain, `5 ≠ 0`), every solution of the twelve pentagon
   equations is a constant Fibonacci solution conjugated by a unit power series `u` acting as
   gauge. So the Fibonacci point is isolated in the space of F-symbols: no formal
   one-parameter family passes through it except gauge orbits.
@@ -34,18 +34,17 @@ rescaling of the trivalent vertex `τ ⊗ τ → τ` by a unit `λ`, which sends
 ## Semion (`k = 1`)
 
 The single F-symbol `κ = F^{sss}_s` satisfies `κ² = 1` (pentagon on `(s,s,s,s)` for a
-normalised 3-cocycle on `ℤ/2`); over `K⟦ħ⟧` with `2 ≠ 0` it is constant
+normalised 3-cocycle on `ℤ/2`); over `R⟦ħ⟧`, `R` a domain with `2 ≠ 0`, it is constant
 (`semion_rigid_powerSeries`). `κ = −1` is the Kazhdan–Wenzl / Frobenius–Schur sign of
 `TLSignTwist` (PR 11641): rigidity says it cannot be turned on continuously, only chosen.
 
-## Frobenius–Perron dimension (`fib_fp_unique`, `qdim3_eq_qIntBal`)
+## Frobenius–Perron dimension (`fib_fp_unique`)
 
 ENO §8: the FP dimension of a simple object is the Perron–Frobenius eigenvalue of its fusion
 matrix. For `τ` the two Galois conjugates of `[3]` have opposite signs in every ordered field,
 and the positive one is the larger and exceeds `1`: that is `FPdim τ` (golden ratio); the
-negative one is Yang–Lee, which is therefore not pseudo-unitary. `qdim3_eq_qIntBal` identifies
-`[3]` here with the Temperley–Lieb level data of `TLFrobeniusPerronDimension`, where the general
-level-`k` FP vector and `[k+1] = 1` are proved; `level_three_simple_current` is `[4] = 1` at
+negative one is Yang–Lee, which is therefore not pseudo-unitary. The Temperley–Lieb level data of `TLFrobeniusPerronDimension` (with `[3] = qIntBal q 3`, `ζ = q²`)
+carry the general level-`k` FP vector and `[k+1] = 1`; `level_three_simple_current` is `[4] = 1` at
 `k = 3`.
 
 ## What this says about the associator tower (Reading, cited)
@@ -63,8 +62,8 @@ a number field: every F-symbol QOU reads off a root-of-unity fusion category is 
 number, which is the categorical reason the transcendental strangler keeps them out of
 `QOU/Transcendental/`.
 
-No empirical value and no analysis enters: every statement is over a field or a power-series
-ring over a field.
+No empirical value and no analysis enters: every statement is over an integral domain (with
+`5 ≠ 0` or `2 ≠ 0`), a power-series ring over one, or an ordered commutative ring.
 -/
 
 namespace QOU.BringsSurface.FibonacciOcneanuRigidity
@@ -87,12 +86,6 @@ structure PentagonEqs {R : Type*} [CommRing R] (A B C D E : R) : Prop where
   e10 : -A * C - C * D * E = 0
   e11 : -B * C - D ^ 3 + D ^ 2 = 0
   e12 : -A * C - C * D ^ 2 + C = 0
-
-/-- Over a field `PentagonEqs` is `FibPentagon`. -/
-theorem pentagonEqs_iff {K : Type*} [Field K] (A B C D E : K) :
-    PentagonEqs A B C D E ↔ FibPentagon A B C D E :=
-  ⟨fun h => ⟨h.e1, h.e2, h.e3, h.e4, h.e5, h.e6, h.e7, h.e8, h.e9, h.e10, h.e11, h.e12⟩,
-   fun h => ⟨h.e1, h.e2, h.e3, h.e4, h.e5, h.e6, h.e7, h.e8, h.e9, h.e10, h.e11, h.e12⟩⟩
 
 /-- Ring homomorphisms carry solutions to solutions. -/
 theorem PentagonEqs.map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
@@ -149,20 +142,49 @@ theorem pentagon_expand {R : Type*} [CommRing R] (A B C D E a b c d e t : R) :
     (-(A + t * a)*(C + t * c) - (C + t * c)*(D + t * d)^2 + (C + t * c)) = (-A*C - C*D^2 + C) + t * (-A*c - 2*C*D*d - C*a - D^2*c + c) + t ^ 2 * (-C*d^2 - 2*D*c*d - a*c - c*d^2*t) := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
 
-section Field
+section Domain
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
-/-- **Davydov–Yetter vanishing for Fibonacci, first order.** At a Fibonacci solution, in
-characteristic `≠ 5`, every first-order deformation has `a = d = e = 0` and is the gauge
-tangent `s · (B, −C)` in the `(b, c)` slots. -/
-theorem fib_tangent_eq_gauge (h5 : (5 : K) ≠ 0) {A B C D E a b c d e : K}
-    (h : FibPentagon A B C D E) (ht : PentagonTangent A B C D E a b c d e) :
-    a = 0 ∧ d = 0 ∧ e = 0 ∧ ∃ s : K, b = s * B ∧ c = -(s * C) := by
-  obtain ⟨hE, hA, hD, hBC⟩ := (fib_pentagon_iff A B C D E).mp h
+/-- **The pentagon solutions over an integral domain**: `E = 1`, `A² + A = 1`, `D = −A`,
+`B C = A` (`DegreeFiveForcing.fib_pentagon_iff`, applied in the fraction field). -/
+theorem fib_reduce {A B C D E : R} (h : PentagonEqs A B C D E) :
+    E = 1 ∧ A ^ 2 + A = 1 ∧ D = -A ∧ B * C = A := by
+  let L := FractionRing R
+  have hinj : Function.Injective (algebraMap R L) := IsFractionRing.injective _ _
+  have hm := h.map (algebraMap R L)
+  obtain ⟨hE, hA, hD, hBC⟩ := (fib_pentagon_iff _ _ _ _ _).mp
+    ⟨hm.e1, hm.e2, hm.e3, hm.e4, hm.e5, hm.e6, hm.e7, hm.e8, hm.e9, hm.e10, hm.e11, hm.e12⟩
+  refine ⟨hinj (by rw [hE, map_one]), hinj (by rw [map_add, map_pow, hA, map_one]),
+    hinj (by rw [hD, map_neg]), hinj (by rw [map_mul, hBC])⟩
+
+omit [IsDomain R] in
+/-- Conversely `(a, b, c, −a, 1)` with `a² + a = 1`, `b c = a` solves the twelve equations. -/
+theorem pentagonEqs_of {a b c : R} (ha : a ^ 2 + a = 1) (hbc : b * c = a) :
+    PentagonEqs a b c (-a) 1 := by
+  constructor
+  · linear_combination -hbc
+  · linear_combination -b * ha
+  · linear_combination a * hbc
+  · ring
+  · linear_combination -hbc - ha
+  · ring
+  · linear_combination hbc
+  · ring
+  · linear_combination -hbc - ha
+  · ring
+  · linear_combination -hbc + a * ha
+  · linear_combination -c * ha
+
+/-- **Davydov–Yetter vanishing for Fibonacci, first order.** At a Fibonacci solution, with
+`5 ≠ 0`, every first-order deformation has `a = d = e = 0` and `B c + C b = 0`: it is the gauge
+tangent `s · (B, −C)` (with `s = b / B` in the fraction field). -/
+theorem fib_tangent_eq_gauge (h5 : (5 : R) ≠ 0) {A B C D E a b c d e : R}
+    (h : PentagonEqs A B C D E) (ht : PentagonTangent A B C D E a b c d e) :
+    a = 0 ∧ d = 0 ∧ e = 0 ∧ B * c + C * b = 0 := by
+  obtain ⟨hE, hA, hD, hBC⟩ := fib_reduce h
   subst hE hD
   have hA0 : A ≠ 0 := by rintro rfl; norm_num at hA
-  have hB0 : B ≠ 0 := by rintro rfl; apply hA0; rw [← hBC]; ring
   have hC0 : C ≠ 0 := by rintro rfl; apply hA0; rw [← hBC]; ring
   have h2A : 2 * A + 1 ≠ 0 := by
     intro h0; apply h5; linear_combination (2 * A + 1) * h0 - 4 * hA
@@ -178,13 +200,12 @@ theorem fib_tangent_eq_gauge (h5 : (5 : K) ≠ 0) {A B C D E a b c d e : K}
   have hd : d = 0 := by
     have : A * d = 0 := by linear_combination -ht.l3 + A * hg - d * hBC
     exact (mul_eq_zero.mp this).resolve_left hA0
-  refine ⟨rfl, hd, rfl, b / B, by field_simp, ?_⟩
-  field_simp
-  linear_combination hg
+  exact ⟨rfl, hd, rfl, hg⟩
 
+omit [IsDomain R] in
 /-- Conversely the gauge direction `(0, s B, −s C, 0, 0)` solves the linearised equations at any
 solution. Together with `fib_tangent_eq_gauge`: tangent space = gauge orbit tangent. -/
-theorem fib_gauge_tangent {A B C D E : K} (h : FibPentagon A B C D E) (s : K) :
+theorem fib_gauge_tangent {A B C D E : R} (h : PentagonEqs A B C D E) (s : R) :
     PentagonTangent A B C D E 0 (s * B) (-(s * C)) 0 0 := by
   constructor
   · ring
@@ -200,62 +221,71 @@ theorem fib_gauge_tangent {A B C D E : K} (h : FibPentagon A B C D E) (s : K) :
   · ring
   · linear_combination -s * h.e12
 
-/-! ## All orders: every formal deformation is a gauge orbit -/
+/-- **Golden rigidity over a domain**: if `5 ≠ 0`, a power series with `A² + A = 1` is constant. -/
+theorem golden_rigid (h5 : (5 : R) ≠ 0) (A : PowerSeries R) (hA : A ^ 2 + A = 1) :
+    A = PowerSeries.C (PowerSeries.constantCoeff A) := by
+  set a := PowerSeries.constantCoeff A with ha_def
+  have ha : a ^ 2 + a = 1 := by
+    have := congrArg PowerSeries.constantCoeff hA
+    simpa using this
+  have hfac : (A - PowerSeries.C a) * (A + PowerSeries.C a + 1) = 0 := by
+    have e : (A - PowerSeries.C a) * (A + PowerSeries.C a + 1) =
+        (A ^ 2 + A) - PowerSeries.C (a ^ 2 + a) := by simp only [map_add, map_pow]; ring
+    rw [e, hA, ha, map_one, sub_self]
+  have hne : A + PowerSeries.C a + 1 ≠ 0 := by
+    intro h0
+    have := congrArg PowerSeries.constantCoeff h0
+    simp only [map_add, PowerSeries.constantCoeff_C, map_one, map_zero, ← ha_def] at this
+    apply h5
+    linear_combination (2 * a + 1) * this - 4 * ha
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_right hne)
 
-open PowerSeries in
-/-- **Ocneanu rigidity for Fibonacci, all orders.** In characteristic `≠ 5`, any solution of the
-twelve pentagon equations over `K⟦ħ⟧` is a constant solution `(a, b, c, −a, 1)` of
-`FibPentagon` up to the gauge `B ↦ u B`, `C ↦ u⁻¹ C` by a unit power series `u`. -/
-theorem fib_ocneanu_rigid (h5 : (5 : K) ≠ 0) {A B C D E : K⟦X⟧}
+/-- **Ocneanu rigidity for Fibonacci, all orders.** If `5 ≠ 0`, any solution of the twelve
+pentagon equations over `R⟦ħ⟧` is a constant solution `(a, b, c, −a, 1)` up to the gauge
+`B ↦ u B`, `C ↦ u⁻¹ C` by a unit power series `u`. -/
+theorem fib_ocneanu_rigid (h5 : (5 : R) ≠ 0) {A B C D E : PowerSeries R}
     (h : PentagonEqs A B C D E) :
-    ∃ (u : (K⟦X⟧)ˣ) (a b c : K), FibPentagon a b c (-a) 1 ∧
+    ∃ (u : (PowerSeries R)ˣ) (a b c : R), PentagonEqs a b c (-a) 1 ∧
       A = PowerSeries.C a ∧ B = u * PowerSeries.C b ∧ C = ↑u⁻¹ * PowerSeries.C c ∧
       D = PowerSeries.C (-a) ∧ E = 1 := by
-  let L := FractionRing K⟦X⟧
-  have hinj : Function.Injective (algebraMap K⟦X⟧ L) := IsFractionRing.injective _ _
-  obtain ⟨hE, hA, hD, hBC⟩ := (fib_pentagon_iff _ _ _ _ _).mp
-    ((pentagonEqs_iff _ _ _ _ _).mp (h.map (algebraMap K⟦X⟧ L)))
-  have hE' : E = 1 := hinj (by rw [hE, map_one])
-  have hA' : A ^ 2 + A = 1 := hinj (by rw [map_add, map_pow, hA, map_one])
-  have hD' : D = -A := hinj (by rw [hD, map_neg])
-  have hBC' : B * C = A := hinj (by rw [map_mul, hBC])
-  have hAc : A = PowerSeries.C (constantCoeff A) := fib_rigid_powerSeries h5 A hA'
-  set a := constantCoeff A with ha_def
-  set b := constantCoeff B with hb_def
-  set c := constantCoeff C with hc_def
+  obtain ⟨hE', hA', hD', hBC'⟩ := fib_reduce h
+  have hAc := golden_rigid h5 A hA'
+  set a := PowerSeries.constantCoeff A with ha_def
+  set b := PowerSeries.constantCoeff B with hb_def
+  set c := PowerSeries.constantCoeff C with hc_def
   have ha : a ^ 2 + a = 1 := by
-    have := congrArg constantCoeff hA'
-    simpa [map_add, map_pow] using this
-  have hbc : b * c = a := by
-    have := congrArg constantCoeff hBC'
+    have := congrArg PowerSeries.constantCoeff hA'
     simpa using this
-  have ha0 : a ≠ 0 := by rintro h0; rw [h0] at ha; norm_num at ha
-  have hb0 : b ≠ 0 := by rintro h0; apply ha0; rw [← hbc, h0, zero_mul]
-  have hu : IsUnit (B * PowerSeries.C b⁻¹) := by
-    rw [PowerSeries.isUnit_iff_constantCoeff, map_mul, constantCoeff_C, ← hb_def,
-      mul_inv_cancel₀ hb0]
+  have hbc : b * c = a := by
+    have := congrArg PowerSeries.constantCoeff hBC'
+    simpa using this
+  have hbu : IsUnit b := isUnit_of_mul_eq_one b (c * (a + 1)) (by
+    linear_combination (a + 1) * hbc + ha)
+  set bi : R := ↑hbu.unit⁻¹ with hbi
+  have hbbi : b * bi = 1 := hbu.mul_val_inv
+  have hu : IsUnit (B * PowerSeries.C bi) := by
+    rw [PowerSeries.isUnit_iff_constantCoeff, map_mul, PowerSeries.constantCoeff_C, ← hb_def,
+      hbbi]
     exact isUnit_one
-  refine ⟨hu.unit, a, b, c, (fib_pentagon_iff _ _ _ _ _).mpr ⟨rfl, ha, rfl, hbc⟩, hAc, ?_, ?_,
+  refine ⟨hu.unit, a, b, c, pentagonEqs_of ha hbc, hAc, ?_, ?_,
     by rw [hD', hAc, map_neg], hE'⟩
-  · rw [IsUnit.unit_spec, mul_assoc, ← map_mul, inv_mul_cancel₀ hb0, map_one, mul_one]
+  · rw [IsUnit.unit_spec, mul_assoc, ← map_mul, mul_comm bi, hbbi, map_one, mul_one]
   · rw [Units.eq_inv_mul_iff_mul_eq, IsUnit.unit_spec, mul_comm B, mul_assoc, hBC', hAc,
       ← map_mul, ← hbc]
     congr 1
-    field_simp
+    linear_combination c * hbbi
 
-/-! ## Semion (`k = 1`) -/
-
-open PowerSeries in
-/-- **Ocneanu rigidity for the semion.** In characteristic `≠ 2`, a power series `κ` with
-`κ² = 1` is constant: the sign `κ = F^{sss}_s = ±1` has no deformation. -/
-theorem semion_rigid_powerSeries (h2 : (2 : K) ≠ 0) (κ : K⟦X⟧) (hκ : κ ^ 2 = 1) :
+/-- **Ocneanu rigidity for the semion.** If `2 ≠ 0`, a power series `κ` with `κ² = 1` is
+constant: the sign `κ = F^{sss}_s = ±1` has no deformation. -/
+theorem semion_rigid_powerSeries (h2 : (2 : R) ≠ 0) (κ : PowerSeries R) (hκ : κ ^ 2 = 1) :
     κ = PowerSeries.C (PowerSeries.constantCoeff κ) := by
   set k0 := PowerSeries.constantCoeff κ with hk0
   have hk : k0 ^ 2 = 1 := by
     have := congrArg PowerSeries.constantCoeff hκ
     simpa using this
   have hfac : (κ - PowerSeries.C k0) * (κ + PowerSeries.C k0) = 0 := by
-    have e : (κ - PowerSeries.C k0) * (κ + PowerSeries.C k0) = κ ^ 2 - PowerSeries.C (k0 ^ 2) := by
+    have e : (κ - PowerSeries.C k0) * (κ + PowerSeries.C k0) =
+        κ ^ 2 - PowerSeries.C (k0 ^ 2) := by
       simp only [map_pow]; ring
     rw [e, hκ, hk, map_one, sub_self]
   have hne : κ + PowerSeries.C k0 ≠ 0 := by
@@ -266,42 +296,27 @@ theorem semion_rigid_powerSeries (h2 : (2 : K) ≠ 0) (κ : K⟦X⟧) (hκ : κ 
     linear_combination k0 * this - 2 * hk
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_right hne)
 
+/-- **Level three, simple current.** At a primitive tenth root `q` (`k = 3`), `[4] = 1`: the
+object `f_3` is invertible, and `f_2 = f_3 ⊗ f_1` (`τ` times the semion). This is the
+factorisation of the `k = 3` quotient into the Fibonacci part and the semion part. -/
+theorem level_three_simple_current {q : Rˣ} (hq : IsPrimitiveRoot q 10) :
+    QOU.HeckeTemperleyLieb.TLRootOfUnity.qIntBal q 4 = 1 :=
+  QOU.HeckeTemperleyLieb.TLFrobeniusPerron.qIntBal_simple_current 3 hq
+
+end Domain
+
 /-! ## Frobenius–Perron dimension of `τ`: the positive Galois conjugate -/
 
-/-- **FP dimension of Fibonacci in an ordered field.** The two Galois conjugates `x, y` of `[3]`
+/-- **FP dimension of Fibonacci in an ordered ring.** The two Galois conjugates `x, y` of `[3]`
 (`qdim3_galois_pair`: `x + y = 1`, `x y = −1`) have opposite signs, and the positive one exceeds
 `1` and the other: it is the Frobenius–Perron dimension (golden ratio); the negative one is the
-Yang–Lee value. Holds in every ordered field, archimedean or not. -/
-theorem fib_fp_unique {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {x y : L}
+Yang–Lee value. Holds in every ordered commutative ring, archimedean or not. -/
+theorem fib_fp_unique {L : Type*} [CommRing L] [LinearOrder L] [IsStrictOrderedRing L] {x y : L}
     (hs : x + y = 1) (hp : x * y = -1) : (0 < x ↔ y < 0) ∧ (0 < x → 1 < x ∧ y < x) := by
   have hy : y = 1 - x := by linear_combination hs
   subst hy
   refine ⟨⟨fun hx => by nlinarith, fun hy => by nlinarith⟩, fun hx => ?_⟩
   have : 1 - x < 0 := by nlinarith
   constructor <;> linarith
-
-/-- `[3]` of `FibonacciAtRootOfUnity` is the balanced quantum integer `[3]` of the
-Temperley–Lieb level data (`qIntBal`), with `ζ = q` there and `q²` here. -/
-theorem qdim3_eq_qIntBal (q : Kˣ) :
-    qdim3 ((q : K) ^ 2) = QOU.HeckeTemperleyLieb.TLRootOfUnity.qIntBal q 3 := by
-  have huv : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
-  have hq : (q : K) ≠ 0 := q.ne_zero
-  have hi : ((q⁻¹ : Kˣ) : K) = (q : K)⁻¹ := by rw [Units.val_inv_eq_inv_val]
-  simp only [qdim3, QOU.HeckeTemperleyLieb.TLRootOfUnity.qIntBal, hi, zpow_natCast,
-    Units.val_pow_eq_pow_val, Nat.cast_ofNat]
-  have h2 : (((q ^ (2 : ℤ)) : Kˣ) : K) = (q : K) ^ 2 := by
-    rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast, Units.val_pow_eq_pow_val]
-  simp only [h2]
-  field_simp
-  ring
-
-/-- **Level three, simple current.** At a primitive tenth root `q` (`k = 3`), `[4] = 1`: the
-object `f_3` is invertible, and `f_2 = f_3 ⊗ f_1` (`τ` times the semion). This is the
-factorisation of the `k = 3` quotient into the Fibonacci part and the semion part. -/
-theorem level_three_simple_current [IsDomain K] {q : Kˣ} (hq : IsPrimitiveRoot q 10) :
-    QOU.HeckeTemperleyLieb.TLRootOfUnity.qIntBal q 4 = 1 :=
-  QOU.HeckeTemperleyLieb.TLFrobeniusPerron.qIntBal_simple_current 3 hq
-
-end Field
 
 end QOU.BringsSurface.FibonacciOcneanuRigidity

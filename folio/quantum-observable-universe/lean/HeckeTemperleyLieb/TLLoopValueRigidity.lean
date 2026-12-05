@@ -78,10 +78,11 @@ theorem derivative_identity : ∀ n : ℕ,
 
 end Poly
 
-section Field
+section Domain
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
+omit [IsDomain K] in
 /-- `U_n(ζ + ζ⁻¹) = [n]`. -/
 theorem eval_U (ζ : Kˣ) : ∀ n : ℕ, (U n : K[X]).eval ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) = qIntBal ζ n
   | 0 => by simp [U]
@@ -90,6 +91,7 @@ theorem eval_U (ζ : Kˣ) : ∀ n : ℕ, (U n : K[X]).eval ((ζ : K) + ((ζ⁻¹
     rw [U_add_two, eval_sub, eval_mul, eval_X, eval_U ζ (n + 1), eval_U ζ n, ← qIntBal_two]
     linear_combination -(qIntBal_fusion ζ n)
 
+omit [IsDomain K] in
 /-- `V_n(ζ + ζ⁻¹) = ζⁿ + ζ⁻ⁿ`. -/
 theorem eval_V (ζ : Kˣ) : ∀ n : ℕ, (V n : K[X]).eval ((ζ : K) + ((ζ⁻¹ : Kˣ) : K)) =
     (ζ : K) ^ n + ((ζ⁻¹ : Kˣ) : K) ^ n
@@ -125,10 +127,10 @@ theorem boundary_derivative_eq_globalDim {ζ : Kˣ} (k : ℕ)
   push_cast at hid
   linear_combination hid
 
-omit [Field K] in
-/-- **A simple root has no formal deformation.** Over a field, if `P(A) = 0` for a power series
+omit [IsDomain K] in
+/-- **A simple root has no formal deformation.** Over an integral domain, if `P(A) = 0` for a power series
 `A` and `P'(A(0)) ≠ 0`, then `A` is the constant `A(0)`. -/
-theorem simple_root_rigid {K : Type*} [Field K] (P : K[X]) (A : PowerSeries K)
+theorem simple_root_rigid {K : Type*} [CommRing K] [IsDomain K] (P : K[X]) (A : PowerSeries K)
     (hA : (P.map PowerSeries.C).eval A = 0)
     (hs : (derivative P).eval (PowerSeries.constantCoeff A) ≠ 0) :
     A = PowerSeries.C (PowerSeries.constantCoeff A) := by
@@ -169,6 +171,6 @@ theorem loopValue_rigid {ζ : Kˣ} (k : ℕ) (hζ : IsPrimitiveRoot ζ (2 * (k +
     rw [h0, boundary_derivative_eq_globalDim k hζ]; exact hdim
   rw [simple_root_rigid _ δ hδ hs, h0]
 
-end Field
+end Domain
 
 end QOU.HeckeTemperleyLieb.TLLoopValueRigidity

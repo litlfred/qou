@@ -7,7 +7,7 @@ def q(v):
     v=sp.Rational(v)
     s=f"{abs(v.p)}" if v.q==1 else f"{abs(v.p)}/{v.q}"
     return ("-" if v<0 else "")+s
-def cq(v): return f"(({q(v)} : ℚ) : K)"
+def cq(v): return f"({q(v)} : ℚ)"
 def tup(t): return "("+", ".join(str(x) for x in t)+")"
 def F(t): return Fv.get(t,0)
 def Fc(t): return cq(F(t))   # F t unfolds to ((Fq t : ℚ) : K); Fq t whnf -> literal (0 default)
@@ -44,8 +44,8 @@ for i,t in enumerate(idx):
     vs=[(j1,j2,j12),(j12,j3,j),(j2,j3,j23),(j1,j23,j)]
     concl.append(f"t {tup(t)} = gauge (xOf t) {tup(t)}")
     rhs=f"{Fc(t)} * (({xexpr(vs[0])}) + ({xexpr(vs[1])}) - ({xexpr(vs[2])}) - ({xexpr(vs[3])}))"
-    comb=" + ".join(f"({q(M[i,c])} : K) * e{c}" for c in range(len(S)) if M[i,c]!=0) or "0"
-    proofs.append(f"  · show t {tup(t)} = {rhs}\n    push_cast\n    linear_combination {comb}")
+    comb=" + ".join(f"({q(M[i,c])} : ℚ) * e{c}" for c in range(len(S)) if M[i,c]!=0) or "0"
+    proofs.append(f"  · show t {tup(t)} = {rhs}\n    linear_combination {comb}")
 open('parts.pkl','wb').write(pickle.dumps(dict(Fq=Fq_lines,adm=adm_lines,x=x_lines,haves="\n".join(haves),
    concl=" ∧\n    ".join(concl),proofs="\n".join(proofs),N=N,nS=len(S))))
 print("ok",len(haves))
