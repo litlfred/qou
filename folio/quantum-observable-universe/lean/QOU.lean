@@ -2028,6 +2028,7 @@ import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ConvolutionFlowParity
 import QOU.Transcendental.BraidKnotOctonion.BringResidueEnergy
 import QOU.MassTheory.DeuteronKappaThreeSixteenthsReconciliation
+import QOU.MassTheory.DeuteronDescentSplit
 import QOU.MassTheory.XbotBottomEdgeLemmas
 import BraidKnotOctonion.DepthOneHookClassification
 import BraidKnotOctonion.BringConjugationChirality
