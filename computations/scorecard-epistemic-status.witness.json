@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T11:31:30.948748+00:00",
-  "commitSha": "9ab37cedc7633bcbece16e5a53879f72cadbb82a",
+  "computedAt": "2026-12-05T14:29:41.869243+00:00",
+  "commitSha": "2e20d519e2209bb3e9f8523d35acb4c7479557e7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "13fed9c95810",
-  "scriptCommitSha": "ea6f3b29cbb558911510297ce57a3367414060f8",
+  "scriptHash": "d01accd876f6",
+  "scriptCommitSha": "2e20d519e2209bb3e9f8523d35acb4c7479557e7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,10 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -748,6 +745,22 @@
           }
         ]
       },
+      "g_a_shared_g": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "basis_excerpt": "class SharedGWithinLargeNcBand",
+        "gloss": "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, conditional on SharedGWithinLargeNcBand (no instance): the two G's agree within the large-N_c relative band 1/N_c^2",
+        "conjectures": [
+          {
+            "label": "conj:shared-g-within-large-nc-band",
+            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
+            "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
+          }
+        ]
+      },
       "mu_p_mu_n": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1033,7 +1046,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 34,
+      "Conditional": 35,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
