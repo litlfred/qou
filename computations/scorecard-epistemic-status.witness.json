@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:56:08.514180+00:00",
-  "commitSha": "7337a13bee2dffd11ab2912caf7d4355b8063242",
+  "computedAt": "2026-12-05T10:24:03.813416+00:00",
+  "commitSha": "d4ce1a21f4f44aaa148f83042f5fb27f5129616e",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 6,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "052cfd0641cf",
-  "scriptCommitSha": "584d6aa3a52a9916a46a3882af5e5fdbc258c93c",
+  "scriptHash": "59ca45adb84f",
+  "scriptCommitSha": "c6f718edf6eb7f4f39be4ea093a4f6892e375752",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -308,6 +308,40 @@
           }
         ]
       },
+      "q_beta_pauli_pairing": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean",
+        "basis_excerpt": "class PairBonus",
+        "gloss": "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding",
+        "conjectures": [
+          {
+            "label": "conj:t1-interface-pairing",
+            "md": "folio/quantum-observable-universe/observations/t1-interface-pairing.md",
+            "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
+            "title": "Like-pair pairing from the isospin-triplet interface"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
+      },
       "binding_w6_fundamental_port": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -519,7 +553,7 @@
         "derivation_status": "unclassified",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
         "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
+        "basis_excerpt": "A^{1/3} an ASSUMPTION",
         "gloss": "not yet classified"
       },
       "mirror_coulomb_cell_q0sq": {
@@ -970,7 +1004,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 33,
+      "Conditional": 34,
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": []

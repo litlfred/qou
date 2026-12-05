@@ -3643,6 +3643,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bonzom-dupuis-girelli-livine2014" },
   { id: "dupuis-girelli-livine2014" },
   { id: "charles-livine2015" },
+
+  // ── Odd-even mass staggering in light nuclei (T=1 pairing row light band, bean qou-r6r0) ──
+  { id: "satula-dobaczewski-nazarewicz1998" },
+  { id: "bertsch-bertulani-nazarewicz2009" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
