@@ -222,7 +222,7 @@ def main() -> int:
     check("S1.4 twoStrandTrace_eq: wP(x+d) + wM(y+d) = z + d, all three letters",
           all(abs(wP * (x + d) + wM * (y + d) - (z + d)) < TOL
               for d in d_off.values()))
-    check("S1.5 L_pp_add_L_nn (Lean): L_pp + L_nn = 2 log(q + 1/q)",
+    check("S1.5 bondPPNN_logCut (Lean, on cuts): L_pp + L_nn = 2 log(q + 1/q)",
           abs(L["pp"] + L["nn"] - 2 * mp.log(q + qi)) < TOL)
     check("S1.6 forced ordering L_pp < L_pn < L_nn (qou-mu1h)",
           L["pp"] < L["pn"] < L["nn"])

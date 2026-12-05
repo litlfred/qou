@@ -20,10 +20,13 @@
 use std::collections::HashMap;
 
 const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
+use std::sync::LazyLock;
+
+/// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
+static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
 
 fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
+    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
     1.0 / (1.0 - hbar_q)
 }
 

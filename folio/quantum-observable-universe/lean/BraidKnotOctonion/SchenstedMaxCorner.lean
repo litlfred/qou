@@ -45,7 +45,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **In a weakly-increasing row the last entry is the largest.** Brick 10's `dropLast_le_getLast`
 covers everything before the last cell; the last cell is `≤` itself. -/
@@ -193,4 +194,4 @@ theorem tableauShape_uninsert : ∀ (T : List (List ℕ)) (i : ℕ), ColStrict T
           rw [hIH]
           simp [QOU.Mathlib.SYTEnum.removeCorner, List.set_cons_succ, hrne0]
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -93,7 +93,7 @@ def terms(ev, Z, N):
     r = ev.evaluate(Z, N)
     assert abs((E + F + Tt + H) - r["b_strong_MeV"]) < mp.mpf(10) ** -30
     return {"E": E, "F": F, "T": Tt, "H": H, "edges": len(comp["edge_caps"]),
-            "B": r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, A))}
+            "B": r["b_strong_MeV"] - mp.mpf(coulomb_energy_mev(Z, A, cell="one"))}
 
 
 def fill(A):

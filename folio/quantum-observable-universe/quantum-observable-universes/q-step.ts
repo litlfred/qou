@@ -5,7 +5,7 @@ export default definition({
   defines: ["q-step", "symmetric-q-integer"],
   title: "The $q$-Steps",
   tags: ["deformation", "planck", "convention"],
-  lean: { ref: "qou:QOU.Core.QStep.stepTwo",
+  lean: { ref: "qou:QStep.stepTwo",
     validation: "leanok",
   },
   uses: ["def:aether-parameter"],

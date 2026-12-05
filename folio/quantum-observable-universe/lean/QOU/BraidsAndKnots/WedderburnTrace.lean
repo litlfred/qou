@@ -7,7 +7,7 @@ as
     markovTrace n (wedderburnEmbed x) = Σ_λ y_λ(q_0) · trace (x λ)
 
 That is not what `wenzlBridge` says. Its statement is
-`markovTraceOnWedderburn x = Σ_λ y_λ(q_0) · trace (x λ)`, whose left-hand side
+`markovTraceOnWedderburn r x = Σ_λ y_λ(q_0) · trace (x λ)`, whose left-hand side
 *is* that sum by definition — it is proved by `rfl`, and it never mentions an
 embedding. Relating a trace on the assembled matrix algebra to the per-block sum
 is real content, and until `blockDiagonal` was constructed (bean `qou-usol`)
@@ -18,11 +18,11 @@ there was no embedding in the corpus to state it over. The doc was corrected in
 
 `blockDiagonal_trace` (in `WedderburnConstruction`) gives the regular-representation
 side: `trace (blockDiagonal x) = Σ_λ f^λ · trace (x λ)`. Set beside
-`markovTraceOnWedderburn x = Σ_λ y_λ(q_0) · trace (x λ)`, the two are **the same
+`markovTraceOnWedderburn r x = Σ_λ y_λ(q_0) · trace (x λ)`, the two are **the same
 functional form with `y_λ(q_0)` in place of `f^λ`**, and that is stated exactly:
 
 * `markovTrace_sub_regular_trace` — the difference is
-  `Σ_λ (y_λ(q_0) − f^λ) · trace (x λ)`, so the deformation is entirely in the
+  `Σ_λ (y_λ(t₀) − f^λ) · trace (x λ)`, so the deformation is entirely in the
   coefficients and nowhere in the algebra.
 * `markovTrace_eq_regular_trace_of_coeff_eq` — they agree when the coefficients
   agree.
@@ -48,20 +48,20 @@ namespace QOU.HeckeAlgebra.WedderburnTrace
 open QOU.HeckeAlgebra QOU.HeckeAlgebra.Wedderburn QOU.HeckeAlgebra.MarkovTrace
 open QOU.HeckeAlgebra.Hoefsmit
 
-variable {n : ℕ}
+variable {n : ℕ} (r : QSubstrate.SubstrateRoot)
 
 /-- **The Markov trace is the regular trace with deformed coefficients.** The
 difference collapses to a single sum over partitions in which the algebra plays
-no part — only `y_λ(q_0) − f^λ` does. -/
+no part — only `y_λ(t₀) − f^λ` does. -/
 theorem markovTrace_sub_regular_trace (x : WedderburnDecomposition n) :
-    markovTraceOnWedderburn x - (blockDiagonal x).trace
+    markovTraceOnWedderburn r x - (blockDiagonal x).trace
       = ∑ lam : Nat.Partition n,
-          (JonesMarkovCoefficient lam QSubstrate.q_0 - (seminormalDim lam : ℝ))
+          (JonesMarkovCoefficient lam r.t - (seminormalDim lam : ℝ))
             * (x lam).trace := by
   classical
-  have h1 : markovTraceOnWedderburn x
+  have h1 : markovTraceOnWedderburn r x
       = ∑ lam : Nat.Partition n,
-          JonesMarkovCoefficient lam QSubstrate.q_0 * (x lam).trace := by
+          JonesMarkovCoefficient lam r.t * (x lam).trace := by
     rw [wenzlBridge]; rfl
   rw [h1, blockDiagonal_trace, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun lam _ => by ring
@@ -70,13 +70,13 @@ theorem markovTrace_sub_regular_trace (x : WedderburnDecomposition n) :
 trace *is* the regular trace. -/
 theorem markovTrace_eq_regular_trace_of_coeff_eq
     (h : ∀ lam : Nat.Partition n,
-        JonesMarkovCoefficient lam QSubstrate.q_0 = (seminormalDim lam : ℝ))
+        JonesMarkovCoefficient lam r.t = (seminormalDim lam : ℝ))
     (x : WedderburnDecomposition n) :
-    markovTraceOnWedderburn x = (blockDiagonal x).trace := by
+    markovTraceOnWedderburn r x = (blockDiagonal x).trace := by
   classical
-  have := markovTrace_sub_regular_trace x
+  have := markovTrace_sub_regular_trace r x
   rw [show (∑ lam : Nat.Partition n,
-        (JonesMarkovCoefficient lam QSubstrate.q_0 - (seminormalDim lam : ℝ))
+        (JonesMarkovCoefficient lam r.t - (seminormalDim lam : ℝ))
           * (x lam).trace) = 0 from
       Finset.sum_eq_zero fun lam _ => by rw [h lam]; ring] at this
   linarith
@@ -107,14 +107,14 @@ decomposition, the coefficients were the dimensions all along. So any genuine
 restatement of the regular trace. -/
 theorem coeff_eq_of_markovTrace_eq_regular_trace
     (h : ∀ x : WedderburnDecomposition n,
-        markovTraceOnWedderburn x = (blockDiagonal x).trace)
+        markovTraceOnWedderburn r x = (blockDiagonal x).trace)
     (lam : Nat.Partition n) :
-    JonesMarkovCoefficient lam QSubstrate.q_0 = (seminormalDim lam : ℝ) := by
+    JonesMarkovCoefficient lam r.t = (seminormalDim lam : ℝ) := by
   classical
-  have hsub := markovTrace_sub_regular_trace (blockOne lam)
+  have hsub := markovTrace_sub_regular_trace r (blockOne lam)
   rw [h (blockOne lam), sub_self] at hsub
   have hterm : ∀ mu ∈ (Finset.univ : Finset (Nat.Partition n)), mu ≠ lam →
-      (JonesMarkovCoefficient mu QSubstrate.q_0 - (seminormalDim mu : ℝ))
+      (JonesMarkovCoefficient mu r.t - (seminormalDim mu : ℝ))
         * ((blockOne lam) mu).trace = 0 := by
     intro mu _ hne; rw [blockOne_of_ne hne]; simp
   rw [Finset.sum_eq_single lam hterm (by simp)] at hsub
@@ -222,8 +222,8 @@ theorem three_supported_traceFunctionals_dependent
 /-- The Markov trace is itself such a functional, with `c = y_·(q_0)`. So the
 no-go applies to it, not merely to an abstract family. -/
 theorem markovTraceOnWedderburn_eq_traceFunctional (x : WedderburnDecomposition n) :
-    markovTraceOnWedderburn x
-      = traceFunctional (fun lam => JonesMarkovCoefficient lam QSubstrate.q_0) x := by
+    markovTraceOnWedderburn r x
+      = traceFunctional (fun lam => JonesMarkovCoefficient lam r.t) x := by
   rw [wenzlBridge]; rfl
 
 /-! ## The room, stated as a theorem rather than asserted
@@ -306,7 +306,7 @@ theorem exists_indistinguishable_by_every_traceFunctional
     (lam : Nat.Partition n) (h2 : 2 ≤ seminormalDim lam) :
     ∃ x y : WedderburnDecomposition n, x ≠ y ∧
       (∀ c : Nat.Partition n → ℝ, traceFunctional c x = traceFunctional c y) ∧
-      markovTraceOnWedderburn x = markovTraceOnWedderburn y := by
+      markovTraceOnWedderburn r x = markovTraceOnWedderburn r y := by
   classical
   obtain ⟨x, y, hne, htr⟩ := trace_does_not_separate lam h2
   have hall : ∀ c : Nat.Partition n → ℝ, traceFunctional c x = traceFunctional c y := by

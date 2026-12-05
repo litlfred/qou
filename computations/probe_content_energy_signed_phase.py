@@ -23,6 +23,9 @@ EXPLORATORY: asserts the refutation (CI-safe). A positive (a structural weight
 closing both) is surfaced for promotion + categorical derivation. Δ_λ open.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 from pathlib import Path
@@ -44,7 +47,7 @@ AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
          "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
 CHI = {"D": "atom-chi-rust-d.witness.json", "T": "atom-chi-rust-t.witness.json",
        "3He": "atom-chi-rust-3he.witness.json", "4He": "atom-chi-rust-4he.witness.json"}
-BIND_RATIO = 12.72   # AME B(⁴He)/B(D)
+BIND_RATIO = _NI.AME_B_RATIO_He4_OVER_H2   # AME B(⁴He)/B(D)
 
 
 def hooks(lam):

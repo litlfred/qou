@@ -42,7 +42,7 @@ fundamental class); that remains open (bean `qou-skn4`).
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 open CategoryTheory Opposite TopologicalSpace
 
@@ -109,9 +109,9 @@ theorem eq_cechClass_one_of_forall_dominant
 
 end Colimit
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CategoryTheory Opposite TopologicalSpace CechGerbe
 
@@ -146,4 +146,4 @@ noncomputable def kummerSurfaceData_point [Unique X] :
     KummerSurfaceData X n IsOpenCover :=
   kummerSurfaceData_of_forall_dominant n fun 𝒰 h𝒰 => exists_top_of_isOpenCover 𝒰 h𝒰
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

@@ -47,7 +47,7 @@ root-of-unity ladder `q_κ = e^{iπ/κ}`.  Under `Θ = f·ξ♭` the Levi datum 
 function on the flow domain, not on the `q`-ladder, so that encoding has no
 referent.  Nothing else in the tree named the class (measured 2026-10-13).
 
-The growth-rate trichotomy (`QOU/FluidDynamics/levi_growth_trichotomy.lean`)
+The growth-rate trichotomy (`QOU/Transcendental/FluidDynamics/levi_growth_trichotomy.lean`)
 is stated for a Levi *condition number*, which is undefined in dimension 3; it is
 untouched here and recorded as out of scope in the content block.
 

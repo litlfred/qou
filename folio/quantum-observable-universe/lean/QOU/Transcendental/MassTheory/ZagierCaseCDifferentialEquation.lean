@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Core.ZagierCaseCCertificate
 
 /-!
 # Zagier's case-C family: the creative-telescoping certificate
@@ -22,6 +23,11 @@ import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
   antiderivative `G(t) = (−21t³(t²+t+1) − 7t + 1)/(12(t²+t+1))`, and
   `G(1) − G(0) = −2`.
 
+The algebra (polynomials, certificate identity, closed-form bounds, the rational
+functions and their boundary values) lives in `QOU.Core.ZagierCaseCCertificate`.
+
+Archimedean step: T3 zagierC_ode
+
 The certificate was found by solving a linear system over `ℚ` (726 unknowns,
 ansatz degrees ≤ 10 in `s,t`, ≤ 2 in `x`); Lean re-checks it by `ring`.
 -/
@@ -32,242 +38,15 @@ open Polynomial MeasureTheory intervalIntegral Set
 
 noncomputable section
 
-def uF (s t : ℝ) : ℝ := s * t + s ^ 2 * t ^ 2
-def cF (s t : ℝ) : ℝ := 9 * s * t * (1 - s ^ 3) * (1 - t ^ 3)
-def QF (s t x : ℝ) : ℝ := (1 + uF s t) ^ 2 - cF s t * x
-def RF (s t x : ℝ) : ℝ := (1 + uF s t) / QF s t x
-/-- `∂ₓR` in closed form. -/
-def RxF (s t x : ℝ) : ℝ := (1 + uF s t) * cF s t / QF s t x ^ 2
-/-- `∂ₓ²R` in closed form. -/
-def RxxF (s t x : ℝ) : ℝ := 2 * (1 + uF s t) * cF s t ^ 2 / QF s t x ^ 3
-/-- `𝒟ₓR`. -/
-def DxR (s t x : ℝ) : ℝ :=
-  x * (1 - x) * (1 - 9 * x) * RxxF s t x + (1 - 20 * x + 27 * x ^ 2) * RxF s t x +
-    (9 * x - 3) * RF s t x
-
-def aF (s t x : ℝ) : ℝ := 54*s^8*t^4*x - 54*s^8*t^4 - 216*s^7*t^6*x - 72*s^7*t^6 + 324*s^7*t^3*x - 108*s^7*t^3 - 216*s^6*t^5 + 162*s^6*t^2*x - 90*s^6*t^2 - 234*s^5*t^4 + 108*s^5*t*x - 36*s^5*t + 405*s^4*t^6*x + 79*s^4*t^6 - 378*s^4*t^3*x - 132*s^4*t^3 + 18*s^4 + 228*s^3*t^5 - 162*s^3*t^2*x - 18*s^3*t^2 - 54*s^2*t^4*x + 291*s^2*t^4 - 108*s^2*t*x - 189*s*t^6*x + 54*s*t^3*x + 212*s*t^3 - 30*s + 63*t^2
-def bF (s t x : ℝ) : ℝ := 72*s^5*t^6 - 72*s^5*t^3 + 96*s^4*t^8 - 18*s^4*t^5 - 72*s^4*t^2 + 176*s^3*t^7 - 84*s^3*t^4 - 72*s^3*t + 162*s^2*t^6*x + 186*s^2*t^6 - 162*s^2*t^3*x - 162*s^2*t^3 + 108*s*t^5*x + 90*s*t^5 - 108*s*t^2*x - 72*s*t^2 + 189*t^7*x - 297*t^4*x + 10*t^4 + 108*t*x - 6*t
-def asF (s t x : ℝ) : ℝ := 432*s^7*t^4*x - 432*s^7*t^4 - 1512*s^6*t^6*x - 504*s^6*t^6 + 2268*s^6*t^3*x - 756*s^6*t^3 - 1296*s^5*t^5 + 972*s^5*t^2*x - 540*s^5*t^2 - 1170*s^4*t^4 + 540*s^4*t*x - 180*s^4*t + 1620*s^3*t^6*x + 316*s^3*t^6 - 1512*s^3*t^3*x - 528*s^3*t^3 + 72*s^3 + 684*s^2*t^5 - 486*s^2*t^2*x - 54*s^2*t^2 - 108*s*t^4*x + 582*s*t^4 - 216*s*t*x - 189*t^6*x + 54*t^3*x + 212*t^3 - 30
-def btF (s t x : ℝ) : ℝ := 432*s^5*t^5 - 216*s^5*t^2 + 768*s^4*t^7 - 90*s^4*t^4 - 144*s^4*t + 1232*s^3*t^6 - 336*s^3*t^3 - 72*s^3 + 972*s^2*t^5*x + 1116*s^2*t^5 - 486*s^2*t^2*x - 486*s^2*t^2 + 540*s*t^4*x + 450*s*t^4 - 216*s*t*x - 144*s*t + 1323*t^6*x - 1188*t^3*x + 40*t^3 + 108*x - 6
-def QsF (s t x : ℝ) : ℝ := -36*s^3*t^4*x + 4*s^3*t^4 + 36*s^3*t*x + 6*s^2*t^3 + 6*s*t^2 + 9*t^4*x - 9*t*x + 2*t
-def QtF (s t x : ℝ) : ℝ := -36*s^4*t^3*x + 4*s^4*t^3 + 9*s^4*x + 6*s^3*t^2 + 6*s^2*t + 36*s*t^3*x - 9*s*x + 2*s
-
-def AF (s t x : ℝ) : ℝ := aF s t x / (12 * QF s t x ^ 2)
-def BF (s t x : ℝ) : ℝ := bF s t x / (12 * QF s t x ^ 2)
-def dAF (s t x : ℝ) : ℝ := (asF s t x * QF s t x - 2 * aF s t x * QsF s t x) / (12 * QF s t x ^ 3)
-def dBF (s t x : ℝ) : ℝ := (btF s t x * QF s t x - 2 * bF s t x * QtF s t x) / (12 * QF s t x ^ 3)
-
-/-- **The certificate**, as a polynomial identity. -/
-theorem certificate (s t x : ℝ) :
-    12 * (x * (1 - x) * (1 - 9 * x) * (2 * (1 + uF s t) * cF s t ^ 2) +
-      (1 - 20 * x + 27 * x ^ 2) * ((1 + uF s t) * cF s t * QF s t x) +
-      (9 * x - 3) * ((1 + uF s t) * QF s t x ^ 2)) =
-    asF s t x * QF s t x - 2 * aF s t x * QsF s t x +
-      (btF s t x * QF s t x - 2 * bF s t x * QtF s t x) := by
-  simp only [uF, cF, QF, aF, bF, asF, btF, QsF, QtF]
-  ring
-
-theorem DxR_eq {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    DxR s t x = dAF s t x + dBF s t x := by
-  have h := certificate s t x
-  have hd : (12 * QF s t x ^ 3) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
-  have e : DxR s t x * (12 * QF s t x ^ 3) =
-      12 * (x * (1 - x) * (1 - 9 * x) * (2 * (1 + uF s t) * cF s t ^ 2) +
-        (1 - 20 * x + 27 * x ^ 2) * ((1 + uF s t) * cF s t * QF s t x) +
-        (9 * x - 3) * ((1 + uF s t) * QF s t x ^ 2)) := by
-    simp only [DxR, RxxF, RxF, RF]
-    field_simp
-  rw [dAF, dBF, ← add_div, eq_div_iff hd, e, h]
-
-
-/-! ## Closed-form positivity of `Q` for `x < 1/9` -/
-
-lemma cF_nonneg {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) : 0 ≤ cF s t := by
-  obtain ⟨hs0, hs1⟩ := hs; obtain ⟨ht0, ht1⟩ := ht
-  have : 0 ≤ 1 - s ^ 3 := by nlinarith [pow_le_one₀ hs0 hs1 (n := 3)]
-  have : 0 ≤ 1 - t ^ 3 := by nlinarith [pow_le_one₀ ht0 ht1 (n := 3)]
-  unfold cF; positivity
-
-lemma cF_le {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) : cF s t ≤ 9 := by
-  obtain ⟨hs0, hs1⟩ := hs; obtain ⟨ht0, ht1⟩ := ht
-  have h3s : 0 ≤ s ^ 3 := pow_nonneg hs0 3
-  have h3t : 0 ≤ t ^ 3 := pow_nonneg ht0 3
-  have a1 : 1 - s ^ 3 ≤ 1 := by linarith
-  have a2 : 1 - t ^ 3 ≤ 1 := by linarith
-  have a0 : 0 ≤ 1 - s ^ 3 := by nlinarith [pow_le_one₀ hs0 hs1 (n := 3)]
-  have b0 : 0 ≤ 1 - t ^ 3 := by nlinarith [pow_le_one₀ ht0 ht1 (n := 3)]
-  have p1 : s * t ≤ 1 := mul_le_one₀ hs1 ht0 ht1
-  have p2 : s * t * (1 - s ^ 3) ≤ 1 := mul_le_one₀ p1 a0 a1
-  have p3 : s * t * (1 - s ^ 3) * (1 - t ^ 3) ≤ 1 := mul_le_one₀ p2 b0 a2
-  unfold cF; nlinarith
-
-/-- **`Q > 0` on the unit square for every `x < 1/9`** (closed-form bound). -/
-theorem QF_pos {s t x : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
-    0 < QF s t x := by
-  have hc0 := cF_nonneg hs ht
-  have hc9 := cF_le hs ht
-  have hu : 0 ≤ uF s t := by
-    obtain ⟨hs0, _⟩ := hs; obtain ⟨ht0, _⟩ := ht; unfold uF; positivity
-  have h1 : 1 ≤ (1 + uF s t) ^ 2 := by nlinarith
-  unfold QF
-  rcases le_or_gt x 0 with hx0 | hx0
-  · nlinarith
-  · nlinarith
-
-/-! ## Derivatives in `s` and `t` via explicit polynomials -/
-
-def aPolyS (t x : ℝ) : ℝ[X] := C (54*t^4*x - 54*t^4) * X ^ 8 + C (-216*t^6*x - 72*t^6 + 324*t^3*x - 108*t^3) * X ^ 7 + C (-216*t^5 + 162*t^2*x - 90*t^2) * X ^ 6 + C (-234*t^4 + 108*t*x - 36*t) * X ^ 5 + C (405*t^6*x + 79*t^6 - 378*t^3*x - 132*t^3 + 18) * X ^ 4 + C (228*t^5 - 162*t^2*x - 18*t^2) * X ^ 3 + C (-54*t^4*x + 291*t^4 - 108*t*x) * X ^ 2 + C (-189*t^6*x + 54*t^3*x + 212*t^3 - 30) * X ^ 1 + C (63*t^2) * X ^ 0
-def QPolyS (t x : ℝ) : ℝ[X] := C (-9*t^4*x + t^4 + 9*t*x) * X ^ 4 + C (2*t^3) * X ^ 3 + C (3*t^2) * X ^ 2 + C (9*t^4*x - 9*t*x + 2*t) * X ^ 1 + C (1) * X ^ 0
-def bPolyT (s x : ℝ) : ℝ[X] := C (96*s^4) * X ^ 8 + C (176*s^3 + 189*x) * X ^ 7 + C (72*s^5 + 162*s^2*x + 186*s^2) * X ^ 6 + C (-18*s^4 + 108*s*x + 90*s) * X ^ 5 + C (-84*s^3 - 297*x + 10) * X ^ 4 + C (-72*s^5 - 162*s^2*x - 162*s^2) * X ^ 3 + C (-72*s^4 - 108*s*x - 72*s) * X ^ 2 + C (-72*s^3 + 108*x - 6) * X ^ 1
-def QPolyT (s x : ℝ) : ℝ[X] := C (-9*s^4*x + s^4 + 9*s*x) * X ^ 4 + C (2*s^3) * X ^ 3 + C (3*s^2) * X ^ 2 + C (9*s^4*x - 9*s*x + 2*s) * X ^ 1 + C (1) * X ^ 0
-
-lemma aPolyS_eval (s t x : ℝ) : (aPolyS t x).eval s = aF s t x := by
-  simp only [aPolyS, aF, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma aPolyS_deriv (s t x : ℝ) : (aPolyS t x).derivative.eval s = asF s t x := by
-  simp only [aPolyS, asF, derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma QPolyS_eval (s t x : ℝ) : (QPolyS t x).eval s = QF s t x := by
-  simp only [QPolyS, QF, uF, cF, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma QPolyS_deriv (s t x : ℝ) : (QPolyS t x).derivative.eval s = QsF s t x := by
-  simp only [QPolyS, QsF, derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma bPolyT_eval (s t x : ℝ) : (bPolyT s x).eval t = bF s t x := by
-  simp only [bPolyT, bF, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma bPolyT_deriv (s t x : ℝ) : (bPolyT s x).derivative.eval t = btF s t x := by
-  simp only [bPolyT, btF, derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma QPolyT_eval (s t x : ℝ) : (QPolyT s x).eval t = QF s t x := by
-  simp only [QPolyT, QF, uF, cF, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-lemma QPolyT_deriv (s t x : ℝ) : (QPolyT s x).derivative.eval t = QtF s t x := by
-  simp only [QPolyT, QtF, derivative_add, derivative_C_mul_X_pow, eval_add, eval_mul, eval_C, eval_pow, eval_X]; ring
-
-theorem hasDerivAt_AF_s {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun s => AF s t x) (dAF s t x) s := by
-  have ha := (aPolyS t x).hasDerivAt s
-  have hq := (((QPolyS t x).hasDerivAt s).pow 2).const_mul 12
-  simp only [aPolyS_eval, aPolyS_deriv, QPolyS_eval, QPolyS_deriv] at ha hq
-  have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
-  have := ha.div hq hne
-  unfold AF dAF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
-theorem hasDerivAt_BF_t {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun t => BF s t x) (dBF s t x) t := by
-  have hb := (bPolyT s x).hasDerivAt t
-  have hq := (((QPolyT s x).hasDerivAt t).pow 2).const_mul 12
-  simp only [bPolyT_eval, bPolyT_deriv, QPolyT_eval, QPolyT_deriv] at hb hq
-  have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
-  have := hb.div hq hne
-  unfold BF dBF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
-/-! ## Boundary terms and their rational antiderivative -/
-
-lemma AF_one (t x : ℝ) : AF 1 t x =
-    (7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) / (12 * (t ^ 2 + t + 1) ^ 3) := by
-  have h : t ^ 2 + t + 1 ≠ 0 := by nlinarith [sq_nonneg (t + 1 / 2)]
-  unfold AF aF QF uF cF
-  rw [div_eq_div_iff (by
-    have : ((1 + (1 * t + 1 ^ 2 * t ^ 2)) ^ 2 - 9 * 1 * t * (1 - 1 ^ 3) * (1 - t ^ 3) * x) =
-      (t ^ 2 + t + 1) ^ 2 := by ring
-    rw [this]; positivity) (by positivity)]
-  ring
-
-lemma AF_zero (t x : ℝ) : AF 0 t x = 63 * t ^ 2 / 12 := by
-  unfold AF aF QF uF cF; ring_nf
-
-lemma BF_one (s x : ℝ) : BF s 1 x =
-    2 * (s + 2) * (3 * s + 1) / (12 * (s ^ 2 + s + 1) ^ 3) := by
-  have h : s ^ 2 + s + 1 ≠ 0 := by nlinarith [sq_nonneg (s + 1 / 2)]
-  unfold BF bF QF uF cF
-  rw [div_eq_div_iff (by
-    have : ((1 + (s * 1 + s ^ 2 * 1 ^ 2)) ^ 2 - 9 * s * 1 * (1 - s ^ 3) * (1 - 1 ^ 3) * x) =
-      (s ^ 2 + s + 1) ^ 2 := by ring
-    rw [this]; positivity) (by positivity)]
-  ring
-
-lemma BF_zero (s x : ℝ) : BF s 0 x = 0 := by
-  unfold BF bF; ring_nf
-
-/-- The boundary integrand. -/
-def hB (t : ℝ) : ℝ :=
-  (7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) / (12 * (t ^ 2 + t + 1) ^ 3) - 63 * t ^ 2 / 12 +
-    2 * (t + 2) * (3 * t + 1) / (12 * (t ^ 2 + t + 1) ^ 3)
-
-/-- Its rational antiderivative. -/
-def GB (t : ℝ) : ℝ := (-21 * t ^ 3 * (t ^ 2 + t + 1) - 7 * t + 1) / (12 * (t ^ 2 + t + 1))
-
-lemma hasDerivAt_GB (t : ℝ) : HasDerivAt GB (hB t) t := by
-  have h : t ^ 2 + t + 1 ≠ 0 := by nlinarith [sq_nonneg (t + 1 / 2)]
-  have hn : HasDerivAt (fun t : ℝ => -21 * t ^ 3 * (t ^ 2 + t + 1) - 7 * t + 1)
-      (-21 * (3 * t ^ 2) * (t ^ 2 + t + 1) + -21 * t ^ 3 * (2 * t + 1) - 7) t := by
-    have := ((((hasDerivAt_pow 3 t).const_mul (-21)).mul
-      (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
-      ((hasDerivAt_id t).const_mul 7)).add_const 1
-    convert this using 1
-    simp only [Pi.add_apply, id, Nat.cast_ofNat]
-    ring
-  have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
-    have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
-    convert this using 1
-    simp only [Pi.add_apply, id, Nat.cast_ofNat]
-    ring
-  have := hn.div hd (mul_ne_zero (by norm_num) h)
-  have hq : 0 < t ^ 2 + t + 1 := by nlinarith [sq_nonneg (t + 1 / 2)]
-  have d3 : (12 * (t ^ 2 + t + 1) ^ 3) ≠ 0 := by positivity
-  have d2 : ((12 * (t ^ 2 + t + 1)) ^ 2) ≠ 0 := by positivity
-  have e : hB t = ((7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) + 2 * (t + 2) * (3 * t + 1) -
-      63 * t ^ 2 * (t ^ 2 + t + 1) ^ 3) / (12 * (t ^ 2 + t + 1) ^ 3) := by
-    rw [eq_div_iff d3]
-    unfold hB
-    rw [add_mul, sub_mul, div_mul_cancel₀ _ d3, div_mul_cancel₀ _ d3]
-    ring
-  unfold GB
-  convert this using 1
-  rw [e, div_eq_div_iff d3 d2]
-  ring
-
-lemma GB_one_sub_zero : GB 1 - GB 0 = -2 := by unfold GB; norm_num
-
-lemma tq_pos (y : ℝ) : 0 < y ^ 2 + y + 1 := by nlinarith [sq_nonneg (y + 1 / 2)]
-
-lemma continuous_hB : Continuous hB := by
-  have hd : ∀ y : ℝ, 12 * (y ^ 2 + y + 1) ^ 3 ≠ 0 := fun y => by
-    have := tq_pos y; positivity
-  unfold hB
-  refine ((Continuous.div (by fun_prop) (by fun_prop) hd).sub (by fun_prop)).add
-    (Continuous.div (by fun_prop) (by fun_prop) hd)
-
-theorem integral_hB : ∫ t in (0 : ℝ)..1, hB t = -2 := by
-  rw [integral_eq_sub_of_hasDerivAt (fun t _ => hasDerivAt_GB t)
-    (continuous_hB.intervalIntegrable _ _), GB_one_sub_zero]
-
 /-! ## The integrated identity `∫₀¹∫₀¹ 𝒟ₓR ds dt = −2` -/
 
 lemma cont_QF (x : ℝ) : Continuous fun p : ℝ × ℝ => QF p.1 p.2 x := by
   unfold QF uF cF; fun_prop
-lemma cont_aF (x : ℝ) : Continuous fun p : ℝ × ℝ => aF p.1 p.2 x := by unfold aF; fun_prop
-lemma cont_bF (x : ℝ) : Continuous fun p : ℝ × ℝ => bF p.1 p.2 x := by unfold bF; fun_prop
-lemma cont_asF (x : ℝ) : Continuous fun p : ℝ × ℝ => asF p.1 p.2 x := by unfold asF; fun_prop
-lemma cont_btF (x : ℝ) : Continuous fun p : ℝ × ℝ => btF p.1 p.2 x := by unfold btF; fun_prop
-lemma cont_QsF (x : ℝ) : Continuous fun p : ℝ × ℝ => QsF p.1 p.2 x := by unfold QsF; fun_prop
-lemma cont_QtF (x : ℝ) : Continuous fun p : ℝ × ℝ => QtF p.1 p.2 x := by unfold QtF; fun_prop
-
-lemma continuousOn_dAF {x : ℝ} (hx : x < 1 / 9) :
-    ContinuousOn (fun p : ℝ × ℝ => dAF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
-  unfold dAF
-  apply ContinuousOn.div
-  · exact (((cont_asF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_aF x)).mul
-      (cont_QsF x))).continuousOn
-  · exact (continuous_const.mul ((cont_QF x).pow 3)).continuousOn
-  · rintro ⟨s, t⟩ ⟨hs, ht⟩
-    exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
-
 lemma continuousOn_dBF {x : ℝ} (hx : x < 1 / 9) :
     ContinuousOn (fun p : ℝ × ℝ => dBF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
+  have cont_QtF (x : ℝ) : Continuous fun p : ℝ × ℝ => QtF p.1 p.2 x := by unfold QtF; fun_prop
+  have cont_btF (x : ℝ) : Continuous fun p : ℝ × ℝ => btF p.1 p.2 x := by unfold btF; fun_prop
+  have cont_bF (x : ℝ) : Continuous fun p : ℝ × ℝ => bF p.1 p.2 x := by unfold bF; fun_prop
   unfold dBF
   apply ContinuousOn.div
   · exact (((cont_btF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_bF x)).mul
@@ -277,32 +56,6 @@ lemma continuousOn_dBF {x : ℝ} (hx : x < 1 / 9) :
     exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
 
 attribute [local irreducible] dAF dBF AF BF aF bF asF btF QsF QtF QF DxR
-
-lemma mem_Icc_of_uIcc {y : ℝ} (hy : y ∈ uIcc (0 : ℝ) 1) : y ∈ Icc (0 : ℝ) 1 := by
-  rwa [uIcc_of_le zero_le_one] at hy
-
-/-- The inner `s`-integral of `∂ₛA` by the fundamental theorem of calculus. -/
-lemma integral_dAF_s {t x : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
-    ∫ s in (0 : ℝ)..1, dAF s t x = AF 1 t x - AF 0 t x := by
-  refine integral_eq_sub_of_hasDerivAt (f := fun s => AF s t x) ?_ ?_
-  · intro s hs
-    exact hasDerivAt_AF_s (QF_pos (mem_Icc_of_uIcc hs) ht hx).ne'
-  · apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le zero_le_one]
-    have := continuousOn_dAF hx
-    exact this.comp (Continuous.continuousOn (f := fun s : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
-      (fun s hs => ⟨hs, ht⟩)
-
-lemma integral_dBF_t {s x : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
-    ∫ t in (0 : ℝ)..1, dBF s t x = BF s 1 x - BF s 0 x := by
-  refine integral_eq_sub_of_hasDerivAt (f := fun t => BF s t x) ?_ ?_
-  · intro t ht
-    exact hasDerivAt_BF_t (QF_pos hs (mem_Icc_of_uIcc ht) hx).ne'
-  · apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le zero_le_one]
-    have := continuousOn_dBF hx
-    exact this.comp (Continuous.continuousOn (f := fun t : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
-      (fun t ht => ⟨hs, ht⟩)
 
 lemma integrable_dBF {x : ℝ} (hx : x < 1 / 9) :
     Integrable (Function.uncurry fun t s => dBF s t x)
@@ -318,6 +71,101 @@ lemma integrable_dBF {x : ℝ} (hx : x < 1 / 9) :
 /-- **`∫₀¹∫₀¹ 𝒟ₓR ds dt = −2` for every `x < 1/9`.** -/
 theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
     ∫ t in (0 : ℝ)..1, ∫ s in (0 : ℝ)..1, DxR s t x = -2 := by
+  have integral_dBF_t {s x : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
+      ∫ t in (0 : ℝ)..1, dBF s t x = BF s 1 x - BF s 0 x := by
+    have hasDerivAt_BF_t {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+        HasDerivAt (fun t => BF s t x) (dBF s t x) t := by
+      have hb := (bPolyT s x).hasDerivAt t
+      have hq := (((QPolyT s x).hasDerivAt t).pow 2).const_mul 12
+      simp only [bPolyT_eval, bPolyT_deriv, QPolyT_eval, QPolyT_deriv] at hb hq
+      have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
+      have := hb.div hq hne
+      unfold BF dBF
+      convert this using 1
+      simp only [Pi.pow_apply]
+      field_simp
+      ring
+    refine integral_eq_sub_of_hasDerivAt (f := fun t => BF s t x) ?_ ?_
+    · intro t ht
+      exact hasDerivAt_BF_t (QF_pos hs (mem_Icc_of_uIcc ht) hx).ne'
+    · apply ContinuousOn.intervalIntegrable
+      rw [uIcc_of_le zero_le_one]
+      have := continuousOn_dBF hx
+      exact this.comp (Continuous.continuousOn (f := fun t : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
+        (fun t ht => ⟨hs, ht⟩)
+  have continuousOn_dAF {x : ℝ} (hx : x < 1 / 9) :
+      ContinuousOn (fun p : ℝ × ℝ => dAF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
+    have cont_QsF (x : ℝ) : Continuous fun p : ℝ × ℝ => QsF p.1 p.2 x := by unfold QsF; fun_prop
+    have cont_asF (x : ℝ) : Continuous fun p : ℝ × ℝ => asF p.1 p.2 x := by unfold asF; fun_prop
+    have cont_aF (x : ℝ) : Continuous fun p : ℝ × ℝ => aF p.1 p.2 x := by unfold aF; fun_prop
+    unfold dAF
+    apply ContinuousOn.div
+    · exact (((cont_asF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_aF x)).mul
+        (cont_QsF x))).continuousOn
+    · exact (continuous_const.mul ((cont_QF x).pow 3)).continuousOn
+    · rintro ⟨s, t⟩ ⟨hs, ht⟩
+      exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
+  /- The inner `s`-integral of `∂ₛA` by the fundamental theorem of calculus. -/
+  have integral_dAF_s {t x : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
+      ∫ s in (0 : ℝ)..1, dAF s t x = AF 1 t x - AF 0 t x := by
+    have hasDerivAt_AF_s {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+        HasDerivAt (fun s => AF s t x) (dAF s t x) s := by
+      have ha := (aPolyS t x).hasDerivAt s
+      have hq := (((QPolyS t x).hasDerivAt s).pow 2).const_mul 12
+      simp only [aPolyS_eval, aPolyS_deriv, QPolyS_eval, QPolyS_deriv] at ha hq
+      have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
+      have := ha.div hq hne
+      unfold AF dAF
+      convert this using 1
+      simp only [Pi.pow_apply]
+      field_simp
+      ring
+    refine integral_eq_sub_of_hasDerivAt (f := fun s => AF s t x) ?_ ?_
+    · intro s hs
+      exact hasDerivAt_AF_s (QF_pos (mem_Icc_of_uIcc hs) ht hx).ne'
+    · apply ContinuousOn.intervalIntegrable
+      rw [uIcc_of_le zero_le_one]
+      have := continuousOn_dAF hx
+      exact this.comp (Continuous.continuousOn (f := fun s : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
+        (fun s hs => ⟨hs, ht⟩)
+  have integral_hB : ∫ t in (0 : ℝ)..1, hB t = -2 := by
+    have continuous_hB : Continuous hB := by
+      have hd : ∀ y : ℝ, 12 * (y ^ 2 + y + 1) ^ 3 ≠ 0 := fun y => by
+        have := tq_pos y; positivity
+      unfold hB
+      refine ((Continuous.div (by fun_prop) (by fun_prop) hd).sub (by fun_prop)).add
+        (Continuous.div (by fun_prop) (by fun_prop) hd)
+    have hasDerivAt_GB (t : ℝ) : HasDerivAt GB (hB t) t := by
+      have h : t ^ 2 + t + 1 ≠ 0 := by nlinarith [sq_nonneg (t + 1 / 2)]
+      have hn : HasDerivAt (fun t : ℝ => -21 * t ^ 3 * (t ^ 2 + t + 1) - 7 * t + 1)
+          (-21 * (3 * t ^ 2) * (t ^ 2 + t + 1) + -21 * t ^ 3 * (2 * t + 1) - 7) t := by
+        have := ((((hasDerivAt_pow 3 t).const_mul (-21)).mul
+          (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
+          ((hasDerivAt_id t).const_mul 7)).add_const 1
+        convert this using 1
+        simp only [Pi.add_apply, id, Nat.cast_ofNat]
+        ring
+      have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
+        have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
+        convert this using 1
+        simp only [Pi.add_apply, id, Nat.cast_ofNat]
+        ring
+      have := hn.div hd (mul_ne_zero (by norm_num) h)
+      have hq : 0 < t ^ 2 + t + 1 := by nlinarith [sq_nonneg (t + 1 / 2)]
+      have d3 : (12 * (t ^ 2 + t + 1) ^ 3) ≠ 0 := by positivity
+      have d2 : ((12 * (t ^ 2 + t + 1)) ^ 2) ≠ 0 := by positivity
+      have e : hB t = ((7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) + 2 * (t + 2) * (3 * t + 1) -
+          63 * t ^ 2 * (t ^ 2 + t + 1) ^ 3) / (12 * (t ^ 2 + t + 1) ^ 3) := by
+        rw [eq_div_iff d3]
+        unfold hB
+        rw [add_mul, sub_mul, div_mul_cancel₀ _ d3, div_mul_cancel₀ _ d3]
+        ring
+      unfold GB
+      convert this using 1
+      rw [e, div_eq_div_iff d3 d2]
+      ring
+    rw [integral_eq_sub_of_hasDerivAt (fun t _ => hasDerivAt_GB t)
+      (continuous_hB.intervalIntegrable _ _), GB_one_sub_zero]
   -- split the integrand by the certificate, then integrate `∂ₛA` in `s`
   have step1 : ∀ t ∈ uIcc (0 : ℝ) 1, ∫ s in (0 : ℝ)..1, DxR s t x =
       (AF 1 t x - AF 0 t x) + ∫ s in (0 : ℝ)..1, dBF s t x := by
@@ -376,9 +224,6 @@ theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
 
 /-! ## Differentiating `F` under the integral sign (closed-form bounds) -/
 
-/-- The unit square, with points `p = (t, s)`. -/
-def SQ : Set (ℝ × ℝ) := Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1
-
 /-- `F(x) = ∫∫_{[0,1]²} R`. -/
 def FZ (x : ℝ) : ℝ := ∫ p in SQ, RF p.2 p.1 x
 /-- `∫∫ ∂ₓR`. -/
@@ -387,55 +232,6 @@ def F1Z (x : ℝ) : ℝ := ∫ p in SQ, RxF p.2 p.1 x
 def F2Z (x : ℝ) : ℝ := ∫ p in SQ, RxxF p.2 p.1 x
 
 lemma measurableSet_SQ : MeasurableSet SQ := measurableSet_Icc.prod measurableSet_Icc
-
-lemma mem_SQ {p : ℝ × ℝ} (hp : p ∈ SQ) : p.2 ∈ Icc (0 : ℝ) 1 ∧ p.1 ∈ Icc (0 : ℝ) 1 := ⟨hp.2, hp.1⟩
-
-lemma uF_bounds {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1) :
-    0 ≤ uF s t ∧ uF s t ≤ 2 := by
-  obtain ⟨hs0, hs1⟩ := hs; obtain ⟨ht0, ht1⟩ := ht
-  have h1 : s * t ≤ 1 := mul_le_one₀ hs1 ht0 ht1
-  have h0 : 0 ≤ s * t := mul_nonneg hs0 ht0
-  constructor
-  · unfold uF; positivity
-  · unfold uF; nlinarith
-
-/-- **Closed-form lower bound:** `Q ≥ 9δ` when `x ≤ 1/9 − δ`, `0 < δ ≤ 1/9`. -/
-lemma QF_ge {s t x δ : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
-    (hδ : δ ≤ 1 / 9) (hx : x ≤ 1 / 9 - δ) : 9 * δ ≤ QF s t x := by
-  have hc0 := cF_nonneg hs ht
-  have hc9 := cF_le hs ht
-  have hu := (uF_bounds hs ht).1
-  have h1 : 1 ≤ (1 + uF s t) ^ 2 := by nlinarith
-  unfold QF
-  rcases le_or_gt x 0 with hx0 | hx0
-  · nlinarith
-  · nlinarith
-
-lemma hasDerivAt_RF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun x => RF s t x) (RxF s t x) x := by
-  have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
-    have := (hasDerivAt_id x).const_mul (cF s t)
-    unfold QF
-    convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
-    simp
-  have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
-  unfold RF RxF
-  convert this using 1
-  ring
-
-lemma hasDerivAt_RxF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun x => RxF s t x) (RxxF s t x) x := by
-  have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
-    have := (hasDerivAt_id x).const_mul (cF s t)
-    unfold QF
-    convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
-    simp
-  have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
-  unfold RxF RxxF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
 
 lemma cont_RF_on {x : ℝ} (hx : x < 1 / 9) : ContinuousOn (fun p : ℝ × ℝ => RF p.2 p.1 x) SQ := by
   unfold RF
@@ -470,14 +266,19 @@ lemma ball_bound {x₀ x : ℝ} (_hx₀ : x₀ < 1 / 9) (hx : x ∈ Metric.ball 
   have := (abs_lt.mp hx).2
   linarith
 
-lemma eps_pos {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : 0 < min ((1 / 9 - x₀) / 2) (1 / 18) :=
-  lt_min (by linarith) (by norm_num)
-
-lemma eps_le {x₀ : ℝ} : min ((1 / 9 - x₀) / 2) (1 / 18) ≤ 1 / 9 :=
-  (min_le_right _ _).trans (by norm_num)
-
 /-- **`F′ = ∫∫ ∂ₓR`** for `x < 1/9`. -/
 theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x₀) x₀ := by
+  have hasDerivAt_RF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+      HasDerivAt (fun x => RF s t x) (RxF s t x) x := by
+    have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
+      have := (hasDerivAt_id x).const_mul (cF s t)
+      unfold QF
+      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      simp
+    have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
+    unfold RF RxF
+    convert this using 1
+    ring
   set ε := min ((1 / 9 - x₀) / 2) (1 / 18) with hε
   have hε0 : 0 < ε := eps_pos hx₀
   have hball : ∀ x ∈ Metric.ball x₀ ε, x < 1 / 9 := fun x hx => by
@@ -511,6 +312,19 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
 
 /-- **`F″ = ∫∫ ∂ₓ²R`** for `x < 1/9`. -/
 theorem hasDerivAt_F1Z {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt F1Z (F2Z x₀) x₀ := by
+  have hasDerivAt_RxF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+      HasDerivAt (fun x => RxF s t x) (RxxF s t x) x := by
+    have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
+      have := (hasDerivAt_id x).const_mul (cF s t)
+      unfold QF
+      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      simp
+    have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
+    unfold RxF RxxF
+    convert this using 1
+    simp only [Pi.pow_apply]
+    field_simp
+    ring
   set ε := min ((1 / 9 - x₀) / 2) (1 / 18) with hε
   have hε0 : 0 < ε := eps_pos hx₀
   have hball : ∀ x ∈ Metric.ball x₀ ε, x < 1 / 9 := fun x hx => by

@@ -29,6 +29,9 @@ is fixed.  If either formula reproduces AME to <0.1%, the "density ×
 hyperbolic volume" picture is validated at the atomic binding scale.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
@@ -54,7 +57,7 @@ HBAR_Q = (q0 - 1.0) / q0
 HBAR_Q_SQ = HBAR_Q * HBAR_Q
 
 # Catalan's constant G ≈ 0.91597 — Dirichlet L(2, χ_{-4})
-CATALAN_G = 0.915965594177219015054603514932
+CATALAN_G = _NI.CATALAN
 VOL_BORROMEAN = 8.0 * CATALAN_G    # 7.32772475...
 
 # CODATA inputs — sourced from `codata_constants` (P31 audit: no

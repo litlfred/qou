@@ -29,6 +29,8 @@
 
   -- Ref: [sokal1980] https://doi.org/10.1063/1.524408
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness brick 3
+
+Archimedean step: T1 watson_uniqueness_rhp
 -/
 
 import Mathlib.Analysis.Complex.PhragmenLindelof

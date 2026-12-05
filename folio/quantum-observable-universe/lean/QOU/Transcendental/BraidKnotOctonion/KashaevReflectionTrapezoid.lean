@@ -41,13 +41,15 @@
   -- Ref: [leitner2026] QOU/Knot/KashaevProdEndpoint.lean
   -- Ref: [leitner2026] QOU/Archimedean/LobachevskyDerivative.lean
   -- Ref: [leitner2026] computations/probes/kashaev_reflection_probe.py
+
+Archimedean step: T2 kashaevErr_add_reflect (the reflected trapezoid error of ∫ log(2 sin)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevProdEndpoint
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **`Λ(π − t) = −Λ(t)`.**  From `Λ(t) = Cl₂(2t)/2`, `2π`-periodicity and
 oddness of `Cl₂`: `Cl₂(2π − 2t) = Cl₂(−2t) = −Cl₂(2t)`. -/

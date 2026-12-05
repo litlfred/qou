@@ -35,7 +35,7 @@ proved in `CechSphereGood`.
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C2
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [CommGroup G]
@@ -192,4 +192,4 @@ theorem nval_pull {κ : Type} {W : κ → Opens X} (hU : ConnFamily U) (r : κ �
   change sec (c.ev (r i) (r j) (r k) _ _ _) _ = _
   exact nev_apply hU _ _ _ _ _ _ _ _
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

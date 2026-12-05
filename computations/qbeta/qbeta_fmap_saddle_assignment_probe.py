@@ -25,13 +25,16 @@ Hyperbolic volumes are standard literature values (SnapPy census / Culler-Dunfie
 no fit, exact-rational not needed here — the sign (Vol=0 vs Vol>0) is the claim.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Literature hyperbolic volumes (SnapPy census). The load-bearing fact is the
 # ZERO vs POSITIVE dichotomy (torus vs hyperbolic), not the digits.
 VOL = {
     "trefoil 3_1 = T(2,3) (Q_β braid base σ₁σ₂σ₁)": 0.0,          # torus knot
-    "figure-eight 4_1 (Higgs/muon)": 2.029883212819,             # hyperbolic, amphichiral
-    "Borromean 6^3_2 (many-body 𝓜 input)": 7.327724753,          # hyperbolic
+    "figure-eight 4_1 (Higgs/muon)": _NI.VOL_4_1_12DP,             # hyperbolic, amphichiral
+    "Borromean 6^3_2 (many-body 𝓜 input)": _NI.VOL_BORROMEAN_9DP,          # hyperbolic
 }
 
 
