@@ -696,3 +696,11 @@ charts with the domain question of N25 reopened.
 So far the only #-multiplicative, conjugation-invariant charts found are the coloured-Jones
 monomials (family 2), which lose x ≤ 1, and E_Z applied per prime piece (route (i)), which is
 multiplicative by construction.
+
+Check for route (i): the production bound pieces are `bond(0) + shifted(Y, 1)` with
+bond(0) = (σ₀σ₁⁻¹)³ on strands 0–2 and Y on strands 1–3. The two parts share *two* strands
+(generator σ₁ occurs in both), so the bound word is not a visible braid connected sum, and the
+sub-multiplicativity of the centre chart under # does not act on it directly. Correction to the lead
+sent to M1: the P-cell anti-binding is not explained by a hidden # in the bound words, at least not
+a visible one. The nucleon words p, n, G are 3-strand closures (G is the Borromean rings, prime).
+So route (i) leaves production unchanged; it would only fix the rule for composite words.
