@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ZetaValues
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Core.BernoulliFunLowDegree
 
 /-!
 # Clausen and Glaisher–Clausen values from the Bernoulli Fourier series
@@ -119,27 +120,6 @@ theorem im_polylog_odd_exp {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc
   exact (hasSum_sin_div_pow_odd hk hθ).tsum_eq
 
 /-! ### `k = 1` explicitly -/
-
-/-- The second Bernoulli polynomial: `B₂(x) = x² − x + 1/6`. -/
-theorem bernoulliFun_two (x : ℝ) : bernoulliFun 2 x = x ^ 2 - x + 1 / 6 := by
-  simp_rw [bernoulliFun, Polynomial.bernoulli, Polynomial.map_sum, Polynomial.map_monomial,
-    Finset.sum_range_succ, Polynomial.eval_add, Polynomial.eval_monomial]
-  rw [Finset.sum_range_zero, Polynomial.eval_zero, zero_add, bernoulli_one,
-    bernoulli_eq_bernoulli'_of_ne_one zero_ne_one, bernoulli'_zero,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 2 ≠ 1), bernoulli'_two]
-  norm_num
-  ring
-
-/-- The third Bernoulli polynomial: `B₃(x) = x³ − (3/2)x² + (1/2)x`. -/
-theorem bernoulliFun_three (x : ℝ) : bernoulliFun 3 x = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
-  simp_rw [bernoulliFun, Polynomial.bernoulli, Polynomial.map_sum, Polynomial.map_monomial,
-    Finset.sum_range_succ, Polynomial.eval_add, Polynomial.eval_monomial]
-  rw [Finset.sum_range_zero, Polynomial.eval_zero, zero_add, bernoulli_one,
-    bernoulli_eq_bernoulli'_of_ne_one zero_ne_one, bernoulli'_zero,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 2 ≠ 1), bernoulli'_two,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 3 ≠ 1), bernoulli'_three]
-  norm_num
-  ring
 
 /-- **`Re Li₂(e^{iθ})`.** For `0 ≤ θ ≤ 2π`,
 `Σ_{n≥1} cos(nθ)/n² = π²/6 − πθ/2 + θ²/4`. -/
