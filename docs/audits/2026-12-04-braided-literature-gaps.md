@@ -32,6 +32,10 @@ simple column `b'` (Coste–Gannon, Ng–Schauenburg, Dong–Lin–Ng, for this 
 * **At even level, nothing algebraic fixes it**: the two signs are exchanged by a Galois
   automorphism of `ℚ(ζ)`. Any choice between them is a choice of complex embedding, the one
   archimedean step of §7e.
+* **Positivity fixes it at every positive `q`** (`positivity_fixes_sign`, Derived): at `q > 0` every
+  quantum dimension is positive and `[2]_{−q} < 0`. The pinned `q₀ ≈ 1.10998` is positive, so in
+  production the Kazhdan–Wenzl sign is already fixed and is **not** a third open bit. Positivity is
+  blind to `q ↦ q⁻¹` (`positivity_blind_to_inversion`), so it does not touch χ.
 * **The colour weights do not depend on the sign**, so the mass-tower colour slot (N13/N16) is
   sign-free.
 
@@ -39,7 +43,7 @@ simple column `b'` (Coste–Gannon, Ng–Schauenburg, Dong–Lin–Ng, for this 
 
 | Unknown | Link |
 |---|---|
-| Sign bits χ, C (qou-pm7s, "record both, adopt none") | At most one of them can be the `sl₂` Kazhdan–Wenzl sign. That sign is fixed by modularity at odd level, and is a Galois/embedding choice at even level (Derived). Which of χ, C it is, if either, is open |
+| Sign bits χ, C (qou-pm7s, "record both, adopt none") | The Kazhdan–Wenzl sign is `q ↦ −q`, neither χ (`q ↦ q⁻¹`) nor C (conjugation, fixes real `q₀`), and it is fixed by `q₀ > 0` / positivity (Derived). So the open bits stay exactly χ and C; positivity cannot fix χ (Derived), and C fixes real `q₀`. Earlier note: at most one of them can be the `sl₂` Kazhdan–Wenzl sign. That sign is fixed by modularity at odd level, and is a Galois/embedding choice at even level (Derived). Which of χ, C it is, if either, is open |
 | Chirality and hypercharge bits (qou-h0zz, qou-n24q) | For `sl₃` the Kazhdan–Wenzl twist is a cube root of unity, not a sign, so it cannot be a ±1 bit. The Witt-group route is item 6 (a sibling thread owns it) |
 | N30 colour factor `(−q⁻¹)^{n₊}` | The `−q⁻¹` is the same `q ↦ −q` substitution as the sign twist on the `sl₂` part; whether N30's sign is a convention or a choice depends on this |
 | N13 Markov parameter `z = q³/(q²+1)` | `z(−q) = −z(q)`: the mass channel itself sees the sign, while the colour weights (N16) do not (Derived for the weights) |

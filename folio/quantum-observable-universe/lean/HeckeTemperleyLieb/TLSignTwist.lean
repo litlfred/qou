@@ -33,6 +33,10 @@ categories and the modular closure*, Adv. Math. 150 (2000) 151–201, and Brugui
    has a nontrivial Müger centre. **At odd level, nondegeneracy of the braiding fixes the sign**;
    at even level it does not.
 
+5. `positivity_fixes_sign`: at `q > 0` all quantum dimensions are positive and `[2]_{−q} < 0`, so
+   positivity of dimensions (unitarity) fixes the sign at every positive `q`, in particular at the
+   pinned `q₀`. `positivity_blind_to_inversion`: positivity cannot see `q ↦ q⁻¹` (the time bit χ).
+
 Reading (not a theorem): of the open sign bits, the `sl₂` Kazhdan–Wenzl sign is the one the fusion
 rules leave free; a modularity requirement removes it at odd level only. Nothing here adopts a sign
 bit.
@@ -250,5 +254,47 @@ theorem sMatrix_neg_det_eq_zero_of_odd {ζ : Rˣ} (k : ℕ) (ho : Odd (k + 2))
   exact Matrix.det_eq_zero_of_column_eq_zero (Fin.last k) (fun i => by simp)
 
 end Odd
+
+/-! ## 5. Positivity fixes the sign at every positive `q`, and is blind to `q ↦ q⁻¹` -/
+
+section Positivity
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem qIntBal_nonneg (q : Kˣ) (hq : 0 < (q : K)) (n : ℕ) : 0 ≤ qIntBal q n := by
+  induction n with
+  | zero => simp [qIntBal]
+  | succ n ih =>
+    simp only [qIntBal]
+    have h1 : 0 < ((q ^ (n : ℤ) : Kˣ) : K) := by
+      rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hq n
+    have h2 : 0 < ((q⁻¹ : Kˣ) : K) := by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq
+    exact add_nonneg h1.le (mul_nonneg h2.le ih)
+
+/-- **Every quantum dimension is positive at `q > 0`.** -/
+theorem qIntBal_pos (q : Kˣ) (hq : 0 < (q : K)) {n : ℕ} (hn : 1 ≤ n) : 0 < qIntBal q n := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  simp only [qIntBal]
+  have h1 : 0 < ((q ^ (m : ℤ) : Kˣ) : K) := by
+    rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact pow_pos hq m
+  have h2 : 0 < ((q⁻¹ : Kˣ) : K) := by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq
+  exact add_pos_of_pos_of_nonneg h1 (mul_nonneg h2.le (qIntBal_nonneg q hq m))
+
+/-- **Positivity fixes the Kazhdan–Wenzl sign.** At `q > 0` every `[n]_q` (`n ≥ 1`) is positive,
+while at `−q` the dimension `[2]_{−q}` of the fundamental is negative. So among `{q, −q}`
+exactly one has all quantum dimensions positive. -/
+theorem positivity_fixes_sign (q : Kˣ) (hq : 0 < (q : K)) :
+    (∀ n, 1 ≤ n → 0 < qIntBal q n) ∧ qIntBal (-q) 2 < 0 := by
+  refine ⟨fun n hn => qIntBal_pos q hq hn, ?_⟩
+  rw [show (2 : ℕ) = 1 + 1 from rfl, qdim_neg q 1, pow_one, neg_one_mul, neg_lt_zero]
+  exact qIntBal_pos q hq (by norm_num)
+
+/-- **Positivity is blind to the time bit `q ↦ q⁻¹`.** If `q > 0` then `q⁻¹ > 0`, so every
+quantum dimension at `q⁻¹` is positive as well. -/
+theorem positivity_blind_to_inversion (q : Kˣ) (hq : 0 < (q : K)) {n : ℕ} (hn : 1 ≤ n) :
+    0 < qIntBal q⁻¹ n :=
+  qIntBal_pos q⁻¹ (by rw [Units.val_inv_eq_inv_val]; exact inv_pos.mpr hq) hn
+
+end Positivity
 
 end QOU.HeckeTemperleyLieb.SignTwist
