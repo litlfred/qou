@@ -1,6 +1,6 @@
 *Let $w = e^{i\pi/3}$, so $w^3 = -1$ and $w^2 - w + 1 = 0$, and let $T$ be the
-ideal triangulation made of two copies of the ideal tetrahedron of shape $w$. Then all three
-dihedral angles of each tetrahedron equal $\pi/3$; the two edge equations of the figure-eight
+ideal triangulation made of two copies of the ideal tetrahedron of shape $w$. Then the first
+dihedral angle of each tetrahedron is $\pi/3$; the two edge equations of the figure-eight
 gluing,*
 
 $$
@@ -12,7 +12,10 @@ $$
 *hold; and the volume of $T$ is $2\,\mathrm{Cl}_2(\pi/3) = \mathrm{Vol}(4_1)$.*
 
 *Proof.* Both edge equations are :refterm[polynomial]{#polynomial} identities modulo $w^2 - w + 1$, so they reduce to
-the minimal polynomial of the shape over $\mathbb{Q}(\sqrt{-3})$. The shape lies on the unit
+the minimal polynomial $w^2 - w + 1$ of the shape over $\mathbb{Q}$, whose splitting field is
+$\mathbb{Q}(\sqrt{-3})$. The other two dihedral angles are also $\pi/3$, since
+$1/(1-w) = w$ and $1 - 1/w = w$ for this $w$; that is a one-line computation and not stated in the
+formalisation. The shape lies on the unit
 circle, where the [Kummer–Bloch–Wigner identity](#thm:kummer-bloch-wigner-identity) gives the
 volume of one tetrahedron as $\mathrm{Cl}_2(\arg w) = \mathrm{Cl}_2(\pi/3)$ with no radial
 argument; there are two tetrahedra. $\square$

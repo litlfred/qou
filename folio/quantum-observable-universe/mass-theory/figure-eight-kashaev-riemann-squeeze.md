@@ -1,4 +1,4 @@
-*For $N \ge 1$ put $h = \pi/N$ and*
+*For $N \ge 2$ put $h = \pi/N$ and*
 
 $$
 E(N) \;=\; \Bigl|\tfrac{1}{2}\mathrm{Cl}_2(2h)\Bigr| \;+\; h\,\bigl|\log(2\sin h)\bigr|
