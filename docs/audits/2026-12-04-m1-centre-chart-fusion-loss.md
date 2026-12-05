@@ -348,10 +348,21 @@ k = 1, 2 (difference 0 at working precision). With polar nucleons and the polar 
 With the proved tail past 9 (≤ 0.0235), u₃ ∈ [0.280, 0.327], that is **1.27 to 1.49 MeV in U-1, the same for ³H and ³He**.
 The sign-only letters forget the p/n difference, because the two nucleon words differ only in letter magnitudes. AME's
 connected u₃ is 1.81 (³H) and 1.04 (³He) MeV, mean 1.43. This is the first reading on file that is neither 2–4× too large
-nor 1000× too small. It is reported in the order it was derived (the reading was fixed before the comparison, as the
+nor 1000× too small, but see the next paragraph: the polar reading is not a braid invariant. It is reported in the order it was derived (the reading was fixed before the comparison, as the
 consistent completion of the coupler-only polar test) and nothing is wired. Open points: (i) the polar reading is not yet
 shown to be Markov compatible or presentation independent, since sign(L_c) is taken letter by letter; (ii) the p/n split
 is lost; (iii) a production row needs Carl's tap.
+
+**The polar reading is not a braid-group representation** (`computations/probes/mtower/m1_polar_braid_relation_probe.py`,
+output `.K4.out.txt`). On three cables of colour k I compared full matrices on every channel. With the real letters, the
+braid relation σ₀σ₁σ₀ = σ₁σ₀σ₁ and B3-Bor = B3-Com (Lean `bor3_eq_com3`) hold exactly, k = 1..4. With the polar
+letters (sign(λ), q-6j recoupling at q₀) both fail. The largest entry difference is 0.016, 0.064, 0.18, 0.35 for the
+braid relation and 0.019, 0.074, 0.16, 0.30 for Bor vs Com, at k = 1..4. The polar letters combine eigenvalues at q = 1
+(signs) with recoupling at q = q₀, which is inconsistent. So the polar u₃ values above (1.27–1.49 MeV with polar
+nucleons, 2.5–2.9 MeV with the polar coupler only) depend on the word chosen, not only on the braid. They are not
+invariants and are not candidates for production as they stand. A consistent unitary version needs the letters and the
+recoupling at the same unitary point, i.e. q on the unit circle. That is a change of master parameter and only Carl can
+make it.
 
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
