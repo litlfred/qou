@@ -65,7 +65,7 @@ re-exported here. The field forms used below are read off with `div_eq_mul_inv`.
 export QOU.Core.PolylogArgumentAlgebra (one_sub_mul_pos inner_left_pos inner_left_lt_one inner_right_pos
   inner_right_lt_one root_bounds root_of_mul_one_sub_eq_one root_of_mul_eq_sub_one)
 
-open QOU.QPochhammer QOU.Archimedean QOU.QBeta.FiveTwoRogersReflection
+open QPochhammer DilogReflection FiveTwoRogersReflection
 open Filter Topology
 
 variable {x y : ℝ}
