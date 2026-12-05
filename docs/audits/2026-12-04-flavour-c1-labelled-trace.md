@@ -231,3 +231,25 @@ q = 1 value Q_β/m_e = 3/4?
   The q-structure of g_A⁽⁰⁾ is the current loop. The 5/3 still comes from the spin-flavour charge, not from
   the loop. Card outcome (coordinator, standing rule): "Record it, test it on the rate"; C1 is not replaced
   and nothing is wired.
+
+## 12. Everything in Lean, and 5/3 as a (2,1)-block eigenweight (Dec 5, Carl: "lean prove all of your assertions… find that 5/3… an eigen weight… one of the blocks")
+
+`QOU/Nuclear/AxialBlockEigenweight.lean` (CommRing; the q = 1 values over ℚ; sorry-free, standard axioms).
+
+* **The probe facts of §11 are now in Lean.** The coproducts Δ²E and Δ²F are defined on (C²)^⊗3.
+  - Their weight-space blocks are one matrix N = !![q⁻¹,1,0;1,0,1;0,1,q] (`E_block`, `F_block`).
+  - N intertwines both braid generators between W_p and W_n (`N_intertwines_*`), and J = N² (`J_eq_N_sq`).
+  - The other loop order runs through uuu and ddd and gives J − 1 on both spaces (`FE_on_Wp`, `E_dn_block`,
+    `F_dn_block`). Its functional is exactly the extra term (q⁻¹ − q)[3]/[2]³, and its classical ratio
+    to C1 is 1 (`otherOrder_eq`, `otherOrder_classical`).
+* **5/3.** The χ₍₃₎ line of W_p is w, and P' = [3]·1 − wwᵀ is [3] times the (2,1)-block projector
+  (`Pp_sq`, `Pp_w`). Compress the one-strand spin σ_z^(i) to the (2,1) block.
+  - It satisfies M'_i² = [3]([3]+a_i)M'_i − a_i[3]²P' (`Mquad1..3`), so its eigenweights on the block
+    are 1 and μ_i = a_i/[3], with Σμ_i = −1 (`a_sum`).
+  - At q = 1 every μ_i is −1/3 (`eigenweights_one`).
+  - ½Σ_i tr(M_i²) = 3 − 4/[3] (`sum_trace_Msq`), which at q = 1 is ½·3·(1 + 1/9) = **5/3**
+    (`axial_eigenweight_one`). This equals the corpus SU(6) value (`eq_spinFlavour_value`).
+* **Why that block sum is g_A** (stated, not in Lean): the SU(6) proton is the S₃-invariant
+  pairing of the spin and isospin (2,1) multiplicity spaces, and σ_z^(i) and τ₃^(i) compress to the
+  same M_i on each. So ⟨Σσ_zτ₃⟩ = ½Σ tr(M_i²).
+* The q-deformation 3 − 4/[3] is not the corpus g_A⁽⁰⁾ = (5/3)(1 − [2]⁻²). It is recorded and not adopted.
