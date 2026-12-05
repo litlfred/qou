@@ -61,6 +61,9 @@ Connected terms and further leads (Dec 5, 00:20–01:10 UTC):
   as one factor is on split strands (cluster property).
 * `HeckeAntisymThree`: degree-3 Woronowicz/Nichols wedge, `X = Σ λ^{ℓ(w)} T_w` with `sᵢX = Xsᵢ = λX`
   and `X² = (1+λ²)(1+λ²+λ⁴)X` for either root `λ` of `t² = ht + 1`.
+* `TwistedFrobeniusHopf/SweedlerAntipodeFromFrobenius`: Collins–Duncan on Sweedler's `H₄`
+  (`S² ≠ id`): with the integral `Λ = X + GX` and the Frobenius form `λ = frob`, `λ(Λ) = 1`,
+  `S(a) = ∑ Λ₍₁₎ λ(a Λ₍₂₎)`. The antipode is the composite of the Frobenius dualities.
 * Majid's braided binomial theorem with divided powers is already on main
   (`MathlibExt/HasseSchmidtAndQDividedPowerRMatrix`: `q_binomial_braided_pow`,
   `q_divided_power_braided_binomial`); lead 5 needs no new Lean.
