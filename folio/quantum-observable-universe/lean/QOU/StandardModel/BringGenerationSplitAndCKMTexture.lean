@@ -737,11 +737,10 @@ theorem conj_mul (z w : QuadI R) : conj (z * w) = conj z * conj w :=
 
 theorem conj_sum {ι : Type*} (s : Finset ι) (f : ι → QuadI R) :
     conj (∑ x ∈ s, f x) = ∑ x ∈ s, conj (f x) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact QuadI.ext (by simp) (by simp)
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, Finset.sum_cons]
       exact QuadI.ext (by simp [← ih]) (by simp [← ih]; ring)
 
 end QuadI

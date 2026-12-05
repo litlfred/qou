@@ -81,7 +81,7 @@ import QOU.Transcendental.MassTheory.OrthoschemeLambdaSum
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory Set
-open QOU.Archimedean QOU.Archimedean.IdealTetrahedronConcavity
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
 
 /-! ### 1. Frame expansions
 

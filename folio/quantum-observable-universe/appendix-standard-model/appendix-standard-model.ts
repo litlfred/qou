@@ -52,6 +52,7 @@ export default chapter({
         "braid-chirality-blind-to-hypercharge-sign",
         "hypercharge-glue-witt-class",
         "weyl-fermion-count-mod-sixteen",
+        "hypercharge-glue-aligns-orientations",
         "strands-are-bring-elliptic-quotients",
         "bring-conjugation-on-gm",
         "colour-strand-count",

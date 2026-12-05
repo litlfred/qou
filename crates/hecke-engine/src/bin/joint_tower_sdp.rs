@@ -163,7 +163,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, 1, 1]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(0.51099895),
+            b_ame_mev: Some(qou_named_inputs::M_E_MEV_8DP),
         },
         // ─── ℓ = 1  nucleon ────────────────────────────────────
         RegistryEntry {
@@ -173,7 +173,7 @@ fn registry() -> Vec<RegistryEntry> {
             braid: BraidRep::Letters(vec![1, -2, 1, -2, 1, -2]),
             rho_factor: 1,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(938.272),
+            b_ame_mev: Some(qou_named_inputs::M_P_MEV_3DP),
         },
         RegistryEntry {
             name: "neutron",
@@ -307,7 +307,7 @@ fn registry() -> Vec<RegistryEntry> {
             ]),
             rho_factor: 4,
             methodology: cert::Methodology::PrincipledDerivation,
-            b_ame_mev: Some(28.2957),
+            b_ame_mev: Some(qou_named_inputs::AME2020_B_He4_MEV),
         },
         // ─── ℓ = 4  lithium-6 (canonical atom_braid_word_3A(3,3)) ─
         //

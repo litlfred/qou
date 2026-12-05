@@ -133,7 +133,7 @@ def run(group: str = "low") -> dict[str, object]:
             bame = mp.mpf(str(bame_raw))
             B_sym = mp.mpf(str(r["B_sym"]))
             B_sym_ent = mp.mpf(str(r["B_sym_ent"])) if r["B_sym_ent"] is not None else None
-            ec_mev = mp.mpf(str(coulomb_energy_mev(Z, A)))
+            ec_mev = mp.mpf(str(coulomb_energy_mev(Z, A, cell="one")))
 
             lam = ground_state_su4_partition_fast(Z, N)
             w_lam_unnorm = hk4.eval_W_lambda(lam)

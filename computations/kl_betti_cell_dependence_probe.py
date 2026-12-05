@@ -36,6 +36,9 @@ cell, so it cannot resolve the cell-ambiguity this probe exposes.
 Primitives (sgn, dim, χ, y, RSK) copied verbatim from
 `delta_lambda_binding_full_evaluation.py`.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys, json, math, time, ast
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,7 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
 m_e = mpf('0.51099895069')
-B_AME_D = 2.22452
+B_AME_D = _NI.AME2020_B_H2_MEV
 N = 6                         # deuteron lives in H_6 / S_6
 CANONICAL_F_SUM = mpf('-0.743781')   # known f^λ deuteron sum (reproduced below)
 

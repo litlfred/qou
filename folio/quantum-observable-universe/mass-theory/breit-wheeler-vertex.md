@@ -33,7 +33,7 @@ The product is the normal-form basis element $L_+$, a two-strand entangled state
 $$
   L_+ \cdot \sigma_0 = \sigma_0\sigma_1\sigma_0 = e^-.
 $$
-The positron $e^+$ is supplied by the mirror process $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$. The complete vertex pairs orthogonal photons to produce the chiral $e^\pm$ channels.
+The positron $e^+$ is the same word $\sigma_0\sigma_1\sigma_0$ with dual strand weights ([antiparticle](#def:antiparticle)), so the Hecke computation above supplies the word of both members of the pair; the weights, which the Hecke algebra does not carry, decide which is $e^-$ and which is $e^+$. The mirror word $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ is the time-reversed electron, not the positron. The complete vertex pairs orthogonal photons to produce the $e^\pm$ channels.
 
 ## Polarisation selection rule (model statement)
 

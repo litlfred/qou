@@ -1,0 +1,24 @@
+{
+ "$comment": "Exclusions for scripts/saddle-exactness-audit.py (milestone qou-sdx0): scope -> file -> {marker: reason}. A marker is excluded only where the saddle location is nonetheless exact (closed form, or Z-polynomial + root selector, critical equation proved). Classified 2026-12-04; a reviewer may move an entry back.",
+ "lean": {
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean": {
+   "decimal": "rational bracket [23/10, 24/10] isolating the real root of t^3 - 3t^2 + 2t - 1; the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it",
+   "ivt": "the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
+   "choice": "realRoot is the root in (0,1) of y^3 - 2y^2 + 3y - 1 (realRoot_spec); the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": {
+   "ivt": "exists_real_root of y^3 - 2y^2 + 3y - 1 on (0,1); the location is a root of an explicit Z-polynomial, isolated by a rational bracket; the IVT/choice only inhabits it"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": {
+   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at y = pi/4"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume.lean": {
+   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at a = 3pi/4"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
+   "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
+  }
+ }
+}

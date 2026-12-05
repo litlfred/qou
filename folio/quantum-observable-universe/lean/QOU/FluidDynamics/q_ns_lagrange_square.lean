@@ -2,7 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Polynomial
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -25,7 +25,7 @@ Bean `qou-q3dc` (q-NS Part A). The linear-algebra step of the triple-product pos
   `g`.
 * `phi_aeval_chain`: if moreover `φ (w i) = c` at one index `i₀` and `0` elsewhere, then
   `φ (g(L) w_{i₀}) = c · g(T)_{i₀ i₀}`.
-* `diag_sq_nonneg`: over an ordered field, if `T` is symmetric for a positive weight `ω`
+* `diag_sq_nonneg`: over an ordered commutative ring, if `T` is symmetric for a positive weight `ω`
   (`ω_i T_ij = ω_j T_ji`), then `(g(T)²)_{i₀ i₀} ≥ 0` for every polynomial `g`.
   Indeed `ω_{i₀} (g(T)²)_{i₀ i₀} = Σ_j ω_j g(T)_{j i₀}² ≥ 0`.
 * `tri`, `triWeight`, `tri_symm`, `triWeight_pos`: a tridiagonal matrix whose off-diagonal
@@ -43,7 +43,7 @@ open Polynomial Matrix Finset
 
 section Calculus
 
-variable {K : Type*} [Field K] {M : Type*} [AddCommGroup M] [Module K M]
+variable {K : Type*} [CommRing K] {M : Type*} [AddCommGroup M] [Module K M]
 variable {N : ℕ} (L : M →ₗ[K] M) (Y : Submodule K M) (w : Fin N → M) (T : Matrix (Fin N) (Fin N) K)
 
 /-- `ψ v = Σ_j v_j • w_j`. -/
@@ -140,7 +140,7 @@ end Calculus
 
 section Square
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {N : ℕ}
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {N : ℕ}
 variable {T : Matrix (Fin N) (Fin N) K} (ω : Fin N → K)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
@@ -186,20 +186,20 @@ end Square
 
 section Tri
 
-variable {K : Type*} [Field K] (N : ℕ) (d U W : ℕ → K)
+variable {K : Type*} [CommRing K] (N : ℕ) (d U W : ℕ → K)
 
 /-- The tridiagonal matrix with column `j` equal to `d_j e_j + U_j e_{j+1} + W_j e_{j−1}`. -/
 def tri : Matrix (Fin N) (Fin N) K := fun i j =>
   if (i : ℕ) = j then d j else if (i : ℕ) = j + 1 then U j else if (i : ℕ) + 1 = j then W j else 0
 
 /-- The weight `ω_{k+1} = ω_k W_{k+1} / U_k`, `ω_0 = 1`. -/
-def triWeight : ℕ → K
+noncomputable def triWeight : ℕ → K
   | 0 => 1
-  | k + 1 => triWeight k * W (k + 1) / U k
+  | k + 1 => triWeight k * W (k + 1) * Ring.inverse (U k)
 
 variable {N U W}
 
-theorem tri_symm (hU : ∀ k, k + 1 < N → U k ≠ 0) (i j : Fin N) :
+theorem tri_symm (hU : ∀ k, k + 1 < N → IsUnit (U k)) (i j : Fin N) :
     triWeight U W i * tri N d U W i j = triWeight U W j * tri N d U W j i := by
   unfold tri
   rcases i with ⟨i, hi⟩
@@ -212,28 +212,33 @@ theorem tri_symm (hU : ∀ k, k + 1 < N → U k ≠ 0) (i j : Fin N) :
     have a1 : ¬ (j = j + 1) := by omega
     have a2 : ¬ (j = j + 1 + 1) := by omega
     simp only [h1, a1, a2, if_true, if_false, triWeight]
-    rw [div_mul_cancel₀ _ (hU j hi)]
+    linear_combination (triWeight U W j * W (j + 1)) * Ring.inverse_mul_cancel _ (hU j hi)
   by_cases h3 : i + 1 = j
   · subst h3
     have a1 : ¬ (i + 1 = i) := by omega
     simp only [h1, h2, a1, if_true, if_false, triWeight]
-    rw [div_mul_cancel₀ _ (hU i hj)]
+    linear_combination (-(triWeight U W i * W (i + 1))) * Ring.inverse_mul_cancel _ (hU i hj)
   · have h1' : j ≠ i := fun h => h1 h.symm
     have h2' : j ≠ i + 1 := fun h => h3 h.symm
     have h3' : j + 1 ≠ i := fun h => h2 h.symm
     simp [h1, h2, h3, h1', h2', h3']
 
 theorem triWeight_pos [LinearOrder K] [IsStrictOrderedRing K]
-    (h : ∀ k, k + 1 < N → 0 < U k * W (k + 1)) (k : ℕ) (hk : k < N) : 0 < triWeight U W k := by
+    (h : ∀ k, k + 1 < N → 0 < U k * W (k + 1)) (hU : ∀ k, k + 1 < N → IsUnit (U k)) (k : ℕ)
+    (hk : k < N) : 0 < triWeight U W k := by
   induction k with
   | zero => simp [triWeight]
   | succ k ih =>
     have hUW := h k hk
-    have hU : U k ≠ 0 := by intro h0; rw [h0, zero_mul] at hUW; exact lt_irrefl _ hUW
-    have e : triWeight U W (k + 1) = triWeight U W k * (U k * W (k + 1)) / (U k * U k) := by
-      simp only [triWeight]; field_simp
+    have e1 : U k * Ring.inverse (U k) = 1 := Ring.mul_inverse_cancel _ (hU k hk)
+    have hi : Ring.inverse (U k) ≠ 0 := fun h0 => by
+      rw [h0, mul_zero] at e1; exact zero_ne_one e1
+    have e : triWeight U W (k + 1) =
+        triWeight U W k * (U k * W (k + 1)) * (Ring.inverse (U k) * Ring.inverse (U k)) := by
+      simp only [triWeight]
+      linear_combination (-(triWeight U W k * W (k + 1) * Ring.inverse (U k))) * e1
     rw [e]
-    exact div_pos (mul_pos (ih (by omega)) hUW) (mul_self_pos.mpr hU)
+    exact mul_pos (mul_pos (ih (by omega)) hUW) (mul_self_pos.mpr hi)
 
 end Tri
 

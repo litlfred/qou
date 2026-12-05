@@ -76,7 +76,7 @@ def em_np(c):
 
 
 def mirror3(c):
-    return ce.mirror_displacement_mev(2, 1, 3) / c               # 1/c scaling of every row
+    return ce.mirror_displacement_mev(2, 1, 3, cell="one") / c               # 1/c scaling of every row
 
 
 arms = {"A_c=1": mp.mpf(1), "B_c^3=3/2": mp.cbrt(mp.mpf(3) / 2)}

@@ -12,7 +12,8 @@ closure permutation `QOU.Knot.BraidClosure.closurePerm`. No measured value enter
 
 | term | word | closure | source of the word |
 |---|---|---|---|
-| antiparticle | reverse every crossing | same components | `def:positron-knot`, owner 2026-12-03 |
+| antiparticle | same word, dual strand weights | same closure | `def:antiparticle`, owner 2026-12-05 (Route A) |
+| time reversal | reverse every crossing | same components | named choice N29 |
 | muon | `σ₀⁴σ₁⁻¹ ∈ B₃` | `T(2,4)`, lk 2 | owner 2026-11-28 (least-crossing ladder) |
 | tau lepton | `σ₀⁶σ₁⁻¹ ∈ B₃` | `T(2,6)`, lk 3 | owner 2026-11-29 (the `T(2,6)` class) |
 | lepton | `e, μ, τ` or the neutrino | | the ladder plus the unknot |
@@ -34,47 +35,159 @@ namespace QOU.StandardModel.Particles
 
 open QOU.BraidKnot QOU.Knot.BraidClosure
 
-/-! ## Antiparticle -/
+/-! ## Time reversal -/
 
-/-- **Antiparticle.** The antiparticle of a particle word reverses every crossing and keeps the
-letters in order: `σᵢ ↦ σᵢ⁻¹`, `σᵢ⁻¹ ↦ σᵢ` (`def:positron-knot`; owner ruling 2026-12-03,
-crossing orientation marks particle against antiparticle). -/
-def antiparticle {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
+/-- **Time reversal.** Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
+`σᵢ⁻¹ ↦ σᵢ`. The positive crossing is the forward direction of time (named choice N29), so this
+sends a word to its time-reversed mirror. It is *not* the antiparticle map (owner card
+2026-12-05, Route A: "weights flip"); see `antiparticle` below. Until 2026-12-05 this map was
+called `antiparticle`. -/
+def timeReversal {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
 
-@[simp] theorem antiparticle_nil {n : ℕ} : antiparticle ([] : BraidWord n) = [] := rfl
+@[simp] theorem timeReversal_nil {n : ℕ} : timeReversal ([] : BraidWord n) = [] := rfl
 
-@[simp] theorem antiparticle_cons {n : ℕ} (c : BraidCrossing n) (w : BraidWord n) :
-    antiparticle (c :: w) = flipSign c :: antiparticle w := rfl
+@[simp] theorem timeReversal_cons {n : ℕ} (c : BraidCrossing n) (w : BraidWord n) :
+    timeReversal (c :: w) = flipSign c :: timeReversal w := rfl
 
-/-- Taking the antiparticle twice gives the particle back. -/
-theorem antiparticle_antiparticle {n : ℕ} (w : BraidWord n) :
-    antiparticle (antiparticle w) = w := by
+/-- Time reversal is an involution. -/
+theorem timeReversal_timeReversal {n : ℕ} (w : BraidWord n) :
+    timeReversal (timeReversal w) = w := by
   induction w with
   | nil => rfl
   | cons c w ih =>
-    simp only [antiparticle_cons, ih]
+    simp only [timeReversal_cons, ih]
     cases c; simp [flipSign]
 
-/-- The antiparticle has the opposite writhe. -/
-theorem writhe_antiparticle {n : ℕ} (w : BraidWord n) :
-    BraidWord.writhe (antiparticle w) = - BraidWord.writhe w := by
+/-- Time reversal negates the writhe. -/
+theorem writhe_timeReversal {n : ℕ} (w : BraidWord n) :
+    BraidWord.writhe (timeReversal w) = - BraidWord.writhe w := by
   induction w with
   | nil => simp
   | cons c w ih =>
-    simp only [antiparticle_cons, BraidWord.writhe_cons, ih, flipSign]
+    simp only [timeReversal_cons, BraidWord.writhe_cons, ih, flipSign]
     cases c.positive <;> simp <;> ring
 
-/-- The antiparticle permutes the strands as the particle does. -/
-theorem closurePerm_antiparticle {n : ℕ} (w : BraidWord n) :
-    closurePerm (antiparticle w) = closurePerm w := by
+/-- Time reversal permutes the strands as the word does. -/
+theorem closurePerm_timeReversal {n : ℕ} (w : BraidWord n) :
+    closurePerm (timeReversal w) = closurePerm w := by
   induction w with
   | nil => rfl
   | cons c w ih => simp [ih]
 
-/-- So the antiparticle closes to the same number of components. -/
-theorem components_antiparticle {n : ℕ} (w : BraidWord n) :
-    components (antiparticle w) = components w := by
-  simp [components, closurePerm_antiparticle]
+/-- So the time-reversed word closes to the same number of components. -/
+theorem components_timeReversal {n : ℕ} (w : BraidWord n) :
+    components (timeReversal w) = components w := by
+  simp [components, closurePerm_timeReversal]
+
+/-! ## Strand weights and the antiparticle -/
+
+/-- **Strand weight.** The weight a strand of a particle word carries: the weak isospin `T₃`,
+the baryon number `B` and the hypercharge `Y` (`def:antiparticle`, `up-quark-properties`,
+`lepton-word-gauge-ledger`). These are labels of the model, not measured values. -/
+structure StrandWeight where
+  /-- Weak isospin `T₃`. -/
+  t3 : ℚ
+  /-- Baryon number `B`. -/
+  baryon : ℚ
+  /-- Hypercharge `Y`. -/
+  hypercharge : ℚ
+  deriving DecidableEq
+
+namespace StrandWeight
+
+/-- The **dual weight**: every component changes sign. -/
+instance : Neg StrandWeight := ⟨fun w => ⟨-w.t3, -w.baryon, -w.hypercharge⟩⟩
+
+@[simp] theorem neg_t3 (w : StrandWeight) : (-w).t3 = -w.t3 := rfl
+@[simp] theorem neg_baryon (w : StrandWeight) : (-w).baryon = -w.baryon := rfl
+@[simp] theorem neg_hypercharge (w : StrandWeight) : (-w).hypercharge = -w.hypercharge := rfl
+
+@[simp] theorem neg_neg (w : StrandWeight) : - -w = w := by
+  cases w
+  show StrandWeight.mk (- -_) (- -_) (- -_) = _
+  simp only [_root_.neg_neg]
+
+/-- The charge read from a weight, `Q = T₃ + Y/2`. -/
+def charge (w : StrandWeight) : ℚ := w.t3 + w.hypercharge / 2
+
+/-- The dual weight has the opposite charge. -/
+theorem charge_neg (w : StrandWeight) : (-w).charge = - w.charge := by
+  simp [charge]; ring
+
+/-- Dualising `T₃` alone, keeping `B` and `Y`: the narrow reading Route A rules out. -/
+def flipT3Only (w : StrandWeight) : StrandWeight := ⟨-w.t3, w.baryon, w.hypercharge⟩
+
+/-- The up-quark weight, `T₃ = 1/2`, `B = Y = 1/3` (`up-quark-properties`). -/
+def upQuark : StrandWeight := ⟨1/2, 1/3, 1/3⟩
+
+/-- The down-quark weight, `T₃ = -1/2`, `B = Y = 1/3`. -/
+def downQuark : StrandWeight := ⟨-1/2, 1/3, 1/3⟩
+
+/-- The electron weight, `T₃ = -1/2`, `B = 0`, `Y = -1` (`lepton-word-gauge-ledger`). -/
+def electron : StrandWeight := ⟨-1/2, 0, -1⟩
+
+theorem charge_upQuark : upQuark.charge = 2/3 := by norm_num [charge, upQuark]
+theorem charge_downQuark : downQuark.charge = -1/3 := by norm_num [charge, downQuark]
+theorem charge_electron : electron.charge = -1 := by norm_num [charge, electron]
+
+/-- The whole-weight dual gives the positron charge `+1`. -/
+theorem charge_neg_electron : (-electron).charge = 1 := by norm_num [charge, electron]
+
+/-- **The narrow dual fails.** Flipping `T₃` alone makes the positron neutral and gives the
+anti-up the down quark's charge (the one-marker no-go, chirality-markers 2026-12-03). -/
+theorem flipT3Only_fails :
+    (flipT3Only electron).charge = 0 ∧ (flipT3Only upQuark).charge = downQuark.charge := by
+  norm_num [charge, flipT3Only, electron, upQuark, downQuark]
+
+end StrandWeight
+
+/-- A **weighted word**: a braid word whose strands carry weights. -/
+structure WeightedWord (n : ℕ) where
+  /-- The braid word. -/
+  word : BraidWord n
+  /-- The weight of each strand. -/
+  weight : Fin n → StrandWeight
+
+/-- **Antiparticle** (`def:antiparticle`; owner card 2026-12-05, Route A). The antiparticle keeps
+the word and replaces every strand weight by its dual, `λᵢ ↦ -λᵢ`, where `λᵢ` is the whole weight
+of the strand (`T₃`, `B` and `Y` together). Crossing reversal is `timeReversal`, a different
+involution. -/
+def antiparticle {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
+  ⟨x.word, fun i => -x.weight i⟩
+
+/-- The antiparticle has the particle's word. -/
+@[simp] theorem antiparticle_word {n : ℕ} (x : WeightedWord n) :
+    (antiparticle x).word = x.word := rfl
+
+@[simp] theorem antiparticle_weight {n : ℕ} (x : WeightedWord n) (i : Fin n) :
+    (antiparticle x).weight i = -x.weight i := rfl
+
+/-- Taking the antiparticle twice gives the particle back. -/
+theorem antiparticle_antiparticle {n : ℕ} (x : WeightedWord n) :
+    antiparticle (antiparticle x) = x := by
+  cases x; simp [antiparticle]
+
+/-- The antiparticle has the particle's writhe and closure: every function of the word, the
+Markov traces included, agrees on a particle and its antiparticle. -/
+theorem writhe_antiparticle {n : ℕ} (x : WeightedWord n) :
+    BraidWord.writhe (antiparticle x).word = BraidWord.writhe x.word := rfl
+
+theorem components_antiparticle {n : ℕ} (x : WeightedWord n) :
+    components (antiparticle x).word = components x.word := rfl
+
+/-- The total charge of a weighted word, the sum of its strand charges. -/
+def WeightedWord.charge {n : ℕ} (x : WeightedWord n) : ℚ :=
+  ∑ i, (x.weight i).charge
+
+/-- The antiparticle has the opposite total charge. -/
+theorem charge_antiparticle {n : ℕ} (x : WeightedWord n) :
+    (antiparticle x).charge = - x.charge := by
+  simp [WeightedWord.charge, StrandWeight.charge_neg, Finset.sum_neg_distrib]
+
+/-- The antiparticle commutes with time reversal of the word. -/
+theorem antiparticle_timeReversal {n : ℕ} (x : WeightedWord n) :
+    antiparticle ⟨timeReversal x.word, x.weight⟩ = ⟨timeReversal x.word, (antiparticle x).weight⟩ :=
+  rfl
 
 /-! ## Linking -/
 
@@ -127,7 +240,8 @@ def muonWord : BraidWord 3 :=
 def tauWord : BraidWord 3 :=
   [⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨0, true⟩, ⟨1, false⟩]
 
-/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle. -/
+/-- **W boson** `W⁺`: the word `σ₀⁴ ∈ B₂`, closure `T(2,4)`; `W⁻` is its antiparticle (same word,
+dual weights). -/
 def wBosonWord : BraidWord 2 := torusWord2 4 true
 
 /-- **Z boson**: the word `σ₀⁶ ∈ B₂`, closure `T(2,6)`. -/
@@ -137,11 +251,22 @@ def zBosonWord : BraidWord 2 := torusWord2 6 true
 figure-eight knot `4₁`, a different object.) -/
 def higgsBosonWord : BraidWord 2 := torusWord2 8 true
 
-/-- **Pion** `π⁺`: the meson word `σ₀² ∈ B₂` (`def:categorical-meson`); `π⁻` is its antiparticle. -/
+/-- **Pion** `π⁺`: the meson word `σ₀² ∈ B₂` (`def:categorical-meson`); `π⁻` is its antiparticle,
+the same word with dual weights. -/
 def pionPlusWord : BraidWord 2 := torusWord2 2 true
 
-/-- `π⁻ = σ₀⁻²`. -/
-def pionMinusWord : BraidWord 2 := antiparticle pionPlusWord
+/-- The time-reversed pion word `σ₀⁻²`. Until 2026-12-05 this was called `pionMinusWord`; under
+Route A the `π⁻` word is `σ₀²` itself, with dual weights. -/
+def pionTimeReversedWord : BraidWord 2 := timeReversal pionPlusWord
+
+/-- The time-reversed electron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, the mirror of the electron. Until 2026-12-05
+the corpus called this word the positron; under Route A the positron is `electronWord` with dual
+weights. -/
+def electronTimeReversedWord : BraidWord 3 := timeReversal electronWord
+
+/-- The time-reversed electron is a different word from the electron: its writhe is `-3`. -/
+theorem writhe_electronTimeReversedWord : BraidWord.writhe electronTimeReversedWord = -3 := by
+  decide
 
 /-- The three charged-lepton words, indexed by generation `0, 1, 2`. -/
 def chargedLeptonWord : Fin 3 → BraidWord 3
@@ -151,7 +276,8 @@ def chargedLeptonWord : Fin 3 → BraidWord 3
 
 /-- **Lepton.** A lepton is a charged lepton of generation `g` (word `chargedLeptonWord g`), or the
 neutrino (the unknot, the empty word on one strand). The neutrino carries no generation: its
-flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles. -/
+flavour is open (owner ruling 2026-11-29, option F). Antileptons are their antiparticles: the same
+words with dual weights. -/
 inductive Lepton
   | charged (g : Fin 3)
   | neutrino
@@ -169,7 +295,7 @@ def Lepton.word : (l : Lepton) → BraidWord l.strands
 
 /-! ## What the words are -/
 
-theorem pionMinusWord_eq : pionMinusWord = torusWord2 2 false := rfl
+theorem pionTimeReversedWord_eq : pionTimeReversedWord = torusWord2 2 false := rfl
 
 /-- The muon is the stabilisation of the W word: they share the link class `T(2,4)`. -/
 theorem muonWord_eq_stabilise : muonWord = stabilise wBosonWord := rfl
@@ -183,7 +309,7 @@ theorem writhe_electronWord : BraidWord.writhe electronWord = 3 := by decide
 theorem writhe_wBosonWord : BraidWord.writhe wBosonWord = 4 := by decide
 theorem writhe_zBosonWord : BraidWord.writhe zBosonWord = 6 := by decide
 theorem writhe_higgsBosonWord : BraidWord.writhe higgsBosonWord = 8 := by decide
-theorem writhe_pionMinusWord : BraidWord.writhe pionMinusWord = -2 := by decide
+theorem writhe_pionTimeReversedWord : BraidWord.writhe pionTimeReversedWord = -2 := by decide
 
 /-- **Linking number = generation.** Twice the linking number of the generation-`g` charged lepton
 closure is `2(g+1)`: the electron, muon and tau close with linking numbers 1, 2, 3. -/
@@ -197,9 +323,9 @@ theorem boson_linking :
       linkingSum pionPlusWord = 2 := by
   decide
 
-/-- The antiparticle reverses the linking number (checked on the pion and the muon). -/
-theorem linking_antiparticle_examples :
-    linkingSum pionMinusWord = -2 ∧ linkingSum (antiparticle muonWord) = -4 := by
+/-- Time reversal reverses the linking number (checked on the pion and the muon). -/
+theorem linking_timeReversal_examples :
+    linkingSum pionTimeReversedWord = -2 ∧ linkingSum (timeReversal muonWord) = -4 := by
   decide
 
 /-! ## Components -/
