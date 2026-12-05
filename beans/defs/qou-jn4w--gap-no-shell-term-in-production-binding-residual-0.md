@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T09:53:01Z
+updated_at: 2026-12-05T09:53:52Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -34,3 +34,6 @@ Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps th
 
 
 2026-12-05 (PR #11773, stacks on #11756). D14: depth rule sensitive (V0=E_F gives Pb dB +26.4, RMS 17.98, worse); excess uniform near-closed s* 0.52 vs mid-shell 0.59, so not deformation (P22, P23 fail). D15 (owner option A, FRDM base): refit D1 smooth basis to Bp+dB-Ba; radial heavy RMS 10.31 -> 9.73, Pb208 residual -20.6 -> -6.6, joint s* 0.99 (P24 holds). F1 still double counts (s* -1.44). Next: shell term on a derived shell-free macroscopic part (binding-scale thread's contact-dependent budget). Conditional on CrossingStrandBondRangeHypothesis + C premise. Nothing wired.
+
+
+2026-12-05 (PR #11773, stacks on #11756). D14: depth rule sensitive (V0=E_F gives Pb dB +26.4, RMS 17.98, worse); excess uniform near-closed s* 0.52 vs mid-shell 0.59, so not deformation (P22, P23 fail). D15 (owner option A, FRDM base): refit D1 smooth basis to Bp+dB-Ba; radial heavy RMS 10.31 -> 9.73, Pb208 residual -20.6 -> -6.6, joint s* 0.99 (P24 holds). F1 still double counts (s* -1.44). Next: run on the binding-scale thread's contact-dependent budget in radial placement (PR #11764, asked for radial version). Conditional on CrossingStrandBondRangeHypothesis + C premise. Nothing wired.
