@@ -1,0 +1,160 @@
+# Flavour C1 from the labelled (colour ⊠ weak) trace: research note (front G)
+
+Dec 4 2026, thread "Research flavour C1 from the labelled trace". Gap source: red team
+`docs/audits/2026-12-04-gg-derivation-chain-red-team.md` gap 2 (main c9dff2a8e). Builds on
+`docs/audits/2026-12-04-gg-gap-flavour-c1.md` (C1 ⟺ ε = epsIso, the `[E,F]` insertion).
+**Nothing wired. No content block changed. No measured value used.** Lean: §6.
+Probe: `computations/probes/flavour/c1_labelled_trace_probe.py` (exact sympy, independent R-matrix; it reproduces
+`tr_{W_p}(V³) = tr_{W_n}(V³) = −P(q)/q⁶` and `ε_n − ε_p = fV3` from the corpus).
+
+## Answer in one paragraph
+
+The labelled trace as it stands (N30, `LabelledMassTrace.lean`) **cannot** give C1: the proton
+and the neutron carry the same labels `[quark, quark, quark]` and the same word `V³`, and the
+weak factor is a categorical trace, so every labelled-trace value is equal on p and n. C1 does
+come out of a labelled trace after **one refinement**: label the weak slot of each strand by its
+Cartan weight line (`u` or `d`) instead of by the doublet `V`, i.e. restrict the weak factor along
+`U_q(𝔥) ⊂ U_q(sl₂)`, keeping the pivotal element `K`. Then the pivotal trace of the `uud` sector
+is `q·tr_{W_p}`, that of `udd` is `q⁻¹·tr_{W_n}`, the four sectors sum back to the N30 weak
+factor (so `[2]³` is forced), and `ε_n − ε_p` is exactly the C1 functional. The colour factor
+drops out of the difference (it is `1` on `V³` under N30, and equal for p and n under any
+channel rule). The cost: two named inputs, and one of them touches `def:mass-identity`.
+
+## 1. Negative: N30 as written is flavour-blind (provable, one line)
+
+`labelledMass (F labels w) m_weak`, with `F` from `ColourSingletChannelRule` and `m_weak` the
+weak quantum trace of the word. For p and n: same labels, same word `V³` (C2), so same value.
+More generally, for **any** insertion `Z` in the image of `U_q(sl₂)` (central or not), the map
+`M ↦ Tr_{V^⊗3}(K^{⊗3} Z M)` is a trace on `H₃` (because `M` commutes with `K^{⊗3}Z`, Jimbo
+duality). Traces on `H₃` acting on `V^⊗3` are combinations `c₃·χ_(3) + c₂₁·χ_(2,1)`; they see
+isotypic blocks, never weight vectors, so they cannot tell `uud` from `udd`. This is the
+categorical form of the corpus's `photonPair_trace_n_eq_p`. **Front G's "proof that it cannot
+come from it" holds for the unrefined labelled trace.**
+
+## 2. What C1 actually is, intrinsically on the Hecke side (new)
+
+`W_p` and `W_n` are both the q-permutation module `M^{(2,1)} ≅ M^{(1,2)}` (induced from the
+parabolic `H₂ ⊗ H₁`), whose character is `χ_(3) + χ_(2,1)` (Kostka numbers 1, 1). So
+
+  `ε_n(M) − ε_p(M) = (q⁻¹ − q)·χ_{M^{(2,1)}}(M) / [2]³ = −h·(χ_(3) + χ_(2,1))(M) / [2]³`.
+
+As a trace on `H₃` it has block weights `(−h, −h)/[2]³`; the Markov trace (mass channel) has
+`([4], [2])/[2]³`. Checked on `V³`: `χ_(3)(V³) = 1`,
+`χ_(2,1)(V³) = −(q⁴ − q² + 1)(q⁸ − 2q⁶ − 2q² + 1)/q⁶`. All flavour content is the single
+scalar `q⁻¹ − q`, the difference of the `K`-weights of the compositions `(1,2)` and `(2,1)`.
+
+## 3. Positive: C1 from the Cartan-refined labelled trace
+
+Refine the weak label `V = L_u ⊕ L_d` (weight lines, `K = q` on `u`, `q⁻¹` on `d`). `V³`
+commutes with `K^{⊗3}`, so it restricts to each refined sector. Define
+`m^lab(N) := F_colour · Tr_{sector N}(K^{⊗3} M_N) / [2]³`. Then:
+
+* sectors `uuu, uud, udd, ddd` sum to the N30 weak factor (Markov trace at `z_D`), so the
+  normalisation `[2]³` is the unrefined label's quantum dimension, not a new choice;
+* `m^lab(p) = F·ε_p(V³)`, `m^lab(n) = F·ε_n(V³)`, with `F = 1` (proved,
+  `proton_colour_factor_one`; same word for n);
+* `m^lab(n) − m^lab(p) = fV3(q)`: **C1 holds for ε := m^lab(n) − m^lab(p)**, exactly.
+
+The same functional is `−Tr(K^{⊗3}·2T₃·P_N·M)/[2]³` with `P_N` the projector on the nucleon
+charge sector `|T₃| = ½` (checked), so this reading and the `[E,F]` reading of the earlier
+audit are one functional.
+
+**Named inputs this needs (none adopted):**
+1. **Cartan refinement of weak labels** (flavour = weight line). This is the "assumed u/d
+   doublet" of red-team report D-9, now stated as a functor (restriction to `U_q(𝔥)`), not
+   as a doublet postulate. Braiding does not restrict to the torus category; only the
+   endomorphism `M` does, which is all the trace needs.
+2. **Decay functional = difference of labelled masses**, `ε = m^lab(n) − m^lab(p)`. This
+   extends `def:mass-identity` to refined sectors. **Core definition: needs Carl's own tap.**
+
+## 4. Two scope-(b) negatives found on the way
+
+* **The full derivative trace is not C1.** Inserting `2T₃` (the `q∂_q` of the weak pivotal
+  weight, the natural partner of `U = −q∂_q log m`) on the whole of `V^⊗3` includes the
+  `uuu`/`ddd` (Δ⁺⁺/Δ⁻) sectors and differs from C1 on `V³` by
+  `3(q² − 1)(q⁴ + q² + 1)/(q² + 1)³ ≠ 0` for `q ≠ ±1`. Invariant: the `χ_(3)` block weight
+  (`3q³ + q − q⁻¹ − 3q⁻³` versus `h`). The nucleon-sector projection is genuinely an input.
+* **Colour cannot rescale C1 differentially.** Any colour factor multiplies p and n by the
+  same scalar (same word, same colour labels). So colour cannot be where a p/n asymmetry
+  lives. Under N30 it is `1`; a full-channel colour rule would rescale `Q_β` as a whole,
+  which would be a new choice and is not proposed here.
+
+## 5. The sign, made visible (relevant to the n–p sign thread)
+
+Under input 2, the sign of `m_n − m_p` is the sign of `fV3(q)`, which is negative on
+`1 < q ≤ 23/20` with the corpus orientation (`u` carries `K = q`, the highest-weight
+convention). `fV3` is bar-odd (`fV3_bar_odd`) and the orientation swap `u ↔ d` is the same
+flip. So in this reading the orientation of the weak doublet (equivalently the chart
+`q > 1` versus `q < 1`) **is** the sign of the n–p splitting. The scored `|ε|` hides this.
+It is a sign bit to record, not adopt (compare the χ/C bits of qou-pm7s); I did not pick it
+against data.
+
+## 6. Lean (owner card "Lean the 3 results, adopt nothing", Dec 4 2026)
+
+`folio/quantum-observable-universe/lean/QOU/Nuclear/FlavourC1LabelledTrace.lean`, over a
+**commutative ring** with `q` a unit (`qi = q⁻¹`, `q * qi = 1`; `d` for `[2]⁻³`), so it adds no
+base-ring crossing (`scripts/strangler-ratchet-diff.py` clean). The matrices are the corpus
+weight-space matrices entry for entry with `q⁻¹` written `qi`. No `instance`, no `sorry`, no
+axiom, no `ℝ`, no `field_simp`, no measured value. Polynomial identities use
+`linear_combination c * hq` with sympy Gröbner certificates.
+
+| § | Declaration | Statement |
+|---|---|---|
+| 1 | `intertwine_V3`, `isUnit_det_Pint` | `P·V³|_{W_p} = V³|_{W_n}·P`; `det P = −qi²(1 + qi²)` |
+| 1 | `similarityInvariant_V3_p_eq_n`, `similarityInvariant_word_p_eq_n` | Every conjugation-invariant functional is equal on `W_p`, `W_n`, on `V³` and on every word in `σ₁, σ₂⁻¹` |
+| 1 | `colourFactor_p_eq_n`, `labelledMass_p_eq_n` | Any labelled mass `F·Φ` is equal on p and n |
+| 2 | `V3A_trivVec`, `chi21_V3_eq`, `trace_V3B_eq_V3A`, `epsFlavourV3_eq_blocks` | `(1, q, q²)` is fixed by `V`; `q⁶χ₂₁ = −(q⁴−q²+1)(q⁸−2q⁶−2q²+1)`; `ε_n − ε_p = −h(1 + χ₂₁)d` |
+| 3 | `refined_sectors_identity_sum` | `(q³ + 3q + 3qi + qi³)d = 1` when `d[2]³ = 1` |
+| 3 | `refinedDecay_eq_C1`, `refinedDecay_V3_with_colour` | Refined labelled `n − p` satisfies the C1 equation for every pair; with colour factor `1` on the Borromean word it is the C1 value on `V³` |
+| 4 | `full_derivative_minus_C1`, `full_derivative_ne_C1` | Full `2T₃` insertion minus C1 is `−3(q³ − qi³)d`, non-zero when that is |
+| 5 | `CartanRefinedLabelledDecay` (class, no instance) | Named choice: decay functional = refined labelled mass(n) − mass(p) |
+| 5 | `cartanRefined_eq_colour_C1`, `cartanRefined_C1` | Under the class, `ε = F·C1`; with `F = 1` exactly C1 |
+| 5 | `refined_equal_blocks` | Any Cartan-refined functional on `V³` is `(c_n·qi − c_p·q)(χ₍₃₎ + χ₍₂,₁₎)`: equal block weights |
+| 6 | `VA_cubic`, `VB_cubic` | On both weight spaces `V` satisfies `(V − 1)(V² − tV + 1) = 0`, `t = −1 − h²` |
+| 6 | `trace_VA_pow`, `trace_VB_pow`, `V3A_eq_pow` | `tr_{W_p}(V^k) = tr_{W_n}(V^k) = 1 + C_k(t)` for every `k` (`C₀ = 2`, `C₁ = t`, Chebyshev recursion) |
+
+Verification: `lean -DautoImplicit=false -s 65536` exits 0 on the restored cache (cone built
+with `scripts/lean-direct-cone.sh`); `#print axioms` on thirteen main declarations gives
+`[propext, Classical.choice, Quot.sound]`.
+
+### Why the vertex is `[E,F]` (§5)
+
+The earlier audit left open why C1 puts equal coefficients on the two isotypic blocks of `H₃`
+(an `FE` insertion gives `[3]` and `0`). Answer: every functional built from Cartan-refined
+sector traces has equal block weights on `V³`, whatever its sector coefficients, because both
+nucleon sectors are the q-permutation module `M^{(2,1)}`. The coefficients come from labels,
+which are p/n-blind, so the functional is `F·C1`. Within span`{EF, FE}`, the only Cartan
+element (up to scale) is `EF − FE = [E,F]`. So the `[E,F]` shape is forced by "the insertion is
+Cartan". What stays underived is input (ii): that the decay functional is a difference of masses.
+
+### C2 transport (§6)
+
+The reading-3 selection (`frobeniusSelected_all_eq_borromean`, all `k`) reads only the sign of
+`χ_std(V^k)`, the trace of `V^k` in a 2-dimensional block where `V` has trace `t = −1 − h²` and
+determinant `1`. On both weight spaces `tr V^k = 1 + C_k(t)` for every `k`, with `C_k` that
+character. So the feasibility predicate transports to `1 ≤ tr_{W_p}(V^k)` (equivalently
+`tr_{W_n}`) with no bound on `k`, and the selected element on each weight space is `V³ = VA³`,
+`VB³`. This removes the `k ≤ 10` transport step named in `NucleonElementsAreGammaGammaBase`'s
+docstring. What C2 still asserts is the reading itself, that the nucleon element is the selected
+word (reading 3, ruled). C3 (`E₀`) is untouched here.
+
+### C3 (`E₀`): what the refined reading says
+
+Input (ii) reads the decay functional as a difference of refined sector masses. With one mass
+unit `S` for both channels, the proton's refined mass would be `S·ε_p(V³)`, the `uud` piece of
+the Markov trace, while `def:mass-identity` and the `q₀` proton pin use the whole trace
+`S·tr_M(V³)` (the four sectors sum to it, §3). So (ii) cannot share the mass channel's unit
+without moving the proton pin. The n−p difference needs its own unit, and that is exactly C3.
+The refined reading therefore does not remove C3. It sharpens it: `E₀` is the unit of the
+sector-resolved channel, distinct from the whole-trace mass unit (the corpus records the
+latter as 945.76 MeV per unit trace, `DecayConjectures` docstring). No value is compared to
+data here.
+
+## 7. Status for front G
+
+* Closed in the negative for the unrefined labelled trace (§1, Lean).
+* Reduced to two named inputs for the refined one (§3, Lean). Input (ii) extends
+  `def:mass-identity` and needs the owner's own card before anything is wired.
+* The content block `neutron-qvalue-symbolic.md` is not edited (restatements need the
+  owner's card). Proposed wording if wanted: "C1 holds for the Cartan-refined labelled trace;
+  the unrefined labelled trace is flavour-blind."
