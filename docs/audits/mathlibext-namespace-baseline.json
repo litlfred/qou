@@ -9,9 +9,6 @@
   "MathlibExt/AtomWordShadow.lean": [
    "QOU.MassTheory"
   ],
-  "MathlibExt/BindingQHermiteOscillator.lean": [
-   "QOU.Mass.BindingQHermiteOscillator"
-  ],
   "MathlibExt/CechCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
@@ -47,9 +44,6 @@
   "MathlibExt/CoproductDescent.lean": [
    "QOU.FormalGroups"
   ],
-  "MathlibExt/CyclotomicValueTruncates.lean": [
-   "QOU.Common"
-  ],
   "MathlibExt/FinitelyGeneratedConeClosed.lean": [
    "QOU.Mathlib"
   ],
@@ -74,12 +68,6 @@
   "MathlibExt/LittlewoodRichardson.lean": [
    "QOU.Mathlib"
   ],
-  "MathlibExt/LorentzBoostPhase.lean": [
-   "QOU.MathlibInfra.LorentzBoostPhase"
-  ],
-  "MathlibExt/MagicNumbers.lean": [
-   "QOU.Common"
-  ],
   "MathlibExt/MatrixCoefficientBialgebra.lean": [
    "QOU.Coproduct"
   ],
@@ -91,9 +79,6 @@
   ],
   "MathlibExt/PNeqNpEquivalence.lean": [
    "QOU.Information"
-  ],
-  "MathlibExt/PeriodicDense.lean": [
-   "QOU.Common"
   ],
   "MathlibExt/PermInversion.lean": [
    "QOU.Mathlib"
@@ -113,12 +98,6 @@
   ],
   "MathlibExt/QStep.lean": [
    "QOU.Core.QStep"
-  ],
-  "MathlibExt/QuantumTorus.lean": [
-   "QOU.Machinery.QuantumTorus"
-  ],
-  "MathlibExt/SL2ChebyshevTrace.lean": [
-   "QOU.MathlibInfra.SL2ChebyshevTrace"
   ],
   "MathlibExt/SchenstedCascadeRightInverse.lean": [
    "QOU.Mathlib.Schensted"
@@ -177,9 +156,6 @@
   "MathlibExt/VandermondeUpdateRatio.lean": [
    "QOU.Mathlib"
   ],
-  "MathlibExt/VortexLinkTopology.lean": [
-   "QOU.FluidDynamics.VortexLink"
-  ],
   "MathlibExt/ZBarParity.lean": [
    "QOU.QBeta"
   ],
@@ -228,9 +204,6 @@
   ],
   "QOU/Transcendental/MathlibExt/KZHolonomy/LinearODE.lean": [
    "QOU.Mass.KZHolonomy"
-  ],
-  "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": [
-   "QOU.Common"
   ]
  }
 }
