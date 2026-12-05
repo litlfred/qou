@@ -386,3 +386,25 @@ Status: conditional/observational; no ruling; no N row closed.
 `PU (Multiplicative (ZMod 3)) S` in `MathlibExt/ConstantGroupScheme.lean`; the χ₃ twist is a Galois cocycle, the
 setting of `MathlibExt/AffineGroupTorsors.lean` (`ptsCocycleTorsor`, sheaf property a hypothesis). Only functors of
 points are built there, not Hopf algebras. The Lean proof of addendum 13 uses neither file; this is framing only.
+
+## Addendum 14: does the real structure of Bring's curve pick +L or −L? (preregistered; negative, by structure)
+
+**Preregistration (written before the Lean):** the real structure `c` is F₃-linear on M = D ⊕ D, so it cannot pick
+the sign of L; it can at most pick the pair ±L (a real versus anti-real line in the multiplicity plane). Falsifier:
+a computation showing `c` sends `L` to `−L` while fixing a nonzero class that is its own negative (impossible by
+linearity), or an equivariant `c` acting non-linearly.
+
+**Setting (assumed, not derived here):** Bring's curve has the ℚ-model Σxᵢ = Σxᵢ² = Σxᵢ³ = 0 in ℙ⁴ with S₅
+permuting coordinates, so complex conjugation `c` commutes with S₅. By Schur on M = D ⊗ F₃², `c` is a matrix `C` on the
+multiplicity plane, `C² = 1`. Since `c` inverts μ₃, the Weil form is reversed, so `det C = −1`.
+
+**Result (Lean `RealStructureCannotPickSignL.lean`, exit 0, no sorry):** over F₃, `C² = 1` and `det C = −1` force
+`trace C = 0`, so `C` is a reflection with eigenvalues ±1: M splits as D₊ ⊕ D₋ (real and anti-real parts). Of the 8
+classes in an A₄-fixed line tensor F₃² (addendum 4), two are real (±L₊), two anti-real (±L₋), and four are swapped in
+pairs by `c`. And any F₃-linear map fixing L fixes −L, so `c` selects at most the pair ±L, never the sign. So the
+real structure gives a canonical *pair* (the real line) but not +L versus −L. The orientation bit stays outside it: it is the
+swap of ω and ω² under `c`, the same Z/2 as addendum 13, now seen as `c` acting on μ₃, not on L.
+
+Status: negative by structure, conditional on the two assumptions above (the ℚ-model with commuting S₅, and
+`c` inverting μ₃). Not computed from the explicit curve; the second bullet that exactly two of eight are real follows
+from the matrix form and not from enumeration. No ruling, no N row closed.
