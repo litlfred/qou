@@ -1,37 +1,10 @@
-M' = 5 M^-1 =
- [[ 2 -1  1 -1]
- [-1  2 -1  1]
- [ 1 -1  2 -1]
- [-1  1 -1  2]]  det 5
-number of norm-2 vectors: 20
-j(tau0) = (-3810.874445 - 9.276718422e-31j)  j(5 tau0) = (-12.49875767 + 3.145170333e-34j) (paper: -29^3*5/2^5 ?, -25/2 ?)
-tau0 refined: (-0.5 + 0.18667646246281j)  j(5tau0) = -12.5 vs -12.5
-order of reflection group: 120
-S5-fixed eps in F2^4: [(0, 0, 0, 0)]   fixed delta: [(0, 0, 0, 0)]
-fixed a (mod Z^4): 5  fixed b: 1
-|theta(0)| = 1.2963366480609058 (nonzero => even char [0,0] has no vanishing theta-null, h0=0 at L=O)
-  a= ['2/5', '3/5', '2/5', '3/5'] b= ['0', '0', '0', '0'] |theta| = 3.447e-16
-  a= ['3/5', '2/5', '3/5', '2/5'] b= ['0', '0', '0', '0'] |theta| = 4.082e-16
-  a= ['0', '0', '0', '0'] b= ['0', '0', '0', '0'] |theta| = 1.296e+00
-  a= ['1/5', '4/5', '1/5', '4/5'] b= ['0', '0', '0', '0'] |theta| = 1.711e+00
-  a= ['4/5', '1/5', '4/5', '1/5'] b= ['0', '0', '0', '0'] |theta| = 1.711e+00
-min |theta| over 5 fixed points: 3.447e-16  zero-test threshold 1e-8
-
-multiplicity test at fixed points with |theta| < 1e-8:
- a= ['2/5', '3/5', '2/5', '3/5'] |grad| = 6.9292e-16  (|grad|>>1e-8 => multiplicity 1 => h0 = 1)
- a= ['3/5', '2/5', '3/5', '2/5'] |grad| = 8.1356e-16  (|grad|>>1e-8 => multiplicity 1 => h0 = 1)
-theta(R z) vs theta(z) for 6 group elements: not required equal (theta not S5-invariant function); skipped as test
-
-Hessian / third-order test (leading nonvanishing order = multiplicity = h0):
- a= ['2/5', '3/5', '2/5', '3/5'] Hessian singular values: ['4.497e+01', '8.994e+00', '8.994e+00', '8.994e+00']  rank(1e-8) = 4
-   |third derivative tensor| = 3.3330e+02
- a= ['3/5', '2/5', '3/5', '2/5'] Hessian singular values: ['4.497e+01', '8.994e+00', '8.994e+00', '8.994e+00']  rank(1e-8) = 4
-   |third derivative tensor| = 3.3330e+02
-
-|A5| = 60
-A5-fixed a: 5 fixed b: 1
-  a= ['0', '0', '0', '0'] b= ['0', '0', '0', '0'] |theta| = 1.296e+00
-  a= ['1/5', '4/5', '1/5', '4/5'] b= ['0', '0', '0', '0'] |theta| = 1.711e+00
-  a= ['2/5', '3/5', '2/5', '3/5'] b= ['0', '0', '0', '0'] |theta| = 3.447e-16
-  a= ['3/5', '2/5', '3/5', '2/5'] b= ['0', '0', '0', '0'] |theta| = 4.082e-16
-  a= ['4/5', '1/5', '4/5', '1/5'] b= ['0', '0', '0', '0'] |theta| = 1.711e+00
+norm-2 vectors: 20
+|S5| = 120 |A5| = 60  det = -1 on all 60 odd elements (they swap the two rulings of the quadric)
+A5 classes (order, trace on V): {(1, 4): 1, (2, 0): 15, (3, 1): 20, (5, -1): 24}
+tau0 = (-0.5 + 0.18667646246280992321j)  j(5 tau0) = -12.5 (paper: -25/2)
+SIGN = 0  S5-fixed a: 5  b: 1
+  a = ['0', '0', '0', '0'] b = ['0', '0', '0', '0'] |theta| = 1.29634
+  a = ['1/5', '4/5', '1/5', '4/5'] b = ['0', '0', '0', '0'] |theta| = 1.71053
+  a = ['2/5', '3/5', '2/5', '3/5'] b = ['0', '0', '0', '0'] |theta| = 8.33559e-31
+  a = ['3/5', '2/5', '3/5', '2/5'] b = ['0', '0', '0', '0'] |theta| = 8.07922e-31
+  a = ['4/5', '1/5', '4/5', '1/5'] b = ['0', '0', '0', '0'] |theta| = 1.71053
