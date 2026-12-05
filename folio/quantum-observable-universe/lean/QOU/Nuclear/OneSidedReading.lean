@@ -33,6 +33,11 @@ same map:
 Scope (a): this excludes the two readings **under a linear, sign-preserving energy map** with
 multiplicative traces. It does not exclude a different energy map (e.g. a logarithmic one, which
 the probe evaluates and which gives no `m_e` either). No numerical value is used.
+
+**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
+(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
+weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
+so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 
 namespace QOU.QBeta.OneSidedReading

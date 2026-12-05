@@ -1,4 +1,5 @@
 import QOU.Nuclear.FlavourWeightSplit
+import QOU.Nuclear.FlavourC1LabelledTrace
 
 /-!
 # Q_β on the γγ base: the three inputs that are not derived, stated as conjectures
@@ -106,6 +107,41 @@ theorem decayFunctional_eq_fV3 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     NucleonElementsAreGammaGammaBase.proton_eq (q := q) (Mp := Mp) (Mn := Mn),
     NucleonElementsAreGammaGammaBase.neutron_eq (q := q) (Mp := Mp) (Mn := Mn)]
   exact epsFlavour_V3_eq q hq hq2
+
+/-! ### C1 derived from the sector-resolved labelled mass (owner card, 2026-12-04 23:43Z)
+
+Owner tap "Add sector mass beside it" (card `cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk`,
+2026-12-04 23:43:03Z): the u/d sector mass (`def:sector-labelled-mass`) goes in beside
+`def:mass-identity`, and the β-decay functional is the sector mass of the neutron sector `udd`
+minus that of the proton sector `uud` (named choice N33). With that functional, C1 is a theorem.
+`def:mass-identity` is unchanged; the sign bit stays unadopted (the scored row keeps `|·|`). -/
+
+/-- **The adopted decay functional (N33)**: refined labelled mass of the `udd` sector minus that
+of the `uud` sector, colour factor `1`, normaliser `[2]⁻³`
+(`FlavourC1LabelledTrace.refinedDecay` with `qi = q⁻¹`). -/
+def sectorDecayFunctional (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : R :=
+  QOU.QBeta.FlavourC1LabelledTrace.refinedDecay q q⁻¹ (qd2 q ^ 3)⁻¹ Mp Mn
+
+/-- **C1 is derived**: the adopted sector-mass decay functional satisfies
+`DecayFunctionalIsWeightTrace`. (A theorem, not a global instance.) -/
+theorem sectorDecay_isWeightTrace (q : R) :
+    DecayFunctionalIsWeightTrace q (sectorDecayFunctional q) :=
+  ⟨fun Mp Mn => by
+    rw [sectorDecayFunctional, QOU.QBeta.FlavourC1LabelledTrace.refinedDecay_eq_C1]
+    simp only [QOU.QBeta.FlavourC1LabelledTrace.epsN', QOU.QBeta.FlavourC1LabelledTrace.epsP',
+      epsN, epsP, div_eq_mul_inv]⟩
+
+/-- The same from the named class with a colour factor that is `1` on the word. -/
+theorem isWeightTrace_of_cartanRefined (q : R) (F : List QOU.MassTheory.LabelledMassTrace.StrandLabel →
+      List QOU.MassTheory.LabelledMassTrace.Letter → R) (w : List QOU.MassTheory.LabelledMassTrace.Letter)
+    (hF : F QOU.QBeta.FlavourC1LabelledTrace.protonLabels w = 1)
+    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R)
+    [QOU.QBeta.FlavourC1LabelledTrace.CartanRefinedLabelledDecay q q⁻¹ (qd2 q ^ 3)⁻¹ F w ε] :
+    DecayFunctionalIsWeightTrace q ε :=
+  ⟨fun Mp Mn => by
+    rw [QOU.QBeta.FlavourC1LabelledTrace.cartanRefined_C1 q q⁻¹ (qd2 q ^ 3)⁻¹ F w hF ε Mp Mn]
+    simp only [QOU.QBeta.FlavourC1LabelledTrace.epsN', QOU.QBeta.FlavourC1LabelledTrace.epsP',
+      epsN, epsP, div_eq_mul_inv]⟩
 
 end Generic
 

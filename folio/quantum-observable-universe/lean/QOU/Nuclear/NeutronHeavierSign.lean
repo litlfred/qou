@@ -62,6 +62,11 @@ R7 is about the static (unscored) charge terms only.
   `NucleonWeightSpaceTwoTerm.trace_twoTerm_with_secondOrder_eq`).
 * No numerical value enters. The abstract part is over any ordered field; the `V³` instances
   use `ℝ` because `polyP_neg` does (§7c).
+
+**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
+(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
+weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
+so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
 
 namespace QOU.QBeta.NeutronHeavierSign
