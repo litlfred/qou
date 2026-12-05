@@ -68,7 +68,7 @@ The table's own right-hand column lists assumed inputs. None of them has an N-ID
 
 ## 4. Hidden assumptions, in one list
 
-These are adopted somewhere in the corpus but have no N-ID. Proposed IDs are placeholders, not adopted.
+These are adopted somewhere in the corpus but have no N-ID. **Adopted 2026-12-05 09:47Z** (owner card, option A): all seven registered under these IDs, and the odd-winding row marked superseded by N5.
 
 | Proposed | Assumption | Where it is used | Status today |
 |---|---|---|---|
