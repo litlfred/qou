@@ -2,7 +2,7 @@
 """Generate the Rust crate data of ``crates/qou-constants`` from the KG library entries.
 
 Source of truth: the reference-dataset entries ``library/codata-2018``,
-``library/codata-2022`` and ``library/ame-2020`` (``values.json``, keyed by slug, exact digit
+``library/codata-2022``, ``library/ame-2020`` and ``library/pdg-2024`` (``values.json``, keyed by slug, exact digit
 strings), written by ``scripts/ingest-reference-datasets.py``. Prose reads the same values
 as ``{{ qou.library.<entry>.<slug>.value }}``.
 
@@ -28,7 +28,7 @@ BLOB = "https://github.com/litlfred/qou/blob/main/"
 CODATA_EDITIONS = [2018, 2022]
 # Named constants: (Rust name, slug, role). "Calibration" only for the CAL-1/CAL-2 inputs
 # (m_e, m_p/m_e); every other value is a comparison boundary and must never enter a
-# derivation. CAL-3 (m_pi) is a PDG value and has no KG dataset yet.
+# derivation. CAL-3 (m_pi) is a PDG value: see PDG_NAMED.
 CODATA_NAMED = [
     ("M_E_MEV", "electron-mass-energy-equivalent-in-mev", "Calibration"),
     ("MP_OVER_ME", "proton-electron-mass-ratio", "Calibration"),
@@ -52,6 +52,20 @@ AME_NAMED = [
     ("B_3H_MEV", "h-3"),
     ("B_3HE_MEV", "he-3"),
     ("B_4HE_MEV", "he-4"),
+]
+
+# Named PDG 2024 summary-table values (library/pdg-2024). m_pi+- is the CAL-3 numerical proxy.
+PDG_NAMED = [
+    ("M_PI_PM_MEV", "pi-pm-mass", "Calibration"),
+    ("M_PI0_MEV", "pi0-mass", "ComparisonOnly"),
+    ("M_K_PM_MEV", "k-pm-mass", "ComparisonOnly"),
+    ("M_TAU_MEV", "tau-mass", "ComparisonOnly"),
+    ("M_W_GEV", "w-mass", "ComparisonOnly"),
+    ("GAMMA_W_GEV", "w-width", "ComparisonOnly"),
+    ("M_Z_GEV", "z-mass", "ComparisonOnly"),
+    ("GAMMA_Z_GEV", "z-width", "ComparisonOnly"),
+    ("M_H_GEV", "h-mass", "ComparisonOnly"),
+    ("TAU_N_S", "n-mean-life", "ComparisonOnly"),
 ]
 
 
@@ -181,6 +195,31 @@ def gen() -> str:
             f"    pub const {name}: CodataValue = CodataValue {{ slug: {q(slug)}, "
             f"quantity: {q('total binding energy ' + v['nuclide'])}, value: {q(val)}, sigma: Some({q(sig)}), "
             f'unit: Some("MeV"), exact: false, edition: 2020, role: Role::ComparisonOnly }};',
+        ]
+    o += ["}", ""]
+    pdg = load("pdg-2024")
+    o += [
+        "/// Named PDG 2024 summary-table values (comparison boundary, except CAL-3's m_pi+- proxy).",
+        "///",
+        "/// cite: pdg2024",
+        "pub mod pdg2024 {",
+        "    use crate::{CodataValue, Role};",
+    ]
+    for name, slug, role in PDG_NAMED:
+        v = pdg[slug]
+        assert v["kind"] == "measured" and v["uncertainty"], (slug, v)
+        o += [
+            "",
+            f"    /// PDG 2024 `{v['quantity']}` ({v['pdgid']}): `{v['value']}` ± `{v['uncertainty']}` {v['unit']}.",
+            "    ///",
+            f"    /// Source: [`library/pdg-2024/values.json`]({BLOB}library/pdg-2024/values.json),"
+            f" bibliography [`pdg2024`]({BLOB}folio/references/pdg2024.json).",
+            "    ///",
+            f"    /// data-ref: qou.library.pdg-2024.{slug}",
+            "    /// cite: pdg2024",
+            f"    pub const {name}: CodataValue = CodataValue {{ slug: {q(slug)}, quantity: {q(v['quantity'])}, "
+            f"value: {q(v['value'])}, sigma: Some({q(v['uncertainty'])}), unit: Some({q(v['unit'])}), "
+            f"exact: false, edition: 2024, role: Role::{role} }};",
         ]
     o += ["}", ""]
     return "\n".join(o)

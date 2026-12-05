@@ -4580,3 +4580,90 @@ pub mod ame2020 {
     /// cite: ame2020
     pub const B_4HE_MEV: CodataValue = CodataValue { slug: "he-4", quantity: "total binding energy 4He", value: "28.295662378", sigma: Some("0.0000008"), unit: Some("MeV"), exact: false, edition: 2020, role: Role::ComparisonOnly };
 }
+
+/// Named PDG 2024 summary-table values (comparison boundary, except CAL-3's m_pi+- proxy).
+///
+/// cite: pdg2024
+pub mod pdg2024 {
+    use crate::{CodataValue, Role};
+
+    /// PDG 2024 `pi+- MASS` (S008M): `139.57039` ± `0.00018` MeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.pi-pm-mass
+    /// cite: pdg2024
+    pub const M_PI_PM_MEV: CodataValue = CodataValue { slug: "pi-pm-mass", quantity: "pi+- MASS", value: "139.57039", sigma: Some("0.00018"), unit: Some("MeV"), exact: false, edition: 2024, role: Role::Calibration };
+
+    /// PDG 2024 `pi0 MASS` (S009M): `134.9768` ± `0.0005` MeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.pi0-mass
+    /// cite: pdg2024
+    pub const M_PI0_MEV: CodataValue = CodataValue { slug: "pi0-mass", quantity: "pi0 MASS", value: "134.9768", sigma: Some("0.0005"), unit: Some("MeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `K+- MASS` (S010M): `493.677` ± `0.015` MeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.k-pm-mass
+    /// cite: pdg2024
+    pub const M_K_PM_MEV: CodataValue = CodataValue { slug: "k-pm-mass", quantity: "K+- MASS", value: "493.677", sigma: Some("0.015"), unit: Some("MeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `tau MASS` (S035M): `1776.93` ± `0.09` MeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.tau-mass
+    /// cite: pdg2024
+    pub const M_TAU_MEV: CodataValue = CodataValue { slug: "tau-mass", quantity: "tau MASS", value: "1776.93", sigma: Some("0.09"), unit: Some("MeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `W MASS` (S043M): `80.3692` ± `0.0133` GeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.w-mass
+    /// cite: pdg2024
+    pub const M_W_GEV: CodataValue = CodataValue { slug: "w-mass", quantity: "W MASS", value: "80.3692", sigma: Some("0.0133"), unit: Some("GeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `W WIDTH` (S043W): `2.085` ± `0.042` GeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.w-width
+    /// cite: pdg2024
+    pub const GAMMA_W_GEV: CodataValue = CodataValue { slug: "w-width", quantity: "W WIDTH", value: "2.085", sigma: Some("0.042"), unit: Some("GeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `Z MASS` (S044M): `91.1880` ± `0.0020` GeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.z-mass
+    /// cite: pdg2024
+    pub const M_Z_GEV: CodataValue = CodataValue { slug: "z-mass", quantity: "Z MASS", value: "91.1880", sigma: Some("0.0020"), unit: Some("GeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `Z WIDTH` (S044W): `2.4955` ± `0.0023` GeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.z-width
+    /// cite: pdg2024
+    pub const GAMMA_Z_GEV: CodataValue = CodataValue { slug: "z-width", quantity: "Z WIDTH", value: "2.4955", sigma: Some("0.0023"), unit: Some("GeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `H MASS` (S126M): `125.20` ± `0.11` GeV.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.h-mass
+    /// cite: pdg2024
+    pub const M_H_GEV: CodataValue = CodataValue { slug: "h-mass", quantity: "H MASS", value: "125.20", sigma: Some("0.11"), unit: Some("GeV"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+
+    /// PDG 2024 `n MEAN LIFE` (S017T): `878.4` ± `0.5` s.
+    ///
+    /// Source: [`library/pdg-2024/values.json`](https://github.com/litlfred/qou/blob/main/library/pdg-2024/values.json), bibliography [`pdg2024`](https://github.com/litlfred/qou/blob/main/folio/references/pdg2024.json).
+    ///
+    /// data-ref: qou.library.pdg-2024.n-mean-life
+    /// cite: pdg2024
+    pub const TAU_N_S: CodataValue = CodataValue { slug: "n-mean-life", quantity: "n MEAN LIFE", value: "878.4", sigma: Some("0.5"), unit: Some("s"), exact: false, edition: 2024, role: Role::ComparisonOnly };
+}

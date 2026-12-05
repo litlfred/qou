@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ingest CODATA and AME reference datasets into ``library/<entry>/`` (KG library entries).
+"""Ingest CODATA, AME and PDG reference datasets into ``library/<entry>/`` (KG library entries).
 
 Each entry follows the layout of the existing ``codata-2022`` entry (skill
 ``reference-dataset-ingestion``): ``values.json`` keyed by slug, ``tabular.jsonld``,
@@ -15,6 +15,11 @@ Sources:
     policy. The 2022 block's sha256 equals the one recorded by the earlier ingestion.
   * AME2020: ``library/mass_1.mas20.txt`` (Huang et al. / Wang et al., Chin. Phys. C 45,
     030002-3, March 2021), parsed from its documented Fortran fixed-width format.
+  * PDG 2024: the PDG's own database file ``pdg.sqlite`` from the PyPI package ``pdg==0.1.4``
+    (sha256 pinned), because pdg.lbl.gov is refused by this environment's egress policy.
+    Summary-table masses, widths and lifetimes; values are read from the published display
+    string, never from the database's REAL columns. Set ``PDG_SQLITE`` or install the package;
+    without it, ``library/pdg-2024`` is left as committed and not checked.
 
 Usage:
     python3 scripts/ingest-reference-datasets.py            # write all entries
@@ -274,8 +279,182 @@ def _manifest_and_block(entry: str, label: str, headers: list[str]) -> dict[str,
     }
 
 
+# ---------------------------------------------------------------------------------------
+# PDG 2024
+# ---------------------------------------------------------------------------------------
+#: The official PDG database file, as shipped in the `pdg` package on PyPI (version 0.1.4 is
+#: the 2024 edition). pdg.lbl.gov is refused by this environment's egress policy, so the copy
+#: comes from PyPI; its sha256 is pinned so a different file is refused rather than ingested.
+PDG_SQLITE_SHA256 = "a925777fd0066bce4a90752959c07a87d3834a8d68f39a53ba8cd38d22fd532e"
+PDG_OBTAINED_FROM = (
+    "PyPI package pdg==0.1.4 (https://pypi.org/project/pdg/0.1.4/), file pdg/pdg.sqlite, "
+    "the PDG's own 2024 database release (data_release_timestamp 2025-04-14 13:53:03 PDT). "
+    "pdg.lbl.gov itself is refused by this session's network policy."
+)
+PDG_LICENCE = {
+    "status": "stated",
+    "licence": "CC BY 4.0",
+    "statedIn": "pdginfo table of pdg.sqlite: license = 'CC BY 4.0'",
+    "attribution": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
+    "searched": ["pdg.sqlite table pdginfo (row 'license')"],
+}
+_PDG_NUM = r"[0-9]+(?:\.[0-9]*)?|\.[0-9]+"
+_PDG_RE = re.compile(
+    rf"^(?P<approx>~)?\(?(?P<v>{_PDG_NUM})(?P<errs>(?:\+-(?:{_PDG_NUM})|\+(?:{_PDG_NUM})-(?:{_PDG_NUM}))*)\)?"
+    rf"(?:E(?P<exp>[-+]?[0-9]+))?$"
+)
+_PDG_ERR = re.compile(rf"\+-({_PDG_NUM})|\+({_PDG_NUM})-({_PDG_NUM})")
+
+
+def pdg_sqlite() -> Path | None:
+    import importlib.util  # noqa: PLC0415
+    import os  # noqa: PLC0415
+
+    cands = []
+    if os.environ.get("PDG_SQLITE"):
+        cands.append(Path(os.environ["PDG_SQLITE"]).expanduser())
+    spec = importlib.util.find_spec("pdg")
+    if spec and spec.submodule_search_locations:
+        cands += [Path(d) / "pdg.sqlite" for d in spec.submodule_search_locations]
+    for c in cands:
+        if c.is_file() and hashlib.sha256(c.read_bytes()).hexdigest() == PDG_SQLITE_SHA256:
+            return c
+    return None
+
+
+def _scale(s: str, exp: str | None) -> str:
+    """Apply a printed power of ten to a decimal string without a float."""
+    if exp is None:
+        return s
+    d = Decimal(s).scaleb(int(exp))
+    return format(d, "f") if -30 < d.adjusted() < 30 else str(d)
+
+
+def pdg_parse(display: str, limit_type: str | None) -> dict:
+    t = display.replace(" ", "")
+    if limit_type in ("U", "L"):
+        m = re.match(rf"^[<>]=?({_PDG_NUM})(?:E([-+]?[0-9]+))?$", t)
+        return {"kind": "upper-limit" if limit_type == "U" else "lower-limit",
+                "value": _scale(m.group(1), m.group(2)) if m else None, "uncertainty": None}
+    if limit_type == "R":
+        parts = [p for p in display.split("to")]
+        nums = [p.strip() for p in parts]
+        ok = all(re.fullmatch(_PDG_NUM, n) for n in nums)
+        out = {"kind": "range", "value": None, "uncertainty": None,
+               "low": nums[0] if ok else None, "high": nums[-1] if ok else None}
+        if ok and len(nums) == 3:
+            out["value"] = nums[1]
+        return out
+    m = _PDG_RE.match(t)
+    if not m:
+        return {"kind": "unparsed", "value": None, "uncertainty": None}
+    exp = m.group("exp")
+    out = {"kind": "approximate" if m.group("approx") else "measured", "value": _scale(m.group("v"), exp), "uncertainty": None}
+    errs = []
+    for e in _PDG_ERR.finditer(m.group("errs") or ""):
+        if e.group(1) is not None:
+            errs.append({"plus": _scale(e.group(1), exp), "minus": _scale(e.group(1), exp)})
+        else:
+            errs.append({"plus": _scale(e.group(2), exp), "minus": _scale(e.group(3), exp)})
+    if len(errs) == 1 and errs[0]["plus"] == errs[0]["minus"]:
+        out["uncertainty"] = errs[0]["plus"]
+    elif len(errs) == 1:
+        out["uncertainty_plus"], out["uncertainty_minus"] = errs[0]["plus"], errs[0]["minus"]
+    elif errs:
+        out["uncertainties"] = errs  # e.g. stat then syst, as printed
+    return out
+
+
+def pdg_entry() -> dict[str, str] | None:
+    import sqlite3  # noqa: PLC0415
+
+    src = pdg_sqlite()
+    if src is None:
+        return None
+    raw = src.read_bytes()
+    con = sqlite3.connect(f"file:{src}?mode=ro", uri=True)
+    info = dict(con.execute("select name, value from pdginfo"))
+    q = (
+        "select d.pdgid, i.description, i.data_type, d.value_type, d.limit_type, d.display_value_text,"
+        " d.unit_text, d.scale_factor, d.comment, i.parent_pdgid"
+        " from pdgdata d join pdgid i on i.id = d.pdgid_id"
+        " where d.in_summary_table = 1 and i.data_type in ('M', 'G', 'T') order by d.pdgid, d.sort"
+    )
+    recs = []
+    for pid, desc, dtype, vtype, lim, disp, unit, sf, comment, parent in con.execute(q):
+        rec = {
+            "quantity": desc, "pdgid": pid, "parent_pdgid": parent,
+            "data_type": {"M": "mass", "G": "width", "T": "lifetime"}[dtype],
+            "pdg_value_type": vtype, "display": disp.strip(), "unit": unit,
+        }
+        rec.update(pdg_parse(disp.strip(), lim))
+        if sf is not None:
+            rec["scale_factor"] = format(Decimal(str(sf)).normalize(), "f")  # PDG stores S as REAL; quoted as given
+        if comment:
+            rec["comment"] = comment
+        recs.append(rec)
+    # Slugs: the PDG description, mechanically slugified. A charge sign is a '+-', '+' or '-'
+    # ending a word ('pi+- MASS', 'Xi(1530)- WIDTH') and becomes pm / plus / minus; any other
+    # '-' is a hyphen ('d-QUARK MASS').
+    # A description shared by several rows gets '-<pdgid>' on every member; a pdgid with several
+    # summary rows (S012T: with and without CPT) also gets its comment. The record keeps both.
+    def base(d: str) -> str:
+        d = re.sub(r"\+-(?=[\s)]|$)", " pm ", d)
+        d = re.sub(r"\+(?=[\s)]|$)", " plus ", d)
+        d = re.sub(r"-(?=[\s)]|$)", " minus ", d)
+        return slugify(d.replace("+", " plus "))
+
+    by_base: dict[str, list] = {}
+    for r in recs:
+        by_base.setdefault(base(r["quantity"]), []).append(r)
+    rows: dict = {}
+    for b, group in by_base.items():
+        for r in group:
+            slug = b if len(group) == 1 else f"{b}-{r['pdgid'].lower()}"
+            if sum(1 for g in group if g["pdgid"] == r["pdgid"]) > 1:
+                slug = f"{slug}-{slugify(r.get('comment') or '')}"
+            if slug in rows:
+                raise SystemExit(f"pdg slug collision: {slug}")
+            rows[slug] = r
+    rows = dict(sorted(rows.items()))
+    entry = "pdg-2024"
+    headers = ["Quantity", "PDG id", "Value", "Uncertainty", "Unit"]
+    return {
+        "values.json": dump(rows),
+        "licence.json": dump(PDG_LICENCE),
+        "tabular.jsonld": dump(
+            {
+                "$schema": "folio-tabular-records/v1",
+                "@id": f"library/{entry}/tabular",
+                "format": "sqlite",
+                "source": {
+                    "file": "pdg.sqlite (not committed; identified by sha256)",
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                    "bytes": len(raw),
+                    "edition": info.get("edition"),
+                    "publisher": info.get("producer"),
+                    "primaryUrl": "https://pdg.lbl.gov/2024/api/index.html",
+                    "obtainedFrom": PDG_OBTAINED_FROM,
+                    "citation": info.get("citation"),
+                    "dataRelease": info.get("data_release_timestamp"),
+                    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns",
+                },
+                "sheets": [{"name": "PDG 2024 summary-table masses, widths and lifetimes", "headers": headers, "rows": len(rows), "columns": len(headers)}],
+            }
+        ),
+        **_manifest_and_block(entry, "PDG 2024 summary-table masses, widths and lifetimes", headers),
+    }
+
+
 def entries() -> dict[str, dict[str, str]]:
-    return {"codata-2018": codata_entry(2018), "codata-2022": codata_entry(2022), "ame-2020": ame_entry()}
+    out = {"codata-2018": codata_entry(2018), "codata-2022": codata_entry(2022), "ame-2020": ame_entry()}
+    pdg = pdg_entry()
+    if pdg is None:
+        print(f"note: pdg.sqlite (sha256 {PDG_SQLITE_SHA256[:12]}…) not found; library/pdg-2024 not regenerated or checked. "
+              "Install pdg==0.1.4 or set PDG_SQLITE.")
+    else:
+        out["pdg-2024"] = pdg
+    return out
 
 
 #: Other copies of CODATA 2022 in the tree. `library/codata-2022` is canonical for qou; these
@@ -319,7 +498,9 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     stale = []
+    written = []
     for entry, files in entries().items():
+        written.append(entry)
         for rel, text in files.items():
             p = LIB / entry / rel
             if args.check:
@@ -337,7 +518,7 @@ def main() -> int:
         if not stale and not bad:
             print("library entries current; CODATA 2022 copies agree with library/codata-2022")
         return 1 if (stale or bad) else 0
-    print("wrote library/codata-2018, library/codata-2022, library/ame-2020")
+    print("wrote library/" + ", library/".join(written))
     return 0
 
 
