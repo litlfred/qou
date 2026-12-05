@@ -23,7 +23,7 @@ import MathlibExt.QStep
 
 namespace QOU.QBeta.H4YoungChannelCert
 
-open QOU.QBeta.H4VertexEnergy QOU.QBeta.BBorWeightTrace
+open H4VertexEnergy BBorWeightTrace
 
 variable {R : Type*} [Field R]
 

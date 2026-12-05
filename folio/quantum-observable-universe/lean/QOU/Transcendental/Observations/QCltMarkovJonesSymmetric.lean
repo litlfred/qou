@@ -2,6 +2,7 @@ import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import QOU.Observations.QCltMarkovShift
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
 import Mathlib.LinearAlgebra.Matrix.Spectrum
+import QOU.Core.MatrixPolynomialConj
 
 /-!
 # The spin-chain Markov trace at real `q > 0`: symmetric matrices and a positive trace
@@ -36,36 +37,19 @@ open QOU.MathlibExt.TemperleyLiebSpinChainTwo QOU.HeckeTemperleyLieb.TLSpinChain
 open QOU.Observations.QCltMarkovSecondMoment QOU.Observations.QCltMarkovShift
 open QOU.Observations.QCltMarkovSpectralMeasure
 
-/-! ## 1. Generic facts about real symmetric matrices -/
+/-! ## 1. Generic facts about real symmetric matrices
+
+The ring-generic lemmas (`conj_pow`, `aeval_conj`, `aeval_diagonal`, `aeval_transpose`,
+`diagWeight_nonneg`) live in `QOU.Core.MatrixPolynomialConj` and are re-exported here.
+Archimedean step: T3 exists_nodal_eq_zero (the spectral theorem for a real symmetric matrix).
+-/
+
+export QOU.Core.MatrixPolynomialConj (conj_pow aeval_conj aeval_diagonal aeval_transpose
+  diagWeight_nonneg)
 
 section Generic
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-
-theorem conj_pow {U V D : Matrix ι ι ℝ} (h1 : U * V = 1) (h2 : V * U = 1) (k : ℕ) :
-    (U * D * V) ^ k = U * D ^ k * V := by
-  induction k with
-  | zero => simp [h1]
-  | succ k ih =>
-    rw [pow_succ, ih, pow_succ]
-    calc U * D ^ k * V * (U * D * V) = U * D ^ k * (V * U) * D * V := by
-          simp only [Matrix.mul_assoc]
-      _ = U * (D ^ k * D) * V := by rw [h2, Matrix.mul_one]; simp only [Matrix.mul_assoc]
-
-theorem aeval_conj {U V D : Matrix ι ι ℝ} (h1 : U * V = 1) (h2 : V * U = 1) (p : ℝ[X]) :
-    aeval (U * D * V) p = U * aeval D p * V := by
-  induction p using Polynomial.induction_on' with
-  | add p r hp hr => rw [map_add, map_add, hp, hr, Matrix.mul_add, Matrix.add_mul]
-  | monomial k a =>
-    rw [aeval_monomial, aeval_monomial, conj_pow h1 h2]
-    simp only [Algebra.algebraMap_eq_smul_one, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul]
-
-theorem aeval_diagonal (d : ι → ℝ) (p : ℝ[X]) :
-    aeval (diagonal d) p = diagonal (fun i => p.eval (d i)) := by
-  have h := aeval_algHom_apply (diagonalAlgHom ℝ (n := ι) (α := ℝ)) d p
-  simp only [diagonalAlgHom_apply] at h
-  rw [h, aeval_pi_apply]
-  rfl
 
 theorem exists_nodal_eq_zero {M : Matrix ι ι ℝ} (hM : Mᵀ = M) :
     ∃ Λ : Finset ℝ, aeval M (Lagrange.nodal Λ id) = 0 := by
@@ -86,28 +70,6 @@ theorem exists_nodal_eq_zero {M : Matrix ι ι ℝ} (hM : Mᵀ = M) :
     exact hΛ i
   rw [this]
   rw [show diagonal (0 : ι → ℝ) = 0 from diagonal_zero, Matrix.mul_zero, Matrix.zero_mul]
-
-theorem aeval_transpose {M : Matrix ι ι ℝ} (hM : Mᵀ = M) (p : ℝ[X]) :
-    (aeval M p)ᵀ = aeval M p := by
-  induction p using Polynomial.induction_on' with
-  | add p r hp hr => rw [map_add, transpose_add, hp, hr]
-  | monomial k a =>
-    rw [aeval_monomial, Algebra.algebraMap_eq_smul_one, Matrix.smul_mul, Matrix.one_mul,
-      transpose_smul, transpose_pow, hM]
-
-omit [DecidableEq ι] in
-theorem diagWeight_nonneg {P : Matrix ι ι ℝ} (hT : Pᵀ = P) (hI : P * P = P) {w : ι → ℝ}
-    (hw : ∀ i, 0 ≤ w i) : 0 ≤ ∑ i, w i * P i i := by
-  refine sum_nonneg fun i _ => mul_nonneg (hw i) ?_
-  have h : P i i = ∑ j, P i j * P i j := by
-    conv_lhs => rw [← hI]
-    rw [mul_apply]
-    refine sum_congr rfl fun j _ => ?_
-    have := congrFun (congrFun hT j) i
-    simp only [transpose_apply] at this
-    rw [this]
-  rw [h]
-  exact sum_nonneg fun j _ => mul_self_nonneg _
 
 end Generic
 

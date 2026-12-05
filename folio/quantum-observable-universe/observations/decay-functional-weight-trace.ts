@@ -11,4 +11,5 @@ export default definition({
   title: "The β-decay functional: the difference of the two $T^3$ components of the weight-space trace",
   lean: { ref: "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional" },
   tags: ["beta-decay"],
+  uses: ["def:sector-labelled-mass", "def:labelled-mass-trace", "def:mass-identity"],
 });
