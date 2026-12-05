@@ -286,6 +286,19 @@ and ³He 2.8e-16 (k = 4). s_k falls like q^{−O(k²)}, faster than |ρ_k| grows
 the earlier readings, the derived readings now bracket AME: the unweighted ones over-bind (1.4–3.8×) and the share one
 nearly removes the binding.
 
+**Why the real coupler drives the coupled chart to ≈ 0** (`computations/probes/mtower/m1_brunnian_channel_anatomy_probe.py`,
+output `.K6.out.txt`, ³H). Write x = (Σμr)²/((Σμ)(Σμr²)) with r_J = t_J/d_J and μ_J = [J+1]d_J. Two effects act together.
+(i) Magnitude: the coupled word's block coefficients r_J grow like q^{O(J²)} on the middle channels (at k = 5, r_21 ≈ 1.9e22
+against ≈ 5e5 for the split), so S₂ = Σμr² rises by 1.3e10, 1.2e21, 6.5e32, 4.0e45 at k = 3..6. The coupler has writhe 0,
+but its R-eigenvalues ±q^{(c(c+2)−a(a+2)−b(b+2))/4} do not cancel channel by channel once the q-6j recoupling mixes
+them. (ii) Sign: the r_J alternate in sign across J, and Σμr keeps only 4–7 % of Σ|μr| (k ≥ 3). Together these give
+x ≈ 1e-3 to 4e-4.
+With the polar coupler (|λ| set to 1, recoupling kept), (i) is gone: S₂ falls to 0.09–0.99 of the split's, and only the
+sign cancellation is left (Σμr keeps 20–100 % of Σ|μr|). The coupled chart stays at 0.25, 0.15, 0.12, 0.017, 0.18, 0.09
+for k = 1..6 and does not collapse. So **the collapse to 0 is the non-unitary size of the R-matrix at real q₀**, not
+the three-body topology. The over-binding that remains with the polar letter (2.5–2.9 MeV against 1.81) comes from the
+split nucleus's chart rising to ≈ 0.85 at k ≥ 5, while any scrambling coupler holds the coupled chart near 0.1–0.2.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
