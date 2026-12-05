@@ -1,1 +1,0 @@
-*Proof.* By the decoupling hypothesis $a_{\mathrm{Bor}_k} = \prod_{i=1}^{k} a_i$. If $a_i = a$ for every $i$, the product has $k$ equal factors and equals $a^k$. Taking $a = a_{4_1} = 1 - h^2$, which is the hypothesised per-component value, gives $a_{\mathrm{Bor}_k} = (1 - h^2)^k$. No property of the link beyond the two hypotheses is used. $\square$

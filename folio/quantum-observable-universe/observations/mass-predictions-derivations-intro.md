@@ -1,1 +1,0 @@
-This section presents the explicit per-particle mass derivations underlying the validation tables: the $q_0$ dressed-quark mass ratios and the knot-theoretic prediction for the $\tau$-lepton mass $m_\tau$.

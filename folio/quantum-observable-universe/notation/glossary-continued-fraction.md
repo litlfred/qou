@@ -1,1 +1,0 @@
-**:defterm[Continued fraction]{#continued-fraction}.** A generalised continued fraction is an expression $h + \cfrac{a_0}{b_0 + \cfrac{a_1}{b_1 + \cdots}}$, given by a head $h$ and a finite or infinite sequence of pairs $(a_i, b_i)$.

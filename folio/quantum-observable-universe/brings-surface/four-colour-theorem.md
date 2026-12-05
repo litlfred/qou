@@ -1,3 +1,0 @@
-The four-colour theorem says that every planar map can be coloured with four colours. On an orientable surface of genus $g \ge 1$ the Heawood number $\lfloor(7+\sqrt{1+48g})/2\rfloor$ is both an upper bound and, by Ringel--Youngs \cite{ringel-youngs1968}, attained. It grows like $\sqrt{12g}$, and at genus $4$ it is $10$. :refterm[Bring's surface]{#brings-surface} therefore does not attain the planar bound of four: no surface of genus $4$ does.
-
-The planar-looking economy belongs to the regular map $\{5,4\}$ instead, whose faces are $2$-colourable and whose vertices are $3$-colourable ([four-colourability](#rem:four-colourability)). The $2$-colouring of the faces says that the dual graph of the map is bipartite.

@@ -1,7 +1,0 @@
-{
-  "$schema": "concern-groups/v1",
-  "_comment": "qou's additional process concern group(s) not already declared by cat-harness/folio-assistant-core (`content` is declared by cat-harness, so `processes/content/` is automatically a member without re-declaring it; `tools` is declared here). Story TOOLS T6, bean qou-kumy / qou-crwk.",
-  "groups": [
-    "tools"
-  ]
-}

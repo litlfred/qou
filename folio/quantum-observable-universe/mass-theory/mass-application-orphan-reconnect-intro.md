@@ -1,1 +1,0 @@
-Across the multi-strand applications of Arc III, the Wenzl $A$-operator, the crystal $R$-matrix combiner convergence, depth-stratified Frobenius reciprocity, and the memoised $q$-Murnaghan–Nakayama character recursion provide the computational backbone for evaluating the Wedderburn mass functional on composite nuclei.

@@ -1,1 +1,0 @@
-The printed inverse condition of [Definition 4.1.1](#def:formal-group-law), $\mathrm{ev}\circ F(x,\mathrm{inv}(x)) = 0$, holds for every $\mathrm{inv}$ without constant term. The corrected condition, $F(x, \mathrm{inv}(x)) = 0$ as power series, is `Leitner2005.Thesis.IsInverse`.

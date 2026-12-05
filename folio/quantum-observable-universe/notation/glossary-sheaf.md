@@ -1,1 +1,0 @@
-**:defterm[Sheaf]{#sheaf}.** A sheaf is a presheaf whose values on a covering are determined by its values on the members of the covering: compatible local sections glue uniquely. Mathlib states this for a Grothendieck topology.

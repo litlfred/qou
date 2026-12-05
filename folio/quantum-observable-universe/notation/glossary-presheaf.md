@@ -1,1 +1,0 @@
-**:defterm[Presheaf]{#presheaf}.** A presheaf on a topological space $X$ with values in a category $\mathbf{C}$ is a contravariant functor from the open sets of $X$, ordered by inclusion, to $\mathbf{C}$.

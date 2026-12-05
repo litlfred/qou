@@ -1,1 +1,0 @@
-The transform $\mathcal{L}$ applies over any base ring $R$ where $\mathcal{H}_q$ supports the grouplike. Evaluating the pairing against the archimedean realisation recovers the integral $\int_0^\infty e^{-st} f(t) dt$.

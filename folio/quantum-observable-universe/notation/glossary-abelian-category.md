@@ -1,1 +1,0 @@
-**:defterm[Abelian category]{#abelian-category}.** An abelian category is a preadditive category with finite products, kernels and cokernels, in which every monomorphism is a kernel and every epimorphism is a cokernel.

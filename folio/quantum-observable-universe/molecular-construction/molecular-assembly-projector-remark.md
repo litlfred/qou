@@ -1,1 +1,0 @@
-The :refterm[assembly projector]{#molecular-assembly-projector} $e_{\lambda,\mu}$ is the $q$-Young symmetriser for the pair $(\lambda,\mu)$. Benzene corresponds to $e_{(2,2,2),(6)}$, whose symmetric block is realised geometrically as the $T(2,6)$ :refterm[threading link]{#threading-link}.

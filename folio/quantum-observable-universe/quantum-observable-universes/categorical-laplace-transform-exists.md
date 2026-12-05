@@ -1,1 +1,0 @@
-The :refterm[categorical Laplace transform]{#categorical-laplace} exists as a :refterm[monoidal functor]{#monoidal-functor} $(\mathrm{End}_{\mathbf{C}}(A), \ast_q) \to (\mathrm{End}_{\mathbf{C}}(A), \cdot)$.

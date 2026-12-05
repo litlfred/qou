@@ -1,1 +1,0 @@
-BIOT-SAVART INTEGRALS in S3 and H3 .

@@ -1,1 +1,0 @@
-The **:defterm[strange quark]{#strange-quark}** $\mathfrak{s}$ is the [quark](#def:quark) of strand weight $2T_3 = -1$ and generation $2$. It has the weight and crossing orientation of the down quark and differs from it only in the generation index.

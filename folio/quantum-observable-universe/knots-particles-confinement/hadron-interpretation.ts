@@ -1,9 +1,0 @@
-import { remark } from "../../schema/builders";
-
-export default remark({
-  interprets: "def:hadron",
-  label: "rem:hadron-interpretation",
-  uses: ["def:coulomb-charge"],
-  title: "Stability condition and abstract character of the hadron",
-  tags: ["hadron", "stability", "crossing-energy", "abstract"],
-});

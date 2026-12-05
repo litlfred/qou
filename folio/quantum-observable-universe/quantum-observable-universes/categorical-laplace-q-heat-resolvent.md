@@ -1,1 +1,0 @@
-The Laplace transform converts the $q$-heat equation into the spectral equation $s \hat{u}(s) - u_0 = -\widehat{\Delta_q} \hat{u}(s)$. This yields the resolvent of the $q$-Laplacian, $\hat{u}(s) = (s + \widehat{\Delta_q})^{-1} u_0$.

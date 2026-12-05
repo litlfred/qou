@@ -1,1 +1,0 @@
-The gauge term of the canonical action takes its extremal value when the curvature is $\star_q$-self-dual. This section defines the :refterm[categorical instanton]{#categorical-instanton} and reads off its consequences for the :refterm[categorical Lagrangian]{#categorical-lagrangian} on-shell.

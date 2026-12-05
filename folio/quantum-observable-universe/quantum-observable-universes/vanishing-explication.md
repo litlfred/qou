@@ -1,1 +1,0 @@
-In the archimedean $\mathbb{C}$-QOU, $H^0(M, \mathrm{Ad}(P)) = 0$ eliminates infinitesimal gauge symmetries, and $\Gamma_c(M,\mathcal{S}) = 0$ secures the injectivity of the jet-bundle map $\Gamma(J^1 \mathcal{S}) \hookrightarrow \mathcal{A}(P)$.

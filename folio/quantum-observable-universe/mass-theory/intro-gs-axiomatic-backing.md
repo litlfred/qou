@@ -1,3 +1,0 @@
-Arc I concludes by isolating the axiomatic foundation on which normal-form reduction and graded trace evaluation rest. The Gröbner–Shirshov (GS) diamond lemma guarantees that every braid word in $H_n(q)$ reduces to a unique path-independent normal form, provided the graded Markov trace respects the filtration induced by the reduction order.
-
-This section states the six formal existence and agreement postulates that connect the Gröbner–Shirshov filtration to the spectral sum: the existence of the graded Markov trace, the well-definedness of its cyclotomic root residue, the finite spectral decomposition over Wedderburn blocks, and the archimedean agreement between the algebraic trace and its residue evaluation.

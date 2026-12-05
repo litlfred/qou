@@ -1,1 +1,0 @@
-**:defterm[Category]{#category}.** A category $\mathbf{C}$ consists of objects, a set of morphisms $X \to Y$ for each pair of objects, an identity morphism on each object, and an associative composition for which the identities are units.
