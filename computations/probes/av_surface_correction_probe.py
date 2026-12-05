@@ -54,6 +54,9 @@ ample.
 Bean qou-1nvh follow-on; PR #4952.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys as _sys
 from pathlib import Path as _Path
@@ -69,7 +72,7 @@ from coulomb_energy import coulomb_energy_mev
 
 # Literature SEMF coefficients (Bethe-Weizsacker, typical fit). COMPARISON
 # SCALES ONLY - nothing here is computed from them.
-SEMF_A_V_LIT = 15.75   # MeV, volume
+SEMF_A_V_LIT = _NI.SEMF_A_V_MEV_LIT   # MeV, volume
 SEMF_A_S_LIT = 17.8    # MeV, surface
 
 # (name, Z, N) - the light band plus enough mid-mass reach to see a trend.
@@ -92,7 +95,7 @@ def main() -> int:
         if not t:
             continue
         B = t[0]
-        E_C = float(coulomb_energy_mev(Z, A))
+        E_C = float(coulomb_energy_mev(Z, A, cell="one"))
         resid = a_V * A - E_C - B          # what a surface term would have to absorb
         a_S = resid / A ** (2.0 / 3.0)     # EXTRACTED, one free parameter
         rows.append({"name": name, "Z": Z, "N": N, "A": A, "B": B, "B_per_A": B / A,

@@ -84,6 +84,7 @@ import QOU.Transcendental.MassTheory.IdealTetEqChimney
 import QOU.Transcendental.MassTheory.MostowIdealTetVolume
 
 namespace QOU.Archimedean.HyperbolicVolume
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real Set MeasureTheory
 

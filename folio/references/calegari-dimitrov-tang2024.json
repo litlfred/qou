@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "calegari-dimitrov-tang2024",
+  "type": "article",
+  "title": "The linear independence of $1$, $\\zeta(2)$, and $L(2,\\chi_{-3})$",
+  "author": [
+    {
+      "family": "Calegari",
+      "given": "Frank"
+    },
+    {
+      "family": "Dimitrov",
+      "given": "Vesselin"
+    },
+    {
+      "family": "Tang",
+      "given": "Yunqing"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2408.15403",
+  "note": "arXiv:2408.15403. Theorem A: 1, zeta(2), L(2,chi_{-3}) linearly independent over Q."
+}

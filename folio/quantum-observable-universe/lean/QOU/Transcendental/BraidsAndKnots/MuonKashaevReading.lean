@@ -33,7 +33,8 @@ numerically exact, 19–36 digits; **not** Lean-proved):
 
 ## What this file proves (sorry-free)
 
-1. `leading_match_forces_hbar_sq` (generic `[Field K]`): matching the leading
+1. `leading_match_forces_hbar_sq` (any commutative ring, in `QOU.Core.KashaevLevelProduct`;
+   over a field the units are the non-zero hypotheses): matching the leading
    term `Vol/ℏ_K` of the Kashaev exponent to `Vol/ℏ_q²` forces
    `ℏ_K = ℏ_q²` — the reading is not free. (With `ℏ_K = ℏ_q` the leading term
    would be `Vol/ℏ_q ≈ 20.5`, not `≈ 206.8`.)
@@ -63,12 +64,15 @@ Not covered: readings in which the relation is *not* the Kashaev exponent
 (multiplicative-amplitude readings are covered by the monomial order window in
 `MuPCarrierOrderWindow.lean`), and evaluations off the root of unity (the
 Murakami `ξ = 2πi + u` deformation, `[murakami-h2011]` Thm 1.3).
+
+Archimedean step: T2 kashaev_reading_excluded (the truncated Kashaev series excludes the muon reading).
 -/
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
+import QOU.Core.KashaevLevelProduct
 
 namespace QOU.BraidKnot.MuonKashaev
 
@@ -76,14 +80,8 @@ open Real Finset
 
 /-! ## §1  Generic: the leading-term identification is forced -/
 
-/-- Matching the Kashaev leading exponent `V/ℏ_K` to the CAL-2 carrier `V/ℏ_q²`
-forces `ℏ_K = ℏ_q²`. Generic over any field; no archimedean content. -/
-theorem leading_match_forces_hbar_sq {K : Type*} [Field K] {V hK hq : K}
-    (hV : V ≠ 0) (hK0 : hK ≠ 0) (hq0 : hq ≠ 0) (heq : V / hK = V / hq ^ 2) :
-    hK = hq ^ 2 := by
-  have hq2 : hq ^ 2 ≠ 0 := pow_ne_zero 2 hq0
-  rw [div_eq_div_iff hK0 hq2] at heq
-  exact (mul_left_cancel₀ hV heq).symm
+-- `leading_match_forces_hbar_sq` lives in `QOU.Core.KashaevLevelProduct` (any field).
+export QOU.Core.KashaevLevelProduct (leading_match_forces_hbar_sq)
 
 /-- With `N := 2π/ℏ_K`, the Kashaev leading term `N·V/(2π)` is `V/ℏ_K`. -/
 theorem leading_term_eq {V hK : ℝ} (hK0 : hK ≠ 0) :

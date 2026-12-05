@@ -100,9 +100,9 @@ theorem clausen_two_pi_sub_eq {x : ℝ} (h0 : 0 ≤ x) (h2 : x ≤ 2 * π) :
   rcases eq_or_lt_of_le h2 with hx2 | hx2
   · rw [hx2]
     norm_num [clausen_two_pi, clausen_zero]
-  have hb1 : clausen (2 * π - x) = QOU.Archimedean.Cl_2 (2 * π - x) :=
+  have hb1 : clausen (2 * π - x) = ClausenFunctionMathlibFiller.Cl_2 (2 * π - x) :=
     clausen_eq_series ⟨by linarith, by linarith⟩
-  have hb2 : clausen x = QOU.Archimedean.Cl_2 x :=
+  have hb2 : clausen x = ClausenFunctionMathlibFiller.Cl_2 x :=
     clausen_eq_series ⟨hx0, hx2⟩
   rw [hb1, hb2, Cl_2_two_pi_sub]
 
@@ -769,12 +769,12 @@ theorem tendsto_two_pi_log_whiteheadLinkMajorant :
 theorem tendsto_log_whiteheadLinkMajorant_vol :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / N) * Real.log (whiteheadLinkMajorant N))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   have hpi := Real.pi_pos
-  have hb : QOU.Archimedean.Vol_Borromean / 2 = 4 * clausen (π / 2) := by
-    have hV : QOU.Archimedean.Vol_Borromean
-        = 8 * QOU.Archimedean.Cl_2 (π / 2) := rfl
-    have h12 : clausen (π / 2) = QOU.Archimedean.Cl_2 (π / 2) :=
+  have hb : ClausenFunctionMathlibFiller.Vol_Borromean / 2 = 4 * clausen (π / 2) := by
+    have hV : ClausenFunctionMathlibFiller.Vol_Borromean
+        = 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := rfl
+    have h12 : clausen (π / 2) = ClausenFunctionMathlibFiller.Cl_2 (π / 2) :=
       clausen_eq_series ⟨by positivity, by linarith⟩
     rw [hV, h12]
     ring
@@ -790,7 +790,7 @@ theorem tendsto_log_whiteheadLinkMajorant_vol :
 theorem whiteheadLink_volume_of_lemma4 [VdVWhiteheadLemma4] :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / N) * Real.log ‖whiteheadLinkKashaev N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) :=
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) :=
   tendsto_log_norm_whiteheadLinkKashaev_of_majorant
     tendsto_log_whiteheadLinkMajorant_vol
 

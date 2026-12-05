@@ -41,7 +41,7 @@ import json
 import sys
 from pathlib import Path
 
-from mpmath import mp, mpf, pi
+from mpmath import log, mp, mpf, pi
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -50,6 +50,8 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM  # noqa: E402  (radius law shared with the corpus Coulomb)
+from q_parameter import q_at  # noqa: E402
+from codata_constants import M_E_MEV  # noqa: E402
 
 mp.dps = 50
 HUNDRED = mpf(100)
@@ -72,6 +74,26 @@ def ladder_shift(n_n: int, z: int, eps_f: mpf) -> mpf:
     d = 8 * eps_f / (3 * a)
     m_ref = mpf(a) / 4
     return ladder(n_n, d) + ladder(z, d) - 2 * d * m_ref * (m_ref - 1)
+
+
+def pair_count(n_n: int, z: int) -> int:
+    """Completed like pairs, floor(N/2) + floor(Z/2) (QOU/Nuclear/T1InterfacePairing.lean)."""
+    return n_n // 2 + z // 2
+
+
+def t1_pair_bonus() -> dict[str, mpf]:
+    """P = -U1 ln mu_plus at the proton-pinned q0 (conj:t1-interface-pairing, a Reading).
+
+    mu_plus = (z + 1/q)/(q + 1/q), z = q^3/(q^2 + 1): the isospin-triplet interface scalar of
+    prop:isospin-singlet-binds-more. U1 = m_e/f, f = q^2 (q^2 - 1)/(q^4 + 1): the ruled unit of
+    conj:decay-energy-scale (owner, 2026-12-04). Neither is chosen here.
+    """
+    q = q_at(mp.dps)
+    z = q ** 3 / (q ** 2 + 1)
+    mu_plus = (z + 1 / q) / (q + 1 / q)
+    f = q ** 2 * (q ** 2 - 1) / (q ** 4 + 1)
+    u1 = mpf(str(M_E_MEV)) / f
+    return {"q0": q, "mu_plus": mu_plus, "U1_MeV": u1, "P_MeV": -u1 * log(mu_plus)}
 
 
 def median(v: list[mpf]) -> mpf:
@@ -149,13 +171,17 @@ def main() -> int:
             meas[(a, z)] = q
     trans = sorted((a, z) for (a, z) in b_pred if (a, z + 1) in b_pred and (a, z) in meas
                    and (a, z) in has_b and (a, z + 1) in has_b)
-    qrows = {"production": [], "conditional": []}
-    exo = {"production": 0, "conditional": 0}
+    pair = t1_pair_bonus()
+    p_pair = pair["P_MeV"]
+    qrows = {"production": [], "conditional": [], "conditional_pair": []}
+    exo = {"production": 0, "conditional": 0, "conditional_pair": 0}
     for a, z in trans:
         qe = meas[(a, z)]
         qp = q_n + b_pred[(a, z + 1)] - b_pred[(a, z)]
         qc = qp - ladder_shift(a - z - 1, z + 1, eps_f) + ladder_shift(a - z, z, eps_f)
-        for k, qv in (("production", qp), ("conditional", qc)):
+        # T = 1 pairing: the A-only part cancels (correction_isobar); +P odd-odd, -P even-even, 0 odd-A.
+        qcp = qc + p_pair * (pair_count(a - z - 1, z + 1) - pair_count(a - z, z))
+        for k, qv in (("production", qp), ("conditional", qc), ("conditional_pair", qcp)):
             qrows[k].append((a, abs(qv - qe) / qe))
             exo[k] += int(qv > 0)
     qbeta = {"count": len(trans)}
@@ -172,7 +198,9 @@ def main() -> int:
     wb.set_description(
         "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing "
         "d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the "
-        "composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).")
+        "composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow). Also the composite "
+        "Q_beta- row with the T = 1 interface pair bonus on top; Conditional on conj:t1-interface-pairing "
+        "(owner card 2026-12-05).")
     wb.add_data("hypothesis", {
         "conjecture": "conj:pauli-ladder-fermi-spacing",
         "lean_class": "QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
@@ -185,16 +213,32 @@ def main() -> int:
                            "eps_F_MeV": s(eps_f, 15), "a_kin_MeV": s(a_kin, 15),
                            "qbeta_free_neutron_model_MeV": s(q_n, 15)})
     wb.add_data("binding", binding)
+    wb.add_data("t1_pairing", {
+        "conjecture": "conj:t1-interface-pairing",
+        "lean_class": "QOU.Nuclear.T1InterfacePairing.PairBonus",
+        "derived_part": "beta- shifts +P (odd-odd), -P (even-even), 0 (odd A): qbeta_shift_* (T1InterfacePairing.lean)",
+        "readings": ["P = -U1 ln mu_plus: one T = 1 interface per completed like pair",
+                     "U1 = m_e/f (owner ruling 2026-12-04), the only scale tried"],
+        "not_blind": "the target pair bonus (1.16-1.22 MeV for A > 56) was known before the preregistered test",
+        "light_band_shortfall": "A 17-56 needs about 2.12 MeV; P is about 40 % short there",
+        "q0": s(pair["q0"], 20), "mu_plus": s(pair["mu_plus"], 20),
+        "U1_MeV": s(pair["U1_MeV"], 20), "P_MeV": s(p_pair, 20),
+    })
     wb.add_data("composite_qbeta", qbeta)
     wb.add_assertion("a_kin_is_eps_F_over_3", computed=s(a_kin, 12), expected=s(eps_f / 3, 12),
                      tolerance="0", source="sym_energy_even with d = 8 eps_F/(3A)")
     wb.add_assertion("binding_set_is_production_set", computed=str(len(keys)),
                      expected=str(summ["ame2020_2542_3d_simplicial"]["nuclides_compared"]),
                      tolerance="0", source="mass-table-comprehensive summary")
+    wb.add_assertion("t1_pair_bonus_in_preregistered_window", computed=s(p_pair, 12),
+                     expected="1.20", tolerance="0.36",
+                     source="computations/probes/beta_isospin_step/T1_INTERFACE_PREREGISTRATION.md")
+    assert mpf("0.84") <= p_pair <= mpf("1.56")
     wb.add_assertion("qbeta_set_size", computed=str(len(trans)), expected="1009", tolerance="0",
                      source="composite Q_beta- set of the scorecard (Table 3.4b)")
     wb.save({"q0Anchor": "proton",
-             "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own"})
+             "q0AnchorReason": "reads the proton-pinned production mass table; evaluates mu_plus and U1 at the proton q0",
+             "q0Value": s(pair["q0"], 50)})
     print(json.dumps({"inputs": {"eps_F": s(eps_f, 10), "a_kin": s(a_kin, 10)}, "binding": binding,
                       "qbeta": qbeta}, indent=1, default=str))
     return 0

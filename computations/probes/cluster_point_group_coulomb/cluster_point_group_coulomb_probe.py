@@ -240,7 +240,7 @@ if __name__ == "__main__":
     eff = {}
     for name, (Z, A) in {"20Ne (bipyramid h=1)": (10, 20), "24Mg (octahedron)": (12, 24), "32S (cube)": (16, 32)}.items():
         fc = mp.mpf(fam["1"]) if A == 20 else fp["k6 octahedron Oh" if A == 24 else "k8 cube Oh"]
-        Eb = coulomb_energy_mev(Z, A, shape="uniform_ball")
+        Eb = coulomb_energy_mev(Z, A, shape="uniform_ball", cell="one")
         eff[name] = {"E_C_ball_MeV": mp.nstr(Eb, 6), "E_C_cluster_MeV": mp.nstr(Eb * fc / BALL, 6),
                      "rel_change": mp.nstr(fc / BALL - 1, 4)}
     pre["P5 |dE_C| < 15 % at 20Ne, 24Mg, 32S"] = all(abs(mp.mpf(v["rel_change"])) < mp.mpf("0.15") for v in eff.values())

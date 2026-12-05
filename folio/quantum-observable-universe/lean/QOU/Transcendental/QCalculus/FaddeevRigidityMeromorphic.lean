@@ -19,7 +19,7 @@ assembly**: given the two solutions' ratio `r = Ψ/Φ`,
   (same divisor ⇒ `r` has no poles), and it is honestly carried here as a
   hypothesis, **not** an axiom and **not** assumed of a generic solution;
 * **the two periodicities of `r`** — supplied by step 2 together with the merged
-  dense-extension core (`QOU.Common.periodic_of_continuous_of_eqOn_dense`): where
+  dense-extension core (`PeriodicDenseReal.periodic_of_continuous_of_eqOn_dense`): where
   both `Φ` and the prefactor are nonzero, `r(z+c)=Ψ(z+c)/Φ(z+c)=Pψ/PΦ=r(z)`, and
   an entire (continuous) function periodic on the dense complement of the pole
   lattice is periodic everywhere.
@@ -90,7 +90,7 @@ The existing `FaddeevPhi` ratio lemmas (`CyclicDilogPentagon.ratio_ib_periodic`,
 shared quasi-period prefactor is nonzero** — a *dense* locus, not all of `ℂ`. This
 theorem consumes exactly that: `r` entire, and `r` periodic under each basis vector
 on a **dense** set `Sᵢ`. The merged dense-extension core
-(`QOU.Common.periodic_of_continuous_of_eqOn_dense`) promotes each dense-set
+(`PeriodicDenseReal.periodic_of_continuous_of_eqOn_dense`) promotes each dense-set
 periodicity to everywhere (a continuous function periodic on a dense set is periodic
 everywhere), then `uniqueUpToScalar_meromorphic` finishes.
 
@@ -110,9 +110,9 @@ theorem uniqueUpToScalar_of_ratio_dense_periodic
     (hper₁ : ∀ z ∈ S₁, r (z + bas 1) = r z) :
     ∃ c, ∀ z, Φ z ≠ 0 → Ψ z = c * Φ z := by
   have h0 : ∀ z, r (z + bas 0) = r z :=
-    QOU.Common.periodic_of_continuous_of_eqOn_dense hr_entire.continuous hS₀ hper₀
+    PeriodicDenseReal.periodic_of_continuous_of_eqOn_dense hr_entire.continuous hS₀ hper₀
   have h1 : ∀ z, r (z + bas 1) = r z :=
-    QOU.Common.periodic_of_continuous_of_eqOn_dense hr_entire.continuous hS₁ hper₁
+    PeriodicDenseReal.periodic_of_continuous_of_eqOn_dense hr_entire.continuous hS₁ hper₁
   have hper : ∀ i, ∀ z, r (z + bas i) = r z := by
     intro i z; fin_cases i
     · exact h0 z

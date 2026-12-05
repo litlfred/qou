@@ -82,3 +82,35 @@ theorem formB_formC_exclusive (q μ₁ a₀ α : ℝ) [inst : FormBMinimalKernel
   linarith
 
 end QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
+
+/-! ## Comparison with the QED β-function (2026-12-04 follow-up)
+
+For one unit-charge Dirac fermion, QED gives `μ d(1/α)/dμ = −2/(3π) − α/(2π²) + O(α²)`. The Form B
+zero mode `2/(3π)` is the one-loop coefficient. The Form B one-loop factor `H = (q + q⁻¹)/(8π)` is
+not the two-loop coefficient: at `q = 1` it is `1/(4π)`, and `1/(4π) = 1/(2π²)` would force `π = 2`. -/
+
+namespace QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
+
+open QOU.Archimedean.BringSchwingerNormalizationDerivation (habiroNorm)
+
+/-- At `q = 1` the Form B one-loop factor is `1/(4π)`. -/
+theorem habiroNorm_one : habiroNorm 1 = 1 / (4 * Real.pi) := by
+  unfold habiroNorm
+  have := Real.pi_pos
+  field_simp
+  norm_num
+
+/-- The Form B one-loop factor at `q = 1` is not the QED two-loop β coefficient `1/(2π²)`. -/
+theorem habiroNorm_one_ne_qed_two_loop : habiroNorm 1 ≠ 1 / (2 * Real.pi ^ 2) := by
+  rw [habiroNorm_one]
+  intro h
+  have hp := Real.pi_pos
+  have h3 := Real.pi_gt_three
+  have : 2 * Real.pi ^ 2 = 4 * Real.pi := by
+    have h4 : (4 * Real.pi) ≠ 0 := by positivity
+    have h2 : (2 * Real.pi ^ 2) ≠ 0 := by positivity
+    field_simp at h
+    linarith
+  nlinarith
+
+end QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
