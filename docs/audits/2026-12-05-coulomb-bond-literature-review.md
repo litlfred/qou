@@ -41,3 +41,6 @@ Still unread: the 134 qou-private PDFs (titles only). That is a second pass for 
 
 ## Final verdict on the A=3 rescoring
 Negative with partial effect. The pp-Coulomb share moves 3H/3He from -22.2% to -9.2%, outside the preregistered +-5%. The roughly 15% of the A=3 splitting that is not pp-Coulomb (GFMC: 108 keV of 757 from K^CSB, other EM and strong CSB/CD) is a comparison fact about the target, not a derived input. The qou-private PDFs are covered by three separate reader threads and are out of scope here.
+
+## Note from reader part 2 (PR 12182), comparison only, empirical
+Cook's density-derived nearest-neighbour spacing 2.0262 fm equals 1.4332 lambda_pi, inside the 1.37 to 1.45 lambda_pi window that the site-sum audit found the mirror pairs need. The ruled value 3/2 lies above that window; d* = 1.4746 is near its top. Comparison column only: no empirical value enters any proof or production column, and the Cook figure is a regression result, not a derivation.
