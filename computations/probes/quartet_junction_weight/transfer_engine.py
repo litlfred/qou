@@ -88,12 +88,12 @@ def mm(A, B):   # (A then B): result[o][n] = sum_k A[o][k] B[k][n]
                 R.setdefault(o, {})[n_] = R.get(o, {}).get(n_, 0) + v1 * v2 if n_ in R.get(o, {}) else v1 * v2
     return R
 
-def tr_pair(S, n, kind):
+def tr_pair(S, n, kind, jfin=None):
     """kind 'tr': tr(J N);  kind 'fro': tr((J^T J)(N N^T)).  Returns Arb."""
     block = build(S)
     m = n // 3
     Nb = [3 * i for i in range(m)]; Jb = [3 * i + 2 for i in range(m - 1)]
-    jmin = n % 2
+    jmin = n % 2 if jfin is None else jfin
     SN = set(); SJ = set()
     for g in Nb: SN |= {g, g + 1}
     for g in Jb: SJ |= {g, g + 1}
@@ -187,8 +187,8 @@ def tr_pair(S, n, kind):
     for v in states.values(): tot += v
     return tot
 
-def count_paths(n):
-    jmin = n % 2; cur = {1: 1}
+def count_paths(n, jfin=None):
+    jmin = n % 2 if jfin is None else jfin; cur = {1: 1}
     for k in range(1, n):
         nx = {}
         for j, c in cur.items():
@@ -205,7 +205,31 @@ def M_of(S, m):
     r_val = arb(d) * tr_dw / (tr_w * tr_w)
     return S["_ftower"](1 / r_val) - S["_f1"], d
 
+def M_markov(S, m):
+    """All-sector Markov weight [j+1]_q (the engine's markov_fn), same sum as eval_word_m1."""
+    n = 3 * m; afr = S["_a"]; qint = S["_qint"]
+    one_sum = tw = tdw = arb(0)
+    for j in range(n % 2, n + 1, 2):
+        d = count_paths(n, j)
+        if d == 0: continue
+        wj = qint(j + 1)
+        one_sum += wj * d
+        tw += wj * afr ** n * tr_pair(S, n, "tr", j)
+        tdw += wj * afr ** (2 * n) * tr_pair(S, n, "fro", j)
+    r_val = one_sum * tdw / (tw * tw)
+    return S["_ftower"](1 / r_val) - S["_f1"]
+
 if __name__ == "__main__":
+    if sys.argv[1] == "markov":
+        ms = [int(x) for x in sys.argv[2:]]
+        with ctx.workprec(E.PREC):
+            S = E.ns["_k2_slot1_balls"](E.qf); res = {}
+            for m in ms:
+                t = time.time(); res[m] = M_markov(S, m)
+                print(f"M1markov(chain{m}) n={3*m} {time.time()-t:.1f}s {ball_to_mpf(res[m], 30)}", flush=True)
+            json.dump({str(k): mp.nstr(ball_to_mpf(v, 40), 25) for k, v in res.items()},
+                      open(os.path.join(E.HERE, "transfer_M1markov_%s_dps%d.json" % ("_".join(map(str, ms)), E.DPS)), "w"), default=_j)
+        sys.exit()
     ms = [int(x) for x in sys.argv[1:]]
     with ctx.workprec(E.PREC):
         S = E.ns["_k2_slot1_balls"](E.qf)
