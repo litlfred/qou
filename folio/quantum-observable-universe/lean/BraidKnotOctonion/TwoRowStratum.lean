@@ -21,7 +21,7 @@ no commitment to a specific Mathlib `Partition` API.  Downstream
 uses (he4-two-row-dominance, magic-shell coupling) consume the
 predicate `IsTwoRow` to filter the Wedderburn sum.
 
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -/
 
