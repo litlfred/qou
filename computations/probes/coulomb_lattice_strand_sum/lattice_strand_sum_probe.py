@@ -80,7 +80,7 @@ def main() -> int:
         split = MIR.split_ame(z1, z2, A)
         cnt = pair_distances(A)
         pref = mp.mpf(2 * z1) / (A * (A - 1))
-        prod = mp.mpf(CE.mirror_displacement_mev(z2, z1, A))  # production, c = 1
+        prod = mp.mpf(CE.mirror_displacement_mev(z2, z1, A, cell="one"))  # c = 1 reference (production is now c = q0², PR 11344)
         row = {"pair": nm, "A": A, "ame_split": split, "err_prod_c1": prod / split - 1,
                "err_q0sq": prod / q0 ** 2 / split - 1, "err": {}, "d_need": {}, "c_eq_D2": None}
         for dl, d in ds.items():

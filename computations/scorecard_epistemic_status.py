@@ -203,8 +203,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
-    "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
-                       "not yet classified"),
+    # 2026-12-05 re-classified: PR #11344 moved production to the cell c = q0^2 (owner ruling
+    # 2026-12-04), so the old basis "coefficient 1 on λ̄_π is a SELECTION" is gone from the witness.
+    # The production row is now the CellFibreSteps row; the A^(1/3) law and the ball shape above
+    # A = 16 stay assumptions. Heavy pairs drift -21..-24 % on it (audit 2026-12-05 site sum).
+    "mirror_coulomb": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
+                       "class CellFibreSteps",
+                       "production cell c = q0^2 (PR #11344); conditional on CellFibreSteps (no instance); "
+                       "A^(1/3) law and ball shape above A = 16 assumed"),
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
     # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
@@ -356,6 +362,7 @@ CONJECTURES: dict[str, list[str]] = {
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "mirror_coulomb": ["conj:coulomb-cell-fibre-steps"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],

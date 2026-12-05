@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:56:08.514180+00:00",
-  "commitSha": "7337a13bee2dffd11ab2912caf7d4355b8063242",
+  "computedAt": "2026-12-05T10:30:03.833296+00:00",
+  "commitSha": "7932a8e39654f561380ec25b96447e59dce51a30",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "052cfd0641cf",
-  "scriptCommitSha": "584d6aa3a52a9916a46a3882af5e5fdbc258c93c",
+  "scriptHash": "6c6355729137",
+  "scriptCommitSha": "3c80f79b6126caf61f8a1ac4c70146dbc4aeff7b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -515,12 +515,20 @@
         ]
       },
       "mirror_coulomb": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "coefficient 1 on λ̄_π is a SELECTION",
-        "gloss": "not yet classified"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombCellFibreSteps.lean",
+        "basis_excerpt": "class CellFibreSteps",
+        "gloss": "production cell c = q0^2 (PR #11344); conditional on CellFibreSteps (no instance); A^(1/3) law and ball shape above A = 16 assumed",
+        "conjectures": [
+          {
+            "label": "conj:coulomb-cell-fibre-steps",
+            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
+            "title": "The Coulomb cell is two meridian steps"
+          }
+        ]
       },
       "mirror_coulomb_cell_q0sq": {
         "status": "Conditional",
@@ -970,8 +978,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 33,
-      "Unclassified": 7
+      "Conditional": 34,
+      "Unclassified": 6
     },
     "conditional_without_paper_conjecture": []
   },
