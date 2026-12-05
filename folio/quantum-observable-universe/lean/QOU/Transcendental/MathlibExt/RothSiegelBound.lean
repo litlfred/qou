@@ -22,7 +22,7 @@ private constant.  The split is deliberate: the growth in `Σr` is what the canc
 is proved here unconditionally, while `hC` is a fact about `K` alone that a caller supplies once.
 Bundling them would have hidden which half was doing the work.
 -/
-import MathlibExt.RothAuxiliaryInt
+import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 import MathlibExt.RothHouseBound
 import MathlibExt.RothSelection
 

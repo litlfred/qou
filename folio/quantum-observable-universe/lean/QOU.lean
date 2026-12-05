@@ -2082,7 +2082,7 @@ import MathlibExt.RothGammaProducer
 import MathlibExt.RothAuxiliaryPolynomial
 import MathlibExt.RothHouseBound
 import MathlibExt.RothAuxiliaryConstruction
-import MathlibExt.RothAuxiliary
+import QOU.Transcendental.MathlibExt.RothAuxiliary
 -- Roth's theorem step 2, arithmetic half: a translated coefficient at a rational
 -- point has denominator dividing prod q_h^{r_h}, so any bound below its reciprocal
 -- forces it to vanish -- which is a lower bound on the index there, the statement
@@ -2135,7 +2135,7 @@ import MathlibExt.RothAssembly
 -- Siegel over Z is in Mathlib and everything from step 2 onward already works over Z.
 -- One O_K-linear vanishing condition is finrank Q K integer ones, so deg(alpha) comes
 -- back into the count and "take m large" becomes m > deg(alpha)/(4 eps^2).
-import MathlibExt.RothAuxiliaryInt
+import QOU.Transcendental.MathlibExt.RothAuxiliaryInt
 -- THE CHAIN CLOSES: steps 1 -> 2 -> 3 -> 4 with the coefficient rings agreeing.
 -- Two pieces of glue, both small enough to be invisible and large enough to be wrong:
 -- Siegel states its height bound over R while InRothPolySet wants an integer, so the
