@@ -35,7 +35,7 @@ Sorry-free.
 open Complex Filter Topology Set
 open QOU.MathlibExt.PhiBProd
 open QOU.QBeta.PhiBProdProductConvergence
-open QOU.QBeta.MeromorphicPuncturedBounded
+open MeromorphicPuncturedBounded
 
 namespace QOU.QBeta.PhiBProdHrRatio
 
