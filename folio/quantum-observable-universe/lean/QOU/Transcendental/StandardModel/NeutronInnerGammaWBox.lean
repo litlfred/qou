@@ -1,3 +1,4 @@
+import QOU.Core.NachtmannWeight
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -56,13 +57,6 @@ open MeasureTheory
 
 /-- Nachtmann's variable `r = √(1 + 4 m_N² x² / Q²)`. -/
 noncomputable def nachtmannR (mN x Q2 : ℝ) : ℝ := Real.sqrt (1 + 4 * mN ^ 2 * x ^ 2 / Q2)
-
-/-- The Nachtmann weight `(1 + 2r)/(1 + r)²` of the first moment. -/
-noncomputable def nachtmannWeight (r : ℝ) : ℝ := (1 + 2 * r) / (1 + r) ^ 2
-
-/-- At `r = 1` (Bjorken limit) the weight is `3/4`. -/
-theorem nachtmannWeight_one : nachtmannWeight 1 = 3 / 4 := by
-  norm_num [nachtmannWeight]
 
 /-- The first Nachtmann moment `M₃⁽⁰⁾(1, Q²) = (4/3) ∫₀¹ (1+2r)/(1+r)² F₃(x, Q²) dx`. -/
 noncomputable def nachtmannM3 (mN : ℝ) (F3 : ℝ → ℝ → ℝ) (Q2 : ℝ) : ℝ :=

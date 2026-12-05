@@ -49,6 +49,7 @@
   --      local parameter; the cusp-shape form at the holonomy is the corollary
   --      that follows it)
 -/
+import QOU.Core.EdgeRowsSatisfiable
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import QOU.Core.LatticeBasisChange
@@ -121,17 +122,6 @@ theorem edge_rows_sum_zero {m n : ℕ} (G G' G'' : Fin m → Fin n → ℤ) (z :
   rw [c1, c2, c3]
   have := zeta_sum_eq_zero (hz0 j) (hz1 j)
   linear_combination (2 : ℂ) * this
-
-/-- Non-vacuity: the hypotheses of `edge_rows_sum_zero` are simultaneously
-satisfiable, so the theorem is not vacuously true.  (They are not satisfiable at
-`m = 0` — with no edges the column sums are `0`, not `2` — which is exactly the
-degenerate reading a vacuity audit should rule out.) -/
-theorem edge_rows_hypotheses_satisfiable :
-    ∃ (G G' G'' : Fin 2 → Fin 1 → ℤ) (z : Fin 1 → ℂ),
-      (∀ j, z j ≠ 0) ∧ (∀ j, z j ≠ 1) ∧
-      (∀ j, ∑ I, G I j = 2) ∧ (∀ j, ∑ I, G' I j = 2) ∧ (∀ j, ∑ I, G'' I j = 2) :=
-  ⟨fun _ _ => 1, fun _ _ => 1, fun _ _ => 1, fun _ => 2,
-    by norm_num, by norm_num, by decide, by decide, by decide⟩
 
 /-! ### Why the rows must be a lattice basis, not just independent -/
 
