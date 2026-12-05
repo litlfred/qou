@@ -13,7 +13,7 @@ K = 5 specialisation of the cyclotomic Theorem A closed form.
 
 namespace QOU.BraidKnot.BringTrilogImaginaryTateRational
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- Tate-rational value at K = 5: `4 π³ / 125`. -/
 noncomputable def imLi3Zeta5Value : ℝ := 4 * Real.pi ^ 3 / 125

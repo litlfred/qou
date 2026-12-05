@@ -38,7 +38,7 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
       Was `q : ℝ`. `def:aether-parameter` puts the deformation parameter in
       `End(𝟙) ≅ R_q`, not in `ℝ`, and the co-located sibling had already made
       the move (bean `qou-u87j`); this copy is the one that had not. -/
-  q : QOU.GroundRing.R_q
+  q : GroundRing.R_q
   /-- A two-sided inverse for `q`, carried as **data**.
 
       `R_q = ℤ[q, q⁻¹]` is a ring, not a field: it has no `Inv` instance, so
@@ -48,7 +48,7 @@ structure CategoricalQExtDeriv (C : Type u) [CategoryTheory.Category.{v} C]
       invertible is not implied by nonzero. And the block needs the stronger
       form: `d_q = q⁻¹ d + (1 − q⁻¹) π_V ∘ d` requires `q⁻¹` to *exist*, which
       `q ≠ 0` does not give. -/
-  qinv : QOU.GroundRing.R_q
+  qinv : GroundRing.R_q
   /-- `qinv` is the inverse of `q`. Replaces the former `q_ne_zero`. -/
   q_mul_qinv : q * qinv = 1
   /-- Idempotency of the vertical projection: `π_V ∘ π_V = π_V`. -/
@@ -64,7 +64,7 @@ def proj_H {C : Type u}
 /-- The q-deformed derivative `d_q` as a morphism: `q⁻¹ d + (1 − q⁻¹) π_V ≫ d`. -/
 noncomputable def CategoricalQExtDeriv.dq {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C) : cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   -- `q⁻¹` supplied by `qinv`; `R_q` has no `Inv` instance to write it with.
   cqd.qinv • cqd.d_classical + (1 - cqd.qinv) • (cqd.proj_V ≫ cqd.d_classical)
@@ -72,7 +72,7 @@ noncomputable def CategoricalQExtDeriv.dq {C : Type u}
 /-- When `q = 1`, `d_q` reduces to `d`. -/
 theorem CategoricalQExtDeriv.dq_classical {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C) (hq : cqd.q = 1) :
     cqd.dq = cqd.d_classical := by
   -- `q = 1` forces `qinv = 1` through the defining relation, rather than
@@ -267,7 +267,7 @@ theorem categorical_self_duality {C : Type u} [CategoryTheory.Category.{v} C]
 theorem categorical_dq_squared_classical_limit {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q = 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0) :
@@ -313,7 +313,7 @@ References:
 class HasDqSquaredNonvanishing {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q ≠ 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0)
@@ -355,7 +355,7 @@ class HasDqSquaredNonvanishing {C : Type u}
 theorem categorical_dq_squared_nonvanishing {C : Type u}
     [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    [CategoryTheory.Preadditive C] [CategoryTheory.Linear QOU.GroundRing.R_q C]
+    [CategoryTheory.Preadditive C] [CategoryTheory.Linear GroundRing.R_q C]
     (cqd : CategoricalQExtDeriv C)
     (hq : cqd.q ≠ 1)
     (hd_sq : cqd.d_classical ≫ cqd.d_classical = 0)
