@@ -108,7 +108,7 @@ OUT = HERE / "phase3-triton-binding-convention-b.witness.json"
 AME_2020_BINDING_MEV = {
     "D":    AME_B_DEUTERON_MEV_VALIDATION,
     "T":    AME_B_TRITIUM_MEV_VALIDATION,
-    "3He":  _NI.AME2020_B_He3_MEV_5DP,
+    "3He":  _NI.AME2020_B_He3_MEV,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
 

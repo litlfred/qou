@@ -377,8 +377,8 @@ def main():
     B_AME = {
         "1H": 0.0,                          # convention: single nucleon ⇒ B = 0
         "D": float(AME_B_DEUTERON_MEV_VALIDATION), "T": float(AME_B_TRITIUM_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),
-        "6Li": float(AME_B_LI6_MEV_VALIDATION), "7Li": _NI.AME2020_B_Li7_MEV_5DP_ALT3, "9Be": _NI.AME2020_B_Be9_MEV_5DP_ALT2, "11B": _NI.AME2020_B_B11_MEV_5DP_ALT2,
-        "12C": _NI.AME2020_B_C12_MEV_5DP_ALT2, "16O": _NI.AME2020_B_O16_MEV_5DP,
+        "6Li": float(AME_B_LI6_MEV_VALIDATION), "7Li": _NI.AME2020_B_Li7_MEV, "9Be": _NI.AME2020_B_Be9_MEV, "11B": _NI.AME2020_B_B11_MEV,
+        "12C": _NI.AME2020_B_C12_MEV, "16O": _NI.AME2020_B_O16_MEV,
     }
 
     layer1 = []

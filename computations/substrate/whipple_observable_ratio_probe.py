@@ -71,13 +71,13 @@ try:
     rows = list(walk(beo))
     # first row is the deuteron (A=2, B_AME ~ 2.22)
     for ev, od, ame in rows:
-        if abs(ame - _NI.AME2020_B_H2_MEV_7DP) < 1e-3:
+        if abs(ame - _NI.AME2020_B_H2_MEV) < 1e-3:
             observed["2"] = {"B_even": ev, "B_odd": od, "B_AME": ame}
             break
     # all labelled isotopes, for the factor-2 generalization falsification below
     _labels = {
-        _NI.AME2020_B_H2_MEV_7DP: ("2H", 2), _NI.AME2020_B_H3_MEV_7DP: ("3H", 3),
-        _NI.AME2020_B_He3_MEV_8DP: ("3He", 3), _NI.AME2020_B_He4_MEV_7DP: ("4He", 4),
+        _NI.AME2020_B_H2_MEV: ("2H", 2), _NI.AME2020_B_H3_MEV: ("3H", 3),
+        _NI.AME2020_B_He3_MEV: ("3He", 3), _NI.AME2020_B_He4_MEV: ("4He", 4),
     }
     for ev, od, ame in rows:
         for key, (iso, A) in _labels.items():

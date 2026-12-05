@@ -57,7 +57,7 @@ def log(msg):
 
 
 # β-decay Q-value calibration E₀ (free-neutron), per prop:categorical-mass-markov.
-E_0_MEV = _NI.Q_BETA_MEV_AME_8DP
+E_0_MEV = _NI.Q_BETA_MEV_AME
 B_D_AME_MEV = float(AME_B_DEUTERON_MEV_VALIDATION)  # AME2020 deuteron binding (audit comparison only)
 
 

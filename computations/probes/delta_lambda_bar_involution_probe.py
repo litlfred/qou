@@ -221,7 +221,7 @@ rho_pred = rho_LO + delta_rho / abs_tr_M_D
 m_D_pred = m_e * rho_pred
 m_D_codata = mpf(M_D_MEV_VALIDATION)  # MeV (codata_constants registry)
 B_D_pred = (mpf(M_P_MEV_VALIDATION) + mpf(M_N_MEV_VALIDATION)) - m_D_pred + m_e  # Z*m_p + N*m_n - M_D + Z*m_e
-B_D_AME = _NI.AME2020_B_H2_MEV_5DP  # MeV
+B_D_AME = _NI.AME2020_B_H2_MEV  # MeV
 
 print(f"\n── Deuteron binding prediction (bar-symmetric min-norm) ──")
 print(f"  |tr_M| = {abs_tr_M_D:.10f}")

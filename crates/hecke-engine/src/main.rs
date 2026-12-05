@@ -730,7 +730,7 @@ fn main() {
             println!();
 
             // Deuterium binding energy: B = m_p + m_n − m_D = 2.22457 MeV
-            let b_deuterium_exp = qou_named_inputs::AME2020_B_H2_MEV_5DP_ALT2;
+            let b_deuterium_exp = qou_named_inputs::AME2020_B_H2_MEV;
             let b_deuterium_pred = delta_binding_D.abs() * kappa;
             let err_d = (b_deuterium_pred - b_deuterium_exp) / b_deuterium_exp * 100.0;
             println!("  Deuterium binding energy:");
@@ -763,7 +763,7 @@ fn main() {
             // but with 3A strands and quark-level type classification.
 
             let m_e_mev = qou_named_inputs::M_E_MEV_6DP_ALT2;            // electron rest mass (CODATA 2022)
-            let q_neutron_mev = qou_named_inputs::Q_BETA_MEV_AME_8DP;    // Q(n→p e⁻ ν̄) (CODATA 2022)
+            let q_neutron_mev = qou_named_inputs::Q_BETA_MEV_AME;    // Q(n→p e⁻ ν̄) (CODATA 2022)
             let min_q_threshold = 0.001_f64;        // MeV, filter near-zero noise
 
             let ln_q = engine.q.ln();

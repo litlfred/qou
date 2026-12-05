@@ -76,9 +76,9 @@ from codata_constants import (
     AME_B_HE4_MEV_VALIDATION,
 )
 M_E = mp.mpf(str(_M_E_MEV))  # CODATA-2022 m_e (full precision; prior literal was 8 sig figs)
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV_6DP_ALT2, 1, 3), "3He": (_NI.AME2020_B_He3_MEV_6DP_ALT2, 2, 3),
-       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (_NI.AME2020_B_Li6_MEV_5DP, 3, 6), "7Li": (_NI.AME2020_B_Li7_MEV_5DP_ALT4, 3, 7),
-       "9Be": (_NI.AME2020_B_Be9_MEV_5DP, 4, 9), "12C": (_NI.AME2020_B_C12_MEV_5DP, 6, 12)}
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV, 1, 3), "3He": (_NI.AME2020_B_He3_MEV, 2, 3),
+       "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4), "6Li": (_NI.AME2020_B_Li6_MEV, 3, 6), "7Li": (_NI.AME2020_B_Li7_MEV, 3, 7),
+       "9Be": (_NI.AME2020_B_Be9_MEV, 4, 9), "12C": (_NI.AME2020_B_C12_MEV, 6, 12)}
 
 
 def qint(k):
