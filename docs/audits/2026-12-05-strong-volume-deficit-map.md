@@ -12,7 +12,7 @@ any AME row was scored).
 | Weizsäcker 1935 (`weizsacker1935`), Bethe–Bacher 1936 (`bethe1936`) | B = a_v A − a_s A^(2/3) − … ; a_v ≈ 15.4–15.8 MeV, a_s/a_v ≈ 1.1 | comparison only |
 | Wigner 1937 (`wigner1937`) | SU(4) supermultiplets: a nucleon saturates against the 3 partners of its spin–isospin quartet (the alpha particle) | this is what the production cap `min(1, 3/deg)` reproduces |
 | Hafstad–Teller 1938 (`hafstad-teller1938`) | binding of 4n nuclei beyond their alphas is a constant per alpha–alpha contact | the term production has no analogue of |
-| Cook–Dallacasa 1987 (`cook-dallacasa1987`); Cook, arXiv 1101.4478 | FCC lattice nuclei: binding is a count of nearest-neighbour bonds, with no per-nucleon cap | the uncapped count has the liquid-drop shape (below) |
+| Cook–Dallacasa 1987 (`cook-dallacasa1987`); Cook, arXiv 1101.4251 | FCC lattice nuclei: binding is a count of nearest-neighbour bonds, with no per-nucleon cap | the uncapped count has the liquid-drop shape (below) |
 | Coester et al. 1970 (Phys. Rev. C 1, 769) | two-body forces fitted to two-body data scatter nuclear-matter binding along a line | a deuteron-selected bond weight (`b_pair`) leaving the bulk short is expected |
 | Skyrme / Brueckner–HF volume energy | a_v is a cancellation of ≈ −38 MeV potential against ≈ +22 MeV Fermi kinetic energy | the corpus binding has no kinetic term; the outside kinetic route was scope-(a) negative (PR #11764) |
 
