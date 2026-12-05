@@ -189,7 +189,7 @@ import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
-import QOU.Core.B3AggSecantCharacterisation
+import QOU.Transcendental.Core.B3AggSecantCharacterisation
 import QOU.Core.GammaGammaEscapesSingleCrossing
 import QOU.Core.FiveTwoFlattenedPentagon
 import QOU.Core.FiveTwoExtendIdentification
