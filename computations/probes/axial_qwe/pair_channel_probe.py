@@ -26,8 +26,8 @@ def run(sv):
             v = kp(va, vb)
             out[(a, b)] = sp.N((v.T*A2*v)[0], 15)
     return out
-for label, sv in (("q=1", "1.0"), ("q0", "1.0535")):   # s = sqrt(1.1099785827513808)
-    sv = sv if label == "q=1" else str(1.1099785827513808**0.5)
+from qou_substrate.constants import Q_50_DIGIT_STR  # proton-pinned q0, 50 digits (read, not copied)
+for label, sv in (("q=1", "1.0"), ("q0", mp.nstr(mp.sqrt(mpf(Q_50_DIGIT_STR)), 40))):   # s = sqrt(q0)
     o = run(sv)
     print(label)
     for (a, b), x in o.items():

@@ -31,11 +31,12 @@ res = {}
 for lo, hi in ((17, 56), (57, 150), (151, 300)):
     o = sel(lo, hi, 4)
     res[f"A{lo}-{hi}"] = {k: (str(mp.nstr(mean(v), 6)) if v else None) for k, v in o.items()} | {"n": len(o["S"])}
-# P3: remove per-Z-chain cubic in N from the strong part second differences? use chain cubic fit of S itself
+# P3: raw fixed-Z second differences of the strong part S (exact). The cubic-removal variant was dropped
+# (owner 2026-12-05): a degree-3 least-squares smooth is a fit-driven choice, not an exact quantity.
 import numpy as np
 chains = {}
 for (Z, N), v in S.items(): chains.setdefault(Z, {})[N] = float(v)
-tot = rem = 0.0; n = 0
+tot = 0.0; n = 0
 for Z, d in chains.items():
     Ns = sorted(d)
     if len(Ns) < 8: continue
@@ -43,13 +44,11 @@ for Z, d in chains.items():
     for lo, hi in ((17, 56),):
         m = np.array([(lo <= Z+k <= hi and abs(k-Z) >= 4) for k in Ns])
         if m.sum() < 3: continue
-        # smooth part: degree-3 poly in A over the chain; curvature of smooth vs raw
-        p = np.polyfit(x, y, 3); sm = np.polyval(p, x)
         for i in range(1, len(Ns)-1):
             if m[i] and Ns[i-1] == Ns[i]-1 and Ns[i+1] == Ns[i]+1:
-                raw = y[i-1]-2*y[i]+y[i+1]; s = sm[i-1]-2*sm[i]+sm[i+1]
-                tot += raw; rem += raw-s; n += 1
-res["P3_strong_A17-56_raw_mean_vs_after_cubic_removal"] = [tot/n if n else None, rem/n if n else None, n]
+                raw = y[i-1]-2*y[i]+y[i+1]
+                tot += raw; n += 1
+res["P3_strong_A17-56_raw_mean"] = [tot/n if n else None, n]
 print(json.dumps(res, indent=1))
 json.dump(res, open(Path(__file__).with_name("curvature-origin.out.json"), "w"), indent=1)
 

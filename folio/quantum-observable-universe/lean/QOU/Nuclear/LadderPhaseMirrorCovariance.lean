@@ -136,7 +136,7 @@ variable {F : Type*} [Field F]
 
 /-- The convention-C Markov parameter in the half-power coordinate `s`
     (`s² = q`): `z_C = s/(1 + s²) = √q/(1+q)`. -/
-noncomputable def zC (s : F) : F := s / (1 + s ^ 2)
+def zC (s : F) : F := s / (1 + s ^ 2)
 
 /-- **`z_C` is exactly bar-fixed**: `z_C(s⁻¹) = z_C(s)`. This is
     `ZBarParity.z_bar_invariant_field` (PR #3449) restated on `zC`; only
@@ -159,7 +159,7 @@ theorem phaseTwiceC_bar_odd (s h : F) (hs : s ≠ 0) :
 
 /-- The convention-D Markov parameter: `z_D = q³/(q² + 1)` (owner ruling
     2026-08-15, canonical). -/
-noncomputable def zD (q : F) : F := q ^ 3 / (q ^ 2 + 1)
+def zD (q : F) : F := q ^ 3 / (q ^ 2 + 1)
 
 /-- **`z_D` is not bar-fixed, and its anomaly is exactly `h = q - q⁻¹`.**
 

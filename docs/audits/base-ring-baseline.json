@@ -3092,7 +3092,7 @@
   },
   "QOU/MassTheory/HadronicMass.lean": {
    "field-class": 8,
-   "field-tactic": 2
+   "field-tactic": 1
   },
   "QOU/MassTheory/HeckeSectorRep.lean": {
    "field-class": 1
