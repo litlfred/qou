@@ -32,3 +32,7 @@ Verbatim option: *"Central character form"* (question "How should N42 be sourced
 **Why not a grading (Reading, elementary algebra on the line charges).** If the charge is a grading functor, Λ²V ≅ 𝟙 forces 2yV = 0 and Λ³W ≅ 𝟙 forces 3yW = 0, so yV = yW = 0 and Y = 0. Y = 1/3 needs a charge that preserves only Λ⁵, i.e. a character of the centre, which is a quasi-Hopf-algebra morphism rather than a grading. The coevaluation 𝟙 → V ⊗ V* is neutral but lies in V ⊗ V*, not V, so it does not give a neutral line.
 
 **Not done.** No Lean class: this container has no Lean toolchain, and the central-character statement is a Reading over existing proved equivalences, so nothing new is claimed as proved. The quasi-Hopf morphism itself is not yet in the corpus.
+
+## Podleś vacuum test (2026-12-05, coordinator request)
+
+**Result: negative (scope a). The vector v = (α, γ)ᵀ of O_q(SU(2)) does not supply N42; it restates it.** The vacuum is real (Lean `hopfRow_dot_hopfCol_eq_one`, `podlesProj_*`; Higgs audit 2026-11-28). Its U(1) is the Hopf-fibre coaction, which gives α and γ the same charge, so on V it acts as a scalar and cannot be a charge with opposite signs on the two lines. Electric charge on V is T₃ + yV, with T₃ = ±½. A line is neutral exactly when yV = ±½, which is N42. Making the vacuum the fixed vector of U(1)_em needs yV as an input. N42 stays Conditional. No Lean added (no toolchain in this container).
