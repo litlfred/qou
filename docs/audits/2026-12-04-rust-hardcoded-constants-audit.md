@@ -171,6 +171,23 @@ Run `python3 scripts/rust-constant-provenance-check.py` to re-measure. Before: 4
   - ⁹²Zr was off by 2.2 %, and ⁸⁰Se and ⁷⁹Br by 1.2 %.
   The table is now computed from the KG. No witness, content block or doc consumes this
   bin's output, so nothing downstream moves.
+- **PDG 2024 is a KG dataset.** `library/pdg-2024`: 936 summary-table masses, widths and
+  lifetimes, written by `scripts/ingest-reference-datasets.py`.
+  - Source: the PDG's own `pdg.sqlite` from the PyPI package `pdg==0.1.4` (sha256 pinned).
+    `pdg.lbl.gov` is refused by this session's network policy, and `obtainedFrom` says so.
+  - Licence: CC BY 4.0, as stated in the file's `pdginfo` table.
+  - Values come from the published display string (`80.3692 +- 0.0133`), never from the
+    database's REAL column, which for the W mass holds `80.377`.
+  - Of the 936 rows, 708 are measured values, 19 approximate (`~1430`), 134 ranges and
+    74 limits. One (a complex T-matrix pole) is kept as printed and marked `unparsed`.
+  - `qou_constants::pdg2024` names ten of them. `m_pi+-` carries `Role::Calibration` as the
+    CAL-3 proxy. `qou-values` now reads all its PDG values from there.
+- **Two "PDG-2024" values in `qou-values` were not PDG 2024.**
+  - `m_Z` read `91.1876 ± 0.0021` GeV, the PDG 2022 value. PDG 2024 gives `91.1880 ± 0.0020`.
+  - `σ(m_K±)` read `0.013` MeV. PDG 2024 gives `0.015` (scale factor 2.8).
+  Both now come from the KG, so the `qou-values` m_Z and m_K± comparison rows move.
+  `91.1876` is still typed into 27 Python files under `computations/`, 5 of them witnesses,
+  plus a preregistration. Those are not changed here.
 - **Left for the owner.** Six bins default to `q0 = 1.1097`, 251 ppm off the proton pin:
   - `joint_tower_sdp` (twice: the default, and prose in its deprecation note);
   - `r5_5_diagnose_h5`, `r5_5_minimal_h5`, `r5_5_scale_test`, `r5_6_smoke`.

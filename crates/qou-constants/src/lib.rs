@@ -27,7 +27,7 @@ mod generated;
 #[cfg(feature = "mpfr")]
 pub mod q0;
 
-pub use generated::{ame2020, codata2018, codata2022, AME_2020_TABLE, CODATA_2018_TABLE, CODATA_2022_TABLE};
+pub use generated::{ame2020, codata2018, codata2022, pdg2024, AME_2020_TABLE, CODATA_2018_TABLE, CODATA_2022_TABLE};
 
 /// The default CODATA edition. It is set in the KG file
 /// [`library/reference-dataset-defaults.json`](https://github.com/litlfred/qou/blob/main/library/reference-dataset-defaults.json);
@@ -151,6 +151,8 @@ mod tests {
         assert_eq!(ame2020::B_4HE_MEV.value, "28.295662378");
         assert_eq!(ame2020_lookup("he-4").unwrap().binding_kev, Some("28295.662378"));
         assert_eq!(ame2020_by_zn(1, 1).unwrap().slug, "h-2");
+        assert_eq!(pdg2024::M_Z_GEV.value, "91.1880");
+        assert_eq!(pdg2024::M_PI_PM_MEV.sigma, Some("0.00018"));
     }
 
     #[test]
