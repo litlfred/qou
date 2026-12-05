@@ -47,6 +47,16 @@ Electric charge on `L` is `± h + yL` with `2 h = 1` (`Q = T₃ + Y`). `Q̄` of
    convention), `6 yQ = 1`, so `Y = 2 yQ` satisfies `3 Y = 1`, the coefficient `6 Q̄ = 1` and
    `3 (1 + 2 Q̄) = 4`.
 
+7. `neutral_lepton_iff_neutral_vLine`: the neutral-lepton input is the same as electric charge
+   vanishing on a line of `V` (`L` is `Λ⁴` omitting a `V` line, so its charges are minus the
+   `V`-line charges).
+8. `yLodd_eq_neg_three_yQodd`, `box_coefficient_invariant_of_relation`: the odd half `Λ^odd` gives
+   the same relation and the same invariant, so which half is matter is not an input of `Y`
+   (only of its sign, which is result 5 again).
+9. `nucleon_charges`: one nucleon triple is neutral and the other has charge exactly `−Qℓ`
+   (hydrogen is neutral), for either sign of `Y`. What the sign convention cannot change is
+   every relative sign.
+
 ## Scope (named inputs)
 
 * The axiom data `Λ²V ≅ 𝟙`, `Λ³W ≅ 𝟙` (`W` is an axiom datum, so this is a consequence of the
@@ -167,5 +177,71 @@ theorem quark_hypercharge_of_electron_negative {yV yW h : K} [hin : HyperchargeI
   have h1 := chargedLepton_eq hin.det_trivial
   have h6 : 6 * yQ yV yW = 1 := by linear_combination h1 - he
   exact ⟨h6, by linear_combination h6, by linear_combination h6⟩
+
+/-! ## Upstream: the neutral lepton is a neutral line of `V`, and either half of `Λ(V ⊕ W*)` works -/
+
+/-- Electric charges of the two lines of `V`: `± h + yV`. -/
+def vLineCharge (yV h : K) : Fin 2 → K := ![h + yV, -h + yV]
+
+/-- With a trivialised determinant, the lepton doublet charges are minus the `V`-line charges,
+members exchanged: `L` is `Λ⁴` omitting a `V` line, and the total charge of `Λ⁵` is zero. -/
+theorem leptonCharge_eq_neg_vLine {yV yW : K} (hdet : detCharge yV yW = 0) (h : K) (i : Fin 2) :
+    leptonCharge yV yW h i = -vLineCharge yV h (1 - i) := by
+  rw [detCharge_eq] at hdet
+  fin_cases i <;> simp [leptonCharge, vLineCharge, yL_eq] <;> linear_combination hdet
+
+/-- **The neutral-lepton input is a neutral line of `V`:** `L` has a neutral member iff electric
+charge vanishes on a line of `V` (the line an electroweak vacuum in `V` would occupy). -/
+theorem neutral_lepton_iff_neutral_vLine {yV yW : K} (hdet : detCharge yV yW = 0) (h : K) :
+    (∃ i, leptonCharge yV yW h i = 0) ↔ (∃ j, vLineCharge yV h j = 0) := by
+  constructor
+  · rintro ⟨i, hi⟩
+    exact ⟨1 - i, by rw [leptonCharge_eq_neg_vLine hdet] at hi; exact neg_eq_zero.mp hi⟩
+  · rintro ⟨j, hj⟩
+    refine ⟨1 - j, ?_⟩
+    rw [leptonCharge_eq_neg_vLine hdet, sub_sub_cancel, hj, neg_zero]
+
+/-- Quark doublet in the odd half `Λ^odd`: the `Λ³` state on one `V` line and two `W*` lines. -/
+def yQodd (yV yW : K) : K := lineCharge yV yW 0 + lineCharge yV yW 3 + lineCharge yV yW 4
+
+/-- Lepton doublet in the odd half: the `Λ¹` state on one `V` line. -/
+def yLodd (yV yW : K) : K := lineCharge yV yW 0
+
+/-- **The odd half gives the same relation** `yL = −3 yQ`, so every result above holds for
+either half of `Λ(V ⊕ W*)`: which half is matter is not an input of `Y`. -/
+theorem yLodd_eq_neg_three_yQodd {yV yW : K} (hdet : detCharge yV yW = 0) :
+    yLodd yV yW = -3 * yQodd yV yW := by
+  rw [detCharge_eq] at hdet
+  simp [yLodd, yQodd, lineCharge]; linear_combination 2 * hdet
+
+/-- The box invariant for either half: if `yL = −3 yQ`, `2 h = 1` and one member `± h + yL` of `L`
+is neutral, then `−6 yQ · (2 yL) = 1`. -/
+theorem box_coefficient_invariant_of_relation {yQ' yL' h : K} (hrel : yL' = -3 * yQ')
+    (hh : 2 * h = 1) (hn : h + yL' = 0 ∨ -h + yL' = 0) : -6 * yQ' * (2 * yL') = 1 := by
+  rcases hn with hn | hn
+  · have : yQ' * 6 = 2 * h := by linear_combination -2 * hn + 2 * hrel
+    linear_combination (-2 * yL') * this - 4 * h * hn + (2 * h + 1) * hh
+  · have : yQ' * 6 = -2 * h := by linear_combination -2 * hn + 2 * hrel
+    linear_combination (-2 * yL') * this + 4 * h * hn + (2 * h + 1) * hh
+
+/-! ## What the sign does fix: every relative sign (hydrogen is neutral) -/
+
+/-- Charge of the `T₃ = +½, +½, −½` quark triple (`uud`, with `u` the upper member of `Q`). -/
+def chargeUUD (yV yW h : K) : K := 2 * (h + yQ yV yW) + (-h + yQ yV yW)
+
+/-- Charge of the `T₃ = +½, −½, −½` quark triple (`udd`). -/
+def chargeUDD (yV yW h : K) : K := (h + yQ yV yW) + 2 * (-h + yQ yV yW)
+
+/-- **Hydrogen is neutral, for either sign of `Y`:** of the two nucleon triples, one is neutral
+and the other has charge exactly `−Qℓ`. The labels swap with the sign (the Weyl element
+exchanges `u` and `d`), the physics does not. -/
+theorem nucleon_charges {yV yW h : K} [hin : HyperchargeInputs yV yW h] :
+    (chargeUUD yV yW h = -chargedLepton yV yW ∧ chargeUDD yV yW h = 0) ∨
+      (chargeUUD yV yW h = 0 ∧ chargeUDD yV yW h = -chargedLepton yV yW) := by
+  obtain ⟨hdet, hh, i, hi⟩ := hin
+  have hrel := yL_eq_neg_three_yQ hdet
+  fin_cases i <;> simp [leptonCharge] at hi <;> simp only [chargeUUD, chargeUDD, chargedLepton]
+  · exact Or.inl ⟨by linear_combination hi + hrel, by linear_combination -hi + hrel⟩
+  · exact Or.inr ⟨by linear_combination -hi + hrel, by linear_combination hi + hrel⟩
 
 end QOU.StandardModel.QuarkHyperchargeFromDeterminant
