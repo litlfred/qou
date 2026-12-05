@@ -684,6 +684,7 @@ export default chapter({
         "five-two-shape-bounds",
         "five-two-angles-exceed-two-ninths-pi",
         "figure-eight-volume-below-five-two",
+        "five-two-ohtsuki-growth-rate",
         "rogers-dilogarithm-reflection",
         "rogers-abel-five-term",
         "five-two-branch-data-reflection-sum",
