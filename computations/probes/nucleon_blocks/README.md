@@ -57,3 +57,8 @@ its bound. `fixed_point_bench.py` checks it against the mpf engine on every two-
 
 The difference sits at the mpf engine's own 40-digit rounding. The fixed-point result is the more accurate
 of the two, so it is a precision increase as well as a speedup.
+
+At A = 6 (N = 18, ten two-row λ, largest dimension 13 260), one word costs about 65 s of fixed-point
+work over all λ. The prefix costs about 19 s, built once. Peak memory is 2 GB, and every error bound is below
+4e-72. The batched call `prefix_word_diagonals_fixed_many` shares prefixes on top of that. Measured
+2026-12-05 with the word V1V4V2V5V5V7V8V10V11V13V14V7.
