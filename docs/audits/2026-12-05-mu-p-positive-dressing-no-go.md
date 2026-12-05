@@ -1,0 +1,53 @@
+# μ–p residual: positive bar-even dressings go the wrong way (2026-12-05)
+
+Beans `qou-6gf9`, `qou-2002`. Owner, 2026-12-04 23:26Z: *"Have siblings pursue all leads and keep trying to derive"*.
+Lean: `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPPositiveDressingNoGo.lean` (sorry-free, any ordered field).
+Probe: `computations/probes/mu_p_positive_dressing_probe.py` → `computations/probes/mu-p-positive-dressing-probe.witness.json` (60 dps).
+
+q₀ is the proton pin and is used as given. Nothing is fitted or wired. Measured ratios appear only in the probe, never in a proof.
+
+## The question
+
+The two identities
+
+- `m_μ/m_e = M(q) = Vol(4₁)/ℏ_q²`, with `ℏ_q = 1 − q⁻¹`, and
+- `m_p/m_e = 2·(M(q)·F_Bor(q) − S)`, with `S = 6 = |S₃|`,
+
+pin `q` 11.614 ppb apart. The 2026-11-29 audit (`2026-11-29-closing-the-muon-carrier-gap.md`) left open a q-lift of the `6` (Route 3) and dressings of the carrier. This note asks one thing about every such lift: **which way must the slot move, and can a lift with non-negative coefficients move it that way?**
+
+## Literature
+
+- AM–GM, `x + x⁻¹ ≥ 2` for `x > 0`, is the only analytic input.
+- Bar-even Laurent polynomials with non-negative coefficients are the shape of the natural q-lifts. Examples are Poincaré polynomials of Coxeter groups (centred), quantum integers and factorials in the symmetric normalisation, quantum dimensions, and Kazhdan–Lusztig polynomials. Positivity of the KL coefficients is Elias–Williamson, *The Hodge theory of Soergel bimodules*, Ann. Math. 180 (2014). Positivity of Lusztig's canonical basis structure constants (Lusztig, *Introduction to Quantum Groups*, 1993, ch. 22) is a further example.
+- Corpus precedent: `QOU/MassTheory/SWPeriodSuperExponential.lean` (`barSymmetric_ge_at_one`) proves the minimum-at-`q = 1` fact for exponents `i : Fin m`. The new file generalises it to arbitrary exponents and adds the excess bound.
+
+## Which way each slot must move (probe, diagnostic only)
+
+| Slot | Needed change | Direction |
+|---|---|---|
+| `M` in the muon identity, at the proton pin | relative −2.112e-7 | down |
+| `M` dressed in **both** identities (pins then meet at `q* = 1.1099784951…`) | relative −1.647e-6 | down |
+| `S = 6` at the muon pin | `6 → 5.99977612`, i.e. −2.239e-4 = −1.885·w² | down |
+| `F_Bor` at the muon pin | relative +2.423e-7 | up |
+
+Here `w = q + q⁻¹ − 2 = 0.0108969` at the pin.
+
+## What is proved (Lean, sorry-free)
+
+1. `positiveDressing_ge_classical`: `c₀ + Σ cᵢ(q^{eᵢ} + q^{−eᵢ}) ≥ c₀ + 2Σcᵢ` for `cᵢ ≥ 0`, any exponents, any `q > 0`. A positive lift can only push its slot **up**. That is the wrong way for `M` (either reading) and for `S`.
+2. `positiveDressing_excess_ge`: for `q ≥ 1` and exponents `≥ 1`, the excess is at least `(Σcᵢ)·w`.
+3. `offConstant_weight_le`: a normalised positive dressing that moves its slot by at most `t` has off-constant weight fraction `ρ ≤ 2t/w`. For `F_Bor`, `t = 2.42e-7` gives `ρ ≤ 4.45e-5` with integer exponents and `ρ ≤ 1.78e-4` with half-integer exponents. The dressing would have to be the constant 1 to within 1 part in 22,500.
+
+## Scope
+
+**(b)** for the stated class: bar-even Laurent dressings with non-negative coefficients of one slot (`M`, `S` or `F_Bor`). The invariant is positivity plus AM–GM.
+
+**Not excluded, and still open:**
+
+- **Signed lifts** of `6`, for example sign-character or antisymmetriser terms. Note that `c_sign` already appears in `F_Bor`. A signed lift would need a zero linear `w` coefficient and a `w²` coefficient near −1.885. That is a prediction a derivation can be checked against, not a target to fit.
+- Non-Laurent functions of `q`.
+- Corrections that are not a dressing of a single slot.
+
+## Consequence for Route 3
+
+The 2026-11-29 lifts `[3]_q!`, `[3]_q!/q³` and `F_Bor(q)` were measured negatives. Of those, `[3]_q!` and `[3]_q!/q³` are not bar-even and fall outside this class. Item 1 settles every bar-even positive lift at once, including the centred versions such as `[3]_q!/q^{3/2} = [2][3]` (symmetric quantum integers). The surviving class is signed lifts with no linear `w` term, which is the next lead in this thread.
