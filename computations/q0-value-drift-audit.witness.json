@@ -4,7 +4,7 @@
   "description": "Substrate-anchor drift across witness JSONs. proton-pin is legitimate (documented layer); STALE matches no documented pin.",
   "data": {
     "counts": {
-      "proton-pin": 3311,
+      "proton-pin": 3312,
       "canonical": 86,
       "STALE": 18,
       "unknown": 30,
@@ -17640,6 +17640,13 @@
         "ppb_vs_canonical": -11.61406020773339
       },
       {
+        "file": "computations/probes/shell_coulomb_attribution/shell-coulomb-attribution-frdm-refit.witness.json",
+        "field": "q0Value",
+        "value": "1.1099785827513808075916690956107688798744991218736",
+        "class": "proton-pin",
+        "ppb_vs_canonical": -11.61406020773339
+      },
+      {
         "file": "computations/probes/shell_coulomb_attribution/shell-coulomb-attribution-kruppa-radius.witness.json",
         "field": "q0Value",
         "value": "1.1099785827513808075916690956107688798744991218736",
@@ -24154,9 +24161,9 @@
   "scriptFile": "q0_value_drift_audit.py",
   "scriptHash": "37db3c7ebc85",
   "scriptCommitSha": "b6800a5fd7ee565501dc73a46f920705deaa06f9",
-  "commitSha": "b9346eed8ef8c4a105fef05376994aaa125ebdf6",
+  "commitSha": "1443b1045293890cb87ea2b8cff43305b41609c7",
   "engine": "python",
-  "computedAt": "2026-12-05T09:40:20.191592+00:00",
+  "computedAt": "2026-12-05T09:52:41.320898+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

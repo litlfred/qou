@@ -265,3 +265,28 @@ consistent with an FRDM-style baseline. If it fails, the excess is in the shell 
 Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C
 premise of `RadialSpinOrbitReductionHypothesis`. Nothing is wired; the smooth basis is the D1
 diagnostic detrend, not a production macroscopic formula.
+
+## Addendum 2026-12-05 (written before any run of `budget_baseline_probe.py`): D16, shell term on the contact-dependent bond budget
+
+Input. The binding-scale thread's contact-dependent budget (PR #11764, commit d05fbc7c6,
+`computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json`), keys
+`per_nucleus_Rb_half_radial` (radial FCC placement, shell-free) and `per_nucleus_Rb_half`
+(layered F1 placement), column B_Rb_half − C_corpus. The two placements share every occupied
+site for A ≤ 68. The budget has a smooth −12 % shortfall above A = 16, so a raw comparison is
+dominated by it; the shell term is therefore judged on the D15 refit, and the raw numbers are
+reported without a prediction. No scale is adopted, for the budget or for the shell term.
+
+- D16a. D12a shell energy (unchanged). For each placement, the D1 smooth basis is fit to
+  B_budget − B_AME (D1) and to B_budget + δB − B_AME (D15-style). Report heavy and light RMS,
+  the ²⁰⁸Pb residual, and the joint s* (diagnostic).
+- D16b. The same split restricted to A ≥ 69, where the placements differ.
+
+Prediction P25: on the radial budget, joint s* lies in [0.75, 1.3] and the refit heavy RMS is
+at least 0.5 MeV below the D1 value. Prediction P26: on the layered budget, joint s* for
+A ≥ 69 is lower than the radial value for A ≥ 69 by at least 0.3 (the layered placement
+double counts). If P25 holds, the shell term at coefficient 1 carries over from the diagnostic
+production baseline to a budget derived bond by bond.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis`, the C premise
+of `RadialSpinOrbitReductionHypothesis`, and the budget's own classes (`BondShareIsContactCount`,
+W6). Nothing is wired.
