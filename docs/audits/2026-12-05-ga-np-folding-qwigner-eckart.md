@@ -32,3 +32,32 @@ n↔p matrix element are not defined by an existing producer, and defining one i
 "g_A is that word's coupling" is **open (Conditional at best)**. The missing inputs are (a) a rank-(1,1)
 q-tensor operator whose reduced element equals G, (b) the reason the weak vertex picks the triplet weight d.
 Nothing here selects a form by its score against the measured g_A.
+
+## Addendum: the n↔p relabel element (probe `np_charged_current_probe.py`, `np_result.txt`)
+The corpus folding-word record (`beta-final-fold.json`, PR 11081) says n and p share the core word `V0³` and
+n→p is the strand relabel d→u, with no fold. So the nucleon-side "folding" element is the relabel element of
+the undeformed axial operator, `⟨p↑|Σσ_zτ₊|n↑⟩`, with `n` the normalised q-coproduct isospin lowering of the
+q-CG proton.
+- Sanity at q = 1: 5/3 (exact).
+- At q₀: **1.655342**, against G(q₀) = 1.685813 and [5]/[3] = 1.715159. It is a third value, not either.
+  Scan (q = 1.1025, 1.21, 1.44, 2.25): it falls with q while G rises, so it is not G(q) up to a constant.
+- Negative (scope a): the relabel element of the undeformed operator does not equal G(q); no closed form
+  was identified, and none was searched for by matching the measured g_A. It depends on the coproduct
+  convention chosen for the isospin lowering, which the corpus does not fix.
+So "g_A is the n↔p relabel element" is, on this operator, a third inequivalent q-version of 5/3.
+
+## Addendum 2: mirror convention, q-Wigner–Eckart on the n↔p pair, and where the operators sit (`mirror_we_probe.py`)
+- **Convention is fixed by the mirror postulate.** With the corpus coproduct, `n = Δ(F)_iso p` is fixed by the
+  mirror action `T_i = Ř_i^spin ⊗ (Ř_i^iso)⁻¹` (defect 1e-51). The opposite coproduct gives defects 0.72 and 0.68.
+  So the relabel element 1.655342 of the previous addendum stands under the postulate. (The postulate is the
+  corpus's, from `ga_qcg_state_derivation/RESULT.md`; it is not proved here and not stated in Lean yet.)
+- **Do the three q-versions of 5/3 collapse? No (Negative, scope a).** 1.655342 (relabel), 1.685813 (`G`),
+  1.715159 (`[5]/[3]`) stay distinct under the fixed convention.
+- **q-Wigner–Eckart for the n↔p pair, on the iso-projected rank-one operators.** T₃(n)/T₃(p) = −q² to 12 digits.
+  The charged/neutral ratio `⟨p|T₊|n⟩/⟨p|T₃|p⟩` is 1.118024 for the iso-only projected operator and 1.118030
+  for the full projected axial operator (difference 6e-6, from p not being a product state). So the projected
+  operator has one q-CG function in the n↔p channel: an invariant reduced element exists for it. The undeformed
+  operator's ratio is 0.981925, a different number, because it is not rank one.
+- **Operator-algebra location (commutator norms with the mirror action, q₀):** undeformed `Σσ_zτ₃`: 1.672;
+  projected rank-one `G′`: 0.92 and 1.13; isospin lowering `Δ(F)`: 1e-51. Only the lowering lies in the
+  commutant of the braid action. Neither axial operator does.

@@ -46,6 +46,14 @@ A **Conditional** row is computed with no fitted parameter, but its derivation p
 |---|---|---|---|
 {{CONDITIONAL_LEDGER_ROWS}}
 
+### 2c. Row dependencies
+
+A row can be built on another row of the scorecard: an inherited value, a pin, or a product of two entries. The *How it was made* cells say so ("depends on rows"), and this table lists every such edge. A dependency marked *presumed* was inferred from the row's definition and is not named in the row's own basis.
+
+| Row | Key | Status | Depends on rows |
+|---|---|---|---|
+{{ROW_DEPENDENCY_ROWS}}
+
 ---
 
 ## 3. Category-by-Category Detailed Tables (Low-$A$ vs High-$A$)
