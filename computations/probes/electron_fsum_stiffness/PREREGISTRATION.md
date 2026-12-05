@@ -28,3 +28,8 @@ commutator on the Hecke side itself.
 - P1: `L_f` is regular at `q = 1` (finite matrices), so it cannot equal `L_U1` (consistency check).
 - P2: neither state gives `L_U2` exactly. (Expected scope-(a) negative, in line with 0/18 single traces.)
 - P3: the (3)-block contributes 0 (X is scalar there); only `y_(2,1) = q²/(q²+1)²` carries L_f.
+
+## Second and third checks (added after the first pass; NOT preregistered, exploratory)
+- `kohn_spread_probe.py`: Kohn/Resta spread `Var(X)` in the electron-weighted functional `τ(e·)/τ(e)`.
+- `gns_state_probe.py`: the positive GNS vector state `ω(F) = τ(e*Fe)/τ(e*e)` (orthogonal seminormal
+  form), f-sum stiffness and spread there.

@@ -137,3 +137,20 @@ invariant = cyclicity). The electron-weighted state is not tracial and gives a r
 value 3/2 at `q = 1`, so it cannot meet U-1 and misses U-2 by the factor
 `8q⁴(q⁴+q²+1)/(q²+1)⁴`. Scope (a): this single object, alone, does not fix `L`.
 Nothing wired. `qou-2k68` stays open.
+
+### G2 second pass: the electron-weighted functional is not a state; the GNS state is tracial
+
+- `kohn_spread_probe.py`: in `τ(e·)/τ(e)` the spread of the strand-3 content is **negative**,
+  `−4(2q⁶+2q⁴+2q²+3)/((q²+1)²(q⁴+1)²)`, and likewise for `J_3`. So that functional is not
+  positive. The first-pass value 3/2 has no state reading and is withdrawn as a candidate.
+- `gns_state_probe.py`: the positive GNS state `ω(F) = τ(e*Fe)/τ(e*e)` gives `L_f = 0`.
+  The reason is structural: `e = σ₁σ₂σ₁` is the half twist Δ, `e* = e` in the orthogonal form,
+  and `Δ²` is central, so `ω` is tracial. Every tracial state kills the f-sum term (first pass).
+  Scope (b) for f-sum functionals in states built from the electron word itself; the
+  invariant is the centrality of `Δ²`.
+- Spread in `ω`: `Var(c₃) = 2(5q⁸+5q⁴+2)/(q⁸+q⁴+2)²`, 3/2 at `q = 1`; `1/(2Var)` is not `L_U2`.
+
+These two checks were added after the first pass and were not preregistered.
+Upshot for `qou-2k68`: a kinetic functional that fixes `L` must use a state or position that is
+not built from the electron word on `H_3` alone (e.g. the bond letter / environment, as in the
+hydrogen balance itself). The bean stays open.
