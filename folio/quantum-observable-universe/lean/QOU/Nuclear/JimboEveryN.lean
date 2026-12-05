@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import Mathlib.LinearAlgebra.Lagrange
 import QOU.Nuclear.SpectralDualityTransfer
 
 /-!
@@ -242,5 +243,134 @@ theorem jm_casimir_every_n (n : ℕ) :
     show (qp q 2 - 1) • (tower q n).addJ (jmJ q n) (jmL q n) + _ = _
     rw [jmL_eq]
     exact e.trans (by rw [show ((n + 1 : ℕ) : ℤ) - 1 = n by push_cast; ring]; rfl)
+
+/-! ### Step D: Lagrange idempotents in the Casimir -/
+
+section LagrangeIdem
+
+open Polynomial
+
+variable {F : Type*} [Field F] {B : Type*} [Ring B] [Algebra F B] {m : ℕ}
+
+/-- The Lagrange spectral idempotents of `x` at the points `v`. -/
+noncomputable def lagIdem (x : B) (v : Fin m → F) (i : Fin m) : B :=
+  aeval x (Lagrange.basis Finset.univ v i)
+
+theorem X_sub_C_mul_basis (v : Fin m → F) (i : Fin m) :
+    (X - C (v i)) * Lagrange.basis Finset.univ v i =
+      C (Lagrange.nodalWeight Finset.univ v i) * Lagrange.nodal Finset.univ v := by
+  rw [Lagrange.basis_eq_prod_sub_inv_mul_nodal_div (Finset.mem_univ i),
+    Lagrange.nodal_eq_mul_nodal_erase (Finset.mem_univ i),
+    mul_div_cancel_left₀ _ (X_sub_C_ne_zero _)]
+  ring
+
+/-- **Evaluation on a spectral idempotent.** If the nodal polynomial kills `x`, then any
+polynomial in `x` acts on the `i`-th idempotent by its value at `v i`. -/
+theorem aeval_mul_lagIdem (x : B) (v : Fin m → F)
+    (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0) (p : F[X]) (i : Fin m) :
+    aeval x p * lagIdem x v i = eval (v i) p • lagIdem x v i := by
+  have hroot : IsRoot (p - C (eval (v i) p)) (v i) := by simp [IsRoot]
+  have hd := (mul_divByMonic_eq_iff_isRoot).mpr hroot
+  have h0 : aeval x (p - C (eval (v i) p)) * lagIdem x v i = 0 := by
+    rw [lagIdem, ← map_mul, ← hd, mul_comm (X - C _), mul_assoc, X_sub_C_mul_basis v i,
+      map_mul, map_mul, hnod, mul_zero, mul_zero]
+  rw [map_sub, aeval_C, sub_mul, sub_eq_zero] at h0
+  rw [h0, Algebra.smul_def]
+
+theorem lagIdem_complete [NeZero m] (x : B) (v : Fin m → F) (hv : Function.Injective v)
+    (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0) :
+    CompleteOrthogonalIdempotents (lagIdem x v) where
+  idem i := by
+    show lagIdem x v i * lagIdem x v i = lagIdem x v i
+    have h := aeval_mul_lagIdem x v hnod (Lagrange.basis Finset.univ v i) i
+    rwa [Lagrange.eval_basis_self hv.injOn (Finset.mem_univ i), one_smul] at h
+  ortho i j hij := by
+    show lagIdem x v i * lagIdem x v j = 0
+    have h := aeval_mul_lagIdem x v hnod (Lagrange.basis Finset.univ v i) j
+    rwa [Lagrange.eval_basis_of_ne hij (Finset.mem_univ j), zero_smul] at h
+  complete := by
+    simp only [lagIdem, ← map_sum]
+    rw [Lagrange.sum_basis hv.injOn Finset.univ_nonempty, map_one]
+
+theorem mul_lagIdem (x : B) (v : Fin m → F) (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0)
+    (i : Fin m) : x * lagIdem x v i = v i • lagIdem x v i := by
+  simpa using aeval_mul_lagIdem x v hnod X i
+
+end LagrangeIdem
+
+/-! ### Step E: the duality data from the Casimir spectrum -/
+
+section JimboData
+
+open Polynomial QOU.Nuclear.BlockSimilarityInvariants
+
+variable {F : Type*} [Field F] {qF : Fˣ}
+
+/-- The Casimir eigenvalues `cas(n − 2k)`, `k ≤ n/2`. -/
+def casPts (qF : Fˣ) (n : ℕ) (k : Fin (n / 2 + 1)) : F := cas qF (n - 2 * (k : ℕ))
+
+/-- **Duality data from the Casimir spectrum.** In any algebra where the JM sum and the Casimir
+satisfy the operator identity and the Casimir is killed by `∏_k (C − cas(n − 2k))` with distinct
+roots, the Lagrange idempotents of `C` are a `TwoRowJimboData`: the JM side is forced. -/
+noncomputable def jimboOfCasimirSpectrum {B : Type*} [Ring B] [Algebra F B] (n : ℕ) (J Cs : B)
+    (hop : (qp qF 2 - 1) • J + (1 + qp qF (-2) : F) • (1 : B) = qp qF ((n : ℤ) - 1) • Cs)
+    (h2 : qp qF 2 - 1 ≠ 0) (hv : Function.Injective (casPts qF n))
+    (hnod : aeval Cs (Lagrange.nodal Finset.univ (casPts qF n)) = 0) :
+    TwoRowJimboData qF B n where
+  e := lagIdem Cs (casPts qF n)
+  complete := lagIdem_complete Cs _ hv hnod
+  J := J
+  C := Cs
+  C_eq := by
+    have hc := (lagIdem_complete Cs _ hv hnod).complete
+    rw [spectralElement]
+    calc Cs = Cs * ∑ k, lagIdem Cs (casPts qF n) k := by rw [hc, mul_one]
+      _ = _ := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl (fun k _ => ?_)
+        rw [mul_lagIdem Cs _ hnod]; rfl
+  J_eq := by
+    have hc := (lagIdem_complete Cs _ hv hnod).complete
+    apply smul_right_injective B h2
+    simp only
+    rw [spectralElement, Finset.smul_sum, eq_sub_of_add_eq hop]
+    have hCs : Cs = ∑ k, casPts qF n k • lagIdem Cs (casPts qF n) k := by
+      calc Cs = Cs * ∑ k, lagIdem Cs (casPts qF n) k := by rw [hc, mul_one]
+        _ = _ := by
+          rw [Finset.mul_sum]
+          exact Finset.sum_congr rfl (fun k _ => mul_lagIdem Cs _ hnod k)
+    conv_lhs => rw [hCs, ← hc]
+    rw [Finset.smul_sum, Finset.smul_sum, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun k _ => ?_)
+    rw [smul_smul, smul_smul, ← sub_smul]
+    congr 1
+    have hk : (k : ℕ) ≤ n - k := by have := k.2; omega
+    have s := jm_spectral qF hk
+    rw [show n - k - k = n - 2 * k by omega,
+      show ((n - k : ℕ) : ℤ) + (k : ℕ) - 1 = (n : ℤ) - 1 by
+        have := k.2; push_cast [show (k : ℕ) ≤ n by omega]; ring] at s
+    rw [casPts]
+    linear_combination -s
+
+theorem casPts_injective (hq : InfiniteOrder qF) (n : ℕ) : Function.Injective (casPts qF n) := by
+  intro k k' h
+  have := cas_injective qF hq h
+  have hk := k.2; have hk' := k'.2
+  ext; omega
+
+theorem qp_two_sub_one_ne (hq : InfiniteOrder qF) : qp qF 2 - 1 ≠ 0 := by
+  intro h
+  have := hq 2 (by rw [sub_eq_zero] at h; exact h)
+  omega
+
+/-- **The duality data on `V^{⊗n}` for every `n`**, over a field with `q` of infinite order,
+from the Casimir minimal polynomial alone: the JM side (`J_eq`) is now proved, not assumed. -/
+noncomputable def jimboTower {F : Type u} [Field F] {qF : Fˣ} (hq : InfiniteOrder qF) (n : ℕ)
+    (hnod : aeval (tower qF n).ρ.cas (Lagrange.nodal Finset.univ (casPts qF n)) = 0) :
+    TwoRowJimboData qF (tower qF n).A n :=
+  jimboOfCasimirSpectrum n (jmJ qF n) _ (jm_casimir_every_n n) (qp_two_sub_one_ne hq)
+    (casPts_injective hq n) hnod
+
+end JimboData
 
 end QOU.Nuclear.JimboEveryN
