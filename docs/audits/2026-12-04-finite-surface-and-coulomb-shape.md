@@ -209,3 +209,34 @@ remains; the depth rule (E_F at the production density) is the untested candidat
 production should carry the shell term on a shell-free macroscopic part (the FRDM practice) is an
 owner question, not decided here. Conditional on `CrossingStrandBondRangeHypothesis` and the C
 premise of `RadialSpinOrbitReductionHypothesis`.
+
+## D14 (2026-12-05): depth rule versus missing deformation, both predictions fail
+
+Preregistered in `computations/probes/shell_coulomb_attribution/PREREGISTRATION.md` (addendum
+D14) before the run; probe `depth_and_deformation_probe.py`, witness
+`shell-coulomb-attribution-depth-and-deformation.witness.json`. D12a geometry, γ = 1.2 ħω.
+
+| arm | ²⁰⁸Pb δB (MeV) | radial heavy RMS 10.31 → | s* (radial, diagnostic) |
+|---|---|---|---|
+| V₀ = E_F + S̄ (today) | +10.16 | 10.25 | +0.53 |
+| V₀ = E_F (S̄ = 0) | +26.45 | 17.98 | −0.00 |
+
+- **P22 fails, and the scaling argument in the preregistration was wrong.** Depth is not a
+  10 % effect: with V₀ = E_F the Fermi level sits near threshold and the N = 126 dip deepens
+  from −0.96 to −4.51 ħω. So the depth rule is a sensitive input, but the only physical
+  alternative tested makes the excess much worse. A shallower well is excluded as the cure;
+  a deeper one has no corpus rule and was not tried.
+- **P23 fails.** The excess is not concentrated mid-shell. s* is 0.52 on near-closed nuclei
+  (733) and 0.59 on mid-shell nuclei (854). Mid-shell spherical shell energy is positive in
+  96 % of cases (mean +5.6 MeV), as the deformation literature says, but the fit does not
+  single those nuclei out. Missing deformation is therefore not the main cause (scope a: this
+  spherical arm alone).
+- **Literature comparison.** ²⁰⁸Pb δB = +10.2 MeV is close to the spherical shell correction
+  in the FRDM tables (about 12–13 MeV of extra binding). So the shell term's size at Pb is
+  about right; the "twice too large" is a uniform factor across the heavy band, measured
+  against a baseline whose smooth part was detrended without the shell term.
+
+Untested next candidate, to be preregistered before any run: re-detrend the baseline with the
+shell term included (the macroscopic part refit on residual minus shell energy, as FRDM refits
+its liquid drop), which removes the smooth average of the shell energy that the current
+comparison double counts. Nothing is wired.
