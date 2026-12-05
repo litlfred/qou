@@ -97,3 +97,43 @@ the open datum; the corpus fixes only the saturated (bulk) port budget.
 
 qou-h1e0 (strong deficit, owned by the outside thread "Derive the missing strong binding", PR 11745), qou-brng
 (readout ceiling), qou-jn4w (shell placement, PR 11756). Nothing is closed here.
+
+## 7. Route A (owner card 2026-12-05 09:41Z): contact-dependent budget, first measurement
+
+Ruling recorded in `docs/coordination/owner-rulings.md`. Readings and predictions were committed before scoring
+(`computations/probes/contact_dependent_budget/PREREGISTRATION.md`, commit before the probe). Probe
+`contact_dependent_budget_probe.py`, 2548 nuclides, witness `contact-dependent-budget.witness.json`. AME is the
+comparison boundary; nothing is wired, no scale is adopted.
+
+* **R-a**: every simplex carries a constant share s (s = 3/12 strand-pair bulk value, or 6/12 W6).
+* **R-b**: edges carry the constant s; faces, tetrahedra and hinges keep production's geometric-mean caps.
+
+| reading | T1 a_v | T1 a_s | **a_s/a_v** | mean \|ΔB\|/B | median | 2–16 | 17–56 | 57–150 | 151+ |
+|---|---|---|---|---|---|---|---|---|---|
+| AME + corpus C (comparison) | 13.96 | 14.90 | **1.067** | — | — | — | — | — | — |
+| production | 9.98 | 7.73 | 0.775 | 30.8 % | 31.8 % | +17.3 | −21.5 | −29.6 | −34.4 |
+| R-a s=1/4 | 9.83 | 15.93 | 1.621 | 53.7 % | 53.6 % | −59.2 | −54.9 | −52.5 | −54.1 |
+| R-b s=1/4 | 9.96 | 11.52 | 1.157 | 40.5 % | 41.1 % | −24.7 | −36.5 | −39.4 | −43.0 |
+| R-a s=1/2 | 19.65 | 31.87 | 1.621 | 27.3 % | 29.0 % | −6.8 | +6.0 | +24.0 | +35.9 |
+| R-b s=1/2 | 13.07 | 15.50 | 1.186 | 13.1 % | 12.4 % | +1.9 | −12.9 | −12.6 | −12.1 |
+
+Readings of the table:
+* **T1 (scale-free).** Route A does what the literature says the missing piece should do: the surface-to-volume
+  ratio rises from production's 0.775 toward AME's 1.067. R-b (edges on contacts, cells capped) lands at
+  1.16–1.19, about 10 % high; R-a (everything on contacts) overshoots to 1.62.
+* **Predictions.** As preregistered, s = 1/4 lowers S everywhere and is worse than production; s = 1/2 raises the
+  bulk. R-b at s = 1/2 leaves a near-flat −12 to −13 % shortfall above A = 16 and +1.9 % below, i.e. the
+  remaining miss above A = 16 is scale-shaped. That scale is `conj:linear-spectral-measure` (not derived); the
+  diagnostic factor to AME's a_v is 1.068 and is **not adopted**.
+* **Not a fit.** Only the two preregistered shares were scored; s was not tuned. R-b s=1/2 uses W6's port count,
+  so it is Conditional on both `BondUsesOneFundamentalPort` and the new class below.
+* **Coulomb note.** The outside note's comparison a_v ≈ 12.6, a_s ≈ 8.5 came from a different Coulomb and fit
+  set; with the corpus `coulomb_energy_mev` on all A ≥ 16 the AME fit is 13.96 / 14.90. The ratio test uses the
+  latter consistently.
+
+Lean: `QOU/Nuclear/ContactDependentBudgetConjecture.lean`, class `BondShareIsContactCount` (no instance) with
+`totalShare_bulk`, `totalShare_lt_budget` and
+`totalShare_strictMono` (under the class, surface nucleons hand out less).
+
+Open datum for route A: derive why a surface bond keeps the bulk share (the class), and which port count (3 vs
+6) the bond uses; the overall pair-weight scale stays the separate open datum.
