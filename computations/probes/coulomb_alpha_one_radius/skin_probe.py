@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -70,13 +71,13 @@ def main() -> int:
               "K3_T3_WKB_within_1dex": all(abs(v) <= 1 for v in wk["T3"].values()),
               "K4_T1_median_above_L2": med["T1"] > med["L2"]}
     print(json.dumps(checks, indent=1))
-    (_HERE / "skin.witness.json").write_text(json.dumps({
+    (_HERE / "skin.witness.json").write_text(json.dumps(q0_stamped({
         "id": "coulomb-skin-step-count", "prereg": "PREREGISTRATION-skin.md",
         "data": {"mirror_err": {k: [mp.nstr(x, 8) for x in v] for k, v in err.items()},
                  "median_abs": {k: mp.nstr(v, 8) for k, v in med.items()},
                  "wkb_dex": {k: {n: mp.nstr(x, 8) for n, x in v.items()} for k, v in wk.items()},
                  "c_eff": {k: {A: mp.nstr(f(A) / mp.cbrt(A), 8) for A in (1, 3, 4, 39, 206, 234)} for k, f in laws.items()},
-                 "checks": checks}}, indent=1, ensure_ascii=False) + "\n")
+                 "checks": checks}}, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

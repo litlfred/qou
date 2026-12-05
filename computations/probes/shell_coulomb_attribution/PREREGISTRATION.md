@@ -323,6 +323,99 @@ Scope: the 0.84 MeV comes from a β⁻ remainder, not from Δ⁽³⁾, so the co
 order of magnitude only; the preregistered test is the AME Δ⁽³⁾ signature. Nothing is wired.
 Status if anything holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
 `RadialSpinOrbitReductionHypothesis`.
+
+## Addendum 2026-12-05 (written before any run of `deformed_well_probe.py`): D18, quadrupole-deformed well
+
+Context. D17 found that the spherical D12a spectrum gives about half the light-band odd-even
+signature, and that half the even fillings sit inside a degenerate j level (zero gap). The user
+chose to test a deformed well next ("Yes, start the probe"), Lean first, nothing wired without a
+compiled Conditional class.
+
+Literature (method only). Nilsson, Mat. Fys. Medd. 29 no. 16 (1955), `[nilsson1955]`: in an
+axial well a j level splits into (2j+1)/2 Kramers doublets labelled by Ω. Bohr and Wheeler,
+Phys. Rev. 56 (1939) 426, `[bohr-wheeler1939]`: liquid-drop stiffness (2/5)E_s α² − (1/5)E_C α².
+Strutinsky, Nucl. Phys. A95 (1967) 420, `[strutinsky1967]`, and Brack et al., Rev. Mod. Phys. 44
+(1972) 320: equilibrium deformation from the shell correction on a macroscopic energy.
+Corpus: `observations/strutinsky-from-graded-trace.md` names δE_shell at β₂ as the next test; the
+corpus has no derived E_s, E_C (`bw-mass-decomposition-dictionary`), so no derived stiffness.
+
+Lean (compiled before this run, lean-direct exit 0, no sorry, standard axioms only):
+`QOU/Nuclear/DeformedShellQuadrupole.lean`. Proved: the Bohr–Wheeler stiffness is positive iff
+E_C < 2E_s; a spherical level of 2k states has k − 1 zero-gap inner even fillings; a split level
+has a positive gap at every even filling; under the named premise
+`DeformedShellSelectionHypothesis`, a shell gain larger than the stiffness cost forces a deformed
+selected shape, and with zero stiffness the selected shell energy is at most the spherical one.
+
+The deformed well (no new constant). The corpus sharp surface R is deformed to
+R(θ) = R'(1 + β Y₂₀(θ)), R' = R(1 + 3β²/(4π))^(−1/3) (volume conserved to second order). The
+same Yukawa fold (range λ̄_π/2) is applied to the deformed ball. Its exact first-order quadrupole
+part is the fold of the surface layer: δV(r) Y₂₀(θ), δV(r) = −(V₀/f(0)) μ³ R'³ β i₂(μ r<) k₂(μ r>),
+μ = 1/range, r< = min(r, R'), with i₀(x) = sinh x / x, k₀(x) = e^{−x}/x. Depth, production radius,
+corpus C (spin-orbit kept spherical, an approximation stated as such) and γ = 1.2 ħω as D12a.
+The Hamiltonian is diagonalised in the spherical box basis per Ω (mixing l, l ± 2 and j), with
+the angular factor from Clebsch–Gordan and Gaunt coefficients. Free (Kruppa) reference unchanged.
+Self-check: at β = 0 the code must reproduce the D12a δE within 0.05 MeV on ²⁰⁸Pb, ⁴⁰Ca, ¹⁶O.
+
+Grid β ∈ {−0.30, −0.20, −0.10, 0, 0.05, 0.10, …, 0.45}. Selection arm (primary, the k = 0 case of
+the Lean class): β* = argmin over the grid of δE_Z(β) + δE_N(β). No stiffness is fitted; a fitted
+stiffness would be selection against the target.
+
+Measurements, at β*: (M1) band mean of ε/2 at even N and Z (ε = gap between last filled and first
+empty doublet) and the zero-gap fraction, against the D17 AME signature; (M2) β* for doubly magic
+nuclei and for even-even 152 ≤ A ≤ 180; (M3) the D15a refit on the radial baseline with δE(β*)
+replacing the spherical δE (heavy RMS; joint s* as a labelled diagnostic).
+
+Predictions.
+- P29: light band (A 17–56) model ε/2 within ±40 % of the AME difference 1.237 MeV (D17: 0.592).
+- P30: zero-gap fraction below 0.15 in every band (D17: 0.52, 0.67, 0.74).
+- P31: |β*| ≤ 0.05 for each of ¹⁶O, ⁴⁰Ca, ⁴⁸Ca, ¹³²Sn, ²⁰⁸Pb present in the table, and the median
+  β* over even-even 152 ≤ A ≤ 180 lies in [0.15, 0.40] (the rare-earth literature range).
+- P32: D15a heavy RMS with δE(β*) at least 0.3 MeV below the spherical 9.73 MeV.
+My expectation: P30 and the magic half of P31 hold; with no stiffness, shell-only selection may
+over-deform light and transitional nuclei, so P29 and P32 are uncertain.
+
+Status of anything that holds: Conditional on `DeformedShellSelectionHypothesis` (zero-stiffness
+arm), `CrossingStrandBondRangeHypothesis`, and the C premise of
+`RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `surface_gap_probe.py`): D19, does the finite surface make the N = 50, 82 shell gaps?
+
+Context. User, 2026-12-05: "explore if shell and surface. Gaps at N = 50 and 82 need a surface
+term." The gap is the two-neutron-separation drop recorded in `2026-12-04-tetra-fold-magic-shell.md`:
+production S2n drop at N = 50 / 82 / 126 is 0.48 / 0.12 / −0.34 MeV against AME 4.6 / 4.5 / 3.6.
+D12a already adds a Kruppa-Strutinsky shell term whose surface is the strand-pair Yukawa fold
+(range λ̄_π/2). The question is whether that surface term supplies the gap, and whether it is the
+surface (finite range) that does it.
+
+Literature (method only; arxiv.org blocked, cited from abstracts). Mayer 1949 and Haxel–Jensen–
+Suess 1949 (spin-orbit magic numbers); Strutinsky 1967 `[strutinsky1967]`; Möller–Nix–Myers–
+Swiatecki, ADNDT 59 (1995) 185 (FRDM: shell correction on a macroscopic part). Reused corpus
+results, not redone: PR 11829 / bean qou-fcct (the same range λ̄_π/2 independently gives
+c(3) = 1.2423 against q₀² = 1.2321 for the charge surface; k = 1, 3 fail), and PR 11819
+(`SitePackedCharge`, same length d and smearing). D15 (refit baseline, s* = 0.99) and D12a (range,
+radius, C, depth, γ) are used unchanged.
+
+Observable. G(N) = 2B(Z,N) − B(Z,N−2) − B(Z,N+2) = S2n(N) − S2n(N+2), the S2n drop at magic N,
+averaged over even-Z nuclides with A ≥ 40 whose two neighbours exist, at N = 20, 28, 50, 82, 126,
+for AME2020 and for each arm built on the same nuclide set.
+
+Arms (no new constant): PROD = the F1 production baseline (673c10b84); PROD + dB(k) with the
+D12a shell energy at strand count k, range λ̄_π/k: k = 1 (1.414 fm), k = 2 (production, 0.707 fm),
+k = 3 (0.471 fm). Reported also with the D1 smooth part refit (D15a) so the baseline is shell free
+in the FRDM sense; the refit arm is the primary comparison, PROD alone is the reference.
+
+Predictions.
+- P33: with k = 2, G at N = 50 and N = 82 is each at least 2.5 MeV (production: 0.48, 0.12).
+- P34: with k = 2, |G − AME| is smaller than PROD's at each of N = 20, 28, 50, 82, 126.
+- P35: the surface matters: |G_{k=3} − G_{k=1}| ≥ 1.0 MeV at both N = 50 and N = 82.
+- P36: the AME ordering G(50) ≳ G(82) > G(126) is reproduced by k = 2.
+My expectation: P33 and P35 probably hold (D14: δE minima at 50, 82 with C = −(q₀−1)), P34 fails at
+N = 20 and 28 (layered baseline already overshoots there, D13), P36 uncertain. A positive result
+means the finite strand-pair surface, with spin-orbit C, is what supplies the gap; it does not
+mean a separate surface energy term is needed.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise
+of `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
 ## Addendum 2026-12-04 15:10Z (written before `folded_surface_probe.py` exists)
 
 D9. Surface thickness from folding, no fitted constant. The mean-field shape is the production

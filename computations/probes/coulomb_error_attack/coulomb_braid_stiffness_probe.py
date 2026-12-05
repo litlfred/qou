@@ -9,6 +9,8 @@ energy picks up sqrt(wbar(A)). Applied on top of the E12 witness (Pauli filling)
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent
@@ -54,9 +56,9 @@ for r in e12["c_free_rows"]:
 med = {k: sorted(v)[len(v) // 2] for k, v in dev.items()}
 p14b = med["direct"] < mpf("0.1713")
 print("median", {k: mp.nstr(v, 4) for k, v in med.items()}, " P14b", p14b)
-(HERE / "coulomb-braid-stiffness.witness.json").write_text(json.dumps({
+(HERE / "coulomb-braid-stiffness.witness.json").write_text(json.dumps(q0_stamped({
     "schema": "qou-probe-witness", "producer": "coulomb_braid_stiffness_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": 30, "input": "coulomb-graph-pauli.witness.json (E12)",
     "data": {"c_free_rows": rows, "median_c_free": {k: mp.nstr(v, 12) for k, v in med.items()},
              "P14b_direct_below_E12": p14b, "P14c": "d not derived",
-             "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"}}, indent=1) + "\n")
+             "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"}}, "proton"), indent=1, default=_mpf_json_default) + "\n")

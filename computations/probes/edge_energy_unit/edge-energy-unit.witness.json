@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-05T09:21:41.130135+00:00",
-  "commitSha": "98f3d1b2fda09daa613b824bad1db9d4f41008fa",
+  "computedAt": "2026-12-05T12:20:00.707579+00:00",
+  "commitSha": "e8060d8c325b47c33fc0e39198f8dd047aba255c",
   "assertions": [
     {
       "name": "prediction_P-U1",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 10,
   "computation": "edge-energy-unit",
   "scriptFile": "edge_energy_unit_probe.py",
-  "scriptHash": "46dad8eb860f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "fc818f8b2e17",
+  "scriptCommitSha": "9e4f258571c96d77bd7ecfb25eee859118763136",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,6 +36,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -96,5 +97,7 @@
       "mu_at_q0": "1.09448236255323"
     },
     "k_N_uniform_leading": "0.115227706236316"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

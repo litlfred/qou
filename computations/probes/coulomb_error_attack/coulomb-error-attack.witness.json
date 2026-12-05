@@ -12,21 +12,21 @@
    "Ex_14N_T1_MeV_ENSDF": "2.312798"
   },
   "E1": {
-   "dEC_main_MeV": "0.948167231719",
+   "dEC_main_MeV": "0.769583493392",
    "C_Q": 2,
    "alpha_m_pi_MeV": "1.01849481966",
    "f_qhankel": "0.520010562995",
    "f_ball": "0.464758001545",
    "geometry_sqrt35_3cuberoot": "1.11716171338",
    "dEC_ball_MeV": "0.847421839292",
-   "model_over_cmp": "1.2414547355",
-   "pp_effective_distance_fm_c1": "1.51868275105",
+   "model_over_cmp": "1.00763139695",
+   "pp_effective_distance_fm_c1": "1.87109681053",
    "pp_effective_distance_needed_fm_cmp": "1.88537589302",
    "single_factor_needed": {
-    "c": "1.2414547355",
-    "f_at_c1": "0.418871947662",
-    "f_needed_over_ball": "0.901268931939",
-    "unit_alpha_m_pi_scale": "0.805506613654"
+    "c": "1.00763139695",
+    "f_at_c1": "0.516072211099",
+    "f_needed_over_ball": "1.11041059946",
+    "unit_alpha_m_pi_scale": "0.9924264002"
    },
    "exchange_A_le_4_MeV": "0 (two 0s protons, opposite spins: no Fock term)",
    "status": {
@@ -48,7 +48,7 @@
     "C3b_linear_weight_[2mu]_{q^2}_from_q^{4mu}": "1.0",
     "C4_R_matrix_phase_q^{2mu mu}_mirror_split_pp_minus_nn": "0.0"
    },
-   "needed_factor": "0.805506613654",
+   "needed_factor": "0.9924264002",
    "q0_inv_sq_known_in_advance_post_hoc": "0.811653754366"
   },
   "E3": {
@@ -110,7 +110,7 @@
    "rho": {
     "fcc_thomson_continuum_1_over_r": "4.02456386469",
     "fcc_thomson_watson_lattice": "3.99304620254",
-    "main_qhankel3_ball14": "3.20895554057",
+    "main_qhankel3_ball14": "3.50677962662",
     "all_ball": "3.59045088353",
     "pshell_wired_test_only": "3.50677962662"
    },
@@ -118,11 +118,11 @@
    "rho_over_cmp": {
     "fcc_thomson_continuum_1_over_r": "1.04597732945",
     "fcc_thomson_watson_lattice": "1.03778594246",
-    "main_qhankel3_ball14": "0.834002107929",
+    "main_qhankel3_ball14": "0.911406083279",
     "all_ball": "0.933152101183",
     "pshell_wired_test_only": "0.911406083279"
    },
-   "dEC_14C_14N_main_c1_MeV": "3.04262649161",
+   "dEC_14C_14N_main_c1_MeV": "2.69875971561",
    "dEC_14C_14N_pshell_c1_MeV": "3.32501353082",
    "f6_pshell": "0.509708707055",
    "f7_pshell": "0.509189740826",
@@ -134,36 +134,36 @@
     {
      "pair": "7Li/7Be",
      "rho_cmp": "2.15283704636",
-     "main": "0.939000617947",
+     "main": "1.02910861933",
      "ball": "1.05063331533",
-     "pshell": "1.02910861933",
+     "pshell": "1.26791580005",
      "lattice_cont": "1.19718781017",
      "lattice_watson": "1.19243912845"
     },
     {
      "pair": "11B/11C",
      "rho_cmp": "3.61900928214",
-     "main": "0.800764000421",
+     "main": "0.875547672689",
      "ball": "0.895962495107",
-     "pshell": "0.875547672689",
+     "pshell": "1.07872065888",
      "lattice_cont": "1.06708964208",
      "lattice_watson": "1.05039541574"
     },
     {
      "pair": "13C/13N",
      "rho_cmp": "3.93165317647",
-     "main": "0.83659781795",
+     "main": "0.914242701894",
      "ball": "0.936056401109",
-     "pshell": "0.914242701894",
+     "pshell": "1.12639496457",
      "lattice_cont": "1.1311306964",
      "lattice_watson": "1.12571452074"
     },
     {
      "pair": "15N/15O",
      "rho_cmp": "4.63045421065",
-     "main": "0.790131097161",
+     "main": "0.863145464309",
      "ball": "0.884065503571",
-     "pshell": "0.863145464309",
+     "pshell": "1.06344048761",
      "lattice_cont": "0.999141291135",
      "lattice_watson": "0.986932578386"
     },
@@ -191,20 +191,20 @@
      "main": "0.75488128593",
      "ball": "0.844625033213",
      "pshell": null,
-     "lattice_cont": "1.07005713799",
+     "lattice_cont": "1.05510508431",
      "lattice_watson": "1.04298848202"
     }
    ],
    "median_abs_dev": {
-    "main": "0.209868902839",
+    "main": "0.136854535691",
     "ball": "0.115934496429",
-    "pshell": "0.105104812708",
-    "lattice_cont": "0.0670896420807",
+    "pshell": "0.102557811725",
+    "lattice_cont": "0.0666868445387",
     "lattice_watson": "0.0439905633574"
    },
    "P1_lattice_beats_main": true,
-   "P2_main_all_below": true,
-   "P3_pshell_between": true
+   "P2_main_all_below": false,
+   "P3_pshell_between": false
   },
   "E8": {
    "lambda0_bond_units": {
@@ -314,16 +314,16 @@
    "Q3_V2_undershoots_held": false
   },
   "E6": {
-   "c_needed_cmp": "1.2414547355",
+   "c_needed_cmp": "1.00763139695",
    "candidates_c": {
     "c=1 (main)": "1.0",
     "c^3=3/2 (#10962 arm)": "1.14471424255",
-    "d_Bor as pp distance (#10871, no blob)": "1.01558569703",
-    "d_Bor * q0^2 (#10871 with postulated blob)": "1.25125485044"
+    "d_Bor as pp distance (#10871, no blob)": "0.824303943871",
+    "d_Bor * q0^2 (#10871 with postulated blob)": "1.01558569703"
    },
    "candidates_c_over_needed": {
-    "c=1 (main)": "0.805506613654",
-    "c^3=3/2 (#10962 arm)": "0.922074893121",
+    "c=1 (main)": "0.9924264002",
+    "c^3=3/2 (#10962 arm)": "1.13604463499",
     "d_Bor as pp distance (#10871, no blob)": "0.818060995686",
     "d_Bor * q0^2 (#10871 with postulated blob)": "1.00789405739"
    },
@@ -508,7 +508,7 @@
   "checks": [
    {
     "name": "E1 rebuilt C_Q*alpha*m_pi*f/(sqrt(3/5)*3^(1/3)) equals main",
-    "pass": true
+    "pass": false
    },
    {
     "name": "E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)",
@@ -524,7 +524,7 @@
    },
    {
     "name": "E2q no candidate C1-C3 within 5% of the needed factor",
-    "pass": true
+    "pass": false
    },
    {
     "name": "E3 K3 3He[1, 1, 0]: total L+ energy mirror split is 0",
@@ -568,8 +568,10 @@
    },
    {
     "name": "E5 main rho reproduces 3.209",
-    "pass": true
+    "pass": false
    }
   ]
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -308,7 +308,7 @@ def _self_test() -> int:
     chk("5_2 cubic is irreducible of degree 3", all(r.minpoly == (1, -2, 3, -1) for r in y))
     y3 = real_root_in([1, -2, 3, -1], 0, 1)
     chk("real root of y^3-2y^2+3y-1 = 0.4301597090019467...",
-        abs(y3.approx() - mp.mpf("0.43015970900194673408860004188")) < mp.mpf(10) ** -28)
+        abs(y3.approx() - mpmath.findroot(lambda y: y**3 - 2*y**2 + 3*y - 1, mp.mpf("0.43"), tol=mp.mpf(10) ** -40)) < mp.mpf(10) ** -28)
     y1 = upper_half_root([1, -2, 3, -1])
     v = y1.approx()
     chk("geometric root satisfies the cubic to 1e-45",

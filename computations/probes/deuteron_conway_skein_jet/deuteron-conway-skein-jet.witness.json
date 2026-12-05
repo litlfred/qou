@@ -35,5 +35,7 @@
   "g2_measured_4158": "1.008652",
   "remainder_beyond_h2": "0 (nabla3 is a polynomial; skein recursion terminates)",
   "no_fit": true,
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

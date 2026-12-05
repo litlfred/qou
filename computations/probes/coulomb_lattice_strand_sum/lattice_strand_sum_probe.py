@@ -13,6 +13,7 @@ import itertools
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -129,7 +130,7 @@ def main() -> int:
                      "d_need_over_lambda": {k: n(v, 12) for k, v in r["d_need"].items()},
                      "c_eq_D2_a_half": n(r["c_eq_D2"], 12)} for r in rows],
            "d_need_spread_A11_39": n(spread, 12), "checks": checks}
-    (_HERE / "lattice-strand-sum.witness.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "lattice-strand-sum.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

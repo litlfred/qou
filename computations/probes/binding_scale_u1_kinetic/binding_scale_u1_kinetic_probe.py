@@ -28,7 +28,7 @@ mp.mp.dps = 50
 q = mp.mpf(repr(C.Q))
 HBARC = mp.mpf("197.3269804")
 M_PI = mp.mpf("139.57039")
-M_P = mp.mpf("938.27208816")
+M_P = mp.mpf(C.M_P_MEV_STR)
 M_N_AVG = M_P  # nucleon mass used in hbar^2/2m (comparison)
 
 
