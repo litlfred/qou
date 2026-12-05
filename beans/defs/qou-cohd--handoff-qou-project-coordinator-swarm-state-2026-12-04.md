@@ -88,7 +88,12 @@ Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 1
 - Updated-at: 2026-12-05T01:06Z (pasted by the handoff thread after push conflicts)
 
 ### Test stability against quantum pressure term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJzGbcpNmnXfiujzTRrp8N6
-PRs: 11303. Waiting on user: Madelung remark yes/no. _(thread to update)_
+- Purpose: check results are stable under the quantum-pressure term (scale, switch off, q→1); issue #11300.
+- Status: DONE. PR 11303 MERGED 2026-12-04 16:21Z. Scorecard stable (0 rows move). Gradient pressure's only q-dependent part is −q·ħ_q², 0 at q=1. Fermi-gas a_kin (degeneracy) is not stable. Lean QuantumPressureStability.lean (9 theorems, sorry-free) and remark rem:discrete-quantum-pressure-madelung-factor (user-approved) landed.
+- Open PRs: none. Branch: claude/project-thread-fgp6rq (merged). Beans: none.
+- Waiting on user: nothing.
+- Next step: none. Optional follow-up: a q-form for the degeneracy term, which waits on the radius-law derivation.
+- Updated: 2026-12-05 01:25Z
 
 ### Derive shell structure and Coulomb shape — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfkGzP8AaWeNcLJqEunww5
 PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered positions with pion range. _(thread to update)_
