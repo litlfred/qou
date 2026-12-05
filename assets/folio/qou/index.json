@@ -39359,8 +39359,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 156990,
-          "size": "153.3 KB"
+          "bytes": 157145,
+          "size": "153.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -45553,6 +45553,11 @@
           "size": "3.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/LiftingDescent/DescentByNaturality.lean",
+          "bytes": 2001,
+          "size": "2.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/DescentCondition.lean",
           "bytes": 2691,
           "size": "2.6 KB"
@@ -45746,6 +45751,11 @@
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/QuantumCharacteristicClassDisplay.lean",
           "bytes": 1719,
           "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/LiftingDescent/RegularDimension.lean",
+          "bytes": 2346,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/LiftingDescent/SpatialDimensionBinder.lean",
@@ -50944,8 +50954,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QBetaGapClassicalLocalization.lean",
-          "bytes": 4772,
-          "size": "4.7 KB"
+          "bytes": 5453,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/QBetaScaleDatum.lean",
@@ -54056,6 +54066,11 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/Duals.lean",
           "bytes": 14117,
           "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HAdicComparison.lean",
+          "bytes": 4783,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/Drinfeld/HeckeStrands.lean",
@@ -68994,13 +69009,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-counted-once.md",
-          "bytes": 1694,
-          "size": "1.7 KB"
+          "bytes": 2033,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-counted-once.ts",
-          "bytes": 1215,
-          "size": "1.2 KB"
+          "bytes": 1481,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero-commutative-model.jsonld",
@@ -69009,13 +69024,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero-commutative-model.md",
-          "bytes": 1487,
-          "size": "1.5 KB"
+          "bytes": 2165,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero-commutative-model.ts",
-          "bytes": 807,
-          "size": "807 B"
+          "bytes": 1139,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/descended-level-zero.jsonld",
