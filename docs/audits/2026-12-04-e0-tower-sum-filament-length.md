@@ -36,7 +36,7 @@ U-1 = `m_e/f` (Dec 4 15:44Z), tower factor all-plus `1/(1 − ℏ_q²)` with dis
    (`q_mul_one_sub_hbar`, `q_partial`).
 2. Every finite truncation is exact: `(1 − ℏ²) Σ_{n<N} ℏ^{2n} = 1 − ℏ^{2N}` (`tower_partial`). The
    tower needs no infinite series and no `tsum`.
-3. Closed form: `1/(1 − ℏ_q²) = q²/(2q − 1)` (`tower_factor_eq`). The canonical scale is
+3. Closed form: `1/(1 − ℏ_q²) = q²/(2q − 1)` (`tower_factor_inv`). The canonical scale is
    `m_e (q⁴ + 1)/((q² − 1)(2q − 1))` (`canonical_scale_closed`). With
    `QStepIdentities.zmod7_two_q_sub_one`, `1/(2q − 1)` is not in the corpus ground ring; at `q = −1`
    the factor is `−1/3`, so it is not a Habiro-ring element either. The "Habiro element terminates at
