@@ -291,3 +291,29 @@ contact-dependent budget (PR #11764, d05fbc7c6), 2484 nuclei, D12a shell energy 
 Status: Conditional on `CrossingStrandBondRangeHypothesis`, the C premise of
 `RadialSpinOrbitReductionHypothesis`, and the budget's classes (`BondShareIsContactCount`, W6).
 Nothing is wired.
+
+## D17 (2026-12-05): odd-even staggering from level spacing (P27 fails low, P28 holds)
+
+Preregistered as addendum D17 before the run; probe `oes_level_spacing_probe.py`, witness
+`shell-coulomb-attribution-oes-level-spacing.witness.json`. Question from the pairing thread
+(PR #11746): is the light band's 0.84 MeV of extra odd-even staggering level spacing?
+
+| band | model ε/2 (MeV) | gap zero (degenerate j) | AME Δ⁽³⁾ even − odd: N / Z / mean |
+|---|---|---|---|
+| 17–56 | **0.59** | 52 % | 0.90 / 1.57 / **1.24** |
+| 57–150 | 0.24 | 67 % | 0.33 / 0.75 / 0.54 |
+| 151–300 | 0.13 | 74 % | 0.17 / 0.52 / 0.34 |
+
+- **P28 holds.** The spherical half-gap falls 2.5× from the light to the medium band and the AME
+  signature 2.3×, so the light-band excess has the band dependence of a level-spacing effect.
+- **P27 fails low.** In A 17–56 the model gives 0.59 MeV against 1.24 (48 %); against the neutron
+  signature alone (0.90) it is 66 %. Half the model gaps are zero because N/2 sits inside a
+  degenerate spherical j level; a deformed field would split those, which is the expected
+  direction of the shortfall. The proton signature is larger than the neutron one in every
+  band, which also contains Coulomb and the N = Z (Wigner) cusp; neither is in this arm.
+- **Reading (scope a).** Level spacing of the same corpus spectrum that gives the shell term
+  supplies about 0.6 MeV of the light-band staggering with nothing fitted, the right size for the
+  0.84 MeV the pairing thread could not place (that figure comes from a β⁻ remainder, so the
+  comparison is order of magnitude). It supports the pairing thread's conclusion that no larger
+  pair bonus is needed. Nothing is wired. Status: Conditional on
+  `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
