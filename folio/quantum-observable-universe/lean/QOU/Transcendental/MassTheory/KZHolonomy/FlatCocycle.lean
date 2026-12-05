@@ -20,7 +20,7 @@ homotopy invariantly (`QOU.MathlibExt.LocalCocycleTransport`).
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Metric MathlibExt
 
@@ -100,4 +100,4 @@ noncomputable def flatCocycle (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) : LocalC
 theorem flatCocycle_P (hD : IsOpen D) (hfl : IsFlatOn ω ω' D) (x y : D) :
     (flatCocycle hD hfl).P x y = radialUnit ω x.1 y.1 := rfl
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

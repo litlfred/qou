@@ -38,12 +38,6 @@
   "MathlibExt/CentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
-  "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": [
-   "QOU.Mass.KZHolonomy"
-  ],
-  "MathlibExt/KZHolonomy/GaudinCommute.lean": [
-   "QOU.Mass.KZHolonomy"
-  ],
   "MathlibExt/PresheafCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
@@ -110,18 +104,6 @@
   ],
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": [
    "QOU.CentralExtension"
-  ],
-  "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": [
-   "QOU.Mass.KZHolonomy"
-  ],
-  "QOU/Transcendental/MathlibExt/KZHolonomy/FlatTransport.lean": [
-   "QOU.Mass.KZHolonomy"
-  ],
-  "QOU/Transcendental/MathlibExt/KZHolonomy/KZForm.lean": [
-   "QOU.Mass.KZHolonomy"
-  ],
-  "QOU/Transcendental/MathlibExt/KZHolonomy/LinearODE.lean": [
-   "QOU.Mass.KZHolonomy"
   ]
  }
 }

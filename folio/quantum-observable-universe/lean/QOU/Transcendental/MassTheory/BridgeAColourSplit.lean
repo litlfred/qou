@@ -54,7 +54,7 @@ No empirical number enters.
 
 namespace QOU.Mass.BridgeAColourSplit
 
-open QOU.Mass.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeAStokes
+open _root_.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeAStokes
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Matrix Set
 open scoped Kronecker
