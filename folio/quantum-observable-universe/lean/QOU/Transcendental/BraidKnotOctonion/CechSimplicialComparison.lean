@@ -42,7 +42,7 @@ set_option autoImplicit false
 
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CechGerbe
 
@@ -511,4 +511,4 @@ theorem cechH2EquivSimplicialH2_map {H : Type} [TopologicalSpace H] [CommGroup H
 
 end GTriComparison
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

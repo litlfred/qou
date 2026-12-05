@@ -37,7 +37,7 @@ the concrete cover of the 2-sphere (step C1b). Bean `qou-skn4`.
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C1
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [CommGroup G]
@@ -399,4 +399,4 @@ noncomputable def cechH2EquivOfEmptyQuad (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U
   (cechH2EquivCofinal (Cov := (· = tetCover U)) (contPresheaf_comm (X := X)) (tetCover U) rfl
     tetCover_cof).trans (h2EquivOfEmptyQuad hU hE)
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

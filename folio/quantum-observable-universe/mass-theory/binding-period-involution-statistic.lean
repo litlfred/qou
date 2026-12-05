@@ -61,7 +61,7 @@ instantiate `R := K`, `q := Units.mk0 q hq` to recover it.
 namespace QOU.Mass
 namespace BindingInvolutionStatistic
 
-open QOU.Mathlib.Schensted
+open _root_.Schensted
 
 /-- Insert `x` into every position of a word (structural recursion, so the
 kernel can evaluate it inside `decide` — `List.permutations` is well-founded-

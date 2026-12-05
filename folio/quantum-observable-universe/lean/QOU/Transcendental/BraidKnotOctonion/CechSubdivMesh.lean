@@ -38,11 +38,11 @@ It does not apply the Lebesgue number lemma or name the genus-4 surface; that is
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
 -/
 open CategoryTheory TopologicalSpace
-open QOU.CentralExtension.CechGerbe
+open CentralExtension.CechGerbe
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.CentralExtension.Cech.PL
+namespace CentralExtension.Cech.PL
 
 /-! ### Compactness of a realisation -/
 
@@ -342,4 +342,4 @@ theorem dist_lt_of_mem_fam {r δ : ℝ} (hr : 0 ≤ r) (hB : S.Bounded (r ^ 2)) 
 
 end GTri
 
-end QOU.CentralExtension.Cech.PL
+end CentralExtension.Cech.PL
