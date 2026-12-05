@@ -20,7 +20,7 @@ construction.  Do not read the split as a dependency.
 
 namespace QOU.SchurWeyl.WtraceRadicalQuotient
 
-open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 open QOU.SchurWeyl.WtraceRadicalTwoRow QOU.SchurWeyl.WtraceRadicalIdeal
 open QOU.QBeta.TemperleyLiebTower QOU.QBeta.MarkovTraceQuotient
 

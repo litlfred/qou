@@ -4,8 +4,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import strong_deficit_port_cap_probe as S
 mp, TB = S.mp, S.TB
-src = S.SRC.replace("edge_caps = [(u, v, _root((2, eff[u], eff[v]), (u, v), None)) for u, v in edges]",
-                    "edge_caps = [(u, v, (cap_v[u] + cap_v[v]) / two) for u, v in edges]")
+# The evaluator sums exact radical ids (edge_keys); the arithmetic mean of two
+# rational caps is a rational, i.e. a degree-1 radical id.
+src = S.SRC.replace("edge_keys = [_key(2, (u, v)) for u, v in edges]",
+                    "edge_keys = [radical_id(1, ((cap_q[u] + cap_q[v]) / 2).numerator, "
+                    "((cap_q[u] + cap_q[v]) / 2).denominator) for u, v in edges]")
 assert src != S.SRC
 ns = dict(TB.__dict__); exec(src, ns); TB.precompute_complex_for_a = ns["precompute_complex_for_a"]
 from coulomb_energy import coulomb_energy_mev
@@ -19,7 +22,7 @@ rows = [(int(e["Z"]), int(e["N"]), mp.mpf(str(e["binding_energy_total_keV"])) / 
 ev = TB.TetrahedralSimplicialEvaluator(q_at(85), mp.mpf(str(M_E_MEV)), mp.mpf(s["m_p_pred_MeV"]), max_a=430)
 out = []
 for Z, N, Bame in rows:
-    st = ev.evaluate(Z, N)["b_strong_MeV"]; C = mp.mpf(coulomb_energy_mev(Z, Z + N))
+    st = ev.evaluate(Z, N)["b_strong_MeV"]; C = mp.mpf(coulomb_energy_mev(Z, Z + N, cell="one"))
     out.append({"A": Z + N, "B": st - C, "Bame": Bame})
 r = {"all": S.stats(out, "B")}
 for lo, hi in [(2, 16), (17, 56), (57, 150), (151, 400)]:

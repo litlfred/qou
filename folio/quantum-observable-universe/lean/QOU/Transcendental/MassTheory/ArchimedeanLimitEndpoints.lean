@@ -24,8 +24,9 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogReflection
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-! ## `x = 1`: the stated class fails -/
 

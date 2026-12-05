@@ -44,6 +44,7 @@ Audit: `docs/audits/2026-07-12-lever1-sw-period-lw-rate-refine.md`.
 import BraidKnotOctonion.KeystoneC8SuperExpBound
 
 namespace QOU.Mass.BindingClassicalKernel
+open _root_.InvolutionNumbers
 
 open QOU.BraidKnot.KeystoneC8SuperExpBound
 

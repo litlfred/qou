@@ -75,7 +75,7 @@ set_option linter.dupNamespace false
 namespace QOU.Archimedean.MostowIdealTetVolume
 
 open MeasureTheory
-open QOU.Archimedean
+open QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 open QOU.Archimedean.HyperbolicVolume
 
 -- @conjecture: primary  (T2 geometric input — depends on no other conjecture class)

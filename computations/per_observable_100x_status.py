@@ -156,7 +156,7 @@ OBSERVABLES: dict[str, tuple[mpf, mpf, str, str]] = {
     # is CONDITIONAL on conjectures C1-C3 (QOU.QBeta.DecayConjectures, no
     # instances), not "derived". Label only; the number is unchanged.
     "Q_beta":   (Q_BETA_MEV,      Q_BETA_MEV_ERR,
-                 "conditional on C1-C3 (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
+                 "conditional on C2-C3; C1 = N33 sector-mass difference (theorem) (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
                  "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA comparison value — Q_β is the CAL-2 proxy, not CAL-3)"),
     "m_p":      (M_P_MEV_VALIDATION, M_P_MEV_VALIDATION_ERR, "CAL-2 numerical anchor",
                  "codata_constants.M_P_MEV_VALIDATION"),
@@ -1009,9 +1009,13 @@ def _qbeta_conditional_t3_split() -> dict:
         "epsilon_flavour_V3": fmt(f_closed),
         "E0_MeV": fmt(E0),
         "E0_form": "tower_summed (canonical, qbeta_e0.canonical) -- posited, C3",
-        "status": "CONDITIONAL on conjectures C1-C3, NOT a derived prediction",
+        # Owner tap 2026-12-04 23:43:03Z "Add sector mass beside it" (card
+        # cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk): the decay functional
+        # is the udd minus uud sector mass (N33, def:sector-labelled-mass), for which
+        # C1 is a theorem (sectorDecay_isWeightTrace). Label only; no number moves.
+        "status": "CONDITIONAL on C2-C3; C1 derived from N33 (sector-mass difference), NOT a derived prediction",
         "conjectures": [
-            "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+            "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace -- theorem for the N33 functional (sectorDecay_isWeightTrace)",
             "C2 QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
             "C3 QOU.QBeta.DecayConjectures.DecayEnergyScale",
         ],
@@ -1076,8 +1080,9 @@ def _inherited_qbeta_scope(conv: dict, adm: dict,
             f"INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + "
             f"Q_beta + m_e, and the Q_beta term ({cond.get('Q_beta_MeV', '')[:12]} "
             f"MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds "
-            f"only IF conjectures C1-C3 of QOU.QBeta.DecayConjectures hold "
-            f"(PR #8617). None is proved; zero c_k rungs (qou-cds1). Not a "
+            f"only IF conjectures C2-C3 of QOU.QBeta.DecayConjectures hold "
+            f"(C1 is a theorem for the N33 sector-mass difference, "
+            f"sectorDecay_isWeightTrace). Zero c_k rungs (qou-cds1). Not a "
             f"derived prediction."
         )
     _on_ruled_base = bool(ruled is not None
@@ -1253,9 +1258,11 @@ def _alpha_em_inv_form_b_at(qq: mpf) -> mpf:
     h2 = (qq - 1 / qq) ** 2
     T = qq * _qb(9) * _qb(10) + mpf(8) / (12 * mp.pi)
     H = _qb(2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # perturbative branch of 1/a = T + aH(1 - h^2 a), not the root nearest 1/137
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 
@@ -1524,10 +1531,12 @@ def main() -> dict:
                     f"Markov trace (PR #8586): eps_flavour(V^3) = "
                     f"{_cond['epsilon_flavour_V3'][:16]}, E0 = "
                     f"{_cond['E0_MeV'][:12]} MeV (tower-summed, posited). The value "
-                    f"holds IF conjectures C1 (decay functional = weight-trace "
-                    f"difference), C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) "
-                    f"hold; QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures "
-                    f"derives it from them (PR #8617). None of C1-C3 is proved. "
+                    f"holds IF conjectures C2 (both elements V^3) and C3 (Q_beta = "
+                    f"|eps|*E0) hold; C1 (decay functional = weight-trace difference) "
+                    f"is a theorem for the N33 sector-mass difference "
+                    f"(sectorDecay_isWeightTrace, owner tap 2026-12-04 23:43Z). "
+                    f"QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives the "
+                    f"value (PR #8617). "
                     f"Calibrated: closed form vs explicit weight-space traces, gap "
                     f"{_cond['calibration_gap']}. Zero c_k rungs (qou-cds1). "
                     f"Same value as the ruled-base cell "

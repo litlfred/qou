@@ -107,11 +107,13 @@ def saddle_roots():
     (`y² = (1−y)³`) = GGMW eq (184) (`(1−ξ)³ = ξ²`). These are the same
     equation; the corpus's long-standing `x³ − 2x² + 3x − 1` is correct.
     """
-    rts = mp.polyroots([1, -2, 3, -1], maxsteps=300, extraprec=300)
-    y3 = next(r for r in rts if abs(mp.im(r)) < mp.mpf(10) ** (-mp.mp.dps // 2))
-    y1 = next(r for r in rts if mp.im(r) > 0)
-    y2 = next(r for r in rts if mp.im(r) < 0)
-    return y1, y2, y3
+    # Exact (milestone qou-sdx0 / bean sdx8): the roots are CRootOf objects of
+    # the irreducible cubic, selected by exact isolating regions; the decimal
+    # is a cut of that region, not a polyroots iterate.
+    from exact_algebraic import real_root_in, upper_half_root
+    y1 = upper_half_root([1, -2, 3, -1]).approx()
+    y3 = real_root_in([1, -2, 3, -1], 0, 1).approx()
+    return y1, mp.conj(y1), y3
 
 
 def V_GGM(y, branch: int):

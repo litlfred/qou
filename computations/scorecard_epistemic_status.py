@@ -150,12 +150,16 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
                                   "and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral "
-                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)"),
+                                  "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); "
+                                  "radial placement plus the folded-Yukawa shell term for A >= 16 (owner card "
+                                  "2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range "
+                                  "and radial spin-orbit classes)"),
     "nuclear_rest_mass_3d": ("Conditional", "computations/mass_table_comprehensive.py",
                              "TetrahedralSimplicialEvaluator",
                              "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured "
                              "AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and "
-                             "linear spectral measure (plus conditional constituent m_n)"),
+                             "linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the "
+                             "folded-Yukawa shell term (class ShellTerm)"),
     # Table 3.3a
     "charge_Q": ("Derived", U1, "c is NOT a free knob",
                  "Q = writhe/2 with the fixed coupling c = 1/2"),
@@ -319,8 +323,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],

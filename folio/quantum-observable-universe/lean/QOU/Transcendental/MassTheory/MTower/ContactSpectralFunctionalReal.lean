@@ -1,6 +1,7 @@
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
+import QOU.Core.ContactSpectralFunctionalRealAlgebra
 
 /-!
 # Construction B: `Real.log` & `tsum` Slot Spectral Bounds (`ℝ`)
@@ -53,20 +54,6 @@ theorem sum_tetra_sub_pairwise {ι : Type*} (S : Finset ι) (hS : S.Nonempty) (z
     ∑ i ∈ S, 3 * Real.log (1 + 4 * z i) < 6 * ∑ i ∈ S, Real.log (1 + 2 * z i) := by
   rw [Finset.mul_sum]
   exact Finset.sum_lt_sum_of_nonempty hS (fun i hi => tetra_sub_pairwise (hz i hi))
-
-private theorem slot_units {q s : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (m : ℕ) :
-    IsUnit q ∧ IsUnit (1 + slotEps q m * s) := by
-  have hu : IsUnit q := isUnit_iff_ne_zero.mpr (by linarith)
-  have he := slotEps_pos hq hu m
-  exact ⟨hu, isUnit_iff_ne_zero.mpr (by positivity)⟩
-
-private theorem slotZ_pos_real {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 < c) (m : ℕ) :
-    0 < slotZ q s c m :=
-  slotZ_pos hq (slot_units hq hs m).1 hs hc m (slot_units hq hs m).2
-
-private theorem slotZ_le_real {q s c : ℝ} (hq : 1 < q) (hs : 0 ≤ s) (hc : 0 ≤ c) (m : ℕ) :
-    slotZ q s c m ≤ c * slotEps q m :=
-  slotZ_le hq (slot_units hq hs m).1 hs hc m (slot_units hq hs m).2
 
 theorem summable_slotEps {q : ℝ} (hq : 1 < q) : Summable (slotEps q) := by
   have hq0 : 0 < q⁻¹ := inv_pos.mpr (by linarith)

@@ -17,7 +17,7 @@ References:
 - [zagier1986] Zagier, polylogarithms and L-value identities.
 -/
 
-namespace QOU.Infra.DirichletL
+namespace DirichletL
 
 /-- Axiomatic Dirichlet L-value `L(χ, n)` for a character `χ mod K`
     and integer `n ≥ 2`.  Encoded as an *axiomatic real number*
@@ -95,4 +95,4 @@ theorem beta3IsLChi4_3_holds : beta3IsLChi4_3 := by
     rw [← sin_quarter_eq_chi4 n]; ring_nf
   · simp [Nat.factorial]; ring
 
-end QOU.Infra.DirichletL
+end DirichletL

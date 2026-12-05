@@ -55,7 +55,7 @@ cycle. So the residue-sum *representation* of `a_D^(n)` is itself under question
 objects with no geometric input. The step from those to "the Seiberg–Witten period" is
 input (2), which this file explicitly does not claim. Read the results as statements about
 `I(n)/n` and `Σ_{λ⊢n} dim_q λ`; whether that quantity *is* the SW period is exactly the
-open identification, and it is now open in one more way than it looked.
+open identification, and it is now open in one more way than looked.
 
 ## What is NOT proved here (honest scope)
 
@@ -87,6 +87,7 @@ period statements).
 -/
 
 namespace QOU.Mass.SWPeriodSuperExponential
+open _root_.InvolutionNumbers
 
 open QOU.BraidKnot.KeystoneC8SuperExpBound
 

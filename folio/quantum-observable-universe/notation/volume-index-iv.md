@@ -12,7 +12,7 @@ This volume covers [Knots, Particles, and Confinement](#chap:knots-particles-con
 | [def:double-slit-q-phase](#def:double-slit-q-phase) | $q$-deformed path phase | Physical Observations | [`QOU.Experimental.double_slit_q_phase`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.DoubleSlitQPhase/QOU.Experimental.double_slit_q_phase) |
 | [def:delta-q-decoration](#def:delta-q-decoration) | $q$-dimension decoration $\delta_q : H_n(q) \to R^{\|\mathrm{Par}(n)\|}$ of the NF basis | Mass Analysis | `QOU.QResolvent.delta_q` |
 | [def:q-dimension-layer](#def:q-dimension-layer) | $q$-dimension layer $R^{\|\mathrm{Par}(n)\|}$ | Mass Analysis | [`QOU.BraidKnot.qDimensionLayer`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QDimensionLayer/QOU.BraidKnot.qDimensionLayer) |
-| [def:q-pochhammer-partial-product](#def:q-pochhammer-partial-product) | $q$-Pochhammer partial product $\Phi_n(x; q)$ | Mass Analysis | [`QOU.QPochhammer.partialProduct`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QPochhammerPartialProduct/QOU.QPochhammer.partialProduct) |
+| [def:q-pochhammer-partial-product](#def:q-pochhammer-partial-product) | $q$-Pochhammer partial product $\Phi_n(x; q)$ | Mass Analysis | [`QPochhammer.partialProduct`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QPochhammerPartialProduct/QPochhammer.partialProduct) |
 | [def:z-habiro-ring](#def:z-habiro-ring) | $z$-Habiro ring $\widehat{\mathbb{Z}[q^{\pm 1}][z]}_z$ | Mass Analysis | [`QOU.HabiroRing.ZHabiroElement`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ZHabiroRing/QOU.HabiroRing.ZHabiroElement) |
 | [def:adelic-base-ring](#def:adelic-base-ring) | Adelic base ring $\mathbb{A}$ | Mass Analysis | [`QOU.AlgebraicSubstrate.AdelicBaseRing`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.AdelicSubstrate/QOU.AlgebraicSubstrate.AdelicBaseRing) |
 | [def:algebraic-quantum-volume](#def:algebraic-quantum-volume) | Algebraic quantum volume $\mathrm{Vol}_q(K)$ | Mass Analysis | [`AlgebraicQuantumVolume`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.AlgebraicQuantumVolume/AlgebraicQuantumVolume) |
@@ -95,7 +95,7 @@ This volume covers [Knots, Particles, and Confinement](#chap:knots-particles-con
 | [def:vertex-operator](#def:vertex-operator) | Vertex operator on the exceptional divisor | Mass Analysis | [`QOU.VertexOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.VertexOperator/QOU.VertexOperator) |
 | [def:virtual-subword](#def:virtual-subword) | Virtual subword, entanglement across a cut, and connected parts | Physical Observations | [`QOU.VirtualSubword.IsVirtual`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.VirtualSubword/QOU.VirtualSubword.IsVirtual) |
 | [def:wenzl-A-operator](#def:wenzl-A-operator) | Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator | Mass Analysis | [`QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator) |
-| [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Mass Analysis | [`QOU.PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/QOU.PhiQPiece.subLink) |
+| [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Mass Analysis | [`PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink) |
 
 #### Notation
 

@@ -99,7 +99,7 @@ No empirical number enters. `q`, `α`, `β` are free complex parameters.
 
 namespace QOU.Mass.BridgeAP2
 
-open QOU.Mass.BridgeAStokes QOU.Mass.KZHolonomy
+open QOU.Mass.BridgeAStokes _root_.KZHolonomy
 
 /-! ## Scalar Arnold forms and the cited span property -/
 

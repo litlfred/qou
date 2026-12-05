@@ -18,7 +18,7 @@ both come from the one isomorphism `log : Ĝ_m ≅ Ĝ_a`. No analysis, no measur
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 /-- **`expHalfTrunc N` truncates `exp_{G_m}(t/2)`.** -/
 theorem expHalfTrunc_eq_trunc_gmExp (N : ℕ) :
@@ -26,7 +26,9 @@ theorem expHalfTrunc_eq_trunc_gmExp (N : ℕ) :
       coeff k (gmExp (C (1 / 2 : ℚ) * X)) • FreeAlgebra.ι ℚ (0 : Fin 2) ^ k := by
   rw [expHalfTrunc]
   refine Finset.sum_congr rfl (fun k _ => ?_)
-  rw [coeff_gmExp_half]
+  congr 1
+  apply inv_eq_of_mul_eq_one_right
+  simpa using coeff_gmExp_half (K := ℚ) k
 
 /-- **The series truncated by `expHalfTrunc` has logarithm `t/2`.** -/
 theorem formalLog_expHalf : formalLog (gmExp (C (1 / 2 : ℚ) * X)) = C (1 / 2 : ℚ) * X :=

@@ -31,6 +31,8 @@ So the pieces this file supplies are:
 Together these squeeze the smooth half between `h·(φ(nh) − log 2)` and `0`
 by telescoping — an `O(h)` two-sided bound with no derivative estimate
 anywhere.
+
+Archimedean step: T2 smooth_defect_squeeze (the smooth-part squeeze).
 -/
 
 /-

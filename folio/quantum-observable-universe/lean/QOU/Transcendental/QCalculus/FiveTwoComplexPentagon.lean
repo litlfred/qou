@@ -12,7 +12,7 @@ real in `(0,1)` and a conjugate pair, and
     Σ Li₂(yⱼ) = −π²/6 − ½·log²y₃ + (2/3)·(arg y₁ − π)²
 
 `fiveTwoSaddleSumRule_holds` — the same, in the form of the corpus's own
-conjecture class `QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule`, which is declared
+conjecture class `FiveTwo.FiveTwoSaddleSumRule`, which is declared
 there with **no instance** and the comment "the statement is open". With
 `Vⱼ = 3·Li₂(yⱼ) + (log yⱼ + bⱼπi)²` and `b = (−1,+1,+1)`,
 
@@ -37,6 +37,10 @@ Both sorry-free, axioms `[propext, Classical.choice, Quot.sound]`.
    inhabited (`ofRealRoot`, from the intermediate value theorem and an explicit
    square root); everything else is derived from it.
 
+Archimedean step: T1 `pentagonSum_eq_pi_sq_div_two` (the complex five-term identity
+for `cRogersL`, by vanishing derivative and propagation on a connected region). The
+saddle cubic's algebra is in `QOU.Core.FiveTwoSaddleCubic`.
+
 ## What is *not* claimed
 
 The 5₂ **volume** conjecture is untouched. `Vol(5₂) = 3·D(y₁)` involves the
@@ -46,13 +50,14 @@ speaks to it.
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5 and §2
 -- Ref: [neumann2004] library/0307092v2/0307092v2.pdf, Prop 2.5
 -/
+import QOU.Core.FiveTwoSaddleCubic
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
 import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 
 namespace QOU.QBeta.FiveTwoComplexPentagon
 
-open QOU.MathlibExt QOU.QBeta.FiveTwo
+open QOU.MathlibExt _root_.FiveTwo
 
 /-! ### The three composite arguments and their derivatives
 
@@ -598,7 +603,7 @@ conditional on exactly one thing: the region. -/
 
 section Constant
 
-open QOU.QPochhammer QOU.QBeta.FiveTwoRogersReflection QOU.QBeta.FiveTwoAbelFiveTerm
+open _root_.QPochhammer FiveTwoRogersReflection FiveTwoAbelFiveTerm
 
 /-- The complex `Li₂` series at a real argument is the real one — same series,
 termwise. -/
@@ -889,66 +894,18 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. -/
 
 section SaddleStructure
 
-/-- **The 5₂ saddle cubic is the plastic cubic, transported by `y ↦ 1 − 1/y`.**
+/-! The saddle cubic's algebra (`saddle_to_plastic`, `plastic_of_saddle`,
+`saddle_of_plastic`, `pentagon_arg_reciprocal`, `saddle_arg_cube`, `saddle_arg_cube'`,
+`saddle_pair_rel`, `one_sub_mul_third`, `saddle_argThree_add_eq_one`,
+`saddle_sq_eq_one_sub_cube`) is proved over a commutative ring in
+`QOU.Core.FiveTwoSaddleCubic`, with explicit inverses in place of division, and re-exported
+here under the same names. The `ℂ` field forms read off with `div_eq_mul_inv` and
+`mul_inv_cancel₀`. -/
 
-An identity of rational functions — nothing is reduced modulo the cubic. -/
-theorem saddle_to_plastic {y : ℂ} (hy : y ≠ 0) :
-    ((y - 1) / y) ^ 3 - (y - 1) / y + 1 = (y ^ 3 - 2 * y ^ 2 + 3 * y - 1) / y ^ 3 := by
-  field_simp
-  ring
-
-/-- A root of the saddle cubic maps to a root of `X³ − X + 1`, whose roots are
-the negatives of the plastic numbers. -/
-theorem plastic_of_saddle {y : ℂ} (hy : y ≠ 0) (h : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
-    ((y - 1) / y) ^ 3 - (y - 1) / y + 1 = 0 := by
-  rw [saddle_to_plastic hy, h, zero_div]
-
-/-- The inverse transport: a root of `X³ − X + 1` maps back under `x ↦ 1/(1−x)`. -/
-theorem saddle_of_plastic {x : ℂ} (hx : (1 : ℂ) - x ≠ 0) (h : x ^ 3 - x + 1 = 0) :
-    (1 / (1 - x)) ^ 3 - 2 * (1 / (1 - x)) ^ 2 + 3 * (1 / (1 - x)) - 1 = 0 := by
-  have hrw : (1 / (1 - x)) ^ 3 - 2 * (1 / (1 - x)) ^ 2 + 3 * (1 / (1 - x)) - 1
-      = (x ^ 3 - x + 1) / (1 - x) ^ 3 := by field_simp; ring
-  rw [hrw, h, zero_div]
-
-/-- **The two composite pentagon arguments at the saddle are reciprocal.**
-
-`a₅ = 1/a₃`, i.e. `(1−a)(1−b) = (1−ab)²`, for any two roots `a, b` of the saddle
-cubic — and the identity *is* the cubic, satisfied by the third root `c`. This is
-why the degree-6 elements `a₃, a₅` drop out of the relation: `L(a₃) + L(1/a₃)` is
-elementary by inversion, leaving only the degree-3 orbit. -/
-theorem pentagon_arg_reciprocal {a b c : ℂ} (hsum : a + b + c = 2) (hprod : a * b * c = 1)
-    (hcube : c ^ 3 - 2 * c ^ 2 + 3 * c - 1 = 0) (hc : c ≠ 0) :
-    (1 - a) * (1 - b) = (1 - a * b) ^ 2 := by
-  have h : c ^ 2 * ((1 - a) * (1 - b) - (1 - a * b) ^ 2) = 0 := by
-    linear_combination (3 * c - a * b * c - 1) * hprod + (-c ^ 2) * hsum + hcube
-  have h2 : (1 - a) * (1 - b) - (1 - a * b) ^ 2 = 0 :=
-    (mul_eq_zero.mp h).resolve_left (pow_ne_zero 2 hc)
-  linear_combination h2
-
-/-- **The angle identity's algebraic core.** For two roots `a`, `c` of the saddle
-cubic (`hR` says the third root is `1/(ac)`),
-
-    ((1−c)/(1−ca))³ · a = −c
-
-i.e. `a₃³·y₁ = −y₃`. Taking arguments gives `3·arg a₃ + arg y₁ = π`, which is the
-angle identity `arg a₃ = (π − arg y₁)/3` that Route 58's inversion evaluation
-rests on. The identity is *not* a consequence of `hR` alone — the cubic is needed
-too, and the cofactors below are what a Gröbner reduction against both returns. -/
-theorem saddle_arg_cube {a c : ℂ}
-    (hR : a ^ 2 * c + a * c ^ 2 - 2 * (a * c) + 1 = 0)
-    (hC : c ^ 3 - 2 * c ^ 2 + 3 * c - 1 = 0) :
-    (1 - c) ^ 3 * a + c * (1 - c * a) ^ 3 = 0 := by
-  linear_combination (-(a * c ^ 3) + c ^ 4 - 2 * c ^ 3 + 3 * c ^ 2) * hR
-    + (-(a * c ^ 3) + 2 * a * c ^ 2 - a - c) * hC
-
-/-- The same in the form the pentagon uses: the cube of the composite argument
-times the other root is minus the real root. -/
-theorem saddle_arg_cube' {a c : ℂ}
-    (hR : a ^ 2 * c + a * c ^ 2 - 2 * (a * c) + 1 = 0)
-    (hC : c ^ 3 - 2 * c ^ 2 + 3 * c - 1 = 0) (hne : (1 : ℂ) - c * a ≠ 0) :
-    ((1 - c) / (1 - c * a)) ^ 3 * a = -c := by
-  field_simp
-  linear_combination saddle_arg_cube hR hC
+export QOU.Core.FiveTwoSaddleCubic (cubic_of_vieta saddle_to_plastic plastic_of_saddle
+  saddle_of_plastic pentagon_arg_reciprocal saddle_arg_cube saddle_arg_cube' saddle_pair_rel
+  one_sub_mul_third saddle_argThree_cleared saddle_argThree_add_eq_one
+  saddle_sq_eq_one_sub_cube)
 
 /-- **Link G3's branch pinning, assembled.** `saddle_arg_cube'` gives
 `a₃³·y₁ = −y₃`; `MathlibExt.clog_cube_mul` turns that into
@@ -973,7 +930,8 @@ theorem saddle_clog_cube {a : ℂ} {t : ℝ} (ht : 0 < t)
     3 * Complex.log ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)) + Complex.log a
       = ((Real.log t : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I := by
   refine clog_cube_mul ha0 ha ht ?_ harg1 harg2 hbarg
-  rw [saddle_arg_cube' hR hC hne]
+  rw [show ((1 - (t : ℂ)) / (1 - (t : ℂ) * a)) ^ 3 * a = -(t : ℂ) by
+    simpa only [div_eq_mul_inv] using saddle_arg_cube' hR hC (mul_inv_cancel₀ hne)]
   push_cast
   ring
 
@@ -983,33 +941,6 @@ Route 61 reduced link G3 to three sign conditions — `Im a₃ ≥ 0`, `Re a₃ 
 `Im y₁ ≥ 0`. The second is the only one with content, and it is exact:
 `Re a₃ = 1/2`. What follows is that fact and the two relations it needs, all by
 `linear_combination` with cofactors a Gröbner reduction returns. -/
-
-/-- The pair relation `a²c + ac² − 2ac + 1 = 0` — "the third root is `1/(ac)` and
-the three sum to `2`" — from the symmetric functions. -/
-theorem saddle_pair_rel {a b c : ℂ} (hsum : a + b + c = 2) (hprod : a * b * c = 1) :
-    a ^ 2 * c + a * c ^ 2 - 2 * (a * c) + 1 = 0 := by
-  linear_combination (a * c) * hsum - hprod
-
-/-- `1 − cb = (a−1)/a`, since `cb = 1/a`. -/
-theorem one_sub_mul_third {a b c : ℂ} (hprod : a * b * c = 1) (ha : a ≠ 0) :
-    (1 : ℂ) - c * b = (a - 1) / a := by
-  field_simp
-  linear_combination -hprod
-
-/-- **`a₃` and its partner sum to `1`.**
-
-    (1−c)/(1−ca) + (1−c)/(1−cb) = 1
-
-for the three roots. With `b = conj a` and `c` real this says `Re a₃ = 1/2`,
-which is the one sign condition of link G3 with any content. -/
-theorem saddle_argThree_add_eq_one {a b c : ℂ} (hsum : a + b + c = 2)
-    (hprod : a * b * c = 1) (hC : c ^ 3 - 2 * c ^ 2 + 3 * c - 1 = 0)
-    (ha : a ≠ 0) (h1 : (1 : ℂ) - c * a ≠ 0) (h2 : a - 1 ≠ 0) :
-    (1 - c) / (1 - c * a) + (1 - c) / (1 - c * b) = 1 := by
-  have hR := saddle_pair_rel hsum hprod
-  rw [one_sub_mul_third hprod ha]
-  field_simp
-  linear_combination c * hR - a * hC
 
 /-- `z.re = 1/2` from `z + conj z = 1`. -/
 theorem re_eq_half_of_add_conj {z w : ℂ} (hw : w = (starRingEnd ℂ) z) (h : z + w = 1) :
@@ -1033,7 +964,13 @@ theorem saddle_arg_bounds {a b c : ℂ} (hsum : a + b + c = 2) (hprod : a * b * 
       ∧ 0 ≤ a.arg := by
   refine ⟨arg_nonneg_of_im_nonneg him3, arg_le_pi_div_two_of_re_nonneg ?_,
     arg_nonneg_of_im_nonneg hima⟩
-  rw [re_eq_half_of_add_conj hconj (saddle_argThree_add_eq_one hsum hprod hC ha h1 h2)]
+  have h1b : (1 : ℂ) - c * b ≠ 0 := by
+    rw [one_sub_mul_third hprod (mul_inv_cancel₀ ha)]
+    exact mul_ne_zero h2 (inv_ne_zero ha)
+  have hhalf : (1 - c) / (1 - c * a) + (1 - c) / (1 - c * b) = 1 := by
+    simpa only [div_eq_mul_inv] using
+      saddle_argThree_add_eq_one hsum hprod hC (inv_mul_cancel₀ h1) (inv_mul_cancel₀ h1b)
+  rw [re_eq_half_of_add_conj hconj hhalf]
   norm_num
 
 /-- **Link G3's angle identity, with the argument bounds discharged.**
@@ -1056,13 +993,6 @@ theorem saddle_clog_cube_of_roots {a b : ℂ} {t : ℝ} (ht : 0 < t)
       = ((Real.log t : ℝ) : ℂ) + (Real.pi : ℂ) * Complex.I := by
   obtain ⟨b1, b2, b3⟩ := saddle_arg_bounds hsum hprod hC ha h1 h2 hconj him3 hima
   exact saddle_clog_cube ht (saddle_pair_rel hsum hprod) hC h1 ha ha0 b1 b2 b3
-
-/-- **`y² = (1−y)³` IS the saddle cubic.** `(1−y)³ − y² = −(y³−2y²+3y−1)`
-identically, so the multiplicative relation the branch equation needs is the
-cubic itself and nothing extra is assumed. -/
-theorem saddle_sq_eq_one_sub_cube {y : ℂ} (h : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
-    y ^ 2 = (1 - y) ^ 3 := by
-  linear_combination h
 
 /-- **The saddle branch equation, integer pinned.**
 
@@ -1299,7 +1229,7 @@ theorem inv_A3 : (1 - S.a) / (1 - S.a * (S.t : ℂ)) = S.A3⁻¹ := by
     simpa [map_ofNat] using h
   have hrec : (1 - S.a) * (1 - (S.t : ℂ)) = (1 - S.a * (S.t : ℂ)) ^ 2 :=
     pentagon_arg_reciprocal (a := S.a) (b := (S.t : ℂ)) (c := (starRingEnd ℂ) S.a)
-      (by linear_combination S.hsum) (by linear_combination S.hprod) hcube hc
+      (by linear_combination S.hsum) (by linear_combination S.hprod) hcube (mul_inv_cancel₀ hc)
   show (1 - S.a) / (1 - S.a * (S.t : ℂ)) = ((1 - (S.t : ℂ)) / (1 - S.a * (S.t : ℂ)))⁻¹
   rw [inv_div]
   field_simp
@@ -1520,7 +1450,7 @@ evaluations in. -/
 
 section Reflection
 
-open QOU.QBeta.FiveTwoRogersReflection
+open FiveTwoRogersReflection
 
 /-- `rogersDomain` is invariant under `z ↦ 1 − z`: the involution swaps the two
 cuts `(−∞,0]` and `[1,∞)`. -/
@@ -1883,7 +1813,7 @@ theorem fiveTwo_saddle_sum_rule :
 
 /-- **The corpus's own conjecture, proved.**
 
-`QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
+`FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
 instance — "numerically verified, not proved". With `Vⱼ = 3·Li₂(yⱼ) +
 (log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on `(y₁, y₂, y₃)`,
 
@@ -1924,7 +1854,7 @@ theorem fiveTwo_sum_V :
 
 /-- **`FiveTwoSaddleSumRule`, instantiated.**
 
-`QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule` is declared there as a class with no
+`FiveTwo.FiveTwoSaddleSumRule` is declared there as a class with no
 instance, with the comment "No instance is provided: the statement is open".
 Here is the instance, for `Li = cLiTwoExt`, `y = (y₁, y₂, y₃)` the three roots of
 the saddle cubic, and `b = (−1, +1, +1)`. -/

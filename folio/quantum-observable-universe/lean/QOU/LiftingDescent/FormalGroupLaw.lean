@@ -32,7 +32,7 @@ auto-generated instance names come out wrong and `PiTopology` fails.
 -- Ref: [leitner2005] Def. 4.1.1 (formal group law; commutative when F(x,y) = F(y,x))
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -313,4 +313,4 @@ theorem IsLift.isComm {S : Type*} [CommRing S] {φ : R →+* S} {G : FormalGroup
 
 end FormalGroupLaw
 end
-end QOU.FormalGroups
+end FormalGroups

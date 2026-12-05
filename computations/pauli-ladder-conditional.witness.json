@@ -1,8 +1,8 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T16:03:31.789204+00:00",
-  "commitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
+  "computedAt": "2026-12-04T19:53:19.184134+00:00",
+  "commitSha": "3518da7256a6368a5d2cc45cd51fc4ffb9cef182",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -30,7 +30,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "a524ad0db5aa",
@@ -44,9 +44,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -76,38 +75,38 @@
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "30.366831",
-      "production_median_abs_pct": "31.77596",
-      "conditional_mean_abs_pct": "33.600674",
-      "conditional_median_abs_pct": "34.165714",
+      "production_mean_abs_pct": "30.005661",
+      "production_median_abs_pct": "31.653191",
+      "conditional_mean_abs_pct": "33.278691",
+      "conditional_median_abs_pct": "34.19693",
       "conditional_within_10pct": 13,
       "conditional_bound": 2541,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-31.3327",
-        "A_17_to_56": "-25.5241",
-        "A_57_to_150": "-32.021",
-        "A_151_plus": "-37.8025"
+        "A_2_to_16": "-31.1533",
+        "A_17_to_56": "-26.1481",
+        "A_57_to_150": "-31.6537",
+        "A_151_plus": "-37.2279"
       }
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "610.74963",
-      "production_median_abs_pct": "166.77811",
-      "production_exothermic": 228,
+      "production_mean_abs_pct": "609.28957",
+      "production_median_abs_pct": "173.43493",
+      "production_exothermic": 273,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "76.1704",
-        "A_17_to_56": "85.5266",
-        "A_57_to_150": "151.777",
-        "A_151_plus": "450.156"
+        "A_2_to_16": "73.285",
+        "A_17_to_56": "84.2995",
+        "A_57_to_150": "160.908",
+        "A_151_plus": "460.652"
       },
-      "conditional_mean_abs_pct": "238.72254",
-      "conditional_median_abs_pct": "62.23184",
-      "conditional_exothermic": 771,
+      "conditional_mean_abs_pct": "246.98892",
+      "conditional_median_abs_pct": "76.881696",
+      "conditional_exothermic": 721,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "28.9896",
-        "A_17_to_56": "38.8327",
-        "A_57_to_150": "50.9683",
-        "A_151_plus": "190.843"
+        "A_2_to_16": "25.5708",
+        "A_17_to_56": "38.6111",
+        "A_57_to_150": "59.0848",
+        "A_151_plus": "176.871"
       }
     }
   },

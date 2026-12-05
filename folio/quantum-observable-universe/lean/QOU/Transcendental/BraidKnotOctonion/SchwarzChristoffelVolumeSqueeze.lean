@@ -441,7 +441,7 @@ Short proof of `(2π/N) * log ⟨4₁⟩_N → 2 * Cl₂(π/3)` driven by `figur
 upper slack `4 * scUpperSlack N`. -/
 theorem tendsto_figureEight_via_scHermiteHadamard :
     Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (kashaev N))
-      Filter.atTop (nhds (2 * QOU.Archimedean.Cl_2 (π / 3))) := by
+      Filter.atTop (nhds (2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3))) := by
   have hpi := Real.pi_pos
   have hlogN : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N)
       Filter.atTop (nhds 0) := by
@@ -472,22 +472,22 @@ theorem tendsto_figureEight_via_scHermiteHadamard :
       have hfield : (N : ℝ) * (π / N) = π := by field_simp
       nlinarith [mul_le_mul_of_nonneg_right h6 hh.le, hfield]
   have hcl : Filter.Tendsto (fun N : ℕ => 4 * scPrimitive ((↑(5 * N / 6) : ℝ) * (π / N)) -
-      4 * scLowerSlack N) Filter.atTop (nhds (2 * QOU.Archimedean.Cl_2 (π / 3))) := by
+      4 * scLowerSlack N) Filter.atTop (nhds (2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3))) := by
     have hc := (continuous_clausen.tendsto (5 * π / 3)).comp hsaddle
-    have h53 : clausen (5 * π / 3) = -QOU.Archimedean.Cl_2 (π / 3) := by
+    have h53 : clausen (5 * π / 3) = -ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
       rw [clausen_eq_series ⟨by linarith, by linarith⟩,
         show (5 * π / 3 : ℝ) = 2 * π - π / 3 by ring, Cl_2_two_pi_sub]
     rw [h53] at hc
     have h1 : Filter.Tendsto (fun N : ℕ => 4 * (-clausen (2 * ((↑(5 * N / 6) : ℝ) * (π / N))) / 2) -
         4 * scLowerSlack N) Filter.atTop
-        (nhds (4 * (-(-QOU.Archimedean.Cl_2 (π / 3)) / 2) - 4 * 0)) :=
+        (nhds (4 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 3)) / 2) - 4 * 0)) :=
       (Filter.Tendsto.const_mul 4 ((hc.neg).div_const 2)).sub
         (Filter.Tendsto.const_mul 4 tendsto_scLowerSlack)
     convert h1 using 2; ring
   have hhi : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N +
-      2 * QOU.Archimedean.Cl_2 (π / 3) + 4 * scUpperSlack N)
-      Filter.atTop (nhds (2 * QOU.Archimedean.Cl_2 (π / 3))) := by
-    have h1 := (hlogN.add (tendsto_const_nhds (x := 2 * QOU.Archimedean.Cl_2 (π / 3)))).add
+      2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) + 4 * scUpperSlack N)
+      Filter.atTop (nhds (2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3))) := by
+    have h1 := (hlogN.add (tendsto_const_nhds (x := 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)))).add
       (Filter.Tendsto.const_mul 4 tendsto_scUpperSlack)
     convert h1 using 2; ring
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hcl hhi ?_ ?_
@@ -518,7 +518,7 @@ theorem tendsto_figureEight_via_scHermiteHadamard :
     · rw [kashaevProd_zero, Real.log_one, add_zero] at hmul
       linarith
     · have hsq := (figureEight_term_sc_squeeze hN6 (by omega : k₀ ≤ N - 1)).2
-      have hF : scPrimitive ((k₀ : ℝ) * (π / N)) ≤ QOU.Archimedean.Cl_2 (π / 3) / 2 :=
+      have hF : scPrimitive ((k₀ : ℝ) * (π / N)) ≤ ClausenFunctionMathlibFiller.Cl_2 (π / 3) / 2 :=
         F_le_half_vol hk₀1 (by omega)
       have hrw : (2 * π / (N : ℝ)) * (Real.log N + Real.log (kashaevProd N k₀)) =
           (2 * π / N) * Real.log N + 2 * ((π / N) * Real.log (kashaevProd N k₀)) := by ring
@@ -529,7 +529,7 @@ Short proof of `(2π/N) * log ⟨𝓑₃⟩_N → 8 * Cl₂(π/2)` driven by `bo
 `borromeanWeights N l = [(+8, l), (-2, N - 1), (-2, 2l + 1 - N)]`. -/
 theorem tendsto_borromean_via_scHermiteHadamard :
     Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N))
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
   have hpi := Real.pi_pos
   have hlogN : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N)
       Filter.atTop (nhds 0) := by
@@ -592,8 +592,8 @@ theorem tendsto_borromean_via_scHermiteHadamard :
       have h4 : 4 * π / (↑N : ℝ) = 4 * (π / ↑N) := by ring
       linarith
   have hcA : Filter.Tendsto (fun N : ℕ => clausen (2 * ((↑(3 * N / 4) : ℝ) * (π / N))))
-      Filter.atTop (nhds (-QOU.Archimedean.Cl_2 (π / 2))) := by
-    have hv : clausen (3 * π / 2) = -QOU.Archimedean.Cl_2 (π / 2) := by
+      Filter.atTop (nhds (-ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
+    have hv : clausen (3 * π / 2) = -ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by
       rw [clausen_eq_series ⟨by linarith, by linarith⟩,
         show (3 * π / 2 : ℝ) = 2 * π - π / 2 by ring, Cl_2_two_pi_sub]
     simpa [hv] using (continuous_clausen.tendsto (3 * π / 2)).comp hA
@@ -607,32 +607,32 @@ theorem tendsto_borromean_via_scHermiteHadamard :
   have hlo : Filter.Tendsto (fun N : ℕ =>
       2 * scPrimitiveComb scPrimitive (π / N) (borromeanWeights N (3 * N / 4)) -
         2 * (8 * scLowerSlack N + 4 * scUpperSlack N))
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
     have hp : Filter.Tendsto (fun N : ℕ =>
         2 * (8 * (-clausen (2 * ((↑(3 * N / 4) : ℝ) * (π / N))) / 2) -
           2 * (-clausen (2 * ((↑(N - 1) : ℝ) * (π / N))) / 2) -
           2 * (-clausen (2 * ((↑(2 * (3 * N / 4) + 1 - N) : ℝ) * (π / N))) / 2)) -
         2 * (8 * scLowerSlack N + 4 * scUpperSlack N))
-        Filter.atTop (nhds (2 * (8 * (-(-QOU.Archimedean.Cl_2 (π / 2)) / 2) -
+        Filter.atTop (nhds (2 * (8 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 2)) / 2) -
           2 * (-(0 : ℝ) / 2) - 2 * (-(0 : ℝ) / 2)) - 2 * (8 * 0 + 4 * 0))) :=
       (Filter.Tendsto.const_mul 2 (((Filter.Tendsto.const_mul 8 ((hcA.neg).div_const 2)).sub
         (Filter.Tendsto.const_mul 2 ((hcB.neg).div_const 2))).sub
         (Filter.Tendsto.const_mul 2 ((hcC.neg).div_const 2)))).sub
         (Filter.Tendsto.const_mul 2 ((Filter.Tendsto.const_mul 8 tendsto_scLowerSlack).add
           (Filter.Tendsto.const_mul 4 tendsto_scUpperSlack)))
-    have hval : (2 : ℝ) * (8 * (-(-QOU.Archimedean.Cl_2 (π / 2)) / 2) -
+    have hval : (2 : ℝ) * (8 * (-(-ClausenFunctionMathlibFiller.Cl_2 (π / 2)) / 2) -
         2 * (-(0 : ℝ) / 2) - 2 * (-(0 : ℝ) / 2)) - 2 * (8 * 0 + 4 * 0) =
-        8 * QOU.Archimedean.Cl_2 (π / 2) := by ring
+        8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) := by ring
     rw [hval] at hp
     refine hp.congr fun N => ?_
     rw [scPrimitiveComb_borromean]
     unfold scPrimitive
     ring
   have hhi : Filter.Tendsto (fun N : ℕ => (2 * π / (N : ℝ)) * Real.log N +
-      8 * QOU.Archimedean.Cl_2 (π / 2) + 2 * borromeanSlack N +
+      8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + 2 * borromeanSlack N +
       2 * (8 * scUpperSlack N + 4 * scLowerSlack N))
-      Filter.atTop (nhds (8 * QOU.Archimedean.Cl_2 (π / 2))) := by
-    have hp := ((hlogN.add (tendsto_const_nhds (x := 8 * QOU.Archimedean.Cl_2 (π / 2)))).add
+      Filter.atTop (nhds (8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2))) := by
+    have hp := ((hlogN.add (tendsto_const_nhds (x := 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)))).add
       (Filter.Tendsto.const_mul 2 tendsto_borromeanSlack)).add
       (Filter.Tendsto.const_mul 2 ((Filter.Tendsto.const_mul 8 tendsto_scUpperSlack).add
         (Filter.Tendsto.const_mul 4 tendsto_scLowerSlack)))
@@ -677,7 +677,7 @@ theorem tendsto_borromean_via_scHermiteHadamard :
     have hsq := (borromean_term_sc_squeeze hN6 (by omega) hl₀2).2
     have hpsi := psi_le hN6 hl₀1 hl₀2
     have hprim : scPrimitiveComb scPrimitive (π / N) (borromeanWeights N l₀) ≤
-        4 * QOU.Archimedean.Cl_2 (π / 2) + borromeanSlack N := by
+        4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + borromeanSlack N := by
       rw [scPrimitiveComb_borromean]
       simpa [scPrimitive] using hpsi
     have hrw : (2 * π / (N : ℝ)) * (Real.log N + Real.log (borromeanTerm N l₀)) =

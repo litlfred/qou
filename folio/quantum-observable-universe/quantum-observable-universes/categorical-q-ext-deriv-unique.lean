@@ -101,7 +101,7 @@ theorem CategoricalQExtDeriv.dq_determined
     -- `Linear ℝ C` before the ground-ring migration; `dq` is now built over
     -- `R_q = ℤ[q, q⁻¹]`, so the linearity has to be over the same ring —
     -- `failed to synthesize Linear GroundRing.R_q C` otherwise.
-    [Linear QOU.GroundRing.R_q C]
+    [Linear GroundRing.R_q C]
     (E₁ E₂ : CategoricalQExtDeriv C)
     (hfh : E₁.frobHopf = E₂.frobHopf)
     (hd : HEq E₁.d_classical E₂.d_classical)

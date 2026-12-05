@@ -25,6 +25,9 @@ via hyperbolic volume.
   Ref: PR #819 Phase 5d.5 — torus-knot candidates
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import functools
@@ -68,9 +71,9 @@ ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
 CANDIDATE_KNOTS_CONWAY = {
     "unknot": ((), 0.0),
     "3_1":    ((1, 1, 1), 0.0),                # (2,3)-torus = electron
-    "4_1":    ((1, -2, 1, -2), 2.0298832),     # figure-eight
+    "4_1":    ((1, -2, 1, -2), _NI.VOL_4_1_7DP),     # figure-eight
     "5_1":    ((1, 1, 1, 1, 1), 0.0),          # (2,5)-torus = muon
-    "5_2":    ((1, 1, 1, -2, 1, -2), 2.8281220),
+    "5_2":    ((1, 1, 1, -2, 1, -2), _NI.VOL_THREE_TWIST_7DP),
     "6_1":    ((1, 1, -2, 1, -2, -2), 3.1639633),
     "7_1":    ((1, 1, 1, 1, 1, 1, 1), 0.0),    # (2,7)-torus = tau
 }

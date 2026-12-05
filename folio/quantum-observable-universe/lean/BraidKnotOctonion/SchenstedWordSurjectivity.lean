@@ -63,7 +63,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 /-- **Every step of the run removes a corner** — of the tableau as it stands at that step, which is
 what `ColStrict` preservation needs. Defined by the same recursion as `uninsertSteps`: the later
@@ -154,4 +155,4 @@ theorem insertWord_uninsertSteps (T : List (List ℕ)) (is : List ℕ)
   have h := foldl_insert_uninsertSteps is T hs hc hne hca
   rwa [hempty] at h
 
-end QOU.Mathlib.Schensted
+end Schensted

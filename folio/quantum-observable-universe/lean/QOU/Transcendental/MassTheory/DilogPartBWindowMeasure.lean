@@ -22,9 +22,12 @@ convergence. The remaining ENNReal geometric-sum arithmetic is bean `qou-a0li`.
 Archimedean throughout (`ℝ`): `Real.rpow`, `Real.log`, Lebesgue `volume`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-a0li, qou-zuuz
+
+Archimedean step: T3 `volume_window_le` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology Set MeasureTheory
 

@@ -3,7 +3,7 @@
   "producer": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
   "scriptFile": "coulomb_cell_radius_routes_probe.py",
   "scriptHash": "a9169bcf9756",
-  "computedAt": "2026-12-04T07:58:19.416625+00:00",
+  "computedAt": "2026-12-04T18:45:09.678091+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "mp_dps": 50,

@@ -6,6 +6,7 @@ import Mathlib.Algebra.Order.AbsoluteValue.Basic
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Tactic
+import QOU.Core.PhiQConvergenceAlgebra
 
 /-!
 # Gap 4 closure: Φ_q convergence at single-tick
@@ -107,56 +108,6 @@ The full Multipliable statement requires Mathlib's
 `Multipliable.tprod_eq` machinery applied to the log-summability.
 We state the corollary directly:
 -/
-
-/-- The product `∏ (1 - q^{-k-1} z)` is non-zero whenever
-    `1 < q` and `|z| < q`. Together with summability, this proves
-    `Multipliable (fun k => (1 - q^{-k-1} z)^{-1})` —
-    i.e. `Φ_q(z)` is a well-defined positive real.
-
-    This is the analytic content underpinning
-    `mass-endomorphism-tower.lean §QOU.MassEndomorphism.Arch.quantumDilog`. -/
--- Ref: [leitner2026] prop:beta-decay-energy-scale §"calibration cross-check"
--- Ref: [habiro2004cyclotomic] q-Pochhammer
-theorem quantumDilog_factors_nonzero
-    {q z : ℝ} (hq : 1 < q) (hz : |z| < q) :
-    ∀ k : ℕ, (1 - q ^ (-((k : ℤ) + 1)) * z) ≠ 0 := by
-  intro k
-  have hq_pos : 0 < q := lt_trans zero_lt_one hq
-  have hq_ne : q ≠ 0 := hq_pos.ne'
-  -- |q^(-(k+1)) z| = q^(-(k+1)) |z| < q^(-(k+1)) · q = q^(-k) ≤ 1
-  -- so 1 - q^(-(k+1)) z ≠ 0 (it's strictly between 0 and 2).
-  intro h
-  -- Strategy: derive |q^(-(k+1)) z| < 1 and then contradict with the
-  -- consequence of 1 - q^(-(k+1)) z = 0.
-  have hz_pos_factor : 0 < q ^ (-((k : ℤ) + 1)) := zpow_pos hq_pos _
-  -- Step 1: q^(-(k+1)) · |z| < q^(-(k+1)) · q
-  have step1 : q ^ (-((k : ℤ) + 1)) * |z| < q ^ (-((k : ℤ) + 1)) * q :=
-    (mul_lt_mul_iff_of_pos_left hz_pos_factor).mpr hz
-  -- Step 2: q^(-(k+1)) · q = q^(-k).
-  have step2 : q ^ (-((k : ℤ) + 1)) * q = q ^ (-(k : ℤ)) := by
-    have : (q : ℝ) ^ (-((k : ℤ) + 1)) * q ^ (1 : ℤ) = q ^ (-((k : ℤ) + 1) + 1) :=
-      (zpow_add₀ hq_ne _ _).symm
-    rw [zpow_one] at this
-    rw [this]
-    congr 1; ring
-  -- Step 3: q^(-k) ≤ 1 (since q ≥ 1 and -k ≤ 0).
-  have step3 : q ^ (-(k : ℤ)) ≤ 1 := by
-    rw [show -((k : ℤ)) = -((k : ℕ) : ℤ) from rfl, zpow_neg, zpow_natCast]
-    apply inv_le_one_of_one_le₀
-    exact one_le_pow₀ hq.le
-  -- Combine: q^(-(k+1)) · |z| < 1
-  have habs : q ^ (-((k : ℤ) + 1)) * |z| < 1 := by
-    calc q ^ (-((k : ℤ) + 1)) * |z|
-        < q ^ (-((k : ℤ) + 1)) * q := step1
-      _ = q ^ (-(k : ℤ)) := step2
-      _ ≤ 1 := step3
-  -- Now: 1 - q^(-(k+1)) z = 0 implies q^(-(k+1)) z = 1, so its absolute
-  -- value is 1, contradicting habs.
-  have prod_eq_one : q ^ (-((k : ℤ) + 1)) * z = 1 := by linarith
-  have abs_eq_one : |q ^ (-((k : ℤ) + 1)) * z| = 1 := by
-    rw [prod_eq_one]; exact abs_one
-  rw [abs_mul, abs_of_pos hz_pos_factor] at abs_eq_one
-  linarith
 
 /-! ## Φ_q multipliability (the convergence half of Gap 4)
 
