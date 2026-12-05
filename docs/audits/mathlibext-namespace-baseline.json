@@ -6,35 +6,11 @@
   "QOU/Transcendental/MathlibExt/"
  ],
  "files": {
-  "MathlibExt/AntiInvolutionPalindrome.lean": [
-   "QOU.AntiInvolutionPalindrome"
-  ],
   "MathlibExt/AtomWordShadow.lean": [
    "QOU.MassTheory"
   ],
-  "MathlibExt/BBorWeightTrace.lean": [
-   "QOU.QBeta.BBorWeightTrace"
-  ],
-  "MathlibExt/BalancedQuantumTwist.lean": [
-   "QOU.BalancedQuantumTwist"
-  ],
-  "MathlibExt/BarParityZeta4Swap.lean": [
-   "QOU.QBeta.BarParityZeta4Swap"
-  ],
-  "MathlibExt/BilinearTraceCyclicity.lean": [
-   "QOU.Machinery.BilinearTrace"
-  ],
-  "MathlibExt/BilinearTraceRepBasis.lean": [
-   "QOU.Machinery.BilinearTrace"
-  ],
   "MathlibExt/BindingQHermiteOscillator.lean": [
    "QOU.Mass.BindingQHermiteOscillator"
-  ],
-  "MathlibExt/BorelRank.lean": [
-   "QOU.Infra.BorelRank"
-  ],
-  "MathlibExt/CarrierCrossingQuantisation.lean": [
-   "QOU.Mass.CarrierCrossingQuantisation"
   ],
   "MathlibExt/CechCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
@@ -62,77 +38,20 @@
   "MathlibExt/CechGoodRefinement.lean": [
    "QOU.CentralExtension.CechGerbe"
   ],
-  "MathlibExt/CechNerveNormalize.lean": [
-   "QOU.CentralExtension.Cech.NerveNormalize"
-  ],
   "MathlibExt/CentralExtensionH2.lean": [
    "QOU.CentralExtension"
   ],
   "MathlibExt/CentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
-  "MathlibExt/ColourCubicDiscriminant.lean": [
-   "QOU.Mass.ColourCubicDiscriminant"
-  ],
-  "MathlibExt/ColourCubicHomogeneous.lean": [
-   "QOU.Mass.ColourCubicHomogeneous"
-  ],
   "MathlibExt/CoproductDescent.lean": [
    "QOU.FormalGroups"
-  ],
-  "MathlibExt/CrossingModelPairLocality.lean": [
-   "QOU.Mass.CrossingModelPairLocality"
-  ],
-  "MathlibExt/CuspShapeBarParity.lean": [
-   "QOU.QBeta.CuspShapeBarParity"
-  ],
-  "MathlibExt/CuspWindingLattice.lean": [
-   "QOU.QBeta.CuspWindingLattice"
-  ],
-  "MathlibExt/CyclicQuantumDilog.lean": [
-   "QOU.QBeta.CyclicQuantumDilog"
-  ],
-  "MathlibExt/CyclotomicDilogCollapse.lean": [
-   "QOU.QBeta.CyclotomicDilogCollapse"
   ],
   "MathlibExt/CyclotomicValueTruncates.lean": [
    "QOU.Common"
   ],
-  "MathlibExt/EDCoherentLocality.lean": [
-   "QOU.Archimedean.EDCoherentLocality"
-  ],
   "MathlibExt/FinitelyGeneratedConeClosed.lean": [
    "QOU.Mathlib"
-  ],
-  "MathlibExt/FiveTwoFiveTermArguments.lean": [
-   "QOU.QBeta.FiveTwoFiveTermArguments"
-  ],
-  "MathlibExt/FiveTwoLevelSevenLadder.lean": [
-   "QOU.QBeta.FiveTwoLevelSevenLadder"
-  ],
-  "MathlibExt/FiveTwoRogersExtend.lean": [
-   "QOU.QBeta.FiveTwoRogersExtend"
-  ],
-  "MathlibExt/FormalResidue.lean": [
-   "QOU.FormalResidue"
-  ],
-  "MathlibExt/FreedmanHeGenusHandleNeedsVanishingLinking.lean": [
-   "QOU.Mass.FreedmanHeGenusHandleNeedsVanishingLinking"
-  ],
-  "MathlibExt/GroundRingCore.lean": [
-   "QOU.GroundRing"
-  ],
-  "MathlibExt/H4VertexEnergy.lean": [
-   "QOU.QBeta.H4VertexEnergy"
-  ],
-  "MathlibExt/HbarQCanonical.lean": [
-   "QOU.HbarQ"
-  ],
-  "MathlibExt/HodgeGramLift.lean": [
-   "QOU.Archimedean.HodgeGramLift"
-  ],
-  "MathlibExt/HomogeneousCoordinates.lean": [
-   "QOU.Mass.HomogeneousCoordinates"
   ],
   "MathlibExt/InvolutionNumbers.lean": [
    "QOU.Mass"
@@ -155,9 +74,6 @@
   "MathlibExt/LittlewoodRichardson.lean": [
    "QOU.Mathlib"
   ],
-  "MathlibExt/LoopWeightRealSymmReduction.lean": [
-   "QOU.Archimedean.LoopWeightRealSymmReduction"
-  ],
   "MathlibExt/LorentzBoostPhase.lean": [
    "QOU.MathlibInfra.LorentzBoostPhase"
   ],
@@ -166,9 +82,6 @@
   ],
   "MathlibExt/MatrixCoefficientBialgebra.lean": [
    "QOU.Coproduct"
-  ],
-  "MathlibExt/MeromorphicPuncturedBounded.lean": [
-   "QOU.QBeta.MeromorphicPuncturedBounded"
   ],
   "MathlibExt/OrbitCount.lean": [
    "QOU.MassTheory"
@@ -179,26 +92,14 @@
   "MathlibExt/PNeqNpEquivalence.lean": [
    "QOU.Information"
   ],
-  "MathlibExt/PairwiseCumulantVanishing.lean": [
-   "QOU.Mass.PairwiseCumulantVanishing"
-  ],
-  "MathlibExt/PeriodLatticeBasis.lean": [
-   "QOU.QBeta.PeriodLatticeBasis"
-  ],
   "MathlibExt/PeriodicDense.lean": [
    "QOU.Common"
   ],
   "MathlibExt/PermInversion.lean": [
    "QOU.Mathlib"
   ],
-  "MathlibExt/PhiQPiece.lean": [
-   "QOU.PhiQPiece"
-  ],
   "MathlibExt/PiTensorMonomialBasis.lean": [
    "QOU.MassTheory"
-  ],
-  "MathlibExt/Polylogarithm.lean": [
-   "QOU.Infra.Polylogarithm"
   ],
   "MathlibExt/PresheafCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
@@ -215,9 +116,6 @@
   ],
   "MathlibExt/QuantumTorus.lean": [
    "QOU.Machinery.QuantumTorus"
-  ],
-  "MathlibExt/RowCapObstruction.lean": [
-   "QOU.Eightfold.RowCapObstruction"
   ],
   "MathlibExt/SL2ChebyshevTrace.lean": [
    "QOU.MathlibInfra.SL2ChebyshevTrace"
@@ -261,9 +159,6 @@
   "MathlibExt/SchenstedWordRecovery.lean": [
    "QOU.Mathlib.Schensted"
   ],
-  "MathlibExt/SelfDualSES.lean": [
-   "QOU.SelfDualSES"
-  ],
   "MathlibExt/SplayPoisson.lean": [
    "QOU.FormalGroups"
   ],
@@ -272,9 +167,6 @@
   ],
   "MathlibExt/TannakaFibreFunctor.lean": [
    "QOU.Coproduct"
-  ],
-  "MathlibExt/TauRhoHodgeLiftInterface.lean": [
-   "QOU.Archimedean.TauRhoHodgeLiftInterface"
   ],
   "MathlibExt/TensorTraceCharacter.lean": [
    "QOU.MassTheory"
@@ -294,17 +186,11 @@
   "QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean": [
    "QOU.Archimedean"
   ],
-  "QOU/Transcendental/MathlibExt/BoundedMeromorphicLiouville.lean": [
-   "QOU.QBeta.BoundedMeromorphicLiouville"
-  ],
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": [
    "QOU.CentralExtension"
   ],
   "QOU/Transcendental/MathlibExt/CechChernClassReal.lean": [
    "QOU.CentralExtension"
-  ],
-  "QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": [
-   "QOU.Transcendental.MathlibExt.CechChernGoodCoverLift"
   ],
   "QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean": [
    "QOU.CentralExtension"
@@ -325,14 +211,8 @@
   "QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean": [
    "QOU.Archimedean"
   ],
-  "QOU/Transcendental/MathlibExt/ClausenSeries.lean": [
-   "QOU.Infra.Clausen"
-  ],
   "QOU/Transcendental/MathlibExt/ConstantOffOnePoint.lean": [
    "QOU.Archimedean"
-  ],
-  "QOU/Transcendental/MathlibExt/ConstructiveRRAndHodgeRealisations.lean": [
-   "QOU.Transcendental.ConstructiveRRAndHodgeRealisations"
   ],
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": [
    "QOU.CentralExtension"
@@ -361,23 +241,8 @@
   "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": [
    "QOU.QPochhammer"
   ],
-  "QOU/Transcendental/MathlibExt/DirichletL.lean": [
-   "QOU.Infra.DirichletL"
-  ],
-  "QOU/Transcendental/MathlibExt/EDCoherentLocalityReal.lean": [
-   "QOU.Archimedean.EDCoherentLocality"
-  ],
-  "QOU/Transcendental/MathlibExt/FiveTwoAbelFiveTerm.lean": [
-   "QOU.QBeta.FiveTwoAbelFiveTerm"
-  ],
-  "QOU/Transcendental/MathlibExt/FiveTwoRogersReflection.lean": [
-   "QOU.QBeta.FiveTwoRogersReflection"
-  ],
   "QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": [
    "QOU.QBeta.FiveTwo"
-  ],
-  "QOU/Transcendental/MathlibExt/H4VertexEnergyReal.lean": [
-   "QOU.QBeta.H4VertexEnergy"
   ],
   "QOU/Transcendental/MathlibExt/IdealTetrahedronConcavity.lean": [
    "QOU.Archimedean.IdealTetrahedronConcavity"
@@ -394,23 +259,8 @@
   "QOU/Transcendental/MathlibExt/KZHolonomy/LinearODE.lean": [
    "QOU.Mass.KZHolonomy"
   ],
-  "QOU/Transcendental/MathlibExt/MeromorphicPuncturedBoundedReal.lean": [
-   "QOU.QBeta.MeromorphicPuncturedBounded"
-  ],
-  "QOU/Transcendental/MathlibExt/OneLoopPrefactorInvariance.lean": [
-   "QOU.OneLoopPrefactorInvariance"
-  ],
   "QOU/Transcendental/MathlibExt/PeriodicDenseReal.lean": [
    "QOU.Common"
-  ],
-  "QOU/Transcendental/MathlibExt/PolylogarithmReal.lean": [
-   "QOU.Infra.Polylogarithm"
-  ],
-  "QOU/Transcendental/MathlibExt/RatioEntireOfSameDivisor.lean": [
-   "QOU.QBeta.RatioEntire"
-  ],
-  "QOU/Transcendental/MathlibExt/TauRhoHodgePiIdentities.lean": [
-   "QOU.Archimedean.TauRhoHodgeLiftInterface"
   ]
  }
 }

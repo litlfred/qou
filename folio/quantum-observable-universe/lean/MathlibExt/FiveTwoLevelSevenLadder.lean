@@ -42,7 +42,7 @@ extensions, or Route 8's transport.  **The 5₂ sum rule is PROVED**:
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoLevelSevenLadder
+namespace FiveTwoLevelSevenLadder
 
 variable {R : Type*} [CommRing R]
 
@@ -166,4 +166,4 @@ theorem char_seven_forces (L : R → R) (L1 w2 q r s : R) (h7 : (7 : R) = 0)
   rw [hrw, hrs, hrr] at hC
   linear_combination -hA + 4 * hB - 2 * hC + (2 * L w2 - L q) * h7
 
-end QOU.QBeta.FiveTwoLevelSevenLadder
+end FiveTwoLevelSevenLadder

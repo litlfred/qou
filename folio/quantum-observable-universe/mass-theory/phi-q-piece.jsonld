@@ -32,7 +32,7 @@
   "defines": [
     "phi-q-piece"
   ],
-  "leanRef": "qou:QOU.PhiQPiece.subLink",
+  "leanRef": "qou:PhiQPiece.subLink",
   "text": "phi-q-piece.md",
   "leanSource": "phi-q-piece.lean",
   "provenance": "authored"

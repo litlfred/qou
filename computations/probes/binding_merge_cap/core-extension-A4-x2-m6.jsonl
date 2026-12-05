@@ -1,0 +1,126 @@
+{"word": "V7V9V1V2V3V5V6", "gens": [7, 9, 1, 2, 3, 5, 6], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V7V1V2V3V5V6", "gens": [9, 7, 1, 2, 3, 5, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V1V2V3V5V6", "gens": [9, 8, 1, 2, 3, 5, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V8V1V2V3V5V7V6", "gens": [8, 1, 2, 3, 5, 7, 6], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0962475117155"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V2V3V5V6V7", "gens": [9, 1, 2, 3, 5, 6, 7], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V2V3V5V6V8", "gens": [9, 1, 2, 3, 5, 6, 8], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V1V2V3V5V7V6V8", "gens": [1, 2, 3, 5, 7, 6, 8], "pass_q0": false, "fails_q0": {"9:5,4": "-0.0581489795454", "11:9,2": "-0.119599823251"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V1V2V3V5V6V7V9", "gens": [1, 2, 3, 5, 6, 7, 9], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V7V1V2V3V6V5", "gens": [8, 7, 1, 2, 3, 6, 5], "pass_q0": false, "fails_q0": {"11:9,2": "-0.102148491339"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V1V2V3V6V5", "gens": [9, 8, 1, 2, 3, 6, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V7V1V2V3V6V8V5", "gens": [7, 1, 2, 3, 6, 8, 5], "pass_q0": false, "fails_q0": {"9:5,4": "-0.0487791933562", "11:9,2": "-0.106874244063"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V2V3V6V7V5", "gens": [9, 1, 2, 3, 6, 7, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V2V3V6V8V5", "gens": [9, 1, 2, 3, 6, 8, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V1V2V3V6V7V9V5", "gens": [1, 2, 3, 6, 7, 9, 5], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V1V2V3V6V8V5V7", "gens": [1, 2, 3, 6, 8, 5, 7], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0962475117155"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V8V1V4V2V5V5", "gens": [8, 8, 1, 4, 2, 5, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V9V1V4V2V5V5", "gens": [8, 9, 1, 4, 2, 5, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V1V4V2V5V5", "gens": [9, 8, 1, 4, 2, 5, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V1V4V2V5V7V5", "gens": [8, 1, 4, 2, 5, 7, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V1V4V2V5V7V7V5", "gens": [1, 4, 2, 5, 7, 7, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V1V4V2V5V7V8V5", "gens": [1, 4, 2, 5, 7, 8, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V1V4V2V5V6", "gens": [7, 9, 1, 4, 2, 5, 6], "pass_q0": false, "fails_q0": {"10:5,5": "-0.00152748098335"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V7V1V4V2V5V6", "gens": [9, 7, 1, 4, 2, 5, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V1V4V2V5V6", "gens": [9, 8, 1, 4, 2, 5, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V9V1V4V2V5V6V7", "gens": [9, 1, 4, 2, 5, 6, 7], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V4V2V5V6V8", "gens": [9, 1, 4, 2, 5, 6, 8], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V1V4V2V5V6V7V9", "gens": [1, 4, 2, 5, 6, 7, 9], "pass_q0": false, "fails_q0": {"10:5,5": "-0.00152748098335"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V1V6V4V2V5", "gens": [9, 8, 1, 6, 4, 2, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V9V1V6V7V4V2V5", "gens": [9, 1, 6, 7, 4, 2, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V1V6V8V4V2V5", "gens": [9, 1, 6, 8, 4, 2, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V1V6V7V9V4V2V5", "gens": [1, 6, 7, 9, 4, 2, 5], "pass_q0": false, "fails_q0": {"10:5,5": "-0.00152748098335"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V7V9V2V3V4V6V4", "gens": [7, 9, 2, 3, 4, 6, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V9V2V3V4V6V4", "gens": [8, 9, 2, 3, 4, 6, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V7V2V3V4V6V4", "gens": [9, 7, 2, 3, 4, 6, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V2V3V4V6V4", "gens": [9, 8, 2, 3, 4, 6, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V2V3V4V6V7V4", "gens": [9, 2, 3, 4, 6, 7, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V2V3V4V6V8V4", "gens": [9, 2, 3, 4, 6, 8, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V2V3V4V6V7V9V4", "gens": [2, 3, 4, 6, 7, 9, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V2V3V4V6V8V9V4", "gens": [2, 3, 4, 6, 8, 9, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V2V3V5V6V8V6", "gens": [9, 2, 3, 5, 6, 8, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V2V3V5V6V8V8V6", "gens": [2, 3, 5, 6, 8, 8, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V2V3V5V6V8V9V6", "gens": [2, 3, 5, 6, 8, 9, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V2V3V6V8V6V5", "gens": [9, 2, 3, 6, 8, 6, 5], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V2V3V6V8V8V6V5", "gens": [2, 3, 6, 8, 8, 6, 5], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V2V3V6V8V9V6V5", "gens": [2, 3, 6, 8, 9, 6, 5], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V2V5V3V1V6", "gens": [7, 9, 2, 5, 3, 1, 6], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0297515866914"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V7V2V5V3V1V6", "gens": [9, 7, 2, 5, 3, 1, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V2V5V3V1V6", "gens": [9, 8, 2, 5, 3, 1, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V8V2V5V7V3V1V6", "gens": [8, 2, 5, 7, 3, 1, 6], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0923294642094"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V2V5V3V1V6V7", "gens": [9, 2, 5, 3, 1, 6, 7], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V2V5V3V1V6V8", "gens": [9, 2, 5, 3, 1, 6, 8], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V2V5V7V3V1V6V8", "gens": [2, 5, 7, 3, 1, 6, 8], "pass_q0": false, "fails_q0": {"9:5,4": "-0.112582909188", "10:6,4": "-0.00643780858215", "11:9,2": "-0.112944825917"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V2V5V3V1V6V7V9", "gens": [2, 5, 3, 1, 6, 7, 9], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0297515866914"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V8V2V5V5V4V3", "gens": [8, 8, 2, 5, 5, 4, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V9V2V5V5V4V3", "gens": [8, 9, 2, 5, 5, 4, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V2V5V5V4V3", "gens": [9, 8, 2, 5, 5, 4, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V7V2V6V5V3V1", "gens": [8, 7, 2, 6, 5, 3, 1], "pass_q0": false, "fails_q0": {"11:9,2": "-0.102970695475"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V2V6V5V3V1", "gens": [9, 8, 2, 6, 5, 3, 1], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V7V2V6V8V5V3V1", "gens": [7, 2, 6, 8, 5, 3, 1], "pass_q0": false, "fails_q0": {"9:5,4": "-0.10365730192", "11:9,2": "-0.100959231348"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V2V6V7V5V3V1", "gens": [9, 2, 6, 7, 5, 3, 1], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V2V6V8V5V3V1", "gens": [9, 2, 6, 8, 5, 3, 1], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V2V6V7V9V5V3V1", "gens": [2, 6, 7, 9, 5, 3, 1], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0297515866914"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V2V6V8V5V7V3V1", "gens": [2, 6, 8, 5, 7, 3, 1], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0923294642094"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V8V3V2V5V5V4", "gens": [8, 8, 3, 2, 5, 5, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V9V3V2V5V5V4", "gens": [8, 9, 3, 2, 5, 5, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V3V2V5V5V4", "gens": [9, 8, 3, 2, 5, 5, 4], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V3V4V6V4V2", "gens": [7, 9, 3, 4, 6, 4, 2], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V9V3V4V6V4V2", "gens": [8, 9, 3, 4, 6, 4, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V7V3V4V6V4V2", "gens": [9, 7, 3, 4, 6, 4, 2], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V3V4V6V4V2", "gens": [9, 8, 3, 4, 6, 4, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V3V4V6V7V4V2", "gens": [9, 3, 4, 6, 7, 4, 2], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V3V4V6V8V4V2", "gens": [9, 3, 4, 6, 8, 4, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V3V4V6V7V9V4V2", "gens": [3, 4, 6, 7, 9, 4, 2], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V3V4V6V8V9V4V2", "gens": [3, 4, 6, 8, 9, 4, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V4V2V3V4V6", "gens": [7, 9, 4, 2, 3, 4, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.979624973951"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V9V4V2V3V4V6", "gens": [8, 9, 4, 2, 3, 4, 6], "pass_q0": false, "fails_q0": {"10:6,4": "-0.0858170182737", "10:5,5": "-0.064472076932", "11:6,5": "-0.167287257049", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V7V4V2V3V4V6", "gens": [9, 7, 4, 2, 3, 4, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.979624973951"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V4V2V3V4V6", "gens": [9, 8, 4, 2, 3, 4, 6], "pass_q0": false, "fails_q0": {"11:6,5": "-0.130935275477", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V4V2V3V4V6V7", "gens": [9, 4, 2, 3, 4, 6, 7], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0110851354448", "12:6,6": "-1.022823314"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V4V2V3V4V6V8", "gens": [9, 4, 2, 3, 4, 6, 8], "pass_q0": false, "fails_q0": {"11:6,5": "-0.143074286786", "12:6,6": "-0.0357574862102"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V4V2V3V4V6V7V9", "gens": [4, 2, 3, 4, 6, 7, 9], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0110851354448", "12:6,6": "-1.022823314"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V4V2V3V4V6V8V9", "gens": [4, 2, 3, 4, 6, 8, 9], "pass_q0": false, "fails_q0": {"10:6,4": "-0.0971669973696", "10:5,5": "-0.0660026012236", "11:6,5": "-0.180819001512", "12:6,6": "-0.0357574862102"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V4V2V3V6V4", "gens": [7, 9, 4, 2, 3, 6, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0365835592051", "12:6,6": "-0.0023675372566"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V7V4V2V3V6V4", "gens": [9, 7, 4, 2, 3, 6, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0365835592051", "12:6,6": "-0.0023675372566"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V4V2V3V6V7V4", "gens": [9, 4, 2, 3, 6, 7, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0365835592051", "12:6,6": "-0.0023675372566"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V4V2V3V6V7V9V4", "gens": [4, 2, 3, 6, 7, 9, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0365835592051", "12:6,6": "-0.0023675372566"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V7V9V4V6V4V2V3", "gens": [7, 9, 4, 6, 4, 2, 3], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V9V4V6V4V2V3", "gens": [8, 9, 4, 6, 4, 2, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V7V4V6V4V2V3", "gens": [9, 7, 4, 6, 4, 2, 3], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0245239915983", "12:6,6": "-1.03820613625"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V4V6V4V2V3", "gens": [9, 8, 4, 6, 4, 2, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V4V6V7V4V2V3", "gens": [9, 4, 6, 7, 4, 2, 3], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V4V6V8V4V2V3", "gens": [9, 4, 6, 8, 4, 2, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V4V6V7V9V4V2V3", "gens": [4, 6, 7, 9, 4, 2, 3], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0359503877939", "12:6,6": "-1.03608775531"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V4V6V8V9V4V2V3", "gens": [4, 6, 8, 9, 4, 2, 3], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V5V3V1V2V6", "gens": [7, 9, 5, 3, 1, 2, 6], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V7V5V3V1V2V6", "gens": [9, 7, 5, 3, 1, 2, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V5V3V1V2V6", "gens": [9, 8, 5, 3, 1, 2, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V8V5V7V3V1V2V6", "gens": [8, 5, 7, 3, 1, 2, 6], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0962475117155"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V5V3V1V2V6V7", "gens": [9, 5, 3, 1, 2, 6, 7], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V5V3V1V2V6V8", "gens": [9, 5, 3, 1, 2, 6, 8], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V5V7V3V1V2V6V8", "gens": [5, 7, 3, 1, 2, 6, 8], "pass_q0": false, "fails_q0": {"9:5,4": "-0.0581489795454", "11:9,2": "-0.119599823251"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V5V3V1V2V6V7V9", "gens": [5, 3, 1, 2, 6, 7, 9], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V5V3V2V6V8V6", "gens": [9, 5, 3, 2, 6, 8, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V5V3V2V6V8V8V6", "gens": [5, 3, 2, 6, 8, 8, 6], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V5V3V2V6V8V9V6", "gens": [5, 3, 2, 6, 8, 9, 6], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V8V5V5V4V3V2", "gens": [8, 8, 5, 5, 4, 3, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V8V9V5V5V4V3V2", "gens": [8, 9, 5, 5, 4, 3, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V5V5V4V3V2", "gens": [9, 8, 5, 5, 4, 3, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V7V9V6V4V2V3V4", "gens": [7, 9, 6, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0110851354448", "12:6,6": "-1.022823314"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V9V6V4V2V3V4", "gens": [8, 9, 6, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"10:6,4": "-0.0858170182737", "10:5,5": "-0.064472076932", "11:6,5": "-0.167287257049", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V7V6V4V2V3V4", "gens": [9, 7, 6, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"12:7,5": "-0.0110851354448", "12:6,6": "-1.022823314"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V8V6V4V2V3V4", "gens": [9, 8, 6, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"11:6,5": "-0.130935275477", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V6V7V4V2V3V4", "gens": [9, 6, 7, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"12:6,6": "-0.979624973951"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V9V6V8V4V2V3V4", "gens": [9, 6, 8, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"11:6,5": "-0.130935275477", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V6V7V9V4V2V3V4", "gens": [6, 7, 9, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"12:6,6": "-0.979624973951"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V6V8V9V4V2V3V4", "gens": [6, 8, 9, 4, 2, 3, 4], "pass_q0": false, "fails_q0": {"10:6,4": "-0.0858170182737", "10:5,5": "-0.064472076932", "11:6,5": "-0.167287257049", "12:6,6": "-0.0149437254947"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V8V7V6V5V3V1V2", "gens": [8, 7, 6, 5, 3, 1, 2], "pass_q0": false, "fails_q0": {"11:9,2": "-0.102148491339"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V8V6V5V3V1V2", "gens": [9, 8, 6, 5, 3, 1, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V7V6V8V5V3V1V2", "gens": [7, 6, 8, 5, 3, 1, 2], "pass_q0": false, "fails_q0": {"9:5,4": "-0.0487791933562", "11:9,2": "-0.106874244063"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V6V7V5V3V1V2", "gens": [9, 6, 7, 5, 3, 1, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V6V8V5V3V1V2", "gens": [9, 6, 8, 5, 3, 1, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [3, 3, 2, 2]}
+{"word": "V6V7V9V5V3V1V2", "gens": [6, 7, 9, 5, 3, 1, 2], "pass_q0": false, "fails_q0": {"10:5,5": "-0.0216715324056"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V6V8V5V7V3V1V2", "gens": [6, 8, 5, 7, 3, 1, 2], "pass_q0": false, "fails_q0": {"11:9,2": "-0.0962475117155"}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V9V6V8V6V5V3V2", "gens": [9, 6, 8, 6, 5, 3, 2], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
+{"word": "V6V8V8V6V5V3V2", "gens": [6, 8, 8, 6, 5, 3, 2], "pass_q0": true, "fails_q0": {}, "merges": 6, "A": 4, "cycle_type": [4, 3, 2]}
+{"word": "V6V8V9V6V5V3V2", "gens": [6, 8, 9, 6, 5, 3, 2], "pass_q0": false, "fails_q0": {"12:6,6": "-0.168311930036"}, "merges": 6, "A": 4, "cycle_type": [4, 2, 2, 2]}
