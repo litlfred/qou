@@ -225,6 +225,15 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Quantum integers at a root of unity",
+      label: "sec:quantum-integers-root-of-unity",
+      blocks: [
+        "quantum-integer-steinberg-factorisation",
+        "uqsl2-roots-of-unity-sources",
+      ],
+    }),
+
     // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
     section({
       title: "Closed braids in the solid torus",
