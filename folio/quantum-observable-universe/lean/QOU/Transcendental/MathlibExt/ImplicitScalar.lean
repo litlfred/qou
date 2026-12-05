@@ -70,7 +70,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. This is one hypot
 of the envelope step, not the envelope step, and certainly not the sum rule.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Filter Topology
 
@@ -208,4 +208,4 @@ theorem exists_sqrt_branch :
   have : -(F' (1, 0)) / F' (0, 1) = 1 / 2 := by simp [hF']
   rwa [this] at hgd
 
-end QOU.MathlibExt
+end MathlibExt

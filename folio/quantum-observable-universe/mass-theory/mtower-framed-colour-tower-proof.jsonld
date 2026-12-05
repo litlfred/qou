@@ -12,7 +12,7 @@
   ],
   "label": "prf:mtower-framed-colour-tower",
   "kind": "proof",
-  "title": "Proof of the ribbon bond lemma at colour one",
+  "title": "Proof of the ribbon bond lemma at every colour",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower"
   ],

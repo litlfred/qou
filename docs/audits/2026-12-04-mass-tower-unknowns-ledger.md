@@ -42,16 +42,16 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 
 | Id | Unknown | State | Owner thread |
 |---|---|---|---|
-| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z); open: whether u = q(q+1)/(q⁴+1) is kept or truncated to 1 | Explore where electron mass comes from |
+| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
 | U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |
 | U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
-| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open | this thread |
+| U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
 | U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
-| U-rb | Ribbon bond lemma at colour k ≥ 2 | open | this thread |
+| U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
 | U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
 
@@ -348,3 +348,471 @@ unbinds the deuteron, driven entirely by high colours. **Verdict: the bar dagger
 structurally but fails the binding sign; N23 stays a named choice.** The remaining route is
 the Elrifai–Morton super summit set average (finite, conjugation-invariant, keeps the herm
 dagger and Cauchy–Schwarz). No card: nothing to adopt.
+
+## N23 route 2: the super summit set (Elrifai–Morton)
+
+Literature first. Garside (*The braid group and other groups*, Quart. J. Math. 20, 1969)
+gives the left normal form Δ^p A₁⋯A_r; Elrifai–Morton (*Algorithms for positive braids*,
+Quart. J. Math. 45, 1994) define the super summit set SSS(W), the finite set of conjugates of
+minimal canonical length, reach it by cycling and decycling, and show it is connected under
+conjugation by simple elements. Franco–González-Meneses (*Conjugacy problem for braid groups
+and Garside groups*, J. Algebra 266, 2003) give the minimal-simple-element closure; Gebhardt
+(*A new approach to the conjugacy problem in Garside groups*, J. Algebra 292, 2005) the ultra
+summit set USS ⊆ SSS; Gebhardt–González-Meneses (*Cyclic sliding*, J. Symb. Comp. 45, 2010)
+the sliding-circuit set SC ⊆ USS. SSS(W) depends only on the conjugacy class, so any
+function averaged over it is a class invariant. Word reversal is an anti-automorphism of Bₙ,
+so the herm chart is a function of the braid element (not of the word spelling); only
+conjugation moves it.
+
+Code: `computations/probes/meson_electron/garside_sss.py` (exact: normal form, cycling,
+decycling, SSS by BFS over all n! simple conjugators; every representative checked against
+the Burau matrix at t = 3/7 and against the traces of its first n powers) and
+`n23_sss_probe.py` (fusion engine at q₀, herm chart on each SSS representative).
+
+Scope: only the G cell is made of braid letters. The P-cell words (p, n) contain the letter
+s − h/2, which is a Hecke-algebra element, not a braid, so the SSS route does not apply to
+them. The scored ruled-trace row uses cell G.
+
+| piece | strands | production word in SSS? | SSS = USS = SC size | herm M over SSS (K = 6) |
+|---|---|---|---|---|
+| G = (σ₀σ₁⁻¹)³ | 3 | yes (inf −3, sup 3) | 4 | −0.755203 on all 4 (= production) |
+| bond.G | 4 | no (production has inf −4, sup 4; SSS has inf −3, sup 3) | 12 | three values, 4 each: −0.940196, −0.987720, −0.993106; production −0.916087 |
+
+At K = 6: b(G) = +0.16088 (production) against +0.21847 (SSS average). At K = 7 and K = 8 the bond term is unchanged to 7 digits (0.1608838 production, 0.2184712 SSS; the high colours cancel between G and bond.G), so b(G) has converged; the earlier K = 20 production value is 0.1609. A K = 20 SSS run did not finish in 30 minutes and was stopped; it is not needed for the verdict. Output: `computations/probes/meson_electron/n23_sss_probe.K8.out.txt`.
+
+**Verdict (shadow, nothing scored).** The SSS average is conjugation-invariant, keeps the herm
+dagger and Cauchy–Schwarz (every x_k ≤ 1), and keeps the G cell bound, raising b(G) by about a
+third. It does **not** close N23 outright: the herm chart is not constant on SSS(bond.G) (three
+values, and SSS = USS = SC here, so no smaller canonical set picks one), so the route replaces
+"fixed presentation" by "uniform weight on the super summit set". That is still a named choice,
+but a canonical one (the counting measure on a class invariant) rather than a word. Adopting it
+changes the production chart, so it is the owner's call.
+
+**Ruled (owner card, 2026-12-04 18:02Z, `cmsg_01CLiYvjTLE97k3bqmy2GDQMDM8ADhN3cLwKs5TQdWwyFS`): "Keep N23, record SSS as backup".** N23 stays as it is; the SSS average is the documented conjugation-invariant backup. Production unchanged; ledger stays at 18.
+
+## N24/N25: the sign pair
+
+Corpus first. F12e (`docs/audits/2026-12-01-mtower-f12e-stokes-orientation-s2.md`) shows by the
+Jacobi triple product that the orientation x ↦ 1/x acts as f ↦ Θ − f with Θ ≥ 0 a Gaussian
+term, so modulo Θ the orientation N25 is the overall sign of f, the same kind of bit as N24.
+The product of the two signs is the sign of every binding at once, and that sign is the
+owner's stretch ruling (2026-12-01 ~00:24Z, `owner-rulings.md` row 492; Lean
+`TowerRatioSign.lean`). Nothing derived in the corpus fixes it, and fixing it from the
+measured sign of the deuteron binding would be a fit. **Result: no narrowing.** The pair stays
+grouped; its content is one sign bit (the stretch ruling) plus one Θ bit (whether the Gaussian
+term enters, which decides boundedness). Merging the rows would relabel, not remove, a choice.
+
+### Three forms of the SSS average (owner: "probe the averaging... with divided powers?")
+
+`computations/probes/meson_electron/n23_sss_average_forms_probe.py`, K = 6, output `n23_sss_average_forms_probe.K6.out.txt`.
+f has the divided-power expansion f(x) = Σ (−1)^{n−1} xⁿ/(n[n]_q), so the mean of the mass, E f(x),
+uses all moments of the fidelity, and f(E x) uses only the first. The gap between them is the
+cumulant correction (κ₂, κ₃, … through the moment–cumulant relation in divided powers).
+
+| form | b(G) |
+|---|---|
+| production (fixed words) | 0.16088 |
+| (a) mean of the mass over SSS (recorded backup) | 0.21847 |
+| (b) mean of the fidelity x_k over SSS, then f | 0.21835 |
+| (c) Hecke class sum W̄ = (1/N)Σ y; J_k(W̄) = J_k(W) since J_k is a trace | 0.15886 |
+
+(a) − (b) = 1.2·10⁻⁴: the higher cumulants hardly matter, so the weighting question collapses
+to the first moment. (c) is a different object: it averages the words coherently, so the cross terms
+J_k(y†z), y ≠ z, enter. It moves even the G piece, where all four SSS words give the same chart,
+and it lands within 1.3% of production. (c) also extends to the P-cell words, which are already Hecke
+combinations. Shadow only; N23 stays (owner card 18:02Z).
+
+## N23 route 3: the observable as the conjugation average (centre projection)
+
+Owner idea (18:06Z): the observable is potentially many states, and what we see is the average
+over the Hecke class. Made exact: at colour k the word acts on V_k^{⊗n} = ⊕_J V_J ⊗ M_J, and
+averaging over conjugation projects onto the centre of the centraliser algebra. The projection is
+the trace-preserving conditional expectation (unique given the Markov trace; Jones, *Index for
+subfactors*, Invent. Math. 72, 1983; Goodman–de la Harpe–Jones, *Coxeter graphs and towers of
+algebras*, 1989, Ch. 2):
+
+E_Z(W) = ⊕_J (t_J/d_J)·1_{M_J}, t_J = tr_{M_J} ρ(W), d_J = dim M_J,
+
+so E_Z(yWy⁻¹) = E_Z(W) for every braid y. The chart becomes
+
+x_k^Z = J_k(W)² / ([k+1]ⁿ Σ_J [J+1] t_J²/d_J),
+
+a conjugacy invariant with no presentation and no weight choice. Cross terms inside each M_J
+(interference between paths) are averaged out, and only the channel-resolved traces t_J remain.
+Cauchy–Schwarz over channels (Σ_J [J+1] d_J = [k+1]ⁿ) gives x^Z ≤ 1, and x^Z ≥ x^herm(W) because
+‖W_J‖²_F ≥ t_J²/d_J. Both inequalities are asserted in the probe at every (piece, k). The finite SSS
+class sum (route 2(c), 0.1589) lies between production and this limit.
+
+Probe `computations/probes/meson_electron/n23_centre_projection_probe.py` (fusion engine, q₀,
+per-channel traces cross-checked against J_hecke). Output `n23_centre_projection_probe.K8.out.txt`.
+
+| bond term | production (herm, fixed words) | centre projection |
+|---|---|---|
+| b(G), K = 6 / 8 | 0.16088 / 0.16088 | 0.11513 / 0.11509 |
+| b(p), K = 8 | +0.0201 | −0.1995 |
+| b(n), K = 8 | −0.0025 | −0.1257 |
+
+On the scored G cell every binding is (A−1)·b(G), so the centre chart rescales all G-cell bindings
+by 0.7154 and leaves every ratio unchanged (the deuteron in U-1 goes 0.731 → 0.523 MeV). The P cell
+(typed p/n words, not scored) unbinds in the centre chart. Compute: the numerator needs only the
+channel traces of W, not the doubled word W†W.
+
+Conditional-promotion check (owner rule, 2026-12-04 11:45/11:46): compute improves (half the word,
+no doubled trace); more faithful (a conjugacy invariant of the braid class, realising the
+class-average reading of the observable); errors on the same scale for the scored row (a common
+factor 0.715). It qualifies as a candidate. Adopting it replaces the production chart (core
+definition), so it is the owner's own tap. If adopted, N23 is retired as derived and the ratchet
+goes 18 → 17.
+
+### Adopted: the conjugation average in production (owner, ~18:06–18:09Z)
+
+Owner, verbatim: *"update this way, especially if fixes compute.   fits in with phislopcial
+ramblings..."* (msg `cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC`; ruling row in
+`owner-rulings.md`). This supersedes the 18:02Z card "Keep N23, record SSS as backup".
+
+- **Operation**: E_Z, the trace-preserving conditional expectation onto the centre of the colour-k
+  centraliser algebra. Lean `QOU/MassTheory/CentreAveraging.lean` (Mathlib, sorry-free):
+  `avg_conj` (conjugation-invariant), `avg_idem`, `trace_avg`, `avg_central` (central elements, hence
+  any series in the twist, pass through), `channel_cauchy_schwarz` (x ≤ 1).
+- **Prior art**: Umegaki (1954) conditional expectations; Pimsner–Popa (*Entropy and index for
+  subfactors*, Ann. Sci. ÉNS 19, 1986); Jones (1983), Goodman–de la Harpe–Jones (1989). The Markov
+  trace is τ = (centre state with weights [J+1]) ∘ E_Z, so the trace alone is not the operation.
+  The colour mixing Σ_k τ(P_k) plays the role of the Kirby colour Ω = Σ dᵢVᵢ (Reshetikhin–Turaev).
+- **Compute**: the numerator needs the channel traces of W only, not the doubled word W†W. At
+  k = 8, 10 on the 4-strand bond pieces the new numerator costs about one J_k(W) (0.24–1.41 s)
+  against 0.47–2.73 s for the herm pair. K = 20 production: 170 s on 4 processes.
+- **Register**: N23 retired as derived; 21 → 20 active; ratchet baseline lowered.
+- **Before → after (K = 20, unit U-1)**: G cell, the scored ruled-trace row. Every G binding scales by
+  0.7136 and the ratios are unchanged (2, 2, 3): ²H 0.731 → 0.522 MeV, ³H/³He 1.462 → 1.044,
+  ⁴He 2.194 → 1.565, ¹²C 8.04 → 5.74. The P cell (typed p/n words, unscored) was near zero and now
+  anti-binds: ²H −0.010 → −0.555, ⁴He +0.076 → −1.971 MeV. The P-cell sign is a flag for the coupler
+  work, not a reason to revert (no choosing by miss). **Explained (M1, 2026-12-04):** 1/x^Z = 1 + χ² of the
+  word's channel distribution from Plancherel, and an idle strand can only lower χ² (data processing), so
+  reading the nucleon on fewer strands than the bond costs D ≥ 0 (zero in herm). The P-cell bond letters
+  bind (K = 12: p +0.366, n +0.521); D (0.556, 0.644) is the whole anti-binding.
+  See `2026-12-04-m1-centre-chart-fusion-loss.md`.
+- **Backup**: `QOU_MTOWER_CHART=herm` reproduces the former chart.
+
+## M5 pass (2026-12-04, evening): the averaging check and the remaining rows
+
+Thread "Derive the remaining mass-tower named choices" (sibling M5, bean qou-nt06). Lean:
+`QOU/MassTheory/CentreAveragingRing.lean` (Mathlib, sorry-free, checked with Lean 4.24.0).
+
+### Is E_Z divided-power friendly? (owner averaging ruling, 2026-12-04 ~18:08Z)
+
+Divided powers live over a commutative ring R where integers need not be invertible. On one
+channel block M_J of dimension d_J the answer is exact:
+
+- `tracial_eq_smul_trace`: every R-linear functional φ with φ(AB) = φ(BA) is φ(E₁₁)·tr. So a
+  conjugation average has no freedom beyond one scalar per block.
+- `isUnit_card_of_tracial_state`: if moreover φ(1) = 1, then d_J is a unit of R. So the
+  normalised average E_Z exists on a block **iff** d_J is invertible in R. On the production
+  ring (char 0) it is; over ℤ[q^±1] it is not, for any block with d_J > 1.
+- `CentreAveraging.lean` is now stated over R with an inverse of d_J supplied (`avg_conj`,
+  `avg_one`, `trace_avg`, `avg_idem`), and `channel_cauchy_schwarz` is the division-free weighted
+  form (Σ a u)² ≤ (Σ a)(Σ a u²) over an ordered commutative ring (strangler-clean).
+- `avg_central`: central elements pass through E_Z, so every divided power γₘ(z) of the
+  twist that exists in R does too. This is the divided-power compatibility the ruling asks for;
+  it needs no extra condition.
+- `chart_cleared`: multiplying by Π d turns Σ w t²/d into Σᵢ wᵢ tᵢ² Π_{j≠i} d_j, so the chart
+  x^Z = (Σ w t)² / (Σ w d · Σ w t²/d) is N/D with N, D ring expressions in w, t, d. So the chart (the only place E_Z enters compute) is defined over
+  R[1/D] for one element D, without inverting the block dimensions one by one.
+
+Result: E_Z is divided-power friendly in the sense that matters (it commutes with every divided
+power of the twist, and the chart needs one localisation, at D). The normalisation 1/d_J is
+not divided-power: it is a plain integer denominator, unavoidable for a normalised average
+(uniqueness lemma). The Hecke class sum without normalisation (route 2(c)) is integral but is a
+different object (it keeps cross terms).
+
+Compute paths: the chart R̂_k is computed only in `computations/mtower_colour_fidelity.py`
+(through `mtower_fusion_engine.py`); with this PR its default is the centre chart. Every other
+mass compute reads the Markov trace τ = (centre state with weights [J+1]) ∘ E_Z, which is
+unchanged by E_Z. So every compute path uses E_Z.
+
+### N13: the trace property is now forced; only Markov compatibility remains
+
+With the observable read through E_Z (owner ruling above), the mass functional is conjugation
+invariant by construction. By `tracial_eq_smul_trace` it is then a state on the centre: one
+weight c_J per block. What N13 still fixes is the weights c_J ∝ [J+1], i.e. compatibility with
+the inclusion TL_n ⊂ TL_{n+1} (Markov property; then z = q³/(q²+1) is forced by
+prop:markov-trace-frobenius-selection). Proposal: reword N13 as "the centre state is Markov
+(compatible with the tower)". This narrows N13; it does not retire it. Owner's tap.
+
+### N25: the domain question is closed by Cauchy–Schwarz
+
+On the centre chart, x_k = 1/R̂_k = cos²θ_k, the squared cosine between the channel vectors
+(√(w_J d_J)) and (√(w_J/d_J) t_J) (`CentreAveraging.channel_cauchy_schwarz`). So 0 < x_k ≤ 1
+always, and x_k = 1 exactly when E_Z(W) is a scalar. The orientation 1/R̂_k is therefore the
+unique one whose fugacity is a fidelity in (0,1]; the other orientation gives R̂_k ≥ 1. What
+remains of N25 is the F12e content: modulo the Gaussian term Θ, the orientation is an overall
+sign of f, and that sign times N24 is the stretch ruling. Proposal: reword N25 as "the slot
+fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]". Narrowing, not retirement. Owner's tap.
+
+### N20: its stated reason does not bite on the chart's range (flag)
+
+N20 selects the exclusion statistic because its slot product is positive for every positive
+fugacity, while the bosonic product Π(1 − x q^{−(2m+1)})⁻¹ has poles at x = q^{2m+1}. Since
+x_k ≤ 1 and p = q⁻¹ < 1 on the centre chart, `boson_slot_factor_pos` shows the bosonic factors are positive
+on every fugacity the chart produces. So positivity on the realised range does not select
+exclusion; N20 only bites for fugacities x ≥ q, which never occur. Item 11 (Molien measure,
+derived given N20) inherits this. No proposal yet: N20 needs another reason (or a no-go). Next
+lead: the q-difference equation of the slot (SlotDividedPower.lean) on the whole x-line, and
+whether the bosonic slot fails the divided-power expansion E(x) at x = −q.
+
+### N17, N18
+
+No narrowing in this pass. Leads kept: N17 from the K_0 additivity of the slot gas (each slot
+site a TL idempotent; is the slot functional a state on K_0 of the slot algebra?); N18 from
+E_Z on connected sums (E_Z of a #-sum word is the tensor of the pieces' averages on the
+channel decomposition, which would make the chart multiplicative and f additive only up to
+the slot nonlinearity).
+
+### Markov stabilisation on the centre chart (bean qou-jkyz): not fixed, and no longer universal
+
+Probe `computations/probes/mtower/m5_centre_stab_probe.py` (output `m5_centre_stab_probe.K3.out.txt`,
+q₀, k = 1..3). It evaluates R̂^Z_k on W and on W σ_n^{±1}. The stabilisation code was checked
+against the herm chart, which reproduces the known universal factor c₊ = 3.0051383 at k = 1
+(4.4977 at k = 2) for every word.
+
+| word | k | R̂^Z | stab₊ ratio | stab₋ ratio |
+|---|---|---|---|---|
+| σ₀² (Hopf, meson) | 1 | 1.0259 | 1.9288 | 3.0339 |
+| σ₀σ₁σ₀ (electron, also Hopf) | 1 | 1.9786 | 2.1595 | 3.3787 |
+| σ₀³ (trefoil) | 1 | 2.1388 | 2.2284 | 3.6907 |
+| G cell | 1 | 1.0000021 | 1.3440 | 1.7918 |
+
+Findings:
+- The centre chart is a conjugacy invariant, but not a Markov invariant: the stabilisation ratio
+  depends on the word, so unlike the herm chart it cannot be normalised by a universal c₊.
+- So the centre chart is not a link invariant: the meson σ₀² and the electron σ₀σ₁σ₀ close to
+  the same Hopf link and get R̂^Z_1 = 1.026 vs 1.979.
+- Production is unaffected: no production piece contains a stabilisation (witness note
+  `stabilisation`), and the scored G-cell numbers are unchanged. But the chart may only be called
+  a braid-class (conjugacy) invariant, never a link invariant.
+- qou-jkyz: first lead was a Markov-compatible average, E_Z composed with the tower conditional
+  expectation E_n : TL_{n+1} → TL_n (E_n(x σ_n) = z x for x ∈ TL_n, Jones 1983), so that a
+  stabilised word averages back to z times the original.
+- **Proved (Dec 5, duality-transfer thread, PR #11693, `QOU/Nuclear/SpectralDualityTransfer.lean`,
+  `markov_weights_eq_qdim`, comm ring, sorry-free).** Take a tower trace on the two-row quotients with
+  block weights t n m. Clebsch–Gordan tower consistency (t n (m+1) = t (n+1) (m+2) + t (n+1) m,
+  t n 0 = t (n+1) 1) plus Markov scaling t n m = sⁿ w m with s·[2] = 1 force w m = w 0·[m+1].
+  The Hecke dimensions f^λ run the recursion the other way (the multiplicity swap). So no chart whose
+  denominator uses f^λ-normalised block weights, E_Z included, is Markov-compatible, and the only
+  Markov-compatible weights are the quantum dimensions: the Markov trace itself. On that trace
+  the chart is x = 1. This proves the stabilisation negative above. It also closes the E_Z ∘ E_n lead
+  within the theorem's scope (charts built from a tower trace with block weights): anything that
+  lead produces is Markov-compatible, so it is the Markov trace and gives x = 1. qou-jkyz is
+  therefore a proved no-go, not an open gap. The adopted prime-piece rule (Carl's tap) stays the
+  way the chart is evaluated on links.
+
+### N20 lead: exclusion vs boson is one more sign of the same kind as N24 and N25
+
+Termwise, the bosonic slot functional is f_B(x) = −h Σ ln(1 − x q^{−(2m+1)}) = −f(−x), where
+f is the exclusion slot functional. So N20 is the choice of the involution x ↦ −x, f ↦ −f, the
+same kind of bit as N24 (f ↦ −f on the subtracted form) and, modulo the Gaussian term Θ of F12e,
+N25 (x ↦ 1/x acts as f ↦ Θ − f). Divided powers do not separate the two: exclusion gives
+E(x) = Σ xⁿ q^{−n²}/(q^{−2};q^{−2})_n, boson gives Σ xⁿ q^{−n}/(q^{−2};q^{−2})_n, and both are
+Euler q-exponentials (e_q · E_q = 1 up to x ↦ −x). What separates them is only that E is entire.
+So N20, N24, N25 are three generators acting on (x, f), and the binding sign (the stretch ruling)
+fixes one product of them. Next: find which products are already fixed by derived facts
+(x ∈ (0,1] by Cauchy–Schwarz on the centre chart; vacuum mass 0 by N18), to see how many bits
+are really free.
+
+**Applied (owner card 23:36Z, "Apply both rewordings")**: N13 and N25 reworded in `intro-named-choices.md` and `mtower-assumed-principles.md` (item 10); count unchanged.
+
+### Counting the free bits among N20, N24, N25 (M5, Dec 5 00:10Z)
+
+Facts used: x_k = 1/R̂_k ∈ (0,1] (Cauchy–Schwarz on the averaged chart); every variant of the
+scored form s·Σ w (g(·) − g(1)) vanishes on the vacuum, so N18's vacuum condition fixes none of
+the bits; f and f_B are both increasing, f(1/x) is decreasing.
+- **Sign.** The sign of every binding is s(N24) × (orientation sign of N25). N20 does not enter
+  it. The stretch ruling fixes this product: one bit, already ruled.
+- **Finiteness.** `boson_pole_ge_one` (Lean, CentreAveragingRing): the bosonic slot has poles at
+  fugacities x = q^{2m+1} ≥ 1. Evaluated at R̂_k ≥ 1 (the orientation N25 rejects) it meets them
+  (q₀^1 ≈ 1.11 is in the range of R̂); evaluated at x_k ≤ 1 it never does (`boson_slot_factor_pos`).
+  So the cell (boson, R̂) is excluded.
+- **Count.** 2 × 2 × 2 = 8 sign/statistic/orientation cells; finiteness removes 2; the stretch
+  ruling halves the rest: **3 admissible charts** remain, (exclusion, 1/R̂) [production],
+  (boson, 1/R̂) and (exclusion, R̂). Caveat on the sign: the register derives the stretch
+  criterion (former N22) *from* N24 and N25, so "N24 follows from N25 plus the stretch ruling" is
+  the same relation read backwards, and retiring N24 would only move the bit into a restored N22.
+  No count change. What is new is the finiteness exclusion: N20 and N25 together are a three-way
+  choice, not two independent bits, and N20 is free only in the fidelity orientation. Θ (F12e)
+  stays inside the (exclusion, R̂) cell.
+
+### N18 lead: the centre chart is not multiplicative under connected sum (M5, Dec 5 ~01:10Z)
+
+Probe `computations/probes/mtower/m5_connected_sum_probe.py` (output `.K3.out.txt`, q₀). For a
+braid connected sum W₁ # W₂ (one shared strand) it prints R̂(W₁#W₂)/(R̂(W₁)R̂(W₂)).
+
+| sum | k = 1 | k = 2 | k = 3 | herm chart |
+|---|---|---|---|---|
+| Hopf # trefoil | 0.7249 | 0.7549 | 0.8122 | 1 (all k) |
+| Hopf # Hopf | 0.9863 | 0.9446 | 0.9092 | 1 |
+| trefoil # figure-eight | 0.6999 | 0.6322 | 0.7054 | 1 |
+
+The herm chart is exactly multiplicative under # (so f applied to the whole word versus to the
+pieces differs only through the nonlinearity of f, as §2 says). The centre chart is strictly
+sub-multiplicative: a connected sum has a higher fidelity than its pieces. Consequences:
+- N18 (piece-locality) now carries more weight: without it, the centre chart would give two
+  unlinked-but-summed pieces a spurious *anti*-binding under the stretch criterion
+  (R̂(bound) < Π R̂(pieces)).
+- Lead for M1: the P-cell anti-binding under E_Z may be this effect, if the P-cell bound words
+  contain a #-decomposable part that the bond-piece split does not separate. Not checked yet.
+- Lead for N18 itself: the defect is a ratio of channel data. If it is a fixed function of
+  the pieces' channel distributions (π₁ ⋆ π₂ under fusion), N18 restated on E_Z data might be
+  derivable as "f acts on the fusion-convolved channel law".
+
+### Search for a multiplicative chart (owner, Dec 5 01:32–01:34Z: "we need one that is multiplicative, or at least search for one"; "divided powers… trace that has a version of the average… invariants on SU_q for subalgebras and sub-ideals"; "try a quantum Berry center")
+
+Three families tested at q₀ (probes in `computations/probes/mtower/`, outputs beside them):
+
+1. **Group averages over conjugation.** At generic q the image of B_n is dense in the unit group
+   of each block (Jones density), so the braid-conjugation average equals the average over all
+   units, which is E_Z (uniqueness, `CentreAveragingRing.tracial_eq_smul_trace`). E_Z is not
+   multiplicative (connected-sum probe above). So no conjugation-invariant *group* average is
+   multiplicative. The herm chart (no average) is exactly multiplicative but not conjugation
+   invariant.
+2. **Coloured-Jones monomials** (`m5_multiplicative_chart_probe.py`, `m5_monomial_search.py`).
+   Each Jt_j = J_j/[j+1] is a link invariant and multiplicative under #, so every Laurent monomial
+   Π Jt_j^{e_j} is a chart invariant under both Markov moves, conjugation and #, equal to 1 on the
+   unknot (checked: ratio exactly 1 on Hopf#trefoil, trefoil#fig-8; Hopf σ₀² = σ₀σ₁σ₀). But none
+   keeps the fidelity bound: e.g. R^top_k = Jt_{2k}/Jt_k² is 0.66 on Hopf and 1.12 on fig-8 at
+   k = 1, and a search over e_j ∈ [−2, 2], j = 1..4 finds **no** monomial with R ≥ 1 on nine
+   test links (Hopf±, trefoil±, fig-8, T(2,4), 5₁, G cell, P cell). So multiplicativity plus
+   link invariance costs the Cauchy–Schwarz bound x ≤ 1 (N25's domain).
+3. **Drinfeld-centre / braid-axis average** (`m5_axis_centre_probe.py`). The centre data t_J is
+   the annular (solid-torus) closure; pairing it with a meridian of colour a around the braid axis
+   gives G_a = Σ_J [(a+1)(J+1)] t_J, an invariant of closure ∪ axis. a = 0 is J_k (multiplicative,
+   Markov). For a ≥ 1 it is neither: #-ratio 1.01–1.16, stabilisation ratio 1.04–1.73 (k ≤ 2,
+   a ≤ 3). This also explains the stabilisation defect of E_Z: its data are solid-torus
+   invariants, and stabilisation is not a solid-torus move.
+
+Conclusion so far: among averages, multiplicativity under # comes only from the plain trace (a = 0)
+and what is built multiplicatively from it, and those lose x ≤ 1. Remaining routes: (i) E_Z on each
+prime piece of the canonical decomposition, extended multiplicatively (multiplicative by
+construction; uses N18); (ii) coideal (q-Onsager) subalgebras of U_q(sl₂), whose commutants are
+blob / type-B TL algebras with their own Markov traces (annular, Geck–Lambropoulou); (iii) monomial
+charts with the domain question of N25 reopened.
+4. **Barycentric (owner "quantum Berry center" = barycentric).** Take the channel law
+   π_J = [J+1] t_J / J_k(W) as barycentric coordinates on the simplex of channel idempotents, with
+   barycentre the Plancherel law μ_J = [J+1] d_J/[k+1]ⁿ. The centre chart is already a distance from
+   the barycentre: 1/x^Z = 1 + χ²(π‖μ). `m5_barycentric_probe.py` tests the Rényi family
+   (α = ½, 1 (= exp KL, the log / divided-power form), 2, 3): on Hopf # Hopf the #-ratio is
+   0.95–0.995, not 1; on most words π has negative entries (t_J < 0), so the log barycentre is
+   not even defined. The channel law is a signed measure, so barycentric divergences are the
+   wrong tool unless a positive law is found first.
+5. **Geometric barycentre of the spectrum (Fuglede–Kadison determinant).** Δ_τ(W) = exp τ(log|W|)
+   is the τ-weighted geometric mean of the spectrum, conjugation invariant and multiplicative for
+   *every* product, Δ(AB) = Δ(A)Δ(B) (Fuglede–Kadison 1952). But a conjugation-invariant
+   homomorphism from B_n to the positive reals factors through the abelianisation B_n → ℤ, so on
+   braid words Δ = Δ(σ)^{writhe}: only the writhe survives. Multiplicativity under all products is
+   too strong; the right requirement is multiplicativity under # only.
+
+So far the only #-multiplicative, conjugation-invariant charts found are the coloured-Jones
+monomials (family 2), which lose x ≤ 1, and E_Z applied per prime piece (route (i)), which is
+multiplicative by construction.
+
+Check for route (i): the production bound pieces are `bond(0) + shifted(Y, 1)` with
+bond(0) = (σ₀σ₁⁻¹)³ on strands 0–2 and Y on strands 1–3. The two parts share *two* strands
+(generator σ₁ occurs in both), so the bound word is not a visible braid connected sum, and the
+sub-multiplicativity of the centre chart under # does not act on it directly. Correction to the lead
+sent to M1: the P-cell anti-binding is not explained by a hidden # in the bound words, at least not
+a visible one. The nucleon words p, n, G are 3-strand closures (G is the Borromean rings, prime).
+So route (i) leaves production unchanged; it would only fix the rule for composite words.
+
+### Adopted (owner card 01:46Z): the averaged chart per prime piece; the others kept as backups
+
+Owner, card "Centre average per prime piece" (cmsg_01CLiYvjTLE97k3bqmy2GDQMH761WyzRSwihYQLVXuREn1),
+then *"Keep others as backup"* (01:46:35Z). Applied: `mass-tower-colour-fidelity.md` states
+R̂_k(L₁ # L₂) := R̂_k(L₁)R̂_k(L₂) on the canonical decomposition; Lean
+`CentreAveragingRing.primeLocalChart_mul`, `primeLocalChart_nil`, `one_le_primeLocalChart`
+(multiplicative, unknot 1, x ≤ 1 kept). Production pieces are prime: no number changes.
+Backups, in order: (1) herm chart, `QOU_MTOWER_CHART=herm`; (2) coloured-Jones monomials
+(exact link invariants, lose x ≤ 1); (3) coideal (q-Onsager) traces, untested; (4) SSS averages
+(route 2).
+
+### "Divided powers average" (owner 01:46:54Z): second divided-power moment, negative
+
+Under E_Z each block keeps only its first moment t_J/d_J. The next divided-power moment,
+E_Z(γ₂(W)) = tr(W_J²)/(2 d_J), gives the conjugation-invariant chart
+R^dp_k = [k+1]ⁿ J_k(W²)/J_k(W)² (`m5_dp_moment_chart_probe.py`). It equals R^Z on 2-strand words,
+fails x ≤ 1 on the G cell (R^dp_1 = 0.9971), is not Markov (stabilisation ratio 1.25–10.5) and not
+multiplicative (#-ratio 0.81–0.98). Negative; kept only as a record.
+
+### "q divided powers" (owner 01:47Z): the q-divided-power average
+
+The centre average divides block J by the integer d_J, which is not a divided-power denominator
+(`isUnit_card_of_tracial_state`). Its q-analogue, the balanced q-ballot number (q-hook formula; at
+k = 1, M_J is the two-row module (n−m, m), J = n − 2m),
+d_J(q) = [n]_q! [J+1]_q / ([m]_q! [n−m+1]_q!),
+has an inverse whose only denominators are q-factorials and q-integers, i.e. it lives in the
+q-divided-power ring. With the Cauchy–Schwarz normaliser Σ_J [J+1] d_J(q) in place of [2]ⁿ, the
+q-averaged chart keeps x ≤ 1 by construction and is conjugation invariant (it uses only the traces
+t_J). Probe `m5_q_divided_average_probe.py` (k = 1, q₀):
+
+| word | R^q | R^Z |
+|---|---|---|
+| Hopf σ₀² | 1.025851 | 1.025851 |
+| Hopf σ₀σ₁σ₀ | 1.983946 | 1.978614 |
+| trefoil | 2.138803 | 2.138803 |
+| fig-8 | 7.757415 | 7.743644 |
+| G cell | 1.0000174 | 1.0000021 |
+
+Near q₀ the q-average is the centre average to 3–4 digits. It inherits the same two defects
+(stabilisation ratio word-dependent, 1.35–2.23; #-ratio 0.71–0.99), so the prime-piece rule still
+applies to it. Next: (a) k ≥ 2 (q-weighted path counts on the fusion graph of V_k); (b) Lean the
+q-hook identity over a commutative ring so 1/d_J(q) is a ring element after inverting q-factorials;
+(c) a card on whether the q-average should replace E_Z's integer normaliser in production.
+
+### Which normaliser is derived (owner 01:55Z: "need to derive, justify the correct one")
+
+Owner cards 01:52Z ("Yes, after Lean + k≥2") and 01:54Z ("Kostka–Foulkes, clear denominators"),
+then *"Others as backup"* and *"Need to derive justify correct one"*. Before wiring, the derivation:
+
+1. **Within a block the normaliser is forced to be the integer d_J.** The average is unital
+   (E(1) = 1) and conjugation invariant. Lean `CentreAveragingRing.tracial_state_eq`: a tracial
+   functional with φ(1) = 1 on a block of dimension d is φ = tr · d⁻¹. A normaliser d' ≠ d gives
+   φ(1) = d/d' ≠ 1. So the q-normaliser cannot sit inside a unital conjugation-invariant average.
+2. **Across blocks the weights are forced by N13.** N13 (owner 23:36Z) says the centre state is
+   Markov, so block J carries weight [J+1] (the quantum dimension of V_J), and the chart is
+   x = (Σ[J+1] t_J)² / (Σ[J+1] d_J · Σ[J+1] t_J²/d_J).
+3. **Where the q-hook does appear canonically:** the canonical symmetrising trace of the Hecke
+   algebra, τ_H(T_w) = δ_{w,1}, has block weights proportional to the generic degrees D_λ(q), and
+   at k = 1, λ = (n−m, m), D_λ(q) is exactly the q-hook product d_J(q) (balanced). So the q-ballot is
+   a block *weight* of a different trace (the Hecke trace instead of the Markov trace), not a
+   within-block normaliser. Using it would mean changing N13 (Markov → Hecke), a register change.
+   A within-block q-normaliser would instead need a KMS (twisted) state tr(D_J ·)/tr(D_J) on M_J,
+   which is not conjugation invariant (only under units commuting with D_J).
+4. **Divided-power friendliness without a q-normaliser.** `chart_cleared` shows the chart with the
+   integer d_J is N/D over R[1/D] for one element D, so no block dimension has to be inverted on its
+   own.
+
+Result: the derived normaliser is the integer d_J (with Markov weights). The Kostka–Foulkes and
+cable q-hook normalisers are implemented in `computations/qnormaliser.py` as backups
+(`QOU_MTOWER_QNORM=kf|hook`; default `int`), not wired into production. Lean for them: `qint_sub_eq`
+(q-hook = Gaussian difference up to q^m) and `ballot_hook` (d_J(1) = d_J at k = 1).
+
+### M5 for M1: a bounded Brunnian coupler share from the Markov state (Dec 5)
+
+M1 (#11613, `m1_brunnian_weight_probe.py`) found that the Markov expectation of the Brunnian coupler,
+ρ_k = τ(S β)/τ(S), is unbounded and changes sign at q₀ (³H: 0.72, −0.08, 5.6e3, …). It read this as
+the Markov state not being positive at real q₀. This section shows it is not that. The block weights
+[J+1] are positive at every real q > 0. In the path basis (`mtower_fusion_engine._ops`) and in the
+unitary-normalised trivalent basis (the q-6j route), every letter is a symmetric matrix (checked to
+1e-108 at k ≤ 3). So τ(Aᵀ B) is a positive inner product, and the transpose of a word is the
+reversed word. ρ_k only says that β is not a contraction at real q.
+
+The bounded share needs no new datum. It is the squared cosine
+s_k = τ(Sβ)² / (τ(SSᵀ) τ(βᵀβ)), and 0 ≤ s_k ≤ 1 is weighted Cauchy–Schwarz. The Lean is
+`QOU/MassTheory/CouplerShareCauchySchwarz.lean` (`weighted_cauchy_schwarz`, `share_num_sq_le`;
+ordered commutative ring, sorry-free). The symmetric-letter basis is a numerical input and is not
+proved in Lean. Probe: `computations/probes/mtower/m5_coupler_cs_share_probe.py`, which runs on top of
+#11613. K = 3 output:
+
+- ³H: s₁ = 4.06e-3, s₂ = 2.09e-9, s₃ = 5.26e-12
+- ³He: s₁ = 5.62e-3, s₂ = 1.32e-9, s₃ = 2.00e-10
+- No block has a negative norm entry.
+
+Nothing is wired and nothing is adopted. Whether u₃ should use s_k as its mixture weight is M1's
+call, and it needs Carl's tap if it changes a scored row. It must not be chosen by its miss.

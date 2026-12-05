@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "funk-neubauer2008-tridiagonal",
+  "type": "article",
+  "title": "Tridiagonal pairs and the q-tetrahedron algebra",
+  "author": [
+    {
+      "family": "Funk-Neubauer",
+      "given": "Darren"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0806.0901",
+  "note": "Referenced source (text withheld, fair use): library/funk-neubauer2008-tridiagonal/. Uploaded copy: 0806.0901v3.pdf."
+}

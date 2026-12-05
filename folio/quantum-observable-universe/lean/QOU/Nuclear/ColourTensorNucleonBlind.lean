@@ -43,6 +43,8 @@ No measured value enters; nothing is compared to data.
 -- Ref: [leitner2026] docs/audits/2026-11-28-np-coloured-invariant-survey.md
 -/
 
+noncomputable section
+
 namespace QOU.Nuclear.ColourTensorNucleonBlind
 
 open Matrix

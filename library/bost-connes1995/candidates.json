@@ -1,0 +1,83 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bost-connes1995",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "owner upload in the project thread (M_95_38.pdf, IHES preprint); published scan bostconnesscan.pdf",
+  "sha256": "18e88d71d310b1676ce839334efb42124f469481aa5aedaa13d364f6cc3e59c5"
+ },
+ "provenance": {
+  "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+  "authors": "Jean-Benoît Bost; Alain Connes",
+  "year": 1995
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 4
+ },
+ "candidates": [
+  {
+   "kind": "proposition",
+   "number": "8 (a)",
+   "name": "One prime is a Gibbs factor",
+   "statement": "For each prime p the Toeplitz factor carries a unique KMS_β state; its eigenvalue list is (1 − p^{−β}) p^{−jβ}, j ≥ 0.",
+   "lean": "QOU.MathlibExt.BostConnes.gibbsMoment_mul",
+   "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
+   "status": "formalised (moment identity, formal series in v = p^{−β})",
+   "claim_id": "bost-connes1995#proposition:8",
+   "lean_status": "stated",
+   "lean_named_hypothesis": "BostConnes.BostConnesProp8",
+   "lean_partial": [
+    "BostConnes.toeplitzKMS_monomial",
+    "BostConnes.toeplitzKMS_weight",
+    "BostConnes.gibbsMoment_mul"
+   ],
+   "lean_partial_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesHecke.lean"
+  },
+  {
+   "kind": "proposition",
+   "number": "18",
+   "name": "Presentation of the rational Hecke algebra",
+   "statement": "H_Q is presented by isometries μ_n and unitaries e(γ), γ ∈ Q/Z, with μ_nμ_m = μ_{nm}, μ_n*μ_n = 1, μ_nμ_m* = μ_m*μ_n for (n,m) = 1, e(γ)μ_n = μ_n e(nγ), and μ_n e(γ) μ_n* = (1/n) Σ_{nδ=γ} e(δ).",
+   "lean": "QOU.MathlibExt.BostConnes.rho_mul, QOU.MathlibExt.BostConnes.avgProj_mul_self",
+   "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
+   "status": "partial: relation (f) is multiplicative with unit the idempotent μ_nμ_n*; the presentation itself is not formalised",
+   "claim_id": "bost-connes1995#proposition:18",
+   "lean_status": "stated",
+   "lean_named_hypothesis": "BostConnes.BostConnesProp18",
+   "lean_partial": [
+    "BostConnes.rho_mul",
+    "BostConnes.avgProj_mul_self"
+   ],
+   "lean_partial_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesHecke.lean"
+  },
+  {
+   "kind": "theorem",
+   "number": "5 / 25",
+   "name": "Phase transition and Galois-indexed extreme states",
+   "statement": "For 0 < β ≤ 1 there is a unique KMS_β state; for β > 1 the extreme KMS_β states are indexed by embeddings Q^cycl → C, with partition function ζ(β); Gal(Q^cycl/Q) acts and the symmetry is broken.",
+   "lean": "QOU.MathlibExt.BostConnes.mapDomain_rho",
+   "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesCited.lean",
+   "status": "partial: only the algebraic Galois equivariance of relation (f); KMS classification is analytic and not formalised",
+   "claim_id": "bost-connes1995#theorem:5",
+   "lean_status": "stated",
+   "lean_named_hypothesis": "BostConnes.BostConnesThm5",
+   "lean_partial": [
+    "BostConnes.mapDomain_rho",
+    "BostConnes.mapDomain_avgProj"
+   ],
+   "lean_partial_file": "folio/quantum-observable-universe/lean/MathlibExt/BostConnesHecke.lean"
+  },
+  {
+   "kind": "corollary",
+   "number": "(via Prop. 18 (f))",
+   "name": "Polylog distribution relation at negative integers",
+   "statement": "Through a character of Q/Z, relation (f) is the orthogonality Σ_{a<N} ζ^{aj} = N·[N | j]; it gives Σ_{a=1}^{N−1} Li_{−k}(ζ^a) = (N^{k+1} − 1) ζ(−k).",
+   "lean": "QOU.Infra.NegativePolylog.distributionRelation",
+   "lean_file": "folio/quantum-observable-universe/lean/MathlibExt/NegativePolylogRational.lean",
+   "status": "formalised on main (via #11397); not a statement of the paper, a consequence of its relation (f); carries no Cited result link"
+  }
+ ]
+}

@@ -47,7 +47,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **`Λ(π − t) = −Λ(t)`.**  From `Λ(t) = Cl₂(2t)/2`, `2π`-periodicity and
 oddness of `Cl₂`: `Cl₂(2π − 2t) = Cl₂(−2t) = −Cl₂(2t)`. -/

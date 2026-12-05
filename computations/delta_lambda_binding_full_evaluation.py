@@ -13,6 +13,9 @@ Each factor:
   χ^λ(β_K)         — geometric (Hoefsmit + interface operator)
   m_e, q₀          — archimedean (CAL-1, CAL-2)
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json, time, math
 from pathlib import Path
@@ -25,7 +28,7 @@ set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
 m_e = mpf('0.51099895069')
-B_AME = {'D': 2.22452, 'T': 8.48180, '3He': AME_B_HE3_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
+B_AME = {'D': _NI.AME2020_B_H2_MEV_5DP, 'T': _NI.AME2020_B_H3_MEV_5DP, '3He': AME_B_HE3_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
 
 def n_stat(lam):
     return sum(i * lam[i] for i in range(len(lam)))

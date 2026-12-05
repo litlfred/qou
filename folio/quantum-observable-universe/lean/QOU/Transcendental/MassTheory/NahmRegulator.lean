@@ -28,22 +28,43 @@ cut of `Cl₂(π/3)` and is not stated in this file. No empirical value appears.
 -/
 
 namespace QOU.Archimedean.NahmRegulator
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open Complex QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TwistKnotNahm
 open QOU.Archimedean.FiveTermProof QOU.MathlibExt
 
 noncomputable section
 
+/-- Over `ℂ` the ring-form generator (`z`, `1 − z` units) is the field generator. -/
+theorem gen_complex_eq (z : ℂ) : PreArchimedeanBloch.gen z = BlochGroupComplex.gen z := by
+  rw [gen_eq_of_isField (Field.toIsField ℂ), BlochGroupComplex.gen]
+
+/-- Over `ℂ` the ring-form five-term combination is the field one. -/
+theorem fiveRel_complex_eq (x y : ℂ) :
+    PreArchimedeanBloch.fiveRel x y = BlochGroupComplex.fiveRel x y := by
+  simp only [PreArchimedeanBloch.fiveRel, BlochGroupComplex.fiveRel, gen_complex_eq,
+    Ring.inverse_eq_inv', div_eq_mul_inv]
+
 /-- The generic pre-Bloch group at `ℂ` is the one the regulator is defined on. -/
 theorem pentagonSubgroup_complex_eq :
-    PreArchimedeanBloch.pentagonSubgroup ℂ = BlochGroupComplex.pentagonSubgroup := rfl
+    PreArchimedeanBloch.pentagonSubgroup ℂ = BlochGroupComplex.pentagonSubgroup := by
+  unfold PreArchimedeanBloch.pentagonSubgroup BlochGroupComplex.pentagonSubgroup
+    BlochGroupComplex.fiveRelSet
+  congr 1
+  ext r
+  simp only [Set.mem_setOf_eq, admissible_iff_of_isField (Field.toIsField ℂ),
+    BlochGroupComplex.Admissible, fiveRel_complex_eq]
 
 /-- **The Bloch–Wigner regulator** on the generic `P(ℂ)`. -/
-def regulator : PreBloch ℂ →+ ℝ := BlochGroupComplex.blochWignerRegulator
+def regulator : PreBloch ℂ →+ ℝ :=
+  BlochGroupComplex.blochWignerRegulator.comp
+    (QuotientAddGroup.quotientAddEquivOfEq pentagonSubgroup_complex_eq).toAddMonoidHom
 
 theorem regulator_mk_gen {z : ℂ} (h0 : z ≠ 0) (h1 : z ≠ 1) :
-    regulator (QuotientAddGroup.mk (PreArchimedeanBloch.gen z)) = blochD z :=
-  BlochGroupComplex.blochWignerRegulator_mk_gen h0 h1
+    regulator (QuotientAddGroup.mk (PreArchimedeanBloch.gen z)) = blochD z := by
+  rw [regulator, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
+    QuotientAddGroup.quotientAddEquivOfEq_mk, gen_complex_eq]
+  exact BlochGroupComplex.blochWignerRegulator_mk_gen h0 h1
 
 /-- `e^{iπ/3}` is a root of `ζ² − ζ + 1`, the 4₁ Nahm equation. -/
 theorem zeta6_phi6 : exp ((Real.pi / 3 : ℝ) * I) ^ 2 - exp ((Real.pi / 3 : ℝ) * I) + 1 = 0 := by

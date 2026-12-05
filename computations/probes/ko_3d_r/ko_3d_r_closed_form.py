@@ -142,6 +142,8 @@ def main():
     res["C4_tetrahedron_equation"] = c4; res["C4_vectors_checked"] = n_vec; res["C4_total_occupation_max"] = NMAX
     res["example_R_111_111"] = str(R(1, 1, 1, 1, 1, 1).P) + f" * q^{R(1,1,1,1,1,1).s}"
     res["seconds"] = round(time.time() - t0, 1)
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "exact Laurent polynomials in q and the q = 0 limit; never evaluates at the aether modulus q0"
     print(json.dumps(res, indent=1))
     Path(__file__).with_suffix(".witness.json").write_text(json.dumps(res, indent=1) + "\n")
 
