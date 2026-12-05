@@ -241,7 +241,12 @@ Blocked on user. _(thread to update)_
 - **Updated:** 2026-12-04T15:15Z
 
 ### Visualize tetrahedra folding and Bring's surface — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSFwtcp52PGJnsXYToojYqq
-Blocked on user. _(thread to update)_
+- **Purpose:** interactive visualizer of tetrahedra folding, the FCC q-tetrahedra tower, Hecke/GS rewrites as graph reroutings, link/unlink and torus knots, and where folds land (exceptional divisor / Bring's surface). Issue litlfred/qou#11034.
+- **Status:** design only. Mockups + design.md in /mnt/project-files/tetra-fold-visualizer/. Finding: `def:exceptional-divisor` makes the divisor a P¹; `rem:brings-smoothness` puts a P¹ divisor at each Bring branch point; no block says Bring's surface itself is the divisor (drawn as mockup). Owner 2026-12-03 16:53Z: visualizers linked from the landing page only, not in the paper (no simulator() block, no panel embed). Sibling #11073 (fold-steps on Tait graph tower) to become a mode of this page. Dispersion table to read: /mnt/project-files/dispersion-audit/braid-operation-dispersion.json.
+- **Open PRs:** none. **Branch:** claude/project-thread-is5qm6 (no commits). **Beans:** none yet.
+- **Waiting on user:** two cards in this thread: (1) layout — recommended six scenes + play-all storyboard; (2) Bring reading — recommended both side by side (corpus P¹ divisors derived, Bring-as-divisor tagged mockup).
+- **Next step:** after picks, build standalone simulators/tetra_fold_network.html (three.js), landing-page link, open PR (math repo: ask first).
+- **Updated:** 2026-12-05T01:03Z
 
 ### Derive the n–p break — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuX7oWMfvV5AhowqEXKrG7Kw
 - **Purpose:** derive the neutron–proton mass break (no empirical inputs in proofs).
