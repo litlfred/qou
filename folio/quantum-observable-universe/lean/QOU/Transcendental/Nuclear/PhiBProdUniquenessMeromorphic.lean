@@ -85,7 +85,7 @@ theorem phiBProd_uniqueUpToScalar_of_meromorphic {t : ℝ} (ht : 0 < t) {Φ₁ :
       rw [hS0def, hbad0]; ext z
       simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_union, not_or, ne_eq]
       tauto
-    rw [heq]; exact QOU.Common.dense_compl_of_countable hcnt
+    rw [heq]; exact PeriodicDense.dense_compl_of_countable hcnt
   have hdenseS₁ : Dense S₁ := by
     set bad₁ : Set ℂ := {z : ℂ | (1 : ℂ) + Complex.exp (2 * (Real.pi : ℂ) * (z + I / (2 * b)) / b) = 0}
         ∪ {z : ℂ | phiBProd b z = 0} ∪ {z : ℂ | phiBProd b (z + I / b) = 0} with hbad1
@@ -97,7 +97,7 @@ theorem phiBProd_uniqueUpToScalar_of_meromorphic {t : ℝ} (ht : 0 < t) {Φ₁ :
       rw [hS1def, hbad1]; ext z
       simp only [Set.mem_setOf_eq, Set.mem_compl_iff, Set.mem_union, not_or, ne_eq]
       tauto
-    rw [heq]; exact QOU.Common.dense_compl_of_countable hcnt
+    rw [heq]; exact PeriodicDense.dense_compl_of_countable hcnt
   refine PhiBProdUniquenessFinal.phiBProd_uniqueUpToScalar_of_stripGrowth ht
     (fun z hz => hr_ratio_of_continuous b z hβ hmer (hcont z hz) hz)
     hdenseS₀ hdenseS₁ (fun z hz => hz) (fun z hz => hz)

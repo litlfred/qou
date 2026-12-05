@@ -1,0 +1,145 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T10:14:49.146686+00:00",
+  "commitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "assertions": [
+    {
+      "name": "prediction_P22",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D14"
+    },
+    {
+      "name": "prediction_P23",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D14"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 5,
+  "computation": "shell-coulomb-attribution-depth-and-deformation",
+  "scriptFile": "depth_and_deformation_probe.py",
+  "scriptHash": "a08c8ce49c03",
+  "scriptCommitSha": "59971a2e28df0ea56d91ae110eb0470b2bbdc9df",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/depth_and_deformation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/depth_and_deformation_probe.py"
+  },
+  "description": "D14: depth rule (E_F vs E_F + S_bar) and near-closed / mid-shell split of the D12a shell energy on the radial and F1 baselines; nothing wired.",
+  "data": {
+    "D14a_depth_EF_plus_Sbar": {
+      "dE_magic_A208_hw": {
+        "28": "-0.134115475807",
+        "40": "0.0868180621837",
+        "50": "-0.561515984632",
+        "82": "-1.06225185261",
+        "126": "-0.964421338568"
+      },
+      "radial": {
+        "rms_heavy_before": "10.308488765",
+        "rms_heavy_after": "10.2464072483",
+        "rms_light_before": "9.57493288016",
+        "rms_light_after": "9.54926088964",
+        "dB_Pb208": "10.1615703961",
+        "rt_Pb208": "-20.6095660668",
+        "magic_underbinding": "-0.00311229538264",
+        "magic_underbinding_after": "3.54100155224",
+        "s_star_heavy_DIAGNOSTIC": "0.529013815473"
+      },
+      "F1": {
+        "rms_heavy_before": "12.6849619492",
+        "rms_heavy_after": "14.8121065862",
+        "rms_light_before": "9.36818058677",
+        "rms_light_after": "9.26299943224",
+        "dB_Pb208": "10.1615703961",
+        "rt_Pb208": "11.0559562201",
+        "magic_underbinding": "-0.855367322756",
+        "magic_underbinding_after": "2.68874652487",
+        "s_star_heavy_DIAGNOSTIC": "-0.829874502846"
+      }
+    },
+    "D14a_depth_EF_only": {
+      "dE_magic_A208_hw": {
+        "28": "-0.167862683613",
+        "40": "0.0423350046676",
+        "50": "-0.652430945718",
+        "82": "-0.763288603352",
+        "126": "-4.51146371698"
+      },
+      "radial": {
+        "rms_heavy_before": "10.308488765",
+        "rms_heavy_after": "17.9803898299",
+        "rms_light_before": "9.57493288016",
+        "rms_light_after": "12.0986940056",
+        "dB_Pb208": "26.4471683241",
+        "rt_Pb208": "-20.6095660668",
+        "magic_underbinding": "-0.00311229538264",
+        "magic_underbinding_after": "3.72488435473",
+        "s_star_heavy_DIAGNOSTIC": "-0.00401860059391"
+      },
+      "F1": {
+        "rms_heavy_before": "12.6849619492",
+        "rms_heavy_after": "19.3185428033",
+        "rms_light_before": "9.36818058677",
+        "rms_light_after": "11.09499005",
+        "dB_Pb208": "26.4471683241",
+        "rt_Pb208": "11.0559562201",
+        "magic_underbinding": "-0.855367322756",
+        "magic_underbinding_after": "2.87262932735",
+        "s_star_heavy_DIAGNOSTIC": "0.00696993108328"
+      }
+    },
+    "D14b_radial": {
+      "near_closed": {
+        "n": 733,
+        "s_star_DIAGNOSTIC": "0.519282884228",
+        "mean_shell_energy_MeV": "0.48693371378",
+        "frac_positive_shell_energy": "0.601637107776"
+      },
+      "mid_shell": {
+        "n": 854,
+        "s_star_DIAGNOSTIC": "0.586856964133",
+        "mean_shell_energy_MeV": "5.59828004078",
+        "frac_positive_shell_energy": "0.959016393443"
+      }
+    },
+    "D14b_F1": {
+      "near_closed": {
+        "n": 733,
+        "s_star_DIAGNOSTIC": "-0.51722835478",
+        "mean_shell_energy_MeV": "0.48693371378",
+        "frac_positive_shell_energy": "0.601637107776"
+      },
+      "mid_shell": {
+        "n": 854,
+        "s_star_DIAGNOSTIC": "-1.42471592703",
+        "mean_shell_energy_MeV": "5.59828004078",
+        "frac_positive_shell_energy": "0.959016393443"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

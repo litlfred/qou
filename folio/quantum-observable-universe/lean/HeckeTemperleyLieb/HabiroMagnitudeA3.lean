@@ -204,7 +204,7 @@ below needs this literal body, with the inverse written `(q^n)⁻¹` rather than
 `q⁻¹^n` — so the consolidation is this equation rather than a substitution. -/
 theorem qInt_eq_canonical (n : ℕ) (q : ℝ) :
     qIntBal n q = QOU.QInteger.qIntBal q n := by
-  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, inv_pow]
+  simp [qIntBal, QOU.QInteger.qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, inv_pow]
 
 /-- `q − q⁻¹ ≠ 0` for `q > 1` (since `q⁻¹ < 1 < q`). -/
 theorem denom_ne (q : ℝ) (hq : 1 < q) : q - q⁻¹ ≠ 0 := by

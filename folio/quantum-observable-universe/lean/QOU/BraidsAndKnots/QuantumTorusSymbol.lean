@@ -60,7 +60,7 @@ against the package oleans.
 
 noncomputable section
 
-namespace QOU.Machinery.QuantumTorus
+namespace QuantumTorus
 
 open SkewMonoidAlgebra
 
@@ -293,4 +293,4 @@ theorem symbol_mul [IsDomain A] {P Q : QuantumTorus A} (hP : P â‰  0) (hQ : Q â‰
     exact coeffAt_mul_add (le_of_eq (topDeg_eq_leadDeg hP)) (le_of_eq (topDeg_eq_leadDeg hQ))
   rw [symbol, symbol, symbol, hld, hlc, monomial_mul_monomial]
 
-end QOU.Machinery.QuantumTorus
+end QuantumTorus

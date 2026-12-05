@@ -18,5 +18,11 @@ export default remark({
     { kind: "status", date: "2026-12-04", body: "Owner card \"Cite known cases\" for Rohrlich–Lang. QOU.Transcendental.Zeta.GammaKnownCases: cited classes ChudnovskyOneThird/OneFourth, NesterenkoQuarter/Third, GrinspanFifths, WolfartWustholzBeta (ABP 2004 docstring only). Proved from them: Rohrlich–Lang for denominators 1, 2, 3, 4, 6 (rohrlichLangDenominator_of_mem) and on Beta monomials (rohrlichLang_betaMonomial). Gap: denominators 5 and 12 need joint independence that is open. No sorry; axioms propext, Classical.choice, Quot.sound." },
   ],
   cites: ["hasse1930", "sondow1994", "lang1978-distributions", "kontsevich-zagier2001", "gross-koblitz1979", "chudnovsky1984-contributions", "nesterenko1996", "wolfart-wustholz1985", "grinspan2002", "waldschmidt2006-periods", "waldschmidt2004-open-diophantine", "anderson-brownawell-papanikolas2004"],
+  cites: ["hasse1930", "sondow1994", "lang1978-distributions", "kontsevich-zagier2001", "gross-koblitz1979"],
+    { kind: "status", date: "2026-12-04", body: "Owner picked both archimedean reductions (Carlson and Tate local factors). Carlson paragraph added: CarlsonReduction.lean, with CarlsonTheorem cited and ZetaCarlsonType named. The naive form (zeta(-s) of exponential type) is false: not_exp_type_zeta_neg." },
+    { kind: "status", date: "2026-12-04", body: "Carlson's theorem is now proved (CarlsonTheorem.lean, from Mathlib Phragmen-Lindelof), so CarlsonTheorem is a theorem, not a cited class. ZetaCarlsonType stays named: it needs a vertical-line growth bound for zeta on Re s >= 1, which Mathlib lacks." },
+    { kind: "status", date: "2026-12-04", body: "ZetaCarlsonType is now proved (ZetaGrowth.lean, zetaCarlsonType, type pi/2 + 1): Abel summation bound for zeta on Re w >= 1 (Mathlib LSeries_eq_mul_integral') plus the functional equation; the disc |s| <= 1 by compactness. The Carlson reduction is unconditional: zeta_neg_eq_of_interpolation'. Sorry-free, no axioms. RH stays open." },
+  ],
+  cites: ["hasse1930", "sondow1994", "carlson1914", "boas1954"],
   tags: ["riemann-hypothesis", "analytic-continuation", "hasse-series", "non-analytic"],
 });

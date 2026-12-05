@@ -26,6 +26,9 @@ h-INDEPENDENT — the (2,1)/h^4 channel cancels regardless of q-deformation.
 DISCIPLINE: no fitting.  The 210 ppb target is an anchor-shift artifact; this
 reports the structural identity and its robustness, not a tuned coefficient.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import pyhecke_native as ph
 
 DPS = 50
@@ -46,7 +49,7 @@ def chi(shape, q):
 
 def main() -> int:
     print(f"pyhecke_native v{ph.__version__}  |  dps = {DPS}\n")
-    Q0 = 1.1099785955541805
+    Q0 = _NI.Q0_MUON_PIN_CODATA2018
     qs = [1.05, Q0, 1.30, 1.60]
     max_dev_char = 0.0
     max_dev_diff = 0.0

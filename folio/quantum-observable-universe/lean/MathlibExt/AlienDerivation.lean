@@ -130,4 +130,15 @@ theorem borelCoeff_compose (a : ℕ → ℝ) (n : ℕ) :
     (a n / (n ! : ℝ)) / (n ! : ℝ) = doubleBorelCoeff a n := by
   rw [doubleBorelCoeff_eq]
 
+/-- **Denominator-free double Borel.** Multiplying the double Borel
+    coefficient back by `(n!)²` returns `aₙ`: in the iterated divided-power
+    basis `ζ^{[n]}·n!⁻¹` (Gevrey-2, `toHurwitz2` in `FormalBorelDividedPower`)
+    the double Borel transform keeps the coefficients `aₙ` unchanged, so no
+    factorial is inverted before evaluation (bean qou-dk7p). -/
+theorem doubleBorelCoeff_mul_factorial_sq (a : ℕ → ℝ) (n : ℕ) :
+    doubleBorelCoeff a n * ((n ! : ℝ) * (n ! : ℝ)) = a n := by
+  have hn : (n ! : ℝ) * (n ! : ℝ) ≠ 0 := by positivity
+  unfold doubleBorelCoeff
+  exact div_mul_cancel₀ (a n) hn
+
 end AlienDerivation
