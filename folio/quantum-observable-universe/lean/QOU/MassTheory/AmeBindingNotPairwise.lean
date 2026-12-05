@@ -4,7 +4,7 @@ import MathlibExt.PairwiseCumulantVanishing
 /-!
 # The AME binding is not pairwise-additive — the instantiation, discharged
 
-`QOU.Mass.PairwiseCumulantVanishing` (landed in #6101) proves the general fact:
+`PairwiseCumulantVanishing` (landed in #6101) proves the general fact:
 a pairwise-additive binding map has identically vanishing connected three- and
 four-body cumulants, for **every** bond functional. Its falsifiable form,
 `not_isPairwise_of_b3_ne_zero`, says a binding map with any nonzero connected
@@ -59,7 +59,7 @@ construct is needed (AGENTS.md §7c).
 
 namespace QOU.MassTheory.AmeBindingNotPairwise
 
-open QOU.Mass.PairwiseCumulantVanishing
+open PairwiseCumulantVanishing
 
 /-- AME2020 as a four-body binding map: pairs at the deuteron value, triples at
 the isospin average of ³H and ³He. `quad` is set to the ⁴He binding but plays no
