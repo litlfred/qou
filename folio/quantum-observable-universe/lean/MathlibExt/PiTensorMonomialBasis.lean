@@ -53,7 +53,7 @@ fake it; nothing in this arc bears on it.
 open scoped TensorProduct
 open Finset
 
-namespace QOU.MassTheory
+namespace PiTensorMonomialBasis
 
 variable {R : Type*} [CommSemiring R]
 variable {α : Type*} [Fintype α] [DecidableEq α]
@@ -184,4 +184,4 @@ theorem monoEquiv_tensorPerm (σ : Equiv.Perm α) (x : ⨂[R] _ : α, (κ → R)
     simp only [map_add, Pi.add_apply] at *
     rw [hy, hz]
 
-end QOU.MassTheory
+end PiTensorMonomialBasis
