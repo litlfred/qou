@@ -8,10 +8,8 @@ Conjecture carrier for the reading audited in `docs/audits/2026-12-05-edge-share
 `zD ^ min 1 (nTri / nEdges)` of its pair weight, where `zD = q^3 / (q^2 + 1)` is the Markov weight.
 Archimedean on purpose: the exponent `nTri / nEdges` is a real, so `Real.rpow` is required (§7c).
 
-STATUS: UNCOMPILED. No Lean toolchain was available in the session that wrote this file, so it has
-not been checked with `lean`-direct. A Conditional row needs it compiled first. The audit found the
-rule is not independent of the Coulomb convention in use (see addendum 3), so this class asserts a
-SHAPE, not a derived value, and has no instance.
+STATUS: compiled with `lean`-direct (scripts/lean-verify.sh, exit 0, sorry-free), 2026-12-05. The class has NO instance:
+it is a hypothesis carrier. The audit found the rule is a supported SHAPE at the light end, not a derived value.
 -/
 
 namespace QOU.Nuclear
