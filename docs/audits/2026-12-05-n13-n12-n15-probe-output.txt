@@ -7,3 +7,10 @@ N15: [2]_q = 2.0108968667071222983   tree(register, 1/dim V1=1/2) = 262.10016382
 N12: k=2 T(2,4) genus 1  bar-odd fraction tanh(2k lambda) = 0.394706478500204
 N12: k=3 T(2,6) genus 2  bar-odd fraction tanh(2k lambda) = 0.555322412010851
 N12: k=4 T(2,8) genus 3  bar-odd fraction tanh(2k lambda) = 0.683005363028831
+transfer: dim V = 2: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 3: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 4: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 5: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 6: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 7: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 8: closure forces A propto q^(-2m) (quantum trace): True

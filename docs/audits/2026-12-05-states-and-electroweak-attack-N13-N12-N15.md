@@ -94,3 +94,28 @@ the Dirac operator on SU_q(2) as a source of the sector grading (no computation 
    before the electroweak row is re-scored.
 3. Next attack on N12: compute the sector grading from the Dirac operator spectrum on SU_q(2)
    and test whether it separates k = 2, 3, 4 without the mass ordering.
+
+## Addendum: repeating the N13 argument in the other areas
+
+The N13 argument has two steps: (i) locality makes strand removal `id ⊗ ψ`; (ii) closure of the
+braid algebra makes `ψ` the unique Ad-invariant functional, because `End(V_j) = ⊕_{l=0}^{2j} V_{2l}`
+is multiplicity-free with one trivial summand.
+
+**Transfer to N15 (Derived, scope: shape only).** Step (ii) holds for every factor. Probe check:
+for `dim V = 2…8`, requiring `(id ⊗ ψ)(e)` scalar on `V_j ⊗ V_j` forces `ψ ∝ Tr(q^{-2m} ·)`, the
+quantum trace of `V_j`, for each spin (exact, sympy). So `[4][6][8]` on V3, V5, V7 is forced by the
+same argument that forces `Tr_q` on V1. The tree's mixed form, classical `Tr/2` on V1 and `Tr_q` on
+the rest, is therefore the one place the two rules disagree. What the argument leaves free is
+only an overall constant `c` (covariance fixes the shape, not the scale). The real N15 is: why is
+that constant `1/2` rather than `1/[2]_q` or `1`. Tracial uniqueness on `M₂(ℂ)` gives `Tr/2` but
+`Tr_q/[2]` is not tracial on `End(V1)`; only one of "tracial on End(V1)" and "covariant" can hold
+for the V1 factor, and the N13 result says the tower needs covariant.
+
+**Transfer to N12 (negative, with a free dictionary).** Step (ii) gives a sector grading for
+every carrier at once: `End(V_{2k-1})` contains the trivial summand (scalar, `A_+`) and the adjoint
+`V_2` (vector triplet, `A_-`) exactly once, for k = 2, 3, 4 alike. So the scalar/vector split comes
+free, and it cannot distinguish the three links; the labelling stays open.
+
+**Reverse and other groups.** Locality-plus-closure leaving a unique covariant functional could be
+tried on other choices that name a state or weight; I have not run it there. The sibling threads
+may want it for their choices.
