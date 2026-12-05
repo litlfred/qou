@@ -44,6 +44,13 @@ That label is the Boolean `o` below; `o = true` is the corpus convention
 
    **`m_n > m_p` ⟺ the `d`/`e⁻` lines carry `K = q` ⟺ the `β⁻` vertex is a positive crossing.**
 
+6. `positive_betaMinus_forces_swapped`, `np_pos_of_positive_betaMinus`: the corpus's own
+   `def:beta-decay-skein` inserts `T_{3,5} = (σ₁σ₂)⁵`, a **positive** braid, for `β⁻` (and the
+   mirror for `β⁺`). If the `β⁻` lepton–quark exchange is a positive crossing, the label is
+   forced to `o = false`, and then `m_n > m_p`. So the corpus label (`o = true`, which needs the
+   negative crossing `C2_neg`) is inconsistent with `def:beta-decay-skein`; the definition, not
+   any measured value, picks the sign. Resolving the inconsistency is the owner's card.
+
    With the corpus label the neutron is lighter (`fV3 < 0`, `epsFlavour_V3_neg`), and `β⁻` is a
    negative crossing. The two facts are one bit, not two.
 
@@ -179,6 +186,41 @@ theorem betaMinus_swapped_neg (h : R) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [projRightUpSw, projLeftNuSw, rightBetaX, weakFE, Matrix.mul_apply, Fin.sum_univ_four]
 
+
+/-- Left `ν` projector for label `o` (`o = true`: corpus). -/
+def projLeftNu (o : Bool) : Matrix (Fin 4) (Fin 4) R :=
+  if o then QOU.QBeta.ChargedCurrentChiralitySelection.projLeftUp else projLeftNuSw
+
+/-- Right `u` projector for label `o`. -/
+def projRightU (o : Bool) : Matrix (Fin 4) (Fin 4) R :=
+  if o then QOU.QBeta.ChargedCurrentChiralitySelection.projRightUp else projRightUpSw
+
+open QOU.QBeta.ChargedCurrentChiralitySelection in
+/-- The `β⁻` projection of the positive crossing's exchange `h·(E⊗F)` for either label:
+zero for the corpus label, `h·(E⊗F)` for the swapped one. -/
+theorem betaMinus_positive_exchange (o : Bool) (h : R) :
+    (projRightU o : Matrix (Fin 4) (Fin 4) R) * (h • weakEF) * projLeftNu o =
+      if o then 0 else h • weakEF := by
+  cases o
+  · simp only [projRightU, projLeftNu, if_false, Bool.false_eq_true]
+    exact betaMinus_swapped_pos h
+  · simp only [projRightU, projLeftNu, if_true]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [projRightUp, projLeftUp, weakEF, Matrix.mul_apply, Fin.sum_univ_four]
+
+open QOU.QBeta.ChargedCurrentChiralitySelection in
+/-- **A positive-crossing `β⁻` vertex forces the swapped label.** If the positive crossing's
+exchange carries a non-zero `β⁻` amplitude, then `d`/`e⁻` sit on the `K = q` line. This is the
+case for `def:beta-decay-skein`, whose `β⁻` insertion `T_{3,5} = (σ₁σ₂)⁵` is a positive braid
+(and `β⁺` is its mirror). -/
+theorem positive_betaMinus_forces_swapped (o : Bool) (h : R)
+    (hβ : (projRightU o : Matrix (Fin 4) (Fin 4) R) * (h • weakEF) * projLeftNu o ≠ 0) :
+    o = false := by
+  rw [betaMinus_positive_exchange] at hβ
+  cases o
+  · rfl
+  · simp at hβ
+
 end CommRing
 
 /-! ## Order: the sign -/
@@ -269,6 +311,17 @@ theorem np_sign_gammaGamma (u : Kˣ) (hu : 1 < (u : K)) (hu2 : 20 * (u : K) ≤ 
     0 < labelledMass c t (wUp u o) (wDown u o) (wDown u o)
         - labelledMass c t (wUp u o) (wUp u o) (wDown u o) ↔ o = false :=
   split_pos_iff_swapped u hu o hc (trace_pos_of_polyP hu hu2 htr)
+
+
+open QOU.QBeta.ChargedCurrentChiralitySelection in
+/-- **Headline 2.** If `β⁻` is carried by a positive crossing (as in `def:beta-decay-skein`),
+then on `1 < q ≤ 23/20` the γγ-base labelled split is positive: `m_n > m_p`. -/
+theorem np_pos_of_positive_betaMinus (u : Kˣ) (hu : 1 < (u : K)) (hu2 : 20 * (u : K) ≤ 23)
+    (o : Bool) {c t h : K} (hc : 0 < c) (htr : (u : K) ^ 6 * t + polyP (u : K) = 0)
+    (hβ : (projRightU o : Matrix (Fin 4) (Fin 4) K) * (h • weakEF) * projLeftNu o ≠ 0) :
+    0 < labelledMass c t (wUp u o) (wDown u o) (wDown u o)
+        - labelledMass c t (wUp u o) (wUp u o) (wDown u o) :=
+  (np_sign_gammaGamma u hu hu2 o hc htr).mpr (positive_betaMinus_forces_swapped o h hβ)
 
 end Ordered
 

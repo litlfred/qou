@@ -36,6 +36,19 @@ Probe: `computations/probes/np_sign_label_bit_probe.py` (exact sympy, its own Ji
    The corpus label gives `m_n < m_p` (this is `fV3 < 0`, `epsFlavour_V3_neg`), and its β⁻
    vertex is a negative crossing. These are one fact, not two.
 
+6. **The corpus's own β⁻ definition picks the sign.** `def:beta-decay-skein` inserts
+   `T_{3,5} = (σ₁σ₂)⁵`, a positive braid, for β⁻. It carries the emitted electron
+   `e⁻ = σ₀σ₁σ₀` (positive, `def:electron-knot`) as a factor. β⁺ is the mirror. So every
+   crossing of the β⁻ vertex is positive, and by item 4 the label must be `o = false`
+   (`positive_betaMinus_forces_swapped`). Then `m_n > m_p` (`np_pos_of_positive_betaMinus`).
+   The corpus label `o = true` needs a negative-crossing β⁻ (`C2_neg`), so **it is
+   inconsistent with `def:beta-decay-skein`**. The alternative fix, mirroring the β⁻
+   definition, would make the emitted lepton the negative word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, which is the
+   positron (`def:positron-knot`). That contradicts the electron definition. So the definitions
+   alone, with no measured value, give `m_n > m_p`. One identification is used: the
+   lepton–quark exchange crossing of `ChargedCurrentChiralitySelection` is one of the vertex's
+   crossings. Changing the label is a core-definition change and needs the owner's tap.
+
 ## What this does to the open items
 
 * **`qou-q6pp` (wrong-signed split).** The sign is not a defect of the trace. It is the label
@@ -53,9 +66,9 @@ Probe: `computations/probes/np_sign_label_bit_probe.py` (exact sympy, its own Ji
 
 ## What is not done
 
-* The value of the bit. Picking it from the measured sign of `m_n − m_p` would be choosing by
-  the miss. It needs a derivation, for example a rule tying the β⁻ vertex's crossing sign to
-  the electron word `σ₀σ₁σ₀` (all positive crossings), or Carl's card.
+* Adopting the bit. Item 6 derives it from `def:beta-decay-skein` and `def:electron-knot`,
+  not from data. Switching the corpus label (`ChargedCurrentChiralitySelection`'s
+  `0 = u / ν`, `FlavourWeightSplit`'s `K = q` on `W_p`) is the owner's card.
 * The size of the split. The scale `E` (or `μ`) is still the open lever (M4, `qou-mbfv`).
 
 ## Literature
