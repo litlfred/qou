@@ -75,7 +75,7 @@ noncomputable def mul_right_s1 (a : HeckeNF) : HeckeNF := fun i =>
   | 5 => a 4 + HA * a 5                         -- e⁻: L₋·σ₁ + HA from e⁻·σ₁
 
 /-- Right-multiply by identity (no-op). -/
-noncomputable def mul_right_id (a : HeckeNF) : HeckeNF := a
+def mul_right_id (a : HeckeNF) : HeckeNF := a
 
 /-! ## §3  Derived operations -/
 

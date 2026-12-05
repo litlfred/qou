@@ -43,17 +43,17 @@ variable (D : CasimirData k A)
 noncomputable def face0 (_D : CasimirData k A) : T3 k A →ₐ[k] T4 k A := omit1
 
 /-- `(Δ ⊗ id ⊗ id)`. -/
-noncomputable def face1 : T3 k A →ₐ[k] T4 k A :=
+def face1 : T3 k A →ₐ[k] T4 k A :=
   Algebra.TensorProduct.map (Algebra.TensorProduct.map D.Δ (AlgHom.id k A)) (AlgHom.id k A)
 
 /-- `(id ⊗ Δ ⊗ id)`. -/
-noncomputable def face2 : T3 k A →ₐ[k] T4 k A :=
+def face2 : T3 k A →ₐ[k] T4 k A :=
   Algebra.TensorProduct.map
     ((Algebra.TensorProduct.assoc k k A A A).symm.toAlgHom.comp
       (Algebra.TensorProduct.map (AlgHom.id k A) D.Δ)) (AlgHom.id k A)
 
 /-- `(id ⊗ id ⊗ Δ)`. -/
-noncomputable def face3 : T3 k A →ₐ[k] T4 k A :=
+def face3 : T3 k A →ₐ[k] T4 k A :=
   (Algebra.TensorProduct.assoc k k (A ⊗[k] A) A A).symm.toAlgHom.comp
     (Algebra.TensorProduct.map (AlgHom.id k (A ⊗[k] A)) D.Δ)
 

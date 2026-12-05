@@ -100,7 +100,7 @@ noncomputable def rule (p : d.pairs) : ReductionRule G k where
     exact one_ne_zero
 
 /-- The quadratic rewriting system. -/
-noncomputable def sys : RewritingSystem G k where
+def sys : RewritingSystem G k where
   rules := Set.range d.rule
   nonempty := by
     obtain ⟨p, hp⟩ := d.pairs_ne
