@@ -109,3 +109,31 @@ PR #9692), which is the same open item as the held muon arm.
 `docs/audits/2026-12-05-kashaev-value-carrier.md`: a value reading of ⟨4₁⟩_N grows
 exponentially, so it cannot carry Vol/ħ² (Lean `not_kashaevValueCarrier_of_expGrowth`,
 conditional on the cited Andersen–Hansen bound); only the energy reading reaches it.
+
+## G2 first pass (qou-2k68): f-sum-rule stiffness, scope (a) negative
+
+Question: can a kinetic functional fix the localisation coefficient `L` on its own, so that
+`L·W_e = 1/(2q²)` (`ElectronInertiaBalance.lean`) picks out `W_e` instead of the reverse?
+
+Literature: in the continuum `L = ħ²/(2m)` is the Thomas–Reiche–Kuhn f-sum rule
+`½⟨[X,[H,X]]⟩`, the kinetic term of the Kohn (1964) / Scalapino–White–Zhang (1993)
+Drude weight. The XXZ Drude weight (Shastry–Sutherland 1990) vanishes at T = 0 in the
+regime `Δ > 1` (real `q > 1`), and the one-magnon curvature is `L = 1` (measured earlier).
+So the probe takes the f-sum double commutator on `H_3(q)` itself: position = content of
+strand 3 (Jucys–Murphy `J_3`), `H = −(e₁+e₂)`, `e_i = q − σ_i`, convention-D Markov trace.
+Preregistered in `computations/probes/electron_fsum_stiffness/PREREGISTRATION.md`.
+
+Result (exact, `fsum_stiffness_probe.py`, output `probe.out.txt`):
+
+| state | `L_f` | `L_f(1)` | equals `L_U2`? |
+|---|---|---|---|
+| Markov trace τ | `0` | 0 | no |
+| electron-weighted `τ(e·)/τ(e)` | `4q(q⁴+q²+1)/((q²+1)²(q⁴+1))` | 3/2 | no |
+
+Targets: `L_U2 = (q²+1)²/(2q⁵(q⁴+1))` (`L_U2(1) = 1`); `L_U1 = 1/(2q³(q−1))`.
+P1–P3 hold. The unweighted zero is structural: `X² = 1` on the (2,1) block, so
+`[X,[H,X]] = 2(XHX − H)` and any tracial state gives 0 (scope (b) for tracial states,
+invariant = cyclicity). The electron-weighted state is not tracial and gives a regular
+value 3/2 at `q = 1`, so it cannot meet U-1 and misses U-2 by the factor
+`8q⁴(q⁴+q²+1)/(q²+1)⁴`. Scope (a): this single object, alone, does not fix `L`.
+Nothing wired. `qou-2k68` stays open.
