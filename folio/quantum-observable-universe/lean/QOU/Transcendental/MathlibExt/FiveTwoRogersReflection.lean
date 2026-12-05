@@ -40,7 +40,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 Archimedean step: T1 `rogersL_reflection` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.QBeta.FiveTwoRogersReflection
+namespace FiveTwoRogersReflection
 
 open QOU.QPochhammer QOU.Archimedean
 
@@ -96,4 +96,4 @@ theorem rogersL_deriv_symm (x : ℝ) :
   rw [show (1 : ℝ) - (1 - x) = x by ring]
   ring
 
-end QOU.QBeta.FiveTwoRogersReflection
+end FiveTwoRogersReflection

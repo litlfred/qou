@@ -35,9 +35,9 @@ where `A₅` can carry a nontrivial functional equation are `2, 3, 5`.
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.QuantumModular.Cech
+namespace QuantumModular.Cech
 
-open QOU.Infra.QuantumModular
+open QuantumModular
 
 variable {G : Type*} [Group G] {M : Type*} [AddCommGroup M] (S : RightSlash G M)
 
@@ -137,4 +137,4 @@ theorem alternating_five_H1_vanishes_over_ℚ {M : Type*} [AddCommGroup M] [Modu
     IsCoboundaryIn S V.toAddSubgroup h :=
   isCoboundary_of_finite S V h hc hV
 
-end QOU.Infra.QuantumModular.Cech
+end QuantumModular.Cech
