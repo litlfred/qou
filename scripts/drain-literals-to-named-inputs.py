@@ -109,6 +109,7 @@ for k, (v, lab) in SI_EXACT.items(): add(k, v, 'derived', 'SI exact definition',
 # 2. AME2020
 ame = json.load(open(ROOT/'qou-mass/src/qou_mass/data/ame2020.json'))
 SYM = {}
+# reference-literal-intentional: U18 is the CODATA 2018 edition on purpose; this script maps stale 2018 literals to the registry, so the 2018 value is its input, not a copy.
 U18 = mp.mpf('931.49410242'); U22 = mp.mpf('931.49410372'); ME = mp.mpf('0.51099895069')
 AMESRC = 'AME2020 (qou-mass/src/qou_mass/data/ame2020.json)'
 for e in ame['entries']:

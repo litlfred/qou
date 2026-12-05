@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-05T10:59:02.269945+00:00",
-  "commitSha": "6b856f7640e0aea54b334424fff9fa9e70626a24",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T12:20:10.381434+00:00",
+  "commitSha": "e8060d8c325b47c33fc0e39198f8dd047aba255c",
   "assertions": [
     {
       "name": "prediction_P33",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "light-band-oes-zn-wigner-split",
   "scriptFile": "zn_wigner_split_probe.py",
-  "scriptHash": "5a6c65f0debc",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "12806a0dbe63",
+  "scriptCommitSha": "ff363c8413c59c7a43a2515ddc3bbcf65f12b68d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,7 +45,8 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
-    "mpmath": "1.4.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -98,5 +99,7 @@
       "model_near_over_far_ZmN": "1.41799396973",
       "shortfall_near_share": "0.0186793250035"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
 }

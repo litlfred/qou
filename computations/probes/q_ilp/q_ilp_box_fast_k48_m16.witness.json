@@ -57,6 +57,8 @@
   "all_trD_positive": true
  },
  "cost_min": 30,
- "seconds_char_tables": 93.1,
- "seconds_states": 1338.0
+ "seconds_char_tables": "143.5",
+ "seconds_states": "1632.4",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

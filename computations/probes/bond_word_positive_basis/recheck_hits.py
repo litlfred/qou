@@ -6,6 +6,7 @@ A <= 2 (independent trace). Nothing fitted; AME not read.
 """
 import sys, json, os
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 A = int(sys.argv[1]); words = [[int(c) for c in a.split(',')] for a in sys.argv[2:]]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.argv = [sys.argv[0], "1", str(A)]
@@ -23,4 +24,4 @@ for w in words:
            "ratio": mp.nstr(r, 20), "bits": mp.nstr(-mp.log(r) / mp.log(2), 15) if r > 0 else None}
     if A <= 4:
         rec["sw_dev"] = mp.nstr(abs(b.sw_trace(x + K) / b.sw_trace(x) - r), 3)
-    print(json.dumps(rec), flush=True)
+    print(json.dumps(rec, default=_mpf_json_default), flush=True)

@@ -16,6 +16,7 @@ from mpmath import mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "spin_orbit_from_twist"))
 import spin_orbit_from_twist_probe as T  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 mp.dps = 40
@@ -87,7 +88,7 @@ def main():
                    if isinstance(v, dict) else mp.nstr(v, 15))
     for k, v in preds.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md")
-    w.save()
+    w.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
 
 
 if __name__ == "__main__":

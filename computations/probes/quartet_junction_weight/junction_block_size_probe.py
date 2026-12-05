@@ -1,5 +1,7 @@
 """Junction increment J(a,b) vs block size (PREREGISTRATION.md). Arb-exact, no AME."""
 import sys, os, inspect, json, time
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
@@ -38,6 +40,6 @@ with ctx.workprec(prec):
     res["check_J11_minus_b"] = mp.nstr(f(J["J11"]-b), 5)
     res["M1"] = {str(m): mp.nstr(f(v), 15) for m, v in M.items()}
     for k in ("J12", "J22", "J13"): res[k+"_over_J11"] = mp.nstr(f(J[k])/f(J["J11"]), 12)
-print(json.dumps(res, indent=1))
-json.dump(dict(probe="quartet_junction_weight/block_size", prereg_commit="55626c112", result=res),
-          open(os.path.join(HERE, "junction-block-size.witness.json"), "w"), indent=1)
+print(json.dumps(res, indent=1, default=_mpf_json_default))
+json.dump(q0_stamped(dict(probe="quartet_junction_weight/block_size", prereg_commit="55626c112", result=res), "proton"),
+          open(os.path.join(HERE, "junction-block-size.witness.json"), "w"), indent=1, default=_mpf_json_default)

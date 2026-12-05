@@ -1526,5 +1526,7 @@
    "E": 1446,
    "intra_000": 390
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "geometry of the quartet cells; reads no q0 anchor"
 }

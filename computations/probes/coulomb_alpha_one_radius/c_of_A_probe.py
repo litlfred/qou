@@ -5,6 +5,7 @@ import itertools
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -92,8 +93,8 @@ def main() -> int:
     print("\nmedian |err|:", {k: mp.nstr(100 * v, 4) for k, v in med.items()}, " max phi:", mp.nstr(max(phi.values()), 4))
     print("C0 cfcc/q0^-2 - 1 =", res["C0_cfcc_over_q0m2_minus1"])
     print(json.dumps(checks, indent=1))
-    (_HERE / "c-of-A.witness.json").write_text(json.dumps({"id": "coulomb-c-of-A", "prereg": "PREREGISTRATION-c-of-A.md",
-                                                           "data": res}, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "c-of-A.witness.json").write_text(json.dumps(q0_stamped({"id": "coulomb-c-of-A", "prereg": "PREREGISTRATION-c-of-A.md",
+                                                           "data": res}, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 
