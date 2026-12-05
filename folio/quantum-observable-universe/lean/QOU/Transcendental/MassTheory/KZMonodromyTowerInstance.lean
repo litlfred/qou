@@ -63,7 +63,7 @@ and live in `BraidKnotOctonion/JimboImageTower.lean`, over any field of characte
 
 namespace QOU.Mass.KZGeom.Instance
 
-open QOU.Mass.KZGeom QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KZGeom QOU.Mass.KohnoAssembly KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
 open QOU.SchurWeyl.JimboActionKernel AlgebraTowerColimit QOU.SchurWeyl.JimboImageTower
 open QOU.MathlibExt.SeparatedLevel
