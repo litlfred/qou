@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-y0xk",
+  "dcterms:title": "rho-k witness merged with a STRIPPED environment — scipy/clarabel dropped, mpmath downgraded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T13:53:31Z",
+  "dcterms:modified": "2026-11-22T21:33:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-y0xk--rho-k-witness-merged-with-a-stripped-environment-s.md"
+  },
+  "dcterms:description": "Self-inflicted, and merged: PR #5199, merge SHA cc2687b3d9. I regenerated computations/rho-k-co-casimir-extended.witness.json on convention D in a container missing two libraries, and the environment block went backwards:\n\n  field            before (on main)   what I merged\n  scipy            1.17.1             ABSENT\n  clarabel         0.11.1             ABSENT\n  mpmath           1.4.1              1.3.0\n  sympy            1.12               1.14.0   (upgrade, fine)\n\nThis is the exact provenance-stripping hazard I had documented in\n.claude/skills/local/compute-author.md section 0.1 EARLIER IN THE SAME SESSION,\nafter hitting it once on a different witness. Documenting a trap does not\nstop you walking into it; the missing check is a preflight that compares the\nenvironment you are about to write against the one already recorded.\n\nSurfaced by the merge subagent, which caught the same class on\nderivation-chain-audit and correctly declined to commit it.\n\nThe physics is very likely unaffected -- rho_k's chi path is pure mpmath\n(chi_numeric), and scipy/clarabel are not in its call graph -- but 'likely'\nis not 'verified', so the fix is a re-run with the environment restored\n(scipy 1.17.1, clarabel 0.11.1, mpmath 1.4.1 reinstalled to match) and a\nvalue-by-value diff against the merged witness.\n\nFOLLOW-UP WORTH DOING: a preflight in WitnessBuilder.save() that warns when\nthe environment block LOSES a key or DOWNGRADES a version relative to the\nwitness already on disk. That is a mechanical check and it would have caught\nboth this and the derivation-chain case at write time.\n\n## 2026-11-22 — CLOSED: the stripped environment was restored by its author (bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Checked against main `3c4c98fccf3`.\n\n`2a06df4f53` (2026-08-19) \"fix(rho-k): restore the environment I stripped off this witness\" is the re-run this bean asks for. The witness was re-run again on 2026-10-05 under the ruled β_Bor word (`b23b96cdfe`, owner-approved), so the merged-in stripped block is gone from main. The WitnessBuilder.save() preflight is named as \"worth doing\", not as this bean's task; file it on its own if wanted.\n\n## 2026-11-22 — Applicability review (owner instruction 2026-11-22, bean-hygiene wave 2)\n\nSession https://claude.ai/code/session_01Qmmkt95ogQs6aFq9zdMmwF. Retroactive review of this pass's closure against `docs/coordination/owner-rulings.md` on main `3c4c98fccf3`.\n\n**Verdict: ALREADY-DONE (closure stands).** The bean is about tooling or arithmetic precision (gates, audits, float64 paths, provenance, tracker structure). Its premises name no physics object, convention, anchor or particle assignment, so none of the retired premises (σ₀σ₁ photon, trefoil electron, convention C, the z = 1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges) or today's rulings (strand colour states, b = −qX, the fixed constant term 1 of the photon, the block U(1)_em charge) bear on it. What landed still answers its question."
+}

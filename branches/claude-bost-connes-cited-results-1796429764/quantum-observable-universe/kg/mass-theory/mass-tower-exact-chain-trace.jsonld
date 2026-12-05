@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-mass-tower-exact-chain-trace",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-tower-exact-chain-trace",
+  "kind": "remark",
+  "title": "Exact traces of the atom word and what the tower adds",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
+  "tags": [
+    "mass-tower",
+    "markov-trace",
+    "hecke",
+    "factorization"
+  ],
+  "leanRef": "qou:QOU.Brings.AtomWordCut.chain_paired_tr",
+  "text": "mass-tower-exact-chain-trace.md",
+  "provenance": "authored"
+}

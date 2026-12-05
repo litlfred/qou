@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "vr93",
+  "dcterms:title": "Counit+vortex: does Hopf/L± content supply the negative binding sign? (deuteron)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T14:00:38Z",
+  "dcterms:modified": "2026-07-04T14:10:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/vr93--counitvortex-does-hopfl-content-supply-the-negativ.md"
+  },
+  "dcterms:description": ""
+}

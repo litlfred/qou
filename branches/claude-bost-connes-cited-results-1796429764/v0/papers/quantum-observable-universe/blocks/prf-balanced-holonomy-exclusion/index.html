@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:balanced-holonomy-exclusion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-balanced-holonomy-exclusion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:balanced-holonomy-exclusion",
+  "kind": "proof",
+  "title": "Proof of balanced-holonomy exclusion and Laurent cycle classification",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion"
+  ],
+  "text": "balanced-holonomy-exclusion-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-balanced-holonomy-exclusion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:balanced-holonomy-exclusion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-balanced-holonomy-exclusion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:balanced-holonomy-exclusion">en/quantum-observable-universe/#prf:balanced-holonomy-exclusion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of balanced-holonomy exclusion and Laurent cycle classification.</strong> The affine <code class="language-math math-inline">[2]_q</code>-division map carries an additive shift on the non-divisible branch, <code class="language-math math-inline">\mathcal{C}_q(P) = ([3]_q P + 1)/[2]_q</code>, and divides cleanly on the divisible branch, <code class="language-math math-inline">\mathcal{C}_q(P) = P/[2]_q</code>. A periodic orbit of length <code class="language-math math-inline">k = k_{\mathrm{odd}} + k_{\mathrm{even}}</code> satisfies <code class="language-math math-inline">\mathcal{C}_q^k(P) = P</code>. Iterating the affine branches yields</p>
+<pre><code class="language-math math-display">  \mathcal{C}_q^k(P) = A\,P + B,
+  \qquad
+  A = \frac{[3]_q^{k_{\mathrm{odd}}}}{[2]_q^{k}},</code></pre>
+<p>where <code class="language-math math-inline">A = \prod_i a_i</code> is the multiplicative holonomy and <code class="language-math math-inline">B = \sum_i \bigl(\prod_{j>i} a_j\bigr) b_i</code> collects the additive shifts (<code class="language-math math-inline">b_i = 0</code> on divisible steps and <code class="language-math math-inline">b_i = 1/[2]_q > 0</code> on non-divisible steps at real <code class="language-math math-inline">q > 0</code>). Periodicity is equivalent to the linear relation</p>
+<pre><code class="language-math math-display">  (1 - A)\,P = B.</code></pre>
+<p><strong>Balanced holonomy (<code class="language-math math-inline">A = 1</code>).</strong> Suppose <code class="language-math math-inline">[3]_q^{k_{\mathrm{odd}}} = [2]_q^{k}</code>. Periodicity then forces <code class="language-math math-inline">B = 0</code>. Whenever <code class="language-math math-inline">k_{\mathrm{odd}} \geq 1</code>, at least one <code class="language-math math-inline">b_i</code> is nonzero, so <code class="language-math math-inline">B</code> is a nonempty sum of products of rational functions in <code class="language-math math-inline">q</code> with positive coefficients; consequently <code class="language-math math-inline">B > 0</code> at every real <code class="language-math math-inline">q > 0</code> and <code class="language-math math-inline">B \neq 0</code> in <code class="language-math math-inline">\mathbb{Q}(q)</code> (evaluating at <code class="language-math math-inline">q = 1</code>). Hence <code class="language-math math-inline">B = 0</code> fails both formally and at every real <code class="language-math math-inline">q > 0</code>.</p>
+<p>Over <code class="language-math math-inline">\mathbb{Z}[q]</code>, balanced holonomy with <code class="language-math math-inline">k_{\mathrm{odd}} \geq 1</code> is already algebraically impossible: the Bézout identity</p>
+<pre><code class="language-math math-display">  [3]_q - q[2]_q = 1</code></pre>
+<p>gives <code class="language-math math-inline">\gcd([2]_q, [3]_q) = 1</code> in <code class="language-math math-inline">\mathbb{Z}[q]</code>, so <code class="language-math math-inline">[3]_q</code> is a unit modulo <code class="language-math math-inline">[2]_q</code> whereas <code class="language-math math-inline">[2]_q^k \equiv 0 \pmod{[2]_q}</code> for <code class="language-math math-inline">k \geq 1</code>. At isolated real specializations <code class="language-math math-inline">A = 1</code> can occur—for instance at the plastic number <code class="language-math math-inline">\rho > 1</code> satisfying <code class="language-math math-inline">\rho^3 = \rho + 1</code>, where <code class="language-math math-inline">1 + \rho + \rho^2 = \rho^5</code> and <code class="language-math math-inline">1 + \rho = \rho^3</code> give <code class="language-math math-inline">[3]_\rho^{\,3} = \rho^{15} = [2]_\rho^{\,5}</code>—and positivity of <code class="language-math math-inline">B</code> excludes periodic orbits there as well. When <code class="language-math math-inline">k_{\mathrm{odd}} = 0</code>, the iteration reduces to <code class="language-math math-inline">P/[2]_q^k = P</code>, forcing <code class="language-math math-inline">P = 0</code>. More generally, <code class="language-math math-inline">\gcd([a]_q, [a+1]_q) = [\gcd(a, a+1)]_q = 1</code> excludes non-trivial balanced-holonomy cycles across every consecutive <code class="language-math math-inline">q</code>-integer affine map <code class="language-math math-inline">([a]_q, [a+1]_q)</code>.</p>
+<p><strong>Affine holonomy (<code class="language-math math-inline">A \neq 1</code>) in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>.</strong> For <code class="language-math math-inline">k_{\mathrm{odd}} \geq 1</code> in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>, coprimality guarantees <code class="language-math math-inline">A \neq 1</code> and yields a unique candidate rational solution <code class="language-math math-inline">P_0 = B/(1 - A) \in \mathbb{Q}(q)</code>. Classifying which candidates lie in <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code> requires no positivity or archimedean specialization: write <code class="language-math math-inline">b = \operatorname{ord}_q P</code> for a nonzero periodic element <code class="language-math math-inline">P \in \mathbb{Z}[q^{\pm 1}]</code>, with <code class="language-math math-inline">\beta \neq 0</code> the coefficient of <code class="language-math math-inline">q^b</code> and <code class="language-math math-inline">\beta'</code> the coefficient of <code class="language-math math-inline">q^{b+1}</code>. Because <code class="language-math math-inline">[2]_q = 1 + q</code> has constant term <code class="language-math math-inline">1</code>, division by <code class="language-math math-inline">1 + q</code> preserves <code class="language-math math-inline">\operatorname{ord}_q</code>, and so does <code class="language-math math-inline">P \mapsto ([3]_q P + 1)/(1 + q)</code> whenever <code class="language-math math-inline">b &#x3C; 0</code>; thus <code class="language-math math-inline">b</code> is constant along every cycle with <code class="language-math math-inline">b &#x3C; 0</code>.</p>
+<ol>
+<li><em>Case <code class="language-math math-inline">b \leq -2</code>.</em> A divisible step <code class="language-math math-inline">P = (1 + q)P'</code> gives <code class="language-math math-inline">\beta'(P') = \beta' - \beta</code>. A non-divisible step <code class="language-math math-inline">(1 + q)P' = [3]_q P + 1</code> leaves <code class="language-math math-inline">\beta'</code> unchanged because <code class="language-math math-inline">[3]_q P</code> has coefficients <code class="language-math math-inline">\beta</code> and <code class="language-math math-inline">\beta + \beta'</code> in degrees <code class="language-math math-inline">b</code> and <code class="language-math math-inline">b + 1</code>, while <code class="language-math math-inline">+1</code> sits in degree <code class="language-math math-inline">0 > b + 1</code>. Summing around a cycle with <code class="language-math math-inline">e</code> divisible steps gives <code class="language-math math-inline">e\beta = 0</code>, so <code class="language-math math-inline">e = 0</code>. An all-non-divisible cycle satisfies <code class="language-math math-inline">(1 + q)D' = [3]_q D</code> for <code class="language-math math-inline">D = P + q^{-2}</code>, hence <code class="language-math math-inline">\bigl((1 + q)^k - [3]_q^k\bigr)D = 0</code>; evaluating at <code class="language-math math-inline">q = 1</code> gives <code class="language-math math-inline">2^k \neq 3^k</code>, forcing <code class="language-math math-inline">D = 0</code> and <code class="language-math math-inline">P = -q^{-2}</code>.</li>
+<li><em>Case <code class="language-math math-inline">b \geq 0</code>.</em> Every iterate lies in <code class="language-math math-inline">\mathbb{Z}[q]</code>, and evaluation at <code class="language-math math-inline">q = 0</code> gives <code class="language-math math-inline">P'(0) = P(0)</code> on divisible steps and <code class="language-math math-inline">P'(0) = P(0) + 1</code> on non-divisible steps. Periodicity forces <code class="language-math math-inline">k_{\mathrm{odd}} = 0</code>, and <code class="language-math math-inline">((1 + q)^k - 1)P = 0</code> forces <code class="language-math math-inline">P = 0</code>.</li>
+<li><em>Case <code class="language-math math-inline">b = -1</code>.</em> Setting <code class="language-math math-inline">S = qP \in \mathbb{Z}[q]</code> turns the non-divisible step into <code class="language-math math-inline">(1 + q)S' = [3]_q S + q</code>. If some iterate <code class="language-math math-inline">S</code> along the cycle is a constant <code class="language-math math-inline">c \in \mathbb{Z}</code>, degree considerations exclude a divisible step from <code class="language-math math-inline">c</code>, and evaluating <code class="language-math math-inline">(1 + q)S' = [3]_q c + q</code> at <code class="language-math math-inline">q = -1</code> forces <code class="language-math math-inline">c = 1</code>, producing the <code class="language-math math-inline">2</code>-cycle <code class="language-math math-inline">S \in \{1,\, 1 + q\}</code>, i.e. <code class="language-math math-inline">P \in \{q^{-1},\, 1 + q^{-1}\}</code>. Otherwise every iterate satisfies <code class="language-math math-inline">\deg S = d \geq 1</code>. Reversing polynomial coefficients sends <code class="language-math math-inline">(1 + q)S' = [3]_q S + q</code> to <code class="language-math math-inline">(1 + q)\tilde{S}' = [3]_q \tilde{S} + q^{d+1}</code> with <code class="language-math math-inline">d + 1 \geq 2</code>, while palindromicity of <code class="language-math math-inline">1 + q</code> and <code class="language-math math-inline">[3]_q</code> preserves divisible steps. The low-degree coefficient count of case 1 applied to the reversed sequence forces zero divisible steps, whence <code class="language-math math-inline">D = P + q^{-2}</code> again satisfies <code class="language-math math-inline">\bigl((1 + q)^k - [3]_q^k\bigr)D = 0</code> and <code class="language-math math-inline">P = -q^{-2}</code>, contradicting <code class="language-math math-inline">\operatorname{ord}_q P = -1</code>.</li>
+</ol>
+<p>Consequently <code class="language-math math-inline">\{0\}</code>, <code class="language-math math-inline">\{-q^{-2}\}</code>, and <code class="language-math math-inline">\{q^{-1},\, 1 + q^{-1}\}</code> are the unique periodic orbits of <code class="language-math math-inline">\mathcal{C}_q</code> on <code class="language-math math-inline">\mathbb{Z}[q^{\pm 1}]</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/balanced-holonomy-exclusion-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/balanced-holonomy-exclusion-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:balanced-holonomy-exclusion</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of balanced-holonomy exclusion and Laurent cycle classification</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion</dd>
+<dt>text</dt><dd>balanced-holonomy-exclusion-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

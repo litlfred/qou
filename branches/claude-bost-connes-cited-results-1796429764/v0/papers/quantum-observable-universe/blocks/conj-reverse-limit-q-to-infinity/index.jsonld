@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-reverse-limit-q-to-infinity",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:reverse-limit-q-to-infinity",
+  "kind": "conjecture",
+  "title": "Reverse limit $q \\to \\infty$ — symmetric counterpart of Kashiwara crystal $q \\to 0$ via bar involution (algebraic fragment)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
+  ],
+  "cites": [
+    "references/kashiwara1991",
+    "references/lusztig1990"
+  ],
+  "tags": [
+    "reverse-limit",
+    "q-to-infinity",
+    "duality-d13",
+    "kashiwara-paired",
+    "bar-paired",
+    "closure-tier-b",
+    "phase-2-sprint-3-discharge",
+    "partial-closure-algebraic"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.HeckeReverseLimitZeroHeckeDuality.evalAtInfty_comp_polyToInvPolyEquiv",
+  "text": "reverse-limit-q-to-infinity.md",
+  "provenance": "authored"
+}

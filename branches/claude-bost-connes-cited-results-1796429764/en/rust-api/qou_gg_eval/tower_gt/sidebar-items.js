@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["HeckeLetter"],"struct":["TowerEvalResult","TwoRowTowerRep"]};

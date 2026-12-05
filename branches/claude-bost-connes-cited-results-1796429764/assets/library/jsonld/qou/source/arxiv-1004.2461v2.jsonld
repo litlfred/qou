@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1004.2461v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-1004.2461v2",
+  "contains": [
+    "library/arxiv-1004.2461v2/sections/sec-front-matter",
+    "library/arxiv-1004.2461v2/sections/sec-000",
+    "library/arxiv-1004.2461v2/sections/sec-001",
+    "library/arxiv-1004.2461v2/sections/sec-002",
+    "library/arxiv-1004.2461v2/sections/sec-003",
+    "library/arxiv-1004.2461v2/sections/sec-004",
+    "library/arxiv-1004.2461v2/sections/sec-005",
+    "library/arxiv-1004.2461v2/sections/sec-006",
+    "library/arxiv-1004.2461v2/sections/sec-007"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Sasaki-Einstein Manifolds — 9 sections: Front matter; Sasakian geometry; Regular Sasaki-Einstein manifolds\n\n**Sasaki-Einstein Manifolds**\n\n*James Sparks*\n\n58 pp, 9 sections.\n\n**Outline.** Front matter; 1 Sasakian geometry; 2 Regular Sasaki-Einstein manifolds; 3 Quasi-regular Sasaki-Einstein manifolds and ; 4 Explicit constructions; 5 Toric Sasaki-Einstein manifolds; 6 Obstructions; 7 Outlook; References\n\n**Extracted claims (proposals, not verified).**\n- Theorem 1.5: Let S be a compact regular or quasi-regular Sasakian man-\n- Theorem 1.6: Let (Z, h) be a compact Hodge orbifold. Let π : S →Z be a\n- Theorem 1.14: A complete simply-connected Sasaki-Einstein manifold ad-\n- Theorem 2.1: A complete regular Sasaki-Einstein manifold (S, g) of dimen-\n- Theorem 1.14: are invariant under Zm only when m divides the Fano index\n- Theorem 2.4: Let (S, g′) be a complete homogeneous Sasakian manifold",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "arxiv-1004.2461v2",
+    "source_file": "1004.2461v2.pdf",
+    "source_sha256": "102fe1d693aa6c10d072c20ef887f4e0d73fbd60d1e01906340c48701677a328",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

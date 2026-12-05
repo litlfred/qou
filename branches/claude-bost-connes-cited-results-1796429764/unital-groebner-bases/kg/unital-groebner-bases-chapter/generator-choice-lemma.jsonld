@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/unital-groebner-bases/blocks/lem-generator-choice",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:generator-choice",
+  "kind": "lemma",
+  "title": "Lemma 6 (Madlener–Reinert)",
+  "uses": [
+    "papers/unital-groebner-bases/blocks/def-division-algorithm",
+    "papers/unital-groebner-bases/blocks/def-groebner-basis",
+    "papers/unital-groebner-bases/blocks/def-unital"
+  ],
+  "proofs": [
+    "papers/unital-groebner-bases/blocks/prf-generator-choice"
+  ],
+  "cites": [
+    "references/madlenerreinert1993"
+  ],
+  "tags": [
+    "groebner-basis",
+    "division",
+    "generator"
+  ],
+  "text": "generator-choice-lemma.md",
+  "meta": {
+    "paperNumber": "6",
+    "paperLocation": "§2, p. 6",
+    "attribution": "madlenerreinert1993",
+    "formalStatus": "none"
+  },
+  "provenance": "authored"
+}

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["chi_via_matrix_m_mpfr","group_syts_by_mu_p","precompute_block_tables_mpfr"],"struct":["BlockDataMpfr","MatrixMCacheMpfr"],"type":["DenseBlockMpfr"]};

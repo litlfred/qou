@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lsp9",
+  "dcterms:title": "GAP: wire the net(T(2,n)) -> lepton mass map. Corpus assigns T(2,n) to generations but the Morgan-Voyce net is a normal-form coefficient, NOT a mass: net ratios 1.2455 and 1.2408 vs observed 206.8 and 16.8. Until wired, the ladder has no predictive content at n=9 to test against the LEP no-4th-lepton bound. Prerequisite to any numerical falsification.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T22:05:54Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-pvu4/",
+      "dcterms:identifier": "qou-pvu4",
+      "dcterms:title": "GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lsp9--gap-wire-the-nett2n-lepton-mass-map-corpus-assigns.md"
+  },
+  "dcterms:description": "## Second pass, 2026-08-07 — generalised, and the premise corrected\n\nAudit: `docs/audits/2026-08-07-lepton-linear-readout-rigidity.md`.\nProbe: `computations/lepton_linear_readout_rigidity.py`.\nLean (sorry-free, lean-direct exit 0): `lepton_continuant_binet.lean`.\n\n**Closed (scope-(b)).** Not just the net — EVERY *positive* linear\nreadout of H_2(q). The algebra is 2-dimensional, so any functional is\nphi(sigma_0^w) = alpha*b_{w-1} + beta*b_w; all of them obey one two-step\nlaw phi(n+2) = q^2 phi(n) + (-1)^n h B q^{-n} with B = alpha - beta/q, so\nthe (alpha,beta) choice rescales the vanishing remainder and never the\nq^2. The CANONICAL Markov trace (alpha,beta) = (1, z) is included: bend\n1.0394 against an observed 12.295, needing p = 64.94 to match.\n\n**The one escape, and why it is shut.** A readout with a node just below\nthe electron winding CAN reproduce 206.8 -- so \"no linear readout works\"\nis false as a bare claim. Solved exactly (quadratic in u = A/B): both\nroots need beta/alpha < 0, i.e. phi(1) and phi(sigma_0) of opposite sign.\nFor q > 1 the continuant is positive from b_1 on, so any readout with\nalpha >= 0, beta > 0 has no node at all. No trace supplies a\nsign-indefinite readout. Lean: linFunctionalK_pos / markovReadout_pos.\n\n**Premise correction (this bean's own justification was wrong).** This\nbean says the mass map is a \"prerequisite to any numerical falsification\"\nagainst the LEP bound. It is not. N_nu = 2.984 +/- 0.008 is a COUNT, and\nthe corpus's generation-count derivation (b_3 | b_9, sorry-free) is a\ncount prediction -- comparing 3 against 2.984 needs no mass map. The\nno-4th-charged-lepton leg needs none either if the count is 3. The count\nprediction is gated on the PHYSICAL BRIDGE (\"normal-form-independent\nwinding => physical generation\"), which is qou-x4qm's residual gap, NOT\non this bean. The mass map is still wanted for quantitative lepton-mass\npredictions; it is not the load-bearing gate on the falsification.\n\n**Still open.** A mass map itself. Live direction is qou-htk4: a\nnon-H_2-linear bridge (additive interface term, or linking/satellite\ncoupling T(2,n) to the hyperbolic Higgs knot 4_1). Left `todo`\ndeliberately -- a class was excluded, the goal was not achieved.\n\n## Progress (2026-11-16, PR #8196)\n- [x] Formalized `twoStepReadout`, `nextRecurrenceTerm`, `two_step_recurrence_expansion`, `twoStepReadout_pos_of_nonneg_weights`, and `node_requires_negative_alpha` in `folio/quantum-observable-universe/lean/QOU/Eightfold/LeptonReadoutHiggsScaleMesonSyllableAndIcosahedralOrbit.lean` + 50-dps mpmath witness (`qou_lsp9_two_step_readout_and_node_sign`) in PR #8196 (`38b68fa660bb34e2ffb7a2e1a09e5c4f5308e2cf`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n**Review before closing:** a main commit subject names this bean with a closing word (2026-08-07: \"lean(qou-lsp9): positivity closes the node escape the rigidity law leaves open\"). The work may be partly or fully done. Read the bean before you close it."
+}

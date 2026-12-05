@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bvp0",
+  "dcterms:title": "Two content-referenced simulator pages do not exist in either tree",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-09-26T10:38:50Z",
+  "dcterms:modified": "2026-11-19T16:48:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-n4r9/",
+    "dcterms:identifier": "qou-n4r9",
+    "dcterms:title": "EPIC: migrate qou onto the cat-harness platform (folio-assistant post-split)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bvp0--two-content-referenced-simulator-pages-do-not-exis.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26.** Two simulator pages are referenced from content blocks\nand exist in **neither** `qou/simulators/` nor the platform clone's copy.\n\n| page | in `qou/simulators/` | in platform clone | content files referencing it |\n|---|---|---|---|\n| `descent_rate_probe.html` | **no** | **no** | 2 |\n| `multi_level_jet_sum.html` | **no** | **no** | 2 |\n\nMethod: every `[a-z_]+\\.html` token in `content/**/*.ts`, intersected against\n`ls simulators/`. Find the referrers with\n`grep -rl 'descent_rate_probe.html' content/`.\n\n## Correction to my own first pass, recorded because it inverted the finding\n\nI first grepped `kind: *\"simulator\"` across `content/` and got **0 files**, and\nwas one step from reporting \"no content block references any simulator at all\".\nThat pattern is simply wrong: the real spellings are `sim:` (16 files) and\n`simulator:` (5 files). Simulators ARE wired in; the defect is two missing files,\nnot an unwired subsystem. A zero from a grep is a statement about the grep until\nthe pattern is checked against a known positive.\n\n## Scope\n\nThe other nine referenced pages resolve. `double_slit.html` and `empty.html`\nexist but are referenced by nothing — not a defect, noted so a later sweep does\nnot \"fix\" them by deletion without asking.\n\n## What is NOT claimed\n\nWhether these two pages were deleted, renamed, or never written is **unknown** —\nno git archaeology was done. That determines the fix (restore vs re-point the\nreference vs drop the block's simulator field) and it is the first thing to\nmeasure. No fix is proposed here.\n\n## Git archaeology & owner ruling (2026-11-15, `Q-N4R9-1 = 2`)\n\n- **Git archaeology (`git log --all -- \"*descent_rate_probe*\" \"*multi_level_jet_sum*\"`):**\n  - Neither `simulators/descent_rate_probe.html` nor `simulators/multi_level_jet_sum.html` has **ever** existed in git history.\n  - Both simulator blocks (`folio/quantum-observable-universe/lifting-and-descent/descent-rate-probe-sim.ts` and `folio/quantum-observable-universe/lifting-and-descent/multi-level-jet-sum-sim.ts`, referenced by `descent-rate-probe.ts` and `multi-level-jet-sum.ts`) were introduced in commit `114b24ba5b` (`2026-06-14`, *\"feat(content): migrate lifting-and-descent (Ch 10) to TypeScript schema\"*) explicitly tagged `\"todo-html\"` with comments noting *\"Simulator HTML not yet built; tagged 'todo-html'\"*.\n  - `scripts/run-validate.ts` surfaces both as intentional deferred warnings (`⚠ Simulator asset deferred: ... Tagged todo-html, so this is an intended stub`).\n- **Owner ruling (`Q-N4R9-1 = 2`, 2026-11-15):** Keep the 2 simulator blocks as `\"todo-html\"` deferred stubs until the HTML simulators are authored; kept `status: in-progress` on this bean to track the deferred HTML assets.\n\n\n\n## Completed (2026-11-19)\nCompleted: built and validated `simulators/descent_rate_probe.html` and `simulators/multi_level_jet_sum.html` (`run-validate.ts` reports `0` deferred simulator warnings across all `3,635` blocks)."
+}

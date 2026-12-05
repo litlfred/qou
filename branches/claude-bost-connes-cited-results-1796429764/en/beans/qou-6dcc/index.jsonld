@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6dcc",
+  "dcterms:title": "alpha_EM table cells in fine-structure-observation-table1-data have drifted from live values and are internally inconsistent (123.257 vs its own 123.280)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T06:26:47Z",
+  "dcterms:modified": "2026-08-29T08:28:02Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dcc--alpha-em-table-cells-in-fine-structure-observation.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-29 — refreshed to the proton pin and CODATA 2022\n\nOwner authorised the CODATA-vintage call (\"refresh on CODATA 2022 as needed\";\n\"2018 vintage/comparison, 2022 is current\"), which was the only thing gating\nthis.\n\nEvery cell recomputed from the canonical `alpha_em_inv_derived` at the proton\npin (the standing default) against CODATA 2022 = 137.035999177(21):\n\n  q^-1                   0.900918284\n  [9]_q                  10.3635176\n  [10]_q                 11.8942752\n  [9]_q [10]_q           123.266530     <- now multiplies out\n  bare alpha^-1          136.8232089\n  delta_CS               0.00155060213\n  CS-corrected alpha^-1  137.035935094\n  discrepancy (bare)     -0.15528 %\n  discrepancy (corr.)    -468 ppb\n\nThe internal inconsistency this bean was opened for is gone: the old table\nshowed [9][10] = 123.257 against its own product of 123.280. The old\ncorrection row read -2.1 ppm, which is the CS tower resummed with the Gram\nfactor kappa set to 1 -- no Gram correction at all -- at the MUON pin\n(-2.128 ppm).\n\n## Scope: three live sites refreshed, four historical records left alone\n\nThe distinction the owner drew is exactly the one applied. 2022 is now the\ncurrent value everywhere it is quoted as current; 2018 survives only where it\nis the VINTAGE of a superseded figure, inside notes that already say so:\n\n  refreshed   observations/fine-structure-observation-table1-data.md  (this bean)\n  refreshed   observations/fine-structure-data.md          (2022 added as current)\n  refreshed   observations/substrate-consistency-window-table1-data.md (label)\n  refreshed   observations/substrate-consistency-window-table2-data.md (alpha row)\n\n  kept        em-coupling-chern-simons.md x2   \"Superseded figures, recorded...\"\n  kept        em-coupling-projection-table1-data.md  \"Superseded values, recorded...\"\n  kept        alpha-em-derivation-open-problems.md   \"Superseded figures, recorded...\"\n\n## Measured, so the label change is not mistaken for a number change\n\nThe inverted q is vintage-independent. Solving the bare form for each central\nvalue gives 1.11023043771 (2018) and 1.11023043782 (2022) -- a shift of\n1.1e-10, six orders of magnitude below the +/-0.00002 quoted in the block. The\nsubstrate-consistency window therefore changed its SOURCE LABEL and nothing\nelse, and the note in the block says so.\n\n## Epistemic status unchanged\n\nOnly the bare row is derived. The Chern-Simons correction stays conjectural\nwith kappa an unproved Lean `sorry`; exact closure at this pin needs\nkappa = 1.9153 against Witten's 1.7216 (11.2%). The refreshed table states\nthis rather than presenting 137.036 as a result."
+}

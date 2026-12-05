@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction. (htw2)</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "htw2",
+  "dcterms:title": "GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T00:00:00Z",
+  "dcterms:modified": "2026-10-04T15:20:17Z",
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-kebu/",
+      "dcterms:identifier": "qou-kebu",
+      "dcterms:title": "T2b: derive per-strand twist multisets from framed braid words"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md"
+  },
+  "dcterms:description": "Child of `qou-q377` (hypercharge Y second invariant). PR #4561 /\n`claude/hypercharge-twist-derivation-2026-08-02`.\n\n## What was closed (derived, Lean sorry-free)\n\nThe candidate `Y = 2(totalTwist/3 − I₃)` is a function of the **total\ntwist alone**, not the multiset (`TwistDatum.Ycand_factors_totalTwist`);\nand reproducing a prescribed `Y` against `I₃` is **equivalent** to\n`totalTwist = 3(I₃ + Y/2) = 3Q` (`TwistDatum.totalTwist_pinned_of_Ycand`).\nSo the SM first-generation spectrum **uniquely pins** each fermion's\ntotal twist: `(u,d,ν,e) = (2,−1,0,−3) = 3Q`. The enumeration battery's\n\"4 of 10 000 survivors\" is `1·2·2·1` — the count of size-3 `{−1,0,1}`\nmultisets realising each pinned total; the residual is `Y`-invisible\nstrand-refinement at fixed total, NOT hypercharge non-uniqueness.\n\n## The precise residual (still open)\n\n1. **Per-chiral-fermion framed braid words are missing.** The corpus\n   carries no braid word `β_f` (with framing) for `u_L, d_L, ν_L, e_L,\n   u_R, …`. Without them, `totalTwist(f)` cannot be *computed* from the\n   framework — it is currently *pinned by the SM target* (an inversion,\n   i.e. an anchor, not a derivation).\n2. **`totalTwist = 3Q` is a consistency requirement, not a derivation.**\n   It is `Q_twist = Q` (the falsifiable clause of\n   `conj:sm-hypercharge-invariant`). Deriving the individual-fermion\n   electric charge `Q(f)` — equivalently the framed braid word — from the\n   framework is the actual open object. Note the framework's derived\n   `Q = w/2` (Coulomb) is a *hadron-level* result; it does not assign a\n   writhe/charge to an individual chiral fermion.\n3. **The `1/3` normalisation is the helon (Bilson-Thompson) precedent,\n   NOT derived.** `Q_twist = totalTwist/3` is assumed; a framework\n   derivation of the colour-tube charge quantum is a sub-gap.\n\n## Why the `1·2·2·1` residual can't be narrowed by hypercharge\n\nThe two `d`-survivors `{−1,−1,1}`, `{−1,0,0}` (total −1) and the two\n`ν`-survivors `{−1,0,1}`, `{0,0,0}` (total 0) are provably\nindistinguishable by `Y` (`TwistDatum.Ycand_factors_totalTwist`; concrete\nwitness in the same file). The `ℤ₆` condition and bar-negation are also\ntotal-only, so none of them separate the multisets. A separating\nconstraint must see the **per-strand** assignment — i.e. the braid word\n/ colour structure of item 1. That is the whole gap.\n\n## Next honest step\n\nAssign a *framework* framed braid word to each first-generation chiral\nfermion (candidate home: the abelian-H, t=0 crossed-module datum +\nlevel-k string extension recorded in the 2026-08-01 uploads-round-2\naudit), then COMPUTE its total twist and check `= 3Q` — rather than\ninverting the SM spectrum. Until then Y stays enumerated, not derived,\nand `conj:sm-hypercharge-invariant` stays open.\n\n## A separating constraint exists, and it is shape-sensitive (2026-08-17)\n\nThis bean asks for exactly one thing:\n\n  > \"A separating constraint must see the PER-STRAND assignment -- i.e. the\n  >  braid word / colour structure of item 1. That is the whole gap.\"\n\nComponent-constancy (bean qou-kebu,\n`QOU/StandardModel/ComponentFraming.lean`) is such a constraint. It is\nsensitive to the multiset's SHAPE, where Y, the Z6 condition and bar-negation\nare all total-only -- so it can see what they provably cannot. Tested against\nthis bean's own 1.2.2.1 residual, it separates one ambiguous pair and is blind\nto the other. Both halves recorded; the negative matters as much as the\npositive.\n\n    fermion  total  survivors                 shape(s)          separated?\n    u         2     {0,1,1}                   (2,1)             n/a (unique)\n    d        -1     {-1,-1,1} / {-1,0,0}      (2,1) / (2,1)     NO  -- blind\n    nu        0     {-1,0,1} / {0,0,0}        (1,1,1) / (3)     YES\n    e        -3     {-1,-1,-1}                (3)               n/a (unique)\n\n### nu IS separated\n\n`nu_residual_separated_at_swap`: at pi = swap 0 1 the constant framing {0,0,0}\nis component-compatible, while NO component framing of that pi is injective. So\n{-1,0,1} requires pi = 1 (totally split), and:\n\n    if nu's closure is not totally split, nu = {0,0,0} is FORCED\n\nThat is a falsifiable narrowing of the residual this bean calls unnarrowable by\nhypercharge -- and it is unnarrowable by hypercharge, correctly; it just is not\nunnarrowable in general.\n\n### d is NOT separated -- honest negative\n\n`d_residual_not_separated_at_swap`: both d-survivors have shape (2,1), so at a\npi with orbits {0,1} and {2} BOTH are realisable -- {-1,-1,1} with the doubled\nvalue on the 2-orbit, {-1,0,0} with 0 there. Separating d needs which VALUE sits\non which orbit, which the framing condition alone does not supply. So this\nconstraint halves the residual (2.2 -> 2.1), it does not close it.\n\n### What this does and does not change\n\nDoes NOT change: the totals are still PINNED BY THE SM TARGET, not computed\n(item 1 stands). Y stays enumerated, not derived, and\nconj:sm-hypercharge-invariant stays open. This adds no braid word.\n\nDoes change: the residual is no longer a free choice among enumerated survivors.\nHalf of it is now a PREDICTION about the braid -- \"nu's closure is totally split\niff nu = {-1,0,1}\" -- testable the moment the framed braid words of item 1\nexist. The next honest step in this bean is unchanged, but its payoff is larger:\nthose words now decide a recorded question rather than merely being checked\nagainst 3Q.\n\nlean-direct exit 0; #print axioms clean on all eight decls (const_ is\n[Quot.sound] only); no sorry / axiom / native_decide.\n\n## ν RESOLVED: the framed braid word, and {-1,0,1} refuted (2026-08-17)\n\nThe missing input was in the corpus. `knot-particle-dictionary.md:4`:\n\n  > \"Fermions (n odd) are KNOTS (1 component, half-integer spin) ... Quarks are\n  >  Borromean-linked unknots in the exceptional divisor.\"\n\nLeptons close to ONE component; quarks sit in the THREE-component Borromean\nbraid. Verified on the words themselves (permutation of the braid word):\n\n    sigma1 sigma2          3-cycle    1 component   the unknot\n    (sigma1 sigma2)^2      3-cycle    1 component   the trefoil\n    (sigma1 sigma2^-1)^3   identity   3 components  Borromean\n\n### The framed braid word for nu\n\n    beta_nu = sigma1 sigma2  in B_3,  framing t = (0,0,0)\n\nIts closure is the unknot -- one component, transitive permutation -- so\ncomponent-constancy forces a CONSTANT framing, and the pinned total 3Q(nu) = 0\nfixes the common value to 0.\n\n### Lean (all sorry-free, lean-direct exit 0)\n\n    lepton_framing_determined     transitive pi + total 3Q  =>  t == Q\n    nu_framing_is_zero            Q = 0  =>  nu = {0,0,0}\n    nu_distinct_multiset_excluded a knot closure cannot have an injective\n                                  framing  =>  {-1,0,1} is REFUTED\n    e_framing_is_neg_one          Q = -1  =>  e = {-1,-1,-1}, derived not enumerated\n    u_multiset_available_at_identity  Borromean identity-pi keeps {0,1,1} available\n\nSo the residual is 1.2.2.1 -> 1.2.1.1: nu's ambiguity is CLOSED, d's remains\n(both d-survivors share shape (2,1); see d_residual_not_separated_at_swap).\n\n### What is now derived vs still anchored -- do not overstate\n\nDERIVED: given the total, the lepton multiset is FORCED, not selected. e's\nunique survivor and nu's {0,0,0} both follow from \"leptons are knots\" plus\ncomponent-constancy. The exclusion of {-1,0,1} needs no total at all -- a knot\nclosure simply cannot carry an injective framing.\n\nSTILL ANCHORED: the TOTAL twist is pinned by the SM target (3Q), exactly as htw2\nitem 1 says. This does not derive Q(f), and conj:sm-hypercharge-invariant stays\nopen. What changed is that the strand-refinement residual -- the part htw2 shows\nhypercharge provably cannot reach -- is now decided for the leptons by framework\nstructure rather than left to enumeration.\n\nThe u/quark side is CONSISTENT rather than derived: identity-pi leaves {0,1,1}\navailable, and a transitive pi would have KILLED it. That the corpus assigns\nquarks to the 3-component Borromean braid is what makes the battery's u-answer\nsurvivable at all -- a nontrivial cross-check that passes.\n\n## d closed -- CONDITIONALLY, and the condition is named (2026-08-17)\n\n`QOU/StandardModel/SignCoherentTwist.lean` -- lean-direct exit 0, no sorry /\naxiom / native_decide, #print axioms standard-Mathlib only.\n\nComponent-constancy is PROVABLY blind to d (both survivors have shape (2,1)),\nso separating d needs a constraint on which VALUE sits where. Exactly one\nuniform rule does it:\n\n    SignCoherent t  :=  no strand pair carries twists of opposite sign\n\nApplied to the pinned totals it collapses the residual completely:\n\n    u   2   {0,1,1}                 coherent          1\n    d  -1   {-1,-1,1} / {-1,0,0}    NO  / yes         2 -> 1\n    nu  0   {-1,0,1}  / {0,0,0}     NO  / yes         2 -> 1\n    e  -3   {-1,-1,-1}              coherent          1\n\n    1.2.2.1  ->  1.1.1.1\n\n  no_positive_of_negative_total  coherence + negative total => no positive strand\n                                 (this is the whole mechanism: {-1,-1,1} dies\n                                 because it carries +1 while its total is -1)\n  d_multiset_forced              range + total -1 + coherence => {-1,0,0}\n  d_mixed_sign_not_coherent      the excluded survivor, named\n  {d,u,e,nu}_survivor_coherent   the rule destroys NOTHING else -- uniformity\n\n### Status: ASSUMPTION, not derivation -- do not launder this\n\nSignCoherent is the HELON-MODEL structure (Bilson-Thompson, already cited in the\ncorpus for the 1/3 normalisation): a fermion's helons carry twists of a single\nsign. A corpus grep finds NO framework statement of it. Its physical reading --\nthat a state carrying +1 and -1 on different strands contains an internal\nbar-conjugate pair, since bar negates the twist -- is suggestive, not a proof.\n\nSo d = {-1,0,0} is CONDITIONAL on adopting sign-coherence. Under the anti-fit\ndiscipline that import must be named, and it is, in the file's own docstring and\nhere. It is not wired to anything.\n\n### The corroboration, and why it is only that\n\nSign-coherence independently forces nu = {0,0,0} -- the SAME answer\nComponentFraming.nu_framing_is_zero DERIVES from \"leptons are knots\". The two\nroutes are epistemically different (derived vs imported) and agree where they\noverlap. That is evidence the convention is the right one; it is NOT a\nderivation of it. d is where only the assumed route reaches, which is precisely\nwhy d stays labelled conditional while nu does not.\n\n### What would upgrade it\n\nDeriving sign-coherence from the framework -- most plausibly from the bar\ninvolution (bar negates the twist, so a mixed-sign state is bar-composite) plus\nwhatever forbids a fundamental fermion from carrying an internal conjugate pair.\nThat is a real, well-posed target and it is NOT done here.\n\n## UPGRADE: sign-coherence is a NORMAL FORM, not an import (2026-08-17)\n\nThe section above labelled sign-coherence a Bilson-Thompson convention and said\nthe well-posed upgrade was deriving it. A sibling branch\n(claude/agent-discussions-queue-gibk4e, bean qou-pkf3, commit 97d45b51ca) landed\nthe missing half hours later:\n\n  > \"On the defining representation the twist axiom forces theta_V = q^{1/2} . id_V\"\n  > \"Without a twist a braid closure is only a FRAMED link\"\n\nBecause theta_V is a SCALAR multiple of the identity, opposite framings on two\nstrands cancel EXACTLY, as morphisms:\n\n    theta_V (x) theta_V^{-1} = q^{1/2} . q^{-1/2} . id = id\n\nSo a (+1,-1) strand pair is RIBBON-INVISIBLE. Cancelling it rewrites the same\nstate; it is not a different physical choice. And cancellation preserves the\ntotal (cancel_preserves_total), hence preserves Q_twist = T/3, Y, and the Z6\nlayer -- so reduction is invisible to every constraint the battery imposes.\n\nReducing until no such pair remains lands in a sign-coherent framing, and for\nentries in {-1,0,1} the reduced form is UNIQUE per total (verified over all 27\nassignments; reduction preserves the total in every case):\n\n    total  -3         -2        -1       0       1       2       3\n    form   {-1,-1,-1} {-1,-1,0} {-1,0,0} {0,0,0} {0,0,1} {0,1,1} {1,1,1}\n\nThe two survivors sign-coherence excluded are exactly the UN-REDUCED SPELLINGS\nof the two it keeps:\n\n    d  {-1,-1,1} -> {-1,0,0}\n    nu {-1,0,1}  -> {0,0,0}\n\n### Lean\n\n  coherent_iff_all_same_sign  coherent <-> all non-negative or all non-positive\n  d_forms_same_weight         the excluded and kept d forms carry the SAME\n                              ribbon weight theta^total -- the choice between\n                              them is a choice of representative\n  nu_forms_same_weight        same for nu\n  cancel_preserves_total      the reduction step leaves the total fixed\n\nlean-direct exit 0; #print axioms [propext] / [propext, Quot.sound]; no sorry /\naxiom / native_decide.\n\n### Status change, precisely\n\nWAS: d = {-1,0,0} conditional on an imported helon convention.\nNOW: d = {-1,0,0} follows from theta_V being scalar -- categorical structure of\nthe corpus -- plus the interpretive step that the physical state is the\nribbon-equivalence class rather than a chosen spelling.\n\nThe remaining caveat is that second step, and it is stated rather than buried.\nIt is much weaker than the original import: it is a statement about what counts\nas the same state, not a borrowed rule about helon signs.\n\nCross-check unchanged and now better motivated: sign-coherence forces\nnu = {0,0,0}, the same answer ComponentFraming.nu_framing_is_zero DERIVES from\n\"leptons are knots\". Two routes, agreeing.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-kebu` (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead\nContent is untouched; only this work item is closed."
+}
+</script>
+<style>
+:root {
+  --fa-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --fa-font-serif: Georgia, "Times New Roman", Times, serif;
+  --fa-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  --fa-text-2xs: 0.6875rem;
+  --fa-text-xs: 0.75rem;
+  --fa-text-sm: 0.875rem;
+  --fa-text-base: 1rem;
+  --fa-text-md: 1.125rem;
+  --fa-text-lg: 1.25rem;
+  --fa-text-xl: 1.5rem;
+  --fa-text-2xl: 2rem;
+}
+
+:root {
+  --bb-ground: #121211;
+  --bb-ink: #ffffff;
+  --bb-ink-2: #c3c2b7;
+  --bb-muted: #9a9890;
+}
+:root[data-fa-scheme="light"] {
+  --bb-ground: #f4f4f0;
+  --bb-ink: #0b0b0b;
+  --bb-ink-2: #4a4946;
+  --bb-muted: #64635e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) {
+    --bb-ground: #f4f4f0;
+    --bb-ink: #0b0b0b;
+    --bb-ink-2: #4a4946;
+    --bb-muted: #64635e;
+  }
+}
+body {
+  margin: 0;
+  padding: 1.25rem 1.5rem 3.5rem;
+  font-family: var(--fa-font-sans);
+  background: var(--bb-ground);
+  color: var(--bb-ink);
+}
+.bb-shell {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.bb-head h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.25;
+  margin: 0.45rem 0 0.35rem;
+  color: var(--bb-ink);
+}
+.bb-head p {
+  font-size: var(--fa-text-sm);
+  margin: 0 0 1rem;
+  color: var(--bb-ink-2);
+}
+.bb-head a {
+  color: var(--bb-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+</style>
+<style>
+/*
+ * The work-plan dashboard's styles.
+ *
+ * Split out of `docs-ui.css` for the reason `work-plan.js` is split out of
+ * `docs-ui.js`: `scripts/state-visualizer.ts` INLINES these bytes into every
+ * generated visualiser page, and a rule that exists twice is a rule free to
+ * drift between the two surfaces it paints.
+ */
+
+/* What the bean store and the todo store currently hold, on the page that
+   documents them. `work-plan.js` builds the markup.
+
+   ## The surface is set HERE, deliberately
+
+   Every contrast figure quoted below is measured against a surface, and a
+   figure measured against a surface the chart does not render on is not a
+   measurement. just-the-docs defines none of the custom properties the rest
+   of this file falls back around, so inheriting "whatever the page ground
+   happens to be" would leave those numbers unverifiable. The panel therefore
+   paints its own surface and the numbers hold.
+
+   ## The colours, and which rule each one follows
+
+   One series colour, because the chart has one series: sequential blue, step
+   400 on the dark surface and 450 on the light one. Both clear 3:1 against
+   the surface set here.
+
+   The four status colours are RESERVED for state and are never reused as
+   series colours. Bean statuses take none of them on purpose — a bean being
+   `todo` is its ordinary resting state, not a warning, and an interface that
+   paints ordinary state amber teaches a reader to ignore amber.
+
+   ## Measured, and mitigated rather than argued away
+
+   `warning` (#fab219) and `serious` (#ec835a) sit ΔE 13.6 apart in normal
+   vision, below the 15 floor, and on the LIGHT surface both fall under 3:1
+   (1.79 and 2.57). Those two are also the two findings this dashboard emits
+   most. The mitigation is the documented one and it is structural, not a
+   matter of care: every finding row carries a distinct ICON and a distinct
+   WORD as well as its colour, so no finding is ever distinguished by hue
+   alone. Removing either the icon or the label re-opens this. */
+
+.fa-workplan {
+  /* Dark is the default scheme on this site; light is the override below. */
+  --fa-wp-surface: #1a1a19;
+  --fa-wp-ink: #ffffff;
+  --fa-wp-ink-2: #c3c2b7;
+  --fa-wp-muted: #898781;
+  --fa-wp-border: rgba(255, 255, 255, 0.10);
+  --fa-wp-track: #2c2c2a;
+  --fa-wp-series: #3987e5;
+  --fa-wp-good: #0ca30c;
+  --fa-wp-warning: #fab219;
+  --fa-wp-serious: #ec835a;
+  --fa-wp-critical: #d03b3b;
+  /* Critical as TEXT: #d03b3b on the dark surface is 3.62:1, under WCAG's
+     4.5:1 for the badge's 11.5px label (axe, beans dashboard, 2026-10-03, the
+     first time a critical finding was shown). The reserved status hue stays
+     for fills; text takes this shade (5.07:1). Light keeps #d03b3b (4.68:1). */
+  --fa-wp-critical-text: #e85c5c;
+  /* Series as TEXT (the in-progress status word): #3987e5 is 4.79:1 here, so
+     dark keeps it; light needs its own shade, below. */
+  --fa-wp-series-text: #3987e5;
+  /* The other status hues as TEXT. On the dark surface each hue clears 4.5:1
+     itself (good 5.19, warning 9.49, serious 6.60). On the light one none
+     does (3.27, 1.79, 2.57) — axe on /beans/, 2026-10-10: every warning badge
+     label at 1.78:1 — so the light override gives each a darker shade. The
+     icon-and-word mitigation above is for telling statuses APART; it does not
+     make a label legible. */
+  --fa-wp-good-text: var(--fa-wp-good);
+  --fa-wp-warning-text: var(--fa-wp-warning);
+  --fa-wp-serious-text: var(--fa-wp-serious);
+  margin: 1.5rem 0;
+}
+
+:root[data-fa-scheme="light"] .fa-workplan {
+  --fa-wp-surface: #fcfcfb;
+  --fa-wp-ink: #0b0b0b;
+  --fa-wp-ink-2: #52514e;
+  --fa-wp-border: rgba(11, 11, 11, 0.10);
+  --fa-wp-track: #e1e0d9;
+  --fa-wp-series: #2a78d6;
+  /* #2a78d6 as 10.9px text on #fcfcfb is 4.30:1, under WCAG's 4.5:1 (axe,
+     /beans/, 2026-10-14). Fills and outlines keep it; text takes 4.80:1. */
+  --fa-wp-series-text: #2470cc;
+  --fa-wp-critical-text: #d03b3b;
+  /* 5.18, 5.77 and 5.75:1 on #fcfcfb; muted 5.28 (#898781 was 3.50). */
+  --fa-wp-good-text: #0a7d0a;
+  --fa-wp-warning-text: #8a5a00;
+  --fa-wp-serious-text: #a8461c;
+  --fa-wp-muted: #6b6a65;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-fa-scheme="dark"]) .fa-workplan {
+    --fa-wp-surface: #fcfcfb;
+    --fa-wp-ink: #0b0b0b;
+    --fa-wp-ink-2: #52514e;
+    --fa-wp-border: rgba(11, 11, 11, 0.10);
+    --fa-wp-track: #e1e0d9;
+    --fa-wp-series: #2a78d6;
+    --fa-wp-series-text: #2470cc;
+    --fa-wp-critical-text: #d03b3b;
+    --fa-wp-good-text: #0a7d0a;
+    --fa-wp-warning-text: #8a5a00;
+    --fa-wp-serious-text: #a8461c;
+    --fa-wp-muted: #6b6a65;
+  }
+}
+
+.fa-workplan-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+/* Above the breakpoint the two panels are NOT equal: the counts are five short
+   numbers and the findings are sentences. An `auto-fit` split gave each half
+   the row and set the findings in a 17rem column, where a one-line finding ran
+   to six lines. Measured on the rendered page — which is why the page gets
+   rendered. */
+@media (min-width: 60rem) {
+  .fa-workplan-board { grid-template-columns: minmax(13rem, 0.7fr) 2fr; }
+}
+
+/* The chart spans the row: its labels are epic titles and a half-width column
+   clamps every one of them to two lines of ellipsis. */
+.fa-workplan-panel--wide { grid-column: 1 / -1; }
+
+.fa-workplan-panel {
+  background: var(--fa-wp-surface);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem 1rem;
+  color: var(--fa-wp-ink);
+}
+
+.fa-workplan-panel-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.6rem;
+}
+.fa-workplan-panel-title + * + .fa-workplan-panel-title { margin-top: 1.1rem; }
+
+/* ── Counts ─────────────────────────────────────────────────────────────
+   Numbers, not a four-bar chart restating the same four numbers. */
+
+.fa-workplan-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+}
+
+.fa-workplan-count { display: flex; flex-direction: column-reverse; }
+
+.fa-workplan-count-value {
+  margin: 0;
+  font-size: var(--fa-text-lg);
+  font-weight: 600;
+  line-height: 1.15;
+  /* Text ink, never a series colour: a count is a number, not a mark. */
+  color: var(--fa-wp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.fa-workplan-count.is-hero .fa-workplan-count-value { font-size: var(--fa-text-2xl); }
+
+.fa-workplan-count-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+
+/* ── The bar chart ──────────────────────────────────────────────────────
+   Horizontal because the categories are epic titles. One series, so no
+   legend: the caption names it. Every row carries its label and its value as
+   text, which is what makes the chart its own table view. */
+
+.fa-workplan-chart { margin: 0; }
+
+.fa-workplan-chart-title {
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--fa-wp-muted);
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fa-workplan-bar-row {
+  display: block;
+  margin: 0;
+}
+
+.fa-workplan-bar-label {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.fa-workplan-bar-track {
+  background: var(--fa-wp-track);
+  border-radius: 4px;
+  height: 0.85rem;
+  overflow: hidden;
+}
+
+.fa-workplan-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--fa-wp-series);
+  /* Rounded on the free end only: the bar is anchored to its baseline and a
+     rounded start would read as floating off it. */
+  border-radius: 0 4px 4px 0;
+}
+
+.fa-workplan-bar-value {
+  font-size: var(--fa-text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--fa-wp-ink);
+}
+
+/* ── Findings ───────────────────────────────────────────────────────────
+   Icon, word, sentence. The colour is the third channel, never the first. */
+
+.fa-workplan-finding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 0.7rem;
+}
+
+.fa-workplan-finding-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 28px;
+  padding: 0.2rem 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+
+.fa-workplan-chip-glyph {
+  display: inline-flex;
+  align-items: center;
+}
+.fa-workplan-chip-glyph .fa-workplan-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.fa-workplan-finding-chip.is-good { color: var(--fa-wp-good-text); }
+.fa-workplan-finding-chip.is-warning { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding-chip.is-serious { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding-chip.is-critical { color: var(--fa-wp-critical-text); }
+
+/* Active badge filter chip inverts to ink ground + surface lettering (>17:1 in both schemes). */
+.fa-workplan-finding-chip.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+}
+
+.fa-workplan-more-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  min-width: 28px;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.65rem;
+  font-weight: 500;
+}
+
+.fa-workplan-more-row {
+  list-style: none;
+  margin: 0.2rem 0 0.25rem;
+}
+.fa-workplan-more-row > .fa-workplan-more-btn {
+  margin-top: 0.15rem;
+}
+
+/* Native [hidden] must override display:grid / display:flex on capped rows. */
+.fa-workplan [hidden] {
+  display: none !important;
+}
+
+.fa-workplan-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fa-workplan-finding {
+  display: grid;
+  /* minmax(0, …): a bare `1fr` track will not shrink below its longest word,
+     so a long bean title pushed the beans dashboard to 401px at a 390px
+     viewport once vhqq surfaced 59 blocked-without-expiry rows. */
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
+  font-size: var(--fa-text-sm);
+  line-height: 1.45;
+}
+
+.fa-workplan-finding-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fa-workplan-icon { width: 1rem; height: 1rem; flex: none; }
+
+.fa-workplan-finding.is-good .fa-workplan-finding-badge { color: var(--fa-wp-good-text); }
+.fa-workplan-finding.is-warning .fa-workplan-finding-badge { color: var(--fa-wp-warning-text); }
+.fa-workplan-finding.is-serious .fa-workplan-finding-badge { color: var(--fa-wp-serious-text); }
+.fa-workplan-finding.is-critical .fa-workplan-finding-badge { color: var(--fa-wp-critical-text); }
+
+/* The sentence stays in text ink. A finding's words are read; its colour is
+   glanced at, and a paragraph in status colour is neither. */
+.fa-workplan-finding-text { color: var(--fa-wp-ink-2); overflow-wrap: anywhere; }
+
+/* ── Links ──────────────────────────────────────────────────────────────
+   Identity by UNDERLINE, in text ink, never by hue.
+
+   A link colour here would be a sixth colour to validate against this
+   surface, and it would sit inside sentences whose only other colour is a
+   RESERVED status hue — so a blue bean id beside an amber NO EXPIRY badge
+   would read as a fourth severity. Underline also survives forced-colors,
+   greyscale print and a colour-blind reader, which a hue does not.
+
+   A reference that could not be resolved renders as plain text with no
+   underline, which is the visible difference between "follow this" and "this
+   points somewhere I could not reach". */
+.fa-workplan-ref {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+.fa-workplan-ref:hover { text-decoration-thickness: 2px; }
+
+/* The pencil. A published page cannot write back to the repository, so the
+   honest control is the one that takes you where writing happens — the same
+   argument `.fa-node-edit` makes on every other content object here. */
+.fa-workplan-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  box-sizing: border-box;
+  vertical-align: -0.15em;
+  color: var(--fa-wp-muted);
+  text-decoration: none;
+}
+.fa-workplan-edit:hover { color: var(--fa-wp-ink); }
+.fa-workplan-edit .fa-workplan-icon { width: 0.85rem; height: 0.85rem; }
+
+/* One shape for every action on this board — the epic link, the scope button
+   and the clear button — because they are the same kind of thing to a reader
+   even though two are buttons and one is an anchor. */
+.fa-workplan-action {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--fa-wp-ink);
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+.fa-workplan-action:hover { background: var(--fa-wp-track); }
+.fa-workplan-action:focus-visible {
+  outline: 2px solid var(--fa-wp-series);
+  outline-offset: 1px;
+}
+
+.fa-workplan-bean-list { margin: 0; padding: 0; list-style: none; }
+.fa-workplan-bean-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.12rem 0;
+  font-size: var(--fa-text-xs);
+}
+/* A status word, never a status colour alone — the reserved-status rule: it
+   ships with a label, and here the label IS the mark. */
+.fa-workplan-bean-status {
+  flex: 0 0 auto;
+  min-width: 5.2rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-ink-2);
+}
+.fa-workplan-bean-status.is-in-progress { color: var(--fa-wp-series-text); }
+.fa-workplan-bean-blocked {
+  flex: 0 0 auto;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-warning-text);
+}
+/* A blocker's id inside the badge (bean `vhqq`): ids are case-sensitive, so
+   the badge's uppercase does not apply to them. */
+.fa-workplan-block-edge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono);
+}
+a.fa-workplan-block-edge { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-block-edge.is-dangling { font-style: italic; }
+.fa-workplan-bean-link { color: var(--fa-wp-ink); }
+a.fa-workplan-bean-link { text-decoration: underline; text-underline-offset: 0.15em; }
+.fa-workplan-bean-empty { margin: 0; font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); }
+
+/* The scoped row stays visible among the others rather than replacing them,
+   so the way back is never further than the bar you came from.
+   SELECTION IS NOT THE SAME INK AS HOVER: the first draft gave both the same
+   background, so the row you had chosen and the row your pointer happened to
+   rest on were indistinguishable. Hover stays a wash; selection adds an
+   accent rule in the series colour and is announced with aria-current. */
+
+/* ONE ROW, ABOVE THE PANELS. */
+.fa-workplan-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.2rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-filter-label { color: var(--fa-wp-ink-2); }
+.fa-workplan-filter-value { color: var(--fa-wp-ink); font-weight: 600; }
+
+/* Type filter bar — pill buttons for filtering by bean type */
+.fa-workplan-type-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.fa-workplan-type-btn {
+  font: inherit;
+  font-size: var(--fa-text-xs);
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--fa-wp-track, rgba(255,255,255,0.15));
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+  cursor: pointer;
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.fa-workplan-type-btn:hover {
+  background: var(--fa-wp-track, rgba(255,255,255,0.08));
+  color: var(--fa-wp-ink);
+}
+/* The selected chip INVERTS: ink ground, surface lettering. It read
+   `var(--fa-wp-bg, #0d0d0d)`, a property nothing defines, so the fallback
+   painted near-black text on the near-black ink of the light scheme and the
+   active chip showed as a blank black pill. The surface token is defined in
+   both schemes, so the inversion now holds in each by construction. */
+.fa-workplan-type-btn.is-active {
+  background: var(--fa-wp-ink);
+  color: var(--fa-wp-surface);
+  border-color: var(--fa-wp-ink);
+  font-weight: 600;
+}
+.fa-workplan-type-btn:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+
+/* Search within the beans (#2418). A full-width row under the type chips,
+   with a visible label: a placeholder is not a label. Inks are the panel's
+   own tokens, so it holds in both schemes. */
+.fa-workplan-search {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.fa-workplan-search label {
+  font-size: var(--fa-text-sm);
+  font-weight: 600;
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input {
+  flex: 1 1 16rem;
+  min-height: 2.25rem;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--fa-wp-ink-2);
+  border-radius: 6px;
+  background: var(--fa-wp-surface);
+  color: var(--fa-wp-ink);
+}
+.fa-workplan-search-input::placeholder { color: var(--fa-wp-ink-2); opacity: 1; }
+.fa-workplan-search-input:focus-visible {
+  outline: 2px solid var(--fa-wp-ink);
+  outline-offset: 2px;
+}
+.fa-workplan-results .fa-workplan-bean-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+/* Each result is a link a reader is expected to click, so it meets the 24px
+   target floor (WCAG 2.2 2.5.8) — rows of 15px text did not, measured. */
+.fa-workplan-results .fa-workplan-bean-row { padding: 0.15rem 0; }
+.fa-workplan-results .fa-workplan-bean-link {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+.fa-workplan-bean-id {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin-right: 0.4rem;
+}
+
+/* When this page was built, from which commit, and how far main has moved
+   since. Muted ink: it qualifies every number below rather than being one. */
+.fa-workplan-stamp {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 1rem;
+}
+.fa-workplan-stamp code { font-size: 0.95em; }
+
+.fa-workplan-empty,
+.fa-workplan-fallback {
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink-2);
+  margin: 0;
+}
+
+/* Forced colours: the status hues are gone and the icon and the word are all
+   that is left, which is exactly what they were there for. */
+@media (forced-colors: active) {
+  .fa-workplan-panel { border-color: CanvasText; }
+  .fa-workplan-bar-fill { background: Highlight; }
+  .fa-workplan-finding-badge { color: CanvasText; }
+}
+
+@media (max-width: 40rem) {
+  .fa-workplan-finding {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .fa-workplan-bar-label {
+    -webkit-line-clamp: 5;
+  }
+}
+
+/* ── Milestone bars ─────────────────────────────────────────────────────
+   A PART-TO-WHOLE bar: 100% means every bean beneath the milestone is
+   closed. The label is a button that opens that goal in the tree below,
+   with the bean's file one small link beside it.
+
+   The counts sit beside the percentage because the share is bean-weighted
+   and the counts are what a reader can reconcile against the bar. */
+
+.fa-workplan-bar-row--progress {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label value"
+    "track track"
+    "note  note"
+    "spark spark";
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.35rem 0 0.5rem;
+}
+
+.fa-workplan-bar-row--progress .fa-workplan-bar-label-wrap { grid-area: label; }
+button.fa-workplan-bar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+button.fa-workplan-bar-label:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-bar-file {
+  font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2);
+  display: inline-flex; align-items: center; min-height: 24px; min-width: 24px;
+}
+.fa-workplan-bar-row--progress .fa-workplan-bar-track { grid-area: track; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-value { grid-area: value; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-note { grid-area: note; }
+.fa-workplan-bar-row--progress .fa-workplan-bar-burndown { grid-area: spark; }
+
+/* The burn-down line (bean hf2q slice 4): open beans beneath a goal per day. */
+.fa-workplan-burndown { display: block; max-width: 100%; height: auto; overflow: visible; }
+.fa-workplan-burndown-line { fill: none; stroke: var(--fa-wp-series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fa-workplan-burndown-dot { fill: var(--fa-wp-series); }
+
+.fa-workplan-bar-note {
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The coverage denominator, under the list rather than in a footnote: three
+   shares with no denominator invite the reading that they describe the whole
+   work plan. */
+.fa-workplan-chart-note {
+  font-size: var(--fa-text-xs);
+  line-height: 1.5;
+  color: var(--fa-wp-muted);
+  margin: 0.75rem 0 0;
+  max-width: 62ch;
+}
+
+/* ── The work-plan tree: goal → epic → feature → story ─────────────────
+   Native <details>, so open/closed, keyboard and screen-reader behaviour are
+   the browser's own. Indentation by nesting, one rule on the left per level,
+   so depth reads without counting pixels. */
+.fa-workplan-tree-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.fa-workplan-tree-closed { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); cursor: pointer; }
+.fa-workplan-tree-closed input { width: 1rem; height: 1rem; vertical-align: -0.15em; }
+.fa-workplan-tree { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.fa-workplan-tree.is-root { padding-left: 0; margin-top: 0.5rem; }
+.fa-workplan-tree .fa-workplan-tree { border-left: 1px solid var(--fa-wp-border); margin-left: 0.45rem; }
+.fa-workplan-tree-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  min-height: 1.5rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: var(--fa-text-sm);
+}
+.fa-workplan-tree-row.is-leaf { padding-left: 1.2rem; }
+summary.fa-workplan-tree-row { cursor: pointer; list-style: none; }
+summary.fa-workplan-tree-row::-webkit-details-marker { display: none; }
+/* The caret is a mark AND a position: closed ▸, open ▾. A branch's caret is
+   its disclosure button, 24px square (WCAG 2.2 2.5.8). */
+summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle::before {
+  content: "\25B8";
+  color: var(--fa-wp-muted);
+}
+summary.fa-workplan-tree-row::before { flex: 0 0 0.9rem; }
+details[open] > summary.fa-workplan-tree-row::before,
+.fa-workplan-tree-toggle[aria-expanded="true"]::before { content: "\25BE"; }
+.fa-workplan-tree-toggle {
+  flex: 0 0 auto;
+  width: 24px; height: 24px;
+  margin: 0 -0.2rem 0 -0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  align-self: center;
+}
+summary.fa-workplan-tree-row:hover,
+.fa-workplan-tree-toggle:hover { background: var(--fa-wp-track); }
+summary.fa-workplan-tree-row:focus-visible,
+.fa-workplan-tree-toggle:focus-visible { outline: 2px solid var(--fa-wp-series); outline-offset: 1px; }
+.fa-workplan-tree-type {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  font-size: var(--fa-text-2xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fa-wp-muted);
+}
+.fa-workplan-tree-type.is-milestone,
+.fa-workplan-tree-type.is-epic { color: var(--fa-wp-ink); font-weight: 600; }
+.fa-workplan-tree-row .fa-workplan-bean-status { min-width: 5.2rem; }
+/* The title takes the slack, so the count and the button stay on its line
+   instead of wrapping under the type column. */
+.fa-workplan-tree-row .fa-workplan-bean-link {
+  flex: 1 1 16rem; min-width: 0;
+  /* WCAG 2.5.8: a 24px target, as the results list gives its links. */
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+.fa-workplan-tree-count { font-size: var(--fa-text-xs); color: var(--fa-wp-ink-2); white-space: nowrap; }
+.fa-workplan-tree-focus { font-size: var(--fa-text-2xs); padding: 0.05rem 0.4rem; min-height: 24px; min-width: 24px; }
+/* A filter's match is marked by weight and a rule, not by colour alone. */
+.fa-workplan-tree-row.is-match { box-shadow: inset 3px 0 0 var(--fa-wp-series); }
+.fa-workplan-tree-row.is-match .fa-workplan-bean-link { font-weight: 600; }
+.fa-workplan-tree-branch.is-loose > summary { color: var(--fa-wp-ink-2); font-style: italic; }
+@media (max-width: 40rem) {
+  .fa-workplan-tree-type, .fa-workplan-tree-row .fa-workplan-bean-status { min-width: 0; }
+  .fa-workplan-tree { padding-left: 0.7rem; }
+}
+
+/* A work plan's marker (work item folio-assistant-exrp): an epic or milestone
+   that names the process it runs. Quiet, so the tree still reads as a tree. */
+.fa-workplan-plan {
+  /* Its own line under the title, after the counts, so the row's right-hand
+     column (counts, "Only this") stays where the other rows have it. */
+  flex: 1 0 100%;
+  order: 99;
+  padding-left: 1.6rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-muted);
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.fa-workplan-plan-label {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.fa-workplan-plan code {
+  font-size: inherit;
+}
+.fa-workplan-plan-proposal-link {
+  color: inherit;
+}
+.fa-workplan-plan-items {
+  margin-left: 0.5rem;
+  font-size: inherit;
+}
+
+
+.bb-bean-view.fa-workplan {
+  margin: 0;
+}
+.bb-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+  margin: 0 0 0.75rem;
+}
+.bb-breadcrumb a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-breadcrumb-sep {
+  color: var(--fa-wp-muted);
+}
+.bb-hero {
+  margin-bottom: 1rem;
+}
+.bb-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+.bb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--fa-wp-border);
+  background: var(--fa-wp-track);
+  color: var(--fa-wp-ink);
+  font-size: var(--fa-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+.bb-pill.is-id {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-weight: 500;
+  background: transparent;
+  color: var(--fa-wp-ink-2);
+}
+.bb-pill.is-status.is-in-progress {
+  color: var(--fa-wp-series-text);
+  border-color: var(--fa-wp-series);
+  background: transparent;
+}
+.bb-pill.is-status.is-completed {
+  color: var(--fa-wp-good-text);
+  border-color: var(--fa-wp-good-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-critical {
+  color: var(--fa-wp-critical-text);
+  border-color: var(--fa-wp-critical-text);
+  background: transparent;
+}
+.bb-pill.is-priority.is-prio-high {
+  color: var(--fa-wp-warning-text);
+  border-color: var(--fa-wp-warning-text);
+  background: transparent;
+}
+.bb-hero h1 {
+  font-size: var(--fa-text-xl);
+  line-height: 1.3;
+  margin: 0 0 0.65rem;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--fa-wp-border);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.bb-actions .fa-workplan-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+}
+.bb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.bb-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fa-text-sm);
+}
+.bb-meta tr + tr th,
+.bb-meta tr + tr td {
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-meta th {
+  text-align: left;
+  padding: 0.42rem 0.9rem 0.42rem 0;
+  vertical-align: top;
+  font-weight: 600;
+  font-size: var(--fa-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--fa-wp-muted);
+  white-space: nowrap;
+  width: 6.5rem;
+}
+.bb-meta td {
+  padding: 0.42rem 0;
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-meta a,
+.bb-rel-list a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-meta code,
+.bb-rel-list code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+.bb-rel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+.bb-rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+  padding: 0.2rem 0;
+  font-size: var(--fa-text-sm);
+  min-height: 24px;
+}
+.bb-rel-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+.bb-progress-wrap {
+  margin: 0.6rem 0 0.85rem;
+}
+.bb-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: var(--fa-text-xs);
+  color: var(--fa-wp-ink-2);
+}
+/* Pure-CSS accessible "Show all N (+M more)" / "Show less" disclosure (zero JS). */
+details.bb-more {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.25rem;
+}
+details.bb-more > summary.bb-more-btn {
+  order: 2;
+  align-self: flex-start;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-top: 0.45rem;
+  padding: 0.2rem 0.65rem;
+}
+details.bb-more > summary.bb-more-btn::-webkit-details-marker {
+  display: none;
+}
+details.bb-more[open] > summary.bb-more-btn .bb-more-closed {
+  display: none;
+}
+details.bb-more:not([open]) > summary.bb-more-btn .bb-more-open {
+  display: none;
+}
+details.bb-more > .bb-rel-list,
+details.bb-more > .bb-log-list {
+  order: 1;
+}
+.bb-body {
+  line-height: 1.6;
+  font-size: var(--fa-text-sm);
+  color: var(--fa-wp-ink);
+  overflow-wrap: anywhere;
+}
+.bb-body > :first-child { margin-top: 0; }
+.bb-body > :last-child { margin-bottom: 0; }
+.bb-body h1, .bb-body h2, .bb-body h3, .bb-body h4 {
+  color: var(--fa-wp-ink);
+  line-height: 1.3;
+  margin: 1.35rem 0 0.5rem;
+}
+.bb-body h2 {
+  font-size: var(--fa-text-base, 1rem);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--fa-wp-border);
+}
+.bb-body h3 { font-size: var(--fa-text-sm); }
+.bb-body p, .bb-body ul, .bb-body ol, .bb-body blockquote, .bb-body pre, .bb-body table {
+  margin: 0 0 0.85rem;
+}
+.bb-body ul, .bb-body ol { padding-left: 1.35rem; }
+.bb-body li + li { margin-top: 0.25rem; }
+.bb-body a {
+  color: var(--fa-wp-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.bb-body code {
+  font-family: var(--fa-font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: var(--fa-wp-track);
+  padding: 0.1rem 0.32rem;
+  border-radius: 4px;
+}
+.bb-body pre {
+  background: var(--fa-wp-track);
+  border: 1px solid var(--fa-wp-border);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  overflow-x: auto;
+}
+.bb-body pre code {
+  background: none;
+  padding: 0;
+}
+.bb-body blockquote {
+  border-left: 3px solid var(--fa-wp-series);
+  padding: 0.15rem 0 0.15rem 0.85rem;
+  color: var(--fa-wp-ink-2);
+}
+.bb-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fa-text-xs);
+}
+.bb-body th, .bb-body td {
+  border: 1px solid var(--fa-wp-border);
+  padding: 0.38rem 0.6rem;
+  text-align: left;
+}
+.bb-body th {
+  background: var(--fa-wp-track);
+  font-weight: 600;
+}
+.bb-logs {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fa-wp-border);
+}
+.bb-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.bb-log-item {
+  border-left: 2px solid var(--fa-wp-border);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  color: var(--fa-wp-ink-2);
+  font-size: var(--fa-text-xs);
+}
+.bb-log-item > :first-child { margin-top: 0; }
+.bb-log-item > :last-child { margin-bottom: 0; }
+
+</style>
+<link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><script src="../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../assets/css/navbar-row.css"><script src="../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-2dtsu7qepqi","here":"/en/beans/htw2/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<div class="bb-shell">
+<main class="fa-workplan bb-bean-view">
+<nav class="bb-breadcrumb" aria-label="Breadcrumb">
+  <a href="../">Work plan</a>
+  
+</nav>
+<header class="fa-workplan-panel bb-hero">
+  <div class="bb-badges">
+    <span class="bb-pill is-id">htw2</span>
+    <span class="bb-pill is-type is-task">story</span>
+    <span class="bb-pill is-status is-scrapped">scrapped</span>
+    <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
+  </div>
+  <h1>GAP: per-chiral-fermion framed braid words — derive strand-twist totals (not enumerate). Residual of qou-q377 after the total-twist reduction.</h1>
+  <div class="bb-toolbar">
+    <div class="bb-stamps">
+      <span>Created <time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></span>
+      <span>Updated <time datetime="2026-10-04T15:20:17Z">2026-10-04 15:20 UTC</time></span>
+    </div>
+    <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/htw2--gap-per-chiral-fermion-framed-braid-words-for-strand-twist-total.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
+  </div>
+</header>
+<div class="bb-grid">
+  <section class="fa-workplan-panel" aria-label="Metadata">
+    <h2 class="fa-workplan-panel-title">Details</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Id</th><td><code>htw2</code></td></tr>
+      <tr><th scope="row">Status</th><td>scrapped</td></tr>
+      <tr><th scope="row">Type</th><td>story</td></tr>
+      <tr><th scope="row">Priority</th><td>normal</td></tr>
+      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Created</th><td><time datetime="2026-08-02T00:00:00Z">2026-08-02 00:00 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-10-04T15:20:17Z">2026-10-04 15:20 UTC</time></td></tr>
+    </tbody></table>
+  </section>
+  <section class="fa-workplan-panel" aria-label="Dependencies">
+    <h2 class="fa-workplan-panel-title">Dependencies (1)</h2>
+    <table class="bb-meta"><tbody>
+      <tr><th scope="row">Blocked by</th><td><span class="fa-workplan-bean-empty">None</span></td></tr>
+      <tr><th scope="row">Blocks</th><td><ul class="bb-rel-list"><li class="bb-rel-row"><span class="fa-workplan-bean-status is-completed">completed</span><a href="../qou-kebu/">T2b: derive per-strand twist multisets from framed braid words</a> <a href="../qou-kebu/"><code>qou-kebu</code></a></li></ul></td></tr>
+    </tbody></table>
+  </section>
+</div>
+
+<div class="fa-workplan-panel">
+<section class="bb-body">
+<p>Child of <a href="../qou-q377/"><code>qou-q377</code></a> (hypercharge Y second invariant). <a href="https://github.com/litlfred/qou/pull/4561">PR #4561</a> /
+<code>claude/hypercharge-twist-derivation-2026-08-02</code>.</p>
+<h2>What was closed (derived, Lean sorry-free)</h2>
+<p>The candidate <code>Y = 2(totalTwist/3 − I₃)</code> is a function of the <strong>total
+twist alone</strong>, not the multiset (<code>TwistDatum.Ycand_factors_totalTwist</code>);
+and reproducing a prescribed <code>Y</code> against <code>I₃</code> is <strong>equivalent</strong> to
+<code>totalTwist = 3(I₃ + Y/2) = 3Q</code> (<code>TwistDatum.totalTwist_pinned_of_Ycand</code>).
+So the SM first-generation spectrum <strong>uniquely pins</strong> each fermion's
+total twist: <code>(u,d,ν,e) = (2,−1,0,−3) = 3Q</code>. The enumeration battery's
+"4 of 10 000 survivors" is <code>1·2·2·1</code> — the count of size-3 <code>{−1,0,1}</code>
+multisets realising each pinned total; the residual is <code>Y</code>-invisible
+strand-refinement at fixed total, NOT hypercharge non-uniqueness.</p>
+<h2>The precise residual (still open)</h2>
+<ol>
+<li><strong>Per-chiral-fermion framed braid words are missing.</strong> The corpus
+carries no braid word <code>β_f</code> (with framing) for <code>u_L, d_L, ν_L, e_L, u_R, …</code>. Without them, <code>totalTwist(f)</code> cannot be <em>computed</em> from the
+framework — it is currently <em>pinned by the SM target</em> (an inversion,
+i.e. an anchor, not a derivation).</li>
+<li><strong><code>totalTwist = 3Q</code> is a consistency requirement, not a derivation.</strong>
+It is <code>Q_twist = Q</code> (the falsifiable clause of
+<code>conj:sm-hypercharge-invariant</code>). Deriving the individual-fermion
+electric charge <code>Q(f)</code> — equivalently the framed braid word — from the
+framework is the actual open object. Note the framework's derived
+<code>Q = w/2</code> (Coulomb) is a <em>hadron-level</em> result; it does not assign a
+writhe/charge to an individual chiral fermion.</li>
+<li><strong>The <code>1/3</code> normalisation is the helon (Bilson-Thompson) precedent,
+NOT derived.</strong> <code>Q_twist = totalTwist/3</code> is assumed; a framework
+derivation of the colour-tube charge quantum is a sub-gap.</li>
+</ol>
+<h2>Why the <code>1·2·2·1</code> residual can't be narrowed by hypercharge</h2>
+<p>The two <code>d</code>-survivors <code>{−1,−1,1}</code>, <code>{−1,0,0}</code> (total −1) and the two
+<code>ν</code>-survivors <code>{−1,0,1}</code>, <code>{0,0,0}</code> (total 0) are provably
+indistinguishable by <code>Y</code> (<code>TwistDatum.Ycand_factors_totalTwist</code>; concrete
+witness in the same file). The <code>ℤ₆</code> condition and bar-negation are also
+total-only, so none of them separate the multisets. A separating
+constraint must see the <strong>per-strand</strong> assignment — i.e. the braid word
+/ colour structure of item 1. That is the whole gap.</p>
+<h2>Next honest step</h2>
+<p>Assign a <em>framework</em> framed braid word to each first-generation chiral
+fermion (candidate home: the abelian-H, t=0 crossed-module datum +
+level-k string extension recorded in the 2026-08-01 uploads-round-2
+audit), then COMPUTE its total twist and check <code>= 3Q</code> — rather than
+inverting the SM spectrum. Until then Y stays enumerated, not derived,
+and <code>conj:sm-hypercharge-invariant</code> stays open.</p>
+<h2>A separating constraint exists, and it is shape-sensitive (2026-08-17)</h2>
+<p>This bean asks for exactly one thing:</p>
+<blockquote>
+<p>"A separating constraint must see the PER-STRAND assignment -- i.e. the
+braid word / colour structure of item 1. That is the whole gap."</p>
+</blockquote>
+<p>Component-constancy (bean <a href="../qou-kebu/">qou-kebu</a>,
+<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/ComponentFraming.lean"><code>QOU/StandardModel/ComponentFraming.lean</code></a>) is such a constraint. It is
+sensitive to the multiset's SHAPE, where Y, the Z6 condition and bar-negation
+are all total-only -- so it can see what they provably cannot. Tested against
+this bean's own 1.2.2.1 residual, it separates one ambiguous pair and is blind
+to the other. Both halves recorded; the negative matters as much as the
+positive.</p>
+<pre><code>fermion  total  survivors                 shape(s)          separated?
+u         2     {0,1,1}                   (2,1)             n/a (unique)
+d        -1     {-1,-1,1} / {-1,0,0}      (2,1) / (2,1)     NO  -- blind
+nu        0     {-1,0,1} / {0,0,0}        (1,1,1) / (3)     YES
+e        -3     {-1,-1,-1}                (3)               n/a (unique)
+</code></pre>
+<h3>nu IS separated</h3>
+<p><code>nu_residual_separated_at_swap</code>: at pi = swap 0 1 the constant framing {0,0,0}
+is component-compatible, while NO component framing of that pi is injective. So
+{-1,0,1} requires pi = 1 (totally split), and:</p>
+<pre><code>if nu's closure is not totally split, nu = {0,0,0} is FORCED
+</code></pre>
+<p>That is a falsifiable narrowing of the residual this bean calls unnarrowable by
+hypercharge -- and it is unnarrowable by hypercharge, correctly; it just is not
+unnarrowable in general.</p>
+<h3>d is NOT separated -- honest negative</h3>
+<p><code>d_residual_not_separated_at_swap</code>: both d-survivors have shape (2,1), so at a
+pi with orbits {0,1} and {2} BOTH are realisable -- {-1,-1,1} with the doubled
+value on the 2-orbit, {-1,0,0} with 0 there. Separating d needs which VALUE sits
+on which orbit, which the framing condition alone does not supply. So this
+constraint halves the residual (2.2 -> 2.1), it does not close it.</p>
+<h3>What this does and does not change</h3>
+<p>Does NOT change: the totals are still PINNED BY THE SM TARGET, not computed
+(item 1 stands). Y stays enumerated, not derived, and
+conj:sm-hypercharge-invariant stays open. This adds no braid word.</p>
+<p>Does change: the residual is no longer a free choice among enumerated survivors.
+Half of it is now a PREDICTION about the braid -- "nu's closure is totally split
+iff nu = {-1,0,1}" -- testable the moment the framed braid words of item 1
+exist. The next honest step in this bean is unchanged, but its payoff is larger:
+those words now decide a recorded question rather than merely being checked
+against 3Q.</p>
+<p>lean-direct exit 0; #print axioms clean on all eight decls (const_ is
+[Quot.sound] only); no sorry / axiom / native_decide.</p>
+<h2>ν RESOLVED: the framed braid word, and {-1,0,1} refuted (2026-08-17)</h2>
+<p>The missing input was in the corpus. <code>knot-particle-dictionary.md:4</code>:</p>
+<blockquote>
+<p>"Fermions (n odd) are KNOTS (1 component, half-integer spin) ... Quarks are
+Borromean-linked unknots in the exceptional divisor."</p>
+</blockquote>
+<p>Leptons close to ONE component; quarks sit in the THREE-component Borromean
+braid. Verified on the words themselves (permutation of the braid word):</p>
+<pre><code>sigma1 sigma2          3-cycle    1 component   the unknot
+(sigma1 sigma2)^2      3-cycle    1 component   the trefoil
+(sigma1 sigma2^-1)^3   identity   3 components  Borromean
+</code></pre>
+<h3>The framed braid word for nu</h3>
+<pre><code>beta_nu = sigma1 sigma2  in B_3,  framing t = (0,0,0)
+</code></pre>
+<p>Its closure is the unknot -- one component, transitive permutation -- so
+component-constancy forces a CONSTANT framing, and the pinned total 3Q(nu) = 0
+fixes the common value to 0.</p>
+<h3>Lean (all sorry-free, lean-direct exit 0)</h3>
+<pre><code>lepton_framing_determined     transitive pi + total 3Q  =>  t == Q
+nu_framing_is_zero            Q = 0  =>  nu = {0,0,0}
+nu_distinct_multiset_excluded a knot closure cannot have an injective
+                              framing  =>  {-1,0,1} is REFUTED
+e_framing_is_neg_one          Q = -1  =>  e = {-1,-1,-1}, derived not enumerated
+u_multiset_available_at_identity  Borromean identity-pi keeps {0,1,1} available
+</code></pre>
+<p>So the residual is 1.2.2.1 -> 1.2.1.1: nu's ambiguity is CLOSED, d's remains
+(both d-survivors share shape (2,1); see d_residual_not_separated_at_swap).</p>
+<h3>What is now derived vs still anchored -- do not overstate</h3>
+<p>DERIVED: given the total, the lepton multiset is FORCED, not selected. e's
+unique survivor and nu's {0,0,0} both follow from "leptons are knots" plus
+component-constancy. The exclusion of {-1,0,1} needs no total at all -- a knot
+closure simply cannot carry an injective framing.</p>
+<p>STILL ANCHORED: the TOTAL twist is pinned by the SM target (3Q), exactly as htw2
+item 1 says. This does not derive Q(f), and conj:sm-hypercharge-invariant stays
+open. What changed is that the strand-refinement residual -- the part htw2 shows
+hypercharge provably cannot reach -- is now decided for the leptons by framework
+structure rather than left to enumeration.</p>
+<p>The u/quark side is CONSISTENT rather than derived: identity-pi leaves {0,1,1}
+available, and a transitive pi would have KILLED it. That the corpus assigns
+quarks to the 3-component Borromean braid is what makes the battery's u-answer
+survivable at all -- a nontrivial cross-check that passes.</p>
+<h2>d closed -- CONDITIONALLY, and the condition is named (2026-08-17)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/StandardModel/SignCoherentTwist.lean"><code>QOU/StandardModel/SignCoherentTwist.lean</code></a> -- lean-direct exit 0, no sorry /
+axiom / native_decide, #print axioms standard-Mathlib only.</p>
+<p>Component-constancy is PROVABLY blind to d (both survivors have shape (2,1)),
+so separating d needs a constraint on which VALUE sits where. Exactly one
+uniform rule does it:</p>
+<pre><code>SignCoherent t  :=  no strand pair carries twists of opposite sign
+</code></pre>
+<p>Applied to the pinned totals it collapses the residual completely:</p>
+<pre><code>u   2   {0,1,1}                 coherent          1
+d  -1   {-1,-1,1} / {-1,0,0}    NO  / yes         2 -> 1
+nu  0   {-1,0,1}  / {0,0,0}     NO  / yes         2 -> 1
+e  -3   {-1,-1,-1}              coherent          1
+
+1.2.2.1  ->  1.1.1.1
+</code></pre>
+<p>no_positive_of_negative_total  coherence + negative total => no positive strand
+(this is the whole mechanism: {-1,-1,1} dies
+because it carries +1 while its total is -1)
+d_multiset_forced              range + total -1 + coherence => {-1,0,0}
+d_mixed_sign_not_coherent      the excluded survivor, named
+{d,u,e,nu}_survivor_coherent   the rule destroys NOTHING else -- uniformity</p>
+<h3>Status: ASSUMPTION, not derivation -- do not launder this</h3>
+<p>SignCoherent is the HELON-MODEL structure (Bilson-Thompson, already cited in the
+corpus for the 1/3 normalisation): a fermion's helons carry twists of a single
+sign. A corpus grep finds NO framework statement of it. Its physical reading --
+that a state carrying +1 and -1 on different strands contains an internal
+bar-conjugate pair, since bar negates the twist -- is suggestive, not a proof.</p>
+<p>So d = {-1,0,0} is CONDITIONAL on adopting sign-coherence. Under the anti-fit
+discipline that import must be named, and it is, in the file's own docstring and
+here. It is not wired to anything.</p>
+<h3>The corroboration, and why it is only that</h3>
+<p>Sign-coherence independently forces nu = {0,0,0} -- the SAME answer
+ComponentFraming.nu_framing_is_zero DERIVES from "leptons are knots". The two
+routes are epistemically different (derived vs imported) and agree where they
+overlap. That is evidence the convention is the right one; it is NOT a
+derivation of it. d is where only the assumed route reaches, which is precisely
+why d stays labelled conditional while nu does not.</p>
+<h3>What would upgrade it</h3>
+<p>Deriving sign-coherence from the framework -- most plausibly from the bar
+involution (bar negates the twist, so a mixed-sign state is bar-composite) plus
+whatever forbids a fundamental fermion from carrying an internal conjugate pair.
+That is a real, well-posed target and it is NOT done here.</p>
+<h2>UPGRADE: sign-coherence is a NORMAL FORM, not an import (2026-08-17)</h2>
+<p>The section above labelled sign-coherence a Bilson-Thompson convention and said
+the well-posed upgrade was deriving it. A sibling branch
+(claude/agent-discussions-queue-gibk4e, bean <a href="../qou-pkf3/">qou-pkf3</a>, commit 97d45b51ca) landed
+the missing half hours later:</p>
+<blockquote>
+<p>"On the defining representation the twist axiom forces theta_V = q^{1/2} . id_V"
+"Without a twist a braid closure is only a FRAMED link"</p>
+</blockquote>
+<p>Because theta_V is a SCALAR multiple of the identity, opposite framings on two
+strands cancel EXACTLY, as morphisms:</p>
+<pre><code>theta_V (x) theta_V^{-1} = q^{1/2} . q^{-1/2} . id = id
+</code></pre>
+<p>So a (+1,-1) strand pair is RIBBON-INVISIBLE. Cancelling it rewrites the same
+state; it is not a different physical choice. And cancellation preserves the
+total (cancel_preserves_total), hence preserves Q_twist = T/3, Y, and the Z6
+layer -- so reduction is invisible to every constraint the battery imposes.</p>
+<p>Reducing until no such pair remains lands in a sign-coherent framing, and for
+entries in {-1,0,1} the reduced form is UNIQUE per total (verified over all 27
+assignments; reduction preserves the total in every case):</p>
+<pre><code>total  -3         -2        -1       0       1       2       3
+form   {-1,-1,-1} {-1,-1,0} {-1,0,0} {0,0,0} {0,0,1} {0,1,1} {1,1,1}
+</code></pre>
+<p>The two survivors sign-coherence excluded are exactly the UN-REDUCED SPELLINGS
+of the two it keeps:</p>
+<pre><code>d  {-1,-1,1} -> {-1,0,0}
+nu {-1,0,1}  -> {0,0,0}
+</code></pre>
+<h3>Lean</h3>
+<p>coherent_iff_all_same_sign  coherent &#x3C;-> all non-negative or all non-positive
+d_forms_same_weight         the excluded and kept d forms carry the SAME
+ribbon weight theta^total -- the choice between
+them is a choice of representative
+nu_forms_same_weight        same for nu
+cancel_preserves_total      the reduction step leaves the total fixed</p>
+<p>lean-direct exit 0; #print axioms [propext] / [propext, Quot.sound]; no sorry /
+axiom / native_decide.</p>
+<h3>Status change, precisely</h3>
+<p>WAS: d = {-1,0,0} conditional on an imported helon convention.
+NOW: d = {-1,0,0} follows from theta_V being scalar -- categorical structure of
+the corpus -- plus the interpretive step that the physical state is the
+ribbon-equivalence class rather than a chosen spelling.</p>
+<p>The remaining caveat is that second step, and it is stated rather than buried.
+It is much weaker than the original import: it is a statement about what counts
+as the same state, not a borrowed rule about helon signs.</p>
+<p>Cross-check unchanged and now better motivated: sign-coherence forces
+nu = {0,0,0}, the same answer ComponentFraming.nu_framing_is_zero DERIVES from
+"leptons are knots". Two routes, agreeing.</p>
+<h2>Reasons for Scrapping</h2>
+<p>Duplicate of <a href="../qou-kebu/"><code>qou-kebu</code></a> (work-plan reorganisation 2026-10-04). Evidence: [M] both derive per-strand twist from framed braid words; htw2 newer (09-26) may survive instead
+Content is untouched; only this work item is closed.</p>
+
+
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:lusztig-vs-hermitian-bar</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-lusztig-vs-hermitian-bar",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lusztig-vs-hermitian-bar",
+  "kind": "proof",
+  "title": "Proof of Lusztig bar ($q \\mapsto q^{-1}$) vs Hermitian-$\\ast$ ($q \\mapsto \\overline{q}^{-1}$) on the complex Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-lusztig-vs-hermitian-bar"
+  ],
+  "text": "lusztig-vs-hermitian-bar-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-lusztig-vs-hermitian-bar/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:lusztig-vs-hermitian-bar</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-lusztig-vs-hermitian-bar</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:lusztig-vs-hermitian-bar">en/quantum-observable-universe/#prf:lusztig-vs-hermitian-bar</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Lusztig bar (<code class="language-math math-inline">q \mapsto q^{-1}</code>) vs Hermitian-<code class="language-math math-inline">\ast</code> (<code class="language-math math-inline">q \mapsto \overline{q}^{-1}</code>) on the complex Hecke algebra.</strong> The two involutions act identically on the braid generators
+<code class="language-math math-inline">\sigma_i</code> (both send <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>), so the
+question reduces to the parameter action. Then <code class="language-math math-inline">\beta_L(q) = q^{-1}</code>
+and <code class="language-math math-inline">\beta_H(q) = \overline{q}^{\,-1}</code>. For <code class="language-math math-inline">q \in \mathbb{C}^\times</code>,</p>
+<pre><code class="language-math math-display">q^{-1} \;=\; \overline{q}^{\,-1} \;\iff\; q \;=\; \overline{q} \;\iff\; \mathrm{Im}(q) = 0. \quad\square</code></pre>
+<h2>Three cases of complex <code class="language-math math-inline">q</code></h2>
+<p>The following table organises the relationship between the three
+relevant involutions on <code class="language-math math-inline">\mathbb{C}^\times</code> — the Lusztig bar
+<code class="language-math math-inline">\beta_L</code>, the Hermitian <code class="language-math math-inline">\ast</code> (<code class="language-math math-inline">\beta_H</code>), and complex conjugation
+<code class="language-math math-inline">\beta_C \colon q \mapsto \overline{q}</code> — as <code class="language-math math-inline">q</code> moves through the
+three structural regimes:</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th><code class="language-math math-inline">\beta_L(q)</code></th>
+<th><code class="language-math math-inline">\beta_H(q)</code></th>
+<th><code class="language-math math-inline">\beta_C(q)</code></th>
+<th>Equalities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Real axis</strong> <code class="language-math math-inline">\mathrm{Im}(q) = 0</code></td>
+<td><code class="language-math math-inline">q^{-1}</code></td>
+<td><code class="language-math math-inline">q^{-1}</code></td>
+<td><code class="language-math math-inline">q</code></td>
+<td><code class="language-math math-inline">\beta_L = \beta_H</code>; <code class="language-math math-inline">\beta_C = \mathrm{id}</code></td>
+</tr>
+<tr>
+<td><strong>Unit circle</strong> <code class="language-math math-inline">\lvert q \rvert = 1</code></td>
+<td><code class="language-math math-inline">q^{-1}</code></td>
+<td><code class="language-math math-inline">q</code></td>
+<td><code class="language-math math-inline">q^{-1}</code></td>
+<td><code class="language-math math-inline">\beta_L = \beta_C</code> (on parameter); <code class="language-math math-inline">\beta_H = \mathrm{id}</code> on parameter</td>
+</tr>
+<tr>
+<td><strong>General</strong> <code class="language-math math-inline">\lvert q \rvert > 1</code>, <code class="language-math math-inline">\mathrm{Im}(q) \neq 0</code></td>
+<td><code class="language-math math-inline">q^{-1}</code></td>
+<td><code class="language-math math-inline">\overline{q}^{\,-1}</code></td>
+<td><code class="language-math math-inline">\overline{q}</code></td>
+<td>all three distinct on parameter</td>
+</tr>
+</tbody>
+</table>
+<p>The "real-axis" row is the current framework convention. The
+"unit-circle" row is the regime already discussed in
+<a href="../../../../../en/quantum-observable-universe/#cor:commutative-chirality-vanishes"><code>commutative-chirality-vanishes</code></a>.
+The "general" row is uncharted; it is the categorical home for any
+future <code class="language-math math-inline">\mathrm{Im}(q_0) \neq 0</code> hypothesis.</p>
+<h2>Decomposition law</h2>
+<p>The three involutions satisfy</p>
+<pre><code class="language-math math-display">\beta_H \;=\; \beta_C \circ \beta_L \;=\; \beta_L \circ \beta_C</code></pre>
+<p>as automorphisms of the coefficient ring <code class="language-math math-inline">\mathbb{C}</code> extended
+identically over the braid generators. On the real axis <code class="language-math math-inline">\beta_C</code> is
+the identity, so <code class="language-math math-inline">\beta_H</code> collapses to <code class="language-math math-inline">\beta_L</code>. On the unit
+circle <code class="language-math math-inline">\beta_C = \beta_L</code> on the parameter (both send
+<code class="language-math math-inline">q \mapsto q^{-1}</code>), so <code class="language-math math-inline">\beta_H</code> becomes the identity on the
+parameter. Off both, the three are independent.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/lusztig-vs-hermitian-bar-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/lusztig-vs-hermitian-bar-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:lusztig-vs-hermitian-bar</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Lusztig bar ($q \mapsto q^{-1}$) vs Hermitian-$\ast$ ($q \mapsto \overline{q}^{-1}$) on the complex Hecke algebra</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-lusztig-vs-hermitian-bar</dd>
+<dt>text</dt><dd>lusztig-vs-hermitian-bar-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

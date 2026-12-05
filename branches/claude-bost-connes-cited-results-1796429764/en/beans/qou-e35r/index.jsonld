@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e35r",
+  "dcterms:title": "Mass-provenance complete breakdown audit + expected-gap map (incl. SDP role, odd/even intertwiner, H/D/T/He, fusion gap)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:38:52Z",
+  "dcterms:modified": "2026-08-29T19:46:34Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e35r--mass-provenance-complete-breakdown-audit-expected.md"
+  },
+  "dcterms:description": ""
+}

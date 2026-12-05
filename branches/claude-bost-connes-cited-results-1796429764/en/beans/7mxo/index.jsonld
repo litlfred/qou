@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "7mxo",
+  "dcterms:title": "Session: Hopf-cubic ↔ c_3 crossing-weight bridge (KC19×KC20 reconcile)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-07T16:45:04Z",
+  "dcterms:modified": "2026-07-07T16:45:04Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/7mxo--session-hopf-cubic-c-3-crossing-weight-bridge-kc19.md"
+  },
+  "dcterms:description": ""
+}

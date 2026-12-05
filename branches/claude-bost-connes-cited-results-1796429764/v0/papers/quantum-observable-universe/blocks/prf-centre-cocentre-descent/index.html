@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:centre-cocentre-descent</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-centre-cocentre-descent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:centre-cocentre-descent",
+  "kind": "proof",
+  "title": "Proof of the centre–cocentre splitting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent"
+  ],
+  "text": "centre-cocentre-descent-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-centre-cocentre-descent/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:centre-cocentre-descent</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-centre-cocentre-descent</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:centre-cocentre-descent">en/quantum-observable-universe/#prf:centre-cocentre-descent</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the centre–cocentre splitting.</strong> <strong>Items 1–2.</strong> Existence is the direct-sum decomposition. For uniqueness, apply <code class="language-math math-inline">\pi_Z</code> to <code class="language-math math-inline">x = z + c</code> with <code class="language-math math-inline">z\in Z(A)</code>, <code class="language-math math-inline">c\in[A,A]</code>: since <code class="language-math math-inline">\pi_Z(z)=z</code> and <code class="language-math math-inline">\pi_Z(c)=0</code>, <code class="language-math math-inline">\pi_Z(x)=z</code> and then <code class="language-math math-inline">c = x-z</code>. Idempotence holds because <code class="language-math math-inline">\pi_Z(x)\in Z(A)</code> is fixed by <code class="language-math math-inline">\pi_Z</code>. For <code class="language-math math-inline">z\in Z(A)</code>, <code class="language-math math-inline">zx = z\,x^{\mathrm{desc}} + z\,x^{\mathrm{trans}}</code>; the first term is central, and <code class="language-math math-inline">z[a,b]=[za,b]</code>, so <code class="language-math math-inline">z[A,A]\subseteq[A,A]</code>. Uniqueness gives <code class="language-math math-inline">\pi_Z(zx)=z\,\pi_Z(x)</code>.</p>
+<p><strong>Item 3.</strong> A trace vanishes on each <code class="language-math math-inline">ab-ba</code>, hence on their span <code class="language-math math-inline">[A,A]</code>; apply it to <code class="language-math math-inline">x^{\mathrm{trans}}</code>.</p>
+<p><strong>Item 4.</strong> An automorphism or anti-automorphism <code class="language-math math-inline">\theta</code> maps <code class="language-math math-inline">Z(A)</code> onto <code class="language-math math-inline">Z(A)</code>. It maps commutators to commutators: <code class="language-math math-inline">\theta(ab-ba) = \theta a\,\theta b-\theta b\,\theta a</code>, or its negative for an anti-automorphism. So <code class="language-math math-inline">\theta[A,A]\subseteq[A,A]</code>, and uniqueness applied to <code class="language-math math-inline">\theta x = \theta x^{\mathrm{desc}}+\theta x^{\mathrm{trans}}</code> gives <code class="language-math math-inline">\pi_Z(\theta x)=\theta(\pi_Z x)</code>.</p>
+<p><strong>Item 5.</strong> <code class="language-math math-inline">\pi_Z(\theta_Z x) = 2\pi_Z x-\pi_Z x = \pi_Z x</code>, so <code class="language-math math-inline">\theta_Z(\theta_Z x) = 2\pi_Z x-(2\pi_Z x - x) = x</code>. On <code class="language-math math-inline">Z(A)</code>, <code class="language-math math-inline">\theta_Z=\mathrm{id}</code>; on <code class="language-math math-inline">[A,A]</code>, <code class="language-math math-inline">\theta_Z=-\mathrm{id}</code>.</p>
+<p><strong>Item 6.</strong> It suffices to treat one block <code class="language-math math-inline">M_d(K)</code> with <code class="language-math math-inline">d\in K^\times</code>. Its centre is <code class="language-math math-inline">K\cdot1</code>. Its commutator span is <code class="language-math math-inline">\mathfrak{sl}_d</code>: commutators are traceless, and <code class="language-math math-inline">E_{ij}=[E_{ii},E_{ij}]</code> for <code class="language-math math-inline">i\ne j</code> and <code class="language-math math-inline">E_{ii}-E_{jj}=[E_{ij},E_{ji}]</code> span <code class="language-math math-inline">\mathfrak{sl}_d</code>. The intersection is <code class="language-math math-inline">0</code> because <code class="language-math math-inline">c\cdot 1</code> traceless means <code class="language-math math-inline">cd=0</code>. The sum is everything: <code class="language-math math-inline">x = \frac{\mathrm{tr}\,x}{d}\cdot 1+(x-\frac{\mathrm{tr}\,x}{d}\cdot1)</code>. Summing over blocks gives the formula. For <code class="language-math math-inline">H_n(q)</code> over <code class="language-math math-inline">\mathbb{Q}(q)</code> the Wedderburn decomposition is [Dipper–James 1986] and [Geck–Pfeiffer 2000, Ch. 8–9], with <code class="language-math math-inline">d_\lambda</code> the number of standard tableaux, a positive integer. The Markov-trace line is item 3.</p>
+<p><strong>Item 7.</strong> Since <code class="language-math math-inline">\mathfrak d\circ\ell=\mathrm{id}</code>, <code class="language-math math-inline">\hat\tau_n\circ\ell=\ell</code>, so <code class="language-math math-inline">g_1=\ell(g_1)</code> lies in the image. Over any nontrivial commutative ring with <code class="language-math math-inline">q</code> invertible, the matrices</p>
+<pre><code class="language-math math-display">G_1=\begin{pmatrix}q&#x26;1\\0&#x26;-q^{-1}\end{pmatrix},\qquad G_2=\begin{pmatrix}-q^{-1}&#x26;0\\1&#x26;q\end{pmatrix}</code></pre>
+<p>satisfy <code class="language-math math-inline">G_i^2=(q-q^{-1})G_i+1</code> and <code class="language-math math-inline">G_1G_2G_1=G_2G_1G_2</code>, so they define a representation of <code class="language-math math-inline">H_3(q)</code>. The <code class="language-math math-inline">(1,1)</code> entry of <code class="language-math math-inline">G_1G_2-G_2G_1</code> is <code class="language-math math-inline">1</code>. So <code class="language-math math-inline">g_1g_2\ne g_2g_1</code> in <code class="language-math math-inline">H_3(q)\subseteq H_{n+1}(q)</code>, and <code class="language-math math-inline">g_1</code> is not central.</p>
+<p>Items 1–5 hold over a generic commutative ring, and item 7 uses the standard presentation of <code class="language-math math-inline">H_3(q)</code>. The splitting hypothesis is not vacuous: it holds, for instance, for every commutative algebra. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/centre-cocentre-descent-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/centre-cocentre-descent-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:centre-cocentre-descent</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of the centre–cocentre splitting</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent</dd>
+<dt>text</dt><dd>centre-cocentre-descent-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

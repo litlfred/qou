@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xru7",
+  "dcterms:title": "TL-capstone: assemble TransferLemmas instance (aj_mem+division[DONE]+minimality) ⇒ instance-discharge strong_aj_figure_eight unconditional; BLOCKED on TL-aj_mem + TL-minimality",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-20T04:47:59Z",
+  "dcterms:modified": "2026-11-22T21:33:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../c7vs/",
+    "dcterms:identifier": "c7vs",
+    "dcterms:title": "EPIC: AJ operator Â_K unification (torus/hyperbolic = real/root-of-unity saddles)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xru7--tl-capstone-assemble-transferlemmas-instance-aj-me.md"
+  },
+  "dcterms:description": "## 2026-11-22 — wave-2 drain (thread \"Work the volume conjecture beans\")\n\n**Scrapped: impossible as stated.** The class it asks to instantiate is proved uninhabitable on `main`: `Machinery/StrongAJFigureEightInstances.lean`, `not_transferLemmas` / `transferLemmas_isEmpty` (sorry-free). Over any nontrivial ring, `L` is a unit of the localized torus, so `L⁻¹·Â ∈ I` has smaller `topDeg`, and the `minimality` field fails. `strong_aj_figure_eight_of_transfer` is therefore vacuous. The live question is whether to restate `minimality` with the L-length (`topDeg − bottomDeg`) or over the non-localized ring `A⟨L⟩`, as Nguyen–Tran do; that restatement is an owner decision and is carried by `qou-y7o7`.\n\n## 2026-11-22 — applicability review (owner instruction, thread \"Work the volume conjecture beans\")\n\n**Verdict: SUPERSEDED-BY.** SUPERSEDED-BY not_transferLemmas (Machinery/StrongAJFigureEightInstances.lean): the class it would instantiate is uninhabitable. Scrapped earlier this pass; review confirms."
+}

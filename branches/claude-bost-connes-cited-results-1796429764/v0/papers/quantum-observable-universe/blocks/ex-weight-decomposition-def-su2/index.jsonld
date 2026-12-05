@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-weight-decomposition-def-su2",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:weight-decomposition-def-su2",
+  "kind": "example",
+  "title": "Horizontal and vertical $1$-forms on $\\mathrm{SU}(2)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-weight-decomposition",
+    "papers/quantum-observable-universe/blocks/ex-maximal-torus-su2",
+    "papers/quantum-observable-universe/blocks/ex-higher-forms-su2"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-weight-decomposition",
+  "tags": [
+    "su2",
+    "weight",
+    "decomposition"
+  ],
+  "text": "weight-decomposition-def-su2.md",
+  "provenance": "authored"
+}

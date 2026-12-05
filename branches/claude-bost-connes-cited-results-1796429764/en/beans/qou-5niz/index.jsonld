@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5niz",
+  "dcterms:title": "dilog Part-B 2a: scope-(b) refutation LANDED sorry-free (not_tendsto_boundary_zero) — unconditional branch-index limit machine-checked FALSE via counter-sequence q_m=exp(L/(m+e^-m)); proves #4270 Diophantine hyp necessary",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-31T21:34:37Z",
+  "dcterms:modified": "2026-07-31T21:34:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5niz--dilog-part-b-2a-scope-b-refutation-landed-sorry-fr.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,1044 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-ph-0305057v1",
+  "title": "arxiv-math-ph-0305057v1",
+  "variant": "pdf",
+  "pages": 11,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Background and motivations",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-background-and-motivations"
+    },
+    {
+      "level": 2,
+      "title": "Discrete complex analysis and statistical mechanics",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-discrete-complex-analysis-and-statistical-mechan"
+    },
+    {
+      "level": 2,
+      "title": "Isoradial embeddings",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-isoradial-embeddings"
+    },
+    {
+      "level": 1,
+      "title": "Rhombic embeddings",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-rhombic-embeddings"
+    },
+    {
+      "level": 1,
+      "title": "The space of rhombic embeddings",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-the-space-of-rhombic-embeddings"
+    },
+    {
+      "level": 2,
+      "title": "Linear parametrization",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-linear-parametrization"
+    },
+    {
+      "level": 2,
+      "title": "Convexity",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-convexity"
+    },
+    {
+      "level": 2,
+      "title": "The group of circle homeomorphisms",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-the-group-of-circle-homeomorphisms"
+    },
+    {
+      "level": 2,
+      "title": "Vertices",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-vertices"
+    },
+    {
+      "level": 2,
+      "title": "Extreme points when G is periodic",
+      "number": null,
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-extreme-points-when-g-is-periodic"
+    },
+    {
+      "level": 1,
+      "title": "Periodic rhombic embeddings",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-periodic-rhombic-embeddings"
+    },
+    {
+      "level": 2,
+      "title": "Existence",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-existence"
+    },
+    {
+      "level": 2,
+      "title": "Asymptotic directions",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-asymptotic-directions"
+    },
+    {
+      "level": 2,
+      "title": "The space of periodic rhombic embeddings",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-the-space-of-periodic-rhombic-embeddings"
+    },
+    {
+      "level": 2,
+      "title": "Canonical embedding",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-canonical-embedding"
+    },
+    {
+      "level": 1,
+      "title": "Parallelogram embeddings",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-parallelogram-embeddings"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 156,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dont toutes",
+          "heading": false
+        },
+        {
+          "term": "toutes les",
+          "heading": false
+        },
+        {
+          "term": "faces sont",
+          "heading": false
+        },
+        {
+          "term": "plongements",
+          "heading": false
+        },
+        {
+          "term": "embeddings",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:math-ph/0305057v1 27 May 2003 Rhombic embeddings of planar graphs with faces of degree 4 Richard Kenyon∗ Jean-Marc Schlenker† April 2003 Abstract Given a ﬁnite or inﬁnite planar graph all of whose faces have d egree 4, we study embeddings in the plane in which all edges have length 1, that is, in which every face i s a rhombus. We give a necessary and suﬃcient condition for the existence of such an embedding,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 208,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rhombic embeddings",
+          "heading": false
+        },
+        {
+          "term": "planar graph",
+          "heading": false
+        },
+        {
+          "term": "rhombus",
+          "heading": false
+        },
+        {
+          "term": "convex",
+          "heading": false
+        },
+        {
+          "term": "polyhedron",
+          "heading": false
+        }
+      ],
+      "extract": "Deﬁnition 1.1. Given a planar graph G all of whose faces (except possibly for the outer face if G is ﬁnite) have degree 4, a rhombic embedding is an embedding of G in R2 with the property that all edges are line segments and have length 1 (and hence each bounded face is a rhombus). Such embedding arise in discrete complex analysis [1, 4] and in statistic al mechanics [2, 5, 3]. Here we study the spaces of such",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-background-and-motivations",
+      "number": null,
+      "title": "Background and motivations",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-discrete-complex-analysis-and-statistical-mechan",
+      "number": null,
+      "title": "Discrete complex analysis and statistical mechanics",
+      "level": 2,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 106,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rhombic embeddings",
+          "heading": false
+        },
+        {
+          "term": "duﬃn",
+          "heading": false
+        },
+        {
+          "term": "schlenker",
+          "heading": false
+        },
+        {
+          "term": "laboratoire",
+          "heading": false
+        }
+      ],
+      "extract": "Rhombic embeddings ﬁrst appeared in Duﬃn [1], in the context of discr ete complex analysis. Indeed, as Duﬃn shows, there is a natural way to deﬁne discrete analytic functions on graphs with rhombic embeddings, which does not appear to generalize to arbitrary embeddings. ∗ Laboratoire de Math´ ematiques, CNRS UMR 8628, Universit´ e Paris-Sud, 91405 Orsay, France. http://topo.math.u-psud.fr/~kenyon † Laboratoire Emile",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-isoradial-embeddings",
+      "number": null,
+      "title": "Isoradial embeddings",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 309,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "isoradial",
+          "heading": true
+        },
+        {
+          "term": "isoradial embedding",
+          "heading": false
+        },
+        {
+          "term": "convex isoradial",
+          "heading": false
+        },
+        {
+          "term": "isoradial graphs",
+          "heading": false
+        },
+        {
+          "term": "planar graph",
+          "heading": false
+        },
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "diamond graph",
+          "heading": false
+        },
+        {
+          "term": "dimer model",
+          "heading": false
+        }
+      ],
+      "extract": "the study of the so-called dimer model of statistical mechanics. By choosing edge interactions to be a particular function of the corresponding edge lengths in the isoradial embedd ing, certain simpliﬁcations (commutation relations) appear which do not appear for more general energies. These allow one to give explicit solutions to correlation functions in the dimer model on isoradial graphs. Other statistical",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-rhombic-embeddings",
+      "number": null,
+      "title": "Rhombic embeddings",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 1607,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "train tracks",
+          "heading": false
+        },
+        {
+          "term": "oriented train",
+          "heading": false
+        },
+        {
+          "term": "distinct train",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst train",
+          "heading": false
+        },
+        {
+          "term": "rhombic",
+          "heading": true
+        },
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "smooth embedding",
+          "heading": false
+        },
+        {
+          "term": "planar graph",
+          "heading": false
+        }
+      ],
+      "extract": "3 Rhombic embeddings In this paper a planar graph will mean a graph with a preferred isotop y class of embeddings in the plane. An embedding of such a graph will always mean an embedding in the same iso topy class. We will only deal with either ﬁnite graphs, all of whose faces except t he outer face have degree 4, or with inﬁnite graphs with no unbounded faces, that is, all of whose faces have degree 4. In either",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-the-space-of-rhombic-embeddings",
+      "number": null,
+      "title": "The space of rhombic embeddings",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 9,
+      "summary": null,
+      "keywords": [],
+      "extract": "In this section we suppose that G is inﬁnite.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-006-linear-parametrization",
+      "number": null,
+      "title": "Linear parametrization",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "6",
+      "words": 1139,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "rhombic immersions",
+          "heading": false
+        },
+        {
+          "term": "outer face",
+          "heading": false
+        },
+        {
+          "term": "directions close",
+          "heading": false
+        },
+        {
+          "term": "strip",
+          "heading": false
+        },
+        {
+          "term": "length centered",
+          "heading": false
+        },
+        {
+          "term": "line containing",
+          "heading": false
+        },
+        {
+          "term": "train-tracks",
+          "heading": false
+        }
+      ],
+      "extract": "A wedge in a planar graph is a pair consisting of a face and a vertex on that fac e. We let W denote the set of wedges of a graph G. A rhombic embedding determines an angle in (0 , π) for each wedge of G, satisfying some simple linear conditions. The converse is also true. Theorem 4.1. Let α : W → (0, π) be a map such that: • adjacent wedges on the same face have angles summing to π. • the sum of the angles around",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-convexity",
+      "number": null,
+      "title": "Convexity",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 1133,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "oriented train-tracks",
+          "heading": false
+        },
+        {
+          "term": "order-preserving elements",
+          "heading": false
+        },
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "train track",
+          "heading": false
+        },
+        {
+          "term": "induces map",
+          "heading": false
+        },
+        {
+          "term": "aﬃne structure",
+          "heading": false
+        },
+        {
+          "term": "induced map",
+          "heading": false
+        },
+        {
+          "term": "order preserving",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 4.1 proves that the space of rhombic embeddings is parame trized by the choice of an angle for each wedge, satisfying the above linear conditions. Thus the space of rh ombic embeddings is the intersection of a cube (0 , π)W with the set of linear subspaces deﬁned by these constraints. Thu s it is a convex set, which we denote Rh(G). Given a graph G with faces of degree 4, we will call Tr +(G) the set of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-the-group-of-circle-homeomorphisms",
+      "number": null,
+      "title": "The group of circle homeomorphisms",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 227,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "order-preserving",
+          "heading": false
+        },
+        {
+          "term": "homeomorphisms",
+          "heading": true
+        },
+        {
+          "term": "stratums",
+          "heading": false
+        },
+        {
+          "term": "circle",
+          "heading": true
+        }
+      ],
+      "extract": "A consequence of the deﬁnitions of F (Tr(G), S1), F≥(Tr(G), S1) and F>(Tr(G), S1) is that, for each G, there is a canonical action on each of those convex sets of the group of ho meomorphisms of the circle. Deﬁnition 4.8. We call H the group of homeomorphisms φ : S1 → S1 such that, for all x ∈ S1, φ(−x) = −φ(x). There is a natural action of H on F (Tr(G), S1), deﬁned as follows. Let φ ∈ H . For each θ ∈ F (Tr(G),",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-vertices",
+      "number": null,
+      "title": "Vertices",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 228,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stratum",
+          "heading": false
+        },
+        {
+          "term": "train",
+          "heading": false
+        },
+        {
+          "term": "subgraphs",
+          "heading": false
+        }
+      ],
+      "extract": "Theorem 4.10. The extreme points of Rh(G) are in one-to-one correspondence with the maps θ : Tr+(G) → {−1, 1} satisfying θ(−t) = −θ(t), such that the subgraphs D1 and D−1 of D, consisting of vertices with values ±1 respectively, are acyclic. This theorem is a direct consequence (through the quotient by S1) of the following lemma on the geometry of F≥(Tr(G), S1). To state it, we introduce a simple notation. Let T ⊂",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-extreme-points-when-g-is-periodic",
+      "number": null,
+      "title": "Extreme points when G is periodic",
+      "level": 2,
+      "pageStart": 8,
+      "pageEnd": 9,
+      "labelStart": "8",
+      "labelEnd": "9",
+      "words": 557,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "extreme points",
+          "heading": true
+        },
+        {
+          "term": "train tracks",
+          "heading": false
+        },
+        {
+          "term": "tracks projecting",
+          "heading": false
+        },
+        {
+          "term": "directed cycle",
+          "heading": false
+        },
+        {
+          "term": "contains cycle",
+          "heading": false
+        },
+        {
+          "term": "assign elements",
+          "heading": false
+        },
+        {
+          "term": "subgraph consisting",
+          "heading": false
+        },
+        {
+          "term": "train-tracks",
+          "heading": false
+        }
+      ],
+      "extract": "In this subsection we consider a graph G embedded in the torus (with faces of degree 4) and its lift ˜G to a periodic graph in R2. The extreme points of the space of rhombic embeddings of ˜G are described by Theorem 4.10 above. Associated to an extreme point θT, 0 is a map from the vertices of ˜G to Z with the property that the diﬀerence between the values at the endpoints of each edge diﬀ er by either 1 or −1: the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-periodic-rhombic-embeddings",
+      "number": null,
+      "title": "Periodic rhombic embeddings",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-012-existence",
+      "number": null,
+      "title": "Existence",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 167,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "train tracks",
+          "heading": false
+        },
+        {
+          "term": "nstruction",
+          "heading": false
+        },
+        {
+          "term": "piqj",
+          "heading": false
+        },
+        {
+          "term": "pjqi",
+          "heading": false
+        }
+      ],
+      "extract": "For graphs on a torus we have the following analog of Theorem 3.1. Theorem 5.1. Suppose G is a ﬁnite graph embedded on a torus, and each face has degree 4. Then G has a rhombic embedding on a torus if and only if the following two c onditions are satisﬁed: 1. Each train track is a simple closed curve. 2. The lift of two train tracks to the universal cover interse ct at most once. Proof. The conditions are clearly",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-asymptotic-directions",
+      "number": null,
+      "title": "Asymptotic directions",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 199,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "train track",
+          "heading": false
+        },
+        {
+          "term": "oriented train",
+          "heading": false
+        },
+        {
+          "term": "asymptotic",
+          "heading": true
+        },
+        {
+          "term": "asymptotic direction",
+          "heading": false
+        }
+      ],
+      "extract": "Consider a graph G with faces of degree 4 embedded on a torus, satisfying the conditio ns of Theorem 5.1. Each train track t is a simple closed curve on the torus; the homology class of this curve is denoted [ t] ∈ Z2. Two train tracks of homology classes ( p1, q1) and ( p2, q2) intersect |p1q2 − p2q1| times. Given a rhombic embedding of G on a torus, the lift of an oriented train track t to the universal cover R2",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-the-space-of-periodic-rhombic-embeddings",
+      "number": null,
+      "title": "The space of periodic rhombic embeddings",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 163,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rhombic",
+          "heading": true
+        },
+        {
+          "term": "embeddings",
+          "heading": true
+        },
+        {
+          "term": "pliﬁed",
+          "heading": false
+        },
+        {
+          "term": "stratums",
+          "heading": false
+        }
+      ],
+      "extract": "Let Rh(G) be the space of rhombic embeddings of G on a torus (the ﬂat metric on the torus may be a function of the embedding). The argument of section 4.1 can still be used, bu t we now have to consider only the ﬁnite set of train-tracks on the torus. The proof of Theorem 3.1 — in a sim pliﬁed form — shows that Rh(G) is convex when parametrized by the rhombus angles, but it is now ﬁnite-dimens ional, of dimension",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-canonical-embedding",
+      "number": null,
+      "title": "Canonical embedding",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "9",
+      "labelEnd": "10",
+      "words": 595,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "train track",
+          "heading": false
+        },
+        {
+          "term": "concave function",
+          "heading": false
+        },
+        {
+          "term": "strict concavity",
+          "heading": false
+        },
+        {
+          "term": "transverse direction",
+          "heading": false
+        },
+        {
+          "term": "asymptotic direction",
+          "heading": false
+        },
+        {
+          "term": "area",
+          "heading": false
+        },
+        {
+          "term": "critical point",
+          "heading": false
+        }
+      ],
+      "extract": "On a torus, there is a “best” rhombic embedding of any given graph; it has a simple geometric characterization but is also obtained as the rhombic embedding maximizing the area. Theorem 5.2. On Rh(G) the area function of the torus is a strictly concave function of the rhombus angles. There is a unique point maximizing the area, it is characteri zed by the fact that the transverse direction of each train track is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-parallelogram-embeddings",
+      "number": null,
+      "title": "Parallelogram embeddings",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 201,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "parallelogram embeddings",
+          "heading": true
+        },
+        {
+          "term": "rhombic embedding",
+          "heading": false
+        },
+        {
+          "term": "train track",
+          "heading": false
+        },
+        {
+          "term": "mercat",
+          "heading": false
+        },
+        {
+          "term": "kenyon",
+          "heading": false
+        },
+        {
+          "term": "real multiple",
+          "heading": false
+        }
+      ],
+      "extract": "A generalization of rhombic embeddings is parallogram embeddings, wh erein each face is mapped to a parallel- ogram. Given a parallelogram embedding, a unique rhombic embedding c an be obtained by replacing each edge with the unit length vector in the same direction. Conversely, the se t of parallelogram embeddings associated to a given rhombic embedding is obtained simply by replacing each edge in a train track",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "rhombic embedding",
+      "heading": false
+    },
+    {
+      "term": "train track",
+      "heading": false
+    },
+    {
+      "term": "rhombic immersions",
+      "heading": false
+    },
+    {
+      "term": "unique rhombic",
+      "heading": false
+    },
+    {
+      "term": "oriented train",
+      "heading": false
+    },
+    {
+      "term": "ﬁrst train",
+      "heading": false
+    },
+    {
+      "term": "distinct train",
+      "heading": false
+    },
+    {
+      "term": "planar graph",
+      "heading": false
+    },
+    {
+      "term": "oriented train-tracks",
+      "heading": false
+    },
+    {
+      "term": "rhombus angles",
+      "heading": false
+    },
+    {
+      "term": "isoradial embedding",
+      "heading": false
+    },
+    {
+      "term": "ﬁnite graph",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Moving a strand past an intersection",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Moving γ at a triple intersection",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "An embedding of Z2 with image a strip",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 17,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 18,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p10); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 18 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-ph-0305057v1"
+  }
+}

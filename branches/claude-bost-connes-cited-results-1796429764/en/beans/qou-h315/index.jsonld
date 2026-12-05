@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h315",
+  "dcterms:title": "Analytic machinery to discharge the M1>0 (CS)-margin input (hCS)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T01:33:54Z",
+  "dcterms:modified": "2026-11-29T10:25:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-m6dn/",
+    "dcterms:identifier": "qou-m6dn",
+    "dcterms:title": "Conjectures: Hecke / KLR / Markov / Wenzl"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h315--epic-analytic-machinery-to-discharge-the-m10-cs-ma.md"
+  },
+  "dcterms:description": "Machinery to discharge the M1>0 (CS)-margin input hCS (sigma_D < rho_P*sigma_A for n>=N0<=79).\nReduction skeleton PROVED: YoungDiagramKernelCSMargin.m1_pos_all_of_cs_inputs (sorry-free).\n\nACCURATE INVENTORY (corrects earlier 'Mathlib lacks it' over-claim): Euler-Maclaurin with explicit\nremainder EXISTS sorry-free (QOU/MathlibExt/CompositeEulerMaclaurin, |R|<=k h^5 M/720; CorrectedTrapezoid);\nGaussian tail/sum bounds EXIST (GaussianTailBound/GaussianSumBound/...); Lobachevsky/Clausen EXIST.\nShared with c_sigma arc bean qou-mlgp.\n\nROUTE DECISION = Route 1 (Kerov limit-shape + EM, reuses CompositeEulerMaclaurin), since the kink\ncancels (c_{1/2}=0, PR #5939) => smooth integrand => order-2 EM remainder applies. Route 2 (discrete\nBessel-J Olver/Debye asymptotics) is a larger new build with no other corpus consumer.\n\nTasks: qou-2toh (route: DONE=Route1), qou-8quz (c_{1/2}=0 symmetry proof), qou-tvok (C_A via EM),\nqou-po72 (C_W/C_P/C_D), qou-xs2c (de-poissonization const), qou-jh3m (ratio prop -> C -> N0<=78).\nAudit: docs/audits/2026-08-29-covariance-kernel-M1-machinery-inventory-and-route.md\n\nCORRECTION (2026-08-29): the Route-1 rationale 'kink cancels (c_{1/2}=0, PR #5939) => smooth\nintegrand' is RETRACTED. The transpose-symmetry argument is invalid (reflection automatic) and the\nsub-leading exponent is numerically indeterminate (theta^{-1/2}/-2/3/-5/6/-1 all fit; best single\npower ~0.94; a theta^{-5/6} Airy-edge term is plausible). Route 1 still stands (reuses the most infra:\nCompositeEulerMaclaurin bulk + Gaussian-bound edge), but qou-tvok must handle the EDGE term explicitly.\nqou-8quz (symmetry proof) SCRAPPED/refuted. Robust: correction small => any rate >= theta^{-1/2}\ncloses (CS) (30-300x headroom).\n\n\n\nFormer title (before 2026-10-04, when this became a story under a programme epic): EPIC: analytic machinery to discharge the M1>0 (CS)-margin input (hCS)\n\n## Round 71 Update (PR #8483)\n- De-vacuified and extended in PR `litlfred/qou#8483` (`claude/round71-devacuify-6qbv-b9cj`, HEAD `ccf4b5dbe70005deb5de8ba21a4dcf809c5178db`, C1 `7580772c921dba1792c7df67cfdeb7db65a5b8f8`), compiled with Lean 4.24.0 (`0` `sorry`, `0` `axiom`, `0 CRITICAL, 0 major, 0 advisory` across all 6 directory-mode static audit scripts) and verified with 80-dps `mpmath` witness `computations/probes/round71-devacuify-6qbv-b9cj.witness.json`.\n\n## 2026-11-22: premise check (session_01Qmmkt8qREoAzcE1YKVx5nz)\nThe newest Round entries here cite a PR that is open and unmerged (#8483); its Lean is not on main 3c4c98fcc. Do not build on it until merged. Status unchanged.\n\n## 2026-11-22: applicability review (owner instruction 21:27Z; session_01Qmmkt8qREoAzcE1YKVx5nz)\nVerdict: APPLIES. CS-margin machinery for M_1 > 0; reduction skeleton YoungDiagramKernelCSMargin.m1_pos_all_of_cs_inputs is on main. PR #8483 (open, ready-to-merge label, mergeable_state dirty) is not on main; do not cite it until merged.\n\n\n## 2026-11-27: Jucys–Murphy form of the CS-margin inputs (PR #9774)\nP(n) = (n(n−1)(n−2)/3)·[(1 2 n)]|J_n| (single JM element; P>0 ⇔ that coefficient > 0); −N and M₁ likewise via Σ_{k≠l} δ(J_k=J_l). Verified exactly n=3..7, group algebra vs hook formula. Reformulation only, no bound. Open next question: do the moments [(1 2 n)]J_n^m (Lassalle / star factorizations) give an explicit finite-n bound? Gap qou-k5r5 unchanged.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

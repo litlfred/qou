@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lg02",
+  "dcterms:title": "LG-2: Early Part II Semantic Lean Upgrades (Braids 1, Bring 10, KPC 17, Eightfold Way 1 + 2 Conjecture Refs)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lg99/",
+    "dcterms:identifier": "qou-lg99",
+    "dcterms:title": "Epic: Corpus-Wide Semantic Lean Gap Elimination (351 flagged provable blocks + 5 conjecture refs across LG-1..LG-8)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lg02--lg-2-early-part-ii-semantic-lean-upgrades-braids-1-b.md"
+  },
+  "dcterms:description": "Finish upgrading the 29 flagged `.lean` files across `braids-and-knots`, `brings-surface`, `knots-particles-confinement`, and `eightfold-way`, plus wire `lean.ref` for `conj:tetraplectic-askey-localisation` and `conj:tetraplectic-sw-localisation-bridge`."
+}

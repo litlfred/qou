@@ -1,0 +1,36 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-rgiz",
+  "dcterms:title": "Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T16:24:57Z",
+  "dcterms:modified": "2026-11-27T14:18:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-3l2l/",
+    "dcterms:identifier": "qou-3l2l",
+    "dcterms:title": "alpha_em chain (and the m_K/m_pi meson leg)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../08a2/",
+      "dcterms:identifier": "08a2",
+      "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+    },
+    {
+      "@id": "../qou-aemx/",
+      "dcterms:identifier": "qou-aemx",
+      "dcterms:title": "The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rgiz--arc-alpha-em-per-loop-measure-18pi-non-abelian-sto.md"
+  },
+  "dcterms:description": "State 2026-08-29: 1/(8pi) OPEN/phase-4, owner-gated on MOC/Phi (=E(q) Gauss-Manin keystone, epic 08a2), proved not-derivable-from-abelian-model, multi-week. NOT a ranked L2 lever (last-correction -8.4ppm). New observation recorded (docs/audits/2026-08-29-alpha-em-measure-arc-workplan-update.md): F-construction=discrete q=i shadow (no germ, = the MOC obstruction); Yekutieli holonomy prod sigma_i(q)=germ by construction (the owner's non-abelian-Stokes steer). Retired: Chowla-Selberg (E=Bring/S4 proved non-CM), flat-torus Maxwell (qou-0rzk scrapped), abelian Hodge/Prym as primary. theta-graph qou-i7rk stays gated.\n\n## 🔥 Roast (2026-09-03, qou-bsu0) — the per-term view\n\n(i) Closing needs the per-loop measure 1/(8π) derived (phase-4, owner-gated on MOC/Φ, epic `08a2`) and the archimedean two-loop Δ₂ (weight 3, ζ(3)-type, c₂ ≈ 8.1e-4) computed; three classes stay unproved (`ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass`).\n(ii) Proved: no anchor-blind affine term absorbs the 78.84 ppb μ–p spread (`FormLadderAnchorDominance.no_anchor_blind_affine_correction_closes_gap`); the `[10]_q` linchpin δ_q(T_{3,5}) = q¹⁰ − q⁻¹⁰ is asserted, not derived (`qou-15sj`).\n(iii) Trap: three rival constructions differ by 470 ppb (`qou-aemx`) and the smallest residual (+2.59 ppb, κ = 8q) is the PSLQ-ruled-out empirical one — never promote by residual; the L2 dashboard consumes the −467.6 ppb CS form, not the ladder the appendix states.\n(iv) Next: adjudicate which construction is canonical (`qou-aemx`), then the germ route now that the EM holonomy germ is live (`2026-08-29-alpha-em-germ-viability-live.md`) — necessary, not sufficient.\n(v) Forecast: stays `partial`; 0.313 ppb is 209× short of L2 and will not close by adding terms.\nTower status [reading: qou-ggdk]: MIXED — the ladder is order-by-order, truncated at cubic with Δ₂ uncomputed; `[2]_q(1 − h²α)` is fibre-level (Habiro); the CS resummation 1/(1 − δκ) is all-orders but κ is conjectural. No full-tower derivation of the measure exists.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n\n## Progress 2026-11-16 (PR #8167, `656614697372bd8008f27a4328b66e10d7e1263c` — kept `in-progress` per owner closure rule)\n\n- **Formalized in `folio/quantum-observable-universe/lean/QOU/AlphaEM/BradenNorthoverJNormalizationStokes.lean` (`0` `sorry`, `0` custom axioms, wired into `QOU.lean`) + 50-dps probe `computations/probes/braden_northover_j_normalization_stokes_probe.py` (`12/12` assertions passed):**\n  - `em_germ_nonvanishing_at_self_dual_vs_discrete_shadow`: at `q = 1`, the EM-singlet moment numerator `P(q) = q² - 1` vanishes (`P(1) = 0`) while its first-order `q`-germ `P'(1) = 2 ≠ 0` is non-vanishing (`m_F'(1) = -1` at 50 dps), whereas a point-pinned discrete shadow (`q = i` F-construction) has zero `q`-derivative everywhere.\n  - `single_generator_sterile_and_two_generator_live`: single-generator commutator `[A, A] = 0` vanishes identically (abelian transport sterility on `σ₁³`), whereas two-generator root matrices `(heckeRootGen1, heckeRootGen2)` have non-zero commutator `[[1, 1], [-1, -1]] ≠ 0` with trace `0`.\n  - `nonsterile_germ_does_not_fix_period_scale` & `cubic_ladder_vs_cs_resummation_discrepancy`: proves that germ non-sterility (`g ≠ 0`) does not fix the MOC/Φ proportionality constant `c` (`c₁ ≠ c₂ → c₁·g ≠ c₂·g`), and the truncated cubic ladder `1 + x + x² + x³` differs from the all-orders CS resummation `1/(1 - x)` by `-x⁴ ≠ 0` for all `x ≠ 0`.\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8167, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

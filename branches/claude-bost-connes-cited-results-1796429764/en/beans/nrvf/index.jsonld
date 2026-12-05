@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "nrvf",
+  "dcterms:title": "Formalize mass-coefficient-shadow-price.lean (was True-stub) — class + sorry-free derived theorems",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-23T12:58:24Z",
+  "dcterms:modified": "2026-06-23T12:58:24Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/nrvf--formalize-mass-coefficient-shadow-pricelean-was-tr.md"
+  },
+  "dcterms:description": ""
+}

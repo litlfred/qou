@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b0hs",
+  "dcterms:title": "T1E: Close 3 easy sorry gaps in compound-beta-shell-calibration.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-03T15:06:27Z",
+  "dcterms:modified": "2026-08-03T15:10:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kk96/",
+    "dcterms:identifier": "qou-kk96",
+    "dcterms:title": "Session: lean-formalization-closure — close vacuous axioms, provable-from-Mathlib axioms, easy sorry gaps, build fixes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b0hs--t1e-close-3-easy-sorry-gaps-in-compound-beta-shell.md"
+  },
+  "dcterms:description": ""
+}

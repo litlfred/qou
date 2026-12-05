@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u86i",
+  "dcterms:title": "SW-4: Hoefsmit seminormal reps ρ_λ : H_n(q) → M_{d_λ}(K) on the SYT basis (explicit σ_i matrices)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-02T19:33:07Z",
+  "dcterms:modified": "2026-08-19T13:38:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-2xre/",
+      "dcterms:identifier": "qou-2xre",
+      "dcterms:title": "SW-1: define Iwahori-Hecke algebra H_n(q) in Lean (FreeAlgebra quotient; σ_i, quadratic (σ_i-q)(σ_i+q⁻¹)=0 + braid relations)"
+    },
+    {
+      "@id": "../qou-rsbf/",
+      "dcterms:identifier": "qou-rsbf",
+      "dcterms:title": "SW-2: partitions λ⊢n as Fintype + SYT + d_λ=#SYT(λ); wire Mathlib YoungDiagram/Tableau"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-j377/",
+      "dcterms:identifier": "qou-j377",
+      "dcterms:title": "SW-6 (=R2b): semisimplicity of H_n(q) at generic q (Tits deformation / ρ_λ separate points)"
+    },
+    {
+      "@id": "../qou-jfr8/",
+      "dcterms:identifier": "qou-jfr8",
+      "dcterms:title": "SW-5: irreducibility + pairwise inequivalence of the ρ_λ"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u86i--sw-4-hoefsmit-seminormal-reps-%CF%81-%CE%BB-h-nq-m-d-%CE%BBk-o.md"
+  },
+  "dcterms:description": "The explicit representations: σ_i acts on the SYT basis of S^λ by Hoefsmit's seminormal matrices (axial-distance formulas). Ref: [hoefsmit1974], [ram1997].\n\n## ✅ Concrete cases LANDED (2026-08-02, background agent) — 1 honest Ref'd gap\n\n[`QOU/SchurWeyl/HoefsmitRep.lean`](https://github.com/litlfred/qou/blob/claude/agent-task-662242-vag458/content/quantum-observable-universe/lean/QOU/SchurWeyl/HoefsmitRep.lean)\n(EXIT=0, independently re-verified). Sorry-free:\n- `rhoTriv`/`rhoSign` — the two 1-dim reps via `Hecke.lift`, **generic [CommRing K]**,\n  and (surprise) the quadratic is a `ring` identity needing NO `q·qi=1`.\n- `S0`,`S1` + `S0_quadratic`,`S1_quadratic`,**`S0_S1_braid`** — the λ=(2,1) 2×2\n  seminormal matrices over ℝ with the **braid relation S0S1S0=S1S0S1 proved\n  sorry-free for all q≠0** (square-root-free seminormal S1). Assembled as\n  `seminormalRep21 : Hecke ℝ q q⁻¹ 2 →ₐ[ℝ] M₂(ℝ)`.\n- `cellContent`,`axialDistance`(+row/col lemmas) — infrastructure.\n\n**One honest gap (state-and-queue, §1-compliant):** `hoefsmit_seminormal_rep`\n(general λ, non-scalar for d_λ≥2) — `sorry` + `-- Ref:[hoefsmit1974]/[ram1997]`\n+ `-- GAP:`. Split off as residual bean **qou-im9l**. Wired into QOU.lean.\n\n**SW-5 handoff:** `seminormalRep21` is the concrete irreducibility testbed —\nS0 diagonal (distinct eigenvalues q,−q⁻¹) + S1 off-diagonal (b=1≠0) ⇒\nirreducible for q²≠−1; no common invariant subspace.\n\n\n## VERIFIED CLOSED (2026-08-19) — general lambda, not just concrete cases\n\n`hoefsmit_seminormal_rep` is PROVED for all lambda in\n`SchurWeyl/HoefsmitRepGeneral.lean` (merged #5279, bean qou-im9l). The old\n`-- Ref:`-cited sorry in HoefsmitRep.lean is gone; that file now carries only a\npointer note at line 384. Verified by direct grep: 0 sorries in HoefsmitRep.lean\nand HoefsmitRepGeneral.lean.\n\nThis bean's body still described the state as *'concrete cases landed, one honest\ngap'*. That was true on 2026-08-02 and stale for a week."
+}

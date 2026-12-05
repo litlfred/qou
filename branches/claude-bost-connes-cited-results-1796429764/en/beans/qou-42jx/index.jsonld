@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-42jx",
+  "dcterms:title": "SDP program inventory + analysis doc: what each program selects, what the picture needs",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-16T01:38:58Z",
+  "dcterms:modified": "2026-09-16T02:01:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qt8b/",
+    "dcterms:identifier": "qou-qt8b",
+    "dcterms:title": "Session: SDP analysis + substrate-phase recursion (light cone = γγ base case)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-42jx--sdp-program-inventory-analysis-doc-what-each-progr.md"
+  },
+  "dcterms:description": "## 2026-09-16 — written\n\ndocs/audits/2026-09-16-sdp-analysis-entangled-deviation-and-light-cone-recursion.md: the owner's three clauses read and tested (§0); program inventory P1–P16 with the Explore survey's file:line confirmations (§2, §2.1); the picture in program terms (§3: LR pushforward proved+measured; bond product = categorical trace of the common light cone, exact to 1e-50; block-resolved deviation per nucleus; γγ base rung under-determined; SubstratePhaseRecursion class text HELD); reading 3 rejects every production bound nucleus while every free product passes (§4, new at the nuclear level); what the SDP should be (§5: a composition program whose only unknown is the interface letter; no admissible objective yet); gaps G1–G7; downstream (no number moves); options O1–O5, recommendation O2 then O4 (judgement)."
+}

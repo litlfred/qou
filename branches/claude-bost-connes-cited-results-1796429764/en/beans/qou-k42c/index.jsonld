@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k42c",
+  "dcterms:title": "Session: B2 |c| magnitude — close the alpha_EM wall (D primary, C try, E check; A/B backups)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-25T12:02:28Z",
+  "dcterms:modified": "2026-07-25T12:02:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k42c--session-b2-c-magnitude-close-the-alpha-em-wall-d-p.md"
+  },
+  "dcterms:description": ""
+}

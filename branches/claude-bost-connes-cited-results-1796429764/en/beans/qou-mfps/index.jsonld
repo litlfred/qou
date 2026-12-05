@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mfps",
+  "dcterms:title": "GAP: folio-assistant checkBaseRingMinimal — union skip + algebraic gate (321->137 hits, measured)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:05:14Z",
+  "dcterms:modified": "2026-11-29T10:14:58Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mfps--gap-folio-assistant-checkbaseringminimal-union-ski.md"
+  },
+  "dcterms:description": "## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): folio-assistant-sci/pipeline/qa-checkers-wall.ts:285 checkBaseRingMinimal: comment at ~:298-311 'The skip is the UNION of the two archimedean signals ... The union gives 137. See qou#4886 / qou#4901', and the bare-inverse hit is gated on isAlgebraic = ALGEBRAIC_LEAN_RE (~:321-335). Both fixes measured in docs/audits/2026-08-10-base-ring-checker-noise-measured.md are in. Bean body empty.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

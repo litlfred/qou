@@ -1,0 +1,176 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "measurement-observation",
+ "hashes": {
+  "ar": "992fa49d30ac7625",
+  "es": "452a7d121735ec86",
+  "fr": "2628b4b8e2602b9c",
+  "ru": "7b172e83f45a3c33",
+  "zh": "67020f92a5cc478d"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Measurement and Observation",
+   "hash": "e348e1a0585242de",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القياس والرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Medición y observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mesure et observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Измерение и наблюдение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "测量与观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Introduction",
+   "hash": "892cb66c940d53ee",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مقدمة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Introducción",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Introduction",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Введение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "引言",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bundle Structure and Observation",
+   "hash": "ae1e78470bc82395",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "بنية الحزمة والرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructura de fibrado y observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structure de fibré et observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Структура расслоения и наблюдение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "丛结构与观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Intention and the Energetic Cost of Observation",
+   "hash": "9164244ebaf04463",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القصد والكلفة الطاقية للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La intención y el coste energético de la observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Intention et coût énergétique de l'observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Намерение и энергетическая цена наблюдения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "意图与观测的能量代价",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}
