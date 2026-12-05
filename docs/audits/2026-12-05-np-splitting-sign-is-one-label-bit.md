@@ -1,0 +1,124 @@
+# The n–p splitting sign is one label bit (mass-tower sibling M6; U-ud, `qou-q6pp`, `qou-ha6c`)
+
+Dec 5 2026. Lean: `folio/quantum-observable-universe/lean/QOU/Nuclear/NPSplittingSignOrientation.lean`
+(commutative ring / ordered ring, no `ℝ`, no measured value, no `sorry`).
+Probe: `computations/probes/np_sign_label_bit_probe.py` (exact sympy, its own Jimbo `Ř`).
+**Nothing wired, nothing adopted.**
+
+## Result
+
+1. **Convention D fixes the line, not the flavour on it.** With the Jimbo `Ř`, only
+   `K = diag(q, q⁻¹)` makes the partial quantum trace scalar (`OverStrandWeight.ptr_markov`,
+   `ptr_other_not_scalar`). So the `K = q` line `e₁` is fixed. *Correction (Dec 5):* an earlier
+   version of this audit said `K⁻¹` also works. It checked only the full two-strand trace, which
+   does agree (probe), not the partial trace, which is not scalar. Which flavour sits on `e₁` is
+   the dictionary `K = q^{2T³}` (`u` on `e₁`). The corpus states this in the `OverStrandWeight`
+   reading, from an older over/under wording of `def:down-quark`. The current `def:down-quark`
+   says only that `d` carries `T³ = −½` and that its crossings are positive. Call the flavour
+   on `e₁` the **label bit `o`**. The corpus has `o = true` (`u`/`ν` on `K = q`). Prior work:
+   `NeutronHeavierSign.lean` row R5 (`single_flip_swaps`) already shows that one label flip
+   swaps p and n.
+2. **Two derivations of `m_n − m_p`, one sign factor.** The Cartan-refined labelled trace
+   (flavour-C1 note §3) gives `m_n − m_p = c·t·(w_d − w_u)` (`labelled_split_eq`). The
+   convention-D pair mass with pivotal strand masses `μ_a = μ·w_a` gives `κ·μ·(w_d − w_u)`
+   (`pairSkein_pivotal_split`). Same factor, so same sign for either label.
+3. **The bit flips the sign and nothing averaged.** `o ↦ ¬o` negates `w_d − w_u`
+   (`splitFactor_flip`). Nucleon and `Δ` sector-weight sums are unchanged
+   (`nucleonWeightSum_flip`, `deltaWeightSum_flip`). So in this reading the n–p sign is
+   independent of `Δ − N`. The earlier coupling of the two signs (`EnergyScaleOrientation`,
+   #9767) belongs to the unrefined chart readings, not to this one.
+4. **The bit is the crossing sign of the β⁻ vertex.** Corpus label: β⁻ needs the negative
+   crossing (`betaMinusProj_neg_eq`, `betaMinusProj_pos_eq_zero`). Swapped label: β⁻ is the
+   positive crossing's exchange `h·(E⊗F)`, and the negative one is killed
+   (`betaMinus_swapped_pos`, `betaMinus_swapped_neg`).
+5. **Sign on the γγ base.** For `1 < q ≤ 23/20` the `V³` weight-space trace
+   `t = −P(q)/q⁶` is positive (`trace_pos_of_polyP`; `P(1) = −3`). Hence
+   (`np_sign_gammaGamma`):
+
+   > `m_n > m_p` ⟺ `d`/`e⁻` carry the `K = q` line ⟺ the β⁻ vertex is a positive crossing.
+
+   The corpus label gives `m_n < m_p` (this is `fV3 < 0`, `epsFlavour_V3_neg`), and its β⁻
+   vertex is a negative crossing. These are one fact, not two.
+
+6. **The corpus's own β⁻ definition picks the sign.** `def:beta-decay-skein` inserts
+   `T_{3,5} = (σ₁σ₂)⁵`, a positive braid, for β⁻. It carries the emitted electron
+   `e⁻ = σ₀σ₁σ₀` (positive, `def:electron-knot`) as a factor. β⁺ is the mirror. So every
+   crossing of the β⁻ vertex is positive, and by item 4 the label must be `o = false`
+   (`positive_betaMinus_forces_swapped`). Then `m_n > m_p` (`np_pos_of_positive_betaMinus`).
+   The corpus label `o = true` needs a negative-crossing β⁻ (`C2_neg`), so **it is
+   inconsistent with `def:beta-decay-skein`**. The alternative fix, mirroring the β⁻
+   definition, would make the emitted lepton the negative word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, which is the
+   positron (`def:positron-knot`). That contradicts the electron definition. So the definitions
+   alone, with no measured value, give `m_n > m_p`. One identification is used: the
+   lepton–quark exchange crossing of `ChargedCurrentChiralitySelection` is one of the vertex's
+   crossings. Changing the label is a core-definition change and needs the owner's tap.
+
+## What this does to the open items
+
+* **`qou-q6pp` (wrong-signed split).** The sign is not a defect of the trace. It is the label
+  bit, and it is the same bit as the β⁻ crossing sign. It adds **no new bit**: it is a row of
+  the isospin-order / C bit of `qou-pm7s` (S4: hypercharge sign = which isospin member is the
+  neutrino; here, which member sits on `K = q`). The relative constant for this row is now
+  derived: `sign(m_n − m_p) = −(label bit)` for `q > 1`.
+* **U-ud (`μ_u, μ_d`).** In the pivotal strand-mass reading the pair is one scale `μ` and the
+  bit: `μ_d = μ_u·w_d²`, so `μ_d/μ_u = q^{∓2}` (`strandMass_down_eq`). At the proton pin that
+  is `q₀^{±2}` = 1.232 or 0.812. For comparison only, not used: the literature MS-bar ratio is
+  about 2.2. So the ratio does **not** follow from the pivotal weight alone. The reading stays
+  unadopted, and the scale `μ` stays open.
+* **`qou-ha6c`.** Unchanged in substance: only `μ_d − μ_u` enters `m_n − m_p`. Its sign is
+  now the label bit.
+
+## What is not done
+
+* Adopting the bit. Item 6 derives it from `def:beta-decay-skein` and `def:electron-knot`,
+  not from data. Switching the corpus label (`ChargedCurrentChiralitySelection`'s
+  `0 = u / ν`, `FlavourWeightSplit`'s `K = q` on `W_p`) is the owner's card.
+* The size of the split. The scale `E` (or `μ`) is still the open lever (M4, `qou-mbfv`).
+
+## Literature
+
+* Jimbo 1986; Kassel, *Quantum Groups* §VII–VIII: the pivotal element `K` is tied to the
+  coproduct (`S²(x) = K x K⁻¹`). The co-opposite Hopf structure has pivotal element `K⁻¹`, and
+  it gives the same Markov trace on braid words up to strand reversal (checked above).
+* Klein-Kreisler and Ruiz-Altaba (`library/arxiv-hep-ph-9612303v1`): q-isospin quark model. It
+  postulates its mass operators, and its `m_u ≠ m_d` are coefficients. It does not fix the
+  orientation.
+* Library re-scan (`n-p sign`, `isospin orientation`, `pivotal`): no source derives the flavour
+  label of the pivotal line.
+
+## Row for the `qou-pm7s` sign-bit ledger (recorded, not adopted)
+
+Applied under the standing rule on Dec 5 2026, matching the owner ruling of Dec 4 16:27Z
+("Two bits, record both, adopt none"). No corpus label changes.
+
+| Sign | Bean / PR | Flipped by | Relative constant (derived) | Corpus evidence |
+|---|---|---|---|---|
+| `m_n − m_p` on the γγ base | qou-q6pp, #11677 | isospin order (label of the `K = q` line); same bit as the β⁻ vertex crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; `+` ⟺ `d`/`e⁻` on `K = q` ⟺ β⁻ is a positive crossing | `np_sign_gammaGamma`, `splitFactor_flip`, `betaMinus_swapped_pos/neg` |
+
+When #11357 merges, this row goes into `docs/audits/2026-12-04-one-ordering-sign-bits.md`.
+
+## Size of `m_n − m_p`: the two normalisations (Dec 5, comparison only)
+
+The scored functional normalises by the whole space, `[2]³` (the Markov normalisation, which
+makes the whole-space trace `z_D`). A particle's mass read as an expectation in its own sector
+normalises instead by the sector, `dim W = 3`. On the γγ base the two differ by `[2]³/3`,
+which is `8/3` at `q = 1` (front G recorded this ratio and did not use it).
+
+| reading, unit = canonical U-1 `m_e/f/(1 − ħ²)` | `q = 1` (in `m_e`) | `q₀` (MeV) |
+|---|---|---|
+| whole-space `h·t/[2]³` (D1, PR #11668) | 3/4 | 0.3499 |
+| sector expectation `h·t/3` | 2 | 0.9483 |
+| production flavour cell `2U ln q` (#11311, #11327) | 2 | 0.9485 |
+
+**Finding.** The production cell is the sector-normalised C1 functional with two substitutions:
+`V³ ↦ 1` (because `t/3 = 0.998` at `q₀`) and the log chart `2 ln q` in place of `h`. The two agree
+to 0.013 % at `q₀`. So the "count 2" of the cell is the K-jump `q − q⁻¹ ~ 2(q − 1)`, read per
+nucleon state. It is not a separate count. The sector-normalised value is algebraic in `q`,
+which makes it an exact replacement candidate for the transcendental `ln q` in the cell
+(exactness strangler).
+
+**What it does not do.** It does not close the size. In the sector reading, `m_n − m_p = 0.948`
+MeV against 1.293 (×1.36 short), and then `Q_β = 0.437` MeV against 0.782. In D1 with the
+sector normalisation, `Q_β = 0.948` MeV (+21 %, the known C9-H excess). These are the existing
+cell numbers. The size gap is the strong unit, as in #11311. No normalisation is adopted.
+Choosing one would change `def:sector-labelled-mass` and needs the owner's card.

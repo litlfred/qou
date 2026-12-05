@@ -78,6 +78,11 @@ At `q = 1` the Hecke algebra is the group algebra of `S₃`, and the γγ base b
 `(q⁻¹ − q)·3/[2]³ ≈ −2(q − 1)·3/8`. So the classical value is
 `Q_β/m_e = 2 · 3/8 = 3/4` (`classical_value_split`): the Cartan weight gap `2` of one flipped strand
 (`K` goes from `q⁻¹` to `q`), times the fraction `3/8` of the three-strand states in one nucleon sector.
+
+The `3/8` is the Markov-trace normalisation (`÷[2]³`). A per-state reading divides the same
+`K`-weighted trace by `dim W = 3` instead, which replaces `3/8` by `1` and gives `2`
+(`classical_value_sector_normalised`), the production flavour cell (M6, PR #11677). Which of the two
+the β reading uses is a reading choice, not proved here.
 -/
 
 /-- `(s₀ s₁)³ = 1` in `S₃`: the γγ base is trivial at `q = 1`. -/
@@ -90,5 +95,11 @@ theorem nucleon_sector_fraction : (Nat.choose 3 1 : ℚ) / 2 ^ 3 = 3 / 8 := by n
 /-- `3/4 = 2 · 3/8`: Cartan gap times sector fraction. -/
 theorem classical_value_split : qbetaOverMe 1 = 2 * ((Nat.choose 3 1 : ℚ) / 2 ^ 3) := by
   rw [qbeta_classical_value, nucleon_sector_fraction]; norm_num
+
+/-- Per-state reading: the `K`-weighted sector trace divided by `dim W = 3` instead of `[2]³`.
+Its classical value is `(2³/3) · (3/4) = 2 = 2 · (C(3,1)/3)`. -/
+theorem classical_value_sector_normalised :
+    ((2 : ℚ) ^ 3 / 3) * qbetaOverMe 1 = 2 * ((Nat.choose 3 1 : ℚ) / 3) := by
+  rw [qbeta_classical_value]; norm_num [Nat.choose]
 
 end QOU.Nuclear.QBetaGapClassicalLocalization
