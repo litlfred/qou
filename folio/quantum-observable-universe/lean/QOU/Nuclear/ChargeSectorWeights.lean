@@ -1,6 +1,5 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.GroupWithZero.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Algebra.Group.Int.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -34,19 +33,21 @@ The archimedean half (energies `−Λ log Z`, the ratio bounds) is `ChargeSector
 
 namespace QOU.Nuclear.ChargeSectorWeights
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- The quantum integer `[2]_q = q + q⁻¹`. -/
-def qTwo (q : R) : R := q + q⁻¹
+/-- The quantum integer `[2]_q = q + q⁻¹`, for an invertible `q`. -/
+def qTwo (q : Rˣ) : R := q + ↑q⁻¹
 
-/-- Normalisation A: `q^k · t / [2]³`. -/
-def weightA (q : R) (k : ℤ) (t : R) : R := q ^ k * t / qTwo q ^ 3
+/-- Normalisation A: `q^k · t / [2]³` (division by `[2]³` is `Ring.inverse`, exact when `[2]` is
+a unit). -/
+noncomputable def weightA (q : Rˣ) (k : ℤ) (t : R) : R := ↑(q ^ k) * t * Ring.inverse (qTwo q ^ 3)
 
 /-- Normalisation A′: `q^(−2w) · q^k · t / [2]³`. -/
-def weightA' (q : R) (k w : ℤ) (t : R) : R := q ^ (-2 * w) * q ^ k * t / qTwo q ^ 3
+noncomputable def weightA' (q : Rˣ) (k w : ℤ) (t : R) : R :=
+  ↑(q ^ (-2 * w)) * ↑(q ^ k) * t * Ring.inverse (qTwo q ^ 3)
 
 /-- Normalisation B: `q^(−2w) · q^k · t`. -/
-def weightB (q : R) (k w : ℤ) (t : R) : R := q ^ (-2 * w) * q ^ k * t
+def weightB (q : Rˣ) (k w : ℤ) (t : R) : R := ↑(q ^ (-2 * w)) * ↑(q ^ k) * t
 
 /-- The affine charge map fixed by the two nucleons is `k = 2Q − 1`. -/
 theorem affine_charge_map_unique (a b : R) (hp : a * 1 + b = 1) (hn : a * 0 + b = -1) :
@@ -59,42 +60,47 @@ theorem affine_charge_map_unique (a b : R) (hp : a * 1 + b = 1) (hn : a * 0 + b 
 /-- The electron (`Q = −1`) sits on `K = q⁻³` under `k = 2Q − 1`. -/
 theorem electron_sector : (2 : ℤ) * (-1) - 1 = -3 := by norm_num
 
-theorem neutron_over_proton_A (q t : R) (hq : q ≠ 0) :
-    weightA q (-1) t = q ^ (-2 : ℤ) * weightA q 1 t := by
+/-- Powers of a unit multiply by adding exponents, read in `R`. -/
+private lemma zpow_mul_val (q : Rˣ) (m n : ℤ) :
+    (↑(q ^ m) : R) * ↑(q ^ n) = ↑(q ^ (m + n)) := by
+  rw [← Units.val_mul, ← zpow_add]
+
+theorem neutron_over_proton_A (q : Rˣ) (t : R) :
+    weightA q (-1) t = ↑(q ^ (-2 : ℤ)) * weightA q 1 t := by
   unfold weightA
-  rw [mul_div_assoc', ← mul_assoc, ← zpow_add₀ hq]
+  rw [← mul_assoc, ← mul_assoc, zpow_mul_val]
   norm_num
 
-theorem neutron_over_proton_A' (q t : R) (hq : q ≠ 0) :
-    weightA' q (-1) 0 t = q ^ (-2 : ℤ) * weightA' q 1 0 t := by
+theorem neutron_over_proton_A' (q : Rˣ) (t : R) :
+    weightA' q (-1) 0 t = ↑(q ^ (-2 : ℤ)) * weightA' q 1 0 t := by
   unfold weightA'
-  simp only [mul_zero, zpow_zero, one_mul]
-  rw [mul_div_assoc', ← mul_assoc, ← zpow_add₀ hq]
+  simp only [mul_zero, zpow_zero, Units.val_one, one_mul]
+  rw [← mul_assoc, ← mul_assoc, zpow_mul_val]
   norm_num
 
-theorem neutron_over_proton_B (q t : R) (hq : q ≠ 0) :
-    weightB q (-1) 0 t = q ^ (-2 : ℤ) * weightB q 1 0 t := by
+theorem neutron_over_proton_B (q : Rˣ) (t : R) :
+    weightB q (-1) 0 t = ↑(q ^ (-2 : ℤ)) * weightB q 1 0 t := by
   unfold weightB
-  simp only [mul_zero, zpow_zero, one_mul]
-  rw [← mul_assoc, ← zpow_add₀ hq]
+  simp only [mul_zero, zpow_zero, Units.val_one, one_mul]
+  rw [← mul_assoc, zpow_mul_val]
   norm_num
 
-theorem electron_weight_A (q : R) (hq : q ≠ 0) :
-    weightA q (-3) (q ^ (3 : ℤ)) = 1 / qTwo q ^ 3 := by
+theorem electron_weight_A (q : Rˣ) :
+    weightA q (-3) ↑(q ^ (3 : ℤ)) = Ring.inverse (qTwo q ^ 3) := by
   unfold weightA
-  rw [← zpow_add₀ hq]
+  rw [zpow_mul_val]
   norm_num
 
-theorem electron_weight_A' (q : R) (hq : q ≠ 0) :
-    weightA' q (-3) 3 (q ^ (3 : ℤ)) = q ^ (-6 : ℤ) / qTwo q ^ 3 := by
+theorem electron_weight_A' (q : Rˣ) :
+    weightA' q (-3) 3 ↑(q ^ (3 : ℤ)) = ↑(q ^ (-6 : ℤ)) * Ring.inverse (qTwo q ^ 3) := by
   unfold weightA'
-  rw [mul_assoc, ← zpow_add₀ hq, ← zpow_add₀ hq]
+  rw [mul_assoc (↑(q ^ (-2 * 3 : ℤ)) : R), zpow_mul_val, zpow_mul_val]
   norm_num
 
-theorem electron_weight_B (q : R) (hq : q ≠ 0) :
-    weightB q (-3) 3 (q ^ (3 : ℤ)) = q ^ (-6 : ℤ) := by
+theorem electron_weight_B (q : Rˣ) :
+    weightB q (-3) 3 ↑(q ^ (3 : ℤ)) = ↑(q ^ (-6 : ℤ)) := by
   unfold weightB
-  rw [mul_assoc, ← zpow_add₀ hq, ← zpow_add₀ hq]
+  rw [mul_assoc, zpow_mul_val, zpow_mul_val]
   norm_num
 
 end QOU.Nuclear.ChargeSectorWeights

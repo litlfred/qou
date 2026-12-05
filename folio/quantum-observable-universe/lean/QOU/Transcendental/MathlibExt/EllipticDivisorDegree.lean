@@ -45,9 +45,9 @@ identically, killing the elliptic-freedom obstruction.
   the un-namespaced original lives in `QOU.QBeta.MeromorphicSameOrder`.)
 
 **Proved elsewhere (the analytic core):** `elliptic_divisor_degree_zero`, the
-degree-zero theorem itself, is proved sorry-free in `QOU.Mathlib.LiouvilleThird`.
+degree-zero theorem itself, is proved sorry-free in `LiouvilleThird`.
 Mathlib v4.24.0 has no argument principle, so the proof builds one on an annulus
-(`QOU.Mathlib.ArgumentPrincipleAnnulus`, integer orders) and reaches it by pulling
+(`ArgumentPrincipleAnnulus`, integer orders) and reaches it by pulling
 `f` back along `w = exp (2πi z/ω₁)`: `ω₁`-periodicity makes the pull-back
 single-valued on `ℂ*`, and `ω₂`-periodicity becomes invariance under `w ↦ p w`,
 which forces the two circle integrals of the annulus argument principle to agree.
@@ -59,7 +59,7 @@ Nonconstancy of `f` is not needed.
 
 open Filter Topology Complex
 
-namespace QOU.Mathlib.EllipticDivisorDegree
+namespace EllipticDivisorDegree
 
 /-! ### Boundary-cancellation bricks: `f'/f` of a periodic function is periodic -/
 
@@ -91,7 +91,7 @@ theorem periodic_logDeriv {f : ℂ → ℂ} {c : ℂ} (hf : Function.Periodic f 
 /-- **An elliptic function**: meromorphic on all of `ℂ` and doubly periodic under
 `ω₁, ω₂`. (`ℝ`-independence of the periods — so the lattice is genuinely
 rank-2 — is carried as a separate hypothesis where needed, matching
-`QOU.MathlibExt.DoublyPeriodicLiouville`.) -/
+`DoublyPeriodicLiouville`.) -/
 structure IsElliptic (f : ℂ → ℂ) (ω₁ ω₂ : ℂ) : Prop where
   /-- `f` is meromorphic on the whole plane. -/
   meromorphic : MeromorphicOn f Set.univ
@@ -112,7 +112,7 @@ theorem isElliptic_logDeriv {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsEllipt
 /-- **The half-open fundamental parallelogram** `{ s·ω₁ + t·ω₂ : s, t ∈ [0,1) }`
 of the lattice `⟨ω₁, ω₂⟩`. A single such cell contains exactly one representative
 of each lattice coset (the `Int.fract` reduction of
-`QOU.MathlibExt.DoublyPeriodicLiouville.const_of_doublyPeriodic`), so summing a
+`DoublyPeriodicLiouville.const_of_doublyPeriodic`), so summing a
 lattice-periodic divisor over it is the "degree over a fundamental domain". -/
 def fundamentalParallelogram (ω₁ ω₂ : ℂ) : Set ℂ :=
   {z | ∃ s t : ℝ, s ∈ Set.Ico (0 : ℝ) 1 ∧ t ∈ Set.Ico (0 : ℝ) 1 ∧ z = s • ω₁ + t • ω₂}
@@ -202,15 +202,15 @@ theorem divisor_translate {f : ℂ → ℂ} {c : ℂ}
       MeromorphicOn.divisor_apply hf (Set.mem_univ _),
       meromorphicOrderAt_translate hper z]
 
-/-! ### The degree-zero theorem — PROVED in `QOU.Mathlib.LiouvilleThird`
+/-! ### The degree-zero theorem — PROVED in `LiouvilleThird`
 
 `elliptic_divisor_degree_zero` is stated and proved sorry-free in
-`QOU.Mathlib.LiouvilleThird` (same namespace), which imports this file. It lives
+`LiouvilleThird` (same namespace), which imports this file. It lives
 there because its proof needs the annulus argument principle
-(`QOU.Mathlib.ArgumentPrincipleAnnulus`) and the exponential pull-back
-(`QOU.Mathlib.EllipticAnnulusDescent`, `QOU.Mathlib.EllipticAnnulusWinding`),
+(`ArgumentPrincipleAnnulus`) and the exponential pull-back
+(`EllipticAnnulusDescent`, `EllipticAnnulusWinding`),
 whose cones this file deliberately does not import. History: it was a class
 projection (`HasArgumentPrinciple`, removed 2026-11-20 as self-assuming), then a
 cited `sorry`, then proved (bean `qou-z4jb`). -/
 
-end QOU.Mathlib.EllipticDivisorDegree
+end EllipticDivisorDegree

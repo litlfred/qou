@@ -29,6 +29,13 @@ classically trivial nucleon words the free nucleus has `n` cycles.
 * `merges_add_one_le`: every routing has `merges σ + 1 ≤ n` (for `n ≥ 1`), and
   `merges_finRotate` shows `n − 1` is attained by one long cycle.
 
+* `even_merges_of_vertex_word`: a bond word is a product of vertices `V(s) = (s s+1)(s+1 s+2)`,
+  each even, so it merges an even number of times (`sign σ = (−1)^merges σ`). Above the pair
+  bound `6` at `A = 4` the next count is therefore `8`.
+* `mul_merges_le_of_cycle_le`: if every cycle has length at most `k`, then
+  `k · merges σ ≤ (k − 1) · |supp σ|`. Pair exchanges reach `1/2` of the strands, three-strand
+  cycles `2/3`, and only unbounded cycles approach the ceiling `n − 1`.
+
 So the strand-pair rule can reach at most half the classical merge ceiling, and everything above
 that half is carried by cycles of length at least three. This does **not** say which routings
 the nucleus uses at `q₀` (measured light-nucleus bond words stay within the pair bound, see the
@@ -151,5 +158,74 @@ theorem pair_rule_half_of_ceiling (A : ℕ) (hA : 1 ≤ A) :
       merges (e ▸ finRotate (m + 2) : Perm (Fin k)) = k - 1 := by
     intro k e; subst e; rw [merges_finRotate]; omega
   exact key _ hm
+
+/-! ## Parity and the `k`-body rate -/
+
+/-- `merges σ` is the sum of `ℓ − 1` over the nontrivial cycles. -/
+theorem merges_eq_sum_pred (σ : Perm α) :
+    merges σ = (σ.cycleType.map (fun k => k - 1)).sum := by
+  have h : (σ.cycleType.map (fun k => k - 1 + 1)).sum =
+      (σ.cycleType.map (fun k => k - 1)).sum + (σ.cycleType.map (fun _ => 1)).sum :=
+    Multiset.sum_map_add
+  have h1 : σ.cycleType.map (fun k => k - 1 + 1) = σ.cycleType.map id := by
+    refine Multiset.map_congr rfl (fun k hk => ?_)
+    have := two_le_of_mem_cycleType hk
+    simp only [id]; omega
+  rw [h1, Multiset.map_id, sum_cycleType, Multiset.map_const', Multiset.sum_replicate,
+    smul_eq_mul, mul_one] at h
+  unfold merges
+  omega
+
+/-- **Parity.** The sign of a routing is `(−1)^merges`. -/
+theorem sign_eq_neg_one_pow_merges (σ : Perm α) : sign σ = (-1) ^ merges σ := by
+  rw [sign_of_cycleType, sum_cycleType]
+  have hle := two_mul_card_cycleType_le σ
+  have : σ.support.card + σ.cycleType.card = merges σ + 2 * σ.cycleType.card := by
+    unfold merges; omega
+  rw [this, pow_add, pow_mul]
+  simp
+
+/-- An even routing merges an even number of times. -/
+theorem even_merges_of_sign_eq_one {σ : Perm α} (h : sign σ = 1) : Even (merges σ) := by
+  rw [sign_eq_neg_one_pow_merges] at h
+  rcases Nat.even_or_odd (merges σ) with he | ho
+  · exact he
+  · rw [ho.neg_one_pow] at h; exact absurd h (by decide)
+
+/-- The bond vertex `V(s) = σ_s σ_{s+1}^{-1}` acts on strands as `(a b)(b c)`. -/
+def vertex (a b c : α) : Perm α := swap a b * swap b c
+
+theorem sign_vertex {a b c : α} (hab : a ≠ b) (hbc : b ≠ c) : sign (vertex a b c) = 1 := by
+  simp [vertex, sign_swap hab, sign_swap hbc]
+
+/-- **Every bond word merges an even number of times.** A product of vertices `V(s)` is even. -/
+theorem even_merges_of_vertex_word (w : List (Perm α)) (hw : ∀ v ∈ w, sign v = 1) :
+    Even (merges w.prod) := by
+  apply even_merges_of_sign_eq_one
+  induction w with
+  | nil => simp
+  | cons v w ih =>
+    rw [List.prod_cons, map_mul, hw v (by simp), ih (fun u hu => hw u (by simp [hu])), one_mul]
+
+/-- **`k`-body rate.** If every cycle has length at most `k`, then
+`k · merges σ ≤ (k − 1) · |supp σ|`. Pair exchanges (`k = 2`) reach half the strands moved,
+three-strand cycles (`k = 3`) two thirds, and only unbounded cycles approach the ceiling. -/
+theorem mul_merges_le_of_cycle_le {σ : Perm α} {k : ℕ} (h : ∀ ℓ ∈ σ.cycleType, ℓ ≤ k) :
+    k * merges σ ≤ (k - 1) * σ.support.card := by
+  rw [merges_eq_sum_pred, ← sum_cycleType, ← Multiset.sum_map_mul_left]
+  conv_rhs => rw [← Multiset.map_id σ.cycleType, ← Multiset.sum_map_mul_left]
+  refine Multiset.sum_map_le_sum_map _ _ (fun ℓ hℓ => ?_)
+  have h2 := two_le_of_mem_cycleType hℓ
+  have hk := h ℓ hℓ
+  obtain ⟨m, rfl⟩ : ∃ m, ℓ = m + 1 := ⟨ℓ - 1, by omega⟩
+  obtain ⟨d, rfl⟩ : ∃ d, k = m + 1 + d := ⟨k - (m + 1), by omega⟩
+  simp only [id, Nat.add_sub_cancel]
+  rw [show m + 1 + d - 1 = m + d by omega]
+  have e : (m + d) * (m + 1) = (m + 1 + d) * m + d := by ring
+  omega
+
+theorem mul_merges_le_card_of_cycle_le {σ : Perm α} {k : ℕ} (h : ∀ ℓ ∈ σ.cycleType, ℓ ≤ k) :
+    k * merges σ ≤ (k - 1) * Fintype.card α :=
+  (mul_merges_le_of_cycle_le h).trans (Nat.mul_le_mul_left _ (Finset.card_le_univ _))
 
 end QOU.Nuclear.StrandRoutingMergeCount

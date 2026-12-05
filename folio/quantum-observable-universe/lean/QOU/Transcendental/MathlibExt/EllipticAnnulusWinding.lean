@@ -6,10 +6,10 @@ import Mathlib.Analysis.Calculus.Deriv.CompMul
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
-# QOU.Mathlib.EllipticAnnulusWinding — step 3 of Liouville's third theorem
+# EllipticAnnulusWinding — step 3 of Liouville's third theorem
 
 Bean `qou-z4jb`. For a function invariant under the dilation `w ↦ p w` on `ℂ*`
-(which `QOU.Mathlib.EllipticAnnulusDescent.annulusPullback_mul` gives for the
+(which `EllipticAnnulusDescent.annulusPullback_mul` gives for the
 pull-back of an elliptic function), the circle integrals of `g'/g` over
 `|z| = ρ` and `|z| = ‖p‖ ρ` agree. Fed into the annulus argument principle this
 makes zeros minus poles in a fundamental annulus vanish.
@@ -24,7 +24,7 @@ Sorry-free.
 
 open Complex Real
 
-namespace QOU.Mathlib.EllipticAnnulusWinding
+namespace EllipticAnnulusWinding
 
 /-- **Complex change of variables on a circle.** For `a ≠ 0`,
 `∮_{|z| = ‖a‖ R} f = ∮_{|z| = R} a · f (a z)`. The real-scaling case is
@@ -76,7 +76,7 @@ theorem circleIntegral_logDeriv_dilation {g : ℂ → ℂ} {p : ℂ} (hp : p ≠
     intro h; rw [h] at hz; simp at hz; linarith
   exact logDeriv_dilation hinv hz0
 
-open QOU.Mathlib.ArgumentPrincipleAnnulus in
+open ArgumentPrincipleAnnulus in
 /-- **Degree zero on a fundamental annulus.** If `g` is meromorphic on `ℂ*` and
 invariant under `w ↦ p w` with `‖p‖ > 1`, and the two circles `|w| = ρ`,
 `|w| = ‖p‖ρ` carry no zero, pole or removable irregularity of `g`, then the
@@ -104,4 +104,4 @@ theorem annulus_divisor_sum_eq_zero {g : ℂ → ℂ} {p : ℂ} (hp : 1 < ‖p�
   rw [circleIntegral_logDeriv_dilation hp0 hinv hρ, sub_self, mul_zero] at hAP
   exact_mod_cast hAP.symm
 
-end QOU.Mathlib.EllipticAnnulusWinding
+end EllipticAnnulusWinding

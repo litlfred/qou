@@ -49,6 +49,8 @@ two-term trace. That step is cited, not re-proved here.
 * Every statement is over a generic `[Field R]` (§7c); nothing needs an order.
 -/
 
+noncomputable section
+
 namespace QOU.MassTheory.NeutronOwnIdentity
 
 open Matrix

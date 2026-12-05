@@ -12,7 +12,7 @@ set_option autoImplicit false
 Workstream W7 (`Q-Gap-5`; beans `qou-9sj3`, `qou-ywyq`, `qou-wp3h`, `qou-ni4b`, `qou-5ufw`).
 
 This module bridges the discrete ordered-product layer of `QOU.Torsion.MassTraceIdentity` and
-`QOU.MathlibExt.YekutieliIntegration` purely algebraically over `[CommRing R]` and `[Field K]`
+`YekutieliIntegration` purely algebraically over `[CommRing R]` and `[Field K]`
 (the continuous Picard–Dyson / Grönwall ODE convergence and `ℝ`/`ℂ` KZ half-turn ODE monodromy
 live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE`):
 1. **Discrete Ordered Multiplicative Integral & Chen Shuffle–Deconcatenation Hopf Bialgebra (§1–§2):**
@@ -89,11 +89,11 @@ theorem orderedProd_append {A : Type*} [Monoid A] (us₁ us₂ : List A) :
 
 /-- Comparison with `YekutieliIntegration.holonomy`: `orderedProd` is `holonomy` on the reversed list. -/
 theorem orderedProd_eq_yekutieli_holonomy_reverse {A : Type*} [Monoid A] (us : List A) :
-    orderedProd us = QOU.MathlibExt.YekutieliIntegration.holonomy us.reverse := by
+    orderedProd us = YekutieliIntegration.holonomy us.reverse := by
   induction us with
   | nil => rfl
   | cons u us ih =>
-    simp [orderedProd, ih, QOU.MathlibExt.YekutieliIntegration.holonomy_append]
+    simp [orderedProd, ih, YekutieliIntegration.holonomy_append]
 
 /-- Discrete Euler/Riemann multiplicative integral `∏_{j} (1 + dA_j)` of infinitesimal increments. -/
 def eulerStepProd {A : Type*} [Semiring A] (dA : List A) : A :=

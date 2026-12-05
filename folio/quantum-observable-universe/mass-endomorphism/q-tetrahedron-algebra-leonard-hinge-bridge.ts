@@ -16,6 +16,7 @@ export default proposition({
     "ito-rosengren-terwilliger2014",
     "zhedanov1991",
     "terwilliger2001",
+    "taylor-woodward2005",
   ],
   computation: {
     engine: "mpmath",

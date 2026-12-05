@@ -70,7 +70,7 @@ Two further caveats, both real:
 
 namespace QOU.AlgebraicSubstrate
 
-open QOU.Archimedean
+open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 
 /-! ## §1  The relation, formally
 

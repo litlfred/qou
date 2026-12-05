@@ -20,7 +20,7 @@ set_option linter.unusedSectionVars false
 
 namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 open Hypermap (compRel compRel_of_mem rs rt rr numCycles numComp)
 
 theorem countP_eq_one_of_unique {β : Type*} {p : β → Bool} {l : List β} (hl : l.Nodup) {i : β}

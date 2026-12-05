@@ -28,7 +28,7 @@ export default proposition({
         "`imLi3ZetaPredicted (n : ℝ) = imLi3ZetaPredicted (n : ℝ)` by `rfl`, " +
         "with `2 ≤ n` introduced and discarded — a tautology under " +
         "§\"Strict Lean Discipline\" item 5. The real identification lives in " +
-        "`QOU.Infra.Polylogarithm.TheoremA`. Recorded during base-ring " +
+        "`Polylogarithm.TheoremA`. Recorded during base-ring " +
         "triage, deliberately not patched here.",
     },
   ],

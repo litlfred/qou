@@ -18,7 +18,7 @@ github action w/ runner queue issues."* (and: *"current harness merge/CI
 workflow WAY TOO SLOW"*). Recorded in
 [`docs/coordination/owner-rulings.md`](../../docs/coordination/owner-rulings.md), 2026-11-27.
 
-- **Before a merge, only two things can block it:** the merge guard run by the
+- **Before a merge, only three things can block it:** the merge guard run by the
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
@@ -30,6 +30,8 @@ workflow WAY TOO SLOW"*). Recorded in
   line in the merge report. The `preview` label (staging preview, owner card
   2026-12-04) is review help, set by the author or reviewer per that skill,
   and never a merge gate.
+  (`gen-block-jsonld --check` on the PR head), plus new strangler crossings
+  (next bullet but one; owner card 2026-12-04). Nothing else is a red gate.
 - **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
   not a merge block** (owner card 2026-12-03, "Warn only").
   `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
@@ -37,14 +39,14 @@ workflow WAY TOO SLOW"*). Recorded in
   copy and no recorded owner consent: name it in the merge report so the owner
   sees it, and retire the files to the bin in a follow-up. See
   [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
-- **The merging agent also runs the strangler ratchets diff-scoped, as a
-  WARNING** (2026-12-04, pending the owner's card on blocking).
-  `python3 scripts/strangler-ratchet-diff.py` on the PR head names only the
-  transcendental-boundary / base-ring / MathlibExt-namespace / divided-power
-  crossings, and baseline growth, that the PR itself adds. Name each in the
-  merge report and send it back to the PR's thread; accept baseline growth only
-  with a `Strangler-admit:` line in the PR body. See
-  [`strangler-guard`](strangler-guard.md).
+- **Third merge-queue block: NEW strangler crossings** (owner card 2026-12-04,
+  *"Block on merge queue only"*). The merging agent runs
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head. Exit 1 (the PR
+  itself adds a transcendental-boundary / base-ring / MathlibExt-namespace /
+  divided-power / coev-routing crossing, or grows a baseline without a designed
+  `Strangler-admit:` line) means **do not merge**: send it back to the PR's
+  thread. Exit 3 is UNKNOWN, never a pass. The backlog never blocks; the commit
+  hook and PR checks stay warnings. See [`strangler-guard`](strangler-guard.md).
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,

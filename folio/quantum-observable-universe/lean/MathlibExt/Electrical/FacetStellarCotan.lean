@@ -94,7 +94,7 @@ end Ring
 energy is `≥ 0` for every choice of vertex values, whatever the signs of its three cotangent
 weights. So a stellar refinement with negative old-side conductances is still a positive
 semidefinite network (sum over triangles of positive area). -/
-theorem cotEnergyVals_nonneg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem cotEnergyVals_nonneg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (a b c : K × K) (fa fb fc : K) :
     0 ≤ dot (sub a c) (sub b c) * (fa - fb) ^ 2 + dot (sub b a) (sub c a) * (fb - fc) ^ 2 +
       dot (sub c b) (sub a b) * (fc - fa) ^ 2 := by

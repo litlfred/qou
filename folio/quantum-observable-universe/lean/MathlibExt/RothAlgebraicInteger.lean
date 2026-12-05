@@ -110,14 +110,13 @@ open Finsupp in
 theorem exists_preimage_sum {R S ι : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (t : Finset ι) (g : ι → S) (h : ∀ n ∈ t, ∃ y : R, f y = g n) :
     ∃ y : R, f y = ∑ n ∈ t, g n := by
-  classical
-  induction t using Finset.induction with
+  induction t using Finset.cons_induction with
   | empty => exact ⟨0, by simp⟩
-  | insert a t ha ih =>
-      obtain ⟨ya, hya⟩ := h a (Finset.mem_insert_self a t)
-      obtain ⟨yt, hyt⟩ := ih (fun n hn => h n (Finset.mem_insert_of_mem hn))
+  | cons a t ha ih =>
+      obtain ⟨ya, hya⟩ := h a (Finset.mem_cons_self a t)
+      obtain ⟨yt, hyt⟩ := ih (fun n hn => h n (Finset.mem_cons_of_mem hn))
       refine ⟨ya + yt, ?_⟩
-      rw [Finset.sum_insert ha, map_add, hya, hyt]
+      rw [Finset.sum_cons, map_add, hya, hyt]
 
 /-- The per-monomial denominator statement with the degree bound folded in. -/
 theorem exists_int_mul_translateMatrix_deg {m : ℕ} (pn : Fin m → ℤ) (qd : Fin m → ℕ)

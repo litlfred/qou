@@ -220,6 +220,7 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     simp only [add_mul, smul_mul_assoc, smul_add, smul_smul]
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
+    simp only [Units.val_inv_eq_inv_val] at hr hk
     match_scalars <;> simp only [← hr, ← hk] <;> field_simp <;> ring
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :
@@ -249,7 +250,7 @@ include hq
 theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
     haarState q (f * fieldPlus q g) =
       -haarState q (fieldPlus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldPlus_eq_zero q hq (f * g)
+  have h0 := haarState_fieldPlus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 
@@ -257,7 +258,7 @@ theorem haarState_mul_fieldPlus (f g : OqSU2 K q) :
 theorem haarState_mul_fieldMinus (f g : OqSU2 K q) :
     haarState q (f * fieldMinus q g) =
       -haarState q (fieldMinus q f * torusScaleAlgHom q q⁻¹ q⁻¹⁻¹ g) := by
-  have h0 := haarState_fieldMinus_eq_zero q hq (f * g)
+  have h0 := haarState_fieldMinus_eq_zero q (fun n hn => (sub_ne_zero.2 (hq n hn)).isUnit) (f * g)
   rw [field_leibniz, map_add] at h0
   linear_combination h0
 

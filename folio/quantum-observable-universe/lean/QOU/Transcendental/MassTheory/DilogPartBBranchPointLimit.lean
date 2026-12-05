@@ -58,6 +58,8 @@ limits live past the substrate→archimedean wall).
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogReflection
+open _root_.DilogPartBBranchPointSum
 
 open Filter Topology QOU.QPochhammer
 
@@ -639,14 +641,14 @@ theorem wp1_tendsto_expNegSqrt {D : ℕ} (hD : Irrational (Real.sqrt (D : ℝ)))
     exact lt_of_le_of_ne (Nat.cast_nonneg D) (Ne.symm hD1)
   have hApos : 0 < Real.sqrt (D : ℝ) := Real.sqrt_pos.mpr hDpos
   exact wp1_tendsto_expNeg_of_fractBound hApos
-    (QOU.MathlibExt.surd_fract_badlyApproximable
+    (MathlibExt.surd_fract_badlyApproximable
       (fun q hq => hD ⟨q, hq⟩) hApos (Real.sq_sqrt hDpos.le))
 
 /-- **Unconditional Dilog Part B W-P1 limit for `x = e^{−β}`, `β` any quadratic
     irrational.**  If `β > 0` is irrational and satisfies an integer quadratic
     `Aβ² + Bβ + C = 0` (`A ≠ 0`), the maximal-cell scaling realizes
     `→ π²/6 − Li₂(e^{−β})` unconditionally — the general degree-2 Liouville bound
-    (`QOU.MathlibExt.quadratic_irrational_fract_badlyApproximable`) supplies the
+    (`MathlibExt.quadratic_irrational_fract_badlyApproximable`) supplies the
     fract-bound.  Widens `wp1_tendsto_expNegSqrt` (pure surds `√D`) to *all* real
     quadratic irrationals. -/
 theorem wp1_tendsto_expNeg_quadratic {A B C : ℤ} {β : ℝ} (hA : A ≠ 0)
@@ -656,7 +658,7 @@ theorem wp1_tendsto_expNeg_quadratic {A B C : ℤ} {β : ℝ} (hA : A ≠ 0)
           Real.log (1 - Real.exp (-β) * (q j) ^ k))
         atTop (𝓝 (Real.pi ^ 2 / 6 - LiTwo (Real.exp (-β)))) :=
   wp1_tendsto_expNeg_of_fractBound hβ0
-    (QOU.MathlibExt.quadratic_irrational_fract_badlyApproximable
+    (MathlibExt.quadratic_irrational_fract_badlyApproximable
       hA (fun q hq => hβ ⟨q, hq⟩) hβ0 hroot)
 
 end QOU.Archimedean

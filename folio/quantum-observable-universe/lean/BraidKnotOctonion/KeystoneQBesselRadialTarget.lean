@@ -156,7 +156,7 @@ theorem realization_on_orbit (q a : R) (h : VerlindeModularData R)
       = r.weight 0
         * ∏ j ∈ Finset.range (r.latticePt p), qbesselSecondKindRatio q a j := by
   rw [← r.realizes p hp]
-  exact qbessel_second_kind_coeff_closed_form q a r.weight hD r.weight_qbessel _
+  exact qbessel_second_kind_coeff_closed_form q a r.weight (fun k => (hD k).isUnit) r.weight_qbessel _
 
 /-- **The discriminating test (machine-checked form of the s013 scope-note kill-test).**
 For any block whose q-dimension has the self-conjugate `(3,1,1)` shape

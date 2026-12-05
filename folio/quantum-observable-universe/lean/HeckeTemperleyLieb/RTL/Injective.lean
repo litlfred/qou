@@ -31,7 +31,8 @@ open Pairs
 
 /-! ## (A) triangular ⇒ independent (F16t, for any linearly ordered key) -/
 
-theorem linearIndependent_of_triangular' {ι P 𝕜 β : Type*} [Fintype ι] [Field 𝕜] [LinearOrder β]
+theorem linearIndependent_of_triangular' {ι P 𝕜 β : Type*} [Fintype ι] [CommRing 𝕜] [NoZeroDivisors 𝕜]
+    [LinearOrder β]
     (v : ι → P → 𝕜) (p : ι → P) (κ : ι → β) (hdiag : ∀ d, v d (p d) ≠ 0)
     (htri : ∀ d d', v d' (p d) ≠ 0 → d' = d ∨ κ d' < κ d) : LinearIndependent 𝕜 v := by
   classical
@@ -145,13 +146,21 @@ section Rho
 
 open Finset
 
-variable {𝕜 : Type*} [Field 𝕜] {n : ℕ}
+variable {𝕜 : Type*} [CommRing 𝕜] [IsDomain 𝕜] {n : ℕ}
 
-theorem cupX_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Fin 2) : cupX q u v ≠ 0 ↔ u ≠ v := by
-  fin_cases u <;> fin_cases v <;> simp [cupX, hq]
+theorem cupX_ne_zero (q : 𝕜) (hq : IsUnit q) (u v : Fin 2) : cupX q u v ≠ 0 ↔ u ≠ v := by
+  have h0 : q ≠ 0 := hq.ne_zero
+  fin_cases u <;> fin_cases v <;> simp [cupX, h0]
 
-theorem capE_ne_zero (q : 𝕜) (hq : q ≠ 0) (u v : Fin 2) : capE q u v ≠ 0 ↔ u ≠ v := by
-  fin_cases u <;> fin_cases v <;> simp [capE, hq]
+theorem inverse_ne_zero_of_isUnit (q : 𝕜) (hq : IsUnit q) : Ring.inverse q ≠ 0 := by
+  intro h
+  have h1 := Ring.mul_inverse_cancel q hq
+  rw [h, mul_zero] at h1
+  exact zero_ne_one h1
+
+theorem capE_ne_zero (q : 𝕜) (hq : IsUnit q) (u v : Fin 2) : capE q u v ≠ 0 ↔ u ≠ v := by
+  have h0 := inverse_ne_zero_of_isUnit q hq
+  fin_cases u <;> fin_cases v <;> simp [capE, h0]
 
 /-- The pick: 0 at cup right ends (top word), 0 at cap right ends (bottom word). -/
 def xP (d : TLDiagram n n) : Fin n → Fin 2 := fun j => if n + n - 1 - j.val ∈ topZ d then 0 else 1
@@ -187,7 +196,7 @@ theorem rho_arc_ne_zero (q : 𝕜) (d : TLDiagram n n) (x y : Fin n → Fin 2) (
   obtain ⟨a, b⟩ := e
   rw [← h0, ← arcVal_pair]
 
-theorem rho_diag (q : 𝕜) (hq : q ≠ 0) (d : TLDiagram n n) : rho q d (xP d) (yP d) ≠ 0 := by
+theorem rho_diag (q : 𝕜) (hq : IsUnit q) (d : TLDiagram n n) : rho q d (xP d) (yP d) ≠ 0 := by
   rw [rho_apply]
   apply List.prod_ne_zero
   simp only [TLDiagram.arcs, List.map_map, List.mem_map, Function.comp, not_exists, not_and]
@@ -216,7 +225,7 @@ def key (d : TLDiagram n n) : ℤ :=
   ((cups d).card + (caps d).card : ℤ) * (2 * ((n + n) * (n + n)) + 1)
     + (∑ c ∈ cups d, c.1 : ℕ) - (∑ c ∈ caps d, c.2 : ℕ)
 
-theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
+theorem rho_tri (q : 𝕜) (hq : IsUnit q) (d d' : TLDiagram n n)
     (h : rho q d' (xP d) (yP d) ≠ 0) : d' = d ∨ key d' < key d := by
   have hcup : OneZero (topZ d) (cups d') := by
     intro e he
@@ -287,7 +296,7 @@ theorem rho_tri (q : 𝕜) (hq : q ≠ 0) (d d' : TLDiagram n n)
 
 /-- **R-TL injectivity (all n).** The matrices ρ(d), d over the TL_n diagrams, are linearly
 independent over 𝕜 for every q ≠ 0. -/
-theorem rho_linearIndependent (q : 𝕜) (hq : q ≠ 0) (n : ℕ) :
+theorem rho_linearIndependent (q : 𝕜) (hq : IsUnit q) (n : ℕ) :
     LinearIndependent 𝕜 (fun d : TLDiagram n n => rho q d) := by
   have hu : LinearIndependent 𝕜 (fun (d : TLDiagram n n) (p : (Fin n → Fin 2) × (Fin n → Fin 2)) =>
       rho q d p.1 p.2) :=

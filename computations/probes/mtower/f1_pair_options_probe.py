@@ -17,6 +17,9 @@ tower_cons_one / towerConn_cons_one); Spearman rank of B/A against AME2020 B/A (
 value of AME enters any option).
 Run from the repository root: python3 computations/probes/mtower/f1_pair_options_probe.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -49,8 +52,8 @@ def tower(ab, opt):
     return prod + single + z ** 2 * pair
 
 
-BA_REF = {"2H": 1.112, "3H": 2.827, "3He": 2.573, "4He": 7.074, "6Li": 5.332, "7Li": 5.606,
-          "8Be": 7.062, "9Be": 6.463, "10B": 6.475, "11B": 6.928, "12C": 7.680}  # AME2020, ordering only
+BA_REF = {"2H": _NI.AME2020_BA_H2_MEV_3DP, "3H": _NI.AME2020_BA_H3_MEV, "3He": _NI.AME2020_BA_He3_MEV_3DP, "4He": _NI.AME2020_BA_He4_MEV_3DP, "6Li": _NI.AME2020_BA_Li6_MEV_3DP, "7Li": _NI.AME2020_BA_Li7_MEV_3DP,
+          "8Be": _NI.AME2020_BA_Be8_MEV, "9Be": _NI.AME2020_BA_Be9_MEV_3DP, "10B": _NI.AME2020_BA_B10_MEV_3DP, "11B": _NI.AME2020_BA_B11_MEV_3DP, "12C": 7.680}  # AME2020, ordering only
 
 
 def spearman(a, b):
