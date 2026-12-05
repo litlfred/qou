@@ -104,10 +104,17 @@ noncomputable def dimQ {R : Type*} [Field R] (q : R) (n : ℕ) (hooks : Multiset
 /-! ## The balanced quantum integer `[n]_bal = (q^n − q^{−n})/(q − q^{−1})` -/
 
 /-- The balanced quantum integer `[n]_bal = (q^n − q^{−n})/(q − q^{−1})`, over a
-generic `Field`. Singular only at `q^2 = 1` (where `q − q⁻¹ = 0`); the balanced
-identities below carry `q ≠ 0`, `q^2 ≠ 1`. -/
-noncomputable def qIntBal {R : Type*} [Field R] (q : R) (n : ℕ) : R :=
-  (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+commutative ring: `q⁻¹` and the division are `Ring.inverse` (owner card 2026-12-04,
+"Restate with unit hypotheses", which covers `qIntBalZ` and so its restriction `qIntBal`).
+Over a field it is the displayed quotient (`qIntBal_eq_div`). Singular only where
+`q − q⁻¹` is not a unit; the balanced identities below carry `q ≠ 0`, `q^2 ≠ 1`. -/
+noncomputable def qIntBal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
+  (q ^ n - Ring.inverse q ^ n) * Ring.inverse (q - Ring.inverse q)
+
+/-- Over a field `qIntBal` is the displayed quotient. -/
+theorem qIntBal_eq_div {R : Type*} [Field R] (q : R) (n : ℕ) :
+    qIntBal q n = (q ^ n - q⁻¹ ^ n) / (q - q⁻¹) := by
+  rw [qIntBal, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- `q − q⁻¹ ≠ 0` when `q ≠ 0` and `q^2 ≠ 1`. The only place the singularity of
 the balanced form is excluded. -/
@@ -127,7 +134,7 @@ clean multiplicative form of the balanced quantum integer (no `0/0`), given
 theorem sub_inv_mul_qIntBal {R : Type*} [Field R] (q : R) (n : ℕ)
     (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     (q - q⁻¹) * qIntBal q n = q ^ n - q⁻¹ ^ n := by
-  unfold qIntBal
+  rw [qIntBal_eq_div]
   rw [← mul_div_assoc, mul_div_cancel_left₀ _ (sub_inv_ne_zero hq hq2)]
 
 /-- **The exact monomial twist relation** (turns the sibling docstring's prose
@@ -161,7 +168,7 @@ theorem qIntBal_eq_twist {R : Type*} [Field R] (q : R) (n : ℕ)
 /-! ## Factorial-level twist and the balanced q-hook dimension -/
 
 /-- The balanced q-factorial `[n]_bal! = ∏_{i<n} [i+1]_bal`. -/
-noncomputable def qFactPoly_bal {R : Type*} [Field R] (q : R) (n : ℕ) : R :=
+noncomputable def qFactPoly_bal {R : Type*} [CommRing R] (q : R) (n : ℕ) : R :=
   ∏ i ∈ Finset.range n, qIntBal q (i + 1)
 
 /-- **Factorial-level twist**: `[n]_bal! = q^{−Σ_{i<n} i} · qFactPoly(q^2) n`

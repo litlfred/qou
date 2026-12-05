@@ -5,6 +5,7 @@ import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 open Complex
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
 
@@ -41,8 +42,8 @@ theorem omega_inv (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ)
   have hi0 : z⁻¹ ≠ 0 := inv_ne_zero hz0
   have hi1 : z⁻¹ ≠ 1 := by rwa [ne_eq, inv_eq_one]
   have hev : (fun w : ℂ => φ w⁻¹) =ᶠ[nhds z] fun w => (-1 : ℝ) * φ w := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨hz0, hz1⟩)] with w hw
-    obtain ⟨h0, h1⟩ := mem_U'.1 hw
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨hz0, hz1⟩)] with w hw
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hw
     rw [hinv w h0 h1]; ring
   have := omega_comp_of_eventuallyEq (f := fun w => w⁻¹) (differentiableAt_of_U hφ hi0 hi1)
     (differentiableAt_of_U hφ hz0 hz1) (hasDerivAt_inv hz0) hev
@@ -58,8 +59,8 @@ theorem omega_one_sub (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ)
   have h0 : 1 - z ≠ 0 := sub_ne_zero.2 (Ne.symm hz1)
   have h1 : 1 - z ≠ 1 := by intro h; apply hz0; linear_combination -h
   have hev : (fun w : ℂ => φ (1 - w)) =ᶠ[nhds z] fun w => (-1 : ℝ) * φ w := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨hz0, hz1⟩)] with w hw
-    obtain ⟨h0, h1⟩ := mem_U'.1 hw
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨hz0, hz1⟩)] with w hw
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hw
     rw [hone w h0 h1]; ring
   have hd : HasDerivAt (fun w : ℂ => 1 - w) (-1) z := by
     simpa using (hasDerivAt_const z (1 : ℂ)).sub (hasDerivAt_id z)
@@ -73,7 +74,7 @@ theorem omega_holo (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ)
     (hγ : ∀ z : ℂ, z ≠ 0 → z ≠ 1 → gamma φ z = 0) :
     DifferentiableOn ℂ (omega φ) {0, 1}ᶜ := by
   intro z hz
-  obtain ⟨hz0, hz1⟩ := mem_U'.1 hz
+  obtain ⟨hz0, hz1⟩ := mem_compl_zero_one.1 hz
   have hd := differentiableAt_omega hφ hz0 hz1
   refine DifferentiableAt.differentiableWithinAt ?_
   refine (differentiableAt_iff_restrictScalars ℝ hd).2 ⟨((fderiv ℝ (omega φ) z 1
@@ -231,21 +232,21 @@ theorem eq_zero_of_gamma_eq_zero (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}�
     (Set.toFinite _).countable.isPathConnected_compl_of_one_lt_rank hrank
   have hfd : ∀ z ∈ ({0, 1}ᶜ : Set ℂ), fderiv ℝ φ z = 0 := by
     intro z hz
-    obtain ⟨h0, h1⟩ := mem_U'.1 hz
+    obtain ⟨h0, h1⟩ := mem_compl_zero_one.1 hz
     refine ContinuousLinearMap.ext fun w => ?_
     rw [fderiv_eq_re, hω z h0 h1]
     simp
-  have h2 : (2 : ℂ) ∈ ({0, 1}ᶜ : Set ℂ) := mem_U'.2 ⟨by norm_num, by norm_num⟩
+  have h2 : (2 : ℂ) ∈ ({0, 1}ᶜ : Set ℂ) := mem_compl_zero_one.2 ⟨by norm_num, by norm_num⟩
   have hc : ∀ z ∈ ({0, 1}ᶜ : Set ℂ), φ z = φ 2 := fun z hz =>
     isOpen_U.is_const_of_fderiv_eq_zero (𝕜 := ℝ) hpc.isConnected.isPreconnected
-      (fun w hw => (differentiableAt_of_U hφ (mem_U'.1 hw).1
-        (mem_U'.1 hw).2).differentiableWithinAt) hfd hz h2
-  have hi : (2 : ℂ)⁻¹ ∈ ({0, 1}ᶜ : Set ℂ) := mem_U'.2 ⟨by norm_num, by norm_num⟩
+      (fun w hw => (differentiableAt_of_U hφ (mem_compl_zero_one.1 hw).1
+        (mem_compl_zero_one.1 hw).2).differentiableWithinAt) hfd hz h2
+  have hi : (2 : ℂ)⁻¹ ∈ ({0, 1}ᶜ : Set ℂ) := mem_compl_zero_one.2 ⟨by norm_num, by norm_num⟩
   have h22 : φ 2 = 0 := by
     have e1 := hinv 2 (by norm_num) (by norm_num)
     rw [hc _ hi] at e1
     linarith
   intro z h0 h1
-  rw [hc z (mem_U'.2 ⟨h0, h1⟩), h22]
+  rw [hc z (mem_compl_zero_one.2 ⟨h0, h1⟩), h22]
 
 end QOU.Archimedean.BlochRigidity

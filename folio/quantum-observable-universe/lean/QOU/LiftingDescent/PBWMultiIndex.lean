@@ -24,7 +24,7 @@ No `sorry`, no axiom beyond Lean's three.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.FormalGroups.PBW
+namespace FormalGroups.PBW
 
 variable {I : Type*} [LinearOrder I] [Fintype I]
 
@@ -161,4 +161,4 @@ theorem prod_toWord {M : Type*} [Monoid M] (e : I → ℕ → M) (he0 : ∀ i, e
         List.prod_cons]
       rfl
 
-end QOU.FormalGroups.PBW
+end FormalGroups.PBW

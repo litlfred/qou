@@ -60,7 +60,7 @@ weight is nonzero and the form is nondegenerate.
 
 namespace QOU.SchurWeyl.OcneanuTraceNotFaithful
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 
 /-! ## A shape with three rows -/
 

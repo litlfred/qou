@@ -86,8 +86,10 @@ abbrev vtxInv (h : R) : M6 R := b h * aInv h
 abbrev photon (h p0 p1 p01 : R) : M6 R := 1 + p0 • a h + p1 • b h + p01 • vtx h
 /-- The electron word `σ₀σ₁σ₀`. -/
 abbrev electron (h : R) : M6 R := a h * b h * a h
-/-- The positron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`. -/
-abbrev positron (h : R) : M6 R := aInv h * bInv h * aInv h
+/-- The time-reversed electron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` (crossing reversal of the electron). Until
+2026-12-05 this was called the positron; under Route A the positron is the electron word with dual
+strand weights, which `H₃` does not see. -/
+abbrev electronTimeReversed (h : R) : M6 R := aInv h * bInv h * aInv h
 /-- The muon word `σ₀⁴σ₁⁻¹`. -/
 abbrev muon (h : R) : M6 R := a h * a h * a h * a h * bInv h
 /-- The tau word `σ₀⁶σ₁⁻¹` (T(2,6) class, ruling 2026-11-29). -/
@@ -111,7 +113,7 @@ abbrev higgs' (h : R) : M6 R := b h ^ 8
 
 /-- Rewrite both sides to `H₃` normal words and compare coefficients. -/
 macro "gs_reduce" : tactic => `(tactic| (
-  simp only [vtx, vtxInv, aInv, bInv, photon, electron, positron, muon, tau, borromean,
+  simp only [vtx, vtxInv, aInv, bInv, photon, electron, electronTimeReversed, muon, tau, borromean,
     figEight, figEightInv, lplus, mword, trefoil, higgs, higgs', pow_succ, pow_zero,
     mul_sub, sub_mul, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one, one_mul,
     ← mul_assoc, rw_aa, rw_aa0, rw_bb, rw_bb0, rw_bab, rw_bab0] <;>
@@ -164,8 +166,8 @@ theorem muon_eq_trefoil_vertex (h : R) : muon h = trefoil h * vtx h := by
 theorem tau_eq_vertex (h : R) : tau h = a h * a h * a h * a h * a h * vtx h := by
   simp only [tau, vtx, mul_assoc]
 
-/-- `e⁻·e⁺ = 1`. -/
-theorem electron_mul_positron (h : R) : electron h * positron h = 1 := by
+/-- The electron times its time reversal is `1`: the mirror word is the inverse. -/
+theorem electron_mul_electronTimeReversed (h : R) : electron h * electronTimeReversed h = 1 := by
   gs_reduce
 
 /-! ### Electron and Higgs -/

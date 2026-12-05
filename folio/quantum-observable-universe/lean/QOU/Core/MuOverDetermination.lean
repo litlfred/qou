@@ -52,7 +52,7 @@ namespace MuOverDetermination
 noncomputable section
 
 /-- The q-deformed Planck constant ℏ_q := 1 - 1/q. -/
-def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- ℏ_q² for convenience. -/
 def hbarQSq (q : ℝ) : ℝ := (hbarQ q) ^ 2
 

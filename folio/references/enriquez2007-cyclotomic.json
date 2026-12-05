@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "enriquez2007-cyclotomic",
+  "type": "article-journal",
+  "title": "Quasi-reflection algebras and cyclotomic associators",
+  "author": [
+    {
+      "family": "Enriquez",
+      "given": "Benjamin"
+    }
+  ],
+  "container-title": "Selecta Mathematica (N.S.)",
+  "volume": "13",
+  "issue": "3",
+  "page": "391-463",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0408035",
+  "note": "arXiv:math/0408035. Cyclotomic (level N) associators: pentagon and octagon relations; their coefficients are colored MZVs at N-th roots of unity. Level-N case of rem:rh-braid-period-conjecture."
+}

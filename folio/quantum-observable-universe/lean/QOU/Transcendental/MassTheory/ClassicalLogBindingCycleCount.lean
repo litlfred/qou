@@ -67,8 +67,10 @@ anchor.
 -/
 
 namespace QOU.MassTheory.ClassicalLogBindingCycleCount
+open _root_.OrbitCount
 
-open Equiv Equiv.Perm QOU.MassTheory
+open Equiv Equiv.Perm _root_.OrbitCount
+open _root_.OrbitCount
 
 /-! ## The log law on the `q = 1` trace -/
 

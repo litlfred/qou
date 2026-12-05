@@ -40,6 +40,9 @@ sys.path bridge in `_legacy.py`):
 For new code, use the canonical surface in `hecke_core.py` or the
 matching pyhecke modules (gram, wedderburn, atom, molecular) instead.
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 # ── Stdlib imports the moved code uses ──
@@ -934,7 +937,7 @@ def _phi1_nuclear(Z, N):
         _V_std = z * _M[0][0] + _M[1][0]
         # Convention D (owner, 2026-11-18): the Markov trace of a*sigma+b is z*a+b.
         _V_e = _V_std
-        CATALAN_G = 0.915965594177219015054603514932
+        CATALAN_G = _NI.CATALAN
         _alpha = M_E_MEV * 8 * CATALAN_G
         return _alpha * abs(_V_e)
 

@@ -46,6 +46,9 @@ unchanged; every R^2 moves up slightly:
 
 k_implied span 3.00->8.52 becomes 3.00->8.61 (still x2.9 against A's x8).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import datetime
 import hashlib
 import json
@@ -73,9 +76,9 @@ Q0_MP = Q_MP   # same proton pin as Q0_PROTON, at compute dps
 KMAX = 10
 
 # AME2020 binding energies B (MeV), light nuclei (well-known constants).
-NUCLEI = [("2H", 2, 2.224), ("3H", 3, 8.482), ("3He", 3, 7.718),
-          ("4He", 4, 28.296), ("6Li", 6, 31.994), ("7Li", 7, 39.245),
-          ("9Be", 9, 58.165), ("12C", 12, 92.162), ("16O", 16, 127.619)]
+NUCLEI = [("2H", 2, _NI.AME2020_B_H2_MEV), ("3H", 3, _NI.AME2020_B_H3_MEV), ("3He", 3, _NI.AME2020_B_He3_MEV),
+          ("4He", 4, _NI.AME2020_B_He4_MEV), ("6Li", 6, _NI.AME2020_B_Li6_MEV), ("7Li", 7, _NI.AME2020_B_Li7_MEV),
+          ("9Be", 9, _NI.AME2020_B_Be9_MEV), ("12C", 12, _NI.AME2020_B_C12_MEV), ("16O", 16, _NI.AME2020_B_O16_MEV)]
 
 
 def contains(lam, mu):
