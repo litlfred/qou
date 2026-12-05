@@ -71,6 +71,14 @@ import QOU.Confinement.ChiralityPairBit
 import QOU.MassTheory.BorromeanPhotonFactorisation
 import QOU.MassTheory.GammaGammaWordSelection
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 namespace QOU.QBeta.ParityMapCandidates
 
 /-! ## §1 The braid mirror at fixed `q`, and the trace -/
