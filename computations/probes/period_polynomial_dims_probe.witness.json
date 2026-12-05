@@ -93,5 +93,7 @@
       "matches_2dimS_plus_1": true
     }
   ],
-  "all_match": true
+  "all_match": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"
 }

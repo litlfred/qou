@@ -32,6 +32,9 @@ import json
 import sys
 from math import comb
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -41,6 +44,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from pauli_ladder_conditional import ladder_shift  # noqa: E402
@@ -52,7 +56,7 @@ AME = REPO / "computations/data/ame2020.json"
 OUT = HERE / "isospin-bond-classes.witness.json"
 BANDS = [(2, 16), (17, 56), (57, 150), (151, 300), (2, 300)]
 
-ev = TetrahedralSimplicialEvaluator(q_at(30), mp.mpf(str(M_E_MEV)), mp.mpf("938.2720894273242"), max_a=300)
+ev = TetrahedralSimplicialEvaluator(q_at(30), mp.mpf(str(M_E_MEV)), mp.mpf(str(M_P_MEV_VALIDATION)), max_a=300)
 BP, R, RHO, WH = (float(ev.b_pair_mev), float(ev.w_like_ratio), float(ev.rho_q1), float(ev.w_hinge))
 W = {"e": BP * (1 - R), "f": BP * RHO, "t": BP * RHO**2, "h": WH}
 
@@ -174,9 +178,9 @@ def main() -> int:
             q = float(e["beta_decay_energy_keV"]) / 1000
             if q > 0.01:
                 Q[(z, a - z)] = q
-    eps_f = 24.0751602024836  # computations/pauli_ladder_conditional.py at the model m_N
+    eps_f = float(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'pauli-ladder-conditional.witness.json'))['data']['inputs']['eps_F_MeV'])  # computations/pauli_ladder_conditional.py at the model m_N
     summ = json.loads(MT.read_text())["data"]["summary"]
-    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - 1.29333236  # model minus AME n-p
+    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION)  # model minus AME n-p
     T = []
     for (Z, N), qa in sorted(Q.items()):
         A = Z + N
@@ -223,8 +227,8 @@ def main() -> int:
     out = {"bean": "qou-o16c", "transitions": len(T), "weights_at_q0": {"b_pair": BP, "like_over_pn": R, "w_edge_pn": W["e"], "w_face": W["f"], "w_tet": W["t"], "w_hinge": W["h"]},
            "free_np_piece_MeV": round(free_miss, 5), "fits": fits, "bands": bands, "qbeta_scores": scores, "local_search": search,
            "note": "diagnostic only; AME2020 is the comparison boundary; nothing fitted or wired"}
-    OUT.write_text(json.dumps(out, indent=1) + "\n")
-    print(json.dumps({k: out[k] for k in ("transitions", "fits", "qbeta_scores")}, indent=1))
+    OUT.write_text(json.dumps(q0_stamped(f64_repr_strings(out), "proton"), indent=1, default=_mpf_json_default) + "\n")
+    print(json.dumps({k: out[k] for k in ("transitions", "fits", "qbeta_scores")}, indent=1, default=_mpf_json_default))
     for s in search:
         print(s)
     return 0

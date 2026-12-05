@@ -11,6 +11,7 @@ from __future__ import annotations
 import mpmath as mp
 import pytest
 
+from qou_substrate.constants import Q_50_DIGIT_STR
 from qou_substrate.divided_power import slot_e_minus_one_mpf, slot_f_commring_mpf
 
 
@@ -29,7 +30,7 @@ def _slot_product_log(x, q):
 @pytest.mark.parametrize("x", ["1e-12", "0.1", "0.5", "0.9", "1", "1.2", "10", "1000", "-0.5"])
 def test_slot_matches_defining_sum(x):
     with mp.workdps(60):
-        q = mp.mpf("1.1099785827513808076")  # any q > 1; this is only a test point
+        q = mp.mpf(Q_50_DIGIT_STR)  # any q > 1; this is only a test point
         x = mp.mpf(x)
         a = slot_f_commring_mpf(x, q)
         b = _slot_product_log(x, q)
@@ -60,7 +61,7 @@ def test_certified_tail_bound_dominates_true_tail(x):
     from qou_substrate.divided_power import _slot_euler_divided_power_ladder, slot_e_tail_bound
 
     with mp.workdps(80):
-        q = mp.mpf("1.1099785827513808076")  # any q > 1; this is only a test point
+        q = mp.mpf(Q_50_DIGIT_STR)  # any q > 1; this is only a test point
         p = 1 / q
         x = mp.mpf(x)
         e = _slot_euler_divided_power_ladder(p, 400)
@@ -78,7 +79,7 @@ def test_horn_sandwich_of_coefficients():
     from qou_substrate.divided_power import _slot_euler_divided_power_ladder
 
     with mp.workdps(60):
-        p = 1 / mp.mpf("1.1099785827513808076")
+        p = 1 / mp.mpf(Q_50_DIGIT_STR)
         e = _slot_euler_divided_power_ladder(p, 60)
         for n in range(0, 60):
             area = 1 / ((1 - p * p) ** n * mp.factorial(n))

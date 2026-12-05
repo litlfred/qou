@@ -11,10 +11,11 @@ Usage: gt_cancellation.py A CHECKPOINT
 """
 import sys, json, os
 import numpy as np
+from qou_substrate.constants import Q_MP
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gt_fast as g
 
-Q0 = 1.109978582751380807591669095610768879874
+Q0 = float(Q_MP)
 A = int(sys.argv[1]); CK = sys.argv[2]
 N = 3 * A
 E = g.Engine(N, Q0)
