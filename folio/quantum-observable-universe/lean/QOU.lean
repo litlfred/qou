@@ -559,8 +559,6 @@ import QOU.BraidsAndKnots.Drinfeld.Kron
 import QOU.BraidsAndKnots.Drinfeld.Legs
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Monoidal
 import QOU.BraidsAndKnots.Drinfeld.Casimir
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Casimir
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.BraidsAndKnots.Drinfeld.Reindex
@@ -568,7 +566,6 @@ import QOU.BraidsAndKnots.Drinfeld.LegBlocks
 import QOU.BraidsAndKnots.Drinfeld.TwistAlgebra
 import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 import QOU.BraidsAndKnots.Drinfeld.DualsAlgebra
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
 import QOU.Transcendental.BraidsAndKnots.Flat2D
@@ -596,7 +593,6 @@ import QOU.Transcendental.BraidsAndKnots.KZShift
 import QOU.Transcendental.BraidsAndKnots.KZShiftPhi
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
-import QOU.Transcendental.BraidsAndKnots.KZTowerTarget
 import QOU.BraidsAndKnots.NonResonantInt
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.BraidsAndKnots.ZigZagAlgebra
@@ -2930,19 +2926,11 @@ import QOU.Transcendental.MassTheory.BaseilhacBenedettiSurgeryReal
 import QOU.Transcendental.MassTheory.BondRecurrenceReal
 import QOU.Transcendental.MassTheory.CategoricalMassAtOneReal
 import QOU.Transcendental.MassTheory.HeckePairTracesReal
-import QOU.Transcendental.MassTheory.HoefsmitOrth42Real
 import QOU.Transcendental.MassTheory.PairOddBoundReal
 import QOU.Transcendental.MassTheory.PairOddWindowReal
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
-import QOU.Transcendental.MassTheory.BondCubicY2111
-import QOU.Transcendental.MassTheory.BondCubicY221
-import QOU.Transcendental.MassTheory.BondCubicY311
 import QOU.Transcendental.MassTheory.LiWangRegulatorPeriods
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
-import QOU.Transcendental.MassTheory.TLHecke32
-import QOU.Transcendental.MassTheory.TLHecke33
-import QOU.Transcendental.MassTheory.TLHecke41
-import QOU.Transcendental.MassTheory.TLHecke51
 import QOU.Nuclear.TetrahedronPlaquetteAndSpectralBindingBridge
 -- Unified milestone qou-ifwe Wave 4c (QOU/Nuclear 5->0 & BraidKnotOctonion/Topology/PL 4->0) + DP-4/DP-5:
 import BraidKnotOctonion.Topology.PL.GeneralPosition
