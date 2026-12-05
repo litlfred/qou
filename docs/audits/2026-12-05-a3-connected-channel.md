@@ -1,4 +1,4 @@
-# A ≥ 3 binding in the connected channel of the convention-D Markov trace
+# A ≥ 3 binding in the connected channel of the convention-D Markov trace: close at A ≤ 4, falsified at A = 5, 6
 
 **Date:** 2026-12-05 · **Bean:** `qou-3q7t` · **Requested by:** ofri (project thread "Derive A≥3 binding in the connected channel") ·
 **Probe:** `computations/probes/a3_connected_channel/` (exact in ℚ(q) with sympy; values at the proton pin) ·
@@ -17,9 +17,21 @@ convention-D trace of the channel word `σ³`. The same rule on the torus word `
 | ³He | same | 4.59962 | 7.42735 | 7.71804 | −3.77 % |
 | ⁴He | `(q²⁴ + q²⁰ − 2q¹⁸ + 2q¹⁴ − 2q¹² + 3q⁸ − 3q⁶ + q⁴ + q² − 1)/q¹²` | 8.29715 | 28.19461 | 28.29566 | −0.357 % |
 
-Before this, the same producer's first-order tier missed T/³He/⁴He by −49/−44/−72 %, and every per-pair or
-per-block route was capped well short of ⁴He. **But the word family was chosen by me, and §4 shows the
-answer is very sensitive to it.** Read this as a strong lead under one preregistered rule, not a derivation.
+Before this, the same producer's first-order tier missed T/³He/⁴He by −49/−44/−72 %.
+
+**The forward test kills the rule as a law in A.** Same rule, fixed in advance (addendum to the
+preregistration), computed before comparing:
+
+| A | `C_A` | `B` MeV | AME (A = 5: ⁵He 27.41, ⁵Li 26.33; A = 6: ⁶He 29.27, ⁶Li 31.99) |
+|---|---|---|---|
+| 5 | 9.17078 | 124.6 | ~4.6× too large |
+| 6 | 30.6541 | 643.6 | ~20× too large |
+
+`C_A` grows roughly ×3 per nucleon (the Jones growth of `T(A, A+1)`), and `E⁺(A)` grows too, so the product
+runs away while real binding saturates. The A ≤ 4 agreement is therefore most likely a coincidence of two
+growing factors crossing the data, not a derivation. Scope (a): this word family with this scale, alone,
+does not give nuclear binding. It does not exclude a connected-channel reading with a different word or a
+saturating scale. The word sensitivity in §4 points the same way.
 
 ## 1. Preregistration (written 09:44:33Z, before any A ≥ 3 number; first run 09:45:20Z)
 
@@ -99,7 +111,8 @@ was tuned, but neither is derived as *the* nuclear scale beyond the deuteron row
 
 ## 6. Open next steps (bean `qou-3q7t`)
 
-1. Lean: state `C_3`, `C_4` from the `H_3`, `H_4` relations and the Ocneanu trace (no measured values).
+1. (Low priority now.) Lean: state `C_3`, `C_4` from the `H_3`, `H_4` relations and the Ocneanu trace (no measured values).
 2. A reason for `c^(A+1)` from the corpus (γγ construction or confinement SDP), or a refutation.
-3. A = 5, 6 forward predictions under the same rule (⁵He unbound, ⁶Li 31.99 MeV) as a falsification test,
-   computed before comparing.
+3. Done (`a3_connected_channel_forward.py`): A = 5, 6 overbind 4.6× and 20×. Any revival needs a word whose
+   connected trace saturates in A (e.g. bounded-degree bonding, as `CoordinationSaturation` requires), chosen
+   by a rule fixed before comparing.
