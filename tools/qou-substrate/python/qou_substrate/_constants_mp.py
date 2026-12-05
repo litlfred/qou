@@ -181,6 +181,12 @@ try:
         (the most precise anchor) via the proton substrate identity:
             m_p/m_e = 2·(Vol(4_1)/ℏ_q²)·|tr_M(β_Bor)|·[3]_q!/q³ − 12,
             |tr_M(β_Bor)| = (4+h²−3h⁴−h⁶)/(h²+4)   (closed form).
+        FITTED INPUT: the offset 12 is fitted, not derived (owner ruling
+        2026-12-04; bean qou-694w).
+        FACTOR 2: theorem plus named reading (owner tap 2026-12-04,
+        "Yes, as a named reading"): 2·Vol(4_1) = Vol(M_V), the mapping
+        torus of the letter V = σ₁σ₂⁻¹ (m203); Lean PR #11608. No number
+        changes.
         The closed-form tr_M needs no Hecke machinery, so this Newton
         solve is self-contained and exact at any dps. Caller should set
         ``mpmath.mp.dps`` ≥ ``dps`` before further mpmath arithmetic.
@@ -216,11 +222,13 @@ try:
                 hbar_sq = (1 - 1 / q) ** 2
                 trM = _mp.fabs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
                 qf3 = (q**2 + 1 + q**(-2)) * (q + q**(-1))
-                w = 2 * vol / hbar_sq * (trM * qf3 / q**3) - 12
+                w = 2 * vol / hbar_sq * (trM * qf3 / q**3) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
                 if _SHADOW_DERIVED_WE:
                     w = w / (3 + 4 * q**2 * (q**2 - 1) / ((q**4 + 1) * (q**2 + 1)))
                 return w - mp_me
 
+            # reference-literal-intentional: Newton starting guess for findroot, not a q0 value;
+            # the root is the proton-pinned q0 whatever seed lands in its basin.
             q = _mp.findroot(_resid, _mp.mpf("1.0633633" if _SHADOW_DERIVED_WE else "1.10997858"))
             _mp.mp.dps = max(prev, dps)
             return +q
@@ -249,7 +257,7 @@ try:
         hbar_sq = (1 - 1 / q) ** 2
         trM = _mp.fabs((4 + h**2 - 3 * h**4 - h**6) / (h**2 + 4))
         qf3 = (q**2 + 1 + q**(-2)) * (q + q**(-1))
-        val = 2 * vol / hbar_sq * (trM * qf3 / q**3) - 12
+        val = 2 * vol / hbar_sq * (trM * qf3 / q**3) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
         if two_term:
             q2 = q * q
             val += 2 * (q2 - 1) ** 4 * (q2 * q2 + q2 + 1) / (27 * q2 ** 3)
@@ -277,6 +285,8 @@ try:
             mp_me = _mp.mpf(MASS_RATIO_P_E_STR)
             q = _mp.findroot(
                 lambda x: _proton_identity_residual(x, vol, mp_me, True),
+                # reference-literal-intentional: Newton starting guess, not a q0 value;
+                # the root is the proton-pinned q0 whatever seed lands in its basin.
                 _mp.mpf("1.10997859"),
             )
             _mp.mp.dps = max(prev, dps)
@@ -769,7 +779,7 @@ try:
                 hbar_sq = (1 - 1 / qq) ** 2
                 trM = _mp.fabs((4 + h ** 2 - 3 * h ** 4 - h ** 6) / (h ** 2 + 4))
                 qf3 = (qq ** 2 + 1 + qq ** (-2)) * (qq + qq ** (-1))
-                qcd_term = 2 * vol / hbar_sq * (trM * qf3 / (qq ** 3)) - 12
+                qcd_term = 2 * vol / hbar_sq * (trM * qf3 / (qq ** 3)) - 12  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
                 q2 = qq ** 2
                 tr_conn_p_abs = 2 * ((q2 - 1) ** 4) * (q2 ** 2 + q2 + 1) / (27 * (q2 ** 3))
                 if insertion == "all_pairs":

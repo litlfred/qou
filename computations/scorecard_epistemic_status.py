@@ -237,10 +237,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class TritiumMirrorCoulombClosure",
+                                 "class StrongChargeSymmetryK3",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -328,12 +328,9 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                            "conj:decay-energy-scale"],
-    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-            "conj:decay-energy-scale"],
-    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                   "conj:decay-energy-scale"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -369,6 +366,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
 }
 
 

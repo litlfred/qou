@@ -1,7 +1,7 @@
 /-
   The `hratio` reduction is circular — `hratio` IS the conclusion.
 
-  THE CLAIM BEING CHECKED. `QOU.MathlibExt.DoublyPeriodicLiouville` presents
+  THE CLAIM BEING CHECKED. `DoublyPeriodicLiouville` presents
 
       ratio_const_of_entire_ratio (hr : Differentiable ℂ (Ψ/Φ)) (hper : …)
         : ∃ c, ∀ z, Ψ z / Φ z = c
@@ -41,7 +41,7 @@
   minimality principle, or a pinned divisor.
 
   WHICH PARTIALLY REHABILITATES THE HADAMARD DIRECTION. The motivation retracted
-  in `QOU.Mathlib.HadamardFactorization` — "`phiBProd` is selected among its
+  in `HadamardFactorization` — "`phiBProd` is selected among its
   elliptic multiples by a growth/minimality principle" — was reaching for exactly
   this missing input, and was right that one is needed. What was wrong was the
   execution: it aimed Hadamard at `phiBProd`, which is not entire
@@ -54,9 +54,9 @@
 -/
 import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 
-namespace QOU.Mathlib.RigidityReductionScope
+namespace RigidityReductionScope
 
-open QOU.MathlibExt.DoublyPeriodicLiouville Module
+open DoublyPeriodicLiouville Module
 
 /-- **The reduction is an identity, not a reduction.** Given double periodicity
 of the ratio, "the ratio is entire" and "the ratio is constant" are the same
@@ -82,4 +82,4 @@ theorem eq_const_mul_of_hratio {Φ Ψ : ℂ → ℂ} {b : Basis (Fin 2) ℝ ℂ}
     ∃ c, ∀ z, Φ z ≠ 0 → Ψ z = c * Φ z :=
   eq_const_mul_of_entire_ratio hr hper
 
-end QOU.Mathlib.RigidityReductionScope
+end RigidityReductionScope

@@ -47,7 +47,7 @@ TODO upstream: `Mathlib.Combinatorics.QuasiShuffle` — stuffle product and trun
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.MZV
+namespace MZV
 
 open Finset
 
@@ -284,4 +284,4 @@ theorem geom_pair_identity_field {K : Type*} [Field K] {a b : K}
     field_simp [ha, hb, hab]
     ring
 
-end QOU.MathlibExt.MZV
+end MZV

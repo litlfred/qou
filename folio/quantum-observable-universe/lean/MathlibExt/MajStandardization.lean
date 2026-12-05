@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Interval.Finset.Fin
 
 /-!
-# QOU.Mathlib.MajStandardization — Stanley's standardization bijection
+# MajStandardization — Stanley's standardization bijection
 
 First half of the `maj` / fake-degree formula
 `Σ_{S ∈ SYT(λ)} q^{maj S} = q^{n(λ)} [n]_q! / ∏_{x ∈ λ} [h(x)]_q` (bean `qou-q3q2`).
@@ -45,7 +45,7 @@ presentation of standard tableaux, equivalent to `QOU.Mathlib.StandardYoungTable
 Pure finite combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.MajStandardization
+namespace MajStandardization
 
 open Finset YoungDiagram
 
@@ -494,4 +494,4 @@ theorem sum_stdEquivSigma {μ : YoungDiagram} (x : Σ _ : SYTe μ, DecSeq μ.cel
     ∑ c, (stdEquivSigma μ x).1 c = x.1.maj + ∑ k, x.2.1 k :=
   x.1.sum_phiFun x.2.1
 
-end QOU.Mathlib.MajStandardization
+end MajStandardization

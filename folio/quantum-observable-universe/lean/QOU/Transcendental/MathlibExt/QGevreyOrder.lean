@@ -45,7 +45,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Field.Lemmas
 
-namespace QOU.Mathlib.QGevreyOrder
+namespace QGevreyOrder
 
 open Filter Topology
 
@@ -1689,4 +1689,4 @@ theorem cauchyMul_order_noCancellation_insufficient :
   have : (2 : ℝ) = 0 := order_unique hc (isQGevreyOrder_zero (K := ℝ) 2)
   norm_num at this
 
-end QOU.Mathlib.QGevreyOrder
+end QGevreyOrder

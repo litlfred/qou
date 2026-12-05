@@ -36,7 +36,7 @@ All theorems are sorry-free (`0` `sorry`).
 namespace QOU.Torsion.MultiplicativeIntegralCurvature
 
 open Filter Topology
-open QOU.MathlibExt.YekutieliIntegration
+open YekutieliIntegration
 open QOU.Archimedean
 open QOU.Archimedean.NaStokesHolonomy
 open QOU.QPochhammer

@@ -54,7 +54,9 @@ def main():
            "extra_vs_prediction": [list(s) for s in sorted(set(feas) - set(pred))], "feasible": [list(s) for s in sorted(feas)],
            "missing_vs_prediction": [list(s) for s in sorted(set(pred) - set(feas))][:40],
            "m_projection": sorted({s[3:] for s in feas}), "k_projection": sorted({s[:3] for s in feas})[:60],
-           "seconds": round(time.time() - t0, 1)}
+           "durationSeconds": round(time.time() - t0, 1)}
+    out["q0Anchor"] = "proton"
+    out["q0AnchorReason"] = "sign tests at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
     print(json.dumps(out, indent=1, default=list))
     (_HERE / f"q_ilp_ehrhart_extend_k{KMAX}_m{MMAX}.witness.json").write_text(json.dumps(out, indent=1, default=list) + "\n")
 

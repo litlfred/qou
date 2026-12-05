@@ -22,7 +22,7 @@ equivalence as the premise of its scope-(b) exclusion; this file proves it.
 
 Left multiplication by `M` acts on each **column** of `X` independently — column `j` of
 `M * X` is `M *ᵥ (column j of X)` — so `lmul M` is literally block-diagonal, with `card ι`
-identical blocks `M.mulVecLin`.  That is exactly the shape `QOU.MathlibExt.trace_piDiag`
+identical blocks `M.mulVecLin`.  That is exactly the shape `MathlibExt.trace_piDiag`
 (`TracePi.lean`) was written for, so no basis computation is needed.  `Matrix.stdBasis`
 exposes no `repr` simp lemma, which makes the direct route painful; this one avoids it.
 
@@ -58,7 +58,7 @@ constant `∏_λ d_λ^(d_λ²)` times a `q`-part.  This file supplies the block 
 elements live, and it is not a proof of Geck–Pfeiffer.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open LinearMap Matrix
 
@@ -186,4 +186,4 @@ theorem regTraceGram_stdBasis_det_ne_zero_iff (K : Type*) [Field K] (ι : Type*)
     refine mul_ne_zero ?_ (pow_ne_zero _ hd)
     rcases Int.units_eq_one_or (Equiv.Perm.sign (Equiv.prodComm ι ι)) with h | h <;> simp [h]
 
-end QOU.MathlibExt
+end MathlibExt

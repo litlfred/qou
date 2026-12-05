@@ -1,7 +1,5 @@
-import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -18,7 +16,7 @@ import Mathlib.Tactic.Ring
 fixes which orders a single factor can carry; (ii) every coefficient is a closed form; (iii) the
 remainder obeys a difference recursion, so it is either bounded or, here, **identically zero**.
 
-**What this file proves** (generic `CommRing` / `Field`, no `ℝ`, no limits):
+**What this file proves** (generic `CommRing`; `q⁻¹` is carried as a witness `qi` with `q·qi = 1`, so no `Field`, no `ℝ`, no limits):
 
 * `hecke_cube`: in the Hecke algebra `σ² = h σ + 1` (the counit skein `σ − σ⁻¹ = h`, the same
   relation that defines the first-order tier), the deuteron channel word `σ³` resolves exactly as
@@ -145,17 +143,18 @@ end Conway
 
 section Value
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `1 + (q − q⁻¹)² = q² − 1 + q⁻²`: the trefoil's balanced Alexander polynomial at `t = q²`. -/
-theorem one_add_h_sq (q : K) (hq : q ≠ 0) :
-    1 + (q - q⁻¹) ^ 2 = q ^ 2 - 1 + q⁻¹ ^ 2 := by
-  field_simp; ring
+/-- `1 + (q − q⁻¹)² = q² − 1 + q⁻²`: the trefoil's balanced Alexander polynomial at `t = q²`.
+Here `qi` is the inverse of `q` (`q·qi = 1`). -/
+theorem one_add_h_sq {q qi : K} (hq : q * qi = 1) :
+    1 + (q - qi) ^ 2 = q ^ 2 - 1 + qi ^ 2 := by
+  linear_combination (-2) * hq
 
 /-- The same, as the Conway value: `∇₃(q − q⁻¹) = q² − 1 + q⁻²`. -/
-theorem conway_trefoil_at_h (q : K) (hq : q ≠ 0) :
-    conwayT2 (q - q⁻¹) 3 = q ^ 2 - 1 + q⁻¹ ^ 2 := by
-  rw [conwayT2_three, one_add_h_sq q hq]
+theorem conway_trefoil_at_h {q qi : K} (hq : q * qi = 1) :
+    conwayT2 (q - qi) 3 = q ^ 2 - 1 + qi ^ 2 := by
+  rw [conwayT2_three, one_add_h_sq hq]
 
 /-- The quadratic coefficient is exactly one and nothing follows it:
 `∇₃(h) − 1 − 1·h² = 0`. This is `g₂ = 1`, `g_{2k} = 0` for `k ≥ 2`. -/
@@ -198,19 +197,22 @@ the term `h/w` is bar-odd and the bar-even part is exactly `∇₃(h)`. For `w =
 
 section Markov
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Normalised Markov trace of `σ³`: `tr(σ³)/tr(σ) = h/w + ∇₃(h)` (from `hecke_cube`). -/
-theorem markov_cube_ratio {h w : R} (hw : w ≠ 0) :
-    (h * 1 + (1 + h ^ 2) * w) / w = h / w + conwayT2 h 3 := by
-  rw [conwayT2_three]; field_simp
+/-- Normalised Markov trace of `σ³`: `tr(σ³)·w⁻¹ = h w⁻¹ + ∇₃(h)` (from `hecke_cube`); `wi` is the
+inverse of `w`. -/
+theorem markov_cube_ratio {h w wi : R} (hw : w * wi = 1) :
+    (h * 1 + (1 + h ^ 2) * w) * wi = h * wi + conwayT2 h 3 := by
+  rw [conwayT2_three]; linear_combination (1 + h ^ 2) * hw
 
-/-- **Bar-invariant Markov parameter ⇒ Conway factor.** If `σ h = −h`, `σ w = w`, then the
-bar-even part of `h/w + ∇₃(h)` is `∇₃(h)`. -/
-theorem even_part_markov_barinvariant (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) :
-    twiceEven σ (h / w + conwayT2 h 3) = 2 * conwayT2 h 3 := by
+/-- **Bar-invariant Markov parameter ⇒ Conway factor.** If `σ h = −h` and `σ w⁻¹ = w⁻¹`, then the
+bar-even part of `h w⁻¹ + ∇₃(h)` is `∇₃(h)`. -/
+theorem even_part_markov_barinvariant (σ : R →+* R) {h wi : R} (hh : σ h = -h)
+    (hw : σ wi = wi) :
+    twiceEven σ (h * wi + conwayT2 h 3) = 2 * conwayT2 h 3 := by
   unfold twiceEven
-  rw [conwayT2_three, map_add, map_div₀, hh, hw, map_add, map_one, map_pow, hh]
+  rw [conwayT2_three]
+  simp only [map_add, map_mul, map_one, map_pow, hh, hw]
   ring
 
 /-- `σ` acts on Conway values by the parity sign. -/
@@ -219,28 +221,30 @@ theorem sigma_conwayT2 (σ : R →+* R) {h : R} (hh : σ h = -h) (m : ℕ) :
   rw [conwayT2_map, hh, conwayT2_neg]
 
 /-- **Every two-strand knot.** For `σ^(2k+1)` (closure `T(2,2k+1)`), with a bar-invariant Markov
-parameter, the bar-even part of `tr(σ^(2k+1))/tr(σ) = ∇_{2k}/w + ∇_{2k+1}` is `∇_{2k+1}(h)`. -/
-theorem even_part_markov_knot (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) (k : ℕ) :
-    twiceEven σ (conwayT2 h (2 * k) / w + conwayT2 h (2 * k + 1)) = 2 * conwayT2 h (2 * k + 1) := by
+parameter, the bar-even part of `tr(σ^(2k+1))·w⁻¹ = ∇_{2k} w⁻¹ + ∇_{2k+1}` is `∇_{2k+1}(h)`. -/
+theorem even_part_markov_knot (σ : R →+* R) {h wi : R} (hh : σ h = -h) (hw : σ wi = wi)
+    (k : ℕ) :
+    twiceEven σ (conwayT2 h (2 * k) * wi + conwayT2 h (2 * k + 1))
+      = 2 * conwayT2 h (2 * k + 1) := by
   unfold twiceEven
-  rw [map_add, map_div₀, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
+  rw [map_add, map_mul, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
   have e1 : (-1 : R) ^ (2 * k + 1) = -1 := by rw [pow_succ, pow_mul]; norm_num
   have e2 : (-1 : R) ^ (2 * k + 1 + 1) = 1 := by rw [pow_succ, e1]; norm_num
   rw [e1, e2]; ring
 
 /-- **Every two-strand link.** For `σ^(2k+2)` (closure `T(2,2k+2)`), the bar-even part of
-`∇_{2k+1}/w + ∇_{2k+2}` is `∇_{2k+1}(h)/w`. -/
-theorem even_part_markov_link (σ : R →+* R) {h w : R} (hh : σ h = -h) (hw : σ w = w) (k : ℕ) :
-    twiceEven σ (conwayT2 h (2 * k + 1) / w + conwayT2 h (2 * k + 2))
-      = 2 * (conwayT2 h (2 * k + 1) / w) := by
+`∇_{2k+1} w⁻¹ + ∇_{2k+2}` is `∇_{2k+1}(h) w⁻¹`. -/
+theorem even_part_markov_link (σ : R →+* R) {h wi : R} (hh : σ h = -h) (hw : σ wi = wi)
+    (k : ℕ) :
+    twiceEven σ (conwayT2 h (2 * k + 1) * wi + conwayT2 h (2 * k + 2))
+      = 2 * (conwayT2 h (2 * k + 1) * wi) := by
   unfold twiceEven
-  rw [map_add, map_div₀, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
+  rw [map_add, map_mul, sigma_conwayT2 σ hh, sigma_conwayT2 σ hh, hw]
   have e1 : (-1 : R) ^ (2 * k + 1 + 1) = 1 := by
     rw [show 2 * k + 1 + 1 = 2 * (k + 1) by ring, pow_mul]; norm_num
   have e2 : (-1 : R) ^ (2 * k + 2 + 1) = -1 := by
     rw [show 2 * k + 2 + 1 = 2 * (k + 1) + 1 by ring, pow_succ, pow_mul]; norm_num
   rw [e1, e2]; ring
-
 
 end Markov
 
@@ -273,25 +277,24 @@ theorem centre_avg_cube {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
   have := centre_avg_pow hs E 2
   rwa [conwayT2_two, conwayT2_three] at this
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Binet form.** The channel characters of `σ` are `q` and `−q⁻¹`, and
 `(q + q⁻¹) ∇ₙ(q − q⁻¹) = qⁿ − (−q⁻¹)ⁿ`. So `∇ₙ(h)` is the quotient of the two central
 character differences, the data `E_Z` keeps (`t_J/d_J` on each channel). -/
-theorem conwayT2_binet (q : K) (hq : q ≠ 0) :
-    ∀ n : ℕ, (q + q⁻¹) * conwayT2 (q - q⁻¹) n = q ^ n - (-q⁻¹) ^ n
+theorem conwayT2_binet {q qi : K} (hq : q * qi = 1) :
+    ∀ n : ℕ, (q + qi) * conwayT2 (q - qi) n = q ^ n - (-qi) ^ n
   | 0 => by simp
   | 1 => by simp
   | n + 2 => by
-    rw [conwayT2_succ_succ, mul_add, conwayT2_binet q hq n, mul_left_comm,
-      conwayT2_binet q hq (n + 1)]
-    have h1 : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-    linear_combination (-(q ^ n - (-q⁻¹) ^ n)) * h1
+    rw [conwayT2_succ_succ, mul_add, conwayT2_binet hq n, mul_left_comm,
+      conwayT2_binet hq (n + 1)]
+    linear_combination (-(q ^ n - (-qi) ^ n)) * hq
 
 /-- The trefoil at `σ`'s two channels: `(q + q⁻¹)(1 + h²) = q³ + q⁻³`. -/
-theorem trefoil_channel_quotient (q : K) (hq : q ≠ 0) :
-    (q + q⁻¹) * (1 + (q - q⁻¹) ^ 2) = q ^ 3 + q⁻¹ ^ 3 := by
-  field_simp; ring
+theorem trefoil_channel_quotient {q qi : K} (hq : q * qi = 1) :
+    (q + qi) * (1 + (q - qi) ^ 2) = q ^ 3 + qi ^ 3 := by
+  linear_combination (-(q + qi)) * hq
 
 /-- The Markov trace of `σ^(n+1)` from the skein: `tr 1 = 1`, `tr σ = w` give
 `tr(σ^(n+1)) = ∇ₙ + ∇ₙ₊₁ w` (any `R`-linear trace on a commutative `R`-algebra). -/
@@ -319,45 +322,49 @@ at `t = q²`, `q⁻² + q⁻⁶ − q⁻⁸`. The Conway value `∇₃` is the s
 
 section ConventionD
 
-/-- **Connected part, any Markov parameter.** With `tr 1 = 1` and `tr σ = w`, the normalised trace
-of `σ^(n+1)` minus its split-channel term `∇ₙ · (tr 1/tr σ)` is `∇ₙ₊₁(h)`. -/
-theorem connected_part_markov_pow {R A : Type*} [Field R] [CommRing A] [Algebra R A] {z : R}
-    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w : R}
-    (hw0 : w ≠ 0) (hw : tr s = w) (n : ℕ) :
-    tr (s ^ (n + 1)) / tr s - conwayT2 z n * (tr 1 / tr s) = conwayT2 z (n + 1) := by
-  rw [markov_pow hs tr h1 hw n, hw, h1]; field_simp; ring
+/-- **Connected part, any Markov parameter.** With `tr 1 = 1`, `tr σ = w` and `w·wi = 1`, the
+normalised trace of `σ^(n+1)` minus its split-channel term `∇ₙ · (tr 1 · w⁻¹)` is `∇ₙ₊₁(h)`. -/
+theorem connected_part_markov_pow {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {z : R}
+    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w wi : R}
+    (hwi : w * wi = 1) (hw : tr s = w) (n : ℕ) :
+    tr (s ^ (n + 1)) * wi - conwayT2 z n * (tr 1 * wi) = conwayT2 z (n + 1) := by
+  rw [markov_pow hs tr h1 hw n, h1]
+  linear_combination (conwayT2 z (n + 1)) * hwi
 
 /-- The deuteron word under any Markov trace, in particular convention D:
-`tr(σ³)/tr(σ) − h·δ = ∇₃(h) = 1 + h²`, with `δ = tr 1/tr σ` the unlink value. -/
-theorem connected_part_cube {R A : Type*} [Field R] [CommRing A] [Algebra R A] {z : R}
-    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w : R}
-    (hw0 : w ≠ 0) (hw : tr s = w) :
-    tr (s ^ 3) / tr s - z * (tr 1 / tr s) = 1 + z ^ 2 := by
-  have := connected_part_markov_pow hs tr h1 hw0 hw 2
+`tr(σ³)·w⁻¹ − h·δ = ∇₃(h) = 1 + h²`, with `δ = tr 1 · w⁻¹` the unlink value. -/
+theorem connected_part_cube {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {z : R}
+    {s : A} (hs : s ^ 2 = algebraMap R A z * s + 1) (tr : A →ₗ[R] R) (h1 : tr 1 = 1) {w wi : R}
+    (hwi : w * wi = 1) (hw : tr s = w) :
+    tr (s ^ 3) * wi - z * (tr 1 * wi) = 1 + z ^ 2 := by
+  have := connected_part_markov_pow hs tr h1 hwi hw 2
   rwa [conwayT2_two, conwayT2_three] at this
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] {q qi z : K}
 
-/-- The convention-D Markov parameter. -/
-noncomputable def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
-
-/-- `z_D − h = 1/(q(q² + 1))`, so the Markov-II framing factor is `λ_D = (z_D − h)/z_D = q⁻⁴`. -/
-theorem zD_framing (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    (zD q - (q - q⁻¹)) / zD q = q⁻¹ ^ 4 := by
-  unfold zD; field_simp; ring
+/-- The convention-D parameter `z = q³/(q² + 1)`, cleared: `z (q² + 1) = q³`. With `q·qi = 1`,
+`(z − h) q⁴ = z`, i.e. the Markov-II framing factor is `λ_D = (z − h)/z = q⁻⁴`. -/
+theorem zD_framing (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    (z - (q - qi)) * q ^ 4 = z := by
+  linear_combination (q ^ 2 - 1) * hz + q ^ 3 * hq
 
 /-- **Convention D is the Jones point.** The framed D invariant of the closure of `σ³`,
-`λ_D · (h/z_D + ∇₃(h))`, is the Jones polynomial of the trefoil at `t = q²`:
-`q⁻² + q⁻⁶ − q⁻⁸`. -/
-theorem zD_trefoil_jones (q : K) (hq : q ≠ 0) :
-    q⁻¹ ^ 4 * ((q - q⁻¹) / zD q + conwayT2 (q - q⁻¹) 3)
-      = q⁻¹ ^ 2 + q⁻¹ ^ 6 - q⁻¹ ^ 8 := by
-  rw [conwayT2_three]; unfold zD; field_simp; ring
+`λ_D · (h/z + ∇₃(h))`, is the Jones polynomial of the trefoil at `t = q²`,
+`q⁻² + q⁻⁶ − q⁻⁸` (stated multiplied through by `z`). -/
+theorem zD_trefoil_jones (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    qi ^ 4 * ((q - qi) + conwayT2 (q - qi) 3 * z) = z * (qi ^ 2 + qi ^ 6 - qi ^ 8) := by
+  rw [conwayT2_three]
+  linear_combination (qi ^ 6 * (qi - 1) * (qi + 1)) * hz
+    + (-qi ^ 2 * (-q ^ 2 * qi ^ 5 + q ^ 2 * qi ^ 3 + q * qi ^ 5 * z - q * qi ^ 4
+      - q * qi ^ 3 * z + q * qi ^ 2 - q * qi * z + qi ^ 4 * z - qi ^ 3 + qi ^ 2 * z - z)) * hq
 
-/-- The split-channel term under D is `h/z_D = 1 − q⁻⁴` (the `1 − a²` of HOMFLY at `a = q⁻²`). -/
-theorem zD_split_term (q : K) (hq : q ≠ 0) :
-    (q - q⁻¹) / zD q = 1 - q⁻¹ ^ 4 := by
-  unfold zD; field_simp; ring
+/-- The split-channel term under D: `h = z (1 − q⁻⁴)`, i.e. `h/z_D = 1 − q⁻⁴` (the `1 − a²` of
+HOMFLY at `a = q⁻²`). -/
+theorem zD_split_term (hq : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 3) :
+    q - qi = z * (1 - qi ^ 4) := by
+  linear_combination (qi ^ 2 * (qi - 1) * (qi + 1)) * hz
+    + (q ^ 2 * qi ^ 3 - q ^ 2 * qi - q * qi ^ 3 * z + q * qi ^ 2 + q * qi * z - q - qi ^ 2 * z
+      + qi + z) * hq
 
 end ConventionD
 
@@ -365,34 +372,41 @@ end ConventionD
 
 Owner, 2026-12-04 (23:50Z): *"Lean proven wire up"*. The scorecard row `deuteron_counit_skein`
 is wired on the hypothesis below (`conj:deuteron-counit-skein-binding`). It is a class with no
-instance: the step from the first-order rotational tier to the full skein evaluation is the
+instance: the step from the first-order rotational tier to the connected skein channel is the
 conjecture; everything after it is proved above. -/
 
 section Conditional
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Balanced quantum integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-noncomputable def qBal (q : K) (n : ℕ) : K := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+/-- Balanced quantum integer `[n]_q = qⁿ⁻¹ + qⁿ⁻³ + ⋯ + q¹⁻ⁿ` by its Chebyshev recursion
+`[n+2] = (q + q⁻¹)[n+1] − [n]` (`qi = q⁻¹`). -/
+def qBal (q qi : K) : ℕ → K
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => (q + qi) * qBal q qi (n + 1) - qBal q qi n
+
+theorem qBal_three {q qi : K} (hq : q * qi = 1) : qBal q qi 3 = q ^ 2 + 1 + qi ^ 2 := by
+  simp only [qBal]; linear_combination 2 * hq
 
 /-- **Conjecture (no instance).** The deuteron binding is the bar-even rotational tier times the
 connected part of the convention-D trace of the channel word `σ³` (the split unlink channel,
 two unbound nucleons, removed; `connected_part_cube`), which is `∇_{3₁}(h)`:
-`B_d = (m_e/3)·[3]_q[4]_q·∇_{3₁}(q − q⁻¹)`. `mE` is the CAL-1 electron mass, a symbol here. -/
-class DeuteronCounitSkeinBinding (q mE binding : K) : Prop where
-  binding_eq : binding = mE * qBal q 3 * qBal q 4 / 3 * conwayT2 (q - q⁻¹) 3
+`3·B_d = m_e·[3]_q[4]_q·∇_{3₁}(q − q⁻¹)`. `mE` is the CAL-1 electron mass, a symbol here. -/
+class DeuteronCounitSkeinBinding (q qi mE binding : K) : Prop where
+  binding_eq : 3 * binding = mE * qBal q qi 3 * qBal q qi 4 * conwayT2 (q - qi) 3
 
 /-- Under the conjecture the binding is a Laurent polynomial times `m_e`, with no tail:
-`B_d = (m_e/3)[3][4](q² − 1 + q⁻²)`. -/
-theorem deuteron_binding_closed_form {q mE binding : K} (hq : q ≠ 0)
-    [h : DeuteronCounitSkeinBinding q mE binding] :
-    binding = mE * qBal q 3 * qBal q 4 / 3 * (q ^ 2 - 1 + q⁻¹ ^ 2) := by
-  rw [h.binding_eq, conway_trefoil_at_h q hq]
+`3·B_d = m_e[3][4](q² − 1 + q⁻²)`. -/
+theorem deuteron_binding_closed_form {q qi mE binding : K} (hq : q * qi = 1)
+    [h : DeuteronCounitSkeinBinding q qi mE binding] :
+    3 * binding = mE * qBal q qi 3 * qBal q qi 4 * (q ^ 2 - 1 + qi ^ 2) := by
+  rw [h.binding_eq, conway_trefoil_at_h hq]
 
 /-- Under the conjecture the binding is the first-order bar-even value `E⁺` times `1 + h²`. -/
-theorem deuteron_binding_eq_Eplus_mul {q mE binding : K}
-    [h : DeuteronCounitSkeinBinding q mE binding] :
-    binding = mE * qBal q 3 * qBal q 4 / 3 * (1 + (q - q⁻¹) ^ 2) := by
+theorem deuteron_binding_eq_Eplus_mul {q qi mE binding : K}
+    [h : DeuteronCounitSkeinBinding q qi mE binding] :
+    3 * binding = mE * qBal q qi 3 * qBal q qi 4 * (1 + (q - qi) ^ 2) := by
   rw [h.binding_eq, conwayT2_three]
 
 end Conditional

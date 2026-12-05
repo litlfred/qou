@@ -8,8 +8,8 @@ import Mathlib.Tactic.LinearCombination
 
 `prop:rydberg-scale-balance` minimises `𝓔(s) = K/s² − κ/s`, giving the ground level
 `−κ²/(4K)` (at `n = 1`, `K = L`). In hydrogen `κ = α·ħc` and `L = ħ²/(2m)`.
-This file states, over a generic field (characteristic zero for the balance
-theorems, any field with `2 ≠ 0` for the polynomial exclusions), what that forces between the electron's
+This file states, over a commutative ring for the balance theorems (`2`, `W`, `L`, ... units;
+`/` read as `* Ring.inverse`), and over any field with `2 ≠ 0` for the polynomial exclusions,, what that forces between the electron's
 rest weight `W` (`= m c²`) and its localisation coefficient `L`:
 
 * `ratio_of_inertia`: if `L = (ħc)²/(2W)` then `E₁ = −α² W/2`, so `E₁/W = −α²/2` for every `W`.
@@ -35,78 +35,117 @@ namespace QOU.Observations.ElectronInertiaBalance
 
 open Polynomial
 
-section Field
+section Ring
 
-variable {K : Type*} [Field K] [CharZero K]
+/-! Over a commutative ring, `x / y` reads `x * Ring.inverse y` and `y ≠ 0` reads `IsUnit y`;
+over a field these are the quotient and the non-vanishing hypothesis. -/
+
+variable {K : Type*} [CommRing K]
+
+private theorem inverse_eq_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Kˣ)
+
+private theorem four_mul_inverse (h2 : IsUnit (2 : K)) : (4 : K) * Ring.inverse 4 = 1 :=
+  Ring.mul_inverse_cancel _ (by
+    have h := h2.mul h2
+    rwa [show (2 : K) * 2 = 4 by norm_num] at h)
 
 /-- Ground level `−κ²/(4L)` of the scale balance `L/s² − κ/s` (the `n = 1` case of
 `QOU.Observations.RydbergContentLadder.rydberg_of_scale_balance`). -/
-def groundLevel (L κ : K) : K := -κ ^ 2 / (4 * L)
+noncomputable def groundLevel (L κ : K) : K := -κ ^ 2 * Ring.inverse (4 * L)
 
 /-- **Forward requirement.** With `L = (ħc)²/(2W)` and `κ = α ħc`, the ground level is
 `−α² W/2`: the rest weight cancels from `E₁/W`. -/
-theorem ratio_of_inertia (α hc W : K) (h2 : (2 : K) ≠ 0) (hW : W ≠ 0) (hhc : hc ≠ 0) :
-    groundLevel (hc ^ 2 / (2 * W)) (α * hc) = -(α ^ 2 * W / 2) := by
+theorem ratio_of_inertia (α hc W : K) (h2 : IsUnit (2 : K)) (hW : IsUnit W) (hhc : IsUnit hc) :
+    groundLevel (hc ^ 2 * Ring.inverse (2 * W)) (α * hc) = -(α ^ 2 * W * Ring.inverse 2) := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eW := Ring.mul_inverse_cancel _ hW
+  have eh := Ring.mul_inverse_cancel _ hhc
+  have hi : Ring.inverse (4 * (hc ^ 2 * Ring.inverse (2 * W))) =
+      W * Ring.inverse 2 * Ring.inverse hc ^ 2 := by
+    apply inverse_eq_of_mul_eq_one
+    rw [Ring.mul_inverse_rev]
+    linear_combination (2*W*(Ring.inverse 2)*hc^2*(Ring.inverse hc)^2*(Ring.inverse W) +
+        W*hc^2*(Ring.inverse hc)^2*(Ring.inverse W)) * e2 + (hc^2*(Ring.inverse hc)^2) * eW +
+        (hc*(Ring.inverse hc) + 1) * eh
   unfold groundLevel
-  field_simp
-  ring
+  rw [hi]
+  linear_combination (-(α ^ 2 * W * Ring.inverse 2 * (hc * Ring.inverse hc + 1))) * eh
 
 /-- **Converse.** If the ground level is `−α² W/2` with `κ = α ħc`, then `L W = (ħc)²/2`.
 Hence the localisation coefficient is forced by the rest weight and vice versa. -/
-theorem inertia_of_ratio (α hc W L : K) (h2 : (2 : K) ≠ 0) (hα : α ≠ 0) (hL : L ≠ 0)
-    (h : groundLevel L (α * hc) = -(α ^ 2 * W / 2)) :
-    L * W = hc ^ 2 / 2 := by
+theorem inertia_of_ratio (α hc W L : K) (h2 : IsUnit (2 : K)) (hα : IsUnit α) (hL : IsUnit L)
+    (h : groundLevel L (α * hc) = -(α ^ 2 * W * Ring.inverse 2)) :
+    L * W = hc ^ 2 * Ring.inverse 2 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have e4 := four_mul_inverse h2
+  have ea := Ring.mul_inverse_cancel _ hα
+  have eL := Ring.mul_inverse_cancel _ hL
   unfold groundLevel at h
-  have h4 : (4 : K) * L ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero (mul_ne_zero h2 h2) hL
-  have hα2 : α ^ 2 ≠ 0 := pow_ne_zero 2 hα
-  rw [div_eq_iff h4] at h
-  have key : α ^ 2 * (2 * (L * W) * 2) = α ^ 2 * (hc ^ 2 * 2) := by
-    linear_combination (2 : K) * h
-  have k2 := mul_left_cancel₀ hα2 key
-  have k3 : 2 * (L * W) = hc ^ 2 := mul_right_cancel₀ h2 (by linear_combination k2)
-  field_simp
-  linear_combination k3
+  rw [Ring.mul_inverse_rev] at h
+  linear_combination 4 * L * Ring.inverse α ^ 2 * Ring.inverse 2 * h -
+    L * W * (2 * Ring.inverse 2 + 1) * e2 +
+    (4 * hc ^ 2 * Ring.inverse 2 * Ring.inverse 4 * L * Ring.inverse L * (α * Ring.inverse α + 1) -
+      4 * Ring.inverse 2 ^ 2 * L * W * (α * Ring.inverse α + 1)) * ea +
+    hc ^ 2 * Ring.inverse 2 * e4 + 4 * hc ^ 2 * Ring.inverse 2 * Ring.inverse 4 * eL
 
-omit [CharZero K] in
 /-- In the corpus algebraic units `ħ_q = (q−1)/q` and `c_q = 1/(q−1)`, so `ħ_q c_q = 1/q`. -/
-theorem hbarq_mul_cq (q : K) (hq : q ≠ 0) (h1 : q - 1 ≠ 0) :
-    ((q - 1) / q) * (1 / (q - 1)) = 1 / q := by
-  field_simp
+theorem hbarq_mul_cq (q : K) (h1 : IsUnit (q - 1)) :
+    ((q - 1) * Ring.inverse q) * (1 * Ring.inverse (q - 1)) = 1 * Ring.inverse q := by
+  have e1 := Ring.mul_inverse_cancel _ h1
+  linear_combination Ring.inverse q * e1
 
 /-- The requirement in corpus units: `L W = (ħ_q c_q)²/2 = 1/(2q²)`. -/
-theorem requirement_corpus_units (α q W L : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0)
-    (h1 : q - 1 ≠ 0) (hα : α ≠ 0) (hL : L ≠ 0)
-    (h : groundLevel L (α * (((q - 1) / q) * (1 / (q - 1)))) = -(α ^ 2 * W / 2)) :
-    L * W = 1 / (2 * q ^ 2) := by
+theorem requirement_corpus_units (α q W L : K) (h2 : IsUnit (2 : K))
+    (h1 : IsUnit (q - 1)) (hα : IsUnit α) (hL : IsUnit L)
+    (h : groundLevel L (α * (((q - 1) * Ring.inverse q) * (1 * Ring.inverse (q - 1)))) =
+      -(α ^ 2 * W * Ring.inverse 2)) :
+    L * W = 1 * Ring.inverse (2 * q ^ 2) := by
   have := inertia_of_ratio α _ W L h2 hα hL h
-  rw [this, hbarq_mul_cq q hq h1]
-  field_simp
+  rw [this, hbarq_mul_cq q h1, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  ring
 
 /-- The U-2 required localisation coefficient. -/
-noncomputable def locU2 (q : K) : K := (q ^ 2 + 1) ^ 2 / (2 * q ^ 5 * (q ^ 4 + 1))
+noncomputable def locU2 (q : K) : K := (q ^ 2 + 1) ^ 2 * Ring.inverse (2 * q ^ 5 * (q ^ 4 + 1))
 
-omit [CharZero K] in
 /-- The U-2 rest weight `tr_D(e) = q³(q⁴+1)/(q²+1)²` times `locU2` is `1/(2q²)`. -/
-theorem locU2_mul_W (q : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hA : q ^ 2 + 1 ≠ 0)
-    (hB : q ^ 4 + 1 ≠ 0) :
-    locU2 q * (q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) = 1 / (2 * q ^ 2) := by
+theorem locU2_mul_W (q : K) (h2 : IsUnit (2 : K)) (hq : IsUnit q) (hA : IsUnit (q ^ 2 + 1))
+    (hB : IsUnit (q ^ 4 + 1)) :
+    locU2 q * (q ^ 3 * (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)) =
+      1 * Ring.inverse (2 * q ^ 2) := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eq := Ring.mul_inverse_cancel _ hq
+  have eA := Ring.mul_inverse_cancel _ hA
+  have eB := Ring.mul_inverse_cancel _ hB
   unfold locU2
-  field_simp
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  linear_combination Ring.inverse 2 * Ring.inverse q ^ 2 * (((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) + 1) * ((q ^ 4 + 1) * Ring.inverse (q ^ 4 + 1)) * (q * Ring.inverse q) ^ 3 * eA +
+      (q * Ring.inverse q) ^ 3 * eB + ((q * Ring.inverse q) ^ 2 + q * Ring.inverse q + 1) * eq)
 
-omit [CharZero K] in
 /-- The U-2 coefficient is the inverse of the symmetric-channel Ocneanu weight
 `y₍₃₎ = (q⁴+1)/(q²+1)²` at `z_D`, scaled by `1/(2q⁵)`. Since `χ₍₂,₁₎` vanishes on the
 half twist, `tr_D(e) = q³ y₍₃₎`, so this restates `L = 1/(2q² W)`: it names the factor
 `1/(q⁴+1)` but does not derive `L` independently of `W`. -/
-theorem locU2_eq_inv_symWeight (q : K) (hq : q ≠ 0) (hA : q ^ 2 + 1 ≠ 0)
-    (hB : q ^ 4 + 1 ≠ 0) :
-    locU2 q = 1 / (2 * q ^ 5 * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2)) := by
+theorem locU2_eq_inv_symWeight (q : K) (h2 : IsUnit (2 : K)) (hq : IsUnit q)
+    (hA : IsUnit (q ^ 2 + 1)) (hB : IsUnit (q ^ 4 + 1)) :
+    locU2 q = 1 * Ring.inverse (2 * q ^ 5 * ((q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2))) := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have eq := Ring.mul_inverse_cancel _ hq
+  have eA := Ring.mul_inverse_cancel _ hA
+  have eB := Ring.mul_inverse_cancel _ hB
+  have hi : Ring.inverse (2 * q ^ 5 * ((q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2))) =
+      Ring.inverse 2 * Ring.inverse q ^ 5 * Ring.inverse (q ^ 4 + 1) * (q ^ 2 + 1) ^ 2 := by
+    apply inverse_eq_of_mul_eq_one
+    rw [← Ring.inverse_pow]
+    linear_combination (q * Ring.inverse q) ^ 5 * ((q ^ 4 + 1) * Ring.inverse (q ^ 4 + 1)) * ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2 * e2 +
+      ((q * Ring.inverse q) ^ 4 + (q * Ring.inverse q) ^ 3 + (q * Ring.inverse q) ^ 2 + q * Ring.inverse q + 1) * ((q ^ 4 + 1) * Ring.inverse (q ^ 4 + 1)) * ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2 * eq +
+      ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1)) ^ 2 * eB + ((q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) + 1) * eA
+  rw [hi]
   unfold locU2
-  field_simp
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  ring
 
-end Field
+end Ring
 
 /-- The U-2 coefficient is regular at `q = 1` with value `1`. -/
 theorem locU2_at_one : locU2 (1 : ℚ) = 1 := by

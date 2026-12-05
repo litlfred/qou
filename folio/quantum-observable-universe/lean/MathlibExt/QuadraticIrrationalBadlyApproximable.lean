@@ -36,7 +36,7 @@ obeys the degree-2 Liouville lower bound:
 -- Ref: [leitner2026] bean qou-jplv; Liouville-type bound for quadratic irrationals
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRing K]
 
@@ -242,4 +242,4 @@ theorem quadratic_irrational_fract_badlyApproximable {A B C : ℤ} {β : K}
   rw [div_div, div_le_iff₀ (by positivity : (0 : K) < M * (j : K))]
   nlinarith [hfinal]
 
-end QOU.MathlibExt
+end MathlibExt
