@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.TraceQuotGeneric
 import MathlibExt.WeightedTraceGram
+import MathlibExt.WeightedTraceCasimir
 
 /-!
 # The Markov Frobenius form on `H_n(q)/rad` is a weighted block trace with invertible Gram
@@ -28,6 +29,13 @@ of the descended form under that isomorphism. This file supplies it.
   `H_n(q)` itself.
 * `quotTrace_comm` and `quot_pairing_nondegenerate_left`: the descended form is symmetric and
   non-degenerate on both sides.
+* What that buys (via `MathlibExt.WeightedTraceCasimir`): the dual basis
+  `E^λ_{ab} ↔ y_λ⁻¹ E^λ_{ba}` (`quotTrace_unit_mul_dualUnit`), so the Schur element of block `λ`
+  is `1/y_λ`; the handle element `h`, central (`quotHandle_mul_comm`) and a unit
+  (`isUnit_quotHandle`), so `(H_n/rad, tr_D)` is a **separable** symmetric Frobenius algebra; the
+  genus-`g` sums `tr_D(h^g) = Σ_λ y_λ f^λ (f^λ/y_λ)^g` (`quotTrace_quotHandle_pow`), with
+  genus one `Σ_λ (f^λ)²` (`quotTrace_quotHandle`) and genus zero the sum rule
+  `Σ_{ℓ(λ) ≤ 2} y_λ f^λ = 1` (`twoRow_weight_dim_sum`).
 
 Human statement. Let `K` be a field of characteristic zero and `q ∈ K` non-zero and not a root
 of unity. Let `tr_D` be the Ocneanu–Markov trace on the Hecke algebra `H_{n+1}(q)` at
@@ -65,12 +73,14 @@ abbrev TwoRowSYT (n : ℕ) (lam : TwoRowIdx n) : Type :=
 noncomputable def twoRowWeight (q : K) (n : ℕ) (lam : TwoRowIdx n) : K :=
   ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (partitionShape lam.1)
 
+omit [CharZero K] in
 /-- **Every two-row weight is nonzero** at generic `q`. -/
 theorem twoRowWeight_ne_zero {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : TwoRowIdx n) :
     twoRowWeight q n lam ≠ 0 :=
   ocneanuWeight_ne_zero_of_two_rows q hq0 hq2 _ lam.2
 
+omit [CharZero K] in
 /-- **`tr_D` is the weighted trace of the two-row projection.** The three-row blocks have
 weight zero under convention D, so they drop out of `tr_D = Σ_λ y_λ tr ρ_λ`. -/
 theorem wtrace_eq_weightedTrace {q : K} (hq0 : q ≠ 0)
@@ -127,6 +137,7 @@ theorem quotTrace_gram_eq_weightedGram {q : K} (hq0 : q ≠ 0)
   rw [quotUnit, quotUnit, ← map_mul, quotTrace_symm_eq_weightedTrace]
   rfl
 
+omit [CharZero K] in
 /-- **The Gram determinant of the descended form, explicitly**:
 `∏_λ (−1)^(f^λ(f^λ−1)/2) · y_λ^((f^λ)²)`. -/
 theorem quotGram_det {q : K} (n : ℕ) :
@@ -137,6 +148,7 @@ theorem quotGram_det {q : K} (n : ℕ) :
                 ^ (Fintype.card (TwoRowSYT n lam) * Fintype.card (TwoRowSYT n lam)) :=
   weightedGram_det_explicit (J := TwoRowSYT n) _
 
+omit [CharZero K] in
 /-- **The Gram matrix of the descended Markov form is invertible.** On `H_n(q)` it is singular
 (`OcneanuTraceNotFaithful.exists_nonzero_wtrace_orthogonal`); on the quotient it is not. -/
 theorem quotGram_det_ne_zero {q : K} (hq0 : q ≠ 0)
@@ -145,6 +157,7 @@ theorem quotGram_det_ne_zero {q : K} (hq0 : q ≠ 0)
   (weightedGram_det_ne_zero_iff (J := TwoRowSYT n) _).mpr
     (twoRowWeight_ne_zero hq0 hq2 n)
 
+omit [CharZero K] in
 /-- **The descended form is symmetric**: `tr(xy) = tr(yx)` on the quotient. -/
 theorem quotTrace_comm {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
@@ -156,6 +169,7 @@ theorem quotTrace_comm {q : K} (hq0 : q ≠ 0)
     induction y using Quotient.inductionOn with
     | h b => exact wtrace_cyclic q hq0 hq2 n a b
 
+omit [CharZero K] in
 /-- **Non-degenerate on the left as well**: a nonzero class `x` has some `y` with
 `tr(y x) ≠ 0`. With `quot_pairing_nondegenerate` (right side) the descended form is a
 symmetric Frobenius form on `H_n/rad`. -/
@@ -166,5 +180,97 @@ theorem quot_pairing_nondegenerate_left {q : K} (hq0 : q ≠ 0)
   obtain ⟨y, hy⟩ := quot_pairing_nondegenerate (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
     x hx
   exact ⟨y, by rwa [quotTrace_comm]⟩
+
+/-! ## What the Frobenius form buys: dual basis, Schur elements, handle element, genus sums
+
+`MathlibExt.WeightedTraceCasimir` computes these for any weighted block trace with unit
+weights. Here they are transported to `H_n/rad` through `traceQuotEquiv`. The Schur element of
+the two-row block `λ` is `1/y_λ`; the handle element acts on block `λ` as `f^λ/y_λ`. -/
+
+/-- The two-row weights as units of `K`. -/
+noncomputable def twoRowWeightUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) : TwoRowIdx n → Kˣ :=
+  fun lam => Units.mk0 _ (twoRowWeight_ne_zero hq0 hq2 n lam)
+
+omit [CharZero K] in
+theorem twoRowWeightUnit_coe {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    (fun lam => (twoRowWeightUnit hq0 hq2 n lam : K)) = twoRowWeight q n := rfl
+
+omit [CharZero K] in
+theorem twoRowWeightUnit_inv_coe {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : TwoRowIdx n) :
+    ((↑(twoRowWeightUnit hq0 hq2 n lam)⁻¹ : Kˣ) : K) = (twoRowWeight q n lam)⁻¹ := by
+  rw [Units.val_inv_eq_inv_val]; rfl
+
+/-- **Dual basis on the quotient**: `tr_D(E^λ_{ab} · y_λ⁻¹ E^λ_{b'a'}) = δ_{aa'} δ_{bb'}`.
+So the Schur element of block `λ` is `1/y_λ`. -/
+theorem quotTrace_unit_mul_dualUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : TwoRowIdx n)
+    (a b a' b' : TwoRowSYT n lam) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+        ((traceQuotEquiv hq0 hq2 n).symm (WeightedTraceCasimir.unit (R := K) lam a b)
+          * (traceQuotEquiv hq0 hq2 n).symm
+              (WeightedTraceCasimir.dualUnit (twoRowWeightUnit hq0 hq2 n) lam a' b'))
+      = if a = a' ∧ b = b' then 1 else 0 := by
+  rw [← map_mul, quotTrace_symm_eq_weightedTrace]
+  exact WeightedTraceCasimir.wTr_unit_mul_dualUnit_same (twoRowWeightUnit hq0 hq2 n) lam a b a' b'
+
+/-- **The handle element of `(H_n/rad, tr_D)`**: `Σ_p E_p E_p^∨`, pulled back to the quotient. -/
+noncomputable def quotHandle {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) :=
+  (traceQuotEquiv hq0 hq2 n).symm
+    (WeightedTraceCasimir.handle (J := TwoRowSYT n) (twoRowWeightUnit hq0 hq2 n))
+
+/-- **The handle element is central.** -/
+theorem quotHandle_mul_comm {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (x : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) :
+    quotHandle hq0 hq2 n * x = x * quotHandle hq0 hq2 n := by
+  obtain ⟨f, rfl⟩ := (traceQuotEquiv hq0 hq2 n).symm.surjective x
+  rw [quotHandle, ← map_mul, ← map_mul, WeightedTraceCasimir.handle_mul_comm]
+
+/-- **The handle element is a unit**: `(H_n/rad, tr_D)` is a separable Frobenius algebra. -/
+theorem isUnit_quotHandle {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    IsUnit (quotHandle hq0 hq2 n) := by
+  refine IsUnit.map (traceQuotEquiv hq0 hq2 n).symm
+    (WeightedTraceCasimir.isUnit_handle _ fun lam => ?_)
+  exact Ne.isUnit (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)
+
+/-- **Genus-`g` sum of `(H_n/rad, tr_D)`**:
+`tr_D(h^g) = Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ / y_λ)^g`. -/
+theorem quotTrace_quotHandle_pow {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (g : ℕ) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) (quotHandle hq0 hq2 n ^ g)
+      = ∑ lam : TwoRowIdx n, twoRowWeight q n lam * (Fintype.card (TwoRowSYT n lam) : K)
+          * ((Fintype.card (TwoRowSYT n lam) : K) * (twoRowWeight q n lam)⁻¹) ^ g := by
+  rw [quotHandle, ← map_pow, quotTrace_symm_eq_weightedTrace]
+  refine (WeightedTraceCasimir.wTr_handle_pow (twoRowWeightUnit hq0 hq2 n) g).trans ?_
+  simp_rw [twoRowWeightUnit_inv_coe]
+  rfl
+
+/-- **Genus one is the dimension**: `tr_D(h) = Σ_{ℓ(λ) ≤ 2} (f^λ)²`. -/
+theorem quotTrace_quotHandle {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) (quotHandle hq0 hq2 n)
+      = ∑ lam : TwoRowIdx n,
+          (Fintype.card (TwoRowSYT n lam) : K) * (Fintype.card (TwoRowSYT n lam) : K) := by
+  rw [quotHandle, quotTrace_symm_eq_weightedTrace]
+  exact WeightedTraceCasimir.wTr_handle (twoRowWeightUnit hq0 hq2 n)
+
+/-- **Genus-zero sum rule**: `Σ_{ℓ(λ) ≤ 2} y_λ f^λ = 1` at convention D. The weights of the
+three-row blocks are zero, so the two-row blocks carry the whole normalisation `tr_D(1) = 1`. -/
+theorem twoRow_weight_dim_sum {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    ∑ lam : TwoRowIdx n, twoRowWeight q n lam * (Fintype.card (TwoRowSYT n lam) : K) = 1 := by
+  have h := quotTrace_quotHandle_pow hq0 hq2 n 0
+  simp only [pow_zero, mul_one] at h
+  rw [← h]
+  have h1 : (1 : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+      = ((1 : Hecke K q q⁻¹ n) : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) := rfl
+  rw [h1, quotTrace_mk, wtrace_one q hq0 hq2 (hq21_of_notRootOfUnity hq2)
+    (hgen_of_notRootOfUnity hq2) n]
 
 end QOU.SchurWeyl.TraceQuotFrobeniusGram

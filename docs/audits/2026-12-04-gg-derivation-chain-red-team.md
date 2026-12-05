@@ -165,3 +165,24 @@ Frobenius-coalgebra counit (content-free), and is **refuted** for a bialgebra co
 "Frobenius–Hopf structure on H_n/rad" item in §5 Research is therefore answered in the
 negative for Hopf and in the positive for Frobenius. Row 6d (mass = |tr_D|) is unchanged: it
 is a definition (`MarkovQuotientCounit.singleLevelMass`), not derived.
+
+### 6.1 What the Frobenius form buys (same evening)
+
+`MathlibExt/WeightedTraceCasimir.lean` (over any commutative ring, weights as units) and its
+transport in `TraceQuotFrobeniusGram.lean` give, for K a field of characteristic zero and q
+generic:
+
+5. **Dual basis and Schur elements.** The matrix units E^λ_{ab} and y_λ⁻¹ E^λ_{ba} are dual
+   bases for tr_D(xy) on H_n/rad (`quotTrace_unit_mul_dualUnit`). So the Schur element of the
+   two-row block λ is 1/y_λ.
+6. **Separability.** The handle element h = Σ_p E_p E_p^∨ acts on block λ as f^λ/y_λ; it is
+   central (`quotHandle_mul_comm`) and a unit (`isUnit_quotHandle`). So (H_n/rad, tr_D) is a
+   separable symmetric Frobenius algebra, which is the input of a 2D open TQFT.
+7. **Genus sums.** tr_D(h^g) = Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ/y_λ)^g (`quotTrace_quotHandle_pow`).
+   Genus one is Σ (f^λ)² = dim H_n/rad (`quotTrace_quotHandle`). Genus zero is the sum rule
+   Σ_{ℓ(λ) ≤ 2} y_λ f^λ = 1 (`twoRow_weight_dim_sum`): under convention D the two-row blocks
+   carry the whole normalisation tr_D(1) = 1.
+
+What this does **not** give: a reason why mass is |tr_D|. The Frobenius structure fixes the
+form up to the weights y_λ, and the weights are the convention-D choice. Row 6d stays a
+definition.
