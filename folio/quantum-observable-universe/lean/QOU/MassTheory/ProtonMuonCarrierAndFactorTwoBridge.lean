@@ -242,6 +242,24 @@ theorem coeff_qInvSeries (n : ℕ) :
   rw [PowerSeries.coeff_rescale, PowerSeries.coeff_exp]
   simp
 
+/-- Denominator-free form of `qInvSeries = exp(-X)`: `n! · [Xⁿ] = (-1)ⁿ`
+(the Hurwitz series `expDPScaled (-1)`; bean qou-dk7p). -/
+theorem coeff_qInvSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n qInvSeries * (n.factorial : ℚ) = (-1 : ℚ) ^ n := by
+  have hne : (n.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr n.factorial_ne_zero
+  rw [coeff_qInvSeries, one_div, mul_assoc, inv_mul_cancel₀ hne, mul_one]
+
+/-- Denominator-free form of `ahatInvSqSeries`: `(n+2)! · [Xⁿ] = 2` in even
+degree and `0` in odd degree (bean qou-dk7p). -/
+theorem coeff_ahatInvSqSeries_mul_factorial (n : ℕ) :
+    PowerSeries.coeff n ahatInvSqSeries * ((n + 2).factorial : ℚ) =
+      if n % 2 = 0 then 2 else 0 := by
+  have hne : ((n + 2).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (n + 2).factorial_ne_zero
+  simp only [ahatInvSqSeries, PowerSeries.coeff_mk]
+  split_ifs
+  · exact div_mul_cancel₀ _ hne
+  · exact zero_mul _
+
 /-- All-orders formal series identity $X^2\,\widehat{A}(X)^{-2} = q(X) + q(X)^{-1} - 2$ in `PowerSeries ℚ`. -/
 theorem X_sq_mul_ahatInvSqSeries_eq_chord :
     PowerSeries.X ^ 2 * ahatInvSqSeries = qSeries + qInvSeries - 2 := by

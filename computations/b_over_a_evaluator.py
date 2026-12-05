@@ -160,8 +160,16 @@ from codata_constants import M_E_MEV  # CODATA-2022 full precision
 # the fix is to read it from there rather than to bump the digits.
 from experimental_constants import ALPHA_EM_INV  # noqa: E402
 
+# This producer is float64 BY DESIGN (numpy.linalg eigenvalues, see the header).
+# Registry constants arrive as mpf; mixing an mpf with a float64 operand yields
+# an mpf that PRINTS 60 digits while carrying 53 bits, which the float64-padding
+# ratchet correctly calls fake precision. Convert once, here, so every derived
+# quantity is an honest float64.
+M_E_MEV = float(M_E_MEV)  # float64-intentional: archimedean-by-design producer
+ALPHA_EM_INV = float(ALPHA_EM_INV)  # float64-intentional: archimedean-by-design producer
+
 ALPHA_EM = 1.0 / ALPHA_EM_INV
-HBARC_MEV_FM = _NI.HBAR_C_MEV_FM_CODATA2022  # ℏc in MeV·fm (CODATA 2022)
+HBARC_MEV_FM = float(_NI.HBAR_C_MEV_FM_CODATA2022)  # float64-intentional  # ℏc in MeV·fm (CODATA 2022)
 R_0_FM = 1.2  # nuclear radius constant: R = r_0 · A^{1/3}
 
 # Hadronic energy unit, E_0 = m_e / (q_0 (q_0 - 1))
@@ -329,6 +337,22 @@ def predict_b_over_a(Z: int, N: int, c_S: float) -> dict:
 
 
 # --- Build the witness ---------------------------------------------
+def _f64_as_repr_strings(obj):
+    """Record every float64 as its shortest round-trip decimal STRING.
+
+    A string with <= 17 significant digits claims exactly the precision the
+    double carries; a raw JSON float is read by the raw-float64 ratchet as an
+    unqualified float64 and an mpf(float) expansion as 60 fake digits.
+    """
+    if isinstance(obj, float):
+        return repr(obj)
+    if isinstance(obj, dict):
+        return {k: _f64_as_repr_strings(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_f64_as_repr_strings(v) for v in obj]
+    return obj
+
+
 def build_witness() -> dict:
     c_S = fit_c_s_to_4he()
     nuclei = [
@@ -396,7 +420,7 @@ def main() -> int:
     sys.path.insert(0, str(HERE))
     from witness_base import WitnessBuilder  # noqa: E402
     (WitnessBuilder
-        .wrap_legacy("b-over-a", witness,
+        .wrap_legacy("b-over-a", _f64_as_repr_strings(witness),
                      script_path=__file__, engine="python",
                      start_time=start_time)
         .save())

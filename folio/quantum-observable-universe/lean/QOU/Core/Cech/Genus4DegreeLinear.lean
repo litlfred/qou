@@ -10,12 +10,12 @@ every additive map `φ`. Linear algebra only.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names and
-namespace (`QOU.CentralExtension.Cech.Genus4`) are unchanged.
+namespace (`CentralExtension.Cech.Genus4`) are unchanged.
 
 No `sorry`, no axiom, no empirical input.
 -/
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
 
@@ -42,4 +42,4 @@ theorem deg_map (φ : A →+ B) (V : Fin 19 → Fin 19 → Fin 19 → A) :
 
 end Lin
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

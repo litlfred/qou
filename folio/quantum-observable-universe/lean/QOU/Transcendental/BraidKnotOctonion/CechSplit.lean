@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
+import QOU.Core.Cech.SplitFamily
 
 /-!
 # Splitting one set of a cover leaves Čech `H²` unchanged
@@ -27,6 +28,13 @@ from preconnectedness of the triple intersections of `U` (`split_link`).
 It does not produce the fine covers of the sphere; that is steps P3 and P4
 (`CechSphereFine`, `CechSphereGood`), which prove `HemiComputesCech`.
 
+## Moved to Core
+
+`N3`, `N4`, `splitFam`, `splitR` and their membership lemmas (including `mem_A_or_B`) live in
+`QOU/Core/Cech/SplitFamily.lean` under the same names (per-theorem strangler, bean qou-tnz4).
+
+Archimedean step: T3 split_link
+
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C2
 -/
 open CategoryTheory Opposite TopologicalSpace
@@ -35,6 +43,7 @@ open CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
 
+<<<<<<< HEAD
 /-- Triple intersection is nonempty. -/
 abbrev N3 {κ : Type} (W : κ → Opens X) (i j k : κ) : Prop :=
   ((W i ⊓ W j ⊓ W k : Opens X) : Set X).Nonempty
@@ -98,6 +107,12 @@ theorem mem_splitFam_some_of {t : X} (i : ι) (htB : t ∈ B) (htU : t ∈ U i) 
   · subst h; simpa using htB
   · rw [splitFam_some_ne h]; exact htU
 
+=======
+variable {ι : Type}
+
+variable {U : ι → Opens X} {v : ι} {A B : Opens X}
+
+>>>>>>> origin/main
 /-- **The link condition.** A preconnected set inside `A ∪ B` meeting both `A`
 and `B` meets `A ∩ B`. -/
 theorem split_link {P : Set X} (hP : IsPreconnected P) (hPAB : ∀ t ∈ P, t ∈ A ∨ t ∈ B)
@@ -107,12 +122,15 @@ theorem split_link {P : Set X} (hP : IsPreconnected P) (hPAB : ∀ t ∈ P, t �
     (fun t ht => hPAB t ht) ⟨s, hs, hsA⟩ ⟨t, ht, htB⟩
   exact ⟨u, hu, huA, huB⟩
 
+<<<<<<< HEAD
 omit [DecidableEq ι] in
 theorem mem_A_or_B (hcov : U v ≤ A ⊔ B) {t : X} (ht : t ∈ U v) : t ∈ A ∨ t ∈ B := by
   have := hcov ht
   have h2 : t ∈ (A : Set X) ∪ B := by rw [← Opens.coe_sup]; exact this
   exact h2
 
+=======
+>>>>>>> origin/main
 /-! ### Injectivity on values -/
 
 /-- **Injectivity on values.** A 2-cocycle on the nerve of `U` whose

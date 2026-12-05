@@ -1,6 +1,7 @@
 """Route A (owner card 2026-12-05): contact-dependent bond budget. Readings fixed in PREREGISTRATION.md.
 Diagnostic only; AME2020 is the comparison boundary. Nothing enters production or a proof. mpmath."""
 import sys, os, json, time
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
@@ -95,4 +96,4 @@ _w = {"probe": "contact_dependent_budget", "beans": ["qou-h1e0", "qou-brng", "qo
 _w.setdefault("scriptFile", os.path.basename(__file__))
 _WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton", q0_anchor_reason="evaluator at q_at(85), proton pin")
 atomic_write_json(os.path.join(HERE, "contact-dependent-budget.witness.json"), _w)
-print(json.dumps(res, indent=2))
+print(json.dumps(res, indent=2, default=_mpf_json_default))

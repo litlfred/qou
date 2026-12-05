@@ -1,0 +1,10 @@
+mirror defect |T p - p|           : ['0.0', '0.0']
+mirror defect |T Delta(F) p - ..| : ['0.0', '0.0'] (corpus coproduct)
+mirror defect |T Delta'(F) p - ..|: ['0.723', '0.683'] (opposite coproduct)
+iso-only  T_3 on p: 0.896036289948  T_3 on n: -1.10396371005  ratio n/p: -1.23205245417  -q^-2: -0.811653754366  -q^2: -1.23205245417
+r_pn iso-only : 1.11802398708467
+r_pn full proj: 1.11802969098784   difference: 5.7039e-6
+r_pn undeformed operator (np_result): 1.6553421689629/1.68581271451671 = 0.981925308018
+[T_i, undeformed A]          : ['1.672', '1.672']
+[T_i, projected G3 (rank-1)] : ['0.9218', '1.134']
+[T_i, iso lowering Delta(F)] : ['1.336e-51', '1.336e-51']

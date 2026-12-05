@@ -34,6 +34,9 @@ import time
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -219,7 +222,7 @@ def main():
                      "Top-level two-row characters and Markov trace only; reading-3 lower levels not computed.",
                      "Cluster = nucleons 1, 2 with gamma-gamma words V(0)^3 and bond V(2); the rest free V(0)^3.",
                      "Nothing fitted; AME not read."]}
-    (HERE / "cluster-fusion.witness.json").write_text(json.dumps(wit, indent=1, default=str) + "\n", encoding="utf-8")
+    (HERE / "cluster-fusion.witness.json").write_text(json.dumps(f64_repr_strings(wit), indent=1, default=str) + "\n", encoding="utf-8")
     return 0 if all(c["pass"] for c in CHECKS) else 1
 
 

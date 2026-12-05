@@ -72,6 +72,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/charge-coulomb-tn3he-derived.witness.json", "§2, §3.3a"),
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json", "§3.3a (mirror Coulomb at c = q0^2, conditional)"),
+    ("computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json", "§3.3a (mirror Coulomb site-pair sum, conditional)"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
     ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json", "§3.4a (9-strand Weyl-balanced G_q^sinh & 15-strand 3H mirror-doublet rows, conditional)"),
@@ -80,6 +81,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/gg-hadron-datum-table.witness.json", "§3.2a (ruled trace-pipeline A=2..4 K_A rows)"),
     ("computations/scorecard-epistemic-status.witness.json", "§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)"),
     ("computations/mtower-colour-fidelity.witness.json", "§3.2a (derived colour-fidelity tower, provisional)"),
+    ("computations/binding-qhamiltonian-rotational-scale.witness.json", "§3.2a (deuteron on the counit skein, conditional)"),
     ("computations/mtower-diagnostics.witness.json", "§3.2a diagnostic routes (unscored)"),
     ("computations/obs/collision_and_network_predictions_scorecard.witness.json", "§2, §3.7a–c"),
     ("computations/probes/high-energy-folding-rebound.witness.json", "§2, §3.7b"),
@@ -91,6 +93,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
     ("computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json", "§3.5a, §4"),
     ("computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json", "§2, §3.4a"),
+    ("computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json", "§3.4a (tau_n outer-correction row, conditional)"),
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
@@ -400,6 +403,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     cc = loaded["computations/charge-coulomb-tn3he-derived.witness.json"]["data"]
     mn = loaded["computations/mirror-nuclei-coulomb-systematics.witness.json"]["data"]
     r5 = loaded["computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json"]["data"]["mirror_systematics_at_R5"]
+    ss_rows = loaded["computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json"]["rows"]
+    ss_err = [_m(r["err"]["D2/a_half"]) for r in ss_rows]
+    ss_by = {r["pair"]: _m(r["err"]["D2/a_half"]) for r in ss_rows}
+    ss_med = _median([abs(e) for e in ss_err])
+    ss_mean = _mean(ss_err)
+    ss_heavy = [e for r, e in zip(ss_rows, ss_err) if int(r["A"]) >= 23]
     bd_top = loaded["computations/beta-decay-from-q.witness.json"]
     bd = bd_top.get("data", bd_top)
     ad = loaded["computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"]["data"]
@@ -467,8 +476,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             out += f" (no paper conjecture yet for {r['conjecture_missing']})"
         return out
 
+    # A row says which other rows it is built on (owner, 2026-12-05: "If something is conditional on
+    # another entry in a table it should say so"). The edges are DEPENDS_ON in the epistemic-status
+    # witness; one that was inferred and not read off the row's basis says "presumed".
+    def _dep_names(rid: str, link) -> list[str]:
+        out = []
+        for d in es_rows.get(rid, {}).get("depends_on", []):
+            nm = es_rows.get(d["row"], {}).get("name", d["row"])
+            out.append(link(d["row"], nm) + ("" if d["verified"] else " (presumed)"))
+        return out
+
+    def _deps_md(rid: str) -> str:
+        names = _dep_names(rid, lambda r, n: n)
+        return ("; depends on rows: " + ", ".join(names)) if names else ""
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}"
+        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}{_deps_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -638,6 +661,34 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             + (", ".join(f"`{c['lean_ref'].removeprefix('qou:')}`" for c in _cj) or "—") + " | "
             + (_r.get("conjecture_missing") or "—") + " |"
         )
+    # Row dependency ledger: every row that depends on another or is depended on. The paper copy
+    # defines each row's plain name as a glossary term (slug row-<id>) so the dashboard's
+    # "depends on rows" cells link to it; ACCURACY.md prints the same table with plain names.
+    _dep_rids: list[str] = []
+    for _rid, _r in es_rows.items():
+        if _r.get("depends_on"):
+            _dep_rids.append(_rid)
+            for _d in _r["depends_on"]:
+                if _d["row"] not in _dep_rids:
+                    _dep_rids.append(_d["row"])
+
+    def _ledger(paper: bool) -> str:
+        rows_ = []
+        for _rid in _dep_rids:
+            _r = es_rows[_rid]
+            nm = _r.get("name", _rid)
+            first = f":defterm[{nm}]{{#row-{_rid.replace('_','-')}}}" if paper else nm
+            parts = []
+            for _d in _r.get("depends_on", []):
+                dn = es_rows[_d["row"]].get("name", _d["row"])
+                dl = f":refterm[{dn}]{{#row-{_d['row'].replace('_','-')}}}" if paper else dn
+                parts.append(f"{dl} ({_d['note']}{'' if _d['verified'] else '; presumed, not read off the basis'})")
+            rows_.append(f"| {first} | `{_rid}` | {_r['status']} | " + ("; ".join(parts) or "no other row") + " |")
+        return "\n".join(rows_)
+
+    _DEP_SLUGS[:] = ["row-"+r.replace("_","-") for r in _dep_rids]
+    dep_ledger_md = _ledger(False)
+    dep_ledger_paper = _ledger(True)
     plb = pl["binding"]
     binding_band_rows.append(
         f"| Pauli-ladder variant: $B_{{\\mathrm{{pred}}}}$ minus the two-species ladder energy at $d = 8\\varepsilon_F/(3A)$ "
@@ -900,6 +951,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         b2_gg = -e0_ruled * mp.log(_m(r2_t3[0]["ratio"]))
         b3_gg = -e0_ruled * mp.log(_m(r3_t3[0]["ratio"]))
         b4_gg = -e0_ruled * mp.log(_m(r4_t3[0]["ratio"]))
+    # Deuteron on the counit skein (conj:deuteron-counit-skein-binding; owner 2026-12-04 "Lean proven wire up").
+    b2_skein = _m(loaded["computations/binding-qhamiltonian-rotational-scale.witness.json"]["data"]
+                  ["deuteron_counit_skein"]["B_skein_MeV"])
     # Chart-free test: any single energy chart cancels in B_A/B_2. UniversalScaleMinimax.no_scale_within_minimax
     # bounds every chart at once: with required scales r_A = B_AME(A)/B_pred(A), no one scale brings 2H and 4He
     # both within t = |r_4 - r_2|/(r_2 + r_4).
@@ -1103,6 +1157,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed((1 / _m(r5['pairs'][0]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^7\\mathrm{{Li}}$ `{_fmt_fixed((1 / _m(r5['pairs'][1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed((1 / _m(r5['pairs'][-1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%` on $\\Delta E_C$; ratio still rises with $A$, so $A^{{1/3}}$ is the open part |"
         ),
         (
+            f"| Mirror-nuclei Coulomb, site-pair sum ($N={len(ss_rows)}$, $A=3\\text{{--}}39$) | "
+            f"Ratio `{_fmt_fixed(1 + ss_mean, 4)}` | `1.0000` (AME2020 splits) | "
+            f"**`{_fmt_fixed(ss_med * HUNDRED, 2)}%` med** (`{_fmt_fixed(ss_mean * HUNDRED, 2, signed=True)}%` mean) | `{_fmt_ppq(ss_med)}` | "
+            f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are the hypothesis (`SitePackedCharge`); "
+            f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
+        ),
+        (
             f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(wf_mir_mean_w, 4)}` (`{_fmt_fixed(wf_mir_mean_c, 4)}` cont.) | `1.0000` (AME2020 splits) | "
             f"**`{_fmt_fixed(wf_mir_med_w * HUNDRED, 2)}%` med** (`{_fmt_fixed(wf_mir_mean_err_w * HUNDRED, 2)}%` mean; `{_fmt_fixed(wf_mir_med_c * HUNDRED, 2)}%` cont.) | "
@@ -1242,11 +1303,26 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ga_unc = _m(wk_c["g_A_pdg2024_unc"])
     ga_rel = _m(wk_c["g_A_rel_err"])
     ga_pull = _m(wk_c["g_A_z_pull"])
+    # Scheme-consistent target (owner card 2026-12-04, bean qou-j0m5): QCD-only lattice g_A.
+    # PDG lambda carries delta_RC^lambda; it stays beside the row as a second comparison.
+    ga_lam = ga_exp
+    ga_lam_unc = ga_unc
+    ga_lam_rel = ga_rel
+    ga_lam_pull = ga_pull
+    ga_exp = _m(wk_c["g_A_flag2024"])
+    ga_unc = _m(wk_c["g_A_flag2024_unc"])
+    ga_rel = _m(wk_c["g_A_flag2024_rel_err"])
+    ga_pull = _m(wk_c["g_A_flag2024_z_pull"])
     vud_pred = _m(wk_c["V_ud_pred"])
     vud_exp = _m(wk_c["V_ud_pdg2024"])
     vud_unc = _m(wk_c["V_ud_pdg2024_unc"])
     vud_rel = _m(wk_c["V_ud_rel_err"])
     vud_pull = _m(wk_c["V_ud_z_pull"])
+    vus_pred = _m(wk_c["V_us_pred"])
+    vus_exp = _m(wk_c["V_us_pdg2024"])
+    vus_unc = _m(wk_c["V_us_pdg2024_unc"])
+    vus_rel = _m(wk_c["V_us_rel_err"])
+    vus_pull = _m(wk_c["V_us_z_pull"])
     gp_bound = _m(wk_k["Gamma_p_exp_upper_bound_MeV"])
     taun_bare_s = _m(wk_n["tau_n_bare_s"])
     taun_bare_rel = _m(wk_n["tau_n_bare_rel_err"])
@@ -1256,6 +1332,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     taun_bb_pull = _m(wk_n["tau_n_behrens_buhring_z_pull"])
     taun_exp_s = _m(wk_n["tau_n_pdg2024_s"])
     taun_unc_s = _m(wk_n["tau_n_pdg2024_unc_s"])
+    orc = loaded["computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json"]["data"]
+    orc_d = _m(orc["outer_correction"]["delta_out_model"])
+    taun_out_s = _m(orc["tau_n_with_outer"]["tau_n_fC_outer_s"])
+    taun_out_rel = _m(orc["tau_n_with_outer"]["rel_err_after"])
+    taun_out_pull = _m(orc["tau_n_with_outer"]["z_pull_after"])
     mmw = loaded["computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json"]["data"]["mu_ratio"]
     mu_pred = _m(mmw["mu_ratio_pred"])
     mu_exp = _m(mmw["mu_ratio_codata2022"])
@@ -1265,13 +1346,32 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
     mu_G_mu = _m(mmw["G_required_mu"])
     mu_G_A = _m(mmw["G_required_gA"])
+    mmw_gap = _m(mmw["shared_G_gap_rel"])
+    ga_shared = _m(mmw["G_qcg"]) * (ga_pred * 3 / 5)
+    ga_shared_rel = (ga_shared - ga_exp) / ga_exp
+    ga_shared_pull = (ga_shared - ga_exp) / ga_unc
+    ga_shared_lam_rel = (ga_shared - ga_lam) / ga_lam
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
             f"$\\tfrac{{5}}{{3}}([3]_{{q_0}}/[2]_{{q_0}}^2)$ (`(2,1)` reflection-depleted $\\operatorname{{Sym}}^3$) | "
             f"`{_fmt_fixed(ga_pred, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
             f"`{_fmt_rel_human(ga_rel)}` | `{_fmt_ppq(ga_rel)}` | `{_fmt_fixed(ga_pull, 1, signed=True)}σ` | "
-            f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+            f"{_st('g_a_zero')}: `(2,1)` reflection-depleted axial charge (`WeakAxialAndCabibboCayleyClass`; zero fit). "
+            f"Compared to QCD-only lattice $g_A$ (FLAG 2024, $N_f = 2+1+1$), since $g_A^{{(0)}}$ carries no electroweak radiative correction; "
+            f"this scheme assignment is a Reading. Against PDG $\\lambda = {_fmt_fixed(ga_lam, 4)} \\pm {_fmt_fixed(ga_lam_unc, 4)}$, which includes "
+            f"$\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} \\in [1.4, 2.6]\\,\\%$ (Cirigliano et al. 2022), it is `{_fmt_rel_human(ga_lam_rel)}`, "
+            f"`{_fmt_fixed(ga_lam_pull, 1, signed=True)}σ` |"
+        ),
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$, shared-$G$ form | "
+            f"$G(q_0)\\,[3]_{{q_0}}/[2]_{{q_0}}^2$, $G = 3 - 4/[3]_{{q_0}}$ (the magnetic row's $G$ in place of $5/3$) | "
+            f"`{_fmt_fixed(ga_shared, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
+            f"`{_fmt_rel_human(ga_shared_rel)}` | `{_fmt_ppq(ga_shared_rel)}` | `{_fmt_fixed(ga_shared_pull, 1, signed=True)}σ` | "
+            f"{_st('g_a_shared_g')}: on `SharedGWithinLargeNcBand` (`QOU.StandardModel.NucleonMagneticMoment`, no instance). "
+            f"Shown beside the $5/3$ row, not instead of it: the two forms of $G$ differ by "
+            f"`{_fmt_rel_human(mmw_gap)}` in the needed $G$, inside the large-$N_c$ relative band $1/N_c^2$, so neither is selected by accuracy. "
+            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $|V_{{us}}|$; this form does not |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
@@ -1284,11 +1384,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"classical $-3/2$ gives `{_fmt_rel_human(mu_cl_rel)}` (`computations/probes/magnetic_moment_definition/`) |"
         ),
         (
-            f"| Cabibbo matrix element $\\|V_{{ud}}(q_0)\\|$ | "
+            f"| Cabibbo angle: $\\|V_{{ud}}(q_0)\\|$ (miss carried by $\\|V_{{us}}\\|$) | "
             f"Unitary Cayley $(1 + 4 P_{{q_0}}^{{\\mathrm{{coll}}}})^{{-1/2}}$ ($\\|V_{{ud}}\\|^2 + \\|V_{{us}}\\|^2 = 1$) | "
             f"`{_fmt_fixed(vud_pred, 5)}` | `{_fmt_fixed(vud_exp, 5)} ± {_fmt_fixed(vud_unc, 5)}` | "
             f"`{_fmt_rel_human(vud_rel)}` | `{_fmt_ppq(vud_rel)}` | `{_fmt_fixed(vud_pull, 1, signed=True)}σ` | "
-            f"{_st('v_ud_cayley')}: Unitary Cayley collision weight (`WeakAxialAndCabibboCayleyClass`; zero fit) |"
+            f"{_st('v_ud_cayley')}: Unitary Cayley collision weight (`WeakAxialAndCabibboCayleyClass`; zero fit). "
+            f"Compared in the radiatively corrected scheme, where unitarity is stated. The miss is the Cabibbo angle: "
+            f"$\\|V_{{us}}(q_0)\\| = {_fmt_fixed(vus_pred, 5)}$ vs ${_fmt_fixed(vus_exp, 5)} \\pm {_fmt_fixed(vus_unc, 5)}$ (PDG 2024, eq. 67.18), "
+            f"`{_fmt_rel_human(vus_rel)}`, `{_fmt_fixed(vus_pull, 1, signed=True)}σ`; no radiative scheme closes it |"
         ),
         (
             f"| Proton ground-state decay width $\\Gamma_p$ | "
@@ -1310,6 +1413,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(taun_bb_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
             f"`{_fmt_rel_human(taun_bb_rel)}` | `{_fmt_ppq(taun_bb_rel)}` | `{_fmt_fixed(taun_bb_pull, 1, signed=True)}σ` | "
             f"{_st('tau_n_coulomb')}: Coulomb phase space $f_C$ (`NeutronLifetimeWeakBridgeClass`; zero fit) |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ | "
+            f"$\\tau_n^{{f_C}} / (1 + \\delta_{{\\mathrm{{out}}}})$, $\\delta_{{\\mathrm{{out}}}} = (\\alpha/2\\pi)\\bar g = {_fmt_fixed(orc_d, 6)}$ (Sirlin outer function, model $\\alpha$) | "
+            f"`{_fmt_fixed(taun_out_s, 2)} s` | `{_fmt_fixed(taun_exp_s, 1)} ± {_fmt_fixed(taun_unc_s, 1)} s` | "
+            f"`{_fmt_rel_human(taun_out_rel)}` | `{_fmt_ppq(taun_out_rel)}` | `{_fmt_fixed(taun_out_pull, 1, signed=True)}σ` | "
+            f"{_st('tau_n_outer')}: outer radiative correction only (`OuterRadiativeDressingClass`, no instance); inner $\\Delta_R^V$ and $\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}}$ not included |"
         ),
     ])
 
@@ -1362,6 +1472,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for _k, _lbl, _rid, _diag in (
         ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
          "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+        ("conditional_pair", "**Production binding + Pauli ladder + T = 1 pairing ($A \\ge 2$)**", "q_beta_pauli_pairing",
+         "adds one pair bonus $P = -\\mathrm{U}_1 \\ln \\mu_+ \\approx "
+         f"{_fmt_fixed(_m(pl['t1_pairing']['P_MeV']), 4)}$ MeV per completed like pair (test not blind: target known); "
+         f"light band $A$ 17–56 not helped (median `{_fmt_fixed(_m(plq['conditional_median_abs_pct_by_band']['A_17_to_56']), 1)}%` → "
+         f"`{_fmt_fixed(_m(plq['conditional_pair_median_abs_pct_by_band']['A_17_to_56']), 1)}%`): it needs about 2.12 MeV, so $P$ is about 40 % short there; no shell term"),
     ):
         beta_band_rows.append(
             f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
@@ -1909,10 +2024,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
         (
             f"| **4. Weak $\\beta$-Decay & $v_{{\\mathrm{{weak}}}}$** | $v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p = 0$, $\\tau_n$, free $n$, `6` TM, `{len(beta_records) - 1}` comp. $\\beta^-$ | `{len(beta_records) + 5}` | "
-            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `-1.64%` ($g_A^{{(0)}}$), `+5.85%` ($\\tau_n^{{f_C}}$) | "
+            f"`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb` ($v_{{\\mathrm{{weak}}}}$), `+0.55%` ($\\|V_{{ud}}\\|$), `{_fmt_rel_human(vus_rel)}` ($\\|V_{{us}}\\|$), `{_fmt_rel_human(ga_rel)}` ($g_A^{{(0)}}$ vs lattice), `+5.85%` ($\\tau_n^{{f_C}}$) | "
             f"`71.7%` (TM), `{_fmt_fixed(_median(all_beta_rels) * HUNDRED, 1)}%` (table) | `0` ($\\Gamma_p$), `2.94e+07` ($v_{{\\mathrm{{weak}}}}$) to `{_fmt_ppq(_median(all_beta_rels))}` | "
             f"`2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | `2 / {len(beta_records) + 5}` ($\\Gamma_p = 0$, $v_{{\\mathrm{{weak}}}}$) | "
-            f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$**, **`-1.64%` $g_A^{{(0)}}$**, **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
+            f"**Exact $\\Gamma_p = 0$**, **sub-`30 ppb` $v_{{\\mathrm{{weak}}}}$ (`-0.11σ`)**, **`+0.55%` $\\|V_{{ud}}\\|$** (Cabibbo angle), **`{_fmt_rel_human(ga_rel)}` $g_A^{{(0)}}$** (vs lattice), **`+5.85%` $\\tau_n^{{f_C}}$ (`929.8 s`)** | "
             f"$\\Gamma_p$ exact (`0 ppQ`); `2.94e7 ppQ` on $v_{{\\mathrm{{weak}}}}$ | Cond. ($v_{{\\mathrm{{weak}}}}$, $g_A^{{(0)}}$, $\\|V_{{ud}}\\|$, $\\Gamma_p$, $\\tau_n$, `C1–C3` on $n$); Open ($A \\ge 2$) |"
         ),
         (
@@ -2065,6 +2180,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_BETA_COMPOSITE_EXO": f"{sum(1 for x in beta_records if x['exo'] and x['A'] > 1):,}",
         "BETA_BAND_ROWS": "\n".join(beta_band_rows),
         "CONDITIONAL_LEDGER_ROWS": "\n".join(cond_ledger_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_md,
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
@@ -2159,6 +2275,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
                 cell += " on " + ", ".join(links)
             if r.get("conjecture_missing"):
                 cell += " (hypothesis not yet stated as a conjecture)" if not links else " and an unstated hypothesis"
+        dnames = _dep_names(rid or "", lambda r_, n: f":refterm[{n}]{{#row-{r_.replace('_','-')}}}")
+        if dnames:
+            cell += "; depends on rows " + ", ".join(dnames)
         return cell
 
     def _agree(rid: str | None, pull: Any) -> str:
@@ -2221,16 +2340,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _obs_row("Inverse fine-structure constant", "alpha_em_inv_form_b", 9, "alpha_form_b"),
         _obs_row("Electroweak scale (GeV)", "v_ew_GeV", 5, "v_weak"),
         (
-            f"| Nucleon axial coupling $g_A^{{(0)}}$ | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 4)}${_src('pdg2024')} | "
+            f"| Nucleon axial coupling $g_A^{{(0)}}$ (vs lattice; Reading) | ${_fmt_fixed(ga_pred, 5)}$ | ${_fmt_fixed(ga_exp, 3)}${_src('flag2024')} | "
             f"{_rel(ga_rel)}{_sig(ga_pull)} | {_made('g_a_zero')} | {_agree('g_a_zero', ga_pull)} |"
         ),
         (
-            f"| Cabibbo matrix element $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}${_src('pdg2024')} | "
+            f"| Cabibbo angle $\\|V_{{ud}}\\|$ | ${_fmt_fixed(vud_pred, 5)}$ | ${_fmt_fixed(vud_exp, 5)}${_src('pdg2024')} | "
             f"{_rel(vud_rel)}{_sig(vud_pull)} | {_made('v_ud_cayley')} | {_agree('v_ud_cayley', vud_pull)} |"
         ),
         (
             f"| Free-neutron lifetime $\\tau_n^{{f_C}}$ (s) | ${_fmt_fixed(taun_bb_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
             f"{_rel(taun_bb_rel)}{_sig(taun_bb_pull)} | {_made('tau_n_coulomb')} | {_agree('tau_n_coulomb', taun_bb_pull)} |"
+        ),
+        (
+            f"| Free-neutron lifetime $\\tau_n^{{f_C,\\mathrm{{out}}}}$ (s) | ${_fmt_fixed(taun_out_s, 2)}$ | ${_fmt_fixed(taun_exp_s, 1)}${_src('pdg2024')} | "
+            f"{_rel(taun_out_rel)}{_sig(taun_out_pull)} | {_made('tau_n_outer')} | {_agree('tau_n_outer', taun_out_pull)} |"
         ),
         _obs_row("Neutron mass (MeV)", "m_n_MeV", 4, "m_n", with_pull=False),
         _obs_row("Neutron–proton mass difference (MeV)", "delta_m_np_MeV", 4, "delta_m_np", with_pull=False),
@@ -2256,12 +2379,19 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_made('q_beta_pauli_ladder')} | {_ref('not compared', 'not-compared')} |"
         ),
         (
+            f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, production binding with Pauli ladder and T = 1 pairing | ${int(plq['conditional_pair_exothermic'])}$ of ${plq_n}$ | "
+            f"${plq_n}$ of ${plq_n}${_src('ame2020')} | median ${_fmt_fixed(_m(plq['conditional_pair_median_abs_pct']), 0)}\\%$ in $Q$ | "
+            f"{_made('q_beta_pauli_pairing')} | {_ref('not compared', 'not-compared')} |"
+        ),
+        (
             f"| $\\beta^-$ decays of nuclei, 3D $q$-tetrahedral, earlier lattice-Coulomb binding (comparison) | ${int(t3d_qb_b['exothermic'])}$ of ${t3d_qb_n}$ | "
             f"${t3d_qb_n}$ of ${t3d_qb_n}${_src('ame2020')} | median ${_fmt_fixed(_m(t3d_qb_b['median_abs_rel_err']) * HUNDRED, 1)}\\%$ in $Q$ | "
             f"{_made('tetrahedral_3d_simplicial')} | {_ref('not compared', 'not-compared')} |"
         ),
         _bind_row("Deuteron binding (MeV)", b2_m3a, b2_ame, 3, "ka_rows", 1, 1),
         _bind_row("Deuteron binding, ruled trace pipeline (MeV)", b2_gg, b2_ame, 5, "ruled_trace_2h", 1, 1),
+        _bind_row("Deuteron binding, counit skein through $\\sigma^3$ (MeV)", b2_skein, b2_ame, 5,
+                  "deuteron_counit_skein", 1, 1),
         _bind_row("Deuteron binding, derived colour-fidelity tower, backup (retired 2026-12-04; MeV)", b2_cf, b2_ame, 4,
                   "colour_fidelity_tower", 1, 1),
         _bind_row("Helium-4 binding (MeV)", b4_m3a, b4_ame, 2, "ka_rows", 2, 2),
@@ -2290,6 +2420,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ]
     dash_replacements: dict[str, str] = {
         "DASHBOARD_ROWS": "\n".join(dash_rows),
+        "ROW_DEPENDENCY_ROWS": dep_ledger_paper,
         "DASHBOARD_DIAG": _diag_dashboard_line(dg),
         "BINDING_MEDIAN_PCT": _fmt_fixed(_median(all_b_rels) * HUNDRED, 2),
         "BINDING_MEAN_PCT": _fmt_fixed(_mean(all_b_rels) * HUNDRED, 2),
@@ -2344,6 +2475,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "po212_qalpha_err_pct": _hv(abs((po212_q - po212_ame) / po212_ame) * HUNDRED),
         "beta_composite_n": int(t3d_qbeta["n_composite_transitions"]),
         "beta_composite_median_err_pct": _hv(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED),
+        "beta_composite_headline_pauli_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_median_abs_pct"])),
+        "beta_composite_pauli_pairing_median_err_pct": _hv(_m(pl["composite_qbeta"]["conditional_pair_median_abs_pct"])),
         "beta_composite_lattice_median_err_pct": _hv(_m(t3d_qbeta["zero_fit_3d_beta_coulomb"]["median_abs_rel_err"]) * HUNDRED),
         "alpha_emitters_n": int(t3d_qalpha["n_alpha_emitters"]),
         # Signed residuals (prediction minus measurement), for tables that quote a sign.
@@ -2368,6 +2501,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "ruled_trace_2h_binding_keV": _hv(b2_gg * TEN_3),
         "ruled_trace_2h_rel_pct": _hv((b2_gg - b2_ame) / b2_ame * HUNDRED),
         # 9-strand free-neutron row: Conditional on C9-F, C9-H, C9-Lambda-e (ruled electron unit; 8G is backup).
+        "deuteron_counit_skein_binding_keV": _hv(b2_skein * TEN_3),
+        "deuteron_counit_skein_rel_pct": _hv((b2_skein - b2_ame) / b2_ame * HUNDRED),
         "q_beta_nine_strand_pred_MeV": _hv(n9_pred),
         "q_beta_nine_strand_exp_MeV": _hv(n9_exp),
         "q_beta_nine_strand_err_pct": _hv(abs(n9_rel) * HUNDRED),
@@ -2377,8 +2512,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     return rendered, dashboard, errors
 
 
+_DEP_SLUGS: list[str] = []  # glossary slugs row-<id>, set by render_all (the dashboard defines them)
+
+
 def dashboard_manifest() -> str:
-    """The `.ts` manifest of the dashboard block (fixed; written alongside the `.md`)."""
+    """The `.ts` manifest of the dashboard block (written alongside the `.md`)."""
+    defs = "".join(f'    "{x}",\n' for x in _DEP_SLUGS)
     return (
         'import { prose } from "../../schema/builders";\n'
         "\n"
@@ -2392,6 +2531,7 @@ def dashboard_manifest() -> str:
         '  label: "prose:accuracy-dashboard",\n'
         '  title: "Accuracy dashboard",\n'
         '  uses: ["rem:glossary-estimate-status"],\n'
+        "  defines: [\n" + defs + "  ],\n"
         "});\n"
     )
 

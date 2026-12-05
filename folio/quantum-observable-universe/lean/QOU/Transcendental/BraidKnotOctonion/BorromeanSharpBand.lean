@@ -27,13 +27,14 @@
 
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
+import QOU.Core.SharpBandPeaks
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
 import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — exact identities -/
 
@@ -41,7 +42,7 @@ open Real QOU.Archimedean
 theorem sum_log_two_sin_full {N : ℕ} (hN : 2 ≤ N) :
     ∑ j ∈ Finset.Icc 1 (N - 1), Real.log (2 * Real.sin ((j : ℝ) * (π / N)))
       = Real.log N := by
-  have hfull := QOU.MathlibExt.prod_two_sin_pi_div N (by omega)
+  have hfull := MathlibExt.prod_two_sin_pi_div N (by omega)
   rw [← Real.log_prod]
   · congr 1
     refine Eq.trans ?_ hfull
@@ -373,9 +374,6 @@ theorem abs_borPhi_sub_le {h u τ : ℝ} (hh : 0 < h) (hτu : |u - π / 2| ≤ �
 
 /-! ## Part 3 — Gaussian bounds around the peak `l₀ = ⌊(3N−1)/4⌋` -/
 
-/-- The peak index `l₀ = ⌊(3N−1)/4⌋`. -/
-def borPeak (N : ℕ) : ℕ := (3 * N - 1) / 4
-
 /-- `u_{l₀+j} = π/2 + (2j + ε)h` with `ε = (4l₀ + 4 − 3N)/2 ∈ [0, 3/2]`. -/
 theorem borU_peak_add {N j : ℕ} (hN : 4 ≤ N) :
     borU N (borPeak N + j)
@@ -387,19 +385,6 @@ theorem borU_peak_add {N j : ℕ} (hN : 4 ≤ N) :
   push_cast
   field_simp
   ring
-
-theorem borPeak_eps {N : ℕ} (hN : 4 ≤ N) :
-    0 ≤ (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 ∧ (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 ≤ 3 / 2 := by
-  unfold borPeak
-  have a : 3 * N - 4 ≤ 4 * ((3 * N - 1) / 4) := by omega
-  have b : 4 * ((3 * N - 1) / 4) ≤ 3 * N - 1 := by omega
-  have a' : (3 * (N : ℝ)) - 4 ≤ 4 * (((3 * N - 1) / 4 : ℕ) : ℝ) := by
-    have : ((3 * N - 4 : ℕ) : ℝ) ≤ ((4 * ((3 * N - 1) / 4) : ℕ) : ℝ) := by exact_mod_cast a
-    rw [Nat.cast_sub (by omega)] at this; push_cast at this; linarith
-  have b' : 4 * (((3 * N - 1) / 4 : ℕ) : ℝ) ≤ 3 * (N : ℝ) - 1 := by
-    have : ((4 * ((3 * N - 1) / 4) : ℕ) : ℝ) ≤ ((3 * N - 1 : ℕ) : ℝ) := by exact_mod_cast b
-    rw [Nat.cast_sub (by omega)] at this; push_cast at this; linarith
-  constructor <;> linarith
 
 /-- `u_{l₀−j} = π/2 + (ε − 2j)h` for `j ≤ l₀`. -/
 theorem borU_peak_sub {N j : ℕ} (hN : 4 ≤ N) (hj : 2 * j + N ≤ 2 * borPeak N + 2) :
@@ -414,9 +399,6 @@ theorem borU_peak_sub {N j : ℕ} (hN : 4 ≤ N) (hj : 2 * j + N ≤ 2 * borPeak
   ring
 
 /-! ### Shorthand facts at the peak -/
-
-theorem borPeak_ge {N : ℕ} (hN : 4 ≤ N) : N ≤ 2 * borPeak N := by unfold borPeak; omega
-theorem borPeak_lt {N : ℕ} (hN : 4 ≤ N) : borPeak N + 1 < N := by unfold borPeak; omega
 
 /-- `η_N = 1/cos h − 1 ≥ φ(π/2) ≥ 0`. -/
 noncomputable def borEta (N : ℕ) : ℝ := 1 / Real.cos (π / N) - 1
@@ -651,7 +633,7 @@ theorem sum_exp_neg_mul_mul_pred_le {a : ℝ} (ha : 0 < a) (n : ℕ) :
     push_cast
     have hx : (0:ℝ) ≤ x := by positivity
     nlinarith
-  have hG := QOU.MathlibExt.sum_exp_neg_mul_succ_sq_le ha n
+  have hG := MathlibExt.sum_exp_neg_mul_succ_sq_le ha n
   linarith
 
 /-- **The split at the peak.**  `⟨B⟩_N = Σ_{x<A} T_{l₀−(x+1)} + Σ_{m<N−l₀} T_{l₀+m}`,
@@ -889,7 +871,7 @@ theorem peak_mul_le_borromeanKashaev {N W : ℕ} (hN : 4 ≤ N) (hWr : borPeak N
           rw [Finset.mul_sum]
       _ ≤ _ := Finset.sum_le_sum hterm
       _ ≤ _ := hsub
-  have hG := QOU.MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb0 (W + 1)
+  have hG := MathlibExt.half_sqrt_sub_tail_le_sum_exp_neg_mul_sq hb0 (W + 1)
   push_cast at hG
   rw [show ((W : ℝ) + 1 + 1) = (W : ℝ) + 2 by ring] at hG
   have hS1 : 1 ≤ S := by

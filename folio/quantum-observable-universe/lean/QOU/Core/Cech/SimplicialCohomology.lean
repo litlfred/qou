@@ -14,7 +14,7 @@ with `simpD2 ∘ simpD1 = 1`, cocycles `SimplicialZ2 F G`, coboundaries
 This is the combinatorial side of the Čech–simplicial comparison. It was extracted
 from `QOU.Transcendental.BraidKnotOctonion.CechSimplicialComparison` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`); names and
-namespace (`QOU.CentralExtension.Cech`) are unchanged. The geometric side (star
+namespace (`CentralExtension.Cech`) are unchanged. The geometric side (star
 covers of a linear triangulation, the Lebesgue-number refinement, and the
 identification `Ȟ² ≅ H²_simp`) stays in the source file: that is the family's one
 archimedean step (T3, Čech ≅ simplicial on a good cover).
@@ -24,7 +24,7 @@ No `sorry`, no axiom, no empirical input.
 
 set_option autoImplicit false
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 /-! ## §1. Simplicial 2-Cohomology `SimplicialH2 F G` of a Finite Complex -/
 
@@ -239,4 +239,4 @@ end SimplicialCohomology
 
 end SimplicialComplex
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

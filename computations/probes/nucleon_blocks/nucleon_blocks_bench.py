@@ -20,6 +20,8 @@ import json
 import sys
 import time
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
@@ -250,7 +252,7 @@ def bench(A, full_charpoly=True):
         row["invariants_full_vs_blocks_max_rel_diff"] = mp.nstr(worst, 3)
         row["invariants_speedup_vs_mpmath"] = row["invariants_full_mpmath_s"] / row["invariants_blocks_same_lambdas_s"]
     print(json.dumps({k: (v if not isinstance(v, float) else round(v, 4)) for k, v in row.items()
-                      if k not in ("blocks_per_lambda",)}), flush=True)
+                      if k not in ("blocks_per_lambda",)}, default=_mpf_json_default), flush=True)
     return row, inv_e
 
 
@@ -267,13 +269,13 @@ def main():
                                  for l, bl in inv_e.items()}
     cache = exact_cache(AMAX)
     cache["gg_prefix_block_charpolys"] = exact_blocks
-    (HERE / "nucleon-block-cache.json").write_text(json.dumps(cache, indent=1) + "\n", encoding="utf-8")
+    (HERE / "nucleon-block-cache.json").write_text(json.dumps(cache, indent=1, default=_mpf_json_default) + "\n", encoding="utf-8")
     wit = {"schema": "qou-probe-witness", "probe": "nucleon_blocks_bench.py", "bean": "qou-brng",
            "q0Anchor": "proton", "dps": mp.mp.dps, "checks": CHECKS, "bench": rows,
            "notes": ["Timings are single-process wall clock on the run machine; rational GT form is a diagonal "
                      "conjugate of the corpus orthogonal form (same diagonals, traces, charpolys).",
                      "p111 never occurs on a two-row lambda (no vertical 3-strip).", "Nothing fitted; AME not read."]}
-    (HERE / "nucleon-blocks.witness.json").write_text(json.dumps(wit, indent=1, default=str) + "\n", encoding="utf-8")
+    (HERE / "nucleon-blocks.witness.json").write_text(json.dumps(f64_repr_strings(wit), indent=1, default=str) + "\n", encoding="utf-8")
     return 0 if all(c["pass"] for c in CHECKS) else 1
 
 

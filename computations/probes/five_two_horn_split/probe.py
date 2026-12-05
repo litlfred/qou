@@ -25,4 +25,4 @@ def run(N):
 for N in [7,12,24,48,96,160]:
     e,d,a,b=run(N)
     print(N, mp.nstr(e,3), mp.nstr(d,3), mp.nstr(mp.log(a)/N,6), mp.nstr(mp.log(b)/N,6), mp.nstr(b/a,4))
-print("Vol(5_2)/2pi", 2.82812208833/(2*mp.pi), " 3Λ(π/6)/π", 3*mp.clsin(2,mp.pi/3)/2/mp.pi)
+print("Vol(5_2)/2pi", mp.mpf(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'm-tau-knot-prediction.witness.json'))['knot_volume_table']['5_2'])/(2*mp.pi), " 3Λ(π/6)/π", 3*mp.clsin(2,mp.pi/3)/2/mp.pi)

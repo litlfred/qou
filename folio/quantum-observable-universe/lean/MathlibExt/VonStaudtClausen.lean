@@ -34,7 +34,7 @@ Sorry-free, axiom-free.
 
 open Finset
 
-namespace QOU.Infra.VonStaudt
+namespace VonStaudt
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
@@ -462,4 +462,4 @@ lemma not_dvd_den_of_padicNorm_le_one {y : ℚ} (h : padicNorm p y ≤ 1) : ¬ (
   rw [div_le_iff₀ hpos, one_mul] at h
   linarith
 
-end QOU.Infra.VonStaudt
+end VonStaudt

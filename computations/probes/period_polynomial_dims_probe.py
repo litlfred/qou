@@ -10,6 +10,7 @@ no floats. Output: period_polynomial_dims_probe.witness.json.
 """
 import json
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 X = sp.Symbol("X")
 
@@ -50,6 +51,6 @@ if __name__ == "__main__":
                     "matches_2dimS_plus_1": dw == 2 * ds + 1})
         print(w, dw, ds, dw == 2 * ds + 1)
     with open(__file__.replace(".py", ".witness.json"), "w") as f:
-        json.dump({"probe": "period_polynomial_dims", "arithmetic": "exact (sympy)",
-                   "rows": out, "all_match": all(r["matches_2dimS_plus_1"] for r in out)},
+        json.dump(q0_stamped({"probe": "period_polynomial_dims", "arithmetic": "exact (sympy)",
+                   "rows": out, "all_match": all(r["matches_2dimS_plus_1"] for r in out)}, "independent", 'exact/symbolic computation; reads no q0 anchor'),
                   f, indent=2)

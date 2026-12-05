@@ -59,16 +59,16 @@ lemma hat_sub_one_of_mem_Icc {u : ℝ} (h0 : 0 ≤ u) (h1 : u ≤ 1) : hat (u - 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- The closed vertex list `v 0, …, v n, v 0`. -/
-def closedV (P : Polygon E) : Fin (P.n + 2) → E := Fin.snoc (α := fun _ => E) P.v (P.v 0)
+def closedV (P : Polygon ℝ E) : Fin (P.n + 2) → E := Fin.snoc (α := fun _ => E) P.v (P.v 0)
 
 /-- The path on `[0, 1]`, extended to `ℝ` by the same formula. -/
-noncomputable def pathRaw (P : Polygon E) (s : ℝ) : E :=
+noncomputable def pathRaw (P : Polygon ℝ E) (s : ℝ) : E :=
   ∑ k : Fin (P.n + 2), hat ((P.n + 1 : ℝ) * s - k) • closedV P k
 
 /-- **The standard parametrization**, of period `1`. -/
-noncomputable def param (P : Polygon E) (t : ℝ) : E := pathRaw P (fract t)
+noncomputable def param (P : Polygon ℝ E) (t : ℝ) : E := pathRaw P (fract t)
 
-variable (P : Polygon E)
+variable (P : Polygon ℝ E)
 
 lemma pathRaw_zero : pathRaw P 0 = P.v 0 := by
   simp only [pathRaw, mul_zero, zero_sub]

@@ -13,7 +13,7 @@ functoriality `CechH1.map`. Pure algebra on a category; no topology, no analysis
 
 Extracted from `QOU.Transcendental.MathlibExt.CechPrincipalCircleClassification` by
 the per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names
-and namespace (`QOU.CentralExtension.CechGerbe`) are unchanged. The open-cover group
+and namespace (`CentralExtension.CechGerbe`) are unchanged. The open-cover group
 structures, the sheaf-torsor classification and the paracompact Chern map stay in the
 source file.
 
@@ -25,9 +25,9 @@ set_option autoImplicit false
 universe w' w v u
 
 open CategoryTheory Opposite
-open QOU.CentralExtension
+open CentralExtension
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 section ColimitH1
 
@@ -169,4 +169,4 @@ def CechH1.map {X : C} {F F' : Cᵒᵖ ⥤ GrpCat.{w}} {Cov : Cover.{w'} X → P
 
 end ColimitH1
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
