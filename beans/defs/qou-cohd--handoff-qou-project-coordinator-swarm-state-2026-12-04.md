@@ -134,7 +134,13 @@ Blocked on user (Pages / default branch). _(thread to update)_
 - **Updated:** 2026-12-04T15:14Z
 
 ### Link standard repo pages from landing page — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuFeXDpvu3gozadLspzcUNmr
-Blocked on user. _(thread to update)_
+- Purpose: standard repo files (CONTRIBUTING, LICENSE, CITATION, …) get rendered pages linked from every harness site's landing, with edit/feedback chrome; README.md generated from INDEX.md (user tapped "README generated"); source-pointer sentence removed from the landing; "What changed from main" only on previews; main links a feature-builds list loaded from the KG.
+- Status: platform side DONE and merged 2026-12-04 — folio-assistant-core#942 (scripts/standard-pages.ts, skill repository-pages, QA checks readme-generated / source-pointer-prose / standard-page-rendered / standard-page-linked), cat-harness-tools#2622 (scripts/staging-index.ts → branches/index.jsonld + index.html from staging-preview records; issue #2621), folio-assistant#3226 (feature-staging.yml runs it). Takes effect on sites once pins move.
+- Open PRs: none. Branches: claude/project-thread-29k409 in core, tools, folio-assistant (all merged).
+- Beans: none created (tracked by GitHub issues core#940, tools#2621).
+- Waiting on user: decision card cmsg_011bkBLBMGfXd4kzKFRJBWKuQGcrnJFjwGbNeDPkdvLTqj — how qou's 627-line README.md becomes INDEX.md: A (recommended) short INDEX.md + rest to a docs page; B whole README into INDEX.md; C leave as is.
+- Next step: after the choice, in qou: edit INDEX.md (delete the "This preamble is the file INDEX.md…" line), run `bun run folio-assistant-core/scripts/standard-pages.ts --write`, then `--check`, open a qou PR; merge thread repins core in qou.
+- Updated-at: 2026-12-04T15:15Z
 
 ### Ingest Miller's law sources into skills — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9
 - **Purpose:** apply Miller's law (chunk capacity: target 3 to 5 groups, warn above 7) to UI, SDLC, classification, outlines, overviews, API reference, decision cards, QA reports and charts, as skills, processes and tools in the KG, from ingested and verified sources.
