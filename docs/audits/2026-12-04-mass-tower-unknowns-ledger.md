@@ -704,3 +704,22 @@ sub-multiplicativity of the centre chart under # does not act on it directly. Co
 sent to M1: the P-cell anti-binding is not explained by a hidden # in the bound words, at least not
 a visible one. The nucleon words p, n, G are 3-strand closures (G is the Borromean rings, prime).
 So route (i) leaves production unchanged; it would only fix the rule for composite words.
+
+### Adopted (owner card 01:46Z): the averaged chart per prime piece; the others kept as backups
+
+Owner, card "Centre average per prime piece" (cmsg_01CLiYvjTLE97k3bqmy2GDQMH761WyzRSwihYQLVXuREn1),
+then *"Keep others as backup"* (01:46:35Z). Applied: `mass-tower-colour-fidelity.md` states
+R̂_k(L₁ # L₂) := R̂_k(L₁)R̂_k(L₂) on the canonical decomposition; Lean
+`CentreAveragingRing.primeLocalChart_mul`, `primeLocalChart_nil`, `one_le_primeLocalChart`
+(multiplicative, unknot 1, x ≤ 1 kept). Production pieces are prime: no number changes.
+Backups, in order: (1) herm chart, `QOU_MTOWER_CHART=herm`; (2) coloured-Jones monomials
+(exact link invariants, lose x ≤ 1); (3) coideal (q-Onsager) traces, untested; (4) SSS averages
+(route 2).
+
+### "Divided powers average" (owner 01:46:54Z): second divided-power moment, negative
+
+Under E_Z each block keeps only its first moment t_J/d_J. The next divided-power moment,
+E_Z(γ₂(W)) = tr(W_J²)/(2 d_J), gives the conjugation-invariant chart
+R^dp_k = [k+1]ⁿ J_k(W²)/J_k(W)² (`m5_dp_moment_chart_probe.py`). It equals R^Z on 2-strand words,
+fails x ≤ 1 on the G cell (R^dp_1 = 0.9971), is not Markov (stabilisation ratio 1.25–10.5) and not
+multiplicative (#-ratio 0.81–0.98). Negative; kept only as a record.

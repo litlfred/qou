@@ -146,4 +146,38 @@ theorem boson_pole_ge_one {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrde
     _ ≤ x * 1 := mul_le_mul_of_nonneg_left hP1 hxpos.le
     _ = x := mul_one x
 
+/-! ### The prime-local chart (owner ruling 2026-12-05)
+
+A link is given by its canonical decomposition: a finite list of prime pieces (split components,
+then prime pieces; unique by Schubert and Hashizume, cited, not formalised). The chart on a link is
+the product of the per-piece charts. Connected sum and split union concatenate the lists, so the
+chart is multiplicative by construction, and a piece with `x ≤ 1`, i.e. `1 ≤ R̂`, keeps the product
+`≥ 1`. -/
+
+/-- The prime-local chart: the product of the per-piece charts `r` over the piece list. -/
+def primeLocalChart {S P : Type*} [CommMonoid S] (r : P → S) (pieces : List P) : S :=
+  (pieces.map r).prod
+
+/-- **Multiplicative by construction**: the chart of a sum (concatenated piece lists) is the
+product of the charts. -/
+theorem primeLocalChart_mul {S P : Type*} [CommMonoid S] (r : P → S) (l₁ l₂ : List P) :
+    primeLocalChart r (l₁ ++ l₂) = primeLocalChart r l₁ * primeLocalChart r l₂ := by
+  simp [primeLocalChart, List.map_append, List.prod_append]
+
+/-- The unknot (empty piece list) has chart `1`. -/
+theorem primeLocalChart_nil {S P : Type*} [CommMonoid S] (r : P → S) :
+    primeLocalChart r [] = 1 := by
+  simp [primeLocalChart]
+
+/-- If every piece has `1 ≤ R̂` (fidelity `x ≤ 1`, Cauchy–Schwarz), so does the whole link. -/
+theorem one_le_primeLocalChart {S P : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (r : P → S) (l : List P) (h : ∀ p ∈ l, 1 ≤ r p) : 1 ≤ primeLocalChart r l := by
+  induction l with
+  | nil => simp [primeLocalChart]
+  | cons a t ih =>
+    simp only [primeLocalChart, List.map_cons, List.prod_cons] at ih ⊢
+    have ha : 1 ≤ r a := h a (by simp)
+    have ht : 1 ≤ (t.map r).prod := ih fun p hp => h p (by simp [hp])
+    nlinarith
+
 end QOU.MassTheory.CentreAveragingRing
