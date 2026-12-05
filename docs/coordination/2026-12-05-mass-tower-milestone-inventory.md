@@ -104,3 +104,8 @@ Status of `qou-ku91`: narrowed, not closed. The question "why weight 1 and not
 w_e(1) = 3" is answered by the value reading for the electron term. What stays open is
 a value-reading origin of the slope `Vol(4₁)/ħ_q²` (no finite Hecke chart can give it,
 PR #9692), which is the same open item as the held muon arm.
+
+### G1 third pass: Kashaev route (owner tap 09:49Z) — negative for the value reading
+`docs/audits/2026-12-05-kashaev-value-carrier.md`: a value reading of ⟨4₁⟩_N grows
+exponentially, so it cannot carry Vol/ħ² (Lean `not_kashaevValueCarrier_of_expGrowth`,
+conditional on the cited Andersen–Hansen bound); only the energy reading reaches it.
