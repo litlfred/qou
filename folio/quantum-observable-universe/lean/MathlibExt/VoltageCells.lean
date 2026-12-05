@@ -2,7 +2,7 @@ import MathlibExt.VoltageRH
 import MathlibExt.VoltageGenusZero
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` — the product-one list sees every cell once
+# `VoltageGraph` — the product-one list sees every cell once
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, stage 3c of the hypermap port.
 
@@ -19,10 +19,10 @@ No `sorry`, no axiom, no `native_decide`.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift Function
-open QOU.MathlibExt.HypermapEuler (numCycles numComp compRel)
+open Equiv VoltageLift Function
+open Hypermap (numCycles numComp compRel)
 
 instance : Fintype Tag where
   elems := {.P, .T, .M}
@@ -127,4 +127,4 @@ theorem hol_eq_top (e₀ : E) (h : numComp (s.lift .P) (s.lift .T) = 1) :
 
 end Sys
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

@@ -4,10 +4,10 @@ import QOU.MassTheory.MTower.ColourFidelity
 /-!
 # The su_q(2)-valued mass and its states (`def:mass-tower-su-q2-valued`, `prop:mass-states-classification`)
 
-Algebraic & ordered-field core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStates.lean`,
+Algebraic core (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqStates.lean`,
 re-exporting `ChebyshevStates` (`qi`, `multiplicative_state_forced`, `qdim_bridge`,
 `classical_dim`, `frobenius_h2_iff`, `q_one_states_differ`) and proving the generic
-`[CommRing R]` / `[Field K]` `K₀`-valued mass and Markov-state identities (`massK0`,
+`[CommRing R]` `K₀`-valued mass and Markov-state identities (`massK0`,
 `slotMapS`, `massK0_eq_slotMapS`, `massK0_vacuum`, `stateApplyTrunc`, `markovState`,
 `markovState_eq_qdim`, `markovState_zero`).
 
@@ -48,21 +48,22 @@ theorem scalar_specialisation_trunc {R : Type*} [CommRing R]
     stateApplyTrunc (colourWeightUniv I) (massK0 f x) N =
       towerMassSTrunc I f x N := rfl
 
-/-- The Markov (normalised pivotal) state `φ[V_k] = τ(P_k)` over `[Field K]`. -/
-def markovState {K : Type*} [Field K] (q : K) : ℕ → K := colourWeight q
+/-- The Markov (normalised pivotal) state `φ[V_k] = τ(P_k)` over any commutative ring
+(`qi = q⁻¹`). -/
+noncomputable def markovState {K : Type*} [CommRing K] (q qi : K) : ℕ → K := colourWeight q qi
 
-theorem markovState_eq_qdim {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q : K) (hq : 1 < q) (k : ℕ) :
-    markovState q k = qi (q + q⁻¹) (k + 1) / (qi (q + q⁻¹) 2) ^ k := by
-  have hq0 : q ≠ 0 := (lt_trans zero_lt_one hq).ne'
-  have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr (lt_trans (inv_lt_one_of_one_lt₀ hq) hq).ne'
-  rw [qdim_bridge q hq0 hd, qi_two]
-  unfold markovState colourWeight
-  rw [inv_pow]
+/-- The Markov state is the normalised quantum dimension `[k+1] / [2]^k`, for a unit `q` with
+`q − q⁻¹` a unit (over an ordered field: `1 < q`). -/
+theorem markovState_eq_qdim {K : Type*} [CommRing K] (q : Kˣ) (hd : IsUnit ((q : K) - ↑q⁻¹))
+    (k : ℕ) :
+    markovState (q : K) ↑q⁻¹ k =
+      qi ((q : K) + ↑q⁻¹) (k + 1) * Ring.inverse ((qi ((q : K) + ↑q⁻¹) 2) ^ k) := by
+  rw [qdim_bridge q hd (k + 1), qi_two]
+  rfl
 
-theorem markovState_zero {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q : K) (hq : 1 < q) : markovState q 0 = 1 := by
-  have hd : q - q⁻¹ ≠ 0 := sub_ne_zero.mpr (lt_trans (inv_lt_one_of_one_lt₀ hq) hq).ne'
-  simp [markovState, colourWeight, div_self hd]
+theorem markovState_zero {K : Type*} [CommRing K] (q qi : K) (hd : IsUnit (q - qi)) :
+    markovState q qi 0 = 1 := by
+  simp only [markovState, colourWeight, zero_add, pow_one, pow_zero, Ring.inverse_one, mul_one]
+  exact Ring.mul_inverse_cancel _ hd
 
 end QOU.MTower.SuqStates

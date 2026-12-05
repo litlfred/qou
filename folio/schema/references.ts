@@ -2466,6 +2466,28 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "wagner2025" },
 
+  // ── RH-route literature + Bost–Connes 1995 (referenced sources, fair use; 2026-12-04 intake) ──
+  { id: "bost-connes1995" },
+  { id: "lewis-zagier2001" },
+  { id: "kaneko-kurokawa-wakayama2002" },
+  { id: "wakayama-yamasaki2005" },
+  { id: "manin2009-cyclotomy-f1" },
+  { id: "bettin-conrey2013" },
+  { id: "bruggeman-choie-diamantis2018" },
+  { id: "garoufalidis-zagier2018-nahm" },
+  { id: "bijaoui-et-al2020-fishburn" },
+  { id: "connes-consani2020-weil-archimedean" },
+  { id: "connes-consani-moscovici2023" },
+  { id: "suzuki2026-screw" },
+  { id: "cherednik1998-qzeta" },
+  { id: "connes1999-trace-formula" },
+  { id: "mayer1991-selberg" },
+  { id: "lax-phillips1974-scattering" },
+  { id: "zagier1991-utrecht-modular-forms" },
+  { id: "bruggeman-lewis-zagier2015" },
+  { id: "pavlov-faddeev1972" },
+  { id: "manin1973-periods" },
+
   { id: "ormeno-martin-ryom-hansen" },
 
   { id: "hammer2019" },
@@ -2868,7 +2890,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Six PDFs uploaded together (commit a12f83c4cd), all cluster-expansion
   // literature. They bear on the arc's live open problem — the super-pairwise
   // extensive term — because that is exactly the vocabulary
-  // QOU.MassTheory.MayerThreeBodySign and QOU.Mass.PairwiseCumulantVanishing
+  // QOU.MassTheory.MayerThreeBodySign and PairwiseCumulantVanishing
   // are stated in. jansen2022cluster is the load-bearing one: its §3.1 records
   // the classical alternating-sign property of the Ursell functions, whose
   // hypothesis is a NON-NEGATIVE pair potential — and the paper's own subject
@@ -3101,6 +3123,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "jerison-lee1987" },
   { id: "buchberger2006" },
   { id: "pdg2024" },
+  // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
+  { id: "flag2024" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3291,6 +3315,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "koide1983plb" },
   { id: "koide1983prd" },
   { id: "koide1990mpla" },
+  { id: "koide2005challenge" },
+  { id: "koide2018flasy" },
+  { id: "sumino2009family" },
   { id: "koornwinder1989" },
   { id: "mumford1974" },
   { id: "murasugi1958" },
@@ -3550,6 +3577,20 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "baxter1972" },
   { id: "zamolodchikov-zamolodchikov1979" },
   { id: "francis-graham2006" },
+
+  // ── q-Ehrhart, PBW/crystal, 3D R, q-deformed tetrahedra (owner upload 2026-12-04) ──
+  { id: "chapoton2016" },
+  { id: "kim-song2018" },
+  { id: "beck-kunze2025" },
+  { id: "costantino2007" },
+  { id: "chen-engel-glotzer2010" },
+  { id: "kuniba-okado2012" },
+  { id: "kuniba-okado-yamada2013" },
+  { id: "saito2014-qboson" },
+  { id: "salisbury-schultze-tingley2017" },
+  { id: "bonzom-dupuis-girelli-livine2014" },
+  { id: "dupuis-girelli-livine2014" },
+  { id: "charles-livine2015" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

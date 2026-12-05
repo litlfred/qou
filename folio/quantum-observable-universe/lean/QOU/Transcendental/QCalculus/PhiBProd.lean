@@ -1,6 +1,6 @@
-import QCalculus.ModularDoubleShiftCocycle
-import QCalculus.FaddeevPhiStripGrowth
-import QCalculus.FaddeevStripGrowthConstructor
+import QOU.Transcendental.QCalculus.ModularDoubleShiftCocycle
+import QOU.Transcendental.QCalculus.FaddeevPhiStripGrowth
+import QOU.Transcendental.QCalculus.FaddeevStripGrowthConstructor
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
 

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 # The Poincaré polynomial of `S_n`, for every `n`
 
 For `w ∈ S_n` let `ℓ(w)` be its Coxeter length, the number of inversions
-(`QOU.Mathlib.PermutationEnumeration.coxeterLength`). This file proves, over any commutative
+(`PermutationEnumeration.coxeterLength`). This file proves, over any commutative
 semiring `R` and any `q : R`,
 
     ∑_{w ∈ S_n} q^{ℓ(w)} = ∏_{i < n} (1 + q + ⋯ + q^i) = [n]_q!        (`sum_pow_length`)
@@ -36,9 +36,9 @@ Generic base ring, no ordering on `R`, no `ℝ`.
 --   `[n]_q!`, proved there through the inversion table, which is the argument used here).
 -/
 
-namespace QOU.MathlibExt.SymmetricGroupPoincare
+namespace SymmetricGroupPoincare
 
-open QOU.Mathlib.PermutationEnumeration Finset
+open PermutationEnumeration Finset
 
 /-! ### Inserting a first value -/
 
@@ -180,4 +180,4 @@ theorem sum_pow_length_four {R : Type*} [CommSemiring R] (q : R) :
     Finset.sum_range_zero]
   ring
 
-end QOU.MathlibExt.SymmetricGroupPoincare
+end SymmetricGroupPoincare

@@ -33,9 +33,9 @@ theorem weak_kms_passivity_and_neutron_lifetime
     (W : Fin (m + 1) → Fin (m + 1) → R) (hW : IsDoublyStochastic W)
     (γ : Fin (m + 1) → R)
     {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (p : K) (qK : Kˣ) (α_v m_e m_p phaseSpace hbar tau_n gamma_n : K)
+    (p : K) (qK : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
     [ElectroweakVevFixedPointClassP p (qK : K) α_v]
-    [NeutronLifetimeWeakBridgeClass K p qK α_v m_e m_p phaseSpace hbar tau_n gamma_n] :
+    [NeutronLifetimeWeakBridgeClass K p qK α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
     ((qTwoUnit qU) ^ 2 - 1 = qThreeUnit qU ∧
       3 * (spinFlavourAxialSum : R) * ((qTwoUnit qU) ^ 2 - 1) =
         5 * (spinFlavourNormSq : R) * qThreeUnit qU) ∧
@@ -44,17 +44,17 @@ theorem weak_kms_passivity_and_neutron_lifetime
       openDecayChannels E = ∅ ∧ groundDecayWidth E γ = 0) ∧
     (ewFixedPointCubicP p (qK : K) α_v = 0 ∧
       0 < gamma_n ∧ 0 < tau_n ∧
-      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq qK * (1 + 3 * (gAZero qK) ^ 2) * phaseSpace) =
+      tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq qK * (1 + 3 * (gAZero qK) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4) := by
   have hqK_pos : 0 < (qK : K) :=
     NeutronLifetimeWeakBridgeClass.q_pos (K := K) (p := p) (q := qK)
-      (α_v := α_v) (m_e := m_e) (m_p := m_p) (phaseSpace := phaseSpace)
+      (α_v := α_v) (m_e := m_e) (m_p := m_p) (phaseSpace := phaseSpace) (radCorr := radCorr)
       (hbar := hbar) (tau_n := tau_n) (gamma_n := gamma_n)
   have hcab := cabibbo_cayley_ordered_unitarity qK hqK_pos
   have hpass := isPassive_groundState E hord W hW
   have hstab := proton_groundState_exact_stability E hord γ
   have htau :=
-    neutron_lifetime_weak_bridge_derived p qK α_v m_e m_p phaseSpace hbar tau_n gamma_n
+    neutron_lifetime_weak_bridge_derived p qK α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n
   exact ⟨⟨qTwoUnit_sq_sub_one qU, axial_reflection_depletion_cleared qU⟩,
     ⟨hcab.2.2.1, hcab.2.2.2.1, hcab.2.2.2.2⟩,
     ⟨hpass.1, hstab.1, hstab.2⟩,

@@ -43,7 +43,7 @@ universe w' w v u
 open CategoryTheory Opposite TopologicalSpace
 open QOU.CentralExtension
 open QOU.CentralExtension.CechGerbe
-open QOU.MathlibExt.StackGerbe
+open StackGerbe
 
 namespace QOU.CentralExtension.CechGerbe
 

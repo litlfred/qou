@@ -23,6 +23,7 @@ theorem hasDerivAt_qInt4 (q : ℝ) (hq : q ≠ 0) :
     exact (h3.pow 3).congr_deriv (by norm_num)
   have := ((h1.add h2).add h3).add h4
   unfold qInt4
+  simp only [Ring.inverse_eq_inv]
   convert this using 1
   field_simp
   ring
@@ -34,14 +35,15 @@ theorem hasDerivAt_massE (q : ℝ) (hq : q ≠ 0) :
   have hd : HasDerivAt (fun x : ℝ => x ^ 3) (3 * q ^ 2) q := by simpa using hasDerivAt_pow 3 q
   have := hn.div hd (pow_ne_zero 3 hq)
   unfold dMassE
+  simp only [Ring.inverse_eq_inv]
   exact this
 
 /-- **`U_e = −q ∂_q log m_e`** on `q > 0`. -/
 theorem uE_eq_neg_log_deriv (q : ℝ) (hq : 0 < q) :
     -(q * deriv (fun x : ℝ => qInt4 x / x ^ 3) q / (qInt4 q / q ^ 3)) = uE q := by
-  have h4 : qInt4 q ≠ 0 := by unfold qInt4; positivity
-  rw [(hasDerivAt_massE q hq.ne').deriv, q_mul_dMassE q hq.ne' h4]
-  unfold uE
+  have h4 : qInt4 q ≠ 0 := by unfold qInt4; simp only [Ring.inverse_eq_inv]; positivity
+  rw [(hasDerivAt_massE q hq.ne').deriv, q_mul_dMassE_div q hq.ne' h4]
+  rw [uE_eq_div]
   have : qInt4 q / q ^ 3 ≠ 0 := by positivity
   field_simp
   ring

@@ -30,6 +30,7 @@ export default conjecture({
     "prediction",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: ALREADY-DEMOTED (2026-11-21), residual defect. Lean proves only rational identities in (h, z). The \"O(h²)\" expansion is evaluated at fixed q₀ (h ≈ 0.21), where an order symbol states nothing.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",
