@@ -1,11 +1,21 @@
 ---
 # qou-j0w1
 title: Backfill KG nodes for Lean topic QOU.Transcendental (392 modules)
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2026-11-28T20:58:26Z
+updated_at: 2026-12-05T10:10:00Z
 parent: qou-qm2d
 ---
 
 Library modules in topic `QOU.Transcendental` with no block in the paper: 392 need a block, 11 already covered (measured 2026-11-28). List them with `python3 -I scripts/lean-kg-coverage.py --topic QOU.Transcendental`. Definition of done and conventions: parent epic qou-qm2d.
+
+## 2026-12-05 batch 1 (thread "Backfill the KG for Transcendental modules")
+- Re-measured: 917 need a block, 54 covered (the topic grew from 392).
+- PR https://github.com/litlfred/qou/pull/11793: six blocks for the figure-eight volume cluster (FigureEightVolume, ...Saddle, ...Squeeze, FigureEightTriangulation, FigureEightComplexVolume, FigureEightQuarticCoefficient); FigureEightKashaevHabiroReading marked internal (alias module). Now 910 need a block.
+- Process per batch: read Lean, write block, gen-block-jsonld, run-validate, qa-sweep, then a blind round-trip QA by a separate agent (batch 1: 12 defects found and fixed).
+- Known false positive: term-linking wants "ideal" (ideal tetrahedron) linked to the ring-ideal glossary entry.
+- Left for later: FigureEightDeformedMeridianWindingReal (its generic parent BraidKnotOctonion.FigureEightDeformedMeridianWinding also needs a block, in another topic).
+
+## 2026-12-05 batch 2
+PR 11793 (same branch), commit f208a7991. Blocks: prop:five-two-volume-constant, lem:five-two-shape-bounds, lem:five-two-angles-exceed-two-ninths-pi, prop:figure-eight-volume-below-five-two. FiveTwoAngleSum triaged internal. Coverage for QOU.Transcendental is now 64 covered / 905 needs-block / 2 internal. Blind QA found no math errors, and its 11 wording fixes are applied. Deferred: the Clausen, ClausenValueBounds, WhiteheadSaddleClausen and BlochWigner* modules, until tnz8 PRs 11689 and 11655 land, because they move those modules to Core. Next: FiveTwoNinthPower is covered; remaining 5₂ modules are MathlibExt.FiveTwo* and Nuclear.FiveTwo* (check S-MX PR 11666 renames first).
