@@ -28,24 +28,24 @@ derivation (`W` stays postulated, owner 2026-12-04).
 namespace QOU.EightfoldWay.FiniteFlavourCandidates
 
 /-- `A₅`, 3-dim irrep: `Σ_g χ(g)² = 60 = |A₅|`, so `dim Hom(𝟙, W ⊗ W) = 1`. -/
-theorem a5_sum_chi_sq {K : Type*} [Field K] (φ ψ : K) (hs : φ + ψ = 1) (hp : φ * ψ = -1) :
+theorem a5_sum_chi_sq {K : Type*} [CommRing K] (φ ψ : K) (hs : φ + ψ = 1) (hp : φ * ψ = -1) :
     1 * 3 ^ 2 + 15 * (-1) ^ 2 + 20 * 0 ^ 2 + 12 * φ ^ 2 + 12 * ψ ^ 2 = (60 : K) := by
   have : φ ^ 2 + ψ ^ 2 = 3 := by linear_combination (φ + ψ + 1) * hs - 2 * hp
   linear_combination 12 * this
 
 /-- `A₅`, 3-dim irrep: Frobenius–Schur sum `Σ_g χ(g²) = 60` (real type). -/
-theorem a5_frobeniusSchur {K : Type*} [Field K] (φ ψ : K) (hs : φ + ψ = 1) :
+theorem a5_frobeniusSchur {K : Type*} [CommRing K] (φ ψ : K) (hs : φ + ψ = 1) :
     1 * 3 + 15 * 3 + 20 * 0 + 12 * ψ + 12 * φ = (60 : K) := by
   linear_combination 12 * hs
 
 /-- `PSL(2,7)`, 3-dim irrep: `Σ_g χ(g)² = 0`, so `Hom(𝟙, W ⊗ W) = 0`. -/
-theorem psl27_sum_chi_sq {K : Type*} [Field K] (α β : K) (hs : α + β = -1) (hp : α * β = 2) :
+theorem psl27_sum_chi_sq {K : Type*} [CommRing K] (α β : K) (hs : α + β = -1) (hp : α * β = 2) :
     1 * 3 ^ 2 + 21 * (-1) ^ 2 + 56 * 0 ^ 2 + 42 * 1 ^ 2 + 24 * α ^ 2 + 24 * β ^ 2 = (0 : K) := by
   have : α ^ 2 + β ^ 2 = -3 := by linear_combination (α + β - 1) * hs - 2 * hp
   linear_combination 24 * this
 
 /-- `PSL(2,7)`, 3-dim irrep: Frobenius–Schur sum `Σ_g χ(g²) = 0` (complex type). -/
-theorem psl27_frobeniusSchur {K : Type*} [Field K] (α β : K) (hs : α + β = -1) :
+theorem psl27_frobeniusSchur {K : Type*} [CommRing K] (α β : K) (hs : α + β = -1) :
     1 * 3 + 21 * 3 + 56 * 0 + 42 * (-1) + 24 * α + 24 * β = (0 : K) := by
   linear_combination 24 * hs
 
