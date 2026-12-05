@@ -19,7 +19,7 @@ set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
 
 open Real Filter Topology Matrix
-open QOU.Archimedean.EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
+open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-! ### The overlap and the kernel on the divisor -/
 

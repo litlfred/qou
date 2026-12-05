@@ -36,7 +36,7 @@ Archimedean step: T1 watson_uniqueness_rhp
 import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Real Filter Asymptotics Complex Bornology
 open scoped Topology Real
@@ -115,4 +115,4 @@ theorem watson_uniqueness_rhp {E : Type*} [NormedAddCommGroup E] [NormedSpace â„
     (by filter_upwards [hre] with x hx; rwa [abs_of_nonneg (norm_nonneg _)])
   simpa using this
 
-end QOU.Mathlib.Borel
+end Borel

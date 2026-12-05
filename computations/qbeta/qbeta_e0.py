@@ -61,15 +61,26 @@ __all__ = ["order_zero", "order_zero_scaled", "tower_summed", "tower_summed_scal
 TOWER_FACTOR_DOC = (
     "1/(1 - hbar_q^2), taken from qbeta_bar_branch_refuted_probe.py:88 "
     "('tower-summed, as ruled'); the series itself is an OPEN derivation "
-    "(bean qou-y3bm), canonical by the 2026-09-03 full-tower ruling."
+    "(bean qou-y3bm), canonical by the 2026-09-03 full-tower ruling. "
+    "Closed form q^2/(2q-1). The corpus Frobenius dual forces the weight hbar^2 per "
+    "level with the all-plus sign, given the hbar_q jet coordinate (a bar pairing "
+    "would give q/(q^2-q+1)): "
+    "docs/audits/2026-12-04-e0-tower-sum-filament-length.md, "
+    "Lean QOU.Nuclear.TowerFactorStructure."
 )
 
 
 def _inputs(q=None, m_e=None):
     """mpf-only, no float64 path — AGENTS.md NO-FLOAT64."""
     import qou_substrate.constants as C
-    q = mpf(C.Q_50_DIGIT_STR) if q is None else mpf(str(q))
-    m_e = mpf(str(C.M_E_MEV)) if m_e is None else mpf(str(m_e))
+    # 2026-12-04 (red-team E item 1): the default m_e is read from the
+    # CODATA table string `M_E_MEV_STR`, not via the float64 `C.M_E_MEV`.
+    # An mpf argument is taken as-is (no str round-trip at ambient dps);
+    # anything else (str / int / legacy float) still goes through str().
+    q = mpf(C.Q_50_DIGIT_STR) if q is None else (
+        +q if isinstance(q, mpf) else mpf(str(q)))
+    m_e = mpf(C.M_E_MEV_STR) if m_e is None else (
+        +m_e if isinstance(m_e, mpf) else mpf(str(m_e)))
     return q, m_e
 
 

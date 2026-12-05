@@ -34,7 +34,7 @@ Archimedean step: T1 faddeevPhi_proportional_of_stripGrowth
 
 open Complex Filter Topology
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
-open QOU.QBeta.MeromorphicPuncturedBounded
+open MeromorphicPuncturedBounded
 
 namespace QOU.QBeta.FaddeevStripGrowthUniqueness
 

@@ -32,6 +32,26 @@ namespace QOU.Transcendental.Bridges.Liouville.CuspExcursion
 open QOU.Core.CuspExcursion UpperHalfPlane Filter
 open scoped MatrixGroups
 
+/-- Height reached at `x + iy` after moving the cusp `m/n` to `∞`, with `d = x − m/n`:
+`y / (n² (d² + y²))`. The quotient is formed here, at the real place. -/
+noncomputable def cuspHeight (n d y : ℝ) : ℝ := y / (n ^ 2 * (d ^ 2 + y ^ 2))
+
+/-- The climb is at most `1/(2n²|d|)` (from `QOU.Core.CuspExcursion.climb_le`). -/
+theorem cuspHeight_le {n d y : ℝ} (hn : n ≠ 0) (hd : d ≠ 0) (hy : 0 < y) :
+    cuspHeight n d y ≤ 1 / (2 * n ^ 2 * |d|) := by
+  unfold cuspHeight
+  have : 0 < |d| := abs_pos.mpr hd
+  rw [div_le_div_iff₀ (by positivity) (by positivity), one_mul]
+  exact climb_le n d y
+
+/-- The bound is attained at `y = |d|` (from `QOU.Core.CuspExcursion.climb_at_abs`). -/
+theorem cuspHeight_at_abs {n d : ℝ} (hn : n ≠ 0) (hd : d ≠ 0) :
+    cuspHeight n d |d| = 1 / (2 * n ^ 2 * |d|) := by
+  unfold cuspHeight
+  have : 0 < |d| := abs_pos.mpr hd
+  rw [div_eq_div_iff (by positivity) (by positivity), one_mul]
+  exact climb_at_abs n d
+
 /-- **The horn reading.** Moving the cusp `m/n` to `∞` by `g ∈ SL₂(ℤ)` with bottom row
 `(−n, m)`, the point `z` lands at height `cuspHeight n (Re z − m/n) (Im z)`. -/
 theorem im_smul_eq_cuspHeight (g : SL(2, ℤ)) {n m : ℤ} (hn : n ≠ 0) (h10 : g 1 0 = -n)

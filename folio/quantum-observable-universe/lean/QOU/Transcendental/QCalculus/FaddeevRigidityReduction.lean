@@ -39,7 +39,7 @@ Archimedean step: T1 uniqueUpToScalar_of_entire
 open Complex Module
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 open QOU.QBeta.CyclicDilogPentagon
-open QOU.QBeta.PeriodLatticeBasis
+open PeriodLatticeBasis
 open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityReduction

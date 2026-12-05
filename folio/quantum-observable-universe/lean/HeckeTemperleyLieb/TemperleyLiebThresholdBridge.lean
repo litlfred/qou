@@ -54,7 +54,7 @@ which is also the reason `decide` works on this type at all.
 * Nothing here bears on the `loops = 0` branch of the closure rule, which
   remains open.
 
--- Ref: [jones1985] https://doi.org/10.2307/1971403
+-- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
 namespace QOU.MathlibExt.TemperleyLiebThresholdBridge

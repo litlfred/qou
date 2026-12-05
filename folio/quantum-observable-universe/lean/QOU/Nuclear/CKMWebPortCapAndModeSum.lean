@@ -10,7 +10,6 @@ import Mathlib.Data.Fintype.Perm
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -21,7 +20,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Cautis–Kamnitzer–Morrison `𝔰𝔩₃` Web Port-Cap Theorem, `S₃`/`S₄` Invariance, & 3D Orbital Mode Sum
 
-Pure commutative-ring, matrix, formal-power-series, and ordered-field formalisation (`0 sorry`,
+Pure commutative-ring, matrix, formal-power-series, and ordered-ring formalisation
+(the `cap3Strand` port-sharing factor `min(1, 3/deg)` stays over an ordered field) (`0 sorry`,
 `0` custom axioms, `0` `ℝ`/`ℂ` imports, `outside boundary == 0`) proving:
 
 1. **§1. Cautis–Kamnitzer–Morrison (`CKM 2014`) `𝔰𝔩₃` Web Valence & Port-Cap Theorem:**
@@ -65,7 +65,8 @@ Pure commutative-ring, matrix, formal-power-series, and ordered-field formalisat
    - Closed-form specialization at `p = q⁻¹` (`ħ_q = 1 - q⁻¹`):
      `ℳ₁(q) := q · Li_{-2}(q⁻¹) = (1 + q⁻¹) / ħ_q³`, with certified rational bounds
      `1954 < ℳ₁(q) < 1955` and `1760 < Li_{-2}(q⁻¹) < 1761` for
-     `1109978 / 1000000 ≤ q ≤ 1109979 / 1000000`.
+     `1109978 ≤ 10⁶ q ≤ 1109979`, over any strict ordered commutative ring with `q` and `ħ_q`
+     units (§7c: `/` and `⁻¹` are `Ring.inverse`).
 
 -- Ref: [cautis-kamnitzer-morrison2014] S. Cautis, J. Kamnitzer, S. Morrison, Math. Ann. 360 (2014) 351–390.
 -- Ref: [morrison-peters-snyder2017] S. Morrison, E. Peters, N. Snyder, Selecta Math. 23 (2017) 817–868.
@@ -672,36 +673,44 @@ theorem polylogNegTwoSeries_identities :
           ring
     _ = PowerSeries.X * (1 + PowerSeries.X) * invOneSubCubedSeries := by rw [hmain]
 
-/-- Closed rational form `Li_{-2}(p) := p(1 + p) / (1 - p)³` over a field `K`. -/
-def polylogNegTwoClosed {K : Type*} [Field K] (p : K) : K :=
-  p * (1 + p) / (1 - p) ^ 3
+/-- Closed rational form `Li_{-2}(p) := p(1 + p) / (1 - p)³` over a commutative ring
+(`/` is `Ring.inverse`, §7c). -/
+noncomputable def polylogNegTwoClosed {K : Type*} [CommRing K] (p : K) : K :=
+  p * (1 + p) * Ring.inverse ((1 - p) ^ 3)
 
 /-- Orbital mode-sum multiplier `ℳ₁(q) := q · Li_{-2}(q⁻¹) = (1 + q⁻¹) / (1 - q⁻¹)³`
-(`= ∑_{n≥1} n² q^{-(n-1)}`). -/
-def modeSumMultiplierM1 {K : Type*} [Field K] (q : K) : K :=
-  q * polylogNegTwoClosed q⁻¹
+(`= ∑_{n≥1} n² q^{-(n-1)}`; `⁻¹` is `Ring.inverse`). -/
+noncomputable def modeSumMultiplierM1 {K : Type*} [CommRing K] (q : K) : K :=
+  q * polylogNegTwoClosed (Ring.inverse q)
 
-/-- Exact specialization identities at `p = q⁻¹` (`ħ_q = 1 - q⁻¹`) over any field `K`:
-`ℳ₁(q) = (1 + q⁻¹) / (1 - q⁻¹)³` and `q⁻¹ · ℳ₁(q) = Li_{-2}(q⁻¹)`. -/
-theorem modeSumMultiplierM1_closed {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) :
-    modeSumMultiplierM1 q = (1 + q⁻¹) / (1 - q⁻¹) ^ 3 ∧
-      q⁻¹ * modeSumMultiplierM1 q = polylogNegTwoClosed q⁻¹ := by
+/-- Exact specialization identities at `p = q⁻¹` (`ħ_q = 1 - q⁻¹`) for a unit `q` in any
+commutative ring: `ℳ₁(q) = (1 + q⁻¹) / (1 - q⁻¹)³` and `q⁻¹ · ℳ₁(q) = Li_{-2}(q⁻¹)`. -/
+theorem modeSumMultiplierM1_closed {K : Type*} [CommRing K] {q : K} (hq : IsUnit q) :
+    modeSumMultiplierM1 q = (1 + Ring.inverse q) * Ring.inverse ((1 - Ring.inverse q) ^ 3) ∧
+      Ring.inverse q * modeSumMultiplierM1 q = polylogNegTwoClosed (Ring.inverse q) := by
   unfold modeSumMultiplierM1 polylogNegTwoClosed
-  refine ⟨?_, ?_⟩
-  · have hnum : q * (q⁻¹ * (1 + q⁻¹)) = 1 + q⁻¹ := by
-      rw [← mul_assoc, mul_inv_cancel₀ hq0, one_mul]
-    rw [mul_div_assoc', hnum]
-  · rw [← mul_assoc, inv_mul_cancel₀ hq0, one_mul]
+  have e := Ring.mul_inverse_cancel _ hq
+  constructor
+  · linear_combination ((1 + Ring.inverse q) * Ring.inverse ((1 - Ring.inverse q) ^ 3)) * e
+  · linear_combination (Ring.inverse q * (1 + Ring.inverse q) *
+      Ring.inverse ((1 - Ring.inverse q) ^ 3)) * e
 
-/-- Monotonicity helper: `p ↦ (1 + p) / (1 - p)³` is strictly/weakly increasing on `[0, 1)`. -/
-theorem shiftedModeSum_mono {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x y : K} (hx0 : 0 ≤ x) (hxy : x ≤ y) (hy1 : y < 1) :
-    (1 + x) / (1 - x) ^ 3 ≤ (1 + y) / (1 - y) ^ 3 := by
+/-- Monotonicity helper: `p ↦ (1 + p) / (1 - p)³` is weakly increasing on `[0, 1)`
+(`/` is `Ring.inverse`; `1 - x`, `1 - y` units, automatic over a field). -/
+theorem shiftedModeSum_mono {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {x y : K} (hx0 : 0 ≤ x) (hxy : x ≤ y) (hy1 : y < 1)
+    (hxu : IsUnit (1 - x)) (hyu : IsUnit (1 - y)) :
+    (1 + x) * Ring.inverse ((1 - x) ^ 3) ≤ (1 + y) * Ring.inverse ((1 - y) ^ 3) := by
   have hx1 : 0 < 1 - x := by linarith
   have hy1' : 0 < 1 - y := by linarith
   have hx3 : 0 < (1 - x) ^ 3 := pow_pos hx1 3
   have hy3 : 0 < (1 - y) ^ 3 := pow_pos hy1' 3
-  rw [div_le_div_iff₀ hx3 hy3]
+  have eX := Ring.mul_inverse_cancel _ (hxu.pow 3)
+  have eY := Ring.mul_inverse_cancel _ (hyu.pow 3)
+  have hiX : 0 < Ring.inverse ((1 - x) ^ 3) :=
+    pos_of_mul_pos_right (by rw [eX]; exact one_pos) hx3.le
+  have hiY : 0 < Ring.inverse ((1 - y) ^ 3) :=
+    pos_of_mul_pos_right (by rw [eY]; exact one_pos) hy3.le
   have hdecomp :
       (1 + y) * (1 - x) ^ 3 - (1 + x) * (1 - y) ^ 3 =
         (y - x) * ((1 - x) ^ 3 + (1 + x) * ((1 - x) ^ 2 + (1 - x) * (1 - y) + (1 - y) ^ 2)) := by
@@ -714,65 +723,69 @@ theorem shiftedModeSum_mono {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   have hprod : 0 ≤ (1 + y) * (1 - x) ^ 3 - (1 + x) * (1 - y) ^ 3 := by
     rw [hdecomp]
     exact mul_nonneg hsub hbig
+  have key : (1 + y) * Ring.inverse ((1 - y) ^ 3) - (1 + x) * Ring.inverse ((1 - x) ^ 3) =
+      ((1 + y) * (1 - x) ^ 3 - (1 + x) * (1 - y) ^ 3) *
+        (Ring.inverse ((1 - x) ^ 3) * Ring.inverse ((1 - y) ^ 3)) := by
+    linear_combination (-(1 + y) * Ring.inverse ((1 - y) ^ 3)) * eX +
+      ((1 + x) * Ring.inverse ((1 - x) ^ 3)) * eY
+  have := mul_nonneg hprod (mul_pos hiX hiY).le
   linarith
 
 /-- **Proton-`q₀` Rational Enclosure for `ℳ₁(q)` and `Li_{-2}(q⁻¹)`
 (`modeSumMultiplierM1_proton_bracket`).**
-Over any strict ordered field `K`, for `1109978 / 1000000 ≤ q ≤ 1109979 / 1000000`,
+Over any strict ordered commutative ring `K`, for `1109978 ≤ 10⁶ q ≤ 1109979` with `q` and
+`1 - q⁻¹` units (automatic over a field; §7c),
 `1954 < modeSumMultiplierM1 q < 1955` and `1760 < polylogNegTwoClosed q⁻¹ < 1761`. -/
 theorem modeSumMultiplierM1_proton_bracket
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hlo : (1109978 : K) / 1000000 ≤ q) (hhi : q ≤ (1109979 : K) / 1000000) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hlo : (1109978 : K) ≤ 1000000 * q) (hhi : 1000000 * q ≤ 1109979)
+    (hq : IsUnit q) (hu : IsUnit (1 - Ring.inverse q)) :
     1954 < modeSumMultiplierM1 q ∧ modeSumMultiplierM1 q < 1955 ∧
-      1760 < polylogNegTwoClosed q⁻¹ ∧ polylogNegTwoClosed q⁻¹ < 1761 := by
+      1760 < polylogNegTwoClosed (Ring.inverse q) ∧
+      polylogNegTwoClosed (Ring.inverse q) < 1761 := by
   have hqpos : 0 < q := by linarith
-  have hqne : q ≠ 0 := ne_of_gt hqpos
-  have ha_pos : (0 : K) < (1109978 : K) / 1000000 := by norm_num
-  have hb_pos : (0 : K) < (1109979 : K) / 1000000 := by norm_num
-  have hinv_lo : ((1109979 : K) / 1000000)⁻¹ ≤ q⁻¹ :=
-    (inv_le_inv₀ hb_pos hqpos).mpr hhi
-  have hinv_hi : q⁻¹ ≤ ((1109978 : K) / 1000000)⁻¹ :=
-    (inv_le_inv₀ hqpos ha_pos).mpr hlo
-  have hx0 : (0 : K) ≤ ((1109979 : K) / 1000000)⁻¹ := by norm_num
-  have hy0 : (0 : K) ≤ q⁻¹ := le_of_lt (inv_pos.mpr hqpos)
-  have hy1 : q⁻¹ < 1 := by
-    have hgt1 : 1 < q := by linarith
-    exact inv_lt_one_of_one_lt₀ hgt1
-  have hz1 : ((1109978 : K) / 1000000)⁻¹ < 1 := by norm_num
-  have hm_lo := shiftedModeSum_mono hx0 hinv_lo hy1
-  have hm_hi := shiftedModeSum_mono hy0 hinv_hi hz1
-  rcases modeSumMultiplierM1_closed hqne with ⟨hM1, hLi⟩
-  have hM1_lo : 1954 < modeSumMultiplierM1 q := by
-    rw [hM1]
-    have hnum : (1954 : K) <
-        (1 + ((1109979 : K) / 1000000)⁻¹) / (1 - ((1109979 : K) / 1000000)⁻¹) ^ 3 := by norm_num
-    exact lt_of_lt_of_le hnum hm_lo
-  have hM1_hi : modeSumMultiplierM1 q < 1955 := by
-    rw [hM1]
-    have hnum :
-        (1 + ((1109978 : K) / 1000000)⁻¹) / (1 - ((1109978 : K) / 1000000)⁻¹) ^ 3 < 1955 := by
-      norm_num
-    exact lt_of_le_of_lt hm_hi hnum
-  refine ⟨hM1_lo, hM1_hi, ?_, ?_⟩
-  · rw [← hLi]
-    have hM_pos : 0 < modeSumMultiplierM1 q := by linarith
-    have h1 : ((1109979 : K) / 1000000)⁻¹ * 1954 < q⁻¹ * modeSumMultiplierM1 q := by nlinarith
-    have h2 : (1760 : K) < ((1109979 : K) / 1000000)⁻¹ * 1954 := by norm_num
-    linarith
-  · rw [← hLi, hM1]
-    have hM_nn : 0 ≤ (1 + q⁻¹) / (1 - q⁻¹) ^ 3 := by
-      have hpos : 0 < modeSumMultiplierM1 q := by linarith
-      rw [hM1] at hpos
-      exact le_of_lt hpos
-    have h1 : q⁻¹ * ((1 + q⁻¹) / (1 - q⁻¹) ^ 3) ≤
-        ((1109978 : K) / 1000000)⁻¹ *
-          ((1 + ((1109978 : K) / 1000000)⁻¹) / (1 - ((1109978 : K) / 1000000)⁻¹) ^ 3) :=
-      mul_le_mul hinv_hi hm_hi hM_nn (by norm_num)
-    have h2 :
-        ((1109978 : K) / 1000000)⁻¹ *
-          ((1 + ((1109978 : K) / 1000000)⁻¹) / (1 - ((1109978 : K) / 1000000)⁻¹) ^ 3) < 1761 := by
-      norm_num
-    exact lt_of_le_of_lt h1 h2
+  have e := Ring.mul_inverse_cancel _ hq
+  have hiq : 0 < Ring.inverse q := pos_of_mul_pos_right (by rw [e]; exact one_pos) hqpos.le
+  have hiq_hi : (1109978 : K) * Ring.inverse q ≤ 1000000 := by
+    nlinarith [mul_le_mul_of_nonneg_right hlo hiq.le]
+  have hiq_lo : (1000000 : K) ≤ 1109979 * Ring.inverse q := by
+    nlinarith [mul_le_mul_of_nonneg_right hhi hiq.le]
+  rcases modeSumMultiplierM1_closed hq with ⟨hM1, _⟩
+  rw [hM1]
+  unfold polylogNegTwoClosed
+  have eU := Ring.mul_inverse_cancel _ (hu.pow 3)
+  generalize Ring.inverse ((1 - Ring.inverse q) ^ 3) = I at eU ⊢
+  generalize hu_def : 1 - Ring.inverse q = u at eU
+  have hx : Ring.inverse q = 1 - u := by rw [← hu_def]; ring
+  rw [hx] at hiq_hi hiq_lo ⊢
+  have e2 : (1 + (1 - u)) = 2 - u := by ring
+  rw [e2]
+  have hu_lo : (109978 : K) ≤ 1109978 * u := by linarith
+  have hu_hi : 1109979 * u ≤ (109979 : K) := by linarith
+  have hu_pos : 0 < u := by linarith
+  have hI : 0 < I := pos_of_mul_pos_right (by rw [eU]; exact one_pos) (pow_pos hu_pos 3).le
+  have c3l := pow_le_pow_left₀ (by norm_num) hu_lo 3
+  have c3u := pow_le_pow_left₀ (by positivity) hu_hi 3
+  have c2l := pow_le_pow_left₀ (by norm_num) hu_lo 2
+  simp only [mul_pow] at c3l c3u c2l
+  norm_num at c3l c3u c2l
+  have b1 : 0 < (2 - u) - 1954 * u ^ 3 := by linarith
+  have b2 : 0 < 1955 * u ^ 3 - (2 - u) := by linarith
+  have b3 : 0 < (1 - u) * (2 - u) - 1760 * u ^ 3 := by nlinarith
+  have b4 : 0 < 1761 * u ^ 3 - (1 - u) * (2 - u) := by nlinarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [← sub_pos, show (2 - u) * I - 1954 = ((2 - u) - 1954 * u ^ 3) * I by
+      linear_combination 1954 * eU]
+    exact mul_pos b1 hI
+  · rw [← sub_pos, show (1955 : K) - (2 - u) * I = (1955 * u ^ 3 - (2 - u)) * I by
+      linear_combination (-1955) * eU]
+    exact mul_pos b2 hI
+  · rw [← sub_pos, show (1 - u) * (2 - u) * I - 1760 = ((1 - u) * (2 - u) - 1760 * u ^ 3) * I by
+      linear_combination 1760 * eU]
+    exact mul_pos b3 hI
+  · rw [← sub_pos, show (1761 : K) - (1 - u) * (2 - u) * I =
+      (1761 * u ^ 3 - (1 - u) * (2 - u)) * I by linear_combination (-1761) * eU]
+    exact mul_pos b4 hI
 
 end OrbitalModeSum
 

@@ -22,7 +22,7 @@ works: **every face specialises a polyhedral valuation to an ordinary
 
 For a linear q-difference equation the Newton polygon's slopes are the
 q-Gevrey orders of its formal solutions (Ramis–Sauloy–Zhang). The corpus
-already carries the one-dimensional shadow — `QOU.Mathlib.QGevreyOrder`'s
+already carries the one-dimensional shadow — `QGevreyOrder`'s
 `IsQGevreyOrder q s a`, with the same reference — and that file's own docstring
 lists the **Newton-polygon convolution law** as out of scope. That law is
 exactly `le_val_add` here, now stated in the polyhedral (`⊓`) form it wants.
