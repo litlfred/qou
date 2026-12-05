@@ -15,3 +15,6 @@ Elias and Hogancamp, *Categorical diagonalization of full twists*, arXiv 1801.00
 
 ## Next
 Find an open source that states ribbon twist of U_q(gl_N) on V_lambda equals q^(<lambda,lambda+2rho>) and the Schur-Weyl identification with the full twist (Turaev or Kassel, not held), then ask the crawler thread to fetch it; or build the quantum-group side in Lean.
+
+## Update: the ribbon step as a conditional theorem
+Source located by the crawler thread (not read by me): Webster, arXiv 1309.3796, section 7.2 after Definition 7.12 (printed p. 75): the ribbon element acts on the simple of highest weight lambda by (-1)^(2 rho^vee(lambda)) q^(<lambda,lambda> + 2<lambda,rho>). `UqSU4CasimirContentIdentity.lean` now has two cited-fact classes, `RibbonExponentFormula` (Webster) and `HeckeFullTwistFormula` (Elias-Hogancamp 1.2/(1.11)), no instances, and proves sorry-free (lean-direct, exit 0) `weightPairing_eq_glCasimir` (arithmetic) and the conditional theorem `ribbon_eq_fullTwist_add_size`: the ribbon exponent equals the full-twist exponent plus N|lambda|, so on same-size shapes the two agree (`ribbon_diff_eq_fullTwist_diff`). Not covered: the sign factor, and the identification of the quantum-group variable with the Hecke variable. The Casimir link is therefore exact up to those two points, conditional on two cited formulas.

@@ -72,4 +72,53 @@ instance claim about U_q(gl_N)). -/
 theorem glCasimir_satisfies (N : ℤ) : TwistExponentIsCasimir N (glCasimir N 0) :=
   ⟨fun lam => glCasimir_eq N 0 lam⟩
 
+/-- `<lam, lam + 2 rho>` for gl_N written from the weight pairing: rows from 0,
+`<lam,lam> = sum lam_i^2` and `2 <lam, rho> = sum lam_i (N - 1 - 2 i)` (`rho_i = (N - 1 - 2 i)/2`). -/
+def weightPairing (N : ℤ) : ℤ → List ℕ → ℤ
+  | _, [] => 0
+  | i, l :: ls => (l : ℤ) * (l : ℤ) + (l : ℤ) * (N - 1 - 2 * i) + weightPairing N (i + 1) ls
+
+/-- The weight pairing is the gl_N Casimir exponent used above (arithmetic, no hypothesis). -/
+theorem weightPairing_eq_glCasimir (N : ℤ) (i : ℤ) (lam : List ℕ) :
+    weightPairing N i lam = glCasimir N i lam := by
+  induction lam generalizing i with
+  | nil => simp [weightPairing, glCasimir]
+  | cons l ls ih =>
+      simp only [weightPairing, glCasimir, ih]
+      ring
+
+/-- **Cited fact 1 (hypothesis, not proved here).** The ribbon element of U_q(gl_N) acts on
+the simple of highest weight `lam` by `(-1)^(..) q^(<lam,lam> + 2<lam,rho>)`
+(Webster, arXiv 1309.3796, section 7.2 after Definition 7.12).  `ribbonExp` is the exponent
+of `q` it names; the class says it is `weightPairing`. -/
+class RibbonExponentFormula (N : ℤ) (ribbonExp : List ℕ → ℤ) : Prop where
+  eq_pairing : ∀ lam : List ℕ, ribbonExp lam = weightPairing N 0 lam
+
+/-- **Cited fact 2 (hypothesis, not proved here).** The Hecke full twist acts on the
+irreducible of shape `lam` by `v^(2 x(lam))`, `x` the total content (Elias-Hogancamp,
+arXiv 1801.00191, section 1.2 and Eq. (1.11)).  `twistExp` is the exponent. -/
+class HeckeFullTwistFormula (twistExp : List ℕ → ℤ) : Prop where
+  eq_content : ∀ lam : List ℕ, twistExp lam = 2 * shapeContent 0 lam
+
+/-- **Conditional theorem.** Granting the two cited formulas, the ribbon exponent of
+U_q(gl_N) and the Hecke full-twist exponent differ by exactly `N |lam|`, a quantity that
+depends only on `N` and the size, so on shapes of equal size they agree up to a constant.
+The sign factor and the identification of the quantum-group variable with the Hecke
+variable are not part of this statement. -/
+theorem ribbon_eq_fullTwist_add_size (N : ℤ) (ribbonExp twistExp : List ℕ → ℤ)
+    [hr : RibbonExponentFormula N ribbonExp] [ht : HeckeFullTwistFormula twistExp]
+    (lam : List ℕ) :
+    ribbonExp lam = twistExp lam + N * (lam.sum : ℤ) := by
+  rw [hr.eq_pairing, ht.eq_content, weightPairing_eq_glCasimir, glCasimir_eq]
+  ring
+
+/-- Same-size shapes: ribbon exponents differ by the full-twist exponent difference. -/
+theorem ribbon_diff_eq_fullTwist_diff (N : ℤ) (ribbonExp twistExp : List ℕ → ℤ)
+    [RibbonExponentFormula N ribbonExp] [HeckeFullTwistFormula twistExp]
+    (lam mu : List ℕ) (h : lam.sum = mu.sum) :
+    ribbonExp lam - ribbonExp mu = twistExp lam - twistExp mu := by
+  rw [ribbon_eq_fullTwist_add_size N ribbonExp twistExp lam,
+    ribbon_eq_fullTwist_add_size N ribbonExp twistExp mu, h]
+  ring
+
 end QOU.Nuclear
