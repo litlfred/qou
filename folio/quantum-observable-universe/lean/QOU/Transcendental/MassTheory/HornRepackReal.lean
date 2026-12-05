@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev
 import Mathlib.NumberTheory.Niven
 import Mathlib.Data.Nat.Factorial.BigOperators
 import QOU.Core.HornAlgebraicRepack
-import QOU.Transcendental.MassTheory.SlotCoeffBounds
+import QOU.Core.SlotCoeffBounds
 
 /-!
 # The algebraic horn at a root of unity and at real `q`
