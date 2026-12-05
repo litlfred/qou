@@ -105,7 +105,27 @@ weights but the split channel that `Φ` fails to remove.
 The connected cumulant of `Φ` is not a fix either: `Φ(W_atom) − Φ(W_p)Φ(W_n) = −0.0975`, that is −0.050 MeV.
 It is recorded as a negative and not proposed.
 
-**Cross-isotope** (same probe): see the witness for T, ³He, ⁴He. <!-- filled from witness -->
+**Cross-isotope** (same probe, `--all`; the A = 3 master values reproduce the committed caches
+`S(T) = −0.627911826`, `S(³He) = −0.787079585`):
+
+| isotope | `tr` free / product | `Φ` free / product | `tr` atom / free | `Φ` atom / free |
+|---|---|---|---|---|
+| D | 1 | 0.17653 | 0.508230 | 4.78709 |
+| T | 1 | −2.11280 | 0.205136 | 0.629039 |
+| ³He | 1 | −2.21830 | 0.311386 | 0.673505 |
+
+For `Φ` the free-nucleon factor even changes sign at A = 3. The Markov trace stays exactly multiplicative.
+
+**Production is not affected.** The scorecard binding comes from the tetrahedral simplicial producer
+(`mass_table_comprehensive.py` → `tetrahedral_3d_simplicial_binding`), which does not use `Φ`. `Φ` feeds
+research probes (`binding_K_direct.py`, the `deltalambda/` C_knot and three-row probes) and the note
+`delta-lambda-value-vs-magnitude`, which calls the sum "intensive". Given §3(b) that word is wrong; a restatement
+needs the owner's card.
+
+**A corroboration that does not transfer.** The 2026-08-21 conditioning probe cites
+`threerow_4he_completion_probe.py` (a ⁴He sign change in the `ℓ(λ) ≥ 3` stratum) as corroboration. The recorded value
+(`F(q₀) = −5.9468`) was computed with convention-C weights. In convention D (`r = 2`, §3(a)) every `ℓ(λ) ≥ 3` block has weight zero, so the
+stratum is empty and the cited sign change says nothing about the convention-D sum.
 
 **Consequence for the bean.** The deuteron target that `qou-3q7t` chased has a derived answer in the
 connected channel (#11448, −0.036 %), and §3 gives the structural reason the master sum could not reach it:

@@ -15,7 +15,7 @@ the split ratio F(W_free)/(F(W_p)·F(W_n)) and the interface ratio F(W_atom)/F(W
 this and evaluates characters only on two-row shapes.
 
 Usage:  python3 deuteron_descent_split_probe.py          # deuteron only (seconds)
-        python3 deuteron_descent_split_probe.py --all    # + T, 3He, 4He (slow: symbolic Hoefsmit)
+        python3 deuteron_descent_split_probe.py --all    # + T, 3He, 4He (⁴He is slow: dim-132 blocks in mpmath)
 """
 from __future__ import annotations
 
@@ -29,14 +29,11 @@ sys.path[:0] = [str(ROOT / "qou-mass/src/qou_mass/_internal"), str(ROOT / "compu
                 str(ROOT / "qou-mass/src")]
 
 import mpmath as mm  # noqa: E402
-import sympy as sp  # noqa: E402
 
 mm.mp.dps = 40
 from q_parameter import Q_MP  # noqa: E402
 from qou_mass._internal.canonical_braid_crossings import (  # noqa: E402
     atom_canonical_crossings as acc, d_for_ctype)
-from qou_mass._internal.hecke_character_symbolic import hoefsmit_matrices_symbolic  # noqa: E402
-from qou_mass._internal.hoefsmit_symbolic import Q as QSYM  # noqa: E402
 
 q0 = mm.mpf(Q_MP)
 h = q0 - 1 / q0
@@ -85,20 +82,68 @@ def schur(lam):
     return Qq ** nst(lam) * num / den
 
 
+def _syts(lam):
+    n, out = sum(lam), []
+
+    def rec(fill, k):
+        if k > n:
+            out.append(tuple(tuple(r) for r in fill))
+            return
+        for i in range(len(lam)):
+            if len(fill[i]) < lam[i] and (i == 0 or len(fill[i - 1]) > len(fill[i])):
+                fill[i].append(k)
+                rec(fill, k + 1)
+                fill[i].pop()
+    rec([[] for _ in lam], 1)
+    return out
+
+
+def _diag(r):
+    """Seminormal diagonal entry for axial distance r: q (r = 1), −q⁻¹ (r = −1)."""
+    return (q0 - 1 / q0) / (1 - q0 ** (-2 * r))
+
+
 _MAT = {}
 
 
+def seminormal(lam):
+    """Hoefsmit seminormal matrices of σ_1..σ_{n−1} on shape λ, (σ − q)(σ + q⁻¹) = 0.
+    Off-diagonal entries are normalised b = 1, c = d(r)d(−r) + 1; characters do not depend on it."""
+    if lam in _MAT:
+        return _MAT[lam]
+    Ts = _syts(lam)
+    idx = {T: i for i, T in enumerate(Ts)}
+    d, n, ms = len(Ts), sum(lam), []
+    for k in range(1, n):
+        M = mm.zeros(d, d)
+        for T in Ts:
+            p = {v: (i, j) for i, row in enumerate(T) for j, v in enumerate(row)}
+            (a, b), (c, e) = p[k], p[k + 1]
+            r = (e - c) - (b - a)
+            i = idx[T]
+            M[i, i] = _diag(r)
+            if a != c and b != e:
+                S = tuple(tuple(k + 1 if v == k else k if v == k + 1 else v for v in row) for row in T)
+                M[idx[S], i] = 1 if r > 0 else _diag(r) * _diag(-r) + 1
+        ms.append(M)
+    _MAT[lam] = (ms, d)
+    return _MAT[lam]
+
+
 def chi(lam, cr):
-    if lam not in _MAT:
-        ms, d, _ = hoefsmit_matrices_symbolic(lam, QSYM)
-        qs = sp.Float(str(q0), 45)
-        _MAT[lam] = ([mm.matrix([[mm.mpf(str(sp.N(e.subs(QSYM, qs), 45))) for e in row]
-                                 for row in M.tolist()]) for M in ms], d)
-    ms, d = _MAT[lam]
+    ms, d = seminormal(lam)
     M = mm.eye(d)
     for g, ct in cr:
         M = M * (ms[g] + d_for_ctype(ct, h) * mm.eye(d))
     return sum(M[i, i] for i in range(d))
+
+
+def _cache_gate():
+    """χ^λ(W_D) must reproduce the committed Rust/MPFR cache atom-chi-rust-d.witness.json."""
+    a = json.loads((ROOT / "computations/atom-chi-rust-d.witness.json").read_text())["data"]["atom"]
+    for e in a["by_partition"]:
+        lam = tuple(e["partition"])
+        assert abs(chi(lam, acc(1, 1)) - mm.mpf(e["chi_lambda"])) < mm.mpf(10) ** -25, lam
 
 
 def functionals(cr, n):
@@ -120,6 +165,7 @@ def identity_phi(n):
 
 def main() -> int:
     s = lambda x: mm.nstr(x, 15)  # noqa: E731
+    _cache_gate()
     isotopes = [("D", 1, 1)] + ([("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)] if "--all" in sys.argv else [])
     tp, Pp = functionals(acc(1, 0), 3)
     tn, Pn = functionals(acc(0, 1), 3)
