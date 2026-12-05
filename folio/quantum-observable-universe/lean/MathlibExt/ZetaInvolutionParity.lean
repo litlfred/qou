@@ -2,6 +2,7 @@ import Mathlib.NumberTheory.Bernoulli
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import MathlibExt.DividedPowerHurwitzRing
 
 /-!
 # The `q`-involution gives the trivial zeros, and only those
@@ -48,20 +49,28 @@ analytic `ζ(2m)` is this formal value at `P = 2πi`.
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.ZetaInvolutionParity
+namespace ZetaInvolutionParity
 
 open PowerSeries Nat
 
 /-- **`k = 0` defect of the `q`-involution.** `Li₀(q) = q/(1−q)` satisfies
-`Li₀(q⁻¹) + Li₀(q) = −1`, in any field, for `q ≠ 0, 1`. -/
-theorem li0_bar_add {K : Type*} [Field K] (q : K) (h0 : q ≠ 0) (h1 : q ≠ 1) :
-    q⁻¹ / (1 - q⁻¹) + q / (1 - q) = -1 := by
-  have h1' : (1 : K) - q ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have h2 : q - 1 ≠ 0 := sub_ne_zero.mpr h1
-  have : (1 : K) - q⁻¹ = (q - 1) / q := by field_simp
-  rw [this, div_div_eq_mul_div, inv_mul_cancel₀ h0]
-  field_simp
-  ring
+`Li₀(q⁻¹) + Li₀(q) = −1` in any commutative ring, for a unit `q` with `1 − q` a unit (over a
+field: `q ≠ 0, 1`). The division is `Ring.inverse`. -/
+theorem li0_bar_add {K : Type*} [CommRing K] (q : Kˣ) (h1 : IsUnit (1 - (q : K))) :
+    ((q⁻¹ : Kˣ) : K) * Ring.inverse (1 - ((q⁻¹ : Kˣ) : K)) +
+      (q : K) * Ring.inverse (1 - (q : K)) = -1 := by
+  have hq : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
+  have e : (1 : K) - ((q⁻¹ : Kˣ) : K) = -(1 - (q : K)) * ((q⁻¹ : Kˣ) : K) := by
+    linear_combination -hq
+  have hu : IsUnit (1 - ((q⁻¹ : Kˣ) : K)) := by
+    rw [e]; exact h1.neg.mul q⁻¹.isUnit
+  have ha := Ring.mul_inverse_cancel _ hu
+  have hb := Ring.mul_inverse_cancel _ h1
+  generalize Ring.inverse (1 - ((q⁻¹ : Kˣ) : K)) = a at ha ⊢
+  generalize Ring.inverse (1 - (q : K)) = b at hb ⊢
+  generalize ((q⁻¹ : Kˣ) : K) = w at ha hq ⊢
+  linear_combination (-a * b * w * q + a * b * w - a * w - b * q - 1) * ha +
+    (a * (w - 1) * (a * w + 1)) * hb + (-a * b) * hq
 
 /-- The exponential generating series `B(h) = Σ B'_n hⁿ/n! = h eʰ/(eʰ − 1)` over `ℚ`. -/
 noncomputable def bernoulli'Series : ℚ⟦X⟧ := mk fun n => bernoulli' n / (n ! : ℚ)
@@ -120,6 +129,34 @@ theorem bernoulli'_one_of_bar : bernoulli' 1 = 1 / 2 := by
     div_one] at e
   linarith
 
+/-! ## Denominator-free form: the divided-power (Hurwitz) series
+
+`B(h) = Σ B'_n γ_n(h)` in the Hurwitz ring of divided-power series, with no factorial
+inverted: the coefficient of `γ_n = hⁿ/n!` is `B'_n` itself. The involution `h ↦ −h` acts by
+`γ_n ↦ (−1)ⁿ γ_n`, and the identity `B(−h) = B(h) − h` (`bar_bernoulli'Series`) reads
+coefficientwise `(−1)ⁿ B'_n = B'_n − [n = 1]`, which is `B(−h) = B(h) − γ₁` there. The `ℚ⟦X⟧`
+form above is kept as the comparison bridge. -/
+
+open MathlibExt.DividedPowerHurwitzRing in
+/-- `B(h) = Σ B'_n γ_n(h)` as a divided-power series over `ℚ`. -/
+def bernoulli'Hurwitz : HurwitzSeries ℚ := ⟨fun n => bernoulli' n⟩
+
+open MathlibExt.DividedPowerHurwitzRing in
+/-- **The `q`-involution, denominator-free.** In the divided-power basis,
+`B(−h) = B(h) − γ₁(h)`: the coefficient of `γ_n` on the left is `(−1)ⁿ B'_n`. -/
+theorem bar_bernoulli'Hurwitz (n : ℕ) :
+    (-1 : ℚ) ^ n * bernoulli'Hurwitz.coeff n =
+      (bernoulli'Hurwitz - HurwitzSeries.dpGamma 1).coeff n := by
+  show (-1 : ℚ) ^ n * bernoulli' n = bernoulli' n - (HurwitzSeries.dpGamma 1 : HurwitzSeries ℚ).coeff n
+  rw [HurwitzSeries.coeff_dpGamma]
+  rcases Nat.even_or_odd n with he | ho
+  · have hn : n ≠ 1 := by rintro rfl; exact Nat.not_even_one he
+    rw [he.neg_one_pow, if_neg hn]; ring
+  · rw [ho.neg_one_pow]
+    by_cases hn : n = 1
+    · subst hn; rw [if_pos rfl, bernoulli'_one_of_bar]; norm_num
+    · rw [if_neg hn, bernoulli'_odd_eq_zero_of_bar ho (by obtain ⟨k, rfl⟩ := ho; omega)]; ring
+
 /-! ## The other half needs a period -/
 
 /-- The formal value `ζ(1 − 2m) = −B_{2m}/(2m)` (a rational number). -/
@@ -139,9 +176,9 @@ theorem formalZetaEven_eq {A : Type*} [CommRing A] [Algebra ℚ A] (P : A) (n : 
   congr 2
   have h2 : 2 * (n + 1) = (2 * n + 1) + 1 := by ring
   rw [h2, factorial_succ]
-  have : ((2 * n + 1)! : ℚ) ≠ 0 := by exact_mod_cast factorial_ne_zero _
   push_cast
-  field_simp
+  rw [div_div]
+  congr 1
   ring
 
-end QOU.Infra.ZetaInvolutionParity
+end ZetaInvolutionParity

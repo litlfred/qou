@@ -77,6 +77,8 @@ def main() -> int:
         "L2_q0_equals_germ_and_inside_q1": L2,
         "L3_m_parity_is_second_order_q_minus_1": L3, "L3_detail": detail,
     }
+    res["q0Anchor"] = "proton"
+    res["q0AnchorReason"] = "the q0 reading evaluates at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
     res = json.loads(json.dumps(res, default=list))
     print(json.dumps({k: v for k, v in res.items() if k != "k_parts"}, indent=1))
     Path(__file__).with_suffix(".witness.json").write_text(json.dumps(res, indent=1) + "\n")
