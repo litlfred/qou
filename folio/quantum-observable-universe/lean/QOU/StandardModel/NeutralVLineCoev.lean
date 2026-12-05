@@ -107,7 +107,7 @@ any SU(2)-equivariant construction (zero modes, coevaluation, Haar integral, Dir
 homogeneous space) is blind to that scalar. The split `±h` comes only from `T₃`, so the relation
 `yV = ±h` of N42 compares the commutant scalar with the `T₃` unit and no equivariant datum fixes it. -/
 theorem commutant_scalar (a b : K)
-    (hE : ∀ v : Fin 2 → K, Eop (![a * v 0, b * v 1]) = ![a * (Eop v) 0, b * (Eop v) 1])
+    (hE : ∀ v : Fin 2 → K, Eop (![a * v 0, b * v 1]) = ![a * (Eop v) 0, b * (Eop v) 1]) :
     a = b := by
   have h := congrFun (hE ![0, 1]) 0
   simpa [Eop] using h.symm
