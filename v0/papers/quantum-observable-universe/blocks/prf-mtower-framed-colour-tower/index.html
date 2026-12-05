@@ -22,7 +22,7 @@
   ],
   "label": "prf:mtower-framed-colour-tower",
   "kind": "proof",
-  "title": "Proof of the ribbon bond lemma at colour one",
+  "title": "Proof of the ribbon bond lemma at every colour",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower"
   ],
@@ -61,7 +61,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-mtower-framed-colour-tower</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:mtower-framed-colour-tower">en/quantum-observable-universe/#prf:mtower-framed-colour-tower</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proof</span> <strong>Proof of the ribbon bond lemma at colour one.</strong> The cut hypotheses give <code class="language-math math-inline">\tau(X\,l\,Y) = \tau(X)\,\tau(l\,Y) = \tau(X)\,\tau(l)\,\tau(Y)</code>, and <code class="language-math math-inline">\tau(l) = a z + b\bar z</code>. The identity <code class="language-math math-inline">[2]_q\,(a z + b \bar z) = a q^2 + b q^{-2}</code> is a field identity, and the framing powers <code class="language-math math-inline">[2]_q^{m+n}</code> split as <code class="language-math math-inline">[2]_q^m\,[2]_q^n</code>. If <code class="language-math math-inline">q^2 = q^{-2}</code> then <code class="language-math math-inline">q^4 = 1</code>.</p>
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of the ribbon bond lemma at every colour.</strong> Write <code class="language-math math-inline">R_{k,m} = U_1 \cdots U_m</code>, <code class="language-math math-inline">U_j = \sigma_{k+j-1}\cdots\sigma_j</code>, for the crossing of a <code class="language-math math-inline">k</code>-cable with an <code class="language-math math-inline">m</code>-cable, and let <code class="language-math math-inline">E_n</code> be the Markov conditional expectations, <code class="language-math math-inline">E_n(a\,\sigma_n\,b) = z\,ab</code> for <code class="language-math math-inline">a, b</code> on the first <code class="language-math math-inline">n</code> strands. The braid relation gives <code class="language-math math-inline">R_{k,m}\,\sigma_{m+i} = \sigma_i\,R_{k,m}</code> for <code class="language-math math-inline">1 \le i &#x3C; k</code>: the crossing carries the letters of the upper cable to those of the lower one. Closing the top strand of <code class="language-math math-inline">R_{k,m} = R_{k,m-1}\,\sigma_{k+m-1}\,(\sigma_{k+m-2}\cdots\sigma_m)</code> is one Markov step, and moving the remaining word through <code class="language-math math-inline">R_{k,m-1}</code> gives <code class="language-math math-inline">E_{k+m-1}(R_{k,m}) = z\,(\sigma_{k-1}\cdots\sigma_1)\,R_{k,m-1}</code>. By induction, closing the whole upper cable gives <code class="language-math math-inline">z^m(\sigma_{k-1}\cdots\sigma_1)^m</code>. The Jones–Wenzl projector <code class="language-math math-inline">P</code> of the upper cable is a polynomial in its letters, so the crossing carries it to the projector of the lower cable, and the one-row relations <code class="language-math math-inline">P\sigma_i = qP</code> give <code class="language-math math-inline">P\,(\sigma_{k-1}\cdots\sigma_1)^k = q^{k(k-1)}P</code>. With <code class="language-math math-inline">[2]_q z = q^2</code> this is <code class="language-math math-inline">[2]_q^{-k}\,q^{2k}q^{k(k-1)}\,P = [2]_q^{-k}\theta_k\,P</code>.</p>
+<p>For the bond, close the top cable of <code class="language-math math-inline">Y</code> first: by hypothesis this leaves <code class="language-math math-inline">\mu P</code> on the shared cable, with <code class="language-math math-inline">\tau(Y) = \mu\,\tau(P)</code>. Closing the next cable through the crossing leaves <code class="language-math math-inline">[2]_q^{-k}\theta_k\,\mu</code> times <code class="language-math math-inline">X</code>, since <code class="language-math math-inline">X</code> ends on the projector. Hence <code class="language-math math-inline">\tau(X\,R\,Y)\,\tau(P)\,[2]_q^k = \theta_k\,\tau(X)\,\tau(Y)</code>. The same steps hold for <code class="language-math math-inline">\sigma^{-1} = \sigma - h</code>, with Markov constant <code class="language-math math-inline">\bar z = z - h</code>, one-row value <code class="language-math math-inline">q^{-1}</code> and <code class="language-math math-inline">[2]_q\bar z = q^{-2}</code>, which gives <code class="language-math math-inline">\theta_k^{-1}</code>; the bond <code class="language-math math-inline">a\sigma + b\sigma^{-1}</code> is linear. Multiplying by <code class="language-math math-inline">[2]_q^{4k}</code> and using <code class="language-math math-inline">\tau(P)[2]_q^k = [k+1]_q</code> gives the statement. If <code class="language-math math-inline">q^2 = q^{-2}</code> then <code class="language-math math-inline">q^4 = 1</code>, so the two letters give different weights when <code class="language-math math-inline">q^4 \neq 1</code>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -71,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prf:mtower-framed-colour-tower</dd>
 <dt>kind</dt><dd>proof</dd>
-<dt>title</dt><dd>Proof of the ribbon bond lemma at colour one</dd>
+<dt>title</dt><dd>Proof of the ribbon bond lemma at every colour</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-mtower-framed-colour-tower</dd>
 <dt>text</dt><dd>mtower-framed-colour-tower-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>

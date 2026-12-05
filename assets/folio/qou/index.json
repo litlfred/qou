@@ -25749,8 +25749,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 11145,
-          "size": "10.9 KB"
+          "bytes": 11432,
+          "size": "11.2 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.ts",
@@ -25874,8 +25874,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 8111,
-          "size": "7.9 KB"
+          "bytes": 8860,
+          "size": "8.7 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
@@ -39159,8 +39159,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 155861,
-          "size": "152.2 KB"
+          "bytes": 155949,
+          "size": "152.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -46103,6 +46103,21 @@
           "size": "4.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/CentreAveraging.lean",
+          "bytes": 5917,
+          "size": "5.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/CentreAveragingRing.lean",
+          "bytes": 14137,
+          "size": "13.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/CentreFusionDataProcessing.lean",
+          "bytes": 11781,
+          "size": "11.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ChainBindingNoSaturationPeak.lean",
           "bytes": 6709,
           "size": "6.6 KB"
@@ -46433,6 +46448,16 @@
           "size": "4.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/DeuteronConwaySkeinJet.lean",
+          "bytes": 20707,
+          "size": "20.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/DeuteronDescentSplit.lean",
+          "bytes": 8052,
+          "size": "7.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DeuteronFirstOrderCluster.lean",
           "bytes": 9350,
           "size": "9.1 KB"
@@ -46649,8 +46674,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/FourDilogFirstOrder.lean",
-          "bytes": 5621,
-          "size": "5.5 KB"
+          "bytes": 5907,
+          "size": "5.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/FourOneAPolynomialFromGluing.lean",
@@ -47183,6 +47208,11 @@
           "size": "13.9 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/ColourTailCut.lean",
+          "bytes": 8682,
+          "size": "8.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/ConductanceComplexity.lean",
           "bytes": 4534,
           "size": "4.4 KB"
@@ -47341,6 +47371,11 @@
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/RibbonBond.lean",
           "bytes": 5044,
           "size": "4.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/RibbonBondColour.lean",
+          "bytes": 23299,
+          "size": "22.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/SlotOrigin.lean",
@@ -68239,8 +68274,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-lambda-value-vs-magnitude.md",
-          "bytes": 2681,
-          "size": "2.6 KB"
+          "bytes": 3178,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/delta-lambda-value-vs-magnitude.ts",
@@ -75169,8 +75204,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-colour-fidelity.md",
-          "bytes": 6219,
-          "size": "6.1 KB"
+          "bytes": 7723,
+          "size": "7.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-colour-fidelity.ts",
@@ -75539,8 +75574,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-assumed-principles.md",
-          "bytes": 4976,
-          "size": "4.9 KB"
+          "bytes": 5337,
+          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-assumed-principles.ts",
@@ -75554,8 +75589,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-derivation-gap.md",
-          "bytes": 5060,
-          "size": "4.9 KB"
+          "bytes": 5194,
+          "size": "5.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-derivation-gap.ts",
@@ -75564,33 +75599,33 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.jsonld",
-          "bytes": 599,
-          "size": "599 B"
+          "bytes": 601,
+          "size": "601 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.md",
-          "bytes": 301,
-          "size": "301 B"
+          "bytes": 1794,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower-proof.ts",
-          "bytes": 220,
-          "size": "220 B"
+          "bytes": 222,
+          "size": "222 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.jsonld",
-          "bytes": 882,
-          "size": "882 B"
+          "bytes": 890,
+          "size": "890 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.md",
-          "bytes": 2044,
-          "size": "2.0 KB"
+          "bytes": 2472,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-framed-colour-tower.ts",
-          "bytes": 1879,
-          "size": "1.8 KB"
+          "bytes": 2501,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mtower-gamma-gamma-bond.jsonld",
@@ -95298,6 +95333,21 @@
           "size": "550 B"
         },
         {
+          "path": "quantum-observable-universe/observations/deuteron-counit-skein-binding.jsonld",
+          "bytes": 633,
+          "size": "633 B"
+        },
+        {
+          "path": "quantum-observable-universe/observations/deuteron-counit-skein-binding.md",
+          "bytes": 1908,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/observations/deuteron-counit-skein-binding.ts",
+          "bytes": 501,
+          "size": "501 B"
+        },
+        {
           "path": "quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion-context.jsonld",
           "bytes": 872,
           "size": "872 B"
@@ -97814,7 +97864,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/observations.ts",
-          "bytes": 20538,
+          "bytes": 20579,
           "size": "20.1 KB"
         },
         {
