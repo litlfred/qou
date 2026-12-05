@@ -139,6 +139,29 @@ reading of the whole nucleus through one chart value is bounded independently of
 has to act piece-locally: a genuine 3- and 4-nucleon letter (like F9c's Brunnian, which binds only at k ≤ 2) whose
 connected parts are positive. That is the missing datum, stated as sharply as the corpus allows.
 
+### 4b. A Brunnian three-nucleon letter gives a positive connected u₃ in the centre chart (lead, unconverged)
+
+Probe `computations/probes/mtower/m1_brunnian_centre_probe.py` (output `.K2.out.txt`). F9c's words (#10576): the split
+nucleus is the p/n words side by side on 3A strands, and the coupler is the Borromean braid on the three nucleon cables (`B3-Bor`).
+It is Brunnian (pairwise trivial), so u₂ = 0 and its whole binding is the connected u₃. Both words are read on the same
+strands, so the fusion loss cancels. Production sign convention (form S): B = Σ_k τ_k [f(x_k(split)) − f(x_k(split + Bor))].
+
+| nucleus | k | centre x(split) | centre x(+Bor) | centre u₃ (cumulative) | herm u₃ (cumulative) |
+|---|---|---|---|---|---|
+| ³H | 1 | 0.2567 | 0.1518 | 0.0955 | 0.0043 |
+| ³H | 2 | 0.2069 | 2.5e-5 | 0.2438 | 0.0045 |
+| ³He | 1 | 0.2722 | 0.1663 | 0.0958 | 0.0057 |
+| ³He | 2 | 0.1802 | 5.1e-6 | 0.2258 | 0.0062 |
+
+In U-1 (4.547 MeV per unit) the K = 2 centre values are 1.11 MeV (³H) and 1.03 MeV (³He); AME's connected u₃ is ≈ 1.43 MeV.
+The herm chart gives a u₃ about 50× smaller. **The Brunnian letter in the centre chart is the first coupler on file with a
+positive connected three-body part of the right order.** It is not converged: k ≥ 3 at 9 strands ran out of memory
+(14 GB at k = 3), and the tail bound is |Σ_{k≥3}| ≤ f(1) Σ_{k≥3} τ_k, which is not small. At k = 2 the coupled word sits almost
+on one channel (x ≈ 1e-5), so each further k would add about τ_k f(x(split)) > 0 if the pattern holds; that is a guess, not a bound.
+Caveats: (i) these are F9c's disjoint-nucleon words, not production's shared-strand chain; (ii) the Brunnian letter is a
+coupler choice in F9c's register, although the Borromean link is the census carrier of ³He (L6a4); (iii) ⁴He (B4-Com, 12
+strands) is reachable only at k = 1. Next: k = 3 with the sparse direct path builder of #11366, and ⁴He at k = 1.
+
 ## Literature
 
 - I. Csiszár, *Information-type measures of difference of probability distributions and indirect
