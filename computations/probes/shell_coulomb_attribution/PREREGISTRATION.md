@@ -323,3 +323,19 @@ Scope: the 0.84 MeV comes from a β⁻ remainder, not from Δ⁽³⁾, so the co
 order of magnitude only; the preregistered test is the AME Δ⁽³⁾ signature. Nothing is wired.
 Status if anything holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
 `RadialSpinOrbitReductionHypothesis`.
+## Addendum 2026-12-04 15:10Z (written before `folded_surface_probe.py` exists)
+
+D9. Surface thickness from folding, no fitted constant. The mean-field shape is the production
+nucleon density folded with the bond range: V(r) ∝ ∫ ρ(r') e^{−|r−r'|/λ̄_π} / |r−r'| d³r',
+with ρ the uniform sphere of radius R = λ̄_π A^{1/3} (D9a) and the production layered placement
+(F1 fold order) smeared at its own lattice spacing (D9b). The edge thickness is measured as the
+Woods–Saxon diffuseness a of the folded profile (least-squares shape match of the 10–90 % fall,
+depth and radius free, which is a measurement of the derived profile, not a fit to data).
+
+Literature comparison only (Woods & Saxon 1954; Bohr–Mottelson vol. I §2-4): potential
+diffuseness a ≈ 0.65 fm, density diffuseness ≈ 0.55 fm.
+
+Prediction P9: the Yukawa fold of range λ̄_π gives a ≳ 1.0 fm at A = 208 (an edge roughly twice the
+empirical one), i.e. the pion-range fold is too soft. If P9 holds, a shell test on this profile is
+expected to behave like the oscillator end (D5) and leave 126 unbound; that shell test (D10) is
+preregistered separately only if P9 fails.

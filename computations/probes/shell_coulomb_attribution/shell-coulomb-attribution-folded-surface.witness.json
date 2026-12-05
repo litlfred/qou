@@ -1,0 +1,65 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T15:05:01.762800+00:00",
+  "commitSha": "63bc4305bcc122d08c7cea25a8e9324765f07833",
+  "assertions": [
+    {
+      "name": "prediction_P9",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D9"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "shell-coulomb-attribution-folded-surface",
+  "scriptFile": "folded_surface_probe.py",
+  "scriptHash": "e229a32692e0",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/folded_surface_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/folded_surface_probe.py"
+  },
+  "description": "D9a: Woods-Saxon diffuseness of a uniform sphere folded with a pion-range Yukawa (production radius); nothing wired.",
+  "data": {
+    "16": {
+      "R": "3.56259542353",
+      "r50": "3.38031342106",
+      "a": "0.779290475062"
+    },
+    "40": {
+      "R": "4.83518588922",
+      "r50": "4.59293848917",
+      "a": "0.903665922046"
+    },
+    "90": {
+      "R": "6.33588590428",
+      "r50": "6.07762684743",
+      "a": "0.999732766733"
+    },
+    "208": {
+      "R": "8.37685419767",
+      "r50": "8.14210724607",
+      "a": "1.05597995411"
+    }
+  }
+}
