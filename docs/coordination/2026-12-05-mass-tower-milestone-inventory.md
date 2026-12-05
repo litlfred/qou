@@ -80,3 +80,27 @@ Lickorish–Millett identity V′_L(1) = −3·lk·V_L(1) (Comment. Math. Helv. 
 already a statement about the SU(2) Jones polynomial, so the 3 is not a U(1) artefact.
 Scope (a): this excludes the frame change only; it does not exclude an electron weight
 from another source.
+
+### G1 second pass: where the electron enters the live q₀ pin
+
+Read: `computations/canonical_mass.py` (docstring lines 15–19) and
+`appendix-knot-periodic-table/master-atlas-calibration-jacobian.md` item 2.
+
+1. The live q₀ is the proton pin (Arm P): `2(Vol(4₁)/ħ_q²)·F_Bor(q) − 12 = m_p/m_e`.
+   Its electron term is `dim V_(2,1)·|S₃|·m_e = 12·m_e`: an integer count of electron
+   **values**, so the electron enters with weight 1 as a value, which is what
+   `def:mass-identity` (value reading, `MassReadingForced.lean`) prescribes. The integer
+   12 is itself recorded as a FIT (owner ruling 2026-11-18, `canonical_mass.py`).
+2. The energy weight w_e (3 at q = 1) does not enter the live pin anywhere. The
+   2026-11-27 shadow (q₀'' = 1.0634) came from dividing this value-reading formula by
+   an energy-reading weight, a step no corpus rule asks for.
+3. The muon arm (Arm M, `Vol(4₁)/ħ_q² = m_μ/m_e`) is already held, "pending
+   rederivation from the three-strand muon carrier σ₀⁴σ₁⁻¹ → T(2,4)". The carrier
+   Vol(4₁)/ħ_q² is an energy-type object (the q-volume G of PR #9692), so the one real
+   mismatch of readings in the mass tower sits inside the proton pin's slope factor
+   `Vol/ħ_q²`, not in the electron's weight.
+
+Status of `qou-ku91`: narrowed, not closed. The question "why weight 1 and not
+w_e(1) = 3" is answered by the value reading for the electron term. What stays open is
+a value-reading origin of the slope `Vol(4₁)/ħ_q²` (no finite Hecke chart can give it,
+PR #9692), which is the same open item as the held muon arm.
