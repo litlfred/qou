@@ -1,3 +1,4 @@
+import QOU.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
@@ -52,8 +53,6 @@ open Real Filter Topology Set
 
 /-! ## The coefficients -/
 
-/-- `ζ(−m)` as a rational number: `(−1)^m B_{m+1}/(m+1)`. -/
-def zetaNeg (m : ℕ) : ℚ := (-1) ^ m * bernoulli (m + 1) / (m + 1)
 
 /-- **`zetaNeg m` is `ζ(−m)`.** The rational `(−1)^m B_{m+1}/(m+1)` is the value of the
 Riemann zeta function at the non-positive integer `−m`. -/
@@ -71,9 +70,6 @@ theorem zetaR_eq_tsum {j : ℕ} (hj : 2 ≤ j) :
 
 /-! ## The four pieces of the jet -/
 
-/-- The `m`-th tail term `ζ(−m) (−x)^{m+s}/(m+s)!`. -/
-noncomputable def tailTerm (s : ℕ) (x : ℝ) (m : ℕ) : ℝ :=
-  (zetaNeg m : ℝ) * (-x) ^ (m + s) / ((m + s).factorial : ℝ)
 
 /-- The Bernoulli tail `T_s(x) = Σ_{m ≥ 0} ζ(−m) (−x)^{m+s}/(m+s)!`. -/
 noncomputable def tail (s : ℕ) (x : ℝ) : ℝ := ∑' m : ℕ, tailTerm s x m
@@ -121,13 +117,6 @@ theorem abs_bernoulli_div_factorial_le (n : ℕ) (hn : 1 ≤ n) :
       simp only [Rat.cast_zero, abs_zero, zero_div]
       positivity
 
-/-- `|ζ(−m)| = |B_{m+1}|/(m+1)`. -/
-theorem abs_zetaNeg (m : ℕ) :
-    |((zetaNeg m : ℚ) : ℝ)| = |(bernoulli (m + 1) : ℝ)| / ((m : ℝ) + 1) := by
-  unfold zetaNeg
-  push_cast
-  rw [abs_div, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
-    abs_of_pos (by positivity : (0 : ℝ) < (m : ℝ) + 1)]
 
 /-- **Tail term bound.** For `|y| ≤ R`, `|ζ(−m) y^{m+s}/(m+s)!| ≤ 4 (2π)^{−(m+1)} R^{m+s}`. -/
 theorem abs_tailTerm_le (s m : ℕ) {y R : ℝ} (hy : |y| ≤ R) :
@@ -192,9 +181,6 @@ theorem hasDerivAt_tailTerm (s m : ℕ) (y : ℝ) :
     HasDerivAt (fun z => tailTerm (s + 1) z m) (-tailTerm s y m) y :=
   hasDerivAt_negPow (zetaNeg m : ℝ) (m + s) y
 
-/-- At `x = 0` every tail term of weight `s + 1 ≥ 1` vanishes. -/
-theorem tailTerm_succ_zero (s m : ℕ) : tailTerm (s + 1) 0 m = 0 := by
-  simp [tailTerm]
 
 /-- **Termwise derivative of the Bernoulli tail.** For `|x| < 2π`, `T_{s+1}'(x) = −T_s(x)`. -/
 theorem hasDerivAt_tail (s : ℕ) (x : ℝ) (hx : |x| < 2 * π) :
@@ -224,20 +210,6 @@ theorem tendsto_tail (s : ℕ) : Tendsto (tail (s + 1)) (𝓝[>] 0) (𝓝 0) := 
   have h0 : tail (s + 1) 0 = 0 := by simp [tail, tailTerm_succ_zero]
   have h := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0)); rwa [h0] at h
 
-/-- The odd-index tail terms of `T₀`: `tailTerm 0 x (2i+1) = B_{2i+2} x^{2i+1}/(2i+2)!`. -/
-theorem tailTerm_zero_odd (x : ℝ) (i : ℕ) :
-    tailTerm 0 x (2 * i + 1) =
-      (bernoulli (2 * i + 2) : ℝ) / ((2 * i + 2).factorial : ℝ) * x ^ (2 * i + 1) := by
-  unfold tailTerm zetaNeg
-  have ho : Odd (2 * i + 1) := ⟨i, rfl⟩
-  rw [add_zero, show 2 * i + 1 + 1 = 2 * i + 2 by ring,
-    show (2 * i + 2).factorial = (2 * i + 2) * (2 * i + 1).factorial from Nat.factorial_succ _]
-  push_cast
-  rw [ho.neg_pow]; simp only [one_pow]
-  have : ((2 * i + 1).factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero _
-  have he : (-1 : ℝ) ^ (2 * i) = 1 := Even.neg_one_pow ⟨i, by ring⟩
-  field_simp
-  linear_combination ((bernoulli (2 * i + 2) : ℝ) * x * x ^ (2 * i) * 2 * ((i : ℝ) + 1)) * he
 
 /-- **`T₀` is the Bernoulli generating function.** For `0 < x < 2π`,
 `Σ_{m ≥ 0} ζ(−m) (−x)^m/m! = 1/(eˣ − 1) − 1/x`. -/
@@ -506,13 +478,6 @@ theorem hasSum_realPolylog_exp_neg_bernoulli {s : ℕ} (hs : 1 ≤ s) {x : ℝ} 
   field_simp
   linear_combination (-(bernoulli (m + 1) : ℝ)) * hm
 
-/-- **Odd Bernoulli coefficients vanish.** For even `m ≥ 2` the tail coefficient `ζ(−m)` is
-zero (the trivial zeros of `ζ`). -/
-theorem zetaNeg_even_eq_zero {m : ℕ} (hm : Even m) (h2 : 2 ≤ m) : zetaNeg m = 0 := by
-  obtain ⟨j, rfl⟩ := hm
-  rw [zetaNeg, bernoulli_eq_bernoulli'_of_ne_one (by omega),
-    bernoulli'_odd_eq_zero ⟨j, by ring⟩ (by omega)]
-  simp
 
 end BernoulliJet
 end Polylog

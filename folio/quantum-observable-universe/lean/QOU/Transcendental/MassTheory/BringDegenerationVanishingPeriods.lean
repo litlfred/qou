@@ -1,5 +1,6 @@
 import QOU.Transcendental.MassTheory.PhiVanishingCyclePeriod
 import QOU.MassTheory.BringMaximalDegeneration
+import QOU.Core.BringCycleCount
 
 /-!
 # Vanishing cycles of a stable graph feed the Φ period count
@@ -50,19 +51,12 @@ open QOU.MassTheory.BringMaximalDegeneration
 
 variable {V H : Type*} [Fintype V] [Fintype H] [DecidableEq V]
 
-/-- The number of vanishing cycles of a stable graph: its first Betti number, as a count. -/
-def cycleCount (Γ : StableGraph V H) : ℕ := Γ.b1.toNat
-
 /-- **One `G_m` loop per independent cycle of the dual graph.** -/
 noncomputable def graphPeriodSum (Γ : StableGraph V H) : ℂ :=
   ∑ _c : Fin (cycleCount Γ), gmPeriod
 
 theorem graphPeriodSum_eq (Γ : StableGraph V H) :
     graphPeriodSum Γ = vanishingPeriodSum (cycleCount Γ) := rfl
-
-theorem cycleCount_eq_four (Γ : StableGraph V H) (hT : Γ.IsTotallyDegenerate)
-    (hg : Γ.arithGenus = bringGenus) : cycleCount Γ = 4 := by
-  unfold cycleCount; rw [Γ.b1_eq_four hT hg]; rfl
 
 /-- **The graph feeds `vanishingPeriodSum` with `g = b₁(Γ) = g(Bring)`.** -/
 theorem graphPeriodSum_bring (Γ : StableGraph V H) (hT : Γ.IsTotallyDegenerate)

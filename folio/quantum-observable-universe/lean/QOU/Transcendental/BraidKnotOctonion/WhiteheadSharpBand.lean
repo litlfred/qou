@@ -50,6 +50,7 @@
 
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
+import QOU.Core.SharpBandPeaks
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
@@ -363,23 +364,10 @@ theorem log_whiteheadTerm_succ_sub {M k : ℕ} (hk : k < M) :
   push_cast at hlog
   linarith [hlog]
 
-/-- The peak index `k₀ = ⌊M/2⌋`. -/
-def whPeak (M : ℕ) : ℕ := M / 2
-
 theorem whOffset_peak_add (M j : ℕ) :
     whOffset M (whPeak M + j) = ((2 * (j : ℝ)) + (2 * (whPeak M : ℝ) + 1 - M))
       * (π / ((2 * M + 1 : ℕ) : ℝ)) / 2 := by
   unfold whOffset; push_cast; ring
-
-/-- `2k₀ + 1 − M ∈ {0, 1}`. -/
-theorem peak_parity (M : ℕ) :
-    0 ≤ 2 * (whPeak M : ℝ) + 1 - M ∧ 2 * (whPeak M : ℝ) + 1 - M ≤ 1 := by
-  unfold whPeak
-  have h1 : M ≤ 2 * (M / 2) + 1 := by omega
-  have h2 : 2 * (M / 2) ≤ M := by omega
-  have h1' : (M : ℝ) ≤ 2 * ((M / 2 : ℕ) : ℝ) + 1 := by exact_mod_cast h1
-  have h2' : 2 * ((M / 2 : ℕ) : ℝ) ≤ M := by exact_mod_cast h2
-  constructor <;> linarith
 
 /-- **Gaussian majorant on the right of the peak** (global, every `m`):
 `log S_{k₀+m} ≤ log S_{k₀} − κ_N h·m(m−1)`. -/
