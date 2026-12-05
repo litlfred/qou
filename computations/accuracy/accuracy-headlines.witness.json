@@ -22,6 +22,7 @@
     "beta_composite_lattice_median_err_pct": "60.487901511721369019",
     "beta_composite_median_err_pct": "166.77727094400000000",
     "beta_composite_n": 1009,
+    "beta_composite_pauli_pairing_median_err_pct": "59.042454000000000000",
     "binding_3d_mean_err_pct": "7.5973132698638597408",
     "binding_3d_median_err_pct": "5.7411918153080647536",
     "binding_3d_n_nuclides": 2542,

@@ -125,6 +125,7 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
         "watson-fcc-thomson-blob-coulomb",
         "alpha-em-two-loop-bloch-schwinger",

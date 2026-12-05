@@ -130,5 +130,11 @@ Effect on composite β⁻ (`score.py`, per_transition.json): the median goes 62.
 and the exothermic count goes 771 → 773. By band: A ≤ 56 33.8 → 36.2 %, 57–150 51.0 → 47.2 %, A > 150 190.8 → 172.9 %. The gain is small
 because the smooth base (≈ 1.6 MeV) and the shell scatter (rms ≈ 3 MeV) still dominate small Q values.
 
-Status: a reading, not wired. Per the owner's Conditional rule it improves compute and is physically faithful (T = 1, J = 0
-pairing), so it is a candidate Conditional row. That needs a paper conjecture and a Lean class first.
+Status: wired as a Conditional row (owner card 2026-12-05, "A: Yes, as a Conditional row"). Paper conjecture
+`conj:t1-interface-pairing` (`folio/quantum-observable-universe/observations/t1-interface-pairing.md`); Lean class
+`QOU.Nuclear.T1InterfacePairing.PairBonus`, no instance, with the β⁻ shifts +P / −P / 0 proved sorry-free (`qbeta_shift_*`).
+The row is computed in mpmath by `computations/pauli_ladder_conditional.py` (key `conditional_pair`, median 59.04 %,
+773/1009 exothermic) and shown in ACCURACY.md §3.4b beside the Pauli-ladder headline (62.2 %), which stays the headline.
+Production binding is unchanged; nothing is labelled Derived. The light band does not improve: A 17–56 median 38.8 % → 39.5 %
+in the producer's banding (A 17–56 needs about 2.12 MeV of pair bonus, so P is about 40 % short there); A 2–16 28.99 % → 25.55 %,
+57–150 50.97 % → 47.23 %, A ≥ 151 190.8 % → 172.9 %. (The band figures above from `score.py` use different band edges.)
