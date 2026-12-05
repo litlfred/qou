@@ -39,7 +39,7 @@ information about the zeros of `ζ`.
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.BostConnes
+namespace BostConnes
 
 open AddMonoidAlgebra
 
@@ -187,4 +187,4 @@ theorem gibbsMoment_mul (m : ℕ) :
 
 end Gibbs
 
-end QOU.MathlibExt.BostConnes
+end BostConnes

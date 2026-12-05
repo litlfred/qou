@@ -2,7 +2,7 @@ import QOU.BringsSurface.DegreeFiveForcing
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.Real.Irrational
+import Mathlib.Data.Rat.Lemmas
 
 /-!
 # Where the Fibonacci pentagon solution sits relative to the associator tower
@@ -79,17 +79,16 @@ theorem fib_rigid_powerSeries {K : Type*} [CommRing K] [IsDomain K] (h5 : (5 : K
     exact h5 (by linear_combination (2 * a + 1) * h2 - 4 * ha2)
   exact sub_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_right hne)
 
-/-- `x² = 5` has no rational solution. -/
+/-- `x² = 5` has no rational solution: `5` is not a square in `ℚ`, because a
+rational square has square numerator and denominator (`Rat.isSquare_iff`) and
+`5` is not a square in `ℕ` (`r ≤ 2`, then cases).  No real numbers are involved. -/
 theorem rat_sq_ne_five (x : ℚ) : x ^ 2 ≠ 5 := by
   intro hx
-  have hirr : Irrational (Real.sqrt 5) := by
-    have := Nat.Prime.irrational_sqrt (p := 5) (by decide)
-    simpa using this
-  apply hirr
-  refine ⟨|x|, ?_⟩
-  rw [Rat.cast_abs, ← Real.sqrt_sq_eq_abs]
-  congr 1
-  exact_mod_cast hx
+  have h5 : IsSquare (5 : ℚ) := ⟨x, by rw [← hx, sq]⟩
+  rw [Rat.isSquare_ofNat_iff] at h5
+  obtain ⟨r, hr⟩ := h5
+  have hr2 : r ≤ 2 := by nlinarith
+  interval_cases r <;> omega
 
 /-- The golden equation has no rational solution. -/
 theorem no_golden_rat (A : ℚ) : A ^ 2 + A ≠ 1 := by
