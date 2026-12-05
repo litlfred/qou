@@ -20,7 +20,7 @@ stay in the Transcendental file.
 set_option autoImplicit false
 
 open TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 variable {X : Type} [TopologicalSpace X]
 
@@ -91,4 +91,4 @@ theorem mem_A_or_B (hcov : U v ≤ A ⊔ B) {t : X} (ht : t ∈ U v) : t ∈ A �
   have h2 : t ∈ (A : Set X) ∪ B := by rw [← Opens.coe_sup]; exact this
   exact h2
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech
