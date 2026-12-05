@@ -41,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 namespace Polygon
 
 /-- The polygon whose vertices are `Q.param (σ k)`. -/
-noncomputable def sampled (Q : Polygon E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → ℝ) :
-    Polygon E where
+noncomputable def sampled (Q : Polygon ℝ E) {m : ℕ} (hm : 2 ≤ m) (σ : Fin (m + 1) → ℝ) :
+    Polygon ℝ E where
   n := m
   two_le := hm
   v k := Q.param (σ k)
@@ -52,7 +52,7 @@ def snext {m : ℕ} (σ : Fin (m + 1) → ℝ) (k : Fin (m + 1)) : ℝ :=
   σ (finRotate (m + 1) k) + if k = Fin.last m then 1 else 0
 
 /-- The sampling hypotheses. -/
-structure IsSample (Q : Polygon E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop where
+structure IsSample (Q : Polygon ℝ E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ : ℝ) : Prop where
   mono : StrictMono σ
   nonneg : 0 ≤ σ 0
   lt_one : σ (Fin.last m) < 1
@@ -62,7 +62,7 @@ structure IsSample (Q : Polygon E) {m : ℕ} (σ : Fin (m + 1) → ℝ) (γ Γ :
 
 namespace IsSample
 
-variable {Q : Polygon E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
+variable {Q : Polygon ℝ E} {m : ℕ} {σ : Fin (m + 1) → ℝ} {γ Γ : ℝ} (hS : Q.IsSample σ γ Γ)
 include hS
 
 lemma zero_eq : σ 0 = 0 := by

@@ -42,13 +42,13 @@ open Polygon
 local notation "E3" => Fin 3 → ℝ
 
 /-- The first component: a triangle in the plane `x₂ = 0`. -/
-def hopfP : Polygon E3 where
+def hopfP : Polygon ℝ E3 where
   n := 2
   two_le := le_rfl
   v := ![![0, 0, 0], ![4, 0, 0], ![0, 4, 0]]
 
 /-- The second component: a triangle threading `hopfP` once. -/
-def hopfQ : Polygon E3 where
+def hopfQ : Polygon ℝ E3 where
   n := 2
   two_le := le_rfl
   v := ![![1, 1, -2], ![1, 1, 2], ![-3, -1, 1]]
@@ -167,7 +167,7 @@ theorem hopf_disjoint : Disjoint hopfP.carrier hopfQ.carrier := by
     simp [hopfP, hopfQ, Polygon.next] at a0 a1 a2 b0 b1 b2 <;> linarith
 
 /-- **The polygonal Hopf link**: components `hopfP` and `hopfQ`. -/
-def hopfLink : PolygonalLink E3 where
+def hopfLink : PolygonalLink ℝ E3 where
   k := 2
   comp := ![hopfP, hopfQ]
   simple := by

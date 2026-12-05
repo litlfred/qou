@@ -289,7 +289,7 @@ theorem deltaPushProvider_PL (a b c : E) : DeltaPushProvider HasPLTrack a b c :=
   exact pushData_of_polyBody φ r hr ha hb hc hA hB hR
 
 /-- **A Δ-move is a PL ambient isotopy.** -/
-theorem plAmbientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k)
+theorem plAmbientIsotopic_of_delta (L L' : PolygonalLink ℝ E) (e : Fin L.k ≃ Fin L'.k)
     (m : Fin L.k) (c : E) (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).subdivideLast c)
     (htri : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
@@ -297,7 +297,7 @@ theorem plAmbientIsotopic_of_delta (L L' : PolygonalLink E) (e : Fin L.k ≃ Fin
   exists_ambientIsotopy_of_delta HasPLTrack L L' e m c hother hm htri (deltaPushProvider_PL _ _ c)
 
 /-- **Every move is a PL ambient isotopy.** -/
-theorem Move.plAmbientIsotopic {L L' : PolygonalLink E} (h : Move L L') :
+theorem Move.plAmbientIsotopic {L L' : PolygonalLink ℝ E} (h : Move L L') :
     PLAmbientIsotopic L L' := by
   cases h with
   | relabel e r h =>
@@ -308,7 +308,7 @@ theorem Move.plAmbientIsotopic {L L' : PolygonalLink E} (h : Move L L') :
   | delta e m c hother hm htri => exact plAmbientIsotopic_of_delta L L' e m c hother hm htri
 
 /-- **Δ-equivalent polygonal links are PL ambient isotopic** (finite dimension). -/
-theorem DeltaEquiv.plAmbientIsotopic {L L' : PolygonalLink E} (h : DeltaEquiv L L') :
+theorem DeltaEquiv.plAmbientIsotopic {L L' : PolygonalLink ℝ E} (h : DeltaEquiv L L') :
     PLAmbientIsotopic L L' := by
   induction h with
   | rel _ _ h => exact h.plAmbientIsotopic
