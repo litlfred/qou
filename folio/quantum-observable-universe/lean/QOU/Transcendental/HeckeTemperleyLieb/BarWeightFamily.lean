@@ -80,11 +80,11 @@ theorem bar_weight_bar_eq_one_sub {q : ℝ} (hq : 0 < q) (k : ℝ) :
     wbar q k = 1 - w q k := by
   have h1 : (0 : ℝ) < q ^ k := Real.rpow_pos_of_pos hq k
   have h2 : (0 : ℝ) < q ^ (-k) := Real.rpow_pos_of_pos hq (-k)
-  have hinv : q ^ (-k) = (q ^ k)⁻¹ := Real.rpow_neg hq.le k
-  have hs : q ^ k + (q ^ k)⁻¹ ≠ 0 := by rw [← hinv]; positivity
-  have := QOU.Core.BarWeightAlgebra.weightBar_eq_one_sub hs
-  simpa only [w, wbar, QOU.Core.BarWeightAlgebra.weight,
-    QOU.Core.BarWeightAlgebra.weightBar, hinv] using this
+  have hs0 : q ^ k + q ^ (-k) ≠ 0 := by positivity
+  have hs : (q ^ k + q ^ (-k)) * (q ^ k + q ^ (-k))⁻¹ = 1 := mul_inv_cancel₀ hs0
+  have := QOU.Core.BarWeightAlgebra.weightBar_eq_one_sub (X := q ^ k) (Y := q ^ (-k)) hs
+  simp only [w, wbar, div_eq_mul_inv]
+  exact this
 
 /-- `w_0 = 1/2`: the corpus's averaging rule is the undeformed member. -/
 theorem weight_zero : ∀ q : ℝ, 0 < q → w q 0 = 1 / 2 := by
