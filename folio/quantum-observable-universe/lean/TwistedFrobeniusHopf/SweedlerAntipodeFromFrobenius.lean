@@ -61,6 +61,25 @@ theorem antipode_eq_frobenius : antipode k = frobAntipode k := by
   simp only [basisSet, Set.mem_insert_iff, Set.mem_singleton_iff] at ha
   rcases ha with rfl | rfl | rfl | rfl <;>
     simp [frobAntipode, frob_one, frob_G, frob_X, frob_GX, G_mul_G, X_mul_X, X_mul_G,
-      G_mul_GX, X_mul_GX, GX_mul_G, GX_mul_X, GX_mul_GX, antipode_mul, mul_assoc]
+      G_mul_GX, antipode_mul, mul_assoc]
+
+/-- **`S² = Ad(G)`, not the identity.**  `S²(a) = G a G` for every `a`; in particular
+`S²(X) = −X`.  So `H₄` violates antipode axiom 5 of `def:frobenius-hopf-aether` (`S ∘ S = id`),
+as every q-deformed finite Hopf algebra does (Radford: `S⁴` is conjugation by the modular
+elements). -/
+theorem antipode_sq_eq_conj (a : Sweedler k) :
+    antipode k (antipode k a) = G k * a * G k := by
+  have h : (antipode k ∘ₗ antipode k) =
+      (LinearMap.mulLeft k (G k) ∘ₗ LinearMap.mulRight k (G k)) := by
+    apply LinearMap.ext_on (span_basisSet k)
+    intro a ha
+    simp only [basisSet, Set.mem_insert_iff, Set.mem_singleton_iff] at ha
+    rcases ha with rfl | rfl | rfl | rfl <;>
+      simp [G_mul_G, X_mul_G, G_mul_GX, GX_mul_G, antipode_mul, mul_assoc]
+  have := LinearMap.congr_fun h a
+  simpa [mul_assoc] using this
+
+theorem antipode_sq_X : antipode k (antipode k (X k)) = -X k := by
+  rw [antipode_sq_eq_conj, GX_mul_G]
 
 end QOU.LiftingDescent.Sweedler
