@@ -59,6 +59,26 @@ jets). The remaining factor is ≈ 2.04, close to 2. That proximity is recorded,
 of 2 because it nearly matches would be choosing by the miss. A derivation must name which of the three
 places changes, and why, before any number is compared.
 
+## 4a. Two of the three places are already fixed by proved corpus results
+
+* **`P(1)` is not a count we choose.** `ε_flavour(V³) = (q² − 1)P/(q⁴(q² + 1)³)` is a theorem
+  (`QOU.QBeta.FlavourWeightSplit.epsFlavour_V3_eq`), computed from the weight-space traces of the γγ base
+  `V³`. `P(1) = −3` is its value, not an input.
+* **The `[2]³` normalisation is forced.** The same file explains why. Convention D's Markov trace is the
+  quantum trace `Tr(K^{⊗3}·)/[2]³`, and `[2]³` is what makes the whole-space trace equal `z_D`. The only
+  other normalisation on record, dividing each weight space by its own dimension (equivalently by its
+  `q`-dimension `3q^{±1}`), gives **zero** (`normalised_split_V3_eq_zero`). So there is no admissible
+  alternative normalisation to try, and none was computed here.
+
+That leaves the third place only: the residue `g(1)` of the unit (a U-1 change, Carl's tap), or the
+reading step itself, `Q_β = |ε_flavour(V³)|·E₀` (owner ruling D1 = A, 2026-11-20, conditional on C1–C3).
+This step identifies `ε_flavour` with the decay amplitude; it is a ruling and not a theorem
+(`FlavourWeightSplit`, "What is NOT claimed"). The other reading on record, the 9-strand KMS release
+(`docs/audits/2026-12-02-nine-strand-qbeta-amplitude.md`), does not share this classical value: its
+`Q_β/m_e = 2Λ L(q)/m_e` has its own scale question (C9-Λ). So the β-decay gap is a question about the
+**reading** (D1/C1–C3) or the **unit residue**. It is not a question about the tower, the U-1 refinement,
+the count `P(1)` or the normalisation.
+
 ## 4b. "The tower is q's" is forced, and so is the `q ↦ −q` breaking
 
 `QOU/Nuclear/TowerGeneratorUniqueness.lean` (sorry-free, any commutative ring). A jet tower in a step
@@ -78,8 +98,8 @@ content edit is proposed; this note records the scope.
 
 ## 5. Next leads
 
-* Count check, structural only: is `P(1) = −3` the full flavour-split count of the convention-D `ε` on
-  the nucleon, or does the `d → u` flip have a second channel that the scored `ε` leaves out (spin or
-  colour multiplicity at `q = 1`)? This needs preregistration before any scoring.
-* Normalisation check: does `ε` use `[2]³` where the decay channel's state has a different strand count
-  (the nucleon word versus the 9-strand amplitude, `docs/audits/2026-12-02-nine-strand-qbeta-amplitude.md`)?
+* Count and normalisation: closed by §4a (both fixed by proved results).
+* Reading step: test C1–C3 (`QOU.QBeta.DecayConjectures`) for a structural reason that `Q_β` is read
+  through the electron's unit at all. Front G (PR 11622) found that the sector-resolved reading makes E₀
+  the unit of that channel, which is a different unit from the mass channel's. That belongs to M6 and front
+  G; M4 will not duplicate it.
