@@ -107,3 +107,19 @@ Lean: `QOU/Nuclear/StrongVolumeDeficitAssertions.lean` (lean-direct exit 0, no `
 | 3 one port | `BondUsesOneFundamentalPort` (W6) | `BondFundamentalPortConjecture.lean` | Conditional, no instance |
 
 `junction_mul_eq_oct_mul` proves that routes 1 and 2 cannot both hold unless their extra terms agree on every cluster, so at most one is right. No measured value appears in any statement; the fitted 0.747 MeV stays in the probe. Each weight is to be derived from the corpus before it is compared with that constant. Downstream if an instance is later proved: the binding row and every row using the three-strand cap are re-scored; exposition gains one remark per route; no existing proof changes.
+
+## 8. Route 3 (one fundamental port per bond, W6), blind derivation: Open, with the distinguishing region proved
+
+**Result: Open (no derivation of the port count), plus a Derived comparison.** The number of
+density-web ports one bond draws is not fixed by anything in the corpus, and I did not find an
+invariant that fixes it. What is proved, unconditionally and without choosing between the rules
+(`QOU.Nuclear.PortCapOneVsTwoDistinguish`, lean-direct exit 0, axioms propext, Classical.choice,
+Quot.sound):
+- for `0 < d ≤ 3` the W6 share equals the production share, so every alpha-quartet clique and every
+  nucleus with at most 3 contacts per nucleon (`A ≤ 4`) is unchanged by W6;
+- for `d > 3` the W6 share is strictly larger.
+
+So the two rules are told apart only by nucleons with 4 or more contacts. The open question is whether
+a nucleon's binding budget is 3 (it saturates against the 3 partners of its quartet, the Wigner
+reading, which the production cap implements) or 6 (all density-web ports). No measured value was used,
+and choosing by which fits AME2020 would be selection against the target.
