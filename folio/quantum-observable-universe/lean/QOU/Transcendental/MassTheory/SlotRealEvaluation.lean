@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.InfiniteSum
-import QOU.Transcendental.MassTheory.SlotCoeffBounds
+import QOU.Core.SlotCoeffBounds
 import QOU.Core.CutLimit
 
 /-!
