@@ -24,19 +24,39 @@ namespace QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 
 open Matrix
 
-variable {R : Type*} [Field R]
+section Defs
+
+/-! The matrices are defined over any commutative ring, with `q⁻¹` read as `Ring.inverse q`
+(over a field this is `q⁻¹`, by the simp lemma `Ring.inverse_eq_inv'`). The theorems below
+are stated over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- `σ₁` on the `(2,1)` weight space. -/
-def A₁ (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, 0, 1; 0, 1, q - q⁻¹]
+noncomputable def A₁ (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![q, 0, 0; 0, 0, 1; 0, 1, q - Ring.inverse q]
 /-- `σ₂` on the `(2,1)` weight space. -/
-def A₂ (q : R) : Matrix (Fin 3) (Fin 3) R := !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
+noncomputable def A₂ (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![0, 1, 0; 1, q - Ring.inverse q, 0; 0, 0, q]
 /-- `σ₁` on the `(1,2)` weight space. -/
-def B₁ (q : R) : Matrix (Fin 3) (Fin 3) R := !![0, 1, 0; 1, q - q⁻¹, 0; 0, 0, q]
+noncomputable def B₁ (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![0, 1, 0; 1, q - Ring.inverse q, 0; 0, 0, q]
 /-- `σ₂` on the `(1,2)` weight space. -/
-def B₂ (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, 0, 1; 0, 1, q - q⁻¹]
+noncomputable def B₂ (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![q, 0, 0; 0, 0, 1; 0, 1, q - Ring.inverse q]
 
 /-- The intertwiner. -/
-def P (q : R) : Matrix (Fin 3) (Fin 3) R := !![q⁻¹ ^ 2, q⁻¹, 0; q⁻¹, 0, q⁻¹; 0, q⁻¹, 1]
+noncomputable def P (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![Ring.inverse q ^ 2, Ring.inverse q, 0; Ring.inverse q, 0, Ring.inverse q; 0, Ring.inverse q, 1]
+
+/-- A braid word in `σ₁, σ₂` (`true` = `σ₁`), evaluated on a pair of matrices. -/
+def word (X Y : Matrix (Fin 3) (Fin 3) R) : List Bool → Matrix (Fin 3) (Fin 3) R
+  | [] => 1
+  | b :: w => (if b then X else Y) * word X Y w
+
+end Defs
+
+variable {R : Type*} [Field R]
 
 theorem intertwine₁ (q : R) (hq : q ≠ 0) : P q * A₁ q = B₁ q * P q := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -48,11 +68,6 @@ theorem intertwine₂ (q : R) (hq : q ≠ 0) : P q * A₂ q = B₂ q * P q := by
 
 theorem det_P (q : R) (hq : q ≠ 0) : (P q).det = -(q ^ 2 + 1) / q ^ 4 := by
   simp [P, Matrix.det_fin_three]; field_simp; ring
-
-/-- A braid word in `σ₁, σ₂` (`true` = `σ₁`), evaluated on a pair of matrices. -/
-def word (X Y : Matrix (Fin 3) (Fin 3) R) : List Bool → Matrix (Fin 3) (Fin 3) R
-  | [] => 1
-  | b :: w => (if b then X else Y) * word X Y w
 
 theorem intertwine_word (q : R) (hq : q ≠ 0) (w : List Bool) :
     P q * word (A₁ q) (A₂ q) w = word (B₁ q) (B₂ q) w * P q := by

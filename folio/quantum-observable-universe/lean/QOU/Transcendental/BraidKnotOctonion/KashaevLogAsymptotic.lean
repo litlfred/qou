@@ -29,7 +29,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The peak term is positive — it is at least `N²`. -/
 theorem kashaevProd_argmax_pos {N : ℕ} (hN : 6 ≤ N) :

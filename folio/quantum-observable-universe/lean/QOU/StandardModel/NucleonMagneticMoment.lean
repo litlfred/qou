@@ -13,6 +13,8 @@ through a depletion factor `d` (on the corpus row, `d = [3]_q/[2]_q²`):
 
 This file proves the algebra that is independent of any representation:
 
+Over a commutative ring in which `6` is a unit (`x / y` read as `x * Ring.inverse y`):
+
 * `ratio_eq` : `μ_p / μ_n = (1 + 3G)/(1 − 3G)` at `S = 1`;
 * `ratio_classical` : `G = 5/3` gives `−3/2`;
 * `G_of_ratio` : the ratio determines `G` (the Möbius map is injective);
@@ -30,75 +32,96 @@ which has no instance.
 
 namespace QOU.StandardModel.NucleonMagneticMoment
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Constituent proton moment at spin sum `S` and spin-isospin element `G`. -/
-def muP (S G : R) : R := S / 6 + G / 2
+private theorem inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
+  Ring.inverse_unit (⟨a, b, h, by rw [mul_comm]; exact h⟩ : Rˣ)
+
+/-- Constituent proton moment at spin sum `S` and spin-isospin element `G`
+(`x / n` read as `x * Ring.inverse n`, the quotient over a field). -/
+noncomputable def muP (S G : R) : R := S * Ring.inverse 6 + G * Ring.inverse 2
 
 /-- Constituent neutron moment: isospin flip of the same state. -/
-def muN (S G : R) : R := S / 6 - G / 2
+noncomputable def muN (S G : R) : R := S * Ring.inverse 6 - G * Ring.inverse 2
 
 /-- Axial coupling through the depletion factor `d`. -/
 def gA (d G : R) : R := G * d
 
 /-- The magnetic ratio as a function of `G` at spin sum `S = 1`. -/
-def ratioOf (G : R) : R := (1 + 3 * G) / (1 - 3 * G)
+noncomputable def ratioOf (G : R) : R := (1 + 3 * G) * Ring.inverse (1 - 3 * G)
 
-variable [CharZero R]
+/-! The rational coefficients need `6` to be a unit (over a field: characteristic not `2, 3`;
+the original statements assumed characteristic zero). -/
 
-theorem ratio_eq (G : R) (h : 1 - 3 * G ≠ 0) :
-    muP (1 : R) G / muN (1 : R) G = ratioOf G := by
-  unfold muP muN ratioOf
-  have h6 : (1 : R) / 6 - G / 2 = (1 - 3 * G) / 6 := by ring
-  have h6' : (1 : R) / 6 + G / 2 = (1 + 3 * G) / 6 := by ring
-  rw [h6, h6']
-  field_simp
+theorem two_three_mul_inverse (h6 : IsUnit (6 : R)) :
+    (2 : R) * Ring.inverse 2 = 1 ∧ (3 : R) * Ring.inverse 3 = 1 ∧ (6 : R) * Ring.inverse 6 = 1 := by
+  have h23 : IsUnit ((2 : R) * 3) := by rwa [show (2 : R) * 3 = 6 by norm_num]
+  exact ⟨Ring.mul_inverse_cancel _ (isUnit_of_mul_isUnit_left h23),
+    Ring.mul_inverse_cancel _ (isUnit_of_mul_isUnit_right h23), Ring.mul_inverse_cancel _ h6⟩
 
-theorem ratio_classical : ratioOf (5 / 3 : R) = -3 / 2 := by
+theorem ratio_eq (G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * G)) :
+    muP (1 : R) G * Ring.inverse (muN (1 : R) G) = ratioOf G := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have eu := Ring.mul_inverse_cancel _ h
+  have hi : Ring.inverse (muN (1 : R) G) = 6 * Ring.inverse (1 - 3 * G) := by
+    apply inverse_eq_of_mul_eq_one
+    unfold muN
+    linear_combination Ring.inverse (1 - 3 * G) * e6 - 3 * G * Ring.inverse (1 - 3 * G) * e2 + eu
+  rw [hi]
+  unfold muP ratioOf
+  linear_combination Ring.inverse (1 - 3 * G) * e6 + 3 * G * Ring.inverse (1 - 3 * G) * e2
+
+theorem ratio_classical (h6 : IsUnit (6 : R)) :
+    ratioOf (5 * Ring.inverse 3 : R) = -3 * Ring.inverse 2 := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have hi : Ring.inverse (1 - 3 * (5 * Ring.inverse 3) : R) = -Ring.inverse 2 ^ 2 := by
+    apply inverse_eq_of_mul_eq_one
+    linear_combination 5 * Ring.inverse (2 : R) ^ 2 * e3 + (2 * Ring.inverse (2 : R) + 1) * e2
   unfold ratioOf
-  norm_num
+  rw [hi]
+  linear_combination -5 * Ring.inverse (2 : R) ^ 2 * e3 - 3 * Ring.inverse (2 : R) * e2
 
-/-- The ratio determines `G`: `G = (r − 1)/(3(r + 1))`. -/
-theorem G_of_ratio (G : R) (h : 1 - 3 * G ≠ 0) (hr : ratioOf G + 1 ≠ 0) :
-    G = (ratioOf G - 1) / (3 * (ratioOf G + 1)) := by
-  unfold ratioOf at hr ⊢
-  have hsum : (1 + 3 * G) / (1 - 3 * G) + 1 = 2 / (1 - 3 * G) := by
-    field_simp; ring
-  have hdiff : (1 + 3 * G) / (1 - 3 * G) - 1 = 6 * G / (1 - 3 * G) := by
-    field_simp; ring
-  rw [hsum, hdiff]
-  rw [eq_div_iff (mul_ne_zero three_ne_zero (div_ne_zero two_ne_zero h))]
-  field_simp
-  ring
+/-- The ratio determines `G`: `G = (r − 1)/(3(r + 1))`. Over a field the old hypothesis
+`r + 1 ≠ 0` is automatic (`r + 1 = 2/(1 − 3G)`), so it is dropped. -/
+theorem G_of_ratio (G : R) (h6 : IsUnit (6 : R)) (h : IsUnit (1 - 3 * G)) :
+    G = (ratioOf G - 1) * Ring.inverse (3 * (ratioOf G + 1)) := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have eu := Ring.mul_inverse_cancel _ h
+  have hi : Ring.inverse (3 * (ratioOf G + 1)) = (1 - 3 * G) * Ring.inverse 6 := by
+    apply inverse_eq_of_mul_eq_one
+    unfold ratioOf
+    linear_combination e6 + 3 * Ring.inverse (6 : R) * (1 + 3 * G) * eu
+  rw [hi]
+  unfold ratioOf
+  linear_combination -G * e6 - Ring.inverse (6 : R) * (1 + 3 * G) * eu
 
 /-- One `G` closes both a ratio target `r` and an axial target `a` iff the targets
 satisfy `a = d · (r − 1)/(3(r + 1))`. -/
-theorem both_close_iff (d r a : R) (hr : r + 1 ≠ 0) :
-    (∃ G : R, 1 - 3 * G ≠ 0 ∧ ratioOf G = r ∧ gA d G = a) ↔
-      a = d * ((r - 1) / (3 * (r + 1))) := by
+theorem both_close_iff (d r a : R) (h6 : IsUnit (6 : R)) (hr : IsUnit (r + 1)) :
+    (∃ G : R, IsUnit (1 - 3 * G) ∧ ratioOf G = r ∧ gA d G = a) ↔
+      a = d * ((r - 1) * Ring.inverse (3 * (r + 1))) := by
+  obtain ⟨e2, e3, e6⟩ := two_three_mul_inverse h6
+  have ev := Ring.mul_inverse_cancel _ hr
   constructor
   · rintro ⟨G, hG, hrat, hax⟩
-    have hrG : ratioOf G + 1 ≠ 0 := by rw [hrat]; exact hr
-    have key := G_of_ratio G hG hrG
+    have key := G_of_ratio G h6 hG
     rw [hrat] at key
     rw [← hax]; unfold gA; rw [key]; ring
   · intro ha
-    have hden : 1 - 3 * ((r - 1) / (3 * (r + 1))) = 2 / (r + 1) := by
-      field_simp; ring
-    refine ⟨(r - 1) / (3 * (r + 1)), ?_, ?_, ?_⟩
-    · rw [hden]; exact div_ne_zero two_ne_zero hr
+    have hmul : (1 - 3 * ((r - 1) * Ring.inverse (3 * (r + 1)))) * ((r + 1) * Ring.inverse 2) = 1 := by
+      rw [Ring.mul_inverse_rev]
+      linear_combination e2 - (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 - (r - 1) * Ring.inverse (2 : R) * ev
+    refine ⟨(r - 1) * Ring.inverse (3 * (r + 1)), isUnit_of_mul_eq_one _ _ hmul, ?_, ?_⟩
     · unfold ratioOf
-      have hnum : 1 + 3 * ((r - 1) / (3 * (r + 1))) = 2 * r / (r + 1) := by
-        field_simp; ring
-      rw [hden, hnum]
-      field_simp
+      rw [inverse_eq_of_mul_eq_one hmul, Ring.mul_inverse_rev]
+      linear_combination r * e2 + (r - 1) * Ring.inverse (2 : R) * ((r + 1) * Ring.inverse (r + 1)) * e3 + (r - 1) * Ring.inverse (2 : R) * ev
     · unfold gA; rw [ha]; ring
 
 /-- **Conjecture (open, no instance).** The magnetic and axial channels read one
 spin-isospin matrix element: there is a rank-(1,1) q-tensor operator whose spin-up
 nucleon element `G` gives `μ_p = 1/6 + G/2`, `μ_n = 1/6 − G/2` and `g_A = G · d`.
 The fields are hypotheses about given values; none is a conclusion of this file. -/
-class SharedSpinIsospinElement (R : Type*) [Field R] where
+class SharedSpinIsospinElement (R : Type*) [CommRing R] where
   /-- Depletion factor of the axial channel. -/
   d : R
   /-- The spin-isospin element read by the magnetic operator. -/
@@ -116,16 +139,17 @@ class SharedSpinIsospinElement (R : Type*) [Field R] where
   g_A_eq : g_A = gA d G_ax
   /-- The shared-element hypothesis (SU(6)-type; the content of the conjecture). -/
   shared : G_mag = G_ax
-  nondeg : 1 - 3 * G_mag ≠ 0
+  nondeg : IsUnit (1 - 3 * G_mag)
 
-/-- Under the conjecture, the magnetic ratio fixes the axial coupling. -/
-theorem gA_of_ratio [c : SharedSpinIsospinElement R]
-    (hr : c.mu_p / c.mu_n + 1 ≠ 0) :
-    c.g_A = c.d * ((c.mu_p / c.mu_n - 1) / (3 * (c.mu_p / c.mu_n + 1))) := by
-  have hrat : c.mu_p / c.mu_n = ratioOf c.G_mag := by
-    rw [c.mu_p_eq, c.mu_n_eq]; exact ratio_eq _ c.nondeg
-  rw [hrat] at hr ⊢
-  have key := G_of_ratio c.G_mag c.nondeg hr
+/-- Under the conjecture, the magnetic ratio fixes the axial coupling. (Over a field the old
+hypothesis `μ_p/μ_n + 1 ≠ 0` is automatic and is dropped.) -/
+theorem gA_of_ratio [c : SharedSpinIsospinElement R] (h6 : IsUnit (6 : R)) :
+    c.g_A = c.d * ((c.mu_p * Ring.inverse c.mu_n - 1) *
+      Ring.inverse (3 * (c.mu_p * Ring.inverse c.mu_n + 1))) := by
+  have hrat : c.mu_p * Ring.inverse c.mu_n = ratioOf c.G_mag := by
+    rw [c.mu_p_eq, c.mu_n_eq]; exact ratio_eq _ h6 c.nondeg
+  rw [hrat]
+  have key := G_of_ratio c.G_mag h6 c.nondeg
   rw [c.g_A_eq, ← c.shared, ← key]
   unfold gA; ring
 

@@ -21,7 +21,9 @@ This file proves both facts with no analysis, over `ℚ`, in the formal power se
 The exponential generating function of `d(n, ·)` is `e^t (1 − e^t)^n`, which lies in the ideal
 `(t^n)`: this is the Newton filtration made literal, and it gives `d_eq_zero_of_lt`. Summing
 the geometric series `Σ 2^{−n−1} e^t (1 − e^t)^n` modulo `t^{m+1}` gives `e^t/(1 + e^t)`, whose
-coefficients are Bernoulli numbers: `hasse_value` says
+coefficients are Bernoulli numbers. No factorial is inverted: coefficient
+identities are stated in the factorial-multiplied form `m! · coeff m f = …`, so the file is the
+formal-series (pre-archimedean) layer of the divided-power programme: `hasse_value` says
 `H(m) = (1 − 2^{m+1}) · (−B'_{m+1}/(m+1))`, with Mathlib's `bernoulli'`.
 
 Mathlib's `riemannZeta_neg_nat_eq_bernoulli'` turns this into `(1 − 2^{1+m}) ζ(−m) = H(m)`;
@@ -34,7 +36,7 @@ negative integers via Euler's transformation of series*, Proc. AMS 120 (1994) 42
 Sorry-free and axiom-free.
 -/
 
-namespace QOU.Infra.HasseNewton
+namespace HasseNewton
 
 open PowerSeries Finset Nat
 
@@ -47,6 +49,8 @@ def H (m : ℕ) : ℚ := ∑ n ∈ range (m + 1), (1 / 2 : ℚ) ^ (n + 1) * d n 
 
 local notation "E" => exp ℚ
 
+local notation "P" => bernoulli'PowerSeries ℚ
+
 /-- `e^t (1 − e^t)^n` expanded by the binomial theorem. -/
 theorem E_mul_one_sub_E_pow (n : ℕ) :
     E * (1 - E) ^ n = ∑ k ∈ range (n + 1), C ((-1) ^ k * (n.choose k : ℚ)) * E ^ (k + 1) := by
@@ -57,15 +61,16 @@ theorem E_mul_one_sub_E_pow (n : ℕ) :
     pow_succ]
   ring
 
-/-- **The exponential generating function of the Hasse differences**:
-`coeff m (e^t (1 − e^t)^n) = d(n, m)/m!`. -/
-theorem coeff_E_mul_one_sub_E_pow (n m : ℕ) :
-    coeff m (E * (1 - E) ^ n) = d n m / (m ! : ℚ) := by
-  rw [E_mul_one_sub_E_pow, map_sum, d, sum_div]
+/-- **The exponential generating function of the Hasse differences**, in the factorial-multiplied
+form (no factorial is inverted): `m! · coeff m (e^t (1 − e^t)^n) = d(n, m)`. -/
+theorem factorial_mul_coeff_E_mul_one_sub_E_pow (n m : ℕ) :
+    (m ! : ℚ) * coeff m (E * (1 - E) ^ n) = d n m := by
+  have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
+  rw [E_mul_one_sub_E_pow, map_sum, mul_sum, d]
   refine sum_congr rfl fun k _ => ?_
   rw [coeff_C_mul, exp_pow_eq_rescale_exp, coeff_rescale, coeff_exp]
   simp only [Nat.cast_add, Nat.cast_one, Algebra.algebraMap_self, RingHom.id_apply, one_div]
-  ring
+  linear_combination ((-1) ^ k * (n.choose k : ℚ) * ((k : ℚ) + 1) ^ m) * mul_inv_cancel₀ hm
 
 /-- `e^t (1 − e^t)^n` lies in the ideal `(t^n)`. -/
 theorem X_pow_dvd (n : ℕ) : (X : ℚ⟦X⟧) ^ n ∣ E * (1 - E) ^ n := by
@@ -77,9 +82,7 @@ theorem X_pow_dvd (n : ℕ) : (X : ℚ⟦X⟧) ^ n ∣ E * (1 - E) ^ n := by
 polynomial of degree `m` vanishes). -/
 theorem d_eq_zero_of_lt {n m : ℕ} (h : m < n) : d n m = 0 := by
   have := (X_pow_dvd_iff.1 (X_pow_dvd n)) m h
-  rw [coeff_E_mul_one_sub_E_pow] at this
-  have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
-  exact (div_eq_zero_iff.1 this).resolve_right hm
+  rw [← factorial_mul_coeff_E_mul_one_sub_E_pow, this, mul_zero]
 
 /-- The ratio `r = (1 − e^t)/2` of the Hasse geometric series. -/
 noncomputable def r : ℚ⟦X⟧ := C (1 / 2 : ℚ) * (1 - E)
@@ -88,15 +91,17 @@ noncomputable def r : ℚ⟦X⟧ := C (1 / 2 : ℚ) * (1 - E)
 `S_N = Σ_{n ≤ N} 2^{−n−1} e^t (1 − e^t)^n = (1/2) e^t Σ_{n ≤ N} r^n`. -/
 noncomputable def S (N : ℕ) : ℚ⟦X⟧ := ∑ n ∈ range (N + 1), C (1 / 2 : ℚ) * E * r ^ n
 
-theorem coeff_S (N m : ℕ) :
-    coeff m (S N) = (∑ n ∈ range (N + 1), (1 / 2 : ℚ) ^ (n + 1) * d n m) / (m ! : ℚ) := by
-  rw [S, map_sum, sum_div]
+/-- The coefficients of the partial sums, factorial-multiplied:
+`m! · coeff m S_N = Σ_{n ≤ N} 2^{−n−1} d(n, m)`. -/
+theorem factorial_mul_coeff_S (N m : ℕ) :
+    (m ! : ℚ) * coeff m (S N) = ∑ n ∈ range (N + 1), (1 / 2 : ℚ) ^ (n + 1) * d n m := by
+  rw [S, map_sum, mul_sum]
   refine sum_congr rfl fun n _ => ?_
   have : C (1 / 2 : ℚ) * E * r ^ n = C ((1 / 2 : ℚ) ^ (n + 1)) * (E * (1 - E) ^ n) := by
     simp only [r, mul_pow, ← map_pow]
     rw [pow_succ, map_mul]
     ring
-  rw [this, coeff_C_mul, coeff_E_mul_one_sub_E_pow]
+  rw [this, coeff_C_mul, ← factorial_mul_coeff_E_mul_one_sub_E_pow]
   ring
 
 /-- **Telescoping**: `(1 + e^t) S_N = e^t (1 − r^{N+1})`. -/
@@ -111,13 +116,12 @@ theorem one_add_E_mul_S (N : ℕ) : (1 + E) * S N = E * (1 - r ^ (N + 1)) := by
   rw [← h1]
   ring
 
-/-- The target exponential generating function
-`G = Σ_m (1 − 2^{m+1}) (−B'_{m+1}/(m+1)) t^m/m!`. -/
+/-- The target values `(1 − 2^{m+1}) (−B'_{m+1}/(m+1))`. -/
 noncomputable def target (m : ℕ) : ℚ := (1 - 2 ^ (m + 1)) * (-bernoulli' (m + 1) / (m + 1))
 
-noncomputable def G : ℚ⟦X⟧ := mk fun m => target m / (m ! : ℚ)
-
-local notation "P" => bernoulli'PowerSeries ℚ
+/-- The Hasse generating function, defined without inverting a factorial as the quotient of
+`P(2t) − P(t)` (`P` Mathlib's `bernoulli'PowerSeries`, constant term `0`) by `t`. -/
+noncomputable def G : ℚ⟦X⟧ := mk fun m => coeff (m + 1) (rescale (2 : ℚ) P - P)
 
 theorem X_mul_G : X * G = rescale (2 : ℚ) P - P := by
   ext n
@@ -125,14 +129,18 @@ theorem X_mul_G : X * G = rescale (2 : ℚ) P - P := by
   | zero =>
     simp only [coeff_zero_X_mul, map_sub, coeff_rescale, pow_zero, one_mul, sub_self]
   | succ m =>
-    rw [coeff_succ_X_mul, G, coeff_mk, map_sub, coeff_rescale, bernoulli'PowerSeries, coeff_mk,
-      target]
-    simp only [Algebra.algebraMap_self, RingHom.id_apply, Nat.factorial_succ]
-    have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
-    have hm1 : ((m : ℚ) + 1) ≠ 0 := by positivity
-    push_cast
-    field_simp
-    ring
+    rw [coeff_succ_X_mul, G, coeff_mk]
+
+/-- `m! · coeff m G = (1 − 2^{m+1}) (−B'_{m+1}/(m+1))`. -/
+theorem factorial_mul_coeff_G (m : ℕ) : (m ! : ℚ) * coeff m G = target m := by
+  have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
+  rw [G, coeff_mk, map_sub, coeff_rescale, bernoulli'PowerSeries, coeff_mk, target,
+    Nat.factorial_succ]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply]
+  push_cast
+  simp only [div_eq_mul_inv, mul_inv]
+  linear_combination
+    ((2 : ℚ) ^ (m + 1) - 1) * bernoulli' (m + 1) * ((m : ℚ) + 1)⁻¹ * mul_inv_cancel₀ hm
 
 theorem rescale_two_E : rescale (2 : ℚ) E = E ^ 2 := by
   rw [exp_pow_eq_rescale_exp, Nat.cast_ofNat]
@@ -178,14 +186,12 @@ theorem hasse_value (m : ℕ) : H m = (1 - 2 ^ (m + 1)) * (-bernoulli' (m + 1) /
     exact isUnit_iff_ne_zero.2 (by norm_num)
   rw [hu.dvd_mul_left] at hdvd
   have h0 := (X_pow_dvd_iff.1 hdvd) m (Nat.lt_succ_self m)
-  rw [map_sub, sub_eq_zero, G, coeff_mk, coeff_S] at h0
-  have hm : (m ! : ℚ) ≠ 0 := by exact_mod_cast (Nat.factorial_pos m).ne'
-  rw [div_left_inj' hm] at h0
-  rw [H, ← h0, target]
+  rw [map_sub, sub_eq_zero] at h0
+  rw [H, ← factorial_mul_coeff_S, ← h0, factorial_mul_coeff_G, target]
 
 /-- Small values by computation: `H(0) = 1/2`, `H(1) = 1/4`. -/
 theorem H_zero : H 0 = 1 / 2 := by simp [H, d]
 
 theorem H_one : H 1 = 1 / 4 := by norm_num [H, d, sum_range_succ]
 
-end QOU.Infra.HasseNewton
+end HasseNewton

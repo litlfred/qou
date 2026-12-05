@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 /-!
 # Convergence of the Hasse–Sondow series, and its value
 
+Archimedean step: T2 QOU.Transcendental.Zeta.HasseConvergence.hasseConvergesEverywhere
+
 The Hasse–Sondow series is `Σ_{n ≥ 0} 2^{−n−1} Δ_n(s)`, where
 `Δ_n(s) = Σ_{k ≤ n} (−1)^k C(n,k) (k+1)^{−s}` is the `n`-th forward difference of
 `k ↦ (k+1)^{−s}` (Hasse, Math. Z. 32 (1930) 458–464; Sondow, Proc. AMS 120 (1994) 421–424).
@@ -145,14 +147,14 @@ theorem norm_tsum_hasse_le {s : ℂ} (hs : 0 < s.re) :
 
 /-! ## The negative integers: the series is a finite sum -/
 
-open QOU.Infra.HasseNewton in
+open HasseNewton in
 /-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
 theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
   rw [delta, d]; push_cast
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [neg_neg, Complex.cpow_natCast]
 
-open QOU.Infra.HasseNewton in
+open HasseNewton in
 /-- **At `s = −m` the Hasse series converges to `(1 − 2^{1+m}) ζ(−m)`**: its terms vanish for
 `n > m` (the Newton filtration), and the finite sum is `H(m)`. -/
 theorem hasSum_hasse_neg_nat (m : ℕ) :

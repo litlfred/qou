@@ -142,7 +142,11 @@ def solve_form_b_hhecke_sq(q: mpf) -> mpf:
     def cubic(a: mpf) -> mpf:
         return -c_loop * H_norm * (a ** 3) + H_norm * (a ** 2) + T_const * a - mpf(1)
 
-    a_root = mp.findroot(cubic, mpf(1) / T_const)
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    a_root = schwinger_branch(T_const, H_norm, c_loop)
+    assert abs(cubic(a_root)) < mpf(10) ** (-mp.mp.dps + 10)
     return mpf(1) / a_root
 
 

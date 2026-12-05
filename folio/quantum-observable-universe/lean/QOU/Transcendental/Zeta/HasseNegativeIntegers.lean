@@ -14,7 +14,7 @@ continued value is recovered as a finite rational sum at level `m` of the Newton
 
 namespace QOU.Transcendental.Zeta.HasseNegativeIntegers
 
-open QOU.Infra.HasseNewton
+open HasseNewton
 
 /-- **Hasse–Sondow at `s = −m`**: `(1 − 2^{1+m}) ζ(−m)` equals the finite Hasse sum `H(m)`,
 the level-`m` truncation of the Newton-filtration series. -/

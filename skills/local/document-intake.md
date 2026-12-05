@@ -436,6 +436,51 @@ or not), an issue, a chat request. The platform rule is
    A result the source proves elsewhere names the external work, which gets
    its own ingest request.
 
+## Usefulness report (owner 2026-12-04)
+
+Owner, 2026-12-04: "ingestion agent should report back when part of research project - was
+anything useful". Every ingest done for a research project ends with a **usefulness report**,
+sent to the project (the coordinator, which posts it in the project chat) and written into the
+PR's audit doc (`docs/audits/<date>-<topic>-intake.md`). Per paper, one short entry:
+
+1. **Verdict**: useful now, useful later, or not useful. Say "not useful" plainly; a list that
+   finds every paper useful is not a report.
+2. **What it proved or unblocked**: the Lean declarations and PRs it produced, the named `Prop`
+   or hypothesis it discharged, or the derivation step it supplies. "Recorded only" if nothing.
+3. **Which open gaps and threads it helps**: name the gap (bean, register row, named `Prop`) and
+   the thread, and send that thread a message with what it can use.
+4. **Impact**: one line. Does it close a gap, narrow one, or only give literature support?
+   Name any result that would need a measured value or an analytic input that cannot enter a
+   formal proof, and leave it out of the proofs.
+
+Lead with the papers that changed something. Group the papers that changed nothing in one line
+at the end. Check the open threads (`list_threads`) and the open gaps (register, beans) before
+writing, not only the thread that asked for the ingest.
+
+## Re-scan the library for every new question (owner 2026-12-04)
+
+Owner, 2026-12-04: "some of it ingested long ago w/o 'is it useful' and for only very
+specific context. Update the research skills ... so that the Library can be re-looked at
+whenever there is a new question to see if there's anything relevant."
+
+A document is ingested for one question; it must stay findable for the next. So:
+
+1. **On every new question** (a research thread, a gap, a derivation route), run
+   `scripts/library-question-scan.py "<question terms>"` before any new ingest. It scores
+   every held document, full or referenced, on what the library already holds about it, with
+   no network. Batch form: `--questions FILE`, one `label: terms` per line.
+2. **Open the top hits and give each a verdict** (on point / background / not relevant) in
+   the audit doc's literature section. The score is topical proximity, not relevance.
+3. **Write for the next question at ingest time.** The scan can only find what the record
+   says, so give each new entry a brief, a manifest narrative or candidate statements written
+   in the general terms of its results, not only in the words of the question that brought
+   it in. A referenced (fair-use) entry carries its result index for the same reason.
+4. **Report what the re-scan found** in the usefulness report below, as "re-found": an old
+   document that helps the new question counts the same as a new one.
+
+The process is `processes/content/evidence-gathering-and-provenance.bpmn`
+(`Task_RescanLibrary` first, `Task_UsefulnessReport` last).
+
 ## Integration with Other Skills
 
 | Skill | Integration point |
@@ -473,3 +518,4 @@ Before marking intake complete:
 - [ ] Cross-references mapped to `uses[]`
 - [ ] `intake.json` stage set to `generated`
 - [ ] Content validation passes (`content_validate`)
+- [ ] Research-project ingest: usefulness report sent to the project and written in the audit doc (§Usefulness report)

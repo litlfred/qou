@@ -17,5 +17,10 @@ export default remark({
     { kind: "status", date: "2026-12-04", body: "Owner \"keep going\". Gauss multiplication formula proved for all n ≥ 1 (QOU.Transcendental.Zeta.GammaMultiplication.gauss_multiplication; Bohr–Mollerup + identity theorem; constant from ∏(1−ζ^k) = n in MathlibExt.RootsOfUnityProduct). GaussMultiplicationFormula is now a theorem, and isAlgebraic_gammaMonomialValue_of_standardGen covers all four generators. No sorry; axioms propext, Classical.choice, Quot.sound." },
   ],
   cites: ["hasse1930", "sondow1994", "lang1978-distributions", "kontsevich-zagier2001", "gross-koblitz1979"],
+    { kind: "status", date: "2026-12-04", body: "Owner picked both archimedean reductions (Carlson and Tate local factors). Carlson paragraph added: CarlsonReduction.lean, with CarlsonTheorem cited and ZetaCarlsonType named. The naive form (zeta(-s) of exponential type) is false: not_exp_type_zeta_neg." },
+    { kind: "status", date: "2026-12-04", body: "Carlson's theorem is now proved (CarlsonTheorem.lean, from Mathlib Phragmen-Lindelof), so CarlsonTheorem is a theorem, not a cited class. ZetaCarlsonType stays named: it needs a vertical-line growth bound for zeta on Re s >= 1, which Mathlib lacks." },
+    { kind: "status", date: "2026-12-04", body: "ZetaCarlsonType is now proved (ZetaGrowth.lean, zetaCarlsonType, type pi/2 + 1): Abel summation bound for zeta on Re w >= 1 (Mathlib LSeries_eq_mul_integral') plus the functional equation; the disc |s| <= 1 by compactness. The Carlson reduction is unconditional: zeta_neg_eq_of_interpolation'. Sorry-free, no axioms. RH stays open." },
+  ],
+  cites: ["hasse1930", "sondow1994", "carlson1914", "boas1954"],
   tags: ["riemann-hypothesis", "analytic-continuation", "hasse-series", "non-analytic"],
 });
