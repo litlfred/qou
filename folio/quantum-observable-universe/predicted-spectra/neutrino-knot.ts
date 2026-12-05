@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.Archimedean.Neutrino",
     validation: "not_checked",
   },
-  uses: ["prop:torus-knot-generators", "sec:knot-notation-convention"],
+  uses: ["prop:torus-knot-generators", "sec:knot-notation-convention", "rem:lepton-word-gauge-ledger", "prop:neutral-lepton-fixes-charges"],
 });

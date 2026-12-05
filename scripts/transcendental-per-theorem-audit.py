@@ -86,10 +86,11 @@ DEBT = {
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
-        r"|\bderiv_\w+|\bhasDerivAt_\w+",
+        r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\[",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
-    "topology": r"\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
+    "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
+        r"|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
@@ -100,7 +101,7 @@ DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
     r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)\b\s*([^\s:({\[]*)",
     re.M)
-STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section)", re.M)
+STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section|omit\b|include\b|unseal\b|suppress_compilation\b)", re.M)
 # Module docstring marker naming the one archimedean statement and its primitive:
 #   T1  divided-power index continuation (γ_a = x^a/Γ(a+1) from a ∈ ℕ to a ∈ ℂ; Bohr–Mollerup)
 #   T2  evaluation of an integer-index divided-power tower Σ c_n γ_n(x) at a point, with a rate
@@ -137,6 +138,9 @@ def debts(text: str, open_real: bool) -> list[str]:
     return sorted(cls)
 
 
+LET_BINDER = re.compile(r"\b(?:let|letI|haveI)\s+[^;:=]*(?::[^;=]*)?$")
+
+
 def split_statement(body: str) -> tuple[str, str]:
     """Statement = text before the first top-level `:=` (or `where` / `|` arm)."""
     depth = 0
@@ -144,6 +148,8 @@ def split_statement(body: str) -> tuple[str, str]:
         if ch in "([{⟨": depth += 1
         elif ch in ")]}⟩": depth = max(depth - 1, 0)
         elif depth == 0 and body.startswith(":=", i):
+            if LET_BINDER.search(body[:i].rsplit("\n", 1)[-1]):
+                continue  # `letI t := …` inside the statement, not the proof's `:=`
             return body[:i], body[i + 2:]
         elif depth == 0 and body.startswith("\n  |", i):
             return body[:i], body[i:]
@@ -178,7 +184,68 @@ def analytic_def_names() -> set[str]:
         names = grown
 
 
-def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
+# Names bound locally in a declaration: binder groups `(hA hB : …)`, `{x}`, `[inst : …]`,
+# `∀ x y,` / `∃ x,` / `fun x =>`, and tactic introductions (`intro hA`, `obtain ⟨hA, hB⟩`,
+# `have hA :`, `let x :=`, `rcases … with ⟨…⟩`). A via-definition match on one of these is a
+# local name that happens to spell an analytic definition (hA vs HoefsmitOrth42.hA), not a use.
+BINDER_GROUP = re.compile(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄\n]+?)\s*:")
+BINDER_QUANT = re.compile(r"(?:∀|∃!?|fun|λ)\s+([^,:=⟨⟩\n]+?)\s*(?:,|:|=>|↦)")
+BINDER_TACTIC = re.compile(r"\b(?:intro|intros|rintro|obtain|rcases|have|let|set|generalize|with)\s+([^:=\n]+)")
+IDENT = re.compile(r"[^\s⟨⟩(),|@_]+[^\s⟨⟩(),|]*")
+
+
+def bound_names(text: str) -> set[str]:
+    out: set[str] = set()
+    for rx in (BINDER_GROUP, BINDER_QUANT, BINDER_TACTIC):
+        for m in rx.finditer(text):
+            out.update(IDENT.findall(m.group(1)))
+    return out
+
+
+def uses_definition(text: str, defrx: re.Pattern, bound: set[str]) -> bool:
+    """True when `text` names an analytic definition other than a locally bound name."""
+    for m in defrx.finditer(text):
+        if "." in m.group(0) or m.group(1) not in bound:
+            return True
+    return False
+
+
+def analytic_short_defs(defrx: re.Pattern | None) -> dict[str, set[str]]:
+    """{module: 2-3 character all-lowercase analytic definitions it makes} (`sk`, `mu`, `phi`).
+    `_nameable` leaves these out because they look like bound variables; they count only in the
+    defining module and its direct importers, and only where the statement does not bind them."""
+    short: dict[str, set[str]] = {}
+    for p in sorted(TRANS.rglob("*.lean")):
+        rel = p.relative_to(LEAN).as_posix()
+        for d in scan_module(p, defrx)["decls"]:
+            n = d["name"].split(".")[-1]
+            if d["side"] == "def-analytic" and 2 <= len(n) < 4 and not _nameable(n):
+                short.setdefault(rel, set()).add(n)
+    return short
+
+
+IMPORT_T = re.compile(r"^import\s+(QOU\.Transcendental\.[\w.']+)", re.M)
+
+
+def short_rx(rel: str, raw: str, short: dict[str, set[str]]) -> re.Pattern | None:
+    names = set(short.get(rel, ()))
+    for m in IMPORT_T.findall(raw):
+        names |= short.get(m.replace(".", "/") + ".lean", set())
+    if not names:
+        return None
+    return re.compile(r"(?<![\w.'])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+                      + r")(?![\w'₀-₉])")
+
+
+def bound_in(stmt: str, name: str) -> bool:
+    """`name` is a binder of the statement (a hypothesis or variable), not the definition."""
+    n = re.escape(name) + r"(?![\w'₀-₉])"
+    ids = r"(?:[\w'₀-₉]+\s+)*"
+    return bool(re.search(r"[(\[{⦃]\s*" + ids + n + r"(?:\s+[\w'₀-₉]+)*\s*:", stmt)
+                or re.search(r"(?:∀|∃|fun|λ)\s*" + ids + n, stmt))
+
+
+def scan_module(p: Path, defrx: re.Pattern | None = None, shortrx: re.Pattern | None = None) -> dict:
     raw = p.read_text(encoding="utf-8", errors="replace")
     marks = [dict(primitive=m.group(1), decl=m.group(2)) for m in MARKER.finditer(raw)]
     code = strip_comments(raw)
@@ -194,10 +261,13 @@ def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
         body = code[s:nxt]
         stmt, proof = split_statement(body)
         sd, pd = debts(stmt, open_real), debts(proof, open_real)
-        if defrx is not None and not sd and defrx.search(stmt):
+        bound = bound_names(body) if defrx is not None else set()
+        if defrx is not None and not sd and uses_definition(stmt, defrx, bound):
             sd = ["via-definition"]
-        if defrx is not None and kind not in ("theorem", "lemma") and not pd and defrx.search(proof):
+        if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound):
             pd = ["via-definition"]
+        if shortrx is not None and not sd and any(not bound_in(stmt, m.group(1)) for m in shortrx.finditer(stmt)):
+            sd = ["via-definition"]
         line = code.count("\n", 0, s) + 1
         if kind in ("theorem", "lemma"):
             side = "archimedean" if sd else ("analytic-proof" if pd else "algebraic")
@@ -228,10 +298,11 @@ def tally(mod: dict) -> dict:
 
 def scan_all() -> dict:
     defrx = _defrx(analytic_def_names())
+    short = analytic_short_defs(defrx)
     out = {}
     for p in sorted(TRANS.rglob("*.lean")):
         rel = p.relative_to(LEAN).as_posix()
-        out[rel] = scan_module(p, defrx)
+        out[rel] = scan_module(p, defrx, short_rx(rel, p.read_text(encoding="utf-8", errors="replace"), short))
     return out
 
 

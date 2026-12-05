@@ -17,6 +17,8 @@ restates them exactly as the beans `qou-e86p` / `qou-8f2p` phrase them, with
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
+open _root_.DilogPartAConvergence
 
 open intervalIntegral MeasureTheory Filter Topology
 

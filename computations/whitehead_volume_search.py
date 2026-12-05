@@ -31,6 +31,9 @@ than copying the old value forward — copying it would be exactly the
 transcription this change exists to end.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 import time
@@ -40,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from whitehead_fast import volume_estimate, perm_cycles  # noqa: E402
 
-VOL_WHITEHEAD = 3.663862376708876
+VOL_WHITEHEAD = _NI.VOL_WHITEHEAD
 
 
 def curated_words():
@@ -71,7 +74,7 @@ def main() -> int:
         if vol is not None:
             if abs(vol - VOL_WHITEHEAD) < 0.15:
                 kind, tag = "whitehead-4G", "  <== WHITEHEAD (4G)"
-            elif abs(vol - 7.3277) < 0.2:
+            elif abs(vol - _NI.VOL_BORROMEAN_4DP) < 0.2:
                 kind, tag = "borromean-like", "  (Borromean-like)"
             elif abs(vol) < 0.3:
                 kind, tag = "torus-split-vol0", "  (torus/split, Vol 0)"

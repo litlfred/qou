@@ -5,7 +5,7 @@ import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.SpectralSequence — abstract spectral-sequence API
+# SpectralSequence — abstract spectral-sequence API
 
 A minimal, upstreamable shape for the `E_r`-page library that
 QOU's GB-filtration spectral sequence and Wedderburn-block
@@ -27,7 +27,7 @@ The QOU GB-filtration claim is `CollapsesAt 2`, i.e. the spectral
 sequence collapses at the `E_2` page (Wedderburn block
 decomposition coincides with `E_2`).
 
-This file is namespaced `QOU.Mathlib.SpectralSequence` to mark it
+This file is namespaced `SpectralSequence` to mark it
 as an upstreamable candidate.  Migration to Mathlib proper would
 keep the same shape with `R`-modules replaced by
 `Mathlib.CategoryTheory.GradedObject` machinery.
@@ -36,7 +36,7 @@ LaTeX label: substrate axiom `S-spectral-sequence-collapse`
 (AGENTS.md §3b — class axiomatisation).
 -/
 
-namespace QOU.Mathlib.SpectralSequence
+namespace SpectralSequence
 
 universe u
 
@@ -491,4 +491,4 @@ def gb_wedderburn_generic_converges (R : Type u) [Inhabited R] (n : ℕ)
   blockDim := blockDim
   converges := wedderburnSS_generic_converges R blockDim
 
-end QOU.Mathlib.SpectralSequence
+end SpectralSequence

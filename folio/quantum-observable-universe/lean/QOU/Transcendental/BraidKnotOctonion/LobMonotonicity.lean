@@ -29,7 +29,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
 
 namespace QOU.Archimedean.LobMonotonicity
 
-open Real Set QOU.Archimedean
+open Real Set QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- `2 sin t > 1` on `(π/6, 5π/6)` — the exact locus where `Λ′ < 0`. -/
 theorem one_lt_two_mul_sin {t : ℝ} (h0 : π / 6 < t) (h1 : t < 5 * π / 6) :
@@ -99,7 +99,7 @@ open Real Set in
 /-- `Λ(π/2) = 0`, since `Cl₂(π) = 0`. -/
 theorem Lob_pi_div_two : Lob (π / 2) = 0 := by
   unfold Lob
-  rw [show 2 * (π / 2) = π by ring, QOU.Archimedean.Cl_2_pi]
+  rw [show 2 * (π / 2) = π by ring, ClausenFunctionMathlibFiller.Cl_2_pi]
   norm_num
 
 open Real Set in
@@ -193,7 +193,7 @@ theorem lob_sum_nonneg {α β γ : ℝ} (ha : 0 < α) (hb : 0 < β) (hc : 0 < γ
     have hxy : x + y ≤ π / 2 := by linarith
     have hz' : Lob z = -Lob (x + y) := by
       have hzz : z = π - (x + y) := by linarith
-      rw [hzz, QOU.Archimedean.IdealTetrahedronConcavity.Lob_pi_sub]
+      rw [hzz, IdealTetrahedronConcavity.Lob_pi_sub]
     rw [hz']
     have := Lob_add_le hx.le hy.le hxy
     linarith

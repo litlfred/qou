@@ -23,13 +23,13 @@
       "claim": "THE IDENTIFICATION. {1 - y : y a root of the corpus saddle cubic y^2=(1-y)^3} equals the root set of Ohtsuki's x^3=(1-x)^2, exactly. So the corpus's 5_2 saddle cubic and Ohtsuki's volume-conjecture critical point are the same equation in coordinates differing by z -> 1-z -- the reflection already proved in Lean as cRogersL_add_one_sub",
       "corpus_roots": [
         "0.4301597090019467340886",
-        "(0.7849201454990266329557 - 1.307141278682045480492353j)",
-        "(0.7849201454990266329557 + 1.307141278682045480492353j)"
+        "(0.7849201454990266329557 + 1.307141278682045480492353j)",
+        "(0.7849201454990266329557 - 1.307141278682045480492353j)"
       ],
       "ohtsuki_roots": [
         "0.5698402909980532659114",
-        "(0.2150798545009733670443 - 1.307141278682045480492353j)",
-        "(0.2150798545009733670443 + 1.307141278682045480492353j)"
+        "(0.2150798545009733670443 + 1.307141278682045480492353j)",
+        "(0.2150798545009733670443 - 1.307141278682045480492353j)"
       ],
       "max_setwise_mismatch": "0.0",
       "pass": true
@@ -69,5 +69,14 @@
     "not_established": "the volume conjecture itself (the asymptotic). Ohtsuki proves it; nothing here formalizes it.",
     "sum_rule_status": "PROVED (FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule)"
   },
-  "lesson": "The first run of this probe reported a 3.8e-13 mismatch, stable across dps = 40/60/80/120 -- so not a precision artifact. The cause was a Vol(5_2) constant typed from memory, wrong from the 12th digit. The corpus's recorded SnapPy HP 50-dps value is authoritative and its docstring already warns that a 15-dps literature anchor (2.82812208833410) was wrong. Take the constant from the corpus, never from memory; and a residual that does NOT shrink with dps is evidence about the inputs, not about the identity."
+  "lesson": "The first run of this probe reported a 3.8e-13 mismatch, stable across dps = 40/60/80/120 -- so not a precision artifact. The cause was a Vol(5_2) constant typed from memory, wrong from the 12th digit. The corpus's recorded SnapPy HP 50-dps value is authoritative and its docstring already warns that a 15-dps literature anchor (2.82812208833410) was wrong. Take the constant from the corpus, never from memory; and a residual that does NOT shrink with dps is evidence about the inputs, not about the identity.",
+  "scriptFile": "qbeta_5two_route71_ohtsuki_critical_point_probe.py",
+  "scriptHash": "9b0fd51f11ae",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:30:33.698221+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

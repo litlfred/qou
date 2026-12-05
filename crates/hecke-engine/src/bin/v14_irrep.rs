@@ -21,7 +21,7 @@ use rayon::prelude::*;
 // CODATA (same as v13)
 // ════════════════════════════════════════════════════════════════
 
-const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
+const VOL_FIGURE_EIGHT: f64 = qou_named_inputs::VOL_4_1_15DP;
 const MASS_RATIO_MU_E: f64 = 206.7682830;
 const M_E_MEV: f64 = 0.51099895000;
 

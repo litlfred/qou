@@ -21,7 +21,8 @@ Riemann sum — is scoped in bean `qou-jplv` and not yet discharged here.
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBBranchPointSum
+open _root_.DilogPartAConvergence _root_.DilogReflection
 
 open QOU.QPochhammer intervalIntegral MeasureTheory Filter Topology
 
@@ -324,4 +325,4 @@ theorem wp1_riemann_bound {x q : ℝ} (hx0 : 0 < x) (hq1 : 1 < q) (n : ℕ)
   rw [error_up_eq n (ne_of_gt (pow_pos hq0 n))] at hhi
   exact ⟨hlo, hhi⟩
 
-end QOU.Archimedean
+end DilogPartBBranchPointSum

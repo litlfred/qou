@@ -245,7 +245,7 @@ theorem assocU4_three_expHalfTrunc_four : AssocU4 3 (expHalfTrunc 4) (phiPoly (1
   (expFamily_expHalfTrunc.assocU4_iff (by norm_num : 3 ≤ 4)).2
     (by rw [expHalfTrunc_three]; exact assocU4_three)
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **The KZ field at level `3`, with no analysis.** Over every field `K` there is a
 group-like `K`-associator modulo `3` for `expHalfTrunc 3`: the base change of `1 + [X, Y]/24`. -/
