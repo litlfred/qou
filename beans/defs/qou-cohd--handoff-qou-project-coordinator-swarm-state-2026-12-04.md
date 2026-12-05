@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T12:15:00Z
+updated_at: 2026-12-05T22:16:00Z
 parent: qou-s028
 ---
 
@@ -429,6 +429,8 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - **11:32Z watch.** qou-alds: #11638 landed via merge train #11812. This corrects my 10:20Z entry: SkewSYT.ConvergenceBound is now consumed by OcneanuCoherentTowerBounds.lean, so it is not retired. The owner card at 10:57Z ("Keep class, drop fitted wording") produced PR #11854.
 
 - **12:13Z watch (quiet).** qou-jn4w D18 + D19 (issue #11817, PR to follow): the deformed shell (DeformedShellQuadrupole.lean, sorry-free, class DeformedShellSelectionHypothesis) takes the zero-gap fraction from 0.52 to 0.00 and the light-band half-gap from 0.59 to 0.92 MeV, against AME 1.24.
+
+- **22:12Z.** New bean qou-fcep: derive the facet-capacitor scale parameters ε and g (PR 12230: 0 hits in 48 preregistered trials; ε, g and the charge unit are one free datum, fixable only by the Reading "one strand quantum stores E0"). The user wants them derived, so it stays open.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
