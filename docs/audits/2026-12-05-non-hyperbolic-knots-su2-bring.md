@@ -54,3 +54,29 @@ The **hyperbolic** contrast in the corpus, for orientation only: `(σ₀σ₁⁻
 
 **Trial count.** 15 links; 25 retriangulations for each B link (125 volume evaluations). Exact arithmetic for the Alexander polynomials; SnapPy volumes are floating point and are reported as such (display values only, never used downstream).
 **Scope of any negative.** (a): it concerns these closures only. A failed prediction is reported, not repaired.
+
+## 5. Results (probe run after section 4 was committed, commit 0f0ab6a53)
+
+Probes: [`non_hyperbolic_knot_inventory_probe.py`](../../computations/probes/non_hyperbolic_knot_inventory_probe.py), [`non_hyperbolic_knot_solution_type_probe.py`](../../computations/probes/non_hyperbolic_knot_solution_type_probe.py); data `non-hyperbolic-knot-inventory.json`, `non-hyperbolic-knot-solution-type.json` beside them. Exact integer arithmetic for the Alexander polynomials; SnapPy 3.3.2 and Regina 7.4.1 for the rest.
+
+| Prediction | Outcome |
+|---|---|
+| P1, Alexander half: Δ of each torus **knot** equals the cyclotomic quotient | **Holds** for T(2,3), T(2,5), T(2,7), T(3,4), T(3,5) (5 of 5 knots; the links T(2,2), T(2,4), T(2,6) have no single Δ in this method and were not tested) |
+| P1, Seifert half: Regina recognises the exterior as Seifert fibred | **Not verified.** `StandardTriangulation.recognise` returned nothing for all 8 cusped A links and both C words, so this method certifies neither way. Scope (a): the method, not the claim. The Seifert fibring of torus-knot exteriors is classical (Seifert 1933) and is taken from the literature, not from this probe |
+| P2, B words n = 2..6 hyperbolic, volume stable | **Holds.** Volumes 2.0298832128, 7.3277247534, 12.3509062092, 17.0857094830, 21.6315986792; relative spread over 25 retriangulations ≤ 1.2e-15; every one of the 125 triangulations had all tetrahedra positively oriented. Calibration values 2.029883… (4₁) and 7.327724… (Borromean) reproduced. Regina named only n = 2 (figure-eight complement); for n ≥ 3 it returned null, which here means unrecognised, not non-hyperbolic. Irreducibility was not separately certified |
+| Extra: SnapPy `solution_type` separates the families | A (8 links × 25 retriangulations): **0 of 200** triangulations had a positive geometric solution (all flat or degenerate). B (5 words × 25): **125 of 125** positively oriented. This is the weak direction (a failed solution is not a proof of non-hyperbolicity); it is reported because it separates the two families without ambiguity and agrees with the classification |
+| P3 | Holds, nothing compared to a measured number |
+
+Reading: the split stated in section 3 is consistent with the independent computations that can be run here. The torus rows of the table are classical results, not discoveries of this probe.
+
+## 6. Answers to the questions asked
+
+1. **On SU(2) = S³.** The non-hyperbolic knots are the Hopf-fibration family: T(p,q) as regular fibres of the (p,q) Seifert fibrations, the fibre pair T(2,2), and Seifert links built from fibres. The ones with a reason to be near the corpus are the singularity links T(2,3), T(2,5), T(3,5) because their double branched covers are the lens spaces and, for T(3,5), the Poincaré sphere S³/2I, i.e. the SU(2) quotient that Klein's A₅ lifts to.
+2. **On Bring's surface.** A curve holds no knots. In the three 3-manifolds built from it (unit tangent bundle, S₅ quotient over S²(2,4,5), cone-point link) every fibre is a Seifert fibre, so every knot carried by the fibration has zero hyperbolic volume. The corpus's carriers are the trefoil (chiral channel, `bring-trefoil-cinquefoil-channel`) and the cinquefoil (ζ₅ carrier). T(3,5) has genus 4 equal to Bring's genus, and its double cover is S³/2I; the corpus has not used it.
+3. **Volume proxy.** `Vol/ħ_q²` is exactly zero for all of them. The invariants that distinguish them are Alexander/Jones/linking data and the Markov trace at `z_D`.
+4. **Could one be the knot operator that changes at a shell closure, or a generation label?** Generation labels: the corpus already has this, the even ladder T(2,2g) (N5), with the odd windings T(2,3), T(2,5), T(2,7) superseded (N39). Shell closures: no. A volume term cannot switch because it is zero for every candidate, and the corpus has no definition of a shell-closure knot operator for any of them to fill. Matching 1, 2, 4, 8 against magic numbers would be numerology and is not pursued.
+
+## 7. Open, framed for the owner
+
+- **Is the double-cover link T(3,5) ↔ Σ(2,3,5) worth a Lean statement?** It would say that the SU(2) quotient behind the icosahedral bridge is the branched cover of a specific torus knot of genus 4. What it buys: a precise bridge between the Bring genus and the Klein bridge. What it costs: a topological statement that needs Mathlib material the repo lacks (branched covers). Default if nothing is done: the table stays as literature, nothing changes. Recommendation (judgement): do not formalise until a corpus consumer needs it.
+- Nothing here changes any scored number, any named choice, or any proof.
