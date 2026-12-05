@@ -105,7 +105,21 @@ PRs: 11266. _(thread to update)_
 PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 
 ### Derive spin-orbit strength from framing twist — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN3Ac8saDhXoNYtwDZs7GiT
-PRs: 11272 (negative). _(thread to update)_
+
+- Purpose: derive the spin-orbit strength C and the l² coefficient D (in ħω) from the framing twist, then the Dirac operator on each edge word, without fitting (beans qou-jn4w, qou-frso; epic qou-2tzh).
+- Status: parts 1 and 2 are done and preregistered.
+  - Part 1: the twist on total J gives Nilsson μ = 1, which fails the magic-gap test at every strength.
+  - Part 2 (reading R-D, not derived):
+    - Dirac letters keep the braid relation and far commutation, and break the Hecke quadratic and the inverse.
+    - Only the orbit–spin edge carries l·s. With ξ-abs it gives μ = 0.0945 and the derived strength k_N = τ(1+τ) = 0.115, which scores 4/7.
+    - 6/7 is reached only at k_N = 0.075–0.085. That window was not adopted.
+  - Nothing is wired.
+- Open PRs: none. qou #11272 (probe + audit) merged 2026-12-04 15:17Z.
+- Branches: claude/project-thread-apl8ju (qou).
+- Beans: qou-frso (todo, open: what sets the edge-energy unit in ħω), qou-jn4w (updated).
+- Waiting on the user: nothing. 
+- Next step: derive the edge-energy unit (what fixes k_N in ħω). Separately, test whether adding a Clifford action to the Dirac operator picks between ξ-abs and ξ-rel.
+- Updated-at: 2026-12-05T01:05Z
 
 ### Fix mathlib4 sidebar and module tables — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi
 _(thread to update)_
