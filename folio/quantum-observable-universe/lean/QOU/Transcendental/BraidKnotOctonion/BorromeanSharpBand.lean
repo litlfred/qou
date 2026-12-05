@@ -27,13 +27,14 @@
 
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
+import QOU.Core.SharpBandPeaks
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
 import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 import Mathlib.Analysis.Real.Pi.Bounds
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-! ## Part 1 — exact identities -/
 
@@ -373,9 +374,6 @@ theorem abs_borPhi_sub_le {h u τ : ℝ} (hh : 0 < h) (hτu : |u - π / 2| ≤ �
 
 /-! ## Part 3 — Gaussian bounds around the peak `l₀ = ⌊(3N−1)/4⌋` -/
 
-/-- The peak index `l₀ = ⌊(3N−1)/4⌋`. -/
-def borPeak (N : ℕ) : ℕ := (3 * N - 1) / 4
-
 /-- `u_{l₀+j} = π/2 + (2j + ε)h` with `ε = (4l₀ + 4 − 3N)/2 ∈ [0, 3/2]`. -/
 theorem borU_peak_add {N j : ℕ} (hN : 4 ≤ N) :
     borU N (borPeak N + j)
@@ -387,19 +385,6 @@ theorem borU_peak_add {N j : ℕ} (hN : 4 ≤ N) :
   push_cast
   field_simp
   ring
-
-theorem borPeak_eps {N : ℕ} (hN : 4 ≤ N) :
-    0 ≤ (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 ∧ (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 ≤ 3 / 2 := by
-  unfold borPeak
-  have a : 3 * N - 4 ≤ 4 * ((3 * N - 1) / 4) := by omega
-  have b : 4 * ((3 * N - 1) / 4) ≤ 3 * N - 1 := by omega
-  have a' : (3 * (N : ℝ)) - 4 ≤ 4 * (((3 * N - 1) / 4 : ℕ) : ℝ) := by
-    have : ((3 * N - 4 : ℕ) : ℝ) ≤ ((4 * ((3 * N - 1) / 4) : ℕ) : ℝ) := by exact_mod_cast a
-    rw [Nat.cast_sub (by omega)] at this; push_cast at this; linarith
-  have b' : 4 * (((3 * N - 1) / 4 : ℕ) : ℝ) ≤ 3 * (N : ℝ) - 1 := by
-    have : ((4 * ((3 * N - 1) / 4) : ℕ) : ℝ) ≤ ((3 * N - 1 : ℕ) : ℝ) := by exact_mod_cast b
-    rw [Nat.cast_sub (by omega)] at this; push_cast at this; linarith
-  constructor <;> linarith
 
 /-- `u_{l₀−j} = π/2 + (ε − 2j)h` for `j ≤ l₀`. -/
 theorem borU_peak_sub {N j : ℕ} (hN : 4 ≤ N) (hj : 2 * j + N ≤ 2 * borPeak N + 2) :
@@ -414,9 +399,6 @@ theorem borU_peak_sub {N j : ℕ} (hN : 4 ≤ N) (hj : 2 * j + N ≤ 2 * borPeak
   ring
 
 /-! ### Shorthand facts at the peak -/
-
-theorem borPeak_ge {N : ℕ} (hN : 4 ≤ N) : N ≤ 2 * borPeak N := by unfold borPeak; omega
-theorem borPeak_lt {N : ℕ} (hN : 4 ≤ N) : borPeak N + 1 < N := by unfold borPeak; omega
 
 /-- `η_N = 1/cos h − 1 ≥ φ(π/2) ≥ 0`. -/
 noncomputable def borEta (N : ℕ) : ℝ := 1 / Real.cos (π / N) - 1

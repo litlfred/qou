@@ -31,4 +31,28 @@ theorem lowering_preserves_mirror {ι : Type*} (T : ι → M →ₗ[R] M) (F : M
   simp only [LinearMap.comp_apply] at this
   rw [this, hp i]
 
+/-- Products of operators fixing `p` fix `p`. -/
+theorem mul_fixes (a b : Module.End R M) (p : M) (ha : a p = p) (hb : b p = p) : (a * b) p = p := by
+  rw [Module.End.mul_apply, hb, ha]
+
+/-- The inverse of a unit fixing `p` fixes `p`. -/
+theorem inv_fixes (u : (Module.End R M)ˣ) (p : M) (hu : (u : Module.End R M) p = p) :
+    ((u⁻¹ : (Module.End R M)ˣ) : Module.End R M) p = p := by
+  have : ((u⁻¹ : (Module.End R M)ˣ) : Module.End R M) ((u : Module.End R M) p) = p := by
+    rw [← Module.End.mul_apply, Units.inv_mul]; rfl
+  rwa [hu] at this
+
+/-- The folding-word core `V₀³ = (T₀ T₁⁻¹)³` acts as the identity on any state fixed by `T₀` and `T₁`:
+the nucleon core of the beta-decay folding word carries no matrix-element weight on mirror-fixed states. -/
+theorem core_word_fixes (u v : (Module.End R M)ˣ) (p : M) (hu : (u : Module.End R M) p = p)
+    (hv : (v : Module.End R M) p = p) :
+    (((u * v⁻¹ : (Module.End R M)ˣ) ^ 3 : (Module.End R M)ˣ) : Module.End R M) p = p := by
+  have h1 : ((u * v⁻¹ : (Module.End R M)ˣ) : Module.End R M) p = p := by
+    rw [Units.val_mul]; exact mul_fixes _ _ p hu (inv_fixes v p hv)
+  have key : ∀ k : ℕ, ((((u * v⁻¹ : (Module.End R M)ˣ) ^ k : (Module.End R M)ˣ)) : Module.End R M) p = p := by
+    intro k; induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ, Units.val_mul]; exact mul_fixes _ _ p ih h1
+  exact key 3
+
 end QOU.StandardModel.MirrorInvariantNeutron

@@ -29,7 +29,7 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.TwistFillingVolume
 
-open QOU.Archimedean QOU.Core.WhiteheadDeformationCurve
+open QOU.Archimedean QOU.Core.WhiteheadDeformationCurve BlochWignerLobachevsky
 
 /-- Total Bloch–Wigner volume of the four Whitehead tetrahedra at curve parameter `z`. -/
 noncomputable def curveVolume (z : ℂ) : ℝ :=
