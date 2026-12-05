@@ -9,6 +9,8 @@ Lean (sorry-free, standard axioms only, no `ℝ`, no empirical input):
 
 - `folio/quantum-observable-universe/lean/QOU/BringsSurface/FibonacciOcneanuRigidity.lean`
 - `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLFrobeniusPerronDimension.lean`
+- `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLLoopValueRigidity.lean` (round 2)
+- `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/SlTwoInvariantThreeForm.lean` (round 2, Mathlib only)
 
 Both compile with `lean --root=.` in a few seconds once `DegreeFiveForcing`,
 `FibonacciAtRootOfUnity` and `TLRootOfUnitySMatrixNondegenerate` are built.
@@ -37,6 +39,8 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
 | FP vector at level `k` | `[n] + [n+2] = [2][n+1]`, `[k+2] = 0`, so `([1], …, [k+1])` is a `[2]`-eigenvector of the `A_{k+1}` fusion matrix `N_{f_1}`. | `qIntBal_fusion`, `qIntBal_boundary`, `fusionOne`, `fusion_eigenvector` |
 | Simple current | `[k+1] = 1` at a primitive `2(k+2)`-th root; at `k = 3`, `[4] = 1`. | `qIntBal_simple_current`, `level_three_simple_current` |
 | Algebraic integrality | every `[n]` at a root of unity is integral over `ℤ`; `−(ζ−ζ⁻¹)²` and `dim 𝒞 = Σ[j+1]²` are integral and `−(ζ−ζ⁻¹)² · dim 𝒞 = 2(k+2)` (from `globalDimSq_eq`, already on main). | `isIntegral_qIntBal`, `isIntegral_neg_qDelta_sq`, `globalDim_mul_eq` |
+| Rigidity at **every** level `k` (dimension level) | `U'_{k+2}(ζ + ζ⁻¹) = dim 𝒞 = Σ[j+1]²`: the derivative of the boundary polynomial at the loop value is the global dimension. Hence if `2(k+2) ≠ 0`, every power series `δ(ħ)` with `[k+2]_{δ(ħ)} = 0` and `δ(0) = ζ + ζ⁻¹` is constant. The nondegeneracy that isolates the fusion point is exactly `dim 𝒞 ≠ 0`, the Blanchard–Wassermann hypothesis that ENO remove in char 0. | `derivative_identity` (`(X²−4)U'_n = nV_n − XU_n`), `eval_U`, `eval_V`, `boundary_derivative_eq_globalDim`, `simple_root_rigid`, `loopValue_rigid` |
+| The one direction of the tower | `(Λ³𝔰𝔩₂*)^{𝔰𝔩₂} = R·det` over any commutative ring: every alternating 3-form is `c·det`, `det` is `ad`-invariant (ad is traceless), and the Cartan form `κ(a,[b,c])` is `2·det`. This is `H³_DY(Rep 𝔰𝔩₂)`, the single class `ħ` along which the KZ associator deforms, against `H³ = 0` at fusion points. | `alternating_eq_smul_det`, `det_ad_invariant`, `cartan_eq_two_det`, `invariant_three_forms` |
 | Link of conventions | `qdim3 (q²)` of `FibonacciAtRootOfUnity` is `qIntBal q 3`. | `qdim3_eq_qIntBal` |
 
 ## Links between unknowns (Readings, not formalised)
@@ -71,7 +75,10 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
 
 - General-level Davydov–Yetter vanishing for the TL F-symbols (6j-symbols) at `k ≥ 4`: needs
   the 6j-symbols as data in Lean; the Fibonacci and semion cases are the ones the corpus uses.
-- `(Λ³ 𝔰𝔩₂)^{𝔰𝔩₂}` one-dimensional, as Lean: cheap linear algebra, left for a follow-up.
+- The identification `H³_DY(Rep 𝔤) ≅ (Λ³𝔤)^𝔤` itself is cited (Drinfeld 1990, Davydov 1997,
+  EGNO §7.22), not formalised; only the invariant-theory side is Lean.
+- The F-symbol (6j) level at general `k`: the loop value is now rigid at every level, but the
+  6j-symbols are not yet Lean data, so the full `H³_DY = 0` at `k ≥ 4` is still a citation.
 - The PF theorem itself (uniqueness of the positive eigenvector) for general `k`.
 
 No axiom, core definition or master parameter changes. No production wiring.
