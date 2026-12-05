@@ -627,33 +627,6 @@ theorem fourOne_torsion_log_nonzero_and_prime_triple_independent :
   have hc0 := hind Finset.univ c hsum 0 (Finset.mem_univ 0)
   simp [c] at hc0
 
-/-- **`(SC2e)` Every Rational Cosine `Real.cos (2 * π * k / N)` (`N ≠ 0`) is Algebraic over `ℚ` (`0 sorry`):** -/
-theorem isAlgebraic_real_cos_rat_pi (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
-    IsAlgebraic ℚ (Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ))) := by
-  apply isAlgebraic_real_of_complex
-  set θ : ℝ := 2 * Real.pi * (k : ℝ) / (N : ℝ)
-  let ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
-  have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN
-  have hζ_pow : ζ ^ N = 1 := by
-    dsimp [ζ, θ]
-    rw [← Complex.exp_nat_mul]
-    have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
-    have hexp : (N : ℂ) * (((2 * Real.pi * (k : ℝ) / (N : ℝ) : ℝ) : ℂ) * Complex.I) =
-        (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
-      push_cast
-      field_simp [hN_ne]
-    rw [hexp, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
-  have hζ_inv : ζ⁻¹ = Complex.exp (-(θ : ℂ) * Complex.I) := by
-    rw [neg_mul, Complex.exp_neg]
-  have hcos_eq : (Real.cos θ : ℂ) = algebraMap ℚ ℂ (1 / 2) * (ζ + ζ⁻¹) := by
-    rw [Complex.ofReal_cos, Complex.cos, hζ_inv]
-    have hhalf : algebraMap ℚ ℂ (1 / 2) = (2 : ℂ)⁻¹ := by norm_num
-    rw [hhalf]
-    ring
-  rw [hcos_eq]
-  have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hN1 hζ_pow
-  exact (isAlgebraic_algebraMap (1 / 2)).mul (hζ_alg.add hζ_alg.inv)
-
 /-- **`(SC2f)` Unconditional Exclusion of All Rational-Angle Cosines from `Transcendental ℚ V` (`0 sorry`):** -/
 theorem unconditional_vol_transcendental_excludes_rational_cos
     {r_p : ℚ} {P Q : Polynomial ℚ} {q₀_proton vol41 : ℝ}
@@ -665,6 +638,32 @@ theorem unconditional_vol_transcendental_excludes_rational_cos
     (hvol_tr : Transcendental ℚ vol41)
     (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
     q₀_proton ≠ Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ)) := by
+  /- **`(SC2e)` Every Rational Cosine `Real.cos (2 * π * k / N)` (`N ≠ 0`) is Algebraic over `ℚ` (`0 sorry`):** -/
+  have isAlgebraic_real_cos_rat_pi (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
+      IsAlgebraic ℚ (Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ))) := by
+    apply isAlgebraic_real_of_complex
+    set θ : ℝ := 2 * Real.pi * (k : ℝ) / (N : ℝ)
+    let ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
+    have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN
+    have hζ_pow : ζ ^ N = 1 := by
+      dsimp [ζ, θ]
+      rw [← Complex.exp_nat_mul]
+      have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+      have hexp : (N : ℂ) * (((2 * Real.pi * (k : ℝ) / (N : ℝ) : ℝ) : ℂ) * Complex.I) =
+          (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
+        push_cast
+        field_simp [hN_ne]
+      rw [hexp, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
+    have hζ_inv : ζ⁻¹ = Complex.exp (-(θ : ℂ) * Complex.I) := by
+      rw [neg_mul, Complex.exp_neg]
+    have hcos_eq : (Real.cos θ : ℂ) = algebraMap ℚ ℂ (1 / 2) * (ζ + ζ⁻¹) := by
+      rw [Complex.ofReal_cos, Complex.cos, hζ_inv]
+      have hhalf : algebraMap ℚ ℂ (1 / 2) = (2 : ℂ)⁻¹ := by norm_num
+      rw [hhalf]
+      ring
+    rw [hcos_eq]
+    have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hN1 hζ_pow
+    exact (isAlgebraic_algebraMap (1 / 2)).mul (hζ_alg.add hζ_alg.inv)
   have hq0_tr := transcendental_q0_of_transcendental_vol hq0_ne0 hq0_ne1 hP hQ hpin hvol_tr
   intro heq
   rw [heq] at hq0_tr

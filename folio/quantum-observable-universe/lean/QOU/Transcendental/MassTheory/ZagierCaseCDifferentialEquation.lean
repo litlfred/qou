@@ -38,96 +38,15 @@ open Polynomial MeasureTheory intervalIntegral Set
 
 noncomputable section
 
-theorem hasDerivAt_AF_s {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun s => AF s t x) (dAF s t x) s := by
-  have ha := (aPolyS t x).hasDerivAt s
-  have hq := (((QPolyS t x).hasDerivAt s).pow 2).const_mul 12
-  simp only [aPolyS_eval, aPolyS_deriv, QPolyS_eval, QPolyS_deriv] at ha hq
-  have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
-  have := ha.div hq hne
-  unfold AF dAF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
-theorem hasDerivAt_BF_t {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun t => BF s t x) (dBF s t x) t := by
-  have hb := (bPolyT s x).hasDerivAt t
-  have hq := (((QPolyT s x).hasDerivAt t).pow 2).const_mul 12
-  simp only [bPolyT_eval, bPolyT_deriv, QPolyT_eval, QPolyT_deriv] at hb hq
-  have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
-  have := hb.div hq hne
-  unfold BF dBF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
-lemma hasDerivAt_GB (t : ℝ) : HasDerivAt GB (hB t) t := by
-  have h : t ^ 2 + t + 1 ≠ 0 := by nlinarith [sq_nonneg (t + 1 / 2)]
-  have hn : HasDerivAt (fun t : ℝ => -21 * t ^ 3 * (t ^ 2 + t + 1) - 7 * t + 1)
-      (-21 * (3 * t ^ 2) * (t ^ 2 + t + 1) + -21 * t ^ 3 * (2 * t + 1) - 7) t := by
-    have := ((((hasDerivAt_pow 3 t).const_mul (-21)).mul
-      (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
-      ((hasDerivAt_id t).const_mul 7)).add_const 1
-    convert this using 1
-    simp only [Pi.add_apply, id, Nat.cast_ofNat]
-    ring
-  have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
-    have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
-    convert this using 1
-    simp only [Pi.add_apply, id, Nat.cast_ofNat]
-    ring
-  have := hn.div hd (mul_ne_zero (by norm_num) h)
-  have hq : 0 < t ^ 2 + t + 1 := by nlinarith [sq_nonneg (t + 1 / 2)]
-  have d3 : (12 * (t ^ 2 + t + 1) ^ 3) ≠ 0 := by positivity
-  have d2 : ((12 * (t ^ 2 + t + 1)) ^ 2) ≠ 0 := by positivity
-  have e : hB t = ((7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) + 2 * (t + 2) * (3 * t + 1) -
-      63 * t ^ 2 * (t ^ 2 + t + 1) ^ 3) / (12 * (t ^ 2 + t + 1) ^ 3) := by
-    rw [eq_div_iff d3]
-    unfold hB
-    rw [add_mul, sub_mul, div_mul_cancel₀ _ d3, div_mul_cancel₀ _ d3]
-    ring
-  unfold GB
-  convert this using 1
-  rw [e, div_eq_div_iff d3 d2]
-  ring
-
-lemma continuous_hB : Continuous hB := by
-  have hd : ∀ y : ℝ, 12 * (y ^ 2 + y + 1) ^ 3 ≠ 0 := fun y => by
-    have := tq_pos y; positivity
-  unfold hB
-  refine ((Continuous.div (by fun_prop) (by fun_prop) hd).sub (by fun_prop)).add
-    (Continuous.div (by fun_prop) (by fun_prop) hd)
-
-theorem integral_hB : ∫ t in (0 : ℝ)..1, hB t = -2 := by
-  rw [integral_eq_sub_of_hasDerivAt (fun t _ => hasDerivAt_GB t)
-    (continuous_hB.intervalIntegrable _ _), GB_one_sub_zero]
-
 /-! ## The integrated identity `∫₀¹∫₀¹ 𝒟ₓR ds dt = −2` -/
 
 lemma cont_QF (x : ℝ) : Continuous fun p : ℝ × ℝ => QF p.1 p.2 x := by
   unfold QF uF cF; fun_prop
-lemma cont_aF (x : ℝ) : Continuous fun p : ℝ × ℝ => aF p.1 p.2 x := by unfold aF; fun_prop
-lemma cont_bF (x : ℝ) : Continuous fun p : ℝ × ℝ => bF p.1 p.2 x := by unfold bF; fun_prop
-lemma cont_asF (x : ℝ) : Continuous fun p : ℝ × ℝ => asF p.1 p.2 x := by unfold asF; fun_prop
-lemma cont_btF (x : ℝ) : Continuous fun p : ℝ × ℝ => btF p.1 p.2 x := by unfold btF; fun_prop
-lemma cont_QsF (x : ℝ) : Continuous fun p : ℝ × ℝ => QsF p.1 p.2 x := by unfold QsF; fun_prop
-lemma cont_QtF (x : ℝ) : Continuous fun p : ℝ × ℝ => QtF p.1 p.2 x := by unfold QtF; fun_prop
-
-lemma continuousOn_dAF {x : ℝ} (hx : x < 1 / 9) :
-    ContinuousOn (fun p : ℝ × ℝ => dAF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
-  unfold dAF
-  apply ContinuousOn.div
-  · exact (((cont_asF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_aF x)).mul
-      (cont_QsF x))).continuousOn
-  · exact (continuous_const.mul ((cont_QF x).pow 3)).continuousOn
-  · rintro ⟨s, t⟩ ⟨hs, ht⟩
-    exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
-
 lemma continuousOn_dBF {x : ℝ} (hx : x < 1 / 9) :
     ContinuousOn (fun p : ℝ × ℝ => dBF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
+  have cont_QtF (x : ℝ) : Continuous fun p : ℝ × ℝ => QtF p.1 p.2 x := by unfold QtF; fun_prop
+  have cont_btF (x : ℝ) : Continuous fun p : ℝ × ℝ => btF p.1 p.2 x := by unfold btF; fun_prop
+  have cont_bF (x : ℝ) : Continuous fun p : ℝ × ℝ => bF p.1 p.2 x := by unfold bF; fun_prop
   unfold dBF
   apply ContinuousOn.div
   · exact (((cont_btF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_bF x)).mul
@@ -137,29 +56,6 @@ lemma continuousOn_dBF {x : ℝ} (hx : x < 1 / 9) :
     exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
 
 attribute [local irreducible] dAF dBF AF BF aF bF asF btF QsF QtF QF DxR
-
-/-- The inner `s`-integral of `∂ₛA` by the fundamental theorem of calculus. -/
-lemma integral_dAF_s {t x : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
-    ∫ s in (0 : ℝ)..1, dAF s t x = AF 1 t x - AF 0 t x := by
-  refine integral_eq_sub_of_hasDerivAt (f := fun s => AF s t x) ?_ ?_
-  · intro s hs
-    exact hasDerivAt_AF_s (QF_pos (mem_Icc_of_uIcc hs) ht hx).ne'
-  · apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le zero_le_one]
-    have := continuousOn_dAF hx
-    exact this.comp (Continuous.continuousOn (f := fun s : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
-      (fun s hs => ⟨hs, ht⟩)
-
-lemma integral_dBF_t {s x : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
-    ∫ t in (0 : ℝ)..1, dBF s t x = BF s 1 x - BF s 0 x := by
-  refine integral_eq_sub_of_hasDerivAt (f := fun t => BF s t x) ?_ ?_
-  · intro t ht
-    exact hasDerivAt_BF_t (QF_pos hs (mem_Icc_of_uIcc ht) hx).ne'
-  · apply ContinuousOn.intervalIntegrable
-    rw [uIcc_of_le zero_le_one]
-    have := continuousOn_dBF hx
-    exact this.comp (Continuous.continuousOn (f := fun t : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
-      (fun t ht => ⟨hs, ht⟩)
 
 lemma integrable_dBF {x : ℝ} (hx : x < 1 / 9) :
     Integrable (Function.uncurry fun t s => dBF s t x)
@@ -175,6 +71,101 @@ lemma integrable_dBF {x : ℝ} (hx : x < 1 / 9) :
 /-- **`∫₀¹∫₀¹ 𝒟ₓR ds dt = −2` for every `x < 1/9`.** -/
 theorem integral_DxR {x : ℝ} (hx : x < 1 / 9) :
     ∫ t in (0 : ℝ)..1, ∫ s in (0 : ℝ)..1, DxR s t x = -2 := by
+  have integral_dBF_t {s x : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
+      ∫ t in (0 : ℝ)..1, dBF s t x = BF s 1 x - BF s 0 x := by
+    have hasDerivAt_BF_t {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+        HasDerivAt (fun t => BF s t x) (dBF s t x) t := by
+      have hb := (bPolyT s x).hasDerivAt t
+      have hq := (((QPolyT s x).hasDerivAt t).pow 2).const_mul 12
+      simp only [bPolyT_eval, bPolyT_deriv, QPolyT_eval, QPolyT_deriv] at hb hq
+      have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
+      have := hb.div hq hne
+      unfold BF dBF
+      convert this using 1
+      simp only [Pi.pow_apply]
+      field_simp
+      ring
+    refine integral_eq_sub_of_hasDerivAt (f := fun t => BF s t x) ?_ ?_
+    · intro t ht
+      exact hasDerivAt_BF_t (QF_pos hs (mem_Icc_of_uIcc ht) hx).ne'
+    · apply ContinuousOn.intervalIntegrable
+      rw [uIcc_of_le zero_le_one]
+      have := continuousOn_dBF hx
+      exact this.comp (Continuous.continuousOn (f := fun t : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
+        (fun t ht => ⟨hs, ht⟩)
+  have continuousOn_dAF {x : ℝ} (hx : x < 1 / 9) :
+      ContinuousOn (fun p : ℝ × ℝ => dAF p.1 p.2 x) (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) := by
+    have cont_QsF (x : ℝ) : Continuous fun p : ℝ × ℝ => QsF p.1 p.2 x := by unfold QsF; fun_prop
+    have cont_asF (x : ℝ) : Continuous fun p : ℝ × ℝ => asF p.1 p.2 x := by unfold asF; fun_prop
+    have cont_aF (x : ℝ) : Continuous fun p : ℝ × ℝ => aF p.1 p.2 x := by unfold aF; fun_prop
+    unfold dAF
+    apply ContinuousOn.div
+    · exact (((cont_asF x).mul (cont_QF x)).sub ((continuous_const.mul (cont_aF x)).mul
+        (cont_QsF x))).continuousOn
+    · exact (continuous_const.mul ((cont_QF x).pow 3)).continuousOn
+    · rintro ⟨s, t⟩ ⟨hs, ht⟩
+      exact mul_ne_zero (by norm_num) (pow_ne_zero _ (QF_pos hs ht hx).ne')
+  /- The inner `s`-integral of `∂ₛA` by the fundamental theorem of calculus. -/
+  have integral_dAF_s {t x : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hx : x < 1 / 9) :
+      ∫ s in (0 : ℝ)..1, dAF s t x = AF 1 t x - AF 0 t x := by
+    have hasDerivAt_AF_s {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+        HasDerivAt (fun s => AF s t x) (dAF s t x) s := by
+      have ha := (aPolyS t x).hasDerivAt s
+      have hq := (((QPolyS t x).hasDerivAt s).pow 2).const_mul 12
+      simp only [aPolyS_eval, aPolyS_deriv, QPolyS_eval, QPolyS_deriv] at ha hq
+      have hne : (12 * QF s t x ^ 2) ≠ 0 := mul_ne_zero (by norm_num) (pow_ne_zero _ hQ)
+      have := ha.div hq hne
+      unfold AF dAF
+      convert this using 1
+      simp only [Pi.pow_apply]
+      field_simp
+      ring
+    refine integral_eq_sub_of_hasDerivAt (f := fun s => AF s t x) ?_ ?_
+    · intro s hs
+      exact hasDerivAt_AF_s (QF_pos (mem_Icc_of_uIcc hs) ht hx).ne'
+    · apply ContinuousOn.intervalIntegrable
+      rw [uIcc_of_le zero_le_one]
+      have := continuousOn_dAF hx
+      exact this.comp (Continuous.continuousOn (f := fun s : ℝ => ((s, t) : ℝ × ℝ)) (by fun_prop))
+        (fun s hs => ⟨hs, ht⟩)
+  have integral_hB : ∫ t in (0 : ℝ)..1, hB t = -2 := by
+    have continuous_hB : Continuous hB := by
+      have hd : ∀ y : ℝ, 12 * (y ^ 2 + y + 1) ^ 3 ≠ 0 := fun y => by
+        have := tq_pos y; positivity
+      unfold hB
+      refine ((Continuous.div (by fun_prop) (by fun_prop) hd).sub (by fun_prop)).add
+        (Continuous.div (by fun_prop) (by fun_prop) hd)
+    have hasDerivAt_GB (t : ℝ) : HasDerivAt GB (hB t) t := by
+      have h : t ^ 2 + t + 1 ≠ 0 := by nlinarith [sq_nonneg (t + 1 / 2)]
+      have hn : HasDerivAt (fun t : ℝ => -21 * t ^ 3 * (t ^ 2 + t + 1) - 7 * t + 1)
+          (-21 * (3 * t ^ 2) * (t ^ 2 + t + 1) + -21 * t ^ 3 * (2 * t + 1) - 7) t := by
+        have := ((((hasDerivAt_pow 3 t).const_mul (-21)).mul
+          (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1)).sub
+          ((hasDerivAt_id t).const_mul 7)).add_const 1
+        convert this using 1
+        simp only [Pi.add_apply, id, Nat.cast_ofNat]
+        ring
+      have hd : HasDerivAt (fun t : ℝ => 12 * (t ^ 2 + t + 1)) (12 * (2 * t + 1)) t := by
+        have := (((hasDerivAt_pow 2 t).add (hasDerivAt_id t)).add_const 1).const_mul 12
+        convert this using 1
+        simp only [Pi.add_apply, id, Nat.cast_ofNat]
+        ring
+      have := hn.div hd (mul_ne_zero (by norm_num) h)
+      have hq : 0 < t ^ 2 + t + 1 := by nlinarith [sq_nonneg (t + 1 / 2)]
+      have d3 : (12 * (t ^ 2 + t + 1) ^ 3) ≠ 0 := by positivity
+      have d2 : ((12 * (t ^ 2 + t + 1)) ^ 2) ≠ 0 := by positivity
+      have e : hB t = ((7 * t ^ 4 + 5 * t ^ 3 - 9 * t ^ 2 - 24 * t - 12) + 2 * (t + 2) * (3 * t + 1) -
+          63 * t ^ 2 * (t ^ 2 + t + 1) ^ 3) / (12 * (t ^ 2 + t + 1) ^ 3) := by
+        rw [eq_div_iff d3]
+        unfold hB
+        rw [add_mul, sub_mul, div_mul_cancel₀ _ d3, div_mul_cancel₀ _ d3]
+        ring
+      unfold GB
+      convert this using 1
+      rw [e, div_eq_div_iff d3 d2]
+      ring
+    rw [integral_eq_sub_of_hasDerivAt (fun t _ => hasDerivAt_GB t)
+      (continuous_hB.intervalIntegrable _ _), GB_one_sub_zero]
   -- split the integrand by the certificate, then integrate `∂ₛA` in `s`
   have step1 : ∀ t ∈ uIcc (0 : ℝ) 1, ∫ s in (0 : ℝ)..1, DxR s t x =
       (AF 1 t x - AF 0 t x) + ∫ s in (0 : ℝ)..1, dBF s t x := by
@@ -242,32 +233,6 @@ def F2Z (x : ℝ) : ℝ := ∫ p in SQ, RxxF p.2 p.1 x
 
 lemma measurableSet_SQ : MeasurableSet SQ := measurableSet_Icc.prod measurableSet_Icc
 
-lemma hasDerivAt_RF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun x => RF s t x) (RxF s t x) x := by
-  have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
-    have := (hasDerivAt_id x).const_mul (cF s t)
-    unfold QF
-    convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
-    simp
-  have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
-  unfold RF RxF
-  convert this using 1
-  ring
-
-lemma hasDerivAt_RxF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
-    HasDerivAt (fun x => RxF s t x) (RxxF s t x) x := by
-  have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
-    have := (hasDerivAt_id x).const_mul (cF s t)
-    unfold QF
-    convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
-    simp
-  have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
-  unfold RxF RxxF
-  convert this using 1
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
 lemma cont_RF_on {x : ℝ} (hx : x < 1 / 9) : ContinuousOn (fun p : ℝ × ℝ => RF p.2 p.1 x) SQ := by
   unfold RF
   apply ContinuousOn.div
@@ -303,6 +268,17 @@ lemma ball_bound {x₀ x : ℝ} (_hx₀ : x₀ < 1 / 9) (hx : x ∈ Metric.ball 
 
 /-- **`F′ = ∫∫ ∂ₓR`** for `x < 1/9`. -/
 theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x₀) x₀ := by
+  have hasDerivAt_RF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+      HasDerivAt (fun x => RF s t x) (RxF s t x) x := by
+    have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
+      have := (hasDerivAt_id x).const_mul (cF s t)
+      unfold QF
+      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      simp
+    have := (hasDerivAt_const x (1 + uF s t)).div hq hQ
+    unfold RF RxF
+    convert this using 1
+    ring
   set ε := min ((1 / 9 - x₀) / 2) (1 / 18) with hε
   have hε0 : 0 < ε := eps_pos hx₀
   have hball : ∀ x ∈ Metric.ball x₀ ε, x < 1 / 9 := fun x hx => by
@@ -336,6 +312,19 @@ theorem hasDerivAt_FZ {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt FZ (F1Z x
 
 /-- **`F″ = ∫∫ ∂ₓ²R`** for `x < 1/9`. -/
 theorem hasDerivAt_F1Z {x₀ : ℝ} (hx₀ : x₀ < 1 / 9) : HasDerivAt F1Z (F2Z x₀) x₀ := by
+  have hasDerivAt_RxF {s t x : ℝ} (hQ : QF s t x ≠ 0) :
+      HasDerivAt (fun x => RxF s t x) (RxxF s t x) x := by
+    have hq : HasDerivAt (fun x => QF s t x) (-cF s t) x := by
+      have := (hasDerivAt_id x).const_mul (cF s t)
+      unfold QF
+      convert (hasDerivAt_const x ((1 + uF s t) ^ 2)).sub this using 1
+      simp
+    have := (hasDerivAt_const x ((1 + uF s t) * cF s t)).div (hq.pow 2) (pow_ne_zero 2 hQ)
+    unfold RxF RxxF
+    convert this using 1
+    simp only [Pi.pow_apply]
+    field_simp
+    ring
   set ε := min ((1 / 9 - x₀) / 2) (1 / 18) with hε
   have hε0 : 0 < ε := eps_pos hx₀
   have hball : ∀ x ∈ Metric.ball x₀ ε, x < 1 / 9 := fun x hx => by

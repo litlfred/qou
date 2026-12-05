@@ -46,6 +46,8 @@ sentence after that.
 
 Measured companion, with the `q0` figures and the `pn` near-cancellation:
 `the_free_energy_reading_has_no_energy_spectrum_probe.py`. Bean `qou-qnqf`.
+
+Archimedean step: T2 `no_real_energy_for_minus_block`
 -/
 
 namespace QOU.Mass.FreeEnergySigned
