@@ -584,7 +584,7 @@ end ThirdSingularSite
 
 section BoundFormQGevrey
 
-open QOU.Mathlib.QGevreyOrder
+open QGevreyOrder
 
 /-- **RSZ Astérisque 355 §1.3.2 big-O bound-form q-Gevrey order (`qou-slvl` item 1):**
 `a ∈ ℂ[[z]]_{q; s}` iff `∃ C > 0, ∃ A > 0, ∀ n, ‖a n‖ ≤ C * A^n * q^(s * n² / 2)`.

@@ -54,9 +54,9 @@ Lean). **The 5₂ sum rule is PROVED**:
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoAbelFiveTerm
+namespace FiveTwoAbelFiveTerm
 
-open QOU.QPochhammer QOU.Archimedean QOU.QBeta.FiveTwoRogersReflection
+open QOU.QPochhammer QOU.Archimedean FiveTwoRogersReflection
 open Filter Topology
 
 variable {x y : ℝ}
@@ -491,4 +491,4 @@ theorem extended_sum {x : ℝ} (hx : x ^ 3 - 2 * x ^ 2 - x + 1 = 0)
   obtain ⟨h1, h2, h3⟩ := extended_targets hx hlo hhi
   linarith
 
-end QOU.QBeta.FiveTwoAbelFiveTerm
+end FiveTwoAbelFiveTerm
