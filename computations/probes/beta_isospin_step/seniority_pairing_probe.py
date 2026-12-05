@@ -11,9 +11,10 @@ import mpmath as mp  # noqa: E402
 mp.mp.dps = 20
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 
-ev = TetrahedralSimplicialEvaluator(q_at(20), mp.mpf(str(M_E_MEV)), mp.mpf("938.2720894273242"), max_a=300)
+ev = TetrahedralSimplicialEvaluator(q_at(20), mp.mpf(str(M_E_MEV)), mp.mpf(str(M_P_MEV_VALIDATION)), max_a=300)
 J0 = float(ev.b_pair_mev * (1 - ev.w_like_ratio))
 
 

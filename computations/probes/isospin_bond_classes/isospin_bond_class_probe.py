@@ -42,6 +42,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from pauli_ladder_conditional import ladder_shift  # noqa: E402
@@ -53,7 +54,7 @@ AME = REPO / "computations/data/ame2020.json"
 OUT = HERE / "isospin-bond-classes.witness.json"
 BANDS = [(2, 16), (17, 56), (57, 150), (151, 300), (2, 300)]
 
-ev = TetrahedralSimplicialEvaluator(q_at(30), mp.mpf(str(M_E_MEV)), mp.mpf("938.2720894273242"), max_a=300)
+ev = TetrahedralSimplicialEvaluator(q_at(30), mp.mpf(str(M_E_MEV)), mp.mpf(str(M_P_MEV_VALIDATION)), max_a=300)
 BP, R, RHO, WH = (float(ev.b_pair_mev), float(ev.w_like_ratio), float(ev.rho_q1), float(ev.w_hinge))
 W = {"e": BP * (1 - R), "f": BP * RHO, "t": BP * RHO**2, "h": WH}
 
@@ -177,7 +178,7 @@ def main() -> int:
                 Q[(z, a - z)] = q
     eps_f = 24.0751602024836  # computations/pauli_ladder_conditional.py at the model m_N
     summ = json.loads(MT.read_text())["data"]["summary"]
-    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - 1.29333236  # model minus AME n-p
+    free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION)  # model minus AME n-p
     T = []
     for (Z, N), qa in sorted(Q.items()):
         A = Z + N

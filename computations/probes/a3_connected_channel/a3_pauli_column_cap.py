@@ -20,6 +20,8 @@ from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import a3_connected_channel_forward as F  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1]))
+from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION  # noqa: E402
 
 mm.mp.dps = 50
 q, h, z = F.q, F.h, F.z
@@ -178,7 +180,7 @@ def run(A):
     }
 
 
-AME = {2: {"2H": 2.22457}, 3: {"3H": 8.48180, "3He": 7.71804}, 4: {"4He": 28.29566},
+AME = {2: {"2H": 2.22457}, 3: {"3H": 8.48180, "3He": float(AME_B_HE3_MEV_VALIDATION)}, 4: {"4He": float(AME_B_HE4_MEV_VALIDATION)},
        5: {"5He": 27.41, "5Li": 26.33}, 6: {"6He": 29.27, "6Li": 31.99},
        7: {"7Li": 39.24, "7Be": 37.60}, 8: {"8Be": 56.50}}
 
