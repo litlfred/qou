@@ -45,6 +45,9 @@ Input : iterative-lp-dual-h6-deuteron.witness.json  (y_λ, χ^λ(β_D) at q_0)
 Output: deuteron-real-sdp.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — bridge: reads a witness that co-moved into a cluster subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -79,7 +82,7 @@ LEAN_UNIQUENESS_REF = "qou:QOU.BraidKnot.deuteron_uniqueness_closed"
 
 # AME2020 deuteron binding energy (MeV) — RHS for the physical constraint.
 # Matches the repo-wide constant (probe_k_ud_*, applied_uniqueness_mass_table).
-B_D_AME_MeV = 2.22456607
+B_D_AME_MeV = _NI.AME2020_B_H2_MEV
 # 9-pair color-flavor structure of p=uud × n=udd: 2·(u,u)+4·(u,d)+1·(d,u)+2·(d,d).
 # Neutron-heavy 5:4 weighting with a bar-involution sign flip on the mixed
 # (u,d)/(d,u) channel (probe_k_ud_fractional_and_alt_ansatz.nine_pair_ratio).

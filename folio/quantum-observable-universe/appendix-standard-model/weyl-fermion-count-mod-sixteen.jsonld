@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-weyl-fermion-count-mod-sixteen",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weyl-fermion-count-mod-sixteen",
+  "kind": "proposition",
+  "title": "One generation cancels the mod-16 anomaly only with the neutral singlet",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "witt-group",
+    "anomaly"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
+  "text": "weyl-fermion-count-mod-sixteen.md",
+  "provenance": "authored"
+}

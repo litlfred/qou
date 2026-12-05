@@ -58,7 +58,7 @@ exist only on the whole tower (the inverse limit over levels, or `SL₂(ℤ)` it
 Everything is sorry-free, axiom-free and generic.
 -/
 
-namespace QOU.Infra.QuantumModular
+namespace QuantumModular
 
 variable {G : Type*} [Group G] {M : Type*} [AddCommGroup M]
 
@@ -272,4 +272,4 @@ def unitsZModAutFactor (N : ℕ) (K : Type*) [CommRing K] : AutFactor (ZMod N)ˣ
 
 end AutFactor
 
-end QOU.Infra.QuantumModular
+end QuantumModular

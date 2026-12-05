@@ -5,7 +5,7 @@ import QOU.Transcendental.QCalculus.HadamardQuotient
 # Hadamard's factorisation theorem, assembled
 
 Beans `qou-n4pv` / `qou-kp89`. This file discharges the class
-`QOU.Mathlib.HadamardFactorization.HasHadamardFactorization`.
+`HadamardFactorization.HasHadamardFactorization`.
 
 ## Proved here (sorry-free, no new axioms)
 
@@ -40,7 +40,7 @@ open Filter Topology Set Function
 
 namespace QOU.Mathlib.HadamardAssembly
 
-open QOU.Mathlib.HadamardFactorization
+open HadamardFactorization
 open QOU.Mathlib.HadamardMinimumModulus (minModConst two_le_minModConst
   exp_neg_le_norm_weierstrassFactor_div growthD growthD_nonneg exponent_le_growthD
   add_rpow_le_two_rpow_mul)
@@ -210,8 +210,8 @@ theorem exists_polynomial_of_eq_exp_mul_canonicalProduct [Countable ι] {f g : �
     obtain ⟨A', C', hA', hC', hb⟩ := norm_exp_le_of_eq_exp_mul_canonicalProduct p hg ha hσ0
       (le_trans hpρ hσρ.le) hσp (hs σ hσρ) hτ.le hστ hC hbound hfac
     have hτ0 : 0 ≤ τ := by linarith
-    obtain ⟨K, hK⟩ := QOU.Mathlib.HadamardZeroFree.exists_norm_le_of_norm_exp_le hg hτ0 hC' hA' hb
-    exact QOU.Mathlib.HadamardZeroFree.exists_polynomial_of_norm_le hg hτ0 hK
+    obtain ⟨K, hK⟩ := HadamardZeroFree.exists_norm_le_of_norm_exp_le hg hτ0 hC' hA' hb
+    exact HadamardZeroFree.exists_polynomial_of_norm_le hg hτ0 hK
   obtain ⟨Q, -, hQ⟩ := key (ρ + 1) (by linarith)
   refine ⟨Q, ?_, hQ⟩
   have hdeg : (Q.natDegree : ℝ) ≤ ρ := by
@@ -239,10 +239,10 @@ theorem hadamard_factorization_unconditional_statement {f : ℂ → ℂ} {ρ : �
       (∀ z, Multipliable (fun i => weierstrassFactor p (z / a i)) ∧
             f z = Complex.exp (g.eval z) * ∏' i, weierstrassFactor p (z / a i)) := by
   obtain ⟨hc, ha, hz, hqd, hq0, hfac⟩ := hadamardQuotient_spec_of_order hf hf0 hρ
-  obtain ⟨h, hh, hqh⟩ := QOU.Mathlib.HadamardZeroFree.exists_entire_log hqd hq0
+  obtain ⟨h, hh, hqh⟩ := HadamardZeroFree.exists_entire_log hqd hq0
   have hs : ∀ σ, ρ < σ → Summable (fun i : zeroIndex f => ‖zeroSeq f i‖ ^ (-σ)) :=
     fun σ hσ => summable_zeroSeq_rpow hf.1
-      (QOU.Mathlib.ExponentOfConvergence.summable_divisor_mul_rpow_neg hf hf0 hρ hσ)
+      (ExponentOfConvergence.summable_divisor_mul_rpow_neg hf hf0 hρ hσ)
   have hfac' : ∀ z, f z = Complex.exp (h z) *
       ∏' i, weierstrassFactor ⌊ρ⌋₊ (z / zeroSeq f i) := fun z => by
     rw [(hfac z).2, hqh z]

@@ -36,7 +36,7 @@ with no edit here.
 |---|---|---|
 | Every `git commit` that stages `.lean` or a baseline | run by `scripts/pretooluse-bash-dispatch.sh` as `--base HEAD --warn --quiet` | warning in the session, never blocks (~40 s) |
 | Before sending a PR to the merge thread | `python3 scripts/strangler-ratchet-diff.py` (merge base with origin/main) | fix every line it prints |
-| Merging agent, per PR | same, on the PR head | name findings in the merge report (warning; see below) |
+| Merging agent, per PR | same, on the PR head | **blocks the merge** on exit 1 (see Gate status) |
 | Post-merge sweep on main | `python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
 
 Exit codes: 0 clean, 1 crossing found, 3 merge base unavailable (UNKNOWN, never
@@ -61,6 +61,21 @@ compares against an origin/main that is ahead of HEAD.
 - **coev-routing** (once PR #11316 merges): route the non-constructive step
   through `Located` / `WithinResolution` / `AdicCut` / a named `[Coev]`
   conjecture.
+- **saddle-exactness** (milestone qou-sdx0): give the saddle location in exact
+  form (closed form over Q, Q(zeta), rational multiples of pi, radicals, or a
+  named root of an explicit Z-polynomial with a root selector such as the sign of
+  Im or a rational bracket) and prove the critical equation there. A decimal,
+  `Float`, or a location known only by compactness / choice / IVT is a hit; so is
+  a saddle docstring that says "numerically", "≈" or "truncated". If the point is
+  pinned exactly later in the same declaration, list the marker with that reason
+  in `scripts/saddle-exactness-exclusions.json`.
+- **nonexact-compute** (milestone qou-sdx0): compute the value exactly (ℚ(q), ℤ[ζ],
+  a named algebraic number, an exact rational) and only evaluate at the end as a
+  closed-form cut. A new root finder, fit, PSLQ identification, quadrature, series
+  truncation without a closed-form remainder, `mp.dps`, typed-in float with 4+
+  digits, or `f64`/`Float` is a hit. Empirical inputs go in a labelled input table.
+  A probe that only checks an already-proved exact value may be listed with that
+  reason in `scripts/nonexact-compute-exclusions.json`.
 - **baseline grew:** never absorb growth. The only legitimate growth is a
   designed admit (`base-ring-audit.py --shrink` admitting a module that left the
   transcendental baseline, `coev-routing-audit.py --admit-moved` on a git
@@ -72,12 +87,26 @@ Never weaken a statement, add `sorry`, an `axiom`, a trivial `True` or
 
 ## Gate status
 
-Today the merge-time run is a **warning**, as the fsh-guts deletion guard is:
-the fast-merge ruling (2026-11-27) allows only `merge:guard` and the JSON-LD KG
-check to block. Whether a diff-scoped strangler crossing should block a merge is
-the owner's call (card asked 2026-12-04, thread "Keep every strangler
-closed"); record the answer in `docs/coordination/owner-rulings.md` and update
-this section and `qou-merge-workflow`.
+**Blocking in the merge queue; warnings everywhere else** (owner card
+2026-12-04, *"Block on merge queue only"*; ledger row in
+`docs/coordination/owner-rulings.md`).
+
+- **Merge queue: BLOCKS.** Before merging a PR, the merging agent runs
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head (merge base with
+  `origin/main`). Exit 1 means the PR adds a NEW crossing or grows a baseline:
+  do not merge it. Send the finding back to the PR's thread and merge the rest
+  of the queue. Baseline growth with a `Strangler-admit:` line in the PR body
+  whose reason is a designed admit (detector widened, module renamed into the
+  boundary) is accepted. Exit 3 (merge base unavailable) is UNKNOWN: deepen the
+  fetch and re-run; never treat it as a pass.
+- **Commit hook and PR checks: warn only.** The PreToolUse commit hook and any
+  per-PR or CI run stay warnings, so a session is never bricked and authors can
+  push work in progress.
+- **Backlog never blocks.** Only what the PR itself adds counts.
+
+Why: in the four hours after the guard landed as warn-only, 38 crossings
+reached main (1 boundary module, 37 base-ring files) from other threads'
+merges.
 
 ## Starting or closing a strangler
 

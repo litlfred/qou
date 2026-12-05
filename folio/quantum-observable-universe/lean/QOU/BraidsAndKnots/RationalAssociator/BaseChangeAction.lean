@@ -212,7 +212,7 @@ end Generic
 
 section EvK
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 variable {S' : Type*} [Ring S'] [Algebra K S'] [Algebra ℚ S'] [IsScalarTower ℚ K S']
 
@@ -272,7 +272,7 @@ end EvK
 
 section Transfer
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 theorem map_lift_ιK (L : U4 N →ₐ[ℚ] U4 N) (u : U4 N) :
     Algebra.TensorProduct.map (AlgHom.id K K) L (ιK K N u) = ιK K N (L u) := by
@@ -321,7 +321,7 @@ end Transfer
 
 section Step1
 
-variable {K : Type*} [Field K] [Algebra ℚ K] {N : ℕ}
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] {N : ℕ}
 
 /-- `ε(p)` is the value at `(0, 0)`. -/
 theorem eval_zero_zero {R : Type*} [Ring R] [Algebra ℚ R] (p : FreeAlgebra ℚ (Fin 2)) :

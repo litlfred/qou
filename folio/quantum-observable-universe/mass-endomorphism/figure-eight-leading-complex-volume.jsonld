@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-figure-eight-leading-complex-volume",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-leading-complex-volume",
+  "kind": "proposition",
+  "title": "The leading Neumann–Zagier form of the deformed $4_1$ complex volume: even, with $\\operatorname{Im}$ a harmonic quadratic form vanishing on the diagonals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/murakami2006",
+    "references/murakami2004",
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "complex-volume",
+    "neumann-zagier",
+    "figure-eight",
+    "cusp-modulus",
+    "deformed-volume"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightComplexVolume.imV₄₁",
+  "text": "figure-eight-leading-complex-volume.md",
+  "provenance": "authored"
+}

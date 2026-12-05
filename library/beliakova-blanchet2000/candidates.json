@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "beliakova-blanchet2000",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/0006227v3.pdf",
+  "sha256": "5fe699f42fee34249ea9e6f6d3c8c74bc402ce82d5b58d79558f79130ae1f3c0"
+ },
+ "provenance": {
+  "title": "Modular categories of types B, C and D",
+  "year": 2000
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}
