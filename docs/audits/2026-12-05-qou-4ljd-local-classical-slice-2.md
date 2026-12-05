@@ -49,7 +49,7 @@ ASK-FIRST) or are classical by content. One is gone from the tree.
 
 ## Side observation
 
-`QOU/MassTheory/LinearLayoutNoBulk.lean` fails lean-direct at line 288
-(`linearLayout_family_not_hasBulk`, `Filter.atTop` membership) against the restored cache.
-This is either cache-snapshot drift in `CoordinationBulkCriterion` or a real red; not
-touched here.
+`QOU/MassTheory/LinearLayoutNoBulk.lean` failed lean-direct at line 288 against the
+restored cache, and compiles once `scripts/lean-direct-cone.sh
+QOU.MassTheory.LinearLayoutNoBulk` rebuilds its stale cone (5 modules). So it was cache
+drift, not a red file on main.
