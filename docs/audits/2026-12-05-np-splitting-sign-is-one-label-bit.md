@@ -96,3 +96,29 @@ Applied under the standing rule on Dec 5 2026, matching the owner ruling of Dec 
 | `m_n − m_p` on the γγ base | qou-q6pp, #11677 | isospin order (label of the `K = q` line); same bit as the β⁻ vertex crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; `+` ⟺ `d`/`e⁻` on `K = q` ⟺ β⁻ is a positive crossing | `np_sign_gammaGamma`, `splitFactor_flip`, `betaMinus_swapped_pos/neg` |
 
 When #11357 merges, this row goes into `docs/audits/2026-12-04-one-ordering-sign-bits.md`.
+
+## Size of `m_n − m_p`: the two normalisations (Dec 5, comparison only)
+
+The scored functional normalises by the whole space, `[2]³` (the Markov normalisation, which
+makes the whole-space trace `z_D`). A particle's mass read as an expectation in its own sector
+normalises instead by the sector, `dim W = 3`. On the γγ base the two differ by `[2]³/3`,
+which is `8/3` at `q = 1` (front G recorded this ratio and did not use it).
+
+| reading, unit = canonical U-1 `m_e/f/(1 − ħ²)` | `q = 1` (in `m_e`) | `q₀` (MeV) |
+|---|---|---|
+| whole-space `h·t/[2]³` (D1, PR #11668) | 3/4 | 0.3499 |
+| sector expectation `h·t/3` | 2 | 0.9483 |
+| production flavour cell `2U ln q` (#11311, #11327) | 2 | 0.9485 |
+
+**Finding.** The production cell is the sector-normalised C1 functional with two substitutions:
+`V³ ↦ 1` (because `t/3 = 0.998` at `q₀`) and the log chart `2 ln q` in place of `h`. The two agree
+to 0.013 % at `q₀`. So the "count 2" of the cell is the K-jump `q − q⁻¹ ~ 2(q − 1)`, read per
+nucleon state. It is not a separate count. The sector-normalised value is algebraic in `q`,
+which makes it an exact replacement candidate for the transcendental `ln q` in the cell
+(exactness strangler).
+
+**What it does not do.** It does not close the size. In the sector reading, `m_n − m_p = 0.948`
+MeV against 1.293 (×1.36 short), and then `Q_β = 0.437` MeV against 0.782. In D1 with the
+sector normalisation, `Q_β = 0.948` MeV (+21 %, the known C9-H excess). These are the existing
+cell numbers. The size gap is the strong unit, as in #11311. No normalisation is adopted.
+Choosing one would change `def:sector-labelled-mass` and needs the owner's card.

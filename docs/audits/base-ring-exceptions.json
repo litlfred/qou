@@ -1,5 +1,20 @@
 {
  "files": {
+  "BraidKnotOctonion/JimboImageTowerHighestWeight.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Field-bound upstream: the highest-weight character is glued over the Jimbo image tower, which is built from JimboActionKernel.jimbo over a field. hwSub, hwHom and strandBraid_col are over a comm ring."
+  },
+  "BraidKnotOctonion/JimboImageTowerLaurent.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
+  },
+  "BraidKnotOctonion/JimboImageTower.lean": {
+   "field-class": 1,
+   "pr": "#11624",
+   "reason": "Field-bound upstream: the tower is the image of JimboActionKernel.jimbo and its trace is jimboMarkov, both stated over a field (q inverse, the (1+q^2) normalisation, NotRootOfUnity); level injectivity uses the generic-field kernel theorem jimbo_eq_zero_iff_wtrace_generic."
+  },
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
    "pr": "#11432",
@@ -26,6 +41,11 @@
    "field-tactic": 2,
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/TraceQuotFrobeniusGram.lean": {
+   "field-class": 1,
+   "pr": "#11610",
+   "reason": "Frobenius form on the semisimple quotient H_n/rad over a field: it is stated on TraceQuotGeneric's quotient, whose seminormal (Hoefsmit) representations divide by quantum integers, and on its Wedderburn isomorphism with matrix blocks over K; generic q, so no comm-ring restatement exists without rebuilding that upstream construction."
   },
   "CompactQuantumMetrics/OqSU2BudgetSign.lean": {
    "field-class": 1,
@@ -151,6 +171,64 @@
    "field-class": 2,
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
+  },
+  "QOU/Core/CutApply.lean": {
+   "field-class": 1,
+   "pr": "cut-apply",
+   "reason": "operations on cuts over an ordered field K: Located / WithinResolution (QOU.Core.LawvereCut) are defined over an ordered field, and locatedness of a sum halves ε; same carrier as LawvereCut/CutLimit/ArchimedeanStep"
+  },
+  "QOU/Core/HeckeBlockBondCubicY2111.lean": {
+   "field-class": 1,
+   "field-tactic": 25,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockBondCubicY221.lean": {
+   "field-class": 1,
+   "field-tactic": 21,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockBondCubicY311.lean": {
+   "field-class": 1,
+   "field-tactic": 35,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockHoefsmitOrth42.lean": {
+   "field-class": 1,
+   "field-tactic": 18,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke32.lean": {
+   "field-class": 1,
+   "field-tactic": 14,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke33.lean": {
+   "field-class": 1,
+   "field-tactic": 14,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke41.lean": {
+   "field-class": 1,
+   "field-tactic": 18,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke51.lean": {
+   "field-class": 1,
+   "field-tactic": 22,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/MassTheory/YoungTL6.lean": {
+   "field-class": 1,
+   "pr": "#11587",
+   "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "field-class": 3,
