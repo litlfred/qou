@@ -74,7 +74,18 @@ Pre-commitment: no number below is to be computed until the go decision, and non
 **Worthwhile as a clearly labelled speculation, at small scale; not worthwhile as a "zero-parameter replication of TDDFT".** The missing many-electron shell admittance is the real research content; the Kron machinery is the easy half. The measured targets carry unresolved systematics, and the paste's central benefit claims (cost ratio, 10¹⁸ explanation, zero parameters) do not survive §§2, 3 and 5.
 
 Options (the card carries the full frame): **A** stop; **B** proceed to a parameterised model study under P0–P4 inside `folio/speculative-open-problems/` (needs your consent for speculative content); **C** first do a 1-hour literature pass (Czerski, Kasagi–Ichimaru, Pd/Ti data) and then decide.
-Recommendation (my judgement): **C**, then **B** only if P0's parameter table can be written honestly.
+Outcome: option C was taken; the P0 table (§7a) stops at row 1 (no fit-free length map), so the line is closed as a documented negative until an atomic length scale is derived.
+
+## 7a. P0 parameter table (no compute) — result: STOPS at row 1, documented negative
+
+Rule applied (owner, 2026-12-05: "worthwhile only if no fitting"; coordinator: stop at the first choice with no corpus source). Corpus search: `folio/quantum-observable-universe` markdown/Lean for Bohr radius, atomic length, lattice constant, Z-dependence, Pd/palladium, screening, plus `FccContinuumPressureRadius` and the shell-readout blocks.
+
+| # | Free choice | Corpus source that fixes it without reference to U_e data | Verdict |
+|---|---|---|---|
+| 1 | Map from the lattice constant (a ≈ 4.02 Å) and the d–d approach length to a tower index k / length in the q-cell | **None found.** The FCC structure in the corpus (`FccContinuumPressureRadius`, `fccNN`: 12 nearest neighbours) is a *nuclear-cell* lattice with the ball anchor in units of the cell; no block maps an atomic length (Bohr radius, Å) onto a power of q₀. `fine-structure-observation` and the shell blocks give shell *numbers*, not an atomic length scale, and α_em remains Conditional. | **UNSOURCED, stop** |
+| 2–8 | Turns ratio; r_turn / ω; port definition; per-species d-shell admittance (Pd, Ti, Ta); loading x; vacancy model; energy scale (U-1) | Not evaluated, per the stop rule. Already known unsourced: no many-electron admittance and no Z-dependence in the corpus (§4); E₀ scale awaits the U-1 Reading. | not reached |
+
+**Conclusion.** The calculation cannot currently be written without a length-scale input that the corpus does not supply. Any value of that input would be chosen with a target U_e in view, i.e. a fit under the NO-FITTING rule. Documented negative: **scope-(a)** (this construction as specified, with the corpus as it stands, has no fit-free length map); not a structural exclusion. What would reopen it: a corpus derivation of an atomic length scale (e.g. Bohr radius / a₀ from q₀ and the electron shell data) that does not use U_e or any screening measurement. Until then, no model study; no new files.
 
 ## 8. Not verified / not done
 
