@@ -13,12 +13,12 @@ Mass-tower sibling M6 (Dec 4–5 2026). No measured value enters; nothing is ado
 ## Setting
 
 Convention D's Markov trace is the pivotal trace `Tr(K^{⊗n} ·)/[2]ⁿ` with
-`K = diag(q, q⁻¹)` (`FlavourWeightSplit`). Call the line where `K = q` the *`K = q` line*.
-Convention D does **not** single it out: with the Jimbo crossing `Ř`
-(`ChargedCurrentChiralitySelection.jimboPos`) both `K` and `K⁻¹` give
-`Tr(·⊗· Ř)/[2]² = q³/(q²+1) = z_D` (probe `np_sign_label_bit_probe.py`), because swapping
-the two lines conjugates `Ř` to `PŘP`, which is undone by reversing the strand order, and the
-Markov trace is reversal-invariant. So *which flavour sits on the `K = q` line* is a free bit.
+`K = diag(q, q⁻¹)` (`FlavourWeightSplit`). Convention D fixes the *line*: with the Jimbo `Ř`
+only `K = diag(q, q⁻¹)` makes the partial quantum trace scalar
+(`OverStrandWeight.ptr_markov`, `ptr_other_not_scalar`). Call it the *`K = q` line* (`e₁`).
+Convention D does not fix the *flavour* on that line. The corpus fixes it by the dictionary
+`K = q^{2T³}` (`u`, `T³ = +½`, on `e₁`; `OverStrandWeight` reading, from an older over/under
+wording of `def:down-quark`).
 That label is the Boolean `o` below; `o = true` is the corpus convention
 (`0 = u / ν` in `ChargedCurrentChiralitySelection`, `K = q` on `W_p` in `FlavourWeightSplit`).
 

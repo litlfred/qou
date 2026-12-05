@@ -7,13 +7,17 @@ Probe: `computations/probes/np_sign_label_bit_probe.py` (exact sympy, its own Ji
 
 ## Result
 
-1. **Convention D cannot fix the bit (scope (b)).** Call the line where `K = q` the
-   *`K = q` line*. Both `K` and `K⁻¹` give the Markov parameter with the Jimbo `Ř`:
-   `Tr(K^{±1}⊗K^{±1} Ř)/[2]² = q³/(q²+1) = z_D` (probe). Swapping the two lines conjugates
-   `Ř` to `PŘP`, which a strand-order reversal undoes, and the Markov trace is
-   reversal-invariant. So whether `u` (and `ν`) or `d` (and `e⁻`) sits on the `K = q` line is
-   **one label bit `o`** that no convention-D trace sees. The corpus has `o = true`
-   (`u`/`ν` on `K = q`).
+1. **Convention D fixes the line, not the flavour on it.** With the Jimbo `Ř`, only
+   `K = diag(q, q⁻¹)` makes the partial quantum trace scalar (`OverStrandWeight.ptr_markov`,
+   `ptr_other_not_scalar`). So the `K = q` line `e₁` is fixed. *Correction (Dec 5):* an earlier
+   version of this audit said `K⁻¹` also works. It checked only the full two-strand trace, which
+   does agree (probe), not the partial trace, which is not scalar. Which flavour sits on `e₁` is
+   the dictionary `K = q^{2T³}` (`u` on `e₁`). The corpus states this in the `OverStrandWeight`
+   reading, from an older over/under wording of `def:down-quark`. The current `def:down-quark`
+   says only that `d` carries `T³ = −½` and that its crossings are positive. Call the flavour
+   on `e₁` the **label bit `o`**. The corpus has `o = true` (`u`/`ν` on `K = q`). Prior work:
+   `NeutronHeavierSign.lean` row R5 (`single_flip_swaps`) already shows that one label flip
+   swaps p and n.
 2. **Two derivations of `m_n − m_p`, one sign factor.** The Cartan-refined labelled trace
    (flavour-C1 note §3) gives `m_n − m_p = c·t·(w_d − w_u)` (`labelled_split_eq`). The
    convention-D pair mass with pivotal strand masses `μ_a = μ·w_a` gives `κ·μ·(w_d − w_u)`

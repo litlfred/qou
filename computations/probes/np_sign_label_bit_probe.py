@@ -22,7 +22,11 @@ R = sp.zeros(4)
 R[0, 0] = q; R[3, 3] = q; R[1, 2] = 1; R[2, 1] = 1; R[2, 2] = h
 d2 = q + 1/q
 for name, k in (("K", sp.diag(q, 1/q)), ("K^-1", sp.diag(1/q, q))):
-    print(name, "Markov parameter:", sp.factor(sp.simplify((kron(k, k) * R).trace() / d2**2)))
+    full = sp.factor(sp.simplify((kron(k, k) * R).trace() / d2**2))
+    # partial quantum trace over the second factor (right closure): Markov needs a scalar
+    pt = sp.Matrix(2, 2, lambda a, c: sum(k[j, j] * R[2 * a + j, 2 * c + j] for j in range(2)))
+    print(name, "full trace/[2]^2:", full, "; partial trace scalar:",
+          sp.simplify(pt[0, 1]) == 0 and sp.simplify(pt[0, 0] - pt[1, 1]) == 0)
 
 I2 = sp.eye(2)
 V = kron(R, I2) * kron(I2, R).inv()
