@@ -25,3 +25,8 @@ S0–S3 were run first (results in `results.md`). Per coordinator notes 20:19Z�
 Prediction before computing: ²H = z_D × 2.278 = 1.396 MeV, error −37 %; ³H −20 % or better; mean error over the 2542 below S0's 6.11 %. Bulk-budget consistency: with z_bulk = 12, 12 z_D = 7.35 exceeds the W6 budget 6 (reported, not used to select).
 A share function of the triangle count t is NOT run: no derived function exists (targets 0.98/0.90/0.61 would be fitted to the data).
 Lean: `BondShareIsContactCount share s` already takes s as a parameter, so S4 is the same class with s = z_D; no new class is needed. Not compiled here (no Lean toolchain in this container).
+
+## Amendment 2 (after S4 ran; EXPLORATORY, post hoc, stated as such)
+S4 result known when this is written: flat z_D over-binds the heavy table (weighted 8.95 % against S0 4.56 %), because 12 z_D = 7.35 exceeds the W6 bulk budget 6. S5 is a candidate built from two corpus constants only, z_D and the W6 budget 6, with no free parameter, but it was proposed AFTER seeing S4, so it is exploratory and not evidence:
+- S5: edge (u,v) share = min(z_D, 6 / max(deg u, deg v)), degrees counted on the edge list of the complex. In the bulk (degree 12) this is 1/2; at low degree it is z_D.
+Prediction fixed now: ²H −37 % (as S4, degree 1), mean over 2548 between S0 and S4, weighted error not above S0's 4.56 % + 1 point. Nothing is wired; scope (a).
