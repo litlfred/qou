@@ -1,8 +1,8 @@
-The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is time reversal; the [antiparticle](#def:antiparticle) is the dual-weight map, so the [positron](#def:positron-knot) is the electron word with dual weights, and the mirror word is the time-reversed electron.
+The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is the mirror; time reversal $T$ is braid inversion, and the two take the same value on every Markov trace and agree as words on palindromes such as the electron ([crossing reversal and orientation reversal](#conj:p-from-braid-mirror)). The [antiparticle](#def:antiparticle) is the dual-weight map, so the [positron](#def:positron-knot) is the electron word with dual weights, and the mirror word is the time-reversed electron.
 
 **Statement.**
 
-1. **Crossing reversal is time reversal.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the time-reversed hadron $\mathfrak{H}^{\sigma}$ of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
+1. **Crossing reversal agrees with time reversal on traces.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the mirror hadron $\mathfrak{H}^{\sigma}$, which has the same trace values as the time-reversed hadron of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
 2. **Crossing energy sign reversal.** The [crossing energy](#def:crossing-energy) of $\mathfrak{H}$ is
 
    $$

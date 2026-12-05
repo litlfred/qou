@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:51:30.590025+00:00",
-  "commitSha": "d8e72f2608f6d463a26687e2b4837ed4b6a93cf2",
+  "computedAt": "2026-12-05T10:58:55.741779+00:00",
+  "commitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "285df015ad39",
-  "scriptCommitSha": "284522f70e69e992762d9ef25f571d287f5100bb",
+  "scriptHash": "274a5f67314f",
+  "scriptCommitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -160,7 +160,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -177,7 +177,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -534,6 +534,22 @@
           }
         ]
       },
+      "mirror_coulomb_site_sum": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -580,7 +596,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
+        "gloss": "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -966,7 +982,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 31,
+      "Conditional": 32,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
