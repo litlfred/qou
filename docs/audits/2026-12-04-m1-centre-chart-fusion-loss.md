@@ -160,7 +160,17 @@ positive connected three-body part of the right order.** It is not converged: k 
 on one channel (x ≈ 1e-5), so each further k would add about τ_k f(x(split)) > 0 if the pattern holds; that is a guess, not a bound.
 Caveats: (i) these are F9c's disjoint-nucleon words, not production's shared-strand chain; (ii) the Brunnian letter is a
 coupler choice in F9c's register, although the Borromean link is the census carrier of ³He (L6a4); (iii) ⁴He (B4-Com, 12
-strands) is reachable only at k = 1. Next: k = 3 with the sparse direct path builder of #11366, and ⁴He at k = 1.
+strands) is reachable only at k = 1.
+
+**⁴He, F9c's four-body Brunnian `B4-Com` (commutator of commutators), k = 1** (`m1_brunnian_centre_probe.4He.K1.out.txt`):
+centre x(split) 0.2338, x(+coupler) 0.2755, so u₄ = −0.0372 (herm −0.00036). It anti-binds in both charts. So the
+three-body Borromean letter binds and this four-body letter does not, at the colours reached.
+
+**Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
+literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
+κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
+sufficient sign condition in a commutative (block) chart: κ₃ > 0 if every block's centred triple product is ≥ 0 and one is
+> 0. For E_Z on the noncommutative product, use `kappa3_brunnian` with ε directly.
 
 ## Literature
 

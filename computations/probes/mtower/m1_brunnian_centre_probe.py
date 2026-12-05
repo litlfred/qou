@@ -22,6 +22,33 @@ qi = 1 / q; h = q - qi
 br = lambda m: (q ** m - q ** -m) / h
 f = lambda x: MC.slot_f_commring_mpf(x, q, qi, eps=mp.mpf(10) ** -(MC.WORK_DPS + 5))
 HERM_K = int(os.environ.get("M1_HERM_K", "1"))
+if os.environ.get("M1_SPARSE_DIRECT", "1") == "1":
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def _sparse_direct(k, n, g):
+        """Engine _sparse_pair columns built from path labels, no dense d x d matrices (copied from #11366's
+        closed_web_qilp_probe, where it is checked equal to the engine)."""
+        out = {}
+        for J, plist in E._paths(k, n).items():
+            idx = {pp: i for i, pp in enumerate(plist)}
+            cols = []
+            for i, pp in enumerate(plist):
+                if g == 0:
+                    cols.append([(i, E.lam(k, pp[1], 1), E.lam(k, pp[1], -1))])
+                    continue
+                a, e, Jr = pp[g - 1], pp[g], pp[g + 1]
+                lp, lm = E._local(k, a, Jr, 1)[e], E._local(k, a, Jr, -1)[e]
+                col = []
+                for (e2, vp), (e2m, vm) in zip(lp, lm):
+                    p2 = pp[:g] + (e2,) + pp[g + 1:]
+                    if p2 in idx:
+                        col.append((idx[p2], vp, vm))
+                cols.append(sorted(col))
+            out[J] = cols
+        return out
+    E._sparse_pair = _sparse_direct
+KMIN = int(os.environ.get("M1_KMIN", "1"))
 tau = MC.colour_weight_ladder_mpf(q, max(K, 2))
 
 
@@ -40,17 +67,19 @@ def xZ(word, k, n):
 
 
 t0 = time.time()
-for nm, order in (("3H", "pnn"), ("3He", "ppn")):
+NUCS = {"3H": ("pnn", "B3-Bor"), "3He": ("ppn", "B3-Bor"), "4He": ("pnpn", "B4-Com")}
+for nm in os.environ.get("M1_NUCLEI", "3H,3He").split(","):
+    order, cp = NUCS[nm]
     n = 3 * len(order)
     split = B9.base(order)
-    coup = split + B9.cable(B9.COUPLERS["B3-Bor"][1])
+    coup = split + B9.cable(B9.COUPLERS[cp][1])
     u3 = u3h = mp.mpf(0)
-    for k in range(1, K + 1):
+    for k in range(KMIN, K + 1):
         xs, xc = xZ(split, k, n), xZ(coup, k, n)
         u3 += tau[k] * (f(xs) - f(xc))
-        line = (f"{nm} k={k}: centre x(split)={mp.nstr(xs, 10)} x(+Bor)={mp.nstr(xc, 10)} u3 cum={mp.nstr(u3, 8)}")
+        line = (f"{nm} k={k}: centre x(split)={mp.nstr(xs, 10)} x(+coupler)={mp.nstr(xc, 10)} u_A cum={mp.nstr(u3, 8)}")
         if k <= HERM_K:
             hs, hc = xH(split, k, n), xH(coup, k, n)
             u3h += tau[k] * (f(hs) - f(hc))
-            line += f" | herm x(split)={mp.nstr(hs, 10)} x(+Bor)={mp.nstr(hc, 10)} u3 cum={mp.nstr(u3h, 8)}"
+            line += f" | herm x(split)={mp.nstr(hs, 10)} x(+coupler)={mp.nstr(hc, 10)} u_A cum={mp.nstr(u3h, 8)}"
         print(line + f"  [{time.time()-t0:.0f}s]", flush=True)
