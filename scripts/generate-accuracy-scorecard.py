@@ -477,6 +477,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     anc = ma["anchors"]
     obs = ma["observables"]
+    # Free-neutron Q_beta gap, read from the witness (was a hardcoded "x 2.404" that
+    # belonged to an older base value 0.32543 MeV; bean qou-v3oz / qou-ewhv).
+    _qb = obs["q_beta_base_MeV"]
+    qbeta_gap = _m(_qb["exp"]) / _m(_qb["pred"])
+    qbeta_gap_str = _fmt_fixed(qbeta_gap, 3)
+    qbeta_rel_pct = (_m(_qb["pred"]) / _m(_qb["exp"]) - 1) * HUNDRED
+    qbeta_classical = _m(_qb["exp"]) / (mpf(3) / 4 * _m(anc["m_e_MeV"]))
     po_by_obs = {r["obs"]: r for r in po["rows"]}
 
     # ── Section 1: Calibration baseline & precision floors ────────────────────
@@ -786,8 +793,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`); conditional on the $q_0$ pin identity (owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin, through the **asserted identity** $m_p/m_e = a\\,(\\operatorname{Vol}(4_1)/\\hbar_q^2)\\,\\lvert\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}})\\rvert\\,q^{k}[3]_q! - c$; $a = 2$ and $k = -3$ are rulings, $c = 12$ is a fit; owner 2026-12-04, `docs/audits/2026-12-04-gg-gap-q0-pin.md`)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, fails $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); the gap sits in the `C1` trace normalisation $|\\operatorname{tr} V^3|/[2]_q^3$; $E_0$, the tower factor and `C3` cannot carry it", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -1132,7 +1139,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, fails $\\times 2.404$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); unit $E_0$ in convention U-1, a Reading ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, fails $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Zero-fit TM proxy"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Zero-fit TM proxy (`-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Zero-fit TM proxy"),
@@ -2102,6 +2109,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
         "QBETA_BASE_MEV": _fmt_fixed(qbeta_base, 6),
+        "QBETA_BASE_REL_PCT": _fmt_fixed(qbeta_rel_pct, 2, signed=True),
+        "QBETA_BASE_GAP": qbeta_gap_str,
+        "QBETA_GAP_CLASSICAL": _fmt_fixed(qbeta_classical, 4),
+        "QBETA_GAP_FLOW": _fmt_fixed(qbeta_gap / qbeta_classical, 4),
         "BETA_PROD_MED_PCT": _fmt_fixed(_m(cbeta_prod["scored"]["median_abs_rel_err"]) * HUNDRED, 1),
         "BETA_PROD_EXO": f"{int(cbeta_prod['scored']['exothermic']):,}",
         "BETA_PROD_N": f"{int(cbeta_prod['n_transitions']):,}",
