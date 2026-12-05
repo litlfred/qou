@@ -13,8 +13,9 @@ import json
 from pathlib import Path
 import sys
 from mpmath import mp, mpf
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(50)
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))

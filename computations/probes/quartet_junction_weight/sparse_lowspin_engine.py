@@ -2,6 +2,7 @@
 Same arithmetic as singlet_column_engine.py / eval_word_m1 with weight delta_{j,j_min}; the generator
 columns are built directly from the path basis (<= 2 nonzeros per column) instead of a dense d x d table.
 Validated against the dense engine for m <= 4 and against the committed singlet M0 values. Arb-exact, no AME."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sys, os, inspect, json, time
 from multiprocessing import Pool
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
@@ -13,7 +14,7 @@ from q_parameter import q_at
 from qou_substrate.exact import to_fraction, ball_to_mpf, _bits
 from flint import ctx, arb
 DPS = int(os.environ.get("JDPS", "85"))
-mp.mp.dps = 50
+set_compute_dps(50)
 src = inspect.getsource(T._k2_slot1_balls)
 marker = '    return {\n        "b1_k2_markov": b1_k2_markov,'
 assert marker in src

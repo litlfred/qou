@@ -2,9 +2,14 @@
 expansion of the 5₂ Kashaev invariant after the κ₁ term. Compares moduli only,
 which is mirror-invariant (mirror = complex conjugation)."""
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from kashaev_masbaum import kashaev
-mp.mp.dps = 80
-y = mp.findroot(lambda y: y**3-3*y**2+2*y-1, mp.mpc('0.34','0.56'))
+set_compute_dps(80)
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+# geometric root of y^3-3y^2+2y-1 (the root of the exact Z-polynomial nearest 0.34+0.56i), as an exact cut
+y = min(all_roots_mp([1, -3, 2, -1]), key=lambda r: abs(r - mp.mpc('0.34','0.56')))
 x = 1-1/y
 L = mp.polylog
 zeta = (L(2,x*y)+L(2,1/(x*y))+L(2,y)-L(2,1/y)-L(2,1/x)-mp.pi**2/6)/(mp.mpc(0,2)*mp.pi)

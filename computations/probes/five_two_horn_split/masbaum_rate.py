@@ -1,5 +1,6 @@
 import mpmath as mp, cmath, math
-mp.mp.dps=30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 def lam(t):
     x=cmath.exp(2j*t); b=2-x+x*x; c=1-x
     d=cmath.sqrt(b*b-4*c); r=[(b+d)/2,(b-d)/2]

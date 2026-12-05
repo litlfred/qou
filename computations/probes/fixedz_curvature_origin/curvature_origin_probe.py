@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Fixed-Z second difference in N of production binding, split strong / Coulomb, vs AME (qou-o16c)."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
 from mpmath import mp, mpf
-mp.dps = 50
+set_compute_dps(50)
 ROOT = Path(__file__).resolve().parents[3]
 W = json.loads((ROOT/"computations"/"mass-table-comprehensive.witness.json").read_text(), parse_float=str)
 AME = json.loads((ROOT/"computations"/"data"/"ame2020.json").read_text(), parse_float=str)["entries"]

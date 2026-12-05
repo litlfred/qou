@@ -262,6 +262,7 @@ import QOU.Transcendental.Bridges.Exponential.Theta
 import QOU.Core.OddPowerStep
 import QOU.Core.QGammaStep
 import QOU.Core.QGammaAtlas
+import QOU.Core.QGammaTower
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.Pi
@@ -3108,6 +3109,7 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
+import QOU.Core.BlochDefectJetTaylor
 import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian

@@ -15,15 +15,16 @@ from itertools import permutations
 from pathlib import Path
 
 import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import a3_connected_channel_forward as F  # noqa: E402
 sys.path.insert(0, str(HERE.parents[1]))
-from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION  # noqa: E402
+from codata_constants import ame_binding_mev  # noqa: E402  (vendored AME2020 table, one source)
 
-mm.mp.dps = 50
+set_compute_dps(50)
 q, h, z = F.q, F.h, F.z
 
 
@@ -180,9 +181,11 @@ def run(A):
     }
 
 
-AME = {2: {"2H": 2.22457}, 3: {"3H": 8.48180, "3He": float(AME_B_HE3_MEV_VALIDATION)}, 4: {"4He": float(AME_B_HE4_MEV_VALIDATION)},
-       5: {"5He": 27.41, "5Li": 26.33}, 6: {"6He": 29.27, "6Li": 31.99},
-       7: {"7Li": 39.24, "7Be": 37.60}, 8: {"8Be": 56.50}}
+# Comparison boundary: total binding energy (MeV) from the vendored AME2020 table, (Z, A) per nuclide.
+_AME_ZA = {2: {"2H": (1, 2)}, 3: {"3H": (1, 3), "3He": (2, 3)}, 4: {"4He": (2, 4)},
+           5: {"5He": (2, 5), "5Li": (3, 5)}, 6: {"6He": (2, 6), "6Li": (3, 6)},
+           7: {"7Li": (3, 7), "7Be": (4, 7)}, 8: {"8Be": (4, 8)}}
+AME = {A: {nm: ame_binding_mev(*za) for nm, za in d.items()} for A, d in _AME_ZA.items()}
 
 if __name__ == "__main__":
     Amax = int(sys.argv[1]) if len(sys.argv) > 1 else 6

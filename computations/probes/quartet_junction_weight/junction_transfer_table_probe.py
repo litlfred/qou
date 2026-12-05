@@ -2,11 +2,12 @@
 Cross-check: M(1..7) agree with the column-wise engine's values (lowspin_M_values_*) to 20 digits.
 J(4,4) (24 strands) was seen before it could be preregistered (M(8) was printed first); it is an unregistered observation.
 Exact reading, no AME value."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, os, glob
 import mpmath as mp
 from qou_substrate.witness import _mpf_strict_json_default as _j
 from qou_substrate.witness import q0_stamped
-HERE = os.path.dirname(os.path.abspath(__file__)); mp.mp.dps = 40
+HERE = os.path.dirname(os.path.abspath(__file__)); set_compute_dps(40)
 T = {int(k): mp.mpf(v) for k, v in json.load(open(os.path.join(HERE, "transfer_M_values_1_2_3_4_5_6_7_8_9_10_11_12_dps85.json"))).items()}
 C = {}
 for f in glob.glob(os.path.join(HERE, "lowspin_M_values_*_dps85.json")):

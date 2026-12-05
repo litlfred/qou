@@ -1,7 +1,11 @@
 """Numerical formal-Gaussian kappa_i of <5_2>_N at Ohtsuki saddle (mpmath). See gauss_exact.py for the exact Q(y0) version."""
 import mpmath as mp, itertools
-mp.mp.dps=60
-Y=mp.findroot(lambda y:(y-1)**3-y, mp.mpc('0.3376','0.5623'))
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+Y=min(all_roots_mp([1, -3, 2, -1]), key=lambda r: abs(r - mp.mpc('0.3376','0.5623')))  # (y-1)^3 - y = y^3-3y^2+2y-1: exact Z-polynomial root, cut
 X=1-1/Y
 def Li(n,z):   # n<=1 integer: Li_n(z), rational for n<=0
     if n==1: return -mp.log(1-z)

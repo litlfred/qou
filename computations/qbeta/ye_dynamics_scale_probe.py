@@ -1,8 +1,9 @@
 """Y(E) / U-1 dynamics probe. Preregistered: docs/audits/2026-12-05-yE-dynamics-preregistration.md.
 All arithmetic in mpmath (no float64). No measured data is read."""
-from mpmath import mp, mpf, log, pi, sqrt, nsum, inf, matrix, eig
+from mpmath import mp, mpf, log, pi, sqrt, inf, matrix, eig
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
-mp.dps = 50
+set_compute_dps(50)
 q = mpf(Q_50_DIGIT_STR)
 h = q - 1/q
 
@@ -27,7 +28,7 @@ p1 = all(abs(a-b) < mpf(10)**-40 for a, b in zip(r1, r2))
 # gyrator: gamma(q)=(1+1/q)/2, omega0^2 = 1/(gamma^2 C1 C2): shape free of tau, scale = C
 gam = (1 + 1/q)/2
 # P4: resolvent at z=1/q
-res = nsum(lambda k: (1/q)**k, [2, inf])
+res = (1/q)**2 / (1 - 1/q)  # closed form of the geometric tail sum_{k>=2} q^-k
 e0_over_me = 1/(q*(q-1))
 p4 = abs(res - e0_over_me) < mpf(10)**-40
 
