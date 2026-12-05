@@ -360,3 +360,23 @@ X (order 2) and Z (order 4) map to odd permutations and Y (order 5) to an even o
 point-stabiliser result (Z5/Z4/Z2 only, no Z3). The paper's explicit 24-vertex Hecke–Farey coordinate table and side
 pairings (its Table 3) were not used here: I checked only the theorem and generators, not that the script's S₅
 action equals the paper's under an explicit isomorphism. That identification is the remaining step.
+
+## Addendum 13: adeles and group schemes
+
+**Corpus check (what exists).** The adelic substrate is an abstract interface only
+(`QOU/BringsSurface/AdelicSubstrate.lean`, `AdelicBaseRing`: a carrier with an archimedean projection and per-prime
+projections; no instance constructed, no Tate trace or Arthur–Selberg trace formula anywhere in `docs/` or the
+Lean tree). The mass tower is the Hecke-algebra Markov trace, not an adelic trace formula, so there is no mass tower
+or trace formula on the full adeles in the corpus. Finite constant group schemes (A4, S3, A5, S5, C6) are in the open
+PR 12169 (functor of points; sheaf property a hypothesis there), not yet on `main`; not used here.
+
+**New positive observation (textbook cyclotomic theory; Lean `CubeRootFrobeniusSwap.lean`, exit 0, no sorry).**
+For x³ = 1, x^p = x^(p mod 3): Frobenius at p ≡ 1 (mod 3) fixes the cube roots of unity, and at p ≡ 2 (mod 3) it
+swaps the two primitive roots (x ↦ x²). The same swap at the real place is complex conjugation. So the Z/2 sign of
+addendum 8 (the choice of primitive root, equivalently the orientation of the Weil pairing) is the character
+χ₃ = (·/3) of Gal(ℚ(ω)/ℚ), seen locally at each prime and at ∞. This does not derive the sign. It relocates it: the
+orientation bit is the nontrivial element of Gal(ℚ(ω)/ℚ), and complex conjugation realises it at the archimedean
+place, which fits the earlier hint that a real structure on the Bring curve would be an independent orientation source.
+Whether the Bring curve's real structure picks +L or −L is not computed.
+
+Status: conditional/observational; no ruling; no N row closed.
