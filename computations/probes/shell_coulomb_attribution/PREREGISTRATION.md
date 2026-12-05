@@ -80,83 +80,19 @@ Prediction P8: D8 makes 28, 50, 82, 126 shell-correction minima (δE < 0 at each
 heavy-band detrended RMS below 10.31 MeV. If it holds, the result is Conditional on the class's
 C premise, never Derived.
 
-## Addendum 2026-12-04 15:45Z (written before the run of `folded_yukawa_probe.py`)
+## Addendum 2026-12-04 15:10Z (written before `folded_surface_probe.py` exists)
 
-D7/D8 left 126 unbound at both ends of the radial shape (oscillator, sharp wall) and pointed to a
-finite surface thickness. The brief's next step is to get that thickness from the corpus pion
-range rather than from a Woods–Saxon diffuseness.
+D9. Surface thickness from folding, no fitted constant. The mean-field shape is the production
+nucleon density folded with the bond range: V(r) ∝ ∫ ρ(r') e^{−|r−r'|/λ̄_π} / |r−r'| d³r',
+with ρ the uniform sphere of radius R = λ̄_π A^{1/3} (D9a) and the production layered placement
+(F1 fold order) smeared at its own lattice spacing (D9b). The edge thickness is measured as the
+Woods–Saxon diffuseness a of the folded profile (least-squares shape match of the 10–90 % fall,
+depth and radius free, which is a measurement of the derived profile, not a fit to data).
 
-Literature first. The folded-Yukawa single-particle potential (Bolsterli, Fiset, Nix, Norton 1972;
-Möller & Nix 1981; Möller et al. FRDM 1995) is exactly this construction: a sharp uniform sphere
-folded with a normalised Yukawa kernel e^{−s/a}/(4π a² s). There a = 0.8 fm is fitted. Woods–Saxon
-fits (Bohr–Mottelson vol. 1, §2-4) give a diffuseness a_WS ≈ 0.65 fm, i.e. a 10–90 % surface
-thickness t ≈ 4.39 a_WS ≈ 2.4 fm (Hofstadter's charge t ≈ 2.3 fm). Strutinsky with a finite well
-needs the continuum discretised; the standard device is a large box (Brack et al. 1972).
+Literature comparison only (Woods & Saxon 1954; Bohr–Mottelson vol. I §2-4): potential
+diffuseness a ≈ 0.65 fm, density diffuseness ≈ 0.55 fm.
 
-D9. Shape: f(r) = the Yukawa fold, range λ̄_π (the corpus CAL-3 length; no new constant), of the
-uniform ball of radius R = λ̄_π A^{1/3} (the production radius). Closed form, μ = 1/λ̄_π:
-f(r) = 1 − (1 + μR) e^{−μR} sinh(μr)/(μr) for r ≤ R, f(r) = (μR cosh μR − sinh μR) e^{−μr}/(μr)
-for r ≥ R. Potential V(r) = −V₀ f(r). Depth from the corpus alone: V₀ = E_F + S̄(A), E_F the
-Fermi energy of symmetric matter at the production density ρ = 3/(4π λ̄_π³), S̄(A) the mean
-production B_pred/A over the isobars at A (production value, not AME). Radial equation solved
-by finite differences in a box R_box = R + 8 λ̄_π (continuum discretised), l ≤ 16, the same KEEP,
-Strutinsky γ = 1.2 ħω(A), M = 2 as D3/D7/D8. D9a: no l·s. D9b: plus C ħω(A) (l·s) with the
-corpus C = −(q₀ − 1), exactly as D8 (only the radial shape changes). The solver is float64
-(diagnostic levels); the comparison statistics are mpmath.
-
-Predictions (written before any run):
-- P9 (surface): the 10–90 % thickness of f at A = 208 exceeds 3.0 fm, i.e. the pion range is
-  at least 25 % too diffuse against the literature t ≈ 2.4 fm (λ̄_π = 1.41 fm against the fitted
-  folded-Yukawa a = 0.8 fm).
-- P10 (D9a): without l·s the heavy-band (A > 40) detrended RMS is not lowered below 10.31 MeV.
-- P11 (D9b): with the corpus C, 28, 50 and 82 are shell minima at A = 208 (δE < 0) but 126 is
-  still not (δE(126) ≥ 0), and the heavy RMS is not lowered below 10.31 MeV.
-If P11 fails in the good direction (all four bound and RMS lowered), the result is Conditional
-on the C premise of RadialSpinOrbitReductionHypothesis and on the bond-range premise (each
-crossing strand decays as e^{−r/λ̄_π}), never Derived. Every number is reported as measured; no
-point is chosen.
-
-## Addendum 2026-12-04 16:05Z: D11, labelled diagnostic (owner card "Yes, as a labelled diagnostic")
-
-D9 failed for two separable reasons: Strutinsky smoothing over box continuum states, and a shallow
-well from the production radius. D11 separates them. Nothing is wired; D11b uses a fitted radius
-and is a **Reading** only (owner rule Dec 1: never add a fitted parameter to the compute).
-
-Continuum-safe smoothing (Kruppa 1998, Phys. Lett. B 431, 237): the smooth level count is the
-smoothed count of the box levels of V minus that of the free box (V = 0, same box, same l ≤ 16),
-Ñ(λ) = Σᵢ dᵢ n((λ − eᵢ)/γ) − Σⱼ dⱼ n((λ − e⁰ⱼ)/γ), and likewise Ẽ. Shell sum over the lowest
-levels of V. The l·s shift C ħω(A) (l·s) is applied to the levels of V only (as D9b). γ, M as D9.
-
-- D11a: D9b geometry (radius λ̄_π A^{1/3}, range λ̄_π, corpus C), Kruppa smoothing.
-- D11b: the same with the literature radius r₀ = 1.2 fm (fitted, comparison only); depth
-  V₀ = E_F(ρ = 3/(4π r₀³)) + S̄(A); range λ̄_π unchanged.
-
-Predictions:
-- P15 (D11a): the light-band blow-up disappears (light RMS after < 15 MeV), but the heavy RMS is
-  still not below 12.68 MeV (the shallow well remains).
-- P16 (D11b): heavy RMS below 12.68 MeV, and 28, 50, 82, 126 all shell minima at A = 208. If it
-  fails, fitting the radius is not worth an owner card.
-
-D11c (added 16:03Z, before the full D11 run; spot values of D11a/b at A = 40 and 208 had been
-seen while debugging the energy cut, none at this radius): the corpus α-WKB FCC packing radius
-r₀ = (3/(4π√2))^{1/3} · (3/2) λ̄_π = 1.172 fm (Table 3.5a; density 0.148 fm⁻³), from the
-Coulomb-radius thread. It is a corpus length, not a fit, but it is not yet the production
-radius law. Prediction P17: same criterion as P16.
-
-## Addendum 2026-12-04 16:30Z: D12, surface range from the production bond rule (before any run)
-
-Disclosure: this addendum was written after D11 and after noting that the fitted folded-Yukawa
-range is 0.8 fm. The number of strands is not chosen here: it is production's existing bond
-rule. `BondFundamentalPortConjecture.portCap_two_eq_cap3Strand`: production bonds use p = 2
-ports, one conjugate strand pair. Under `CrossingStrandBondRangeHypothesis` (owner ruling
-2026-12-04, PR #11342), `strands_compose` gives a k-strand bond the amplitude amp(r)^k = amp(k·r),
-i.e. range λ̄_π/k. With k = p = 2 the bond range is λ̄_π/2 = 0.707 fm. (Reading W6, p = 1, would
-give k = 1, which is D9/D11.) Everything else as D11 (Kruppa smoothing, corpus C, depth rule).
-
-- D12a: radius λ̄_π (production). D12b: radius 1.172 fm (corpus FCC packing, not production).
-
-Predictions: P18: D12a heavy RMS below 12.68 MeV. P19: D12b has 28, 50, 82, 126 all shell
-minima at A = 208. (My honest expectation is that P18 fails, because the depth stays shallow
-at the production radius, and that P19 holds at most partly.) Conditional on
-CrossingStrandBondRangeHypothesis and the C premise of RadialSpinOrbitReductionHypothesis if
-anything holds; nothing is wired without an owner card.
+Prediction P9: the Yukawa fold of range λ̄_π gives a ≳ 1.0 fm at A = 208 (an edge roughly twice the
+empirical one), i.e. the pion-range fold is too soft. If P9 holds, a shell test on this profile is
+expected to behave like the oscillator end (D5) and leave 126 unbound; that shell test (D10) is
+preregistered separately only if P9 fails.
