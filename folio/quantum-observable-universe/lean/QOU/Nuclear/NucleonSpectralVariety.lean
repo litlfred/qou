@@ -467,6 +467,75 @@ theorem coup_eq_M (A r J : ℕ) : coup (pattern A r) J = M A r J := by
     rcases hs with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> simp
   rw [coup_eq_couple _ hpat]; rfl
 
+/-- Triangle indicator: twice-spin `J` occurs (once) in `m/2 ⊗ n/2`. -/
+def triF (m n : ℕ) (J : ℕ) : ℤ :=
+  if J ≤ m + n ∧ m ≤ n + J ∧ n ≤ m + J ∧ (m + n + J) % 2 = 0 then 1 else 0
+
+theorem triF_support (m n : ℕ) : ∀ J, m + n + 1 ≤ J → triF m n J = 0 := by
+  intro J hJ; unfold triF; rw [if_neg]; omega
+
+theorem triF_step (m n J : ℕ) : step1 (triF (m + 1) n) J - triF m n J = triF (m + 2) n J := by
+  unfold step1 triF
+  split_ifs <;> omega
+
+theorem triF_one (n J : ℕ) : step1 (triF 0 n) J = triF 1 n J := by
+  unfold step1 triF
+  split_ifs <;> omega
+
+theorem charB_triF_zero (n : ℕ) : charB (0 + n + 1) (triF 0 n) = U n := by
+  unfold charB
+  rw [Finset.sum_eq_single n]
+  · simp only [triF]; rw [if_pos (by omega)]; simp
+  · intro J _ hJ; simp [triF]; omega
+  · intro h; simp at h
+
+/-- **Clebsch–Gordan rule for characters.** `U m · U n = Σ_J [triangle(m, n, J)] U J`, over `ℤ[X]`:
+`m/2 ⊗ n/2 = ⊕ J/2` for `|m − n| ≤ J ≤ m + n`, `J ≡ m + n (mod 2)`. -/
+theorem U_mul_U : ∀ m n : ℕ, U m * U n = charB (m + n + 1) (triF m n)
+  | 0, n => by rw [charB_triF_zero]; simp [U]
+  | 1, n => by
+      have h := charB_step1 (0 + n + 1) (triF 0 n) (triF_support 0 n)
+      rw [charB_triF_zero] at h
+      rw [show 1 + n + 1 = 0 + n + 1 + 1 by ring, ← h]
+      unfold charB; exact Finset.sum_congr rfl (fun J _ => by rw [triF_one])
+  | m + 2, n => by
+      have h1 := U_mul_U (m + 1) n
+      have h0 := U_mul_U m n
+      have hs := charB_step1 (m + 1 + n + 1) (triF (m + 1) n) (triF_support (m + 1) n)
+      have hU : U (m + 2) = U 1 * U (m + 1) - U m := by rw [U_one_mul]; ring
+      rw [hU, sub_mul, mul_assoc, h1, ← hs, h0,
+        show m + 2 + n + 1 = m + 1 + n + 1 + 1 by ring,
+        show m + 1 + n + 1 + 1 = (m + n + 1) + 2 by ring,
+        ← charB_extend (m + n + 1) (triF m n) (triF_support m n) 2, ← charB_sub,
+        show m + n + 1 + 2 = m + 1 + n + 1 + 1 by ring]
+      unfold charB; exact Finset.sum_congr rfl (fun J _ => by simp only [triF_step])
+
+/-- Fusion multiplicities of two character expansions. -/
+def fuse (B C : ℕ) (f g : ℕ → ℤ) (J : ℕ) : ℤ :=
+  ∑ j₁ ∈ Finset.range B, ∑ j₂ ∈ Finset.range C, f j₁ * g j₂ * triF j₁ j₂ J
+
+/-- **Cluster fusion, character level.** The product of two character expansions is the character
+expansion with the Clebsch–Gordan fusion multiplicities: the identity behind `cluster_fusion.py`, where a
+bonded cluster's spin characters are fused with the spectator nucleons' characters. -/
+theorem charB_mul_charB (B C : ℕ) (f g : ℕ → ℤ) :
+    charB B f * charB C g = charB (B + C) (fuse B C f g) := by
+  have key : ∀ j₁ ∈ Finset.range B, ∀ j₂ ∈ Finset.range C,
+      (f j₁ • U j₁) * (g j₂ • U j₂) = charB (B + C) (fun J => f j₁ * g j₂ * triF j₁ j₂ J) := by
+    intro j₁ h₁ j₂ h₂
+    rw [Finset.mem_range] at h₁ h₂
+    obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show j₁ + j₂ + 1 ≤ B + C by omega)
+    rw [smul_mul_smul_comm, U_mul_U, hk, ← charB_extend _ _ (triF_support j₁ j₂) k]
+    unfold charB; rw [Finset.smul_sum]
+    exact Finset.sum_congr rfl (fun J _ => by rw [smul_smul])
+  unfold charB fuse
+  rw [Finset.sum_mul_sum]
+  rw [Finset.sum_congr rfl (fun j₁ h₁ => Finset.sum_congr rfl (fun j₂ h₂ => key j₁ h₁ j₂ h₂))]
+  unfold charB
+  simp only [Finset.sum_smul]
+  conv_rhs => rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun j₁ _ => ?_)
+  conv_rhs => rw [Finset.sum_comm]
+
 /-- Evaluating the character expansion at any point `x` of a commutative ring: at `x = q + q⁻¹`,
 `(U J).eval₂ x = [J+1]_q` is the quantum dimension, so the quantum dimension of a nucleon pattern is the
 product of the nucleon quantum dimensions, and the Markov trace of a free nucleus (convention D weights

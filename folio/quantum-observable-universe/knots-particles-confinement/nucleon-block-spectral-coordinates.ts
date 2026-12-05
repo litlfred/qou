@@ -27,7 +27,8 @@ export default proposition({
         "(part 3), `blockTrace_perm` (part 4), `linear_relation_A2` … `linear_relation_A5` and " +
         "`nucleon_character_jet_vanishes`, `charB_coup` and `trace_jet_relation` (part 5, every A; " +
         "`coup_eq_M` matches the Clebsch–Gordan multiplicities with the path counts M for every A, via " +
-        "`coupleStep_one`, `coupleStep_three` and `coup_eq_couple`; `spectral_variety.py` (V2) also checks them to A = 10). Owner request 2026-12-04 " +
+        "`coupleStep_one`, `coupleStep_three` and `coup_eq_couple`; `spectral_variety.py` (V2) also checks them to A = 10). The Clebsch–Gordan rule for characters " +
+        "`U_mul_U` and the fusion identity `charB_mul_charB` are the theorems behind `cluster_fusion.py`. Owner request 2026-12-04 " +
         "(thread \"Extract nucleon blocks for fast compute\").",
       see: "computations/probes/nucleon_blocks/README.md",
     },

@@ -62,3 +62,7 @@ At A = 6 (N = 18, ten two-row λ, largest dimension 13 260), one word costs abou
 work over all λ. The prefix costs about 19 s, built once. Peak memory is 2 GB, and every error bound is below
 4e-72. The batched call `prefix_word_diagonals_fixed_many` shares prefixes on top of that. Measured
 2026-12-05 with the word V1V4V2V5V5V7V8V10V11V13V14V7.
+
+Lean: `cluster_fusion.py`'s fusion rule is the theorem `charB_mul_charB` in `QOU/Nuclear/NucleonSpectralVariety.lean`.
+It says the product of two character expansions has the Clebsch–Gordan fusion multiplicities as coefficients.
+The rule for single characters is `U_mul_U`.
