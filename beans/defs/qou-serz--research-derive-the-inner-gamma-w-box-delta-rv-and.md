@@ -17,3 +17,9 @@ What is open (this bean):
 2. Axial delta_RC^lambda in [1.4, 2.6] % (Cirigliano et al. PRL 129 121801, eqs. 12-15): the correction that separates physical lambda from QCD g_A. Same box structure with the axial current.
 Literature first: Seng-Gorchtein-Patel-Ramsey-Musolf 2018 (dispersive box), Cirigliano et al. 2022/2023 EFT, Hayen 2021.
 Done when: a Lean class states the box identification (no instance), and a probe evaluates the model-side box, or a scope-(a) negative is recorded.
+
+## 2026-12-05 result (thread "Derive inner gamma-W box for neutron lifetime", PR #11766)
+- Scope-(a) negative: Delta_R^V not derivable now. Model fixes alpha/2pi and the log coefficients; 6Qbar = 3Y needs quark hypercharge Y = 1/3 (open). M_Z, m_A, C_Born, A_g have no model counterpart.
+- Lean NeutronInnerRadiativeBox.lean (exit 0, no sorry): Qbar = Y/2; coeffs 1 and 4 iff Y = 1/3; InnerRadiativeBoxClass (no instance); deltaRV_scale_shift.
+- Probe neutron_inner_box_decomposition_probe.py: dDelta/dY = 0.0151; M_Z -> v_weak shifts Delta by 0.0046. Diagnostic: tau_n row +4.29 % -> +1.77 % with Seng's value (not wired).
+- Axial delta_RC^lambda (item 2): same box with the axial current, same verdict. Still open; the conjecture remains, so this bean stays open.
