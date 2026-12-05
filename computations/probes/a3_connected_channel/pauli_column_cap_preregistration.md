@@ -28,3 +28,11 @@ I do not know whether the remainder lands near 27-32 MeV.
 ## Checks
 - Seminormal (Hoefsmit) matrices satisfy the Hecke and braid relations.
 - sum over all blocks of y_lambda chi^lambda(P_conn W_A) reproduces the #11772 connected trace at A = 2..6.
+
+## Addendum 2 (2026-12-05T10:44:53Z), before computing
+Question: is the sign pattern (one-row block positive, every Pauli-allowed block lambda_1 <= 4 negative) a property
+of the word c^(A+1) only, or of every positive braid word? Test at A = 5 on: c^k (k = 4..7), Delta^2 sigma_1,
+the chain sigma_1^3 sigma_2^3 sigma_3^3 sigma_4^3, and 30 random positive words with full support (lengths 8..20,
+seed 11815). Same connected projection and convention D. Report per word the sign of sum_{lambda_1<=4} y chi.
+Hypothesis H: the allowed sum is negative for every positive word. If H holds on all, record it as a numerical
+observation and try a proof; if any word gives a positive allowed sum, that word is a lead (not a fit; record it).

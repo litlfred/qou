@@ -63,3 +63,29 @@ there, so the rule could never be a law for all A under convention D. Pass if A 
 * Open next step: a rule, fixed before comparing, that gives positive weight to Pauli-allowed blocks with
   `λ₁ ≤ 4`; or a proof that no positive braid word does under convention D's two-row support (where A ≥ 9
   has no allowed block at all, so heavier binding cannot come from this channel).
+
+## 5. Addendum 2: is the sign pattern a property of every positive word? (A = 5)
+
+Preregistered (addendum 2 in the preregistration copy) before computing: hypothesis H, "for every positive
+braid word with full support the Pauli-allowed part `Σ_{λ₁ ≤ 4} y_λ χ^λ(P_conn W)` is negative". Tested at
+A = 5 on `c^4..c^7`, `Δ²σ₁`, the chain `σ₁³σ₂³σ₃³σ₄³` and 30 random positive words (seed 11815).
+Probe `a3_pauli_allowed_sign_scan.py`, witness alongside.
+
+**H is false: 34 of 36 words give a negative allowed part, 2 give a positive one, and both are built on
+the full twist.**
+
+| word (A = 5) | `(5)` | `(4,1)` | `(3,2)` | allowed sum |
+|---|---|---|---|---|
+| `c^4` | +7.320 | −2.044 | 0 | −2.044 |
+| `c^5 = Δ²` | +3.711 | **+0.867** | +0.050 | **+0.917** |
+| `c^6` (the #11772 word) | +12.981 | −3.768 | −0.042 | −3.810 |
+| `c^7` | +21.187 | −5.480 | +0.235 | −5.245 |
+| `Δ²σ₁` | +5.281 | +0.454 | −0.390 | +0.064 |
+| chain `σᵢ³` | +2.483 | −1.297 | 0 | −1.297 |
+
+So the obstruction is not universal. The full twist `Δ²` is central in `B_A`, so it acts on each block as a
+scalar, and its connected part keeps the `(4,1)` block positive. Adding one more Coxeter connector (the
+`c^(A+1)` rule) flips that block negative. This is a lead, recorded, not a fit: no binding value was
+compared in choosing it. A rule built on `Δ²` alone does not reduce to the deuteron's `σ³` at A = 2 (it gives
+`σ²`), so it cannot simply replace the #11772 rule; a version that does both would have to be fixed before
+any comparison.
