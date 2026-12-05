@@ -46,8 +46,10 @@ theorem eqRadiusSq_sharp (R₀ : R) : eqRadiusSq R₀ 0 = R₀ ^ 2 := by
 /-- Coefficient form: `c(t)² = a² + (b² − a²) t`. -/
 def coeffSq (a b t : R) : R := a ^ 2 + (b ^ 2 - a ^ 2) * t
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem coeffSq_one (a b : R) : coeffSq a b 1 = b ^ 2 := by unfold coeffSq; ring
 
+omit [LinearOrder R] [IsStrictOrderedRing R] in
 theorem coeffSq_zero (a b : R) : coeffSq a b 0 = a ^ 2 := by unfold coeffSq; ring
 
 theorem coeffSq_strictMono {a b t₁ t₂ : R} (hab : a ^ 2 < b ^ 2) (ht : t₁ < t₂) :
@@ -69,6 +71,6 @@ theorem coeffSq_between {a b t : R} (hab : a ^ 2 ≤ b ^ 2) (h0 : 0 ≤ t) (h1 :
 theorem eqRadiusSq_div_eq_coeffSq {a b t L s : R} (hL : L ≠ 0)
     (hs : (5 / 3) * s = (b ^ 2 - a ^ 2) * t * L ^ 2) :
     eqRadiusSq (a * L) s / L ^ 2 = coeffSq a b t := by
-  rw [eqRadiusSq_eq, hs]; unfold coeffSq; field_simp; ring
+  rw [eqRadiusSq_eq, hs, div_eq_iff (pow_ne_zero 2 hL)]; unfold coeffSq; ring
 
 end QOU.Nuclear.OneRadiusLawMoments
