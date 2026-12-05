@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "calegari-morrison-snyder2011",
+  "type": "article-journal",
+  "title": "Cyclotomic integers, fusion categories, and subfactors",
+  "author": [
+    {
+      "family": "Calegari",
+      "given": "Frank"
+    },
+    {
+      "family": "Morrison",
+      "given": "Kim"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1004.0665",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED): Communications in Mathematical Physics 2011. Verdict at full-read depth for 0907.0256 and 0704.1503 (key theorems, relations and proofs read); abstract, introduction and main theorems only for 1004.0665 and 1710.07362: Dimensions of fusion-category objects are cyclotomic integers; lists the Frobenius-Perron dimensions in (2, 76/33] (five numbers, Theorem 1.0.1) and proves finiteness for families of principal graphs by adapting Cassels' small-norm cyclotomic integer analysis (fields up to Q(zeta_420)). Number-theory constraint on dimensions; Galois-question reading is with the S5 thread; scope (a), no gap closed."
+}
