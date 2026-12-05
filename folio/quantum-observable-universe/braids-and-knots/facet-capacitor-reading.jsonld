@@ -14,7 +14,6 @@
   "kind": "remark",
   "title": "A shared facet as a parallel-plate capacitor",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",
     "papers/quantum-observable-universe/blocks/rem-braid-mechanics-reading"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-braid-stiffness-damping",

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:facet-capacitor-reading",
   title: "A shared facet as a parallel-plate capacitor",
   interprets: "prop:braid-stiffness-damping",
-  uses: ["prop:braid-stiffness-damping", "rem:braid-mechanics-reading"],
+  uses: ["rem:braid-mechanics-reading"],
   tags: ["capacitance", "classical-recovery", "classical-formula", "facet"],
   authorNotes: [
     {
