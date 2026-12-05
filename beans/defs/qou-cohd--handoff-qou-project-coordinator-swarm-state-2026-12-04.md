@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T11:34:00Z
+updated_at: 2026-12-05T12:15:00Z
 parent: qou-s028
 ---
 
@@ -427,6 +427,8 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - **11:06Z watch (quiet).** qou-v42n (N42 neutral line): PR #11837, scope-(a) negative. HiggsVacuumResidual, ReebWeightGrading and Furey's minimal left ideal do not pick a neutral line of V, and the Higgs route reduces to N42 again.
 
 - **11:32Z watch.** qou-alds: #11638 landed via merge train #11812. This corrects my 10:20Z entry: SkewSYT.ConvergenceBound is now consumed by OcneanuCoherentTowerBounds.lean, so it is not retired. The owner card at 10:57Z ("Keep class, drop fitted wording") produced PR #11854.
+
+- **12:13Z watch (quiet).** qou-jn4w D18 + D19 (issue #11817, PR to follow): the deformed shell (DeformedShellQuadrupole.lean, sorry-free, class DeformedShellSelectionHypothesis) takes the zero-gap fraction from 0.52 to 0.00 and the light-band half-gap from 0.59 to 0.92 MeV, against AME 1.24.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
