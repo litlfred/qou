@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "souriau1997-structure",
+  "type": "book",
+  "title": "Structure of Dynamical Systems: A Symplectic View of Physics",
+  "author": [
+    {
+      "family": "Souriau",
+      "given": "Jean-Marie"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "publisher": "Birkhäuser",
+  "ISBN": "9780817636951",
+  "note": "English translation (C. H. Cushman-de Vries) of Structure des systèmes dynamiques (Dunod, 1970). Evolution space as ker(dσ) of the Lagrange–Souriau 2-form; spinning test particles. Test-particle literature ask, bean qou-vayp item 3 (2026-12-04). Background only: not cited in a proof."
+}

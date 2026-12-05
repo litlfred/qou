@@ -53,7 +53,7 @@ genuinely semisimple algebra vanishes.
   nondegenerate regular trace form, hence nonzero Gram determinant in *every* basis.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Algebra LinearMap
 
@@ -175,7 +175,7 @@ variable [∀ i, FiniteDimensional K (B i)]
 
 /-- **The regular trace form of a finite product is the sum of the blocks' forms.**
 
-`L_x` on `∀ i, B i` is block-diagonal with blocks `L_{x i}`, so `QOU.MathlibExt.trace_piDiag`
+`L_x` on `∀ i, B i` is block-diagonal with blocks `L_{x i}`, so `MathlibExt.trace_piDiag`
 applies.  Mathlib covers only the binary case (`LinearMap.trace_prodMap'`); the `∀ i` version
 is in `QOU.MathlibExt.TracePi`. -/
 theorem regTraceForm_pi (x y : ∀ i, B i) :
@@ -254,4 +254,4 @@ theorem regTraceGram_det_ne_zero_of_algEquiv_pi_matrix [CharZero K] [FiniteDimen
 
 end Pi
 
-end QOU.MathlibExt
+end MathlibExt

@@ -32,7 +32,7 @@ statement about the real dilogarithm's boundary regulator).
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; Euler reflection (Lewin 1981)
 -/
 
-namespace QOU.Archimedean
+namespace DilogReflection
 
 open scoped Topology
 open QOU.QPochhammer
@@ -494,4 +494,4 @@ theorem LiTwo_sum_sub_two_LiTwo_half (x : ℝ) (hx0 : 0 < x) (hx1 : x < 1) :
     rw [hrefl, hhalf]
   linarith
 
-end QOU.Archimedean
+end DilogReflection

@@ -628,6 +628,19 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - BASELINE: hooks never ran. `setup-elan-symlinks.sh` + (mkdir trick) `setup-lean-toolchain.sh` 57 s; throwaway fetch of head 7c61a1ba876 2m01s; streamed extract WITH paper tree + `--transform 's,^content/,folio/,'` 52 s (PIPESTATUS 0 0); gap addon 11 s; refresh addon 2m11s (3961 srcsha). Disk 16G -> 31G used.
 - STABLE: srcsha stamps live at `<Mod>.olean.srcsha` (sha256 of source), not `<Mod>.srcsha`. `BridgeADeligneGauge` and `LagrangianKZIdentification` are Mathlib-only cones, own-fresh by stamp; `lean-direct-cone.sh` reports both up-to-date. Namespaces are `QOU.Mass.*` despite the `MassTheory/` path.
 - TRAP: `lean-library-sweep.py --report --only-exact X` prints the selection line under EVERY package (incl. UGB with "11 dirty"); the UGB block's counts are about UGB, not X.
+## 2026-12-04 — gg red-team wave 2 (W1–W4, W6), branch claude/project-thread-0bhk21, fresh container
+- BASELINE: `scripts/lean-cache-restore.sh` from zero 5m33s (base + gap 91643168ca5 + refresh bedc1a000a1); toolchain via `setup-lean-toolchain.sh` (mkdir trick) 1m08s in parallel. Disk 19G -> 36G used.
+- STABLE: `scripts/lean-direct-cone.sh QOU.Transcendental.MassTheory.KohnoAssembly HeckeTemperleyLieb.OcneanuWeight -k -j3`: 195-module cone, 104 built / 91 up-to-date, 201 s, 0 errors. The tool accepts non-QOU lib modules (HeckeTemperleyLieb.*).
+- STABLE: `kz_conj_jimbo`, `kz_conj_jimbo_σ` (+ `_hecke`, `_σ'`, `_pin`, `kzQuad_holds`) are kernel-clean: std-3 axioms only.
+- TRAP (v4.24 Mathlib): no `Matrix.rank_add_le`; bound a block-diagonal rank by factoring `fromBlocks A 0 0 B = fromBlocks A 0 0 1 * fromBlocks 1 0 0 B` + `rank_mul_le_right` + `rank_le_card_height`. `fromColumns` is now `fromCols`, in `Mathlib.Data.Matrix.ColumnRowPartitioned`.
+
+## 2026-12-04 — partial-file retirements to fsh-guts (owner card "All 7 fixes")
+
+TRAP: `scripts/retire-to-fsh-guts.sh` REFUSES paths with uncommitted changes and bins the HEAD bytes,
+so for a *declaration-level* retirement run it with `--no-remove` on the whole file BEFORE editing
+(bin gets the pre-edit file), then edit. It pushes only to `cat/cat-harness/fsh-guts` via a private
+GIT_INDEX_FILE — the shared working tree/index is untouched. Bin commit this run: `e9772f65b`.
+Negative control for "class is uninstantiated": append `#synth C Unit` to a copy; expect `failed to synthesize`.
 
 - 2026-12-04 (IsospinStabilizerG5, Mathlib-only file): container had NO toolchain and NO `.lake`. GitHub release zip
   `leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.zip` 27 s (730 MB), unzipped to `/opt/lean`, no elan needed —
@@ -643,3 +656,9 @@ lean-direct of two Mathlib-only files: 3.7 s / 1.6 s; autoImplicit control re-co
 - **BASELINE** throwaway fetch of `cat/folio-assistant-sci/lake-cache/qou-v4-24-0` (head 7c61a1ba876, 24 parts) 115 s; streamed extract PIPESTATUS 0 0; mathlib 3697 / QOU pkg 3466 oleans; disk 47G→41G free.
 - **STABLE** a Mathlib-only-import QOU module absent from the cache (post-Q3 layout) builds in seconds into a scratch dir put FIRST on LEAN_PATH; no cone tool needed.
 - **TRAP** `rw [lemma hd]` where the lemma's implicit `share : K → K` is fixed only by an instance arg fails as "pattern is a metavariable"; fix `(share := share)`.
+
+## 2026-12-04 — /home/claude/qou, beta-decay conjecture tests (7 files), after a KILLED `lake build`
+- STABLE: the killed build had only touched the per-paper `.lake/packages/mathlib` (558 oleans); root mathlib (3744) and per-paper QOU build tree (7062) intact, so no restore. `lean-direct-cone.sh <6 mods> -k -j3`: 43-module cone, 29 rebuilt / 12 up-to-date (all 12 own-srcsha-match; builder also forces rebuild when a dep was rebuilt), 136 s.
+- TRAP: a class gaining a factor (`radCorr`) in its rate-law field broke an internal `have hrhs_pos : 0 < …` whose TYPE lacked the new factor while its proof term already had it (mul_pos mismatch + downstream linarith fail). Fix was the `have` type only.
+- STABLE: the `map₂` + `collectAxioms` all-local-decls sweep has a working negative control (`theorem ctlBad … := sorry` → `NONSTD ctlBad: [sorryAx]`).
+- 2026-12-04 follow-up: TritiumMirrorCoulombClosure -> StrongChargeSymmetryK3 edit re-verified: cone 42 mods (2 rebuilt) 35 s, all green, no fixes needed.

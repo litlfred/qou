@@ -2,7 +2,7 @@
   The ratio of two Faddeev solutions is doubly periodic — the algebraic core of
   `hper`, and a reduction of `hibinv` to `hratio`.
 
-  WHERE THIS SITS. `QOU.MathlibExt.DoublyPeriodicLiouville` reduces
+  WHERE THIS SITS. `DoublyPeriodicLiouville` reduces
   `PentagonRigidity.uniqueUpToScalar` to two open inputs and proves the
   Liouville-elliptic step:
 

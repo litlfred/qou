@@ -71,7 +71,7 @@ namespace MathlibExt.StackGerbeCentralExtensionTheorem417
 open CategoryTheory Opposite
 open QOU.CentralExtension
 open QOU.CentralExtension.CechGerbe
-open QOU.MathlibExt.StackGerbe
+open StackGerbe
 open MathlibExt.GerbeCentralExtensionAndCocycleComparison
 
 /-! ## §1. `IsCommPresheaf` and Genuine `CommGroup` Structure on `CechGerbe.H2 U 𝒜` -/

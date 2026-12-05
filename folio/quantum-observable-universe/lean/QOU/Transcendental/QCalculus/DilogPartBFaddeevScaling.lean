@@ -50,6 +50,9 @@ substrate→archimedean wall.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection
+open _root_.DilogPartBIteratedLimit
+open _root_.DilogPartBWP1Capstone
 
 open Filter Topology QOU.QPochhammer
 

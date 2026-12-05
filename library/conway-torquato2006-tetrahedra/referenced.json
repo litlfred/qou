@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Packing, tiling, and covering with tetrahedra",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "DOI 10.1073/pnas.0601389103",
+    "date": "2006",
+    "publisher": "Proceedings of the National Academy of Sciences"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/conway-torquato-2006-packing-tiling-and-covering-with-tetrahedra.pdf",
+    "sha256": "2e28c5203218ce491f7c080191a7d19cf4a8b958006d8360676ed6e8bcbd90ca",
+    "bytes": 556502,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/conway-torquato-2006-packing-tiling-and-covering-with-tetrahedra.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "DOI",
+      "url": "https://doi.org/10.1073/pnas.0601389103"
+    }
+  ]
+}

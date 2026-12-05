@@ -33,27 +33,54 @@ Consequently, on the three-strand weight spaces `(2,1)` and `(1,2)`:
 No numerical value enters.
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceSecondOrder
 
-variable {R : Type*} [Field R]
+section Defs
+
+/-! The matrices are defined over any commutative ring, with `q⁻¹` read as `Ring.inverse q`
+(`q⁻¹` over a field, by the simp lemma `Ring.inverse_eq_inv'`); the theorems are over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-! ## 1. Inverse Braid Generators on `(2,1)` and `(1,2)` -/
 
 /-- `σ₁⁻¹` on the `(2,1)` weight space. -/
-def A₁Inv (q : R) : Matrix (Fin 3) (Fin 3) R := !![q⁻¹, 0, 0; 0, -(q - q⁻¹), 1; 0, 1, 0]
+noncomputable def A₁Inv (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![Ring.inverse q, 0, 0; 0, -(q - Ring.inverse q), 1; 0, 1, 0]
 
 /-- `σ₂⁻¹` on the `(2,1)` weight space. -/
-def A₂Inv (q : R) : Matrix (Fin 3) (Fin 3) R := !![-(q - q⁻¹), 1, 0; 1, 0, 0; 0, 0, q⁻¹]
+noncomputable def A₂Inv (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![-(q - Ring.inverse q), 1, 0; 1, 0, 0; 0, 0, Ring.inverse q]
 
 /-- `σ₁⁻¹` on the `(1,2)` weight space. -/
-def B₁Inv (q : R) : Matrix (Fin 3) (Fin 3) R := !![-(q - q⁻¹), 1, 0; 1, 0, 0; 0, 0, q⁻¹]
+noncomputable def B₁Inv (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![-(q - Ring.inverse q), 1, 0; 1, 0, 0; 0, 0, Ring.inverse q]
 
 /-- `σ₂⁻¹` on the `(1,2)` weight space. -/
-def B₂Inv (q : R) : Matrix (Fin 3) (Fin 3) R := !![q⁻¹, 0, 0; 0, -(q - q⁻¹), 1; 0, 1, 0]
+noncomputable def B₂Inv (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![Ring.inverse q, 0, 0; 0, -(q - Ring.inverse q), 1; 0, 1, 0]
+
+/-- Three-strand half-twist `Δ₃ = σ₁ σ₂ σ₁` on `(2,1)` and `(1,2)`. -/
+noncomputable def halfTwistA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂ q * A₁ q
+noncomputable def halfTwistB (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂ q * B₁ q
+
+/-- Borromean generator `V = σ₁ σ₂⁻¹` and three-strand Borromean word `V³ = (σ₁ σ₂⁻¹)³`. -/
+noncomputable def borromeanVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂Inv q
+noncomputable def borromeanVB (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂Inv q
+noncomputable def borromeanV3A (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  borromeanVA q * borromeanVA q * borromeanVA q
+noncomputable def borromeanV3B (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  borromeanVB q * borromeanVB q * borromeanVB q
+
+end Defs
+
+variable {R : Type*} [Field R]
 
 theorem A₁_mul_A₁Inv (q : R) (hq : q ≠ 0) : A₁ q * A₁Inv q = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -347,9 +374,6 @@ theorem trace_twoTerm_with_secondOrder_eq (q c_em c_weak : R) (hq : q ≠ 0) (hq
 
 /-! ## 6. Closed-Form Evaluations on Half-Twist `Δ₃` and Borromean `V³ = (σ₁ σ₂⁻¹)³` -/
 
-/-- Three-strand half-twist `Δ₃ = σ₁ σ₂ σ₁` on `(2,1)` and `(1,2)`. -/
-def halfTwistA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂ q * A₁ q
-def halfTwistB (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂ q * B₁ q
 
 theorem halfTwistA_eq_halfTwistB (q : R) (hq : q ≠ 0) : halfTwistA q = halfTwistB q := by
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -385,11 +409,6 @@ theorem trace_QAdj_diff_halfTwist (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
   rw [hsub, trace_Q12_diff_halfTwist q hq h3, trace_Q23_diff_halfTwist q hq h3]
   ring
 
-/-- Borromean generator `V = σ₁ σ₂⁻¹` and three-strand Borromean word `V³ = (σ₁ σ₂⁻¹)³`. -/
-def borromeanVA (q : R) : Matrix (Fin 3) (Fin 3) R := A₁ q * A₂Inv q
-def borromeanVB (q : R) : Matrix (Fin 3) (Fin 3) R := B₁ q * B₂Inv q
-def borromeanV3A (q : R) : Matrix (Fin 3) (Fin 3) R := borromeanVA q * borromeanVA q * borromeanVA q
-def borromeanV3B (q : R) : Matrix (Fin 3) (Fin 3) R := borromeanVB q * borromeanVB q * borromeanVB q
 
 theorem trace_borromeanV3A (q : R) (hq : q ≠ 0) :
     trace (borromeanV3A q) =

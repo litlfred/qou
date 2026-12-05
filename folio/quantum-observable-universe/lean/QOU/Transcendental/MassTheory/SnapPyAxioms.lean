@@ -37,6 +37,7 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 
 namespace QOU.Archimedean.SnapPyAxioms
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 /-- Hyperbolic volume of the SnapPy manifold `L6a4` — the
     Borromean rings complement, denoted `𝓑₃` in the QOU framework.
@@ -77,7 +78,7 @@ theorem snappy_L6a4_volume_pos : 0 < snappy_L6a4_volume := by
     -- Ref: [milnor1982] Bull. Amer. Math. Soc. 6 (1982), 9-24.
     -- Ref: [culler2024] snappy-census-volume-verification.witness.json -/
 noncomputable def snappy_figure_eight_volume : ℝ :=
-  2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
+  2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
 
 /-- The symbolic figure-eight volume `2 · Cl₂(π/3)` is strictly positive,
     via `QOU.Knot.Cl_2_pi_div_three_pos`. -/

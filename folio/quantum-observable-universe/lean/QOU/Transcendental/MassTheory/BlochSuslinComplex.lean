@@ -44,6 +44,7 @@ for `BlochWigner_lob`.
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Complex
 
