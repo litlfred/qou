@@ -14,6 +14,8 @@
     "folded_yukawa_probe",
     "kruppa_radius_probe",
     "two_strand_range_probe",
+    "shell_energy_scale_probe",
+    "depth_and_deformation_probe",
     "coulomb_nodeless_shape_probe",
     "shell_coulomb_attribution_probe",
     "square_well_probe",

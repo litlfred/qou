@@ -241,3 +241,27 @@ radius λ̄_π, corpus C, Kruppa smoothing γ = 1.2 ħω; F1 reported alongside 
 No constant is chosen. s* is a labelled diagnostic and is never adopted. Status of anything that
 holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
 `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `frdm_refit_probe.py`): D15, shell term on a refit smooth baseline
+
+Owner ruling (card, 2026-12-05, option A "Contact-dependent budget + FRDM base"): the shell
+term sits on a shell-free macroscopic baseline, as in FRDM. D13 and D14 added the shell energy
+to residuals whose smooth part had been fit *without* it, so the smooth average of the shell
+energy (mean +5.6 MeV mid-shell, D14b) was never absorbed. FRDM fits its macroscopic
+coefficients to B_exp minus the microscopic energy (Möller, Nix, Myers, Swiatecki, ADNDT 59
+(1995) 185, §2). D15 does the same with the D1 smooth basis.
+
+- D15a. D12a shell energy, today's depth, γ = 1.2 ħω. Refit the D1 smooth basis to
+  (B_pred + δB − B_AME) on each baseline (radial 985bae2e9, F1 673c10b84). Report heavy and
+  light RMS against the D1 detrend without δB, ²⁰⁸Pb residual before and after.
+- D15b (labelled diagnostic, never adopted). Joint least squares of the smooth basis plus one
+  coefficient s on δB; report s*.
+
+Prediction P24: on the radial baseline the D15a heavy RMS is at least 0.5 MeV below the D1
+value (10.31 MeV), and the D15b s* lies in [0.75, 1.3]. If P24 holds, the "twice too large"
+was the unabsorbed smooth part of the shell energy, and the term at coefficient 1 is
+consistent with an FRDM-style baseline. If it fails, the excess is in the shell term itself.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C
+premise of `RadialSpinOrbitReductionHypothesis`. Nothing is wired; the smooth basis is the D1
+diagnostic detrend, not a production macroscopic formula.

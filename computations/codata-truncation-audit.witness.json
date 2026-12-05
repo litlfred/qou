@@ -1,20 +1,20 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-03T19:24:11.203399+00:00",
+  "computedAt": "2026-12-05T09:39:10.733016+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 95,
-  "truncated_files": 85,
+  "truncated_total": 98,
+  "truncated_files": 88,
   "divergent_total": 75,
   "divergent_files": 62,
   "rounded_total": 11,
   "rounded_files": 10,
-  "blocking_total": 181,
+  "blocking_total": 184,
   "by_constant": {
     "m_e": 12,
-    "q0": 63,
+    "q0": 66,
     "q0_muon": 48,
     "q0_muon_live": 10,
     "B_2H": 17,
@@ -25,8 +25,8 @@
     "m_mu": 1,
     "m_n": 1
   },
-  "exact_duplicates": 352,
-  "declared_intentional": 1,
+  "exact_duplicates": 371,
+  "declared_intentional": 6,
   "findings": [
     {
       "file": "computations/a4_interface_trace_integration_all.py",
@@ -650,6 +650,15 @@
       "use_instead": "q_parameter.Q_MP"
     },
     {
+      "file": "computations/probes/beta_decay_conjecture_tests_probe.py",
+      "line": 26,
+      "constant": "q0",
+      "literal": "1.10997858275138080",
+      "canonical": "1.1099785827513808075916690956107688798744991218736",
+      "verdict": "TRUNCATED",
+      "use_instead": "q_parameter.Q_MP"
+    },
+    {
       "file": "computations/probes/binding_additive_linked_cluster_probe.py",
       "line": 56,
       "constant": "q0",
@@ -738,6 +747,15 @@
       "canonical": "1.1099785955573347198997632204832250266562084087801536866079811461449",
       "verdict": "DIVERGENT",
       "use_instead": "q_parameter.Q_MUON_50_DIGIT_STR"
+    },
+    {
+      "file": "computations/probes/mtower/m3_fusion/fusion_engine.py",
+      "line": 100,
+      "constant": "q0",
+      "literal": "1.109978582751380807591669",
+      "canonical": "1.1099785827513808075916690956107688798744991218736",
+      "verdict": "TRUNCATED",
+      "use_instead": "q_parameter.Q_MP"
     },
     {
       "file": "computations/probes/nf_channel_exact_repair_options_probe.py",
@@ -846,6 +864,15 @@
       "canonical": "1.109978595642739046681795129380001752700065561029011556974045769999095",
       "verdict": "ROUNDED",
       "use_instead": "q_parameter.q_muon_at()"
+    },
+    {
+      "file": "computations/probes/readout_vs_merges/anneal_seeded.py",
+      "line": 18,
+      "constant": "q0",
+      "literal": "1.109978582751380807591669095610768879874",
+      "canonical": "1.1099785827513808075916690956107688798744991218736",
+      "verdict": "TRUNCATED",
+      "use_instead": "q_parameter.Q_MP"
     },
     {
       "file": "computations/probes/the_em_coupling_projection_block_cites_a_producer_that_leaves_no_witness_probe.py",
@@ -1659,8 +1686,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "b6800a5fd7ee565501dc73a46f920705deaa06f9",
+  "commitSha": "b9346eed8ef8c4a105fef05376994aaa125ebdf6",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
