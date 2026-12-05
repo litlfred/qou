@@ -32319,8 +32319,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/MarkovQuotientCounit.lean",
-          "bytes": 9982,
-          "size": "9.7 KB"
+          "bytes": 10048,
+          "size": "9.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/MarkovTraceInstance.lean",
@@ -33814,8 +33814,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/TraceQuotFrobeniusGram.lean",
-          "bytes": 15277,
-          "size": "14.9 KB"
+          "bytes": 23742,
+          "size": "23.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/TraceQuotGeneric.lean",
@@ -38894,8 +38894,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedTraceCasimir.lean",
-          "bytes": 8562,
-          "size": "8.4 KB"
+          "bytes": 10184,
+          "size": "9.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/WeightedTraceGram.lean",
@@ -39254,8 +39254,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 156145,
-          "size": "152.5 KB"
+          "bytes": 156482,
+          "size": "152.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -39789,8 +39789,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GBSpectralSequence.lean",
-          "bytes": 5818,
-          "size": "5.7 KB"
+          "bytes": 6045,
+          "size": "5.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/GLnResidues.lean",
@@ -40231,6 +40231,16 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH2Obstruction.lean",
           "bytes": 6709,
           "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean",
+          "bytes": 24154,
+          "size": "23.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LengthSpectralSequenceH4.lean",
+          "bytes": 90565,
+          "size": "88.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LevelSufficiency.lean",
@@ -49418,6 +49428,11 @@
           "size": "13.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/BlockSimilarityInvariants.lean",
+          "bytes": 17310,
+          "size": "16.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
           "bytes": 3010,
           "size": "2.9 KB"
@@ -50348,6 +50363,11 @@
           "size": "5.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/NPSplittingSignOrientation.lean",
+          "bytes": 17863,
+          "size": "17.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NeumannZagierCuspParity.lean",
           "bytes": 9923,
           "size": "9.7 KB"
@@ -50878,6 +50898,16 @@
           "size": "4.2 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectralDualityTransfer.lean",
+          "bytes": 35788,
+          "size": "34.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/SpectralDualityTransferThree.lean",
+          "bytes": 11517,
+          "size": "11.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpinReadingSWaveIsospin.lean",
           "bytes": 5599,
           "size": "5.5 KB"
@@ -51186,6 +51216,11 @@
           "path": "quantum-observable-universe/lean/QOU/Nuclear/TwoRowRootsAndAugmentation.lean",
           "bytes": 5524,
           "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/TwoRowSpinDuality.lean",
+          "bytes": 17939,
+          "size": "17.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/UDeformFamilyPruning.lean",
@@ -61559,8 +61594,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.md",
-          "bytes": 5667,
-          "size": "5.5 KB"
+          "bytes": 6416,
+          "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.qa.json",
