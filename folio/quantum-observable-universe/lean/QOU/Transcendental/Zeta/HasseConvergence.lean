@@ -1,4 +1,5 @@
 import MathlibExt.HasseNewtonZeta
+import QOU.Core.NewtonDifferenceStep
 import QOU.Transcendental.Zeta.HasseNegativeIntegers
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
@@ -30,8 +31,8 @@ algebraic fact in `MathlibExt.HasseNewtonZeta`: `e^t(1 − e^t)^n ∈ (t^n)`.
 * `hasSum_hasse_zeta`: for `Re s > 1` the series sums to `(1 − 2^{1−s}) ζ(s)`. Proof: sum the
   kernels under the Mellin integral to get `e^{−t}/(1 + e^{−t})`, whose Mellin transform is
   `Γ(s) Σ_k (−1)^k (k+1)^{−s}` (Dirichlet `η`), and `η = (1 − 2^{1−s}) ζ`.
-* `delta_succ_sub_one`: the shift recurrence `Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)`,
-  from `(k+1) C(n,k) = (n+1) C(n,k) − n C(n−1,k)`.
+* `QOU.Core.NewtonDifferenceStep.newtonDiff_succ_natMul` (algebraic, in Core, over any
+  commutative ring): the shift recurrence `Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)`, from `(k+1) C(n,k) = (n+1) C(n,k) − n C(n−1,k)`.
 * `norm_delta_sub_nat_le`: `‖Δ_n(t − i)‖ ≤ 2^i Γ(Re t)/‖Γ(t)‖ (n+1)^i` for `Re t > 0`, so
   `Δ_n(s)` grows at most polynomially in `n` for every `s`.
 * `hasseConvergesEverywhere`: the series converges absolutely for every `s ∈ ℂ`.
@@ -330,61 +331,11 @@ def HasseZetaIdentity : Prop :=
 
 Multiplying `(k+1)^{−s}` by `k+1` shifts `s` to `s − 1`. On binomial coefficients,
 `(k+1) C(n,k) = (n+1) C(n,k) − n C(n−1,k)`, so
-`Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)` (`delta_succ_sub_one`). Starting from the uniform
+`Δ_n(s − 1) = (n+1) Δ_n(s) − n Δ_{n−1}(s)` (`QOU.Core.NewtonDifferenceStep.newtonDiff_succ_natMul`,
+over any commutative ring). Starting from the uniform
 bound for `Re s > 0`, each step down costs one factor of `n + 1`:
 `‖Δ_n(s − i)‖ ≤ 2^i Γ(Re s)/‖Γ(s)‖ · (n+1)^i` (`norm_delta_sub_nat_le`). Polynomial growth
 against `2^{−n}` gives convergence everywhere. No contour integral is needed. -/
-
-theorem delta_zero (s : ℂ) : delta 0 s = 1 := by simp [delta]
-
-/-- **The shift recurrence**: `Δ_{m+1}(s − 1) = (m+2) Δ_{m+1}(s) − (m+1) Δ_m(s)`. -/
-theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
-    delta (m + 1) (s - 1) = (m + 2 : ℂ) * delta (m + 1) s - (m + 1 : ℂ) * delta m s := by
-  have hB : (m + 1 : ℂ) * delta m s = ∑ k ∈ range (m + 1 + 1),
-      (m + 1 : ℂ) * ((-1 : ℂ) ^ k * (m.choose k : ℂ) * ((k : ℂ) + 1) ^ (-s)) := by
-    rw [Finset.sum_range_succ, Nat.choose_succ_self, delta, Finset.mul_sum]; simp
-  rw [hB, delta, delta, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hk' : k ≤ m + 1 := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-  have hc : (m.choose k : ℂ) * (m + 1) = ((m + 1).choose k : ℂ) * ((m + 1 : ℂ) - k) := by
-    have := congrArg (fun x : ℕ => (x : ℂ)) (Nat.choose_mul_succ_eq m k)
-    push_cast [Nat.cast_sub hk'] at this; exact this
-  have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
-  have hp : ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s) := by
-    rw [show -(s - 1) = 1 + -s by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
-  rw [hp]
-  linear_combination ((-1 : ℂ) ^ k * ((k : ℂ) + 1) ^ (-s)) * hc
-
-/-- One step down in `s` costs one factor of `n + 1`. -/
-theorem norm_delta_sub_one_le {t : ℂ} {C : ℝ} {i : ℕ}
-    (h : ∀ m : ℕ, ‖delta m t‖ ≤ C * ((m : ℝ) + 1) ^ i) (n : ℕ) :
-    ‖delta n (t - 1)‖ ≤ 2 * C * ((n : ℝ) + 1) ^ (i + 1) := by
-  have hC : 1 ≤ C := by simpa [delta_zero] using h 0
-  rcases n with _ | m
-  · simp [delta_zero]; linarith
-  · rw [delta_succ_sub_one]
-    have h1 := h (m + 1)
-    have h2 := h m
-    push_cast at h1 ⊢
-    have hm : ((m : ℝ) + 1) ^ i ≤ ((m : ℝ) + 1 + 1) ^ i :=
-      pow_le_pow_left₀ (by positivity) (by linarith) i
-    calc ‖(m + 2 : ℂ) * delta (m + 1) t - (m + 1 : ℂ) * delta m t‖
-        ≤ ‖(m + 2 : ℂ)‖ * ‖delta (m + 1) t‖ + ‖(m + 1 : ℂ)‖ * ‖delta m t‖ := by
-          rw [← norm_mul, ← norm_mul]; exact norm_sub_le _ _
-      _ ≤ ((m : ℝ) + 2) * (C * ((m : ℝ) + 1 + 1) ^ i) + ((m : ℝ) + 1) * (C * ((m : ℝ) + 1) ^ i) := by
-          have e1 : ‖(m + 2 : ℂ)‖ = (m : ℝ) + 2 := by
-            rw [show (m + 2 : ℂ) = ((m + 2 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
-            push_cast; ring
-          have e2 : ‖(m + 1 : ℂ)‖ = (m : ℝ) + 1 := by
-            rw [show (m + 1 : ℂ) = ((m + 1 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
-            push_cast; ring
-          rw [e1, e2]
-          gcongr
-      _ ≤ 2 * C * ((m : ℝ) + 1 + 1) ^ (i + 1) := by
-          rw [pow_succ]
-          have hC0 : 0 ≤ C := by linarith
-          nlinarith [mul_le_mul_of_nonneg_left hm (show 0 ≤ C * ((m : ℝ) + 1) by positivity),
-            pow_nonneg (show (0 : ℝ) ≤ (m : ℝ) + 1 + 1 by positivity) i]
 
 /-- The constant `Γ(Re t)/‖Γ(t)‖` of the uniform bound. -/
 noncomputable def gammaRatio (t : ℂ) : ℝ := Real.Gamma t.re / ‖Complex.Gamma t‖
@@ -396,7 +347,16 @@ theorem norm_delta_sub_nat_le {t : ℂ} (ht : 0 < t.re) (i : ℕ) (n : ℕ) :
   induction i generalizing n with
   | zero => simpa [gammaRatio] using norm_delta_le n ht
   | succ i ih =>
-    have := norm_delta_sub_one_le (t := t - i) (C := 2 ^ i * gammaRatio t) ih n
+    have := QOU.Core.NewtonDifferenceStep.size_newtonDiff_succ_natMul_le (R := ℂ) (S := ℝ)
+      (fun z => ‖z‖) (fun _ => norm_nonneg _) (fun a b => norm_sub_le a b)
+      (fun m a => le_of_eq (by dsimp only; rw [norm_mul, Complex.norm_natCast]))
+      (f := fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i))) (C := 2 ^ i * gammaRatio t) ih n
+    have hf : (fun k : ℕ => ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-(t - i))) =
+        fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i - 1)) := funext fun k => by
+      rw [show -(t - i - 1) = 1 + -(t - i) by ring, Complex.cpow_add _ _ (by norm_cast),
+        Complex.cpow_one]
+    rw [hf] at this
+    change ‖delta n (t - i - 1)‖ ≤ _ at this
     rw [show t - ((i + 1 : ℕ) : ℂ) = t - i - 1 by push_cast; ring, pow_succ]
     linarith
 
