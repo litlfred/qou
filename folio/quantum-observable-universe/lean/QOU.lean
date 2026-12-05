@@ -67,6 +67,7 @@ import QOU.Core.PL.PolygonIndex
 import QOU.Core.Braid.StokesBoundary
 import QOU.Core.Cech.SplitFamily
 import QOU.Core.PL.VertexFunction
+import QOU.Core.Braid.Eigenpair
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation

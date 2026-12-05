@@ -1,4 +1,4 @@
-import QOU.Core.Braid.StokesBoundary
+import QOU.Core.Braid.Eigenpair
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
@@ -54,6 +54,14 @@ Hecke image, over any group, and the `YekutieliSurfaceToBoundary` hypothesis cla
 algebraic half of Part 2 (`Mat2`, `HoefsmitGen`, `figureEightOp` and their determinant and
 trace identities, now over any commutative ring `R`) live in `QOU/Core/Braid/StokesBoundary.lean`
 under the same names. This file keeps only the eigenphase over `ℝ` and `ℂ`.
+
+The eigenvalue algebra is in Core too (`QOU/Core/Braid/Eigenpair.lean`, the spectral-coordinate
+reading of PRs 11644 and 11673): over any commutative ring the eigenvalues of a determinant-one
+block are a pair `z + w = tr M`, `z w = 1` in `R[z]/(z² − t z + 1)`, and `tr (Mⁿ) = Cₙ(tr M)`
+with `Cₙ` the dilated Chebyshev polynomial. The only archimedean step is choosing the angle:
+`z = e^{iθ}` with `2 cos θ = tr M` (`eigenphase_exists`, via `arccos`). Mathlib's
+`Polynomial.Chebyshev.C_two_mul_real_cos` (`Cₙ(2 cos θ) = 2 cos nθ`) then reads every power
+trace as `2 cos nθ`.
 
 Archimedean step: T2 eigenphase_exists
 
