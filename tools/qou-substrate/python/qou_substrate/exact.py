@@ -289,7 +289,7 @@ def _identity_parts(extra: Optional[RationalFunction], shadow: bool
     trM = (4 + h ** 2 - 3 * h ** 4 - h ** 6) / (h ** 2 + 4)
     qf3 = (q ** 2 + 1 + qi ** 2) * (q + qi)
     S = trM * qf3 / (q ** 3) / hbar_sq
-    C = RationalFunction(-12)
+    C = RationalFunction(-12)  # FITTED INPUT: the offset 12 (owner ruling 2026-12-04, bean qou-694w)
     if extra is not None:
         C = C + extra
     W = RationalFunction(1)
