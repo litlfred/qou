@@ -59,3 +59,13 @@ P3: the control also fails, so cell counts carry no closure signal, and the knot
 A pass is a positive result and will be reported with the look-elsewhere count (6 trials).
 Scope: a failure is scope (a): these maps and this operator form, not an exclusion of a different
 knot assignment. A scope-(b) claim would need a proved invariant, and none is offered.
+
+## Erratum (written before any run, same day)
+
+The text above puts closures n = 1 and n = 63 outside W = {3..62}, so "6 of 9 in W" cannot be
+evaluated as written. Corrected, before the run: W = {2, ..., 63} (62 values; the medians use the
+available part of the window n-3..n+3 at the ends). The closure n = 1 (A = 4) has no rebound (it needs
+n = 0) and is dropped, leaving 8 closures C' = {4, 10, 14, 20, 25, 35, 41, 63}. V-trial passes if at least
+5 of the 8 lie among the 12 largest z over W (chance for one closure 19 %; at least 5 of 8 by chance
+about 0.4 %). L-trial: c changes at all 8 closures and at fewer than 80 % of the n in W. Trial count
+stays 6. Predictions P1-P3 unchanged.
