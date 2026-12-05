@@ -181,7 +181,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
-                                  "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
+                                  "no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, "
+                                  "class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) "
                                   "and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral "
                                   "electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); "
                                   "radial placement plus the folded-Yukawa shell term for A >= 16 (owner card "
@@ -369,8 +370,8 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
-    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
