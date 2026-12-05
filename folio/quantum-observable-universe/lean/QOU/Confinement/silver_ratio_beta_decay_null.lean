@@ -121,14 +121,14 @@ theorem beta_decay_null_iff_crossing_energy_zero_or_one (q : ℝ) (hq : q > 0) :
     · right; linarith
 
 /-- `ℏ_q = 1 - q⁻¹`, the quantity the mass formula divides by (`qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 
 /-- The mass formula's volume term `Vol / ℏ_q²`. -/
 noncomputable def volTerm (V q : ℝ) : ℝ := V / (hbarQ q) ^ 2
 
 /-- **`ℏ_q` vanishes exactly at `q = 1`**, the `E_× = 0` null root. -/
 theorem hbarQ_eq_zero_iff (q : ℝ) (_hq : q ≠ 0) : hbarQ q = 0 ↔ q = 1 := by
-  unfold hbarQ QOU.Core.QStep.stepBwd
+  unfold hbarQ QStep.stepBwd
   constructor
   · intro h
     have h1 : q⁻¹ = 1 := by linarith

@@ -48,13 +48,13 @@ section Steps
 variable {R : Type*} [CommRing R]
 
 /-- `Δ₊(x) = x − 1`. -/
-def dPlus (x : R) : R := QOU.Core.QStep.stepFwd x
+def dPlus (x : R) : R := QStep.stepFwd x
 /-- `Δ₋(x⁻¹) = 1 − x⁻¹`. -/
-def dMinus (xi : R) : R := QOU.Core.QStep.stepBwd xi
+def dMinus (xi : R) : R := QStep.stepBwd xi
 /-- `Δ₂ = Δ₊Δ₋`. -/
 def dTwo (x xi : R) : R := dPlus x * dMinus xi
 /-- `h = x − x⁻¹`. -/
-def hStep (x xi : R) : R := QOU.Core.QStep.stepTwo x xi
+def hStep (x xi : R) : R := QStep.stepTwo x xi
 /-- `[2] = x + x⁻¹`. -/
 def qTwo (x xi : R) : R := x + xi
 

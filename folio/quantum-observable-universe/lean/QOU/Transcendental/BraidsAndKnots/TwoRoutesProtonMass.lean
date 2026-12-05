@@ -33,7 +33,7 @@ noncomputable section
 def h : ℝ := q - 1/q
 
 /-- The substrate Planck constant `ℏ_q = 1 − q⁻¹` (`qou-6bla`). -/
-def hbarQ : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ : ℝ := QStep.stepBwd q⁻¹
 /-- Route 1: F_Bor = |tr_M(B₃)| × [3]_q!/q³.
     The substrate identity gives m_p/m_e = 2(m_μ/m_e)F_Bor − 12. -/
 def F_Bor : ℝ := 0 -- |tr_M(borromean, q)| × [3]_q!/q³

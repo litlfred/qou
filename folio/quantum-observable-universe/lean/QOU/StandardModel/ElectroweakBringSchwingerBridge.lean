@@ -196,7 +196,7 @@ noncomputable def ewDressedTreeComplexity {K : Type*} [Field K] (q : K) : K :=
   ewBareCrossingComplexity q * (qIntBal q 2 / 2)
 
 /-- Asymmetric Habiro deformation parameter `ℏ_q = 1 - q⁻¹` over `[Field K]`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 
 section SymbolicPeriodFixedPoint
 
