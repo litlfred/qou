@@ -4,7 +4,7 @@ title: 'Research: derive the inner gamma-W box (Delta_R^V) and axial delta_RC^la
 status: todo
 type: task
 created_at: 2026-12-04T13:38:29Z
-updated_at: 2026-12-04T13:38:29Z
+updated_at: 2026-12-05T10:20:00Z
 parent: qou-2tzh
 ---
 
@@ -23,3 +23,7 @@ Done when: a Lean class states the box identification (no instance), and a probe
 - Lean NeutronInnerRadiativeBox.lean (exit 0, no sorry): Qbar = Y/2; coeffs 1 and 4 iff Y = 1/3; InnerRadiativeBoxClass (no instance); deltaRV_scale_shift.
 - Probe neutron_inner_box_decomposition_probe.py: dDelta/dY = 0.0151; M_Z -> v_weak shifts Delta by 0.0046. Diagnostic: tau_n row +4.29 % -> +1.77 % with Seng's value (not wired).
 - Axial delta_RC^lambda (item 2): same box with the axial current, same verdict. Still open; the conjecture remains, so this bean stays open.
+
+## 2026-12-05 — Y = 1/3 derived as Conditional (PR #11805)
+
+Y = 1/3, 6Q̄ = 1 and 3(1 + 2Q̄) = 4 are now derived as Conditional on class HyperchargeInputs in PR #11805 (not yet merged). Named inputs: matter is Λ^even(V ⊕ W*) [qou-qvpl], the W axiom datum, Q = T3 + Y, one neutral lepton, sign Q_e = −1. Status unchanged: conditional, not closed.
