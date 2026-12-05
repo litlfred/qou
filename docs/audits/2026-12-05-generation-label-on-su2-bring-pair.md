@@ -332,3 +332,19 @@ element outside S₄ does not act on ±L at all: it carries the A₄-line of ind
 sign is carried along with a change of line. For the Dirac thread's question, the parity bit S₅/A₅ acts on ±L
 only through the scalar sgn σ together with a permutation of the five A₄-lines; there is no S₅-equivariant
 identification of a single ±L with the Z/5 classes ±2 (no A₅-equivariant map exists, per their J[3]^{A₅} = 0).
+
+## Addendum 11: Seifert base S²(2,4,5) (negative; worked by hand, one-line exact check)
+
+Prompted by the non-hyperbolic-knots thread (PR 12129): figure-eight surgery +2 is Seifert over S²(2,4,5), the base
+orbifold of Bring/S₅; Borromean (±1,±1,±1) is the Poincaré sphere S³/2I. Tests fixed beforehand:
+P1, the structure carries the generation Z3 if an exceptional fibre has multiplicity divisible by 3; P2, it carries
+F₃-classes like the Prym classes if H₁ has 3-torsion.
+
+Both negative. P1: exceptional fibres are the cone orders 2, 4, 5, none divisible by 3 (consistent with the
+point-stabiliser result of addendum 2); the Z3 of A₄ is an element of the S₅ quotient, not isotropy of the base.
+P2: p-surgery on a knot has H₁ = Z/|p| (standard fact, not re-derived), so figure-eight +2 gives Z/2, and the Poincaré
+sphere has H₁ = 0. The Poincaré sphere's π₁ = 2I does contain Z3, but its base is S²(2,3,5), a different orbifold.
+
+Status: worked by hand; the exact-integer check `computations/probes/su2_bring_generation_label/seifert_245_check.py`
+only re-states the arithmetic on the cone orders and H₁ orders and does not compute the Seifert invariants of
+figure-eight +2. No ruling, no N row changed.
