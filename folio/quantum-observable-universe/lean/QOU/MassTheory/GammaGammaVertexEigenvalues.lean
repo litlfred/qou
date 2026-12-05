@@ -45,7 +45,7 @@ lemma inverse_eq_of_mul_eq_one {a b : R} (h : a * b = 1) : Ring.inverse a = b :=
   simpa using Ring.inverse_unit (Units.mkOfMulEqOne a b h)
 
 /-- `h = q − q⁻¹`. -/
-def hq (q : Rˣ) : R := QOU.Core.QStep.stepTwo (q : R) ((q⁻¹ : Rˣ) : R)
+def hq (q : Rˣ) : R := QStep.stepTwo (q : R) ((q⁻¹ : Rˣ) : R)
 noncomputable def aq (q : Rˣ) : R := hq q * Ring.inverse (1 - (q : R) ^ 4)
 noncomputable def aq' (q : Rˣ) : R := hq q * Ring.inverse (1 - ((q⁻¹ : Rˣ) : R) ^ 4)
 
@@ -93,7 +93,7 @@ lemma aq_closed (h4 : IsUnit (1 - (q : R) ^ 4)) : aq q * ((q : R) * (1 + (q : R)
   have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have hi : (1 - (q : R) ^ 4) * Ring.inverse (1 - (q : R) ^ 4) = 1 :=
     Ring.mul_inverse_cancel _ h4
-  unfold aq hq QOU.Core.QStep.stepTwo
+  unfold aq hq QStep.stepTwo
   linear_combination (-(1 + (q : R) ^ 2) * Ring.inverse (1 - (q : R) ^ 4)) * hqq - hi
 
 theorem vertex_det (h4 : IsUnit (1 - (q : R) ^ 4)) (hb : b ^ 2 = 1 + aq q * aq' q) :
@@ -120,7 +120,7 @@ theorem vertex_trace (h4 : IsUnit (1 - (q : R) ^ 4)) :
   have hqq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have ha' : aq' q = hq q - aq q := by linear_combination hs
   rw [vertex_eq, Matrix.trace_fin_two_of, ha']
-  unfold hq QOU.Core.QStep.stepTwo
+  unfold hq QStep.stepTwo
   set qi := ((q⁻¹ : Rˣ) : R)
   set t := (q : R) * (aq q - ((q : R) - qi)) + -qi * ((q : R) - qi - aq q - ((q : R) - qi))
   have h1 : t * (q : R) ^ 2 = -((q : R) ^ 4 - (q : R) ^ 2 + 1) := by

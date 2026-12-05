@@ -45,7 +45,7 @@ noncomputable def borromeanConfinement (q : ℝ) : ℝ :=
   trM_borromean_num (heckeH q) / trM_borromean_den (heckeH q)
 
 theorem heckeH_at_one : heckeH (1 : ℝ) = 0 := by
-  unfold heckeH QOU.Core.QStep.stepTwo; norm_num
+  unfold heckeH QStep.stepTwo; norm_num
 
 theorem trM_borromean_den_pos_real (h : ℝ) : (0 : ℝ) < trM_borromean_den h := by
   unfold trM_borromean_den; positivity
