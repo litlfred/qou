@@ -96,7 +96,14 @@ PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered p
 - **Updated:** 2026-12-04 15:20 UTC.
 
 ### Settle g_A and V_ud comparison — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg
-PRs: 11279. Beans: qou-serz, qou-jbnv. _(thread to update)_
+- Purpose: settle the comparison scheme for g_A^(0), |V_ud| and mu_p/mu_n (literature first), then pursue the radiative-correction leads.
+- Status: done, PR 11279 merged 2026-12-04 16:22Z. g_A rescored against FLAG 2024 lattice (-0.67 %, -0.85 sigma; Reading); V_ud row retitled Cabibbo angle with |V_us| (-9.24 %). Outer correction delta_out = 0.015035 from model alpha (matches CMS 2019); new Conditional row tau_n^{f_C,out} = 916.04 s (+4.29 %) on OuterRadiativeDressingClass (Lean compiles, no sorry). tau_n/Ft ratio probe: lambda_eff 1.2764.
+- Open PRs: none (11279 merged).
+- Branch: claude/project-thread-4k9w2g.
+- Beans: qou-j0m5 (verdict, in-progress), qou-serz (inner gamma-W box Delta_R^V and axial delta_RC^lambda, open), related qou-jbnv.
+- Waiting on user: nothing.
+- Next step: after merge, close qou-j0m5; qou-serz is the research follow-up (literature: Seng et al. 2018, Cirigliano et al. 2022).
+- Updated-at: 2026-12-05T01:05Z
 
 ### Run research campaign on accuracy and beta decay gaps — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuYChEsCWhmuyd3iUVSAApY7
 PRs: 11266. _(thread to update)_
