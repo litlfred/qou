@@ -12,7 +12,7 @@ export default proposition({
     "coulomb",
     "magic-numbers",
   ],
-  lean: { ref: "qou:QOU.Transcendental.MassTheory.integer_stability",
+  lean: { ref: "qou:QOU.Transcendental.MassTheory.IntegerStability",
     validation: "not_checked",
   },
   uses: ["def:stable-nucleus", "prop:beta-stability"],
