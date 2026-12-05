@@ -228,8 +228,21 @@ Borromean / Brunnian / L6a4 with weight, amplitude, coefficient. Result: no inte
 The nearest items are intra-nucleon: the Borromean observable's normaliser F_Bor = |tr_M(β_Bor)|/y_(3)(q) and
 c_sign = [3]_q! q⁻³ (`f-bor-borromean-observable`, `proton-normaliser-kl-coordinate`, the latter a conjecture), and the
 census assignment L6a4 ↦ ³He (`binding-knots-visual-inventory-table2-data`), which names the link but gives no amplitude.
-So the weight stays open. A candidate must come from the algebra (block weight, Markov state, Plancherel) and be stated
-before any comparison with AME. If several appear, they go on a card for Carl.
+
+**Deriving one from the algebra** (`computations/probes/mtower/m1_brunnian_weight_probe.py`, output `.K5.out.txt`). Model:
+the nucleus word is split·((1 − w)·1 + w·β), which is linear in the channel traces t_J. Three candidates were set out
+before any comparison with AME:
+(a) the Markov (Ocneanu) expectation of β in the split nucleus, ρ_k = Σ_J [J+1] t_J(split·β) / Σ_J [J+1] t_J(split);
+(b) the Plancherel / Haar–KMS average Σ_J μ_J t_J/d_J. This is the same number as (a): μ_J = [J+1]d_J/[k+1]ⁿ, so
+Σ_J μ_J t_J/d_J = Σ_J [J+1] t_J/[k+1]ⁿ, and the normalisation cancels in the ratio (the block form of the quantum trace,
+GHJ Ch. 2);
+(c) the Jones–Wenzl cabling normaliser. On a cable coloured J this is 1/[J+1] per channel, and the coupler has writhe 0,
+so the twists cancel. It also reduces to (a).
+So there is one candidate, and it is not a weight. ρ_k at q₀ is 0.720, −0.076, 5.6·10³, −1.2·10⁹, 6.8·10¹⁴ for ³H at
+k = 1..5 (³He alike). It changes sign and grows without bound, because the Markov state on the Hecke algebra at real
+q₀ > 1 is not positive on braid words. **Blocked.** The exact missing datum is a positive state on the cabled Hecke
+algebra at q₀ (or a unitary normalisation of the braid letters) in which the coupler's share is a number in [0, 1]. Nothing
+was tuned and no AME comparison was made with ρ_k. ⁴He k = 5 was stopped with the container. The k = 4 bound stands.
 
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
