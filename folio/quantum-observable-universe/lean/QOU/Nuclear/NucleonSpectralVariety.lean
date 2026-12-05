@@ -398,6 +398,18 @@ theorem coup_eq_M_le_three :
       coup (pattern A r) J = M A r J := by
   decide +kernel
 
+/-- Evaluating the character expansion at any point `x` of a commutative ring: at `x = q + q⁻¹`,
+`(U J).eval₂ x = [J+1]_q` is the quantum dimension, so the quantum dimension of a nucleon pattern is the
+product of the nucleon quantum dimensions, and the Markov trace of a free nucleus (convention D weights
+`[J+1]/[2]^{3A}`) is the product of the nucleon Markov traces (`cluster_fusion.py`, F2). -/
+theorem charB_coup_eval {R : Type*} [CommRing R] (x : R) (l : List ℕ) (hl : ∀ s ∈ l, s = 1 ∨ s = 3) :
+    ∑ J ∈ Finset.range (3 * l.length + 1), (coup l J : R) * (U J).eval₂ (Int.castRingHom R) x =
+      (l.map (fun s => (U s).eval₂ (Int.castRingHom R) x)).prod := by
+  have h := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) x) (charB_coup l hl)
+  simp only [charB, map_sum, zsmul_eq_mul, map_mul, map_intCast, map_list_prod, List.map_map,
+    coe_eval₂RingHom] at h
+  exact h
+
 end CharacterExpansion
 
 end QOU.Nuclear.NucleonSpectralVariety
