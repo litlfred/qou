@@ -40,3 +40,20 @@ Cell fusion with q-6j weights (the class in PR 12140's list); a Markov step per 
 3. **Wire E3 or R1 as a Conditional row:** not recommended; needs a compiled Lean class, a rerun of the 2542-nucleus table with the shell term, and the owner's go.
 
 Look-elsewhere: E3 was chosen after seeing 14 values of s\*; its win rate is therefore not evidence.
+
+## Addendum: cell-level rule (preregistered in `PREREGISTRATION_CELL.md`, commit before the run; probe `cell_share_probe.py`, witness `cell-share.witness.json`)
+Rule N1: s = z_D^min(1, n_t/n_e), n_t triangles and n_e edges of the PR 12115 complex (cells completed per edge); N3 is the same uncapped. 0 parameters, 8 checks. The trend of s\* was seen before the rules were written, so they are motivated by it, not blind.
+
+| check | N1 | N3 | verdict |
+|---|---|---|---|
+| C1 light (²H / ³H / ⁴He) | +2.4 / −3.6 / **−18.8** | same | fails at ⁴He |
+| C2 wins vs R0, A ≥ 5 (all / holdout Z≠N) | 72.4 / 70.8 % | 72.7 / 71.2 % | passes |
+| C2 median signed error (all / holdout) | +0.40 / +0.48 % | +0.11 / +0.15 % | passes |
+| C3 largest per-A median, A = 7..40 | 8.4 % | 8.4 % | passes |
+| C4 Spearman vs s\* on N=Z | 0.794 | 0.763 | misses 0.8 by 0.006 / 0.04 |
+
+- **Result (scope a):** a share that is z_D to the power "triangles per edge" (capped at 1) is unbiased in the bulk (median +0.4 %), fixes ²H and ³H, wins 71 % of the holdout, and keeps every per-A band within 8.4 %. That is better than any edge-local rule (E3 bias +5.5 %, +25 % at A = 8) and about as good as uniform z_D in the bulk (R1 +0.1 %, 72 %), while also fixing ²H/³H. 2 of 8 checks fail: ⁴He (−18.8 %, N1 gives 0.72 where s\* = 1.14, and ⁴He is where the shell term is absent) and the s\* rank correlation by a hair.
+- **Not an improvement over R1 in the bulk**: medians |err| 5.5 % vs 6.0 %, so this is support for the shape "z_D^(cells per edge)", not evidence that the exponent is exactly n_t/n_e.
+- **Look-elsewhere:** 2 rules, motivated by a trend seen first. Spearman over all nuclei (post hoc) is only 0.21, so the rise with A is captured but the nucleus-to-nucleus scatter of s\* is not.
+- **Pentagon check and q-6j / 12-strand cell weight: not done.** The rules define no cell-weight object, so there is nothing to test against the pentagon; a rule whose exponent is a q-6j or 12-strand-cell weight would need the native engine. Per the coordinator, PR 12147's finding that z_D at bulk cuts median error 10.8 → 3.2 % (A ≤ 60) is consistent with the bulk limit.
+- **Next (judgement):** (1) rerun with the shell term to see whether ⁴He is a shell artefact; (2) derive the exponent from a Markov step per fused cell rather than per triangle per edge; (3) Lean class "an edge's share is z_D^(completed cells per edge, capped)" before any Conditional row. Nothing wired.
