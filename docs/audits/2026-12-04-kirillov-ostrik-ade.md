@@ -31,6 +31,8 @@ cited in two docs and had 0 Lean.
 | K4 | E₈ at level 28: the second local block L₆ ⊕ L₁₂ ⊕ L₁₆ ⊕ L₂₂ has every weight ≡ 2/5, and c = 14/5: Fibonacci (G₂)₁ data. Level 3 has the same Fibonacci weight 2/5 for L₂ and c(3) + 1 = c(28). | `E8_local_twist`, `centralCharge_28`, `confWeight_3_2`, `centralCharge_3_add_one` | Derived (the block list itself is KO, cited) |
 | K5 | E₆ at level 10: local blocks with weights ≡ 5/16 and 1/2, c = 5/2 (so(5)₁, Ising type). | `E6_local_twist`, `centralCharge_10` | Derived (block list cited) |
 | K6 | Over any commutative ring with q·q⁻¹ = 1: q⁴P_{E₆}(q+q⁻¹) = Φ₂₄(q), q⁶P_{E₇}(q+q⁻¹) = Φ₃₆(q), q⁸P_{E₈}(q+q⁻¹) = Φ₆₀(q); and the Dynkin matrices satisfy P_{E₈}(E₈) = 0, E₇·P_{E₇}(E₇) = 0, (E₆²−1)P_{E₆}(E₆) = 0. So at a root of Φ₆₀, [2]_q is a root of the E₈ characteristic polynomial. | `coxeter_cyclotomic_E6/E7/E8`, `qint2_root_E8`, `E8_adj_annihilated`, … | Derived |
+| K8 | S-positivity (KO's modular-invariance step, cited: SZ = ZS with Z ≥ 0 forces (S a)_l ≥ 0). For a = e₀ + e_j the sum factors by sum-to-product into two sines at rational multiples of π, so its sign is combinatorial (`sinSign`, read off m mod 2M). Up to level 120, L₀ ⊕ L_j passes twist + S-positivity iff it is D_{2n} or E₆; every twist-only candidate (k = 13, 18, 19, 22, …) is removed. Numerically the same holds to level 399, also for all multi-label subsets (E₈ the only one). | `KirillovOstrikADE.lean` §5: `pairAlgebraLabels_13`, `pairAlgebraLabels_upto_120` | Derived (combinatorial) |
+| K9 | The one archimedean step: `sinSign M m` is the sign of the real sin(πm/M), and `PairPositive k j` ⟺ sin(πn/N) + sin(πn(j+1)/N) ≥ 0 for n = 1..k+1. | `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean`: `sin_eq_sinSign_mul`, `pair_sum_factor`, `pairPositive_iff_real` | Derived (analytic, inside Transcendental/) |
 | K7 | McKay: Ẽ d = 2d with d the irrep dimensions of 2T, 2O, 2I; Σd² = 24, 48, 120; Σd = 12, 18, 30 = k + 2. | `mcKay_E6/E7/E8` | Derived |
 
 ## Links between unknowns
@@ -48,8 +50,11 @@ cited in two docs and had 0 Lean.
 
 ## Not done (open)
 
-- The S-matrix (modular invariance) step of KO that removes K3-type candidates: needs the
-  S-entries [(i+1)(j+1)] summed over candidate blocks; algebraic over ℤ[ζ], feasible next.
+- S-positivity for candidates with 3 or more labels (k = 28, 40, 58, 64, …) in Lean: no
+  sum-to-product shortcut; numerically only E₈ survives to level 399. The existence of Z for an
+  étale A (KO / Böckenhauer–Evans) is cited.
+- A proof for all k (not just k ≤ 120) of the two-label statement: a number-theoretic argument on
+  the sign pattern; not attempted.
 - The algebra structures on the E₆, E₈ objects (associativity) and the module-category graphs:
   cited only.
 - Nothing is wired into compute; no content block yet (adding one is a paper change: owner card).

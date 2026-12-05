@@ -340,4 +340,43 @@ theorem mcKay_E6 :
   · simp [dimE6, Fin.sum_univ_succ]
   · simp [dimE6, Fin.sum_univ_succ]
 
+/-! ## 5. The `S`-positivity test on two-label candidates (combinatorial half)
+
+KO's modular-invariance step (cited): an étale `A = ⊕ a_j L_j` gives a modular invariant `Z`
+with nonnegative integer entries, `Z_{0j} = a_j`, `SZ = ZS`. Comparing the `(0, l)` entries,
+`(S a)_l = Σ_j S_{0j} Z_{jl} ≥ 0`, since every `S_{0j} > 0`. For `a = e_0 + e_j` the sum
+`S_{l0} + S_{lj} ∝ sin(πn/N) + sin(πn(j+1)/N)` (`n = l + 1`, `N = k + 2`) factors by
+sum-to-product as `2 sin(πn(j+2)/(2N)) · cos(πnj/(2N))`, so its sign is the product of two signs
+of sines at rational multiples of `π`. `sinSign M m` is that sign, `sign sin(πm/M)`, read off
+`m mod 2M` with no analysis; the identification with the real sine is the one archimedean step,
+in `QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean`. -/
+
+/-- The sign of `sin(π m / M)`, combinatorially: `0` if `M ∣ m`, `+1` if `m mod 2M < M`, else `−1`. -/
+def sinSign (M m : ℕ) : ℤ :=
+  if m % M = 0 then 0 else if m % (2 * M) < M then 1 else -1
+
+/-- `S`-positivity of `e_0 + e_j` at level `k`, in sign form: for every `n = 1, …, k+1`,
+`sign sin(πn(j+2)/(2N)) · sign cos(πnj/(2N)) ≥ 0`, `N = k + 2`
+(`cos x = sin(x + π/2)`). -/
+def PairPositive (k j : ℕ) : Prop :=
+  ∀ n ∈ Finset.Icc 1 (k + 1),
+    0 ≤ sinSign (2 * (k + 2)) (n * (j + 2)) * sinSign (2 * (k + 2)) (n * j + (k + 2))
+
+instance (k j : ℕ) : Decidable (PairPositive k j) := by unfold PairPositive; infer_instance
+
+/-- The labels `j ≥ 1` for which `L_0 ⊕ L_j` passes both the twist test and `S`-positivity. -/
+def pairAlgebraLabels (k : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 k).filter (fun j => TrivialTwist k j ∧ PairPositive k j)
+
+/-- The `k = 13` twist-only candidate `L_0 ⊕ L_{10}` fails `S`-positivity. -/
+theorem pairAlgebraLabels_13 : pairAlgebraLabels 13 = ∅ := by decide
+
+set_option maxRecDepth 100000 in
+/-- **Two-label classification up to level 120:** `L_0 ⊕ L_j` passes the twist test and
+`S`-positivity iff it is `D_{2n}` (`j = k`, `4 ∣ k`) or `E₆` (`k = 10`, `j = 6`). Every twist-only
+candidate of §1 (levels `13, 18, 19, 22, 26, 28, 31, …`) is removed. (Checked numerically to
+level `399` in the audit; the Lean range is what `decide` covers in seconds.) -/
+theorem pairAlgebraLabels_upto_120 : ∀ k ∈ Finset.range 121, pairAlgebraLabels k =
+    if 4 ∣ k ∧ 0 < k then {k} else if k = 10 then {6} else ∅ := by decide
+
 end QOU.BringsSurface.KirillovOstrikADE
