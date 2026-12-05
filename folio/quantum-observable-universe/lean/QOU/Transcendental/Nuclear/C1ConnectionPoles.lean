@@ -801,7 +801,7 @@ theorem qTheta_winding_step (P : ℝ) (hP : 1 < P) (ρ : ℝ) (hρ : 0 < ρ)
 `qTheta_winding_step` above produces the contour identity; this section proves
 the inference that consumes it, in the form Mathlib does not have — for a
 function presented as `(∏ (·−a)^{m a})·u`. The *existence* of that presentation
-for an analytic function is `QOU.Mathlib.exists_finset_factorisation`.
+for an analytic function is `CircleIntegralFinsetSum.exists_finset_factorisation`.
 
 Everything below is `θ`-free and upstreamable. -/
 
@@ -1081,7 +1081,7 @@ theorem argumentPrinciple_annulus_filter (u : ℂ → ℂ) (S : Finset ℂ) (m :
       hfun ▸ CircleIntegrable.sum S (fun a ha => hIint ρ hρ0 a ha (hρa a ha))
     rw [circleIntegral.integral_congr hρ0 (hsplit ρ hρA hρa),
         circleIntegral.integral_add hint1 (hLint ρ hρ0 hρA),
-        QOU.Mathlib.integral_fun_sum (fun a ha => hIint ρ hρ0 a ha (hρa a ha))]
+        CircleIntegralFinsetSum.integral_fun_sum (fun a ha => hIint ρ hρ0 a ha (hρa a ha))]
     congr 1
     exact Finset.sum_congr rfl fun a _ => circleIntegral.integral_const_mul _ _ _ _
   rw [hbig R hR0.le hsphR hRne, hbig r hr.le hsphr hrne]

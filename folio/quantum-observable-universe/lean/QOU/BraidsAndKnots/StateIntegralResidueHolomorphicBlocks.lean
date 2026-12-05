@@ -54,7 +54,8 @@ non-abelian Stokes (`na-Stokes`) unimodular ray-crossing invariance:
 -/
 
 open scoped BigOperators Matrix
-open QOU.Machinery
+open _root_.QPochhammerMachinery
+open _root_.QPochhammerMachinery
 
 namespace QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 

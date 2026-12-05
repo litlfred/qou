@@ -99,3 +99,13 @@ The one remaining input is the Casimir minimal polynomial on V^{⊗n}:
 ∏_k (C − cas(n − 2k)) = 0 (`hnod`). The naive induction from Q(C′, c) = C′² − [2]cC′ + c² + h² fails
 at the c = cas(0) component, where Q admits the spurious root cas(−1) = 2. Closing it needs the joint
 (C, K) spectrum per component (weights of L(m)) carried through the induction.
+
+### The last input, proved (follow-up PR, `QOU/Nuclear/JimboEveryNMinPoly.lean`)
+
+`hnod` is now a theorem for q generic (q^a − 1 a unit for a ≠ 0): `tower_cas_nodal`, and
+`jimboTowerGeneric` gives `TwoRowJimboData` on V^{⊗n} for every n with no further hypothesis.
+The induction uses the quadratic relation C′² − [2]cC′ + c² + h² = 0 on M ⊗ V, block by block. The
+spurious root cas(−1) = 2 is removed by a weight argument: E and F are nilpotent on V^{⊗N}, K has
+weights q^{N−2i}, and on a weight-q^j vector with Casimir 2 the operator h²FE (or h²EF after the
+Cartan involution) acts by 2 − q^{j+1} − q^{−(j+1)}, a unit for j ≥ 0. So the Casimir-2 part is
+zero. The row "Instance of `TwoRowJimboData`" above is closed for every n.

@@ -29,7 +29,7 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 
 namespace QOU.QBeta.FiveTwo
 
-open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint
+open Complex QOU.MathlibExt QOU.Archimedean
 
 /-- **The reflection reduction, with the reflection identity needed only at the
 roots.** Same conclusion as `sum_reflection_of_branch`, weaker hypothesis. -/
@@ -83,7 +83,7 @@ end QOU.QBeta.FiveTwo
 
 namespace QOU.QBeta.FiveTwoComplexPentagon
 
-open Complex QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ConstantOffOnePoint QOU.QBeta.FiveTwo
+open Complex QOU.MathlibExt QOU.Archimedean QOU.QBeta.FiveTwo
 
 namespace SaddleRoots
 
