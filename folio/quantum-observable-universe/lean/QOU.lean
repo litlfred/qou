@@ -119,6 +119,8 @@ import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
 import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
+import QOU.Core.BindingLawClassInvariants
+import QOU.Core.BindingScaleCandidates
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
