@@ -65,3 +65,18 @@ Next step: write the claim in point 2 as a statement about the facade (value rea
 of the facade versus `def:mass-identity`), check it against `canonical_mass.py`, and
 only then decide whether a Lean statement says anything non-trivial. Bean `qou-ku91`
 stays open.
+
+### G1 lead tested: SU(2) frame (negative, scope a)
+
+Lead (user "search", 2026-12-05): the electron's 3 = 3·lk might be the U(1) part of the
+gl₂ (U(2)) braiding, removable in the SU(2) frame σ′ = q^(−1/2)σ (PR #7830, bean `qou-sl3f`).
+
+Result: the framing-corrected ring mass does not depend on the frame. With σ′, a
+stabilisation multiplies the trace by q^(−1/2)·z_D, so the correction factor that makes
+the mass a braid-class invariant becomes c with [2]·c·q^(−1/2)·z_D = 1, i.e.
+c = q^(−3/2) per crossing (from [2]q^(−2)z_D = 1). The mass is then
+[2]ⁿ·q^(−3w/2)·q^(−w/2)·tr(ρ(β)) = [2]ⁿq^(−2w)tr(ρ(β)), the same element. The
+Lickorish–Millett identity V′_L(1) = −3·lk·V_L(1) (Comment. Math. Helv. 61, 1986) is
+already a statement about the SU(2) Jones polynomial, so the 3 is not a U(1) artefact.
+Scope (a): this excludes the frame change only; it does not exclude an electron weight
+from another source.
