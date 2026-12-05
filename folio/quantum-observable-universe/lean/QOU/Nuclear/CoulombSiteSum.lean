@@ -13,8 +13,8 @@ repulsion over distinct site pairs. There is no self term: a nucleon does not re
 
 * `pairProb_mul` (proved, ℕ): `C(A,Z)·Z(Z−1) = C(A−2,Z−2)·A(A−1)`, the counting behind the
   probability: of the `C(A,Z)` placements, `C(A−2,Z−2)` put protons on both sites of a given pair.
-* `mirror_disp` (proved, any field): moving from `Z` to `Z+1` protons raises the energy by
-  `2Z·S/(A(A−1))`.
+* `mirror_disp` (proved, any commutative ring, division-free): moving from `Z` to `Z+1` protons
+  raises `A(A−1)·E` by `2Z·S`.
 * `SitePackedCharge` (class, **no instance**): the conjecture that the charge sits on the packed
   FCC sites with nearest-neighbour spacing `d = (3/2)·λ̄_π`, each charge smeared at the two-strand
   range `a = λ̄_π/2`. The spacing is the open part; the range is the owner-ruled
@@ -40,39 +40,41 @@ theorem pairProb_mul (A Z : ℕ) :
     _ = (A + 2) * ((A + 1) * Nat.choose A Z) := by rw [← h2]
     _ = Nat.choose A Z * ((A + 2) * (A + 1)) := by ring
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R]
 
-/-- Mean Coulomb energy of `Z` protons on `A` sites with site-pair sum `S`. -/
-def siteEnergy (A Z : ℕ) (S : K) : K := (Z * (Z - 1 : K)) / (A * (A - 1 : K)) * S
+/-- Total Coulomb energy of `Z` protons on `A` sites, times `A(A−1)`, for site-pair sum `S`
+(division-free: the mean energy is this divided by `A(A−1)`). -/
+def siteEnergyNum (Z : ℕ) (S : R) : R := (Z * (Z - 1 : R)) * S
 
-/-- The mirror displacement: one more proton costs `2Z·S/(A(A−1))`. -/
-theorem mirror_disp (A Z : ℕ) (S : K) :
-    siteEnergy A (Z + 1) S - siteEnergy A Z S = 2 * Z * S / (A * (A - 1 : K)) := by
-  unfold siteEnergy
+/-- The mirror displacement, division-free: one more proton adds `2Z·S` to `A(A−1)·E`. -/
+theorem mirror_disp (Z : ℕ) (S : R) :
+    siteEnergyNum (Z + 1) S - siteEnergyNum Z S = 2 * Z * S := by
+  unfold siteEnergyNum
   push_cast
   ring
 
 /-- **Conjecture (no instance).** The nuclear charge sits on the packed FCC sites, nearest-neighbour
 spacing `(3/2)·λ̄_π`, each charge smeared at the two-strand range `λ̄_π/2`, and the mirror
-displacement is the isospin-averaged site sum of `mirror_disp`. -/
-class SitePackedCharge (K : Type*) [Field K] where
+displacement is the isospin-averaged site sum: `A(A−1)·ΔE_C = 2Z·S(A)`. -/
+class SitePackedCharge (R : Type*) [CommRing R] where
   /-- the pion length `λ̄_π` (CAL-3) -/
-  lamPi : K
+  lamPi : R
   /-- nearest-neighbour site spacing -/
-  d : K
+  d : R
   /-- smearing range of one site charge -/
-  a : K
+  a : R
   /-- site-pair repulsion sum of the `A`-site packed cluster at spacing `d`, range `a` -/
-  pairSum : ℕ → K
+  pairSum : ℕ → R
   /-- mirror displacement of the pair `(Z, Z+1)` at mass number `A` -/
-  mirror : ℕ → ℕ → K
+  mirror : ℕ → ℕ → R
   spacing : 2 * d = 3 * lamPi
   range : 2 * a = lamPi
-  mirror_eq : ∀ A Z : ℕ, mirror A Z = 2 * Z * pairSum A / (A * (A - 1 : K))
+  mirror_eq : ∀ A Z : ℕ, (A * (A - 1 : R)) * mirror A Z = 2 * Z * pairSum A
 
-/-- Under the conjecture the mirror displacement is the difference of mean site energies. -/
-theorem SitePackedCharge.mirror_eq_diff [h : SitePackedCharge K] (A Z : ℕ) :
-    h.mirror A Z = siteEnergy A (Z + 1) (h.pairSum A) - siteEnergy A Z (h.pairSum A) := by
+/-- Under the conjecture, `A(A−1)` times the displacement is the difference of the site energies. -/
+theorem SitePackedCharge.mirror_eq_diff [h : SitePackedCharge R] (A Z : ℕ) :
+    (A * (A - 1 : R)) * h.mirror A Z =
+      siteEnergyNum (Z + 1) (h.pairSum A) - siteEnergyNum Z (h.pairSum A) := by
   rw [h.mirror_eq, mirror_disp]
 
 end QOU.Nuclear.CoulombSiteSum

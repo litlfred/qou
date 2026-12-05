@@ -51,7 +51,7 @@ def S_sum(cnt, d, a, aq, hbar_c):
     return mp.fsum(n * V(d * mp.sqrt(mp.mpf(s) / 2), a, aq, hbar_c) for s, n in cnt.items())
 
 
-def bisect(f, lo, hi, it=200):
+def solve_decreasing(f, lo, hi, it=200):
     """S(d) is decreasing in d, so f = ΔE_C(d) − split changes sign once on [lo, hi]."""
     flo = f(lo)
     if flo * f(hi) > 0:
@@ -88,7 +88,7 @@ def main() -> int:
                 row["err"][f"{dl}/{sl}"] = pref * S_sum(cnt, d, a, aq, hbar_c) / split - 1
         for sl, a in smear.items():
             f = lambda x: pref * S_sum(cnt, x, a, aq, hbar_c) - split  # noqa: E731
-            row["d_need"][sl] = bisect(f, lam / 20, 20 * lam) / lam
+            row["d_need"][sl] = solve_decreasing(f, lam / 20, 20 * lam) / lam  # measured-inverse: d each pair needs vs AME (comparison only)
         # equivalent sharp-ball coefficient: production ΔE_C ∝ 1/c, so c_eq = prod / site-sum (D2, a_half)
         row["c_eq_D2"] = prod / (pref * S_sum(cnt, ds["D2"], smear["a_half"], aq, hbar_c))
         rows.append(row)
