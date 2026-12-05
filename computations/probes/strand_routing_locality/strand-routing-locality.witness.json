@@ -1,0 +1,35 @@
+{
+  "probe": "strand_routing_locality",
+  "beans": [
+    "qou-brng"
+  ],
+  "data": {
+    "counts": {
+      "restricted_fails_and_shares_a_cell": 444,
+      "no_low_level_failure": 6
+    },
+    "no_V7": {
+      "words": 316,
+      "proportional_to_1e-9": 316,
+      "ratio_min": "0.011370443",
+      "ratio_max": "0.081523781"
+    },
+    "with_V7": {
+      "words": 128,
+      "proportional_to_1e-9": 0,
+      "ratio_min": "0.013143286",
+      "ratio_max": "0.12788965"
+    },
+    "note": "Checkpoint values carry 12 significant digits, so 'proportional' is to that precision. All ratios are positive, so every low-level failure of these A = 5 words is a failure of their first-three-nucleon restriction."
+  },
+  "scriptFile": "strand_routing_locality_probe.py",
+  "scriptHash": "c60f20aa903d",
+  "scriptCommitSha": "unknown",
+  "commitSha": "c33258fd64a82a54d93080492672b9ef9ff45e13",
+  "engine": "python",
+  "computedAt": "2026-12-04T23:29:26.419243+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads proton-pin checkpoints; A = 3 evaluation uses the same corpus helpers"
+}
