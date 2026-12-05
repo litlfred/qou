@@ -49,6 +49,7 @@ export default paper({
     chapterRef({ dir: "p-vs-np-framing" }),
     chapterRef({ dir: "collatz-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

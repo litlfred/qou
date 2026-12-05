@@ -56,8 +56,16 @@ quadratic that `HeckeRankTwoMarkov.ocneanuTrace_mul_defect` identifies. For
 
 🛑 **This trace is NOT the Ocneanu trace of `H_∞(q)`, and is not faithful.** It
 factors through a rank-2 commutative quotient, so it cannot separate elements of
-the tower. Constructing the faithful Markov trace on `H_∞(q)` is Jones' theorem
-and remains open here (bean `qou-g8i1`, step S2). Nothing below claims otherwise:
+the tower. Non-faithfulness is a theorem, not prose: at `h = q - q⁻¹`, generic
+`q`, `HeckeTowerNotFaithful.not_isFaithful_heckeTowerMarkovTrace` (witness
+`σ₀ - σ₁`, every admissible `z`). There is no faithful Markov trace on `H_∞(q)`
+at convention D to aim for either: the genuine Ocneanu trace on the colimit has
+a nonzero radical (`HeckeColimitNotFaithful.not_isFaithful_trLim`). The
+attainable statement is faithfulness on the quotient `H_∞/rad ≅ TL_∞`
+(`MarkovTraceQuotient.quot_pairing_nondegenerate`,
+`QCltMarkovJonesFaithful.nondegenerate_jones`; see also
+`ocneanuTrace_faithful_iff`, `jimboTrace_faithful_iff`). Packaging work is
+tracked in beans `qou-ejde` / `qou-p8yg`. Nothing below claims otherwise:
 `MarkovTrace` never requires faithfulness, and the theorems that consume a
 `MarkovTrace`'s *filtration* (`TowerSpanReduction`, `DisjointBlockTraceLaw`) do
 not touch the trace at all.
@@ -70,9 +78,17 @@ constant, and in particular not `⊤`. The proof is by the collapse map — if
 `H 0 = H 1` then `σ₀` is a scalar, hence `σ` is a scalar in `Hecke2`, hence
 `0 = 1` in `R`.
 
-🛑 **NOT proved.** `H n < H (n+1)` for `n ≥ 1`. The collapse map sends every
-generator to the same element, so it cannot separate `H 1` from `H 2`. Do not
-read `twH_mono` as strict growth at every level — it is `≤`.
+**Proved elsewhere, at the Hecke parameter.** `H n < H (n+1)` at every level is
+`HeckeTowerWitnessStrict.twH_lt_succ` (`h = q - q⁻¹`, char-zero field, generic
+`q`), via the non-commutative separator `towerToColimit`; at the concrete-tower
+level see `HeckeTowerStrict.heckeIncl_range_lt_top` and
+`HeckeTowerStrictSharp.finrank_range_heckeIncl`. The collapse map below sends
+every generator to the same element, so it cannot do this itself.
+**At generic `(R, h)`** (every nontrivial commutative ring, every `h`) strict
+growth is `HeckeTowerGenericStrict.twH_lt_succ_generic` (bean `qou-styr`). By
+`HeckeTowerWitnessStrict.eq_of_braid_of_comm` no commutative target can separate
+two stages, so the separator there is non-commutative: the coset representation on
+`ℕ →₀ R[z]/(z² - h z - 1)`. `twH_mono` itself is `≤`.
 
 **And the obvious repair does not work** — this is proved below, not merely
 suspected. The corpus does hold a rank-6 separating candidate with its basis
@@ -328,10 +344,8 @@ rather than anything about the target.** The three results below are the proof.
 
 The same genre of argument — braid plus a degeneracy hypothesis forcing the
 generators to collapse — appears in `QOU.Eightfold.braid_forces_eq` (for a
-commutative image) and in `braid_forces_eq_of_commuting_involutions` of open PR
-#7153, which rules out the involution witness. **That second name is not yet on
-`main`**; it is cited here as forthcoming sibling work, not as a corpus
-declaration, and will not resolve until #7153 lands.
+commutative image) and in `braid_forces_eq_of_commuting_involutions`
+(`HeckeSandwichReduces.lean`), which rules out the involution witness.
 
 The moral for the next attempt: a tail assignment checked only at the *boundary*
 (`far`, and `braid` at the bottom index) looks complete and is not — the

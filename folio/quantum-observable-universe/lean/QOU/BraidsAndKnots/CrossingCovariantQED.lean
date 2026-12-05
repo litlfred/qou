@@ -72,6 +72,8 @@ derived), and it is not fitted here.
 -- [milnor1957] (`μ̄` invariants; antisymmetry under odd relabelling).
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.CrossingCovariantQED
 
 open Matrix
@@ -90,8 +92,10 @@ def G₁ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![q, 
 /-- See `G₁`. -/
 def G₂ {S : Type*} [CommRing S] (h q : S) : Matrix (Fin 3) (Fin 3) S := !![0, 1, 0; 1, h, 0; 0, 0, q]
 
-theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - q⁻¹) q := rfl
-theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - q⁻¹) q := rfl
+theorem A₁_eq_G₁ (q : R) : A₁ q = G₁ (q - q⁻¹) q := by
+  simp only [A₁, Ring.inverse_eq_inv']; rfl
+theorem A₂_eq_G₂ (q : R) : A₂ q = G₂ (q - q⁻¹) q := by
+  simp only [A₂, Ring.inverse_eq_inv']; rfl
 
 /-- The local insertion over a commutative ring. -/
 def localInsG {S : Type*} [CommRing S] (a b : S) (X : Matrix (Fin 3) (Fin 3) S) :
@@ -150,12 +154,12 @@ def r3Defect (q aab bab aac bac abc bbc : R) : Matrix (Fin 3) (Fin 3) R :=
 theorem r3Defect_eq (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) :
     r3Defect q aab bab aac bac abc bbc
       = bac • (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) := by
-  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ (by field_simp; ring)]; rfl
+  rw [r3Defect, r3DefectG_eq _ _ _ _ _ _ _ _ (by field_simp; ring), A₁_eq_G₁, A₂_eq_G₂]
 
 /-- The `(0,0)` entry of `σ₁σ₂²σ₁ − σ₂σ₁²σ₂` on the `(2,1)` weight space. -/
 theorem sq_diff_00 (q : R) :
-    (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) 0 0 = q ^ 2 - 1 :=
-  mid_diff_00 (q - q⁻¹) q
+    (A₁ q * A₂ q * A₂ q * A₁ q - A₂ q * A₁ q * A₁ q * A₂ q) 0 0 = q ^ 2 - 1 := by
+  rw [A₁_eq_G₁, A₂_eq_G₂]; exact mid_diff_00 (q - q⁻¹) q
 
 /-- **Covariance ⇔ the middle pair's `σ`-coefficient vanishes** (for `q² ≠ 1`). -/
 theorem r3Defect_eq_zero_iff (q aab bab aac bac abc bbc : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
@@ -206,7 +210,7 @@ def posDefect (q : R) : Matrix (Fin 3) (Fin 3) R :=
 theorem posDefect_22 (q : R) (hq : q ≠ 0) (h3 : (3 : R) ≠ 0) :
     posDefect q 2 2 = -(2 / 3) * (q - q⁻¹) * (q ^ 2 + 1) := by
   simp only [posDefect, A₁, A₂, Q12p, Q23p, Matrix.sub_apply, Matrix.add_apply,
-    Matrix.mul_apply, Fin.sum_univ_three]
+    Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
   simp
   have h9 : (9 : R) ≠ 0 := by
     rw [show (9 : R) = 3 * 3 by norm_num]; exact mul_ne_zero h3 h3

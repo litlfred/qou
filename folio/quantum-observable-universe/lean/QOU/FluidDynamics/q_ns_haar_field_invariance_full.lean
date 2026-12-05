@@ -14,7 +14,7 @@ basis, and this file closes the gap.
 
 ## Results (sorry-free)
 
-For `q` not a root of unity (`hq : ∀ n > 0, q^n ≠ 1`):
+For `q` not a root of unity (`hq : ∀ n > 0, q^n − 1` a unit; over a field `q^n ≠ 1`):
 
 * `haarState_fieldPlus_eq_zero` — `h(X₊ x) = 0` for **every** `x ∈ O_q(SU(2))`;
 * `haarState_fieldMinus_eq_zero` — `h(X₋ x) = 0` for every `x`;
@@ -37,9 +37,9 @@ For `q` not a root of unity (`hq : ∀ n > 0, q^n ≠ 1`):
 
 ## Hypotheses
 
-`hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1`. It is used to make a torus weight `q^m`, `m ≠ 0`,
-differ from `1`, and it implies the moment condition `∀ n, [n+1]_{q²} ≠ 0`
-(`qSqNum_ne_zero_of_not_root`) that #9713's block lemmas take. Positivity of `q` is not used.
+`K` is a commutative ring and `hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)`; over a field
+this is `q^n ≠ 1`. It is used to make a torus weight `q^m`, `m ≠ 0`, differ from `1` by a unit,
+and it implies the moment condition `∀ n, IsUnit [n+1]_{q²}` (`qSqNum_isUnit_of_not_root`) that #9713's block lemmas take. Positivity of `q` is not used.
 
 ## Not established
 
@@ -238,33 +238,37 @@ end Ext
 
 section Haar
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
-/-- If `θ_{u,v} y = w y` with `w ≠ 1`, then `h(y) = 0`. -/
-theorem haarState_eq_zero_of_torus (u v : Kˣ) (w : K) (hw : w ≠ 1) (y : OqSU2 K q)
+/-- If `θ_{u,v} y = w y` with `w − 1` a unit, then `h(y) = 0`. -/
+theorem haarState_eq_zero_of_torus (u v : Kˣ) (w : K) (hw : IsUnit (w - 1)) (y : OqSU2 K q)
     (hy : torusScaleAlgHom q u v y = w • y) : haarState q y = 0 := by
   have h := haarState_torus q u v y
   rw [hy, map_smul, smul_eq_mul] at h
   have h' : (w - 1) * haarState q y = 0 := by linear_combination h
-  exact (mul_eq_zero.1 h').resolve_left (sub_ne_zero.2 hw)
+  exact hw.mul_right_eq_zero.mp h'
 
 /-- Not a root of unity: integer powers. -/
-theorem zpow_ne_one (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1) {z : ℤ} (hz : z ≠ 0) :
-    (((q ^ z : Kˣ)) : K) ≠ 1 := by
-  rw [Units.val_zpow_eq_zpow_val]
+theorem zpow_sub_one_isUnit (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) {z : ℤ}
+    (hz : z ≠ 0) : IsUnit ((((q ^ z : Kˣ)) : K) - 1) := by
   rcases Int.eq_nat_or_neg z with ⟨n, rfl | rfl⟩
-  · rw [zpow_natCast]; exact hq n (by omega)
-  · rw [zpow_neg, zpow_natCast, inv_ne_one]; exact hq n (by omega)
+  · rw [zpow_natCast, Units.val_pow_eq_pow_val]; exact hq n (by omega)
+  · have e : (((q ^ (-(n : ℤ)) : Kˣ)) : K) - 1 =
+        -((((q ^ (-(n : ℤ)) : Kˣ)) : K) * ((q : K) ^ n - 1)) := by
+      rw [mul_sub, mul_one, ← Units.val_pow_eq_pow_val, ← Units.val_mul, ← zpow_natCast,
+        ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one]
+      ring
+    rw [e]
+    exact ((Units.isUnit _).mul (hq n (by omega))).neg
 
-/-- Not a root of unity implies `[n+1]_{q²} ≠ 0` for every `n`. -/
-theorem qSqNum_ne_zero_of_not_root (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1) (n : ℕ) :
-    qSqNum q n ≠ 0 := by
-  intro h0
+/-- Not a root of unity implies `[n+1]_{q²}` is a unit for every `n`. -/
+theorem qSqNum_isUnit_of_not_root (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (n : ℕ) :
+    IsUnit (qSqNum q n) := by
   have hgeom := geom_sum_mul ((q : K) ^ 2) (n + 1)
   have hs : qSqNum q n = ∑ i ∈ Finset.range (n + 1), ((q : K) ^ 2) ^ i := by
     simp only [qSqNum, ← pow_mul]
-  rw [← hs, h0, zero_mul, ← pow_mul] at hgeom
-  exact hq (2 * (n + 1)) (by omega) (sub_eq_zero.1 hgeom.symm)
+  rw [← hs, ← pow_mul] at hgeom
+  exact isUnit_of_mul_isUnit_left (hgeom ▸ hq (2 * (n + 1)) (by omega))
 
 /-- The PBW-indexed weight bookkeeping: `X` with shift `c(u,v)` applied to a weight vector. -/
 theorem torus_field_pbwMono {X : OqSU2 K q →ₗ[K] OqSU2 K q} (c : Kˣ → Kˣ → K)
@@ -295,7 +299,7 @@ theorem monoA_one_eq (b : ℕ) :
 
 /-! ## Main theorems -/
 
-variable (hq : ∀ n : ℕ, 0 < n → (q : K) ^ n ≠ 1)
+variable (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
 include hq
 
 /-- **`h ∘ X₊ = 0` on all of `O_q(SU(2))`**, for `q` not a root of unity. -/
@@ -312,18 +316,18 @@ theorem haarState_fieldPlus_eq_zero (x : OqSU2 K q) : haarState q (fieldPlus q x
       obtain rfl : a = -((1 : ℕ) : ℤ) := by omega
       obtain rfl : b = c + 1 := by omega
       rw [pbwMono_neg_nat, monoD_one_eq, map_smul, map_smul,
-        haarState_fieldPlus_zeta_pow_betaDelta q (qSqNum_ne_zero_of_not_root q hq), smul_zero]
+        haarState_fieldPlus_zeta_pow_betaDelta q (qSqNum_isUnit_of_not_root q hq), smul_zero]
     · refine haarState_eq_zero_of_torus q 1 q _ ?_ _ (hX 1 q (a, b, c))
       have hw : ((1 : Kˣ) : K) * ((q⁻¹ : Kˣ) : K) *
           ((1 ^ a * q ^ ((b : ℤ) - c) : Kˣ) : K) = ((q ^ ((b : ℤ) - c - 1) : Kˣ) : K) := by
         rw [one_zpow, one_mul, Units.val_one, one_mul, ← Units.val_mul, zpow_sub_one, mul_comm]
-      rw [hw]; exact zpow_ne_one q hq hs
+      rw [hw]; exact zpow_sub_one_isUnit q hq hs
   · refine haarState_eq_zero_of_torus q q 1 _ ?_ _ (hX q 1 (a, b, c))
     have hw : (q : K) * ((1⁻¹ : Kˣ) : K) * ((q ^ a * 1 ^ ((b : ℤ) - c) : Kˣ) : K) =
         ((q ^ (a + 1) : Kˣ) : K) := by
       rw [inv_one, Units.val_one, mul_one, one_zpow, mul_one, ← Units.val_mul, zpow_add_one,
         mul_comm]
-    rw [hw]; exact zpow_ne_one q hq ha
+    rw [hw]; exact zpow_sub_one_isUnit q hq ha
 
 /-- **`h ∘ X₋ = 0` on all of `O_q(SU(2))`**, for `q` not a root of unity. -/
 theorem haarState_fieldMinus_eq_zero (x : OqSU2 K q) : haarState q (fieldMinus q x) = 0 := by
@@ -339,18 +343,18 @@ theorem haarState_fieldMinus_eq_zero (x : OqSU2 K q) : haarState q (fieldMinus q
       obtain rfl : a = ((1 : ℕ) : ℤ) := by omega
       obtain rfl : c = b + 1 := by omega
       rw [pbwMono_nat, monoA_one_eq, map_smul, map_smul,
-        haarState_fieldMinus_zeta_pow_alphaGamma q (qSqNum_ne_zero_of_not_root q hq), smul_zero]
+        haarState_fieldMinus_zeta_pow_alphaGamma q (qSqNum_isUnit_of_not_root q hq), smul_zero]
     · refine haarState_eq_zero_of_torus q 1 q _ ?_ _ (hX 1 q (a, b, c))
       have hw : (q : K) * ((1⁻¹ : Kˣ) : K) *
           ((1 ^ a * q ^ ((b : ℤ) - c) : Kˣ) : K) = ((q ^ ((b : ℤ) - c + 1) : Kˣ) : K) := by
         rw [inv_one, Units.val_one, mul_one, one_zpow, one_mul, ← Units.val_mul, zpow_add_one,
           mul_comm]
-      rw [hw]; exact zpow_ne_one q hq hs
+      rw [hw]; exact zpow_sub_one_isUnit q hq hs
   · refine haarState_eq_zero_of_torus q q 1 _ ?_ _ (hX q 1 (a, b, c))
     have hw : ((1 : Kˣ) : K) * ((q⁻¹ : Kˣ) : K) * ((q ^ a * 1 ^ ((b : ℤ) - c) : Kˣ) : K) =
         ((q ^ (a - 1) : Kˣ) : K) := by
       rw [Units.val_one, one_mul, one_zpow, mul_one, ← Units.val_mul, zpow_sub_one, mul_comm]
-    rw [hw]; exact zpow_ne_one q hq ha
+    rw [hw]; exact zpow_sub_one_isUnit q hq ha
 
 /-- **`h ∘ X₀ = 0` on all of `O_q(SU(2))`**, for `q` not a root of unity. -/
 theorem haarState_fieldZero_eq_zero (x : OqSU2 K q) : haarState q (fieldZero q x) = 0 := by
@@ -369,9 +373,9 @@ theorem haarState_fieldZero_eq_zero (x : OqSU2 K q) : haarState q (fieldZero q x
       rw [show ((0 : ℤ), b, b) = (((0 : ℕ) : ℤ), b, b) from rfl, pbwMono_nat, monoA_zero,
         ← zetaB_pow_eq, fieldZero_zetaB_pow, map_zero]
     · refine haarState_eq_zero_of_torus q 1 q _ ?_ _ (hX 1 q (a, b, c))
-      rw [one_mul, one_zpow, one_mul]; exact zpow_ne_one q hq hs
+      rw [one_mul, one_zpow, one_mul]; exact zpow_sub_one_isUnit q hq hs
   · refine haarState_eq_zero_of_torus q q 1 _ ?_ _ (hX q 1 (a, b, c))
-    rw [one_mul, one_zpow, mul_one]; exact zpow_ne_one q hq ha
+    rw [one_mul, one_zpow, mul_one]; exact zpow_sub_one_isUnit q hq ha
 
 end Haar
 

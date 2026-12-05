@@ -160,8 +160,15 @@ def tr_M_atomic_rust(Z: int, N: int, *,
     # Rust call — single PyO3 boundary crossing; rayon-parallel inside;
     # MPFR throughout the rust side at `dps` precision; returns
     # decimal strings for each (partition, χ^λ).
+    # Only shapes with at most two rows carry weight: y_lambda_at is the
+    # convention-D (SU(2)) weight family, which vanishes on every shape
+    # with three or more rows
+    # (QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows).
+    # Those chi^lambda were computed and then dropped below, so skip them in
+    # Rust. Bean qou-xgtd. Needs pyhecke_native built from this tree
+    # (crates/pyhecke-native) — an older build raises TypeError here.
     chi_pairs_str = pyhecke_native.chi_lambda_all_partitions_mpfr(
-        n_strands, signed_word, Q_50_DIGIT_STR, dps
+        n_strands, signed_word, Q_50_DIGIT_STR, dps, max_rows=2
     )
 
     # Sum: tr_M(β, q) = Σ_λ y_λ(q) · χ^λ(β, q) at `dps` precision

@@ -25,6 +25,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
 open Real Complex QOU.MathlibExt QOU.QPochhammer
 open _root_.MathlibExt
