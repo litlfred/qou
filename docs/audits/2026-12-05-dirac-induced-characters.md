@@ -9,8 +9,8 @@ No measured value enters. Nothing is wired. Classification: **scope (a) negative
 * Parthasarathy, Ann. Math. 96 (1972) (D² = Casimir difference, discrete series); Atiyah–Schmid, Invent. Math. 42 (1977).
 * Huang–Pandžić, *Dirac cohomology, unitary representations and a proof of a conjecture of Vogan*, JAMS 15 (2002) and the book *Dirac Operators in Representation Theory* (2006): an h-type in the Dirac cohomology of X forces the infinitesimal character of X to equal that of the h-type shifted by ρ_h (see also [Dirac cohomology for the cubic Dirac operator](https://arxiv.org/abs/math/0208048)).
 * Connes / Chamseddine–Connes–Marcolli (library `arxiv-hep-th-0610241v1`): the Dirac operator on a finite spectral triple is a *choice* constrained by the order-one condition; it does not select the representation content.
-* Quantum case (already in the corpus, N12 audit): Dąbrowski–Landi–Sitarz–van Suijlekom–Várilly, [math/0411609](https://arxiv.org/pdf/math/0411609). I did not find a quantum cubic Dirac operator for U_q(sl₂) in the sources I searched; treat that as not read, not as absent.
-* Not read this session: Kirillov–Kostant orbit method and Drinfeld–Sokolov (named only; no claim made).
+* Quantum case (already in the corpus, N12 audit): Dąbrowski–Landi–Sitarz–van Suijlekom–Várilly, [math/0411609](https://arxiv.org/pdf/math/0411609), **read in full 2026-12-05 (verified)**: it builds a 3⁺-summable spectral triple on the quantum group SU_q(2), equivariant for a left and a right U_q(su(2)) action, with D isospectral to the classical Dirac operator on the round S³ (eigenvalues 2j+3/2 with multiplicity (2j+1)(2j+2), and −(2j+1/2) with multiplicity 2j(2j+1)); the real structure forces the first-order and commutant axioms to hold only modulo infinitesimals. It is a Dirac operator on the quantum group itself, **not** a Kostant cubic operator for a pair (g, h), and it deforms no spectrum: q enters only through the algebra and the U_q-action. So it supplies no new character content beyond the classical one. I still found no quantum cubic Dirac operator for a pair.
+* Not read: Kirillov–Kostant orbit method and Drinfeld–Sokolov (named only; no claim made; see the correction section at the end).
 
 ## What a Dirac-induced character is
 
@@ -44,7 +44,7 @@ Kostant's identity is then an exact constraint: S(S+1) + T(T+1) + (k−2)²/2 = 
 
 ## Result 3: generation label (negative)
 
-A Dirac-induced label is a coset in W¹. Three values arise only for su(3) ⊃ u(2) (CP²), with h-types of dimension 1, 2, 1 distinguished by U(1) charge. Nothing in the corpus ties that su(3) to a family index, and choosing it is selection of the pair (g,h) by the target. The corpus's own generation datum is Bring's S₅ and the 3+1 split (`BringThreeGenerationsAndTauSatellite`), which Kostant does not touch. Spectral side: N12 already showed the Dirac eigenspaces on SU_q(2) are linear in k and do not separate carriers. Not tested: harmonic spinors on Bring's curve for an S₅-invariant theta characteristic (h⁰ of a square root of K); that would be the Atiyah–Bott-type route to a generation count and is the one concrete lead left (needs a literature check first, then a Lean/exact computation).
+A Dirac-induced label is a coset in W¹. Among the pairs tabulated here, three values arise only for su(3) ⊃ u(2) (CP²), with h-types of dimension 1, 2, 1 distinguished by U(1) charge. (Kostant 0208048 Remark 5.3 adds f₄ ⊃ so(9), d = 3, the Ramond–Pengpan triplets, verified in the text; this audit did not tabulate it and did not enumerate all pairs with Euler number 3.) Nothing in the corpus ties that su(3) to a family index, and choosing it is selection of the pair (g,h) by the target. The corpus's own generation datum is Bring's S₅ and the 3+1 split (`BringThreeGenerationsAndTauSatellite`), which Kostant does not touch. Spectral side: N12 already showed the Dirac eigenspaces on SU_q(2) are linear in k and do not separate carriers. Not tested: harmonic spinors on Bring's curve for an S₅-invariant theta characteristic (h⁰ of a square root of K); that would be the Atiyah–Bott-type route to a generation count and is the one concrete lead left (needs a literature check first, then a Lean/exact computation).
 
 ## Does the corpus already have the ingredients?
 
@@ -63,4 +63,36 @@ My recommendation (judgement): 2, then 3 as a separate thread.
 
 **Bring theta characteristic (literature, negative for zero modes).** Source: *Bring's curve: Old and New*, [arXiv 2208.13692](https://arxiv.org/abs/2208.13692) (first 100,000 of 120,000 characters read via a summarising fetch, so quotations are second-hand): Bring's curve has a unique even theta characteristic invariant under the full automorphism group S₅ (§1, Cor. 5.7 gives the odd orbits 120 = 20+20+20+60); its canonical image lies on the quadric v₁v₂+v₃v₄ = 0 of full rank, i.e. smooth ≅ P¹×P¹ (Lemma 2.8, Prop. 2.9). By the standard genus-4 fact (a canonical genus-4 curve lies on a singular quadric iff it has a vanishing theta-null; not re-derived here) the smooth quadric means every even theta characteristic has h⁰ = 0. So **the Dirac operator on the S₅-invariant spin structure has no harmonic spinors**, hence no zero-mode count to read as generations. The 4-dim H⁰(K) already carries the S₅ standard representation; the corpus' route (Prym / Riemann–Roch, `BringPrymRiemannRochGenerations`) is a different datum and is untouched. Not tested: Dirac operator twisted by flat bundles from S₅ representations (index is then fixed by Riemann–Roch and equals 0 for degree 0, so only the kernel dimension could move; unexplored).
 
-**Kirillov–Kostant and Drinfeld–Sokolov (read at abstract/search-result level only, not in full).** Alekseev–Meinrenken, [Lie theory and the Chern–Weil homomorphism, math/0308135](https://arxiv.org/abs/math/0308135), recasts Kostant's cubic Dirac operator inside the noncommutative Weil algebra and ties it to the Duflo isomorphism; the orbit-method reading is that the Dirac index of a coadjoint orbit reproduces characters (Kirillov's formula with the Â-shift by ρ), which is the same ρ-shift appearing in w(Λ+ρ)−ρ_h above. Drinfeld–Sokolov / quantum Hamiltonian reduction is a BRST complex of the same type. Consequence for QOU: these supply a *source of characters* for a chosen g and orbit, again with the choice (g, h, orbit) as input; I found nothing in them that selects a generation label. Treat the orbit-method and DS statements as unverified pointers until read properly.
+**Kirillov–Kostant and Drinfeld–Sokolov (Alekseev–Meinrenken now read in full; orbit method and Drinfeld–Sokolov still not read).** Alekseev–Meinrenken, [Lie theory and the Chern–Weil homomorphism, math/0308135](https://arxiv.org/abs/math/0308135), recasts Kostant's cubic Dirac operator inside the noncommutative Weil algebra and ties it to the Duflo isomorphism; [Correction 2026-12-05: the orbit-method sentence and the Drinfeld–Sokolov sentence that stood here are not supported by Alekseev–Meinrenken, which mentions neither; they were unverified recollection. See the verification table at the end.] Consequence for QOU: these supply a *source of characters* for a chosen g and orbit, again with the choice (g, h, orbit) as input; I found nothing in them that selects a generation label. Treat the orbit-method and DS statements as unverified pointers until read properly.
+
+## Literature verification (2026-12-05, from the uploaded PDFs read in full)
+
+Sources read in full: Kostant, *Dirac cohomology for the cubic Dirac operator* (math/0208048v1);
+Alekseev–Meinrenken (math/0308135v1); Dąbrowski et al. (math/0411609v2); Braden–Disney-Hogg
+(2208.13692v1). Not available: Kostant's Duke 1999 paper [K1], Huang–Pandžić, Parthasarathy,
+Atiyah–Schmid, GKRS, Kirillov, Drinfeld–Sokolov, Connes et al. (statements from them stay as
+labelled in the first section).
+
+| Statement in this audit | Status | Basis |
+|---|---|---|
+| Equal rank: Z_{τ•λ} (τ•λ = τ(λ+ρ)−ρ_r, τ ∈ W¹ right-coset representatives) occurs with multiplicity one in V_λ⊗S; d = \|W¹\| = Euler number of G/R | **verified** | 0208048 Thm 5.1, §5.1 |
+| Dirac cohomology H_D(V_λ⊗S) = ⊕_{τ∈W¹} Z_{τ•λ} and Ker D = Ker D² | **verified** | 0208048 Thm 5.1, (5.1), (5.3), (5.5) |
+| D² = Cas_g⊗1 − ζ(Cas_r) + constant | **verified up to the constant** | 0208048 (A.1) (convention differs from Huang–Pandžić by a factor i); AM Prop 6.3b gives ½Cas_g − ½χ(Cas_k) + (1/48)(tr_g Cas_g − tr_k Cas_k) in their normalisation. The form (\|ρ_h\|² − \|ρ_g\|²) written in the first section is the standard value; **not read in either source** |
+| "D vanishes on all of V⊗S" (all of V⊗S is the sum of the h-types) | **partly verified** | Thm 5.1 says the Dirac cohomology is that sum and Ker D = Ker D²; that the sum exhausts V⊗S is [K1]/GKRS, **not read**. For V trivial the probe checks Σ dim = 2^{ab} exactly, so for the s-shell table and the SU(5) table the statement is **verified by computation** |
+| An h-type in the Dirac cohomology forces the infinitesimal character (γ∘η = χ) | **verified** | 0208048 abstract, (A), Thm 0.2, (4.4) |
+| Kostant's cubic operator sits in the non-commutative Weil algebra and relates to Duflo | **verified** | AM abstract, §6 Prop 6.3, Thm D (restriction map under Duflo isomorphisms), §7 ρ-shift |
+| "The Dirac index of a coadjoint orbit reproduces characters (Kirillov's formula with the Â-shift by ρ)" | **NOT supported by AM**: the paper never mentions Kirillov, coadjoint orbits or the orbit method. Treat as an **unverified recollection**; retract as an attribution to AM | text search of math/0308135 |
+| "Drinfeld–Sokolov / quantum Hamiltonian reduction is a BRST complex of the same type" | **unverified**; AM cites only Kalkman and Kostant–Sternberg (BRS) in its bibliography and thanks Drinfeld; it states nothing about Drinfeld–Sokolov | text search |
+| Three values arise only for su(3) ⊃ u(2) | **corrected** to the pairs tabulated; f₄ ⊃ so(9) also has d = 3 | 0208048 Remark 5.3 |
+| Quantum Dirac: none found | **replaced** by what math/0411609 actually constructs | see the first section |
+| Bring: invariant even theta characteristic Δ, quadric P¹×P¹, orbits 120 = 20+20+20+60 | **verified** in the full paper | Lemma 2.8, Prop 2.9, Cor 5.7; even orbits 136 = 1+5+5+5+10+10+10+30+30+30 (Thm 5.9) |
+| Smooth quadric ⇒ every even theta characteristic has h⁰ = 0 | still **not re-derived** here (standard genus-4 fact); the paper says only that a generic even characteristic has no sections (§5.3) | |
+
+### New independent check of the A₅ kernel result
+
+Braden–Disney-Hogg Prop 5.12: with the two g¹₃ divisors L, L′ one has Δ ∼ 3(L′−L) + L, K_B ∼ L + L′
+and 0 ∼ 5(L′−L). Then O(L) − Δ = 2(L′−L) and O(L′) − Δ = −2(L′−L): both are 5-torsion classes
+**nonzero, at ±2 times the generator L′−L**, and both give h⁰(Δ⊗·) = 2 (the two g¹₃). This reproduces the
+probe's result (θ vanishes exactly at ±2 of the five A₅-invariant classes, multiplicity 2) from the
+paper's divisors, with no numerics. The probe's identification of its ℤ/5 labelling with the
+paper's generator is up to the choice of generator, which the probe does not fix.

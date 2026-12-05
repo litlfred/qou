@@ -102,7 +102,7 @@ instance (n : ℕ) : DecidableEq (TwoRowTableau n) := fun t₁ t₂ =>
 end TwoRowTableau
 
 /-- Legacy `n ≤ 2` shape-to-dyadic map (retained for backward compatibility). -/
-noncomputable def hoefsmitDyadic :
+def hoefsmitDyadic :
     ∀ {n : ℕ} (_h : n ≤ 2), TwoRowTableau n → ℚ
   | 0, _, _ => 0
   | 1, _, _ => 0

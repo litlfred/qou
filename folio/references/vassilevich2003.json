@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vassilevich2003",
+  "type": "article-journal",
+  "title": "Heat kernel expansion: user's manual",
+  "author": [
+    {
+      "family": "Vassilevich",
+      "given": "D. V."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-th/0306138",
+  "note": "arXiv:hep-th/0306138. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rep. (inferred from DOI 10.1016/j.physrep.2003.09.002)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1016/j.physrep.2003.09.002"
+}
