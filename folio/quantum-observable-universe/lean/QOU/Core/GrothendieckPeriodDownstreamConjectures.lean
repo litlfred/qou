@@ -117,7 +117,7 @@ theorem linearIndependent_of_algebraicIndependent
     {ι : Type*} {A : Type*} [CommRing A] [Algebra ℚ A] {v : ι → A}
     (halg : AlgebraicIndependent ℚ v) :
     LinearIndependent ℚ v := by
-  classical
+  skip
   rw [linearIndependent_iff']
   intro s c hc i₀ hi₀
   let P : MvPolynomial ι ℚ := ∑ i ∈ s, MvPolynomial.C (c i) * MvPolynomial.X i
