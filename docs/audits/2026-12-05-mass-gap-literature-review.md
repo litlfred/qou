@@ -28,3 +28,12 @@ Criterion was a factor 10 gain over q=1 and residual below 0.1 MeV. q0 itself is
 
 ## Flagged tests (not run)
 T2 CCM trace relation vs corpus Hecke trace; T3 Koide with neutrino masses; T4 Habiro ring structure of Vol(4_1). None has a derived corpus-side input yet.
+
+## Follow-up reading (second pass)
+- Dabrowski-Landi et al., Dirac operator on SU_q(2) (math/0411609, hearth upload, text-extracted, 14.5k words): the spectrum is isospectral to the classical SU(2) Dirac operator, i.e. independent of q. It therefore carries no q-dependent mass scale and cannot supply a mass term. Negative for the Dirac-mass gap.
+- Kostant cubic Dirac cohomology (math/0208048, hearth upload): zero occurrences of "mass"; representation theory only. No bearing.
+- Xu-Zhao 2606.17728 ("Mass probe of tetrahedral symmetry in atomic nuclei"): text withheld (reference only, library dir holds no sections). Topic is nuclear masses, so it concerns binding/shell gaps, not the particle mass gaps here; not readable, say so.
+- Volume cluster re-checked at section level (full section text): 0803219 (Neumann-Zagier-type), 1203.2182, math-0604094, 2111.06645 contain no occurrence of mass, energy, particle, physical or scale; 2411.03801 and math-0603217 likewise 0. 1003.4808 (Dimofte-Gukov-Lenells-Zagier, "Exact results for perturbative Chern-Simons") has 11 hits, all generic quantization exposition (harmonic oscillator, brane quantization, "physical volume conjecture" n_hyp != 0), no mass relation. Section-level keyword reading, not line-by-line proof reading; a relation stated without those words would be missed.
+- T2 (CCM trace relation, sum m_f^2 proportional to m_W^2): needs a corpus-side Yukawa/Dirac-mass matrix for fermions (a derived y_f set or a derived Higgs/W relation). The corpus has none (y_e is not defined; m_e is CAL-1). Any choice of y_f would be made against the target, so not run.
+- T3 (Koide with neutrino masses): needs a corpus-derived neutrino mass triple. The corpus derives none; measured data give only splittings, so a Koide value would be fixed by a chosen absolute scale. Not run.
+- T4 (Habiro structure of Vol(4_1)): needs a statement tying a Habiro-ring element to m_mu/m_e beyond Vol(4_1)/hbar_q^2; none exists. Not run.
