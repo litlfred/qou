@@ -1,7 +1,7 @@
 import json,sys
 from fractions import Fraction as Fr
 from math import lcm
-sys.path.insert(0,'/home/claude/work')
+import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..'))
 sys.argv=[sys.argv[0]]
 import even_associator as E
 def b(p,n): return (p*n-(p-1))//(p-1)**2
@@ -10,7 +10,7 @@ def D(n):
     r=1
     for p in primes(n+1): r*=p**b(p,n)
     return r
-d8=json.load(open('/tmp/qou/computations/rational_associator/even_natural/even_natural_associator_deg8.json'))
+d8=json.load(open(os.path.join(HERE,'..','even_natural_associator_deg8.json')))
 r=json.load(open('psi10_raw.json'))
 def lie(wordstr,c,acc):
     w=tuple(0 if ch=='X' else 1 for ch in wordstr)

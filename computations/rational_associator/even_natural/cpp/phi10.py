@@ -1,9 +1,9 @@
 import json,sys
 from fractions import Fraction as Fr
 from math import lcm
-sys.path.insert(0,'/home/claude/work'); sys.argv=[sys.argv[0]]
+import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..')); sys.argv=[sys.argv[0]]
 import even_associator as E
-d8=json.load(open('/tmp/qou/computations/rational_associator/even_natural/even_natural_associator_deg8.json'))
+d8=json.load(open(os.path.join(HERE,'..','even_natural_associator_deg8.json')))
 r=json.load(open('psi10_natural.json'))
 psi={}
 def lie(ws,c):
@@ -19,5 +19,5 @@ P10={w:c for w,c in phi.items() if len(w)==10}
 den=lcm(*[c.denominator for c in P10.values()])
 out={'common_denominator':den,'integer_numerators':{''.join('XY'[i] for i in w):int(c*den) for w,c in sorted(P10.items())},
      'psi10_lyndon_coeffs':dict(zip(r['words'],r['coeffs'])),'t_natural':r['t'],'null_vector_lyndon':r['null'],'particular_lyndon':r['part']}
-json.dump(out,open('even_natural_associator_deg10.json','w'),indent=1)
+json.dump(out,open(os.path.join(HERE,'..','even_natural_associator_deg10.json'),'w'),indent=1)
 print(den,len(P10))
