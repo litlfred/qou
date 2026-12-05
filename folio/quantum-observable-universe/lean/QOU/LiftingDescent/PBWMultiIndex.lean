@@ -41,7 +41,7 @@ def letterOf (J : I →₀ ℕ) (i : I) : Option (Σ _ : I, ℕ+) :=
   if h : J i = 0 then none else some ⟨i, ⟨J i, Nat.pos_of_ne_zero h⟩⟩
 
 /-- The increasing word of a multi-index. -/
-noncomputable def toWord (J : I →₀ ℕ) : List (Σ _ : I, ℕ+) :=
+def toWord (J : I →₀ ℕ) : List (Σ _ : I, ℕ+) :=
   (Finset.univ.sort (· ≤ ·)).filterMap (letterOf J)
 
 /-- The multi-index of a word. -/

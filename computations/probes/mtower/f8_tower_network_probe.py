@@ -150,18 +150,157 @@ def bond_R():
     return out
 
 
+# ---- exact Laplacian moves (milestone qou-sdx0): no matrix inverse, no numeric eigensolver ----
+# Literature (standard, pointers): series/parallel reduction and Y-Delta (Kennelly 1899, Rosen 1924);
+# Kron reduction = Schur complement = star-mesh elimination (Kron 1939; Dorfler-Bullo 2013);
+# rank-one edge update = Sherman-Morrison (1949-50) applied to L^+ ; Foster's first theorem
+# (Foster 1949): Sum_e c_e R_eff(e) = |V| - 1.  The graph weights are the algebraic-in-q values R_bond, so all
+# moves are rational functions of them, evaluated at the working precision.
+from fractions import Fraction as _Fr  # noqa: E402
+
+
+def _tree_resistances(nv, edges):
+    """BFS spanning tree from vertex 0; returns (R matrix of the tree = path sums, non-tree edges)."""
+    adj = {i: [] for i in range(nv)}
+    for k, (i, j, r) in enumerate(edges):
+        adj[i].append((j, r, k)); adj[j].append((i, r, k))
+    seen, order, tree_ids = {0}, [0], set()
+    for u in order:
+        for v, r, k in adj[u]:
+            if v not in seen:
+                seen.add(v); order.append(v); tree_ids.add(k)
+    assert len(seen) == nv, "graph not connected"
+    R = [[mp.mpf(0)] * nv for _ in range(nv)]
+    for s in range(nv):                       # series reduction: tree distance = sum of r along the path
+        dist, stack = {s: mp.mpf(0)}, [s]
+        while stack:
+            u = stack.pop()
+            for v, r, k in adj[u]:
+                if k in tree_ids and v not in dist:
+                    dist[v] = dist[u] + r; stack.append(v)
+        for v, d in dist.items():
+            R[s][v] = d
+    return R, [edges[k] for k in range(len(edges)) if k not in tree_ids]
+
+
+def _rank_one_update(R, a, b, r):
+    """Add edge (a, b) of resistance r (conductance c = 1/r): Sherman-Morrison on L^+,
+    R'(i,j) = R(i,j) - c d_ij^2 / (1 + c R(a,b)),  d_ij = (R(i,b)+R(j,a)-R(i,a)-R(j,b))/2."""
+    n = len(R)
+    den = 1 + R[a][b] / r
+    new = [[mp.mpf(0)] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            d = (R[i][b] + R[j][a] - R[i][a] - R[j][b]) / 2
+            new[i][j] = R[i][j] - (d * d / r) / den
+    return new
+
+
+def _reff3(cab, cac, cbc):
+    """3-vertex piece (Y-Delta / series-parallel closed form), conductances cab, cac, cbc >= 0."""
+    D = cab * cac + cab * cbc + cac * cbc
+    return {(0, 2): (cab + cbc) / D, (1, 2): (cab + cac) / D, (0, 1): (cac + cbc) / D}
+
+
+def _kron_check(nv, edges, R):
+    """nv = 4: eliminate vertex 3 (star-mesh, Kron), then the exact 3-vertex form must reproduce R on {0,1,2}."""
+    c = {}
+    for i, j, r in edges:
+        c[(min(i, j), max(i, j))] = c.get((min(i, j), max(i, j)), 0) + 1 / r
+    nb = {i: c[(i, 3)] for i in range(3) if (i, 3) in c}
+    S = mp.fsum(nb.values())
+    red = {k: c.get(k, mp.mpf(0)) for k in ((0, 1), (0, 2), (1, 2))}
+    for i in nb:
+        for j in nb:
+            if i < j:
+                red[(i, j)] += nb[i] * nb[j] / S
+    Y = _reff3(red[(0, 1)], red[(0, 2)], red[(1, 2)])
+    for (i, j), v in Y.items():
+        assert abs(v - R[i][j]) < mp.mpf(10) ** (-(mp.mp.dps - 12)), ("Kron check", i, j)
+
+
 def reff_all(nv, edges):
-    """Effective resistances from the Laplacian pseudoinverse. edges: list of (i, j, r)."""
-    Lm = mp.zeros(nv, nv)
+    """Effective resistances by exact Laplacian moves. edges: list of (i, j, r).
+    Spanning tree by series reduction, then each remaining edge by a rank-one (Sherman-Morrison) update;
+    Foster's identity is asserted; for 4 vertices a Kron (star-mesh) elimination re-derives 3 pairs."""
+    R, rest = _tree_resistances(nv, edges)
+    for i, j, r in rest:
+        R = _rank_one_update(R, i, j, r)
+    tol = mp.mpf(10) ** (-(mp.mp.dps - 12))
+    assert abs(mp.fsum(R[i][j] / r for i, j, r in edges) - (nv - 1)) < tol, "Foster identity"
+    if nv == 3 and len(edges) == 3:
+        c = {(min(i, j), max(i, j)): 1 / r for i, j, r in edges}
+        for (i, j), v in _reff3(c[(0, 1)], c[(0, 2)], c[(1, 2)]).items():
+            assert abs(v - R[i][j]) < tol, "Y-Delta check"
+    if nv == 4:
+        _kron_check(nv, edges, R)
+    Lm = [[mp.mpf(0)] * nv for _ in range(nv)]
     for i, j, r in edges:
         c = 1 / r
-        Lm[i, i] += c; Lm[j, j] += c; Lm[i, j] -= c; Lm[j, i] -= c
-    J = mp.matrix(nv, nv)
-    for i in range(nv):
-        for j in range(nv):
-            J[i, j] = mp.mpf(1) / nv
-    Gm = mp.inverse(Lm + J) - J
-    return lambda i, j: Gm[i, i] + Gm[j, j] - 2 * Gm[i, j], Lm
+        Lm[i][i] += c; Lm[j][j] += c; Lm[i][j] -= c; Lm[j][i] -= c
+    return (lambda i, j: R[i][j]), Lm
+
+
+def lap_spectrum_exact(L):
+    """Closed-form Laplacian spectrum for n <= 4 vertices: 0 plus the roots of the characteristic cofactor
+    polynomial (linear / quadratic formula / trigonometric cubic, three real roots as L is PSD).
+    Certified by Newton sums against tr L, tr L^2, tr L^3 formed from the matrix itself."""
+    n = len(L)
+    tr = lambda M: mp.fsum(M[i][i] for i in range(len(M)))
+    mm = lambda A, B: [[mp.fsum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    L2 = mm(L, L); L3 = mm(L2, L)
+    p1, p2, p3 = tr(L), tr(L2), tr(L3)
+    e1 = p1
+    e2 = (e1 * p1 - p2) / 2
+    e3 = (e2 * p1 - e1 * p2 + p3) / 3          # Newton identities; e_n = 0 for a Laplacian
+    if n == 2:
+        roots = [e1]
+    elif n == 3:
+        s = mp.sqrt(e1 * e1 - 4 * e2)
+        roots = [(e1 - s) / 2, (e1 + s) / 2]
+    elif n == 4:
+        a, b, c = -e1, e2, -e3
+        p = b - a * a / 3
+        qq = 2 * a ** 3 / 27 - a * b / 3 + c
+        m = 2 * mp.sqrt(-p / 3)
+        arg = (3 * qq / (2 * p)) * mp.sqrt(-3 / p)
+        arg = max(mp.mpf(-1), min(mp.mpf(1), arg))
+        th = mp.acos(arg) / 3
+        roots = [m * mp.cos(th - 2 * mp.pi * k / 3) - a / 3 for k in range(3)]
+    else:
+        raise ValueError("closed form only for n <= 4")
+    ev = [mp.mpf(0)] + sorted(roots)
+    tol = mp.mpf(10) ** (-(mp.mp.dps - 12))
+    assert abs(mp.fsum(ev) - p1) < tol and abs(mp.fsum(x ** 2 for x in ev) - p2) < tol \
+        and abs(mp.fsum(x ** 3 for x in ev) - p3) < tol, "spectrum certificate"
+    return ev
+
+
+def reff_unit_exact(nv, el):
+    """Unit-weight graph: exact rational R_eff matrix (Fraction), grounded-Laplacian inverse by Gauss-Jordan over Q.
+    A uniform-r graph has R_eff = r * R_unit exactly. Foster is asserted exactly."""
+    n = nv - 1
+    A = [[_Fr(0)] * n + [_Fr(1) if i == j else _Fr(0) for j in range(n)] for i in range(n)]
+    for i, j in el:
+        for u, v, s in ((i, i, 1), (j, j, 1), (i, j, -1), (j, i, -1)):
+            if u and v:
+                A[u - 1][v - 1] += s
+    for col in range(n):
+        piv = next(r for r in range(col, n) if A[r][col] != 0)
+        A[col], A[piv] = A[piv], A[col]
+        pv = A[col][col]
+        A[col] = [x / pv for x in A[col]]
+        for r in range(n):
+            if r != col and A[r][col] != 0:
+                f = A[r][col]
+                A[r] = [x - f * y for x, y in zip(A[r], A[col])]
+    Gm = [[_Fr(0)] * nv for _ in range(nv)]
+    for i in range(n):
+        for j in range(n):
+            Gm[i + 1][j + 1] = A[i][n + j]
+    R = [[Gm[i][i] + Gm[j][j] - 2 * Gm[i][j] for j in range(nv)] for i in range(nv)]
+    assert sum(R[i][j] for i, j in el) == nv - 1, "Foster identity (exact)"
+    return R
 
 
 def graph_row(name, flav, edgelist, Rb):
@@ -174,7 +313,7 @@ def graph_row(name, flav, edgelist, Rb):
     Be = mp.fsum(-g(1 / Rf(i, j)) for i, j, _ in edges)
     Bp = mp.fsum(-g(1 / Rf(i, j)) for i, j in combinations(range(nv), 2))
     minR = min(Rf(i, j) for i, j in combinations(range(nv), 2))
-    ev = sorted(mp.eigsy(Lm)[0])
+    ev = lap_spectrum_exact(Lm)
     return dict(name=name, foster=foster - (nv - 1), Kf=Kf, Be=Be, Bp=Bp, minR=minR,
                 lam2=ev[1], edges=len(edges))
 
@@ -325,9 +464,11 @@ def s5_section():
     for pname, fn, Rs in (("simplex", fcc_tet, (1, 2, 3)), ("cuboct", fcc_cub, (1, 2))):
         for R in Rs:
             S = fn(R); el = fcc_edges(S); A_ = len(S)
+            Ru = reff_unit_exact(A_, el)           # exact Q; uniform r scales it
+            Um = [[mp.mpf(x.numerator) / x.denominator for x in row] for row in Ru]
             for lab in ("pp", "pn", "nn"):
                 r = Rb[lab]
-                Rf, _ = reff_all(A_, [(i, j, r) for i, j in el])
+                Rf = (lambda i, j, r=r: r * Um[i][j])
                 re = [Rf(i, j) for i, j in el]
                 Be = mp.fsum(-g(1 / x) for x in re)
                 Kf = mp.fsum(Rf(i, j) for i in range(A_) for j in range(i + 1, A_))

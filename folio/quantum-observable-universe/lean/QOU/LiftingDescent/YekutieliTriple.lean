@@ -58,7 +58,7 @@ structure YekutieliTriple (R : Type*) [Zero R] (M : Type*) where
 variable (R : Type*) [GroupWithZero R]
 
 /-- Čech 1-cocycle deviation `g_{ijk}`. -/
-noncomputable def cechDeviation {M : Type*}
+def cechDeviation {M : Type*}
     (g_ij g_jk g_ik : M → R) (p : M) : R :=
   g_ij p * g_jk p * (g_ik p)⁻¹
 

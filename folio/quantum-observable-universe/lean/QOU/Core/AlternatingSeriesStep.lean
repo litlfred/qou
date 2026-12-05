@@ -75,7 +75,7 @@ theorem abs_sum_Ico_le (a : ℕ → ℚ) (h0 : ∀ k, 0 ≤ a k) (ha : Antitone 
 /-! ## The adelic step -/
 
 /-- The `X`-adic ideals `(Xⁿ)`. -/
-noncomputable def xIdeal (n : ℕ) : Ideal ℚ[X] := Ideal.span {X ^ n}
+def xIdeal (n : ℕ) : Ideal ℚ[X] := Ideal.span {X ^ n}
 
 theorem xIdeal_anti : Antitone xIdeal := by
   intro n m hnm

@@ -134,7 +134,7 @@ section Bar
 variable {K : Type*} [CommRing K]
 
 /-- The quantum integer `[n] = Σ_{k<n} q^(n−1−2k)`, for `q` a unit. -/
-noncomputable def qint (q : Kˣ) (n : ℕ) : K :=
+def qint (q : Kˣ) (n : ℕ) : K :=
   ∑ k ∈ Finset.range n, ((q ^ ((n : ℤ) - 1 - 2 * k) : Kˣ) : K)
 
 /-- **`[n]` is bar-invariant.** -/

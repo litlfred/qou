@@ -129,7 +129,7 @@ theorem reebStep_reflect (q qi a b : R) (hq : q * qi = 1) :
 /-- **The Reeb-holonomy Laplacian** on the first `m` strands, denominators cleared by `(q − q⁻¹)²`:
 `Σ_{k<m} (q·Lₖ + q⁻¹·Lₖ⁻¹ − (q + q⁻¹))`.  By §1 each `Lₖ` is the relative full twist
 `(Δ²_{k−1})⁻¹ Δ²_k`. -/
-noncomputable def reebLaplacianB (H : HeckeGeneratorsBelow R A q n) (m : ℕ) : A :=
+def reebLaplacianB (H : HeckeGeneratorsBelow R A q n) (m : ℕ) : A :=
   ∑ k ∈ Finset.range m,
     (q • jmRawB H k + q⁻¹ • jmRawInvB H k - algebraMap R A (q + q⁻¹))
 
