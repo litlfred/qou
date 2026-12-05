@@ -399,6 +399,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braided
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Hexagon
 import QOU.BraidsAndKnots.Drinfeld.Category
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Duals
+import QOU.Transcendental.BraidsAndKnots.Drinfeld.HAdicComparison
 import QOU.BraidsAndKnots.Drinfeld.Admissible
 import QOU.BraidsAndKnots.Drinfeld.Kron
 import QOU.BraidsAndKnots.Drinfeld.Legs
