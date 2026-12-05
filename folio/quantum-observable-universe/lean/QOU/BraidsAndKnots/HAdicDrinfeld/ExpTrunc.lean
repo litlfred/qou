@@ -1,16 +1,28 @@
+import Mathlib.RingTheory.DividedPowers.RatAlgebra
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Tactic.Ring
 
 /-!
-# The truncated exponential modulo `c^M`
+# The truncated exponential modulo `c^M`, from divided powers
 
-`expTrunc M x = Σ_{r<M} x^r / r!` over any commutative `ℚ`-algebra, and its addition law
-`expTrunc M (a c) · expTrunc M (b c) = expTrunc M ((a + b) c)` when `c ^ M = 0`. Moved out of
+Over a commutative ring `A` with a divided-power structure `hI` on an ideal `I`, the truncated
+divided-power exponential is `dpExpTrunc hI M x = Σ_{r<M} x^[r]`, where `x^[r] = hI.dpow r x`.
+Its addition law
+
+  `dpExpTrunc hI M (a c) · dpExpTrunc hI M (b c) = dpExpTrunc hI M ((a + b) c)`
+
+holds for any `a, b : A` and `c ∈ I` whose divided powers vanish from degree `M` on. No factorial
+is inverted: the law is the divided-power binomial rule `(x + y)^[n] = Σ x^[i] y^[n−i]` and
+`x^[i] x^[j] = C(i+j, i) x^[i+j]`.
+
+`expTrunc M x` is the special case of the unit ideal of a `ℚ`-algebra, where Mathlib's unique
+divided powers are `x^[r] = x^r / r!` (`DividedPowers.RatAlgebra.dpow_eq_inv_fact_smul`). There
+`c ^ M = 0` forces `c^[r] = 0` for `r ≥ M`, because `r! · c^[r] = c^r`. Moved out of
 `Sl2HeckeAndMassTrace` (names kept) so that lighter modules can use it.
 
 Sorry-free.
@@ -18,15 +30,65 @@ Sorry-free.
 
 namespace QOU.BraidsAndKnots.HAdicDrinfeld
 
-/-- Degree-`M` truncated exponential `∑_{r < M} x^r / r!` over any `[CommRing k] [Algebra ℚ k]`. -/
+open Finset DividedPowers
+
+section DividedPowerExp
+
+variable {A : Type*} [CommRing A] {I : Ideal A}
+
+/-- Truncated divided-power exponential `Σ_{r < M} x^[r]`. -/
+noncomputable def dpExpTrunc (hI : DividedPowers I) (M : ℕ) (x : A) : A :=
+  ∑ r ∈ range M, hI.dpow r x
+
+/-- A truncated Cauchy product: if `u i * v j = 0` whenever `M ≤ i + j`, then
+`(Σ_{i<M} u i)(Σ_{j<M} v j) = Σ_{n<M} Σ_{i ≤ n} u i v (n − i)`. -/
+theorem sum_range_mul_sum_range_of_vanish {M : ℕ} (u v : ℕ → A)
+    (huv : ∀ i j, M ≤ i + j → u i * v j = 0) :
+    (∑ i ∈ range M, u i) * (∑ j ∈ range M, v j) =
+      ∑ n ∈ range M, ∑ i ∈ range (n + 1), u i * v (n - i) := by
+  rw [sum_range_diag_flip M (fun i j => u i * v j), sum_mul]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mul_sum]
+  symm
+  refine sum_subset (range_mono (Nat.sub_le M i)) fun j _ hj => huv i j ?_
+  simp only [mem_range, not_lt] at hj
+  omega
+
+/-- **Divided-power exponential addition law modulo vanishing divided powers.** -/
+theorem dpExpTrunc_mul (hI : DividedPowers I) (M : ℕ) {c : A} (hcI : c ∈ I)
+    (hc : ∀ r, M ≤ r → hI.dpow r c = 0) (a b : A) :
+    dpExpTrunc hI M (a * c) * dpExpTrunc hI M (b * c) = dpExpTrunc hI M ((a + b) * c) := by
+  have hac : a * c ∈ I := I.mul_mem_left a hcI
+  have hbc : b * c ∈ I := I.mul_mem_left b hcI
+  unfold dpExpTrunc
+  rw [sum_range_mul_sum_range_of_vanish (fun i => hI.dpow i (a * c))
+    (fun j => hI.dpow j (b * c))]
+  · refine sum_congr rfl fun n _ => ?_
+    rw [add_mul, hI.dpow_add' hac hbc]
+  · intro i j hij
+    rw [hI.dpow_mul hcI, hI.dpow_mul hcI, mul_mul_mul_comm, hI.mul_dpow hcI, hc _ hij,
+      mul_zero, mul_zero]
+
+end DividedPowerExp
+
+/-- Degree-`M` truncated exponential over any `[CommRing k] [Algebra ℚ k]`: the divided-power
+exponential of the unit ideal, `Σ_{r < M} x^[r]` (Mathlib's `x^[r] = x^r / r!`). -/
 noncomputable def expTrunc (M : ℕ) {k : Type*} [CommRing k] [Algebra ℚ k] (x : k) : k :=
-  ∑ r ∈ Finset.range M, ((r.factorial : ℚ)⁻¹) • x ^ r
+  open Classical in dpExpTrunc (RatAlgebra.dividedPowers (⊤ : Ideal k)) M x
+
+/-- The `ℚ`-algebra truncated exponential as a sum of `ℚ`-multiples of powers: the coefficient
+of `x^r` is `Ring.inverse r!`, which Mathlib proves is forced by `r! · x^[r] = x^r`. -/
+theorem expTrunc_eq_sum_smul (M : ℕ) {k : Type*} [CommRing k] [Algebra ℚ k] (x : k) :
+    expTrunc M x = ∑ r ∈ range M, Ring.inverse (r.factorial : ℚ) • x ^ r := by
+  classical
+  unfold expTrunc dpExpTrunc
+  exact sum_congr rfl fun r _ => RatAlgebra.dpow_eq_inv_fact_smul _ _ Submodule.mem_top
 
 @[simp]
 theorem expTrunc_zero_arg {M : ℕ} (hM : 1 ≤ M) {k : Type*} [CommRing k] [Algebra ℚ k] :
     expTrunc M (0 : k) = 1 := by
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
-  rw [expTrunc, Finset.sum_range_succ', Finset.sum_eq_zero (fun i _ => by simp [pow_succ])]
+  rw [expTrunc_eq_sum_smul, sum_range_succ', sum_eq_zero (fun i _ => by simp [pow_succ])]
   simp
 
 /-- **Truncated Exponential Addition Law Modulo `c ^ M = 0`:**
@@ -35,88 +97,18 @@ theorem expTrunc_zero_arg {M : ℕ} (hM : 1 ≤ M) {k : Type*} [CommRing k] [Alg
 theorem expTrunc_mul_of_pow_eq_zero {M : ℕ} {k : Type*} [CommRing k] [Algebra ℚ k]
     {c : k} (hc : c ^ M = 0) (a b : ℚ) :
     expTrunc M (a • c) * expTrunc M (b • c) = expTrunc M ((a + b) • c) := by
-  by_cases hM0 : M = 0
-  · subst hM0
-    rw [pow_zero] at hc
-    haveI : Subsingleton k := subsingleton_of_zero_eq_one hc.symm
-    exact Subsingleton.elim _ _
-  have hpow_smul : ∀ (q : ℚ) (r : ℕ), (q • c) ^ r = (q ^ r) • c ^ r := by
-    intro q r
-    induction r with
-    | zero => simp
-    | succ r ih =>
-      rw [pow_succ, pow_succ, pow_succ, ih, smul_mul_smul_comm]
-  have hpow_ind : ∀ i j : ℕ,
-      c ^ (i + j) = ∑ s ∈ Finset.range M, if i + j = s then c ^ s else 0 := by
-    intro i j
-    by_cases hij : i + j < M
-    · symm
-      rw [Finset.sum_eq_single (i + j)
-        (fun s _ hs => if_neg hs.symm)
-        (fun hmem => absurd (Finset.mem_range.mpr hij) hmem)]
-      simp
-    · have hge : M ≤ i + j := Nat.le_of_not_lt hij
-      have hcz : c ^ (i + j) = 0 := by
-        obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hge
-        rw [hd, pow_add, hc, zero_mul]
-      rw [hcz, Finset.sum_eq_zero]
-      intro s hs
-      have hlt : s < M := Finset.mem_range.mp hs
-      exact if_neg (by omega)
-  unfold expTrunc
-  simp_rw [hpow_smul, smul_smul]
-  rw [Finset.sum_mul]
-  simp_rw [Finset.mul_sum, smul_mul_smul_comm, ← pow_add, hpow_ind, Finset.smul_sum]
-  conv_lhs =>
-    arg 2; ext i
-    rw [Finset.sum_comm]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun s hs => ?_
-  have hsM : s < M := Finset.mem_range.mp hs
-  have houter :
-      (∑ i ∈ Finset.range M, ∑ j ∈ Finset.range M,
-          ((i.factorial : ℚ)⁻¹ * a ^ i * ((j.factorial : ℚ)⁻¹ * b ^ j)) •
-            (if i + j = s then c ^ s else 0)) =
-        ∑ i ∈ Finset.range (s + 1),
-          ((i.factorial : ℚ)⁻¹ * a ^ i * (((s - i).factorial : ℚ)⁻¹ * b ^ (s - i))) • c ^ s := by
-    rw [← Finset.sum_subset (Finset.range_mono (by omega : s + 1 ≤ M))]
-    · refine Finset.sum_congr rfl fun i hi => ?_
-      have his : i ≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-      rw [Finset.sum_eq_single (s - i)]
-      · simp [Nat.add_sub_of_le his]
-      · intro j _ hjs
-        rw [if_neg (by omega), smul_zero]
-      · intro hmem
-        exact absurd (Finset.mem_range.mpr (by omega)) hmem
-    · intro i _ hni
-      have hgt : s < i := by simp only [Finset.mem_range, not_lt] at hni; omega
-      exact Finset.sum_eq_zero fun j _ => by rw [if_neg (by omega), smul_zero]
-  rw [houter, ← Finset.sum_smul]
-  congr 1
-  rw [add_pow, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have his : i ≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  have hcho : (s.choose i : ℚ) * (i.factorial : ℚ) * ((s - i).factorial : ℚ) =
-      (s.factorial : ℚ) := by
-    exact_mod_cast Nat.choose_mul_factorial_mul_factorial his
-  have hfi : (i.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfsi : ((s - i).factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hfs : (s.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
-  have hchoose_eq : (s.factorial : ℚ)⁻¹ * (s.choose i : ℚ) =
-      (i.factorial : ℚ)⁻¹ * ((s - i).factorial : ℚ)⁻¹ := by
-    have h1 : (s.factorial : ℚ)⁻¹ * ((s.choose i : ℚ) * i.factorial * (s - i).factorial) = 1 := by
-      rw [hcho, inv_mul_cancel₀ hfs]
-    calc (s.factorial : ℚ)⁻¹ * (s.choose i : ℚ)
-        = (s.factorial : ℚ)⁻¹ * (s.choose i : ℚ) *
-            ((i.factorial : ℚ) * (i.factorial : ℚ)⁻¹) *
-            (((s - i).factorial : ℚ) * ((s - i).factorial : ℚ)⁻¹) := by
-          rw [mul_inv_cancel₀ hfi, mul_inv_cancel₀ hfsi, mul_one, mul_one]
-      _ = ((s.factorial : ℚ)⁻¹ * ((s.choose i : ℚ) * i.factorial * (s - i).factorial)) *
-            ((i.factorial : ℚ)⁻¹ * ((s - i).factorial : ℚ)⁻¹) := by ring
-      _ = (i.factorial : ℚ)⁻¹ * ((s - i).factorial : ℚ)⁻¹ := by rw [h1, one_mul]
-  calc (i.factorial : ℚ)⁻¹ * a ^ i * (((s - i).factorial : ℚ)⁻¹ * b ^ (s - i))
-      = ((i.factorial : ℚ)⁻¹ * ((s - i).factorial : ℚ)⁻¹) * (a ^ i * b ^ (s - i)) := by ring
-    _ = ((s.factorial : ℚ)⁻¹ * (s.choose i : ℚ)) * (a ^ i * b ^ (s - i)) := by rw [hchoose_eq]
-    _ = (s.factorial : ℚ)⁻¹ * (a ^ i * b ^ (s - i) * (s.choose i : ℚ)) := by ring
+  classical
+  have hvan : ∀ r, M ≤ r → (RatAlgebra.dividedPowers (⊤ : Ideal k)).dpow r c = 0 := by
+    intro r hr
+    have hu : IsUnit (r.factorial : k) := IsUnit.natCast_factorial_of_algebra ℚ r
+    have hcr : c ^ r = 0 := by
+      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hr
+      rw [pow_add, hc, zero_mul]
+    have h := (RatAlgebra.dividedPowers (⊤ : Ideal k)).factorial_mul_dpow_eq_pow
+      (n := r) (Submodule.mem_top (x := c))
+    rw [hcr] at h
+    exact (hu.mul_right_eq_zero).mp h
+  simp only [Algebra.smul_def, map_add]
+  exact dpExpTrunc_mul _ M Submodule.mem_top hvan _ _
 
 end QOU.BraidsAndKnots.HAdicDrinfeld

@@ -1081,7 +1081,9 @@ theorem sl2_pairAction_rMatrix_expHalfTrunc (M : ℕ) {k : Type*} [CommRing k] [
       Module.End k ((Fin 2 → k) ⊗[k] (Fin 2 → k))) = _
   rw [heval, map_sum]
   refine (Finset.sum_congr rfl fun r _ => hterm r).trans ?_
-  rw [Finset.sum_add_distrib, ← Finset.sum_smul, ← Finset.sum_smul, ← expTrunc, ← expTrunc]
+  rw [Finset.sum_add_distrib, ← Finset.sum_smul, ← Finset.sum_smul, expTrunc_eq_sum_smul,
+    expTrunc_eq_sum_smul]
+  simp only [Ring.inverse_eq_inv']
 
 /-- **Spectral Decomposition of the Rescaled Two-Strand `h`-Adic `sl₂` Braiding:**
     `s_M(c) • β_{V,V} = q_M(c) • P₊ + (-q_M(c)⁻¹) • P₋` modulo `c ^ M = 0`. -/
@@ -1872,7 +1874,8 @@ private theorem sHAdic_eq_one_add_smul {k : Type*} [CommRing k] [Algebra ℚ k]
     {M : ℕ} (hM1 : 1 ≤ M) (c : k) :
     ∃ zs : k, sHAdic M c = 1 + c • zs := by
   obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by omega⟩
-  rw [sHAdic, expTrunc, Finset.sum_range_succ']
+  rw [sHAdic, expTrunc_eq_sum_smul, Finset.sum_range_succ']
+  simp only [Ring.inverse_eq_inv']
   refine ⟨∑ i ∈ Finset.range M',
       (((i + 1).factorial : ℚ)⁻¹ * (1 / 4 : ℚ) ^ (i + 1)) • c ^ i, ?_⟩
   simp only [Nat.factorial_zero, Nat.cast_one, inv_one, pow_zero, one_smul, add_comm (1 : k)]
@@ -3165,7 +3168,8 @@ theorem exists_hadic_kz_jimbo_intertwiner {N M : ℕ} (hNM : N ≤ M)
     obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by omega⟩
     have haux : ∀ a : ℚ, coeffTrunc N 0 (expTrunc (M' + 1) (a • P.c)) = 1 := by
       intro a
-      rw [expTrunc, Finset.sum_range_succ', map_add, map_sum]
+      rw [expTrunc_eq_sum_smul, Finset.sum_range_succ', map_add, map_sum]
+      simp only [Ring.inverse_eq_inv']
       simp only [Nat.factorial_zero, Nat.cast_one, inv_one, pow_zero, one_smul, hc]
       have h1 : coeffTrunc N 0 (1 : TruncQ N) = 1 := by
         simpa using coeffTrunc_algebraMap_zero hN1 1
@@ -3404,8 +3408,7 @@ theorem qHAdic_five_eq_N_of_le {N : ℕ} (hN : N ≤ 5) :
       qiHAdic 5 (hTrunc N) = qiHAdic N (hTrunc N) := by
   have htrunc : ∀ a : ℚ, expTrunc 5 (a • hTrunc N) = expTrunc N (a • hTrunc N) := by
     intro a
-    unfold expTrunc
-    rw [← Finset.sum_subset (Finset.range_mono hN)]
+    rw [expTrunc_eq_sum_smul, expTrunc_eq_sum_smul, ← Finset.sum_subset (Finset.range_mono hN)]
     intro r _ hnr
     have hge : N ≤ r := by simp only [Finset.mem_range, not_lt] at hnr; omega
     obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hge

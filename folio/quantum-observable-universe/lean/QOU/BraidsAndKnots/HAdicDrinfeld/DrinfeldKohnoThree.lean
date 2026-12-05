@@ -42,7 +42,9 @@ variable {K : Type} [CommRing K] [Algebra ℚ K]
 
 theorem expHalfT_eq_expTrunc {R : Type*} [CommRing R] [Algebra ℚ R] (N : ℕ) (x : R) :
     expHalfT N x = expTrunc N ((1 / 2 : ℚ) • x) := by
-  unfold expHalfT expTrunc
+  unfold expHalfT
+  rw [expTrunc_eq_sum_smul]
+  simp only [Ring.inverse_eq_inv']
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_pow, smul_smul]
   congr 1
