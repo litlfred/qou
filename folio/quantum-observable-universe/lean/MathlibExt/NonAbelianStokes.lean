@@ -3,7 +3,7 @@ import Mathlib.Data.Real.Basic
 import MathlibExt.LieValuedForms
 
 /-!
-# QOU.Mathlib.NonAbelianStokes — Yekutieli's non-abelian Stokes
+# NonAbelianStokes — Yekutieli's non-abelian Stokes
 
 The QOU substrate's GB-filtration argument relies on Yekutieli (2015),
 *Nonabelian Multiplicative Integration on Surfaces* (World Scientific,
@@ -13,7 +13,7 @@ DOI 10.1142/9165).  This file states that theorem as a §3b-cond class
 ## What is concrete (definitions and proved lemmas, no hypotheses)
 
 The forms, the connection calculus and the boundary of a 2-cell are
-Mathlib objects, taken from `QOU.Mathlib.LieValuedForms` (bean `qou-ghc6`):
+Mathlib objects, taken from `LieValuedForms` (bean `qou-ghc6`):
 
 * `LieValuedOneForm E 𝔤` / `LieValuedTwoForm E 𝔤` are **abbreviations** for
   `LieValuedForms.OneForm E 𝔤 = E → E [⋀^Fin 1]→L[ℝ] 𝔤` and
@@ -58,9 +58,9 @@ a `def` and not an `instance`.  It shows consistency, not content.
 - [leitner2026] `def:yekutieli-multiplicative-trace`.
 -/
 
-namespace QOU.Mathlib.NonAbelianStokes
+namespace NonAbelianStokes
 
-open QOU.Mathlib.LieValuedForms
+open LieValuedForms
 
 universe u
 
@@ -123,7 +123,7 @@ theorem piecewiseAffineLineIntegral_inverse {G : Type u} [Group G]
     3-argument `LieValuedTwoForm`, with no model: the "form" took two points of
     `M` and returned a **group** element, so it was neither linear in a tangent
     vector nor Lie-algebra-valued.  They are replaced by the Mathlib forms of
-    `QOU.Mathlib.LieValuedForms` (owner-approved refactor, bean `qou-ghc6`). -/
+    `LieValuedForms` (owner-approved refactor, bean `qou-ghc6`). -/
 
 section Forms
 
@@ -806,4 +806,4 @@ is deliberately **not** added here for the same reason. Citations for the conjec
 https://doi.org/10.1007/BF02392716 — both held (`arxiv-q-alg-9601025v2`; `arxiv-math-9905075v2`, Theorem 4.9 & Conjecture 5.1).
 -/
 
-end QOU.Mathlib.NonAbelianStokes
+end NonAbelianStokes
