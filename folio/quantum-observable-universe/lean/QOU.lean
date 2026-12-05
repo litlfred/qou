@@ -64,6 +64,9 @@ import QOU.Core.PL.LinkShape
 import QOU.Core.PL.LinkPositions
 import QOU.Core.PL.PlaneCollinear
 import QOU.Core.PL.PolygonIndex
+import QOU.Core.Braid.StokesBoundary
+import QOU.Core.Cech.SplitFamily
+import QOU.Core.PL.VertexFunction
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
