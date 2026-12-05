@@ -74,7 +74,7 @@ Pre-commitment: no number below is to be computed until the go decision, and non
 **Worthwhile as a clearly labelled speculation, at small scale; not worthwhile as a "zero-parameter replication of TDDFT".** The missing many-electron shell admittance is the real research content; the Kron machinery is the easy half. The measured targets carry unresolved systematics, and the paste's central benefit claims (cost ratio, 10¹⁸ explanation, zero parameters) do not survive §§2, 3 and 5.
 
 Options (the card carries the full frame): **A** stop; **B** proceed to a parameterised model study under P0–P4 inside `folio/speculative-open-problems/` (needs your consent for speculative content); **C** first do a 1-hour literature pass (Czerski, Kasagi–Ichimaru, Pd/Ti data) and then decide.
-Outcome: option C was taken; the P0 table (§7a) stops at row 1 (no fit-free length map), so the line is closed as a documented negative until an atomic length scale is derived.
+Outcome: option C was taken; the P0 table (§7a) first stopped at row 1, then §7b found row 1 Conditionally sourced; it now stops at row 2 (turns ratio).
 
 ## 7a. P0 parameter table (no compute) — result: STOPS at row 1, documented negative
 
@@ -85,7 +85,23 @@ Rule applied (owner, 2026-12-05: "worthwhile only if no fitting"; coordinator: s
 | 1 | Map from the lattice constant (a ≈ 4.02 Å) and the d–d approach length to a tower index k / length in the q-cell | **None found.** The FCC structure in the corpus (`FccContinuumPressureRadius`, `fccNN`: 12 nearest neighbours) is a *nuclear-cell* lattice with the ball anchor in units of the cell; no block maps an atomic length (Bohr radius, Å) onto a power of q₀. `fine-structure-observation` and the shell blocks give shell *numbers*, not an atomic length scale, and α_em remains Conditional. | **UNSOURCED, stop** |
 | 2–8 | Turns ratio; r_turn / ω; port definition; per-species d-shell admittance (Pd, Ti, Ta); loading x; vacancy model; energy scale (U-1) | Not evaluated, per the stop rule. Already known unsourced: no many-electron admittance and no Z-dependence in the corpus (§4); E₀ scale awaits the U-1 Reading. | not reached |
 
-**Conclusion.** The calculation cannot currently be written without a length-scale input that the corpus does not supply. Any value of that input would be chosen with a target U_e in view, i.e. a fit under the NO-FITTING rule. Documented negative: **scope-(a)** (this construction as specified, with the corpus as it stands, has no fit-free length map); not a structural exclusion. What would reopen it: a corpus derivation of an atomic length scale (e.g. Bohr radius / a₀ from q₀ and the electron shell data) that does not use U_e or any screening measurement. Until then, no model study; no new files.
+**Conclusion.** The calculation cannot currently be written without a length-scale input that the corpus does not supply. Any value of that input would be chosen with a target U_e in view, i.e. a fit under the NO-FITTING rule. Documented negative: **scope-(a)** (this construction as specified, with the corpus as it stands, has no fit-free length map); not a structural exclusion. What would reopen it: a corpus derivation of an atomic length scale (e.g. Bohr radius / a₀ from q₀ and the electron shell data) that does not use U_e or any screening measurement. (Superseded by §7b: row 1 is Conditionally sourced via a₀ = ƛ_e/α_EM; the line is open at row 2.)
+
+## 7b. Follow-up (card option A, 2026-12-05): is row 1 really unsourced?
+
+**Revised verdict: row 1 is CONDITIONALLY sourced; I was wrong to call it unsourced.** What I missed in §7a: the corpus does not need a "lattice → q^k" map at all, because the atomic length scale is a standard identity plus rows the corpus already carries.
+
+- **Identity (textbook, not QOU):** a₀ = ƛ_e / α_EM, where ƛ_e = ħ/(m_e c) is the electron reduced Compton length. So a₀ is the CAL-1 length unit divided by α_EM. Equivalently the Rydberg energy is ½α²m_ec² (no new parameter).
+- **Corpus rows for α_EM:** `ACCURACY.md` carries α_EM⁻¹ = 137.035999174 (Form C, −0.024 ppb, −0.16σ) and Rydberg 13.605693124 eV (+0.043 ppb), both marked **Conditional** on `conj:alpha-em-two-loop-bloch-schwinger` (Lean class `QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned`, no instance). Form B (Schwinger) is −0.365 ppb, Conditional. So a₀ is available as *Conditional-derived*, not Derived.
+- **Nuclear length:** from m_π (CAL-3), ƛ_π = ħ/(m_π c); no tower index is needed because the atomic-to-nuclear ratio is then ƛ_e/(α ƛ_π) = m_π/(α m_e), built only from CAL-1, CAL-3 and the Conditional α.
+- **The lattice constant** (Pd a ≈ 4.02 Å, Ti hcp) is *problem data* (the geometry being asked about), not a QOU quantity and not a screening datum. It must be declared as an input and cannot be tuned. Loading x and the vacancy model are likewise problem definition, fixed before any run.
+
+What this does **not** do:
+1. The Conditional status propagates: any result inherits `conj:alpha-em-two-loop-bloch-schwinger`. Per the standing rule it may appear only as a Conditional row, never Derived, and only if a compiled Lean conjecture class exists (it does for α_EM).
+2. It removes only "unsourced length map". The turns ratio, r_turn and ω, the port definition, the per-species shell admittance (§4) and the energy scale (U-1) remain unsourced in this table; the first of them (turns ratio) is the next row to test.
+3. The §6 conclusion must be read as: the line is **not closed**; P0 now stops at row 2, not row 1. Nothing was computed.
+
+Lean-first note: the identity a₀α = ƛ_e is trivial algebra and needs no new Lean; any real claim would be a statement about the Conditional α row, which is already formalised.
 
 ## 8. Not verified / not done
 
