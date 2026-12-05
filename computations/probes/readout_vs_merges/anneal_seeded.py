@@ -15,7 +15,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gt_fast as g
 
-Q0 = 1.109978582751380807591669095610768879874
+from qou_substrate.constants import Q as Q0  # proton-pinned q0, derived (no typed digits); float64 engine by design
 A, MMAX, LMAX, STEPS, SEED = (int(v) for v in sys.argv[1:6])
 EXCESS = len(sys.argv) > 6 and sys.argv[6] == "excess"  # objective: bits - merges
 N = 3 * A
