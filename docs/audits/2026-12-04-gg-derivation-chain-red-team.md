@@ -186,3 +186,20 @@ generic:
 What this does **not** give: a reason why mass is |tr_D|. The Frobenius structure fixes the
 form up to the weights y_λ, and the weights are the convention-D choice. Row 6d stays a
 definition.
+
+### 6.2 Braids on the quotient (same evening)
+
+8. **The master formula with G⁻¹ explicit.** Every class in H_n/rad is its dual-basis
+   expansion x = Σ_{λ,a,b} tr_D(x · E^{λ∨}_{ab}) E^λ_{ab} (`quot_eq_sum_dualBasis`), with
+   E^{λ∨}_{ab} = y_λ⁻¹ E^λ_{ba}. This is T^∨ = Σ x_i^* (G⁻¹)_{ij} b_j, which has no meaning on
+   H_n(q) under D but holds on the quotient.
+9. **Braid words.** For a word w in the generators σ_i (`braidWord`), its class in H_n/rad is a
+   unit (`isUnit_quotMk_braidWord`); its closure functional is
+   tr_D(w) = Σ_{ℓ(λ) ≤ 2} y_λ tr ρ_λ(w) (`quotTrace_braidWord`); and each Hoefsmit matrix entry
+   is a Frobenius pairing, tr_D([w] · E^{λ∨}_{ab}) = ρ_λ(w)_{ab}
+   (`quotTrace_braidWord_mul_quotDualUnit`). So the form recovers the whole two-row
+   representation of w, not only its trace.
+
+Next: front C's `JimboImageTower` (PR 11624) shows ker ρ_n is the three-row part on the Jimbo
+image. Together with `traceRadicalIdeal_eq_ker` this should identify H_n/rad with the Jimbo
+image (TL_n acting on (K²)^{⊗n}), which `MarkovQuotientCounit` lists as not yet in the corpus.

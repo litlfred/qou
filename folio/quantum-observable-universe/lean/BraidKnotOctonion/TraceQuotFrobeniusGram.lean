@@ -36,6 +36,11 @@ of the descended form under that isomorphism. This file supplies it.
   genus-`g` sums `tr_D(h^g) = Σ_λ y_λ f^λ (f^λ/y_λ)^g` (`quotTrace_quotHandle_pow`), with
   genus one `Σ_λ (f^λ)²` (`quotTrace_quotHandle`) and genus zero the sum rule
   `Σ_{ℓ(λ) ≤ 2} y_λ f^λ = 1` (`twoRow_weight_dim_sum`).
+* Braids: every class is its dual-basis expansion `x = Σ tr_D(x E^∨_p) E_p`
+  (`quot_eq_sum_dualBasis`, the master formula with `G⁻¹` explicit); a braid word's class is a
+  unit (`isUnit_quotMk_braidWord`); its closure functional is the two-row block sum
+  `Σ_λ y_λ tr ρ_λ(w)` (`quotTrace_braidWord`); and its Hoefsmit matrix entries are Frobenius
+  pairings `tr_D([w] E^{λ∨}_{ab}) = ρ_λ(w)_{ab}` (`quotTrace_braidWord_mul_quotDualUnit`).
 
 Human statement. Let `K` be a field of characteristic zero and `q ∈ K` non-zero and not a root
 of unity. Let `tr_D` be the Ocneanu–Markov trace on the Hecke algebra `H_{n+1}(q)` at
@@ -272,5 +277,95 @@ theorem twoRow_weight_dim_sum {q : K} (hq0 : q ≠ 0)
       = ((1 : Hecke K q q⁻¹ n) : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) := rfl
   rw [h1, quotTrace_mk, wtrace_one q hq0 hq2 (hq21_of_notRootOfUnity hq2)
     (hgen_of_notRootOfUnity hq2) n]
+
+/-! ## Dual-basis expansion on the quotient, and braids
+
+The inverse Gram matrix of the descended form is explicit: it sends `E^λ_{ab}` to
+`y_λ⁻¹ E^λ_{ba}`. So every class has the expansion `x = Σ tr_D(x · E^∨_p) E_p`, which is the
+master formula `T^∨ = Σ x_i^* (G⁻¹)_{ij} b_j` on `H_n/rad`. For a braid word `w`, the
+coefficients are the matrix entries of the two-row Hoefsmit blocks `ρ_λ(w)`. -/
+
+/-- The dual unit of the quotient, `y_λ⁻¹ E^λ_{ba}` pulled back. -/
+noncomputable def quotDualUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : TwoRowIdx n)
+    (a b : TwoRowSYT n lam) :
+    TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) :=
+  (traceQuotEquiv hq0 hq2 n).symm
+    (WeightedTraceCasimir.dualUnit (twoRowWeightUnit hq0 hq2 n) lam a b)
+
+/-- **Pairing with a dual unit reads off a block matrix entry**:
+`tr_D(x · E^{λ∨}_{ab}) = (traceQuotEquiv x)_λ (a, b)`. -/
+theorem quotTrace_mul_quotDualUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (x : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+    (lam : TwoRowIdx n) (a b : TwoRowSYT n lam) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+        (x * quotDualUnit hq0 hq2 n lam a b)
+      = traceQuotEquiv hq0 hq2 n x lam a b := by
+  obtain ⟨f, rfl⟩ := (traceQuotEquiv hq0 hq2 n).symm.surjective x
+  rw [quotDualUnit, ← map_mul, quotTrace_symm_eq_weightedTrace, AlgEquiv.apply_symm_apply]
+  exact WeightedTraceCasimir.wTr_mul_dualUnit (twoRowWeightUnit hq0 hq2 n) f lam a b
+
+/-- **Dual-basis expansion on `H_n/rad`**:
+`x = Σ_{λ,a,b} tr_D(x · E^{λ∨}_{ab}) · E^λ_{ab}` (scalars enter through `algebraMap`). -/
+theorem quot_eq_sum_dualBasis {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (x : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) :
+    x = ∑ lam : TwoRowIdx n, ∑ a : TwoRowSYT n lam, ∑ b : TwoRowSYT n lam,
+      algebraMap K (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+          (quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+            (x * quotDualUnit hq0 hq2 n lam a b))
+        * (traceQuotEquiv hq0 hq2 n).symm (WeightedTraceCasimir.unit (R := K) lam a b) := by
+  apply (traceQuotEquiv hq0 hq2 n).injective
+  rw [map_sum]
+  conv_lhs => rw [WeightedTraceCasimir.eq_sum_wTr_mul_dualUnit (twoRowWeightUnit hq0 hq2 n)
+    (traceQuotEquiv hq0 hq2 n x)]
+  refine Finset.sum_congr rfl fun lam _ => ?_
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [map_mul, AlgEquiv.commutes, AlgEquiv.apply_symm_apply, quotTrace_mul_quotDualUnit,
+    WeightedTraceCasimir.wTr_mul_dualUnit, Algebra.smul_def]
+
+/-- **The Hecke image of a braid word**, `σ_i ↦ σ_i` as units of `H_{n+1}(q)`. -/
+noncomputable def braidWord {q : K} (hq0 : q ≠ 0) (n : ℕ) :
+    FreeGroup (Fin n) →* (Hecke K q q⁻¹ n)ˣ :=
+  FreeGroup.lift (Hecke.σUnit K q q⁻¹ n (mul_inv_cancel₀ hq0))
+
+omit [CharZero K] in
+/-- **The class of a braid word in `H_n/rad` is a unit.** -/
+theorem isUnit_quotMk_braidWord {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (w : FreeGroup (Fin n)) :
+    IsUnit (quotMk (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+      ((braidWord hq0 n w : Hecke K q q⁻¹ n))) :=
+  (Units.isUnit _).map _
+
+omit [CharZero K] in
+/-- **The closure functional of a braid word is a two-row block sum**:
+`tr_D(w) = Σ_{ℓ(λ) ≤ 2} y_λ · tr ρ_λ(w)`, and it is the descended trace of the class of `w`. -/
+theorem quotTrace_braidWord {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (w : FreeGroup (Fin n)) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+        ((braidWord hq0 n w : Hecke K q q⁻¹ n) :
+          TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+      = ∑ lam : TwoRowIdx n, twoRowWeight q n lam
+          * (seminormalRep q hq0 hq2 n (partitionShape_card_succ lam.1)
+              (braidWord hq0 n w : Hecke K q q⁻¹ n)).trace := by
+  rw [quotTrace_mk, wtrace_eq_weightedTrace]
+  rfl
+
+/-- **Matrix coefficients of a braid are Frobenius pairings**:
+`tr_D([w] · E^{λ∨}_{ab}) = ρ_λ(w)_{ab}` on every two-row block. -/
+theorem quotTrace_braidWord_mul_quotDualUnit {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (w : FreeGroup (Fin n))
+    (lam : TwoRowIdx n) (a b : TwoRowSYT n lam) :
+    quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)
+        (((braidWord hq0 n w : Hecke K q q⁻¹ n) :
+          TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+          * quotDualUnit hq0 hq2 n lam a b)
+      = seminormalRep q hq0 hq2 n (partitionShape_card_succ lam.1)
+          (braidWord hq0 n w : Hecke K q q⁻¹ n) a b := by
+  rw [quotTrace_mul_quotDualUnit, traceQuotEquiv_coe, twoRowProduct_apply]
 
 end QOU.SchurWeyl.TraceQuotFrobeniusGram
