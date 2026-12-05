@@ -113,3 +113,16 @@ three-strand states that lie in one nucleon sector (3/8). So the classical
 ×2.041 shortfall is a statement about those two counts, or about the unit
 that multiplies them (U-1 residue g(1)). Neither count is fitted; both are
 forced by P(1) and the [2]³ normalisation (§4a).
+
+## 4d. C3's datum and the unit residue g(1) (Dec 5, `QBetaScaleDatum.lean`)
+
+* **C3 needs exactly one datum: an independent n–p splitting.** With energy conservation,
+  `|ε|·E₀ = Δm − m_e` holds iff `E₀ = (Δm − m_e)/|ε|` (`scale_iff_splitting`, any comm ring).
+  The mass channel's unit-trace scale `2 m_μ [3]_q!/q³` (945.76 MeV) cannot supply `Δm`,
+  because the plain trace does not separate n from p (`photonPair_trace_n_eq_p`). So the β
+  scale stays posited until the mass channel has its own n–p mechanism (M6 / front G).
+* **Every derived unit has g(1) = 1.** Writing `U = m_e/((q−1)g(q))`: E₀ (`g = q`), U-1
+  (`g = q²(q+1)/(q⁴+1)`) and the canonical tower-summed scale (`g = (q+1)(2q−1)/(q⁴+1)`) all
+  give `g(1) = 1`. No derived unit moves the classical value 3/4, so there is no derived
+  candidate to put on Carl's card. The only `g(1) ≠ 1` in the corpus is the closure reading
+  (`g(1) = 1/2`), which was post-hoc and is not adopted here.
