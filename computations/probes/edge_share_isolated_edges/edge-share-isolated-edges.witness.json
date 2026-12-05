@@ -1,0 +1,169 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-05T20:26:44.239904+00:00",
+  "commitSha": "64a7b27c194689aad5bb5a848493fc6388fd6f25",
+  "assertions": [
+    {
+      "name": "S0_reproduces_12115_mean",
+      "computed": "6.41",
+      "expected": "6.11",
+      "passed": false,
+      "source": "PR 12115 witness mean 6.107"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 9,
+  "computation": "edge-share-isolated-edges",
+  "scriptFile": "edge_share_probe.py",
+  "scriptHash": "e471920bff06",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_share_isolated_edges/edge_share_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/edge_share_probe.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): edge share variants on cell-free edges; nothing wired.",
+  "results": {
+    "variants": {
+      "S0": {
+        "N": 2548,
+        "mean_pct": "6.41175",
+        "median_pct": "5.44098",
+        "weighted_pct": "4.55602"
+      },
+      "S1": {
+        "N": 2548,
+        "mean_pct": "6.39355",
+        "median_pct": "5.43646",
+        "weighted_pct": "4.55598"
+      },
+      "S2": {
+        "N": 2548,
+        "mean_pct": "26.8018",
+        "median_pct": "27.2289",
+        "weighted_pct": "27.2006"
+      },
+      "S3": {
+        "N": 2548,
+        "mean_pct": "50.9374",
+        "median_pct": "51.2081",
+        "weighted_pct": "54.2221"
+      }
+    },
+    "light": {
+      "S0|Z1N1": {
+        "B_pred": "1.1391401",
+        "B_AME": "2.2245662",
+        "err_pct": "-48.7927"
+      },
+      "S0|Z1N2": {
+        "B_pred": "5.9563823",
+        "B_AME": "8.4817962",
+        "err_pct": "-29.7745"
+      },
+      "S0|Z2N1": {
+        "B_pred": "5.1867988",
+        "B_AME": "7.7180413",
+        "err_pct": "-32.7964"
+      },
+      "S0|Z2N2": {
+        "B_pred": "20.167308",
+        "B_AME": "28.295662",
+        "err_pct": "-28.7265"
+      },
+      "S1|Z1N1": {
+        "B_pred": "2.2782802",
+        "B_AME": "2.2245662",
+        "err_pct": "2.41458"
+      },
+      "S1|Z1N2": {
+        "B_pred": "5.9563823",
+        "B_AME": "8.4817962",
+        "err_pct": "-29.7745"
+      },
+      "S1|Z2N1": {
+        "B_pred": "5.1867988",
+        "B_AME": "7.7180413",
+        "err_pct": "-32.7964"
+      },
+      "S1|Z2N2": {
+        "B_pred": "20.167308",
+        "B_AME": "28.295662",
+        "err_pct": "-28.7265"
+      },
+      "S2|Z1N1": {
+        "B_pred": "2.2782802",
+        "B_AME": "2.2245662",
+        "err_pct": "2.41458"
+      },
+      "S2|Z1N2": {
+        "B_pred": "9.1324158",
+        "B_AME": "8.4817962",
+        "err_pct": "7.67078"
+      },
+      "S2|Z2N1": {
+        "B_pred": "8.3628324",
+        "B_AME": "7.7180413",
+        "err_pct": "8.35434"
+      },
+      "S2|Z2N2": {
+        "B_pred": "20.167308",
+        "B_AME": "28.295662",
+        "err_pct": "-28.7265"
+      },
+      "S3|Z1N1": {
+        "B_pred": "2.2782802",
+        "B_AME": "2.2245662",
+        "err_pct": "2.41458"
+      },
+      "S3|Z1N2": {
+        "B_pred": "9.1324158",
+        "B_AME": "8.4817962",
+        "err_pct": "7.67078"
+      },
+      "S3|Z2N1": {
+        "B_pred": "8.3628324",
+        "B_AME": "7.7180413",
+        "err_pct": "8.35434"
+      },
+      "S3|Z2N2": {
+        "B_pred": "26.519375",
+        "B_AME": "28.295662",
+        "err_pct": "-6.2776"
+      }
+    },
+    "cell_free_edge_nuclei": {
+      "count": 1,
+      "max_A": 2,
+      "examples": [
+        [
+          1,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "S2_mean_share_A208": "0.30367673",
+    "S2_mean_ntri_A208": "3.5026015"
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
