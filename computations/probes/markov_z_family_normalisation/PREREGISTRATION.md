@@ -13,3 +13,6 @@ P3 Under that dictionary z_paper(D) is NOT in the paper's stated range z = -(1-Q
 P4 The corpus claim y_(1^3)=0 is the c=2 factor of the hook numerator vanishing: z_paper = -(1-Q)/(1-Q^2) = -1/(1+Q).
 Failure of P1 is the informative outcome: it would mean the corpus z is not the tau(sigma_k a) parameter.
 The other families (1202.5547 Gomi, 1403.4021 BMW, generalised-markov-traces, 2507.19896) are NOT tested here; their normalisations are not converted.
+
+## Addendum, written after run 1 (output kept as `probe_run1_as_preregistered.out.txt`)
+Run 1 used the hook formula exactly as printed (prefactor Q^{n(lambda)}). P1 failed for both dictionaries, but for a reason independent of D and C: with that prefactor sum_lambda f^lambda s_lambda is not 1 (it must be, tau(1)=1). The prefactor that gives sum f s = 1 is Q^{n(lambda')} (the paper's own next display writes q^{b(lambda)}, b = n(lambda')); the printed n(lambda) is a transcription slip or a content convention difference. The correction is fixed by the normalisation tau(1)=1 alone, not by matching D or C. Run 2 uses it; P1 to P4 are unchanged.
