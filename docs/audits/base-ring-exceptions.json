@@ -42,6 +42,11 @@
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
   },
+  "BraidKnotOctonion/TraceQuotFrobeniusGram.lean": {
+   "field-class": 1,
+   "pr": "#11610",
+   "reason": "Frobenius form on the semisimple quotient H_n/rad over a field: it is stated on TraceQuotGeneric's quotient, whose seminormal (Hoefsmit) representations divide by quantum integers, and on its Wedderburn isomorphism with matrix blocks over K; generic q, so no comm-ring restatement exists without rebuilding that upstream construction."
+  },
   "CompactQuantumMetrics/OqSU2BudgetSign.lean": {
    "field-class": 1,
    "pr": "#11432",
