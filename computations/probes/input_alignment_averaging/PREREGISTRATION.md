@@ -56,3 +56,34 @@ ratios N(t)/N(0), and their W-braid analogues (sum of q^(2 l) over allowed set /
 Criterion: report whether the sequence over t=0,1,2 is strictly decreasing, and the ratio of consecutive steps; a hit
 on the three levels needs each within 5 % of 0.98/0.90/0.61 (scaled so t=0 is 0.98). Prediction: neither rule matches
 the levels (pure counts give 1, 1/2, 1/2 or 1, 1/3, 1/6); ordering is monotone for R-pin only.
+
+## Addendum B (round 2; committed before any number). Two tests requested by the coordinator.
+Disclosure: before writing this I had seen two numbers it will be compared to: w_like/pn = 0.7881 (table value in the
+corpus witnesses; also 1.1523 zero-point-removed) and rho_q1 = sqrt([2][3]/[4]) ~ 1.22. The directions below are fixed from the
+corpus rule "unlike pair binds, like pair does not" (qou-q8vl audit) and from the geometry, NOT from those numbers, but I
+cannot claim blindness; the null below is therefore the main guard.
+
+### Test 1: pn versus pp/nn alignment weights
+Strand flavours: proton = (u,u,d), neutron = (u,d,d). Alignment sigma of X onto Y pairs strand i with sigma(i). A pairing is
+UNLIKE if the flavours differ (u-d, the attractive pairing under the corpus rule), LIKE otherwise.
+Rule (single, fixed): the alignment-averaged weight of a pair type is the mean number of unlike pairings per alignment,
+over the allowed set (S3 for lone, C3 for cell, as in the main preregistration). Ratio R_like/pn = weight(pp or nn) / weight(pn).
+Computed for both sets and both weightings (uniform, W-braid). Also the inverse rule (mean LIKE pairings) is computed and
+reported but declared NOT the rule. Target: w_like/pn = 0.7881 (table) within 5 %; second target 1.1523. No other value is
+compared. Trial population: 2 sets x 2 weightings x 2 rules x 2 ratio directions = 16 values; null = fraction of the pool
+within 5 % of a random target of the same size.
+
+### Test 2: q-6j cell weights
+Hecke q, [n] = (q^n - q^-n)/(q - q^-1) (matches qint in the corpus). Racah/Kirillov-Reshetikhin q-6j symbol
+{j1 j2 j3; j4 j5 j6} (formula and normalisation fixed: Delta(a,b,c)=sqrt([a+b-c]![a-b+c]![-a+b+c]!/[a+b+c+1]!), sum over z).
+Family declared now: every assignment of spins in {1/2, 1} to the six edges of a tetrahedron whose four faces are admissible
+triples (integer sum, triangle inequality), counted up to the 24 tetrahedral symmetries. For each: raw 6j and
+Tet = 6j * sqrt(prod over the six edges of [2j+1]) (Turaev-Viro normalisation).
+Face-consistency counts (exact): a triangle whose three edge alignments must compose to the identity has |G|^2 allowed
+triples out of |G|^3: 9/27 = 1/3 for C3, 36/216 = 1/6 for S3.
+Targets (declared): rho_q1 = sqrt([2][3]/[4]) (production face/edge ratio), rho_q1^2 (tetrahedron/edge), and the face-
+consistency fractions 1/3, 1/6. A hit is |value| within 5 % of a target; report each distinct value once (no counting of
+duplicates), and the null as in the main preregistration.
+Prediction: no q-6j of the family equals rho_q1 or rho^2 within 5 % (they are different objects: rho comes from the Hecke
+dimension ratio, not from a 6j); Test 1 either hits 0.7881 within 2 % (then flagged as undefended by the null) or not.
+Not done: faces/cells with spin 3/2 (needs 3 strands combined), full tetrahedral Stokes walk (PR 12113, n=12).
