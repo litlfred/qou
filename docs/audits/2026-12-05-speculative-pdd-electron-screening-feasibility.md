@@ -103,6 +103,24 @@ What this does **not** do:
 
 Lean-first note: the identity a₀α = ƛ_e is trivial algebra and needs no new Lean; any real claim would be a statement about the Conditional α row, which is already formalised.
 
+## 7c. Rows 2-8 of the P0 table (coordinator go-ahead 2026-12-05; doc only, no U_e looked at)
+
+Corpus search for `turns ratio`, `transformer`, atomic-to-nuclear coupling in `folio/quantum-observable-universe` returned **no hits**. `electron-shells-hopf` puts the nucleus and its electrons in **one** braid word (nucleus ⊕ Z electrons, each electron σ₀σ₁σ₀), coupled through the electron–nucleus generators and their transfer matrix T_γe, not through a two-network transformer.
+
+| # | Choice | Source without reference to U_e | Verdict |
+|---|---|---|---|
+| 2 | Turns ratio between atomic network and the d–d cell | **None.** The corpus has no two-network coupling object. | **UNSOURCED, stop as specified** |
+| 2′ | Replacement: no turns ratio, one network in which electron-cloud edges attach to the d–d cell | Needs a rule for the edge weights of the electron cloud, which is row 5 | reduces to row 5 |
+| 3 | r_turn and ω | **Textbook, parameter-free:** classical Coulomb turning point r_t = e²/(4πε₀E_cm) and v from E_cm and the reduced mass. E_cm is the scan variable, not a tuned quantity. | sourced (not QOU) |
+| 3′ | Map from the physical ω to the network's own frequency unit (the gyrator ω₀² = 1/(γ²C₁C₂) etc.) | **None.** Capacitances and inductances have no assigned physical value; this is the same open choice as E₀ (U-1). | UNSOURCED |
+| 4 | Port potential drop from Y_cage | Definition only; a drive convention (current-driven at the d–d port, reading the voltage drop) can be fixed from Kron/Schur algebra before any data. | definable, needs your sign-off as a named choice |
+| 5 | Pd, Ti, Ta shell admittance | **Partial.** T_total, the Z-electron tensor product, and the sub-shell capacities exist. The readout T_total → admittance is new; shell energies inherit the open 1/n² ladder; Aufbau for open shells is open (§4, 2026-12-05 discussion). | UNSOURCED readout |
+| 6 | Loading x, vacancy model, lattice constant | Problem data, declared inputs (a₀ from §7b). Must be fixed before any run. | sourced as input |
+| 7 | Per-species d-shell rule | Same as row 5. | UNSOURCED |
+| 8 | Energy scale (U-1) | Owner ruled 2026-12-04: U-1 W_e = q(q−1) is a named **Reading**, no numbers change. Using it makes any output Reading-conditional. | sourced as a Reading only |
+
+**Status.** By the stop rule P0 stops at **row 2** (turns ratio). Rows 2′, 3′, 5, 7 are new named definitions rather than corpus facts: they can be written down before data, but nothing in the corpus *forces* them, so a different defensible choice gives a different answer. That is the honest content of "no fitting": the result is a **map from definitional choices to U_e**, not a prediction. Rows 3, 4, 6, 8 are fine. The first hard blocker is therefore the admittance readout (row 5) together with the frequency unit (row 3′); both would need to be fixed by a corpus argument, not by looking at Ti-versus-Pd.
+
 ## 8. Not verified / not done
 
 Ti 125 ± 34 and Ta ± 58 (Ti contradicted by 36 ± 11); Pd 300–800 eV; the TDDFT cost and 3–10× underprediction; peer-review status of arXiv:2512.06212; Debye-model numbers; any QOU number (none computed).
