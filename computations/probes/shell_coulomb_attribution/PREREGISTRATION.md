@@ -323,3 +323,57 @@ Scope: the 0.84 MeV comes from a β⁻ remainder, not from Δ⁽³⁾, so the co
 order of magnitude only; the preregistered test is the AME Δ⁽³⁾ signature. Nothing is wired.
 Status if anything holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
 `RadialSpinOrbitReductionHypothesis`.
+
+## Addendum 2026-12-05 (written before any run of `deformed_well_probe.py`): D18, quadrupole-deformed well
+
+Context. D17 found that the spherical D12a spectrum gives about half the light-band odd-even
+signature, and that half the even fillings sit inside a degenerate j level (zero gap). The user
+chose to test a deformed well next ("Yes, start the probe"), Lean first, nothing wired without a
+compiled Conditional class.
+
+Literature (method only). Nilsson, Mat. Fys. Medd. 29 no. 16 (1955), `[nilsson1955]`: in an
+axial well a j level splits into (2j+1)/2 Kramers doublets labelled by Ω. Bohr and Wheeler,
+Phys. Rev. 56 (1939) 426, `[bohr-wheeler1939]`: liquid-drop stiffness (2/5)E_s α² − (1/5)E_C α².
+Strutinsky, Nucl. Phys. A95 (1967) 420, `[strutinsky1967]`, and Brack et al., Rev. Mod. Phys. 44
+(1972) 320: equilibrium deformation from the shell correction on a macroscopic energy.
+Corpus: `observations/strutinsky-from-graded-trace.md` names δE_shell at β₂ as the next test; the
+corpus has no derived E_s, E_C (`bw-mass-decomposition-dictionary`), so no derived stiffness.
+
+Lean (compiled before this run, lean-direct exit 0, no sorry, standard axioms only):
+`QOU/Nuclear/DeformedShellQuadrupole.lean`. Proved: the Bohr–Wheeler stiffness is positive iff
+E_C < 2E_s; a spherical level of 2k states has k − 1 zero-gap inner even fillings; a split level
+has a positive gap at every even filling; under the named premise
+`DeformedShellSelectionHypothesis`, a shell gain larger than the stiffness cost forces a deformed
+selected shape, and with zero stiffness the selected shell energy is at most the spherical one.
+
+The deformed well (no new constant). The corpus sharp surface R is deformed to
+R(θ) = R'(1 + β Y₂₀(θ)), R' = R(1 + 3β²/(4π))^(−1/3) (volume conserved to second order). The
+same Yukawa fold (range λ̄_π/2) is applied to the deformed ball. Its exact first-order quadrupole
+part is the fold of the surface layer: δV(r) Y₂₀(θ), δV(r) = −(V₀/f(0)) μ³ R'³ β i₂(μ r<) k₂(μ r>),
+μ = 1/range, r< = min(r, R'), with i₀(x) = sinh x / x, k₀(x) = e^{−x}/x. Depth, production radius,
+corpus C (spin-orbit kept spherical, an approximation stated as such) and γ = 1.2 ħω as D12a.
+The Hamiltonian is diagonalised in the spherical box basis per Ω (mixing l, l ± 2 and j), with
+the angular factor from Clebsch–Gordan and Gaunt coefficients. Free (Kruppa) reference unchanged.
+Self-check: at β = 0 the code must reproduce the D12a δE within 0.05 MeV on ²⁰⁸Pb, ⁴⁰Ca, ¹⁶O.
+
+Grid β ∈ {−0.30, −0.20, −0.10, 0, 0.05, 0.10, …, 0.45}. Selection arm (primary, the k = 0 case of
+the Lean class): β* = argmin over the grid of δE_Z(β) + δE_N(β). No stiffness is fitted; a fitted
+stiffness would be selection against the target.
+
+Measurements, at β*: (M1) band mean of ε/2 at even N and Z (ε = gap between last filled and first
+empty doublet) and the zero-gap fraction, against the D17 AME signature; (M2) β* for doubly magic
+nuclei and for even-even 152 ≤ A ≤ 180; (M3) the D15a refit on the radial baseline with δE(β*)
+replacing the spherical δE (heavy RMS; joint s* as a labelled diagnostic).
+
+Predictions.
+- P29: light band (A 17–56) model ε/2 within ±40 % of the AME difference 1.237 MeV (D17: 0.592).
+- P30: zero-gap fraction below 0.15 in every band (D17: 0.52, 0.67, 0.74).
+- P31: |β*| ≤ 0.05 for each of ¹⁶O, ⁴⁰Ca, ⁴⁸Ca, ¹³²Sn, ²⁰⁸Pb present in the table, and the median
+  β* over even-even 152 ≤ A ≤ 180 lies in [0.15, 0.40] (the rare-earth literature range).
+- P32: D15a heavy RMS with δE(β*) at least 0.3 MeV below the spherical 9.73 MeV.
+My expectation: P30 and the magic half of P31 hold; with no stiffness, shell-only selection may
+over-deform light and transitional nuclei, so P29 and P32 are uncertain.
+
+Status of anything that holds: Conditional on `DeformedShellSelectionHypothesis` (zero-stiffness
+arm), `CrossingStrandBondRangeHypothesis`, and the C premise of
+`RadialSpinOrbitReductionHypothesis`. Nothing is wired.
