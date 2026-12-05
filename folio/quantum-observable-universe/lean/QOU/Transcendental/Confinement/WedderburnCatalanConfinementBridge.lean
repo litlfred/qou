@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import QOU.Confinement.WedderburnCatalanBridge
+import QOU.Transcendental.Confinement.WedderburnCatalanBridge
 import QOU.BraidsAndKnots.ConfinementNfStructureForcing
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum

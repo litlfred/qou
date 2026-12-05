@@ -56,7 +56,7 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Real MeasureTheory intervalIntegral
 
@@ -230,4 +230,4 @@ theorem abs_trapezoid_sub_integral_log_two_sin_le {a b M : ℝ}
     rw [abs_neg, abs_of_pos this]
     exact hM x hx
 
-end QOU.MathlibExt
+end MathlibExt

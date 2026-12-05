@@ -43,7 +43,7 @@ commutative ring, division-free.
   coefficient of order `n` is `(−1)^{⌊n/2⌋} a_n` up to the positive factor `15552^{-⌊n/2⌋}`.
 * `signedCoeff_pos_iff`: for `n ≤ 9`, that coefficient is positive iff `n mod 4 ∈ {0, 1}`:
   signs `+ + − − + + − − + +`. **This is the oscillation, with period 4, through order 9.**
-* `x_sq_of_sqrt_neg_three`: the hypothesis is realised by `x = h/(72 s)` in any field with
+* `x_sq_of_sqrt_neg_three`: the hypothesis is realised by `x = h/(72 s)` in any commutative ring (`2`, `3` units) with
   `s² = −3` (non-vacuity).
 
 ## What is NOT proved (stays cited, behind `QOU/Transcendental/`)
@@ -67,6 +67,12 @@ open QOU.Core.GaroufalidisZagierTorsionDenominators
 /-- The `n`-th coefficient of the 4₁ Kashaev series in the variable `x = h/(72√−3)`:
     `a_n = A_n / (B_n · n!)`. -/
 def kashaevCoeff (n : ℕ) : ℚ := garoufalidisExpCoeff n / (Nat.factorial n : ℚ)
+
+/-- Denominator-free form: `n! · a_n = A_n / B_n`, the coefficient of the
+divided-power monomial `x^{[n]}` (bean qou-dk7p). -/
+theorem kashaevCoeff_mul_factorial (n : ℕ) :
+    kashaevCoeff n * (Nat.factorial n : ℚ) = garoufalidisExpCoeff n :=
+  div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr n.factorial_ne_zero)
 
 /-- `a_n > 0` for `n = 0, …, 9`. -/
 theorem kashaevCoeff_pos : ∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ),
@@ -127,20 +133,20 @@ theorem signedCoeff_pos_iff : ∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List �
     refine ⟨?_, ?_⟩ <;> simp only [signedCoeff] <;> norm_num <;>
     first | exact hpos | exact hpos.ne' | exact hpos.le
 
-/-- Non-vacuity: in any field with `s² = −3`, `x = h/(72 s)` satisfies `15552 x² = −h²`. -/
-theorem x_sq_of_sqrt_neg_three {K : Type*} [Field K] {s : K} (hs : s ^ 2 = -3)
-    (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (h : K) :
-    (15552 : K) * (h / (72 * s)) ^ 2 = -(h ^ 2) := by
-  have hs0 : s ≠ 0 := by
-    rintro rfl
-    apply h3
-    have : (0 : K) = -3 := by simpa using hs
-    linear_combination this
-  have h72 : (72 : K) ≠ 0 := by
-    have : (72 : K) = 2 ^ 3 * 3 ^ 2 := by norm_num
-    rw [this]; exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
-  rw [div_pow, mul_pow, hs]
-  field_simp
-  ring
+/-- Non-vacuity: in any commutative ring with `s² = −3` and `2`, `3` units, `x = h/(72 s)`
+satisfies `15552 x² = −h²` (`/` read as `* Ring.inverse`, the quotient over a field). -/
+theorem x_sq_of_sqrt_neg_three {K : Type*} [CommRing K] {s : K} (hs : s ^ 2 = -3)
+    (h2 : IsUnit (2 : K)) (h3 : IsUnit (3 : K)) (h : K) :
+    (15552 : K) * (h * Ring.inverse (72 * s)) ^ 2 = -(h ^ 2) := by
+  -- `72 s` is a unit, with inverse `(−s/3) / 72`.
+  have hs3 : (3 : K) * Ring.inverse 3 = 1 := Ring.mul_inverse_cancel _ h3
+  have hs2 : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have hm : 72 * s * (Ring.inverse 2 ^ 3 * Ring.inverse 3 ^ 2 * (-s * Ring.inverse 3)) = 1 := by
+    linear_combination (-72*(Ring.inverse 2)^3*(Ring.inverse 3)^3) * hs + (108*(Ring.inverse 2)^2*(Ring.inverse 3)^3 + 54*(Ring.inverse 2)*(Ring.inverse 3)^3 + 27*(Ring.inverse 3)^3) * hs2 + (9*(Ring.inverse 3)^2 + 3*(Ring.inverse 3) + 1) * hs3
+  have h72 : Ring.inverse (72 * s) =
+      Ring.inverse 2 ^ 3 * Ring.inverse 3 ^ 2 * (-s * Ring.inverse 3) :=
+    Ring.inverse_unit (⟨72 * s, _, hm, by rw [mul_comm]; exact hm⟩ : Kˣ)
+  rw [h72]
+  linear_combination (15552*(Ring.inverse 2)^6*(Ring.inverse 3)^6*h^2) * hs + (-23328*(Ring.inverse 2)^5*(Ring.inverse 3)^6*h^2 - 11664*(Ring.inverse 2)^4*(Ring.inverse 3)^6*h^2 - 5832*(Ring.inverse 2)^3*(Ring.inverse 3)^6*h^2 - 2916*(Ring.inverse 2)^2*(Ring.inverse 3)^6*h^2 - 1458*(Ring.inverse 2)*(Ring.inverse 3)^6*h^2 - 729*(Ring.inverse 3)^6*h^2) * hs2 + (-243*(Ring.inverse 3)^5*h^2 - 81*(Ring.inverse 3)^4*h^2 - 27*(Ring.inverse 3)^3*h^2 - 9*(Ring.inverse 3)^2*h^2 - 3*(Ring.inverse 3)*h^2 - h^2) * hs3
 
 end QOU.Observations.FigureEightKashaevOscillation

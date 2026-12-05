@@ -56,6 +56,7 @@ Linearity of the partial trace (`ptrTwistWith_sub`, `ptrTwistWith_smul`) needs
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 open CategoryTheory MonoidalCategory Category BraidedCategory
 
 section Braided

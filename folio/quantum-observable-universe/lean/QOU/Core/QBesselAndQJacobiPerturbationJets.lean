@@ -586,6 +586,18 @@ def classicalBesselSiegelJet (ν : ℕ) : PowerSeries ℚ :=
   PowerSeries.mk fun k =>
     (-1 : ℚ) ^ k / ((k.factorial : ℚ) * ((ν + k).factorial : ℚ))
 
+/-- Denominator-free form of the Bessel Siegel jet:
+`k!·(ν+k)! · [X^k] = (-1)^k`. The `ℚ` form is kept because the Eisenstein
+obstruction below is a statement about its denominators (bean qou-dk7p). -/
+theorem coeff_classicalBesselSiegelJet_mul_factorial (ν k : ℕ) :
+    PowerSeries.coeff k (classicalBesselSiegelJet ν) *
+        ((k.factorial : ℚ) * ((ν + k).factorial : ℚ)) = (-1 : ℚ) ^ k := by
+  have hne : (k.factorial : ℚ) * ((ν + k).factorial : ℚ) ≠ 0 :=
+    mul_ne_zero (Nat.cast_ne_zero.mpr k.factorial_ne_zero)
+      (Nat.cast_ne_zero.mpr (ν + k).factorial_ne_zero)
+  simp only [classicalBesselSiegelJet, PowerSeries.coeff_mk]
+  exact div_mul_cancel₀ _ hne
+
 /-- For every order `ν ∈ ℕ`, `classicalBesselSiegelJet ν` fails `IsEisensteinJet`. -/
 theorem classicalBesselSiegelJet_not_isEisensteinJet (ν : ℕ) :
     ¬ IsEisensteinJet (classicalBesselSiegelJet ν) := by

@@ -99,18 +99,18 @@ theorem cot_antitoneOn {c d : ℝ} (hc : 0 < c) (hd : d < π) :
   refine antitoneOn_of_deriv_nonpos (convex_Icc c d) ?_ ?_ ?_
   · intro x hx
     obtain ⟨h0, hpi⟩ := hmem x hx
-    exact ((QOU.MathlibExt.hasDerivAt_cos_div_sin
+    exact ((MathlibExt.hasDerivAt_cos_div_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi))).continuousAt).continuousWithinAt
   · intro x hx
     rw [interior_Icc, Set.mem_Ioo] at hx
     obtain ⟨h0, hpi⟩ := hmem x (Set.mem_Icc.mpr ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
-    exact (QOU.MathlibExt.hasDerivAt_cos_div_sin
+    exact (MathlibExt.hasDerivAt_cos_div_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi))).differentiableAt.differentiableWithinAt
   · intro x hx
     rw [interior_Icc, Set.mem_Ioo] at hx
     obtain ⟨h0, hpi⟩ := hmem x (Set.mem_Icc.mpr ⟨le_of_lt hx.1, le_of_lt hx.2⟩)
     have hs : Real.sin x ≠ 0 := ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 hpi)
-    rw [(QOU.MathlibExt.hasDerivAt_cos_div_sin hs).deriv]
+    rw [(MathlibExt.hasDerivAt_cos_div_sin hs).deriv]
     have : (0 : ℝ) < Real.sin x ^ 2 := pow_pos (Real.sin_pos_of_pos_of_lt_pi h0 hpi) 2
     have : (0 : ℝ) < 1 / Real.sin x ^ 2 := by positivity
     linarith
@@ -134,7 +134,7 @@ theorem log_two_sin_le_tangent {θ : ℝ} (h0 : 0 < θ) (hπ : θ < π) :
       HasDerivAt (fun y => Real.log (2 * Real.sin y) + Real.sqrt 3 * (y - 5 * π / 6))
         (Real.cos x / Real.sin x + Real.sqrt 3) x := by
     intro x hx0 hxpi
-    have h1 := QOU.MathlibExt.hasDerivAt_log_two_sin
+    have h1 := MathlibExt.hasDerivAt_log_two_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hx0 hxpi))
     have h2 : HasDerivAt (fun y : ℝ => Real.sqrt 3 * (y - 5 * π / 6)) (Real.sqrt 3) x := by
       simpa using ((hasDerivAt_id x).sub_const (5 * π / 6)).const_mul (Real.sqrt 3)
@@ -345,7 +345,7 @@ theorem le_log_two_sin_secant {θ : ℝ} (h1 : 2 * π / 3 ≤ θ) (h2 : θ ≤ 5
       HasDerivAt (fun y => Real.log (2 * Real.sin y) + (y - 5 * π / 6) / Real.sqrt 3)
         (Real.cos x / Real.sin x + 1 / Real.sqrt 3) x := by
     intro x hx0 hxpi
-    have hA := QOU.MathlibExt.hasDerivAt_log_two_sin
+    have hA := MathlibExt.hasDerivAt_log_two_sin
       (ne_of_gt (Real.sin_pos_of_pos_of_lt_pi hx0 hxpi))
     have hB : HasDerivAt (fun y : ℝ => (y - 5 * π / 6) / Real.sqrt 3)
         (1 / Real.sqrt 3) x := by
@@ -540,7 +540,7 @@ theorem sum_kashaevProd_right_le {N : ℕ} (hN : 6 ≤ N) :
   refine le_trans (Finset.sum_le_sum hterm) ?_
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ (kashaevProd_nonneg N _)
-  have hb := QOU.MathlibExt.sum_exp_neg_mul_mul_pred_le
+  have hb := MathlibExt.sum_exp_neg_mul_mul_pred_le
     (a := Real.sqrt 3 * π / N) ha (N - 5 * N / 6)
   have hval : π / (Real.sqrt 3 * π / N) = (N : ℝ) / Real.sqrt 3 := by
     field_simp
@@ -584,7 +584,7 @@ theorem sum_kashaevProd_left_window_le {N : ℕ} (hN : 6 ≤ N) (m : ℕ)
   refine le_trans (Finset.sum_le_sum hterm) ?_
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ (kashaevProd_nonneg N _)
-  have hb := QOU.MathlibExt.sum_exp_neg_mul_mul_pred_le
+  have hb := MathlibExt.sum_exp_neg_mul_mul_pred_le
     (a := π / (Real.sqrt 3 * (N : ℝ))) ha m
   have hval : π / (π / (Real.sqrt 3 * (N : ℝ))) = Real.sqrt 3 * (N : ℝ) := by
     field_simp

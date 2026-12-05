@@ -27,7 +27,7 @@ holomorphic (strictly differentiable) germs fixing its point.
   by germs in a centred chart, effectively (identity theorem on the surface). It enters as
   `hgermA` / `hgermS`.
 * **The cell structure (M3 steps 2–3):** `hEA hFA hES hFS hXA hYA hXS hYS`, as in the capstone.
-  `QOU.RiemannSurface.CombinatorialMapQuotient` identifies the orbit counts in `hYA`/`hYS` with
+  `CombinatorialMapQuotient` identifies the orbit counts in `hYA`/`hYS` with
   the cells of a quotient map, but does not discharge them.
 * **`H¹ = 2W` with `W` irreducible (G2/G3):** enters as `hdim`, as in the capstone.
 
@@ -38,7 +38,7 @@ namespace QOU.BringsSurface.GenusFourFromGermStabilisers
 
 open MulAction
 open QOU.BringsSurface.RiemannHurwitzCellular
-open QOU.RiemannSurface.GermStabiliserCyclic
+open GermStabiliserCyclic
 
 theorem card_of_A5 {Γ : Type*} [Group Γ] [Fintype Γ] (e : Γ ≃* alternatingGroup (Fin 5)) :
     Fintype.card Γ = 60 := by

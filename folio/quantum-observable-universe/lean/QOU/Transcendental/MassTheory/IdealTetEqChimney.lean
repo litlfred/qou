@@ -37,6 +37,7 @@ import QOU.Transcendental.MassTheory.IdealTetFromVertices
 import QOU.Transcendental.MassTheory.IdealTetrahedronRegion
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real
 open QOU.Archimedean.HyperbolicVolume

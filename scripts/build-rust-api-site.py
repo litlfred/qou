@@ -127,18 +127,67 @@ def lean_linker(lean_site: Path | None, out: Path):
     return link
 
 
-def lean_rows(report: Path, link, repo: str) -> list[str]:
-    """One row per API function or schema field that names its Lean declaration."""
-    refs = json.loads(report.read_text(encoding="utf-8")).get("references", [])
-    rows = []
-    for r in sorted((r for r in refs if r.get("kind") in ("tag", "schema")), key=lambda r: r["where"]):
+SOURCE_KINDS = ("lean-ref", "defined-in", "term", "cite", "satisfies", "data-ref")
+CAT_HARNESS_REQ = "https://github.com/litlfred/cat-harness/blob/main/skills/requirements/{}.json"
+
+
+def chip_href(r: dict, link, repo: str) -> str | None:
+    """Where one source-link chip points: the Lean render for lean-ref, the
+    requirement node for satisfies, else the repository file the check resolved."""
+    kind = "lean-ref" if r["kind"] in ("tag", "schema") else r["kind"]
+    if kind == "lean-ref":
+        return link(r["ref"])
+    if kind == "satisfies":
+        rid = r["ref"].removeprefix("req:").partition("#")[0]
+        return CAT_HARNESS_REQ.format(urllib.parse.quote(rid))
+    target = r.get("target")
+    if not target or not repo:
+        return None
+    path, _, line = target.partition(":")
+    anchor = f"#L{line}" if line.isdigit() else ""
+    return f"https://github.com/{repo}/blob/main/{path}{anchor}"
+
+
+def chip_html(r: dict, link, repo: str) -> str:
+    """One source-link chip; also used by build-python-api-site.py."""
+    kind = "lean-ref" if r["kind"] in ("tag", "schema") else r["kind"]
+    ok = r.get("resolves") not in ("missing", "name-only")
+    label = r["ref"].partition(":")[2] if kind == "lean-ref" and ":" in r["ref"] else r["ref"]
+    role = f" ({r['role']})" if r.get("role") else ""
+    body = f'<span class="fa-chip-kind">{esc(kind)}</span> <code>{esc(label)}</code>{esc(role)}'
+    href = chip_href(r, link, repo)
+    cls = "fa-chip" + ("" if ok else " fa-chip-unresolved")
+    title = esc(f"{kind}: {r['ref']} — {r.get('resolves', '')}")
+    return (f'<a class="{cls}" href="{esc(href)}" title="{title}">{body}</a>' if href
+            else f'<span class="{cls}" title="{title}">{body}</span>')
+
+
+def source_rows(report: Path, link, repo: str) -> list[str]:
+    """One row per tagged API item: its source-link tags as chips (issue #11069).
+
+    Tags on neighbouring lines of one file (within 3 lines, as the bare
+    one-kind-per-line tags are written) belong to one item."""
+    refs = [r for r in json.loads(report.read_text(encoding="utf-8")).get("references", [])
+            if r.get("kind") in ("tag", "schema", *SOURCE_KINDS[1:])]
+
+    def key(r):
         path, _, line = r["where"].partition(":")
-        src = f"https://github.com/{repo}/blob/main/{path}" + (f"#L{line}" if line.isdigit() else "")
-        href = link(r["ref"])
-        decl = esc(r["ref"].partition(":")[2] or r["ref"])
-        decl = f'<a href="{esc(href)}"><code>{decl}</code></a>' if href else f"<code>{decl}</code>"
-        rows.append(f'<tr><td><a href="{esc(src)}"><code>{esc(r["where"])}</code></a></td>'
-                    f'<td>{esc(r.get("role") or "")}</td><td>{decl}</td><td>{esc(r.get("resolves", ""))}</td></tr>')
+        return path, int(line) if line.isdigit() else 0
+
+    groups: list[list[dict]] = []
+    for r in sorted(refs, key=key):
+        path, line = key(r)
+        if groups and key(groups[-1][-1])[0] == path and 0 <= line - key(groups[-1][-1])[1] <= 3:
+            groups[-1].append(r)
+        else:
+            groups.append([r])
+    rows = []
+    for g in groups:
+        path, line = key(g[0])
+        src = f"https://github.com/{repo}/blob/main/{path}" + (f"#L{line}" if line else "")
+        chips = [chip_html(r, link, repo) for r in g]
+        rows.append(f'<tr><td><a href="{esc(src)}"><code>{esc(path)}:{line}</code></a></td>'
+                    f'<td class="fa-chips">{" ".join(chips)}</td></tr>')
     return rows
 
 
@@ -243,16 +292,19 @@ def main() -> int:
 
     lean_html = ""
     if a.lean_refs and Path(a.lean_refs).is_file():
-        lrows = lean_rows(Path(a.lean_refs), lean_linker(Path(a.lean_site) if a.lean_site else None, out), repo)
-        lean_html = f"""<h2 id="lean">Tied to Lean</h2>
-<p>Each API function or schema field that states the Lean declaration it means, with a
-<code>lean-ref:</code> tag next to it or an <code>x-leanRef</code> keyword. Read from the
-<code>lean-ref-check/v1</code> report (<code>scripts/lean-ref-check.py</code>), which resolves every
-name against the Lean sources; <em>resolves</em> is that check's verdict. {len(lrows)} reference(s).</p>
+        srows = source_rows(Path(a.lean_refs), lean_linker(Path(a.lean_site) if a.lean_site else None, out), repo)
+        lean_html = f"""<h2 id="lean">Source links</h2>
+<p>Each API item, function or schema field that names where it comes from, as chips: the Lean
+declaration (<code>lean-ref:</code> or <code>x-leanRef</code>), the content block that defines it
+(<code>defined-in:</code>), a glossary entry (<code>term:</code>), a reference (<code>cite:</code>), a
+requirement it satisfies (<code>satisfies:</code>) and a library value (<code>data-ref:</code>). An item
+inherits the links of its module and type. Read from the <code>lean-ref-check/v1</code> report
+(<code>scripts/lean-ref-check.py</code>), which resolves every link; a dashed chip did not resolve.
+{len(srows)} item(s).</p>
 <div class="fa-hub-table"><table>
-<thead><tr><th>Where</th><th>Role</th><th>Lean declaration</th><th>Resolves</th></tr></thead>
+<thead><tr><th>Where</th><th>Links</th></tr></thead>
 <tbody>
-{chr(10).join(lrows)}
+{chr(10).join(srows)}
 </tbody>
 </table></div>"""
 
@@ -296,6 +348,10 @@ its pages, built by <code>pdoc</code> at publish; a package without pages is lis
 .fa-hub-table table {{ border-collapse: collapse; width: 100%; }}
 .fa-hub-table th, .fa-hub-table td {{ border-bottom: 1px solid var(--fa-pl-line, #ccc); padding: .4rem .6rem; text-align: left; vertical-align: top; }}
 .fa-hub-table th {{ font-weight: 600; }}
+.fa-chips {{ line-height: 2; }}
+.fa-chip {{ display: inline-block; margin: 0 .3rem .2rem 0; padding: 0 .5rem; border: 1px solid var(--fa-pl-line, #ccc); border-radius: 999px; text-decoration: none; white-space: nowrap; }}
+.fa-chip-kind {{ font-size: .8em; opacity: .75; }}
+.fa-chip-unresolved {{ border-style: dashed; opacity: .7; }}
 </style>
 </head>
 <body>

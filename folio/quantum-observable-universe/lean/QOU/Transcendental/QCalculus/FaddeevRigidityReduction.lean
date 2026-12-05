@@ -6,7 +6,7 @@ import QOU.Transcendental.MathlibExt.DoublyPeriodicLiouvilleReal
 # Faddeev–Volkov rigidity reduces to holomorphicity of the ratio (FaddeevPhi-specific)
 
 The `FaddeevPhi`-specific bridge into the generic doubly-periodic Liouville result
-`QOU.MathlibExt.DoublyPeriodicLiouville.ratio_const_of_doublyPeriodic` (which proves:
+`DoublyPeriodicLiouville.ratio_const_of_doublyPeriodic` (which proves:
 two entire functions with nowhere-zero denominator and a ratio periodic under an
 `ℝ`-basis are proportional). That generic lemma takes *both* period identities as
 input; this file supplies the extra `FaddeevPhi`-specific content — the compact
@@ -37,8 +37,8 @@ Ref: [leitner2026] docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md §
 open Complex Module
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 open QOU.QBeta.CyclicDilogPentagon
-open QOU.QBeta.PeriodLatticeBasis
-open QOU.MathlibExt.DoublyPeriodicLiouville
+open PeriodLatticeBasis
+open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityReduction
 

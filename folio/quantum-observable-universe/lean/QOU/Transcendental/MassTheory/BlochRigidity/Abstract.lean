@@ -24,6 +24,7 @@ Only three axioms are analytic: members are continuous (`cont`), Cauchy–Rieman
 open Complex Filter Topology
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **Abstract Dolbeault structure on the plane.** -/
 structure DolbeaultStructure where

@@ -1,0 +1,197 @@
+{
+  "probe": "strand_routing_cycle_type",
+  "beans": [
+    "qou-brng"
+  ],
+  "data": {
+    "n_pass_q0": 116,
+    "by_cycle_type": {
+      "(2, 2)": {
+        "n": 105,
+        "merges": [
+          2
+        ],
+        "n_b3_q0_positive": 82,
+        "b3_q0_min": "-2.0672928",
+        "b3_q0_max": "0.65516253",
+        "classical_b3": [
+          -2,
+          0
+        ],
+        "n_intrinsic_three_body": 16
+      },
+      "(3,)": {
+        "n": 2,
+        "merges": [
+          2
+        ],
+        "n_b3_q0_positive": 2,
+        "b3_q0_min": "0.21825158",
+        "b3_q0_max": "0.21825158",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(3, 2, 2)": {
+        "n": 2,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 2,
+        "b3_q0_min": "0.33147739",
+        "b3_q0_max": "0.33147739",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(3, 3)": {
+        "n": 4,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 4,
+        "b3_q0_min": "0.22289841",
+        "b3_q0_max": "0.22289841",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      },
+      "(4, 2)": {
+        "n": 3,
+        "merges": [
+          4
+        ],
+        "n_b3_q0_positive": 3,
+        "b3_q0_min": "0.33147739",
+        "b3_q0_max": "0.33147739",
+        "classical_b3": [
+          0
+        ],
+        "n_intrinsic_three_body": 0
+      }
+    },
+    "four_merge_words_by_length": {
+      "1": {},
+      "2": {
+        "(3, 3) pass=False": 6,
+        "(5,) pass=False": 2
+      },
+      "3": {
+        "(3, 2, 2) pass=False": 36,
+        "(3, 3) pass=False": 18,
+        "(4, 2) pass=False": 24,
+        "(5,) pass=False": 9
+      },
+      "4": {
+        "(2, 2, 2, 2) pass=False": 72,
+        "(3, 2, 2) pass=False": 168,
+        "(3, 3) pass=False": 194,
+        "(4, 2) pass=False": 136,
+        "(5,) pass=False": 102
+      },
+      "5": {
+        "(2, 2, 2, 2) pass=False": 120,
+        "(3, 2, 2) pass=False": 1473,
+        "(3, 2, 2) pass=True": 2,
+        "(3, 3) pass=False": 991,
+        "(3, 3) pass=True": 4,
+        "(4, 2) pass=False": 1537,
+        "(4, 2) pass=True": 3,
+        "(5,) pass=False": 1025
+      }
+    },
+    "note": "Length <= 4 is fully evaluated at q0 in the source witness; at length 5 only word-level non-products and nonzero classical b3 were evaluated, so pass=False at length 5 can mean not evaluated.",
+    "merge_cap_census_by_cycle_type": {
+      "A2_L<=6": {
+        "merges=0 type=() pass=True": 46,
+        "merges=2 type=(2, 2) pass=False": 588,
+        "merges=2 type=(2, 2) pass=True": 358,
+        "merges=2 type=(3,) pass=False": 1004,
+        "merges=2 type=(3,) pass=True": 4,
+        "merges=4 type=(3, 3) pass=False": 364,
+        "merges=4 type=(4, 2) pass=False": 950,
+        "merges=4 type=(5,) pass=False": 2020
+      },
+      "A3_L<=4": {
+        "merges=2 type=(2, 2) pass=False": 1,
+        "merges=2 type=(2, 2) pass=True": 26,
+        "merges=2 type=(3,) pass=False": 42,
+        "merges=2 type=(3,) pass=True": 2,
+        "merges=4 type=(2, 2, 2, 2) pass=False": 72,
+        "merges=4 type=(3, 2, 2) pass=False": 204,
+        "merges=4 type=(3, 3) pass=False": 218,
+        "merges=4 type=(4, 2) pass=False": 160,
+        "merges=4 type=(5,) pass=False": 113,
+        "merges=6 type=(4, 4) pass=False": 48,
+        "merges=6 type=(5, 2, 2) pass=False": 48,
+        "merges=6 type=(5, 3) pass=False": 108,
+        "merges=6 type=(6, 2) pass=False": 96,
+        "merges=6 type=(7,) pass=False": 198,
+        "merges=8 type=(9,) pass=False": 24
+      },
+      "A3_L5_m4_c1": {
+        "merges=4 type=(3, 2, 2) pass=False": 40,
+        "merges=4 type=(3, 2, 2) pass=True": 13,
+        "merges=4 type=(4, 2) pass=False": 222,
+        "merges=4 type=(4, 2) pass=True": 9
+      },
+      "A4_L5_m4_c1": {
+        "merges=4 type=(3, 2, 2) pass=False": 24,
+        "merges=4 type=(4, 2) pass=False": 10
+      },
+      "A4_L5_m6_c2": {
+        "merges=6 type=(4, 2, 2, 2) pass=False": 32,
+        "merges=6 type=(4, 3, 2) pass=False": 52
+      },
+      "A4_L5_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 8
+      },
+      "A4_L6_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 60
+      },
+      "A4_L7_m8_c1": {
+        "merges=8 type=(5, 4, 2) pass=False": 72
+      },
+      "A4_L7_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 322
+      },
+      "A5_L5_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 16
+      },
+      "A5_L5_m8_c3": {
+        "merges=8 type=(4, 3, 3, 2) pass=False": 16
+      },
+      "A5_L6_m8_c2": {
+        "merges=8 type=(4, 4, 2, 2) pass=False": 96,
+        "merges=8 type=(5, 4, 2) pass=False": 128
+      },
+      "A5_L6_m8_c3": {
+        "merges=8 type=(4, 3, 2, 2, 2) pass=False": 48,
+        "merges=8 type=(4, 3, 3, 2) pass=False": 84,
+        "merges=8 type=(5, 3, 2, 2) pass=False": 6
+      },
+      "A5_L6_m10_c2": {
+        "merges=10 type=(7, 4, 2) pass=False": 48
+      },
+      "A5_L6_m10_c3": {
+        "merges=10 type=(5, 4, 3, 2) pass=False": 8
+      },
+      "A4_L<=4_passing": {
+        "merges=4 type=(3, 2, 2)": 12
+      }
+    }
+  },
+  "scriptFile": "strand_routing_cycle_type_probe.py",
+  "scriptHash": "f48d199db4e1",
+  "scriptCommitSha": "93a0310fcd6f5ea069c0d892935c4c96c659bf55",
+  "commitSha": "93a0310fcd6f5ea069c0d892935c4c96c659bf55",
+  "engine": "python",
+  "computedAt": "2026-12-04T23:07:35.336788+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "pass set read from the front-A witness at the proton pin"
+}

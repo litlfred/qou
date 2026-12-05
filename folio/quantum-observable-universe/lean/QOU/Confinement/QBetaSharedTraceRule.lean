@@ -1,7 +1,6 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
@@ -21,12 +20,12 @@ Two Q_β routes in the corpus read one block-weighted trace on `H₃(q)`,
 
 ## Results
 
-* `chi21_w0_eq_zero` (field): on the 2-dimensional representation with eigenvalues `q, −q⁻¹`
+* `chi21_w0_eq_zero` (commutative ring, `q·qi = 1`): on the 2-dimensional representation with eigenvalues `q, −q⁻¹`
   the generators satisfy the braid and Hecke relations and `tr(σ₁σ₂σ₁) = 0`. So neither
   quantity sees `y₂₁`.
 * `tauE_sub_tauJ` (commutative ring): `τ_e − q³·τ(J) = (q³ − q⁻³)·y₁₁₁`, where
   `τ_e = q³·y₃ − q⁻³·y₁₁₁`.
-* `tauE_ge_tauJ` (ordered field, `1 ≤ q`): if `0 ≤ y₁₁₁`, then `q³·τ(J) ≤ τ_e`.
+* `tauE_ge_tauJ` (ordered commutative ring, `1 ≤ q`): if `0 ≤ y₁₁₁`, then `q³·τ(J) ≤ τ_e`.
   Equality holds on `y₁₁₁ = 0`, which is convention D.
 * `shared_trace_needs_negative_sign_block`: if the two values asked of one trace satisfy
   `τ_e < q³·τ(J)`, the sign-block weight is negative, so the trace is not a state.
@@ -45,7 +44,7 @@ open Matrix
 
 section Rep
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- First generator of the 2-dimensional representation of `H₃(q)`. -/
 def S1 (q qi : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 1, -qi]
@@ -53,29 +52,33 @@ def S1 (q qi : K) : Matrix (Fin 2) (Fin 2) K := !![q, 0; 1, -qi]
 /-- Second generator of the 2-dimensional representation of `H₃(q)`. -/
 def S2 (q qi : K) : Matrix (Fin 2) (Fin 2) K := !![-qi, 1; 0, q]
 
-private lemma qi_eq (q qi : K) (hqi : q * qi = 1) : q ≠ 0 ∧ qi = q⁻¹ :=
-  ⟨left_ne_zero_of_mul_eq_one hqi, eq_inv_of_mul_eq_one_right hqi⟩
-
 theorem braid_rel (q qi : K) (hqi : q * qi = 1) :
     S1 q qi * S2 q qi * S1 q qi = S2 q qi * S1 q qi * S2 q qi := by
-  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S1, S2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+    simp [S1, S2, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q - qi) * hqi
+  · linear_combination (1) * hqi
+  · linear_combination (-1) * hqi
+  · linear_combination (q + qi) * hqi
 
 theorem hecke_rel_S1 (q qi : K) (hqi : q * qi = 1) :
     S1 q qi * S1 q qi = (q - qi) • S1 q qi + 1 := by
-  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [S1, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * hqi
+  · ring
+  · linear_combination (1) * hqi
 
 theorem hecke_rel_S2 (q qi : K) (hqi : q * qi = 1) :
     S2 q qi * S2 q qi = (q - qi) • S2 q qi + 1 := by
-  obtain ⟨hq, rfl⟩ := qi_eq q qi hqi
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [S2, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [S2, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * hqi
+  · ring
+  · linear_combination (1) * hqi
 
 /-- **`χ₍₂,₁₎(σ₁σ₂σ₁) = 0`.** -/
 theorem chi21_w0_eq_zero (q qi : K) (hqi : q * qi = 1) :
@@ -104,7 +107,7 @@ end Ring
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem qi_cube_le_q_cube (q qi : K) (hqi : q * qi = 1) (hq : 1 ≤ q) :
     qi ^ 3 ≤ q ^ 3 := by

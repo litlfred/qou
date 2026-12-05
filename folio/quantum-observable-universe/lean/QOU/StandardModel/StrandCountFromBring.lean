@@ -54,14 +54,14 @@ theorem isospin_count (colour isospin : ℕ) (h : colour + isospin = 5) (hc : co
 
 theorem five_odd : Odd 5 := ⟨2, rfl⟩
 
-open QOU.BringsSurface.BringMapChain QOU.RiemannSurface.CombinatorialMapEuler in
+open QOU.BringsSurface.BringMapChain CombinatorialMapEuler in
 /-- Bring's genus, read off its combinatorial map, is `4`. -/
 theorem bring_genus_eq_four (g : ℕ)
     (hg : (numCycles σ : ℤ) - numCycles α + numCycles (σ * α) = 2 - 2 * g) : g = 4 := by
   have h := hg.symm.trans bring_chi
   omega
 
-open QOU.BringsSurface.BringMapChain QOU.RiemannSurface.CombinatorialMapEuler in
+open QOU.BringsSurface.BringMapChain CombinatorialMapEuler in
 /-- **Five strands from `χ = -6`.** If the `n - 1` traceless charge directions are Bring's
 `g` holomorphic differentials, then `n = 5`. -/
 theorem strandCount_of_genus (n g : ℕ)
