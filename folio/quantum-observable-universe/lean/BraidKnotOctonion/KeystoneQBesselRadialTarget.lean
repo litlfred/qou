@@ -24,7 +24,7 @@ weight must return at the four `n = 5` conjugation classes.  This file makes bot
    (bean `s013`; NO instance is provided, per the §3b-tax honest-open-state convention): a
    partition → q-Bessel-lattice assignment plus a radial weight family constrained to the
    corpus-formalized **Jackson second-kind q-Bessel contiguity**
-   (`QOU.QBeta.qbessel_second_kind_coeff_closed_form`'s hypothesis), transpose-equivariant,
+   (`QBesselContiguityRecurrence.qbessel_second_kind_coeff_closed_form`'s hypothesis), transpose-equivariant,
    whose values at the partition points ARE the vacuum row `S0`.  The recurrence constraint is
    what makes the carrier content-bearing: a solution family is a SINGLE coefficient orbit
    (`realization_on_orbit`), so all `S0` values must lie on one q-Bessel orbit — a strong,
@@ -49,7 +49,8 @@ namespace QOU.BraidKnot.Keystone
 
 open scoped BigOperators
 open QOU.BraidKnot (qIntGeo qFactorial)
-open QOU.QBeta (qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form)
+open _root_.QBesselContiguityRecurrence (qbesselSecondKindRatio qbessel_second_kind_coeff_closed_form)
+open _root_.QBesselContiguityRecurrence
 
 variable {R : Type*} [Field R]
 
@@ -120,7 +121,7 @@ radial-part realization of the keystone vacuum row.**  A realization supplies:
   anywhere in the corpus, and this class does not assert it exists.
 * `weight` — the radial weight family, **constrained** to the corpus-formalized Jackson
   second-kind q-Bessel contiguity (the hypothesis of
-  `QOU.QBeta.qbessel_second_kind_coeff_closed_form`).  This constraint is the content:
+  `QBesselContiguityRecurrence.qbessel_second_kind_coeff_closed_form`).  This constraint is the content:
   a solution family is a single coefficient orbit, so all vacuum-row values must lie on
   ONE q-Bessel orbit (`realization_on_orbit`) — falsifiable, not an arbitrary table.
 * `latticePt_conj` — transpose-equivariance, the `W_λ = W_{λ′}` hallmark the measure must

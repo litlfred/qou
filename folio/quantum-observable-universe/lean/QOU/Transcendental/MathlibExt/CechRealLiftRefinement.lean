@@ -52,7 +52,7 @@ lift- and cover-independent, `MathlibExt.CechChernClassH2`).
 
 open CategoryTheory Opposite TopologicalSpace Filter Topology Set
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -229,4 +229,4 @@ end Refinement
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

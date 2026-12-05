@@ -15,6 +15,8 @@ the two. The remaining hypotheses are explicit binders:
 
 -- Ref: [feray-meliot-nikeghbali2019] Corollary 30
 -- Ref: [jones1983] https://doi.org/10.1007/BF01389127
+
+Archimedean step: T3 lawS_kolmogorov_of_spectral
 -/
 
 namespace QOU.Observations.QCltMarkovBerryEsseen

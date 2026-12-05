@@ -30,7 +30,7 @@ It does not produce the fine covers of the sphere; that is steps P3 and P4
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C2
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X]
@@ -367,4 +367,4 @@ theorem split_pull_bijective (hA : A ≤ U v) (hB : B ≤ U v) (hcov : U v ≤ A
     simp only [ofMul_mul, ofMul_inv, ofMul_toMul]
     linear_combination (norm := abel) -this
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

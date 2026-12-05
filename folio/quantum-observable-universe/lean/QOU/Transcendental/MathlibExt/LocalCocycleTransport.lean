@@ -10,7 +10,7 @@ import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 Let `X` be a topological space and `G` a group.  A **local cocycle** assigns to every point `x`
 an open neighbourhood `U x` and to every pair of points an element `P x y : G`, such that
 `P x y * P y z = P x z` whenever `y, z ∈ U x`.  (This is what the parallel transport of a flat
-connection gives on small convex balls; see `QOU.Mass.KZHolonomy.flat_transport_eq`.)
+connection gives on small convex balls; see `KZHolonomy.flat_transport_eq`.)
 
 We extend `P` to **every continuous path** and prove that the result depends only on the
 homotopy class rel endpoints and is multiplicative under concatenation.

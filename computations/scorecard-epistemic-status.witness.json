@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:44:53.983431+00:00",
-  "commitSha": "62f1e743b7aba8de8b4bd8da8134347835730655",
+  "computedAt": "2026-12-05T10:50:10.885363+00:00",
+  "commitSha": "cae9c150f4bcd23f3b8d27d6128e6f274349cb93",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b107fed511b1",
-  "scriptCommitSha": "62f1e743b7aba8de8b4bd8da8134347835730655",
+  "scriptHash": "ecb977082628",
+  "scriptCommitSha": "cae9c150f4bcd23f3b8d27d6128e6f274349cb93",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -196,22 +196,6 @@
         "basis_excerpt": "is the cell nearest AME out of a 6",
         "gloss": "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"
       },
-      "deuteron_counit_skein": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md",
-        "basis_excerpt": "skein reading wired by owner",
-        "gloss": "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 (g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z 'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open",
-        "conjectures": [
-          {
-            "label": "conj:deuteron-counit-skein-binding",
-            "md": "folio/quantum-observable-universe/observations/deuteron-counit-skein-binding.md",
-            "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
-            "title": "Deuteron binding on the counit skein"
-          }
-        ]
-      },
       "ruled_trace_2h": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -223,8 +207,8 @@
           {
             "label": "conj:ruled-trace-deuteron-bond",
             "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.RuledTraceBond",
-            "title": "Ruled trace of the deuteron γγ bond"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
+            "title": "The ruled-trace deuteron bond"
           }
         ]
       },
@@ -239,8 +223,8 @@
           {
             "label": "conj:colour-fidelity-bond-premise",
             "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.ColourFidelityBondPremise",
-            "title": "Colour-fidelity binding under the bond premise"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise",
+            "title": "The colour-fidelity bond premise"
           }
         ]
       },
@@ -308,40 +292,6 @@
           }
         ]
       },
-      "q_beta_pauli_pairing": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean",
-        "basis_excerpt": "class PairBonus",
-        "gloss": "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding",
-        "conjectures": [
-          {
-            "label": "conj:t1-interface-pairing",
-            "md": "folio/quantum-observable-universe/observations/t1-interface-pairing.md",
-            "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
-            "title": "Like-pair pairing from the isospin-triplet interface"
-          },
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
-          }
-        ]
-      },
       "binding_w6_fundamental_port": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -354,35 +304,7 @@
             "label": "conj:bond-uses-one-fundamental-port",
             "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
             "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "W6: a nuclear bond uses one fundamental port"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
-            "title": "Linear spectral measure of the production pair weight"
-          }
-        ]
-      },
-      "binding_contact_budget": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
-        "basis_excerpt": "class BondShareIsContactCount",
-        "gloss": "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
-        "conjectures": [
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/quantum-observable-universe/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
-            "title": "Three-strand port cap of the production binding"
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:linear-spectral-measure",
@@ -398,7 +320,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/tetrahedral_3d_simplicial_binding.py",
         "basis_excerpt": "zero fitted parameters",
-        "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0)",
+        "gloss": "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
         "conjectures": [
           {
             "label": "conj:three-strand-port-cap",
@@ -411,6 +333,12 @@
             "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
         ]
       },
@@ -420,7 +348,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/mass_table_comprehensive.py",
         "basis_excerpt": "TetrahedralSimplicialEvaluator",
-        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n)",
+        "gloss": "composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
         "conjectures": [
           {
             "label": "conj:three-strand-port-cap",
@@ -433,6 +361,12 @@
             "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
+          },
+          {
+            "label": "conj:folded-yukawa-shell-term",
+            "md": "folio/quantum-observable-universe/observations/folded-yukawa-shell-term.md",
+            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
+            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
           }
         ]
       },
@@ -924,8 +858,8 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           }
         ]
       },
@@ -988,14 +922,14 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           },
           {
             "label": "conj:alpha-preformation-unity",
             "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.AlphaPreformationUnity",
-            "title": "Full α preformation in ⁸Be"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
+            "title": "The α-cluster formation probability is one"
           }
         ]
       },
@@ -1028,7 +962,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 36,
+      "Conditional": 33,
       "Unclassified": 6
     },
     "conditional_without_paper_conjecture": []

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:45:21.151934+00:00",
-  "commitSha": "62f1e743b7aba8de8b4bd8da8134347835730655",
+  "computedAt": "2026-12-04T19:53:19.184134+00:00",
+  "commitSha": "3518da7256a6368a5d2cc45cd51fc4ffb9cef182",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -21,14 +21,6 @@
       "source": "mass-table-comprehensive summary"
     },
     {
-      "name": "t1_pair_bonus_in_preregistered_window",
-      "computed": "1.27850292191",
-      "expected": "1.20",
-      "passed": true,
-      "tolerance": "0.36",
-      "source": "computations/probes/beta_isospin_step/T1_INTERFACE_PREREGISTRATION.md"
-    },
-    {
       "name": "qbeta_set_size",
       "computed": "1009",
       "expected": "1009",
@@ -41,8 +33,8 @@
   "durationMs": 3,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
-  "scriptHash": "8da7fa4749b0",
-  "scriptCommitSha": "c6f718edf6eb7f4f39be4ea093a4f6892e375752",
+  "scriptHash": "a524ad0db5aa",
+  "scriptCommitSha": "89ddec6612ea07c56cb336e76e84e01991b2f12c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -52,7 +44,6 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
@@ -63,7 +54,7 @@
     ],
     "reproduce": "python3 -u computations/pauli_ladder_conditional.py"
   },
-  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow). Also the composite Q_beta- row with the T = 1 interface pair bonus on top; Conditional on conj:t1-interface-pairing (owner card 2026-12-05).",
+  "description": "Production binding B_pred plus the Pauli-ladder occupation energy at the Fermi-gas spacing d = 8 eps_F/(3A) (radius-law density); Conditional on conj:pauli-ladder-fermi-spacing. Also the composite Q_beta- row on the production binding (owner tap 2026-12-04, qou-isow).",
   "data": {
     "hypothesis": {
       "conjecture": "conj:pauli-ladder-fermi-spacing",
@@ -80,70 +71,46 @@
       "lambda_pi_fm": "1.41381693076304",
       "eps_F_MeV": "24.0751602024836",
       "a_kin_MeV": "8.02505340082786",
-      "qbeta_free_neutron_model_MeV": "0.349878974933204"
+      "qbeta_free_neutron_model_MeV": "0.325433928734692"
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "30.366831",
-      "production_median_abs_pct": "31.77596",
-      "conditional_mean_abs_pct": "33.600674",
-      "conditional_median_abs_pct": "34.165714",
+      "production_mean_abs_pct": "30.005661",
+      "production_median_abs_pct": "31.653191",
+      "conditional_mean_abs_pct": "33.278691",
+      "conditional_median_abs_pct": "34.19693",
       "conditional_within_10pct": 13,
       "conditional_bound": 2541,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-31.3327",
-        "A_17_to_56": "-25.5241",
-        "A_57_to_150": "-32.021",
-        "A_151_plus": "-37.8025"
+        "A_2_to_16": "-31.1533",
+        "A_17_to_56": "-26.1481",
+        "A_57_to_150": "-31.6537",
+        "A_151_plus": "-37.2279"
       }
-    },
-    "t1_pairing": {
-      "conjecture": "conj:t1-interface-pairing",
-      "lean_class": "QOU.Nuclear.T1InterfacePairing.PairBonus",
-      "derived_part": "beta- shifts +P (odd-odd), -P (even-even), 0 (odd A): qbeta_shift_* (T1InterfacePairing.lean)",
-      "readings": [
-        "P = -U1 ln mu_plus: one T = 1 interface per completed like pair",
-        "U1 = m_e/f (owner ruling 2026-12-04), the only scale tried"
-      ],
-      "not_blind": "the target pair bonus (1.16-1.22 MeV for A > 56) was known before the preregistered test",
-      "light_band_shortfall": "A 17-56 needs about 2.12 MeV; P is about 40 % short there",
-      "q0": "1.1099785827513808076",
-      "mu_plus": "0.75270211325196540159",
-      "U1_MeV": "4.5004123392215908533",
-      "P_MeV": "1.2785029219143958803"
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "608.78452",
-      "production_median_abs_pct": "166.17039",
-      "production_exothermic": 229,
+      "production_mean_abs_pct": "609.28957",
+      "production_median_abs_pct": "173.43493",
+      "production_exothermic": 273,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "76.052",
-        "A_17_to_56": "85.3936",
-        "A_57_to_150": "151.45",
-        "A_151_plus": "449.31"
+        "A_2_to_16": "73.285",
+        "A_17_to_56": "84.2995",
+        "A_57_to_150": "160.908",
+        "A_151_plus": "460.652"
       },
-      "conditional_mean_abs_pct": "238.09056",
-      "conditional_median_abs_pct": "61.561264",
-      "conditional_exothermic": 773,
+      "conditional_mean_abs_pct": "246.98892",
+      "conditional_median_abs_pct": "76.881696",
+      "conditional_exothermic": 721,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "28.9106",
-        "A_17_to_56": "38.6803",
-        "A_57_to_150": "50.7018",
-        "A_151_plus": "189.737"
-      },
-      "conditional_pair_mean_abs_pct": "233.70605",
-      "conditional_pair_median_abs_pct": "58.872382",
-      "conditional_pair_exothermic": 775,
-      "conditional_pair_median_abs_pct_by_band": {
-        "A_2_to_16": "25.3889",
-        "A_17_to_56": "39.6545",
-        "A_57_to_150": "47.0308",
-        "A_151_plus": "172.068"
+        "A_2_to_16": "25.5708",
+        "A_17_to_56": "38.6111",
+        "A_57_to_150": "59.0848",
+        "A_151_plus": "176.871"
       }
     }
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "q0AnchorReason": "reads the proton-pinned production mass table; evaluates mu_plus and U1 at the proton q0"
+  "q0AnchorReason": "reads the proton-pinned production mass table; no q0 evaluation of its own",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

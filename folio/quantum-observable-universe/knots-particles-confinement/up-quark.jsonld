@@ -15,7 +15,6 @@
   "title": "Up quark",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-borromean-quark",
-    "papers/quantum-observable-universe/blocks/def-down-quark",
     "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [

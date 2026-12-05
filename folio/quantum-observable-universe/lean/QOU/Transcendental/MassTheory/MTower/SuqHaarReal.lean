@@ -2,12 +2,17 @@ import QOU.MassTheory.MTower.SuqHaar
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.SuqHaarReal
 
 /-!
-# M_tower front F10 — Archimedean Jackson Moments & Symmetric `q`-Difference (`ℝ`)
+# M_tower front F10 — Archimedean Jackson Moments & Symmetric `q`-Difference (`ℝ`): the archimedean step
 
-Archimedean boundary half (§7c / `qou-dk7p`) of `QOU/MassTheory/MTower/SuqHaar.lean`
-(`prop:mtower-radial-trace-log` -> `QOU.MTowerF10.towerSum_symm_qdiff`).
+The algebraic part of this module lives in `QOU.Core.SuqHaarReal` (same namespace, same
+declaration names). This file keeps what needs the real place.
+
+The real place enters through `jackson_moment_hasSum` (kept with it, because their statements or proofs are analytic or use it: `IsWoronowiczHaarSpectral`, `haar_moment`, `towerSum`, `summable_log_geom`, `towerSum_symm_qdiff`, `verma_qdim_hasSum`, `haar_vs_dilation_summand`, `bar_prefactor_iff`, `colour_weight_hasSum`). Every declaration whose statement and proof are algebraic lives in Core.
+
+Archimedean step: T2 jackson_moment_hasSum
 -/
 
 set_option autoImplicit false
@@ -107,25 +112,6 @@ theorem haar_vs_dilation_summand {p x : ℝ} (k : ℕ) (hx : x ≠ 0) (hp : p �
   refine ⟨by ring, ?_⟩
   have : x * p ^ k ≠ 0 := mul_ne_zero hx (pow_ne_zero _ hp)
   field_simp
-
-theorem rpow_inj_of_one_lt {q x y : ℝ} (hq : 1 < q) (h : q ^ x = q ^ y) : x = y :=
-  le_antisymm ((Real.rpow_le_rpow_left_iff hq).mp h.le) ((Real.rpow_le_rpow_left_iff hq).mp h.ge)
-
-theorem bar_selects_rho {q l : ℝ} (hq : 1 < q) :
-    q ^ (-(l + 1)) = q ^ (l + 1) ↔ l = -1 := by
-  constructor
-  · intro h
-    have := rpow_inj_of_one_lt hq h
-    linarith
-  · rintro rfl
-    norm_num
-
-theorem stabilisation_forces_framing {q a b : ℝ} (hq : 1 < q)
-    (hpos : q ^ (a + b) = q ^ (-3 : ℝ)) (hneg : q ^ (a - b) = q ^ (1 : ℝ)) :
-    a = -1 ∧ b = -2 := by
-  have h1 := rpow_inj_of_one_lt hq hpos
-  have h2 := rpow_inj_of_one_lt hq hneg
-  constructor <;> linarith
 
 theorem bar_prefactor_iff {q a : ℝ} (hq : 1 < q) :
     (1 + q⁻¹ ^ 2) * q ^ (-a) = (1 + q ^ 2) * q ^ a ↔ a = -1 := by
