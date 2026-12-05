@@ -360,4 +360,33 @@ theorem massReading_qbeta_classical {R : Type*} [CommRing R] {v : R} (hv : 8 * v
     8 * (v - 1) = -2 := by
   linear_combination hv
 
+/-! ## Owner ruling 2026-12-05: the label is `o = false`
+
+Card `cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc`, answer "Switch label to d, e− on K = q":
+`d` and `e⁻` sit on the `K = q` line. Under it the `β⁻` vertex is the positive crossing and the
+neutron is heavier on the γγ base. Lean names elsewhere (`W_p`, `epsP`, `projLeftUp`, …) keep
+denoting the `(2,1)` weight space and line `0`; under this ruling that space is the neutron and
+line `0` is `d`/`e⁻`, so the physical `m_n − m_p` is `−epsFlavourV3`. -/
+
+/-- The ruled label: `d`/`e⁻` on the `K = q` line. -/
+def rulingLabel : Bool := false
+
+theorem splitFactor_ruling {R : Type*} [CommRing R] (u : Rˣ) :
+    splitFactor u rulingLabel = (u : R) - ((u⁻¹ : Rˣ) : R) := splitFactor_swapped u
+
+open QOU.QBeta.ChargedCurrentChiralitySelection in
+/-- Under the ruling the `β⁻` projection of the positive crossing's exchange is non-zero. -/
+theorem betaMinus_positive_under_ruling {R : Type*} [CommRing R] (h : R) :
+    (projRightU rulingLabel : Matrix (Fin 4) (Fin 4) R) * (h • weakEF) * projLeftNu rulingLabel
+      = h • weakEF := by
+  rw [betaMinus_positive_exchange]; rfl
+
+/-- **Under the ruling the neutron is heavier on the γγ base** (`1 < q ≤ 23/20`). -/
+theorem np_pos_under_ruling {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (u : Kˣ) (hu : 1 < (u : K)) (hu2 : 20 * (u : K) ≤ 23) {c t : K} (hc : 0 < c)
+    (htr : (u : K) ^ 6 * t + polyP (u : K) = 0) :
+    0 < labelledMass c t (wUp u rulingLabel) (wDown u rulingLabel) (wDown u rulingLabel)
+        - labelledMass c t (wUp u rulingLabel) (wUp u rulingLabel) (wDown u rulingLabel) :=
+  (np_sign_gammaGamma u hu hu2 rulingLabel hc htr).mpr rfl
+
 end QOU.Nuclear.NPSplittingSign
