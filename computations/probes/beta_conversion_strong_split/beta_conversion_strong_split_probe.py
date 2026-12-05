@@ -134,7 +134,8 @@ def main():
                traced_to=traced,
                verdict=("constant traced to model piece(s) " + ",".join(traced)) if traced else
                "scope-(a) negative: no single piece of the production strong part supplies the per-transition constant")
-    print(json.dumps(out, indent=1))
+    for _k, _v in out.items():
+        print(_k, _v)
     checks = {"n_transitions_is_1009": n == 1009, "piece_sum_reproduces_B_pred_to_1e-5": idmax < mpf("1e-5")}
     atomic_write_json(os.path.join(HERE, "beta-conversion-strong-split.witness.json"),
                       dict(description="Model strong-part change per beta- conversion by piece (diagnostic; prereg PREREGISTRATION.md; bean qou-ymc9)",

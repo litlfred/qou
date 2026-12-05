@@ -90,7 +90,8 @@ def main():
         identity_check_max_abs_MeV=nstr(idmax, 4))
     out["predictions"] = dict(M1_lowers=bool(median(m1m) < median(m1p)),
                               M3_unchanged_within_0p5pp=bool(abs(m3m - m3p) * 100 <= mpf("0.5")))
-    print(json.dumps(out, indent=1))
+    for _k, _v in out.items():
+        print(_k, _v)
     checks = {"production_reproduced_Z_le_N_to_1e-5": idmax < mpf("1e-5"), "n_beta_is_1009": len(keys) == 1009}
     atomic_write_json(os.path.join(HERE, "mirror-placement.witness.json"),
                       dict(description="Mirror-symmetric placement probe (rule M); prereg PREREGISTRATION-mirror.md; bean qou-ymc9",
