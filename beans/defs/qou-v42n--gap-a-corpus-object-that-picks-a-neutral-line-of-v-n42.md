@@ -1,0 +1,16 @@
+---
+# qou-v42n
+title: 'GAP: a corpus object that picks a neutral line of V (derive N42)'
+status: todo
+type: task
+priority: normal
+tags:
+    - hypercharge
+created_at: 2026-12-05T10:50:00Z
+updated_at: 2026-12-05T10:50:00Z
+parent: qou-h0zz
+---
+
+Named choice N42 (owner card 2026-12-05 10:45Z): electric charge vanishes on one line of V, which is equivalent to 6 y_Q = ±1 and to the level-one Z/6 glue (`neutral_lepton_iff_six_yQ`, PR #11831; `HyperchargeWittClass.glue_iff`, #11648). The volume forms of V and W fix Y only up to its scale against T3, and every scale is consistent; #11648 fixes the U(1) level only mod 12.
+
+Task: find, or rule out, a corpus object that singles out a line of V. That would derive N42. Candidates: the Reeb/weight grading (N29), the pivotal element on V_1, the Higgs blocks (HiggsSelfConjugacyTest, HiggsSplitLinkBond), the neutrino = unknot (N8). Literature first. A negative must be stated with its (a)/(b) scope.
