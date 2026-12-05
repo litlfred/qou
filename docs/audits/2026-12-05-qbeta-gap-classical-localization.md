@@ -103,3 +103,13 @@ content edit is proposed; this note records the scope.
   through the electron's unit at all. Front G (PR 11622) found that the sector-resolved reading makes E₀
   the unit of that channel, which is a different unit from the mass channel's. That belongs to M6 and front
   G; M4 will not duplicate it.
+
+## 4c. What the classical value 3/4 is made of (Dec 5)
+
+At `q = 1` the V₃ cycle is trivial (`v3_classical_trivial`, `decide`), and
+`classical_value_split` proves `Q_β/m_e(1) = 2 · (C(3,1)/2³) = 2 · 3/8`:
+the Cartan weight gap of one flipped strand (2) times the fraction of the
+three-strand states that lie in one nucleon sector (3/8). So the classical
+×2.041 shortfall is a statement about those two counts, or about the unit
+that multiplies them (U-1 residue g(1)). Neither count is fitted; both are
+forced by P(1) and the [2]³ normalisation (§4a).

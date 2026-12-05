@@ -70,4 +70,25 @@ theorem classical_value_any_unit :
     -((1 : ℚ) + 1) * P (1 : ℚ) / ((1 : ℚ) ^ 4 * ((1 : ℚ) ^ 2 + 1) ^ 3) = 3 / 4 := by
   rw [P_one]; norm_num
 
+/-! ## What `3/4` is made of at `q = 1`
+
+At `q = 1` the Hecke algebra is the group algebra of `S₃`, and the γγ base becomes `(s₀s₁)³ = 1`
+(`v3_classical_trivial`), so its trace on a nucleon weight space is that space's dimension, `3`
+(the three positions of the odd quark, `C(3,1)`). The leading term of `ε = ε_n − ε_p` is then
+`(q⁻¹ − q)·3/[2]³ ≈ −2(q − 1)·3/8`. So the classical value is
+`Q_β/m_e = 2 · 3/8 = 3/4` (`classical_value_split`): the Cartan weight gap `2` of one flipped strand
+(`K` goes from `q⁻¹` to `q`), times the fraction `3/8` of the three-strand states in one nucleon sector.
+-/
+
+/-- `(s₀ s₁)³ = 1` in `S₃`: the γγ base is trivial at `q = 1`. -/
+theorem v3_classical_trivial :
+    (Equiv.swap (0 : Fin 3) 1 * Equiv.swap (1 : Fin 3) 2) ^ 3 = 1 := by decide
+
+/-- The nucleon weight space has dimension `3 = C(3,1)` inside `2³ = 8` states. -/
+theorem nucleon_sector_fraction : (Nat.choose 3 1 : ℚ) / 2 ^ 3 = 3 / 8 := by norm_num [Nat.choose]
+
+/-- `3/4 = 2 · 3/8`: Cartan gap times sector fraction. -/
+theorem classical_value_split : qbetaOverMe 1 = 2 * ((Nat.choose 3 1 : ℚ) / 2 ^ 3) := by
+  rw [qbeta_classical_value, nucleon_sector_fraction]; norm_num
+
 end QOU.Nuclear.QBetaGapClassicalLocalization
