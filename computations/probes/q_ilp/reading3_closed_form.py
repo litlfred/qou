@@ -97,5 +97,7 @@ if __name__ == "__main__":
     out["exceptions"] = exc
     out["chapoton_k_factor_equals_direct_sum_n_le_7"] = all(
         k_factor(q0, n) == sum(q0 ** (-6 * j) for j in range(1, n + 1)) for n in range(1, 8))
+    out["q0Anchor"] = "proton"
+    out["q0AnchorReason"] = "evaluates at q0 = 1.109978582751380808, the proton pin to 18 digits"
     print(json.dumps(out, indent=1))
     (Path(__file__).parent / "reading3_closed_form.witness.json").write_text(json.dumps(out, indent=1) + "\n")

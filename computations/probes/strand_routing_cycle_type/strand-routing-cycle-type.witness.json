@@ -152,17 +152,44 @@
       "A4_L6_m8_c2": {
         "merges=8 type=(5, 4, 2) pass=False": 60
       },
+      "A4_L7_m8_c1": {
+        "merges=8 type=(5, 4, 2) pass=False": 72
+      },
+      "A4_L7_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 322
+      },
+      "A5_L5_m8_c2": {
+        "merges=8 type=(5, 4, 2) pass=False": 16
+      },
+      "A5_L5_m8_c3": {
+        "merges=8 type=(4, 3, 3, 2) pass=False": 16
+      },
+      "A5_L6_m8_c2": {
+        "merges=8 type=(4, 4, 2, 2) pass=False": 96,
+        "merges=8 type=(5, 4, 2) pass=False": 128
+      },
+      "A5_L6_m8_c3": {
+        "merges=8 type=(4, 3, 2, 2, 2) pass=False": 48,
+        "merges=8 type=(4, 3, 3, 2) pass=False": 84,
+        "merges=8 type=(5, 3, 2, 2) pass=False": 6
+      },
+      "A5_L6_m10_c2": {
+        "merges=10 type=(7, 4, 2) pass=False": 48
+      },
+      "A5_L6_m10_c3": {
+        "merges=10 type=(5, 4, 3, 2) pass=False": 8
+      },
       "A4_L<=4_passing": {
         "merges=4 type=(3, 2, 2)": 12
       }
     }
   },
   "scriptFile": "strand_routing_cycle_type_probe.py",
-  "scriptHash": "660e92527626",
-  "scriptCommitSha": "84fcaf5a51b237a06707ad19f43edd62e6b8cdc0",
-  "commitSha": "0369af15645440a9d021b67105b222a14106d6d2",
+  "scriptHash": "f48d199db4e1",
+  "scriptCommitSha": "93a0310fcd6f5ea069c0d892935c4c96c659bf55",
+  "commitSha": "93a0310fcd6f5ea069c0d892935c4c96c659bf55",
   "engine": "python",
-  "computedAt": "2026-12-04T16:19:34.817824+00:00",
+  "computedAt": "2026-12-04T23:07:35.336788+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",

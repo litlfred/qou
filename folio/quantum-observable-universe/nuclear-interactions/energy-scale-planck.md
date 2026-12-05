@@ -95,4 +95,4 @@ Using the three $q$-constants $c_q, \hbar_q, t_P$, the categorical three-calibra
 | $m_\mu/m_e$ (proxy for $\mathfrak{D}_\beta$) | $H^1$ | $q_0$ | The shape (dimensionless) |
 | $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale (CAL-3) | A ratio; fixes no unit |
 
-Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3, and convention U-1 selects $E_0$. Reading the $1\%$ residual between $E_0$ and $m_e c_q^2 \hbar_q$ as the brane-tower contribution is an interpretation, not a derivation.
+Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3, and convention U-1 selects the class unit $m_e/f$, with $E_0$ its backup. Reading the $1\%$ residual between the tower-summed and order-zero scales as the brane-tower contribution is an interpretation, not a derivation.

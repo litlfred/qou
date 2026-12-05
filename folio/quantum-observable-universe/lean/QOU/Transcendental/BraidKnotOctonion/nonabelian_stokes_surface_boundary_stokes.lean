@@ -24,7 +24,7 @@ polynomial `J_K(q) = tr_M(ρ(β))`.
 
 PR #1627 (merged on main) replaced the toy scalar model
 `braidSurfaceMultTrace z n := z ^ n` with the genuine ordered product
-`braidWordHolonomy` (in `QOU.Mathlib.NonAbelianStokes`).  This file
+`braidWordHolonomy` (in `NonAbelianStokes`).  This file
 **completes the surface→boundary derivation on top of it**:
 
 1. **PROVABLE NOW (item 1):** the boundary holonomy IS the braid's
@@ -61,7 +61,7 @@ Nothing here is claimed proven without a build.
 
 namespace QOU.BraidKnot.StokesSurfaceBoundary
 
-open QOU.Mathlib.NonAbelianStokes
+open NonAbelianStokes
 
 /-! ## Part 1 — boundary holonomy = braid Hecke image (PROVABLE-NOW item 1)
 
