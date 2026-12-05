@@ -95,3 +95,15 @@ definite objects, each a separate derivation:
 
 These are alternative routes to one deficit; at most one can be the right one, and choosing by
 error would be selection against the target.
+
+## 6. The three assertions, stated (owner card 2026-12-05, option A "State all three, derive blind")
+
+Lean: `QOU/Nuclear/StrongVolumeDeficitAssertions.lean` (lean-direct exit 0, no `sorryAx`; classes have no instance).
+
+| route | assertion | where | label |
+|---|---|---|---|
+| 1 junction | `JunctionWeightFormula`: strong = b·capped + junction·inter-quartet contacts | new file | Conditional, no instance |
+| 2 octahedron | `OctahedralCellFormula`: strong = b·capped + oct·cells | new file | Conditional, no instance |
+| 3 one port | `BondUsesOneFundamentalPort` (W6) | `BondFundamentalPortConjecture.lean` | Conditional, no instance |
+
+`junction_mul_eq_oct_mul` proves that routes 1 and 2 cannot both hold unless their extra terms agree on every cluster, so at most one is right. No measured value appears in any statement; the fitted 0.747 MeV stays in the probe. Each weight is to be derived from the corpus before it is compared with that constant. Downstream if an instance is later proved: the binding row and every row using the three-strand cap are re-scored; exposition gains one remark per route; no existing proof changes.
