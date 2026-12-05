@@ -1,0 +1,130 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Closure constraints for hyperbolic tetrahedra",
+    "version": "v1",
+    "document_number": "arXiv:1501.00855v1",
+    "date": "2015",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1501.00855v1.pdf",
+    "sha256": "f5da871cbb1c94a1709efd49e4a03582da2847df94e52bc7b6eaa6833f88a425",
+    "bytes": 630447,
+    "mtime": "2026-12-04T16:44:21Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "I The flat tetrahedron from normal vectors",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "A Closure constraints",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "B Reconstructing the tetrahedron",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "C The flat tetrahedron phase space",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "II The hyperbolic triangle",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "A The 3-hyperboloid: boosts and triangular matrices",
+      "page": 7
+    },
+    {
+      "level": 2,
+      "title": "B The triangle from tangent boosts",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "C The normal rotation",
+      "page": 11
+    },
+    {
+      "level": 1,
+      "title": "III Compact closure constraint for the hyperbolic tetrahedron",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "A Closure constraint for the normal rotations",
+      "page": 14
+    },
+    {
+      "level": 2,
+      "title": "B Reconstructing the Hyperbolic Tetrahedron",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "IV Non-compact closure constraint for the hyperbolic tetrahedron",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "A From a compact to non-compact closure constraint",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "B Non-compact closure constraint and reconstruction",
+      "page": 18
+    },
+    {
+      "level": 1,
+      "title": "Conclusion & Outlook",
+      "page": 20
+    },
+    {
+      "level": 1,
+      "title": "A SL(2,C): relating the Cartan and Iwasawa decomposition",
+      "page": 21
+    },
+    {
+      "level": 1,
+      "title": "B Uniqueness of the solution of the non-compact closure constraints",
+      "page": 23
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 23
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1501.00855"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld by the owner's fair-use ruling (Carl, 2026-12-04): 'this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source'. Licence not confirmed (export.arxiv.org refused). The KG holds identity, outline, and short excerpts of the results the folio formalises, each linked back to the source."
+  }
+}

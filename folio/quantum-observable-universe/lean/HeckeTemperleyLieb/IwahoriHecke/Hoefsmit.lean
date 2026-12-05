@@ -204,7 +204,7 @@ either classical extension. -/
 theorem qBracket_eq_canonical {R : Type v} [Field R] (q : R) (k : ℤ)
     (h1 : q ≠ 1) (hm : q ≠ -1) :
     qBracket R q k = QOU.QInteger.qIntBalZ q k := by
-  unfold qBracket QOU.QInteger.qIntBalZ
+  unfold qBracket; rw [QOU.QInteger.qIntBalZ_def]
   rw [dif_pos ⟨h1, hm⟩]
 
 /-- **q-bracket at q = 1 limit** (classical case). -/

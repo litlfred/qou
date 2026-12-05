@@ -267,7 +267,7 @@ def Braid2.toBraidWord : Braid2 → BraidWord 2
   | (Int.negSucc k) => List.replicate (k + 1) ⟨(0 : Fin 1), false⟩
 
 -- Ref: [leitner2026] rem:braid-group-n-strand §"specialisations"
--- Ref: [jones1985] doi:10.2307/1971403 §"Markov braid closure"
+-- Ref: [jones1987] doi:10.2307/1971403 §"Markov braid closure"
 /-- Writhe of a constant replicate word: `k` positive crossings give
     writhe `k`. -/
 theorem writhe_replicate_pos (k : ℕ) :

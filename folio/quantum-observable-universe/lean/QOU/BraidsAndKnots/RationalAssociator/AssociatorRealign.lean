@@ -89,7 +89,7 @@ theorem exists_grt_layer {d : ℕ} (hd : 1 ≤ d) {E Φ x x' : F2}
 
 /-! ### Re-aligning a `K`-associator onto a prescribed rational one -/
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **Re-alignment.** Let `ε(E) = ε(Φ) = 1`, `1 ≤ d`, `d + 1 ≤ N`, and let `Φ + x` (`x ∈ FF d`)
 be any rational associator in `U4 (d + 1)` for `E`, group-like modulo `FF2 (d + 1)`. Then every

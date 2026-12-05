@@ -516,7 +516,7 @@ form `ℤ[q, q⁻¹]`.
 
 Ask that `b` generate `H₂` over `ℤ[q, q⁻¹]` together with `1` (so `u` is a unit,
 `u = ε q^m`, `ε = ±1`; proved, not assumed:
-`QOU.MathlibExt.LaurentUnits.int_isUnit_iff`, for any integral domain via
+`LaurentUnits.int_isUnit_iff`, for any integral domain via
 `isUnit_iff_eq_C_mul_T`, and the bar-invariant case at ring level is
 `int_bar_invariant_unit`) and that `b` be bar-invariant (the
 Kazhdan–Lusztig condition; `bar σ = σ⁻¹ = σ − (q − q⁻¹)`, `bar q = q⁻¹`). The

@@ -59,6 +59,7 @@ open CategoryTheory MonoidalCategory TensorProduct Module
 universe w
 
 namespace QOU.QFaithfulWitness
+open _root_.MathlibExt
 
 open QOU.FreeFin
 
@@ -1142,7 +1143,7 @@ lemma twistInvRaw_mul_hom (u : Rˣ) (X : CartanCat R u) :
     smul_smul, ← Units.val_mul, ← zpow_add, neg_add_cancel, zpow_zero, Units.val_one,
     one_smul, Category.comp_id]
 
-noncomputable instance : QOU.MathlibExt.BalancedCategory (CartanCat R u) where
+noncomputable instance : MathlibExt.BalancedCategory (CartanCat R u) where
   twist X := ⟨twistRaw u X, twistRaw_comm u X⟩
   twist_isIso X :=
     let rawIso : X.V ≅ X.V :=
@@ -1471,7 +1472,7 @@ lemma braidRaw_eb_tmul (u : Rˣ) {ι κ : Type} [Fintype ι] [DecidableEq ι]
           rfl
 
 lemma twist_eb (u : Rˣ) {ι : Type} [Fintype ι] [DecidableEq ι] (wt : ι → Wt) (i : ι) :
-    (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
+    (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wt)).hom.hom (eb i) =
       (((u ^ quadForm (wt i) : Rˣ) : R)) • eb i := by
   have hproj : ((mkBasisObj (R := R) u wt).wtProj (wt i)).hom (eb i) = eb i := by
     change basisProjL wt (wt i) (eb i) = eb i
@@ -2304,10 +2305,10 @@ lemma detVC_epi (u : Rˣ) : Epi (detVC (R := R) u) where
 
 /-- **`q`-Faithful Balancing Twist on `Vf`:** `θ_{Vf} = q • 𝟙_{Vf}` (`quadForm (±1, 0) = 1`). -/
 lemma twist_objVf (u : Rˣ) :
-    QOU.MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
+    MathlibExt.BalancedCategory.twist (objVf (R := R) u) =
       (u : R) • 𝟙 (objVf u) := by
   have hi : ∀ i : Fin 2,
-      (QOU.MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
+      (MathlibExt.BalancedCategory.twist (mkBasisObj (R := R) u wtV)).hom.hom (eb i) =
         (u : R) • eb i := by
     refine forall_fin2 ?_ ?_
     · rw [twist_eb]

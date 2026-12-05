@@ -75,6 +75,7 @@ export default chapter({
       blocks: [
         "accuracy-dashboard",
         "intro-substrate-parameter",
+        "intro-worked-miniature",
         "intro-particles-as-knots",
         "intro-structure-to-numbers",
         "intro-model-and-measurement",

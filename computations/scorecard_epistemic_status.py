@@ -30,6 +30,7 @@ Usage: python3 computations/scorecard_epistemic_status.py
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -73,6 +74,7 @@ SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
 COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
+DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
@@ -83,6 +85,7 @@ MIRROR = "computations/mirror-nuclei-coulomb-systematics.witness.json"
 WATSON_FCC_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean"
 QVALUE_D = "computations/spectral_decomposition_qvalue_d.py"
 WEAK_KMS_LEAN = "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean"
+PAULI_LEAN = "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean"
 OUTER_RC_LEAN = "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean"
 # Generated outputs may not be a basis: a label checked against the page it labels is circular.
 GENERATED = ("ACCURACY.md",)
@@ -96,9 +99,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
     # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
     "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
-             "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
-             "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
-             "identity's residual (the 12 would need to be 11.99955)"),
+             "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
+             "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
+             "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -118,6 +121,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
+    "deuteron_counit_skein": ("Conditional", DEUTERON_SKEIN, "skein reading wired by owner",
+                              "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 "
+                              "(g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the "
+                              "counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z "
+                              "'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open"),
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
@@ -127,12 +135,30 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                               "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
+    # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
+    # CONDOITIONAL too if improves (or w/in same scale)". Production binding minus the Pauli-ladder
+    # occupation energy at the radius-law Fermi spacing. Q_beta median 167 % -> 62 %; total
+    # binding mean 30.4 % -> 33.6 % (same scale). conj:pauli-ladder-fermi-spacing.
+    "binding_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                             "production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); "
+                             "conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) "
+                             "and on the production binding's own port cap and spectral measure; no fitted parameter"),
+    "q_beta_pauli_ladder": ("Conditional", PAULI_LEAN, "class FermiSpacing",
+                            "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels "
+                            "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
     "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
                                     "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
                                     "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+    # 2026-12-05 (user tap "Yes, wire as Conditional", route A): bonds keep the bulk share 1/2 at
+    # every contact, cells keep the production cap (reading R-b). Reading, not derived. Bean qou-h1e0.
+    "binding_contact_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+                               "class BondShareIsContactCount",
+                               "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); "
+                               "flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); "
+                               "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -153,18 +179,22 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) "
-                     "(prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) "
-                     "from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology"),
+                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
+                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
+                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
+                     "the 1-loop factor by EmFermionLoopFourTopology"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
-    "alpha_seifert": ("Conditional", SEIFERT, "Conditional/unproved",
-                      "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open"),
+    # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
+    # (Seifert -160 sigma, Witten -3052 sigma); labelled backups, not Conditional.
+    "alpha_seifert": ("Unclassified", SEIFERT, "Conditional/unproved",
+                      "retired backup (owner, 2026-12-04): refuted as an exact formula at -160 sigma; "
+                      "kappa_Seifert = q^8/(Delta_T(2,9) Delta_T(3,5)) kept as mathematics (MMR / torsion term)"),
     "alpha_legacy_cs": ("Unclassified", MASTER_ATLAS, 'obs["alpha_em_inv_cs"]',
-                        "legacy baseline; no corpus artefact classifies it"),
+                        "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; inherits its conditional additive form"),
+                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -214,10 +244,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class TritiumMirrorCoulombClosure",
+                                 "class StrongChargeSymmetryK3",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -294,6 +324,90 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 }
 
 
+# Conditional row -> the paper conjectures it rests on (owner, 2026-12-04: "condtional needs
+# conjecture in a paper and llinked in things like accuracy dashboard... conditonallity should be
+# clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
+# Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
+# the scorecard and dashboard as "no paper conjecture yet" for the missing part.
+CONJECTURES: dict[str, list[str]] = {
+    "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
+    # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
+    # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
+    "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
+    # row tests the lepton relation.
+    "m_mu": ["conj:muon-lepton-relation"],
+    "gamma_p_kms": ["conj:baryon-number-superselection"],
+    "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
+    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding"],
+    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
+    "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
+    "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
+    "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
+    "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
+                           "conj:nine-strand-electron-anchor"],
+    "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
+    "v_weak": ["conj:electroweak-vev-fixed-point"],
+    "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
+    "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
+    "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
+    "tau_n_bare": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                   "conj:neutron-lifetime-weak-bridge"],
+    "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+                      "conj:neutron-lifetime-weak-bridge"],
+}
+# Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
+NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+}
+
+
+def _unescape(s: str) -> str:
+    try:
+        return json.loads(f'"{s}"')
+    except json.JSONDecodeError:
+        return s
+
+
+def _conjecture_index() -> dict[str, dict[str, str]]:
+    """conj: label -> {md, lean_ref, title} for every conjecture block in the qou folio."""
+    import re
+    out: dict[str, dict[str, str]] = {}
+    for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
+        txt = ts.read_text(encoding="utf-8")
+        if "conjecture(" not in txt:
+            continue
+        lab = re.search(r'label:\s*"(conj:[^"]+)"', txt)
+        if not lab:
+            continue
+        ref = re.search(r'ref:\s*"([^"]+)"', txt)
+        title = re.search(r'title:\s*\n?\s*"((?:[^"\\]|\\.)*)"', txt)
+        out[lab.group(1)] = {"md": str(ts.with_suffix(".md").relative_to(REPO)),
+                             "lean_ref": ref.group(1) if ref else "",
+                             "title": _unescape(title.group(1)) if title else lab.group(1)}
+    return out
+
+
 def main() -> int:
     failures: list[str] = []
     rows_out: dict[str, dict[str, str]] = {}
@@ -311,6 +425,32 @@ def main() -> int:
         rows_out[rid] = {"status": status, "derivation_status": concept,
                          "derivation_status_iri": f"{SKOS_SCHEME}/{concept}",
                          "basis": basis, "basis_excerpt": excerpt, "gloss": gloss}
+    conj_index = _conjecture_index()
+    missing: list[str] = []
+    for rid, labels in CONJECTURES.items():
+        if rid not in rows_out:
+            failures.append(f"{rid}: conjecture map names an unknown row")
+            continue
+        if rows_out[rid]["status"] != "Conditional":
+            failures.append(f"{rid}: conjecture map on a {rows_out[rid]['status']} row")
+    for rid, r in rows_out.items():
+        if r["status"] != "Conditional":
+            continue
+        conj = []
+        for lab in CONJECTURES.get(rid, []):
+            c = conj_index.get(lab)
+            if c is None:
+                failures.append(f"{rid}: {lab} is not a conjecture block in the folio")
+            elif not c["lean_ref"]:
+                failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
+            else:
+                conj.append({"label": lab, **c})
+        r["conjectures"] = conj
+        if not conj:
+            r["conjecture_missing"] = NOT_YET.get(rid, "every hypothesis")
+            missing.append(rid)
+        elif rid in NOT_YET:
+            r["conjecture_missing"] = NOT_YET[rid]
     for f in failures:
         print("FAIL", f)
 
@@ -333,6 +473,7 @@ def main() -> int:
     })
     wb.add_data("rows", rows_out)
     wb.add_data("counts", counts)
+    wb.add_data("conditional_without_paper_conjecture", missing)
     wb.add_assertion("every_basis_present_and_quoting", computed=str(len(failures)), expected="0",
                      tolerance="0", source="each basis file exists and contains its excerpt")
     wb.save({"q0Anchor": "independent",

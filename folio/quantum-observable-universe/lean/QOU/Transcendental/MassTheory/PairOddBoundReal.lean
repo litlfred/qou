@@ -86,7 +86,9 @@ theorem pair42_odd_fail_explicit (q : ℝ) (hq : 1 < q) {k : ℕ} (he : Even k)
     simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_two q q⁻¹ hqq
   have h3 : t 2 = chi42_3 x := by
     simpa only [htdef, Matrix.traceLinearMap_apply] using pair42_trace_three q q⁻¹ hqq
-  have hcf := closed_form hs hp' ht (by linarith) (by linarith) (by linarith) k
+  have hcf := closed_form hs hp' ht (isUnit_iff_ne_zero.mpr (by linarith))
+    (isUnit_iff_ne_zero.mpr (by linarith)) (isUnit_iff_ne_zero.mpr (by linarith)) k
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hcf
   have hA : oneMode (muR x) (nuR x) t 0 / ((1 - muR x) * (1 - nuR x)) = coefA x := by
     simp only [oneMode, coefA, h1, h2, h3]
   have hB : muMode (nuR x) t 0 / ((muR x - 1) * (muR x - nuR x)) = coefB x := by
@@ -95,7 +97,7 @@ theorem pair42_odd_fail_explicit (q : ℝ) (hq : 1 < q) {k : ℕ} (he : Even k)
     simp only [nuMode, coefC, h1, h2, h3]
   rw [hA, hB, hC] at hcf
   have hd : chi42_3 x - (1 + nuR x) * chi42_2 x + nuR x * chi42_1 x < 0 :=
-    pair42_muMode_neg_of_nonneg hx (Real.sqrt_nonneg _) rfl
+    pair42_muMode_neg_of_nonneg hx (Real.sqrt_nonneg _) (by simp only [nuR]; ring)
   have hden : 0 < (muR x - 1) * (muR x - nuR x) :=
     mul_pos_of_neg_of_neg (by linarith) (by linarith)
   have hb : coefB x < 0 := div_neg_of_neg_of_pos hd hden
