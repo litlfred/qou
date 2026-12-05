@@ -176,8 +176,9 @@ theorem expCut_add (x y : ℚ) :
     mul_le_mul (k1.trans hn₁.le) (by linarith) hy0 (by positivity)
   have e2 : expRate x 0 * expRate y (m / 2) ≤ C * (ε / (2 * C)) :=
     mul_le_mul (by linarith) (k2.trans hn₂.le) r2 hC.le
-  have e3 : ε / (2 * C) * C = ε / 2 := by field_simp
-  have e4 : C * (ε / (2 * C)) = ε / 2 := by field_simp
+  have e3 : ε / (2 * C) * C = ε / 2 := by
+    rw [div_mul_eq_mul_div, mul_div_mul_right ε 2 hC.ne']
+  have e4 : C * (ε / (2 * C)) = ε / 2 := by rw [mul_comm, e3]
   linarith
 
 end QOU.Core.ExpCutAdd
