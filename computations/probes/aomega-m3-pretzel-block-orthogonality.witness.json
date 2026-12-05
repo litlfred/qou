@@ -138,5 +138,7 @@
    },
    "lean": "QOU.Nuclear.PretzelLevelTwoOrthogonality.orthogonalityWindow_det"
   }
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "evaluates at fixed q = 0.15, 0.27 test points, not the substrate anchor"
 }
