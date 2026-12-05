@@ -2184,6 +2184,7 @@ import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.OrderTwentyFourSubgroupsArePointStabilisers
 import QOU.StandardModel.ComplexVolumeSignPlacement
 import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
