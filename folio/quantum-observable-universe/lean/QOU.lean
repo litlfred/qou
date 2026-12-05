@@ -2882,6 +2882,10 @@ import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
 import QOU.Transcendental.MassTheory.BlochDefectCalculusInstance
+import QOU.Transcendental.MathlibExt.Polylog.Basic
+import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
+import QOU.Transcendental.MathlibExt.Polylog.BernoulliJet
+import QOU.Transcendental.Core.PolylogLocatedCut
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.CouplerChartCancellation
