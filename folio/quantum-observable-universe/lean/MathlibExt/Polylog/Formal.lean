@@ -5,7 +5,6 @@ import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Algebra.Polynomial.Reverse
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # Formal polylogarithms: the algebraic half
@@ -468,8 +467,7 @@ theorem euler_Li_succ (s : ℕ) : euler R (Li R (s + 1)) = Li R s := by
   · rw [← map_natCast (algebraMap ℚ R), ← map_mul]
     congr 1
     have : (n : ℚ) ≠ 0 := by exact_mod_cast hn
-    field_simp
-    ring
+    rw [pow_succ, mul_inv, mul_left_comm, mul_inv_cancel₀ this, mul_one]
 
 /-- `θ^m Li_{s+m} = Li_s`. -/
 theorem euler_iterate_Li (s m : ℕ) : (⇑(euler R))^[m] (Li R (s + m)) = Li R s := by
@@ -496,7 +494,7 @@ theorem one_sub_X_mul_mk_succ_coeff_Li_one :
     congr 1
     have : ((n + 1 : ℕ) : ℚ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
     push_cast at this ⊢
-    field_simp
+    rw [pow_one, mul_inv_cancel₀ this]
   rw [this, mul_comm, mk_one_mul_one_sub_eq_one]
 
 end Li
@@ -634,8 +632,9 @@ theorem natCast_pow_mul_sum_Li_rescale_of_orth {N : ℕ} (hN : N ≠ 0) {ζ : R}
       have h1 : (N : ℚ) ≠ 0 := by exact_mod_cast hN
       have h2 : (k : ℚ) ≠ 0 := by exact_mod_cast hk
       push_cast
-      field_simp
-      ring
+      have h3 : (N : ℚ) ^ s ≠ 0 := pow_ne_zero _ h1
+      rw [mul_pow, mul_inv, mul_left_comm, ← mul_assoc ((N : ℚ) ^ s), mul_inv_cancel₀ h3,
+        one_mul]
   · simp
 
 /-- **Distribution relation for `Li_s`.** For a primitive `N`-th root of unity `ζ` in a domain
