@@ -118,10 +118,118 @@ general k (not formalised).**
 
 So no ladder exists to put a tail bound on. Nothing was wired.
 
+## General n: the length class lives exactly to `E₂` (2026-12-05)
+
+**Claim.** Let `(W, S)` be any Coxeter system and `H` its Iwahori–Hecke algebra over a ring with `2`
+invertible, with basis `T_w`, `T_s² = h T_s + 1`. Let `L(T_w) = ℓ(w) T_w` and let `B(T_w) = Σ_{v ⋖ w} T_v`
+be the sum over Bruhat lower covers. Then `2L − hB` lies in `Z₂` of the length-filtered Hochschild spectral
+sequence. So `d₁[L] = 0`. With `lengthClass_dies_any_n` (Lean, every `n`), `L` lives exactly to `E₂` whenever
+`[2]_q ≠ 0`.
+
+**Proof.**
+1. Write the product as `μ = μ₀ + μ₁ + μ₂ + …` by weight `ℓ(x) + ℓ(y) − ℓ(v)`. Then `μ₀` is the
+   nil-Coxeter product. Associativity at weight 1 makes `μ₁` a Hochschild 2-cocycle of `NC`. Put
+   `μ₁ = h N`.
+2. Since `(dL)(x, y) = Σ_v (ℓx + ℓy − ℓv) μ(x, y)_v`, the weight-1 part of `dL` is `μ₁ = hN`. The
+   weight-0 part of `d(2L − hB)` is `2 d_NC L = 0`. Its weight-1 part is `h (2N − d_NC B)`. So the claim
+   is `2N = d_NC B`.
+3. Both sides are normalised `NC` 2-cocycles. The cocycle identity gives
+   `f(x, s z) = f(xs, z) − x f(s, z) + f(x, s) z` when `ℓ(sz) = ℓ(z) + 1`. By induction on the length of
+   the second argument, a normalised 2-cocycle is determined by its values `f(x, s)`, `s ∈ S`. It is
+   therefore enough to check `2N(x, s) = (d_NC B)(x, s) = T_x − B(x·s) + B(x)·T_s` (in `NC`).
+4. Case `xs < x`. Here `T_x T_s = h T_x + T_{xs}`, so `N(x, s) = T_x`, and `x·s = 0` in `NC`. Also
+   `B(x)·T_s = Σ T_{vs}` over covers `v ⋖ x` with `vs > v`. By the lifting property (Björner–Brenti,
+   *Combinatorics of Coxeter Groups*, Prop. 2.2.7), such a `v` has `vs ≤ x` and `ℓ(vs) = ℓ(x)`, so
+   `vs = x`. That forces `v = xs`, a single cover. Hence `d_NC B (x, s) = T_x + T_x = 2 N(x, s)`.
+5. Case `xs > x`. Here `N(x, s) = 0` and `B(x·s) = T_x + Σ_{u ⋖ xs, u ≠ x} T_u`. By the lifting property
+   and the Z-property (same Prop.), `u ↦ us` is a bijection from the covers `u ≠ x` of `xs` onto the covers
+   `v ⋖ x` with `vs > v`. Hence `B(x)·T_s = Σ_{u ⋖ xs, u ≠ x} T_u` and `d_NC B (x, s) = 0`.
+
+Check: `computations/probes/gb_spectral_sequence_length_class_lift_probe.py` verifies `2N(x, s) =
+d_NC B (x, s)` for every `x ∈ S_n`, `n ≤ 7`. The full statement `2L − hB ∈ Z₂` is proved in Lean for
+`n = 3` (`witL`) and `n = 4` (`lenClass_survivesTo_E2`), and was checked earlier for `n = 2, 5`. The
+general-`n` proof above is on paper only. It is not in Lean, because Mathlib has neither Bruhat order nor
+Hecke algebras. A web search (2026-12-05) for "B/2 trivialises the first-order term of the Hecke product over the
+nil-Coxeter algebra" found no statement of it. The nearest hits treat other deformations: Shepler–Witherspoon,
+Hochschild cohomology of graded Hecke algebras (arXiv:math/0603231), and Khare on generalized nil-Coxeter
+algebras (arXiv:1601.08231).
+
+## Higher rows at `n = 3` (2026-12-05, computation mod `2⁶¹ − 1` at a random `h`, not Lean)
+
+`computations/probes/gb_spectral_sequence_higher_rows_probe.py`:
+
+| row `k` | `HH^k(NC₃)` by weight | differentials out of row `k` |
+|---|---|---|
+| 1 | `0: 1`, `−2: 1` | `d₂` (rank 1), `d₄` (rank 1) (Lean) |
+| 2 | `2: 2` | none: both classes are hit from row 1 (Lean) |
+| 3 | `2: 3` | `d₂` (rank 2), `d₄` (rank 1) |
+| 4 | `2: 1`, `4: 2`, `6: 1` | the weight-4 and weight-6 classes are the targets from row 3; the weight-2 class must support a differential into row 5 |
+
+Rows 1→2 and 3→4 show the same `d₂`, `d₄` pattern.
+
+## `n = 6`, degree-one row (2026-12-05, computation mod `2⁶¹ − 1` at random `h`, not Lean)
+
+`computations/probes/gb_spectral_sequence_presentation_probe.py` records a 1-cochain by its values on the
+generators `T_s` and takes `d c` as the Leibniz defect on the Coxeter relations. It reproduces the
+bar-complex pages for `n = 3, 4, 5` exactly. At `n = 6` the run takes about 7 minutes.
+
+- `E₁^{*,1}` at `n = 6` has weights `−14: 3`, `−13: 4`, `−12: 2`, `−10: 2`, `−9: 1`, `−8: 2`, `0: 1`.
+- The differentials are:
+  - `d₂` kills `L`, all three weight-`−14` classes, three of the weight-`−13` classes, the two weight-`−8`
+    classes, the weight-`−9` class, and one weight-`−10` class.
+  - `d₄` kills the other weight-`−10` class.
+  - `d₆` kills the last weight-`−13` class.
+  - `d₁₄` kills one weight-`−12` class.
+- The other weight-`−12` class lies in every `Z_r`. It is a target, not a source. `centre(NC₆)` has
+  dimension `12 = p(6) + 1`, with lengths `0, 8, 9, 10, 12, 13³, 14³, 15`. For `n ≤ 5`, `centre(NC_n)` has
+  dimension `p(n)`. One length-14 central element supports `d₂` into row one and hits that class. So
+  `E_∞^{0} = p(6)` and `E_∞^{1} = 0`, as the abutment requires.
+- **New for `n = 6`:** the first differential out of row 0 is `d₂`, from the length-14 central element.
+- The longest differential out of row one, for `n = 2, …, 6`, is `d₂, d₄, d₆, d₁₀, d₁₄`, that is
+  `2 × (1, 2, 3, 5, 7)`. This is an observation only. `n = 7` (5040 basis elements) is beyond this solver.
+
 ## What remains open
 
-- `n ≥ 5` pages. Also the `d_{2(n−1)}` pattern, which is a guess from `n = 2, 3, 4`.
-- A Lean formalisation of the `n = 3, 4` forcing.
+- `n ≥ 5` pages. **Update (2026-12-05):** the `d_{2(n−1)}` guess is false. The degree-one row at `n = 5`
+  (`computations/probes/gb_spectral_sequence_degree_one_row_probe.py`, exact mod two primes at two random
+  `h`) has `E₁^{*,1}` of weights `−9:2, −8:1, −7:1, −6:2, 0:1`, with `d₂` (rank 6 in total), `d₄` (rank 1, weight `−9`)
+  and `d₁₀` (rank 1, weight `−8`). The last nonzero differential out of degree 1 is `d₂, d₄, d₆, d₁₀` for
+  `n = 2, 3, 4, 5`; every differential seen is even. The same probe recomputes `n = 4` directly (no forcing
+  argument): weights `−5:2` (`d₂`), `−4:1` (`d₆`), `0:1` (`d₂`). The centre of `NC_n` has dimension `p(n)` for
+  `n ≤ 5`, so no differential leaves degree 0. **Special q**
+  (`gb_spectral_sequence_degree_one_row_special_q_probe.py`): the class carrying the last differential
+  (`n = 4`: weight `−4`, `d₆`; `n = 5`: weight `−8`, `d₁₀`) survives to `E_∞` (past a cap of 10 or 12 pages) exactly
+  at the test points `[k]_q = 0`, `2 ≤ k ≤ n`, where `H_n(q)` is not semisimple. It dies by its generic
+  differential at `[5]_q = 0` for `n = 4` and at a primitive 12th root of unity. At `q = ±1` the pages differ
+  (`n = 5`: it dies by `d₄`). For `n = 3` this is the Lean obstruction `2[2]_q²[3]_q`. Conjecture (not proved):
+  the obstruction polynomial of the last differential vanishes exactly where `∏_{k ≤ n} [k]_q = 0`.
+  Open: `n = 6`, a reason for the long-lived class, row 5 at `n = 3`, and a Lean form of the general-`n` lift.
+- ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
+  `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
+  It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
+  `δ ∈ Z₄ \ Z₅` with obstruction `2(h² + 3)(h² + 4) = 2[3]_q[2]_q²`, and that neither class is a boundary.
+  New: at `[3]_q = 0` the class `δ` survives to `E₅`. `lengthClass_dies_any_n` proves that `d₂` kills the length
+  class for every `n`. Certificates: `computations/probes/gb_spectral_sequence_h3_lean_certificates.py`.
+  `n = 4` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH4.lean`, theorem
+  `h4_degree_one_row_dies_by_E7` (no sorry; ~12 min lean-direct build, mostly the 24×24×24 table). It proves that `L`
+  and the weight-`−5` pair `δ₁, δ₂` do not survive to `E₃`, and that `ε` (weight `−4`) does not survive to `E₇`, with
+  obstruction `h¹⁸ (h² + 2)(h² + 3)(h² + 4)⁵`; none is a boundary. That these four classes span `E₁^{*,1}` and that
+  they survive to `E₂`, `E₆` are exact computations (`gb_spectral_sequence_h4_lean_certificates.py`,
+  `gb_spectral_sequence_degree_one_row_probe.py`), not Lean.
+  Survival half for `n = 4` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH4Survival.lean`, theorem
+  `h4_degree_one_row_pages`. `2L` and `2(a₀δ₁ + a₁δ₂)` lie in `Z₂` and `2ε` lies in `Z₆`. With the half above,
+  the nonzero differentials out of the degree-one row are exactly `d₂` (rank 3) and `d₆` (rank 1). The proof is by
+  reflection: integer polynomials are coefficient lists, the `H₄` table is matched entry by entry to the one in
+  `LengthSpectralSequenceH4`, and all `24³` entries of `d c` are checked in the kernel (`decide +kernel`).
+  Witnesses: `computations/probes/gb_spectral_sequence_h4_survival_witnesses.py` (page-by-page solve over `ℚ[h]`,
+  denominator 2).
+  Degree-two row at `n = 3` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH3Degree2.lean`, theorem
+  `h3_degree_two_row`. `HH²(NC₃)` is 2-dimensional, all in weight 2 (`Z² = 33`, `B² = 31`). It is spanned by the
+  weight-2 cochains of `d₂(2L)` and `d₄δ`: modulo coboundaries `6·tgtL = 3(h²+4)P + h²Q` and `3·tgtD = (h²+3)Q`,
+  with determinant `(h²+3)(h²+4)/6 = [3]_q[2]_q²/6`. So `E₅^{*,2} = E_∞^{*,2} = 0`, and no class of the degree-two
+  row supports a differential. Certificates: `computations/probes/gb_spectral_sequence_h3_degree_two_row_probe.py`.
+  The same probe computes `HH³(NC₃) = 3`, all in weight 2. Those classes cannot be hit from degree 2, so each must
+  support a differential into degree 4 (computation, not Lean).
 - `E₁^{*,2}` at `n = 4` over `ℚ` is exact only through the forcing argument. A direct rational rank was
   not computed.
 - Kerov coherence for all `k` in Lean (the Young graph with hook lengths).
