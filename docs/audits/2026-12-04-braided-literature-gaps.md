@@ -39,6 +39,17 @@ simple column `b'` (Coste–Gannon, Ng–Schauenburg, Dong–Lin–Ng, for this 
 * **The colour weights do not depend on the sign**, so the mass-tower colour slot (N13/N16) is
   sign-free.
 
+## The time bit χ is a relative orientation (Derived, `HeckeTemperleyLieb/ConventionDMirror.lean`)
+
+For `a = q − q⁻¹` and the convention-D parameter `z = q³/(q²+1)`, the mirror data `(−a, z − a)` of
+`MarkovTraceSymmetries.mirror_law` are exactly the convention-D data at `q⁻¹` (`zD_inv`). So
+`conventionD_mirror`: a convention-D trace at `q` on the mirror of a word equals one at `q⁻¹` on the
+word. No convention-D trace observable sees χ alone; only χ times the orientation of the words is
+seen. The words are oriented by N5 (positive lepton ladder) and the pin chooses `q₀ > 1`, so χ is
+the relative orientation of those two existing choices. C acts on coefficients and fixes real `q₀`;
+every trace observable at real `q₀` lies in `ℚ(q₀)` and is fixed by it, so C is seen only by data
+that carry `i` (Stokes phases, chirality `γ = ι e₁e₂`, Bring's complex structure). Reading for C.
+
 ## Linkages to the open unknowns (Reading unless marked)
 
 | Unknown | Link |
