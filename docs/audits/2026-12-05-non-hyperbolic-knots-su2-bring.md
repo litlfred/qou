@@ -240,3 +240,23 @@ Calibration passed: the reading-3 trace test on `V^m` passes exactly for m = 3 a
 - **Scope (a) only.** The family is alternating 3-braids with exponents 1 to 3 and at most three blocks. It excludes non-alternating 3-braids (5₂ type), Δ²-twisted words, and braids on more than 3 strands (the nuclear words have 3A strands). The empty strict result says nothing outside the family.
 - **Not derived, not wired.** No mass, binding or decay number is attached. Whether any candidate is a dynamics, mass or β-decay operator needs a ruled γγ nuclear word (`qou-ales`). Selecting among the 14 by any measured value would be selection against the target.
 - **Next step offered:** extend to 4-strand words with the H₄ reading-3 test, which is where the nuclear words live.
+
+---
+
+# Part V. Four strands, non-alternating and Δ²-twisted 3-braids (coordinator go-ahead 2026-12-05 20:30Z)
+
+Sections 19 and 20 are PREREGISTRATION, written before the probe in section 21 was run. Scope (a). Nothing wired.
+
+## 19. Families, filters, calibration
+
+**Family A (3 strands, widened).** Words `σ₁^{e₁} σ₂^{f₁} … σ₁^{e_k} σ₂^{f_k}` with each exponent in {±1, ±2, ±3} (signs free, so non-alternating words enter), k = 1, 2, times `Δ^{2m}`, `Δ² = (σ₁σ₂)³`, m ∈ {−2,…,2}. Filters as in §15 (F-a, F-b, F-c, F-d writhe 0, F-e, F-f).
+
+**Family B (4 strands).** All freely reduced words of length 8 in σ₁, σ₂, σ₃ and inverses that use all three generators, with a closure that is one component and writhe 0. Length 8 gives at most 8 crossings before simplification, so a knot found here with more than 8 crossings is not expected. Stated limit: longer words are not covered.
+
+**Reading 3 on four strands.** Convention D sets the Ocneanu weight of every shape with three or more rows to zero (`ocneanuWeight_conventionD_eq_zero_of_three_rows`), so on H₄ the live blocks are (4), (3,1), (2,2). The test is χ_λ(w) ≥ 0 on each of them (assuming y_λ > 0 on those shapes). The blocks are built in Young's seminormal form with eigenvalues q and −q⁻¹: diagonal entry a(ρ) = (q − q⁻¹)/(1 − q^{−2ρ}) for axial distance ρ, off-diagonal entries (1, a(ρ)a(−ρ)+1). The (4) block sends σ_i to q, so its character is q^writhe = 1 at writhe 0. q₀ is the proton pin and only fixes signs. Survivors are re-evaluated at 60 digits with mpmath.
+
+**Calibration (must pass or section 21 is void).** (i) Braid and Hecke relations hold for the seminormal matrices. (ii) Restriction: for words in σ₁, σ₂ only, χ_(3,1) = χ_(3) + χ_(2,1) and χ_(2,2) = χ_(2,1) (the H₃ character of the 2-dimensional block). (iii) The 3-strand H₃ test reproduces {3, 6} on V^m.
+
+**Trial count.** Family A: at most 2·36² = ... enumerated exactly and printed. Family B: all words of length 8, printed. Exact genus by knot Floer homology, 25 retriangulations per distinct hyperbolic knot.
+
+**Scope of any negative:** (a). **No empirical input:** q₀ enters only sign tests.
