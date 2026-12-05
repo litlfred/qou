@@ -325,4 +325,39 @@ theorem np_pos_of_positive_betaMinus (u : Kˣ) (hu : 1 < (u : K)) (hu2 : 20 * (u
 
 end Ordered
 
+
+/-! ## The classical (`q = 1`) value of the decay reading, and what can move it
+
+At `q = 1` every γγ element is the identity (the photon weights vanish and `V³ ↦ (s₁s₂)³ = 1`),
+so the weight-space trace is `dim W_p = 3`, whatever the element. With isotypic block weights
+`c₃` (on `χ_(3)`, value `1` at `q = 1`) and `c₂₁` (on `χ_(2,1)`, value `2`), the slope of the
+`n − p` functional at `q = 1` is `(K-jump 2)·(c₃ + 2c₂₁)/[2]³|₁`, and in a unit
+`m_e/((q − 1)g)` the classical value is that divided by `g(1)`. C1 is `c₃ = c₂₁ = 1`, which gives
+`2·3/8 = 3/4` at `g(1) = 1` (`qbeta_classical_value` of PR #11668). Stated without division. -/
+
+/-- Classical numerator of the `n − p` decay functional: `[2]³|₁ · g(1) · value = 2(c₃ + 2c₂₁)`
+(with `[2]³|₁ = 8`). -/
+def classicalNum {R : Type*} [CommRing R] (c₃ c₂₁ : R) : R := 2 * (c₃ + 2 * c₂₁)
+
+/-- C1 (`c₃ = c₂₁ = 1`): numerator `6`, i.e. value `6/8 = 3/4` at `g(1) = 1`. -/
+theorem classicalNum_C1 {R : Type*} [CommRing R] : classicalNum (1 : R) 1 = 6 := by
+  norm_num [classicalNum]
+
+/-- **Projector-type block weights cannot raise the classical value.** For `c ≤ 1` on each block
+(an isotypic projection, e.g. nucleon-only `c₃ = 0`), the numerator is at most C1's `6`. So the
+classical gap (a factor `> 1`) is not in C1's block weights, nor in the element (C2: every γγ
+element is `1` at `q = 1`). With the count and `[2]³` fixed (PR #11668), only the unit residue
+`g(1)` or the reading step is left. -/
+theorem classicalNum_le_C1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c₃ c₂₁ : K} (h3 : c₃ ≤ 1) (h21 : c₂₁ ≤ 1) : classicalNum c₃ c₂₁ ≤ 6 := by
+  unfold classicalNum
+  linarith
+
+/-- **The labelled-mass reading and D1 differ by one `m_e`.** If the functional is `m_n − m_p`
+with classical value `v` (`8v = 6`, C1), then `Q_β = v − 1` (in `m_e`) satisfies `8(v − 1) = −2`,
+i.e. `Q_β = −1/4`: the free neutron would be stable. D1 reads the same `v` as `Q_β` itself. -/
+theorem massReading_qbeta_classical {R : Type*} [CommRing R] {v : R} (hv : 8 * v = 6) :
+    8 * (v - 1) = -2 := by
+  linear_combination hv
+
 end QOU.Nuclear.NPSplittingSign
