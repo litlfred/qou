@@ -750,12 +750,19 @@ def sparse_word_gt_fixed(F, lam, word, B=256):
     |entry - exact entry at q0| (absolute, not scaled). About 8-25x faster than the mpf engine at A = 5 and
     more accurate (B = 256 bits ~ 77 digits). Nothing about the input is approximated except q0's own cut."""
     rows = gt_basis(lam)
-    dim = len(rows)
     one = 1 << B
+    state = ([{j: one} for j in range(len(rows))], mp.mpf(0), mp.mpf(1))
+    for letter in word:
+        state = _apply_letter_fixed(F, lam, rows, state, letter, B)
+    return state[0], state[1]
+
+
+def _apply_letter_fixed(F, lam, rows, state, letter, B):
+    """One letter of sparse_word_gt_fixed: state = (columns, err, mag) -> new state (inputs untouched)."""
+    K, err, mag = state
+    dim = len(rows)
     ulp = mp.ldexp(1, -B)
-    K = [{j: one} for j in range(dim)]
-    err, mag = mp.mpf(0), mp.mpf(1)
-    for c, d, g in word:
+    for c, d, g in [letter]:
         key = (F.name, lam, g)
         if key not in _GTC:
             _GTC[key] = gt_generator_columns(F, lam, g, rows)
@@ -783,19 +790,55 @@ def sparse_word_gt_fixed(F, lam, word, B=256):
         # each new entry: <= 2 coefficient roundings (ulp/2 each, times |old| <= mag) + one floor (ulp)
         err = cmax * err + 2 * mag * ulp + ulp
         mag = mag * cmax
-    return K, err
+    return K, err, mag
+
+
+def prefix_word_diagonals_fixed_many(F, lam, P_cols, words, B=256):
+    """prefix_word_diagonal_fixed for a batch of words (each a list of corpus letters) on one lambda, sharing
+    work on common prefixes: words are run in sorted order and the partial products of the longest common
+    prefix with the previous word are reused (a stack, so memory is one word deep). Returns a list of
+    (dg, err) in the input order. Same numbers as calling prefix_word_diagonal_fixed word by word."""
+    rows = gt_basis(lam)
+    one = 1 << B
+    base = ([{j: one} for j in range(len(rows))], mp.mpf(0), mp.mpf(1))
+    order = sorted(range(len(words)), key=lambda i: [tuple(map(str, lt)) for lt in words[i]])
+    out = [None] * len(words)
+    stack, prev = [base], []
+    for i in order:
+        w = words[i]
+        k = 0
+        while k < min(len(prev), len(w)) and prev[k] == w[k]:
+            k += 1
+        del stack[k + 1:]
+        for lt in w[k:]:
+            stack.append(_apply_letter_fixed(F, lam, rows, stack[-1], lt, B))
+        prev = w
+        out[i] = _diag_from_fixed(P_cols, stack[-1][0], stack[-1][1], B)
+    return out
 
 
 def prefix_word_diagonal_fixed(F, lam, P_cols, word, B=256):
     """Diagonal of x K on S^lambda (GT basis): dg[T] = sum_j x[T, j] K[j, T], with K from the fixed-point engine.
     P_cols = prefix_columns_from_blocks(...)[1]. Returns (dg as mpf, err bound on each dg[T])."""
     Kc, errK = sparse_word_gt_fixed(F, lam, word, B)
-    rowabs = [mp.mpf(0)] * len(P_cols)
-    Pf = []
-    for j, col in enumerate(P_cols):
-        Pf.append({T: _to_fixed(v, B) for T, v in col.items()})
-        for T, v in col.items():
-            rowabs[T] += abs(v)
+    return _diag_from_fixed(P_cols, Kc, errK, B)
+
+
+_PF: dict = {}
+
+
+def _diag_from_fixed(P_cols, Kc, errK, B):
+    key = (id(P_cols), B)
+    if key not in _PF or _PF[key][0] is not P_cols:
+        rowabs = [mp.mpf(0)] * len(P_cols)
+        Pf = []
+        for j, col in enumerate(P_cols):
+            Pf.append({T: _to_fixed(v, B) for T, v in col.items()})
+            for T, v in col.items():
+                rowabs[T] += abs(v)
+        _PF.clear()
+        _PF[key] = (P_cols, Pf, rowabs)
+    _, Pf, rowabs = _PF[key]
     dg, err = [], mp.mpf(0)
     for T in range(len(P_cols)):
         acc = 0

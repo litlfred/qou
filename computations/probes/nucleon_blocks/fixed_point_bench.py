@@ -6,6 +6,8 @@ time in mpmath scalar arithmetic. sparse_word_gt_fixed does the same sparse prod
 2^B, with an a-priori error bound. Checks:
   FX1  every lambda: |dg_fixed - dg_mpf| <= err_bound + mpf tolerance  (A = 4 and A = 5 bond words)
   FX2  error bound below the reading-3 tolerance 10^-(dps-12)
+  FX3  A = 5 batch of 12 words sharing a core: prefix_word_diagonals_fixed_many gives the same integers as
+       word-by-word calls; reports the batch time per word over all lambda
 Reports the per-word speedup over all two-row lambda. Nothing fitted; AME not read.
 """
 from __future__ import annotations
@@ -55,6 +57,32 @@ def run(A):
             "max_diff": mp.nstr(worst, 3), "fixed_err_bound": mp.nstr(bound, 3)}, worst, bound, F
 
 
+def batch5():
+    import itertools
+    A, N = 5, 15
+    F = nb.field("q0")
+    pw = [nb.letters(F, V(0) * 3)] * A
+    core = [1, 4, 2, 5, 5, 7, 8, 10]
+    words = [core + list(e) for e in itertools.product((10, 11, 12), repeat=3)][:12]
+    Ks = [nb.letters(F, [lt for s in w for lt in V(s)]) for w in words]
+    t_one = t_many = 0.0
+    same = True
+    for lam in two_row(N):
+        lam2 = (tuple(lam) + (0,))[:2]
+        blk, P = nb.prefix_columns_from_blocks(F, lam2, A, pw)
+        for g in range(N - 1):
+            nb._GTC.setdefault((F.name, lam2, g), nb.gt_generator_columns(F, lam2, g))
+        t = time.time()
+        one = [nb.prefix_word_diagonal_fixed(F, lam2, P, K) for K in Ks]
+        t_one += time.time() - t
+        t = time.time()
+        many = nb.prefix_word_diagonals_fixed_many(F, lam2, P, Ks)
+        t_many += time.time() - t
+        same &= all(a[0] == b[0] for a, b in zip(one, many))
+    return {"A": 5, "words": len(words), "single_per_word_s": round(t_one / len(words), 2),
+            "batch_per_word_s": round(t_many / len(words), 2), "FX3": same}
+
+
 def main():
     out, ok = [], True
     for A in (4, 5):
@@ -65,6 +93,10 @@ def main():
         ok &= fx1 and fx2
         print(json.dumps(r), flush=True)
         out.append(r)
+    r = batch5()
+    ok &= r["FX3"]
+    print(json.dumps(r), flush=True)
+    out.append(r)
     (HERE / "fixed-point-bench.witness.json").write_text(json.dumps(
         {"producer": "computations/probes/nucleon_blocks/fixed_point_bench.py", "B_bits": 256, "runs": out,
          "all_pass": ok}, indent=1) + "\n")
