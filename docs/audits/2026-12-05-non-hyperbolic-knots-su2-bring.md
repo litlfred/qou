@@ -260,3 +260,21 @@ Sections 19 and 20 are PREREGISTRATION, written before the probe in section 21 w
 **Trial count.** Family A: at most 2·36² = ... enumerated exactly and printed. Family B: all words of length 8, printed. Exact genus by knot Floer homology, 25 retriangulations per distinct hyperbolic knot.
 
 **Scope of any negative:** (a). **No empirical input:** q₀ enters only sign tests.
+
+## 20. Amendment made after the first run (stated, not hidden)
+
+The first run of Family B at length 8 with writhe 0 returned zero words. The reason is a parity fact I should have seen before preregistering: a 4-cycle permutation is odd, so a 4-strand closure that is a knot needs an odd number of crossings, and writhe has the parity of the crossing count. **Writhe 0 (F-d) is impossible for a 4-strand knot.** I changed Family B to writhe ±1 and length 9 (the smallest odd length that can reach genus-4 candidates with room), words with all three generators, one component. This is a post-hoc change to the family and is labelled as such. The reading-3 filter and calibration were not changed.
+
+## 21. Results (probe `hyperbolic_candidates_h4_probe.py`, helper `h4_seminormal.py`, output `hyperbolic-candidates-h4.json`)
+
+Calibration passed: Braid and Hecke relations hold for the (3,1), (2,2), (2,1) seminormal matrices; the restriction identities hold to 9e-16 on 200 random words; the H₃ test reproduces {3, 6}.
+
+- **Family A** (3 strands, signs free, Δ^{2m}, m = −2…2): 6660 words, 180 of them writhe-0 knots, **0 pass reading 3**. The best trace of the 2-dimensional block is −0.269 and the worst −1.762.
+- **Family B** (4 strands, length 9, writhe ±1, three generators, knot): 466,916 words, **0 pass reading 3**. The (3,1) trace has maximum −0.482 and minimum −1.941; it is negative on every word. The (2,2) block alone is non-negative on about half the words (2614 of the first 5000).
+- No survivor means no hyperbolic knot candidate from either family passes; the output file lists none.
+
+## 22. Answer and limits
+
+- **Why it fails everywhere (structural reading, not a proof).** At q = 1 the Hecke character reduces to the permutation character, and for a knot closure the permutation is a single n-cycle; the character of the (n−1,1) block on an n-cycle is −1. The proton-pin q₀ = 1.1099… is close enough to 1 that the deformation does not turn −1 positive in any of the 467,096 words tested (the maxima above stay between −0.27 and −0.48). This matches the earlier result that the H₃ passes only for V³ and V⁶, whose permutations are trivial (three-component links, the Borromean case), not knots.
+- **Consequence for the question.** Reading 3 as implemented on the (n−1,1) block cannot select a *knot* in these families. Passing needs a link whose permutation has no long cycle. So hyperbolic *knots* from the braid relations are not selected by reading 3; the list of 14 in section 17 is selected only by structural filters, and any knot role in the dynamics has to come from some other rule (for instance the γγ pair construction, `qou-ales`).
+- **Scope (a).** Length 9 on 4 strands and signed exponents up to 3 on 3 strands only. Longer words, 5 or more strands and the (2,2)-only reading are not excluded. Nothing is wired, and no measured value was used.
