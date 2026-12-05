@@ -499,4 +499,84 @@ theorem tower_K_nodal (n : ℕ) :
 
 end KWeights
 
+/-! ### Casimir values -/
+
+/-- `cas(m) = q^{m+1} + q^{−(m+1)}` for integer `m`; `cas(−1) = 2`. -/
+def casZ (q : Rˣ) (m : ℤ) : R := qp q (m + 1) + qp q (-(m + 1))
+
+theorem casZ_neg_one : casZ q (-1) = (2 : R) := by
+  simp [casZ]; norm_num
+
+theorem casZ_sub_isUnit (hg : Generic q) {a b : ℤ} (h1 : a ≠ b) (h2 : a + b + 2 ≠ 0) :
+    IsUnit (casZ q a - casZ q b) := by
+  have e1 : qp q (b + 1) * qp q (a - b) = qp q (a + 1) := by rw [← qp_add]; congr 1; ring
+  have e2 : qp q (b + 1) * qp q (-(a + b + 2)) = qp q (-(a + 1)) := by
+    rw [← qp_add]; congr 1; ring
+  have e3 : qp q (b + 1) * qp q (a - b) * qp q (-(a + b + 2)) = qp q (-(b + 1)) := by
+    rw [← qp_add, ← qp_add]; congr 1; ring
+  have e : casZ q a - casZ q b =
+      qp q (b + 1) * (qp q (a - b) - 1) * (-(qp q (-(a + b + 2)) - 1)) := by
+    rw [casZ, casZ]; linear_combination -e1 - e2 + e3
+  rw [e]
+  exact ((qp_isUnit q _).mul (hg _ (sub_ne_zero.mpr h1))).mul
+    (hg _ (by intro h; apply h2; linarith)).neg
+
+theorem casPts_eq (n : ℕ) (k : Fin (n / 2 + 1)) :
+    casPts q n k = casZ q ((n : ℤ) - 2 * (k : ℕ)) := by
+  have hk := k.2
+  rw [casPts, cas, casZ]
+  have : ((n - 2 * (k : ℕ) : ℕ) : ℤ) = (n : ℤ) - 2 * (k : ℕ) := by
+    have : 2 * (k : ℕ) ≤ n := by omega
+    push_cast [this]; ring
+  rw [this]
+
+theorem casPts_sub_isUnit (hg : Generic q) (n : ℕ) (i j : Fin (n / 2 + 1)) (hij : i ≠ j) :
+    IsUnit (casPts q n i - casPts q n j) := by
+  rw [casPts_eq, casPts_eq]
+  have hi := i.2; have hj := j.2
+  refine casZ_sub_isUnit hg ?_ ?_
+  · intro h; apply hij; ext; omega
+  · omega
+
+/-! ### Removing the spurious root -/
+
+section Kill
+
+open Polynomial
+
+/-- **Removing the root `2`.** If `(C − 2)·∏(C − v_i)` kills the Casimir, the `v_i` and `2` have unit
+differences, and nothing has Casimir `2`, then `∏(C − v_i)` already kills it. -/
+theorem nodal_of_nodal_mul_two (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q) (N k : ℕ)
+    (hE : ρ.E ^ k = 0) (hF : ρ.F ^ k = 0)
+    (hK : aeval ρ.K (Lagrange.nodal Finset.univ (wPts q N)) = 0) {m : ℕ} (v : Fin m → R)
+    (hd : ∀ i j, i ≠ j → IsUnit (v i - v j)) (h2 : ∀ i, IsUnit ((2 : R) - v i))
+    (hP : aeval ρ.cas ((X - C 2) * Lagrange.nodal Finset.univ v) = 0) :
+    aeval ρ.cas (Lagrange.nodal Finset.univ v) = 0 := by
+  set v' : Fin (m + 1) → R := Fin.cons 2 v
+  have hnod' : Lagrange.nodal Finset.univ v' = (X - C 2) * Lagrange.nodal Finset.univ v := by
+    unfold Lagrange.nodal; rw [Fin.prod_univ_succ]; rfl
+  have hd' : ∀ i j, i ≠ j → IsUnit (v' i - v' j) := by
+    intro i j hij
+    cases i using Fin.cases with
+    | zero =>
+      cases j using Fin.cases with
+      | zero => exact absurd rfl hij
+      | succ j => exact h2 j
+    | succ i =>
+      cases j using Fin.cases with
+      | zero => show IsUnit (v i - 2); rw [← neg_sub]; exact (h2 i).neg
+      | succ j => exact hd i j (fun h => hij (by rw [h]))
+  rw [← hnod'] at hP
+  have hc := (lagIdem_complete ρ.cas v' hd' hP).complete
+  rw [← mul_one (aeval ρ.cas _), ← hc, Finset.mul_sum, Fin.sum_univ_succ,
+    aeval_mul_lagIdem _ _ hP, Finset.sum_eq_zero (fun i _ => by
+      rw [aeval_mul_lagIdem _ _ hP]
+      show eval (v i) _ • _ = 0
+      rw [Lagrange.eval_nodal_at_node (Finset.mem_univ i), zero_smul])]
+  have h0 : lagIdem ρ.cas v' 0 = 0 :=
+    ρ.cas_two_eq_zero hEF hg N k hE hF hK _ (mul_lagIdem ρ.cas v' hP 0)
+  rw [h0, smul_zero, add_zero]
+
+end Kill
+
 end QOU.Nuclear.JimboEveryN
