@@ -34,7 +34,7 @@ import QOU.Transcendental.MathlibExt.BorelResummation
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open scoped Nat
 open MeasureTheory Set
@@ -170,4 +170,4 @@ theorem borelSum_eq_tsum (a : ℕ → ℝ) (z : ℝ)
   rw [hpush, integral_tsum hmeas hfin]
   exact tsum_congr (laplace_borel_term a z)
 
-end QOU.Mathlib.Borel
+end Borel
