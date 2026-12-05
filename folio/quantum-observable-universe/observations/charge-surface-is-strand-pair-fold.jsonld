@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-charge-surface-is-strand-pair-fold",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:charge-surface-is-strand-pair-fold",
+  "kind": "conjecture",
+  "title": "The nuclear charge surface is the strand-pair Yukawa fold",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-coulomb-cell-fibre-steps"
+  ],
+  "tags": [
+    "nuclear-radius",
+    "coulomb"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ChargeSurfaceStrandPairFold.ChargeSurfaceIsStrandPairFold",
+  "text": "charge-surface-is-strand-pair-fold.md",
+  "provenance": "authored"
+}

@@ -142,6 +142,7 @@ export default chapter({
         "linear-spectral-measure",
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
+        "charge-surface-is-strand-pair-fold",
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "decay-energy-scale",

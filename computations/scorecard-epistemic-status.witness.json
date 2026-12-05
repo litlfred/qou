@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:56:08.514180+00:00",
-  "commitSha": "7337a13bee2dffd11ab2912caf7d4355b8063242",
+  "computedAt": "2026-12-05T10:43:26.420597+00:00",
+  "commitSha": "acb274d2db40c2aba157092b8b4f0696478199bd",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "052cfd0641cf",
-  "scriptCommitSha": "584d6aa3a52a9916a46a3882af5e5fdbc258c93c",
+  "scriptHash": "9290947fe489",
+  "scriptCommitSha": "3c80f79b6126caf61f8a1ac4c70146dbc4aeff7b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -29,7 +29,6 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
@@ -538,6 +537,22 @@
           }
         ]
       },
+      "mirror_coulomb_strand_pair_fold": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/ChargeSurfaceStrandPairFold.lean",
+        "basis_excerpt": "class ChargeSurfaceIsStrandPairFold",
+        "gloss": "conditional on ChargeSurfaceIsStrandPairFold (charge surface = unit Yukawa of the strand-pair bond range; no instance) and on CrossingStrandBondRangeHypothesis; no anchor; not derived",
+        "conjectures": [
+          {
+            "label": "conj:charge-surface-is-strand-pair-fold",
+            "md": "folio/quantum-observable-universe/observations/charge-surface-is-strand-pair-fold.md",
+            "lean_ref": "qou:QOU.Nuclear.ChargeSurfaceStrandPairFold.ChargeSurfaceIsStrandPairFold",
+            "title": "The nuclear charge surface is the strand-pair Yukawa fold"
+          }
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -970,7 +985,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 33,
+      "Conditional": 34,
       "Unclassified": 7
     },
     "conditional_without_paper_conjecture": []

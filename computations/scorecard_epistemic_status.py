@@ -212,6 +212,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "class CellFibreSteps",
                                  "conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
                                  "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
+    # 2026-12-05 owner card 10:41Z ("Add a Lean class, then wire"), bean qou-fcct, PR #11829:
+    # FCC core folded with the unit Yukawa of the strand-pair bond range lambda_bar_pi/2, exact
+    # Coulomb energy, no anchor; c(3) = 1.2423 vs q0^2 (+0.83 %, unexplained). Reading, not derived.
+    "mirror_coulomb_strand_pair_fold": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/ChargeSurfaceStrandPairFold.lean",
+                                        "class ChargeSurfaceIsStrandPairFold",
+                                        "conditional on ChargeSurfaceIsStrandPairFold (charge surface = unit Yukawa of the strand-pair "
+                                        "bond range; no instance) and on CrossingStrandBondRangeHypothesis; no anchor; not derived"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -359,6 +366,7 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_strand_pair_fold": ["conj:charge-surface-is-strand-pair-fold"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],

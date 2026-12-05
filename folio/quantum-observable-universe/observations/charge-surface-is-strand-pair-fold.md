@@ -1,0 +1,5 @@
+**Conjecture (strand-pair charge surface).** The charge density of a nucleus is its packed core folded with a unit Yukawa kernel whose range is that of a bond carried by one strand pair, half the one-strand range $\bar\lambda_\pi$.
+
+The Yukawa shape is the standard folded-density form of the finite-range droplet model \cite{moller1995}. Under the conjecture the surface second moment is $\tfrac32\bar\lambda_\pi^2$ and the rms-equivalent radius is $Q^2 = R_0^2 + \tfrac52\bar\lambda_\pi^2$ for every nucleus; both are proved. With no anchor, the exact Coulomb energy of this density gives the three-nucleon Coulomb cell within one percent of the [Coulomb-cell](coulomb-cell-fibre-steps.md) value $q_0^2$. Nothing explains that agreement: the fold contains no $q$. That the charge surface has the bond's range and the Yukawa shape is not derived.
+
+Lean: class `ChargeSurfaceIsStrandPairFold` and theorems `two_mul_surface_moment`, `eqRadiusSq_fold`, `eqRadiusSq_fold_sub_core`, `surface_moment_pos` in [`ChargeSurfaceStrandPairFold.lean`](../lean/QOU/Nuclear/ChargeSurfaceStrandPairFold.lean).

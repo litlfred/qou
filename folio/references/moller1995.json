@@ -1,0 +1,18 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "moller1995",
+  "type": "article-journal",
+  "title": "Nuclear Ground-State Masses and Deformations",
+  "author": [
+    {"family": "Möller", "given": "P."},
+    {"family": "Nix", "given": "J. R."},
+    {"family": "Myers", "given": "W. D."},
+    {"family": "Swiatecki", "given": "W. J."}
+  ],
+  "container-title": "Atomic Data and Nuclear Data Tables",
+  "volume": 59,
+  "issue": 2,
+  "page": "185-381",
+  "issued": {"date-parts": [[1995]]},
+  "DOI": "10.1006/adnd.1995.1002"
+}
