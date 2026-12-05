@@ -1221,17 +1221,20 @@ def _mk_over_mpi_at(qq: mpf) -> mpf:
     Strong core [3]_q·[4]_q: Lean `qou:QOU.BraidKnot.meson_qCG_3x4`. EM factor is
     the FULL sinh-channel series (the (3q²−1)/(2q²) truncation was removed
     2026-08-22 as a data-selected stopping point). α_em is DERIVED at the same q
-    by `meson_em_sinh_closed_form.alpha_em_inv_derived` (CS tower, conditional on
-    the Witten-κ Gram class). Previously this was inline in main(); lifted out
-    unchanged (2026-11-21) so the two-term block evaluates the identical form at
-    the covariant two-term q₀ pin.
+    by `_alpha_em_inv_form_b_at` (the Form B cubic, the one-loop truncation of
+    the Form C conjecture, owner card 2026-12-04 16:53Z). The legacy Witten CS
+    tower is a retired labelled backup and does not reach this row. Previously
+    this was inline in main(); lifted out unchanged (2026-11-21) so the
+    two-term block evaluates the identical form at the covariant two-term q₀ pin.
+
+    Sensitivity (2026-12-04, docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md):
+    replacing Form B by Form C here moves m_K/m_π by −3.5e-5 ppb, so the row's
+    +51.43 ppb comes from the (3,4) pair and the EM addend, not from α_em.
     """
-    # CLASS-A acknowledged anchor: pending Witten-κ Gram-determinant sorry.
     # α_em is DERIVED, not copied. The consumer once held the literal
     # mpf("137.035944") -- the MUON-anchor evaluation from before the
     # 2026-05-28 proton re-pin, and a TRUNCATED CS tower besides (65.0 ppb off
     # at the proton pin; effect on m_K/m_pi 0.0066 ppb).
-    from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
     _hbar_q = 1 - 1 / qq
     _hbar_factor = 1 + mp.log(1 + _hbar_q)  # sinh-channel, FULL series
     _qcg_strong = (qq ** 2 + 1 + qq ** -2) * (
@@ -1255,9 +1258,11 @@ def _alpha_em_inv_form_b_at(qq: mpf) -> mpf:
     h2 = (qq - 1 / qq) ** 2
     T = qq * _qb(9) * _qb(10) + mpf(8) / (12 * mp.pi)
     H = _qb(2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # perturbative branch of 1/a = T + aH(1 - h^2 a), not the root nearest 1/137
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 
@@ -1788,16 +1793,15 @@ def main() -> dict:
     #   ONLY order below the limit — a non-monotonic dip. Every further
     #   term walks away from the data. A stopping point that beats the
     #   series it approximates was chosen against the data.
-    # - α_em from prop:em-coupling-projection (q·[9]_q·[10]_q, CS-corrected
-    #   to 137.035944, 399 ppb off CODATA)
+    # - α_em from the Form B cubic `_alpha_em_inv_form_b_at` (one-loop
+    #   truncation of the Form C conjecture, owner card 2026-12-04 16:53Z;
+    #   the Witten CS tower and the Seifert arm are retired labelled backups).
+    #   Form C instead of Form B moves this row by −3.5e-5 ppb.
     #
-    # CLASS-A acknowledged anchor (AGENTS.md §3b-cond): the α_em literal
-    # `137.035944` is the CS-corrected ansatz from em-coupling-chern-simons.lean,
-    # which still carries an open `sorry` on the Witten κ Gram-determinant
-    # value (see prop:em-coupling-chern-simons). The m_K/m_π closure is
-    # therefore "derived conditional on `class WittenKappaGramDeterminant`".
-    # When that class is closed, this literal should be re-derived from the
-    # witness. Tracked by docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md.
+    # Conditional on conj:alpha-em-two-loop-bloch-schwinger through α_em; the
+    # (3,4) pair and the EM addend are Selected (qou-mk34, qou-mkem). Both the
+    # α_em tree q[9][10] and the core [3][4] are P_N = [N]_q[N+1]_q
+    # (QOU.EightfoldWay.ParabolicPairFamily), at N = 9 and N = 3.
     #
     # Closes m_K²/m_π² to +0.047 ppm; sqrt → m_K/m_π to ≈0.024 ppm.
     # Both terms framework-derived; no fitted integers (the (q₀⁵−q₀⁻⁵)(9/5)²
@@ -1807,7 +1811,7 @@ def main() -> dict:
     q0 = mpf(Q_50_DIGIT_STR)
     # The closed form is evaluated by `_mk_over_mpi_at(q)` (module level) so the
     # two-term block below can evaluate it at the covariant two-term pin with the
-    # identical expression. The α_em input there is `alpha_em_inv_derived(q)`,
+    # identical expression. The α_em input there is `_alpha_em_inv_form_b_at(q)`,
     # DERIVED at the same q, never a literal (history in that function's docstring).
     mk_pred = _mk_over_mpi_at(q0)
     rows.append(_row_for(
@@ -1817,10 +1821,11 @@ def main() -> dict:
         "FULL series: the two-term truncation (3q²−1)/(2q²) was removed "
         "2026-08-22 as a data-selected stopping point (owner directive "
         "2026-08-09), costing 23.45 → 51.48 ppb — still inside the "
-        "263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is a "
-        "CLASS-A acknowledged anchor (CS ansatz conditional on the open "
-        "Witten-κ sorry) and the (3,4) pair is scan-selected — see "
-        "docs/audits/2026-08-22-mK-mpi-l2-red-team.md",
+        "263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is the "
+        "Form B cubic (one-loop truncation of the Form C conjecture; "
+        "Form C would move the row by −3.5e-5 ppb), and the (3,4) pair and "
+        "the EM addend are scan-selected — see "
+        "docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md",
     ))
 
     # ── Two-Term Borromean V³ QED Diagnostics (m_mu, Q_beta, m_n, Delta_pn) ──

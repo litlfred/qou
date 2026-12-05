@@ -108,7 +108,11 @@ def kaonPlus : Meson := ⟨true, upQuark, strangeQuark.anti, rfl, rfl⟩
 def kaonMinus : Meson := ⟨false, strangeQuark, upQuark.anti, rfl, rfl⟩
 
 theorem pionPlus_word : pionPlus.word = pionPlusWord := rfl
-theorem pionMinus_word : pionMinus.word = antiparticle pionPlus.word := rfl
+/-- In this encoding the `π⁻` word is the time reversal of the `π⁺` word. Under Route A (owner
+card 2026-12-05) the antiparticle keeps the word and dualises the strand weights, so `π⁻` should be
+`σ₀²` with dual weights; moving `Meson.positive` off the crossing sign is a follow-up (audit
+`docs/audits/2026-12-05-route-a-positron-mirror-sweep.md`, item 5). -/
+theorem pionMinus_word : pionMinus.word = crossingReversal pionPlus.word := rfl
 
 /-- The kaon and the pion have the same word; they differ in the antiquark's generation. -/
 theorem kaon_pion_same_word :

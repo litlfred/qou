@@ -72,7 +72,7 @@ theorem s_channel_expanded {S : ℝ → ℝ} [ch : SDeformedVolumeChannel S]
 /-- **T5 at substrate: S = A_ω · κ · (ln²q₀ − ϑ²).** For a channel whose
 deformation map `u` has `Re(u(q₀)) = ln q₀` (`hRe` — an ASSUMPTION on the
 channel, not a proved fact; see the module docstring) and `Im(u(q₀)) = ϑ` (the
-open angular deformation), the S-leak becomes the explicit two-parameter
+open angular deformation), the S-leak becomes explicit two-parameter
 formula.
 
 This is the **derive-then-check target**: everything except A_ω and ϑ_K is

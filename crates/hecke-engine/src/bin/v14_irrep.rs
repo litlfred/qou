@@ -22,11 +22,15 @@ use rayon::prelude::*;
 // ════════════════════════════════════════════════════════════════
 
 const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
-const M_E_MEV: f64 = 0.51099895000;
+use std::sync::LazyLock;
+
+/// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
+static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
+/// From the KG ([`qou_constants::codata::M_E_MEV`], default CODATA edition), issue #11247.
+static M_E_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV));
 
 fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
+    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
     1.0 / (1.0 - hbar_q)
 }
 
@@ -599,7 +603,7 @@ fn main() {
                     a, b, dim, lambda_min, dme, elapsed);
             }
 
-            let q_pred = total_dme.abs() * M_E_MEV;
+            let q_pred = total_dme.abs() * *M_E_MEV;
             eprintln!("  {} → Q = {:.4} MeV (Σ Δme = {:+.6e})", knot_name, q_pred, total_dme);
 
             // JSON line
@@ -642,7 +646,7 @@ fn main() {
             eprintln!("  λ=({},{}): dim={:>6}, Δtr={:>+.6e}, {:.1}s", a, b, dim, sum_dme, elapsed);
         }
 
-        let q_pred = total_dtr.abs() * M_E_MEV;
+        let q_pred = total_dtr.abs() * *M_E_MEV;
         let elapsed_total = t_total.elapsed().as_secs_f64();
         eprintln!("\n  Σ Δtr = {:+.10e}", total_dtr);
         eprintln!("  Q = |Σ Δtr| × m_e = {:.4} MeV", q_pred);
@@ -713,7 +717,7 @@ fn main() {
     results.sort_by_key(|r| r.1); // sort by b (second part of partition)
 
     let total_dtr: f64 = results.iter().map(|r| r.5).sum();
-    let q_pred = total_dtr.abs() * M_E_MEV;
+    let q_pred = total_dtr.abs() * *M_E_MEV;
     let elapsed_total = t_total.elapsed().as_secs_f64();
 
     eprintln!("\n  Σ Δtr = {:+.10e}", total_dtr);
@@ -729,5 +733,5 @@ fn main() {
             a, b, dim, tr_p, tr_d, dtr, t);
     }
     println!("],\"total_dtr\":{:.10e},\"q_mev\":{:.6},\"q0\":{:.15},\"m_e_mev\":{},\"elapsed_s\":{:.3}}}",
-        total_dtr, q_pred, q0, M_E_MEV, elapsed_total);
+        total_dtr, q_pred, q0, *M_E_MEV, elapsed_total);
 }

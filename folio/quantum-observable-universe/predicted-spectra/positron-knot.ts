@@ -8,8 +8,9 @@ export default definition({
   lean: { ref: "qou:QOU.Archimedean.Positron",
     validation: "not_checked",
   },
-  uses: ["rem:chirality-trefoil-electron-positron"],
+  uses: ["rem:chirality-trefoil-electron-positron", "def:antiparticle", "def:up-quark"],
   authorNotes: [
+    { kind: "status", date: "2026-12-05", body: "Owner card answer 08:41Z 2026-12-05 (msg via thread 'Close and group the N1–N29 items'), verbatim \"Route A: weights flip\": the antiparticle is the dual-weight map (T3 ↦ −T3, word unchanged); crossing reversal is time reversal. Record: docs/audits/2026-12-05-borromean-vs-positive-quark-crossings.md." },
     {
       kind: "note",
       date: "2026-11-21",

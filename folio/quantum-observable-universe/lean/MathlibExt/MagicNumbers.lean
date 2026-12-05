@@ -16,14 +16,14 @@ Gemini review of PR #501:
   - content/.../algebraic-substrate/magic-numbers-bring.lean
 
 Each of those files now imports this module and references
-`QOU.Common.magicSet` rather than redefining its own
+`MagicNumbers.magicSet` rather than redefining its own
 `magicSet : Finset ℕ`.
 
 Ref: PR #501 review — gemini-code-assist[bot] flagged the
 cross-file duplication on commit 0e86a151 / 57eae509.
 -/
 
-namespace QOU.Common
+namespace MagicNumbers
 
 /-- The seven observed nuclear magic numbers
     `{2, 8, 20, 28, 50, 82, 126}`. -/
@@ -32,4 +32,4 @@ def magicSet : Finset ℕ := {2, 8, 20, 28, 50, 82, 126}
 /-- Membership-as-Prop wrapper, useful as a class precondition. -/
 def Saturated (n : ℕ) : Prop := n ∈ magicSet
 
-end QOU.Common
+end MagicNumbers

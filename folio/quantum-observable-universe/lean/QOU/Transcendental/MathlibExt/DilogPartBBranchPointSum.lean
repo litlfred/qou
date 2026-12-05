@@ -19,11 +19,14 @@ Riemann sum — is scoped in bean `qou-jplv` and not yet discharged here.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 `wp1_riemann_bound` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBBranchPointSum
+open _root_.DilogPartAConvergence _root_.DilogReflection
 
-open QOU.QPochhammer intervalIntegral MeasureTheory Filter Topology
+open _root_.QPochhammer intervalIntegral MeasureTheory Filter Topology
 
 /-- **V3 brick 1 — the interior target integral.**  For `0 < x ≤ c < 1`,
     `∫_x^c −log(1−t)/t = Li₂(c) − Li₂(x)`.  Since `−log(1−t)/t` is the derivative
@@ -324,4 +327,4 @@ theorem wp1_riemann_bound {x q : ℝ} (hx0 : 0 < x) (hq1 : 1 < q) (n : ℕ)
   rw [error_up_eq n (ne_of_gt (pow_pos hq0 n))] at hhi
   exact ⟨hlo, hhi⟩
 
-end QOU.Archimedean
+end DilogPartBBranchPointSum

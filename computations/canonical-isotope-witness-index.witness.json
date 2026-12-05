@@ -1,15 +1,15 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T22:41:41.389181+00:00",
-  "commitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-05T09:12:40.151271+00:00",
+  "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "canonical-isotope-witness-index",
   "scriptFile": "canonical_isotope_witness.py",
   "scriptHash": "2be5e09cdfec",
-  "scriptCommitSha": "df1c5da8eba2677de8d781223327ed64c27b7725",
+  "scriptCommitSha": "37f9c34373c723682a77e099b0533c3ab652adef",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -17,15 +17,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [

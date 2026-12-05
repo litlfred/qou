@@ -70,7 +70,7 @@ theorem symmetric_mirror_forces (c Q t : K) (hc : c * Q = Q * Q - 1)
   linear_combination -this
 
 /-- The trivial character `σ_i ↦ q` of the qou Hecke algebra. -/
-noncomputable def trivChar (q : K) (n : ℕ) : IwahoriHecke K q n →ₐ[K] K :=
+def trivChar (q : K) (n : ℕ) : IwahoriHecke K q n →ₐ[K] K :=
   RingQuot.liftAlgHom K ⟨FreeAlgebra.lift K (fun _ => q), by
     intro a b h
     induction h with

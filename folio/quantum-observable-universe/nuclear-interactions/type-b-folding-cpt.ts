@@ -28,7 +28,7 @@ export default conjecture({
     {
       kind: "note",
       date: "2026-11-15",
-      body: "Scope at fixed q (owner decision D-H5 = D, relayed 2026-11-15; bean qou-hlx7). Lean, `QOU/QuarkState/HelicityCommonSource.lean`: Klein four-group `flip_flip`, `swap_swap`, `flip_neg`, `flip_swap`, `neg_hecke`; profiles `flip_Pp`, `swap_Pp`, `neg_Pp`, `positron_ne_electron`, `swap_electron`, `neg_electron`; non-linearity `no_linear_flip`, `no_linear_neg`. That q -> 1/q has no field automorphism of the reals behind it is a standard fact, not formalised. The conjecture's kind is unchanged.",
+      body: "Scope at fixed q (owner decision D-H5 = D, relayed 2026-11-15; bean qou-hlx7). Lean, `QOU/QuarkState/HelicityCommonSource.lean`: Klein four-group `flip_flip`, `swap_swap`, `flip_neg`, `flip_swap`, `neg_hecke`; profiles `flip_Pp`, `swap_Pp`, `neg_Pp`, `electronTimeReversed_ne_electron` (named `positron_ne_electron` until 2026-12-05), `swap_electron`, `neg_electron`; non-linearity `no_linear_flip`, `no_linear_neg`. That q -> 1/q has no field automorphism of the reals behind it is a standard fact, not formalised. The conjecture's kind is unchanged.",
     },
   ],
   tags: [

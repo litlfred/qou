@@ -12,11 +12,17 @@ neighbourhood", and `d = fderiv ℝ`. The complex structure `J` is precompositio
 rotation by `i`, which is the Reeb operator `reebM_i` of the Bring cone restricted to the plane
 `span(1, i)` (`reebRot_ofComplex`); `dz̄` is complex conjugation, the restriction of the real
 structures `realStr (orthW c d)` (`realStr_ofComplex`).
+
+Archimedean step: T1 `inClass_smooth_of_fiveTerm` (T1: analyticity in a continuous variable,
+here regularity of a continuous five-term solution; the rest of the file is meant to be restated
+on cuts).
 -/
 
 open Complex Filter Topology
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open QOU.Tetraplectic
 
@@ -240,7 +246,7 @@ theorem inClass_smooth_of_fiveTerm {φ : ℂ → ℝ} (hφ : ContinuousOn φ {0,
     DolbeaultStructure.InClass smoothDolbeault φ := by
   have hd := contDiffOn_of_fiveTerm hφ hs.inv h5
   intro z h0 h1
-  exact ⟨{0, 1}ᶜ, isOpen_U, mem_U'.2 ⟨h0, h1⟩, ofRealCLM.contDiff.comp_contDiffOn hd⟩
+  exact ⟨{0, 1}ᶜ, isOpen_U, mem_compl_zero_one.2 ⟨h0, h1⟩, ofRealCLM.contDiff.comp_contDiffOn hd⟩
 
 /-- **Bloch–Suslin rigidity, from the abstract theorem.** Continuous solutions are smooth
 (Proposition R), so `eq_mul_of_fiveTermS` for `smoothDolbeault` applies. -/

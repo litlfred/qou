@@ -6,7 +6,7 @@
     "counts": {
       "advisory-cast": 19,
       "marked-cast": 1,
-      "benign": 15
+      "benign": 16
     },
     "defects": [],
     "rows": [
@@ -171,6 +171,14 @@
         "fix": null
       },
       {
+        "file": "computations/probes/cluster_point_group_coulomb/cluster_point_group_coulomb_probe.py",
+        "line": 207,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "BALL = (mp.mpf(3) / 5) ** mp.mpf(1.5)",
+        "fix": "mpf(\"1.5\")"
+      },
+      {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
         "line": 90,
         "class": "benign",
@@ -294,10 +302,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "commitSha": "d7ca4c0874824e8bd41e3f45af586d0efc831050",
   "engine": "python",
-  "computedAt": "2026-12-03T19:21:34.521048+00:00",
+  "computedAt": "2026-12-04T09:27:43.475004+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

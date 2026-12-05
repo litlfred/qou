@@ -1,5 +1,6 @@
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import QOU.Core.BranchIntegerPinningAlgebra
 
 /-!
 # Pinning a branch integer by the base point
@@ -100,72 +101,13 @@ against the hypothesis the mathematics actually supplies.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `eq_zero_of_continuousOn_of_exp_eq_one`
 -/
 
 namespace QOU.Archimedean
 
 open Set
-
-/-- Two integer multiples of `c ≠ 0` never differ by exactly `c/2`.
-
-This is the entire arithmetic content of "a continuous function into `c·ℤ` cannot
-move": the midpoint the intermediate value theorem hands back is not available. -/
-theorem intMul_ne_intMul_add_half {c : ℝ} (hc : c ≠ 0) (k m : ℤ) :
-    c * (k : ℝ) ≠ c * (m : ℝ) + c / 2 := by
-  intro h
-  have key : c * (2 * (k : ℝ) - 2 * (m : ℝ) - 1) = 0 := by linear_combination 2 * h
-  have h0 : 2 * (k : ℝ) - 2 * (m : ℝ) - 1 = 0 := (mul_eq_zero.mp key).resolve_left hc
-  have hz : (2 * k - 2 * m - 1 : ℤ) = 0 := by exact_mod_cast h0
-  omega
-
-/-- **A continuous real function valued in `c·ℤ` is constant**, for `c > 0`.
-
-Stated with the base point on the left so that the conclusion pins the *value*,
-not merely the constancy — that distinction is what the refuted 5₂ argument
-collapsed. -/
-theorem eq_of_continuousOn_intMul {f : ℝ → ℝ} {a b c x : ℝ}
-    (hc : 0 < c) (hx : x ∈ Icc a b)
-    (hcont : ContinuousOn f (Icc a b))
-    (hval : ∀ y ∈ Icc a b, ∃ n : ℤ, f y = c * (n : ℝ)) :
-    f x = f a := by
-  obtain ⟨hax, hxb⟩ := hx
-  have hsub : Icc a x ⊆ Icc a b := Icc_subset_Icc le_rfl hxb
-  have hcont' : ContinuousOn f (Icc a x) := hcont.mono hsub
-  obtain ⟨m, hm⟩ := hval a (hsub ⟨le_rfl, hax⟩)
-  obtain ⟨n, hn⟩ := hval x (hsub ⟨hax, le_rfl⟩)
-  by_contra hne
-  have hne' : f a ≠ f x := fun h => hne h.symm
-  rcases lt_or_gt_of_ne hne' with hlt | hgt
-  · -- `f a < f x`, so `m + 1 ≤ n`, and `c·m + c/2` sits strictly inside
-    have hmn : m < n := by
-      have hR : (m : ℝ) < (n : ℝ) := by
-        have h' : c * (m : ℝ) < c * (n : ℝ) := by rw [← hm, ← hn]; exact hlt
-        exact lt_of_mul_lt_mul_left h' hc.le
-      exact_mod_cast hR
-    have hstep : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hmn
-    have hmul : c * ((m : ℝ) + 1) ≤ c * (n : ℝ) := mul_le_mul_of_nonneg_left hstep hc.le
-    have hv : c * (m : ℝ) + c / 2 ∈ Icc (f a) (f x) := by
-      constructor
-      · rw [hm]; linarith
-      · rw [hn]; nlinarith
-    obtain ⟨t, ht, hft⟩ := intermediate_value_Icc hax hcont' hv
-    obtain ⟨k, hk⟩ := hval t (hsub ht)
-    exact intMul_ne_intMul_add_half (ne_of_gt hc) k m (hk.symm.trans hft)
-  · -- `f x < f a`: the same step with the roles of the two endpoints swapped
-    have hnm : n < m := by
-      have hR : (n : ℝ) < (m : ℝ) := by
-        have h' : c * (n : ℝ) < c * (m : ℝ) := by rw [← hm, ← hn]; exact hgt
-        exact lt_of_mul_lt_mul_left h' hc.le
-      exact_mod_cast hR
-    have hstep : (n : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast hnm
-    have hmul : c * ((n : ℝ) + 1) ≤ c * (m : ℝ) := mul_le_mul_of_nonneg_left hstep hc.le
-    have hv : c * (n : ℝ) + c / 2 ∈ Icc (f x) (f a) := by
-      constructor
-      · rw [hn]; linarith
-      · rw [hm]; nlinarith
-    obtain ⟨t, ht, hft⟩ := intermediate_value_Icc' hax hcont' hv
-    obtain ⟨k, hk⟩ := hval t (hsub ht)
-    exact intMul_ne_intMul_add_half (ne_of_gt hc) k n (hk.symm.trans hft)
 
 /-- **The branch integer is pinned by the base point.**
 
@@ -183,6 +125,54 @@ theorem eq_zero_of_continuousOn_of_exp_eq_one {F : ℝ → ℂ} {a b x : ℝ}
     (hx : x ∈ Icc a b) (hcont : ContinuousOn F (Icc a b))
     (hexp : ∀ y ∈ Icc a b, Complex.exp (F y) = 1) (h0 : F a = 0) :
     F x = 0 := by
+  /- **A continuous real function valued in `c·ℤ` is constant**, for `c > 0`.
+
+  Stated with the base point on the left so that the conclusion pins the *value*,
+  not merely the constancy — that distinction is what the refuted 5₂ argument
+  collapsed. -/
+  have eq_of_continuousOn_intMul {f : ℝ → ℝ} {a b c x : ℝ}
+      (hc : 0 < c) (hx : x ∈ Icc a b)
+      (hcont : ContinuousOn f (Icc a b))
+      (hval : ∀ y ∈ Icc a b, ∃ n : ℤ, f y = c * (n : ℝ)) :
+      f x = f a := by
+    obtain ⟨hax, hxb⟩ := hx
+    have hsub : Icc a x ⊆ Icc a b := Icc_subset_Icc le_rfl hxb
+    have hcont' : ContinuousOn f (Icc a x) := hcont.mono hsub
+    obtain ⟨m, hm⟩ := hval a (hsub ⟨le_rfl, hax⟩)
+    obtain ⟨n, hn⟩ := hval x (hsub ⟨hax, le_rfl⟩)
+    by_contra hne
+    have hne' : f a ≠ f x := fun h => hne h.symm
+    rcases lt_or_gt_of_ne hne' with hlt | hgt
+    · -- `f a < f x`, so `m + 1 ≤ n`, and `c·m + c/2` sits strictly inside
+      have hmn : m < n := by
+        have hR : (m : ℝ) < (n : ℝ) := by
+          have h' : c * (m : ℝ) < c * (n : ℝ) := by rw [← hm, ← hn]; exact hlt
+          exact lt_of_mul_lt_mul_left h' hc.le
+        exact_mod_cast hR
+      have hstep : (m : ℝ) + 1 ≤ (n : ℝ) := by exact_mod_cast hmn
+      have hmul : c * ((m : ℝ) + 1) ≤ c * (n : ℝ) := mul_le_mul_of_nonneg_left hstep hc.le
+      have hv : c * (m : ℝ) + c / 2 ∈ Icc (f a) (f x) := by
+        constructor
+        · rw [hm]; linarith
+        · rw [hn]; nlinarith
+      obtain ⟨t, ht, hft⟩ := intermediate_value_Icc hax hcont' hv
+      obtain ⟨k, hk⟩ := hval t (hsub ht)
+      exact intMul_ne_intMul_add_half (ne_of_gt hc) k m (hk.symm.trans hft)
+    · -- `f x < f a`: the same step with the roles of the two endpoints swapped
+      have hnm : n < m := by
+        have hR : (n : ℝ) < (m : ℝ) := by
+          have h' : c * (n : ℝ) < c * (m : ℝ) := by rw [← hm, ← hn]; exact hgt
+          exact lt_of_mul_lt_mul_left h' hc.le
+        exact_mod_cast hR
+      have hstep : (n : ℝ) + 1 ≤ (m : ℝ) := by exact_mod_cast hnm
+      have hmul : c * ((n : ℝ) + 1) ≤ c * (m : ℝ) := mul_le_mul_of_nonneg_left hstep hc.le
+      have hv : c * (n : ℝ) + c / 2 ∈ Icc (f x) (f a) := by
+        constructor
+        · rw [hn]; linarith
+        · rw [hm]; nlinarith
+      obtain ⟨t, ht, hft⟩ := intermediate_value_Icc' hax hcont' hv
+      obtain ⟨k, hk⟩ := hval t (hsub ht)
+      exact intMul_ne_intMul_add_half (ne_of_gt hc) k n (hk.symm.trans hft)
   -- `exp z = 1` puts `z` on the imaginary axis at a multiple of `2π`
   have hre : ∀ y ∈ Icc a b, (F y).re = 0 := by
     intro y hy

@@ -53,6 +53,9 @@ bare container is the default here.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -126,7 +129,7 @@ def main() -> int:
     # Calibrate against a value the corpus proves elsewhere, before trusting
     # anything this probe says. Vol(4_1) = 2*Cl_2(pi/3), the muon anchor.
     fig8 = snappy.Manifold("4_1").volume()
-    if abs(float(fig8) - 2.0298832128) > 1e-6:
+    if abs(float(fig8) - _NI.VOL_4_1_10DP) > 1e-6:
         print(f"ABORT — SnapPy fig-8 sanity failed: {fig8}")
         return 1
     print(f"SnapPy calibrated: Vol(4_1) = {fig8} (corpus: 2.0298832128)\n")

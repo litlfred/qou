@@ -20,7 +20,7 @@ Relations (`stepTwo_eq_fwd_add_bwd`, `stepTwo_eq_succ_mul_bwd`, `stepFwd_eq_q_mu
 `[n]_q h = qⁿ - q⁻ⁿ`. No value is changed by this module: it only names what is already used.
 -/
 
-namespace QOU.Core.QStep
+namespace QStep
 
 variable {R : Type*} [CommRing R]
 
@@ -63,4 +63,4 @@ theorem qIntSym_mul_stepTwo (q qinv : R) (n : ℕ) :
 theorem qIntSym_two (q qinv : R) : qIntSym q qinv 2 = q + qinv := by
   simp [qIntSym, Finset.sum_range_succ]; ring
 
-end QOU.Core.QStep
+end QStep

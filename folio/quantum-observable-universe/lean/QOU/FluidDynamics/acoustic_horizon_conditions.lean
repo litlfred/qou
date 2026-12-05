@@ -1,7 +1,6 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.FluidDynamics.acoustic_horizon_conditions — acoustic horizon formation
@@ -30,6 +29,10 @@ implication). Synchronised with the chapter sibling
 ## References
 - [leitner2026] §Fluid dynamics / Acoustic horizon conditions,
   prop:acoustic-horizon-conditions
+
+Base ring (§7c): the quantities live in any ordered commutative ring `K`, with every
+denominator cleared (each one is positive); no statement
+needs `ℝ` (the real realisation is behind the cut).
 -/
 
 namespace QOU.FluidDynamics
@@ -38,29 +41,29 @@ namespace QOU.FluidDynamics
     `c_s`, Mach number `ℳ`, surface gravity `κ_H`, Hawking temperature
     `T_H`, the substrate `q`, the brane `ℏ_q`, and the load-bearing
     relations. -/
-class AcousticHorizonContext where
+class AcousticHorizonContext (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   /-- Flow speed `|v|` on `Σ`. -/
-  vAbs : ℝ
+  vAbs : K
   /-- Local sound speed `c_s > 0`. -/
-  cs : ℝ
+  cs : K
   cs_pos : 0 < cs
-  /-- Mach number `ℳ = |v| / c_s`. -/
-  mach : ℝ
-  mach_def : mach = vAbs / cs
+  /-- Mach number `ℳ = |v| / c_s`, stated as `ℳ · c_s = |v|`. -/
+  mach : K
+  mach_def : mach * cs = vAbs
   /-- Gradient `∇(ℳ²)` of the squared Mach number on `Σ`. -/
-  gradMachSq : ℝ
+  gradMachSq : K
   /-- Effective energy density `T₀₀` (energy-condition quantity). -/
-  T00 : ℝ
+  T00 : K
   /-- Surface gravity `κ_H` and Hawking temperature `T_H`. -/
-  kappaH : ℝ
-  TH : ℝ
+  kappaH : K
+  TH : K
   /-- Substrate parameter `q > 1` and brane quantum of action `ℏ_q`. -/
-  q : ℝ
+  q : K
   q_gt_one : 1 < q
-  hbar : ℝ
-  hbar_brane : hbar = (q - 1) / q
+  hbar : K
+  hbar_brane : hbar * q = q - 1
   /-- `π` as an opaque positive constant (no analysis import needed). -/
-  piConst : ℝ
+  piConst : K
   piConst_pos : 0 < piConst
   /-- **Horizon criterion.** On `Σ` the flow is transonic: `|v| = c_s`. -/
   transonic : vAbs = cs
@@ -68,19 +71,26 @@ class AcousticHorizonContext where
   nondegenerate : gradMachSq ≠ 0
   /-- **Energy condition.** The effective energy density is non-negative. -/
   energy_condition : 0 ≤ T00
-  /-- **Hawking temperature.** `T_H = ℏ_q κ_H / (2π c_s)`. -/
-  hawking : TH = hbar * kappaH / (2 * piConst * cs)
+  /-- **Hawking temperature.** `T_H = ℏ_q κ_H / (2π c_s)`, stated as
+      `T_H · 2π c_s = ℏ_q κ_H`. -/
+  hawking : TH * (2 * piConst * cs) = hbar * kappaH
 
 /-- **Acoustic horizon criterion — equivalence** ([`prop:acoustic-horizon-conditions`]).
 
     A horizon forms *exactly* where the Mach number reaches unity:
     `|v| = c_s ⟺ ℳ = 1`. Both directions are proved from the definition
-    `ℳ = |v|/c_s` and `c_s ≠ 0` (`a/c = 1 ↔ a = c`), so the Lean statement
+    `ℳ · c_s = |v|` and `c_s ≠ 0` (cancel `c_s`), so the Lean statement
     matches the md's `⟺` criterion (md item (1)) rather than one direction. -/
 -- Ref: [leitner2026] prop:acoustic-horizon-conditions
-theorem acoustic_horizon_criterion_iff [ctx : AcousticHorizonContext] :
+theorem acoustic_horizon_criterion_iff {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : AcousticHorizonContext K] :
     ctx.vAbs = ctx.cs ↔ ctx.mach = 1 := by
-  rw [ctx.mach_def, div_eq_one_iff_eq (ne_of_gt ctx.cs_pos)]
+  rw [← ctx.mach_def]
+  constructor
+  · intro h
+    have h' : ctx.mach * ctx.cs = 1 * ctx.cs := by rw [one_mul]; exact h
+    exact mul_right_cancel₀ (ne_of_gt ctx.cs_pos) h'
+  · intro h
+    rw [h, one_mul]
 
 /-- **Acoustic horizon criterion** ([`prop:acoustic-horizon-conditions`]).
 
@@ -88,7 +98,7 @@ theorem acoustic_horizon_criterion_iff [ctx : AcousticHorizonContext] :
     Mach number reaches unity; proved from `acoustic_horizon_criterion_iff`
     and `ctx.transonic`. -/
 -- Ref: [leitner2026] prop:acoustic-horizon-conditions
-theorem acoustic_horizon_conditions [ctx : AcousticHorizonContext] :
+theorem acoustic_horizon_conditions {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : AcousticHorizonContext K] :
     ctx.mach = 1 :=
   (acoustic_horizon_criterion_iff).mp ctx.transonic
 
@@ -96,16 +106,16 @@ theorem acoustic_horizon_conditions [ctx : AcousticHorizonContext] :
     **Assumed, not derived here:** bundles `ctx.nondegenerate` and
     `ctx.energy_condition` from `[AcousticHorizonContext]`. -/
 -- Ref: [leitner2026] prop:acoustic-horizon-conditions
-theorem acoustic_horizon_regularity [ctx : AcousticHorizonContext] :
+theorem acoustic_horizon_regularity {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : AcousticHorizonContext K] :
     ctx.gradMachSq ≠ 0 ∧ 0 ≤ ctx.T00 := by
   exact ⟨ctx.nondegenerate, ctx.energy_condition⟩
 
 /-- **Brane Hawking temperature.** Substituting `ℏ_q = (q−1)/q` into
-    `T_H = ℏ_q κ_H / (2π c_s)` gives `T_H = (q−1)/(2π q) · κ_H / c_s`. -/
+    `T_H = ℏ_q κ_H / (2π c_s)` gives `T_H = (q−1)/(2π q) · κ_H / c_s`, stated with
+    the positive denominator cleared: `T_H · 2π q c_s = (q−1) κ_H`. -/
 -- Ref: [leitner2026] prop:acoustic-horizon-conditions
-theorem acoustic_horizon_hawking_temperature [ctx : AcousticHorizonContext] :
-    ctx.TH = (ctx.q - 1) / (2 * ctx.piConst * ctx.q) * ctx.kappaH / ctx.cs := by
-  rw [ctx.hawking, ctx.hbar_brane]
-  field_simp
+theorem acoustic_horizon_hawking_temperature {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [ctx : AcousticHorizonContext K] :
+    ctx.TH * (2 * ctx.piConst * ctx.q * ctx.cs) = (ctx.q - 1) * ctx.kappaH := by
+  linear_combination ctx.q * ctx.hawking + ctx.kappaH * ctx.hbar_brane
 
 end QOU.FluidDynamics
