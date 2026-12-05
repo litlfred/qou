@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T09:48:54.744428+00:00",
-  "commitSha": "2ddeacdc4bb5cf50a5e16155f4521699b4040517",
+  "computedAt": "2026-12-04T18:44:58.360082+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "f1_closed_form_within_stated_remainder",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 2,
   "computation": "mtower-diagnostics",
   "scriptFile": "mtower_diagnostics.py",
   "scriptHash": "2eb1130ce68a",
-  "scriptCommitSha": "5a8b6083455368f49f17ca9ef211628db30fb9a3",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -87,6 +87,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

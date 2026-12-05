@@ -66,7 +66,7 @@ Stirling-Robbins asymptotic assembly for the Kashaev invariant.
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **Robbins, centred.**  `log k! − (k log k − k + ½log k + ½log 2π)` sits
 within `1/(144k²)` of `1/(12k)`.  Both Robbins inequalities are needed: the

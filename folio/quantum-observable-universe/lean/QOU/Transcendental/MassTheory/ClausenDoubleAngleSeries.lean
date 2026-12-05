@@ -29,8 +29,10 @@ Every series involved is absolutely summable (`|term| ≤ 1/(k+1)²`).
 -/
 
 namespace QOU.Archimedean.ClausenDoubleAngleSeries
+open _root_.ClausenFunctionMathlibFiller
 
-open QOU.Archimedean
+open _root_.ClausenFunctionMathlibFiller
+open _root_.ClausenFunctionMathlibFiller
 
 /-- Every sequence `a k / (k+1)²` with `|a k| ≤ 1` is summable. -/
 theorem summable_bounded_div_sq (a : ℕ → ℝ) (ha : ∀ k, |a k| ≤ 1) :

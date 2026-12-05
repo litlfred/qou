@@ -62,7 +62,7 @@ namespace QOU.Transcendental.MassTheory.GrothendieckPeriodDownstreamConjectures
 
 open MotivicPeriodFiltration
 open QOU.Core.GrothendieckPeriod
-open QOU.Archimedean
+open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 open QOU.BraidKnot
 open QOU.AppendixSurreals
 open scoped BigOperators

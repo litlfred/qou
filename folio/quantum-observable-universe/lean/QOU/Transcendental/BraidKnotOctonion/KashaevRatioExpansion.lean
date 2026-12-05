@@ -43,7 +43,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The error bound of `log_kashaevProd_asymptotic`, named. -/
 noncomputable def logKashaevErr (N k : ℕ) : ℝ :=

@@ -23,7 +23,7 @@ polynomials) and `riemannZeta_neg_nat_eq_bernoulli'` (Hurwitz continuation).
 
 namespace QOU.Transcendental.Zeta.IntegerFunctionalEquation
 
-open Complex Nat Real QOU.Infra.ZetaInvolutionParity
+open Complex Nat Real ZetaInvolutionParity
 
 /-- **Trivial zeros from the `q`-involution.** For `m ≥ 1`, `ζ(−2m) = 0`. -/
 theorem riemannZeta_neg_two_mul_of_bar (n : ℕ) :

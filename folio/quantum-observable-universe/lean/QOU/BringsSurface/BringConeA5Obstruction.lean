@@ -31,7 +31,7 @@ No `sorry`, no axiom, no `native_decide`. Generic field (§7c): nothing archimed
 
 namespace QOU.BringsSurface.BringConeA5Obstruction
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [IsDomain R]
 
 /-- A unit quaternion squaring to `1` is `±1` (when `2 ≠ 0`). -/
 theorem unitary_sq_eq_one (h2 : (2 : R) ≠ 0) (u : Quaternion R)
@@ -287,7 +287,7 @@ Proof: each coordinate is at most `4` (Cauchy–Schwarz), and
 `t³ = 2t² + 7t + 4 + (t + 1)²(t - 4)`. -/
 
 section Ordered
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [IsDomain K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem coord_le_four (a b c d e : K) (h1 : a + b + c + d + e = 0)
     (h2 : a^2 + b^2 + c^2 + d^2 + e^2 = 20) : a ≤ 4 := by

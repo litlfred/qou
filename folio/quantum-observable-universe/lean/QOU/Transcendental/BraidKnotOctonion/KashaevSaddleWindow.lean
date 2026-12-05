@@ -32,7 +32,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevWindowAssembly
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real MathlibExt
+open Real _root_.MathlibExt
 
 /-- The Gaussian coefficient at index `k`: `a = −π·cot θ_k / N`. -/
 noncomputable def kashaevGaussCoeff (N k : ℕ) : ℝ :=
