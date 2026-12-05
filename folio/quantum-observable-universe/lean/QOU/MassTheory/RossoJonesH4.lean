@@ -239,20 +239,20 @@ namespace RJ4
 /-- `σᵢ = q − eᵢ` on the 3-dimensional standard module `W_{4,2}` (shape `(3,1)`),
 basis = position of the single cup, `eᵢ` acting by the Temperley–Lieb rules
 `eᵢ bᵢ = [2] bᵢ`, `eᵢ b_{i±1} = bᵢ`. -/
-noncomputable def B1 (q : R) : Matrix (Fin 3) (Fin 3) R := !![-q⁻¹, -1, 0; 0, q, 0; 0, 0, q]
-noncomputable def B2 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; -1, -q⁻¹, -1; 0, 0, q]
-noncomputable def B3 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, q, 0; 0, -1, -q⁻¹]
+def B1 (q : R) : Matrix (Fin 3) (Fin 3) R := !![-q⁻¹, -1, 0; 0, q, 0; 0, 0, q]
+def B2 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; -1, -q⁻¹, -1; 0, 0, q]
+def B3 (q : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, q, 0; 0, -1, -q⁻¹]
 /-- `σᵢ = q − eᵢ` on the 2-dimensional standard module `W_{4,0}` (shape `(2,2)`),
 basis `{(12)(34), (14)(23)}`. -/
-noncomputable def C1 (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, -1; 0, q]
-noncomputable def C2 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; -1, -q⁻¹]
+def C1 (q : R) : Matrix (Fin 2) (Fin 2) R := !![-q⁻¹, -1; 0, q]
+def C2 (q : R) : Matrix (Fin 2) (Fin 2) R := !![q, 0; -1, -q⁻¹]
 
 /-- The model algebra `R × M₃(R) × M₂(R)` (trivial ⊕ `W_{4,2}` ⊕ `W_{4,0}`). -/
 abbrev M (R : Type*) [Field R] := R × Matrix (Fin 3) (Fin 3) R × Matrix (Fin 2) (Fin 2) R
 
-noncomputable def S1 (q : R) : M R := (q, B1 q, C1 q)
-noncomputable def S2 (q : R) : M R := (q, B2 q, C2 q)
-noncomputable def S3 (q : R) : M R := (q, B3 q, C1 q)
+def S1 (q : R) : M R := (q, B1 q, C1 q)
+def S2 (q : R) : M R := (q, B2 q, C2 q)
+def S3 (q : R) : M R := (q, B3 q, C1 q)
 
 /-- The quantum-dimension weighted trace `([5]·χ₍₄₎ + [3]·χ₍₃,₁₎ + [1]·χ₍₂,₂₎)/[2]⁴`. -/
 noncomputable def tau (q : R) : M R →ₗ[R] R where
@@ -384,7 +384,7 @@ theorem tau_mark3_adjoin (x : M R) (hx : x ∈ Algebra.adjoin R ({S1 q, S2 q} : 
 end TauMarkov
 
 /-- `γ = σ₁σ₂σ₃` on `W_{4,2}`. -/
-noncomputable def G (q : R) : Matrix (Fin 3) (Fin 3) R := !![0, 0, -q⁻¹; -q ^ 2, 0, 1; 0, -q ^ 2, -q]
+def G (q : R) : Matrix (Fin 3) (Fin 3) R := !![0, 0, -q⁻¹; -q ^ 2, 0, 1; 0, -q ^ 2, -q]
 /-- `γ = σ₁σ₂σ₃` on `W_{4,0}`: the swap of the two cup diagrams. -/
 def H (R : Type*) [Field R] : Matrix (Fin 2) (Fin 2) R := !![0, 1; 1, 0]
 
