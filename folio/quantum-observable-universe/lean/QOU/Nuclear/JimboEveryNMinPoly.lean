@@ -579,4 +579,67 @@ theorem nodal_of_nodal_mul_two (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q
 
 end Kill
 
+/-! ### The induction step -/
+
+section Step
+
+open Polynomial
+
+theorem diag2_sum {ι : Type*} (s : Finset ι) (f : ι → A) :
+    diag2 (∑ i ∈ s, f i) = ∑ i ∈ s, diag2 (f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, diag2_add, ih]
+
+theorem diag2_mul (a b : A) : diag2 a * diag2 b = diag2 (a * b) := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2, Matrix.mul_apply]
+
+theorem UqRep.cas_Ki' (ρ : UqRep q A) (x : A) : ρ.cas * (ρ.Ki * x) = ρ.Ki * (ρ.cas * x) := by
+  rw [← mul_assoc, ρ.cas_Ki, mul_assoc]
+
+theorem diag2_cas_comm (ρ : UqRep q A) (hEF : ρ.EFrel) :
+    diag2 ρ.cas * ρ.tensorV.cas = ρ.tensorV.cas * diag2 ρ.cas := by
+  rw [tensorV_cas_eq]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [diag2, Matrix.mul_apply, mul_sub, sub_mul, mul_add, add_mul, mul_smul_comm,
+      smul_mul_assoc, ρ.cas_Ki, ρ.cas_Ki', ρ.cas_F hEF, mul_assoc, ρ.cas_E hEF]
+
+/-- On a block of `M` where `C = cas(m)`, the Casimir of `M ⊗ V` satisfies
+`(C' − cas(m+1))(C' − cas(m−1)) = 0`. -/
+theorem tensorV_cas_block (ρ : UqRep q A) (hEF : ρ.EFrel) (m : ℤ) (e : A)
+    (he : ρ.cas * e = casZ q m • e) :
+    aeval ρ.tensorV.cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) * diag2 e = 0 := by
+  have hxy := qp_one_mul_neg q
+  have hDw : diag2 ρ.cas * diag2 e = casZ q m • diag2 e := by rw [diag2_mul, he, diag2_smul]
+  have hDYw : diag2 ρ.cas * (ρ.tensorV.cas * diag2 e) = casZ q m • (ρ.tensorV.cas * diag2 e) := by
+    rw [← mul_assoc, diag2_cas_comm ρ hEF, mul_assoc, hDw, mul_smul_comm]
+  have hDDw : diag2 (ρ.cas * ρ.cas) * diag2 e = (casZ q m * casZ q m) • diag2 e := by
+    rw [← diag2_mul, mul_assoc, hDw, mul_smul_comm, hDw, smul_smul]
+  have hQ := congrArg (· * diag2 e) (tensorV_cas_quadratic ρ hEF)
+  simp only [add_mul, sub_mul, zero_mul, smul_mul_assoc, mul_assoc, one_mul] at hQ
+  rw [hDYw, hDDw] at hQ
+  have a1 : qp q (m + 1 + 1) = qp q (m + 1) * qp q 1 := qp_add q _ _
+  have a2 : qp q (-(m + 1 + 1)) = qp q (-(m + 1)) * qp q (-1) := by rw [← qp_add]; congr 1; ring
+  have a3 : qp q (m - 1 + 1) = qp q (m + 1) * qp q (-1) := by rw [← qp_add]; congr 1; ring
+  have a4 : qp q (-(m - 1 + 1)) = qp q (-(m + 1)) * qp q 1 := by rw [← qp_add]; congr 1; ring
+  have a5 : qp q (m + 1) * qp q (-(m + 1)) = (1 : R) := by rw [← qp_add, add_neg_cancel, qp_zero]
+  have hs1 : casZ q (m + 1) + casZ q (m - 1) = (qp q 1 + qp q (-1)) * casZ q m := by
+    simp only [casZ]; rw [a1, a2, a3, a4]; ring
+  have hs2 : casZ q (m + 1) * casZ q (m - 1) = casZ q m * casZ q m + hq q ^ 2 := by
+    simp only [casZ, hq]; rw [a1, a2, a3, a4]
+    linear_combination (qp q (m + 1) ^ 2 + qp q (-(m + 1)) ^ 2 + 2) * hxy
+      + (qp q 1 ^ 2 + qp q (-1) ^ 2 - 2) * a5
+  have hA : aeval ρ.tensorV.cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) =
+      ρ.tensorV.cas * ρ.tensorV.cas - (casZ q (m + 1) + casZ q (m - 1)) • ρ.tensorV.cas
+        + (casZ q (m + 1) * casZ q (m - 1)) • (1 : Matrix (Fin 2) (Fin 2) A) := by
+    simp only [map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, sub_mul, mul_sub,
+      smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
+    module
+  rw [hA, hs1, hs2, add_mul, sub_mul, smul_mul_assoc, smul_mul_assoc, one_mul, mul_assoc, add_smul,
+    ← smul_smul]
+  rw [← hQ]; abel
+
+end Step
+
 end QOU.Nuclear.JimboEveryN
