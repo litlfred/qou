@@ -196,3 +196,23 @@ Owner tap *"Add sector mass beside it"* (card cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJ
 * Wording: `def:decay-functional-weight-trace` (mass-difference reading), `conj:decay-energy-scale`
   and `neutron-qvalue-symbolic` no longer call C1 open.
 * Not "derived" outright: Q_β, m_n and Δ_pn remain conditional on C2 (reading 3) and C3 (E₀).
+
+## 10. The Q_β gap at q = 1 under the sector reading (Dec 5, E₀ lead from PR #11668)
+
+Question: now that sector mass (N33) is in place, does the sector-difference readout change the
+q = 1 value Q_β/m_e = 3/4?
+
+* **No.** On V³ the sector difference is the same rational function of q as ε_flavour(V³)
+  (`sectorDecay_isWeightTrace` + `FlavourWeightSplit.epsFlavour_V3_eq`), so under U-1 the value
+  at q = 1 is 2·P(1)/8 in modulus, which is 3/4, at every jet order.
+* **What it adds** (`QOU/Nuclear/SectorMassClassicalLimit.lean`, sorry-free, any comm ring):
+  at q = 1 both nucleon weight spaces give tr V³ = 3 (`trace_V3A_one`, `trace_V3B_one`); the four
+  sector masses are the binomial row (1, 3, 3, 1)·d, summing to 1 with d = 1/8
+  (`sectorMass_at_one_sum`). Per-sector units with simple poles are regular in the difference only
+  if their residues are equal (`residues_equal`, needs 3d a unit); a shared unit is consistent
+  (`residue_zero_of_equal`).
+* **What it does not fix:** the shared residue g(1) itself. C2 (reading 3) and C3 (E₀ is the unit of
+  the sector channel, not the whole-trace pin) put no further constraint on it. The ratio of the
+  whole trace to the proton sector at q = 1 is 8/3; it is recorded and used for nothing. The ×2.04 of
+  PR #11668 therefore stays in the reading D1 / C2–C3 or in g(1) (a U-1 change, owner's tap). No
+  factor was chosen by its miss.
