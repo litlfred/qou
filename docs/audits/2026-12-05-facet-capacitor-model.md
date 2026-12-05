@@ -60,3 +60,15 @@ Preregistration: `computations/probes/facet_capacitor/PREREGISTRATION_EPS_G.md` 
 **S3.** g enters the remark only through ln(1/delta) in the wedge. No corpus length fixes delta; the two Planck lengths were not tried further, since no target exists that would test them.
 
 **Verdict.** epsilon/g and the charge unit are free data, fixable only by a named premise (a unit-charge energy in units of U-1). The remark must say so and may not call them derived. Open item: bean for deriving them; premise candidates P1/P2 stay Readings.
+
+## Addendum 4: g from the circumcentric dual (premise D)
+
+Preregistration `computations/probes/facet_capacitor/PREREGISTRATION_DEC_GAP.md`; probe `dec_gap_probe.py` (sympy, exact).
+
+Literature: in discrete exterior calculus the Hodge star of a facet 2-form is the dual-edge length over the facet area times a material constant (arXiv 1704.05145, section 2.1), so the capacitance is the facet area over the dual edge times that constant.
+
+**G1 holds exactly.** With plate positions at the circumcentres of the two cells (premise D), the gap is a geometric quantity: g(tet-oct) = (sqrt6/4) a (the tetrahedron circumradius), g(tet-tet) = (sqrt6/6) a, and A/g reproduces C = a/sqrt2 and 3a/(2 sqrt2) of Addendum 1, ratio 2/3. So g is NOT a free datum in the dual-edge reading; it is the circumcentre separation. This is derived from the corpus tetrahedral-octahedral geometry plus premise D, and premise D is a modelling choice (a Reading), not a corpus theorem.
+
+**G2/G3 stand.** epsilon (the Hodge material constant) is one remaining datum; the 0/48 result of Addendum 3 is unchanged (no new trials). The hinge cut-off delta of the wedge is not fixed by D.
+
+Consequence: the free data reduce to epsilon (and the charge unit for forces) plus delta at hinges. Bean qou-fcep.
