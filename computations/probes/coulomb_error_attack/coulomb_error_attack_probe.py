@@ -127,11 +127,11 @@ one = mp.matrix([1, 1, 1])
 sh = mpf(1) / 2
 
 
-def quad(v, M):
+def qform(v, M):
     return (v.T * M * v)[0]
 
 
-lhs = quad(sh * one + mu, W) - quad(sh * one - mu, W)
+lhs = qform(sh * one + mu, W) - qform(sh * one - mu, W)
 rhs = 4 * sh * (one.T * W * mu)[0]
 check("E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)", abs(lhs - rhs) < mpf(10) ** -40)
 # with W 1 = 0 the split vanishes
@@ -140,7 +140,7 @@ Wn = (Wn + Wn.T) / 2
 Wn = Wn - mp.matrix([[sum(Wn[i, k] for k in range(3)) / 3 for _ in range(3)] for i in range(3)])
 Lk3 = mp.matrix([[2, -1, -1], [-1, 2, -1], [-1, -1, 2]])
 check("E2 kernel with W1=0 (graph Laplacian K3) gives zero mirror split",
-      abs(quad(sh * one + mu, Lk3) - quad(sh * one - mu, Lk3)) < mpf(10) ** -40)
+      abs(qform(sh * one + mu, Lk3) - qform(sh * one - mu, Lk3)) < mpf(10) ** -40)
 # quantum charge candidates, factor relative to classical at A = 3 (one pp pair)
 cands = {
     "C1_classical": mpf(1),
@@ -181,7 +181,7 @@ def pinv_connected(L):
 
 
 def total_E(qv, G):
-    return quad(qv, G) / 2
+    return qform(qv, G) / 2
 
 
 def pair_E(qv, G):

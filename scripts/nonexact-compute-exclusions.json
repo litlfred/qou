@@ -33,6 +33,45 @@
   },
   "tools/qou-substrate/tests/test_vol_4_1_exact.py": {
    "truncation": "test name: asserts the f64 is correctly rounded from the exact value"
+  },
+  "computations/exact_algebraic.py": {
+   "rootfind": "_self_test line 311: mp.findroot is the independent numeric cross-check of the exact CRootOf cut real_root_in([1,-2,3,-1],0,1); the exact value is produced by the cut, not by findroot"
+  },
+  "qou-mass/src/qou_mass/_internal/exact_algebraic.py": {
+   "rootfind": "generated mirror of computations/exact_algebraic.py (scripts/sync-qou-mass-vendor.py); its self-test uses mp.findroot only as a cross-check of the exact CRootOf cut"
+  },
+  "tools/qou-substrate/tests/test_exact_core.py": {
+   "rootfind": "_mp_q0: mp.findroot (secant at dps+40) is the independent reference the test compares the exact q0_ball enclosure against (test_q0_ball_contains_reference); the exact value is the ball, not this solve"
+  },
+  "computations/probes/octahedral_level_cut/borromean_laplace_series_exact.py": {
+   "truncation": "exact jet arithmetic: trunc() drops monomials of degree > EMAX in the sympy ring QQ[e,u]; rational coefficients, no numeric series is cut"
+  },
+  "computations/probes/octahedral_level_cut/whitehead_laplace_series_exact.py": {
+   "truncation": "exact jet arithmetic: trunc() drops monomials of degree > EMAX in the sympy ring QQ[e,u]; rational coefficients, no numeric series is cut"
+  },
+  "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py": {
+   "truncation": "exact jet arithmetic: trunc(a, n) is truncation of Fraction-coefficient polynomial jets (quotient ring Q[x]/(x^(n+1))); floats and mpf in the file are display or cross-check only"
+  },
+  "computations/probes/qbeta_d_frame_factor_above_one_probe.py": {
+   "truncation": "calls L.trunc of qbeta_d_frame_ck_ladder_exact_probe: exact Fraction-coefficient jet truncation (Q[x]/(x^(n+1))); no numeric series is cut"
+  },
+  "computations/probes/beta_isospin_step/pairing_remainder_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic ... P is a measurement of the target, not a fit that enters anything'); nothing is wired"
+  },
+  "computations/probes/isospin_bond_classes/isospin_bond_class_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only. Nothing is wired and no parameter is chosen'); np.polyfit reports the slope of the isospin term vs (N-Z-1)/A"
+  },
+  "computations/probes/shell_coulomb_attribution/frdm_refit_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'labelled diagnostic ... Nothing is wired'); lstsq refits a smooth baseline to residuals vs AME"
+  },
+  "computations/probes/shell_coulomb_attribution/redetrend_shell_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Diagnostic only; no coefficient enters the compute ... Nothing is wired')"
+  },
+  "computations/probes/shell_coulomb_attribution/shell_energy_scale_probe.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: 'Nothing is wired; s* is a labelled size diagnostic')"
+  },
+  "computations/probes/coulomb_lattice_strand_sum/lattice_strand_sum_probe.py": {
+   "measured_inverse": "the one solve (d each pair needs vs AME) is already marked '# measured-inverse:' on its line, comparison only; target is a measured split"
   }
  },
  "rust": {
