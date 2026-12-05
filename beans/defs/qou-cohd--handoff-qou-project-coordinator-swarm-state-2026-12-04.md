@@ -106,7 +106,14 @@ PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered p
 - Updated-at: 2026-12-05T01:05Z
 
 ### Run research campaign on accuracy and beta decay gaps — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuYChEsCWhmuyd3iUVSAApY7
-PRs: 11266. _(thread to update)_
+- **Purpose:** campaign lead: inventory and rank every accuracy / β-decay gap, preregister tests, spawn child threads, keep milestone qou-10v9 and ACCURACY §5.1 current.
+- **Status:** done for round 1. PR #11266 MERGED (2026-12-04 15:51Z): composite β⁻ row rescored on production binding (median 175.9 %, 251/1009 exothermic; lattice arm 60.5 % kept labelled), §5.1 = ranked 8-gap table. Audit docs/audits/2026-12-04-accuracy-gap-campaign.md carries child results (PRs 11262, 11267, 11268, 11270, 11272, 11277, 11279).
+- **Open PRs:** none of mine. Watch: §5.1 row 5 still quotes g_A −1.64 %; if #11279 merged after #11266 the regenerated page should show the FLAG numbers (check).
+- **Branch:** claude/project-thread-0y7yza (merged).
+- **Beans:** epic qou-2tzh (parent qou-10v9); qou-isow (beta row model, now fixed by #11266), qou-ymc9 (+3 MeV constant, now attributed to surface symmetry, PR 11267), qou-ewhv (§5.1 stale, fixed), qou-zghj (nuclear literature, PR 11274 merged).
+- **Waiting on user:** nothing.
+- **Next step:** close qou-isow / qou-ewhv after checking main; round 2 = rerun T2 on the W6 table (11260) once merged; re-rank §5.1 when many-body W6 / g_A rows land.
+- **Updated:** 2026-12-05T01:10Z
 
 ### Derive the E0 energy scale — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
 PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
