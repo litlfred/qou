@@ -18,12 +18,12 @@ for a cover with the nerve of the boundary of a tetrahedron.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names and
-namespace (`QOU.CentralExtension.Cech`) are unchanged.
+namespace (`CentralExtension.Cech`) are unchanged.
 
 No `sorry`, no axiom, no empirical input.
 -/
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 /-- The four indices are pairwise distinct. -/
 def AllDistinct (i j k l : Fin 4) : Prop := i ≠ j ∧ i ≠ k ∧ i ≠ l ∧ j ≠ k ∧ j ≠ l ∧ k ≠ l
@@ -65,4 +65,4 @@ theorem tri_cocycle : ∀ i j k l : Fin 4, ¬ AllDistinct i j k l →
 theorem cover_of_allDistinct : ∀ i j k l : Fin 4, AllDistinct i j k l →
     ∀ m : Fin 4, m = i ∨ m = j ∨ m = k ∨ m = l := by decide
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

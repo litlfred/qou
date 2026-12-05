@@ -14,7 +14,7 @@ Pure algebra on a thin category: no topology, no analysis.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechDominantCover` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names
-and namespace (`QOU.CentralExtension.CechGerbe`) are unchanged.
+and namespace (`CentralExtension.CechGerbe`) are unchanged.
 
 * `TwoCocycle.rel_one_of_dominant`, `cechClass_eq_one_of_dominant`,
   `Cover.refinesDominant`, `eq_cechClass_one_of_forall_dominant`.
@@ -24,7 +24,7 @@ No `sorry`, no axiom, no empirical input.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 open CategoryTheory Opposite
 
@@ -91,4 +91,4 @@ theorem eq_cechClass_one_of_forall_dominant
 
 end Colimit
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe

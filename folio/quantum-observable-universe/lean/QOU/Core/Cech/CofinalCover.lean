@@ -10,7 +10,7 @@ cohomologous pullbacks. Pure algebra: no topology, no analysis.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechCofinalCover` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names
-and namespace (`QOU.CentralExtension.CechGerbe`) are unchanged. The topological
+and namespace (`CentralExtension.CechGerbe`) are unchanged. The topological
 instance (minimal open neighbourhoods of an Alexandrov-discrete space) stays in
 the source file.
 
@@ -22,7 +22,7 @@ No `sorry`, no axiom, no empirical input.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 open CategoryTheory Opposite
 
@@ -93,4 +93,4 @@ noncomputable def cechH2EquivCofinal : CechH2 𝒜 Cov ≃ H2 𝒰₀.obj 𝒜 w
   left_inv := toCech_toCofinal hcomm 𝒰₀ h₀ cof
   right_inv := toCofinal_toCech hcomm 𝒰₀ h₀ cof
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
