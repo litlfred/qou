@@ -3,7 +3,6 @@
 from __future__ import annotations
 import json, sys
 from pathlib import Path
-import numpy as np
 from qou_substrate.witness import q0_stamped  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parents[0] / "coulomb_lattice_strand_sum"))
@@ -28,22 +27,28 @@ def main():
             cnt = L.pair_distances(A)
             e = L.S_sum(cnt, d, a, aq, hbar_c) / (A * (A - 1) // 2)
             R[A] = mp.mpf(6) / 5 * aq * hbar_c / e / lam
-        sel = [A for A in range(11, 60)]
-        x = np.array([float(A) ** (1 / 3) for A in sel]); y = np.array([float(R[A]) for A in sel])
-        sl, ic = np.polyfit(x, y, 1)
-        r2 = 1 - ((y - (sl * x + ic)) ** 2).sum() / ((y - y.mean()) ** 2).sum()
-        skins = np.array([float(R[A] - c_fcc * mp.mpf(A) ** (mp.mpf(1) / 3)) for A in sel])
-        spread = skins.max() / skins.min() - 1
-        c3 = float(R[3] / lam * 0 + R[3] / mp.mpf(3) ** (mp.mpf(1) / 3))
-        res = {"c_inf": sl, "delta": ic / sl, "R2": r2, "T1": bool(r2 > 0.999), "T2_cinf_within_3pct": bool(abs(sl / float(c_fcc) - 1) < 0.03),
-               "skin_mean": float(skins.mean()), "skin_spread": float(spread),
-               "T3": bool(spread < 0.15 and abs(skins.mean() / float(skin_L2) - 1) < 0.25),
+        sel = list(range(11, 60))
+        n = len(sel)
+        xs = [mp.mpf(A) ** (mp.mpf(1) / 3) for A in sel]; ys = [R[A] for A in sel]
+        mx, my = mp.fsum(xs) / n, mp.fsum(ys) / n
+        sxx = mp.fsum((x - mx) ** 2 for x in xs); sxy = mp.fsum((x - mx) * (y - my) for x, y in zip(xs, ys))
+        sl = sxy / sxx; ic = my - sl * mx
+        ss_res = mp.fsum((y - (sl * x + ic)) ** 2 for x, y in zip(xs, ys)); ss_tot = mp.fsum((y - my) ** 2 for y in ys)
+        r2 = 1 - ss_res / ss_tot
+        skins = [R[A] - c_fcc * mp.mpf(A) ** (mp.mpf(1) / 3) for A in sel]
+        spread = max(skins) / min(skins) - 1
+        skin_mean = mp.fsum(skins) / n
+        c3 = R[3] / mp.mpf(3) ** (mp.mpf(1) / 3)
+        res = {"c_inf": mp.nstr(sl, 12), "delta": mp.nstr(ic / sl, 12), "R2": mp.nstr(r2, 12), "T1": bool(r2 > mp.mpf("0.999")),
+               "T2_cinf_within_3pct": bool(abs(sl / c_fcc - 1) < mp.mpf("0.03")),
+               "skin_mean": mp.nstr(skin_mean, 12), "skin_spread": mp.nstr(spread, 12),
+               "T3": bool(spread < mp.mpf("0.15") and abs(skin_mean / skin_L2 - 1) < mp.mpf("0.25")),
                "c_eff": {str(A): mp.nstr(R[A] / mp.mpf(A) ** (mp.mpf(1) / 3), 8) for A in (3, 4, 7, 12, 16, 24, 40, 60)},
-               "c_eff_3_over_q0sq": c3 / float(q0 ** 2)}
+               "c_eff_3_over_q0sq": mp.nstr(c3 / q0 ** 2, 12)}
         out["arms"][arm] = res
-        print(arm, {k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items() if k != "c_eff"})
+        print(arm, {k: v for k, v in res.items() if k != "c_eff"})
         print("  c_eff:", res["c_eff"])
-    (_HERE / "c-eff.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False, default=float) + "\n")
+    (_HERE / "c-eff.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
 
 
 main()
