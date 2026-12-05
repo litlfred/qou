@@ -5,8 +5,8 @@ Issue 12178. Slice 3 of `docs/audits/2026-12-05-uploads-unprocessed-99.csv` (PR 
 ## Headline
 
 1. **No paper in this slice closes a gap.** One probe result is a derived negative; the rest are background or already-answered topics.
-2. **Prior art is already documented.** 29 of the 33 files have a `folio/references/<key>.json` entry with a "text withheld, fair use" note and a `library/<key>/` stub (`referenced.json`, `licence.json`). Three more are byte-identical copies of one file or the same article under two names (below). One file is not mathematics (WHO SMART brochure). No new bibliography entry is needed, so none was added.
-3. **Most held entries are uncited in content.** Eighteen of the 29 keys appear only in `references.ts`; see the "Uses" column. That is a documentation fact, not a defect.
+2. **Prior art is already documented.** 28 distinct works (30 of the 33 files) have a `folio/references/<key>.json` entry with a "text withheld, fair use" note and a `library/<key>/` stub (`referenced.json`, `licence.json`). Of those 30 files, 3 are byte-identical copies and 1 is a second scan of the same article (below). One file is not mathematics (WHO SMART brochure). No new bibliography entry is needed, so none was added.
+3. **Most held entries are uncited in content.** Thirteen of the 28 keys appear only in `references.ts`; see the "Uses" column. That is a documentation fact, not a defect.
 4. Two probe results are in `computations/probes/uploads_review_t3/` (preregistration written first, then the probe, run with `python3 -I probe.py`, exit 0).
 
 ## Duplicates inside the slice
