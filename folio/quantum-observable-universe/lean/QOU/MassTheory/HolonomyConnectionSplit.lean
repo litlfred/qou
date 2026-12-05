@@ -25,6 +25,8 @@ intertwines them. The nucleon holonomy is `B₃ = (σ₀σ₁⁻¹)³`, here `Vp
 No numerical value enters.
 -/
 
+noncomputable section
+
 namespace QOU.MassTheory.HolonomyConnectionSplit
 
 open Matrix
@@ -68,7 +70,7 @@ theorem eigen_transfer (q : R) (hq : q ≠ 0) (ψ : Matrix (Fin 3) (Fin 1) R) (l
 /-- Sum of `μ = λ − 1` over the proton weight space. -/
 theorem trace_Vp3_sub_three (q : R) (hq : q ≠ 0) :
     trace (Vp q ^ 3) - 3 = -((q ^ 2 - 1) ^ 4 * (q ^ 4 + q ^ 2 + 1)) / q ^ 6 := by
-  simp only [Vp, A₁, A₂Inv, pow_succ, pow_zero, one_mul, Matrix.trace, Matrix.diag,
+  simp only [Vp, A₁, A₂Inv, Ring.inverse_eq_inv', pow_succ, pow_zero, one_mul, Matrix.trace, Matrix.diag,
     Fin.sum_univ_three, Matrix.mul_apply, Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.tail_cons, Matrix.head_fin_const]

@@ -43,29 +43,29 @@ namespace QOU.LiftingDescent.HomologicalCondensation
     preserving definitional equality with the canonical Finset. -/
 
 /-- The seven nuclear magic numbers, via coercion of the canonical
-    `QOU.Common.magicSet : Finset ℕ`. -/
-def magicLadder : Set ℕ := (QOU.Common.magicSet : Set ℕ)
+    `MagicNumbers.magicSet : Finset ℕ`. -/
+def magicLadder : Set ℕ := (MagicNumbers.magicSet : Set ℕ)
 
 theorem two_mem_magicLadder : 2 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem eight_mem_magicLadder : 8 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem twenty_mem_magicLadder : 20 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem twentyeight_mem_magicLadder : 28 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem fifty_mem_magicLadder : 50 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem eightytwo_mem_magicLadder : 82 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 theorem onetwentysix_mem_magicLadder : 126 ∈ magicLadder := by
-  unfold magicLadder QOU.Common.magicSet; simp
+  unfold magicLadder MagicNumbers.magicSet; simp
 
 /-! ## §2  Spectral-sequence skeleton -/
 

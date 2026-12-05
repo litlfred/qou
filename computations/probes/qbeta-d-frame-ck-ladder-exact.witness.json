@@ -1,0 +1,487 @@
+{
+  "engine": "fractions",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T23:30:13.597496+00:00",
+  "commitSha": "adad5d74cdbb761013a144c1cca3f4ffb62c0745",
+  "assertions": [
+    {
+      "name": "closed_form_matches_q_form_exactly",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "lead_is_three_quarters",
+      "computed": "3/4",
+      "expected": "3/4",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "c1_is_minus_one",
+      "computed": "-1",
+      "expected": "-1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "c2_is_three_halves",
+      "computed": "3/2",
+      "expected": "3/2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "c3_is_one_half",
+      "computed": "1/2",
+      "expected": "1/2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "c4_is_minus_15",
+      "computed": "-15",
+      "expected": "-15",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "all_c_k_in_Z_1_6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "tower_is_exactly_witt_rung_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "tails_decrease_in_N_from_3",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "tail_N40_below_1e-20",
+      "computed": "2.124e-25",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-20"
+    },
+    {
+      "name": "all_k_closed_form_matches_exact_to_1e-40",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "rho_is_1_over_x_star_unique",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "all_N_witt_tail_bound_holds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "h_frame_same_lead",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "h_frame_odd_rungs_odd_over_power_of_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "ladder_resums_to_scored_value",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "qbeta-d-frame-ck-ladder-exact",
+  "scriptFile": "qbeta_d_frame_ck_ladder_exact_probe.py",
+  "scriptHash": "8c537ae303cd",
+  "scriptCommitSha": "adad5d74cdbb761013a144c1cca3f4ffb62c0745",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py"
+  },
+  "description": "Exact D-frame c_k ladder of the scored Q_beta (bean qou-cds1): in x = hbar_q the scored row is (m_e times) a rational function R(x) with R(0) = 3/4, and R = (3/4) prod_k (1 + c_k x^k) with exact rational rungs.  q0 is the one archimedean step, entered as its located rational cut.",
+  "auditOnly": "docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md",
+  "parameters": {
+    "n_rungs": 40,
+    "variable": "x = hbar_q = 1 - 1/q",
+    "q0_cut_source": "probes/q0-80dps-anchor-roundtrip.witness.json",
+    "m_e_MeV_CAL1": "0.510998950690000000000000000000000000000000000000000565443472"
+  },
+  "data": {
+    "closed_form": {
+      "R_numerator_coeffs_ascending": [
+        "6",
+        "-48",
+        "180",
+        "-420",
+        "579",
+        "-198",
+        "-1175",
+        "3400",
+        "-5487",
+        "6234",
+        "-5261",
+        "3324",
+        "-1551",
+        "518",
+        "-117",
+        "16",
+        "-1"
+      ],
+      "R_denominator_coeffs_ascending": [
+        "8",
+        "-56",
+        "172",
+        "-296",
+        "286",
+        "-86",
+        "-169",
+        "294",
+        "-249",
+        "134",
+        "-47",
+        "10",
+        "-1"
+      ],
+      "R_factored": "Pt(x) ((1-x)^4 + 1) / ((1-x)^5 (1+x) (x^2-2x+2)^3), Pt(x) = -(1-x)^12 P(1/(1-x))",
+      "E0": "canonical U-1 class unit m_e (q^4+1)/(q^2(q^2-1)) / (1 - hbar_q^2)",
+      "lead_R0": "3/4"
+    },
+    "rungs": {
+      "c_k": {
+        "1": "-1",
+        "2": "3/2",
+        "3": "1/2",
+        "4": "-15",
+        "5": "-135/4",
+        "6": "-238/3",
+        "7": "-1211/8",
+        "8": "-4559/16",
+        "9": "-46489/48",
+        "10": "-91645/48",
+        "11": "-577339/96",
+        "12": "-349899/32",
+        "13": "-2451551/64",
+        "14": "-2779133/32"
+      },
+      "c_k_float_15_to_40": {
+        "15": "-2.3833954601e+05",
+        "16": "-5.9356408637e+05",
+        "17": "-1.6679345230e+06",
+        "18": "-3.6910584596e+06",
+        "19": "-1.1244594186e+07",
+        "20": "-2.7024600759e+07",
+        "21": "-7.5461113067e+07",
+        "22": "-1.8262718270e+08",
+        "23": "-5.2679957941e+08",
+        "24": "-1.3061792827e+09",
+        "25": "-3.6410040698e+09",
+        "26": "-8.8967828782e+09",
+        "27": "-2.5145391836e+10",
+        "28": "-6.3413392894e+10",
+        "29": "-1.7841936142e+11",
+        "30": "-4.4169358190e+11",
+        "31": "-1.2568842515e+12",
+        "32": "-3.1631750003e+12",
+        "33": "-8.8186848314e+12",
+        "34": "-2.2290179786e+13",
+        "35": "-6.3105034264e+13",
+        "36": "-1.6090751380e+14",
+        "37": "-4.4968184503e+14",
+        "38": "-1.1383018107e+15",
+        "39": "-3.1938826711e+15",
+        "40": "-8.2263870059e+15"
+      },
+      "witt_a_k_total": {
+        "1": "-1",
+        "2": "3/2",
+        "3": "1/2",
+        "4": "-135/8",
+        "5": "-135/4",
+        "6": "-949/12",
+        "7": "-1211/8",
+        "8": "-25001/64",
+        "9": "-46495/48",
+        "10": "-59057/24",
+        "11": "-577339/96",
+        "12": "-17468185/1152",
+        "13": "-2451551/64",
+        "14": "-1571635/16"
+      },
+      "witt_a_k_flavour_only": {
+        "1": "-1",
+        "2": "1/2",
+        "3": "1/2",
+        "4": "-135/8",
+        "5": "-135/4",
+        "6": "-949/12",
+        "7": "-1211/8",
+        "8": "-25001/64",
+        "9": "-46495/48",
+        "10": "-59057/24",
+        "11": "-577339/96",
+        "12": "-17468185/1152",
+        "13": "-2451551/64",
+        "14": "-1571635/16"
+      },
+      "all_c_k_in_Z_1_6": true,
+      "tower_factor_is_exactly_witt_rung_2": true
+    },
+    "growth_measured": {
+      "x_star_smallest_zero_of_R": "0.364411186176308",
+      "q_star_eps_flavour_sign_change": "1.57334424119898",
+      "one_over_x_star": "2.744152863",
+      "abs_c_k_pow_1_over_k_at_10_20_30_40": [
+        "2.128564",
+        "2.352816",
+        "2.444391",
+        "2.499656"
+      ],
+      "status": "measurement, not a theorem"
+    },
+    "archimedean_step": {
+      "q0_cut": {
+        "lo": "11099785827513808075916690956107688798744991218735787360728142401817989635744830211371/10^85",
+        "hi": "11099785827513808075916690956107688798744991218735787360728142401817989635744830211372/10^85"
+      },
+      "x0_cut_width": "8.117e-86",
+      "lipschitz_bound_R_on_0_1_8": "15126.8",
+      "Q_beta_cut_MeV": [
+        "0.34987897493320385678",
+        "0.34987897493320385678"
+      ],
+      "scored_dashboard_Q_beta_MeV": "0.349878974933",
+      "matches_scored_dashboard_12_digits": true,
+      "q0_cut_caveat": "the q0 cut itself is a two-precision numerical certificate (see its witness)"
+    },
+    "tails": [
+      {
+        "N": 0,
+        "Q_beta_partial_MeV_at_x_lo": "0.3832492130175",
+        "tail_T_N_at_x_lo": "-8.707190e-02",
+        "tail_cut_halfwidth": "5.820e-84"
+      },
+      {
+        "N": 1,
+        "Q_beta_partial_MeV_at_x_lo": "0.345276223319115",
+        "tail_T_N_at_x_lo": "1.333064e-02",
+        "tail_cut_halfwidth": "1.699e-84"
+      },
+      {
+        "N": 2,
+        "Q_beta_partial_MeV_at_x_lo": "0.350360684912942",
+        "tail_T_N_at_x_lo": "-1.374897e-03",
+        "tail_cut_halfwidth": "4.854e-85"
+      },
+      {
+        "N": 3,
+        "Q_beta_partial_MeV_at_x_lo": "0.350531083476821",
+        "tail_T_N_at_x_lo": "-1.860344e-03",
+        "tail_cut_halfwidth": "3.747e-85"
+      },
+      {
+        "N": 4,
+        "Q_beta_partial_MeV_at_x_lo": "0.350024335675284",
+        "tail_T_N_at_x_lo": "-4.152875e-04",
+        "tail_cut_halfwidth": "1.195e-85"
+      },
+      {
+        "N": 5,
+        "Q_beta_partial_MeV_at_x_lo": "0.349911527748981",
+        "tail_T_N_at_x_lo": "-9.303156e-05",
+        "tail_cut_halfwidth": "4.270e-86"
+      },
+      {
+        "N": 6,
+        "Q_beta_partial_MeV_at_x_lo": "0.349885262890132",
+        "tail_T_N_at_x_lo": "-1.797148e-05",
+        "tail_cut_halfwidth": "1.231e-86"
+      },
+      {
+        "N": 8,
+        "Q_beta_partial_MeV_at_x_lo": "0.349879371703085",
+        "tail_T_N_at_x_lo": "-1.134019e-06",
+        "tail_cut_halfwidth": "1.488e-87"
+      },
+      {
+        "N": 10,
+        "Q_beta_partial_MeV_at_x_lo": "0.3498789989219",
+        "tail_T_N_at_x_lo": "-6.856284e-08",
+        "tail_cut_halfwidth": "1.744e-88"
+      },
+      {
+        "N": 14,
+        "Q_beta_partial_MeV_at_x_lo": "0.349878975030255",
+        "tail_T_N_at_x_lo": "-2.773855e-10",
+        "tail_cut_halfwidth": "2.011e-90"
+      },
+      {
+        "N": 20,
+        "Q_beta_partial_MeV_at_x_lo": "0.349878974933233",
+        "tail_T_N_at_x_lo": "-8.277205e-14",
+        "tail_cut_halfwidth": "3.324e-93"
+      },
+      {
+        "N": 30,
+        "Q_beta_partial_MeV_at_x_lo": "0.349878974933204",
+        "tail_T_N_at_x_lo": "-1.267209e-19",
+        "tail_cut_halfwidth": "7.313e-98"
+      },
+      {
+        "N": 40,
+        "Q_beta_partial_MeV_at_x_lo": "0.349878974933204",
+        "tail_T_N_at_x_lo": "-2.124168e-25",
+        "tail_cut_halfwidth": "1.624e-102"
+      }
+    ],
+    "all_k_closed_form": {
+      "formula": "a_n = (1/n) sum_{d|n} mu(n/d) g_d;  g_d = p_d(den) - p_d(num), p_d = sum of d-th powers of reciprocal roots",
+      "den_reciprocal_roots": "1 (x5), -1, (1+i)/2 (x3), (1-i)/2 (x3)",
+      "num_reciprocal_roots": "1/(1-z) for z^4 = -1;  q/(q-1) for P(q) = 0, q^2 + q^-2 = 1 + 2cos((6j+1)pi/9), j = 0,1,2 (Phi_18; Lean Pq_eq_zero_of_phi18)",
+      "max_abs_err_vs_exact_ghost_n_le_40": "1.35e-43",
+      "max_abs_err_vs_exact_witt_n_le_40": "2.8e-45",
+      "P_root_residual": "2.33e-60",
+      "reciprocal_root_moduli_top4": [
+        "2.7441528634",
+        "1.7441528634",
+        "1.64113647845",
+        "1.64113647845"
+      ],
+      "rho_equals_1_over_x_star_unique_max": true,
+      "rho_upper_bound_rational": "120892581961462917470617600/440546091924...",
+      "all_N_witt_tail_cut": [
+        {
+          "N": 1,
+          "log_remainder": "0.0132426",
+          "rigorous_bound": "2.482e+00"
+        },
+        {
+          "N": 2,
+          "log_remainder": "-0.00155597",
+          "rigorous_bound": "4.500e-01"
+        },
+        {
+          "N": 4,
+          "log_remainder": "-0.00041612",
+          "rigorous_bound": "1.996e-02"
+        },
+        {
+          "N": 6,
+          "log_remainder": "-1.90077e-5",
+          "rigorous_bound": "1.054e-03"
+        },
+        {
+          "N": 10,
+          "log_remainder": "-7.2465e-8",
+          "rigorous_bound": "3.665e-06"
+        },
+        {
+          "N": 20,
+          "log_remainder": "-8.52711e-14",
+          "rigorous_bound": "4.240e-12"
+        },
+        {
+          "N": 30,
+          "log_remainder": "-1.28208e-19",
+          "rigorous_bound": "6.342e-18"
+        },
+        {
+          "N": 40,
+          "log_remainder": "-2.14627e-25",
+          "rigorous_bound": "1.059e-23"
+        }
+      ],
+      "bound": "C (rho x)^(N+1)/((N+1)(1-x)(1-rho x)), C = 26 rho/(rho-1), x = upper end of the q0 cut",
+      "certificate_note": "the closed form is checked against the exact series to 1e-40; the ordering of root moduli (only the real root reaches rho) is a 60-dps numerical certificate, not interval arithmetic"
+    },
+    "h_frame": {
+      "variable": "h = q - 1/q (bean qou-cwin); q = (h + sqrt(h^2+4))/2 expanded exactly over Q",
+      "lead": "3/4",
+      "c_k": {
+        "1": "-1/2",
+        "2": "1/2",
+        "3": "-1/16",
+        "4": "-57/64",
+        "5": "-5/256",
+        "6": "-247/768",
+        "7": "-15/2048",
+        "8": "-1583/16384",
+        "9": "-169/65536",
+        "10": "-32597/98304",
+        "11": "-529/524288",
+        "12": "-211729/2097152",
+        "13": "-3233/8388608",
+        "14": "-16763971/50331648"
+      },
+      "odd_rungs_1_to_21": {
+        "1": "-1/2",
+        "3": "-1/16",
+        "5": "-5/256",
+        "7": "-15/2048",
+        "9": "-169/65536",
+        "11": "-529/524288",
+        "13": "-3233/8388608",
+        "15": "-9907/67108864",
+        "17": "-254417/4294967296",
+        "19": "-812445/34359738368",
+        "21": "-5163251/549755813888"
+      },
+      "odd_rungs_k_ge_3_are_odd_over_power_of_2": true,
+      "h0": "0.209060298795639",
+      "h_star_eps_flavour_sign_flip": "0.937755427375292",
+      "h0_over_h_star": "0.222937",
+      "note": "same function as the hbar frame; the per-rung gain at q0 is h0/h* ~ 0.22 vs x0/x* ~ 0.27, and the odd-h rungs (bar-odd part) are 2-adically small"
+    }
+  },
+  "caveats": [
+    "The full ladder equals the scored closed form, so it cannot move Q_beta: the -55.3 % miss is C1 / E0, not truncation.",
+    "The growth rate 1/x* is measured on k <= 40, not proved.",
+    "The tower factor 1/(1 - hbar_q^2) is ruled, not derived here (bean qou-y3bm); the probe only shows it is exactly Witt rung 2."
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "uses the canonical one-term proton pin cut of the q0 witness",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

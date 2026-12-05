@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Knots and Links",
+    "version": "uploaded copy (see source.file)",
+    "document_number": "none on the uploaded copy",
+    "date": "1976",
+    "publisher": "Publish or Perish"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/rolfsen.pdf",
+    "sha256": "11b0c3fcaa2f3905c7a3faa4f8f1a6b7339f7aed65ab1f9e877c41a2141d8afb",
+    "bytes": 6290207,
+    "mtime": "2026-12-04T18:20:00Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/rolfsen.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://bookstore.ams.org/chel-346-h"
+    }
+  ]
+}

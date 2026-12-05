@@ -76,7 +76,7 @@ import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
 
 namespace QOU.Knot.FiveTwoVolume
 
-open Real Complex QOU.Archimedean QOU.QBeta.FiveTwoComplexPentagon
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.QBeta.FiveTwoComplexPentagon
 
 /-! ### The shape -/
 

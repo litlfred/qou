@@ -91,4 +91,6 @@ for z in range(max(a), min(b) + 1):
     ratios.append({"z": z, "balanced/unbalanced term": f"q^-{e}"})
 out["unbalanced_vs_balanced"] = {"labels": J, "per_term": ratios,
     "constant_power": len({r["balanced/unbalanced term"] for r in ratios}) == 1}
+out["q0Anchor"] = "independent"
+out["q0AnchorReason"] = "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
 print(json.dumps(out, indent=1))

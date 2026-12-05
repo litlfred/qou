@@ -29,7 +29,7 @@ Historical credit:
 
 namespace QOU.Observations.DeBroglieBoostedReebPhase
 
-open QOU.MathlibInfra.LorentzBoostPhase
+open _root_.LorentzBoostPhase
 
 /-! ## 1. Generic `[Field R]` Boosted Reeb Phase and `d_q` Fringe-Wavelength Scaling -/
 

@@ -214,7 +214,7 @@ carries `0 < x.im`, i.e. **strictly** `sin φ > 0`, and `envelopeS_total` needs 
 derivative on `Ico 0 π`, which contains `φ = 0`. The endpoint is handled
 separately: `sin φ = 0` with `0 ≤ φ < π` forces `φ = 0`, where `x = 1` and the
 fact is `Im y > 0` outright. Dropping the `Ico` hypothesis and working on the
-open interval would have left a hole exactly at the point the transport starts
+open interval would have left a hole exactly at the point transport starts
 from. -/
 
 theorem pairIm_pos {φ : ℝ} (h : pairDisc φ < 0) : 0 < pairIm φ := by
@@ -1110,10 +1110,9 @@ theorem pairDisc_eq_zero_unique {φ₁ φ₂ : ℝ} (h1 : φ₁ ∈ Set.Icc 0 π
 
 `S(π) − S(0) = π²` now rests on exactly one thing: that the collision `φ₀` is the
 **only** zero of `pairDisc` on the open arc. That is a statement about a quartic
-in `cos φ` — Route 32 measures its unique root at `c* = −0.7422176659` — and it
-is carried as a hypothesis rather than assumed, because measuring the number of
-roots of a quartic on a grid is exactly the shape of argument this lane has had
-to retract twice. -/
+in `cos φ`, carried here as a hypothesis and discharged by `pairDisc_eq_zero_unique`.
+The root is exact: `cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4`
+(`FiveTwoCollisionExact.cos_eq_collCos_of_pairDisc_eq_zero`). -/
 theorem envelopeS_total_concrete_of_unique_collision {c : ℝ} (hc0 : 0 < c) (hcπ : c < π)
     (hcoll : ∀ φ ∈ Set.Ioo (0 : ℝ) π, φ ≠ c → pairDisc φ ≠ 0) :
     envelopeS Yreal (fun u => (Ypair u).1) (fun u => (Ypair u).2) π
