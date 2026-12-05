@@ -2,6 +2,7 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.LiTwoNegOne
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Complex.Convex
+import QOU.Core.DilogArgumentMaps
 
 /-!
 # `Re Li₂` is continuous **across** the cut `(1,∞)` — Route 36 G11, closed
@@ -218,9 +219,8 @@ theorem log_one_sub_inv_add_log_neg {w : ℂ} (hw : w ∈ invDomain) :
           exact div_nonpos_of_nonpos_of_nonneg h hns.le
         have h2 : (-w).arg ≤ Real.pi := Complex.arg_le_pi _
         linarith
-  have hprod : ((1 : ℂ) - w⁻¹) * (-w) = 1 - w := by
-    field_simp
-    ring
+  have hprod : ((1 : ℂ) - w⁻¹) * (-w) = 1 - w :=
+    QOU.Core.DilogArgumentMaps.one_sub_inv_mul_neg (mul_inv_cancel₀ hw0)
   rw [← Complex.log_mul hne1 hne2 harg, hprod]
 
 /-! ## The inversion combination and its constancy -/

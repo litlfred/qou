@@ -12,6 +12,10 @@ neighbourhood", and `d = fderiv ℝ`. The complex structure `J` is precompositio
 rotation by `i`, which is the Reeb operator `reebM_i` of the Bring cone restricted to the plane
 `span(1, i)` (`reebRot_ofComplex`); `dz̄` is complex conjugation, the restriction of the real
 structures `realStr (orthW c d)` (`realStr_ofComplex`).
+
+Archimedean step: T1 `inClass_smooth_of_fiveTerm` (T1: analyticity in a continuous variable,
+here regularity of a continuous five-term solution; the rest of the file is meant to be restated
+on cuts).
 -/
 
 open Complex Filter Topology

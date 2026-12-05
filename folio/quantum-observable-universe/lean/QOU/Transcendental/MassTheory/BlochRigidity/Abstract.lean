@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BlochRigidity.Derivative
+import QOU.Core.BlochRigidityAlgebra
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Analysis.NormedSpace.Connected
@@ -19,6 +20,12 @@ the `+i` and `-i` parts `(1 ∓ iJ)/2` of `d`; they are not primitive.
 Only three axioms are analytic: members are continuous (`cont`), Cauchy–Riemann at a point
 (`cauchyRiemann`), and a function with `d f = 0` on a connected open set is constant
 (`const`).
+The frame algebra and the derivation rules that use none of them live in
+`QOU.Core.BlochRigidityAlgebra` (`toFrame`, `toGerm`).
+
+Archimedean step: T1 `omegaS_eq_zero` (T1: analyticity in a continuous variable, here removable
+singularities and Liouville through `eq_zero_of_symm_growth`; the rest of the file is meant to
+be restated on cuts).
 -/
 
 open Complex Filter Topology
@@ -95,54 +102,52 @@ def dz (f : ℂ → ℂ) (z : ℂ) : ℂ := S.c₁ (S.d f z)
 /-- `∂̄f`, the `dz̄`-coordinate of `d f`. -/
 def dzb (f : ℂ → ℂ) (z : ℂ) : ℂ := S.c₂ (S.d f z)
 
-theorem smul_e_inj {a b : ℂ} (h : a • S.e = b • S.e) : a = b := by
-  have : (a - b) • S.e = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.1 this with h' | h'
-  · exact sub_eq_zero.1 h'
-  · exact absurd h' S.e_ne
+/-! The algebra of the frame and of the point derivation lives in
+`QOU.Core.BlochRigidityAlgebra`, over a commutative ring; `toFrame` and `toGerm` package `S`
+for it, and the names below delegate to it. -/
 
-theorem smul_ebar_inj {a b : ℂ} (h : a • S.ebar = b • S.ebar) : a = b := by
-  have : (a - b) • S.ebar = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.1 this with h' | h'
-  · exact sub_eq_zero.1 h'
-  · exact absurd h' S.ebar_ne
+/-- The `±i` frame of `S`, as a `DolbeaultFrame` over `ℂ` (with `i = I`, `½ = 1/2`). -/
+noncomputable def toFrame : QOU.Core.BlochRigidityAlgebra.DolbeaultFrame ℂ S.M where
+  i := I
+  i_mul_i := I_mul_I
+  half := 1 / 2
+  two_mul_half := by norm_num
+  J := S.J
+  e := S.e
+  ebar := S.ebar
+  J_e := S.J_e
+  J_ebar := S.J_ebar
+  e_ne := S.e_ne
+  ebar_ne := S.ebar_ne
+  c₁ := S.c₁
+  c₂ := S.c₂
+  proj₁ := S.proj₁
+  proj₂ := S.proj₂
 
-theorem I_smul_I_smul (m : S.M) : I • I • m = -m := by
-  rw [smul_smul, I_mul_I, neg_one_smul]
+theorem smul_e_inj {a b : ℂ} (h : a • S.e = b • S.e) : a = b := S.toFrame.smul_e_inj h
 
-theorem c₁_e : S.c₁ S.e = 1 := by
-  apply S.smul_e_inj
-  rw [← S.proj₁, S.J_e, S.I_smul_I_smul, sub_neg_eq_add, ← two_smul ℂ, smul_smul, one_smul]
-  norm_num
+theorem smul_ebar_inj {a b : ℂ} (h : a • S.ebar = b • S.ebar) : a = b :=
+  S.toFrame.smul_ebar_inj h
 
-theorem c₂_e : S.c₂ S.e = 0 := by
-  apply S.smul_ebar_inj
-  rw [← S.proj₂, S.J_e, S.I_smul_I_smul, add_neg_cancel, smul_zero, zero_smul]
+theorem I_smul_I_smul (m : S.M) : I • I • m = -m := S.toFrame.i_smul_i_smul m
 
-theorem c₁_ebar : S.c₁ S.ebar = 0 := by
-  apply S.smul_e_inj
-  rw [← S.proj₁, S.J_ebar, smul_neg, S.I_smul_I_smul, neg_neg, sub_self, smul_zero, zero_smul]
+theorem c₁_e : S.c₁ S.e = 1 := S.toFrame.c₁_e
 
-theorem c₂_ebar : S.c₂ S.ebar = 1 := by
-  apply S.smul_ebar_inj
-  rw [← S.proj₂, S.J_ebar, smul_neg, S.I_smul_I_smul, neg_neg, ← two_smul ℂ, smul_smul,
-    one_smul]
-  norm_num
+theorem c₂_e : S.c₂ S.e = 0 := S.toFrame.c₂_e
 
-@[simp] theorem c₁_frame (a b : ℂ) : S.c₁ (a • S.e + b • S.ebar) = a := by
-  simp [S.c₁_e, S.c₁_ebar]
+theorem c₁_ebar : S.c₁ S.ebar = 0 := S.toFrame.c₁_ebar
 
-@[simp] theorem c₂_frame (a b : ℂ) : S.c₂ (a • S.e + b • S.ebar) = b := by
-  simp [S.c₂_e, S.c₂_ebar]
+theorem c₂_ebar : S.c₂ S.ebar = 1 := S.toFrame.c₂_ebar
+
+@[simp] theorem c₁_frame (a b : ℂ) : S.c₁ (a • S.e + b • S.ebar) = a := S.toFrame.c₁_frame a b
+
+@[simp] theorem c₂_frame (a b : ℂ) : S.c₂ (a • S.e + b • S.ebar) = b := S.toFrame.c₂_frame a b
 
 /-- Every covector is the sum of its `±i` parts. -/
-theorem decomp (m : S.M) : m = S.c₁ m • S.e + S.c₂ m • S.ebar := by
-  rw [← S.proj₁, ← S.proj₂, ← smul_add]
-  rw [show m - I • S.J m + (m + I • S.J m) = (2 : ℂ) • m by rw [two_smul]; abel, smul_smul]
-  norm_num
+theorem decomp (m : S.M) : m = S.c₁ m • S.e + S.c₂ m • S.ebar := S.toFrame.decomp m
 
-theorem ext_coord {m m' : S.M} (h1 : S.c₁ m = S.c₁ m') (h2 : S.c₂ m = S.c₂ m') : m = m' := by
-  rw [S.decomp m, S.decomp m', h1, h2]
+theorem ext_coord {m m' : S.M} (h1 : S.c₁ m = S.c₁ m') (h2 : S.c₂ m = S.c₂ m') : m = m' :=
+  S.toFrame.ext_coord h1 h2
 
 /-! ### Derived rules -/
 
@@ -151,23 +156,29 @@ theorem mem_const (z c : ℂ) : S.mem z (fun _ => c) := S.mem_holo analyticAt_co
 theorem d_const (z c : ℂ) : S.d (fun _ => c) z = 0 := by
   rw [S.d_holo analyticAt_const, deriv_const, zero_smul]
 
+/-- The point derivation of `S`, as a `GermDerivation` (constants enter through `mem_holo`
+and `d_holo`). -/
+def toGerm : QOU.Core.BlochRigidityAlgebra.GermDerivation ℂ ℂ S.M where
+  mem := S.mem
+  d := S.d
+  mem_const := S.mem_const
+  mem_add := S.mem_add
+  mem_mul := S.mem_mul
+  d_const := S.d_const
+  d_add := S.d_add
+  d_mul := S.d_mul
+
 theorem mem_const_mul {z : ℂ} {f : ℂ → ℂ} (c : ℂ) (hf : S.mem z f) :
-    S.mem z (fun w => c * f w) := S.mem_mul (S.mem_const z c) hf
+    S.mem z (fun w => c * f w) := S.toGerm.mem_const_mul c hf
 
 theorem d_const_mul {z : ℂ} {f : ℂ → ℂ} (c : ℂ) (hf : S.mem z f) :
-    S.d (fun w => c * f w) z = c • S.d f z := by
-  rw [S.d_mul (S.mem_const z c) hf, S.d_const, smul_zero, add_zero]
+    S.d (fun w => c * f w) z = c • S.d f z := S.toGerm.d_const_mul c hf
 
 theorem mem_sub {z : ℂ} {f g : ℂ → ℂ} (hf : S.mem z f) (hg : S.mem z g) :
-    S.mem z (fun w => f w - g w) := by
-  have := S.mem_add hf (S.mem_const_mul (-1) hg)
-  simpa [← sub_eq_add_neg] using this
+    S.mem z (fun w => f w - g w) := S.toGerm.mem_sub hf hg
 
 theorem d_sub {z : ℂ} {f g : ℂ → ℂ} (hf : S.mem z f) (hg : S.mem z g) :
-    S.d (fun w => f w - g w) z = S.d f z - S.d g z := by
-  have e : (fun w => f w - g w) = fun w => f w + (-1) * g w := by funext w; ring
-  rw [e, S.d_add hf (S.mem_const_mul (-1) hg), S.d_const_mul (-1) hg, neg_one_smul,
-    ← sub_eq_add_neg]
+    S.d (fun w => f w - g w) z = S.d f z - S.d g z := S.toGerm.d_sub hf hg
 
 theorem dz_comp {z : ℂ} {f g : ℂ → ℂ} (hg : AnalyticAt ℂ g z) (hf : S.mem (g z) f) :
     S.dz (fun w => f (g w)) z = deriv g z * S.dz f (g z) := by
@@ -203,20 +214,14 @@ variable (S : DolbeaultStructure)
 theorem dz_five {z : ℂ} {A B C D E : ℂ → ℂ} (hA : S.mem z A) (hB : S.mem z B)
     (hC : S.mem z C) (hD : S.mem z D) (hE : S.mem z E) :
     S.dz (fun w => A w - B w + C w - D w + E w) z
-      = S.dz A z - S.dz B z + S.dz C z - S.dz D z + S.dz E z := by
-  simp only [dz]
-  rw [S.d_add (S.mem_sub (S.mem_add (S.mem_sub hA hB) hC) hD) hE,
-    S.d_sub (S.mem_add (S.mem_sub hA hB) hC) hD, S.d_add (S.mem_sub hA hB) hC, S.d_sub hA hB]
-  simp only [map_add, map_sub]
+      = S.dz A z - S.dz B z + S.dz C z - S.dz D z + S.dz E z :=
+  S.toGerm.map_d_five S.c₁ hA hB hC hD hE
 
 theorem dzb_four {z : ℂ} {A B C D : ℂ → ℂ} (hA : S.mem z A) (hB : S.mem z B)
     (hC : S.mem z C) (hD : S.mem z D) :
     S.dzb (fun w => A w + B w - C w + D w) z
-      = S.dzb A z + S.dzb B z - S.dzb C z + S.dzb D z := by
-  simp only [dzb]
-  rw [S.d_add (S.mem_sub (S.mem_add hA hB) hC) hD, S.d_sub (S.mem_add hA hB) hC,
-    S.d_add hA hB]
-  simp only [map_add, map_sub]
+      = S.dzb A z + S.dzb B z - S.dzb C z + S.dzb D z :=
+  S.toGerm.map_d_four S.c₂ hA hB hC hD
 
 /-- The `∂`-form of a real function, `ω = ∂φ`. -/
 def omegaS (φ : ℂ → ℝ) (z : ℂ) : ℂ := S.dz (fun w => (φ w : ℂ)) z

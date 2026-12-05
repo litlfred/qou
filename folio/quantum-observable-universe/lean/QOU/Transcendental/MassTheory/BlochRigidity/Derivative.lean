@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Complex.RealDeriv
 import QOU.MassTheory.BlochRigidity.ComplexAlgebra
+import QOU.Core.BlochRigidityAlgebra
 
 /-!
 # Bloch–Suslin rigidity: analytic proposition D1 (chain rule)
@@ -18,8 +19,11 @@ For `φ : ℂ → ℝ` smooth on `{0,1}ᶜ` (Proposition R) write `dφ_z(w) = Re
 * `gamma_normSq_eq_mul_im`: hence `Re γ(z) · |z|² |1-z|² = k · Im z`.
 
 The only analytic inputs are Mathlib's chain, product and quotient rules, uniqueness of the
-derivative, and `ContDiffAt.isSymmSndFDerivAt`. All the algebra lives in `Algebra.lean` and
-`ComplexAlgebra.lean`.
+derivative, and `ContDiffAt.isSymmSndFDerivAt`. All the algebra lives in `Algebra.lean`,
+`ComplexAlgebra.lean` and `QOU.Core.BlochRigidityAlgebra` (the five-term arguments).
+
+Archimedean step: T1 `mixed_identity` (T1: analyticity in a continuous variable, here the
+symmetry of the second real derivative; the rest of the file is meant to be restated on cuts).
 -/
 
 open Complex
@@ -57,31 +61,27 @@ theorem hasFDerivAt_comp_holo {φ : ℂ → ℝ} {f : ℂ → ℂ} {f' y : ℂ}
 /-- The punctured plane is open. -/
 theorem isOpen_U : IsOpen ({0, 1}ᶜ : Set ℂ) := (Set.toFinite _).isClosed.isOpen_compl
 
-theorem mem_U' {z : ℂ} : z ∈ ({0, 1}ᶜ : Set ℂ) ↔ z ≠ 0 ∧ z ≠ 1 := by simp
+/-! The algebra of the five-term arguments lives in `QOU.Core.BlochRigidityAlgebra`, over a
+commutative ring with explicit inverses; the `ℂ` forms below instantiate it. -/
+
+theorem mem_U' {z : ℂ} : z ∈ ({0, 1}ᶜ : Set ℂ) ↔ z ≠ 0 ∧ z ≠ 1 :=
+  QOU.Core.BlochRigidityAlgebra.mem_compl_zero_one
 
 /-- The five arguments of the five-term relation stay in `{0,1}ᶜ`. -/
 theorem args_ne {x y : ℂ} (hx0 : x ≠ 0) (hx1 : x ≠ 1) (hy0 : y ≠ 0) (hy1 : y ≠ 1)
     (hxy : x ≠ y) :
     y / x ≠ 0 ∧ y / x ≠ 1 ∧ y / x * ((1 - x) / (1 - y)) ≠ 0 ∧
       y / x * ((1 - x) / (1 - y)) ≠ 1 ∧ (1 - x) / (1 - y) ≠ 0 ∧ (1 - x) / (1 - y) ≠ 1 := by
-  have h1x : 1 - x ≠ 0 := sub_ne_zero.2 (Ne.symm hx1)
-  have h1y : 1 - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  refine ⟨div_ne_zero hy0 hx0, ?_, mul_ne_zero (div_ne_zero hy0 hx0) (div_ne_zero h1x h1y),
-    ?_, div_ne_zero h1x h1y, ?_⟩
-  · intro h; rw [div_eq_one_iff_eq hx0] at h; exact hxy h.symm
-  · intro h
-    have : y * (1 - x) = x * (1 - y) := by
-      field_simp at h; linear_combination h
-    exact hxy (by linear_combination -this)
-  · intro h; rw [div_eq_one_iff_eq h1y] at h; exact hxy (by linear_combination -h)
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.args_ne
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1))) hx1 hy0 hxy
 
 /-- The middle argument in the form used below. -/
 theorem flip_eq {x y : ℂ} (hx0 : x ≠ 0) (hy0 : y ≠ 0) (hy1 : y ≠ 1) :
     (1 - x⁻¹) / (1 - y⁻¹) = y / x * ((1 - x) / (1 - y)) := by
-  have h1y : 1 - y ≠ 0 := sub_ne_zero.2 (Ne.symm hy1)
-  have h1y' : y - 1 ≠ 0 := sub_ne_zero.2 hy1
-  field_simp
-  ring
+  have h1y' : 1 - y⁻¹ ≠ 0 := sub_ne_zero.2 (fun h => hy1 (inv_eq_one.1 h.symm))
+  simpa only [div_eq_mul_inv] using QOU.Core.BlochRigidityAlgebra.flip_eq
+    (inv_mul_cancel₀ hx0) (inv_mul_cancel₀ hy0) (inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hy1)))
+    (inv_mul_cancel₀ h1y')
 
 theorem differentiableAt_of_U {φ : ℂ → ℝ} (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}ᶜ) {z : ℂ}
     (h0 : z ≠ 0) (h1 : z ≠ 1) : DifferentiableAt ℝ φ z :=

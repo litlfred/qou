@@ -53,6 +53,10 @@ import QOU.Core.LawvereCut
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.PolylogArgumentAlgebra
+import QOU.Core.BlochWignerArgumentAlgebra
+import QOU.Core.QuantumDilogTrunc
+import QOU.Core.DilogArgumentMaps
+import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
