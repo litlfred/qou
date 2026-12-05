@@ -39,7 +39,7 @@ No closure candidate in either pass. Items worth a preregistered check, stated m
 | Octet sum rules | `arxiv-hep-ph-0103325v4`, `arxiv-1607.01632v2` | evaluate eq 8 at the real q0 and compare with the classical 0.58 % Gell-Mann–Okubo residual; source q = e^{iπ/7} is fitted, so comparator only | octet |
 | Golden-rule width form | `jensen-nenciu2006b` (1.11, Thm 1) | form of the weak-vertex width Γ = ε² Im⟨Ψ0, A* D G D A Ψ0⟩; coupling not given | weak vertex |
 | Contact ceilings | `arxiv-1210.5756v1` | **run, below** | contact budget |
-| FCC lattice Green function | `arxiv-1004.1435v1`, `arxiv-1108.2164v?` | **run, below** | heavy Coulomb sums |
+| FCC lattice Green function | `arxiv-1004.1435v1`, `arxiv-1108.2164v2` | **run, below** | heavy Coulomb sums |
 | Isoradial Laplacian | `arxiv-math-ph-0202018v1` (Kenyon) Thm 1.1/1.2 | 2D template for an edge-share statement; check: reproduce hexagonal dimer entropy ≈ 0.1615 per vertex | edge share |
 | Fibonacci / √5 | (earlier audits) | the ratio (m_n−m_p)/m_QED(Cottingham 2020) = 2.23 ± 0.6 is within 0.01 σ of √5: carries no information at the stated error | Q_β ×2.236 |
 
