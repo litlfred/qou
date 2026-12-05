@@ -106,16 +106,27 @@ def main():
     # Lambda-outer order: the prefix for one two-row lambda is built, every bond word's diagonal
     # at that lambda is taken, and the prefix is freed before the next lambda. Peak memory is one
     # lambda block of the prefix (at A = 6 all blocks together do not fit in 15 GB).
-    xs = b.corpus_letters(x)
-    Ks = [b.corpus_letters([lt for s in w for lt in b.V(s)]) for w in todo]
+    # Prefix from the nucleon blocks (computations/probes/nucleon_blocks, PR 11652): x on S^lambda
+    # is assembled from the cached local nucleon modules in the rational GT basis, and the bond
+    # word is taken in the same basis. The diagonal of xK is the same as in the corpus orthogonal
+    # form (diagonal conjugation), so it is mapped back to the corpus tableau order.
+    sys.path.insert(0, str(HERE.parent / "nucleon_blocks"))
+    import nucleon_blocks as nb  # noqa: E402
+    F = nb.field("q0")
+    pw = [nb.letters(F, b.V(0) * 3)] * A
+    Kw = [nb.letters(F, [lt for s in w for lt in b.V(s)]) for w in todo]
     diags = [dict() for _ in todo]
     for lam in (b.base.two_row(N) if todo else []):
-        P = b.base.kct.sparse_word(xs, list(lam))
-        for k, K in enumerate(Ks):
-            Kc = b.base.kct.sparse_word(K, list(lam))
-            diags[k][lam] = [mp.fsum(P[j].get(T, b.ZERO) * v for j, v in Kc[T].items())
-                             for T in range(len(P))]
-        del P
+        lam2 = (tuple(lam) + (0,))[:2]  # nucleon_blocks writes one-row shapes as (n, 0)
+        blk, P = nb.prefix_columns_from_blocks(F, lam2, A, pw)
+        pos = {r: T for T, r in enumerate(blk.rows)}
+        order = [pos[tuple(r)] for r in b.base.tableau_rows(lam)]
+        for k, Kword in enumerate(Kw):
+            Kc = nb.sparse_word_gt(F, lam2, Kword)
+            dg = [mp.fsum(P[j].get(T, 0) * v for j, v in Kc[T].items()) for T in range(len(P))]
+            diags[k][lam] = [dg[T] for T in order]
+        del P, blk
+        nb._GTC.clear()
         print(f"  lambda {lam} done {time.time() - t0:.0f}s", flush=True)
 
     with CKPT.open("a") as fh:
