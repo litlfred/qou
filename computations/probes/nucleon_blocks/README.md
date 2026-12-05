@@ -41,3 +41,19 @@ Nothing is fitted, AME is not read, and no selection is made.
 - `spectral_variety.py`: the block-trace formula tr_λ(x^k) = Σ_S M(j,|S|) ∏ P_k(c_a, d_a) ∏ u_a^k, its ⌊A/2⌋ linear relations per k, and the relation ideal. The coordinate ring is Q(q)[e_1..e_A]. The Lean file is `QOU/Nuclear/NucleonSpectralVariety.lean`, where `trace_jet_relation` proves the relations for every A.
 - `cluster_fusion.py`: the two-row characters of a bonded nucleus at any A. The bonded cluster (a few nucleons) is computed once on the sparse GT word and then fused by Clebsch–Gordan with the closed-form characters of the free remainder. This matches the full GT characters at A = 3 and 4 and runs A = 56 in 0.06 s; the largest two-row λ there has a 49-digit dimension. The Markov ratio of a local bond does not depend on the spectator nucleons, because the Markov trace is multiplicative; the individual characters do depend on them.
 - QA: `relation_residuals(chars, A)` checks the linear relations that every producer of nucleus-word λ-traces must satisfy. A bond across a junction breaks them.
+
+## Fixed-point word engine (reading 3 at q0)
+
+`sparse_word_gt_fixed(F, lam, word, B=256)` runs the sparse GT word product on Python integers scaled by
+2^B instead of mpmath numbers, and returns an a-priori error bound with the result.
+`prefix_word_diagonal_fixed(F, lam, P, word)` gives the diagonal of x·K (what reading 3 needs) together with
+its bound. `fixed_point_bench.py` checks it against the mpf engine on every two-row λ (witness
+`fixed-point-bench.witness.json`):
+
+| A | mpf | fixed | speedup | max diff | error bound |
+|---|-----|-------|---------|----------|-------------|
+| 4 | 0.83 s | 0.19 s | 4.4× | 2e-41 | 2e-73 |
+| 5 | 24.5 s | 3.5 s | 7.1× | 4e-41 | 2e-72 |
+
+The difference sits at the mpf engine's own 40-digit rounding. The fixed-point result is the more accurate
+of the two, so it is a precision increase as well as a speedup.
