@@ -12,9 +12,12 @@ data:*
 is kept unchanged for the fundamental $V$.*
 
 > **Scope.** This is an **axiom datum**, not a derivation. Nothing in the framework produces
-> $W$; the block postulates it. Every flavour-$\mathrm{SU}(3)$ statement proved from it ---
+> $W$; the block postulates it. Every $\mathrm{SU}(3)$ statement proved from it ---
 > the :refterm[meson]{#categorical-meson} octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
-> is a consequence of the *extended* axioms, and is labelled that way.
+> is a consequence of the *extended* axioms, and is labelled that way. Since the 2026-12-05 owner ruling
+> $W$ is read as the colour triple, so the octet and decuplet statements are the arithmetic of a
+> three-dimensional object with these weights and apply to the derived, approximate flavour triple;
+> they count colour monomials when read on $W$ itself.
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
 $\Lambda^3 W \cong \mathbf{1}$ forces $n = 3$, exactly as $\Lambda^2 V \cong \mathbf{1}$ forces
