@@ -31,10 +31,13 @@ Coulomb: 2026-12-04 same-lattice radius and np unit audit, 2026-12-05 coulomb-si
 | Paper | Gap | Verdict |
 |---|---|---|
 | arXiv:1010.5321 Formulas on hyperbolic volume | hyperbolic tetrahedra, Vol(4_1) | Reference formulas for tetrahedron volume and dihedral angles. Useful as an independent cross-check of Vol(4_1)=2.0299; no gap closed. Next: cite when the tetrahedron closure constraints are used |
-| arXiv:2402.08782 Hecke-Farey coordinates for Bring's surface | Bring surface S5 (PR 12141/12157) | Directly on topic: Hecke group H4 coordinates for the regular map of Bring's surface. Not yet cited by those PRs. Needs a full read by the S5 thread |
-| arXiv:2407.04744 Magnetic structure of A<=10 nuclei (Norfolk) | mirror displacement, magnetic share | Magnetic and other EM terms are part of the non-Coulomb share (v^gamma,R) seen in the rescoring; a possible source for the residual. Needs reading |
+| arXiv:2402.08782 Hecke-Farey coordinates for Bring's surface (READ in full) | Bring surface S5 (PR 12141/12157) | Gives: Bring's surface = H/H_4(5) (index 120 by Parson's formula, regular map {5,4} with 30 vertices, 60 edges, 24 faces, genus 4, group S5), the Hecke-Farey coordinates a/(c sqrt2), b sqrt2/d with adjacency ad-2bc = +-1 mod n, the 24-vertex table for M_4(5), and a proved 20-sided fundamental polygon with side pairings (matching Rodriguez-Ruiz 1992 and Bujalance-Nolan 2012). Closes nothing in Coulomb or d; it is an explicit, checkable description of the S5 surface for the S5 thread to cite. Not yet cited by PRs 12141/12157 |
+| arXiv:2407.04744 Magnetic structure of A<=10 nuclei (Norfolk) (READ: structure, theory, interaction model, results and conclusions sections searched; not every section line by line) | mirror displacement | Concerns magnetic moments, form factors and currents only. It reports no isovector energy coefficients, no Coulomb energies and no mirror splittings, so it does not supply the non-Coulomb residual. Verdict: not applicable to this gap. Only side note: the GFMC point-proton radius keeps growing during propagation, which matters for any radius input taken from GFMC |
 | arXiv:0811.1338 Modern Theory of Nuclear Forces (Epelbaum) | repulsive partner, eps | Background review of chiral NN forces; no closure |
 | arXiv:1105.2919 Chiral EFT and nuclear forces | repulsive partner, eps = U-1 | Background review of the NN force; no numbers that fix d or eps |
 | arXiv:2207.07246 Path-integral QMC for light nuclei | radii for the Coulomb radius law | Possible source of ab initio point radii for the radius law; needs the radii tables |
 
 Still unread: the 134 qou-private PDFs (titles only). That is a second pass for a continuation PR.
+
+## Final verdict on the A=3 rescoring
+Negative with partial effect. The pp-Coulomb share moves 3H/3He from -22.2% to -9.2%, outside the preregistered +-5%. The roughly 15% of the A=3 splitting that is not pp-Coulomb (GFMC: 108 keV of 757 from K^CSB, other EM and strong CSB/CD) is a comparison fact about the target, not a derived input. The qou-private PDFs are covered by three separate reader threads and are out of scope here.
