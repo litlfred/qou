@@ -379,4 +379,23 @@ level `399` in the audit; the Lean range is what `decide` covers in seconds.) -/
 theorem pairAlgebraLabels_upto_120 : ∀ k ∈ Finset.range 121, pairAlgebraLabels k =
     if 4 ∣ k ∧ 0 < k then {k} else if k = 10 then {6} else ∅ := by decide
 
+/-! ## 6. Summary statement (the content block `prop:kirillov-ostrik-ade-bring`) -/
+
+/-- **Kirillov–Ostrik at the icosahedral level, exact shadow.** (i) At `k = 28` the trivial-twist
+labels are `{0, 10, 18, 28}` (the `E₈` algebra) and at the `E₇` level `k = 16` only `{0, 16}`;
+(ii) the second local `E₈` block has every weight `≡ 2/5`, `c(28) = 14/5`, and the level-3 Fibonacci
+weight is also `2/5`; (iii) the `2I` dimension vector satisfies `Ẽ₈ d = 2d`, `Σ d² = 120`,
+`Σ d = 30 = 28 + 2`; (iv) the twist-only candidate at `k = 13` fails `S`-positivity. -/
+theorem kirillovOstrik_icosahedral_level :
+    (trivialTwistLabels 28 = {0, 10, 18, 28} ∧ trivialTwistLabels 16 = {0, 16}) ∧
+    (confWeight 28 6 = 2 / 5 ∧ confWeight 28 12 = 2 / 5 + 1 ∧
+      confWeight 28 16 = 2 / 5 + 2 ∧ confWeight 28 22 = 2 / 5 + 4 ∧
+      centralCharge 28 = 14 / 5 ∧ confWeight 3 2 = 2 / 5) ∧
+    (adjAffE8.mulVec dimE8 = 2 • dimE8 ∧ ∑ i, dimE8 i ^ 2 = 120 ∧ ∑ i, dimE8 i = 28 + 2) ∧
+    pairAlgebraLabels 13 = ∅ :=
+  ⟨⟨trivialTwist_E8, trivialTwist_level16⟩,
+    ⟨E8_local_twist.1, E8_local_twist.2.1, E8_local_twist.2.2.1, E8_local_twist.2.2.2,
+      centralCharge_28, confWeight_3_2⟩,
+    mcKay_E8, pairAlgebraLabels_13⟩
+
 end QOU.BringsSurface.KirillovOstrikADE
