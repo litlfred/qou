@@ -35,6 +35,11 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    {
+      kind: "caveat",
+      date: "2026-11-28",
+      body: "Conjecture audit 2026-11-28 (chunk C): **NOT-A-CONJECTURE (definition in disguise).** 𝒪_n has no definition independent of V_{j_n}⊗V_{j_n}; the Lean class is \"shellDim n = [n]² (cleared)\" for a free `shellDim`. The identity [n]² = Σ[2ℓ+1] is the q-Clebsch–Gordan rule, proved (`qCG_self_square`). Content would come from an independent 𝒪_n, e.g. the normal-bundle conjecture. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): proved for every $n$ in the Lean sibling as `qCG_self_square`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean sibling records this as `subshell_decomposition_of_self_square`, derived from the conjectural hypothesis rather than assumed alongside it, together with a concrete refuting witness `not_selfSquare_linear` showing that the class is not satisfied by an arbitrary dimension function." },
     {

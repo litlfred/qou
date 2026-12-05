@@ -1,6 +1,6 @@
 import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
 import QOU.Transcendental.QCalculus.PhiBProdDivisor
-import QCalculus.PhiBProdOrderNeTop
+import QOU.Transcendental.QCalculus.PhiBProdOrderNeTop
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.Meromorphic.Order

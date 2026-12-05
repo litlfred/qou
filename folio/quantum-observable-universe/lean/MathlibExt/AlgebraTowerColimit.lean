@@ -28,7 +28,7 @@ No injectivity of the `f n` is assumed or used: `H n` is the *image* of level `n
 Sorry-free; axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
 
-namespace QOU.MathlibExt.AlgebraTowerColimit
+namespace AlgebraTowerColimit
 
 variable {K : Type*} [CommRing K] (G : ℕ → Type*) [∀ n, Ring (G n)] [∀ n, Algebra K (G n)]
   (f : ∀ n, G n →ₐ[K] G (n + 1))
@@ -136,4 +136,4 @@ theorem exists_ofₐ (y : Lim G f) : ∃ n x, ofₐ G f n x = y := by
   induction y using DirectLimit.induction (f := inclLE G f) with
   | ih i x => exact ⟨i, x, rfl⟩
 
-end QOU.MathlibExt.AlgebraTowerColimit
+end AlgebraTowerColimit

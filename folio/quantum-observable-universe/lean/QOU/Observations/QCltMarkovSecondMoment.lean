@@ -32,7 +32,9 @@ namespace QOU.Observations.QCltMarkovSecondMoment
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.Core.CutLimit
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+section Ring
+
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- The generator `e_i` on level `n`. -/
 noncomputable abbrev gen {n : ℕ} (i : Fin n) : TLFin K δ n := e K δ adjFin i
@@ -100,12 +102,19 @@ theorem tau_S_sq (n : ℕ) :
   simp only [S, Finset.sum_mul, Finset.mul_sum, map_sum, tau_X_mul_X T]
   simp; ring
 
-/-- The normalised second moment `τ_n(S_n²)/n`. -/
-noncomputable def secondMoment (n : ℕ) : K := T.τ n (S (δ := δ) ε n * S ε n) / n
+/-- The normalised second moment `τ_n(S_n²)/n` (`/ n` read as `* Ring.inverse n`). -/
+noncomputable def secondMoment (n : ℕ) : K := T.τ n (S (δ := δ) ε n * S ε n) * Ring.inverse (n : K)
 
-theorem secondMoment_eq {n : ℕ} (hn : (n : K) ≠ 0) :
+theorem secondMoment_eq {n : ℕ} (hn : IsUnit (n : K)) :
     secondMoment T n = δ * ε - ε ^ 2 := by
-  rw [secondMoment, tau_S_sq]; field_simp
+  rw [secondMoment, tau_S_sq]
+  linear_combination (δ * ε - ε ^ 2) * Ring.mul_inverse_cancel _ hn
+
+end Ring
+
+section Limit
+
+variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- In characteristic zero the normalised second moment converges to `δε − ε²`. -/
 theorem secondMoment_converges [LinearOrder K] [IsStrictOrderedRing K] :
@@ -113,7 +122,10 @@ theorem secondMoment_converges [LinearOrder K] [IsStrictOrderedRing K] :
   apply convergesTo_of_tendstoEps
   intro η hη
   refine ⟨1, fun n hn => ?_⟩
-  rw [secondMoment_eq T (by exact_mod_cast (show n ≠ 0 by omega)), sub_self, abs_zero]
+  rw [secondMoment_eq T (isUnit_iff_ne_zero.mpr (by exact_mod_cast (show n ≠ 0 by omega))),
+    sub_self, abs_zero]
   exact hη
+
+end Limit
 
 end QOU.Observations.QCltMarkovSecondMoment

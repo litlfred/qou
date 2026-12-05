@@ -20,6 +20,7 @@ export default conjecture({
     "prop:confinement-operator-selection",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE + ROUNDED NUMERICS IN LEAN. The .md says the nucleon NF does not depend on the photon coefficients by construction, and the quark flavours are inputs. The Lean context is inhabited by a 1×1 matrix built from 3-decimal rounded literals (−0.100 + 0.036 + …), which is a float-style table, not a derivation.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "caveat",
       date: "2026-11-24",

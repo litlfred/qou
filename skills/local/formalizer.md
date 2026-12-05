@@ -218,6 +218,16 @@ specialisation is cheap (drop the parameter); `ℝ` → generic refactor
 is much harder once downstream code accretes archimedean assumptions
 silently. When in doubt, start generic.
 
+### Transcendental results: one archimedean step (STRICT, owner 2026-12-04)
+
+Before drafting anything that touches exp, log, π, Γ, ζ, Li_s, θ, Φ_b, a limit, an
+integral or a norm: follow `qou-lean-rules` §7e. State it on cuts in Core
+(`QOU.Core.ArchimedeanStep.AdelicStep`: q-tower + one tail rate), reach ℝ only through
+`QOU/Transcendental/Realisation/`, identify Mathlib functions only in
+`QOU/Transcendental/Bridges/`, and give any other Transcendental file exactly one
+`Archimedean step: T1|T2|T3 <decl>`. Run
+`python3 scripts/transcendental-per-theorem-audit.py --check` before committing.
+
 ### Pre-commit Lean ratchets (STRICT, owner 2026-12-03)
 
 Before committing any `.lean` change, run `python3 scripts/lean-qa.py --fast`.
@@ -225,6 +235,15 @@ It fails when the tree adds a module outside `QOU/Transcendental/` that uses
 analysis, a factorial division before the archimedean layer (restate with
 Mathlib `DividedPowers I`, `hI.dpow`), gratuitous `ℝ` on the algebraic side, or
 a `QOU` namespace inside `MathlibExt`. Fix the source; never widen a baseline.
+For a new MathlibExt family, pick one Mathlib-style top-level namespace per
+topic (e.g. `Hypermap`, `VoltageGraph`), not a child of a sibling family:
+a child namespace sees every parent name, so `Hypermap.restr` shadowed
+`Sys.restr` when the voltage files were first renamed to `Hypermap.Voltage`
+(MathlibExt namespace drain, 2026-12-04). After a rename, grep for relative references
+such as `MathlibExt.Foo.bar` that only resolved inside the old `QOU.` prefix.
+Inside any `QOU.*` namespace write `open _root_.MathlibExt`, never bare
+`open MathlibExt`: once `QOU.MathlibExt` is in the import closure the bare form
+opens that one instead, and a later import silently changes what it means.
 The full table (`--all`) runs on publish; see `qou-qa-gates`.
 
 ### Pre-commit base-ring GATE (STRICT — "it compiles" is NOT the gate)

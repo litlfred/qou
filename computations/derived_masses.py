@@ -379,10 +379,16 @@ def e_0_full_mev() -> mp.mpf:
     `e_0_full_li2q_mev`) gives a numerically close value — the two
     candidates differ at higher correction orders, and the
     categorical resolution awaits the conjecture above.
+
+    **Owner ruling 2026-12-04 (U-1 on the braid class).** The scale is now m_e/f with
+    f = q²(q²−1)/(q⁴+1) the rewrite share of the electron's class mass, tower-summed:
+    E_0^{full}/u, u = q(q+1)/(q⁴+1) (Lean `QOU.Observations.E0BraidClassUnit`). The
+    E_0 form above is the u → 1 truncation, kept as the backup (`qbeta_e0.tower_summed`).
     """
     q0 = _q_0()
     hbar_q = (q0 - 1) / q0
-    return e_0_n0_mev() / (1 - hbar_q ** 2)
+    u = q0 * (q0 + 1) / (q0 ** 4 + 1)
+    return e_0_n0_mev() / (1 - hbar_q ** 2) / u
 
 
 @lru_cache(maxsize=None)
@@ -622,13 +628,33 @@ def eps_flavour_v3(q=None) -> mp.mpf:
         return (q0 ** 2 - 1) * P / (q0 ** 4 * (q0 ** 2 + 1) ** 3)
 
 
-def q_beta_scored_mev(q=None, m_e=None) -> mp.mpf:
-    """The SCORED Q_β (owner ruling D1 = A, 2026-11-20): |ε_flavour(V³)|·E₀.
+def eps_flavour_v3_per_state(q=None) -> mp.mpf:
+    """Per-state β functional: ``([2]³/3)·ε_flavour(V³)``.
+
+    Owner ruling 2026-12-05 (card ``cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF``,
+    *"Per-state expectation (÷ dim W)"*): sector masses are per-state expectations
+    ``Tr_s(K^{⊗3}β)/dim W_s``, so the β functional divides each sector's K-weighted trace by
+    ``dim W = 3`` instead of the Markov normalisation ``[2]³``. ``[2]³ = (q²+1)³/q³``.
+    Classical value 2 (``QBetaGapClassicalLocalization.classical_value_sector_normalised``);
+    Lean ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``.
+    """
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = _q_0() if q is None else _resolve_q(q)
+        return (q0 ** 2 + 1) ** 3 / (3 * q0 ** 3) * eps_flavour_v3(q0)
+
+
+def q_beta_scored_mev(q=None, m_e=None, normalisation: str = "per-state") -> mp.mpf:
+    """The SCORED Q_β (owner ruling D1 = A, 2026-11-20): |ε|·E₀.
+
+    ``normalisation="per-state"`` (default, owner ruling 2026-12-05, PR #11699):
+    ``ε = ([2]³/3)·ε_flavour(V³)`` (``eps_flavour_v3_per_state``).
+    ``normalisation="markov"`` (backup, the 2026-11-20 form): ``ε = ε_flavour(V³)``,
+    the whole-space ``÷[2]³`` share. Kept labelled for comparison.
 
     E₀ is the canonical tower-summed scale (``qbeta/qbeta_e0.canonical``,
-    canonical by the 2026-09-03 full-tower ruling; its series is open, bean
-    ``qou-y3bm``). At the proton q₀ this is 0.325433929 MeV (−58.4 % vs
-    CODATA), CONDITIONAL on conjectures C1–C3 (``QOU.QBeta.DecayConjectures``),
+    canonical by the 2026-09-03 full-tower ruling; the tower is derived from the Frobenius
+    dual, PR #11633). At the proton q₀ (U-1 unit): per-state 0.9483442 MeV (+21.2 % vs
+    CODATA); Markov backup 0.3498790 MeV (−55.3 %). Both CONDITIONAL on conjectures C1–C3 (``QOU.QBeta.DecayConjectures``),
     none proved. D2 (owner 2026-11-20): this number is Q_β, so
     m_n = m_p + Q_β + m_e.
 
@@ -639,7 +665,13 @@ def q_beta_scored_mev(q=None, m_e=None) -> mp.mpf:
     with mp.workdps(max(50, mp.mp.dps)):
         q0 = _q_0() if q is None else _resolve_q(q)
         me = M_E_MEV if m_e is None else m_e
-        return abs(eps_flavour_v3(q0)) * _qbeta_e0.canonical(q=q0, m_e=me)
+        if normalisation == "per-state":
+            eps = eps_flavour_v3_per_state(q0)
+        elif normalisation == "markov":
+            eps = eps_flavour_v3(q0)
+        else:
+            raise ValueError(f"unknown normalisation {normalisation!r}")
+        return abs(eps) * _qbeta_e0.canonical(q=q0, m_e=me)
 
 
 class RetiredMixedBaseWarning(UserWarning):

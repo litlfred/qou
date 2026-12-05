@@ -1,7 +1,7 @@
 import MathlibExt.VoltageMonodromy
 
 /-!
-# `QOU.RiemannSurface.VoltageMonodromy` (reachability) — how holonomy changes under a move
+# `VoltageGraph` (reachability) — how holonomy changes under a move
 
 Thread "Close the Bring surface gaps", bean `qou-gu23`, step (iii) stage 2b (owner card
 2026-12-03 23:09Z, "A. Port hypermap genus to Lean").
@@ -32,9 +32,9 @@ in the library.
 
 set_option autoImplicit false
 
-namespace QOU.RiemannSurface.VoltageMonodromy
+namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 
 /-! ## 1. Reachability -/
 
@@ -259,4 +259,4 @@ theorem hol_le_of_pendant (hH : H ≤ eqv G E) (hH' : H' ≤ eqv G E)
 
 end Lifted
 
-end QOU.RiemannSurface.VoltageMonodromy
+end VoltageGraph

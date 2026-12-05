@@ -86,7 +86,7 @@ not show it holds.
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 -/
 
-namespace QOU.QBeta.FiveTwoFiveTermArguments
+namespace FiveTwoFiveTermArguments
 
 variable {K : Type*} [Field K] {x q r s : K}
 
@@ -317,4 +317,4 @@ theorem numerators_of_abel (L : K → K) (L1 : K)
     (hB_of_five_term L hx hq hs fiveB)
     (hC_of_five_term L hx hr hs fiveC)
 
-end QOU.QBeta.FiveTwoFiveTermArguments
+end FiveTwoFiveTermArguments

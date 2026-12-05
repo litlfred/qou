@@ -29,7 +29,7 @@ chirped Gaussian of width `√N` keeps `≈ |a|^{-1/2}` of mass: no cancellation
 Pure complex analysis; no knots.  Upstreamable.  Archimedean (ℂ).
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Complex
 
@@ -212,4 +212,4 @@ theorem norm_cpow_half_sq (a : ℂ) : ‖a ^ (1 / 2 : ℂ)‖ ^ 2 = ‖a‖ := b
   rw [h, Complex.norm_cpow_real, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg _)]
   norm_num
 
-end QOU.MathlibExt
+end MathlibExt

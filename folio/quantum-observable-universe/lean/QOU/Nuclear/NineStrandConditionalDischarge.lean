@@ -347,12 +347,11 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
     rw [← hL_rest, ← heq, hΩ0]
   have hHopf : NineStrandHopfQuantum mn mp me ΔF :=
     (hopf_iff_omega_massless mn mp me (E.restEnergy E.sixUnknots) ΔF).2 hΩ0
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, 1, kWeight q 2 3 * tc, 1,
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], rfl, hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   have hQ : qValue mn mp me = 2 * Λ * L q :=
     @qbeta_eq_release R K _ _ L Λ q mn mp me ΔF hFact hHopf
   exact ⟨⟨hΩ0, hneq⟩, hHopf, hFact, hRel, hQ⟩
@@ -388,13 +387,11 @@ theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRi
     unfold kWeight
     change q ^ 6 * (q⁻¹) ^ 6 = 1
     rw [← mul_pow, mul_inv_cancel, one_pow]
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, kWeight q 3 6, kWeight q 2 3 * tc,
-      kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)),
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], by rw [hpair, hk36], hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, hpair, hk36, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   exact ⟨hadd, hpair, hk36, hFact, hRel⟩
 
 /-- Partial trace `tr_B : Matrix (α × β) (α × β) R → Matrix α α R` across the torus cut
@@ -1467,8 +1464,14 @@ theorem weyl_balanced_gq_sinh_bar_even_commRing
     mul_pos hsq1 (by linarith)
   linarith
 
-/-- Conditional hypothesis class (`§3b-cond`) selecting the Weyl-balanced `2 sinh(τ/2)`-normalized
-finite-`q₀` quantum-dilogarithm scale `Λ = 8 * G_q^sinh * me` (pending `M_tower` normalization pin). -/
+/-- **Self-assuming placeholder, not a conditional hypothesis.** Its only field is the scale
+`Λ = 8 * G_q^sinh * me` itself, and `Gq_sinh` is a free variable with no Lean definition, so the class
+constrains nothing and fails `§3b-cond` item 5 (red team, issue #11257; owner card 2026-12-04). No
+theorem takes it as a hypothesis. The restated carrier, with the bar-invariance premise and the
+monomial normaliser form as fields and the scale as a theorem, is
+`QOU.Nuclear.WeylBalancedReleaseParity.WeylBalancedHermitianScale` (`scale_eq_of_hermitian`).
+The scale `8G·m_e` itself was selected among corpus scales, so the scorecard row that uses it is
+labelled Selected. Kept, not deleted, so existing references resolve. -/
 class WeylBalancedFiniteQDilogScale {K : Type*} [CommRing K] (Λ Gq_sinh me : K) : Prop where
   scale_eq : Λ = 8 * Gq_sinh * me
 
@@ -1582,34 +1585,42 @@ theorem fifteen_strand_tritium_qbeta_reduction {R K : Type*} [CommRing R] [CommR
     linear_combination hstrong
   exact ⟨hred, hred.trans (by rw [hq9])⟩
 
-/-- **Certified Rational Check on the Fifteen-Strand Tritium Endpoint (`ℚ`, in `keV`):**
-At the nine-strand classical Borromean release `Q₉ ∈ [78139/100, 78140/100]` (`781.39–781.40 keV`)
-and mirror Coulomb displacement `ΔE_Coul ∈ [76375/100, 76376/100]` (`763.75–763.76 keV`),
-`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [1763/100, 1765/100]` (`17.63–17.65 keV > 0`, with exact nominal
-difference `78140/100 − 76376/100 = 1764/100` = `17.64 keV`). -/
-theorem tritium_qbeta_classical_coulomb_rat (Q9_keV dE_coul_keV : ℚ)
-    (hQ_lo : 78139 / 100 ≤ Q9_keV) (hQ_hi : Q9_keV ≤ 78140 / 100)
-    (hC_lo : 76375 / 100 ≤ dE_coul_keV) (hC_hi : dE_coul_keV ≤ 76376 / 100) :
-    (78140 / 100 : ℚ) - 76376 / 100 = 1764 / 100 ∧
-    1763 / 100 ≤ Q9_keV - dE_coul_keV ∧
-    Q9_keV - dE_coul_keV ≤ 1765 / 100 ∧
-    (0 : ℚ) < Q9_keV - dE_coul_keV := by
-  exact ⟨by norm_num, by linarith, by linarith, by linarith⟩
+/-- **Interval arithmetic for the fifteen-strand tritium endpoint.** If the nine-strand release
+lies in `[a, b]` and the mirror Coulomb displacement in `[c, d]`, then
+`Q_{β⁻}(³H) = Q₉ − ΔE_Coul ∈ [a − d, b − c]`, and it is positive when `d < a`. The bounds are free:
+no measured value enters the statement (the AME mirror split and the measured `Q_{β⁻}(³H)` are
+comparison columns in the scorecard, not inputs here; red team, issue #11257). The earlier
+statement with the AME literals and the `norm_num` bracket theorem on `0.78156 / 0.76375 / 0.01859`
+are kept in the Recycle Bin: branch `cat/cat-harness/fsh-guts`, folder
+`retired-decls/2026-12-04-np-qbeta-redteam/`. -/
+theorem tritium_qbeta_classical_coulomb_rat (Q9 dE a b c d : ℚ)
+    (hQ_lo : a ≤ Q9) (hQ_hi : Q9 ≤ b) (hC_lo : c ≤ dE) (hC_hi : dE ≤ d) :
+    a - d ≤ Q9 - dE ∧ Q9 - dE ≤ b - c ∧ (d < a → (0 : ℚ) < Q9 - dE) := by
+  exact ⟨by linarith, by linarith, fun h => by linarith⟩
 
-/-- **Certified Rational Brackets for `G_q^sinh` (`0.78156 MeV`) Paired with `0.76375 MeV` & `0.75783 MeV` Coulomb (`ℚ`):**
-Certifies in `ℚ` (`MeV`) both `0.78156 − 0.76375 = 0.01781 MeV` (`17.81 keV`, `−4.2%` vs `18.59 keV`)
-and `0.78156 − 0.75783 = 0.02373 MeV` (`23.73 keV`), cutting `Table 3.4a`'s `+97.50%` TM-proxy error. -/
-theorem tritium_qbeta_sinh_coulomb_brackets_rat :
-    (78156 / 100000 : ℚ) - 76375 / 100000 = 1781 / 100000 ∧
-    (78156 / 100000 : ℚ) - 75783 / 100000 = 2373 / 100000 ∧
-    |(1781 / 100000 : ℚ) - 1859 / 100000| < |(3675 / 100000 : ℚ) - 1859 / 100000| := by
-  refine ⟨by norm_num, by norm_num, ?_⟩
-  norm_num
+/-- **Conjecture: strong charge symmetry on the `K₃` triangle** (`§3b-cond`, no instance). The
+strong bond conductances of the three-nucleon triangle are charge symmetric, `χpp = χnn`.
+Owner card 2026-12-04 (16:41Z), *"Restate as χpp = χnn, re-score"*: this replaces the class
+`TritiumMirrorCoulombClosure` (`dE = E_C(³He) − E_C(³H)`), which held by naming `dE`
+(`BetaDecayConjectureAudit`). With it, `fifteen_strand_tritium_qbeta_reduction` gives
+`Q_β(³H) = Q_β(n) − ΔE_C`; the endpoint identity `Q_β(³H) = Q_β(n) − (B(³H) − B(³He))` is
+kinematic (`BetaDecayConjectureAudit.qValueTritium_eq_kinematic`). The literature puts
+charge-symmetry breaking at about 10 % of the ³He–³H binding difference (Okamoto–Nolen–Schiffer). -/
+class StrongChargeSymmetryK3 {R : Type*} [CommRing R] (χnn χpp : R) : Prop where
+  charge_symmetric : χpp = χnn
 
-/-- Conditional hypothesis class (`§3b-cond`) recording the mirror Coulomb input `ΔE_C(³He − ³H)`
-used to evaluate the 15-strand `³H → ³He` endpoint once `ΔB_{strong+Tellegen} = 0` is discharged. -/
-class TritiumMirrorCoulombClosure {K : Type*} [CommRing K] (dE_coul E_Coul_H3 E_Coul_He3 : K) : Prop where
-  coulomb_diff_eq : dE_coul = E_Coul_He3 - E_Coul_H3
+/-- **Under `StrongChargeSymmetryK3`, the tritium endpoint is the neutron release minus the Coulomb
+difference.** -/
+theorem tritium_qbeta_of_charge_symmetry {R K : Type*} [CommRing R] [CommRing K]
+    (L : UnitLog R K) (mn mp me Λ E_Coul_H3 E_Coul_He3 : K) (q : Rˣ)
+    (χnn χpp χnp : R) [hcs : StrongChargeSymmetryK3 χnn χpp]
+    (F : Matrix (Fin 2) (Fin 2) R → R → K)
+    (hq9 : qValue mn mp me = 2 * Λ * L q) :
+    qValueTritium mn mp me (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+        (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+      2 * Λ * L q - (E_Coul_He3 - E_Coul_H3) :=
+  (fifteen_strand_tritium_qbeta_reduction L mn mp me Λ E_Coul_H3 E_Coul_He3 q χnn χpp χnp
+    hcs.charge_symmetric F hq9).2
 
 /-- **Master Package (`nine_strand_conditional_discharge_package`, `[CommRing R]`):**
 Combines in a single verified statement:

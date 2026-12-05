@@ -1,0 +1,54 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "kim-song2018",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 539,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/arxiv-1704.05621v2/arxiv-1704.05621v2.pdf"
+        },
+        "id": "kim-song2018",
+        "status": "unreviewed",
+        "note": "Examined: library/arxiv-1704.05621v2. Source arXiv page: https://arxiv.org/abs/1704.05621. The PDF itself is not committed (owner ruling 2026-11-25); it is uploads/ in litlfred/qou-private commit d98adc5f6db9.",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Proves Chapoton's Newton-polygon conjecture for order polytopes and gives a linear-extension formula for their q-Ehrhart polynomials. Useful only if a q-ILP feasible region is an order polytope (a poset of precedence constraints).",
+          "keyResults": [
+            {
+              "locator": "Prop 2.2",
+              "statement": "E_P(x) = sum over linear extensions pi of q^{maj pi}/[m]_q! prod_{i=1}^m ([i - des pi]_q + q^{i - des pi} x).",
+              "useForFolio": "Closed form for order-polytope Z(q).",
+              "targets": [
+                "PR #11348 docs/audits/2026-12-04-q-ilp-partition-function.md (Z(q) of the reading-3 photon-pair chain)"
+              ]
+            },
+            {
+              "locator": "Thm 2.5",
+              "statement": "Newton polygon of [m]_q! E_P(x) is C(b_1,...,b_m; binom(m+1,2)), b_i the sorted maximal chain lengths.",
+              "useForFolio": "Shape constraint on (q, x) degrees; a check on any computed polynomial."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "no-action",
+              "rationale": "Hold as background until a feasible region is shown to be an order polytope."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-04T16:49:39.380Z"
+        }
+      }
+    }
+  ]
+}

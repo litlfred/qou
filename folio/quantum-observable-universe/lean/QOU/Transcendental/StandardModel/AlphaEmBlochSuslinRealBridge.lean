@@ -6,7 +6,7 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.StandardModel.AlphaEmConditionalReduction
 import QOU.Transcendental.MathlibExt.DilogPartAConvergence
 import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
-import QOU.MassTheory.BlochRigidity.Instance
+import QOU.Transcendental.MassTheory.BlochRigidity.Instance
 
 /-!
 # Archimedean `ℂ` / `ℝ` Bloch–Suslin, Faddeev–`Li₂`, & Form-B / Form-C Minimal Kernel Bridge (`qou-aemd`)

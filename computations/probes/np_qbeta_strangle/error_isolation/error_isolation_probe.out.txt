@@ -1,0 +1,130 @@
+q0 (proton) = 1.109978582751380807591669   h = 0.2090602988   ln q0 = 0.1043407203   tower = 1.009914519
+targets: (i) m_n-m_p = 1.29333236 MeV (Q_beta 0.78233340931);  (ii) GLR 1.87+-0.16;  (iii) BMW 2.52+-0.29
+python table m_n = 939.56542179 (ACCURACY.md uses 939.56542194; 1.5e-7 MeV, immaterial here)
+
+== R1_T3: T^3 weight-trace split (scored, C1-C3)
+   X = 0.325433928735 MeV   fixed = 0.51099895069   D = m_n-m_p model = 0.836432879425   (Q = m_e*R(q); D = m_e + Q)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor tick (q+1)/q^2  [E0*h/me]              =    1.71257203832   q->1 survives (value at 1 = 2.0); O(h) part 0.85628602
+   factor count tau=tr_Wp V^3                    =    2.99418581298   q->1 survives (value at 1 = 3.0); O(h) part 0.99806194
+   factor norm 1/[2]^3                           =   0.122978901028   q->1 survives (value at 1 = 0.125); O(h) part 0.98383121
+   factor tower 1/(1-hbar^2)                     =    1.00991451914   q->1 survives (value at 1 = 1.0); O(h) part 1.0099145
+   F needed on X:  (i) 2.40397   (ii) 4.1759661 [3.6843..4.6676]   (iii) 6.1732993 [5.2822..7.0644]
+   (i)+model EM: F on X ranges 3.50988 .. 4.62224
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 28.8115
+
+== R2_cell_x1_order0: flavour cell 2E0 ln q0, x1, order-zero E0
+   X = 0.87353662138 MeV   fixed = 0.0   D = m_n-m_p model = 0.87353662138   (D = k*2E0 ln q0 (strong part, no m_e))
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor count k                                =              1.0   q->1 survives (value at 1 = 1.0); O(h) part 1.0
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor E0/m_e * ln q = ln q/(q(q-1))          =   0.854734261392   q->1 survives (value at 1 = 1.0); O(h) part 0.85473426
+   F needed on X:  (i) 1.4805703   (ii) 2.1407231 [1.9576..2.3239]   (iii) 2.8848247 [2.5528..3.2168]
+   (i)+model EM: F on X ranges 1.89257 .. 2.30698
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 19.243
+
+== R2_cell_x1_tower: flavour cell 2E0 ln q0, x1, tower E0
+   X = 0.88219731693 MeV   fixed = 0.0   D = m_n-m_p model = 0.88219731693   (D = k*2E0^tower ln q0)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor count k                                =              1.0   q->1 survives (value at 1 = 1.0); O(h) part 1.0
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor E0/m_e * ln q = ln q/(q(q-1))          =   0.854734261392   q->1 survives (value at 1 = 1.0); O(h) part 0.85473426
+   factor tower 1/(1-hbar^2)                     =    1.00991451914   q->1 survives (value at 1 = 1.0); O(h) part 1.0099145
+   F needed on X:  (i) 1.4660352   (ii) 2.1197072 [1.9383..2.3011]   (iii) 2.8565038 [2.5278..3.1852]
+   (i)+model EM: F on X ranges 1.87399 .. 2.28433
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 17.6118
+
+== R2_cell_x2_order0: flavour cell 2E0 ln q0, x2, order-zero E0
+   X = 1.74707324276 MeV   fixed = 0.0   D = m_n-m_p model = 1.74707324276   (D = k*2E0 ln q0 (strong part, no m_e))
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor count k                                =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor E0/m_e * ln q = ln q/(q(q-1))          =   0.854734261392   q->1 survives (value at 1 = 1.0); O(h) part 0.85473426
+   F needed on X:  (i) 0.74028514   (ii) 1.0703615 [0.97878..1.1619]   (iii) 1.4424123 [1.2764..1.6084]
+   (i)+model EM: F on X ranges 0.946287 .. 1.15349
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 0.15813
+
+== R2_cell_x2_tower: flavour cell 2E0 ln q0, x2, tower E0
+   X = 1.76439463386 MeV   fixed = 0.0   D = m_n-m_p model = 1.76439463386   (D = k*2E0^tower ln q0)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor count k                                =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor E0/m_e * ln q = ln q/(q(q-1))          =   0.854734261392   q->1 survives (value at 1 = 1.0); O(h) part 0.85473426
+   factor tower 1/(1-hbar^2)                     =    1.00991451914   q->1 survives (value at 1 = 1.0); O(h) part 1.0099145
+   F needed on X:  (i) 0.73301762   (ii) 1.0598536 [0.96917..1.1505]   (iii) 1.4282519 [1.2639..1.5926]
+   (i)+model EM: F on X ranges 0.936997 .. 1.14217
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 0.149327
+
+== R3_9s_ruled: 9-strand, ruled unit Lambda=m_e/(-ln tau_e)
+   X = 0.288693398581 MeV   fixed = 0.51099895069   D = m_n-m_p model = 0.799692349271   (Q = 2 Lambda ln q0 (C9-F, C9-H, C9-Lambda_e); vanishes at q=1)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor ln q                                   =    0.10434072032   O(h): vanishes at q=1
+   factor 1/(-ln tau_e)                          =    2.70727902561   q->1 survives (value at 1 = 1.442695); O(h) part 1.8765428
+   F needed on X:  (i) 2.709911   (ii) 4.7074199 [4.1532..5.2616]   (iii) 6.9589435 [5.9544..7.9635]
+   (i)+model EM: F on X ranges 3.95656 .. 5.21049
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 44.9682
+
+== R4_9s_towerE0: 9-strand, Lambda = tower E0
+   X = 0.88219731693 MeV   fixed = 0.51099895069   D = m_n-m_p model = 1.39319626762   (identical to m_e + R2 tower cell x1)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor ln q * E0^t/m_e                        =   0.863208540584   q->1 survives (value at 1 = 1.0); O(h) part 0.86320854
+   F needed on X:  (i) 0.88680094   (ii) 1.5404729 [1.3591..1.7218]   (iii) 2.2772695 [1.9485..2.606]
+   (i)+model EM: F on X ranges 1.29476 .. 1.7051
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 0.620382
+
+== R5_9s_8G: 9-strand, Lambda = 8G m_e (backup C9-Lambda, selected)
+   X = 0.781399236251 MeV   fixed = 0.51099895069   D = m_n-m_p model = 1.29239818694   (selected among corpus scales; not scored)
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor 8G                                     =    7.32772475342   q->1 survives (value at 1 = 7.3277248); O(h) part 1.0
+   factor ln q                                   =    0.10434072032   O(h): vanishes at q=1
+   F needed on X:  (i) 1.0011955   (ii) 1.7391891 [1.5344..1.944]   (iii) 2.5710302 [2.1999..2.9422]
+   (i)+model EM: F on X ranges 1.46178 .. 1.92505
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 1.00474
+
+== R6_9s_Gq_sinh: 9-strand, Lambda = 8 G_q^sinh m_e
+   X = 0.781560106155 MeV   fixed = 0.51099895069   D = m_n-m_p model = 1.29255905684   (WeylBalancedFiniteQDilogScale; bar-odd premise open (qou-c8oh))
+   factor scale m_e                              =    0.51099895069   unit (CAL-1)
+   factor 2                                      =              2.0   q->1 survives (value at 1 = 2.0); O(h) part 1.0
+   factor 8 G_q^sinh                             =    7.32923334252   q->1 survives (value at 1 = 7.3277248); O(h) part 1.0002059
+   factor ln q                                   =    0.10434072032   O(h): vanishes at q=1
+   F needed on X:  (i) 1.0009894   (ii) 1.7388311 [1.5341..1.9435]   (iii) 2.570501 [2.1994..2.9416]
+   (i)+model EM: F on X ranges 1.46148 .. 1.92465
+   tau_n(route)/tau_n(meas) via phase space (Fermi fn 1): 1.00392
+
+tau_n sensitivity: d ln tau_n / d ln Q_beta = -3.9544094 at measured Q (Fermi function = 1, no radiative corrections)
+
+== Item 3: q=1 coefficient of Q/m_e needed under R1's O(h) shape (Oh = 0.8491444149)
+   need (i) total                            1.802977518
+   need (ii) GLR strong                      3.131974564
+   need (iii) BMW strong                     4.629974486
+   need (i)+EM N0-S0 pair, H-cell            2.655685166
+   need (i)+EM N0-S0 + magnetic              2.632408552
+   need (i)+EM N1-S0 contact ball            2.745565161
+   need (i)+EM N0-S1 total density           3.08203899
+   need (i)+EM N1-S1                         3.216628521
+   need (i)+EM N0-S2                         3.308121747
+   need (i)+EM N1-S2                         3.466679278
+   O(h) shapes on record: R1 T3 0.84914441, cell order0 0.85473426, cell tower 0.86320854
+   cand N8 global 1/[2]^3 (scored)                           q=1     0.75  /need(i) 0.415979  Q range 0.32543..0.33082 MeV
+   cand N6 divide by dim H_3 = |S_3| = 6                     q=1      1.0  /need(i) 0.554638  Q range 0.43391..0.4411 MeV
+   cand NQ W_p+W_n quantum dim 3[2]                          q=1      1.0  /need(i) 0.554638  Q range 0.43391..0.4411 MeV
+   cand P2 x pair count n-1=2 (sum_pairs_lt_three) on N8     q=1      1.5  /need(i) 0.831957  Q range 0.65087..0.66165 MeV
+   cand W3 divide by dim W_p = 3                             q=1      2.0  /need(i)  1.10928  Q range 0.86782..0.8822 MeV
+   cand C2 flavour cell (k=1) in place of tick*count*norm    q=1      2.0  /need(i)  1.10928  Q range 0.86782..0.8822 MeV
+   cand I1 isospin-1/2 isotypic only                         q=1      0.5  /need(i) 0.277319  Q range 0.21696..0.22055 MeV
+   cand L9 9-strand log-law release                          q=1      0.0  /need(i)      0.0  Q range 0.0..0.0 MeV
+   small rationals (den<=12) within 1% of need(i) 1.8029775: ['18/10', '9/5', '20/11']  -> numerology guard: none sourced
+
+check PASS  R1 product == closed form R(q)
+check PASS  R4 == m_e + R2 tower x1 (identity)
+check PASS  R1 Q reproduces recorded 0.32543 MeV
+check PASS  R3 Q reproduces recorded 0.28869 MeV
+check PASS  R5 Q reproduces recorded 0.781399 MeV
+check PASS  R6 Q reproduces recorded 0.78156 MeV
+check PASS  cell order-zero reproduces 0.8735
+check PASS  R(1)=3/4 limit of R1 factors
+check PASS  tick*count*norm*tower at q0 / (3/4) == R1/(3/4)
+9/9 checks

@@ -938,7 +938,7 @@ theorem assoc_full {n m k l : ℕ} (d1 : TLDiagram n m) (d2 : TLDiagram m k) (d3
 
 /-- **R-TL associativity.** The linear composition of Temperley-Lieb diagrams with loop value `δ`
 is associative. -/
-theorem compLin_assoc_all {𝕜 : Type*} [Field 𝕜] (δ : 𝕜) {n m k l : ℕ}
+theorem compLin_assoc_all {𝕜 : Type*} [CommRing 𝕜] (δ : 𝕜) {n m k l : ℕ}
     (f : Hom (𝕜 := 𝕜) n m) (g : Hom (𝕜 := 𝕜) m k) (h : Hom (𝕜 := 𝕜) k l) :
     compLin δ (compLin δ f g) h = compLin δ f (compLin δ g h) :=
   compLin_assoc δ (fun d1 d2 d3 => assoc_full d1 d2 d3) f g h

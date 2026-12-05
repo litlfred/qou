@@ -112,7 +112,7 @@ theorem invariantH_triplet (a b : R) :
 
 section Order
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- The singlet lies strictly below the triplet iff the exchange coupling `b` is positive. -/
 theorem singlet_lower_iff (a b : F) : a - b < a + b ↔ 0 < b := by

@@ -43,7 +43,7 @@ set_option autoImplicit false
 namespace QOU.Nuclear.SU4FourRowHankelNormalization
 
 open Matrix Finset Polynomial
-open QOU.MathlibExt.CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
+open CauchyBinet (Selector minorA minorB det_mul_eq_sum_minors)
 open QOU.Mathlib.SYTBeta (prodHooksF descFactF betaNum prodHooksF_mul_pair_prod)
 
 /-! ## §1. Four-Row Partitions and the Frobenius Shifted-Part Selector Bijection -/
