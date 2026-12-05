@@ -83,10 +83,10 @@ def solve(k):
 out["T3"] = {str(4*k): (mp.nstr(solve(k), 5) if solve(k) is not None else "no root in [0,1]") for k in (2, 3, 4, 5)}
 for a, z in ((4, 2), (8, 4), (16, 8)):
     _s, comp, deg = build(z, z, rules["S0"])
-    tot = _dd(float)
+    tot = _dd(lambda: mp.mpf(0))
     for u, v, c in comp["edge_caps"]:
-        tot[u] += float(half * c); tot[v] += float(half * c)
-    out["T4"][str(a)] = {"max_node_share_weight": mp.nstr(max(tot.values()), 5), "mean_node_share_weight": mp.nstr(sum(tot.values()) / len(tot), 5),
+        tot[u] += half * c; tot[v] += half * c
+    out["T4"][str(a)] = {"max_node_share_weight": mp.nstr(max(tot.values()), 5), "mean_node_share_weight": mp.nstr(mp.fsum(tot.values()) / len(tot), 5),
                          "mean_node_degree": mp.nstr(sum(deg.values()) / len(deg), 5)}
 print(_j.dumps(out, indent=1))
 wb = WitnessBuilder("alpha-followup", engine="mpmath", output_dir=HERE)
