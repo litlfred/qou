@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Tactic
+import QOU.Core.DLadderRadiusAlgebraicity
 
 /-!
 # QOU.QBeta.DLadderRadiusAlgebraicity — the algebraicity backbone of the D-ladder radius
@@ -52,6 +53,12 @@ irreducibility of `P_t`, `P_q` or `Q` over `ℚ` claimed (it is true — checked
 backbone: the coordinate identities, the fold, and the polynomial transfer
 `P_t(t) = 0 ⇒ Q(ũ(t)²) = 0` together with the existence of the real root.
 
+Archimedean step: T2 exists_root_Pt
+
+Per-theorem strangler (shard S1-nuclear): the coordinate `t = q + q⁻¹`, its identities and the
+degree-12 polynomial algebra are in `QOU.Core.DLadderRadiusAlgebraicity` (same namespace, over a
+commutative ring with units). This file keeps `√`, `ũ`, its fold and the located real root.
+
 Base ring (§7c): the polynomial content is stated over a generic `[CommRing R]`
 / `[Field K]`; only the `√`, ordering and IVT statements specialise to `ℝ`.
 
@@ -62,62 +69,26 @@ namespace QOU.QBeta.DLadderRadiusAlgebraicity
 
 open Real
 
-/-! ## 1. The clean coordinate `t = q + q⁻¹` -/
+/-! ## 1. The clean coordinate `t = q + q⁻¹`
 
-section Coordinate
-
-variable {K : Type*} [Field K]
-
-/-- The bar-symmetric coordinate `t = q + q⁻¹`. Invariant under `q ↦ q⁻¹`. -/
-def tOf (q : K) : K := q + q⁻¹
-
-@[simp] theorem tOf_inv (q : K) : tOf q⁻¹ = tOf q := by
-  simp only [tOf, inv_inv]; ring
-
-/-- **First exact coordinate identity:** `(q−1)²/q = t − 2`. -/
-theorem sq_sub_one_div_eq_tOf_sub_two (q : K) (hq : q ≠ 0) :
-    (q - 1) ^ 2 / q = tOf q - 2 := by
-  simp only [tOf]
-  field_simp
-  ring
-
-/-- `t·q = q² + 1`: the denominator of the second coordinate identity. -/
-theorem tOf_mul (q : K) (hq : q ≠ 0) : tOf q * q = q ^ 2 + 1 := by
-  simp only [tOf]; field_simp
-
-/-- **Second exact coordinate identity, algebraic form:** `(t² − 1)·q² = q⁴ + q² + 1`.
-This is the identity behind `√(q⁴+q²+1)/(q²+1) = √(t²−1)/t`; over a generic field
-there is no `√`, so the content is exactly this polynomial relation. -/
-theorem tOf_sq_sub_one_mul (q : K) (hq : q ≠ 0) :
-    (tOf q ^ 2 - 1) * q ^ 2 = q ^ 4 + q ^ 2 + 1 := by
-  simp only [tOf]; field_simp; ring
-
-end Coordinate
+The coordinate and its exact identities are in `QOU.Core.DLadderRadiusAlgebraicity`. -/
 
 section RealCoordinate
 
 variable {q : ℝ}
-
-/-- `t = q + q⁻¹ ≥ 2` for `q > 0` (AM–GM, via `(q−1)²/q ≥ 0`). -/
-theorem two_le_tOf (hq : 0 < q) : 2 ≤ tOf q := by
-  have h := sq_sub_one_div_eq_tOf_sub_two q hq.ne'
-  have hnn : 0 ≤ (q - 1) ^ 2 / q := div_nonneg (sq_nonneg _) hq.le
-  rw [h] at hnn
-  linarith
-
-theorem tOf_pos (hq : 0 < q) : 0 < tOf q := lt_of_lt_of_le two_pos (two_le_tOf hq)
 
 /-- **Second exact coordinate identity, archimedean form:**
 `√(q⁴ + q² + 1)/(q² + 1) = √(t² − 1)/t` for `q > 0`, `t = q + q⁻¹`. -/
 theorem sqrt_quartic_div_eq (hq : 0 < q) :
     Real.sqrt (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1)
       = Real.sqrt (tOf q ^ 2 - 1) / tOf q := by
-  have ht2 : 2 ≤ tOf q := two_le_tOf hq
-  have htpos : 0 < tOf q := tOf_pos hq
+  have hu : IsUnit q := isUnit_iff_ne_zero.mpr hq.ne'
+  have ht2 : 2 ≤ tOf q := two_le_tOf hq hu
+  have htpos : 0 < tOf q := tOf_pos hq hu
   have hs : (0:ℝ) ≤ tOf q ^ 2 - 1 := by nlinarith
   have hquart : q ^ 4 + q ^ 2 + 1 = (tOf q ^ 2 - 1) * q ^ 2 :=
-    (tOf_sq_sub_one_mul q hq.ne').symm
-  have hden : q ^ 2 + 1 = tOf q * q := (tOf_mul q hq.ne').symm
+    (tOf_sq_sub_one_mul q hu).symm
+  have hden : q ^ 2 + 1 = tOf q * q := (tOf_mul q hu).symm
   rw [hquart, hden, Real.sqrt_mul hs, Real.sqrt_sq hq.le,
     mul_div_mul_right _ _ hq.ne']
 
@@ -201,105 +172,17 @@ theorem utilde_sq {t : ℝ} (ht : 1 ≤ t) :
   have hs : (0:ℝ) ≤ t ^ 2 - 1 := by nlinarith
   simp only [utilde, div_pow, mul_pow, Real.sq_sqrt hs]
 
-/-! ## 3. The degree-12 algebraicity of `ρ²` -/
+/-! ## 3. The degree-12 algebraicity of `ρ²`
 
-section Polynomials
-
-variable {R : Type*} [CommRing R]
-
-/-- `P_q(q) = q¹² + 2q¹¹ − 4q¹⁰ − 8q⁹ + 6q⁸ + 16q⁷ − 10q⁶ − 16q⁵ + 6q⁴ + 8q³ − 4q² − 2q + 1`
-— the irreducible degree-12 factor of the `Δ_net` numerator whose real root `> 1` is `q*`. -/
-def Pq (q : R) : R :=
-  q ^ 12 + 2 * q ^ 11 - 4 * q ^ 10 - 8 * q ^ 9 + 6 * q ^ 8 + 16 * q ^ 7 - 10 * q ^ 6
-    - 16 * q ^ 5 + 6 * q ^ 4 + 8 * q ^ 3 - 4 * q ^ 2 - 2 * q + 1
-
-/-- `P_t(t) = t¹² − 24t¹⁰ + 234t⁸ − 1208t⁶ + 3529t⁴ − 5572t² + 3728` — the minimal
-polynomial of `t* = q* + 1/q*`. -/
-def Pt (t : R) : R :=
-  t ^ 12 - 24 * t ^ 10 + 234 * t ^ 8 - 1208 * t ^ 6 + 3529 * t ^ 4 - 5572 * t ^ 2 + 3728
-
-/-- `Q(y) = 54289y¹² − 3911138y¹¹ + … + 473344` — the degree-12 polynomial annihilating `ρ²`. -/
-def Qy (y : R) : R :=
-  54289 * y ^ 12 - 3911138 * y ^ 11 + 116808051 * y ^ 10 - 1868914862 * y ^ 9
-    + 17045659457 * y ^ 8 - 85085244936 * y ^ 7 + 190185702360 * y ^ 6
-    - 60555609576 * y ^ 5 - 2279811744 * y ^ 4 - 4840969216 * y ^ 3
-    + 460646672 * y ^ 2 - 30563712 * y + 473344
-
-/-- The homogenisation `Q_hom(Y, Z) = Z¹²·Q(Y/Z)` of `Q`. -/
-def QyHom (Y Z : R) : R :=
-  54289 * Y ^ 12 - 3911138 * Y ^ 11 * Z + 116808051 * Y ^ 10 * Z ^ 2
-    - 1868914862 * Y ^ 9 * Z ^ 3 + 17045659457 * Y ^ 8 * Z ^ 4
-    - 85085244936 * Y ^ 7 * Z ^ 5 + 190185702360 * Y ^ 6 * Z ^ 6
-    - 60555609576 * Y ^ 5 * Z ^ 7 - 2279811744 * Y ^ 4 * Z ^ 8
-    - 4840969216 * Y ^ 3 * Z ^ 9 + 460646672 * Y ^ 2 * Z ^ 10
-    - 30563712 * Y * Z ^ 11 + 473344 * Z ^ 12
-
-/-- The explicit degree-36 cofactor `C` in `Q_hom((t−2)²(t²−1), t²) = P_t(t)·C(t)`. -/
-def Ct (t : R) : R :=
-  54289 * t ^ 36 - 2605872 * t ^ 35 + 56675386 * t ^ 34 - 738227880 * t ^ 33
-    + 6407805721 * t ^ 32 - 38951194432 * t ^ 31 + 168943154246 * t ^ 30
-    - 517657816000 * t ^ 29 + 1052438303788 * t ^ 28 - 1069464620424 * t ^ 27
-    - 932237341726 * t ^ 26 + 5484511902840 * t ^ 25 - 9086060774447 * t ^ 24
-    + 4997763625840 * t ^ 23 + 8677813431854 * t ^ 22 - 21933896696944 * t ^ 21
-    + 19792427620461 * t ^ 20 + 522225090472 * t ^ 19 - 23217967332164 * t ^ 18
-    + 28713134901568 * t ^ 17 - 13332818779952 * t ^ 16 - 8370839419392 * t ^ 15
-    + 19423198652672 * t ^ 14 - 15329252567040 * t ^ 13 + 4043963431424 * t ^ 12
-    + 4496950898688 * t ^ 11 - 6483479066624 * t ^ 10 + 4135690469376 * t ^ 9
-    - 1166163927040 * t ^ 8 - 471764959232 * t ^ 7 + 792177868800 * t ^ 6
-    - 535360438272 * t ^ 5 + 242364252160 * t ^ 4 - 79416524800 * t ^ 3
-    + 18691653632 * t ^ 2 - 2931818496 * t + 244318208
-
-set_option maxHeartbeats 1000000 in
-/-- **The transfer identity in `ℤ[t]`:** `Q_hom((t−2)²(t²−1), t²) = P_t(t)·C(t)`.
-This is the whole algebraic content of "`ρ²` is a root of `Q` because `t*` is a root
-of `P_t`" — an exact degree-48 factorisation, with the degree-36 cofactor `C` explicit. -/
-theorem QyHom_utilde_eq_Pt_mul_Ct (t : R) :
-    QyHom ((t - 2) ^ 2 * (t ^ 2 - 1)) (t ^ 2) = Pt t * Ct t := by
-  simp only [QyHom, Pt, Ct]
-  ring
-
-end Polynomials
-
-section PolynomialsField
-
-variable {K : Type*} [Field K]
-
-/-- `Q_hom(Y, Z) = Z¹²·Q(Y/Z)` for `Z ≠ 0`. -/
-theorem QyHom_eq_Qy_div (Y Z : K) (hZ : Z ≠ 0) : QyHom Y Z = Qy (Y / Z) * Z ^ 12 := by
-  simp only [QyHom, Qy]
-  field_simp
-
-/-- **`P_t` and `P_q` are the same object in the two coordinates:**
-`q¹²·P_t(q + q⁻¹) = P_q(q)·P_q(−q)`. -/
-theorem Pt_tOf_mul_pow_eq (q : K) (hq : q ≠ 0) :
-    Pt (tOf q) * q ^ 12 = Pq q * Pq (-q) := by
-  simp only [Pt, Pq, tOf]
-  field_simp
-  ring
-
-/-- A root of `P_q` gives a root of `P_t` at `t = q + q⁻¹`. -/
-theorem Pt_tOf_eq_zero (q : K) (hq : q ≠ 0) (h : Pq q = 0) : Pt (tOf q) = 0 := by
-  have hkey := Pt_tOf_mul_pow_eq q hq
-  rw [h, zero_mul] at hkey
-  exact (mul_eq_zero.mp hkey).resolve_right (pow_ne_zero _ hq)
-
-/-- **The transfer, over a field:** if `t ≠ 0` is a root of `P_t`, then
-`(t−2)²(t²−1)/t²` is a root of `Q`. -/
-theorem Qy_div_eq_zero_of_Pt (t : K) (ht : t ≠ 0) (h : Pt t = 0) :
-    Qy ((t - 2) ^ 2 * (t ^ 2 - 1) / t ^ 2) = 0 := by
-  have hZ : (t ^ 2 : K) ≠ 0 := pow_ne_zero _ ht
-  have hkey := QyHom_utilde_eq_Pt_mul_Ct t
-  rw [QyHom_eq_Qy_div _ _ hZ, h, zero_mul] at hkey
-  exact (mul_eq_zero.mp hkey).resolve_right (pow_ne_zero _ hZ)
-
-end PolynomialsField
+`P_q`, `P_t`, `Q`, the transfer identity and the transfer of roots are in
+`QOU.Core.DLadderRadiusAlgebraicity`. -/
 
 /-- **The headline algebraicity statement.** If `t > 1` is a root of `P_t`, then
 `ũ(t)²` is a root of the degree-12 polynomial `Q`. Applied to `t = t*` this is the
 audit's "`ρ²` is algebraic of degree 12". -/
 theorem Qy_utilde_sq_eq_zero {t : ℝ} (ht : 1 < t) (h : Pt t = 0) : Qy (utilde t ^ 2) = 0 := by
-  rw [utilde_sq ht.le]
-  exact Qy_div_eq_zero_of_Pt t (by positivity) h
+  rw [utilde_sq ht.le, div_eq_mul_inv, ← Ring.inverse_eq_inv']
+  exact Qy_div_eq_zero_of_Pt t (isUnit_iff_ne_zero.mpr (by positivity)) h
 
 /-! ## 4. The real root exists: `P_t` changes sign on `(2.161, 2.162)` -/
 

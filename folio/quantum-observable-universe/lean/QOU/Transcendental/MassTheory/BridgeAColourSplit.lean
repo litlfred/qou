@@ -54,7 +54,7 @@ No empirical number enters.
 
 namespace QOU.Mass.BridgeAColourSplit
 
-open QOU.Mass.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeAStokes
+open _root_.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeAStokes
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Matrix Set
 open scoped Kronecker
@@ -154,12 +154,15 @@ theorem colourFlavourForm_eq_nbodyForm (Mc : Fin n → Fin n → Matrix a a ℂ)
     colourFlavourForm Mc Mf =
       nbodyForm (fun i j => Mc i j ⊗ₖ (1 : Matrix b b ℂ) + (1 : Matrix a a ℂ) ⊗ₖ Mf i j) := by
   funext z
-  refine ContinuousLinearMap.ext fun u => ?_
-  simp only [colourFlavourForm, ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
-    nbodyForm_apply, map_sum, kronLeft_apply, kronRight_apply, smul_add, Finset.sum_add_distrib]
-  congr 1 <;> refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  · exact Matrix.smul_kronecker _ _ _
-  · exact Matrix.kronecker_smul _ _ _
+  apply ContinuousLinearMap.coe_injective
+  -- the `ArnoldSumBridge` bridge on each `nbodyForm`, then the Core push-forward identity
+  rw [colourFlavourForm, ContinuousLinearMap.coe_add, ContinuousLinearMap.coe_comp,
+    ContinuousLinearMap.coe_comp]
+  unfold nbodyForm
+  rw [coe_arnoldSum _ (fun _ _ => rfl), coe_arnoldSum _ (fun _ _ => rfl),
+    coe_arnoldSum _ (fun _ _ => rfl)]
+  exact QOU.Core.ArnoldFormLinear.comp_form_add _ _
+    (fun k x => Matrix.smul_kronecker k x 1) (fun k y => Matrix.kronecker_smul k 1 y) _ _ _
 
 end ColourFlavour
 

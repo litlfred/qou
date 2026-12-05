@@ -1,6 +1,6 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-03T19:24:11.203399+00:00",
+  "computedAt": "2026-12-04T09:30:15.284601+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
@@ -25,7 +25,7 @@
     "m_mu": 1,
     "m_n": 1
   },
-  "exact_duplicates": 352,
+  "exact_duplicates": 362,
   "declared_intentional": 1,
   "findings": [
     {
@@ -1659,8 +1659,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "commitSha": "d7ca4c0874824e8bd41e3f45af586d0efc831050",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

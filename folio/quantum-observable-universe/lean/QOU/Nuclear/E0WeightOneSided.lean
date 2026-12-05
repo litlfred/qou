@@ -56,7 +56,7 @@ theorem smul_one_add_smul_jimboR_eq (q a b c : K)
   simpa [jimboR, Matrix.one_apply] using this
 
 /-- E₀'s weight `w = ℏ_q/q² = (q − 1)/q³`. -/
-noncomputable def weight (q : K) : K := (q - 1) / q ^ 3
+def weight (q : K) : K := (q - 1) / q ^ 3
 
 theorem weight_neg_one [CharZero K] : weight (-1 : K) = 2 := by
   unfold weight; norm_num

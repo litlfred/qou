@@ -195,15 +195,14 @@ structure DirichletEval (K : Type*) [Field K] (N : ℕ) where
 theorem DirichletEval.map_finset_sum {K : Type*} [Field K] {N : ℕ}
     (E : DirichletEval K N) {ι : Type*} (s : Finset ι) (F : ι → ℕ → K) :
     ∑ i ∈ s, E.eval (F i) = E.eval (fun m => ∑ i ∈ s, F i m) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty =>
       simpa using E.map_zero.symm
-  | @insert a s ha ih =>
-      rw [Finset.sum_insert ha, ih, ← E.map_add]
+  | cons a s ha ih =>
+      rw [Finset.sum_cons, ih, ← E.map_add]
       congr 1
       funext m
-      rw [Finset.sum_insert ha]
+      rw [Finset.sum_cons]
 
 /-- Evaluated Glaisher cyclotomic series at root `ξ` under `E`. -/
 def glaisherEval {K : Type*} [Field K] {N : ℕ} (E : DirichletEval K N) (n : ℕ) (ξ : K) : K :=

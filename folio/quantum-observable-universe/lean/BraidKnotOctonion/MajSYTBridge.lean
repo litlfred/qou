@@ -21,6 +21,7 @@ Pure finite combinatorics on `ℕ`; nothing archimedean.
 -/
 
 namespace QOU.Mathlib.MajSYTBridge
+open _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 open Finset YoungDiagram Polynomial MajStandardization QOU.Mathlib.MajFormula
 

@@ -75,7 +75,7 @@ export default conjecture({
         "$\\beta = 1$ result, the lock formula $\\mathcal{C}_L = \\Gamma/(\\pi\\nu_q)$ " +
         "and $\\kappa^2 = V_2/V_1 \\to 0$ are statements about the Townsend core " +
         "aspect ratio, which stays well-defined, not about Levi data. " +
-        "`QOU/FluidDynamics/levi_growth_trichotomy.lean` and " +
+        "`QOU/Transcendental/FluidDynamics/levi_growth_trichotomy.lean` and " +
         "`levi_pair_channel_branch_b.lean` still carry the $\\beta$ / condition-number " +
         "encoding and are not edited here. Consumers still written against the " +
         "old statement (not edited here): `rem:core-levi-interpretation` and " +

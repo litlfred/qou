@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
+import QOU.Core.UnitSphereInversion
 
 /-!
 # H2 (Möbius): `hypVolume` is invariant under inversion in the unit sphere
@@ -37,6 +38,12 @@ that these maps generate the isometry group; that is a standard fact cited, not 
 
 Archimedean (ℝ): Lebesgue measure, ordering — §7c.
 
+Archimedean step: T3 hypVolume_inversion_image (change of variables for the Lebesgue
+measure). The algebra of the inversion (`σ ∘ σ = id`, `n(σx) = n(x)⁻¹`, the Jacobian
+determinant `−n⁻³` as a matrix identity, preservation of the upper half-space) holds over
+any commutative ring and lives in `QOU.Core.UnitSphereInversion`; `nsq`, `inversion` and
+those lemmas are re-exported here under their old names (bean `qou-tnz6`).
+
 -- Ref: [thurston1978] Ch. 1 (the upper half-space model and its isometries)
 -- Ref: [leitner2026] beans qou-5gai (H2), qou-h2mb
 -/
@@ -45,11 +52,9 @@ namespace QOU.Archimedean.HyperbolicVolume
 
 open MeasureTheory Set
 
-/-- Euclidean squared norm on `Fin 3 → ℝ`. -/
-def nsq (x : Fin 3 → ℝ) : ℝ := x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2
-
-/-- Inversion in the unit sphere: `σ(x) = x / ‖x‖²`. -/
-noncomputable def inversion (x : Fin 3 → ℝ) : Fin 3 → ℝ := (nsq x)⁻¹ • x
+export QOU.Core.UnitSphereInversion (nsq inversion inversion_apply inversion_apply_two
+  nsq_smul nsq_inversion inversion_inversion inversionMatrix det_inversionMatrix nsq_pos_of_mem
+  inversion_mem)
 
 /-- The linear form `h ↦ ⟨x, h⟩`. -/
 noncomputable def ip (x : Fin 3 → ℝ) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
@@ -60,27 +65,6 @@ noncomputable def ip (x : Fin 3 → ℝ) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
 noncomputable def inversionDeriv (x : Fin 3 → ℝ) : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ) :=
   (nsq x)⁻¹ • ContinuousLinearMap.id ℝ (Fin 3 → ℝ) -
     (2 * (nsq x ^ 2)⁻¹) • (ip x).smulRight x
-
-theorem nsq_pos_of_mem {x : Fin 3 → ℝ} (hx : x ∈ upperHalfSpace) : 0 < nsq x := by
-  have h2 : 0 < x 2 := hx
-  unfold nsq; positivity
-
-theorem inversion_apply_two (x : Fin 3 → ℝ) : inversion x 2 = x 2 / nsq x := by
-  simp [inversion, div_eq_inv_mul]
-
-theorem nsq_inversion {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) : nsq (inversion x) = (nsq x)⁻¹ := by
-  simp only [nsq, inversion, Pi.smul_apply, smul_eq_mul] at hx ⊢
-  field_simp
-
-/-- `σ ∘ σ = id` off the origin. -/
-theorem inversion_inversion {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) : inversion (inversion x) = x := by
-  rw [inversion, nsq_inversion hx, inv_inv, inversion, smul_smul, mul_inv_cancel₀ hx, one_smul]
-
-/-- Inversion maps upper half-space into itself. -/
-theorem inversion_mem {x : Fin 3 → ℝ} (hx : x ∈ upperHalfSpace) : inversion x ∈ upperHalfSpace := by
-  show 0 < inversion x 2
-  rw [inversion_apply_two]
-  exact div_pos hx (nsq_pos_of_mem hx)
 
 theorem hasFDerivAt_nsq (x : Fin 3 → ℝ) : HasFDerivAt nsq ((2 : ℝ) • ip x) x := by
   have h : ∀ i : Fin 3, HasFDerivAt (fun y : Fin 3 → ℝ => y i ^ 2)
@@ -95,6 +79,9 @@ theorem hasFDerivAt_nsq (x : Fin 3 → ℝ) : HasFDerivAt nsq ((2 : ℝ) • ip 
 
 theorem hasFDerivAt_inversion {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
     HasFDerivAt inversion (inversionDeriv x) x := by
+  have hfun : (inversion : (Fin 3 → ℝ) → Fin 3 → ℝ) = fun y => (nsq y)⁻¹ • y := by
+    funext y; simp only [inversion, Ring.inverse_eq_inv']
+  rw [hfun]
   have hinv : HasFDerivAt (fun y => (nsq y)⁻¹)
       ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (-(nsq x ^ 2)⁻¹)).comp
         ((2 : ℝ) • ip x)) x :=
@@ -124,10 +111,10 @@ theorem det_inversionDeriv {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
 /-- The density times the Jacobian is the density: `|det Dσ(x)| · 1/((σx)₂)³ = 1/x₂³`. -/
 theorem hypDensity_inversion_mul {x : Fin 3 → ℝ} (hx : x ∈ upperHalfSpace) :
     ENNReal.ofReal |(inversionDeriv x).det| * hypDensity (inversion x) = hypDensity x := by
-  have hn := nsq_pos_of_mem hx
+  have hn := nsq_pos_of_mem (x := x) hx
   have h2 : 0 < x 2 := hx
   rw [det_inversionDeriv hn.ne', hypDensity, hypDensity, inversion_apply_two,
-    ← ENNReal.ofReal_mul (abs_nonneg _)]
+    Ring.inverse_eq_inv', ← ENNReal.ofReal_mul (abs_nonneg _)]
   congr 1
   rw [abs_neg, abs_of_pos (by positivity)]
   field_simp
@@ -137,11 +124,11 @@ For every measurable `A` in upper half-space, `hypVolume (σ '' A) = hypVolume A
 theorem hypVolume_inversion_image {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A)
     (hAH : A ⊆ upperHalfSpace) : hypVolume (inversion '' A) = hypVolume A := by
   have hder : ∀ x ∈ A, HasFDerivWithinAt inversion (inversionDeriv x) A x := fun x hx =>
-    (hasFDerivAt_inversion (nsq_pos_of_mem (hAH hx)).ne').hasFDerivWithinAt
+    (hasFDerivAt_inversion (nsq_pos_of_mem (x := x) (hAH hx)).ne').hasFDerivWithinAt
   have hinj : InjOn inversion A := by
     intro x hx y hy hxy
-    rw [← inversion_inversion (nsq_pos_of_mem (hAH hx)).ne',
-      ← inversion_inversion (nsq_pos_of_mem (hAH hy)).ne', hxy]
+    rw [← inversion_inversion (nsq_pos_of_mem (x := x) (hAH hx)).ne'.isUnit,
+      ← inversion_inversion (nsq_pos_of_mem (x := y) (hAH hy)).ne'.isUnit, hxy]
   rw [hypVolume, withDensity_apply' _ _, withDensity_apply' _ _,
     lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA hder hinj]
   refine setLIntegral_congr_fun hA fun x hx => ?_
@@ -151,9 +138,10 @@ theorem hypVolume_inversion_image {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet 
 theorem inversion_image_upperHalfSpace : inversion '' upperHalfSpace = upperHalfSpace := by
   ext y
   constructor
-  · rintro ⟨x, hx, rfl⟩; exact inversion_mem hx
+  · rintro ⟨x, hx, rfl⟩; exact inversion_mem (x := x) hx (nsq_pos_of_mem (x := x) hx).ne'.isUnit
   · intro hy
-    exact ⟨inversion y, inversion_mem hy, inversion_inversion (nsq_pos_of_mem hy).ne'⟩
+    exact ⟨inversion y, inversion_mem (x := y) hy (nsq_pos_of_mem (x := y) hy).ne'.isUnit,
+      inversion_inversion (nsq_pos_of_mem (x := y) hy).ne'.isUnit⟩
 
 /-! ### Linear maps fixing the height: rotations about the vertical axis
 

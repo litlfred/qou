@@ -55,7 +55,8 @@ So: the `q = 1` corner is joined; the `q ≠ 1` bridge between braiding and char
 
 namespace QOU.IwahoriHecke.BraidingTrace
 
-open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix QOU.MassTheory
+open QOU.IwahoriHecke.TensorEmbed QOU.IwahoriHecke.RMatrix _root_.TensorTraceCharacter _root_.OrbitCount _root_.PiTensorMonomialBasis _root_.OrbitQuotientCount _root_.AtomWordShadow
+open _root_.TensorTraceCharacter
 open Equiv Finset
 
 variable {R : Type*} [CommRing R] {n : ℕ} {i j : Fin n}

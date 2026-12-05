@@ -128,7 +128,7 @@ end U4
 
 section Tower
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **The compatible rational tower satisfies the quasi-Yang–Baxter equation at every level.**
 Conditional on a compatible tower of group-like `K`-associators for `E`

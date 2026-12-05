@@ -25,9 +25,12 @@ that reduce a.e. convergence to a pure *measure* estimate (the one genuine resea
 Archimedean throughout (`ℝ`): `Real.exp`, `Real.log`, `Nat.floor`, ordering `1 < q`.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md; bean qou-jplv, qou-zuuz
+
+Archimedean step: T2 `branch_endpoint_eq` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 

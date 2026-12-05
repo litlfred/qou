@@ -40,6 +40,10 @@ a finite-n bound + exact check to n=78 would close all-n).
 """
 from __future__ import annotations
 import mpmath as mp
+import sys as _sys_cfc
+from pathlib import Path as _Path_cfc
+_sys_cfc.path.insert(0, str(_Path_cfc(__file__).resolve().parent.parent))
+from closed_form_cuts import u_hat_named  # noqa: E402
 
 mp.mp.dps = 40
 
@@ -53,10 +57,13 @@ def absx_of_2cos(t):
     return abs(2 * mp.cos(t))
 
 
+_HAT_NAME = {"Omega_of_2cos": "Omega", "absx_of_2cos": "absx"}
+
+
 def hat(fun, k):
-    """g-hat_k = (2/pi) int_0^pi g(2 cos t) sin(k t) sin t dt (split at pi/2 for the |.| kink)."""
-    integrand = lambda t: fun(t) * mp.sin(k * t) * mp.sin(t)
-    return (2 / mp.pi) * mp.quad(integrand, [0, mp.pi / 2, mp.pi])
+    """g-hat_k = (2/pi) int_0^pi g(2 cos t) sin(k t) sin t dt, EXACT (sympy antiderivative,
+    split at the |.| kink); was mp.quad. Milestone qou-sdx0, bean sdx9."""
+    return u_hat_named(_HAT_NAME[fun.__name__], k)
 
 
 def main():

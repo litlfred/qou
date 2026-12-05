@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Law H: one density, two moments. See PREREGISTRATION.md (committed first). Bean qou-fcct.
+
+Core R0 = c_fcc·λ̄_π·A^{1/3} (α touching, half-density radius); Coulomb uses the
+rms-equivalent radius Q² = R0² + 5σ², with 5σ²/λ̄_π² = 3^{2/3}(q0⁴ − c_fcc²) from c_eq(3) = q0².
+AME2020 / NUBASE2020 are the comparison boundary only. mpmath throughout.
+"""
+from __future__ import annotations
+import json
+import sys
+from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
+
+_HERE = Path(__file__).resolve().parent
+_SIB = _HERE.parent / "coulomb_alpha_one_radius"
+sys.path.insert(0, str(_SIB))
+import coulomb_alpha_one_radius_probe as P  # noqa: E402
+mp = P.mp
+
+
+def coulomb_selfenergy_ball_gauss(R, s):
+    """(1/π)∫|F(k)|² dk with F = 3 j1(kR)/(kR)·exp(−k²s²/2); equals E_C/(Z²e²)."""
+    def f(k):
+        x = k * R
+        j1x = (mp.sin(x) - x * mp.cos(x)) / x ** 3 if x > mp.mpf("1e-8") else mp.mpf(1) / 3 - x ** 2 / 30
+        return (3 * j1x) ** 2 * mp.e ** (-(k * s) ** 2)
+    return mp.quad(f, [0, 1 / R, 10 / R, 50 / R, mp.inf]) / mp.pi
+
+
+def main() -> int:
+    q0 = P.q_at(dps=P.WORK_DPS)
+    two, three, four, five = (mp.mpf(k) for k in (2, 3, 4, 5))
+    cfcc = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * three / two
+    S5 = mp.cbrt(three) ** 2 * (q0 ** 4 - cfcc ** 2)           # 5σ²/λ̄²
+    sig = mp.sqrt(S5 / five)                                    # σ/λ̄
+    ceq = lambda A: mp.sqrt(cfcc ** 2 + S5 / mp.cbrt(A) ** 2)   # noqa: E731
+    cL2 = lambda A: cfcc + (q0 ** 2 - cfcc) / mp.cbrt(A)       # noqa: E731
+    hbar_c = (P.codata("Planck constant").value / (2 * mp.pi) * P.codata("speed of light in vacuum").value
+              / (P.codata("elementary charge").value * mp.mpf("1e6"))) * mp.mpf("1e15")
+    c_fm_s = P.codata("speed of light in vacuum").value * mp.mpf("1e15")
+    m_e = P.codata("electron mass energy equivalent in mev").value
+    u = P.codata("atomic mass constant energy equivalent in mev").value
+    lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
+    aq = 1 / P.ALPHA.solve_form_b_alpha_inv(q0)
+
+    rows, eH, eL2, eq0 = [], [], [], []
+    print("pair      c_H     err H    err L2   err q0²   H4 rel(exact vs 3/5Q)")
+    for nm, z1, z2, A in P.MIR.PAIRS:
+        split = P.MIR.split_ame(z1, z2, A)
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+        e_H, e_L2, e_q = d1 / ceq(A) / split - 1, d1 / cL2(A) / split - 1, d1 / q0 ** 2 / split - 1
+        R0 = cfcc * mp.cbrt(A)
+        exact = coulomb_selfenergy_ball_gauss(R0, sig)
+        rel = exact / (mp.mpf(3) / 5 / (ceq(A) * mp.cbrt(A))) - 1
+        eH.append(e_H); eL2.append(e_L2); eq0.append(e_q)
+        rows.append({"pair": nm, "A": A, "c_H": mp.nstr(ceq(A), 8), "err_H": mp.nstr(e_H, 8),
+                     "err_L2": mp.nstr(e_L2, 8), "err_q0sq": mp.nstr(e_q, 8), "H4_rel": mp.nstr(rel, 8)})
+        print(f"{nm:<9} {mp.nstr(ceq(A),5):>7} {mp.nstr(100*e_H,3):>7}% {mp.nstr(100*e_L2,3):>7}% "
+              f"{mp.nstr(100*e_q,3):>7}%   {mp.nstr(100*rel,3)}%")
+    # Post-hoc variant (NOT preregistered, labelled as such): use the exact folded self-energy
+    # for Coulomb and re-impose the A = 3 anchor on it (solve σ so E_exact(3) = 3/(5 q0² 3^{1/3})).
+    target3 = mp.mpf(3) / 5 / (q0 ** 2 * mp.cbrt(3))
+    sig_x = mp.findroot(lambda t: coulomb_selfenergy_ball_gauss(cfcc * mp.cbrt(3), t) - target3, sig)
+    ex_rows, eX = [], []
+    for nm, z1, z2, A in P.MIR.PAIRS:
+        split = P.MIR.split_ame(z1, z2, A)
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+        ceff = mp.mpf(3) / 5 / (coulomb_selfenergy_ball_gauss(cfcc * mp.cbrt(A), sig_x) * mp.cbrt(A))
+        eX.append(d1 / ceff / split - 1)
+        ex_rows.append({"pair": nm, "c_eff": mp.nstr(ceff, 8), "err": mp.nstr(eX[-1], 8)})
+        print(f"post-hoc exact-energy variant {nm:<9} c_eff {mp.nstr(ceff,5)}  err {mp.nstr(100*eX[-1],3)}%")
+    med = lambda v: (lambda s: (s[len(s)//2-1] + s[len(s)//2]) / 2)(sorted(abs(x) for x in v))  # noqa: E731
+
+    ame = P.ALPHA.load_ame2020_by_za(P.ALPHA.AME_JSON_PATH)
+    ea = ame[(2, 4)]
+    m_alpha = four * u + mp.mpf(ea["mass_excess_keV"]) / 1000 - two * m_e
+    wkb = {}
+    for name, zp, ap, hl, unit, _n in P.ALPHA.NUBASE2020_ALPHA_EMITTERS:
+        if zp < 80:
+            continue
+        zd, ad = zp - 2, ap - 4
+        ep, ed = ame[(zp, ap)], ame[(zd, ad)]
+        Q = (mp.mpf(ep["mass_excess_keV"]) - mp.mpf(ed["mass_excess_keV"]) - mp.mpf(ea["mass_excess_keV"])) / 1000
+        m_d = ad * u + mp.mpf(ed["mass_excess_keV"]) / 1000 - zd * m_e
+        mu = m_d * m_alpha / (m_d + m_alpha)
+        w = P.ALPHA.gamow_wkb_half_life_s(zd, ad, Q, mu, lam * cfcc, aq, hbar_c, c_fm_s)  # half-density = R0
+        wkb[name] = mp.log10(w["T_half_s"] / (mp.mpf(hl) * mp.mpf(unit)))
+    ref = json.loads((_SIB / "coulomb-alpha-one-radius.witness.json").read_text())
+    print("\nα WKB dex (law H = half-density R0):", {k: mp.nstr(v, 4) for k, v in wkb.items()})
+
+    big = {r["pair"]: r for r in rows}
+    checks = {
+        "H1_median_below_L2_7p8pct": med(eH) < mp.mpf("0.078"),
+        "H2_A23_27_39_within_3pct": all(abs(e) <= mp.mpf("0.03") for (_, _, _, A), e in zip(P.MIR.PAIRS, eH) if A in (23, 27, 39)),
+        "H4_firstorder_below_0p5pct_A_ge_11": all(abs(mp.mpf(r["H4_rel"])) < mp.mpf("0.005") for r in rows if r["A"] >= 11),
+    }
+    out = {"id": "one-radius-law-H", "prereg": "PREREGISTRATION.md", "q0": mp.nstr(q0, 30),
+           "c_fcc": mp.nstr(cfcc, 20), "five_sigma_sq_over_lam_sq": mp.nstr(S5, 20),
+           "sigma_over_lam": mp.nstr(sig, 20), "sigma_fm": mp.nstr(sig * lam, 8),
+           "lambda_bar_pi_fm": mp.nstr(lam, 10),
+           "mirror": rows, "median_abs": {"H": mp.nstr(med(eH), 8), "L2": mp.nstr(med(eL2), 8),
+                                          "q0sq": mp.nstr(med(eq0), 8)},
+           "alpha_wkb_dex_H": {k: mp.nstr(v, 8) for k, v in wkb.items()},
+           "alpha_wkb_reference_witness": "coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json",
+           "fermi_gas_a_kin_ratio_q0sq_vs_core": mp.nstr((cfcc / q0 ** 2) ** 2, 8),
+           "posthoc_exact_energy_variant_NOT_PREREGISTERED": {"sigma_over_lam": mp.nstr(sig_x, 12),
+               "sigma_fm": mp.nstr(sig_x * lam, 8), "rows": ex_rows, "median_abs": mp.nstr(med(eX), 8)},
+           "checks": checks}
+    print("median |err|: H", mp.nstr(100*med(eH), 4), "% L2", mp.nstr(100*med(eL2), 4), "% q0²", mp.nstr(100*med(eq0), 4), "%")
+    print("post-hoc variant median", mp.nstr(100*med(eX), 4), "%, σ =", mp.nstr(sig_x*lam, 5), "fm")
+    print("σ =", mp.nstr(sig, 6), "λ̄_π =", mp.nstr(sig * lam, 5), "fm;  (c_fcc/q0²)² =", out["fermi_gas_a_kin_ratio_q0sq_vs_core"])
+    print(json.dumps(checks, indent=1))
+    (_HERE / "one-radius-law.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

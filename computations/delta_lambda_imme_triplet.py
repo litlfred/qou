@@ -39,6 +39,9 @@ a NONZERO bar-even, T₃-even (quadratic) component beyond leading+linear — wh
 mirror pairs structurally cannot see. NOT wired; near-match tier; no fit.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402
 import math
@@ -49,10 +52,10 @@ from qou_substrate.constants import q_at  # noqa: E402
 
 # (name, Z, N, B_AME[MeV])  per isobaric triplet, ordered T₃ = -1, 0, +1.
 TRIPLETS = {
-    6: [("6He", 2, 4, 29.2712), ("6Li", 3, 3, 31.9946), ("6Be", 4, 2, 26.9241)],
-    8: [("8Li", 3, 5, 41.2770), ("8Be", 4, 4, 56.4995), ("8B", 5, 3, 37.7375)],
-    10: [("10Be", 4, 6, 64.9771), ("10B", 5, 5, 64.7511), ("10C", 6, 4, 60.3210)],
-    12: [("12B", 5, 7, 79.5746), ("12C", 6, 6, 92.1618), ("12N", 7, 5, 74.0410)],
+    6: [("6He", 2, 4, _NI.AME2020_B_He6_MEV), ("6Li", 3, 3, _NI.AME2020_B_Li6_MEV), ("6Be", 4, 2, _NI.AME2020_B_Be6_MEV)],
+    8: [("8Li", 3, 5, _NI.AME2020_B_Li8_MEV), ("8Be", 4, 4, _NI.AME2020_B_Be8_MEV), ("8B", 5, 3, _NI.AME2020_B_B8_MEV)],
+    10: [("10Be", 4, 6, _NI.AME2020_B_Be10_MEV), ("10B", 5, 5, _NI.AME2020_B_B10_MEV), ("10C", 6, 4, _NI.AME2020_B_C10_MEV)],
+    12: [("12B", 5, 7, _NI.AME2020_B_B12_MEV), ("12C", 6, 6, _NI.AME2020_B_C12_MEV), ("12N", 7, 5, _NI.AME2020_B_N12_MEV)],
 }
 
 # SAME-T correction: the T₃=0 GROUND state is T=0; its T=1 isobaric-analog state

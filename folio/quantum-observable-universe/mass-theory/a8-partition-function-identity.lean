@@ -180,7 +180,7 @@ canonical partition function. -/
     This is the standard Hardy–Ramanujan partition-function table:
     `p(1) = 1, p(2) = 2, p(3) = 3, p(4) = 5, p(5) = 7` (OEIS A000041).
 
-    Axiomatised pending a uniform Mathlib `decide`-route for
+    Carried as a named hypothesis class pending a uniform Mathlib `decide`-route for
     `Fintype.card (Nat.Partition n)`; the values themselves are standard and
     uncontested (OEIS A000041: `p(1..5) = 1, 2, 3, 5, 7`).  Verified 2026-08-21
     that `decide` currently **fails** on the Mathlib `Nat.Partition` Fintype
@@ -188,7 +188,16 @@ canonical partition function. -/
     rather than a discharged lemma; resolution is a one-line `decide` once that
     instance becomes `Decidable`-friendly at small `n`. -/
 -- Ref: [leitner2026] a8-partition-function-identity — semantic bridge; partition values are the standard Hardy–Ramanujan table (OEIS A000041)
-axiom partitionCount_eq_fintype_card_partition_small :
+--
+-- Strangler bean `qou-i6cn` (2026-12-05): no longer a global `axiom`.  It is
+-- the single field of the named hypothesis class below, so the assumption is
+-- visible in any signature that uses it.  Nothing in this file (or anywhere
+-- else) uses it, so no number moves.  `rfl`, `decide` and `decide +kernel`
+-- were re-tried on `Fintype.card (Nat.Partition n)` the same day and all
+-- still fail; an explicit enumeration of `Nat.Partition n` for `n ≤ 5` would
+-- let this class be instantiated and then dropped.
+class PartitionCountBridge : Prop where
+  partitionCount_eq_fintype_card_partition_small :
     ∀ n ∈ Finset.Icc 1 5,
       partitionCount n = Fintype.card (Nat.Partition n)
 

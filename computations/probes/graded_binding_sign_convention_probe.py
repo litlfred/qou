@@ -463,7 +463,7 @@ def main() -> int:
     tol = mp.mpf(10) ** (-(COMPUTE_DPS - 12))
     check("b_nn = 1/(q(q^2+1))  (ChainTraceFactor.markovZ_sub_heckeH)",
           abs(b["nn"] - 1 / (q0 * (q0 ** 2 + 1))) < tol)
-    check("L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactor.L_pp_add_L_nn)",
+    check("L_pp + L_nn = 2 log(q + 1/q)  (ChainTraceFactorLogCuts.bondPPNN_logCut)",
           abs(L["pp"] + L["nn"] - 2 * mp.log(q0 + 1 / q0)) < tol)
     check("b_pp > b_pn > b_nn > 0 at q0  (ChainTraceFactor.factors_strict_mono)",
           b["pp"] > b["pn"] > b["nn"] > 0)

@@ -57,7 +57,7 @@ import QOU.Transcendental.MassTheory.OrthoschemeRotation
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real MeasureTheory Set
-open QOU.Archimedean QOU.Archimedean.IdealTetrahedronConcavity
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.IdealTetrahedronConcavity
 
 /-! ### 1. Each wedge sits strictly inside a half-plane through each edge
 

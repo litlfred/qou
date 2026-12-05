@@ -24,8 +24,9 @@ import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogReflection
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-! ## `x = 1`: the stated class fails -/
 
@@ -34,14 +35,13 @@ theorem denomPolyLocal_one_succ (q : ℝ) (m : ℕ) : denomPolyLocal q 1 (m + 1)
   | zero => simp [denomPolyLocal]
   | succ m ih => rw [denomPolyLocal, ih, mul_zero]
 
-theorem one_le_LiTwo_one : 1 ≤ LiTwo 1 := by
-  have hs := summable_LiTwo_terms (x := 1) (by norm_num)
-  have h := hs.le_tsum 0 (fun j _ => by positivity)
-  simpa [LiTwo] using h
-
 /-- `ArchimedeanLimit 1` is false as stated: the `k = 0` factor of the denominator
     vanishes at `x = 1`. -/
 theorem not_archimedeanLimit_one : ¬ ArchimedeanLimit 1 := by
+  have one_le_LiTwo_one : 1 ≤ LiTwo 1 := by
+    have hs := summable_LiTwo_terms (x := 1) (by norm_num)
+    have h := hs.le_tsum 0 (fun j _ => by positivity)
+    simpa [LiTwo] using h
   intro h
   obtain ⟨δ, hδ, hlim⟩ := h.faddeev_limit (1 / 2) (by norm_num)
   set d := min δ 1 with hd
@@ -76,75 +76,72 @@ theorem denomPolyLocal_pos_of_nonpos {q x : ℝ} (hq0 : 0 ≤ q) (hx : x ≤ 0) 
     have : 0 ≤ -x * q ^ n := mul_nonneg (by linarith) (pow_nonneg hq0 n)
     exact mul_pos (by linarith) ih
 
-/-- The gap between the log-denominators at `-1` and at `y ∈ (-1, 0)`. -/
-theorem log_denom_gap {q y : ℝ} (hq0 : 0 ≤ q) (hy0 : y < 0) (hy1 : -1 < y) (n : ℕ) :
-    0 ≤ Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n) ∧
-      Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n) ≤
-        (1 + y) * ∑ k ∈ Finset.range n, q ^ k := by
-  induction n with
-  | zero => simp [denomPolyLocal]
-  | succ n ih =>
-    have hA := denomPolyLocal_pos_of_nonpos hq0 (by norm_num : (-1 : ℝ) ≤ 0) n
-    have hB := denomPolyLocal_pos_of_nonpos hq0 hy0.le n
-    have hqn : 0 ≤ q ^ n := pow_nonneg hq0 n
-    set a := 1 - (-1) * q ^ n
-    set b := 1 - y * q ^ n
-    have hb1 : 1 ≤ b := by simp only [b]; nlinarith
-    have hb0 : 0 < b := by linarith
-    have hab : b ≤ a := by simp only [a, b]; nlinarith
-    have ha0 : 0 < a := by linarith
-    have hamb : a - b = (1 + y) * q ^ n := by simp only [a, b]; ring
-    rw [denomPolyLocal, denomPolyLocal, Real.log_mul ha0.ne' hA.ne',
-      Real.log_mul hb0.ne' hB.ne', Finset.sum_range_succ]
-    have hlog0 : Real.log b ≤ Real.log a := Real.log_le_log hb0 hab
-    have hlog1 : Real.log a - Real.log b ≤ (1 + y) * q ^ n := by
-      rw [← Real.log_div ha0.ne' hb0.ne']
-      have h1 := Real.log_le_sub_one_of_pos (div_pos ha0 hb0)
-      have h2 : a / b - 1 = (a - b) / b := by field_simp
-      have h3 : (a - b) / b ≤ a - b :=
-        div_le_self (by linarith) hb1
-      linarith
-    obtain ⟨ih0, ih1⟩ := ih
-    constructor
-    · linarith
-    · nlinarith
-
-/-- The rescaled log-products at `-1` and at `y ∈ (-1, 0)` differ by at most `1 + y`,
-    uniformly in `q ∈ [0, 1)` and `n`. -/
-theorem rescaled_log_gap {q y : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (hy0 : y < 0) (hy1 : -1 < y)
-    (n : ℕ) :
-    |(1 - q) * Real.log (partialProductLocal q (-1) n) -
-        (1 - q) * Real.log (partialProductLocal q y n)| ≤ 1 + y := by
-  obtain ⟨h0, h1⟩ := log_denom_gap hq0 hy0 hy1 n
-  have hgeo : (∑ k ∈ Finset.range n, q ^ k) * (1 - q) = 1 - q ^ n := by
-    have := geom_sum_mul q n
-    linarith
-  have hqn : 0 ≤ q ^ n := pow_nonneg hq0 n
-  rw [partialProductLocal, partialProductLocal, Real.log_inv, Real.log_inv]
-  have h1q : 0 ≤ 1 - q := by linarith
-  set g := Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n)
-  have he : (1 - q) * -Real.log (denomPolyLocal q (-1) n) -
-      (1 - q) * -Real.log (denomPolyLocal q y n) = -((1 - q) * g) := by
-    simp only [g]; ring
-  rw [he, abs_neg, abs_of_nonneg (mul_nonneg h1q h0)]
-  calc (1 - q) * g ≤ (1 - q) * ((1 + y) * ∑ k ∈ Finset.range n, q ^ k) :=
-        mul_le_mul_of_nonneg_left h1 h1q
-    _ = (1 + y) * (1 - q ^ n) := by rw [← hgeo]; ring
-    _ ≤ 1 + y := by nlinarith
-
-/-- `LiTwo` is continuous on `[-1, 1]` (Weierstrass M-test). -/
-theorem continuousOn_LiTwo : ContinuousOn LiTwo (Set.Icc (-1) 1) := by
-  have hone := summable_LiTwo_terms (x := 1) (by norm_num)
-  unfold LiTwo
-  refine continuousOn_tsum (fun k => (continuous_pow (k + 1)).div_const _ |>.continuousOn)
-    (u := fun k : ℕ => (1 : ℝ) ^ (k + 1) / ((k : ℝ) + 1) ^ 2) hone ?_
-  intro k x hx
-  rw [Real.norm_eq_abs, abs_div, abs_pow, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
-  apply div_le_div_of_nonneg_right _ (by positivity)
-  exact pow_le_pow_left₀ (abs_nonneg x) (abs_le.2 ⟨by linarith [hx.1], hx.2⟩) _
-
 /-- **`ArchimedeanLimit (-1)`.** -/
 theorem archimedeanLimit_neg_one : ArchimedeanLimit (-1) := by
+  /- `LiTwo` is continuous on `[-1, 1]` (Weierstrass M-test). -/
+  have continuousOn_LiTwo : ContinuousOn LiTwo (Set.Icc (-1) 1) := by
+    have hone := summable_LiTwo_terms (x := 1) (by norm_num)
+    unfold LiTwo
+    refine continuousOn_tsum (fun k => (continuous_pow (k + 1)).div_const _ |>.continuousOn)
+      (u := fun k : ℕ => (1 : ℝ) ^ (k + 1) / ((k : ℝ) + 1) ^ 2) hone ?_
+    intro k x hx
+    rw [Real.norm_eq_abs, abs_div, abs_pow, abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    exact pow_le_pow_left₀ (abs_nonneg x) (abs_le.2 ⟨by linarith [hx.1], hx.2⟩) _
+  /- The rescaled log-products at `-1` and at `y ∈ (-1, 0)` differ by at most `1 + y`,
+      uniformly in `q ∈ [0, 1)` and `n`. -/
+  have rescaled_log_gap {q y : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) (hy0 : y < 0) (hy1 : -1 < y)
+      (n : ℕ) :
+      |(1 - q) * Real.log (partialProductLocal q (-1) n) -
+          (1 - q) * Real.log (partialProductLocal q y n)| ≤ 1 + y := by
+    /- The gap between the log-denominators at `-1` and at `y ∈ (-1, 0)`. -/
+    have log_denom_gap {q y : ℝ} (hq0 : 0 ≤ q) (hy0 : y < 0) (hy1 : -1 < y) (n : ℕ) :
+        0 ≤ Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n) ∧
+          Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n) ≤
+            (1 + y) * ∑ k ∈ Finset.range n, q ^ k := by
+      induction n with
+      | zero => simp [denomPolyLocal]
+      | succ n ih =>
+        have hA := denomPolyLocal_pos_of_nonpos hq0 (by norm_num : (-1 : ℝ) ≤ 0) n
+        have hB := denomPolyLocal_pos_of_nonpos hq0 hy0.le n
+        have hqn : 0 ≤ q ^ n := pow_nonneg hq0 n
+        set a := 1 - (-1) * q ^ n
+        set b := 1 - y * q ^ n
+        have hb1 : 1 ≤ b := by simp only [b]; nlinarith
+        have hb0 : 0 < b := by linarith
+        have hab : b ≤ a := by simp only [a, b]; nlinarith
+        have ha0 : 0 < a := by linarith
+        have hamb : a - b = (1 + y) * q ^ n := by simp only [a, b]; ring
+        rw [denomPolyLocal, denomPolyLocal, Real.log_mul ha0.ne' hA.ne',
+          Real.log_mul hb0.ne' hB.ne', Finset.sum_range_succ]
+        have hlog0 : Real.log b ≤ Real.log a := Real.log_le_log hb0 hab
+        have hlog1 : Real.log a - Real.log b ≤ (1 + y) * q ^ n := by
+          rw [← Real.log_div ha0.ne' hb0.ne']
+          have h1 := Real.log_le_sub_one_of_pos (div_pos ha0 hb0)
+          have h2 : a / b - 1 = (a - b) / b := by field_simp
+          have h3 : (a - b) / b ≤ a - b :=
+            div_le_self (by linarith) hb1
+          linarith
+        obtain ⟨ih0, ih1⟩ := ih
+        constructor
+        · linarith
+        · nlinarith
+    obtain ⟨h0, h1⟩ := log_denom_gap hq0 hy0 hy1 n
+    have hgeo : (∑ k ∈ Finset.range n, q ^ k) * (1 - q) = 1 - q ^ n := by
+      have := geom_sum_mul q n
+      linarith
+    have hqn : 0 ≤ q ^ n := pow_nonneg hq0 n
+    rw [partialProductLocal, partialProductLocal, Real.log_inv, Real.log_inv]
+    have h1q : 0 ≤ 1 - q := by linarith
+    set g := Real.log (denomPolyLocal q (-1) n) - Real.log (denomPolyLocal q y n)
+    have he : (1 - q) * -Real.log (denomPolyLocal q (-1) n) -
+        (1 - q) * -Real.log (denomPolyLocal q y n) = -((1 - q) * g) := by
+      simp only [g]; ring
+    rw [he, abs_neg, abs_of_nonneg (mul_nonneg h1q h0)]
+    calc (1 - q) * g ≤ (1 - q) * ((1 + y) * ∑ k ∈ Finset.range n, q ^ k) :=
+          mul_le_mul_of_nonneg_left h1 h1q
+      _ = (1 + y) * (1 - q ^ n) := by rw [← hgeo]; ring
+      _ ≤ 1 + y := by nlinarith
   refine ⟨fun ε hε => ?_⟩
   have hc : ContinuousWithinAt LiTwo (Set.Icc (-1) 1) (-1) :=
     continuousOn_LiTwo (-1) ⟨le_refl _, by norm_num⟩
@@ -323,31 +320,6 @@ private theorem shiftedOneTerm_bounds {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (n m
       _ ≤ (1 - q) + q ^ n :=
           div_le_self (by linarith [pow_nonneg hq0.le n]) (by linarith [Nat.cast_nonneg (α := ℝ) m])
 
-private theorem summable_shiftedOneTerm {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (n : ℕ) :
-    Summable (shiftedOneTerm q n) := by
-  have hone : Summable (fun m : ℕ => (1 : ℝ) / ((m : ℝ) + 1) ^ 2) := by
-    simpa using summable_LiTwo_terms (x := 1) (by norm_num)
-  refine Summable.of_nonneg_of_le (fun m => (shiftedOneTerm_bounds hq0 hq1 n m).1)
-    (fun m => (shiftedOneTerm_bounds hq0 hq1 n m).2.1) hone
-
-private theorem rescaled_log_shiftedOne_eq_tsum {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (n : ℕ) :
-    (1 - q) * Real.log (partialProductShiftedOne q n) = ∑' m : ℕ, shiftedOneTerm q n m := by
-  rw [partialProductShiftedOne_eq_partialProductLocal]
-  have hpos : ∀ k ∈ Finset.range n, (0 : ℝ) < 1 - q * q ^ k := by
-    intro k _
-    have : q * q ^ k < 1 := by
-      rw [← pow_succ']
-      exact pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero k)
-    linarith
-  have hlt : ∀ k ∈ Finset.range n, |q * q ^ k| < 1 := by
-    intro k _
-    rw [← pow_succ', abs_of_pos (pow_pos hq0 (k + 1))]
-    exact pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero k)
-  have hqpow : ∀ m : ℕ, q ^ (m + 1) ≠ 1 :=
-    fun m => (pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero m)).ne
-  rw [partialProduct_log_eq_mseries q q n hpos hlt hqpow, ← tsum_mul_left]
-  rfl
-
 /-- **Shifted-index Faddeev limit at `x = 1` (Owner Default B1).**
     With the classical `(q; q)_n = ∏_{k=1}^n (1 - q^k)` partial product
     `partialProductShiftedOne q n = (q; q)_n⁻¹`, the Faddeev-rescaled log-product
@@ -357,6 +329,29 @@ theorem archimedeanLimit_shifted_one :
       ∃ δ > (0 : ℝ), ∀ (q : ℝ) (n : ℕ),
         (1 - δ < q) ∧ (q < 1) ∧ (n : ℝ) * (1 - q) > δ⁻¹ →
           ‖(1 - q) * Real.log (partialProductShiftedOne q n) - LiTwo 1‖ < ε := by
+  have rescaled_log_shiftedOne_eq_tsum {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (n : ℕ) :
+      (1 - q) * Real.log (partialProductShiftedOne q n) = ∑' m : ℕ, shiftedOneTerm q n m := by
+    rw [partialProductShiftedOne_eq_partialProductLocal]
+    have hpos : ∀ k ∈ Finset.range n, (0 : ℝ) < 1 - q * q ^ k := by
+      intro k _
+      have : q * q ^ k < 1 := by
+        rw [← pow_succ']
+        exact pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero k)
+      linarith
+    have hlt : ∀ k ∈ Finset.range n, |q * q ^ k| < 1 := by
+      intro k _
+      rw [← pow_succ', abs_of_pos (pow_pos hq0 (k + 1))]
+      exact pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero k)
+    have hqpow : ∀ m : ℕ, q ^ (m + 1) ≠ 1 :=
+      fun m => (pow_lt_one₀ hq0.le hq1 (Nat.succ_ne_zero m)).ne
+    rw [partialProduct_log_eq_mseries q q n hpos hlt hqpow, ← tsum_mul_left]
+    rfl
+  have summable_shiftedOneTerm {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (n : ℕ) :
+      Summable (shiftedOneTerm q n) := by
+    have hone : Summable (fun m : ℕ => (1 : ℝ) / ((m : ℝ) + 1) ^ 2) := by
+      simpa using summable_LiTwo_terms (x := 1) (by norm_num)
+    refine Summable.of_nonneg_of_le (fun m => (shiftedOneTerm_bounds hq0 hq1 n m).1)
+      (fun m => (shiftedOneTerm_bounds hq0 hq1 n m).2.1) hone
   intro ε hε
   have hone : Summable (fun m : ℕ => (1 : ℝ) / ((m : ℝ) + 1) ^ 2) := by
     simpa using summable_LiTwo_terms (x := 1) (by norm_num)
