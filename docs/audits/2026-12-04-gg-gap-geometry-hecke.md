@@ -1,0 +1,139 @@
+# Item 3 (geometry → Hecke): a connection-carrying Step-2 class, and the `n = 3` negative
+
+**Date:** 2026-12-04 · **Beans:** `qou-z5xp` (primary), `qou-d0qq`, `qou-9634` ·
+**Red-team source:** [`2026-12-04-gg-derivation-chain-red-team.md`](2026-12-04-gg-derivation-chain-red-team.md),
+report [`A-cat-stokes.md`](2026-12-04-gg-red-team/A-cat-stokes.md) rows 2c–2e.
+Nothing here is committed; the files are on disk only.
+
+## 1. Literature (read first)
+
+| Source | Held? | What it gives here |
+|---|---|---|
+| Kohno, Ann. Inst. Fourier 37 (1987) | `library/kohno1987-aif` | KZ monodromy on `Conf_n` factors through `H_n(q)` and is equivalent to the quantum-group braiding. This is the theorem formalised as `KohnoAssembly.kz_conj_jimbo*`. |
+| Drinfeld, quasi-Hopf algebras (1990/91) | `library/drinfeld1991-quasitriangular` | Kohno–Drinfeld equivalence via the KZ associator; not used in Lean here. |
+| Toledano Laredo, *Flat connections and quantum groups* (2002) | `library/arxiv-math-0205185v1` | A review of Kohno–Drinfeld, plus the analogue for the Casimir connection `∇_C` on the Cartan. Same template: monodromy of a named flat connection equals a named quantum braiding. |
+| Boalch, *G-bundles, isomonodromy and quantum Weyl groups* (2002) | `library/arxiv-math-0108152v4` | Monodromy and Stokes data of irregular connections realise quantum Weyl groups. Background only. |
+
+None of these sources says anything about a "substrate" or "aether" connection, or about pulling KZ
+back along the root map of the colour cubic. On the literature side, that identification is open:
+it would be a new theorem, not a citation.
+
+## 2. What was done
+
+### (a) A Step-2 class that carries the connection: **Derived** (the implication)
+
+New file: `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZMonodromyTower.lean`,
+namespace `QOU.Mass.KZGeom`.
+
+`KZMonodromyTower T q ε χ κ c φ U` has these fields. Every field other than the shadow refers to the
+connection.
+
+* `transport`: `U m j` is the parallel transport (`IsTransport`) of the flat 𝔰𝔩₂ KZ form
+  `kzForm permRep κ c` along the half-turn `genPath j` on `Conf_{m+1}(ℂ)`.
+* `gen`: `φ m (T.g j) = e^{2πiκc} · P_{j,j+1} · U m j 1`. The tower generator is the local
+  monodromy.
+* `scalar`, `χ_q`: `φ m` is `R`-linear through `χ`, and `χ q = e^{2πiκ}`.
+* `separating`: the levels `m ≥ N` separate the points of `A`.
+* `shadow_at_one`: `ε(q) = 1`. This field is not geometric; it is copied from `HeckeMonodromy`.
+
+What the file proves:
+
+* `localMonodromy_eq`: every transport has local monodromy `kzBraidRep(σ_j)`, by uniqueness of
+  transport.
+* `gen_eq_kzHeckeC`: `φ m (T.g j) = kzHeckeC m c κ (σ_j)`.
+* **`KZMonodromyTower.heckeMonodromy : HeckeMonodromy T q ε`.** The quadratic, braid and
+  far-commutation relations are pulled back from the KZ Hecke representation through `φ`.
+
+No instance is given. An instance needs a tower that embeds in the KZ monodromy algebras, together
+with the substrate connection being KZ (open, see §3). The class covers `Conf_{m+1}(ℂ)` only; the
+colour-cubic pull-back is not formalised.
+
+### (b) `n = 3` `KZPullbackGeneratorsKZ`: **Negative, scope (b) for the excluded class**
+
+New file: `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/KZPullbackTrivialHolonomy.lean`,
+namespace `QOU.Mass.KZPullbackTrivial`.
+
+* `kzGen3_not_scalar`: at every real coupling `t`, the KZ generator `kzGen3 c t j` is **never**
+  `λ·1`. Proof: it is conjugate to Jimbo's `Ř_{j,j+1}` (`kz_conj_jimbo_real`), and `Ř_{j,j+1}` has
+  an off-diagonal entry equal to `1` (`strandBraid_offdiag_zero/_one`).
+* `not_of_image_scalar`: if `φ` sends **one** tower generator to a scalar multiple of the identity,
+  then `KZPullbackGeneratorsKZ` fails at every `t`.
+* `coupling_eq_zero_of_image_one`, `not_of_image_one`: the trivial-holonomy case, proved a second
+  way from the Hecke quadratic alone. It forces `q = e^t = 1`.
+
+Consequences:
+
+* An abelian (scalar-valued) connection, which includes `A⁰ = X dz` acting by scalars on the fibre,
+  is excluded as the aether connection at any coupling.
+* The exclusion rests on a proved invariant: a scalar is fixed by conjugation, and the KZ/Jimbo
+  generator is not scalar. That makes it scope (b), but **only for scalar-holonomy connections**.
+* No substrate instance was found. The class has no candidate: the framework defines no non-abelian
+  connection on the colour-cubic family. The KZ tower itself still inhabits the class, as its
+  docstring says.
+
+### Side result: W2 of the red-team, kernel-checked
+
+`#print axioms` gives `[propext, Classical.choice, Quot.sound]` for both
+`KohnoAssembly.kz_conj_jimbo` and `kz_conj_jimbo_real`. The olean's `srcsha` matches its source.
+**KZ → Hecke for all `n` is proved.** Bean `qou-9634` and `HeckeMonodromy.lean:33` lag this result.
+
+## 3. Proposed docstring corrections (NOT applied)
+
+**`HeckeTemperleyLieb/HeckeMonodromy.lean:31–34`.** Replace
+"For `n ≥ 3` the braid relation needs holonomy over configuration space (bean `qou-9634`); and that
+the substrate connection *is* KZ is open (bean `qou-d0qq`)." with:
+
+> For every `n` the KZ monodromy satisfies the Hecke and braid relations and is conjugate to Jimbo's
+> `Ř` (`KohnoAssembly.kz_conj_jimbo`, `kz_conj_jimbo_real`; sorry-free, standard axioms only). A
+> class whose fields are the KZ transport, and which implies this one, is
+> `KZGeom.KZMonodromyTower` (`KZMonodromyTower.heckeMonodromy`). It is open that the substrate
+> connection *is* KZ (bean `qou-d0qq`: P1–P3 for the aether connection; `KZPullbackGeneratorsKZ`
+> at `n = 3`). No scalar-holonomy connection can be it
+> (`KZPullbackTrivial.not_of_image_scalar`).
+
+**`HeckeMonodromy.lean:68–73` (class docstring).** Replace the clause "the generators are the
+monodromies of the substrate connection around the branch points of the colour cubic, so they
+satisfy … (the Picard–Lefschetz transposition on the two colliding roots, `shadow_involution`)"
+with:
+
+> **The Hecke presentation of the tower, plus a shadow over `q ↦ 1`.** The fields are the Hecke
+> quadratic with `h = q − q⁻¹`, the braid and far-commutation relations, and `ε(q) = 1`. Nothing
+> here refers to a connection: the Hecke tower itself inhabits the class
+> (`LaurentHeckeMonodromy`), and on that instance the shadow sends every generator to `1`, the
+> trivial character, not a transposition. The geometric statement, that the generators are
+> monodromies, is the stronger class `KZGeom.KZMonodromyTower`, which implies this one. That the
+> classical colour-cubic monodromy is a transposition is a separate, numerically measured fact
+> (`colour_cubic_branch_monodromy_probe.py`), not a consequence of these fields.
+
+Also proposed: `LaurentModel.shadow_nontrivial : Nontrivial ℤ` (l.240) is a statement about `ℤ`.
+Either delete it or restate it as `evalOne ≠ 0`.
+
+## 4. Verification
+
+LEAN_PATH comes from `scripts/lean-direct-env.sh`. All runs used
+`lean -DautoImplicit=false -s 65536`; `lake build` was never run.
+
+* `KZMonodromyTower.lean`: exit 0, run against the real paper olean tree.
+* `KZPullbackTrivialHolonomy.lean`: exit 0. This run needed a scratch overlay, because the restored
+  `QOU/MassTheory/KZPullbackHypothesis.olean` is **stale**: its srcsha `871468e0…` differs from the
+  source `0b37d1df…`, and it lacks `common_unit_conj_braid`. The overlay is a symlink copy of the
+  paper build tree under the scratchpad. In it, `KZPullbackHypothesis` and `KZPullbackGeneratorsKZ`
+  were rebuilt from source. No olean in the repository tree was written.
+* `#print axioms` on all 7 new declarations checked (`heckeMonodromy`, `localMonodromy_eq`,
+  `gen_eq_kzHeckeC`, `coupling_eq_zero_of_image_one`, `not_of_image_one`, `kzGen3_not_scalar`,
+  `not_of_image_scalar`): each gives `[propext, Classical.choice, Quot.sound]`. There is no
+  `sorryAx` and no new axiom.
+
+## 5. What remains open
+
+1. **The identification (`qou-d0qq`).** A non-abelian connection on the colour-cubic family whose
+   local monodromy realises `KZPullbackGeneratorsKZ` at `n = 3`, or P1–P3 for the aether
+   connection. Research; not closable in a day. Constraint now proved: its holonomy around a branch
+   point cannot be scalar.
+2. **An instance of `KZMonodromyTower`.** This needs a Markov-trace tower embedded in the KZ algebras
+   of all levels. The natural candidate is the Hecke colimit at `q = e^{2πiκ}`, with injectivity
+   from Kohno plus semisimplicity at generic `κ`. Not attempted.
+3. **The shadow.** `ε(q) = 1` is still a bare field. The geometric version would be the `κ = 0`
+   limit (`kzBraidRep_zero_σ`, a transposition), but a single tower at fixed `κ` does not carry it.
+   A family over `κ` would be needed.
+4. Bean `qou-9634` can be re-titled to record that it is closed on the KZ side, if the owner agrees.

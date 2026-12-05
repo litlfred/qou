@@ -354,8 +354,8 @@ The second witness, `markovTrace_stab_pos`, consumed the Markov axiom and was
 deleted with it on 2026-11-23. `markovParameter_pos` is kept as a plain fact
 about the convention-C constant. -/
 
-/-- The Markov parameter `z = 1 / (q_0^{1/2} + q_0^{-1/2})` is strictly
-    positive: `q_0 > 1 > 0`, so both `rpow` terms are positive. -/
+/-- The Markov parameter `z = q_0³ / (q_0² + 1)` (convention D) is strictly
+    positive, since `q_0 > 1 > 0`. -/
 theorem markovParameter_pos : 0 < QSubstrate.markovParameter := by
   unfold QSubstrate.markovParameter
   have h0 : (0 : ℝ) < QSubstrate.q_0 :=

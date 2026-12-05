@@ -2466,6 +2466,28 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "wagner2025" },
 
+  // ── RH-route literature + Bost–Connes 1995 (referenced sources, fair use; 2026-12-04 intake) ──
+  { id: "bost-connes1995" },
+  { id: "lewis-zagier2001" },
+  { id: "kaneko-kurokawa-wakayama2002" },
+  { id: "wakayama-yamasaki2005" },
+  { id: "manin2009-cyclotomy-f1" },
+  { id: "bettin-conrey2013" },
+  { id: "bruggeman-choie-diamantis2018" },
+  { id: "garoufalidis-zagier2018-nahm" },
+  { id: "bijaoui-et-al2020-fishburn" },
+  { id: "connes-consani2020-weil-archimedean" },
+  { id: "connes-consani-moscovici2023" },
+  { id: "suzuki2026-screw" },
+  { id: "cherednik1998-qzeta" },
+  { id: "connes1999-trace-formula" },
+  { id: "mayer1991-selberg" },
+  { id: "lax-phillips1974-scattering" },
+  { id: "zagier1991-utrecht-modular-forms" },
+  { id: "bruggeman-lewis-zagier2015" },
+  { id: "pavlov-faddeev1972" },
+  { id: "manin1973-periods" },
+
   { id: "ormeno-martin-ryom-hansen" },
 
   { id: "hammer2019" },
@@ -2868,7 +2890,7 @@ const ORDER: Array<FileSlot | Reference> = [
   // Six PDFs uploaded together (commit a12f83c4cd), all cluster-expansion
   // literature. They bear on the arc's live open problem — the super-pairwise
   // extensive term — because that is exactly the vocabulary
-  // QOU.MassTheory.MayerThreeBodySign and QOU.Mass.PairwiseCumulantVanishing
+  // QOU.MassTheory.MayerThreeBodySign and PairwiseCumulantVanishing
   // are stated in. jansen2022cluster is the load-bearing one: its §3.1 records
   // the classical alternating-sign property of the Ursell functions, whose
   // hypothesis is a NON-NEGATIVE pair potential — and the paper's own subject

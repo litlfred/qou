@@ -64,7 +64,7 @@ TODO lists forms on manifolds as "not defined yet". This file builds the first t
 open Filter ContinuousAlternatingMap Set
 open scoped Topology Manifold
 
-namespace QOU.Mathlib.ManifoldForms
+namespace ManifoldForms
 
 variable {𝕜 E E' F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -524,6 +524,6 @@ theorem ManifoldForm.extDeriv_modelSpace {k : ℕ} (ω : ManifoldForm 𝓘(𝕜,
 
 end Manifold
 
-end QOU.Mathlib.ManifoldForms
+end ManifoldForms
 
 -- Ref: [leitner2026] standard: Lee, Introduction to Smooth Manifolds, 2nd ed., Ch. 14 (differential forms, exterior derivative, naturality of d)
