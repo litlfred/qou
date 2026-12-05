@@ -56,7 +56,7 @@ arithmetic (`10 = 10`, `27 = 10 + 16 + 1`) is that the multiplets are read off *
 Weights are `(2I₃, 3Y)` for a quark, so every entry is an integer: `u = (1, 1)`,
 `d = (−1, 1)`, `s = (0, −2)`.  Baryon weights are compared with the file
 `OctetWeightDegeneracy`'s `(2I₃, Y)` through `scale3 (a, b) = (a, 3b)`.  Generic
-`[Field K]`: no `ℝ`, no measured value, no `sorry`.
+`[CommRing K]`: no `ℝ`, no measured value, no `sorry`.
 
 -- Ref: [gellmann1962] Gell-Mann, Phys. Rev. 125 (1962) 1067
 -- Ref: [okubo1962] Okubo, Prog. Theor. Phys. 27 (1962) 949
@@ -199,7 +199,7 @@ theorem strange_decuplet_members_carry_s :
 
 section GMO
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 open Matrix
 
