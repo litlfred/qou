@@ -13,16 +13,32 @@ Predictions, stated before computing: P1 kernel = H⁰(X, θ⊗E) is 0 for every
 * **P2 holds (standard).** Riemann–Roch for θ⊗L with deg L = 0 gives χ = 0.
 * **P3 (consequence).** Only the theta divisor Θ_θ ⊂ Pic⁰ matters. An S₅-invariant L lies in the S₅-fixed subgroup of Pic⁰, which is finite because H⁰(K) is the 4-dim standard representation and has no invariant vector (stated from the standard-representation fact in the corpus Lean file `BringThreeGenerationsAndTauSatellite`, not re-checked here). Which fixed points lie on Θ_θ needs the period matrix.
 
-## What is not done
+## Period data read, probe run (follow-up after the paper was uploaded)
 
-The period matrix and theta evaluation. The arXiv PDF could not be downloaded in this container (proxy refuses arxiv.org for curl); only the fetch tool reaches it, and it summarises, so the paper was **not read in full**: the Jacobian isogeny section (§4) and the period data were not visible. Needs either the PDF as an upload in `library/` or permission to compute the period matrix directly from the curve (Riemann-surface numerics, a larger probe).
-Classification: scope (a) negative for S₅-representation twists; the nontrivial-flat-line-bundle question is open and unprobed.
+Source read in full from the uploaded PDF (not added to the repo, per the light-ingest rule): Braden–Disney-Hogg, *Bring's curve: Old and New*, arXiv 2208.13692v1: Thm 2.12 (Riemann matrix τ_B = τ₀·M, M = [[4,1,−1,1],[1,4,1,−1],[−1,1,4,1],[1,−1,1,4]], j(τ₀) = −29³·5/2⁵, j(5τ₀) = −25/2), Prop 4.4/4.5 (Jacobian isogeny class), §5 (unique invariant even theta characteristic).
 
-## Period-matrix attempt (same day): reduction, and why it stops
+Probe: `computations/probes/bring_flat_twisted_dirac/period_check.py` (mpmath + numpy, no sage; outputs `out.txt`, `out_sign1.txt`). Steps and checks:
 
-No Riemann-surface package is installable here (`abelfunctions` not found; no sage/magma/pari), and Bring's curve is a complete intersection in P⁴, not a plane curve, so a from-scratch period computation is a multi-day build, not a probe. What can be derived without data:
+* τ₀ refined from the j-condition to 15 digits: τ₀ = −0.5 + 0.18667646246281 i; then j(5τ₀) = −12.5 exactly, an independent confirmation of Thm 2.12.
+* Lattice Z⁴ + τ₀M Z⁴ with M' = 5M⁻¹ = Gram matrix of A₄ (det 5). The automorphisms R of (Z⁴, M') satisfy R M = M R⁻ᵀ, so they act on the lattice as the symplectic block diag(R, R⁻ᵀ); the reflections in the 20 roots generate W(A₄) ≅ S₅ (order 120 checked).
+* Invariant theta characteristics: the action on characteristics is linear (B = C = 0). Fixed vectors in F₂⁴: only 0, for both ε and δ. So the unique invariant characteristic is [0,0] and it is even (θ(0) ≈ 1.296 ≠ 0), matching the paper's Cor. 5.10 and Thm 5.11. The kernel at L = 0 is zero (no vanishing theta-null), matching the smooth quadric.
+* **Which S₅.** The reflection group acts on H₀(K)* with a transposition as a reflection (SIGN=0). The geometric action must make odd elements swap the two rulings of the smooth canonical quadric (det −1 on the 4-space); that is the sign-twisted action (SIGN=1), a transposition acting as −reflection. Using the canonical-linearisation ambiguity (O(1) versus K differ by a character) I did not decide this from the paper's text alone; the rulings argument decides it.
+* **SIGN=1 (S₅, geometric): J^{S₅} = {0}.** Only L = 0 is invariant, so the S₅-twisted Dirac kernel is 0 for every invariant flat line bundle: no generation label.
+* **A₅ (even elements, both conventions): J^{A₅} ≅ ℤ/5**, points k·(1,4,1,4)/5. The Riemann theta function θ(L) is **zero (|θ| ≈ 3e−16) at k = 2, 3** and ≈ 1.711 at k = 1, 4. At the two zeros the gradient vanishes and the Hessian has full rank 4 (singular values 44.97, 8.994 ×3, ratio exactly 5), so the vanishing multiplicity is 2. By the Riemann–Kempf singularity theorem h⁰(θ⊗L) = 2: these are exactly the two g¹₃ (the two rulings of the smooth quadric), which differ from θ by the 5-torsion classes ±L. Odd elements swap L ↔ −L (SIGN=1), as the rulings argument requires: an independent consistency check on the whole computation.
 
-* H₁(X,ℚ) is 8-dimensional and, as an S₅-module, 2·W with W a 4-dimensional irreducible rational representation (H^{1,0} is the standard representation, per the corpus Lean file). S₅-invariant complex structures on W_ℝ⊗ℝ² correspond to one τ in the upper half plane (Schur: End = M₂(ℝ)), so J is isogenous to E_τ⁴.
-* What is *not* determined without the paper or the lattice: τ itself, and the S₅-invariant integral lattice with a **principal** polarization. The invariant lattice in W is A₄ or its dual (discriminant 5 or 1/5), so the product lattice A₄⊗ℤ² is not principally polarized; the real lattice is a glued one. The fixed-point and theta-divisor test depends on exactly that gluing.
+### What this gives
 
-Conclusion: the nontrivial-line-bundle question needs the period data of arXiv 2208.13692 §4 (or Bring-curve period tables elsewhere). The user's card (upload vs compute) is still open; the coordinator chose compute, which this note finds to be a build rather than a probe.
+| Object | Result | Status |
+|---|---|---|
+| Dirac kernel, S₅-representation twist | 0 | derived (previous section) |
+| Dirac kernel, S₅-invariant flat line bundle | 0 (only L = 0 is S₅-invariant) | computed, 15-digit τ₀ |
+| Dirac kernel, A₅-invariant flat line bundle | 2-dimensional at the two classes k = 2, 3 of ℤ/5, 0 at k = 0, 1, 4 | computed; h⁰ = Hessian rank/multiplicity argument |
+| Representation on that kernel | A₅ acts on each pencil through the icosahedral PGL₂ action, i.e. a 2-dimensional representation of the binary icosahedral group; the two pencils give the two Galois-conjugate 2-dimensional representations, swapped by odd elements | **not computed**: stated from the geometry (A₅ ⊂ PGL₂ on each ruling), not verified here |
+
+Reading for the generation question: the corpus-wide target is a **3**-valued label; the computed Dirac kernel on the A₅-invariant flat bundles is a 2 ⊕ 2′ (dimension 4 = dim H⁰(K), through H⁰(L₁)⊗H⁰(L₂) → H⁰(K)), with the ℤ/5 "quadratic-residue" split {k = 1, 4} vs {k = 2, 3}. Neither is a 3-valued label. Negative for a generation label on this route; the 2 ⊕ 2′ structure is a possible lead for something else (doublet-type structure on Bring's surface), not claimed.
+
+### Limits
+
+* τ₀ is the numerical value of Thm 2.12; the Riemann matrix was taken from the paper, not recomputed from the curve. The S₅ action on H₁ was inferred from W(A₄) ≤ Aut(Z⁴, M'), checked only by the lattice-compatibility identity and by the rulings consistency; the paper's own symplectic action matrices were not compared.
+* Theta zero tests use truncation |nᵢ| ≤ 7; the zero values 3e−16 against a base 1.3 and the consistency with the g¹₃ pair make a truncation artefact implausible, but no second truncation was run.
+* The classification is scope (a): this route yields no 3-valued label. It does not exclude a label from a different operator.
