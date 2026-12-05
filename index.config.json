@@ -74,7 +74,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "658cb6c76e46d30c6297a9a4de1e6b2122cd41c3",
+          "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -99,8 +99,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-05",
-              "ref": "658cb6c76e46d30c6297a9a4de1e6b2122cd41c3",
-              "evidence": "litlfred 2026-12-05T08:41Z tapped \"Yes, repin qou now\" on the card \"Tap to let me record your consent and repin qou now\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9DLQX64ybNsX5ffKtTMeTS) in the project thread \"Land the platform chain\", after his 08:32Z project-chat message \"Merge all green and ready.  Repin as meeded\". Brings core #947 (bibliography Cited in), cat-harness-tools #2633/#2634, folio-assistant-sci #278/#279, cat-harness #1480/#1481, bootstrap-tools 263a19f."
+              "ref": "1f1f33518578e6a441bd3d7a2626972b477c390d",
+              "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
             }
           }
         }
@@ -173,7 +173,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "1190635e8ee6de1d4c45c6d8aba57e6547214a10",
+          "ref": "5a4d2c5d86e64158edc63cec295f2c9977b01534",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -192,8 +192,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-05",
-              "ref": "1190635e8ee6de1d4c45c6d8aba57e6547214a10",
-              "evidence": "litlfred 2026-12-05T08:41Z tapped \"Yes, repin qou now\" on the card \"Tap to let me record your consent and repin qou now\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9DLQX64ybNsX5ffKtTMeTS) in the project thread \"Land the platform chain\", after his 08:32Z project-chat message \"Merge all green and ready.  Repin as meeded\". Brings core #947 (bibliography Cited in), cat-harness-tools #2633/#2634, folio-assistant-sci #278/#279, cat-harness #1480/#1481, bootstrap-tools 263a19f."
+              "ref": "5a4d2c5d86e64158edc63cec295f2c9977b01534",
+              "evidence": "litlfred 2026-12-05T09:02Z tapped \"Yes, repin qou again\" on the card \"Repin qou again for tools 2635 and sci 280, landed after your tap?\" (cmsg_01CLiYvjTLE97k3bqmy2GDQMKgw7LXmqGvoQiXagqTh68s) in the project thread \"Land the platform chain\". Brings cat-harness-tools #2635 and folio-assistant-sci #280."
             }
           }
         }
