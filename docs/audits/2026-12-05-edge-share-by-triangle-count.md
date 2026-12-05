@@ -73,3 +73,22 @@ Energy = s·edges(uncapped) + cells − Coulomb_beta + shell, with Coulomb_beta 
 - **Light nuclei are already right in production** (²H +2.4, ³H +7.7, ⁴He −4.4 % with the port-capped edges): the share question for the lightest nuclei is what the production cap already does, and my uncapped-edge decomposition is a different assembly from it.
 - **Net:** the edge share cannot be isolated from the Coulomb convention. No share rule here is supported once Coulomb is taken from the evaluator. Nothing wired; the hypothesis-only Lean class `QOU/Nuclear/EdgeShareIsMarkovPowerOfCells.lean` is written but **uncompiled** (no Lean toolchain in this session), so it is not eligible for a Conditional row.
 - **Next (judgement):** fix the Coulomb convention first (which of corpus vs `coul_beta` is the production term, bean qou-brng territory), then rerun the share test in one fixed assembly; ask the owner thread rather than choose here.
+
+## Addendum 4: one assembly on the corpus Coulomb (preregistered in `PREREGISTRATION_CORPUS_COULOMB.md`; probe `corpus_coulomb_probe.py`, witness `corpus-coulomb-share.witness.json`)
+Coordinator ruling: the Coulomb is `coulomb_energy.coulomb_energy_mev` (c = q0², as in merged PR 12115). **Which column each number uses:** main table, addenda 1 and this one: corpus `coulomb_energy_mev`. Addendum 3 only: the lattice `coul_beta_MeV` returned by `TetrahedralSimplicialEvaluator.evaluate()` in `computations/tetrahedral_3d_simplicial_binding.py` (that file on origin/main is byte-identical to the one I used; it is the lattice Coulomb, 3 to 4 times weaker, not the merged table's). So addendum 3's "½ is unbiased, z_D over-binds" is a statement about the lattice column and is **retracted as a reading about production**; the original reading stands under the corpus Coulomb.
+
+Assembly: s·edges(uncapped) + cells − `coulomb_energy_mev` (+ shell in column B). Result: **columns A (no shell) and B (with shell) are identical for every nucleus with A ≤ 40**: the production shell term is 0 there, so shell never mattered below the first closure above ⁴⁰Ca. (Addendum 3's shell remark stands: nonzero only near magic closures, e.g. ⁵⁶Ni 11.6 MeV.)
+
+| A=5..40, corpus Coulomb | R0 ½ | R1 z_D | N1 | N5 |
+|---|---|---|---|---|
+| median signed (all) | −9.9 % | **−0.0 %** | +0.4 % | +0.1 % |
+| median \|err\| | 10.5 | 6.0 | **5.5** | 6.0 |
+| wins vs R0 (all / holdout) | n/a | 73.5 / 72.0 % | 72.4 / 70.8 % | 73.1 / 71.6 % |
+| largest per-A median, A=7..40 | 17.9 | 9.1 | 8.4 | **6.9** |
+| ²H / ³H / ³He / ⁴He | −48.8 / −29.8 / −32.8 / −28.7 | −37.3 / −21.3 / −23.5 / −23.7 | **+2.4 / −3.6 / −4.0** / −18.8 | +2.4 / −3.6 / −4.0 / −21.3 |
+
+- **Old reading (corpus Coulomb), confirmed:** N1 and N5 are unbiased in the bulk, fix ²H, ³H and ³He (all within 10 %, ³He new), keep every per-A band under 9 %, and fail only ⁴He (−18.8, −21.3 %). N5 (cells = triangles + fused tetrahedra) has the tightest bands (6.9 %) but is no better in the median than N1.
+- **Not an improvement over uniform z_D in the bulk** (R1 median |err| 6.0 vs N1 5.5): the rule's evidence is the light end, where N1 fixes three nuclei R1 misses by 20 to 37 points.
+- **⁴He is the only miss and it is not shell:** shell = 0 there. It is the one nucleus where the production port cap (⁴He −4.4 %) and the uncapped-edge assembly differ most, so this decomposition, not the share, is the likelier cause; not tested.
+- Checks: 24 (4 rules × 2 columns × 3 criteria); columns duplicate each other, so 12 independent. N1 passes C2 and C3, passes C1 for 3 of 4 nuclei.
+- Nothing wired. The Lean class stays uncompiled.
