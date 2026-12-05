@@ -97,6 +97,7 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
   | 6 | 1680 | 1603 | 84 | 77 | 0 |
   | 7 | 3312 | 3200 | 120 | 112 | 0 |
   | 8 | 6105 | 5949 | 165 | 156 | 0 |
+  | 9 | 10648 | 10438 | 220 | 210 | 0 |
 
   Pattern: `rank G = #vertices − (k + 1)` (one trivially acting scalar per simple). A
   uniform-in-`k` proof still needs the Biedenharn–Elliott identity for the Racah sum, which is

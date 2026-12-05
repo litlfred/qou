@@ -39,5 +39,6 @@ F-symbol lies in `K` (the quantum integers are polynomials in `d`), so no furthe
 | 6 | 1680 | 1603 | 84 | 77 | 0 |
 | 7 | 3312 | 3200 | 120 | 112 | 0 |
 | 8 | 6105 | 5949 | 165 | 156 | 0 |
+| 9 | 10648 | 10438 | 220 | 210 | 0 |
 
 In every case `rank G = #vertices − (k + 1)`: one scalar per simple object acts trivially.
