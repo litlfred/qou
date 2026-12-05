@@ -23,22 +23,11 @@ factor. No measured value enters.
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import QOU.Core.UniversalityVolumeBlindAlgebra
 
 namespace QOU.Transcendental.MassTheory.UniversalityVolumeBlind
 
 open Real
-
-/-- A power of a unit-norm number has norm `1`: twist scalars at roots of unity. -/
-theorem norm_twist_eq_one (ζ : ℂ) (hζ : ‖ζ‖ = 1) (m : ℕ) : ‖ζ ^ m‖ = 1 := by
-  rw [norm_pow, hζ, one_pow]
-
-/-- **The ladder envelope does not depend on the generation.** -/
-theorem universality_envelope {ι : Type*} [Fintype ι] (a r : ι → ℂ) (hr : ∀ J, ‖r J‖ = 1)
-    (k : ℕ) : ‖∑ J, a J * r J ^ k‖ ≤ ∑ J, ‖a J‖ := by
-  calc ‖∑ J, a J * r J ^ k‖ ≤ ∑ J, ‖a J * r J ^ k‖ := norm_sum_le _ _
-    _ = ∑ J, ‖a J‖ := by
-        refine Finset.sum_congr rfl fun J _ => ?_
-        rw [norm_mul, norm_pow, hr J, one_pow, mul_one]
 
 /-- **No generation out-grows the `k`-free envelope.** If the colour-`N` invariant of
 generation `k` is `Σ_J a_J(N) r_J(N)^k` with unit-norm twists, its growth is at most the
