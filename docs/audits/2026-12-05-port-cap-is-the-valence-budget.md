@@ -41,3 +41,21 @@ push load above 3. P3: S/(3A/2) is 0.98 for all A >= 8.
 Next, separable: (i) the face-port accounting as a Lean statement (oriented cycle port use), (ii) the same load
 table for the layered (F1) ordering, (iii) the q-6j weight of the cell (still open from 12113).
 Verification: `python3 -I computations/probes/port_cap_valence/port_cap_valence_probe.py` exit 0; no Lean, witness or content changed.
+
+## Addendum: face-port reading preregistered and tested (same day)
+`PREREGISTRATION_FACE_PORTS.md` (committed before the run), `face_port_probe.py`, `face_port.out.txt`. Reading F: an oriented
+face uses 2 ports per node; weights read as port-use fractions; valence maximum 6 ports per nucleon (out 3 + in 3).
+Compared: the old cap rule and PR 12115's contact budget (edge share 1/2, class `BondShareIsContactCount`; cells keep the cap).
+
+| rule | interior edge ports | interior face ports | total | valence max |
+|---|---|---|---|---|
+| cap (pre-12115) | 3 | 12 | 15 | 6 |
+| R-b (PR 12115) | 6 | 12 | 18 | 6 |
+
+Mean total per nucleon at A = 16, 80, 208: cap 10.6, 12.0, 12.8; R-b 10.7, 13.2, 14.5 (max up to 20.5). P1, P2, P3 held.
+Reading (scope a): R-b's edge term alone equals the valence maximum 6 exactly in the bulk (this is the W6 budget), so
+under reading F the cell terms cannot be additive with the edges: the same 6 ports would be spent three times
+over. Both rules add edge, face and tetra terms. Overlap with PR 12115: R-b raises the edge budget from 3 to 6 and in
+doing so uses up the whole port budget on edges. Whether faces replace or share edge ports is not in the corpus; it
+would have to be a Lean statement about oriented-cycle port use before any weight changes. The q-6j cell weight
+was not done in this pass.
