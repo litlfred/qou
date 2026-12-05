@@ -7,7 +7,7 @@ Beans `qou-5m4f` (descent split vs the 37× transseries miss) and `qou-3q7t`
 (the C_knot deficit). Audit:
 `docs/audits/2026-12-05-deuteron-descent-split-and-split-channel.md`.
 
-Three algebraic facts, all over a generic commutative ring or field, no `ℝ`.
+Three algebraic facts, all over a generic commutative ring, no field and no `ℝ`.
 
 1. **Descent split for two strands.** `H₂(q)`, written as pairs `a + bσ` with
    `σ² = hσ + 1`, is commutative (`H2.mul_comm`). So every commutator vanishes
@@ -29,11 +29,11 @@ Three algebraic facts, all over a generic commutative ring or field, no `ℝ`.
    parameter is `Q^r = q⁴ = Q²` (`wenzl_parameter_conventionD`), so only
    two-row partitions carry weight. The master functional
    `Φₙ(x) = Σ_λ y_λ (−1)^{n(λ)} f^λ χ^λ(x)` evaluated on the identity
-   (`χ^λ(1) = f^λ`) gives `Φ₃(1)` and `Φ₆(1)` below. At `q = 2` (`Q = 4`)
-   they are `1/25` and `−3023/15625`, so `Φ₆(1) ≠ Φ₃(1)²`
-   (`masterPhi_not_split_multiplicative`). Six free strands are the split
-   product of two free three-strand blocks, so `Φ` does not factor on the
-   split channel. As rational functions of `Q` the two sides therefore differ.
+   (`χ^λ(1) = f^λ`) gives `Φ₃(1) = N₃/(1+Q)³` and `Φ₆(1) = N₆/(1+Q)⁶`, so
+   `Φ₆(1) = Φ₃(1)²` is the polynomial identity `N₆ = N₃²`. At `q = 2`
+   (`Q = 4`) `N₆ = −3023` and `N₃² = 25` (`masterPhi_not_split_multiplicative`,
+   over `ℤ`). Six free strands are the split product of two free three-strand
+   blocks, so `Φ` does not factor on the split channel.
 -/
 import Mathlib.Tactic
 
@@ -108,70 +108,69 @@ theorem connected_part_interface {R A : Type*} [CommRing R] [Ring A] [Algebra R 
   rw [h1, map_add, map_smul, hcross, hsplit, smul_eq_mul]
   ring
 
-/-! ## 3. Convention-D weights and the master functional on the identity -/
+/-! ## 3. Convention-D weights and the master functional on the identity
 
-/-- In convention D (`z = q³/(q²+1)`, `z_w = q z`), the Wenzl parameter
-`Q^r = z_w / (1 − Q + z_w)` with `Q = q²` equals `q⁴`, so `r = 2`. -/
-theorem wenzl_parameter_conventionD {K : Type*} [Field K] (q : K)
-    (hq : q ^ 2 + 1 ≠ 0) :
-    (q * (q ^ 3 / (q ^ 2 + 1))) / (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1))) = q ^ 4 := by
-  have h2 : (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1))) = 1 / (q ^ 2 + 1) := by
-    field_simp; ring
-  rw [h2]; field_simp
+Stated over a generic commutative ring with every quotient cleared, so no
+division and no field is needed. -/
+
+/-- In convention D (`z (q² + 1) = q³`, `z_w = q z`), the Wenzl parameter
+`Q^r = z_w / (1 − Q + z_w)` with `Q = q²` equals `q⁴`, so `r = 2`. Cleared form:
+`z_w (q² + 1) = q⁴` implies `z_w = q⁴ (1 − q² + z_w)`. -/
+theorem wenzl_parameter_conventionD {R : Type*} [CommRing R] (q zw : R)
+    (hzw : zw * (q ^ 2 + 1) = q ^ 4) :
+    zw = q ^ 4 * (1 - q ^ 2 + zw) := by
+  linear_combination (1 - q ^ 2) * hzw
 
 /-- Principal specialisation `s_{(a,b)}(1, Q) = Q^b (1 + Q + ⋯ + Q^{a−b})` of a
 two-row Schur function. -/
-def s2 {K : Type*} [Field K] (Q : K) (a b : ℕ) : K :=
+def s2 {R : Type*} [CommRing R] (Q : R) (a b : ℕ) : R :=
   Q ^ b * ∑ i ∈ Finset.range (a - b + 1), Q ^ i
 
 /-- Normalisation at `n = 3`: `Σ_λ s_λ(1,Q) f^λ = (1 + Q)³`
 (`f^{(3)} = 1`, `f^{(2,1)} = 2`). -/
-theorem norm3 {K : Type*} [Field K] (Q : K) :
+theorem norm3 {R : Type*} [CommRing R] (Q : R) :
     s2 Q 3 0 + 2 * s2 Q 2 1 = (1 + Q) ^ 3 := by
   simp [s2, Finset.sum_range_succ]; ring
 
 /-- Normalisation at `n = 6`: `Σ_λ s_λ(1,Q) f^λ = (1 + Q)⁶`
 (`f = 1, 5, 9, 5` on `(6), (5,1), (4,2), (3,3)`). -/
-theorem norm6 {K : Type*} [Field K] (Q : K) :
+theorem norm6 {R : Type*} [CommRing R] (Q : R) :
     s2 Q 6 0 + 5 * s2 Q 5 1 + 9 * s2 Q 4 2 + 5 * s2 Q 3 3 = (1 + Q) ^ 6 := by
   simp [s2, Finset.sum_range_succ]; ring
 
-/-- Master functional on the three-strand identity,
-`Φ₃(1) = Σ_λ y_λ (−1)^{n(λ)} (f^λ)²` with `y_λ = s_λ(1,Q)/(1+Q)³`:
-`n((3)) = 0`, `n((2,1)) = 1`. -/
-def masterPhi3 {K : Type*} [Field K] (Q : K) : K :=
-  (s2 Q 3 0 - 4 * s2 Q 2 1) / (1 + Q) ^ 3
+/-- Numerator of the master functional on the three-strand identity:
+`Φ₃(1) = N₃ / (1+Q)³` with `N₃ = Σ_λ s_λ(1,Q) (−1)^{n(λ)} (f^λ)²`
+(`n((3)) = 0`, `n((2,1)) = 1`). -/
+def masterNum3 {R : Type*} [CommRing R] (Q : R) : R :=
+  s2 Q 3 0 - 4 * s2 Q 2 1
 
-/-- Master functional on the six-strand identity:
-`n = 0, 1, 2, 3` on `(6), (5,1), (4,2), (3,3)`, and `(f^λ)² = 1, 25, 81, 25`. -/
-def masterPhi6 {K : Type*} [Field K] (Q : K) : K :=
-  (s2 Q 6 0 - 25 * s2 Q 5 1 + 81 * s2 Q 4 2 - 25 * s2 Q 3 3) / (1 + Q) ^ 6
+/-- Numerator of the master functional on the six-strand identity:
+`Φ₆(1) = N₆ / (1+Q)⁶`; `n = 0, 1, 2, 3` on `(6), (5,1), (4,2), (3,3)` and
+`(f^λ)² = 1, 25, 81, 25`. -/
+def masterNum6 {R : Type*} [CommRing R] (Q : R) : R :=
+  s2 Q 6 0 - 25 * s2 Q 5 1 + 81 * s2 Q 4 2 - 25 * s2 Q 3 3
 
-/-- `Φ₃(1) = 1/25` at `Q = 4` (`q = 2`). -/
-theorem masterPhi3_at_four : masterPhi3 (4 : ℚ) = 1 / 25 := by
-  norm_num [masterPhi3, s2, Finset.sum_range_succ]
+/-- `N₃ = 5` at `Q = 4` (`q = 2`), i.e. `Φ₃(1) = 5/125 = 1/25`. -/
+theorem masterNum3_at_four : masterNum3 (4 : ℤ) = 5 := by
+  decide
 
-/-- `Φ₆(1) = −3023/15625` at `Q = 4` (`q = 2`). -/
-theorem masterPhi6_at_four : masterPhi6 (4 : ℚ) = -3023 / 15625 := by
-  norm_num [masterPhi6, s2, Finset.sum_range_succ]
+/-- `N₆ = −3023` at `Q = 4` (`q = 2`), i.e. `Φ₆(1) = −3023/15625`. -/
+theorem masterNum6_at_four : masterNum6 (4 : ℤ) = -3023 := by
+  decide
 
 /-- **The master functional is not multiplicative on the split channel.**
-Six free strands are the split product of two free three-strand blocks, but
-`Φ₆(1) ≠ Φ₃(1)²` at `Q = 4`. Hence the identity `Φ₆(1) = Φ₃(1)²` fails as
-an identity of rational functions in `Q`. -/
+Both `Φ₆(1)` and `Φ₃(1)²` have denominator `(1+Q)⁶`, so `Φ₆(1) = Φ₃(1)²` is the
+identity `N₆ = N₃²`. It fails at `Q = 4`: `−3023 ≠ 25`. Hence it fails as an
+identity of polynomials in `Q`, over any commutative ring of characteristic 0. -/
 theorem masterPhi_not_split_multiplicative :
-    masterPhi6 (4 : ℚ) ≠ masterPhi3 (4 : ℚ) ^ 2 := by
-  rw [masterPhi6_at_four, masterPhi3_at_four]; norm_num
+    masterNum6 (4 : ℤ) ≠ masterNum3 (4 : ℤ) ^ 2 := by
+  rw [masterNum6_at_four, masterNum3_at_four]; decide
 
 /-- The Markov normalisation, by contrast, is split-multiplicative on the
-identity: `(1+Q)⁶ / (1+Q)⁶ = ((1+Q)³ / (1+Q)³)²` whenever `1 + Q ≠ 0`. -/
-theorem markov_identity_split_multiplicative {K : Type*} [Field K] (Q : K)
-    (hQ : 1 + Q ≠ 0) :
-    (s2 Q 6 0 + 5 * s2 Q 5 1 + 9 * s2 Q 4 2 + 5 * s2 Q 3 3) / (1 + Q) ^ 6
-      = ((s2 Q 3 0 + 2 * s2 Q 2 1) / (1 + Q) ^ 3) ^ 2 := by
-  rw [norm6, norm3]
-  have h3 : (1 + Q) ^ 3 ≠ 0 := pow_ne_zero _ hQ
-  have h6 : (1 + Q) ^ 6 ≠ 0 := pow_ne_zero _ hQ
-  rw [div_self h3, div_self h6]; norm_num
+identity: the six-strand normaliser is the square of the three-strand one. -/
+theorem markov_identity_split_multiplicative {R : Type*} [CommRing R] (Q : R) :
+    s2 Q 6 0 + 5 * s2 Q 5 1 + 9 * s2 Q 4 2 + 5 * s2 Q 3 3
+      = (s2 Q 3 0 + 2 * s2 Q 2 1) ^ 2 := by
+  rw [norm6, norm3]; ring
 
 end QOU.MassTheory.DeuteronDescentSplit
