@@ -1,0 +1,4372 @@
+[
+ {
+  "id": "L1_s01",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "canonical corpus word, R/a=3 (route-1 default)"
+ },
+ {
+  "id": "L1_s02",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.0,
+  "zamp": 1.5,
+  "warp_seed": 101,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=2, tall crossings, warped slices"
+ },
+ {
+  "id": "L1_s03",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 5.0,
+  "zamp": 0.6,
+  "warp_seed": 102,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=5, flat crossings, warped slices"
+ },
+ {
+  "id": "L1_s04",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.5,
+  "zamp": 1.0,
+  "warp_seed": 103,
+  "warp_amp": 0.85,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=3.5, strongly warped slices"
+ },
+ {
+  "id": "L1_s05",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "alt",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "freely reduced word (same braid) or rotation by 3"
+ },
+ {
+  "id": "L1_s06",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot5",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.5,
+  "zamp": 1.2,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "cyclic rotation by 5"
+ },
+ {
+  "id": "L1_s07",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "dconj",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "Delta-conjugate (s0<->s1)"
+ },
+ {
+  "id": "L1_s08",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot8r",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 4.0,
+  "zamp": 1.0,
+  "warp_seed": 104,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "rotation by 8 of the reduced word, R/a=4, warped"
+ },
+ {
+  "id": "L1_s09",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabtop",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (top, +s2)"
+ },
+ {
+  "id": "L1_s10",
+  "cls": "L1",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabbot",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (bottom, +s0^-1)"
+ },
+ {
+  "id": "L1_s11",
+  "cls": "L1",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 11,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L1_s12",
+  "cls": "L1",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 12,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L1_s13",
+  "cls": "L1",
+  "stage": 2,
+  "kind": "perturb",
+  "source": "best_stage1",
+  "eps": 0.05,
+  "seed": 13,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random smooth perturbation eps=0.05 of the lowest stage-1 curve"
+ },
+ {
+  "id": "L2_s01",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "canonical corpus word, R/a=3 (route-1 default)"
+ },
+ {
+  "id": "L2_s02",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.0,
+  "zamp": 1.5,
+  "warp_seed": 101,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=2, tall crossings, warped slices"
+ },
+ {
+  "id": "L2_s03",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 5.0,
+  "zamp": 0.6,
+  "warp_seed": 102,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=5, flat crossings, warped slices"
+ },
+ {
+  "id": "L2_s04",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.5,
+  "zamp": 1.0,
+  "warp_seed": 103,
+  "warp_amp": 0.85,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=3.5, strongly warped slices"
+ },
+ {
+  "id": "L2_s05",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "alt",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "freely reduced word (same braid) or rotation by 3"
+ },
+ {
+  "id": "L2_s06",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot5",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.5,
+  "zamp": 1.2,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "cyclic rotation by 5"
+ },
+ {
+  "id": "L2_s07",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "dconj",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "Delta-conjugate (s0<->s1)"
+ },
+ {
+  "id": "L2_s08",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot8r",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 4.0,
+  "zamp": 1.0,
+  "warp_seed": 104,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "rotation by 8 of the reduced word, R/a=4, warped"
+ },
+ {
+  "id": "L2_s09",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabtop",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (top, +s2)"
+ },
+ {
+  "id": "L2_s10",
+  "cls": "L2",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabbot",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (bottom, +s0^-1)"
+ },
+ {
+  "id": "L2_s11",
+  "cls": "L2",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 11,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L2_s12",
+  "cls": "L2",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 12,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L2_s13",
+  "cls": "L2",
+  "stage": 2,
+  "kind": "perturb",
+  "source": "best_stage1",
+  "eps": 0.05,
+  "seed": 13,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random smooth perturbation eps=0.05 of the lowest stage-1 curve"
+ },
+ {
+  "id": "L3_s01",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "canonical corpus word, R/a=3 (route-1 default)"
+ },
+ {
+  "id": "L3_s02",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.0,
+  "zamp": 1.5,
+  "warp_seed": 101,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=2, tall crossings, warped slices"
+ },
+ {
+  "id": "L3_s03",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 5.0,
+  "zamp": 0.6,
+  "warp_seed": 102,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=5, flat crossings, warped slices"
+ },
+ {
+  "id": "L3_s04",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.5,
+  "zamp": 1.0,
+  "warp_seed": 103,
+  "warp_amp": 0.85,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=3.5, strongly warped slices"
+ },
+ {
+  "id": "L3_s05",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "alt",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "freely reduced word (same braid) or rotation by 3"
+ },
+ {
+  "id": "L3_s06",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot5",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.5,
+  "zamp": 1.2,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "cyclic rotation by 5"
+ },
+ {
+  "id": "L3_s07",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "dconj",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "Delta-conjugate (s0<->s1)"
+ },
+ {
+  "id": "L3_s08",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot8r",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 4.0,
+  "zamp": 1.0,
+  "warp_seed": 104,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "rotation by 8 of the reduced word, R/a=4, warped"
+ },
+ {
+  "id": "L3_s09",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabtop",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (top, +s2)"
+ },
+ {
+  "id": "L3_s10",
+  "cls": "L3",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabbot",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (bottom, +s0^-1)"
+ },
+ {
+  "id": "L3_s11",
+  "cls": "L3",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 11,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L3_s12",
+  "cls": "L3",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 12,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L3_s13",
+  "cls": "L3",
+  "stage": 2,
+  "kind": "perturb",
+  "source": "best_stage1",
+  "eps": 0.05,
+  "seed": 13,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random smooth perturbation eps=0.05 of the lowest stage-1 curve"
+ },
+ {
+  "id": "L4_s01",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "canonical corpus word, R/a=3 (route-1 default)"
+ },
+ {
+  "id": "L4_s02",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.0,
+  "zamp": 1.5,
+  "warp_seed": 101,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=2, tall crossings, warped slices"
+ },
+ {
+  "id": "L4_s03",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 5.0,
+  "zamp": 0.6,
+  "warp_seed": 102,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=5, flat crossings, warped slices"
+ },
+ {
+  "id": "L4_s04",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.5,
+  "zamp": 1.0,
+  "warp_seed": 103,
+  "warp_amp": 0.85,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=3.5, strongly warped slices"
+ },
+ {
+  "id": "L4_s05",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "alt",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "freely reduced word (same braid) or rotation by 3"
+ },
+ {
+  "id": "L4_s06",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot5",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.5,
+  "zamp": 1.2,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "cyclic rotation by 5"
+ },
+ {
+  "id": "L4_s07",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "dconj",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "Delta-conjugate (s0<->s1)"
+ },
+ {
+  "id": "L4_s08",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot8r",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 4.0,
+  "zamp": 1.0,
+  "warp_seed": 104,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "rotation by 8 of the reduced word, R/a=4, warped"
+ },
+ {
+  "id": "L4_s09",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabtop",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (top, +s2)"
+ },
+ {
+  "id": "L4_s10",
+  "cls": "L4",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabbot",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (bottom, +s0^-1)"
+ },
+ {
+  "id": "L4_s11",
+  "cls": "L4",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 11,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L4_s12",
+  "cls": "L4",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 12,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L4_s13",
+  "cls": "L4",
+  "stage": 2,
+  "kind": "perturb",
+  "source": "best_stage1",
+  "eps": 0.05,
+  "seed": 13,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random smooth perturbation eps=0.05 of the lowest stage-1 curve"
+ },
+ {
+  "id": "L5_s01",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "canonical corpus word, R/a=3 (route-1 default)"
+ },
+ {
+  "id": "L5_s02",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.0,
+  "zamp": 1.5,
+  "warp_seed": 101,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=2, tall crossings, warped slices"
+ },
+ {
+  "id": "L5_s03",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 5.0,
+  "zamp": 0.6,
+  "warp_seed": 102,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=5, flat crossings, warped slices"
+ },
+ {
+  "id": "L5_s04",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "canon",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.5,
+  "zamp": 1.0,
+  "warp_seed": 103,
+  "warp_amp": 0.85,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "R/a=3.5, strongly warped slices"
+ },
+ {
+  "id": "L5_s05",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "alt",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "freely reduced word (same braid) or rotation by 3"
+ },
+ {
+  "id": "L5_s06",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot5",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 2.5,
+  "zamp": 1.2,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "cyclic rotation by 5"
+ },
+ {
+  "id": "L5_s07",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "dconj",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "Delta-conjugate (s0<->s1)"
+ },
+ {
+  "id": "L5_s08",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "rot8r",
+  "word_list": [
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 4.0,
+  "zamp": 1.0,
+  "warp_seed": 104,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "rotation by 8 of the reduced word, R/a=4, warped"
+ },
+ {
+  "id": "L5_s09",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabtop",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (top, +s2)"
+ },
+ {
+  "id": "L5_s10",
+  "cls": "L5",
+  "stage": 1,
+  "kind": "braid",
+  "rep": "stabbot",
+  "word_list": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    2,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 4,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "warp_amp": 0.6,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "DIFFERENT braid rep: Markov stabilisation, 4 strands (bottom, +s0^-1)"
+ },
+ {
+  "id": "L5_s11",
+  "cls": "L5",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 11,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L5_s12",
+  "cls": "L5",
+  "stage": 2,
+  "kind": "mobius",
+  "source": "best_stage1",
+  "seed": 12,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random orientation-preserving M\u00f6bius image of the lowest stage-1 curve"
+ },
+ {
+  "id": "L5_s13",
+  "cls": "L5",
+  "stage": 2,
+  "kind": "perturb",
+  "source": "best_stage1",
+  "eps": 0.05,
+  "seed": 13,
+  "schedule": [
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "random smooth perturbation eps=0.05 of the lowest stage-1 curve"
+ },
+ {
+  "id": "hopf_c1",
+  "cls": "hopf",
+  "cal_key": "hopf_c1",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 2,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ {
+  "id": "hopf_c2",
+  "cls": "hopf",
+  "cal_key": "hopf_c2",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ {
+  "id": "hopf_c4neg",
+  "cls": "hopf",
+  "cal_key": "hopf_c4neg",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 2,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ {
+  "id": "trefoil_c1",
+  "cls": "trefoil",
+  "cal_key": "trefoil_c1",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "strands": 2,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ {
+  "id": "trefoil_c2",
+  "cls": "trefoil",
+  "cal_key": "trefoil_c2",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ {
+  "id": "trefoil_c3mixed",
+  "cls": "trefoil",
+  "cal_key": "trefoil_c3mixed",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    -1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ }
+]

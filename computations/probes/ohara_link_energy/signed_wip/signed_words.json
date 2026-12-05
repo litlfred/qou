@@ -1,0 +1,2021 @@
+{
+ "links": {
+  "L1": {
+   "members": [
+    "Ps0+1s1+1"
+   ],
+   "canon": "Ps0+1s1+1",
+   "lk_target": 2,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "reps": {
+    "canon": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "alt": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s1^-1 s0 s0 s1 s0 s0 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot5": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0 s1 s0 s0 s0 s1^-1 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "dconj": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0^-1 s1 s0^-1 s1 s0^-1 s1 s1 s0 s1 s1",
+     "move": "x^-1 w x with x = s0^-1 s1^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot8r": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0 s0 s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "stabtop": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1 s0 s0 s2",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    },
+    "stabbot": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s1 s2^-1 s1 s2^-1 s1 s2^-1 s1 s1 s2 s1 s1 s0^-1",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    }
+   }
+  },
+  "L2": {
+   "members": [
+    "Ps0+1s1-1",
+    "Ns0+1s0+1"
+   ],
+   "canon": "Ps0+1s1-1",
+   "lk_target": 2,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "reps": {
+    "canon": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1^-1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "alt": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s1^-1 s0 s0 s1^-1 s0 s0 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot5": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0 s1^-1 s0 s0 s0 s1^-1 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "dconj": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0^-1 s1 s0^-1 s1 s0^-1 s1 s1 s0^-1 s1 s1",
+     "move": "x^-1 w x with x = s0^-1 s1^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot8r": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0 s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "stabtop": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0 s1^-1 s0 s0 s2",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    },
+    "stabbot": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s1 s2^-1 s1 s2^-1 s1 s2^-1 s1 s1 s2^-1 s1 s1 s0^-1",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    }
+   }
+  },
+  "L3": {
+   "members": [
+    "Ps0-1s1+1"
+   ],
+   "canon": "Ps0-1s1+1",
+   "lk_target": 1,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "reps": {
+    "canon": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0^-1 s1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "alt": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "rot5": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0^-1 s1 s0 s0 s0 s1^-1 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "dconj": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0^-1 s1 s0^-1 s1 s0^-1 s1 s1^-1 s0 s1 s1",
+     "move": "x^-1 w x with x = s0^-1 s1^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot8r": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s1^-1 s0 s0 s0 s0",
+     "move": "x^-1 w x with x = s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "stabtop": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0^-1 s1 s0 s0 s2",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    },
+    "stabbot": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s1 s2^-1 s1 s2^-1 s1 s2^-1 s1 s1^-1 s2 s1 s1 s0^-1",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    }
+   }
+  },
+  "L4": {
+   "members": [
+    "Ps0-1s1-1",
+    "Ns0+1s0-1",
+    "Ns0-1s0+1"
+   ],
+   "canon": "Ps0-1s1-1",
+   "lk_target": 1,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "reps": {
+    "canon": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0^-1 s1^-1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "alt": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s1^-1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "rot5": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0^-1 s1^-1 s0 s0 s0 s1^-1 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "dconj": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0^-1 s1 s0^-1 s1 s0^-1 s1 s1^-1 s0^-1 s1 s1",
+     "move": "x^-1 w x with x = s0^-1 s1^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot8r": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s0 s1^-1 s0 s1^-1 s0 s1^-1 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 s1^-1 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "stabtop": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0 s0^-1 s1^-1 s0 s0 s2",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    },
+    "stabbot": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s1 s2^-1 s1 s2^-1 s1 s2^-1 s1 s1^-1 s2^-1 s1 s1 s0^-1",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    }
+   }
+  },
+  "L5": {
+   "members": [
+    "Ns0-1s0-1"
+   ],
+   "canon": "Ns0-1s0-1",
+   "lk_target": 0,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "reps": {
+    "canon": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0^-1 s0^-1 s1^-1 s0 s0",
+     "move": "equal braid (Burau, faithful on B_3)",
+     "same_jones_alex_lk": true
+    },
+    "alt": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s1^-1 s0^-1 s0^-1 s1^-1 s0 s0 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot5": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0^-1 s0^-1 s1^-1 s0 s0 s0 s1^-1 s0 s1^-1 s0",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "dconj": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1 s0^-1 s1 s0^-1 s1 s0^-1 s1^-1 s1^-1 s0^-1 s1 s1",
+     "move": "x^-1 w x with x = s0^-1 s1^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "rot8r": {
+     "word": [
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 3,
+     "word_str": "s1^-1 s0 s0 s0 s1^-1 s0 s1^-1 s0 s1^-1 s0^-1 s0^-1",
+     "move": "x^-1 w x with x = s0 s1^-1 s0 s1^-1 s0 s1^-1 s0^-1 s0^-1 (Burau-verified)",
+     "same_jones_alex_lk": true
+    },
+    "stabtop": {
+     "word": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       0,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s0 s1^-1 s0 s1^-1 s0 s1^-1 s0^-1 s0^-1 s1^-1 s0 s0 s2",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    },
+    "stabbot": {
+     "word": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       2,
+       -1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       -1
+      ]
+     ],
+     "strands": 4,
+     "word_str": "s1 s2^-1 s1 s2^-1 s1 s2^-1 s1^-1 s1^-1 s2^-1 s1 s1 s0^-1",
+     "move": "Markov stabilisation",
+     "same_jones_alex_lk": true
+    }
+   }
+  }
+ },
+ "cal": {
+  "hopf_c1": {
+   "word": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "strands": 2,
+   "lk_target": 1,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "alexander": "1 - t"
+  },
+  "hopf_c2": {
+   "word": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "strands": 3,
+   "lk_target": 1,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "alexander": "1 - t"
+  },
+  "hopf_c4neg": {
+   "word": [
+    [
+     0,
+     -1
+    ],
+    [
+     0,
+     -1
+    ]
+   ],
+   "strands": 2,
+   "lk_target": 1,
+   "comp_alex": [
+    "1",
+    "1"
+   ],
+   "alexander": "(t - 1)/t**2"
+  },
+  "trefoil_c1": {
+   "word": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "strands": 2,
+   "lk_target": null,
+   "comp_alex": [
+    "t**2 - t + 1"
+   ],
+   "alexander": "t**2 - t + 1"
+  },
+  "trefoil_c2": {
+   "word": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "strands": 3,
+   "lk_target": null,
+   "comp_alex": [
+    "t**2 - t + 1"
+   ],
+   "alexander": "t**2 - t + 1"
+  },
+  "trefoil_c3mixed": {
+   "word": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "strands": 3,
+   "lk_target": null,
+   "comp_alex": [
+    "t**2 - t + 1"
+   ],
+   "alexander": "(t**2 - t + 1)/t"
+  }
+ }
+}

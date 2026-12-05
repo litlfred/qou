@@ -1,0 +1,70 @@
+{
+ "spec": {
+  "id": "hopf_c4neg",
+  "cls": "hopf",
+  "cal_key": "hopf_c4neg",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    -1
+   ],
+   [
+    0,
+    -1
+   ]
+  ],
+  "strands": 2,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ "runs": [
+  {
+   "N": 64,
+   "error": "start certificate failed",
+   "lk": -1,
+   "cert": false
+  }
+ ],
+ "word": [
+  [
+   0,
+   -1
+  ],
+  [
+   0,
+   -1
+  ]
+ ],
+ "strands": 2,
+ "warp": null,
+ "initial": {
+  "self": [
+   4.360857963493536,
+   4.360857963493195
+  ],
+  "mutual": 61.693914250021926,
+  "total": 132.10954442703058
+ },
+ "seconds": 2.0048024654388428
+}

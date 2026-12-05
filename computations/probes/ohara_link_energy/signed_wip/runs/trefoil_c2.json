@@ -1,0 +1,310 @@
+{
+ "spec": {
+  "id": "trefoil_c2",
+  "cls": "trefoil",
+  "cal_key": "trefoil_c2",
+  "stage": 1,
+  "kind": "braid",
+  "word_list": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "strands": 3,
+  "R_over_a": 3.0,
+  "zamp": 1.0,
+  "warp_seed": null,
+  "schedule": [
+   [
+    64,
+    6000,
+    1e-06
+   ],
+   [
+    128,
+    4000,
+    1e-06
+   ],
+   [
+    256,
+    3000,
+    1e-08
+   ]
+  ],
+  "note": "calibration control"
+ },
+ "runs": [
+  {
+   "N": 64,
+   "cap": 6000,
+   "tol": 1e-06,
+   "stop": "guard/step-underflow",
+   "iterations": 202,
+   "accepted": 201,
+   "guard_rejects": {
+    "displacement": 80,
+    "turn": 0,
+    "resolution": 0,
+    "linking": 0
+   },
+   "balances": {
+    "applied": 1,
+    "rejected": 1
+   },
+   "start_certificate": true,
+   "end_certificate": true,
+   "fine_interpolant_certificate": true,
+   "lk_start": null,
+   "lk_end": null,
+   "dmin": 0.6788696711101633,
+   "res_ratio": 2.0388339956416868,
+   "fine_res_ratio": 2.9584361888797766,
+   "E_poly_end": 110.1078283131115,
+   "E_M8N": {
+    "self": [
+     106.95394935035675
+    ],
+    "mutual": null,
+    "total": 106.95394935035675
+   },
+   "E_M16N": {
+    "self": [
+     106.95394935035758
+    ],
+    "mutual": null,
+    "total": 106.95394935035758
+   },
+   "quad_diff": 8.242295734817162e-13,
+   "history": [
+    [
+     0,
+     323.0481178362954
+    ],
+    [
+     100,
+     129.0521709900885
+    ],
+    [
+     200,
+     110.1078283131114
+    ],
+    [
+     201,
+     110.1078283131115
+    ]
+   ],
+   "seconds": 0.9168086051940918
+  },
+  {
+   "N": 128,
+   "cap": 4000,
+   "tol": 1e-06,
+   "stop": "converged",
+   "iterations": 941,
+   "accepted": 941,
+   "guard_rejects": {
+    "displacement": 107,
+    "turn": 0,
+    "resolution": 0,
+    "linking": 0
+   },
+   "balances": {
+    "applied": 9,
+    "rejected": 0
+   },
+   "start_certificate": true,
+   "end_certificate": true,
+   "fine_interpolant_certificate": true,
+   "lk_start": null,
+   "lk_end": null,
+   "dmin": 0.448705979611675,
+   "res_ratio": 2.9544599782380794,
+   "fine_res_ratio": 2.995876015505441,
+   "E_poly_end": 73.43909280732605,
+   "E_M8N": {
+    "self": [
+     74.4698012716986
+    ],
+    "mutual": null,
+    "total": 74.4698012716986
+   },
+   "E_M16N": {
+    "self": [
+     74.46980127169786
+    ],
+    "mutual": null,
+    "total": 74.46980127169786
+   },
+   "quad_diff": 7.389644451905042e-13,
+   "history": [
+    [
+     0,
+     105.85283241066038
+    ],
+    [
+     100,
+     96.95480358786313
+    ],
+    [
+     200,
+     79.32921700014748
+    ],
+    [
+     300,
+     75.68776524731996
+    ],
+    [
+     400,
+     74.67504754239968
+    ],
+    [
+     500,
+     74.213717486024
+    ],
+    [
+     600,
+     73.84510235832025
+    ],
+    [
+     700,
+     73.74531956438172
+    ],
+    [
+     800,
+     73.83815171320066
+    ],
+    [
+     900,
+     73.74951435232549
+    ],
+    [
+     940,
+     73.43909280732605
+    ]
+   ],
+   "seconds": 9.22679853439331
+  },
+  {
+   "N": 256,
+   "cap": 3000,
+   "tol": 1e-08,
+   "stop": "converged",
+   "iterations": 721,
+   "accepted": 721,
+   "guard_rejects": {
+    "displacement": 11,
+    "turn": 0,
+    "resolution": 0,
+    "linking": 0
+   },
+   "balances": {
+    "applied": 7,
+    "rejected": 0
+   },
+   "start_certificate": true,
+   "end_certificate": true,
+   "fine_interpolant_certificate": true,
+   "lk_start": null,
+   "lk_end": null,
+   "dmin": 0.22913592719093084,
+   "res_ratio": 2.9876328111527894,
+   "fine_res_ratio": 2.9987967852868276,
+   "E_poly_end": 73.92858307175928,
+   "E_M8N": {
+    "self": [
+     74.41786529525953
+    ],
+    "mutual": null,
+    "total": 74.41786529525953
+   },
+   "E_M16N": {
+    "self": [
+     74.41786529526168
+    ],
+    "mutual": null,
+    "total": 74.41786529526168
+   },
+   "quad_diff": 2.1458390619955026e-12,
+   "history": [
+    [
+     0,
+     74.25742417774939
+    ],
+    [
+     100,
+     74.14943368421581
+    ],
+    [
+     200,
+     74.09858878584303
+    ],
+    [
+     300,
+     74.1252439340927
+    ],
+    [
+     400,
+     74.10296883843914
+    ],
+    [
+     500,
+     74.10033044792003
+    ],
+    [
+     600,
+     74.10271901805146
+    ],
+    [
+     700,
+     74.10206534346169
+    ],
+    [
+     720,
+     73.92858307175928
+    ]
+   ],
+   "seconds": 23.337953329086304
+  }
+ ],
+ "word": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   1,
+   1
+  ]
+ ],
+ "strands": 3,
+ "warp": null,
+ "initial": {
+  "self": [
+   336.0576935060543
+  ],
+  "mutual": null,
+  "total": 336.0576935060543
+ },
+ "seconds": 40.680052280426025
+}
