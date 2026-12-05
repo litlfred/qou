@@ -1,8 +1,5 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.CuspExcursion — how far a vertical geodesic climbs a cusp (algebraic part)
@@ -15,12 +12,13 @@ The cusp of the modular surface is a horn: finite area, infinite length. A ratio
 `x + iy` of the vertical geodesic over `x` lands at height
 `y / (n² ((x − m/n)² + y²))` (`QOU.Transcendental.Bridges.Liouville.CuspExcursion`).
 With `d = x − m/n`, this height is at most `1 / (2 n² |d|)`, attained at `y = |d|`
-(`cuspHeight_le`, `cuspHeight_at_abs`). So **a good rational approximation is a deep
+(`climb_le`, `climb_at_abs` here, with the denominator cleared; the quotient
+`cuspHeight` itself is formed at the real place in the bridge). So **a good rational approximation is a deep
 excursion into the horn**: `|x − m/n| = n^{−μ}` gives a climb to height `n^{μ−2}/2`.
 (Notation, owner 2026-12-04: `q` is the deformation parameter, rationals are `m/n`,
 primes are `p₁, p₂, …`.)
 
-Both statements are inequalities in an ordered field (AM–GM, `d² + y² ≥ 2|d|y`); the
+Both statements hold over any ordered commutative ring (AM–GM, `d² + y² ≥ 2|d|y`); the
 geodesic, the group action and the irrationality exponent live behind the boundary.
 
 No `sorry`, no axiom, no empirical input.
@@ -28,32 +26,19 @@ No `sorry`, no axiom, no empirical input.
 
 namespace QOU.Core.CuspExcursion
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Height reached at the point `x + iy` after moving the cusp `m/n` to `∞`, written with
-`d = x − m/n`: `y / (n² (d² + y²))`. -/
-def cuspHeight (n d y : K) : K := y / (n ^ 2 * (d ^ 2 + y ^ 2))
+/-- AM–GM in an ordered commutative ring: `2|d|y ≤ d² + y²`. -/
+theorem two_abs_mul_le (d y : R) : 2 * |d| * y ≤ d ^ 2 + y ^ 2 := by
+  nlinarith [sq_nonneg (|d| - y), sq_abs d, le_abs_self y, abs_nonneg d, sq_nonneg (|d| + y)]
 
-/-- **The climb is bounded by `1/(2n²|d|)`.** -/
-theorem cuspHeight_le {n d y : K} (hn : n ≠ 0) (hd : d ≠ 0) (hy : 0 < y) :
-    cuspHeight n d y ≤ 1 / (2 * n ^ 2 * |d|) := by
-  unfold cuspHeight
-  have hq2 : 0 < n ^ 2 := by positivity
-  have had : 0 < |d| := abs_pos.mpr hd
-  have hden : 0 < n ^ 2 * (d ^ 2 + y ^ 2) := by positivity
-  rw [div_le_div_iff₀ hden (by positivity)]
-  have h : 2 * |d| * y ≤ d ^ 2 + y ^ 2 := by
-    nlinarith [sq_nonneg (|d| - y), sq_abs d]
-  nlinarith [mul_le_mul_of_nonneg_left h hq2.le]
+/-- **The climb is bounded**, denominators cleared: `y · 2n²|d| ≤ n²(d² + y²)`, i.e. the
+height `y / (n²(d² + y²))` is at most `1/(2n²|d|)`. -/
+theorem climb_le (n d y : R) : y * (2 * n ^ 2 * |d|) ≤ n ^ 2 * (d ^ 2 + y ^ 2) := by
+  nlinarith [mul_le_mul_of_nonneg_left (two_abs_mul_le d y) (sq_nonneg n)]
 
 /-- **The bound is attained at `y = |d|`.** -/
-theorem cuspHeight_at_abs {n d : K} (hn : n ≠ 0) (hd : d ≠ 0) :
-    cuspHeight n d |d| = 1 / (2 * n ^ 2 * |d|) := by
-  unfold cuspHeight
-  have had : |d| ≠ 0 := abs_ne_zero.mpr hd
-  rw [sq_abs]
-  field_simp
-  rw [sq_abs]
-  ring
+theorem climb_at_abs (n d : R) : |d| * (2 * n ^ 2 * |d|) = n ^ 2 * (d ^ 2 + |d| ^ 2) := by
+  rw [sq_abs]; nlinarith [sq_abs d]
 
 end QOU.Core.CuspExcursion

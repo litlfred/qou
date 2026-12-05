@@ -13,7 +13,7 @@ consuming the polynomial evaluation `bernoulli3_eval` from
 
 namespace QOU.BraidKnot.CyclotomicTrilogImaginary
 
-open QOU.Infra.Polylogarithm
+open Polylogarithm
 
 /-- **Theorem A, proved for every `n ≥ 1`.** With `Im Li₃(ζₙ) = Σ_{m ≥ 1} sin(2πm/n)/m³`,
 `Im Li₃(ζₙ) = (n − 1)(n − 2) π³ / (3 n³)` via the Fourier series of `B₃` at `x = 1/n`

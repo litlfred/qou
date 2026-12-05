@@ -22,7 +22,7 @@ polynomial `J_K(q) = tr_M(ρ(β))`.
 
 PR #1627 (merged on main) replaced the toy scalar model
 `braidSurfaceMultTrace z n := z ^ n` with the genuine ordered product
-`braidWordHolonomy` (in `QOU.Mathlib.NonAbelianStokes`).  This file
+`braidWordHolonomy` (in `NonAbelianStokes`).  This file
 **completes the surface→boundary derivation on top of it**:
 
 1. **PROVABLE NOW (item 1):** the boundary holonomy IS the braid's
@@ -67,7 +67,7 @@ Archimedean step: T2 eigenphase_exists
 
 namespace QOU.BraidKnot.StokesSurfaceBoundary
 
-open QOU.Mathlib.NonAbelianStokes
+open NonAbelianStokes
 
 /-! ### The eigenphase (det = 1, real trace ⇒ `e^{±iθ}` on the unit circle)
 
