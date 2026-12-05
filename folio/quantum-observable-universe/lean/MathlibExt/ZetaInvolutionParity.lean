@@ -49,7 +49,7 @@ analytic `ζ(2m)` is this formal value at `P = 2πi`.
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.ZetaInvolutionParity
+namespace ZetaInvolutionParity
 
 open PowerSeries Nat
 
@@ -181,4 +181,4 @@ theorem formalZetaEven_eq {A : Type*} [CommRing A] [Algebra ℚ A] (P : A) (n : 
   congr 1
   ring
 
-end QOU.Infra.ZetaInvolutionParity
+end ZetaInvolutionParity

@@ -15,7 +15,7 @@ depth 3 over `ℚ(ζ_K)`; lower bound is Beilinson-conditional.
 
 namespace QOU.BraidKnot.CyclotomicDepth3DimensionSynthesis
 
-open QOU.Infra.BorelRank
+open BorelRank
 
 /-- Predicted dimension of genuinely-new depth-3 content over
     `ℚ(ζ_K)` for prime `K ≥ 5`: `(K - 3) / 2`. -/
@@ -32,7 +32,7 @@ def predictedDim (K : ℕ) : ℕ := (K - 3) / 2
     hypotheses and asserted nothing (its own docstring read "agrees with
     itself"). The keystone-B1 upper bound is real and the lower bound is
     Beilinson-conditional — both upstream/open — so this names the claim
-    (mirroring the `rank_witness` predicate fix in `QOU.Infra.BorelRank`). -/
+    (mirroring the `rank_witness` predicate fix in `BorelRank`). -/
 def dimensionSynthesisHolds (K actualDim : ℕ) : Prop :=
   actualDim = predictedDim K
 
