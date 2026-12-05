@@ -41,6 +41,8 @@ from fractions import Fraction
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 import sympy as sp
 
 HERE = Path(__file__).resolve().parent

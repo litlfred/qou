@@ -34,6 +34,8 @@ import time
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))

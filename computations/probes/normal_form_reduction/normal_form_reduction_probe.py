@@ -26,6 +26,8 @@ HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
 sys.path.insert(0, str(PROBES / "binding_ceiling_q0"))
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 
 
 def load(A):
