@@ -19,7 +19,7 @@ group homomorphism on the `K⟦t⟧`-points of `Ĝ_m`, i.e. on series with const
 Pure algebra: `log` here is a power series, not the analytic function. No measured values.
 -/
 
-namespace QOU.FormalGroups.GmLog
+namespace FormalGroups.GmLog
 
 open PowerSeries
 
@@ -111,4 +111,4 @@ theorem coeff_formalLog_one_add_X (k : ℕ) (hk : k ≠ 0) :
 
 end
 
-end QOU.FormalGroups.GmLog
+end FormalGroups.GmLog

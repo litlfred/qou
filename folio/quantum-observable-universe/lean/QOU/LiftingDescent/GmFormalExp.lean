@@ -25,7 +25,7 @@ import Mathlib.RingTheory.PowerSeries.WellKnown
 Pure algebra: formal power series over `[CommRing A]` and `[Field K]`, no measured values.
 -/
 
-namespace QOU.FormalGroups.GmLog
+namespace FormalGroups.GmLog
 
 open PowerSeries
 
@@ -226,4 +226,4 @@ theorem coeff_gmExp_half (k : ℕ) :
 
 end
 
-end QOU.FormalGroups.GmLog
+end FormalGroups.GmLog

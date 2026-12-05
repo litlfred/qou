@@ -56,7 +56,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace FiveTwoAbelFiveTerm
 
-open QOU.QPochhammer _root_.DilogReflection FiveTwoRogersReflection
+open _root_.QPochhammer _root_.DilogReflection FiveTwoRogersReflection
 open Filter Topology
 
 variable {x y : ℝ}

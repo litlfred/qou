@@ -27,7 +27,7 @@ correction appears. Pure algebra over a field of characteristic `0`. No measured
 
 namespace QOU.Observations.KnotConvolutionOperator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 noncomputable section
 

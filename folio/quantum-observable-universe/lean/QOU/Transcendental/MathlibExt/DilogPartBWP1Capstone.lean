@@ -30,7 +30,7 @@ sequence — remains the research residual (bean `qou-jplv`).
 namespace DilogPartBWP1Capstone
 open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBoundarySeed _root_.DilogPartBBranchPointSum
 
-open QOU.QPochhammer intervalIntegral Filter Topology
+open _root_.QPochhammer intervalIntegral Filter Topology
 
 /-- **Capstone — conditional W-P1 convergence (joint `(q,n)` filter).**
 

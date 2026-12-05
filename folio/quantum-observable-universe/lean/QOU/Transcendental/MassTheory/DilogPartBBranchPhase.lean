@@ -33,7 +33,7 @@ cancellation of the `iπ` tower and the linear pole across the cusp, yielding
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 open Complex
 
@@ -77,4 +77,4 @@ theorem clog_one_sub_pole_phase_split (w : ℝ) (hw : 1 < w) :
   push_cast
   ring
 
-end QOU.QPochhammer
+end QPochhammer

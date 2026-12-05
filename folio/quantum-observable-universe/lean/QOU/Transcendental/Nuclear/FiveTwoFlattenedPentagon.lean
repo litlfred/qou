@@ -57,7 +57,7 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon
 
 namespace QOU.QBeta.FiveTwoFlattenedPentagon
 
-open QOU.MathlibExt QOU.QBeta.FiveTwo QOU.QBeta.FiveTwoComplexPentagon
+open QOU.MathlibExt _root_.FiveTwo QOU.QBeta.FiveTwoComplexPentagon
 
 /-- **The flattened Rogers dilogarithm.** `Λ`, `Λ'` stand in for `log z` and
 `log(1−z)`; when they *are* those logarithms this is `cRogersL z`. -/

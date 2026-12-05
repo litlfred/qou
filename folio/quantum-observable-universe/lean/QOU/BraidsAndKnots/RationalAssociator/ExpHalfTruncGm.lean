@@ -18,7 +18,7 @@ both come from the one isomorphism `log : Ĝ_m ≅ Ĝ_a`. No analysis, no measur
 
 namespace QOU.BraidsAndKnots.RationalAssociator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 /-- **`expHalfTrunc N` truncates `exp_{G_m}(t/2)`.** -/
 theorem expHalfTrunc_eq_trunc_gmExp (N : ℕ) :

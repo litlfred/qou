@@ -52,7 +52,7 @@ Everything is over `ℝ` (archimedean — `LiTwo`, `Real.log`, `Real.exp`, and t
 namespace DilogPartBIteratedLimit
 open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- The **bulk floor index** `n(q) = ⌊log(ρ/x)/log q⌋₊` — the largest `n` with
     `x qⁿ ≤ ρ` when `1 < q` and `x < ρ`.  Unlike the branch-point index

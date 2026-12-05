@@ -31,7 +31,7 @@ value `1/j`.
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 open Filter Topology
 open scoped BigOperators
@@ -259,4 +259,4 @@ theorem euler_tail_asymptotic :
   push_cast
   ring
 
-end QOU.QPochhammer
+end QPochhammer

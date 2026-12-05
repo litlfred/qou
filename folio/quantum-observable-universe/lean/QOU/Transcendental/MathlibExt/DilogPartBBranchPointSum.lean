@@ -24,7 +24,7 @@ Riemann sum — is scoped in bean `qou-jplv` and not yet discharged here.
 namespace DilogPartBBranchPointSum
 open _root_.DilogPartAConvergence _root_.DilogReflection
 
-open QOU.QPochhammer intervalIntegral MeasureTheory Filter Topology
+open _root_.QPochhammer intervalIntegral MeasureTheory Filter Topology
 
 /-- **V3 brick 1 — the interior target integral.**  For `0 < x ≤ c < 1`,
     `∫_x^c −log(1−t)/t = Li₂(c) − Li₂(x)`.  Since `−log(1−t)/t` is the derivative

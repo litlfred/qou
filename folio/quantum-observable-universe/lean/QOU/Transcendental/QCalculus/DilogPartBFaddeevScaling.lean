@@ -54,7 +54,7 @@ open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPart
 open _root_.DilogPartBIteratedLimit
 open _root_.DilogPartBWP1Capstone
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **Faddeev-scaling W-P1 convergence (unconditional, cusp-reaching).**  For fixed
     `x ∈ (0,1)`, with the moving-target bulk index `n(q) = nOfQ x q (2−q)` (largest `n` with

@@ -28,7 +28,7 @@ axiomatised.
 namespace DilogPartAConvergence
 open _root_.DilogReflection
 
-open QOU.QPochhammer intervalIntegral MeasureTheory
+open _root_.QPochhammer intervalIntegral MeasureTheory
 
 /-- **B3.1 — the target integral.**  `∫₀¹ −log(1 - x u)/u du = Li₂(x)` for
     `0 < x < 1`, via the change of variables `t = x u` in `LiTwo_eq_integral`. -/
