@@ -18,6 +18,7 @@
     "alpha_inv_form_c_pull": "-0.15734472929186529135",
     "alpha_inv_form_c_rel_ppb": "-0.024112199239422568467",
     "alpha_inv_form_c_sigma": "0.15734472929186529135",
+    "beta_composite_headline_pauli_median_err_pct": "62.231840000000000000",
     "beta_composite_lattice_median_err_pct": "60.487901511721369019",
     "beta_composite_median_err_pct": "166.77727094400000000",
     "beta_composite_n": 1009,
