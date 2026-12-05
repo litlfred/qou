@@ -6,6 +6,8 @@ import BraidKnotOctonion.TraceQuotGeneric
 import MathlibExt.WeightedTraceGram
 import MathlibExt.WeightedTraceCasimir
 import BraidKnotOctonion.JimboKernelGeneric
+import QOU.Core.BlockWeakCounit
+import HeckeTemperleyLieb.OcneanuWeightTwoRowPositive
 
 /-!
 # The Markov Frobenius form on `H_n(q)/rad` is a weighted block trace with invertible Gram
@@ -42,6 +44,9 @@ of the descended form under that isomorphism. This file supplies it.
   unit (`isUnit_quotMk_braidWord`); its closure functional is the two-row block sum
   `Σ_λ y_λ tr ρ_λ(w)` (`quotTrace_braidWord`); and its Hoefsmit matrix entries are Frobenius
   pairings `tr_D([w] E^{λ∨}_{ab}) = ρ_λ(w)_{ab}` (`quotTrace_braidWord_mul_quotDualUnit`).
+* No weak-Hopf counit: for ordered `K`, `q > 0`, `q ≠ 1`, `n ≥ 1`, no multiplicative coproduct
+  on the block centre has the descended trace as a two-sided counit
+  (`no_weak_counit_blockCentre`, from `QOU.Core.BlockWeakCounit` and the sum rule).
 
 Human statement. Let `K` be a field of characteristic zero and `q ∈ K` non-zero and not a root
 of unity. Let `tr_D` be the Ocneanu–Markov trace on the Hecke algebra `H_{n+1}(q)` at
@@ -426,5 +431,52 @@ theorem tlTrace_tlHandle_pow {q : K} (hq0 : q ≠ 0)
   rw [tlTrace, tlHandle, map_pow, AlgEquiv.apply_symm_apply, quotTrace_quotHandle_pow]
 
 end TemperleyLieb
+
+/-! ## No weak-Hopf counit on the block centre
+
+`QOU.Core.BlockWeakCounit.no_weak_counit_of_sum_one`: on `K^m` with positive weights summing to
+`1` and `m ≥ 2`, no multiplicative `Δ` has the weighted sum as a two-sided counit, even with
+`Δ 1 ≠ 1 ⊗ 1` allowed. Here the weights are `w_λ = y_λ f^λ` on the two-row blocks, which are
+positive for real-type `q > 0`, `q ≠ 1`, and sum to `1` by `twoRow_weight_dim_sum`. -/
+
+section WeakCounit
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- The block weights `w_λ = y_λ f^λ`, indexed by `Fin ((n+1)/2 + 1)`. -/
+noncomputable def blockCentreWeight (q : K) (n : ℕ) : Fin ((n + 1) / 2 + 1) → K :=
+  fun i => twoRowWeight q n ((twoRowIdxEquiv n).symm i)
+    * (Fintype.card (TwoRowSYT n ((twoRowIdxEquiv n).symm i)) : K)
+
+omit [CharZero K] in
+theorem blockCentreWeight_pos {q : K} (hq : 0 < q) (hq1 : q ≠ 1) (n : ℕ)
+    (i : Fin ((n + 1) / 2 + 1)) : 0 < blockCentreWeight q n i := by
+  refine mul_pos ?_ ?_
+  · exact ocneanuWeight_conventionD_pos_of_two_rows q hq hq1 _ ((twoRowIdxEquiv n).symm i).2
+  · exact_mod_cast Fintype.card_pos
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem blockCentreWeight_sum {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    ∑ i, blockCentreWeight q n i = 1 := by
+  rw [← twoRow_weight_dim_sum hq0 hq2 n]
+  exact Equiv.sum_comp (twoRowIdxEquiv n).symm
+    (fun lam => twoRowWeight q n lam * (Fintype.card (TwoRowSYT n lam) : K))
+
+/-- **No weak-Hopf counit on the block centre of `H_{n+1}(q)/rad`.** For `q > 0`, `q ≠ 1`
+generic and `n ≥ 1` (so at least two two-row blocks), no multiplicative
+`Δ : K^m → K^{m×m}` has the descended Markov trace, read on the block centre as
+`f ↦ Σ_λ y_λ f^λ f_λ`, as a two-sided counit. -/
+theorem no_weak_counit_blockCentre {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (hq : 0 < q) (hq1 : q ≠ 1) (n : ℕ) (hn : 1 ≤ n)
+    (Δ : (Fin ((n + 1) / 2 + 1) → K) →ₗ[K] (Fin ((n + 1) / 2 + 1) × Fin ((n + 1) / 2 + 1) → K))
+    (hmul : ∀ f g, Δ (f * g) = Δ f * Δ g)
+    (hl : ∀ f j, ∑ a, blockCentreWeight q n a * Δ f (a, j) = f j)
+    (hr : ∀ f j, ∑ b, blockCentreWeight q n b * Δ f (j, b) = f j) : False :=
+  QOU.Core.BlockWeakCounit.no_weak_counit_of_sum_one (blockCentreWeight q n)
+    (blockCentreWeight_pos hq hq1 n) (blockCentreWeight_sum hq0 hq2 n) (by omega) Δ hmul hl hr
+
+end WeakCounit
 
 end QOU.SchurWeyl.TraceQuotFrobeniusGram
