@@ -59,3 +59,15 @@ over. Both rules add edge, face and tetra terms. Overlap with PR 12115: R-b rais
 doing so uses up the whole port budget on edges. Whether faces replace or share edge ports is not in the corpus; it
 would have to be a Lean statement about oriented-cycle port use before any weight changes. The q-6j cell weight
 was not done in this pass.
+
+### What each answer would mean for the contact-budget row (PR 12115, `BondShareIsContactCount`)
+Lean: `QOU/Nuclear/OrientedCyclePortUse.lean` (core only, `lean -DautoImplicit=false` exit 0, no sorry). Three classes, none with an instance:
+`FacesAreAdditive`, `FacesShareEdgePorts`, `FacesReplaceEdgePorts`. Proved: additive faces do not fit when edges already use 3+3 ports;
+share and additive are incompatible at any node with a face; an additive face keeps out = in.
+
+| answer | consequence for the row (all Conditional, nothing wired) |
+|---|---|
+| additive | contradicts the valence maximum 6 at every interior nucleon already for the edges alone (R-b edges = 6). The row would need edges cut to 0 to admit faces, i.e. it cannot stand as written. |
+| share | edges and faces draw on the same 6 ports. Then the row's edge term is the port-bearing term and the face/tetra terms must be re-read as corrections inside it, not added to it. The bulk total would be capped at the edge value, so the 6.11 % mean error would have to be re-derived on a non-additive assembly. Compatible with the class as a statement about edges only. |
+| replace | faces carry the ports and edges become bookkeeping. The edge share s = 1/2 per contact would lose its role and the class `BondShareIsContactCount` would no longer be the operative conjecture; it would be replaced by a statement about faces. |
+None is selected here. Either "share" or "replace" changes how the row's terms are summed; "additive" is excluded by the valence maximum if reading F holds.
