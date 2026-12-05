@@ -77,7 +77,10 @@ structure FiberAdjointInvolution (C : Type u) [CategoryTheory.Category.{v} C]
     available unless `S = 𝟙`.
 
     **Witness.**  `P := 𝟙`, `σ := η : 𝟙 ⟶ A`, `τ_Ad := S`.
-    * `S ≫ S = 𝟙` is `antipode_involutive`;
+    * `S ≫ S = 𝟙` is the hypothesis `hS` (`FrobeniusHopfData.AntipodeInvolutive`).  It was
+      the aether's antipode axiom 5 until the owner dropped that axiom on 2026-12-05; on Taft
+      `H₄` and on `O_q(SU(2))` at `q ≠ ±1` the antipode is not an involution, and there
+      `τ_Ad := S` is not one either;
     * `η ≫ S = η` is `antipode_unit`, so the orbit is fixed by `τ_Ad`;
     * `σ` is injective on global points exactly when `A` is **faithful** over
       the scalars `End(𝟙)`: `s ≫ η = 0 → s = 0`, i.e. `r · 1_A = 0 → r = 0`.
@@ -99,11 +102,12 @@ structure FiberAdjointInvolution (C : Type u) [CategoryTheory.Category.{v} C]
 theorem fiber_adjoint_involution_exists (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     [CategoryTheory.Preadditive C] (fh : FrobeniusHopfData C)
+    (hS : fh.AntipodeInvolutive)
     (hfaithful : ∀ s : 𝟙_ C ⟶ 𝟙_ C, s ≫ fh.unit = 0 → s = 0) :
     ∃ inv : FiberAdjointInvolution C fh, ∃ h : inv.adjointObj = fh.obj,
       inv.involution = CategoryTheory.eqToHom h ≫ fh.antipode ≫ CategoryTheory.eqToHom h.symm := by
   refine ⟨FiberAdjointInvolution.mk (adjointObj := fh.obj) (projLine := 𝟙_ C)
-      fh.unit fh.antipode fh.antipode_involutive fh.antipode_unit
+      fh.unit fh.antipode hS fh.antipode_unit
       (fun f g hfg => ?_), rfl, ?_⟩
   · have h0 : (f - g) ≫ fh.unit = 0 := by
       rw [CategoryTheory.Preadditive.sub_comp, hfg, sub_self]
@@ -116,11 +120,12 @@ theorem fiber_adjoint_involution_exists (C : Type u) [CategoryTheory.Category.{v
 theorem fiber_adjoint_involution_exists_of_leftInverse (C : Type u)
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
     [CategoryTheory.BraidedCategory C] [CategoryTheory.Preadditive C] (fh : FrobeniusHopfData C)
+    (hS : fh.AntipodeInvolutive)
     (hsplit : ∃ ψ : fh.obj ⟶ 𝟙_ C, fh.unit ≫ ψ = 𝟙 (𝟙_ C)) :
     ∃ inv : FiberAdjointInvolution C fh, ∃ h : inv.adjointObj = fh.obj,
       inv.involution = CategoryTheory.eqToHom h ≫ fh.antipode ≫ CategoryTheory.eqToHom h.symm := by
   obtain ⟨ψ, hψ⟩ := hsplit
-  refine fiber_adjoint_involution_exists C fh fun s hs => ?_
+  refine fiber_adjoint_involution_exists C fh hS fun s hs => ?_
   calc s = s ≫ fh.unit ≫ ψ := by rw [hψ, CategoryTheory.Category.comp_id]
     _ = 0 := by rw [← CategoryTheory.Category.assoc, hs, CategoryTheory.Limits.zero_comp]
 
