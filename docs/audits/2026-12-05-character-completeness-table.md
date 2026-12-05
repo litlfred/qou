@@ -102,6 +102,18 @@ Literature first. Sources: Tong, *Line operators in the Standard Model*, [arXiv:
 
 Summary of the placement: of seven anomalies, none is a state of Λ(5) failing to fit. Two are the same thing seen from the dual side (A1a, A2: the adjoint of sl₅ splits into the gauge algebra of G and 12 broken generators). That is the one place the table points at a possible new symmetry, SU(5) acting on V ⊕ W\*, which the model's separate V and W objects do not contain. It also lines up with the model's own statement that the weak mixing angle is the unification value 3/8.
 
+## Literature results proved in Lean (`Sl5BrokenRoots.lean`, core Lean, `lean` direct exit 0, no `sorry`)
+
+| Literature statement | Source | Lean theorem | Axioms |
+|---|---|---|---|
+| sl₅ has 24 generators: 20 roots + rank 4 | Georgi–Glashow | `sl5_dimension` | none |
+| Of the 20 roots, 8 stay in S(U(2)×U(3)) (6 colour + 2 weak) and have Y = 0; 12 are broken | Georgi–Glashow, Tong | `gauge_roots_count`, `gauge_neutral`, `broken_count` | none |
+| The 12 broken roots are the X, Y bosons: Y = ±5/6 | Georgi–Glashow | `broken_hypercharge` | none |
+| Their electric charges are ±4/3 and ±1/3, three each | Georgi–Glashow | `broken_charges` | none |
+| Any irrep that descends to (SU(3)×SU(2)×U(1))/ℤ₆ has 6Q ≡ −2t (mod 6): charge is quantised in thirds, with class fixed by triality, for **all** such irreps, no window | Tong, arXiv:1705.01853 | `charge_quantisation`, `three_Q_integral` | propext, Quot.sound |
+
+These are statements about sl₅ acting on the module and about the quotient; they do not make SU(5) a symmetry of the model. Result: the literature facts behind A1a and A1 are now machine-checked, and the quantisation theorem is the window-free form of the ℤ/6 content.
+
 ## The eight
 
 * **dim H¹(Bring surface) = 2g = 8**, genus 4, with S₅ acting. Sources: `docs/audits/2026-07-12-octonion-recovery-from-genus4-analysis.md` (8 = dim 𝕆, with the warning that "8 dims plus exceptional symmetry ⇒ octonions" is a seductive pattern), `2026-11-25-photon-jet-and-hearing-the-shape.md` (dim ker Δ₁ = 8, exact rank, not Lean), `2026-12-03-discussion-review.md` S13. `S5CharactersOnBringDeformations.lean` (`hochschild_invariants_of_base`) carries the S₅ character table (seven irreps) and counts Hochschild invariants 1, 2, 0, 0, 0.
