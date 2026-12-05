@@ -56,4 +56,20 @@ theorem glCasimir_diff (N : ℤ) (lam mu : List ℕ) (h : lam.sum = mu.sum) :
   rw [glCasimir_eq, glCasimir_eq, h]
   ring
 
+/-- **Restated hypothesis (class only, no instance).** The literature statement is about the
+full twist, the product of the Jucys-Murphy elements, which acts on shape `lam` by the scalar
+`q^(2 * content)` (Elias-Hogancamp, arXiv 1801.00191, Introduction 1.2 and Eq. (1.11), where
+the scalar is `v^(2 x(lam))`, `x` the total content).  The class says the quantum Casimir
+exponent `<lam, lam + 2 rho>` of U_q(gl_N) is the exponent of that scalar, i.e. equals
+`N |lam| + 2 content`; with `glCasimir_eq` this makes the exponent bookkeeping exact.  The
+identification of the ribbon twist of U_q(gl_N) with the full twist is the part cited, not
+proved here. -/
+class TwistExponentIsCasimir (N : ℤ) (casimirExp : List ℕ → ℤ) : Prop where
+  eq_twist_exponent : ∀ lam : List ℕ, casimirExp lam = N * (lam.sum : ℤ) + 2 * shapeContent 0 lam
+
+/-- The class is satisfiable by the arithmetic Casimir exponent (consistency, not an
+instance claim about U_q(gl_N)). -/
+theorem glCasimir_satisfies (N : ℤ) : TwistExponentIsCasimir N (glCasimir N 0) :=
+  ⟨fun lam => glCasimir_eq N 0 lam⟩
+
 end QOU.Nuclear
