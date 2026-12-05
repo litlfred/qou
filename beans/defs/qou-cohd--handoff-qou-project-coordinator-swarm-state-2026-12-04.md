@@ -67,7 +67,13 @@ core 945 → folio-assistant 3229 → sci 264/270, plus phone menu fix (cat-harn
 Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coordinator's best guess until the thread overwrites it.
 
 ### Merge green PRs and repin — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2
-Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 11266, then 11271, 11272, 11298, 11303 when complete. _(thread to update)_
+
+
+- **Purpose:** merge green, complete PRs under the user's delegation (to ~2026-12-05 14:05Z), repin, one Site publish.
+- **Status (2026-12-05 01:10Z):** all qou PRs in the 15:03Z merge table are merged (11260, 11266, 11270, 11279, 11303 by the user; 11251, 11262, 11267, 11271, 11272, 11274, 11277, 11281, 11289, 11298 earlier). 11275/11276 also merged. Core 945 merged.
+- **Open:** folio-assistant#3229 (repin, branch claude/repin-cat-harness-1470) is being driven by session 01VQDpPfVEnjDMVoVMjpudui; red at ec1b50dc on bun test shard 2/4 (audit-coverage adversarial tests) and `stage` (built-site check: escaped markup). sci 264/270 wait on it.
+- **Waits on user:** nothing from this thread.
+- **Next:** when 3229 is green, merge it, then sci 264/270, then Site publish. Keep #10883 held.
 
 ### Derive the extensive many-body binding term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuUHqejjrhbTAErX3LqqJfop
 - Purpose: derive the extensive many-body binding term (the ~0.58 MeV per nearest-neighbour contact missing above A = 40).
