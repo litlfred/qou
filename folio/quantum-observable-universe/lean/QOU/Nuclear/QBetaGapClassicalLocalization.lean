@@ -69,4 +69,13 @@ theorem classical_value_any_unit :
     -((1 : K) + 1) * P (1 : K) / ((1 : K) ^ 4 * ((1 : K) ^ 2 + 1) ^ 3) = 3 / 4 := by
   rw [P_one]; norm_num
 
+/-- A checkable consequence of the tower's `q ↦ −q` breaking: at `q = −1` the canonical
+`Q_β/m_e` is `−1/4`, not `∓3/4`. The ratio to the `q = 1` value is the tower factor at `−1`,
+namely `−1/3`. So "`Q_β/m_e → −3/4` at both `q = ±1`" holds for the order-zero class unit,
+not for the canonical (tower-summed) scale. -/
+theorem qbeta_at_neg_one :
+    -((-1 : K) ^ 4 + 1) * P (-1 : K) / ((-1 : K) ^ 4 * (2 * (-1) - 1) * ((-1 : K) ^ 2 + 1) ^ 3)
+      = -1 / 4 := by
+  unfold P; norm_num
+
 end QOU.Nuclear.QBetaGapClassicalLocalization

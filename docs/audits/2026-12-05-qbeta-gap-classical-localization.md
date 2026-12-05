@@ -59,6 +59,23 @@ jets). The remaining factor is ≈ 2.04, close to 2. That proximity is recorded,
 of 2 because it nearly matches would be choosing by the miss. A derivation must name which of the three
 places changes, and why, before any number is compared.
 
+## 4b. "The tower is q's" is forced, and so is the `q ↦ −q` breaking
+
+`QOU/Nuclear/TowerGeneratorUniqueness.lean` (sorry-free, any commutative ring). A jet tower in a step
+`ℏ` is a power series `Σ cₙ ℏⁿ`. Every level carries coefficient 1 **iff** the series times `(1 − ℏ)` is 1
+(`unitTower_iff`), and such a series is unique (`unitTower_unique`). Since `q(1 − ℏ_q) = 1`, the generator
+`q` is the only element with a full unit-coefficient `ℏ_q`-tower; `q²` already has coefficient 2 at level 1
+(`coeff_one_unitTower_sq`). Conversely, if `q` has the full unit tower in some step `s`, then `s = ℏ_q`
+(`step_forced`). So once the full-tower ruling is read as "every level populated with unit weight", both the
+attribution to `q` and the choice of step are forced.
+
+Because the step is forced to be `ℏ_q`, and `ℏ_{−q} = 1 + q⁻¹`, the tower's `q ↦ −q` breaking is forced as
+well. One consequence can be checked inside the corpus: at `q = −1` the canonical `Q_β/m_e` is `−1/4`
+(`qbeta_at_neg_one`), and its ratio to the `q = 1` value is the tower factor at `−1`, namely `−1/3`.
+`rem:energy-scale-planck`'s statement "`Q_β/m_e → −3/4` at both `q = 1` and `q = −1`" is about the U-1
+class unit at order zero, and is correct there. It does not hold for the canonical tower-summed scale. No
+content edit is proposed; this note records the scope.
+
 ## 5. Next leads
 
 * Count check, structural only: is `P(1) = −3` the full flavour-split count of the convention-D `ε` on
