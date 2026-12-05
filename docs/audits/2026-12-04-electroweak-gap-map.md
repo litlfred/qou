@@ -414,6 +414,27 @@ hypercharge sign is tied to the complex bit `C`, not to the time bit `χ`. At re
 two independent bits, and on the unit circle they merge. The one sign input left for Check A
 (§5a) is `C`, which is on Carl's card in the sign thread.
 
+### 7f. Wider search (Carl, "Go", 2026-12-05)
+
+Same probe, longer words: three strands to length 14 and four strands to length 11 (complete,
+`higgs_lk0_tl_search.N3L14.txt`, `.N4L11.txt`). Five strands to 10 and six strands to 9 were still
+running at this write and had found nothing new by length 9 and 8. On three strands, the unlink is
+still the only symmetric class. Four strands add four classes at length 10. Each has Jones
+divisible by `d`, Alexander polynomial `0`, and one single-strand component. So each is a split
+union of an amphichiral knot with Jones span 8 and an unknot:
+
+| Word (length 10) | Knot part (Jones in `t`) | Mutual `n₊ = n₋` |
+|---|---|---|
+| `σ₀³σ₁⁻³σ₂σ₀σ₂⁻¹σ₁⁻¹` | `V(4₁)²` (as for `4₁ # 4₁`) | 1 |
+| `σ₀²σ₁²σ₀σ₂⁻¹σ₁⁻³σ₂⁻¹` | `−t⁴ + 2t³ − 3t² + 4t − 3 + …` | 2 |
+| `σ₀²σ₁⁻¹σ₀σ₁⁻¹σ₂σ₀σ₂⁻¹σ₁⁻²` | `t⁴ − 3t³ + 5t² − 6t + 7 − …` | 1 |
+| `(σ₀σ₁⁻¹)³σ₂σ₀σ₂⁻¹σ₁⁻¹` | `t⁴ − 4t³ + 6t² − 7t + 9 − …` (as for `8₁₈`) | 1 |
+
+(Symmetric terms omitted. Knot names are by Jones polynomial only.) **Still no non-split
+amphichiral `lk = 0` two-component class up to 14 crossings on three strands and 11 on four.** So
+a bound, self-conjugate, two-component Higgs word must be long or wide, if it exists. In this range
+the pattern of §7e holds: an amphichiral knot plus a free strand with a word-level bond.
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
