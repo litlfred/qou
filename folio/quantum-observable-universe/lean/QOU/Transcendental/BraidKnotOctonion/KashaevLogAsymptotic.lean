@@ -22,6 +22,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevPeakValue.lean
   -- Ref: [leitner2026] QOU/Knot/KashaevTailBound.lean
+
+Archimedean step: T2 log_kashaev_le ((2π/N)·log⟨4₁⟩_N against the volume).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax

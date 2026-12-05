@@ -32,6 +32,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevAsymptotic.lean
   -- Ref: [leitner2026] QOU/Knot/LobTaylorSaddle.lean
+
+Archimedean step: T2 log_kashaevProd_saddle (the log of the peak term).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSaddle

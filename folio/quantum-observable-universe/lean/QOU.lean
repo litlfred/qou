@@ -56,6 +56,7 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.KashaevLevelProduct
 import QOU.Core.Cech.CoefficientChange
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.CofinalCover
@@ -599,6 +600,8 @@ import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
+import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
+import QOU.Transcendental.BraidKnotOctonion.KashaevRotationReading
 import QOU.Transcendental.BraidKnotOctonion.LobTaylorSaddle
 import QOU.Transcendental.BraidKnotOctonion.KashaevTailBound
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
