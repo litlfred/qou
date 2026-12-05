@@ -256,7 +256,7 @@ def main():
     dB_def = [mp.mpf(repr(-float(bstar(r["Z"], r["N"])[1]))) for r in rad]
     dB_sph = [mp.mpf(repr(-float(bstar(r["Z"], r["N"])[2]))) for r in rad]
     M3 = {"spherical_beta0": R.arm(rad, dB_sph), "deformed_beta_star": R.arm(rad, dB_def)}
-    print("M3", P._fmt(M3), flush=True)
+    print("M3", P._fmt(M3), flush=True)  # float64-intentional: dB inputs are float64 level positions from numpy eigh (diagnostic, see module docstring); statistics are mpmath
 
     a = M1["A17-56"]
     magic_ok = all(abs(v["beta_star"]) <= mp.mpf("0.05") for k, v in M2.items() if k.startswith("Z"))
@@ -277,7 +277,7 @@ def main():
     w.add_data("M1_half_gap", P._fmt(M1))
     w.add_data("M1_D17_ame_diff_mean", P._fmt(d17))
     w.add_data("M2_beta_star", P._fmt(M2))
-    w.add_data("M3_D15a_refit", P._fmt(M3))
+    w.add_data("M3_D15a_refit", P._fmt(M3))  # float64-intentional: dB inputs are float64 level positions from numpy eigh (diagnostic, see module docstring); statistics are mpmath
     for k, v in preds.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
                         source="PREREGISTRATION.md addendum D18")

@@ -22,7 +22,8 @@ sys.path.insert(0, str(HERE.parent))
 import mpmath as mp
 from fcc_lattice_green_exact import exact_fcc_green_table, _rep, WatsonFccExactEvaluator
 
-mp.mp.dps = 90
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(90)
 TABLE = exact_fcc_green_table(8)
 
 def pair_form(S):
