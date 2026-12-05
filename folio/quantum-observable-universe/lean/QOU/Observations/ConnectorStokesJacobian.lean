@@ -30,7 +30,7 @@ The analytic `Real.exp` / `Real.log` / `HasDerivAt` / `Tendsto` / `HasSum` insta
 namespace QOU.Observations.ConnectorStokesJacobian
 
 /-- Algebraic backward `q`-step `ℏ_q = 1 − 1/q` over `[Field K]`. -/
-def hbarQAlg {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd (1 / q)
+def hbarQAlg {K : Type*} [Field K] (q : K) : K := QStep.stepBwd (1 / q)
 
 /-- Degree-4 Taylor polynomial of `eˣ − 1` over `[Field K]`. -/
 def taylor4 {K : Type*} [Field K] (x : K) : K :=

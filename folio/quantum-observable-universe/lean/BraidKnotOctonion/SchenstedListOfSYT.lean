@@ -42,7 +42,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -147,4 +148,4 @@ theorem nodup_flatten_toListTableau (S : QOU.Mathlib.StandardYoungTableau μ) :
     (QOU.Mathlib.StandardYoungTableau.mem_coe_cells (mem_iff_lt_rowLen.mpr hjb)) heq
   exact absurd (congrArg Prod.fst hcell) (Nat.ne_of_lt hab)
 
-end QOU.Mathlib.Schensted
+end Schensted

@@ -59,7 +59,7 @@ set_option autoImplicit false
 namespace QOU.BraidsAndKnots.GammaGammaEndpointSelection
 
 open Matrix
-open QOU.Core.QStep
+open _root_.QStep
 open QOU.Photon
 open QOU.Confinement.PhotonPairPolygon
 

@@ -143,11 +143,11 @@ variable {K : Type*} [Field K]
 /-- Asymmetric Iwahori–Hecke deformation parameter `ℏ_q = 1 - q⁻¹`
 (used in `ElectroweakBringSchwingerBridge.ewHbarQ`; `em-coupling-fixed-point.lean` used it until
 2026-11-29 and now uses `q - q⁻¹`). -/
-def hbarQ (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ (q : K) : K := QStep.stepBwd q⁻¹
 /-- Balanced Hecke skein parameter `h = q - q⁻¹` from the quadratic relation `σ² = (q - q⁻¹)σ + 1`
 (used in `EmCouplingBringZeroMode.lean`, `FormLadderAnchorDominance.lean` and
 `em-coupling-fixed-point.lean`). -/
-def hHecke (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def hHecke (q : K) : K := QStep.stepTwo q q⁻¹
 /-- Habiro's symmetric cyclotomic norm `δ_{\mathrm{Hab}}² = (q + q⁻¹) - 2 = -(1 - q)(1 - q⁻¹)`
 (`= (q^{1/2} - q^{-1/2})² = [2]_q - 2`). -/
 def deltaHabiroSq (q : K) : K := (q + q⁻¹) - 2
@@ -278,7 +278,7 @@ theorem habiro_skein_parameter_hierarchy_of_one_lt (q : R) (hq1 : 1 < q) :
   have hqne : q ≠ 0 := ne_of_gt hq0
   have hqsub : 0 < q - 1 := sub_pos.mpr hq1
   have hhbar_pos : 0 < hbarQ q := by
-    unfold hbarQ QOU.Core.QStep.stepBwd
+    unfold hbarQ QStep.stepBwd
     have : 1 - q⁻¹ = (q - 1) / q := by field_simp
     rw [this]
     exact div_pos hqsub hq0

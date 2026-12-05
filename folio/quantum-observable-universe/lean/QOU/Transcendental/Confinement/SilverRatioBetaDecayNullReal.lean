@@ -82,7 +82,7 @@ theorem tendsto_hbarQ_atTop :
     Filter.Tendsto hbarQ Filter.atTop (nhds (1 : ℝ)) := by
   have h : Filter.Tendsto (fun q : ℝ => 1 - q⁻¹) Filter.atTop (nhds (1 - 0)) :=
     Filter.Tendsto.sub tendsto_const_nhds tendsto_inv_atTop_zero
-  simpa [hbarQ, QOU.Core.QStep.stepBwd] using h
+  simpa [hbarQ, QStep.stepBwd] using h
 
 /-- **The large-`q` limit returns the bare hyperbolic volume:** `Vol / ℏ_q² → Vol` as `q → ∞`. -/
 theorem tendsto_volTerm_atTop (V : ℝ) :

@@ -399,7 +399,7 @@ structure CategoricalMobiusEnergy (M : Type*) where
   classicalLimit : energy = (1 / 4) * classicalEnergy.value + classicalLimitConst
 
 /-- The quantum Planck constant at a given substrate parameter value. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- The quantum integer `[2]_q = q + q⁻¹`. -/
 noncomputable def quantumTwo (q : ℝ) : ℝ := q + q⁻¹
 

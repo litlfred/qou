@@ -41,48 +41,6 @@
   "MathlibExt/PresheafCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
-  "MathlibExt/QStep.lean": [
-   "QOU.Core.QStep"
-  ],
-  "MathlibExt/SchenstedCascadeRightInverse.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedInsertion.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedRSKInjective.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedReadback.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedReadbackFold.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedRecording.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedRecordingIndex.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedReverseCascade.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedReverseRow.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedReverseRowIndex.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedRowRightInverse.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedUninsertInvariants.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
-  "MathlibExt/SchenstedWordRecovery.lean": [
-   "QOU.Mathlib.Schensted"
-  ],
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": [
    "QOU.CentralExtension"
   ],

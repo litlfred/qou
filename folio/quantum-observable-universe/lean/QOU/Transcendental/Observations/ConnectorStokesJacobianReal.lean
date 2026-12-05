@@ -32,7 +32,7 @@ theorem stokesJacobian_hasDerivAt (V q : ℝ) (hq : 1 < q) :
     HasDerivAt (fun h : ℝ => -V / (-Real.log (1 - h)))
       (V * stokesJacobian q) (hbarQ q) := by
   have hq0 : 0 < q := lt_trans one_pos hq
-  have h1 : 1 - hbarQ q = 1 / q := by unfold hbarQ hbarQAlg QOU.Core.QStep.stepBwd; ring
+  have h1 : 1 - hbarQ q = 1 / q := by unfold hbarQ hbarQAlg QStep.stepBwd; ring
   have hne1 : 1 - hbarQ q ≠ 0 := by rw [h1]; positivity
   have hlog : Real.log (1 - hbarQ q) = -Real.log q := by
     rw [h1, one_div, Real.log_inv]
@@ -92,7 +92,7 @@ private lemma stokesJacobian_sub_eq {q : ℝ} (hq : 0 < q) :
     stokesJacobian q - 1 / hbarQ q ^ 2 =
       Real.exp (Real.log q) / (Real.log q) ^ 2 -
         1 / (1 - Real.exp (-Real.log q)) ^ 2 := by
-  unfold stokesJacobian hbarQ hbarQAlg QOU.Core.QStep.stepBwd
+  unfold stokesJacobian hbarQ hbarQAlg QStep.stepBwd
   rw [Real.exp_log hq, Real.exp_neg, Real.exp_log hq, one_div q]
 
 /-- **`q → 1⁺` limit** (item 2): `q/(ln q)² − 1/ℏ_q² → 1/12`. -/
@@ -166,7 +166,7 @@ theorem inv_hbarQ_sq_eq_stokesJacobian_mul_Ahat_sq {q : ℝ} (hq : 1 < q) :
   have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
   have h := inv_one_sub_exp_neg_sq_eq hl
   rw [Real.exp_neg, Real.exp_log hq0] at h
-  unfold hbarQ hbarQAlg QOU.Core.QStep.stepBwd stokesJacobian
+  unfold hbarQ hbarQAlg QStep.stepBwd stokesJacobian
   rw [one_div q, h]
 
 /-! ## Item 6: lattice sum versus integral -/
@@ -177,7 +177,7 @@ theorem hasSum_inv_pow_inv_hbarQ {q : ℝ} (hq : 1 < q) :
   have h0 : 0 ≤ q⁻¹ := inv_nonneg.2 (by linarith)
   have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have h := hasSum_geometric_of_lt_one h0 h1
-  unfold hbarQ hbarQAlg QOU.Core.QStep.stepBwd
+  unfold hbarQ hbarQAlg QStep.stepBwd
   rw [one_div]
   exact h
 
@@ -196,7 +196,7 @@ theorem hasSum_succ_mul_inv_pow_inv_hbarQ_sq {q : ℝ} (hq : 1 < q) :
     funext n; ring
   rw [hf]
   convert hsum using 1
-  unfold hbarQ hbarQAlg QOU.Core.QStep.stepBwd
+  unfold hbarQ hbarQAlg QStep.stepBwd
   rw [one_div]
   field_simp
   ring
