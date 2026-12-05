@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stern-tong-desbrun-marsden2007",
+  "type": "chapter",
+  "title": "Geometric Computational Electrodynamics with Variational Integrators and Discrete Differential Forms",
+  "author": [
+    {
+      "family": "Stern",
+      "given": "Ari"
+    },
+    {
+      "family": "Tong",
+      "given": "Yiying"
+    },
+    {
+      "family": "Desbrun",
+      "given": "Mathieu"
+    },
+    {
+      "family": "Marsden",
+      "given": "Jerrold E."
+    }
+  ],
+  "container-title": "Geometry, Mechanics, and Dynamics (The Legacy of Jerry Marsden)",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1007/978-1-4939-2441-7_19",
+  "URL": "https://doi.org/10.1007/978-1-4939-2441-7_19",
+  "note": "arXiv:0707.4470 (v1 submitted 2007-07-30, v3 2009-05-27). Variational integrators plus discrete differential forms for Maxwell; DEC on simplicial meshes with Hodge star. Area tag: Coulomb / bond length / geometry (capacitor thread). UNVERIFIED: the 2015 book-chapter year and publisher (Springer) are inferred from the DOI 10.1007/978-1-4939-2441-7_19; editors and page range not checked. The key keeps the 2007 arXiv year. ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached, licence not stated there; Springer chapter is subscription. Light ingest (owner 2026-12-04): citation only."
+}
