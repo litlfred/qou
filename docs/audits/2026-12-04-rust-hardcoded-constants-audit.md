@@ -142,6 +142,40 @@ strings is a separate change. Follow-ups: migrate the f64 bins; replace the type
 with the solver; ingest PDG 2024 as a KG dataset; fold the check into
 `scripts/precision-gates.sh`.
 
+## 4a. Follow-up, 2026-12-05: the backlog drained
+
+Run `python3 scripts/rust-constant-provenance-check.py` to re-measure. Before: 45 findings
+(26 measured literals, 19 q0 literals). After: 7, all q0 literals.
+
+- **The check is a gate.** `scripts/precision-gates.sh` runs it as a blocking ratchet
+  (`--baseline`). The baseline is `scripts/rust-constant-provenance-baseline.json`, keyed
+  by (file, kind, literal). It only shrinks: 39 keys, then 27, now 6.
+- **q0 is solved, not typed.** New module `qou_constants::q0` (feature `mpfr`):
+  - the proton pin, solved from the default-edition `m_p/m_e`;
+  - the muon pin, in closed form from `m_mu/m_e`.
+  At CODATA 2022 the proton pin is byte-identical to the 50-digit literal the bins carried,
+  so moving those bins onto the solver changes no number.
+  `gp_cross_validate`'s 51-digit CODATA-2018 muon literal had its last digit wrong:
+  - it read …995870;
+  - the true value is …9958686…, so the 51-digit rounding is …995869.
+  The f64 labels `gram::Q_0` and `provenance::Q0_*` are now pinned to the solver by tests.
+- **The f64 bins read the KG.** `hecke_engine::kg` parses the KG decimal strings exactly
+  (`BigRational`) and rounds to `f64` once. Moved onto it:
+  - `v14`–`v19`;
+  - the `hecke` main;
+  - the reference fields of `joint_tower_sdp`.
+- **v19's mass table was wrong.** The 52 "observed" nuclear masses in `hecke-mass`
+  (`v19_nuclear_mass.rs`) were typed by hand, several marked "approximate". Against
+  `A·u + Δ − Z·m_e` from `library/ame-2020`:
+  - the median error was 76 ppm;
+  - ⁹²Zr was off by 2.2 %, and ⁸⁰Se and ⁷⁹Br by 1.2 %.
+  The table is now computed from the KG. No witness, content block or doc consumes this
+  bin's output, so nothing downstream moves.
+- **Left for the owner.** Six bins default to `q0 = 1.1097`, 251 ppm off the proton pin:
+  - `joint_tower_sdp` (twice: the default, and prose in its deprecation note);
+  - `r5_5_diagnose_h5`, `r5_5_minimal_h5`, `r5_5_scale_test`, `r5_6_smoke`.
+  Changing that default moves their outputs, so it is not done here.
+
 ## 4b. Original proposal (superseded by §4)
 
 
