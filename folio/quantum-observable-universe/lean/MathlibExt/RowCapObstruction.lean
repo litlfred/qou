@@ -75,7 +75,7 @@ content.
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
 
-namespace QOU.Eightfold.RowCapObstruction
+namespace RowCapObstruction
 
 /-! ## 1. The three channel dimensions at `n = 3` -/
 
@@ -186,4 +186,4 @@ theorem singlet_forces_three {N : ℕ} (h : weylDimAlt N = 1) : N = 3 := by
         _ ≤ N.choose 3 := Nat.choose_le_choose 3 h4
     omega
 
-end QOU.Eightfold.RowCapObstruction
+end RowCapObstruction

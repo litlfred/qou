@@ -20,7 +20,7 @@ References:
 - Jonquière (1889), classical polylogarithm inversion.
 -/
 
-namespace QOU.Infra.Polylogarithm
+namespace Polylogarithm
 
 /-- Closed-form RHS predicted by **Theorem A**
 (`prop:cyclotomic-trilog-imaginary-closed-form`) over `[Field K]` with period symbol `pi3 : K`:
@@ -93,4 +93,4 @@ theorem beta3_via_class {K : Type*} [Field K] [CharZero K] (pi3 : K) :
     imLi3ZetaPredicted (4 : K) pi3 = beta3 pi3 :=
   beta3_from_jonquiere pi3
 
-end QOU.Infra.Polylogarithm
+end Polylogarithm
