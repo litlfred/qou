@@ -107,13 +107,12 @@ section Relaxation
 /-- A finite sum of PSD matrices is PSD. -/
 theorem posSemidef_sum {n ι : Type*} [Fintype n] (s : Finset ι) (f : ι → Matrix n n ℝ)
     (hf : ∀ k ∈ s, (f k).PosSemidef) : (∑ k ∈ s, f k).PosSemidef := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using (PosSemidef.zero : (0 : Matrix n n ℝ).PosSemidef)
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact (hf a (Finset.mem_insert_self a s)).add
-      (ih fun k hk => hf k (Finset.mem_insert_of_mem hk))
+  | cons a s ha ih =>
+    rw [Finset.sum_cons]
+    exact (hf a (Finset.mem_cons_self a s)).add
+      (ih fun k hk => hf k (Finset.mem_cons_of_mem hk))
 
 /-- The conditional expectation `E(X) = Σₖ wₖ • (Pₖᵀ * X * Pₖ)`. -/
 def condExp {n m ι : Type*} [Fintype n] [Fintype ι] (w : ι → ℝ) (P : ι → Matrix n m ℝ)

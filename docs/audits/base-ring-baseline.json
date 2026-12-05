@@ -182,27 +182,6 @@
    "field-class": 1,
    "field-tactic": 15
   },
-  "BraidKnotOctonion/CompositionCosetReduce.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionCosetReduceMirror.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionCosetSum.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionDoubleCoset.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionEigenPower.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionIdeal.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/CompositionIntertwine.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/ConditionalClasses.lean": {
    "field-tactic": 1
   },
@@ -885,12 +864,6 @@
   "BraidKnotOctonion/TwGramDetSquareClass.lean": {
    "field-class": 2
   },
-  "BraidKnotOctonion/TwInverseBruhat.lean": {
-   "field-class": 1
-  },
-  "BraidKnotOctonion/TwInverseLength.lean": {
-   "field-class": 1
-  },
   "BraidKnotOctonion/TwistedChannelSplitting.lean": {
    "field-class": 1
   },
@@ -1028,9 +1001,6 @@
   },
   "HeckeTemperleyLieb/ColorCurveQIntegerForm.lean": {
    "field-class": 2
-  },
-  "HeckeTemperleyLieb/CompositionMurphy.lean": {
-   "field-class": 1
   },
   "HeckeTemperleyLieb/CrossingConvexity.lean": {
    "field-class": 3,
@@ -1200,9 +1170,6 @@
   "HeckeTemperleyLieb/HeckeMarkov3.lean": {
    "field-tactic": 6
   },
-  "HeckeTemperleyLieb/HeckeMurphy.lean": {
-   "field-class": 1
-  },
   "HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "field-class": 1
   },
@@ -1265,7 +1232,7 @@
    "field-tactic": 1
   },
   "HeckeTemperleyLieb/KnotFactorFrobeniusPairing.lean": {
-   "field-class": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/LinkingWeightWedderburn.lean": {
    "field-class": 1,
@@ -1357,8 +1324,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
-   "field-class": 5,
-   "field-tactic": 2
+   "field-class": 5
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkov3.lean": {
    "field-tactic": 8
@@ -1379,7 +1345,7 @@
   },
   "HeckeTemperleyLieb/OcneanuWeightWenzl.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
@@ -1413,7 +1379,7 @@
    "field-tactic": 8
   },
   "HeckeTemperleyLieb/QHookDimensionBalanced.lean": {
-   "field-class": 10
+   "field-class": 9
   },
   "HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
    "field-class": 1
@@ -1422,7 +1388,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
-   "field-class": 8,
+   "field-class": 7,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/QIntegerFactorial.lean": {
@@ -1608,12 +1574,6 @@
   },
   "HeckeTemperleyLieb/TwGramRankOne.lean": {
    "field-class": 2
-  },
-  "HeckeTemperleyLieb/TwMul.lean": {
-   "field-class": 1
-  },
-  "HeckeTemperleyLieb/TwTrace.lean": {
-   "field-class": 1
   },
   "HeckeTemperleyLieb/TwistUnconditional.lean": {
    "field-class": 1
@@ -2062,10 +2022,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/BraidsAndKnots/MagicShellCouplingKappa.lean": {
-   "field-class": 6,
-   "field-tactic": 4
-  },
   "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
    "field-class": 1
   },
@@ -2092,16 +2048,7 @@
    "field-tactic": 2
   },
   "QOU/BraidsAndKnots/MuPFullHeckeWeights.lean": {
-   "field-class": 1,
-   "field-tactic": 15
-  },
-  "QOU/BraidsAndKnots/MuPOpenWorldlineWOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 5
-  },
-  "QOU/BraidsAndKnots/MuPProjectorInsertionWOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 10
+   "field-tactic": 2
   },
   "QOU/BraidsAndKnots/MuonFigureEightFBorPoincareIdentities.lean": {
    "field-class": 1,
@@ -2137,10 +2084,6 @@
   "QOU/BraidsAndKnots/NucleonWeightSpaceTwoTerm.lean": {
    "field-class": 1,
    "field-tactic": 52
-  },
-  "QOU/BraidsAndKnots/OneGeneratorHeckeCollapse.lean": {
-   "field-class": 7,
-   "field-tactic": 7
   },
   "QOU/BraidsAndKnots/PhotonWeightsForcedProton.lean": {
    "field-class": 1,
@@ -2569,10 +2512,6 @@
   },
   "QOU/Core/MarkovBondRule.lean": {
    "field-class": 1
-  },
-  "QOU/Core/MassInRing.lean": {
-   "field-class": 3,
-   "field-tactic": 1
   },
   "QOU/Core/MathConstants.lean": {
    "field-tactic": 2
@@ -3300,10 +3239,6 @@
   "QOU/MassTheory/NaStokesKeystone.lean": {
    "field-tactic": 4
   },
-  "QOU/MassTheory/NahmBlochBridge.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/NeutronCartanConstant.lean": {
    "field-class": 2,
    "field-tactic": 1
@@ -3408,10 +3343,6 @@
   },
   "QOU/MassTheory/PoincareCenteringOfQ3.lean": {
    "field-class": 1,
-   "field-tactic": 6
-  },
-  "QOU/MassTheory/PreArchimedeanBloch.lean": {
-   "field-class": 5,
    "field-tactic": 6
   },
   "QOU/MassTheory/ProtonQ3OcneanuSlopes.lean": {

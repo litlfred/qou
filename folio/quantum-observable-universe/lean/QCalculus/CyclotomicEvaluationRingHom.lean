@@ -115,7 +115,7 @@ open Finset Polynomial
 
 namespace QOU.Habiro
 
-open QOU.Common
+open _root_.CyclotomicValueTruncates
 
 variable {R : Type*} [CommRing R]
 

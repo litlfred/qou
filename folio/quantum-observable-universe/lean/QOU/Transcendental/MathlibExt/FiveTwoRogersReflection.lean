@@ -42,7 +42,8 @@ Archimedean step: T1 `rogersL_reflection` (T1: analyticity in a continuous varia
 
 namespace FiveTwoRogersReflection
 
-open QOU.QPochhammer QOU.Archimedean
+open _root_.QPochhammer _root_.DilogReflection
+open _root_.DilogReflection
 
 /-- The Rogers dilogarithm, built from the corpus's real `LiTwo`. -/
 noncomputable def rogersL (x : ℝ) : ℝ :=

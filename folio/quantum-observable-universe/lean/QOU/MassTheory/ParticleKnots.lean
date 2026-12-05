@@ -79,11 +79,13 @@ structure Electron where
   /-- Orientation: +1 for particle (forward time). -/
   orientation : ℤ := 1
 
-/-- The positron: the conjugate word `σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃` with reversed crossings,
-whose closure is the negative Hopf link. Until 2026-11-21 this structure recorded the
-mirror trefoil. -/
+/-- The positron: the antiparticle of the electron, the same word `σ₀σ₁σ₀ ∈ B₃` with every strand
+weight dualised (owner card 2026-12-05, Route A: "weights flip"). Its closure is the electron's
+Hopf link. Until 2026-12-05 this structure recorded the time-reversed word
+`σ₀⁻¹σ₁⁻¹σ₀⁻¹` (crossing reversal, which is time reversal), and before 2026-11-21 the mirror
+trefoil. -/
 structure Positron where
-  /-- Letters of the braid word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` (every letter inverted). -/
+  /-- Letters of the braid word `σ₀σ₁σ₀`, the electron's word. -/
   braidLetters : List (Fin 2) := [0, 1, 0]
   /-- Torus link parameter p (same as the electron's Hopf link). -/
   torusP : ℕ := 2
@@ -95,10 +97,11 @@ structure Positron where
   genus : ℕ := 0
   /-- Hyperbolic volume (torus link → non-hyperbolic). -/
   volume : R_q := 0
-  /-- Coulomb charge: +1 (reversed crossing chirality). -/
+  /-- Coulomb charge: +1 (the dual strand weights). -/
   charge : ℤ := 1
-  /-- Orientation: −1 for antiparticle (reversed time direction). -/
-  orientation : ℤ := -1
+  /-- Orientation: +1, forward time. The antiparticle keeps the crossings; reversing them is
+  time reversal. -/
+  orientation : ℤ := 1
 
 /-- The neutrino: unknot `K_{0₁}` with trivial knot invariants. -/
 structure Neutrino where

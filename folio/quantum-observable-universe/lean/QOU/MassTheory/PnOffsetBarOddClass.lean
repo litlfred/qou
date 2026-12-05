@@ -120,7 +120,7 @@ variable {K : Type*} [Field K] [CharZero K]
 noncomputable def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke skein parameter, `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The proven leading flavour split, `δ = (q-1)²·(1 - q⁻⁴)/3`. -/
 noncomputable def flavorDelta (q : K) : K := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
 

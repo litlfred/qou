@@ -19,6 +19,8 @@ Archimedean step: T2 `riemann_error_abs_le` (T2: a divided-power tower summed at
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
+open _root_.DilogPartAConvergence
 
 open intervalIntegral MeasureTheory Filter Topology
 

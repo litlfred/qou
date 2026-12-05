@@ -61,8 +61,8 @@ universe u v w w'
 namespace MathlibExt.CechH2ColimitAndBundleClassification
 
 open CategoryTheory Opposite TopologicalSpace
-open QOU.CentralExtension
-open QOU.CentralExtension.CechGerbe
+open _root_.CentralExtension
+open CentralExtension.CechGerbe
 
 /-! ## §1. Additive Čech $\check{H}^2(\mathcal{U}; A)$, Prism Homotopy, and Filtered Colimit -/
 

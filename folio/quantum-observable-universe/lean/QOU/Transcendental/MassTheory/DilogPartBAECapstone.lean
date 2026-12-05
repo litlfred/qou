@@ -42,8 +42,9 @@ This module bridges that gap directly (**Brick 4 — glue to the Riemann/Euler P
 set_option autoImplicit false
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection _root_.DilogPartBWP1Capstone
 
-open Filter Topology MeasureTheory QOU.QPochhammer intervalIntegral
+open Filter Topology MeasureTheory _root_.QPochhammer intervalIntegral
 
 /-- **Boundary-Driven W-P1 Riemann Convergence (Generalizing `tendsto_wp1_sum_of_no_resonance`):**
 Along any filter `l` with `1 < q_i` eventually, `q_i → 1`, `x · q_i^{n_i} → 1⁻`, and vanishing

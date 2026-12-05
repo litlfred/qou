@@ -27,8 +27,9 @@ Archimedean step: T2 `LiTwo_neg_one` (T2: a divided-power tower summed at a poin
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
-open Real Complex QOU.MathlibExt QOU.QPochhammer
+open Real Complex QOU.MathlibExt _root_.QPochhammer
 open _root_.MathlibExt
 
 /-- **`LiTwo(−1) = −π²/12`.** The corpus's series at `x = −1` is exactly the

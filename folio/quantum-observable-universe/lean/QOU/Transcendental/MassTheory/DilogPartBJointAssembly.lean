@@ -46,8 +46,10 @@ Archimedean step: T2 `tendsto_partB_total_joint_of_no_resonance` (T2: a divided-
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection
+open _root_.DilogPartBWP1Capstone
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **W-P2 Euler-tail along the joint filter.**  The regularized negative-factor tail,
     written with the substrate variable `p = 1/q`, converges to `π²/6` along any filter on

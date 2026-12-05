@@ -17,6 +17,7 @@ open Complex
 open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 variable {φ D : ℂ → ℝ}
 

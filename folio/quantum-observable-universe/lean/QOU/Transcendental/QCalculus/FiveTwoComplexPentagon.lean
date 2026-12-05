@@ -12,7 +12,7 @@ real in `(0,1)` and a conjugate pair, and
     Σ Li₂(yⱼ) = −π²/6 − ½·log²y₃ + (2/3)·(arg y₁ − π)²
 
 `fiveTwoSaddleSumRule_holds` — the same, in the form of the corpus's own
-conjecture class `QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule`, which is declared
+conjecture class `FiveTwo.FiveTwoSaddleSumRule`, which is declared
 there with **no instance** and the comment "the statement is open". With
 `Vⱼ = 3·Li₂(yⱼ) + (log yⱼ + bⱼπi)²` and `b = (−1,+1,+1)`,
 
@@ -57,7 +57,7 @@ import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
 
 namespace QOU.QBeta.FiveTwoComplexPentagon
 
-open QOU.MathlibExt QOU.QBeta.FiveTwo
+open QOU.MathlibExt _root_.FiveTwo
 
 /-! ### The three composite arguments and their derivatives
 
@@ -603,7 +603,7 @@ conditional on exactly one thing: the region. -/
 
 section Constant
 
-open QOU.QPochhammer FiveTwoRogersReflection FiveTwoAbelFiveTerm
+open _root_.QPochhammer FiveTwoRogersReflection FiveTwoAbelFiveTerm
 
 /-- The complex `Li₂` series at a real argument is the real one — same series,
 termwise. -/
@@ -1813,7 +1813,7 @@ theorem fiveTwo_saddle_sum_rule :
 
 /-- **The corpus's own conjecture, proved.**
 
-`QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
+`FiveTwo.FiveTwoSaddleSumRule` is stated there as a class with no
 instance — "numerically verified, not proved". With `Vⱼ = 3·Li₂(yⱼ) +
 (log yⱼ + bⱼπi)²` and `b = (−1, +1, +1)` on `(y₁, y₂, y₃)`,
 
@@ -1854,7 +1854,7 @@ theorem fiveTwo_sum_V :
 
 /-- **`FiveTwoSaddleSumRule`, instantiated.**
 
-`QOU.QBeta.FiveTwo.FiveTwoSaddleSumRule` is declared there as a class with no
+`FiveTwo.FiveTwoSaddleSumRule` is declared there as a class with no
 instance, with the comment "No instance is provided: the statement is open".
 Here is the instance, for `Li = cLiTwoExt`, `y = (y₁, y₂, y₃)` the three roots of
 the saddle cubic, and `b = (−1, +1, +1)`. -/

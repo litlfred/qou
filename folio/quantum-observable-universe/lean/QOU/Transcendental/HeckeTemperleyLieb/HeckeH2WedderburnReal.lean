@@ -26,6 +26,8 @@ genuine root-of-unity loci) remain the open stage-2 frontier (bean
 `qou-vndn`).
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
+
+Archimedean step: T2 sq_sqrt_disc (the real square root of the discriminant `h² + 4`).
 -/
 
 namespace QOU.Machinery.H3

@@ -64,25 +64,20 @@ The per-collision `ChiralityMatching` class (`letterSign_conj`) has the wrong sh
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import BraidKnotOctonion.BringConeLinkEulerNumber
+import QOU.Core.UTContactForm
 
 namespace QOU.Brings.UTContactChirality
 
 open Real
 
-/-- **`α ∧ dα` is nowhere zero.** With `α = (cos θ dx + sin θ dy)/y`, the coefficient of
+/-! **`α ∧ dα` is nowhere zero.** With `α = (cos θ dx + sin θ dy)/y`, the coefficient of
 `dx ∧ dy ∧ dθ` in `α ∧ dα` is `a_x·(∂_y a_θ − ∂_θ a_y) − a_y·(∂_x a_θ − ∂_θ a_x)`, with
 `∂_θ a_y = cos θ / y`, `∂_θ a_x = −sin θ / y` and `a_θ = 0`; it equals `−1/y²`. (The partial
-derivatives are entered by hand; `ut_contact_orientation_probe.py` checks them symbolically.) -/
-theorem contact_volume_coeff (y θ : ℝ) (hy : y ≠ 0) :
-    (cos θ / y) * (0 - cos θ / y) - (sin θ / y) * (0 - -(sin θ / y)) = -1 / y ^ 2 := by
-  have h := sin_sq_add_cos_sq θ
-  field_simp
-  linear_combination -h
+derivatives are entered by hand; `ut_contact_orientation_probe.py` checks them symbolically.)
 
-theorem contact_volume_ne_zero (y θ : ℝ) (hy : y ≠ 0) :
-    (cos θ / y) * (0 - cos θ / y) - (sin θ / y) * (0 - -(sin θ / y)) ≠ 0 := by
-  rw [contact_volume_coeff y θ hy]
-  exact div_ne_zero (by norm_num) (pow_ne_zero 2 hy)
+Both lemmas live in `QOU.Core.UTContactForm`, over any commutative ring (`1/y` as `Ring.inverse y`), for any point `(c, s)` of the unit
+circle `s² + c² = 1`; at `c = cos θ`, `s = sin θ` apply them to `sin_sq_add_cos_sq θ`. -/
+export QOU.Core.UTContactForm (contact_volume_coeff contact_volume_ne_zero)
 
 /-- **Conjugation preserves `α`.** Under `(x, y, θ) ↦ (−x, y, π − θ)`, the `dx` coefficient
 `cos θ / y` pulls back to `cos (π − θ)·(−1)/y` and the `dy` coefficient `sin θ / y` to
@@ -129,12 +124,9 @@ the Reeb (geodesic) flow of `UT(Σ₄)`. That is the framework's modelling input
 -- Ref: Bennequin, *Entrelacements et équations de Pfaff* (1983); Geiges, *An Introduction to
    Contact Topology*, §1.5 (geodesic flow as Reeb flow). -/
 
-/-- **`α(R) = 1`** for the geodesic spray `R = (y cos θ, y sin θ, −cos θ)`. -/
-theorem reeb_alpha_eq_one (y θ : ℝ) (hy : y ≠ 0) :
-    (cos θ / y) * (y * cos θ) + (sin θ / y) * (y * sin θ) + 0 * (-cos θ) = 1 := by
-  have h := sin_sq_add_cos_sq θ
-  field_simp
-  linear_combination h
+/-! **`α(R) = 1`** for the geodesic spray `R = (y cos θ, y sin θ, −cos θ)`. Algebraic, in
+`QOU.Core.UTContactForm` (any commutative ring, any `(c, s)` with `s² + c² = 1`). -/
+export QOU.Core.UTContactForm (reeb_alpha_eq_one)
 
 /-- **`ι_R dα = 0`**: the three components `Σᵢ Rⁱ dα_{ij}` vanish. -/
 theorem reeb_contraction_zero (y θ : ℝ) (hy : y ≠ 0) :
@@ -146,7 +138,9 @@ theorem reeb_contraction_zero (y θ : ℝ) (hy : y ≠ 0) :
 /-- **Reeb strands are positively transverse**: `α(R) > 0`. -/
 theorem reeb_positively_transverse (y θ : ℝ) (hy : y ≠ 0) :
     0 < (cos θ / y) * (y * cos θ) + (sin θ / y) * (y * sin θ) + 0 * (-cos θ) := by
-  rw [reeb_alpha_eq_one y θ hy]; norm_num
+  have h := reeb_alpha_eq_one (sin_sq_add_cos_sq θ) (IsUnit.mk0 y hy)
+  simp only [Ring.inverse_eq_inv] at h
+  simp only [div_eq_mul_inv]; rw [h]; norm_num
 
 /-! ## 5. The OTHER Reeb flow: the fibre rotation orients UT(Σ₄) the opposite way
 
@@ -174,7 +168,9 @@ theorem fibre_contact_volume_coeff (y : ℝ) :
 theorem contact_orientations_opposite (y θ : ℝ) (hy : y ≠ 0) :
     (cos θ / y) * (0 - cos θ / y) - (sin θ / y) * (0 - -(sin θ / y))
       = -((1 / y) * 0 - 0 * 0 + 1 * (0 - (-(1 / y ^ 2)))) := by
-  rw [contact_volume_coeff y θ hy, fibre_contact_volume_coeff y]; ring
+  have h := contact_volume_coeff (y := y) (sin_sq_add_cos_sq θ)
+  simp only [Ring.inverse_eq_inv] at h
+  rw [fibre_contact_volume_coeff y]; simp only [div_eq_mul_inv]; rw [h]; ring
 
 /-- **Legendrian duality**: the geodesic spray is `η`-horizontal and the fibre is `α`-horizontal. -/
 theorem legendrian_duality (y θ : ℝ) (hy : y ≠ 0) :
@@ -292,12 +288,8 @@ theorem geodesic_curvature_eq_eta (y θ κ : ℝ) (hy : y ≠ 0) :
     (1 / y) * (y * cos θ) + 0 * (y * sin θ) + 1 * (-cos θ + κ) = κ := by
   field_simp; ring
 
-/-- **Unit speed is preserved**: `α(X + κV) = 1`, so every strand stays positively transverse. -/
-theorem unit_speed_alpha (y θ κ : ℝ) (hy : y ≠ 0) :
-    (cos θ / y) * (y * cos θ) + (sin θ / y) * (y * sin θ) + 0 * (-cos θ + κ) = 1 := by
-  have h := sin_sq_add_cos_sq θ
-  field_simp
-  linear_combination h
+/-! **Unit speed is preserved**: `α(X + κV) = 1`, so every strand stays positively transverse. -/
+export QOU.Core.UTContactForm (unit_speed_alpha)
 
 /-! ## 9. 🟧 Owner ruling 2026-10-12 (final): the GEODESIC orientation is canonical, `ℓ = −1/6`
 

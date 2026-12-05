@@ -22,6 +22,7 @@ open Complex Filter Topology
 open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open QOU.Tetraplectic
 

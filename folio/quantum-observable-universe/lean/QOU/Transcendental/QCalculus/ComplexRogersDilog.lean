@@ -11,7 +11,7 @@ The five-term (pentagon) identity for a complex dilogarithm is the analytic
 input the 5₂ sum-rule lane is missing (bean `qou-xblo`). Its standard proof is:
 differentiate in one variable, show the derivative vanishes identically, then
 pin the constant. The algebraic half of step one is
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
+`FiveTwo.pentagon_deriv_x_eq_zero`; **this module supplies the
 analytic half**, namely that `cRogersL` really has the derivative that lemma
 assumes:
 
@@ -65,7 +65,7 @@ theorem one_sub_ne_zero_of_mem_slitPlane {z : ℂ} (h : (1 : ℂ) - z ∈ slitPl
 The `Li₂` term contributes `−log(1−z)/z` and the `½·log·log` term contributes
 `½·log(1−z)/z − ½·log z/(1−z)`; the two `log(1−z)/z` pieces combine to halve it.
 This is exactly the `rogersDeriv` that
-`QOU.QBeta.FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
+`FiveTwo.pentagon_deriv_x_eq_zero` takes as given. -/
 theorem hasDerivAt_cRogersL {z : ℂ} (hz : z ∈ notCut) (hz0 : z ≠ 0)
     (hs : z ∈ slitPlane) (hs1 : (1 : ℂ) - z ∈ slitPlane) :
     HasDerivAt cRogersL

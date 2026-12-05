@@ -34,6 +34,7 @@ Archimedean step: T2 `exists_Cl_2_eq_bringZeroModeValue` (T2: a divided-power to
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Real
 

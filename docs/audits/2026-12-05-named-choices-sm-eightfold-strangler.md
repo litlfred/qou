@@ -94,3 +94,52 @@ These are adopted somewhere in the corpus but have no N-ID. **Adopted 2026-12-05
 | E8 | N31/N32: reconcile #11489's N32 with #11720 Route A before either merges | coordination |
 
 Nothing above changes a number, q₀ or a Lean statement.
+
+## 6. Tracing up to the axioms (owner, 09:48Z: "see which of these you can make dependent on others... all should be upstream from category theory/axioms. keep tracing up")
+
+**The roots.** The axioms are the fields of the core structure: a braided balanced `R`-linear category with fundamental object `V`, exterior square `Λ²V ≅ 𝟙` with an antisymmetric crossing scalar (`exteriorSquare_antisym`, `QOU/Core/CategoricalFoundations.lean`), extended by the flavour object `W` with `Λ³W ≅ 𝟙`, crossing scalar `c ≠ 1` (`exteriorCube_antisym₁/₂`, `flavourBraid_regular`) and `Hom(𝟙, W ⊗ W) = 0` (`QOU/Core/FlavouredQuantumObservableUniverse.lean`, owner ruling 2026-11-27). Derived from those so far: rank `V` = 2 (unitarity), twist `θ_V = ±q` and the Drinfeld–Jimbo root `c²t = 1` (`QOU/Core/ExteriorAntisymmetryDerivation.lean`), the Markov parameter (N13). **Not derived:** the Hecke relation on all of `V ⊗ V` (bean `qou-x09d`); it is the gap under N36.
+
+**Closures applied in this PR (corpus-derived, no tap):**
+
+| Row | Change | Corpus artifact that decides it |
+|---|---|---|
+| N38 | **Retired as derived** given N8, N35, N37. The four slot charges are distinct, so the slot map is forced. | `prop:slot-from-even-shape`, Lean `QOU.EightfoldWay.SlotFromEvenShape.slot_forced` |
+| N36 | **Narrowed.** The volume forms already lie in an antisymmetric channel by axiom; the choice is only that every matter pair uses that channel. | `prop:hecke-sign-channel-is-fermi` (scope paragraph), axiom fields above |
+| N37 | **Narrowed**, now rests on N36. The odd part is the charge conjugate of the even part (complementation, proved); the choice is only which half is matter, the helicity sign. | `prop:even-strand-generation` item 2 and scope |
+
+Register: 28 → 27 active.
+
+**Upstream chain for each active row.** "Axiom" means a field of the core or flavoured structure. "Choice" means it is still adopted.
+
+| Row | Rests on | Route to derive it, or why it stays |
+|---|---|---|
+| N29 | axioms (grading) | the root ζ is a choice of one root of unity; nothing upstream picks it |
+| N1, N2 | axioms | photon = the neutral four-term word; no route found |
+| N3 | N1, N2 | pure-braid rule: Borromean = shortest pure 3-braid with pairwise lk = 0 (closure audit 2026-12-04); needs pairwise lk = 0 from N2. **Owner card open (outside swarm, item 3)** |
+| N5 | N29 | pure-braid rule with "lepton = two constituents, generation = lk" gives T(2,2g); open tension: what are the two constituents |
+| N8 | — | pure-braid rule, n = 1 gives the unknot |
+| N9 | N3, N8, N29 | rank two derived; Route A (#11720) fixes the antiparticle map; the "positive crossings" clause conflicts with the Borromean word, settled by Route A |
+| N4, N11, N26 | N9 | N26 to be replaced by the pure-braid rule, which would absorb N8 and (given N2) N3 |
+| N13 | axioms | Markov z derived given rank two; the Markov-compatibility of the centre state stays a choice |
+| N12, N15 | — | no upstream route found; `conj:electroweak-higgs-torus-link-triplet` lists four unfixed choices in its scope |
+| N30 | N13, N34 | uses `Λ³W` for the colour singlet, while N34 calls `W` the flavour fundamental: **one object is read as colour and as flavour.** Flagged, not resolved |
+| N33 | N9, N30 | owner-ruled definition |
+| N17, N18, N20, N24, N25 | — | mass-tower principles; N17 has a derivation of its logarithm (#11733, waits on "Reword N17") |
+| N28 | axioms (action) | identification of the action's gravity summand; no route found |
+| N34 | axiom | a field of the flavoured structure; strictly an axiom, not a choice inside the theory |
+| N35 | N9, N34 | if colour is `W` (as N30 reads it), then `5 = W ⊕ V` is the sum of the two fundamental objects; the choice reduces to "the matter module is `W ⊕ V`" |
+| N36 | N35 | needs the Hecke relation on `V ⊗ V` (`qou-x09d`) plus "one channel for all matter pairs" |
+| N37 | N36 | the helicity sign; `prop:chirality-independent-of-crossing` shows it is not the crossing sign, so N29 does not fix it |
+| N39 | N5 | superseded as a generation rule by N5; it now feeds nothing current, so it could be retired |
+| N40 | N34 | the (3,4) pair was selected against the measured ratio; no derivation route found in the corpus (`kaon.md` says only that the kaon has the pion word with one strand of another generation) |
+
+## 7. Hecke relation on V⊗V reduced to the Temperley–Lieb premise (bean qou-x09d)
+
+`QOU.Core.KauffmanCrossing.hecke_quadratic_of_tl`
+([`QOU/Core/KauffmanCrossingHeckeQuadratic.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/KauffmanCrossingHeckeQuadratic.lean),
+sorry-free, axioms `propext`, `Quot.sound`): over any commutative ring `K` and `K`-algebra `R`, if
+`e² = δ·e` with `δ = −(A² + A⁻²)`, then the Kauffman crossing `c = A + A⁻¹·e` satisfies
+`(c − A)(c + A⁻³) = 0` (Kauffman 1987). So the Hecke quadratic that N36 places the matter pair in
+holds once the Temperley–Lieb relation holds. The TL relation itself is still a premise, not a
+consequence of `Λ²V ≅ 𝟙` (spin-1 counterexample stands). qou-x09d narrows to: derive `e² = δ·e`
+from the axioms, or register it as a named choice.

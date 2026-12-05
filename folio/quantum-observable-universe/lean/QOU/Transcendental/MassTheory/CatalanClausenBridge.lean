@@ -40,9 +40,12 @@ integral representation and nothing else.
 Archimedean step: T2 `catalan_G_eq_Cl_2_pi_div_two` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint
+open _root_.ClausenFunctionMathlibFiller
 
 
 theorem cos_nat_mul_pi' (k : Nat) : Real.cos ((k : Real) * Real.pi) = (-1)^k := by

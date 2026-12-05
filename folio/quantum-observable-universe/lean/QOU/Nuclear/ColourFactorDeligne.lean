@@ -57,7 +57,7 @@ section Generic
 variable {R : Type*} [Field R]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : R) : R := QOU.Core.QStep.stepTwo q q⁻¹
+def hh (q : R) : R := QStep.stepTwo q q⁻¹
 /-- `[3] = q² + 1 + q⁻²`. -/
 def q3 (q : R) : R := q ^ 2 + 1 + q⁻¹ ^ 2
 

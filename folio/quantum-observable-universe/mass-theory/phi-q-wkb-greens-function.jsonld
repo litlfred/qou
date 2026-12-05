@@ -40,7 +40,7 @@
     "archimedean",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QPochhammer.WKBGreensFunction",
+  "leanRef": "qou:QPochhammer.WKBGreensFunction",
   "text": "phi-q-wkb-greens-function.md",
   "leanSource": "phi-q-wkb-greens-function.lean",
   "provenance": "authored"

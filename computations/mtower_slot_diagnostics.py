@@ -34,6 +34,7 @@ _ARGV = sys.argv[1:]
 sys.argv = sys.argv[:1]  # the imported probe chain parses sys.argv
 
 import _path_bridge  # noqa: F401,E402
+from closed_form_cuts import li2q_pochhammer  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 import sympy as sp  # noqa: E402
 import f10j_c_probe as P  # noqa: E402  (q0, f, w, the nucleon words)
@@ -137,7 +138,9 @@ def main():
     bos1 = 1 - xmax / q
     row("P+", "bosonic_first_factor", s(bos1, 20), "1 - x/q < 0 at x = 22.6 > q0: the bosonic product changes sign",
         bos1 < 0, "Lean bosonic_factor_neg; owner 'Adopt P+'")
-    fB1 = -h * mp.nsum(lambda m: mp.log(1 - q ** (-(2 * m + 1))), [0, mp.inf])
+    # fB(1) = −h Σ_m log(1 − q^{-(2m+1)}) = Li_2^q(1): q-Pochhammer log closed form
+    # with a proved geometric remainder (closed_form_cuts), not an extrapolated sum.
+    fB1 = li2q_pochhammer(1, q)[0].mid
     row("P+", "fB(1)/f(1)", s(fB1 / f1, 20), "bosonic backup slot value relative to exclusion (diagnostic)", fB1 > f1,
         "F17 #10588 row 6")
 

@@ -19,5 +19,6 @@ export default remark({
     "def:localized-knot",
     "prop:knot-eigenbasis-complete",
     "rem:building-block-knots",
+    "def:antiparticle",
   ],
 });

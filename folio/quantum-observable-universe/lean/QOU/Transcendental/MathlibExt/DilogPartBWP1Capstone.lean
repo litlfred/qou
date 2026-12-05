@@ -29,9 +29,10 @@ sequence — remains the research residual (bean `qou-jplv`).
 Archimedean step: T2 `tendsto_wp1_sum_of_no_resonance` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBWP1Capstone
+open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBoundarySeed _root_.DilogPartBBranchPointSum
 
-open QOU.QPochhammer intervalIntegral Filter Topology
+open _root_.QPochhammer intervalIntegral Filter Topology
 
 /-- **Capstone — conditional W-P1 convergence (joint `(q,n)` filter).**
 
@@ -162,4 +163,4 @@ theorem tendsto_wp1_sum_of_no_resonance
     simpa [neg_sub] using this
   exact hneg.congr' (hWP1_eq.mono fun i hi => hi.symm)
 
-end QOU.Archimedean
+end DilogPartBWP1Capstone

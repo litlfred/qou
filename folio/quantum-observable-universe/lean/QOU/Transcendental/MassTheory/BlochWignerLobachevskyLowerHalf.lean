@@ -21,6 +21,7 @@ Archimedean step: T2 `blochD_eq_lob_signed` (T2: a divided-power tower summed at
 open Complex
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- Below the real axis, `D` is minus the Λ-sum at the conjugate point. -/
 theorem blochD_eq_neg_lob_conj {z : ℂ} (hz : z.im < 0) :

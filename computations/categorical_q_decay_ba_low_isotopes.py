@@ -45,6 +45,9 @@ where Q_β(n) is the third structural input.
 Output: categorical-q-decay-ba-low-isotopes.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -201,9 +204,9 @@ def compute_delta_m_shell_bare(Z: int, N: int) -> float:
 Q_AME_REFERENCE = {
     "n → p":     (Q_NEUTRON_MEV, Q_NEUTRON_MEV_ERR),
     "³H → ³He":  (Q_TRITIUM_MEV, Q_TRITIUM_MEV_ERR),
-    "⁶He → ⁶Li": (3.508,         0.001),
+    "⁶He → ⁶Li": (_NI.AME2020_QBETA_He6_MEV,         0.001),
     "¹⁴C → ¹⁴N": (Q_C14_MEV,     Q_C14_MEV_ERR),
-    "⁸Li → ⁸Be": (16.004,        0.001),
+    "⁸Li → ⁸Be": (_NI.AME2020_QBETA_Li8_MEV,        0.001),
 }
 
 
@@ -374,8 +377,8 @@ def main():
     B_AME = {
         "1H": 0.0,                          # convention: single nucleon ⇒ B = 0
         "D": float(AME_B_DEUTERON_MEV_VALIDATION), "T": float(AME_B_TRITIUM_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),
-        "6Li": float(AME_B_LI6_MEV_VALIDATION), "7Li": 39.24453, "9Be": 58.16498, "11B": 76.20548,
-        "12C": 92.16175, "16O": 127.61929,
+        "6Li": float(AME_B_LI6_MEV_VALIDATION), "7Li": _NI.AME2020_B_Li7_MEV, "9Be": _NI.AME2020_B_Be9_MEV, "11B": _NI.AME2020_B_B11_MEV,
+        "12C": _NI.AME2020_B_C12_MEV, "16O": _NI.AME2020_B_O16_MEV,
     }
 
     layer1 = []

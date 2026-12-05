@@ -23,6 +23,9 @@ Ref: notation-collisions.md (Wenzl bridge — y_λ = w_λ on
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -196,7 +199,7 @@ def main() -> int:
 
     builder.add_data("results", all_results)
     builder.add_assertion(
-        "data_loaded", computed=B_AME["D"], expected=2.22456607,
+        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
         tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
     )
     builder.save()

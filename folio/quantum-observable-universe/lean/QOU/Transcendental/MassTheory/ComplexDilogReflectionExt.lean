@@ -31,6 +31,7 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmUnique
 import QOU.Transcendental.QCalculus.ComplexRogersDilog
 
 namespace QOU.Archimedean
+open _root_.ConstantOffOnePoint _root_.DilogReflection
 
 open Complex QOU.MathlibExt Set
 

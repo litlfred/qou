@@ -27,9 +27,10 @@ axiomatised.
 Archimedean step: T2 `partialProduct_to_LiTwo_Ioo` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartAConvergence
+open _root_.DilogReflection
 
-open QOU.QPochhammer intervalIntegral MeasureTheory
+open _root_.QPochhammer intervalIntegral MeasureTheory
 
 /-- **B3.1 — the target integral.**  `∫₀¹ −log(1 - x u)/u du = Li₂(x)` for
     `0 < x < 1`, via the change of variables `t = x u` in `LiTwo_eq_integral`. -/
@@ -367,4 +368,4 @@ theorem partialProduct_to_LiTwo_Ioo {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
   haveI := archimedeanLimit_Ioo hx0 hx1
   partialProduct_to_LiTwo x ε hε
 
-end QOU.Archimedean
+end DilogPartAConvergence

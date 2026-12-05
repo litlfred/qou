@@ -59,18 +59,21 @@ theorem staircase_wall_diagonal :
 
 /-! ## 2. Symmetric gluing -/
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Gluing two copies on a face by the identity halves the conductance.** -/
+/-- **Gluing two copies on a face by the identity halves the conductance.** Here `2` is a unit
+and `1/2` is `Ring.inverse 2`. -/
 theorem symmetric_glue (S : Matrix (Fin 4) (Fin 4) K) (hrow : ∀ i, ∑ j, S i j = 0)
-    (h2 : (2 : K) ≠ 0) :
-    (∀ i : Fin 4, i ≠ 0 → S i 0 * 1 + S i 0 * 0 + 2 * ∑ j : Fin 3, S i j.succ * (1 / 2) = 0) ∧
-      S 0 0 * 1 + ∑ j : Fin 3, S 0 j.succ * (1 / 2) = S 0 0 / 2 := by
+    (h2 : IsUnit (2 : K)) :
+    (∀ i : Fin 4, i ≠ 0 →
+        S i 0 * 1 + S i 0 * 0 + 2 * ∑ j : Fin 3, S i j.succ * Ring.inverse 2 = 0) ∧
+      S 0 0 * 1 + ∑ j : Fin 3, S 0 j.succ * Ring.inverse 2 = S 0 0 * Ring.inverse 2 := by
+  have hI : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
   have key : ∀ i, ∑ j : Fin 3, S i j.succ = -S i 0 := by
     intro i; have := hrow i; rw [Fin.sum_univ_succ] at this; linear_combination this
   refine ⟨fun i _ => ?_, ?_⟩
-  · rw [← Finset.sum_mul, key]; field_simp; ring
-  · rw [← Finset.sum_mul, key]; field_simp; ring
+  · rw [← Finset.sum_mul, key]; linear_combination (-S i 0) * hI
+  · rw [← Finset.sum_mul, key]; linear_combination (-S 0 0) * hI
 
 /-! ## 3. The coned icosahedron -/
 

@@ -68,6 +68,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import HeckeTemperleyLieb.RingZpow
 
 namespace QOU.QBeta.WenzlWeight
 
@@ -102,7 +103,9 @@ theorem one_le_hook {μ : YoungDiagram} {x : ℕ × ℕ} (hx : x ∈ μ.cells) :
 
 /-! ## The Wenzl hook–content weight -/
 
-variable {R : Type*} [Field R]
+section RingForm
+
+variable {R : Type*} [CommRing R]
 
 /-- The **level-`r` principal specialisation** of the Schur function, in the
 hook-content product form used throughout the corpus:
@@ -127,7 +130,20 @@ the Ocneanu/Markov trace weights on `H_n(Q)` at Markov parameter
    `D_n` and has nothing to do with this repo's trace convention D. Only the
    type-A statement above is used. -/
 noncomputable def schurPrincipal (r : ℕ) (Q : R) (μ : YoungDiagram) : R :=
-  Q ^ nPart μ * ∏ x ∈ μ.cells, (1 - Q ^ ((r : ℤ) + content x)) / (1 - Q ^ hook μ x)
+  Q ^ nPart μ * ∏ x ∈ μ.cells,
+    (1 - QOU.QInteger.ringZpow Q ((r : ℤ) + content x)) * Ring.inverse (1 - Q ^ hook μ x)
+
+end RingForm
+
+variable {R : Type*} [Field R]
+
+/-- Over a field `schurPrincipal` is the displayed hook-content quotient (owner card
+2026-12-04: the weight is defined over a commutative ring through `Ring.inverse` and
+`ringZpow`, with this as its field form). -/
+theorem schurPrincipal_def (r : ℕ) (Q : R) (μ : YoungDiagram) :
+    schurPrincipal r Q μ
+      = Q ^ nPart μ * ∏ x ∈ μ.cells, (1 - Q ^ ((r : ℤ) + content x)) / (1 - Q ^ hook μ x) := by
+  simp only [schurPrincipal, QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **Convention D is Wenzl level `r = 2`.**
 
@@ -187,7 +203,7 @@ theorem schurPrincipal_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
   constructor
   · -- a vanishing product exhibits a cell of content `−r`
     intro h
-    rw [schurPrincipal, mul_eq_zero] at h
+    rw [schurPrincipal_def, mul_eq_zero] at h
     rcases h with h | h
     · exact absurd h hpow
     rw [Finset.prod_eq_zero_iff] at h
@@ -203,7 +219,7 @@ theorem schurPrincipal_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
     intro h
     have hmem : (r, 0) ∈ μ := YoungDiagram.mem_iff_lt_colLen.mpr h
     have hcell : ((r, 0) : ℕ × ℕ) ∈ μ.cells := (YoungDiagram.mem_cells _).mpr hmem
-    rw [schurPrincipal]
+    rw [schurPrincipal_def]
     refine mul_eq_zero_of_right _ (Finset.prod_eq_zero hcell ?_)
     have : ((r : ℤ) + content ((r, 0) : ℕ × ℕ)) = 0 := by unfold content; simp
     rw [this]

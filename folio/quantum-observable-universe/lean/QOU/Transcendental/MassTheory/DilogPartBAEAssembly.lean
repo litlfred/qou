@@ -34,6 +34,7 @@ Archimedean step: T2 `tendsto_boundary_majorant` (T2: a divided-power tower summ
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 

@@ -12,11 +12,9 @@ Under either overall sign of the binding, `b₂` and `b₃` have opposite signs.
 family (uniform complete graph) only. Heat-equation gap sweep, issue #11048.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Core.LogDetThreeBodySignAlgebra
 
 namespace QOU.MassTheory.LogDetThreeBodySign
-
-theorem det_ratio_lt (r : ℝ) (hr : 0 < r) : (1 + 3 * r) ^ 2 < (1 + 2 * r) ^ 3 := by
-  nlinarith [sq_nonneg r, mul_pos hr hr, mul_pos (mul_pos hr hr) hr]
 
 /-- `b₃ < 0 < b₂` for the log-det assembly on `K₃`. -/
 theorem b3_neg_b2_pos (r : ℝ) (hr : 0 < r) :

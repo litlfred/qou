@@ -27,6 +27,7 @@ Archimedean step: T3 `ae_bdry_tendsto_zero` (T3: an integral or measure step; th
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology MeasureTheory
 open scoped ENNReal

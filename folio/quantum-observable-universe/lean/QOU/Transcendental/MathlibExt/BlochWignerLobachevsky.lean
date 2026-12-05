@@ -109,7 +109,8 @@ case the corpus already trusts.
 Archimedean step: T2 `Cl_2_duplication` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.Archimedean
+namespace BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 open Complex
 
@@ -645,4 +646,4 @@ theorem blochWigner_eq_vol_div_three (shape : ℂ) (vol : ℝ)
   rw [h.vol_eq_three_D]
   ring
 
-end QOU.Archimedean
+end BlochWignerLobachevsky

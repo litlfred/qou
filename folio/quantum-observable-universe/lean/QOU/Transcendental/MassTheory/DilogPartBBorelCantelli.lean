@@ -30,6 +30,7 @@ Archimedean step: T2 `branch_endpoint_eq` (T2: a divided-power tower summed at a
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology
 

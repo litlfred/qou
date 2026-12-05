@@ -56,7 +56,7 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
 namespace QOU.MathlibExt
 
-open Real Complex QOU.Archimedean
+open Real Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
 open scoped UpperHalfPlane
 
 /-! ### Ideal tetrahedra -/

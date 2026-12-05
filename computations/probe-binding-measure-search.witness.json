@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:17:31.642204+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T20:05:35.891342+00:00",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "assertions": [
     {
       "name": "no_parameter_free_weight_closes_A3plus_absolute",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "best weight abs_content worst |err| = 19.9% (1 global scale); no parameter-free per-block weight closes A≥3 absolute binding to 5%. Reports the A-growth ratio per weight to guide w_λ^bind structural derivation."
+      "source": "best weight inv_y worst |err| = 54.2% (1 global scale); no parameter-free per-block weight closes A≥3 absolute binding to 5%. Reports the A-growth ratio per weight to guide w_λ^bind structural derivation."
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 2,
   "computation": "probe-binding-measure-search",
   "scriptFile": "probe_binding_measure_search.py",
-  "scriptHash": "0caac5796de5",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "7398e88e1388",
+  "scriptCommitSha": "286a61ddbde8173c59afd3cfb03aff7d3c70e292",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -45,151 +43,151 @@
   "data": {
     "weights": {
       "y_lambda": {
-        "global_scale": 57.17152963368355,
-        "worst_err": 2.8724717724945346,
-        "t_he3_diff_err": -0.8708301632385993,
-        "S_4He_over_S_D": 0.09846810023661737,
+        "global_scale": 289.8030099941256,
+        "worst_err": 2.721702181270376,
+        "t_he3_diff_err": -1.6587968258115844,
+        "S_4He_over_S_D": 0.08104352440087,
         "per_isotope": {
           "D": {
-            "B_pred": 8.614569815545432,
-            "err": 2.8724717724945346
+            "B_pred": 8.279172878920352,
+            "err": 2.721702181270376
           },
           "T": {
-            "B_pred": 3.3670235039622565,
-            "err": -0.6030294262479148
+            "B_pred": 3.129885512433565,
+            "err": -0.6309878899903814
           },
           "3He": {
-            "B_pred": 3.2683640734892783,
-            "err": -0.5765270700324854
+            "B_pred": 3.6330720245605153,
+            "err": -0.5292728654365748
           },
           "4He": {
-            "B_pred": 0.8482603240924659,
-            "err": -0.9700215420971213
+            "B_pred": 0.6709733492318026,
+            "err": -0.9762870598416596
           }
         }
       },
       "dim_classical": {
-        "global_scale": 0.000882559309343106,
-        "worst_err": 0.9794144438340634,
-        "t_he3_diff_err": -1.1618668104950207,
-        "S_4He_over_S_D": 627.5834536253874,
+        "global_scale": 0.03325863991267506,
+        "worst_err": 0.7932572322015218,
+        "t_he3_diff_err": -0.8092642844598127,
+        "S_4He_over_S_D": 63.85235339197317,
         "per_isotope": {
           "D": {
-            "B_pred": 0.045793932454944064,
-            "err": -0.9794144438340634
+            "B_pred": 0.4599129733389431,
+            "err": -0.7932572322015218
           },
           "T": {
-            "B_pred": 0.8185107042414963,
-            "err": -0.9034979519737227
+            "B_pred": 3.0708279315096108,
+            "err": -0.6379507525175374
           },
           "3He": {
-            "B_pred": 0.9421439590037132,
-            "err": -0.8779290024612966
+            "B_pred": 2.9251447167757347,
+            "err": -0.6209970566499436
           },
           "4He": {
-            "B_pred": 28.73951428516151,
-            "err": 0.015686216455618636
+            "B_pred": 29.366525703191325,
+            "err": 0.037845493349939266
           }
         }
       },
       "dim_q": {
-        "global_scale": 0.0004166380711074508,
-        "worst_err": 0.9896027729098431,
-        "t_he3_diff_err": -1.1021525078266692,
-        "S_4He_over_S_D": 1236.002003779188,
+        "global_scale": 0.01625578433814919,
+        "worst_err": 0.8927614576836512,
+        "t_he3_diff_err": -0.8771410901478083,
+        "S_4He_over_S_D": 122.08477424712954,
         "per_isotope": {
           "D": {
-            "B_pred": 0.02312931995848738,
-            "err": -0.9896027729098431
+            "B_pred": 0.23855923657421924,
+            "err": -0.8927614576836512
           },
           "T": {
-            "B_pred": 0.5132092395343862,
-            "err": -0.939492858890622
+            "B_pred": 1.955445067758006,
+            "err": -0.769453896126624
           },
           "3He": {
-            "B_pred": 0.5912329368328664,
-            "err": -0.9233955769845988
+            "B_pred": 1.8616058992767592,
+            "err": -0.758796851609645
           },
           "4He": {
-            "B_pred": 28.587885814740368,
-            "err": 0.010327498632453533
+            "B_pred": 29.124450541731125,
+            "err": 0.029290289444898303
           }
         }
       },
       "abs_content": {
-        "global_scale": 0.028830603897389392,
-        "worst_err": 0.1993390831184528,
-        "t_he3_diff_err": -1.9009500236836796,
-        "S_4He_over_S_D": 13.40169469738184,
+        "global_scale": 0.17574626841503932,
+        "worst_err": 1.932280683651305,
+        "t_he3_diff_err": -0.6947821669859763,
+        "S_4He_over_S_D": 4.139618696423209,
         "per_isotope": {
           "D": {
-            "B_pred": 2.1462064672538026,
-            "err": -0.03522472504805544
+            "B_pred": 6.523052497763586,
+            "err": 1.932280683651305
           },
           "T": {
-            "B_pred": 6.7910427222944225,
-            "err": -0.1993390831184528
+            "B_pred": 8.62374266611593,
+            "err": 0.01673542522937904
           },
           "3He": {
-            "B_pred": 7.479184926773927,
-            "err": -0.030942611197988162
+            "B_pred": 8.390618445087584,
+            "err": 0.08714931913547362
           },
           "4He": {
-            "B_pred": 28.762803831681897,
-            "err": 0.016509294784415374
+            "B_pred": 27.002950077492258,
+            "err": -0.04568588302452122
           }
         }
       },
       "inv_y": {
-        "global_scale": 0.0024098917937879077,
-        "worst_err": 0.9409487096999049,
-        "t_he3_diff_err": -1.2029949179623225,
-        "S_4He_over_S_D": 221.34444541214808,
+        "global_scale": 0.06689845407013655,
+        "worst_err": 0.5416125344219556,
+        "t_he3_diff_err": -2.2338860650464185,
+        "S_4He_over_S_D": 24.875734499103384,
         "per_isotope": {
           "D": {
-            "B_pred": 0.13136350446797945,
-            "err": -0.9409487096999049
+            "B_pred": 1.1826301397297767,
+            "err": -0.4683771875479468
           },
           "T": {
-            "B_pred": 1.7029059963347601,
-            "err": -0.799228140339571
+            "B_pred": 3.887949063667488,
+            "err": -0.5416125344219556
           },
           "3He": {
-            "B_pred": 1.8579527432936938,
-            "err": -0.7592701809673887
+            "B_pred": 4.830386551382895,
+            "err": -0.3741401203183603
           },
           "4He": {
-            "B_pred": 29.07658204386115,
-            "err": 0.027598563794751473
+            "B_pred": 29.418793366555462,
+            "err": 0.03969269037347091
           }
         }
       },
       "bar_y": {
-        "global_scale": 0.0004166380711074508,
-        "worst_err": 0.9896027729098431,
-        "t_he3_diff_err": -1.1021525078266692,
-        "S_4He_over_S_D": 1236.002003779188,
+        "global_scale": 0.01625578433814919,
+        "worst_err": 0.8927614576836512,
+        "t_he3_diff_err": -0.8771410901478083,
+        "S_4He_over_S_D": 122.08477424712954,
         "per_isotope": {
           "D": {
-            "B_pred": 0.02312931995848738,
-            "err": -0.9896027729098431
+            "B_pred": 0.23855923657421924,
+            "err": -0.8927614576836512
           },
           "T": {
-            "B_pred": 0.5132092395343862,
-            "err": -0.939492858890622
+            "B_pred": 1.955445067758006,
+            "err": -0.769453896126624
           },
           "3He": {
-            "B_pred": 0.5912329368328664,
-            "err": -0.9233955769845988
+            "B_pred": 1.8616058992767592,
+            "err": -0.758796851609645
           },
           "4He": {
-            "B_pred": 28.587885814740368,
-            "err": 0.010327498632453533
+            "B_pred": 29.124450541731125,
+            "err": 0.029290289444898303
           }
         }
       }
     },
-    "best_weight": "abs_content",
-    "target_A_growth_ratio": 12.72
+    "best_weight": "inv_y",
+    "target_A_growth_ratio": 12.719631539848084
   }
 }

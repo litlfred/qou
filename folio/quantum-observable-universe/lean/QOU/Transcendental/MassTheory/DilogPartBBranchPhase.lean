@@ -35,7 +35,7 @@ cancellation of the `iπ` tower and the linear pole across the cusp, yielding
 Archimedean step: T1 `clog_one_sub_pole_phase_split` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 open Complex
 
@@ -79,4 +79,4 @@ theorem clog_one_sub_pole_phase_split (w : ℝ) (hw : 1 < w) :
   push_cast
   ring
 
-end QOU.QPochhammer
+end QPochhammer

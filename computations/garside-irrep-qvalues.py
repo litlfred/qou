@@ -26,6 +26,9 @@ Fluid dynamics connection:
 Usage:
     cd computations && python3 garside-irrep-qvalues.py
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -332,7 +335,7 @@ if __name__ == '__main__':
         # (Z_par, N_par, Z_dau, N_dau, Q_exp, name)
         (0, 1, 1, 0, Q_NEUTRON_MEV,  'n→p'),
         (1, 2, 2, 1, Q_TRITIUM_MEV,  '³H→³He'),
-        (2, 4, 3, 3, 3.508,          '⁶He→⁶Li'),
+        (2, 4, 3, 3, _NI.AME2020_QBETA_He6_MEV,          '⁶He→⁶Li'),
     ]
 
     all_results = []

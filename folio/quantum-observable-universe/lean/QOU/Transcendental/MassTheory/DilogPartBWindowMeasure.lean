@@ -27,6 +27,7 @@ Archimedean step: T3 `volume_window_le` (T3: an integral or measure step; the re
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed
 
 open Filter Topology Set MeasureTheory
 
