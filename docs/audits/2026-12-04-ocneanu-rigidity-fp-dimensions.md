@@ -78,8 +78,11 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
   the 6j-symbols as data in Lean; the Fibonacci and semion cases are the ones the corpus uses.
 - The identification `H³_DY(Rep 𝔤) ≅ (Λ³𝔤)^𝔤` itself is cited (Drinfeld 1990, Davydov 1997,
   EGNO §7.22), not formalised; only the invariant-theory side is Lean.
-- The F-symbol level at `k = 4` is now proved, for the integer-spin part. Still open: the full
-  `SU(2)_4` (half-integer spins, `√3` entries; same generator, field `ℚ(√3)`), and `k ≥ 5`
+- Full `SU(2)_4` (round 4, `HeckeTemperleyLieb/SixJLevelFourFull.lean`, about 3 min and 5 GB):
+  the 329 F-symbols lie in `ℚ(√3)`, and no vertex gauge `√3^n` makes them rational (an `𝔽₂`
+  obstruction). The pentagon holds for all `5⁹` labels in Lean. `H³_DY = 0` for the full
+  category is an exact `ℚ(√3)` computation (rank `299 = 329 − 30`), not yet a Lean certificate.
+- Still open: `k ≥ 5`
   (the generator is level-generic; at `k = 5`, `k = 6` the values lie in `ℚ(√5)`, `ℚ(√2)`).
   A uniform-in-`k` proof needs the Biedenharn–Elliott identity for the Racah sum, which is not
   in Lean.
