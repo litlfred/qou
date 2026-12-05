@@ -218,7 +218,6 @@ the lane's claim checkable against the literature rather than only internally co
 bounded runs for an algebraic irrational (Thue–Siegel–Roth, §4), unbounded for a Liouville
 number. So this is a **bridge**, not a decision procedure. -/
 
-open scoped Classical in
 /-- **Infinitely many runs of length `n·t` ⟹ `LiouvilleWith t`.**
 
 The implication the trajectory picture always asserted, now proved: run structure in the
