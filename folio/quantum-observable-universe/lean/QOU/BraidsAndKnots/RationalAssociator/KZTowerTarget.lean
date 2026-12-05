@@ -37,14 +37,16 @@ exponential, and states the KZ hypothesis in the per-level form.
    group-like modulo `FF2 N`, obtained from `rational_associator_of_tower expFamily_expHalfTrunc`.
    Conditional on the class; not called proved.
 
-Nothing in this file is analytic: no limit, integral, `exp`, `π` or `ζ`. It sits behind the
-transcendental boundary because it is the interface to the analytic KZ construction
-(`AssociatorKZ.lean`, `DrinfeldAssociator.lean`), which is what an instance of
-`KZAssociatorExists ℂ` would be built from. Audit:
+Nothing in this file is analytic: no limit, integral, `exp`, `π` or `ζ`. It used to sit behind
+the transcendental boundary as the interface to the analytic KZ construction
+(`AssociatorKZ.lean`, `DrinfeldAssociator.lean`). Under the per-theorem strangler (owner
+2026-12-04, bean `qou-tnz5`) it moved out: the statement is algebraic over any field `K`, and
+the only archimedean step, an instance `KZAssociatorExists ℂ` from KZ holonomy (T2), stays in
+`QOU/Transcendental/`. Audit:
 `docs/audits/2026-11-27-grt-action-pentagon-derivation.md` §17o, §17p.
 -/
 
-namespace QOU.Transcendental.KZTowerTarget
+namespace QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 
 open QOU.BraidsAndKnots.RationalAssociator TensorProduct Friedrichs Polynomial
 
@@ -203,4 +205,4 @@ theorem rational_associator_of_kz [KZAssociatorExists K] {N : ℕ} (hN : 2 ≤ N
     ∃ Φ : F2, AssocU4 N (expHalfTrunc N) Φ ∧ GL N Φ :=
   rational_associator_of_tower expFamily_expHalfTrunc (KZAssociatorExists.tower (K := K)) hN
 
-end QOU.Transcendental.KZTowerTarget
+end QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget

@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
+import QOU.BraidsAndKnots.Drinfeld.Legs
 
 /-!
 # The flip as an `sl₂` Casimir on two legs
@@ -71,7 +71,7 @@ theorem flip_eq_casimir {i j : L} (hij : i ≠ j) :
       (1 / 2 : ℂ) • (leafOp i hS * leafOp j hS) + (1 / 2 : ℂ) • 1 := by
   ext y x
   simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, leafOp_mul_leafOp_apply hij,
-    Matrix.one_apply, flipL, permL, permMat, Matrix.of_apply]
+    Matrix.one_apply, flipL, permL, Matrix.of_apply]
   by_cases h : ∀ k, k ≠ i → k ≠ j → y k = x k
   · simp only [if_pos h, mul_one]
     have hyx : (x ∘ Equiv.swap i j = y) ↔ (x j = y i ∧ x i = y j) := by

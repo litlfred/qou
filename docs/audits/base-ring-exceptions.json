@@ -1,5 +1,10 @@
 {
  "files": {
+  "BraidKnotOctonion/JimboImageTower.lean": {
+   "field-class": 1,
+   "pr": "#11624",
+   "reason": "Field-bound upstream: the tower is the image of JimboActionKernel.jimbo and its trace is jimboMarkov, both stated over a field (q inverse, the (1+q^2) normalisation, NotRootOfUnity); level injectivity uses the generic-field kernel theorem jimbo_eq_zero_iff_wtrace_generic."
+  },
   "BraidKnotOctonion/JimboImageTowerHighestWeight.lean": {
    "field-class": 1,
    "pr": "front-C kappa-family (stacked on #11624)",
@@ -9,11 +14,6 @@
    "field-class": 1,
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
-  },
-  "BraidKnotOctonion/JimboImageTower.lean": {
-   "field-class": 1,
-   "pr": "#11624",
-   "reason": "Field-bound upstream: the tower is the image of JimboActionKernel.jimbo and its trace is jimboMarkov, both stated over a field (q inverse, the (1+q^2) normalisation, NotRootOfUnity); level injectivity uses the generic-field kernel theorem jimbo_eq_zero_iff_wtrace_generic."
   },
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
@@ -161,6 +161,21 @@
    "field-class": 1,
    "pr": "#11519",
    "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
+  },
+  "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "non-resonance of c·(a+b+c') and c·(a+b) for c not the image of a rational is a statement about the integer roots of ad in a field: it separates them through K-linear root factors (nonResonant_of_int_roots, FuchsianFormal), which needs K to be a field of characteristic zero"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "same K-associator tower as KZTowerTarget (KZAssociatorExists K over a field K, from RationalAssociator.GroupLikeK); the file adds no division of its own"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"
   },
   "QOU/Confinement/KIndependenceNearOne.lean": {
    "field-class": 1,
