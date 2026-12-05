@@ -30,8 +30,8 @@ field every unit hypothesis below is the old nonvanishing one:
   at the `(4,2)` axial distances `ρ = -2, -3, -4` over any strict ordered comm ring `K` (`1 < q`,
   `1 - q^{-2ρ}` a unit).
 
-The `Real.sqrt` instantiation on `(4,2)` lives behind
-`QOU/Transcendental/MassTheory/HoefsmitOrth42Real.lean`.
+The orthogonal form on `(4,2)` with `b = √|aa′ + 1|` lives in `QOU/Core/HeckeBlockHoefsmitOrth42.lean`,
+over any ordered field with square roots of nonnegatives (`QOU.Core.EuclideanSqrt`).
 -/
 
 set_option autoImplicit false
