@@ -63,6 +63,7 @@ import QOU.Core.ExpLogCut
 import QOU.Core.LogCutAdd
 import QOU.Core.LogCutMulPos
 import QOU.Core.ChainTraceFactorLogCuts
+import QOU.Core.MultiplicityNotExtensiveCuts
 import QOU.Core.FHWExponentWindowAlgebra
 import QOU.Core.IntraOrderingInvarianceConfinement
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
