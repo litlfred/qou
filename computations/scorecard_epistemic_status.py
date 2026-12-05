@@ -123,10 +123,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
-    "colour_fidelity_tower": ("Conditional", COLOUR_FIDELITY, "adopted provisionally",
-                              "derived colour-fidelity tower, adopted provisionally; conditional on the bond premise P "
-                              "and on the provisional measure and vacuum choices; MeV unit is a measured anchor (Q_beta(n), "
-                              "the CAL-2 modulus; owner B-prime 2026-12-01), so only the chart-free ratios test the tower"),
+    # Owner-thread card 2026-12-04 (taken on the standing rule): the bond premise P forces B3/B2 = 2, B4/B2 = 3
+    # (proved); the whole word (2.59, 4.26) and every closed web up to K4 (4.21-4.30) stay far from 3.81, 12.72.
+    "colour_fidelity_tower": ("Unclassified", COLOUR_FIDELITY, "adopted provisionally",
+                              "BACKUP, retired 2026-12-04: the bond premise P forces B3/B2 = 2, B4/B2 = 3 (proved, "
+                              "NuclearBindingConjectures.ColourFidelityBondPremise.ratios); the whole cluster word and "
+                              "every closed web through K4 give B4/B2 4.21-4.30 at K = 6 (AME 12.72); not scored"),
     "hecke_1d_chain": ("Unclassified", MASS_TABLE, "Comprehensive mass/binding table",
                        "diagnostic 1D sorted-chain Q-CLT baseline; no corpus artefact classifies this row"),
     # 2026-12-04 owner (thread "Wire proven and conditional results into compute"): "wire up
@@ -142,10 +144,26 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                             "(ladderShift_isobar_diff); conditional on FermiSpacing and the production binding"),
     # 2026-12-04 (user "Pursue leads"; coordinator: W6 as Conditional): bonds draw one fundamental
     # port of the 6-port density web instead of a strand pair. Reading, not derived. Bean qou-brng.
-    "binding_w6_fundamental_port": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
+    # Owner card 2026-12-04 16:43Z "Retire W6 to a backup": W6 admits K5..K7 against the K4 = 4He
+    # strand-pair saturation (NuclearBindingConjectures.one_port_admits_seven). Shown as a flagged backup.
+    "binding_w6_fundamental_port": ("Unclassified", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
-                                    "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
-                                    "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+                                    "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); "
+                                    "contradicts the K4 strand-pair saturation; not scored"),
+    # Owner card 2026-12-04 16:46Z "Add it as a Conditional row" (KG req:math-sci-discipline#conditional-admission):
+    # production binding with every simplex on the MIN of its vertex caps (per-nucleon 3-port budget).
+    "binding_min_port_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
+                                "class PerNucleonPortBudget",
+                                "conditional on PerNucleonPortBudget (min of vertex caps on every simplex; each nucleon keeps "
+                                "its 3 strand-pair ports; no instance); more faithful to the colour-port count than the "
+                                "geometric mean, same error scale (mean ~44% vs 31%); no fitted parameter"),
+    # 2026-12-05 (user tap "Yes, wire as Conditional", route A): bonds keep the bulk share 1/2 at
+    # every contact, cells keep the production cap (reading R-b). Reading, not derived. Bean qou-h1e0.
+    "binding_contact_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+                               "class BondShareIsContactCount",
+                               "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); "
+                               "flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); "
+                               "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -194,7 +212,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; "
                                   "conditional on WatsonFccThomsonBlobCoulombClass"),
-    "mirror_coulomb": ("Unclassified", MIRROR, "coefficient 1 on λ̄_π is a SELECTION",
+    "mirror_coulomb": ("Unclassified", MIRROR, "cell c = q₀²",
                        "not yet classified"),
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
@@ -326,7 +344,8 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
-    "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
+    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "delta_m_np": ["conj:decay-energy-scale"],
@@ -341,7 +360,6 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
-    "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
