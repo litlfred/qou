@@ -49,4 +49,10 @@ theorem PtsTorsorHyp.existsUnique [PtsTorsorHyp R H X] (S : Type u) [CommRing S]
   haveI := PtsTorsorHyp.torsor (R := R) (H := H) (X := X) S
   IsSolutionTorsor.existsUnique_smul_eq x y
 
+/-- **A proper instance: the trivial torsor.** The functor of points of `Spec H` is a torsor under
+itself, algebra by algebra (left multiplication). -/
+instance ptsTorsorHyp_self :
+    PtsTorsorHyp R H (fun (S : Type u) [CommRing S] [Algebra R S] => Pts R H S) where
+  torsor S := inferInstance
+
 end MathlibExt.TannakianTorsorStatement
