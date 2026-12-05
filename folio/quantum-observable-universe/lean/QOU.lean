@@ -50,6 +50,7 @@ import QOU.EightfoldWay.Sym2AdjointSpinTwo
 import QOU.Core.Basic
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
+import QOU.Core.CutApply
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.HorizontalTranslationGroup
