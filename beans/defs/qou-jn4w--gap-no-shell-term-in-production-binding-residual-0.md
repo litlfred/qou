@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T10:25:31Z
+updated_at: 2026-12-05T11:44:47Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -43,3 +43,5 @@ Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps th
 
 
 2026-12-05 D17 (PR #11809; #11791 merged with D14-D16). Light-band odd-even staggering (pairing thread #11746, 0.84 MeV excess): spherical D12a half-gap eps/2 = 0.59 MeV in A 17-56 vs AME Delta3 even-odd signature 1.24 (N 0.90, Z 1.57): P27 fails low (48 %), 52 % zero gaps (degenerate j; deformation would split). Band fall-off matches (model 2.5x, AME 2.3x; P28 holds). Reading: level spacing supplies ~0.6 MeV with nothing fitted; supports no larger pair bonus. Next candidate: deformed (quadrupole) well for the zero gaps.
+
+2026-12-05 D18 + D19 (issue #11817, PR to follow). D18 deformed well (Lean first: QOU/Nuclear/DeformedShellQuadrupole.lean, sorry-free, class DeformedShellSelectionHypothesis): zero-gap fraction 0.52 -> 0.00, light eps/2 0.59 -> 0.92 MeV (AME 1.24; 52 % of light nuclei at the grid edge, shell-only selection over-deforms); doubly magic stay spherical; rare-earth median beta* 0.35; P29-P31 hold, P32 fails (D15a heavy RMS 9.73 -> 10.08, no derived stiffness). D19 (user: "gaps at N = 50 and 82 need a surface term"): S2n drop G(N) with the strand-pair range lambda_pi/2 (k = 2) is 3.02 / 4.83 MeV at N = 50 / 82 against AME 4.49 / 4.47 (production without shell: -0.76 / -0.28); k = 1 gives none, k = 3 overshoots; so the finite surface in the shell term supplies the gap, no separate surface energy. Fails at N = 20, 28, 126 (126: 8.49 vs 3.63). Conditional on CrossingStrandBondRangeHypothesis, C premise, DeformedShellSelectionHypothesis; nothing wired. Open: derived stiffness, N = 126 overshoot.
