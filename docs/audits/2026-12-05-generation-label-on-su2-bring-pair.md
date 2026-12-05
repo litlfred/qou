@@ -72,3 +72,23 @@ nothing else); `|N_A5(Z3)| = 6`, 3 inverting elements.
 
 No Lean class, no scorecard row, no claim that the corpus generations are these triplets. Any
 wiring needs a compiled Lean class forcing the subgroup first. N5 is untouched.
+
+## Addendum: does a point-stabiliser force the Z3 or V4? (negative, same day)
+
+Test of the natural forcing idea: choose the subgroup as the stabiliser of a canonical point of
+Bring (the pentad or the 4-cycle point), so no choice is made by hand.
+
+* Bring's S5-quotient has signature `(0; 2, 4, 5)` (duality audit, P4; `BringOrbifoldSignatures`),
+  so the only point isotropy orders on Σ₄ are 2, 4, 5 with orbit sizes `120/2, 120/4, 120/5 =
+  60, 30, 24`. **No point has isotropy of order 3, 6 or a Klein four-group.** Order-3 elements
+  act freely (corpus, `EvenLadderMonodromyFixedPoints`), and the order-4 isotropy is cyclic Z4,
+  not V4.
+* So a point-stabiliser can force Z5 (the pentad `(1,ζ,…,ζ⁴)`, normaliser F20), Z4 or Z2, but
+  **never Z3 or V4**.
+* Z5 in the triplet `T₁`: `χ(5-cycle) = (1+√5)/2 = 1 + ζ + ζ⁻¹`, so the eigenvalues are
+  `{1, ζ, ζ⁻¹}`. This is again `1 + {doublet}`, with the doublet swapped by inversion in F20.
+  Same pattern as Z3: a canonical singlet plus a conjugate pair, not three labels.
+
+Verdict: the stabiliser idea does not rescue a three-way label; it reproduces 1 + 2 with Z5 in
+place of Z3. Scope (a): this shows point-stabilisers of Σ₄ do not give it, not that no canonical
+structure can (the stabiliser of a vector in the triplet, or of a Prym class L, is untested).
