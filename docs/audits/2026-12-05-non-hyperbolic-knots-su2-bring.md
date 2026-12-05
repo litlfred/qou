@@ -80,3 +80,35 @@ Reading: the split stated in section 3 is consistent with the independent comput
 
 - **Is the double-cover link T(3,5) ↔ Σ(2,3,5) worth a Lean statement?** It would say that the SU(2) quotient behind the icosahedral bridge is the branched cover of a specific torus knot of genus 4. What it buys: a precise bridge between the Bring genus and the Klein bridge. What it costs: a topological statement that needs Mathlib material the repo lacks (branched covers). Default if nothing is done: the table stays as literature, nothing changes. Recommendation (judgement): do not formalise until a corpus consumer needs it.
 - Nothing here changes any scored number, any named choice, or any proof.
+
+---
+
+# Part II. The hyperbolic knots (owner clarification 2026-12-05 20:22Z: "I meant to say the hyperbolic knots")
+
+**Status of this part:** sections 8 and 9 are PREREGISTRATION, written before the Dehn-filling probe in section 10 was run. Scope (a). Nothing wired.
+
+## 8. Literature and corpus
+
+- **A knot complement in S³ is hyperbolic iff it is neither a torus knot nor a satellite (Thurston).** Hyperbolic knots carry a complete SL(2,ℂ) structure and Mostow rigidity makes the volume a topological invariant. The corpus uses hyperbolic knots only through `Vol(K)/ħ_q²`: figure-eight 4₁ (`2·Cl₂(π/3) = 2.02988`, the muon anchor), the Borromean rings L6a4 (`8G = 7.32772`, the nucleon), and, hand-assigned from a census, 8₁₁ (`8.28632`, ³H), 5₂ (2.82812), 6₂ (4.40083), 6₃ (5.69301) (`bring-embeddable-knots-table-data`, `binding_link_volumes.py`).
+- **The corpus's "on Bring's surface" rule is Seifert genus ≤ 4** (`bring-embeddable-knots`: `Knots_Bring := {K : g(K) ≤ 4}`). That is a condition on a Seifert surface, not an embedding into the curve, and it admits infinitely many hyperbolic knots (all twist knots have genus 1). So "which hyperbolic knots come into the picture" is not answered by the corpus rule alone; it needs a finite structural link to SU(2) or to Bring, which is what the rest of this part looks for.
+- **SU(2) side: exceptional Dehn surgery.** A hyperbolic knot complement can be filled to give a closed manifold that is a quotient of S³ or a Seifert space, i.e. one of the SU(2)-related spaces.
+  - *Figure-eight 4₁* has exactly 10 exceptional slopes: ∞, 0, ±1, ±2, ±3, ±4 (Thurston, lecture notes ch. 4; Martelli–Petronio). In the standard accounts, ±1 gives Σ(2,3,7), ±2 gives a Seifert space over S²(2,4,5), ±3 over S²(3,3,4), 0 a torus bundle, ±4 a graph manifold. **The ±2 filling is Seifert fibred over the same orbifold S²(2,4,5) as the S₅ quotient of Bring's surface.**
+  - *Borromean rings.* Surgery on the Borromean rings with framings (−1,−1,−1) gives the Poincaré homology sphere Σ(2,3,5) = S³/2I (Kirby–Scharlemann 1979, one of the eight faces); (+1,+1,+1) gives its mirror because the link is amphichiral. The Borromean rings are the corpus nucleon word `(σ₀σ₁⁻¹)³`.
+  - *Figure-eight knot character variety.* The SU(2) representations of π₁(4₁) form a 1-parameter real family; the hyperbolic holonomy lives in SL(2,ℂ) (Riley; Culler–Shalen). The corpus's Poincaré-sphere / 2I material is `klein-bring-icosahedral-bridge`.
+- **Bring side.** Bring's surface is itself hyperbolic as a surface (genus 4, Fuchsian group, orbifold S²(2,4,5) after the S₅ quotient). Hyperbolic 3-manifolds attached to it are mapping tori of pseudo-Anosov classes, and hyperbolic knots whose fibre surface has genus 4 are the fibred genus-4 knots. No corpus object uses these.
+
+## 9. Preregistered probe
+
+**Purpose.** Check by exact recognition, not by memory, which closed manifolds the two corpus-relevant hyperbolic links produce under the small fillings, and whether the S²(2,4,5) coincidence is real.
+
+**Computation.** SnapPy to build the filled triangulations, Regina 7.4.1 `StandardTriangulation.recognise` for closed-manifold recognition.
+- F1 (figure-eight): fillings with slope (p,1), p = 0, ±1, ±2, ±3, ±4, ±5. 11 manifolds.
+- F2 (Borromean L6a4): all 8 sign choices (±1,±1,±1) on the three cusps. 8 manifolds.
+
+**Predictions fixed now.**
+- P4. F1: p = ±1 recognised as Seifert with base S²(2,3,7); p = ±2 with base S²(2,4,5); p = ±3 with base S²(3,3,4); p = ±5 hyperbolic (not Seifert).
+- P5. F2: (−1,−1,−1) is Seifert with exceptional fibres (2,3,5) (Poincaré sphere), (+1,+1,+1) the same space up to orientation; the mixed-sign choices are not S³/2I (first homology or fundamental-group order differs).
+- P6. A recognition that returns nothing is reported as unrecognised, not as a negative.
+
+**Trial count.** 11 + 8 = 19 closed manifolds, exact recognition (no floating-point volume used). **Scope of any negative:** (a).
+**Not claimed even if all predictions hold:** that the S²(2,4,5) match explains or derives anything about Bring's S₅ symmetry. It is a coincidence of one Seifert base, recorded as an observation.
