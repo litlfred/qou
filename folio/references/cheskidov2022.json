@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cheskidov2022",
+  "type": "article-journal",
+  "title": "Dyadic models for fluid equations: a survey",
+  "author": [
+    {
+      "family": "Cheskidov",
+      "given": "A."
+    },
+    {
+      "family": "Dai",
+      "given": "M."
+    },
+    {
+      "family": "Friedlander",
+      "given": "S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2209.10203",
+  "note": "arXiv:2209.10203. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (J. Math. Fluid Mech. (inferred from DOI 10.1007/s00021)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1007/s00021-023-00799-3"
+}
