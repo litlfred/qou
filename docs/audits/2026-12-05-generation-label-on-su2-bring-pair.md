@@ -380,3 +380,9 @@ place, which fits the earlier hint that a real structure on the Bring curve woul
 Whether the Bring curve's real structure picks +L or −L is not computed.
 
 Status: conditional/observational; no ruling; no N row closed.
+
+**Addendum 13b (group-scheme framing, from PR 12169, now on main).** Constant C₃ and μ₃ are different over ℚ:
+μ₃ is the twist of the constant group scheme by χ₃, split over ℚ(ω). The constant group is
+`PU (Multiplicative (ZMod 3)) S` in `MathlibExt/ConstantGroupScheme.lean`; the χ₃ twist is a Galois cocycle, the
+setting of `MathlibExt/AffineGroupTorsors.lean` (`ptsCocycleTorsor`, sheaf property a hypothesis). Only functors of
+points are built there, not Hopf algebras. The Lean proof of addendum 13 uses neither file; this is framing only.
