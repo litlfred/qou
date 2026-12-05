@@ -123,3 +123,17 @@ outer automorphism, which exchanges classes 5A and 5B and so the characters 2 an
   surprise. The independent content is Q1 (the action on Z/5 is −1, not trivial) and c = 1.
 - Which odd element: all 60 act the same way on Z/5 and on the rulings; the choice of σ does not
   matter, only its class in S₅/A₅.
+
+### Is there a link to the generation thread's F₃ (Prym 3-torsion) classes?
+
+Computed (exhaustive over (1/N)ℤ⁴, N = 2, 3, 5): the A₅-fixed points of J in the 2-, 3- and
+5-torsion are 1, 1 and 5 (a-part; the b-part is 1 in each). So J[3]^{A₅} = 0: the only A₅-invariant
+torsion is the ℤ/5 used here. Consequences:
+
+- No A₅-equivariant map exists between the ℤ/5 flat twists and the F₃ classes, except zero. The
+  F₃ classes are not A₅-invariant, so they are not Dirac twists in the sense of this probe.
+- What the two objects can share is only the quotient S₅/A₅ = ℤ/2. That the odd element acts by −1
+  on the ℤ/5 classes is computed here. Its action on the F₃ classes is not computed in this probe.
+- So a derived link between k ↦ −k and L ↦ −L would be the statement "both are the nontrivial
+  element of S₅/A₅ acting by −1". That is true for ℤ/5 (computed) and open for F₃. It is a shared
+  symmetry, not an identification of labels, and it does not tie 2/2′ to handedness.
