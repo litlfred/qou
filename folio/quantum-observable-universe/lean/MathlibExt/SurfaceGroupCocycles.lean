@@ -39,9 +39,9 @@ conjugates. The cellular computation of the same 8-dimensional `H¹` on Bring's 
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.QuantumModular.Surface
+namespace QuantumModular.Surface
 
-open QOU.Infra.QuantumModular
+open QuantumModular
 
 /-- The trivial right slash action `f|γ = f`. -/
 def trivialSlash (G : Type*) [Group G] (M : Type*) [AddCommGroup M] : RightSlash G M where
@@ -189,4 +189,4 @@ theorem bring_finite_vs_surface :
   ⟨fun _ _ _ S V h hc hV => Cech.alternating_five_H1_vanishes_over_ℚ S V h hc hV,
     bring_surfaceGroup_H1_finrank⟩
 
-end QOU.Infra.QuantumModular.Surface
+end QuantumModular.Surface

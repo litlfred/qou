@@ -1,0 +1,31 @@
+import { proposition } from "../../schema/builders";
+
+export default proposition({
+  label: "prop:kirillov-ostrik-ade-bring",
+  lean: {
+    ref: "qou:QOU.BringsSurface.KirillovOstrikADE.kirillovOstrik_icosahedral_level",
+    validation: "leanok",
+  },
+  title:
+    "Kirillov–Ostrik algebras at the icosahedral level: $E_8$ at $k = 28$ carries the Fibonacci twist",
+  uses: [
+    "conj:klein-bring-icosahedral-bridge",
+  ],
+  cites: ["kirillov-ostrik2002", "mckay1980graphs", "klein1888"],
+  tags: [
+    "icosahedral",
+    "triangle-2-3-5",
+    "roots-of-unity",
+    "ade",
+    "mckay",
+    "fibonacci",
+    "temperley-lieb",
+  ],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-05",
+      body: "Owner card 2026-12-05 (add a block in the Bring chapter). Lean: QOU/BringsSurface/KirillovOstrikADE.lean (twist test, E6/E8 local weights, Coxeter spectra, McKay, two-label S-positivity to level 120), HeckeTemperleyLieb/KirillovOstrikDEven.lean (D series), QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean (the one archimedean step). The classification itself and the E8 local-module list are cited. Audit: docs/audits/2026-12-04-kirillov-ostrik-ade.md.",
+    },
+  ],
+});

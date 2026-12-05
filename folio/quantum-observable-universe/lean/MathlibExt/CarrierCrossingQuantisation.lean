@@ -154,7 +154,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.Order.Field.Basic
 
-namespace QOU.Mass.CarrierCrossingQuantisation
+namespace CarrierCrossingQuantisation
 
 variable {R : Type*} [Field R] [CharZero R]
 
@@ -336,4 +336,4 @@ theorem positive_b3_forces_above_borromean {c₃ : ℚ}
   rw [bRatio_hopf_pair] at h
   linarith
 
-end QOU.Mass.CarrierCrossingQuantisation
+end CarrierCrossingQuantisation
