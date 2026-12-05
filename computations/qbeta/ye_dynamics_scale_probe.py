@@ -1,8 +1,9 @@
 """Y(E) / U-1 dynamics probe. Preregistered: docs/audits/2026-12-05-yE-dynamics-preregistration.md.
 All arithmetic in mpmath (no float64). No measured data is read."""
 from mpmath import mp, mpf, log, pi, sqrt, nsum, inf, matrix, eig
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
-mp.dps = 50
+set_compute_dps(50)
 q = mpf(Q_50_DIGIT_STR)
 h = q - 1/q
 

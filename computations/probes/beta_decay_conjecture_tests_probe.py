@@ -15,9 +15,10 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
-mp.mp.dps = 50
+set_compute_dps(50)
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 try:

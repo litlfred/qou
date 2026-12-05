@@ -3,7 +3,8 @@ QOU/Core/FiveTwoShapeDilogJet.lean) evaluated in the geometric (complex)
 embedding t = y₀ − 1, against the m!/ρ^{m+1} growth set by the nearest
 branch of log z among the surviving slots. Evidence only."""
 import mpmath as mp
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 y = mp.findroot(lambda y: y**3-3*y**2+2*y-1, mp.mpc(0.34,0.56)); t = y-1
 print('t =', mp.nstr(t,15), ' |t| =', mp.nstr(abs(t),10))
 J = {0:(-2,1,1),1:(5,7,4),2:(3,1,-2),3:(437,577,328),4:(75,85,70),5:(112925,149617,85264),

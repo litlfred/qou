@@ -7,9 +7,10 @@ so H = 1/(4π) exactly and c₂ = Δ_B3/(16π² [2]_q).
 CODATA appears only in the comparison column; it chooses nothing.
 """
 from mpmath import mp, mpf, zeta, polylog, log, pi, findroot
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(50)
 q = mpf(Q_50_DIGIT_STR)   # proton pin (Carl, Nov 28)
 CODATA = mpf("137.035999177")           # comparison only
 

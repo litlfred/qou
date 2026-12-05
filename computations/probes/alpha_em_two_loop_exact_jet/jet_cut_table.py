@@ -18,8 +18,9 @@ Usage:  python3 jet_cut_table.py [q]      (default: the proton pin q₀)
 import sys
 from fractions import Fraction
 from mpmath import mp, mpf, zeta, polylog, log, pi, bernoulli, factorial, findroot
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 Q0 = "1.109978582751380807591669"   # proton pin (Carl, Nov 28); see q_parameter.py
 q = mpf(sys.argv[1]) if len(sys.argv) > 1 else mpf(Q0)
 

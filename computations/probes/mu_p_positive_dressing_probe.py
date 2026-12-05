@@ -17,7 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools/qou-substrate/python"))
 from mpmath import mp, mpf, clsin, pi, findroot, nstr
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 from qou_substrate.constants import MASS_RATIO_P_E_STR, MASS_RATIO_MU_E_STR
 from m_p_substrate_identity_50dps import F_Bor
 

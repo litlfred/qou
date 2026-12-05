@@ -1,6 +1,7 @@
 """Euler-Maclaurin check: log (q;q)_n minus its Li_2/Bernoulli expansion equals 1/2 log N + i pi/4 - pi i/(12N) (= -hbar/24), q = e^{2 pi i/N}, n = alpha N."""
 import mpmath as mp
-mp.mp.dps=40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 def D(N,n,M=4):
     h=2j*mp.pi/N; z=mp.exp(h); x=z**n
     lp=mp.fsum(mp.log(1-z**j) for j in range(1,n+1))

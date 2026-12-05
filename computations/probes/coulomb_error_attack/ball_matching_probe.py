@@ -20,12 +20,13 @@ REPO = HERE.parent.parent.parent
 for rel in ("computations", "computations/substrate", "computations/probes", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / rel))
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
 with contextlib.redirect_stdout(io.StringIO()):
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
 
-mp.mp.dps = 25
+set_compute_dps(25)
 NN = {(a, b, 0) for a in (1, -1) for b in (1, -1)} | {(a, 0, b) for a in (1, -1) for b in (1, -1)} | \
      {(0, a, b) for a in (1, -1) for b in (1, -1)}
 assert len(NN) == 12

@@ -12,6 +12,7 @@ import sys
 
 import sympy as sp
 from mpmath import mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "spin_orbit_from_twist"))
@@ -19,7 +20,7 @@ import spin_orbit_from_twist_probe as T  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 40
+set_compute_dps(40)
 Q0, TAU, K = T.Q0, T.TAU, 2
 
 

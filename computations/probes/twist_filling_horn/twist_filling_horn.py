@@ -16,10 +16,11 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 
 
 def D(z):

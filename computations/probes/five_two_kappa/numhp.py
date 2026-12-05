@@ -1,6 +1,7 @@
 """High-precision <5_2>_N from Ohtsuki (7): N^2 q sum_{i+j<N} q^{-ij}/((q)_i (q)_j^2), ratio to e^{N zeta} N^{3/2} omega."""
 import mpmath as mp, pickle
-mp.mp.dps=60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 Y=mp.findroot(lambda y:(y-1)**3-y, mp.mpc('0.3376','0.5623')); X=1-1/Y
 L2=mp.polylog
 zeta=(L2(2,X*Y)+L2(2,1/(X*Y))+L2(2,Y)-L2(2,1/Y)-L2(2,1/X)-mp.pi**2/6)/(2j*mp.pi)

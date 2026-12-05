@@ -20,11 +20,12 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools/qou-substrate/python"))
 from qou_substrate import constants as C  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 q = mp.mpf(repr(C.Q))
 HBARC = mp.mpf("197.3269804")
 M_PI = mp.mpf("139.57039")
