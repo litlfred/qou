@@ -297,7 +297,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Carl Leitner}
-\date{2026-12-05 (commit \href{https://github.com/litlfred/qou/commit/0a74aa44e98517856f635cf1100528b0cabbb23f}{\texttt{0a74aa44e}})}
+\date{2026-12-05 (commit \href{https://github.com/litlfred/qou/commit/a5432011b9eacc45fd95c8c34f2fbba7f88e1527}{\texttt{a5432011b}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -316,7 +316,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Carl Leitner}\\[0.4em]
-{\large 2026-12-05 (commit \href{https://github.com/litlfred/qou/commit/0a74aa44e98517856f635cf1100528b0cabbb23f}{\texttt{0a74aa44e}})}
+{\large 2026-12-05 (commit \href{https://github.com/litlfred/qou/commit/a5432011b9eacc45fd95c8c34f2fbba7f88e1527}{\texttt{a5432011b}})}
 \end{center}
 
 \vspace{0.8em}
@@ -346,6 +346,30 @@ This work is licensed under a \href{https://creativecommons.org/licenses/by/4.0/
 \section{Scope and epistemic boundary}
 \label{sec:speculative-scope}
 \sectionannot{sec:speculative-scope}
+\phantomsection\label{sec:speculative-purpose}
+\textbf{Purpose of this paper.} This paper does not attempt to prove any of the problems it discusses. The aim of the Quantum Observable Universe programme here is to formalize its own infrastructure. Several of the problems below sit close to that infrastructure, because the mathematical tools QOU needs are the same tools that appear in their standard formulations. This paper records that overlap so that each problem can be restated precisely in QOU language and, where possible, formalized in Lean. No unifying theory of the problems is proposed: the only claim is that the tooling is shared, and a formal statement proved here is a statement about the tools, not about the open problem.
+
+The overlap comes from a small number of sources.
+
+\begin{itemize}
+  \item \textbf{Quantum invariants and the volume conjecture.} The Kashaev invariant and the coloured Jones polynomials of a knot, evaluated at roots of unity, grow at a rate fixed by the hyperbolic volume of the knot complement \cite{kashaev1997, murakami-murakami2001}. QOU evaluates its knot carriers through exactly these invariants, so it needs the same asymptotic expansions, the same quantum dilogarithm, and the same cyclotomic completions \cite{habiro2008}.
+  \item \textbf{Dilogarithms and polylogarithms.} Hyperbolic volumes are values of the Bloch--Wigner dilogarithm, and the higher terms of the asymptotic series bring in polylogarithms \cite{zagier-dilogarithm, lewin1981}. The same functions at algebraic arguments compute special values of Dedekind zeta functions and $L$-functions \cite{zagier1986, bloch2000}.
+  \item \textbf{Zeta functions and Hecke algebras.} QOU is built on Iwahori--Hecke algebras and $q$-series. A Hecke algebra also carries the Bost--Connes system, whose partition function is the Riemann zeta function \cite{bost-connes1995}, and the finite-field zeta functions of curves such as Bring's curve are computed from the same Frobenius data used in QOU. This is why zeta functions and $L$-functions appear throughout the chapters that follow.
+\end{itemize}
+
+Four pieces of infrastructure carry these tools in QOU, and they are the same pieces used to restate each problem.
+
+\begin{itemize}
+  \item \textbf{Divided powers.} Exponential and logarithmic series are written with divided powers $x^{[n]} = x^n / n!$, so that power series that would otherwise need division make sense over a ring where only the divided powers themselves are adjoined. Index continuation beyond the integers (for example the Gamma function) is then a single named step rather than a background assumption.
+  \item \textbf{Located cuts.} A real number enters only as a located cut on $\mathbb{Q}$: a rational interval that can be narrowed on demand, together with a rate. Constants such as volumes, polylogarithm values and zeta values are recorded as cuts with their error, so no empirical or floating-point value enters a formal statement.
+  \item \textbf{A commutative base ring $R$.} Statements are made over a commutative ring $R$ (for example $\mathbb{Z}[q^{\pm 1}]$, a cyclotomic ring, or the Habiro ring) with explicit unit hypotheses, not over a field. Specialisation to $\mathbb{Q}$, to $\mathbb{F}_p$, or to a root of unity is then a ring map, which is how the finite places and the real place are kept apart.
+  \item \textbf{The strangler fig pattern, applied to Lean.} In software development, the strangler fig pattern replaces a legacy system gradually: new code grows around the old one and takes over its functions one at a time, until the old system can be retired. QOU applies the same pattern to its Lean library. New algebraic proofs over $R$ grow around the existing analytic and transcendental proofs and replace them one theorem at a time. The goal is that every result is algebraic except for one named archimedean step, the passage from a located cut or an integer-indexed tower to a real value, so that what remains of each proof is algebra that can be reused across problems. The pattern also serves a constructivist aim. A located cut with an explicit rate and an identity over $R$ both carry their own witnesses, so non-constructive analysis is used only where it is named and is retired wherever a constructive argument is found.
+\end{itemize}
+
+The reasoning behind these choices is given in the main monograph \cite{leitner2026}: see the \href{quantum-observable-universe:rem:commring-constructivist-trust-boundary}{\texttt{[Comm\allowbreak{}Ring R]} constructivist transcription boundary} for working over $R$ and the kernel's trust boundary, and \href{quantum-observable-universe:thm:staged-surreal-lawvere-cuts}{staged surreal Lawvere cuts} for located cuts and their rates.
+
+The chapters that follow use these tools to restate each problem. Where a chapter proves something, it proves a property of the shared algebra; the classical problem itself stays open.
+
 \phantomsection\label{sec:speculative-scope-intro}
 This companion paper isolates the speculative formulations of classical open problems that arise alongside the Quantum Observable Universe (QOU) monograph \cite{leitner2026}. None of the constructions recorded here proves, resolves, or reduces a Millennium Prize problem or the Collatz conjecture. Every algebraic theorem on which the analogies draw remains in the main monograph under a neutral mathematical name; this paper holds the problem-specific dictionaries, conjectural translations, and heuristic surreal-number comparisons so that proved algebra and speculative framing are never conflated.
 
@@ -506,7 +530,7 @@ The statement is the classical Millennium Problem, which remains open. Neither t
 \textbf{Bundling requirement.} The three predicates must be quantified over a single coupled datum $D$: quantifying over $\psi$, $\zeta$, and $\rho$ independently would force the critical-line predicate on $\zeta$ to be constant across all complex functions, contradicting vacuous satisfaction on $\zeta \equiv 1$ and failure at $s = 1/4$ on $\zeta \equiv 0$.
 \end{conjecture}
 
-\phantomsection\label{rem:rh-reeb-spectral-dictionary}\phantomsection\label{rem:rh-surreal-bound}\phantomsection\label{rem:rh-quantum-modular-continuation}\phantomsection\label{rem:rh-mertens-convolution-form}\phantomsection\label{rem:rh-cech-patching}%
+\phantomsection\label{rem:rh-reeb-spectral-dictionary}\phantomsection\label{rem:rh-surreal-bound}\phantomsection\label{rem:rh-char-p-gamma}\phantomsection\label{rem:rh-quantum-modular-continuation}\phantomsection\label{rem:rh-mertens-convolution-form}\phantomsection\label{rem:rh-cech-patching}\phantomsection\label{rem:rh-spectral-dual-dictionary}%
  \clearpage
 \chapter{Birch and Swinnerton-Dyer Framing}
 \label{chap:birch-swinnerton-dyer-framing}
@@ -1914,6 +1938,22 @@ matches a known quantity of quantum geometric Langlands, for example
 an Aganagic--Frenkel--Okounkov or Dimofte--Gaiotto--Gukov partition
 function. No such computation is recorded here.
  \clearpage
+\chapter{Transcendence of the Figure-Eight Volume}
+\label{chap:vol41-transcendence-framing}
+
+\chapterannot{speculative-open-problems/vol41-transcendence-framing}{chap:vol41-transcendence-framing}
+\section{What the pre-Archimedean tower would have to show}
+\label{sec:vol41-transcendence-framing}
+\sectionannot{sec:vol41-transcendence-framing}
+\phantomsection\label{sec:vol41-transcendence-intro}
+Nothing in the Quantum Observable Universe monograph \cite{leitner2026} or in this chapter proves that $\mathrm{Vol}(4_1) =\allowbreak{} 2\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 6\Lambda(\pi/3) =\allowbreak{} \tfrac{3\sqrt{3}}{2}L(2,\chi_{-3}) \approx\allowbreak{} 2.0298832$ is transcendental, or even irrational. Both questions are open. The strongest unconditional result is due to Calegari, Dimitrov and Tang \cite{calegari-dimitrov-tang2024}: $1$, $\pi^2$ and $L(2,\chi_{-3})$ are linearly independent over $\mathbb{Q}$, so $\sqrt3\,\mathrm{Vol}(4_1)$ is irrational. Linear independence over $\mathbb{Q}(\sqrt3)$ would give irrationality of $\mathrm{Vol}(4_1)$ itself.
+
+What the tower does prove is the approach to the volume. The figure-eight complement is two regular ideal tetrahedra, and the Kashaev state sum $\langle 4_1\rangle_N =\allowbreak{} \sum_{k<N}\prod_{j\le k}\vert 1-\allowbreak{}\zeta_N^j\vert ^2$ \cite{kashaev1997} is a sum of squares, one factor per tetrahedron. The limit $(2\pi/N)\log\langle 4_1\rangle_N \to\allowbreak{} \mathrm{Vol}(4_1)$ \cite{andersen-hansen2006} is machine-checked in the corpus, together with an explicit band at every level $N \ge 36$ of width $O(1/N)$. These bands are statements about logarithms of algebraic integers. They are not linear forms, and they carry no arithmetic information about $\mathrm{Vol}(4_1)$.
+
+This chapter separates the two requirements any transcendence argument through the period conjecture must meet, of which the tower proves the first, from the unconditional route through integer linear forms, which the tower does not yet reach.
+
+\phantomsection\label{rem:vol41-weight-two-requirements}\phantomsection\label{rem:vol41-linear-form-gap}\phantomsection\label{rem:vol41-function-field-analogue}\phantomsection\label{rem:vol41-circle-tetrahedron-ladder}\phantomsection\label{rem:vol41-relations-ladder}\phantomsection\label{rem:vol41-horn-and-complex-volume}%
+ \clearpage
 \chapter{Cross-Problem Speculative Tables and Analogies}
 \label{chap:cross-problem-unification}
 
@@ -1952,7 +1992,7 @@ Navier--Stokes ($q$-model) & Fixed enstrophy rate (no $\delta$) & $\asymp \varep
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:qou-obstruction-millennium-specializations}\phantomsection\label{rem:skein-filtration-trichotomy}\section{Primes, continued fractions, and triple symbols}
+\phantomsection\label{rem:qou-obstruction-millennium-specializations}\phantomsection\label{rem:skein-filtration-trichotomy}\phantomsection\label{rem:open-problems-liouville-dichotomies}\section{Primes, continued fractions, and triple symbols}
 \label{sec:primes-continued-fraction-links}
 \sectionannot{sec:primes-continued-fraction-links}
 \begin{conjecture}[{Speculative $q$-deformed Rédei triple symbol from continued-fraction links}]
@@ -2028,6 +2068,13 @@ D.~Aharonov, V.~Jones, and Z.~Landau.
   Polynomial}.
 \newblock {\em Algorithmica}, 55(3):395--421, 2009.
 
+\bibitem{andersen-hansen2006}
+Jørgen~Ellegaard Andersen and Søren~Kold Hansen.
+\newblock {Asymptotics of the quantum invariants for surgeries on the figure 8
+  knot}.
+\newblock {\em Journal of Knot Theory and Its Ramifications}, 15(4):479--548,
+  2006.
+
 \bibitem{arinkin-gaitsgory2015}
 Dima Arinkin and Dennis Gaitsgory.
 \newblock {Singular support of coherent sheaves and the geometric Langlands
@@ -2044,6 +2091,24 @@ Vijay Balasubramanian, Jackson~R. Fliss, Robert~G. Leigh, and Onkar Parrikar.
 \newblock {Multi-Boundary Entanglement in Chern-Simons Theory and Link
   Invariants}.
 \newblock {\em Journal of High Energy Physics}, 2017(04):061, 2017.
+
+\bibitem{bloch2000}
+Spencer~J. Bloch.
+\newblock {\em {Higher Regulators, Algebraic K-Theory, and Zeta Functions of
+  Elliptic Curves}}.
+\newblock Number~11 in CRM Monograph Series. American Mathematical Society,
+  2000.
+
+\bibitem{bost-connes1995}
+Jean-Benoît Bost and Alain Connes.
+\newblock {Hecke algebras, type III factors and phase transitions with
+  spontaneous symmetry breaking in number theory}.
+\newblock {\em Selecta Mathematica (New Series)}, 1(3):411--457, 1995.
+
+\bibitem{calegari-dimitrov-tang2024}
+Frank Calegari, Vesselin Dimitrov, and Yunqing Tang.
+\newblock {The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$}.
+\newblock 2024.
 
 \bibitem{chung-kim-kim-park-yoo2024}
 Hee-Joong Chung, Dohyeong Kim, Minhyong Kim, Jeehoon Park, and Hwajong Yoo.
@@ -2120,6 +2185,12 @@ François Gu{\'{e}}ritaud.
   two-bridge link complements}.
 \newblock {\em Geometry \& Topology}, 10(3):1239--1284, 2006.
 
+\bibitem{habiro2008}
+Kazuo Habiro.
+\newblock {A unified Witten-Reshetikhin-Turaev invariant for integral homology
+  spheres}.
+\newblock {\em Inventiones Mathematicae}, 171(1):1--81, 2008.
+
 \bibitem{jaeger1990}
 F.~Jaeger, D.~L. Vertigan, and D.~J.~A. Welsh.
 \newblock {On the computational complexity of the Jones and Tutte polynomials}.
@@ -2131,6 +2202,11 @@ Arthur Jaffe and Edward Witten.
 \newblock {Quantum Yang–Mills Theory}.
 \newblock In {\em The Millennium Prize Problems}, pages 129--152. Clay
   Mathematics Institute / American Mathematical Society, 2006.
+
+\bibitem{kashaev1997}
+Rinat~M. Kashaev.
+\newblock {The hyperbolic volume of knots from the quantum dilogarithm}.
+\newblock {\em Letters in Mathematical Physics}, 39:269--275, 1997.
 
 \bibitem{kim2020-arith-cs1}
 Minhyong Kim.
@@ -2155,10 +2231,20 @@ Frederick~Carl Leitner.
 \newblock {The Mechanics and Elements of Quantum Observable Universes}.
 \newblock 2026.
 
+\bibitem{lewin1981}
+Leonard Lewin.
+\newblock {\em {Polylogarithms and Associated Functions}}.
+\newblock North Holland, 1981.
+
 \bibitem{milne2013}
 James~S. Milne.
 \newblock {\em {Lectures on {\'{E}}tale Cohomology}}.
 \newblock online notes, 2013.
+
+\bibitem{murakami-murakami2001}
+Hitoshi Murakami and Jun Murakami.
+\newblock {The colored Jones polynomials and the simplicial volume of a knot}.
+\newblock {\em Acta Mathematica}, 186(1):85--104, 2001.
 
 \bibitem{razborovrudich1997}
 A.~A. Razborov and S.~Rudich.
@@ -2191,6 +2277,18 @@ Andr{\'{e}} Weil.
 \newblock {\em {Sur les courbes alg{\'{e}}briques et les vari{\'{e}}t{\'{e}}s
   qui s'en d{\'{e}}duisent}}.
 \newblock Hermann, 1948.
+
+\bibitem{zagier1986}
+Don Zagier.
+\newblock {Hyperbolic Manifolds and Special Values of Dedekind Zeta-Functions}.
+\newblock In {\em Arbeitstagung Bonn 1984}, number 1111 in Lecture Notes in
+  Mathematics, pages 283--299. Springer, 1986.
+
+\bibitem{zagier-dilogarithm}
+Don Zagier.
+\newblock {The dilogarithm function}.
+\newblock In {\em Frontiers in Number Theory, Physics, and Geometry II}, pages
+  3--65. Springer, 2007.
 
 \end{thebibliography}
  
