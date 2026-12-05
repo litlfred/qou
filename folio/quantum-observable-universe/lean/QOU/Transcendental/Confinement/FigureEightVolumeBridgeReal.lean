@@ -8,6 +8,9 @@ import QOU.Transcendental.BraidKnotOctonion.Clausen
 Spells out `vol_eq_VOL_4_1_of_realises` explicitly in terms of `2 * Cl₂(π / 3)` behind
 `QOU/Transcendental/` (`epic qou-dk7p`).
 
+Archimedean step: T3 vol_eq_two_clausen_of_realises (the cited volume of the two regular
+ideal tetrahedra, `Vol = Σ D(zᵢ)` with `D(e^{iπ/3}) = Cl₂(π/3)`; bean `qou-tnz6`).
+
 -- Ref: [thurston1978] Ch. 4
 -- Ref: [milnor1982]
 -/

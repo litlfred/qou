@@ -38,7 +38,7 @@ The point for the RH map: the value of `ζ` at every negative integer exists in 
 and at roots of unity before any archimedean evaluation. Nothing here concerns the critical strip.
 -/
 
-namespace QOU.Infra.NegativePolylog
+namespace NegativePolylog
 
 open PowerSeries
 
@@ -481,4 +481,4 @@ theorem distributionRelation (k : ℕ) : DistributionRelation K k := by
 
 end Distribution
 
-end QOU.Infra.NegativePolylog
+end NegativePolylog
