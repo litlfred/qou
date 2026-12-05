@@ -27,6 +27,11 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 - definitions: analytic 940, algebraic 1851
 - total debt: 8746
 - modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 59
+- modules: 976; already at target (debt 0, ≤ 1 archimedean): 89
+- theorems: algebraic 3397 (of which naming ℝ/ℂ 1854), analytic-proof 224, archimedean 6131
+- definitions: analytic 1527, algebraic 1305
+- total debt: 8833
+- modules naming their archimedean step (`Archimedean step: T1|T2|T3 <decl>`): 77
 
 ## By directory
 
@@ -40,6 +45,7 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `QCalculus` | 59 | 144 | 10 | 372 | 472 |
 | `MassTheory` | 259 | 995 | 28 | 1674 | 2449 |
 | `MassTheory` | 259 | 977 | 28 | 1674 | 2431 |
+| `MassTheory` | 259 | 995 | 28 | 1674 | 2449 |
 | `BraidKnotOctonion` | 176 | 491 | 33 | 1330 | 1684 |
 | `Nuclear` | 126 | 339 | 23 | 792 | 1032 |
 | `MathlibExt` | 118 | 267 | 49 | 751 | 957 |
@@ -217,6 +223,9 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MassTheory/HyperbolicGeodesicZAxis.lean` | 3 (2) | 0 | 22 | 24 |
 | `MathlibExt/BlochWignerLobachevsky.lean` | 3 (2) | 0 | 22 | 24 |
 | `MathlibExt/ManifoldForms.lean` | 12 (0) | 2 | 11 | 24 |
+| `MassTheory/BlochWignerFiveTermInstance.lean` | 1 (1) | 0 | 24 | 24 |
+| `MassTheory/GammaGammaStageLadder.lean` | 10 (6) | 1 | 14 | 24 |
+| `MassTheory/HyperbolicGeodesicZAxis.lean` | 3 (2) | 0 | 22 | 24 |
 | `MathlibExt/ManifoldForms.lean` | 12 (0) | 3 | 10 | 24 |
 | `Nuclear/DLadderRadiusAlgebraicity.lean` | 14 (3) | 1 | 10 | 24 |
 | `BraidKnotOctonion/CechSubdivCover.lean` | 12 (1) | 0 | 12 | 23 |
@@ -444,7 +453,6 @@ archimedean statement. Text heuristic: a row is a candidate to read, not a verdi
 | `MathlibExt/KZHolonomy/LinearODE.lean` | 0 (0) | 0 | 11 | 10 |
 | `Nuclear/FiveTwoBranchPinnedB.lean` | 3 (3) | 0 | 8 | 10 |
 | `Observations/QCltEsseenSharpFourier.lean` | 4 (3) | 1 | 6 | 10 |
-| `QCalculus/ComplexDilogarithmLanden.lean` | 6 (6) | 0 | 5 | 10 |
 | `Realisation/ConjectureCutRealisation.lean` | 8 (4) | 1 | 2 | 10 |
 | `StandardModel/ElectroweakVevFixedPointDecompositionReal.lean` | 0 (0) | 1 | 10 | 10 |
 | `BraidKnotOctonion/CechKummerSurface.lean` | 6 (0) | 0 | 4 | 9 |
