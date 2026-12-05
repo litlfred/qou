@@ -70,6 +70,24 @@ theorem tracial_eq_smul_trace (φ : Matrix n n R →ₗ[R] R)
       tracial_single_offdiag φ hφ (Ne.symm hji), smul_zero]
   · intro h; exact absurd (Finset.mem_univ i) h
 
+/-- **The normaliser is forced.** A tracial linear functional with `φ 1 = 1` on a block of dimension
+`d` is `tr · d⁻¹`: for any `dinv` with `d · dinv = 1`, `φ A = tr A · dinv`. So a unital,
+conjugation-invariant average divides by the integer `d`, and any other normaliser `d'` breaks
+unitality, `φ 1 = d / d' ≠ 1`. -/
+theorem tracial_state_eq [Nonempty n] (φ : Matrix n n R →ₗ[R] R)
+    (hφ : ∀ A B : Matrix n n R, φ (A * B) = φ (B * A)) (h1 : φ 1 = 1)
+    (dinv : R) (hd : (Fintype.card n : R) * dinv = 1) (A : Matrix n n R) :
+    φ A = A.trace * dinv := by
+  obtain ⟨i₀⟩ := ‹Nonempty n›
+  have hA := tracial_eq_smul_trace φ hφ i₀ A
+  have h1' := tracial_eq_smul_trace φ hφ i₀ 1
+  rw [h1, trace_one] at h1'
+  have : φ (single i₀ i₀ 1) = dinv := by
+    calc φ (single i₀ i₀ 1) = φ (single i₀ i₀ 1) * ((Fintype.card n : R) * dinv) := by rw [hd, mul_one]
+      _ = (φ (single i₀ i₀ 1) * (Fintype.card n : R)) * dinv := by ring
+      _ = dinv := by rw [← h1', one_mul]
+  rw [hA, this, mul_comm]
+
 /-- **Existence forces invertibility**: a tracial state (`φ 1 = 1`) on `n × n` matrices over `R`
 exists only if the block dimension `card n` is a unit of `R`. -/
 theorem isUnit_card_of_tracial_state [Nonempty n] (φ : Matrix n n R →ₗ[R] R)
@@ -179,5 +197,59 @@ theorem one_le_primeLocalChart {S P : Type*} [CommRing S] [LinearOrder S] [IsStr
     have ha : 1 ≤ r a := h a (by simp)
     have ht : 1 ≤ (t.map r).prod := ih fun p hp => h p (by simp [hp])
     nlinarith
+
+/-! ### The q-divided-power normaliser (owner card 2026-12-05 01:52Z)
+
+The centre average divides block `J` by the integer `d_J`. Its q-analogue is the q-hook product
+`d_J(q) = [n]_q! [J+1]_q / ([m]_q! [n−m+1]_q!)`, `J = n − 2m`, whose inverse has only
+q-factorial and q-integer denominators. -/
+
+section QNormaliser
+open Finset
+
+
+/-- Unbalanced q-integer `[a]_q = 1 + q + ⋯ + q^{a-1}` over a commutative ring. -/
+def qint' {R : Type*} [CommRing R] (q : R) (a : ℕ) : R := ∑ i ∈ range a, q ^ i
+
+/-- `[m + j]_q − [m]_q = q^m [j]_q`. With `m + j = n − m + 1`, `j = n − 2m + 1`, this turns the
+q-hook product `[n]_q! [n−2m+1]_q / ([m]_q! [n−m+1]_q!)` into the Gaussian difference
+`[n choose m]_q − [n choose m−1]_q` up to `q^m` (given the Gaussian factorial identity), i.e. the
+Kostka–Foulkes polynomial `K_{(n−m,m),1ⁿ}`. -/
+theorem qint_sub_eq {R : Type*} [CommRing R] (q : R) (m j : ℕ) :
+    qint' q (m + j) - qint' q m = q ^ m * qint' q j := by
+  unfold qint'
+  rw [sum_range_add, mul_sum]
+  simp only [pow_add]
+  ring
+
+/-- **The q-normaliser reduces to the block dimension at `q = 1`** (hook formula, cleared):
+`(C(n,m) − C(n,m−1)) · m! · (n−m+1)! = n! · (n+1−2m)`, `m = m'+1`. So `d_J(q)` specialises to
+`d_J = C(n,m) − C(n,m−1)`, the number of two-row paths. -/
+theorem ballot_hook (n m' : ℕ) (h : 2 * (m' + 1) ≤ n + 1) :
+    ((n.choose (m' + 1) : ℤ) - (n.choose m' : ℤ)) * ((m' + 1).factorial * (n - m').factorial) =
+      n.factorial * ((n + 1 - 2 * (m' + 1) : ℕ) : ℤ) := by
+  have hmn : m' + 1 ≤ n := by omega
+  have F1 := Nat.choose_mul_factorial_mul_factorial hmn
+  have F2 := Nat.choose_mul_factorial_mul_factorial (show m' ≤ n by omega)
+  have e1 : (n - m').factorial = (n - m') * (n - (m' + 1)).factorial := by
+    rw [show n - m' = (n - (m' + 1)) + 1 by omega, Nat.factorial_succ]
+  have e2 : (m' + 1).factorial = (m' + 1) * m'.factorial := Nat.factorial_succ _
+  have c1 : ((n - m' : ℕ) : ℤ) = (n : ℤ) - m' := by push_cast [show m' ≤ n by omega]; ring
+  have c2 : ((n + 1 - 2 * (m' + 1) : ℕ) : ℤ) = (n : ℤ) + 1 - 2 * (m' + 1) := by
+    push_cast [show 2 * (m' + 1) ≤ n + 1 from h]; ring
+  have F1' : ((n.choose (m' + 1) : ℤ)) * (m' + 1).factorial * (n - (m' + 1)).factorial = n.factorial := by
+    exact_mod_cast F1
+  have F2' : ((n.choose m' : ℤ)) * m'.factorial * (n - m').factorial = n.factorial := by
+    exact_mod_cast F2
+  have e1' : ((n - m').factorial : ℤ) = ((n - m' : ℕ) : ℤ) * (n - (m' + 1)).factorial := by
+    exact_mod_cast e1
+  have e2' : ((m' + 1).factorial : ℤ) = ((m' : ℤ) + 1) * m'.factorial := by
+    exact_mod_cast e2
+  rw [c2]
+  rw [e1', c1] at F2' ⊢
+  rw [e2'] at F1' ⊢
+  linear_combination ((n : ℤ) - m') * F1' - ((m' : ℤ) + 1) * F2'
+
+end QNormaliser
 
 end QOU.MassTheory.CentreAveragingRing

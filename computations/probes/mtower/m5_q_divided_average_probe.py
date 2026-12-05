@@ -1,8 +1,11 @@
 """M5 (owner 2026-12-05 01:46-01:47Z: "divided powers average", "q divided powers").
 The centre average divides block J by d_J = dim M_J, an integer that is not a divided-power
 denominator. Its q-analogue (q-hook formula; at k = 1, M_J is the two-row TL module (n-m, m),
-J = n - 2m) is the balanced q-ballot number
-    d_J(q) = [n choose m]_q - [n choose m-1]_q = [n]_q! [J+1]_q / ([m]_q! [n-m+1]_q!),
+J = n - 2m) is the q-ballot number (q-hook formula, the generic degree of the Hecke block), here in balanced
+q-integers:
+    d_J(q) = [n]_q! [J+1]_q / ([m]_q! [n-m+1]_q!).
+In unbalanced q-integers the same product is the Gaussian difference [n choose m]_q - [n choose m-1]_q
+up to q^m (Lean: CentreAveragingRing.qint_sub_eq), i.e. the Kostka-Foulkes polynomial K_{(n-m,m),1^n}.
 whose inverse has only q-factorial denominators (q-divided powers). The q-averaged chart, with the
 Cauchy-Schwarz normaliser so that x <= 1 holds by construction:
     x^q = (Sum_J [J+1] t_J)^2 / ( (Sum_J [J+1] d_J(q)) * Sum_J [J+1] t_J^2 / d_J(q) ).

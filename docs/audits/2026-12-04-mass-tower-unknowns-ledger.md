@@ -748,3 +748,31 @@ Near q₀ the q-average is the centre average to 3–4 digits. It inherits the s
 applies to it. Next: (a) k ≥ 2 (q-weighted path counts on the fusion graph of V_k); (b) Lean the
 q-hook identity over a commutative ring so 1/d_J(q) is a ring element after inverting q-factorials;
 (c) a card on whether the q-average should replace E_Z's integer normaliser in production.
+
+### Which normaliser is derived (owner 01:55Z: "need to derive, justify the correct one")
+
+Owner cards 01:52Z ("Yes, after Lean + k≥2") and 01:54Z ("Kostka–Foulkes, clear denominators"),
+then *"Others as backup"* and *"Need to derive justify correct one"*. Before wiring, the derivation:
+
+1. **Within a block the normaliser is forced to be the integer d_J.** The average is unital
+   (E(1) = 1) and conjugation invariant. Lean `CentreAveragingRing.tracial_state_eq`: a tracial
+   functional with φ(1) = 1 on a block of dimension d is φ = tr · d⁻¹. A normaliser d' ≠ d gives
+   φ(1) = d/d' ≠ 1. So the q-normaliser cannot sit inside a unital conjugation-invariant average.
+2. **Across blocks the weights are forced by N13.** N13 (owner 23:36Z) says the centre state is
+   Markov, so block J carries weight [J+1] (the quantum dimension of V_J), and the chart is
+   x = (Σ[J+1] t_J)² / (Σ[J+1] d_J · Σ[J+1] t_J²/d_J).
+3. **Where the q-hook does appear canonically:** the canonical symmetrising trace of the Hecke
+   algebra, τ_H(T_w) = δ_{w,1}, has block weights proportional to the generic degrees D_λ(q), and
+   at k = 1, λ = (n−m, m), D_λ(q) is exactly the q-hook product d_J(q) (balanced). So the q-ballot is
+   a block *weight* of a different trace (the Hecke trace instead of the Markov trace), not a
+   within-block normaliser. Using it would mean changing N13 (Markov → Hecke), a register change.
+   A within-block q-normaliser would instead need a KMS (twisted) state tr(D_J ·)/tr(D_J) on M_J,
+   which is not conjugation invariant (only under units commuting with D_J).
+4. **Divided-power friendliness without a q-normaliser.** `chart_cleared` shows the chart with the
+   integer d_J is N/D over R[1/D] for one element D, so no block dimension has to be inverted on its
+   own.
+
+Result: the derived normaliser is the integer d_J (with Markov weights). The Kostka–Foulkes and
+cable q-hook normalisers are implemented in `computations/qnormaliser.py` as backups
+(`QOU_MTOWER_QNORM=kf|hook`; default `int`), not wired into production. Lean for them: `qint_sub_eq`
+(q-hook = Gaussian difference up to q^m) and `ballot_hook` (d_J(1) = d_J at k = 1).
