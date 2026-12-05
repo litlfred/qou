@@ -54,7 +54,7 @@ set_option autoImplicit false
 
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open CechGerbe
 
@@ -493,4 +493,4 @@ theorem genus4_tangent_spin_sqrt_exists :
         η.ev j j' a b ^ 2 = (pullOneCocycle cover4.obj ρ.r ρ.f tangentCocycle4).ev j j' a b :=
   (genus4_tangent_nthRoot_exists_iff 2).mpr ⟨3, by norm_num⟩
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

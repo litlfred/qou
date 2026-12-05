@@ -16,6 +16,8 @@ The proof takes real parts: `‖exp w‖ = exp(Re w)` and `𝔼[e^{tX}] > 0`, so
 the complex series sum is `log 𝔼[e^{tX}] = cgf t`.
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T2 hasSum_cc_cgf
 -/
 
 namespace QOU.Transcendental.Observations.QCltCumulantSeries

@@ -27,9 +27,9 @@
   `Vol(4₁) = 2 · 3Λ(π/3)`, two regular ideal tetrahedra; `peak_main_eq_vol`:
   the leading term `−(2N/π)·Λ(5π/6)` of `log g_{k*}` is `N·Vol(4₁)/2π`.
 
-  WHAT IS STILL OPEN HERE.  The exact constant `3^{−1/4}` inside the band needs
-  `KashaevFullSum.abs_kashaev_sub_model_le` instantiated at a concrete window
-  `W ≈ N^{0.6}`; that instantiation is not yet in the corpus.
+  THE EXACT CONSTANT.  `3^{−1/4}` is proved in `KashaevConstant.lean`
+  (`tendsto_kashaev_constant`: `⟨4₁⟩_N / (N^{3/2} e^{N·Vol/2π}) → 3^{−1/4}`), by
+  instantiating `KashaevFullSum.abs_kashaev_sub_model_le` at `W = ⌊N^{5/8}⌋`.
 
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 

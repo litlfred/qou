@@ -46,7 +46,7 @@ preconnected set to a discrete group is constant: what turns cochains of the
 continuous-function presheaf into values on the nerve).
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 variable {X : Type} [TopologicalSpace X] {G : Type} [TopologicalSpace G] [CommGroup G]
@@ -362,4 +362,4 @@ noncomputable def cechH2EquivOfEmptyQuad (hE : ∀ x : X, ∃ m : Fin 4, x ∉ U
   (cechH2EquivCofinal (Cov := (· = tetCover U)) (contPresheaf_comm (X := X)) (tetCover U) rfl
     tetCover_cof).trans (h2EquivOfEmptyQuad hU hE)
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

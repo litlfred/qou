@@ -2,6 +2,7 @@ import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 import QOU.Transcendental.QCalculus.LiTwoNegOne
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Complex.Convex
+import QOU.Core.DilogArgumentMaps
 
 /-!
 # `Re Li₂` is continuous **across** the cut `(1,∞)` — Route 36 G11, closed
@@ -79,6 +80,8 @@ six decades, not on a small residual at the finest sample.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T1 `continuousAt_re_cLiTwoExt` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt
@@ -216,9 +219,8 @@ theorem log_one_sub_inv_add_log_neg {w : ℂ} (hw : w ∈ invDomain) :
           exact div_nonpos_of_nonpos_of_nonneg h hns.le
         have h2 : (-w).arg ≤ Real.pi := Complex.arg_le_pi _
         linarith
-  have hprod : ((1 : ℂ) - w⁻¹) * (-w) = 1 - w := by
-    field_simp
-    ring
+  have hprod : ((1 : ℂ) - w⁻¹) * (-w) = 1 - w :=
+    QOU.Core.DilogArgumentMaps.one_sub_inv_mul_neg (mul_inv_cancel₀ hw0)
   rw [← Complex.log_mul hne1 hne2 harg, hprod]
 
 /-! ## The inversion combination and its constancy -/

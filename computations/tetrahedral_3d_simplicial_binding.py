@@ -413,16 +413,21 @@ def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     return ball_to_mpf(_certified(lambda: _form_b_alpha_ball(qf), mp.mp.dps), mp.mp.dps)
 
 
-def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tuple[int, int, int]]:
+def build_fcc_shell_ordering(max_a: int = 430, layers: bool = False) -> list[tuple[int, int, int]]:
     """Deterministic FCC `{x + y + z even}` shell ordering around the tetrahedral hole `(1/2, 1/2, 1/2)`.
 
-    Production (owner, 2026-12-04, "change production to fold by layers"): sites are
-    grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
+    Production (owner card 2026-12-04, "Switch, as a Conditional row"): the RADIAL ordering
+    (Euclidean shells about the hole, closures 4, 16, 28, 44, 68, 80, ...), with shell
+    structure supplied once by the folded-Yukawa shell term (`nuclear_shell_term.py`). The
+    layer fold put shell structure into the placement, so adding the shell term on top of it
+    counted the shell twice (docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md, D13-D14).
+
+    `layers=True` (owner, 2026-12-04 morning, "change production to fold by layers"; superseded
+    the same day): sites are grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
     7, ... about the hole. Their cumulative sizes are 4, 16, 40, 80, 140, 224, the
     oscillator closures (Cook's FCC model). Within a layer, partial layers fill compactly:
     nearest the hole first, then most contacts (F1; owner card 2026-12-04, "Switch to F1").
-    `layers=False` gives the previous radial ordering (Euclidean shells about
-    the hole, closures 4, 16, 28, 44, 68, 80, ...), kept for comparison.
+    The layer fold is kept for comparison.
     Audit: docs/audits/2026-12-04-tetra-fold-magic-shell.md.
     """
     cands: list[tuple[int, int, int, int]] = []
