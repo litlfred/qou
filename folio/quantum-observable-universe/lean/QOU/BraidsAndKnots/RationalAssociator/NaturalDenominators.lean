@@ -179,8 +179,9 @@ theorem natural_of_dvd {n c : ℕ} (hc : 0 < c) (h : c ∣ D n) (L : List (ℤ �
   have e : ((D n : ℤ) • ((c : ℚ)⁻¹ • ofInt L)) = (k : ℤ) • ofInt L := by
     rw [hk, ← Int.cast_smul_eq_zsmul ℚ, ← Int.cast_smul_eq_zsmul ℚ, smul_smul]
     congr 1
-    have : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
-    push_cast; field_simp
+    have hc0 : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
+    push_cast
+    rw [mul_comm (c : ℚ), mul_assoc, mul_inv_cancel₀ hc0, mul_one]
   rw [e]
   exact Subalgebra.smul_mem _ (ofInt_mem_ZForm L) _
 
