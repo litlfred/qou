@@ -22,3 +22,14 @@ The γγ trace bond is about 0.26% at most. A Markov trace ratio alone does not 
 ## Not done
 - ³H (nine strands, two bond sites) is a new compute and was not run.
 - The colour-singlet weight (PR 12113: exactly 0 at z_D) is cited, not recomputed.
+
+## Addendum: what a derived normaliser would need, and the face-port check (same day)
+Scope (a); nothing computed beyond the numbers above except the ratios shown. Inputs: PR 12113 face-port audit (`2026-12-05-port-cap-is-the-valence-budget.md`).
+
+**Does the face-port finding explain the factor 375–650?** No. The port accounting changes the weight on a contact by at most a small integer ratio: edge ports 3 → 6 (R-b), total ports 15 → 18, valence maximum 6. That is a factor of 2–3 at most, and the contact budget already took the factor 1/2 on the edge share. The needed factor is two orders of magnitude larger and has a different origin: it is between a trace ratio that is 1 − O(10⁻³) and a bond energy of order MeV.
+
+**What a derived normaliser α (MeV per unit −ln ρ) must satisfy**, before any number is accepted:
+1. Same α for every bond of every nucleus (extensive: B = α Σ_bonds −ln ρ), with α built only from m_e (CAL-1), q₀ and constants the corpus already derives. No α from B_AME.
+2. A rule that fixes the bond site and the order (ρ = 0.9974 at s = 4, 0.9985 or 1 at s = 5; ep at s = 5 gives no bond). This must come from the γγ rule, not from choosing the row that fits.
+3. α-free test first: the ratio B(³H)/B(²H) = 8.482/2.225 = 3.81 (AME) must come out of the trace ratios alone. The contact budget gives 6.0/1.14 = 5.3, a plain two-bond chain gives 2, and neither is 3.81. This needs the nine-strand ³H trace, which is not run.
+4. Its size: α ≈ 853 MeV (s = 4) is about 1669 m_e; 1431–1479 MeV (s = 5) is about 2800–2900 m_e. A derived α has to land in that range, and a candidate that merely lands there is not evidence.
