@@ -135,8 +135,10 @@ def read_rows(d: str) -> dict[str, dict]:
                 if not line:
                     continue
                 mod, rest = line.split(",", 1)
-                # 4 columns (older scans) or 7 (restbits, ncinherited, typenc).
-                extra = 3 if rest.count(",") >= 6 else 0
+                # 4 columns (older scans), 7 (restbits, ncinherited, typenc)
+                # or 8 (databits, bean qou-b18u).
+                n_commas = rest.count(",")
+                extra = 4 if n_commas >= 7 else 3 if n_commas >= 6 else 0
                 parts = rest.rsplit(",", 3 + extra)
                 name, kind, bits, nc = parts[:4]
                 if name in rows or name.startswith("_private") or AUTO.search(name):
@@ -144,6 +146,8 @@ def read_rows(d: str) -> dict[str, dict]:
                 r = {"module": mod, "kind": kind, "b": int(bits), "nc": nc == "1"}
                 if extra:
                     r.update(rb=int(parts[4]), inh=parts[5] == "1", tnc=parts[6] == "1")
+                if extra == 4:
+                    r["db"] = int(parts[7])
                 rows[name] = r
     return rows
 
@@ -206,6 +210,39 @@ def extended(rows: dict[str, dict]) -> dict:
         "s2_choice_in_proofs_defs": sum(1 for r in s2 if r["kind"] in ("def", "opaque")
                                         and not r["nc"] and not r["tnc"]),
         "s2_choice_in_proofs_thms": sum(1 for r in s2 if r["kind"] == "thm" and not r["tnc"]),
+        **data_walk(rows),
+    }
+
+
+def data_walk(rows: dict[str, dict]) -> dict:
+    """S2p from the scanner's sound data walk (bean qou-b18u, `databits` column).
+
+    `databits` repeats the transitive walk over data positions only: a theorem
+    contributes its statement, and theorem constants (proofs) are never entered.
+    The walk over-reports choice in data (an inline proof, or a def whose type is
+    a Prop, is walked as data), never under-reports it, so a declaration counted
+    here as choice-free in data is choice-free in data.
+
+    * s2p_*: S2 declarations without R or C whose choice is confined to proofs.
+    * s2_choice_in_data_without_real: the rest of that S2 population; this is what
+      qou could still make constructive, as opposed to Mathlib's proof-level floor.
+    * s3_zorn_only_in_proofs_without_real: S3 declarations without R or C where
+      Zorn sits only inside proofs (bean qou-wb99 reads this).
+    """
+    if not rows or "db" not in next(iter(rows.values())):
+        return {}
+    R = rows.values()
+    s2 = [r for r in R if r["b"] & 2 and not r["b"] & (8 | 16 | 32 | 64)]
+    s3 = [r for r in R if r["b"] & 32 and not r["b"] & (8 | 16 | 64)]
+    p = [r for r in s2 if not r["db"] & 2]
+    return {
+        "s2p_defs": sum(1 for r in p if r["kind"] in ("def", "opaque")),
+        "s2p_thms": sum(1 for r in p if r["kind"] == "thm"),
+        "s2p_other": sum(1 for r in p if r["kind"] not in ("def", "opaque", "thm")),
+        "s2_choice_in_data_without_real": len(s2) - len(p),
+        "s3_zorn_only_in_proofs_without_real": sum(1 for r in s3 if not r["db"] & 32),
+        "s3_zorn_only_in_proofs_choice_free_data_without_real":
+            sum(1 for r in s3 if not r["db"] & (2 | 32)),
     }
 
 
