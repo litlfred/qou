@@ -174,4 +174,124 @@ theorem tensorV_cas_quadratic (ρ : UqRep q A) (hEF : ρ.EFrel) :
           ((qp q 1 ^ 2 - 1) * (qp q 1 - qp q (-1))) • rFE
        match_scalars <;> grind)
 
+/-! ### Polynomial lemmas -/
+
+section PolyLemmas
+
+open Polynomial
+
+variable {S : Type*} [CommRing S] {B : Type*} [Ring B] [Algebra S B]
+
+/-- A polynomial in `x` acts on an `x`-eigenvector by its value. -/
+theorem aeval_mul_eigen (x v : B) (a : S) (hv : x * v = a • v) (p : S[X]) :
+    aeval x p * v = eval a p • v := by
+  induction p using Polynomial.induction_on' with
+  | add p r hp hr => rw [map_add, add_mul, hp, hr, eval_add, add_smul]
+  | monomial k c =>
+    have hk : x ^ k * v = a ^ k • v := by
+      induction k with
+      | zero => simp
+      | succ k ih => rw [pow_succ, mul_assoc, hv, mul_smul_comm, ih, smul_smul, pow_succ, mul_comm]
+    rw [aeval_monomial, eval_monomial, mul_assoc, hk, Algebra.smul_def, ← mul_assoc,
+      ← map_mul, ← Algebra.smul_def]
+
+/-- **Two-root vanishing.** If `(x − a)(x − b)` kills `w` and `a − b` is a unit, every polynomial
+vanishing at `a` and `b` kills `w`. -/
+theorem aeval_mul_eq_zero_of_two_roots (x w : B) (a b : S) (hab : IsUnit (a - b))
+    (hw : aeval x ((X - C a) * (X - C b)) * w = 0) (P : S[X]) (ha : P.eval a = 0)
+    (hb : P.eval b = 0) : aeval x P * w = 0 := by
+  have hmon : ((X - C a) * (X - C b)).Monic := (monic_X_sub_C a).mul (monic_X_sub_C b)
+  have hdiv := modByMonic_add_div P hmon
+  have hrem : P %ₘ ((X - C a) * (X - C b)) = 0 := by
+    cases subsingleton_or_nontrivial S with
+    | inl _ => exact Subsingleton.elim _ _
+    | inr _ =>
+    refine eq_zero_of_eval_nodes 2 ![a, b] (fun i j hij => ?_) _ ?_ (fun i => ?_)
+    · fin_cases i <;> fin_cases j
+      · exact absurd rfl hij
+      · exact hab
+      · show IsUnit (b - a); rw [← neg_sub]; exact hab.neg
+      · exact absurd rfl hij
+    · have hQdeg : ((X - C a) * (X - C b)).natDegree = 2 := by
+        rw [(monic_X_sub_C a).natDegree_mul (monic_X_sub_C b), natDegree_X_sub_C, natDegree_X_sub_C]
+      have hQ1 : (X - C a) * (X - C b) ≠ 1 := fun h => by
+        rw [h, natDegree_one] at hQdeg; exact absurd hQdeg (by norm_num)
+      exact hQdeg ▸ natDegree_modByMonic_lt P hmon hQ1
+    · have e := congrArg (eval (![a, b] i)) hdiv
+      fin_cases i
+      · simp only [eval_add, eval_mul, eval_sub, eval_X, eval_C, sub_self, zero_mul, add_zero] at e
+        simpa [ha] using e
+      · simp only [eval_add, eval_mul, eval_sub, eval_X, eval_C, sub_self, mul_zero, zero_mul,
+          add_zero] at e
+        simpa [hb] using e
+  rw [← hdiv, hrem, zero_add, mul_comm, map_mul, mul_assoc, hw, mul_zero]
+
+theorem aeval_mul_comm (x y : B) (h : x * y = y * x) (p : S[X]) :
+    aeval x p * y = y * aeval x p := by
+  induction p using Polynomial.induction_on' with
+  | add p r hp hr => rw [map_add, add_mul, mul_add, hp, hr]
+  | monomial k c =>
+    rw [aeval_monomial, mul_assoc, (Commute.pow_left h k).eq, ← mul_assoc, Algebra.commutes,
+      mul_assoc]
+
+end PolyLemmas
+
+/-! ### The Cartan involution and the weight argument -/
+
+/-- The Cartan involution `E ↔ F`, `K ↔ K⁻¹`. -/
+def UqRep.swap (ρ : UqRep q A) : UqRep q A where
+  E := ρ.F
+  F := ρ.E
+  K := ρ.Ki
+  Ki := ρ.K
+  K_Ki := ρ.Ki_K
+  Ki_K := ρ.K_Ki
+  K_E := by
+    have hxy := qp_one_mul_neg q
+    rw [ρ.F_Ki, smul_smul, qp_two_eq, qp_neg_two_eq,
+      show qp q 1 ^ 2 * qp q (-1) ^ 2 = (1 : R) by rw [← mul_pow, hxy, one_pow], one_smul]
+  K_F := by
+    have hxy := qp_one_mul_neg q
+    rw [ρ.E_Ki, smul_smul, qp_two_eq, qp_neg_two_eq,
+      show qp q (-1) ^ 2 * qp q 1 ^ 2 = (1 : R) by rw [← mul_pow, mul_comm, hxy, one_pow], one_smul]
+
+theorem UqRep.swap_cas (ρ : UqRep q A) (hEF : ρ.EFrel) : ρ.swap.cas = ρ.cas := by
+  have hxy := qp_one_mul_neg q
+  unfold UqRep.EFrel at hEF
+  simp only [hq, smul_sub] at hEF
+  simp only [UqRep.cas, UqRep.swap, hq]
+  linear_combination (norm := skip) (qp q 1 - qp q (-1)) • hEF
+  simp only [smul_sub, smul_smul]
+  match_scalars <;> grind
+
+theorem UqRep.Ki_of_K (ρ : UqRep q A) {v : A} {j : ℤ} (hv : ρ.K * v = qp q j • v) :
+    ρ.Ki * v = qp q (-j) • v := by
+  calc ρ.Ki * v = qp q (-j) • (qp q j • (ρ.Ki * v)) := by
+        rw [smul_smul, ← qp_add, neg_add_cancel, qp_zero, one_smul]
+    _ = qp q (-j) • v := by rw [← mul_smul_comm, ← hv, ← mul_assoc, ρ.Ki_K, one_mul]
+
+/-- **Top-down weight argument.** If `E^k v = 0`, `v` has weight `q^j`, `C v = c v`, and
+`c − q^{j'+1} − q^{−(j'+1)}` is a unit for every `j' ≥ j`, then `v = 0`. -/
+theorem UqRep.kill_top (ρ : UqRep q A) (hEF : ρ.EFrel) (c : R) :
+    ∀ (k : ℕ) (v : A) (j : ℤ),
+      (∀ j' : ℤ, j ≤ j' → IsUnit (c - qp q (j' + 1) - qp q (-(j' + 1)))) →
+      ρ.E ^ k * v = 0 → ρ.K * v = qp q j • v → ρ.cas * v = c • v → v = 0
+  | 0, v, _, _, hk, _, _ => by rwa [pow_zero, one_mul] at hk
+  | k + 1, v, j, hu, hk, hK, hC => by
+    have hw : ρ.E * v = 0 := by
+      refine ρ.kill_top hEF c k (ρ.E * v) (j + 2) (fun j' hj' => hu j' (by omega)) ?_ ?_ ?_
+      · rw [← mul_assoc, ← pow_succ, hk]
+      · rw [← mul_assoc, ρ.K_E, smul_mul_assoc, mul_assoc, hK, mul_smul_comm, smul_smul, ← qp_add,
+          add_comm]
+      · rw [← mul_assoc, ρ.cas_E hEF, mul_assoc, hC, mul_smul_comm]
+    have hKi := ρ.Ki_of_K hK
+    have e : ρ.cas * v = (qp q (j + 1) + qp q (-(j + 1))) • v := by
+      rw [UqRep.cas, add_mul, add_mul, smul_mul_assoc, smul_mul_assoc, smul_mul_assoc, mul_assoc,
+        hw, mul_zero, smul_zero, zero_add, hK, hKi, smul_smul, smul_smul, ← qp_add, ← qp_add,
+        add_smul]
+      congr 2 <;> ring_nf
+    have h0 : (c - qp q (j + 1) - qp q (-(j + 1))) • v = 0 := by
+      rw [sub_smul, sub_smul, ← hC, sub_sub, ← add_smul, ← e, sub_self]
+    exact ((hu j le_rfl).smul_eq_zero).mp h0
+
 end QOU.Nuclear.JimboEveryN
