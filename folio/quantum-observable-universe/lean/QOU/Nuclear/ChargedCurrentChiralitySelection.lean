@@ -48,7 +48,14 @@ and fields (§7c: zero `ℝ`, zero empirical literals, zero `sorry`):
 -- Ref: [leitner2026] beans qou-gtv6, qou-qzvs
 -- Ref: [jimbo1986] A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang-Baxter equation
 -- Ref: [kassel1995] Quantum Groups, Springer GTM 155, §III
+
+**Owner ruling 2026-12-05 (label switch).** `d` and `e⁻` sit on the `K = q` line
+(`QOU.Nuclear.NPSplittingSign.rulingLabel`). The names in this file keep denoting the `(2,1)`
+weight space / line `0`; under the ruling that space is the **neutron** and line `0` is `d`/`e⁻`,
+so the physical `m_n − m_p` is `−ε_flavour(V³) > 0` and `β⁻` is the positive crossing.
 -/
+
+noncomputable section
 
 namespace QOU.QBeta.ChargedCurrentChiralitySelection
 
@@ -339,11 +346,12 @@ theorem f2SignedBareNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
       (epsN q (leftCartanN (bareNegD0 q) (bareNegD1 q) * borromeanV3B q) -
         epsP q (leftCartanP (bareNegD0 q) (bareNegD1 q) * borromeanV3A q)) =
       f2SignedBareNeg q := by
-  unfold epsN epsP
+  simp only [epsN_eq, epsP_eq]
   rw [trace_leftCartanN_V3_nf q (bareNegD0 q) (bareNegD1 q) hq,
     trace_leftCartanP_V3_nf q (bareNegD0 q) (bareNegD1 q) hq]
-  unfold qd2 e0FullOverMe f2SignedBareNeg bareNegD0 bareNegD1
+  unfold e0FullOverMe f2SignedBareNeg bareNegD0 bareNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
   rw [hd, ht]
@@ -369,11 +377,12 @@ theorem f2SignedPairStdNeg_eq (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0)
       (epsN q (leftCartanN (pairStdNegD0 q) (pairStdNegD1 q) * borromeanV3B q) -
         epsP q (leftCartanP (pairStdNegD0 q) (pairStdNegD1 q) * borromeanV3A q)) =
       f2SignedPairStdNeg q := by
-  unfold epsN epsP
+  simp only [epsN_eq, epsP_eq]
   rw [trace_leftCartanN_V3_nf q (pairStdNegD0 q) (pairStdNegD1 q) hq,
     trace_leftCartanP_V3_nf q (pairStdNegD0 q) (pairStdNegD1 q) hq]
-  unfold qd2 e0FullOverMe f2SignedPairStdNeg pairStdNegD0 pairStdNegD1
+  unfold e0FullOverMe f2SignedPairStdNeg pairStdNegD0 pairStdNegD1
     nfBorC1 nfBorCs0 nfBorCs1 nfBorCLplus nfBorCLminus
+  simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   have ht : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
   rw [hd, ht]
@@ -455,7 +464,7 @@ theorem qTraceDiff_adj_connected_eq (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 
     ring
   unfold qTraceDiffV3
   rw [hconnN, trace_QAdjn_borromeanV3_connected q hq h3, trace_QAdjp_borromeanV3 q hq h3]
-  unfold qd2
+  simp only [qd2_eq]
   have hd : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
   rw [hd, h9]
   field_simp [hq, hq2, h3]

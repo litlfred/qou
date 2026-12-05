@@ -40,7 +40,12 @@ Without framing the electron's energy weight vanishes at `q = 1` and the pole or
 Dividing by the writhe to get `V` would be a fit and is not done.
 
 Everything is over a generic field or `ℝ`; `Vol(4₁)` enters only as an arbitrary `V ≠ 0`.
-No measured value enters.
+No measured value enters. The writhe value `3` of the energy reading is also a ring identity
+in the formal derivative, `N'(1)D(1) − N(1)D'(1) = 3·N(1)D(1)`
+(`QOU.MassTheory.ElectronTraceLogDerivative.electron_log_derivative_at_one`).
+
+Archimedean step: T2 rational_chart_leading_coeff (a limit `q → 1` of a rational function
+read on `ℝ`; the other analytic statements are the derivative and limit readings of §2–3).
 -/
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.Polynomial.FieldDivision

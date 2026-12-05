@@ -24,7 +24,7 @@ affine chart, restated in homogeneous coordinates where the chart bookkeeping
    telescoping identity, with no `q ≠ 0` hypotheses.
 -/
 
-namespace QOU.Mass.HomogeneousCoordinates
+namespace HomogeneousCoordinates
 
 section Bring
 variable {R : Type*} [CommRing R]
@@ -203,4 +203,4 @@ theorem qIntHom_twist (q : Rˣ) (n : ℕ) :
 
 end QInt
 
-end QOU.Mass.HomogeneousCoordinates
+end HomogeneousCoordinates

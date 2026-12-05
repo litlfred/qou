@@ -59,5 +59,14 @@
     "negative": "so Route 54's pentagon relation was already inside the alphabets of Routes 41/47/48, all closed under 1-z and 1/z. It does not add rank.",
     "explains": "why the plastic tower kept surfacing through Routes 40-48 -- same orbit, not a coincidence.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route55_saddle_is_plastic_probe.py",
+  "scriptHash": "b9a1dd0bd8c2",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:30:28.648706+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

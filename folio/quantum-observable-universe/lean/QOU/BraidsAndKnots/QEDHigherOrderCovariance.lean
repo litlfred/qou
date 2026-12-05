@@ -84,6 +84,8 @@ photon coupling (bean `qou-qc3d`), nor non-local insertions outside §D.
 -- [barnatan1995] (weight systems from Lie algebras; trivalent vertex ↦ structure constant).
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.QEDHigherOrderCovariance
 
 open Matrix

@@ -22,7 +22,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.Mass.KZHolonomy
 
-open Set Metric MathlibExt
+open Set Metric _root_.MathlibExt
 
 variable {E A : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]

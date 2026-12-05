@@ -31,7 +31,7 @@ Three facts carry the arc's cumulant reading:
   meeting both sides. This is what makes the Möbius coefficients *cumulants* in the standard
   sense — independence kills every mixed cumulant — and it is exactly the additivity the
   Markov trace supplies on a split link. The probe's "additivity residual `4.98e-60`" is an
-  instance, and `QOU.Mass.PairwiseCumulantVanishing` (hard-wired to `Fin 4`, orders 3 and 4)
+  instance, and `PairwiseCumulantVanishing` (hard-wired to `Fin 4`, orders 3 and 4)
   is the special case where every pair is its own block.
 
 Two smaller facts from the same probe, about the seminormal form and the Hecke relation:

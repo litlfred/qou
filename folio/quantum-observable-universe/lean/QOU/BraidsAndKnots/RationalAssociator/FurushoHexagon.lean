@@ -498,7 +498,7 @@ theorem pentagonHexagonLie_of_three_le : ∀ d, 3 ≤ d → PentagonHexagonLie d
     rw [h513, neg_zero]
   · exact hpent
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 /-- **Pentagon implies hexagon**, with the Lie statement discharged: `assocU4_of_pentagon`
 without its `PentagonHexagonLie` hypothesis. -/

@@ -96,7 +96,7 @@ def coulomb_direct_exchange(Z, A, kex):
     if Z < 1:
         return mp.mpf(0)
     e2 = ce.alpha_em_hbar_c_mev_fm()
-    R = ce.nuclear_radius_fm(A)
+    R = ce.nuclear_radius_fm(A, cell="one")
     Z = mp.mpf(Z)
     return (mp.mpf(3) / 5 * Z * Z - kex * Z ** (mp.mpf(4) / 3)) * e2 / R
 
@@ -105,7 +105,7 @@ def coulomb_production_ball(Z, A):
     if Z < 2:
         return mp.mpf(0)
     e2 = ce.alpha_em_hbar_c_mev_fm()
-    R = ce.nuclear_radius_fm(A)
+    R = ce.nuclear_radius_fm(A, cell="one")
     return mp.mpf(3) / 5 * Z * (Z - 1) * e2 / R
 
 

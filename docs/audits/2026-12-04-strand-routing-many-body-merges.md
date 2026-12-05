@@ -91,6 +91,26 @@ Plain statements of the added theorems, with the Mathlib definitions (`sign`, `c
    #(nontrivial cycles) + #(fixed strands), so this is the same merges as item 1, and
    `merges_word_le` states merges(word) ≤ 2L directly.
 
+## Confinement as block structure, and the computation (Lean `QOU/Nuclear/ConfinementBlockDecomposition.lean`)
+
+Owner question (2026-12-04): is the block-matrix structure the Gelfand–Tsetlin (seminormal)
+basis, and can confinement be used as subalgebra structure? Plain statements (any ring):
+
+7. `completeOrthogonalIdempotents_blockIdem`: if nucleon a carries a complete orthogonal family
+   of idempotents e_a (for H₃: p₃, p₂₁, p₁₁₁) and members of different nucleons commute, then
+   the products e₀(c₀)⋯e_{A−1}(c_{A−1}) form a complete orthogonal family.
+8. `eq_sum_blocks`, `commute_blockIdem`: an element commuting with every nucleon's family (the
+   nucleon prefix x is such an element) equals Σ_c E_c x E_c.
+9. `trace_mul_eq_sum_blocks`: for a cyclic functional τ, τ(x K) = Σ_c τ((E_c x E_c)(E_c K E_c)).
+   Only the diagonal blocks of the bond word K enter.
+
+Measured in the current code (GT basis): the nucleon prefix has at most 2·3^(A−1) nonzeros
+per column (54 at A = 4, 162 at A = 5) in blocks of size up to 2002. This is confinement seen
+in coordinates. Building it sparsely takes 1.8 s instead of 13.6 s at A = 4, and 81 s at A = 5.
+Only the first nucleon's blocks are coordinate blocks in the GT basis; the others need the
+nucleon-adapted basis change. Reading 3 uses every level m, and the nucleon blocks match the GT
+levels only at m divisible by 3. So using item 9 for reading 3 needs more than this file.
+
 ## A = 3 check: which q0-passing words route through long cycles
 
 Probe `computations/probes/strand_routing_cycle_type/` reads the 116 words that pass reading 3
@@ -145,11 +165,57 @@ eight-merge bond word of length 6 bonding all three junctions was enumerated wit
 60 commutation classes, all of cycle type (5,4,2), and **all 60 fail reading 3 at q0**
 (`merge-cap-A4-L6-m8-c2.jsonl`). So through length 6 at A = 4, nothing passes above ⌊3A/2⌋ = 6.
 
+**A = 4, length 7 (run 2026-12-04, owner card "Try A = 4 length 7 first").** Same script,
+`7 8 c` and `7 10 c` for c = 1, 2, 3. Eight merges: 394 commutation classes (72 with one support
+component, 322 with two), every one of cycle type (5,4,2), and **all 394 fail reading 3 at q0**
+(`merge-cap-A4-L7-m8-c1.jsonl`, `-c2.jsonl`). Ten merges: no classically admissible word at all,
+as the proved classical bound n − ⌈log₂(n+1)⌉ = 12 − 4 = 8 (#9590) requires. So at A = 4 the
+only count above the pair bound is 8, and through length 7 no word reaches it at q0. 
+
+**A = 5, length ≤ 5 (run 2026-12-04).** Pair bound ⌊15/2⌋ = 7, classical bound 15 − 4 = 11.
+Length 4 has no classically admissible eight-merge word. Length 5: 32 commutation classes with
+eight merges (16 with two support components, cycle type (5,4,2); 16 with three, cycle type
+(4,3,3,2)), and **all 32 fail reading 3 at q0** (`merge-cap-A5-L5-m8-c2.jsonl`, `-c3.jsonl`).
+Ten merges have no classically admissible word at length 5. So at A = 5 through length 5,
+nothing passes above the pair bound.
+
+**A = 5, length 6 (run 2026-12-04, sparse-prefix code #11467).** Eight merges: 362 commutation
+classes (224 two-component, cycle types (5,4,2) and (4,4,2,2); 138 three-component, (4,3,3,2),
+(4,3,2,2,2), (5,3,2,2)). Ten merges: 56 classes ((7,4,2) and (5,4,3,2)). **All 418 fail
+reading 3 at q0.** So at A = 5 through length 6, nothing passes above the pair bound 7.
+
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
+**A = 6, lengths 5 and 6 (run 2026-12-04/05, nucleon-block prefix, PRs 11652 and 11659).** Pair bound
+⌊18/2⌋ = 9. Length 5 has no classically admissible word with 10 merges. Length 6, any number of support
+components: 56 commutation classes with 10 merges, all of cycle type (5,4,3,2), and **all 56 fail
+reading 3 at q0**, with lowest failing level 5, 7 or 8, inside the first three nucleons as the
+locality section below predicts (`merge-cap-A6-L6-m10-c0.jsonl`, on PR 11659). Twelve merges have no
+classically admissible word at length 6.
+
+## Why the long-cycle words fail: the failure is local (probe `strand_routing_locality`)
+
+Every A = 5 word above the pair bound that fails reading 3 at q0 at a level m ≤ 8 (450 words,
+lengths 5 and 6) was cut down to its letters V(s) with s ≤ 6, i.e. the letters inside the first
+three nucleons, and evaluated as an A = 3 bond word.
+
+* 444 of 444 restricted words also fail, and share a failing cell (λ, m) with the A = 5 word.
+  The other 6 A = 5 words fail only above level 8.
+* For the 316 words with no letter V7 (no bond crossing strand 8), the level ≤ 8 characters of the
+  A = 5 word are exactly proportional to those of the restricted A = 3 word (agreement to 12
+  digits), with a positive ratio between 0.0114 and 0.0815. This is the Markov property of the
+  trace: letters on strands ≥ 9 contribute one positive scalar to every low-level character.
+* The 128 words with V7 are not proportional, but their ratios at the failing cells are still
+  positive (0.0131 to 0.128), so the sign of the failure is inherited.
+
+So a long-cycle word above the pair bound fails because its first three nucleons already form a
+failing A = 3 word, and adding nucleons multiplies the low-level characters by a positive factor,
+which cannot fix a sign. Witness: `computations/probes/strand_routing_locality/strand-routing-locality.witness.json`.
+Nothing fitted; AME not read.
+
 ## Next derivation step
 
-Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5,
-or at A = 4 with length ≥ 7 (length 6 done: none). Such a word is necessarily a long-cycle routing (item 2).
+Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5 with
+length ≥ 7, A = 6, or A = 4 with length ≥ 8 (A = 4 lengths 6, 7 and A = 5 length ≤ 6 done: none). Such a word is necessarily a long-cycle routing (item 2).
 If none exists, the bulk cannot reach the W6 budget through classical merges.

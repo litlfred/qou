@@ -24,6 +24,7 @@ members = [
   "crates/qou-mesh",
   "crates/qou-values",
   "crates/qou-modular",
+  "crates/qou-named-inputs",
   "crates/qou-scene",
   "crates/qou-shaders",
   "crates/qou-tower",
