@@ -1,3 +1,5 @@
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
