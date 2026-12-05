@@ -32,24 +32,31 @@ import Mathlib.Data.List.Basic
 
 namespace QOU.ParticleInteractions
 
-/-- Abstract partition carrier (full structure in
-    `Mathlib.Combinatorics.Young.YoungDiagram`).
+/-- **Partition data (named hypothesis class).**  An abstract
+    partition carrier together with the Type-B fold involution
+    (transpose).  These were two bare `axiom`s; they are now the
+    fields of one named class, so every consumer states the
+    assumption in its signature (`[PartitionMVFData]`) and nothing
+    is postulated globally.
 
-    Defined here in this namespace's own naming so that
-    `mass-volume-factorization.lean` and
-    `cpt-orbit-closure-density.lean` can each compile
-    independently of import order.  The two declarations are
-    intended to be definitionally identified once a single
-    `Partition` carrier is established in
-    `cpt-orbit-closure-density.lean` (deduplication tracked as a
-    follow-up: `Mathlib.Combinatorics.Young.YoungDiagram` is the
-    long-term target). -/
+    The concrete carrier is a Young diagram
+    (`Mathlib.Combinatorics.Young.YoungDiagram`, with
+    `YoungDiagram.transpose`), see Fulton 1997 §4 / Macdonald 1995
+    §I.1.  The genuine-partition involutivity of transpose is proved in
+    `cpt-orbit-closure-density.lean`
+    (`partitionTranspose_involutive_of_genuine`).  No instance is
+    declared here; no numbers depend on this file. -/
 -- Ref: [leitner2026] prop:cpt-orbit-closure-density
-axiom PartitionMVF (n : ℕ) : Type
+-- Ref: [fulton1997] Young Tableaux, §4 (conjugate partition)
+class PartitionMVFData where
+  /-- Partition carrier of size `n`. -/
+  PartitionMVF : ℕ → Type
+  /-- The Type-B fold involution on partitions (transpose). -/
+  partitionTransposeMVF : {n : ℕ} → PartitionMVF n → PartitionMVF n
 
-/-- The Type-B fold involution on partitions (transpose). -/
--- Ref: [leitner2026] prop:cpt-orbit-closure-density
-axiom partitionTransposeMVF {n : ℕ} : PartitionMVF n → PartitionMVF n
+open PartitionMVFData
+
+variable [PartitionMVFData]
 
 /-- Equality on the abstract partition carrier is decidable.  Supplied
     classically because `PartitionMVF` is opaque here (the concrete

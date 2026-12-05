@@ -45,6 +45,8 @@ and building them is the expensive part of Gap 5. This file is the part that doe
 need them, isolated so the cost of the part that does is visible.
 
 Archimedean (ℝ, ℂ).
+
+Archimedean step: T2 tendsto_log_div_of_sandwich (an exponential growth rate from a sandwich).
 -/
 
 namespace MathlibExt

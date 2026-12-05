@@ -169,4 +169,12 @@ theorem jonquiereTateRationalCoeff_three_four :
     bernoulli_eq_bernoulli'_of_ne_one (by decide : 3 ≠ 1), bernoulli'_three]
   norm_num [Nat.factorial]
 
+/-- Denominator-free form of the Tate-normalised Jonquière coefficient:
+`n! · (-B_n(x)/n!) = -B_n(x)`. The divided-power basis `τ^{[n]} = τⁿ/n!`
+carries the factorial, so the coefficient of `τ^{[n]}` is the Bernoulli value
+itself and no factorial is inverted before evaluation (bean qou-dk7p). -/
+theorem jonquiereRationalAt_mul_factorial (n : ℕ) (x : ℚ) :
+    jonquiereRationalAt n x * (Nat.factorial n : ℚ) = -((Polynomial.bernoulli n).eval x) :=
+  div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr n.factorial_ne_zero)
+
 end QOU.BraidKnot.JonquiereCyclotomicTateRationality

@@ -106,7 +106,8 @@ case the corpus already trusts.
 -- Ref: [leitner2026] computations/probes/qbeta_5two_saddle_sum_rule_and_provenance_probe.py
 -/
 
-namespace QOU.Archimedean
+namespace BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 open Complex
 
@@ -647,4 +648,4 @@ theorem blochWigner_eq_vol_div_three (shape : ℂ) (vol : ℝ)
   rw [h.vol_eq_three_D]
   ring
 
-end QOU.Archimedean
+end BlochWignerLobachevsky

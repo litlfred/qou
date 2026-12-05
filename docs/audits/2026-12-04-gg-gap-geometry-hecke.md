@@ -183,7 +183,7 @@ At one fixed κ the scalars are ℂ, so a ring map with q ↦ 1 lands in the zer
   transcendental x, and its extension to Frac R.
 - `QOU/Transcendental/MassTheory/KZMonodromyTowerFamily.lean` — `kzFamilyInstance`:
   `KZMonodromyTowerLevel towerR qU εAR χ κ c φ U` for every κ with e^{2πiκ} transcendental (all but
-  countably many κ). `heckeMonodromy_family`: `HeckeMonodromy` with the nontrivial shadow, because
+  countably many κ). `heckeMonodromy_family` (since replaced by the algebraic `towerR_heckeMonodromy`, §4d): `HeckeMonodromy` with the nontrivial shadow, because
   the generators are KZ monodromies.
 
 What it does not do: the shadow is the trivial character at q = 1, not the Picard–Lefschetz
@@ -205,7 +205,7 @@ action of S_{n+1} on (ℚ²)^{⊗(n+1)}.
   - `εP_g_sq`: εP(g_n)² = 1.
   - `εP_g_ne_one`: εP(g_n) ≠ 1, because its trace is z(1) = 1/2 while tr 1 = 1.
   - So each generator's shadow is a transposition, not the trivial character.
-- **Use in the KZ files:** `kzFamilyInstance` and `heckeMonodromy_family` now take any shadow ε
+- **Use in the KZ files:** `kzFamilyInstance` (and `towerR_heckeMonodromy`, §4d) take any shadow ε
   over q ↦ 1, and both εAR and εP qualify.
 - **Not proved:** that the colour-cubic monodromy is this transposition is still the measured
   probe fact. Nothing is wired.
@@ -255,3 +255,25 @@ The model choice "aether shadow = colour-cubic cover" is unchanged (not proved, 
 Literature: Eisenbud, *Commutative Algebra*, Thm. 7.3 (Hensel); Arnold–Gusein-Zade–Varchenko
 Vol. II Ch. 1 (Picard–Lefschetz). The Newton proof is standard; nothing here is new mathematics,
 it is the formal record that the transposition shadow needs only the one cited step.
+
+### 4d. Strangler drain (Dec 5): one archimedean step per KZ module
+
+#11624 and #11675 entered with `Strangler-admit` lines (per-theorem debt +9). These are drained. No statement is weakened, and no sorry or axiom is added.
+- **Algebraic, over a commutative ring** (`HeckeTemperleyLieb/SeparatedLevelRelations`):
+  - `heckeMonodromy_of_heckeImages`: levels acting through χ, generators acting as Hecke images, gives HeckeMonodromy.
+  - `tl_of_heckeImages`: e₀e₁e₀ = e₀ pulls back.
+  - `markov_param_dichotomy_of_heckeImages`: (Q − χz)((Q + Q⁻¹)(Q − χz) − 1) = 0.
+  - `eq_conjHom_of_intertwines`.
+- **Algebraic, Jimbo towers** (`JimboImageTower`, `JimboImageTowerLaurent`; field-bound files that already have exceptions, no new binders):
+  - `gA_quad`, `gA_braid`, `gA_far_comm`.
+  - `tower_heckeMonodromy`: any shadow over q ↦ 1, at any q with q² + 1 ≠ 0. This replaces `heckeMonodromy_kz`.
+  - `towerR_heckeMonodromy`: the ℤ[q, q⁻¹, (q²+1)⁻¹] tower. This replaces `heckeMonodromy_family`, which the audit classed as algebraic.
+  - `φW`, `φW_ψ`, `φW_algebraMap`, `φW_injective`. These replace `kzHeckeC_eq` and `φ_ψ`.
+  - `towerκ_z` is the existing `tower_z`.
+- **KZ modules, each with exactly one archimedean step:**
+  - `KZMonodromyTowerLevel`: `gen_eq_kzHeckeC`. Its HeckeMonodromy corollary is `heckeMonodromy_of_heckeImages` with ρ = kzHeckeC.
+  - `KZMonodromyTowerOfGlobal` (new): `ofGlobal`.
+  - `KZMonodromyTowerInstance`: `kzInstance`. `exists_isKohno` is dropped; the existence is `kz_conj_jimbo_complex`.
+  - `KZForcesConventionD`: `markov_param_eq_D_or_q`, with `tl_rel` folded into the algebraic pull-back.
+  - `KZMonodromyTowerFamily`: `kzFamilyInstance`.
+- Per-theorem debt on this branch is 8120 (baseline 8120, grew 0). `strangler-ratchet-diff --base origin/main` is clean.

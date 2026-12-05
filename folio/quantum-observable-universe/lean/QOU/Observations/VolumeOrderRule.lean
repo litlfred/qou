@@ -10,7 +10,8 @@ volume chart cannot come from them (`prop:vol-through-tau`). The rule tested her
 generation `g ≥ 1` the `g`-th smallest hyperbolic knot volume. This order is a theorem of
 hyperbolic geometry, cited and not proved here: `4₁` is the smallest (Cao–Meyerhoff 2001), and
 `5₂` is the next (Gabai–Haraway–Meyerhoff–Thurston–Yarmola). On the corpus volume chart
-`m_g/m_e = Vol_g/ℏ_q²` this gives, over any ordered field:
+`m_g/m_e = Vol_g/ℏ_q²` this gives, over any strictly ordered commutative ring
+(division is `Ring.inverse`, with `ℏ_q` and `Vol₁` units):
 
 * `ratio_q_free`: `m_τ/m_μ = Vol₂/Vol₁`. It does not depend on `q`, so the rule cannot be tuned
   through `q₀`.
@@ -20,12 +21,11 @@ hyperbolic geometry, cited and not proved here: `4₁` is the smallest (Cao–Me
 The probe gives `Vol(5₂)/Vol(4₁) = 1.39323`. The measured ratio enters only in the probe's
 comparison block. No knot is chosen to match it.
 -/
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic
 
 namespace QOU.Observations.VolumeOrderRule
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The volume-order rule: generation `1` (muon) and `2` (tau) carry the first and second
 hyperbolic knot volumes, which are positive and strictly ordered. -/
@@ -35,24 +35,36 @@ structure Rule (K : Type*) [CommRing K] [LinearOrder K] where
   pos1 : 0 < vol1
   lt12 : vol1 < vol2
 
-/-- The volume chart `m_g/m_e = Vol_g/ℏ²`. -/
-def massMu (R : Rule K) (h : K) : K := R.vol1 / h ^ 2
-def massTau (R : Rule K) (h : K) : K := R.vol2 / h ^ 2
+/-- The volume chart `m_g/m_e = Vol_g/ℏ²` (`ℏ⁻² = Ring.inverse (ℏ²)`). -/
+noncomputable def massMu (R : Rule K) (h : K) : K := R.vol1 * Ring.inverse (h ^ 2)
+noncomputable def massTau (R : Rule K) (h : K) : K := R.vol2 * Ring.inverse (h ^ 2)
 
+omit [IsStrictOrderedRing K] in
 /-- **`m_τ/m_μ = Vol₂/Vol₁`, independent of `ℏ_q`.** -/
-theorem ratio_q_free (R : Rule K) (h : K) (hh : h ≠ 0) :
-    massTau R h / massMu R h = R.vol2 / R.vol1 := by
-  have := R.pos1.ne'
+theorem ratio_q_free (R : Rule K) (h : K) (hh : IsUnit h) :
+    massTau R h * Ring.inverse (massMu R h) = R.vol2 * Ring.inverse R.vol1 := by
   unfold massTau massMu
-  field_simp
+  have hc := Ring.mul_inverse_cancel _ (hh.pow 2)
+  have e : Ring.inverse (Ring.inverse (h ^ 2)) = h ^ 2 :=
+    Ring.inverse_unit (⟨Ring.inverse (h ^ 2), h ^ 2, by rw [mul_comm]; exact hc, hc⟩ : Kˣ)
+  rw [Ring.mul_inverse_rev, e]
+  linear_combination R.vol2 * Ring.inverse R.vol1 * hc
 
-theorem ratio_gt_one (R : Rule K) (h : K) (hh : h ≠ 0) : 1 < massTau R h / massMu R h := by
-  rw [ratio_q_free R h hh, one_lt_div R.pos1]
-  exact R.lt12
+private lemma inv_pos {a : K} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a :=
+  (pos_iff_pos_of_mul_pos ((Ring.mul_inverse_cancel a hu).symm ▸ one_pos :
+    0 < a * Ring.inverse a)).mp ha
 
-theorem ratio_lt (R : Rule K) (h : K) (hh : h ≠ 0) (c : K) (hc : R.vol2 < c * R.vol1) :
-    massTau R h / massMu R h < c := by
-  rw [ratio_q_free R h hh, div_lt_iff₀ R.pos1]
-  exact hc
+theorem ratio_gt_one (R : Rule K) (h : K) (hh : IsUnit h) (hv : IsUnit R.vol1) :
+    1 < massTau R h * Ring.inverse (massMu R h) := by
+  rw [ratio_q_free R h hh, ← Ring.mul_inverse_cancel _ hv]
+  exact mul_lt_mul_of_pos_right R.lt12 (inv_pos R.pos1 hv)
+
+theorem ratio_lt (R : Rule K) (h : K) (hh : IsUnit h) (hv : IsUnit R.vol1) (c : K)
+    (hc : R.vol2 < c * R.vol1) :
+    massTau R h * Ring.inverse (massMu R h) < c := by
+  rw [ratio_q_free R h hh]
+  calc R.vol2 * Ring.inverse R.vol1 < c * R.vol1 * Ring.inverse R.vol1 :=
+        mul_lt_mul_of_pos_right hc (inv_pos R.pos1 hv)
+    _ = c := by rw [mul_assoc, Ring.mul_inverse_cancel _ hv, mul_one]
 
 end QOU.Observations.VolumeOrderRule
