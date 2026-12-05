@@ -17,3 +17,12 @@ Predictions, stated before computing: P1 kernel = H⁰(X, θ⊗E) is 0 for every
 
 The period matrix and theta evaluation. The arXiv PDF could not be downloaded in this container (proxy refuses arxiv.org for curl); only the fetch tool reaches it, and it summarises, so the paper was **not read in full**: the Jacobian isogeny section (§4) and the period data were not visible. Needs either the PDF as an upload in `library/` or permission to compute the period matrix directly from the curve (Riemann-surface numerics, a larger probe).
 Classification: scope (a) negative for S₅-representation twists; the nontrivial-flat-line-bundle question is open and unprobed.
+
+## Period-matrix attempt (same day): reduction, and why it stops
+
+No Riemann-surface package is installable here (`abelfunctions` not found; no sage/magma/pari), and Bring's curve is a complete intersection in P⁴, not a plane curve, so a from-scratch period computation is a multi-day build, not a probe. What can be derived without data:
+
+* H₁(X,ℚ) is 8-dimensional and, as an S₅-module, 2·W with W a 4-dimensional irreducible rational representation (H^{1,0} is the standard representation, per the corpus Lean file). S₅-invariant complex structures on W_ℝ⊗ℝ² correspond to one τ in the upper half plane (Schur: End = M₂(ℝ)), so J is isogenous to E_τ⁴.
+* What is *not* determined without the paper or the lattice: τ itself, and the S₅-invariant integral lattice with a **principal** polarization. The invariant lattice in W is A₄ or its dual (discriminant 5 or 1/5), so the product lattice A₄⊗ℤ² is not principally polarized; the real lattice is a glued one. The fixed-point and theta-divisor test depends on exactly that gluing.
+
+Conclusion: the nontrivial-line-bundle question needs the period data of arXiv 2208.13692 §4 (or Bring-curve period tables elsewhere). The user's card (upload vs compute) is still open; the coordinator chose compute, which this note finds to be a build rather than a probe.
