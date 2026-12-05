@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.ChainTraceFactorReal
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 
 /-!
 # The free-energy reading has no energy spectrum
@@ -65,22 +66,9 @@ theorem wMinus_pos {q : ℝ} (hq : q ≠ 0) : 0 < wMinus q := by
   have := qint3_pos hq
   positivity
 
-/-- **The `(1,1)` factor is negative** for every `q > 0` and every non-positive
-offset. This is the whole obstruction, and it needs no substrate value. -/
-theorem minusFactor_neg {q d : ℝ} (hq : 0 < q) (hd : d ≤ 0) : -q⁻¹ + d < 0 := by
-  have : 0 < q⁻¹ := by positivity
-  linarith
-
 theorem minusSummand_neg {q d : ℝ} (hq : 0 < q) (hd : d ≤ 0) :
     minusSummand q d < 0 :=
   mul_neg_of_pos_of_neg (wMinus_pos hq.ne') (minusFactor_neg hq hd)
-
-/-- Positivity of the `(1,1)` summand would need `d > q⁻¹`, and `q⁻¹ > 0`: the
-required offset is on the other side of ZERO from every non-positive letter. -/
-theorem positivity_would_need_d_gt_inv_q {q d : ℝ} (hq : 0 < q)
-    (hpos : 0 < -q⁻¹ + d) : q⁻¹ < d ∧ 0 < d := by
-  have h1 : q⁻¹ < d := by linarith
-  exact ⟨h1, lt_trans (by positivity) h1⟩
 
 /-- **No real energy.** `exp` is positive; the `(1,1)` factor is not. So the
 block carries no `E_-`, and the Legendre structure `F = U - TS` is absent. -/
