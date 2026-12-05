@@ -206,12 +206,16 @@ theorem flavour_split (q qi : R) (hq : q * qi = 1) (x : FreeAlgebra R (Fin 2)) :
 /-! ### Agreement with `NucleonWeightSpaceTraces` -/
 
 theorem B₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₁ q = A₂ q q⁻¹ := rfl
+    NucleonWeightSpaceTraces.B₁ q = A₂ q q⁻¹ := by
+  simp only [NucleonWeightSpaceTraces.B₁, Ring.inverse_eq_inv']; rfl
 theorem B₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.B₂ q = A₁ q q⁻¹ := rfl
+    NucleonWeightSpaceTraces.B₂ q = A₁ q q⁻¹ := by
+  simp only [NucleonWeightSpaceTraces.B₂, Ring.inverse_eq_inv']; rfl
 theorem A₁_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₁ q = A₁ q q⁻¹ := rfl
+    NucleonWeightSpaceTraces.A₁ q = A₁ q q⁻¹ := by
+  simp only [NucleonWeightSpaceTraces.A₁, Ring.inverse_eq_inv']; rfl
 theorem A₂_eq {K : Type*} [Field K] (q : K) :
-    NucleonWeightSpaceTraces.A₂ q = A₂ q q⁻¹ := rfl
+    NucleonWeightSpaceTraces.A₂ q = A₂ q q⁻¹ := by
+  simp only [NucleonWeightSpaceTraces.A₂, Ring.inverse_eq_inv']; rfl
 
 end QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry

@@ -1,15 +1,15 @@
 {
   "engine": "mpmath (80 dps)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T18:57:37.721737+00:00",
-  "commitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "computedAt": "2026-12-04T18:46:11.780581+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "q0_proton_anchor_80dps_matches_Q_MP_and_95dps",
-      "computed": "7.7371835869339141800537452711683021760592669107032849756987107952944826886127401e-72",
+      "computed": "7.73718358693391418005374527116830217605926691070328497569871e-72",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-65",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-65",
       "source": "qou_substrate.constants (proton anchor q_at(80))"
     },
     {
@@ -22,34 +22,34 @@
     },
     {
       "name": "lean_hecke_power_fission_and_pairwise_bezout_exact",
-      "computed": "1.7921736503491889481392575887159032313106934350026462835132197142683845294648591e-80",
+      "computed": "1.79217365034918894813925758871590323131069343500264628351322e-80",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "CompositeT29ThresholdInstability.hecke_pow_succ_eq_continuant, hecke_pow3_quadratic_and_pow9_fission, heckeCont_harmonic_and_pairwise_bezout"
     },
     {
       "name": "lean_h3_h2_markov_trace_and_hook21_bridge_exact",
-      "computed": "4.2168791772922092897394296205080076030839845529474030200311052100432577163879038e-81",
+      "computed": "4.21687917729220928973942962050800760308398455294740302003111e-81",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "CompositeT29ThresholdInstability.tauD3_sigma1_odd_eq_tauTorusOdd, r21b_odd_trace_eq_diff, heckeCont_binet_odd_even"
     },
     {
       "name": "arm_a_unsubtracted_subadditive_at_q0_and_qcrit_exact",
-      "computed": "4.2168791772922092897394296205080076030839845529474030200311052100432577163879038e-80",
+      "computed": "4.21687917729220928973942962050800760308398455294740302003111e-80",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "CompositeT29ThresholdInstability.continuant_sub_vs_super_crossover, tauTorusOdd_sub_vs_super_crossover, toroidal_resolvent_t29_excess"
     },
     {
       "name": "arm_b_universal_superadditive_identities_and_open_channel_at_q0",
-      "computed": "2.2138615680784098771132005507667039916190918902973865855163302352727103011036495e-80",
+      "computed": "2.21386156807840987711320055076670399161909189029738658551633e-80",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-73",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-73",
       "source": "CompositeT29ThresholdInstability.hook21_t29_strict_superadditive, qIntBal_t29_strict_superadditive, deltaContinuant_t29_strict_superadditive, deltaTauTorus_t29_strict_superadditive"
     },
     {
@@ -57,7 +57,7 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-74",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-74",
       "source": "PDG 3-body Dalitz integral I_Dalitz(0)=1/2 and I_Dalitz((1-delta)/3) ~ (2*pi/(3*sqrt(3)))*delta^2"
     },
     {
@@ -65,16 +65,16 @@
       "computed": "0.0",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-75",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-75",
       "source": "CompositeT29ThresholdInstability.resolvent_stable_below_three_knot_threshold & resolvent_second_sheet_above_threshold"
     }
   ],
   "allPassed": true,
-  "durationMs": 259,
+  "durationMs": 186,
   "computation": "gap3b-t29-composite-decay-threshold",
   "scriptFile": "gap3b_t29_composite_decay_threshold_probe.py",
   "scriptHash": "cf4904f66e7c",
-  "scriptCommitSha": "7692cdf8deeffe09236033935725458b43868f5d",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -84,8 +84,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {

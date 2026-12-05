@@ -100,8 +100,7 @@ theorem householder_norm {nn : E} (hnn : (⟪nn, nn⟫ : ℝ) = 1) (v : E) :
     simp only [Real.norm_eq_abs]
     rw [hcomm, mul_pow, sq_abs, hnn']
     ring
-  have := congrArg Real.sqrt hsq
-  rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at this
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 hsq
 
 /-- **The conformal height-scaling data of the general vertical reflection**
 (`lam ≡ 1`).  Its Fréchet derivative is the Householder linear map (norm-preserving,
