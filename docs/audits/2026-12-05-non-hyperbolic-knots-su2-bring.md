@@ -146,3 +146,32 @@ SnapPy volumes of the closed fillings are meaningless for the non-hyperbolic one
 3. **On Bring.** The corpus rule is Seifert genus ≤ 4, which admits infinitely many hyperbolic knots, so it selects none in particular. The only structural contact found is the S²(2,4,5) base at figure-eight surgery ±2.
 4. **Shell closures.** A different hyperbolic knot would change the volume term, but nothing in the corpus says which knot, and choosing one because its volume fits a shell-closure binding jump is selection against the target. The probe supplies no such selection rule.
 5. **Default.** Nothing here is wired; no named choice changes.
+
+---
+
+# Part III. Can the hand-assigned knots be derived? (owner question 2026-12-05 20:25Z)
+
+**Status:** sections 12 and 13 are PREREGISTRATION, written before the probe in section 14 was run. Scope (a). Nothing wired.
+
+## 12. What the "hand-assigned" knots are, from the corpus
+
+- **Which.** `binding_link_volumes.py` registers the per-atom binding links ²H → Hopf (Vol 0) or 6₂ (Vol 4.40083), ³H → 8₁₁ (Vol 8.28632), ³He → L6a4 = Borromean (Vol 7.32772). `conj:canonical-knot-id-sdp` says a joint confinement SDP "uniquely selects" 6₂, 8₁₁ and L6a4 with residuals within 0.5 % of AME, and also says *"historical volume matching originally proposed these assignments"*.
+- **Why they are not derived.** A selection whose figure of merit is the residual against measured binding is selection against the target (the no-fitting directive). The owner ruling of 2026-09-08 (`qou-ales`) says every canonical braid word is to be selected by γγ pair production plus the confinement SDP at q₀, never by census, and the 2026-11-15 ruling (decision A) extends the γγ rule to the nuclear bond letters. `2026-06-13-difference-knot-nonhyperbolic-retraction` adds that the *difference link* `W_atom·W_free⁻¹` is split or Seifert, so a volume read off it was SnapPy noise.
+- **What is already derived.** The nucleon word `V³ = (σ₀σ₁⁻¹)³` (Borromean rings, Vol 8G) is γγ-derived, and L6a4 *is* the Borromean link, so the ³He assignment is the nucleon itself, not an independent assignment. The γγ deuteron probe (`computations/probes/gg_deuteron_bond/results.md`) finds that the only bond admitted by reading 3 is `V³`, that the γγ proton and neutron are the same word, and that the bond gives a deuteron binding of 0.0063 MeV (−99.7 % against AME). So the derived route supplies **a word per nucleus, not a knot chosen to fit**, and it presently fails the deuteron number.
+- **Therefore** 6₂ (²H) and 8₁₁ (³H) have no derivation anywhere in the corpus; the L6a4 for ³He is the nucleon word, derived. The question "can 6₂ and 8₁₁ be derived" reduces to "do the γγ-selected closures for A = 2, 3 contain them".
+
+## 13. Preregistered probe
+
+**Question.** What link is the closure of the γγ-selected nuclear word for ²H and for ³H/³He, and is 6₂, 8₁₁ or any non-Borromean prime piece of it hyperbolic with volume 4.40083 or 8.28632?
+
+**Words (fixed now, all from the committed γγ probes).** Nucleon `V³ = (σᵢσᵢ₊₁⁻¹)³` on three strands, p and n identical. ²H, six strands: free word `V³(strands 1–3) · V³(4–6)`, atom word = free · bond with bond `V(1)³` (σ₂σ₃⁻¹)³ or `V(2)³` (σ₃σ₄⁻¹)³ (probe indices shifted by one for SnapPy's 1-based strands). ³H and ³He, nine strands: three nucleons, bonds `V(1)³` between nucleons 1,2 and the same bond type between nucleons 2,3 (σ₅σ₆⁻¹)³; both nuclei carry the same word because p and n coincide.
+
+**Computation.** SnapPy and spherogram: number of components, split decomposition and prime decomposition of the closure, identification and volume (25 retriangulations) of each hyperbolic prime piece; 4 words in all (free ²H, atom ²H with each bond, atom ³H/³He).
+
+**Predictions fixed now.**
+- P7. Every γγ closure has at least 6 components for ²H and 9 for ³H (each V³ is a pure braid and the bond V³ is pure, so no components merge). A 1-component knot such as 6₂ or 8₁₁ therefore cannot be the closure itself.
+- P8. No prime piece of any of these closures has volume within 1e-6 of 4.40083 (6₂) or 8.28632 (8₁₁). Pieces that are hyperbolic are reported with name and volume.
+- P9. The ²H and ³H/³He words are the same for ³H and ³He (p and n coincide), so the derived route cannot reproduce the old ³H ≠ ³He assignment.
+
+**Trial count.** 4 braid words; 25 retriangulations per hyperbolic piece. **Scope of any negative:** (a), these words only; no other γγ word is claimed excluded.
+**Not allowed:** adjusting the words, adding bonds or choosing letters to land on 6₂ or 8₁₁.
