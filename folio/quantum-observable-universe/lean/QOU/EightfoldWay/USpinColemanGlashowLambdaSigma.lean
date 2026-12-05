@@ -51,6 +51,8 @@ identity holding for arbitrary `(q_u, q_d, q_s)` with `q_d = q_s` is proved in
 -- Ref: [gellmann1962] Gell-Mann, Phys. Rev. 125 (1962) 1067.
 -/
 
+noncomputable section
+
 namespace QOU.Eightfold.USpinColemanGlashowLambdaSigma
 
 open Matrix

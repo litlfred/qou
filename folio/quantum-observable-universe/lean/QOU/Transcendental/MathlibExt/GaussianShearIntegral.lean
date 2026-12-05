@@ -54,7 +54,7 @@ import Mathlib.MeasureTheory.Integral.Pi
 Two-dimensional sheared Gaussian integral identity.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 open Complex Real MeasureTheory
 
@@ -144,4 +144,4 @@ theorem integral_vdv_step4 (n : ℕ) {A : ℂ} (hA : 0 < A.re) :
   simp_rw [hinner]
   rw [integral_mul_const, integral_cexp_neg_pi_mul_div_two hA, mul_comm]
 
-end QOU.MathlibExt
+end MathlibExt

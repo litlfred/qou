@@ -27,7 +27,7 @@ pushing it off supplies a braiding past the *other* leg as well, and after the c
 second braiding is a crossing of `W` with the original object.  Two such pushes — one for each of a
 pair of dual legs — produce `β ≫ β`, which is precisely the discrepancy that obstructs monoidality
 of the Drinfeld isomorphism and that a ribbon twist cancels.  See
-`QOU.MathlibExt.PivotalCategory` for that argument.
+`MathlibExt.PivotalCategory` for that argument.
 
 ## Naming
 

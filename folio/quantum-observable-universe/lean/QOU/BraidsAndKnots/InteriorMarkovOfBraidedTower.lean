@@ -45,10 +45,12 @@ trace the corpus computes with — the Ocneanu trace of `H_n(q)` with `z = q³/(
 constructed and proved unique in `SchurWeyl/MarkovTraceInstance.lean` /
 `MarkovTraceUnique.lean` (`ocneanuMarkovTrace`, `markovTrace_unique`), but as a
 `HeckeCoset.MarkovTraceFamily`, a *different* abstraction from the `OcneanuTrace.MarkovTrace`
-this file and the `qou-301d` chain consume; nothing in the tree yet packages that family as
-an `OcneanuTrace.MarkovTrace` on the presented tower (PR #7258's correction of `qou-301d`;
-bean `qou-0fmb`). The only `OcneanuTrace.MarkovTrace` on the presented tower in the tree,
-`heckeTowerMarkovTrace`, factors through the rank-2 quotient and is not faithful. So: the
+this file and the `qou-301d` chain consume. On the **colimit** the packaging exists
+(`heckeColimitMarkovTrace`, `HeckeColimitFamilyTrace`); on the **presented** tower nothing
+yet packages that family as an `OcneanuTrace.MarkovTrace` (PR #7258's correction of
+`qou-301d`; bean `qou-0fmb`). The only `OcneanuTrace.MarkovTrace` on the presented tower in
+the tree, `heckeTowerMarkovTrace`, factors through the rank-2 quotient and is not faithful
+(`HeckeTowerNotFaithful.not_isFaithful_heckeTowerMarkovTrace`). So: the
 bond product holds for the production trace **once that bridge is built**, and the bridge is
 a packaging statement, not new mathematics. This file removes the bespoke hypothesis
 `qou-gr3t` carried; what is left is the one packaging gap the corpus already names. The

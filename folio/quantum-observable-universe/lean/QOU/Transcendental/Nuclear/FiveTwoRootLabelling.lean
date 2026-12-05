@@ -78,7 +78,7 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
 
-open Set Filter Topology QOU.MathlibExt
+open Set Filter Topology _root_.MathlibExt
 
 /-! ### 1. The root in `(0,1)`, as a function -/
 

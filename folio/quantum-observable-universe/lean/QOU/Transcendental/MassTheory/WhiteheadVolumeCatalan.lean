@@ -46,6 +46,7 @@ volume `8·Λ(π/4) = 4·G` (Lobachevsky–Catalan identity, `lobachevsky` /
 -/
 
 namespace QOU.Archimedean.WhiteheadVolume
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Real
 

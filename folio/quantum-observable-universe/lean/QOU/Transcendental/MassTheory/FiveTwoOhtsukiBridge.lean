@@ -8,6 +8,7 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import QOU.Transcendental.MassTheory.BlochWignerSymmetry
 import QOU.Transcendental.MathlibExt.ExponentialGrowthRate
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
+import QOU.Core.FiveTwoFormalGaussian
 
 /-!
 # QOU.Archimedean.FiveTwoOhtsukiBridge — shrinking the `5₂` volume-conjecture axiom
@@ -166,8 +167,10 @@ Archimedean (ℝ, ℂ).
 -/
 
 namespace QOU.Archimedean.FiveTwoOhtsukiBridge
+open _root_.BlochWignerLobachevsky
 
-open Complex QOU.Archimedean
+open Complex QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
+open _root_.BlochWignerLobachevsky
 
 /-! ## The shape, and the three non-vanishing facts the cubic already gives
 
@@ -334,6 +337,32 @@ theorem kappaOne_numerator_identity (y : ℂ)
       = (1650 * y ^ 2 - 3498 * y + 2197) * (2 * y + 1) ^ 3 := by
   linear_combination (-4 * (3300 * y ^ 2 + 7854 * y + 13337)) * h
 
+/-! ### `ω` and `κ₁` are formal-Gaussian data, derived
+
+`QOU.Core.FiveTwoFormalGaussian` does the algebraic half of Ohtsuki's saddle-point
+analysis of his formula (7): the saddle equations are the cubic, the Hessian
+determinant is `−(2y + 1)`, and the Gaussian prefactor and two-loop coefficient are
+rational in `y`. The two theorems below identify them with the constants of this
+file, so `ω²` and `κ₁` are no longer transcriptions. What remains assumed in
+`OhtsukiAsymptotic` is only the analytic half: that the sum is asymptotic to its
+formal Gaussian expansion at this saddle (Poisson summation plus steepest descent). -/
+
+/-- `ω²` is `√−1` times the formal Gaussian prefactor `−1/(det H·(1−x)(1−y)²)`. -/
+theorem ohtsukiOmegaSq_eq_gaussPrefactor {y : ℂ} (h : IsOhtsukiShape y) :
+    ohtsukiOmegaSq y = Complex.I * (-1 / (QOU.Core.FiveTwoFormalGaussian.hessDet
+      (QOU.Core.FiveTwoFormalGaussian.saddleX y) y
+      * (1 - QOU.Core.FiveTwoFormalGaussian.saddleX y) * (1 - y) ^ 2)) := by
+  rw [QOU.Core.FiveTwoFormalGaussian.gaussPrefactor_eq h.1, ohtsukiOmegaSq]
+  ring
+
+/-- Ohtsuki's printed `κ₁` is the two-loop coefficient plus `9/8`. -/
+theorem kappaOne_eq_twoLoop {y : ℂ} (h : IsOhtsukiShape y) :
+    (1650 * y ^ 2 - 3498 * y + 2197) / 12696 + 1
+      = QOU.Core.FiveTwoFormalGaussian.twoLoop
+          (QOU.Core.FiveTwoFormalGaussian.saddleX y) y + 9 / 8 := by
+  rw [QOU.Core.FiveTwoFormalGaussian.twoLoop_add_eq_kappa1 h.1,
+    (QOU.Core.FiveTwoFormalGaussian.kappa1_eq_ohtsuki h.1).2]
+
 /-! ## (B) — the identity that carries the volume
 
 This is the piece worth proving. It says a five-term dilogarithm combination at
@@ -404,13 +433,15 @@ theorem xOf_eq_one_div_sq {y : ℂ} (hy : y ≠ 0) (hy1 : y ≠ 1)
 /-- `1 − 1/x₀ = 1/w`, and — a small surprise — **the cubic is not needed**.
 
 `x₀ = 1 − 1/y` is the order-3 Möbius map, so `1 − 1/x₀` is that map applied
-twice, which the 3-cycle already evaluates: it is `one_sub_inv_mobius` in
-`BlochWignerSymmetry.lean`, proved there for every `y ∉ {0,1}`. An earlier draft
+twice, which the 3-cycle already evaluates: it is `one_sub_inverse_mobius` in
+`QOU.Core.IdealTetrahedronShapeCycle`, proved there for every admissible `y`. An earlier draft
 routed this through `w³ = w − 1` and needed the root; that was strictly more
 than the fact costs. -/
 theorem one_sub_one_div_xOf {y : ℂ} (hy : y ≠ 0) (hy1 : y ≠ 1) :
-    1 - 1 / xOf y = 1 / (1 - y) :=
-  one_sub_inv_mobius y hy hy1
+    1 - 1 / xOf y = 1 / (1 - y) := by
+  simpa only [xOf, Ring.inverse_eq_inv', one_div] using
+    QOU.Core.IdealTetrahedronShapeCycle.one_sub_inverse_mobius (isUnit_iff_ne_zero.2 hy)
+      (isUnit_iff_ne_zero.2 (sub_ne_zero.2 (Ne.symm hy1)))
 
 /-! ### `Re(1 − y₀) > 0` — the one place a *root* is analysed, not the cubic
 
@@ -956,7 +987,7 @@ because it shows the volume-conjecture *conclusion* follows from the asymptotic
 and `⟨5₂⟩_N ≠ 0` — are the two theorems above rather than assumptions.
 
 The content is entirely generic, and lives in
-`QOU.MathlibExt.tendsto_log_norm_div_of_tendsto_one`: *a sub-exponential factor
+`MathlibExt.tendsto_log_norm_div_of_tendsto_one`: *a sub-exponential factor
 cannot change an exponential growth rate*. Nothing here is about `5₂`, which is
 why it is stated once for every knot with such an expansion rather than per
 knot. -/
@@ -965,7 +996,7 @@ theorem growth_rate_eq_two_pi_re_zeta
     Filter.Tendsto
       (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖kashaev N‖)
       Filter.atTop (nhds (2 * Real.pi * ζ.re)) := by
-  have hgr := QOU.MathlibExt.tendsto_log_norm_div_of_tendsto_one
+  have hgr := MathlibExt.tendsto_log_norm_div_of_tendsto_one
     (omega_ne_zero kashaev y ζ ω) (3 / 2 : ℝ)
     (kashaev_eventually_ne_zero kashaev y ζ ω) h.ratio_tendsto_one
   have := hgr.const_mul (2 * Real.pi)
