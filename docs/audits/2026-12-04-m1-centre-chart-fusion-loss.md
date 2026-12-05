@@ -162,6 +162,14 @@ Caveats: (i) these are F9c's disjoint-nucleon words, not production's shared-str
 coupler choice in F9c's register, although the Borromean link is the census carrier of ³He (L6a4); (iii) ⁴He (B4-Com, 12
 strands) is reachable only at k = 1.
 
+**k = 3 at 9 strands** with the sparse path builder of #11366 stayed under 6.3 GB but did not finish in 37 CPU-minutes
+(k = 2 took 200 s), so the direct route stops at K = 2. The block route needs no 9-strand space. The split word is
+Y₁ ⊗ Y₂ ⊗ Y₃, and the coupler is a pure braid of the three cables. Naturality of the braiding then gives
+t_J(split + coupler) = Σ_{J₁,J₂,J₃} Π_i t_{J_i}(Y_i) · T_J(β; J₁, J₂, J₃), where t_{J_i} are the 3-strand nucleon channel
+traces (cheap, any k) and T_J is the channel-J multiplicity trace of the three-strand braid β coloured J₁, J₂, J₃. That
+needs a mixed-colour 3-strand engine (M3's q-6j engine, PR #11620, is uniform-colour) and the nucleon blocks of PR #11652.
+This is the next build.
+
 **⁴He, F9c's four-body Brunnian `B4-Com` (commutator of commutators), k = 1** (`m1_brunnian_centre_probe.4He.K1.out.txt`):
 centre x(split) 0.2338, x(+coupler) 0.2755, so u₄ = −0.0372 (herm −0.00036). It anti-binds in both charts. So the
 three-body Borromean letter binds and this four-body letter does not, at the colours reached.
