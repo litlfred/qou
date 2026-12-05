@@ -35,6 +35,7 @@ export default chapter({
         "categorical-braiding-intro",
         "braid-action-tensor",
         "braid-action-tensor-proof",
+        "braid-relations-as-structure-laws",
         "why-b3",
         "categorical-boson-fermion",
         "symmetric-quotient-colour",
