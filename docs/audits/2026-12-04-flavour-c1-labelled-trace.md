@@ -159,6 +159,26 @@ data here.
   owner's card). Proposed wording if wanted: "C1 holds for the Cartan-refined labelled trace;
   the unrefined labelled trace is flavour-blind."
 
+## 8. Four, six or eight observables (owner questions, Dec 4 2026, 23:43–23:44Z)
+
+Lean: `QOU/Nuclear/NucleonPositionSplit.lean` (CommRing, no sorry or axiom).
+
+* **4 weight sectors** (uuu, uud, udd, ddd) are traces, so they see only the two `H₃` blocks:
+  two independent numbers per word, and p, n are equal.
+* **6 position-resolved nucleon states** (uud, udu, duu | udd, dud, ddu: the flavour of the odd
+  quark × its position) are the diagonal entries of `V³` in the tensor basis. They are torus-invariant,
+  not `H₃`-invariant, and they **do** separate p from n position by position:
+  `q⁶(n − p) = (q² − 1)⁴·(1, −(q⁴ + 1), q⁴)` for the odd quark at positions 1, 2, 3, summing to
+  zero (`posDiff₁..₃`, `posDiff_sum_zero`). The sum-to-zero is exactly why the sector traces are
+  flavour-blind. They add 2 new independent numbers on `V³`.
+* **8 basis states** add uuu and ddd (Δ⁺⁺, Δ⁻), on which every γγ word acts by `1`
+  (`deltaSector_V_pow`): nothing new on γγ words.
+* The bar involution `q ↔ q⁻¹` reverses positions (uud ↔ duu, udd ↔ ddu; udu and dud fixed).
+
+Diagonal entries at the proton pin are basis-dependent observables. Whether a physical observable
+reads them (for example a position-dependent charge insertion such as the corpus `Q12`/`Q23`
+matter term) is a modelling choice. It is not adopted here.
+
 ## 9. Applied: sector mass beside the mass identity (owner card, 2026-12-04 23:43:03Z)
 
 Owner tap *"Add sector mass beside it"* (card cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk).
