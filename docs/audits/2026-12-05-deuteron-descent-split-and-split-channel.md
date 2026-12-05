@@ -105,16 +105,17 @@ weights but the split channel that `Φ` fails to remove.
 The connected cumulant of `Φ` is not a fix either: `Φ(W_atom) − Φ(W_p)Φ(W_n) = −0.0975`, that is −0.050 MeV.
 It is recorded as a negative and not proposed.
 
-**Cross-isotope** (same probe, `--all`; the A = 3 master values reproduce the committed caches
-`S(T) = −0.627911826`, `S(³He) = −0.787079585`):
+**Cross-isotope** (same probe, `--all`; the master values reproduce the committed caches
+`S(T) = −0.627911826`, `S(³He) = −0.787079585`, `S(⁴He) = −1.922795143`):
 
 | isotope | `tr` free / product | `Φ` free / product | `tr` atom / free | `Φ` atom / free |
 |---|---|---|---|---|
 | D | 1 | 0.17653 | 0.508230 | 4.78709 |
 | T | 1 | −2.11280 | 0.205136 | 0.629039 |
 | ³He | 1 | −2.21830 | 0.311386 | 0.673505 |
+| ⁴He | 1 | −2.08899 | 0.125684 | 2.32621 |
 
-For `Φ` the free-nucleon factor even changes sign at A = 3. The Markov trace stays exactly multiplicative.
+For `Φ` the free-nucleon factor changes sign from A = 3 on. The Markov trace stays exactly multiplicative.
 
 **Production is not affected.** The scorecard binding comes from the tetrahedral simplicial producer
 (`mass_table_comprehensive.py` → `tetrahedral_3d_simplicial_binding`), which does not use `Φ`. `Φ` feeds
