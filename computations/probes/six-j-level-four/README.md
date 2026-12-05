@@ -18,4 +18,4 @@ PR 11620) at generic `q = 1.3`: max deviation ~6e-30 over 127 admissible entries
 3. `python3 full_rig.py && python3 full_rank_g.py` (~2 min): exact sparse elimination over Q(√3). Linearised
    pentagon rank 299 = 329 − 30, gauge rank 30 (35 vertices − 5 simples). So H³_DY = 0 for the full SU(2)_4
    (computed; the Lean certificate exists only for the integer-spin part).
-4. `python3 genfull_lean.py`: writes the Lean pentagon file (about 3 min to compile; kernel decide).
+4. `python3 genfull_lean.py`: writes the Lean pentagon file (about 3 min and 5 GB peak to compile; 25 kernel decides).

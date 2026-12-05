@@ -55,14 +55,17 @@ def N (a b c : Fin 5) : Bool :=
 def adm : Lab → Bool
   | (j₁, j₂, j₃, j, j₁₂, j₂₃) => N j₁ j₂ j₁₂ && N j₁₂ j₃ j && N j₂ j₃ j₂₃ && N j₁ j₂₃ j
 
-/-- The full level-4 F-symbols in `ℚ(√3)` (zero off admissible). -/
-def Fq3 : Lab → Q3
+/-- The table of nonzero level-4 F-symbols in `ℚ(√3)`. -/
+def Ftab : Lab → Q3
 {lines}
   | _ => (0, 0)
 
-theorem Fq3_supp : ∀ a b c d e f : Fin 5, adm (a, b, c, d, e, f) = false →
+/-- The full level-4 F-symbols, zero off admissible tuples by definition. -/
+def Fq3 (x : Lab) : Q3 := if adm x = true then Ftab x else (0, 0)
+
+theorem Fq3_supp (a b c d e f : Fin 5) (h : adm (a, b, c, d, e, f) = false) :
     Fq3 (a, b, c, d, e, f) = (0, 0) := by
-  decide +kernel
+  simp [Fq3, h]
 
 /-- Sum over the five internal labels. -/
 def sum5 (g : Fin 5 → Q3) : Q3 := q3add (q3add (q3add (q3add (g 0) (g 1)) (g 2)) (g 3)) (g 4)
@@ -76,12 +79,162 @@ def Pent (a b c d e f g k l : Fin 5) : Prop :=
 instance (a b c d e f g k l : Fin 5) : Decidable (Pent a b c d e f g k l) := by
   unfold Pent; infer_instance
 
-set_option maxRecDepth 100000 in
+/-! The pruned pentagon, split by the first two labels so each kernel check stays small. -/
+
+theorem pent_0_0 : ∀ f : Fin 5, N 0 0 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 0 l k = true →
+    N 0 k e = true → Pent 0 0 c d e f g k l := by
+  decide +kernel
+
+theorem pent_0_1 : ∀ f : Fin 5, N 0 1 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 1 l k = true →
+    N 0 k e = true → Pent 0 1 c d e f g k l := by
+  decide +kernel
+
+theorem pent_0_2 : ∀ f : Fin 5, N 0 2 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 2 l k = true →
+    N 0 k e = true → Pent 0 2 c d e f g k l := by
+  decide +kernel
+
+theorem pent_0_3 : ∀ f : Fin 5, N 0 3 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 3 l k = true →
+    N 0 k e = true → Pent 0 3 c d e f g k l := by
+  decide +kernel
+
+theorem pent_0_4 : ∀ f : Fin 5, N 0 4 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 4 l k = true →
+    N 0 k e = true → Pent 0 4 c d e f g k l := by
+  decide +kernel
+
+theorem pent_1_0 : ∀ f : Fin 5, N 1 0 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 0 l k = true →
+    N 1 k e = true → Pent 1 0 c d e f g k l := by
+  decide +kernel
+
+theorem pent_1_1 : ∀ f : Fin 5, N 1 1 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 1 l k = true →
+    N 1 k e = true → Pent 1 1 c d e f g k l := by
+  decide +kernel
+
+theorem pent_1_2 : ∀ f : Fin 5, N 1 2 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 2 l k = true →
+    N 1 k e = true → Pent 1 2 c d e f g k l := by
+  decide +kernel
+
+theorem pent_1_3 : ∀ f : Fin 5, N 1 3 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 3 l k = true →
+    N 1 k e = true → Pent 1 3 c d e f g k l := by
+  decide +kernel
+
+theorem pent_1_4 : ∀ f : Fin 5, N 1 4 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 4 l k = true →
+    N 1 k e = true → Pent 1 4 c d e f g k l := by
+  decide +kernel
+
+theorem pent_2_0 : ∀ f : Fin 5, N 2 0 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 0 l k = true →
+    N 2 k e = true → Pent 2 0 c d e f g k l := by
+  decide +kernel
+
+theorem pent_2_1 : ∀ f : Fin 5, N 2 1 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 1 l k = true →
+    N 2 k e = true → Pent 2 1 c d e f g k l := by
+  decide +kernel
+
+theorem pent_2_2 : ∀ f : Fin 5, N 2 2 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 2 l k = true →
+    N 2 k e = true → Pent 2 2 c d e f g k l := by
+  decide +kernel
+
+theorem pent_2_3 : ∀ f : Fin 5, N 2 3 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 3 l k = true →
+    N 2 k e = true → Pent 2 3 c d e f g k l := by
+  decide +kernel
+
+theorem pent_2_4 : ∀ f : Fin 5, N 2 4 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 4 l k = true →
+    N 2 k e = true → Pent 2 4 c d e f g k l := by
+  decide +kernel
+
+theorem pent_3_0 : ∀ f : Fin 5, N 3 0 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 0 l k = true →
+    N 3 k e = true → Pent 3 0 c d e f g k l := by
+  decide +kernel
+
+theorem pent_3_1 : ∀ f : Fin 5, N 3 1 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 1 l k = true →
+    N 3 k e = true → Pent 3 1 c d e f g k l := by
+  decide +kernel
+
+theorem pent_3_2 : ∀ f : Fin 5, N 3 2 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 2 l k = true →
+    N 3 k e = true → Pent 3 2 c d e f g k l := by
+  decide +kernel
+
+theorem pent_3_3 : ∀ f : Fin 5, N 3 3 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 3 l k = true →
+    N 3 k e = true → Pent 3 3 c d e f g k l := by
+  decide +kernel
+
+theorem pent_3_4 : ∀ f : Fin 5, N 3 4 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 4 l k = true →
+    N 3 k e = true → Pent 3 4 c d e f g k l := by
+  decide +kernel
+
+theorem pent_4_0 : ∀ f : Fin 5, N 4 0 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 0 l k = true →
+    N 4 k e = true → Pent 4 0 c d e f g k l := by
+  decide +kernel
+
+theorem pent_4_1 : ∀ f : Fin 5, N 4 1 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 1 l k = true →
+    N 4 k e = true → Pent 4 1 c d e f g k l := by
+  decide +kernel
+
+theorem pent_4_2 : ∀ f : Fin 5, N 4 2 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 2 l k = true →
+    N 4 k e = true → Pent 4 2 c d e f g k l := by
+  decide +kernel
+
+theorem pent_4_3 : ∀ f : Fin 5, N 4 3 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 3 l k = true →
+    N 4 k e = true → Pent 4 3 c d e f g k l := by
+  decide +kernel
+
+theorem pent_4_4 : ∀ f : Fin 5, N 4 4 f = true → ∀ c g : Fin 5, N f c g = true →
+    ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N 4 l k = true →
+    N 4 k e = true → Pent 4 4 c d e f g k l := by
+  decide +kernel
+
 /-- **The pentagon** whenever the six outer vertices are admissible. -/
 theorem pentagon_pruned : ∀ a b f : Fin 5, N a b f = true → ∀ c g : Fin 5, N f c g = true →
     ∀ d e : Fin 5, N g d e = true → ∀ l : Fin 5, N c d l = true → ∀ k : Fin 5, N b l k = true →
-    N a k e = true → Pent a b c d e f g k l := by
-  decide +kernel
+    N a k e = true → Pent a b c d e f g k l
+  | 0, 0 => pent_0_0
+  | 0, 1 => pent_0_1
+  | 0, 2 => pent_0_2
+  | 0, 3 => pent_0_3
+  | 0, 4 => pent_0_4
+  | 1, 0 => pent_1_0
+  | 1, 1 => pent_1_1
+  | 1, 2 => pent_1_2
+  | 1, 3 => pent_1_3
+  | 1, 4 => pent_1_4
+  | 2, 0 => pent_2_0
+  | 2, 1 => pent_2_1
+  | 2, 2 => pent_2_2
+  | 2, 3 => pent_2_3
+  | 2, 4 => pent_2_4
+  | 3, 0 => pent_3_0
+  | 3, 1 => pent_3_1
+  | 3, 2 => pent_3_2
+  | 3, 3 => pent_3_3
+  | 3, 4 => pent_3_4
+  | 4, 0 => pent_4_0
+  | 4, 1 => pent_4_1
+  | 4, 2 => pent_4_2
+  | 4, 3 => pent_4_3
+  | 4, 4 => pent_4_4
 
 theorem q3mul_zero_left (x : Q3) : q3mul (0, 0) x = (0, 0) := by simp [q3mul]
 theorem q3mul_zero_right (x : Q3) : q3mul x (0, 0) = (0, 0) := by simp [q3mul]
