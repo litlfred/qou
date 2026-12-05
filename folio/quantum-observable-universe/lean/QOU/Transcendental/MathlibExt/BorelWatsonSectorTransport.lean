@@ -33,7 +33,7 @@
 import MathlibExt.BorelWatsonTransport
 import QOU.Transcendental.MathlibExt.BorelWatsonSector
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open Complex Set
 open scoped Real
@@ -61,4 +61,4 @@ theorem analyticAt_sectorTransport {t : ℝ} {z : ℂ} (hz : z ∈ slitPlane) :
     rw [Complex.cpow_def_of_ne_zero hz0]; exact Complex.exp_ne_zero _
   exact hcpow.inv hne
 
-end QOU.Mathlib.Borel
+end Borel

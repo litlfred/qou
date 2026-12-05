@@ -95,7 +95,7 @@ This volume covers [Knots, Particles, and Confinement](#chap:knots-particles-con
 | [def:vertex-operator](#def:vertex-operator) | Vertex operator on the exceptional divisor | Mass Analysis | [`QOU.VertexOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.VertexOperator/QOU.VertexOperator) |
 | [def:virtual-subword](#def:virtual-subword) | Virtual subword, entanglement across a cut, and connected parts | Physical Observations | [`QOU.VirtualSubword.IsVirtual`](https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.VirtualSubword/QOU.VirtualSubword.IsVirtual) |
 | [def:wenzl-A-operator](#def:wenzl-A-operator) | Wenzl A-operator $A^\lambda_{\mu\nu}(I)$: the $(\mu, \nu)$-block of an interface generator | Mass Analysis | [`QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator`](https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.OperatorValuedCombiner/QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator) |
-| [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Mass Analysis | [`QOU.PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/QOU.PhiQPiece.subLink) |
+| [def:phi-q-piece](#def:phi-q-piece) | Φ$_q$-piece sub-link $K_S$ of a braid closure | Mass Analysis | [`PhiQPiece.subLink`](https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.PhiQPiece/PhiQPiece.subLink) |
 
 #### Notation
 

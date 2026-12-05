@@ -7,7 +7,7 @@ The bar involution q ↦ q^{-1} fixes Li_2^q (palindromic in q),
 which manifests at the coefficient level via the palindromy of
 the symmetric q-integer [n]_q.
 
-This Lean file follows the QOU.Infra.Polylogarithm pattern:
+This Lean file follows the Polylogarithm pattern:
 - Concrete `noncomputable def` for closed-form q-quantities
 - Verified arithmetic theorems at q = 1 (classical limit)
 - `class` hypothesis for the q ≠ 1 substantive content
