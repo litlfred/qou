@@ -279,8 +279,10 @@ the letters are symmetric and the block weights [J+1] > 0. So the unbounded ρ_k
 contraction. M5's bounded share is s_k = τ(Sβ)²/(τ(SSᵀ)τ(βᵀβ)) ∈ [0, 1]. M5's K = 3 values: ³H 4.06e-3, 2.09e-9,
 5.26e-12; ³He 5.62e-3, 1.32e-9, 2.00e-10. With w = s_k in the mixture, u₃ to K = 3 is 3.72e-4 (³H) and 5.10e-4 (³He)
 dimensionless, that is about 2 keV. The full coupler gives 0.43 and 0.37 at the same K. The share is so small that
-s_k·|ρ_k| stays well below 1 through k = 3, so the coupler barely enters. k ≥ 4 needs M5's s_k. If s_k keeps collapsing, this
-reading leaves u₃ ≈ 0, about 1000× below AME. This is recorded, not chosen, and a scored row would need Carl's tap. With
+s_k·|ρ_k| stays well below 1 through k = 3, so the coupler barely enters. M5's later run gives ³H s_k = 3.5e-19, 7.5e-30, 6.3e-44, 1.6e-61 (k = 4..7)
+and ³He 2.8e-16 (k = 4). s_k falls like q^{−O(k²)}, faster than |ρ_k| grows. Through k = 7, u₃(³H) stays at 3.7214e-4
+(the change from k = 4 on is below 1e-10). So this reading converges to u₃ ≈ 3.7e-4 (³H) and 5.1e-4 (³He), about
+1.7 and 2.3 keV, roughly 1000× below AME. This is recorded, not chosen, and a scored row would need Carl's tap. With
 the earlier readings, the derived readings now bracket AME: the unweighted ones over-bind (1.4–3.8×) and the share one
 nearly removes the binding.
 
