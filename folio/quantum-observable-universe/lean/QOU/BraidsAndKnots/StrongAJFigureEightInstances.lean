@@ -35,7 +35,7 @@ noncomputable section
 
 namespace QOU.Machinery.StrongAJFigureEight.Instances
 
-open QOU.Machinery.QuantumTorus SkewMonoidAlgebra
+open _root_.QuantumTorus SkewMonoidAlgebra
 
 variable {A : Type*} [CommRing A] [MulSemiringAction Ldeg A]
 

@@ -33,7 +33,7 @@
     "saddle-point",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.QPochhammer.ArchimedeanLimit",
+  "leanRef": "qou:QPochhammer.ArchimedeanLimit",
   "text": "dilogarithm-archimedean-limit.md",
   "leanSource": "dilogarithm-archimedean-limit.lean",
   "provenance": "authored"

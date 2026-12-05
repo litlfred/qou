@@ -124,5 +124,14 @@
     "net_effect": "of the twelve hypotheses numerators_original_form takes, four reduction ones are now discharged for any f, and reflection transports through the extension. The genuinely open input is exactly the three five-term instances hA, hB, hC.",
     "why_missed": "route11's probe used mpmath polylog -- the true analytic continuation -- so it was testing the mathematics, not the Lean semantics. Both were right on their own terms; the gap was between them.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route13_rogers_extension_probe.py",
+  "scriptHash": "7af768c6a7f0",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:30:25.480175+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

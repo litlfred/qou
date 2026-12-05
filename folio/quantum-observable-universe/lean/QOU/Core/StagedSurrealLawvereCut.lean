@@ -100,10 +100,9 @@ def laurentCoeff (f : LaurentPolynomial R) (m : ℤ) : R := f.toFun m
 
 theorem laurentCoeff_sum {ι : Type*} (s : Finset ι) (f : ι → LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (∑ i ∈ s, f i) m = ∑ i ∈ s, laurentCoeff (f i) m := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => rfl
-  | insert a s ha ih => simp [Finset.sum_insert ha, ih]
+  | cons a s ha ih => simp [Finset.sum_cons, ih]
 
 theorem laurentCoeff_C_mul_T (r : R) (d m : ℤ) :
     laurentCoeff (C r * T d) m = if d = m then r else 0 := by

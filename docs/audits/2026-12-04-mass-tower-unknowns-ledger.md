@@ -42,7 +42,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 
 | Id | Unknown | State | Owner thread |
 |---|---|---|---|
-| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z); open: whether u = q(q+1)/(q⁴+1) is kept or truncated to 1 | Explore where electron mass comes from |
+| U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
 | U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
 | U-mes | Meson/electron mass coincidence (bean qou-wp3y) | open, core-definition class (§5) | this thread |

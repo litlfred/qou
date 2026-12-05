@@ -28,7 +28,7 @@ fn fpowi(base: &Float, k: i32) -> Float {
 
 const BRAID_5_2: [i32; 6] = [1, 1, 1, 2, -1, 2]; // B₃, writhe 4
 const BRAID_4_1: [i32; 4] = [1, -2, 1, -2]; // B₃, writhe 0
-const Q_STAR_STR: &str = "1.10997859303152";
+const Q_STAR_STR: &str = "1.10997859303152"; // provenance-ok: q* (decay-sector root of S(q)), not q0
 
 // --------- Masbaum trusted tower J'_{K_p}(N) at real q (Rmk 5.2), p = ±1 ------
 

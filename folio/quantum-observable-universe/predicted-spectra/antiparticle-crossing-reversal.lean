@@ -4,7 +4,7 @@ import Mathlib.Tactic.Ring
 
 
 /-!
-# QOU.Torsion.antiparticle_crossing_reversal — Antiparticles from crossing reversal
+# QOU.Torsion.antiparticle_crossing_reversal — Crossing reversal agrees with time reversal on traces
 
 The mirror operation σ on a knot composite reverses all crossings.  The crossing
 energy changes sign under the bar-involution `q ↦ q⁻¹`, the Coulomb charge
@@ -85,7 +85,7 @@ theorem bare_mass_invariance {S : Type*} [CommRing S] (H : KnotComposite S) :
   simp only [KnotComposite.mirror]
   omega
 
-/-- **Antiparticles from crossing reversal** (narrative claims 2–4 bundled).
+/-- **Crossing reversal agrees with time reversal on traces** (narrative claims 2–4 bundled).
     The mirror operation σ on a knot composite reverses the crossing energy under
     the bar-involution `q ↦ q⁻¹`, reverses the Coulomb charge, and preserves the
     bare mass.  (Claim 1 — that σ *defines* the antiparticle — is the definition

@@ -25,7 +25,7 @@ With `γ = π − α − β` and `Λ(π − x) = −Λ(x)`, the sum is
 Consequences:
 * `regulator_nahmClass_pos`: a Nahm class with every shape in the upper half plane
   has positive regulator, so it is a nonzero element of `B(ℂ) ⊗ ℚ`.
-* `regulator_muClass_pos`, `regulator_tauClass_pos`: the `μ` (`R²L`) and `τ`
+* `regulator_r2lClass_pos`, `regulator_muClass_pos`: the `R²L` (control) and `μ`
   (`R⁴L`) classes at their upper-half-plane roots have positive regulator.
 
 A single evaluation of `D`, no limit, no `[Coev E]` instance, no numerical value.
@@ -36,7 +36,7 @@ A single evaluation of `D`, no limit, no `[Coev E]` instance, no numerical value
 
 namespace QOU.Archimedean.BlochWignerPositive
 
-open Real QOU.Archimedean QOU.Archimedean.FiveTermProof
+open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Archimedean.FiveTermProof
 open QOU.Archimedean.NahmBlochBridge QOU.Archimedean.LeptonBundleNahm QOU.Archimedean.NeumannZagierBloch
 open QOU.Archimedean.NahmRegulator QOU.Archimedean.LeptonBundleRegulator
 
@@ -150,16 +150,16 @@ theorem regulator_nahmClass_pos {ι : Type*} [Fintype ι] [Nonempty ι] {A : Mat
   rw [regulator_nahmClass]
   exact Finset.sum_pos (fun i _ => blochD_pos (h i)) Finset.univ_nonempty
 
-/-- **The `μ` regulator is positive** at the upper-half-plane root. -/
-theorem regulator_muClass_pos {y : ℂ} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) (him : 0 < y.im) :
-    0 < regulator (nahmClass (muSolution hy)) := by
-  rw [regulator_muClass]
+/-- **The `R²L` regulator is positive** at the upper-half-plane root. -/
+theorem regulator_r2lClass_pos {y : ℂ} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) (him : 0 < y.im) :
+    0 < regulator (nahmClass (r2lSolution hy)) := by
+  rw [regulator_r2lClass]
   have h1 : 0 < (1 / 2 + y).im := by simpa using him
   have := blochD_pos h1
   have := blochD_pos him
   linarith
 
-/-- At a non-real root of the `τ` cubic, `Re s < 1`. -/
+/-- At a non-real root of the `μ` cubic, `Re s < 1`. -/
 theorem tau_root_re_lt_one {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) (him : 0 < s.im) :
     s.re < 1 := by
   have hre := congrArg Complex.re hs
@@ -181,15 +181,15 @@ theorem tau_root_re_lt_one {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) (h
   have hpos : 0 < 3 * x ^ 2 - 12 * x + 8 := by rw [← hy2]; positivity
   nlinarith [sq_nonneg (x - 2), sq_nonneg (x - 3)]
 
-/-- **The `τ` regulator is positive** at the upper-half-plane root. -/
-theorem regulator_tauClass_pos {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0)
-    (him : 0 < s.im) : 0 < regulator (nahmClass (tauSolution hs)) := by
-  rw [regulator_tauClass]
+/-- **The `μ` regulator is positive** at the upper-half-plane root. -/
+theorem regulator_muClass_pos {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0)
+    (him : 0 < s.im) : 0 < regulator (nahmClass (muSolution hs)) := by
+  rw [regulator_muClass]
   have hre := tau_root_re_lt_one hs him
-  have hA : 0 < (tauA s).im := by
-    simp [tauA, pow_two, Complex.mul_im]; nlinarith
-  have hB : 0 < (tauB s).im := by
-    simp [tauB, pow_two, Complex.mul_im]; nlinarith
+  have hA : 0 < (muA s).im := by
+    simp [muA, pow_two, Complex.mul_im]; nlinarith
+  have hB : 0 < (muB s).im := by
+    simp [muB, pow_two, Complex.mul_im]; nlinarith
   have := blochD_pos hA
   have := blochD_pos hB
   have := blochD_pos him

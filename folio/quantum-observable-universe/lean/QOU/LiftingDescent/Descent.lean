@@ -50,7 +50,7 @@ structure DescentInvolution (V : Type*) where
   idempotent : ∀ (v : V), tau (tau v) = tau v
 
 /-- Build the descent involution from jet prolongation data. -/
-noncomputable def DescentInvolution.fromJetProlongation
+def DescentInvolution.fromJetProlongation
     {C : Type u} [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     (jp : JetProlongation C) :

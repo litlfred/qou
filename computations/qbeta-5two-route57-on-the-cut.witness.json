@@ -124,5 +124,14 @@
     "sharpening": "but only the endpoint fails, only in one argument, and the approach is from the upper half-plane where the principal log is continuous. The residue is boundary continuity at one point.",
     "not_done": "no boundary-continuity argument is supplied here.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route57_on_the_cut_probe.py",
+  "scriptHash": "1b16e390547d",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:28:48.135237+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

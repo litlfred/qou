@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "cook2011",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1101.4251v1.pdf",
+  "sha256": "be363e2e6d82a3826d88c2402c43c44955b02d4503155d1a1d9af15d1e541d8a"
+ },
+ "provenance": {
+  "title": "The Inherent Geometry of the Nuclear Hamiltonian",
+  "year": 2011
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

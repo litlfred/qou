@@ -619,12 +619,12 @@ Companion content blocks:
     integration -/
 
 /-- The Hecke crossing scale `h_q = q - q⁻¹`. -/
-def h_q_substrate {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def h_q_substrate {K : Type*} [Field K] (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The doublet quantum integer `[2]_q = q + q⁻¹`. -/
 def bracket_2_q {K : Type*} [Field K] (q : K) : K := q + q⁻¹
 
 /-- The substrate Planck constant `ℏ_q = (q - 1)/q`. -/
-def hbarQ {K : Type*} [Field K] (q : K) : K := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ {K : Type*} [Field K] (q : K) : K := QStep.stepBwd q⁻¹
 /-- The substrate-pure formula for `Δm / M_N`, in closed polynomial form. -/
 def delta_m_over_M_N_substrate {K : Type*} [Field K] (q : K) : K :=
   (q - 1)^2 * (q^4 - 1) / (3 * q^4)

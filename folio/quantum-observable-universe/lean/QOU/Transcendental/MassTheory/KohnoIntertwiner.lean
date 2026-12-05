@@ -23,7 +23,7 @@ conjugators. This file does:
 namespace QOU.Mass.KohnoIntertwiner
 
 open QOU.Mass.KohnoWeighted QOU.Mass.KohnoAssembly QOU.IwahoriHecke.TensorEmbed
-open QOU.IwahoriHecke.RMatrix QOU.SchurWeyl QOU.Mass.KZHolonomy QOU.Mass.BraidHeckeFactor
+open QOU.IwahoriHecke.RMatrix QOU.SchurWeyl _root_.KZHolonomy QOU.Mass.BraidHeckeFactor
 open QOU.MathlibExt.Braid Matrix
 
 section Assemble
