@@ -77,7 +77,7 @@ import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeChord
 
 namespace QOU.Encounter.FiveTwoVolumeBridge
 
-open QOU.MathlibExt QOU.Archimedean QOU.Knot.FiveTwoVolume
+open QOU.MathlibExt QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.Knot.FiveTwoVolume
 
 variable {M : Type*} [HyperbolicVolumeBridge M]
 

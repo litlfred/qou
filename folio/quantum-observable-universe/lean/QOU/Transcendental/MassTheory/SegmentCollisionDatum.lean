@@ -70,6 +70,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import HeckeTemperleyLieb.DisjointBlockTraceLaw
 import QOU.Transcendental.BringsSurface.BringUTContactChirality
+import QOU.Core.SegmentCollisionDatumAlgebra
 
 namespace QOU.MassTheory.SegmentCollision
 
@@ -82,57 +83,6 @@ open QOU.MathlibExt.OcneanuTrace QOU.MathlibExt.DisjointBlockTrace
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
 variable (T : MarkovTrace R A)
 
-/-- **The bridge sees the free product.** Particle `a` below the bridge, particle `b`
-above it: their unbridged composite has trace `tr a * tr b`. -/
-theorem bridge_free (hD : DisjointBlockMultiplicative T) (n : ℕ)
-    (a : A) (ha : a ∈ T.H n) (b : A) (hb : b ∈ shifted T (n + 1)) :
-    T.tr (a * b) = T.tr a * T.tr b :=
-  hD (n + 1) a (T.H_mono (Nat.le_succ n) ha) b hb
-
-/-- **The bridge crossing sees only `z` times the free product.** -/
-theorem bridge_crossing (hD : DisjointBlockMultiplicative T) (n : ℕ)
-    (a : A) (ha : a ∈ T.H n) (b : A) (hb : b ∈ shifted T (n + 1)) :
-    T.tr (a * T.g n * b) = T.z * (T.tr a * T.tr b) := by
-  have hag : a * T.g n ∈ T.H (n + 1) :=
-    (T.H (n + 1)).mul_mem (T.H_mono (Nat.le_succ n) ha) (T.g_mem n)
-  rw [hD (n + 1) (a * T.g n) hag b hb, T.markov n a ha]
-  ring
-
-/-- **The inverse bridge crossing sees only `z⁻` times the free product.** -/
-theorem bridge_crossing_inv (hD : DisjointBlockMultiplicative T) (n : ℕ)
-    (a : A) (ha : a ∈ T.H n) (b : A) (hb : b ∈ shifted T (n + 1)) :
-    T.tr (a * T.ginv n * b) = T.zinv * (T.tr a * T.tr b) := by
-  have hag : a * T.ginv n ∈ T.H (n + 1) :=
-    (T.H (n + 1)).mul_mem (T.H_mono (Nat.le_succ n) ha) (T.ginv_mem n)
-  rw [hD (n + 1) (a * T.ginv n) hag b hb, T.markov_inv n a ha]
-  ring
-
-/-- **Universality of the single-segment marginal.** For every letter
-`c = α + β g + γ g⁻¹` on the bridge, the collision functional is the universal
-Markov value of `c` times `tr a * tr b`. Neither particle's history enters except
-through its trace. -/
-theorem bridge_local_state (hD : DisjointBlockMultiplicative T) (n : ℕ)
-    (a : A) (ha : a ∈ T.H n) (b : A) (hb : b ∈ shifted T (n + 1)) (α β γ : R) :
-    T.tr (a * (algebraMap R A α + β • T.g n + γ • T.ginv n) * b)
-      = (α + β * T.z + γ * T.zinv) * (T.tr a * T.tr b) := by
-  have e : a * (algebraMap R A α + β • T.g n + γ • T.ginv n) * b
-      = α • (a * b) + β • (a * T.g n * b) + γ • (a * T.ginv n * b) := by
-    simp only [mul_add, add_mul, Algebra.algebraMap_eq_smul_one, mul_smul_comm,
-      smul_mul_assoc, mul_one]
-  rw [e, map_add, map_add, map_smul, map_smul, map_smul,
-    bridge_free T hD n a ha b hb, bridge_crossing T hD n a ha b hb,
-    bridge_crossing_inv T hD n a ha b hb, smul_eq_mul, smul_eq_mul, smul_eq_mul]
-  ring
-
-/-- **Two particles with the same trace are indistinguishable to a single-segment
-collision**, whatever their histories. -/
-theorem bridge_cannot_separate (hD : DisjointBlockMultiplicative T) (n : ℕ)
-    (a a' : A) (ha : a ∈ T.H n) (ha' : a' ∈ T.H n) (htr : T.tr a = T.tr a')
-    (b : A) (hb : b ∈ shifted T (n + 1)) (α β γ : R) :
-    T.tr (a * (algebraMap R A α + β • T.g n + γ • T.ginv n) * b)
-      = T.tr (a' * (algebraMap R A α + β • T.g n + γ • T.ginv n) * b) := by
-  rw [bridge_local_state T hD n a ha b hb, bridge_local_state T hD n a' ha' b hb, htr]
-
 /-! ### Part E — a k-segment window is blind until it reaches a bond
 
 A particle word factors as `a = L * N`: everything up to and including its top inter-nucleon
@@ -141,27 +91,6 @@ stays above the bond (`x ∈ shifted m`) sees `a` only through `tr L` and the to
 two particles with the same top block are separated by no window that stops short of the
 bond. For the production `A = 3` chains the top block is 3 strands, so the window must be
 at least 4 segments deep on that side (`segment_collision_probe.py`, part Q4). -/
-
-/-- **Window factorisation.** -/
-theorem window_factor (hD : DisjointBlockMultiplicative T) (m : ℕ)
-    (L : A) (hL : L ∈ T.H m) (N : A) (hN : N ∈ shifted T m) (x : A) (hx : x ∈ shifted T m) :
-    T.tr (L * N * x) = T.tr L * T.tr (N * x) := by
-  rw [mul_assoc]
-  exact hD m L hL (N * x) ((shifted T m).mul_mem hN hx)
-
-/-- **Same top block ⇒ same window state.** Stated without division:
-`tr(a x)·tr(a') = tr(a' x)·tr(a)` for `a = L N`, `a' = L' N`. -/
-theorem window_cannot_separate (hD : DisjointBlockMultiplicative T) (m : ℕ)
-    (L L' : A) (hL : L ∈ T.H m) (hL' : L' ∈ T.H m) (N : A) (hN : N ∈ shifted T m)
-    (x : A) (hx : x ∈ shifted T m) :
-    T.tr (L * N * x) * T.tr (L' * N) = T.tr (L' * N * x) * T.tr (L * N) := by
-  have h1 := window_factor T hD m L hL N hN x hx
-  have h2 := window_factor T hD m L' hL' N hN x hx
-  have h3 := window_factor T hD m L hL N hN 1 (shifted T m).one_mem
-  have h4 := window_factor T hD m L' hL' N hN 1 (shifted T m).one_mem
-  simp only [mul_one] at h3 h4
-  rw [h1, h2, h3, h4]
-  ring
 
 /-! ### Part F — the computational tower: solved sub-collisions compose by traces
 
@@ -177,30 +106,6 @@ Prior art: the same law was MEASURED on the production chains,
 (`docs/audits/2026-09-16-sdp-analysis-entangled-deviation-and-light-cone-recursion.md`).
 `chain3_trace` derives it from the disjoint-block law, which the corpus holds conditional on
 `TowerSpan`; it does not remove that condition. -/
-
-/-- A single-crossing bond letter at generator `n`. -/
-def bondLetter (n : ℕ) (α β γ : R) : A := algebraMap R A α + β • T.g n + γ • T.ginv n
-
-/-- **Three solved pieces, two single-crossing bonds**: the composite trace is the product
-of the pieces' traces and the two bonds' Markov values. -/
-theorem chain3_trace (hD : DisjointBlockMultiplicative T) (n m : ℕ) (hnm : n + 1 ≤ m)
-    (a : A) (ha : a ∈ T.H n) (b : A) (hb : b ∈ shifted T (n + 1)) (hbm : b ∈ T.H m)
-    (c : A) (hc : c ∈ shifted T (m + 1)) (α₁ β₁ γ₁ α₂ β₂ γ₂ : R) :
-    T.tr (a * bondLetter T n α₁ β₁ γ₁ * b * bondLetter T m α₂ β₂ γ₂ * c)
-      = (α₁ + β₁ * T.z + γ₁ * T.zinv) * (α₂ + β₂ * T.z + γ₂ * T.zinv)
-          * (T.tr a * T.tr b * T.tr c) := by
-  have hl : bondLetter T n α₁ β₁ γ₁ ∈ T.H m := by
-    have hle : T.H (n + 1) ≤ T.H m := T.H_mono hnm
-    refine (T.H m).add_mem ((T.H m).add_mem ((T.H m).algebraMap_mem α₁) ?_) ?_
-    · exact (T.H m).smul_mem (hle (T.g_mem n)) β₁
-    · exact (T.H m).smul_mem (hle (T.ginv_mem n)) γ₁
-  have hab : a * bondLetter T n α₁ β₁ γ₁ * b ∈ T.H m :=
-    (T.H m).mul_mem ((T.H m).mul_mem (T.H_mono (by omega) ha) hl) hbm
-  have h2 := bridge_local_state T hD m _ hab c hc α₂ β₂ γ₂
-  have h1 := bridge_local_state T hD n a ha b hb α₁ β₁ γ₁
-  unfold bondLetter at *
-  rw [h2, h1]
-  ring
 
 end PartA
 
@@ -258,26 +163,24 @@ noncomputable def segKernel (d θ s t : ℝ) : ℝ :=
 noncomputable def segEnergy (d θ ℓ : ℝ) : ℝ :=
   ∫ s in (-ℓ)..ℓ, ∫ t in (-ℓ)..ℓ, segKernel d θ s t
 
-/-- Reversing one segment is the reflection `t ↦ −t`. -/
-theorem segKernel_reflect (d θ s t : ℝ) :
-    segKernel d (π - θ) s t = segKernel d θ s (-t) := by
-  simp only [segKernel, Real.cos_pi_sub]
-  ring_nf
-
 /-- **The local O'Hara term is chirality-blind**: `E(π − θ) = E(θ)`. -/
 theorem segEnergy_reflect (d θ ℓ : ℝ) : segEnergy d (π - θ) ℓ = segEnergy d θ ℓ := by
+  /- Reversing one segment is the reflection `t ↦ −t`. -/
+  have segKernel_reflect (d θ s t : ℝ) :
+      segKernel d (π - θ) s t = segKernel d θ s (-t) := by
+    simp only [segKernel, Real.cos_pi_sub]
+    ring_nf
   unfold segEnergy
   congr 1
   funext s
   simp_rw [segKernel_reflect]
   rw [intervalIntegral.integral_comp_neg (fun t => segKernel d θ s t), neg_neg]
 
-/-- Swapping which segment passes over (`d ↦ −d`) leaves the kernel unchanged. -/
-theorem segKernel_neg_d (d θ s t : ℝ) : segKernel (-d) θ s t = segKernel d θ s t := by
-  simp only [segKernel, neg_sq]
-
 /-- **The local O'Hara term is blind to over/under**: `E(−d) = E(d)`. -/
 theorem segEnergy_neg_d (d θ ℓ : ℝ) : segEnergy (-d) θ ℓ = segEnergy d θ ℓ := by
+  /- Swapping which segment passes over (`d ↦ −d`) leaves the kernel unchanged. -/
+  have segKernel_neg_d (d θ s t : ℝ) : segKernel (-d) θ s t = segKernel d θ s t := by
+    simp only [segKernel, neg_sq]
   simp only [segEnergy, segKernel_neg_d]
 
 /-- **A reflection-symmetric energy with a unique minimiser on `(0, π)` selects the

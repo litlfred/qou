@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-rh-braid-functional-equations",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:rh-braid-functional-equations",
+  "kind": "remark",
+  "title": "Braid relations as period relations, and two conjectures on the braid–modular dictionary",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
+    "papers/speculative-open-problems/blocks/rem-rh-quantum-modular-continuation",
+    "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
+  "cites": [
+    "references/kassel2008",
+    "references/kohnen-zagier1984",
+    "references/lewis-zagier2001",
+    "references/selberg1965",
+    "references/kim-sarnak2003",
+    "references/ihara1990",
+    "references/belyi1979"
+  ],
+  "tags": [
+    "riemann-hypothesis",
+    "braid-groups",
+    "period-polynomials",
+    "quantum-modular-forms",
+    "speculative"
+  ],
+  "leanRef": "qou:MathlibExt.BraidModular.three_term_iff",
+  "text": "rh-braid-functional-equations.md",
+  "provenance": "authored"
+}

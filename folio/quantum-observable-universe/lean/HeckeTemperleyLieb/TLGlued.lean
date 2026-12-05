@@ -830,7 +830,7 @@ end Universal
 
 section Braiding
 
-variable {A : K} (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable {A : K} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (T hε A) in
 /-- The crossing `σᵢ` as an endomorphism of `[n]` in the glued category. -/

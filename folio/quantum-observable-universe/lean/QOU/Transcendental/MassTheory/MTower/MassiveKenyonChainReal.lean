@@ -1,16 +1,16 @@
 import QOU.MassTheory.MTower.MassiveKenyonChain
 import Mathlib.Analysis.Complex.Trigonometric
+import QOU.Core.MassiveKenyonChainReal
 
 /-!
-# The colour ladder as a massive Kenyon chain — evaluation layer (`ℝ`)
+# The colour ladder as a massive Kenyon chain — evaluation layer (`ℝ`): the archimedean step
 
-Archimedean half (§7c) of `QOU/MassTheory/MTower/MassiveKenyonChain.lean`, for
-`prop:colour-ladder-massive-kenyon-chain`. At `q = e^λ`: `m² = [2] − 2 = 4 sinh²(λ/2)`
-(`mass_sq_sinh`) and `[n] = sinh(nλ)/sinh λ` (`qIntBal_sinh`). For `Q = q² > 1` the exact error
-terms of the generic file are bounded geometrically: `(Q + 1)/Q^{k+2}` for the squared coupling
-(`coupling_rate_bound`) and `(Q + 1)/Q^{k+1}` for the diagonal (`diag_rate_bound`).
+The algebraic part of this module lives in `QOU.Core.MassiveKenyonChainReal` (same namespace, same
+declaration names). This file keeps what needs the real place.
 
-No `sorry`, no axiom.
+The real place enters through `mass_sq_sinh` (kept with it, because their statements or proofs are analytic or use it: `qIntBal_sinh`). Every declaration whose statement and proof are algebraic lives in Core.
+
+Archimedean step: T2 mass_sq_sinh
 -/
 
 namespace QOU.MassTheory.MTower.MassiveKenyonChain
@@ -38,30 +38,5 @@ theorem qIntBal_sinh (l : ℝ) (n : ℕ) :
   unfold qIntBal
   rw [h1, h2, ← Real.exp_neg l, Real.sinh_eq, Real.sinh_eq,
     div_div_div_cancel_right₀ (two_ne_zero : (2 : ℝ) ≠ 0)]
-
-/-- **Explicit rate for the coupling.** For `Q > 1`,
-`|tan²(β_k/2) − 1/Q| = (Q² − 1)/(Q(Q^{k+2} − 1)) ≤ (Q + 1)/Q^{k+2}`. -/
-theorem coupling_rate_bound (Q : ℝ) (hQ : 1 < Q) (k : ℕ) :
-    (Q ^ 2 - 1) / (Q * (Q ^ (k + 2) - 1)) ≤ (Q + 1) / Q ^ (k + 2) := by
-  have hP : Q ≤ Q ^ (k + 2) := by
-    calc Q = Q ^ 1 := (pow_one Q).symm
-      _ ≤ Q ^ (k + 2) := pow_le_pow_right₀ hQ.le (by omega)
-  have hP1 : 0 < Q ^ (k + 2) - 1 := by linarith
-  have hQ0 : 0 < Q := by linarith
-  rw [div_le_div_iff₀ (mul_pos hQ0 hP1) (by positivity)]
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Q + 1) (sub_nonneg.mpr hP)]
-
-/-- **Explicit rate for the diagonal.** For `Q > 1`,
-`|diag_k − (1 + 1/Q)| = (Q² − 1)/(Q(Q^{k+1} − 1)) ≤ (Q + 1)/Q^{k+1}`. -/
-theorem diag_rate_bound (Q : ℝ) (hQ : 1 < Q) (k : ℕ) :
-    (Q ^ 2 - 1) / (Q * (Q ^ (k + 1) - 1)) ≤ (Q + 1) / Q ^ (k + 1) := by
-  have hP : Q ≤ Q ^ (k + 1) := by
-    calc Q = Q ^ 1 := (pow_one Q).symm
-      _ ≤ Q ^ (k + 1) := pow_le_pow_right₀ hQ.le (by omega)
-  have hP1 : 0 < Q ^ (k + 1) - 1 := by linarith
-  have hQ0 : 0 < Q := by linarith
-  rw [div_le_div_iff₀ (mul_pos hQ0 hP1) (by positivity)]
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Q + 1) (sub_nonneg.mpr hP)]
-
 
 end QOU.MassTheory.MTower.MassiveKenyonChain

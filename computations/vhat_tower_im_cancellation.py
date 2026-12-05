@@ -75,6 +75,7 @@ import time  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from closed_form_cuts import li2q_pochhammer  # noqa: E402
 from experimental_constants import M_E_MEV as _M_E_MEV_CAL1  # noqa: E402
 
 set_compute_dps()
@@ -156,36 +157,21 @@ def q_log_lambert(z, q, qi, m_terms=6000):
 
 
 def li_2_q_continued(z, q, qi, branch=+1):
-    """Analytic continuation of Li_2^q(z) past |z|=q via path integration of
-    d/dz Li_2^q = −ln_q(1−z)/z, deforming around the pole at u=q.
+    """Analytic continuation of Li_2^q(z) past |z|=q, in CLOSED FORM.
 
-    branch=+1  → +i0 (upper semicircle, standard dilogarithm principal branch)
-    branch=−1  → −i0 (lower semicircle, the OTHER branch)
+    branch=+1  → +i0 (upper half plane, standard dilogarithm principal branch)
+    branch=−1  → −i0 (lower half plane, the OTHER branch)
 
-    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du. For real z>q the segment crosses the
-    simple pole at u=q; deform into the chosen half-plane. ZERO free
-    parameters per branch. Returns complex value."""
-    z = mp.mpf(z)
-    eps = mp.mpf("1e-7")
-
-    def integrand(u):
-        lg = q_log_lambert(u, q, qi)
-        return -lg / u
-
-    if z <= q:
-        return mp.quad(integrand, [mp.mpf("1e-30"), z])
-    part1 = mp.quad(integrand, [mp.mpf("1e-30"), q - eps])
-
-    def arc(theta):
-        u = q + eps * mp.e ** (1j * theta)
-        du = 1j * eps * mp.e ** (1j * theta)
-        return integrand(u) * du
-
-    # +i0: contour goes over the top (theta: pi → 0); −i0: under (−pi → 0)
-    arc_lo = mp.pi if branch > 0 else -mp.pi
-    part_arc = mp.quad(arc, [arc_lo, 0])
-    part3 = mp.quad(integrand, [q + eps, z])
-    return part1 + part_arc + part3
+    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du = −h·log(z/q; q^{-2})_∞ (Lambert form of
+    ln_q, integrated termwise). For real z the only singularities are the
+    branch points z = q^{2m+1}; on the ±i0 path log(1 − x ∓ i0) = log|1−x| ∓ iπ
+    for x > 1, so Im Li_2^q = branch·π·h·#{m : z > q^{2m+1}} exactly. ZERO free
+    parameters per branch. Replaces the former eps-semicircle contour
+    quadrature; milestone qou-sdx0, bean sdx9 (computations/closed_form_cuts.py).
+    Returns complex value."""
+    del qi  # the closed form needs q only
+    re, im = li2q_pochhammer(mp.mpf(z), q, branch=branch)
+    return mp.mpc(re.mid, im)
 
 
 def li_2_q_safe(v, q, qi, branch=+1):

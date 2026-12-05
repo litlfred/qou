@@ -14,7 +14,7 @@ corpus's Kohno assembly:
     kzGen3 c t j = kzHeckeRep 2 c t (σ_j) = e^{2πiκc} · θ_κ(σ_j),      j = 0, 1,
 
 where `θ_κ = kzBraidRep permRep κ c` is the KZ holonomy representation of `B₃`
-(`QOU.Mass.KZHolonomy.kzBraidRep`).
+(`KZHolonomy.kzBraidRep`).
 
 **The hypothesis.** A ring map `φ : A → End(V^{⊗3})` carries each of the two Artin generators of
 the substrate tower (tower indices `ι 0`, `ι 1`) to a conjugate of the corresponding KZ generator.
@@ -39,7 +39,7 @@ sense of `KZPullbackGenerators`: what it constrains is which tower `T` and which
 
 namespace QOU.Mass.KZPullbackKZ
 
-open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.MathlibExt.OcneanuTrace QOU.Mass.KZHolonomy
+open QOU.Mass.KohnoAssembly QOU.SchurWeyl QOU.MathlibExt.OcneanuTrace _root_.KZHolonomy
 open QOU.MathlibExt.Braid
 
 -- The operator norm used by `KohnoAssembly` to make `kzBraidRep` land in matrices.

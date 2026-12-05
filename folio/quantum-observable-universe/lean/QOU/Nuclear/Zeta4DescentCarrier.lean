@@ -38,6 +38,7 @@ tier (flip-flop guard §8). All sorry-free, lean-direct verified.
 -/
 
 namespace QOU.QBeta
+open _root_.ZBarParity
 
 open QOU.QBeta.HopfCubic
 

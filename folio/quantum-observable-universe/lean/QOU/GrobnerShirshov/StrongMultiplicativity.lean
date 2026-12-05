@@ -25,7 +25,7 @@ declarations resting on that citation are deleted:
   nothing, and its citation was to the nonexistent theorem.
 
 Neither had a consumer. The Poisson structure, the quotient `U` and its defining relation
-are in `QOU.FormalGroups.SplayPoisson` (sorry-free).
+are in `FormalGroups.SplayPoisson` (sorry-free).
 
 What remains here is the presentation of a tensor product of two GS-presented algebras
 (Bokut–Chen 2014), still axiomatised.

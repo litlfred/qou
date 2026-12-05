@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Next Faddeev-WKB order: $S_1 = -\\tfrac{1}{2}\\log\\det \\mathfrak{D}_\\nabla$ is the categorical Green's function",
   lean: {
-    ref: "qou:QOU.QPochhammer.WKBGreensFunction",
+    ref: "qou:QPochhammer.WKBGreensFunction",
     validation: "not_checked",
   },
   uses: [

@@ -66,7 +66,7 @@ theorem whiteheadLaurent_volume_conjecture :
       (fun N : ℕ => (2 * Real.pi / N) * Real.log ‖evalL
         (Complex.exp (((Real.pi / N : ℝ) : ℂ) * Complex.I)) (Complex.exp_ne_zero _)
         (whiteheadLaurent N)‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   refine whiteheadLink_volume_conjecture.congr' ?_
   filter_upwards [Filter.eventually_ge_atTop 1] with N hN
   rw [laurent_at_kashaev_point hN]

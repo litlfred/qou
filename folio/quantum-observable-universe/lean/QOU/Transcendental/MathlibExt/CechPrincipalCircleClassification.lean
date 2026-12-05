@@ -41,11 +41,11 @@ set_option autoImplicit false
 universe w' w v u
 
 open CategoryTheory Opposite TopologicalSpace
-open QOU.CentralExtension
-open QOU.CentralExtension.CechGerbe
+open _root_.CentralExtension
+open CentralExtension.CechGerbe
 open StackGerbe
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 section ColimitH1
 
@@ -187,9 +187,9 @@ def CechH1.map {X : C} {F F' : Cᵒᵖ ⥤ GrpCat.{w}} {Cov : Cover.{w'} X → P
 
 end ColimitH1
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 /-! ## §1. Filtered Colimit Group Structure on `CechH1` and `CechH2` over `IsOpenCover X` -/
 
@@ -1255,4 +1255,4 @@ theorem paracompactCechChernHom_eq_one_iff
 
 end ParacompactChernHom
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech
