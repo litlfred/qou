@@ -92,3 +92,34 @@ Bring (the pentad or the 4-cycle point), so no choice is made by hand.
 Verdict: the stabiliser idea does not rescue a three-way label; it reproduces 1 + 2 with Z5 in
 place of Z3. Scope (a): this shows point-stabilisers of Σ₄ do not give it, not that no canonical
 structure can (the stabiliser of a vector in the triplet, or of a Prym class L, is untested).
+
+## Addendum 2: stabiliser of a vector in the triplet, and of a Prym class L
+
+**Vector in the triplet (exact group theory, standard).** A5 acts on the triplet as the rotation
+group of the icosahedron. The stabiliser of a nonzero vector is the cyclic rotation subgroup about
+its axis: Z5 (6 axes), Z3 (10 axes), Z2 (15 axes), trivial otherwise. **V4 fixes no nonzero vector**
+(its three axes are perpendicular and each is inverted by the other two). So a vector can force Z3,
+but the chosen vector is itself a choice among 20 vertices, and Z3 then acts on the orthogonal
+plane as a rotation: eigenvalues `ω, ω²`, a complex-conjugate pair. Over ℝ the two are distinguished
+only by an orientation of that plane, so the 2-versus-3 label is an **orientation bit, the same L/R
+bit as G9**, not an independent label. Result: 1 (the vector) plus an oriented doublet.
+
+**Prym class L.** The corpus Lean file `BringPrymRiemannRochGenerations` records the stabilisers of
+nonzero classes in `Pic⁰[3]` as F₃[S5]-modules: S4 and S3×S2 each fix `3² − 1 = 8` nonzero classes,
+and the alternating sheet has maximal stabiliser `A4 = S4 ∩ A5` (order 12) (docstring, §3
+`bringStdF3_stabilizer_subspaces`, `bringAltF3_stabilizer_subspaces`; not re-proved here). **This is
+the one case where V4 does appear:** `A4 ⊃ V4`, and the A4-restriction of the triplet is its
+irreducible 3, on which V4 acts by the three distinct nontrivial characters and the normaliser Z3
+permutes them cyclically. That gives a canonical *set* of three labels with a Z3 cyclic symmetry,
+the structure of A4 flavour models. What is still not canonical: the starting point of the cycle
+(no first generation), and L itself (a choice among classes with this stabiliser; S5 permutes
+them). Distinguishing members of the cycle is breaking the cyclic Z3.
+
+Revised verdict: **a canonical unlabelled triple with a cyclic Z3 symmetry exists exactly when the
+Prym class L has stabiliser A4**; a labelled triple needs the Z3 broken (a further choice), and
+nothing in the corpus forces L. Status: Reading, scope (a).
+
+Preregistration for the next step (not run): for every nonzero class in `F₃⁸` under the
+corpus S5-action, tabulate stabiliser order and whether it contains V4; prediction (from the
+docstring) is that A4-stabilised classes exist and form a single S5-orbit. A different outcome
+would refute the claim above that L is canonical up to S5.
