@@ -102,7 +102,14 @@ Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coo
 - Updated: 2026-12-05 01:25Z
 
 ### Derive shell structure and Coulomb shape — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfkGzP8AaWeNcLJqEunww5
-PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered positions with pion range. _(thread to update)_
+- Purpose: bean qou-jn4w (no shell term in production binding) and the Coulomb shape for A ≥ 5; derive, never fit.
+- Status: D1–D9 done. Shell residual sits at magic numbers (3.5 MeV Z, 6.3 MeV N). Oscillator, corpus Dirac point and square well all fail to bind 126. D9: pion-range fold edge a = 1.06 fm (too soft); λ̄_π/2 gives 0.53 fm. Lean BondStrandDecay (sorry-free): γγ bonds decay as E², range λ̄_π/2, Conditional on class StrandDecayMultiplies.
+- PRs: #11271 merged; #11684 open (D9 + BondStrandDecay). Issue #11258.
+- Branch: claude/nuclear-surface-fold-1796432885.
+- Beans: qou-jn4w (in-progress).
+- Waiting on user: nothing blocking.
+- Next: D10 preregistered Strutinsky shell test on the λ̄_π/2 folded edge (does 126 bind); check whether single-strand exchange trace vanishes over a filled block.
+- Updated-at: 2026-12-05 01:15Z
 
 ### Close neutron–proton splitting and Q_β gap — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBBtVdcPqGYZhjoS3j4Nyuz
 - **Purpose:** find where the free-neutron n–p mass splitting (m_n −486 ppm) and Q_β(n) error comes from. These are one unknown, since Q_β = (m_n − m_p) − m_e.
