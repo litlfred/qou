@@ -63,3 +63,17 @@ All 918 ingested library documents were re-reviewed for closure applicability (2
 | **Weak vertex width** | `jensen-nenciu2006b` | golden-rule width form | requirement | form only |
 | **Octet, m_s/m̂** | `arxiv-hep-ph-0103325v4`, `arxiv-1607.01632v2`, `arxiv-hep-ph-9511320v1` | q-deformed sum rules (q fitted in source) | comparator | covered by mass-gap T1 |
 | **Bond length d** | Möbius energy `arxiv-math-9301212v1`; cusp areas `arxiv-0808.2716v4` | energy is scale-invariant; area inequalities only | context | none fixes a scale |
+
+## Ten-paper upload addendum (2026-12-05, issue 12224)
+
+Per-paper table, read depth and the half-twist probe in [`2026-12-05-uploads-ten-papers-review.md`](2026-12-05-uploads-ten-papers-review.md). Three of the ten were already held (Borsányi 2015, Orellana 1998, Aiston–Morton 1997). No paper closes a gap.
+
+| Gap | Papers added | What each gives | Verdict | Status of tests |
+|---|---|---|---|---|
+| **Binding, SU(4) structure, contact budget** | Lu et al. 1812.10928 | SU(4)-invariant pionless lattice interaction, one three-body contact, four fitted parameters | comparator / context (a fit) | none |
+| **Alpha-cluster binding, edge share** | Elhatisari et al. 1602.04539 | alpha-like energies as integer multiples of E(4He) for a nonlocal interaction; experiment gives 2.000, 3.257, 4.510, 5.677 | comparator | alpha-multiple ratio test stated, not run (needs production table) |
+| **Electron word, half-twist** | Snyder–Tingley 0810.0084 | half-ribbon element, pivotal sign choice, Z/4 twist for sl4 | context | half-twist probe on H_3(q): 5 of 5 pass, electron (2,1) character 0 for all q (already recorded) |
+| **Hecke closures, cables** | Morton–Manchón 0707.2851 | Schur functions and Turaev basis of the Homfly skein | background | none |
+| **Torus-knot invariants** | Brini–Eynard–Mariño 1105.2012 | B-model curve for torus knots | background | none |
+| **R-matrix convention audits** | Terekli 2610.07867 | exact residual-matrix checks of YBE and coproduct | tool | not run |
+| **Web categories, Schur–Weyl** | Wu 2024 thesis | web and clasp reviews; no U_q(su4) Casimir statement found | background | none |
