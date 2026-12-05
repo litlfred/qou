@@ -273,6 +273,17 @@ by 1.4× to 3.5×.** No reading is wired, and none is preferred by its miss. The
 where the split nucleus's chart rises to ≈ 0.85 and any coupler drives the coupled chart close to 0. The missing datum is
 therefore sharper: a reason why a three-body letter should not collapse the coupled chart at high colour.
 
+**M5's Cauchy–Schwarz share as the weight** (`computations/probes/mtower/m1_brunnian_share_weight_probe.py`, output
+`.out.txt`). M5 (PR #11701, `QOU/MassTheory/CouplerShareCauchySchwarz.lean`) shows the Markov state is positive at q₀:
+the letters are symmetric and the block weights [J+1] > 0. So the unbounded ρ_k above says only that β is not a
+contraction. M5's bounded share is s_k = τ(Sβ)²/(τ(SSᵀ)τ(βᵀβ)) ∈ [0, 1]. M5's K = 3 values: ³H 4.06e-3, 2.09e-9,
+5.26e-12; ³He 5.62e-3, 1.32e-9, 2.00e-10. With w = s_k in the mixture, u₃ to K = 3 is 3.72e-4 (³H) and 5.10e-4 (³He)
+dimensionless, that is about 2 keV. The full coupler gives 0.43 and 0.37 at the same K. The share is so small that
+s_k·|ρ_k| stays well below 1 through k = 3, so the coupler barely enters. k ≥ 4 needs M5's s_k. If s_k keeps collapsing, this
+reading leaves u₃ ≈ 0, about 1000× below AME. This is recorded, not chosen, and a scored row would need Carl's tap. With
+the earlier readings, the derived readings now bracket AME: the unweighted ones over-bind (1.4–3.8×) and the share one
+nearly removes the binding.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
