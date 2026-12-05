@@ -29,7 +29,7 @@ cases, because the `A`-only part cancels in an isobaric difference (`correction_
 
 namespace QOU.Nuclear.T1InterfacePairing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Number of completed like pairs: `⌊N/2⌋ + ⌊Z/2⌋`. -/
 def pairCount (N Z : ℕ) : ℕ := N / 2 + Z / 2
@@ -59,7 +59,7 @@ common to all nuclei: the binding missing from the bond network is `P·pairCount
 function `ref A` of the mass number alone. The paper reads `P = −U₁·ln μ₊(q₀)` with `μ₊` the
 isospin-triplet interface scalar (`conj:t1-interface-pairing`); that reading is not part of the
 class. -/
-class PairBonus (R : Type*) [Field R] where
+class PairBonus (R : Type*) [CommRing R] where
   /-- the pair bonus of one completed like pair -/
   P : R
   /-- the `A`-only part, absorbed by the bond network -/
