@@ -73,10 +73,11 @@ theorem sum_range_absTerm_le (x : ℚ) (m : ℕ) : ∑ k ∈ range m, absTerm x 
   rw [range_eq_Ico]
   exact sum_Ico_absTerm_le x (Nat.zero_le m)
 
-/-- **The defect bound.** -/
-theorem abs_expPartial_mul_sub_le (m : ℕ) (x y : ℚ) :
+/-- The defect bound in terms of absolute-term sums. -/
+theorem abs_expPartial_mul_sub_le_sums (m : ℕ) (x y : ℚ) :
     |E m x * E m y - E m (x + y)| ≤
-      expRate x (m / 2) * expRate y 0 + expRate x 0 * expRate y (m / 2) := by
+      (∑ i ∈ Ico (m / 2) m, absTerm x i) * (∑ j ∈ range m, absTerm y j) +
+        (∑ i ∈ range m, absTerm x i) * (∑ j ∈ Ico (m / 2) m, absTerm y j) := by
   set h := m / 2
   set P := range m ×ˢ range m
   set f : ℕ × ℕ → ℚ := fun p => absTerm x p.1 * absTerm y p.2
@@ -103,19 +104,25 @@ theorem abs_expPartial_mul_sub_le (m : ℕ) (x y : ℚ) :
         have e2 : P.filter (fun p => h ≤ p.2) = range m ×ˢ Ico h m := by
           ext ⟨i, j⟩; simp only [P, mem_filter, mem_product, mem_range, mem_Ico]; omega
         rw [e1, e2, sum_mul_sum, sum_mul_sum, sum_product, sum_product]
-    _ ≤ expRate x h * expRate y 0 + expRate x 0 * expRate y h := by
-        have a1 := sum_Ico_absTerm_le x (show h ≤ m by omega)
-        have a2 := sum_Ico_absTerm_le y (show h ≤ m by omega)
-        have b1 := sum_range_absTerm_le x m
-        have b2 := sum_range_absTerm_le y m
-        have c1 : 0 ≤ ∑ i ∈ Ico h m, absTerm x i := sum_nonneg fun _ _ => absTerm_nonneg x _
-        have c2 : 0 ≤ ∑ j ∈ range m, absTerm y j := sum_nonneg fun _ _ => absTerm_nonneg y _
-        have c3 : 0 ≤ ∑ i ∈ range m, absTerm x i := sum_nonneg fun _ _ => absTerm_nonneg x _
-        have c4 : 0 ≤ ∑ j ∈ Ico h m, absTerm y j := sum_nonneg fun _ _ => absTerm_nonneg y _
-        have d1 : 0 ≤ expRate x h := c1.trans a1
-        have d2 : 0 ≤ expRate y 0 := c2.trans b2
-        have d3 : 0 ≤ expRate x 0 := c3.trans b1
-        gcongr
+
+/-- **The defect bound.** -/
+theorem abs_expPartial_mul_sub_le (m : ℕ) (x y : ℚ) :
+    |E m x * E m y - E m (x + y)| ≤
+      expRate x (m / 2) * expRate y 0 + expRate x 0 * expRate y (m / 2) := by
+  set h := m / 2
+  refine (abs_expPartial_mul_sub_le_sums m x y).trans ?_
+  have a1 := sum_Ico_absTerm_le x (show h ≤ m by omega)
+  have a2 := sum_Ico_absTerm_le y (show h ≤ m by omega)
+  have b1 := sum_range_absTerm_le x m
+  have b2 := sum_range_absTerm_le y m
+  have c1 : 0 ≤ ∑ i ∈ Ico h m, absTerm x i := sum_nonneg fun _ _ => absTerm_nonneg x _
+  have c2 : 0 ≤ ∑ j ∈ range m, absTerm y j := sum_nonneg fun _ _ => absTerm_nonneg y _
+  have c3 : 0 ≤ ∑ i ∈ range m, absTerm x i := sum_nonneg fun _ _ => absTerm_nonneg x _
+  have c4 : 0 ≤ ∑ j ∈ Ico h m, absTerm y j := sum_nonneg fun _ _ => absTerm_nonneg y _
+  have d1 : 0 ≤ expRate x h := c1.trans a1
+  have d2 : 0 ≤ expRate y 0 := c2.trans b2
+  have d3 : 0 ≤ expRate x 0 := c3.trans b1
+  gcongr
 
 /-- **Agreeing cuts.** No lower probe of either cut lies above an upper probe of the other:
 the two cuts have the same real point, stated on probes. -/

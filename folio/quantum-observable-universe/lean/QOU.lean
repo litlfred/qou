@@ -60,6 +60,7 @@ import QOU.Core.LogCutOrder
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ExpCutAdd
 import QOU.Core.ExpLogCut
+import QOU.Core.LogCutAdd
 import QOU.Core.FHWExponentWindowAlgebra
 import QOU.Core.IntraOrderingInvarianceConfinement
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
