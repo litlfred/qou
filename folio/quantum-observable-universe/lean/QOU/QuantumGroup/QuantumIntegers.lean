@@ -105,4 +105,58 @@ example : u (0 : Int) 2 = 0 := by decide
 /-- `t = -1` (`q = e^{2πi/3}`, `ℓ = 3`, `q^3=1`). -/
 example : u (-1 : Int) 3 = 0 := by decide
 
+/-- Chebyshev shift: `[n+2ℓ] + [n] = y·[n+ℓ]`, `ℓ = k+1`, `y = [ℓ+1] - [ℓ-1]` (class of `Fr* V(1)`). -/
+theorem u_shift (t : R) (k n : Nat) :
+    u t (n + 2*(k+1)) + u t n = (u t (k+2) - u t k) * u t (n + (k+1)) := by
+  have e : n + 2*(k+1) = (n+k+1) + k + 1 := by omega
+  have e2 : n + (k+1) = n + k + 1 := by omega
+  rw [e, e2]
+  have a1 := u_add t (n+k+1) k
+  have a2 := u_add t n k
+  have a3 := u_add t (n+1) k
+  have e3 : n + 1 + k + 1 = n + k + 1 + 1 := by omega
+  rw [e3] at a3
+  have c := u_cassini t k
+  have r1 := u_succ_succ t n
+  have r2 := u_succ_succ t k
+  rw [show n + k + 1 + 1 = n + k + 2 from rfl] at a1 a3
+  grind
+
+/-- The Frobenius class `y = [ℓ+1] - [ℓ-1]` (`ℓ = k+1`), the class of `Fr* V(1)` in `K₀`;
+it equals `2 T_ℓ(t/2)`. -/
+def frob (t : R) (k : Nat) : R := u t (k+2) - u t k
+
+/-- Steinberg factorisation of Weyl characters on the Steinberg line:
+`[V(ℓ(m+1) - 1)] = [V(ℓ-1)] · [Fr* V(m)]`, i.e. `[ℓ(m+1)] = [ℓ]·u_{m+1}(y)`. -/
+theorem u_steinberg (t : R) (k m : Nat) :
+    u t ((k+1)*(m+1)) = u t (k+1) * u (frob t k) (m+1) := by
+  induction m using Nat.strongRecOn with
+  | _ m ih =>
+    match m with
+    | 0 => simp [u]; grind
+    | 1 =>
+      have := u_shift t k 0
+      have e : (k+1)*(1+1) = 0 + 2*(k+1) := by omega
+      rw [e]
+      simp [u, frob] at this ⊢
+      grind
+    | (j+2) =>
+      have a := ih (j+1) (by omega)
+      have b := ih j (by omega)
+      have s := u_shift t k ((k+1)*(j+1))
+      have e1 : (k+1)*(j+2+1) = (k+1)*(j+1) + 2*(k+1) := by
+        rw [show j+2+1 = (j+1)+2 by omega, Nat.mul_add]; omega
+      have e2 : (k+1)*(j+1) + (k+1) = (k+1)*(j+1+1) := by
+        exact (Nat.mul_succ _ _).symm
+      rw [e2] at s
+      rw [e1]
+      have r := u_succ_succ (frob t k) (j+1)
+      rw [show j + 2 + 1 = (j+1)+2 by omega, r]
+      have : u t ((k+1)*(j+1) + 2*(k+1)) = frob t k * u t ((k+1)*(j+1+1)) - u t ((k+1)*(j+1)) := by
+        unfold frob; grind
+      rw [this, a]
+      have b' := b
+      rw [b']
+      grind
+
 end QOU.QuantumGroup

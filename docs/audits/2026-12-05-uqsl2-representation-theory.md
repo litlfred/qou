@@ -118,6 +118,9 @@ the Steinberg line (singular): V(μ) = L(μ) = T(μ) is simple, tilting and (ove
   V(n), V(2ℓ−2−n), dim 2ℓ.
 * **Characters.** The character map is injective on K₀ of f.d. type 1 modules and K₀(Rep U^{Lus}) ≅ ℤ[X],
   with basis [V(n)] = U_n(X/2). Frobenius: [Fr*V(1)] = [V(ℓ)] − [V(ℓ−2)] = 2T_ℓ(X/2) (first-kind Chebyshev).
+  **Lean (`u_steinberg`):** with y = [ℓ+1] − [ℓ−1] (`frob`), [ℓ(m+1)] = [ℓ]·u_{m+1}(y), i.e. the Weyl character of
+  V(ℓ(m+1)−1) is the Steinberg character times the Frobenius twist of V(m), and the negligible ideal (u_ℓ) contains every
+  [ℓ(m+1)]. Supporting lemma `u_shift`: [n+2ℓ] + [n] = y·[n+ℓ].
   So the **characters of all simple, Weyl, tilting modules are explicit Laurent polynomials**; the new feature at a root
   of unity is that simple ≠ Weyl, not that characters are missing.
 * **Quantum dimension at a root of unity.** `u_periodic`/`u_pred_sq` (Lean): if [ℓ] = 0 then
@@ -150,8 +153,12 @@ the Steinberg line (singular): V(μ) = L(μ) = T(μ) is simple, tilting and (ove
   On Grothendieck rings: K₀(Verlinde) = ℤ[X]/(U_{ℓ−1}(X/2)), U_{ℓ−1} being the class of [St]; characters are
   evaluations X = 2cos(πj/ℓ), j = 1..ℓ−1, with S-matrix √(2/ℓ)·sin(π(r+1)j/ℓ).
   (The braiding depends on a choice of root of q^{1/2} and, for ℓ odd, on a ℤ/2 sign twist (†).)
-* **Thick tensor ideals of Tilt.** Ostrik classifies them by two-sided cells of the affine Weyl group.
-  For sl₂ there are two nontrivial cells, giving exactly three ideals: 0 ⊂ ⟨T(ℓ−1)⟩ (negligible) ⊂ Tilt. (†)
+* **Tensor ideals of Tilt.** Checked against the abstract of
+  [Ostrik, q-alg/9611033](https://arxiv.org/abs/q-alg/9611033): for each right cell A of the affine Weyl group the tilting
+  modules with weights in alcoves of cells strictly below A form a tensor ideal, generalising Andersen's negligible ideal
+  (the cell {e}). **It does not claim these are all tensor ideals, and says nothing about sl₂.** My earlier
+  "exactly three ideals for sl₂" was a recollection and is **not confirmed**; I withdraw it. What is established for
+  sl₂: 0 ⊂ ⟨T(ℓ−1)⟩ (negligible) ⊂ Tilt are tensor ideals. Whether there are others is open here.
 * **Tensor ideals of the f.d. category.** Via support varieties, with H^•(u_q, k) ≅ O(N), N the nilcone of sl₂ (Ginzburg–Kumar),
   thick tensor ideals of the stable category correspond to specialisation-closed subsets of P¹ (†; standard
   BIK-type statement, not rechecked here).
@@ -186,13 +193,28 @@ the type −1 (sign) modules and the K₀ ring statement; the three-ideal classi
 Frobenius character 2T_ℓ(X/2). These are candidate content blocks; the owner decides whether to promote any
 (ask-owner rule, new content).
 
-## 5. What is proved here versus recalled
+## 5. Verification status of the recalled items (checked against sources on 2026-12-05)
 
-* Proved in Lean (sorry-free, any commutative ring): addition formula, Cassini identity, CG dimension identity,
+| Item | Status | Source read |
+|---|---|---|
+| Block quiver of u_q(sl₂) (two vertices, arrows τ₁^±, τ₂^±, relations τ_i^±τ_i^∓ = 0, τ₁^±τ₂^∓ = τ₂^±τ₁^∓), 8-dim basic block algebra | checked | [arXiv 0901.4221](https://arxiv.org/pdf/0901.4221v2), for the restricted quantum group at a primitive 2p-th root (so K^{2p}=1, two simples per index; the ℓ-odd u_q has half as many simples, same block shape) |
+| P_s^± top and socle X_s^±, Loewy length 3, dim 2p; P = injective | checked | same |
+| Tame representation type; Kronecker/Ã₁ real and imaginary root families | checked (stated there as known, attributed to Suter/Xiao) | same; original Suter 1994 and Xiao 1997 not opened |
+| Centre dimension (3ℓ−1)/2 for sl₂; regular block contributes 3, Steinberg 1; regular block local algebra {1,t,s}, t s = t² = s² = 0 | checked | [arXiv math/0107098](https://arxiv.org/pdf/math/0107098), Cor. 6.2, Thm 5.5; it says this agrees with Kerler |
+| 3p−1 for the K^{2p}=1 version (FGST) | not checked (FGST not opened); consistent with the same block count | none |
+| Ostrik's tensor ideals | partly checked, see §3.4; "exactly three for sl₂" **withdrawn** | Ostrik abstract |
+| Thick tensor ideals of the f.d. category via P¹ | still recalled | none |
+| Hopf-subalgebra and Hopf-ideal lists (§2.9, §3.5), primitive ideals §2.8 | still recalled | none |
+| Linkage, Steinberg and Donkin tensor product theorems, tilting classification | still recalled (standard; Andersen, APW) | none |
+| Kerler / Suter / Xiao originals | not opened | none |
+
+## 6. What is proved here versus recalled
+
+* Proved in Lean (sorry-free, any commutative ring): Steinberg factorisation `u_steinberg` and shift `u_shift`, addition formula, Cassini identity, CG dimension identity,
   periodicity and 2ℓ-periodicity at [ℓ] = 0, [ℓ−1]² = 1, classical limit [n] = n at t = 2,
   explicit zeros at ℓ = 2, 3.
 * Verified by hand here: Casimir eigenvalue, dimension count ℓ³ of u_q, centre count (3ℓ−1)/2 from block decomposition,
   highest-weight dimension formula.
 * Recalled from the literature (†): everything else marked.
 
-Next steps if wanted: Lean for the character ring K₀ ≅ ℤ[X] with Steinberg decomposition; a content block per §3.2–3.4.
+Not formalised: injectivity of the character map on K₀ and the full ring isomorphism K₀ ≅ ℤ[X] (needs polynomial rings; the Lean file works over an arbitrary commutative ring R in place of ℤ[X], with t the class of V(1)).
