@@ -9,7 +9,7 @@ Sibling docstub at `appendix-surreals/borel-partial-resolution.lean`.
 
 namespace QOU.AppendixSurreals.BorelPartialResolution
 
-open QOU.Infra.BorelRank
+open BorelRank
 
 /-- **Definitional unfolding of `borelRankPredicted`** (`prop:borel-partial-resolution`,
     arithmetic core). `borelRankPredicted n r1 r2` evaluates to `r1 + r2` for even `n` and

@@ -58,7 +58,7 @@ namespace QOU.Archimedean.TauFunctorReduction
 
 open QOU.Machinery
 open QOU.Machinery.HeckeBraidedCategory
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open TauRhoHodgeLiftInterface
 open Matrix
 
 /-- **The observation frame `τ_∞`.** Modelling the two composable halves of the

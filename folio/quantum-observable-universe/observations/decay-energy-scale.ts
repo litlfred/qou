@@ -10,4 +10,5 @@ export default conjecture({
   title: "C3: the \u03b2-decay energy scale",
   lean: { ref: "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale" },
   tags: ["beta-decay"],
+  uses: ["def:sector-labelled-mass"],
 });
