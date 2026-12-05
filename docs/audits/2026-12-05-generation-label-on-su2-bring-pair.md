@@ -269,3 +269,12 @@ the two kernels, the rulings, and 2 ↔ 2′), and that J[2]^{A₅} = J[3]^{A₅
 between the Z/5 twists and the F₃ Prym classes. So both sides carry "S₅/A₅ acts by −1" but on unrelated modules.
 This is a shared parity, not a tie: no equivariant map, and no relation between the Dirac label and L is claimed.
 The three zero Dirac classes are not read as generations.
+
+**Addendum 10b: odd elements outside S₄ (computed on D, all of S₅).** Lean `sigma_carries_Lvec`: with
+`Lvec j a` = (2a at index j, a elsewhere), any σ ∈ S₅ carries `Lvec j a` to `Lvec (σ j) (sgn σ · a)`. So an
+element outside S₄ does not act on ±L at all: it carries the A₄-line of index j to the A₄-line of index σ j (the
+5 conjugate A₄ lines are permuted like the 5 points), with scalar sgn σ. Example σ = (0 4): (1,1,1,1,2) ↦
+(1,2,2,2,2) = −(2,1,1,1,1). The "−1" is therefore a statement about the S₄ stabiliser (σ j = j); outside S₄ the
+sign is carried along with a change of line. For the Dirac thread's question, the parity bit S₅/A₅ acts on ±L
+only through the scalar sgn σ together with a permutation of the five A₄-lines; there is no S₅-equivariant
+identification of a single ±L with the Z/5 classes ±2 (no A₅-equivariant map exists, per their J[3]^{A₅} = 0).
