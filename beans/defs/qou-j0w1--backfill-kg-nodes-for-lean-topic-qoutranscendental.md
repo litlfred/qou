@@ -19,3 +19,6 @@ Library modules in topic `QOU.Transcendental` with no block in the paper: 392 ne
 
 ## 2026-12-05 batch 2
 PR 11793 (same branch), commit f208a7991. Blocks: prop:five-two-volume-constant, lem:five-two-shape-bounds, lem:five-two-angles-exceed-two-ninths-pi, prop:figure-eight-volume-below-five-two. FiveTwoAngleSum triaged internal. Coverage for QOU.Transcendental is now 64 covered / 905 needs-block / 2 internal. Blind QA found no math errors, and its 11 wording fixes are applied. Deferred: the Clausen, ClausenValueBounds, WhiteheadSaddleClausen and BlochWigner* modules, until tnz8 PRs 11689 and 11655 land, because they move those modules to Core. Next: FiveTwoNinthPower is covered; remaining 5₂ modules are MathlibExt.FiveTwo* and Nuclear.FiveTwo* (check S-MX PR 11666 renames first).
+
+## 2026-12-05 batch 3
+PR 11990. Blocks: lem:rogers-dilogarithm-reflection, thm:rogers-abel-five-term, prop:five-two-branch-data-reflection-sum. Ledger regenerated (main's had drifted); internal dispositions for FigureEightKashaevHabiroReading and FiveTwoAngleSum re-applied, since a changed file hash had dropped them. Coverage 75 / 1029 / 3. Next: the Ohtsuki 5₂ chain (Nuclear.FiveTwo*, MassTheory.FiveTwo*); note that other modules in the topic are being moved by tnz PRs.
