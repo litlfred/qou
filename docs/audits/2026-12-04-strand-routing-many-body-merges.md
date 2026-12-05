@@ -167,6 +167,13 @@ reading 3 at q0.** So at A = 5 through length 6, nothing passes above the pair b
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
+**A = 6, lengths 5 and 6 (run 2026-12-04/05, nucleon-block prefix, PRs 11652 and 11659).** Pair bound
+⌊18/2⌋ = 9. Length 5 has no classically admissible word with 10 merges. Length 6, any number of support
+components: 56 commutation classes with 10 merges, all of cycle type (5,4,3,2), and **all 56 fail
+reading 3 at q0**, with lowest failing level 5, 7 or 8, inside the first three nucleons as the
+locality section below predicts (`merge-cap-A6-L6-m10-c0.jsonl`, on PR 11659). Twelve merges have no
+classically admissible word at length 6.
+
 ## Why the long-cycle words fail: the failure is local (probe `strand_routing_locality`)
 
 Every A = 5 word above the pair bound that fails reading 3 at q0 at a level m ≤ 8 (450 words,
