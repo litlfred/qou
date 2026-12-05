@@ -224,7 +224,7 @@ theorem hasseDavenportProduct_two {F : Type*} [Field F] [Fintype F] (ρ χ : Mul
     (ψ : AddChar F ℂ) (hρ : orderOf ρ = 2) (hψ : ψ.IsPrimitive) (h : ∀ j < 2, χ * ρ ^ j ≠ 1) :
     ∏ j ∈ Finset.range 2, gaussSum (χ * ρ ^ j) ψ =
       (χ⁻¹ ((2 : ℕ) : F)) ^ 2 * gaussSum (χ ^ 2) ψ * ∏ j ∈ Finset.Ico 1 2, gaussSum (ρ ^ j) ψ := by
-  classical
+  skip
   have h0 : χ ≠ 1 := by simpa using h 0 (by norm_num)
   have h1 : χ * ρ ≠ 1 := by simpa using h 1 (by norm_num)
   have hq : (Fintype.card F : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
