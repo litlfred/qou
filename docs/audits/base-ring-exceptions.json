@@ -152,6 +152,11 @@
    "pr": "#11513",
    "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
   },
+  "QOU/Core/CutApply.lean": {
+   "field-class": 1,
+   "pr": "cut-apply",
+   "reason": "operations on cuts over an ordered field K: Located / WithinResolution (QOU.Core.LawvereCut) are defined over an ordered field, and locatedness of a sum halves ε; same carrier as LawvereCut/CutLimit/ArchimedeanStep"
+  },
   "QOU/Core/HeckeBlockBondCubicY2111.lean": {
    "field-class": 1,
    "field-tactic": 25,
