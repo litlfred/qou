@@ -7,7 +7,8 @@ import io, sys, types, runpy, contextlib
 from pathlib import Path
 from mpmath import mp, mpf, matrix
 import sympy as sp
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 Q0 = mpf("1.1099785827513808")
 stub = types.ModuleType("q_parameter"); stub.Q_MP = Q0; sys.modules["q_parameter"] = stub
 old = Path(__file__).resolve().parent.parent / "magnetic_moment_definition" / "rank_projected_moment_probe.py"

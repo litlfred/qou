@@ -8,7 +8,8 @@ from pathlib import Path
 from mpmath import mp, mpf
 import sympy as sp
 
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 Q0 = mpf("1.1099785827513808")  # recorded proton pin (same literal the rank probe uses for sv)
 stub = types.ModuleType("q_parameter"); stub.Q_MP = Q0
 sys.modules["q_parameter"] = stub
