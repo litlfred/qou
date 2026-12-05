@@ -196,3 +196,32 @@ Probe [`gg_closure_identification_probe.py`](../../computations/probes/gg_closur
 **Reading.** The γγ rule derives the nucleon (Borromean, which is the old ³He link) and, for A = 2, 3, a **multi-component link with no volume**, not 6₂ or 8₁₁. So the hand-assigned 6₂ and 8₁₁ are not derivable from the current γγ words; they are a different kind of object (one component, positive volume) and nothing in the derived words contains them. The ³H versus ³He distinction that the old assignment carried (8₁₁ against L6a4) disappears in the derived route.
 
 **What would be needed for a derivation** (stated, not done): a ruled γγ nuclear word (`qou-ales`, still open, the replacement of `nuc11_interleaved` and of the superseded interface letters) whose closure or whose Markov-trace data separates ²H, ³H, ³He. Until then the assigned knots remain labelled assignments by census and must not be quoted as derived.
+
+---
+
+# Part IV. Candidate hyperbolic knots not yet seen in the corpus (owner request 2026-12-05 20:26Z)
+
+Request, verbatim: *"I need candidates for these hyperbolic [knots] which Bring surface embeddings that we can use for the Dynamics or mass or beta decay or somehow involved and appear in the braid relations and we have not seen them yet?"* Sections 15 and 16 are PREREGISTRATION, written before the probe in section 17 was run. Scope (a). Nothing wired.
+
+## 15. Reading of the request and the filters
+
+I read it as: list hyperbolic knots that (i) are Bring-embeddable in the corpus sense (Seifert genus ≤ 4), (ii) arise as closures of words in the braid generators σ₁, σ₂ of B₃ (the Hecke algebra H₃ the mass channel lives in), (iii) are admissible under a structural, non-fitted filter the corpus already uses, and (iv) are not yet named anywhere in `folio/quantum-observable-universe` (`.md` or `.ts`).
+
+**Literature note.** Closures of 3-braids are classified by Murasugi's normal form (Murasugi 1974, *On closed 3-braids*); alternating knots with non-torus, prime diagrams are hyperbolic (Menasco 1984); the genus is read off knot Floer homology (Ozsváth–Szabó 2004: HFK detects the Seifert genus). The three facts make the enumeration below exact rather than heuristic.
+
+**Structural filters, fixed now, none looks at a measured value.**
+- F-a. One component (a knot).
+- F-b. Hyperbolic: all 25 SnapPy retriangulations geometric and the exterior identified.
+- F-c. Seifert genus ≤ 4, from `knot_floer_homology` (exact).
+- F-d. γγ linking neutrality in its knot case: exponent sum (writhe of the braid word) 0.
+- F-e. Reading 3 on three strands: the trace of the word in the two-dimensional H₃(q) representation at q₀ (proton pin, q₀ = 1.1099785827513808, only used to fix the sign) is ≥ 0. The representation is σ₁ = diag(q, −q⁻¹), σ₂ = [[−1/(q(q²+1)), 1], [(q²−q+1)(q²+q+1)/(q²+1)², q³/(q²+1)]], found symbolically (satisfies the braid relation and the Hecke relation; its lower-right entry is the convention-D Markov parameter q³/(q²+1)). The one-dimensional block has weight 1 for words of writhe 0.
+- F-f. Not seen: the knot's name does not occur in the corpus.
+
+**Calibration (must pass or the F-e result is void).** The 2026-11-25 γγ probe finds that of `V^m`, `V = σ₁σ₂⁻¹`, m = 1…6, only m = 3 and m = 6 pass reading 3. The same trace test here must give exactly {3, 6}.
+
+## 16. Words and counts
+
+All words `σ₁^{a₁} σ₂^{−b₁} … σ₁^{a_k} σ₂^{−b_k}` with `a_i, b_i ∈ {1,2,3}`, `k = 1, 2, 3` (9 + 81 + 729 = 819 words), the Murasugi-type alternating 3-braids; this is a closed, pre-declared family, not a search against any number. Each word is reduced to a knot type by SnapPy; duplicate knot types are merged. Non-alternating 3-braid classes (including 5₂ and the Δ²-twisted ones) are **not** covered, which is stated as a limitation, not a finding.
+**Trial count.** 819 words; 25 retriangulations per distinct hyperbolic knot; exact genus per knot; exact (symbolic then rational-at-q₀) matrix products.
+**Scope of any negative:** (a). A knot absent from the list is absent from this family only.
+**No empirical input:** q₀ enters only the sign of one trace; no mass, binding energy or CODATA number is compared.
