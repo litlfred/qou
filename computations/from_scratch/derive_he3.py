@@ -67,7 +67,7 @@ if __name__ == "__main__":
     # Step 3: paper formula B = m_e · ρ · tr_M
     M_E = M_E_MEV
     B_pred = M_E * rho * tr_M_q0
-    B_AME = _NI.AME2020_B_He3_MEV_4DP_ALT2
+    B_AME = _NI.AME2020_B_He3_MEV
     err = (B_pred - B_AME) / B_AME * 100
     print(f"Paper formula B = m_e · ρ · tr_M:")
     print(f"  B_pred = {M_E} · {rho} · {tr_M_q0:.6f} = {B_pred:.6f} MeV")

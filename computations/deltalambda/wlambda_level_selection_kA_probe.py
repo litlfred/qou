@@ -76,9 +76,9 @@ Q0_MP = Q_MP   # same proton pin as Q0_PROTON, at compute dps
 KMAX = 10
 
 # AME2020 binding energies B (MeV), light nuclei (well-known constants).
-NUCLEI = [("2H", 2, _NI.AME2020_B_H2_MEV_3DP), ("3H", 3, _NI.AME2020_B_H3_MEV_3DP), ("3He", 3, _NI.AME2020_B_He3_MEV_3DP),
-          ("4He", 4, _NI.AME2020_B_He4_MEV_3DP), ("6Li", 6, _NI.AME2020_B_Li6_MEV_3DP), ("7Li", 7, _NI.AME2020_B_Li7_MEV_3DP),
-          ("9Be", 9, _NI.AME2020_B_Be9_MEV_3DP), ("12C", 12, _NI.AME2020_B_C12_MEV_3DP), ("16O", 16, _NI.AME2020_B_O16_MEV_3DP)]
+NUCLEI = [("2H", 2, _NI.AME2020_B_H2_MEV), ("3H", 3, _NI.AME2020_B_H3_MEV), ("3He", 3, _NI.AME2020_B_He3_MEV),
+          ("4He", 4, _NI.AME2020_B_He4_MEV), ("6Li", 6, _NI.AME2020_B_Li6_MEV), ("7Li", 7, _NI.AME2020_B_Li7_MEV),
+          ("9Be", 9, _NI.AME2020_B_Be9_MEV), ("12C", 12, _NI.AME2020_B_C12_MEV), ("16O", 16, _NI.AME2020_B_O16_MEV)]
 
 
 def contains(lam, mu):

@@ -1,7 +1,7 @@
 {
   "computation": "beta-decay-from-q",
   "auditOnly": "docs/audits/categorical-vs-fitted-q-decay-ba.md",
-  "timestamp": "2026-12-01T00:04:34.172298+00:00",
+  "timestamp": "2026-12-04T18:39:10.343436+00:00",
   "description": "Verification that beta decay half-lives depend on q and \u03bc\u2080 alone. All standard-physics constants (G_F, m_e) decompose into q-dependent factors times the single dimensional scale \u03bc\u2080.",
   "substrate_parameter": {
     "q": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -111,10 +111,10 @@
   ],
   "scriptFile": "beta-decay-from-q.py",
   "scriptHash": "fa8ff5600190",
-  "scriptCommitSha": "be268440cd97aa601842f1f15665262227b2ac58",
-  "commitSha": "58256810215bf2291b3a7a3577dc071506cbbfcb",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "engine": "python",
-  "computedAt": "2026-12-01T00:04:34.337249+00:00",
+  "computedAt": "2026-12-04T18:39:10.367952+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -199,7 +199,7 @@ def main() -> int:
 
     builder.add_data("results", all_results)
     builder.add_assertion(
-        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV_8DP,
+        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
         tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
     )
     builder.save()

@@ -100,8 +100,10 @@ def main() -> int:
     bare = q * bal(4) * bal(6) * bal(8)
 
     def solve(T: mpf, s: int, c: mpf) -> mpf:
-        f = lambda a: 1 / a - (T + s * a * H * (1 - c * a))  # noqa: E731
-        return 1 / mp.findroot(f, 1 / T)
+        import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+        _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+        from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+        return 1 / schwinger_branch(T, H, c, s=s)
 
     def fixed(T: mpf, s: int, c: mpf, kappa: mpf) -> mpf:
         return T + s * kappa * H * (1 - c * kappa)
@@ -169,8 +171,8 @@ def main() -> int:
                      (alpha_em, "kappa = alpha_em(0)"), (mpf(0), "kappa = 0")]:
         P(f"  {lab:28s} kappa={mp.nstr(kap, 8):>12s} " + miss(fixed(T, -1, hbar ** 2, kap)))
     # 1-sigma window in kappa
-    lo = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp + sig), a_v)
-    hi = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp - sig), a_v)
+    lo = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp + sig), a_v)  # measured-inverse: target is the measured N_exp +- sigma
+    hi = mp.findroot(lambda k: fixed(T, -1, hbar ** 2, k) - (N_exp - sig), a_v)  # measured-inverse: target is the measured N_exp +- sigma
     P(f"  1-sigma window kappa in [{mp.nstr(lo, 8)}, {mp.nstr(hi, 8)}];  relative to m_p/v: "
       f"[{mp.nstr(lo / a_v, 6)}, {mp.nstr(hi / a_v, 6)}]")
 

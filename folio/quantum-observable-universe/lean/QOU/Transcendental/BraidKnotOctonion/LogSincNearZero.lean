@@ -50,6 +50,8 @@
 
   -- Ref: [leitner2026] QOU/Knot/KashaevEndpointSplit.lean          (defines logSinc)
   -- Ref: [leitner2026] QOU/MathlibExt/CompositeEulerMaclaurin.lean (the rule applied)
+
+Archimedean step: T2 abs_sum_logSinc_sub_euler_maclaurin (Euler–Maclaurin for logSinc near zero).
 -/
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv

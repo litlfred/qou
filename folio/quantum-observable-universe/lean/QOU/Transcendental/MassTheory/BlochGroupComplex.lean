@@ -62,6 +62,7 @@ admits other regulators; this file says nothing about them.
 -/
 
 namespace QOU.Archimedean.BlochGroupComplex
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open QOU.Archimedean.SubstantiveFillers QOU.Archimedean.FiveTermProof
 

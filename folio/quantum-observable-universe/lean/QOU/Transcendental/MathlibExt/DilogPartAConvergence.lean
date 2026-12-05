@@ -25,7 +25,8 @@ axiomatised.
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartAConvergence
+open _root_.DilogReflection
 
 open QOU.QPochhammer intervalIntegral MeasureTheory
 
@@ -365,4 +366,4 @@ theorem partialProduct_to_LiTwo_Ioo {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
   haveI := archimedeanLimit_Ioo hx0 hx1
   partialProduct_to_LiTwo x ε hε
 
-end QOU.Archimedean
+end DilogPartAConvergence

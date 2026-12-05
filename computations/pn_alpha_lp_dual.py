@@ -72,7 +72,7 @@ from pyhecke.gram import atom_per_generator_volumes
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402 — full-precision m_p for E_0 anchor
 
 E_0_CAL_MEV = float(M_P_MEV_VALIDATION) / 1178995.5254  # proton tower → m_p MeV
-B_AME_D_MEV = _NI.AME2020_B_H2_MEV_5DP  # deuteron AME2020
+B_AME_D_MEV = _NI.AME2020_B_H2_MEV  # deuteron AME2020
 
 
 # ── Parameterize pn crossing in atom_per_generator_volumes ──────

@@ -53,6 +53,7 @@ import QOU.Transcendental.MassTheory.LobAnalytic
 import QOU.Transcendental.BraidKnotOctonion.IdealTetrahedronVolumeConcave
 
 namespace QOU.Archimedean
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open Real Set
 

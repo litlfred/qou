@@ -13,7 +13,7 @@ Here the worldline is left open: the `(1,1)`-tangle normalisation divides by the
 unknot (`tr_M(1) = y₃ + 2·y₂₁ = 1`) instead of by the knot. The observables are
 the un-normalised traces `tr_M(X·4₁)`.
 
-Results, all exact and over a generic field unless stated:
+Results, all exact and over a generic commutative ring (`q`, `q² + 1` units) unless stated:
 
 * `open_closed_ratio`: the closed correlator is the open one divided by the open
   knot trace. So the closed class is the open class divided by `tr_M(4₁)`.
@@ -39,52 +39,75 @@ namespace QOU.BraidsAndKnots.MuPOpenWorldlineWOrder
 
 open Matrix QOU.BraidsAndKnots.MuPProjectorInsertionWOrder
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- The Markov trace of the identity is `1`: the open strand is normalised by the unknot. -/
-theorem trM_one (q : K) (h2 : q ^ 2 + 1 ≠ 0) : y3 q + 2 * y21 q = 1 := by
-  unfold y3 y21; field_simp; ring
+theorem trM_one (q : K) (h2 : IsUnit (q ^ 2 + 1)) : y3 q + 2 * y21 q = 1 := by
+  have eI := Ring.mul_inverse_cancel _ h2
+  unfold y3 y21
+  rw [← Ring.inverse_pow]
+  linear_combination ((q ^ 2 + 1) * inv (q ^ 2 + 1) + 1) * eI
 
 /-- Open-worldline bar-symmetric single insertion `tr_M((e₁ + e₂)·4₁)`; the
 projectors kill the trivial representation, so only `y₂₁` contributes. -/
-def openPair (q : K) : K := y21 q * (trace (E1 q * word41 q) + trace (E2 q * word41 q))
+noncomputable def openPair (q : K) : K := y21 q * (trace (E1 q * word41 q) + trace (E2 q * word41 q))
 
 /-- The closed correlator is the open one divided by the open knot trace. -/
-theorem open_closed_ratio (q : K) : pairCorr q = openPair q / trM41 q := rfl
+theorem open_closed_ratio (q : K) : pairCorr q = openPair q * inv (trM41 q) := rfl
 
-theorem openPair_eq_q (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    openPair q = (q ^ 10 - q ^ 8 - q ^ 6 - q ^ 4 - q ^ 2 + 1) / (q ^ 2 * (q ^ 2 + 1) ^ 3) := by
-  rw [openPair, trace_E1_word41 q hq h2, trace_E2_word41 q hq h2, y21]
-  field_simp
-  ring
+theorem openPair_eq_q (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    openPair q = (q ^ 10 - q ^ 8 - q ^ 6 - q ^ 4 - q ^ 2 + 1) *
+      inv (q ^ 2 * (q ^ 2 + 1) ^ 3) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  rw [openPair, trace_E1_word41 q hq h2, trace_E2_word41 q hq h2, y21,
+    Ring.eq_mul_inverse_iff_mul_eq _ _ _ ((hq.pow 2).mul (h2.pow 3))]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  grind
 
-theorem s_ne_zero (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h; apply h2; field_simp at h; linear_combination h
+theorem s_isUnit (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) : IsUnit (q + inv q) :=
+  isUnit_s hq h2
 
 /-- Open pair in `s = [2]_q`: its only pole is `s = 0`. -/
-theorem openPair_eq (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    openPair q = ((q + q⁻¹) ^ 4 - 6 * (q + q⁻¹) ^ 2 + 7) / (q + q⁻¹) ^ 2 := by
-  have hs := s_ne_zero q hq h2
-  rw [openPair_eq_q q hq h2, div_eq_div_iff
-    (mul_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 3 h2)) (pow_ne_zero 2 hs)]
-  field_simp
-  ring
+theorem openPair_eq (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    openPair q = ((q + inv q) ^ 4 - 6 * (q + inv q) ^ 2 + 7) * inv ((q + inv q) ^ 2) := by
+  have hs := s_isUnit q hq h2
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have es := Ring.mul_inverse_cancel _ hs
+  rw [openPair_eq_q q hq h2, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (hs.pow 2)]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize inv (q + inv q) = S at *
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  grind
 
 /-- The knot trace itself in `s`: `tr_M(4₁) = (s⁴ − 5s² + 5)/s²`. -/
-theorem trM41_eq_s (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    trM41 q = ((q + q⁻¹) ^ 4 - 5 * (q + q⁻¹) ^ 2 + 5) / (q + q⁻¹) ^ 2 := by
-  have hs := s_ne_zero q hq h2
-  rw [trM41_eq q hq h2, div_eq_div_iff
-    (mul_ne_zero (pow_ne_zero 2 hq) (pow_ne_zero 3 h2)) (pow_ne_zero 2 hs)]
-  field_simp
-  ring
+theorem trM41_eq_s (q : K) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    trM41 q = ((q + inv q) ^ 4 - 5 * (q + inv q) ^ 2 + 5) * inv ((q + inv q) ^ 2) := by
+  have hs := s_isUnit q hq h2
+  have e := Ring.mul_inverse_cancel _ hq
+  have eI := Ring.mul_inverse_cancel _ h2
+  have es := Ring.mul_inverse_cancel _ hs
+  rw [trM41_eq q hq h2, Ring.eq_mul_inverse_iff_mul_eq _ _ _ (hs.pow 2)]
+  simp only [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  generalize inv (q + inv q) = S at *
+  generalize inv q = r at *
+  generalize inv (q ^ 2 + 1) = I at *
+  grind
 
 /-- At `q = 1` the open pair is `−1/4` and the knot trace `1/4`: both leading
 terms are nonzero. -/
 theorem open_at_one : openPair (1 : ℚ) = -1 / 4 ∧ trM41 (1 : ℚ) = 1 / 4 := by
   refine ⟨?_, ?_⟩
-  · rw [openPair_eq (1 : ℚ) one_ne_zero (by norm_num)]; norm_num
-  · rw [trM41_eq_s (1 : ℚ) one_ne_zero (by norm_num)]; norm_num
+  · rw [openPair_eq (1 : ℚ) isUnit_one (isUnit_iff_ne_zero.mpr (by norm_num))]
+    norm_num [Ring.inverse_one, Ring.inverse_eq_inv']
+  · rw [trM41_eq_s (1 : ℚ) isUnit_one (isUnit_iff_ne_zero.mpr (by norm_num))]
+    norm_num [Ring.inverse_one, Ring.inverse_eq_inv']
 
 /-! ## Taylor data in `w = s − 2` (denominators are powers of `w + 2`) -/
 

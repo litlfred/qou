@@ -119,28 +119,28 @@ c_alpha_alpha_MEV = M_E_MEV * VOL_7_2_1   # ≈ 2.4269 MeV — derived, not fit 
 AME: list[tuple[str, int, int, float]] = [
     # (symbol, Z, N, B_MeV)
     ("1H",   1, 0,   0.000),   # proton, no binding
-    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV_5DP_ALT3),
-    ("3H",   1, 2,   _NI.AME2020_B_H3_MEV_4DP),
-    ("3He",  2, 1,   _NI.AME2020_B_He3_MEV_4DP),
+    ("2H",   1, 1,   _NI.AME2020_B_H2_MEV),
+    ("3H",   1, 2,   _NI.AME2020_B_H3_MEV),
+    ("3He",  2, 1,   _NI.AME2020_B_He3_MEV),
     ("4He",  2, 2,  AME_B_HE4_MEV_VALIDATION),
-    ("6Li",  3, 3,  _NI.AME2020_B_Li6_MEV_4DP),
-    ("7Li",  3, 4,  _NI.AME2020_B_Li7_MEV_4DP),
-    ("8Be",  4, 4,  _NI.AME2020_B_Be8_MEV_4DP),  # unstable (10⁻¹⁶ s)
-    ("9Be",  4, 5,  _NI.AME2020_B_Be9_MEV_4DP_ALT3),
-    ("10Be", 4, 6,  _NI.AME2020_B_Be10_MEV_4DP_ALT2),
-    ("10B",  5, 5,  _NI.AME2020_B_B10_MEV_4DP_ALT2),
-    ("11B",  5, 6,  _NI.AME2020_B_B11_MEV_4DP),
-    ("12C",  6, 6,  _NI.AME2020_B_C12_MEV_4DP),
-    ("13C",  6, 7,  _NI.AME2020_B_C13_MEV_4DP),
-    ("14N",  7, 7, _NI.AME2020_B_N14_MEV_4DP),
-    ("15N",  7, 8, _NI.AME2020_B_N15_MEV_4DP),
-    ("16O",  8, 8, _NI.AME2020_B_O16_MEV_4DP),
-    ("17O",  8, 9, _NI.AME2020_B_O17_MEV_4DP),
-    ("18O",  8, 10, _NI.AME2020_B_O18_MEV_4DP),
-    ("19F",  9, 10, _NI.AME2020_B_F19_MEV_4DP),
-    ("20Ne", 10, 10, _NI.AME2020_B_Ne20_MEV_4DP),
+    ("6Li",  3, 3,  _NI.AME2020_B_Li6_MEV),
+    ("7Li",  3, 4,  _NI.AME2020_B_Li7_MEV),
+    ("8Be",  4, 4,  _NI.AME2020_B_Be8_MEV),  # unstable (10⁻¹⁶ s)
+    ("9Be",  4, 5,  _NI.AME2020_B_Be9_MEV),
+    ("10Be", 4, 6,  _NI.AME2020_B_Be10_MEV),
+    ("10B",  5, 5,  _NI.AME2020_B_B10_MEV),
+    ("11B",  5, 6,  _NI.AME2020_B_B11_MEV),
+    ("12C",  6, 6,  _NI.AME2020_B_C12_MEV),
+    ("13C",  6, 7,  _NI.AME2020_B_C13_MEV),
+    ("14N",  7, 7, _NI.AME2020_B_N14_MEV),
+    ("15N",  7, 8, _NI.AME2020_B_N15_MEV),
+    ("16O",  8, 8, _NI.AME2020_B_O16_MEV),
+    ("17O",  8, 9, _NI.AME2020_B_O17_MEV),
+    ("18O",  8, 10, _NI.AME2020_B_O18_MEV),
+    ("19F",  9, 10, _NI.AME2020_B_F19_MEV),
+    ("20Ne", 10, 10, _NI.AME2020_B_Ne20_MEV),
     ("21Ne", 10, 11, _NI.AME2020_B_Ne21_MEV),
-    ("22Ne", 10, 12, _NI.AME2020_B_Ne22_MEV_4DP),
+    ("22Ne", 10, 12, _NI.AME2020_B_Ne22_MEV),
 ]
 
 

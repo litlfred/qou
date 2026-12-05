@@ -91,7 +91,7 @@ def check_ball_reduces(max_a: int = 60) -> "mp.mpf":
     for A in range(2, max_a + 1):
         for Z in range(2, A + 1):
             mine = em.em_energy_mev(Z, A, em.r_rms_cal3_conditional(A), shape="uniform_ball")
-            old = coulomb_energy_mev(Z, A, shape="uniform_ball")
+            old = coulomb_energy_mev(Z, A, shape="uniform_ball", cell="one")
             worst = max(worst, abs(mine - old) / old)
     return worst
 
@@ -101,7 +101,7 @@ def check_derived_matches_coulomb_energy(max_a: int = 60) -> "mp.mpf":
     for A in range(2, max_a + 1):
         for Z in range(2, A + 1):
             mine = em.em_energy_mev(Z, A, em.r_rms_cal3_conditional(A))
-            canon = coulomb_energy_mev(Z, A, shape="derived")
+            canon = coulomb_energy_mev(Z, A, shape="derived", cell="one")
             worst = max(worst, abs(mine - canon) / canon)
     return worst
 
