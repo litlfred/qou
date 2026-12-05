@@ -311,3 +311,15 @@ physical Prym class. This restates the S4 premise flagged in the audit
 (it is the N37 sign question in other words); nothing here is a ruling and no
 row of the N table is closed. The Z3 labelling choice (first member of the
 cycle) is untouched.
+
+## Addendum 10: odd elements on the F₃ classes ±L (request from the Dirac thread)
+
+Computed fact (`OddElementActsByMinusOnL.lean`, lean-direct exit 0, no sorry): for v on the A4 line
+`(a,a,a,a,2a)` and σ ∈ S₅ with σ(4)=4, `σ·v = sgn(σ)·v`; an odd σ ∈ S₄ acts by −1, exchanging L and −L.
+Scope: S₄ only; an odd element of S₅ outside S₄ is not covered by this lemma.
+
+The Dirac thread (PR 12094/12104) finds an odd S₅ element acts a ↦ −a on its five A₅-invariant Z/5 classes (swapping
+the two kernels, the rulings, and 2 ↔ 2′), and that J[2]^{A₅} = J[3]^{A₅} = 0, so no A₅-equivariant map exists
+between the Z/5 twists and the F₃ Prym classes. So both sides carry "S₅/A₅ acts by −1" but on unrelated modules.
+This is a shared parity, not a tie: no equivariant map, and no relation between the Dirac label and L is claimed.
+The three zero Dirac classes are not read as generations.
