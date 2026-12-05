@@ -44,7 +44,7 @@ equivalence. No ordering, no `ℝ`.
 
 namespace QOU.Mass.ColourCubicProjectiveIso
 
-open QOU.Mass.ColourCubicHomogeneous WeierstrassCurve WeierstrassCurve.Projective
+open ColourCubicHomogeneous WeierstrassCurve WeierstrassCurve.Projective
 
 section Generic
 
