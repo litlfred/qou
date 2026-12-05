@@ -53,3 +53,62 @@ n_ = to_mp(Fi*p, sval);
 Fop = Fo*p
 # T-fixedness of Delta(F)p means T(Fp)=Fp (not T(Fp)=p-related); opposite coproduct:
 print("mirror defect |T Delta'(F) p - ..|:", [mp.nstr(x,3) for x in err(Fop)], "(opposite coproduct)")
+
+# ---- step 2: q-Wigner-Eckart check with iso-projected operators ----
+def gens(qv):
+    sh = msqrt(qv)
+    E = matrix([[0,1],[0,0]]); F = matrix([[0,0],[1,0]])
+    Kh_ = matrix([[sh,0],[0,1/sh]]); Khi_ = matrix([[1/sh,0],[0,sh]])
+    def cop(X):
+        return sum((kp(*([Khi_]*i + [X] + [Kh_]*(2-i))) for i in range(3)), matrix(8,8))
+    return cop(E), cop(F), kp(Kh_,Kh_,Kh_), kp(Khi_,Khi_,Khi_)
+def ad_proj(qv):
+    dE, dF, dKh, dKhi = gens(qv)
+    L = lambda A, B: kron(B.T, A)
+    adE = L(dE, dKhi) - L(dKhi, dKh*dE*dKhi); adF = L(dF, dKhi) - L(dKhi, dKh*dF*dKhi)
+    dK, dKi = dKh*dKh, dKhi*dKhi
+    adK, adKi = L(dK, dKi), L(dKi, dK)
+    cas = adF*adE + (qv*adK + adKi/qv)/(qv-1/qv)**2
+    c = lambda j: (qv**(2*j+1) + qv**(-2*j-1))/(qv-1/qv)**2
+    P = eye(64)
+    for j in (0,2,3): P = P*(cas - c(j)*eye(64))/(c(1)-c(j))
+    return P
+vec = lambda Y: matrix([Y[i,j] for j in range(Y.cols) for i in range(Y.rows)])
+def unvec(v):
+    Y = matrix(8,8)
+    for j in range(8):
+        for i in range(8): Y[i,j] = v[j*8+i]
+    return Y
+sz = matrix([[1,0],[0,-1]]); I2m = eye(2)
+Em = matrix([[0,1],[0,0]])
+site = lambda X, i: kp(*[X if k == i else I2m for k in range(3)])
+I8m = eye(8)
+Ps, Pi = ad_proj(q), ad_proj(q)       # corpus coproduct for both factors (mirror-fixed convention)
+pr = lambda P, Y: unvec(P*vec(Y))
+spin_A = [pr(Ps, site(sz,i)) for i in range(3)]
+iso3 = [pr(Pi, site(sz,i)) for i in range(3)]
+isoP = [pr(Pi, site(Em,i)) for i in range(3)]
+p = to_mp(p_sym, sval); n = to_mp(Fi*p_sym, sval)
+ex = lambda O, a, b: (a.T*O*b)[0]/mp.sqrt((a.T*a)[0]*(b.T*b)[0])
+def sm(ms, size): return sum(ms[1:], ms[0])
+G3 = sum((kron(spin_A[i], iso3[i]) for i in range(3)), matrix(64,64))
+GP = sum((kron(spin_A[i], isoP[i]) for i in range(3)), matrix(64,64))
+T3 = sum((kron(I8m, iso3[i]) for i in range(3)), matrix(64,64))
+TP = sum((kron(I8m, isoP[i]) for i in range(3)), matrix(64,64))
+r_full = ex(GP, p, n)/ex(G3, p, p)
+r_iso = ex(TP, p, n)/ex(T3, p, p)
+print("iso-only  T_3 on p:", mp.nstr(ex(T3,p,p),12), " T_3 on n:", mp.nstr(ex(T3,n,n),12),
+      " ratio n/p:", mp.nstr(ex(T3,n,n)/ex(T3,p,p),12), " -q^-2:", mp.nstr(-q**-2,12), " -q^2:", mp.nstr(-q**2,12))
+print("r_pn iso-only :", mp.nstr(r_iso, 15))
+print("r_pn full proj:", mp.nstr(r_full, 15), "  difference:", mp.nstr(r_full-r_iso, 5))
+Gundef_ratio = mpf("1.6553421689629")/mpf("1.68581271451671")
+print("r_pn undeformed operator (np_result): 1.6553421689629/1.68581271451671 =", mp.nstr(Gundef_ratio, 12))
+
+# ---- step 3: where do the operators sit relative to the braid algebra? (mirror action T_i, q0) ----
+Tm = [to_mp(Tt, sval) for Tt in T]
+undefA = sum((kron(site(sz,i), site(sz,i)) for i in range(3)), matrix(64,64))
+Fmat = to_mp(Fi, sval)
+n0 = lambda M: mp.nstr(mp.mnorm(M, 1), 4)
+print("[T_i, undeformed A]          :", [n0(Tt*undefA - undefA*Tt) for Tt in Tm])
+print("[T_i, projected G3 (rank-1)] :", [n0(Tt*G3 - G3*Tt) for Tt in Tm])
+print("[T_i, iso lowering Delta(F)] :", [n0(Tt*Fmat - Fmat*Tt) for Tt in Tm])
