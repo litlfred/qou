@@ -152,7 +152,19 @@ PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 - **Updated:** 2026-12-05T01:05Z
 
 ### Report mathlib4 fork narrative backfill status — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMRCcEtgxDAFvjwPTofjtbp
-Blocked on user (Pages / default branch). _(thread to update)_
+- **Purpose:** mathlib4 fork treatise MVP. One volume per Mathlib library, structure from Bourbaki and open-access tables of contents, overlay only. Also the general content-overlay skill.
+- **Status:** done and merged. Fork PRs #1, #2, #3 (`4837af5`: 26 libraries, 25 volumes, 120 chapter intros, 113 definitions linked to Mathlib). folio-assistant-sci#262 (ingestion skill). cat-harness#1458 (`content-overlay` skill and BPMN, `18987e9`).
+- **Open PRs:** none.
+- **Branches:** fork `claude/project-thread-1xjmxi` (merged). Fork `main` was created from `master`, and the owner made it the default on 2026-12-04. cat-harness `claude/content-overlay` (merged).
+- **Beans:** none; tracked in folio-assistant-sci#224.
+- **Waiting on user:** nothing. Optionally delete fork `master`.
+- **Next step:** root site published 2026-12-04 (staging publish-main on fork `main`). Follow-ups:
+  - site-publish.yml fails because stage-local wants the platform at `../folio-assistant` (run 47181684758, platform bug);
+  - lean-library-ingest should write structure.md;
+  - the ∀ panel needs an external Lean docs URL;
+  - narrate results one by one.
+- **Generators:** `/tmp/claude-0/vol` only, not committed.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Ingest Leitner arXiv paper fully into Lean — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDLrKVngXNjPXScCmSiqNxU
 - **Purpose:** ingest Foth–Leitner, "Geometry of four-vector fields on quaternionic flag manifolds" (CMP 238, 2003; arXiv math/0104104) fully into Lean (Lake package fothleitner2003, issue litlfred/qou#11246), with errata adjudicated by the author. Also: an erratum-pair process (the printed statement kept with a cited sorry, the corrected one proved) and one Lean viewer per paper package.
