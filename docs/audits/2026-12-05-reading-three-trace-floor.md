@@ -14,7 +14,7 @@ letters `V(s) = σ_s σ_{s+1}⁻¹`. If `xK` passes reading 3 at the top level (
 Proof. The trace is `Σ_λ y_λ χ_λ` with `y_λ = [λ₁ − λ₂ + 1]/[2]ⁿ ≥ 0`. On the one-dimensional block `λ = (n)` every
 `σ` acts by `q`, so every bond letter acts by 1 and `χ_(n)(xK) = 1`. All other terms are ≥ 0, so
 `τ(xK) ≥ y_(n) = [n+1]/[2]ⁿ`; and `τ(x) = τ₃(V³)^A` since the trace is multiplicative over disjoint nucleons.
-Lean (sorry-free): `QOU/Nuclear/ReadingThreeTraceFloor.lean` — `weight_le_trace`, `weight_div_le_ratio`,
+Lean (sorry-free): `QOU/Nuclear/ReadingThreeTraceFloor.lean` — `weight_le_trace`, `weight_le_ref_mul_ratio`,
 `bond_letter_scalar`, `bond_word_scalar` (the order-algebra steps; the Hecke trivial block and the trace formula are the
 standard inputs, checked numerically).
 
