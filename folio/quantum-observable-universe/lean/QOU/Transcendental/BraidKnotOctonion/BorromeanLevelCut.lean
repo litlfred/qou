@@ -50,7 +50,7 @@ open Real
     `(2π/N)·log ⟨𝓑₃⟩_N ≤ 8G + (2π/N)·log N + 2·S(N) + 24·E(N)`. -/
 theorem two_pi_log_borromean_le_level {N : ℕ} (hN6 : 6 ≤ N) :
     (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N)
-      ≤ (2 * π / N) * Real.log N + 8 * QOU.Archimedean.Cl_2 (π / 2)
+      ≤ (2 * π / N) * Real.log N + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
           + 2 * borromeanSlack N + 24 * masterErr N := by
   have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have h2πN : (0:ℝ) ≤ 2 * π / N := by positivity
@@ -99,10 +99,10 @@ theorem two_pi_log_borromean_le_level {N : ℕ} (hN6 : 6 ≤ N) :
           + 12 * masterErr N) := by
         linarith [hdev.2]
     _ ≤ (2 * π / N) * Real.log N
-        + 2 * ((4 * QOU.Archimedean.Cl_2 (π / 2) + borromeanSlack N)
+        + 2 * ((4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + borromeanSlack N)
           + 12 * masterErr N) := by
         linarith [hpsi]
-    _ = (2 * π / N) * Real.log N + 8 * QOU.Archimedean.Cl_2 (π / 2)
+    _ = (2 * π / N) * Real.log N + 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
         + 2 * borromeanSlack N + 24 * masterErr N := by ring
 
 /-- **The Borromean functional just below its saddle, one-sided and explicit.**
@@ -112,7 +112,7 @@ theorem two_pi_log_borromean_le_level {N : ℕ} (hN6 : 6 ≤ N) :
     `2 sin c ≤ 2` and `2 sin(2c − π) ≥ 2 sin(π/6) = 1` on this window. -/
 theorem borromeanFunctional_ge_near_saddle {a : ℝ}
     (hlo : 7 * π / 12 ≤ a) (hhi : a ≤ 3 * π / 4) :
-    4 * QOU.Archimedean.Cl_2 (π / 2) - 8 * Real.log 2 * (3 * π / 4 - a)
+    4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - 8 * Real.log 2 * (3 * π / 4 - a)
       ≤ borromeanFunctional a := by
   have hpi := Real.pi_pos
   rcases eq_or_lt_of_le hhi with hae | halt
@@ -168,7 +168,7 @@ set_option maxHeartbeats 1000000 in
     B3c deviation target is at least the saddle value minus the slack and the
     grid offset:  `Ψ(l*) ≥ 4·Cl₂(π/2) − S(N) − (6π/N)·log 2`. -/
 theorem psi_ge_saddle {N : ℕ} (hN : 6 ≤ N) :
-    4 * QOU.Archimedean.Cl_2 (π / 2) - borromeanSlack N - 6 * π / N * Real.log 2
+    4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - borromeanSlack N - 6 * π / N * Real.log 2
       ≤ 8 * (-clausen (2 * (((3 * N / 4 : ℕ) : ℝ) * (π / N))) / 2)
         - 2 * (-clausen (2 * (((N - 1 : ℕ) : ℝ) * (π / N))) / 2)
         - 2 * (-clausen (2 * (((2 * (3 * N / 4) + 1 - N : ℕ) : ℝ) * (π / N))) / 2) := by
@@ -251,7 +251,7 @@ theorem psi_ge_saddle {N : ℕ} (hN : 6 ≤ N) :
     For every `N ≥ 6`,
     `8G − 2·S(N) − 24·E(N) − (12π/N)·log 2 ≤ (2π/N)·log ⟨𝓑₃⟩_N`. -/
 theorem level_le_two_pi_log_borromean {N : ℕ} (hN6 : 6 ≤ N) :
-    8 * QOU.Archimedean.Cl_2 (π / 2) - 2 * borromeanSlack N - 24 * masterErr N
+    8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - 2 * borromeanSlack N - 24 * masterErr N
         - 12 * π / N * Real.log 2
       ≤ (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N) := by
   have hpsi := psi_ge_saddle hN6
@@ -269,7 +269,7 @@ theorem level_le_two_pi_log_borromean {N : ℕ} (hN6 : 6 ≤ N) :
     (by omega) (by omega) (by omega)
   rw [abs_le] at hdev
   have h12 : 12 * π / N * Real.log 2 = 2 * (6 * π / N * Real.log 2) := by ring
-  calc 8 * QOU.Archimedean.Cl_2 (π / 2) - 2 * borromeanSlack N - 24 * masterErr N
+  calc 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - 2 * borromeanSlack N - 24 * masterErr N
         - 12 * π / N * Real.log 2
       ≤ 2 * (8 * (-clausen (2 * ((l : ℝ) * (π / N))) / 2)
           - 2 * (-clausen (2 * (((N - 1 : ℕ) : ℝ) * (π / N))) / 2)
@@ -285,8 +285,8 @@ theorem level_le_two_pi_log_borromean {N : ℕ} (hN6 : 6 ≤ N) :
     explicit in `N`, `⟨𝓑₃⟩_N`, `E(N)`, `S(N)`, `log 2`, `π`. -/
 theorem volBorromean_mem_level_cut {N : ℕ} (hN6 : 6 ≤ N) :
     (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N) - (2 * π / N) * Real.log N
-        - 2 * borromeanSlack N - 24 * masterErr N ≤ 8 * QOU.Archimedean.Cl_2 (π / 2)
-      ∧ 8 * QOU.Archimedean.Cl_2 (π / 2)
+        - 2 * borromeanSlack N - 24 * masterErr N ≤ 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
+      ∧ 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
         ≤ (2 * π / (N : ℝ)) * Real.log (borromeanKashaev N) + 2 * borromeanSlack N
           + 24 * masterErr N + 12 * π / N * Real.log 2 := by
   have hu := two_pi_log_borromean_le_level hN6
@@ -296,7 +296,7 @@ theorem volBorromean_mem_level_cut {N : ℕ} (hN6 : 6 ≤ N) :
 /-- **Per-level error, absolute form.**
     `|(2π/N)·log ⟨𝓑₃⟩_N − 8G| ≤ (2π/N)·log N + 2·S(N) + 24·E(N) + (12π/N)·log 2`. -/
 theorem abs_two_pi_log_borromean_sub_vol_le {N : ℕ} (hN6 : 6 ≤ N) :
-    |(2 * π / (N : ℝ)) * Real.log (borromeanKashaev N) - 8 * QOU.Archimedean.Cl_2 (π / 2)|
+    |(2 * π / (N : ℝ)) * Real.log (borromeanKashaev N) - 8 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)|
       ≤ (2 * π / N) * Real.log N + 2 * borromeanSlack N + 24 * masterErr N
           + 12 * π / N * Real.log 2 := by
   have hpi := Real.pi_pos

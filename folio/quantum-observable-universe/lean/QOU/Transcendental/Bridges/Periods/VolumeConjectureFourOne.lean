@@ -67,7 +67,7 @@ theorem vol_eq (h : clausenThirdCut.Located) :
     VOL_4_1 = √3 * realise clausenThirdCut h := by
   have e : VOL_4_1 = QOU.Transcendental.Volumes.volFigureEightSeries := by
     rw [VOL_4_1, QOU.Transcendental.Volumes.volFigureEightSeries,
-      QOU.Transcendental.Volumes.clausenPiThird, QOU.Archimedean.Cl_2]
+      QOU.Transcendental.Volumes.clausenPiThird, ClausenFunctionMathlibFiller.Cl_2]
     congr 1; congr 1; funext k; ring_nf
   rw [e, QOU.Transcendental.Bridges.Periods.ClausenPiThird.volFigureEightSeries_eq]
   rfl
