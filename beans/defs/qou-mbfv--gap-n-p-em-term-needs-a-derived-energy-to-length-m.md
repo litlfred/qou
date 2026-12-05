@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-27T20:11:35Z
-updated_at: 2026-12-04T16:00:08Z
+updated_at: 2026-12-05T09:55:00Z
 parent: qou-myts
 ---
 
@@ -71,3 +71,6 @@ Literature: the model's EM objects match only the elastic Born term of the Cotti
 
 
 2026-12-04T15:55Z #9767 and #9789 are merged; #9777 is merged. My next-lever card was closed on its recommendation (wait for the orientation). Under ruling A (the framing-corrected trace, def:mass-identity), #9789 gives the cell as +2/U_e m_e = +0.411 MeV, the right sign. Size remains 3.15× short of 1.293. The open lever is a derivation of the scale E. Conjecture still open; the bean stays open.
+
+## 2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")
+Blocked; no change. Owning thread "Derive the n–p break" is blocked. Open levers unchanged since 2026-12-04: a derivation of the energy scale E (cell +0.411 MeV under def:mass-identity, 3.15× short) and the #9767 orientation (n−p and Δ−N take opposite signs for any electron unit). The cell c stays on the owner's two labelled arms. Stays todo.

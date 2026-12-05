@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:42Z
-updated_at: 2026-11-29T10:23:50Z
+updated_at: 2026-12-05T09:55:00Z
 parent: qou-v2om
 ---
 
@@ -17,3 +17,6 @@ parent: qou-v2om
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")
+Cross-reference, route untested. The pairing thread (PR #11746, bean qou-r6r0) found the j = 0 bond channel cannot carry pairing (single bond ≤ 0.48 MeV, seniority 10–14 % of need, both scope (a)), and that the isospin-triplet interface scalar μ₊ gives P = −U-1·ln μ₊ = 1.2785 MeV vs 1.16–1.22 needed for A > 56 (not blind; light band 40 % short); a Conditional row is being written. That is a different object from the Δ_λ chirality sign, so this bean's route is neither confirmed nor excluded. The ROAST above (one Z/2 cannot carry the two parities N, Z) is still the first check. Offered to the pairing thread as a sibling; until it claims, unowned. Stays todo.
