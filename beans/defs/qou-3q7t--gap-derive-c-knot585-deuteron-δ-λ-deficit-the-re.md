@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:41:01Z
-updated_at: 2026-12-05T02:40:00Z
+updated_at: 2026-12-05T10:00:00Z
 parent: qou-v2om
 ---
 
@@ -95,3 +95,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-05 — re-scoped (PR litlfred/qou#11669, merged)
 The master functional Φ = Σ_λ y_λ (−1)^{n(λ)} f^λ χ^λ is not split-multiplicative: Lean `QOU/MassTheory/DeuteronDescentSplit.lean` `masterPhi_not_split_multiplicative` (N₆(4) = −3023 ≠ N₃(4)² = 25). Free pair Φ/product: D 0.1765, T −2.11, ³He −2.22, ⁴He −2.09; the Markov trace gives exactly 1. Convention D Wenzl parameter Q^r = q⁴ (r = 2). So C_knot = B/(m_e|S|) divides by a quantity that does not reduce to the free pair; retired as a target (kept here for the record). The deuteron has a derived connected-channel row (#11448). New scope: A ≥ 3 binding in the connected channel of a split-multiplicative trace. Re-scope under Carl's standing pick (recommended option, card in thread "Close the deuteron deficit and descent split"). Audit: docs/audits/2026-12-05-deuteron-descent-split-and-split-channel.md.
+
+## 2026-12-05 — PR #11772 (issue #11771)
+Connected channel of tr_D on the torus word c^(A+1) with scale E+(A), rule preregistered. A ≤ 4 is close (³H −12.4 %, ³He −3.8 %, ⁴He −0.36 %). A = 5 overbinds 4.6× and A = 6 overbinds 20×, so this is a scope-(a) negative. The result depends strongly on which word is used, and the trace does not tell protons from neutrons. A revival needs a word whose connected trace saturates in A, with the rule fixed before comparing. Audit: docs/audits/2026-12-05-a3-connected-channel.md. (Appended for the owning thread, which cannot push to the beans branch.)
