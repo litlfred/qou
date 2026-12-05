@@ -47,3 +47,7 @@ Issue: litlfred/qou#12166. Companion to the [literature inventory](2026-12-05-li
 | C. Cite `pasquier-saleur1990` and add Dirac-oscillator and Thomas remarks | Paper edits | Content change, needs owner OK | Speculation if the remark overstates | Recommended only after the Coulomb and shell threads report |
 
 Recommendation (my judgement): A and B now, C after the reviewer threads report. Default if nobody answers: nothing changes beyond this PR.
+
+## 4. Requested by the Coulomb and bond-length review thread (PR 12174, issue 12173), not yet entered
+
+Held only by reference, no bibliography entry and no library text: (1) Foster's theorem in higher dimension (simplicial effective-resistance sums; `library/` already holds Foster 1924 in qou-private per the `37f1a6428` commit message, and `garcia-redondo-et-al2025-effective-resistance` is a bibliography entry, so check these first); (2) the FCC lattice Green function; (3) Regge calculus and discrete exterior calculus primary sources (`regge1961` and the three DEC papers added here are the only entries; foundations still missing); (4) Colin de Verdiere on the response of circular planar networks. Entries need verified citations, so they are queued rather than guessed; these belong in follow-up option B.
