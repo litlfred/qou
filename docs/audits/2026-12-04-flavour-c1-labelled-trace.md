@@ -196,3 +196,27 @@ q = 1 value Q_β/m_e = 3/4?
   whole trace to the proton sector at q = 1 is 8/3; it is recorded and used for nothing. The ×2.04 of
   PR #11668 therefore stays in the reading D1 / C2–C3 or in g(1) (a U-1 change, owner's tap). No
   factor was chosen by its miss.
+
+## 11. The weak-current-inserted trace (Dec 5, a reading, not adopted)
+
+`QOU/Nuclear/WeakCurrentInsertedTrace.lean` (any comm ring, sorry-free) and the exact probe
+`computations/probes/flavour/weak_current_inserted_trace_probe.py`.
+
+* The weak-current loops are Δ(E)Δ(F) on W_p (p → n → p) and Δ(F)Δ(E) on W_n (n → p → n). Here Δ is the
+  coproduct iterated to three strands, and the probe checks that it commutes with both braid generators.
+  In the V3A / V3B basis both loops are the same matrix J = 1 + w wᵀ with w = (q⁻¹, 1, q). Its block
+  weights are [2]² on the χ₍₃₎ line (`J_w`) and 1 on the complement (`J_perp`).
+* Inserting J into the trace gives tr(J V³) = tr V³ + [3] on both weight spaces. So the
+  current-inserted functional is C1 + (q⁻¹ − q)[3]/[2]³, which equals −h([2]² + χ₍₂,₁₎(V³))/[2]³
+  (`currentDecay_blocks`). These are not C1's equal weights (1, 1). The functional lies outside
+  `classicalNum_le_C1` (PR 11677), because [2]² > 1 is not a projector weight.
+* At q = 1 the block sum is 6 against C1's 3 (`classical_ratio`). So in any common unit the classical
+  value is exactly twice C1's: Q_β/m_e = 3/2 under U-1, instead of 3/4.
+* For comparison only: at q₀ the ratio to C1 is 2.0165. Q_β would then be 0.7055 MeV, against the
+  canonical 0.3499 MeV and the measured 0.78233 MeV. This number did not choose anything.
+* Caveat: Q_β is an energy, and the sector-mass difference (N33) is the energy reading. A current loop
+  is shaped like a squared matrix element, which in the standard theory governs the rate (τ_n, g_A),
+  not the Q-value. So this reading needs its own structural justification before it could replace C1.
+  Replacing C1 is a core-definition change and needs the owner's own tap.
+* The other loop order (FE on W_p, EF on W_n) runs through the Δ sectors uuu and ddd rather than the
+  n↔p channel. It is recorded in the probe (classical ratio 1) and not used.
