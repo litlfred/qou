@@ -128,7 +128,13 @@ of `H_n(q)` acting on `V^{⊗n}` has
 
 - Jimbo's decomposition on `V^{⊗n}` (the field set of `TwoRowJimboData`): not constructed. The
   older `QOU.SchurWeyl.HeckeWedderburnData` names the same theorem for general `N`.
-- The link from the explicit `jm` to `cellContentCoshSum` of a `Partition` with two rows
-  (a finite bookkeeping lemma on Young-diagram cells) is not written yet.
+- ~~The link from the explicit `jm` to `cellContentCoshSum`~~ Done (2026-12-05,
+  `QOU/Nuclear/TwoRowContentSum.lean`): a diagram with row lengths `a, b, 0` has
+  `Σ_{cells} q^{±2·content} = JM(a,b)`, `JM̄(a,b)` (any comm ring, `q` a unit). Summing the two, Ram's block eigenvalue
+  `cellContentCoshSum (shape lam) q` (defined over a field) is `JM(a,b) + JM̄(a,b)` and obeys
+  `jm_spectral` / `jmBar_spectral`; that field-side corollary is left out of Lean to keep the file
+  off the base-ring ratchet.
+- Instances of `TwoRowJimboData`: 2 and 3 strands in PR #11693 (thread "Transfer spectral
+  relations across duality"), every `n` via Jones–Wenzl in progress there.
 - Roots of unity: at `q` a root of unity the blocks are not semisimple and `cas` is not
   injective; nothing here is claimed there.
