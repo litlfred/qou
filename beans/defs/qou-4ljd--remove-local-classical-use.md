@@ -9,7 +9,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-03T13:56:00Z
+updated_at: 2026-12-05T10:00:00Z
 parent: qou-ifwe
 ---
 
@@ -19,3 +19,8 @@ parent: qou-ifwe
 ## 2026-12-03T13:56Z (session_0151ZZJy1AVkFZ7kVUxgipSw)
 
 Census (extended scanner, restored cache, 3,466 modules): 571 local-classical declarations; only 35 change stratum if their own classical use goes (restbits column); list in docs/audits/2026-12-03-constructive-strata-axioms-classical-noncomputable.md section 3. Slice in PR #10961: 9 proofs, classical + Finset.induction_on -> Finset.cons_induction, statements unchanged; bondSum_tower and additive_map_prod drop S2 -> S1, lean-direct exit 0. Remaining: 32 real droppable candidates (3 are opaque carriers that must stay), 39 more classical+induction sites on source (MathlibExt ones wait for qou-lwoj). Needs a reseeded cache first: the list is from the 2026-11-21 build.
+
+
+## 2026-12-05T10:00Z (session_0151ZZJx5fqde6sWvRBQrm2u)
+
+Slice 2 on the 35 stratum-changing declarations: PR #11785, issue #11784, triage in docs/audits/2026-12-05-qou-4ljd-local-classical-slice-2.md. 7 moved S2 -> S1 by proof-only edits (tr_finset_sum, dprod_push, strand_far, ConvexOn.sum, ConcaveOn.sum, qPoch_eq_zero_of_pow_eq_one, exists_preimage_sum). New pattern: omega closing a non-arithmetic goal reaches Classical.choice; `exact absurd h (by omega)` does not. 24 others need an added Decidable hypothesis (statement change, owner call) or are classical by content; 3 opaque carriers and instDecEqSYT stay; rescaleAt is gone. Next: plan item 2 (39 classical + Finset.induction sites) and an omega-pattern scan.
