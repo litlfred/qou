@@ -27,7 +27,7 @@ Applied to three transcendental quantities of the corpus:
 
 * the Clausen function `Cl₂ θ` (`ClausenFunctionMathlibFiller.Cl_2`), for every `θ`; Catalan's
   `G = Cl₂(π/2)` and `Cl₂(π/3)` inherit the rate;
-* the dilogarithm `Li₂ x` (`QOU.QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
+* the dilogarithm `Li₂ x` (`QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
 * Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` (`QOU.Knot.WhiteheadVC.catalanG`,
   and its copy `QOU.Transcendental.Volumes.catalanConstant`);
 * `Cl₂(π/3)` as `QOU.Transcendental.Volumes.clausenPiThird`.

@@ -127,7 +127,7 @@ theorem Cl_2_convergesTo (θ : ℝ) :
 /-- **`Li₂ x` is a located cut on `|x| ≤ 1`, by the rate `2/(n+1)`.** -/
 theorem LiTwo_convergesTo {x : ℝ} (hx : |x| ≤ 1) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, x ^ (k + 1) / ((k : ℝ) + 1) ^ 2)
-      (QOU.QPochhammer.LiTwo x) :=
+      (QPochhammer.LiTwo x) :=
   convergesTo_tsum_of_abs_le_inv_sq (abs_liTwoTerm_le hx)
 
 /-- **Catalan's `G` is a located cut, by the rate `2/(n+1)`.** -/
