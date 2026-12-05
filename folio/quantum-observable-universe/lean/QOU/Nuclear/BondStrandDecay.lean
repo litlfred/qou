@@ -23,7 +23,7 @@ namespace QOU.Nuclear.BondStrandDecay
 
 open QOU.Mass.GammaGammaWordSelection QOU.Nuclear.CrossingStrandBondRange
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
   {lam : F} [h : CrossingStrandBondRangeHypothesis F lam]
 
 /-- A one-crossing bond is never γγ-produced (odd length). -/

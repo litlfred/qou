@@ -1,3 +1,5 @@
+import QOU.Core.TwistFillingQr
+import QOU.Core.ImaginaryUnitZpow
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
@@ -34,7 +36,7 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.TwistFillingNZ
 
-open Complex QOU.Archimedean QOU.Transcendental.TwistFillingVolume
+open Complex QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller QOU.Transcendental.TwistFillingVolume
 
 /-! ## The chain rule for `D` along a curve in the upper half plane -/
 
@@ -623,12 +625,6 @@ theorem Vx_zero : Vx 0 = 4 * Cl_2 (Real.pi / 2) := by
   rw [Complex.exp_zero, mul_one, hD1I, hDI]
   ring
 
-theorem I_zpow_four_mul_add_one (n : ℤ) : I ^ (4 * n + 1) = I := by
-  rw [zpow_add₀ Complex.I_ne_zero, zpow_mul, zpow_one]
-  have : I ^ (4 : ℤ) = 1 := by
-    rw [show (4 : ℤ) = ((4 : ℕ) : ℤ) by rfl, zpow_natCast, Complex.I_pow_four]
-  rw [this, one_zpow, one_mul]
-
 /-- **The filling root solves the filling polynomial.** With `w = i·e^{x}` at the root
 `x = x_{4n+1}`, `w^(4n+1) (w + 1) = w − 1`: the root is a twist-knot shape
 (`WhiteheadDeformationCurve.filling_iff`). -/
@@ -671,11 +667,6 @@ theorem fillRoot_polynomial (n : ℤ) (hk : (800 : ℝ) ≤ ((4 * n + 1 : ℤ) :
 
 /-- Twist-knot volume from the filling root: `V(n) = V(x_{4n+1})`. -/
 noncomputable def twistVol (n : ℤ) : ℝ := Vx (fillRoot (4 * n + 1))
-
-theorem Qr_eq (n : ℤ) :
-    QOU.Transcendental.TwistFillingHornPrune.Qr n = (((4 * n + 1 : ℤ) : ℝ) ^ 2 + 1) / 4 := by
-  unfold QOU.Transcendental.TwistFillingHornPrune.Qr QOU.Core.TwistFillingQuadratic.nzQ
-  push_cast; ring
 
 /-- **`NZDeficit` holds for the twist family**, with `V∞ = Vol(W) = 4·Cl₂(π/2)`,
 `C = 2500`, `Q₀ = 200`. The hypothesis of `TwistFillingHornPrune` is now a theorem. -/
