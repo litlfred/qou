@@ -1,5 +1,467 @@
 {
- "schema": "base-ring-exceptions/v1",
+ "files": {
+  "BraidKnotOctonion/JimboImageTower.lean": {
+   "field-class": 1,
+   "pr": "#11624",
+   "reason": "Field-bound upstream: the tower is the image of JimboActionKernel.jimbo and its trace is jimboMarkov, both stated over a field (q inverse, the (1+q^2) normalisation, NotRootOfUnity); level injectivity uses the generic-field kernel theorem jimbo_eq_zero_iff_wtrace_generic."
+  },
+  "BraidKnotOctonion/JimboImageTowerHighestWeight.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Field-bound upstream: the highest-weight character is glued over the Jimbo image tower, which is built from JimboActionKernel.jimbo over a field. hwSub, hwHom and strandBraid_col are over a comm ring."
+  },
+  "BraidKnotOctonion/JimboImageTowerLaurent.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
+  },
+  "BraidKnotOctonion/MassAmplitudeCharacterisation.lean": {
+   "field-class": 1,
+   "pr": "#11794",
+   "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
+  "BraidKnotOctonion/PLRegularNbhd.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/PLStar.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/PLTriangulation.lean": {
+   "field-class": 3,
+   "pr": "#11432",
+   "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/Topology/PL/BraidClosureUnknot.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11432",
+   "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/Topology/PL/Unknot.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11432",
+   "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/TraceQuotFrobeniusGram.lean": {
+   "field-class": 1,
+   "pr": "#11610",
+   "reason": "Frobenius form on the semisimple quotient H_n/rad over a field: it is stated on TraceQuotGeneric's quotient, whose seminormal (Hoefsmit) representations divide by quantum integers, and on its Wedderburn isomorphism with matrix blocks over K; generic q, so no comm-ring restatement exists without rebuilding that upstream construction."
+  },
+  "CompactQuantumMetrics/OqSU2BudgetSign.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Haar budget sign for 0 < q: the statement is an inequality over a strictly ordered field and divides by positive q-numbers; its ring core is OqSU2BudgetLittleQJacobi (CommRing, IsUnit hypotheses)."
+  },
+  "HeckeTemperleyLieb/SpringerCorrespondenceGLn.lean": {
+   "field-class": 4,
+   "pr": "#11438",
+   "reason": "Springer correspondence for GL_n: nilpotent orbits over an algebraically closed field k and representations over an algebraically closed char-0 field C (IsAlgClosed)."
+  },
+  "HeckeTemperleyLieb/TLCupCapCorner.lean": {
+   "field-class": 3,
+   "field-tactic": 1,
+   "pr": "#11438",
+   "reason": "Completeness of the simples of the semisimplified Temperley–Lieb tower; classifying simple idempotents up to equivalence needs a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGlued.lean": {
+   "field-class": 3,
+   "pr": "#11438",
+   "reason": "The glued K-linear category of the semisimplified Temperley–Lieb tower over all strand counts; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGluedAssoc.lean": {
+   "field-class": 3,
+   "field-tactic": 8,
+   "pr": "#11438",
+   "reason": "Associativity of the tensor in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGluedMonoidal.lean": {
+   "field-class": 1,
+   "pr": "#11438",
+   "reason": "Linear monoidal structure on the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGluedTensor.lean": {
+   "field-class": 4,
+   "pr": "#11438",
+   "reason": "Tensor of morphisms in the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLGluedTwist.lean": {
+   "field-class": 1,
+   "pr": "#11438",
+   "reason": "Twist as a natural automorphism of the glued semisimplified Temperley–Lieb category; built on the negligible quotient over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLNegligibleQuotient.lean": {
+   "field-class": 3,
+   "pr": "#11438",
+   "reason": "Quotient of the Temperley–Lieb tower by the negligible ideal at a primitive root of unity, and its list of simples; semisimplification needs a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLQuotientBraiding.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11438",
+   "reason": "Braiding and balancing twist on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLQuotientModularData.lean": {
+   "field-class": 3,
+   "pr": "#11438",
+   "reason": "Braiding and S/T modular data on the semisimplified Temperley–Lieb quotient; a modular category over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLQuotientTensor.lean": {
+   "field-class": 1,
+   "pr": "#11438",
+   "reason": "Tensor product on the semisimplified Temperley–Lieb quotient by negligible morphisms; the quotient is formed over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLRectangularHom.lean": {
+   "field-class": 2,
+   "pr": "#11438",
+   "reason": "Hom spaces between simples of the semisimplified Temperley–Lieb tower (quotient by negligible morphisms), as vector spaces over a field (bean hkmt)."
+  },
+  "HeckeTemperleyLieb/TLSemisimpleQuotient.lean": {
+   "field-class": 1,
+   "pr": "#11438",
+   "reason": "Which Jones–Wenzl projectors survive semisimplification at a root of unity; semisimplification and simple objects need a field (bean hkmt)."
+  },
+  "MathlibExt/Electrical/Exhaustion.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/FacetSqrt3Flip.lean": {
+   "field-class": 1,
+   "field-tactic": 18,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/FacetSqrt3FlipEnergy.lean": {
+   "field-class": 1,
+   "field-tactic": 5,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/Harmonic.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/Kirchhoff.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/KronSchur.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/KronTrans.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/NonabelianKron.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/Pushforward.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/RefinementTower.lean": {
+   "field-class": 2,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/RingKirchhoff.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/SeriesSubdivision.lean": {
+   "field-class": 2,
+   "field-tactic": 2,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/StarMesh.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/StellarAll.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/StellarMany.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/StellarRefinement.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/StellarTower.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Electrical/VoltageLaw.lean": {
+   "field-class": 1,
+   "pr": "#11432",
+   "reason": "Resistor-network statement over a strictly ordered field: it divides by arbitrary positive conductances (Schur pivots, series/star sums); a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "MathlibExt/Tetrahedron/KunibaOkadoTriad.lean": {
+   "field-class": 2,
+   "field-tactic": 3,
+   "pr": "#11519",
+   "reason": "The cited Kuniba-Okado birational 3D R (eq. 2.42) is defined through a generic Div, shared verbatim with the tropical semiring; a commutative ring has no Div, so the rational-map statements need a field."
+  },
+  "MathlibExt/TowerMittagLeffler.lean": {
+   "field-class": 1,
+   "pr": "#11519",
+   "reason": "Corollary for finite-dimensional vector spaces, which needs a field by definition; the ring statement is shift_surjective_of_isArtinian in the same file, of which this is the one-line field instance."
+  },
+  "QOU/BraidsAndKnots/ChiralLabellingObstruction.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "chiral_odd_rank_two is a matrix-rank statement (Matrix.rank, rank_diagonal) over a field; rank as dimension count needs a division ring, so there is no ring core to split off."
+  },
+  "QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "non-resonance of c·(a+b+c') and c·(a+b) for c not the image of a rational is a statement about the integer roots of ad in a field: it separates them through K-linear root factors (nonResonant_of_int_roots, FuchsianFormal), which needs K to be a field of characteristic zero"
+  },
+  "QOU/BraidsAndKnots/PhotonSixJ.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11549",
+   "reason": "Upstream-bound: every importer of PhotonSixJ is over a field, so restating it alone gains nothing; revisit when its importers are restated (shrink-only entry)."
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerLowLevels.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "same K-associator tower as KZTowerTarget (KZAssociatorExists K over a field K, from RationalAssociator.GroupLikeK); the file adds no division of its own"
+  },
+  "QOU/BraidsAndKnots/RationalAssociator/KZTowerTarget.lean": {
+   "field-class": 1,
+   "pr": "qou-tnz5",
+   "reason": "restates the K-associator tower GroupLikeKAssociatorTower K / AssocK K N / GLK K N of RationalAssociator.GroupLikeK and BaseChange, which are defined over a field K (the descent K ⊗ ℚ⟨X,Y⟩ → ℚ⟨X,Y⟩); the file adds no division of its own"
+  },
+  "QOU/Confinement/KIndependenceNearOne.lean": {
+   "field-class": 1,
+   "pr": "#11409",
+   "reason": "the witness ε = min 1 (|r₀|/B) divides by a Lipschitz bound B that is an arbitrary positive element, not a unit of a general ordered ring"
+  },
+  "QOU/Core/ArchimedeanStep.lean": {
+   "field-class": 2,
+   "pr": "#11513",
+   "reason": "the real place: K is the ordered field the q-tower is realised in, and its Cut K / seqCut (QOU.Core.LawvereCut, CutLimit) are defined over an ordered field; the finite places stay over the commutative ring R"
+  },
+  "QOU/Core/ConcaveHermiteHadamardStagedCut.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "Hermite–Hadamard telescoping bounds over a strictly ordered field, with step L/N and midpoint/trapezoid weights 1/2 inside the inequalities. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/CutApply.lean": {
+   "field-class": 1,
+   "pr": "cut-apply",
+   "reason": "operations on cuts over an ordered field K: Located / WithinResolution (QOU.Core.LawvereCut) are defined over an ordered field, and locatedness of a sum halves ε; same carrier as LawvereCut/CutLimit/ArchimedeanStep"
+  },
+  "QOU/Core/ElectricalFoldingRebound.lean": {
+   "field-class": 23,
+   "field-tactic": 14,
+   "pr": "#11549",
+   "reason": "Upstream-bound: built on the MathlibExt.Electrical Network / effRes / effCond API (MathlibExt/Electrical/Kirchhoff.lean, KronSchur.lean, Exhaustion.lean, already field-bound exceptions), which divides by arbitrary positive conductances over a strictly ordered field. Counts assume #11536 (two binders already restated)."
+  },
+  "QOU/Core/FunctorialQOUModelsAndNaturality.lean": {
+   "field-class": 8,
+   "field-tactic": 11,
+   "pr": "#11549",
+   "reason": "bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity are a GL₂ normal form over an ordered field: they divide by arbitrary nonzero entries (α, Δ, b − c, q + 1, det E) and build an explicit inverse; a ring version would need every pivot a unit. The rest of the file is already CommRing."
+  },
+  "QOU/Core/HeckeBlockBondCubicY2111.lean": {
+   "field-class": 1,
+   "field-tactic": 25,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockBondCubicY221.lean": {
+   "field-class": 1,
+   "field-tactic": 21,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockBondCubicY311.lean": {
+   "field-class": 1,
+   "field-tactic": 35,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockHoefsmitOrth42.lean": {
+   "field-class": 1,
+   "field-tactic": 18,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockPairTraces.lean": {
+   "field-class": 1,
+   "pr": "batch 2 of #11587 (tnz3)",
+   "reason": "the (4,2) pair traces in Young's and Hoefsmit's orthogonal forms; same reason as the HeckeBlock files: Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04); extended by the standing pick on card cmsg_01CLiYvjTLE97k3bqmy2GDQMFRHy2emDFgamRzDXeKrPkw"
+  },
+  "QOU/Core/HeckeBlockTLHecke32.lean": {
+   "field-class": 1,
+   "field-tactic": 14,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke33.lean": {
+   "field-class": 1,
+   "field-tactic": 14,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke41.lean": {
+   "field-class": 1,
+   "field-tactic": 18,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HeckeBlockTLHecke51.lean": {
+   "field-class": 1,
+   "field-tactic": 22,
+   "pr": "#11587",
+   "reason": "Hoefsmit's orthogonal form over the ordered field Q(q)(√d): the statements hold for every q > 1 and divide by the hook polynomials of q (seminormal denominators) and by the weights b; the polynomial halves are already over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "five_tet_regge_gap_ordered_field evaluates Chebyshev polynomials at 1/3 and compares with 1/2 in a strictly ordered field (the exact values are already proved over ℚ). Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/QStepIdentities.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11549",
+   "reason": "p_down_rate is a ratio bound over a strictly ordered field. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/TarskiSignBernstein.lean": {
+   "field-class": 3,
+   "field-tactic": 2,
+   "pr": "#11549",
+   "reason": "Tarski sign certificates in the Bernstein basis over a strictly ordered field: the change of basis divides by binomial weights inside sign conditions. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/TarskiSignKashaevGen2.lean": {
+   "field-class": 173,
+   "pr": "#11549",
+   "reason": "Generated Tarski sign certificates (computations/knots/tarski_sign_certificates.py): ordered-field inequalities on dyadic windows, proved with TarskiSign's Bernstein/Taylor lemmas, which are themselves over a strictly ordered field (baseline). Same grade as TarskiSignBernstein. A 2^k-scaled ring restatement is bean qou-tsd2."
+  },
+  "QOU/Core/TarskiSignUnbounded.lean": {
+   "field-class": 2,
+   "pr": "#11549",
+   "reason": "Sign behaviour of polynomials at large arguments over an ordered (Archimedean) field: the bounds divide by leading coefficients. Ordered-field inequality: the statement divides by literals or by N inside an order relation over a strictly ordered field; a strictly ordered comm ring in which these are units is already a field (same grade as OqSU2BudgetSign)."
+  },
+  "QOU/Core/YekutieliZhangReesDualizing.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "Formalizes the cited Yekutieli–Zhang rigid dualizing complex setting, stated over a base field k with FiniteDimensional k; the hypotheses are those of the cited result."
+  },
+  "QOU/GrobnerShirshov/Flatness.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "gs_implies_flat_false quantifies over fields under a negation (¬ ∀ k [Field k], ...); replacing Field by CommRing would change, and weaken, the refuted statement."
+  },
+  "QOU/GrobnerShirshov/QSerreCriticalPairs.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerreGS.lean": {
+   "field-class": 2,
+   "field-tactic": 6,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerrePBW.lean": {
+   "field-class": 2,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/QSerreStandard.lean": {
+   "field-class": 1,
+   "field-tactic": 2,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/GrobnerShirshov/UqSu2PBWCorollary.lean": {
+   "field-class": 1,
+   "pr": "#11549",
+   "reason": "PBW / Gröbner–Shirshov basis through UGB's diamond lemma (NormalFormBasis): the result is a Module.Basis of the quotient algebra over a base field k, and the relations divide by q-numbers in k."
+  },
+  "QOU/MassTheory/YoungTL6.lean": {
+   "field-class": 1,
+   "pr": "#11587",
+   "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
+  },
+  "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
+   "field-class": 3,
+   "pr": "#11426",
+   "reason": "cap3Strand = min 1 (3/deg) divides by an arbitrary vertex degree deg, which need not be a unit of a general ordered ring"
+  },
+  "QOU/Nuclear/CoulombShellShapeFactor.lean": {
+   "field-class": 1,
+   "field-tactic": 3,
+   "pr": "#11409",
+   "reason": "the shell energy ½ΣΣ PᵢPⱼ/max(rᵢ,rⱼ) and f² divide by arbitrary positive radii and charges; the dilation and charge-scale invariances are statements about that division"
+  },
+  "QOU/Nuclear/ExchangeSignFromTensor.lean": {
+   "field-class": 1,
+   "field-tactic": 1,
+   "pr": "#11409",
+   "reason": "§5 Rayleigh-quotient bound divides by an arbitrary spectral gap (any positive element), which is the statement"
+  },
+  "QOU/Nuclear/IsospinCountLogShape.lean": {
+   "field-class": 2,
+   "field-tactic": 4,
+   "pr": "#11409",
+   "reason": "the log-like functional's secant bounds 1 − r⁻¹ ≤ L r ≤ r − 1 are quantified over every r > 0, so every positive element must be invertible"
+  },
+  "QOU/Nuclear/WeylBalancedReleaseParity.lean": {
+   "field-class": 2,
+   "field-tactic": 1,
+   "pr": "#11409",
+   "reason": "the bar-parity family s^k·(s − s⁻¹) is quantified over every s > 1 with s⁻¹ and integer powers, so every element above 1 must be invertible"
+  },
+  "QOU/MassTheory/RacahSchultenGordonProof.lean": {
+   "field-class": 5,
+   "field-tactic": 2,
+   "pr": "#11537",
+   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the field engine that only checks the q-Zeilberger certificate (division by [n] and q-q^-1), used once at the generic point"
+  },
+  "QOU/MassTheory/RacahSchultenGordonHalf.lean": {
+   "field-class": 2,
+   "field-tactic": 30,
+   "pr": "#11537",
+   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file is the half-step part of the field engine that only checks the q-Zeilberger certificate by field_simp, used once at the generic point"
+  },
+  "QOU/MassTheory/RacahSchultenGordonBoundary.lean": {
+   "field-class": 2,
+   "pr": "#11537",
+   "reason": "the unconditional ring statement is RacahSchultenGordonRing.qSchultenGordon_ring (every unit q of every commutative ring, no hypotheses), obtained by universal transfer from LaurentPolynomial Z through its fraction field; this file closes the field engine at the boundary rows; the field statement qSchultenGordon_holds is the input the transfer evaluates at the generic point"
+  }
+ },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
- "files": {}
+ "schema": "base-ring-exceptions/v1"
 }

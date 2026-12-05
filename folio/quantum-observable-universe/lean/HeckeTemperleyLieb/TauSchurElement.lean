@@ -18,7 +18,7 @@ and is **not** here.
 2. Hence `τ` is nondegenerate: `∀ y, τ(z y) = 0` forces `z = 0`
    (`tau_eq_zero_of_forall_mul` — a determinant argument in the `T_w` basis).
 3. A vanishing block weight would put a whole block in the radical
-   (`QOU.MathlibExt.exists_ne_zero_forall_mul_eq_zero_of_traceWeight_eq_zero`).
+   (`MathlibExt.exists_ne_zero_forall_mul_eq_zero_of_traceWeight_eq_zero`).
 4. So **every** block weight is nonzero, and `s_λ = 1/c_λ` exists and is nonzero
    — at every rank and every `q ≠ 0`, for *any* splitting.
 
@@ -45,7 +45,7 @@ statement is *"for any splitting, the weights are nonzero"*.
 
 namespace QOU.Hecke.TwBasis
 
-open QOU.MathlibExt Matrix
+open MathlibExt Matrix
 
 variable (K : Type*) [Field K] (q : K) (n : ℕ)
 

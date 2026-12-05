@@ -1,13 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
 /**
- * Hypothesis behind a conditional row of the accuracy scorecard (owner, 2026-12-04:
- * "condtional needs conjecture in a paper and llinked in things like accuracy dashboard").
- * Axiomatised as a content-bearing Lean class with no instance.
+ * Was conjecture C2. Owner card 2026-12-04 (16:40Z) "C1 definition, C2 selection": the Lean class
+ * `NucleonElementsAreGammaGammaBase` is inhabited by the elements it names
+ * (`BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def`), so it is a named selection.
  */
-export default conjecture({
-  label: "conj:nucleon-elements-gamma-gamma-base",
-  title: "C2: the nucleon elements are the \u03b3\u03b3 base",
-  lean: { ref: "qou:QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase" },
-  tags: ["beta-decay"],
+export default definition({
+  label: "def:nucleon-elements-gamma-gamma-base",
+  defines: ["nucleon-decay-elements"],
+  title: "Selection: the nucleon elements of the β-decay functional are the two-photon base $V^3$",
+  lean: { ref: "qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def" },
+  tags: ["beta-decay", "selection"],
 });

@@ -1,4 +1,4 @@
-"""Generate `QOU/MassTheory/HoefsmitOrth42.lean`: Young's form of (4,2) is the corpus's orthogonal form.
+"""Generate `QOU/Core/HeckeBlockHoefsmitOrth42.lean` (`hecke_block_core.to_core`, bean qou-tnz3): Young's form of (4,2) is the corpus's orthogonal form.
 
 Thread "Model JWST little red dots as aeon relics", owner 2026-11-29 ("lean prove what you can").
 
@@ -25,7 +25,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import young_tl6_lean_gen as Y  # noqa: E402
 
-OUT = Y.OUT.with_name("HoefsmitOrth42.lean")
+import hecke_block_core as HC  # noqa: E402
+
+OUT = HC.CORE / "HeckeBlockHoefsmitOrth42.lean"
 q = Y.q
 RHOS = (-4, -3, -2, -1, 1, 2, 3, 4)
 BRHOS = (-4, -3, -2)
@@ -163,7 +165,8 @@ def render():
         O.append(Ok)
         vals.append(vk)
 
-    out = [f"""import QOU.MassTheory.YoungTL6
+    out = [f"""import QOU.Core.EuclideanSqrt
+import QOU.MassTheory.YoungTL6
 
 /-!
 # Young's form of `(4,2)` is Hoefsmit's orthogonal form
@@ -301,7 +304,7 @@ theorem orth_intertwine_{k + 1} (q : ℝ) (hq : 1 < q) :
 
 
 def main():
-    src = render()
+    src = HC.to_core(render())
     if "--check" in sys.argv:
         ok = OUT.exists() and OUT.read_text() == src
         print(OUT.name, "is current" if ok else "is STALE")

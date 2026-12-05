@@ -2,7 +2,7 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.HomotopyLifting — a fibration predicate Mathlib does not have
+# HomotopyLifting — a fibration predicate Mathlib does not have
 
 Bean `qou-de7r`, item 2 of `qou-pan0`. `QOU/Mathlib/LongExactSequence.lean`
 supplies the **algebraic** long exact sequence. This file and
@@ -63,7 +63,7 @@ every `A`, for the projection of a trivial bundle `B × F → B`.
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes
 -/
 
-namespace QOU.Mathlib.HomotopyLifting
+namespace HomotopyLifting
 
 open unitInterval ContinuousMap
 
@@ -219,4 +219,4 @@ theorem Prod.serreCubePairBridge_fst {F : Type*} [TopologicalSpace F] :
     SerreCubePairBridge (ContinuousMap.fst : C(B × F, B)) :=
   fun _ _ _ _ => Prod.hasHomotopyLiftingPropertyRel_fst _ _
 
-end QOU.Mathlib.HomotopyLifting
+end HomotopyLifting

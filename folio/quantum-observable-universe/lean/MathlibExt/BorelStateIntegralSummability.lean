@@ -64,7 +64,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.Algebra.BigOperators.Module
 import Mathlib.Data.Matrix.Mul
 
-namespace QOU.Mathlib.BorelStateIntegral
+namespace BorelStateIntegral
 
 open scoped BigOperators
 
@@ -197,4 +197,4 @@ theorem resummation_sub_ak_mem_span (d : D) :
 
 end BorelSummableToStateIntegral
 
-end QOU.Mathlib.BorelStateIntegral
+end BorelStateIntegral

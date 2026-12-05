@@ -88,7 +88,7 @@ theorem strictConcaveOn_of_line_deriv2_neg {U : Set E} (hU : Convex ℝ U)
     (hneg : ∀ x ∈ U ∩ (A : Set E), ∀ v ∈ A.direction, v ≠ 0 → x + v ∈ U ∩ (A : Set E) →
       ∀ t ∈ Ioo (0 : ℝ) 1, deriv^[2] (fun s : ℝ => F (x + s • v)) t < 0) :
     StrictConcaveOn ℝ (U ∩ (A : Set E)) F := by
-  refine QOU.MathlibExt.strictConcaveOn_of_deriv2_neg_along_segments
+  refine MathlibExt.strictConcaveOn_of_deriv2_neg_along_segments
     (convex_inter_affineSubspace hU A) ?_ ?_
   · intro x hx y hy
     by_cases hxy : x = y
@@ -142,7 +142,7 @@ theorem strict_max_of_line_deriv_zero_on_affine_slice {U : Set E} {A : AffineSub
   set g : ℝ → ℝ := fun t => F (p + t • (y - p))
   have hg_deriv : HasDerivAt g 0 0 := hcrit (y - p) hv_dir hv_ne hp_add
   have hg_strict : StrictConcaveOn ℝ (Icc (0 : ℝ) 1) g :=
-    QOU.MathlibExt.StrictConcaveOn.restrict_segment hstrict hp hy hy_ne.symm
+    MathlibExt.StrictConcaveOn.restrict_segment hstrict hp hy hy_ne.symm
   have hg0 : g 0 = F p := by simp [g]
   have hg1 : g 1 = F y := by simp [g]
   have hmid_ineq : (1 / 2 : ℝ) * g 0 + (1 / 2 : ℝ) * g 1 < g (1 / 2) := by
@@ -243,7 +243,7 @@ theorem mem_tetAngleAffineSlice_direction_iff (v : Fin 3 → ℝ) :
 
 /-- Milnor–Lobachevsky volume `Λ(θ₀) + Λ(θ₁) + Λ(θ₂)` on `Fin 3 → ℝ`. -/
 noncomputable def idealSimplexVolume (θ : Fin 3 → ℝ) : ℝ :=
-  QOU.Archimedean.Lob (θ 0) + QOU.Archimedean.Lob (θ 1) + QOU.Archimedean.Lob (θ 2)
+  BlochWignerLobachevsky.Lob (θ 0) + BlochWignerLobachevsky.Lob (θ 1) + BlochWignerLobachevsky.Lob (θ 2)
 
 /-- Helper: a nonzero zero-sum vector in `Fin 3 → ℝ` cannot vanish in both coordinates `0` and `1`. -/
 theorem not_both_zero_of_sum_zero_ne_zero {v : Fin 3 → ℝ}
@@ -647,7 +647,7 @@ theorem m004_regular_strict_global_maximizer
   rwa [hzero] at hd
 
 theorem cassonRivinVolume_m004RegAngles :
-    cassonRivinVolume m004RegAngles = 6 * QOU.Archimedean.Lob (Real.pi / 3) := by
+    cassonRivinVolume m004RegAngles = 6 * BlochWignerLobachevsky.Lob (Real.pi / 3) := by
   simp [cassonRivinVolume, idealSimplexVolume, m004RegAngles]
   ring
 
