@@ -26,6 +26,7 @@ Producer for: computations/delta-lambda-magnitude-deficit-profile.witness.json
 """
 from __future__ import annotations
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
@@ -136,7 +137,7 @@ def main():
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
     out = WitnessBuilder.wrap_legacy(
-        "delta-lambda-magnitude-deficit-profile", witness,
+        "delta-lambda-magnitude-deficit-profile", f64_repr_strings(witness),
         script_path=__file__, engine="mpmath", start_time=_T0,
     ).save()
 

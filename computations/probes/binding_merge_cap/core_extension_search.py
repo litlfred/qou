@@ -20,6 +20,7 @@ from __future__ import annotations
 import itertools, json, sys, time
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 EXTRA = int(sys.argv[1])
@@ -101,7 +102,7 @@ def main():
             rec = {"word": "".join(f"V{s}" for s in w), "gens": list(w), "pass_q0": not fails,
                    "fails_q0": fails, "merges": MERGES, "A": A,
                    "cycle_type": sorted([c for c in cyc_lengths(p) if c > 1], reverse=True)}
-            fh.write(json.dumps(rec) + "\n")
+            fh.write(json.dumps(rec, default=_mpf_json_default) + "\n")
             print(f"  {rec['word']} {rec['cycle_type']} {'PASS' if rec['pass_q0'] else 'fail'} "
                   f"{min((int(c.split(':')[0]) for c in fails), default='-')}", flush=True)
     print(f"done {time.time() - t0:.0f}s", flush=True)

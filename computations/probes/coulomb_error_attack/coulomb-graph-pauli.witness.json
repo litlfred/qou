@@ -137,5 +137,7 @@
   "P12a_better_than_H2_held": true,
   "P12b_still_above_10pct_held": true,
   "P12c": "d not derived"
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

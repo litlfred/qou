@@ -11,6 +11,7 @@ import os
 import sys
 
 import sympy as sp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 q = sp.Symbol("q", positive=True)
 Q = q**2
@@ -162,7 +163,7 @@ try:
     pin = {"q0": Q_50_DIGIT_STR, "J_e": ev(J_e), "J_e_over_q(q-1)": ev(ratio_e),
            "epsIso(V3)": ev(res["V3"]["epsIso"]), "C-b(V3)": ev(res["V3"]["C-b"]),
            "C-c(V3)": ev(res["V3"]["C-c"])}
-    print(json.dumps(pin, indent=1))
+    print(json.dumps(pin, indent=1, default=_mpf_json_default))
 except Exception as exc:  # reading only; never part of a verdict
     pin = {"error": repr(exc)}
     print("pin values skipped:", exc)
@@ -179,4 +180,4 @@ out = {
     "checks": checks,
 }
 with open(os.path.join(os.path.dirname(__file__), "markov_lens_probe.result.json"), "w") as fh:
-    json.dump(out, fh, indent=1)
+    json.dump(out, fh, indent=1, default=_mpf_json_default)
