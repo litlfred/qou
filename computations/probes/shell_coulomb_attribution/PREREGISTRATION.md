@@ -96,3 +96,25 @@ Prediction P9: the Yukawa fold of range λ̄_π gives a ≳ 1.0 fm at A = 208 (a
 empirical one), i.e. the pion-range fold is too soft. If P9 holds, a shell test on this profile is
 expected to behave like the oscillator end (D5) and leave 126 unbound; that shell test (D10) is
 preregistered separately only if P9 fails.
+
+## Addendum 2026-12-05 09:20Z (written before `folded_well_shell_probe.py` exists)
+
+D10. Shell correction in the folded well at half the pion range. Shape f(r): the production
+uniform ball R = λ̄_π A^{1/3} folded with a Yukawa of range λ̄_π/2 (the D9 closed form), V(r) =
+−V₀ f(r)/f(0). Range λ̄_π/2 is Conditional on class `StrandDecayMultiplies`
+(BondStrandDecay.lean). Depth from the corpus, not a fit: V₀ = E_F + S, with E_F the Fermi energy
+of one nucleon species at the production density 3/(4π λ̄_π³) and S = production B_pred/A
+(mean over nuclides within ±2 of A). Levels by Numerov with Sturm node counting in a box of
+radius R + 6 fm (the box discretises the continuum); Coulomb omitted for protons, as in D3–D8.
+Strutinsky as before (γ = 1.2 ħω(A), M = 2). δE(A, n) computed on an A grid of 20 points from
+16 to 270 and interpolated linearly in A at fixed n (δE at fixed n is smooth in A).
+
+- D10a: spin-orbit C ħω(A)·(l·s), C = −(q₀ − 1), as in D8.
+- D10b: Thomas form, V_so(r) = C ħω(A) g(r)(l·s) with g ∝ −(1/r) df/dr normalised to unit
+  density-weighted mean, so its average strength equals D10a's.
+
+Prediction P10: the corpus C ≈ −0.11 ħω is close to the Nilsson value −2κ ≈ −0.13, and a
+0.53 fm edge sits between the oscillator and the square well, so in D10a δE < 0 at 28, 50, 82 and
+126 at A = 208, and the heavy-band (A > 40) detrended RMS falls below 10.31 MeV.
+Prediction P11: D10b does at least as well as D10a on both criteria.
+Results are Conditional (range class and the C premise), never Derived. Nothing wired.
