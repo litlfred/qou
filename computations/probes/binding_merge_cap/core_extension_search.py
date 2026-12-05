@@ -12,7 +12,9 @@ reading 3 classically, collapses commutation classes, and runs reading 3 at the 
 nucleon-block prefix (same diagonal as merge_cap_a4_targeted.py). A targeted search, not exhaustive:
 words whose core fails are skipped on the strength of the locality census. Nothing fitted; AME not read.
 
-Usage: core_extension_search.py EXTRA [MERGES=8]
+Usage: core_extension_search.py EXTRA [MERGES=8] [A=4 CORE_FILE]
+With A > 4 the cores are the q0 passers in CORE_FILE (an A - 1 run of this script), extended onto
+nucleon A with letters V(3A-5), V(3A-4), V(3A-3).
 """
 from __future__ import annotations
 import itertools, json, sys, time
@@ -22,8 +24,11 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 EXTRA = int(sys.argv[1])
 MERGES = int(sys.argv[2]) if len(sys.argv) > 2 else 8
-A, N = 4, 12
-CKPT = HERE / f"core-extension-A4-x{EXTRA}-m{MERGES}.jsonl"
+A = int(sys.argv[3]) if len(sys.argv) > 3 else 4
+N = 3 * A
+CORE_FILE = sys.argv[4] if len(sys.argv) > 4 else "merge-cap-A3-L5-m4-c1.jsonl"
+NEW = (3 * A - 5, 3 * A - 4, 3 * A - 3)  # letters touching the last nucleon
+CKPT = HERE / f"core-extension-A{A}-x{EXTRA}-m{MERGES}.jsonl"
 sys.argv = [sys.argv[0], "1", str(A)]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "binding_ceiling_q0"))
@@ -49,19 +54,19 @@ def foata(w):
 
 
 def main():
-    cores = [json.loads(l)["gens"] for l in (HERE / "merge-cap-A3-L5-m4-c1.jsonl").read_text().splitlines()
+    cores = [json.loads(l)["gens"] for l in (HERE / CORE_FILE).read_text().splitlines()
              if json.loads(l)["pass_q0"]]
     x = [(s + 3 * a, i) for a in range(A) for (s, i) in b.V(0) * 3]
     px = x
     reps = {}
-    L = len(cores[0]) + EXTRA
     for core in cores:
+        L = len(core) + EXTRA
         for pos in itertools.combinations(range(L), EXTRA):
-            for ext in itertools.product((7, 8, 9), repeat=EXTRA):
+            for ext in itertools.product(NEW, repeat=EXTRA):
                 w, ci, ei = [], iter(core), iter(ext)
                 for k in range(L):
                     w.append(next(ei) if k in pos else next(ci))
-                if not ({7, 8} & set(w)):
+                if not ({3 * A - 5, 3 * A - 4} & set(w)):
                     continue  # must bond nucleon 4
                 p = b.perm(px + [lt for s in w for lt in b.V(s)])
                 if N - len(cyc_lengths(p)) != MERGES or classical_fail_levels(p):
@@ -71,7 +76,7 @@ def main():
     if CKPT.exists():
         done = {json.loads(l)["word"] for l in CKPT.read_text().splitlines()}
     todo = [w for w in reps.values() if "".join(f"V{s}" for s in w) not in done]
-    print(f"A=4 core+{EXTRA} merges={MERGES}: {len(reps)} commutation classes, {len(done)} done, "
+    print(f"A={A} core+{EXTRA} merges={MERGES}: {len(reps)} commutation classes, {len(done)} done, "
           f"{len(todo)} to run", flush=True)
     t0 = time.time()
     F = nb.field("q0")
