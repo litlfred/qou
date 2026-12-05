@@ -165,3 +165,47 @@ production radius, Conditional on `CrossingStrandBondRangeHypothesis` and on the
 so nothing is wired. Note (thread "Test the nuclear binding conjectures", PR #11366): if the
 port-cap rule in production changes (geometric mean → min), the baseline here moves and D9–D12
 should be rerun.
+
+## D13. Why the D12a shell energy is about twice too large (preregistered, 2026-12-05)
+
+Preregistered (addendum D13, commit 97e67422b, before the run). Probe
+`shell_energy_scale_probe.py`, witness `shell-coulomb-attribution-shell-energy-scale.witness.json`.
+D12a geometry (range λ̄_π/2, production radius, corpus C, Kruppa smoothing, D12 depth rule).
+Nothing wired; s* = ⟨r̃, δB⟩/⟨δB, δB⟩ over A > 40 is a labelled size diagnostic, not adopted.
+
+**D13a, Strutinsky width.**
+
+| γ/ħω | δE at 28, 40, 50, 82, 126 (ħω, A = 208) | ²⁰⁸Pb δB | heavy RMS 12.68 → | s* |
+|---|---|---|---|---|
+| 1.0 | −0.14, +0.10, −0.55, −1.00, −1.08 | +10.4 | 14.70 | −0.92 |
+| 1.2 | −0.13, +0.09, −0.56, −1.06, −0.96 | +10.2 | 14.81 | −0.83 |
+| 1.5 | −0.13, +0.05, −0.63, −1.12, −0.71 | +9.2 | 15.13 | −0.61 |
+| 1.8 | −0.13, −0.04, −0.78, −1.11, −0.40 | +7.5 | 15.77 | −0.38 |
+
+**P20 fails, narrowly:** ²⁰⁸Pb δB moves 26 % over γ ∈ [1.2, 1.8] (limit 25 %); 126 weakens with γ
+while 50 strengthens, so the plateau is poor for N = 126. No γ improves the heavy RMS, so the
+width is not the cause.
+
+**D13b, F1 against radial placement** (same δB at γ = 1.2; each baseline detrended on its own;
+2,484 nuclides in both):
+
+| baseline | heavy RMS before → after | light RMS | ²⁰⁸Pb r̃ (pred − AME) | s* |
+|---|---|---|---|---|
+| F1 layer fill (673c10b84, main) | 12.68 → 14.81 | 9.37 → 9.26 | **+11.1** (overbound) | **−0.83** |
+| radial (985bae2e9) | 10.31 → **10.25** | 9.57 → 9.55 | **−20.6** (underbound) | **+0.53** |
+
+- On the radial baseline the shell energy points the right way: it lowers the heavy RMS slightly,
+  and its best scale s* = 0.53 says it is about twice too large there.
+- On F1 the residual anti-correlates with the shell energy (s* < 0 at every γ): the layered
+  placement already overbinds ²⁰⁸Pb by 11 MeV, so adding the shell term double counts. F1
+  supplies shell-like binding of its own.
+- **P21 fails** as written, only on its third clause: my magic-underbinding metric (magic Z or N
+  ≥ 20 against nuclei 2–4 away) reads −0.86 MeV on F1 and −0.003 on radial, the opposite order to
+  the prediction. The first two clauses (radial improves, F1 does not) hold.
+
+Reading (post-run): the "twice too large" has two parts. Against the F1 baseline it is mostly
+double counting with the layered placement. Against a shell-free baseline a factor about 2
+remains; the depth rule (E_F at the production density) is the untested candidate. Whether
+production should carry the shell term on a shell-free macroscopic part (the FRDM practice) is an
+owner question, not decided here. Conditional on `CrossingStrandBondRangeHypothesis` and the C
+premise of `RadialSpinOrbitReductionHypothesis`.

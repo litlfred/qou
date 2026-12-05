@@ -55,6 +55,15 @@ import QOU.Core.OddModulus
 import QOU.Core.TrigStep
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
+import QOU.Core.Cech.CoefficientChange
+import QOU.Core.Cech.DominantCover
+import QOU.Core.Cech.CofinalCover
+import QOU.Core.Cech.SimplicialCohomology
+import QOU.Core.Cech.TetrahedronNerve
+import QOU.Core.Cech.Genus4DegreeLinear
+import QOU.Core.Cech.ColimitH1
+import QOU.Core.Cech.Genus4GaussBonnet
+import QOU.Core.PL.LinkShape
 import QOU.Core.EuclideanSqrt
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.Core.HeckeBlockTLHecke32
@@ -85,6 +94,9 @@ import QOU.Core.OddPowerStep
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.Pi
+import QOU.Core.PolylogStep
+import QOU.Transcendental.Bridges.Periods.Polylog
+import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
@@ -101,6 +113,8 @@ import QOU.Core.PeriodTranscendenceCuts
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.CutArithmetic
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
+import QOU.Core.CutArithmeticSigned
+import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
@@ -308,6 +322,8 @@ import QOU.StandardModel.Particles.Composites
 import QOU.StandardModel.Particles.Gluon
 import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.ThetaQcdFramingCp
+import QOU.StandardModel.ColourSingletFramingPhase
+import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
 -- is entailed by Q (GMN at I3=0 pins Y uniquely, so it discriminates nothing);
@@ -322,6 +338,12 @@ import QOU.StandardModel.LeptonNumberGradingObstruction
 -- table. The unknot is amphichiral, so the nu / nubar rows assign +1 and -1
 -- to the SAME knot. The carrier must be chiral, or L must see framing.
 import QOU.StandardModel.LeptonNumberCarrierChirality
+import QOU.StandardModel.LeptonNumberBraidLevel
+import QOU.StandardModel.TwistChargeAnomalyReduction
+import QOU.StandardModel.ColourContentMesonProbe
+import QOU.StandardModel.HiggsSelfConjugacyTest
+import QOU.StandardModel.HiggsS5EquivarianceTest
+import QOU.StandardModel.HiggsSplitLinkBond
 -- The p/n same-Y test falsifies only an INJECTIVE writhe->Y map, not every
 -- function of the writhe (Y = w^2/4 reproduces both rows). Independence needs
 -- the converse pattern: equal writhe, different Y.
@@ -459,6 +481,11 @@ import ToricConicOpt.L6a4AngleStructure
 import QOU.BraidsAndKnots.FigureEightSelfDuality
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
+import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
+import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive
+import QOU.Transcendental.MassTheory.Fig8PeriodConjecture
+import QOU.Transcendental.MassTheory.Fig8Shadow
 import BraidKnotOctonion.NeumannZagierParity
 import BraidKnotOctonion.MortonFranksWilliams
 import BraidKnotOctonion.HomflySkeinReference
@@ -797,6 +824,9 @@ import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualToSymplectic
+import QOU.Confinement.AtomicitySelfDualChain
+import QOU.Confinement.AtomicityLieChain
+import QOU.Confinement.AtomicityFormInvariance
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
 import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Core.Elaboration
@@ -820,6 +850,7 @@ import BraidKnotOctonion.BringConeLinkEulerNumber
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeIcosahedral
 import QOU.BringsSurface.QuaternionConjugationOrientation
+import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringLatticeSpan
@@ -1164,6 +1195,7 @@ import QOU.Transcendental.Nuclear.FiveTwoPairSaddle
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB
 import QOU.Transcendental.Nuclear.FiveTwoTransport
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
+import QOU.Transcendental.Nuclear.FiveTwoCollisionExact
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenBridge
 import QOU.Transcendental.Nuclear.FiveTwoExtendIdentification
 import QOU.Transcendental.Nuclear.FiveTwoLevelSevenAssembly
@@ -2103,6 +2135,7 @@ import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Transcendental.Core.ReebHamiltonianChartBridgeReal
 import QOU.Core.AffineCausalityCone
 import QOU.Core.ReebWorldlineSignature
+import QOU.Core.BondCubic
 import QOU.Core.BoostCovarianceRigidity
 import QOU.MassTheory.GPMTThreeRowCumulantBridge
 import QOU.MassTheory.ThreeRowSpringerSYTDerivation
@@ -2247,11 +2280,17 @@ import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import BraidKnotOctonion.G2FrameDimensions
 import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
+import QOU.EightfoldWay.FlavourFundamentalMultiplets
+import QOU.EightfoldWay.MurphyOctetQDeformedGmo
+import QOU.EightfoldWay.SpinMultiplicityThreeUnique
+import QOU.EightfoldWay.BraidAbelianGradings
+import QOU.EightfoldWay.FiniteFlavourCandidates
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MesonLabelEmbeddings
+import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -2756,6 +2795,7 @@ import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.RacahSchultenGordonProof
 import QOU.MassTheory.RacahSchultenGordonHalf
 import QOU.MassTheory.RacahSchultenGordonBoundary
+import QOU.MassTheory.RacahSchultenGordonRing
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
@@ -2768,13 +2808,18 @@ import QOU.Nuclear.NeutronProtonIsospinTwoRowBridge
 import QOU.BraidsAndKnots.BlockMultiplicativityVFree
 import QOU.Nuclear.KirchhoffTellegenLightBinding
 import QOU.Nuclear.CKMWebPortCapAndModeSum
+import QOU.Nuclear.ConfinementBlockDecomposition
 import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.Nuclear.StrandRoutingReductionBound
 import QOU.Nuclear.ReadingThreeTraceFloor
+import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
+import QOU.Core.NivenDividedPowerCore
+import QOU.Core.FourOneShapeDilogJet
+import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
