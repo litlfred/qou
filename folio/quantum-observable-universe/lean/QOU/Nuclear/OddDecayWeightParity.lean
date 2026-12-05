@@ -56,6 +56,7 @@ Sorry-free.
 import MathlibExt.ZBarParity
 
 namespace QOU.QBeta.OddDecayWeightParity
+open _root_.ZBarParity
 
 variable {R : Type*} [CommRing R] (σ : R →+* R)
 
@@ -74,7 +75,7 @@ def IsOddFaceWeight (γ : R) : Prop := σ γ = -γ
 theorem oddWeight_shadow_zero {S : Type*} [CommRing S]
     (φ : R →+* S) (hcomm : φ.comp σ = φ) (γ : R) (hγ : IsOddFaceWeight σ γ) :
     2 * φ γ = 0 :=
-  QOU.QBeta.fixed_eval_two_mul_kills_bar_odd σ φ hcomm γ hγ
+  ZBarParity.fixed_eval_two_mul_kills_bar_odd σ φ hcomm γ hγ
 
 /-- **The first even/odd mixing cross-term is bar-ODD.** Model the Berezinian
     cross-term `B·D⁻¹·C` as `c = g · γ`, where `g` is the bar-EVEN even-block
@@ -83,7 +84,7 @@ theorem oddWeight_shadow_zero {S : Type*} [CommRing S]
     bar-parity: `σ c = −c` (`bar_even_mul_bar_odd`). -/
 theorem crossTerm_bar_odd (g γ : R) (hg : σ g = g) (hγ : IsOddFaceWeight σ γ) :
     σ (g * γ) = -(g * γ) :=
-  QOU.QBeta.bar_even_mul_bar_odd σ g γ hg hγ
+  ZBarParity.bar_even_mul_bar_odd σ g γ hg hγ
 
 /-- **The mixing cross-term `c₃` has vanishing q=1 shadow.** Being bar-odd
     (`crossTerm_bar_odd`), the cross-term `c = g · γ` is annihilated by every
@@ -94,7 +95,7 @@ theorem crossTerm_shadow_zero {S : Type*} [CommRing S]
     (φ : R →+* S) (hcomm : φ.comp σ = φ)
     (g γ : R) (hg : σ g = g) (hγ : IsOddFaceWeight σ γ) :
     2 * φ (g * γ) = 0 :=
-  QOU.QBeta.fixed_eval_two_mul_kills_bar_odd σ φ hcomm (g * γ)
+  ZBarParity.fixed_eval_two_mul_kills_bar_odd σ φ hcomm (g * γ)
     (crossTerm_bar_odd σ g γ hg hγ)
 
 /-- **The classical mass content is carried by the even face.** For the graded
@@ -111,7 +112,7 @@ theorem classical_shadow_on_even_face {S : Type*} [Field S]
     (he : σ e = e) (hg : σ g = g) (hγ : IsOddFaceWeight σ γ)
     (h2 : (2 : S) ≠ 0) :
     φ qCubic = φ e :=
-  QOU.QBeta.shadow_carried_by_even_part σ φ hcomm qCubic e (g * γ)
+  ZBarParity.shadow_carried_by_even_part σ φ hcomm qCubic e (g * γ)
     hsplit he (crossTerm_bar_odd σ g γ hg hγ) h2
 
 end QOU.QBeta.OddDecayWeightParity

@@ -1,0 +1,9 @@
+{"word": "x", "pos_over_total": 1.0, "neg_over_total": 0.0, "neg_entries": 0, "entries": 924}
+{"word": "V9V8V1V4V2V5V7V9V5", "merges": 8, "r": 0.007615677881982204, "pos_over_total": 3.3055, "neg_over_total": -2.3055, "neg_entries": 462, "entries": 924, "min_irreducible_term_over_total": 0.0049}
+{"word": "V9V9V1V4V2V5V7V7V5", "merges": 8, "r": 0.008628782815512352, "pos_over_total": 2.3482, "neg_over_total": -1.3482, "neg_entries": 450, "entries": 924, "min_irreducible_term_over_total": 0.002419}
+{"word": "V9V1V4V2V5V7V7V9V5", "merges": 8, "r": 0.008628782815512354, "pos_over_total": 2.5235, "neg_over_total": -1.5235, "neg_entries": 457, "entries": 924, "min_irreducible_term_over_total": 0.002419}
+{"word": "V9V1V4V2V5V7V9V7V5", "merges": 8, "r": 0.00899176189688651, "pos_over_total": 2.7326, "neg_over_total": -1.7326, "neg_entries": 461, "entries": 924, "min_irreducible_term_over_total": 0.006356}
+{"word": "V1V4V2V5V7V7V9V8V5", "merges": 8, "r": 0.007618788832891584, "pos_over_total": 2.9012, "neg_over_total": -1.9012, "neg_entries": 460, "entries": 924, "min_irreducible_term_over_total": 0.006209}
+{"word": "V1V4V2V5V7V7V9V9V5", "merges": 8, "r": 0.008628782815512355, "pos_over_total": 2.3812, "neg_over_total": -1.3812, "neg_entries": 455, "entries": 924, "min_irreducible_term_over_total": 0.002419}
+{"word": "V1V4V2V5V7V9V7V9V5", "merges": 8, "r": 0.00899176189688651, "pos_over_total": 2.5437, "neg_over_total": -1.5437, "neg_entries": 460, "entries": 924, "min_irreducible_term_over_total": 0.006356}
+{"word": "V1V4V2V5V7V9V8V7V5", "merges": 8, "r": 0.007615677881982203, "pos_over_total": 3.3055, "neg_over_total": -2.3055, "neg_entries": 462, "entries": 924, "min_irreducible_term_over_total": 0.0049}

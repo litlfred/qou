@@ -41,7 +41,7 @@ downstream) are that bridge followed by Core lemmas; `smulRight_smul_eq` is
 
 open Equiv Finset
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 
@@ -258,4 +258,4 @@ theorem IsTransport.comp_perm {ρ : Equiv.Perm (Fin n) →* A} {κ c : ℂ}
       _ = ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π := by
           rw [h2, mul_one]; simp only [mul_assoc]
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

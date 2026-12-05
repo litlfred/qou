@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 namespace QOU.KZ.Flat2D
 
-open Set Filter Topology QOU.Mass.KZHolonomy
+open Set Filter Topology _root_.KZHolonomy
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 

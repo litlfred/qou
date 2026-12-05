@@ -195,7 +195,7 @@ theorem riemann_hurwitz_check :
     claims (§3b-tax, as for `QDifferenceKernelIsProlongationSymbol`): a **class
     with no instance**. `MISWAbelianisation` names the abelianisation as a
     typeclass field; `mi_sw_abelianisation` derives the conclusion from it. The
-    open state is now visible in the *type* rather than hidden in a hypothesis
+    open state is now visible in the *type* rather than hidden a hypothesis
     that happens to be the goal, and it can no longer be discharged by
     restatement — an instance must exhibit the abelianisation.
 

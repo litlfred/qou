@@ -173,3 +173,52 @@ over `F` forces `q₀` algebraic over `F`. `q0_algebraic_over_pi_of_not_fig8Peri
 if `π, Vol(4₁)` are not algebraically independent (and `π` is transcendental, cited
 Lindemann), every `q₀` locked to `Vol(4₁)` by a non-degenerate rational pin is algebraic
 over `ℚ(π)`. A statement about numbers; no measured value enters.
+
+## Gabriel's horn split (Carl, 19:16Z)
+
+`KashaevHornSplit.lean` (sorry-free): `log ∏_{j≤k}(2 sin(jπ/N))² = 2(log k! + k log(2π/N)) +
+2Σ log sinc(jπ/N)`. Area (cusp, weight one, log-divergent) is carried exactly by the divided
+powers `k!`; the bulk (volume, summable) is nonpositive and classically a series of even zeta
+values. Closed-form bound: every tower term ≤ its area part. Literature identity
+`Cl₂(θ) = θ − θ log|θ| + Σ ζ(2n)θ^{2n+1}/(n(2n+1)(2π)^{2n})`, checked to 30 digits at π/3 and 5π/6.
+
+## Horn split reuse, q-binomial area, complex-volume sectors (Carl, 19:23Z)
+
+- `KashaevHornSplit.lean` now reuses main's `KashaevEndpointSplit.sum_log_two_sin_split` and
+  `LogSincNearZero.logSinc_nonpos` (coordinator: the split was already on main). New content
+  kept: the squared-term form and the closed-form area bound `log_kashaevProd_le_area`.
+- `QBinomialHornSplit.lean` (new, sorry-free): `log |[n,k]|_{ζ_N} = log C(n,k) + bulk difference`
+  (`log_qBinomSin_horn`). The horn area of a q-binomial is an integer; cusp growth enters only
+  through explicit `(q;q)_k`. This is the "horn algebra" answer: the area-free part is the
+  q-binomial / Habiro side, where Masbaum's division-free sums live.
+- `Fig8MotivicPeriodMap.lean`: `li2Zeta6Re = (1/36)L²` (period π²/36, `D₂ = 0`),
+  `li2Zeta6Im = (1/2)f₂` (period Vol/2, `D₂ = 1/2`), `D₂_li2m_eq_zero_iff`,
+  `D₂_eq_zero_of_per_eq_rat_pi_sq` (under the conjecture). The identity
+  `Li₂(ζ₆) = π²/36 + i·Vol/2` is now proved as a series (`Li2ZetaSixSeries.hasSum_li2_zeta6`, from Mathlib's Bernoulli Fourier series, B₂(1/6) = 1/36).
+- Speculative block `rem:vol41-horn-and-complex-volume`.
+- Assessment: exposition gains are clear (one ladder: area = weight 1 closed form, CS = π²,
+  volume = f₂). The attack is narrowed to the f₂ / bulk-limit sector, not closed.
+
+## The 4₁ constant 3^(−1/4), closed (coordinator relay from the horn survey, 20:01Z)
+
+- `KashaevConstant.lean` (sorry-free, axioms propext/choice/Quot.sound only):
+  `tendsto_kashaev_constant`: `⟨4₁⟩_N / (N·√N·e^{N·Vol/2π}) → 3^{−1/4}`;
+  `tendsto_log_kashaev_constant`: `log⟨4₁⟩_N − N·Vol/2π − (3/2)log N → −¼ log 3`.
+- Method: `abs_kashaev_sub_model_le` at `W = ⌊N^{5/8}⌋`, `w = ⌊(2N+2)/3⌋`, `M = 16`, `K = 4`;
+  window on `[3π/4, 11π/12]` where `sin ≥ 1/4`; all relative errors bounded by
+  `U_N → 0` (`N·e^{−N^{1/4}/2}` for the tails and Gaussian cutoff, `N^{−1/8}` for the cubic term).
+  Constant from `N·a → π√3`, `L = O(1/N)`, peak ratio → 1.
+- Fix: `KashaevWindowAssembly` called `abs_sum_Icc_tilted_sub_le` under `open MathlibExt`, which
+  resolved to `QOU.MathlibExt` inside the `QOU.Knot…` namespace; now `_root_.MathlibExt.…`.
+- `KashaevSharpBand` header updated (no longer "open").
+
+## Explicit constant cut (Carl "next", 20:20Z; card option 1)
+
+- `KashaevConstantCut.lean` (sorry-free): for every `N ≥ 100`, window `12(W+1) ≤ N`:
+  `g·G·(1−U) ≤ ⟨4₁⟩_N ≤ g·G·(1+U)` with `U = cutU N W` closed form (`kashaev_mem_model_cut`);
+  log and volume cuts with centre `ζ_N → −¼ log 3` (`log_kashaev_constant_cut`,
+  `vol41_mem_constant_cut`, `tendsto_cutCentre`), valid when `U < 1`.
+- Numerics (probes `constant_cut_table.py`, `constant_cut_uscan.py`): best `U` is 11 at `N=10⁵`,
+  2.2 at `10⁶`, 0.70 at `10⁷`, 0.08 at `10⁹`. So the lower half is useful only from `N ≈ 10⁷`.
+  Bottleneck: cubic Taylor term `W³/N²` vs tails needing `W² ≳ N log N`. Fix = put the cubic term
+  in the model (the `1/N` correction), not constant tuning.

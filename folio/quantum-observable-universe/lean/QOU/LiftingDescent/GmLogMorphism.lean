@@ -19,7 +19,7 @@ composed with other series by Mathlib's substitution `PowerSeries.subst`, over a
 * `logSeries_subst_mulLaw`: for any two points `h₁, h₂ ∈ t K⟦t⟧`,
   `L(h₁ + h₂ + h₁h₂) = L(h₁) + L(h₂)`.
 * `logSeries_subst2_multiplicative`: the same, written with the group law
-  `QOU.FormalGroups.multiplicative` and its substitution `subst2`: on `K⟦t⟧`-points, `L` carries
+  `FormalGroups.multiplicative` and its substitution `subst2`: on `K⟦t⟧`-points, `L` carries
   `Ĝ_m` to `Ĝ_a`.
 
 **Scope.** This is the morphism property on the `K⟦t⟧`-points of `Ĝ_m`. The universal statement,
@@ -29,7 +29,7 @@ here: it needs a two-variable chain rule, which Mathlib does not have.
 Pure algebra: power series over `K`, no analysis, no measured values.
 -/
 
-namespace QOU.FormalGroups.GmLog
+namespace FormalGroups.GmLog
 
 open PowerSeries
 
@@ -150,7 +150,7 @@ theorem logSeries_subst_mulLaw {h₁ h₂ : K⟦X⟧} (h₁0 : constantCoeff h�
     formalLog_mul (constantCoeff_one_add h₁0) (constantCoeff_one_add h₂0)]
 
 /-- **`L` is a morphism `Ĝ_m → Ĝ_a` on `K⟦t⟧`-points**, written with the group law
-`QOU.FormalGroups.multiplicative` and its substitution `subst2`. -/
+`FormalGroups.multiplicative` and its substitution `subst2`. -/
 theorem logSeries_subst2_multiplicative {h₁ h₂ : K⟦X⟧} (h₁0 : constantCoeff h₁ = 0)
     (h₂0 : constantCoeff h₂ = 0) :
     (logSeries K).subst (subst2 (fun _ : Unit => h₁) (fun _ => h₂)
@@ -164,4 +164,4 @@ theorem logSeries_subst2_multiplicative {h₁ h₂ : K⟦X⟧} (h₁0 : constant
 
 end
 
-end QOU.FormalGroups.GmLog
+end FormalGroups.GmLog

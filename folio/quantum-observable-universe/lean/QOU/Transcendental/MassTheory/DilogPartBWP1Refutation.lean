@@ -37,6 +37,8 @@ Then `A_m · B_m → L·(−1) = −L = log x`, and uniqueness of limits gives `
 Archimedean throughout (`ℝ`): `Real.exp`, `Real.log`, `atTop` limits.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit; docs/coordination/dilog-part-b-cusp-attack.md (2026-07-25 counter-sequence); bean qou-jplv
+
+Archimedean step: T2 `not_tendsto_boundary_zero` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
