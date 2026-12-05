@@ -1317,7 +1317,7 @@
    "field-tactic": 5
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
-   "field-class": 22,
+   "field-class": 10,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/OcneanuWeightAddCell.lean": {
@@ -2815,9 +2815,6 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "QOU/MassTheory/BindingHyperbolicRecurrence.lean": {
-   "field-tactic": 1
-  },
   "QOU/MassTheory/BindingQBesselKernel.lean": {
    "field-class": 1
   },
@@ -4171,7 +4168,6 @@
    "field-tactic": 1
   },
   "QOU/Nuclear/ToddDilogExpansion.lean": {
-   "field-class": 1,
    "field-tactic": 3
   },
   "QOU/Nuclear/ToroidalHarmonicsBasis.lean": {

@@ -347,12 +347,11 @@ theorem stinespring_resolves_r1_vs_hopf {Cl R K : Type*} [CommRing R] [CommRing 
     rw [← hL_rest, ← heq, hΩ0]
   have hHopf : NineStrandHopfQuantum mn mp me ΔF :=
     (hopf_iff_omega_massless mn mp me (E.restEnergy E.sixUnknots) ΔF).2 hΩ0
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, 1, kWeight q 2 3 * tc, 1,
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], rfl, hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   have hQ : qValue mn mp me = 2 * Λ * L q :=
     @qbeta_eq_release R K _ _ L Λ q mn mp me ΔF hFact hHopf
   exact ⟨⟨hΩ0, hneq⟩, hHopf, hFact, hRel, hQ⟩
@@ -388,13 +387,11 @@ theorem neutral_lepton_pair_kms_weight_eq_one {R K : Type*} [CommRing R] [CommRi
     unfold kWeight
     change q ^ 6 * (q⁻¹) ^ 6 = 1
     rw [← mul_pow, mul_inv_cancel, one_pow]
-  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
-    ⟨κ, kWeight q 1 3 * tc, kWeight q 3 6, kWeight q 2 3 * tc,
-      kmsChargeWeight q ((1 : ℤ) + (-1 : ℤ)),
-      by rw [kWeight_p_eq_sq_mul_n, mul_assoc], by rw [hpair, hk36], hΔ⟩
   have hRel : ΔF = 2 * Λ * L q := by
     rw [hΔ, release_decomposition, hpair, hk36, L.map_one]
     ring
+  have hFact : NineStrandSaddleFactorises L Λ q ΔF :=
+    ⟨hRel.trans (pinned_release L Λ q).symm⟩
   exact ⟨hadd, hpair, hk36, hFact, hRel⟩
 
 /-- Partial trace `tr_B : Matrix (α × β) (α × β) R → Matrix α α R` across the torus cut
@@ -1601,10 +1598,29 @@ theorem tritium_qbeta_classical_coulomb_rat (Q9 dE a b c d : ℚ)
     a - d ≤ Q9 - dE ∧ Q9 - dE ≤ b - c ∧ (d < a → (0 : ℚ) < Q9 - dE) := by
   exact ⟨by linarith, by linarith, fun h => by linarith⟩
 
-/-- Conditional hypothesis class (`§3b-cond`) recording the mirror Coulomb input `ΔE_C(³He − ³H)`
-used to evaluate the 15-strand `³H → ³He` endpoint once `ΔB_{strong+Tellegen} = 0` is discharged. -/
-class TritiumMirrorCoulombClosure {K : Type*} [CommRing K] (dE_coul E_Coul_H3 E_Coul_He3 : K) : Prop where
-  coulomb_diff_eq : dE_coul = E_Coul_He3 - E_Coul_H3
+/-- **Conjecture: strong charge symmetry on the `K₃` triangle** (`§3b-cond`, no instance). The
+strong bond conductances of the three-nucleon triangle are charge symmetric, `χpp = χnn`.
+Owner card 2026-12-04 (16:41Z), *"Restate as χpp = χnn, re-score"*: this replaces the class
+`TritiumMirrorCoulombClosure` (`dE = E_C(³He) − E_C(³H)`), which held by naming `dE`
+(`BetaDecayConjectureAudit`). With it, `fifteen_strand_tritium_qbeta_reduction` gives
+`Q_β(³H) = Q_β(n) − ΔE_C`; the endpoint identity `Q_β(³H) = Q_β(n) − (B(³H) − B(³He))` is
+kinematic (`BetaDecayConjectureAudit.qValueTritium_eq_kinematic`). The literature puts
+charge-symmetry breaking at about 10 % of the ³He–³H binding difference (Okamoto–Nolen–Schiffer). -/
+class StrongChargeSymmetryK3 {R : Type*} [CommRing R] (χnn χpp : R) : Prop where
+  charge_symmetric : χpp = χnn
+
+/-- **Under `StrongChargeSymmetryK3`, the tritium endpoint is the neutron release minus the Coulomb
+difference.** -/
+theorem tritium_qbeta_of_charge_symmetry {R K : Type*} [CommRing R] [CommRing K]
+    (L : UnitLog R K) (mn mp me Λ E_Coul_H3 E_Coul_He3 : K) (q : Rˣ)
+    (χnn χpp χnp : R) [hcs : StrongChargeSymmetryK3 χnn χpp]
+    (F : Matrix (Fin 2) (Fin 2) R → R → K)
+    (hq9 : qValue mn mp me = 2 * Λ * L q) :
+    qValueTritium mn mp me (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_Coul_H3)
+        (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_Coul_He3) =
+      2 * Λ * L q - (E_Coul_He3 - E_Coul_H3) :=
+  (fifteen_strand_tritium_qbeta_reduction L mn mp me Λ E_Coul_H3 E_Coul_He3 q χnn χpp χnp
+    hcs.charge_symmetric F hq9).2
 
 /-- **Master Package (`nine_strand_conditional_discharge_package`, `[CommRing R]`):**
 Combines in a single verified statement:

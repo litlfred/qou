@@ -74,6 +74,7 @@ SEIFERT = "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
 U1 = "computations/u1-hypercharge-assignment.witness.json"
 BLFE = "computations/binding-log-free-energy.witness.json"
 COLOUR_FIDELITY = "docs/audits/2026-11-30-mtower-colour-fidelity-production.md"
+DEUTERON_SKEIN = "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md"
 MUON_RELATION = "docs/audits/2026-11-28-muon-mass-relation.md"
 MASTER_ATLAS = "computations/master_atlas_jacobian_80dps.py"
 MOL_TABLE = "computations/molecular_angle_master_table.py"
@@ -98,9 +99,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # 2026-11-29: m_mu = m_e Vol(4_1)/hbar_q^2 is CAL-2, which the owner ruled a calibration
     # (#9952; level one excluded by MuonLevelRatio.level_one_ne_cal2). So the row is not Derived.
     "m_mu": ("Conditional", MUON_RELATION, "CAL-2 is a calibration (#9952)",
-             "conditional on CAL-2 (m_mu/m_e = Vol(4_1)/hbar_q^2, ruled a calibration, #9952) and on the "
-             "proton identity m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12 that fixes q0; the +211 ppb is that "
-             "identity's residual (the 12 would need to be 11.99955)"),
+             "conditional on the lepton relation m_mu/m_e = Vol(4_1)/hbar_q^2 (conj:muon-lepton-relation), "
+             "evaluated at the q0 fixed by the proton calibration m_p/m_e = 2(Vol(4_1)/hbar_q^2)F_Bor - 12; "
+             "the +211 ppb is the gap between the two pins (the 12 would need to be 11.99955)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
                        "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
@@ -120,6 +121,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
+    "deuteron_counit_skein": ("Conditional", DEUTERON_SKEIN, "skein reading wired by owner",
+                              "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 "
+                              "(g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the "
+                              "counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z "
+                              "'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open"),
     "ruled_trace_2h": ("Conditional", BLFE, "tower factor ruled, not derived",
                        "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; "
                        "the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved"),
@@ -166,18 +172,22 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "conditional on the additive form 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) "
-                     "(prop:em-coupling-bring-zero-mode; Delta_2 dropped). Its pieces are proved: 2/(3pi) "
-                     "from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology"),
+                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
+                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
+                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
+                     "the 1-loop factor by EmFermionLoopFourTopology"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
-    "alpha_seifert": ("Conditional", SEIFERT, "Conditional/unproved",
-                      "Seifert determinant ratio exact; its derivation as the CS Gram Jacobian is open"),
+    # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
+    # (Seifert -160 sigma, Witten -3052 sigma); labelled backups, not Conditional.
+    "alpha_seifert": ("Unclassified", SEIFERT, "Conditional/unproved",
+                      "retired backup (owner, 2026-12-04): refuted as an exact formula at -160 sigma; "
+                      "kappa_Seifert = q^8/(Delta_T(2,9) Delta_T(3,5)) kept as mathematics (MMR / torsion term)"),
     "alpha_legacy_cs": ("Unclassified", MASTER_ATLAS, 'obs["alpha_em_inv_cs"]',
-                        "legacy baseline; no corpus artefact classifies it"),
+                        "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; inherits its conditional additive form"),
+                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -227,10 +237,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class TritiumMirrorCoulombClosure",
+                                 "class StrongChargeSymmetryK3",
                                  "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and TritiumMirrorCoulombClosure"),
+                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
@@ -318,21 +328,22 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
-    "q_beta_free_neutron": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                            "conj:decay-energy-scale"],
-    "m_n": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-            "conj:decay-energy-scale"],
-    "delta_m_np": ["conj:decay-functional-weight-trace", "conj:nucleon-elements-gamma-gamma-base",
-                   "conj:decay-energy-scale"],
-    "alpha_form_b": ["conj:em-coupling-form-b-additive"],
-    "rydberg_form_b": ["conj:em-coupling-form-b-additive"],
-    "m_mu": ["conj:proton-borromean-assembly"],
+    "q_beta_free_neutron": ["conj:decay-energy-scale"],
+    "m_n": ["conj:decay-energy-scale"],
+    "delta_m_np": ["conj:decay-energy-scale"],
+    # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
+    # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
+    "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
+    # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
+    # row tests the lepton relation.
+    "m_mu": ["conj:muon-lepton-relation"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding"],
     "colour_fidelity_tower": ["conj:colour-fidelity-bond-premise"],
-    "alpha_seifert": ["conj:seifert-gram-jacobian"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
@@ -355,6 +366,11 @@ CONJECTURES: dict[str, list[str]] = {
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {
+    # owner card 2026-12-04 16:40Z "C1 definition, C2 selection": C1/C2 are now def: blocks; the
+    # open step is the reading below, not yet stated as its own conjecture.
+    "q_beta_free_neutron": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "m_n": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
+    "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
 }
 
 
