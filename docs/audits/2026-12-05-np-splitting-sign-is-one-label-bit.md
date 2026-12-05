@@ -151,3 +151,37 @@ normalisation: the expectation in the nucleon's own sector. Before the tap they 
 **Not used.** The arm-A Coulomb split `ΔE_C(³He − ³H) = 0.9482` MeV is numerically close to the
 strong cell (0.9483 to 0.9485 MeV). The EM length uses the measured pion mass (CAL-3), so this is a
 coincidence between a measured scale and a model scale, not an identity. It is not used.
+
+## Strong unit from the sector: a no-go (Dec 5, owner card "Strong unit from the sector")
+
+**Question.** Can a reading inside the nucleon's own sector change the strong count, so that the
+per-state value moves from 0.95 MeV toward the 1.66–1.84 MeV the strong part needs?
+
+**Answer: no.** On `W_p` (one `d` strand), `V³` has determinant 1, eigenvalue 1 on the q-symmetric
+line, and `λ, λ⁻¹` on the `(2,1)` block with `λ + λ⁻¹ = t − 1`. The exact identity
+
+`t = tr_{W_p} V³ = 3 − h⁴ [3]_q`, cleared: `q⁶(3 − t) = (q² − 1)⁴ (q⁴ + q² + 1)`
+
+gives `t ≤ 3`, so `|λ| = 1` and `Re λ = (t − 1)/2 = 1 − h⁴[3]/2`. Every spectral per-state reading
+of `V³` (any mixture of the block projections) lies in `[1 − h⁴[3]/2, 1]`. At `q₀` the per-state
+`m_n − m_p` with the canonical unit lies in `[0.9474, 0.9502]` MeV. Letting `n` and `p` sit in
+different sector states widens this only to `[0.936, 0.962]` MeV. The sector fixes the classical
+count at 2 (because `V³ = 1` on the sector at `q = 1`) and moves it only at fourth order in `h`.
+
+So the strong-size gap is in the energy unit `U(q₀)`, as #11311 found. It is not in the sector
+reading, and no per-state choice can close it. Lean: `QOU/Nuclear/NucleonSectorCountRigidity.lean`
+(`polyP_add_three`, `three_sub_trace`, `trace_le_three`, `block_real_part_le_one`,
+`trace_classical`; comm ring and ordered comm ring). Probe:
+`computations/probes/np_sector_count_probe.py` (5/5).
+
+## The EM length uses the pion mass: a calibration, not a gap (Dec 5)
+
+The EM rows use `λ̄_π = ħc/m_π`. In the corpus `m_π` is CAL-3, one of the three named calibrations
+(`docs/audits/2026-05-31-cal-3-equals-m-pi-empirical-corroboration.md`). That audit tested about 100
+candidate formulas for `m_π` from `(m_e, q₀)` and found none. So removing the measured scale from
+the EM length means deriving CAL-3, which is a separate open problem. It is not part of the n–p
+size.
+
+**Status of the size.** Open. The sign is derived. The strong count is fixed at 2 by the sector
+(proved above). The size depends on the unit `U(q₀)` (electron-mass / E₀ thread) and on the EM
+length (CAL-3). Nothing is adopted.
