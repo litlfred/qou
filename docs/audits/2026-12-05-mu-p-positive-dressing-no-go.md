@@ -76,3 +76,13 @@ The averaging operation adopted 2026-12-04 projects onto the centre. Its canonic
   `d_(2,1)·s_(2,1) = 2(q + 1 + q⁻¹) = 6 + 2w`,
 
 which is candidate E above. It is bar-even with non-negative coefficients, so `positiveDressing_ge_classical` excludes it: it moves the 6 up by `2w ≈ 0.0218` where `−2.24e-4` is needed. **Scope (a):** the centre-averaged lift of 6 is a negative. The E_Z route gives no zero-linear-term reason, and the route stays open only for another averaging.
+
+## Addendum 3: Garoufalidis–Zagier descendants and rational-point series (conditional)
+
+Lean: `folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots/MuPGZDescendantConditional.lean` (sorry-free).
+
+**Literature.** Garoufalidis–Zagier, *Knots, perturbative series and quantum modularity*, arXiv:2111.06645 (held as `library/arxiv-2111.06645v3`). §2.2 covers the four constructions of `Φ^K_{α,σ}` and their arithmetic. §7.1 covers the descendant Habiro-like functions, the rows of the matrix `Φ̂` for 4₁. For every `α ∈ ℚ/ℤ`, `σ ∈ 𝒫_K` and descendant row, the normalised coefficients lie in `F_σ(ζ_c)`, with `F = ℚ(√−3)` for 4₁. They are algebraic.
+
+**Result.** `vol_algebraic_of_match`: an algebraic `r` with `r = V/c` (`c ≠ 0` natural) forces `V` algebraic. So the Route-2 test `A₁ = Vol(4₁)/12` fails for every GZ series, every `α`, every `σ` and every descendant, **conditional on Vol(4₁) = 2·Cl₂(π/3) being transcendental (open)** and on the GZ arithmetic (literature, not formalised). This makes precise the family-wide remark in the 2026-11-29 audit. No numbers were evaluated, so nothing was chosen by its miss.
+
+**Open.** Non-algebraic objects built from these series: Borel sums, optimal truncations, ratios that carry `Vol` explicitly.
