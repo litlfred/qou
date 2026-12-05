@@ -143,3 +143,18 @@ sorry-free, axioms `propext`, `Quot.sound`): over any commutative ring `K` and `
 holds once the Temperley–Lieb relation holds. The TL relation itself is still a premise, not a
 consequence of `Λ²V ≅ 𝟙` (spin-1 counterexample stands). qou-x09d narrows to: derive `e² = δ·e`
 from the axioms, or register it as a named choice.
+
+## 8. Tait-edge weight dictionary (from PR #12022)
+
+The Tait-edge to $q^{\pm1}$ weight dictionary is not a numbered row of the register (N1 to N42); it
+was listed as "chosen, not forced" in the Tait-tower audit. PR #12022
+(`docs/audits/2026-12-05-tait-edge-weight-derivation.md`) derives it: $v = -q^{s}[2]_q$ from the
+Kauffman crossing split, checked on the figure-eight and Borromean words against an independent
+Temperley–Lieb oracle. Two caveats carry over, and neither is hidden by this note:
+
+- the identification $q = A^2$ of the Kauffman variable with the Hecke $\sigma$ is assumed. It is the
+  same Temperley–Lieb premise as §7 (the Kauffman crossing satisfies the Hecke quadratic once
+  $e^2 = \delta e$); it is not a new input, but it is not derived either;
+- the electrical reading of the weight holds only at $q = i$.
+
+No register row is added or retired: nothing in the register rested on the dictionary.
