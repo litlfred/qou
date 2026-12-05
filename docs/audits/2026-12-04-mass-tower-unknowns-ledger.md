@@ -623,3 +623,26 @@ the bits; f and f_B are both increasing, f(1/x) is decreasing.
   No count change. What is new is the finiteness exclusion: N20 and N25 together are a three-way
   choice, not two independent bits, and N20 is free only in the fidelity orientation. Θ (F12e)
   stays inside the (exclusion, R̂) cell.
+
+### N18 lead: the centre chart is not multiplicative under connected sum (M5, Dec 5 ~01:10Z)
+
+Probe `computations/probes/mtower/m5_connected_sum_probe.py` (output `.K3.out.txt`, q₀). For a
+braid connected sum W₁ # W₂ (one shared strand) it prints R̂(W₁#W₂)/(R̂(W₁)R̂(W₂)).
+
+| sum | k = 1 | k = 2 | k = 3 | herm chart |
+|---|---|---|---|---|
+| Hopf # trefoil | 0.7249 | 0.7549 | 0.8122 | 1 (all k) |
+| Hopf # Hopf | 0.9863 | 0.9446 | 0.9092 | 1 |
+| trefoil # figure-eight | 0.6999 | 0.6322 | 0.7054 | 1 |
+
+The herm chart is exactly multiplicative under # (so f applied to the whole word versus to the
+pieces differs only through the nonlinearity of f, as §2 says). The centre chart is strictly
+sub-multiplicative: a connected sum has a higher fidelity than its pieces. Consequences:
+- N18 (piece-locality) now carries more weight: without it, the centre chart would give two
+  unlinked-but-summed pieces a spurious *anti*-binding under the stretch criterion
+  (R̂(bound) < Π R̂(pieces)).
+- Lead for M1: the P-cell anti-binding under E_Z may be this effect, if the P-cell bound words
+  contain a #-decomposable part that the bond-piece split does not separate. Not checked yet.
+- Lead for N18 itself: the defect is a ratio of channel data. If it is a fixed function of
+  the pieces' channel distributions (π₁ ⋆ π₂ under fusion), N18 restated on E_Z data might be
+  derivable as "f acts on the fusion-convolved channel law".
