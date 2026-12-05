@@ -1,5 +1,6 @@
 import QOU.Transcendental.Nuclear.BraidImageEigenphaseExclusion
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+import QOU.Core.BraidImageEigenphaseAlgebraic
 
 set_option autoImplicit false
 
@@ -117,6 +118,10 @@ combination is unexplained.
 **One import of shape, unchanged from the predecessor.**  That a braid image's
 matrix entries are algebraic over `ℝ(s)` is the standard `χ_λ(T_w) ∈ ℤ[q,q⁻¹]`
 of Geck–Pfeiffer, taken here as the shape of the hypothesis, not proved here.
+
+The algebra (`sliceX`, `sliceY` and their evaluations) is in `QOU.Core.BraidImageEigenphaseAlgebraic`, over any commutative ring.
+
+Archimedean step: T2 coeffs_zero_of_surjective_nonpos
 -/
 
 namespace QOU.QBeta.BraidImageEigenphase
@@ -124,29 +129,6 @@ namespace QOU.QBeta.BraidImageEigenphase
 open Real Polynomial
 
 /-! ## §1 — the two slices of a coefficient family -/
-
-/-- `R_c(X) = ∑_{j ≤ d} p_j(X) · c^j`, the relation with `Y` frozen at `c`. -/
-noncomputable def sliceX (p : ℕ → ℝ[X]) (d : ℕ) (c : ℝ) : ℝ[X] :=
-  ∑ j ∈ Finset.range (d + 1), p j * C (c ^ j)
-
-theorem sliceX_eval (p : ℕ → ℝ[X]) (d : ℕ) (c s : ℝ) :
-    (sliceX p d c).eval s = ∑ j ∈ Finset.range (d + 1), (p j).eval s * c ^ j := by
-  simp [sliceX, Polynomial.eval_finset_sum]
-
-/-- `S_x(Y) = ∑_{j ≤ d} p_j(x) · Y^j`, the relation with `X` frozen at `x`. -/
-noncomputable def sliceY (p : ℕ → ℝ[X]) (d : ℕ) (x : ℝ) : ℝ[X] :=
-  ∑ j ∈ Finset.range (d + 1), monomial j ((p j).eval x)
-
-theorem sliceY_eval (p : ℕ → ℝ[X]) (d : ℕ) (x c : ℝ) :
-    (sliceY p d x).eval c = ∑ j ∈ Finset.range (d + 1), (p j).eval x * c ^ j := by
-  simp [sliceY, Polynomial.eval_finset_sum, Polynomial.eval_monomial]
-
-theorem sliceY_coeff (p : ℕ → ℝ[X]) (d : ℕ) (x : ℝ) {j : ℕ} (hj : j ≤ d) :
-    (sliceY p d x).coeff j = (p j).eval x := by
-  classical
-  simp only [sliceY, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq' (Finset.range (d + 1)) j fun i => (p i).eval x]
-  simp [Finset.mem_range, Nat.lt_succ_of_le hj]
 
 /-! ## §2 — the exclusion for an arbitrary algebraic relation -/
 

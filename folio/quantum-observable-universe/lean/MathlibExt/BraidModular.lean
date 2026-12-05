@@ -160,7 +160,7 @@ def KerToSLEqDeltaFourth : Prop :=
 
 section Cocycle
 
-open QOU.Infra.QuantumModular
+open QuantumModular
 
 variable {G : Type*} [Group G] {M : Type*} [AddCommGroup M] (Sl : RightSlash G M)
 

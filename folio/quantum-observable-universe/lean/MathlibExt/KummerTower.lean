@@ -46,7 +46,7 @@ Sorry-free, axiom-free, no analysis.
 namespace KummerTower
 
 open Kummer KummerLevels
-open QOU.Infra.QuantumModular QOU.Infra.QuantumModular.Tower
+open QuantumModular QuantumModular.Tower
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
