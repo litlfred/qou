@@ -4,7 +4,7 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: in-progress
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-05T10:20:00Z
+updated_at: 2026-12-05T10:25:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -21,3 +21,6 @@ Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53
 
 ## 2026-12-05 — T = 1 interface pairing wired as Conditional (PR #11746, commit c6f718edf)
 Owner card "A: Yes, as a Conditional row". conj:t1-interface-pairing + Lean class PairBonus (no instance, β⁻ shifts proved). Composite β⁻ median 62.2 % → 59.0 % (771 → 773 exothermic). Light band A 17–56 not helped (38.8 → 39.5 %; needs ~2.12 MeV, P = 1.2785 is ~40 % short). Production binding unchanged. Gap stays open: P is a Reading, not derived; light-band odd-even and shell scatter remain.
+
+## 2026-12-05 — light band is level spacing, not pairing (literature)
+Satuła–Dobaczewski–Nazarewicz 1998 (nucl-th/9804060) and Bertsch et al. 2009 (arXiv 0812.0747): in light nuclei the odd-even filter carries a large mean-field level-spacing part. So the A 17–56 shortfall (2.12 needed vs 1.28) most likely belongs to the shell term (qou-jn4w), not to pairing. No A-dependent pair bonus preregistered. Ingestion of both papers waits on arxiv.org network access (403). Audit: docs/audits/2026-12-05-beta-isospin-step-anatomy.md §Light band. Next: re-run the Conditional row after PR #11776 lands.
