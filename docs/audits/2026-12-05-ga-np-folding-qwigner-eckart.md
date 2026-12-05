@@ -61,3 +61,18 @@ So "g_A is the n↔p relabel element" is, on this operator, a third inequivalent
 - **Operator-algebra location (commutator norms with the mirror action, q₀):** undeformed `Σσ_zτ₃`: 1.672;
   projected rank-one `G′`: 0.92 and 1.13; isospin lowering `Δ(F)`: 1e-51. Only the lowering lies in the
   commutant of the braid action. Neither axial operator does.
+
+## Addendum 3: the folding word `V0³V3²V4` read for g_A (negative, scope a)
+- **Nucleon core `V0³ = (σ₀σ₁⁻¹)³` is the identity on mirror-fixed states.** In the spin-flavour representation the
+  braid generators act as the mirror operators `T_i`, which fix `p` and `n = Δ(F)p` (Addendum 2). So any word in
+  `T_i^{±1}`, in particular `V0³`, fixes both. `core_word_fixes` (Lean, `MirrorInvariantNeutron.lean`, lean-direct
+  exit 0, no sorry) proves this for generic units with the fixedness as hypotheses. Hence `⟨p|V0³ A₊|n⟩ = ⟨p|A₊|n⟩`:
+  the core word contributes weight 1 and **cannot supply g_A or a q-factor on it**.
+- **The factor must come from `V3²V4`**, which acts on the lepton strands 3–8 only, and whose placement is the
+  conditional C-FW1 (`FoldSlotShift`, no gluing rule in the corpus). It does not act on the nucleon spin-flavour space,
+  so it cannot multiply the nucleon element without a coupling rule the corpus does not give.
+- **Triplet-channel reading of d.** `d = [3]/([3]+1)` is the weight of the triplet channel in `V⊗V` (PR 11921). Reading it as
+  what multiplies the element requires the weak vertex to project a strand pair onto the triplet; no corpus statement says
+  the vertex does. Open.
+Verdict: the folding word does not determine g_A on the nucleon side; the missing pieces are C-FW1 and a vertex rule.
+Nothing here was selected against the measured value.
