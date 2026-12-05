@@ -26,7 +26,7 @@ rational (`ε = 1/k`) and the bound is cleared of roots,
 Sorry-free, axiom-free, generic over nothing: only `ℕ` and `ℤ`.
 -/
 
-namespace QOU.Infra.MertensConvolution
+namespace MertensConvolution
 
 open ArithmeticFunction
 
@@ -98,4 +98,4 @@ theorem mertensSqrtBound_iff_of_small (N₀ : ℕ) :
           _ ≤ ((C + N₀ ^ (2 * k) : ℕ) : ℤ) * (n : ℤ) ^ (k + 1) :=
             mul_le_mul_of_nonneg_left hn1 (by positivity)
 
-end QOU.Infra.MertensConvolution
+end MertensConvolution
