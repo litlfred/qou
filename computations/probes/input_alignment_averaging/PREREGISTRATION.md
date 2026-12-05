@@ -43,3 +43,16 @@ P1 uniform rotation share of the lone set = 1/2 exactly (3 of 6); cell set = 1 (
 P2 W-braid shares differ from 1/2 by O(q^2-1) and do not land exactly on 1/2 or 1/4.
 P3 no count or share in the set reaches ~30 or 0.8957 beyond null level.
 Failure of P1 or an unexpected hit is reported as found.
+
+## Addendum A (committed before any number; prompted by PR 12136 data point)
+Observed (not mine, comparison only): best edge share ~0.98 lone, ~0.90 in one triangle, ~0.61 bulk (z_D), no single constant.
+Question: does the number of allowed alignments change with the number t of cells around an edge, in an order that
+matches 0.98 > 0.90 > 0.61? Two fixed rules for N(t), t = 0, 1, 2 (t=2 stands for bulk; FCC edge sits in 2 triangles of a tetra):
+- R-orient: t=0 -> S3 (6); t>=1 -> C3 (3). (a cell fixes orientation once.)
+- R-pin: each cell pins one strand pair (one fundamental port per bond, PR 11863 valence rule): N(t) = bijections of 3
+  fixing t given pairs consistent with a cyclic order: N(0)=6, N(1)=2, N(2)=1.
+Share candidates per rule: N(t)/N(0), and 1 - (1 - N(t)/N(0))/2 style is NOT allowed (no free mixing). Only the
+ratios N(t)/N(0), and their W-braid analogues (sum of q^(2 l) over allowed set / [3]_{q^2}!), are computed.
+Criterion: report whether the sequence over t=0,1,2 is strictly decreasing, and the ratio of consecutive steps; a hit
+on the three levels needs each within 5 % of 0.98/0.90/0.61 (scaled so t=0 is 0.98). Prediction: neither rule matches
+the levels (pure counts give 1, 1/2, 1/2 or 1, 1/3, 1/6); ordering is monotone for R-pin only.
