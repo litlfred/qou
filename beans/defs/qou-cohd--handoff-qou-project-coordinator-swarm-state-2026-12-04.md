@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-05T09:15:00Z
 parent: qou-s028
 ---
 
@@ -146,7 +146,7 @@ Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coo
 - **Updated:** 2026-12-05T01:10Z
 
 ### Derive the E0 energy scale — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
-PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
+PRs: 11275, 11276, both MERGED. User ruled option A (U-1) at 15:09Z. (Refreshed by the handoff thread 2026-12-05 09:15Z; thread review_ready.)
 
 ### Derive spin-orbit strength from framing twist — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN3Ac8saDhXoNYtwDZs7GiT
 
@@ -342,3 +342,30 @@ PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 
 ### Maintain coordinator handoff bean (this bean's keeper) — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr
 Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:30Z: bean created; all 26 listed threads asked (15:25Z) to fill their own sections. E₀ ruling folded in.
+
+## 6. Refresh 2026-12-05 09:15Z (handoff thread, after the coordinator recycle)
+
+- **Merge delegation ends about 14:05Z today (2026-12-05).** After that, every merge needs the user's tap again.
+- **Merged since the last refresh:** 11275 and 11276 (E₀ U-1 Reading); 11260, 11266, 11270, 11279, 11298, 11303 (all of section 5's queue).
+- **Still open:** qou 11684 (shell D9 + BondStrandDecay, shell thread done), 11106 (draft, stale-language sweep; needs main merged in, waits on user review), 11218 (draft, Dist(G)), 10883 (HELD). folio-assistant 3229 (repin) is still open, and sci 264/270 wait on it. Plus about 90 new qou PRs opened 2026-12-05 by sessions outside this project's threads (strangler batches, tnz*, BR-5, S-MX, q-NS, RH framing). Several touch beans below: 11745 qou-h1e0, 11744 qou-o16c, 11734 and 11703 qou-brng, 11731 and 11616 qou-cds1, 11741 qou-mlun, 11638 qou-alds, 11735 μ–p, 11717 n–p size.
+- **Threads still live:** merge manager (review_ready), mathlib4 sidebar/QA messages (working), C9-Λ (working), new "Add per-module expository pages to mathlib4 volumes" (working). Blocked on the user: tetra-fold visualizer (2 cards), stale-language sweep (review 11106), per-block menu (citation question), landing-page standard pages (README→INDEX card), skill I/O (who-iris app). Every research thread in section 5 has finished; nothing in them is running.
+- **Pending user actions** (section 1) unchanged, except the W_e choice, which is done.
+
+### Idle beans to queue next (no live thread and, as far as the coordinator could tell, no open PR)
+
+| Bean | What | Suggested first step |
+|---|---|---|
+| qou-jn4w | shell term (N=50, 82, 126) | D10: preregistered Strutinsky test on the λ̄_π/2 folded edge, after 11684 merges |
+| qou-frso | edge-energy unit k_N in ħω (spin-orbit) | derive what fixes k_N; test a Clifford action choosing ξ-abs vs ξ-rel |
+| qou-serz (+qou-jbnv) | inner γW box Δ_R^V, axial δ_RC^λ | literature first (Seng 2018, Cirigliano 2022), then probe |
+| qou-1j51 | flavour p vs n rests on class C1 with no instance | build or refute an instance |
+| qou-tcl1 / qou-tcl3 | EM rank-1 term of m_n−m_p; EM ranks on the nucleus block | follows the n–p thread's ranked unknown (1): q=1 strong-cell count 1.803 |
+| qou-fcct | FCC packing length vs Coulomb cell q₀² (one radius law) | unblocks the degeneracy-pressure q-form (quantum-pressure follow-up) |
+| qou-694w | q₀ proton pin factor 2, F_Bor normalisation, fitted −12 | audit; scope-(a)/(b) verdict |
+| qou-ku91 | hand-placed electron weight vs derived w_e | pairs with qou-2k68 (needs a stiffness functional on the electron word) |
+| qou-z5xp | HeckeMonodromy class carries no geometric content | give it content, or relabel it |
+| qou-w8es | irreducibility of H¹(M₀) = 2W as an A₅-rep | Lean character computation |
+| qou-nt08 | canonical-action D² vs dirac-power expansion inconsistency | resolve which one stands |
+| qou-sdx6 | production compute exact over ℚ(q) | follows the compute-speedup thread's next step |
+
+Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
