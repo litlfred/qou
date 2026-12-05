@@ -2090,6 +2090,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "racinet2002" },
   { id: "ihara-kaneko-zagier2006" },
   { id: "furusho2011" },
+  { id: "enriquez2007-cyclotomic" },
+  { id: "andre2004-motifs" },
   { id: "brown2012-mtm-over-z" },
   { id: "goncharov-spradlin-vergu-volovich2010" },
 
@@ -3175,6 +3177,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "pdg2024" },
   // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
   { id: "flag2024" },
+  { id: "wilkinson1982" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
   { id: "selinger2007" },
@@ -3641,6 +3644,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bonzom-dupuis-girelli-livine2014" },
   { id: "dupuis-girelli-livine2014" },
   { id: "charles-livine2015" },
+
+  // ── Odd-even mass staggering in light nuclei (T=1 pairing row light band, bean qou-r6r0) ──
+  { id: "satula-dobaczewski-nazarewicz1998" },
+  { id: "bertsch-bertulani-nazarewicz2009" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

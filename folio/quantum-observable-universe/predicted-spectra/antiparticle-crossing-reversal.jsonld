@@ -12,7 +12,7 @@
   ],
   "label": "prop:antiparticle-crossing-reversal",
   "kind": "proposition",
-  "title": "Antiparticles from crossing reversal",
+  "title": "Crossing reversal is time reversal",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Instances.RealVectorSpace
+import QOU.Core.EnergyBridgeLogUniquenessAlgebra
 
 /-!
 # Continuous log-uniqueness for the energy bridge (review-salvage P1)
@@ -27,10 +28,6 @@ Base ring `ℝ`: continuity and `Real.log` are archimedean (§7c).
 namespace QOU.MassTheory.ReviewSalvage
 
 open Real
-
-/-- `g` turns products of positive reals into sums. -/
-def MulToAddOnPos (g : ℝ → ℝ) : Prop :=
-  ∀ x y : ℝ, 0 < x → 0 < y → g (x * y) = g x + g y
 
 /-- **Continuous Cauchy on `(0,∞)`.** -/
 theorem eq_mul_log_of_continuousOn {g : ℝ → ℝ} (hg : ContinuousOn g (Set.Ioi 0))
@@ -67,13 +64,5 @@ theorem energy_eq_c_log {W : Type*} (τ E : W → ℝ) (g : ℝ → ℝ)
     (hg : ContinuousOn g (Set.Ioi 0)) (hadd : MulToAddOnPos g) :
     ∀ w, E w = g (exp 1) * log (τ w) := fun w => by
   rw [hfac]; exact eq_mul_log_of_continuousOn hg hadd _ (hpos w)
-
-/-- The same energy is additive on any pair on which `τ` is multiplicative
-(for example across a cut, #10484 `chain_paired_tr`). -/
-theorem energy_additive {W : Type*} [Mul W] (τ E : W → ℝ) (g : ℝ → ℝ)
-    (hfac : ∀ w, E w = g (τ w)) (hpos : ∀ w, 0 < τ w)
-    (hadd : MulToAddOnPos g) (a b : W) (hmul : τ (a * b) = τ a * τ b) :
-    E (a * b) = E a + E b := by
-  rw [hfac, hfac, hfac, hmul]; exact hadd _ _ (hpos a) (hpos b)
 
 end QOU.MassTheory.ReviewSalvage

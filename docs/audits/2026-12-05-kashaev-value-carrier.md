@@ -15,7 +15,7 @@ Kashaev 1997 (sum formula); Andersen–Hansen 2006 §4.2 (library
 `arxiv-math-0506456v1`): ⟨4₁⟩_N ~ 3^{−1/4} N^{3/2} exp(N·Vol(4₁)/2π), so the volume
 conjecture holds for 4₁. PR #9692: no finite Hecke chart carries `Vol/ħ_q²`.
 
-## Probe (mpmath, 60 dps; `kashaev_value_carrier_probe.py`, output `probe.out.txt`)
+## Probe (mpmath, 60 dps; script retired to fsh-guts `retired-probes/` on 2026-12-05 for the nonexact-compute ratchet; output kept in `computations/probes/kashaev_value_carrier/probe.out.txt` and in the table below)
 
 | N | ⟨4₁⟩_N / N² | (2π/N) log⟨4₁⟩_N | energy reading 2π·Δ_N(log⟨4₁⟩_N − (3/2) log N) |
 |---|---|---|---|

@@ -33,3 +33,17 @@ number of components) is classical (Jones 1985); route 2 below uses its Hecke fo
 
 No measured mass enters. No word, channel or functional is chosen by its miss.
 A negative is reported with its scope: (b) only where a proved invariant forbids it.
+
+## Addendum (2026-12-05, owner "go"), before computing: the module route
+
+The corpus places π and K as weights of ONE module, the octet `8` of
+`meson-octet-decomposition`. Fixed now:
+
+4. **Module-level functionals** (`dim_q`, Casimir, ribbon twist): constant on the
+   weights of one module, so ratio 1. Stated, not computed.
+5. **Branching functionals** of `8 → sl₂ × u(1)`: π sits in `(I, Y) = (1, 0)`, K in
+   `(1/2, ±1)`. Tested list: `dim`, `dim_q`, `I(I+1)`, `Y²`, `I(I+1) − Y²/4`. Pass
+   condition: a kaon/pion classical ratio of 12 (or 1/12, √12) from one of them.
+6. **First-order spurion** `m² = a + bY + c(I(I+1) − Y²/4)` (corpus
+   `rem:meson-mass-splitting`): test whether it selects any ratio, or realises every
+   ratio for some `(a, b, c)`.
