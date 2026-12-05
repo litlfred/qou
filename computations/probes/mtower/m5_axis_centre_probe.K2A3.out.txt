@@ -1,0 +1,32 @@
+Hopf # trefoil   k=1 a=0  Gt(W1#W2)/(Gt1 Gt2) = 1.0
+Hopf # trefoil   k=1 a=1  Gt(W1#W2)/(Gt1 Gt2) = 1.0017000460098
+Hopf # trefoil   k=1 a=2  Gt(W1#W2)/(Gt1 Gt2) = 1.0040103880018
+Hopf # trefoil   k=1 a=3  Gt(W1#W2)/(Gt1 Gt2) = 1.0063849370367
+Hopf # trefoil   k=2 a=0  Gt(W1#W2)/(Gt1 Gt2) = 1.0
+Hopf # trefoil   k=2 a=1  Gt(W1#W2)/(Gt1 Gt2) = 1.0103608404976
+Hopf # trefoil   k=2 a=2  Gt(W1#W2)/(Gt1 Gt2) = 1.0214520608896
+Hopf # trefoil   k=2 a=3  Gt(W1#W2)/(Gt1 Gt2) = 1.0293218256178
+trefoil # fig-8  k=1 a=0  Gt(W1#W2)/(Gt1 Gt2) = 1.0
+trefoil # fig-8  k=1 a=1  Gt(W1#W2)/(Gt1 Gt2) = 1.0324950418188
+trefoil # fig-8  k=1 a=2  Gt(W1#W2)/(Gt1 Gt2) = 1.0688139778746
+trefoil # fig-8  k=1 a=3  Gt(W1#W2)/(Gt1 Gt2) = 1.0969254768819
+trefoil # fig-8  k=2 a=0  Gt(W1#W2)/(Gt1 Gt2) = 1.0
+trefoil # fig-8  k=2 a=1  Gt(W1#W2)/(Gt1 Gt2) = 1.0706785418896
+trefoil # fig-8  k=2 a=2  Gt(W1#W2)/(Gt1 Gt2) = 1.1287989031417
+trefoil # fig-8  k=2 a=3  Gt(W1#W2)/(Gt1 Gt2) = 1.157076114208
+Hopf s0^2    k=1 a=0  stab+ ratio = 1.0
+Hopf s0^2    k=1 a=1  stab+ ratio = 1.0449260110598
+Hopf s0^2    k=1 a=2  stab+ ratio = 1.1190019621274
+Hopf s0^2    k=1 a=3  stab+ ratio = 1.2212371532054
+Hopf s0^2    k=2 a=0  stab+ ratio = 1.0
+Hopf s0^2    k=2 a=1  stab+ ratio = 1.1277766979429
+Hopf s0^2    k=2 a=2  stab+ ratio = 1.3415119206013
+Hopf s0^2    k=2 a=3  stab+ ratio = 1.6447076680561
+trefoil      k=1 a=0  stab+ ratio = 1.0
+trefoil      k=1 a=1  stab+ ratio = 1.0578501050474
+trefoil      k=1 a=2  stab+ ratio = 1.1503114111311
+trefoil      k=1 a=3  stab+ ratio = 1.2729362744047
+trefoil      k=2 a=0  stab+ ratio = 1.0
+trefoil      k=2 a=1  stab+ ratio = 1.1514843114035
+trefoil      k=2 a=2  stab+ ratio = 1.395857394008
+trefoil      k=2 a=3  stab+ ratio = 1.7297726237358
