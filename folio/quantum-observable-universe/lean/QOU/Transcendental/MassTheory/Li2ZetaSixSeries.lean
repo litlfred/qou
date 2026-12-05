@@ -57,11 +57,11 @@ theorem hasSum_sin_pi_div_three :
     ext k; simp only [hg]; push_cast; ring
   have hsum : Summable (fun k : ℕ => g (k + 1)) :=
     (summable_nat_add_iff 1).mpr (summable_sin_div_sq (π / 3))
-  have h1 : HasSum (fun k : ℕ => g (k + 1)) (QOU.Archimedean.Cl_2 (π / 3)) := by
-    unfold QOU.Archimedean.Cl_2
+  have h1 : HasSum (fun k : ℕ => g (k + 1)) (ClausenFunctionMathlibFiller.Cl_2 (π / 3)) := by
+    unfold ClausenFunctionMathlibFiller.Cl_2
     rw [← hshift]
     exact hsum.hasSum
-  have hv : QOU.Knot.FigureEightVolume.VOL_4_1 / 2 = QOU.Archimedean.Cl_2 (π / 3) := by
+  have hv : QOU.Knot.FigureEightVolume.VOL_4_1 / 2 = ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
     rw [QOU.Knot.FigureEightVolume.VOL_4_1]; ring
   rw [hv]
   have h0 : ∑ i ∈ Finset.range 1, g i = 0 := by simp [hg]

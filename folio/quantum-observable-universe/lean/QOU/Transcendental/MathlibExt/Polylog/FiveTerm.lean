@@ -29,8 +29,8 @@ rest is `linear_combination`.
 ## Already proved elsewhere (not restated here)
 
 * Euler reflection `Li₂(x) + Li₂(1 − x) = π²/6 − log x · log(1 − x)` on `(0,1)`:
-  `QOU.Archimedean.LiTwo_reflection'` (`DilogReflection.lean`).
-* `Li₂(1/2) = π²/12 − (log 2)²/2`: `QOU.Archimedean.LiTwo_half` (same file).
+  `DilogReflection.LiTwo_reflection'` (`DilogReflection.lean`).
+* `Li₂(1/2) = π²/12 − (log 2)²/2`: `DilogReflection.LiTwo_half` (same file).
 -/
 
 namespace QOU.Transcendental.Polylog.FiveTerm

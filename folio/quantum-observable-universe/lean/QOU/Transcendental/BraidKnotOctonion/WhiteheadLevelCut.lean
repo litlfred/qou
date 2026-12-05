@@ -52,7 +52,7 @@ open Real
 theorem two_pi_log_whitehead_le_level {M : ℕ} (hM2 : 2 ≤ M) :
     (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M)
       ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log ((2 * M + 1 : ℕ) : ℝ)
-          + 4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack (2 * M + 1)
+          + 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack (2 * M + 1)
           + 10 * masterErr (2 * M + 1) := by
   set N := 2 * M + 1 with hNdef
   have hNpos : (0:ℝ) < ((N:ℕ):ℝ) := by exact_mod_cast (by omega : 0 < N)
@@ -92,7 +92,7 @@ theorem two_pi_log_whitehead_le_level {M : ℕ} (hM2 : 2 ≤ M) :
     _ = (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
         + (2 * π / ((N:ℕ):ℝ)) * Real.log (whiteheadTerm N M k₀) := by ring
     _ ≤ (2 * π / ((N:ℕ):ℝ)) * Real.log ((N:ℕ):ℝ)
-        + 4 * QOU.Archimedean.Cl_2 (π / 2) + whiteheadSlack N
+        + 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) + whiteheadSlack N
         + 10 * masterErr N := by linarith [hceil]
 
 /-- **The Whitehead functional just below its saddle, one-sided and explicit.**
@@ -102,7 +102,7 @@ theorem two_pi_log_whitehead_le_level {M : ℕ} (hM2 : 2 ≤ M) :
     `2 sin(c + π/2) ≤ 2` and `2 sin c ≥ 2 sin(π/6) = 1` on this window. -/
 theorem whiteheadFunctional_ge_near_saddle {y : ℝ}
     (hlo : π / 6 ≤ y) (hhi : y ≤ π / 4) :
-    4 * QOU.Archimedean.Cl_2 (π / 2) - 4 * Real.log 2 * (π / 4 - y)
+    4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - 4 * Real.log 2 * (π / 4 - y)
       ≤ whiteheadFunctional y := by
   have hpi := Real.pi_pos
   rcases eq_or_lt_of_le hhi with hye | hylt
@@ -135,7 +135,7 @@ set_option maxHeartbeats 1000000 in
 /-- **Whitehead per-term floor at the saddle.**  At `k* = ⌊N/4⌋`, `N = 2M + 1`,
     `M ≥ 4`:  `(2π/N)·log S_{M,k*} ≥ 4G − W(N) − 10·E(N) − (3π/N)·log 2`. -/
 theorem whiteheadTerm_floor_saddle {M : ℕ} (hM4 : 4 ≤ M) :
-    4 * QOU.Archimedean.Cl_2 (π / 2) - whiteheadSlack (2 * M + 1)
+    4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - whiteheadSlack (2 * M + 1)
         - 10 * masterErr (2 * M + 1) - 3 * π / ((2 * M + 1 : ℕ) : ℝ) * Real.log 2
       ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ))
           * Real.log (whiteheadTerm (2 * M + 1) M ((2 * M + 1) / 4)) := by
@@ -227,7 +227,7 @@ theorem whiteheadTerm_floor_saddle {M : ℕ} (hM4 : 4 ≤ M) :
         + clausen (π - π / N) := by
     rw [hup, h2M]
     ring
-  have hfloor : 4 * QOU.Archimedean.Cl_2 (π / 2) - whiteheadSlack N
+  have hfloor : 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - whiteheadSlack N
         - 3 * π / N * Real.log 2
       ≤ 2 * clausen θ - 2 * clausen (θ + π - π / N) + clausen (π - π / N) := by
     unfold whiteheadSlack
@@ -257,7 +257,7 @@ theorem whiteheadTerm_floor_saddle {M : ℕ} (hM4 : 4 ≤ M) :
     For `N = 2M + 1`, `M ≥ 4`:
     `4G − W(N) − 10·E(N) − (3π/N)·log 2 ≤ (2π/N)·log P_M`. -/
 theorem level_le_two_pi_log_whitehead {M : ℕ} (hM4 : 4 ≤ M) :
-    4 * QOU.Archimedean.Cl_2 (π / 2) - whiteheadSlack (2 * M + 1)
+    4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2) - whiteheadSlack (2 * M + 1)
         - 10 * masterErr (2 * M + 1) - 3 * π / ((2 * M + 1 : ℕ) : ℝ) * Real.log 2
       ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M) := by
   have hfl := whiteheadTerm_floor_saddle hM4
@@ -278,8 +278,8 @@ theorem volOctahedron_mem_whitehead_level_cut {M : ℕ} (hM4 : 4 ≤ M) :
     (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M)
         - (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log ((2 * M + 1 : ℕ) : ℝ)
         - whiteheadSlack (2 * M + 1) - 10 * masterErr (2 * M + 1)
-        ≤ 4 * QOU.Archimedean.Cl_2 (π / 2)
-      ∧ 4 * QOU.Archimedean.Cl_2 (π / 2)
+        ≤ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
+      ∧ 4 * ClausenFunctionMathlibFiller.Cl_2 (π / 2)
         ≤ (2 * π / ((2 * M + 1 : ℕ) : ℝ)) * Real.log (whiteheadKashaev (2 * M + 1) M)
           + whiteheadSlack (2 * M + 1) + 10 * masterErr (2 * M + 1)
           + 3 * π / ((2 * M + 1 : ℕ) : ℝ) * Real.log 2 := by
