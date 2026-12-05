@@ -9,7 +9,7 @@ Replaces, for the coherent case, the class `SkewSYT.ConvergenceBound`
 (`HeckeTemperleyLieb/SkewSYT.lean` §11, bean `qou-alds`). That class bounds
 `|f_k − f_∞| ≤ C_q/(k − 3)` over **free reals** `f_k, f_∞, C_q`; its only
 instance is reflexivity, and its docstring sizes `C_q ≈ 0.088` against a
-numerical error. Nothing ties `f_k` to a branching fraction.
+numerical error, so that value is a fitted input (owner ruling 2026-12-04). Nothing ties `f_k` to a branching fraction.
 
 Here `f_k` is defined from the graph: for a graded graph with edge
 multiplicities `e`, `paths m j μ λ` counts paths from level `m` to level
