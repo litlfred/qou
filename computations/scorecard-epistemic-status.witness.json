@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:55:04.799458+00:00",
-  "commitSha": "e696958151b03260edc9a840caa6da5ac37d99a2",
+  "computedAt": "2026-12-05T10:58:55.741779+00:00",
+  "commitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "da92d5246ad6",
-  "scriptCommitSha": "d37bb2db69e862c050086b367c63b1dfce19b098",
+  "scriptHash": "274a5f67314f",
+  "scriptCommitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,7 +31,6 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -535,6 +534,22 @@
           }
         ]
       },
+      "mirror_coulomb_site_sum": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -967,7 +982,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 31,
+      "Conditional": 32,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
