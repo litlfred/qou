@@ -81,6 +81,14 @@ theorem four_distinct :
       mirror w01 ≠ w01.reverse ∧ mirror w01 ≠ cpt w01 ∧ w01.reverse ≠ cpt w01 := by
   decide
 
+/-- **Time reversal `T`** is braid inversion: the world-lines read with time running
+backwards. Owner card 2026-12-05, option A ("T is braid inversion"). Crossing reversal keeps the
+name mirror; word reversal is orientation reversal. -/
+def timeReversal (w : List (Fin N × Bool)) : List (Fin N × Bool) := cpt w
+
+theorem timeReversal_eq_mirror_reverse (w : List (Fin N × Bool)) :
+    timeReversal w = mirror w.reverse := rfl
+
 /-! ## Inversion is the group inverse -/
 
 /-- The image of a signed word in the free group on the generators. The braid group is a
