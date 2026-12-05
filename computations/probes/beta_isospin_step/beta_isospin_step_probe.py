@@ -9,6 +9,7 @@ Run from the repo root: python3 computations/probes/beta_isospin_step/beta_isosp
 from __future__ import annotations
 import json, statistics as st, sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401,E402
@@ -76,5 +77,5 @@ res = {"bands": {f"{lo}-{hi}": summary([o for o in out if lo <= o["A"] <= hi]) f
            ("even_even", lambda o: o["Z"] % 2 == 0 and o["N"] % 2 == 0),
            ("odd_A", lambda o: o["A"] % 2 == 1),
            ("odd_odd", lambda o: o["Z"] % 2 == 1 and o["N"] % 2 == 1))}}
-print(json.dumps(res, indent=1))
-(Path(__file__).parent / "beta_isospin_step_result.json").write_text(json.dumps(res, indent=1) + "\n")
+print(json.dumps(res, indent=1, default=_mpf_json_default))
+(Path(__file__).parent / "beta_isospin_step_result.json").write_text(json.dumps(res, indent=1, default=_mpf_json_default) + "\n")

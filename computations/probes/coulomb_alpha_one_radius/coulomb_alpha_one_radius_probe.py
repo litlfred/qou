@@ -16,6 +16,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -162,10 +163,10 @@ def main() -> int:
         print(f"  {p['emitter']}  {mp.nstr(p['ratio_qs'],4)} | {mp.nstr(p['ratio_mj'],4)} | "
               f"{mp.nstr(p['ratio_emp'],4)}   {mp.nstr(p['dex_qs'],3)}  {mp.nstr(p['dex_mj'],3)}")
     print(f"\nkappa (210Po, comparison only) = {mp.nstr(kappa_210, 6)}")
-    print("\nchecks:", json.dumps(checks, indent=1))
+    print("\nchecks:", json.dumps(checks, indent=1, default=_mpf_json_default))
     (_HERE / "coulomb-alpha-one-radius.witness.json").write_text(
         json.dumps({"id": "coulomb-alpha-one-radius", "prereg": "PREREGISTRATION.md",
-                    "dps": WORK_DPS, "data": out}, indent=1, ensure_ascii=False) + "\n")
+                    "dps": WORK_DPS, "data": out}, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
     return 0
 
 

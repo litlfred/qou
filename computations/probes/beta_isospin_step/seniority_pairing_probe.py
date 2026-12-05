@@ -3,6 +3,7 @@ import json
 import statistics as st
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 import _path_bridge  # noqa: F401,E402
@@ -50,4 +51,4 @@ for lo, hi in ((2, 16), (17, 56), (57, 150), (151, 300)):
             vals.append((a1 + b1 + a2 + b2) / 4)
     out[f"{lo}-{hi}"] = round(st.mean(vals), 4)
 print("j0", J0, "predicted pair bonus P by band", out)
-(HERE / "seniority_pairing_result.json").write_text(json.dumps({"j0_MeV": J0, "P_pred_MeV": out}, indent=1) + "\n")
+(HERE / "seniority_pairing_result.json").write_text(json.dumps({"j0_MeV": J0, "P_pred_MeV": out}, indent=1, default=_mpf_json_default) + "\n")

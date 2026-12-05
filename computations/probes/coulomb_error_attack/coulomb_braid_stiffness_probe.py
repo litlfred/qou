@@ -9,6 +9,7 @@ energy picks up sqrt(wbar(A)). Applied on top of the E12 witness (Pauli filling)
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent
@@ -59,4 +60,4 @@ print("median", {k: mp.nstr(v, 4) for k, v in med.items()}, " P14b", p14b)
     "q0": Q_50_DIGIT_STR, "dps": 30, "input": "coulomb-graph-pauli.witness.json (E12)",
     "data": {"c_free_rows": rows, "median_c_free": {k: mp.nstr(v, 12) for k, v in med.items()},
              "P14b_direct_below_E12": p14b, "P14c": "d not derived",
-             "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"}}, indent=1) + "\n")
+             "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"}}, indent=1, default=_mpf_json_default) + "\n")

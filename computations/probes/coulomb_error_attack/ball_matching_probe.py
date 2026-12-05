@@ -12,6 +12,7 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent.parent
@@ -75,4 +76,4 @@ for A in AS:
     print(r, flush=True)
 (HERE / "ball-matching.witness.json").write_text(json.dumps({
     "schema": "qou-probe-witness", "producer": "ball_matching_probe.py", "issue": 10973, "pr_conjecture": 11013,
-    "dps": 25, "data": {"rows": rows}}, indent=1) + "\n")
+    "dps": 25, "data": {"rows": rows}}, indent=1, default=_mpf_json_default) + "\n")

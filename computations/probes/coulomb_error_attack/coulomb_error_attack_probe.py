@@ -25,6 +25,7 @@ import json
 import sys
 from itertools import combinations
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
@@ -589,5 +590,5 @@ print(f"{npass}/{len(CHECKS)} checks")
 out["checks"] = [{"name": n, "pass": ok} for n, ok in CHECKS]
 (HERE / "coulomb-error-attack.witness.json").write_text(json.dumps(
     {"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
-     "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, indent=1, ensure_ascii=False) + "\n")
+     "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if npass == len(CHECKS) else 1)

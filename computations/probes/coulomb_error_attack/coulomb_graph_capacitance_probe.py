@@ -19,6 +19,7 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -203,4 +204,4 @@ print("median", {k: s(v, 4) for k, v in med.items()}, " P13b", med["direct"] < E
     "schema": "qou-probe-witness", "producer": "coulomb_graph_capacitance_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
-             "P13b_direct_below_E12": med["direct"] < E12["direct"], "P13c_HF_above_E12": med["HF"] > E12["HF"], "checks": CHECKS}}, indent=1, ensure_ascii=False) + "\n")
+             "P13b_direct_below_E12": med["direct"] < E12["direct"], "P13c_HF_above_E12": med["HF"] > E12["HF"], "checks": CHECKS}}, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
