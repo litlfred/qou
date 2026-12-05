@@ -40,7 +40,7 @@ Recommended light ingests (bib entry plus ACCESS line, no full text, per the 202
 
 ## 5. Flags
 
-- `docs/audits/2026-12-05-strong-volume-deficit-map.md` line 15 cites "Cook arXiv 1101.4478"; the held upload is 1101.4251, so this is probably a typo. Not edited here.
+- `docs/audits/2026-12-05-strong-volume-deficit-map.md` line 15 cites "Cook arXiv 1101.4478"; the held upload is 1101.4251, so this is a wrong id; corrected to 1101.4251 in this PR after checking the held upload (title and abstract match).
 - Roepke gives alpha dissolution near n0/5; Yang et al. use rho_c = 0.2917 fm^-3. Unreconciled.
 - The held Skyrme-Faddeev papers (knots, Q-balls and Q-shells, Skyrme crystals) were classed by title and abstract only and judged context-only for binding.
 
