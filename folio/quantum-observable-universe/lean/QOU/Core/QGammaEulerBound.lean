@@ -1,19 +1,18 @@
 import QOU.Core.QGammaEulerTower
 import QOU.Core.ArchimedeanStep
-import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-# QOU.Core.QGammaEulerBound — the Euler product tail, over any ordered field
+# QOU.Core.QGammaEulerBound — the Euler product tail, over any ordered ring
 
 Place 1 of the q-Gamma continuation. The tail bound for `(a;q)_∞ = ∏ (1 − a qⁱ)` needs one
 thing from the real place: an exponential-like map `E` with `E(x+y) = E x · E y` and
-`1 + x ≤ E x`. Everything else is ordered-field algebra, so it is stated here over any
-archimedean ordered field `K`, and the single archimedean statement is that `ℝ` carries such
+`1 + x ≤ E x`, plus the archimedean tail `qⁿ → 0`. Everything else is ordered-field algebra, so it is stated here over any
+archimedean ordered commutative ring `K`, and the single archimedean statement is that `ℝ` carries such
 a map (`QOU.Transcendental.Core.QGammaEulerProductRate.realExpLike`).
 
-For `0 < q < 1`: `|cₙ₊ₖ(a) − cₙ(a)| ≤ E_a² · |a| qⁿ/(1−q)` with `E_a = E(|a|/(1−q))`.
+For `0 < q < 1`: `|cₙ₊ₖ(a) − cₙ(a)| ≤ E_a² · |a| qⁿ w` with `E_a = E(|a| w)`, `w = (1−q)⁻¹`.
 The finite places `(qⁿ)` are `QOU.Core.QGammaEulerTower.eulerCut`; with the rate they give an
 `AdelicStep`, so the cut of the realised stages is located.
 
@@ -24,15 +23,17 @@ namespace QOU.Core.QGammaEulerBound
 
 open QOU.Core.QGammaTower QOU.Core.QGammaEulerTower QOU.Core.ArchimedeanStep Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The algebraic content of `exp` that the tail bound uses. -/
-structure ExpLike (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+structure ExpLike (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] where
   E : K → K
   E_zero : E 0 = 1
   E_add : ∀ x y, E (x + y) = E x * E y
   E_pos : ∀ x, 0 < E x
   one_add_le : ∀ x, 1 + x ≤ E x
+  /-- Archimedean tail: `B qⁿ` gets below every positive tolerance for `q ∈ (0,1)`. -/
+  pow_lt : ∀ {q B ε : K}, 0 < ε → 0 ≤ B → 0 < q → q < 1 → ∃ n : ℕ, B * q ^ n < ε
 
 namespace ExpLike
 
@@ -89,21 +90,22 @@ theorem prod_one_add_abs_le_exp (X : ExpLike K) (y : ℕ → K) (k : ℕ) :
   have := X.one_add_le |y i|
   linarith
 
-theorem geom_tail_le {q : K} (h0 : 0 < q) (h1 : q < 1) (n k : ℕ) :
-    ∑ i ∈ range k, q ^ (n + i) ≤ q ^ n / (1 - q) := by
+theorem geom_tail_le {q w : K} (h0 : 0 < q) (h1 : q < 1) (hw : (1 - q) * w = 1) (n k : ℕ) :
+    ∑ i ∈ range k, q ^ (n + i) ≤ q ^ n * w := by
   have e : ∑ i ∈ range k, q ^ (n + i) = q ^ n * ∑ i ∈ range k, q ^ i := by
     rw [mul_sum]; exact sum_congr rfl fun i _ => by rw [pow_add]
   rw [e]
-  have hg : ∑ i ∈ range k, q ^ i ≤ 1 / (1 - q) := by
-    rw [le_div_iff₀ (by linarith)]
-    have := geom_sum_mul_neg q k
-    nlinarith [pow_pos h0 k]
-  calc q ^ n * ∑ i ∈ range k, q ^ i ≤ q ^ n * (1 / (1 - q)) := by gcongr
-    _ = q ^ n / (1 - q) := by ring
+  have hg : ∑ i ∈ range k, q ^ i ≤ w := by
+    have h := geom_sum_mul_neg q k
+    have h1q : 0 < 1 - q := by linarith
+    have : (1 - q) * (∑ i ∈ range k, q ^ i) ≤ (1 - q) * w := by
+      rw [hw]; nlinarith [pow_pos h0 k]
+    exact le_of_mul_le_mul_left this h1q
+  gcongr
 
 /-- `|cₙ(a)| ≤ E(|a|/(1−q))`. -/
-theorem abs_cPoch_le (X : ExpLike K) {q : K} (h0 : 0 < q) (h1 : q < 1) (a : K) (n : ℕ) :
-    |cPoch q a n| ≤ X.E (|a| / (1 - q)) := by
+theorem abs_cPoch_le (X : ExpLike K) {q w : K} (h0 : 0 < q) (h1 : q < 1) (hw : (1 - q) * w = 1) (a : K) (n : ℕ) :
+    |cPoch q a n| ≤ X.E (|a| * w) := by
   unfold cPoch
   rw [abs_prod]
   have hy : ∀ i, |1 - a * q ^ i| ≤ 1 + |a| * q ^ i := fun i => by
@@ -115,26 +117,29 @@ theorem abs_cPoch_le (X : ExpLike K) {q : K} (h0 : 0 < q) (h1 : q < 1) (a : K) (
         rw [X.E_sum]
         exact prod_le_prod (fun i _ => by positivity) fun i _ => by
           linarith [X.one_add_le (|a| * q ^ i)]
-    _ ≤ X.E (|a| / (1 - q)) := by
+    _ ≤ X.E (|a| * w) := by
         apply X.mono
-        have := geom_tail_le h0 h1 0 n
-        simp only [zero_add, pow_zero] at this
-        rw [← mul_sum, div_eq_mul_one_div]
-        calc |a| * ∑ i ∈ range n, q ^ i ≤ |a| * (1 / (1 - q)) := by
-              gcongr
-          _ = _ := by ring
+        have := geom_tail_le h0 h1 hw 0 n
+        simp only [zero_add, pow_zero, one_mul] at this
+        rw [← mul_sum]
+        gcongr
 
 /-- **The tail bound.** `|c_{n+k}(a) − cₙ(a)| ≤ E² · (|a| qⁿ/(1−q))`, `E = E(|a|/(1−q))`. -/
-theorem euler_tail (X : ExpLike K) {q : K} (h0 : 0 < q) (h1 : q < 1) (a : K) (n k : ℕ) :
+theorem euler_tail (X : ExpLike K) {q w : K} (h0 : 0 < q) (h1 : q < 1)
+    (hw : (1 - q) * w = 1) (a : K) (n k : ℕ) :
     |cPoch q a (n + k) - cPoch q a n|
-      ≤ X.E (|a| / (1 - q)) * (X.E (|a| / (1 - q)) * (|a| * q ^ n / (1 - q))) := by
-  set E := X.E (|a| / (1 - q)) with hE
-  set s := |a| * q ^ n / (1 - q) with hs
+      ≤ X.E (|a| * w) * (X.E (|a| * w) * (|a| * q ^ n * w)) := by
+  set E := X.E (|a| * w) with hE
+  set s := |a| * q ^ n * w with hs
   have h1q : 0 < 1 - q := by linarith
-  have hsnn : 0 ≤ s := div_nonneg (by positivity) h1q.le
-  have hsE : s ≤ |a| / (1 - q) :=
-    div_le_div_of_nonneg_right (mul_le_of_le_one_right (abs_nonneg a)
-      (pow_le_one₀ h0.le h1.le)) h1q.le
+  have hwpos : 0 < w := by
+    by_contra hneg
+    push_neg at hneg
+    nlinarith
+  have hsnn : 0 ≤ s := by positivity
+  have hsE : s ≤ |a| * w := by
+    rw [hs]; gcongr
+    · exact mul_le_of_le_one_right (abs_nonneg a) (pow_le_one₀ h0.le h1.le)
   set y : ℕ → K := fun i => -(a * q ^ (n + i)) with hy
   have hsplit : cPoch q a (n + k) = cPoch q a n * ∏ i ∈ range k, (1 + y i) := by
     unfold cPoch
@@ -147,9 +152,9 @@ theorem euler_tail (X : ExpLike K) {q : K} (h0 : 0 < q) (h1 : q < 1) (a : K) (n 
     have : ∑ i ∈ range k, |y i| = |a| * ∑ i ∈ range k, q ^ (n + i) := by
       rw [mul_sum]; refine sum_congr rfl fun i _ => ?_
       simp [hy, abs_mul, abs_of_pos (pow_pos h0 (n + i))]
-    rw [this, hs, mul_div_assoc]
+    rw [this, hs, mul_assoc]
     gcongr
-    exact geom_tail_le h0 h1 n k
+    exact geom_tail_le h0 h1 hw n k
   have hSnn : 0 ≤ ∑ i ∈ range k, |y i| := sum_nonneg fun _ _ => abs_nonneg _
   have hP : |(∏ i ∈ range k, (1 + y i)) - 1| ≤ s * E := by
     calc _ ≤ (∏ i ∈ range k, (1 + |y i|)) - 1 := abs_prod_one_add_sub_one_le y k
@@ -160,46 +165,27 @@ theorem euler_tail (X : ExpLike K) {q : K} (h0 : 0 < q) (h1 : q < 1) (a : K) (n 
           apply mul_le_mul hSy (X.mono (hSy.trans hsE)) (X.E_pos _).le hsnn
   rw [hdiff, abs_mul]
   calc |cPoch q a n| * |(∏ i ∈ range k, (1 + y i)) - 1| ≤ E * (s * E) :=
-        mul_le_mul (abs_cPoch_le X h0 h1 a n) hP (abs_nonneg _) (X.E_pos _).le
+        mul_le_mul (abs_cPoch_le X h0 h1 hw a n) hP (abs_nonneg _) (X.E_pos _).le
     _ = E * (E * s) := by ring
 
-/-- **The Euler product as an adelic step** over an archimedean ordered field `K` carrying an
-`ExpLike`: finite places `(qⁿ)` free, real place one explicit rate. -/
-noncomputable def eulerStep [Archimedean K] {R : Type*} [CommRing R] (X : ExpLike K)
-    (φ : R →+* K) (q a : R) (h0 : 0 < φ q) (h1 : φ q < 1) : AdelicStep R K where
-  tower := eulerCut q a
-  real := φ
-  rate n := X.E (|φ a| / (1 - φ q)) *
-    (X.E (|φ a| / (1 - φ q)) * (|φ a| * φ q ^ n / (1 - φ q)))
-  tail n m hnm := by
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
-    have hmap : ∀ j, φ (cPoch q a j) = cPoch (φ q) (φ a) j := fun j => by
-      simp [cPoch, map_prod]
-    show |φ (cPoch q a (n + k)) - φ (cPoch q a n)| ≤ _
-    rw [hmap, hmap]
-    exact euler_tail X h0 h1 (φ a) n k
-  rate_small ε hε := by
-    have h1q : 0 < 1 - φ q := by linarith
-    set C := X.E (|φ a| / (1 - φ q)) * (X.E (|φ a| / (1 - φ q)) * (|φ a| / (1 - φ q)))
-      with hC
-    have hCnn : 0 ≤ C := by
-      have := X.E_pos (|φ a| / (1 - φ q))
-      positivity
-    obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one (div_pos hε (by linarith : 0 < C + 1)) h1
-    refine ⟨n, ?_⟩
-    have e : X.E (|φ a| / (1 - φ q)) *
-        (X.E (|φ a| / (1 - φ q)) * (|φ a| * φ q ^ n / (1 - φ q))) = C * φ q ^ n := by
-      rw [hC]; ring
-    rw [e]
-    calc C * φ q ^ n ≤ C * (ε / (C + 1)) := by gcongr
-      _ < ε := by
-          rw [mul_div_assoc', div_lt_iff₀ (by linarith)]; nlinarith
+/-- The rate of the tail bound. -/
+def eulerRate (X : ExpLike K) (a q w : K) (n : ℕ) : K :=
+  X.E (|a| * w) * (X.E (|a| * w) * (|a| * q ^ n * w))
 
-/-- **The Euler product is a located cut** over any archimedean ordered field with an
-`ExpLike`. -/
-theorem eulerStep_located [Archimedean K] {R : Type*} [CommRing R] (X : ExpLike K)
-    (φ : R →+* K) (q a : R) (h0 : 0 < φ q) (h1 : φ q < 1) :
-    (eulerStep X φ q a h0 h1).realCut.Located :=
-  (eulerStep X φ q a h0 h1).located
+/-- **The tail rate gets below every positive tolerance** (`qⁿ → 0`). -/
+theorem eulerRate_small (X : ExpLike K) {q w : K} (a : K) (h0 : 0 < q) (h1 : q < 1)
+    (hw : (1 - q) * w = 1) {ε : K} (hε : 0 < ε) : ∃ n, eulerRate X a q w n < ε := by
+  have hwpos : 0 < w := by
+    by_contra hneg
+    push_neg at hneg
+    nlinarith
+  set C := X.E (|a| * w) * (X.E (|a| * w) * (|a| * w)) with hC
+  have hCnn : 0 ≤ C := by
+    have := X.E_pos (|a| * w)
+    positivity
+  obtain ⟨n, hn⟩ := X.pow_lt hε hCnn h0 h1
+  refine ⟨n, ?_⟩
+  have e : eulerRate X a q w n = C * q ^ n := by unfold eulerRate; rw [hC]; ring
+  rw [e]; exact hn
 
 end QOU.Core.QGammaEulerBound
