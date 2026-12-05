@@ -27,3 +27,6 @@ Preregistered (PREREGISTRATION.md addendum D7/D8), probe square_well_probe.py, P
 - D8 + corpus C = −(q₀−1): 28, 50, 82 become minima with no D constant (the flat bottom is the l² term), but 126 stays unbound (+0.70 ħω); heavy RMS 10.31→11.05; ²⁰⁸Pb δB −2.0 MeV. P8 failed.
 - Diagnostic C scan −0.06…−0.30 (square_well_c_scan.py): 126 unbound at every C, so it is not the size of C.
 - Reading: both radial ends (HO with class D, sharp surface) fail 126 at corpus C; points to a finite surface thickness (Woods–Saxon-like profile), not fixed by the corpus. Nothing wired.
+
+## 2026-12-05 D13 (PR #11756): why the D12a shell energy is ~2× too large
+Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps the heavy RMS; ²⁰⁸Pb δB moves 26 % (P20 fails narrowly). Same δB on F1 (main) vs radial placement: F1 12.68 → 14.81, s* = −0.83, ²⁰⁸Pb already overbound by 11.1 MeV (double counting); radial 10.31 → 10.25, s* = +0.53 (about 2× large on a shell-free baseline). P21 fails on its magic-underbinding clause. Open: depth rule; whether the shell term should sit on a shell-free macroscopic part (owner question). Audit docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md §D13. Nothing wired.
