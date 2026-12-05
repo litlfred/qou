@@ -4,7 +4,7 @@ export default remark({
   label: "rem:mtower-assumed-principles",
   title: "Assumed principles of the mass tower (relaxable)",
   interprets: "def:mass-tower-colour-fidelity",
-  uses: ["def:mass-tower-colour-fidelity", "prop:mtower-radial-trace-log", "conj:mtower-verma-origin"],
+  uses: ["def:mass-tower-colour-fidelity", "prop:mtower-radial-trace-log", "prop:mtower-verma-origin"],
   tags: ["mass-tower", "assumptions", "provisional"],
   authorNotes: [
     { kind: "status", date: "2026-12-04", body: "Owner card answer (~15:52Z 2026-12-04), verbatim \"Apply all three\" on \"Apply the three mass-tower register changes from the ledger?\" (thread \"Narrow the mass tower's unknowns\", PR #11328, ledger docs/audits/2026-12-04-mass-tower-unknowns-ledger.md). N16 (one-row colour tower) retired as derived from N13: the colour-k slot is computed on the k-cable through P_k, so its weight is read at level k. N19 (cluster decomposition) retired as derived from N18 on the split-then-prime decomposition. N21 (binding unit Q_beta(n), a measured value) merged into the ruled energy unit U = m_e/f, f = q^2(q^2-1)/(q^4+1). N17 reworded as slot-level additivity. Statements of the mass formula unchanged; MeV bindings move by one common factor, ratios unchanged." },

@@ -1,5 +1,20 @@
 {
  "files": {
+  "BraidKnotOctonion/JimboImageTowerHighestWeight.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Field-bound upstream: the highest-weight character is glued over the Jimbo image tower, which is built from JimboActionKernel.jimbo over a field. hwSub, hwHom and strandBraid_col are over a comm ring."
+  },
+  "BraidKnotOctonion/JimboImageTowerLaurent.lean": {
+   "field-class": 1,
+   "pr": "front-C kappa-family (stacked on #11624)",
+   "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
+  },
+  "BraidKnotOctonion/JimboImageTower.lean": {
+   "field-class": 1,
+   "pr": "#11624",
+   "reason": "Field-bound upstream: the tower is the image of JimboActionKernel.jimbo and its trace is jimboMarkov, both stated over a field (q inverse, the (1+q^2) normalisation, NotRootOfUnity); level injectivity uses the generic-field kernel theorem jimbo_eq_zero_iff_wtrace_generic."
+  },
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
    "pr": "#11432",
@@ -26,6 +41,11 @@
    "field-tactic": 2,
    "pr": "#11432",
    "reason": "PL geometry over a strictly ordered field: barycentres and convex combinations divide by arbitrary positive weight sums; a strictly ordered comm ring in which every positive element is a unit is already a field."
+  },
+  "BraidKnotOctonion/TraceQuotFrobeniusGram.lean": {
+   "field-class": 1,
+   "pr": "#11610",
+   "reason": "Frobenius form on the semisimple quotient H_n/rad over a field: it is stated on TraceQuotGeneric's quotient, whose seminormal (Hoefsmit) representations divide by quantum integers, and on its Wedderburn isomorphism with matrix blocks over K; generic q, so no comm-ring restatement exists without rebuilding that upstream construction."
   },
   "CompactQuantumMetrics/OqSU2BudgetSign.lean": {
    "field-class": 1,
