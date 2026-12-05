@@ -40,3 +40,12 @@ derivation lever left in the corpus without a new owner-chosen datum.
 
 Recommendation (judgement): leave both; spend effort on the binding-difference owners, where
 the miss factors are 5-6 orders larger.
+
+## Probes run in this thread (all preregistered, scope (a), nothing wired)
+
+| Probe | Question | Result |
+|---|---|---|
+| `electron_thermal_state`, `electron_thermal_hn`, `electron_ground_state`, `electron_n5_position` | state outside the electron word for L (qou-2k68), thermal and ground state, content and Jucys-Murphy position, n = 3..6 | 0 hits across q = q0, 2, 3; state-based routes closed negative |
+| `bond_port_count` face rule | one-port cap only on triangle edges (h1e0) | identical to W6 (7.94 %): every cluster edge is in a triangle |
+| `bond_port_count` per-dimension budget (3,6,3) | Lean-derived P by cell size | 20.57 %, FAIL; the improvement lives in the edge budget (6,3,3: 10.55 %), which the valence rule excludes |
+| jn4w shell term | read-only: bean has entries D1-D19 (19 passes, PRs 11271, 11756, 11773, 11791, 11809) | no new probe: open items are the depth rule, a derived deformation stiffness and the shell-free macroscopic base, each an owner-level choice |
