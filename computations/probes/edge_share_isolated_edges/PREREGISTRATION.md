@@ -18,3 +18,10 @@ Same production recipe as PR 12115: B = strong − corpus Coulomb + folded-Yukaw
 - Q3: mean, median and weighted error over the 2542 nuclei under each variant. Prediction: S1 changes the mean by under 0.05 points (it only touches the few light nuclei); S2 changes the bulk share and so the whole table.
 - Q4: the mean value of s over the edges of the A = 208 complex under S2. If it is not 1/2, S2 contradicts the bulk budget (z_bulk · s = 6) and is reported as inconsistent with the class.
 Outcomes are all reported; no variant is chosen by its error, and nothing is wired (owner ruling pending). Scope (a).
+
+## Amendment (2026-12-05, before the S4 run) — S0–S3 already ran
+S0–S3 were run first (results in `results.md`). Per coordinator notes 20:19Z–20:23Z, min(1, 2/t) is retracted by the thread that proposed it (over-binds A ≥ 6 by about 11 %) and is not run. New variant, fixed now:
+- S4: s = z_D = q³/(q²+1) = 0.6127 on every edge (the Stokes-thread lone-edge/open-path trace ratio, PR 12112, applied as a flat share). Same recipe, shell included.
+Prediction before computing: ²H = z_D × 2.278 = 1.396 MeV, error −37 %; ³H −20 % or better; mean error over the 2542 below S0's 6.11 %. Bulk-budget consistency: with z_bulk = 12, 12 z_D = 7.35 exceeds the W6 budget 6 (reported, not used to select).
+A share function of the triangle count t is NOT run: no derived function exists (targets 0.98/0.90/0.61 would be fitted to the data).
+Lean: `BondShareIsContactCount share s` already takes s as a parameter, so S4 is the same class with s = z_D; no new class is needed. Not compiled here (no Lean toolchain in this container).
