@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1887,
+      "count": 1885,
       "unit": "open beans"
     }
   },
@@ -14629,15 +14629,15 @@
     {
       "id": "qou-2y6k",
       "title": "Derive the colour-level combination of the mass tower (w_k = tau(P_k) is a named choice, not forced)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-mfx2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T23:10:01Z",
-      "updatedAt": "2026-11-30T23:10:01Z",
-      "preview": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: def:mass-tower-colour-fidelity (PR #10538), item 3. Evidence: F12c PR #10539 (colour measure not forced, O2); F11c finiteness. Task: derive how the colour levels combine, or prove no principle fixes it.",
+      "updatedAt": "2026-12-04T23:55:00Z",
+      "preview": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: def:mass-tower-colour-fidelity (PR #10538), item 3. Evidence: F12c PR #10539 (colour measure not forced, O2); F11c finiteness. Task: derive how the colour levels combine, or prove no principle fixes it.\n\n\n2026-12-04 (M5",
       "file": "beans/defs/qou-2y6k--derive-the-colour-level-combination-of-the-mass-to.md",
       "page": "qou-2y6k/"
     },
@@ -23258,14 +23258,14 @@
     {
       "id": "qou-6tos",
       "title": "Derive the MeV scale of the mass tower (binding unit Q_beta(n) is a chosen calibration)",
-      "status": "todo",
+      "status": "scrapped",
       "type": "task",
       "priority": "",
       "parent": "qou-mfx2",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T23:12:04Z",
-      "updatedAt": "2026-11-30T23:12:04Z",
+      "updatedAt": "2026-12-05T00:55:00Z",
       "preview": "Owner directive 2026-11-30: 'acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items.' Front F9 open-flags sweep. Block: def:mass-tower-colour-fidelity (PR #10538). Owner rulings 2026-11-30 (#10528): unit Q_beta(n) = 0.78233 MeV (CAL-2), chosen; E0 = 4.2275 MeV and m_e shown unscored. Evidence: F12c PR #10539 (O7: multiplier a separate ch",
       "file": "beans/defs/qou-6tos--derive-the-mev-scale-of-the-mass-tower-binding-uni.md",
       "page": "qou-6tos/"
@@ -52930,14 +52930,14 @@
     {
       "id": "qou-j0m5",
       "title": "g_A / V_ud / mu_p/mu_n comparison scheme: literature verdict",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2tzh",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T09:49:27Z",
-      "updatedAt": "2026-12-04T14:00:51Z",
+      "updatedAt": "2026-12-05T01:04:11Z",
       "preview": "Thread: Settle g_A and V_ud comparison (project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg). Campaign epic qou-2tzh; related qou-jbnv (no imported Delta_R in the model).\n\n## Literature first (2026-12-04)\n- Cirigliano, de Vries, Hayen, Mereghetti, Walker-Loud, PRL 129 (2022) 121801, arXiv:2202.10439, eq. (12)-(15): the measured lambda = g_A^QCD (1 + delta_RC^(lambda)), delta_RC^(lam",
       "file": "beans/defs/qou-j0m5--g-a-v-ud-mu-pmu-n-comparison-scheme-literature-ver.md",
       "page": "qou-j0m5/"
@@ -54397,7 +54397,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-30T23:45:06Z",
-      "updatedAt": "2026-11-30T23:45:06Z",
+      "updatedAt": "2026-12-04T23:55:00Z",
       "preview": "Owner card answer on F10k (2026-11-30): 'Keep, record defect, fix (Recommended)'. Evidence: F10k PR #10550 (claude/mtower-f10k-levels-vacuum-2026-11-30 @ ab97c963e; f10k_probe.out.txt, f10k_levels_vacuum.lean). Acknowledged in def:mass-tower-colour-fidelity (PR #10538). R̂_1(Wσ^±1) = R̂_1(W) × 3.0051383 or × 5.6202037, the same universal per-crossing factor for every word; closure(σ) has R̂_1 = 3.",
       "file": "beans/defs/qou-jkyz--fidelity-chart-r-k-is-not-invariant-under-markov-s.md",
       "page": "qou-jkyz/"
@@ -60845,7 +60845,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-12T20:27:08Z",
-      "updatedAt": "2026-11-15T13:30:00Z",
+      "updatedAt": "2026-12-05T00:55:00Z",
       "preview": "**Owner decision, not agent work.** Successor to `qou-y3bm`, whose own task\n(derive-or-record the `E₀` tower series) is done — this is the modelling question\nthat derivation *uncovered*.\n\n**The decision, in one line.** `qbeta_e0.tower_summed` multiplies the Q_β energy\nscale by `1/(1 − ℏ_q²)`. That value is **not** a free choice of factor — it is\nequivalent to fixing the **q-deformed filament lengt",
       "file": "beans/defs/qou-mc6a--owner-call-is-l-q-sqrthbar-q-the-right-q-deformed.md",
       "page": "qou-mc6a/"
@@ -74136,6 +74136,21 @@
       "page": "qou-raqp/"
     },
     {
+      "id": "qou-rat8",
+      "title": "Rational associator tower: explicit even forms + APŠ natural denominators",
+      "status": "in-progress",
+      "type": "feature",
+      "priority": "normal",
+      "parent": "qou-3fdg",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-05T00:40:00Z",
+      "updatedAt": "2026-12-05T00:40:00Z",
+      "preview": "Carl (Dec 4 2026, 6:46 PM ET): \"And the rational tower forms\". Source: braided-literature-gaps survey item (Alekseev–Podkopaeva–Ševera, arXiv:1002.2331).\n\nDone in PR #11660: exact even rational associator through degree 8 (pentagon, hexagon, inversion exact mod degree 9); denominators attain APŠ D(n) in degrees 2, 4, 8 (degree 6: D(6)/2); Lean NaturalDenominators(+Link): D(n), b_p, D(m)D(n) | D(m+",
+      "file": "beans/defs/qou-rat8--rational-associator-natural-denominators-aps.md",
+      "page": "qou-rat8/"
+    },
+    {
       "id": "qou-ratf",
       "title": "W2b: derive g2 — cosh/BCH per-crossing coefficient prediction + 0.87% residual parity puzzle + Bonatsos q-rotor lit verification",
       "status": "todo",
@@ -74786,14 +74801,14 @@
     {
       "id": "qou-rhs1",
       "title": "STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tnz0",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T22:35:00Z",
-      "updatedAt": "2026-12-04T22:35:00Z",
+      "updatedAt": "2026-12-05T00:40:00Z",
       "preview": "## Why\n\nDec 4 2026 the RH thread (cmsg_01CLiYvjTLE97k3bqmy2GDQM6NhBgrQehrPrA5vVAjLPvD) merged new analytic modules in QOU/Transcendental/Zeta whose archimedean-theorem count exceeds the transcendental-per-theorem ratchet's one-per-module rule. Card cmsg_01CLiYvjTLE97k3bqmy2GDQMRxa5KNZvUEc7415imgey3t \"Admit with debt bean\" (recommended option, applied under Carl's standing rule via the coordinator,",
       "file": "beans/defs/qou-rhs1--strangle-rh-analytic-modules-per-theorem.md",
       "page": "qou-rhs1/"
@@ -91473,7 +91488,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-12T19:04:21Z",
-      "updatedAt": "2026-11-22T21:59:12Z",
+      "updatedAt": "2026-12-05T00:55:00Z",
       "preview": "**What is wrong.** `E₀`, the Q_β energy scale, had **two live forms** in\n`computations/qbeta/`, differing by `1/(1 − ℏ_q²) = 1.00991452` (**+0.9915 %**),\nwith no signal at either call site:\n\n| form | value | where |\n|---|---|---|\n| order-zero `m_e/(q(q−1))` | 4.18598136 MeV | most call sites, incl. the dashboard |\n| tower-summed `… /(1 − ℏ_q²)` | 4.22748336 MeV | `qbeta_bar_branch_refuted_probe.py",
       "file": "beans/defs/qou-y3bm--open-derivation-the-e-0-tower-sum-11-hbar-q2-is-ca.md",
       "page": "qou-y3bm/"
@@ -101447,13 +101462,13 @@
         "status": "in-progress",
         "epics": 26,
         "total": 905,
-        "closed": 320,
-        "open": 585,
-        "inProgress": 22,
-        "todo": 563,
+        "closed": 323,
+        "open": 582,
+        "inProgress": 21,
+        "todo": 561,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.35359116022099446,
+        "share": 0.3569060773480663,
         "page": "qou-10v9/"
       },
       {
@@ -101462,14 +101477,14 @@
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
         "epics": 9,
-        "total": 48,
+        "total": 49,
         "closed": 18,
-        "open": 30,
-        "inProgress": 8,
+        "open": 31,
+        "inProgress": 9,
         "todo": 22,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.375,
+        "share": 0.3673469387755102,
         "page": "qou-ifwe/"
       },
       {
@@ -101495,13 +101510,13 @@
         "status": "in-progress",
         "epics": 2,
         "total": 23,
-        "closed": 5,
-        "open": 18,
+        "closed": 7,
+        "open": 16,
         "inProgress": 2,
-        "todo": 16,
+        "todo": 14,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.21739130434782608,
+        "share": 0.30434782608695654,
         "page": "qou-mfx1/"
       },
       {
@@ -101618,8 +101633,8 @@
       }
     ],
     "orphanOpen": 48,
-    "openTotal": 1887,
-    "coveredOpen": 1829,
+    "openTotal": 1885,
+    "coveredOpen": 1827,
     "duplicateIds": 0
   }
 }
