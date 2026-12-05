@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T09:50:00Z
+updated_at: 2026-12-05T10:05:00Z
 parent: qou-s028
 ---
 
@@ -409,6 +409,8 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - 09:36Z, qou-jn4w (PR #11756, D13): the D12a shell energy is about 2× too large. No width γ fixes the heavy RMS. On F1, ²⁰⁸Pb is already overbound by 11.1 MeV (double counting); on a radial, shell-free baseline s* = +0.53. Owner question: should the shell term sit on a shell-free macroscopic part? Nothing wired.
 
 - 09:48Z: qou-isow and qou-ewhv completed (fixed on main by #11266; thread "Tidy binding and beta beans"); status notes on qou-v3oz, iagg (blocked on cds1), nvoq, mbfv (blocked, n–p break thread). qou-serz: Δ_R^V not derivable now, scope-(a) negative (#11766, Lean NeutronInnerRadiativeBox.lean; needs quark hypercharge Y = 1/3); diagnostic τ_n +4.29 % → +1.77 % with Seng's value, not wired. qou-ku91 claimed by "Drive the mass tower formula milestone" (#11765). New milestone qou-tnz0 (tiny Transcendental) with children tnz1..tnzb; new qou-nt10 (positron-as-mirror-word sites, Route A). qou-zfhp: library has 0 axioms, 38 left in content-block siblings, one false (/mnt/project-files/strangler-axioms/2026-12-05-sibling-axiom-triage.md).
+
+- 10:03Z: new qou-ibx1 (inner box Δ_R^V needs model M_Z, m_A, C_Born, A_g; split from serz). qou-mk34 round 2 (#11777): N26 forces every meson word to the Hopf class, so K and π share one word; any convention-D trace ratio is ±2^m at q = 1 vs 12, scope (b), Lean `MesonJonesTraceUnitRatio.trace_reading_ne_p34`. qou-ku91 second pass narrowed (#11765), stays open. qou-4ljd slice 2 (#11785). qou-j0w1 KG backfill batch 1 started.
 
 ### 7d. Outside swarm stopped (user paste, 09:28Z)
 - Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
