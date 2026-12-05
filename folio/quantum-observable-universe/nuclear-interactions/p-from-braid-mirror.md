@@ -1,4 +1,4 @@
-*Within the QOU framework the **mirror reflection of the braid diagram** — each crossing $\sigma_i \mapsto \sigma_i^{-1}$ and vice versa, with the q-parameter held fixed ($q \mapsto q$, not $q \mapsto q^{-1}$) — is crossing reversal, and crossing reversal is read as **time reversal**, not parity ([antiparticle](#def:antiparticle): the antiparticle keeps the word and dualises the strand weights). The mirror negates the signed writhe $w(K) \mapsto -w(K)$ of every braid word, is an involution, and is **distinct from**:*
+*Within the QOU framework the **mirror reflection of the braid diagram** — each crossing $\sigma_i \mapsto \sigma_i^{-1}$ and vice versa, with the q-parameter held fixed ($q \mapsto q$, not $q \mapsto q^{-1}$) — is crossing reversal. It agrees with **time reversal** $T$ (braid inversion $\beta \mapsto \beta^{-1}$) on every Markov trace and on palindromic words such as the electron, and it is not parity ([antiparticle](#def:antiparticle): the antiparticle keeps the word and dualises the strand weights). The mirror negates the signed writhe $w(K) \mapsto -w(K)$ of every braid word, is an involution, and is **distinct from**:*
 
 - *the bar-involution [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](#def:bar-involution),
   which acts as $q \mapsto q^{-1}$ AND $\sigma_i \mapsto \sigma_i^{-1}$
@@ -6,10 +6,10 @@
 - *charge conjugation [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](#conj:c-from-color-flavor-swap),
   which acts on color-sheet flavor labels with no Hecke-
   generator action;*
-- *word reversal [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
+- *word reversal [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity),
   which reverses the order of the letters of a braid word.*
 
-This block formerly read the mirror as parity $P$. Under the 2026-12-05 ruling that crossing reversal is time reversal, that reading is withdrawn; parity is not the mirror. Two maps on braid words are now each called time reversal, the mirror here and the word reversal of [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity). They are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean `QOU.BraidsAndKnots.TwoTimeReversals`: `four_distinct`, `toFree_cpt`, `markov_cpt_eq_mirror`, `electron_cpt`). Which of the three maps carries the name time reversal is a naming question.
+This block formerly read the mirror as parity $P$. Under the 2026-12-05 rulings, that reading is withdrawn; parity is not the mirror. Two maps on braid words were each called time reversal, the mirror here and the word reversal (now orientation reversal) of [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](#prop:t-from-trace-cyclicity). They are different maps. They commute, each is an involution, and their composite is braid inversion $\beta \mapsto \beta^{-1}$, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron $\sigma_0\sigma_1\sigma_0$ they agree as words (Lean `QOU.BraidsAndKnots.TwoTimeReversals`: `four_distinct`, `toFree_cpt`, `markov_cpt_eq_mirror`, `electron_cpt`). Owner card 2026-12-05 (option A): time reversal $T$ is braid inversion; the mirror keeps its name, and word reversal is orientation reversal.
 
 ## The action
 
@@ -41,9 +41,9 @@ The former reading split bar into three factors:
 
 | Acts on | Symbol map | Former reading | Reading under the 2026-12-05 ruling |
 |---------|------------|----------------|------------------------------------|
-| Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | time reversal (crossing reversal) |
+| Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | crossing reversal; equals $T$ on traces |
 | Color sheets only | flavor $u \leftrightarrow \bar u$ | $C$ | $C$ (unchanged) |
-| Markov trace cyclicity only | braid word reversal | $T$ | word reversal; its relation to crossing reversal is open |
+| Markov trace cyclicity only | braid word reversal | $T$ | orientation reversal; composed with crossing reversal it gives $T$ = braid inversion |
 
 The mirror (this conjecture) is the first row. It fixes $q$, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. At the letter level the bar-involution has the profile of time reversal (see the next section), so the factorisation bar $= P \cdot C \cdot T$ is not supported.
 
@@ -77,7 +77,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 ## The hypothesis in summary
 
-The conjecture asserts an involution on braid-group elements, $\beta \mapsto \beta^*$ with $(\beta^*)^* = \beta$, sending each generator $\sigma_i$ to $\sigma_i^{-1}$, fixing $q$, and negating the writhe; it is read as time reversal, not parity.
+The conjecture asserts an involution on braid-group elements, $\beta \mapsto \beta^*$ with $(\beta^*)^* = \beta$, sending each generator $\sigma_i$ to $\sigma_i^{-1}$, fixing $q$, and negating the writhe; it agrees with time reversal (braid inversion) on every trace and is not parity.
 
 ## Consumers / downstream
 
@@ -92,15 +92,14 @@ The conjecture asserts an involution on braid-group elements, $\beta \mapsto \be
    that the quadratic $(\sigma_i - q)(\sigma_i + q^{-1}) = 0$ is invariant under the
    mirror because $\sigma_i^{-1}$ satisfies it too. The section above shows that
    $\sigma_i^{-1}$ satisfies the quadratic at $q^{-1}$, not at $q$.
-2. Which of crossing reversal, word reversal and their composite (braid inversion) carries the
-   name time reversal, and which map plays the role of parity. How the maps relate is settled
-   above.
+2. Which map plays the role of parity. How the maps relate, and which carries the name time
+   reversal (braid inversion), is settled above.
 
 ## Cross-references
 
 - The sibling $\mathbb{Z}/2$ factors — charge conjugation and word reversal:
   [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md),
-  [Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)](../nuclear-interactions/t-from-trace-cyclicity.md)
+  [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../nuclear-interactions/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) Tables 1-4
 
 ## Refutation of trace preservation at fixed $q$

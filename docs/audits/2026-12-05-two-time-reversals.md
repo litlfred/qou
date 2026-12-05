@@ -76,6 +76,8 @@ stale. It is left for the naming decision below.
 
 ## Naming question for the owner
 
+**Decided 2026-12-05 10:49Z: option A** (owner card tap "A: T is braid inversion"). Implemented in the same PR: Lean `timeReversal := cpt` in `TwoTimeReversals`; `Particles.timeReversal` → `crossingReversal`; `QOU.BraidsAndKnots.timeReversal` (word reversal) → `orientationReversal` and `markovTrace_timeReversal` → `markovTrace_orientationReversal`, with deprecated aliases; `prop:t-from-trace-cyclicity` retitled *Orientation reversal …* (label kept) and its stale bar = CPT sentence replaced; `conj:p-from-braid-mirror` updated.
+
 Three maps, two of them named T. See the decision card in the project thread. Options:
 
 - **A (recommended).** Time reversal `T` names braid inversion `β ↦ β⁻¹`; crossing reversal
@@ -88,7 +90,7 @@ Three maps, two of them named T. See the decision card in the project thread. Op
   *orientation reversal* and retitle `prop:t-from-trace-cyclicity`. Smallest change.
 - **C.** Record only: keep both names, cite this audit in both blocks.
 
-Default if unanswered: C (nothing renamed; the relation is recorded in `conj:p-from-braid-mirror`).
+
 
 ## Changes in this PR
 
