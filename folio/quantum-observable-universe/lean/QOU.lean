@@ -51,6 +51,7 @@ import QOU.Core.Basic
 import QOU.Core.HeckeDiracCovarianceObstructions
 import QOU.Core.LawvereCut
 import QOU.Core.CutApply
+import QOU.Core.OddModulus
 import QOU.Core.ArchimedeanStep
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.HorizontalTranslationGroup
@@ -71,6 +72,7 @@ import QOU.Transcendental.Bridges.Exponential.Exp
 import QOU.Core.OddPowerStep
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
+import QOU.Transcendental.Bridges.Periods.ArctanModulus
 import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
