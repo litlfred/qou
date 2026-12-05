@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 87788,
+ "pages": 87792,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -3011,6 +3011,14 @@
    "href": "../../../../../en/quantum-observable-universe/bring-harmonic-types.md"
   },
   {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class/index.html",
+   "href": "../../../../../en/quantum-observable-universe/braid-chirality-blind-to-hypercharge-sign.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-hypercharge-glue-witt-class/index.html",
+   "href": "../../../../../en/quantum-observable-universe/sm-hypercharge-invariant.md"
+  },
+  {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation/index.html",
    "href": "../../../../../en/brings-surface/bring-reflection-parity.md"
   },
@@ -3169,6 +3177,14 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical/index.html",
    "href": "../../../../../en/notation/notation-collisions.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-weyl-fermion-count-mod-sixteen/index.html",
+   "href": "../../../../../en/quantum-observable-universe/hypercharge-glue-witt-class.md"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-weyl-fermion-count-mod-sixteen/index.html",
+   "href": "../../../../../en/quantum-observable-universe/sm-hypercharge-invariant.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-winding-lattice-norm-form/index.html",
