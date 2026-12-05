@@ -121,6 +121,21 @@ Corpus search for `turns ratio`, `transformer`, atomic-to-nuclear coupling in `f
 
 **Status.** By the stop rule P0 stops at **row 2** (turns ratio). Rows 2′, 3′, 5, 7 are new named definitions rather than corpus facts: they can be written down before data, but nothing in the corpus *forces* them, so a different defensible choice gives a different answer. That is the honest content of "no fitting": the result is a **map from definitional choices to U_e**, not a prediction. Rows 3, 4, 6, 8 are fine. The first hard blocker is therefore the admittance readout (row 5) together with the frequency unit (row 3′); both would need to be fixed by a corpus argument, not by looking at Ti-versus-Pd.
 
+## 7d. Drafting the admittance readout from T_total (owner "go", 2026-12-05; written before any U_e)
+
+**Candidate definition (the only parameter-free one I can write).** Read the electron–nucleus transfer matrix as a two-port chain (ABCD) matrix T = ((A, B), (C, D)) with det T = −1 and tr T = q − q⁻¹ (`shell-eigenvalue-properties`). The textbook chain-to-admittance conversion gives Y₁₁ = D/B, Y₁₂ = −det T / B = 1/B, Y₂₁ = −1/B, Y₂₂ = A/B. For a closed d-shell of Z′ identical stages one would use the cascade T^Z′.
+
+**Why this does not yield what the proposal needs** (scope-(a): this definition, with the corpus as it stands):
+
+1. **Cascade ≠ tensor product.** The corpus's many-electron object is the **tensor product** ⊗ₑ T_γe, whose eigenvalues are products λ±^(1)λ±^(2)…; a circuit cascade is the **matrix product** T^Z′, with eigenvalues λ±^Z′. These are different objects with different spectra, and nothing in the corpus says which one an admittance should use. Choosing between them is a free choice, fixable only by an argument not yet in the corpus.
+2. **No frequency.** T_γe depends on q only. A Y built from it is a static number matrix; there is no ω in it. The proposal's content (collective d-band lag, Tellegen gyrator recoil, sub-2 keV slope, ω = v/r_turn) is dynamic, so a static Y cannot carry it. The corpus's only frequency-bearing object is the gyrator two-port with capacitive termination (`suq2-kirchhoff-gyrator-right-hand-rule`), whose C, C₁, C₂ have no assigned physical values (row 3′).
+3. **Matrix entries are not in the cited block.** The block gives trace, determinant and eigenvalues; the entries (A, B, C, D) were not located in what I read, so even the static Y₁₂ = 1/B is not evaluated here.
+4. **Open-shell and 1/n² issues** (§4) are untouched: Ti 3d², Ta 5d³ need Aufbau, and the shell ladder is not Rydberg.
+
+**Result.** A fit-free, frequency-dependent shell admittance **cannot be defined from the current corpus**. Writing one would require new content, specifically (a) a rule linking the tensor-product spectrum to a port response and (b) a physical value for the network's C and L, i.e. U-1. Both are research problems in themselves, not bookkeeping. Under the NO-FITTING rule the PdD line therefore stops here, as a documented scope-(a) negative at rows 3′ and 5.
+
+What would reopen it: a corpus result giving a frequency-dependent response from T_total with the energy scale fixed by U-1 or its replacement. No such result is known; a literature pass on q-deformed atomic models would be the first step, and nothing speculative has been added to `folio/`.
+
 ## 8. Not verified / not done
 
 Ti 125 ± 34 and Ta ± 58 (Ti contradicted by 36 ± 11); Pd 300–800 eV; the TDDFT cost and 3–10× underprediction; peer-review status of arXiv:2512.06212; Debye-model numbers; any QOU number (none computed).
