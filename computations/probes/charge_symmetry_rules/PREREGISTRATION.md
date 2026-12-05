@@ -16,3 +16,5 @@ P1: R1 and R2 give zero mirror difference (sanity, exact).
 P2: over all AME2020 nuclei 5 <= A <= 60 with Z,N >= 1, mean |rel err| (corpus lattice Coulomb column coul_cas) of R1 and R2 differ from R0 by less than 1 point (symmetrising removes a convention, it is not a new binding mechanism).
 P3: the sign of the R2 - R0 change is mass-dependent (helps N>Z, hurts N<Z or the reverse), i.e. R0's error has a Z-N odd component.
 Scope (a): diagnostic of the evaluator. Nothing wired. AME2020 is the comparison boundary only. mpmath 50 dps, proton pin.
+
+Amendment (after the run, same day): the first run used the evaluator's lattice Coulomb column; production uses corpus coulomb_energy_mev. The run was repeated with `COULOMB=corpus` and both are reported. Rules and predictions unchanged.

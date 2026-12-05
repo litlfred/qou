@@ -21,8 +21,12 @@ def S(Z, N):
     if (Z, N) not in cache:
         t = terms(ev, Z, N); cache[(Z, N)] = (mp.fsum(t[:4]), t[4])
     return cache[(Z, N)][0]
+MODE = os.environ.get("COULOMB", "lattice")
+if MODE == "corpus":
+    from coulomb_energy import coulomb_energy_mev
 def C(Z, N):
-    S(Z, N); return cache[(Z, N)][1]
+    S(Z, N)
+    return mp.mpf(str(coulomb_energy_mev(Z, Z + N))) if MODE == "corpus" else cache[(Z, N)][1]
 rows = []
 for (Z, N), B in sorted(ame.items()):
     A = Z + N
@@ -65,6 +69,7 @@ res["mirror_displacement_A_AME_symmetricS_productionS"]=disp
 res["mirror_displacement_mean_abs_err"]={"symmetricS":mp.nstr(mp.fsum(abs(mp.mpf(d[2])-mp.mpf(d[1])) for d in disp)/len(disp),5),
   "productionS":mp.nstr(mp.fsum(abs(mp.mpf(d[3])-mp.mpf(d[1])) for d in disp)/len(disp),5),"n_pairs":len(disp)}
 res["P2_within_1pt"] = bool(abs(mean(1) - mean(0)) < mp.mpf("0.01") and abs(mean(2) - mean(0)) < mp.mpf("0.01"))
+res["coulomb_column"] = MODE
 res["scope"] = "diagnostic scope (a); nothing wired"
 print(json.dumps(res, indent=1))
-json.dump(res, open(os.path.join(HERE, "charge-symmetry-rules.witness.json"), "w"), indent=1)
+json.dump(res, open(os.path.join(HERE, ("charge-symmetry-rules.witness.json" if MODE=="lattice" else "charge-symmetry-rules-corpus-coulomb.witness.json")), "w"), indent=1)
