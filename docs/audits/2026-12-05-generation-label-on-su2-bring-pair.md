@@ -123,3 +123,15 @@ Preregistration for the next step (not run): for every nonzero class in `F₃⁸
 corpus S5-action, tabulate stabiliser order and whether it contains V4; prediction (from the
 docstring) is that A4-stabilised classes exist and form a single S5-orbit. A different outcome
 would refute the claim above that L is canonical up to S5.
+
+## Addendum 3: what survives at generic q (from the U_q(sl2) thread, PR 12057; hand-derived, not machine-checked)
+
+Correction to item 5 above, which said no A5 label survives at `q₀`: the **Z3 part does**, as a
+Hopf-algebra automorphism rather than a subgroup. `E ↦ ωE, F ↦ ω⁻¹F, K ↦ K` preserves every
+relation and the coproduct, so `Z3 ⊂ k^×` acts on each module as `ω^{wt}` (a classical Cartan-torus
+element, independent of q). Setting `x³ = 1` in `ch V(2) = x² + 1 + x⁻²` gives the regular
+representation of Z3, equal as a Z3-character to `V(0) ⊕ V(1)`. So "1 + doublet under Z3" is
+the restriction of the irreducible `V(2)` to Z3 ⊂ torus and is the same at every q including real
+`q₀ > 1`. Caveat (theirs, and mine): this is an equality of Z3-characters only; no
+U_q-equivariant identification exists, and V4 / A5 still do not survive (Podleś). Net: the canonical
+content "1 + oriented doublet" persists at `q₀`; the A4 cyclic triple (Addendum 2) does not.
