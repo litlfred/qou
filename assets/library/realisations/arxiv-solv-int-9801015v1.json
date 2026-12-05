@@ -47,6 +47,25 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
+      "line": 179
+     },
+     "package": "qou",
+     "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
+     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen",
+     "description": {
+      "layer": "L2",
+      "text": "The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "MathlibExt.Electrical.Cited.kksR",
      "keyword": "def",
      "status": "stated",
@@ -79,25 +98,6 @@
      "description": {
       "layer": "L2",
       "text": "**KKS eq. (7): `R² = 1`.** Needs `D ≠ 0` and `x₂ ≠ 0` (the middle output of `R(R x)`'s `D`"
-     },
-     "usedBy": []
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "MathlibExt.Tetrahedron.KunibaOkado.kksGen",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/MathlibExt/Tetrahedron/KunibaOkadoTriad.lean",
-      "line": 179
-     },
-     "package": "qou",
-     "module": "MathlibExt.Tetrahedron.KunibaOkadoTriad",
-     "href": "en/lean/qou/#/m/MathlibExt.Tetrahedron.KunibaOkadoTriad/MathlibExt.Tetrahedron.KunibaOkado.kksGen",
-     "description": {
-      "layer": "L2",
-      "text": "The Kashaev–Korepanov–Sergeev electric map, eq. (7), for any `+, ·, /` (same formula as the"
      },
      "usedBy": []
     }

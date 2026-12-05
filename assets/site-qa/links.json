@@ -1,22 +1,26 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 87792,
+ "pages": 87794,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ar/speculative-open-problems/index.html",
@@ -2144,19 +2148,23 @@
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/q-oper.md"
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "../q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "en/quantum-observable-universe/index.hydrated.html",
+   "href": "%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
@@ -2236,19 +2244,23 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "es/speculative-open-problems/index.html",
@@ -2268,19 +2280,23 @@
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "fr/speculative-open-problems/index.html",
@@ -2304,19 +2320,23 @@
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "ru/speculative-open-problems/index.html",
@@ -3808,19 +3828,23 @@
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bd%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/modular-s-transform-q-q-tilde.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/q-oper.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/q-geometric-langlands/quantum-langlands-dual.md"
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../en/quantum-observable-universe/%5Cmathfrak%7Bu%7D%5Cmathfrak%7Bd%7D"
   },
   {
    "page": "zh/speculative-open-problems/index.html",

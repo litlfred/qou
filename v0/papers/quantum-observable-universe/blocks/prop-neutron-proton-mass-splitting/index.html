@@ -24,7 +24,8 @@
   "kind": "proposition",
   "title": "Neutron--proton mass splitting from quark crossing change",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "leanRef": "qou:QOU.NeutronProtonSplitting.splitting_value",
   "text": "neutron-proton-mass-splitting.md",
@@ -95,6 +96,7 @@ shows a quark-ordering volume cannot carry the splitting.</p>
 </ul>
 <p>So the keV, ppm and ppb values recorded with these files describe selected combinations, are not predictions, and are not scored. The splitting still requires a quantity the framework does not yet derive.</p>
 <p><strong>Canonical quantum-trace weighting.</strong> On the three-strand tensor cube, the quantum trace <code class="language-math math-inline">\mathrm{Tr}(K^{\otimes 3}\,\cdot\,)/[2]_q^3</code> reproduces the Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> and fixes the canonical weighting without free choice; the plain, <code class="language-math math-inline">K_n/K_p</code>, <code class="language-math math-inline">K_p^3</code>, and <code class="language-math math-inline">q</code> weightings serve only as labelled comparisons. For the covariant insertion <code class="language-math math-inline">Q_{12}+Q_{23}+Q_{13}</code> summed over all three pairs, the connected part vanishes on <code class="language-math math-inline">V^3</code>, so the resulting two-term contribution to <code class="language-math math-inline">m_{\mathfrak{n}} - m_{\mathfrak{p}}</code> is zero. Figures such as <code class="language-math math-inline">M_{\mathfrak{p}}^{\mathrm{QED,conn}} \approx +0.2201</code> keV, <code class="language-math math-inline">\Delta m^{\mathrm{QED,conn}} \approx -0.3317</code> keV, and a <code class="language-math math-inline">\mu</code>–<code class="language-math math-inline">p</code> tension of <code class="language-math math-inline">8.06</code> ppb (<code class="language-math math-inline">0.37\sigma</code>) arise only from the <code class="language-math math-inline">1/3</code>-normalised plain weighting restricted to adjacent pairs; they do not hold for the covariant quantum-trace form and do not resolve the <code class="language-math math-inline">\mu</code>–<code class="language-math math-inline">p</code> tension.</p>
+<p><strong>Sign of the splitting (owner ruling 2026-12-05).</strong> On the <code class="language-math math-inline">\gamma\gamma</code> base the convention-D trace gives <code class="language-math math-inline">m_n - m_p</code> proportional to <code class="language-math math-inline">w_d - w_u</code>, where <code class="language-math math-inline">w_d</code> and <code class="language-math math-inline">w_u</code> are the pivotal weights of the down and up lines. <a href="../../../../../en/quantum-observable-universe/#def:beta-decay-skein">Beta decay</a> inserts a positive braid for <code class="language-math math-inline">\beta^-</code>, so the <code class="language-math math-inline">\beta^-</code> lepton–quark exchange is a positive crossing. That puts <code class="language-math math-inline">\mathfrak{d}</code> and <code class="language-math math-inline">e^-</code> on the <code class="language-math math-inline">K = q</code> line, so <code class="language-math math-inline">w_d = q > q^{-1} = w_u</code> and the neutron is heavier for <code class="language-math math-inline">1 &#x3C; q \le 23/20</code>. Lean: <code>QOU.Nuclear.NPSplittingSign.np_pos_of_positive_betaMinus</code>. The size of the splitting is not fixed by this.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -105,7 +107,7 @@ shows a quark-ordering volume cannot carry the splitting.</p>
 <dt>label</dt><dd>prop:neutron-proton-mass-splitting</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Neutron--proton mass splitting from quark crossing change</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula</li><li>papers/quantum-observable-universe/blocks/def-beta-decay-skein</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.NeutronProtonSplitting.splitting_value</dd>
 <dt>text</dt><dd>neutron-proton-mass-splitting.md</dd>
 <dt>leanSource</dt><dd>neutron-proton-mass-splitting.lean</dd>
