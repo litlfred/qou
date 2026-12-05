@@ -77,7 +77,7 @@ theorem odd_sector_odd (x : ℚ) : 1 / ((-x) * ((-x) ^ 2 - 1)) = -(1 / (x * (x ^
   rw [neg_mul, one_div_neg_eq_neg_one_div]; ring
 
 /-- The electron's closure rewrite channel `h z²` (convention D). -/
-noncomputable def closureChannel (x : ℚ) : ℚ := (x - x⁻¹) * (x ^ 3 / (x ^ 2 + 1)) ^ 2
+def closureChannel (x : ℚ) : ℚ := (x - x⁻¹) * (x ^ 3 / (x ^ 2 + 1)) ^ 2
 
 /-- `h z²` is odd, so the T5 closure unit is θ-homogeneous. -/
 theorem closure_channel_odd (x : ℚ) : closureChannel (-x) = -closureChannel x := by

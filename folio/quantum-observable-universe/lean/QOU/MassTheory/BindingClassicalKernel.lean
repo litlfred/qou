@@ -49,7 +49,7 @@ open QOU.BraidKnot.KeystoneC8SuperExpBound
 
 /-- Classical-limit (`q = 1`) binding period `a_D^(n) = I(n)/n`, `I =` involution numbers
 (`= (Σ_{λ⊢n} f^λ)/n` via Identity I). -/
-noncomputable def aDClassical (n : ℕ) : ℚ := (involutionNumber n : ℚ) / n
+def aDClassical (n : ℕ) : ℚ := (involutionNumber n : ℚ) / n
 
 /-- The telephone recurrence, in the shape needed below (definitional). -/
 theorem involutionNumber_shift (n : ℕ) :
