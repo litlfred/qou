@@ -126,14 +126,13 @@ def relSet : Set (MA G k) := {F | ∃ r ∈ sys.rules, F = toMA r.relation}
 theorem zeroNF_sum (hgs : IsGrobnerShirshovBasis G k ord sys)
     (hlc : ∀ r ∈ sys.rules, IsUnit (r.lc ord)) {ι : Type*} (s : Finset ι) (F : ι → MA G k)
     (h : ∀ i ∈ s, ZeroNF ord sys (ofMA (F i))) : ZeroNF ord sys (ofMA (∑ i ∈ s, F i)) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using zeroNF_of_isZero (ord := ord) (sys := sys) (ofMA_zero (G := G) (k := k))
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
+  | cons i s hi ih =>
+    rw [Finset.sum_cons]
     exact zeroNF_congr hlc (ofMA_add _ _)
       (zeroNF_add hlc (reductionUnique ord sys hgs hlc _) (reductionUnique ord sys hgs hlc _)
-        (h i (Finset.mem_insert_self _ _)) (ih (fun j hj => h j (Finset.mem_insert_of_mem hj))))
+        (h i (Finset.mem_cons_self _ _)) (ih (fun j hj => h j (Finset.mem_cons_of_mem hj))))
 
 /-- Every element of the ideal of the relations reduces to zero. -/
 theorem zeroNF_of_twoIdeal (hgs : IsGrobnerShirshovBasis G k ord sys)
