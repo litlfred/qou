@@ -54,7 +54,7 @@ The input is the **log-sinc power series** (Lewin (4.23)): for `|x| < π`
 -- Ref: [lewin1981] Polylogarithms and Associated Functions, §4.2, §7.1
 -/
 
-namespace QOU.Transcendental.Polylog.ClausenHorn
+namespace Polylog.ClausenHorn
 
 open Real Set Filter Topology
 open scoped Nat
@@ -314,13 +314,13 @@ private lemma hasSum_hornDeriv {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
 
 /-- Horn identity for the corpus `Cl_2`, in `m`-indexed form. -/
 private lemma Cl_2_eq_horn {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    QOU.Archimedean.Cl_2 θ = θ - θ * Real.log θ + ∑' m, hornTerm m θ := by
+    ClausenFunctionMathlibFiller.Cl_2 θ = θ - θ * Real.log θ + ∑' m, hornTerm m θ := by
   set ρ := (θ + 2 * π) / 2 with hρdef
   have hρ0 : 0 < ρ := by rw [hρdef]; linarith
   have hρ : ρ < 2 * π := by rw [hρdef]; linarith
   have hθρ : θ < ρ := by rw [hρdef]; linarith
   set Fn : ℝ → ℝ := fun y =>
-    QOU.Archimedean.Cl_2 y - (y - y * Real.log y + ∑' m, hornTerm m y) with hFn
+    ClausenFunctionMathlibFiller.Cl_2 y - (y - y * Real.log y + ∑' m, hornTerm m y) with hFn
   have hFd : ∀ y ∈ Ioo 0 θ, HasDerivAt Fn 0 y := by
     intro y hy
     have hy0 : 0 < y := hy.1
@@ -353,7 +353,7 @@ private lemma Cl_2_eq_horn {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
 
 /-- Summability and sum of the `m`-indexed horn series. -/
 private lemma hasSum_hornTerm {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
-    HasSum (fun m => hornTerm m θ) (QOU.Archimedean.Cl_2 θ - θ + θ * Real.log θ) := by
+    HasSum (fun m => hornTerm m θ) (ClausenFunctionMathlibFiller.Cl_2 θ - θ + θ * Real.log θ) := by
   have hs := summable_hornTerm (ρ := (θ + 2 * π) / 2) (by linarith) (by linarith)
     (y := θ) ⟨by linarith, by linarith⟩
   convert hs.hasSum using 1
@@ -365,7 +365,7 @@ private lemma hasSum_hornTerm {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
 (the `n = 0` term is `0` because of the factor `1/n`). -/
 theorem hasSum_Cl_2_horn {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
     HasSum (fun n : ℕ => zetaR (2 * n) * θ ^ (2 * n + 1) / (n * (2 * n + 1) * (2 * π) ^ (2 * n)))
-      (QOU.Archimedean.Cl_2 θ - θ + θ * Real.log θ) := by
+      (ClausenFunctionMathlibFiller.Cl_2 θ - θ + θ * Real.log θ) := by
   refine (hasSum_nat_add_iff' 1).1 ?_
   simp only [Finset.sum_range_one, Nat.cast_zero, zero_mul, mul_zero, zero_add, div_zero,
     sub_zero]
@@ -489,11 +489,11 @@ theorem clausenTwo_le_horn_partial_add_pi_sq {θ : ℝ} (h0 : 0 < θ) (h2 : θ <
 /-! ### The Lobachevsky function -/
 
 /-- **Lobachevsky horn series** (Lewin §7.1; Milnor, *Hyperbolic geometry: the first 150 years*). For `0 < t < π`, with
-`Λ(t) = Cl₂(2t)/2` (`QOU.Archimedean.Lob`),
+`Λ(t) = Cl₂(2t)/2` (`BlochWignerLobachevsky.Lob`),
 `Λ(t) − t + t log(2t) = Σ_{n≥1} ζ(2n) t^{2n+1} / (n (2n+1) π^{2n})`. -/
 theorem hasSum_Lob_horn {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
     HasSum (fun n : ℕ => zetaR (2 * n) * t ^ (2 * n + 1) / (n * (2 * n + 1) * π ^ (2 * n)))
-      (QOU.Archimedean.Lob t - t + t * Real.log (2 * t)) := by
+      (BlochWignerLobachevsky.Lob t - t + t * Real.log (2 * t)) := by
   have H := (hasSum_Cl_2_horn (θ := 2 * t) (by positivity) (by linarith)).div_const 2
   convert H using 1
   · funext n
@@ -503,15 +503,15 @@ theorem hasSum_Lob_horn {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
       push_cast
       field_simp
       ring
-  · unfold QOU.Archimedean.Lob
+  · unfold BlochWignerLobachevsky.Lob
     ring
 
 /-- **Lobachevsky horn series, closed form.** For `0 < t < π`,
 `Λ(t) = t − t log(2t) + Σ_{n≥1} ζ(2n) t^{2n+1} / (n (2n+1) π^{2n})`. -/
 theorem Lob_eq_horn {t : ℝ} (h0 : 0 < t) (h1 : t < π) :
-    QOU.Archimedean.Lob t = t - t * Real.log (2 * t) +
+    BlochWignerLobachevsky.Lob t = t - t * Real.log (2 * t) +
       ∑' n : ℕ, zetaR (2 * n) * t ^ (2 * n + 1) / (n * (2 * n + 1) * π ^ (2 * n)) := by
   rw [(hasSum_Lob_horn h0 h1).tsum_eq]
   ring
 
-end QOU.Transcendental.Polylog.ClausenHorn
+end Polylog.ClausenHorn

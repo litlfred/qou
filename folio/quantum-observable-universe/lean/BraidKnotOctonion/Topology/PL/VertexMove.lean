@@ -28,10 +28,10 @@ local notation "E3" => Fin 3 → ℝ
 
 namespace Polygon
 
-variable (P : Polygon E3)
+variable (P : Polygon ℝ E3)
 
 /-- The polygon with vertex `i` replaced by `z`. -/
-def setV (i : Fin (P.n + 1)) (z : E3) : Polygon E3 where
+def setV (i : Fin (P.n + 1)) (z : E3) : Polygon ℝ E3 where
   n := P.n
   two_le := P.two_le
   v := Function.update P.v i z
@@ -53,7 +53,7 @@ lemma prev_ne (i : Fin (P.n + 1)) : P.prev i ≠ i := fun h =>
 end Polygon
 
 /-- Replacing one vertex changes the edge sum in the two edges at it. -/
-lemma edgeSum_setV (P : Polygon E3) (i : Fin (P.n + 1)) (z : E3) (F : E3 → E3 → ℤ) :
+lemma edgeSum_setV (P : Polygon ℝ E3) (i : Fin (P.n + 1)) (z : E3) (F : E3 → E3 → ℤ) :
     edgeSum (P.setV i z) F = edgeSum P F - F (P.v (P.prev i)) (P.v i) -
       F (P.v i) (P.v (P.next i)) + F (P.v (P.prev i)) z + F z (P.v (P.next i)) := by
   have hpi := P.prev_ne i
@@ -73,7 +73,7 @@ lemma edgeSum_setV (P : Polygon E3) (i : Fin (P.n + 1)) (z : E3) (F : E3 → E3 
 
 /-- **The left triangle sum.** If every edge of `Q` misses the triangle `a c b`, the cone
 counts of the path `a c b` and the edge `a b` agree, summed over the edges of `Q`. -/
-lemma triSum_left (o a c b : E3) (Q : Polygon E3)
+lemma triSum_left (o a c b : E3) (Q : Polygon ℝ E3)
     (hgen : ∀ j, GenPos6 (Q.v j) (Q.v (Q.next j)) o a c b)
     (hdisj : ∀ j, Disjoint (segment ℝ (Q.v j) (Q.v (Q.next j))) (convexHull ℝ {a, c, b})) :
     ∑ j, (iota (Q.v j) (Q.v (Q.next j)) o a c + iota (Q.v j) (Q.v (Q.next j)) o c b -
@@ -92,7 +92,7 @@ lemma triSum_left (o a c b : E3) (Q : Polygon E3)
 
 /-- **The right triangle sum.** If every edge of `P` misses the triangle `x z y`, the counts of
 the path `x z y` and the edge `x y` against the cone over `P` agree. -/
-lemma triSum_right (o x z y : E3) (P : Polygon E3)
+lemma triSum_right (o x z y : E3) (P : Polygon ℝ E3)
     (hgen : ∀ i, GenPos6 x z y o (P.v i) (P.v (P.next i)))
     (hdisj : ∀ i, Disjoint (segment ℝ (P.v i) (P.v (P.next i))) (convexHull ℝ {x, z, y})) :
     ∑ i, (iota x z o (P.v i) (P.v (P.next i)) + iota z y o (P.v i) (P.v (P.next i)) -
@@ -115,7 +115,7 @@ lemma triSum_right (o x z y : E3) (P : Polygon E3)
 
 /-- **Moving a vertex of `P`** to `z` does not change the cone count, when the two triangles
 `y z w` and `u y z` (with `u, y, w` the vertices `i - 1, i, i + 1`) miss `Q`. -/
-theorem lkCone_setV_left (o z : E3) (P Q : Polygon E3) (i : Fin (P.n + 1))
+theorem lkCone_setV_left (o z : E3) (P Q : Polygon ℝ E3) (i : Fin (P.n + 1))
     (h1 : ∀ j, GenPos6 (Q.v j) (Q.v (Q.next j)) o (P.v i) z (P.v (P.next i)))
     (d1 : ∀ j, Disjoint (segment ℝ (Q.v j) (Q.v (Q.next j)))
       (convexHull ℝ {P.v i, z, P.v (P.next i)}))
@@ -136,7 +136,7 @@ theorem lkCone_setV_left (o z : E3) (P Q : Polygon E3) (i : Fin (P.n + 1))
 
 /-- **Moving a vertex of `Q`** to `z` does not change the cone count, when the two triangles
 `y z w` and `u y z` miss `P`. -/
-theorem lkCone_setV_right (o z : E3) (P Q : Polygon E3) (j : Fin (Q.n + 1))
+theorem lkCone_setV_right (o z : E3) (P Q : Polygon ℝ E3) (j : Fin (Q.n + 1))
     (h1 : ∀ i, GenPos6 (Q.v j) z (Q.v (Q.next j)) o (P.v i) (P.v (P.next i)))
     (d1 : ∀ i, Disjoint (segment ℝ (P.v i) (P.v (P.next i)))
       (convexHull ℝ {Q.v j, z, Q.v (Q.next j)}))

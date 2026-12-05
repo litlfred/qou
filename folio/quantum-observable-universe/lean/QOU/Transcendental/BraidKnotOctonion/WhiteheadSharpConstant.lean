@@ -39,7 +39,7 @@ theorem whiteheadDen_sq (M : ℕ) :
   set N := 2 * M + 1 with hNdef
   have hN : N ≠ 0 := by omega
   have hNpos : (0:ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have hfull := QOU.MathlibExt.prod_two_sin_pi_div N hN
+  have hfull := MathlibExt.prod_two_sin_pi_div N hN
   have hsplit := Finset.prod_Ico_consecutive
     (fun j : ℕ => 2 * Real.sin ((j : ℝ) * Real.pi / N)) (show 1 ≤ M + 1 by omega)
     (show M + 1 ≤ N by omega)

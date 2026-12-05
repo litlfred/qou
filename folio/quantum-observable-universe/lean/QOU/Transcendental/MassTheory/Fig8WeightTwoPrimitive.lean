@@ -1,3 +1,4 @@
+import QOU.Core.Fig8WeightTwoPrimitive
 import QOU.Transcendental.MassTheory.NahmRegulator
 import QOU.Transcendental.BraidKnotOctonion.Clausen
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
@@ -60,7 +61,7 @@ theorem fig8Class_nsmul_ne_zero {n : ℕ} (hn : n ≠ 0) : n • fig8Class zeta6
   intro h
   have h1 := congrArg regulator h
   rw [map_nsmul, zeta6, regulator_fig8Class, map_zero] at h1
-  have hpos : 0 < QOU.Archimedean.Cl_2 (Real.pi / 3) := QOU.Knot.Cl_2_pi_div_three_pos
+  have hpos : 0 < ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := QOU.Knot.Cl_2_pi_div_three_pos
   have hn' : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
   rw [nsmul_eq_mul] at h1
   nlinarith
@@ -69,37 +70,6 @@ theorem fig8Class_nsmul_ne_zero {n : ℕ} (hn : n ≠ 0) : n • fig8Class zeta6
 theorem fig8Class_not_isOfFinAddOrder : ¬ IsOfFinAddOrder (fig8Class zeta6) := by
   intro h
   exact fig8Class_nsmul_ne_zero (IsOfFinAddOrder.addOrderOf_pos h).ne' (addOrderOf_nsmul_eq_zero _)
-
-/-- **The `f`-alphabet bookkeeping.** If `x, y` are algebraically independent over `ℚ`,
-then `c·y + r·x` is transcendental over `ℚ` for every rational `c ≠ 0`.
-
-Proof: a nonzero `p` with `p(c·y + r·x) = 0` gives `P = p(c·X₁ + r·X₀)` killed by the
-injective evaluation at `(x, y)`; but `X₀ ↦ 0`, `X₁ ↦ X/c` sends `P` back to `p ≠ 0`. -/
-theorem transcendental_linear_shift {K : Type*} [CommRing K] [Algebra ℚ K] {x y : K}
-    (h : AlgebraicIndependent ℚ ![x, y]) {c r : ℚ} (hc : c ≠ 0) :
-    Transcendental ℚ (algebraMap ℚ K c * y + algebraMap ℚ K r * x) := by
-  rintro ⟨p, hp0, hp⟩
-  set L : MvPolynomial (Fin 2) ℚ :=
-    MvPolynomial.C c * MvPolynomial.X 1 + MvPolynomial.C r * MvPolynomial.X 0 with hL
-  have hev : MvPolynomial.aeval ![x, y] L
-      = algebraMap ℚ K c * y + algebraMap ℚ K r * x := by
-    simp [hL]
-  have hP : MvPolynomial.aeval ![x, y] (Polynomial.aeval L p) = 0 := by
-    rw [← Polynomial.aeval_algHom_apply, hev, hp]
-  have hP0 : Polynomial.aeval L p = 0 := by
-    apply h
-    rw [hP, map_zero]
-  set φ : MvPolynomial (Fin 2) ℚ →ₐ[ℚ] Polynomial ℚ :=
-    MvPolynomial.aeval ![0, Polynomial.C c⁻¹ * Polynomial.X] with hφ
-  have hφL : φ L = Polynomial.X := by
-    simp only [hφ, hL, map_add, map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X,
-      Matrix.cons_val_zero, Matrix.cons_val_one, mul_zero, add_zero,
-      Polynomial.algebraMap_eq]
-    rw [← mul_assoc, ← Polynomial.C_mul, mul_inv_cancel₀ hc, Polynomial.C_1, one_mul]
-  have : φ (Polynomial.aeval L p) = p := by
-    rw [← Polynomial.aeval_algHom_apply, hφL, Polynomial.aeval_X_left_apply]
-  rw [hP0, map_zero] at this
-  exact hp0 this.symm
 
 /-- **The target, named.** `Vol(4₁) = 2·Cl₂(π/3)` is transcendental over `ℚ`. Open. -/
 def FigureEightVolumeTranscendental : Prop :=

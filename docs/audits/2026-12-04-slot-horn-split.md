@@ -29,7 +29,7 @@ log = even-zeta series times power sums `Σ j^{2k}` (cited). Checked to 110 digi
 | `qint_sq_le_nat` | `[j]_{p²} ≤ j` for `0 ≤ p ≤ 1` |
 | `qPochSelf_sq_sandwich` | `(1−p²)ⁿ n! p^{Σ i} ≤ (p²;p²)_n ≤ (1−p²)ⁿ n!` |
 
-`QOU/Transcendental/MassTheory/SlotCoeffBounds.lean`, the quotient forms (ordered field; moved out of
+`QOU/Core/SlotCoeffBounds.lean`, the quotient forms (ordered field; moved out of
 Core on Dec 4 to clear the base-ring and divided-power ratchets):
 
 | Theorem | Statement |

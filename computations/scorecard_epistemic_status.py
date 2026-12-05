@@ -418,6 +418,57 @@ NOT_YET: dict[str, str] = {
     "delta_m_np": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
 }
 
+# Row -> the other scorecard rows its value or status is built on (owner, 2026-12-05: "If something is
+# conditional on another entry in a table it should say so"). Each entry is (row, verified, note). A
+# dependency is verified when the depending row's own gloss above names the other quantity; one that
+# was inferred from a quantity's definition and not from a gloss is marked unverified and says so on
+# the scorecard. These are row-to-row edges only; conjectures are in CONJECTURES and named choices
+# are in the register (intro-named-choices).
+DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
+    "m_mu": [("m_p", True, "the proton calibration fixes the base point q0")],
+    "m_tau_over_m_e": [("m_e", True, "welded to the electron mass"), ("m_mu", True, "welded to the model muon mass")],
+    "m_k": [("mk_over_mpi", True, "kaon mass is the kaon-to-pion ratio times the pion mass"), ("m_pi", True, "the pion mass is the multiplier")],
+    "m_n": [("m_p", True, "proton mass plus electron mass plus the beta-decay Q-value"), ("m_e", True, "proton mass plus electron mass plus the beta-decay Q-value"),
+            ("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
+    "delta_m_np": [("q_beta_free_neutron", True, "inherits the conditional beta-decay Q-value")],
+    "q_beta_pauli_ladder": [("binding_pauli_ladder", True, "composite Q-value computed on the Pauli-ladder binding")],
+    "q_beta_pauli_pairing": [("q_beta_pauli_ladder", True, "adds one isospin-one pair bonus to the Pauli-ladder composite")],
+    "binding_pauli_ladder": [("tetrahedral_3d_simplicial", True, "production binding minus the ladder energy")],
+    "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
+    "rydberg_form_b": [("alpha_form_b", True, "uses the Form B alpha")],
+    "rydberg_form_c": [("alpha_form_c", True, "uses the Form C alpha")],
+    "be8_wkb_width": [("alpha_form_b", True, "uses the Form B fine-structure constant")],
+    "q_beta_tritium_15_strand": [("q_beta_free_neutron", True, "tritium Q-value is the neutron Q-value minus a Coulomb term"),
+                                 ("coulomb_3h_3he_watson_fcc", False, "the Coulomb term is presumed to be this row; the basis does not name it")],
+    "v_weak": [("m_p", False, "the paper table gives the scale as a multiple of the proton mass; the row gloss does not name it")],
+    "tau_n_bare": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"), ("g_a_zero", True, "axial coupling at the base point"),
+                   ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
+    "tau_n_coulomb": [("v_weak", True, "Fermi constant from the Bring-Schwinger fixed point"), ("g_a_zero", True, "axial coupling at the base point"),
+                      ("v_ud_cayley", True, "Cabibbo matrix element at the base point")],
+    "tau_n_outer": [("tau_n_coulomb", True, "the Coulomb-phase-space lifetime divided by the outer correction"),
+                    ("alpha_form_b", False, "the basis says 'the model alpha' without naming the form")],
+    "mu_p_mu_n": [("g_a_zero", True, "shares the coupling G with the axial coupling")],
+    "nuclear_rest_mass_3d": [("m_p", True, "Z proton masses plus N neutron masses minus the 3D binding"), ("m_n", True, "Z proton masses plus N neutron masses minus the 3D binding"),
+                             ("tetrahedral_3d_simplicial", False, "the 3D binding is presumed to be this row; the basis does not name it")],
+}
+# Plain names for the rows that appear in DEPENDS_ON (no math: they become glossary terms in the paper).
+NAMES: dict[str, str] = {
+    "m_e": "electron mass", "m_p": "proton-to-electron mass ratio", "m_pi": "charged-pion mass",
+    "m_mu": "muon mass", "m_tau_over_m_e": "tau-to-electron mass ratio",
+    "mk_over_mpi": "kaon-to-pion mass ratio", "m_k": "charged-kaon mass", "m_n": "neutron mass",
+    "delta_m_np": "neutron-proton mass difference", "q_beta_free_neutron": "neutron beta-decay Q-value",
+    "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
+    "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
+    "binding_pauli_ladder": "binding with Pauli ladder", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
+    "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
+    "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",
+    "coulomb_3h_3he_watson_fcc": "helium-3 to tritium Coulomb split", "v_weak": "electroweak scale",
+    "g_a_zero": "nucleon axial coupling", "v_ud_cayley": "Cabibbo matrix element", "tau_n_bare": "neutron lifetime, bare phase space",
+    "tau_n_coulomb": "neutron lifetime, Coulomb phase space", "tau_n_outer": "neutron lifetime with outer correction",
+    "mu_p_mu_n": "proton-to-neutron moment ratio", "nuclear_rest_mass_3d": "nuclear rest masses",
+}
+
 
 def _unescape(s: str) -> str:
     try:
@@ -488,6 +539,21 @@ def main() -> int:
             missing.append(rid)
         elif rid in NOT_YET:
             r["conjecture_missing"] = NOT_YET[rid]
+    for rid, deps in DEPENDS_ON.items():
+        if rid not in rows_out:
+            failures.append(f"{rid}: depends-on map names an unknown row")
+            continue
+        for dep, verified, note in deps:
+            if dep not in rows_out:
+                failures.append(f"{rid}: depends on unknown row {dep}")
+            if dep not in NAMES:
+                failures.append(f"{rid}: dependency {dep} has no plain name in NAMES")
+        rows_out[rid]["depends_on"] = [{"row": d, "verified": v, "note": n} for d, v, n in deps]
+    for rid in NAMES:
+        if rid not in rows_out:
+            failures.append(f"NAMES names an unknown row {rid}")
+        else:
+            rows_out[rid]["name"] = NAMES[rid]
     for f in failures:
         print("FAIL", f)
 
