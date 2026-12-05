@@ -445,7 +445,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   let p : ℚ := numP / denP
   have hnumP_pos : 0 < numP := by
     dsimp only [numP, α_v, q]
-    unfold hbarQ QOU.Core.QStep.stepBwd
+    unfold hbarQ QStep.stepBwd
     rw [QOU.QInteger.qIntBal_def]
     norm_num
   have hdenP_pos : 0 < denP := by

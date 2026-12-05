@@ -40,9 +40,9 @@ Sorry-free. It uses continuity and the norm on `ℂ`, hence the location under
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou item 2 (c₁ well defined on Ȟ¹)
 
-open CategoryTheory Opposite TopologicalSpace Filter Topology QOU.CentralExtension.CechGerbe
+open CategoryTheory Opposite TopologicalSpace Filter Topology CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -191,4 +191,4 @@ theorem exists_unique_cechChern [ParacompactSpace X] [T2Space X]
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

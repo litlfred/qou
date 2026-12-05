@@ -42,6 +42,7 @@ import Mathlib.Tactic.Positivity
 import QOU.Nuclear.LadderPhaseFromWeights
 
 namespace QOU.QBeta
+open _root_.ZBarParity
 
 /-- **The quartic `q⁴ - 2q³ - 2q + 1` is strictly negative on `[1, 2]`**,
     an interval containing the substrate pin `q₀ ≈ 1.10998`.

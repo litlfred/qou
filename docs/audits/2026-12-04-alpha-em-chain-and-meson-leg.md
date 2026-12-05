@@ -76,3 +76,45 @@ Poincaré polynomial. No measured value enters any statement.
 - Sensitivity numbers in §1.2: 60-digit `mpmath`, same cubic as `_alpha_em_inv_form_b_at`,
   Form C `c₂ = H(ζ(3) − Li₃(q⁻²))/(8π)` as in `alpha_em_two_loop_bloch_schwinger_probe.py`;
   comparison target PDG 2024 `493.677/139.57039` (comparison only).
+
+## 7. Follow-up leads (Carl, 2026-12-04 23:26Z: "pursue all leads and keep trying to derive")
+
+### 7a. The two indices as torus-knot labels of a genus (Reading)
+
+`QOU/EightfoldWay/TorusGenusIndexReading.lean`. A torus knot `T(p,r)` has `2g = (p−1)(r−1)`.
+
+- **Derived:** the torus knots of genus 4 are exactly `T(2,9)` and `T(3,5)` (`torusGenus_four_iff`).
+  These are the two knots that `prop:em-coupling-chern-simons` places on Bring's surface, which has
+  genus 4. Once the block asks for the torus knots of the surface's genus, that pair is forced.
+- **Derived:** the only torus knot of genus 1 is the trefoil `T(2,3)` (`torusGenus_one_iff`). The
+  corpus light-quark label 3 is the exponent of `σ³`, the trefoil braid.
+- **Reading:** the rule `N = 2g + 1` gives the label of the 2-strand torus knot of genus g
+  (`twoStrand_genus_iff`). It returns `P_9` at g = 4 and `P_3` at g = 1 (`genusIndex_reading`).
+  Two choices remain open. First, why the 2-strand knot sets the α_EM index and not `T(3,5)`, which
+  also has genus 4 (`twoStrand_not_unique_at_four`). Second, why the meson sector has genus 1. The
+  rule was found with both targets in view, so it is post hoc and stays a Reading.
+
+### 7b. The meson EM endpoint is not a ratio of quantum dimensions (scope-(a) negative)
+
+`QOU/EightfoldWay/MesonEmEndpointNotQDim.lean`. In any strictly ordered commutative ring with a
+positive unit q where `q⁻¹ = 2`, take any monomial in q times a ratio of products of balanced
+quantum integers. It never equals `1 + ℏ_q = 2 − q⁻¹` (`endpoint_ne_monomial_qdim_ratio`, with the
+concrete case ℚ, q = 1/2). The reason is that `2q − 1` has the root 1/2, while every `[n]_q` has only
+roots of unity as roots. So `log(1 + ℏ_q)` is not the log of a `U_q(sl₂)` quantum-dimension ratio.
+This closes the "mass in the ring, log at comparison" route to the endpoint. It does **not** exclude
+other objects (a series, a cut, a non-sl₂ character), and it does not exclude readings of the scale α/π.
+
+Comparison only (literature, never in a proof): the Das–Guralnik–Mathur–Low–Young pion EM splitting
+has the same shape, `(3α/4π)·M²·log(m_{a₁}²/m_ρ²)`, i.e. α/π times the log of a mass-squared ratio.
+With Weinberg's `m_{a₁}² = 2m_ρ²` that ratio is 2. The corpus endpoint `1 + ℏ_{q₀} ≈ 1.099` is not
+that ratio, and the corpus addend is not the Dashen shift (2026-11-27 audit). Recorded as a lead
+with no match. [Das et al., Phys. Rev. Lett. 18 (1967) 759.]
+
+### 7c. Status after the leads
+
+| premise | before | after |
+|---|---|---|
+| α_EM CS knot pair `T(2,9), T(3,5)` | selected | **derived** given genus 4 (all torus knots of that genus) |
+| α_EM index N = 9 | selected | Reading `N = 2g+1` with g = 4, open: why the 2-strand knot |
+| meson index N = 3 | selected | Reading `N = 2g+1` with g = 1 (trefoil = light-quark label), open: why g = 1 |
+| meson EM endpoint `1 + ℏ_q` | selected | selected; the quantum-dimension-ratio route is closed (scope a) |

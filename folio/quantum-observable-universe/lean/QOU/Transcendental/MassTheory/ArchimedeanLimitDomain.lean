@@ -26,7 +26,7 @@ Archimedean step: T2 `not_archimedeanLimit_of_lt_neg_one`
 
 namespace QOU.Archimedean
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-- **`ArchimedeanLimit x` is false for every `x < -1`.** -/
 theorem not_archimedeanLimit_of_lt_neg_one {x : ℝ} (hx : x < -1) :
