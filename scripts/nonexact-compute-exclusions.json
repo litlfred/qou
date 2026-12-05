@@ -72,6 +72,18 @@
   },
   "computations/probes/coulomb_lattice_strand_sum/lattice_strand_sum_probe.py": {
    "measured_inverse": "the one solve (d each pair needs vs AME) is already marked '# measured-inverse:' on its line, comparison only; target is a measured split"
+  },
+  "computations/probes/mu_p_positive_dressing_probe.py": {
+   "measured_inverse": "every solve inverts a measured mass (proton, muon) to a pin q, each marked '# measured-inverse:' on its line; comparison only, nothing derived or wired"
+  },
+  "computations/probes/q0_pin_structure_sensitivity_probe.py": {
+   "measured_inverse": "every solve inverts a measured ratio (proton, muon) to a pin q, each marked '# measured-inverse:' on its line; sensitivity diagnostic, nothing derived or wired"
+  },
+  "computations/probes/beta_isospin_step/score.py": {
+   "literal": "DNP_M typed 0.8364328794247058 differs from the producing witness (0.836432879424691707) by 1.4e-14; swapping it would move this probe's output, so it is kept until the owner decides which value governs"
+  },
+  "computations/probes/neutron_phase_space_factor_probe.py": {
+   "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
   }
  },
  "rust": {
