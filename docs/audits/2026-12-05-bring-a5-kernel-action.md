@@ -84,3 +84,42 @@ integral matrices with the paper's labelling of S₅. The paper's homology basis
 `period_check.py` is rewritten with exact integers, fractions and mpmath (no numpy, no float64). The
 earlier float64 lines flagged on PR 12094 are gone. Outputs `out.txt` and `out_sign1.txt` regenerated.
 Not read in full yet: Kostant 0208048, Alekseev–Meinrenken 0308135, Dąbrowski et al. 0411609.
+
+## Follow-up: the S₅-odd action (one parity bit?) — preregistration
+
+Conjecture from the generation thread: the Dirac swap k ↦ −k, the 2 ↔ 2′ swap and L ↦ −L are
+shadows of one Z/2. Written before running the odd-element code:
+
+- **Q1.** Under the geometric (sign-twisted, SIGN = 1) action an odd σ acts on the A₅-fixed classes
+  a ∈ (1/5)(1,−1,1,−1)·Z/5 by a ↦ −a, hence exchanges the two zeros ±2/5 and so the two kernels.
+- **Q2.** σ has det −1 on V, so it swaps the two rulings, and conjugation by σ is the outer
+  automorphism of A₅. Prediction: |tr A(σgσ⁻¹)| = |tr B(g)| for all g ∈ A₅, and σ exchanges the
+  classes 5A, 5B (tr² 0.382 ↔ 2.618 on the same-label factor).
+- **Q3.** If Q1 and Q2 hold, the three swaps are one bit: the quotient S₅/A₅. Q1 is then a statement
+  about Z/5 = ker, Q2 about 2I-irreps. It would NOT follow that k ↦ −k of the generation thread (a
+  label of a different object) is this bit; that needs that label identified with a in Z/5.
+- **Negative criteria.** (i) σ fixes a (action not −1); (ii) σ preserves the rulings (det +1);
+  (iii) |tr A(σgσ⁻¹)| = |tr A(g)| on order-5 elements (no 2↔2′ exchange).
+
+### Results (N = 7, 30 digits; `a5_kernel_action_out.txt` §8)
+
+| Prediction | Result |
+|---|---|
+| Q1: odd σ acts on the five A₅-fixed classes as a ↦ −a, swapping the zeros ±2/5 | **holds** (all five classes; σ(2/5,3/5,2/5,3/5) = (3/5,2/5,3/5,2/5)) |
+| σᵀ H σ = c H | c = 1, residual 3e-29, so σ preserves the tangent-cone quadric |
+| Q2: σ swaps rulings and conjugation exchanges the two icosahedral irreps | **holds**: \|tr A(σgσ⁻¹)\| = \|tr B(g)\| and \|tr B(σgσ⁻¹)\| = \|tr A(g)\| for all 60 g; the A-trace changes on 24 of 24 order-5 elements |
+| Negative criteria (i)–(iii) | none fired |
+
+Reading. One Z/2 = S₅/A₅ does all three things at the level of this curve: it sends L ↦ −L
+(exchanging the two kernels), it swaps the two rulings (det −1), and its conjugation on A₅ is the
+outer automorphism, which exchanges classes 5A and 5B and so the characters 2 and 2′ (the
+√5 ↦ −√5 Galois swap). That supports "shadows of one parity bit" for those three. Scope limits:
+
+- The class L ↦ −L here is the Z/5 flat-bundle label a. The generation thread's k ↦ −k is a label on
+  the Dirac side; this probe does not identify the two. If k is the Z/5 class, Q3 follows; if it is
+  something else, it does not. That identification is the open step.
+- That the odd element exchanges 2 and 2′ follows structurally from det −1 and the outer
+  automorphism, so Q2 is a consistency check of the computed factors more than an independent
+  surprise. The independent content is Q1 (the action on Z/5 is −1, not trivial) and c = 1.
+- Which odd element: all 60 act the same way on Z/5 and on the rulings; the choice of σ does not
+  matter, only its class in S₅/A₅.
