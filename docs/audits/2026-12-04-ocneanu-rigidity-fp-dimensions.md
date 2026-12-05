@@ -82,10 +82,25 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
   the 329 F-symbols lie in `ℚ(√3)`, and no vertex gauge `√3^n` makes them rational (an `𝔽₂`
   obstruction). The pentagon holds for all `5⁹` labels in Lean. `H³_DY = 0` for the full
   category is an exact `ℚ(√3)` computation (rank `299 = 329 − 30`), not yet a Lean certificate.
-- Still open: `k ≥ 5`
-  (the generator is level-generic; at `k = 5`, `k = 6` the values lie in `ℚ(√5)`, `ℚ(√2)`).
-  A uniform-in-`k` proof needs the Biedenharn–Elliott identity for the Racah sum, which is not
-  in Lean.
+- Levels `k ≥ 5` (round 5, computation, not Lean; owner's pick on the card, keep computations and
+  move on): `computations/probes/six-j-level-four/levelk.py` computes the full `SU(2)_k` F-symbols
+  exactly over `K = ℚ(2cos π/(k+2))` (cubic at `k = 5`, quartic at `k = 6`; an earlier draft of
+  this note said `ℚ(√5)`, `ℚ(√2)`, which was wrong). The pentagon holds at every admissible outer
+  configuration for `k = 4..10` (0 failures). `levelk_modp.py` certifies `H³_DY = 0`: ranks
+  mod a split prime are lower bounds, and `L·G = 0` caps `rank L + rank G` at the number of
+  entries, so equality forces `ker L = im G` over `K`.
+
+  | k | entries | rank L | vertices | rank G | H³_DY |
+  |---|---|---|---|---|---|
+  | 4 | 329 | 299 | 35 | 30 | 0 |
+  | 5 | 784 | 734 | 56 | 50 | 0 |
+  | 6 | 1680 | 1603 | 84 | 77 | 0 |
+  | 7 | 3312 | 3200 | 120 | 112 | 0 |
+  | 8 | 6105 | 5949 | 165 | 156 | 0 |
+
+  Pattern: `rank G = #vertices − (k + 1)` (one trivially acting scalar per simple). A
+  uniform-in-`k` proof still needs the Biedenharn–Elliott identity for the Racah sum, which is
+  not in Lean.
 - The PF theorem itself (uniqueness of the positive eigenvector) for general `k`.
 
 No axiom, core definition or master parameter changes. No production wiring.
