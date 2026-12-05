@@ -162,3 +162,44 @@ the corpus proves its facts for every extension of D by D but does not say which
 * Consequence for the generation label: the cyclic-Z3 unlabelled triple exists for exactly the
   40 classes with stabiliser A4 (0.6 % of the nonzero classes); picking one is a choice of 1 in 4
   orbits (split case), then labelling needs Z3 broken.
+
+## Addendum 5: is Pic⁰(Bring)[3] split? and which subgroups can fix a class (preregistered, run)
+
+**Literature.** `Pic⁰(C)[3] ≅ H₁(C; ℤ/3)` (standard: the `n`-torsion of a Jacobian is `H₁(C;ℤ/n)`,
+with the Weil pairing equal to the intersection form). Bring's curve is the unique genus-4 curve with
+`Aut = S₅`, and the regular map `{5,4}` with 30 vertices, 60 edges, 24 pentagons has orientation-
+preserving group `S₅` of signature `(2,4,5)` (Euler characteristic `30 − 60 + 24 = −6`). No published
+computation of `J(Bring)[3]` as an `F₃[S₅]`-module was found; arXiv is blocked here, so this is
+computed, not read.
+
+**Method** (`pic3_split_test.py`, exact mod 3): build the cellular chain complex of the map from a
+generating pair `(a, b)` of `S₅` with `a² = b⁴ = (ab)⁵ = 1`, take `H₁(C; F₃)` (dim 8, checked), with
+`S₅` acting by left multiplication on darts, and compute `dim Hom_{S₅}(D, M)` for
+`D = V_std(F₃) ⊗ sgn` (simple, absolutely irreducible).
+
+**Result.**
+* `dim Hom_{S₅}(D, M) = 2`, hence `M ≅ D ⊕ D`: **the extension is split** (D simple, `dim M = 8`).
+  The sign twist is confirmed (Hom is nonzero with `D = std ⊗ sgn`).
+* `dim M^{A4} = 2` (8 nonzero classes), matching the corpus docstring.
+* Consequence: the multiplicity-space symmetry `GL₂(F₃)` is a symmetry of the module. The Weil
+  pairing is (symmetric form on D) ⊗ (alternating form on `F₃²`), so the pairing-preserving module
+  automorphisms are `SL₂(F₃)`, which is transitive on the 8 nonzero vectors of an A4-fixed plane.
+  So the 4 S5-orbits of A4-stabilised classes (Addendum 4) are **one orbit under module
+  automorphisms preserving the pairing**. These are not automorphisms of the curve (`Aut = S₅`), so
+  whether the 4 orbits give equivalent covers is not settled by this.
+
+**Which subgroups fix a nonzero class** (`pic3_subgroup_fixed.py`, same module; reproduces the
+corpus docstring exactly: C5, A5, S5, S4, S3×S2 fix none; A4, `(S3×S2)∩A5`, C6 fix 8; C3 fixes 80):
+
+| subgroup | fixed nonzero classes |
+|---|---|
+| C5, D5, F20, A5, S5, S4, S3×S2 | 0 |
+| plain S3 on {0,1,2}, V4 `{(01),(23)}` | 0 |
+| A4, `(S3×S2)∩A5`, C6, C4, normal V4, C2 `(01)` | 8 |
+| C3, C2 `(01)(23)` | 80 |
+
+**Forcing candidates.** The pentad's group (Z5, D5, F20) fixes no class, so the pentad cannot
+select an L. The plain S3 on three points (the natural image of a B₃ word) fixes none, so an
+electron word through `B₃ → S₃ ⊂ S₅` cannot select one in that embedding; the twisted
+`(S₃×S₂)∩A₅` does fix 8. So the only structures that can pick an L are A4, `S3tw`, C6 or smaller
+cyclic groups, and the corpus has no argument that selects one of them. Open; nothing is forced.
