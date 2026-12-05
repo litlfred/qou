@@ -46,7 +46,7 @@ import MathlibExt.TauRhoHodgeLiftInterface
 namespace QOU.Archimedean.LiftFromReality
 
 open Matrix
-open QOU.Archimedean.TauRhoHodgeLiftInterface
+open TauRhoHodgeLiftInterface
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 

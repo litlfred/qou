@@ -73,8 +73,16 @@ CONSTANTS
 from __future__ import annotations
 
 import os
-from typing import Any
+from typing import Any, Union
 from mpmath import mp, mpf
+
+#: Type alias for annotations: an mpmath arbitrary-precision real.
+#: ``Mpf`` is ``mpmath.mpf`` itself, so ``isinstance(x, Mpf)`` works too.
+Mpf = mpf
+
+#: Anything ``mpmath.mpf(...)`` accepts exactly: an ``mpf``, an ``int``, or a
+#: decimal string. ``float`` is left out on purpose (it carries ~16 digits).
+MpfLike = Union[mpf, int, str]
 
 # ── Defaults ────────────────────────────────────────────────────
 # Bumped 2026-05-31 (PR #1595): 50→60 output, 65→70 compute. See
@@ -119,6 +127,16 @@ def set_compute_dps(dps: int | None = None) -> int:
 
     Returns the actual value of ``mp.mp.dps`` after the set.
     Idempotent.
+
+    Parameters
+    ----------
+    dps : int, optional
+        Decimal digits of working precision; ``COMPUTE_DPS`` when omitted.
+
+    Returns
+    -------
+    int
+        ``mp.mp.dps`` after the call.
     """
     if dps is None:
         dps = COMPUTE_DPS
@@ -185,6 +203,20 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
       Python repr (no spurious mpf-promotion noise on a 0.1-style
       float).  Use ``str(...)`` directly for non-numeric witness
       fields; ``fmt`` tolerates them only as a safety net.
+
+    Parameters
+    ----------
+    value : Any
+        The value to serialise; ``mpf`` and ``mpc`` take the numeric path.
+    dps : int, optional
+        Significant digits; ``OUTPUT_DPS`` when omitted.
+    strip_zeros : bool, optional
+        Drop trailing zeros. Off by default for byte-stable witnesses.
+
+    Returns
+    -------
+    str
+        The decimal string.
     """
     if dps is None:
         dps = OUTPUT_DPS
@@ -295,3 +327,37 @@ def f_1_witness(): return -(mpf('7') / mpf('6')) * mpsqrt(3)
 def f_2_witness(): return -(mpf('5407') / mpf('72')) + (mpf('1') / mpf('3')) * mpsqrt(3)
 def f_4_witness(): return -(mpf('2774900693') / mpf('120960')) - (mpf('2461') / mpf('108')) * mpsqrt(3)
 def f_5_witness(): return (mpf('8572817') / mpf('9720')) + (mpf('11795319232141') / mpf('97977600')) * mpsqrt(3)
+
+
+# The public API of this module: what `from qou_substrate.precision import *`
+# exports and what the API pages document. Names that start with an
+# underscore are private. tests/test_public_api.py checks this list.
+__all__ = [
+    "Mpf",
+    "MpfLike",
+    "PRECISION_GUARD_DEFAULT",
+    "OUTPUT_DPS_DEFAULT",
+    "COMPUTE_DPS_DEFAULT",
+    "COMPUTE_DPS",
+    "OUTPUT_DPS",
+    "PRECISION_GUARD",
+    "set_compute_dps",
+    "str_at_true_precision",
+    "fmt",
+    "NONFINITE_MARKERS",
+    "json_safe_float",
+    "mpsin",
+    "mpcos",
+    "mpsqrt",
+    "mpexp",
+    "mpasin",
+    "mpacos",
+    "mpatan2",
+    "mppi",
+    "QOU_OPM1",
+    "f_3_witness",
+    "f_1_witness",
+    "f_2_witness",
+    "f_4_witness",
+    "f_5_witness",
+]

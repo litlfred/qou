@@ -132,8 +132,9 @@ if __name__ == "__main__":
     checks = {"B1_free_nonzero": f"{sum(b1)}/{len(b1)}",
               "B2_sup_le_2m": f"{sum(r['B2'] for r in rows)}/{len(rows)}",
               "B3_R_q1_eq_m": f"{sum(r['B3'] for r in rows)}/{len(rows)}",
-              "max_sup_over_m": max(float(r["sup_over_m"]) for r in rows),
-              "min_inf_over_m": min(float(r["inf_over_m"]) for r in rows)}
+              # the per-row strings, compared exactly (no float round trip)
+              "max_sup_over_m": max((r["sup_over_m"] for r in rows), key=Fraction),
+              "min_inf_over_m": min((r["inf_over_m"] for r in rows), key=Fraction)}
     print(checks)
     for r in rows:
         if not (r["B2"] and r["B3"]):

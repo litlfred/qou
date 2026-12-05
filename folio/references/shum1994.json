@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shum1994",
+  "type": "article-journal",
+  "title": "Tortile tensor categories",
+  "author": [
+    {
+      "family": "Shum",
+      "given": "Mei Chee"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "volume": "93",
+  "issue": "1",
+  "page": "57-110",
+  "note": "Cited by docs/audits/2026-12-04-strand-tracking-and-braided-laws-literature.md (issue #11236). Framed tangles form the free tortile (ribbon) category on one object (Shum's theorem; survey row B5). Volume and pages from the standard citation (nLab 'Shum's theorem'); DOI not verified.",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  }
+}

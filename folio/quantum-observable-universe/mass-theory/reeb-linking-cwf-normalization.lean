@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Ring.Units
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Real.Sqrt
+import Mathlib.RingTheory.Real.Irrational
 
 /-!
 # QOU.MassTheory.ReebLinkingCWF
@@ -65,6 +67,41 @@ theorem amplitude_bond_criticality {K : Type*} [CommRing K] [ReebLinkingCWF K]
     rw [← mul_pow, Units.mul_inv, one_pow]
   linear_combination (t : K) ^ 2 * h
     - (ReebLinkingCWF.amplitude (↑t⁻¹ : K) ^ 2 - 1) * hinv
+
+/-! ### Audit witnesses (conjecture audit M2, 2026-11-28)
+
+The class field is a pure normalisation equation, so whether the class is
+inhabited depends only on the base ring, not on any physics:
+
+* over `ℝ` it is inhabited by `ℓ(z) = z / √(1 + z²)`
+  (`reebLinkingCWF_real`), so the class alone carries no physical content;
+* over `ℚ` it is empty, because at `z = 1` it would need `ℓ(1)² = 1/2`,
+  that is a rational square root of 2 (`not_nonempty_reebLinkingCWF_rat`).
+
+These are stated as `theorem`s, not instances, so nothing downstream picks
+them up silently. -/
+
+/-- Over the reals the CWF normalisation is met by `ℓ(z) = z / √(1+z²)`. -/
+theorem reebLinkingCWF_real : Nonempty (ReebLinkingCWF ℝ) := by
+  refine ⟨⟨fun z => z / Real.sqrt (1 + z ^ 2), fun z => ?_⟩⟩
+  have hpos : 0 < 1 + z ^ 2 := by positivity
+  have hs : Real.sqrt (1 + z ^ 2) ^ 2 = 1 + z ^ 2 := Real.sq_sqrt hpos.le
+  rw [div_pow, hs]
+  field_simp
+
+/-- Over the rationals the CWF normalisation has no solution: at `z = 1`
+it would force `(2ℓ(1))² = 2` with `2ℓ(1) ∈ ℚ`, contradicting the
+irrationality of `√2`. -/
+theorem not_nonempty_reebLinkingCWF_rat : ¬ Nonempty (ReebLinkingCWF ℚ) := by
+  rintro ⟨inst⟩
+  have h := inst.amplitude_normalized 1
+  set a := inst.amplitude 1
+  have hb : (2 * a) ^ 2 = 2 := by linear_combination 2 * h
+  have hbR : ((2 * a : ℚ) : ℝ) ^ 2 = 2 := by exact_mod_cast hb
+  have habs : Real.sqrt 2 = |((2 * a : ℚ) : ℝ)| := by
+    rw [← hbR, Real.sqrt_sq_eq_abs]
+  apply irrational_sqrt_two.ne_rat |2 * a|
+  rw [habs]; push_cast; rfl
 
 end MassTheory
 end QOU

@@ -1,0 +1,1 @@
+$\lambda_1x_1 + \lambda_2x_2 = (\lambda_1 + \lambda_2c_2/c_1)x_1 - S$ with $S = \lambda_2(c_2/c_1)x_1 - \lambda_2x_2$: the coefficient is $\lambda_1 + \lambda_2c_2/c_1$, not $\lambda_1 - \lambda_2c_2/c_1$ as printed.

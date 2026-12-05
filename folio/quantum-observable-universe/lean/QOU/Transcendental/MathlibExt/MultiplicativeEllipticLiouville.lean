@@ -3,7 +3,7 @@ import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
-import MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
 /-!
 # Multiplicative Elliptic Liouville and Theta-Multiplier Rigidity on `ℂ*`
@@ -44,10 +44,10 @@ using zero modular-form or additive lattice machinery:
 set_option autoImplicit false
 
 open Filter Topology Complex Metric
-open QOU.Mathlib.ArgumentPrincipleAnnulus
-open QOU.Mathlib.EllipticAnnulusWinding
+open ArgumentPrincipleAnnulus
+open EllipticAnnulusWinding
 
-namespace QOU.Mathlib.MultiplicativeEllipticLiouville
+namespace MultiplicativeEllipticLiouville
 
 /-- Multiplicative `p`-periodicity on `ℂ \ {0}` propagates to all integer powers `p ^ k`. -/
 theorem mul_periodic_zpow {f : ℂ → ℂ} {p : ℂ} (hp : p ≠ 0)
@@ -648,4 +648,4 @@ theorem eq_const_mul_of_same_theta_multiplier_puncturedBall
       simpa [hQdef, if_neg hΘz] using this
     exact (div_eq_iff hΘz).mp hQz
 
-end QOU.Mathlib.MultiplicativeEllipticLiouville
+end MultiplicativeEllipticLiouville

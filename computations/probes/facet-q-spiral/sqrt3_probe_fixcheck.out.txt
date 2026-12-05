@@ -1,0 +1,21 @@
+q-barycentre  q=0.2    corrected min 0.01606438657805       original-labelling min -0.915670034948849     corrected nonpositive: none
+q-barycentre  q=0.5    corrected min 0.133630620956212      original-labelling min -0.200445931434318     corrected nonpositive: none
+q-barycentre  q=1      corrected min 0.577350269189626      original-labelling min 0.577350269189626      corrected nonpositive: none
+q-barycentre  q=1.1    corrected min 0.476427668733901      original-labelling min 0.445221656431831      corrected nonpositive: none
+q-barycentre  q=1.618  corrected min 0.212341830573945      original-labelling min 2.11246146728184e-5    corrected nonpositive: none
+q-barycentre  q=2      corrected min 0.133630620956212      original-labelling min -0.200445931434318     corrected nonpositive: none
+q-barycentre  q=4      corrected min 0.027277236279499      original-labelling min -0.750123997686224     corrected nonpositive: none
+q-barycentre  q=10     corrected min 0.00300150112593832    original-labelling min -1.46923480114681      corrected nonpositive: none
+q-barycentre  q=100    corrected min 9.94987934600712e-6    original-labelling min -4.97393971012928      corrected nonpositive: none
+centroid      q=0.2    corrected min -0.348061709191083     original-labelling min -0.348061709191083     corrected nonpositive: {"('P', (0, 1, 2), (0, 1, 3))": '-0.34806171', "('v', 0, (0, 2, 3))": '-0.34806171', "('v', 2, (0, 1, 2))": '-0.34806171', "('v', 1, (1, 2, 3))": '-0.34806171', "('v', 3, (0, 1, 3))": '-0.34806171', "('P', (0, 2, 3), (1, 2, 3))": '-0.34806171'}
+centroid      q=0.5    corrected min 0.17817416127495       original-labelling min 0.17817416127495       corrected nonpositive: none
+centroid      q=1      corrected min 0.577350269189626      original-labelling min 0.577350269189626      corrected nonpositive: none
+centroid      q=1.1    corrected min 0.522323534155267      original-labelling min 0.522323534155267      corrected nonpositive: none
+centroid      q=1.618  corrected min 0.29982998919411       original-labelling min 0.29982998919411       corrected nonpositive: none
+centroid      q=2      corrected min 0.17817416127495       original-labelling min 0.17817416127495       corrected nonpositive: none
+centroid      q=4      corrected min -0.218217890235992     original-labelling min -0.218217890235992     corrected nonpositive: {"('v', 0, (0, 1, 3))": '-0.21821789', "('v', 1, (0, 1, 2))": '-0.21821789', "('P', (0, 1, 2), (0, 2, 3))": '-0.21821789', "('v', 2, (1, 2, 3))": '-0.21821789', "('v', 3, (0, 2, 3))": '-0.21821789', "('P', (0, 1, 3), (1, 2, 3))": '-0.21821789'}
+centroid      q=10     corrected min -0.780390292743963     original-labelling min -0.780390292743963     corrected nonpositive: {"('v', 0, (0, 1, 3))": '-0.78039029', "('v', 1, (0, 1, 2))": '-0.78039029', "('P', (0, 1, 2), (0, 2, 3))": '-0.78039029', "('v', 2, (1, 2, 3))": '-0.78039029', "('v', 3, (0, 2, 3))": '-0.78039029', "('P', (0, 1, 3), (1, 2, 3))": '-0.78039029'}
+centroid      q=100    corrected min -3.24963059440592      original-labelling min -3.24963059440592      corrected nonpositive: {"('v', 0, (0, 1, 3))": '-3.2496306', "('v', 1, (0, 1, 2))": '-3.2496306', "('P', (0, 1, 2), (0, 2, 3))": '-3.2496306', "('v', 2, (1, 2, 3))": '-3.2496306', "('v', 3, (0, 2, 3))": '-3.2496306', "('P', (0, 1, 3), (1, 2, 3))": '-3.2496306'}
+=== centroid threshold with the corrected labelling
+  sign change in (2,4) at q = 2.732050807568877293527446341505872366943; findpoly [1, -2, -2]
+  sign change in (0.2,0.5) at q = 0.3660254037844386467637231707529361834714; findpoly [-2, -2, 1]

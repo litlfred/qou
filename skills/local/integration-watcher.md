@@ -11,6 +11,8 @@ description: >
   flake handling — that every concrete watcher inherits. Children
   fill nine domain-specific slots; everything else is shared here.
 allowed-tools: Read Edit Write Bash Grep Glob Agent Monitor Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # integration-watcher (abstract parent)

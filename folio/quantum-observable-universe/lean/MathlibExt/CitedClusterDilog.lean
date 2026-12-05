@@ -56,46 +56,81 @@ open Finset
 
 /-! ## Goncharov–Kenyon Thm. 4.7: the spider-move mutation -/
 
-/-- GK eq. (39): `W′ = W⁻¹`, `W′ᵢ = Wᵢ(1+W)` (`i = 1, 3`), `W′ⱼ = Wⱼ(1+W⁻¹)⁻¹` (`j = 2, 4`).
+/-- GK eq. (39): `W′ = W⁻¹`, `W′ᵢ = Wᵢ(1+W)` (`i = 1, 3`), `W′ⱼ = Wⱼ(1+W⁻¹)⁻¹` (`j = 2, 4`),
+over a commutative ring with `W` a unit (`(1+W⁻¹)⁻¹` is `Ring.inverse`).
 Ref: [goncharov-kenyon2013] Theorem 4.7, eq. (39). Cited result: arxiv-1107.5588v2#theorem:4.7 -/
-def spider {K : Type*} [Field K] (W W₁ W₂ W₃ W₄ : K) : K × K × K × K × K :=
-  (W⁻¹, W₁ * (1 + W), W₂ * (1 + W⁻¹)⁻¹, W₃ * (1 + W), W₄ * (1 + W⁻¹)⁻¹)
+noncomputable def spider {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄ : K) :
+    K × K × K × K × K :=
+  (((W⁻¹ : Kˣ) : K), W₁ * (1 + W), W₂ * Ring.inverse (1 + ((W⁻¹ : Kˣ) : K)), W₃ * (1 + W),
+    W₄ * Ring.inverse (1 + ((W⁻¹ : Kˣ) : K)))
 
-/-- **GK Thm. 4.7: the spider mutation preserves the product of the face weights.**
+/-- **GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit
+`W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`).
 Cited result: arxiv-1107.5588v2#theorem:4.7 -/
-theorem spider_prod {K : Type*} [Field K] (W W₁ W₂ W₃ W₄ : K) (hW : W ≠ 0) (h1 : 1 + W ≠ 0) :
+theorem spider_prod {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄ : K)
+    (h1 : IsUnit (1 + (W : K))) :
     let w := spider W W₁ W₂ W₃ W₄
     w.1 * w.2.1 * w.2.2.1 * w.2.2.2.1 * w.2.2.2.2 = W * W₁ * W₂ * W₃ * W₄ := by
   simp only [spider]
-  have hW1 : 1 + W⁻¹ = (W + 1) / W := by field_simp
-  have h1' : W + 1 ≠ 0 := by rwa [add_comm]
-  rw [hW1]
-  field_simp
-  ring
+  have hw : (W : K) * ((W⁻¹ : Kˣ) : K) = 1 := W.mul_inv
+  have hsplit : 1 + ((W⁻¹ : Kˣ) : K) = ((W⁻¹ : Kˣ) : K) * (1 + (W : K)) := by
+    linear_combination -hw
+  have hinv : Ring.inverse (1 + ((W⁻¹ : Kˣ) : K)) = Ring.inverse (1 + (W : K)) * (W : K) := by
+    rw [hsplit, Ring.mul_inverse_rev, Ring.inverse_unit, inv_inv]
+  have e1 := Ring.mul_inverse_cancel _ h1
+  rw [hinv]
+  linear_combination (((W⁻¹ : Kˣ) : K) * (W : K) ^ 2 * (W₁ * W₂ * W₃ * W₄) *
+      ((1 + (W : K)) * Ring.inverse (1 + (W : K)) + 1)) * e1 + ((W : K) * (W₁ * W₂ * W₃ * W₄)) * hw
 
 /-! ## Fock–Goncharov Lemma 3.9, classical `A₂`: period five -/
 
 /-- **FG Lemma 3.9 (classical `A₂`, `b = c = 1`, `h = 3`): the recursion
-`x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from `x₁, x₂`:
-`x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`.
-Cited result: arxiv-math-0311245v7#lemma:3.9 -/
-theorem a2_period_five {K : Type*} [Field K] (x₁ x₂ : K) (h₁ : x₁ ≠ 0) (h₂ : x₂ ≠ 0)
-    (h₁₂ : 1 + x₁ + x₂ ≠ 0) (h₁' : 1 + x₁ ≠ 0) (h₂' : 1 + x₂ ≠ 0) :
-    let x₃ := (1 + x₂) / x₁
-    let x₄ := (1 + x₃) / x₂
-    let x₅ := (1 + x₄) / x₃
-    let x₆ := (1 + x₅) / x₄
-    let x₇ := (1 + x₆) / x₅
+`x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from units `x₁, x₂`:
+`x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`, when
+`1 + x₁`, `1 + x₂`, `1 + x₁ + x₂` are units (over a field: non-zero). Division is
+`Ring.inverse`. Cited result: arxiv-math-0311245v7#lemma:3.9 -/
+theorem a2_period_five {K : Type*} [CommRing K] (x₁ x₂ : Kˣ)
+    (h₁₂ : IsUnit (1 + (x₁ : K) + x₂)) (h₁' : IsUnit (1 + (x₁ : K)))
+    (h₂' : IsUnit (1 + (x₂ : K))) :
+    let x₃ := (1 + (x₂ : K)) * Ring.inverse (x₁ : K)
+    let x₄ := (1 + x₃) * Ring.inverse (x₂ : K)
+    let x₅ := (1 + x₄) * Ring.inverse x₃
+    let x₆ := (1 + x₅) * Ring.inverse x₄
+    let x₇ := (1 + x₆) * Ring.inverse x₅
     x₆ = x₁ ∧ x₇ = x₂ := by
   intro x₃ x₄ x₅ x₆ x₇
-  have e₄ : x₄ = (1 + x₁ + x₂) / (x₁ * x₂) := by
-    simp only [x₄, x₃]; field_simp; ring
-  have e₅ : x₅ = (1 + x₁) / x₂ := by
-    simp only [x₅, e₄, x₃]; field_simp; ring
+  have i₁ : Ring.inverse (x₁ : K) = ((x₁⁻¹ : Kˣ) : K) := Ring.inverse_unit x₁
+  have i₂ : Ring.inverse (x₂ : K) = ((x₂⁻¹ : Kˣ) : K) := Ring.inverse_unit x₂
+  have a₁ : (x₁ : K) * ((x₁⁻¹ : Kˣ) : K) = 1 := x₁.mul_inv
+  have a₂ : (x₂ : K) * ((x₂⁻¹ : Kˣ) : K) = 1 := x₂.mul_inv
+  have b₁ := Ring.mul_inverse_cancel _ h₁'
+  have b₂ := Ring.mul_inverse_cancel _ h₂'
+  have b₁₂ := Ring.mul_inverse_cancel _ h₁₂
+  have e₃ : x₃ = (1 + (x₂ : K)) * ((x₁⁻¹ : Kˣ) : K) := by simp only [x₃, i₁]
+  have e₄ : x₄ = (1 + (x₁ : K) + x₂) * (((x₁⁻¹ : Kˣ) : K) * ((x₂⁻¹ : Kˣ) : K)) := by
+    simp only [x₄, e₃, i₂]; linear_combination (-((x₂⁻¹ : Kˣ) : K)) * a₁
+  have j₃ : Ring.inverse x₃ = (x₁ : K) * Ring.inverse (1 + (x₂ : K)) := by
+    rw [e₃, Ring.mul_inverse_rev, Ring.inverse_unit, inv_inv]
+  have j₄ : Ring.inverse x₄ = (x₁ : K) * (x₂ : K) * Ring.inverse (1 + (x₁ : K) + x₂) := by
+    rw [e₄, Ring.mul_inverse_rev, ← Units.val_mul, Ring.inverse_unit, mul_inv_rev, inv_inv,
+      inv_inv, Units.val_mul]; ring
+  have e₅ : x₅ = (1 + (x₁ : K)) * ((x₂⁻¹ : Kˣ) : K) := by
+    simp only [x₅, e₄, j₃]
+    set ia := ((x₁⁻¹ : Kˣ) : K)
+    set ib := ((x₂⁻¹ : Kˣ) : K)
+    set ic := Ring.inverse (1 + (x₂ : K))
+    linear_combination (ib * (x₁ : K) + ib - ic * x₁) * a₁
+      + (-ia * x₁ * (ib * ic * x₁ * x₂ + ib * ic * x₁ + ib * ic * x₂ + ib * ic - ib * x₁ - ib
+        + ic * x₁)) * a₂ + (ia * ib ^ 2 * x₁ * x₂ * (x₁ + 1)) * b₂
+  have j₅ : Ring.inverse x₅ = (x₂ : K) * Ring.inverse (1 + (x₁ : K)) := by
+    rw [e₅, Ring.mul_inverse_rev, Ring.inverse_unit, inv_inv]
   have e₆ : x₆ = x₁ := by
-    simp only [x₆, e₅, e₄]; field_simp; ring
+    simp only [x₆, e₅, j₄]
+    linear_combination (-(x₁ : K) * (Ring.inverse (1 + (x₁ : K) + x₂) * x₂ - 1)) * a₂
+      + (((x₂⁻¹ : Kˣ) : K) * x₁ * x₂) * b₁₂
   refine ⟨e₆, ?_⟩
-  simp only [x₇, e₆, e₅]; field_simp
+  simp only [x₇, e₆, j₅]
+  linear_combination (x₂ : K) * b₁
 
 /-! ## Fock–Goncharov (52), finite form -/
 

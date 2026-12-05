@@ -220,6 +220,7 @@ theorem fieldMinus_fieldPlus_zeta_pow_betaDelta_pow (r n : ℕ) :
     simp only [add_mul, smul_mul_assoc, smul_add, smul_smul]
     have hr := jk_inv_mul_pow q r
     have hk := jk_inv_mul_pow q k
+    simp only [Units.val_inv_eq_inv_val] at hr hk
     match_scalars <;> simp only [← hr, ← hk] <;> field_simp <;> ring
 
 theorem fieldMinus_fieldPlus_ev_betaDelta_pow (r : ℕ) (P : K[X]) :

@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gaeta-morando2002",
+  "type": "article",
+  "title": "Michel theory of symmetry breaking and gauge theories",
+  "author": [
+    {
+      "family": "Gaeta",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Morando",
+      "given": "Paola"
+    }
+  ],
+  "container-title": "arXiv",
+  "number": "math-ph/0207002",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math-ph/0207002"
+}

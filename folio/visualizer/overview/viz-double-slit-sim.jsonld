@@ -11,19 +11,15 @@
   ],
   "label": "sim:viz-double-slit",
   "kind": "simulator",
-  "title": "QOU Double-Slit Interferometry Visualizer (Rust/WASM)",
+  "title": "Double slit on a finite-ring mesh (Rust/WASM)",
   "uses": [
-    "papers/visualizer/blocks/def-viz-double-slit"
-  ],
-  "cites": [
-    "references/bach2013",
-    "references/feynman1965"
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
   ],
   "tags": [
     "visualizer",
     "double-slit",
-    "q-deformation",
-    "huygens",
+    "finite-ring",
+    "quantum-pressure",
     "simulation"
   ],
   "text": "viz-double-slit-sim.md",

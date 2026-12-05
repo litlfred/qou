@@ -2,6 +2,8 @@
 name: ask-owner-before-changing
 description: "Owner directive 2026-09-07 that overrides every standing excise, sweep, drain or migrate authorisation: ask before changing content, except for the two narrow exemptions (precision increases and corpus-derived fixes)."
 roles: [collaborator]
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Ask the owner before changing things

@@ -1,5 +1,5 @@
 import QOU.Transcendental.QCalculus.PhiBProdProductConvergence
-import QCalculus.FaddeevPhiStripGrowth
+import QOU.Transcendental.QCalculus.FaddeevPhiStripGrowth
 import QOU.Transcendental.MathlibExt.MeromorphicPuncturedBoundedReal
 import Mathlib.Analysis.Meromorphic.NormalForm
 import Mathlib.Analysis.Analytic.Constructions
@@ -35,7 +35,7 @@ Sorry-free.
 open Complex Filter Topology Set
 open QOU.MathlibExt.PhiBProd
 open QOU.QBeta.PhiBProdProductConvergence
-open QOU.QBeta.MeromorphicPuncturedBounded
+open MeromorphicPuncturedBounded
 
 namespace QOU.QBeta.PhiBProdHrRatio
 

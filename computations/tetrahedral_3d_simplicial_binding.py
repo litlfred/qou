@@ -28,8 +28,13 @@ from functools import lru_cache
 import mpmath as mp
 
 
-def _hahn_exton_raw(nu: mp.mpf, x: mp.mpf, q_sq: mp.mpf) -> mp.mpf:
-    """Evaluate J_nu(x; Q) via the exact Hahn-Exton q-Bessel series in active workdps."""
+def _hahn_exton_raw(
+    nu: mp.mpf, x: mp.mpf, q_sq: mp.mpf, prefactor: mp.mpf | None = None
+) -> mp.mpf:
+    """Evaluate J_nu(x; Q) via the exact Hahn-Exton q-Bessel series in active workdps.
+
+    `prefactor`, when given, is (Q^{nu+1}; Q)_inf / (Q; Q)_inf, which does not depend on x;
+    see `_qp_ratio`. When None it is computed here (the reference path)."""
     one = mp.mpf(1)
     two = mp.mpf(2)
     a = q_sq ** (nu + one)
@@ -46,7 +51,30 @@ def _hahn_exton_raw(nu: mp.mpf, x: mp.mpf, q_sq: mp.mpf) -> mp.mpf:
             s += t_next
             break
         t = t_next
-    return (x**nu) * mp.qp(a, q_sq) / mp.qp(q_sq, q_sq) * s
+    if prefactor is None:
+        prefactor = mp.qp(a, q_sq) / mp.qp(q_sq, q_sq)
+    return (x**nu) * prefactor * s
+
+
+_QP_RATIO_CACHE: dict[tuple[str, str], tuple[int, mp.mpf]] = {}
+
+
+def _qp_ratio(nu: mp.mpf, step_str: str) -> mp.mpf:
+    """(Q^{nu+1}; Q)_inf / (Q; Q)_inf at Q = (1/step)^2, cached per (nu, step).
+
+    It is the same number for every lattice point k, so it is computed once at the highest
+    working precision requested so far and rounded to the active precision on reuse.
+    Rounding a more precise value only removes error, so the result agrees with a fresh
+    evaluation to the active precision."""
+    key = (mp.nstr(nu, 30), step_str)
+    hit = _QP_RATIO_CACHE.get(key)
+    if hit is None or hit[0] < mp.mp.dps:
+        p = mp.mpf(1) / mp.mpf(step_str)
+        q_sq = p * p
+        val = mp.qp(q_sq ** (nu + 1), q_sq) / mp.qp(q_sq, q_sq)
+        hit = (mp.mp.dps, val)
+        _QP_RATIO_CACHE[key] = hit
+    return +hit[1]
 
 
 def hahn_exton_on_lattice(nu: mp.mpf, k: int, step_str: str) -> mp.mpf:
@@ -55,7 +83,9 @@ def hahn_exton_on_lattice(nu: mp.mpf, k: int, step_str: str) -> mp.mpf:
     extra = int(mp.ceil(mp.mpf(k * k) * mp.log10(mp.mpf(step_str)))) + 20 if k < 0 else 20
     with mp.workdps(mp.mp.dps + extra):
         p = one / mp.mpf(step_str)
-        return +_hahn_exton_raw(mp.mpf(nu), p**k, p * p)
+        return +_hahn_exton_raw(
+            mp.mpf(nu), p**k, p * p, prefactor=_qp_ratio(mp.mpf(nu), step_str)
+        )
 
 
 def concentric_shell_shape_factor(radii: list[mp.mpf], weights: list[mp.mpf]) -> mp.mpf:
@@ -288,15 +318,28 @@ def solve_form_b_alpha(q: mp.mpf) -> mp.mpf:
     return a_val
 
 
-def build_fcc_shell_ordering(max_a: int = 430) -> list[tuple[int, int, int]]:
-    """Deterministic FCC `{x + y + z even}` shell ordering around `(1/2, 1/2, 1/2)`."""
+def build_fcc_shell_ordering(max_a: int = 430, layers: bool = True) -> list[tuple[int, int, int]]:
+    """Deterministic FCC `{x + y + z even}` shell ordering around the tetrahedral hole `(1/2, 1/2, 1/2)`.
+
+    Production (owner, 2026-12-04, "change production to fold by layers"): sites are
+    grouped into tetrahedral LAYERS, the taxicab shells |2x-1| + |2y-1| + |2z-1| = 3, 5,
+    7, ... about the hole. Their cumulative sizes are 4, 16, 40, 80, 140, 224, the
+    oscillator closures (Cook's FCC model). Within a layer, partial layers fill compactly:
+    nearest the hole first, then most contacts (F1; owner card 2026-12-04, "Switch to F1").
+    `layers=False` gives the previous radial ordering (Euclidean shells about
+    the hole, closures 4, 16, 28, 44, 68, 80, ...), kept for comparison.
+    Audit: docs/audits/2026-12-04-tetra-fold-magic-shell.md.
+    """
     cands: list[tuple[int, int, int, int]] = []
     rad = 9
     for x in range(-rad, rad + 2):
         for y in range(-rad, rad + 2):
             for z in range(-rad, rad + 2):
                 if (x + y + z) % 2 == 0:
-                    d2_4 = (2 * x - 1) ** 2 + (2 * y - 1) ** 2 + (2 * z - 1) ** 2
+                    if layers:
+                        d2_4 = abs(2 * x - 1) + abs(2 * y - 1) + abs(2 * z - 1)
+                    else:
+                        d2_4 = (2 * x - 1) ** 2 + (2 * y - 1) ** 2 + (2 * z - 1) ** 2
                     cands.append((d2_4, x, y, z))
     shells: dict[int, list[tuple[int, int, int]]] = {}
     for d2_4, x, y, z in cands:
@@ -316,13 +359,23 @@ def build_fcc_shell_ordering(max_a: int = 430) -> list[tuple[int, int, int]]:
     for d2_4 in sorted(shells.keys()):
         rem = shells[d2_4][:]
         while rem and len(ordered) < max_a:
-            rem.sort(
-                key=lambda pt: (
-                    -nn_to_core(pt),
-                    abs(pt[0]) + abs(pt[1]) + abs(pt[2]),
-                    pt,
+            if layers:
+                # compact partial layers: nearest the hole first, then most contacts (F1)
+                rem.sort(
+                    key=lambda pt: (
+                        (2 * pt[0] - 1) ** 2 + (2 * pt[1] - 1) ** 2 + (2 * pt[2] - 1) ** 2,
+                        -nn_to_core(pt),
+                        pt,
+                    )
                 )
-            )
+            else:
+                rem.sort(
+                    key=lambda pt: (
+                        -nn_to_core(pt),
+                        abs(pt[0]) + abs(pt[1]) + abs(pt[2]),
+                        pt,
+                    )
+                )
             best = rem.pop(0)
             ordered.append(best)
             placed.add(best)
@@ -366,13 +419,30 @@ def precompute_complex_for_a(
                 tetrahedra.append((i, j, k, m))
 
     cap_v = [min(one, three / mp.mpf(max(1, deg[i]))) for i in range(a_val)]
-    edge_caps = [(u, v, mp.sqrt(cap_v[u] * cap_v[v])) for u, v in edges]
+    # A cap depends on its vertices' degrees only, so each product-and-root is evaluated once
+    # per ordered degree tuple (same operands in the same order, so the same rounded value)
+    # instead of once per simplex: ~600k mpf powers per mass-table run become a few hundred.
+    eff = [max(3, deg[i]) for i in range(a_val)]
+    memo: dict[tuple, mp.mpf] = {}
+
+    def _root(key: tuple, idxs: tuple, expo: mp.mpf | None) -> mp.mpf:
+        val = memo.get(key)
+        if val is None:
+            prod = cap_v[idxs[0]]
+            for ix in idxs[1:]:
+                prod = prod * cap_v[ix]
+            val = mp.sqrt(prod) if expo is None else prod ** expo
+            memo[key] = val
+        return val
+
+    third, quarter = one / three, one / four
+    edge_caps = [(u, v, _root((2, eff[u], eff[v]), (u, v), None)) for u, v in edges]
     tri_caps = [
-        (i, j, k, (cap_v[i] * cap_v[j] * cap_v[k]) ** (one / three))
+        (i, j, k, _root((3, eff[i], eff[j], eff[k]), (i, j, k), third))
         for i, j, k in triangles
     ]
     tet_caps = [
-        (i, j, k, m, (cap_v[i] * cap_v[j] * cap_v[k] * cap_v[m]) ** (one / four))
+        (i, j, k, m, _root((4, eff[i], eff[j], eff[k], eff[m]), (i, j, k, m), quarter))
         for i, j, k, m in tetrahedra
     ]
 
@@ -389,7 +459,7 @@ def precompute_complex_for_a(
     ] = []
     for (u, v), tlist in edge_tets.items():
         if len(tlist) >= 2:
-            ch = mp.sqrt(cap_v[u] * cap_v[v])
+            ch = _root((2, eff[u], eff[v]), (u, v), None)
             for idx1 in range(len(tlist)):
                 for idx2 in range(idx1 + 1, len(tlist)):
                     hinge_caps.append((u, v, tlist[idx1], tlist[idx2], ch))

@@ -9,6 +9,8 @@ description: >
   prior art, or authoring/updating content blocks grounded in external papers
   or reference datasets.
 allowed-tools: Read Write Edit Bash Grep Glob Agent WebFetch
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance

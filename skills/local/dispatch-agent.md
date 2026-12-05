@@ -4,6 +4,8 @@ description: Dispatch one or more background sub-agents against parallel researc
 roles: [collaborator]
 user_invocable: true
 allowed-tools: Read, Grep, Glob, Bash, Edit, Write, Agent, SendMessage, ScheduleWakeup, ToolSearch, AskUserQuestion
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /dispatch-agent — parallel dispatch with a live 2-minute status heartbeat

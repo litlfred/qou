@@ -12,6 +12,8 @@ roles:
   - collaborator
   - owner
 user_invocable: true
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # `/swarm-sibling-launch` — Mandatory Sibling & Merge-Steward Launch Briefing

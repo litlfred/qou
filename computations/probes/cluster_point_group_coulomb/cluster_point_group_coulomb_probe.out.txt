@@ -1,0 +1,22 @@
+k2 dumbbell D_inf_h          A= 8 dimFix=1 |H|>= 32 x=0.76642 f=0.5207098 band={'0.5': '0.506665', '1.0': '0.542131', '1.5': '0.618962', '2.0': '0.721144', '3.0': '0.95397'}
+k3 triangle D3h              A=12 dimFix=1 |H|>= 16 x=1.0393 f=0.5098341 band={'0.5': '0.496393', '1.0': '0.50815', '1.5': '0.543707', '2.0': '0.602759', '3.0': '0.750999'}
+k4 tetrahedron Td            A=16 dimFix=1 |H|>= 32 x=1.2328 f=0.4983252 band={'0.5': '0.491806', '1.0': '0.493901', '1.5': '0.51003', '2.0': '0.54744', '3.0': '0.653166'}
+k4 square D4h                A=16 dimFix=1 |H|>= 32 x=1.2328 f=0.5069932 band={'0.5': '0.493123', '1.0': '0.500324', '1.5': '0.520243', '2.0': '0.558209', '3.0': '0.663324'}
+k4 centred triangle D3h      A=16 dimFix=1 |H|>= 16 x=1.2328 f=0.5191142 band={'0.5': '0.494928', '1.0': '0.50741', '1.5': '0.535633', '2.0': '0.576504', '3.0': '0.681089'}
+k5 pentagon D5h              A=20 dimFix=1 |H|>= 24 x=1.3871 f=0.5076014 band={'0.5': '0.491724', '1.0': '0.496767', '1.5': '0.512099', '2.0': '0.539876', '3.0': '0.61905'}
+k5 tetrahedron+centre Td     A=20 dimFix=1 |H|>= 32 x=1.3871 f=0.5061199 band={'0.5': '0.49149', '1.0': '0.495287', '1.5': '0.510623', '2.0': '0.538791', '3.0': '0.618297'}
+k6 octahedron Oh             A=24 dimFix=1 |H|>= 64 x=1.5172 f=0.4876664 band={'0.5': '0.488609', '1.0': '0.486388', '1.5': '0.487336', '2.0': '0.503898', '3.0': '0.566442'}
+k8 cube Oh                   A=32 dimFix=1 |H|>= 64 x=1.7321 f=0.4836755 band={'0.5': '0.487498', '1.0': '0.483294', '1.5': '0.481167', '2.0': '0.489652', '3.0': '0.530687'}
+k5 trigonal bipyramid D3h (family) dimFix 2 {'0.5': '0.49712876', '0.75': '0.49387699', '1': '0.49807415', '1.25': '0.50564238', '1.5': '0.51431396'}
+effect: {'20Ne (bipyramid h=1)': {'E_C_ball_MeV': '20.2617', 'E_C_cluster_MeV': '21.7142', 'rel_change': '0.07168'}, '24Mg (octahedron)': {'E_C_ball_MeV': '27.9649', 'E_C_cluster_MeV': '29.3433', 'rel_change': '0.04929'}, '32S (cube)': {'E_C_ball_MeV': '46.196', 'E_C_cluster_MeV': '48.0764', 'rel_change': '0.0407'}}
+HELD   P1 all f_prod in [0.48,0.58] and above ball
+MISSED P2 cluster f > p-shell f for 12C, 16O
+HELD   P3 Td lowest f among k=4 at x=1
+MISSED P4 bipyramid f varies < 2 %
+HELD   P5 |dE_C| < 15 % at 20Ne, 24Mg, 32S
+PASS alpha density reproduces f0 = 0.520011
+PASS shell pair far = 1/d
+PASS shell pair concentric = 1/max
+PASS shell pair symmetric
+PASS all listed candidates isolated mod scale (dim Fix = 1)
+PASS bipyramid not isolated (dim Fix = 2)

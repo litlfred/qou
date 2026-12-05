@@ -144,6 +144,12 @@ The Galois group of the degree-3 Bring cover is `S3 = W(SU(3))`, and `W(G2) ≅ 
 `eightfold-way/dictionary-flavor-layer.md`). Reading only: it is not shown that the deck group
 `S3` and the `S5` parity combine into `W(G2)`.
 
+**Update 2026-12-04** ([audit](2026-12-04-bring-s3-cover-wg2-octonion.md), `BringG2WeylOctonion.lean`):
+`W(G2)` is realised in `Aut(𝕆)` by an explicit split lift over the colour `SU(3)` (Derived);
+no orbifold monodromy of Bring/S5, Bring/A5 or the icosahedral sphere/A5 maps onto `W(G2)`
+(scope-(b) negative); the cover side is Conditional (`BringTrigonalPair`); the parity = colour
+conjugation identification stays a Reading.
+
 ## Lean: every assertion of the resolvent and W(G2) replies (owner, 22:48Z)
 
 `QOU/BringsSurface/BringResolventWeyl.lean`, sorry-free, axioms `[propext, Classical.choice, Quot.sound]`:
@@ -175,3 +181,19 @@ the Lefschetz formula and the fixed-point count of a branched cover with this mo
 Mathlib), `H¹ ⊗ ℂ = 2(W ⊗ sgn)` with `W ⊗ sgn` irreducible. G3 is therefore **Conditional** on the S5
 choice (G2), the existence step (`qou-gu23`) and the Lefschetz/Chevalley–Weil formula, and no longer
 reads Bring off. Bean `qou-w8es` stays open.
+
+## 2026-12-04: torus input and several-orbit case proved
+
+- `MathlibExt/VoltageTorus.lean`, `isComm_hol_of_genusLe_one`: an unbranched voltage hypermap
+  of genus ≤ 1 has commutative holonomy (peel induction; merge, handle and join cases).
+  `QOU/BringsSurface/S5TorusUnconditional.lean` gives the `TorusHolonomyAbelian` instance and
+  `s5_voltage_least_genus_four_unconditional`.
+- `QOU/BringsSurface/S5MapLeastGenus.lean`, `s5_free_hypermap_least_genus_four`: a connected
+  hypermap with a free commuting `S₅`-action, any number of dart orbits, has genus ≥ 4.
+  Proof: the voltage converse plus transport of cycle and component counts along
+  `toLiftEquiv`.
+
+All sorry-free, axioms `[propext, Classical.choice, Quot.sound]`. What stays open in bean
+`qou-gu23` is the topological step: a compact Riemann surface with a holomorphic `G`-action is
+homeomorphic to a voltage lift of a triangulation of its quotient (Mathlib has no monodromy of
+coverings). The map-first route does not need it.

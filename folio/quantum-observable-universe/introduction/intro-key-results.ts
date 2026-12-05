@@ -6,6 +6,8 @@ import { introduction } from "../../schema/builders";
 export default introduction({
   label: "prose:intro-key-results",
   renamedFrom: ["sec:introduction-overview-key-results"],
+  // Plain, intuition-first voice (owner 2026-12-04); checked by skills/local/plain-voice.md.
+  tags: ["introduction", "plain-voice"],
   uses: [
     "prose:accuracy-dashboard",
     "prop:koide-fibre-generation-weight",

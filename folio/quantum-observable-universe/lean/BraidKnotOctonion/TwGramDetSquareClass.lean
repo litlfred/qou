@@ -50,7 +50,7 @@ elements live, so this is **not** a proof of Geck–Pfeiffer 7.2.6.
 
 namespace QOU.Hecke.TwBasis
 
-open QOU.MathlibExt QOU.SchurWeyl
+open MathlibExt QOU.SchurWeyl
 open QOU.Mathlib (StandardYoungTableau)
 
 /-- **The Wedderburn block index at `λ`** — standard Young tableaux of shape `λ`, whose

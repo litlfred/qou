@@ -1,10 +1,10 @@
 //! Dense permutahedron sweep for right multiplication in the type-$A$ Iwahori–Hecke algebra.
 //!
-//! The permutation basis $\{T_p : p \in S_n\}$ is the vertex set of the Cayley graph of $S_n$
+//! The permutation basis $\\{T_p : p \in S_n\\}$ is the vertex set of the Cayley graph of $S_n$
 //! for the adjacent transpositions (the 1-skeleton of the permutahedron). Right multiplication
 //! by $\sigma_i$ acts edge-locally on the $i$-coloured edges, which form a perfect matching
-//! $\{p, p s_i\}$ with $\ell(p) < \ell(p s_i)$:
-//! $$T_p\,\sigma_i = T_{p s_i}, \qquad T_{p s_i}\,\sigma_i = h\,T_{p s_i} + q_0\,T_p .$$
+//! $\\{p, p s_i\\}$ with $\ell(p) < \ell(p s_i)$:
+//! $$T_p\\,\sigma_i = T_{p s_i}, \qquad T_{p s_i}\\,\sigma_i = h\\,T_{p s_i} + q_0\\,T_p .$$
 //! So one generator is one sweep over $n!/2$ precomputed vertex pairs, in place, with no map
 //! lookups and no allocation. The result is identical to
 //! [`BokutShiaoHecke::word_to_perm_basis`](crate::hecke::BokutShiaoHecke::word_to_perm_basis);

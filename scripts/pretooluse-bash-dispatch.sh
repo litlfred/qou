@@ -78,6 +78,13 @@ if [ "$is_commit" = 1 ]; then
            precommit-tolerance-floor-warn.sh
            precommit-tolerance-tautology-warn.sh
            fsh-guts-deletion-guard.py)
+  # Strangler ratchets (2026-12-04): only when the commit touches Lean or a
+  # ratchet baseline, since the run costs ~40 s. Diff-scoped against HEAD, so
+  # it names only crossings this commit adds, never the backlog.
+  if git -C "$here/.." diff --cached --name-only 2>/dev/null \
+       | grep -qE '\.lean$|^docs/audits/.*baseline.*\.json$'; then
+    checks+=(strangler-ratchet-diff.py)
+  fi
 fi
 case "$cmd" in
   *"git commit"*|*"git add"*|*"branch-store"*"push"*) checks+=(precommit-bean-id-warn.sh) ;;
@@ -100,6 +107,9 @@ for c in "${checks[@]}"; do
       # Recycle Bin rule (owner 2026-12-03): warn when a commit deletes a file
       # that is neither in fsh-guts nor covered by recorded owner consent.
       ( "$here/$c" --hook </dev/null >"$tmp/$c.out" 2>&1 ) & ;;
+    strangler-ratchet-diff.py)
+      # Warn-only; prints only when this commit adds a crossing.
+      ( "$here/$c" --base HEAD --warn --quiet </dev/null >"$tmp/$c.out" 2>&1 ) & ;;
     precommit-ledger-shrink-warn.sh)
       # Hook mode is its default (no argument); it reads no stdin.
       ( "$here/$c" </dev/null >"$tmp/$c.out" 2>&1 ) & ;;

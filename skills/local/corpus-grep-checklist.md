@@ -2,6 +2,8 @@
 name: corpus-grep-checklist
 description: "QOU's instance of claim-status discipline: the seven corpus paths with qou's paths, counts and worked cases, the refuted (a)/(b) scope, defined residual and conditional-proved incidents, and the formalize-first precedent table."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Corpus-grep checklist and claim status in QOU

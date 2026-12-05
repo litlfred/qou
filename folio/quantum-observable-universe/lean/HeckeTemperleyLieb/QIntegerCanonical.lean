@@ -165,21 +165,55 @@ structural fact ℕ cannot state: the q-integer is **odd in its index**
 
 section IntegerIndex
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-- Integer powers of `q` over a commutative ring, through the ring inverse: `q^k` for
+`k ≥ 0` and `(q⁻¹)^{−k}` for `k < 0`, with `q⁻¹ = Ring.inverse q`.  At a unit `q` this is
+the group power; over a field it is `zpow` (`ringZpow_eq_zpow`). -/
+noncomputable def ringZpow (q : R) (k : ℤ) : R :=
+  if 0 ≤ k then q ^ k.toNat else Ring.inverse q ^ (-k).toNat
+
+@[simp] theorem ringZpow_zero (q : R) : ringZpow q 0 = 1 := by simp [ringZpow]
 
 /-- **The canonical quantum integer at integer index**,
-`[k]_q = (q^k − q^{−k})/(q − q⁻¹)` for `k : ℤ`.
+`[k]_q = (q^k − q^{−k})/(q − q⁻¹)` for `k : ℤ`, over a commutative ring: the powers are
+`ringZpow` and the denominator is inverted by `Ring.inverse` (owner card 2026-12-04,
+"Restate with unit hypotheses"; over a field it is the displayed quotient, `qIntBalZ_def`).
 
 Restricts to `qIntBal` on `ℕ` (`qIntBalZ_natCast`), so this is one object with
 `qIntBal`, not a third convention.  Use it when the index is genuinely signed —
 a shifted Hecke level `[k−3]_q`, or a weight running over `n−1, n−3, …, −(n−1)`. -/
 noncomputable def qIntBalZ (q : R) (k : ℤ) : R :=
-  (q ^ k - q ^ (-k)) / (q - q⁻¹)
+  (ringZpow q k - ringZpow q (-k)) * Ring.inverse (q - Ring.inverse q)
 
-/-- Defining equation, exposed for the same `simp`-after-migration reason as
+/-- **Oddness in the index** — the fact the ℕ index cannot state, and the reason
+this sibling exists. -/
+theorem qIntBalZ_neg (q : R) (k : ℤ) : qIntBalZ q (-k) = -qIntBalZ q k := by
+  simp only [qIntBalZ, neg_neg]
+  ring
+
+@[simp] theorem qIntBalZ_zero (q : R) : qIntBalZ q 0 = 0 := by
+  simp [qIntBalZ]
+
+end IntegerIndex
+
+section IntegerIndexField
+
+variable {R : Type*} [Field R]
+
+/-- Over a field `ringZpow` is `zpow`. -/
+theorem ringZpow_eq_zpow (q : R) (k : ℤ) : ringZpow q k = q ^ k := by
+  unfold ringZpow
+  split_ifs with h
+  · rw [← zpow_natCast, Int.toNat_of_nonneg h]
+  · rw [Ring.inverse_eq_inv', inv_pow, ← zpow_natCast, Int.toNat_of_nonneg (by omega), ← zpow_neg,
+      neg_neg]
+
+/-- Defining equation over a field, exposed for the same `simp`-after-migration reason as
 `qIntBal_def`. -/
 @[simp] theorem qIntBalZ_def (q : R) (k : ℤ) :
-    qIntBalZ q k = (q ^ k - q ^ (-k)) / (q - q⁻¹) := rfl
+    qIntBalZ q k = (q ^ k - q ^ (-k)) / (q - q⁻¹) := by
+  rw [qIntBalZ, ringZpow_eq_zpow, ringZpow_eq_zpow, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-- **The compatibility theorem**: the ℤ form restricts to the ℕ form.
 
@@ -188,24 +222,15 @@ definition, and it is the lemma a migration needs when a ℤ-indexed site meets 
 ℕ-indexed lemma. -/
 @[simp] theorem qIntBalZ_natCast (q : R) (n : ℕ) :
     qIntBalZ q (n : ℤ) = qIntBal q n := by
-  simp [qIntBalZ, qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg, inv_pow]
-
-/-- **Oddness in the index** — the fact the ℕ index cannot state, and the reason
-this sibling exists. -/
-theorem qIntBalZ_neg (q : R) (k : ℤ) : qIntBalZ q (-k) = -qIntBalZ q k := by
-  simp only [qIntBalZ, neg_neg]
-  rw [← neg_div, neg_sub]
-
-@[simp] theorem qIntBalZ_zero (q : R) : qIntBalZ q 0 = 0 := by
-  simp [qIntBalZ]
+  simp [qIntBalZ_def, qIntBal, QOU.Mass.QHookDimensionBalanced.qIntBal, zpow_neg, inv_pow]
 
 /-- **The ℤ form is bar-even too** — the defining property survives the
 extension, so a signed index does not break the bar-parity bookkeeping. -/
 theorem qIntBalZ_bar_even (q : R) (k : ℤ) : qIntBalZ q⁻¹ k = qIntBalZ q k := by
-  simp only [qIntBalZ, inv_zpow, inv_inv, ← zpow_neg, neg_neg]
+  simp only [qIntBalZ_def, inv_zpow, inv_inv, ← zpow_neg, neg_neg]
   rw [← neg_div_neg_eq, neg_sub, neg_sub]
 
-end IntegerIndex
+end IntegerIndexField
 
 /-! ## The classical-extended (guarded) forms — policy
 

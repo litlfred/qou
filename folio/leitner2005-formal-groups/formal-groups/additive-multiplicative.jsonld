@@ -26,7 +26,7 @@
     "multiplicative-group",
     "height"
   ],
-  "leanRef": "qou:QOU.FormalGroups.multiplicative",
+  "leanRef": "leitner2005:Leitner2005.Thesis.multiplicative",
   "text": "additive-multiplicative.md",
   "provenance": "authored"
 }

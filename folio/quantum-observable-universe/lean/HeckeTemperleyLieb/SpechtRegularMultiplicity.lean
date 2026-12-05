@@ -35,8 +35,8 @@ namespace QOU.BraidKnot.SpechtRegularMultiplicity
 open QOU.BraidKnot
 open QOU.BraidKnot.Specht
 open QOU.BraidKnot.SpechtClassification
-open QOU.MathlibExt.RepresentationCharacter
-open QOU.MathlibExt.RegularHom
+open RepresentationCharacter
+open RegularHom
 open Equiv (Perm)
 open Module
 

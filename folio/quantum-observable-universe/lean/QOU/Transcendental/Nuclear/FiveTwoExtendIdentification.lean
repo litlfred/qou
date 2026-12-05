@@ -2,7 +2,7 @@ import MathlibExt.FiveTwoRogersExtend
 import QOU.Transcendental.MathlibExt.FiveTwoRogersReflection
 import QOU.Transcendental.QCalculus.ComplexDilogBridge
 import QOU.Transcendental.QCalculus.ComplexDilogarithmLanden
-import QCalculus.ComplexDilogarithmBoundary
+import QOU.Transcendental.QCalculus.ComplexDilogarithmBoundary
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut
 
 /-!
@@ -85,8 +85,8 @@ and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
 
 namespace QOU.QBeta.FiveTwoExtendIdentification
 
-open QOU.MathlibExt QOU.Archimedean QOU.QBeta.FiveTwoRogersExtend
-open QOU.QBeta.FiveTwoRogersReflection
+open QOU.MathlibExt QOU.Archimedean FiveTwoRogersExtend
+open FiveTwoRogersReflection
 
 /-- The **analytic** Rogers `L`, principal branches. -/
 noncomputable def cRogersL (z : ℂ) : ℂ :=

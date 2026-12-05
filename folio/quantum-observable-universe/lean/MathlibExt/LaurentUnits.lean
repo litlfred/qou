@@ -17,7 +17,7 @@ polynomials multiply to `X ^ k`; `X` is prime over a domain, so each factor is
 associated to a power of `X`; units of `R[X]` over a domain are constants.
 -/
 
-namespace QOU.MathlibExt.LaurentUnits
+namespace LaurentUnits
 
 open LaurentPolynomial Polynomial
 
@@ -80,4 +80,4 @@ theorem int_bar_invariant_unit (u : ℤ[T;T⁻¹]) (hu : IsUnit u)
   subst hm
   rcases hε with rfl | rfl <;> simp
 
-end QOU.MathlibExt.LaurentUnits
+end LaurentUnits

@@ -8,6 +8,8 @@ description: >
   undefined references, and the preflight gate — rather than just
   producing a file.
 allowed-tools: Bash AskUserQuestion run_command
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /build-pdf

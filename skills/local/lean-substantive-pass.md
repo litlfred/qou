@@ -13,6 +13,8 @@ description: >
   has created the placeholder stubs and the backlog is structurally
   closed.
 allowed-tools: Read Edit Write Bash Grep Glob Skill
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # /lean-substantive-pass

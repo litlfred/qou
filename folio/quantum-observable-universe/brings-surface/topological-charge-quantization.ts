@@ -18,6 +18,7 @@ export default conjecture({
   ],
   cites: ["yekutieli2015"],
   authorNotes: [
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: VACUOUS-LEAN. `Res ≫ Φ = Φ` over free morphisms; holds at Res = 𝟙.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "status",
       date: "2026-10-10",

@@ -4,6 +4,8 @@ description: Full autonomous prepare-merge → resolve → merge pipeline. Coord
 roles:
   - collaborator
   - owner
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json
 ---
 
 # /prepare-merge-auto — Autonomous merge pipeline
