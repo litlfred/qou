@@ -17,3 +17,6 @@ Task: find, or rule out, a corpus object that singles out a line of V. That woul
 
 ## 2026-12-05 search result (PR 11837)
 Negative, scope (a): HiggsVacuumResidual, ReebWeightGrading and Furey's minimal left ideal do not pick a neutral line of V. Reformulations proved in NeutralVLineSearch.lean: N42 ⇔ Λ⁰ is the charge conjugate of an L member ⇔ Λ²V is. Counterexample: integrality on colour singlets does not imply N42 (yV = 3/2). Still open: what forces the lepton pairing.
+
+## 2026-12-05 Higgs route (scope (a) negative)
+Reading: a Higgs doublet that is a copy of V with a vev on one line leaves a photon massless iff that line is neutral, which is N42 again (neutral_lepton_iff_neutral_vLine). The corpus (categorical-higgs-mechanism.md, sm-params-higgs.md) takes the Higgs doublet and its breaking as given; no block derives that the doublet is V or that a vev exists. So this restates N42 as "an unbroken U(1)_em exists with Higgs in V" and does not derive it.
