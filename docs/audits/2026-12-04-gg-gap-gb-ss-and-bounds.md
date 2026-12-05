@@ -118,6 +118,55 @@ general k (not formalised).**
 
 So no ladder exists to put a tail bound on. Nothing was wired.
 
+## General n: the length class lives exactly to `E₂` (2026-12-05)
+
+**Claim.** Let `(W, S)` be any Coxeter system and `H` its Iwahori–Hecke algebra over a ring with `2`
+invertible, with basis `T_w`, `T_s² = h T_s + 1`. Let `L(T_w) = ℓ(w) T_w` and let `B(T_w) = Σ_{v ⋖ w} T_v`
+be the sum over Bruhat lower covers. Then `2L − hB` lies in `Z₂` of the length-filtered Hochschild spectral
+sequence. So `d₁[L] = 0`. With `lengthClass_dies_any_n` (Lean, every `n`), `L` lives exactly to `E₂` whenever
+`[2]_q ≠ 0`.
+
+**Proof.**
+1. Write the product as `μ = μ₀ + μ₁ + μ₂ + …` by weight `ℓ(x) + ℓ(y) − ℓ(v)`. Then `μ₀` is the
+   nil-Coxeter product. Associativity at weight 1 makes `μ₁` a Hochschild 2-cocycle of `NC`. Put
+   `μ₁ = h N`.
+2. Since `(dL)(x, y) = Σ_v (ℓx + ℓy − ℓv) μ(x, y)_v`, the weight-1 part of `dL` is `μ₁ = hN`. The
+   weight-0 part of `d(2L − hB)` is `2 d_NC L = 0`. Its weight-1 part is `h (2N − d_NC B)`. So the claim
+   is `2N = d_NC B`.
+3. Both sides are normalised `NC` 2-cocycles. The cocycle identity gives
+   `f(x, s z) = f(xs, z) − x f(s, z) + f(x, s) z` when `ℓ(sz) = ℓ(z) + 1`. By induction on the length of
+   the second argument, a normalised 2-cocycle is determined by its values `f(x, s)`, `s ∈ S`. It is
+   therefore enough to check `2N(x, s) = (d_NC B)(x, s) = T_x − B(x·s) + B(x)·T_s` (in `NC`).
+4. Case `xs < x`. Here `T_x T_s = h T_x + T_{xs}`, so `N(x, s) = T_x`, and `x·s = 0` in `NC`. Also
+   `B(x)·T_s = Σ T_{vs}` over covers `v ⋖ x` with `vs > v`. By the lifting property (Björner–Brenti,
+   *Combinatorics of Coxeter Groups*, Prop. 2.2.7), such a `v` has `vs ≤ x` and `ℓ(vs) = ℓ(x)`, so
+   `vs = x`. That forces `v = xs`, a single cover. Hence `d_NC B (x, s) = T_x + T_x = 2 N(x, s)`.
+5. Case `xs > x`. Here `N(x, s) = 0` and `B(x·s) = T_x + Σ_{u ⋖ xs, u ≠ x} T_u`. By the lifting property
+   and the Z-property (same Prop.), `u ↦ us` is a bijection from the covers `u ≠ x` of `xs` onto the covers
+   `v ⋖ x` with `vs > v`. Hence `B(x)·T_s = Σ_{u ⋖ xs, u ≠ x} T_u` and `d_NC B (x, s) = 0`.
+
+Check: `computations/probes/gb_spectral_sequence_length_class_lift_probe.py` verifies `2N(x, s) =
+d_NC B (x, s)` for every `x ∈ S_n`, `n ≤ 7`. The full statement `2L − hB ∈ Z₂` is proved in Lean for
+`n = 3` (`witL`) and `n = 4` (`lenClass_survivesTo_E2`), and was checked earlier for `n = 2, 5`. The
+general-`n` proof above is on paper only. It is not in Lean, because Mathlib has neither Bruhat order nor
+Hecke algebras. A web search (2026-12-05) for "B/2 trivialises the first-order term of the Hecke product over the
+nil-Coxeter algebra" found no statement of it. The nearest hits treat other deformations: Shepler–Witherspoon,
+Hochschild cohomology of graded Hecke algebras (arXiv:math/0603231), and Khare on generalized nil-Coxeter
+algebras (arXiv:1601.08231).
+
+## Higher rows at `n = 3` (2026-12-05, computation mod `2⁶¹ − 1` at a random `h`, not Lean)
+
+`computations/probes/gb_spectral_sequence_higher_rows_probe.py`:
+
+| row `k` | `HH^k(NC₃)` by weight | differentials out of row `k` |
+|---|---|---|
+| 1 | `0: 1`, `−2: 1` | `d₂` (rank 1), `d₄` (rank 1) (Lean) |
+| 2 | `2: 2` | none: both classes are hit from row 1 (Lean) |
+| 3 | `2: 3` | `d₂` (rank 2), `d₄` (rank 1) |
+| 4 | `2: 1`, `4: 2`, `6: 1` | the weight-4 and weight-6 classes are the targets from row 3; the weight-2 class must support a differential into row 5 |
+
+Rows 1→2 and 3→4 show the same `d₂`, `d₄` pattern.
+
 ## What remains open
 
 - `n ≥ 5` pages. **Update (2026-12-05):** the `d_{2(n−1)}` guess is false. The degree-one row at `n = 5`
@@ -133,7 +182,7 @@ So no ladder exists to put a tail bound on. Nothing was wired.
   differential at `[5]_q = 0` for `n = 4` and at a primitive 12th root of unity. At `q = ±1` the pages differ
   (`n = 5`: it dies by `d₄`). For `n = 3` this is the Lean obstruction `2[2]_q²[3]_q`. Conjecture (not proved):
   the obstruction polynomial of the last differential vanishes exactly where `∏_{k ≤ n} [k]_q = 0`.
-  Open: `n = 6`, a reason for the long-lived class, and the degree-three row at `n = 3`.
+  Open: `n = 6`, a reason for the long-lived class, row 5 at `n = 3`, and a Lean form of the general-`n` lift.
 - ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
   `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
   It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
