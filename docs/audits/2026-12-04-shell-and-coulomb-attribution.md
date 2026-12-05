@@ -177,27 +177,3 @@ binds it. Scope (a): this
 points to the radial profile between them (a finite surface thickness, as in a Woods–Saxon well),
 which the corpus does not yet fix; it does not exclude spin-orbit or the l² term.
 Not adopted; nothing wired.
-
-## D9. Surface thickness from folding (preregistered addendum)
-
-Probe `folded_surface_probe.py`. The production uniform ball R = λ̄_π A^{1/3} folded with a Yukawa
-of range λ̄_π (closed form); the edge is read as the Woods–Saxon diffuseness
-a = (r₁₀ − r₉₀)/(4 ln 3), exact for that shape. No fitted constant.
-
-| A | 16 | 40 | 90 | 208 |
-|---|---|---|---|---|
-| a (fm), range λ̄_π | 0.78 | 0.90 | 1.00 | 1.06 |
-
-Literature (comparison only): potential a ≈ 0.65 fm, density ≈ 0.55 fm. P9 held: the pion-range
-fold is about 1.6× too soft at ²⁰⁸Pb. Diagnostic range scan at A = 208 (no value chosen):
-a = 1.06, 0.53, 0.35 fm for range λ̄_π, λ̄_π/2, λ̄_π/3.
-
-**Why half the range may be structural.** Every γγ-produced bond word has even length
-(`gammaGamma_length_even`, sorry-free), so a nucleon–nucleon bond carries at least two crossing
-strands, never one. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free; axioms propext,
-Classical.choice, Quot.sound) shows that **if** a bond's amplitude is E^(crossing count) (class
-`StrandDecayMultiplies`, no instance), every γγ bond is a power of E² and a nonempty one is at
-most E²; read archimedeanly with E = e^{−r/λ̄_π}, the leading range is λ̄_π/2. Literature
-agrees: one-pion exchange averages out of a closed-shell mean field and the scalar two-pion part
-survives (Ericson & Weise, *Pions and Nuclei*, 1988). Status: Conditional on that class. The
-shell test on the λ̄_π/2 edge (D10) is not yet run. Nothing wired.

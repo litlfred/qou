@@ -1,68 +1,55 @@
 /-
-# A γγ bond decays as a power of the PAIR factor (conditional on per-strand decay)
+# γγ production forces at least two crossing strands per bond, so the range is at most λ/2
 
-`qou-jn4w`, the nuclear surface thickness. Folding the production nucleus with a
-bond of range `λ̄_π` gives an edge about 1.6× too soft; range `λ̄_π / 2` gives
-the observed one. This file isolates what the corpus already fixes and what it
-does not.
+`qou-jn4w`, the nuclear surface thickness. Probe D12
+(`docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md`) takes the surface range
+`λ̄_π/2` from production's strand-pair rule (`p = 2`) and the owner-ruled
+`CrossingStrandBondRangeHypothesis` (`strands_compose`). This file shows the pair is not only a
+production choice: the owner's γγ word-selection ruling already forces it.
 
-* **Fixed (sorry-free, imported):** every γγ-produced word has even length
-  (`gammaGamma_length_even`). A bond between two nucleons built by pair
-  production carries an even number of crossing strands.
-* **Not fixed — the class below, no instance:** `StrandDecayMultiplies` says a
-  bond word's amplitude is the per-strand decay factor `E` raised to the number
-  of crossing letters. Read archimedeanly, `E = exp(-r/λ̄_π)`; nothing here uses
-  that reading, and no measured value enters.
+* `gammaGamma_length_even` (sorry-free, imported): every γγ-produced word has even length, so a
+  nonempty γγ bond crosses at least two strands, and a single-strand bond is never γγ.
+* Under the named hypothesis, a bond with `k` crossing strands at separation `r` carries
+  `(amp r)^k = amp (k • r)`. Combined: every nonempty γγ bond is at most the two-strand
+  amplitude `amp (2 • r)`, i.e. its leading range is at most `lam / 2`.
 
-Given the class, `amp_gammaGamma_eq_pairPow` shows every γγ bond amplitude is a
-power of the pair factor `E²`, and `amp_gammaGamma_le_pair` that a nonempty one
-is at most `E²`. Archimedeanly, `E² = exp(-r/(λ̄_π/2))`: the leading bond range is
-`λ̄_π / 2`. The result is Conditional on the class, never Derived.
+Conditional on `CrossingStrandBondRangeHypothesis` (no new class). Generic ordered field; no `ℝ`.
 -/
 import Mathlib.Tactic
 import QOU.Nuclear.GammaGammaSelectedDeltaVanishes
+import QOU.Nuclear.CrossingStrandBondRange
 
 namespace QOU.Nuclear.BondStrandDecay
 
-open QOU.Mass.GammaGammaWordSelection
+open QOU.Mass.GammaGammaWordSelection QOU.Nuclear.CrossingStrandBondRange
 
-/-- **Open dictionary (conjecture carrier, no instance).** A bond word's
-amplitude is the per-strand decay factor `E` to the power of its crossing
-count, with `0 ≤ E ≤ 1`. -/
-class StrandDecayMultiplies {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-    (amp : Word → R) (E : R) : Prop where
-  decay_nonneg : 0 ≤ E
-  decay_le_one : E ≤ 1
-  amp_eq : ∀ w : Word, amp w = E ^ w.length
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+  {lam : F} [h : CrossingStrandBondRangeHypothesis F lam]
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
-
-/-- Every γγ bond amplitude is a power of the pair factor `E²`. -/
-theorem amp_gammaGamma_eq_pairPow (amp : Word → R) (E : R) [StrandDecayMultiplies amp E]
-    {w : Word} (h : GammaGammaWord w) : amp w = (E ^ 2) ^ (w.length / 2) := by
-  obtain ⟨k, hk⟩ := QOU.QBeta.GammaGammaDelta.gammaGamma_length_even h
-  rw [StrandDecayMultiplies.amp_eq (amp := amp) (E := E) w, hk, ← pow_mul]
-  congr 1
-  omega
-
-/-- A nonempty γγ bond is at most the pair factor `E²`: the bond is never
-weaker-decaying than two strands. -/
-theorem amp_gammaGamma_le_pair (amp : Word → R) (E : R) [StrandDecayMultiplies amp E]
-    {w : Word} (h : GammaGammaWord w) (hne : w ≠ []) : amp w ≤ E ^ 2 := by
-  have h0 := StrandDecayMultiplies.decay_nonneg (amp := amp) (E := E)
-  have h1 := StrandDecayMultiplies.decay_le_one (amp := amp) (E := E)
-  obtain ⟨k, hk⟩ := QOU.QBeta.GammaGammaDelta.gammaGamma_length_even h
-  have hk1 : 1 ≤ k := by
-    rcases Nat.eq_zero_or_pos k with rfl | hpos
-    · exact absurd (List.eq_nil_of_length_eq_zero (by simpa using hk)) hne
-    · exact hpos
-  rw [StrandDecayMultiplies.amp_eq (amp := amp) (E := E) w, hk]
-  calc E ^ (2 * k) ≤ E ^ 2 := pow_le_pow_of_le_one h0 h1 (by omega)
-    _ = E ^ 2 := rfl
-
-/-- The one-letter bond that the class would otherwise allow, `E¹`, is never a
-γγ bond: odd length is excluded by parity. -/
+/-- A one-crossing bond is never γγ-produced (odd length). -/
 theorem single_strand_not_gammaGamma (c : Crossing) : ¬ GammaGammaWord [c] :=
   QOU.QBeta.GammaGammaDelta.not_gammaGamma_of_odd_length (by simp)
+
+/-- A nonempty γγ bond crosses at least two strands. -/
+theorem two_le_length_of_gammaGamma {w : Word} (hw : GammaGammaWord w) (hne : w ≠ []) :
+    2 ≤ w.length := by
+  obtain ⟨k, hk⟩ := QOU.QBeta.GammaGammaDelta.gammaGamma_length_even hw
+  have : w.length ≠ 0 := fun h0 => hne (List.eq_nil_of_length_eq_zero h0)
+  omega
+
+/-- **A nonempty γγ bond is at most the two-strand amplitude.** With one strand's amplitude
+`amp r ≤ 1` per crossing, the bond carries `amp (w.length • r) ≤ amp (2 • r)`. (`amp r ≤ 1` holds
+for every continuous solution; over a general ordered field it is kept as a hypothesis.) -/
+theorem gammaGamma_bond_le_two_strand {w : Word} (hw : GammaGammaWord w) (hne : w ≠ [])
+    (r : F) (hr : 0 ≤ r) (hle : h.amp r ≤ 1) : h.amp (w.length • r) ≤ h.amp (2 • r) := by
+  rw [amp_nsmul r hr, amp_nsmul r hr]
+  exact pow_le_pow_of_le_one (h.amp_pos r hr).le hle (two_le_length_of_gammaGamma hw hne)
+
+/-- At the range itself no extra hypothesis is needed: a nonempty γγ bond at separation `lam`
+is strictly below one and at most the two-strand amplitude `amp (2 • lam)`. -/
+theorem gammaGamma_bond_at_range {w : Word} (hw : GammaGammaWord w) (hne : w ≠ []) :
+    h.amp (w.length • lam) ≤ h.amp (2 • lam) ∧ h.amp (w.length • lam) < 1 :=
+  ⟨gammaGamma_bond_le_two_strand hw hne lam h.lam_pos.le h.amp_lam_lt_one.le,
+   amp_range_pow_lt_one _ (by have := two_le_length_of_gammaGamma hw hne; omega)⟩
 
 end QOU.Nuclear.BondStrandDecay
