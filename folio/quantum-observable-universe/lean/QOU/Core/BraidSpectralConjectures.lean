@@ -6,8 +6,6 @@ import Mathlib.Tactic.NormNum
 /-!
 # Two open conjectures read off the braid–modular dictionary (named, never assumed)
 
-Archimedean step: T3 QOU.Transcendental.Zeta.SelbergQuarterConjecture
-
 **Human-readable statement** (semantic equivalent, owner ruling 2026-11-28):
 
 > *Selberg's eigenvalue conjecture.* For every level `N ≥ 1`, the smallest non-zero
@@ -31,8 +29,9 @@ The statements are therefore templates: they say what the conjectures assert abo
 such data, and nothing here constructs the data or proves either conjecture. Both
 conjectures are open. The algebraic side of the braid–modular dictionary (`B₃ ↠ SL₂(ℤ)`,
 period relations as cocycle conditions, the Lewis–Zagier three-term equation) is proved
-in `MathlibExt/BraidModular.lean`; this file is behind the transcendental boundary
-because `λ₁` is an archimedean spectral quantity.
+in `MathlibExt/BraidModular.lean`. Here `λ₁` is only a given sequence of reals, so the two
+implications are order arithmetic on that data and live in Core; the spectrum itself, the
+archimedean quantity, is not constructed anywhere.
 -/
 
 set_option autoImplicit false
