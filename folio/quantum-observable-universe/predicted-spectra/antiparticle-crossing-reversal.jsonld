@@ -12,7 +12,7 @@
   ],
   "label": "prop:antiparticle-crossing-reversal",
   "kind": "proposition",
-  "title": "Crossing reversal is time reversal",
+  "title": "Crossing reversal agrees with time reversal on traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",

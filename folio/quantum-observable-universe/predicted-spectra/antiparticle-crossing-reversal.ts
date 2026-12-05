@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:antiparticle-crossing-reversal",
   lean: { ref: "qou:QOU.LiftingDescent.antiparticle_crossing_reversal" },
-  title: "Crossing reversal is time reversal",
+  title: "Crossing reversal agrees with time reversal on traces",
   uses: ["def:knot-particle-generation", "def:coulomb-charge", "def:antiparticle", "def:crossing-energy", "def:electron-knot", "def:positron-knot", "rem:lepton-word-gauge-ledger"],
   tags: [
     "trefoil", "chirality", "electron", "positron",
