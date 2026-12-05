@@ -4,12 +4,12 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 377873,
-  "total": 331,
-  "narrow_total": 158,
-  "narrow_files": 100,
-  "shared_total": 173,
-  "files": 229,
+  "indexed_literals": 375515,
+  "total": 371,
+  "narrow_total": 160,
+  "narrow_files": 102,
+  "shared_total": 211,
+  "files": 252,
   "from_deprecated_witness": 0,
   "findings": [
     {
@@ -40,6 +40,36 @@
         "computations/binding-link-volumes.witness.json"
       ],
       "witness_count": 25,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/alpha_em/alpha_em_gauss_bonnet_measure_probe.py",
+      "line": 97,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/alpha_em/alpha_em_gauss_bonnet_measure_probe.py",
+      "line": 97,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
       "deprecated_source": false
     },
     {
@@ -141,6 +171,21 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/alpha_em_no_pi_correction_probe.py",
+      "line": 100,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/audits/assertion_drain_verify.py",
       "line": 269,
       "literal": "0.5000000000000001",
@@ -150,6 +195,51 @@
         "computations/snappy-cusp-seeding.witness.json"
       ],
       "witness_count": 1,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/audits/canonical_a_k_magnitude_audit.py",
+      "line": 135,
+      "literal": "1875.61294257",
+      "sig_digits": 12,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/codata-2022-downstream-staleness.witness.json",
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/build-six-term-substrate-model-b.witness.json",
+        "computations/codata-corpus-vintage-scan.witness.json"
+      ],
+      "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/audits/canonical_a_k_magnitude_audit.py",
+      "line": 136,
+      "literal": "2808.92113298",
+      "sig_digits": 12,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/codata-2022-downstream-staleness.witness.json",
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/build-six-term-substrate-model-b.witness.json",
+        "computations/codata-corpus-vintage-scan.witness.json"
+      ],
+      "witness_count": 5,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/audits/canonical_a_k_magnitude_audit.py",
+      "line": 137,
+      "literal": "2808.39160743",
+      "sig_digits": 12,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/codata-2022-downstream-staleness.witness.json",
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/build-six-term-substrate-model-b.witness.json",
+        "computations/codata-corpus-vintage-scan.witness.json"
+      ],
+      "witness_count": 5,
       "deprecated_source": false
     },
     {
@@ -211,7 +301,7 @@
     },
     {
       "file": "computations/borromean_volume_100dps.py",
-      "line": 129,
+      "line": 132,
       "literal": "7.327722906465",
       "sig_digits": 13,
       "spread": "NARROW",
@@ -272,6 +362,21 @@
         "computations/hyperbolic-volumes.witness.json"
       ],
       "witness_count": 19,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/catalan_binding.py",
+      "line": 57,
+      "literal": "0.915965594177219015054603514932",
+      "sig_digits": 30,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/dirac-yekutieli-combinations-50dps.witness.json",
+        "computations/lambda-scale-proof-step4-h4-remainder.witness.json",
+        "computations/skein-proton-canonical.witness.json",
+        "computations/yekutieli-per-cell-alpha-em-derivation-probe.witness.json"
+      ],
+      "witness_count": 4,
       "deprecated_source": false
     },
     {
@@ -513,7 +618,49 @@
     },
     {
       "file": "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py",
-      "line": 145,
+      "line": 136,
+      "literal": "2.029883212819307",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/m-tau-complex-volume-search.witness.json",
+        "computations/neutrino-mass-volume-exclusion.witness.json",
+        "computations/probes/jones-1loop-c0-calibration-fig8.witness.json"
+      ],
+      "witness_count": 11,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py",
+      "line": 138,
+      "literal": "7.327724753417752",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/binding-bring-enhancement-compare.witness.json",
+        "computations/binding-endomorphism-deuteron.witness.json",
+        "computations/binding-link-volumes.witness.json"
+      ],
+      "witness_count": 24,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py",
+      "line": 140,
+      "literal": "8.286316817806592",
+      "sig_digits": 16,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/probes/torsion-vs-nu-sdp.witness.json"
+      ],
+      "witness_count": 1,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py",
+      "line": 142,
       "literal": "10.149416064096537",
       "sig_digits": 17,
       "spread": "NARROW",
@@ -526,7 +673,7 @@
     },
     {
       "file": "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py",
-      "line": 147,
+      "line": 144,
       "literal": "10.149416064096535",
       "sig_digits": 17,
       "spread": "NARROW",
@@ -565,6 +712,79 @@
         "computations/deltalambda/rev-e-infinity-search-reduction.witness.json"
       ],
       "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/deltalambda/vol4_4he_snappy_falsification_probe.py",
+      "line": 45,
+      "literal": "7.327724753417752",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/binding-bring-enhancement-compare.witness.json",
+        "computations/binding-endomorphism-deuteron.witness.json",
+        "computations/binding-link-volumes.witness.json"
+      ],
+      "witness_count": 24,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/deltalambda/vol4_4he_snappy_falsification_probe.py",
+      "line": 45,
+      "literal": "8.286316817806593",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/binding-link-volumes.witness.json",
+        "computations/bk-crossing-coordination.witness.json",
+        "computations/deltalambda/alpha-activation-brunnian.witness.json",
+        "computations/deltalambda/alpha-cluster-volume-additivity.witness.json"
+      ],
+      "witness_count": 10,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/eigenvalue_reeb_extension_h4_h5.py",
+      "line": 96,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json"
+      ],
+      "witness_count": 8,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/em_linking_cusp_geometry_probe.py",
+      "line": 75,
+      "literal": "7.327724753417752",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/binding-bring-enhancement-compare.witness.json",
+        "computations/binding-endomorphism-deuteron.witness.json",
+        "computations/binding-link-volumes.witness.json"
+      ],
+      "witness_count": 25,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/em_linking_cusp_geometry_probe.py",
+      "line": 81,
+      "literal": "8.286316817806592",
+      "sig_digits": 16,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/deltalambda/pion-radius-and-cusp-volume-gaps.witness.json",
+        "computations/probes/torsion-vs-nu-sdp.witness.json"
+      ],
+      "witness_count": 2,
       "deprecated_source": false
     },
     {
@@ -626,6 +846,21 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/hecke_core_legacy.py",
+      "line": 937,
+      "literal": "0.915965594177219015054603514932",
+      "sig_digits": 30,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/dirac-yekutieli-combinations-50dps.witness.json",
+        "computations/lambda-scale-proof-step4-h4-remainder.witness.json",
+        "computations/skein-proton-canonical.witness.json",
+        "computations/yekutieli-per-cell-alpha-em-derivation-probe.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/iterative_lp_dual_levels.py",
       "line": 266,
       "literal": "1.6331535640480814257473330892701240938276544598183",
@@ -650,6 +885,32 @@
         "computations/neutrino-mass-volume-exclusion.witness.json"
       ],
       "witness_count": 12,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/knot-particle-generation.py",
+      "line": 47,
+      "literal": "2.8281220883",
+      "sig_digits": 11,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/qbeta/dt-crossknot-snappy-slope-hardening.witness.json",
+        "computations/qbeta/dt-d1b-nz-gluing-invariant-entry.witness.json"
+      ],
+      "witness_count": 2,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/knot-volumes.py",
+      "line": 87,
+      "literal": "2.02988321281931",
+      "sig_digits": 15,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/hyperbolic-volumes.witness.json",
+        "computations/sweeps/wall-violations-sweep.witness.json"
+      ],
+      "witness_count": 2,
       "deprecated_source": false
     },
     {
@@ -800,7 +1061,7 @@
     },
     {
       "file": "computations/master_atlas_jacobian_80dps.py",
-      "line": 834,
+      "line": 823,
       "literal": "1836.152673426",
       "sig_digits": 13,
       "spread": "SHARED",
@@ -810,7 +1071,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -841,6 +1102,36 @@
         "computations/meson/deuteron-support-reachability.witness.json"
       ],
       "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/meson/positive_braid_hyperbolicity_by_length.py",
+      "line": 75,
+      "literal": "7.32772475342",
+      "sig_digits": 12,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/meson/meson-braid-syllable-bound.witness.json",
+        "computations/probes/gg_atom_word_volumes/gg-atom-word-volumes.witness.json",
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/qbeta/qbeta-c9-lambda-8g-derivation.witness.json"
+      ],
+      "witness_count": 5,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/meson/positive_braid_hyperbolicity_by_length.py",
+      "line": 76,
+      "literal": "2.02988321282",
+      "sig_digits": 12,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/em-linking-derived-c0-is-invisible-to-the-series.witness.json",
+        "computations/m-tau-knot-prediction.witness.json",
+        "computations/probes/qbeta-dkappa-bridge-shared-action.witness.json",
+        "computations/qbeta/qbeta-c3-barodd-sleak.witness.json"
+      ],
+      "witness_count": 9,
       "deprecated_source": false
     },
     {
@@ -990,7 +1281,7 @@
     },
     {
       "file": "computations/phase5/phase3c_a5_a7_knot_volume_targets.py",
-      "line": 66,
+      "line": 63,
       "literal": "0.915965594177219015054603514932",
       "sig_digits": 30,
       "spread": "SHARED",
@@ -1016,6 +1307,33 @@
         "computations/binding-link-volumes.witness.json"
       ],
       "witness_count": 25,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probe_4_validate_lanczos_on_he4.py",
+      "line": 84,
+      "literal": "19.835887443514437",
+      "sig_digits": 17,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/alpha/alpha-star-dominant-partitions.witness.json",
+        "computations/joint-tower-sdp-rust.witness.json",
+        "computations/probe-1-project-4he-on-dominant.witness.json"
+      ],
+      "witness_count": 3,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probe_4_validate_lanczos_on_he4.py",
+      "line": 85,
+      "literal": "20.735310518978903",
+      "sig_digits": 17,
+      "spread": "NARROW",
+      "witnesses": [
+        "computations/alpha/alpha-star-dominant-partitions.witness.json",
+        "computations/joint-tower-sdp-rust.witness.json"
+      ],
+      "witness_count": 2,
       "deprecated_source": false
     },
     {
@@ -1146,15 +1464,48 @@
       "deprecated_source": false
     },
     {
-      "file": "computations/probes/axial_qwe/mirror_we_probe.py",
-      "line": 105,
-      "literal": "1.68581271451671",
-      "sig_digits": 15,
-      "spread": "NARROW",
+      "file": "computations/probes/arrow_a_stateintegral_saddle.py",
+      "line": 193,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
       "witnesses": [
-        "computations/probes/magnetic_moment_definition/chiral-three-strand.witness.json"
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json"
       ],
-      "witness_count": 1,
+      "witness_count": 8,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probes/arrow_a_stateintegral_saddle.py",
+      "line": 193,
+      "literal": "7.3277247534",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/binding-link-volumes.witness.json",
+        "computations/em-linking-derived-c0-is-invisible-to-the-series.witness.json",
+        "computations/em-linking-quotient-kernel-correction.witness.json",
+        "computations/em-linking-zero-mean-closes-c0.witness.json"
+      ],
+      "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probes/atom_closure_geometry_probe.py",
+      "line": 129,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json"
+      ],
+      "witness_count": 8,
       "deprecated_source": false
     },
     {
@@ -1217,9 +1568,10 @@
       "sig_digits": 15,
       "spread": "NARROW",
       "witnesses": [
+        "computations/b-over-a.witness.json",
         "computations/probes/hbar-q-order-of-binding-observables-probe.witness.json"
       ],
-      "witness_count": 1,
+      "witness_count": 2,
       "deprecated_source": false
     },
     {
@@ -1318,12 +1670,12 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
       "file": "computations/probes/coloured_ladder/volume_order_rule_probe.py",
-      "line": 38,
+      "line": 35,
       "literal": "2.02988321281930725004240510855",
       "sig_digits": 30,
       "spread": "SHARED",
@@ -1338,7 +1690,7 @@
     },
     {
       "file": "computations/probes/coloured_ladder/volume_order_rule_probe.py",
-      "line": 39,
+      "line": 36,
       "literal": "2.82812208833078316276389880928",
       "sig_digits": 30,
       "spread": "SHARED",
@@ -1421,21 +1773,6 @@
       "deprecated_source": false
     },
     {
-      "file": "computations/probes/electron_mass_origin_probe.py",
-      "line": 30,
-      "literal": "1836.152673426",
-      "sig_digits": 13,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/codata-corpus-vintage-scan.witness.json",
-        "computations/eightfold/level3-su3-channel.witness.json",
-        "computations/meson-per-knot-density.witness.json",
-        "computations/meson-vol-density.witness.json"
-      ],
-      "witness_count": 12,
-      "deprecated_source": false
-    },
-    {
       "file": "computations/probes/electron_weight/electron_log_weight_probe.py",
       "line": 34,
       "literal": "1836.152673426",
@@ -1447,7 +1784,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -1477,7 +1814,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -1492,12 +1829,57 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probes/finite_q_volume_conjecture_probe.py",
+      "line": 89,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probes/finite_q_volume_conjecture_probe.py",
+      "line": 95,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/probes/finite_q_volume_conjecture_probe.py",
+      "line": 148,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json"
+      ],
+      "witness_count": 7,
       "deprecated_source": false
     },
     {
       "file": "computations/probes/fivetwo_saddle_values.py",
-      "line": 193,
+      "line": 191,
       "literal": "1.3790860299",
       "sig_digits": 11,
       "spread": "NARROW",
@@ -2004,7 +2386,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -2045,7 +2427,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -2060,7 +2442,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -2269,7 +2651,7 @@
         "computations/meson-per-knot-density.witness.json",
         "computations/meson-vol-density.witness.json"
       ],
-      "witness_count": 12,
+      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -2520,7 +2902,7 @@
     },
     {
       "file": "computations/probes/qbeta_5two_route55_saddle_is_plastic_probe.py",
-      "line": 159,
+      "line": 157,
       "literal": "0.9717306814686482591277741699",
       "sig_digits": 28,
       "spread": "NARROW",
@@ -2532,7 +2914,7 @@
     },
     {
       "file": "computations/probes/qbeta_5two_route56_flattened_pentagon_probe.py",
-      "line": 201,
+      "line": 200,
       "literal": "0.9717306814686482591277741699",
       "sig_digits": 28,
       "spread": "NARROW",
@@ -2544,7 +2926,7 @@
     },
     {
       "file": "computations/probes/qbeta_5two_route57_on_the_cut_probe.py",
-      "line": 178,
+      "line": 179,
       "literal": "0.9717306814686482591277741699",
       "sig_digits": 28,
       "spread": "NARROW",
@@ -3127,45 +3509,6 @@
       "deprecated_source": false
     },
     {
-      "file": "computations/probes/shell_coulomb_attribution/deformed_well_probe.py",
-      "line": 238,
-      "literal": "1.23672737472",
-      "sig_digits": 12,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/light_band_oes/light-band-oes-smooth-curvature.witness.json",
-        "computations/probes/shell_coulomb_attribution/shell-coulomb-attribution-oes-level-spacing.witness.json"
-      ],
-      "witness_count": 2,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/shell_coulomb_attribution/deformed_well_probe.py",
-      "line": 238,
-      "literal": "0.541925397817",
-      "sig_digits": 12,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/light_band_oes/light-band-oes-smooth-curvature.witness.json",
-        "computations/probes/shell_coulomb_attribution/shell-coulomb-attribution-oes-level-spacing.witness.json"
-      ],
-      "witness_count": 2,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/shell_coulomb_attribution/deformed_well_probe.py",
-      "line": 239,
-      "literal": "0.343193129329",
-      "sig_digits": 12,
-      "spread": "NARROW",
-      "witnesses": [
-        "computations/probes/light_band_oes/light-band-oes-smooth-curvature.witness.json",
-        "computations/probes/shell_coulomb_attribution/shell-coulomb-attribution-oes-level-spacing.witness.json"
-      ],
-      "witness_count": 2,
-      "deprecated_source": false
-    },
-    {
       "file": "computations/probes/sm8w_bring_ngen3_ckm_tau/sm8w_bring_ngen3_ckm_tau_probe.py",
       "line": 732,
       "literal": "2.828122088330783",
@@ -3242,7 +3585,7 @@
     },
     {
       "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-      "line": 197,
+      "line": 194,
       "literal": "0.489899384255",
       "sig_digits": 12,
       "spread": "SHARED",
@@ -3257,7 +3600,7 @@
     },
     {
       "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-      "line": 197,
+      "line": 194,
       "literal": "0.676821592386",
       "sig_digits": 12,
       "spread": "SHARED",
@@ -3272,7 +3615,7 @@
     },
     {
       "file": "computations/probes/the_binding_arc_was_measured_in_float64_probe.py",
-      "line": 197,
+      "line": 194,
       "literal": "0.907262265533",
       "sig_digits": 12,
       "spread": "SHARED",
@@ -3413,6 +3756,96 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 103,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 117,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 118,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 127,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 142,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/q_beta_complex_q_test1_phaseA_v2.py",
+      "line": 150,
+      "literal": "3.141592653589793",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json",
+        "computations/qns-pair-riccati-probe.witness.json",
+        "computations/reeb-rotation-pn-test-reeb.witness.json",
+        "computations/rt-habiro-borromean-cross-validation.witness.json"
+      ],
+      "witness_count": 4,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/qbeta/ck_qgevrey_slope_probe.py",
       "line": 78,
       "literal": "0.008517234550156142",
@@ -3425,6 +3858,21 @@
         "computations/qbeta/qbeta-cosine-parametrisation-justification.witness.json"
       ],
       "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/qbeta/descartes_lambda_shape_upper_half_plane.py",
+      "line": 195,
+      "literal": "0.915965594177219015054603514932",
+      "sig_digits": 30,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/dirac-yekutieli-combinations-50dps.witness.json",
+        "computations/lambda-scale-proof-step4-h4-remainder.witness.json",
+        "computations/skein-proton-canonical.witness.json",
+        "computations/yekutieli-per-cell-alpha-em-derivation-probe.witness.json"
+      ],
+      "witness_count": 4,
       "deprecated_source": false
     },
     {
@@ -3515,11 +3963,10 @@
       "sig_digits": 12,
       "spread": "NARROW",
       "witnesses": [
-        "computations/probes/a3_connected_channel/a3_pauli_column_cap.witness.json",
         "computations/qbeta/qbeta-admissibility-is-a-magnitude.witness.json",
         "computations/qbeta/qbeta-frobenius-gram-h3.witness.json"
       ],
-      "witness_count": 3,
+      "witness_count": 2,
       "deprecated_source": false
     },
     {
@@ -3592,7 +4039,7 @@
         "computations/extensive-carrier-scale-inversion-probe.witness.json",
         "computations/m-p-substrate-identity-50dps.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 16,
       "deprecated_source": false
     },
     {
@@ -4055,6 +4502,21 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/qbeta/qbeta_t3_multiknot_binding_probe.py",
+      "line": 82,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json"
+      ],
+      "witness_count": 8,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/qbeta/qbeta_wenzl_habiro_chain_alpha.py",
       "line": 116,
       "literal": "2.06934257711516783787971951725",
@@ -4360,6 +4822,36 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/two_filtration_bridge_small_cases.py",
+      "line": 127,
+      "literal": "2.0298832128",
+      "sig_digits": 11,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/mp-dk-decisive-test.witness.json",
+        "computations/probes/arrow-a-stateintegral-saddle.witness.json",
+        "computations/probes/finite-q-volume-conjecture-probe.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/two_quark_volume_weighted_clean.py",
+      "line": 81,
+      "literal": "7.327724753417752",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/hardcoded-literal-audit.witness.json",
+        "computations/binding-bring-enhancement-compare.witness.json",
+        "computations/binding-endomorphism-deuteron.witness.json",
+        "computations/binding-link-volumes.witness.json"
+      ],
+      "witness_count": 25,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/vol_density_deuteron_perknot_probe.py",
       "line": 46,
       "literal": "4.40083251612304610144120386564",
@@ -4388,8 +4880,68 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/whitehead_c0_tower.py",
+      "line": 43,
+      "literal": "2.029883212819307",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/audits/drifted-witness-copy-audit.witness.json",
+        "computations/deltalambda/pion-radius-and-cusp-volume-gaps.witness.json",
+        "computations/m-tau-complex-volume-search.witness.json",
+        "computations/neutrino-mass-volume-exclusion.witness.json"
+      ],
+      "witness_count": 12,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/whitehead_c0_tower.py",
+      "line": 44,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c-sigma.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/whitehead_c0_tower_hi.py",
+      "line": 38,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c-sigma.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/whitehead_c_sigma.py",
+      "line": 36,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json",
+        "computations/whitehead-p-exponent.witness.json"
+      ],
+      "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/whitehead_c_sigma_torsion.py",
-      "line": 548,
+      "line": 545,
       "literal": "1.3828105122579213",
       "sig_digits": 17,
       "spread": "NARROW",
@@ -4481,6 +5033,51 @@
       "deprecated_source": false
     },
     {
+      "file": "computations/whitehead_saddle.py",
+      "line": 40,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c-sigma.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json"
+      ],
+      "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/whitehead_van_der_veen.py",
+      "line": 41,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c-sigma.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json"
+      ],
+      "witness_count": 6,
+      "deprecated_source": false
+    },
+    {
+      "file": "computations/whitehead_volume_search.py",
+      "line": 43,
+      "literal": "3.663862376708876",
+      "sig_digits": 16,
+      "spread": "SHARED",
+      "witnesses": [
+        "computations/probes/qbeta-sdp-angle-offset-theta.witness.json",
+        "computations/whitehead-c-sigma.witness.json",
+        "computations/whitehead-c0-tower.witness.json",
+        "computations/whitehead-kashaev-statesum.witness.json"
+      ],
+      "witness_count": 7,
+      "deprecated_source": false
+    },
+    {
       "file": "computations/witness_raw_float64_audit.py",
       "line": 613,
       "literal": "128.04411076744893",
@@ -4562,8 +5159,8 @@
       "deprecated_source": false
     },
     {
-      "file": "tools/qou-substrate/python/qou_substrate/_constants_f64.py",
-      "line": 50,
+      "file": "tools/qou-substrate/python/qou_substrate/constants.py",
+      "line": 87,
       "literal": "2.0298832128193074",
       "sig_digits": 17,
       "spread": "SHARED",

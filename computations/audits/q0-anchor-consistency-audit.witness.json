@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T16:48:16.704737+00:00",
-  "commitSha": "08cd918a9a99d2fa451fc54db3050c88cc6e63ba",
+  "computedAt": "2026-12-05T14:18:49.794356+00:00",
+  "commitSha": "15cf4837f45953604368ef5e6fd9d2e4fd3da793",
   "assertions": [
     {
       "name": "no_q0_flip",
@@ -34,7 +34,7 @@
   "computation": "q0-anchor-consistency-audit",
   "scriptFile": "q0_anchor_consistency_audit.py",
   "scriptHash": "e7ef14f0a293",
-  "scriptCommitSha": "f7a1a71c9b465ed1a0a28c29fdd34b1a243cccd7",
+  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -57,15 +57,15 @@
   "description": "Flip-flop detector: enforces that each witness's q0Value matches the canonical pin for its q0Anchor (muon vs proton). Q0_FLIP is a CI-failing anchor/value disagreement. Anchor recording landed in PR #4020. Q0_INDEPENDENT records a producer that never reads q₀ at all — a positive, producer-declared statement, distinct from Q0_AMBIGUOUS (depends on q₀, pin undetermined) and from Q0_ANCHOR_MISSING (nothing recorded). Q0_ANCHOR_UNRECOGNISED is an anchor label that maps to no pin, so NO comparison was made — also CI-failing, because 'could not check' is not green, but not a flip and counted apart from one.",
   "data": {
     "counts": {
-      "Q0_OK": 2063,
-      "Q0_AMBIGUOUS": 23,
+      "Q0_OK": 2058,
+      "Q0_AMBIGUOUS": 24,
       "Q0_AMBIGUOUS_NO_REASON": 11,
       "Q0_INDEPENDENT": 382,
       "Q0_INDEPENDENT_NO_REASON": 6,
       "Q0_COMPARISON": 59,
       "Q0_COMPARISON_NO_REASON": 0,
       "Q0_COMPARISON_NO_VALUES": 7,
-      "Q0_ANCHOR_MISSING": 1388,
+      "Q0_ANCHOR_MISSING": 1386,
       "Q0_VALUE_MISSING": 176,
       "Q0_AUDIT_EXEMPT": 100,
       "Q0_PARSE_ERROR": 0,
@@ -3101,14 +3101,6 @@
         },
         {
           "witness": "laplace-sum-theta-exactness.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "light-band-oes-far-curvature.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "light-band-oes-isobar-slope-split.witness.json",
           "detail": ""
         },
         {
@@ -8242,10 +8234,6 @@
           "detail": ""
         },
         {
-          "witness": "joint-tower-sdp-rust.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "k-star-search-phase5d-5.witness.json",
           "detail": ""
         },
@@ -10866,10 +10854,6 @@
           "detail": ""
         },
         {
-          "witness": "octahedral-coset-labels.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "octahedral-tv.witness.json",
           "detail": ""
         },
@@ -11334,23 +11318,11 @@
           "detail": ""
         },
         {
-          "witness": "junction-lowspin-21.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "junction-singlet-18.witness.json",
           "detail": ""
         },
         {
           "witness": "junction-singlet.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "junction-transfer-markov.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "junction-transfer-table.witness.json",
           "detail": ""
         },
         {
@@ -16853,6 +16825,10 @@
         },
         {
           "witness": "em-linking-zero-mean-closes-c0.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "joint-tower-sdp-rust.witness.json",
           "detail": ""
         },
         {

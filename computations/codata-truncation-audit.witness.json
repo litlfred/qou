@@ -1,20 +1,20 @@
 {
   "engine": "python-stdlib",
-  "computedAt": "2026-12-05T16:51:20.486179+00:00",
+  "computedAt": "2026-12-05T14:23:15.827485+00:00",
   "computation": "codata-truncation-audit",
   "scriptFile": "codata_truncation_audit.py",
   "description": "Hand-typed CODATA/substrate constants that are a short prefix of the canonical value, and so compute a different number. Separates that class from exact duplication, which is qou-46ke's original and much larger scope. Canonical values are read from codata_constants / q_parameter at run time, never typed here.",
   "min_shared_digits": 6,
-  "truncated_total": 86,
-  "truncated_files": 79,
+  "truncated_total": 82,
+  "truncated_files": 75,
   "divergent_total": 58,
   "divergent_files": 52,
   "rounded_total": 10,
   "rounded_files": 9,
-  "blocking_total": 154,
+  "blocking_total": 150,
   "by_constant": {
     "m_e": 12,
-    "q0": 60,
+    "q0": 56,
     "q0_muon": 44,
     "q0_muon_live": 10,
     "B_2H": 10,
@@ -93,15 +93,6 @@
     {
       "file": "computations/audits/muon_pin_migration_stage1_inventory.py",
       "line": 114,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/audits/n13_n15_strand_removal_state_probe.py",
-      "line": 58,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -408,33 +399,6 @@
     {
       "file": "computations/probes/aomega_o2_stokes_to_observable_mechanism.py",
       "line": 70,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/axial_qwe/axial_qwe_probe.py",
-      "line": 13,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/axial_qwe/mirror_we_probe.py",
-      "line": 14,
-      "constant": "q0",
-      "literal": "1.1099785827513808",
-      "canonical": "1.1099785827513808075916690956107688798744991218736",
-      "verdict": "TRUNCATED",
-      "use_instead": "q_parameter.Q_MP"
-    },
-    {
-      "file": "computations/probes/axial_qwe/np_charged_current_probe.py",
-      "line": 12,
       "constant": "q0",
       "literal": "1.1099785827513808",
       "canonical": "1.1099785827513808075916690956107688798744991218736",
@@ -1415,8 +1379,8 @@
     }
   ],
   "scriptHash": "a68397977099",
-  "scriptCommitSha": "f7a1a71c9b465ed1a0a28c29fdd34b1a243cccd7",
-  "commitSha": "08cd918a9a99d2fa451fc54db3050c88cc6e63ba",
+  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
+  "commitSha": "15cf4837f45953604368ef5e6fd9d2e4fd3da793",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
