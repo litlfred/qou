@@ -19,6 +19,7 @@ Issue #11933. Lean: `QOU/Core/QGammaTower.lean` (new), with `QOU/Core/QGammaStep
 | 6 | Divided powers `X^{(n)} = Xⁿ/[n]_q!`, `[n+1]·X^{(n+1)} = X·X^{(n)}` | **Derived** (`dpow_succ_mul`, `dpow_mul_fact`), needs `[n]_q! ≠ 0` |
 | 6b | q-binomial symmetry `[k+m choose k] = [k+m choose m]`; bar involution `q^n [n+1]_{q⁻¹} = [n+1]_q` (the integer reflection `q ↦ q⁻¹`) | **Derived** (`qBinom_comm`, `qInt_inv`) |
 | 6c | Sheet ideals, division-free: `c_j(a)=Π_{i<j}(1−aqⁱ)`, `c_j ∣ c_k` for `j≤k`, chain `(c_0)=⊤ ⊇ (c_1) ⊇ ⋯`, regions decrease (unit `c_k` ⇒ unit `c_j`), `c_j=0 ⇔ ∃ i<j, aqⁱ=1` over a domain | **Derived** (`cPoch_dvd`, `sheetIdeal_antitone`, `isUnit_cPoch_of_le`, `cPoch_eq_zero_iff`) |
+| 6d | Integer beta `B_q(m,n)=[m]![n]!/[m+n]!` with the cocycle identity `B(x,y)B(x+y,z)=B(y,z)B(x,y+z)`; stage identity `Pₙ(a)·c_n(a)=(q;q)_n` for the Γ_q factors | **Derived** (`qBeta_cocycle`, `stage_mul_cPoch`), need nonvanishing of the factorials / `c_n` |
 | 7 | Analytic multiplication formula for Γ_q (the `n`-fold product over shifts, changing `q` to `q^n`) | **Cited**; item 4 is its integer shadow, the `q ↦ q^m` step |
 | 8 | Reflection: no simple q-Euler reflection; the product `Γ_q(x)Γ_q(1−x)` involves a q-periodic theta factor | **Cited**, not formalised |
 | 9 | Bohr–Mollerup-type uniqueness (log-convex solution of the functional equation with `Γ_q(1)=1`) | **Cited**; the classical case is used in `GammaMultiplication`, the q-case is not formalised |
