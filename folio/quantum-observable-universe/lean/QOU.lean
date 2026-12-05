@@ -293,6 +293,7 @@ import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Core.MonomialAlgebraicCut
 import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
 import QOU.Core.GammaMonomialCuts
+import QOU.Core.GammaMonomialAlgebra
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
