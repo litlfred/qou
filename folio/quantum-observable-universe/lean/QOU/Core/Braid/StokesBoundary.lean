@@ -31,7 +31,7 @@ set_option autoImplicit false
 
 namespace QOU.BraidKnot.StokesSurfaceBoundary
 
-open QOU.Mathlib.NonAbelianStokes
+open NonAbelianStokes
 
 /-! ## Part 1 — boundary holonomy = braid Hecke image (PROVABLE-NOW item 1)
 
