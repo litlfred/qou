@@ -3187,6 +3187,17 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-04: QCD-only lattice g_A target for the g_A^(0) row (bean qou-j0m5).
   { id: "flag2024" },
   { id: "wilkinson1982" },
+  { id: "czarnecki-marciano-sirlin2019" },
+  { id: "czarnecki-marciano-sirlin2018" },
+  { id: "czarnecki-marciano-sirlin2004" },
+  { id: "seng-et-al2018" },
+  { id: "seng-gorchtein-ramsey-musolf2019" },
+  { id: "cirigliano-et-al2022" },
+  { id: "hardy-towner2020" },
+  { id: "hayen-et-al2018" },
+  { id: "marciano-sirlin2006" },
+  { id: "dashen-jenkins-manohar1995" },
+  { id: "rowell-stong-wang2009" },
   { id: "jackson1957" },
   // 2026-11-23: consolidated prior-art package (bean qou-cvu9).
   { id: "abramsky-coecke2004" },
@@ -3366,9 +3377,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "colin-de-verdiere1994" },
   { id: "seng2018" },
   { id: "cirigliano2022" },
-  { id: "marciano-sirlin2006" },
   { id: "hayen2018" },
-  { id: "hardy-towner2020" },
   { id: "dashen-jenkins-manohar1994" },
   { id: "cabibbo1963" },
   { id: "kobayashi-maskawa1973" },
@@ -3797,6 +3806,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "waldschmidt2004-open-diophantine" },
   { id: "waldschmidt2006-periods" },
   { id: "wolfart-wustholz1985" },
+  { id: "andersen1992" },
+  { id: "boe-kujawa-nakano2019" },
+  { id: "gruber2023" },
+  { id: "kondo-saito2009" },
+  { id: "lachowska2002" },
+  { id: "negron2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

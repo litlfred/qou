@@ -1,0 +1,21 @@
+import itertools, json
+R=8
+pts=[(x,y,z) for x in range(-R,R+1) for y in range(-R,R+1) for z in range(-R,R+1) if (x+y+z)%2==0]
+pts.sort(key=lambda p:(p[0]**2+p[1]**2+p[2]**2,p))
+nn=[(a,b,c) for a in (-1,0,1) for b in (-1,0,1) for c in (-1,0,1) if a*a+b*b+c*c==2]
+rows=[];S=set()
+E=0
+for n,p in enumerate(pts[:600],1):
+    for d in nn:
+        if (p[0]+d[0],p[1]+d[1],p[2]+d[2]) in S: E+=1
+    S.add(p)
+    rows.append((n,E,(6*n-E)/n**(2/3)))
+sel=[r for r in rows if 2<=r[0]<=500]
+p1=all(0.926<=r[2]<=7.862 for r in sel)
+p2=all(r[2]>3.665 for r in sel)
+tail=[r[2] for r in rows if 200<=r[0]<=500]
+p3=(max(tail)-min(tail))/min(tail)<0.10
+print("P1",p1,"P2",p2,"P3",p3,"tail min/max",min(tail),max(tail))
+for n in (3,13,55,100,200,500): print(rows[n-1])
+print("min k",min(r[2] for r in sel),"max k",max(r[2] for r in sel))
+json.dump({"P1":p1,"P2":p2,"P3":p3,"rows":[list(r) for r in rows if r[0] in (2,3,4,13,55,100,200,300,400,500)]},open("fcc-contact.witness.json","w"),indent=1)
