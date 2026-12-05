@@ -49,4 +49,8 @@ So the recasting is possible only as: colour value = eigenvalue of a winding gen
 
 **Default if nothing is decided:** nothing changes. **Recommendation (judgement):** record S1 as a remark (no register change), and hold S2 as an optional re-statement. No register row is edited by this PR. Any edit to N30, N34 or N35 waits for an owner card.
 
-Open and unverified: the `a² ≠ b²` question for N30's normalisation; whether `Q_1Q_2Q_3 = 1` is the right image of `Λ³W ≅ 𝟙` under the quantum normalisation (it is for `gl_3 → sl_3` weights, not checked for the twisted `q`).
+Checked after the first version (2026-12-05):
+
+- **Convention D and (1³): verified.** `QOU.SchurWeyl.ocneanuWeight_conventionD_eq_zero_of_three_rows` (`lean/HeckeTemperleyLieb/OcneanuWeight.lean:158`) is proved over any field with `q²+1 ≠ 0`: at `z = q³/(q²+1)` the weight of every Young diagram with a nonempty third row is `0` (the cell `(2,0)` of content `−2` kills a numerator factor). The only `sorry` in the file is the word inside a docstring. I read the proof; I did not re-run `lean`. So the colour-singlet column (1³) carries Markov weight 0 under convention D, as the corpus says. N30's factor is a scalar on the baryon, not that weight, so there is no contradiction, but the two must be kept apart in prose.
+- **N30 parameters: still open, sharper.** The colour `σ` has eigenvalues `{q, −q⁻¹}` with `q = t³` (`LabelledMassTrace.lean:20`, `sl3_colour_factor_probe.py:5`). The corpus block does not state the weak parameter. If the weak braiding is Hecke with parameter `t`, then `a = t³`, `b = t`, `a² ≠ b²` unless `t⁴ = 1`, and one `σ` separates all four pair channels. If the weak parameter is also `t³`, the two mixed channels coincide. Which one is the case is a question for the author of N30.
+- **Still open:** whether `Q_1Q_2Q_3 = 1` is the right image of `Λ³W ≅ 𝟙` under the twisted `q`.
