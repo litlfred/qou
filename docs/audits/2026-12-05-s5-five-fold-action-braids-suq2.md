@@ -181,3 +181,22 @@ Convention-D weights on H₃: y₍₃₎ = (q⁴+1)/(q²+1)², y₍₂,₁₎ = 
 - Electron and trefoil agree at this root although they are different rational functions of q (they differ off Φ₁₀): a coincidence of the specialisation, not a relation of words.
 - **Reading for the beta lead.** Averaging over the Z/4 orbit removes √5 and cannot produce it. √5 enters only as the odd component, and a given observable has it with an undetermined rational weight (3/4, −5, 1/4, −1/2 here), i.e. through a *branch choice* (Fibonacci versus Yang–Lee), which is the selection the flag rule warns about. No Q_n quantity was evaluated, so there is no hit or miss against 2.2360 to report; the multiplier is not shown to be √5 or to come from this. Scale caveat from the Q_β thread acknowledged: the root-of-unity √5 is exact and the real substrate q₀ ≈ 1.11 is not at the root, so a link needs a q-deformation of √5 (e.g. 2[2]_q − 1 or a q-analogue), which this part does not supply. Their candidate list (PR 12148 audit) was not read here.
 - **Flag, not derivation:** nothing wired; scope (a). Next: hexagons, three-row shapes (not run).
+
+# Part H: hexagon in the 2-dimensional fusion block (preregistered, run)
+Probe `hexagon_probe.py`, output `hexagon_out.txt` (sympy at 40 digits, not float64; exact algebraic closure is the Part B/E result).
+Literature: Kitaev 2006 (anyons, Fibonacci data R₁ = e^{−4πi/5}, R_τ = e^{3πi/5}, θ_τ = e^{4πi/5}), Bonderson thesis 2007, Rowell–Stong–Wang 2009. Not re-read.
+
+**Preregistration.** With x = R_τ/R₁ from Part B/E, the ribbon relations R₁² = θ⁻², R_τ² = θ⁻¹ fix the scale R₁ = x⁻², R_τ = x⁻¹. Then (P-H1) Yang–Baxter holds, (P-H2) the monodromy
+(F B₁)³ is a scalar (the 2-dimensional form of the two hexagons for τ⊗τ→τ), and (P-H3) the two ribbon relations give the same twist θ. Negative if any fails for any of Fib, Fib̄, YL, ȲL.
+Limit: this checks the hexagon in the single block Hom(τ³, τ) only; the remaining hexagon components with the vacuum channel are not run, so it is a necessary-condition check.
+
+**Results.** All four structures pass: YB residual < 1e-175, (F B₁)³ off-scalar < 1e-170, one twist θ from both ribbon relations.
+| structure | θ | (F B₁)³ |
+|---|---|---|
+| Fibonacci | e^{4πi/5} | e^{−4πi/5} = θ⁻¹ |
+| Fib mirror | e^{−4πi/5} | e^{4πi/5} |
+| Yang–Lee | e^{2πi/5} | e^{−2πi/5} |
+| YL mirror | e^{−2πi/5} | e^{2πi/5} |
+
+Reading: mirror is complex conjugation of all data; Fibonacci ↔ Yang–Lee is ζ ↦ ζ² (θ: e^{4πi/5} ↦ e^{8πi/5} = e^{−2πi/5}, which is the YL-mirror entry). The Z/4 orbit of Parts B/E is reproduced at the level of θ.
+**Not run:** three-row shapes at q² ∈ μ₅ (part of the (3,1,1) question); full-category hexagons; nucleon binding and beta observables.
