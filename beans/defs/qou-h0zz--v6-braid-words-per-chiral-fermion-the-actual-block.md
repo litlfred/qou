@@ -507,3 +507,7 @@ Owner tapped "Convention, close the gap" (2026-12-05 ~10:19Z): the overall sign 
 ## 2026-12-05 — reopened
 
 Kept open: Q_e = −1 is recorded as the working convention, but the owner then asked whether the sign can be derived; that derivation is being explored in the Y = 1/3 thread (PR #11805).
+
+## 2026-12-05 — sign of hypercharge recorded as a convention (N41)
+
+PR #11805 (merged), `QOU.StandardModel.QuarkHyperchargeFromDeterminant`: the volume forms of V and W plus one neutral lepton fix −6Q̄·Q_e = 1 and every relative sign (hydrogen neutral). Reversing Y keeps every input and reverses every charge, so the sign of Y is the overall sign convention of charge. Owner card 2026-12-05 10:34Z, verbatim "A: convention tied to crossings". Recorded as named choice N41 (the electron, primal weights, has charge −1; tied to weights, not crossings, under Route A) in PR #11822 / issue #11820. The sign item of this bean is closed as a convention. Y = 1/3 stays Conditional (class `HyperchargeInputs`, no instance). The bean stays open for its other items (per-fermion braid words).
