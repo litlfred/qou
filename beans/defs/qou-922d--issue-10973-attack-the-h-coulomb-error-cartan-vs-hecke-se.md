@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T10:15:00Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,7 @@ completed and close the issue. Otherwise record what is still open here.
 5. Try to derive c, or show it 
 
 [... truncated; see the issue]
+
+## 2026-12-05 — answered by PR #10975
+
+PR #10975 answers the Cartan-vs-Hecke question; it is complete and in the merge train but NOT yet merged (checked 2026-12-05), so this bean stays todo until it merges. What stays open after it is length c / spacing d, which belongs to qou-mbfv.
