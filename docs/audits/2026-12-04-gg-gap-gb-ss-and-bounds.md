@@ -167,6 +167,27 @@ algebras (arXiv:1601.08231).
 
 Rows 1→2 and 3→4 show the same `d₂`, `d₄` pattern.
 
+## `n = 6`, degree-one row (2026-12-05, computation mod `2⁶¹ − 1` at random `h`, not Lean)
+
+`computations/probes/gb_spectral_sequence_presentation_probe.py` records a 1-cochain by its values on the
+generators `T_s` and takes `d c` as the Leibniz defect on the Coxeter relations. It reproduces the
+bar-complex pages for `n = 3, 4, 5` exactly. At `n = 6` the run takes about 7 minutes.
+
+- `E₁^{*,1}` at `n = 6` has weights `−14: 3`, `−13: 4`, `−12: 2`, `−10: 2`, `−9: 1`, `−8: 2`, `0: 1`.
+- The differentials are:
+  - `d₂` kills `L`, all three weight-`−14` classes, three of the weight-`−13` classes, the two weight-`−8`
+    classes, the weight-`−9` class, and one weight-`−10` class.
+  - `d₄` kills the other weight-`−10` class.
+  - `d₆` kills the last weight-`−13` class.
+  - `d₁₄` kills one weight-`−12` class.
+- The other weight-`−12` class lies in every `Z_r`. It is a target, not a source. `centre(NC₆)` has
+  dimension `12 = p(6) + 1`, with lengths `0, 8, 9, 10, 12, 13³, 14³, 15`. For `n ≤ 5`, `centre(NC_n)` has
+  dimension `p(n)`. One length-14 central element supports `d₂` into row one and hits that class. So
+  `E_∞^{0} = p(6)` and `E_∞^{1} = 0`, as the abutment requires.
+- **New for `n = 6`:** the first differential out of row 0 is `d₂`, from the length-14 central element.
+- The longest differential out of row one, for `n = 2, …, 6`, is `d₂, d₄, d₆, d₁₀, d₁₄`, that is
+  `2 × (1, 2, 3, 5, 7)`. This is an observation only. `n = 7` (5040 basis elements) is beyond this solver.
+
 ## What remains open
 
 - `n ≥ 5` pages. **Update (2026-12-05):** the `d_{2(n−1)}` guess is false. The degree-one row at `n = 5`
