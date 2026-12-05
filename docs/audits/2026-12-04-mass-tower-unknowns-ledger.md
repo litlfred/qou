@@ -607,3 +607,176 @@ fixes one product of them. Next: find which products are already fixed by derive
 are really free.
 
 **Applied (owner card 23:36Z, "Apply both rewordings")**: N13 and N25 reworded in `intro-named-choices.md` and `mtower-assumed-principles.md` (item 10); count unchanged.
+
+### Counting the free bits among N20, N24, N25 (M5, Dec 5 00:10Z)
+
+Facts used: x_k = 1/R̂_k ∈ (0,1] (Cauchy–Schwarz on the averaged chart); every variant of the
+scored form s·Σ w (g(·) − g(1)) vanishes on the vacuum, so N18's vacuum condition fixes none of
+the bits; f and f_B are both increasing, f(1/x) is decreasing.
+- **Sign.** The sign of every binding is s(N24) × (orientation sign of N25). N20 does not enter
+  it. The stretch ruling fixes this product: one bit, already ruled.
+- **Finiteness.** `boson_pole_ge_one` (Lean, CentreAveragingRing): the bosonic slot has poles at
+  fugacities x = q^{2m+1} ≥ 1. Evaluated at R̂_k ≥ 1 (the orientation N25 rejects) it meets them
+  (q₀^1 ≈ 1.11 is in the range of R̂); evaluated at x_k ≤ 1 it never does (`boson_slot_factor_pos`).
+  So the cell (boson, R̂) is excluded.
+- **Count.** 2 × 2 × 2 = 8 sign/statistic/orientation cells; finiteness removes 2; the stretch
+  ruling halves the rest: **3 admissible charts** remain, (exclusion, 1/R̂) [production],
+  (boson, 1/R̂) and (exclusion, R̂). Caveat on the sign: the register derives the stretch
+  criterion (former N22) *from* N24 and N25, so "N24 follows from N25 plus the stretch ruling" is
+  the same relation read backwards, and retiring N24 would only move the bit into a restored N22.
+  No count change. What is new is the finiteness exclusion: N20 and N25 together are a three-way
+  choice, not two independent bits, and N20 is free only in the fidelity orientation. Θ (F12e)
+  stays inside the (exclusion, R̂) cell.
+
+### N18 lead: the centre chart is not multiplicative under connected sum (M5, Dec 5 ~01:10Z)
+
+Probe `computations/probes/mtower/m5_connected_sum_probe.py` (output `.K3.out.txt`, q₀). For a
+braid connected sum W₁ # W₂ (one shared strand) it prints R̂(W₁#W₂)/(R̂(W₁)R̂(W₂)).
+
+| sum | k = 1 | k = 2 | k = 3 | herm chart |
+|---|---|---|---|---|
+| Hopf # trefoil | 0.7249 | 0.7549 | 0.8122 | 1 (all k) |
+| Hopf # Hopf | 0.9863 | 0.9446 | 0.9092 | 1 |
+| trefoil # figure-eight | 0.6999 | 0.6322 | 0.7054 | 1 |
+
+The herm chart is exactly multiplicative under # (so f applied to the whole word versus to the
+pieces differs only through the nonlinearity of f, as §2 says). The centre chart is strictly
+sub-multiplicative: a connected sum has a higher fidelity than its pieces. Consequences:
+- N18 (piece-locality) now carries more weight: without it, the centre chart would give two
+  unlinked-but-summed pieces a spurious *anti*-binding under the stretch criterion
+  (R̂(bound) < Π R̂(pieces)).
+- Lead for M1: the P-cell anti-binding under E_Z may be this effect, if the P-cell bound words
+  contain a #-decomposable part that the bond-piece split does not separate. Not checked yet.
+- Lead for N18 itself: the defect is a ratio of channel data. If it is a fixed function of
+  the pieces' channel distributions (π₁ ⋆ π₂ under fusion), N18 restated on E_Z data might be
+  derivable as "f acts on the fusion-convolved channel law".
+
+### Search for a multiplicative chart (owner, Dec 5 01:32–01:34Z: "we need one that is multiplicative, or at least search for one"; "divided powers… trace that has a version of the average… invariants on SU_q for subalgebras and sub-ideals"; "try a quantum Berry center")
+
+Three families tested at q₀ (probes in `computations/probes/mtower/`, outputs beside them):
+
+1. **Group averages over conjugation.** At generic q the image of B_n is dense in the unit group
+   of each block (Jones density), so the braid-conjugation average equals the average over all
+   units, which is E_Z (uniqueness, `CentreAveragingRing.tracial_eq_smul_trace`). E_Z is not
+   multiplicative (connected-sum probe above). So no conjugation-invariant *group* average is
+   multiplicative. The herm chart (no average) is exactly multiplicative but not conjugation
+   invariant.
+2. **Coloured-Jones monomials** (`m5_multiplicative_chart_probe.py`, `m5_monomial_search.py`).
+   Each Jt_j = J_j/[j+1] is a link invariant and multiplicative under #, so every Laurent monomial
+   Π Jt_j^{e_j} is a chart invariant under both Markov moves, conjugation and #, equal to 1 on the
+   unknot (checked: ratio exactly 1 on Hopf#trefoil, trefoil#fig-8; Hopf σ₀² = σ₀σ₁σ₀). But none
+   keeps the fidelity bound: e.g. R^top_k = Jt_{2k}/Jt_k² is 0.66 on Hopf and 1.12 on fig-8 at
+   k = 1, and a search over e_j ∈ [−2, 2], j = 1..4 finds **no** monomial with R ≥ 1 on nine
+   test links (Hopf±, trefoil±, fig-8, T(2,4), 5₁, G cell, P cell). So multiplicativity plus
+   link invariance costs the Cauchy–Schwarz bound x ≤ 1 (N25's domain).
+3. **Drinfeld-centre / braid-axis average** (`m5_axis_centre_probe.py`). The centre data t_J is
+   the annular (solid-torus) closure; pairing it with a meridian of colour a around the braid axis
+   gives G_a = Σ_J [(a+1)(J+1)] t_J, an invariant of closure ∪ axis. a = 0 is J_k (multiplicative,
+   Markov). For a ≥ 1 it is neither: #-ratio 1.01–1.16, stabilisation ratio 1.04–1.73 (k ≤ 2,
+   a ≤ 3). This also explains the stabilisation defect of E_Z: its data are solid-torus
+   invariants, and stabilisation is not a solid-torus move.
+
+Conclusion so far: among averages, multiplicativity under # comes only from the plain trace (a = 0)
+and what is built multiplicatively from it, and those lose x ≤ 1. Remaining routes: (i) E_Z on each
+prime piece of the canonical decomposition, extended multiplicatively (multiplicative by
+construction; uses N18); (ii) coideal (q-Onsager) subalgebras of U_q(sl₂), whose commutants are
+blob / type-B TL algebras with their own Markov traces (annular, Geck–Lambropoulou); (iii) monomial
+charts with the domain question of N25 reopened.
+4. **Barycentric (owner "quantum Berry center" = barycentric).** Take the channel law
+   π_J = [J+1] t_J / J_k(W) as barycentric coordinates on the simplex of channel idempotents, with
+   barycentre the Plancherel law μ_J = [J+1] d_J/[k+1]ⁿ. The centre chart is already a distance from
+   the barycentre: 1/x^Z = 1 + χ²(π‖μ). `m5_barycentric_probe.py` tests the Rényi family
+   (α = ½, 1 (= exp KL, the log / divided-power form), 2, 3): on Hopf # Hopf the #-ratio is
+   0.95–0.995, not 1; on most words π has negative entries (t_J < 0), so the log barycentre is
+   not even defined. The channel law is a signed measure, so barycentric divergences are the
+   wrong tool unless a positive law is found first.
+5. **Geometric barycentre of the spectrum (Fuglede–Kadison determinant).** Δ_τ(W) = exp τ(log|W|)
+   is the τ-weighted geometric mean of the spectrum, conjugation invariant and multiplicative for
+   *every* product, Δ(AB) = Δ(A)Δ(B) (Fuglede–Kadison 1952). But a conjugation-invariant
+   homomorphism from B_n to the positive reals factors through the abelianisation B_n → ℤ, so on
+   braid words Δ = Δ(σ)^{writhe}: only the writhe survives. Multiplicativity under all products is
+   too strong; the right requirement is multiplicativity under # only.
+
+So far the only #-multiplicative, conjugation-invariant charts found are the coloured-Jones
+monomials (family 2), which lose x ≤ 1, and E_Z applied per prime piece (route (i)), which is
+multiplicative by construction.
+
+Check for route (i): the production bound pieces are `bond(0) + shifted(Y, 1)` with
+bond(0) = (σ₀σ₁⁻¹)³ on strands 0–2 and Y on strands 1–3. The two parts share *two* strands
+(generator σ₁ occurs in both), so the bound word is not a visible braid connected sum, and the
+sub-multiplicativity of the centre chart under # does not act on it directly. Correction to the lead
+sent to M1: the P-cell anti-binding is not explained by a hidden # in the bound words, at least not
+a visible one. The nucleon words p, n, G are 3-strand closures (G is the Borromean rings, prime).
+So route (i) leaves production unchanged; it would only fix the rule for composite words.
+
+### Adopted (owner card 01:46Z): the averaged chart per prime piece; the others kept as backups
+
+Owner, card "Centre average per prime piece" (cmsg_01CLiYvjTLE97k3bqmy2GDQMH761WyzRSwihYQLVXuREn1),
+then *"Keep others as backup"* (01:46:35Z). Applied: `mass-tower-colour-fidelity.md` states
+R̂_k(L₁ # L₂) := R̂_k(L₁)R̂_k(L₂) on the canonical decomposition; Lean
+`CentreAveragingRing.primeLocalChart_mul`, `primeLocalChart_nil`, `one_le_primeLocalChart`
+(multiplicative, unknot 1, x ≤ 1 kept). Production pieces are prime: no number changes.
+Backups, in order: (1) herm chart, `QOU_MTOWER_CHART=herm`; (2) coloured-Jones monomials
+(exact link invariants, lose x ≤ 1); (3) coideal (q-Onsager) traces, untested; (4) SSS averages
+(route 2).
+
+### "Divided powers average" (owner 01:46:54Z): second divided-power moment, negative
+
+Under E_Z each block keeps only its first moment t_J/d_J. The next divided-power moment,
+E_Z(γ₂(W)) = tr(W_J²)/(2 d_J), gives the conjugation-invariant chart
+R^dp_k = [k+1]ⁿ J_k(W²)/J_k(W)² (`m5_dp_moment_chart_probe.py`). It equals R^Z on 2-strand words,
+fails x ≤ 1 on the G cell (R^dp_1 = 0.9971), is not Markov (stabilisation ratio 1.25–10.5) and not
+multiplicative (#-ratio 0.81–0.98). Negative; kept only as a record.
+
+### "q divided powers" (owner 01:47Z): the q-divided-power average
+
+The centre average divides block J by the integer d_J, which is not a divided-power denominator
+(`isUnit_card_of_tracial_state`). Its q-analogue, the balanced q-ballot number (q-hook formula; at
+k = 1, M_J is the two-row module (n−m, m), J = n − 2m),
+d_J(q) = [n]_q! [J+1]_q / ([m]_q! [n−m+1]_q!),
+has an inverse whose only denominators are q-factorials and q-integers, i.e. it lives in the
+q-divided-power ring. With the Cauchy–Schwarz normaliser Σ_J [J+1] d_J(q) in place of [2]ⁿ, the
+q-averaged chart keeps x ≤ 1 by construction and is conjugation invariant (it uses only the traces
+t_J). Probe `m5_q_divided_average_probe.py` (k = 1, q₀):
+
+| word | R^q | R^Z |
+|---|---|---|
+| Hopf σ₀² | 1.025851 | 1.025851 |
+| Hopf σ₀σ₁σ₀ | 1.983946 | 1.978614 |
+| trefoil | 2.138803 | 2.138803 |
+| fig-8 | 7.757415 | 7.743644 |
+| G cell | 1.0000174 | 1.0000021 |
+
+Near q₀ the q-average is the centre average to 3–4 digits. It inherits the same two defects
+(stabilisation ratio word-dependent, 1.35–2.23; #-ratio 0.71–0.99), so the prime-piece rule still
+applies to it. Next: (a) k ≥ 2 (q-weighted path counts on the fusion graph of V_k); (b) Lean the
+q-hook identity over a commutative ring so 1/d_J(q) is a ring element after inverting q-factorials;
+(c) a card on whether the q-average should replace E_Z's integer normaliser in production.
+
+### Which normaliser is derived (owner 01:55Z: "need to derive, justify the correct one")
+
+Owner cards 01:52Z ("Yes, after Lean + k≥2") and 01:54Z ("Kostka–Foulkes, clear denominators"),
+then *"Others as backup"* and *"Need to derive justify correct one"*. Before wiring, the derivation:
+
+1. **Within a block the normaliser is forced to be the integer d_J.** The average is unital
+   (E(1) = 1) and conjugation invariant. Lean `CentreAveragingRing.tracial_state_eq`: a tracial
+   functional with φ(1) = 1 on a block of dimension d is φ = tr · d⁻¹. A normaliser d' ≠ d gives
+   φ(1) = d/d' ≠ 1. So the q-normaliser cannot sit inside a unital conjugation-invariant average.
+2. **Across blocks the weights are forced by N13.** N13 (owner 23:36Z) says the centre state is
+   Markov, so block J carries weight [J+1] (the quantum dimension of V_J), and the chart is
+   x = (Σ[J+1] t_J)² / (Σ[J+1] d_J · Σ[J+1] t_J²/d_J).
+3. **Where the q-hook does appear canonically:** the canonical symmetrising trace of the Hecke
+   algebra, τ_H(T_w) = δ_{w,1}, has block weights proportional to the generic degrees D_λ(q), and
+   at k = 1, λ = (n−m, m), D_λ(q) is exactly the q-hook product d_J(q) (balanced). So the q-ballot is
+   a block *weight* of a different trace (the Hecke trace instead of the Markov trace), not a
+   within-block normaliser. Using it would mean changing N13 (Markov → Hecke), a register change.
+   A within-block q-normaliser would instead need a KMS (twisted) state tr(D_J ·)/tr(D_J) on M_J,
+   which is not conjugation invariant (only under units commuting with D_J).
+4. **Divided-power friendliness without a q-normaliser.** `chart_cleared` shows the chart with the
+   integer d_J is N/D over R[1/D] for one element D, so no block dimension has to be inverted on its
+   own.
+
+Result: the derived normaliser is the integer d_J (with Markov weights). The Kostka–Foulkes and
+cable q-hook normalisers are implemented in `computations/qnormaliser.py` as backups
+(`QOU_MTOWER_QNORM=kf|hook`; default `int`), not wired into production. Lean for them: `qint_sub_eq`
+(q-hook = Gaussian difference up to q^m) and `ballot_hook` (d_J(1) = d_J at k = 1).

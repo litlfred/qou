@@ -7,7 +7,7 @@ Run from the repository root:  python3 computations/probes/mtower/m5_centre_stab
 """
 import sys
 from pathlib import Path
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+K = int(sys.argv[1]) if len(sys.argv) > 1 and __name__ == "__main__" else 3
 sys.argv = ["x"]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1]))
@@ -28,12 +28,17 @@ def rz(word, n, k):
     return tomp(E.qint(k + 1) ** n * num / (j * j))
 
 
-WORDS = {"s0^2 (Hopf, meson)": ([SIG(0), SIG(0)], 2), "s0 s1 s0 (electron)": ([SIG(0), SIG(1), SIG(0)], 3),
-         "s0^3 (trefoil)": ([SIG(0)] * 3, 2), "G cell": (F2C.WG, 3)}
-print(f"q0 = {mp.nstr(q, 20)};  herm universal factor c+ = {mp.nstr(cp, 12)}")
-for name, (w, n) in WORDS.items():
-    for k in range(1, K + 1):
-        r0 = rz(w, n, k)
-        rp = rz(w + [SIG(n - 1)], n + 1, k)
-        rm = rz(w + [SINV(n - 1)], n + 1, k)
-        print(f"{name:22s} k={k}  R^Z={mp.nstr(r0, 12):>16s}  stab+/R={mp.nstr(rp / r0, 12):>16s}  stab-/R={mp.nstr(rm / r0, 12):>16s}")
+def main():
+    WORDS = {"s0^2 (Hopf, meson)": ([SIG(0), SIG(0)], 2), "s0 s1 s0 (electron)": ([SIG(0), SIG(1), SIG(0)], 3),
+             "s0^3 (trefoil)": ([SIG(0)] * 3, 2), "G cell": (F2C.WG, 3)}
+    print(f"q0 = {mp.nstr(q, 20)};  herm universal factor c+ = {mp.nstr(cp, 12)}")
+    for name, (w, n) in WORDS.items():
+        for k in range(1, K + 1):
+            r0 = rz(w, n, k)
+            rp = rz(w + [SIG(n - 1)], n + 1, k)
+            rm = rz(w + [SINV(n - 1)], n + 1, k)
+            print(f"{name:22s} k={k}  R^Z={mp.nstr(r0, 12):>16s}  stab+/R={mp.nstr(rp / r0, 12):>16s}  stab-/R={mp.nstr(rm / r0, 12):>16s}")
+
+
+if __name__ == "__main__":
+    main()
