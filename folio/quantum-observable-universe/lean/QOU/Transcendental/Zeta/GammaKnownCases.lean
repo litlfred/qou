@@ -1,4 +1,5 @@
 import QOU.Transcendental.Zeta.GammaRohrlichLang
+import QOU.Core.GammaMonomialLattice
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.FieldTheory.Minpoly.Field
 
@@ -17,7 +18,7 @@ transcendence input is cited, never assumed.
   1984): `π, Γ(1/3)` resp. `π, Γ(1/4)` are algebraically independent over `ℚ`.
 * `NesterenkoQuarter`, `NesterenkoThird` — Nesterenko, Sb. Math. 187 (1996): `π, e^π, Γ(1/4)`
   resp. `π, e^{π√3}, Γ(1/3)` are algebraically independent. They give the Chudnovsky classes
-  (`algebraicIndependent_pair_of_triple`, proved).
+  (`algebraicIndependent_pair_of_triple`, proved in `QOU.Core.GammaMonomialLattice`).
 * `GrinspanFifths` — Grinspan, J. Number Theory 94 (2002): two of `π, Γ(1/5), Γ(2/5)` are
   algebraically independent.
 * `WolfartWustholzBeta` — Wolfart–Wüstholz, Math. Ann. 273 (1985): `B(a, b)` is transcendental
@@ -57,27 +58,15 @@ namespace QOU.Transcendental.Zeta.GammaStandard
 open GammaRational Complex
 open scoped Real
 
+/- The exponent-lattice algebra lives in `QOU.Core.GammaMonomialLattice`; re-exported so the
+names below (and `QOU.Transcendental.Zeta.GammaStandard.gammaBasis` etc.) are unchanged. -/
+export QOU.Core.GammaMonomialLattice (gammaBasis sqrtPiBasis isAdmissible_zero
+  IsAdmissible.add IsAdmissible.neg admissible_of_pos not_int_one_div isAdmissible_gammaBasis
+  isAdmissible_sqrtPiBasis algebraicIndependent_pair_of_triple
+  translationRel_eq reflectionRel_eq integerRel_eq multiplicationRel_two_one_sixth eq_sum_basis)
+
 noncomputable section
 
-/-- The basis vector `Γ(c)`. -/
-def gammaBasis (c : ℚ) : GammaMonomial := (Finsupp.single c 1, 0)
-
-/-- The basis vector `π^{1/2}`. -/
-def sqrtPiBasis : GammaMonomial := (0, 1)
-
-theorem isAdmissible_zero : IsAdmissible 0 := by
-  intro a ha; simp at ha
-
-theorem IsAdmissible.add {v w : GammaMonomial} (hv : IsAdmissible v) (hw : IsAdmissible w) :
-    IsAdmissible (v + w) := by
-  intro a ha
-  rcases Finset.mem_union.mp (Finsupp.support_add ha) with h | h
-  · exact hv a h
-  · exact hw a h
-
-theorem IsAdmissible.neg {v : GammaMonomial} (hv : IsAdmissible v) : IsAdmissible (-v) := by
-  intro a ha
-  exact hv a (by simpa using ha)
 
 theorem gammaMonomialValue_zero : gammaMonomialValue 0 = 1 := by
   simp [gammaMonomialValue]
@@ -132,37 +121,6 @@ def goodRelations : AddSubgroup GammaMonomial where
     · rw [gammaMonomialValue_neg]; exact hral.inv
     · rw [gammaMonomialValue_neg]; exact inv_ne_zero hr0
 
-
-theorem admissible_of_pos {a : ℚ} (ha : 0 < a) : Admissible a := by
-  intro n h
-  have : (0 : ℚ) ≤ n := Nat.cast_nonneg n
-  linarith
-
-theorem not_int_one_div {n : ℕ} (hn : 2 ≤ n) : ∀ z : ℤ, (1 / n : ℚ) ≠ z := by
-  intro z h
-  have hn0 : (n : ℚ) ≠ 0 := by positivity
-  have h1 : (z : ℚ) * n = 1 := by rw [← h]; field_simp
-  have h2 : z * (n : ℤ) = 1 := by exact_mod_cast h1
-  have h3 := Int.eq_one_of_mul_eq_one_left (by positivity) h2
-  omega
-
-theorem translationRel_eq (a : ℚ) : translationRel a = gammaBasis (a + 1) - gammaBasis a := by
-  ext x <;> simp [translationRel, gammaBasis, sub_eq_add_neg]
-
-theorem reflectionRel_eq (a : ℚ) :
-    reflectionRel a = gammaBasis a + gammaBasis (1 - a) - (2 : ℤ) • sqrtPiBasis := by
-  ext x <;> simp [reflectionRel, gammaBasis, sqrtPiBasis]
-
-theorem integerRel_eq (n : ℕ) : integerRel n = gammaBasis ((n : ℚ) + 1) := rfl
-
-theorem multiplicationRel_two_one_sixth :
-    multiplicationRel 2 (1 / 6) =
-      gammaBasis (1 / 6) + gammaBasis (2 / 3) - gammaBasis (1 / 3) - sqrtPiBasis := by
-  ext x
-  · simp [multiplicationRel, gammaBasis, Finset.sum_range_succ]
-    norm_num
-    abel
-  · simp [multiplicationRel, sqrtPiBasis, gammaBasis]
 
 
 open Polynomial in
@@ -256,13 +214,9 @@ def admissibleMonomials : AddSubgroup GammaMonomial where
   add_mem' := fun hv hw => IsAdmissible.add hv hw
   neg_mem' := fun hv => IsAdmissible.neg hv
 
-theorem isAdmissible_gammaBasis {c : ℚ} (hc : Admissible c) : IsAdmissible (gammaBasis c) := by
-  intro a ha
-  have : a = c := by simpa [gammaBasis] using Finsupp.support_single_subset ha
-  exact this ▸ hc
 
-theorem isAdmissible_sqrtPiBasis : IsAdmissible sqrtPiBasis := by
-  intro a ha; simp [sqrtPiBasis] at ha
+
+
 
 theorem sqrtPi_eq : (π : ℂ) ^ ((1 : ℂ) / 2) = ((√π : ℝ) : ℂ) := by
   rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (le_of_lt Real.pi_pos)]; push_cast; ring_nf
@@ -429,12 +383,6 @@ theorem gammaBasis_half_mem_reducibleTo (g : ℚ) : gammaBasis (1 / 2) ∈ reduc
   have e : (1 : ℚ) - 1 / 2 = 1 / 2 := by norm_num
   push_cast at h; rw [e] at h
   convert h using 1; simp only [zero_smul, zero_add]; abel
-
-theorem eq_sum_basis (v : GammaMonomial) :
-    v = (∑ a ∈ v.1.support, v.1 a • gammaBasis a) + v.2 • sqrtPiBasis := by
-  ext x
-  · simp [gammaBasis, sqrtPiBasis, Prod.fst_sum, Finsupp.finset_sum_apply, Finsupp.single_apply]
-  · simp [gammaBasis, sqrtPiBasis, Prod.snd_sum]
 
 theorem mem_reducibleTo_of_support {g : ℚ} {v : GammaMonomial}
     (h : ∀ a ∈ v.1.support, gammaBasis a ∈ reducibleTo g) : v ∈ reducibleTo g := by
@@ -653,15 +601,6 @@ algebraically independent over `ℚ`. -/
 class NesterenkoThird : Prop where
   algebraicIndependent : AlgebraicIndependent ℚ
     ![(π : ℂ), Complex.exp ((π : ℂ) * ((√3 : ℝ) : ℂ)), Gamma ((1 / 3 : ℚ) : ℂ)]
-
-/-- Drop the middle entry of an algebraically independent triple. -/
-theorem algebraicIndependent_pair_of_triple {x y z : ℂ} (h : AlgebraicIndependent ℚ ![x, y, z]) :
-    AlgebraicIndependent ℚ ![x, z] := by
-  have hinj : Function.Injective (![0, 2] : Fin 2 → Fin 3) := by
-    intro i j hij; fin_cases i <;> fin_cases j <;> simp_all
-  have := h.comp _ hinj
-  convert this using 1
-  funext i; fin_cases i <;> rfl
 
 /-- Nesterenko's theorem contains Chudnovsky's for `Γ(1/4)`. -/
 instance (priority := 100) [h : NesterenkoQuarter] : ChudnovskyOneFourth :=
