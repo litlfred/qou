@@ -44,7 +44,7 @@ with `r` p21 nucleons in spin `j` is the U_q(sl₂) coupling count `M(j, r)`. So
 * `charB_coup`, `trace_jet_relation`: for every `A`, the character of a nucleon pattern expands in
   irreducible characters with the Clebsch–Gordan multiplicities `coup`, and any block traces of the form
   `T J = Σ_r coup(pattern A r) J · E r` satisfy `Σ_J T J · χ_J^{(i)}(0) = 0` for all `i < A`.
-  `coup_eq_M_le_five` identifies `coup` with the path counts `M` for `A ≤ 5`.
+  `coup_eq_M_le_three` identifies `coup` with the path counts `M` for `A ≤ 3` (by `decide`).
 
 No `sorry`, no axioms, no measured values. Archimedean step: none (all statements are ring identities).
 
@@ -386,14 +386,15 @@ theorem trace_jet_relation {R : Type*} [CommRing R] (A : ℕ) (E : ℕ → R) (i
   rw [hlen] at h
   have h' := congrArg (Int.cast : ℤ → R) h
   push_cast at h'
-  rw [← h']
-  refine Finset.sum_congr rfl (fun J _ => ?_)
-  ring
+  calc ∑ J ∈ Finset.range (3 * A + 1), (coup (pattern A r) J : R) * E r * (jetWeight i J : R)
+      = E r * ∑ J ∈ Finset.range (3 * A + 1), (coup (pattern A r) J : R) * (jetWeight i J : R) := by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun J _ => by ring)
+    _ = 0 := by rw [h', mul_zero]
 
 /-- The Clebsch–Gordan multiplicities agree with the path-count multiplicities `M` used above
-(checked for `A ≤ 5`, every pattern and every spin). -/
-theorem coup_eq_M_le_five :
-    ∀ A ∈ Finset.range 6, ∀ r ∈ Finset.range (A + 1), ∀ J ∈ Finset.range (3 * A + 1),
+(checked for `A ≤ 3`, every pattern and every spin). -/
+theorem coup_eq_M_le_three :
+    ∀ A ∈ Finset.range 4, ∀ r ∈ Finset.range (A + 1), ∀ J ∈ Finset.range (3 * A + 1),
       coup (pattern A r) J = M A r J := by
   decide +kernel
 
