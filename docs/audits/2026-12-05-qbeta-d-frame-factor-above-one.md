@@ -88,3 +88,19 @@ through the thread that owns it.
 
     python3 computations/probes/qbeta_d_frame_factor_above_one_probe.py      # ~1 min, exact
     lean -s 65536 --root=. QOU/Nuclear/DFrameFactorAboveOne.lean             # in folio/quantum-observable-universe/lean
+
+## 5. The two derivations, side by side (Dec 5, Carl: "Derive the first two, then decide")
+
+Both siblings derived their place. Neither result was chosen or ranked by its fit; the measured value
+is shown only so the comparison is complete.
+
+| place | owner, PR | result | premise | classical Q_β/m_e | Lean |
+|---|---|---|---|---|---|
+| element (current insertion) | front G, #11747 | **derived: the Q-value functional does NOT carry it**; the loop J = N² commutes with the braid and only re-weights blocks by ([2]², 1); on the identity it gives q(3+[3])d, not the sector mass 3qd; it is rate-side (g_A) | adopted N33 + def:mass-identity | stays 3/4 | `QValueNoCurrentInsertion` (`inserted_ne_sector_mass`, `qvalue_functional_is_C1`) |
+| assembly (normalisation) | M6, #11717 | **conditionally derived: per-state ÷ dim W = 3**; Markov ÷[2]³ restricted to a sector is tracial but not unital (1_W ↦ 3/8 at q = 1), so it is not a sector state; [2]³ is forced only by stabilisation, which a fixed n = 3 comparison does not invoke | a nucleon mass is a state (linear, tracial, unital) on End(W) — not proved | 3/4 → 2 | `BetaReadingNormalisationForced` (`sector_state_eq`, `markovRestriction_not_unital_classical`) |
+
+Comparison only: under the per-state reading Q_β(q₀) = 0.948 MeV (+21 %), against 0.350 MeV (−55 %)
+scored and 0.782 MeV measured. Also proved by M6: per-state readings of V³ lie in [1 − h⁴[3]/2, 1]
+(`NucleonSectorCountRigidity`), so the sector cannot change the strong count.
+
+Adopting the per-state normalisation for the β reading is a core-definition change and needs Carl's own tap.
