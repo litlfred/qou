@@ -271,6 +271,7 @@ export default chapter({
         "braid-stiffness-damping",
         "braid-stiffness-damping-proof",
         "braid-mechanics-reading",
+        "facet-capacitor-reading",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],
