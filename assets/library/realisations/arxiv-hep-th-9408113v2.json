@@ -17,14 +17,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QCalculus/KirillovPentagon.lean",
-      "line": 401
+      "line": 406
      },
      "package": "qou",
      "module": "QCalculus.KirillovPentagon",
      "href": "en/lean/qou/#/m/QCalculus.KirillovPentagon/QCalculus.KirillovPentagon.kirillov_theorem_I",
      "description": {
       "layer": "L2",
-      "text": "**Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed\nquantum plane over a field, with `ab = q·ba` (`gen_a_mul_gen_b`) and `q` not a root of unity,\n`e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved."
+      "text": "**Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed\nquantum plane over a commutative ring, with `ab = q·ba` (`gen_a_mul_gen_b`) and every\n`1 − q^(i+1)` a unit (over a field: `q` not a root of unity),\n`e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved."
      },
      "usedBy": [
       {

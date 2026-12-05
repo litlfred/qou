@@ -246,8 +246,18 @@ TI  - A reactance theorem
 ER  - 
 
 TY  - GEN
+ID  - lax-phillips1974-scattering
+TI  - A scattering theory for automorphic functions
+ER  - 
+
+TY  - GEN
 ID  - cherednik1991-kz-dunkl
 TI  - A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras
+ER  - 
+
+TY  - GEN
+ID  - kaneko-kurokawa-wakayama2002
+TI  - A variation of Euler's approach to values of the Riemann zeta function
 ER  - 
 
 TY  - GEN
@@ -1581,6 +1591,11 @@ DA  - D:20191015
 DO  - 10.3390/sym11101298
 UR  - https://doi.org/10.3390/sym11101298
 AB  - In this paper, we will describe a topological model for elementary particles based on 3-manifolds. Here, we will use Thurston’s geometrization theorem to get a simple picture: fermions as hyperbolic knot complements (a complement C(K) = S3 \ (K × D2) of a knot K carrying a hyperbolic geometry) and bosons as torus bundles. In particular, hyperbolic 3-manifolds have a close connection to number theory (Bloch group, algebraic K-theory, quaternionic trace ﬁelds), which will be used in the description of fermions. Here, we choose the description of 3-manifolds by branched covers. Every 3-manifold can be described by a 3-fold branched cover of S3 branched along a knot. In case of knot complements, one will obtain a 3-fold branched cover of the 3-disk D3 branched along a 3-braid or 3-braids describing fermions. The whole approach will uncover new symmetries as induced by quantum and discrete groups. Using the Drinfeld–Turaev quantization, we will also construct a quantization so that quantum states correspond to knots. Particle properties like the electric charge must be expressed by topology, and we will obtain the right spectrum of possible values. Finally, we will get a connection to recent models of Furey, Stoica and Gresnigt using octonionic and quaternionic algebras with relations to 3-braids (Bilson–Thompson model).
+ER  - 
+
+TY  - GEN
+ID  - garoufalidis-zagier2018-nahm
+TI  - Asymptotics of Nahm sums at roots of unity
 ER  - 
 
 TY  - JOUR
@@ -3290,6 +3305,21 @@ UR  - https://doi.org/10.1007/s00208-021-02288-2
 ER  - 
 
 TY  - JOUR
+ID  - bettin-conrey2013
+AU  - Bettin, Sandro
+AU  - Conrey, Brian
+TI  - Period functions and cotangent sums
+T2  - Algebra & Number Theory
+PY  - 2013
+DA  - 2013
+VL  - 7
+IS  - 1
+SP  - 215
+EP  - 242
+UR  - https://arxiv.org/abs/1111.0931
+ER  - 
+
+TY  - JOUR
 ID  - beukers1979
 AU  - Beukers, Frits
 TI  - A Note on the Irrationality of $\zeta(2)$ and $\zeta(3)$
@@ -3486,6 +3516,21 @@ PY  - 1993
 DA  - 1993
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511608704
+ER  - 
+
+TY  - JOUR
+ID  - bijaoui-et-al2020-fishburn
+AU  - Bijaoui, Colin
+AU  - Boden, Hans U.
+AU  - Myers, Beckham
+AU  - Osburn, Robert
+AU  - Rushworth, William
+AU  - Tronsgard, Aaron
+AU  - Zhou, Shaoyang
+TI  - Generalized Fishburn numbers and torus knots
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2002.00635
 ER  - 
 
 TY  - JOUR
@@ -4630,6 +4675,21 @@ AB  - We identify 998 closed hyperbolic 3-manifolds whose volumes are rationally
 ER  - 
 
 TY  - JOUR
+ID  - bost-connes1995
+AU  - Bost, Jean-Benoît
+AU  - Connes, Alain
+TI  - Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory
+T2  - Selecta Mathematica (New Series)
+PY  - 1995
+DA  - 1995
+VL  - 1
+IS  - 3
+SP  - 411
+EP  - 457
+DO  - 10.1007/BF01589495
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-2608.15898v1
 AU  - Boughezal, Radja
 AU  - 1
@@ -5216,6 +5276,31 @@ TI  - Complexity, action, and black holes
 DA  - D:20160512
 UR  - https://arxiv.org/abs/1512.04993
 AB  - Our earlier paper “Complexity Equals Action” conjectured that the quantum computational complexity of a holographic state is given by the classical action of a region in the bulk (the “Wheeler-DeWitt” patch). We provide calculations for the results quoted in that paper, explain how it ﬁts into a broader (tensor) network of ideas, and elaborate on the hypothesis that black holes are the fastest computers in nature. arXiv:1512.04993v2 [hep-th] 10 May 2016
+ER  - 
+
+TY  - BOOK
+ID  - bruggeman-lewis-zagier2015
+AU  - Bruggeman, Roelof
+AU  - Lewis, John
+AU  - Zagier, Don
+TI  - Period functions for Maass wave forms and cohomology
+T2  - Memoirs of the American Mathematical Society
+PY  - 2015
+DA  - 2015
+VL  - 237
+ER  - 
+
+TY  - BOOK
+ID  - bruggeman-choie-diamantis2018
+AU  - Bruggeman, Roelof
+AU  - Choie, YoungJu
+AU  - Diamantis, Nikolaos
+TI  - Holomorphic automorphic forms and cohomology
+T2  - Memoirs of the American Mathematical Society
+PY  - 2018
+DA  - 2018
+VL  - 253
+UR  - https://arxiv.org/abs/1404.6718
 ER  - 
 
 TY  - JOUR
@@ -6304,6 +6389,15 @@ UR  - https://arxiv.org/abs/q-alg/9412016
 ER  - 
 
 TY  - JOUR
+ID  - cherednik1998-qzeta
+AU  - Cherednik, Ivan
+TI  - On q-analogues of Riemann's zeta
+PY  - 1998
+DA  - 1998
+UR  - https://arxiv.org/abs/math/9804099
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-th-0306165v1
 AU  - Chern-Simons Theory, And
 TI  - Three-Dimensional Quantum Gravity, Chern-Simons Theory, and the A-Polynomial
@@ -6936,6 +7030,40 @@ UR  - https://arxiv.org/abs/hep-th/9603053
 ER  - 
 
 TY  - JOUR
+ID  - connes1999-trace-formula
+AU  - Connes, Alain
+TI  - Trace formula in noncommutative geometry and the zeros of the Riemann zeta function
+T2  - Selecta Mathematica (New Series)
+PY  - 1999
+DA  - 1999
+VL  - 5
+SP  - 29
+EP  - 106
+UR  - https://arxiv.org/abs/math/9811068
+ER  - 
+
+TY  - JOUR
+ID  - connes-consani2020-weil-archimedean
+AU  - Connes, Alain
+AU  - Consani, Caterina
+TI  - Weil positivity and trace formula, the archimedean place
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2006.13771
+ER  - 
+
+TY  - JOUR
+ID  - connes-consani-moscovici2023
+AU  - Connes, Alain
+AU  - Consani, Caterina
+AU  - Moscovici, Henri
+TI  - Zeta zeros and prolate wave operators: semilocal adelic operators
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2310.18423
+ER  - 
+
+TY  - JOUR
 ID  - akemann-2022-j-phys-a-math-theor-55-194002
 TI  - Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk
 DA  - D:20220409
@@ -7361,6 +7489,11 @@ ID  - 18
 AU  - CURVATURE, COMBINATORIAL SCALAR
 TI  - Combinatorial scalar curvature and rigidity of ball packings
 DA  - D:20040816
+ER  - 
+
+TY  - GEN
+ID  - manin2009-cyclotomy-f1
+TI  - Cyclotomy and analytic geometry over F_1
 ER  - 
 
 TY  - JOUR
@@ -11771,6 +11904,16 @@ UR  - https://arxiv.org/abs/1304.2705
 ER  - 
 
 TY  - JOUR
+ID  - garoufalidis-zagier2018-nahm
+AU  - Garoufalidis, Stavros
+AU  - Zagier, Don
+TI  - Asymptotics of Nahm sums at roots of unity
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1812.07690
+ER  - 
+
+TY  - JOUR
 ID  - garoufalidis2018
 AU  - Garoufalidis, Stavros
 TI  - Quantum knot invariants
@@ -12260,6 +12403,11 @@ IS  - 5
 SP  - 2195
 EP  - 2199
 DO  - 10.1103/PhysRev.175.2195
+ER  - 
+
+TY  - GEN
+ID  - bijaoui-et-al2020-fishburn
+TI  - Generalized Fishburn numbers and torus knots
 ER  - 
 
 TY  - JOUR
@@ -14111,6 +14259,11 @@ ID  - wenzl1988
 TI  - Hecke algebras of type A_n and subfactors
 ER  - 
 
+TY  - GEN
+ID  - bost-connes1995
+TI  - Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory
+ER  - 
+
 TY  - JOUR
 ID  - heckman-opdam1987
 AU  - Heckman, G. J.
@@ -14496,6 +14649,11 @@ UR  - https://arxiv.org/abs/1503.06237
 AB  - We propose a family of exactly solvable toy models for the AdS/CFT correspondence based on a novel construction of quantum error-correcting codes with a tensor network structure. Our building block is a special type of tensor with maximal entanglement along any bipartition, which gives rise to an isometry from the bulk Hilbert space to the boundary Hilbert space. The entire tensor network is an encoder for a quantum error-correcting code, where the bulk and boundary degrees of freedom may be identiﬁed as logical and physical degrees of freedom respectively. These models capture key features of entanglement in the AdS/CFT correspondence; in particular, the Ryu-Takayanagi formula and the negativity of tripartite information are obeyed exactly in many cases. That bulk logical operators can be represented on multiple boundary regions mimics the Rindler-wedge reconstruction of boundary operators from bulk operators, realizing explicitly the quantum error-correcting features of AdS/CFT recently proposed in [1]. arXiv:1503.06237v2 [hep-th] 22 Jul 2015
 ER  - 
 
+TY  - GEN
+ID  - bruggeman-choie-diamantis2018
+TI  - Holomorphic automorphic forms and cohomology
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-1608.07308v1
 AU  - HOMOLOGY, KHOVANOV-ROZANSKY
@@ -14874,6 +15032,11 @@ TI  - Black hole entropy in loop quantum gravity
 DA  - D:20241202
 UR  - https://arxiv.org/abs/gr-qc/0407052
 AB  - We calculate the black hole entropy in Loop Quantum Gravity as a function of the horizon area and provide the exact formula for the leading and sub-leading terms. By comparison with the Bekenstein– Hawking formula we uniquely ﬁx the value of the ’quantum of area’ in the theory. The Bekenstein–Hawking formula gives the leading term in the entropy of the black hole in the form S = 1 4 A l2 P (1) where lP is the Planck length and A is the black hole horizon area. According to the common belief, the entropy is always connected with the logarithm of the number of microscopic states realizing a given macroscopic state. The fact that the entropy in (1) is proportional to the area (and not as is usual to the volume) has led to the formulation of the so called holographic principle. It was however diﬃcult to ﬁnd the microscopic states that could account for such an entropy. The problem was attacked in two diﬀerent approaches – in string theory [1]-[5] and in Loop Quantum Gravity [6]-[10] (see also the review [11]). The latter approach is based on a quantum theory of geometry. The basic ge- ometric operators were introduced in [12, 13] and a detailed description of the quantum horizon geometry was introduced using the U(1) Chern-Simons theory in [10] where one can ﬁnd the detailed discussion of the states on the horizon of the black hole (see also [14]). However, the procedure introduced in [10] for state counting contained a spurious constraint on admissible se- quences and the number of the relevant horizon states is underestimated. The correct method of counting was proposed in [14] but that analysis pro- vides only lower and upper bounds on the number of states. The purpose of this paper is to rectify this situation. We will provide the correct value 1
+ER  - 
+
+TY  - GEN
+ID  - wakayama-yamasaki2005
+TI  - Integral representations of q-analogues of the Hurwitz zeta function
 ER  - 
 
 TY  - GEN
@@ -15829,6 +15992,17 @@ TY  - JOUR
 ID  - kamei-9-81
 AU  - Kamei, Satoshi
 TI  - Singular Euclidean Structures on a Simplicial Complex with Weighted Edges
+ER  - 
+
+TY  - JOUR
+ID  - kaneko-kurokawa-wakayama2002
+AU  - Kaneko, Masanobu
+AU  - Kurokawa, Nobushige
+AU  - Wakayama, Masato
+TI  - A variation of Euler's approach to values of the Riemann zeta function
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math/0206171
 ER  - 
 
 TY  - JOUR
@@ -18238,6 +18412,17 @@ DO  - 10.1007/BF02924844
 UR  - https://doi.org/10.1007/BF02924844
 ER  - 
 
+TY  - CPAPER
+ID  - lax-phillips1974-scattering
+AU  - Lax, Peter D.
+AU  - Phillips, Ralph S.
+TI  - A scattering theory for automorphic functions
+T2  - Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23
+PY  - 1974
+DA  - 1974
+UR  - http://www.numdam.org/item?id=SEDP_1973-1974____A21_0
+ER  - 
+
 TY  - BOOK
 ID  - lazard1975
 AU  - Lazard, Michel
@@ -18696,6 +18881,22 @@ PY  - 1981
 DA  - 1981
 PB  - North Holland
 UR  - https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions
+ER  - 
+
+TY  - JOUR
+ID  - lewis-zagier2001
+AU  - Lewis, John
+AU  - Zagier, Don
+TI  - Period functions for Maass wave forms. I
+T2  - Annals of Mathematics
+PY  - 2001
+DA  - 2001
+VL  - 153
+IS  - 1
+SP  - 191
+EP  - 258
+DO  - 10.2307/2661374
+UR  - https://arxiv.org/abs/math/0101270
 ER  - 
 
 TY  - JOUR
@@ -19575,6 +19776,28 @@ EP  - 90
 ER  - 
 
 TY  - JOUR
+ID  - manin1973-periods
+AU  - Manin, Yuri I.
+TI  - Periods of parabolic forms and p-adic Hecke series
+T2  - Matematicheskii Sbornik
+PY  - 1973
+DA  - 1973
+VL  - 92(134)
+IS  - 3(11)
+SP  - 378
+EP  - 401
+ER  - 
+
+TY  - JOUR
+ID  - manin2009-cyclotomy-f1
+AU  - Manin, Yuri I.
+TI  - Cyclotomy and analytic geometry over F_1
+PY  - 2009
+DA  - 2009
+UR  - https://arxiv.org/abs/0809.1564
+ER  - 
+
+TY  - JOUR
 ID  - mann2021partition
 AU  - Mann, Ryan L.
 AU  - Helmuth, Tyler
@@ -20035,6 +20258,19 @@ AU  - May 21, 2026
 TI  - Topological Field Theories and the Algebraic Structures of the Two-Sphere
 UR  - https://arxiv.org/abs/2605.20846
 AB  - We give two presentations for bordisms of S2 in the 3-dimensional oriented bor- dism category Cob(3), encoding the algebraic structures on S2. After passing through topological field theories, we define two kinds of monoids which we call P-monoids and L-monoids. In addition to both being commutative Frobenius monoids, P-monoids are equipped with a class of endomorphisms while L-monoids are equipped with a class of unit morphisms, all of which are labelled by closed oriented irreducible prime 3- manifolds. They turn out to be equivalent. The new prime structures satisfy some countable relations with the commutative Frobenius structure, the most notable of which we call “legs relations.” We then restrict to the setting of algebras and show that the legs relations place strong constraints on the new prime endomorphisms which forces them to act by multiplications by prime units, rendering the additional prime structures remarkably simple. We also propose an ∞-operad which encodes these prime structures and contains the ∞-little 3-cube operad as a sub-operad. arXiv:2605.20846v1 [math.AT] 20 May 2026
+ER  - 
+
+TY  - JOUR
+ID  - mayer1991-selberg
+AU  - Mayer, Dieter H.
+TI  - The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)
+T2  - Bulletin of the American Mathematical Society (New Series)
+PY  - 1991
+DA  - 1991
+VL  - 25
+IS  - 1
+SP  - 55
+EP  - 60
 ER  - 
 
 TY  - JOUR
@@ -20650,6 +20886,11 @@ SP  - 20
 EP  - 47
 DO  - 10.1016/0022-247X(81)90048-2
 UR  - https://doi.org/10.1016/0022-247X(81)90048-2
+ER  - 
+
+TY  - GEN
+ID  - zagier1991-utrecht-modular-forms
+TI  - Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)
 ER  - 
 
 TY  - JOUR
@@ -22335,6 +22576,11 @@ DA  - D:20020516
 ER  - 
 
 TY  - GEN
+ID  - cherednik1998-qzeta
+TI  - On q-analogues of Riemann's zeta
+ER  - 
+
+TY  - GEN
 ID  - drinfeld1991-quasitriangular
 TI  - On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q̄/Q)
 DA  - D:20040728
@@ -22763,6 +23009,19 @@ DA  - D:20211127
 UR  - https://arxiv.org/abs/1612.07165
 ER  - 
 
+TY  - JOUR
+ID  - pavlov-faddeev1972
+AU  - Pavlov, Boris S.
+AU  - Faddeev, Ludwig D.
+TI  - Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)
+T2  - Zapiski Nauchnykh Seminarov LOMI
+PY  - 1972
+DA  - 1972
+VL  - 27
+SP  - 161
+EP  - 193
+ER  - 
+
 TY  - UNPB
 ID  - pawlowski-leitner-rep
 AU  - Pawloski, Robert
@@ -22857,8 +23116,28 @@ UR  - https://doi.org/10.1103/PhysRevLett.49.1691
 ER  - 
 
 TY  - GEN
+ID  - bettin-conrey2013
+TI  - Period functions and cotangent sums
+ER  - 
+
+TY  - GEN
+ID  - bruggeman-lewis-zagier2015
+TI  - Period functions for Maass wave forms and cohomology
+ER  - 
+
+TY  - GEN
+ID  - lewis-zagier2001
+TI  - Period functions for Maass wave forms. I
+ER  - 
+
+TY  - GEN
 ID  - traczyk1991-periodic-knots
 TI  - Periodic knots and the skein polynomial
+ER  - 
+
+TY  - GEN
+ID  - manin1973-periods
+TI  - Periods of parabolic forms and p-adic Hecke series
 ER  - 
 
 TY  - JOUR
@@ -24805,6 +25084,11 @@ UR  - https://doi.org/10.4213/sm10137e
 AB  - We consider a family of linear operators diagonalized by the Hankel transform. We express explicitly the Fredholm determinants of these operators, as restricted to L2[0, R], so that the rate of their conver- gence as R →∞can be found. We use the link between these determinants and the distribution of additive functionals in a determinantal point process with Bessel kernel and estimate the distance in the Kolmogorov–Smirnov metric between the distribution of these functionals and the Gaussian dis- tribution. Bibliography: 27 titles.
 ER  - 
 
+TY  - GEN
+ID  - pavlov-faddeev1972
+TI  - Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)
+ER  - 
+
 TY  - JOUR
 ID  - arxiv-2501.08619v2
 AU  - Schar, T.
@@ -26181,6 +26465,15 @@ UR  - https://arxiv.org/abs/2105.07724
 ER  - 
 
 TY  - JOUR
+ID  - suzuki2026-screw
+AU  - Suzuki, Masatoshi
+TI  - Weil's quadratic form via the screw function
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2606.09096
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-1703.10007v5
 AU  - Swart, Jan M.
 TI  - A Course in Interacting Particle Systems
@@ -26713,6 +27006,11 @@ TI  - The Temperley-Lieb Category
 ER  - 
 
 TY  - GEN
+ID  - mayer1991-selberg
+TI  - The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)
+ER  - 
+
+TY  - GEN
 ID  - turaev1988
 TI  - The Yang-Baxter equation and invariants of links
 ER  - 
@@ -27150,6 +27448,11 @@ SP  - 534
 EP  - 542
 DO  - 10.1098/rspa.1951.0179
 UR  - https://doi.org/10.1098/rspa.1951.0179
+ER  - 
+
+TY  - GEN
+ID  - connes1999-trace-formula
+TI  - Trace formula in noncommutative geometry and the zeros of the Riemann zeta function
 ER  - 
 
 TY  - JOUR
@@ -28060,6 +28363,16 @@ DA  - 2025
 UR  - https://arxiv.org/abs/2510.04782
 ER  - 
 
+TY  - JOUR
+ID  - wakayama-yamasaki2005
+AU  - Wakayama, Masato
+AU  - Yamasaki, Yoshinori
+TI  - Integral representations of q-analogues of the Hurwitz zeta function
+PY  - 2005
+DA  - 2005
+UR  - https://arxiv.org/abs/math/0503120
+ER  - 
+
 TY  - BOOK
 ID  - wald1984
 AU  - Wald, Robert M.
@@ -28328,6 +28641,11 @@ VL  - 38
 DO  - 10.1017/CBO9781139644136
 ER  - 
 
+TY  - GEN
+ID  - connes-consani2020-weil-archimedean
+TI  - Weil positivity and trace formula, the archimedean place
+ER  - 
+
 TY  - BOOK
 ID  - weil1948
 AU  - Weil, André
@@ -28345,6 +28663,11 @@ TI  - Introduction à l'étude des variétés kählériennes
 PY  - 1958
 DA  - 1958
 PB  - Hermann
+ER  - 
+
+TY  - GEN
+ID  - suzuki2026-screw
+TI  - Weil's quadratic form via the screw function
 ER  - 
 
 TY  - JOUR
@@ -29218,6 +29541,14 @@ EP  - 299
 DO  - 10.1007/BFb0084581
 ER  - 
 
+TY  - UNPB
+ID  - zagier1991-utrecht-modular-forms
+AU  - Zagier, Don
+TI  - Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)
+PY  - 1991
+DA  - 1991
+ER  - 
+
 TY  - CHAP
 ID  - zagier1991
 AU  - Zagier, Don
@@ -29327,6 +29658,11 @@ TI  - arXiv:math-ph/0010012v1 10 Oct 2000
 DA  - D:20210619
 UR  - https://arxiv.org/abs/math-ph/0010012
 AB  - We review some recent results on random polynomials and their generalizations in complex and symplectic geometry. The main theme is the universality of statistics of zeros and critical points of (generalized) polynomials of degree N on length scales of order D √ N (complex case), resp. D N (real case).
+ER  - 
+
+TY  - GEN
+ID  - connes-consani-moscovici2023
+TI  - Zeta zeros and prolate wave operators: semilocal adelic operators
 ER  - 
 
 TY  - JOUR

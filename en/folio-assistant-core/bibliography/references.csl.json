@@ -461,9 +461,19 @@
     "title": "A reactance theorem"
   },
   {
+    "id": "lax-phillips1974-scattering",
+    "type": "document",
+    "title": "A scattering theory for automorphic functions"
+  },
+  {
     "id": "cherednik1991-kz-dunkl",
     "type": "document",
     "title": "A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras"
+  },
+  {
+    "id": "kaneko-kurokawa-wakayama2002",
+    "type": "document",
+    "title": "A variation of Euler's approach to values of the Riemann zeta function"
   },
   {
     "id": "1-s20-s0166864101002632-main",
@@ -3155,6 +3165,11 @@
     "DOI": "10.3390/sym11101298",
     "URL": "https://doi.org/10.3390/sym11101298",
     "abstract": "In this paper, we will describe a topological model for elementary particles based on 3-manifolds. Here, we will use Thurston’s geometrization theorem to get a simple picture: fermions as hyperbolic knot complements (a complement C(K) = S3 \\ (K × D2) of a knot K carrying a hyperbolic geometry) and bosons as torus bundles. In particular, hyperbolic 3-manifolds have a close connection to number theory (Bloch group, algebraic K-theory, quaternionic trace ﬁelds), which will be used in the description of fermions. Here, we choose the description of 3-manifolds by branched covers. Every 3-manifold can be described by a 3-fold branched cover of S3 branched along a knot. In case of knot complements, one will obtain a 3-fold branched cover of the 3-disk D3 branched along a 3-braid or 3-braids describing fermions. The whole approach will uncover new symmetries as induced by quantum and discrete groups. Using the Drinfeld–Turaev quantization, we will also construct a quantization so that quantum states correspond to knots. Particle properties like the electric charge must be expressed by topology, and we will obtain the right spectrum of possible values. Finally, we will get a connection to recent models of Furey, Stoica and Gresnigt using octonionic and quaternionic algebras with relations to 3-braids (Bilson–Thompson model)."
+  },
+  {
+    "id": "garoufalidis-zagier2018-nahm",
+    "type": "document",
+    "title": "Asymptotics of Nahm sums at roots of unity"
   },
   {
     "id": "arxiv-1912.10638v2",
@@ -6645,6 +6660,34 @@
     "note": "Math. Ann. 382 (2022), no. 3-4, 1631-1679; arXiv:1905.02045 [math.NT], held in full at library/arxiv-1905.02045v3/. Proves Zagier's quantum modularity conjecture (Thm. 1) for hyperbolic knots K != 7_2 with <= 7 crossings (with 4_1 constant delta_{4_1} = i*sqrt(3) in Remark 3, giving 1-loop constant -(1/4)*ln 3), proves the uniform cotangent-sum reciprocity formula for J_{4_1,0} (Thm. 2), and proves the continued-fraction law ln J_{4_1,0}(e^{2*pi*i*alpha}) ~ (Vol(4_1)/(2*pi))*Sigma_CF(alpha) and typical-conjugate asymptotic (12/pi^2)*(Vol(4_1)/(2*pi))*ln n*ln ln n (Thm. 3). Journal metadata and DOI verified via Crossref API (2026-11-28)."
   },
   {
+    "id": "bettin-conrey2013",
+    "type": "article-journal",
+    "title": "Period functions and cotangent sums",
+    "author": [
+      {
+        "family": "Bettin",
+        "given": "Sandro"
+      },
+      {
+        "family": "Conrey",
+        "given": "Brian"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Algebra & Number Theory",
+    "volume": "7",
+    "issue": "1",
+    "page": "215-242",
+    "URL": "https://arxiv.org/abs/1111.0931",
+    "note": "Referenced source (text withheld, fair use): library/bettin-conrey2013/. Uploaded copy: 1111.0931v2.pdf."
+  },
+  {
     "id": "beukers1979",
     "type": "article-journal",
     "title": "A Note on the Irrationality of $\\zeta(2)$ and $\\zeta(3)$",
@@ -7027,6 +7070,50 @@
     "edition": "2",
     "publisher-place": "Cambridge",
     "collection-title": "Cambridge Mathematical Library"
+  },
+  {
+    "id": "bijaoui-et-al2020-fishburn",
+    "type": "article",
+    "title": "Generalized Fishburn numbers and torus knots",
+    "author": [
+      {
+        "family": "Bijaoui",
+        "given": "Colin"
+      },
+      {
+        "family": "Boden",
+        "given": "Hans U."
+      },
+      {
+        "family": "Myers",
+        "given": "Beckham"
+      },
+      {
+        "family": "Osburn",
+        "given": "Robert"
+      },
+      {
+        "family": "Rushworth",
+        "given": "William"
+      },
+      {
+        "family": "Tronsgard",
+        "given": "Aaron"
+      },
+      {
+        "family": "Zhou",
+        "given": "Shaoyang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2002.00635",
+    "note": "Referenced source (text withheld, fair use): library/bijaoui-et-al2020-fishburn/. Uploaded copy: 2002.00635v2.pdf."
   },
   {
     "id": "bijker-iachello2014",
@@ -9377,6 +9464,34 @@
     "note": "arXiv:hep-th/9811173"
   },
   {
+    "id": "bost-connes1995",
+    "type": "article-journal",
+    "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+    "author": [
+      {
+        "family": "Bost",
+        "given": "Jean-Benoît"
+      },
+      {
+        "family": "Connes",
+        "given": "Alain"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica (New Series)",
+    "volume": "1",
+    "issue": "3",
+    "page": "411-457",
+    "DOI": "10.1007/BF01589495",
+    "note": "Referenced source (text withheld, fair use): library/bost-connes1995/. Uploaded copy: M_95_38.pdf + bostconnesscan.pdf."
+  },
+  {
     "id": "arxiv-2608.15898v1",
     "type": "article-journal",
     "title": "Universality and Kinematic Dependence of Hadronization Effects in DIS Global Event Shapes",
@@ -10588,6 +10703,67 @@
     "URL": "https://arxiv.org/abs/1512.04993",
     "abstract": "Our earlier paper “Complexity Equals Action” conjectured that the quantum computational complexity of a holographic state is given by the classical action of a region in the bulk (the “Wheeler-DeWitt” patch). We provide calculations for the results quoted in that paper, explain how it ﬁts into a broader (tensor) network of ideas, and elaborate on the hypothesis that black holes are the fastest computers in nature. arXiv:1512.04993v2 [hep-th] 10 May 2016",
     "note": "arXiv:1512.04993"
+  },
+  {
+    "id": "bruggeman-lewis-zagier2015",
+    "type": "book",
+    "title": "Period functions for Maass wave forms and cohomology",
+    "author": [
+      {
+        "family": "Bruggeman",
+        "given": "Roelof"
+      },
+      {
+        "family": "Lewis",
+        "given": "John"
+      },
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "container-title": "Memoirs of the American Mathematical Society",
+    "volume": "237",
+    "number": "1118",
+    "note": "Referenced source (text withheld, fair use): library/bruggeman-lewis-zagier2015/. Uploaded copy: pfmw-coh130826.pdf."
+  },
+  {
+    "id": "bruggeman-choie-diamantis2018",
+    "type": "book",
+    "title": "Holomorphic automorphic forms and cohomology",
+    "author": [
+      {
+        "family": "Bruggeman",
+        "given": "Roelof"
+      },
+      {
+        "family": "Choie",
+        "given": "YoungJu"
+      },
+      {
+        "family": "Diamantis",
+        "given": "Nikolaos"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Memoirs of the American Mathematical Society",
+    "volume": "253",
+    "URL": "https://arxiv.org/abs/1404.6718",
+    "number": "1212",
+    "note": "Referenced source (text withheld, fair use): library/bruggeman-choie-diamantis2018/. Uploaded copy: 1404.6718v1.pdf (also caf-with-corr.pdf, the version with corrections)."
   },
   {
     "id": "arxiv-0812.2426v1",
@@ -12822,6 +12998,26 @@
     "note": "arXiv:q-alg/9412016. DAHA proof of Macdonald's conjectures; Macdonald polynomials as eigenfunctions of DAHA difference operators. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "cherednik1998-qzeta",
+    "type": "article",
+    "title": "On q-analogues of Riemann's zeta",
+    "author": [
+      {
+        "family": "Cherednik",
+        "given": "Ivan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/9804099",
+    "note": "Referenced source (text withheld, fair use): library/cherednik1998-qzeta/. Uploaded copy: 9804099v3.pdf."
+  },
+  {
     "id": "arxiv-hep-th-0306165v1",
     "type": "article-journal",
     "title": "Three-Dimensional Quantum Gravity, Chern-Simons Theory, and the A-Polynomial",
@@ -14099,6 +14295,81 @@
     "URL": "https://arxiv.org/abs/hep-th/9603053"
   },
   {
+    "id": "connes1999-trace-formula",
+    "type": "article",
+    "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+    "author": [
+      {
+        "family": "Connes",
+        "given": "Alain"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Selecta Mathematica (New Series)",
+    "volume": "5",
+    "page": "29-106",
+    "URL": "https://arxiv.org/abs/math/9811068",
+    "note": "Referenced source (text withheld, fair use): library/connes1999-trace-formula/. Uploaded copy: 9811068v1.pdf."
+  },
+  {
+    "id": "connes-consani2020-weil-archimedean",
+    "type": "article",
+    "title": "Weil positivity and trace formula, the archimedean place",
+    "author": [
+      {
+        "family": "Connes",
+        "given": "Alain"
+      },
+      {
+        "family": "Consani",
+        "given": "Caterina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2006.13771",
+    "note": "Referenced source (text withheld, fair use): library/connes-consani2020-weil-archimedean/. Uploaded copy: 2006.13771v1.pdf."
+  },
+  {
+    "id": "connes-consani-moscovici2023",
+    "type": "article",
+    "title": "Zeta zeros and prolate wave operators: semilocal adelic operators",
+    "author": [
+      {
+        "family": "Connes",
+        "given": "Alain"
+      },
+      {
+        "family": "Consani",
+        "given": "Caterina"
+      },
+      {
+        "family": "Moscovici",
+        "given": "Henri"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2310.18423",
+    "note": "Referenced source (text withheld, fair use): library/connes-consani-moscovici2023/. Uploaded copy: 2310.18423v2.pdf."
+  },
+  {
     "id": "akemann-2022-j-phys-a-math-theor-55-194002",
     "type": "article-journal",
     "title": "Consecutive level spacings in the chiral Gaussian unitary ensemble: from the hard and soft edge to the bulk",
@@ -14984,6 +15255,11 @@
     "issued": {
       "raw": "D:20040816"
     }
+  },
+  {
+    "id": "manin2009-cyclotomy-f1",
+    "type": "document",
+    "title": "Cyclotomy and analytic geometry over F_1"
   },
   {
     "id": "czakon-gluza-hejczyk-2003",
@@ -23964,6 +24240,30 @@
     "note": "Math. Res. Lett. 24(3) (2017), 781-801; DOI 10.4310/MRL.2017.v24.n3.a8; arXiv:1304.2705 (2013/2014 preprint; companion to garoufalidis-kashaev2015, CNTP 9(3) 2015, arXiv:1411.6062). Evaluates 1D Faddeev $\\Phi_b$ state integrals — including the figure-eight knot $4_1$ — by closing the integration contour and summing double-pole residues at $q^{-m}$ to obtain bilinear sums of $q$-hypergeometric / Hahn–Exton $q$-Bessel holomorphic blocks $G_0(q) g_0(\\tilde{q}) - b^{-2} g_0(q) G_0(\\tilde{q})$."
   },
   {
+    "id": "garoufalidis-zagier2018-nahm",
+    "type": "article",
+    "title": "Asymptotics of Nahm sums at roots of unity",
+    "author": [
+      {
+        "family": "Garoufalidis",
+        "given": "Stavros"
+      },
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/1812.07690",
+    "note": "Referenced source (text withheld, fair use): library/garoufalidis-zagier2018-nahm/. Uploaded copy: 1812.07690v1.pdf."
+  },
+  {
     "id": "garoufalidis2018",
     "type": "article-journal",
     "title": "Quantum knot invariants",
@@ -25033,6 +25333,11 @@
     "page": "2195-2199",
     "DOI": "10.1103/PhysRev.175.2195",
     "note": "Held at library/behavior-of-current-divergences-undersu3su3/."
+  },
+  {
+    "id": "bijaoui-et-al2020-fishburn",
+    "type": "document",
+    "title": "Generalized Fishburn numbers and torus knots"
   },
   {
     "id": "arxiv-2301.02038v1",
@@ -28831,6 +29136,11 @@
     "title": "Hecke algebras of type A_n and subfactors"
   },
   {
+    "id": "bost-connes1995",
+    "type": "document",
+    "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory"
+  },
+  {
     "id": "heckman-opdam1987",
     "type": "article-journal",
     "title": "Root systems and hypergeometric functions. I",
@@ -29585,6 +29895,11 @@
     "URL": "https://arxiv.org/abs/1503.06237",
     "abstract": "We propose a family of exactly solvable toy models for the AdS/CFT correspondence based on a novel construction of quantum error-correcting codes with a tensor network structure. Our building block is a special type of tensor with maximal entanglement along any bipartition, which gives rise to an isometry from the bulk Hilbert space to the boundary Hilbert space. The entire tensor network is an encoder for a quantum error-correcting code, where the bulk and boundary degrees of freedom may be identiﬁed as logical and physical degrees of freedom respectively. These models capture key features of entanglement in the AdS/CFT correspondence; in particular, the Ryu-Takayanagi formula and the negativity of tripartite information are obeyed exactly in many cases. That bulk logical operators can be represented on multiple boundary regions mimics the Rindler-wedge reconstruction of boundary operators from bulk operators, realizing explicitly the quantum error-correcting features of AdS/CFT recently proposed in [1]. arXiv:1503.06237v2 [hep-th] 22 Jul 2015",
     "note": "arXiv:1503.06237"
+  },
+  {
+    "id": "bruggeman-choie-diamantis2018",
+    "type": "document",
+    "title": "Holomorphic automorphic forms and cohomology"
   },
   {
     "id": "arxiv-1608.07308v1",
@@ -30372,6 +30687,11 @@
     "URL": "https://arxiv.org/abs/gr-qc/0407052",
     "abstract": "We calculate the black hole entropy in Loop Quantum Gravity as a function of the horizon area and provide the exact formula for the leading and sub-leading terms. By comparison with the Bekenstein– Hawking formula we uniquely ﬁx the value of the ’quantum of area’ in the theory. The Bekenstein–Hawking formula gives the leading term in the entropy of the black hole in the form S = 1 4 A l2 P (1) where lP is the Planck length and A is the black hole horizon area. According to the common belief, the entropy is always connected with the logarithm of the number of microscopic states realizing a given macroscopic state. The fact that the entropy in (1) is proportional to the area (and not as is usual to the volume) has led to the formulation of the so called holographic principle. It was however diﬃcult to ﬁnd the microscopic states that could account for such an entropy. The problem was attacked in two diﬀerent approaches – in string theory [1]-[5] and in Loop Quantum Gravity [6]-[10] (see also the review [11]). The latter approach is based on a quantum theory of geometry. The basic ge- ometric operators were introduced in [12, 13] and a detailed description of the quantum horizon geometry was introduced using the U(1) Chern-Simons theory in [10] where one can ﬁnd the detailed discussion of the states on the horizon of the black hole (see also [14]). However, the procedure introduced in [10] for state counting contained a spurious constraint on admissible se- quences and the number of the relevant horizon states is underestimated. The correct method of counting was proposed in [14] but that analysis pro- vides only lower and upper bounds on the number of states. The purpose of this paper is to rectify this situation. We will provide the correct value 1",
     "note": "arXiv:gr-qc/0407052"
+  },
+  {
+    "id": "wakayama-yamasaki2005",
+    "type": "document",
+    "title": "Integral representations of q-analogues of the Hurwitz zeta function"
   },
   {
     "id": "chen-1977-iterated-path-integrals",
@@ -32239,6 +32559,34 @@
       }
     ],
     "note": "PDF library/9-81/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  },
+  {
+    "id": "kaneko-kurokawa-wakayama2002",
+    "type": "article",
+    "title": "A variation of Euler's approach to values of the Riemann zeta function",
+    "author": [
+      {
+        "family": "Kaneko",
+        "given": "Masanobu"
+      },
+      {
+        "family": "Kurokawa",
+        "given": "Nobushige"
+      },
+      {
+        "family": "Wakayama",
+        "given": "Masato"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0206171",
+    "note": "Referenced source (text withheld, fair use): library/kaneko-kurokawa-wakayama2002/. Uploaded copy: 0206171v2.pdf."
   },
   {
     "id": "arxiv-2008.09788v2",
@@ -36930,6 +37278,31 @@
     "note": "Rend. Sem. Mat. Fis. Milano 43 (1973), no. 1, 135-166 (reprinted in Repr. Theory Appl. Categ. 1 (2002), 1-37). Introduces enriched profunctors / bimodules and Cauchy completion over a closed category, providing the categorical `ev` (soundness) vs `coev` (locatedness) foundation formalized in `QOU/Core/LawvereCut.lean` and `QOU/Core/StagedSurrealLawvereCut.lean`. Verified via Crossref API (2026-11-28)."
   },
   {
+    "id": "lax-phillips1974-scattering",
+    "type": "paper-conference",
+    "title": "A scattering theory for automorphic functions",
+    "author": [
+      {
+        "family": "Lax",
+        "given": "Peter D."
+      },
+      {
+        "family": "Phillips",
+        "given": "Ralph S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1974
+        ]
+      ]
+    },
+    "container-title": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23",
+    "URL": "http://www.numdam.org/item?id=SEDP_1973-1974____A21_0",
+    "note": "Referenced source (text withheld, fair use): library/lax-phillips1974-scattering/. Uploaded copy: SEDP_1973-1974____A21_0.pdf."
+  },
+  {
     "id": "lazard1975",
     "type": "book",
     "title": "Commutative Formal Groups",
@@ -39685,6 +40058,35 @@
     "URL": "https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions"
   },
   {
+    "id": "lewis-zagier2001",
+    "type": "article-journal",
+    "title": "Period functions for Maass wave forms. I",
+    "author": [
+      {
+        "family": "Lewis",
+        "given": "John"
+      },
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "container-title": "Annals of Mathematics",
+    "volume": "153",
+    "issue": "1",
+    "page": "191-258",
+    "DOI": "10.2307/2661374",
+    "URL": "https://arxiv.org/abs/math/0101270",
+    "note": "Referenced source (text withheld, fair use): library/lewis-zagier2001/. Uploaded copy: 0101270v1.pdf (also 'fulltext (5).pdf', the JSTOR copy)."
+  },
+  {
     "id": "lewko2026",
     "type": "article",
     "title": "A Fourier-free density-increment proof of Roth's theorem",
@@ -41459,6 +41861,49 @@
     "note": "Cited as [20] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
   },
   {
+    "id": "manin1973-periods",
+    "type": "article-journal",
+    "title": "Periods of parabolic forms and p-adic Hecke series",
+    "author": [
+      {
+        "family": "Manin",
+        "given": "Yuri I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "container-title": "Matematicheskii Sbornik",
+    "volume": "92(134)",
+    "issue": "3(11)",
+    "page": "378-401",
+    "note": "Referenced source (text withheld, fair use): library/manin1973-periods/. Uploaded copy: sm_3354_refs_eng.pdf (reference list only; the paper itself was not uploaded)."
+  },
+  {
+    "id": "manin2009-cyclotomy-f1",
+    "type": "article",
+    "title": "Cyclotomy and analytic geometry over F_1",
+    "author": [
+      {
+        "family": "Manin",
+        "given": "Yuri I."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/0809.1564",
+    "note": "Referenced source (text withheld, fair use): library/manin2009-cyclotomy-f1/. Uploaded copy: 0809.1564v2.pdf."
+  },
+  {
     "id": "mann2021partition",
     "type": "article-journal",
     "title": "Efficient algorithms for approximating quantum partition functions",
@@ -42362,6 +42807,29 @@
     "URL": "https://arxiv.org/abs/2605.20846",
     "abstract": "We give two presentations for bordisms of S2 in the 3-dimensional oriented bor- dism category Cob(3), encoding the algebraic structures on S2. After passing through topological field theories, we define two kinds of monoids which we call P-monoids and L-monoids. In addition to both being commutative Frobenius monoids, P-monoids are equipped with a class of endomorphisms while L-monoids are equipped with a class of unit morphisms, all of which are labelled by closed oriented irreducible prime 3- manifolds. They turn out to be equivalent. The new prime structures satisfy some countable relations with the commutative Frobenius structure, the most notable of which we call “legs relations.” We then restrict to the setting of algebras and show that the legs relations place strong constraints on the new prime endomorphisms which forces them to act by multiplications by prime units, rendering the additional prime structures remarkably simple. We also propose an ∞-operad which encodes these prime structures and contains the ∞-little 3-cube operad as a sub-operad. arXiv:2605.20846v1 [math.AT] 20 May 2026",
     "note": "arXiv:2605.20846"
+  },
+  {
+    "id": "mayer1991-selberg",
+    "type": "article-journal",
+    "title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
+    "author": [
+      {
+        "family": "Mayer",
+        "given": "Dieter H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Bulletin of the American Mathematical Society (New Series)",
+    "volume": "25",
+    "issue": "1",
+    "page": "55-60",
+    "note": "Referenced source (text withheld, fair use): library/mayer1991-selberg/. Uploaded copy: Download (2).pdf."
   },
   {
     "id": "mayer1949",
@@ -43564,6 +44032,11 @@
     "DOI": "10.1016/0022-247X(81)90048-2",
     "URL": "https://doi.org/10.1016/0022-247X(81)90048-2",
     "note": "Verified 2026-08-01 (ksel2id): the q-Laguerre (generalized Stieltjes–Wigert) polynomials and their orthogonality weights. The one-sided binding normalizer family [k]_q! is exactly the alpha = 0 q-Laguerre moment family under the scaling s ↦ (p/(1-p))s (ksel2id_sw_identification_probe.py S5, exact)."
+  },
+  {
+    "id": "zagier1991-utrecht-modular-forms",
+    "type": "document",
+    "title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)"
   },
   {
     "id": "moffat1995",
@@ -46758,6 +47231,11 @@
     }
   },
   {
+    "id": "cherednik1998-qzeta",
+    "type": "document",
+    "title": "On q-analogues of Riemann's zeta"
+  },
+  {
     "id": "drinfeld1991-quasitriangular",
     "type": "document",
     "title": "On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q̄/Q)",
@@ -47594,6 +48072,32 @@
     "note": "arXiv:1612.07165"
   },
   {
+    "id": "pavlov-faddeev1972",
+    "type": "article-journal",
+    "title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)",
+    "author": [
+      {
+        "family": "Pavlov",
+        "given": "Boris S."
+      },
+      {
+        "family": "Faddeev",
+        "given": "Ludwig D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "container-title": "Zapiski Nauchnykh Seminarov LOMI",
+    "volume": "27",
+    "page": "161-193",
+    "note": "Referenced source (text withheld, fair use): library/pavlov-faddeev1972/. Uploaded copy: znsl2505.pdf (two identical copies also uploaded)."
+  },
+  {
     "id": "pawlowski-leitner-rep",
     "type": "manuscript",
     "title": "[DEPRECATED agent-mistake duplicate — the single Pawloski–Leitner paper is leitnerpawloski2004 = arXiv:math/0409565; all citation sites rewired there]",
@@ -47792,9 +48296,29 @@
     "URL": "https://doi.org/10.1103/PhysRevLett.49.1691"
   },
   {
+    "id": "bettin-conrey2013",
+    "type": "document",
+    "title": "Period functions and cotangent sums"
+  },
+  {
+    "id": "bruggeman-lewis-zagier2015",
+    "type": "document",
+    "title": "Period functions for Maass wave forms and cohomology"
+  },
+  {
+    "id": "lewis-zagier2001",
+    "type": "document",
+    "title": "Period functions for Maass wave forms. I"
+  },
+  {
     "id": "traczyk1991-periodic-knots",
     "type": "document",
     "title": "Periodic knots and the skein polynomial"
+  },
+  {
+    "id": "manin1973-periods",
+    "type": "document",
+    "title": "Periods of parabolic forms and p-adic Hecke series"
   },
   {
     "id": "arxiv-1504.07260v3",
@@ -51664,6 +52188,11 @@
     "abstract": "We consider a family of linear operators diagonalized by the Hankel transform. We express explicitly the Fredholm determinants of these operators, as restricted to L2[0, R], so that the rate of their conver- gence as R →∞can be found. We use the link between these determinants and the distribution of additive functionals in a determinantal point process with Bessel kernel and estimate the distance in the Kolmogorov–Smirnov metric between the distribution of these functionals and the Gaussian dis- tribution. Bibliography: 27 titles."
   },
   {
+    "id": "pavlov-faddeev1972",
+    "type": "document",
+    "title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)"
+  },
+  {
     "id": "arxiv-2501.08619v2",
     "type": "article-journal",
     "title": "Lattice QCD calculation of the Compton amplitude subtraction function",
@@ -54323,6 +54852,26 @@
     "note": "arXiv:2105.07724v2 [math.RT] (7 Sep 2023). Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-2105.07724v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
   },
   {
+    "id": "suzuki2026-screw",
+    "type": "article",
+    "title": "Weil's quadratic form via the screw function",
+    "author": [
+      {
+        "family": "Suzuki",
+        "given": "Masatoshi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/2606.09096",
+    "note": "Referenced source (text withheld, fair use): library/suzuki2026-screw/. Uploaded copy: 2606.09096v4.pdf."
+  },
+  {
     "id": "arxiv-1703.10007v5",
     "type": "article-journal",
     "title": "A Course in Interacting Particle Systems",
@@ -55319,6 +55868,11 @@
     "title": "The Temperley-Lieb Category"
   },
   {
+    "id": "mayer1991-selberg",
+    "type": "document",
+    "title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)"
+  },
+  {
     "id": "turaev1988",
     "type": "document",
     "title": "The Yang-Baxter equation and invariants of links"
@@ -56152,6 +56706,11 @@
     "page": "534-542",
     "DOI": "10.1098/rspa.1951.0179",
     "URL": "https://doi.org/10.1098/rspa.1951.0179"
+  },
+  {
+    "id": "connes1999-trace-formula",
+    "type": "document",
+    "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function"
   },
   {
     "id": "traczyk1991",
@@ -57893,6 +58452,30 @@
     "note": "PDF library/arxiv-2510.04782v2/ - Addresses Scholze's question about a q-de Rham variant over the Habiro ring; companion to garoufalidis-scholze-wheeler-zagier2024."
   },
   {
+    "id": "wakayama-yamasaki2005",
+    "type": "article",
+    "title": "Integral representations of q-analogues of the Hurwitz zeta function",
+    "author": [
+      {
+        "family": "Wakayama",
+        "given": "Masato"
+      },
+      {
+        "family": "Yamasaki",
+        "given": "Yoshinori"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0503120",
+    "note": "Referenced source (text withheld, fair use): library/wakayama-yamasaki2005/. Uploaded copy: 0503120v2.pdf."
+  },
+  {
     "id": "wald1984",
     "type": "book",
     "title": "General Relativity",
@@ -58455,6 +59038,11 @@
     "note": "Standard modern reference on homological algebra; §9 covers Hochschild cohomology and Whitehead's lemma."
   },
   {
+    "id": "connes-consani2020-weil-archimedean",
+    "type": "document",
+    "title": "Weil positivity and trace formula, the archimedean place"
+  },
+  {
     "id": "weil1948",
     "type": "book",
     "title": "Sur les courbes algébriques et les variétés qui s'en déduisent",
@@ -58495,6 +59083,11 @@
     "publisher": "Hermann",
     "publisher-place": "Paris",
     "note": "Source of the Weil operator on a polarised Hodge structure (the complex structure packaging real periods). No DOI (Hermann monograph)."
+  },
+  {
+    "id": "suzuki2026-screw",
+    "type": "document",
+    "title": "Weil's quadratic form via the screw function"
   },
   {
     "id": "weinberg1990",
@@ -60151,6 +60744,25 @@
     "collection-number": 1111
   },
   {
+    "id": "zagier1991-utrecht-modular-forms",
+    "type": "manuscript",
+    "title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)",
+    "author": [
+      {
+        "family": "Zagier",
+        "given": "Don"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "note": "Referenced source (text withheld, fair use): library/zagier1991-utrecht-modular-forms/. Uploaded copy: UtBook.pdf."
+  },
+  {
     "id": "zagier1991",
     "type": "chapter",
     "title": "Polylogarithms, Dedekind zeta functions, and the algebraic K-theory of fields",
@@ -60365,6 +60977,11 @@
     "URL": "https://arxiv.org/abs/math-ph/0010012",
     "abstract": "We review some recent results on random polynomials and their generalizations in complex and symplectic geometry. The main theme is the universality of statistics of zeros and critical points of (generalized) polynomials of degree N on length scales of order D √ N (complex case), resp. D N (real case).",
     "note": "arXiv:math-ph/0010012"
+  },
+  {
+    "id": "connes-consani-moscovici2023",
+    "type": "document",
+    "title": "Zeta zeros and prolate wave operators: semilocal adelic operators"
   },
   {
     "id": "zhang1999",

@@ -139,7 +139,7 @@
   h2:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 </style>
 <link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../assets/js/navbar.js" defer></script><script src="../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../assets/css/navbar-row.css"><script src="../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
-<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/en/review/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#brief-h","label":"What to expect in this review"},{"href":"#rendered-h","label":"Rendered pages this change alters"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-2dtsu7qepqi","here":"/en/review/","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#brief-h","label":"What to expect in this review"},{"href":"#staging-h","label":"Staging previews"},{"href":"#rendered-h","label":"Rendered pages this change alters"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <div class="layout">
 <aside id="navpane" aria-label="Navigation"></aside>
 <main>
@@ -157,7 +157,8 @@
   <a id="all-documents" href="../../index.html">All documents</a>
 </div>
 <div class="viewrow"><label for="view">Show every change as</label> <select id="view"></select> <label for="comment-filter">Show comments</label> <select id="comment-filter"></select></div>
-<section aria-labelledby="rendered-h"><h2 id="rendered-h">Rendered pages this change alters</h2><div id="rendered" class="muted">Loading the rendered impact…</div></section>
+<section id="staging-sec" aria-labelledby="staging-h" hidden><h2 id="staging-h">Staging previews</h2><div id="staging" class="muted">Loading the list of staging previews…</div></section>
+<section id="rendered-sec" aria-labelledby="rendered-h"><h2 id="rendered-h">Rendered pages this change alters</h2><div id="rendered" class="muted">Loading the rendered impact…</div></section>
 <div id="heat" class="heatwrap" tabindex="0" role="region" aria-label="Heat map: where to look first"></div>
 <div id="changes"></div>
 </main>
@@ -1398,6 +1399,172 @@ var renderBrief = function renderBrief(doc, box, model, where, jump) {
   if (src)
     box.appendChild(el("p", src + (model.marked ? " This is the pull request's review brief." : ""), "muted"));
 };
+var stagingSite = function stagingSite(href, rootRel) {
+  const u = new URL(href), raw = u.pathname.split("/");
+  raw.pop();
+  const dirs = raw.filter(function(s) {
+    return s !== "";
+  }), depth = rootRel === "../../" ? 2 : 1, here = dirs.slice(dirs.length - depth).join("/") + "/";
+  let rootDirs = dirs.slice(0, Math.max(dirs.length - depth, 0));
+  for (let i = 0;i < rootDirs.length - 1; i++)
+    if (rootDirs[i] === "branches" || rootDirs[i] === "STAGING") {
+      rootDirs = rootDirs.slice(0, i);
+      break;
+    }
+  const siteRoot = u.origin + "/" + rootDirs.map(function(s) {
+    return s + "/";
+  }).join(""), m = /^([A-Za-z0-9-]+)\.github\.io$/i.exec(u.hostname), owner = m ? m[1] : "", repo = !m ? "" : rootDirs.length ? decodeURIComponent(rootDirs[0]) : m[1] + ".github.io";
+  return { siteRoot, here, owner, repo };
+};
+var rowsFromIndex = function rowsFromIndex(doc) {
+  const g = doc && typeof doc === "object" ? doc["@graph"] : null;
+  if (!Array.isArray(g))
+    return [];
+  const out = [];
+  g.forEach(function(n) {
+    if (!n || typeof n !== "object")
+      return;
+    const o = n, slug = typeof o.slug === "string" ? o.slug : "";
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(slug))
+      return;
+    out.push({
+      prefix: "branches",
+      slug,
+      branch: typeof o.branch === "string" ? o.branch : "",
+      pr: o.pr != null && /^\d+$/.test(String(o.pr)) ? String(o.pr) : "",
+      sha: typeof o.commit === "string" ? o.commit : "",
+      built: typeof o.builtAt === "string" ? o.builtAt : ""
+    });
+  });
+  return out;
+};
+var slugsFromListing = function slugsFromListing(listing, prefix) {
+  if (!Array.isArray(listing))
+    return [];
+  const out = [];
+  listing.forEach(function(e) {
+    if (!e || typeof e !== "object")
+      return;
+    const o = e, name = typeof o.name === "string" ? o.name : "";
+    if (o.type !== "dir" || !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name))
+      return;
+    out.push({ prefix, slug: name, branch: "", pr: "", sha: "", built: "" });
+  });
+  return out;
+};
+var withStagingFacts = function withStagingFacts(row, st) {
+  if (!st || typeof st !== "object")
+    return row;
+  const o = st, s = function(v) {
+    return typeof v === "string" || typeof v === "number" ? String(v) : "";
+  };
+  return {
+    prefix: row.prefix,
+    slug: row.slug,
+    branch: row.branch || s(o.branch),
+    pr: row.pr || (/^\d+$/.test(s(o.pr)) ? s(o.pr) : ""),
+    sha: row.sha || s(o.sha),
+    built: row.built || s(o.built)
+  };
+};
+var mergeRows = function mergeRows(lists) {
+  const by = {}, order = [];
+  lists.forEach(function(l) {
+    l.forEach(function(r) {
+      const k = r.prefix + "/" + r.slug;
+      if (!by[k]) {
+        by[k] = r;
+        order.push(k);
+        return;
+      }
+      const a = by[k];
+      by[k] = { prefix: a.prefix, slug: a.slug, branch: a.branch || r.branch, pr: a.pr || r.pr, sha: a.sha || r.sha, built: a.built || r.built };
+    });
+  });
+  return order.map(function(k) {
+    return by[k];
+  }).sort(function(a, b) {
+    return (b.built || "").localeCompare(a.built || "") || a.slug.localeCompare(b.slug);
+  });
+};
+var prsWithoutPreview = function prsWithoutPreview(prs, rows) {
+  const slug = function(b) {
+    return b.replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  }, nums = {}, names = {};
+  rows.forEach(function(r) {
+    if (r.pr)
+      nums[r.pr] = !0;
+    names[r.slug] = !0;
+    if (r.branch)
+      names[slug(r.branch)] = !0;
+  });
+  return prs.filter(function(p) {
+    return !nums[String(p.number)] && !names[slug(p.branch)];
+  });
+};
+var renderStaging = function renderStaging(box, m) {
+  function el(tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text != null)
+      e.textContent = text;
+    if (cls)
+      e.className = cls;
+    return e;
+  }
+  function link(text, href) {
+    const a = el("a", text);
+    a.href = href;
+    return a;
+  }
+  box.textContent = "";
+  if (!m.rows.length)
+    box.appendChild(el("p", m.failed.length >= 2 ? "The staging previews could not be listed: " + m.failed.join("; ") + ". This is not the same as none." : "No staging previews are live on this site." + (m.failed.length ? " (Not read: " + m.failed.join("; ") + ".)" : ""), "muted"));
+  else {
+    box.appendChild(el("p", m.rows.length + " staging preview(s) live, newest first. Each has its own review page." + (m.failed.length ? " Not read: " + m.failed.join("; ") + "." : ""), "muted"));
+    const ul = el("ul");
+    m.rows.forEach(function(r) {
+      const li = el("li");
+      li.setAttribute("data-slug", r.slug);
+      const base = m.siteRoot + r.prefix + "/" + encodeURIComponent(r.slug) + "/";
+      li.appendChild(link(r.branch || r.slug, base + m.here));
+      li.appendChild(document.createTextNode(" \xB7 "));
+      li.appendChild(link("site", base));
+      if (r.pr) {
+        li.appendChild(document.createTextNode(" \xB7 PR "));
+        li.appendChild(m.repoUrl ? link("#" + r.pr, m.repoUrl + "/pull/" + r.pr) : el("span", "#" + r.pr));
+      }
+      if (r.sha) {
+        li.appendChild(document.createTextNode(" \xB7 "));
+        li.appendChild(el("code", r.sha.slice(0, 7)));
+      }
+      if (r.built)
+        li.appendChild(document.createTextNode(" \xB7 built " + r.built.slice(0, 10)));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+  if (m.prs === null) {
+    if (m.repoUrl)
+      box.appendChild(el("p", "The open pull requests could not be read from GitHub, so which have no preview is not known.", "muted"));
+    return;
+  }
+  if (!m.missing.length) {
+    box.appendChild(el("p", "Every open pull request (" + m.prs.length + ") has a preview.", "muted"));
+    return;
+  }
+  const d = el("details");
+  d.appendChild(el("summary", m.missing.length + " of " + m.prs.length + " open pull request(s) have no staging preview"));
+  const ul = el("ul");
+  m.missing.forEach(function(p) {
+    const li = el("li");
+    li.appendChild(link("#" + p.number, p.url));
+    li.appendChild(document.createTextNode(" " + p.title + " "));
+    li.appendChild(el("code", p.branch));
+    ul.appendChild(li);
+  });
+  d.appendChild(ul);
+  box.appendChild(d);
+};
 </script>
 <script>
 (function () {
@@ -2077,8 +2244,65 @@ var renderBrief = function renderBrief(doc, box, model, where, jump) {
   }).catch(function () {
     status.textContent =
       "No ChangeSet on this build, so there is nothing to compare against main. " +
-      "It appears on a staging preview, built for a pull request.";
+      "It appears on a staging preview, built for a pull request: the live previews are listed below.";
+    loadStaging();
   });
+
+  // No single change here (the main site, or a build with no ChangeSet): list
+  // every live staging preview instead, read when the page is opened
+  // (owner, 2026-12-04; scripts/review-staging.ts).
+  function loadStaging() {
+    var sec = document.getElementById("staging-sec");
+    var box = document.getElementById("staging");
+    if (!sec || !box) return;
+    sec.hidden = false;
+    var hide = [document.querySelector(".nav"), document.querySelector(".viewrow"), document.getElementById("rendered-sec")];
+    hide.forEach(function (n) { if (n) n.style.display = "none"; });
+    var site = stagingSite(location.href, ROOT);
+    var repoUrl = site.owner ? "https://github.com/" + site.owner + "/" + site.repo : "";
+    var failed = [];
+    var fromIndex = get(site.siteRoot + "branches/index.jsonld").then(rowsFromIndex).catch(function () {
+      failed.push("the feature-builds index, branches/index.jsonld");
+      return [];
+    });
+    var fromListing;
+    if (site.owner) {
+      fromListing = Promise.all(["branches", "STAGING"].map(function (p) {
+        return gh("repos/" + site.owner + "/" + site.repo + "/contents/" + p + "?ref=gh-pages")
+          .then(function (l) { return slugsFromListing(l, p); })
+          // A 404 is a determined answer: the publish branch has no such directory.
+          .catch(function (e) { return e && e.message === "404" ? [] : null; });
+      })).then(function (ls) {
+        if (ls[0] === null || ls[1] === null) failed.push("the gh-pages listing from GitHub");
+        return (ls[0] || []).concat(ls[1] || []);
+      });
+    } else {
+      failed.push("the gh-pages listing (this address names no GitHub repository)");
+      fromListing = Promise.resolve([]);
+    }
+    var prs = site.owner
+      ? gh("repos/" + site.owner + "/" + site.repo + "/pulls?state=open&per_page=100").then(function (l) {
+          return (Array.isArray(l) ? l : []).map(function (p) {
+            return { number: p.number, title: p.title || "", branch: (p.head && p.head.ref) || "", url: p.html_url || "" };
+          });
+        }).catch(function () { return null; })
+      : Promise.resolve(null);
+    Promise.all([fromIndex, fromListing, prs]).then(function (r) {
+      var rows = mergeRows([r[0], r[1]]);
+      return Promise.all(rows.map(function (row) {
+        if (row.branch && row.sha) return row;
+        return get(site.siteRoot + row.prefix + "/" + encodeURIComponent(row.slug) + "/staging.json")
+          .then(function (st) { return withStagingFacts(row, st); })
+          .catch(function () { return row; });
+      })).then(function (full) {
+        var rowsNow = mergeRows([full]);
+        renderStaging(box, {
+          rows: rowsNow, siteRoot: site.siteRoot, here: site.here, repoUrl: repoUrl, failed: failed,
+          prs: r[2], missing: r[2] ? prsWithoutPreview(r[2], rowsNow) : [],
+        });
+      });
+    });
+  }
 })();
 </script>
 </body>

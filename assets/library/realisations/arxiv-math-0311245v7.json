@@ -41,7 +41,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
-      "line": 109
+      "line": 144
      },
      "package": "qou",
      "module": "MathlibExt.CitedClusterDilog",
@@ -85,14 +85,14 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
-      "line": 82
+      "line": 92
      },
      "package": "qou",
      "module": "MathlibExt.CitedClusterDilog",
      "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.a2_period_five",
      "description": {
       "layer": "L2",
-      "text": "**FG Lemma 3.9 (classical `A₂`, `b = c = 1`, `h = 3`): the recursion\n`x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from `x₁, x₂`:\n`x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`."
+      "text": "**FG Lemma 3.9 (classical `A₂`, `b = c = 1`, `h = 3`): the recursion\n`x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from units `x₁, x₂`:\n`x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`, when\n`1 + x₁`, `1 + x₂`, `1 + x₁ + x₂` are units (over a field: non-zero). Division is"
      },
      "usedBy": []
     }

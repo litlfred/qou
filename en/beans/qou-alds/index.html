@@ -21,11 +21,16 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T07:53:56Z",
-  "dcterms:modified": "2026-12-04T08:20:24Z",
+  "dcterms:modified": "2026-12-04T22:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-alds--gap-step-8-convergence-bounds-vacuous-or-fitted.md"
   },
-  "dcterms:description": "SkewSYT ConvergenceBound only instance refl, C_q sized to data (cite Feray-Meliot arXiv 1001.2180); jet-tower-uniform-delta-max instance delta=0 (retire needs consent); jet_convergence carrier free data. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (e27e386a4, PR #11213): coherent weights => f exact, no C_q; Kerov/Feray-Meliot weights coherent (Lean 3->4; probe k<=8; general k cited Feray-Meliot Def-Prop 2.1). SkewSYT weights incoherent: C_q~0.088 unsupported (scope a). c_k ladder tail bound: negative (no ladder on ruled base). OPEN: general-k Lean; SkewSYT §11 edit needs owner."
+  "dcterms:description": "SkewSYT ConvergenceBound only instance refl, C_q sized to data (cite Feray-Meliot arXiv 1001.2180); jet-tower-uniform-delta-max instance delta=0 (retire needs consent); jet_convergence carrier free data. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\n\n2026-12-04 (e27e386a4, PR #11213): coherent weights => f exact, no C_q; Kerov/Feray-Meliot weights coherent (Lean 3->4; probe k<=8; general k cited Feray-Meliot Def-Prop 2.1). SkewSYT weights incoherent: C_q~0.088 unsupported (scope a). c_k ladder tail bound: negative (no ladder on ruled base). OPEN: general-k Lean; SkewSYT §11 edit needs owner.\n\n2026-12-04 21:54Z owner card \"Label as fitted; derive later\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMWvVKrsigjEyH3E1bZvipCn): C_q ≈ 0.088 (SkewSYT ConvergenceBound) labelled as a fitted input in Lean and probe docstrings, KG (tag fitted-input) and owner-rulings; no number moved. PR litlfred/qou#11576. This bean now tracks the DERIVATION or retirement of C_q for the d_q²/[k]_q! weight, linked under epic qou-myts. Do not close on the label PR."
 }
 </script>
 <style>
@@ -1173,7 +1178,7 @@ details.bb-more > .bb-log-list {
 <main class="fa-workplan bb-bean-view">
 <nav class="bb-breadcrumb" aria-label="Breadcrumb">
   <a href="../">Work plan</a>
-  
+  <span class="bb-breadcrumb-sep" aria-hidden="true">/</span> <span><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></span>
 </nav>
 <header class="fa-workplan-panel bb-hero">
   <div class="bb-badges">
@@ -1186,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T07:53:56Z">2026-12-04 07:53 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T08:20:24Z">2026-12-04 08:20 UTC</time></span>
+      <span>Updated <time datetime="2026-12-04T22:20:00Z">2026-12-04 22:20 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-alds--gap-step-8-convergence-bounds-vacuous-or-fitted.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-alds--gap-step-8-convergence-bounds-vacuous-or-fitted.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1199,9 +1204,9 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Status</th><td>todo</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
-      <tr><th scope="row">Part of</th><td>—</td></tr>
+      <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T07:53:56Z">2026-12-04 07:53 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T08:20:24Z">2026-12-04 08:20 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T22:20:00Z">2026-12-04 22:20 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1218,6 +1223,7 @@ details.bb-more > .bb-log-list {
 <p>SkewSYT ConvergenceBound only instance refl, C_q sized to data (cite Feray-Meliot arXiv 1001.2180); jet-tower-uniform-delta-max instance delta=0 (retire needs consent); jet_convergence carrier free data. Report F.
 Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, <a href="https://github.com/litlfred/qou/pull/11213">PR 11213</a>).</p>
 <p>2026-12-04 (e27e386a4, <a href="https://github.com/litlfred/qou/pull/11213">PR #11213</a>): coherent weights => f exact, no C_q; Kerov/Feray-Meliot weights coherent (Lean 3->4; probe k&#x3C;=8; general k cited Feray-Meliot Def-Prop 2.1). SkewSYT weights incoherent: C_q~0.088 unsupported (scope a). c_k ladder tail bound: negative (no ladder on ruled base). OPEN: general-k Lean; SkewSYT §11 edit needs owner.</p>
+<p>2026-12-04 21:54Z owner card "Label as fitted; derive later" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMWvVKrsigjEyH3E1bZvipCn): C_q ≈ 0.088 (SkewSYT ConvergenceBound) labelled as a fitted input in Lean and probe docstrings, KG (tag fitted-input) and owner-rulings; no number moved. PR <a href="https://github.com/litlfred/qou/issues/11576">litlfred/qou#11576</a>. This bean now tracks the DERIVATION or retirement of C_q for the d_q²/[k]_q! weight, linked under epic <a href="../qou-myts/">qou-myts</a>. Do not close on the label PR.</p>
 
 
 </section>

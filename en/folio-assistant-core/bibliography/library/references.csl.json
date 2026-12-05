@@ -438,9 +438,19 @@
     "title": "A reactance theorem"
   },
   {
+    "id": "lax-phillips1974-scattering",
+    "type": "document",
+    "title": "A scattering theory for automorphic functions"
+  },
+  {
     "id": "cherednik1991-kz-dunkl",
     "type": "document",
     "title": "A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras"
+  },
+  {
+    "id": "kaneko-kurokawa-wakayama2002",
+    "type": "document",
+    "title": "A variation of Euler's approach to values of the Riemann zeta function"
   },
   {
     "id": "1-s20-s0166864101002632-main",
@@ -1386,6 +1396,11 @@
     "DOI": "10.3390/sym11101298",
     "URL": "https://doi.org/10.3390/sym11101298",
     "abstract": "In this paper, we will describe a topological model for elementary particles based on 3-manifolds. Here, we will use Thurston’s geometrization theorem to get a simple picture: fermions as hyperbolic knot complements (a complement C(K) = S3 \\ (K × D2) of a knot K carrying a hyperbolic geometry) and bosons as torus bundles. In particular, hyperbolic 3-manifolds have a close connection to number theory (Bloch group, algebraic K-theory, quaternionic trace ﬁelds), which will be used in the description of fermions. Here, we choose the description of 3-manifolds by branched covers. Every 3-manifold can be described by a 3-fold branched cover of S3 branched along a knot. In case of knot complements, one will obtain a 3-fold branched cover of the 3-disk D3 branched along a 3-braid or 3-braids describing fermions. The whole approach will uncover new symmetries as induced by quantum and discrete groups. Using the Drinfeld–Turaev quantization, we will also construct a quantization so that quantum states correspond to knots. Particle properties like the electric charge must be expressed by topology, and we will obtain the right spectrum of possible values. Finally, we will get a connection to recent models of Furey, Stoica and Gresnigt using octonionic and quaternionic algebras with relations to 3-braids (Bilson–Thompson model)."
+  },
+  {
+    "id": "garoufalidis-zagier2018-nahm",
+    "type": "document",
+    "title": "Asymptotics of Nahm sums at roots of unity"
   },
   {
     "id": "arxiv-1912.10638v2",
@@ -4506,6 +4521,11 @@
     }
   },
   {
+    "id": "manin2009-cyclotomy-f1",
+    "type": "document",
+    "title": "Cyclotomy and analytic geometry over F_1"
+  },
+  {
     "id": "arxiv-hep-ph-0210230v2",
     "type": "article-journal",
     "title": "The Minimal Left-Right Symmetric Model and Radiative Corrections to the Muon Decay",
@@ -7224,6 +7244,11 @@
     "abstract": "In this paper, we list in explicit form the factoring relations of the Kauﬀman bracket skein module (KBSM for short) of a twist knot exterior. This is done using curves decorated by characters of irreducible SL(2, C)-representations. In the process, we exhibit a relation which holds in the KBSM of the knot exterior, called the minimal relation. In the ﬁnal section we prove that, when specializing the variable of the Kauﬀman bracket at t = −1, the minimal relation becomes the deﬁning polynomial of the SL(2, C)-character variety of the twist knot. 1. Motivation and background 1.1. Motivation. The Kauﬀman bracket skein module of a 3-manifold was intro- duced by J. Przyticki as a natural generalization of the Kauﬀman bracket to general 3-manifolds. It was later linked to the character variety of SL(2, C)-representations of the fundamental group of the manifold [B1], [PS]. In this perspective, Kauﬀman bracket skein modules were used to give an alternate description of the A-polynomial of Cooper, Culler, Gillet, Long, and Shalen, and to generalize it to a noncommuta- tive setting [FGL]. The computation of the noncommutative generalization of the A-polynomial of a knot relies heavily on the good understanding of the skein module of the knot complement. The noncommutative generalization of the A-polynomial was computed for the unknot in [FGL], trefoil knot in [G1], partially for (2, 2p + 1)-torus knots in [GS1], and for the ﬁgure-eight knot in [GS2]. In those papers, and also in [G2] this knot invariant was linked to the Jones polynomial. This relation led to new developments in the study of colored Jones polynomials [GL]. Let us also point out that such computations yield an alternative way of ﬁnding the classical A-polynomial, as it was discussed in [N]. The computation itself is done in three stages. The ﬁrst stage consists of the understanding of the Kauﬀman bracket skein module of the knot complement. As knot complements can be obtained by attaching 2-handles to a hand"
   },
   {
+    "id": "bijaoui-et-al2020-fishburn",
+    "type": "document",
+    "title": "Generalized Fishburn numbers and torus knots"
+  },
+  {
     "id": "arxiv-2301.02038v1",
     "type": "article-journal",
     "title": "Vinogradov's Cohomological Geometry of Partial Differential Equations",
@@ -8110,6 +8135,11 @@
     "title": "Hecke algebras of type A_n and subfactors"
   },
   {
+    "id": "bost-connes1995",
+    "type": "document",
+    "title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory"
+  },
+  {
     "id": "arxiv-1912.09457v3",
     "type": "article-journal",
     "title": "GENERALIZED NEGLIGIBLE MORPHISMS AND THEIR TENSOR IDEALS",
@@ -8283,6 +8313,11 @@
     "URL": "https://arxiv.org/abs/1503.06237",
     "abstract": "We propose a family of exactly solvable toy models for the AdS/CFT correspondence based on a novel construction of quantum error-correcting codes with a tensor network structure. Our building block is a special type of tensor with maximal entanglement along any bipartition, which gives rise to an isometry from the bulk Hilbert space to the boundary Hilbert space. The entire tensor network is an encoder for a quantum error-correcting code, where the bulk and boundary degrees of freedom may be identiﬁed as logical and physical degrees of freedom respectively. These models capture key features of entanglement in the AdS/CFT correspondence; in particular, the Ryu-Takayanagi formula and the negativity of tripartite information are obeyed exactly in many cases. That bulk logical operators can be represented on multiple boundary regions mimics the Rindler-wedge reconstruction of boundary operators from bulk operators, realizing explicitly the quantum error-correcting features of AdS/CFT recently proposed in [1]. arXiv:1503.06237v2 [hep-th] 22 Jul 2015",
     "note": "arXiv:1503.06237"
+  },
+  {
+    "id": "bruggeman-choie-diamantis2018",
+    "type": "document",
+    "title": "Holomorphic automorphic forms and cohomology"
   },
   {
     "id": "arxiv-1608.07308v1",
@@ -8553,6 +8588,11 @@
     "URL": "https://arxiv.org/abs/gr-qc/0407052",
     "abstract": "We calculate the black hole entropy in Loop Quantum Gravity as a function of the horizon area and provide the exact formula for the leading and sub-leading terms. By comparison with the Bekenstein– Hawking formula we uniquely ﬁx the value of the ’quantum of area’ in the theory. The Bekenstein–Hawking formula gives the leading term in the entropy of the black hole in the form S = 1 4 A l2 P (1) where lP is the Planck length and A is the black hole horizon area. According to the common belief, the entropy is always connected with the logarithm of the number of microscopic states realizing a given macroscopic state. The fact that the entropy in (1) is proportional to the area (and not as is usual to the volume) has led to the formulation of the so called holographic principle. It was however diﬃcult to ﬁnd the microscopic states that could account for such an entropy. The problem was attacked in two diﬀerent approaches – in string theory [1]-[5] and in Loop Quantum Gravity [6]-[10] (see also the review [11]). The latter approach is based on a quantum theory of geometry. The basic ge- ometric operators were introduced in [12, 13] and a detailed description of the quantum horizon geometry was introduced using the U(1) Chern-Simons theory in [10] where one can ﬁnd the detailed discussion of the states on the horizon of the black hole (see also [14]). However, the procedure introduced in [10] for state counting contained a spurious constraint on admissible se- quences and the number of the relevant horizon states is underestimated. The correct method of counting was proposed in [14] but that analysis pro- vides only lower and upper bounds on the number of states. The purpose of this paper is to rectify this situation. We will provide the correct value 1",
     "note": "arXiv:gr-qc/0407052"
+  },
+  {
+    "id": "wakayama-yamasaki2005",
+    "type": "document",
+    "title": "Integral representations of q-analogues of the Hurwitz zeta function"
   },
   {
     "id": "chen-1977-iterated-path-integrals",
@@ -11501,6 +11541,11 @@
     "note": "arXiv:2302.05903"
   },
   {
+    "id": "zagier1991-utrecht-modular-forms",
+    "type": "document",
+    "title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)"
+  },
+  {
     "id": "moffatt1969-jfm-knottedness",
     "type": "document",
     "title": "The degree of knottedness of tangled vortex lines",
@@ -12403,6 +12448,11 @@
     }
   },
   {
+    "id": "cherednik1998-qzeta",
+    "type": "document",
+    "title": "On q-analogues of Riemann's zeta"
+  },
+  {
     "id": "drinfeld1991-quasitriangular",
     "type": "document",
     "title": "On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q̄/Q)",
@@ -12704,9 +12754,29 @@
     "note": "arXiv:1612.07165"
   },
   {
+    "id": "bettin-conrey2013",
+    "type": "document",
+    "title": "Period functions and cotangent sums"
+  },
+  {
+    "id": "bruggeman-lewis-zagier2015",
+    "type": "document",
+    "title": "Period functions for Maass wave forms and cohomology"
+  },
+  {
+    "id": "lewis-zagier2001",
+    "type": "document",
+    "title": "Period functions for Maass wave forms. I"
+  },
+  {
     "id": "traczyk1991-periodic-knots",
     "type": "document",
     "title": "Periodic knots and the skein polynomial"
+  },
+  {
+    "id": "manin1973-periods",
+    "type": "document",
+    "title": "Periods of parabolic forms and p-adic Hecke series"
   },
   {
     "id": "arxiv-1604.01247v2",
@@ -13961,6 +14031,11 @@
     "DOI": "10.4213/sm10137e",
     "URL": "https://doi.org/10.4213/sm10137e",
     "abstract": "We consider a family of linear operators diagonalized by the Hankel transform. We express explicitly the Fredholm determinants of these operators, as restricted to L2[0, R], so that the rate of their conver- gence as R →∞can be found. We use the link between these determinants and the distribution of additive functionals in a determinantal point process with Bessel kernel and estimate the distance in the Kolmogorov–Smirnov metric between the distribution of these functionals and the Gaussian dis- tribution. Bibliography: 27 titles."
+  },
+  {
+    "id": "pavlov-faddeev1972",
+    "type": "document",
+    "title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)"
   },
   {
     "id": "arxiv-2501.08619v2",
@@ -15278,6 +15353,11 @@
     "title": "The Temperley-Lieb Category"
   },
   {
+    "id": "mayer1991-selberg",
+    "type": "document",
+    "title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)"
+  },
+  {
     "id": "turaev1988",
     "type": "document",
     "title": "The Yang-Baxter equation and invariants of links"
@@ -15660,6 +15740,11 @@
     "id": "cox-little-schenck2011",
     "type": "document",
     "title": "Toric Varieties"
+  },
+  {
+    "id": "connes1999-trace-formula",
+    "type": "document",
+    "title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function"
   },
   {
     "id": "arxiv-1404.0331v1",
@@ -16370,6 +16455,16 @@
     "note": "arXiv:0911.4494"
   },
   {
+    "id": "connes-consani2020-weil-archimedean",
+    "type": "document",
+    "title": "Weil positivity and trace formula, the archimedean place"
+  },
+  {
+    "id": "suzuki2026-screw",
+    "type": "document",
+    "title": "Weil's quadratic form via the screw function"
+  },
+  {
     "id": "arxiv-hep-th-9711057v2",
     "type": "article-journal",
     "title": "arXiv:hep-th/9711057v2 30 Apr 1998",
@@ -16871,6 +16966,11 @@
     "URL": "https://arxiv.org/abs/math-ph/0010012",
     "abstract": "We review some recent results on random polynomials and their generalizations in complex and symplectic geometry. The main theme is the universality of statistics of zeros and critical points of (generalized) polynomials of degree N on length scales of order D √ N (complex case), resp. D N (real case).",
     "note": "arXiv:math-ph/0010012"
+  },
+  {
+    "id": "connes-consani-moscovici2023",
+    "type": "document",
+    "title": "Zeta zeros and prolate wave operators: semilocal adelic operators"
   },
   {
     "id": "arxiv-2409.09372v4",

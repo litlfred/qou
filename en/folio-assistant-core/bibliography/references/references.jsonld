@@ -2625,6 +2625,24 @@
       "dcterms:identifier": "https://doi.org/10.1007/s00208-021-02288-2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bettin-conrey2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Period functions and cotangent sums",
+      "dcterms:creator": [
+        "Bettin, Sandro",
+        "Conrey, Brian"
+      ],
+      "dcterms:issued": "2013",
+      "dcterms:isPartOf": "Algebra & Number Theory",
+      "bibo:volume": "7",
+      "bibo:issue": "1",
+      "bibo:pages": "215-242",
+      "dcterms:identifier": "https://arxiv.org/abs/1111.0931"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/beukers1979",
       "@type": [
         "fabio:Work",
@@ -2839,6 +2857,25 @@
       "dcterms:issued": "1993",
       "dcterms:publisher": "Cambridge University Press",
       "bibo:doi": "10.1017/CBO9780511608704"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bijaoui-et-al2020-fishburn",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Generalized Fishburn numbers and torus knots",
+      "dcterms:creator": [
+        "Bijaoui, Colin",
+        "Boden, Hans U.",
+        "Myers, Beckham",
+        "Osburn, Robert",
+        "Rushworth, William",
+        "Tronsgard, Aaron",
+        "Zhou, Shaoyang"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:identifier": "https://arxiv.org/abs/2002.00635"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bijker-iachello2014",
@@ -3974,6 +4011,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1406.4088"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bost-connes1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+      "dcterms:creator": [
+        "Bost, Jean-Benoît",
+        "Connes, Alain"
+      ],
+      "dcterms:issued": "1995",
+      "dcterms:isPartOf": "Selecta Mathematica (New Series)",
+      "bibo:volume": "1",
+      "bibo:issue": "3",
+      "bibo:pages": "411-457",
+      "bibo:doi": "10.1007/BF01589495"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/bourbaki1968",
       "@type": [
         "fabio:Work",
@@ -4535,6 +4590,39 @@
       "bibo:pages": "1814-1850",
       "bibo:doi": "10.1016/j.jalgebra.2008.03.028",
       "dcterms:identifier": "https://arxiv.org/abs/math/0603732"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruggeman-lewis-zagier2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Period functions for Maass wave forms and cohomology",
+      "dcterms:creator": [
+        "Bruggeman, Roelof",
+        "Lewis, John",
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "2015",
+      "dcterms:isPartOf": "Memoirs of the American Mathematical Society",
+      "bibo:volume": "237"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruggeman-choie-diamantis2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Holomorphic automorphic forms and cohomology",
+      "dcterms:creator": [
+        "Bruggeman, Roelof",
+        "Choie, YoungJu",
+        "Diamantis, Nikolaos"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Memoirs of the American Mathematical Society",
+      "bibo:volume": "253",
+      "dcterms:identifier": "https://arxiv.org/abs/1404.6718"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/bruguieres-virelizier2008",
@@ -5616,6 +5704,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/q-alg/9412016"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cherednik1998-qzeta",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "On q-analogues of Riemann's zeta",
+      "dcterms:creator": [
+        "Cherednik, Ivan"
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9804099"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/chester-arsiwalla-kauffman-2025",
       "@type": [
         "fabio:Work",
@@ -6122,6 +6223,51 @@
       "bibo:pages": "155-176",
       "bibo:doi": "10.1007/BF02506388",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9603053"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes1999-trace-formula",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+      "dcterms:creator": [
+        "Connes, Alain"
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Selecta Mathematica (New Series)",
+      "bibo:volume": "5",
+      "bibo:pages": "29-106",
+      "dcterms:identifier": "https://arxiv.org/abs/math/9811068"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-consani2020-weil-archimedean",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Weil positivity and trace formula, the archimedean place",
+      "dcterms:creator": [
+        "Connes, Alain",
+        "Consani, Caterina"
+      ],
+      "dcterms:issued": "2020",
+      "dcterms:identifier": "https://arxiv.org/abs/2006.13771"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-consani-moscovici2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Zeta zeros and prolate wave operators: semilocal adelic operators",
+      "dcterms:creator": [
+        "Connes, Alain",
+        "Consani, Caterina",
+        "Moscovici, Henri"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:identifier": "https://arxiv.org/abs/2310.18423"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/conti-traverso1991",
@@ -10588,6 +10734,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/1304.2705"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-zagier2018-nahm",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Asymptotics of Nahm sums at roots of unity",
+      "dcterms:creator": [
+        "Garoufalidis, Stavros",
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:identifier": "https://arxiv.org/abs/1812.07690"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis2018",
       "@type": [
         "fabio:Work",
@@ -14387,6 +14547,21 @@
       ]
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/kaneko-kurokawa-wakayama2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "A variation of Euler's approach to values of the Riemann zeta function",
+      "dcterms:creator": [
+        "Kaneko, Masanobu",
+        "Kurokawa, Nobushige",
+        "Wakayama, Masato"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0206171"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/kanelbelov2020",
       "@type": [
         "fabio:Work",
@@ -16841,6 +17016,21 @@
       "dcterms:identifier": "https://doi.org/10.1007/BF02924844"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lax-phillips1974-scattering",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A scattering theory for automorphic functions",
+      "dcterms:creator": [
+        "Lax, Peter D.",
+        "Phillips, Ralph S."
+      ],
+      "dcterms:issued": "1974",
+      "dcterms:isPartOf": "Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23",
+      "dcterms:identifier": "http://www.numdam.org/item?id=SEDP_1973-1974____A21_0"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lazard1975",
       "@type": [
         "fabio:Work",
@@ -17310,6 +17500,25 @@
       "dcterms:issued": "1981",
       "dcterms:publisher": "North Holland",
       "dcterms:identifier": "https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lewis-zagier2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Period functions for Maass wave forms. I",
+      "dcterms:creator": [
+        "Lewis, John",
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "2001",
+      "dcterms:isPartOf": "Annals of Mathematics",
+      "bibo:volume": "153",
+      "bibo:issue": "1",
+      "bibo:pages": "191-258",
+      "bibo:doi": "10.2307/2661374",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0101270"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lewko2026",
@@ -18216,6 +18425,35 @@
       "bibo:pages": "3-90"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/manin1973-periods",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Periods of parabolic forms and p-adic Hecke series",
+      "dcterms:creator": [
+        "Manin, Yuri I."
+      ],
+      "dcterms:issued": "1973",
+      "dcterms:isPartOf": "Matematicheskii Sbornik",
+      "bibo:volume": "92(134)",
+      "bibo:issue": "3(11)",
+      "bibo:pages": "378-401"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/manin2009-cyclotomy-f1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Cyclotomy and analytic geometry over F_1",
+      "dcterms:creator": [
+        "Manin, Yuri I."
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:identifier": "https://arxiv.org/abs/0809.1564"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mann2021partition",
       "@type": [
         "fabio:Work",
@@ -18534,6 +18772,22 @@
       "dcterms:issued": "1873",
       "dcterms:publisher": "Clarendon Press",
       "dcterms:identifier": "https://archive.org/details/electricandmag02maxwrich"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/mayer1991-selberg",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
+      "dcterms:creator": [
+        "Mayer, Dieter H."
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Bulletin of the American Mathematical Society (New Series)",
+      "bibo:volume": "25",
+      "bibo:issue": "1",
+      "bibo:pages": "55-60"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/mayer1949",
@@ -21003,6 +21257,22 @@
       "dcterms:isPartOf": "International Journal of Modern Physics A",
       "bibo:doi": "10.1142/S0217751X17410135",
       "dcterms:identifier": "https://arxiv.org/abs/1706.09531"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pavlov-faddeev1972",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)",
+      "dcterms:creator": [
+        "Pavlov, Boris S.",
+        "Faddeev, Ludwig D."
+      ],
+      "dcterms:issued": "1972",
+      "dcterms:isPartOf": "Zapiski Nauchnykh Seminarov LOMI",
+      "bibo:volume": "27",
+      "bibo:pages": "161-193"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/pawlowski-leitner-rep",
@@ -23935,6 +24205,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/2105.07724"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/suzuki2026-screw",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Weil's quadratic form via the screw function",
+      "dcterms:creator": [
+        "Suzuki, Masatoshi"
+      ],
+      "dcterms:issued": "2026",
+      "dcterms:identifier": "https://arxiv.org/abs/2606.09096"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/swart2026",
       "@type": [
         "fabio:Work",
@@ -25495,6 +25778,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/2510.04782"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/wakayama-yamasaki2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Integral representations of q-analogues of the Hurwitz zeta function",
+      "dcterms:creator": [
+        "Wakayama, Masato",
+        "Yamasaki, Yoshinori"
+      ],
+      "dcterms:issued": "2005",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0503120"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/wald1984",
       "@type": [
         "fabio:Work",
@@ -26589,6 +26886,18 @@
       "dcterms:isPartOf": "Arbeitstagung Bonn 1984",
       "bibo:pages": "283-299",
       "bibo:doi": "10.1007/BFb0084581"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/zagier1991-utrecht-modular-forms",
+      "@type": [
+        "fabio:Work",
+        "bibo:Manuscript"
+      ],
+      "dcterms:title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)",
+      "dcterms:creator": [
+        "Zagier, Don"
+      ],
+      "dcterms:issued": "1991"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/zagier1991",

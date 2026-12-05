@@ -28,7 +28,7 @@
     "two-loop",
     "bloch-group"
   ],
-  "leanRef": "qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass",
+  "leanRef": "qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned",
   "text": "alpha-em-two-loop-bloch-schwinger.md",
   "provenance": "authored"
 }
@@ -68,7 +68,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">\frac1\alpha = q[9]_q[10]_q + \frac{2g}{\mathrm{Area}} + \alpha H_q\bigl(1 - h^2\alpha\bigr) + c_2\,\alpha^2,\qquad c_2 = \frac{(q+q^{-1})\,\Delta_{B_3}(q)}{64\pi^2},</code></pre>
 <p>on the Bring surface of genus <code class="language-math math-inline">g = 4</code>, with <code class="language-math math-inline">h = q - q^{-1}</code>, <code class="language-math math-inline">H_q</code> the Habiro norm, and <code class="language-math math-inline">\Delta_{B_3}(q) = \zeta(3) - \mathrm{Li}_3(q^{-2}) \ge 0</code> the weight-three Bloch defect.</p>
 <p>Under the conjecture <code class="language-math math-inline">\alpha</code> is a root of the two-loop Bring cubic. The tree term, the zero mode <code class="language-math math-inline">2/(3\pi)</code> and the one-loop factor are the pieces used by the Form B row; the hypothesis added here is that the two-loop term is this Bloch defect with this tiling measure.</p>
-<p>Lean: class <code>AlphaEmTwoLoopBlochSchwingerClass</code> and theorem <code>alpha_em_two_loop_cubic_and_tiling_measure</code> in <a href="../../../../../en/lean/QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean"><code>AlphaEmTwoLoopBlochSchwinger.lean</code></a>.</p>
+<p>Lean: <code>FormCPinned</code> (the class <code>AlphaEmTwoLoopBlochSchwingerClass</code> with the defect fixed to <code class="language-math math-inline">\zeta(3) - \mathrm{Li}_3(q^{-2})</code>) in <a href="../../../../../en/lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent.lean"><code>AlphaEmFormCConditionalContent.lean</code></a>; it excludes the <a href="../../../../../en/quantum-observable-universe/#conj:em-coupling-form-b-additive">Form B assembly</a> (<code>formB_formC_exclusive</code> in <a href="../../../../../en/lean/QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean"><code>AlphaEmFormBFormCExclusive.lean</code></a>).</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
 
@@ -80,7 +80,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Two-loop Bloch–Schwinger fixed point for the fine-structure constant</dd>
 <dt>tags</dt><dd><ul><li>fine-structure-constant</li><li>two-loop</li><li>bloch-group</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger.AlphaEmTwoLoopBlochSchwingerClass</dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.AlphaEmFormCConditionalContent.FormCPinned</dd>
 <dt>text</dt><dd>alpha-em-two-loop-bloch-schwinger.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

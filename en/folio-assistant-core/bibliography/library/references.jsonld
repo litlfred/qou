@@ -415,6 +415,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/foster1924"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/lax-phillips1974-scattering",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A scattering theory for automorphic functions",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/lax-phillips1974-scattering/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/lax-phillips1974-scattering"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/cherednik1991-kz-dunkl",
       "@type": [
         "fabio:Work",
@@ -423,6 +433,16 @@
       "dcterms:title": "A unification of Knizhnik-Zamolodchikov and Dunkl operators via affine Hecke algebras",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/cherednik1991-kz-dunkl/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cherednik1991-kz-dunkl"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/kaneko-kurokawa-wakayama2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "A variation of Euler's approach to values of the Riemann zeta function",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/kaneko-kurokawa-wakayama2002/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/kaneko-kurokawa-wakayama2002"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/1-s20-s0166864101002632-main",
@@ -1232,6 +1252,16 @@
       "dcterms:abstract": "In this paper, we will describe a topological model for elementary particles based on 3-manifolds. Here, we will use Thurston’s geometrization theorem to get a simple picture: fermions as hyperbolic knot complements (a complement C(K) = S3 \\ (K × D2) of a knot K carrying a hyperbolic geometry) and bosons as torus bundles. In particular, hyperbolic 3-manifolds have a close connection to number theory (Bloch group, algebraic K-theory, quaternionic trace ﬁelds), which will be used in the description of fermions. Here, we choose the description of 3-manifolds by branched covers. Every 3-manifold can be described by a 3-fold branched cover of S3 branched along a knot. In case of knot complements, one will obtain a 3-fold branched cover of the 3-disk D3 branched along a 3-braid or 3-braids describing fermions. The whole approach will uncover new symmetries as induced by quantum and discrete groups. Using the Drinfeld–Turaev quantization, we will also construct a quantization so that quantum states correspond to knots. Particle properties like the electric charge must be expressed by topology, and we will obtain the right spectrum of possible values. Finally, we will get a connection to recent models of Furey, Stoica and Gresnigt using octonionic and quaternionic algebras with relations to 3-braids (Bilson–Thompson model).",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/symmetry-11-01298/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/symmetry-11-01298"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/garoufalidis-zagier2018-nahm",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Asymptotics of Nahm sums at roots of unity",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/garoufalidis-zagier2018-nahm/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/garoufalidis-zagier2018-nahm"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1912.10638v2",
@@ -3835,6 +3865,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/18"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/manin2009-cyclotomy-f1",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Cyclotomy and analytic geometry over F_1",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/manin2009-cyclotomy-f1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/manin2009-cyclotomy-f1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-0210230v2",
       "@type": [
         "fabio:Work",
@@ -6151,6 +6191,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/gn2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bijaoui-et-al2020-fishburn",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Generalized Fishburn numbers and torus knots",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bijaoui-et-al2020-fishburn/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bijaoui-et-al2020-fishburn"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2301.02038v1",
       "@type": [
         "fabio:Work",
@@ -6921,6 +6971,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/wenzl1988"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bost-connes1995",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bost-connes1995/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bost-connes1995"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1912.09457v3",
       "@type": [
         "fabio:Work",
@@ -7076,6 +7136,16 @@
       "dcterms:abstract": "We propose a family of exactly solvable toy models for the AdS/CFT correspondence based on a novel construction of quantum error-correcting codes with a tensor network structure. Our building block is a special type of tensor with maximal entanglement along any bipartition, which gives rise to an isometry from the bulk Hilbert space to the boundary Hilbert space. The entire tensor network is an encoder for a quantum error-correcting code, where the bulk and boundary degrees of freedom may be identiﬁed as logical and physical degrees of freedom respectively. These models capture key features of entanglement in the AdS/CFT correspondence; in particular, the Ryu-Takayanagi formula and the negativity of tripartite information are obeyed exactly in many cases. That bulk logical operators can be represented on multiple boundary regions mimics the Rindler-wedge reconstruction of boundary operators from bulk operators, realizing explicitly the quantum error-correcting features of AdS/CFT recently proposed in [1]. arXiv:1503.06237v2 [hep-th] 22 Jul 2015",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1503.06237v2/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1503.06237v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruggeman-choie-diamantis2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Holomorphic automorphic forms and cohomology",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bruggeman-choie-diamantis2018/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bruggeman-choie-diamantis2018"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1608.07308v1",
@@ -7326,6 +7396,16 @@
       "dcterms:abstract": "We calculate the black hole entropy in Loop Quantum Gravity as a function of the horizon area and provide the exact formula for the leading and sub-leading terms. By comparison with the Bekenstein– Hawking formula we uniquely ﬁx the value of the ’quantum of area’ in the theory. The Bekenstein–Hawking formula gives the leading term in the entropy of the black hole in the form S = 1 4 A l2 P (1) where lP is the Planck length and A is the black hole horizon area. According to the common belief, the entropy is always connected with the logarithm of the number of microscopic states realizing a given macroscopic state. The fact that the entropy in (1) is proportional to the area (and not as is usual to the volume) has led to the formulation of the so called holographic principle. It was however diﬃcult to ﬁnd the microscopic states that could account for such an entropy. The problem was attacked in two diﬀerent approaches – in string theory [1]-[5] and in Loop Quantum Gravity [6]-[10] (see also the review [11]). The latter approach is based on a quantum theory of geometry. The basic ge- ometric operators were introduced in [12, 13] and a detailed description of the quantum horizon geometry was introduced using the U(1) Chern-Simons theory in [10] where one can ﬁnd the detailed discussion of the states on the horizon of the black hole (see also [14]). However, the procedure introduced in [10] for state counting contained a spurious constraint on admissible se- quences and the number of the relevant horizon states is underestimated. The correct method of counting was proposed in [14] but that analysis pro- vides only lower and upper bounds on the number of states. The purpose of this paper is to rectify this situation. We will provide the correct value 1",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0407052v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-gr-qc-0407052v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/wakayama-yamasaki2005",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Integral representations of q-analogues of the Hurwitz zeta function",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/wakayama-yamasaki2005/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/wakayama-yamasaki2005"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/chen-1977-iterated-path-integrals",
@@ -9959,6 +10039,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2302.05903v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/zagier1991-utrecht-modular-forms",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/zagier1991-utrecht-modular-forms/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/zagier1991-utrecht-modular-forms"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/moffatt1969-jfm-knottedness",
       "@type": [
         "fabio:Work",
@@ -10785,6 +10875,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bm-markov-j"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/cherednik1998-qzeta",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "On q-analogues of Riemann's zeta",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/cherednik1998-qzeta/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cherednik1998-qzeta"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/drinfeld1991-quasitriangular",
       "@type": [
         "fabio:Work",
@@ -11049,6 +11149,36 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1612.07165v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bettin-conrey2013",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Period functions and cotangent sums",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bettin-conrey2013/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bettin-conrey2013"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/bruggeman-lewis-zagier2015",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Period functions for Maass wave forms and cohomology",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/bruggeman-lewis-zagier2015/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/bruggeman-lewis-zagier2015"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lewis-zagier2001",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Period functions for Maass wave forms. I",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/lewis-zagier2001/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/lewis-zagier2001"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/traczyk1991-periodic-knots",
       "@type": [
         "fabio:Work",
@@ -11057,6 +11187,16 @@
       "dcterms:title": "Periodic knots and the skein polynomial",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/traczyk1991-periodic-knots/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/traczyk1991-periodic-knots"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/manin1973-periods",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Periods of parabolic forms and p-adic Hecke series",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/manin1973-periods/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/manin1973-periods"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1604.01247v2",
@@ -12193,6 +12333,16 @@
       "dcterms:abstract": "We consider a family of linear operators diagonalized by the Hankel transform. We express explicitly the Fredholm determinants of these operators, as restricted to L2[0, R], so that the rate of their conver- gence as R →∞can be found. We use the link between these determinants and the distribution of additive functionals in a determinantal point process with Bessel kernel and estimate the distance in the Kolmogorov–Smirnov metric between the distribution of these functionals and the Gaussian dis- tribution. Bibliography: 27 titles.",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/sm10137-eng/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/sm10137-eng"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/pavlov-faddeev1972",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/pavlov-faddeev1972/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/pavlov-faddeev1972"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2501.08619v2",
@@ -13415,6 +13565,16 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/tlcat"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/mayer1991-selberg",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/mayer1991-selberg/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/mayer1991-selberg"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/turaev1988",
       "@type": [
         "fabio:Work",
@@ -13781,6 +13941,16 @@
       "dcterms:title": "Toric Varieties",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/cox-little-schenck2011/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/cox-little-schenck2011"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes1999-trace-formula",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Trace formula in noncommutative geometry and the zeros of the Riemann zeta function",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/connes1999-trace-formula/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/connes1999-trace-formula"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1404.0331v1",
@@ -14405,6 +14575,26 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-0911.4494v2"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-consani2020-weil-archimedean",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Weil positivity and trace formula, the archimedean place",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/connes-consani2020-weil-archimedean/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/connes-consani2020-weil-archimedean"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/suzuki2026-screw",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Weil's quadratic form via the screw function",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/suzuki2026-screw/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/suzuki2026-screw"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-th-9711057v2",
       "@type": [
         "fabio:Work",
@@ -14864,6 +15054,16 @@
       "dcterms:abstract": "We review some recent results on random polynomials and their generalizations in complex and symplectic geometry. The main theme is the universality of statistics of zeros and critical points of (generalized) polynomials of degree N on length scales of order D √ N (complex case), resp. D N (real case).",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0010012v1/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-ph-0010012v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/connes-consani-moscovici2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Document"
+      ],
+      "dcterms:title": "Zeta zeros and prolate wave operators: semilocal adelic operators",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/connes-consani-moscovici2023/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/connes-consani-moscovici2023"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2409.09372v4",

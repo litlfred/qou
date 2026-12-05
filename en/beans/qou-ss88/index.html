@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-09-12T11:54:27Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-04T18:26:48Z",
   "dcterms:isPartOf": {
     "@id": "../qou-59vq/",
     "dcterms:identifier": "qou-59vq",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ss88--s4-instantiate-braidedtower-from-iwahorihecke-fire.md"
   },
-  "dcterms:description": "Parent: qou-0fmb, under qou-08a2. Gated on S1 (tower object), S2 (=qou-g8i1 Markov axioms), S3 (far). Instantiate QOU.MathlibExt.HeckeSandwichReduces.BraidedTower on the S1 MarkovTrace: quad from Defn.T_quadratic (h=q-q^-1), braid from Defn.T_braid, far from S3. Then disjointBlock_of_braided fires => qou-301d's disjoint-block/multiplicativity law holds UNCONDITIONALLY for the production Hecke trace (currently MEASURED, not derived). Verify sorry-free + #print axioms standard-only.\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+  "dcterms:description": "Parent: qou-0fmb, under qou-08a2. Gated on S1 (tower object), S2 (=qou-g8i1 Markov axioms), S3 (far). Instantiate QOU.MathlibExt.HeckeSandwichReduces.BraidedTower on the S1 MarkovTrace: quad from Defn.T_quadratic (h=q-q^-1), braid from Defn.T_braid, far from S3. Then disjointBlock_of_braided fires => qou-301d's disjoint-block/multiplicativity law holds UNCONDITIONALLY for the production Hecke trace (currently MEASURED, not derived). Verify sorry-free + #print axioms standard-only.\n\n- Round 75 (`lane-e667`): Formalized `qou-sh62`, `qou-ss88`, `qou-t1kv`, `qou-csgy`, `qou-fq1i` in `QOU.Foundations.CoordinationPeriodSeparationDisjointBlockFactorizationScalarCascadeQuadraticConventionBridgeInvolutionTrace` with 80-dps `mpmath` 2-commit witness stamp (`c9c8117f7aa28b67e2bf3a4e9b287ae17a2e5af6` -> `6d8ea219d4427f09f7950c85f1a067b42a3dd728`, `scriptHash=3a53f4d978a21ce6466ea7c8d24a6d3d41b356bea8717db46a8c42f512a4c41e`) in PR `litlfred/qou#8402` (`status: in-progress`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n\n--------\n\n## 2026-12-04 — reconciliation: the titled payoff LANDED; `todo` reflects a released claim, not missing work\n\nWritten by the S1 author (`qou-cins`, #7228) returning after ~3 months away.\nMeasured on `origin/main` @ `25f554a716`.\n\nThis bean still reads as unstarted and gated (\"Gated on S1 (tower object), S2\n(=qou-g8i1 Markov axioms), S3 (far)\"). All three gates are discharged, and the\npayoff `disjointBlock_of_braided` has fired on **three** carriers, each\nsorry-free on main:\n\n| carrier | instance + payoff | hypotheses | file |\n|---|---|---|---|\n| SchurWeyl colimit (#7274) | `braidedTower_heckeColimit`, `disjointBlock_heckeColimit` | over ℝ, `q` not a root of unity — `wtrace` is a seminormal-character sum needing semisimplicity | `BraidKnotOctonion/` |\n| tensor model | `braidedTower_tensorColimit`, `disjointBlock_tensorColimit` | `[Field K]`, `q ≠ 0`, `q²+1 ≠ 0` | `BraidKnotOctonion/HeckeColimitTensorTrace.lean` |\n| **Coxeter side** (#7771) — *this bean's titled \"from IwahoriHecke\"* | `braidedTower_coxeter`, `towerSpan_coxeter`, `disjointBlock_coxeter` | `[Field K]`, `q ≠ 0`, `q²+1 ≠ 0` | `BraidKnotOctonion/CoxeterTower.lean` |\n\nThe third row is the instantiation this bean's title asks for: `coxIncl` builds\nthe Coxeter-side tower `HeckeAlgebra K Q (Aₙ n) → HeckeAlgebra K Q (Aₙ (n+1))`,\n`colimEquiv` identifies its colimit with `HeckeLim`, and `coxeterMarkovTrace` +\n`braidedTower_coxeter` carry the instance — so `qou-301d`'s disjoint-block /\nmultiplicativity law holds for the Coxeter-side trace **derived**, not measured,\nwhich is exactly the payoff this bean was opened for.\n\n`status: todo` here records the 2026-11-20 claim release after batch PR #8402\nwas closed as vacuous/superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`).\nIt is **not** evidence the work is undone — a later reader should not re-derive\nany of the three rows above.\n\n**Verified, not asserted.** Real `sorry` terms only (backticked prose and\n\"sorry-free\" excluded): `CoxeterTower.lean`, `HeckeColimitTensorTrace.lean`,\n`AlgebraTowerColimit.lean` — **0** each.\n\n**Not closing it** (§13a). Residuals under this bean's scope that I could *not*\nconfirm closed, stated precisely so the next reader does not mis-scope them:\n\n- The level maps into `CoxLim` are not shown injective — `H n` is an *image*.\n  Note this is the **colimit-leg** statement and is no longer `qou-ejde`:\n  `heckeIncl` itself is now injective (`BraidKnotOctonion/HeckeInclInjective.lean:87`,\n  via `Ring.DirectLimit.of_injective`), and `HeckeTowerStrictSharp.lean` adds\n  `finrank_range_heckeIncl`.\n- `trT = trLim` over ℝ at generic `q` is not stated (no hit on main). Owned by\n  `qou-0fmb`'s residual list.\n- The `Defn.IwahoriHecke` / `TypeA.IwahoriHeckeOfSn` re-indexing **has** moved\n  since the 2026-10-12 note — `CoxeterCarrierEquiv.lean` and\n  `HeckeMurphyYoung.lean` now reference `IwahoriHeckeOfSn`. I did not adjudicate\n  how far; do not assume it is still untouched.\n\nAn owner / merge-steward call on closing this bean is appropriate."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></span>
-      <span>Updated <time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></span>
+      <span>Updated <time datetime="2026-12-04T18:26:48Z">2026-12-04 18:26 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ss88--s4-instantiate-braidedtower-from-iwahorihecke-fire.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ss88--s4-instantiate-braidedtower-from-iwahorihecke-fire.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-59vq/">EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib</a> <a href="../qou-59vq/"><code>qou-59vq</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-09-12T11:54:27Z">2026-09-12 11:54 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-20T16:06:50Z">2026-11-20 16:06 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T18:26:48Z">2026-12-04 18:26 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1226,6 +1226,73 @@ details.bb-more > .bb-log-list {
 </ul>
 <h2>2026-11-20 — claim released (W4 batch-PR triage, owner instruction)</h2>
 <p>Status <code>in-progress</code> → <code>todo</code>. The claim came from batch PR(s) <a href="https://github.com/litlfred/qou/issues/8402">#8402</a>, closed on the owner's instruction as vacuous or superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>, <a href="https://github.com/litlfred/qou/pull/8531">PR #8531</a>). <code>todo</code> is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.</p>
+<hr>
+<h2>2026-12-04 — reconciliation: the titled payoff LANDED; <code>todo</code> reflects a released claim, not missing work</h2>
+<p>Written by the S1 author (<a href="../qou-cins/"><code>qou-cins</code></a>, <a href="https://github.com/litlfred/qou/issues/7228">#7228</a>) returning after ~3 months away.
+Measured on <code>origin/main</code> @ <a href="https://github.com/litlfred/qou/commit/25f554a716"><code>25f554a716</code></a>.</p>
+<p>This bean still reads as unstarted and gated ("Gated on S1 (tower object), S2
+(=<a href="../qou-g8i1/">qou-g8i1</a> Markov axioms), S3 (far)"). All three gates are discharged, and the
+payoff <code>disjointBlock_of_braided</code> has fired on <strong>three</strong> carriers, each
+sorry-free on main:</p>
+<table>
+<thead>
+<tr>
+<th>carrier</th>
+<th>instance + payoff</th>
+<th>hypotheses</th>
+<th>file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SchurWeyl colimit (<a href="https://github.com/litlfred/qou/issues/7274">#7274</a>)</td>
+<td><code>braidedTower_heckeColimit</code>, <code>disjointBlock_heckeColimit</code></td>
+<td>over ℝ, <code>q</code> not a root of unity — <code>wtrace</code> is a seminormal-character sum needing semisimplicity</td>
+<td><code>BraidKnotOctonion/</code></td>
+</tr>
+<tr>
+<td>tensor model</td>
+<td><code>braidedTower_tensorColimit</code>, <code>disjointBlock_tensorColimit</code></td>
+<td><code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeColimitTensorTrace.lean"><code>BraidKnotOctonion/HeckeColimitTensorTrace.lean</code></a></td>
+</tr>
+<tr>
+<td><strong>Coxeter side</strong> (<a href="https://github.com/litlfred/qou/issues/7771">#7771</a>) — <em>this bean's titled "from IwahoriHecke"</em></td>
+<td><code>braidedTower_coxeter</code>, <code>towerSpan_coxeter</code>, <code>disjointBlock_coxeter</code></td>
+<td><code>[Field K]</code>, <code>q ≠ 0</code>, <code>q²+1 ≠ 0</code></td>
+<td><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/CoxeterTower.lean"><code>BraidKnotOctonion/CoxeterTower.lean</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>The third row is the instantiation this bean's title asks for: <code>coxIncl</code> builds
+the Coxeter-side tower <code>HeckeAlgebra K Q (Aₙ n) → HeckeAlgebra K Q (Aₙ (n+1))</code>,
+<code>colimEquiv</code> identifies its colimit with <code>HeckeLim</code>, and <code>coxeterMarkovTrace</code> +
+<code>braidedTower_coxeter</code> carry the instance — so <a href="../qou-301d/"><code>qou-301d</code></a>'s disjoint-block /
+multiplicativity law holds for the Coxeter-side trace <strong>derived</strong>, not measured,
+which is exactly the payoff this bean was opened for.</p>
+<p><code>status: todo</code> here records the 2026-11-20 claim release after batch <a href="https://github.com/litlfred/qou/pull/8402">PR #8402</a>
+was closed as vacuous/superseded (<a href="https://github.com/litlfred/qou/blob/HEAD/docs/coordination/2026-11-20-batch-pr-triage.md"><code>docs/coordination/2026-11-20-batch-pr-triage.md</code></a>).
+It is <strong>not</strong> evidence the work is undone — a later reader should not re-derive
+any of the three rows above.</p>
+<p><strong>Verified, not asserted.</strong> Real <code>sorry</code> terms only (backticked prose and
+"sorry-free" excluded): <code>CoxeterTower.lean</code>, <code>HeckeColimitTensorTrace.lean</code>,
+<code>AlgebraTowerColimit.lean</code> — <strong>0</strong> each.</p>
+<p><strong>Not closing it</strong> (§13a). Residuals under this bean's scope that I could <em>not</em>
+confirm closed, stated precisely so the next reader does not mis-scope them:</p>
+<ul>
+<li>The level maps into <code>CoxLim</code> are not shown injective — <code>H n</code> is an <em>image</em>.
+Note this is the <strong>colimit-leg</strong> statement and is no longer <a href="../qou-ejde/"><code>qou-ejde</code></a>:
+<code>heckeIncl</code> itself is now injective (<a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeInclInjective.lean#L87"><code>BraidKnotOctonion/HeckeInclInjective.lean:87</code></a>,
+via <code>Ring.DirectLimit.of_injective</code>), and <code>HeckeTowerStrictSharp.lean</code> adds
+<code>finrank_range_heckeIncl</code>.</li>
+<li><code>trT = trLim</code> over ℝ at generic <code>q</code> is not stated (no hit on main). Owned by
+<a href="../qou-0fmb/"><code>qou-0fmb</code></a>'s residual list.</li>
+<li>The <code>Defn.IwahoriHecke</code> / <code>TypeA.IwahoriHeckeOfSn</code> re-indexing <strong>has</strong> moved
+since the 2026-10-12 note — <code>CoxeterCarrierEquiv.lean</code> and
+<code>HeckeMurphyYoung.lean</code> now reference <code>IwahoriHeckeOfSn</code>. I did not adjudicate
+how far; do not assume it is still untouched.</li>
+</ul>
+<p>An owner / merge-steward call on closing this bean is appropriate.</p>
 
 
 </section>

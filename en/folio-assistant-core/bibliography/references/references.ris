@@ -2059,6 +2059,21 @@ UR  - https://doi.org/10.1007/s00208-021-02288-2
 ER  - 
 
 TY  - JOUR
+ID  - bettin-conrey2013
+AU  - Bettin, Sandro
+AU  - Conrey, Brian
+TI  - Period functions and cotangent sums
+T2  - Algebra & Number Theory
+PY  - 2013
+DA  - 2013
+VL  - 7
+IS  - 1
+SP  - 215
+EP  - 242
+UR  - https://arxiv.org/abs/1111.0931
+ER  - 
+
+TY  - JOUR
 ID  - beukers1979
 AU  - Beukers, Frits
 TI  - A Note on the Irrationality of $\zeta(2)$ and $\zeta(3)$
@@ -2228,6 +2243,21 @@ PY  - 1993
 DA  - 1993
 PB  - Cambridge University Press
 DO  - 10.1017/CBO9780511608704
+ER  - 
+
+TY  - JOUR
+ID  - bijaoui-et-al2020-fishburn
+AU  - Bijaoui, Colin
+AU  - Boden, Hans U.
+AU  - Myers, Beckham
+AU  - Osburn, Robert
+AU  - Rushworth, William
+AU  - Tronsgard, Aaron
+AU  - Zhou, Shaoyang
+TI  - Generalized Fishburn numbers and torus knots
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2002.00635
 ER  - 
 
 TY  - JOUR
@@ -3121,6 +3151,21 @@ DA  - 2015
 UR  - https://arxiv.org/abs/1406.4088
 ER  - 
 
+TY  - JOUR
+ID  - bost-connes1995
+AU  - Bost, Jean-Benoît
+AU  - Connes, Alain
+TI  - Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory
+T2  - Selecta Mathematica (New Series)
+PY  - 1995
+DA  - 1995
+VL  - 1
+IS  - 3
+SP  - 411
+EP  - 457
+DO  - 10.1007/BF01589495
+ER  - 
+
 TY  - BOOK
 ID  - bourbaki1968
 AU  - Bourbaki, Nicolas
@@ -3556,6 +3601,31 @@ SP  - 1814
 EP  - 1850
 DO  - 10.1016/j.jalgebra.2008.03.028
 UR  - https://arxiv.org/abs/math/0603732
+ER  - 
+
+TY  - BOOK
+ID  - bruggeman-lewis-zagier2015
+AU  - Bruggeman, Roelof
+AU  - Lewis, John
+AU  - Zagier, Don
+TI  - Period functions for Maass wave forms and cohomology
+T2  - Memoirs of the American Mathematical Society
+PY  - 2015
+DA  - 2015
+VL  - 237
+ER  - 
+
+TY  - BOOK
+ID  - bruggeman-choie-diamantis2018
+AU  - Bruggeman, Roelof
+AU  - Choie, YoungJu
+AU  - Diamantis, Nikolaos
+TI  - Holomorphic automorphic forms and cohomology
+T2  - Memoirs of the American Mathematical Society
+PY  - 2018
+DA  - 2018
+VL  - 253
+UR  - https://arxiv.org/abs/1404.6718
 ER  - 
 
 TY  - JOUR
@@ -4412,6 +4482,15 @@ UR  - https://arxiv.org/abs/q-alg/9412016
 ER  - 
 
 TY  - JOUR
+ID  - cherednik1998-qzeta
+AU  - Cherednik, Ivan
+TI  - On q-analogues of Riemann's zeta
+PY  - 1998
+DA  - 1998
+UR  - https://arxiv.org/abs/math/9804099
+ER  - 
+
+TY  - JOUR
 ID  - chester-arsiwalla-kauffman-2025
 AU  - Chester, David
 AU  - Arsiwalla, Xerxes D.
@@ -4804,6 +4883,40 @@ SP  - 155
 EP  - 176
 DO  - 10.1007/BF02506388
 UR  - https://arxiv.org/abs/hep-th/9603053
+ER  - 
+
+TY  - JOUR
+ID  - connes1999-trace-formula
+AU  - Connes, Alain
+TI  - Trace formula in noncommutative geometry and the zeros of the Riemann zeta function
+T2  - Selecta Mathematica (New Series)
+PY  - 1999
+DA  - 1999
+VL  - 5
+SP  - 29
+EP  - 106
+UR  - https://arxiv.org/abs/math/9811068
+ER  - 
+
+TY  - JOUR
+ID  - connes-consani2020-weil-archimedean
+AU  - Connes, Alain
+AU  - Consani, Caterina
+TI  - Weil positivity and trace formula, the archimedean place
+PY  - 2020
+DA  - 2020
+UR  - https://arxiv.org/abs/2006.13771
+ER  - 
+
+TY  - JOUR
+ID  - connes-consani-moscovici2023
+AU  - Connes, Alain
+AU  - Consani, Caterina
+AU  - Moscovici, Henri
+TI  - Zeta zeros and prolate wave operators: semilocal adelic operators
+PY  - 2023
+DA  - 2023
+UR  - https://arxiv.org/abs/2310.18423
 ER  - 
 
 TY  - CPAPER
@@ -8295,6 +8408,16 @@ UR  - https://arxiv.org/abs/1304.2705
 ER  - 
 
 TY  - JOUR
+ID  - garoufalidis-zagier2018-nahm
+AU  - Garoufalidis, Stavros
+AU  - Zagier, Don
+TI  - Asymptotics of Nahm sums at roots of unity
+PY  - 2018
+DA  - 2018
+UR  - https://arxiv.org/abs/1812.07690
+ER  - 
+
+TY  - JOUR
 ID  - garoufalidis2018
 AU  - Garoufalidis, Stavros
 TI  - Quantum knot invariants
@@ -11294,6 +11417,17 @@ TI  - Singular Euclidean Structures on a Simplicial Complex with Weighted Edges
 ER  - 
 
 TY  - JOUR
+ID  - kaneko-kurokawa-wakayama2002
+AU  - Kaneko, Masanobu
+AU  - Kurokawa, Nobushige
+AU  - Wakayama, Masato
+TI  - A variation of Euler's approach to values of the Riemann zeta function
+PY  - 2002
+DA  - 2002
+UR  - https://arxiv.org/abs/math/0206171
+ER  - 
+
+TY  - JOUR
 ID  - kanelbelov2020
 AU  - KANEL-BELOV, ALEXEI
 AU  - CHILIKOV, ALEXEI
@@ -13226,6 +13360,17 @@ DO  - 10.1007/BF02924844
 UR  - https://doi.org/10.1007/BF02924844
 ER  - 
 
+TY  - CPAPER
+ID  - lax-phillips1974-scattering
+AU  - Lax, Peter D.
+AU  - Phillips, Ralph S.
+TI  - A scattering theory for automorphic functions
+T2  - Séminaire Équations aux dérivées partielles (Polytechnique), 1973-1974, exp. no. 23
+PY  - 1974
+DA  - 1974
+UR  - http://www.numdam.org/item?id=SEDP_1973-1974____A21_0
+ER  - 
+
 TY  - BOOK
 ID  - lazard1975
 AU  - Lazard, Michel
@@ -13584,6 +13729,22 @@ PY  - 1981
 DA  - 1981
 PB  - North Holland
 UR  - https://www.sciencedirect.com/book/9780444005502/polylogarithms-and-associated-functions
+ER  - 
+
+TY  - JOUR
+ID  - lewis-zagier2001
+AU  - Lewis, John
+AU  - Zagier, Don
+TI  - Period functions for Maass wave forms. I
+T2  - Annals of Mathematics
+PY  - 2001
+DA  - 2001
+VL  - 153
+IS  - 1
+SP  - 191
+EP  - 258
+DO  - 10.2307/2661374
+UR  - https://arxiv.org/abs/math/0101270
 ER  - 
 
 TY  - JOUR
@@ -14271,6 +14432,28 @@ EP  - 90
 ER  - 
 
 TY  - JOUR
+ID  - manin1973-periods
+AU  - Manin, Yuri I.
+TI  - Periods of parabolic forms and p-adic Hecke series
+T2  - Matematicheskii Sbornik
+PY  - 1973
+DA  - 1973
+VL  - 92(134)
+IS  - 3(11)
+SP  - 378
+EP  - 401
+ER  - 
+
+TY  - JOUR
+ID  - manin2009-cyclotomy-f1
+AU  - Manin, Yuri I.
+TI  - Cyclotomy and analytic geometry over F_1
+PY  - 2009
+DA  - 2009
+UR  - https://arxiv.org/abs/0809.1564
+ER  - 
+
+TY  - JOUR
 ID  - mann2021partition
 AU  - Mann, Ryan L.
 AU  - Helmuth, Tyler
@@ -14512,6 +14695,19 @@ PY  - 1873
 DA  - 1873
 PB  - Clarendon Press
 UR  - https://archive.org/details/electricandmag02maxwrich
+ER  - 
+
+TY  - JOUR
+ID  - mayer1991-selberg
+AU  - Mayer, Dieter H.
+TI  - The thermodynamic formalism approach to Selberg's zeta function for PSL(2,Z)
+T2  - Bulletin of the American Mathematical Society (New Series)
+PY  - 1991
+DA  - 1991
+VL  - 25
+IS  - 1
+SP  - 55
+EP  - 60
 ER  - 
 
 TY  - JOUR
@@ -16426,6 +16622,19 @@ PY  - 2017
 DA  - 2017
 DO  - 10.1142/S0217751X17410135
 UR  - https://arxiv.org/abs/1706.09531
+ER  - 
+
+TY  - JOUR
+ID  - pavlov-faddeev1972
+AU  - Pavlov, Boris S.
+AU  - Faddeev, Ludwig D.
+TI  - Scattering theory and automorphic functions (Теория рассеяния и автоморфные функции)
+T2  - Zapiski Nauchnykh Seminarov LOMI
+PY  - 1972
+DA  - 1972
+VL  - 27
+SP  - 161
+EP  - 193
 ER  - 
 
 TY  - UNPB
@@ -18698,6 +18907,15 @@ DA  - 2023
 UR  - https://arxiv.org/abs/2105.07724
 ER  - 
 
+TY  - JOUR
+ID  - suzuki2026-screw
+AU  - Suzuki, Masatoshi
+TI  - Weil's quadratic form via the screw function
+PY  - 2026
+DA  - 2026
+UR  - https://arxiv.org/abs/2606.09096
+ER  - 
+
 TY  - BOOK
 ID  - swart2026
 AU  - Swart, Jan M.
@@ -19922,6 +20140,16 @@ DA  - 2025
 UR  - https://arxiv.org/abs/2510.04782
 ER  - 
 
+TY  - JOUR
+ID  - wakayama-yamasaki2005
+AU  - Wakayama, Masato
+AU  - Yamasaki, Yoshinori
+TI  - Integral representations of q-analogues of the Hurwitz zeta function
+PY  - 2005
+DA  - 2005
+UR  - https://arxiv.org/abs/math/0503120
+ER  - 
+
 TY  - BOOK
 ID  - wald1984
 AU  - Wald, Robert M.
@@ -20761,6 +20989,14 @@ PB  - Springer
 SP  - 283
 EP  - 299
 DO  - 10.1007/BFb0084581
+ER  - 
+
+TY  - UNPB
+ID  - zagier1991-utrecht-modular-forms
+AU  - Zagier, Don
+TI  - Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)
+PY  - 1991
+DA  - 1991
 ER  - 
 
 TY  - CHAP
