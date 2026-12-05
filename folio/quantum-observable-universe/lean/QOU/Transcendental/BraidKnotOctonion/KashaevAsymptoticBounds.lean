@@ -26,7 +26,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevLogAsymptotic
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-- The main term of `log g_{k*}` — step 7's, named. -/
 noncomputable def peakLogMain (N : ℕ) : ℝ :=

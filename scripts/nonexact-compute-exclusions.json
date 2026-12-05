@@ -12,11 +12,44 @@
   },
   "computations/witness_raw_float64_audit.py": {
    "*": "QA tool auditing raw float64 witnesses; names the pattern"
+  },
+  "tools/qou-substrate/python/qou_substrate/divided_power.py": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (mul_trunc on Z-coefficient jets)"
+  },
+  "computations/deltalambda/boo_bessel_dpp_depoissonization_probe.py": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (TruncPolyQ = Q[theta]/(theta^(d+1)), Fraction coefficients)"
+  },
+  "computations/bar_involution.py": {
+   "truncation": "root_of_unity_truncate = exact sympy specialisation q -> e^(2 pi i/k) (WRT modular truncation), not a series cut"
+  },
+  "computations/test_bar_involution.py": {
+   "truncation": "tests root_of_unity_truncate, an exact sympy specialisation at a root of unity"
+  },
+  "computations/q_spectral_truncation_tower.py": {
+   "truncation": "trunc_val = exact sympy value of [kappa]_q at a root of unity (spectral truncation), not a series cut"
+  },
+  "computations/atlas_render_canonical_table.py": {
+   "truncation": "_truncate_dps formats strings for display; computes nothing"
+  },
+  "tools/qou-substrate/tests/test_vol_4_1_exact.py": {
+   "truncation": "test name: asserts the f64 is correctly rounded from the exact value"
   }
  },
  "rust": {
   "crates/qou-named-inputs/build.rs": {
    "*": "code generator for computations/named_inputs.json; emits the table digit strings, computes nothing"
+  },
+  "crates/qou-values/src/main.rs": {
+   "truncation": "trunc_str shortens strings for a CLI table; computes nothing"
+  },
+  "crates/gs-basis/src/scalar.rs": {
+   "truncation": "exact jet arithmetic in a quotient ring R[x]/(x^(K+1)) with rational/integer coefficients (Lean PowerSeries.trunc); no numeric series is cut (TruncatedJet<R,K> = R[h]/(h^(K+1)))"
+  },
+  "crates/gs-basis/src/peel/bratteli_two_row.rs": {
+   "truncation": "uses TruncatedJet<BigRational,6>, the exact jet ring Q[h]/(h^7)"
+  },
+  "crates/hecke-engine/src/joint_tower_sdp_certificate.rs": {
+   "truncation": "--truncate-for-repo elides witness LISTS for repo size and records it in the witness; no numeric cut"
   }
  }
 }

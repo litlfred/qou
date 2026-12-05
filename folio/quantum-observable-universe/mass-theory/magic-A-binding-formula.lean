@@ -48,7 +48,7 @@ namespace QOU.BraidKnot
 universe u
 
 /-- The set of magic numbers {2, 8, 20, 28, 50, 82, 126}. Mirrors
-    `QOU.Common.magicSet` (single source of truth referenced from
+    `MagicNumbers.magicSet` (single source of truth referenced from
     `magic-numbers-bring.lean`). Inlined here to keep this file
     standalone for the sibling-trace convention. -/
 def isMagic (n : ℕ) : Prop :=
