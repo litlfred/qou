@@ -93,3 +93,24 @@ shape on the neutron-rich side replaced. Bean `qou-ymc9` records both points.
 while the data need about +2.7 MeV of extra strong binding in ¹⁴N (T = 0 ground state) relative to
 ¹⁴C (T = 1). That is an isospin (T(T+1)) term, which `QOU/Nuclear/IsospinCasimirTwist.lean` (G2 twist)
 already states but production does not use. Production is not changed here.
+
+## 6. Mirror-symmetric placement as a probe (owner tap 2026-12-05 09:54Z)
+
+Preregistration: `PREREGISTRATION-mirror.md` (own commit, before the run). Rule M evaluates the
+production strong part with min(Z, N) protons, so p ↔ n is a symmetry; Coulomb is unchanged.
+Probe `mirror_placement_probe.py`, witness `mirror-placement.witness.json` (2/2 checks; production
+reproduced for Z ≤ N to 9.7e-7 MeV). Production is not changed.
+
+| measure | n | production | rule M |
+|---|---|---|---|
+| M1 mirror-pair split, median abs error | 226 pairs | 16.00 MeV | **1.41 MeV** |
+| M1 same, mean abs error | 226 pairs | 18.80 MeV | 1.71 MeV |
+| M2 binding of Z > N nuclei, median rel. error | 227 | 31.56 % | 26.72 % |
+| M3 composite β⁻ Q, median rel. error | 1009 | 166.78 % | 166.78 % |
+| M4 all nuclei with AME binding, median rel. error | 3547 | 31.94 % | 31.67 % |
+
+Both predictions held: M1 drops (×11), and M3 is unchanged. Under M the mirror split is the corpus
+Coulomb difference alone. Its remaining 1.4 MeV error has the same sign throughout the examples
+(model above AME, e.g. ⁷Be/⁷Li 2.10 vs 1.64 MeV, ³⁹K/³⁹Ca 6.85 vs 7.31 the other way only at
+A = 39–41 where it is −0.2 to −0.5 MeV), which is the Coulomb-shape question of `qou-922d` / PR #10975,
+not a strong-part question. Rule M does not touch the +3 MeV β⁻ constant (§4).
