@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-04T20:02:22.221089+00:00",
-  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "computedAt": "2026-12-05T13:59:10.176178+00:00",
+  "commitSha": "e99190abbc154b2fb56d136f0c7a1ea1a6989983",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 98,
+  "durationMs": 26,
   "computation": "delta-lambda-magnitude-deficit-profile",
   "scriptFile": "delta_lambda_magnitude_deficit_profile.py",
-  "scriptHash": "ca2b329b68ef",
-  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "scriptHash": "ef4aaec620d1",
+  "scriptCommitSha": "e8060d8c325b47c33fc0e39198f8dd047aba255c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,33 +33,33 @@
   "description": "Per-block magnitude-deficit profile for the Δ_λ binding closure. Companion to the ℓ¹-ceiling prune: gives the magnitude-side levers (z2bn/w5tg/thb7/PROBE-2) the ℓ¹ concentration (which blocks carry the mass) and the irreducible magnitude shortfall S=|target|−‖c‖₁ they must supply. Per-λ deficit ATTRIBUTION is non-unique (1 eq, n unknowns) and is deliberately NOT reported. Pure arithmetic on canonical witnesses — env-skew-immune.",
   "parameters": {
     "q_0": "1.10997858275138080759166909561076887987449912187357763605672",
-    "m_e_MeV": 0.51099895069
+    "m_e_MeV": "0.51099895069"
   },
   "data": {
     "D": {
       "A": 2,
-      "B_AME_MeV": 2.2245662,
-      "target_units_m_e": -4.353367452117419,
-      "l1_ceiling": 0.639556117700793,
-      "net_sum": 0.5315804087458691,
-      "irreducible_shortfall_units_m_e": 3.7138113344166257,
-      "irreducible_shortfall_frac_of_target": 0.8530893326292222,
+      "B_AME_MeV": "2.2245662",
+      "target_units_m_e": "-4.353367452117419",
+      "l1_ceiling": "0.639556117700793",
+      "net_sum": "0.5315804087458691",
+      "irreducible_shortfall_units_m_e": "3.7138113344166257",
+      "irreducible_shortfall_frac_of_target": "0.8530893326292222",
       "dominant_blocks": [
         {
           "partition": [
             5,
             1
           ],
-          "abs_contrib": 0.26934211505186234,
-          "cum_l1_frac": 0.42113914259807006,
+          "abs_contrib": "0.26934211505186234",
+          "cum_l1_frac": "0.42113914259807006",
           "sign": -1
         },
         {
           "partition": [
             6
           ],
-          "abs_contrib": 0.17989082171256704,
-          "cum_l1_frac": 0.7024136339738626,
+          "abs_contrib": "0.17989082171256704",
+          "cum_l1_frac": "0.7024136339738626",
           "sign": 1
         }
       ],
@@ -67,20 +67,20 @@
     },
     "T": {
       "A": 3,
-      "B_AME_MeV": 8.4817962,
-      "target_units_m_e": -16.598461089884943,
-      "l1_ceiling": 1.1478779522635763,
-      "net_sum": -0.6279118260667864,
-      "irreducible_shortfall_units_m_e": 15.450583137621367,
-      "irreducible_shortfall_frac_of_target": 0.9308443146598037,
+      "B_AME_MeV": "8.4817962",
+      "target_units_m_e": "-16.598461089884943",
+      "l1_ceiling": "1.1478779522635763",
+      "net_sum": "-0.6279118260667864",
+      "irreducible_shortfall_units_m_e": "15.450583137621367",
+      "irreducible_shortfall_frac_of_target": "0.9308443146598037",
       "dominant_blocks": [
         {
           "partition": [
             6,
             3
           ],
-          "abs_contrib": 0.6666052016845809,
-          "cum_l1_frac": 0.5807282911655008,
+          "abs_contrib": "0.6666052016845809",
+          "cum_l1_frac": "0.5807282911655008",
           "sign": -1
         },
         {
@@ -88,8 +88,8 @@
             5,
             4
           ],
-          "abs_contrib": 0.22128968748060046,
-          "cum_l1_frac": 0.7735098382317414,
+          "abs_contrib": "0.22128968748060046",
+          "cum_l1_frac": "0.7735098382317414",
           "sign": 1
         },
         {
@@ -97,8 +97,8 @@
             8,
             1
           ],
-          "abs_contrib": 0.14007083474044618,
-          "cum_l1_frac": 0.8955357334623548,
+          "abs_contrib": "0.14007083474044618",
+          "cum_l1_frac": "0.8955357334623548",
           "sign": -1
         }
       ],
@@ -106,20 +106,20 @@
     },
     "3He": {
       "A": 3,
-      "B_AME_MeV": 7.71804132,
-      "target_units_m_e": -15.103830075538037,
-      "l1_ceiling": 1.5668132890901016,
-      "net_sum": -0.7870795852559764,
-      "irreducible_shortfall_units_m_e": 13.537016786447936,
-      "irreducible_shortfall_frac_of_target": 0.896263842928974,
+      "B_AME_MeV": "7.71804132",
+      "target_units_m_e": "-15.103830075538037",
+      "l1_ceiling": "1.5668132890901016",
+      "net_sum": "-0.7870795852559764",
+      "irreducible_shortfall_units_m_e": "13.537016786447936",
+      "irreducible_shortfall_frac_of_target": "0.896263842928974",
       "dominant_blocks": [
         {
           "partition": [
             6,
             3
           ],
-          "abs_contrib": 0.9169647363476086,
-          "cum_l1_frac": 0.5852418681488968,
+          "abs_contrib": "0.9169647363476086",
+          "cum_l1_frac": "0.5852418681488968",
           "sign": -1
         },
         {
@@ -127,8 +127,8 @@
             5,
             4
           ],
-          "abs_contrib": 0.2599817008254305,
-          "cum_l1_frac": 0.7511721054245905,
+          "abs_contrib": "0.2599817008254305",
+          "cum_l1_frac": "0.7511721054245905",
           "sign": 1
         },
         {
@@ -136,8 +136,8 @@
             7,
             2
           ],
-          "abs_contrib": 0.21503301119323057,
-          "cum_l1_frac": 0.8884143746155208,
+          "abs_contrib": "0.21503301119323057",
+          "cum_l1_frac": "0.8884143746155208",
           "sign": 1
         }
       ],
@@ -145,20 +145,20 @@
     },
     "4He": {
       "A": 4,
-      "B_AME_MeV": 28.2956624,
-      "target_units_m_e": -55.37322994850082,
-      "l1_ceiling": 2.4388498810226373,
-      "net_sum": -1.9227951428139098,
-      "irreducible_shortfall_units_m_e": 52.93438006747819,
-      "irreducible_shortfall_frac_of_target": 0.955956156372116,
+      "B_AME_MeV": "28.2956624",
+      "target_units_m_e": "-55.37322994850082",
+      "l1_ceiling": "2.4388498810226373",
+      "net_sum": "-1.9227951428139098",
+      "irreducible_shortfall_units_m_e": "52.93438006747819",
+      "irreducible_shortfall_frac_of_target": "0.955956156372116",
       "dominant_blocks": [
         {
           "partition": [
             9,
             3
           ],
-          "abs_contrib": 1.114580167428559,
-          "cum_l1_frac": 0.4570105671945675,
+          "abs_contrib": "1.114580167428559",
+          "cum_l1_frac": "0.4570105671945675",
           "sign": -1
         },
         {
@@ -166,8 +166,8 @@
             8,
             4
           ],
-          "abs_contrib": 0.9783699131748328,
-          "cum_l1_frac": 0.8581709341313759,
+          "abs_contrib": "0.9783699131748328",
+          "cum_l1_frac": "0.8581709341313759",
           "sign": 1
         }
       ],
