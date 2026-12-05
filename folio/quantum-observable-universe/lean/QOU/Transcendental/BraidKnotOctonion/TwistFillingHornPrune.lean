@@ -1,3 +1,4 @@
+import QOU.Core.TwistFillingQr
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import QOU.Core.TwistFillingQuadratic
 
@@ -36,16 +37,6 @@ set_option autoImplicit false
 namespace QOU.Transcendental.TwistFillingHornPrune
 
 open Real QOU.Core.TwistFillingQuadratic
-
-/-- `Q(1, n)` as a real number. -/
-noncomputable def Qr (n : ℤ) : ℝ := (nzQ 1 n : ℝ)
-
-theorem Qr_pos (n : ℤ) (hn : n ≠ 0) : 0 < Qr n := by
-  unfold Qr
-  rw [nzQ_twist n hn]
-  unfold qOfCrossing
-  push_cast
-  positivity
 
 /-- **Named hypothesis** (effective Neumann–Zagier for the twist family). Not an axiom. -/
 def NZDeficit (V : ℤ → ℝ) (Vinf C Q₀ : ℝ) : Prop :=
