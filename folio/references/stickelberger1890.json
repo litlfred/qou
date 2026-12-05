@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stickelberger1890",
+  "type": "article-journal",
+  "title": "Ueber eine Verallgemeinerung der Kreistheilung",
+  "author": [
+    {
+      "family": "Stickelberger",
+      "given": "Ludwig"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1890
+      ]
+    ]
+  },
+  "container-title": "Mathematische Annalen",
+  "volume": "37",
+  "page": "321-367"
+}

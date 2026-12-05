@@ -29,7 +29,7 @@ genuinely new structure, which is the content of the $N = 3$ problem.
 **A model of clause 3.** The octonionic colour triple realises clause 3 at the level of linear
 algebra: the stabilizer $\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})$ of a unit imaginary
 leaves no nonzero bilinear pairing $\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}$ invariant.
-Whether the flavour triple and the colour triple coincide is a separate open problem.
+The flavour triple and the colour triple do not coincide: with antisymmetric matter strands, three quarks on one object $W$ span only $\Lambda^3 W$, a single state, whereas three quarks on a colour triple $C$ and a separate flavour triple $F$ include $\mathrm{Sym}^3 F \otimes \Lambda^3 C$, the decuplet as a colour singlet \cite{greenberg1964}. The object $W$ is read as the colour triple; the flavour triple $u, d, s$ is built from the two weights of $V$ and the generation-two down strand, and flavour $\mathrm{SU}(3)$ is an approximate symmetry of it.
 
 **Clause 3 from a central phase.** Clause 3 can be traded for a reason. Let $z$ be a
 monoidal natural automorphism of the identity functor that acts on $W$ by a scalar $\omega$.

@@ -670,8 +670,8 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  _NI.AME2020_B_H2_MEV_5DP),
-        ("T",    1, 2,  _NI.AME2020_B_H3_MEV_6DP_ALT2),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
     ]

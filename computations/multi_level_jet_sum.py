@@ -157,16 +157,16 @@ def binding_flat_all_pairs(Z, N, E_0=E_0_PROTON_TOWER_MEV):
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  _NI.AME2020_B_H2_MEV_5DP),
-        ("T",    1, 2,  _NI.AME2020_B_H3_MEV_6DP_ALT2),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
         ("6Li",  3, 3, 32.0),
-        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV_4DP_ALT2),
-        ("10B",  5, 5, _NI.AME2020_B_B10_MEV_3DP),
-        ("12C",  6, 6, _NI.AME2020_B_C12_MEV_6DP),
-        ("14N",  7, 7, _NI.AME2020_B_N14_MEV_3DP),
-        ("16O",  8, 8, _NI.AME2020_B_O16_MEV_3DP),
+        ("9Be",  4, 5, _NI.AME2020_B_Be9_MEV),
+        ("10B",  5, 5, _NI.AME2020_B_B10_MEV),
+        ("12C",  6, 6, _NI.AME2020_B_C12_MEV),
+        ("14N",  7, 7, _NI.AME2020_B_N14_MEV),
+        ("16O",  8, 8, _NI.AME2020_B_O16_MEV),
     ]
     print("=" * 100)
     print("MULTI-LEVEL JET SUM — flat single-level, all-pairs quadratic")

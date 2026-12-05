@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import QOU.Core.QPochhammerThetaTerm
 
 /-!
 # MathlibExt.QPochhammerTheta — `q`-Pochhammer Symbols and Jacobi Theta Series
@@ -23,6 +24,8 @@ Combines:
      against `summable_geometric_of_lt_one`, with zero `Filter.Tendsto` ratio-test limits),
      `jacobiTheta_div_q`, `jacobiTheta_mul_q`, `jacobiTheta_one`, and `JacobiTripleProduct`.
 
+Archimedean step: T2 jacobiThetaTerm_summable
+
 TODO upstream: `Mathlib.NumberTheory.ModularForms.JacobiTheta` — Laurent Jacobi theta functional shift.
 
 -- Ref: [garoufalidis-wheeler-modular] §2.1, eqs. (46)–(47).
@@ -34,99 +37,16 @@ namespace MathlibExt.QPochhammerTheta
 
 open Finset
 
-/-! ## §1. Generic `[CommRing R]` / `[Field K]` `q`-Pochhammer & Theta Term Algebra -/
+/-! ## §1. Finite `q`-Pochhammer and theta-summand algebra
 
-/-- Finite `q`-Pochhammer symbol `(x; q)_N = ∏_{n < N} (1 - x q^n)` over any commutative ring `R`. -/
-def qPochFinRing {R : Type*} [CommRing R] (x q : R) (N : ℕ) : R :=
-  ∏ n ∈ range N, (1 - x * q ^ n)
+Algebraic (any commutative ring; Laurent monomials in any commutative division monoid with
+negation): lives in `QOU.Core.QPochhammerThetaTerm`, re-exported
+here under the old names. -/
 
-/-- Multiplicative shift `(x; q)_{N+1} = (1 - x) · (x q; q)_N` over any commutative ring `R`. -/
-theorem qPochFinRing_succ_left {R : Type*} [CommRing R] (x q : R) (N : ℕ) :
-    qPochFinRing x q (N + 1) = (1 - x) * qPochFinRing (x * q) q N := by
-  unfold qPochFinRing
-  rw [prod_range_succ']
-  simp only [pow_zero, mul_one, mul_comm _ (1 - x)]
-  congr 1
-  refine prod_congr rfl fun n _ => ?_
-  rw [pow_succ']
-  ring
-
-/-- The triangular exponent `k(k+1)/2 ∈ ℤ` (exact since `k(k+1)` is even). -/
-def tri (k : ℤ) : ℤ := k * (k + 1) / 2
-
-/-- Exact doubling identity `2 · tri k = k(k + 1)`. -/
-theorem two_mul_tri (k : ℤ) : 2 * tri k = k * (k + 1) := by
-  unfold tri
-  have : 2 ∣ k * (k + 1) := by
-    rcases Int.even_or_odd k with ⟨m, rfl⟩ | ⟨m, rfl⟩
-    · exact ⟨m * (m + m + 1), by ring⟩
-    · exact ⟨(2 * m + 1) * (m + 1), by ring⟩
-  exact Int.mul_ediv_cancel' this
-
-/-- Backward step `tri (k - 1) = tri k - k`. -/
-theorem tri_sub_one (k : ℤ) : tri (k - 1) = tri k - k := by
-  have h1 := two_mul_tri (k - 1); have h2 := two_mul_tri k
-  have : 2 * tri (k - 1) = 2 * (tri k - k) := by rw [h1, mul_sub, h2]; ring
-  omega
-
-/-- Reflection symmetry `tri (-k - 1) = tri k`. -/
-theorem tri_neg_sub_one (k : ℤ) : tri (-k - 1) = tri k := by
-  have h1 := two_mul_tri (-k - 1); have h2 := two_mul_tri k
-  have : 2 * tri (-k - 1) = 2 * tri k := by rw [h1, h2]; ring
-  omega
-
-/-- On `ℕ`, `tri (n : ℤ) = ((n * (n + 1) / 2 : ℕ) : ℤ)`. -/
-theorem tri_natCast (n : ℕ) : tri (n : ℤ) = ((n * (n + 1) / 2 : ℕ) : ℤ) := by
-  have h1 := two_mul_tri (n : ℤ)
-  have hev : 2 ∣ n * (n + 1) := Nat.even_mul_succ_self n |>.two_dvd
-  have h2 : 2 * (n * (n + 1) / 2) = n * (n + 1) := Nat.mul_div_cancel' hev
-  have h2z : (2 : ℤ) * ((n * (n + 1) / 2 : ℕ) : ℤ) = (n : ℤ) * ((n : ℤ) + 1) := by
-    exact_mod_cast h2
-  omega
-
-/-- The involution `k ↦ −k − 1` of `ℤ`. -/
-def negSubOne : ℤ ≃ ℤ where
-  toFun k := -k - 1
-  invFun k := -k - 1
-  left_inv k := by ring
-  right_inv k := by ring
-
-/-- Generic-field Jacobi theta summand `(-1)^k q^{tri k} t^k` over any `[Field K]`. -/
-def jacobiThetaTermField {K : Type*} [Field K] (t q : K) (k : ℤ) : K :=
-  (-1) ^ k * q ^ tri k * t ^ k
-
-/-- Termwise shift identity `term(q⁻¹ t, q, k + 1) = -t · term(t, q, k)` over any `[Field K]`. -/
-theorem jacobiThetaTermField_div_q {K : Type*} [Field K] {t q : K}
-    (ht : t ≠ 0) (hq0 : q ≠ 0) (k : ℤ) :
-    jacobiThetaTermField (q⁻¹ * t) q (k + 1) = -t * jacobiThetaTermField t q k := by
-  unfold jacobiThetaTermField
-  have hk : tri k = tri (k + 1) - (k + 1) := by
-    have := tri_sub_one (k + 1); simp only [add_sub_cancel_right] at this; omega
-  have hneg1 : (-1 : K) ≠ 0 := neg_ne_zero.mpr one_ne_zero
-  have h1 : (-1 : K) ^ (k + 1) = -((-1 : K) ^ k) := by
-    rw [zpow_add₀ hneg1, zpow_one]; ring
-  have h2 : (q⁻¹ * t) ^ (k + 1) = (q⁻¹) ^ (k + 1) * (t ^ k * t) := by
-    rw [mul_zpow, zpow_add₀ ht, zpow_one]
-  have h3 : q ^ tri (k + 1) * (q⁻¹) ^ (k + 1) = q ^ tri k := by
-    rw [hk, zpow_sub₀ hq0, inv_zpow, div_eq_mul_inv]
-  rw [h1, h2]
-  calc -((-1 : K) ^ k) * q ^ tri (k + 1) * ((q⁻¹) ^ (k + 1) * (t ^ k * t))
-      = -t * ((-1 : K) ^ k * (q ^ tri (k + 1) * (q⁻¹) ^ (k + 1)) * t ^ k) := by ring
-    _ = -t * ((-1 : K) ^ k * q ^ tri k * t ^ k) := by rw [h3]
-
-/-- Root antisymmetry `term(1, q, -k - 1) = -term(1, q, k)` over any `[Field K]`. -/
-theorem jacobiThetaTermField_negSubOne {K : Type*} [Field K] (q : K) (k : ℤ) :
-    jacobiThetaTermField (1 : K) q (negSubOne k) = -jacobiThetaTermField (1 : K) q k := by
-  unfold jacobiThetaTermField negSubOne
-  simp only [Equiv.coe_fn_mk, one_zpow, mul_one, tri_neg_sub_one]
-  have hneg1 : (-1 : K) ≠ 0 := neg_ne_zero.mpr one_ne_zero
-  have hsq : ((-1 : K) ^ k) * (-1) ^ k = 1 := by
-    rw [← zpow_add₀ hneg1, ← two_mul, zpow_mul]; norm_num
-  have hinv : (-1 : K) ^ (-k - 1) = -((-1 : K) ^ k) := by
-    rw [zpow_sub₀ hneg1, zpow_neg, zpow_one, inv_eq_of_mul_eq_one_left hsq]
-    ring
-  rw [hinv]
-  ring
+export QOU.Core.QPochhammerThetaTerm (qPochFinRing qPochFinRing_succ_left tri two_mul_tri
+  tri_sub_one tri_neg_sub_one tri_natCast negSubOne jacobiThetaTermField
+  jacobiThetaTermField_div_q jacobiThetaTermField_negSubOne neg_one_zpow_neg_sub_one
+  neg_one_zpow_neg_sub_one_group)
 
 /-! ## §2. Infinite `q`-Pochhammer Product & Jacobi Theta Series (`‖q‖ < 1`) -/
 
@@ -227,8 +147,9 @@ theorem jacobiTheta_div_q {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (_hq : ‖q
     jacobiTheta (q⁻¹ * t) q = -t * jacobiTheta t q := by
   rw [jacobiTheta, jacobiTheta, ← (Equiv.addRight (1 : ℤ)).tsum_eq, ← tsum_mul_left]
   congr 1; funext k
-  simpa [Equiv.coe_addRight, jacobiThetaTerm, jacobiThetaTermField] using
-    jacobiThetaTermField_div_q ht hq0 k
+  have h := congrArg Units.val (jacobiThetaTermField_div_q (Units.mk0 t ht) (Units.mk0 q hq0) k)
+  simpa [Equiv.coe_addRight, jacobiThetaTerm, jacobiThetaTermField,
+    Units.val_zpow_eq_zpow_val] using h
 
 /-- Forward form of (47): `θ(qt; q) = −θ(t; q)/(qt)`. -/
 theorem jacobiTheta_mul_q {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q‖ < 1) :
@@ -236,13 +157,6 @@ theorem jacobiTheta_mul_q {t q : ℂ} (ht : t ≠ 0) (hq0 : q ≠ 0) (hq : ‖q�
   have h := jacobiTheta_div_q (mul_ne_zero hq0 ht) hq0 hq
   rw [← mul_assoc, inv_mul_cancel₀ hq0, one_mul] at h
   rw [eq_div_iff (mul_ne_zero hq0 ht), h]; ring
-
-/-- `(-1)^(-k-1) = -(-1)^k` in `ℂ`. -/
-theorem neg_one_zpow_neg_sub_one (k : ℤ) : (-1 : ℂ) ^ (-k - 1) = -(-1) ^ k := by
-  have h2 : ((-1 : ℂ) ^ k) * (-1) ^ k = 1 := by
-    rw [← zpow_add₀ (by norm_num), ← two_mul, zpow_mul]; norm_num
-  rw [zpow_sub₀ (by norm_num), zpow_neg, zpow_one, inv_eq_of_mul_eq_one_left h2]
-  ring
 
 /-- `θ(1; q) = 0`: the terms `k` and `−k−1` cancel. -/
 theorem jacobiTheta_one (q : ℂ) : jacobiTheta 1 q = 0 := by

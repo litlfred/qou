@@ -218,9 +218,9 @@ def crossing_counts_free(Z: int, N: int) -> tuple[int, int, int]:
 # Source: AME2020 atomic mass evaluation (Wang et al. 2021).
 # Total binding / mass number A.
 AME_BA = {
-    "4He": _NI.AME2020_BA_He4_MEV_8DP,
-    "12C": _NI.AME2020_BA_C12_MEV_8DP,
-    "40Ca": _NI.AME2020_BA_Ca40_MEV_8DP,
+    "4He": _NI.AME2020_BA_He4_MEV,
+    "12C": _NI.AME2020_BA_C12_MEV,
+    "40Ca": _NI.AME2020_BA_Ca40_MEV,
 }
 
 
@@ -311,7 +311,7 @@ def fit_c_s_to_4he() -> float:
     # Predicted = spec - surface(c_S) - coulomb  ⇒  surface = spec - coulomb - target
     surface_target = spec - coulomb - target
     ell2 = math.log(TWO_Q / 2.0)
-    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))
+    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))  # measured-inverse: c_S set so B/A(4He) equals AME2020 (bean qou-sdx13)
     return c_S
 
 

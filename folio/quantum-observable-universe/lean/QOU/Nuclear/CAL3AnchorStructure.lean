@@ -9,7 +9,7 @@ near-match, not a derivation — registry §3). The odd channel of `c_3` factors
     c_3^odd  =  κ_(2,1)(q_0) · S ,
 
 a **derived, pure-q, bar-odd fibre carrier** `κ_(2,1)(q) = (q−1)³(q+1)/q²`
-(`QOU.QBeta.kappa21_bar_odd`, ZBarParity §3) times a **single archimedean scalar
+(`ZBarParity.kappa21_bar_odd`, ZBarParity §3) times a **single archimedean scalar
 `S`** — "the single archimedean leak" the whole ladder carries. Numerically (this
 session): `κ_(2,1)(q_0) ≈ 0.00228` (anchor-rigid), `S ≈ −908` (proton) / `−887`
 (muon), and the entire c_3 cross-anchor swing (2.42 %) lives in `S`, not `κ`.
@@ -42,7 +42,7 @@ namespace QOU.QBeta.CAL3Anchor
 variable {R : Type*}
 
 /-- The derived bar-odd fibre carrier of the `c_3` odd channel:
-    `κ_(2,1)(q) = (q−1)³(q+1)/q²`. (Same object as `QOU.QBeta.kappaNum/kappaDen`;
+    `κ_(2,1)(q) = (q−1)³(q+1)/q²`. (Same object as `ZBarParity.kappaNum/kappaDen`;
     packaged here as a single field element for the factorization.) -/
 def kappa21 [Field R] (q : R) : R := (q - 1) ^ 3 * (q + 1) / q ^ 2
 

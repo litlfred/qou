@@ -117,11 +117,10 @@ theorem card_eq_of_tableau {l : Partition} {n : ℕ} (e : Fin n ≃ {c // c ∈ 
 /-- `∏ q^{f i} = q^{∑ f i}` over a finite index set, for `q ≠ 0`. -/
 theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) (q : R) (hq : q ≠ 0) (f : ι → ℤ) :
     ∏ i ∈ s, q ^ (f i) = q ^ (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | insert a s ha ih =>
-      rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, zpow_add₀ hq]
+  | cons a s ha ih =>
+      rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ hq]
 
 /-! ## The Jucys–Murphy hypothesis (§3b-cond) and the conditional general theorem -/
 

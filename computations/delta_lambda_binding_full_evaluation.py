@@ -28,7 +28,7 @@ set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
 m_e = mpf('0.51099895069')
-B_AME = {'D': _NI.AME2020_B_H2_MEV_5DP, 'T': _NI.AME2020_B_H3_MEV_5DP, '3He': AME_B_HE3_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
+B_AME = {'D': _NI.AME2020_B_H2_MEV, 'T': _NI.AME2020_B_H3_MEV, '3He': AME_B_HE3_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
 
 def n_stat(lam):
     return sum(i * lam[i] for i in range(len(lam)))

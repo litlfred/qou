@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D16 (preregistered addendum 2026-12-05): shell term on the contact-dependent bond budget.
 
-Budget from PR #11764 (commit d05fbc7c6), radial and layered placements, column
+Budget from PR #11764 (main at 9e8b0c702 via #11792), radial and layered placements, column
 B_Rb_half - C_corpus. D12a shell energy; D1 smooth basis refit with and without it.
 Level positions are float64 (diagnostic); statistics are mpmath. AME2020 is the comparison
 boundary only. No scale is adopted; s* is a labelled diagnostic. Nothing is wired.
@@ -24,7 +24,7 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 mp.dps = 30
-BUDGET_SHA = "d05fbc7c6"
+BUDGET_SHA = "9e8b0c702"  # main (PR #11792); rows identical to d05fbc7c6, checked
 BUDGET = "computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json"
 
 
@@ -70,7 +70,7 @@ def main():
     }
     print("predictions", preds)
     w = WitnessBuilder("shell-coulomb-attribution-budget-baseline", engine="mpmath")
-    w.set_description("D16: D12a shell energy on the contact-dependent bond budget (PR #11764, d05fbc7c6), "
+    w.set_description("D16: D12a shell energy on the contact-dependent bond budget (PR #11764, main 9e8b0c702), "
                       "radial and layered placements, D1 refit with and without it; nothing wired.")
     for k, v in P._fmt(out).items():
         w.add_data(k, v)

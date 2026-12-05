@@ -9,14 +9,20 @@
 //
 // For molecular binding: same formula + bond crossings at boundary generator.
 
-const VOL_FIGURE_EIGHT: f64 = qou_named_inputs::VOL_4_1_15DP;
-const MASS_RATIO_MU_E: f64 = 206.7682830;
-const M_E_MEV: f64 = 0.51099895000;
-const M_P_MEV: f64 = qou_named_inputs::M_P_MEV_CODATA2018;
-const M_N_MEV: f64 = qou_named_inputs::M_N_MEV_CODATA2018;
+const VOL_FIGURE_EIGHT: f64 = 2.029883212819307;
+use std::sync::LazyLock;
+
+/// From the KG ([`qou_constants::codata::MMU_OVER_ME`], default CODATA edition), issue #11247.
+static MASS_RATIO_MU_E: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::MMU_OVER_ME));
+/// From the KG ([`qou_constants::codata::M_E_MEV`], default CODATA edition), issue #11247.
+static M_E_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_E_MEV));
+/// From the KG ([`qou_constants::codata::M_P_MEV`], default CODATA edition), issue #11247.
+static M_P_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_P_MEV));
+/// From the KG ([`qou_constants::codata::M_N_MEV`], default CODATA edition), issue #11247.
+static M_N_MEV: LazyLock<f64> = LazyLock::new(|| hecke_engine::kg::value_f64(&qou_constants::codata::M_N_MEV));
 
 fn compute_q0() -> f64 {
-    let hbar_q = (VOL_FIGURE_EIGHT / MASS_RATIO_MU_E).sqrt();
+    let hbar_q = (VOL_FIGURE_EIGHT / *MASS_RATIO_MU_E).sqrt();
     1.0 / (1.0 - hbar_q)
 }
 
@@ -125,73 +131,74 @@ fn main() {
     };
 
     // Energy scale: κ = m_e (from the paper)
-    let kappa = M_E_MEV;
+    let kappa = *M_E_MEV;
 
-    // AME2020 nuclear masses (MeV) = A×u + Δ/1000 - Z×m_e
-    // u = 931.494102 MeV, Δ = mass excess from AME2020 (keV)
-    // Most abundant stable isotope
-    let isotopes: Vec<(usize, usize, &str, f64)> = vec![
-        // Period 1
-        (1, 0, "H",    qou_named_inputs::AME2020_NUCLEAR_MASS_H1_MEV),
-        (2, 2, "He",   qou_named_inputs::AME2020_NUCLEAR_MASS_He4_MEV_3DP),
-        // Period 2
-        (3, 4, "Li",   qou_named_inputs::AME2020_NUCLEAR_MASS_Li7_MEV),
-        (4, 5, "Be",   qou_named_inputs::AME2020_NUCLEAR_MASS_Be9_MEV_3DP_ALT2),
-        (5, 6, "B",   qou_named_inputs::AME2020_NUCLEAR_MASS_B11_MEV_3DP_ALT2),
-        (6, 6, "C",   qou_named_inputs::AME2020_NUCLEAR_MASS_C12_MEV_3DP_ALT2),
-        (7, 7, "N",   qou_named_inputs::AME2020_NUCLEAR_MASS_N14_MEV_3DP_ALT2),
-        (8, 8, "O",   qou_named_inputs::AME2020_NUCLEAR_MASS_O16_MEV_3DP_ALT2),
-        (9, 10,"F",   qou_named_inputs::AME2020_NUCLEAR_MASS_F19_MEV_3DP_ALT2),
-        (10,10,"Ne",  qou_named_inputs::AME2020_NUCLEAR_MASS_Ne20_MEV_3DP_ALT2),
-        // Period 3
-        (11,12,"Na",  qou_named_inputs::AME2020_NUCLEAR_MASS_Na23_MEV_3DP_ALT2),
-        (12,12,"Mg",  qou_named_inputs::AME2020_NUCLEAR_MASS_Mg24_MEV_3DP),
-        (13,14,"Al",  qou_named_inputs::AME2020_NUCLEAR_MASS_Al27_MEV_3DP),
-        (14,14,"Si",  qou_named_inputs::AME2020_NUCLEAR_MASS_Si28_MEV_3DP),
-        (15,16,"P",   qou_named_inputs::AME2020_NUCLEAR_MASS_P31_MEV),
-        (16,16,"S",   qou_named_inputs::AME2020_NUCLEAR_MASS_S32_MEV),
-        (17,18,"Cl",  qou_named_inputs::AME2020_NUCLEAR_MASS_Cl35_MEV),
-        (18,22,"Ar",  qou_named_inputs::AME2020_NUCLEAR_MASS_Ar40_MEV),
-        // Period 4
-        (19,20,"K",   qou_named_inputs::AME2020_NUCLEAR_MASS_K39_MEV),
-        (20,20,"Ca",  qou_named_inputs::AME2020_NUCLEAR_MASS_Ca40_MEV),
-        // Period 4 (AME2020)
-        (21,24,"Sc",  41862.228),   // ⁴⁵Sc
-        (22,26,"Ti",  44563.636),   // ⁴⁸Ti
-        (23,28,"V",   47449.459),   // ⁵¹V
-        (24,28,"Cr",  48441.703),   // ⁵²Cr
-        (25,30,"Mn",  51147.752),   // ⁵⁵Mn
-        (26,30,"Fe",  qou_named_inputs::AME2020_NUCLEAR_MASS_Fe56_MEV_3DP),   // ⁵⁶Fe
-        (27,32,"Co",  54858.006),   // ⁵⁹Co
-        (28,30,"Ni",  53950.826),   // ⁵⁸Ni
-        (29,34,"Cu",  58604.360),   // ⁶³Cu
-        (30,34,"Zn",  59544.152),   // ⁶⁴Zn
-        (31,38,"Ga",  64076.449),   // ⁶⁹Ga
-        (32,42,"Ge",  68857.569),   // ⁷⁴Ge
-        (33,42,"As",  69717.389),   // ⁷⁵As
-        (34,46,"Se",  73521.019),   // ⁸⁰Se
-        (35,44,"Br",  74372.145),   // ⁷⁹Br
-        (36,48,"Kr",  78072.009),   // ⁸⁴Kr
-        // Period 5
-        (37,48,"Rb",  79361.984),   // ⁸⁵Rb
-        (38,50,"Sr",  81561.830),   // ⁸⁸Sr
-        (39,50,"Y",   82700.006),   // ⁸⁹Y
-        (40,52,"Zr",  83718.283),   // ⁹²Zr
-        (41,52,"Nb",  86490.485),   // ⁹³Nb
-        (42,54,"Mo",  89235.145),   // ⁹⁶Mo (approximate)
-        (44,58,"Ru",  94908.068),   // ¹⁰²Ru (approximate)
-        (46,60,"Pd",  98874.140),   // ¹⁰⁶Pd (approximate)
-        (50,70,"Sn", qou_named_inputs::AME2020_NUCLEAR_MASS_Sn120_MEV),   // ¹²⁰Sn
-        // Period 6 (selected)
-        (56,82,"Ba", 127454.262),   // ¹³⁸Ba (approximate)
-        (74,110,"W", 171164.730),   // ¹⁸⁴W (approximate)
-        (78,117,"Pt",181651.090),   // ¹⁹⁵Pt (approximate)
-        (79,118,"Au",qou_named_inputs::AME2020_ATOMIC_MASS_Au197_MEV),   // ¹⁹⁷Au (approximate)
-        (82,126,"Pb",qou_named_inputs::AME2020_NUCLEAR_MASS_Pb208_MEV),   // ²⁰⁸Pb
-        // Radioactive
-        (90,142,"Th",215963.916),   // ²³²Th (approximate)
-        (92,146,"U", qou_named_inputs::AME2020_NUCLEAR_MASS_U238_MEV),   // ²³⁸U
+    // AME2020 nuclear masses (MeV), A·u + Δ/1000 − Z·m_e, computed from the KG
+    // (hecke_engine::kg::ame_nuclear_mass_mev; library/ame-2020 + the default CODATA
+    // edition for u and m_e). They were typed by hand, several marked "approximate"
+    // (issue #11247). Most abundant stable isotope.
+    let table: &[(usize, usize, &str)] = &[
+        (1, 0, "H"),
+        (2, 2, "He"),   // Period 2
+        (3, 4, "Li"),
+        (4, 5, "Be"),
+        (5, 6, "B"),
+        (6, 6, "C"),
+        (7, 7, "N"),
+        (8, 8, "O"),
+        (9, 10, "F"),
+        (10, 10, "Ne"),   // Period 3
+        (11, 12, "Na"),
+        (12, 12, "Mg"),
+        (13, 14, "Al"),
+        (14, 14, "Si"),
+        (15, 16, "P"),
+        (16, 16, "S"),
+        (17, 18, "Cl"),
+        (18, 22, "Ar"),   // Period 4
+        (19, 20, "K"),
+        (20, 20, "Ca"),   // Period 4 (AME2020)
+        (21, 24, "Sc"),   // ⁴⁵Sc
+        (22, 26, "Ti"),   // ⁴⁸Ti
+        (23, 28, "V"),   // ⁵¹V
+        (24, 28, "Cr"),   // ⁵²Cr
+        (25, 30, "Mn"),   // ⁵⁵Mn
+        (26, 30, "Fe"),   // ⁵⁶Fe
+        (27, 32, "Co"),   // ⁵⁹Co
+        (28, 30, "Ni"),   // ⁵⁸Ni
+        (29, 34, "Cu"),   // ⁶³Cu
+        (30, 34, "Zn"),   // ⁶⁴Zn
+        (31, 38, "Ga"),   // ⁶⁹Ga
+        (32, 42, "Ge"),   // ⁷⁴Ge
+        (33, 42, "As"),   // ⁷⁵As
+        (34, 46, "Se"),   // ⁸⁰Se
+        (35, 44, "Br"),   // ⁷⁹Br
+        (36, 48, "Kr"),   // ⁸⁴Kr
+        (37, 48, "Rb"),   // ⁸⁵Rb
+        (38, 50, "Sr"),   // ⁸⁸Sr
+        (39, 50, "Y"),   // ⁸⁹Y
+        (40, 52, "Zr"),   // ⁹²Zr
+        (41, 52, "Nb"),   // ⁹³Nb
+        (42, 54, "Mo"),   // ⁹⁶Mo
+        (44, 58, "Ru"),   // ¹⁰²Ru
+        (46, 60, "Pd"),   // ¹⁰⁶Pd
+        (50, 70, "Sn"),   // ¹²⁰Sn
+        (56, 82, "Ba"),   // ¹³⁸Ba
+        (74, 110, "W"),   // ¹⁸⁴W
+        (78, 117, "Pt"),   // ¹⁹⁵Pt
+        (79, 118, "Au"),   // ¹⁹⁷Au
+        (82, 126, "Pb"),   // ²⁰⁸Pb
+        (90, 142, "Th"),   // ²³²Th
+        (92, 146, "U"),   // ²³⁸U
     ];
+    let isotopes: Vec<(usize, usize, &str, f64)> = table
+        .iter()
+        .map(|&(z, n, sym)| {
+            let m = hecke_engine::kg::ame_nuclear_mass_mev(z as u16, n as u16)
+                .unwrap_or_else(|| panic!("no AME2020 row for Z={z} N={n}"));
+            (z, n, sym, m)
+        })
+        .collect();
 
     println!("{{\"engine\":\"v19\",\"q0\":{:.15},\"w_s\":{:.10},\"w_d\":{:.10},\"w_a\":{:.10},\"kappa\":{:.10},\"gluon\":true}}", q0, w_s, w_d, w_a, kappa);
 
@@ -203,7 +210,7 @@ fn main() {
     let mut count = 0;
 
     for &(zz, nn, sym, m_obs) in &isotopes {
-        let m_const = zz as f64 * M_P_MEV + nn as f64 * M_N_MEV + zz as f64 * M_E_MEV;
+        let m_const = zz as f64 * *M_P_MEV + nn as f64 * *M_N_MEV + zz as f64 * *M_E_MEV;
         let binding = compute_binding(zz, nn, true);
         let m_pred = m_const + kappa * binding;
 

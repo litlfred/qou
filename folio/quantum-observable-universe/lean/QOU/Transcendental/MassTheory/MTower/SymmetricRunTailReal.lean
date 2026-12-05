@@ -2,6 +2,7 @@ import QOU.MassTheory.MTower.SymmetricRunTail
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import QOU.Core.SymmetricRunTailRealAlgebra
 
 /-!
 # Premise A3 — Infinite Colour Limit (`ℝ`, `Tendsto` / `tsum`)
@@ -16,15 +17,6 @@ namespace QOU.MTower.SymmetricRunTail
 open Finset QOU.MTower.ColourTailBound QOU.Core.QStepIdentities Filter Topology
 
 variable {q : ℝ}
-
-/-- Over `ℝ` with `q > 1`, the unit hypotheses of the ring core hold. -/
-private theorem real_units (hq : 1 < q) :
-    IsUnit q ∧ IsUnit (q ^ 2 - 1) ∧ IsUnit (q ^ 2 + 1) ∧
-      ∀ j : ℕ, IsUnit (bal (q + Ring.inverse q) (j + 1)) := by
-  have hu : IsUnit q := isUnit_iff_ne_zero.mpr (by linarith)
-  have hm : IsUnit (q ^ 2 - 1) := isUnit_iff_ne_zero.mpr (by nlinarith)
-  have hp : IsUnit (q ^ 2 + 1) := isUnit_iff_ne_zero.mpr (by positivity)
-  exact ⟨hu, hm, hp, fun j => isUnit_iff_ne_zero.mpr (bal_pos hq hu hm hp (by omega)).ne'⟩
 
 /-- `Σ τ_k g_k` converges absolutely for bounded `g`. -/
 theorem summable_tau_mul (hq : 1 < q) (g : ℕ → ℝ) (C : ℝ) (hg : ∀ k, |g k| ≤ C) :

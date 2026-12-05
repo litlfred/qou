@@ -44,6 +44,8 @@ export default chapter({
             "pairing-gauge-fluctuation-massless-interpretation",
             "mass-identity",
             "labelled-mass-trace",
+            "annular-particle-label",
+            "antiparticle-mass-readout",
             "sector-labelled-mass",
             "mass-identity-exists",
             "mass-identity-unique",
