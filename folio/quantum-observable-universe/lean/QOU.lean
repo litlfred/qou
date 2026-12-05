@@ -103,6 +103,9 @@ import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.ColimitH1
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.PL.LinkShape
+import QOU.Core.PL.LinkPositions
+import QOU.Core.PL.PlaneCollinear
+import QOU.Core.PL.PolygonIndex
 import QOU.Core.EuclideanSqrt
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.Core.HeckeBlockTLHecke32
