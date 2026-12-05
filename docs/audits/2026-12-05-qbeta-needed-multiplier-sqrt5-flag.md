@@ -32,3 +32,20 @@ reduces to 5^{1/2} at a stated point, before looking at 2.23601, would be a real
 
 ## Next
 Ask the E₀-tower-vs-flavour check (PR 12061 sibling) to report its factor against M, not against the percentage.
+
+## Addendum: where the order-zero excess can live (answers the PR 12068 hand-off)
+PR 12068 finds that no E₀ form removes the excess: with order-zero E₀ = m_e/(q(q−1)) the per-state base is still 11.6 %
+high, so a further factor R = **0.8957** is needed. Write x = q². The per-state functional is exactly
+ε = (x−1)·P/(3q⁷), and P = x³(x−1)³ − (4x³−3x²+3x−1) (identity checked at 25 digits by `split_probe.py`).
+
+| piece of ε at q₀ | value | share of |ε| |
+|---|---|---|
+| (x−1)⁴x³ / (3q⁷) (the high-order "flow" part of P) | 0.00087 | 0.4 % |
+| (x−1)(4x³−3x²+3x−1)/(3q⁷) (the main part) | 0.2095 | 99.6 % |
+
+**The flavour polynomial's high-order terms supply 0.4 %, not the 10.4 % needed**, so the excess is not in them. It must
+sit in the main part, the constant 3 (`dim W`), or the assembly. Requirement table (each alone; this is not a fit, nothing
+is chosen): `dim W` would have to be **3.349** instead of 3; the q-power 7 would have to be 8.056 (a net extra
+q^−1.056); or the main cubic 4x³−3x²+3x−1 would have to be 10.4 % lower at q₀. None is a corpus object. With the
+√5 flag above (needed Markov multiplier 2.23601 against 2.7105), this gives the derivation target: a normalisation of the
+main part, equal to the above to about u² = 7e-5 at q₀, derived before comparing to 2.23601.
