@@ -27,3 +27,16 @@ Preregistration (`PREREGISTRATION.md`, commits before each run). Producers `edge
 
 ## Not done
 Share as a derived function of triangle count (no derivation exists; targets 0.98/0.90/0.61 would be fitted). Lean class for S5 (a degree-dependent share needs a new class; not written or compiled). Owner ruling needed before anything is wired.
+
+## S5 vs S6 (amendment 3), 2548 nuclei, shell + corpus Coulomb column
+
+| rule | mean | median | weighted |
+|---|---|---|---|
+| S5 min(z_D, 6/max degree), post hoc | 3.23 | 1.82 | 2.08 |
+| S6 z_D^min(1, n_t/n_e) (PR 12151 N1) | 8.30 | 7.65 | 8.95 |
+
+Band median signed error (A bands 2-16 / 17-56 / 57-150 / 151-400):
+S5 -0.00 / -4.34 / -1.62 / +1.27. S6 +3.66 / -0.38 / +5.68 / +10.37.
+Light rows (2H, 3H, 3He, 4He): S5 -37.3, -21.3, -23.5, -23.7. S6 +2.4, -3.6, -4.0, -18.8.
+
+Split verdict. Bulk (A >= 57, the preregistered criterion): S5 wins, S6 drifts +5.7% then +10.4%, so its share does not saturate with size. Light (A <= 4): S6 wins by a wide margin; S5 equals flat z_D there because degree is below 6. Neither is derived. S5 was chosen after seeing the bulk and its 6 is the W6 budget, so it is a fit-shaped rule; S6 has a stated origin (Markov power of cells) but its bulk drift shows the exponent does not capture saturation. 4He stays -18.8% under S6.
