@@ -153,7 +153,7 @@ import MathlibExt.CarrierCrossingQuantisation
 
 namespace QOU.Mass.UrsellChainMismatch
 
-open QOU.Mass.CarrierCrossingQuantisation
+open CarrierCrossingQuantisation
 
 variable {R : Type*} [Field R] [CharZero R]
 
