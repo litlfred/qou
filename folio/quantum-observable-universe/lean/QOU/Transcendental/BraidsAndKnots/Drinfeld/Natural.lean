@@ -1,4 +1,5 @@
 import QOU.BraidsAndKnots.Drinfeld.Casimir
+import QOU.BraidsAndKnots.Drinfeld.LegCombinatorics
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 
 /-!
@@ -43,18 +44,6 @@ theorem transcendental_half : Transcendental ℚ (c / 2) := by
 
 variable {L L' : Type} [Fintype L] [DecidableEq L] [Fintype L'] [DecidableEq L']
 
-omit Ψ hc in
-theorem smul_tsl_eq {S T : Finset L} (h : Disjoint S T) :
-    c • tsl S T = (c / 2) • (Int.castRingHom ℂ).mapMatrix
-      ((2 : ℤ) • tBZ 2 S T - ((S.card * T.card : ℕ) : ℤ) • 1) := by
-  have e : tsl S T = tB ℂ 2 S T - ((1 / 2 : ℂ) * (S.card * T.card : ℕ)) • 1 := by
-    rw [tB_eq_tsl h]; abel
-  rw [e, tB_intCast]
-  ext i j
-  simp only [Matrix.smul_apply, Matrix.sub_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
-    Matrix.one_apply, smul_eq_mul]
-  split_ifs <;> simp only [eq_intCast] <;> push_cast <;> ring
-
 theorem nonResonant_tsl {S T : Finset L} (h : Disjoint S T) : NonResonant (c • tsl S T) := by
   rw [smul_tsl_eq h]
   exact NonResonantInt.nonResonant_smul_intMatrix _ _ (transcendental_half hc)
@@ -72,10 +61,6 @@ theorem nonResonant_fromBlocks_tsl {S T : Finset L} {S' T' : Finset L'} (h : Dis
     ext (i | i) (j | j) <;> simp [RingHom.mapMatrix_apply]
   rw [e]
   exact NonResonantInt.nonResonant_smul_intMatrix _ _ (transcendental_half hc)
-
-omit Ψ hc in
-theorem commute_scalar (r : ℂ) (X : EndL L) : Commute (r • (1 : EndL L)) X :=
-  (Commute.one_left X).smul_left r
 
 /-- `ΦB` computed with the `sl₂` residues. -/
 theorem ΦB_eq_sl {S T U : Finset L} (hST : Disjoint S T) (hTU : Disjoint T U) :
@@ -96,20 +81,6 @@ theorem ΦB_eq_sl {S T U : Finset L} (hST : Disjoint S T) (hTU : Disjoint T U) :
       (commute_scalar _ _) (commute_scalar _ _)]
 
 end Shift
-
-theorem disj_blkXY (X Y Z : Obj) : Disjoint (blkX X Y Z) (blkY X Y Z) := by
-  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkX, blkY]
-
-theorem disj_blkYZ (X Y Z : Obj) : Disjoint (blkY X Y Z) (blkZ X Y Z) := by
-  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkY, blkZ]
-
-theorem reidx_T3 {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Obj} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) :
-    reidx (assocLegs Y₁ Y₂ Y₃) * T3 f₁ f₂ f₃ =
-      kron f₁.1 (kron f₂.1 f₃.1) * reidx (assocLegs X₁ X₂ X₃) := by
-  ext y x
-  rw [reidx_mul_apply, mul_reidx_apply]
-  simp only [T3, kron_apply, mul_assoc]
-  rfl
 
 section Nat
 

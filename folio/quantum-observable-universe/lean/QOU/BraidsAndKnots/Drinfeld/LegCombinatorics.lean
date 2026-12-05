@@ -5,11 +5,12 @@ import QOU.BraidsAndKnots.Drinfeld.Category
 # Leg combinatorics of `D_ℏ`: blocks of a tensor word, braiding and hexagon legs
 
 The leaf-set bookkeeping behind the braiding and the hexagons of `D_ℏ` (bean `qou-zoyv`, stages
-S3 and S4): the left and right blocks `bL`, `bR` of `X ⊗ Y`, the braiding legs `swapLegs`, the
-re-indexings `eTop`, `eA`, `fRev`, `gRev` with the block identities `fwd*`, `rv*`, and how
+S2–S4): the left and right blocks `bL`, `bR` of `X ⊗ Y`, the braiding legs `swapLegs`, the
+re-indexings `eTop`, `eA`, `fRev`, `gRev` (hexagons) and `e1`, `e12`, `P1`–`P4`, `blocks4`
+(pentagon) with the block identities `fwd*`, `rv*`, and how
 `reidx` and `kron` transport single-leaf blocks and the leg Casimir `tsl`. Pure finite
 combinatorics and matrix algebra; no limit is taken. Moved out of
-`QOU/Transcendental/BraidsAndKnots/Drinfeld/{Braiding,Hexagon}.lean` with names kept.
+`QOU/Transcendental/BraidsAndKnots/Drinfeld/{Braiding,Hexagon,Pentagon}.lean` with names kept.
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stages S3, S4)
@@ -240,6 +241,150 @@ theorem legs_hexagon_rev : fRev X Y Z =
   ext k; rcases k with k | (k | k) <;> rfl
 
 end Reverse
+
+section Scalars
+
+variable {L : Type} [Fintype L] [DecidableEq L] {c : ℂ}
+
+theorem smul_tsl_eq {S T : Finset L} (h : Disjoint S T) :
+    c • tsl S T = (c / 2) • (Int.castRingHom ℂ).mapMatrix
+      ((2 : ℤ) • tBZ 2 S T - ((S.card * T.card : ℕ) : ℤ) • 1) := by
+  have e : tsl S T = tB ℂ 2 S T - ((1 / 2 : ℂ) * (S.card * T.card : ℕ)) • 1 := by
+    rw [tB_eq_tsl h]; abel
+  rw [e, tB_intCast]
+  ext i j
+  simp only [Matrix.smul_apply, Matrix.sub_apply, RingHom.mapMatrix_apply, Matrix.map_apply,
+    Matrix.one_apply, smul_eq_mul]
+  split_ifs <;> simp only [eq_intCast] <;> push_cast <;> ring
+
+theorem commute_scalar (r : ℂ) (X : EndL L) : Commute (r • (1 : EndL L)) X :=
+  (Commute.one_left X).smul_left r
+
+end Scalars
+
+section Natural
+
+theorem disj_blkXY (X Y Z : Obj) : Disjoint (blkX X Y Z) (blkY X Y Z) := by
+  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkX, blkY]
+
+theorem disj_blkYZ (X Y Z : Obj) : Disjoint (blkY X Y Z) (blkZ X Y Z) := by
+  rw [Finset.disjoint_left]; intro k; rcases k with (k | k) | k <;> simp [blkY, blkZ]
+
+theorem reidx_T3 {X₁ X₂ X₃ Y₁ Y₂ Y₃ : Obj} (f₁ : X₁ ⟶ Y₁) (f₂ : X₂ ⟶ Y₂) (f₃ : X₃ ⟶ Y₃) :
+    reidx (assocLegs Y₁ Y₂ Y₃) * T3 f₁ f₂ f₃ =
+      kron f₁.1 (kron f₂.1 f₃.1) * reidx (assocLegs X₁ X₂ X₃) := by
+  ext y x
+  rw [reidx_mul_apply, mul_reidx_apply]
+  simp only [T3, kron_apply, mul_assoc]
+  rfl
+
+end Natural
+
+section Pent
+
+variable (W X Y Z : Obj)
+
+/-- The four leg blocks of `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
+def P1 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
+  univ.map ((Function.Embedding.inl.trans Function.Embedding.inl).trans Function.Embedding.inl)
+
+def P2 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
+  univ.map ((Function.Embedding.inr.trans Function.Embedding.inl).trans Function.Embedding.inl)
+
+def P3 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
+  univ.map (Function.Embedding.inr.trans Function.Embedding.inl)
+
+def P4 : Finset (Leaves (tensor (tensor (tensor W X) Y) Z)) :=
+  univ.map Function.Embedding.inr
+
+theorem blk1 : (blkX W X Y).map (Function.Embedding.inl :
+    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P1 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, Function.Embedding.trans_apply]
+
+theorem blk2 : (blkY W X Y).map (Function.Embedding.inl :
+    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P2 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, Function.Embedding.trans_apply]
+
+theorem blk3 : (blkZ W X Y).map (Function.Embedding.inl :
+    Leaves (tensor (tensor W X) Y) ↪ Leaves (tensor (tensor (tensor W X) Y) Z)) = P3 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P3, Function.Embedding.trans_apply]
+
+/-- Legs of `(W ⊗ (X ⊗ Y)) ⊗ Z` from `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
+def e1 : Leaves (tensor (tensor (tensor W X) Y) Z) ≃ Leaves (tensor (tensor W (tensor X Y)) Z) :=
+  Equiv.sumCongr (assocLegs W X Y) (Equiv.refl _)
+
+theorem blk2X : (blkX W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding = P1 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, e1, assocLegs]
+
+theorem blk2Y : (blkY W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding =
+    P2 W X Y Z ∪ P3 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, P3, e1, assocLegs]
+
+theorem blk2Z : (blkZ W (tensor X Y) Z).map (e1 W X Y Z).symm.toEmbedding = P4 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4, e1, assocLegs]
+
+/-- Legs of `W ⊗ ((X ⊗ Y) ⊗ Z)` from `((W ⊗ X) ⊗ Y) ⊗ Z`. -/
+def e12 : Leaves (tensor (tensor (tensor W X) Y) Z) ≃ Leaves (tensor W (tensor (tensor X Y) Z)) :=
+  (e1 W X Y Z).trans (assocLegs W (tensor X Y) Z)
+
+theorem blk3X : ((blkX X Y Z).map (Function.Embedding.inr :
+    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
+      (e12 W X Y Z).symm.toEmbedding = P2 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P2, e12, e1, assocLegs]
+
+theorem blk3Y : ((blkY X Y Z).map (Function.Embedding.inr :
+    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
+      (e12 W X Y Z).symm.toEmbedding = P3 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P3, e12, e1, assocLegs]
+
+theorem blk3Z : ((blkZ X Y Z).map (Function.Embedding.inr :
+    Leaves (tensor (tensor X Y) Z) ↪ Leaves (tensor W (tensor (tensor X Y) Z)))).map
+      (e12 W X Y Z).symm.toEmbedding = P4 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4, e12, e1, assocLegs]
+
+theorem blk4X : blkX (tensor W X) Y Z = P1 W X Y Z ∪ P2 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, P2]
+
+theorem blk4Y : blkY (tensor W X) Y Z = P3 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P3]
+
+theorem blk4Z : blkZ (tensor W X) Y Z = P4 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P4]
+
+theorem blk5X : (blkX W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
+    P1 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkX, P1, assocLegs]
+
+theorem blk5Y : (blkY W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
+    P2 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkY, P2, assocLegs]
+
+theorem blk5Z : (blkZ W X (tensor Y Z)).map (assocLegs (tensor W X) Y Z).symm.toEmbedding =
+    P3 W X Y Z ∪ P4 W X Y Z := by
+  ext k; rcases k with ((k | k) | k) | k <;> simp [blkZ, P3, P4, assocLegs]
+
+theorem legs_pentagon :
+    (e12 W X Y Z).trans (Equiv.sumCongr (Equiv.refl _) (assocLegs X Y Z)) =
+      (assocLegs (tensor W X) Y Z).trans (assocLegs W X (tensor Y Z)) := by
+  ext k; rcases k with ((k | k) | k) | k <;> rfl
+
+theorem disjP {A B : Finset (Leaves (tensor (tensor (tensor W X) Y) Z))}
+    (h : ∀ k, k ∈ A → k ∉ B) : Disjoint A B := Finset.disjoint_left.2 h
+
+/-- The four blocks of `((W ⊗ X) ⊗ Y) ⊗ Z` as a `Blocks` structure. -/
+def blocks4 : Blocks (Leaves (tensor (tensor (tensor W X) Y) Z)) where
+  X1 := P1 W X Y Z
+  X2 := P2 W X Y Z
+  X3 := P3 W X Y Z
+  X4 := P4 W X Y Z
+  d12 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P2])
+  d13 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P3])
+  d14 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P1, P4])
+  d23 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P2, P3])
+  d24 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P2, P4])
+  d34 := disjP W X Y Z (by intro k; rcases k with ((k | k) | k) | k <;> simp [P3, P4])
+
+end Pent
 
 end QOU.KZ.Drinfeld
 
