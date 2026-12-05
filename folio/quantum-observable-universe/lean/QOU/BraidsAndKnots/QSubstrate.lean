@@ -112,6 +112,16 @@ noncomputable def markovParameter : ℝ :=
   q_0 ^ 3 / (q_0 ^ 2 + 1)
 
 
+/-- **A square root of the substrate parameter** — a real `t` with `t² = q_0`.
+
+The Wenzl–Markov data lives in the half-power variable `t` (`q = t²`), but a
+square root of `q_0` is an analytic object, so this module only *asks* for one
+as a bundled hypothesis; `QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt`
+supplies the positive root behind the cut. Nothing here depends on which root. -/
+structure SubstrateRoot where
+  t : ℝ
+  sq_eq : t ^ 2 = q_0
+
 /-- **Operational entropy**: `η_q := (2q_0 - 1) / q_0^3`. -/
 noncomputable def eta_q : ℝ := (2 * q_0 - 1) / q_0 ^ 3
 
