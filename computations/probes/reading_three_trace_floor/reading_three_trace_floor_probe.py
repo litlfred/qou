@@ -18,6 +18,8 @@ from __future__ import annotations
 import json, os, re, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
