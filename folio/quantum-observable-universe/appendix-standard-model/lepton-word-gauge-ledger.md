@@ -13,4 +13,4 @@ $$
   M(\tau) = \frac{(q^2+1)(q^4+1)(q^8-q^2+1)}{q^{18}}.
 $$
 
-The antilepton is the mirror word, and its charge sign is the orientation reversal; the writhe is not read as the charge.
+The antilepton is the same word with dual strand weights ([antiparticle](#def:antiparticle)), and its charge sign is the weight dualisation, which negates $T_3$ and $Y$ together; the mirror word is the time-reversed lepton, and the writhe is not read as the charge.

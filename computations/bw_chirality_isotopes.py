@@ -36,6 +36,9 @@ Verify against mass_table_best and paper's quoted errors:
   T: 0.5%, ³He: 0.9%
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -215,11 +218,11 @@ def main() -> int:
         "3He":  (2, 1, 3, float(AME_B_HE3_MEV_VALIDATION)),
         "4He":  (2, 2, 4, float(AME_B_HE4_MEV_VALIDATION)),
         "6Li":  (3, 3, 6, float(AME_B_LI6_MEV_VALIDATION)),
-        "7Li":  (3, 4, 7, 39.24452),
-        "9Be":  (4, 5, 9, 58.16505),
-        "11B":  (5, 6, 11, 76.20546),
-        "12C":  (6, 6, 12, 92.16175),
-        "16O":  (8, 8, 16, 127.61931),
+        "7Li":  (3, 4, 7, _NI.AME2020_B_Li7_MEV),
+        "9Be":  (4, 5, 9, _NI.AME2020_B_Be9_MEV),
+        "11B":  (5, 6, 11, _NI.AME2020_B_B11_MEV),
+        "12C":  (6, 6, 12, _NI.AME2020_B_C12_MEV),
+        "16O":  (8, 8, 16, _NI.AME2020_B_O16_MEV),
     }
 
     chirality_map = {

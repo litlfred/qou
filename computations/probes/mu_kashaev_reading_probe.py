@@ -137,8 +137,8 @@ def main():
                 k / Ne ** n for n, k in kappa.items())
         return val
 
-    q_bare = mp.findroot(lambda x: carrier(x, False) - r_exp, q)
-    q_corr = mp.findroot(lambda x: carrier(x, True) - r_exp, q)
+    q_bare = mp.findroot(lambda x: carrier(x, False) - r_exp, q)  # measured-inverse: target is the measured ratio r_exp
+    q_corr = mp.findroot(lambda x: carrier(x, True) - r_exp, q)  # measured-inverse: target is the measured ratio r_exp
     pin_shift_ppb = (q_corr / q_bare - 1) * mp.mpf(10) ** 9
     bare_vs_proton_ppb = (q_bare / q - 1) * mp.mpf(10) ** 9
 

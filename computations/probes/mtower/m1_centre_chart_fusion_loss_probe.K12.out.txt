@@ -1,0 +1,45 @@
+q0 = 1.1099785827513808076, K = 12
+p k=1: chi2(Y)=1.5334328 chi2(1xY)=0.772182 chi2(bond.Y)=0.77818906  min pi_J(Y)=-0.12453  kernel err 3.98e-61  [0s]
+p k=2: chi2(Y)=2.982587 chi2(1xY)=1.1919979 chi2(bond.Y)=1.2087056  min pi_J(Y)=-0.12416  kernel err 4.74e-61  [0s]
+p k=3: chi2(Y)=1.8345205 chi2(1xY)=0.88584857 chi2(bond.Y)=1.2073514  min pi_J(Y)=-0.044546  kernel err 2.79e-61  [0s]
+p k=4: chi2(Y)=1.138391 chi2(1xY)=0.40950132 chi2(bond.Y)=1.7132741  min pi_J(Y)=-0.023105  kernel err 3.31e-61  [0s]
+p k=5: chi2(Y)=1.4102192 chi2(1xY)=0.2656569 chi2(bond.Y)=3.5909188  min pi_J(Y)=-0.019857  kernel err 1.78e-61  [1s]
+p k=6: chi2(Y)=1.7401411 chi2(1xY)=0.25529524 chi2(bond.Y)=7.4127446  min pi_J(Y)=-0.022068  kernel err 5.06e-61  [1s]
+p k=7: chi2(Y)=2.0947954 chi2(1xY)=0.29863669 chi2(bond.Y)=15.244959  min pi_J(Y)=-0.021817  kernel err 1.89e-61  [3s]
+p k=8: chi2(Y)=2.5091306 chi2(1xY)=0.37570654 chi2(bond.Y)=32.265615  min pi_J(Y)=-0.019184  kernel err 2.16e-61  [6s]
+p k=9: chi2(Y)=3.0003176 chi2(1xY)=0.47774819 chi2(bond.Y)=72.299746  min pi_J(Y)=-0.015025  kernel err 1.79e-61  [11s]
+p k=10: chi2(Y)=3.582954 chi2(1xY)=0.60127883 chi2(bond.Y)=174.37112  min pi_J(Y)=-0.010162  kernel err 4.07e-61  [19s]
+p k=11: chi2(Y)=4.2726681 chi2(1xY)=0.74568193 chi2(bond.Y)=450.70059  min pi_J(Y)=-0.0051794  kernel err 1.16e-61  [34s]
+p k=12: chi2(Y)=5.0876221 chi2(1xY)=0.91207216 chi2(bond.Y)=1221.3136  min pi_J(Y)=-0.00043204  kernel err 6.01e-61  [57s]
+n k=1: chi2(Y)=1.7686433 chi2(1xY)=0.89062561 chi2(bond.Y)=0.90576982  min pi_J(Y)=-0.17032  kernel err 3.68e-91  [57s]
+n k=2: chi2(Y)=2.4355091 chi2(1xY)=0.94900303 chi2(bond.Y)=1.0679007  min pi_J(Y)=-0.10713  kernel err 2.08e-61  [57s]
+n k=3: chi2(Y)=1.1175322 chi2(1xY)=0.47716157 chi2(bond.Y)=1.4671271  min pi_J(Y)=-0.086094  kernel err 8.55e-62  [57s]
+n k=4: chi2(Y)=2.5091739 chi2(1xY)=0.49294598 chi2(bond.Y)=7.520119  min pi_J(Y)=-0.19831  kernel err 8.67e-62  [57s]
+n k=5: chi2(Y)=4.2974708 chi2(1xY)=0.5661907 chi2(bond.Y)=41.308329  min pi_J(Y)=-0.3069  kernel err 6.47e-62  [57s]
+n k=6: chi2(Y)=6.1719532 chi2(1xY)=0.62694003 chi2(bond.Y)=196.87425  min pi_J(Y)=-0.39436  kernel err 9.64e-62  [58s]
+n k=7: chi2(Y)=8.422461 chi2(1xY)=0.69942737 chi2(bond.Y)=932.41217  min pi_J(Y)=-0.44324  kernel err 4.88e-61  [59s]
+n k=8: chi2(Y)=10.772138 chi2(1xY)=0.78524841 chi2(bond.Y)=4440.4554  min pi_J(Y)=-0.43617  kernel err 3.08e-61  [62s]
+n k=9: chi2(Y)=12.535609 chi2(1xY)=0.88542592 chi2(bond.Y)=19402.839  min pi_J(Y)=-0.37188  kernel err 1.73e-61  [67s]
+n k=10: chi2(Y)=13.24614 chi2(1xY)=1.0094416 chi2(bond.Y)=72959.45  min pi_J(Y)=-0.26301  kernel err 7.5e-61  [75s]
+n k=11: chi2(Y)=13.006791 chi2(1xY)=1.1708581 chi2(bond.Y)=233476.46  min pi_J(Y)=-0.12786  kernel err 6.13e-62  [89s]
+n k=12: chi2(Y)=12.371967 chi2(1xY)=1.3811741 chi2(bond.Y)=645591.78  min pi_J(Y)=-3.0413e-6  kernel err 3.75e-61  [112s]
+G k=1: chi2(Y)=2.1186395e-6 chi2(1xY)=1.0668712e-6 chi2(bond.Y)=6.8683372e-6  min pi_J(Y)=0.49387  kernel err 3.68e-91  [112s]
+G k=2: chi2(Y)=0.00044232484 chi2(1xY)=0.00012008922 chi2(bond.Y)=0.0013052602  min pi_J(Y)=0.036513  kernel err 2.66e-61  [112s]
+G k=3: chi2(Y)=0.019400073 chi2(1xY)=0.0044985889 chi2(bond.Y)=0.10017741  min pi_J(Y)=0.068604  kernel err 3.59e-61  [112s]
+G k=4: chi2(Y)=1.856141 chi2(1xY)=0.40442884 chi2(bond.Y)=20.609607  min pi_J(Y)=-0.036512  kernel err 1.63e-61  [112s]
+G k=5: chi2(Y)=41.341713 chi2(1xY)=5.1975984 chi2(bond.Y)=62.440012  min pi_J(Y)=-0.72206  kernel err 1.43e-60  [113s]
+G k=6: chi2(Y)=1652.4358 chi2(1xY)=110.4106 chi2(bond.Y)=89.664672  min pi_J(Y)=-7.5711  kernel err 1.31e-59  [113s]
+G k=7: chi2(Y)=1370.8944 chi2(1xY)=62.309623 chi2(bond.Y)=6840.9097  min pi_J(Y)=-10.319  kernel err 5.44e-59  [114s]
+G k=8: chi2(Y)=642.90743 chi2(1xY)=21.757718 chi2(bond.Y)=296.05685  min pi_J(Y)=-6.0783  kernel err 9.46e-60  [115s]
+G k=9: chi2(Y)=653.40298 chi2(1xY)=17.417323 chi2(bond.Y)=121.4377  min pi_J(Y)=-5.2918  kernel err 5.79e-60  [118s]
+G k=10: chi2(Y)=817.79383 chi2(1xY)=17.855402 chi2(bond.Y)=111.55807  min pi_J(Y)=-5.1526  kernel err 9.08e-60  [124s]
+G k=11: chi2(Y)=1099.1171 chi2(1xY)=20.240409 chi2(bond.Y)=155.93893  min pi_J(Y)=-5.244  kernel err 1.39e-59  [132s]
+G k=12: chi2(Y)=1507.5575 chi2(1xY)=23.956144 chi2(bond.Y)=336.40577  min pi_J(Y)=-5.4359  kernel err 2.22e-59  [144s]
+
+piece  chart   D (spectator dilution)   L (bond letters)   b = L - D
+p      herm           1.188291458e-61    0.0211687523399   0.02116875234
+p      centre            0.5563711947     0.366250011764   -0.1901211829
+n      herm          -5.701148199e-61   -0.00225672748124   -0.002256727481
+n      centre            0.6435616555     0.521114727543   -0.122446928
+G      herm          -4.129113718e-60     0.160882425415   0.1608824254
+G      centre            0.1296817396     0.244486303168   0.1148045636

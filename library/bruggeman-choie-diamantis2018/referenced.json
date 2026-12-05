@@ -1,0 +1,40 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Holomorphic automorphic forms and cohomology",
+    "date": "2018",
+    "publisher": "Memoirs of the American Mathematical Society",
+    "version": "arXiv v1",
+    "document_number": "arXiv:1404.6718"
+  },
+  "source": {
+    "file": "litlfred/qou-private@80a37ade34bf:uploads/1404.6718v1.pdf",
+    "sha256": "189d9ca21f33a35b5ac8197f0f2cee38515f5cd4466d3635862fd8cbab49ce29",
+    "bytes": 1408457,
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "mtime": "2026-12-04T17:32:07Z"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://github.com/litlfred/qou-private/blob/80a37ade34bf/uploads/1404.6718v1.pdf"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  },
+  "links": [
+    {
+      "label": "Source (arXiv or publisher)",
+      "url": "https://arxiv.org/abs/1404.6718"
+    }
+  ]
+}

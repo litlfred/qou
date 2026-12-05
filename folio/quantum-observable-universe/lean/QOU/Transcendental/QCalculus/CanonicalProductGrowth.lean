@@ -6,7 +6,7 @@ import QOU.Transcendental.QCalculus.HadamardApplicability
 
 For a sequence `a : ℕ → ℂ` of nonzero points and an integer genus `p`, the
 canonical product is `P(z) = ∏' n, Eₚ(z / aₙ)`, with `Eₚ` the Weierstrass primary
-factor `QOU.Mathlib.HadamardFactorization.weierstrassFactor`.
+factor `HadamardFactorization.weierstrassFactor`.
 
 ## Proved here (sorry-free, no new axioms)
 
@@ -39,13 +39,13 @@ factor `QOU.Mathlib.HadamardFactorization.weierstrassFactor`.
   not shown here that `P` vanishes exactly on `{aₙ}` with the right multiplicities.
 * The sharp constant: `K` is explicit but not optimal.
 * Hadamard's factorization theorem itself (`hadamard_factorization` remains the
-  class-conditional statement in `QOU.Mathlib.HadamardFactorization`).
+  class-conditional statement in `HadamardFactorization`).
 -/
 
 namespace QOU.Mathlib.CanonicalProductGrowth
 
-open QOU.Mathlib.HadamardFactorization
-open QOU.Mathlib.WeierstrassFactorEstimate (expSumR re_expSum_le)
+open HadamardFactorization
+open WeierstrassFactorEstimate (expSumR re_expSum_le)
 
 /-! ## (A) Estimates for one primary factor -/
 
@@ -65,12 +65,12 @@ theorem norm_weierstrassFactor_le_exp_of_norm_le_one (p : ℕ) {w : ℂ} (hw : �
 theorem norm_weierstrassFactor_le (p : ℕ) (w : ℂ) :
     ‖weierstrassFactor p w‖ ≤ (1 + ‖w‖) * Real.exp (expSumR p ‖w‖) := by
   have hdef : weierstrassFactor p w
-      = (1 - w) * Complex.exp (QOU.Mathlib.WeierstrassFactorEstimate.expSum p w) := rfl
+      = (1 - w) * Complex.exp (WeierstrassFactorEstimate.expSum p w) := rfl
   rw [hdef, norm_mul, Complex.norm_exp]
   have h1 : ‖1 - w‖ ≤ 1 + ‖w‖ := by
     calc ‖1 - w‖ ≤ ‖(1 : ℂ)‖ + ‖w‖ := norm_sub_le _ _
       _ = 1 + ‖w‖ := by simp
-  have h2 : Real.exp (QOU.Mathlib.WeierstrassFactorEstimate.expSum p w).re
+  have h2 : Real.exp (WeierstrassFactorEstimate.expSum p w).re
       ≤ Real.exp (expSumR p ‖w‖) := Real.exp_le_exp.mpr (re_expSum_le p w)
   exact mul_le_mul h1 h2 (Real.exp_pos _).le (by positivity)
 

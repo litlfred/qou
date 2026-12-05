@@ -114,7 +114,7 @@ def main() -> int:
     # dq*/dQ_codata via implicit function on Φ(q*) = Q/m_e  ⟹  = 1/(m_e·Φ'(q*))
     dq_dQ_identity = 1 / (ME * phip)
     # direct (matches the committed −0.539 from #3636)
-    dq_dQ_direct = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41_clausen, qstar), QCOD)
+    dq_dQ_direct = mp.diff(lambda Qb: mp.findroot(lambda q: c3_target_at(q, Qb, ME) + VOL41_clausen, qstar), QCOD)  # measured-inverse: target is the measured Q_beta
     print(f"[N1] dq*/dQ_β = 1/(m_e·Φ'(q*)) = {mp.nstr(dq_dQ_identity, 10)}")
     print(f"[N1] dq*/dQ_β direct (findroot) = {mp.nstr(dq_dQ_direct, 10)}  (committed ≈ −0.5389653)")
     identity_resid = abs(dq_dQ_identity - dq_dQ_direct)

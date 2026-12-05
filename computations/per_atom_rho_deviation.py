@@ -28,6 +28,9 @@ Usage:
     python3 per_atom_rho_deviation.py
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import math
@@ -86,11 +89,11 @@ KNOT_VOL = {
 # AME2020 light-atom data
 AME = {
     # sym  -> (knot, rho_struct, A, B_AME)
-    "2H":  ("6_2",     1, 2,  2.22456612),
-    "3H":  ("8_11",    2, 3,  8.4817984),
-    "3He": ("L6a4",    2, 3,  7.7180375),
+    "2H":  ("6_2",     1, 2,  _NI.AME2020_B_H2_MEV),
+    "3H":  ("8_11",    2, 3,  _NI.AME2020_B_H3_MEV),
+    "3He": ("L6a4",    2, 3,  _NI.AME2020_B_He3_MEV),
     # ⁴He uses 4·8G (magic-A); list separately for direct comparison.
-    "4He": ("L6a4_x4", 2, 4, 28.2956912),
+    "4He": ("L6a4_x4", 2, 4, _NI.AME2020_B_He4_MEV),
 }
 
 
@@ -284,12 +287,12 @@ def main() -> int:
 
     ALPHA_CHAIN = [
         # (sym, n_alpha, n_pairs, B_AME_MeV)
-        ("8Be",   2,  1,  56.49951),
-        ("12C",   3,  3,  92.16175),
-        ("16O",   4,  6, 127.61929),
-        ("20Ne",  5, 10, 160.64486),
-        ("24Mg",  6, 15, 198.25690),
-        ("40Ca", 10, 45, 342.05212),
+        ("8Be",   2,  1,  _NI.AME2020_B_Be8_MEV),
+        ("12C",   3,  3,  _NI.AME2020_B_C12_MEV),
+        ("16O",   4,  6, _NI.AME2020_B_O16_MEV),
+        ("20Ne",  5, 10, _NI.AME2020_B_Ne20_MEV),
+        ("24Mg",  6, 15, _NI.AME2020_B_Mg24_MEV),
+        ("40Ca", 10, 45, _NI.AME2020_B_Ca40_MEV),
     ]
     propagation_rows = []
     print(f"  B(⁴He)_corr = {B_4He_corr:.6f} MeV  (was 29.9557; AME 28.2957)")
