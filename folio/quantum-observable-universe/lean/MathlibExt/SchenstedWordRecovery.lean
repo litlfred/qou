@@ -36,7 +36,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **The row-index record.** For each letter of `w`, the row where its insertion appended the new
 cell — computed along the same fold `insertWord` performs. -/
@@ -107,4 +107,4 @@ theorem word_eq_of_insertWord_eq (w w' : List ℕ)
   rw [hP, hI, uninsertSteps_insertWord w'] at h
   exact (Prod.mk.injEq _ _ _ _ ▸ h).2.symm
 
-end QOU.Mathlib.Schensted
+end Schensted

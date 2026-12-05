@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 mp.mp.dps = 50
 HERE = Path(__file__).resolve().parent
@@ -23,7 +24,8 @@ try:
     from q_parameter import q_at  # proton pin
     Q0 = mp.mpf(str(q_at(50)))
 except Exception:  # pragma: no cover - fallback to the recorded 50-digit pin
-    Q0 = mp.mpf("1.10997858275138080")
+    from qou_substrate.constants import Q_50_DIGIT_STR
+    Q0 = mp.mpf(Q_50_DIGIT_STR)
 
 PI = mp.pi  # the period symbol p, read as pi only at evaluation
 
@@ -73,11 +75,11 @@ def main():
         "Vus_q0": mp.nstr(mp.sqrt(4 * h**2 / (b2**2 + 4 * h**2)), 20),
         "tan_thetaC_q0 = 2h/[2] = 2 tanh(ln q)": mp.nstr(2 * h / b2, 20),
     }
-    print(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2, default=_mpf_json_default))
     (HERE / "beta-decay-conjecture-tests.witness.json").write_text(json.dumps(
         {"computation": "beta-decay-conjecture-tests", "engine": "mpmath", "dps": 50,
          "q0Anchor": "proton", "data": out,
-         "caveats": ["no measured values used; evaluation only, not a proof input"]}, indent=2) + "\n")
+         "caveats": ["no measured values used; evaluation only, not a proof input"]}, indent=2, default=_mpf_json_default) + "\n")
 
 
 if __name__ == "__main__":

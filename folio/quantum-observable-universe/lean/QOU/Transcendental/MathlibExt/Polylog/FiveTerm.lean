@@ -35,7 +35,7 @@ rest is `linear_combination`.
 
 namespace QOU.Transcendental.Polylog.FiveTerm
 
-open QOU.QPochhammer QOU.Archimedean QOU.QBeta.FiveTwoRogersReflection
+open QPochhammer DilogReflection FiveTwoRogersReflection
 open QOU.QBeta.FiveTwoAbelFiveTerm
 
 variable {x y : ℝ}

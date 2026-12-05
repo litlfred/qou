@@ -61,9 +61,9 @@ still open: see `docs/audits/2026-10-12-t3-d1-chern.md` and bean `qou-bvxd`.
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou items 2-3 (Čech c₁ as a class)
 
-open CategoryTheory Opposite TopologicalSpace QOU.CentralExtension.CechGerbe
+open CategoryTheory Opposite TopologicalSpace CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -342,4 +342,4 @@ end Colimit
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

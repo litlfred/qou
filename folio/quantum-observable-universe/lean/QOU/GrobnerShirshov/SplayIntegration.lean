@@ -23,7 +23,7 @@ Results:
 * `Model.integrationBasis`: if `q` is surjective, the images of the ordered
   monomials are a `k`-basis of `A / J`.
 
-The relation `IntRel br` is written to match `QOU.FormalGroups.IntegrationRel`, so
+The relation `IntRel br` is written to match `FormalGroups.IntegrationRel`, so
 that `A / J` here is `IntegrationQuotient π` there.
 
 No `sorry`, no axiom beyond Lean's three.

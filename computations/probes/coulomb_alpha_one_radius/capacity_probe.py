@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -123,8 +124,8 @@ def main() -> int:
     q3 = all(abs(float(t[n][A]["cap_L24"]) / float(t[n][A]["cap_L32"]) - 1) < 0.01 for n in t for A in As)
     out["checks"] = {"Q1_c_rises_with_A": rising, "Q2_magnitudes": q2, "Q3_box_converged_1pct": q3}
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "capacity.witness.json").write_text(json.dumps({"id": "coulomb-capacity-radius",
-        "prereg": "PREREGISTRATION-capacity.md", "data": out}, indent=1) + "\n")
+    (_HERE / "capacity.witness.json").write_text(json.dumps(q0_stamped({"id": "coulomb-capacity-radius",
+        "prereg": "PREREGISTRATION-capacity.md", "data": out}, "proton"), indent=1) + "\n")
     return 0
 
 

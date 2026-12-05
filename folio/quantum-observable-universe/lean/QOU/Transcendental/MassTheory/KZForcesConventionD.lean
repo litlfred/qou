@@ -39,7 +39,7 @@ Archimedean step: T2 `markov_param_eq_D_or_q` (through the Kohno comparison
 
 namespace QOU.Mass.KZGeom.ForcesD
 
-open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly _root_.KZHolonomy
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.JimboActionKernel
 open QOU.SchurWeyl.JimboKernelGeneric QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.SeparatedLevel
 open Complex

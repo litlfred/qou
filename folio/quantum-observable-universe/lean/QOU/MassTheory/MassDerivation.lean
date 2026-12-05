@@ -117,7 +117,7 @@ noncomputable def experimental_mu_e_ratio : ℝ := 206.7682827
 
 /-- The quantum Planck constant derived from substrate parameter q.
     `ℏ_q = 1 - 1/q` for `q > 1`. -/
-noncomputable def quantum_planck (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd (1 / q)
+noncomputable def quantum_planck (q : ℝ) : ℝ := QStep.stepBwd (1 / q)
 /-- The substrate coupling constant (derived value). -/
 noncomputable def substrate_q : ℝ := 1.1097
 

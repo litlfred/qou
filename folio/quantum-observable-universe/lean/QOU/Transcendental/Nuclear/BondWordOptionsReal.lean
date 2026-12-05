@@ -7,7 +7,7 @@ import QOU.Transcendental.MassTheory.ClassicalLogBindingCycleCount
 
 namespace QOU.Nuclear.BondWordOptions
 
-open Equiv Equiv.Perm QOU.MassTheory QOU.MassTheory.ClassicalLogBindingCycleCount
+open Equiv Equiv.Perm _root_.OrbitCount QOU.MassTheory.ClassicalLogBindingCycleCount
 
 /-- Classical (Schur–Weyl) trace of a transposition on two strands over `ℝ`. -/
 theorem classicalTrace_transposition :

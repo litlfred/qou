@@ -46,6 +46,7 @@ and not one numerical fact about it. Generality is deliberate: the identity does
 -/
 
 namespace QOU.MassTheory
+open _root_.TiltDerivativeCovariance
 
 open Polynomial Finset QOU.BraidKnot.IdentityI
 

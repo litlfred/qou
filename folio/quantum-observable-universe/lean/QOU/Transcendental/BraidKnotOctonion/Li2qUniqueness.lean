@@ -16,6 +16,8 @@ with Li₂^q(0) = 0.
 
 Ref: [kirillov1995] Kirillov, "Dilogarithm identities"
 Ref: [leitner2026] conj:mass-endomorphism-tower — Li₂^q subproof
+
+Archimedean step: T3 `li2q_unique_from_ftc` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.BraidKnot

@@ -1,0 +1,13 @@
+q0=1.1099785827513808 d=0.752702113252
+Q1: g_A forms
+  5/3 (table row)          g_A=1.254503522 vsPDG -1.638%  vsFLAG -0.6727%
+  G(q)=3-4/[3] (shared)    g_A=1.268914793 vsPDG -0.5085%  vsFLAG 0.4683%
+  difference of forms = 1.149 %
+Q2: tau_n(f_C) log attribution (comparison side)
+  total ln(tau_M/tau_E)    5.6889 %
+  V_ud                     -1.0918 %
+  g_A (5/3 form)           2.7343 %
+  remainder                4.0463 %
+  with shared-G g_A: g_A part 0.84543 %, remainder 5.9352 %
+Q3: large-N_c band
+  G gap = 5.223 %  vs 1/N_c^2 = 11.11 %  inside band: True

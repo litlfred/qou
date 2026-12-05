@@ -336,7 +336,7 @@ class HasDqSquaredNonvanishing {C : Type u}
     ever load-bearing.
 
     Removed (0 references outside this file), leaving the class as an honest
-    open carrier.  Whether `hq`/`hd_sq`/`hcross` actually imply the
+    open carrier. Whether `hq`/`hd_sq`/`hcross` actually imply the
     non-vanishing is the open question the file should answer; until it
     does, no instance should be derivable from the conclusion.
 
@@ -366,7 +366,7 @@ theorem categorical_dq_squared_nonvanishing {C : Type u}
 
 /-- **Categorical jet object**: `J¹(A) = (A ⊗ A)/I²`, `I = ker m`, a split extension
     of `A` by `Ω¹(A) = I/I²` (owner ruling 2026-11-22; the commutative case is
-    `QOU.LiftingDescent.jetRetract_comp_jetSection`).
+    `JetModuleSplitting.jetRetract_comp_jetSection`).
     LaTeX: `\label{def:categorical-jet}` -/
 structure CategoricalJet (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]

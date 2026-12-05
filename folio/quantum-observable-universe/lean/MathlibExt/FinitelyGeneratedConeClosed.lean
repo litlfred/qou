@@ -74,7 +74,7 @@ nobody has checked. Until someone does, "the LP layer is one lemma from
 done" remains a claim about work not yet inspected.
 -/
 
-namespace QOU.Mathlib
+namespace FinitelyGeneratedConeClosed
 
 open Finset
 
@@ -658,4 +658,4 @@ theorem farkas_alternative_real (A : Fin m → Fin n → ℝ) (a : Fin m → ℝ
 
 end LPAlternative
 
-end QOU.Mathlib
+end FinitelyGeneratedConeClosed

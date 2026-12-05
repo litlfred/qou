@@ -10,7 +10,7 @@ algebra (naturality of `φ` and `φ` a group map); no topology, no analysis.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechKummerSurface` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). The
-declarations keep their names and namespace (`QOU.CentralExtension.CechGerbe`),
+declarations keep their names and namespace (`CentralExtension.CechGerbe`),
 so dot notation and every reference still resolve. The Kummer specialisation
 (`U(1)`, `μₙ ⊂ U(1)`, the Chern class) stays in the source file.
 
@@ -26,7 +26,7 @@ universe w' w v u
 
 open CategoryTheory Opposite
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 variable {C : Type u} [Category.{v} C]
 
@@ -95,4 +95,4 @@ theorem CechH2.map_one (𝒰 : Cover.{w'} X) (h𝒰 : Cov 𝒰) :
 
 end ColimitMap
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe

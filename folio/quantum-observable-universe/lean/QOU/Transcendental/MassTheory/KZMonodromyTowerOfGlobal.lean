@@ -15,7 +15,7 @@ every field is copied, and the separation field is re-read inside each level).
 
 namespace QOU.Mass.KZGeom
 
-open QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open QOU.Mass.KohnoAssembly _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.MathlibExt.SeparatedLevel
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra

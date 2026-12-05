@@ -26,7 +26,7 @@ namespace QOU.MTower.VweakBar
 variable {K : Type*} [CommRing K]
 
 /-- `ħ_q = 1 − q⁻¹`, for an invertible parameter `q : Kˣ`. -/
-def hbarq (q : Kˣ) : K := QOU.Core.QStep.stepBwd (↑q⁻¹ : K)
+def hbarq (q : Kˣ) : K := QStep.stepBwd (↑q⁻¹ : K)
 
 theorem hbar_bar (q : Kˣ) : hbarq q⁻¹ = hbarq q ↔ q = q⁻¹ := by
   unfold hbarq; rw [inv_inv]; constructor

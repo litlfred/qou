@@ -1,0 +1,94 @@
+{
+ "bands": {
+  "2-16": {
+   "n": 27,
+   "need": 16.003,
+   "model": 4.741,
+   "pn_edge": 0.609,
+   "face": 3.133,
+   "tet": 0.923,
+   "hinge": 0.076,
+   "pauli": 8.234,
+   "left_after_pauli": 3.028
+  },
+  "17-56": {
+   "n": 175,
+   "need": 14.161,
+   "model": 6.302,
+   "pn_edge": 0.579,
+   "face": 3.575,
+   "tet": 1.829,
+   "hinge": 0.319,
+   "pauli": 6.092,
+   "left_after_pauli": 1.767
+  },
+  "57-150": {
+   "n": 514,
+   "need": 15.478,
+   "model": 7.865,
+   "pn_edge": 0.685,
+   "face": 4.659,
+   "tet": 2.059,
+   "hinge": 0.463,
+   "pauli": 6.159,
+   "left_after_pauli": 1.453
+  },
+  "151-300": {
+   "n": 293,
+   "need": 17.652,
+   "model": 8.602,
+   "pn_edge": 0.705,
+   "face": 5.239,
+   "tet": 2.147,
+   "hinge": 0.51,
+   "pauli": 6.875,
+   "left_after_pauli": 2.175
+  },
+  "2-300": {
+   "n": 1009,
+   "need": 15.895,
+   "model": 7.724,
+   "pn_edge": 0.67,
+   "face": 4.599,
+   "tet": 2.014,
+   "hinge": 0.441,
+   "pauli": 6.411,
+   "left_after_pauli": 1.76
+  }
+ },
+ "parent_parity": {
+  "even_even": {
+   "n": 188,
+   "need": 14.256,
+   "model": 7.579,
+   "pn_edge": 0.647,
+   "face": 4.356,
+   "tet": 2.103,
+   "hinge": 0.472,
+   "pauli": 6.325,
+   "left_after_pauli": 0.353
+  },
+  "odd_A": {
+   "n": 501,
+   "need": 15.78,
+   "model": 7.813,
+   "pn_edge": 0.678,
+   "face": 4.659,
+   "tet": 2.027,
+   "hinge": 0.448,
+   "pauli": 6.438,
+   "left_after_pauli": 1.53
+  },
+  "odd_odd": {
+   "n": 320,
+   "need": 17.036,
+   "model": 7.672,
+   "pn_edge": 0.672,
+   "face": 4.646,
+   "tet": 1.942,
+   "hinge": 0.412,
+   "pauli": 6.419,
+   "left_after_pauli": 2.946
+  }
+ }
+}

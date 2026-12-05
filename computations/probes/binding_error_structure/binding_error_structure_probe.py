@@ -11,6 +11,7 @@ Comparing the coefficients says which structural term the model carries too much
 The projection is a DIAGNOSTIC; no coefficient is wired anywhere.  mpf throughout.
 """
 import os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "computations"))
@@ -88,7 +89,7 @@ def main():
     out["resid_mean_near_magic_MeV"] = nstr(mp.fsum(mag) / len(mag), 5)
     out["resid_mean_off_magic_MeV"] = nstr(mp.fsum(non) / len(non), 5)
     out["resid_rel_median_pct"] = nstr(median([abs(cols["resid"][i]) / cols["AME"][i] * 100 for i in range(len(rows))]), 5)
-    atomic_write_json(os.path.join(HERE, "binding-error-structure.witness.json"), out)
+    atomic_write_json(os.path.join(HERE, "binding-error-structure.witness.json"), q0_stamped(out, "proton"))
     for kk, vv in out.items():
         print(kk, vv)
 

@@ -6,6 +6,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
+import QOU.Core.SpectatorEnergyMap
 
 set_option autoImplicit false
 
@@ -45,15 +46,16 @@ yet"), from an idle strand, and from the choice of global normalisation `[2]³`.
 * That S is true. It is a premise, stated in the pre-registration.
 * Any scale. S fixes the *form* of the map, never `c`. Which multiple of `E₀` is `|c|` is open.
 * Which reading (`Q_β` or `m_n − m_p`) the cell is. No measured value appears in this file.
+
+The algebra (`SpectatorInvariant`, `epsP`, `epsN`, `trace_kron`, `spectator_of_additive`, …) is in
+`QOU.Core.SpectatorEnergyMap`, over an ordered commutative ring.
+
+Archimedean step: T1 eq_log_of_spectatorInvariant
 -/
 
 namespace QOU.QBeta.SpectatorEnergyMap
 
 open Real
-
-/-- **Spectator invariance** of a map `Φ` from (positive) trace values to energies. -/
-def SpectatorInvariant (Φ : ℝ → ℝ) : Prop :=
-  ∀ l x y : ℝ, 0 < l → 0 < x → 0 < y → Φ (l * x) - Φ (l * y) = Φ x - Φ y
 
 /-- Every logarithmic map is spectator invariant. -/
 theorem log_spectatorInvariant (c d : ℝ) :
@@ -91,33 +93,15 @@ theorem eq_log_of_spectatorInvariant (Φ : ℝ → ℝ) (hS : SpectatorInvariant
     rw [Real.exp_log hx]
   linarith [hL, hgx]
 
-/-- The corpus's linear map `x ↦ c·x` is not spectator invariant unless `c = 0`. -/
-theorem linear_not_spectatorInvariant (c : ℝ) (hc : c ≠ 0) :
-    ¬ SpectatorInvariant (fun x => c * x) := by
-  intro hS
-  have h := hS 2 1 2 (by norm_num) one_pos (by norm_num)
-  simp only at h
-  apply hc
-  linarith
-
 /-! ## The ruled cell under a logarithmic map -/
-
-/-- Proton component: `K`-weight `q`, common trace `t`, global normalisation `D`. -/
-noncomputable def epsP (q t D : ℝ) : ℝ := q * t / D
-
-/-- Neutron component: `K`-weight `q⁻¹`, the same trace `t` (`trace_word_eq`), the same `D`. -/
-noncomputable def epsN (q t D : ℝ) : ℝ := q⁻¹ * t / D
-
-theorem epsN_eq (q t D : ℝ) (hq : 0 < q) : epsN q t D = epsP q t D / q ^ 2 := by
-  unfold epsN epsP
-  field_simp
 
 /-- **The log cell is `−2c·log q`, for every word, trace and normalisation.** -/
 theorem log_cell (c d q t D : ℝ) (hq : 0 < q) (ht : 0 < t) (hD : 0 < D) :
     (c * Real.log (epsN q t D) + d) - (c * Real.log (epsP q t D) + d)
       = -2 * c * Real.log q := by
-  have hP : 0 < epsP q t D := by unfold epsP; positivity
-  rw [epsN_eq q t D hq, Real.log_div hP.ne' (by positivity), Real.log_pow]
+  have hP : 0 < epsP q t D := by unfold epsP; rw [Ring.inverse_eq_inv']; positivity
+  rw [epsN_eq q t D (isUnit_iff_ne_zero.mpr hq.ne'), Ring.inverse_eq_inv', ← div_eq_mul_inv,
+    Real.log_div hP.ne' (by positivity), Real.log_pow]
   push_cast
   ring
 
@@ -134,17 +118,6 @@ theorem log_cell_pos_iff (c d q t D : ℝ) (hq : 1 < q) (ht : 0 < t) (hD : 0 < D
     nlinarith
   · intro hc
     nlinarith
-
-/-- A common factor leaves every spectator-invariant cell unchanged. -/
-theorem shared_factor_cancels (Φ : ℝ → ℝ) (hS : SpectatorInvariant Φ) (f x y : ℝ)
-    (hf : 0 < f) (hx : 0 < x) (hy : 0 < y) :
-    Φ (f * x) - Φ (f * y) = Φ x - Φ y :=
-  hS f x y hf hx hy
-
-/-- Under the linear map a common factor rescales the cell by that factor. -/
-theorem linear_shared_factor (c f x y : ℝ) :
-    c * (f * x) - c * (f * y) = f * (c * x - c * y) := by
-  ring
 
 /-! ## The base `E₀`, in units of `m_e` -/
 
@@ -300,22 +273,6 @@ consequence, and together with continuity it is equivalent to additivity
 (`eq_log_of_spectatorInvariant`). The one assumption left is that a continuous ε → energy map
 exists at all, which is the question being asked. -/
 
-/-- **Multiplicativity of the weighted trace on a disjoint (tensor) pair.**
-`Tr((K₁ ⊗ K₂)(x ⊗ y)) = Tr(K₁ x)·Tr(K₂ y)`. -/
-theorem trace_kron {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
-    (K₁ x : Matrix m m ℝ) (K₂ y : Matrix n n ℝ) :
-    Matrix.trace (Matrix.kroneckerMap (· * ·) K₁ K₂ * Matrix.kroneckerMap (· * ·) x y)
-      = Matrix.trace (K₁ * x) * Matrix.trace (K₂ * y) := by
-  rw [← Matrix.mul_kronecker_mul, Matrix.trace_kronecker]
-
-/-- **Additive energy ⇒ spectator invariance.** If `Φ(ab) = Φ(a) + Φ(b)` for positive trace values
-(energy of non-interacting parts adds; trace multiplies), then `Φ` satisfies S. -/
-theorem spectator_of_additive (Φ : ℝ → ℝ)
-    (hA : ∀ a b : ℝ, 0 < a → 0 < b → Φ (a * b) = Φ a + Φ b) : SpectatorInvariant Φ := by
-  intro l x y hl hx hy
-  rw [hA l x hl hx, hA l y hl hy]
-  ring
-
 /-- **The grouplike weight has an additive exponent.** On a tensor pair of `K`-eigenvectors with
 weights `q^i`, `q^j`, the weight is `q^(i+j)`: `log_q` of a grouplike element is primitive. -/
 theorem grouplike_weight (q : ℝ) (hq : 0 < q) (i j : ℤ) :
@@ -358,20 +315,11 @@ theorem common_factor_log_cell (c d q t D T : ℝ) (hq : 0 < q) (ht : 0 < t) (hD
     (hT : 0 < T) :
     (c * Real.log (T * epsN q t D) + d) - (c * Real.log (T * epsP q t D) + d)
       = -2 * c * Real.log q := by
-  have hP : 0 < epsP q t D := by unfold epsP; positivity
-  have hN : 0 < epsN q t D := by unfold epsN; positivity
+  have hP : 0 < epsP q t D := by unfold epsP; rw [Ring.inverse_eq_inv']; positivity
+  have hN : 0 < epsN q t D := by unfold epsN; simp only [Ring.inverse_eq_inv']; positivity
   rw [Real.log_mul hT.ne' hN.ne', Real.log_mul hT.ne' hP.ne']
   have := log_cell c d q t D hq ht hD
   linarith
-
-/-- The tower factor `1/(1 − ℏ_q²)` is positive for `q > 1`, so `common_factor_log_cell`
-applies to it. -/
-theorem tower_factor_pos (q : ℝ) (hq : 1 < q) : 0 < 1 / (1 - (1 - q⁻¹) ^ 2) := by
-  have hq0 : 0 < q := by linarith
-  have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
-  rw [hT]
-  have : 0 < 2 * q - 1 := by linarith
-  positivity
 
 /-- **The cell is the free-energy gap of the two eigen-channels of one crossing.** The Hecke
 generator has eigenvalues `q` and `−q⁻¹`; their ratio has size `q / q⁻¹ = q²`, and

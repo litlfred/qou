@@ -39,7 +39,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open YoungDiagram
 
@@ -132,4 +133,4 @@ theorem exists_rskPair_eq {μ : YoungDiagram} (SP SQ : QOU.Mathlib.StandardYoung
   rw [rskPair]
   exact rskPairWord_eq_of_bridge _ SP SQ (by rw [hσ, hfst]) (by rw [hσ, hsnd])
 
-end QOU.Mathlib.Schensted
+end Schensted

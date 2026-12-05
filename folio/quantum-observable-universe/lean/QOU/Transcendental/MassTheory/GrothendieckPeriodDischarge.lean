@@ -4,6 +4,7 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import QOU.Core.GrothendieckPeriodConjecture
+import QOU.Core.GrothendieckPeriodDischargeAlgebra
 
 /-!
 # `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge` — Conditional GPC Discharge & Unconditional Special Cases (`(SC2)` & `(SC4)`)
@@ -288,23 +289,6 @@ theorem transcendental_ne_ratFunc_root_of_unity {q₀ ζ : K}
 end FieldProtonPinLock
 
 /-! ## §2 — `(SC2)` Pure Tate Collapses (`Algebra.trdeg = 1`), Baker Prime Logs & Rational Cosine Exclusion -/
-
-/-- Transcendence over `ℚ` is preserved under the canonical embedding `ℝ ↪ ℂ`. -/
-theorem transcendental_complex_of_real {x : ℝ} (hx : Transcendental ℚ x) :
-    Transcendental ℚ (x : ℂ) := by
-  rintro ⟨p, hp_ne, hp_eval⟩
-  apply hx
-  refine ⟨p, hp_ne, ?_⟩
-  have hhom : Polynomial.aeval (x : ℂ) p = ((Polynomial.aeval x p : ℝ) : ℂ) := by
-    simpa using (Polynomial.aeval_algHom_apply (IsScalarTower.toAlgHom ℚ ℝ ℂ) x p)
-  rw [hhom] at hp_eval
-  exact Complex.ofReal_eq_zero.mp hp_eval
-
-/-- Algebraicity over `ℚ` descends along `ℝ ↪ ℂ`: `IsAlgebraic ℚ (x : ℂ) → IsAlgebraic ℚ x`. -/
-theorem isAlgebraic_real_of_complex {x : ℝ} (hx : IsAlgebraic ℚ (x : ℂ)) :
-    IsAlgebraic ℚ x := by
-  by_contra htr
-  exact transcendental_complex_of_real htr hx
 
 /-- **`(SC2a)` Unconditional Polynomial Dependencies & `ℚ[π]` Collapse of Pure Tate Periods (`0 sorry`):**
 Without *any* transcendence hypothesis on `Real.pi`, Bring's zero mode $A_0 = \pi^2/5$, Euler's
@@ -643,33 +627,6 @@ theorem fourOne_torsion_log_nonzero_and_prime_triple_independent :
   have hc0 := hind Finset.univ c hsum 0 (Finset.mem_univ 0)
   simp [c] at hc0
 
-/-- **`(SC2e)` Every Rational Cosine `Real.cos (2 * π * k / N)` (`N ≠ 0`) is Algebraic over `ℚ` (`0 sorry`):** -/
-theorem isAlgebraic_real_cos_rat_pi (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
-    IsAlgebraic ℚ (Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ))) := by
-  apply isAlgebraic_real_of_complex
-  set θ : ℝ := 2 * Real.pi * (k : ℝ) / (N : ℝ)
-  let ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
-  have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN
-  have hζ_pow : ζ ^ N = 1 := by
-    dsimp [ζ, θ]
-    rw [← Complex.exp_nat_mul]
-    have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
-    have hexp : (N : ℂ) * (((2 * Real.pi * (k : ℝ) / (N : ℝ) : ℝ) : ℂ) * Complex.I) =
-        (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
-      push_cast
-      field_simp [hN_ne]
-    rw [hexp, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
-  have hζ_inv : ζ⁻¹ = Complex.exp (-(θ : ℂ) * Complex.I) := by
-    rw [neg_mul, Complex.exp_neg]
-  have hcos_eq : (Real.cos θ : ℂ) = algebraMap ℚ ℂ (1 / 2) * (ζ + ζ⁻¹) := by
-    rw [Complex.ofReal_cos, Complex.cos, hζ_inv]
-    have hhalf : algebraMap ℚ ℂ (1 / 2) = (2 : ℂ)⁻¹ := by norm_num
-    rw [hhalf]
-    ring
-  rw [hcos_eq]
-  have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hN1 hζ_pow
-  exact (isAlgebraic_algebraMap (1 / 2)).mul (hζ_alg.add hζ_alg.inv)
-
 /-- **`(SC2f)` Unconditional Exclusion of All Rational-Angle Cosines from `Transcendental ℚ V` (`0 sorry`):** -/
 theorem unconditional_vol_transcendental_excludes_rational_cos
     {r_p : ℚ} {P Q : Polynomial ℚ} {q₀_proton vol41 : ℝ}
@@ -681,6 +638,32 @@ theorem unconditional_vol_transcendental_excludes_rational_cos
     (hvol_tr : Transcendental ℚ vol41)
     (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
     q₀_proton ≠ Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ)) := by
+  /- **`(SC2e)` Every Rational Cosine `Real.cos (2 * π * k / N)` (`N ≠ 0`) is Algebraic over `ℚ` (`0 sorry`):** -/
+  have isAlgebraic_real_cos_rat_pi (k : ℤ) {N : ℕ} (hN : N ≠ 0) :
+      IsAlgebraic ℚ (Real.cos (2 * Real.pi * (k : ℝ) / (N : ℝ))) := by
+    apply isAlgebraic_real_of_complex
+    set θ : ℝ := 2 * Real.pi * (k : ℝ) / (N : ℝ)
+    let ζ : ℂ := Complex.exp ((θ : ℂ) * Complex.I)
+    have hN1 : 1 ≤ N := Nat.one_le_iff_ne_zero.mpr hN
+    have hζ_pow : ζ ^ N = 1 := by
+      dsimp [ζ, θ]
+      rw [← Complex.exp_nat_mul]
+      have hN_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
+      have hexp : (N : ℂ) * (((2 * Real.pi * (k : ℝ) / (N : ℝ) : ℝ) : ℂ) * Complex.I) =
+          (k : ℂ) * (2 * (Real.pi : ℂ) * Complex.I) := by
+        push_cast
+        field_simp [hN_ne]
+      rw [hexp, Complex.exp_int_mul, Complex.exp_two_pi_mul_I, one_zpow]
+    have hζ_inv : ζ⁻¹ = Complex.exp (-(θ : ℂ) * Complex.I) := by
+      rw [neg_mul, Complex.exp_neg]
+    have hcos_eq : (Real.cos θ : ℂ) = algebraMap ℚ ℂ (1 / 2) * (ζ + ζ⁻¹) := by
+      rw [Complex.ofReal_cos, Complex.cos, hζ_inv]
+      have hhalf : algebraMap ℚ ℂ (1 / 2) = (2 : ℂ)⁻¹ := by norm_num
+      rw [hhalf]
+      ring
+    rw [hcos_eq]
+    have hζ_alg : IsAlgebraic ℚ ζ := isAlgebraic_of_pow_eq_one hN1 hζ_pow
+    exact (isAlgebraic_algebraMap (1 / 2)).mul (hζ_alg.add hζ_alg.inv)
   have hq0_tr := transcendental_q0_of_transcendental_vol hq0_ne0 hq0_ne1 hP hQ hpin hvol_tr
   intro heq
   rw [heq] at hq0_tr
