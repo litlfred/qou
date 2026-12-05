@@ -1271,6 +1271,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     mu_cl_rel = _m(mmw["mu_ratio_classical_rel_err"])
     mu_G_mu = _m(mmw["G_required_mu"])
     mu_G_A = _m(mmw["G_required_gA"])
+    mmw_gap = _m(mmw["shared_G_gap_rel"])
+    ga_shared = _m(mmw["G_qcg"]) * (ga_pred * 3 / 5)
+    ga_shared_rel = (ga_shared - ga_exp) / ga_exp
+    ga_shared_pull = (ga_shared - ga_exp) / ga_unc
+    ga_shared_lam_rel = (ga_shared - ga_lam) / ga_lam
     beta_bench_rows.extend([
         (
             f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$ | "
@@ -1282,6 +1287,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"this scheme assignment is a Reading. Against PDG $\\lambda = {_fmt_fixed(ga_lam, 4)} \\pm {_fmt_fixed(ga_lam_unc, 4)}$, which includes "
             f"$\\delta_{{\\mathrm{{RC}}}}^{{\\lambda}} \\in [1.4, 2.6]\\,\\%$ (Cirigliano et al. 2022), it is `{_fmt_rel_human(ga_lam_rel)}`, "
             f"`{_fmt_fixed(ga_lam_pull, 1, signed=True)}σ` |"
+        ),
+        (
+            f"| Nucleon axial coupling $g_A^{{(0)}}(q_0)$, shared-$G$ form | "
+            f"$G(q_0)\\,[3]_{{q_0}}/[2]_{{q_0}}^2$, $G = 3 - 4/[3]_{{q_0}}$ (the magnetic row's $G$ in place of $5/3$) | "
+            f"`{_fmt_fixed(ga_shared, 5)}` | `{_fmt_fixed(ga_exp, 4)} ± {_fmt_fixed(ga_unc, 4)}` | "
+            f"`{_fmt_rel_human(ga_shared_rel)}` | `{_fmt_ppq(ga_shared_rel)}` | `{_fmt_fixed(ga_shared_pull, 1, signed=True)}σ` | "
+            f"{_st('g_a_shared_g')}: on `SharedGWithinLargeNcBand` (`QOU.StandardModel.NucleonMagneticMoment`, no instance). "
+            f"Shown beside the $5/3$ row, not instead of it: the two forms of $G$ differ by "
+            f"`{_fmt_rel_human(mmw_gap)}` in the needed $G$, inside the large-$N_c$ relative band $1/N_c^2$, so neither is selected by accuracy. "
+            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $|V_{{us}}|$; this form does not |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "

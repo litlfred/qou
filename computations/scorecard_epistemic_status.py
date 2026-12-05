@@ -246,6 +246,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "g_a_zero": ("Conditional", WEAK_KMS_LEAN, "WeakAxialAndCabibboCayleyClass",
                  "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter, "
                  "conditional on WeakAxialAndCabibboCayleyClass ((2,1) reflection-block Markov weight depletion)"),
+    "g_a_shared_g": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+                     "class SharedGWithinLargeNcBand",
+                     "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, "
+                     "conditional on SharedGWithinLargeNcBand (no instance): the two G's agree within the large-N_c relative band 1/N_c^2"),
     "mu_p_mu_n": ("Conditional", "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
                   "class SharedSpinIsospinElement",
                   "constituent moment ratio (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q_0}; no fitted parameter, "
@@ -359,6 +363,7 @@ CONJECTURES: dict[str, list[str]] = {
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
     "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
+    "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],
     "tau_n_bare": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                    "conj:neutron-lifetime-weak-bridge"],
     "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
