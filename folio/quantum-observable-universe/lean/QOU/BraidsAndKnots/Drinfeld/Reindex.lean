@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Legs
+import QOU.BraidsAndKnots.Drinfeld.Legs
 
 /-!
 # Reindexing tensor powers along a bijection of legs
@@ -61,7 +61,7 @@ theorem reidx_flip (e : L ≃ L') (i j : L) :
     reidx e * flipL ℂ 2 i j = flipL ℂ 2 (e i) (e j) * reidx e := by
   ext y x
   rw [reidx_mul_apply, mul_reidx_apply]
-  simp only [flipL, permL, permMat, Matrix.of_apply]
+  simp only [flipL, permL, Matrix.of_apply]
   apply if_congr _ rfl rfl
   have key : ∀ t, (Equiv.swap (e i) (e j)) t = e (Equiv.swap i j (e.symm t)) := fun t => by
     rw [← Equiv.symm_trans_swap_trans i j e]; rfl
