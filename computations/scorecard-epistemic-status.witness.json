@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:58:55.741779+00:00",
-  "commitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
+  "computedAt": "2026-12-05T11:23:37.566147+00:00",
+  "commitSha": "ae93a5439579809b2705fd8350f6e02c0342ffc4",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "274a5f67314f",
-  "scriptCommitSha": "1d3169521df8fc6e21f179980a327bc55ab087c0",
+  "scriptHash": "a1d77b002663",
+  "scriptCommitSha": "42967251f25de7a30160b92f053b96d2c9fbc0bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -264,6 +264,40 @@
         "basis_excerpt": "class FermiSpacing",
         "gloss": "composite Q_beta- on the Pauli-ladder binding; the A-only reference cancels (ladderShift_isobar_diff); conditional on FermiSpacing and the production binding",
         "conjectures": [
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ]
+      },
+      "q_beta_pauli_pairing": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean",
+        "basis_excerpt": "class PairBonus",
+        "gloss": "composite Q_beta- on the Pauli-ladder binding plus one T = 1 pair bonus per completed like pair; shifts +P/-P/0 are proved (qbeta_shift_*); conditional on PairBonus (P = -U1 ln mu_plus is a Reading, preregistered but not blind), FermiSpacing and the production binding",
+        "conjectures": [
+          {
+            "label": "conj:t1-interface-pairing",
+            "md": "folio/quantum-observable-universe/observations/t1-interface-pairing.md",
+            "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
+            "title": "Like-pair pairing from the isospin-triplet interface"
+          },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
             "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
@@ -982,7 +1016,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 32,
+      "Conditional": 33,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
