@@ -71,3 +71,12 @@ share and additive are incompatible at any node with a face; an additive face ke
 | share | edges and faces draw on the same 6 ports. Then the row's edge term is the port-bearing term and the face/tetra terms must be re-read as corrections inside it, not added to it. The bulk total would be capped at the edge value, so the 6.11 % mean error would have to be re-derived on a non-additive assembly. Compatible with the class as a statement about edges only. |
 | replace | faces carry the ports and edges become bookkeeping. The edge share s = 1/2 per contact would lose its role and the class `BondShareIsContactCount` would no longer be the operative conjecture; it would be replaced by a statement about faces. |
 None is selected here. Either "share" or "replace" changes how the row's terms are summed; "additive" is excluded by the valence maximum if reading F holds.
+
+## Addendum: q-6j cell weight vs production rho (preregistered, run)
+`PREREGISTRATION_Q6J.md`, `q6j_cell_probe.py`, `q6j_cell.out.txt`. Exact Fractions at the proton-pin rational q; Kauffman–Lins Tet and theta,
+sanity-checked: with one edge colour 0 the Tet equals the theta for the three admissible zero-edge cases tested (ratio exactly 1).
+N = 8 admissible colourings of the six edges by colours {1,2} (reported before any value). Statistic T = Tet^2 / (product of the four vertex thetas).
+Values: 0.02669 (3 colourings), -0.10970 (4), 0.02815 (all-2); rho^2 = [2][3]/[4] = 1.48931. Exact matches: 0 of 8; closest |T/rho^2 - 1| = 0.981.
+P1 held. P2 as written was wrong: the all-1 colouring is not admissible (1+1+1 odd), so there is no all-spin-1/2 tetrahedron; recorded, not edited out of the prereg.
+Scope (a) negative for the spin-{1/2,1} family only; higher spins, edge-Delta normalisations and colour-labelled cells are untested. So rho is not
+the squared 6j of this family under this normalisation. Nothing wired.
