@@ -3125,6 +3125,7 @@ import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.FormCTwoLoopStructure
 import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCQWalkLocatedCuts
+import QOU.MassTheory.FormCTwoLoopChannelShare
 import QOU.Transcendental.MassTheory.FormCTwoLoopNormalisation
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.CouplerChartCancellation
