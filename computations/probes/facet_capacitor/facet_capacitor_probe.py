@@ -43,7 +43,8 @@ print("   hits within 3%:", [k for k in range(1,5) if abs(g**k/r-1) < mpf('0.03'
 print("T1 Tait weight -q^s[2] at q0, s=+1:", mp.nstr(-q0*(q0+1/q0),8), "(negative: not a positive capacitance)")
 
 # ---- Preregistration 2 (PREREGISTRATION_FORCE.md)
-from mpmath import quad, acos, log, diff
+from mpmath import acos, log, diff
+import sympy as sp
 print("--- D1")
 eps, Aa, V, Q = mpf(1), mpf('0.7'), mpf('1.3'), mpf('0.4')
 U_V = lambda g: eps*Aa*V**2/(2*g)
@@ -54,9 +55,12 @@ U_Q = lambda g: Q**2*g/(2*eps*Aa)
 print("D1 fixed Q: F at g=.05,.5 :", mp.nstr(-diff(U_Q, g0),12), mp.nstr(-diff(U_Q, mpf('0.5')),12), " Q^2/(2 eps A)=", mp.nstr(Q**2/(2*eps*Aa),12))
 print("--- D2")
 th = acos(mpf(1)/3); h = sqrt(3)/2
+_r, _a, _th, _h = sp.symbols("r a th h", positive=True)
+_prim = sp.integrate(_a*(1-_r/_h)/(_r*_th), _r)          # exact antiderivative
 def Cw(delta):
     r0 = delta/th
-    return quad(lambda r: a*(1-r/h)/(r*th), [r0, h])
+    val = (_prim.subs({_r: sp.Float(str(h), 60)}) - _prim.subs({_r: sp.Float(str(r0), 60)})).subs({_a: 1, _th: sp.Float(str(th), 60), _h: sp.Float(str(h), 60)})
+    return mpf(str(sp.N(val, 55)))
 for dl in [mpf(10)**-5, mpf(10)**-20, mpf(10)**-35]:
     cf = (a/th)*(log(th*h/dl) - 1 + dl/(th*h))
     print("delta=%s quad=%s closed=%s" % (mp.nstr(dl,2), mp.nstr(Cw(dl),12), mp.nstr(cf,12)))
