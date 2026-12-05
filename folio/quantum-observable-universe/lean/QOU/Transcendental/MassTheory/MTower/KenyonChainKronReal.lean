@@ -2,6 +2,7 @@ import QOU.MassTheory.MTower.KenyonChainKron
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
+import QOU.Core.KenyonChainKronRealAlgebra
 
 /-!
 # The rhombic strip of the colour ladder never straightens — evaluation layer (`ℝ`)
@@ -32,38 +33,8 @@ open MathlibExt.Electrical.Ladder Filter Topology Real
 
 variable {q : ℝ}
 
-/-- For `q > 1`: `[k+1] − [k] ≥ 1` and `[k] ≥ 0` (induction on the three-term recurrence). -/
-theorem qIntBal_incr (hq : 1 < q) (k : ℕ) :
-    1 ≤ qIntBal q (k + 1) - qIntBal q k ∧ 0 ≤ qIntBal q k := by
-  have hq0 : q ≠ 0 := by positivity
-  have hqi : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have hq1 : q - q⁻¹ ≠ 0 := by linarith
-  have hm : 0 ≤ q + q⁻¹ - 2 := unknot_series_nonneg (by linarith)
-  induction k with
-  | zero => simp [qIntBal, hq1]
-  | succ k ih =>
-    obtain ⟨h1, h2⟩ := ih
-    have t := qIntBal_three_term q hq0 hq1 k
-    have h3 : 0 ≤ qIntBal q (k + 1) := by linarith
-    refine ⟨?_, h3⟩
-    show 1 ≤ qIntBal q (k + 2) - qIntBal q (k + 1)
-    rw [t]
-    nlinarith [mul_nonneg hm h3]
-
-theorem qIntBal_one_le (hq : 1 < q) (k : ℕ) : 1 ≤ qIntBal q (k + 1) := by
-  have := qIntBal_incr hq k; linarith
-
-theorem qIntBal_pos (hq : 1 < q) (k : ℕ) : 0 < qIntBal q (k + 1) :=
-  lt_of_lt_of_le one_pos (qIntBal_one_le hq k)
-
-/-- The squared step tangent `[k+2]/[k]` (used for `k ≥ 1`). -/
-noncomputable def stepRatio (q : ℝ) (k : ℕ) : ℝ := qIntBal q (k + 2) / qIntBal q k
-
 /-- The step angle `α_k = arctan √([k+2]/[k])`. -/
 noncomputable def stepAngle (q : ℝ) (k : ℕ) : ℝ := Real.arctan (Real.sqrt (stepRatio q k))
-
-theorem stepRatio_pos (hq : 1 < q) (k : ℕ) : 0 < stepRatio q (k + 1) :=
-  div_pos (qIntBal_pos hq _) (qIntBal_pos hq _)
 
 /-- The step angle is the corpus one: `cos² α_k = [k]/([2][k+1])`. -/
 theorem cos_sq_stepAngle (hq : 1 < q) (k : ℕ) :

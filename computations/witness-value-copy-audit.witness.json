@@ -4,12 +4,12 @@
   "scriptFile": "witness_value_copy_audit.py",
   "description": "Source literals of >= 11 significant digits that also appear in a *.witness.json the script does not itself produce \u2014 a value copied instead of loaded. Such a copy goes stale silently when the producer is re-run.",
   "min_sig_digits": 11,
-  "indexed_literals": 376277,
-  "total": 372,
+  "indexed_literals": 375515,
+  "total": 371,
   "narrow_total": 160,
   "narrow_files": 102,
-  "shared_total": 212,
-  "files": 253,
+  "shared_total": 211,
+  "files": 252,
   "from_deprecated_witness": 0,
   "findings": [
     {
@@ -1770,21 +1770,6 @@
         "computations/bond-extensivity-equal-weight.witness.json"
       ],
       "witness_count": 2,
-      "deprecated_source": false
-    },
-    {
-      "file": "computations/probes/electron_mass_origin_probe.py",
-      "line": 30,
-      "literal": "1836.152673426",
-      "sig_digits": 13,
-      "spread": "SHARED",
-      "witnesses": [
-        "computations/codata-corpus-vintage-scan.witness.json",
-        "computations/eightfold/level3-su3-channel.witness.json",
-        "computations/meson-per-knot-density.witness.json",
-        "computations/meson-vol-density.witness.json"
-      ],
-      "witness_count": 11,
       "deprecated_source": false
     },
     {
@@ -4054,7 +4039,7 @@
         "computations/extensive-carrier-scale-inversion-probe.witness.json",
         "computations/m-p-substrate-identity-50dps.witness.json"
       ],
-      "witness_count": 18,
+      "witness_count": 16,
       "deprecated_source": false
     },
     {
@@ -5174,8 +5159,8 @@
       "deprecated_source": false
     },
     {
-      "file": "tools/qou-substrate/python/qou_substrate/_constants_f64.py",
-      "line": 50,
+      "file": "tools/qou-substrate/python/qou_substrate/constants.py",
+      "line": 87,
       "literal": "2.0298832128193074",
       "sig_digits": 17,
       "spread": "SHARED",

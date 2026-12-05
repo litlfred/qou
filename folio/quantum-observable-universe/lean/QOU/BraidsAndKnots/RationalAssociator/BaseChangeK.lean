@@ -435,10 +435,9 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
     (hQ : ∀ i Ψ, Q Ψ → Q (compKK Ψ (GK (h i) n (c i))))
     {Ψ₀ : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)} (hΨ₀ : Q Ψ₀) (h1 : Ψ₀ - 1 ∈ FFK K 1) :
     ∃ Ψ, Q Ψ ∧ Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K (d + 1) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => exact ⟨Ψ₀, hΨ₀, by simp⟩
-  | @insert a s ha ih =>
+  | cons a s ha ih =>
     obtain ⟨Ψ, hΨ, hmem⟩ := ih
     have hsum : ∑ i ∈ s, c i ⊗ₜ h i ∈ FFK K 1 :=
       Submodule.sum_mem _ fun i _ => tmul_mem_FFK _ (FF_anti hd (hh i))
@@ -448,7 +447,7 @@ theorem shift_finset_pred (hd : 1 ≤ d) {n : ℕ} (hn : 2 ≤ n) {ι : Type*} (
       rw [e]; exact add_mem (add_mem (FFK_anti (by omega) hmem) hsum) h1
     refine ⟨compKK Ψ (GK (h a) n (c a)), hQ a Ψ hΨ, ?_⟩
     have hc := compKK_congr hd hn (hh a) hΨ1 (c a)
-    rw [Finset.sum_insert ha]
+    rw [Finset.sum_cons]
     have e : compKK Ψ (GK (h a) n (c a)) - Ψ₀ - (c a ⊗ₜ h a + ∑ i ∈ s, c i ⊗ₜ h i) =
         (compKK Ψ (GK (h a) n (c a)) - Ψ - c a ⊗ₜ h a) + (Ψ - Ψ₀ - ∑ i ∈ s, c i ⊗ₜ h i) := by
       abel

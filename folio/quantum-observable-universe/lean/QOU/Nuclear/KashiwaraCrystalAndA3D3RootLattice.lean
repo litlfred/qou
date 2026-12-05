@@ -470,6 +470,17 @@ end WatsonCsertiHarmonic
 
 section ConditionalCoulombBridge
 
+/-- **Lattice facts, not conjectures** (owner card 2026-12-04, "Split the class"). The FCC lattice
+Green function satisfies the Watson normalisation `I = 4G`, is constant on the twelve nearest
+neighbours (octahedral symmetry), and satisfies the twelve-neighbour discrete Poisson equation at the
+origin (Watson 1939; Joyce, "On the exact evaluation of the face-centred cubic lattice Green
+function"). They are classical theorems about the actual Green function; they are carried as a class
+only because the Green function as a convergent lattice sum is not yet formalised here. -/
+class FccLatticeGreen {R : Type*} [CommRing R] (G_comb I_fcc : (Fin 3 → ℤ) → R) : Prop where
+  watson_comb_four_norm : ∀ v, I_fcc v = 4 * G_comb v
+  fcc_oh_nn_symm : ∀ e ∈ fccNearestNeighbors, G_comb e = G_comb ![1, 1, 0]
+  fcc_origin_poisson : 12 * G_comb 0 - ∑ e ∈ fccNearestNeighbors, G_comb e = 1
+
 /-- **`§3b-cond` Hypothesis Class (`0` Global Instances): Zero-Parameter Watson–FCC
 Thomson Electrostatic Ground-State & Annular `q₀⁻²` Blob Coulomb Bridge.**
 
@@ -481,14 +492,14 @@ Formalizes over `[CommRing R]` the conditional nuclear Coulomb bridge in which:
    blob factor `q_inv_sq` (`q₀⁻²`) and continuum-matched scale `scale_mev`
    (`α_EM ħc · 2√2 π / d_Bor`);
 3. The `d + d` mirror branch split `Q(d + d → t + p) - Q(d + d → ³He + n)` equals the
-   single internal `pp` pair energy `e_3he` (`1` vs. `0` internal `pp` pairs). -/
+   single internal `pp` pair energy `e_3he` (`1` vs. `0` internal `pp` pairs).
+
+Item 1 is not conjectural: it is `FccLatticeGreen` (lattice facts). Only items 2 and 3 are
+the conjecture `conj:watson-fcc-thomson-blob-coulomb` (owner card 2026-12-04, "Split the class"). -/
 class WatsonFccThomsonBlobCoulombClass
     {R : Type*} [CommRing R]
     (G_comb I_fcc : (Fin 3 → ℤ) → R)
-    (q_inv_sq scale_mev e_3he e_dd : R) : Prop where
-  watson_comb_four_norm : ∀ v, I_fcc v = 4 * G_comb v
-  fcc_oh_nn_symm : ∀ e ∈ fccNearestNeighbors, G_comb e = G_comb ![1, 1, 0]
-  fcc_origin_poisson : 12 * G_comb 0 - ∑ e ∈ fccNearestNeighbors, G_comb e = 1
+    (q_inv_sq scale_mev e_3he e_dd : R) : Prop extends FccLatticeGreen G_comb I_fcc where
   thomson_3he_nn_pair : e_3he = scale_mev * q_inv_sq * I_fcc ![1, 1, 0]
   dd_mirror_branch_eq_3he : e_dd = e_3he
 

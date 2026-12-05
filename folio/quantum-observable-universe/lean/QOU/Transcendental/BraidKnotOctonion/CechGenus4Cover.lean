@@ -32,7 +32,7 @@ The linear algebra of the degree (`deg_sub`, `V2_map`, `deg_map`) now lives in
 -/
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 open CechGerbe
 open NerveNormalize (IsCocycle V2 V1 w1 w2)
@@ -155,4 +155,4 @@ theorem degH2_eq_one_iff (c : TwoCocycle U4 (contPresheaf Surf G)) :
   · intro h; exact rel_of_degS_eq _ _ (by rw [degS_one, h])
   · intro h; rw [degS_rel h, degS_one]
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

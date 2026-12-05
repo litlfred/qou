@@ -45,7 +45,7 @@ namespace QOU.QBeta
 
 
 /-- `ℏ_q = 1 - q⁻¹`, the substrate deformation parameter (`qou-6bla`). -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 /-- At `q > 1` the tower ratio `ℏ_q²` is in `[0, 1)`, so the grading converges.
 At the substrate pin `q₀ ≈ 1.11` this gives `ℏ_q² ≈ 0.0098`. -/
 theorem hbarQ_sq_lt_one {q : ℝ} (hq : 1 < q) : hbarQ q ^ 2 < 1 := by

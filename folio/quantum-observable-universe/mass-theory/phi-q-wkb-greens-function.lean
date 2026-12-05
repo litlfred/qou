@@ -12,7 +12,7 @@ partial product Φ_n(x; q) has the form
   Φ_n(x; q) ~ exp( ℏ_q⁻¹ S₀(x₀) + S₁(x₀) + ℏ_q · S₂(x₀) + … )
 
 where S₀ is the classical dilogarithm (sibling typeclass
-`QOU.QPochhammer.ArchimedeanLimit`, see
+`QPochhammer.ArchimedeanLimit`, see
 `dilogarithm-archimedean-limit.lean`) and S₁ is the half-log-
 determinant of the categorical Dirac operator 𝔇_∇ at the dominant
 saddle x₀. The archimedean realization τ_arch sends exp S₁(x₀) to
@@ -41,6 +41,7 @@ typeclass formulation isolates that gap (§3b-cond conditional-class).
 -/
 
 namespace QOU.QPochhammer
+open _root_.QPochhammer
 
 /-- Opaque placeholder for `-½ log det 𝔇_∇|_{x₀}`. The half-log-
     determinant of the categorical Dirac operator at the dominant

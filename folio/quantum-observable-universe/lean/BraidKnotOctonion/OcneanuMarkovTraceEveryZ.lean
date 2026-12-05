@@ -60,7 +60,7 @@ LaTeX label: `thm:ocneanu-trace-every-z`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.Mathlib
+open YoungDiagram Finset QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 open Polynomial (C X eval eval_mul eval_C)
 
 variable {K : Type*} [Field K]
@@ -167,7 +167,7 @@ theorem sum_addable_ocneanuWeight {q : K} (hq0 : q ≠ 0)
 
 namespace SeminormalRep
 
-open QOU.Mathlib QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal QOU.SchurWeyl.HeckeInclusion
 
 /-- **The representation-level Markov condition at every `z`.** For each `y` both sides are
 linear in the weight with `z`-free coefficients (the block traces), so their difference is one

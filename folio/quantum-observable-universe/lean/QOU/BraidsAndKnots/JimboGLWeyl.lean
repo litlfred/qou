@@ -46,7 +46,7 @@ unity.  No order.
 
 namespace QOU.SchurWeyl.JimboGL
 
-open QOU.SchurWeyl QOU.Mathlib YoungDiagram SeminormalRep
+open QOU.SchurWeyl QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram SeminormalRep
 
 variable {K : Type*} [Field K] [CharZero K] {d : ℕ} [NeZero d]
 

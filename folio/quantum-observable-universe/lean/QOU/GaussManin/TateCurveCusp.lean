@@ -29,7 +29,7 @@ Proved here, sorry-free:
 **What this is for.** The last item is the algebraic half of the statement that the period of
 `Φ` on the vanishing cycle is the period of `𝔾ₘ` (`∮ dt/t`). That period, `2πi`, is analytic and
 belongs in `QOU/Transcendental/`; here only the algebraic identity `ω ↦ dt/t` is proved. The
-link `𝔾ₘ` ↔ the formal-group law `QOU.FormalGroups.multiplicative` is milestone M3.
+link `𝔾ₘ` ↔ the formal-group law `FormalGroups.multiplicative` is milestone M3.
 
 **What this is not.** It does not construct `Φ` from the categorical side. It does not identify
 the Hecke parameter with the Tate nome (that identification is milestone M4 and needs the

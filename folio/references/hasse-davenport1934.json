@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hasse-davenport1934",
+  "type": "article-journal",
+  "title": "Die Nullstellen der Kongruenzzetafunktionen in gewissen zyklischen Fällen",
+  "author": [
+    {
+      "family": "Davenport",
+      "given": "Harold"
+    },
+    {
+      "family": "Hasse",
+      "given": "Helmut"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1934
+      ]
+    ]
+  },
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "volume": "172",
+  "page": "151-182"
+}
