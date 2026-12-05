@@ -603,3 +603,23 @@ fixes one product of them. Next: find which products are already fixed by derive
 are really free.
 
 **Applied (owner card 23:36Z, "Apply both rewordings")**: N13 and N25 reworded in `intro-named-choices.md` and `mtower-assumed-principles.md` (item 10); count unchanged.
+
+### Counting the free bits among N20, N24, N25 (M5, Dec 5 00:10Z)
+
+Facts used: x_k = 1/R̂_k ∈ (0,1] (Cauchy–Schwarz on the averaged chart); every variant of the
+scored form s·Σ w (g(·) − g(1)) vanishes on the vacuum, so N18's vacuum condition fixes none of
+the bits; f and f_B are both increasing, f(1/x) is decreasing.
+- **Sign.** The sign of every binding is s(N24) × (orientation sign of N25). N20 does not enter
+  it. The stretch ruling fixes this product: one bit, already ruled.
+- **Finiteness.** `boson_pole_ge_one` (Lean, CentreAveragingRing): the bosonic slot has poles at
+  fugacities x = q^{2m+1} ≥ 1. Evaluated at R̂_k ≥ 1 (the orientation N25 rejects) it meets them
+  (q₀^1 ≈ 1.11 is in the range of R̂); evaluated at x_k ≤ 1 it never does (`boson_slot_factor_pos`).
+  So the cell (boson, R̂) is excluded.
+- **Count.** 2 × 2 × 2 = 8 sign/statistic/orientation cells; finiteness removes 2; the stretch
+  ruling halves the rest: **3 admissible charts** remain, (exclusion, 1/R̂) [production],
+  (boson, 1/R̂) and (exclusion, R̂). Caveat on the sign: the register derives the stretch
+  criterion (former N22) *from* N24 and N25, so "N24 follows from N25 plus the stretch ruling" is
+  the same relation read backwards, and retiring N24 would only move the bit into a restored N22.
+  No count change. What is new is the finiteness exclusion: N20 and N25 together are a three-way
+  choice, not two independent bits, and N20 is free only in the fidelity orientation. Θ (F12e)
+  stays inside the (exclusion, R̂) cell.

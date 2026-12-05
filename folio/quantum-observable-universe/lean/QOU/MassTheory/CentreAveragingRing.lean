@@ -126,4 +126,24 @@ theorem exclusion_slot_factor_pos {S : Type*} [CommRing S] [LinearOrder S]
   have : 0 ≤ x * p ^ (2 * m + 1) := mul_nonneg hx0 (pow_nonneg hp0 _)
   linarith
 
+/-- **Boson with the inverse orientation is singular.** If the slot is evaluated at a fugacity
+`x` with `x · p^{2m+1} = 1` (`p = q⁻¹ ∈ [0, 1]`), the bosonic factor `1 - x p^{2m+1}` vanishes, and
+such an `x` is at least `1`. So the bosonic slot evaluated at `R̂_k ≥ 1` (the orientation N25
+rejects) meets a pole on the chart's range, while at `x_k = 1/R̂_k ≤ 1` it never does
+(`boson_slot_factor_pos`). Of the four (N20, N25) cells, boson with `R̂_k` is excluded. -/
+theorem boson_pole_ge_one {S : Type*} [CommRing S] [LinearOrder S] [IsStrictOrderedRing S]
+    (p x : S) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (m : ℕ) (hx : x * p ^ (2 * m + 1) = 1) :
+    1 - x * p ^ (2 * m + 1) = 0 ∧ 1 ≤ x := by
+  refine ⟨by rw [hx]; ring, ?_⟩
+  have hP0 : 0 ≤ p ^ (2 * m + 1) := pow_nonneg hp0 _
+  have hP1 : p ^ (2 * m + 1) ≤ 1 := pow_le_one₀ hp0 hp1
+  have hxpos : 0 < x := by
+    by_contra h
+    push_neg at h
+    have : x * p ^ (2 * m + 1) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hP0
+    rw [hx] at this; exact absurd this (by norm_num)
+  calc (1 : S) = x * p ^ (2 * m + 1) := hx.symm
+    _ ≤ x * 1 := mul_le_mul_of_nonneg_left hP1 hxpos.le
+    _ = x := mul_one x
+
 end QOU.MassTheory.CentreAveragingRing
