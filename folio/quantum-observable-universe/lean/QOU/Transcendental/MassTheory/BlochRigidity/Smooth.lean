@@ -19,6 +19,7 @@ on cuts).
 -/
 
 open Complex Filter Topology
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
 
@@ -244,7 +245,7 @@ theorem inClass_smooth_of_fiveTerm {φ : ℂ → ℝ} (hφ : ContinuousOn φ {0,
     DolbeaultStructure.InClass smoothDolbeault φ := by
   have hd := contDiffOn_of_fiveTerm hφ hs.inv h5
   intro z h0 h1
-  exact ⟨{0, 1}ᶜ, isOpen_U, mem_U'.2 ⟨h0, h1⟩, ofRealCLM.contDiff.comp_contDiffOn hd⟩
+  exact ⟨{0, 1}ᶜ, isOpen_U, mem_compl_zero_one.2 ⟨h0, h1⟩, ofRealCLM.contDiff.comp_contDiffOn hd⟩
 
 /-- **Bloch–Suslin rigidity, from the abstract theorem.** Continuous solutions are smooth
 (Proposition R), so `eq_mul_of_fiveTermS` for `smoothDolbeault` applies. -/

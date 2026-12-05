@@ -14,6 +14,7 @@ attaches a real number `k(φ)`, linear in `φ`. A solution with `k = 0` has `γ 
 -/
 
 open Complex
+open QOU.Core.BlochRigidityAlgebra (mem_compl_zero_one)
 
 namespace QOU.Archimedean.BlochRigidity
 
@@ -36,8 +37,8 @@ theorem gamma_sub_mul (c : ℝ) (hφ : ContDiffOn ℝ (⊤ : ℕ∞) φ {0, 1}�
     gamma (fun v => φ v - c * D v) z = gamma φ z - c * gamma D z := by
   have hev : omega (fun v => φ v - c * D v) =ᶠ[nhds z]
       fun v => omega φ v - (c : ℂ) * omega D v := by
-    filter_upwards [isOpen_U.mem_nhds (mem_U'.2 ⟨h0, h1⟩)] with v hv
-    obtain ⟨v0, v1⟩ := mem_U'.1 hv
+    filter_upwards [isOpen_U.mem_nhds (mem_compl_zero_one.2 ⟨h0, h1⟩)] with v hv
+    obtain ⟨v0, v1⟩ := mem_compl_zero_one.1 hv
     exact omega_sub_mul c (differentiableAt_of_U hφ v0 v1) (differentiableAt_of_U hD v0 v1)
   have hfd : fderiv ℝ (omega (fun v => φ v - c * D v)) z
       = fderiv ℝ (omega φ) z - (c : ℂ) • fderiv ℝ (omega D) z := by
