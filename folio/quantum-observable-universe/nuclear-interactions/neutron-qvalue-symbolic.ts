@@ -5,6 +5,7 @@ export default proposition({
   lean: { ref: "qou:QOU.Confinement.neutron_qvalue_symbolic", validation: "not_checked" },
   title: "Symbolic $Q$-value of free neutron decay",
   uses: [
+    "def:sector-labelled-mass",
     "def:typed-crossing-operator",
     "rem:energy-scale-planck",
   ],

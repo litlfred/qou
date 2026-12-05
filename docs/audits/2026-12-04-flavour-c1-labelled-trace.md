@@ -158,3 +158,21 @@ data here.
 * The content block `neutron-qvalue-symbolic.md` is not edited (restatements need the
   owner's card). Proposed wording if wanted: "C1 holds for the Cartan-refined labelled trace;
   the unrefined labelled trace is flavour-blind."
+
+## 9. Applied: sector mass beside the mass identity (owner card, 2026-12-04 23:43:03Z)
+
+Owner tap *"Add sector mass beside it"* (card cmsg_01CLiYvjTLE97k3bqmy2GDQMVVqLJfTQDbT1k9gQL59oUk).
+
+* New block `def:sector-labelled-mass` (mass-endomorphism chapter, beside `def:mass-identity` and
+  `def:labelled-mass-trace`). `def:mass-identity` is unchanged; the four sectors sum to it.
+* Named choice **N33** (N31 and N32 are taken by open PR #11489): decay functional =
+  `udd` sector mass − `uud` sector mass. Admitted to the named-choices ratchet on this card.
+* Lean: `DecayConjectures.sectorDecayFunctional`, `sectorDecay_isWeightTrace` (C1 derived),
+  `isWeightTrace_of_cartanRefined`. No new Field crossing (existing section binder); the
+  dependents rebuild (`BetaDecayConjectureAudit` cone: 44 modules ok).
+* Labels: Q_β row role "conditional on C2–C3; C1 = N33 sector-mass difference (theorem)";
+  conditional-cell status and the m_n / Δ_pn inherit notes updated. **No number moves**
+  (witness rows compared before/after: values identical). Q_β keeps `|·|`.
+* Wording: `def:decay-functional-weight-trace` (mass-difference reading), `conj:decay-energy-scale`
+  and `neutron-qvalue-symbolic` no longer call C1 open.
+* Not "derived" outright: Q_β, m_n and Δ_pn remain conditional on C2 (reading 3) and C3 (E₀).
