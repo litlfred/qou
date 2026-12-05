@@ -86,7 +86,7 @@ aHc = alpha_em_hbar_c_mev_fm()
 
 
 def EC(Z, A, f):
-    rrms = mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A)
+    rrms = mp.sqrt(mp.mpf(3) / 5) * nuclear_radius_fm(A, cell="one")
     return f * Z * (Z - 1) * aHc / rrms
 
 

@@ -21,7 +21,7 @@ until they land, callers in `QOU.*` use the local versions.
 Each lemma has a `-- TODO upstream:` comment.
 -/
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 /-! ## §1  List sort identities -/
 
@@ -243,4 +243,4 @@ theorem add_inv_ge_two (t : ℝ) (ht : 0 < t) : t + 1 / t ≥ 2 := by
     linarith
   linarith
 
-end QOU.MathlibExt
+end MathlibExt

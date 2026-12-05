@@ -29,7 +29,7 @@ set_option autoImplicit false
 
 namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 open Hypermap (key key_of_rel key_of_not_rel key_eq_mk_of_rel key_swap_mul
   stab eq_of_sameCycle compRel compRel_of_stab compRel_of_mem rs rt rr
   sameCycle_swap_mul_of_not)

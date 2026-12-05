@@ -21,7 +21,7 @@ set_option linter.unusedSectionVars false
 
 namespace VoltageGraph
 
-open Equiv QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv VoltageLift CombinatorialMapQuotient
 open Hypermap (compRel compRel_of_mem rs rt rr)
 
 /-! ## 1. Cycles away from the swapped darts -/

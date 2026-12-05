@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.Drinfeld.Reindex
+import QOU.BraidsAndKnots.Drinfeld.LegBlocks
 import QOU.Transcendental.BraidsAndKnots.DrinfeldAssociator
 import Mathlib.Analysis.Matrix
 
@@ -15,6 +15,9 @@ Stage S2 of bean `qou-zoyv`.
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+The flip and block-Casimir whiskering lemmas are algebraic and live in
+`QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean` (bean `qou-tnz5`).
 -/
 
 noncomputable section
@@ -27,88 +30,9 @@ universe u
 
 variable {L L' : Type u} [Fintype L] [DecidableEq L] [Fintype L'] [DecidableEq L']
 
-theorem swap_inl_apply (i j : L) (k : L ⊕ L') :
-    Equiv.swap (Sum.inl i : L ⊕ L') (Sum.inl j) k = Sum.map (Equiv.swap i j) id k := by
-  rcases k with k | k
-  · exact (Sum.inl_injective.swap_apply i j k)
-  · rw [Equiv.swap_apply_of_ne_of_ne (by simp) (by simp)]; rfl
-
-theorem swap_inr_apply (i j : L') (k : L ⊕ L') :
-    Equiv.swap (Sum.inr i : L ⊕ L') (Sum.inr j) k = Sum.map id (Equiv.swap i j) k := by
-  rcases k with k | k
-  · rw [Equiv.swap_apply_of_ne_of_ne (by simp) (by simp)]; rfl
-  · exact (Sum.inr_injective.swap_apply i j k)
-
-theorem kron_flip_one (i j : L) :
-    kron (flipL ℂ 2 i j) (1 : Matrix (L' → Fin 2) (L' → Fin 2) ℂ) =
-      flipL ℂ 2 (Sum.inl i : L ⊕ L') (Sum.inl j) := by
-  ext y x
-  simp only [kron_apply, flipL, permL, permMat, Matrix.of_apply, Matrix.one_apply]
-  by_cases h1 : (x ∘ Sum.inl) ∘ Equiv.swap i j = y ∘ Sum.inl
-  · by_cases h2 : y ∘ Sum.inr = x ∘ Sum.inr
-    · rw [if_pos h1, if_pos h2, one_mul, if_pos]
-      funext k; rcases k with k | k
-      · simpa [swap_inl_apply] using congrFun h1 k
-      · simpa [swap_inl_apply] using (congrFun h2 k).symm
-    · rw [if_neg h2, mul_zero, if_neg]
-      intro h; apply h2; funext k; have := congrFun h (Sum.inr k)
-      simpa [swap_inl_apply] using this.symm
-  · rw [if_neg h1, zero_mul, if_neg]
-    intro h; apply h1; funext k; have := congrFun h (Sum.inl k)
-    simpa [swap_inl_apply] using this
-
-theorem one_kron_flip (i j : L') :
-    kron (1 : Matrix (L → Fin 2) (L → Fin 2) ℂ) (flipL ℂ 2 i j) =
-      flipL ℂ 2 (Sum.inr i : L ⊕ L') (Sum.inr j) := by
-  ext y x
-  simp only [kron_apply, flipL, permL, permMat, Matrix.of_apply, Matrix.one_apply]
-  by_cases h1 : (x ∘ Sum.inr) ∘ Equiv.swap i j = y ∘ Sum.inr
-  · by_cases h2 : y ∘ Sum.inl = x ∘ Sum.inl
-    · rw [if_pos h1, if_pos h2, one_mul, if_pos]
-      funext k; rcases k with k | k
-      · simpa [swap_inr_apply] using (congrFun h2 k).symm
-      · simpa [swap_inr_apply] using congrFun h1 k
-    · rw [if_neg h2, zero_mul, if_neg]
-      intro h; apply h2; funext k; have := congrFun h (Sum.inl k)
-      simpa [swap_inr_apply] using this.symm
-  · rw [if_neg h1, mul_zero, if_neg]
-    intro h; apply h1; funext k; have := congrFun h (Sum.inr k)
-    simpa [swap_inr_apply] using this
-
-theorem kron_add_left {α β α' β' : Type*} (f g : Matrix (α → Fin 2) (β → Fin 2) ℂ)
-    (h : Matrix (α' → Fin 2) (β' → Fin 2) ℂ) : kron (f + g) h = kron f h + kron g h := by
-  ext y x; simp [kron_apply, add_mul]
-
-theorem kron_add_right {α β α' β' : Type*} (f : Matrix (α → Fin 2) (β → Fin 2) ℂ)
-    (g h : Matrix (α' → Fin 2) (β' → Fin 2) ℂ) : kron f (g + h) = kron f g + kron f h := by
-  ext y x; simp [kron_apply, mul_add]
-
-theorem kron_smul_left {α β α' β' : Type*} (c : ℂ) (f : Matrix (α → Fin 2) (β → Fin 2) ℂ)
-    (h : Matrix (α' → Fin 2) (β' → Fin 2) ℂ) : kron (c • f) h = c • kron f h := by
-  ext y x; simp [kron_apply, mul_assoc]
-
-theorem kron_smul_right {α β α' β' : Type*} (c : ℂ) (f : Matrix (α → Fin 2) (β → Fin 2) ℂ)
-    (h : Matrix (α' → Fin 2) (β' → Fin 2) ℂ) : kron f (c • h) = c • kron f h := by
-  ext y x; simp [kron_apply, mul_left_comm]
-
-theorem kron_tB_one (S T : Finset L) :
-    kron (tB ℂ 2 S T) (1 : Matrix (L' → Fin 2) (L' → Fin 2) ℂ) =
-      tB ℂ 2 (S.map Function.Embedding.inl) (T.map Function.Embedding.inl) := by
-  simp only [tB, kron_sum_left, kron_flip_one, Finset.sum_map]
-  rfl
-
-theorem one_kron_tB (S T : Finset L') :
-    kron (1 : Matrix (L → Fin 2) (L → Fin 2) ℂ) (tB ℂ 2 S T) =
-      tB ℂ 2 (S.map Function.Embedding.inr) (T.map Function.Embedding.inr) := by
-  simp only [tB, kron_sum_right, one_kron_flip, Finset.sum_map]
-  rfl
-
 section Normed
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
-
-/-- `End(V^{⊗L})` as a normed ring (operator `ℓ^∞` norm). -/
-abbrev EndL (L : Type*) [Fintype L] [DecidableEq L] := Matrix (L → Fin 2) (L → Fin 2) ℂ
 
 variable (L L')
 

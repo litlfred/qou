@@ -8,7 +8,7 @@ export default proposition({
   title:
     "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
   uses: ["prop:tetrahedral-simplicial-network-saturation"],
-  cites: ["ratcliffe", "taylor-woodward2005"],
+  cites: ["ratcliffe", "taylor-woodward2005", "costantino2007", "bonzom-dupuis-girelli-livine2014", "charles-livine2015"],
   proofs: ["prf:q-cell-fcc-deficit-closed-form"],
   tags: ["fcc-lattice", "hyperbolic-geometry", "q-tetrahedron", "closed-form"],
   authorNotes: [

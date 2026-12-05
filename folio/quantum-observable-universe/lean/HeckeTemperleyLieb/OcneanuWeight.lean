@@ -70,7 +70,9 @@ definition and the `n = 3` checks.
 
 ## Base ring (§7c)
 
-`ocneanuWeight` is stated over a generic `[Field R]`: it is a rational function of `q` and `z` with
+`ocneanuWeight` is stated over a generic `[CommRing R]`, with the hook denominator inverted by
+`Ring.inverse` (owner card 2026-12-04, "Restate with unit hypotheses"; over a field it is the
+displayed quotient, `ocneanuWeight_eq_div`): it is a rational function of `q` and `z` with
 no ordering, no `Real.sqrt`, no archimedean content — this file mentions `ℝ` nowhere.  The
 specialisation to `ℝ` is confined to `OcneanuWeightMarkov3`, and is forced only because
 `markovWeight0/1/2` are `ℝ`-valued.
@@ -95,9 +97,16 @@ def hookLength (mu : YoungDiagram) (c : ℕ × ℕ) : ℕ :=
 `w_μ(q,z) = ∏_{(i,j) ∈ μ} (q^{2i}(q² − 1 − qz) + q^{2j+1} z) / ∏_{(i,j) ∈ μ} (q^{2h(i,j)} − 1)`.
 
 See the module docstring for how this was derived and for what is *not* proved about it. -/
-noncomputable def ocneanuWeight {R : Type*} [Field R] (q z : R) (mu : YoungDiagram) : R :=
+noncomputable def ocneanuWeight {R : Type*} [CommRing R] (q z : R) (mu : YoungDiagram) : R :=
   (∏ c ∈ mu.cells, (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z))
-    / (∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1))
+    * Ring.inverse (∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1))
+
+/-- Over a field the ring inverse is `⁻¹`: the weight is the displayed quotient. -/
+theorem ocneanuWeight_eq_div {R : Type*} [Field R] (q z : R) (mu : YoungDiagram) :
+    ocneanuWeight q z mu =
+      (∏ c ∈ mu.cells, (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z))
+        / (∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1)) := by
+  rw [ocneanuWeight, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-! ### The convention-D Markov parameter truncates the support
 
@@ -157,7 +166,7 @@ theorem ocneanuWeight_conventionD_eq_zero_of_three_rows {R : Type*} [Field R] (q
         + q ^ (2 * c.2 + 1) * (q ^ 3 / (q ^ 2 + 1))) = 0 :=
     Finset.prod_eq_zero hmem (by
       simpa using ocneanuNumFactor_eq_zero_of_content_neg_two (R := R) q hq 0)
-  rw [ocneanuWeight, hzero, zero_div]
+  rw [ocneanuWeight, hzero, zero_mul]
 
 /-! ### The `z`-dependence lives only off the diagonal
 
@@ -188,14 +197,14 @@ d(μ)` needs the polynomial-degree argument over the product and is **not** done
 `rank = n` proved — it is measured at `n = 2..7`, so the exclusion it supports is scope-(a). -/
 
 /-- **The cell numerator factor is affine in `z`**, with `z`-coefficient `q^{2j+1} − q^{2i+1}`. -/
-theorem ocneanuNumFactor_affine {R : Type*} [Field R] (q z : R) (i j : ℕ) :
+theorem ocneanuNumFactor_affine {R : Type*} [CommRing R] (q z : R) (i j : ℕ) :
     q ^ (2 * i) * (q ^ 2 - 1 - q * z) + q ^ (2 * j + 1) * z
       = q ^ (2 * i) * (q ^ 2 - 1) + (q ^ (2 * j + 1) - q ^ (2 * i + 1)) * z := by
   ring
 
 /-- **A diagonal cell contributes no `z`.** At `i = j` the two `z` terms cancel identically, so the
 factor is the constant `q^{2i}(q² − 1)`. Unconditional: no hypothesis on `q`. -/
-theorem ocneanuNumFactor_diagonal_z_free {R : Type*} [Field R] (q z : R) (i : ℕ) :
+theorem ocneanuNumFactor_diagonal_z_free {R : Type*} [CommRing R] (q z : R) (i : ℕ) :
     q ^ (2 * i) * (q ^ 2 - 1 - q * z) + q ^ (2 * i + 1) * z = q ^ (2 * i) * (q ^ 2 - 1) := by
   ring
 
@@ -204,7 +213,7 @@ theorem ocneanuNumFactor_diagonal_z_free {R : Type*} [Field R] (q z : R) (i : �
 The product splits into a `z`-free part over the diagonal cells and a part over the off-diagonal
 cells, each factor there affine in `z` with a nonzero-in-general coefficient. The number of factors
 that can carry `z` is therefore `|μ| − d(μ)`, `d(μ)` the count of diagonal cells. -/
-theorem ocneanuNum_diagonal_split {R : Type*} [Field R] (q z : R) (mu : YoungDiagram) :
+theorem ocneanuNum_diagonal_split {R : Type*} [CommRing R] (q z : R) (mu : YoungDiagram) :
     (∏ c ∈ mu.cells, (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z))
       = (∏ c ∈ mu.cells.filter (fun c => c.1 = c.2), q ^ (2 * c.1) * (q ^ 2 - 1))
         * (∏ c ∈ mu.cells.filter (fun c => ¬ (c.1 = c.2)),
@@ -246,14 +255,14 @@ exactly `n`. Neither equality nor `rank = n` is a theorem for all `n`. -/
 open Polynomial in
 /-- The Ocneanu numerator as a polynomial in the Markov parameter `z`, with the affine form of
 `ocneanuNumFactor_affine` as its per-cell factor. -/
-noncomputable def ocneanuNumPoly {R : Type*} [Field R] (q : R) (mu : YoungDiagram) : R[X] :=
+noncomputable def ocneanuNumPoly {R : Type*} [CommRing R] (q : R) (mu : YoungDiagram) : R[X] :=
   ∏ c ∈ mu.cells,
     (C (q ^ (2 * c.1) * (q ^ 2 - 1)) + C (q ^ (2 * c.2 + 1) - q ^ (2 * c.1 + 1)) * X)
 
 open Polynomial in
 /-- `ocneanuNumPoly` really is the numerator: evaluating at `z` returns it. Without this the degree
 bound below would be a statement about a free-standing polynomial rather than about the weight. -/
-theorem ocneanuNumPoly_eval {R : Type*} [Field R] (q z : R) (mu : YoungDiagram) :
+theorem ocneanuNumPoly_eval {R : Type*} [CommRing R] (q z : R) (mu : YoungDiagram) :
     (ocneanuNumPoly q mu).eval z
       = ∏ c ∈ mu.cells, (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z) := by
   rw [ocneanuNumPoly, eval_prod]
@@ -263,7 +272,7 @@ theorem ocneanuNumPoly_eval {R : Type*} [Field R] (q z : R) (mu : YoungDiagram) 
 
 open Polynomial in
 /-- A cell factor is linear in `z`, hence of degree at most one. -/
-theorem ocneanuNumFactor_natDegree_le_one {R : Type*} [Field R] (a b : R) :
+theorem ocneanuNumFactor_natDegree_le_one {R : Type*} [CommRing R] [IsDomain R] (a b : R) :
     (C a + C b * X).natDegree ≤ 1 := by
   refine natDegree_add_le_of_degree_le ?_ ?_
   · simp
@@ -272,7 +281,7 @@ theorem ocneanuNumFactor_natDegree_le_one {R : Type*} [Field R] (a b : R) :
 open Polynomial in
 /-- **The degree bound.** The numerator's degree in `z` is at most the number of cells **off** the
 diagonal — equivalently `|μ| − d(μ)`, since the diagonal cells contribute constants. -/
-theorem ocneanuNumPoly_natDegree_le {R : Type*} [Field R] (q : R) (mu : YoungDiagram) :
+theorem ocneanuNumPoly_natDegree_le {R : Type*} [CommRing R] [IsDomain R] (q : R) (mu : YoungDiagram) :
     (ocneanuNumPoly q mu).natDegree
       ≤ (mu.cells.filter (fun c => ¬ (c.1 = c.2))).card := by
   refine le_trans (natDegree_prod_le _ _) ?_
@@ -305,7 +314,7 @@ the Ocneanu weight is used. `ocneanuFamily_finrank_le` is the application. -/
 open Polynomial in
 /-- A family of polynomials of degree `≤ d`, evaluated at `z`, lies in the span of the `d+1`
 coefficient vectors — for **every** `z`. -/
-theorem eval_mem_span_coeff {R ι : Type*} [Field R] [Fintype ι]
+theorem eval_mem_span_coeff {R ι : Type*} [CommRing R] [Fintype ι]
     (p : ι → R[X]) (d : ℕ) (hd : ∀ i, (p i).natDegree ≤ d) (z : R) :
     (fun i => (p i).eval z)
       ∈ Submodule.span R (Set.range fun k : Fin (d + 1) => fun i => (p i).coeff (k : ℕ)) := by
@@ -400,7 +409,7 @@ open Polynomial in
 /-- **Triangular independence** (generic). If functionals `φ m` satisfy `φ m (f k) = 0` for
 `m < k` and `φ m (f m) ≠ 0`, then `f` is linearly independent: apply `φ 0` to a vanishing
 combination to isolate `c 0`, then `φ 1`, and so on. -/
-theorem linearIndependent_of_triangular {R V : Type*} [Field R] [AddCommGroup V] [Module R V]
+theorem linearIndependent_of_triangular {R V : Type*} [CommRing R] [IsDomain R] [AddCommGroup V] [Module R V]
     {n : ℕ} (f : Fin n → V) (φ : Fin n → (V →ₗ[R] R))
     (hlt : ∀ m k : Fin n, m < k → φ m (f k) = 0)
     (hdiag : ∀ m : Fin n, φ m (f m) ≠ 0) :
@@ -427,12 +436,12 @@ theorem linearIndependent_of_triangular {R V : Type*} [Field R] [AddCommGroup V]
 
 open Polynomial in
 /-- Arm cell `(0,j)`, `j ≥ 1`: numerator factor `(q²−1) + q(q^{2j}−1)·z`. -/
-noncomputable def armFactor {R : Type*} [Field R] (q : R) (j : ℕ) : R[X] :=
+noncomputable def armFactor {R : Type*} [CommRing R] (q : R) (j : ℕ) : R[X] :=
   C (q ^ 2 - 1) + C (q * (q ^ (2 * j) - 1)) * X
 
 open Polynomial in
 /-- Leg cell `(i,0)`, `i ≥ 1`: numerator factor `q^{2i}(q²−1) − q(q^{2i}−1)·z`. -/
-noncomputable def legFactor {R : Type*} [Field R] (q : R) (i : ℕ) : R[X] :=
+noncomputable def legFactor {R : Type*} [CommRing R] (q : R) (i : ℕ) : R[X] :=
   C (q ^ (2 * i) * (q ^ 2 - 1)) - C (q * (q ^ (2 * i) - 1)) * X
 
 /-- The root of the `i`-th leg factor, `z_i = q^{2i}(q²−1)/(q(q^{2i}−1))` — which is the Ocneanu
@@ -453,7 +462,7 @@ theorem legFactor_eval_legRoot {R : Type*} [Field R] (q : R) (i : ℕ)
 open Polynomial in
 /-- Numerator of the hook `(n−k, 1^k)`: one diagonal cell (constant), `n−k−1` arm cells, `k`
 leg cells. -/
-noncomputable def hookNum {R : Type*} [Field R] (q : R) (n k : ℕ) : R[X] :=
+noncomputable def hookNum {R : Type*} [CommRing R] (q : R) (n k : ℕ) : R[X] :=
   C (q ^ 2 - 1) * (∏ j ∈ Finset.Icc 1 (n - k - 1), armFactor q j)
     * (∏ i ∈ Finset.Icc 1 k, legFactor q i)
 

@@ -1,0 +1,22 @@
+{
+ "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns.",
+ "python": {
+  "computations/mpf_context_dps_audit.py": {
+   "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
+  },
+  "computations/mpf_import_time_dps_audit.py": {
+   "*": "QA tool that audits mp.dps usage; names the pattern, computes nothing"
+  },
+  "computations/float64_entry_tracer.py": {
+   "*": "QA tool that traces float64 entry points; names the pattern"
+  },
+  "computations/witness_raw_float64_audit.py": {
+   "*": "QA tool auditing raw float64 witnesses; names the pattern"
+  }
+ },
+ "rust": {
+  "crates/qou-named-inputs/build.rs": {
+   "*": "code generator for computations/named_inputs.json; emits the table digit strings, computes nothing"
+  }
+ }
+}

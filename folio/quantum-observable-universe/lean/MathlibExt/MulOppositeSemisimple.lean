@@ -3,7 +3,7 @@ import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib.Algebra.Field.Opposite
 import Mathlib.Algebra.Ring.Equiv
 
-namespace QOU.MathlibExt.MulOppositeSemisimple
+namespace MulOppositeSemisimple
 
 universe u
 
@@ -33,4 +33,4 @@ instance instIsSemisimpleRing_mulOpposite {R : Type u} [Ring R] [IsSemisimpleRin
         RingEquiv.piCongrRight fun i => (RingEquiv.mopMatrix).symm
   exact chain.symm.isSemisimpleRing
 
-end QOU.MathlibExt.MulOppositeSemisimple
+end MulOppositeSemisimple

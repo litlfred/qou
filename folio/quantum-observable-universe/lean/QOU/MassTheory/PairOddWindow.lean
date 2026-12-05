@@ -1,7 +1,7 @@
 import QOU.MassTheory.PairOddBound
 
 /-!
-# Every odd bonded pair fails on `x ≥ 2/3` — Radical-Free `[CommRing R]` & Ordered-Field Proof
+# Every odd bonded pair fails on `x ≥ 2/3` — Radical-Free `[CommRing R]` Proof
 
 `0` `ℝ`/`ℂ` imports, `0` `Real.sqrt`, `0 sorry`!
 
@@ -11,7 +11,8 @@ Whenever `2 ≤ 3 * x` in **any strict ordered commutative ring `R`**, `χ₁(x)
 **every** odd bonded pair `(3,3,2n+1)` fails confinement (`all_odd_fail_ordRing`) for **all**
 `x ≥ 2/3` (with no upper bound `x ≤ 3/4` and no square roots!).
 
-Specializing to any strict ordered field `K` gives `all_odd_fail`, `pair42_all_odd_fail_ordField`,
+Restated with `2 · 3⁻¹` (`Ring.inverse`, `3` a unit) and `q : Kˣ` over any strict ordered
+commutative ring `K` (equivalent over a field): `all_odd_fail`, `pair42_all_odd_fail_ordField`,
 and `pair42_all_odd_fail_algebraic_window` (for any algebraic root `s19 ≥ 0`, `s19² = 19`).
 The `Real.sqrt 19` / `Real.sqrt 3` wrapper lives behind
 `QOU/Transcendental/MassTheory/PairOddWindowReal.lean`.
@@ -38,10 +39,18 @@ theorem chi42_1_neg_ordRing {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOr
     linarith
   nlinarith
 
-/-- Over any strict ordered field `K`, `2 / 3 ≤ x` implies `χ₁(x) < 0`. -/
-theorem chi42_1_neg {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x : K} (h1 : 2 / 3 ≤ x) : chi42_1 x < 0 :=
-  chi42_1_neg_ordRing (by linarith)
+/-- `2 · 3⁻¹ ≤ x` (with `3` a unit) gives `2 ≤ 3 * x` in a strict ordered commutative ring. -/
+theorem two_le_three_mul_of_inverse {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (h3 : IsUnit (3 : K)) {x : K} (h1 : 2 * Ring.inverse 3 ≤ x) :
+    2 ≤ 3 * x := by
+  have e : (3 : K) * Ring.inverse 3 = 1 := Ring.mul_inverse_cancel _ h3
+  nlinarith
+
+/-- Over any strict ordered commutative ring `K` with `3` a unit, `2 · 3⁻¹ ≤ x` implies
+`χ₁(x) < 0` (over a field: `2 / 3 ≤ x`). -/
+theorem chi42_1_neg {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (h3 : IsUnit (3 : K)) {x : K} (h1 : 2 * Ring.inverse 3 ≤ x) : chi42_1 x < 0 :=
+  chi42_1_neg_ordRing (two_le_three_mul_of_inverse h3 h1)
 
 /-- **Every odd pair fails for `2 ≤ 3 * x` over any strict ordered commutative ring `R`
 (`0` division, `0` square roots, `0` upper bound on `x`):** -/
@@ -62,38 +71,56 @@ theorem all_odd_fail_ordRing {R : Type*} [CommRing R] [LinearOrder R] [IsStrictO
   have h0neg : t 0 < 0 := h1t ▸ chi42_1_neg_ordRing h1
   linarith
 
-/-- Every odd pair fails on `[2/3, 3/4]` over any strict ordered field `K`. -/
-theorem all_odd_fail {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x : K} (h1 : 2 / 3 ≤ x) (_h2 : x ≤ 3 / 4) {t : ℕ → K} (ht : BondRec x t)
+/-- Every odd pair fails on `[2 · 3⁻¹, 3 · 4⁻¹]` over any strict ordered commutative ring `K`
+with `3` a unit (over a field: `[2/3, 3/4]`). -/
+theorem all_odd_fail {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (h3 : IsUnit (3 : K)) {x : K} (h1 : 2 * Ring.inverse 3 ≤ x) (_h2 : x ≤ 3 * Ring.inverse 4)
+    {t : ℕ → K} (ht : BondRec x t)
     (h1t : t 0 = chi42_1 x) (h2t : t 1 = chi42_2 x) (h3t : t 2 = chi42_3 x)
     {k : ℕ} (he : Even k) : t k < 0 :=
-  all_odd_fail_ordRing (by linarith) ht h1t h2t h3t he
+  all_odd_fail_ordRing (two_le_three_mul_of_inverse h3 h1) ht h1t h2t h3t he
 
-/-- Over any strict ordered field `K`, for `1 < q` with `2 / 3 ≤ (q - q⁻¹)²`, every odd pair
-`m = k + 1` (`Even k`) has `tr(P · B^{k+1}) < 0` on `(4,2)`. -/
-theorem pair42_all_odd_fail_ordField {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (q : K) (hq : 1 < q) (hlo : (2 / 3 : K) ≤ (q - q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) < 0 := by
-  have hq0 : q ≠ 0 := by positivity
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0
-  have hc : QOU.Mass.BondRecurrence.BondCubic ((q - q⁻¹) ^ 2) (bondS6D2 q q⁻¹) :=
-    bondS6D2_cubic q q⁻¹ hqq
-  have ht := bondRec_of_cubic hc (Matrix.traceLinearMap (Fin 9) K K) (pairPrefix q q⁻¹)
-  have h := all_odd_fail_ordRing (x := (q - q⁻¹) ^ 2) (by linarith) ht
-    (by simpa only [Matrix.traceLinearMap_apply, zero_add] using pair42_trace_one q q⁻¹ hqq)
-    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_two q q⁻¹ hqq)
-    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_three q q⁻¹ hqq) he
+/-- Over any strict ordered commutative ring `K`, for a unit `q` with `1 < q` and
+`2 ≤ 3 (q - q⁻¹)²`, every odd pair `m = k + 1` (`Even k`) has `tr(P · B^{k+1}) < 0` on `(4,2)`. -/
+theorem pair42_all_odd_fail_ordRing {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (q : Kˣ) (hlo : 2 ≤ 3 * ((q : K) - ↑q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
+    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 := by
+  have hqq : (q : K) * ↑q⁻¹ = 1 := q.mul_inv
+  have hc : QOU.Mass.BondRecurrence.BondCubic (((q : K) - ↑q⁻¹) ^ 2)
+      (bondS6D2 (q : K) ↑q⁻¹) :=
+    bondS6D2_cubic (q : K) ↑q⁻¹ hqq
+  have ht := bondRec_of_cubic hc (Matrix.traceLinearMap (Fin 9) K K) (pairPrefix (q : K) ↑q⁻¹)
+  have h := all_odd_fail_ordRing (x := ((q : K) - ↑q⁻¹) ^ 2) hlo ht
+    (by simpa only [Matrix.traceLinearMap_apply, zero_add] using
+      pair42_trace_one (q : K) ↑q⁻¹ hqq)
+    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_two (q : K) ↑q⁻¹ hqq)
+    (by simpa only [Matrix.traceLinearMap_apply] using pair42_trace_three (q : K) ↑q⁻¹ hqq) he
   simpa only [Matrix.traceLinearMap_apply] using h
 
-/-- Algebraic pair-edge window version (`s19 ≥ 0`, `s19² = 19` implies `2/3 < (s19 - 3)/2`). -/
-theorem pair42_all_odd_fail_algebraic_window {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] (q s19 : K) (hq : 1 < q) (hs0 : 0 ≤ s19) (hs19 : s19 ^ 2 = 19)
-    (hlo : (s19 - 3) / 2 ≤ (q - q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
-    Matrix.trace (pairPrefix q q⁻¹ * bondS6D2 q q⁻¹ ^ (k + 1)) < 0 := by
-  have hs_bound : (87 / 20 : K) ≤ s19 := by
+/-- Over any strict ordered commutative ring `K` with `3` a unit, for a unit `q` with
+`2 · 3⁻¹ ≤ (q - q⁻¹)²` (over a field: `2/3 ≤ (q - q⁻¹)²`), every odd pair `m = k + 1`
+(`Even k`) has `tr(P · B^{k+1}) < 0` on `(4,2)`. -/
+theorem pair42_all_odd_fail_ordField {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (h3 : IsUnit (3 : K)) (q : Kˣ)
+    (hlo : 2 * Ring.inverse 3 ≤ ((q : K) - ↑q⁻¹) ^ 2) {k : ℕ} (he : Even k) :
+    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 :=
+  pair42_all_odd_fail_ordRing q (two_le_three_mul_of_inverse h3 hlo) he
+
+/-- Algebraic pair-edge window version (`s19 ≥ 0`, `s19² = 19` implies `2/3 < (s19 - 3)/2`),
+over any strict ordered commutative ring with `2` a unit. -/
+theorem pair42_all_odd_fail_algebraic_window {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] (h2 : IsUnit (2 : K)) (q : Kˣ) (s19 : K) (hs0 : 0 ≤ s19)
+    (hs19 : s19 ^ 2 = 19) (hlo : (s19 - 3) * Ring.inverse 2 ≤ ((q : K) - ↑q⁻¹) ^ 2)
+    {k : ℕ} (he : Even k) :
+    Matrix.trace (pairPrefix (q : K) ↑q⁻¹ * bondS6D2 (q : K) ↑q⁻¹ ^ (k + 1)) < 0 := by
+  have hs_bound : (87 : K) ≤ 20 * s19 := by
     by_contra hlt
     push_neg at hlt
     nlinarith [sq_nonneg s19]
-  exact pair42_all_odd_fail_ordField q hq (by linarith) he
+  have e : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+  have hi : (0 : K) < Ring.inverse 2 := by
+    by_contra h; push_neg at h; nlinarith
+  refine pair42_all_odd_fail_ordRing q ?_ he
+  nlinarith [mul_le_mul_of_nonneg_left hlo (by norm_num : (0 : K) ≤ 6)]
 
 end QOU.Mass.PairOddWindow

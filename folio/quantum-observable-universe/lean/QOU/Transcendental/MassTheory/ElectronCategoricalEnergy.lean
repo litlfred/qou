@@ -173,10 +173,11 @@ theorem derived_unit_classical_limit :
     Tendsto (fun q : ℝ => 1 / (-Real.log (tauE q))) (𝓝 1) (𝓝 (1 / Real.log 2)) := by
   have hcont : ContinuousAt (fun q : ℝ => tauE q) 1 := by
     unfold tauE
+    simp only [Ring.inverse_eq_inv]
     refine ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
   have hτ : Tendsto (fun q : ℝ => tauE q) (𝓝 1) (𝓝 (1 / 2)) := by
     have := hcont.tendsto
-    rwa [tauE_one] at this
+    rwa [tauE_one_div] at this
   have hlog : Tendsto (fun q : ℝ => Real.log (tauE q)) (𝓝 1) (𝓝 (Real.log (1 / 2))) :=
     (Real.continuousAt_log (by norm_num)).tendsto.comp hτ
   have h2 : Real.log (1 / 2 : ℝ) = -Real.log 2 := by

@@ -44,7 +44,7 @@ import MathlibExt.DoublyPeriodicLiouville
 namespace QOU.QBeta.FaddeevStripGrowthBoxReduction
 
 open Module
-open QOU.MathlibExt.DoublyPeriodicLiouville
+open DoublyPeriodicLiouville
 
 /-- **A doubly-periodic function bounded on the fundamental ball is bounded
 everywhere.** If `r : ℂ → ℂ` is periodic under both vectors of an `ℝ`-basis `bas`

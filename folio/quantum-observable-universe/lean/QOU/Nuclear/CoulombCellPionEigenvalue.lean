@@ -30,7 +30,9 @@ namespace QOU.Nuclear.CoulombCellPionEigenvalue
 
 open QOU.Nuclear.CoulombCellFibreSteps
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "inv" => Ring.inverse
 
 /-- On the symmetric channel `s v = q v`, the Hecke square `s² v = q² v`. Unconditional. -/
 theorem sq_eigen {M : Type*} [AddCommGroup M] [Module R M] (s : M →ₗ[R] M) (q : R) (v : M)
@@ -39,43 +41,51 @@ theorem sq_eigen {M : Type*} [AddCommGroup M] [Module R M] (s : M →ₗ[R] M) (
 
 /-- The trace of `σ²` on the Hecke pair `{q², q⁻²}` is `2 + h²`: the 1-D massive lattice
 Laplacian with mass² `h² = (q − q⁻¹)²`. Unconditional. -/
-theorem massive_trace (q : R) (hq : q ≠ 0) :
-    q ^ 2 + (q ^ 2)⁻¹ = 2 + (q - q⁻¹) ^ 2 := by
-  field_simp
-  ring
+theorem massive_trace (q : R) (hq : IsUnit q) :
+    q ^ 2 + inv (q ^ 2) = 2 + (q - inv q) ^ 2 := by
+  rw [← Ring.inverse_pow]
+  have e := Ring.mul_inverse_cancel _ hq
+  linear_combination (2 : R) * e
 
 /-- Dihedral cosine of a regular simplex-type Gram form, `c/(2c + 1)` with
 `c = (q² + q⁻²)/2`, in `q`-integer form `(q² + q⁻²) / (2 (q² + 1 + q⁻²))`. Unconditional
 algebra; the geometric reading (hyperbolic tetrahedron of edge `2 ln q`) is not assumed. -/
-theorem tetra_dihedral_qform (q : R) (hq : q ≠ 0) (h3 : q ^ 2 + 1 + (q ^ 2)⁻¹ ≠ 0) :
-    ((q ^ 2 + (q ^ 2)⁻¹) / 2) / (2 * ((q ^ 2 + (q ^ 2)⁻¹) / 2) + 1)
-      = (q ^ 2 + (q ^ 2)⁻¹) / (2 * (q ^ 2 + 1 + (q ^ 2)⁻¹)) := by
-  by_cases h2 : (2 : R) = 0
-  · simp [h2]
-  · have e : (2 : R) * ((q ^ 2 + (q ^ 2)⁻¹) / 2) + 1 = q ^ 2 + 1 + (q ^ 2)⁻¹ := by
-      rw [mul_div_cancel₀ _ h2]; ring
-    rw [e, div_div]
+theorem tetra_dihedral_qform (q : R) :
+    ((q ^ 2 + inv (q ^ 2)) * inv 2) * inv (2 * ((q ^ 2 + inv (q ^ 2)) * inv 2) + 1)
+      = (q ^ 2 + inv (q ^ 2)) * inv (2 * (q ^ 2 + 1 + inv (q ^ 2))) := by
+  by_cases h2 : IsUnit (2 : R)
+  · have e : (2 : R) * ((q ^ 2 + inv (q ^ 2)) * inv 2) + 1 = q ^ 2 + 1 + inv (q ^ 2) := by
+      linear_combination (q ^ 2 + inv (q ^ 2)) * Ring.mul_inverse_cancel _ h2
+    rw [e, Ring.mul_inverse_rev]
+    ring
+  · rw [Ring.mul_inverse_rev 2, Ring.inverse_non_unit _ h2]
+    ring
 
-/-- At `q = 1` the dihedral cosine is `1/3` (flat regular tetrahedron), in characteristic ≠ 2, 3. -/
-theorem tetra_dihedral_at_one (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
-    ((1 : R) ^ 2 + ((1 : R) ^ 2)⁻¹) / (2 * ((1 : R) ^ 2 + 1 + ((1 : R) ^ 2)⁻¹)) = 1 / 3 := by
-  norm_num
-  rw [show (6 : R) = 2 * 3 by norm_num, ← div_div, div_self h2, one_div]
+/-- At `q = 1`, the tetra-dihedral form is `1/3` (`2` a unit). -/
+theorem tetra_dihedral_at_one (h2 : IsUnit (2 : R)) :
+    ((1 : R) ^ 2 + inv ((1 : R) ^ 2)) * inv (2 * ((1 : R) ^ 2 + 1 + inv ((1 : R) ^ 2))) =
+      inv 3 := by
+  simp only [one_pow, Ring.inverse_one]
+  rw [show (1 : R) + 1 + 1 = 3 by norm_num, Ring.mul_inverse_rev]
+  have e2 := Ring.mul_inverse_cancel _ h2
+  linear_combination (inv (3 : R)) * e2
 
 /-- **Conjecture (no instance).** The Coulomb cell coefficient is the eigenvalue of the pion
 letter `σ²` on the symmetric channel of a Hecke module. -/
-class CellPionEigenvalue (R : Type*) [Field R] where
+class CellPionEigenvalue (R : Type*) [CommRing R] where
   /-- the aether parameter -/
   q : R
-  q_ne : q ≠ 0
+  q_ne : IsUnit q
   /-- the Hecke module carrying the pion letter -/
   M : Type*
   [acg : AddCommGroup M]
   [mod : Module R M]
+  /-- `M` is torsion-free over `R` (automatic over a field). -/
+  [nzsd : NoZeroSMulDivisors R M]
   /-- the Hecke letter `σ` -/
   s : M →ₗ[R] M
   /-- Hecke relation `σ² = (q − q⁻¹) σ + 1` -/
-  hecke : ∀ x, s (s x) = (q - q⁻¹) • s x + x
+  hecke : ∀ x, s (s x) = (q - Ring.inverse q) • s x + x
   /-- a nonzero vector of the symmetric channel -/
   v : M
   v_ne : v ≠ 0
@@ -85,7 +95,7 @@ class CellPionEigenvalue (R : Type*) [Field R] where
   /-- conjectured identification: `σ² v = c • v` -/
   cell_eigen : s (s v) = c • v
 
-attribute [instance] CellPionEigenvalue.acg CellPionEigenvalue.mod
+attribute [instance] CellPionEigenvalue.acg CellPionEigenvalue.mod CellPionEigenvalue.nzsd
 
 /-- Under the conjecture, `c = q²` (derived from the eigenvector, using `v ≠ 0`). -/
 theorem c_eq_sq [h : CellPionEigenvalue R] : h.c = h.q ^ 2 := by
@@ -104,9 +114,7 @@ theorem agrees_with_fibre_steps [h : CellPionEigenvalue R] :
 /-- The Hecke relation is consistent with the symmetric channel: it forces `q² = h q + 1`
 with `h = q − q⁻¹`, i.e. holds identically. -/
 theorem hecke_on_sym [h : CellPionEigenvalue R] :
-    h.q ^ 2 = (h.q - h.q⁻¹) * h.q + 1 := by
-  have := h.q_ne
-  field_simp
-  ring
+    h.q ^ 2 = (h.q - inv h.q) * h.q + 1 := by
+  linear_combination Ring.mul_inverse_cancel _ h.q_ne
 
 end QOU.Nuclear.CoulombCellPionEigenvalue

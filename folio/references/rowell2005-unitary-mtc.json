@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rowell2005-unitary-mtc",
+  "type": "article",
+  "title": "From quantum groups to unitary modular tensor categories",
+  "author": [
+    {
+      "family": "Rowell",
+      "given": "Eric C."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "container-title": "Contemporary Mathematics",
+  "URL": "https://arxiv.org/abs/math/0503226",
+  "note": "Referenced source (text withheld, fair use): library/rowell2005-unitary-mtc/. Uploaded copy: 0503226v3.pdf."
+}

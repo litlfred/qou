@@ -38,7 +38,8 @@ class HeatKernelLeadingCoeff (a₀ : ℝ) : Prop where
 /-- Conditional on Φ (`GermPeriodShare`) and Clause A, `μ₁ = 1/(8π)`. -/
 theorem perLoop_eq_inv_eight_pi (μ₁ a₀ : ℝ) [GermPeriodShare μ₁ a₀]
     [ha : HeatKernelLeadingCoeff a₀] : μ₁ = 1 / (8 * Real.pi) := by
-  rw [perLoop_eq_half_heatKernel μ₁ a₀, ha.eq]
+  rw [perLoop_eq_half_heatKernel μ₁ a₀ (isUnit_iff_ne_zero.mpr two_ne_zero),
+    Ring.inverse_eq_inv', ha.eq]
   have : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp; ring
 

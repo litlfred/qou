@@ -10,6 +10,9 @@ Visualises what the 3 probes (Wenzl / Jones / per-block) found:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import math
 from pathlib import Path
@@ -28,7 +31,7 @@ def delta_n(n):
 PHI = delta_n(1)
 DELTA_SILVER = delta_n(2)
 DELTA_BRONZE = delta_n(3)
-Q0 = 1.1099785955541805
+Q0 = _NI.Q0_MUON_PIN_CODATA2018
 
 
 def linspace(a, b, k):

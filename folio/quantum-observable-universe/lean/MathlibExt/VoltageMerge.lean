@@ -34,7 +34,7 @@ set_option autoImplicit false
 
 namespace VoltageGraph
 
-open Equiv Function QOU.RiemannSurface.VoltageLift QOU.RiemannSurface.CombinatorialMapQuotient
+open Equiv Function VoltageLift CombinatorialMapQuotient
 
 /-! ## 1. Periods -/
 

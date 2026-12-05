@@ -90,6 +90,7 @@ theorem hasDerivAt_tauE (q : ℝ) : HasDerivAt tauE (dTauE q) q := by
   have hd : (q ^ 2 + 1) ^ 2 ≠ 0 := by positivity
   have := hnum.div hden hd
   unfold tauE dTauE
+  simp only [Ring.inverse_eq_inv]
   convert this using 1
   field_simp
 

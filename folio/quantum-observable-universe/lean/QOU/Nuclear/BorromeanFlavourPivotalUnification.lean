@@ -34,7 +34,7 @@ Historical credits:
 namespace QOU.QBeta.BorromeanFlavourPivotalUnification
 
 open Matrix
-open QOU.MathlibInfra.SL2ChebyshevTrace
+open _root_.SL2ChebyshevTrace
 
 /-! ## 1. Temperley–Lieb / Hecke `(2, 1)` `2 × 2` Representation and Braid Relations -/
 
