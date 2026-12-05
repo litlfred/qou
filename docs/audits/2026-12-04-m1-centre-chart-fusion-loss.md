@@ -206,6 +206,20 @@ sign on the common-strand comparison.
 centre x(split) 0.2338, x(+coupler) 0.2755, so u₄ = −0.0372 (herm −0.00036). It anti-binds in both charts. So the
 three-body Borromean letter binds and this four-body letter does not, at the colours reached.
 
+**⁴He by the block route, any number of cables** (`computations/probes/mtower/m1_brunnian_block4_probe.py`, left-comb
+basis ((c₀c₁)_{e₁}c₂)_{e₂}…; output `m1_brunnian_block4_probe.4He.K7.out.txt`). It reproduces the direct k = 1 value
+exactly (and the ³H rows). u₄ (cumulative, dimensionless) for B4-Com: −0.0372 (k = 1), −0.1153 (k = 2), −0.0917 (k = 3).
+At k = 3 the level increment turned positive (x(split) 0.303 > x(+coupler) 0.250), so the sign of the limit is not settled
+yet. The tail past k = 3 is bounded by f(1)Σ_{k>3}τ_k = 0.66, which does not decide it. k = 3 took 4 min; k = 4 is running.
+
+**Search for a derived weight of the Brunnian channel (§4 open datum).** Corpus grep (folio, skills, qou-mass, Library) for
+Borromean / Brunnian / L6a4 with weight, amplitude, coefficient. Result: no inter-nucleon Brunnian weight is derived on file.
+The nearest items are intra-nucleon: the Borromean observable's normaliser F_Bor = |tr_M(β_Bor)|/y_(3)(q) and
+c_sign = [3]_q! q⁻³ (`f-bor-borromean-observable`, `proton-normaliser-kl-coordinate`, the latter a conjecture), and the
+census assignment L6a4 ↦ ³He (`binding-knots-visual-inventory-table2-data`), which names the link but gives no amplitude.
+So the weight stays open. A candidate must come from the algebra (block weight, Markov state, Plancherel) and be stated
+before any comparison with AME. If several appear, they go on a card for Carl.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
