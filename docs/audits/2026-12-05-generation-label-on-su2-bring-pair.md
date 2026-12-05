@@ -203,3 +203,39 @@ select an L. The plain S3 on three points (the natural image of a B₃ word) fix
 electron word through `B₃ → S₃ ⊂ S₅` cannot select one in that embedding; the twisted
 `(S₃×S₂)∩A₅` does fix 8. So the only structures that can pick an L are A4, `S3tw`, C6 or smaller
 cyclic groups, and the corpus has no argument that selects one of them. Open; nothing is forced.
+
+## Addendum 6: does the Bring generation-split block select A4, S3tw or C6? (preregistered, run)
+
+The block `BringGenerationSplitAndCKMTexture` works with `S₄`, `S₃` and `S₃×S₂` (generation
+projector `projGen3` is `S₄`-equivariant; `3 → 2 ⊕ 1` under `S₃`), not with their `A₅`-parts `A4`,
+`S3tw`. Because the Kummer cover for `L` and `−L = 2L` is the same cover, the relevant stabiliser is
+"fixes the class up to sign". `pic3_up_to_sign.py` (exact, mod 3) on `M = D ⊕ D`:
+
+| subgroup | order | classes fixed up to sign | classes fixed exactly |
+|---|---|---|---|
+| A4 | 12 | 8 | 8 |
+| **S4** | 24 | **8** | 0 |
+| S3tw | 6 | 16 | 8 |
+| S3×S2 | 12 | 16 | 0 |
+| C6 | 6 | 16 | 8 |
+| plain S3 on {0,1,2} | 6 | 80 | 0 |
+| C3 | 3 | 80 | 80 |
+| C5, F20 | | 0 | 0 |
+
+Preregistered prediction: S4 gives the 8 A4-classes up to sign (**confirmed**); S3×S2 gives the 8
+S3tw-classes up to sign (**refuted, it gives 16**: S3×S2 acts by `−1` on 8 further classes).
+
+**Reading.** The block's own symmetry `S₄` fixes no class exactly but fixes exactly the 8 A4-classes
+up to sign. So *if* the Kummer class is required to respect the block's generation `S₄` up to sign,
+`L` lies in the A4-stabilised set, and the generation triplet `3` of `S₄` restricts to the
+irreducible `3` of `A4`, which is the V4-characters-permuted-by-Z3 triple of Addendum 2. That is a
+consistent combination, **not a selection**: the block does not state that `L` is `S₄`-invariant up
+to sign; it carries the Kummer input as the zero-instance class
+`BringKummerGenerationClosureHypothesis`. Requiring it is a premise. It also leaves the 40 classes
+in 4 S5-orbits (Addendum 4) and does not fix a first member of the cycle. The electron-word group
+(plain S3) selects only the 80 `C3`-classes, which is weaker.
+
+**Verdict.** The block selects none of A4, S3tw, C6 by itself. It supplies a natural premise
+(`S₄`-invariance of `±L`) which, if adopted, singles out the A4 classes. Whether to adopt it is a
+Reading and not derived. Closed here; the open items are the premise itself and the non-canonical
+starting point of the Z3 cycle.
