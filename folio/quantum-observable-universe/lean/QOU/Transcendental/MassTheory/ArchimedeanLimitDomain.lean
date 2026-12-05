@@ -20,6 +20,8 @@ real part, `Re Li₂(x)`, not at the `tsum`; that needs the complex dilogarithm
 is used.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
+
+Archimedean step: T2 `not_archimedeanLimit_of_lt_neg_one`
 -/
 
 namespace QOU.Archimedean

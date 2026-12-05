@@ -8,6 +8,8 @@ import QOU.Transcendental.MassTheory.BondRecurrenceReal
 Transcendental `Real.logb` / `Real.sqrt` threshold layer behind `QOU/Transcendental/`; the
 rational, `logb`-free, `sqrt`-free ordered-field threshold `ratPairThreshold` lives in
 `QOU/MassTheory/PairOddBound.lean`.
+
+Archimedean step: T2 `pair42_odd_fail_explicit`
 -/
 
 namespace QOU.Mass.PairOddBound

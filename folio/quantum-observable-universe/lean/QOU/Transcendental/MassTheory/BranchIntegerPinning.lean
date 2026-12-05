@@ -101,6 +101,8 @@ against the hypothesis the mathematics actually supplies.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `eq_zero_of_continuousOn_of_exp_eq_one`
 -/
 
 namespace QOU.Archimedean
