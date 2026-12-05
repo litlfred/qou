@@ -34,9 +34,10 @@ ROOT = Path(__file__).resolve().parents[2]
 for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 
-from mpmath import mp, mpf, findroot, fabs, nstr  # noqa: E402
+from mpmath import mp, mpf, findroot, fabs, nstr  # noqa: E402  # measured-inverse: import of the solver used for the measured-ratio inversions below
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 90  # producer import resets to its compute dps (70)
+set_compute_dps(90)  # producer import resets to its compute dps (70)
 
 from qou_substrate import constants as C  # noqa: E402
 import per_observable_100x_status as P  # noqa: E402
@@ -62,11 +63,11 @@ def pin_rhs(q, a=2, k=-3, c=12):
 
 
 def solve(a=2, k=-3, c=12, guess="1.11"):
-    return findroot(lambda q: pin_rhs(q, a, k, c) - MP_ME, mpf(guess))
+    return findroot(lambda q: pin_rhs(q, a, k, c) - MP_ME, mpf(guess))  # measured-inverse: pin q from the measured proton ratio (sensitivity diagnostic)
 
 
 def q_muon():
-    return findroot(lambda q: VOL / (1 - 1 / q) ** 2 - mpf(C.MASS_RATIO_MU_E_STR), mpf("1.11"))
+    return findroot(lambda q: VOL / (1 - 1 / q) ** 2 - mpf(C.MASS_RATIO_MU_E_STR), mpf("1.11"))  # measured-inverse: pin q from the measured muon ratio (sensitivity diagnostic)
 
 
 def eps_flavour(q):
@@ -105,7 +106,7 @@ def main():
     qm = q_muon()
     cases.append(("A5 muon pin (CAL-2 alone)", qm, ME * pin_rhs(qm)))
     obs = ["m_p", "m_mu", "Q_beta", "m_n", "Delta_pn", "alpha_em_inv", "m_K/m_pi"]
-    print("q0 pin structure sensitivity (mp.dps = %d)\n" % mp.dps)
+    print("q0 pin structure sensitivity (working dps = %d)\n" % mp.dps)
     for name, q, mpp in cases:
         assert q > 1, f"{name}: root left the q > 1 regime"
         r = rows_at(q, mpp)

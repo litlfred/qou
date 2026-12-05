@@ -79,3 +79,15 @@ generation coupling. Neither is derived; both are choices.
 - `computations/probes/ms_over_mhat/PREREGISTRATION.md`, `ms_over_mhat_probe.py`, `.out.txt`
   (mpmath 70 dps, no floats, no measured input in any candidate).
 - No Lean in this PR: §1 is a direct reading of the factorised definition, and §2 is numeric.
+
+## Addendum: the V_us Cayley weight as a second number (cross-thread, PR 11986)
+
+Not pre-registered as a candidate; recorded as a comparison between two corpus numbers, nothing searched.
+
+- `1/|V_us|²` from the Cayley weight (`conj:weak-axial-cabibbo-cayley`) is `24.1300446` at the proton q₀. Read through Gatto–Sartori–Tonin (`sin²θ = m_d/m_s`) it is `m_s/m_d`.
+- P3 (`2[3]_q[4]_q − 1`) is `24.0173317`. The two differ by **0.469 %**. With `tan²θ = m_d/m_s` instead, the Cayley value is 23.130 (−3.69 % from P3).
+- **No algebraic identity**: `1/|V_us|² = 1 + [2]²/(4h²)` and `2[3][4] − 1` are different functions of q (they would differ by a q-dependent amount; the 0.47 % is not zero at any identity-forced point).
+- **Not independent evidence.** The K/π row `[3][4]` was scan-selected (red-team 2026-08-22), so agreement of a Selected number with a Cayley number is a coincidence check, not a derivation.
+- **Different quantities.** P3 is `m_s/m̂` (isospin limit, GMOR); GST needs `m_s/m_d`. They coincide only if `m_u = m_d`, which the framework has not derived. In nature `m_s/m_d ≈ 20` and `m_s/m̂ ≈ 24–27`, so a framework in which both are 24.1 cannot match both measured values.
+
+**Sharper target for `qou-mk34`:** any derived `m_s/m̂` must also say what `m_u/m_d` is, because V_us fixes `m_s/m_d` and K/π fixes `m_s/m̂`; the two differ by `m̂/m_d = (1 + m_u/m_d)/2`. P3 and the Cayley weight agree to 0.47 % only if that factor is 1.0047, i.e. `m_u/m_d ≈ 1.009`.

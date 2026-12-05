@@ -222,7 +222,8 @@ def closed_form_ghost(nmax, dps=60):
     the exact ghost series; the rungs themselves are exact rationals either way.
     """
     import mpmath as mp
-    mp.mp.dps = dps
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(dps)
     den_roots = [mp.mpf(1)] * 5 + [mp.mpf(-1)] + [mp.mpc(1, 1) / 2] * 3 + [mp.mpc(1, -1) / 2] * 3
     num_roots = [1 / (1 - mp.exp(1j * mp.pi * (2 * j + 1) / 4)) for j in range(4)]
     qs_all = []

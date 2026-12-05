@@ -104,6 +104,26 @@ def main():
                    len({e.subs({a: Rational(2), b: Rational(3)}) for e in ev}) == 4)
     allok &= check("a=b: the two mixed channels (S,A),(A,S) coincide at eigenvalue -1",
                    len({e.subs({a: Rational(2), b: Rational(2)}) for e in ev}) == 3)
+
+    # Annular (type-B) relation: can a diagonal colour operator X=diag(Q1,Q2,Q3) on W satisfy
+    # X1 sigma X1 sigma = sigma X1 sigma X1 with the corpus braiding?  (symbolic q)
+    from sympy import factor, solve, symbols as _sy
+    qs = _sy("q", positive=True)
+    Rs = R_matrix(qs)
+    Qs = _sy("Q1:4")
+    X1 = kp(Matrix.diag(*Qs), eye(3))
+    E = X1 * Rs * X1 * Rs - Rs * X1 * Rs * X1
+    eqs = sorted({str(factor(e)) for e in E if e != 0})
+    print("annular relation residuals:", eqs)
+    from sympy import sympify
+    sols = solve([sympify(e) for e in eqs], Qs, dict=True)
+    print("solutions:", sols)
+    invertible = [t for t in sols if all(t.get(Q, Q) != 0 for Q in Qs)]
+    allok &= check("every invertible diagonal solution has Q1=Q2=Q3 (scalar): annular X cannot split colours on W",
+                   all(len({t.get(Q, Q) for Q in Qs}) == 1 for t in invertible) and len(invertible) >= 1)
+    allok &= check("non-invertible solutions exist only with zero eigenvalues (projector-type, not group elements)",
+                   all(any(t.get(Q, Q) == 0 for Q in Qs) for t in sols if t not in invertible))
+
     print("ALL PASS" if allok else "SOME FAIL")
     return 0 if allok else 1
 

@@ -31,11 +31,12 @@ import shell_energy_scale_probe as S  # noqa: E402
 import frdm_refit_probe as R  # noqa: E402
 import oes_level_spacing_probe as O  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from sympy import Rational  # noqa: E402
 from sympy.physics.wigner import clebsch_gordan, gaunt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)
 BETAS = (-0.30, -0.20, -0.10, 0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45)
 MARGIN_MEV = 40.0
 GAMMA_REL = 1.2

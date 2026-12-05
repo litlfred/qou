@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "computations"))
 sys.path.insert(0, os.path.join(ROOT, "computations", "probes", "beta_conversion_strong_split"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf, sqrt, cbrt, matrix, lu_solve, nstr  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json  # noqa: E402
@@ -25,7 +26,7 @@ import mass_table_comprehensive as mtc  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from beta_conversion_strong_split_probe import pieces, ols, median  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 MAGIC = (2, 8, 20, 28, 50, 82, 126)
 
 

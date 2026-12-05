@@ -8,11 +8,12 @@ from functools import lru_cache
 from pathlib import Path
 
 import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1]), str(HERE.parents[2] / "qou-mass/src/qou_mass/_internal")]
-mm.mp.dps = 50
+set_compute_dps(50)
 from q_parameter import Q_MP  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 

@@ -21,9 +21,10 @@ import kruppa_radius_probe as K  # noqa: E402
 import shell_energy_scale_probe as S  # noqa: E402
 import frdm_refit_probe as R  # noqa: E402
 from mpmath import mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 30
+set_compute_dps(30)
 MAGIC_N = (20, 28, 50, 82, 126)
 
 

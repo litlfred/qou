@@ -1,14 +1,12 @@
-import sympy as sp, pickle, mpmath as mp, random
-q=sp.symbols('q'); V=sp.symbols('f0 f1 f01 p0 p1 p01')
-eqs=pickle.load(open('/tmp/g/eqs.pkl','rb')); mp.mp.dps=30
-for qq in [sp.Integer(2),sp.Rational(111,100)]:
-    F=sp.lambdify(V,[e.subs(q,qq) for e in eqs],'mpmath')
-    sols=[];random.seed(3)
-    for t in range(250):
-        x0=[mp.mpc(random.uniform(-4,4),random.uniform(-4,4))*(1 if qq==2 else 0.2) for _ in range(6)]
-        try: s=mp.findroot(lambda *z:F(*z),x0,tol=1e-20,maxsteps=60)
-        except Exception: continue
-        s=[mp.chop(v,1e-12) for v in s]
-        if not any(all(abs(x-y)<1e-8 for x,y in zip(s,u)) for u in sols): sols.append(s)
-    n=sum(1 for s in sols if max(abs(v) for v in F(*(s[3:]+s[:3])))<1e-12)
-    print(qq,len(sols),'closed under exchange:',n,flush=True)
+# Exchange-symmetry test of the two-photon system gamma(phi)gamma(psi)=V^3 in H3(q): is the solution set
+# closed under (phi <-> psi)? Exact route: all solutions at each rational q from the lex Groebner basis
+# (FGLM), roots exact (CRootOf); the swapped point is tested against the equations EXACTLY (numerators
+# reduced modulo the minimal polynomial of the root). See two_photon_exact.py. Replaces the random-start
+# Newton search (retired to fsh-guts).
+import sympy as sp
+import two_photon_exact as T
+
+for qq in [sp.Integer(2), sp.Rational(111, 100)]:
+    S = T.ExactSolutions(qq)
+    n = sum(1 for sol in S.sols if S.residuals_vanish(sol, sol[2][3:] + sol[2][:3]))
+    print(qq, len(S.sols), 'closed under exchange:', n, flush=True)
