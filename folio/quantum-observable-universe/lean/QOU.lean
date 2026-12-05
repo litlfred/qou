@@ -63,6 +63,9 @@ import QOU.Core.ImQAnchorCarrier
 import QOU.Core.BondCutSymmetryFibreTowerBound
 import QOU.Core.LadderConventionLocalisation
 import QOU.Core.FiveTwoArgSector
+import QOU.Core.QTetFccDeficitClosedForm
+import QOU.Core.SpectatorEnergyMap
+import QOU.Core.FiveTwoLevelSevenBridge
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
