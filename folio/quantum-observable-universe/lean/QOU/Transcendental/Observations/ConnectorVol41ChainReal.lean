@@ -24,9 +24,9 @@ theorem m004GluingData_exp_eq_m004Exp : m004GluingData.exp = m004Exp := rfl
 
 /-- `6 Λ(π/3) = 2·Cl₂(π/3)`. -/
 theorem six_Lob_pi_div_three :
-    6 * QOU.Archimedean.Lob (Real.pi / 3) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  have h := QOU.Archimedean.three_Lob_pi_div_three
-  unfold QOU.Archimedean.Lob
+    6 * BlochWignerLobachevsky.Lob (Real.pi / 3) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
+  have h := BlochWignerLobachevsky.three_Lob_pi_div_three
+  unfold BlochWignerLobachevsky.Lob
   linarith
 
 /-- The regular structure maximises the Casson–Rivin functional on the `m004` slice
@@ -47,7 +47,7 @@ theorem m004_max_value {θ : Fin 2 → Fin 3 → ℝ}
     (hmax : ∀ θ' ∈ posTriangulationAngles 2 ∩
       (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ)),
         cassonRivinVolume θ' ≤ cassonRivinVolume θ) :
-    θ = m004RegAngles ∧ cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+    θ = m004RegAngles ∧ cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   have hreg : θ = m004RegAngles := by
     by_contra hne
     have hlt := m004_regular_strict_global_maximizer hθ hne
@@ -99,14 +99,14 @@ theorem bundle_eq_of_isConj {A B : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj A
 
 /-- `vol (bundle RL) = 2·Cl₂(π/3)`, from (C2) + (C3) + the proved `m004` maximum. -/
 theorem vol_bundle_RL :
-    C.vol (C.bundle RL) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+    C.vol (C.bundle RL) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [C.casson_rivin m004GluingData _ m004RegAngles C.triangulates_RL m004RegAngles_mem
     (fun θ' h => m004_reg_is_max h), cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
 
 /-- **The connecting braid `g = μ e⁻¹` has bundle volume `2·Cl₂(π/3) = Vol(4₁)`**,
 conditional on the cited (C1)-(C3). -/
 theorem vol_bundle_g :
-    C.vol (C.bundle (ρ g)) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+    C.vol (C.bundle (ρ g)) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [C.bundle_eq_of_isConj rho_g_isConj_RL, C.vol_bundle_RL]
 
 theorem vol_bundle_g_eq_VOL_4_1 :
@@ -114,12 +114,12 @@ theorem vol_bundle_g_eq_VOL_4_1 :
 
 /-- The same for `g⁻¹ = e μ⁻¹`. -/
 theorem vol_bundle_g_inv :
-    C.vol (C.bundle (ρ g⁻¹)) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+    C.vol (C.bundle (ρ g⁻¹)) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [C.bundle_eq_of_isConj rho_g_inv_isConj_RL, C.vol_bundle_RL]
 
 /-- The same for `e⁻¹ μ`. -/
 theorem vol_bundle_einv_mu :
-    C.vol (C.bundle (ρ (e⁻¹ * μ))) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
+    C.vol (C.bundle (ρ (e⁻¹ * μ))) = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
   rw [C.bundle_eq_of_isConj rho_einv_mu_isConj_RL, C.vol_bundle_RL]
 
 /-- The bundle of `g` is the figure-eight knot complement, under (C0)+(C1). -/
@@ -133,12 +133,12 @@ end PuncturedTorusBundleCitations
 theorem citations_nonempty : Nonempty (PuncturedTorusBundleCitations Unit) :=
   ⟨{ bundle := fun _ => ()
      fig8 := ()
-     vol := fun _ => 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
+     vol := fun _ => 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
      Triangulates := fun {n _} G _ => ∀ θ : Fin n → Fin 3 → ℝ,
         θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
         (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
           cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
+        cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
      bundle_conj := fun _ _ => rfl
      bundle_RL_fig8 := rfl
      triangulates_RL := fun _ hθ hmax => (m004_max_value hθ hmax).2
@@ -167,12 +167,12 @@ theorem citations_with_nonAnosov_nonempty :
     ∃ C : PuncturedTorusBundleCitations Bool, NonAnosovCitation C :=
   ⟨{ bundle := fun A => decide (2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)|)
      fig8 := true
-     vol := fun b => if b then 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) else 0
+     vol := fun b => if b then 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) else 0
      Triangulates := fun {n _} G m => m = true ∧ ∀ θ : Fin n → Fin 3 → ℝ,
         θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
         (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
           cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
+        cassonRivinVolume θ = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3)
      bundle_conj := fun A P => by simp only [trace_conj]
      bundle_RL_fig8 := decide_eq_true (by rw [trace_RL]; norm_num)
      triangulates_RL := ⟨decide_eq_true (by rw [trace_RL]; norm_num),

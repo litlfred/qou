@@ -3,6 +3,9 @@
 Diagnostic reading only (never wired). Same data as composite_qbeta_error_ablation_probe.py."""
 import json
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+
+set_compute_dps(50)  # same precision as composite_qbeta_error_ablation_probe.py; raised before any mpf is built
 
 
 M=lambda x: mp.mpf(str(x))

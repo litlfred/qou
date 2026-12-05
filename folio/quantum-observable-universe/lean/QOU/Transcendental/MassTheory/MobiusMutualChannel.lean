@@ -75,6 +75,7 @@ below weakens or sidesteps it.
 import QOU.MassTheory.MobiusEnergy
 import MathlibExt.CrossingModelPairLocality
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import QOU.Core.MobiusMutualChannelAlgebra
 
 namespace QOU
 
@@ -85,38 +86,6 @@ namespace LinkEmbedding
 variable {M : Type*} {n : ℕ}
 
 /-! ## §1  Uniform separation — the hypothesis the mutual channel actually needs -/
-
-/-- A link has **uniform separation `δ`** when distinct components stay at least
-    `δ` apart, uniformly in both parameters.
-
-    For a genuine link — finitely many disjoint *compact* components — this is
-    the distance between disjoint compacts and is automatic. It is carried here
-    as an explicit hypothesis because `LinkEmbedding.disjoint` supplies only
-    *pointwise* positivity, and `disjoint_not_imp_uniformSeparation` below
-    proves that the two are genuinely different. -/
-def HasUniformSeparation (L : LinkEmbedding M n) (δ : ℝ) : Prop :=
-  0 < δ ∧ ∀ i j, i ≠ j → ∀ s t, δ ≤ L.sep i s j t
-
-/-- **The mutual integrand is bounded on distinct components.**
-
-    This is the whole prune: `1/sep²` is bounded because `sep` is bounded
-    *below*, and `sep` is bounded below because the components are disjoint.
-    No diagonal, no singularity, no O'Hara theorem. -/
-theorem mutualIntegrand_le_of_uniformSeparation (L : LinkEmbedding M n)
-    {δ : ℝ} (hδ : HasUniformSeparation L δ) {i j : Fin n} (hij : i ≠ j)
-    (s t : ℝ) : L.mutualIntegrand i j s t ≤ 1 / δ ^ 2 := by
-  obtain ⟨hδpos, hsep⟩ := hδ
-  have hle : δ ≤ L.sep i s j t := hsep i j hij s t
-  have hpos : 0 < L.sep i s j t := lt_of_lt_of_le hδpos hle
-  have hsq : δ ^ 2 ≤ L.sep i s j t ^ 2 := by nlinarith
-  unfold mutualIntegrand
-  exact one_div_le_one_div_of_le (by positivity) hsq
-
-/-- The mutual integrand is non-negative on distinct components — the lower
-    half of the bound, recorded so `‖·‖` can be discharged below. -/
-theorem mutualIntegrand_nonneg_of_ne (L : LinkEmbedding M n) {i j : Fin n}
-    (hij : i ≠ j) (s t : ℝ) : 0 ≤ L.mutualIntegrand i j s t :=
-  le_of_lt (L.mutualIntegrand_pos_of_ne hij s t)
 
 end LinkEmbedding
 
@@ -134,31 +103,6 @@ the precise failure mode that produced four vacuous declarations in
 namespace MobiusMutualChannel
 
 variable {M : Type*}
-
-/-- A degenerate knot embedding: one point, all distances zero. Used only to
-    populate the components of the counterexample link, whose content is in its
-    `sep` field. -/
-def pointKnot (m : M) : KnotEmbedding M where
-  curve := fun _ => m
-  arcLengthDist := fun _ _ => 0
-  arcLength_symm := fun _ _ => rfl
-  arcLength_nonneg := fun _ _ => le_refl 0
-  ambientDist := fun _ _ => 0
-  ambient_symm := fun _ _ => rfl
-  ambient_nonneg := fun _ _ => le_refl 0
-  chord_le_arc := fun _ _ => le_refl 0
-
-/-- Separation that is **positive everywhere and has infimum zero**: it decays
-    as either parameter runs off to infinity. Symmetric by construction. -/
-noncomputable def decayingSep (s t : ℝ) : ℝ := 1 / (1 + |s| + |t|)
-
-theorem decayingSep_pos (s t : ℝ) : 0 < decayingSep s t := by
-  unfold decayingSep
-  have : 0 < 1 + |s| + |t| := by positivity
-  positivity
-
-theorem decayingSep_symm (s t : ℝ) : decayingSep s t = decayingSep t s := by
-  unfold decayingSep; ring_nf
 
 /-- The counterexample link: two components, disjoint everywhere, separation
     decaying to zero. -/
@@ -212,7 +156,6 @@ theorem disjoint_not_imp_uniformSeparation (m : M) :
   rw [hexp] at hbound
   linarith
 
-
 /-! ## 8. The realisable-triples restriction — §7's open sub-item, CLOSED
 
 §7 proved that Möbius invariance forces `f d = f 1 / d ^ 2`, and its docstring
@@ -250,20 +193,6 @@ condition for three points of `ℝ³` to realise them, but no points are
 constructed here. And it says nothing about the FHW crossing bound or the mutual
 channel's magnitude — it is purely about the kernel's functional form.
 -/
-
-/-- **Geometric realisability of a distance triple.** `(d, da, db)` are the
-    pairwise distances of three points of `ℝ³` — the chord `d` between the two
-    curve points, and their distances `da`, `db` to the inversion centre — iff
-    they are positive and satisfy the three triangle inequalities. -/
-def Realisable (d da db : ℝ) : Prop :=
-  0 < d ∧ 0 < da ∧ 0 < db ∧ d ≤ da + db ∧ da ≤ d + db ∧ db ≤ d + da
-
-/-- **Möbius invariance restricted to realisable triples** — the honest
-    hypothesis §7 wished it had. Strictly weaker than `MobiusInvariantKernel`,
-    which quantifies over all positive triples. -/
-def MobiusInvariantOnRealisable (f : ℝ → ℝ) : Prop :=
-  ∀ d da db : ℝ, Realisable d da db →
-    f (d / (da * db)) * (1 / da ^ 2) * (1 / db ^ 2) = f d
 
 /-- **The isosceles step.** With the inversion centre equidistant from both
     curve points (`da = db = t`), only `c ≤ 2t` binds, and invariance becomes a
@@ -433,42 +362,11 @@ namespace KnotEmbedding
 
 variable {M : Type*}
 
-/-- Reverse a component's parametrisation, `s ↦ 1 - s`. Every distance field is
-    precomposed; every law carries over because the substitution is an
-    involution of the parameter interval. -/
-def reverse (k : KnotEmbedding M) : KnotEmbedding M where
-  curve := fun s => k.curve (1 - s)
-  arcLengthDist := fun s t => k.arcLengthDist (1 - s) (1 - t)
-  arcLength_symm := fun s t => k.arcLength_symm (1 - s) (1 - t)
-  arcLength_nonneg := fun s t => k.arcLength_nonneg (1 - s) (1 - t)
-  ambientDist := fun s t => k.ambientDist (1 - s) (1 - t)
-  ambient_symm := fun s t => k.ambient_symm (1 - s) (1 - t)
-  ambient_nonneg := fun s t => k.ambient_nonneg (1 - s) (1 - t)
-  chord_le_arc := fun s t => k.chord_le_arc (1 - s) (1 - t)
-
 end KnotEmbedding
 
 namespace LinkEmbedding
 
 variable {M : Type*} {n : ℕ}
-
-/-- Reverse every component of a link simultaneously — the operation under
-    which an oriented invariant such as `μ̄₁₂₃` changes sign. -/
-def reverse (L : LinkEmbedding M n) : LinkEmbedding M n where
-  component := fun i => (L.component i).reverse
-  sep := fun i s j t => L.sep i (1 - s) j (1 - t)
-  sep_symm := fun i s j t => L.sep_symm i (1 - s) j (1 - t)
-  sep_nonneg := fun i s j t => L.sep_nonneg i (1 - s) j (1 - t)
-  disjoint := fun i j hij s t => L.disjoint i j hij (1 - s) (1 - t)
-  sep_self := fun i s t => L.sep_self i (1 - s) (1 - t)
-
-@[simp] theorem reverse_sep (L : LinkEmbedding M n) (i j : Fin n) (s t : ℝ) :
-    (L.reverse).sep i s j t = L.sep i (1 - s) j (1 - t) := rfl
-
-@[simp] theorem mutualIntegrand_reverse (L : LinkEmbedding M n) (i j : Fin n)
-    (s t : ℝ) :
-    (L.reverse).mutualIntegrand i j s t = L.mutualIntegrand i j (1 - s) (1 - t) :=
-  rfl
 
 /-- **The pair energy is blind to orientation reversal.**
 
@@ -491,12 +389,6 @@ Constraint 2 kills a functional that can *vanish*. The bound below is the
 positive half: with the components confined to a bounded region the pair energy
 is bounded strictly AWAY from zero, so there is no configuration in which it
 cancels. Both bounds are distances, so no signed quantity enters either. -/
-
-/-- A link is **confined to diameter `D`** when no two points on distinct
-    components are more than `D` apart — automatic for a link in a bounded
-    region, and carried explicitly for the same reason the lower gap is. -/
-def HasBoundedSeparation (L : LinkEmbedding M n) (D : ℝ) : Prop :=
-  0 < D ∧ ∀ i j, i ≠ j → ∀ s t, L.sep i s j t ≤ D
 
 /-- **The pair energy is bounded away from zero.**
 
@@ -718,16 +610,6 @@ introduces a free parameter.
 
 namespace MobiusMutualChannel
 
-/-- **Möbius invariance of a separation kernel, carried against arclength.**
-
-    `f` is the kernel as a function of separation; `d` is the chord between the
-    two points; `da`, `db` are their distances to the inversion centre. The
-    left-hand side is the transformed integrand: the kernel evaluated at the
-    transformed chord, times the two arclength Jacobians. -/
-def MobiusInvariantKernel (f : ℝ → ℝ) : Prop :=
-  ∀ d da db : ℝ, 0 < d → 0 < da → 0 < db →
-    f (d / (da * db)) * (1 / da ^ 2) * (1 / db ^ 2) = f d
-
 /-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
 
     No ansatz, no fitted exponent, no appeal to the measured numbers: the
@@ -786,24 +668,6 @@ theorem inverse_square_mobiusInvariant :
   have hda' : da ≠ 0 := ne_of_gt hda
   have hdb' : db ≠ 0 := ne_of_gt hdb
   field_simp
-
-/-- **§7c — the FLAT parameter measure is not Möbius invariant.**
-
-    Dropping the arclength Jacobians leaves the bare kernel, and it does *not*
-    survive an inversion. Witness: chord `1`, centre distances `2` and `1`, so
-    the transformed chord is `1/2` and the kernel reads `4` against the original
-    `1`.
-
-    This is the exact assumption §6 removed rather than documented, now shown to
-    be not merely unsupported but **false**: `ds dt` cannot be the measure the
-    Möbius channel is carried against. -/
-theorem flat_measure_not_mobiusInvariant :
-    ¬ (∀ d da db : ℝ, 0 < d → 0 < da → 0 < db →
-        (fun x : ℝ => 1 / x ^ 2) (d / (da * db))
-          = (fun x : ℝ => 1 / x ^ 2) d) := by
-  intro h
-  have := h 1 2 1 one_pos (by norm_num) one_pos
-  norm_num at this
 
 /-! ## 9. The LINK version of Theorem D — it EXISTS, it is ELEMENTARY,
        and it is VACUOUS exactly where this framework needs it
@@ -885,10 +749,6 @@ variable {M : Type*}
 
 /-! ### §9a  The determinant bound in ℝ³ — pure algebra -/
 
-/-- The scalar triple product `(a × b) · c`, in coordinates. -/
-def det3 (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) : ℝ :=
-  (a₂ * b₃ - a₃ * b₂) * c₁ + (a₃ * b₁ - a₁ * b₃) * c₂ + (a₁ * b₂ - a₂ * b₁) * c₃
-
 /-- The Euclidean norm on ℝ³, in coordinates. -/
 noncomputable def nrm3 (x₁ x₂ x₃ : ℝ) : ℝ := Real.sqrt (x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2)
 
@@ -897,42 +757,6 @@ theorem nrm3_nonneg (x₁ x₂ x₃ : ℝ) : 0 ≤ nrm3 x₁ x₂ x₃ := Real.s
 theorem nrm3_sq (x₁ x₂ x₃ : ℝ) :
     nrm3 x₁ x₂ x₃ ^ 2 = x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2 :=
   Real.sq_sqrt (by positivity)
-
-/-- **Lagrange's identity in ℝ³** — `‖a × b‖² = ‖a‖²‖b‖² − ⟪a,b⟫²`. A `ring`
-    identity; it is what makes the cross-product bound free. -/
-theorem lagrange3 (a₁ a₂ a₃ b₁ b₂ b₃ : ℝ) :
-    (a₂ * b₃ - a₃ * b₂) ^ 2 + (a₃ * b₁ - a₁ * b₃) ^ 2 + (a₁ * b₂ - a₂ * b₁) ^ 2
-      = (a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) * (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2)
-        - (a₁ * b₁ + a₂ * b₂ + a₃ * b₃) ^ 2 := by
-  ring
-
-/-- **Cauchy–Schwarz in ℝ³**, in coordinates. -/
-theorem cauchySchwarz3 (x₁ x₂ x₃ c₁ c₂ c₃ : ℝ) :
-    (x₁ * c₁ + x₂ * c₂ + x₃ * c₃) ^ 2
-      ≤ (x₁ ^ 2 + x₂ ^ 2 + x₃ ^ 2) * (c₁ ^ 2 + c₂ ^ 2 + c₃ ^ 2) := by
-  nlinarith [sq_nonneg (x₁ * c₂ - x₂ * c₁), sq_nonneg (x₁ * c₃ - x₃ * c₁),
-    sq_nonneg (x₂ * c₃ - x₃ * c₂)]
-
-/-- **`det3² ≤ ‖a‖²‖b‖²‖c‖²`** — Cauchy–Schwarz against `a × b`, then Lagrange
-    to drop the `⟪a,b⟫²` that only helps. -/
-theorem det3_sq_le (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) :
-    det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ ^ 2
-      ≤ (a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) * (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2)
-        * (c₁ ^ 2 + c₂ ^ 2 + c₃ ^ 2) := by
-  have hcs := cauchySchwarz3 (a₂ * b₃ - a₃ * b₂) (a₃ * b₁ - a₁ * b₃)
-    (a₁ * b₂ - a₂ * b₁) c₁ c₂ c₃
-  have hlag : (a₂ * b₃ - a₃ * b₂) ^ 2 + (a₃ * b₁ - a₁ * b₃) ^ 2
-      + (a₁ * b₂ - a₂ * b₁) ^ 2
-      ≤ (a₁ ^ 2 + a₂ ^ 2 + a₃ ^ 2) * (b₁ ^ 2 + b₂ ^ 2 + b₃ ^ 2) := by
-    nlinarith [lagrange3 a₁ a₂ a₃ b₁ b₂ b₃, sq_nonneg (a₁ * b₁ + a₂ * b₂ + a₃ * b₃)]
-  have hc : (0 : ℝ) ≤ c₁ ^ 2 + c₂ ^ 2 + c₃ ^ 2 := by positivity
-  have hstep := mul_le_mul_of_nonneg_right hlag hc
-  have hdet : det3 a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ ^ 2
-      = ((a₂ * b₃ - a₃ * b₂) * c₁ + (a₃ * b₁ - a₁ * b₃) * c₂
-          + (a₁ * b₂ - a₂ * b₁) * c₃) ^ 2 := by
-    unfold det3; ring
-  rw [hdet]
-  linarith
 
 /-- **`|det3| ≤ ‖a‖ ‖b‖ ‖c‖`.** -/
 theorem abs_det3_le (a₁ a₂ a₃ b₁ b₂ b₃ c₁ c₂ c₃ : ℝ) :
@@ -1074,17 +898,6 @@ theorem innerPairEnergy_separatedLink_small (m : M) {ε : ℝ} (hε : 0 < ε) (s
   have : (0:ℝ) < 1 / ε := by positivity
   linarith
 
-/-- **No positive constant lower-bounds a quantity that gets arbitrarily
-    small.** The abstract step; `no_positive_uniform_mutual_lower_bound`
-    instantiates it. -/
-theorem uniformLowerBound_nonpos {ι : Type*} {F : ℝ} {E : ι → ℝ}
-    (hlb : ∀ c, F ≤ E c) (hsmall : ∀ ε : ℝ, 0 < ε → ∃ c, E c ≤ ε) : F ≤ 0 := by
-  by_contra hpos
-  push_neg at hpos
-  obtain ⟨c, hc⟩ := hsmall (F / 2) (by linarith)
-  have := hlb c
-  linarith
-
 /-- **No positive constant lower-bounds the mutual pair energy.**
 
     So the Möbius mutual channel carries no universal positive floor, and in
@@ -1153,21 +966,6 @@ theorem four_pi_is_the_largest_constant {c : ℝ}
     (fun _ _ hfg => hfg ()) (fun _ => rfl) (by ring)
     (fun _ => by rw [abs_of_pos (by positivity : (0:ℝ) < 4 * Real.pi)])
   simpa using hw
-
-/-- **The `pointKnot` components of `separatedLink` do not weaken §9d** — a
-    note a reader is entitled to demand, proved rather than asserted.
-
-    `separatedLink` populates both components with `pointKnot`, a degenerate
-    embedding. That is irrelevant to the conclusion because `mutualIntegrand`,
-    and hence `innerPairEnergy`, reads **only** the `sep` field — this states
-    exactly that, so the component data provably cannot enter. It is the same
-    division of labour §2's `shrinkingLink` uses, where the content is in `sep`
-    and the components merely populate the structure. -/
-theorem mutualIntegrand_depends_only_on_sep {n : ℕ}
-    (L L' : LinkEmbedding M n) (hsep : L.sep = L'.sep) (i j : Fin n) (s t : ℝ) :
-    L.mutualIntegrand i j s t = L'.mutualIntegrand i j s t := by
-  unfold LinkEmbedding.mutualIntegrand
-  rw [hsep]
 
 end MobiusMutualChannel
 
@@ -1246,7 +1044,7 @@ end LinkEmbedding
 negative. This subsection turns it into a *localisation*, by composing with the
 corpus's own pair-locality theorem.
 
-`QOU.Mass.CrossingModelPairLocality.PairLocal` is the hypothesis that a pair's
+`CrossingModelPairLocality.PairLocal` is the hypothesis that a pair's
 mutual energy is the same measured in isolation, inside a triple, and inside the
 full assembly; `b3_eq_zero_of_pairLocal` shows it forces the connected 3-body
 cumulant to vanish identically, and AME2020 measures `b₃ = +1.4262225` MeV
@@ -1279,7 +1077,7 @@ weighted energy — see §9f on what `innerPairEnergy` does and does not model. 
 
 namespace MobiusMutualChannel
 
-open QOU.Mass.CrossingModelPairLocality
+open CrossingModelPairLocality
 
 variable {M : Type*}
 
@@ -1402,7 +1200,7 @@ theorem mobius_b3_congr_of_sep_eq
   have t1 := innerPairEnergy_congr_of_sep_eq (Ltriple k) (Ltriple' k) i j s (ht k i j)
   have t2 := innerPairEnergy_congr_of_sep_eq (Ltriple j) (Ltriple' j) i k s (ht j i k)
   have t3 := innerPairEnergy_congr_of_sep_eq (Ltriple i) (Ltriple' i) j k s (ht i j k)
-  simp only [QOU.Mass.PairwiseCumulantVanishing.BindingMap.b3,
+  simp only [PairwiseCumulantVanishing.BindingMap.b3,
     CrossingModel.toBindingMap, CrossingModel.tripleMutual, mobiusCrossingModel,
     e1, e2, e3, t1, t2, t3]
 

@@ -25,6 +25,11 @@ Until that derivation lands, the canonical-watcher classifies this
 script as `class-a-acknowledged` (single-isotope c_S placeholder
 fit; not a 4th-calibration violation).
 
+FITTED INPUT (owner ruling 2026-12-04, "Label as fitted; derive
+later"): c_S is fitted to the measured ⁴He B/A, so every B/A this
+script prints inherits it and is not a prediction. Derivation is
+tracked in bean qou-sdx13.
+
 ──────────────────────────────────────────────────────────────────
 
 Numerical evaluator for B/A from the spectral decomposition of the
@@ -293,7 +298,10 @@ def surface_b_over_a_mev(c_S: float, A: int) -> float:
 
 
 def fit_c_s_to_4he() -> float:
-    """Solve c_S so that the predicted B/A matches AME2020 for ⁴He."""
+    """Solve c_S so that the predicted B/A matches AME2020 for ⁴He.
+
+    FITTED INPUT (owner ruling 2026-12-04; bean qou-sdx13): this inverts
+    a measured value into a parameter. Not a derivation."""
     Z, N = 2, 2
     A = Z + N
     rec = spectral_b_over_a(Z, N)
@@ -303,7 +311,7 @@ def fit_c_s_to_4he() -> float:
     # Predicted = spec - surface(c_S) - coulomb  ⇒  surface = spec - coulomb - target
     surface_target = spec - coulomb - target
     ell2 = math.log(TWO_Q / 2.0)
-    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))
+    c_S = surface_target / (E_0_MEV * ell2 * A ** (-1.0 / 3.0))  # measured-inverse: c_S set so B/A(4He) equals AME2020 (bean qou-sdx13)
     return c_S
 
 
@@ -398,7 +406,8 @@ def main() -> int:
     print(f"q_0 = {Q0:.10f}")
     print(f"E_0 = {mpmath.nstr(E_0_MEV, 10)} MeV")
     print(f"w_sym = {W_SYM:.6e},  w_std = {W_STD:.6e},  w_alt = {W_ALT:.6e}")
-    print(f"fitted c_S = {mpmath.nstr(witness['fit']['fitted_c_S'], 7)}")
+    print(f"fitted c_S = {mpmath.nstr(witness['fit']['fitted_c_S'], 7)}"
+          "  [FITTED INPUT to 4He B/A; rows below inherit it, not predictions]")
     print()
     print(f"  {'nucleus':>8} {'A':>3} {'B/A_pred':>10} "
           f"{'B/A_AME':>10} {'Δ (MeV)':>10} {'Δ %':>8}")

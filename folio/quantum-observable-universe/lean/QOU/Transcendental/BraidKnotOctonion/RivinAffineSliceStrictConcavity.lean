@@ -243,7 +243,7 @@ theorem mem_tetAngleAffineSlice_direction_iff (v : Fin 3 → ℝ) :
 
 /-- Milnor–Lobachevsky volume `Λ(θ₀) + Λ(θ₁) + Λ(θ₂)` on `Fin 3 → ℝ`. -/
 noncomputable def idealSimplexVolume (θ : Fin 3 → ℝ) : ℝ :=
-  QOU.Archimedean.Lob (θ 0) + QOU.Archimedean.Lob (θ 1) + QOU.Archimedean.Lob (θ 2)
+  BlochWignerLobachevsky.Lob (θ 0) + BlochWignerLobachevsky.Lob (θ 1) + BlochWignerLobachevsky.Lob (θ 2)
 
 /-- Helper: a nonzero zero-sum vector in `Fin 3 → ℝ` cannot vanish in both coordinates `0` and `1`. -/
 theorem not_both_zero_of_sum_zero_ne_zero {v : Fin 3 → ℝ}
@@ -647,7 +647,7 @@ theorem m004_regular_strict_global_maximizer
   rwa [hzero] at hd
 
 theorem cassonRivinVolume_m004RegAngles :
-    cassonRivinVolume m004RegAngles = 6 * QOU.Archimedean.Lob (Real.pi / 3) := by
+    cassonRivinVolume m004RegAngles = 6 * BlochWignerLobachevsky.Lob (Real.pi / 3) := by
   simp [cassonRivinVolume, idealSimplexVolume, m004RegAngles]
   ring
 

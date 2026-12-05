@@ -275,7 +275,8 @@ theorem Node.hi_sub_lo {n : Node} (h : n.Good) : n.hi - n.lo = 1 / ((n.c : ℚ) 
   have hd : (0 : ℚ) < n.d := by exact_mod_cast h.2.2
   have := Node.det_q h
   unfold Node.hi Node.lo
-  field_simp
+  rw [div_sub_div _ _ hc.ne' hd.ne']
+  congr 1
   linarith
 
 theorem Node.lo_le_hi {n : Node} (h : n.Good) : n.lo ≤ n.hi := by

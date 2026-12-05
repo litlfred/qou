@@ -37,7 +37,7 @@ namespace QOU.Torsion.MultiplicativeIntegralCurvature
 
 open Filter Topology
 open YekutieliIntegration
-open QOU.Archimedean
+open QOU.Archimedean _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBranchPointSum _root_.DilogPartBIteratedLimit
 open QOU.Archimedean.NaStokesHolonomy
 open QOU.QPochhammer
 open scoped BigOperators

@@ -13,6 +13,7 @@ solution space, which is the content of `BlochSuslinRigidity`.
 open Complex
 
 namespace QOU.Archimedean.FiveTermProof
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 theorem continuousOn_blochD : ContinuousOn blochD {0, 1}ᶜ := fun z hz => by
   have h : z ≠ 0 ∧ z ≠ 1 := by simpa using hz
@@ -93,6 +94,7 @@ theorem blochD_I_pos : 0 < blochD I := by
 end QOU.Archimedean.FiveTermProof
 
 namespace QOU.Archimedean
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 /-- **Bloch–Suslin rigidity for `D`, proved.** -/
 instance blochSuslinRigidity_blochD : BlochSuslinRigidity FiveTermProof.blochD :=

@@ -48,7 +48,7 @@ import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 
 namespace QOU.Archimedean.BlochWignerPositive
 
-open Real QOU.Archimedean QOU.MathlibExt QOU.Knot.Rivin
+open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint QOU.MathlibExt QOU.Knot.Rivin
 
 /-- **The ideal-tetrahedron `Λ`-sum is strictly positive.**
 

@@ -26,7 +26,7 @@ boundary in `QOU.Transcendental.MathlibExt.H4VertexEnergyReal`.
 
 set_option autoImplicit false
 
-namespace QOU.QBeta.H4VertexEnergy
+namespace H4VertexEnergy
 
 open Matrix
 
@@ -304,4 +304,4 @@ theorem ratio_lt_sq (q : K) (hq : 1 < q) (hq2 : q ^ 2 ≤ 2) :
 
 end OrderedField
 
-end QOU.QBeta.H4VertexEnergy
+end H4VertexEnergy

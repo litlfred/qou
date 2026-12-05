@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 # Bounded meromorphic ⇒ entire (the state-integral / growth-bound route)
 
 A boundedness companion to brick (c)
-(`QOU.QBeta.RatioEntire.entire_toMeromorphicNFOn_div_of_same_order`) for the
+(`RatioEntire.entire_toMeromorphicNFOn_div_of_same_order`) for the
 Faddeev–Volkov uniqueness leg of the A_ω monodromy datum (`qou-2cvs` / route 2,
 bean `qou-aanp`).
 
@@ -36,7 +36,7 @@ Verified `lean`-direct against the Meromorphic cone (exit 0).
 
 open Filter Topology Bornology
 
-namespace QOU.QBeta.BoundedMeromorphicLiouville
+namespace BoundedMeromorphicLiouville
 
 /-- **Bounded ⇒ meromorphic order `≥ 0` everywhere.** If `‖f z‖ ≤ C` for all `z`,
 then `f` has no pole: a negative-order point would force `f → ∞`
@@ -84,4 +84,4 @@ theorem entire_toMeromorphicNFOn_of_bounded {f : ℂ → ℂ} {C : ℝ}
     Differentiable ℂ (toMeromorphicNFOn f Set.univ) :=
   entire_of_meromorphicNFOn_bounded (meromorphicNFOn_toMeromorphicNFOn f Set.univ) hbdd
 
-end QOU.QBeta.BoundedMeromorphicLiouville
+end BoundedMeromorphicLiouville

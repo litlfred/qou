@@ -1,0 +1,176 @@
+{
+ "schema": "qou-probe-witness",
+ "probe": "spectral_variety.py",
+ "bean": "qou-brng",
+ "q0Anchor": "proton",
+ "checks": [
+  {
+   "name": "V1a_nucleon_spectral_data_exact",
+   "pass": true,
+   "detail": "p3 = q^writhe, det p21 = (-1)^length, tr p21^k = P_k(c, d); words [(2, 2), (1, 5), (1, 5)]"
+  },
+  {
+   "name": "V1b_trace_formula_equals_full_GT_trace",
+   "pass": true,
+   "detail": "A = 3, k = 1..4, all lambda; max rel diff 1.02e-39"
+  },
+  {
+   "name": "V2_linear_relations_are_Weyl_character_jets_at_order_4",
+   "pass": true,
+   "detail": "rank M = A+1 and #relations = floor(A/2) = #(d/dx)^i chi at x = 0, A = 1..10"
+  },
+  {
+   "name": "V3_relations_A2_k2_groebner",
+   "pass": true,
+   "detail": "8 generators vanish on Phi; e_1..e_A = linear forms in T_.,1; lex elimination (6 eliminants) generates the same ideal"
+  },
+  {
+   "name": "V3_relations_A2_k4",
+   "pass": true,
+   "detail": "20 generators vanish on Phi; e_1..e_A = linear forms in T_.,1; kernel = generated ideal"
+  },
+  {
+   "name": "V3_relations_A3_k3",
+   "pass": true,
+   "detail": "16 generators vanish on Phi; e_1..e_A = linear forms in T_.,1; kernel = generated ideal"
+  },
+  {
+   "name": "V3_relations_A4_k3",
+   "pass": true,
+   "detail": "23 generators vanish on Phi; e_1..e_A = linear forms in T_.,1; kernel = generated ideal"
+  }
+ ],
+ "rank_table": [
+  {
+   "A": 1,
+   "lambdas": 2,
+   "rank": 2,
+   "linear_relations": 0
+  },
+  {
+   "A": 2,
+   "lambdas": 4,
+   "rank": 3,
+   "linear_relations": 1
+  },
+  {
+   "A": 3,
+   "lambdas": 5,
+   "rank": 4,
+   "linear_relations": 1
+  },
+  {
+   "A": 4,
+   "lambdas": 7,
+   "rank": 5,
+   "linear_relations": 2
+  },
+  {
+   "A": 5,
+   "lambdas": 8,
+   "rank": 6,
+   "linear_relations": 2
+  },
+  {
+   "A": 6,
+   "lambdas": 10,
+   "rank": 7,
+   "linear_relations": 3
+  },
+  {
+   "A": 7,
+   "lambdas": 11,
+   "rank": 8,
+   "linear_relations": 3
+  },
+  {
+   "A": 8,
+   "lambdas": 13,
+   "rank": 9,
+   "linear_relations": 4
+  },
+  {
+   "A": 9,
+   "lambdas": 14,
+   "rank": 10,
+   "linear_relations": 4
+  },
+  {
+   "A": 10,
+   "lambdas": 16,
+   "rank": 11,
+   "linear_relations": 5
+  }
+ ],
+ "linear_relations": {
+  "A2": [
+   "(-1)*T(6, 0) + (1)*T(5, 1) + (-1)*T(4, 2) + (1)*T(3, 3) = 0"
+  ],
+  "A3": [
+   "(5)*T(9, 0) + (-4)*T(8, 1) + (3)*T(7, 2) + (-2)*T(6, 3) + (1)*T(5, 4) = 0"
+  ],
+  "A4": [
+   "(1)*T(12, 0) + (-1)*T(11, 1) + (1)*T(10, 2) + (-1)*T(9, 3) + (1)*T(8, 4) + (-1)*T(7, 5) + (1)*T(6, 6) = 0",
+   "(-42)*T(12, 0) + (30)*T(11, 1) + (-20)*T(10, 2) + (12)*T(9, 3) + (-6)*T(8, 4) + (2)*T(7, 5) = 0"
+  ],
+  "A5": [
+   "(-8)*T(15, 0) + (7)*T(14, 1) + (-6)*T(13, 2) + (5)*T(12, 3) + (-4)*T(11, 4) + (3)*T(10, 5) + (-2)*T(9, 6) + (1)*T(8, 7) = 0",
+   "(504)*T(15, 0) + (-336)*T(14, 1) + (210)*T(13, 2) + (-120)*T(12, 3) + (60)*T(11, 4) + (-24)*T(10, 5) + (6)*T(9, 6) = 0"
+  ],
+  "A6": [
+   "(-1)*T(18, 0) + (1)*T(17, 1) + (-1)*T(16, 2) + (1)*T(15, 3) + (-1)*T(14, 4) + (1)*T(13, 5) + (-1)*T(12, 6) + (1)*T(11, 7) + (-1)*T(10, 8) + (1)*T(9, 9) = 0",
+   "(90)*T(18, 0) + (-72)*T(17, 1) + (56)*T(16, 2) + (-42)*T(15, 3) + (30)*T(14, 4) + (-20)*T(13, 5) + (12)*T(12, 6) + (-6)*T(11, 7) + (2)*T(10, 8) = 0",
+   "(-7920)*T(18, 0) + (5040)*T(17, 1) + (-3024)*T(16, 2) + (1680)*T(15, 3) + (-840)*T(14, 4) + (360)*T(13, 5) + (-120)*T(12, 6) + (24)*T(11, 7) = 0"
+  ]
+ },
+ "relations": [
+  {
+   "A": 2,
+   "kmax": 2,
+   "generators": 8,
+   "eliminants": 6,
+   "e_r_from_T1": [
+    "T_3_3_1/4 - T_4_2_1/4 + T_5_1_1/4 + 3*T_6_0_1/4",
+    "-T_3_3_1/2 + T_4_2_1/2 + T_5_1_1/2 - T_6_0_1/2",
+    "T_3_3_1/2 + T_4_2_1/2 - T_5_1_1/2 - T_6_0_1/2"
+   ]
+  },
+  {
+   "A": 2,
+   "kmax": 4,
+   "generators": 20,
+   "eliminants": null,
+   "e_r_from_T1": [
+    "T_3_3_1/4 - T_4_2_1/4 + T_5_1_1/4 + 3*T_6_0_1/4",
+    "-T_3_3_1/2 + T_4_2_1/2 + T_5_1_1/2 - T_6_0_1/2",
+    "T_3_3_1/2 + T_4_2_1/2 - T_5_1_1/2 - T_6_0_1/2"
+   ]
+  },
+  {
+   "A": 3,
+   "kmax": 3,
+   "generators": 16,
+   "eliminants": null,
+   "e_r_from_T1": [
+    "-T_5_4_1/11 + 2*T_6_3_1/11 - 3*T_7_2_1/11 + 4*T_8_1_1/11 + 6*T_9_0_1/11",
+    "14*T_5_4_1/55 - 28*T_6_3_1/55 + 42*T_7_2_1/55 - T_8_1_1/55 - 8*T_9_0_1/11",
+    "-16*T_5_4_1/55 + 32*T_6_3_1/55 + 7*T_7_2_1/55 - 46*T_8_1_1/55 - 5*T_9_0_1/11",
+    "26*T_5_4_1/55 + 3*T_6_3_1/55 - 32*T_7_2_1/55 + 6*T_8_1_1/55 + 4*T_9_0_1/11"
+   ]
+  },
+  {
+   "A": 4,
+   "kmax": 3,
+   "generators": 23,
+   "eliminants": null,
+   "e_r_from_T1": [
+    "-3*T_10_2_1/14 + 11*T_11_1_1/28 + 11*T_12_0_1/28 + T_6_6_1/7 - 3*T_7_5_1/28 + T_8_4_1/28 + T_9_3_1/14",
+    "75*T_10_2_1/91 - 83*T_11_1_1/182 - 11*T_12_0_1/14 - 40*T_6_6_1/91 + 57*T_7_5_1/182 - 11*T_8_4_1/182 - 29*T_9_3_1/91",
+    "-31*T_10_2_1/91 - 21*T_11_1_1/26 - 3*T_12_0_1/14 + 33*T_6_6_1/91 - 5*T_7_5_1/26 - 27*T_8_4_1/182 + 60*T_9_3_1/91",
+    "-75*T_10_2_1/91 + 61*T_11_1_1/91 + 5*T_12_0_1/7 - 12*T_6_6_1/91 - 9*T_7_5_1/91 + 51*T_8_4_1/91 - 23*T_9_3_1/91",
+    "4*T_10_2_1/13 + 25*T_11_1_1/182 - T_12_0_1/14 + 18*T_6_6_1/91 + 53*T_7_5_1/182 - 7*T_8_4_1/26 - 24*T_9_3_1/91"
+   ]
+  }
+ ],
+ "statement": "For nucleus words with fixed writhes and length parities, the two-row block traces T_{lambda,k} = tr_lambda(x^k) satisfy exactly floor(A/2) linear relations per k (Weyl character jets at the order-4 element of SU(2)) and are polynomials in e_1..e_A of the nucleon p21 traces; the spectral coordinates lie on an A-dimensional affine space (Spec of Q(q)[e_1..e_A]), embedded as the graph of Phi. Checked A = 2, 3, 4; Groebner elimination agrees at A = 2."
+}
