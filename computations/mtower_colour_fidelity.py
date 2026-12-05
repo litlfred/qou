@@ -71,6 +71,13 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 X = F2C.X
 K_DEFAULT = 20
+# Chart (owner 2026-12-04 ~18:08Z, msg cmsg_01CLiYvjTLE97k3bqmy2GDQMPBNzsyU2Q5qwcjxycrJeoC, "update this way,
+# especially if fixes compute"): the observable is the conjugation average of the word, E_Z(W) = (+)_J (t_J/d_J) 1,
+# the trace-preserving conditional expectation onto the centre (Lean QOU/MassTheory/CentreAveraging.lean), so
+# R^_k = [k+1]^n Sum_J [J+1] t_J^2/d_J / J_k(W)^2 is a braid-class invariant (closes N23) and needs only the channel
+# traces of W, not the doubled word W^+ W. The former chart (herm, fixed presentations) is the backup:
+# QOU_MTOWER_CHART=herm.
+CHART = os.environ.get("QOU_MTOWER_CHART", "centre")
 MEV_UNIT = "U1_me_over_f"       # the one place the scorecard's MeV unit is chosen (owner card 2026-12-04: N21 -> U-1)
 NUCLEI = (("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2), ("12C", 6, 6))
 AME_PATH = REPO / "computations" / "data" / "ame2020.json"
@@ -103,7 +110,10 @@ def _j_task(task):
     """Worker: one coloured trace J_k of one word; returns (cache key, mid, relative radius)."""
     key, k = task
     cw, n = _WORKER_WORDS[key]
-    a = E.J_hecke(cw, k, n, _WORKER_WORDS["__H__"])
+    if key.endswith(":Z"):   # centre chart: J_k(E_Z W^+ E_Z W) from the channel traces of W alone
+        _, a = E.centre_fidelity(cw, k, n, _WORKER_WORDS["__H__"])
+    else:
+        a = E.J_hecke(cw, k, n, _WORKER_WORDS["__H__"])
     return f"{key}|{k}", to_mp(a), rel_rad(a)
 
 
@@ -166,7 +176,10 @@ def main() -> int:
     for nm, w in pieces.items():
         n = X.strands(X.shift(w)[0])
         words[nm + ":W"] = (conv(w), n)
-        words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
+        if CHART == "herm":
+            words[nm + ":WdW"] = (conv(X.dag(w) + w), n)
+        else:
+            words[nm + ":Z"] = (conv(w), n)
     todo = [(key, k) for key in words for k in range(1, K + 1) if f"{key}|{k}" not in cache]
     todo.sort(key=lambda t: (-t[1], -words[t[0]][1], -len(words[t[0]][0])))   # largest first
     _WORKER_WORDS.clear()
@@ -200,11 +213,12 @@ def main() -> int:
     R, M, radmax = {}, {}, mp.mpf(0)
     for nm, w in pieces.items():
         n = X.strands(X.shift(w)[0])
-        cw, cdw = words[nm + ":W"][0], words[nm + ":WdW"][0]
+        nk = ":WdW" if CHART == "herm" else ":Z"
+        cw, cdw = words[nm + ":W"][0], words[nm + nk][0]
         rs, mk, tot = [], [], mp.mpf(0)
         for k in range(1, K + 1):
             a, ra = J_cached(nm + ":W", cw, k, n)
-            b, rb = J_cached(nm + ":WdW", cdw, k, n)
+            b, rb = J_cached(nm + nk, cdw, k, n)
             radmax = max(radmax, ra, rb)
             r = br(k + 1) ** n * b / a ** 2
             rs.append(r)
@@ -279,7 +293,7 @@ def main() -> int:
           .set_audit_only("docs/audits/2026-11-30-mtower-colour-fidelity-production.md")
           .set_description(
               "PROVISIONAL derived colour-fidelity mass tower (owner 2026-11-30): M_S(W) = Sum_k tau(P_k) (f(1/R^_k) - "
-              "f(1)), R^_k = [k+1]^n J_k(W^dag W)/J_k(W)^2, f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
+              "f(1)), R^_k = [k+1]^n J_k(E_Z(W)^dag E_Z(W))/J_k(W)^2 with E_Z the conjugation average onto the centre (owner 2026-12-04; CHART=" + CHART + "), f = -Li_2^q(-.), vacuum form S (owner 2026-12-01); B = M(free) - M(bound) over the "
               "gamma-gamma V^3 bond pieces, cells P and G; truncated at K with the Lean tail bound f(1) T(K) (F8). "
               "No fitting.")
           .add_parameter("K", K)
@@ -313,10 +327,12 @@ def main() -> int:
                            "cannot reproduce light-nuclear binding (Lean QOU.MassTheory.AmeBindingNotPairwise).",
               "lean": "QOU.MassTheory.AmeBindingNotPairwise (ame_b3_ne_zero, ame_not_isPairwise)"})
           .add_data("rulings_2026_11_30", {
-              "presentation_dependence": "The fidelity chart R^_k is presentation-dependent, not a braid-class "
-                                         "invariant: it is not conjugation-invariant at real q (F10l, PR #10551). "
-                                         "Every number here is for the fixed presentations listed in "
-                                         "fixed_presentations.",
+              "presentation_dependence": ("Centre chart (owner 2026-12-04, N23 retired as derived): E_Z(W) = (+)_J (t_J/d_J) 1_{M_J} "
+                                          "is the trace-preserving conditional expectation onto the centre, so R^_k is a "
+                                          "braid-class invariant (Lean QOU/MassTheory/CentreAveraging.lean, avg_conj)."
+                                          if CHART == "centre" else
+                                          "Backup herm chart: presentation-dependent, not conjugation-invariant at real q "
+                                          "(F10l, PR #10551); numbers are for the fixed presentations listed."),
               "stabilisation": "No Markov stabilisation (w sigma_n^(+-1)) occurs in the production pieces; the bond "
                                "pieces add one strand through the V(0)^3 word, which is not a stabilisation move, so "
                                "the universal stabilisation factor c(+-) of F10l does not apply.",
