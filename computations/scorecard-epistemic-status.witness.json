@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T10:43:35.061371+00:00",
-  "commitSha": "3fd6908bcb0794c440020cdd592f7d4da54a4c3f",
+  "computedAt": "2026-12-05T10:44:53.983431+00:00",
+  "commitSha": "62f1e743b7aba8de8b4bd8da8134347835730655",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4a3476016e4d",
-  "scriptCommitSha": "00ca1b96494ab46f503cc6e7add301a38a184a82",
+  "scriptHash": "b107fed511b1",
+  "scriptCommitSha": "62f1e743b7aba8de8b4bd8da8134347835730655",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -580,6 +580,22 @@
           }
         ]
       },
+      "mirror_coulomb_site_sum": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          }
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1012,7 +1028,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 35,
+      "Conditional": 36,
       "Unclassified": 6
     },
     "conditional_without_paper_conjecture": []

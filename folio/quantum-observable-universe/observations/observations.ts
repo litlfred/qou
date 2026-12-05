@@ -129,6 +129,7 @@ export default chapter({
         "pauli-ladder-fermi-spacing",
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
+        "site-packed-charge",
         "watson-fcc-thomson-blob-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
         "electroweak-vev-fixed-point",
