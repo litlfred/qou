@@ -21,8 +21,9 @@ action of `H_{n+1}(q)` on `(ℂ²)^{⊗(n+1)}`.
 
 ## The representations
 
-`kz_conj_jimbo_complex` gives, at each level `m`, one invertible `W_m` with
-`W_m · kzHeckeC(h) = ρ_m(h) · W_m` for every `h`. The level map `φ m` reads an element of
+`kz_conj_jimbo_complex` gives, at each level `m`, an invertible `W_m` with
+`W_m · kzHeckeC(h) = ρ_m(h) · W_m` for every `h` (`IsKohno`, `exists_isKohno`; the level maps take
+the family `W` as an input, so no choice enters a definition). The level map `φ m` reads an element of
 `H m` back in `G m` and conjugates by `W_m`, so it sends the generator `g j` to the rescaled
 KZ local monodromy along the half-turn `γ_j`.
 
@@ -81,18 +82,23 @@ variable (κ c : ℂ) (hκ : GenericParameter.NotRootOfUnity (qC κ))
 /-- `q = e^{2πiκ}` as a unit. -/
 noncomputable def qU : ℂˣ := Units.mk0 (qC κ) (qC_ne_zero κ)
 
-/-- The Kohno intertwiner at level `m`: `W · kzHeckeC(h) = ρ_m(h) · W`. -/
-noncomputable def W (m : ℕ) : (Mat m)ˣ :=
-  Classical.choose (kz_conj_jimbo_complex (m := m) c κ hκ)
+/-- A family of Kohno intertwiners: `W_m · kzHeckeC(h) = ρ_m(h) · W_m` at every level. -/
+def IsKohno (W : ∀ m : ℕ, (Mat m)ˣ) : Prop :=
+  ∀ m (h : Hecke ℂ (qC κ) (qC κ)⁻¹ m),
+    (W m : Mat m) * kzHeckeC m c κ h = jimboRep (qC κ) (qC_ne_zero κ) m h * (W m : Mat m)
 
-theorem kzHeckeC_eq (m : ℕ) (h : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
-    kzHeckeC m c κ h = conjHom (W κ c hκ m) (jimbo (qC κ) (qC_ne_zero κ) m h) := by
-  have hW := Classical.choose_spec (kz_conj_jimbo_complex (m := m) c κ hκ) h
-  have hj : jimboRep (qC κ) (qC_ne_zero κ) m h = jimbo (qC κ) (qC_ne_zero κ) m h := by
-    rw [jimboRep_eq_jimbo]
-  rw [hj] at hW
-  have hW' : (W κ c hκ m).val * kzHeckeC m c κ h =
-      jimbo (qC κ) (qC_ne_zero κ) m h * (W κ c hκ m).val := hW
+include hκ in
+/-- Kohno intertwiners exist at generic `κ` (`kz_conj_jimbo_complex`). -/
+theorem exists_isKohno : ∃ W : ∀ m : ℕ, (Mat m)ˣ, IsKohno κ c W := by
+  choose W hW using fun m => kz_conj_jimbo_complex (m := m) c κ hκ
+  exact ⟨W, hW⟩
+
+variable {κ c} in
+theorem kzHeckeC_eq {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) (m : ℕ)
+    (h : Hecke ℂ (qC κ) (qC κ)⁻¹ m) :
+    kzHeckeC m c κ h = conjHom (W m) (jimbo (qC κ) (qC_ne_zero κ) m h) := by
+  have hW' : (W m).val * kzHeckeC m c κ h = jimbo (qC κ) (qC_ne_zero κ) m h * (W m).val := by
+    rw [hW m h, jimboRep_eq_jimbo]
   rw [conjHom_apply, mul_assoc, ← hW', ← mul_assoc, Units.inv_mul, one_mul]
 
 /-- The tower at `q = e^{2πiκ}`. -/
@@ -101,13 +107,15 @@ noncomputable abbrev towerκ : MarkovTrace ℂ (A (qC κ) (qC_ne_zero κ)) :=
 
 /-- **The level map**: read an element of `H m` back in level `m`, then conjugate into the KZ
 picture. -/
-noncomputable def φ (m : ℕ) : (towerκ κ hκ).H m →+* Mat m :=
-  (conjHom (W κ c hκ m)).comp ((ι (qC κ) (qC_ne_zero κ) m).toRingHom.comp
+noncomputable def φ (W : ∀ m : ℕ, (Mat m)ˣ) (m : ℕ) : (towerκ κ hκ).H m →+* Mat m :=
+  (conjHom (W m)).comp ((ι (qC κ) (qC_ne_zero κ) m).toRingHom.comp
     (levelEquiv (qC κ) (qC_ne_zero κ) hκ m).symm.toAlgHom.toRingHom)
 
-theorem φ_ψ (m : ℕ) (y : Hecke ℂ (qC κ) (qC κ)⁻¹ m) (h) :
-    φ κ c hκ m ⟨ψ (qC κ) (qC_ne_zero κ) m y, h⟩ = kzHeckeC m c κ y := by
-  rw [kzHeckeC_eq κ c hκ]
+variable {κ c} in
+theorem φ_ψ {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) (m : ℕ)
+    (y : Hecke ℂ (qC κ) (qC κ)⁻¹ m) (h) :
+    φ κ hκ W m ⟨ψ (qC κ) (qC_ne_zero κ) m y, h⟩ = kzHeckeC m c κ y := by
+  rw [kzHeckeC_eq hW]
   change conjHom _ (ι _ _ m ((levelEquiv _ _ hκ m).symm ⟨_, h⟩)) = _
   rw [levelEquiv_symm_ψ]
   rfl
@@ -123,8 +131,8 @@ def εA {X : Type*} [Ring X] : X →+* PUnit where
 /-- **The instance.** The Jimbo image tower at `q = e^{2πiκ}`, with its convention-D quantum
 trace, is a KZ monodromy tower: level `m` acts through the KZ connection on `m + 1` points,
 and `g j` acts as the rescaled local monodromy along the half-turn `γ_j`. -/
-theorem kzInstance :
-    KZMonodromyTowerLevel (towerκ κ hκ) (qU κ) εA (RingHom.id ℂ) κ c (φ κ c hκ)
+theorem kzInstance {W : ∀ m : ℕ, (Mat m)ˣ} (hW : IsKohno κ c W) :
+    KZMonodromyTowerLevel (towerκ κ hκ) (qU κ) εA (RingHom.id ℂ) κ c (φ κ hκ W)
       (fun m j => genFund (permRep (R := ℂ) (k := m + 1)) κ c j) where
   transport m j := genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j
   gen m j := by
@@ -132,7 +140,7 @@ theorem kzInstance :
         ⟨ψ (qC κ) (qC_ne_zero κ) m (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m j),
           (mem_H_iff _ _ m _).2 ⟨_, rfl⟩⟩ :=
       Subtype.ext (ψ_σ (qC κ) (qC_ne_zero κ) j m j.2).symm
-    rw [hg, φ_ψ, kzHeckeC_σ, localMonodromy_eq κ c j
+    rw [hg, φ_ψ hκ hW, kzHeckeC_σ, localMonodromy_eq κ c j
       (genFund_spec (permRep (R := ℂ) (k := m + 1)) κ c j)]
   scalar m r := by
     change conjHom _ (ι _ _ m ((levelEquiv _ _ hκ m).symm (algebraMap ℂ _ r))) = _
@@ -142,15 +150,16 @@ theorem kzInstance :
   separating n a b ha hb hab := by
     obtain ⟨N, hN⟩ := hab
     have h := hN (max N n) (le_max_right _ _) (le_max_left _ _)
-    have hinj : Function.Injective (φ κ c hκ (max N n)) := (conjHom_injective _).comp
+    have hinj : Function.Injective (φ κ hκ W (max N n)) := (conjHom_injective _).comp
       (Subtype.val_injective.comp (levelEquiv _ _ hκ (max N n)).symm.injective)
     exact congrArg Subtype.val (hinj h)
   shadow_at_one := rfl
 
 /-- **So `HeckeMonodromy` holds on this tower because its generators are KZ monodromies.** -/
 theorem heckeMonodromy_kz :
-    HeckeMonodromy (towerκ κ hκ) (qU κ) (εA (X := A (qC κ) (qC_ne_zero κ))) :=
-  KZMonodromyTowerLevel.heckeMonodromy (h := kzInstance κ 0 hκ)
+    HeckeMonodromy (towerκ κ hκ) (qU κ) (εA (X := A (qC κ) (qC_ne_zero κ))) := by
+  obtain ⟨W, hW⟩ := exists_isKohno κ 0 hκ
+  exact KZMonodromyTowerLevel.heckeMonodromy (h := kzInstance κ 0 hκ hW)
 
 /-- The tower's Markov parameter is the production convention D. -/
 theorem towerκ_z : (towerκ κ hκ).z = qC κ ^ 3 / (qC κ ^ 2 + 1) := rfl

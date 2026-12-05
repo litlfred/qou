@@ -67,8 +67,9 @@ theorem tl_rel [h : KZMonodromyTowerLevel T q ε χ κ c φ U]
         ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
   have e2 : (⟨eA T q 0, T.H_mono hnm (eA_mem 0 2 (by omega))⟩ : T.H m) =
       ⟨eA T q 0, eA_mem 0 m (by omega)⟩ := rfl
+  obtain ⟨W, hW⟩ := exists_isKohno κ c hκ
   rw [e1, e2, map_mul, map_mul, hφ m 0 (by omega), hφ m 1 (by omega), ← map_mul, ← map_mul,
-    kzHeckeC_eq κ c hκ, kzHeckeC_eq κ c hκ]
+    kzHeckeC_eq hW, kzHeckeC_eq hW]
   congr 1
   rw [map_mul, map_mul, jimbo_tlE, jimbo_tlE, ← map_mul, ← map_mul, e_adjacent_fin (Or.inl rfl)]
 
