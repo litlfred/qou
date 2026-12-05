@@ -24,10 +24,10 @@ become conditional on `[ShellCondensation n]` instances.
 
 namespace QOU.ShellCondensation
 
--- Single source of truth: QOU.Common.magicSet (see PR #501
+-- Single source of truth: MagicNumbers.magicSet (see PR #501
 -- review). Re-exported as abbreviations for local ergonomics.
-abbrev magicSet : Finset ℕ := QOU.Common.magicSet
-abbrev Saturated (n : ℕ) : Prop := QOU.Common.Saturated n
+abbrev magicSet : Finset ℕ := MagicNumbers.magicSet
+abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
 
 /-- The data of a Białynicki-Birula bigraded `E_∞` page at level
     `n`. The conjecture below asks whether this page vanishes above

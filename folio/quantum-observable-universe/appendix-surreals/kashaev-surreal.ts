@@ -47,6 +47,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-04",
+      body: "Stale muon anchor removed: q0 is pinned by the proton (CAL-2), per the owner ruling of 2026-11-28 that the relation m_mu/m_e = Vol(4_1)/hbar_q^2 is a stale leftover. Found by conjecture audit S (docs/audits/2026-11-28-conjecture-audit-S.md).",
+    },
+    {
       kind: "deprecated",
       date: "2026-11-28",
       body:

@@ -14,7 +14,7 @@
   the triangle and Milnor's subdivision has one piece enter with a MINUS sign.
   That signed geometry is now CLOSED, in `ObtuseTiling.lean` — see the ROUTE
   STATUS note below, which this header used to call `qou-w3eg` H4-5's remaining
-  open step.  Nothing below claims a volume: this file is still the analytic
+  open step. Nothing below claims a volume: this file is still the analytic
   bookkeeping only.
 
   What IS settled here is the analytic bookkeeping that step will consume, so the
@@ -76,7 +76,7 @@
 
   **The analytic-continuation route did NOT close it and should not be credited
   with it.**  Its right-hand half stands as described; its left half is still
-  open for the reason given, and is now moot for this case.  Bean `qou-w3eg`.
+  open for the reason given, and is now moot this case. Bean `qou-w3eg`.
 
   Archimedean (ℝ): ordering and `Real.pi` — §7c.
 
@@ -87,9 +87,10 @@
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyMaximum
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 open Real
-open QOU.Archimedean.IdealTetrahedronConcavity
+open _root_.IdealTetrahedronConcavity
 
 /-- **An admissible angle triple has at most one obtuse angle.**  If two of
 `α, β, γ > 0` summing to `π` were both `≥ π/2`, the third would be `≤ 0`.  So

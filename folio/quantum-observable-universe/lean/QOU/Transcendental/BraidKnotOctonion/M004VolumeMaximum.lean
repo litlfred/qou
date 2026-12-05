@@ -37,8 +37,8 @@ Archimedean (ℝ).
 
 namespace QOU.Knot.M004VolumeMaximum
 
-open QOU.Archimedean QOU.Knot.MultiTetVolumeConcave
-open QOU.Archimedean.IdealTetrahedronConcavity
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller QOU.Knot.MultiTetVolumeConcave
+open _root_.IdealTetrahedronConcavity
 
 /-- The regular point of the m004 polytope: two regular ideal tetrahedra. -/
 noncomputable def regularPoint : Fin 2 → ℝ × ℝ :=
@@ -74,8 +74,8 @@ theorem isMax_iff_regular {p : Fin 2 → ℝ × ℝ} (hpK : p ∈ m004Polytope) 
 Lobachevsky sum (`volChart_max_value`). A value of the analytic functional only;
 see the module docstring. -/
 theorem totalVol_regularPoint :
-    totalVol regularPoint = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  have h : tetVol ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) = QOU.Archimedean.Cl_2 (Real.pi / 3) :=
+    totalVol regularPoint = 2 * ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := by
+  have h : tetVol ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) = ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) :=
     volChart_max_value
   simp only [totalVol, Fin.sum_univ_two, regularPoint, Matrix.cons_val_zero,
     Matrix.cons_val_one, h]

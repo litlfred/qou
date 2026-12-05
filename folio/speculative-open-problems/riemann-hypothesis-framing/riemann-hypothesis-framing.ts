@@ -18,6 +18,7 @@ export default chapter({
         "rh-mertens-convolution-form",
         "rh-cech-patching",
         "rh-kummer-padic-lim1",
+        "rh-tate-local-factors",
       ],
     }),
   ],
