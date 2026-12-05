@@ -22,7 +22,7 @@ Generic `[CommRing R]`.
 
 namespace QOU.Mathlib.RSSYTSchur
 
-open Finset YoungDiagram QOU.Mathlib.MajStandardization QOU.Mathlib.Bialternant
+open Finset YoungDiagram MajStandardization QOU.Mathlib.Bialternant
 
 variable {R : Type*} [CommRing R]
 
