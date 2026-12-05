@@ -4,36 +4,6 @@
  "entries": [
   [
    "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "0.51099895069"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "28.295662378"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "7.718041308"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "8.481796284"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "938.272"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
-   "measured-literal",
-   "939.565"
-  ],
-  [
-   "crates/hecke-engine/src/bin/joint_tower_sdp.rs",
    "q0-literal",
    "1.1097"
   ],
@@ -61,81 +31,6 @@
    "crates/hecke-engine/src/bin/r5_6_smoke.rs",
    "q0-literal",
    "1.1097"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v14_irrep.rs",
-   "measured-literal",
-   "0.51099895069"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v14_irrep.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v15_molecular.rs",
-   "measured-literal",
-   "0.51099895069"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v15_molecular.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v16_tensor.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v17_allparts.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v18_pergen.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "0.51099895069"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "206.7682827"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "3727.379"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "938.272"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "938.27208943"
-  ],
-  [
-   "crates/hecke-engine/src/bin/v19_nuclear_mass.rs",
-   "measured-literal",
-   "939.56542194"
-  ],
-  [
-   "crates/hecke-engine/src/main.rs",
-   "measured-literal",
-   "0.51099895069"
-  ],
-  [
-   "crates/hecke-engine/src/main.rs",
-   "measured-literal",
-   "2.224566229"
   ]
  ]
 }
