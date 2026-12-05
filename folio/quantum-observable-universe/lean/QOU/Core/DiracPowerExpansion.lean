@@ -119,7 +119,7 @@ theorem trace_rankOne [Module.Free R M] [Module.Finite R M]
 end Algebra
 
 /-- **The two Dirac weights sum to one.**  `q⁻¹ + (1 - q⁻¹) = 1`. -/
-theorem weights_sum_one {K : Type*} [Field K] (q : K) :
-    q⁻¹ + (1 - q⁻¹) = 1 := by ring
+theorem weights_sum_one {K : Type*} [CommRing K] (q : Kˣ) :
+    ((q⁻¹ : Kˣ) : K) + (1 - ↑q⁻¹) = 1 := by ring
 
 end QOU.DiracPowerExpansion

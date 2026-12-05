@@ -44,6 +44,9 @@ Refs:
   CS(3₁) = −π²/6 : standard Chern–Simons invariant of the trefoil.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — substrate bridge (mpmath precision + witness_base)
 
@@ -124,7 +127,7 @@ def main() -> None:
     wb.add_assertion(
         "vol_4_1_equals_2_Cl2_pi3",
         computed=VOL_4_1,
-        expected=2.0298832128,
+        expected=_NI.VOL_4_1_10DP,
         tolerance=1e-9,
         source="Vol(4₁) = 2·Cl₂(π/3) (thurston1978); anchors m_μ/m_e = Vol(4₁)/ℏ_q²",
     )

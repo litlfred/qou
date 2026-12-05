@@ -39,6 +39,8 @@ from pathlib import Path
 import mpmath as mp
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
+from fractions import Fraction  # noqa: E402
+from closed_form_cuts import logsine_phi_integral  # noqa: E402
 
 
 def phi(x):
@@ -50,13 +52,15 @@ def phi_deriv(x):
 
 
 def interior_defect(h, n):
-    """S(h, n): the interior cells i = 1 .. n-1 (the cells covering [h, nh])."""
-    total = mp.mpf(0)
-    for i in range(1, n):
-        lo = i * h
-        hi = (i + 1) * h
-        total += mp.quad(lambda u: phi(hi) - phi(u), [lo, hi])
-    return total
+    """S(h, n): the interior cells i = 1 .. n-1 (the cells covering [h, nh]).
+
+    h = pi/N. In CLOSED FORM, no quadrature: the integrals of phi over the cells
+    telescope to int_h^{nh} phi = Lambda(h) - Lambda(nh) - [u log u - u]_h^{nh}
+    (closed_form_cuts.logsine_phi_integral, Clausen cuts at rational multiples
+    of pi), so S = h * sum_i phi((i+1)h) - int_h^{nh} phi."""
+    N = Fraction(int(mp.nint(mp.pi / h)))
+    riemann = h * mp.fsum(phi((i + 1) * h) for i in range(1, n))
+    return riemann - logsine_phi_integral(1 / N, n / N)
 
 
 def main() -> int:

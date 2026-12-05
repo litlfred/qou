@@ -79,6 +79,7 @@ that must hold for the bridge:
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 /-- **Transport-error data — the shadows as *given* data (2026-08-09).**
 

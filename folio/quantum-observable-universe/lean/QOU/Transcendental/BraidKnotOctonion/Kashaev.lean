@@ -32,6 +32,8 @@ etc.) where the conjecture is actually proved.
   https://doi.org/10.1007/BF02392716
 - [leitner2026] Ch 3 §sec:calibration-algebraic-mass /
   kashaev-volume-conjecture
+
+Archimedean step: T2 kashaevLimit_fourOne (the 4₁ anchor: the Kashaev limit field equals the proved 4₁ volume limit).
 -/
 
 namespace QOU.Kashaev
@@ -106,7 +108,7 @@ class VolumeConjecture (q : ℝ) where
   hypVolume_fourOne : hypVolume fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1
   /-- **Anchor (𝓑₃).** The hyperbolic volume of the Borromean complement is
       `Vol_Borromean = 8·Cl₂(π/2)` (corpus definition). -/
-  hypVolume_borromean : hypVolume borromeanBraid = QOU.Archimedean.Vol_Borromean
+  hypVolume_borromean : hypVolume borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean
   /-- The hyperbolic volume of a Φ_q-piece `K_S` (the sub-link selected
       by the smoothing set `S`).  Supplied by the instance (the SnapPy
       bridge layer for concrete knot families); abstract here so callers
@@ -160,7 +162,7 @@ theorem kashaevLimit_fourOne (q : ℝ) [inst : VolumeConjecture q] :
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_kashaev_vol
 
 theorem kashaevLimit_borromean (q : ℝ) [inst : VolumeConjecture q] :
-    inst.kashaevLimit borromeanBraid = QOU.Archimedean.Vol_Borromean := by
+    inst.kashaevLimit borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean := by
   have h := inst.kashaevLimit_spec borromeanBraid
   rw [inst.kashaevInvariant_borromean] at h
   exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_borromeanKashaev_vol
