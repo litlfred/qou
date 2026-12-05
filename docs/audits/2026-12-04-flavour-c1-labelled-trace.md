@@ -220,3 +220,10 @@ q = 1 value Q_β/m_e = 3/4?
   Replacing C1 is a core-definition change and needs the owner's own tap.
 * The other loop order (FE on W_p, EF on W_n) runs through the Δ sectors uuu and ddd rather than the
   n↔p channel. It is recorded in the probe (classical ratio 1) and not used.
+* **Rate test (structural, no numbers).** The loop's excess over C1 on the χ₍₃₎ line is w·w = [3], and its
+  eigenvalue there is [2]² = 1 + [3]. So the loop's depletion ratio on that line is (J − 1)/J = [3]/[2]². The
+  corpus already derives this same q-factor for the axial coupling:
+  g_A⁽⁰⁾(q) = (5/3)·[3]/[2]² (`WeakDecayKMSPassivityAndCouplings.gAZero_eq_five_thirds_qThree_div_qTwo_sq`,
+  classical value 5/4). The current loop therefore carries the g_A structure. That is a structural reason to
+  read it on the rate side (g_A, τ_n) rather than as Q_β, which agrees with the caveat above. Whether it
+  reproduces g_A⁽⁰⁾ exactly, including the 5/3 SU(6) factor, is not proved here.
