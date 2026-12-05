@@ -21,7 +21,7 @@ d* in units of lambda_pi; same definition as the previous audit.
 | layer fold F1, point and Yukawa | identical to the radial rows at every A sampled | | | | | | | | 24.8 % / 34.4 % |
 
 * T1 (spread below 5 %) **fails in all six**. E1 holds, E3 holds.
-* E2 (closure steps, non-monotone) **fails**: all three placements are monotone with no visible shell steps. The layer fold gives the same d* as the radial ordering at every A tabulated; I did not check that the two orderings coincide at every A 3..60, only that d* does at the ten sampled values and in the spread.
+* E2 (closure steps, non-monotone) **fails**: all three placements are monotone with no visible shell steps. The layer fold gives the same d* as the radial ordering at every A tabulated; Checked at every A = 3..60: the two orderings give the identical site SET at all 58 values (`set(radial[:A]) == set(layers[:A])`), so the layer fold and the radial ordering cannot differ in any set-based quantity here, d* included.
 
 ## Reading (scope a)
 The A-dependence of d* is not a placement artifact: three compact placements, including the production ones, give the same 25 to 34 % rise. It is the difference between a discrete cluster at fixed spacing and the production ball at fixed c = q0^2, as the previous audit said. A derived c(A) from walk geometry is therefore not available from placement or from the share rules; the corpus still has no derived A-dependent cell. d remains asserted (bean `qou-mbfv` open).
