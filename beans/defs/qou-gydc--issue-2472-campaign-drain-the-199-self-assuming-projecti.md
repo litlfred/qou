@@ -42,4 +42,4 @@ The **199 degenerate** `proof-no-self-assuming-projection` defects, fully triage
 
 [... truncated; see the issue]
 
-2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open (stale since 2026-06). #4846/#4882 closed the 201-queue and found 84 more; open: apply restate/demote per candidate, adjudicate the 23, and the section 3b owner calls. Needs a recount of proof-no-self-assuming-projection on current main before any work.
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open (stale since 2026-06). Recounted on main 3e553d3ac: 27 remain in scope (22 field projections, 5 tuple splits; was 199). Issue retitled to the 27 with the list in a comment; 21 rw-by-own-hypothesis congruence hits are out of scope. #4846/#4882 closed the 201-queue and found 84 more; open: apply restate/demote per candidate, adjudicate the 23, and the section 3b owner calls.
