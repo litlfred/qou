@@ -352,4 +352,75 @@ theorem UqRep.cas_two_eq_zero (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q)
     · exact two_sub_isUnit hg (a := j' + 1) (by omega)
     · rw [ρ.swap_cas hEF]; exact hCv
 
+/-! ### Facts on the tower `V^{⊗n}` -/
+
+theorem tower_EFrel (n : ℕ) : (tower q n).ρ.EFrel := by
+  induction n with
+  | zero => exact trivialRep_EFrel
+  | succ n ih => exact tensorV_EFrel _ ih
+
+/-- `E` on `M ⊗ V` is upper triangular: `E'^k = [[q^k E^k, c E^{k−1}], [0, q^{−k} E^k]]`. -/
+theorem tensorV_E_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, ρ.tensorV.E ^ (k + 1) =
+    !![qp q (k + 1) • ρ.E ^ (k + 1), c • ρ.E ^ k; 0, qp q (-(k + 1 : ℤ)) • ρ.E ^ (k + 1)] := by
+  have hxy := qp_one_mul_neg q
+  induction k with
+  | zero =>
+    refine ⟨1, ?_⟩
+    ext i j; fin_cases i <;> fin_cases j <;> simp [UqRep.tensorV]
+  | succ k ih =>
+    obtain ⟨c, hc⟩ := ih
+    refine ⟨qp q (k + 1) + c * qp q (-1), ?_⟩
+    rw [pow_succ, hc]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [UqRep.tensorV, Matrix.mul_apply, Fin.sum_univ_two, smul_smul, smul_mul_assoc,
+        mul_smul_comm, ← pow_succ, add_smul]
+    all_goals first
+      | (congr 1; rw [← qp_add]; congr 1; push_cast; ring)
+      | (rw [mul_comm]; congr 1; rw [← qp_add]; congr 1; push_cast; ring)
+      | (congr 1; ring)
+
+theorem tensorV_E_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.E ^ k = 0) : ρ.tensorV.E ^ (k + 1) = 0 := by
+  obtain ⟨c, hc⟩ := tensorV_E_pow ρ k
+  rw [hc, pow_succ, h, zero_mul]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+
+theorem UqRep.F_pow_Ki (ρ : UqRep q A) (k : ℕ) :
+    ρ.F ^ k * ρ.Ki = qp q (-2 * (k : ℤ)) • (ρ.Ki * ρ.F ^ k) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, mul_assoc, ρ.F_Ki, mul_smul_comm, ← mul_assoc, ih, smul_mul_assoc, smul_smul,
+      mul_assoc, ← pow_succ, ← qp_add]
+    congr 2; push_cast; ring
+
+/-- `F` on `M ⊗ V` is lower triangular: `F'^k = [[F^k, 0], [c K⁻¹ F^{k−1}, F^k]]`. -/
+theorem tensorV_F_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, ρ.tensorV.F ^ (k + 1) =
+    !![ρ.F ^ (k + 1), 0; c • (ρ.Ki * ρ.F ^ k), ρ.F ^ (k + 1)] := by
+  induction k with
+  | zero =>
+    refine ⟨1, ?_⟩
+    ext i j; fin_cases i <;> fin_cases j <;> simp [UqRep.tensorV]
+  | succ k ih =>
+    obtain ⟨c, hc⟩ := ih
+    refine ⟨c + qp q (-2 * ((k + 1 : ℕ) : ℤ)), ?_⟩
+    rw [pow_succ, hc]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [UqRep.tensorV, Matrix.mul_apply, Fin.sum_univ_two, ← pow_succ, add_smul,
+        smul_mul_assoc, mul_assoc, ρ.F_pow_Ki]
+
+theorem tensorV_F_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.F ^ k = 0) : ρ.tensorV.F ^ (k + 1) = 0 := by
+  obtain ⟨c, hc⟩ := tensorV_F_pow ρ k
+  rw [hc, pow_succ, h, zero_mul, mul_zero, smul_zero]
+  ext i j; fin_cases i <;> fin_cases j <;> simp
+
+theorem tower_E_nil (n : ℕ) : (tower q n).ρ.E ^ (n + 1) = 0 := by
+  induction n with
+  | zero => show (0 : R) ^ 1 = 0; simp
+  | succ n ih => exact tensorV_E_nil _ ih
+
+theorem tower_F_nil (n : ℕ) : (tower q n).ρ.F ^ (n + 1) = 0 := by
+  induction n with
+  | zero => show (0 : R) ^ 1 = 0; simp
+  | succ n ih => exact tensorV_F_nil _ ih
+
 end QOU.Nuclear.JimboEveryN
