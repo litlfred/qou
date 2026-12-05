@@ -1324,8 +1324,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
-   "field-class": 5,
-   "field-tactic": 2
+   "field-class": 5
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkov3.lean": {
    "field-tactic": 8
@@ -1346,7 +1345,7 @@
   },
   "HeckeTemperleyLieb/OcneanuWeightWenzl.lean": {
    "field-class": 1,
-   "field-tactic": 3
+   "field-tactic": 2
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
@@ -1380,7 +1379,7 @@
    "field-tactic": 8
   },
   "HeckeTemperleyLieb/QHookDimensionBalanced.lean": {
-   "field-class": 10
+   "field-class": 9
   },
   "HeckeTemperleyLieb/QHookDimensionDiagram.lean": {
    "field-class": 1
@@ -1389,7 +1388,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QIntegerCanonical.lean": {
-   "field-class": 8,
+   "field-class": 7,
    "field-tactic": 2
   },
   "HeckeTemperleyLieb/QIntegerFactorial.lean": {
