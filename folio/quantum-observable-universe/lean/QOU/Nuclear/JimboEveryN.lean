@@ -244,55 +244,127 @@ theorem jm_casimir_every_n (n : ℕ) :
     rw [jmL_eq]
     exact e.trans (by rw [show ((n + 1 : ℕ) : ℤ) - 1 = n by push_cast; ring]; rfl)
 
-/-! ### Step D: Lagrange idempotents in the Casimir -/
+/-! ### Step D: Lagrange idempotents in the Casimir, over a commutative ring
+
+The points need only pairwise unit differences; no field is used. -/
 
 section LagrangeIdem
 
 open Polynomial
 
-variable {F : Type*} [Field F] {B : Type*} [Ring B] [Algebra F B] {m : ℕ}
+variable {S : Type*} [CommRing S] {B : Type*} [Ring B] [Algebra S B]
+
+/-- **Vanishing at nodes.** A polynomial of degree `< m` vanishing at `m` points with pairwise
+unit differences is zero. -/
+theorem eq_zero_of_eval_nodes : ∀ (m : ℕ) (v : Fin m → S),
+    (∀ i j, i ≠ j → IsUnit (v i - v j)) → ∀ p : S[X], p.natDegree < m →
+      (∀ i, p.eval (v i) = 0) → p = 0
+  | 0, _, _, _, hdeg, _ => absurd hdeg (Nat.not_lt_zero _)
+  | m + 1, v, hd, p, hdeg, h => by
+    by_cases h0 : p.natDegree = 0
+    · rw [eq_C_of_natDegree_eq_zero h0] at h ⊢
+      have := h 0
+      rw [eval_C] at this
+      rw [this, C_0]
+    · cases subsingleton_or_nontrivial S with
+      | inl _ => exact Subsingleton.elim _ _
+      | inr _ => ?_
+      have hroot : IsRoot p (v 0) := h 0
+      have hfac := (mul_divByMonic_eq_iff_isRoot).mpr hroot
+      have hdeg' : (p /ₘ (X - C (v 0))).natDegree < m := by
+        rw [natDegree_divByMonic _ (monic_X_sub_C _), natDegree_X_sub_C]; omega
+      have hz := eq_zero_of_eval_nodes m (fun i => v i.succ)
+        (fun i j hij => hd _ _ (fun h' => hij (Fin.succ_injective _ h'))) _ hdeg' (fun i => by
+          have hi := h i.succ
+          rw [← hfac, eval_mul, eval_sub, eval_X, eval_C] at hi
+          exact (IsUnit.mul_right_eq_zero (hd _ _ (Fin.succ_ne_zero i))).mp hi)
+      rw [← hfac, hz, mul_zero]
+
+variable {m : ℕ}
+
+/-- `∏_{j ≠ i} (v_i − v_j)`. -/
+def lagDen (v : Fin m → S) (i : Fin m) : S := ∏ j ∈ Finset.univ.erase i, (v i - v j)
+
+theorem lagDen_isUnit (v : Fin m → S) (hd : ∀ i j, i ≠ j → IsUnit (v i - v j)) (i : Fin m) :
+    IsUnit (lagDen v i) :=
+  Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one
+    (fun _ hj => hd _ _ (Finset.ne_of_mem_erase hj).symm)
+
+/-- The Lagrange basis polynomial at node `i`. -/
+noncomputable def lagBasis (v : Fin m → S) (i : Fin m) : S[X] :=
+  C (Ring.inverse (lagDen v i)) * Lagrange.nodal (Finset.univ.erase i) v
+
+theorem eval_lagBasis_self (v : Fin m → S) (hd : ∀ i j, i ≠ j → IsUnit (v i - v j))
+    (i : Fin m) : (lagBasis v i).eval (v i) = 1 := by
+  rw [lagBasis, eval_mul, eval_C, Lagrange.eval_nodal]
+  exact Ring.inverse_mul_cancel _ (lagDen_isUnit v hd i)
+
+theorem eval_lagBasis_ne (v : Fin m → S) {i k : Fin m} (hik : i ≠ k) :
+    (lagBasis v i).eval (v k) = 0 := by
+  rw [lagBasis, eval_mul, eval_C, Lagrange.eval_nodal,
+    Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨hik.symm, Finset.mem_univ k⟩) (sub_self _), mul_zero]
+
+theorem X_sub_C_mul_lagBasis (v : Fin m → S) (i : Fin m) :
+    (X - C (v i)) * lagBasis v i = C (Ring.inverse (lagDen v i)) * Lagrange.nodal Finset.univ v := by
+  rw [lagBasis, Lagrange.nodal_eq_mul_nodal_erase (Finset.mem_univ i)]; ring
+
+theorem natDegree_nodal_le (s : Finset (Fin m)) (v : Fin m → S) :
+    (Lagrange.nodal s v).natDegree ≤ s.card := by
+  show (∏ i ∈ s, (X - C (v i))).natDegree ≤ s.card
+  refine (natDegree_prod_le s (fun i => X - C (v i))).trans ?_
+  have h1 : ∀ i ∈ s, (X - C (v i)).natDegree ≤ 1 := fun i _ => natDegree_X_sub_C_le (v i)
+  exact (Finset.sum_le_card_nsmul s (fun i => (X - C (v i)).natDegree) 1 h1).trans
+    (le_of_eq (by rw [smul_eq_mul, mul_one]))
+
+theorem sum_lagBasis [NeZero m] (v : Fin m → S) (hd : ∀ i j, i ≠ j → IsUnit (v i - v j)) :
+    ∑ i, lagBasis v i = 1 := by
+  have hm : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
+  rw [← sub_eq_zero]
+  refine eq_zero_of_eval_nodes m v hd _ ?_ (fun k => ?_)
+  · refine (natDegree_sub_le _ _).trans_lt ?_
+    rw [natDegree_one, max_lt_iff]
+    refine ⟨lt_of_le_of_lt (natDegree_sum_le_of_forall_le _ _ (n := m - 1) (fun i _ => ?_)) ?_, hm⟩
+    · refine (natDegree_C_mul_le _ _).trans ((natDegree_nodal_le _ v).trans ?_)
+      simp
+    · omega
+  · rw [eval_sub, eval_one, eval_finset_sum, Finset.sum_eq_single k
+      (fun i _ hik => eval_lagBasis_ne v hik) (fun h => absurd (Finset.mem_univ k) h),
+      eval_lagBasis_self v hd, sub_self]
 
 /-- The Lagrange spectral idempotents of `x` at the points `v`. -/
-noncomputable def lagIdem (x : B) (v : Fin m → F) (i : Fin m) : B :=
-  aeval x (Lagrange.basis Finset.univ v i)
-
-theorem X_sub_C_mul_basis (v : Fin m → F) (i : Fin m) :
-    (X - C (v i)) * Lagrange.basis Finset.univ v i =
-      C (Lagrange.nodalWeight Finset.univ v i) * Lagrange.nodal Finset.univ v := by
-  rw [Lagrange.basis_eq_prod_sub_inv_mul_nodal_div (Finset.mem_univ i),
-    Lagrange.nodal_eq_mul_nodal_erase (Finset.mem_univ i),
-    mul_div_cancel_left₀ _ (X_sub_C_ne_zero _)]
-  ring
+noncomputable def lagIdem (x : B) (v : Fin m → S) (i : Fin m) : B :=
+  aeval x (lagBasis v i)
 
 /-- **Evaluation on a spectral idempotent.** If the nodal polynomial kills `x`, then any
 polynomial in `x` acts on the `i`-th idempotent by its value at `v i`. -/
-theorem aeval_mul_lagIdem (x : B) (v : Fin m → F)
-    (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0) (p : F[X]) (i : Fin m) :
+theorem aeval_mul_lagIdem (x : B) (v : Fin m → S)
+    (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0) (p : S[X]) (i : Fin m) :
     aeval x p * lagIdem x v i = eval (v i) p • lagIdem x v i := by
   have hroot : IsRoot (p - C (eval (v i) p)) (v i) := by simp [IsRoot]
   have hd := (mul_divByMonic_eq_iff_isRoot).mpr hroot
   have h0 : aeval x (p - C (eval (v i) p)) * lagIdem x v i = 0 := by
-    rw [lagIdem, ← map_mul, ← hd, mul_comm (X - C _), mul_assoc, X_sub_C_mul_basis v i,
+    rw [lagIdem, ← map_mul, ← hd, mul_comm (X - C _), mul_assoc, X_sub_C_mul_lagBasis v i,
       map_mul, map_mul, hnod, mul_zero, mul_zero]
   rw [map_sub, aeval_C, sub_mul, sub_eq_zero] at h0
   rw [h0, Algebra.smul_def]
 
-theorem lagIdem_complete [NeZero m] (x : B) (v : Fin m → F) (hv : Function.Injective v)
+theorem lagIdem_complete [NeZero m] (x : B) (v : Fin m → S)
+    (hd : ∀ i j, i ≠ j → IsUnit (v i - v j))
     (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0) :
     CompleteOrthogonalIdempotents (lagIdem x v) where
   idem i := by
     show lagIdem x v i * lagIdem x v i = lagIdem x v i
-    have h := aeval_mul_lagIdem x v hnod (Lagrange.basis Finset.univ v i) i
-    rwa [Lagrange.eval_basis_self hv.injOn (Finset.mem_univ i), one_smul] at h
+    have h := aeval_mul_lagIdem x v hnod (lagBasis v i) i
+    rwa [eval_lagBasis_self v hd, one_smul] at h
   ortho i j hij := by
     show lagIdem x v i * lagIdem x v j = 0
-    have h := aeval_mul_lagIdem x v hnod (Lagrange.basis Finset.univ v i) j
-    rwa [Lagrange.eval_basis_of_ne hij (Finset.mem_univ j), zero_smul] at h
+    have h := aeval_mul_lagIdem x v hnod (lagBasis v i) j
+    rwa [eval_lagBasis_ne v hij, zero_smul] at h
   complete := by
     simp only [lagIdem, ← map_sum]
-    rw [Lagrange.sum_basis hv.injOn Finset.univ_nonempty, map_one]
+    rw [sum_lagBasis v hd, map_one]
 
-theorem mul_lagIdem (x : B) (v : Fin m → F) (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0)
+theorem mul_lagIdem (x : B) (v : Fin m → S) (hnod : aeval x (Lagrange.nodal Finset.univ v) = 0)
     (i : Fin m) : x * lagIdem x v i = v i • lagIdem x v i := by
   simpa using aeval_mul_lagIdem x v hnod X i
 
@@ -304,38 +376,47 @@ section JimboData
 
 open Polynomial QOU.Nuclear.BlockSimilarityInvariants
 
-variable {F : Type*} [Field F] {qF : Fˣ}
+variable {S : Type*} [CommRing S] {qS : Sˣ}
 
 /-- The Casimir eigenvalues `cas(n − 2k)`, `k ≤ n/2`. -/
-def casPts (qF : Fˣ) (n : ℕ) (k : Fin (n / 2 + 1)) : F := cas qF (n - 2 * (k : ℕ))
+def casPts (qS : Sˣ) (n : ℕ) (k : Fin (n / 2 + 1)) : S := cas qS (n - 2 * (k : ℕ))
 
 /-- **Duality data from the Casimir spectrum.** In any algebra where the JM sum and the Casimir
-satisfy the operator identity and the Casimir is killed by `∏_k (C − cas(n − 2k))` with distinct
-roots, the Lagrange idempotents of `C` are a `TwoRowJimboData`: the JM side is forced. -/
-noncomputable def jimboOfCasimirSpectrum {B : Type*} [Ring B] [Algebra F B] (n : ℕ) (J Cs : B)
-    (hop : (qp qF 2 - 1) • J + (1 + qp qF (-2) : F) • (1 : B) = qp qF ((n : ℤ) - 1) • Cs)
-    (h2 : qp qF 2 - 1 ≠ 0) (hv : Function.Injective (casPts qF n))
-    (hnod : aeval Cs (Lagrange.nodal Finset.univ (casPts qF n)) = 0) :
-    TwoRowJimboData qF B n where
-  e := lagIdem Cs (casPts qF n)
-  complete := lagIdem_complete Cs _ hv hnod
+satisfy the operator identity and the Casimir is killed by `∏_k (C − cas(n − 2k))` with unit
+differences of roots, the Lagrange idempotents of `C` are a `TwoRowJimboData`: the JM side is
+forced. -/
+noncomputable def jimboOfCasimirSpectrum {B : Type*} [Ring B] [Algebra S B] (n : ℕ) (J Cs : B)
+    (hop : (qp qS 2 - 1) • J + (1 + qp qS (-2) : S) • (1 : B) = qp qS ((n : ℤ) - 1) • Cs)
+    (h2 : IsUnit (qp qS 2 - 1))
+    (hd : ∀ i j, i ≠ j → IsUnit (casPts qS n i - casPts qS n j))
+    (hnod : aeval Cs (Lagrange.nodal Finset.univ (casPts qS n)) = 0) :
+    TwoRowJimboData qS B n where
+  e := lagIdem Cs (casPts qS n)
+  complete := lagIdem_complete Cs _ hd hnod
   J := J
   C := Cs
   C_eq := by
-    have hc := (lagIdem_complete Cs _ hv hnod).complete
+    have hc := (lagIdem_complete Cs _ hd hnod).complete
     rw [spectralElement]
-    calc Cs = Cs * ∑ k, lagIdem Cs (casPts qF n) k := by rw [hc, mul_one]
+    calc Cs = Cs * ∑ k, lagIdem Cs (casPts qS n) k := by rw [hc, mul_one]
       _ = _ := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl (fun k _ => ?_)
         rw [mul_lagIdem Cs _ hnod]; rfl
   J_eq := by
-    have hc := (lagIdem_complete Cs _ hv hnod).complete
-    apply smul_right_injective B h2
+    have hc := (lagIdem_complete Cs _ hd hnod).complete
+    have hinj : Function.Injective (fun y : B => (qp qS 2 - 1) • y) := by
+      intro y y' hyy
+      have hyy' : (qp qS 2 - 1) • y = (qp qS 2 - 1) • y' := hyy
+      calc y = (Ring.inverse (qp qS 2 - 1) * (qp qS 2 - 1)) • y := by
+            rw [Ring.inverse_mul_cancel _ h2, one_smul]
+        _ = Ring.inverse (qp qS 2 - 1) • ((qp qS 2 - 1) • y') := by rw [← hyy', smul_smul]
+        _ = y' := by rw [smul_smul, Ring.inverse_mul_cancel _ h2, one_smul]
+    apply hinj
     simp only
     rw [spectralElement, Finset.smul_sum, eq_sub_of_add_eq hop]
-    have hCs : Cs = ∑ k, casPts qF n k • lagIdem Cs (casPts qF n) k := by
-      calc Cs = Cs * ∑ k, lagIdem Cs (casPts qF n) k := by rw [hc, mul_one]
+    have hCs : Cs = ∑ k, casPts qS n k • lagIdem Cs (casPts qS n) k := by
+      calc Cs = Cs * ∑ k, lagIdem Cs (casPts qS n) k := by rw [hc, mul_one]
         _ = _ := by
           rw [Finset.mul_sum]
           exact Finset.sum_congr rfl (fun k _ => mul_lagIdem Cs _ hnod k)
@@ -345,31 +426,22 @@ noncomputable def jimboOfCasimirSpectrum {B : Type*} [Ring B] [Algebra F B] (n :
     rw [smul_smul, smul_smul, ← sub_smul]
     congr 1
     have hk : (k : ℕ) ≤ n - k := by have := k.2; omega
-    have s := jm_spectral qF hk
+    have s := jm_spectral qS hk
     rw [show n - k - k = n - 2 * k by omega,
       show ((n - k : ℕ) : ℤ) + (k : ℕ) - 1 = (n : ℤ) - 1 by
         have := k.2; push_cast [show (k : ℕ) ≤ n by omega]; ring] at s
     rw [casPts]
     linear_combination -s
 
-theorem casPts_injective (hq : InfiniteOrder qF) (n : ℕ) : Function.Injective (casPts qF n) := by
-  intro k k' h
-  have := cas_injective qF hq h
-  have hk := k.2; have hk' := k'.2
-  ext; omega
-
-theorem qp_two_sub_one_ne (hq : InfiniteOrder qF) : qp qF 2 - 1 ≠ 0 := by
-  intro h
-  have := hq 2 (by rw [sub_eq_zero] at h; exact h)
-  omega
-
-/-- **The duality data on `V^{⊗n}` for every `n`**, over a field with `q` of infinite order,
-from the Casimir minimal polynomial alone: the JM side (`J_eq`) is now proved, not assumed. -/
-noncomputable def jimboTower {F : Type u} [Field F] {qF : Fˣ} (hq : InfiniteOrder qF) (n : ℕ)
-    (hnod : aeval (tower qF n).ρ.cas (Lagrange.nodal Finset.univ (casPts qF n)) = 0) :
-    TwoRowJimboData qF (tower qF n).A n :=
-  jimboOfCasimirSpectrum n (jmJ qF n) _ (jm_casimir_every_n n) (qp_two_sub_one_ne hq)
-    (casPts_injective hq n) hnod
+/-- **The duality data on `V^{⊗n}` for every `n`**, over any commutative ring in which `q² − 1`
+and the differences of the Casimir eigenvalues are units (e.g. a field with `q` of infinite order,
+by `cas_injective`), from the Casimir minimal polynomial alone: the JM side is proved. -/
+noncomputable def jimboTower {S : Type u} [CommRing S] {qS : Sˣ} (n : ℕ)
+    (h2 : IsUnit (qp qS 2 - 1))
+    (hd : ∀ i j, i ≠ j → IsUnit (casPts qS n i - casPts qS n j))
+    (hnod : aeval (tower qS n).ρ.cas (Lagrange.nodal Finset.univ (casPts qS n)) = 0) :
+    TwoRowJimboData qS (tower qS n).A n :=
+  jimboOfCasimirSpectrum n (jmJ qS n) _ (jm_casimir_every_n n) h2 hd hnod
 
 end JimboData
 
