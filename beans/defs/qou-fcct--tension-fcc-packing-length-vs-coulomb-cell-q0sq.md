@@ -8,7 +8,7 @@ tags:
     - stability
     - nuclear-radius
 created_at: 2026-12-04T16:50:00Z
-updated_at: 2026-12-04T16:50:00Z
+updated_at: 2026-12-05T10:45:00Z
 parent: qou-usft
 ---
 
@@ -23,3 +23,5 @@ The coefficient each observable needs runs from q0^2 (A <= 7) to ~0.83 (heavy, a
 Rules: no fitting, preregister, no empirical values in proofs.
 
 2026-12-05 (thread "Derive one radius law and q0 pin factor", PR #11760, issue #11759): law H, literature first (Helm 1956, Myers 1973). The two lengths are two moments of one density: α uses the half-density radius (c_fcc), Coulomb the rms-equivalent one, c_eq(A)² = c_fcc² + 5σ²/λ̄² A^{-2/3}, σ = 0.83 fm from c(3) = q0². Mirror median 4.85 % (L2 7.78 %), α unchanged. H4 failed (rms-equivalent is only O((σ/R)³) accurate; exact-energy anchor gives σ = 0.89 fm, same result). Still one choice: σ comes from the Conditional c(3) = q0². Next: derive σ from the strand profile, then c(3) ≈ q0² becomes a prediction. Fermi-gas a_kin under law H: 11.68 MeV (was 8.03 at c = 1), not re-scored. Lean OneRadiusLawMoments sorry-free. Kept open.
+
+2026-12-05 (thread "Derive surface width sigma from strands", issue #11816, PR #11829): σ derived from the strands. Charge density = FCC core folded with the Yukawa of the production strand-pair range λ̄_π/2 (StrandPairBondRange, FRDM shape), exact Coulomb energy, no anchor: c(3) = 1.2423 vs q0² = 1.2321 (+0.83 %); mirror median 3.09 % (law H 4.85 %). k = 1 / 3 give +57.8 % / −15.2 %. All 5 preregistered predictions held. Reading only: why a q-free fold matches q0² is not explained (may be coincidence). Wiring needs a Lean conjecture class + owner decision. Kept open.
