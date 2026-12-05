@@ -16,7 +16,7 @@ The logarithm branches, the flattened Rogers dilogarithm and the pentagon stay i
 transcendental file.
 -/
 
-namespace QOU.QBeta.FiveTwo
+namespace FiveTwo
 
 /-- The 5₂ saddle cubic **is** the branch equation `y² = (1−y)³`.
 
@@ -121,4 +121,4 @@ theorem sum_distribution_of_duplication
   exact Finset.sum_congr rfl fun j _ => hdup (u j)
 
 
-end QOU.QBeta.FiveTwo
+end FiveTwo
