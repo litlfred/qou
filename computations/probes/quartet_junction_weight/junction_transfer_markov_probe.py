@@ -1,10 +1,11 @@
 """Unprojected (all-sector Markov weight) junction series J(a,b)/b_pair from transfer_engine.py, a+b <= 12.
 Cross-check against the committed dense-engine values (junction-block-size*.witness.json) to 12 digits."""
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, os
 import mpmath as mp
 from qou_substrate.witness import _mpf_strict_json_default as _j
 from qou_substrate.witness import q0_stamped
-HERE = os.path.dirname(os.path.abspath(__file__)); mp.mp.dps = 40
+HERE = os.path.dirname(os.path.abspath(__file__)); set_compute_dps(40)
 M = {int(k): mp.mpf(v) for k, v in json.load(open(os.path.join(HERE, "transfer_M1markov_1_2_3_4_5_6_7_8_9_10_11_12_dps85.json"))).items()}
 J = lambda a, c: M[a] + M[c] - M[a + c]
 ref = json.load(open(os.path.join(HERE, "junction-block-size-m5.witness.json")))["result"]
