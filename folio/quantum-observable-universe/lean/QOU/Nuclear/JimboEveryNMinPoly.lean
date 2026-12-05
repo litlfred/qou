@@ -7,7 +7,17 @@ import QOU.Nuclear.JimboEveryN
 /-!
 # The Casimir minimal polynomial on `V^{⊗n}`
 
-Any commutative ring `R`, `q : Rˣ`. No `sorry`, no `ℝ`.
+Any commutative ring `R`, `q : Rˣ` generic (`q^a − 1` a unit for `a ≠ 0`). No `sorry`, no `ℝ`.
+
+This removes the last input of `jimboTower` (PR #11729):
+
+* `tensorV_cas_quadratic`: on `M ⊗ V`, `C'² − [2]cC' + c² + (q − q⁻¹)² = 0` with `c = C ⊗ 1`
+  (needs the commutator relation `EFrel` and the centrality of `C`, both proved here).
+* `cas_two_eq_zero`: with `E`, `F` nilpotent and the weights of `V^{⊗N}`, nothing has Casimir
+  `2 = cas(−1)`; a top-down weight argument and the Cartan involution `swap`. This kills the
+  spurious root that the quadratic relation produces at the `cas(0)` block.
+* `tower_cas_nodal`: `∏_{k ≤ n/2} (C − cas(n − 2k)) = 0` on `V^{⊗n}` for every `n`.
+* `jimboTowerGeneric`: `TwoRowJimboData` on `V^{⊗n}` for every `n`, unconditionally.
 -/
 
 set_option autoImplicit false
@@ -640,6 +650,67 @@ theorem tensorV_cas_block (ρ : UqRep q A) (hEF : ρ.EFrel) (m : ℤ) (e : A)
     ← smul_smul]
   rw [← hQ]; abel
 
+/-- **One step up the tower.** If `∏_k (C − cas(n − 2k))` kills the Casimir of `M`, then
+`(C' − 2)·∏_k (C' − cas(n + 1 − 2k))` kills the Casimir of `M ⊗ V`. -/
+theorem tensorV_nodal_two (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q) (n : ℕ)
+    (hC : aeval ρ.cas (Lagrange.nodal Finset.univ (casPts q n)) = 0) :
+    aeval ρ.tensorV.cas ((X - C 2) * Lagrange.nodal Finset.univ (casPts q (n + 1))) = 0 := by
+  have hc := (lagIdem_complete ρ.cas (casPts q n) (casPts_sub_isUnit hg n) hC).complete
+  rw [← mul_one (aeval _ _), ← diag2_one, ← hc, diag2_sum, Finset.mul_sum]
+  refine Finset.sum_eq_zero (fun k _ => ?_)
+  have hk := k.2
+  have he : ρ.cas * lagIdem ρ.cas (casPts q n) k =
+      casZ q ((n : ℤ) - 2 * (k : ℕ)) • lagIdem ρ.cas (casPts q n) k := by
+    rw [mul_lagIdem _ _ hC, casPts_eq]
+  have hw := tensorV_cas_block ρ hEF _ _ he
+  refine aeval_mul_eq_zero_of_two_roots _ _ _ _ (casZ_sub_isUnit hg (by omega) (by omega)) hw _
+    ?_ ?_
+  · have ha : casZ q ((n : ℤ) - 2 * (k : ℕ) + 1) = casPts q (n + 1) ⟨k, by omega⟩ := by
+      rw [casPts_eq]; congr 1; push_cast; ring
+    rw [ha, eval_mul, Lagrange.eval_nodal_at_node (Finset.mem_univ _), mul_zero]
+  · by_cases h0 : 2 * (k : ℕ) = n
+    · have : casZ q ((n : ℤ) - 2 * (k : ℕ) - 1) = 2 := by
+        rw [← casZ_neg_one (q := q)]; congr 1; omega
+      rw [this, eval_mul, eval_sub, eval_X, eval_C, sub_self, zero_mul]
+    · have hb : casZ q ((n : ℤ) - 2 * (k : ℕ) - 1) = casPts q (n + 1) ⟨k + 1, by omega⟩ := by
+        rw [casPts_eq]; congr 1; push_cast; ring
+      rw [hb, eval_mul, Lagrange.eval_nodal_at_node (Finset.mem_univ _), mul_zero]
+
 end Step
+
+/-! ### The Casimir minimal polynomial on `V^{⊗n}`, and the duality data unconditionally -/
+
+section Main
+
+open Polynomial
+
+theorem two_sub_casPts_isUnit (hg : Generic q) (n : ℕ) (i : Fin (n / 2 + 1)) :
+    IsUnit ((2 : R) - casPts q n i) := by
+  rw [← casZ_neg_one (q := q), casPts_eq]
+  have := i.2
+  exact casZ_sub_isUnit hg (by omega) (by omega)
+
+/-- **The Casimir minimal polynomial on `V^{⊗n}`**, every `n`, `q` generic:
+`∏_{k ≤ n/2} (C − cas(n − 2k)) = 0`. -/
+theorem tower_cas_nodal (hg : Generic q) :
+    ∀ n : ℕ, aeval (tower q n).ρ.cas (Lagrange.nodal Finset.univ (casPts q n)) = 0
+  | 0 => by
+    show aeval (trivialRep (q := q)).cas (Lagrange.nodal Finset.univ (casPts q 0)) = 0
+    unfold Lagrange.nodal
+    rw [Fin.prod_univ_one]
+    simp [UqRep.cas, trivialRep, casPts, cas]
+  | n + 1 =>
+    nodal_of_nodal_mul_two (tower q (n + 1)).ρ (tower_EFrel (n + 1)) hg (n + 1) (n + 2)
+      (tower_E_nil (n + 1)) (tower_F_nil (n + 1)) (tower_K_nodal (n + 1)) (casPts q (n + 1))
+      (casPts_sub_isUnit hg (n + 1)) (two_sub_casPts_isUnit hg (n + 1))
+      (tensorV_nodal_two (tower q n).ρ (tower_EFrel n) hg n (tower_cas_nodal hg n))
+
+/-- **The Jimbo duality data on `V^{⊗n}` for every `n`, with no hypothesis beyond `q` generic.**
+The isotypic idempotents are polynomials in the Casimir, and the Jucys–Murphy sum acts on the
+`k`-th block by the two-row content sum. -/
+noncomputable def jimboTowerGeneric (hg : Generic q) (n : ℕ) : TwoRowJimboData q (tower q n).A n :=
+  jimboTower n (hg 2 (by norm_num)) (casPts_sub_isUnit hg n) (tower_cas_nodal hg n)
+
+end Main
 
 end QOU.Nuclear.JimboEveryN
