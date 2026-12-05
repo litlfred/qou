@@ -48,7 +48,18 @@ word. No convention-D trace observable sees χ alone; only χ times the orientat
 seen. The words are oriented by N5 (positive lepton ladder) and the pin chooses `q₀ > 1`, so χ is
 the relative orientation of those two existing choices. C acts on coefficients and fixes real `q₀`;
 every trace observable at real `q₀` lies in `ℚ(q₀)` and is fixed by it, so C is seen only by data
-that carry `i` (Stokes phases, chirality `γ = ι e₁e₂`, Bring's complex structure). Reading for C.
+that carry `i` (Stokes phases, chirality `γ = ι e₁e₂`, Bring's complex structure).
+
+**C is not fixed by any of the non-sl₂ structure either** (`HeckeTemperleyLieb/ConjugationInvisible.lean`,
+Derived for the trace part): a ring automorphism fixing `q` fixes every value `f(q)g(q)⁻¹q⁻ⁿ`,
+`f, g ∈ ℤ[X]`, which is the shape of every trace observable. Bring's conjugation `c` is a central,
+fixed-point-free isometry (`BringReflectionParity`): Bring is reflexible, so no S₅-equivariant
+Bring datum fixes the orientation. The Dirac relations are symmetric under `γ ↦ −γ`
+(`OneOrderingSignBits`, PR 11357). So C is the orientation of the one archimedean step (the choice
+of complex embedding, `√−1`). It can be tied to the other conventions (Bring's orientation, the
+Stokes phase, the chirality grading are one bit up to derived relative signs, PR 11357), but no
+algebraic datum can fix it. Mod 5, where `2² = −1`, the mirror becomes inner (`BringChiralityBits`):
+that is where χ and C meet algebraically.
 
 ## Linkages to the open unknowns (Reading unless marked)
 
