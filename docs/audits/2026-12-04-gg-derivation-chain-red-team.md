@@ -203,3 +203,19 @@ definition.
 Next: front C's `JimboImageTower` (PR 11624) shows ker ρ_n is the three-row part on the Jimbo
 image. Together with `traceRadicalIdeal_eq_ker` this should identify H_n/rad with the Jimbo
 image (TL_n acting on (K²)^{⊗n}), which `MarkovQuotientCounit` lists as not yet in the corpus.
+
+### 6.3 On Temperley–Lieb (Dec 5)
+
+The identification proposed at the end of §6.2 was already on main:
+`JimboKernelGeneric.tlTraceQuotEquiv` gives TL_{n+1}(q + q⁻¹) ≅ H_{n+1}(q)/rad, with
+e_i ↦ π(q − σ_i), and `ker_jimbo_eq_traceRadicalIdeal_generic` gives ker(Jimbo) = rad. Front C's
+`JimboImageTower` puts these levels in a tower. Transported through that isomorphism
+(`TraceQuotFrobeniusGram`, section `TemperleyLieb`):
+
+10. With the descended Ocneanu trace, TL_{n+1}(q + q⁻¹) is a symmetric algebra
+    (`tlTrace_comm`) whose trace form is non-degenerate (`tl_pairing_nondegenerate`). It is
+    separable: its handle element is central and a unit (`tlHandle_central_isUnit`). Its
+    genus-g sums are Σ_{ℓ(λ) ≤ 2} y_λ f^λ (f^λ/y_λ)^g (`tlTrace_tlHandle_pow`).
+
+So the "Frobenius pairing" step of the chain holds on TL_{n+1}(δ), δ = q + q⁻¹, in its own
+presentation, for q generic in any field of characteristic zero.
