@@ -50,4 +50,13 @@ theorem IsSolutionTorsor.existsUnique_smul_eq [IsSolutionTorsor G X] (x y : X) :
   have : (g⁻¹ * h) • x = x := by rw [mul_smul, hh, ← hg, ← mul_smul, inv_mul_cancel, one_smul]
   exact (inv_mul_eq_one.mp (IsSolutionTorsor.free (G := G) _ _ this)).symm
 
+/-- **A proper instance: the trivial torsor.** A group acts freely and transitively on itself by
+left multiplication. -/
+instance instRegular (G : Type*) [Group G] : IsSolutionTorsor G G where
+  nonempty := ⟨1⟩
+  free g x h := by
+    have : g * x = x := h
+    simpa using this
+  transitive x y := ⟨y * x⁻¹, by simp⟩
+
 end MathlibExt.SolutionTorsor

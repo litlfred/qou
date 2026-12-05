@@ -1,0 +1,20 @@
+import json, pathlib
+from decimal import Decimal as mpf, getcontext
+getcontext().prec = 40
+log = lambda x: x.ln()
+sqrt = lambda x: x.sqrt()
+q = mpf("1.109978582751380807591669095610768879874"); h = q - 1/q
+C = {"E0": mpf("4.22748335562903055"), "m_e": mpf("0.51099895"), "MorseD": mpf("2.32"),
+     "Morse_hw_half": mpf("13.865"), "Qb_zD": mpf("0.4447004085"), "Qb_scored": mpf("0.65185631"),
+     "Qb_zq": mpf("0.87989056126"), "Qb_retired": mpf("0.783645827375"), "E0_wbar": mpf("4.22748335562903055")*mpf("0.005713020406"),
+     "E0_h": mpf("4.22748335562903055")*h}
+F = {"1": mpf(1), "1/2": mpf(1)/mpf(2), "1/3": mpf(1)/mpf(3), "1/4": mpf(1)/mpf(4), "1/8": mpf(1)/mpf(8), "h": h, "h2": h*h, "q": q, "1/q": 1/q, "h/2": h/2}
+lo, hi = mpf("1.72"), mpf("1.85")
+vals = {f"{c}*{f}": cv*fv for c, cv in C.items() for f, fv in F.items()}
+hits = {k: str(v) for k, v in vals.items() if lo <= v <= hi}
+logs = [log(v) for v in vals.values()]
+spread = max(logs) - min(logs)
+null = len(vals) * (log(hi) - log(lo)) / spread
+res = {"N": len(vals), "hits": hits, "n_hits": len(hits), "null_expected": str(null), "null_2sigma_bound": str(null + 2*sqrt(null)),
+       "label": "comparison only; scope (a); nothing wired"}
+pathlib.Path(__file__).with_name("result.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
