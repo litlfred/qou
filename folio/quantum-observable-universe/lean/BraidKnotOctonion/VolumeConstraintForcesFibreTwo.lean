@@ -107,7 +107,7 @@ import BraidKnotOctonion.FibreCategoricalTraceForcesJones
 
 namespace QOU.BraidsAndKnots
 
-open QOU.Eightfold.RowCapObstruction
+open RowCapObstruction
 
 variable {R : Type*} [CommRing R]
 

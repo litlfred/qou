@@ -61,7 +61,7 @@ transported across the basis relabelling in `H4BasisBridge`. The change of basis
 is still what relates the two 24-word tables; only its direction changed.
 
 The route that avoids both a second Gram closure and the basis change is
-`QOU.Machinery.BilinearTrace.gram_symm_of_rep_decomp`: if `trM4` decomposes as a
+`BilinearTrace.gram_symm_of_rep_decomp`: if `trM4` decomposes as a
 finite weighted sum of representation traces, each multiplicative on `mulNF₄`,
 Gram symmetry follows with no per-pair computation. `HeckeH4Wedderburn.wedderburn₄`
 supplies exactly those representations — the five block projections of

@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 namespace QOU.Transcendental.Zeta.NegativeIntegerAlgebraic
 
-open PowerSeries QOU.Infra.NegativePolylog
+open PowerSeries NegativePolylog
 
 /-- **`ζ(−k)` over `ℚ`.** `riemannZeta (−k)` is the cast of the rational number
 `coeff_{k+1}(h^{k+1} Li_{−k}(e^{−h}))`, the constant term of `Li_{−k}(e^{−h})`, computed in `ℚ⟦h⟧`. -/

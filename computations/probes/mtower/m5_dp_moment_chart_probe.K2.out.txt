@@ -1,0 +1,14 @@
+Hopf s0^2    k=1  R^dp =    1.02585114222  x<=1: True   stab+ ratio = 2.938008315
+Hopf s0^2    k=2  R^dp =    1.16775109121  x<=1: True   stab+ ratio = 4.035625509
+Hopf s0s1s0  k=1  R^dp =    3.01395918618  x<=1: True   stab+ ratio = 1.247927708
+Hopf s0s1s0  k=2  R^dp =    4.71260609215  x<=1: True   stab+ ratio = 1.757286576
+trefoil      k=1  R^dp =    2.13880335842  x<=1: True   stab+ ratio = 1.586737138
+trefoil      k=2  R^dp =    2.50935079997  x<=1: True   stab+ ratio = 2.437710909
+fig-8        k=1  R^dp =    2.74999255371  x<=1: True   stab+ ratio = 4.598379318
+fig-8        k=2  R^dp =    3.71094289084  x<=1: True   stab+ ratio = 10.54779192
+G cell       k=1  R^dp =   0.997122350922  x<=1: False   stab+ ratio = 3.012967414
+G cell       k=2  R^dp =   0.941240240198  x<=1: False   stab+ ratio = 4.706708837
+Hopf # trefoil   k=1  #-ratio = 0.982174154536
+Hopf # trefoil   k=2  #-ratio = 0.940247948186
+trefoil # fig-8  k=1  #-ratio = 0.900082647044
+trefoil # fig-8  k=2  #-ratio = 0.810046285173

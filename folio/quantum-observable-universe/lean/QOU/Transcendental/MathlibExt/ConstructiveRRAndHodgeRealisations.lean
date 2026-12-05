@@ -22,7 +22,7 @@ transcendental boundary while the algebraic `MathlibExt/` theorems remain `ℝ`/
 
 set_option autoImplicit false
 
-namespace QOU.Transcendental.ConstructiveRRAndHodgeRealisations
+namespace ConstructiveRRAndHodgeRealisations
 
 open QOU RiemannRochRational CellularHodge
 
@@ -83,4 +83,4 @@ def cellularFermionReal : QOU.Fermion (Fin 3 × Bool) where
   vertical_nontrivial := ⟨(0, true), by
     simp [cellularQHarmonicFormReal, algQHarmonicFormToReal, cellularAlgQHarmonicForm]⟩
 
-end QOU.Transcendental.ConstructiveRRAndHodgeRealisations
+end ConstructiveRRAndHodgeRealisations
