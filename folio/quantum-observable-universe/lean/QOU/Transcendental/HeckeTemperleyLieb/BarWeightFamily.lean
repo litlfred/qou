@@ -61,6 +61,7 @@ Bean `qou-79wa`; the open half of `qou-i01a`.
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
+import QOU.Core.BarWeightAlgebra
 
 namespace QOU.Hecke.BarWeightFamily
 
@@ -79,10 +80,11 @@ theorem bar_weight_bar_eq_one_sub {q : ℝ} (hq : 0 < q) (k : ℝ) :
     wbar q k = 1 - w q k := by
   have h1 : (0 : ℝ) < q ^ k := Real.rpow_pos_of_pos hq k
   have h2 : (0 : ℝ) < q ^ (-k) := Real.rpow_pos_of_pos hq (-k)
-  have hs : q ^ k + q ^ (-k) ≠ 0 := by positivity
-  simp only [w, wbar]
-  field_simp
-  ring
+  have hinv : q ^ (-k) = (q ^ k)⁻¹ := Real.rpow_neg hq.le k
+  have hs : q ^ k + (q ^ k)⁻¹ ≠ 0 := by rw [← hinv]; positivity
+  have := QOU.Core.BarWeightAlgebra.weightBar_eq_one_sub hs
+  simpa only [w, wbar, QOU.Core.BarWeightAlgebra.weight,
+    QOU.Core.BarWeightAlgebra.weightBar, hinv] using this
 
 /-- `w_0 = 1/2`: the corpus's averaging rule is the undeformed member. -/
 theorem weight_zero : ∀ q : ℝ, 0 < q → w q 0 = 1 / 2 := by
