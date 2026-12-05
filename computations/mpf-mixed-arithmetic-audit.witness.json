@@ -3,19 +3,44 @@
   "name": "mpf-mixed-arithmetic-audit",
   "description": "Static detection of arithmetic mixing an mpmath value with a float64-sourced one. Sits between the value-level padding ratchet (blind once a float64 is multiplied by anything exact) and the construction-level mpf(<float>) gate (blind because no mpf() call is involved). Advisory: high-recall candidates for agent verdict.",
   "data": {
-    "candidates": 0,
-    "marked": 13,
-    "files": 0,
+    "candidates": 2,
+    "marked": 16,
+    "files": 1,
     "baseline": 0,
-    "by_file": {},
-    "rows": []
+    "by_file": {
+      "computations/probes/shell_coulomb_attribution/deformed_well_probe.py": 2
+    },
+    "rows": [
+      {
+        "file": "computations/probes/shell_coulomb_attribution/deformed_well_probe.py",
+        "line": 259,
+        "kind": "serialized",
+        "detail": "_fmt(<float64-tainted>)",
+        "source": "print(\"M3\", P._fmt(M3), flush=True)",
+        "taint_name": "M3",
+        "taint_origin_line": 258,
+        "taint_origin_source": "M3 = {\"spherical_beta0\": R.arm(rad, dB_sph), \"deformed_beta_star\": R.arm(rad, dB_def)}",
+        "class": "CANDIDATE"
+      },
+      {
+        "file": "computations/probes/shell_coulomb_attribution/deformed_well_probe.py",
+        "line": 280,
+        "kind": "serialized",
+        "detail": "_fmt(<float64-tainted>)",
+        "source": "w.add_data(\"M3_D15a_refit\", P._fmt(M3))",
+        "taint_name": "M3",
+        "taint_origin_line": 258,
+        "taint_origin_source": "M3 = {\"spherical_beta0\": R.arm(rad, dB_sph), \"deformed_beta_star\": R.arm(rad, dB_def)}",
+        "class": "CANDIDATE"
+      }
+    ]
   },
   "scriptFile": "mpf_mixed_arithmetic_audit.py",
   "scriptHash": "d7e9d09508b5",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
-  "commitSha": "9b22d2a1a77b502c32fe7eab5f904669f6c0d7f2",
+  "scriptCommitSha": "f7a1a71c9b465ed1a0a28c29fdd34b1a243cccd7",
+  "commitSha": "6f5f756749e63959d44d33554f7761e79eb5d5d1",
   "engine": "python",
-  "computedAt": "2026-12-04T09:34:58.076266+00:00",
+  "computedAt": "2026-12-05T16:56:46.553710+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
