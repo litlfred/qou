@@ -48,3 +48,27 @@ Caveat: "need" trusts the corpus Coulomb step; the mirror check on main gives 0.
 need may be about 0.7 MeV larger at c = 1.
 
 Companion: bond-class isospin audit in PR #11744 (qou-o16c): the bond-class step is a near-constant Wigner-like term; the quadratic asymmetry is mostly kinetic (Pauli ladder).
+
+## Pairing: what the remainder asks for, and the one corpus candidate (bean `qou-r6r0`)
+
+`pairing_remainder_probe.py` splits the remainder after production + Pauli ladder as base + P·s, with s = +1 for an odd-odd
+parent, −1 for even-even and 0 for odd A. This is the step a per-species pair bonus P gives
+(B ⊃ P·⌊Z/2⌋ + P·⌊N/2⌋). It is a measurement of what the target asks for, not a fit that enters anything.
+
+| A band | base | P | odd-A mean | rms before → after |
+|---|---:|---:|---:|---:|
+| 2–16 | 3.05 | 0.23 | 3.28 | 4.77 → 3.69 |
+| 17–56 | 1.60 | 2.12 | 1.58 | 4.45 → 3.79 |
+| 57–150 | 1.31 | 1.16 | 1.22 | 3.30 → 2.85 |
+| 151–300 | 1.95 | 1.22 | 1.92 | 4.01 → 3.26 |
+| all | 1.59 | 1.31 | 1.53 | 3.78 → 3.21 |
+
+The odd-A means match the base, so the parity structure is a clean pair bonus on top of the ladder's own mean-field
+odd-even. Pairing removes only part of the scatter; the rest (rms ≈ 3 MeV) is shell structure (`qou-jn4w`).
+
+**Corpus candidate.** The production like-bond weight uses the projector weight w₂ (j ≥ 2 even), and the pn bond uses w₀
+(j ≥ 0 even). The difference is exactly the j = 0 channel of one bond: b_pair·(1 − w_like/pn) = 0.4828 MeV at q₀. A reading
+"a time-reversed like pair re-opens the j = 0 channel on the bond it shares" gives P = 0.4828, which is 37 % of the bulk value
+(1.16–1.22 for A > 56). Sharing all three strand-pair ports would give 1.448, but that multiplicity was named after the
+target was seen, so it is not evidence and is not adopted. No corpus rule fixes the multiplicity yet. The scope-(a) result is
+negative: the pairing strength is still open, with one derived per-bond quantum (0.4828 MeV) on record.
