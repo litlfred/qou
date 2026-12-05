@@ -1,0 +1,2 @@
+{"A": 4, "word": "V4V5V4V8V4V5V9V4V7V7V5V9V0V1V2V0V6V9V1V2V7V5V3V2V8V9V5", "length": 27, "merges": 6, "pass_q0": true, "ratio": "0.0082329061175392319249", "bits": "6.92438250999346", "sw_dev": "1.58e-41"}
+{"A": 4, "word": "V3V5V9V7V3V6V1V7V5V8V6V3V4V1V8V6V7V9V1V1V0V1V4V8V8V9V0", "length": 27, "merges": 6, "pass_q0": true, "ratio": "0.0096985751937127271559", "bits": "6.68801146642907", "sw_dev": "1.72e-41"}

@@ -66,7 +66,7 @@ of unity.
 
 namespace QOU.Mass.BridgeAStokes
 
-open QOU.Mass.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeADeligneGauge
+open _root_.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeADeligneGauge
 open QOU.Mass.BridgeADeligneKZ
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Complex Set

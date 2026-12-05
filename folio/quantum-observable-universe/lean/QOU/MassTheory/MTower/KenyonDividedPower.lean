@@ -28,11 +28,11 @@ namespace QOU.MTowerF3c
 open MathlibExt.DividedPowerHurwitzRing MathlibExt.DividedPowerHurwitzRing.HurwitzSeries
 
 /-- The arctan power series over `ℚ`. -/
-noncomputable def arctanPS : PowerSeries ℚ :=
+def arctanPS : PowerSeries ℚ :=
   PowerSeries.mk fun n => if n % 2 = 1 then (-1 : ℚ) ^ (n / 2) / n else 0
 
 /-- `Ti₂(X) = Σ (-1)^k X^{2k+1}/(2k+1)²` over `ℚ`. -/
-noncomputable def ti2PS : PowerSeries ℚ :=
+def ti2PS : PowerSeries ℚ :=
   PowerSeries.mk fun n => if n % 2 = 1 then (-1 : ℚ) ^ (n / 2) / ((n : ℚ) ^ 2) else 0
 
 /-- Kenyon's arctan as an integral divided-power series. -/

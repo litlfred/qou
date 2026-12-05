@@ -37,7 +37,7 @@ Generic commutative ring; no analysis; no axiom.
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 
 open MvPowerSeries
 
@@ -129,7 +129,7 @@ end FormalGroupLaw
 
 section AffinePoly
 
-open TensorProduct QOU.Coproduct
+open TensorProduct _root_.Coproduct
 
 variable (R)
 
@@ -171,4 +171,4 @@ end AffinePoly
 
 end
 
-end QOU.FormalGroups
+end FormalGroups

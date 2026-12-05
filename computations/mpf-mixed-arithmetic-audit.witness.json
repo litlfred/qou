@@ -3,57 +3,19 @@
   "name": "mpf-mixed-arithmetic-audit",
   "description": "Static detection of arithmetic mixing an mpmath value with a float64-sourced one. Sits between the value-level padding ratchet (blind once a float64 is multiplied by anything exact) and the construction-level mpf(<float>) gate (blind because no mpf() call is involved). Advisory: high-recall candidates for agent verdict.",
   "data": {
-    "candidates": 3,
+    "candidates": 0,
     "marked": 13,
-    "files": 3,
+    "files": 0,
     "baseline": 0,
-    "by_file": {
-      "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": 1,
-      "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": 1,
-      "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": 1
-    },
-    "rows": [
-      {
-        "file": "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py",
-        "line": 172,
-        "kind": "serialized",
-        "detail": "_fmt(<float64-tainted>)",
-        "source": "for k, v in P._fmt(out).items():",
-        "taint_name": "out",
-        "taint_origin_line": 153,
-        "taint_origin_source": "out = {\"surface\": surf,",
-        "class": "CANDIDATE"
-      },
-      {
-        "file": "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py",
-        "line": 182,
-        "kind": "serialized",
-        "detail": "_fmt(<float64-tainted>)",
-        "source": "for k, v in P._fmt(out).items():",
-        "taint_name": "out",
-        "taint_origin_line": 162,
-        "taint_origin_source": "out = {\"D11a_kruppa_production_radius\": run(heavy, rt, F.LAM, C),",
-        "class": "CANDIDATE"
-      },
-      {
-        "file": "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py",
-        "line": 56,
-        "kind": "serialized",
-        "detail": "_fmt(<float64-tainted>)",
-        "source": "for k, v in P._fmt(out).items():",
-        "taint_name": "out",
-        "taint_origin_line": 44,
-        "taint_origin_source": "out = {\"range_fm\": mp.mpf(repr(rng)), \"t10_90_A208_fm\": mp.mpf(repr(thick)),",
-        "class": "CANDIDATE"
-      }
-    ]
+    "by_file": {},
+    "rows": []
   },
   "scriptFile": "mpf_mixed_arithmetic_audit.py",
   "scriptHash": "d7e9d09508b5",
-  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
-  "commitSha": "3713d66e414f14656b1e021497976bb5db41cd21",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "commitSha": "9b22d2a1a77b502c32fe7eab5f904669f6c0d7f2",
   "engine": "python",
-  "computedAt": "2026-12-05T10:04:09.061355+00:00",
+  "computedAt": "2026-12-04T09:34:58.076266+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

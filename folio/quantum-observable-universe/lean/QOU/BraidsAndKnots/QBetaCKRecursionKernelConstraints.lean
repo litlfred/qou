@@ -96,7 +96,7 @@ antecedent `hodd` is a modelling hypothesis from the #1887 swing narrative,
 proved nowhere — #1887's Lean establishes component parity (`sinh` bar-odd,
 and the bar-antisymmetric *part* of a Reeb holonomy is its `sinh` component),
 not pointwise oddness of `c₃`. An *exactly* bar-odd `a₁` would moreover have
-zero q=1 shadow (`QOU.QBeta.fixed_eval_two_mul_kills_bar_odd`), contradicting
+zero q=1 shadow (`ZBarParity.fixed_eval_two_mul_kills_bar_odd`), contradicting
 the §4(c) gate `c₃ → -2`. Established reading: `a₁` has a nonzero bar-ODD
 part (the anchor-swing channel); its bar-even part carries the shadow.
 

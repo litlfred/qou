@@ -10,6 +10,8 @@ Rogers–Abel five-term correction `log((1-u)/(1-uv)) · log((1-v)/(1-uv))`.
 -- Ref: [rogers1907] On Function Sum Theorems Connected with Σ x^n/n^2
 -- Ref: [abel1826] Note sur la fonction…
 -- Ref: [lewin1981] Polylogarithms and Associated Functions §1.6
+
+Archimedean step: T2 `rogersLogCorrection_eq_log_sub` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.BraidKnot
