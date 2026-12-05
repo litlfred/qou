@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.FieldSimp
+import Mathlib.RingTheory.Ideal.Span
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
@@ -122,6 +123,56 @@ theorem qBinom_mul_fact (k m : ℕ) :
       rw [qFact_succ q m] at h1
       rw [qFact_succ q k] at ihm
       linear_combination (qInt q (k + 1)) * h1 + (q ^ (k + 1) * qInt q (m + 1)) * ihm
+
+
+/-! ## The sheet ideals (division-free)
+
+`cPoch q a j = Π_{i<j} (1 − a qⁱ)` is the denominator `c_j` of sheet `j` of `G_q`
+(`QGammaAtlas.c`, over `ℚ`). Here it is stated over any commutative ring, so `a` may be the
+variable of `R[a]`. The chain `(c_0) ⊇ (c_1) ⊇ ⋯` of principal ideals and its vanishing loci are
+the algebraic data of the continuation; this is a statement about `c_j` only and says nothing
+about how it relates to other continuation formalisms. -/
+
+/-- `c_j(a) = Π_{i<j} (1 − a qⁱ)`. -/
+def cPoch (a : R) (j : ℕ) : R := ∏ i ∈ range j, (1 - a * q ^ i)
+
+@[simp] theorem cPoch_zero (a : R) : cPoch q a 0 = 1 := by simp [cPoch]
+
+theorem cPoch_succ (a : R) (j : ℕ) : cPoch q a (j + 1) = cPoch q a j * (1 - a * q ^ j) := by
+  simp [cPoch, Finset.prod_range_succ]
+
+theorem cPoch_dvd (a : R) {j k : ℕ} (h : j ≤ k) : cPoch q a j ∣ cPoch q a k := by
+  induction k, h using Nat.le_induction with
+  | base => exact dvd_rfl
+  | succ k _ ih => rw [cPoch_succ]; exact ih.mul_right _
+
+/-- **The chain of sheet ideals**: `(c_0) ⊇ (c_1) ⊇ ⋯`. -/
+theorem sheetIdeal_antitone (a : R) :
+    Antitone fun j => Ideal.span ({cPoch q a j} : Set R) := by
+  intro j k h
+  exact (Ideal.span_singleton_le_span_singleton).mpr (cPoch_dvd q a h)
+
+/-- `(c_0) = ⊤`: sheet `0` has no denominator. -/
+theorem sheetIdeal_zero (a : R) : Ideal.span ({cPoch q a 0} : Set R) = ⊤ := by
+  simp
+
+/-- **Regions decrease**: if `c_k(a)` is a unit (the point lies on sheet `k`), so is every
+`c_j(a)` with `j ≤ k`. -/
+theorem isUnit_cPoch_of_le (a : R) {j k : ℕ} (h : j ≤ k) (hk : IsUnit (cPoch q a k)) :
+    IsUnit (cPoch q a j) :=
+  isUnit_of_dvd_unit (cPoch_dvd q a h) hk
+
+/-- **Poles**: over a domain, `c_j(a) = 0` iff `a qⁱ = 1` for some `i < j`
+(the excluded points `x = −i` of `Γ_q`). -/
+theorem cPoch_eq_zero_iff [IsDomain R] (a : R) (j : ℕ) :
+    cPoch q a j = 0 ↔ ∃ i < j, a * q ^ i = 1 := by
+  unfold cPoch
+  rw [Finset.prod_eq_zero_iff]
+  simp only [Finset.mem_range]
+  refine exists_congr fun i => and_congr_right fun _ => ?_
+  constructor
+  · intro h; linear_combination -h
+  · intro h; linear_combination -h
 
 end CommRing
 
