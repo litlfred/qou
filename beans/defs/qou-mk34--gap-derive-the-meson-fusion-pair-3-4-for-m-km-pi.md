@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-20T08:13:33Z
-updated_at: 2026-12-05T09:08:00Z
+updated_at: 2026-12-05T10:20:00Z
 tags:
     - compute-accuracy
 parent: qou-3l2l
@@ -62,3 +62,8 @@ Closed post-merge: landed on `origin/main` in PR #9502 (`32c51829a9dc6887adc237c
 - **GMOR:** this route is the existing iff `m_s/m_d = 2[3][4]−1` (an equivalence). It is blocked on the open μ_u and μ_d. The bare torus-knot attempt was already negative.
 - The row stays Selected. Still open: a K/π definition whose mass functional gives `[3][4]` without choosing a channel or a fusion rule, or an independent derivation of `μ_s/μ_d`. **The bean stays open.**
 - **Reopened 2026-12-05.** A post-merge sweep marked this bean `completed` when #9502 merged. The gap is not derived, and AGENTS.md rule 13a forbids closing a bean while its open question stands.
+
+## 2026-12-05 — strands round 2 (PR #11777)
+- **γγ words:** none to try. N26 forces every meson word to the Hopf class σ₀^{±2}; flavour is not in the criterion, so K and π share one word. Any word functional gives ratio 1 (or q^{±2} for the mirror pair under the trace).
+- **Any word pair, convention-D trace:** scope (b). At q = 1 the trace of any word is 2^{c(w)} (Schur–Weyl on (ℂ²)^{⊗n}), so every K/π trace ratio is ±2^m there, vs [3]_1[4]_1 = 12. Lean `MesonJonesTraceUnitRatio.trace_reading_ne_p34` (sorry-free); covers square, inverse, Markov normalisations.
+- Open, narrowed: flavour can only enter through the module (channel/label). Derive the K and π modules, or μ_s/μ_d independently. **Bean stays open** (rule 13a).
