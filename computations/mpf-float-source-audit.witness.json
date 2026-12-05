@@ -188,7 +188,7 @@
       },
       {
         "file": "computations/probes/five_two_kappa/numhp.py",
-        "line": 23,
+        "line": 26,
         "class": "benign",
         "arg": "1.5",
         "source": "r=kashaev(N)/(mp.exp(N*zeta)*N**mp.mpf(1.5)*om)",
@@ -334,10 +334,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
-  "commitSha": "15cf4837f45953604368ef5e6fd9d2e4fd3da793",
+  "scriptCommitSha": "f7a1a71c9b465ed1a0a28c29fdd34b1a243cccd7",
+  "commitSha": "08cd918a9a99d2fa451fc54db3050c88cc6e63ba",
   "engine": "python",
-  "computedAt": "2026-12-05T14:21:08.457596+00:00",
+  "computedAt": "2026-12-05T16:48:48.482092+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
