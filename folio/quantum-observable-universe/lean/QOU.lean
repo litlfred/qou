@@ -190,6 +190,9 @@ import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
 import QOU.Core.B3AggSecantCharacterisation
+import QOU.Core.IntegerStabilityAlgebra
+import QOU.Transcendental.MassTheory.B3AggSecantExponent
+import QOU.Transcendental.MassTheory.IntegerStability
 import QOU.Core.GammaGammaEscapesSingleCrossing
 import QOU.Core.FiveTwoFlattenedPentagon
 import QOU.Core.FiveTwoExtendIdentification
