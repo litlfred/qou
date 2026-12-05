@@ -37,3 +37,17 @@ Timing at 85 digits, 4 cores: 18 strands (d = 4 862) 16 s; 21 strands (d = 58 78
 - The sparse constructor the card asked about now exists, and it was needed at 21 strands already. Cost of J(4,4) with it: d = 208 012, about (208012/58786)^2 x 90/78 = 14.5x the 21-strand run, roughly 7.6 hours on 4 cores at 85 digits (lower precision would shorten it). Not run.
 
 No Lean class added. Nothing wired. No empirical input.
+
+## Addendum: exact transfer-matrix evaluation; J(4,4) at 24 strands (same day)
+
+**Bottleneck.** Every cost in the engine was the column sweep: d^2 x word length ~ 3.5e9 x 78 Arb operations at 21 strands (1 890 s), and about 7.6 h estimated at 24. The sums being computed are `tr W` and `||W||_F^2` over the lowest-spin sector, and they have structure the sweep ignored.
+
+**Exact form.** `W = J N`, with `N = prod_i N_i` (generators 3i, 3i+1) and `J = prod_i J_i` (generators 3i+2, 3i+3). Each generator changes one path label given its two neighbours, so each block is a small matrix on two labels with the neighbouring labels as fixed context, and the blocks of a layer commute. Then `tr W = tr(J N)` and `||W||_F^2 = tr(W^T W) = tr((J^T J)(N N^T))`, both sums over pairs of paths with local factors, evaluated by a sweep along the path with a 4-position state (`transfer_engine.py`). Cost is polynomial in n; the sector dimension d appears only as an integer (path count).
+
+**Checks.** M(2..7) agree with the column engine to the 25 recorded digits (M(7) is the 21-strand 1 890 s run); the engine uses the same Arb entries. Time for M(1..12) together: under 1 s. M(12) is 36 strands, d = 477 638 700.
+
+**Result (J / b_pair, lowest-spin reading, `junction-transfer-table.witness.json`).** Row a = 2 stays smooth and positive: 0.548, 0.335, 0.252, 0.212, 0.165, 0.144, 0.109, 0.092, 0.064 for b = 2..10. Every junction with both blocks >= 3 nucleons is small or negative: J(3,3) = 0.213, J(3,4) = -0.00085, **J(4,4) = -0.131**, J(4,5) = -0.192, J(6,6) = -0.461.
+
+**Disclosure.** M(8) was printed before J(4,4) was formed, so -0.131 is an unregistered observation, not a prediction. It is nonetheless the quantity the earlier question was about: the 24-strand tetramer-tetramer junction in this reading is negative, far outside the audit's 0.25-0.45 neighbourhood, so this reading does not reproduce a contact weight near 0.33 at quartet size. Scope (a): the SU(2) lowest-spin projection of this functional only, not the SU(4) singlet; it excludes nothing else.
+
+**Other candidates.** The same dense/column pattern (sums over all paths of a sector) is used by `tetrahedral_3d_simplicial_binding.py` (`eval_word_m1`) and the probes that call it (`strand_level_audit_probe.py`, `framing_spin_orbit_belt_scale_probe.py`, `tetrahedral_3d_electrical_stokes_binding_table_probe.py`, `alpha_qalpha_inheritance_probe.py`). Whether their words factor into commuting local layers is not checked here; the full-Markov-weight sum (all sectors) needs the same sweep with the sector label summed.
