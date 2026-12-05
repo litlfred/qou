@@ -14,6 +14,7 @@ export default chapter({
         "macroscopic-stability-equivalence",
         "rh-reeb-spectral-dictionary",
         "rh-surreal-bound",
+        "rh-associator-gamma-relations",
         "rh-quantum-modular-continuation",
         "rh-mertens-convolution-form",
         "rh-cech-patching",
