@@ -6,7 +6,7 @@
     "counts": {
       "advisory-cast": 19,
       "marked-cast": 1,
-      "benign": 15
+      "benign": 16
     },
     "defects": [],
     "rows": [
@@ -76,7 +76,7 @@
       },
       {
         "file": "computations/deltalambda/he4_binding_k_stage2_probe.py",
-        "line": 194,
+        "line": 200,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "delta = mp.mpf(float(_avg_color_delta()))",
@@ -169,6 +169,14 @@
         "arg": "float(...)",
         "source": "need_virt = B_DEUT / mp.mpf(float(r_close))",
         "fix": null
+      },
+      {
+        "file": "computations/probes/cluster_point_group_coulomb/cluster_point_group_coulomb_probe.py",
+        "line": 207,
+        "class": "benign",
+        "arg": "1.5",
+        "source": "BALL = (mp.mpf(3) / 5) ** mp.mpf(1.5)",
+        "fix": "mpf(\"1.5\")"
       },
       {
         "file": "computations/probes/pairing_delta_overdetermination_probe.py",
@@ -268,7 +276,7 @@
       },
       {
         "file": "tools/qou-substrate/python/qou_substrate/precision.py",
-        "line": 165,
+        "line": 183,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "if isinstance(value, mpf) and value == mpf(float(value)):",
@@ -294,10 +302,10 @@
   },
   "scriptFile": "mpf_float_source_audit.py",
   "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "3139d64f9bf84796deccb90175041213e140f2e4",
+  "commitSha": "3713d66e414f14656b1e021497976bb5db41cd21",
   "engine": "python",
-  "computedAt": "2026-12-03T19:21:34.521048+00:00",
+  "computedAt": "2026-12-05T09:54:08.916344+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
