@@ -294,4 +294,62 @@ theorem UqRep.kill_top (ρ : UqRep q A) (hEF : ρ.EFrel) (c : R) :
       rw [sub_smul, sub_smul, ← hC, sub_sub, ← add_smul, ← e, sub_self]
     exact ((hu j le_rfl).smul_eq_zero).mp h0
 
+theorem UqRep.swap_EFrel (ρ : UqRep q A) (hEF : ρ.EFrel) : ρ.swap.EFrel := by
+  unfold UqRep.EFrel at hEF ⊢
+  simp only [UqRep.swap]
+  rw [← neg_sub, smul_neg, hEF, neg_sub]
+
+/-- `q` is *generic*: `q^a − 1` is a unit for every `a ≠ 0` (e.g. a field with `q` of infinite
+order). -/
+def Generic (q : Rˣ) : Prop := ∀ a : ℤ, a ≠ 0 → IsUnit (qp q a - 1)
+
+theorem qp_isUnit (q : Rˣ) (a : ℤ) : IsUnit (qp q a) := by
+  unfold qp; exact Units.isUnit _
+
+theorem two_sub_isUnit (hg : Generic q) {a : ℤ} (ha : a ≠ 0) :
+    IsUnit ((2 : R) - qp q a - qp q (-a)) := by
+  have hxy : qp q a * qp q (-a) = (1 : R) := by rw [← qp_add, add_neg_cancel, qp_zero]
+  have e : (2 : R) - qp q a - qp q (-a) = -(qp q (-a) * (qp q a - 1) ^ 2) := by
+    linear_combination (qp q a - 1) * hxy - 2 * hxy + hxy
+  rw [e]
+  exact ((qp_isUnit q (-a)).mul ((hg a ha).pow 2)).neg
+
+/-- The weights `q^{N − 2i}` of `V^{⊗N}`. -/
+def wPts (q : Rˣ) (N : ℕ) (i : Fin (N + 1)) : R := qp q ((N : ℤ) - 2 * (i : ℕ))
+
+theorem wPts_sub_isUnit (hg : Generic q) (N : ℕ) (i j : Fin (N + 1)) (hij : i ≠ j) :
+    IsUnit (wPts q N i - wPts q N j) := by
+  have e : wPts q N i - wPts q N j =
+      qp q ((N : ℤ) - 2 * (j : ℕ)) * (qp q (2 * ((j : ℕ) : ℤ) - 2 * (i : ℕ)) - 1) := by
+    rw [wPts, wPts, mul_sub, ← qp_add, mul_one]; congr 2; ring
+  rw [e]
+  refine (qp_isUnit q _).mul (hg _ ?_)
+  intro h; apply hij; ext; omega
+
+/-- **No Casimir value 2.** On a module where `E` and `F` are nilpotent and `K` has the weights of
+`V^{⊗N}`, nothing has Casimir `2 = cas(−1)`: this kills the spurious root of the quadratic
+relation at the `cas(0)` block. -/
+theorem UqRep.cas_two_eq_zero (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q) (N k : ℕ)
+    (hE : ρ.E ^ k = 0) (hF : ρ.F ^ k = 0)
+    (hK : Polynomial.aeval ρ.K (Lagrange.nodal Finset.univ (wPts q N)) = 0)
+    (e : A) (he : ρ.cas * e = (2 : R) • e) : e = 0 := by
+  have hc := (lagIdem_complete ρ.K (wPts q N) (wPts_sub_isUnit hg N) hK).complete
+  rw [← one_mul e, ← hc, Finset.sum_mul]
+  refine Finset.sum_eq_zero (fun i _ => ?_)
+  set v := lagIdem ρ.K (wPts q N) i * e
+  have hKv : ρ.K * v = qp q ((N : ℤ) - 2 * (i : ℕ)) • v := by
+    rw [← mul_assoc, mul_lagIdem _ _ hK, smul_mul_assoc]; rfl
+  have hCv : ρ.cas * v = (2 : R) • v := by
+    rw [← mul_assoc, lagIdem, ← aeval_mul_comm ρ.K ρ.cas ρ.cas_K.symm, mul_assoc, he,
+      mul_smul_comm]; rfl
+  by_cases hj : (0 : ℤ) ≤ (N : ℤ) - 2 * (i : ℕ)
+  · refine ρ.kill_top hEF 2 k v _ (fun j' hj' => ?_) (by rw [hE, zero_mul]) hKv hCv
+    have := two_sub_isUnit hg (a := j' + 1) (by omega)
+    exact this
+  · have hKi := ρ.Ki_of_K hKv
+    refine ρ.swap.kill_top (ρ.swap_EFrel hEF) 2 k v _ (fun j' hj' => ?_)
+      (by show ρ.F ^ k * v = 0; rw [hF, zero_mul]) hKi ?_
+    · exact two_sub_isUnit hg (a := j' + 1) (by omega)
+    · rw [ρ.swap_cas hEF]; exact hCv
+
 end QOU.Nuclear.JimboEveryN
