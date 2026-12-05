@@ -448,11 +448,11 @@ theorem epsClass_not_boundary (h a : R) (x : Fin 24 → R)
     Fin.succ_zero_eq_one, Fin.reduceSucc, Matrix.cons_val] at e1 e2
   linear_combination -e1 - e2
 
-/-- **Degree-one row of `H₄` is zero by `E₇`.** Over a field with `2 ≠ 0`,
+/-- **Degree-one row of `H₄` is zero by `E₇`.** Over an integral domain with `2 ≠ 0`,
 `h ≠ 0` and `(h² + 2)(h² + 3)(h² + 4) ≠ 0` (e.g. `ℚ(q)`): `L` and every
 `a₀ δ₁ + a₁ δ₂` die before `E₃`, `ε` dies before `E₇`, and none of them is
 a boundary. -/
-theorem h4_degree_one_row_dies_by_E7 {K : Type*} [Field K] (h : K) (h2 : (2 : K) ≠ 0)
+theorem h4_degree_one_row_dies_by_E7 {K : Type*} [CommRing K] [IsDomain K] (h : K) (h2 : (2 : K) ≠ 0)
     (h0 : h ≠ 0) (hq2 : h ^ 2 + 2 ≠ 0) (hq3 : h ^ 2 + 3 ≠ 0) (hq4 : h ^ 2 + 4 ≠ 0) :
     (∀ a : K, SurvivesTo h 0 lenDer a 3 → a = 0) ∧
     (∀ a0 a1 : K, SurvivesTo h (-5) (w0Pair a0 a1) 1 3 → a0 = 0 ∧ a1 = 0) ∧
