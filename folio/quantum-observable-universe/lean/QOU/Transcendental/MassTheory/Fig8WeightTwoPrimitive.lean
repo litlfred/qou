@@ -60,7 +60,7 @@ theorem fig8Class_nsmul_ne_zero {n : ℕ} (hn : n ≠ 0) : n • fig8Class zeta6
   intro h
   have h1 := congrArg regulator h
   rw [map_nsmul, zeta6, regulator_fig8Class, map_zero] at h1
-  have hpos : 0 < QOU.Archimedean.Cl_2 (Real.pi / 3) := QOU.Knot.Cl_2_pi_div_three_pos
+  have hpos : 0 < ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := QOU.Knot.Cl_2_pi_div_three_pos
   have hn' : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
   rw [nsmul_eq_mul] at h1
   nlinarith

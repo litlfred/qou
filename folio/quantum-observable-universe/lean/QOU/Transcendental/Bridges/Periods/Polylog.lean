@@ -39,7 +39,7 @@ theorem summable_liTwo (x : ℝ) (hx : |x| ≤ 1) :
 
 /-- **Bridge.** For rational `|x| ≤ 1`, `LiTwo x = value (liTwoStep x)`. -/
 theorem LiTwo_eq_value (x : ℚ) (hx : |x| ≤ 1) :
-    QOU.QPochhammer.LiTwo x = value (liTwoStep x hx) := by
+    QPochhammer.LiTwo x = value (liTwoStep x hx) := by
   have hx' : |(x : ℝ)| ≤ 1 := by exact_mod_cast hx
   have hlim := (summable_liTwo x hx').hasSum.tendsto_sum_nat
   have h3 := tendsto_realise (liTwoStep x hx)

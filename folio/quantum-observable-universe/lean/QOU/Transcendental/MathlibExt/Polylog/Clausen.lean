@@ -24,9 +24,9 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
 ## Reconciliation with the corpus
 
 * `clausenTwo` here is indexed from `n = 0` (the `n = 0` term is `sin 0/0 = 0`);
-  `clausenTwo_eq_Cl_2` identifies it with `QOU.Archimedean.Cl_2`
+  `clausenTwo_eq_Cl_2` identifies it with `ClausenFunctionMathlibFiller.Cl_2`
   (`ClausenFunctionMathlibFiller.lean`, indexed from `k + 1`). So
-  `QOU.Archimedean.Catalan_constant` is the series of `Cl_2_pi_div_two_eq_catalan_series`.
+  `ClausenFunctionMathlibFiller.Catalan_constant` is the series of `Cl_2_pi_div_two_eq_catalan_series`.
 * `QOU.Infra.Clausen.jonquiereWrongParity n K B = −(2π)^n/n! · B`
   (`ClausenSeries.lean`) is the *shape* of the right-hand sides here: at
   `θ = 2π/K` the even value is `(−1)^k/2 · jonquiereWrongParity (2k) K (B_{2k}(1/K))`
@@ -225,10 +225,10 @@ theorem hasSum_clausenTwo (θ : ℝ) :
     HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) (clausenTwo θ) :=
   (summable_clausenTwo θ).hasSum
 
-/-- **Reconciliation:** `clausenTwo` is the corpus's `QOU.Archimedean.Cl_2`
+/-- **Reconciliation:** `clausenTwo` is the corpus's `ClausenFunctionMathlibFiller.Cl_2`
 (`Σ_{k≥0} sin((k+1)θ)/(k+1)²`). -/
-theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = QOU.Archimedean.Cl_2 θ := by
-  unfold clausenTwo QOU.Archimedean.Cl_2
+theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = ClausenFunctionMathlibFiller.Cl_2 θ := by
+  unfold clausenTwo ClausenFunctionMathlibFiller.Cl_2
   rw [(summable_clausenTwo θ).tsum_eq_zero_add]
   simp
 
@@ -238,7 +238,7 @@ theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = QOU.Archimedean.Cl_2 θ 
 
 /-- `Cl₂(π) = 0`. -/
 @[simp] theorem clausenTwo_pi : clausenTwo π = 0 := by
-  rw [clausenTwo_eq_Cl_2, QOU.Archimedean.Cl_2_pi]
+  rw [clausenTwo_eq_Cl_2, ClausenFunctionMathlibFiller.Cl_2_pi]
 
 /-- `Cl₂` is odd: `Cl₂(−θ) = −Cl₂(θ)`. -/
 theorem clausenTwo_neg (θ : ℝ) : clausenTwo (-θ) = -clausenTwo θ := by
@@ -306,11 +306,11 @@ theorem clausenTwo_pi_div_two :
   rw [zero_add] at h2
   exact (hasSum_clausenTwo (π / 2)).unique h2
 
-/-- **Corpus Catalan carrier.** The corpus's `QOU.Archimedean.Catalan_constant`
+/-- **Corpus Catalan carrier.** The corpus's `ClausenFunctionMathlibFiller.Catalan_constant`
 (`= Cl_2(π/2)`) is the Catalan series `Σ_{m≥0} (−1)^m/(2m+1)²`. -/
 theorem Cl_2_pi_div_two_eq_catalan_series :
-    QOU.Archimedean.Catalan_constant = ∑' m : ℕ, (-1 : ℝ) ^ m / (2 * m + 1 : ℝ) ^ 2 := by
-  rw [QOU.Archimedean.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
+    ClausenFunctionMathlibFiller.Catalan_constant = ∑' m : ℕ, (-1 : ℝ) ^ m / (2 * m + 1 : ℝ) ^ 2 := by
+  rw [ClausenFunctionMathlibFiller.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
     clausenTwo_pi_div_two]
 
 end QOU.Transcendental.Polylog.Clausen
