@@ -80,6 +80,7 @@ import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.BlochWignerArgumentAlgebra
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle

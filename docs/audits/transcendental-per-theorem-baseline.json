@@ -812,7 +812,7 @@
   "QOU/Transcendental/QCalculus/FaddeevRigidityMeromorphic.lean": 2,
   "QOU/Transcendental/QCalculus/FaddeevRigidityReduction.lean": 1,
   "QOU/Transcendental/QCalculus/FaddeevStripGrowthConstructor.lean": 1,
-  "QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": 116,
+  "QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": 106,
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean": 8,
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerHypergeometric.lean": 1,
   "QOU/Transcendental/QCalculus/GaroufalidisWheelerPochhammerModuleReal.lean": 7,
