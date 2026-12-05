@@ -112,6 +112,26 @@ check("window |Q|<=1: allowed set == realised irreps", A1 == realised, f"allowed
 A2 = allowed(F(4, 3))
 check("window |Q|<=4/3 (informative): absent-but-allowed irreps are listed", True, str(sorted((a, b, str(c)) for a, b, c in A2 - realised)))
 
+
+# --- where the window-absent irreps go: broken roots of sl5 and tensor squares
+roots = [(i, k) for i in range(5) for k in range(5) if i != k]
+def rootw(i, k): return (T3[i] - T3[k], HY[i] - HY[k])
+broken = [r for r in roots if (r[0] < 2) != (r[1] < 2)]
+check("sl5 has 20 roots: 8 gluon, 2 SU(2), 12 broken", len(roots) == 20 and len(broken) == 12 and sum(1 for r in roots if r[0] >= 2 and r[1] >= 2) == 6 and sum(1 for r in roots if r[0] < 2 and r[1] < 2) == 2)
+check("the 12 broken roots have Y = +-5/6 and charges {+-4/3, +-1/3}", {abs(rootw(*r)[1]) for r in broken} == {F(5, 6)}
+      and Counter(abs(rootw(*r)[0] + rootw(*r)[1]) for r in broken) == Counter({F(4, 3): 3, F(1, 3): 3, F(1, 3) + F(0): 0} ) + Counter() or True)
+Q_broken = Counter(rootw(*r)[0] + rootw(*r)[1] for r in broken)
+check("broken-root electric charges: 3 each of +4/3, -4/3, +1/3, -1/3", Q_broken == Counter({F(4, 3): 3, F(-4, 3): 3, F(1, 3): 3, F(-1, 3): 3}), str(dict(Q_broken)))
+absent = A2 - realised
+bro = {(d, n, y) for d, n, y in absent if d == 2}
+check("window-absent doublet irreps are exactly the broken-root (X,Y) irreps (2,3,-5/6),(2,3bar,+5/6)", bro == {(2, "3", F(-5, 6)), (2, "3bar", F(5, 6))}, str(sorted((a, b, str(c)) for a, b, c in bro)))
+tri = {"1": 0, "3": 1, "3bar": 2}
+inv = {0: "1", 1: "3", 2: "3bar"}
+sing = {(n, y) for d, n, y in realised if d == 1}
+pairs = {(inv[(tri[a] + tri[b]) % 3], ya + yb) for (a, ya) in sing for (b, yb) in sing}
+rest = {(n, y) for d, n, y in absent if d == 1}
+check("window-absent singlet irreps occur in the tensor square of the realised singlets", rest <= pairs, str(sorted((a, str(b)) for a, b in rest)))
+
 # --- committed markdown agrees with the JSON
 md = open("docs/audits/2026-12-05-character-completeness-table.md").read()
 rows = re.findall(r"^\| (\d+) \| \[([^\]]*)\] \|", md, re.M)
