@@ -1,6 +1,7 @@
 import QOU.MassTheory.TwistKnotNahm
 import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
+import QOU.Core.BlochGroupComplexPentagon
 
 /-!
 # The regulator of the 4₁ and 5₂ Nahm classes
@@ -34,26 +35,6 @@ open Complex QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TwistKnotNahm
 open QOU.Archimedean.FiveTermProof QOU.MathlibExt
 
 noncomputable section
-
-/-- Over `ℂ` the ring-form generator (`z`, `1 − z` units) is the field generator. -/
-theorem gen_complex_eq (z : ℂ) : PreArchimedeanBloch.gen z = BlochGroupComplex.gen z := by
-  rw [gen_eq_of_isField (Field.toIsField ℂ), BlochGroupComplex.gen]
-
-/-- Over `ℂ` the ring-form five-term combination is the field one. -/
-theorem fiveRel_complex_eq (x y : ℂ) :
-    PreArchimedeanBloch.fiveRel x y = BlochGroupComplex.fiveRel x y := by
-  simp only [PreArchimedeanBloch.fiveRel, BlochGroupComplex.fiveRel, gen_complex_eq,
-    Ring.inverse_eq_inv', div_eq_mul_inv]
-
-/-- The generic pre-Bloch group at `ℂ` is the one the regulator is defined on. -/
-theorem pentagonSubgroup_complex_eq :
-    PreArchimedeanBloch.pentagonSubgroup ℂ = BlochGroupComplex.pentagonSubgroup := by
-  unfold PreArchimedeanBloch.pentagonSubgroup BlochGroupComplex.pentagonSubgroup
-    BlochGroupComplex.fiveRelSet
-  congr 1
-  ext r
-  simp only [Set.mem_setOf_eq, admissible_iff_of_isField (Field.toIsField ℂ),
-    BlochGroupComplex.Admissible, fiveRel_complex_eq]
 
 /-- **The Bloch–Wigner regulator** on the generic `P(ℂ)`. -/
 def regulator : PreBloch ℂ →+ ℝ :=
