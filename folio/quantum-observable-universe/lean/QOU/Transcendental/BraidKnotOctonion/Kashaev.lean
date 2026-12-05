@@ -36,7 +36,7 @@ etc.) where the conjecture is actually proved.
 
 namespace QOU.Kashaev
 
-open QOU.PhiQPiece
+open PhiQPiece
 
 /-- Figure-eight braid `4₁` = closure of `(σ₀σ₁⁻¹)²` on 3 strands
     (`Bool = true` marks a negative crossing). -/
