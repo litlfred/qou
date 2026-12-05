@@ -11,6 +11,7 @@ Lean (sorry-free, standard axioms only, no `ℝ`, no empirical input):
 - `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLFrobeniusPerronDimension.lean`
 - `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/TLLoopValueRigidity.lean` (round 2)
 - `folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/RationalAssociator/SlTwoInvariantThreeForm.lean` (round 2, Mathlib only)
+- `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SixJLevelFour.lean` (round 3, about 90 s; generator `computations/probes/six-j-level-four/`)
 
 Both compile with `lean --root=.` in a few seconds once `DegreeFiveForcing`,
 `FibonacciAtRootOfUnity` and `TLRootOfUnitySMatrixNondegenerate` are built.
@@ -41,6 +42,7 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
 | Algebraic integrality | every `[n]` at a root of unity is integral over `ℤ`; `−(ζ−ζ⁻¹)²` and `dim 𝒞 = Σ[j+1]²` are integral and `−(ζ−ζ⁻¹)² · dim 𝒞 = 2(k+2)` (from `globalDimSq_eq`, already on main). | `isIntegral_qIntBal`, `isIntegral_neg_qDelta_sq`, `globalDim_mul_eq` |
 | Rigidity at **every** level `k` (dimension level) | `U'_{k+2}(ζ + ζ⁻¹) = dim 𝒞 = Σ[j+1]²`: the derivative of the boundary polynomial at the loop value is the global dimension. Hence if `2(k+2) ≠ 0`, every power series `δ(ħ)` with `[k+2]_{δ(ħ)} = 0` and `δ(0) = ζ + ζ⁻¹` is constant. The nondegeneracy that isolates the fusion point is exactly `dim 𝒞 ≠ 0`, the Blanchard–Wassermann hypothesis that ENO remove in char 0. | `derivative_identity` (`(X²−4)U'_n = nV_n − XU_n`), `eval_U`, `eval_V`, `boundary_derivative_eq_globalDim`, `simple_root_rigid`, `loopValue_rigid` |
 | The one direction of the tower | `(Λ³𝔰𝔩₂*)^{𝔰𝔩₂} = R·det` over any commutative ring: every alternating 3-form is `c·det`, `det` is `ad`-invariant (ad is traceless), and the Cartan form `κ(a,[b,c])` is `2·det`. This is `H³_DY(Rep 𝔰𝔩₂)`, the single class `ħ` along which the KZ associator deforms, against `H³ = 0` at fusion points. | `alternating_eq_smul_det`, `det_ad_invariant`, `cartan_eq_two_det`, `invariant_three_forms` |
+| **6j-symbols at `k = 4`, full F-symbol level** | The integer-spin part of `SU(2)_4` (simples `0, 1, 2`, `1⊗1 = 0⊕1⊕2`, `1⊗2 = 1`, `2⊗2 = 0`): Kirillov–Reshetikhin 6j in the square-root-free vertex gauge `Δ(x,y,z)√[z+1]` are 49 rationals. The pentagon holds for all `3⁹` label choices (kernel `decide`). The linearised pentagon system has rank 41 = 49 − 8, with 8 the rank of the gauge map on 11 vertices. In Lean: gauge directions are tangent, and every tangent vector is `gauge (xOf t)` (explicit certificate). So `H³_DY = 0` at `k = 4` is proved, not cited. Cross-check: equals the colour engine's unitary q-6j (PR 11620) conjugated by the vertex gauge, max deviation 6e-30 at generic q. | `Fq`, `pentagon`, `pentagon_K`, `linPent`, `gauge`, `gauge_tangent`, `xOf`, `tangent_eq_gauge` |
 | Link of conventions | `qdim3 (q²)` of `FibonacciAtRootOfUnity` is `qIntBal q 3`. | `qdim3_eq_qIntBal` |
 
 ## Links between unknowns (Readings, not formalised)
@@ -77,8 +79,11 @@ Also cited: Davydov, *Twisting of monoidal structures* (1997) and Drinfeld, *Qua
   the 6j-symbols as data in Lean; the Fibonacci and semion cases are the ones the corpus uses.
 - The identification `H³_DY(Rep 𝔤) ≅ (Λ³𝔤)^𝔤` itself is cited (Drinfeld 1990, Davydov 1997,
   EGNO §7.22), not formalised; only the invariant-theory side is Lean.
-- The F-symbol (6j) level at general `k`: the loop value is now rigid at every level, but the
-  6j-symbols are not yet Lean data, so the full `H³_DY = 0` at `k ≥ 4` is still a citation.
+- The F-symbol level at `k = 4` is now proved, for the integer-spin part. Still open: the full
+  `SU(2)_4` (half-integer spins, `√3` entries; same generator, field `ℚ(√3)`), and `k ≥ 5`
+  (the generator is level-generic; at `k = 5`, `k = 6` the values lie in `ℚ(√5)`, `ℚ(√2)`).
+  A uniform-in-`k` proof needs the Biedenharn–Elliott identity for the Racah sum, which is not
+  in Lean.
 - The PF theorem itself (uniqueness of the positive eigenvector) for general `k`.
 
 No axiom, core definition or master parameter changes. No production wiring.
