@@ -16,6 +16,9 @@ Stage S2 of bean `qou-zoyv`.
 Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+`kron_reidx_one`, `one_kron_reidx` are algebraic and live in
+`QOU/BraidsAndKnots/Drinfeld/LegBlocks.lean` (bean `qou-tnz5`).
 -/
 
 noncomputable section
@@ -71,37 +74,5 @@ theorem one_kron_ΦB (S T U : Finset L') :
     (by rw [kron_smul_right, one_kron_tB]; exact nonResonant_tB Ψ hc _ _)]
   exact Ψ.ΦN_congr (by rw [kron_smul_right, one_kron_tB])
     (by rw [kron_smul_right, one_kron_tB]) _ _ _ _
-
-omit Ψ hc in
-theorem kron_reidx_one {M : Type*} [Fintype M] [DecidableEq M] (e : L ≃ L') :
-    kron (reidx e) (1 : EndL M) = reidx (Equiv.sumCongr e (Equiv.refl M)) := by
-  ext y x
-  simp only [kron_apply, reidx, Matrix.of_apply, Matrix.one_apply]
-  by_cases h1 : x ∘ Sum.inl = (y ∘ Sum.inl) ∘ e
-  · by_cases h2 : y ∘ Sum.inr = x ∘ Sum.inr
-    · rw [if_pos h1, if_pos h2, one_mul, if_pos]
-      funext k; rcases k with k | k
-      · exact congrFun h1 k
-      · exact (congrFun h2 k).symm
-    · rw [if_neg h2, mul_zero, if_neg]
-      intro h; apply h2; funext k; exact (congrFun h (Sum.inr k)).symm
-  · rw [if_neg h1, zero_mul, if_neg]
-    intro h; apply h1; funext k; exact congrFun h (Sum.inl k)
-
-omit Ψ hc in
-theorem one_kron_reidx {M : Type*} [Fintype M] [DecidableEq M] (e : L ≃ L') :
-    kron (1 : EndL M) (reidx e) = reidx (Equiv.sumCongr (Equiv.refl M) e) := by
-  ext y x
-  simp only [kron_apply, reidx, Matrix.of_apply, Matrix.one_apply]
-  by_cases h1 : x ∘ Sum.inr = (y ∘ Sum.inr) ∘ e
-  · by_cases h2 : y ∘ Sum.inl = x ∘ Sum.inl
-    · rw [if_pos h1, if_pos h2, one_mul, if_pos]
-      funext k; rcases k with k | k
-      · exact (congrFun h2 k).symm
-      · exact congrFun h1 k
-    · rw [if_neg h2, zero_mul, if_neg]
-      intro h; apply h2; funext k; exact (congrFun h (Sum.inl k)).symm
-  · rw [if_neg h1, mul_zero, if_neg]
-    intro h; apply h1; funext k; exact congrFun h (Sum.inr k)
 
 end QOU.KZ.Drinfeld

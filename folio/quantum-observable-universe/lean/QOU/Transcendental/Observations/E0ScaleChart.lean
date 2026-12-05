@@ -210,7 +210,7 @@ end Trace
 /-! ## Instances: the ruled electron word, `τ_e = q³(q⁴+1)/(q²+1)²` -/
 
 theorem tauE_continuousAt : ContinuousAt (fun q : ℝ => tauE q) 1 := by
-  unfold tauE
+  simp only [tauE_eq_div]
   exact ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
 
 theorem tauE_one_ne : tauE (1 : ℝ) ≠ 0 := by rw [tauE_one]; norm_num
@@ -238,7 +238,7 @@ theorem negLogTauE_continuousAt : ContinuousAt (fun q : ℝ => -Real.log (tauE q
   ((Real.continuousAt_log tauE_one_ne).comp tauE_continuousAt).neg
 
 theorem negLogTauE_one_ne : -Real.log (tauE (1 : ℝ)) ≠ 0 := by
-  rw [tauE_one, one_div, Real.log_inv, neg_neg]
+  rw [tauE_one, invOf_eq_inv, Real.log_inv, neg_neg]
   exact (Real.log_pos (by norm_num)).ne'
 
 /-- `ln τ_e < 0` on `(1, 6/5)`, so the log unit is defined there. -/

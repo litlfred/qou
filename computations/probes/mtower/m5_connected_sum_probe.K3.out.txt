@@ -1,0 +1,9 @@
+Hopf # trefoil   k=1  centre R(W1#W2)/(R1 R2) =   0.724922126037   herm =              1.0
+Hopf # trefoil   k=2  centre R(W1#W2)/(R1 R2) =   0.754898837764   herm =              1.0
+Hopf # trefoil   k=3  centre R(W1#W2)/(R1 R2) =   0.812190922203   herm =              1.0
+Hopf # Hopf      k=1  centre R(W1#W2)/(R1 R2) =   0.986333878794   herm =              1.0
+Hopf # Hopf      k=2  centre R(W1#W2)/(R1 R2) =   0.944555220798   herm =              1.0
+Hopf # Hopf      k=3  centre R(W1#W2)/(R1 R2) =   0.909245867451   herm =              1.0
+trefoil # fig-8  k=1  centre R(W1#W2)/(R1 R2) =   0.699927535634   herm =              1.0
+trefoil # fig-8  k=2  centre R(W1#W2)/(R1 R2) =   0.632212715962   herm =              1.0
+trefoil # fig-8  k=3  centre R(W1#W2)/(R1 R2) =   0.705417657457   herm =              1.0
