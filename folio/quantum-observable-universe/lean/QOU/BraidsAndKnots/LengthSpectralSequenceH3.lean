@@ -353,13 +353,13 @@ theorem nc_classes_independent (α β : R) (x : Fin 6 → R)
 
 /-! ### Summary over a field -/
 
-/-- **Degree-one row of the length spectral sequence of `H₃`.** Over a field
-with `2 ≠ 0`, `h² + 3 ≠ 0` and `h² + 4 ≠ 0` (for example `ℚ(q)`,
+/-- **Degree-one row of the length spectral sequence of `H₃`.** Over an integral
+domain in which `2` is invertible (`2 t = 1`), with `h² + 3 ≠ 0` and `h² + 4 ≠ 0` (for example `ℚ(q)`,
 `h = q − q⁻¹`): `E₁^{*,1}` is spanned by `L` (weight `0`) and `δ`
 (weight `−2`); `L` lies in `Z₂ \ Z₃` and `δ` in `Z₄ \ Z₅`, and neither is
 a boundary. Hence `d₂ L ≠ 0`, `d₄ δ ≠ 0`, every other differential out of
 `E^{*,1}` vanishes, and `E₅^{*,1} = E_∞^{*,1} = 0`. -/
-theorem h3_degree_one_row {K : Type*} [Field K] (h : K) (h2 : (2 : K) ≠ 0)
+theorem h3_degree_one_row {K : Type*} [CommRing K] [IsDomain K] (h : K) (t : K) (ht : 2 * t = 1)
     (h3 : h ^ 2 + 3 ≠ 0) (h4 : h ^ 2 + 4 ≠ 0) :
     (∀ c : Fin 6 → Fin 6 → K, (∀ x y v, d1 ncTbl c x y v = 0) →
       ∃ α β : K, ∃ x : Fin 6 → K, ∀ w v, c w v = α * lenDer w v + β * w0Der w v + d0 ncTbl x w v) ∧
@@ -371,10 +371,9 @@ theorem h3_degree_one_row {K : Type*} [Field K] (h : K) (h2 : (2 : K) ≠ 0)
     (∀ a : K, SurvivesTo h (-2) w0Der a 5 → a = 0) ∧
     (∀ (a : K) (x : Fin 6 → K), LeadingPart 0 lenDer a (d0 (heckeTbl h) x) → a = 0) ∧
     (∀ (a : K) (x : Fin 6 → K), LeadingPart (-2) w0Der a (d0 (heckeTbl h) x) → a = 0) := by
+  have h2 : (2 : K) ≠ 0 := fun h0 => by simp [h0] at ht
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro c hz
-    set t : K := (2 : K)⁻¹ with ht_def
-    have ht : 2 * t = 1 := mul_inv_cancel₀ h2
     set u : Fin 6 → K := ![0, -2 * c 2 4, -2 * c 2 4 - 2 * c 4 5, c 1 5 - c 2 5, 0, 0] with hu
     refine ⟨c 1 1, (c 1 5 + c 2 5) * t, fun i => u i * t, ?_⟩
     intro w v
@@ -387,8 +386,8 @@ theorem h3_degree_one_row {K : Type*} [Field K] (h : K) (h2 : (2 : K) ≠ 0)
     obtain ⟨hα, hβ⟩ := nc_classes_independent α β x hb
     exact ⟨hα, (mul_eq_zero.mp hβ).resolve_left h2⟩
   · intro a
-    have := lenClass_survivesTo_E2 h (a / 2)
-    rwa [mul_div_cancel₀ a h2] at this
+    have := lenClass_survivesTo_E2 h (a * t)
+    rwa [show 2 * (a * t) = a by linear_combination a * ht] at this
   · rintro a ⟨c, hc, hd⟩
     have := lenClass_not_survivesTo_E3 h a c hc (by
       intro x y v hw; exact hd x y v (by push_cast at hw ⊢; linarith))
