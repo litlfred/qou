@@ -38,7 +38,7 @@ This file isolates what in that argument is algebraic.
 Sorry-free, axiom-free, no analysis.
 -/
 
-namespace QOU.Infra.ZetaTwoCusps
+namespace ZetaTwoCusps
 
 open PowerSeries
 
@@ -95,4 +95,4 @@ theorem polar_functional_equation {K : Type*} [Field K] (f₀ g₀ ε k s : K) (
   field_simp
   ring
 
-end QOU.Infra.ZetaTwoCusps
+end ZetaTwoCusps
