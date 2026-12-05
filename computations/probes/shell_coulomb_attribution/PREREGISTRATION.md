@@ -377,3 +377,42 @@ over-deform light and transitional nuclei, so P29 and P32 are uncertain.
 Status of anything that holds: Conditional on `DeformedShellSelectionHypothesis` (zero-stiffness
 arm), `CrossingStrandBondRangeHypothesis`, and the C premise of
 `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `surface_gap_probe.py`): D19, does the finite surface make the N = 50, 82 shell gaps?
+
+Context. User, 2026-12-05: "explore if shell and surface. Gaps at N = 50 and 82 need a surface
+term." The gap is the two-neutron-separation drop recorded in `2026-12-04-tetra-fold-magic-shell.md`:
+production S2n drop at N = 50 / 82 / 126 is 0.48 / 0.12 / −0.34 MeV against AME 4.6 / 4.5 / 3.6.
+D12a already adds a Kruppa-Strutinsky shell term whose surface is the strand-pair Yukawa fold
+(range λ̄_π/2). The question is whether that surface term supplies the gap, and whether it is the
+surface (finite range) that does it.
+
+Literature (method only; arxiv.org blocked, cited from abstracts). Mayer 1949 and Haxel–Jensen–
+Suess 1949 (spin-orbit magic numbers); Strutinsky 1967 `[strutinsky1967]`; Möller–Nix–Myers–
+Swiatecki, ADNDT 59 (1995) 185 (FRDM: shell correction on a macroscopic part). Reused corpus
+results, not redone: PR 11829 / bean qou-fcct (the same range λ̄_π/2 independently gives
+c(3) = 1.2423 against q₀² = 1.2321 for the charge surface; k = 1, 3 fail), and PR 11819
+(`SitePackedCharge`, same length d and smearing). D15 (refit baseline, s* = 0.99) and D12a (range,
+radius, C, depth, γ) are used unchanged.
+
+Observable. G(N) = 2B(Z,N) − B(Z,N−2) − B(Z,N+2) = S2n(N) − S2n(N+2), the S2n drop at magic N,
+averaged over even-Z nuclides with A ≥ 40 whose two neighbours exist, at N = 20, 28, 50, 82, 126,
+for AME2020 and for each arm built on the same nuclide set.
+
+Arms (no new constant): PROD = the F1 production baseline (673c10b84); PROD + dB(k) with the
+D12a shell energy at strand count k, range λ̄_π/k: k = 1 (1.414 fm), k = 2 (production, 0.707 fm),
+k = 3 (0.471 fm). Reported also with the D1 smooth part refit (D15a) so the baseline is shell free
+in the FRDM sense; the refit arm is the primary comparison, PROD alone is the reference.
+
+Predictions.
+- P33: with k = 2, G at N = 50 and N = 82 is each at least 2.5 MeV (production: 0.48, 0.12).
+- P34: with k = 2, |G − AME| is smaller than PROD's at each of N = 20, 28, 50, 82, 126.
+- P35: the surface matters: |G_{k=3} − G_{k=1}| ≥ 1.0 MeV at both N = 50 and N = 82.
+- P36: the AME ordering G(50) ≳ G(82) > G(126) is reproduced by k = 2.
+My expectation: P33 and P35 probably hold (D14: δE minima at 50, 82 with C = −(q₀−1)), P34 fails at
+N = 20 and 28 (layered baseline already overshoots there, D13), P36 uncertain. A positive result
+means the finite strand-pair surface, with spin-orbit C, is what supplies the gap; it does not
+mean a separate surface energy term is needed.
+
+Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise
+of `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
