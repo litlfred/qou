@@ -1,4 +1,4 @@
-import QOU.MassTheory.GammaGammaSelectionTen
+import QOU.MassTheory.GammaGammaEscapesSingleCrossing
 import QOU.Transcendental.Nuclear.SingleCrossingAlwaysBinds
 
 /-!
@@ -49,8 +49,12 @@ the ratio — it is carried as a hypothesis wherever it is used.
 
 ## Base ring (§7c)
 
-The writhe section is `ℤ`/`ℕ` combinatorics on words; the scalar statements are on `ℝ`,
+Section 1 (no γγ word is a single crossing) and the integer form of section 2
+(`zpow_writhe_eq_one`) are combinatorics on words, in
+`QOU.MassTheory.GammaGammaEscapesSingleCrossing`. This file keeps the scalar statements on `ℝ`,
 as the obstruction they reconcile with (`Real.log`, `Real.rpow`, an order).
+
+Archimedean step: T2 unbound_iff_ratio_gt_one (monotonicity of `Real.log` about `1`).
 -/
 
 namespace QOU.Mass.GammaGammaEscapesSingleCrossing
@@ -58,28 +62,6 @@ namespace QOU.Mass.GammaGammaEscapesSingleCrossing
 open QOU.Mass.GammaGammaWordSelection
 open QOU.Mass.GammaGammaSelectorH3
 open QOU.Mass.GammaGammaH6Interface
-
-/-! ## 1. A γγ word is never a single crossing -/
-
-/-- **No non-empty γγ word is a single crossing**: γγ words have even length
-(`length_even`), and a single crossing has length one. -/
-theorem gammaGamma_ne_singleCrossing {w : Word} (h : GammaGammaWord w) (c : Crossing) :
-    w ≠ [c] := by
-  intro hw
-  have := length_even h
-  rw [hw] at this
-  simp only [List.length_cons, List.length_nil, Nat.zero_add] at this
-  exact (Nat.not_even_iff_odd.mpr ⟨0, rfl⟩) this
-
-/-- In particular no interface bond `G^m` is a single crossing: it has `2m` crossings
-(`interfaceBond_length`), which is never one. -/
-theorem interfaceBond_ne_singleCrossing (m : ℕ) (c : Crossing) :
-    interfaceBond m ≠ [c] :=
-  gammaGamma_ne_singleCrossing (interfaceBond_gammaGamma m) c
-
-/-- The selected bond has six crossings, so a fortiori it is not one. -/
-theorem interfaceBond_three_length_ne_one : (interfaceBond 3).length ≠ 1 := by
-  rw [interfaceBond_length]; norm_num
 
 /-! ## 2. The writhe grading is identically trivial on γγ words -/
 

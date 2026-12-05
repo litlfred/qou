@@ -1,0 +1,49 @@
+{
+ "probe": "transfer_matrix_doob_probe",
+ "preregistration": "PREREGISTRATION.md Round 3",
+ "P_pp": "[[1 - 1/q**2, q**(-2)], [1, 0]]",
+ "pi": "[[q**2/(q**2 + 1), 1/(q**2 + 1)]]",
+ "gap": "(q - 1)*(q + 1)/q**2",
+ "checks": [
+  {
+   "check": "T1a p-p: T v = q v with v = (q,1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "T1b Doob transform P = D^-1 T D / q is stochastic (rows sum to 1, entries >= 0 for q>1)",
+   "pass": true,
+   "detail": "P = [[1 - 1/q**2, q**(-2)], [1, 0]]"
+  },
+  {
+   "check": "T1c stationary pi P = pi",
+   "pass": true,
+   "detail": "pi = [[q**2/(q**2 + 1), 1/(q**2 + 1)]]"
+  },
+  {
+   "check": "T1d [prediction] pi = (rho_D, 1 - rho_D)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "T2 n-n and mixed: diagonal entry -h, -h/2 < 0 for q > 1 (invariant under diagonal similarity)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "T3a second eigenvalue of P is -q^-2",
+   "pass": true,
+   "detail": "lam2 = -1/q**2"
+  },
+  {
+   "check": "T3 [prereg verdict] gap/(q(q-1)) q-independent (positive iff true)",
+   "pass": false,
+   "detail": "gap = (q - 1)*(q + 1)/q**2; ratio = (q + 1)/q**3"
+  },
+  {
+   "check": "T4 [prereg verdict] gap/nu_q q-independent (positive iff true)",
+   "pass": false,
+   "detail": "ratio = 2*(q + 1)/q"
+  }
+ ]
+}

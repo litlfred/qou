@@ -31,6 +31,9 @@ Usage:
     python3 computations/q0_provenance_audit.py --list-other
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import collections
@@ -40,8 +43,8 @@ import pathlib
 import re
 import sys
 
-Q_PROTON = 1.1099785827513808
-Q_MUON = 1.1099785955541805
+Q_PROTON = _NI.Q0_PROTON_PIN_16DP
+Q_MUON = _NI.Q0_MUON_PIN_CODATA2018
 
 # Canonical 50-dps muon q0, DERIVED not typed: `q_muon_at(60)` from CODATA
 # m_mu/m_e = 206.7682830 and Vol(4_1) = 2*Cl_2(pi/3) reproduces exactly this.

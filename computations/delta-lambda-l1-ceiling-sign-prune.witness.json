@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-05T18:02:13.522376+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T20:02:22.033111+00:00",
+  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 202,
+  "durationMs": 103,
   "computation": "delta-lambda-l1-ceiling-sign-prune",
   "scriptFile": "delta_lambda_l1_ceiling_sign_prune.py",
-  "scriptHash": "10e8d1b53d57",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "a06f02c0f5e7",
+  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -44,32 +42,32 @@
     "y_lambda": {
       "file": "y-lambda-at-q0.witness.json",
       "scriptHash": "3f1bf04589e5",
-      "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
-      "computedAt": "2026-08-30T14:11:10.092560+00:00"
+      "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
+      "computedAt": "2026-09-06T06:52:46.418345+00:00"
     },
     "chi_D": {
       "file": "atom-chi-rust-d.witness.json",
-      "scriptHash": "45d51b9cc954",
-      "scriptCommitSha": "399ff7c799682b4371e7f4cfaaf604f5c9324ed9",
-      "computedAt": "2026-08-19T19:44:11.498117+00:00"
+      "scriptHash": "5b9da84b363a",
+      "scriptCommitSha": "2ae54ab401071cea1ddab17b6fc54465011fa29d",
+      "computedAt": "2026-11-21T12:55:43.751315+00:00"
     },
     "chi_T": {
       "file": "atom-chi-rust-t.witness.json",
-      "scriptHash": "45d51b9cc954",
-      "scriptCommitSha": "399ff7c799682b4371e7f4cfaaf604f5c9324ed9",
-      "computedAt": "2026-08-19T19:44:13.036780+00:00"
+      "scriptHash": "5b9da84b363a",
+      "scriptCommitSha": "2ae54ab401071cea1ddab17b6fc54465011fa29d",
+      "computedAt": "2026-11-21T12:55:45.043868+00:00"
     },
     "chi_3He": {
       "file": "atom-chi-rust-3he.witness.json",
-      "scriptHash": "45d51b9cc954",
-      "scriptCommitSha": "399ff7c799682b4371e7f4cfaaf604f5c9324ed9",
-      "computedAt": "2026-08-19T19:44:14.533496+00:00"
+      "scriptHash": "5b9da84b363a",
+      "scriptCommitSha": "2ae54ab401071cea1ddab17b6fc54465011fa29d",
+      "computedAt": "2026-11-21T12:55:46.252103+00:00"
     },
     "chi_4He": {
       "file": "atom-chi-rust-4he.witness.json",
-      "scriptHash": "45d51b9cc954",
-      "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
-      "computedAt": "2026-08-23T17:03:21.705205+00:00"
+      "scriptHash": "5b9da84b363a",
+      "scriptCommitSha": "dc60cf674c894341d6f77260ff3887cc632a2587",
+      "computedAt": "2026-11-21T13:43:19.263772+00:00"
     }
   },
   "data": {
@@ -79,66 +77,66 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "B_AME_MeV": 2.224566,
-        "target_units_m_e": -4.353367060727183,
-        "net_sum_units_m_e": -0.717445421638373,
-        "l1_ceiling_units_m_e": 2.464603894931472,
-        "pos_sum": 0.8735792366465496,
-        "neg_sum": -1.5910246582849226,
-        "net_over_target": 0.16480241882441485,
-        "l1_ceiling_over_target": 0.5661373967670409,
-        "net_over_l1_survival": -0.2910996866935981
+        "B_AME_MeV": 2.2245662,
+        "target_units_m_e": -4.353367452117419,
+        "net_sum_units_m_e": 0.531580408745869,
+        "l1_ceiling_units_m_e": 0.639556117700793,
+        "pos_sum": 0.585568263223331,
+        "neg_sum": -0.05398785447746199,
+        "net_over_target": -0.12210786582862779,
+        "l1_ceiling_over_target": 0.1469106673707779,
+        "net_over_l1_survival": 0.8311708605914097
       },
       {
         "atom": "T",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "B_AME_MeV": 8.481798,
-        "target_units_m_e": -16.59846461239707,
-        "net_sum_units_m_e": -2.475140298348442,
-        "l1_ceiling_units_m_e": 5.982291283806395,
-        "pos_sum": 1.7535754927289764,
-        "neg_sum": -4.228715791077418,
-        "net_over_target": 0.14911862971348616,
-        "l1_ceiling_over_target": 0.3604123287004714,
-        "net_over_l1_survival": -0.41374453046919624
+        "B_AME_MeV": 8.4817962,
+        "target_units_m_e": -16.598461089884943,
+        "net_sum_units_m_e": -0.6279118260667864,
+        "l1_ceiling_units_m_e": 1.1478779522635763,
+        "pos_sum": 0.2599830630983949,
+        "neg_sum": -0.8878948891651814,
+        "net_over_target": 0.037829520620404636,
+        "l1_ceiling_over_target": 0.06915568534019638,
+        "net_over_l1_survival": -0.5470196764634826
       },
       {
         "atom": "3He",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "B_AME_MeV": 7.718043,
-        "target_units_m_e": -15.103833363216019,
-        "net_sum_units_m_e": -3.078991223188681,
-        "l1_ceiling_units_m_e": 10.45925670879273,
-        "pos_sum": 3.6901327428020236,
-        "neg_sum": -6.769123965990706,
-        "net_over_target": 0.20385495186190797,
-        "l1_ceiling_over_target": 0.6924902080994403,
-        "net_over_l1_survival": -0.2943795442557865
+        "B_AME_MeV": 7.71804132,
+        "target_units_m_e": -15.103830075538037,
+        "net_sum_units_m_e": -0.7870795852559763,
+        "l1_ceiling_units_m_e": 1.5668132890901019,
+        "pos_sum": 0.38986685191706266,
+        "neg_sum": -1.1769464371730392,
+        "net_over_target": 0.052111257960371256,
+        "l1_ceiling_over_target": 0.10373615707102611,
+        "net_over_l1_survival": -0.5023442108491806
       },
       {
         "atom": "4He",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "B_AME_MeV": 28.295673,
-        "target_units_m_e": -55.37325069218333,
-        "net_sum_units_m_e": -0.1909377696151161,
-        "l1_ceiling_units_m_e": 24.002868229074803,
-        "pos_sum": 11.905965229729842,
-        "neg_sum": -12.096902999344959,
-        "net_over_target": 0.0034481950622066242,
-        "l1_ceiling_over_target": 0.43347406787629905,
-        "net_over_l1_survival": -0.007954789727330677
+        "B_AME_MeV": 28.2956624,
+        "target_units_m_e": -55.37322994850082,
+        "net_sum_units_m_e": -1.9227951428139098,
+        "l1_ceiling_units_m_e": 2.4388498810226378,
+        "pos_sum": 0.25802736910436386,
+        "neg_sum": -2.1808225119182736,
+        "net_over_target": 0.034724272804786384,
+        "l1_ceiling_over_target": 0.04404384362788408,
+        "net_over_l1_survival": -0.7884024177854111
       }
     ],
     "all_isotopes_l1_ceiling_below_target": true,
     "l1_ceiling_over_target_range": [
-      0.3604123287004714,
-      0.6924902080994403
+      0.04404384362788408,
+      0.1469106673707779
     ]
   },
   "q0Anchor": "proton",
