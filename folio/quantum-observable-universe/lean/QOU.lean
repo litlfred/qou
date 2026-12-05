@@ -101,6 +101,9 @@ import QOU.Core.Cech.SimplicialCohomology
 import QOU.Core.Cech.TetrahedronNerve
 import QOU.Core.Cech.Genus4DegreeLinear
 import QOU.Core.Cech.ColimitH1
+import QOU.Core.Cech.OpenCover
+import QOU.Core.Cech.OpenCocycleAlgebra
+import QOU.Core.Cech.OpenColimitAlgebra
 import QOU.Core.Cech.Genus4GaussBonnet
 import QOU.Core.PL.LinkShape
 import QOU.Core.PL.LinkPositions
