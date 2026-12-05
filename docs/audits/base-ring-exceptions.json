@@ -15,6 +15,11 @@
    "pr": "front-C kappa-family (stacked on #11624)",
    "reason": "Evaluation at a transcendental x extends from R = Z[q,q^-1,(q^2+1)^-1] to its fraction field (IsFractionRing.lift), which needs a field target. The R-tower, its trace and its shadow are over R."
   },
+  "BraidKnotOctonion/MassAmplitudeCharacterisation.lean": {
+   "field-class": 1,
+   "pr": "#11794",
+   "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
+  },
   "BraidKnotOctonion/PLRegularNbhd.lean": {
    "field-class": 1,
    "pr": "#11432",
