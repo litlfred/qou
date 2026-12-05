@@ -3,8 +3,9 @@
 title: 'GAP: no shell term in production binding (residual ~ -0.6 MeV per unit distance to magic)'
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-04T10:10:00Z
+updated_at: 2026-12-05T10:25:31Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -27,3 +28,18 @@ Preregistered (PREREGISTRATION.md addendum D7/D8), probe square_well_probe.py, P
 - D8 + corpus C = −(q₀−1): 28, 50, 82 become minima with no D constant (the flat bottom is the l² term), but 126 stays unbound (+0.70 ħω); heavy RMS 10.31→11.05; ²⁰⁸Pb δB −2.0 MeV. P8 failed.
 - Diagnostic C scan −0.06…−0.30 (square_well_c_scan.py): 126 unbound at every C, so it is not the size of C.
 - Reading: both radial ends (HO with class D, sharp surface) fail 126 at corpus C; points to a finite surface thickness (Woods–Saxon-like profile), not fixed by the corpus. Nothing wired.
+
+## 2026-12-05 D13 (PR #11756): why the D12a shell energy is ~2× too large
+Preregistered (addendum D13, 97e67422b). Width γ 1.0–1.8 ħω: no γ helps the heavy RMS; ²⁰⁸Pb δB moves 26 % (P20 fails narrowly). Same δB on F1 (main) vs radial placement: F1 12.68 → 14.81, s* = −0.83, ²⁰⁸Pb already overbound by 11.1 MeV (double counting); radial 10.31 → 10.25, s* = +0.53 (about 2× large on a shell-free baseline). P21 fails on its magic-underbinding clause. Open: depth rule; whether the shell term should sit on a shell-free macroscopic part (owner question). Audit docs/audits/2026-12-04-finite-surface-and-coulomb-shape.md §D13. Nothing wired.
+
+
+2026-12-05 (PR #11773, stacks on #11756). D14: depth rule sensitive (V0=E_F gives Pb dB +26.4, RMS 17.98, worse); excess uniform near-closed s* 0.52 vs mid-shell 0.59, so not deformation (P22, P23 fail). D15 (owner option A, FRDM base): refit D1 smooth basis to Bp+dB-Ba; radial heavy RMS 10.31 -> 9.73, Pb208 residual -20.6 -> -6.6, joint s* 0.99 (P24 holds). F1 still double counts (s* -1.44). Next: shell term on a derived shell-free macroscopic part (binding-scale thread's contact-dependent budget). Conditional on CrossingStrandBondRangeHypothesis + C premise. Nothing wired.
+
+
+2026-12-05 (PR #11773, stacks on #11756). D14: depth rule sensitive (V0=E_F gives Pb dB +26.4, RMS 17.98, worse); excess uniform near-closed s* 0.52 vs mid-shell 0.59, so not deformation (P22, P23 fail). D15 (owner option A, FRDM base): refit D1 smooth basis to Bp+dB-Ba; radial heavy RMS 10.31 -> 9.73, Pb208 residual -20.6 -> -6.6, joint s* 0.99 (P24 holds). F1 still double counts (s* -1.44). Next: run on the binding-scale thread's contact-dependent budget in radial placement (PR #11764, asked for radial version). Conditional on CrossingStrandBondRangeHypothesis + C premise. Nothing wired.
+
+
+2026-12-05 D16 (PR #11791, replaces #11773). Shell term on the contact-dependent budget (PR #11764, d05fbc7c6): radial (shell-free) budget, refit heavy RMS 12.46 -> 11.58, Pb208 -25.8 -> -11.8, joint s* 1.37 (P25 fails on its [0.75,1.3] window, right direction); layered budget s* -2.15 (P26 holds: layered placement double counts). Raw budget comparison not informative (smooth -134 MeV shortfall). Nothing wired.
+
+
+2026-12-05 D17 (PR #11809; #11791 merged with D14-D16). Light-band odd-even staggering (pairing thread #11746, 0.84 MeV excess): spherical D12a half-gap eps/2 = 0.59 MeV in A 17-56 vs AME Delta3 even-odd signature 1.24 (N 0.90, Z 1.57): P27 fails low (48 %), 52 % zero gaps (degenerate j; deformation would split). Band fall-off matches (model 2.5x, AME 2.3x; P28 holds). Reading: level spacing supplies ~0.6 MeV with nothing fitted; supports no larger pair bonus. Next candidate: deformed (quadrupole) well for the zero gaps.

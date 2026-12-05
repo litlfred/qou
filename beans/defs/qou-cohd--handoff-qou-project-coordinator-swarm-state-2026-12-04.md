@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-05T10:35:00Z
 parent: qou-s028
 ---
 
@@ -67,19 +67,49 @@ core 945 → folio-assistant 3229 → sci 264/270, plus phone menu fix (cat-harn
 Coordinator seeded each heading from the thread list at 15:20Z; "PRs" is the coordinator's best guess until the thread overwrites it.
 
 ### Merge green PRs and repin — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2
-Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 11266, then 11271, 11272, 11298, 11303 when complete. _(thread to update)_
+
+
+- **Purpose:** merge green, complete PRs under the user's delegation (to ~2026-12-05 14:05Z), repin, one Site publish.
+- **Status (2026-12-05 01:10Z):** all qou PRs in the 15:03Z merge table are merged (11260, 11266, 11270, 11279, 11303 by the user; 11251, 11262, 11267, 11271, 11272, 11274, 11277, 11281, 11289, 11298 earlier). 11275/11276 also merged. Core 945 merged.
+- **Open:** folio-assistant#3229 (repin, branch claude/repin-cat-harness-1470) is being driven by session 01VQDpPfVEnjDMVoVMjpudui; red at ec1b50dc on bun test shard 2/4 (audit-coverage adversarial tests) and `stage` (built-site check: escaped markup). sci 264/270 wait on it.
+- **Waits on user:** nothing from this thread.
+- **Next:** when 3229 is green, merge it, then sci 264/270, then Site publish. Keep #10883 held.
 
 ### Derive the extensive many-body binding term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuUHqejjrhbTAErX3LqqJfop
-PRs: 11260 (W6 Conditional row). Beans: qou-brng. _(thread to update)_
+- Purpose: derive the extensive many-body binding term (the ~0.58 MeV per nearest-neighbour contact missing above A = 40).
+- Status: PR 11260 MERGED 2026-12-04 15:53Z (W6 reading: bonds on the 6-port budget, Conditional row on class BondUsesOneFundamentalPort, no instance; binding 7.3 % mean / 5.2 % median after F1; Lean StrandPairCapHalfBudget + BondFundamentalPortConjecture sorry-free). Audit: docs/audits/2026-12-04-extensive-term-per-contact-shape.md.
+- Open PRs: none. Branch: claude/project-thread-w61iew (merged).
+- Beans: qou-brng (open: derive why a bond uses one fundamental port, not a strand pair), qou-h1e0 (strong deficit, open). Do not close either.
+- Waiting on user: nothing.
+- Next step: derive the bond-to-port rule from the sl_3 web, or show it fails (scope a); W6 overbinds light |N−Z|≥2 nuclei (+66 %), which is the asymmetry bean qou-o16c.
+- Updated: 2026-12-05 01:06Z
 
 ### Research where electron mass comes from — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7ETXk3PT5RgNUyAyhjRBph
-PRs: 11298. Beans: qou-2k68. _(thread to update)_
+- Purpose: literature-first research on where m_e comes from; the reverse argument; Lean requirements on the electron weight W_e.
+- Status: research done. m_e = CAL-1. Lean QOU/Observations/ElectronInertiaBalance.lean (sorry-free) proves L·W = 1/(2q²). U-1 and T5 exclude any L regular at q=1; U-2 forces L = 1/(2q⁵y₍₃₎). All derivation tries are scope-(a) negatives (0/18 single traces; the Temperley–Lieb magnon gives L=1). m_τ/m_e label resolved (Derived per Q1-B). 3 Koide refs added.
+- PRs: #11298 (issue #11297) MERGED 2026-12-04 15:17Z. Branch claude/project-thread-obrcnn.
+- Beans: qou-2k68 (closing it needs a kinetic/stiffness functional on the electron word).
+- Waiting on user: the W_e choice in the E0 thread card (PR 11276); allowing arxiv.org for full Koide ingestion.
+- Next step: none until asked.
+- Updated-at: 2026-12-05T01:06Z (pasted by the handoff thread after push conflicts)
 
 ### Test stability against quantum pressure term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJzGbcpNmnXfiujzTRrp8N6
-PRs: 11303. Waiting on user: Madelung remark yes/no. _(thread to update)_
+- Purpose: check results are stable under the quantum-pressure term (scale, switch off, q→1); issue #11300.
+- Status: DONE. PR 11303 MERGED 2026-12-04 16:21Z. Scorecard stable (0 rows move). Gradient pressure's only q-dependent part is −q·ħ_q², 0 at q=1. Fermi-gas a_kin (degeneracy) is not stable. Lean QuantumPressureStability.lean (9 theorems, sorry-free) and remark rem:discrete-quantum-pressure-madelung-factor (user-approved) landed.
+- Open PRs: none. Branch: claude/project-thread-fgp6rq (merged). Beans: none.
+- Waiting on user: nothing.
+- Next step: none. Optional follow-up: a q-form for the degeneracy term, which waits on the radius-law derivation.
+- Updated: 2026-12-05 01:25Z
 
 ### Derive shell structure and Coulomb shape — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBfkGzP8AaWeNcLJqEunww5
-PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered positions with pion range. _(thread to update)_
+- Purpose: bean qou-jn4w (no shell term in production binding) and the Coulomb shape for A ≥ 5; derive, never fit.
+- Status: D1–D9 done. Shell residual sits at magic numbers (3.5 MeV Z, 6.3 MeV N). Oscillator, corpus Dirac point and square well all fail to bind 126. D9: pion-range fold edge a = 1.06 fm (too soft); λ̄_π/2 gives 0.53 fm. Lean BondStrandDecay (sorry-free): γγ bonds decay as E², range λ̄_π/2, Conditional on class StrandDecayMultiplies.
+- PRs: #11271 merged; #11684 open (D9 + BondStrandDecay). Issue #11258.
+- Branch: claude/nuclear-surface-fold-1796432885.
+- Beans: qou-jn4w (in-progress).
+- Waiting on user: nothing blocking.
+- Next: D10 preregistered Strutinsky shell test on the λ̄_π/2 folded edge (does 126 bind); check whether single-strand exchange trace vanishes over a filled block.
+- Updated-at: 2026-12-05 01:15Z
 
 ### Close neutron–proton splitting and Q_β gap — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuBBtVdcPqGYZhjoS3j4Nyuz
 - **Purpose:** find where the free-neutron n–p mass splitting (m_n −486 ppm) and Q_β(n) error comes from. These are one unknown, since Q_β = (m_n − m_p) − m_e.
@@ -96,22 +126,69 @@ PRs: 11271. Beans: qou-jn4w. Next: finite-thickness surface by folding layered p
 - **Updated:** 2026-12-04 15:20 UTC.
 
 ### Settle g_A and V_ud comparison — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4KiuhaFnPXKhV5dggwE8wg
-PRs: 11279. Beans: qou-serz, qou-jbnv. _(thread to update)_
+- Purpose: settle the comparison scheme for g_A^(0), |V_ud| and mu_p/mu_n (literature first), then pursue the radiative-correction leads.
+- Status: done, PR 11279 merged 2026-12-04 16:22Z. g_A rescored against FLAG 2024 lattice (-0.67 %, -0.85 sigma; Reading); V_ud row retitled Cabibbo angle with |V_us| (-9.24 %). Outer correction delta_out = 0.015035 from model alpha (matches CMS 2019); new Conditional row tau_n^{f_C,out} = 916.04 s (+4.29 %) on OuterRadiativeDressingClass (Lean compiles, no sorry). tau_n/Ft ratio probe: lambda_eff 1.2764.
+- Open PRs: none (11279 merged).
+- Branch: claude/project-thread-4k9w2g.
+- Beans: qou-j0m5 (verdict, in-progress), qou-serz (inner gamma-W box Delta_R^V and axial delta_RC^lambda, open), related qou-jbnv.
+- Waiting on user: nothing.
+- Next step: after merge, close qou-j0m5; qou-serz is the research follow-up (literature: Seng et al. 2018, Cirigliano et al. 2022).
+- Updated-at: 2026-12-05T01:05Z
 
 ### Run research campaign on accuracy and beta decay gaps — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuYChEsCWhmuyd3iUVSAApY7
-PRs: 11266. _(thread to update)_
+- **Purpose:** campaign lead: inventory and rank every accuracy / β-decay gap, preregister tests, spawn child threads, keep milestone qou-10v9 and ACCURACY §5.1 current.
+- **Status:** done for round 1. PR #11266 MERGED (2026-12-04 15:51Z): composite β⁻ row rescored on production binding (median 175.9 %, 251/1009 exothermic; lattice arm 60.5 % kept labelled), §5.1 = ranked 8-gap table. Audit docs/audits/2026-12-04-accuracy-gap-campaign.md carries child results (PRs 11262, 11267, 11268, 11270, 11272, 11277, 11279).
+- **Open PRs:** none of mine. Watch: §5.1 row 5 still quotes g_A −1.64 %; if #11279 merged after #11266 the regenerated page should show the FLAG numbers (check).
+- **Branch:** claude/project-thread-0y7yza (merged).
+- **Beans:** epic qou-2tzh (parent qou-10v9); qou-isow (beta row model, now fixed by #11266), qou-ymc9 (+3 MeV constant, now attributed to surface symmetry, PR 11267), qou-ewhv (§5.1 stale, fixed), qou-zghj (nuclear literature, PR 11274 merged).
+- **Waiting on user:** nothing.
+- **Next step:** close qou-isow / qou-ewhv after checking main; round 2 = rerun T2 on the W6 table (11260) once merged; re-rank §5.1 when many-body W6 / g_A rows land.
+- **Updated:** 2026-12-05T01:10Z
 
 ### Derive the E0 energy scale — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
-PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
+PRs: 11275, 11276, both MERGED. User ruled option A (U-1) at 15:09Z. (Refreshed by the handoff thread 2026-12-05 09:15Z; thread review_ready.)
 
 ### Derive spin-orbit strength from framing twist — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN3Ac8saDhXoNYtwDZs7GiT
-PRs: 11272 (negative). _(thread to update)_
+
+- Purpose: derive the spin-orbit strength C and the l² coefficient D (in ħω) from the framing twist, then the Dirac operator on each edge word, without fitting (beans qou-jn4w, qou-frso; epic qou-2tzh).
+- Status: parts 1 and 2 are done and preregistered.
+  - Part 1: the twist on total J gives Nilsson μ = 1, which fails the magic-gap test at every strength.
+  - Part 2 (reading R-D, not derived):
+    - Dirac letters keep the braid relation and far commutation, and break the Hecke quadratic and the inverse.
+    - Only the orbit–spin edge carries l·s. With ξ-abs it gives μ = 0.0945 and the derived strength k_N = τ(1+τ) = 0.115, which scores 4/7.
+    - 6/7 is reached only at k_N = 0.075–0.085. That window was not adopted.
+  - Nothing is wired.
+- Open PRs: none. qou #11272 (probe + audit) merged 2026-12-04 15:17Z.
+- Branches: claude/project-thread-apl8ju (qou).
+- Beans: qou-frso (todo, open: what sets the edge-energy unit in ħω), qou-jn4w (updated).
+- Waiting on the user: nothing. 
+- Next step: derive the edge-energy unit (what fixes k_N in ħω). Separately, test whether adding a Clifford action to the Dirac operator picks between ξ-abs and ξ-rel.
+- Updated-at: 2026-12-05T01:05Z
 
 ### Fix mathlib4 sidebar and module tables — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi
-_(thread to update)_
+- **Purpose:** the shared QA report page (one data shape and renderer for every QA report: swappable views, filters, drop-down detail panels that load on demand, actionable messages), plus earlier mathlib4 volume site and Lean viewer fixes.
+- **Status:** done and merged: cat-harness-tools #2611, #2619, #2620 (shared page, filters, drop-down panels); fhir-harness #469 (FHIR integrated QA viewer beside Publisher qa.html); cat-harness #1467 (actionable-check-message convention); folio-assistant-core #939; folio-assistant-sci #263.
+- **Open PRs:** folio-assistant-sci #264 (Lean viewer light/dark + lean-volume-qa on the shared page): only red gate is `gen:jsonld:check`, which is red on main too and clears once folio-assistant #3229 (re-pin past cat-harness #1470) merges; then re-run its checks. folio-assistant-core #932 (∀ pane Mathlib links): needs user tap.
+- **Branches:** sci `claude/project-thread-lean-viewer-site-scheme`; core #932's branch.
+- **Beans:** none of its own.
+- **Waiting on user:** merge taps for sci #264 (after re-run) and core #932.
+- **Next step:** after #3229 merges, re-run sci #264 checks. Then continue the review of all QA check messages so each names what failed and what to do (checkers in cat-harness-tools `qa-checkers-extended.ts`/`qa-checkers-uses.ts` and sci `qa-checkers-uses/wall/triviality/vacuity.ts`; confirm qa-sweep persists hits into `evidence`). Also: write the KG skill/process with I/O contract for the shared QA page and link it from chunk-capacity §QA reports; re-pin cat-harness-tools in the mathlib4 fork.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Report mathlib4 fork narrative backfill status — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMRCcEtgxDAFvjwPTofjtbp
-Blocked on user (Pages / default branch). _(thread to update)_
+- **Purpose:** mathlib4 fork treatise MVP. One volume per Mathlib library, structure from Bourbaki and open-access tables of contents, overlay only. Also the general content-overlay skill.
+- **Status:** done and merged. Fork PRs #1, #2, #3 (`4837af5`: 26 libraries, 25 volumes, 120 chapter intros, 113 definitions linked to Mathlib). folio-assistant-sci#262 (ingestion skill). cat-harness#1458 (`content-overlay` skill and BPMN, `18987e9`).
+- **Open PRs:** none.
+- **Branches:** fork `claude/project-thread-1xjmxi` (merged). Fork `main` was created from `master`, and the owner made it the default on 2026-12-04. cat-harness `claude/content-overlay` (merged).
+- **Beans:** none; tracked in folio-assistant-sci#224.
+- **Waiting on user:** nothing. Optionally delete fork `master`.
+- **Next step:** root site published 2026-12-04 (staging publish-main on fork `main`). Follow-ups:
+  - site-publish.yml fails because stage-local wants the platform at `../folio-assistant` (run 47181684758, platform bug);
+  - lean-library-ingest should write structure.md;
+  - the ∀ panel needs an external Lean docs URL;
+  - narrate results one by one.
+- **Generators:** `/tmp/claude-0/vol` only, not committed.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Ingest Leitner arXiv paper fully into Lean — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuDLrKVngXNjPXScCmSiqNxU
 - **Purpose:** ingest Foth–Leitner, "Geometry of four-vector fields on quaternionic flag manifolds" (CMP 238, 2003; arXiv math/0104104) fully into Lean (Lake package fothleitner2003, issue litlfred/qou#11246), with errata adjudicated by the author. Also: an erratum-pair process (the printed statement kept with a cited sorry, the corrected one proved) and one Lean viewer per paper package.
@@ -134,7 +211,13 @@ Blocked on user (Pages / default branch). _(thread to update)_
 - **Updated:** 2026-12-04T15:14Z
 
 ### Link standard repo pages from landing page — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuFeXDpvu3gozadLspzcUNmr
-Blocked on user. _(thread to update)_
+- Purpose: standard repo files (CONTRIBUTING, LICENSE, CITATION, …) get rendered pages linked from every harness site's landing, with edit/feedback chrome; README.md generated from INDEX.md (user tapped "README generated"); source-pointer sentence removed from the landing; "What changed from main" only on previews; main links a feature-builds list loaded from the KG.
+- Status: platform side DONE and merged 2026-12-04 — folio-assistant-core#942 (scripts/standard-pages.ts, skill repository-pages, QA checks readme-generated / source-pointer-prose / standard-page-rendered / standard-page-linked), cat-harness-tools#2622 (scripts/staging-index.ts → branches/index.jsonld + index.html from staging-preview records; issue #2621), folio-assistant#3226 (feature-staging.yml runs it). Takes effect on sites once pins move.
+- Open PRs: none. Branches: claude/project-thread-29k409 in core, tools, folio-assistant (all merged).
+- Beans: none created (tracked by GitHub issues core#940, tools#2621).
+- Waiting on user: decision card cmsg_011bkBLBMGfXd4kzKFRJBWKuQGcrnJFjwGbNeDPkdvLTqj — how qou's 627-line README.md becomes INDEX.md: A (recommended) short INDEX.md + rest to a docs page; B whole README into INDEX.md; C leave as is.
+- Next step: after the choice, in qou: edit INDEX.md (delete the "This preamble is the file INDEX.md…" line), run `bun run folio-assistant-core/scripts/standard-pages.ts --write`, then `--check`, open a qou PR; merge thread repins core in qou.
+- Updated-at: 2026-12-04T15:15Z
 
 ### Ingest Miller's law sources into skills — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7yuJZFzps1eaW3vdjyB2B9
 - **Purpose:** apply Miller's law (chunk capacity: target 3 to 5 groups, warn above 7) to UI, SDLC, classification, outlines, overviews, API reference, decision cards, QA reports and charts, as skills, processes and tools in the KG, from ingested and verified sources.
@@ -146,7 +229,13 @@ Blocked on user. _(thread to update)_
 - **Updated:** 2026-12-04T15:15Z
 
 ### Add QA check for skill I/O contracts — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuRWSNNg8BTz4ki6QWTP1PdY
-Blocked on user. _(thread to update)_
+- **Purpose:** every skill declares an I/O contract (owner 2026-12-04): a QA check, then a backfill across all harnesses. Cores: the markdown `message` root in bootstrap (`https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json`); `target`, `findings`, `change-set` in cat-harness, each extending it by `$ref`. KG requirement `req:skill-io-contract`; kg-audit criteria `skill-contract-declared` (critical) and `skill-contract-cohesive`.
+- **Status:** done. All 9 PRs merged 2026-12-04 08:17–08:22Z: bootstrap-tools #105, bootstrap #63, cat-harness-tools #2617, cat-harness #1464, folio-assistant-core #938, folio-assistant-sci #266, fhir-harness #467, smart-base #459, qou #11243 (119 local skills; rulings rows in owner-rulings.md).
+- **Open PRs:** none. **Branches:** `claude/project-thread-o4hjoo` in each repo (merged).
+- **Beans:** none (the work was tracked by issues: qou #11242, bootstrap #62, bootstrap-tools #104).
+- **Waiting on user:** who-iris (5 skills) cannot be pushed until the Claude GitHub App is installed on litlfred/who-iris.
+- **Next step:** once the app is installed, backfill who-iris. When the QA-report thread lands optional `source`/`run`/`fix` fields on kg-qa/v1 `KgFindingSchema`, align the cat-harness `findings` core with it.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Add Python API docs and mirror Rust updates — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN28Zv4KzmaL4h2kXxoLfiA
 - **Purpose:** Python API pages (pdoc, at /en/python-api/, in the site chrome beside the left nav rail and listed on the shared API hub), the same link tags as Rust, one constants source shared with Rust (the KG tables), and a cleanup of the core Python libraries (qou-substrate, pyhecke, qou-mass, witness-schema). Issue litlfred/qou#11252. Design: /mnt/project-files/python-api-docs/design.md.
@@ -176,7 +265,14 @@ Blocked on user. _(thread to update)_
 - **Updated:** 2026-12-04T15:14Z
 
 ### Speed up compute with exact formulas — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuN7mwzT3AeLoZg9kwyYZ6X8
-_(thread to update)_
+- **Purpose:** make the dashboard/probe computations faster and replace big sums or quadratures with exact closed forms (literature first; old code kept as reference; no silent change to scored numbers). Issue #11190.
+- **Status:** batches 1-2 merged (byte-identical speed-ups: tetrahedral table 43->29 s, mass_table 41->26 s, q-Bessel probe 38->4 s); exact FCC lattice Green table over Q merged; Watson probe switched to it + multi-start Thomson search (owner option A, 2026-12-04; scored row median 6.07 % -> 5.69 %, probe 34->6 s); integer branch-and-bound certificate proves 16/16 Thomson placements are global minima (208Pb not attempted). Speed-up list sent to the Markov/integrability thread.
+- **Open PRs:** none (#11191 and #11239 merged).
+- **Branches:** claude/project-thread-grac95 (merged history only).
+- **Beans:** none of its own; record is docs/audits/2026-12-04-compute-speedup-exact-forms-batch1.md.
+- **Waiting on user:** nothing.
+- **Next step:** speed up `cholesky_trace_inv_mp` (Tr((I+βL)^-1), ~27 % of the tetrahedral table probe): reuse one factorisation across β, or the forest-matrix identity on small graphs; new PR.
+- **Updated:** 2026-12-04T15:20Z
 
 ### Find a forcing principle for C9-Λ — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu9yybf7WfeSDWLdHP72s5wQ
 - **Purpose:** derive the KMS scale Λ in the nine-strand Q_β release (C9-Λ, issue #10846); readings only, nothing wired.
@@ -207,7 +303,12 @@ _(thread to update)_
 - **Updated:** 2026-12-04T15:15Z
 
 ### Visualize tetrahedra folding and Bring's surface — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuSFwtcp52PGJnsXYToojYqq
-Blocked on user. _(thread to update)_
+- **Purpose:** interactive visualizer of tetrahedra folding, the FCC q-tetrahedra tower, Hecke/GS rewrites as graph reroutings, link/unlink and torus knots, and where folds land (exceptional divisor / Bring's surface). Issue litlfred/qou#11034.
+- **Status:** design only. Mockups + design.md in /mnt/project-files/tetra-fold-visualizer/. Finding: `def:exceptional-divisor` makes the divisor a P¹; `rem:brings-smoothness` puts a P¹ divisor at each Bring branch point; no block says Bring's surface itself is the divisor (drawn as mockup). Owner 2026-12-03 16:53Z: visualizers linked from the landing page only, not in the paper (no simulator() block, no panel embed). Sibling #11073 (fold-steps on Tait graph tower) to become a mode of this page. Dispersion table to read: /mnt/project-files/dispersion-audit/braid-operation-dispersion.json.
+- **Open PRs:** none. **Branch:** claude/project-thread-is5qm6 (no commits). **Beans:** none yet.
+- **Waiting on user:** two cards in this thread: (1) layout — recommended six scenes + play-all storyboard; (2) Bring reading — recommended both side by side (corpus P¹ divisors derived, Bring-as-divisor tagged mockup).
+- **Next step:** after picks, build standalone simulators/tetra_fold_network.html (three.js), landing-page link, open PR (math repo: ask first).
+- **Updated:** 2026-12-05T01:03Z
 
 ### Derive the n–p break — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuX7oWMfvV5AhowqEXKrG7Kw
 - **Purpose:** derive the neutron–proton mass break (no empirical inputs in proofs).
@@ -241,3 +342,93 @@ Blocked on user. _(thread to update)_
 
 ### Maintain coordinator handoff bean (this bean's keeper) — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr
 Purpose: keep this bean current. Branch: none (bean is on cat/cat-harness/beans). Status 15:30Z: bean created; all 26 listed threads asked (15:25Z) to fill their own sections. E₀ ruling folded in.
+
+## 6. Refresh 2026-12-05 09:15Z (handoff thread, after the coordinator recycle)
+
+- **Merge delegation ends about 14:05Z today (2026-12-05).** After that, every merge needs the user's tap again.
+- **Merged since the last refresh:** 11275 and 11276 (E₀ U-1 Reading); 11260, 11266, 11270, 11279, 11298, 11303 (all of section 5's queue).
+- **Still open:** qou 11684 (shell D9 + BondStrandDecay, shell thread done), 11106 (draft, stale-language sweep; needs main merged in, waits on user review), 11218 (draft, Dist(G)), 10883 (HELD). folio-assistant 3229 (repin) is still open, and sci 264/270 wait on it. Plus about 90 new qou PRs opened 2026-12-05 by sessions outside this project's threads (strangler batches, tnz*, BR-5, S-MX, q-NS, RH framing). Several touch beans below: 11745 qou-h1e0, 11744 qou-o16c, 11734 and 11703 qou-brng, 11731 and 11616 qou-cds1, 11741 qou-mlun, 11638 qou-alds, 11735 μ–p, 11717 n–p size.
+- **Threads still live:** merge manager (review_ready), mathlib4 sidebar/QA messages (working), C9-Λ (working), new "Add per-module expository pages to mathlib4 volumes" (working). Blocked on the user: tetra-fold visualizer (2 cards), stale-language sweep (review 11106), per-block menu (citation question), landing-page standard pages (README→INDEX card), skill I/O (who-iris app). Every research thread in section 5 has finished; nothing in them is running.
+- **Pending user actions** (section 1) unchanged, except the W_e choice, which is done.
+
+### Idle beans to queue next (no live thread and, as far as the coordinator could tell, no open PR)
+
+| Bean | What | Suggested first step |
+|---|---|---|
+| qou-jn4w | shell term (N=50, 82, 126) | D10: preregistered Strutinsky test on the λ̄_π/2 folded edge, after 11684 merges |
+| qou-frso | edge-energy unit k_N in ħω (spin-orbit) | derive what fixes k_N; test a Clifford action choosing ξ-abs vs ξ-rel |
+| qou-serz (+qou-jbnv) | inner γW box Δ_R^V, axial δ_RC^λ | literature first (Seng 2018, Cirigliano 2022), then probe |
+| qou-1j51 | flavour p vs n rests on class C1 with no instance | build or refute an instance |
+| qou-tcl1 / qou-tcl3 | EM rank-1 term of m_n−m_p; EM ranks on the nucleus block | follows the n–p thread's ranked unknown (1): q=1 strong-cell count 1.803 |
+| qou-fcct | FCC packing length vs Coulomb cell q₀² (one radius law) | unblocks the degeneracy-pressure q-form (quantum-pressure follow-up) |
+| qou-694w | q₀ proton pin factor 2, F_Bor normalisation, fitted −12 | audit; scope-(a)/(b) verdict |
+| qou-ku91 | hand-placed electron weight vs derived w_e | pairs with qou-2k68 (needs a stiffness functional on the electron word) |
+| qou-z5xp | HeckeMonodromy class carries no geometric content | give it content, or relabel it |
+| qou-w8es | irreducibility of H¹(M₀) = 2W as an A₅-rep | Lean character computation |
+| qou-nt08 | canonical-action D² vs dirac-power expansion inconsistency | resolve which one stands |
+| qou-sdx6 | production compute exact over ℚ(q) | follows the compute-speedup thread's next step |
+
+Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
+
+
+## 7. Outside sessions (the second swarm, outside this project's threads)
+
+The user pasted this index into the project chat at 2026-12-05 09:22Z (message cmsg_011bkBLBMGfXd4kzKFRJBWKu15CdHFCXyg95SFxB7kHz1e). The outside swarm keeps it in the repo (see 7b), so it is not copied here. Thread links in it point into that swarm's own project. "Carl" in it is that swarm's name for the owner; read it as "the user".
+
+### 7a. Cross-check against this project's threads (handoff thread, 09:30Z)
+
+- **Same beans, two owners. Let the outside thread own these and drop them from section 6's queue:** qou-1j51 → "Research flavour C1 from the labelled trace" (PR 11747); qou-sdx6 → "production-compute-exact"; qou-cds1 → "Derive the Q_β ladder under convention D" (11616, 11731); qou-h1e0 → "Derive the missing strong binding" (11745); qou-o16c → "Derive the isospin asymmetry term" (11744); qou-r6r0 → "Tabulate remaining binding and β-decay errors"; qou-brng → "L2 1 PPQ" (11734), "bond-word positive basis" (11703) and "1/A scaling" (11728).
+- **Partial overlap, so coordinate before starting ours:**
+  - qou-frso (spin-orbit unit k_N in ħω) and qou-fcct (radius law): the isospin-asymmetry thread's next step is "Pauli-ladder spacing d without the radius law, from oscillator shells with a derived ħω".
+  - qou-fcct / qou-694w: "Resolve the mu-p anchor tension" (11735), front H "q0 pin from 41" (done), and the not-yet-written "coulomb-radius-alpha-preformation".
+  - qou-tcl1 / qou-tcl3 (EM ranks of n–p): M6 "n–p splitting sign" says nothing is left in that sector except the unit U(q₀); see also 11717 (EM length) and the not-yet-written "np-em-length-gap".
+  - qou-ku91 / qou-2k68 (electron weight): M6 says the unit U(q₀) belongs to "the electron-mass/E₀ thread". That is our finished electron-mass thread and the outside M4 "E0 tower sum and filament length" (11699/11700, bean qou-mc6a), which is a second claim on the same unit.
+- **Still ours alone:** qou-jn4w (shell D10, after 11684); qou-serz + qou-jbnv (inner γW box); qou-z5xp; qou-w8es; qou-nt08.
+- **Two merge managers.** Outside "QOU beans/PRs merge management" (PRs 3229, 8150, …) and "Land the platform chain" (11724, 3229) both claim folio-assistant 3229, and so does our merge thread. Their rule is "only the merge thread merges". Proposed split: theirs merges the outside swarm's PRs plus 3229/11724; ours merges only PRs from this project's threads (11684, 11106 after review, and the like). Our delegation ends about 14:05Z anyway.
+- **Need the user's own tap (axiom, core definition, master parameter, owner-rulings row):**
+  - 11696: drop the aether antipode axiom S∘S = id. Its title says "owner tapped merge"; confirm the tap exists before merging.
+  - 11727: q-NS skew advection, "(owner ruling)"; confirm.
+  - 11740: owner-rulings row, graviton stays undefined.
+  - 11733: M5 N17 reword, blocked on the tap "Reword N17".
+  - 11730: per-fermion words; "if the owner restores the top row" of the knot-particle dictionary.
+  - 11699 (closed) → 11700: per-state sector normalisation, N33. It moves scored rows (Q_β 0.948 MeV, +21 %; m_n +177 ppm; about +0.62 MeV per neutron in isotope masses). It is marked "do not merge" while stacked, so it needs the owner's tap.
+  - qou-mc6a (owner call, no PR): is L_q = √ħ_q the filament length? It fixes E₀.
+  - KZ thread: the model choice "aether shadow = colour-cubic cover" needs an owner card.
+
+### 7b. Where the outside index lives (watch, 09:35Z)
+
+- Bean **qou-hd05** (`beans/defs/qou-hd05--handoff-qou-swarm-state-2026-12-05.md`, pushed 09:20Z, merged onto the beans branch as #11750) is the outside swarm's handoff. It says it supersedes this bean's per-section layout. Read both: qou-hd05 for the outside threads, this bean for this project's threads.
+- Index and one note per thread: `docs/coordination/handover-2026-12-05/` on PR **#11748**, branch `claude/swarm-handover-2026-12-05`. Resume: `reset; cd ~/space_cats/qou && git fetch && git switch claude/swarm-handover-2026-12-05 && git pull`
+- Counts at 09:22Z: 45 threads with notes (17 working, 3 blocked, 23 review_ready, 2 done) and 55 "not yet written".
+- Rule in qou-hd05 that affects merging: "Dec 5 09:02Z: merge all ready even if CI red, fix forward." Only their merge thread merges qou.
+- Also new on the beans branch: qou-60re (O'Hara route 1 on signed nucleon terms, WIP handover), qou-x3iv Part 19 (pretzel block orthogonality).
+
+### 7c. Watch log
+- 09:45Z, commit 38992e5bd (PR #11758, thread "Derive n–p flavour ranks and EM term"): the weak-current loop J = Δ(E)Δ(F) gives 1.912 MeV per state, but it is a unit change (axial, g_A), excluded by the per-state premise; scope (a) negative. Lean `QOU/Nuclear/NPCurrentLoopUnit.lean`; audit `docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md`. qou-tcl1/tcl3: only the cell c / r_rms stays open (owner: two arms, none adopted). qou-1j51: C1 is a theorem under named choice N33 (a definition, owner card 2026-12-04 23:43Z); left at todo for the owner to close.
+
+- 09:36Z, qou-jn4w (PR #11756, D13): the D12a shell energy is about 2× too large. No width γ fixes the heavy RMS. On F1, ²⁰⁸Pb is already overbound by 11.1 MeV (double counting); on a radial, shell-free baseline s* = +0.53. Owner question: should the shell term sit on a shell-free macroscopic part? Nothing wired.
+
+- 09:48Z: qou-isow and qou-ewhv completed (fixed on main by #11266; thread "Tidy binding and beta beans"); status notes on qou-v3oz, iagg (blocked on cds1), nvoq, mbfv (blocked, n–p break thread). qou-serz: Δ_R^V not derivable now, scope-(a) negative (#11766, Lean NeutronInnerRadiativeBox.lean; needs quark hypercharge Y = 1/3); diagnostic τ_n +4.29 % → +1.77 % with Seng's value, not wired. qou-ku91 claimed by "Drive the mass tower formula milestone" (#11765). New milestone qou-tnz0 (tiny Transcendental) with children tnz1..tnzb; new qou-nt10 (positron-as-mirror-word sites, Route A). qou-zfhp: library has 0 axioms, 38 left in content-block siblings, one false (/mnt/project-files/strangler-axioms/2026-12-05-sibling-axiom-triage.md).
+
+- 10:03Z: new qou-ibx1 (inner box Δ_R^V needs model M_Z, m_A, C_Born, A_g; split from serz). qou-mk34 round 2 (#11777): N26 forces every meson word to the Hopf class, so K and π share one word; any convention-D trace ratio is ±2^m at q = 1 vs 12, scope (b), Lean `MesonJonesTraceUnitRatio.trace_reading_ne_p34`. qou-ku91 second pass narrowed (#11765), stays open. qou-4ljd slice 2 (#11785). qou-j0w1 KG backfill batch 1 started.
+
+- **10:20Z watch.** New PRs: #11794 (qou-mlun, qou-alds: H_n/rad ≅ TL_n already proved, so drop that item; MassAmplitudeCharacterisation.lean sorry-free; ConvergenceBound has no Lean consumer once #11638 merges), #11783 (qou-dk7p divided-power ratchet 20 → 0), #11793 (qou-j0w1 batch 2, 64 covered). #11746 wires the T=1 pairing as a Conditional row (qou-r6r0, β⁻ median 62.2 → 59.0 %); the light-band shortfall belongs to the shell term (qou-jn4w), per the literature. qou-2k68 G2: f-sum stiffness is a negative. Owner card outcomes: qou-qcip (4.1) and qou-gvuu (8.3) completed; graviton ruled open (qou-9x7m). Triage thread completed qou-42hl, 7jo8, l2fj, oy1r, tleo; gydc recount gives 27 (was 199). The binding/β NONE list loses oy1r (completed), mlun, alds and nvoq (now owned).
+
+- **10:33Z watch.** qou-g0jn is now in progress: the phase-space factor f was computed term by term (PR #11810), f = 1.688813 against literature 1.6887. τ_n moves −0.016 %, so the τ_n miss is not in f (logged in qou-ibx1; Δ_R^V is the largest open piece). qou-jn4w D17 (PR #11809; #11791 merged): the spherical half-gap covers only 48 % of the light-band odd-even staggering. qou-2k68 G2 second pass: the 3/2 is withdrawn, and f-sum functionals in electron-word states are a scope-(b) negative. UI milestone: tocm, ugjg, ur83 and ys57 are completed (gh-pages rebuilt 10:03Z).
+
+### 7d. Outside swarm stopped (user paste, 09:28Z)
+- Their merge runner is STOPPED; main clean at 81734479a6; 169 PRs queued (state in `merge-runner/` on PR #11748). Our merge thread is now the only merge manager.
+- Their message lists open questions for the user's tap; the full list (six) is below. Recorded from the paste: (1) binding scale under U-1: close the heavy-nucleus gap by deriving a kinetic term (bond counts proved to grow binding at most ×1.28 from ⁴He to Pb; data needs ×1.53); (2) restore the top-quark row (card cmsg_01CLiYvjTLE97k3bqmy2GDQMYMXEmNbE894YQZnMGiPe92; overrides the Dec 3 ruling); (3) N26 pure-braid rule (closing/grouping N1–N29); (4) next route for the pairing count (card cmsg_01CLiYvjTLE97k3bqmy2GDQM6vdMXFL6uc5NwmpMRmifS1, rec: count j=0 channels in the (3,3) web in Lean); (5) kaon-pion ratio status: which route to try next; (6) merge strangler crossings under the land-red rule, or keep holding them (merge thread, card cmsg_01CLiYvjTLE97k3bqmy2GDQML7J31cYdt43J5sM77ed5ov). Full list re-sent by the user at 09:29Z (cmsg_011bkBLBMGfXd4kzKFRJBWKuVAzJk8fswmbTRUkJsypEwB).
+- Further open cards found in their notes (`docs/coordination/handover-2026-12-05/*.md` on #11748): N17 reword (cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5, rec "Reword N17 (log derived)"); Form B α ladder two-term cut vs all-loop sum (cmsg_01CLiYvjTLE97k3bqmy2GDQM3oCfVpKU6JYA6q4YhjrXYA, rec all-loop); override the strangler merge block? (cmsg_01CLiYvjTLE97k3bqmy2GDQML7J31cYdt43J5sM77ed5ov); keep fixing 3229's old test failures? (cmsg_01CLiYvjTLE97k3bqmy2GDQMP9Wrw4XnKhDQbVcDQLcM5h); KZ "aether shadow = colour-cubic cover" (no card yet); energy chart U = −q∂_q log m for observed mass (no card); λ∘S = λ∘g modular-law axiom twist (not asked; axiom change).
+- Already tapped per their notes (cleared from our earlier list): 11696 (tap 01:51Z), 11727 (tap 08:41Z, option D), 11740 (graviton tap), 11700 (per-state tap 01:43Z plus "Merge all three" 08:30Z).
+- Their 55 unwritten notes resume after 10:05Z (rate limit), list in `_pending-asks.md`.
+- Held: PR 11751 (regenerated masses). Under U-1 the isotope error rises from 0.84 % to 10.8 %, from a near-cancellation, not a bug.
+- Waiting: rational associator tower (degree-6 pentagon split into ~30 Lean files); missing strong binding (empty FCC octahedra proved, weight zero under the corpus rule; Turaev–Viro next); many-body binding coupler (unitary-q shadow probe consistent; slot function at |q| = 1 open); mu-p tension (all positive lifts ruled out; only signed lifts of 6 remain); spectral duality (Jimbo for every n proved except the Casimir minimal polynomial).
+- Watch: two commits landed on main without a PR ("C9-Λ round 12"), from a session outside this project.
+
+Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
+
+## Thread "Derive inner gamma-W box for neutron lifetime" (cmsg_011bkBLBMGfXd4kzKFRJBWKu2nhRiNquGFkXaFjkBrCcmu), 2026-12-05
+- Status: done, stopped. PR #11766 open (clean, no checks); branch claude/project-thread-iqjv35. Scope-(a) negative for Delta_R^V: model fixes alpha/2pi and log coefficients; 6Qbar = 3Y needs Y = 1/3 (now its own thread); M_Z, m_A, C_Born, A_g have no model counterpart.
+- Beans: qou-serz, qou-jbnv stay open (conjecture). Independent of Y and still undone in qou-jbnv: the Gram-inverse dual pairing of the axial operator on TL_3(q0) (a g_A computation, pre-register first). The tau_n/Ft ratio is already scored (PR 11279).
+- New bean qou-ibx1 (owner ask 09:54Z): scales and hadronic constants of Delta_R^V, independent of Y, plus the Gram-inverse g_A pairing.
