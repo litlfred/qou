@@ -398,6 +398,75 @@ theorem coup_eq_M_le_three :
       coup (pattern A r) J = M A r J := by
   decide +kernel
 
+/-- Tensoring with spin 1/2: the triangle-rule count `coupleStep 1` is the shift operator `step1`. -/
+theorem coupleStep_one (f : ℕ → ℕ) (J : ℕ) :
+    (coupleStep 1 f J : ℤ) = step1 (fun J => (f J : ℤ)) J := by
+  unfold coupleStep step1
+  rw [← Finset.sum_filter]
+  rcases J with _ | n
+  · have h : (Finset.range (0 + 1 + 1)).filter
+        (fun J₀ => J₀ + 1 ≥ 0 ∧ 0 + 1 ≥ J₀ ∧ J₀ + 0 ≥ 1 ∧ (J₀ + 1 + 0) % 2 = 0) = {1} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]; omega
+    rw [h]; simp
+  · have h : (Finset.range (n + 1 + 1 + 1)).filter
+        (fun J₀ => J₀ + 1 ≥ n + 1 ∧ n + 1 + 1 ≥ J₀ ∧ J₀ + (n + 1) ≥ 1 ∧ (J₀ + 1 + (n + 1)) % 2 = 0)
+        = {n, n + 2} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_insert,
+        Finset.mem_singleton]; omega
+    rw [h, Finset.sum_pair (by omega)]; simp
+
+/-- Tensoring with spin 3/2: the triangle-rule count `coupleStep 3` is `step3 = step1³ − 2 step1`. -/
+theorem coupleStep_three (f : ℕ → ℕ) (J : ℕ) :
+    (coupleStep 3 f J : ℤ) = step3 (fun J => (f J : ℤ)) J := by
+  unfold coupleStep step3 step1
+  rw [← Finset.sum_filter]
+  rcases J with _ | _ | _ | n
+  · have h : (Finset.range (0 + 3 + 1)).filter
+        (fun J₀ => J₀ + 3 ≥ 0 ∧ 0 + 3 ≥ J₀ ∧ J₀ + 0 ≥ 3 ∧ (J₀ + 3 + 0) % 2 = 0) = {3} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]; omega
+    rw [h]; simp; ring
+  · have h : (Finset.range (0 + 1 + 3 + 1)).filter
+        (fun J₀ => J₀ + 3 ≥ 0 + 1 ∧ 0 + 1 + 3 ≥ J₀ ∧ J₀ + (0 + 1) ≥ 3 ∧ (J₀ + 3 + (0 + 1)) % 2 = 0)
+        = {2, 4} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_insert,
+        Finset.mem_singleton]; omega
+    rw [h, Finset.sum_pair (by omega)]; simp; ring
+  · have h : (Finset.range (0 + 1 + 1 + 3 + 1)).filter
+        (fun J₀ => J₀ + 3 ≥ 0 + 1 + 1 ∧ 0 + 1 + 1 + 3 ≥ J₀ ∧ J₀ + (0 + 1 + 1) ≥ 3 ∧
+          (J₀ + 3 + (0 + 1 + 1)) % 2 = 0) = {1, 3, 5} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_insert,
+        Finset.mem_singleton]; omega
+    rw [h, Finset.sum_insert (by decide), Finset.sum_pair (by omega)]; simp; ring
+  · have h : (Finset.range (n + 1 + 1 + 1 + 3 + 1)).filter
+        (fun J₀ => J₀ + 3 ≥ n + 1 + 1 + 1 ∧ n + 1 + 1 + 1 + 3 ≥ J₀ ∧ J₀ + (n + 1 + 1 + 1) ≥ 3 ∧
+          (J₀ + 3 + (n + 1 + 1 + 1)) % 2 = 0) = {n, n + 2, n + 4, n + 6} := by
+      ext J₀; simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_insert,
+        Finset.mem_singleton]; omega
+    rw [h, Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_pair (by omega)]
+    simp only [show n + 1 + 1 + 1 = n + 3 from rfl]
+    simp [show ∀ m : ℕ, m + 3 - 1 = m + 2 from fun m => rfl, show ∀ m : ℕ, m + 2 - 1 = m + 1 from fun m => rfl]
+    ring_nf
+
+/-- **Clebsch–Gordan = triangle-rule path counts, every pattern.** For every list of nucleon
+twice-spins (each 1 or 3), the Clebsch–Gordan multiplicities `coup` equal the path counts `couple`. -/
+theorem coup_eq_couple : ∀ l : List ℕ, (∀ s ∈ l, s = 1 ∨ s = 3) → ∀ J, coup l J = couple l J
+  | [], _, J => by by_cases h : J = 0 <;> simp [coup, couple, h]
+  | s :: l, hl, J => by
+      have ih : coup l = fun J => (couple l J : ℤ) :=
+        funext (coup_eq_couple l (fun t ht => hl t (by simp [ht])))
+      rcases hl s (by simp) with rfl | rfl
+      · simp only [coup, couple, if_pos rfl, ih]; exact (coupleStep_one _ J).symm
+      · simp only [coup, couple, if_neg (show (3 : ℕ) ≠ 1 by norm_num), ih]
+        exact (coupleStep_three _ J).symm
+
+/-- **The Clebsch–Gordan multiplicities equal the path-count multiplicities `M`, every `A`.** -/
+theorem coup_eq_M (A r J : ℕ) : coup (pattern A r) J = M A r J := by
+  have hpat : ∀ s ∈ pattern A r, s = 1 ∨ s = 3 := by
+    intro s hs
+    simp only [pattern, List.mem_append, List.mem_replicate] at hs
+    rcases hs with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> simp
+  rw [coup_eq_couple _ hpat]; rfl
+
 /-- Evaluating the character expansion at any point `x` of a commutative ring: at `x = q + q⁻¹`,
 `(U J).eval₂ x = [J+1]_q` is the quantum dimension, so the quantum dimension of a nucleon pattern is the
 product of the nucleon quantum dimensions, and the Markov trace of a free nucleus (convention D weights
