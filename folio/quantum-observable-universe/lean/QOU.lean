@@ -121,12 +121,6 @@ import QOU.Core.GammaStep
 import QOU.Transcendental.Bridges.Gamma.GammaRat
 import QOU.Core.GammaAtlas
 import QOU.Transcendental.Bridges.Gamma.GammaAtlas
-import QOU.Core.ConjectureCutForms
-import QOU.Transcendental.Realisation.ConjectureCutRealisation
-import QOU.Core.AlternatingSeriesStep
-import QOU.Core.PeriodConjectureCuts
-import QOU.Transcendental.Bridges.Periods.Catalan
-import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Core.PeriodTranscendenceCuts
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.CutArithmetic
@@ -2868,5 +2862,9 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
+import QOU.Core.BlochDefectJet
+import QOU.Transcendental.Core.BlochDefectJet
+import QOU.Transcendental.MassTheory.BlochDefectExactJet
+import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.MassTheory.CentreFusionDataProcessing
 import QOU.MassTheory.CouplerChartCancellation
