@@ -33,3 +33,12 @@ first factor : (12)(34) = [u:v]->[-v:u] projectively: True
 second factor : (12)(34) = [u:v]->[-v:u] projectively: True
    (145): tr^2/det = (1.0 + 5.4288694e-31j)
    tr^2/det over short words in the generators: ['-2.201585e-59', '1.0', '2.618034', '4.0']
+
+--- S5-odd action (sign-twisted, sigma = -R) ---  |odd| = 60  det = -1
+ sigma(a = ['2/5', '3/5', '2/5', '3/5'] ) = ['3/5', '2/5', '3/5', '2/5']
+ sigma(a = ['3/5', '2/5', '3/5', '2/5'] ) = ['2/5', '3/5', '2/5', '3/5']
+ sigma acts on the five A5-fixed classes as a -> -a: True
+ sigma^T H sigma = c H, c = (1.0 + 0.0j)  residual 2.84e-29
+ |trA(s g s^-1)| = |trB(g)| and |trB(s g s^-1)| = |trA(g)| for all g in A5: True
+ |trA(s g s^-1)| = |trA(g)| on all order-5 g (would be NO exchange): False
+ order-5 elements whose A-trace changes under sigma-conjugation: 24 of 24

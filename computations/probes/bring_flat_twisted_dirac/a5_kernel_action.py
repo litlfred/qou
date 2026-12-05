@@ -250,3 +250,47 @@ for lab, (P12, P145) in {"first factor": (A12, A145), "second factor": (B12, B14
         val = mp.nstr((tr2(Z)**2/dZ).real, 8)
         seen.add(val)
     print("   tr^2/det over short words in the generators:", sorted(seen))
+
+# ---------------------------------------------------------------- 8. S5-odd action (follow-up)
+# geometric action: odd element sigma = -R (R in the reflection-generated coset, det R = -1).
+# Even elements of the sign-twisted group are the A5 above.
+S5g = closure([[[-e for e in r] for r in R] for R in refls])
+odd_g = [g for g in S5g.values() if det4(g) == -1]
+sig = odd_g[0]
+print("\n--- S5-odd action (sign-twisted, sigma = -R) ---  |odd| =", len(odd_g), " det =", det4(sig))
+def act_a(g, a):   # a in (1/5)Z^4 as Fractions, mod Z^4
+    return tuple((sum(g[i][j]*a[j] for j in range(4))) % 1 for i in range(4))
+for a, z in zeros:
+    img = act_a(sig, a)
+    print(" sigma(a =", [str(x) for x in a], ") =", [str(x) for x in img])
+# the Z/5: sigma acts on all 5 fixed a by?
+mp5 = {}
+for a in fa:
+    mp5[a] = act_a(sig, a)
+neg = all(mp5[a] == tuple((-x) % 1 for x in a) for a in fa)
+print(" sigma acts on the five A5-fixed classes as a -> -a:", neg)
+# form invariance: sigma^T H sigma = c H
+Sm = mat(sig); P = Sm.T*H0*Sm
+idx = max(((i, j) for i in range(4) for j in range(4)), key=lambda ij: abs(H0[ij]))
+c = P[idx]/H0[idx]
+print(" sigma^T H sigma = c H, c =", mp.nstr(c, 8), " residual", mp.nstr(max(abs(P[i, j] - c*H0[i, j]) for i in range(4) for j in range(4)), 5))
+# conjugation by sigma: g -> sigma g sigma^-1 ; compare factor traces
+sinv = [list(r) for r in tr(sig)] if mm(sig, tr(sig)) == [[0]*4]*4 else None
+def inv_int(g):
+    # reflection words are integer unimodular; invert exactly via adjugate-free search over the group
+    for h in S5g.values():
+        if mm(g, h) == I4: return h
+siginv = inv_int(sig)
+res = []
+for k, g in A5.items():
+    gc = mm(mm(sig, g), siginv)
+    assert key(gc) in A5
+    Ag, Bg = fac[key(g)]; Ac, Bc = fac[key(gc)]
+    res.append((order(g), abs(tr2(Ag)), abs(tr2(Bg)), abs(tr2(Ac)), abs(tr2(Bc))))
+tol = mpf(10)**(-DPS+8)
+q2_AB = all(abs(r[3] - r[2]) < tol and abs(r[4] - r[1]) < tol for r in res)
+sameA = all(abs(r[3] - r[1]) < tol for r in res if r[0] == 5)
+print(" |trA(s g s^-1)| = |trB(g)| and |trB(s g s^-1)| = |trA(g)| for all g in A5:", q2_AB)
+print(" |trA(s g s^-1)| = |trA(g)| on all order-5 g (would be NO exchange):", sameA)
+n5 = sum(1 for r in res if r[0] == 5 and abs(r[3] - r[1]) > tol)
+print(" order-5 elements whose A-trace changes under sigma-conjugation:", n5, "of 24")
