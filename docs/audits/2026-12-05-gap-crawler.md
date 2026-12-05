@@ -74,3 +74,11 @@ Asked: an open source stating that the U_q(gl_N) ribbon twist on shape lambda is
 ## Limits
 
 Lexical scoring only; a phrase count is not a reading. Derivation-rule language in a paper does not mean it derives the gap quantity: each top candidate needs the preregistration sketch completed after reading and before any run. The online backends have not been run, because every host is blocked from scripts here.
+
+## Addendum: ribbon twist found (owner-supplied PDFs, 2026-12-05)
+
+Source: Webster, arXiv 1309.3796v3 (bib `webster2013knot-invariants-hrt`), section 7.2, printed pp. 74-75, after Definition 7.12: the ribbon element of U_q(g) acts on the simple module of highest weight lambda by (-1)^(2 rho-vee(lambda)) q^(<lambda,lambda> + 2<lambda,rho>). It is the ST ribbon element, the inverse of Snyder-Tingley 2009 (Theorem 4.6 there) because the coproduct convention is opposite. Proposition 7.11 and the line after Definition 7.12 give the full twist B^2 L_lambda = L_lambda[-4 rho-vee(lambda)](-4<lambda,rho> - 2<lambda,lambda>). 1005.4559v7 (bib `webster2010knot-invariants-hrt-ii`) repeats only the torsor remark.
+
+**Sign and torsor caveat.** Ribbon elements form a torsor over characters Y/X -> {+-1}; the standard positive-quantum-dimension choice differs from Webster's by such a character. So the q-power <lambda, lambda+2rho> is convention-free and the overall sign is not.
+
+**Contents check (exact, integer arithmetic, `scripts/gap-crawler/casimir_content_check.py`).** For gl_N, with 2 rho_i = N+1-2i and c(lambda) the content sum, <lambda, lambda+2rho> = 2 c(lambda) + N |lambda|. Verified for 1247 partitions (N <= 8, |lambda| <= 12), 0 failures; it also follows by hand: c = (1/2) sum lambda_i^2 + (1/2)|lambda| - sum i lambda_i. So Webster's twist q^(<lambda,lambda+2rho>) equals q^(2c) times q^(N|lambda|), and Elias-Hogancamp's Hecke full twist v^(2 x(lambda)) (1801.00191 section 1.2, x = content sum) matches with v = q up to the factor q^(N|lambda|), which depends only on N and |lambda| (the gl_N versus sl_N centre; it is constant on shapes of fixed size). Not checked: that Webster's q and Elias-Hogancamp's v are the same variable (conventions q versus q^2 are common), and the Schur-Weyl identification itself is quoted from the literature, not re-derived.

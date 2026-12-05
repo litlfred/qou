@@ -3593,6 +3593,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-penneys2017" },
   { id: "buzzard-hughes-lau-livingston-mir-morrison2022" },
   { id: "chen-mcphail-snyder-morrison-snyder2021" },
+  { id: "webster2013knot-invariants-hrt" },
+  { id: "webster2010knot-invariants-hrt-ii" },
   { id: "mueger-roberts-tuset2002" },
   { id: "mueger2001" },
   { id: "nimershiem2023" },
