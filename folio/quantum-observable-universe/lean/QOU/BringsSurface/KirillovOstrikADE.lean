@@ -132,7 +132,8 @@ theorem trivialTwist_level16 : trivialTwistLabels 16 = {0, 16} := by decide
 theorem confWeight_top (k : ℕ) : confWeight k k = (k : ℚ) / 4 := by
   unfold confWeight
   have : ((k : ℚ) + 2) ≠ 0 := by positivity
-  field_simp
+  rw [div_eq_div_iff (by positivity) (by norm_num)]
+  ring
 
 theorem trivialTwist_top_iff (k : ℕ) : TrivialTwist k k ↔ 4 ∣ k := by
   unfold TrivialTwist
