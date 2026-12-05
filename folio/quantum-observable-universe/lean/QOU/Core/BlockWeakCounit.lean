@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic
@@ -15,7 +15,7 @@ algebra** `K^n` (one coordinate per block, pointwise product), with a **positive
 
 `K^n ⊗ K^n` is written in coordinates as `Fin n × Fin n → K`.
 
-**Theorem** (`weak_counit_forces_unit_weights`).  Over an ordered field, if `wᵢ > 0` and a linear
+**Theorem** (`weak_counit_forces_unit_weights`).  Over an ordered commutative ring, if `wᵢ > 0` and a linear
 `Δ` is multiplicative and has `ε` as left and right counit, then **every weight is `1`** and
 `Δ eᵢ = eᵢ ⊗ eᵢ`.  `Δ 1 = ∑ eᵢ ⊗ eᵢ` is not required to be `1 ⊗ 1`.
 
@@ -27,14 +27,14 @@ weight `1`.  A trace weighted by quantum dimensions (weights `≠ 1`) is therefo
 of any such weak bialgebra on the block centre; the weak Hopf algebra of a fusion category lives
 on a larger algebra (Ostrik's `End` of a fibre functor), not on the block centre itself.
 
-Over any ordered field; no `sorry`; no empirical input.
+Over any linearly ordered commutative ring; no `sorry`; no empirical input.
 -/
 
 namespace QOU.Core.BlockWeakCounit
 
 open Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {n : ℕ}
 
 /-- The block idempotent `eᵢ`. -/
 def blockIdem (i : Fin n) : Fin n → K := Pi.single i 1
