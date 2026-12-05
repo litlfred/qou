@@ -14,7 +14,7 @@ Predictions (exact rational algebra, then evaluated at the stored values):
       so mu/kappa = -2D/W = -rho = -0.786 (scale free).
 - P3  kappa in MeV = E0*s0*W/32 with s0 = 1 (ruled). No parameter is fitted.
 - P4  at s=0: E = (kappa-mu) t^2 + (8kappa-2mu) t, linear/quadratic ratio (8+2rho)/(1+rho)
-      = 5.36, against 8 for isospin-only kappa(t^2+8t). A charge-diagonal pair-class
+      = 5.36, against 8 for single-kappa SU(4) kappa(t^2+8t). A charge-diagonal pair-class
       energy needs mu = 4 kappa, i.e. rho = -2: excluded by rho = +0.786.
 - P5  fixed-shape splitting g*D; with g = E0 it is 0.01899 MeV (matches the N-14 audit,
       which is 122x short of the measured gap because the h^3 scale is not derived).
