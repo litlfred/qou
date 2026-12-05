@@ -181,7 +181,7 @@ theorem dq_sq_eq_zero_of_classical_via_twist (cqd : QOU.CategoricalQExtDeriv C)
     *"the vertical projection `π_V` does not commute with the classical
     differential `d`"* — and its `hcross` hypothesis is about it. Here it is
     the object rather than the sentence. -/
-noncomputable def projComm (cqd : QOU.CategoricalQExtDeriv C) :
+def projComm (cqd : QOU.CategoricalQExtDeriv C) :
     cqd.frobHopf.obj ⟶ cqd.frobHopf.obj :=
   cqd.d_classical ≫ cqd.proj_V - cqd.proj_V ≫ cqd.d_classical
 

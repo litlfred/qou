@@ -107,7 +107,7 @@ theorem obstructionVanishesAt_of_exists_le {E : F2} (hE : FreeAlgebra.algebraMap
 /-! ### 2. The pentagon obstruction class -/
 
 /-- The degree-`d` Lie layer: homogeneous primitive elements of degree `d` in `FF d`. -/
-noncomputable def lieLayer (d : ℕ) : Submodule ℚ F2 where
+def lieLayer (d : ℕ) : Submodule ℚ F2 where
   carrier := {h | h ∈ FF d ∧ Homog d h ∧ IsPrimitive h}
   add_mem' := by
     rintro a b ⟨ha, hha, hpa⟩ ⟨hb, hhb, hpb⟩
@@ -127,7 +127,7 @@ theorem mem_lieLayer {d : ℕ} {h : F2} :
     h ∈ lieLayer d ↔ h ∈ FF d ∧ Homog d h ∧ IsPrimitive h := Iff.rfl
 
 /-- The pentagon component of the associator target. -/
-noncomputable def pentProj (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
+def pentProj (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
   (LinearMap.snd ℚ (U4 N) (U4 N)).comp (LinearMap.snd ℚ (InvIdx N → U4 N) (U4 N × U4 N))
 
 @[simp] theorem pentProj_apply (N : ℕ) (z : AssocTarget N) : pentProj N z = z.2.2 := rfl

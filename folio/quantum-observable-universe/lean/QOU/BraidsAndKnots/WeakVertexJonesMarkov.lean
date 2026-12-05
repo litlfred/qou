@@ -105,7 +105,7 @@ theorem jonesT35_one : jonesT35 (1 : K) = 1 := by
   simp only [jonesT35]; norm_num
 
 /-- The q-difference `h_k = q^k − q^{-k}`. -/
-noncomputable def qDiff (k : ℕ) (q : K) : K := q ^ k - (q ^ k)⁻¹
+def qDiff (k : ℕ) (q : K) : K := q ^ k - (q ^ k)⁻¹
 
 /-- Every q-difference vanishes classically, which is what makes a *product* of two of
 them vanish to second order. -/
@@ -181,7 +181,7 @@ theorem jones_dev_eq_sSq_mul_geom (q : K) (hq0 : q ≠ 0) :
   ring
 
 /-- The ratio of the two couplings, `−G₈(q)·G₁₂(q)/q¹⁹`. -/
-noncomputable def couplingRatio (q : K) : K :=
+def couplingRatio (q : K) : K :=
   -(geomCofactor 8 q * geomCofactor 12 q) / q ^ 19
 
 /-- **`(J − 1)/s² = couplingRatio q`.** No limit and no derivative: the whole comparison
