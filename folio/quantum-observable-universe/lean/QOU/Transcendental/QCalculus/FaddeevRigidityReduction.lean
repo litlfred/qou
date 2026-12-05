@@ -37,7 +37,7 @@ Ref: [leitner2026] docs/audits/2026-07-18-g3-stokes-keystone-evidence-base.md §
 open Complex Module
 open QOU.MathlibExt.FaddeevQuantumDilogarithm
 open QOU.QBeta.CyclicDilogPentagon
-open QOU.QBeta.PeriodLatticeBasis
+open PeriodLatticeBasis
 open DoublyPeriodicLiouville
 
 namespace QOU.QBeta.FaddeevRigidityReduction

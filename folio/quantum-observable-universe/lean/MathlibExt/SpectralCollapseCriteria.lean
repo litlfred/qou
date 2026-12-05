@@ -3,7 +3,7 @@ import MathlibExt.SelfDualSES
 import Mathlib.Tactic
 
 /-!
-# QOU.Mathlib.SpectralCollapseCriteria — collapse you can check, and a legacy bridge
+# SpectralCollapseCriteria — collapse you can check, and a legacy bridge
 
 Bean `qou-fngs`. The spectral-sequence arc had reached an honest impasse worth
 naming: **the machinery is proved and nothing instantiates it.** An audit on
@@ -62,10 +62,10 @@ this file exists downstream of.
 -- Ref: [leitner2026] quantum-observable-universe/eightfold-way
 -/
 
-namespace QOU.Mathlib.SpectralCollapseCriteria
+namespace SpectralCollapseCriteria
 
-open QOU.Mathlib.SpectralSequence QOU.Mathlib.PagedSpectralSequence
-open QOU.SelfDualSES
+open SpectralSequence PagedSpectralSequence
+open SelfDualSES
 
 universe u v
 
@@ -244,4 +244,4 @@ def legacyOfPaged (S : PagedSS R pageU) (h : Collapses S 2) :
 
 end Legacy
 
-end QOU.Mathlib.SpectralCollapseCriteria
+end SpectralCollapseCriteria
