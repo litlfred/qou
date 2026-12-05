@@ -67,7 +67,7 @@ as bar-anti-symmetric, consistent: the bar-involution and the mirror both revers
 
 **What does descend.** Let $P_+$ and $P_-$ be the idempotents of $\sigma_i$ for its eigenvalues $q$ and $-q^{-1}$, and let $e^- = \sigma_0\sigma_1\sigma_0$ with mirror $e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the time-reversed electron (the [positron](#def:positron-knot) keeps the word $e^-$ and dualises the weights). Three involutions send a letter to a letter, and they form a Klein four-group.
 
-- **The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$** is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. With crossing reversal read as time reversal ([antiparticle](#def:antiparticle)), its profile is that of $T$; it does not act on strand weights, so it is not $C$.
+- **The mirror $\sigma_i \mapsto \sigma_i^{-1}$ together with $q \mapsto q^{-1}$** is the bar involution on a letter. It keeps $P_+$ and $P_-$ and sends $e^-$ to $e^-_T$. Crossing reversal agrees with time reversal on traces ([antiparticle](#def:antiparticle)), so its profile is that of $T$; it does not act on strand weights, so it is not $C$.
 - **The map $\sigma_i \mapsto -\sigma_i^{-1}$** keeps $q$, exchanges $P_+$ and $P_-$, and sends $e^-$ to $-e^-_T$. Its profile is that of $PT$.
 - **The map $\sigma_i \mapsto -\sigma_i$ together with $q \mapsto q^{-1}$** exchanges $P_+$ and $P_-$ and sends $e^-$ to $-e^-$. It is the only one of the three with the profile of $P$. It is not linear over the scalars unless $q^2 = 1$, and $q \mapsto q^{-1}$ has no counterpart at the real aether value $q_0$.
 
