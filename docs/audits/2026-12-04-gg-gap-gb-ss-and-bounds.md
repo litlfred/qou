@@ -126,7 +126,14 @@ So no ladder exists to put a tail bound on. Nothing was wired.
   and `d₁₀` (rank 1, weight `−8`). The last nonzero differential out of degree 1 is `d₂, d₄, d₆, d₁₀` for
   `n = 2, 3, 4, 5`; every differential seen is even. The same probe recomputes `n = 4` directly (no forcing
   argument): weights `−5:2` (`d₂`), `−4:1` (`d₆`), `0:1` (`d₂`). The centre of `NC_n` has dimension `p(n)` for
-  `n ≤ 5`, so no differential leaves degree 0. Open: `n = 6`, and a reason for the long-lived class.
+  `n ≤ 5`, so no differential leaves degree 0. **Special q**
+  (`gb_spectral_sequence_degree_one_row_special_q_probe.py`): the class carrying the last differential
+  (`n = 4`: weight `−4`, `d₆`; `n = 5`: weight `−8`, `d₁₀`) survives to `E_∞` (past a cap of 10 or 12 pages) exactly
+  at the test points `[k]_q = 0`, `2 ≤ k ≤ n`, where `H_n(q)` is not semisimple. It dies by its generic
+  differential at `[5]_q = 0` for `n = 4` and at a primitive 12th root of unity. At `q = ±1` the pages differ
+  (`n = 5`: it dies by `d₄`). For `n = 3` this is the Lean obstruction `2[2]_q²[3]_q`. Conjecture (not proved):
+  the obstruction polynomial of the last differential vanishes exactly where `∏_{k ≤ n} [k]_q = 0`.
+  Open: `n = 6`, and a reason for the long-lived class.
 - ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
   `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
   It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
