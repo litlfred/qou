@@ -16,7 +16,7 @@ A distribution on the formal coordinates `σ` is a finitely supported family of 
   commutative ring.
 -/
 
-namespace QOU.FormalGroups
+namespace FormalGroups
 open MvPowerSeries
 noncomputable section
 
@@ -633,4 +633,4 @@ theorem conv_one (μ : Dist R ι) : conv G μ one = μ := by
 end Convolution
 
 end
-end QOU.FormalGroups
+end FormalGroups

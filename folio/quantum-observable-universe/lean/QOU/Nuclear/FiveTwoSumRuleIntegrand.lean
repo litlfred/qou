@@ -55,7 +55,7 @@ worked was the complex five-term identity (Routes 51–70).
 -/
 import Mathlib.Analysis.Complex.Basic
 
-namespace QOU.QBeta.FiveTwo
+namespace FiveTwo
 
 open Complex
 
@@ -431,4 +431,4 @@ theorem disc_neg23_neg7_not_int_sq (n : ℤ) : n ^ 2 ≠ (-23 : ℤ) * (-7 : ℤ
     · nlinarith
   · nlinarith
 
-end QOU.QBeta.FiveTwo
+end FiveTwo

@@ -34,7 +34,7 @@ The full F1 target (the `q`-lift `S(n)` and its cyclotomic-boundary recurrence)
 sits above this on the Mathlib-absent `q`-hook-length / RSK machinery.
 -/
 
-namespace QOU.Mass
+namespace InvolutionNumbers
 
 open Equiv
 
@@ -258,4 +258,4 @@ theorem card_involutions_five :
     Fintype.card {σ : Equiv.Perm (Fin 5) // σ * σ = 1} = involutionNumber 5 :=
   card_involutions_eq_involutionNumber 5
 
-end QOU.Mass
+end InvolutionNumbers

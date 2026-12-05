@@ -161,7 +161,7 @@ theorem trClassical_pos (π : Perm α) : 0 < trClassical π := by
 noncomputable def weight (q : ℝ) : ℝ := (q - 1) / q ^ 3
 
 /-- `ℏ_q = 1 − q⁻¹`. -/
-noncomputable def hbarQ (q : ℝ) : ℝ := QOU.Core.QStep.stepBwd q⁻¹
+noncomputable def hbarQ (q : ℝ) : ℝ := QStep.stepBwd q⁻¹
 
 /-- Algebraic obstruction at `q = 1`: `traceD 1 w > 0` whereas `weight 1 = 0`. -/
 theorem traceD_one_ne_weight_one (w : List (Letter α)) :

@@ -1,6 +1,8 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
+
+Archimedean step: T3 `ae_partB_total_tendsto` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.MassTheory.DilogPartBAEFinal
 import QOU.Transcendental.MassTheory.DilogPartBJointAssembly
@@ -42,7 +44,7 @@ set_option autoImplicit false
 namespace QOU.Archimedean
 open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection _root_.DilogPartBWP1Capstone
 
-open Filter Topology MeasureTheory QOU.QPochhammer intervalIntegral
+open Filter Topology MeasureTheory _root_.QPochhammer intervalIntegral
 
 /-- **Boundary-Driven W-P1 Riemann Convergence (Generalizing `tendsto_wp1_sum_of_no_resonance`):**
 Along any filter `l` with `1 < q_i` eventually, `q_i → 1`, `x · q_i^{n_i} → 1⁻`, and vanishing

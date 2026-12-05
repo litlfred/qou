@@ -35,9 +35,11 @@ rather than depend on a non-importable content sibling.
 -- Ref: [leitner2026] def:q-pochhammer-partial-product
 -- Ref: [faddeev1994] Faddeev, "Current-like variables in massive and massless integrable models," Lectures 1994
 -- Ref: [kashaev1997] Kashaev, "The hyperbolic volume of knots from the quantum dilogarithm," Lett. Math. Phys. 39 (1997)
+
+Archimedean step: T2 `partialProduct_to_LiTwo` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 /-- Local restatement of the q-Pochhammer denominator, kept self-
     contained so this Lean file does not depend on its sibling
@@ -416,4 +418,4 @@ by six modules — would bloat every consumer's dependency cone.  The formerly
 -- Ref: [leitner2026] Euler reflection formula; Lewin, "Polylogarithms and Associated Functions" (1981)
 -/
 
-end QOU.QPochhammer
+end QPochhammer

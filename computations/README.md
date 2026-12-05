@@ -65,7 +65,7 @@ Per [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/b
 |---|---|---|
 | [`joint_tower_sdp_solver.py`](./joint_tower_sdp_solver.py) | Phase 3a: H_3 verifier for {quark, electron, proton, neutron} | `joint-tower-sdp-h3.witness.json` |
 | [`joint_tower_sdp_solver_v2.py`](./joint_tower_sdp_solver_v2.py) | Phase 3b: H_3 SDP feasibility for ²H, ³He | `joint-tower-sdp-h6-h9.witness.json` |
-| (Rust) [`tools/hecke-engine/src/bin/joint_tower_sdp.rs`](../../tools/hecke-engine/src/bin/joint_tower_sdp.rs) | R1+R2+R3+R4+R5min in Rust — **not a production consumer**, see below | `joint-tower-sdp-rust.witness.json` |
+| (Rust) [`crates/hecke-engine/src/bin/joint_tower_sdp.rs`](../crates/hecke-engine/src/bin/joint_tower_sdp.rs) | R1+R2+R3+R4+R5min in Rust — **not a production consumer**, see below | `joint-tower-sdp-rust.witness.json` |
 
 H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 
@@ -98,7 +98,8 @@ H_5+ blocked on Clarabel-rs algorithmic bug (PR #444 `R5_5_BUG_REPORT.md`).
 >   strings and unaffected by any of the above. Grepped 2026-08-29, no Python
 >   consumer reads it — it is recorded, not consumed.
 >
-> Regenerate with the thresholds the committed witness was made at:
+> Regenerate with the thresholds the committed witness was made at (run from
+> `crates/hecke-engine/`):
 >
 > ```sh
 > cargo run --release --bin joint-tower-sdp -- \

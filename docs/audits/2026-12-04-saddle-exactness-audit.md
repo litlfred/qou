@@ -35,11 +35,15 @@ now has a bean under qou-sdx0.
 
 ## Not exact (beans under qou-sdx0)
 
-1. **5₂ saddle-offset zero** (qou-sdx1). The zero of the Stokes offset o(q) is given only
-   as q ≈ 0.0875 = (−9 + √193)/56, the root of the *quadratic truncation* 1 − 9q − 28q²
-   (`PlancherelNormalisationAndScaleBounds.saddleQuadPoly`, bean qou-hgm6). The zero of the
-   full series has no exact form; `SaddleOffsetBarGrade` rests on a numerical probe for
-   it. Related open gap qou-q86o.
+1. **5₂ saddle-offset zero** (qou-sdx1) — **now a rational cut**. o(q) = c⁺ − c⁻ is an
+   integer q-series (computed exactly to order 55; no product or rational structure, so no
+   algebraic closed form is expected). Its zero lies in (893108/10⁷, 893109/10⁷): the
+   order-18 polynomial changes sign there by margins > 10⁻⁷, and `quadRoot_below_cut`
+   shows the old quadratic-truncation root (−9+√193)/56 is NOT the zero (it is ~2% low).
+   `QOU/MassTheory/SaddleOffsetZeroCut.lean` (polynomial, any CommRing) and
+   `QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean` (IVT, named hypothesis
+   `OffsetTailWithin`). Open: prove the coefficient growth |oₖ| ≤ 50·(3/2)ᵏ that
+   discharges the tail hypothesis.
 2. **5₂ saddle-pair collision φ₀** (qou-sdx2) — **now exact**. The collision quartic
    E = t⁴ − 2t³ + 7t² − 6t + 1 is w² + 6w + 1 in w = t² − t, so t* = (1 + √(8√2 − 11))/2
    and cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4, a root of 16c⁴ − 48c³ + 28c² + 12c − 31.
@@ -48,9 +52,13 @@ now has a bean under qou-sdx0.
 3. **Nine-strand β connected saddle** (qou-sdx3). No location at all: the content is the
    named hypothesis class `NineStrandSaddleFactorises` (C9-F weights pinned by the owner's
    tap). Target: the critical equations of the 9-strand potential and their solution.
-4. **Lepton-bundle Nahm saddles** (qou-sdx4). `LeptonBundleNahm` cites the saddle
-   equations 1 − z = z^{−B⁻¹A} without solving them for the lepton words (Hopf, T(2,4),
-   σ₀⁶σ₁⁻¹). Target: the solutions as named roots of explicit polynomials.
+4. **Lepton-bundle Nahm saddles** (qou-sdx4) — **now exact for the ruled words**.
+   `LeptonBundleNahm` already solved RL, R²L, R⁴L exactly (its μ/τ labels predate the
+   2026-11-29 ruling μ = σ₀⁴σ₁⁻¹ ↦ R⁴L, τ = σ₀⁶σ₁⁻¹ ↦ R⁶L). The missing R⁶L datum is in
+   `LeptonBundleNahmTauR6L.lean`: symmetric integral 7×7 N, shapes in ℚ(s) with
+   3s⁴ − 13s³ + 25s² − 22s + 8 = 0 (disc 2²·2917), all seven Nahm equations exact with
+   sign +1, class in B(F). Open: the root selector (Im > 0) is still the probe's numerical
+   identification.
 5. **Exposition and compute** (qou-sdx5). 42 Lean files carry saddle docstrings that say
    "numerically", "≈", "measured" or "truncated" (88 lines), 8 paper files state a saddle
    with a decimal, and 82 compute scripts find saddles with a root finder (214 calls).

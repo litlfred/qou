@@ -47,9 +47,9 @@ moves the theory off the single cover.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
-open CategoryTheory Opposite QOU.CentralExtension
+open CategoryTheory Opposite _root_.CentralExtension
 
 variable {C : Type u} [Category.{v} C]
 
@@ -177,11 +177,11 @@ end Colimit
 
 /-! ### The lifting obstruction as a cover-independent class -/
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension.PresheafCentralExtension
+namespace CentralExtension.PresheafCentralExtension
 
-open CategoryTheory Opposite QOU.CentralExtension QOU.CentralExtension.CechGerbe
+open CategoryTheory Opposite _root_.CentralExtension CentralExtension.CechGerbe
 
 variable {C : Type u} [Category.{v} C]
 
@@ -229,4 +229,4 @@ theorem cechObstruction_eq_one_of_lift
   change (E.obstruction γ ξ hξ).ev i j k a b d = 1 * _
   rw [hα, one_mul]
 
-end QOU.CentralExtension.PresheafCentralExtension
+end CentralExtension.PresheafCentralExtension

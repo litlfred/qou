@@ -24,7 +24,7 @@ is used.
 
 namespace QOU.Archimedean
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-- For `|x| > 1` the dilogarithm series is not summable, so `LiTwo x = 0`. -/
 theorem LiTwo_eq_zero_of_one_lt_abs {x : ℝ} (hx : 1 < |x|) : LiTwo x = 0 := by
