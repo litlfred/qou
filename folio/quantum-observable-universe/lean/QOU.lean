@@ -133,6 +133,10 @@ import QOU.Core.FiveTwoArgSector
 import QOU.Core.QTetFccDeficitClosedForm
 import QOU.Core.SpectatorEnergyMap
 import QOU.Core.FiveTwoLevelSevenBridge
+import QOU.Core.E0TowerWordWeights
+import QOU.Core.LeverLogDerivative
+import QOU.Core.LaurentBoundedness
+import QOU.Core.BraidImageEigenphaseAlgebraic
 import QOU.Core.HorizontalTranslationGroup
 import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Core.UnitSphereInversion
