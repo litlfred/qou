@@ -364,6 +364,17 @@ invariants and are not candidates for production as they stand. A consistent uni
 recoupling at the same unitary point, i.e. q on the unit circle. That is a change of master parameter and only Carl can
 make it.
 
+**Shadow probe at a unitary point** (`computations/probes/mtower/m1_unitary_q_probe.py`, output `.K6.out.txt`; exploratory
+only, q₀ is unchanged and nothing is wired). Take q = e^{iθ} with θ = log q₀ = 0.10434, the rotation t ↦ it of q = eᵗ.
+The q-6j recoupling is implemented by the Racah formula for complex q. At real q₀ it matches the engine's recoupling to
+1e-40. At the unitary point, on three cables of colour k = 1..6, the braid relation and B3-Bor = B3-Com hold to 1e-40, and
+the coupler is unitary on every multiplicity space (U†U = 1 to 1e-39). So letters and recoupling taken at the same
+unitary point give a consistent, bounded reading, which the polar reading does not. The coupler's normalised expectation
+(cable-colour Plancherel weights) is real: 0.9986, 0.9748, 0.8505, 0.5090, 0.0433, −0.0479 for k = 1..6.
+A u₃ at this point needs three more pieces, each a modelling choice to be settled before any comparison: the nucleon Hecke
+words at complex q (their coefficients are polynomials in h, which becomes imaginary), the centre chart on complex
+traces (Σ[J+1]|t_J|²/d_J), and the slot function f at |q| = 1.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
