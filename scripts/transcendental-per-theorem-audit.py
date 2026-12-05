@@ -86,10 +86,11 @@ DEBT = {
         r"|\bSummable\b|\bMultipliable\b|\bHasProd\b|\bsummable_\w+|\btendsto_\w+|\bhasSum_\w+|\bFilter\.\w+",
     "calculus": r"\bderiv\b|\bHasDerivAt\b|\bHasDerivWithinAt\b|\bDifferentiable\w*|\bintervalIntegral\b|∫"
         r"|\bintegral_\w+|\bMeasureTheory\b|\bAnalyticAt\b|\bAnalyticOn\w*|\bHasFPowerSeries\w*|\biteratedDeriv\b"
-        r"|\bderiv_\w+|\bhasDerivAt_\w+",
+        r"|\bderiv_\w+|\bhasDerivAt_\w+|\bHasFDerivAt\w*|\bHasFDerivWithinAt\b|\bfderiv\w*|\bhasFDerivAt_\w+|→L\[",
     "completion": r"\bReal\.sqrt\b|√|\bNNReal\.sqrt\b|\bsSup\b|\bsInf\b|\biSup\b|\biInf\b|⨆|⨅|\bIsLUB\b"
         r"|\bexists_isLUB\b|\bCompleteSpace\b|\bNormedAlgebra\s+ℂ|\bsqrt_\w+",
-    "topology": r"\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
+    "topology": r"\bdist\b|\bnndist\b|\bedist\b|\bdist_\w+|\bEuclideanGeometry\.\w+|\bEuclideanSpace\b"
+        r"|\bLinearIsometry\w*|\bIsometry\w*|\bIsometryEquiv\b|\bContinuous\w*|\bIsCompact\b|\bMetric\.\w+|\bIsOpen\b|\bIsClosed\b|\bcontinuous_\w+"
         r"|‖[^‖\n]{1,40}‖\s*<\s*1\b",
 }
 RX = {k: re.compile(v) for k, v in DEBT.items()}
@@ -100,7 +101,7 @@ DECL = re.compile(
     r"^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*"
     r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)\b\s*([^\s:({\[]*)",
     re.M)
-STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section)", re.M)
+STOP = re.compile(r"^(?:end\b|namespace\b|section\b|open\b|variable\b|set_option\b|#|attribute\b|noncomputable section|omit\b|include\b|unseal\b|suppress_compilation\b)", re.M)
 # Module docstring marker naming the one archimedean statement and its primitive:
 #   T1  divided-power index continuation (γ_a = x^a/Γ(a+1) from a ∈ ℕ to a ∈ ℂ; Bohr–Mollerup)
 #   T2  evaluation of an integer-index divided-power tower Σ c_n γ_n(x) at a point, with a rate
@@ -178,6 +179,32 @@ def analytic_def_names() -> set[str]:
         names = grown
 
 
+# Names bound locally in a declaration: binder groups `(hA hB : …)`, `{x}`, `[inst : …]`,
+# `∀ x y,` / `∃ x,` / `fun x =>`, and tactic introductions (`intro hA`, `obtain ⟨hA, hB⟩`,
+# `have hA :`, `let x :=`, `rcases … with ⟨…⟩`). A via-definition match on one of these is a
+# local name that happens to spell an analytic definition (hA vs HoefsmitOrth42.hA), not a use.
+BINDER_GROUP = re.compile(r"[({\[⦃]\s*([^:(){}\[\]⦃⦄\n]+?)\s*:")
+BINDER_QUANT = re.compile(r"(?:∀|∃!?|fun|λ)\s+([^,:=⟨⟩\n]+?)\s*(?:,|:|=>|↦)")
+BINDER_TACTIC = re.compile(r"\b(?:intro|intros|rintro|obtain|rcases|have|let|set|generalize|with)\s+([^:=\n]+)")
+IDENT = re.compile(r"[^\s⟨⟩(),|@_]+[^\s⟨⟩(),|]*")
+
+
+def bound_names(text: str) -> set[str]:
+    out: set[str] = set()
+    for rx in (BINDER_GROUP, BINDER_QUANT, BINDER_TACTIC):
+        for m in rx.finditer(text):
+            out.update(IDENT.findall(m.group(1)))
+    return out
+
+
+def uses_definition(text: str, defrx: re.Pattern, bound: set[str]) -> bool:
+    """True when `text` names an analytic definition other than a locally bound name."""
+    for m in defrx.finditer(text):
+        if "." in m.group(0) or m.group(1) not in bound:
+            return True
+    return False
+
+
 def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
     raw = p.read_text(encoding="utf-8", errors="replace")
     marks = [dict(primitive=m.group(1), decl=m.group(2)) for m in MARKER.finditer(raw)]
@@ -194,9 +221,10 @@ def scan_module(p: Path, defrx: re.Pattern | None = None) -> dict:
         body = code[s:nxt]
         stmt, proof = split_statement(body)
         sd, pd = debts(stmt, open_real), debts(proof, open_real)
-        if defrx is not None and not sd and defrx.search(stmt):
+        bound = bound_names(body) if defrx is not None else set()
+        if defrx is not None and not sd and uses_definition(stmt, defrx, bound):
             sd = ["via-definition"]
-        if defrx is not None and kind not in ("theorem", "lemma") and not pd and defrx.search(proof):
+        if defrx is not None and kind not in ("theorem", "lemma") and not pd and uses_definition(proof, defrx, bound):
             pd = ["via-definition"]
         line = code.count("\n", 0, s) + 1
         if kind in ("theorem", "lemma"):

@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Neutron--proton mass splitting from quark crossing change",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "leanRef": "qou:QOU.NeutronProtonSplitting.splitting_value",
   "text": "neutron-proton-mass-splitting.md",
