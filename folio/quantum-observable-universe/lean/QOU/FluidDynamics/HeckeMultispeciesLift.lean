@@ -38,7 +38,7 @@ namespace QOU.FluidDynamics.HeckeMultispeciesLift
 
 open Matrix
 
-variable {K : Type*} [CommRing K]
+variable {K : Type*} [Field K]
 
 /-- One-species stochastic bond tick (basis `00, 01, 10, 11`). -/
 noncomputable def tick2 (q : K) : Matrix (Fin 4) (Fin 4) K :=
