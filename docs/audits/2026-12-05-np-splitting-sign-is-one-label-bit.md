@@ -185,3 +185,28 @@ size.
 **Status of the size.** Open. The sign is derived. The strong count is fixed at 2 by the sector
 (proved above). The size depends on the unit `U(q₀)` (electron-mass / E₀ thread) and on the EM
 length (CAL-3). Nothing is adopted.
+
+## Which normalisation the β reading must use (Dec 5, for the Q_β ladder thread)
+
+**Result: conditionally derived. Per-state (÷ dim W = 3) is forced once a mass is a state on its
+sector. The Markov ÷[2]³ is refuted as a sector state.**
+
+1. Read a nucleon mass as a state on its sector algebra `End(W)`, `dim W = 3`: a functional that is
+   linear, tracial (conjugation invariant) and unital (`φ(1_W) = 1`). Any such functional is
+   `tr(·)/3` (`sector_state_eq`, from `CentreAveragingRing.tracial_state_eq`).
+2. The Markov trace `Tr(K^{⊗3}·)/[2]³` restricted to the sector is tracial, because `K^{⊗3}` is the
+   scalar `q` on `W`. It is not unital: it gives `1_W` the value `3q/[2]³`, which is `3/8` at `q = 1`
+   (`markovRestriction_one_classical`). It is unital only if `5 = 0` in the ring
+   (`markovRestriction_not_unital_classical`). So `3/8 = C(3,1)/2³` is the share of `W_p` in the
+   maximally mixed 3-strand state, not a property of the nucleon.
+3. The Markov normalisation is forced only by stabilisation, meaning invariance under Markov moves
+   across strand number (M4 #11692 narrowed "[2]³ forced" to that case). `Q_β = m_n − m_p − m_e`
+   compares two states at fixed `n = 3` and uses no stabilisation. So nothing forces `[2]³` here.
+
+**What it rests on.** One premise: a mass is a state on the particle's sector. That is the owner's
+per-state ruling for `def:sector-labelled-mass` (card 01:43Z Dec 5, PR #11699). This section does not
+prove the premise. With it, the classical value becomes `R(0) = 2` (from 3/4), and the scored `Q_β`
+at `q₀` becomes 0.948 MeV (+21 %, the known C9-H excess). This is reported, not chosen: the per-state
+value overshoots, so the fit gives it no advantage. Nothing is wired. Lean:
+`QOU/Nuclear/BetaReadingNormalisationForced.lean` (`sector_state_eq`, `markovRestriction_one`,
+`markovRestriction_one_classical`, `markovRestriction_not_unital_classical`; comm ring).
