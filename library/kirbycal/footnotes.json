@@ -1,9 +1,0 @@
-{
- "$schema": "folio-document-footnotes/v1",
- "entry": "kirbycal",
- "status": "determined",
- "body_size": 9.1,
- "footnotes": [],
- "uncalled_notes": [],
- "unlinked_marks": []
-}

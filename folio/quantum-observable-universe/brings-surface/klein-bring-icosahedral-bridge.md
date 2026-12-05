@@ -1,7 +1,0 @@
-A faithful icosahedral $A_5$-action exists on the categorical base $\mathbb{P}(V)$, realising Klein's icosahedral solution of the Bring–Jerrard quintic. The orbifold quotient is $\mathbb{P}(V)/A_5 \cong S^2(2,3,5)$, the base of the Seifert fibration $S^3/2I \to S^2(2,3,5)$ of the Poincaré homology sphere. Its order-$2$ and order-$3$ generators are geometrically distinct from the trefoil $S_3$ generators.
-
-Bring's curve corresponds to the Bring–Jerrard normal form of the quintic. The orientation-preserving symmetry group of the $(2,3,5)$ spherical triangle is the icosahedral group $A_5$.
-
-Klein's icosahedral generators on $\mathbb{P}(V)$ incorporate the $\zeta_5$ pentad $S \colon w \mapsto \varepsilon w$ as the order-5 element, paired with an icosahedral 2-fold operation $T$. These distinct generators assemble into $A_5$. The three exceptional $A_5$-orbits on $\mathbb{P}(V)$ have cyclic stabilisers determining the cone-point orders of the quotient, giving $\mathbb{P}(V)/A_5 = S^2(2,3,5)$. 
-
-The $\zeta_5$ pentad and the colour trefoil are both parity-even, generating $A_5$. The EM involution $z\mapsto 1/z$ is parity-odd, falling in the coset $S_5\setminus A_5$. This establishes that the weak/colour sector corresponds to the even $A_5$ group, while EM relates to the odd coset. The single remaining component is the spectral identification associating the $\zeta_5$ pentad coordinate ratio $w$ to the spectral ratio $\eta$.

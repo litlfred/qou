@@ -1,1 +1,0 @@
-For $G = \mathrm{SU}(2)$, the quotient is $\mathbb{P}(V) = \mathrm{SU}(2)/\mathrm{U}(1) \cong \mathbb{P}^1(\mathbb{C})$. A point in $\mathbb{P}^1(\mathbb{C})$ represents a line in $V = \mathbb{C}^2$. The corresponding function algebra is the polynomial ring $\mathbb{C}[z]$ in the affine coordinate $z = v_1 / v_2$.

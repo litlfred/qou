@@ -1,1 +1,0 @@
-Over $\mathbb{F}_p$, $\mathcal{L}$ becomes a finite sum over the grouplike spectrum. Over $\mathbb{Q}_p$, $\mathcal{L}$ is a continuous functional on locally constant functions. Over $\mathbb{C}_p$, $\mathcal{L}$ extends to rigid-analytic functions on the open disc.

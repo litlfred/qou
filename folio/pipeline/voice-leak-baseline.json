@@ -1,5 +1,0 @@
-{
- "schema": "voice-leak-baseline/v1",
- "note": "Draining ratchet: counts may only go down. Edit only with `voice-leak-ratchet.ts --shrink`.",
- "counts": {}
-}

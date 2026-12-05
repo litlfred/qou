@@ -1,1 +1,0 @@
-Let $(\mathbf{C}, A, \tau)$ be a Descartes universe ([Descartes condition](#def:archimedean-condition)) with $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ and $V$ the fundamental representation. The knot-type eigenbasis of the algebraic direct limit $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$ is complete.

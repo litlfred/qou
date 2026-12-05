@@ -1,1 +1,0 @@
-**:defterm[Rigid category]{#rigid-category}.** A :refterm[monoidal category]{#monoidal-category} in which every object has both a :refterm[left dual]{#left-dual} and a :refterm[right dual]{#right-dual}.

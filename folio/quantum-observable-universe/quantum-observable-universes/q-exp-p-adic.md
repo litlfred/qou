@@ -1,1 +1,0 @@
-The truncated $\mathbb{F}_p$-exponential lifts to a convergent grouplike on $\mathbb{Q}_p$ and $\mathbb{C}_p$ when $q$ is $p$-adically close to $1$. For $q \in 1 + p\mathbb{Z}_p$, the Jackson factorial satisfies $v_p([n]_q!) = v_p(n!)$. Over $\mathbb{C}_p$, the series converges for $v_p(x) > 1/(p - 1)$, exactly matching the classical $p$-adic exponential radius.

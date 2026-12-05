@@ -1,1 +1,0 @@
-The **:defterm[pion]{#pion}** $\pi^+$ is the [meson](#def:categorical-meson) word $\sigma_0^2 \in B_2$ with an up quark on one strand and an anti-down quark on the other. $\pi^-$ is the word $\sigma_0^{-2}$ with a down quark and an anti-up quark; its word is the antiparticle of the $\pi^+$ word. The closure is the Hopf link, with linking number $\pm 1$.

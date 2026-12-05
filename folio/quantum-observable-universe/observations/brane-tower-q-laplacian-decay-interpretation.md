@@ -1,1 +1,0 @@
-**Physical reading.** The dissipative $q$-heat flow damps high Reeb modes, so the non-local tower acts on each mode by a factor below one. For smooth densities the local single-jet contribution leads, with corrections of order $\hbar_q^4\|\Delta_q^2\rho\|$.

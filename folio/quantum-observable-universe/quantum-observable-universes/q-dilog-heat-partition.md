@@ -1,1 +1,0 @@
-The $q$-dilogarithm generates the partition function of the $q$-heat flow. The contour integral of the resolvent against the spectrum sums logarithmic branches at each eigenvalue $\lambda_j(q)$ to produce $\mathrm{Li}_2^q$.

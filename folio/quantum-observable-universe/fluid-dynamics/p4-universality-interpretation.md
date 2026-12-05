@@ -1,1 +1,0 @@
-Under [the universality conjecture](#conj:universality), a conjectured $q \to 1^+$ enstrophy-divergence exponent such as $\alpha = 4/3$ is framed as a universality-class invariant of the $q$-deformed model, determined by representation-theoretic data and surface topology rather than specific initial data in the algebraic unit layer.

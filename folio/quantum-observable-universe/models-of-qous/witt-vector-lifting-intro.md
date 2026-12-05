@@ -1,1 +1,0 @@
-The $\mathbb{Q}_p$ realisation provides a QOU over characteristic $0$. The $\mathbb{F}_p$ realisation provides one over characteristic $p$. The *Witt vector functor* $W$ and the theory of formal groups over $p$-adic rings mediate the passage between them.

@@ -1,2 +1,0 @@
-**Comparison with adjacent-only construction.**
-The :refterm[transfer matrix]{#transfer-matrix-operator} chain computes vertex volumes at each generator by chaining the :refterm[crossing coefficients]{#chebyshev-torus-coefficients}. This captures the same pairwise crossing data as the Garside staircase, but factored through scalar vertex volumes rather than the full $H_A(q)$ element. The :refterm[typed Garside element]{#typed-garside-element} retains the complete algebraic structure.

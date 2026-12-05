@@ -1,1 +1,0 @@
-The factorisation is the definition of $\parallel$. Associativity, commutativity, and the identity law follow from the corresponding ring identities for the product of trace values: associativity and commutativity of multiplication in $R$, and $1 \cdot x = x \cdot 1 = x$ for the vacuum trace $1$. All four properties hold over a generic commutative ring $R$. $\qquad\blacksquare$

@@ -1,7 +1,0 @@
-{
-  "$schema": "qou-figure-index/v1",
-  "records": [
-    "facet-split-net-depth2.provenance.json",
-    "ring-mesh-slit-steps.provenance.json"
-  ]
-}

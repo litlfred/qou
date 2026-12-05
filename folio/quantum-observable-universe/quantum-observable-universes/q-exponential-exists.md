@@ -1,1 +1,0 @@
-Let $\mathcal{H}_q$ be the $q$-shuffle Hopf algebra over a base ring $R$ in which the Jackson integers $[n]_q$ are invertible. There exists a unique grouplike $\exp_q \in G(\mathcal{H}_q)$ satisfying $D_q \exp_q = \exp_q$ and $\epsilon(\exp_q) = 1$.

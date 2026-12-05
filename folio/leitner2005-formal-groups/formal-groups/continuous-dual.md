@@ -1,1 +1,0 @@
-If $A$ is a topological $k$-algebra, then we may form the continuous linear dual $A^{*c} := \mathrm{Hom}^c_k(A, k)$ where $k$ is considered to have the discrete topology. We have a natural pairing $\langle\ ,\ \rangle\colon A^{*c}\times A\to k$, $(X, x)\mapsto\langle X, x\rangle = X(x)$.
