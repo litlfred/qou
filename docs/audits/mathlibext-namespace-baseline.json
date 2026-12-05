@@ -38,33 +38,14 @@
   "MathlibExt/CentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
-  "MathlibExt/FinitelyGeneratedConeClosed.lean": [
-   "QOU.Mathlib"
-  ],
   "MathlibExt/KZHolonomy/AlgebraicCurvatureAndBraidPerm.lean": [
    "QOU.Mass.KZHolonomy"
   ],
   "MathlibExt/KZHolonomy/GaudinCommute.lean": [
    "QOU.Mass.KZHolonomy"
   ],
-  "MathlibExt/LagrangeCoeffSum.lean": [
-   "QOU.Mathlib"
-  ],
-  "MathlibExt/LagrangeCornerNodeSum.lean": [
-   "QOU.Mathlib"
-  ],
-  "MathlibExt/LittlewoodRichardson.lean": [
-   "QOU.Mathlib"
-  ],
-  "MathlibExt/PermInversion.lean": [
-   "QOU.Mathlib"
-  ],
   "MathlibExt/PresheafCentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
-  ],
-  "MathlibExt/QBesselContiguityRecurrence.lean": [
-   "QOU.Nuclear.QBeta",
-   "QOU.QBeta"
   ],
   "MathlibExt/QStep.lean": [
    "QOU.Core.QStep"
@@ -108,9 +89,6 @@
   "MathlibExt/SchenstedWordRecovery.lean": [
    "QOU.Mathlib.Schensted"
   ],
-  "MathlibExt/VandermondeUpdateRatio.lean": [
-   "QOU.Mathlib"
-  ],
   "QOU/Transcendental/MathlibExt/CechChernClassH2.lean": [
    "QOU.CentralExtension"
   ],
@@ -129,9 +107,6 @@
   ],
   "QOU/Transcendental/MathlibExt/CechRealLiftRefinement.lean": [
    "QOU.CentralExtension"
-  ],
-  "QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean": [
-   "QOU.Mathlib"
   ],
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": [
    "QOU.CentralExtension"

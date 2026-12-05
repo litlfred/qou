@@ -385,7 +385,7 @@ theorem finrank_commutant_le [LinearOrder L] [IsStrictOrderedRing L] (q : L) (m 
   refine Finset.sum_congr rfl fun μ _ => ?_
   rw [Module.finrank_linearMap, sq]
 
-open YoungDiagram QOU.Mathlib
+open YoungDiagram QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
 
 /-- **G3.4 from (★)**: the Jimbo image is the full commutant, given the bound (★) as the
 hypothesis `hstar`. `range_jimbo_eq_commutant` discharges it with `hstar_occWeights`. -/
