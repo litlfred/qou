@@ -34,6 +34,8 @@ Applied to three transcendental quantities of the corpus:
   and its copy `QOU.Transcendental.Volumes.catalanConstant`);
 * `Cl₂(π/3)` as `QOU.Transcendental.Volumes.clausenPiThird`.
 
+Archimedean step: T2 convergesTo_tsum_of_abs_le_inv_sq
+
 No `[Coev E]`, no `axiom`, no empirical value.
 -/
 
@@ -41,34 +43,12 @@ namespace QOU.Transcendental.InvSquareSeriesLocatedCut
 
 open QOU.Core.LawvereCut QOU.Core.CutLimit
 
-section Rate
+/-! The algebraic lemmas (rate to located cut, telescoping majorant, term bounds)
+live in `QOU/Core/CutLimit.lean` (per-theorem strangler, owner
+2026-12-04); their names stay available here. -/
+export QOU.Core.CutLimit (convergesTo_of_rate inv_sq_le_telescope abs_liTwoTerm_le
+  abs_catalanTerm_le abs_lChiMinus3Term_le abs_sixTailTerm_le)
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
-/-- **An explicit rate gives the located cut** (route (a) of the owner ruling
-2026-11-30). Over an Archimedean ordered field, a sequence within `C/(n+1)` of
-`L` at every stage converges to `L` as a located cut; the modulus is
-`N > C/ε`. -/
-theorem convergesTo_of_rate [Archimedean K] {a : ℕ → K} {L C : K}
-    (h : ∀ n : ℕ, |a n - L| ≤ C / ((n : K) + 1)) : ConvergesTo a L := by
-  refine convergesTo_of_tendstoEps fun ε hε => ?_
-  obtain ⟨N, hN⟩ := exists_nat_gt (C / ε)
-  refine ⟨N, fun n hn => lt_of_le_of_lt (h n) ?_⟩
-  have hn1 : (0 : K) < (n : K) + 1 := by positivity
-  have hNn : (N : K) ≤ n := by exact_mod_cast hn
-  rw [div_lt_iff₀ hn1]
-  rw [div_lt_iff₀ hε] at hN
-  nlinarith
-
-end Rate
-
-/-- `1/(k+1)² ≤ 2/(k+1) − 2/(k+2)`: the telescoping majorant. -/
-theorem inv_sq_le_telescope (k : ℝ) (hk : 0 ≤ k) :
-    1 / (k + 1) ^ 2 ≤ 2 / (k + 1) - 2 / (k + 2) := by
-  have h1 : 0 < k + 1 := by linarith
-  have h2 : 0 < k + 2 := by linarith
-  rw [div_sub_div _ _ h1.ne' h2.ne', div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith
 
 /-- The telescoping majorant sums to `2/(n+1)` from index `n` on. -/
 theorem hasSum_telescope_from (n : ℕ) :
@@ -154,13 +134,6 @@ theorem Cl_2_convergesTo (θ : ℝ) :
 
 /-! ### The dilogarithm `Li₂` on its closed disc -/
 
-theorem abs_liTwoTerm_le {x : ℝ} (hx : |x| ≤ 1) (k : ℕ) :
-    |x ^ (k + 1) / ((k : ℝ) + 1) ^ 2| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  have hk : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hk, abs_pow]
-  gcongr
-  exact pow_le_one₀ (abs_nonneg x) hx
-
 /-- **`Li₂ x` is a located cut on `|x| ≤ 1`, by the rate `2/(n+1)`.** -/
 theorem LiTwo_convergesTo {x : ℝ} (hx : |x| ≤ 1) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, x ^ (k + 1) / ((k : ℝ) + 1) ^ 2)
@@ -168,13 +141,6 @@ theorem LiTwo_convergesTo {x : ℝ} (hx : |x| ≤ 1) :
   convergesTo_tsum_of_abs_le_inv_sq (abs_liTwoTerm_le hx)
 
 /-! ### Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` -/
-
-theorem abs_catalanTerm_le (k : ℕ) :
-    |(-1 : ℝ) ^ k / (2 * k + 1) ^ 2| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  have hk : (0 : ℝ) < (2 * (k : ℝ) + 1) ^ 2 := by positivity
-  rw [abs_div, abs_of_pos hk, abs_pow, abs_neg, abs_one, one_pow]
-  gcongr
-  linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
 /-- **Catalan's `G` is a located cut, by the rate `2/(n+1)`.** -/
 theorem catalanG_convergesTo :
@@ -209,37 +175,12 @@ theorem clausenPiThird_convergesTo :
 
 /-! ### The figure-8 volume constants (`FigureEightVolumeCDT`) -/
 
-theorem abs_lChiMinus3Term_le (k : ℕ) :
-    |1 / ((3 * (k : ℝ) + 1) ^ 2) - 1 / ((3 * (k : ℝ) + 2) ^ 2)| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  have h1 : 1 / ((3 * (k : ℝ) + 2) ^ 2) ≤ 1 / ((3 * (k : ℝ) + 1) ^ 2) := by
-    gcongr; linarith
-  have h2 : 1 / ((3 * (k : ℝ) + 1) ^ 2) ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-    gcongr; linarith
-  have h3 : 0 ≤ 1 / ((3 * (k : ℝ) + 2) ^ 2) := by positivity
-  rw [abs_of_nonneg (by linarith)]
-  linarith
-
 /-- **`L(χ₋₃, 2)` (`dirichletLChiMinus3Two`) is a located cut, by the rate `2/(n+1)`.** -/
 theorem dirichletLChiMinus3Two_convergesTo :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n,
         (1 / ((3 * (k : ℝ) + 1) ^ 2) - 1 / ((3 * (k : ℝ) + 2) ^ 2)))
       QOU.Transcendental.Volumes.dirichletLChiMinus3Two :=
   convergesTo_tsum_of_abs_le_inv_sq abs_lChiMinus3Term_le
-
-theorem abs_sixTailTerm_le (b k : ℕ) :
-    |1 / ((6 * (k : ℝ) + b) ^ 2)| ≤ 1 / ((k : ℝ) + 1) ^ 2 := by
-  rw [abs_of_nonneg (by positivity)]
-  rcases Nat.eq_zero_or_pos k with rfl | hk
-  · rcases Nat.eq_zero_or_pos b with rfl | hb
-    · simp
-    · have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast hb
-      simp only [Nat.cast_zero, mul_zero, zero_add]
-      gcongr
-  · have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
-    have hb0 : (0 : ℝ) ≤ b := Nat.cast_nonneg b
-    apply one_div_le_one_div_of_le (by positivity)
-    exact pow_le_pow_left₀ (by positivity) (by linarith) 2
 
 /-- **Every six-tail sum `∑ 1/(6m+b)²` (`sixTail b`) is a located cut, by the rate
 `2/(n+1)`.** -/
