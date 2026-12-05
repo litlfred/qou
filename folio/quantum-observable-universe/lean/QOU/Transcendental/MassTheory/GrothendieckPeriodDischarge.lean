@@ -4,6 +4,7 @@ import Mathlib.Data.Complex.Basic
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import QOU.Core.GrothendieckPeriodConjecture
+import QOU.Core.GrothendieckPeriodDischargeAlgebra
 
 /-!
 # `QOU.Transcendental.MassTheory.GrothendieckPeriodDischarge` — Conditional GPC Discharge & Unconditional Special Cases (`(SC2)` & `(SC4)`)
@@ -288,23 +289,6 @@ theorem transcendental_ne_ratFunc_root_of_unity {q₀ ζ : K}
 end FieldProtonPinLock
 
 /-! ## §2 — `(SC2)` Pure Tate Collapses (`Algebra.trdeg = 1`), Baker Prime Logs & Rational Cosine Exclusion -/
-
-/-- Transcendence over `ℚ` is preserved under the canonical embedding `ℝ ↪ ℂ`. -/
-theorem transcendental_complex_of_real {x : ℝ} (hx : Transcendental ℚ x) :
-    Transcendental ℚ (x : ℂ) := by
-  rintro ⟨p, hp_ne, hp_eval⟩
-  apply hx
-  refine ⟨p, hp_ne, ?_⟩
-  have hhom : Polynomial.aeval (x : ℂ) p = ((Polynomial.aeval x p : ℝ) : ℂ) := by
-    simpa using (Polynomial.aeval_algHom_apply (IsScalarTower.toAlgHom ℚ ℝ ℂ) x p)
-  rw [hhom] at hp_eval
-  exact Complex.ofReal_eq_zero.mp hp_eval
-
-/-- Algebraicity over `ℚ` descends along `ℝ ↪ ℂ`: `IsAlgebraic ℚ (x : ℂ) → IsAlgebraic ℚ x`. -/
-theorem isAlgebraic_real_of_complex {x : ℝ} (hx : IsAlgebraic ℚ (x : ℂ)) :
-    IsAlgebraic ℚ x := by
-  by_contra htr
-  exact transcendental_complex_of_real htr hx
 
 /-- **`(SC2a)` Unconditional Polynomial Dependencies & `ℚ[π]` Collapse of Pure Tate Periods (`0 sorry`):**
 Without *any* transcendence hypothesis on `Real.pi`, Bring's zero mode $A_0 = \pi^2/5$, Euler's
