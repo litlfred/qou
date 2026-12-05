@@ -51,7 +51,7 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 | U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
 | U-mb | Many-body coupler (binding-ratio no-go, #10573) | open | this thread |
 | U-Pf | Bar covariance P_f and the log-det radial form (conj:mtower-verma-origin) | conjecture | this thread |
-| U-rb | Ribbon bond lemma at colour k ≥ 2 | open | this thread |
+| U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
 | U-qJ | Nucleon colour recurrences: little q-Jacobi or q-Bessel | open | this thread |
 | U-bond | γγ bond selection (N11) | choice, owned by the register thread | Close and group the N1–N29 items |
 
