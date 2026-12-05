@@ -13,7 +13,7 @@ Verified against the pages named:
 
 | Claim in the proposal | Status |
 |---|---|
-| A Karahadian / Schenkel / Munday 2026 result | **Partly.** Karahadian, Colborne, Persaud, Schenkel, Munday, *Enhanced nuclear fusion in the sub-keV energy regime*, [arXiv:2512.06212](https://arxiv.org/abs/2512.06212), submitted **5 Dec 2025** (not 2026). Abstract: D–D fusion in Pd and Ti hydride foils, a yield plateau below 2.5 keV, enhancement "> 10¹⁸ relative to bare-nucleus rates", low absolute rates. The abstract gives **no U_e and no screening model**. Not peer-reviewed as far as I could see. |
+| A Karahadian / Schenkel / Munday 2026 result | **Partly.** Karahadian, Colborne, Persaud, Schenkel, Munday, *Enhanced nuclear fusion in the sub-keV energy regime*, [arXiv:2512.06212](https://arxiv.org/abs/2512.06212), submitted **5 Dec 2025** (not 2026). Abstract: D–D fusion in Pd and Ti hydride foils, a yield plateau below 2.5 keV, enhancement "> 10¹⁸ relative to bare-nucleus rates", low absolute rates. The abstract gives **no U_e and no screening model**. **Published:** per [LBL news (2026-07-23)](https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/) the paper appeared in *Nature Communications* on July 18 (the page gives no year; the arXiv page shows no journal reference). The LBL page reports no screening potential and says the mechanism is **not established**: electron and defect shielding is a hypothesis the authors plan to test. |
 | Ta U_e ≈ 309–313 eV | **Verified in range.** [nucl-th/0401043](https://arxiv.org/pdf/nucl-th/0401043) quotes Raiola et al. Ta fit 309 ± 12 eV; Huke et al., [arXiv:0805.4538](https://www.arxiv.org/abs/0805.4538) Table I gives Ta 322 ± 15 eV (D/M 0.9), Zr 297 ± 8, Al 190 ± 15, Pd **313 ± 2** (D/M **0.3**, implantation deliberately aborted), C 0 (no enhancement). |
 | Ti 125 ± 34 eV, Ta 313 ± 58 eV | **Not verified, and Ti contradicted.** The review [arXiv:0804.3886](https://arxiv.org/pdf/0804.3886) quotes **Ti U_e = 36 ± 11 eV ("normal", gas-like)**, Pd 250 ± 15 eV ("anomalous"), Ta 340 ± 24 eV (LUNA) and 322 ± 15 (earlier). The Ti 125 value was not found anywhere; the literature disagrees by 3×. |
 | "Pd 300–800 eV" | **Not verified** (Huke's 350–800 eV range is for Sr, flagged there as an estimate). |
@@ -23,7 +23,7 @@ Verified against the pages named:
 
 Consequence: the measured targets are themselves **moving and loading-dependent** (D/M 0.3 for Pd versus the proposal's PdD₀.₇; surface layers; density dynamics). A zero-parameter prediction would be compared against a number with a systematic of order its own size.
 
-Literature pass (card option C), 2026-12-05: covered via reviews only (0804.3886, nucl-ex/0701065, 0805.4538, nucl-th/0401043). Primary Czerski/Kasagi/Ichimaru papers were not opened; their numbers are second-hand. arXiv:2512.06212 carries no journal reference or peer-review status on its arXiv page; its 10^18 is vs "theoretical bare-nucleus" rates, tied to no energy.
+Literature pass (card option C), 2026-12-05: covered via reviews only (0804.3886, nucl-ex/0701065, 0805.4538, nucl-th/0401043). Primary Czerski/Kasagi/Ichimaru papers were not opened; their numbers are second-hand. arXiv:2512.06212 shows no journal reference on its arXiv page (journal publication reported by LBL, see §2); its 10^18 is vs "theoretical bare-nucleus" rates, tied to no energy.
 
 **Consequence for any model:** a Debye-type free-electron estimate already lands near 300 eV with no d-shell physics, so reproducing ~300 eV in Pd/Ta is *not* evidence for a QOU d-shell mechanism. The discriminating data are the Ti-vs-Pd contrast (36 vs 250 eV in 0804.3886) and the density/temperature dependence.
 
@@ -138,4 +138,4 @@ What would reopen it: a corpus result giving a frequency-dependent response from
 
 ## 8. Not verified / not done
 
-Ti 125 ± 34 and Ta ± 58 (Ti contradicted by 36 ± 11); Pd 300–800 eV; the TDDFT cost and 3–10× underprediction; peer-review status of arXiv:2512.06212; Debye-model numbers; any QOU number (none computed).
+Ti 125 ± 34 and Ta ± 58 (Ti contradicted by 36 ± 11); Pd 300–800 eV; the TDDFT cost and 3–10× underprediction; the exact Nature Communications citation (volume/DOI not seen); Debye-model numbers; any QOU number (none computed).
