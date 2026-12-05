@@ -39,7 +39,7 @@ for (Z,N) in pop:
         "NZ1":mp.fsum(b*zD**(1-r_) for b,r_ in zip(bw,R))/S,
         "NZ4":zD**(mp.mpf(ne-(A-1))/ne)}
     d={k:(v*S+cells-co-B)/B*100 for k,v in sh.items()}
-    d["P"]=(bs-co-B)/B*100; d["share"]={k:float(v) for k,v in sh.items()}; d["ne"]=ne
+    d["P"]=(bs-co-B)/B*100; d["share"]=dict(sh); d["ne"]=ne
     rows[(Z,N)]=d
 print("population",len(pop),"scored",len(rows),"skipped",skipped)
 KEYS=("R0","R1","N1","NL","NZ1","NZ4","P")
@@ -56,6 +56,8 @@ for nm,sel in (("all",lambda Z,N:True),("A5_40",lambda Z,N:5<=Z+N<=40),("A41_100
     for (Z,N),v in pop_.items(): byA.setdefault(Z+N,[]).append(v)
     o["max_perA_band"]={k:mp.nstr(max(abs(statistics.median([x[k] for x in vs])) for A,vs in byA.items() if A>=7),4) for k in KEYS if any(A>=7 for A in byA)}
     out[nm]=o
-out["mean_share_by_A"]={str(A):{k:round(statistics.mean(rows[z][ "share"][k] for z in rows if sum(z)==A),4) for k in ("N1","NL","NZ1","NZ4")} for A in (3,4,8,16,28,40,60,100,150,208,260)}
+def mmean(xs):
+    xs=list(xs); return mp.fsum(xs)/len(xs)
+out["mean_share_by_A"]={str(A):{k:mp.nstr(mmean(rows[z]["share"][k] for z in rows if sum(z)==A),6) for k in ("N1","NL","NZ1","NZ4")} for A in (3,4,8,16,28,40,60,100,150,208,260)}
 print(json.dumps(out,indent=1,default=str))
-(HERE/"impedance.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/impedance_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps","result":out},indent=1,default=str)+"\n")
+(HERE/"impedance.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/impedance_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps; shares kept as mpf, statistics.median on mpf lists, serialised as strings","result":out},indent=1,default=str)+"\n")
