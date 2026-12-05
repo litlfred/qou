@@ -116,7 +116,7 @@ theorem landenArg_eq {x : ℝ} (hx : x < 0) : x / (x - 1) = (-x) / (1 - x) := by
 /-- **`LiTwo` on `(0,1)` is `Re` of the continuation.** The corpus's `LiTwo` is a
 `tsum`; inside the disc it agrees with `cLiTwo`, which agrees with `cLiTwoExt`. -/
 theorem liTwo_eq_re_cLiTwoExt {u : ℝ} (h0 : 0 < u) (h1 : u < 1) :
-    QOU.QPochhammer.LiTwo u = (cLiTwoExt (u : ℂ)).re := by
+    QPochhammer.LiTwo u = (cLiTwoExt (u : ℂ)).re := by
   have hnorm : ‖(u : ℂ)‖ < 1 := by
     simpa [Complex.norm_real, Real.norm_eq_abs, abs_of_pos h0] using h1
   rw [cLiTwoExt_eq_cLiTwo hnorm, cLiTwo_ofReal, Complex.ofReal_re]

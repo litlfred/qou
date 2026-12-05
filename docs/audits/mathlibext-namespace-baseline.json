@@ -41,9 +41,6 @@
   "MathlibExt/CentralExtensionObstruction.lean": [
    "QOU.CentralExtension"
   ],
-  "MathlibExt/CoproductDescent.lean": [
-   "QOU.FormalGroups"
-  ],
   "MathlibExt/FinitelyGeneratedConeClosed.lean": [
    "QOU.Mathlib"
   ],
@@ -67,9 +64,6 @@
   ],
   "MathlibExt/LittlewoodRichardson.lean": [
    "QOU.Mathlib"
-  ],
-  "MathlibExt/MatrixCoefficientBialgebra.lean": [
-   "QOU.Coproduct"
   ],
   "MathlibExt/OrbitCount.lean": [
    "QOU.MassTheory"
@@ -138,15 +132,6 @@
   "MathlibExt/SchenstedWordRecovery.lean": [
    "QOU.Mathlib.Schensted"
   ],
-  "MathlibExt/SplayPoisson.lean": [
-   "QOU.FormalGroups"
-  ],
-  "MathlibExt/TannakaCoendOneObject.lean": [
-   "QOU.Coproduct"
-  ],
-  "MathlibExt/TannakaFibreFunctor.lean": [
-   "QOU.Coproduct"
-  ],
   "MathlibExt/TensorTraceCharacter.lean": [
    "QOU.MassTheory"
   ],
@@ -183,15 +168,6 @@
   ],
   "QOU/Transcendental/MathlibExt/ContSheafTorsor.lean": [
    "QOU.CentralExtension"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogPartARiemannSum.lean": [
-   "QOU.QPochhammer"
-  ],
-  "QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean": [
-   "QOU.QPochhammer"
-  ],
-  "QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": [
-   "QOU.QBeta.FiveTwo"
   ],
   "QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean": [
    "QOU.Mass.KZHolonomy"

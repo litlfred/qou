@@ -61,7 +61,7 @@ namespace QOU.Archimedean
 open _root_.DilogPartAConvergence _root_.DilogReflection
 open _root_.DilogPartBBranchPointSum
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **The always-vanishing bulk term.**  For `0 < x` and a scaling with
     `x·qⁿ < 1` (so `qⁿ < 1/x` is bounded) and `q → 1⁺`, the second error term

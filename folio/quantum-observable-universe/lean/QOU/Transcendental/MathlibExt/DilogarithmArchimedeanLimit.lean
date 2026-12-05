@@ -37,7 +37,7 @@ rather than depend on a non-importable content sibling.
 -- Ref: [kashaev1997] Kashaev, "The hyperbolic volume of knots from the quantum dilogarithm," Lett. Math. Phys. 39 (1997)
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 /-- Local restatement of the q-Pochhammer denominator, kept self-
     contained so this Lean file does not depend on its sibling
@@ -416,4 +416,4 @@ by six modules — would bloat every consumer's dependency cone.  The formerly
 -- Ref: [leitner2026] Euler reflection formula; Lewin, "Polylogarithms and Associated Functions" (1981)
 -/
 
-end QOU.QPochhammer
+end QPochhammer

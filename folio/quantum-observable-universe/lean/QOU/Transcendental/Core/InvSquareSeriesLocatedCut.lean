@@ -29,7 +29,7 @@ Applied to three transcendental quantities of the corpus:
 
 * the Clausen function `Cl₂ θ` (`ClausenFunctionMathlibFiller.Cl_2`), for every `θ`; Catalan's
   `G = Cl₂(π/2)` and `Cl₂(π/3)` inherit the rate;
-* the dilogarithm `Li₂ x` (`QOU.QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
+* the dilogarithm `Li₂ x` (`QPochhammer.LiTwo`) on its closed disc `|x| ≤ 1`;
 * Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` (`QOU.Knot.WhiteheadVC.catalanG`,
   and its copy `QOU.Transcendental.Volumes.catalanConstant`);
 * `Cl₂(π/3)` as `QOU.Transcendental.Volumes.clausenPiThird`.
@@ -137,7 +137,7 @@ theorem Cl_2_convergesTo (θ : ℝ) :
 /-- **`Li₂ x` is a located cut on `|x| ≤ 1`, by the rate `2/(n+1)`.** -/
 theorem LiTwo_convergesTo {x : ℝ} (hx : |x| ≤ 1) :
     ConvergesTo (fun n => ∑ k ∈ Finset.range n, x ^ (k + 1) / ((k : ℝ) + 1) ^ 2)
-      (QOU.QPochhammer.LiTwo x) :=
+      (QPochhammer.LiTwo x) :=
   convergesTo_tsum_of_abs_le_inv_sq (abs_liTwoTerm_le hx)
 
 /-! ### Catalan's constant `G = ∑ (−1)ⁿ/(2n+1)²` -/
