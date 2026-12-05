@@ -646,3 +646,35 @@ sub-multiplicative: a connected sum has a higher fidelity than its pieces. Conse
 - Lead for N18 itself: the defect is a ratio of channel data. If it is a fixed function of
   the pieces' channel distributions (π₁ ⋆ π₂ under fusion), N18 restated on E_Z data might be
   derivable as "f acts on the fusion-convolved channel law".
+
+### Search for a multiplicative chart (owner, Dec 5 01:32–01:34Z: "we need one that is multiplicative, or at least search for one"; "divided powers… trace that has a version of the average… invariants on SU_q for subalgebras and sub-ideals"; "try a quantum Berry center")
+
+Three families tested at q₀ (probes in `computations/probes/mtower/`, outputs beside them):
+
+1. **Group averages over conjugation.** At generic q the image of B_n is dense in the unit group
+   of each block (Jones density), so the braid-conjugation average equals the average over all
+   units, which is E_Z (uniqueness, `CentreAveragingRing.tracial_eq_smul_trace`). E_Z is not
+   multiplicative (connected-sum probe above). So no conjugation-invariant *group* average is
+   multiplicative. The herm chart (no average) is exactly multiplicative but not conjugation
+   invariant.
+2. **Coloured-Jones monomials** (`m5_multiplicative_chart_probe.py`, `m5_monomial_search.py`).
+   Each Jt_j = J_j/[j+1] is a link invariant and multiplicative under #, so every Laurent monomial
+   Π Jt_j^{e_j} is a chart invariant under both Markov moves, conjugation and #, equal to 1 on the
+   unknot (checked: ratio exactly 1 on Hopf#trefoil, trefoil#fig-8; Hopf σ₀² = σ₀σ₁σ₀). But none
+   keeps the fidelity bound: e.g. R^top_k = Jt_{2k}/Jt_k² is 0.66 on Hopf and 1.12 on fig-8 at
+   k = 1, and a search over e_j ∈ [−2, 2], j = 1..4 finds **no** monomial with R ≥ 1 on nine
+   test links (Hopf±, trefoil±, fig-8, T(2,4), 5₁, G cell, P cell). So multiplicativity plus
+   link invariance costs the Cauchy–Schwarz bound x ≤ 1 (N25's domain).
+3. **Drinfeld-centre / braid-axis average** (`m5_axis_centre_probe.py`). The centre data t_J is
+   the annular (solid-torus) closure; pairing it with a meridian of colour a around the braid axis
+   gives G_a = Σ_J [(a+1)(J+1)] t_J, an invariant of closure ∪ axis. a = 0 is J_k (multiplicative,
+   Markov). For a ≥ 1 it is neither: #-ratio 1.01–1.16, stabilisation ratio 1.04–1.73 (k ≤ 2,
+   a ≤ 3). This also explains the stabilisation defect of E_Z: its data are solid-torus
+   invariants, and stabilisation is not a solid-torus move.
+
+Conclusion so far: among averages, multiplicativity under # comes only from the plain trace (a = 0)
+and what is built multiplicatively from it, and those lose x ≤ 1. Remaining routes: (i) E_Z on each
+prime piece of the canonical decomposition, extended multiplicatively (multiplicative by
+construction; uses N18); (ii) coideal (q-Onsager) subalgebras of U_q(sl₂), whose commutants are
+blob / type-B TL algebras with their own Markov traces (annular, Geck–Lambropoulou); (iii) monomial
+charts with the domain question of N25 reopened.
