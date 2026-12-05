@@ -79,7 +79,13 @@ Purpose: merge manager under the delegation above. Queue: 11260, 11270, 11279, 1
 - Updated: 2026-12-05 01:06Z
 
 ### Research where electron mass comes from — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7ETXk3PT5RgNUyAyhjRBph
-PRs: 11298. Beans: qou-2k68. _(thread to update)_
+- Purpose: literature-first research on where m_e comes from; the reverse argument; Lean requirements on the electron weight W_e.
+- Status: research done. m_e = CAL-1. Lean QOU/Observations/ElectronInertiaBalance.lean (sorry-free) proves L·W = 1/(2q²). U-1 and T5 exclude any L regular at q=1; U-2 forces L = 1/(2q⁵y₍₃₎). All derivation tries are scope-(a) negatives (0/18 single traces; the Temperley–Lieb magnon gives L=1). m_τ/m_e label resolved (Derived per Q1-B). 3 Koide refs added.
+- PRs: #11298 (issue #11297) MERGED 2026-12-04 15:17Z. Branch claude/project-thread-obrcnn.
+- Beans: qou-2k68 (closing it needs a kinetic/stiffness functional on the electron word).
+- Waiting on user: the W_e choice in the E0 thread card (PR 11276); allowing arxiv.org for full Koide ingestion.
+- Next step: none until asked.
+- Updated-at: 2026-12-05T01:06Z (pasted by the handoff thread after push conflicts)
 
 ### Test stability against quantum pressure term — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJzGbcpNmnXfiujzTRrp8N6
 PRs: 11303. Waiting on user: Madelung remark yes/no. _(thread to update)_
