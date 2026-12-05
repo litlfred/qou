@@ -54,3 +54,29 @@ checked in the producer, not assumed).
 2. Trace where the (N-Z)^2/A curvature of #11262 enters the production strong part and why it drops out
    far from N=Z (read-only audit of the producer, no model change).
 3. Wire nothing; do not add a symmetry term to compensate: that would be fitting to the AME curvature.
+
+## Option 2 follow-up (read-only audit): where the (N-Z)^2/A curvature goes (D21)
+
+Preregistration `PREREGISTRATION_ISOBAR.md` (committed before the run); probe `isobar_slope_split_probe.py`;
+witness `light-band-oes-isobar-slope-split.witness.json`. Pooled within-isobar slope of B on (N-Z)^2/A,
+A 17-56, 40 isobars (slope in MeV per unit of (N-Z)^2/A; the 10.96 of PR #11262 is the all-A, all-|N-Z| value):
+
+| | all | far (|N-Z| >= 4) | near (|N-Z| <= 4) |
+|---|---|---|---|
+| model | 6.97 | 5.84 | 33.97 |
+| AME | 8.86 | 10.35 | 19.25 |
+
+P39 (model far < 0.3 x all) **failed**: the model far slope is 0.84 x its all-points slope. P40 held (AME 1.17 x).
+P41 held (near slope above all, 4.9 x, though more than 0.8 x by construction of the split).
+So the isobar curvature is **not** missing far from N=Z; the model carries 5.84 there (AME 10.35).
+
+**Why the fixed-Z curvature vanishes anyway (exact identity, descriptive, not preregistered).** At fixed Z,
+x = (N-Z)^2/A has d2x/dN2 = 2(A-u)^2/A^3 = 8 Z^2/A^3 with u = N-Z. Far from N=Z this is 0.1-0.4 per A,
+not the 2/A of the N=Z isobar picture. Projecting the pooled slopes onto the far centres gives mean d2 of
+-0.25 (model slope) and -0.44 (AME slope); AME measures -0.46 along N, so for AME the symmetry-type slope
+accounts for the whole fixed-Z curvature. The model's measured -0.0003 therefore means its other
+N-dependence supplies about +0.25 that cancels the symmetry piece; with AME's slope (+2x) the gap would be
+twice as large. The signature gap far from N=Z is thus (i) a model isobar slope about 0.56 x AME's and
+(ii) a +0.25 MeV positive A-ladder curvature in the model that AME does not have, not an absent term.
+Origin of (ii) is not diagnosed (candidates: surface/volume ladder of the FCC placement, E_C curvature).
+Scope-(a): descriptive arithmetic on two slopes, no mechanism claimed. Nothing wired.
