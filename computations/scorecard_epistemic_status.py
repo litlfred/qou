@@ -163,7 +163,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "binding_w6_fundamental_port": ("Unclassified", "folio/quantum-observable-universe/lean/QOU/Nuclear/BondFundamentalPortConjecture.lean",
                                     "class BondUsesOneFundamentalPort",
                                     "BACKUP, retired 2026-12-04 (owner card): one fundamental port per bond, cap min(1, 6/deg); "
-                                    "contradicts the K4 strand-pair saturation; not scored"),
+                                    "contradicts the K4 strand-pair saturation; not scored; valence rule: a two-body bond is at least a conjugate "
+                                    "pair and K4 has no single-strand neutral orientation (BondPortNeutrality.lean, PR 11863)"),
     # Owner card 2026-12-04 16:46Z "Add it as a Conditional row" (KG req:math-sci-discipline#conditional-admission):
     # production binding with every simplex on the MIN of its vertex caps (per-nucleon 3-port budget).
     "binding_min_port_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NuclearBindingConjectures.lean",
