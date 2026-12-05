@@ -271,3 +271,26 @@ Weil pairing `e₃ : J[3] × J[3] → μ₃` is alternating, nondegenerate and e
 Status: conditional only; no ruling recorded; no N row closed. Lean:
 `folio/quantum-observable-universe/lean/QOU/StandardModel/KummerRootChoiceTorsor.lean` (lean-direct exit 0, no sorry).
 Still open: quaternion/octonion readings, adeles/group schemes.
+
+## Addendum 9: quaternion and octonion readings
+
+**Quaternions (icosians, Hurwitz).** The binary icosahedral group 2I ⊂ unit quaternions (the icosians) double
+covers A5; its subgroup 2T (binary tetrahedral, Hurwitz units) double covers A4 ⊃ V4, with Q8 = {±1,±i,±j,±k} covering V4.
+The Z3 of the A4-normaliser is conjugation by ω = (−1+i+j+k)/2. Lean
+(`HurwitzOmegaCyclesImaginaryUnits.lean`, exit 0, no sorry): ω³ = 1 and conjugation by ω sends i ↦ k ↦ j ↦ i.
+So the quaternion picture is the audit's own finding in different words: the triple is {i,j,k} = the three
+nonidentity elements of V4 = the A4-restricted irreducible 3, with a cyclic Z3 and no distinguished start. The icosian
+structure adds nothing that selects a first member; the Z3 orientation (i→k→j vs the reverse) is again a Z/2 choice
+(ω versus ω̄), the same parity as in addendum 8.
+
+**Octonions (G2, triality).** Existing thread: [`2026-12-04-bring-s3-cover-wg2-octonion.md`](2026-12-04-bring-s3-cover-wg2-octonion.md)
+realises W(G2) = S3 × Z/2 in Aut(𝕆), with S3 permuting the three complex colour lines of e₁^⊥ ≅ ℂ³.
+Spectrum check on Im 𝕆 (7-dim), by hand: the generation Z3 (SO(3) = Aut(ℍ) ⊂ G2 acting on 𝕆 = ℍ ⊕ ℍℓ) has
+eigenvalues 1 (×3), ω (×2), ω² (×2); the colour Z3 (cyclic permutation of the three lines plus e₁ fixed) has the
+same. Equal spectra are necessary, not sufficient, for G2-conjugacy; conjugacy is **not checked**. If they are
+conjugate, the generation triple and the colour triple would be identified up to the same Z/2, which is target (1)
+of the relay (generation triple ≅ colour W, equivariantly). That is a candidate, not a result.
+
+**N rows touched.** N5 (count 3 only, via the three units; the even ladder T(2,2g) is not selected), N30/N34 (only
+if the conjugacy above holds, and would bind colour and generation), N37/G9 (the Z/2 of ω vs ω̄). None closed.
+Literature not re-read this tranche (Conway–Smith, Baez on octonions, Dixon/Furey): cited from the existing audit only.
