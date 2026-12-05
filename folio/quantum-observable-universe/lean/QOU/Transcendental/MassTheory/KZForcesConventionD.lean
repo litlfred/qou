@@ -38,7 +38,7 @@ computation is algebraic over `R` and lives in `HeckeTemperleyLieb/SeparatedLeve
 
 namespace QOU.Mass.KZGeom.ForcesD
 
-open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly KZHolonomy
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.JimboActionKernel
 open QOU.SchurWeyl.JimboKernelGeneric QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.SeparatedLevel
 open Complex

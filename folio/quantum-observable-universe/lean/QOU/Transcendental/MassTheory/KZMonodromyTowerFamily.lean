@@ -40,7 +40,7 @@ its trace, its shadow and the evaluation maps are algebraic and live in
 
 namespace QOU.Mass.KZGeom.Family
 
-open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy
+open QOU.Mass.KZGeom QOU.Mass.KZGeom.Instance QOU.Mass.KohnoAssembly KZHolonomy
 open QOU.MathlibExt.Braid QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
 open QOU.SchurWeyl.JimboActionKernel AlgebraTowerColimit QOU.SchurWeyl.JimboImageTower
 open QOU.SchurWeyl.JimboImageTower.Laurent QOU.Mass.LaurentHecke QOU.MathlibExt.SeparatedLevel
