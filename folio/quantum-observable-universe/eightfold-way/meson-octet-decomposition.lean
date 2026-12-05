@@ -12,7 +12,7 @@ This file proves only the dimension arithmetic — the block's stated
 `(9 = 8 + 1)`.  The weight / quantum-number content and the rep-level
 Clebsch–Gordan decomposition `𝟑 ⊗ 𝟑̄ = 𝟖 ⊕ 𝟏` are the genuine `SU(3)`
 representation-theoretic content argued in the block (a Mathlib gap at the
-rep level, like the baryon side in `QOU.Eightfold.RowCapObstruction`).
+rep level, like the baryon side in `RowCapObstruction`).
 Bean `qou-8fl1` (T1).
 
 Reference: Georgi, *Lie Algebras in Particle Physics*, §7

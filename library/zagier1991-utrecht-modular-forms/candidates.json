@@ -1,0 +1,21 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "zagier1991-utrecht-modular-forms",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/UtBook.pdf",
+  "sha256": "52567cf010dd141e65946a150df47647d8e0f1c936a6ca0d64ce91dd77b5e735"
+ },
+ "provenance": {
+  "title": "Modular forms of one variable (notes based on a course given in Utrecht, Spring 1991)",
+  "authors": "Don Zagier",
+  "year": 1991
+ },
+ "disposition": "result index only: short statements of results QOU formalises or cites, with Lean links; no source text",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

@@ -58,10 +58,39 @@ import QOU.Core.Cech.CofinalCover
 import QOU.Core.Cech.SimplicialCohomology
 import QOU.Core.Cech.TetrahedronNerve
 import QOU.Core.Cech.Genus4DegreeLinear
+import QOU.Core.HorizontalTranslationGroup
+import QOU.Core.IdealTetrahedronShapeCycle
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.CuspExcursion
 import QOU.Core.QLiouville
+import QOU.Core.LacunaryRecurrence
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
+import QOU.Core.ConjectureCutForms
+import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
+import QOU.Core.ExpStep
+import QOU.Transcendental.Bridges.Exponential.Exp
+import QOU.Core.OddPowerStep
+import QOU.Transcendental.Bridges.Periods.Log
+import QOU.Transcendental.Bridges.Periods.Arctan
+import QOU.Transcendental.Bridges.Periods.Pi
+import QOU.Core.CutAtlas
+import QOU.Core.ExpAtlas
+import QOU.Core.TowerProfile
+import QOU.Transcendental.Realisation.AgreeRealisation
+import QOU.Core.GammaStep
+import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Core.ConjectureCutForms
+import QOU.Transcendental.Realisation.ConjectureCutRealisation
+import QOU.Core.AlternatingSeriesStep
+import QOU.Core.PeriodConjectureCuts
+import QOU.Transcendental.Bridges.Periods.Catalan
+import QOU.Transcendental.Bridges.Periods.ClausenPiThird
+import QOU.Core.PeriodTranscendenceCuts
+import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
@@ -170,7 +199,7 @@ import QOU.Observations.EnergyScaleOrientation
 import QOU.MassTheory.NucleusBondValence
 import QOU.MassTheory.StrandEndMergeCeiling
 -- Weierstrass primary-factor estimate ‖1 - E_p(z)‖ ≤ ‖z‖^{p+1}: the Mathlib-gap
--- infrastructure that closes PI-2 of QOU.Mathlib.HadamardFactorization.
+-- infrastructure that closes PI-2 of HadamardFactorization.
 -- Sorry-free, so it is wired here for CI type-checking (unlike
 -- HadamardFactorization itself, which still carries PI-3 / the full theorem).
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate
@@ -182,7 +211,7 @@ import QOU.StandardModel.OneLoopEdgeLattice
 import QOU.Transcendental.MathlibExt.OneLoopPrefactorInvariance
 -- Borel-Carathéodory inequality: a one-sided bound on Re f gives a two-sided
 -- bound on ‖f‖. A genuine Mathlib v4.24.0 gap and a PI-5 prerequisite for
--- QOU.Mathlib.HadamardFactorization. Sorry-free, so wired here for CI.
+-- HadamardFactorization. Sorry-free, so wired here for CI.
 import QOU.Transcendental.MathlibExt.BorelCaratheodory
 -- Scoping check for the Hadamard chain: phiBProd is a RATIO whose denominator
 -- factor vanishes at an explicit point for every b /= 0, so it is not entire and
@@ -2688,6 +2717,8 @@ import QOU.MassTheory.ReadingThreeCrystalSign
 import QOU.MassTheory.QEhrhartSegment
 import QOU.MassTheory.RacahSchultenGordon
 import QOU.MassTheory.RacahSchultenGordonProof
+import QOU.MassTheory.RacahSchultenGordonHalf
+import QOU.MassTheory.RacahSchultenGordonBoundary
 import QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge
 import QOU.Nuclear.QBetaConventionDBarParity
 import QOU.Core.KinematicInertiaDispersion
@@ -2717,6 +2748,9 @@ import QOU.Transcendental.FluidDynamics.LogMeanChainRule
 import QOU.MassTheory.ReceiverUnitCount
 import QOU.MassTheory.ReceiverUnitClusterBound
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
+import QOU.Transcendental.MassTheory.FigureEightVolumeCDT
+import QOU.Transcendental.MassTheory.DirichletLChiMinus3DoubleIntegral
+import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
