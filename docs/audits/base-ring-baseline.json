@@ -2640,9 +2640,6 @@
    "field-class": 8,
    "field-tactic": 3
   },
-  "QOU/FluidDynamics/LambCalculusArchimedean.lean": {
-   "field-tactic": 2
-  },
   "QOU/FluidDynamics/QArithmetic.lean": {
    "field-class": 20
   },
@@ -2651,15 +2648,6 @@
   },
   "QOU/FluidDynamics/ViscosityRegularityRoutes.lean": {
    "field-class": 1
-  },
-  "QOU/FluidDynamics/acoustic_horizon_conditions.lean": {
-   "field-tactic": 1
-  },
-  "QOU/FluidDynamics/levi_growth_trichotomy.lean": {
-   "field-tactic": 1
-  },
-  "QOU/FluidDynamics/levi_pair_channel_branch_b.lean": {
-   "field-tactic": 1
   },
   "QOU/FluidDynamics/low_mode_block_global.lean": {
    "field-class": 2
@@ -2757,9 +2745,6 @@
   "QOU/MassTheory/AwZeroLocalization.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "QOU/MassTheory/B3AggSecantCharacterisation.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/B3ExtensiveCellSumCarrier.lean": {
    "field-class": 1,
@@ -2949,15 +2934,7 @@
    "field-class": 2,
    "field-tactic": 1
   },
-  "QOU/MassTheory/CoordinationBulkCriterion.lean": {
-   "field-class": 5,
-   "field-tactic": 3
-  },
   "QOU/MassTheory/CoordinationSaturation.lean": {
-   "field-tactic": 2
-  },
-  "QOU/MassTheory/CoordinationSurfaceDeficit.lean": {
-   "field-class": 1,
    "field-tactic": 2
   },
   "QOU/MassTheory/CounitFrobeniusForm.lean": {
@@ -3196,9 +3173,6 @@
   },
   "QOU/MassTheory/MatterTraceWeightVector.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/MaxContactHasBulk.lean": {
-   "field-tactic": 2
   },
   "QOU/MassTheory/MayerThreeBodySign.lean": {
    "field-class": 1
@@ -3469,9 +3443,6 @@
   "QOU/MassTheory/SubsetCumulantRecursion.lean": {
    "field-class": 2,
    "field-tactic": 2
-  },
-  "QOU/MassTheory/SurfaceExponentIsDimension.lean": {
-   "field-tactic": 1
   },
   "QOU/MassTheory/TauFunctorReduction.lean": {
    "field-class": 1
@@ -4321,9 +4292,6 @@
   "QOU/StandardModel/NeutrinoUnknotSweedlerMassLift.lean": {
    "field-class": 6,
    "field-tactic": 3
-  },
-  "QOU/StandardModel/OneLoopEdgeLattice.lean": {
-   "field-tactic": 1
   },
   "QOU/StandardModel/PhotonAssertions.lean": {
    "field-class": 2,
