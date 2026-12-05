@@ -14,8 +14,7 @@ the inter-alpha interaction is weak because each alpha is a closed SU(4) singlet
 
 ## What could be computed exactly
 
-The exact engine reaches 15 strands in the full Markov trace (spin-chain sectors up to dimension about
-1.4e3). A quartet–quartet junction is a 24-strand word (sector dimension about 2.7e6 even for j = 0), so
+The exact engine finishes 12 strands in 3 s; a 15-strand run (sector dimension 1430) was started and had not finished when this was written. A quartet–quartet junction is a 24-strand word (sector dimension about 2.7e6 even for j = 0), so
 the object asked for is **not computed**. What is computed is the same junction increment
 `J(a,b) = M1(chain_a) + M1(chain_b) − M1(chain_{a+b})` for blocks of a and b nucleons, Arb-certified,
 q = proton-pinned q₀, `J(1,1) = b1_k2_markov = 2.05537e−3` exactly the published pair bond.
