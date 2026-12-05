@@ -112,11 +112,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection"),
     "m_n": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-            "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation "
-            "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
+            "calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, "
+            "per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')"),
     "delta_m_np": ("Conditional", PER_OBS, "INHERITS A CONDITIONAL Q_beta",
-                   "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation "
-                   "|tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it"),
+                   "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), "
+                   "per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)"),
     # Table 3.2a (K_A rows: owner ruling 2026-11-25 scope note)
     "ka_rows": ("Selected", RULINGS, "is the cell nearest AME out of a 6",
                 "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"),
@@ -241,7 +241,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                      "q-weighted channel model of qvalue-derivation-chain.md, is a separate unadopted model. The "
                      "scale constant c = hbar_q m_e/(3 ln q) is chosen, not derived (LogFormUniqueness leaves c free)"),
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
-                            "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3"),
+                            "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
+                            "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
