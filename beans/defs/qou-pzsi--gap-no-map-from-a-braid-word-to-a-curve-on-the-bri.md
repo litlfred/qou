@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T16:50:05Z
-updated_at: 2026-12-02T22:40:00Z
+updated_at: 2026-12-05T09:30:00Z
 parent: qou-v2om
 ---
 
@@ -425,3 +425,10 @@ The 2026-10-11 and 2026-11-18 entries withdrew route 1's candidate results. One 
 PR #10886 adds a WITHDRAWN banner to `computations/probes/ohara_link_energy/README.md` and a pointer atop both results files. The calibration and the discretisation-bias finding still stand.
 
 **Next (owner choice, 2026-12-02):** re-run route 1 on each of the four signed braid terms for the proton and the neutron, reported **per term with no combining**, consistent with owner default B4: no energy is defined for the sum.
+
+## 2026-12-05 — handover (session 014L5sFjSE2QEsrDNLiajn29 archiving)
+
+- **Route 1 correction: done.** PR #10886 is merged. It added a WITHDRAWN banner to `ohara_link_energy/README.md` and pointers at the top of both results files.
+- **Route 1 redo on the signed terms:** moved to its own bean, **`qou-60re`**. Its exact topology is done; its energies are unfinished. The WIP is on branch `claude/ohara-route1-signed-terms-wip-2026-12-05`.
+- **Lean `χ_(2,1)(Δ_S) = 0`:** on main via #7893. PR #7603 was closed as superseded.
+- **Open owner questions** (recorded on `qou-60re`): whether "no gluon" covers the γγ letters ("don't think so", tentative), and whether B4 is ever lifted for sums.
