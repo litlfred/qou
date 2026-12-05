@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.FieldSimp
 import Mathlib.RingTheory.Ideal.Span
+import MathlibExt.SymmetricGroupPoincare
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Tactic.Ring
@@ -92,6 +93,24 @@ theorem qPoch_eq (n : ℕ) : qPoch q n = (1 - q) ^ n * qFact q n := by
   | succ n ih =>
     have : qPoch q (n + 1) = qPoch q n * (1 - q ^ (n + 1)) := by simp [qPoch, Finset.prod_range_succ]
     rw [this, ih, one_sub_pow_eq, qFact_succ]; ring
+
+
+/-- `[n]_q! = Π_{i<n} [i+1]_q` as a product. -/
+theorem qFact_eq_prod (n : ℕ) : qFact q n = ∏ i ∈ range n, qInt q (i + 1) := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [qFact_succ, ih, Finset.prod_range_succ]
+
+/-- **Poincaré polynomial of `S_n`**: `Σ_{w ∈ S_n} q^{ℓ(w)} = [n]_q!`. -/
+theorem sum_pow_length_eq_qFact (n : ℕ) :
+    ∑ w : Equiv.Perm (Fin n), q ^ PermutationEnumeration.coxeterLength w = qFact q n := by
+  rw [SymmetricGroupPoincare.sum_pow_length q n, qFact_eq_prod]; rfl
+
+/-- **`Π_{m ≤ n} (1 − q^m) = (1 − q)ⁿ Σ_{w ∈ S_n} q^{ℓ(w)}`**: the Pochhammer product is the
+length generating function of the symmetric group. -/
+theorem qPoch_eq_sum_length (n : ℕ) :
+    qPoch q n = (1 - q) ^ n * ∑ w : Equiv.Perm (Fin n), q ^ PermutationEnumeration.coxeterLength w := by
+  rw [sum_pow_length_eq_qFact, qPoch_eq]
 
 /-- The q-binomial `[k+m choose k]_q`, by the Pascal recursion
 `B(k+1, m+1) = B(k, m+1) + q^{k+1} B(k+1, m)`. -/
@@ -245,6 +264,41 @@ theorem stage_mul_cPoch (a : K) (n : ℕ) (hc : cPoch q a n ≠ 0) :
   refine Finset.prod_congr rfl fun k hk => ?_
   have : 1 - a * q ^ k ≠ 0 := fun h => hc (Finset.prod_eq_zero hk h)
   field_simp
+
+
+/-- The finite theta function `θₙ(a) = Π_{i<n} (1 − a qⁱ)(1 − q^{i+1}/a)`, truncation of the
+Jacobi triple-product theta `(a;q)_∞ (q/a;q)_∞`. -/
+noncomputable def theta (n : ℕ) (a : K) : K :=
+  ∏ i ∈ range n, ((1 - a * q ^ i) * (1 - q ^ (i + 1) / a))
+
+/-- **Reflection `θ(q/a) = θ(a)`, exact at every finite `n`** (no boundary term). -/
+theorem theta_reflect (hq : q ≠ 0) (a : K) (ha : a ≠ 0) (n : ℕ) :
+    theta q n (q / a) = theta q n a := by
+  unfold theta
+  refine Finset.prod_congr rfl fun i _ => ?_
+  have h1 : q ^ (i + 1) / (q / a) = a * q ^ i := by
+    rw [pow_succ]; field_simp
+  have h2 : q / a * q ^ i = q ^ (i + 1) / a := by
+    rw [pow_succ]; field_simp
+  rw [h1, h2]
+  ring
+
+/-- **Quasi-periodicity with explicit boundary terms**:
+`θₙ(qa)·(1 − qⁿ/a) = −a⁻¹ (1 − a qⁿ)·θₙ(a)`. As `n → ∞` with `0<q<1`, `qⁿ → 0` gives the
+infinite-product law `θ(qa) = −a⁻¹ θ(a)`, which is stated, not proved, here. -/
+theorem theta_shift (hq : q ≠ 0) (a : K) (ha : a ≠ 0) (n : ℕ) :
+    theta q n (q * a) * (1 - q ^ n / a) = -(a⁻¹) * (1 - a * q ^ n) * theta q n a := by
+  induction n with
+  | zero => unfold theta; simp; field_simp; ring
+  | succ n ih =>
+    unfold theta at *
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    have e1 : (1 - q * a * q ^ n) = (1 - a * q ^ (n + 1)) := by ring
+    have e2 : q ^ (n + 1) / (q * a) = q ^ n / a := by rw [pow_succ]; field_simp
+    rw [e1, e2]
+    rw [pow_succ] at *
+    field_simp at ih ⊢
+    linear_combination ((1 - q * a * q ^ n) * (a - q * q ^ n)) * ih
 
 end Field
 
