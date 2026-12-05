@@ -15,6 +15,7 @@ from itertools import permutations
 from pathlib import Path
 
 import mpmath as mm
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -189,10 +190,10 @@ if __name__ == "__main__":
         Bc = mm.mpf(r["B_capped_MeV"])
         r["miss_vs_AME_pct"] = {k: mm.nstr(100 * (Bc / v - 1), 6) for k, v in AME[A].items()}
         res[A] = r
-        print(A, json.dumps(r, indent=1), flush=True)
+        print(A, json.dumps(r, indent=1, default=_mpf_json_default), flush=True)
     Path(__file__).with_name("a3_pauli_column_cap.witness.json").write_text(json.dumps(
         {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
          "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
          "preregistration": "/mnt/project-files/a3-pauli-column-cap/preregistration.md",
          "reads_measured_values": False, "note": "AME values used only for the printed comparison",
-         "result": res}, indent=1) + "\n")
+         "result": res}, indent=1, default=_mpf_json_default) + "\n")

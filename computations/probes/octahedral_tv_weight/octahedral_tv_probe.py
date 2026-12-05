@@ -3,6 +3,7 @@ Readings and predictions P1-P5 in PREREGISTRATION.md (committed before this ran)
 No AME value is used. All arithmetic in mpmath."""
 from __future__ import annotations
 import itertools, json, os, sys
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"),
@@ -112,6 +113,6 @@ def main():
     out["P5_reference"] = ref
     # P4 bound: T_eff/A = 0.37 + (n/4)*0.69 <= 1
     out["P4_n_eff_max_208Pb"] = 4 * (1 - 0.37) / 0.69
-    json.dump(out, open(os.path.join(HERE, "octahedral-tv.witness.json"), "w"), indent=1)
-    print(json.dumps(out, indent=1))
+    json.dump(out, open(os.path.join(HERE, "octahedral-tv.witness.json"), "w"), indent=1, default=_mpf_json_default)
+    print(json.dumps(out, indent=1, default=_mpf_json_default))
 main()

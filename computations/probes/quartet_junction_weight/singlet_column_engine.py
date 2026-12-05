@@ -3,6 +3,7 @@ Same arithmetic as eval_word_m1 with weight delta_{j,0}; validated against it at
 Arb-exact. No AME."""
 import sys, os, inspect, json, time
 from multiprocessing import Pool
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
@@ -82,4 +83,4 @@ if __name__ == "__main__":
                 ref = S["_eval"](3*m, chain(m), d0)
                 print("  dense-engine diff:", ball_to_mpf(val - ref, 20), flush=True)
         json.dump({str(m): mp.nstr(ball_to_mpf(v, 40), 20) for m, v in res.items()},
-                  open(os.path.join(HERE, "singlet_M0_values_%s.json" % "_".join(map(str, ms))), "w"))
+                  open(os.path.join(HERE, "singlet_M0_values_%s.json" % "_".join(map(str, ms))), "w"), default=_mpf_json_default)

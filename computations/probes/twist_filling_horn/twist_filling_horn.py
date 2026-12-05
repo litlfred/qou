@@ -16,6 +16,7 @@ from __future__ import annotations
 import json, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 mp.mp.dps = 40
 
@@ -113,7 +114,7 @@ def main(argv):
         "rows": rows, "pruning": prune, "certified_pruning": certified,
     }
     Path(__file__).with_name("twist-filling-horn.witness.json").write_text(
-        json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 
 
 if __name__ == "__main__":

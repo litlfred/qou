@@ -18,6 +18,7 @@ from __future__ import annotations
 import json, os, re, sys
 from pathlib import Path
 import mpmath as mp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 P = HERE.parent
@@ -82,4 +83,4 @@ from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json  # no
 wt = {"probe": "reading_three_trace_floor", "beans": ["qou-brng"], "scriptFile": os.path.basename(__file__), "data": out}
 _WB.stamp_staleness_metadata(wt, script_path=__file__, q0_anchor="proton", q0_anchor_reason="corpus helpers at the proton pin")
 atomic_write_json(str(HERE / "reading-three-trace-floor.witness.json"), wt)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_json_default))

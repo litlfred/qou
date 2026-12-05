@@ -16,6 +16,7 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -179,5 +180,5 @@ for n, ok in CHECKS:
              "H2a_flat_within_12pct_held": h2a, "H2b_3H_within_20pct_held": h2b,
              "H2c": "d not derived; d = q0^2 lambda_bar_pi is #11007's Conditional row (post hoc per #10932)",
              "hartree_sum_D3_units": {A: s(v) for A, v in hartree.items()},
-             "checks": [{"name": n, "pass": ok} for n, ok in CHECKS]}}, indent=1, ensure_ascii=False) + "\n")
+             "checks": [{"name": n, "pass": ok} for n, ok in CHECKS]}}, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if all(ok for _, ok in CHECKS) else 1)

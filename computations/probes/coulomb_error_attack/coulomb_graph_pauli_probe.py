@@ -18,6 +18,7 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -187,4 +188,4 @@ print("median", {k: s(v, 4) for k, v in med.items()}, " P12a", p12a, " P12b", p1
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
              "P12a_better_than_H2_held": p12a, "P12b_still_above_10pct_held": p12b,
-             "P12c": "d not derived"}}, indent=1, ensure_ascii=False) + "\n")
+             "P12c": "d not derived"}}, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
