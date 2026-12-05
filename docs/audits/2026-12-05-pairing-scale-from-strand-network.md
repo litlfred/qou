@@ -1,0 +1,41 @@
+# Pairing scale from the strand network (bean `qou-r6r0`, issue #12121)
+
+Probe `computations/probes/pairing_strand_scale/` (preregistration committed first, 5 trials, no others
+scored); witness `pairing-scale.witness.json`. Diagnostic; nothing wired; no Lean class, so nothing here is
+Conditional or Derived.
+
+## Result
+1. **Channel (exact, sympy).** At z_D = q³/(q²+1) the H₂ Markov weights are y₍₁,₁₎ = q²/(q²+1)² (0.2468 at q₀)
+   and y₍₂₎ = 1 − y₍₁,₁₎, both positive. Like nucleons in one orbit are spatially symmetric, T=1 forces the spin
+   singlet (shape (1,1)), which has nonzero weight, whereas the colour-singlet rectangle has weight 0 (PR 12113).
+   So the pair channel exists in the algebra; the colour-singlet cannot be it. Reading, not a theorem.
+2. **Scale trials (ratio to AME Δ₃ at odd centres, 2247 points; bands 17–56 / 57–150 / 151–400).**
+   Target medians 1.051 / 0.943 / 0.721 MeV, slope −0.232.
+
+| trial | formula | ratio, 3 bands | slope | pass |
+|---|---|---|---|---|
+| T1 | ε Ω_F/(2A) | 0.034 / 0.033 / 0.034 | −0.227 | no |
+| T2 | y₍₁,₁₎ ε Ω_F/(2A) | 0.0083 / 0.0082 / 0.0084 | −0.227 | no |
+| T3 | tanh(2 ln q) ε Ω_F/(2A) | 0.0069 / 0.0068 / 0.0070 | −0.227 | no |
+| T4 | ε | 0.43 / 0.48 / 0.62 | 0 | no |
+| T5 | y₍₁,₁₎ ε | 0.11 / 0.12 / 0.15 | 0 | no |
+
+ε = ¼ · (b_pair·w_like) = 0.449 MeV (PR 12115 reading R-a). Prediction P1 held on shape (slope) and fell short
+on size; P2 held (slopes 0, T4 closest at A > 150); P3 held (none passes). Scope-(a) negative for these five.
+3. **What survives.** The seniority-with-contact-dilution shape Ω_F/A matches the data slope (−0.227 vs −0.232)
+   and the needed strength is flat across bands: G_needed ≈ 29.7 · ε/A (29.66 / 30.25 / 29.38). The size is a
+   missing factor ≈ 30 (≈ 7.4 in units of the full like edge ε_L). It is **not derived**; I did not search for a
+   corpus constant equal to 30 (that would be selection against the target). Multipliers reported, not trials:
+   W6 share ½ gives ×2, the qou-h1e0 deficit ×1.29; neither reaches 30. The weight/twist factors y₍₁,₁₎, tanh(2 ln q)
+   make it worse (×0.25, ×0.21), so the singlet projection is not the source of the missing size.
+
+## Caveats
+Δ₃ at odd centres also carries level-spacing content (PR 11846); the light-band (A<17) was not scored. The
+textbook Δ ≈ 12/√A and G ≈ 20–30/A were not verified from text. Ω_F uses the corpus oscillator shells; the 1/V
+overlap for G is an assumption (hard contact), which is where a factor of order 10 could plausibly hide, but that
+is a hypothesis for the next probe (oscillator-orbit overlap ∫|ψ|⁴), not a result.
+
+## Next (not done)
+Compute the δ-contact pair matrix element in the corpus oscillator orbit exactly (replaces the 1/V assumption);
+if it supplies a factor near 30 without choice it is a candidate Reading with a Lean class, otherwise record
+scope-(a) closed.
