@@ -62,6 +62,7 @@ import QOU.Core.ExpCutAdd
 import QOU.Core.ExpLogCut
 import QOU.Core.LogCutAdd
 import QOU.Core.LogCutMulPos
+import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.FHWExponentWindowAlgebra
 import QOU.Core.IntraOrderingInvarianceConfinement
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
@@ -2629,7 +2630,6 @@ import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
 import QOU.Transcendental.MassTheory.MTower.HalfRatioStateReal
 import QOU.Transcendental.MassTheory.MTower.SlotOriginReal
-import QOU.Transcendental.MassTheory.MTower.SplayDefectReal
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
 import QOU.Transcendental.MassTheory.MTower.SuqStatesReal
 import QOU.Transcendental.MassTheory.MTower.SymmetricRunTailReal

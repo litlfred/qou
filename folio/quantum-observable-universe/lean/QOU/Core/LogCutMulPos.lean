@@ -256,4 +256,75 @@ theorem logCut_mulPos3 (X Y W : Cut ℚ) {lo hi : ℚ} (hlo : 0 < lo) :
     have k2 := logCut_le hp0 (e3.trans hb') hr hb₀
     linarith
 
+/-! ## Agreement is an equivalence through located cuts -/
+
+theorem cutAgree_symm {c d : Cut ℚ} (h : CutAgree c d) : CutAgree d c := ⟨h.2, h.1⟩
+
+/-- Agreement passes through a located middle cut. -/
+theorem cutAgree_trans {c m d : Cut ℚ} (h₁ : CutAgree c m) (h₂ : CutAgree m d)
+    (hm : m.Located) : CutAgree c d := by
+  constructor
+  · intro a b ha hb
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨r, s, hr, hs, hrs⟩ := hm ε hε
+    have k1 := h₁.1 a s ha hs
+    have k2 := h₂.1 r b hr hb
+    linarith
+  · intro a b ha hb
+    refine le_of_forall_pos_le_add fun ε hε => ?_
+    obtain ⟨r, s, hr, hs, hrs⟩ := hm ε hε
+    have k1 := h₂.2 a s ha hs
+    have k2 := h₁.2 r b hr hb
+    linarith
+
+/-! ## Sums of two images -/
+
+private theorem add_add_le (f₁ g₁ f₂ g₂ : ℚ → Cut ℚ) {lo hi : ℚ}
+    (hf₁ : Cut.MonoOn f₁ lo hi) (hg₁ : Cut.MonoOn g₁ lo hi) (hf₂ : Cut.MonoOn f₂ lo hi)
+    (hg₂ : Cut.MonoOn g₂ lo hi)
+    (hl₁ : ∀ x, lo ≤ x → x ≤ hi → (f₁ x).Located ∧ (g₁ x).Located)
+    (hl₂ : ∀ x, lo ≤ x → x ≤ hi → (f₂ x).Located ∧ (g₂ x).Located)
+    (hle : ∀ x, lo ≤ x → x ≤ hi → ∀ a b, (Cut.add (f₁ x) (g₁ x)).lower a →
+      (Cut.add (f₂ x) (g₂ x)).upper b → a ≤ b) (Z : Cut ℚ) :
+    ∀ a b, (Cut.add (Cut.applyMono f₁ lo hi hf₁ Z) (Cut.applyMono g₁ lo hi hg₁ Z)).lower a →
+      (Cut.add (Cut.applyMono f₂ lo hi hf₂ Z) (Cut.applyMono g₂ lo hi hg₂ Z)).upper b →
+      a ≤ b := by
+  rintro a b ⟨a₁, a₂, ⟨x₁, hx₁, hlox, l₁, hp₁, hal₁⟩, ⟨y₁, hy₁, hloy, l₂, hp₂, hal₂⟩, ha⟩
+    ⟨b₁, b₂, ⟨x₂, hx₂, hx₂hi, u₁, hu₁, hub₁⟩, ⟨y₂, hy₂, hy₂hi, u₂, hu₂, hub₂⟩, hb⟩
+  set c := max x₁ y₁
+  have hc1 : c ≤ x₂ := max_le (Z.ev _ _ hx₁ hx₂) (Z.ev _ _ hy₁ hx₂)
+  have hc2 : c ≤ y₂ := max_le (Z.ev _ _ hx₁ hy₂) (Z.ev _ _ hy₁ hy₂)
+  have hxc : x₁ ≤ c := le_max_left _ _
+  have hyc : y₁ ≤ c := le_max_right _ _
+  have hlc : lo ≤ c := hlox.trans hxc
+  have hch : c ≤ hi := hc1.trans hx₂hi
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  have hδ : 0 < ε / 4 := by positivity
+  obtain ⟨r₁, s₁, hr₁, hs₁, e₁⟩ := (hl₁ c hlc hch).1 _ hδ
+  obtain ⟨r₂, s₂, hr₂, hs₂, e₂⟩ := (hl₁ c hlc hch).2 _ hδ
+  obtain ⟨r₃, s₃, hr₃, hs₃, e₃⟩ := (hl₂ c hlc hch).1 _ hδ
+  obtain ⟨r₄, s₄, hr₄, hs₄, e₄⟩ := (hl₂ c hlc hch).2 _ hδ
+  have k1 := hf₁ x₁ c hlox hxc hch l₁ s₁ hp₁ hs₁
+  have k2 := hg₁ y₁ c hloy hyc hch l₂ s₂ hp₂ hs₂
+  have k3 := hle c hlc hch (r₁ + r₂) (s₃ + s₄) ⟨r₁, r₂, hr₁, hr₂, le_rfl⟩
+    ⟨s₃, s₄, hs₃, hs₄, le_rfl⟩
+  have k4 := hf₂ c x₂ hlc hc1 hx₂hi r₃ u₁ hr₃ hu₁
+  have k5 := hg₂ c y₂ hlc hc2 hy₂hi r₄ u₂ hr₄ hu₂
+  linarith
+
+/-- **Pointwise agreement of two sums passes to images.** If on `[lo, hi]` the located
+monotone cut maps satisfy `f₁ x + g₁ x ≈ f₂ x + g₂ x`, then at any cut `Z` the sums of their
+images agree. -/
+theorem applyMono_add_add_agree (f₁ g₁ f₂ g₂ : ℚ → Cut ℚ) {lo hi : ℚ}
+    (hf₁ : Cut.MonoOn f₁ lo hi) (hg₁ : Cut.MonoOn g₁ lo hi) (hf₂ : Cut.MonoOn f₂ lo hi)
+    (hg₂ : Cut.MonoOn g₂ lo hi)
+    (hl₁ : ∀ x, lo ≤ x → x ≤ hi → (f₁ x).Located ∧ (g₁ x).Located)
+    (hl₂ : ∀ x, lo ≤ x → x ≤ hi → (f₂ x).Located ∧ (g₂ x).Located)
+    (hagree : ∀ x, lo ≤ x → x ≤ hi → CutAgree (Cut.add (f₁ x) (g₁ x)) (Cut.add (f₂ x) (g₂ x)))
+    (Z : Cut ℚ) :
+    CutAgree (Cut.add (Cut.applyMono f₁ lo hi hf₁ Z) (Cut.applyMono g₁ lo hi hg₁ Z))
+      (Cut.add (Cut.applyMono f₂ lo hi hf₂ Z) (Cut.applyMono g₂ lo hi hg₂ Z)) :=
+  ⟨add_add_le f₁ g₁ f₂ g₂ hf₁ hg₁ hf₂ hg₂ hl₁ hl₂ (fun x h1 h2 => (hagree x h1 h2).1) Z,
+    add_add_le f₂ g₂ f₁ g₁ hf₂ hg₂ hf₁ hg₁ hl₂ hl₁ (fun x h1 h2 => (hagree x h1 h2).2) Z⟩
+
 end QOU.Core.LogCutMulPos
