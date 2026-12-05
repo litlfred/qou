@@ -75,7 +75,7 @@ theorem line_zero (p x : Pt) : line p x 0 = vol p := by
 `QOU.Core.L6a4SegmentLine.segLine Lob π`/`segVol Lob π` by unfolding, so this is the Core
 `ring` identity `segLine_one`, which holds for any function in place of `Lob`. -/
 theorem line_one (p x : Pt) : line p x 1 = vol x :=
-  QOU.Core.L6a4SegmentLine.segLine_one QOU.Archimedean.Lob π p x
+  QOU.Core.L6a4SegmentLine.segLine_one BlochWignerLobachevsky.Lob π p x
 
 /-- Per-tetrahedron sums, for any feasible point. -/
 theorem tet_sum {x : Pt} (h : GA x) (t : Fin 8) :

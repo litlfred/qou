@@ -503,7 +503,7 @@ end QOU.Archimedean.FiveTermProof
 namespace QOU.Archimedean.FiveTermProof
 
 /-- On the upper half plane `blochD` is the corpus's `BlochWigner_lob`. -/
-theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWigner_lob z := by
+theorem blochD_eq_lob {z : ℂ} (hz : 0 < z.im) : blochD z = BlochWignerLobachevsky.BlochWigner_lob z := by
   have hnot : ¬ (z.im = 0 ∧ 1 < z.re) := fun h => (ne_of_gt hz) h.1
   rw [QOU.Knot.KummerRadial.kummer hz]
   simp only [blochD, hnot, if_false, DNZ]
