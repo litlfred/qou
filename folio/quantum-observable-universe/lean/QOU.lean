@@ -295,6 +295,8 @@ import QOU.Transcendental.Realisation.MonomialAlgebraicRealisation
 import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
+import QOU.Core.PolylogTermAlgebra
+import QOU.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
 import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
