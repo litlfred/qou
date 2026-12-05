@@ -32,7 +32,8 @@ commutative ring. With flavour-diagonal mass matrices `M_u = diag(m k · w₊)` 
 * `det_product_nonneg`: over an ordered ring with `w₊ w₋ ≥ 0`, it is `≥ 0`. If it is nonzero it
   is `> 0` (`det_product_pos`). So `arg det M ∈ {0}` whenever the masses do not vanish: the
   mass determinant contributes nothing to `θ̄`, without any fitted input.
-* `det_missing_top`: Table 4 assigns no generation-3 up-type strand. Without it the up block is
+* `det_missing_top`: without a generation-3 up-type strand (derived in
+  `QuarkTopRowFromWeightSymmetry.lean` and restored in Table 4) the up block is
   `2 × 2`, and the product is `(m₀ m₁)² · m₂ · w₊² w₋³`, whose sign is that of `m₂ w₋`. So the
   conclusion above needs a top row of the same shape.
 

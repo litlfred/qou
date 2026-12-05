@@ -24,9 +24,10 @@ export default proposition({
       date: "2026-12-05",
       body:
         "Sorry-free, standard axioms (`QuarkTopRowFromWeightSymmetry.lean`). Owner card " +
-        "2026-12-05: \"Derive the top row\". Table 4 is NOT changed: the owner card of " +
-        "2026-12-03 (\"No, keep top deprecated\") still governs the dictionary; restoring the " +
-        "row needs the owner's own tap. Word masses, mu_u, mu_d open. Strong-CP epic qou-3aii.",
+        "2026-12-05: \"Derive the top row\". Owner card 2026-12-05 \"Restore the top row\" " +
+        "(card cmsg_01CLiYvjTLE97k3bqmy2GDQMYMXEmNbE894YQZnMGiPe92) replaced the 2026-12-03 " +
+        "\"keep top deprecated\": Table 4 now lists the top. Word masses, mu_u, mu_d open. " +
+        "Strong-CP epic qou-3aii.",
     },
   ],
 });

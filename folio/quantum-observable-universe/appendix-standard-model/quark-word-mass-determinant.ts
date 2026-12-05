@@ -23,7 +23,7 @@ export default proposition({
         "separate words; u and d share the generation word and differ by the K = q^{2T3} weight. " +
         "Scope: flavour-diagonal mass matrices of the form word part x weight part (this product " +
         "form is an assumption, not adopted as a mass definition); word masses and mu_u, mu_d open. " +
-        "Needs a generation-3 up-type row, which Table 4 does not assign. " +
+        "Needs a generation-3 up-type row: derived in prop:quark-top-row-from-weight-symmetry and restored in Table 4 (owner card 2026-12-05). " +
         "QuarkBraidChargeObstruction.lean still uses the superseded u = sigma, d = sigma^-1 reading. " +
         "Strong-CP epic qou-3aii.",
     },

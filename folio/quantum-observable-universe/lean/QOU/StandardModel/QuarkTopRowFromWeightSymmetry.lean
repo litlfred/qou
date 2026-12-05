@@ -30,7 +30,7 @@ So the top row is forced by the representation theory of the fibre, not by data.
 open: its word mass `m₂` equals the bottom's only through the shared generation word, and the
 masses themselves (`μ_u`, `μ_d`, the word masses) stay open inputs. No measured value enters.
 
-This file does not change Table 4; restoring the row is a dictionary change for the owner.
+Table 4 restores the row (owner card 2026-12-05, "Restore the top row").
 -/
 
 namespace QOU.StandardModel.QuarkWords
