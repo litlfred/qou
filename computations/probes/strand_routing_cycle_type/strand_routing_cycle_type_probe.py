@@ -119,7 +119,8 @@ CENSUS = [("A2_L<=6", "merge-cap-census-A2-L6.jsonl", 6), ("A3_L<=4", "merge-cap
           ("A3_L5_m4_c1", "merge-cap-A3-L5-m4-c1.jsonl", 9), ("A4_L5_m4_c1", "merge-cap-A4-L5-m4-c1.jsonl", 12),
           ("A4_L5_m6_c2", "merge-cap-A4-L5-m6-c2.jsonl", 12), ("A4_L5_m8_c2", "merge-cap-A4-L5-m8-c2.jsonl", 12),
           ("A4_L6_m8_c2", "merge-cap-A4-L6-m8-c2.jsonl", 12),
-          ("A4_L7_m8_c1", "merge-cap-A4-L7-m8-c1.jsonl", 12), ("A4_L7_m8_c2", "merge-cap-A4-L7-m8-c2.jsonl", 12)]
+          ("A4_L7_m8_c1", "merge-cap-A4-L7-m8-c1.jsonl", 12), ("A4_L7_m8_c2", "merge-cap-A4-L7-m8-c2.jsonl", 12),
+          ("A5_L5_m8_c2", "merge-cap-A5-L5-m8-c2.jsonl", 15), ("A5_L5_m8_c3", "merge-cap-A5-L5-m8-c3.jsonl", 15)]
 census = {}
 for name, fn, n in CENSUS:
     c = collections.Counter()

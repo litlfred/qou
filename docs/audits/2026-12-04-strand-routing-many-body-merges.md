@@ -150,14 +150,20 @@ eight-merge bond word of length 6 bonding all three junctions was enumerated wit
 component, 322 with two), every one of cycle type (5,4,2), and **all 394 fail reading 3 at q0**
 (`merge-cap-A4-L7-m8-c1.jsonl`, `-c2.jsonl`). Ten merges: no classically admissible word at all,
 as the proved classical bound n − ⌈log₂(n+1)⌉ = 12 − 4 = 8 (#9590) requires. So at A = 4 the
-only count above the pair bound is 8, and through length 7 no word reaches it at q0. A = 5
-(pair bound 7, classical bound 11) is running.
+only count above the pair bound is 8, and through length 7 no word reaches it at q0. 
+
+**A = 5, length ≤ 5 (run 2026-12-04).** Pair bound ⌊15/2⌋ = 7, classical bound 15 − 4 = 11.
+Length 4 has no classically admissible eight-merge word. Length 5: 32 commutation classes with
+eight merges (16 with two support components, cycle type (5,4,2); 16 with three, cycle type
+(4,3,3,2)), and **all 32 fail reading 3 at q0** (`merge-cap-A5-L5-m8-c2.jsonl`, `-c3.jsonl`).
+Ten merges have no classically admissible word at length 5. So at A = 5 through length 5,
+nothing passes above the pair bound.
 
 Scope (a): bounded word lengths, A ≤ 4. Whether longer words or larger A pass above ⌊3A/2⌋
 is the question that decides whether the bulk reaches the W6 budget.
 
 ## Next derivation step
 
-Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5,
-or at A = 4 with length ≥ 8 (lengths 6 and 7 done: none). Such a word is necessarily a long-cycle routing (item 2).
+Find whether any bond word passes reading 3 at q0 above the pair bound ⌊3A/2⌋ at A = 5 with
+length ≥ 6, or at A = 4 with length ≥ 8 (A = 4 lengths 6, 7 and A = 5 length ≤ 5 done: none). Such a word is necessarily a long-cycle routing (item 2).
 If none exists, the bulk cannot reach the W6 budget through classical merges.
