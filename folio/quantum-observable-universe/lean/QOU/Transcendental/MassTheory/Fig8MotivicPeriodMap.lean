@@ -1,4 +1,5 @@
 import QOU.Core.WeightTwoMotivicLayer
+import QOU.Core.Fig8Li2Zeta6Motivic
 import QOU.Transcendental.MassTheory.Fig8SmallStatements
 
 /-!
@@ -62,30 +63,11 @@ theorem kernel_of_not_conjecture (h : ¬ Fig8PeriodConjecture) :
 `Im Li₂(e^{iθ}) = Cl₂(θ)`, `Vol(4₁) = 2·Cl₂(π/3)`; proved as a series in `Li2ZetaSixSeries.hasSum_li2_zeta6`). Its two real
 components are the periods of two elements of weight two, one in each sector. -/
 
-/-- The Chern–Simons (area) sector of weight two: pure `L²`, no new primitive. -/
-theorem D₂_li2m_eq_zero_iff (c r : ℚ) : D₂ (li2m c r) = 0 ↔ c = 0 := by
-  rw [D₂_li2m]
-  constructor
-  · intro h; exact (MvPolynomial.C_eq_zero).mp h
-  · rintro rfl; simp
-
-/-- Motivic real part of `Li₂(ζ₆)`: `(1/36)·L²`. -/
-noncomputable def li2Zeta6Re : MotAlg := li2m 0 (1 / 36)
-
-/-- Motivic imaginary part of `Li₂(ζ₆)`: `(1/2)·f₂`. -/
-noncomputable def li2Zeta6Im : MotAlg := li2m (1 / 2) 0
-
 theorem per_li2Zeta6Re : per li2Zeta6Re = Real.pi ^ 2 / 36 := by
   rw [li2Zeta6Re, per_li2m]; push_cast; ring
 
 theorem per_li2Zeta6Im : per li2Zeta6Im = QOU.Knot.FigureEightVolume.VOL_4_1 / 2 := by
   rw [li2Zeta6Im, per_li2m]; push_cast; ring
-
-/-- The real part sits in the area/CS sector (`D₂ = 0`). -/
-theorem D₂_li2Zeta6Re : D₂ li2Zeta6Re = 0 := (D₂_li2m_eq_zero_iff 0 _).2 rfl
-
-/-- The imaginary part carries the new primitive (`D₂ = 1/2`). -/
-theorem D₂_li2Zeta6Im : D₂ li2Zeta6Im = MvPolynomial.C (1 / 2 : ℚ) := D₂_li2m _ _
 
 /-- **Under the conjecture, a period in `ℚ·π²` is pure area/CS.** If `per ξ = r·π²` then
 `D₂ ξ = 0`: no volume enters. (A Chern–Simons-type number, defined mod `π²`, therefore carries

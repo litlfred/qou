@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ZetaValues
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Core.BernoulliTwoEvalOneSixth
 
 /-!
 # `Li₂(ζ₆) = π²/36 + i·Vol(4₁)/2`, as a series
@@ -22,13 +23,6 @@ Archimedean step: T2 hasSum_li2_zeta6
 namespace QOU.Archimedean.Fig8Motive
 
 open Real Complex
-
-theorem bernoulli_two_eval_one_sixth :
-    (Polynomial.map (algebraMap ℚ ℝ) (Polynomial.bernoulli 2)).eval (1 / 6 : ℝ) = 1 / 36 := by
-  rw [Polynomial.eval_map, Polynomial.bernoulli, Polynomial.eval₂_finset_sum]
-  simp [Finset.sum_range_succ, Polynomial.eval₂_monomial, bernoulli, bernoulli'_one,
-    bernoulli'_two, bernoulli'_zero]
-  norm_num
 
 /-- **Real part.** `Σ_{n≥1} cos(nπ/3)/n² = π²/36`. -/
 theorem hasSum_cos_pi_div_three :
@@ -57,11 +51,11 @@ theorem hasSum_sin_pi_div_three :
     ext k; simp only [hg]; push_cast; ring
   have hsum : Summable (fun k : ℕ => g (k + 1)) :=
     (summable_nat_add_iff 1).mpr (summable_sin_div_sq (π / 3))
-  have h1 : HasSum (fun k : ℕ => g (k + 1)) (QOU.Archimedean.Cl_2 (π / 3)) := by
-    unfold QOU.Archimedean.Cl_2
+  have h1 : HasSum (fun k : ℕ => g (k + 1)) (ClausenFunctionMathlibFiller.Cl_2 (π / 3)) := by
+    unfold ClausenFunctionMathlibFiller.Cl_2
     rw [← hshift]
     exact hsum.hasSum
-  have hv : QOU.Knot.FigureEightVolume.VOL_4_1 / 2 = QOU.Archimedean.Cl_2 (π / 3) := by
+  have hv : QOU.Knot.FigureEightVolume.VOL_4_1 / 2 = ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
     rw [QOU.Knot.FigureEightVolume.VOL_4_1]; ring
   rw [hv]
   have h0 : ∑ i ∈ Finset.range 1, g i = 0 := by simp [hg]

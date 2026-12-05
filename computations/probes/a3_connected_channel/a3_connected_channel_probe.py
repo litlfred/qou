@@ -17,6 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "computations"), str(ROOT / "qou-mass/src/qou_mass/_internal")]
@@ -119,7 +120,8 @@ def qint(x):
 
 def main() -> int:
     import mpmath as mm
-    mm.mp.dps = 50
+    from qou_substrate.precision import set_compute_dps
+    set_compute_dps(50)
     from q_parameter import Q_MP
     from experimental_constants import M_E_MEV
     from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION as BD, AME_B_TRITIUM_MEV_VALIDATION as BT,
@@ -147,13 +149,13 @@ def main() -> int:
                                    "primary_pct": mm.nstr((Ep * Cv - B) / B * 100, 6),
                                    "arm_b_pct": mm.nstr((Ep * Cev - B) / B * 100, 6)}
         out[A] = row
-        print(A, json.dumps(row, indent=1, ensure_ascii=False))
+        print(A, json.dumps(row, indent=1, ensure_ascii=False, default=_mpf_json_default))
     w = {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
          "computation": "a3-connected-channel", "audit_only": True, "free_parameters": 0,
          "reads_measured_values": "comparison column only", "q0Anchor": "proton", "convention": "D",
          "result": out}
     Path(__file__).with_name("a3_connected_channel_probe.witness.json").write_text(
-        json.dumps(w, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(w, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
     return 0
 
 

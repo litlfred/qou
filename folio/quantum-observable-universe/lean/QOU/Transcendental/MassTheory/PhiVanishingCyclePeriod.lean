@@ -2,6 +2,7 @@ import QOU.Transcendental.FormalGroups.GmPeriod
 import QOU.Transcendental.MassTheory.GaussMassPolarSplit
 import QOU.MassTheory.PerLoopMeasureBettiRoute
 import QOU.MassTheory.EmPerLoopMeasureConditional
+import QOU.Core.PhiShareIffCount
 
 /-!
 # Φ on the period side: both measures carry the same `G_m` period
@@ -124,16 +125,6 @@ theorem bettiMeasure_eq_inv_vanishingPeriod :
   rw [bettiMeasure_eq, Ring.inverse_eq_inv, ← one_div, norm_vanishingPeriodSum,
     QOU.Archimedean.firstBettiP]
   push_cast; ring_nf
-
-/-- Algebraic core: for a nonzero period `P`, `2/(g P) = t/(P R)` iff `g = 2R/t`. -/
-theorem share_iff_count (P g t R : ℝ) (hP : P ≠ 0) (hg : g ≠ 0) (ht : t ≠ 0) (hR : R ≠ 0) :
-    2 * (1 / (P * g)) = t / (P * R) ↔ g = 2 * (R / t) := by
-  constructor
-  · intro h
-    field_simp at h ⊢
-    linarith
-  · intro h
-    rw [h]; field_simp
 
 /-- **Φ equation ↔ cycle count.** With `μ₁ = 1/‖Σ vanishing periods‖` and `a₀` the Gaussian
 leading coefficient, the Φ equation holds iff `g = channelCount · radialMass t / t`.

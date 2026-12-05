@@ -1,3 +1,4 @@
+import QOU.Core.InvSqTelescope
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -38,14 +39,6 @@ theorem convergesTo_of_inv_rate {a : ℕ → ℝ} {L C : ℝ}
   have hNn : (N : ℝ) ≤ n := by exact_mod_cast hn
   rw [div_lt_iff₀ hn1]
   rw [div_lt_iff₀ hε] at hN
-  nlinarith
-
-/-- `1/(k+1)² ≤ 2/(k+1) − 2/(k+2)`: the telescoping majorant. -/
-theorem inv_sq_le_telescope (k : ℝ) (hk : 0 ≤ k) :
-    1 / (k + 1) ^ 2 ≤ 2 / (k + 1) - 2 / (k + 2) := by
-  have h1 : 0 < k + 1 := by linarith
-  have h2 : 0 < k + 2 := by linarith
-  rw [div_sub_div _ _ h1.ne' h2.ne', div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith
 
 /-- The telescoping majorant sums to `2/(n+1)` from index `n` on. -/

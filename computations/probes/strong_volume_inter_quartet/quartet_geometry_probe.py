@@ -1,11 +1,14 @@
 """Geometry only (no AME): contact counts of production FCC clusters split by Wigner-quartet
 tiling. Beans qou-h1e0, qou-brng; issue #11836. Diagnostic; nothing is wired. mpmath."""
 import sys, os, json
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering
-mp.mp.dps = 30
+set_compute_dps(30)
 AMAX = 300
 order = build_fcc_shell_ordering(AMAX)
 OFFS = [(a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
@@ -48,5 +51,5 @@ res["first_quartet_is_tile_000"] = sorted(order[:4]) == sorted([(0, 0, 0), (1, 1
 res["bulk_note"] = "bulk: 12 contacts = 3 intra + 9 inter per nucleon; capped edges 3/deg give 3/2 bonds = intra bonds per nucleon"
 out = {"probe": "strong_volume_inter_quartet/geometry", "beans": ["qou-h1e0", "qou-brng"], "issue": 11836,
        "result": res, "rows": [{"A": r["A"], "E": r["E"], "intra_000": r["intra"]["000"]} for r in rows]}
-json.dump(out, open(os.path.join(HERE, "quartet-geometry.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "independent", 'geometry of the quartet cells; reads no q0 anchor'), open(os.path.join(HERE, "quartet-geometry.witness.json"), "w"), indent=1, default=_mpf_json_default)
 for k, v in res.items(): print(k, v)

@@ -16,10 +16,14 @@ The α comparison at the end uses CODATA only as a comparison, never as an input
 Usage:  python3 jet_cut_table.py [q]      (default: the proton pin q₀)
 """
 import sys
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[2]))
+from exact_algebraic import schwinger_branch  # certified cut of the perturbative branch (qou-sdx8)
 from fractions import Fraction
-from mpmath import mp, mpf, zeta, polylog, log, pi, bernoulli, factorial, findroot
+from mpmath import mp, mpf, zeta, polylog, log, pi, bernoulli, factorial
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 60
+set_compute_dps(60)
 Q0 = "1.109978582751380807591669"   # proton pin (Carl, Nov 28); see q_parameter.py
 q = mpf(sys.argv[1]) if len(sys.argv) > 1 else mpf(Q0)
 
@@ -67,8 +71,11 @@ h2 = (q - 1 / q) ** 2
 
 
 def inv_alpha(c2):
-    f = lambda a: 1 / a - (T + Z + a * H * (1 - h2 * a) + c2 * a ** 2)
-    return 1 / findroot(f, 1 / mpf(137))
+    # f(a) = 1/a - (T + Z + a*H*(1 - h2*a) + c2*a^2) = 0 is the cubic
+    #   (H*h2 - c2) a^3 - H a^2 - (T + Z) a + 1 = 0, i.e. schwinger_branch's cubic with
+    #   T -> T + Z and c*H = H*h2 - c2. The branch continuing a = 1/(T+Z) is the one the
+    #   former findroot(f, 1/137) converged to.
+    return 1 / schwinger_branch(T + Z, H, h2 - c2 / H)
 
 
 A_true = inv_alpha(s2 * D_true / (64 * pi ** 2))

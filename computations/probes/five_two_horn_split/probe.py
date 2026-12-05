@@ -2,7 +2,8 @@
 Checks (a) polar form of (ζ;ζ)_n, (b) the phase/amplitude split, (c) the
 unconditional bound |O_N| ≤ N⁴ / s_N³, s_N = ∏_{j≤N/6} 2 sin(jπ/N)."""
 import mpmath as mp
-mp.mp.dps = 120
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(120)
 def run(N):
     z = mp.exp(2j*mp.pi/N)
     P=[mp.mpc(1)]; S=[mp.mpf(1)]
@@ -25,4 +26,4 @@ def run(N):
 for N in [7,12,24,48,96,160]:
     e,d,a,b=run(N)
     print(N, mp.nstr(e,3), mp.nstr(d,3), mp.nstr(mp.log(a)/N,6), mp.nstr(mp.log(b)/N,6), mp.nstr(b/a,4))
-print("Vol(5_2)/2pi", 2.82812208833/(2*mp.pi), " 3Λ(π/6)/π", 3*mp.clsin(2,mp.pi/3)/2/mp.pi)
+print("Vol(5_2)/2pi", mp.mpf(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'm-tau-knot-prediction.witness.json'))['knot_volume_table']['5_2'])/(2*mp.pi), " 3Λ(π/6)/π", 3*mp.clsin(2,mp.pi/3)/2/mp.pi)

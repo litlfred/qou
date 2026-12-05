@@ -13,8 +13,9 @@ import json
 from pathlib import Path
 import sys
 from mpmath import mp, mpf
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.dps = 50
+set_compute_dps(50)
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "qou-substrate" / "python"))
@@ -105,7 +106,7 @@ def main():
         w.add_data(b, {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in row.items()})
     for k, v in checks.items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md")
-    w.save()
+    w.save({"q0Anchor": "independent", "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"})
 
 
 if __name__ == "__main__":

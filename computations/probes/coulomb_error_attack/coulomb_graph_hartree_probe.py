@@ -16,6 +16,8 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -27,6 +29,7 @@ for _rel in ("tools/qou-substrate/python", "schemas/witness-schema/python", "com
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
 import coulomb_energy as ce  # noqa: E402
@@ -37,7 +40,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
 
 DPS = 30
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 wf.WORK_DPS = DPS
 Q0 = mpf(Q_50_DIGIT_STR)
 CHECKS: list = []
@@ -76,7 +79,7 @@ _ps_path = COMP / "probes" / "coulomb_pshell_shape" / "coulomb_pshell_shape_prob
 ps_ns: dict = {"__file__": str(_ps_path), "__name__": "coulomb_pshell_shape_probe"}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(_ps_path.read_text().replace("sys.exit(0 if ok else 1)", "pass"), str(_ps_path), "exec"), ps_ns)
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 fp = ps_ns["results"]["primary n_p = 0"]
 
 
@@ -172,12 +175,12 @@ for r in cfree:
 print("median c-free |rho/rho_cmp-1|", {k: s(v, 4) for k, v in med.items()}, " H2a", h2a, " H2b", h2b)
 for n, ok in CHECKS:
     print(("PASS " if ok else "FAIL ") + n)
-(HERE / "coulomb-graph-hartree.witness.json").write_text(json.dumps({
+(HERE / "coulomb-graph-hartree.witness.json").write_text(json.dumps(q0_stamped({
     "schema": "qou-probe-witness", "producer": "coulomb_graph_hartree_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
              "H2a_flat_within_12pct_held": h2a, "H2b_3H_within_20pct_held": h2b,
              "H2c": "d not derived; d = q0^2 lambda_bar_pi is #11007's Conditional row (post hoc per #10932)",
              "hartree_sum_D3_units": {A: s(v) for A, v in hartree.items()},
-             "checks": [{"name": n, "pass": ok} for n, ok in CHECKS]}}, indent=1, ensure_ascii=False) + "\n")
+             "checks": [{"name": n, "pass": ok} for n, ok in CHECKS]}}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if all(ok for _, ok in CHECKS) else 1)

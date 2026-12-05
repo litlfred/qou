@@ -2,11 +2,14 @@
 Residual R = B_AME + E_C - B_strong (production strong part, corpus Coulomb) against
 inter-quartet contacts. AME2020 is the comparison boundary; nothing is wired. mpmath."""
 import sys, os, json
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(COMPD, "probes", "strong_deficit_port_cap"))
 import strong_deficit_port_cap_probe as S
 mp, TB = S.mp, S.TB
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(40)
 from coulomb_energy import coulomb_energy_mev
 from q_parameter import q_at
 from codata_constants import M_E_MEV
@@ -69,6 +72,6 @@ res = {
  "signed_after_by_band": {f"{lo}-{hi}": mp.nstr(err_band(wX, lo, hi), 5) for lo, hi in [(17, 56), (57, 150), (151, 300)]},
  "note": "w_x is measured against AME (comparison boundary), not derived. Not wired.",
 }
-json.dump({"probe": "strong_volume_inter_quartet/score", "beans": ["qou-h1e0", "qou-brng"], "issue": 11836,
-           "preregistration_commit": "f9c5eeb8c", "result": res}, open(os.path.join(HERE, "inter-quartet-score.witness.json"), "w"), indent=1)
+json.dump(q0_stamped({"probe": "strong_volume_inter_quartet/score", "beans": ["qou-h1e0", "qou-brng"], "issue": 11836,
+           "preregistration_commit": "f9c5eeb8c", "result": res}, "proton"), open(os.path.join(HERE, "inter-quartet-score.witness.json"), "w"), indent=1, default=_mpf_json_default)
 for k, v in res.items(): print(k, v)

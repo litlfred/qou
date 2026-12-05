@@ -2,7 +2,8 @@
 # log J_N - N*Vol/2pi - (3/2)log N  in  [zeta_N - e_N + log(1-U), zeta_N + e_N + log(1+U)],
 # U = cutU(N, W), W chosen (here) to minimise U subject to 12(W+1) <= N.
 from mpmath import mp, mpf, sin, cos, log, pi, clsin, sqrt, exp
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 VOL = 2*clsin(2, pi/3)
 def logJ(N):
     s = mpf(0); g = mpf(1)

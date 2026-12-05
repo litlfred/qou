@@ -25,6 +25,8 @@ import json
 import sys
 from itertools import combinations
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
@@ -38,15 +40,16 @@ for _rel in ("tools/qou-substrate/python", "schemas/witness-schema/python",
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
 DPS = 50
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 
 import coulomb_energy as ce  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 Q0 = mpf(Q_50_DIGIT_STR)
 CHECKS: list[tuple[str, bool]] = []
 
@@ -116,7 +119,7 @@ print(f"E1  dEC main {s(dEC_main,8)}  cmp {s(CDE_3,8)}  ratio {s(ratio,6)}  "
       f"alpha*m_pi {s(alpha_mpi,8)}  r_eff(c=1) {s(r_eff,6)} fm  needed {s(alpha_hc/CDE_3,6)} fm")
 
 # ── E2 Cartan identity and quantum charge candidates ─────────────────────────
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 W = mp.matrix([[mpf("0.3"), mpf("1.7"), mpf("-0.4")], [mpf("1.7"), mpf("2.1"), mpf("0.9")],
                [mpf("-0.4"), mpf("0.9"), mpf("0.5")]])
 mu = mp.matrix([mpf(1) / 2, mpf(-1) / 2, mpf(1) / 2])
@@ -124,11 +127,11 @@ one = mp.matrix([1, 1, 1])
 sh = mpf(1) / 2
 
 
-def quad(v, M):
+def qform(v, M):
     return (v.T * M * v)[0]
 
 
-lhs = quad(sh * one + mu, W) - quad(sh * one - mu, W)
+lhs = qform(sh * one + mu, W) - qform(sh * one - mu, W)
 rhs = 4 * sh * (one.T * W * mu)[0]
 check("E2 identity E(s1+mu)-E(s1-mu) = 4 s 1^T W mu (random symmetric W)", abs(lhs - rhs) < mpf(10) ** -40)
 # with W 1 = 0 the split vanishes
@@ -137,7 +140,7 @@ Wn = (Wn + Wn.T) / 2
 Wn = Wn - mp.matrix([[sum(Wn[i, k] for k in range(3)) / 3 for _ in range(3)] for i in range(3)])
 Lk3 = mp.matrix([[2, -1, -1], [-1, 2, -1], [-1, -1, 2]])
 check("E2 kernel with W1=0 (graph Laplacian K3) gives zero mirror split",
-      abs(quad(sh * one + mu, Lk3) - quad(sh * one - mu, Lk3)) < mpf(10) ** -40)
+      abs(qform(sh * one + mu, Lk3) - qform(sh * one - mu, Lk3)) < mpf(10) ** -40)
 # quantum charge candidates, factor relative to classical at A = 3 (one pp pair)
 cands = {
     "C1_classical": mpf(1),
@@ -178,7 +181,7 @@ def pinv_connected(L):
 
 
 def total_E(qv, G):
-    return quad(qv, G) / 2
+    return qform(qv, G) / 2
 
 
 def pair_E(qv, G):
@@ -239,7 +242,7 @@ print("    K14", e3["K14_total_Lplus"])
 with contextlib.redirect_stdout(io.StringIO()):
     import watson_cserti_fcc_greens_coulomb_probe as wf  # noqa: E402
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
-mp.mp.dps = 40
+set_compute_dps(40)
 wf.WORK_DPS = 40
 ev = wf.WatsonFccGreensEvaluator(n_theta=60, n_rho=120, max_coord=16)
 I000, I110 = ev.I_fcc(0, 0, 0), ev.I_fcc(1, 1, 0)
@@ -289,7 +292,7 @@ _ps_src = _ps_path.read_text().replace("sys.exit(0 if ok else 1)", "pass")  # ru
 ps_ns: dict = {"__file__": str(_ps_path), "__name__": "coulomb_pshell_shape_probe"}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(_ps_src, str(_ps_path), "exec"), ps_ns)
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 f6 = ps_ns["results"]["primary n_p = 0"][6]
 f7 = ps_ns["results"]["primary n_p = 0"][7]
 rho["pshell_wired_test_only"] = ((42 * f7 - 30 * f6) / g14) / (2 * f_s / geo3)
@@ -306,7 +309,7 @@ out["E5"] = {"rho": {k: s(v) for k, v in rho.items()}, "rho_cmp": s(RHO_CMP),
 print("E5  rho", {k: s(v, 6) for k, v in rho.items()}, " cmp", s(RHO_CMP, 6))
 
 # ── E7 c-free ratio on every mirror pair (addendum, preregistered) ─────────
-mp.mp.dps = 40
+set_compute_dps(40)
 fp = ps_ns["results"]["primary n_p = 0"]
 
 
@@ -362,7 +365,7 @@ for r in e7:
 # Graph only: A-site FCC cluster (#10871 shell ordering), unit conductance on nearest-neighbour
 # bonds, the 12 - deg missing neighbours of each site grounded. L_D = 12 I - Adj. Its ground
 # amplitude has constant quantum pressure Q = lambda_0 (Bohm balance, #10906 qp_eq_of_stationary).
-mp.mp.dps = 30
+set_compute_dps(30)
 NN = set(wf.FCC_NN_12)
 
 
@@ -461,7 +464,7 @@ for r in e8rows:
     print("   ", r)
 
 # ── E6 cell radius candidates ────────────────────────────────────────────────
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 wit = json.loads((COMP / "probes" / "watson-cserti-fcc-greens-coulomb-probe.witness.json").read_text())
 
 
@@ -489,7 +492,7 @@ out["E6"] = {"c_needed_cmp": s(ratio), "candidates_c": {k: s(v) for k, v in c_ca
 print("E6  c candidates", {k: s(v, 6) for k, v in c_cands.items()}, " needed", s(ratio, 6))
 
 # ── E9 spacing d and placement (addendum, preregistered) ─────────────────────
-mp.mp.dps = 40
+set_compute_dps(40)
 
 
 def unif_split(A, zlo, zhi, fn):
@@ -535,7 +538,7 @@ for r in e9rows:
     print("   ", r)
 
 # ── E10 pressure radius with #11007's shape and c = q0^2 (addendum, preregistered) ──
-mp.mp.dps = 30
+set_compute_dps(30)
 RQ[1] = 1 / mp.sqrt(mpf(12))
 c_q0 = Q0 ** 2
 
@@ -588,6 +591,6 @@ for name, ok in CHECKS:
 print(f"{npass}/{len(CHECKS)} checks")
 out["checks"] = [{"name": n, "pass": ok} for n, ok in CHECKS]
 (HERE / "coulomb-error-attack.witness.json").write_text(json.dumps(
-    {"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
-     "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, indent=1, ensure_ascii=False) + "\n")
+    q0_stamped({"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
+     "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if npass == len(CHECKS) else 1)

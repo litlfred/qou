@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.ZetaValues
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Core.BernoulliFunLowDegree
 
 /-!
 # Clausen and Glaisher–Clausen values from the Bernoulli Fourier series
@@ -24,9 +25,9 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
 ## Reconciliation with the corpus
 
 * `clausenTwo` here is indexed from `n = 0` (the `n = 0` term is `sin 0/0 = 0`);
-  `clausenTwo_eq_Cl_2` identifies it with `QOU.Archimedean.Cl_2`
+  `clausenTwo_eq_Cl_2` identifies it with `ClausenFunctionMathlibFiller.Cl_2`
   (`ClausenFunctionMathlibFiller.lean`, indexed from `k + 1`). So
-  `QOU.Archimedean.Catalan_constant` is the series of `Cl_2_pi_div_two_eq_catalan_series`.
+  `ClausenFunctionMathlibFiller.Catalan_constant` is the series of `Cl_2_pi_div_two_eq_catalan_series`.
 * `QOU.Infra.Clausen.jonquiereWrongParity n K B = −(2π)^n/n! · B`
   (`ClausenSeries.lean`) is the *shape* of the right-hand sides here: at
   `θ = 2π/K` the even value is `(−1)^k/2 · jonquiereWrongParity (2k) K (B_{2k}(1/K))`
@@ -36,7 +37,7 @@ zeros at `0` and `π`, and `Cl₂(π/2) = Σ_{m≥0} (−1)^m/(2m+1)²` (Catalan
   `sin_series_eq_jonquiere_shape` state the identity with that expression written out.
 -/
 
-namespace QOU.Transcendental.Polylog.Clausen
+namespace Polylog.Clausen
 
 open Real Set
 open scoped Nat
@@ -119,27 +120,6 @@ theorem im_polylog_odd_exp {k : ℕ} (hk : k ≠ 0) {θ : ℝ} (hθ : θ ∈ Icc
   exact (hasSum_sin_div_pow_odd hk hθ).tsum_eq
 
 /-! ### `k = 1` explicitly -/
-
-/-- The second Bernoulli polynomial: `B₂(x) = x² − x + 1/6`. -/
-theorem bernoulliFun_two (x : ℝ) : bernoulliFun 2 x = x ^ 2 - x + 1 / 6 := by
-  simp_rw [bernoulliFun, Polynomial.bernoulli, Polynomial.map_sum, Polynomial.map_monomial,
-    Finset.sum_range_succ, Polynomial.eval_add, Polynomial.eval_monomial]
-  rw [Finset.sum_range_zero, Polynomial.eval_zero, zero_add, bernoulli_one,
-    bernoulli_eq_bernoulli'_of_ne_one zero_ne_one, bernoulli'_zero,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 2 ≠ 1), bernoulli'_two]
-  norm_num
-  ring
-
-/-- The third Bernoulli polynomial: `B₃(x) = x³ − (3/2)x² + (1/2)x`. -/
-theorem bernoulliFun_three (x : ℝ) : bernoulliFun 3 x = x ^ 3 - 3 / 2 * x ^ 2 + 1 / 2 * x := by
-  simp_rw [bernoulliFun, Polynomial.bernoulli, Polynomial.map_sum, Polynomial.map_monomial,
-    Finset.sum_range_succ, Polynomial.eval_add, Polynomial.eval_monomial]
-  rw [Finset.sum_range_zero, Polynomial.eval_zero, zero_add, bernoulli_one,
-    bernoulli_eq_bernoulli'_of_ne_one zero_ne_one, bernoulli'_zero,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 2 ≠ 1), bernoulli'_two,
-    bernoulli_eq_bernoulli'_of_ne_one (by decide : 3 ≠ 1), bernoulli'_three]
-  norm_num
-  ring
 
 /-- **`Re Li₂(e^{iθ})`.** For `0 ≤ θ ≤ 2π`,
 `Σ_{n≥1} cos(nθ)/n² = π²/6 − πθ/2 + θ²/4`. -/
@@ -225,10 +205,10 @@ theorem hasSum_clausenTwo (θ : ℝ) :
     HasSum (fun n : ℕ => Real.sin (n * θ) / (n : ℝ) ^ 2) (clausenTwo θ) :=
   (summable_clausenTwo θ).hasSum
 
-/-- **Reconciliation:** `clausenTwo` is the corpus's `QOU.Archimedean.Cl_2`
+/-- **Reconciliation:** `clausenTwo` is the corpus's `ClausenFunctionMathlibFiller.Cl_2`
 (`Σ_{k≥0} sin((k+1)θ)/(k+1)²`). -/
-theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = QOU.Archimedean.Cl_2 θ := by
-  unfold clausenTwo QOU.Archimedean.Cl_2
+theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = ClausenFunctionMathlibFiller.Cl_2 θ := by
+  unfold clausenTwo ClausenFunctionMathlibFiller.Cl_2
   rw [(summable_clausenTwo θ).tsum_eq_zero_add]
   simp
 
@@ -238,7 +218,7 @@ theorem clausenTwo_eq_Cl_2 (θ : ℝ) : clausenTwo θ = QOU.Archimedean.Cl_2 θ 
 
 /-- `Cl₂(π) = 0`. -/
 @[simp] theorem clausenTwo_pi : clausenTwo π = 0 := by
-  rw [clausenTwo_eq_Cl_2, QOU.Archimedean.Cl_2_pi]
+  rw [clausenTwo_eq_Cl_2, ClausenFunctionMathlibFiller.Cl_2_pi]
 
 /-- `Cl₂` is odd: `Cl₂(−θ) = −Cl₂(θ)`. -/
 theorem clausenTwo_neg (θ : ℝ) : clausenTwo (-θ) = -clausenTwo θ := by
@@ -306,11 +286,11 @@ theorem clausenTwo_pi_div_two :
   rw [zero_add] at h2
   exact (hasSum_clausenTwo (π / 2)).unique h2
 
-/-- **Corpus Catalan carrier.** The corpus's `QOU.Archimedean.Catalan_constant`
+/-- **Corpus Catalan carrier.** The corpus's `ClausenFunctionMathlibFiller.Catalan_constant`
 (`= Cl_2(π/2)`) is the Catalan series `Σ_{m≥0} (−1)^m/(2m+1)²`. -/
 theorem Cl_2_pi_div_two_eq_catalan_series :
-    QOU.Archimedean.Catalan_constant = ∑' m : ℕ, (-1 : ℝ) ^ m / (2 * m + 1 : ℝ) ^ 2 := by
-  rw [QOU.Archimedean.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
+    ClausenFunctionMathlibFiller.Catalan_constant = ∑' m : ℕ, (-1 : ℝ) ^ m / (2 * m + 1 : ℝ) ^ 2 := by
+  rw [ClausenFunctionMathlibFiller.catalan_constant_eq_cl_2_pi_over_2, ← clausenTwo_eq_Cl_2,
     clausenTwo_pi_div_two]
 
-end QOU.Transcendental.Polylog.Clausen
+end Polylog.Clausen

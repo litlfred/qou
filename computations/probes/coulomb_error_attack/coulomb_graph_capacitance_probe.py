@@ -19,6 +19,8 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -30,6 +32,7 @@ for _rel in ("tools/qou-substrate/python", "schemas/witness-schema/python", "com
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
 import coulomb_energy as ce  # noqa: E402
@@ -40,7 +43,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
 
 DPS = 30
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 wf.WORK_DPS = DPS
 Q0 = mpf(Q_50_DIGIT_STR)
 CHECKS: list = []
@@ -79,7 +82,7 @@ _ps_path = COMP / "probes" / "coulomb_pshell_shape" / "coulomb_pshell_shape_prob
 ps_ns: dict = {"__file__": str(_ps_path), "__name__": "coulomb_pshell_shape_probe"}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(_ps_path.read_text().replace("sys.exit(0 if ok else 1)", "pass"), str(_ps_path), "exec"), ps_ns)
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 fp = ps_ns["results"]["primary n_p = 0"]
 
 
@@ -105,17 +108,67 @@ def kern(v):
 
 
 
-def modes(A):
+def _adjacency(A):
+    """Integer grounded-cluster Laplacian L_D (diagonal 12, -1 on FCC nearest neighbours), as nested ints."""
     st = sites[:A]
+    return [[12 if i == j else (-1 if tuple(st[i][k] - st[j][k] for k in range(3)) in NN else 0)
+             for j in range(A)] for i in range(A)]
+
+
+_MODES: dict = {}
+
+
+def modes(A):
+    """Eigenpairs of L_D(A); one eigendecomposition per A, reused across Z and exchange settings."""
+    if A in _MODES:
+        return _MODES[A]
+    Li = _adjacency(A)
     L = mp.matrix(A, A)
     for i in range(A):
-        L[i, i] = 12
         for j in range(A):
-            if i != j and tuple(st[i][k] - st[j][k] for k in range(3)) in NN:
-                L[i, j] = -1
+            L[i, j] = Li[i][j]
     E, V = mp.eigsy(L)
     order = sorted(range(A), key=lambda i: E[i])
-    return [E[i] for i in order], [[V[r, i] for r in range(A)] for i in order]
+    _MODES[A] = ([E[i] for i in order], [[V[r, i] for r in range(A)] for i in order])
+    return _MODES[A]
+
+
+# Exact Green function G_A = L_D(A)^-1 over Q.  L_A is the leading principal submatrix of L_{A+1}, so G_{A+1} is the
+# bordered (Schur-complement) update of G_A: with b the new row of L (off-diagonal part), u = G_A b and
+# s = 12 - b.u (the Schur complement), G_{A+1} = [[G_A + u u^T / s, -u / s], [-u^T / s, 1 / s]].
+# Standard bordered-matrix inverse / Kron reduction (Horn-Johnson 0.7.3; Zhang, The Schur Complement, ch. 0).
+from fractions import Fraction  # noqa: E402
+
+_GEXACT: dict = {0: []}
+
+
+def green_exact(A):
+    for n in range(max(_GEXACT) + 1, A + 1):
+        G = _GEXACT[n - 1]
+        Lb = _adjacency(n)
+        b = [Lb[n - 1][j] for j in range(n - 1)]
+        u = [sum(G[i][j] * b[j] for j in range(n - 1)) for i in range(n - 1)]
+        sch = 12 - sum(b[i] * u[i] for i in range(n - 1))
+        Gn = [[G[i][j] + u[i] * u[j] / sch for j in range(n - 1)] + [-u[i] / sch] for i in range(n - 1)]
+        Gn.append([-u[j] / sch for j in range(n - 1)] + [Fraction(1) / sch])
+        _GEXACT[n] = Gn
+    # exact certificate L_A G_A = I for the requested size (rational arithmetic, no tolerance)
+    LA = _adjacency(A)
+    GA = _GEXACT[A]
+    for i in range(A):
+        for j in range(A):
+            assert sum(LA[i][k] * GA[k][j] for k in range(A)) == (1 if i == j else 0)
+    return GA
+
+
+_GMP: dict = {}
+
+
+def green_mp(A):
+    """Exact rational G_A converted to mpf once (one division per entry)."""
+    if A not in _GMP:
+        _GMP[A] = [[mpf(x.numerator) / mpf(x.denominator) for x in row] for row in green_exact(A)]
+    return _GMP[A]
 
 
 def occupations(E, Z):
@@ -139,14 +192,7 @@ def coulomb_sum(A, Z, exchange=True):
         return mpf(0)
     E, V = modes(A)
     occ = occupations(E, Z)
-    st = sites[:A]
-    L = mp.matrix(A, A)
-    for i in range(A):
-        L[i, i] = 12
-        for j in range(A):
-            if i != j and tuple(st[i][k] - st[j][k] for k in range(3)) in NN:
-                L[i, j] = -1
-    G = mp.inverse(L)
+    G = green_mp(A)
     n = [2 * mp.fsum(occ[k] * V[k][i] ** 2 for k in range(A)) for i in range(A)]
     tot = mpf(0)
     for i in range(A):
@@ -157,7 +203,7 @@ def coulomb_sum(A, Z, exchange=True):
             if exchange:
                 g = mp.fsum(occ[k] * V[k][i] * V[k][j] for k in range(A))
                 P -= 2 * g * g
-            tot += P * KSCALE * G[i, j]
+            tot += P * KSCALE * G[i][j]
     return tot / 2
 
 
@@ -199,8 +245,8 @@ for lbl, zlo, zhi, A in PAIRS[1:]:
 med = {k: sorted(v)[len(v) // 2] for k, v in dev.items()}
 E12 = {"HF": mpf("0.5476"), "direct": mpf("0.1713")}
 print("median", {k: s(v, 4) for k, v in med.items()}, " P13b", med["direct"] < E12["direct"], " P13c", med["HF"] > E12["HF"])
-(HERE / "coulomb-graph-capacitance.witness.json").write_text(json.dumps({
+(HERE / "coulomb-graph-capacitance.witness.json").write_text(json.dumps(q0_stamped({
     "schema": "qou-probe-witness", "producer": "coulomb_graph_capacitance_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
-             "P13b_direct_below_E12": med["direct"] < E12["direct"], "P13c_HF_above_E12": med["HF"] > E12["HF"], "checks": CHECKS}}, indent=1, ensure_ascii=False) + "\n")
+             "P13b_direct_below_E12": med["direct"] < E12["direct"], "P13c_HF_above_E12": med["HF"] > E12["HF"], "checks": CHECKS}}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")

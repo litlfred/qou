@@ -22,12 +22,15 @@ def C_of(A,letters):
     W=word_elem(A,letters); c=list(range(A-1)); (wc,)=word_elem(A,c).keys()
     conn={w:v for w,v in W.items() if full_support(w)}
     return sp.cancel(tr_elem(conn)/tr_T(wc))
-import mpmath as mm; mm.mp.dps=30
+import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 sys.path[:0]=[str(HERE.parents[1]), str(HERE.parents[2] / 'qou-mass/src/qou_mass/_internal')]
 from q_parameter import Q_MP
+from codata_constants import M_E_MEV  # noqa: E402
 q0=sp.Float(str(Q_MP),40)
 def J(A): x=sp.Rational(3*A,2); return qint(x)*qint(x+1)
-me=0.51099895
+me=float(M_E_MEV)
 for A in (3,4):
     alts={'T(A,A+1) prereg':list(range(A-1))*(A+1),
           'Delta^2 * s1':list(range(A-1))*A+[0],

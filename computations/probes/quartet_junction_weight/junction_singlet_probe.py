@@ -2,14 +2,17 @@
 Same construction as junction_block_size_probe.py; Markov weight replaced by the singlet projector.
 Reachable: dimer blocks (6 strands, j=0) joined to 12 strands. Arb-exact, no AME."""
 import sys, os, inspect, json
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD)
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import tetrahedral_3d_simplicial_binding as T
 from q_parameter import q_at
 from qou_substrate.exact import to_fraction, ball_to_mpf, _bits
 from flint import ctx, arb
-mp.mp.dps = 50
+set_compute_dps(50)
 src = inspect.getsource(T._k2_slot1_balls)
 marker = '    return {\n        "b1_k2_markov": b1_k2_markov,'
 src = src.replace(marker, '    return {"_eval": eval_word_m1, "_markov": markov_fn,\n        "b1_k2_markov": b1_k2_markov,')
@@ -29,6 +32,6 @@ with ctx.workprec(prec):
     J0 = 2*M0[2]-M0[4]; Jm = 2*Mm[2]-Mm[4]; b = S["b1_k2_markov"]
 res = dict(J0_22=mp.nstr(f(J0), 15), Jmarkov_22=mp.nstr(f(Jm), 15), b_pair_scale=mp.nstr(f(b), 15),
            J0_over_Jmarkov=mp.nstr(f(J0)/f(Jm), 12), J0_over_b=mp.nstr(f(J0)/f(b), 12))
-print(json.dumps(res, indent=1))
-json.dump(dict(probe="quartet_junction_weight/singlet", prereg_commit="55626c112", result=res),
-          open(os.path.join(HERE, "junction-singlet.witness.json"), "w"), indent=1)
+print(json.dumps(res, indent=1, default=_mpf_json_default))
+json.dump(q0_stamped(dict(probe="quartet_junction_weight/singlet", prereg_commit="55626c112", result=res), "proton"),
+          open(os.path.join(HERE, "junction-singlet.witness.json"), "w"), indent=1, default=_mpf_json_default)

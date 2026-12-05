@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
+import QOU.Core.PerLoopPlaneReebClass
 
 /-!
 # The per-loop plane as a Reeb plane: a named hypothesis for the flat `a₀`
@@ -79,13 +80,6 @@ theorem aniso_mixed {q t : ℝ} (hq : 0 < q) (ht : 0 < t) :
   have : π ≠ 0 := pi_ne_zero
   field_simp
 
-/-- **Hypothesis (no instance).** The per-loop plane is a Reeb plane: its angular axis is the
-Reeb circle, which carries weight `1` in the corpus q-Laplacian, and its radial axis is not
-rescaled. -/
-class PerLoopPlaneReeb (wAngle wRadial : ℝ) : Prop where
-  angle_is_reeb_weight : wAngle = 1
-  radial_unrescaled : wRadial = 1
-
 /-- **Under the Reeb-plane hypothesis, `a₀ = 1/(4π)` (Clause A).** -/
 theorem leadingCoeff_of_reeb (wAngle wRadial t : ℝ) [h : PerLoopPlaneReeb wAngle wRadial]
     (ht : 0 < t) : anisoLeadingCoeff wAngle wRadial t = 1 / (4 * π) := by
@@ -112,18 +106,6 @@ theorem leadingCoeff_of_fibreLine (q wAngle wRadial t : ℝ)
     [h : PerLoopPlaneFibreLine q wAngle wRadial] (hq : 0 < q) (ht : 0 < t) :
     anisoLeadingCoeff wAngle wRadial t = q / (4 * π) := by
   rw [h.angle_is_reeb_weight, h.radial_dirac_weight, aniso_mixed hq ht]
-
-/-- The two hypotheses agree only at `q = 1` (for `q > 0`). -/
-theorem reeb_fibreLine_agree_iff {q : ℝ} (hq : 0 < q) :
-    PerLoopPlaneReeb 1 (q⁻¹ ^ 2) ↔ q = 1 := by
-  constructor
-  · intro h
-    have h2 := h.radial_unrescaled
-    have : q ^ 2 = 1 := by
-      have hq0 : q ≠ 0 := hq.ne'
-      field_simp at h2; linarith
-    nlinarith [sq_nonneg (q - 1), sq_nonneg (q + 1)]
-  · rintro rfl; exact ⟨rfl, by norm_num⟩
 
 end PerLoopPlane
 end QOU.Archimedean

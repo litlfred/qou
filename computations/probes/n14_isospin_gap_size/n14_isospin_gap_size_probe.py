@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
@@ -23,7 +24,7 @@ eic = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(eic)
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 60
+set_compute_dps(60)
 n, N = 6, 64
 
 

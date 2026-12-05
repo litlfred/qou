@@ -1,5 +1,6 @@
 import mpmath as mp
-mp.mp.dps=50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 res={}
 for N in [150,300,600]:
     z=mp.exp(2j*mp.pi/N); P=[mp.mpc(1)]

@@ -5,8 +5,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.Normed.Group.InfiniteSum
-import QOU.Transcendental.MassTheory.SlotCoeffBounds
+import QOU.Core.SlotCoeffBounds
 import QOU.Core.CutLimit
+import QOU.Core.SlotRatioBounds
 
 /-!
 # Real evaluation of the slot series: convergence, positivity, certified remainder
@@ -38,16 +39,6 @@ open Finset Filter QOU.Core.QPochhammerHornSplit QOU.Core.CutLimit
 /-- `E(x) = Σ_n e_n xⁿ`. -/
 noncomputable def slotE (p x : ℝ) : ℝ := ∑' n, slotCoeff p n * x ^ n
 
-/-- `r_n ≤ p^{2n+1}/(1 − p²)`. -/
-theorem slotRatio_le {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (n : ℕ) :
-    slotRatio p n ≤ p ^ (2 * n + 1) / (1 - p ^ 2) := by
-  unfold slotRatio
-  have hpp : 0 < 1 - p ^ 2 := by nlinarith
-  have hle : (p ^ 2) ^ (n + 1) ≤ p ^ 2 :=
-    pow_le_of_le_one (sq_nonneg p) (by nlinarith) (Nat.succ_ne_zero n)
-  apply div_le_div_of_nonneg_left (pow_nonneg hp0 _) hpp
-  linarith
-
 /-- For every `y ≥ 0` there is a level `N` with `y · r_{N+1} < 1`. -/
 theorem exists_ratio_lt_one {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (y : ℝ) (hy : 0 ≤ y) :
     ∃ N : ℕ, y * slotRatio p (N + 1) < 1 := by
@@ -66,22 +57,7 @@ theorem exists_ratio_lt_one {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (y : ℝ) (h
   calc y * slotRatio p (n0 + 1) ≤ y * (1 / (y + 1)) := mul_le_mul_of_nonneg_left h3.le hy
     _ < 1 := by rw [mul_one_div, div_lt_one (by linarith)]; linarith
 
-/-- Partial sums of `e_n yⁿ` (`y ≥ 0`) are bounded. -/
-theorem sum_range_le {p y : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) (hy : 0 ≤ y) (N : ℕ)
-    (hρ : y * slotRatio p (N + 1) < 1) (n : ℕ) :
-    ∑ i ∈ range n, slotCoeff p i * y ^ i ≤
-      ∑ i ∈ range (N + 1), slotCoeff p i * y ^ i +
-        slotCoeff p (N + 1) * y ^ (N + 1) / (1 - y * slotRatio p (N + 1)) := by
-  have hnn : ∀ i, 0 ≤ slotCoeff p i * y ^ i := fun i =>
-    mul_nonneg (slotCoeff_nonneg hp0 hp1 i) (pow_nonneg hy i)
-  have htail := slot_tail_le hp0 hp1 hy N n hρ
-  calc ∑ i ∈ range n, slotCoeff p i * y ^ i
-      ≤ ∑ i ∈ range (N + 1 + n), slotCoeff p i * y ^ i :=
-        sum_le_sum_of_subset_of_nonneg (range_mono (by omega : n ≤ N + 1 + n)) (fun i _ _ => hnn i)
-    _ = ∑ i ∈ range (N + 1), slotCoeff p i * y ^ i +
-          ∑ m ∈ range n, slotCoeff p (N + 1 + m) * y ^ (N + 1 + m) := by
-        rw [sum_range_add]
-    _ ≤ _ := by linarith
+
 
 /-- **Convergence.** For `0 ≤ p < 1` the slot series `Σ e_n xⁿ` converges absolutely for every
 real `x`. -/

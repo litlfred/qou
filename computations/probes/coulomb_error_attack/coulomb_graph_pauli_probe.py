@@ -18,6 +18,8 @@ import io
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
@@ -29,6 +31,7 @@ for _rel in ("tools/qou-substrate/python", "schemas/witness-schema/python", "com
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf  # noqa: E402
 
 import coulomb_energy as ce  # noqa: E402
@@ -39,7 +42,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from tetrahedral_3d_simplicial_binding import build_fcc_shell_ordering  # noqa: E402
 
 DPS = 30
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 wf.WORK_DPS = DPS
 Q0 = mpf(Q_50_DIGIT_STR)
 CHECKS: list = []
@@ -78,7 +81,7 @@ _ps_path = COMP / "probes" / "coulomb_pshell_shape" / "coulomb_pshell_shape_prob
 ps_ns: dict = {"__file__": str(_ps_path), "__name__": "coulomb_pshell_shape_probe"}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(_ps_path.read_text().replace("sys.exit(0 if ok else 1)", "pass"), str(_ps_path), "exec"), ps_ns)
-mp.mp.dps = DPS
+set_compute_dps(DPS)
 fp = ps_ns["results"]["primary n_p = 0"]
 
 
@@ -182,9 +185,9 @@ med = {k: sorted(v)[len(v) // 2] for k, v in dev.items()}
 p12a = med["HF"] < mpf("0.7189")
 p12b = med["HF"] > mpf("0.10")
 print("median", {k: s(v, 4) for k, v in med.items()}, " P12a", p12a, " P12b", p12b)
-(HERE / "coulomb-graph-pauli.witness.json").write_text(json.dumps({
+(HERE / "coulomb-graph-pauli.witness.json").write_text(json.dumps(q0_stamped({
     "schema": "qou-probe-witness", "producer": "coulomb_graph_pauli_probe.py", "issue": 10973,
     "q0": Q_50_DIGIT_STR, "dps": DPS,
     "data": {"absolute_rows": rows, "c_free_rows": cfree, "median_c_free": {k: s(v) for k, v in med.items()},
              "P12a_better_than_H2_held": p12a, "P12b_still_above_10pct_held": p12b,
-             "P12c": "d not derived"}}, indent=1, ensure_ascii=False) + "\n")
+             "P12c": "d not derived"}}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")

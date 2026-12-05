@@ -15,12 +15,16 @@ from itertools import permutations
 from pathlib import Path
 
 import mpmath as mm
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import a3_connected_channel_forward as F  # noqa: E402
+sys.path.insert(0, str(HERE.parents[1]))
+from codata_constants import ame_binding_mev  # noqa: E402  (vendored AME2020 table, one source)
 
-mm.mp.dps = 50
+set_compute_dps(50)
 q, h, z = F.q, F.h, F.z
 
 
@@ -177,9 +181,11 @@ def run(A):
     }
 
 
-AME = {2: {"2H": 2.22457}, 3: {"3H": 8.48180, "3He": 7.71804}, 4: {"4He": 28.29566},
-       5: {"5He": 27.41, "5Li": 26.33}, 6: {"6He": 29.27, "6Li": 31.99},
-       7: {"7Li": 39.24, "7Be": 37.60}, 8: {"8Be": 56.50}}
+# Comparison boundary: total binding energy (MeV) from the vendored AME2020 table, (Z, A) per nuclide.
+_AME_ZA = {2: {"2H": (1, 2)}, 3: {"3H": (1, 3), "3He": (2, 3)}, 4: {"4He": (2, 4)},
+           5: {"5He": (2, 5), "5Li": (3, 5)}, 6: {"6He": (2, 6), "6Li": (3, 6)},
+           7: {"7Li": (3, 7), "7Be": (4, 7)}, 8: {"8Be": (4, 8)}}
+AME = {A: {nm: ame_binding_mev(*za) for nm, za in d.items()} for A, d in _AME_ZA.items()}
 
 if __name__ == "__main__":
     Amax = int(sys.argv[1]) if len(sys.argv) > 1 else 6
@@ -189,10 +195,10 @@ if __name__ == "__main__":
         Bc = mm.mpf(r["B_capped_MeV"])
         r["miss_vs_AME_pct"] = {k: mm.nstr(100 * (Bc / v - 1), 6) for k, v in AME[A].items()}
         res[A] = r
-        print(A, json.dumps(r, indent=1), flush=True)
+        print(A, json.dumps(r, indent=1, default=_mpf_json_default), flush=True)
     Path(__file__).with_name("a3_pauli_column_cap.witness.json").write_text(json.dumps(
         {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
          "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
          "preregistration": "/mnt/project-files/a3-pauli-column-cap/preregistration.md",
          "reads_measured_values": False, "note": "AME values used only for the printed comparison",
-         "result": res}, indent=1) + "\n")
+         "result": res}, indent=1, default=_mpf_json_default) + "\n")

@@ -8,6 +8,8 @@ import json, os
 import sympy as sp
 from sympy import kronecker_product as kp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 q = sp.symbols('q', positive=True); qi = 1/q; h = q - qi
 I2 = sp.eye(2); K = sp.diag(q, qi); Ki = sp.diag(qi, q)
@@ -51,7 +53,7 @@ checks['loopS = -h([2]^2 + t - 1)/([2]^2 + 2)'] = sp.simplify(loopS + h*(q2**2 +
 checks['[2]^2 = 1 + [3]'] = sp.simplify(q2**2 - 1 - q3) == 0
 
 # numbers at the proton pin
-mp.mp.dps = 60
+set_compute_dps(60)
 here = os.path.dirname(os.path.abspath(__file__))
 q0 = mp.mpf(json.load(open(os.path.join(here, '..', 'np_strong_unit', 'result.json')))['q0'])
 M_E = mp.mpf('0.51099895069')   # CODATA 2022 m_e, MeV (CAL-1, the scale)
@@ -87,5 +89,5 @@ json.dump({'q0': str(q0), 'checks': {k: bool(v) for k, v in checks.items()},
            'nogo_window_MeV': [mp.nstr(w, 8) for w in win], 'loop_miss_vs_targets': miss,
            'exact': {'C1_per_state': str(sp.factor(C1s)), 'loop_unnormalised': str(sp.factor(loopU)),
                      'loop_unital': str(sp.factor(loopS)), 'loop_unit_value': str(sp.simplify(unit_value))}},
-          open(os.path.join(here, 'result.json'), 'w'), indent=2)
+          open(os.path.join(here, 'result.json'), 'w'), indent=2, default=_mpf_json_default)
 print(sum(checks.values()), 'of', len(checks), 'checks pass')

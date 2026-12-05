@@ -1,11 +1,10 @@
 import Mathlib.Data.Real.Basic
+import QOU.Core.IharaBelyiBijective
 import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Tactic.NormNum
 
 /-!
 # Two open conjectures read off the braid–modular dictionary (named, never assumed)
-
-Archimedean step: T3 QOU.Transcendental.Zeta.SelbergQuarterConjecture
 
 **Human-readable statement** (semantic equivalent, owner ruling 2026-11-28):
 
@@ -30,8 +29,9 @@ The statements are therefore templates: they say what the conjectures assert abo
 such data, and nothing here constructs the data or proves either conjecture. Both
 conjectures are open. The algebraic side of the braid–modular dictionary (`B₃ ↠ SL₂(ℤ)`,
 period relations as cocycle conditions, the Lewis–Zagier three-term equation) is proved
-in `MathlibExt/BraidModular.lean`; this file is behind the transcendental boundary
-because `λ₁` is an archimedean spectral quantity.
+in `MathlibExt/BraidModular.lean`. Here `λ₁` is only a given sequence of reals, so the two
+implications are order arithmetic on that data and live in Core; the spectrum itself, the
+archimedean quantity, is not constructed anywhere.
 -/
 
 set_option autoImplicit false
@@ -67,23 +67,5 @@ theorem selberg316_of_kimSarnak {D : CongruenceSpectrum} (h : KimSarnakBound D) 
     SelbergThreeSixteenthsBound D := fun N hN =>
   le_trans (by norm_num) (h N hN)
 
-section Ihara
-
-variable {Gal GT : Type*} [Group Gal] [Group GT]
-
-/-- **Ihara's question** (Ihara 1990; Drinfeld 1990 defines `ĜT`): the outer Galois
-action `ρ : Gal(ℚ̄/ℚ) → ĜT` is surjective. Open. Named, never assumed. -/
-def IharaGTQuestion (ρ : Gal →* GT) : Prop := Function.Surjective ρ
-
-/-- **Belyi injectivity** (Belyi 1979): `ρ` is injective. A cited theorem about the true
-map; here a named `Prop` on an abstract hom. -/
-def BelyiInjective (ρ : Gal →* GT) : Prop := Function.Injective ρ
-
-/-- Belyi plus a positive answer to Ihara's question give `Gal(ℚ̄/ℚ) ≅ ĜT`. -/
-theorem bijective_of_belyi_ihara {ρ : Gal →* GT} (hB : BelyiInjective ρ)
-    (hI : IharaGTQuestion ρ) : Function.Bijective ρ :=
-  ⟨hB, hI⟩
-
-end Ihara
 
 end QOU.Transcendental.Zeta

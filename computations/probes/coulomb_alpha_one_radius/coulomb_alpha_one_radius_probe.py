@@ -16,6 +16,8 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
@@ -25,13 +27,14 @@ for p in (_ROOT / "tools" / "qou-substrate" / "python", _ROOT / "computations",
         sys.path.insert(0, str(p))
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 
 WORK_DPS = 50
 set_compute_dps(WORK_DPS)
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 
 def _load(name: str, path: Path):
@@ -43,10 +46,10 @@ def _load(name: str, path: Path):
 
 ALPHA = _load("alpha_n126", _ROOT / "computations" / "probes" /
               "alpha_decay_n126_and_derived_qalpha" / "alpha_decay_n126_qalpha_probe.py")
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 import coulomb_energy as CE  # noqa: E402
 import mirror_nuclei_coulomb_systematics as MIR  # noqa: E402
-mp.mp.dps = WORK_DPS
+set_compute_dps(WORK_DPS)
 
 
 def main() -> int:
@@ -162,10 +165,10 @@ def main() -> int:
         print(f"  {p['emitter']}  {mp.nstr(p['ratio_qs'],4)} | {mp.nstr(p['ratio_mj'],4)} | "
               f"{mp.nstr(p['ratio_emp'],4)}   {mp.nstr(p['dex_qs'],3)}  {mp.nstr(p['dex_mj'],3)}")
     print(f"\nkappa (210Po, comparison only) = {mp.nstr(kappa_210, 6)}")
-    print("\nchecks:", json.dumps(checks, indent=1))
+    print("\nchecks:", json.dumps(checks, indent=1, default=_mpf_json_default))
     (_HERE / "coulomb-alpha-one-radius.witness.json").write_text(
-        json.dumps({"id": "coulomb-alpha-one-radius", "prereg": "PREREGISTRATION.md",
-                    "dps": WORK_DPS, "data": out}, indent=1, ensure_ascii=False) + "\n")
+        json.dumps(q0_stamped({"id": "coulomb-alpha-one-radius", "prereg": "PREREGISTRATION.md",
+                    "dps": WORK_DPS, "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
     return 0
 
 

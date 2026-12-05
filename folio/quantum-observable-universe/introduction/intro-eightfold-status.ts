@@ -20,6 +20,9 @@ export default table({
     "prop:fermi-pair-wedge",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",
+    "prop:slot-from-even-shape",
+    "conj:weinberg-angle-categorical",
+    "sec:introduction-named-choices",
   ],
   tags: ["introduction", "eightfold-way", "standard-model", "summary-table"],
 });

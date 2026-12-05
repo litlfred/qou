@@ -21,7 +21,15 @@
     "papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point",
     "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical",
     "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet",
-    "papers/quantum-observable-universe/blocks/chap-observations"
+    "papers/quantum-observable-universe/blocks/chap-observations",
+    "papers/quantum-observable-universe/blocks/prose-accuracy-dashboard",
+    "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point",
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+    "papers/quantum-observable-universe/blocks/prop-koide-fibre-generation-weight",
+    "papers/quantum-observable-universe/blocks/prop-neutral-lepton-fixes-charges",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "cites": [
     "references/codata2022",

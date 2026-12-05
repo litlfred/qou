@@ -2,8 +2,9 @@
 # q = e^{2 pi i/N}. Terms are complex, so the 4_1 positivity (level-cut) method does not apply.
 # Reports (2pi/N) log|<5_2>_N| against (2pi/N) log max|term| (cancellation), and Vol(5_2) = 2.828122...
 from mpmath import mp, mpf, exp, pi, log, fabs, mpc
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sys
-mp.dps = 40
+set_compute_dps(40)
 def run(N):
     q = exp(2j*pi/N); qb = 1/q
     P = [mpc(1)]; Pb = [mpc(1)]

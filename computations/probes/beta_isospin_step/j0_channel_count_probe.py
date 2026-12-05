@@ -10,12 +10,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
-mp.mp.dps = 20
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(20)
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 
-ev = TetrahedralSimplicialEvaluator(q_at(20), mp.mpf(str(M_E_MEV)), mp.mpf("938.2720894273242"), max_a=240)
+ev = TetrahedralSimplicialEvaluator(q_at(20), mp.mpf(str(M_E_MEV)), mp.mpf(str(M_P_MEV_VALIDATION)), max_a=240)
 j0 = ev.b_pair_mev * (1 - ev.w_like_ratio)
 print("j0 quantum MeV", mp.nstr(j0, 10))
 for a in (16, 40, 100, 208):

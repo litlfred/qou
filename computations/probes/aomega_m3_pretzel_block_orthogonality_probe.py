@@ -33,14 +33,16 @@ import os
 import sys
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import aomega_m3_pretzel_index_factorisation_blocks_probe as P18  # noqa: E402
 
 b3, I_D, nu = P18.b3, P18.I_D, P18.nu
-mp.mp.dps = 50
+set_compute_dps(50)
 NU, ND = 60, 90
 WINDOW = range(-3, 3)
 
@@ -213,7 +215,7 @@ def main():
         "assertions": assertions,
     }
     with open(os.path.join(HERE, "aomega-m3-pretzel-block-orthogonality.witness.json"), "w") as fh:
-        json.dump(out, fh, indent=1, default=str)
+        json.dump(q0_stamped(out, "independent", 'evaluates at fixed q = 0.15, 0.27 test points, not the substrate anchor'), fh, indent=1, default=str)
     print(f"{len(assertions)-nfail}/{len(assertions)} passed")
     return 1 if nfail else 0
 

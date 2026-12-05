@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Shared-coupling ledger (pre-registered in PREREGISTRATION.md). mpmath 50 dps."""
 from mpmath import mp, mpf, log
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+set_compute_dps(50)
 # Proton-pin q0 recorded in magnetic_moment_definition/result.txt (17 digits). The package import
 # `q_parameter.Q_MP` failed in this container (qou_substrate._constants_mp lacks E_CROSS_MP), so
 # results here are good to ~1e-16 only. Replace with `from q_parameter import Q_MP` when fixed.
-q = mpf("1.1099785827513808")
+q = mpf(Q_50_DIGIT_STR)
 qi = lambda n: (q**n - q**-n) / (q - 1/q)
 d = qi(3) / qi(2)**2
 G5 = mpf(5)/3

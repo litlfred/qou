@@ -13,11 +13,14 @@ from pathlib import Path
 import numpy as np
 import scipy.sparse as sp
 import scipy.sparse.linalg as spla
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 import coulomb_alpha_one_radius_probe as P  # noqa: E402
 mp = P.mp
+# Watson integral of the fcc lattice, closed form (Guttmann 2010, P(0;1)_fcc = 9 Gamma(1/3)^6 / (2^(14/3) pi^4) = 1.344661...)
+WATSON_FCC = 9 * mp.gamma(mp.mpf(1) / 3) ** 6 / (mp.mpf(2) ** (mp.mpf(14) / 3) * mp.pi ** 4)
 NB = [v for v in itertools.product((-1, 0, 1), repeat=3) if sum(abs(x) for x in v) == 2]
 SIGMA = 2.0
 
@@ -107,7 +110,7 @@ def main() -> int:
             c24, c32 = cap_inf(S, 24), cap_inf(S, 32)
             rows[A] = (c24, c32)
         c1, c3 = rows[1][1], rows[3][1]
-        print(f"\n[{name}]  Cap(1)={c1:.5f} (Watson 12/1.344661={12/1.344661:.5f})")
+        print(f"\n[{name}]  Cap(1)={c1:.5f} (Watson 12/W_fcc={mp.nstr(12 / WATSON_FCC, 6)})")
         print("   A   Cap24    Cap32   L-diff   c_Ka    c_Kb")
         tab = {}
         for A in As:
@@ -123,8 +126,8 @@ def main() -> int:
     q3 = all(abs(float(t[n][A]["cap_L24"]) / float(t[n][A]["cap_L32"]) - 1) < 0.01 for n in t for A in As)
     out["checks"] = {"Q1_c_rises_with_A": rising, "Q2_magnitudes": q2, "Q3_box_converged_1pct": q3}
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "capacity.witness.json").write_text(json.dumps({"id": "coulomb-capacity-radius",
-        "prereg": "PREREGISTRATION-capacity.md", "data": out}, indent=1) + "\n")
+    (_HERE / "capacity.witness.json").write_text(json.dumps(q0_stamped({"id": "coulomb-capacity-radius",
+        "prereg": "PREREGISTRATION-capacity.md", "data": out}, "proton"), indent=1) + "\n")
     return 0
 
 

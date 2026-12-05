@@ -1,3 +1,4 @@
+import QOU.Core.PolylogTermAlgebra
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.Calculus.SmoothSeries
@@ -48,13 +49,6 @@ open Complex
 
 /-! ### Definitions -/
 
-/-- The `n`-th term `z^(n+1) / (n+1)^s` of the polylogarithm series. -/
-noncomputable def term (s : ℕ) (z : ℂ) (n : ℕ) : ℂ :=
-  z ^ (n + 1) / ((n + 1 : ℕ) : ℂ) ^ s
-
-/-- The `n`-th term `x^(n+1) / (n+1)^s` of the real polylogarithm series. -/
-noncomputable def realTerm (s : ℕ) (x : ℝ) (n : ℕ) : ℝ :=
-  x ^ (n + 1) / ((n + 1 : ℕ) : ℝ) ^ s
 
 /-- The polylogarithm of natural weight `s`: `Li_s(z) = ∑_{n ≥ 1} zⁿ / nˢ`,
 indexed from `n = 0` with numerator `z^(n+1)`. -/
@@ -74,40 +68,12 @@ theorem realPolylog_eq_tsum_realTerm (s : ℕ) (x : ℝ) :
 
 /-! ### Elementary term estimates -/
 
-/-- `1 ≤ (n+1)^s` for all naturals `n, s`. -/
-theorem one_le_succ_pow (s n : ℕ) : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) ^ s :=
-  one_le_pow₀ (by exact_mod_cast Nat.succ_pos n)
 
 /-- The norm of a complex term is the real term at `‖z‖`:
 `‖z^(n+1)/(n+1)^s‖ = ‖z‖^(n+1)/(n+1)^s`. -/
 theorem norm_term (s : ℕ) (z : ℂ) (n : ℕ) : ‖term s z n‖ = realTerm s ‖z‖ n := by
   rw [term, realTerm, norm_div, norm_pow, norm_pow, Complex.norm_natCast]
 
-/-- The absolute value of a real term is the real term at `|x|`. -/
-theorem abs_realTerm (s : ℕ) (x : ℝ) (n : ℕ) : |realTerm s x n| = realTerm s |x| n := by
-  rw [realTerm, realTerm, abs_div, abs_pow,
-    abs_of_pos (show (0 : ℝ) < ((n + 1 : ℕ) : ℝ) ^ s by positivity)]
-
-/-- For `x ≥ 0`, the real term is nonnegative. -/
-theorem realTerm_nonneg {x : ℝ} (hx : 0 ≤ x) (s n : ℕ) : 0 ≤ realTerm s x n := by
-  unfold realTerm; positivity
-
-/-- For `x ≥ 0`, the real term is at most `x^(n+1)`. -/
-theorem realTerm_le_pow {x : ℝ} (hx : 0 ≤ x) (s n : ℕ) : realTerm s x n ≤ x ^ (n + 1) :=
-  div_le_self (pow_nonneg hx _) (one_le_succ_pow s n)
-
-/-- For `0 ≤ x ≤ 1`, the real term is at most `1/(n+1)^s`. -/
-theorem realTerm_le_inv {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (s n : ℕ) :
-    realTerm s x n ≤ 1 / ((n + 1 : ℕ) : ℝ) ^ s := by
-  unfold realTerm
-  gcongr
-  exact pow_le_one₀ hx0 hx1
-
-/-- The real term is monotone in `x ≥ 0`. -/
-theorem realTerm_mono {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (s n : ℕ) :
-    realTerm s x n ≤ realTerm s y n := by
-  unfold realTerm
-  gcongr
 
 /-- The shifted geometric series: `∑_{n ≥ 0} x^(n+1) = x / (1 - x)` for `‖x‖ < 1`. -/
 theorem hasSum_pow_succ {K : Type*} [NormedDivisionRing K] {x : K} (hx : ‖x‖ < 1) :
@@ -205,8 +171,6 @@ theorem polylog_one_right {s : ℕ} (hs : 2 ≤ s) : polylog s 1 = riemannZeta s
 
 /-! ### Power series and analyticity -/
 
-/-- The coefficients of `Li_s` in standard indexing: `c₀ = 0`, `cₙ = 1/nˢ`. -/
-noncomputable def coeff (s : ℕ) (n : ℕ) : ℂ := if n = 0 then 0 else 1 / (n : ℂ) ^ s
 
 /-- Every coefficient of `Li_s` has norm at most `1`. -/
 theorem norm_coeff_le_one (s n : ℕ) : ‖coeff s n‖ ≤ 1 := by
@@ -479,16 +443,6 @@ theorem polylog_add_polylog_neg {z : ℂ} (hz : ‖z‖ < 1) (s : ℕ) :
 
 /-! ### Distribution over roots of unity -/
 
-/-- Geometric sums of a primitive `N`-th root of unity:
-`∑_{j<N} (ζ^m)^j = N` if `N ∣ m`, and `0` otherwise. -/
-theorem sum_range_pow_pow_eq {N : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ N) (m : ℕ) :
-    ∑ j ∈ Finset.range N, (ζ ^ m) ^ j = if N ∣ m then (N : ℂ) else 0 := by
-  split_ifs with h
-  · have : ζ ^ m = 1 := (hζ.pow_eq_one_iff_dvd m).mpr h
-    simp [this]
-  · have hne : ζ ^ m ≠ 1 := fun h' => h ((hζ.pow_eq_one_iff_dvd m).mp h')
-    rw [geom_sum_eq hne, ← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow, sub_self,
-      zero_div]
 
 /-- **Distribution relation, series form.** For a primitive `N`-th root of unity `ζ`
 (`N ≥ 1`), whenever the series for `Li_s` converge at `z` and at `z^N`:

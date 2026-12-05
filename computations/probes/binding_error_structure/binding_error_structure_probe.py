@@ -11,12 +11,14 @@ Comparing the coefficients says which structural term the model carries too much
 The projection is a DIAGNOSTIC; no coefficient is wired anywhere.  mpf throughout.
 """
 import os, sys
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 sys.path.insert(0, os.path.join(ROOT, "computations", "probes", "beta_conversion_strong_split"))
 import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mpf, sqrt, cbrt, matrix, lu_solve, nstr  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json  # noqa: E402
@@ -24,7 +26,7 @@ import mass_table_comprehensive as mtc  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
 from beta_conversion_strong_split_probe import pieces, ols, median  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(40)
 MAGIC = (2, 8, 20, 28, 50, 82, 126)
 
 
@@ -88,7 +90,7 @@ def main():
     out["resid_mean_near_magic_MeV"] = nstr(mp.fsum(mag) / len(mag), 5)
     out["resid_mean_off_magic_MeV"] = nstr(mp.fsum(non) / len(non), 5)
     out["resid_rel_median_pct"] = nstr(median([abs(cols["resid"][i]) / cols["AME"][i] * 100 for i in range(len(rows))]), 5)
-    atomic_write_json(os.path.join(HERE, "binding-error-structure.witness.json"), out)
+    atomic_write_json(os.path.join(HERE, "binding-error-structure.witness.json"), q0_stamped(out, "proton"))
     for kk, vv in out.items():
         print(kk, vv)
 

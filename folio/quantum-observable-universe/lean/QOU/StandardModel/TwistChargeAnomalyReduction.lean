@@ -61,7 +61,7 @@ theorem doubletCharges_charge (Qu Qnu : ℚ) (a : Fin 3) :
     charge (doubletCharges Qu Qnu) (.Q a 1) = Qu - 1 ∧
     charge (doubletCharges Qu Qnu) (.L 0) = Qnu ∧
     charge (doubletCharges Qu Qnu) (.L 1) = Qnu - 1 := by
-  simp only [charge, twoT3, hyp, doubletCharges]
+  simp only [charge, twoT3, hyp, doubletCharges, Ring.inverse_eq_inv']
   refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
 
 /-- The gravitational anomaly is the neutrino charge. -/
@@ -203,7 +203,7 @@ theorem hypercharge_sign_is_neutrino_isospin (c : Charges ℚ) (hp : IsSU5Patter
     (charge c (.L 0) = 0 ↔ c.yQ = 1 / 6) ∧ (charge c (.L 1) = 0 ↔ c.yQ = -1 / 6) := by
   obtain ⟨y2, y3, htr, hL, -, hQ, -, -⟩ := hp
   have hy3 : y3 = -2 / 3 * y2 := by linarith
-  simp only [charge, twoT3, hyp, hL, hQ, hy3]
+  simp only [charge, twoT3, hyp, hL, hQ, hy3, Ring.inverse_eq_inv']
   constructor <;> constructor <;> intro h <;> linarith
 
 /-! ## The neutral lepton from a massless photon
