@@ -17,7 +17,7 @@ Summary of `2026-12-05-q-gamma-continuation-ideal.md`, `...-classical-continuati
 | Sheets `j`: `a q^j ≤ q`, `c_j(a) ≠ 0` | all `a ≥ 0` off poles, covered | the functional equation read backwards | **Derived** (`qGammaAtlas`) |
 | Poles | `a = q^{−k}`, in the `x`-plane the lattice `−k + 2πi m/ln q`; principal part rational in `q` | | **Derived** (pole set), principal part **Hand-checked** |
 | q-integral (Jackson) form | `Re x > 0` | Jackson sum `Σ_n q^{n s}`; continued by subtracting `q`-divided-power terms mod `(t^N)` | **Cited**; the pole computation is **Hand-checked** |
-| `q > 1` | a different function (Moak), built from `q^{−1}`; agrees on integers | | **Cited** |
+| `q > 1` | a different function (Moak 1980, *q>1*; the q→1 asymptotics are Moak 1984, Rocky Mountain J. Math. 14(2) 403-413), built from `q^{−1}`; agrees on integers | | **Cited** |
 | `|q| = 1`, `q` a root of unity | `(q;q)_∞` has `|q|=1` as natural boundary; only integer-point polynomials survive; values elsewhere via radial limits or the Habiro ring | | natural boundary **Cited**; Habiro reading **Speculation** |
 | Classical limit `q → 1⁻` | locally uniform away from the poles | archimedean T1 step | **Cited**; not claimed in Lean |
 
