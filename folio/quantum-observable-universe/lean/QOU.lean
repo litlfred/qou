@@ -101,6 +101,8 @@ import QOU.Core.PeriodTranscendenceCuts
 import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Core.CutArithmetic
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
+import QOU.Core.CutArithmeticSigned
+import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Core.PhotonConeSpeed
 import QOU.Core.QStep
 import QOU.Core.TarskiSign
@@ -308,6 +310,8 @@ import QOU.StandardModel.Particles.Composites
 import QOU.StandardModel.Particles.Gluon
 import QOU.StandardModel.Particles.Graviton
 import QOU.StandardModel.ThetaQcdFramingCp
+import QOU.StandardModel.ColourSingletFramingPhase
+import QOU.StandardModel.HeckeTypeColourExclusion
 import QOU.StandardModel.SecondCrossingInvariant
 -- Information content of the eightfold-way hypercharge battery: the RH half
 -- is entailed by Q (GMN at I3=0 pins Y uniquely, so it discriminates nothing);
@@ -322,6 +326,12 @@ import QOU.StandardModel.LeptonNumberGradingObstruction
 -- table. The unknot is amphichiral, so the nu / nubar rows assign +1 and -1
 -- to the SAME knot. The carrier must be chiral, or L must see framing.
 import QOU.StandardModel.LeptonNumberCarrierChirality
+import QOU.StandardModel.LeptonNumberBraidLevel
+import QOU.StandardModel.TwistChargeAnomalyReduction
+import QOU.StandardModel.ColourContentMesonProbe
+import QOU.StandardModel.HiggsSelfConjugacyTest
+import QOU.StandardModel.HiggsS5EquivarianceTest
+import QOU.StandardModel.HiggsSplitLinkBond
 -- The p/n same-Y test falsifies only an INJECTIVE writhe->Y map, not every
 -- function of the writhe (Y = w^2/4 reproduces both rows). Independence needs
 -- the converse pattern: equal writhe, different Y.
@@ -797,6 +807,9 @@ import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityGroupRank
 import QOU.Confinement.AtomicityRankOneToSingleObject
 import QOU.Confinement.AtomicitySelfDualToSymplectic
+import QOU.Confinement.AtomicitySelfDualChain
+import QOU.Confinement.AtomicityLieChain
+import QOU.Confinement.AtomicityFormInvariance
 import QOU.BraidsAndKnots.WignerSU4FromSpinIsospin
 import QOU.Confinement.WeakIsospinT3Grading
 import QOU.Core.Elaboration
@@ -820,6 +833,7 @@ import BraidKnotOctonion.BringConeLinkEulerNumber
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeIcosahedral
 import QOU.BringsSurface.QuaternionConjugationOrientation
+import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringLatticeSpan
@@ -2247,11 +2261,17 @@ import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import BraidKnotOctonion.G2FrameDimensions
 import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
+import QOU.EightfoldWay.FlavourFundamentalMultiplets
+import QOU.EightfoldWay.MurphyOctetQDeformedGmo
+import QOU.EightfoldWay.SpinMultiplicityThreeUnique
+import QOU.EightfoldWay.BraidAbelianGradings
+import QOU.EightfoldWay.FiniteFlavourCandidates
 import HeckeTemperleyLieb.HeckeBraidingNonSymmetric
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
 import QOU.EightfoldWay.MesonLabelEmbeddings
+import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MirrorSwapCompatibility
 import QOU.EightfoldWay.NonetMixingUnconstrained
@@ -2772,6 +2792,7 @@ import QOU.Nuclear.StrandRoutingMergeCount
 import QOU.Nuclear.StrandRoutingVertexBound
 import QOU.Nuclear.StrandRoutingReductionBound
 import QOU.Nuclear.ReadingThreeTraceFloor
+import QOU.Nuclear.ContactDependentBudgetConjecture
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.Core.ConcaveHermiteHadamardStagedCut
