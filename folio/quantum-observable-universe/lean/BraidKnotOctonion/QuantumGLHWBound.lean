@@ -37,7 +37,7 @@ Any field; `q` not a root of unity (used only through dominance).
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.IwahoriHecke.TensorEmbedGL Matrix QOU.Mathlib
+open QOU.IwahoriHecke.TensorEmbedGL Matrix QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
 
 section Diagram
 

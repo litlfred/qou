@@ -94,7 +94,7 @@ theorem hbarQ_sq_lt_one (q : ℝ) (hq : 1 < q) : hbarQ q ^ 2 < 1 := by
   have h0 : 0 < q := by linarith
   have h1 : 0 < q⁻¹ := inv_pos.mpr h0
   have h2 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  simp only [QOU.Core.QStep.stepBwd]
+  simp only [QStep.stepBwd]
   nlinarith
 
 /-- **The tower-summed scale is the geometric series.** For `1 < q`,

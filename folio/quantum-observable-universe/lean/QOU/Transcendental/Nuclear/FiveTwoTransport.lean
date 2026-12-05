@@ -320,7 +320,7 @@ the unique real root of this quintic — with `c = r(1+r)/2` and `t = 1/r²`,
 matching to 20 digits. It falls out of Vieta: if `x·y₂ = r` is real with
 `|x| = 1` then `y₂ = r·conj x`, so `y₃ = r·x`, and substituting into the curve
 makes `x` a root of a cubic with **real** coefficients; `x` is non-real on the
-open arc, so `conj x` is a root too and the third is `−r²`.
+open arc, so `conj x` is a root too and the third `−r²`.
 
 So `x·y ∈ notCut` at the crossing holds via `Re < 1` — the *opposite* disjunct
 from the retracted claim — and this lemma is what supplies it. -/
@@ -432,7 +432,7 @@ because they are negative (`real_root_neg_of_ne`).
 for a path of the form `fun u => ((t u : ℝ) : ℂ)` — it needs `Y` to be
 *real-valued near `φ`*, not merely real *at* `φ`. That is a condition on the
 labelling rather than on the root, so it belongs to the concrete `Y₁ Y₂ Y₃` still
-open in `qou-glbl`. Stating the dichotomy here makes that the only thing left to
+open in `qou-glbl`. Stating the dichotomy here makes that only thing left to
 supply, instead of leaving both the routing and the path condition implicit. -/
 theorem log_neg_route {x y : ℂ} (hx0 : x ≠ 0) (hc : curve x y = 0) :
     -y ∈ Complex.slitPlane ∨ (0 < y.re ∧ y.im = 0) := by

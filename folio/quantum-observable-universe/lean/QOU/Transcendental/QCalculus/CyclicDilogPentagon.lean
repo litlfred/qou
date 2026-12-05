@@ -1,4 +1,5 @@
 import QOU.Transcendental.QCalculus.FaddeevQuantumDilogarithm
+import QOU.Core.DilogArgumentMaps
 import Mathlib.Tactic
 
 /-!
@@ -49,6 +50,12 @@ file does **not** fabricate one. Instead it delivers, honestly:
 
 No `c_k` is produced or wired; registry untouched; scope-(a) throughout.
 
+The finite algebra of §1–2 lives in `QOU.Core.DilogArgumentMaps` (re-exported here).
+
+Archimedean step: T1 `ratio_ib_periodic` (T1: analyticity in a continuous variable — the
+`ib`-shift of the Faddeev `Φ_b`; the rest of the file is meant to be restated on cuts).
+Polylog family, bean `qou-tnz8`.
+
 -- Ref: [faddeev_kashaev1994] Faddeev–Kashaev, "Quantum dilogarithm",
 --        Mod. Phys. Lett. A 9 (1994) 427. https://doi.org/10.1142/S0217732394000447
 -- Ref: [faddeev1995] Faddeev, "Discrete Heisenberg–Weyl group and modular group",
@@ -62,77 +69,18 @@ namespace QOU.QBeta.CyclicDilogPentagon
 
 open scoped BigOperators
 
-/-! ## 1. Finite cyclic recursion rigidity (fully proved, generic `CommRing`)
+/-! ## 1–2. Finite cyclic recursion rigidity and pentagon closure (in Core)
 
-Model a solution of the finite cyclic quantum dilogarithm on the shift lattice as
-`f : ℕ → R` obeying the first-order multiplicative recursion `f (k+1) = w k · f k`
-with shift multipliers `w : ℕ → R` (at `ζ_N` these are the `N`-periodic factor
-family `1 + ζ^{2k+1} x`). The recursion determines `f` from its seed `f 0`, so two
-solutions agreeing at the seed agree everywhere — the finite Faddeev–Volkov
-rigidity. -/
+A solution of the finite cyclic quantum dilogarithm on the shift lattice is
+`f : ℕ → R` with `f (k+1) = w k · f k`. The finite algebra — explicit product form
+(`solution_eq_prod`), shifted form (`solution_shift`), seed uniqueness
+(`solution_unique_of_seed`), the pentagon-closure datum (`PentagonClosure`) and
+`N`-periodicity of every solution under it (`solution_periodic`) — is proved over any
+commutative ring in `QOU.Core.DilogArgumentMaps` and re-exported here under the same
+names. -/
 
-variable {R : Type*} [CommRing R]
-
-/-- **Explicit product form.** A solution of the multiplicative shift recursion is
-its seed times the partial product of the multipliers. -/
-theorem solution_eq_prod {w : ℕ → R} {f : ℕ → R}
-    (hf : ∀ k, f (k + 1) = w k * f k) (k : ℕ) :
-    f k = (∏ j ∈ Finset.range k, w j) * f 0 := by
-  induction k with
-  | zero => simp
-  | succ n ih =>
-      rw [hf n, ih, Finset.prod_range_succ]; ring
-
-/-- **Shifted product form.** `f (k + m)` is `f k` times the product of the `m`
-multipliers starting at `k`. -/
-theorem solution_shift {w : ℕ → R} {f : ℕ → R}
-    (hf : ∀ k, f (k + 1) = w k * f k) (k m : ℕ) :
-    f (k + m) = (∏ j ∈ Finset.range m, w (k + j)) * f k := by
-  induction m with
-  | zero => simp
-  | succ n ih =>
-      have hkm : k + (n + 1) = (k + n) + 1 := by ring
-      rw [hkm, hf (k + n), ih, Finset.prod_range_succ]; ring
-
-/-- **Finite cyclic Faddeev–Volkov rigidity (seed uniqueness).** Two solutions of
-the same finite multiplicative shift recursion that agree at the seed agree
-everywhere. This is the finite-lattice heart of the uniqueness statement — no
-open input. -/
-theorem solution_unique_of_seed {w : ℕ → R} {f g : ℕ → R}
-    (hf : ∀ k, f (k + 1) = w k * f k) (hg : ∀ k, g (k + 1) = w k * g k)
-    (h0 : f 0 = g 0) : ∀ k, f k = g k := by
-  intro k
-  rw [solution_eq_prod hf, solution_eq_prod hg, h0]
-
-/-! ## 2. Pentagon closure ⇒ cyclic periodicity (finite pentagon shadow, used)
-
-At `q = ζ_N` the multiplier family is `N`-periodic and the product over a full
-period trivialises (`= 1`) — the finite (cyclotomic-collapse) shadow of the
-pentagon / five-term relation. The full operator pentagon is **not** proved
-(open input, §3b); `PentagonClosure` carries its finite consequence as an honest
-hypothesis, which is genuinely *used* to derive `N`-periodicity of any solution. -/
-
-/-- **Pentagon closure datum.** The finite consequence of the pentagon at `ζ_N`:
-`N`-periodic multipliers whose full-period product is `1`. Honest open
-hypothesis (the operator pentagon itself is not formalised here). -/
-structure PentagonClosure (R : Type*) [CommRing R] where
-  /-- Cyclic order (the `N` of `ζ_N`; `N = 5` is Bring's tetraplectic modulus). -/
-  N : ℕ
-  /-- Shift multipliers of the finite cyclic quantum dilogarithm. -/
-  w : ℕ → R
-  /-- `N`-periodicity of the multiplier family. -/
-  period : ∀ k, w (k + N) = w k
-  /-- Full-period product trivialises — the cyclotomic-collapse / pentagon
-  closure. -/
-  closure : ∀ k, (∏ j ∈ Finset.range N, w (k + j)) = 1
-
-/-- **Cyclic periodicity of a solution.** Given the pentagon closure, any solution
-of the recursion is `N`-periodic — it descends to a genuine function on the
-cyclic lattice `ℤ/N`. Uses `closure` essentially. -/
-theorem solution_periodic (P : PentagonClosure R) {f : ℕ → R}
-    (hf : ∀ k, f (k + 1) = P.w k * f k) (k : ℕ) :
-    f (k + P.N) = f k := by
-  rw [solution_shift hf k P.N, P.closure k, one_mul]
+export QOU.Core.DilogArgumentMaps (solution_eq_prod solution_shift solution_unique_of_seed
+  PentagonClosure solution_periodic)
 
 /-! ## 3. Analytic ambiguity is `ib`-periodic (fully proved)
 

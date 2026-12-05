@@ -78,7 +78,7 @@ variable {K : Type*} [Field K] [CharZero K]
 noncomputable def markovZ (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 
 /-- The Hecke skein parameter, `h = q - q⁻¹`. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+noncomputable def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The p-p bond factor: a positive crossing contributes `z`. -/
 noncomputable def fPP (q : K) : K := markovZ q
 

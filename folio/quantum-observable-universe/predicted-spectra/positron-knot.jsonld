@@ -14,7 +14,9 @@
   "kind": "definition",
   "title": "Positron",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-chirality-trefoil-electron-positron"
+    "papers/quantum-observable-universe/blocks/rem-chirality-trefoil-electron-positron",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-up-quark"
   ],
   "tags": [
     "positron",

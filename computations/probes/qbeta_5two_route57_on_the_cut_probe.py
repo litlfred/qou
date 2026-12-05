@@ -43,7 +43,7 @@ import json
 import pathlib
 
 from mpmath import (conj, fabs, im, linspace, log, mp, mpf, nstr, pi, polylog,
-                    polyroots, re)
+                    re)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -72,12 +72,11 @@ def main() -> int:
     tol = mpf(10) ** -25
     gates = []
 
-    roots = polyroots(SADDLE, maxsteps=1200, extraprec=5000)
-    y3 = re([r for r in roots if fabs(im(r)) < mpf(10) ** -35][0])
-    y1 = [r for r in roots if im(r) > mpf(10) ** -35][0]
+    from exact_algebraic import all_roots_mp, real_root_in  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp(SADDLE)
+    y3, y1 = roots[0], roots[1]
     y2 = conj(y1)
-    rho = re([r for r in polyroots([1, 0, -1, -1], maxsteps=1200, extraprec=5000)
-              if fabs(im(r)) < mpf(10) ** -35][0])
+    rho = real_root_in([1, 0, -1, -1], 1, 2).approx()  # plastic number
 
     # ---- G1: the pair is ON the cut, exactly -------------------------------
     a4 = 1 - y1 * y2

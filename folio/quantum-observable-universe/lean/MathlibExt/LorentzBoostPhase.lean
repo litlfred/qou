@@ -22,7 +22,7 @@ Louis de Broglie's (1924) relativistic phase-harmony identities for a boosted re
    `k_dB = p / ħ` and `λ_dB = h / p` satisfy `λ_dB * k_dB = 2π` when `h = 2π * ħ`.
 -/
 
-namespace QOU.MathlibInfra.LorentzBoostPhase
+namespace LorentzBoostPhase
 
 variable {R : Type*} [Field R]
 
@@ -111,4 +111,4 @@ theorem deBroglie_wavelength_mul_wavenumber {p hbar : R} (hp : p ≠ 0) (hhbar :
   unfold deBroglieWavelength deBroglieWavenumber
   refine ⟨by field_simp, by field_simp⟩
 
-end QOU.MathlibInfra.LorentzBoostPhase
+end LorentzBoostPhase

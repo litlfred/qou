@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:01:10.139164+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-04T19:35:08.579975+00:00",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
   "assertions": [
     {
       "name": "alpha_em_not_at_100x_target",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "alpha-em-form-ladder",
   "scriptFile": "alpha_em_form_ladder_probe.py",
-  "scriptHash": "c4f92b5e5615",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "0f0d5509e9e6",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,11 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

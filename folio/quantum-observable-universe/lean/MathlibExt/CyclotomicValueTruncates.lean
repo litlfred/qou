@@ -29,7 +29,7 @@ Ref: [habiro2004] https://doi.org/10.2140/gt.2004.8.1127
 
 open Finset
 
-namespace QOU.Common
+namespace CyclotomicValueTruncates
 
 variable {R : Type*} [CommRing R]
 
@@ -68,4 +68,4 @@ theorem cyclotomic_value_truncates
     rw [qPochDiag_eq_zero_of_ge ζ hζ hk.2, mul_zero]
   rw [hz, zero_add]
 
-end QOU.Common
+end CyclotomicValueTruncates

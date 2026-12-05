@@ -38,7 +38,7 @@ namespace QOU.HeckeTemperleyLieb.TLMeridian
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLPositiveLoop QOU.HeckeTemperleyLieb.TLHopfRow
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 
 /-! ## Two cap identities -/
 
@@ -54,10 +54,10 @@ theorem cap_sq {m : ℕ} (X Y : TLFin K δ (m + 2))
     (hY : Commute Y (e K δ adjFin (Fin.last (m + 1))))
     (hXY : e K δ adjFin (Fin.castSucc (Fin.last m)) * X * e K δ adjFin (Fin.castSucc (Fin.last m))
       = Y * e K δ adjFin (Fin.castSucc (Fin.last m)))
-    (hA : A ≠ 0) :
+    (hA : IsUnit A) :
     e K δ adjFin (Fin.last (m + 1)) * (crossing δ A (Fin.castSucc (Fin.last m)) * X *
         crossing δ A (Fin.castSucc (Fin.last m))) * e K δ adjFin (Fin.last (m + 1))
-      = ((A ^ 2 * δ - 2) • X + A⁻¹ ^ 2 • Y) * e K δ adjFin (Fin.last (m + 1)) := by
+      = ((A ^ 2 * δ - 2) • X + Ring.inverse A ^ 2 • Y) * e K δ adjFin (Fin.last (m + 1)) := by
   set g := e K δ adjFin (Fin.last (m + 1))
   set g' := e K δ adjFin (Fin.castSucc (Fin.last m))
   have hgg : g * g' * g = g := last_adj δ m
@@ -70,20 +70,20 @@ theorem cap_sq {m : ℕ} (X Y : TLFin K δ (m + 2))
     rw [hXY, ← mul_assoc g Y, ← hY.eq]; simp only [mul_assoc]; rw [← mul_assoc g, hgg]
   have hexp : crossing δ A (Fin.castSucc (Fin.last m)) * X *
       crossing δ A (Fin.castSucc (Fin.last m))
-      = A ^ 2 • X - (A * A⁻¹) • (X * g') - (A * A⁻¹) • (g' * X) + A⁻¹ ^ 2 • (g' * X * g') := by
+      = A ^ 2 • X - (A * Ring.inverse A) • (X * g') - (A * Ring.inverse A) • (g' * X) + Ring.inverse A ^ 2 • (g' * X * g') := by
     unfold crossing
     simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     module
   rw [hexp]
   simp only [mul_add, mul_sub, add_mul, sub_mul, mul_smul_comm, smul_mul_assoc, h1, h2, h3, h4]
-  rw [mul_inv_cancel₀ hA]
+  rw [Ring.mul_inverse_cancel _ hA]
   module
 
 /-- **Reidemeister II through a cap.** If `X` commutes with the last generator `e`, then
 `e σ' X σ'⁻¹ e = e e' X e' e`. -/
 theorem cap_conj_cap {m : ℕ} (X : TLFin K δ (m + 2))
-    (hX : Commute X (e K δ adjFin (Fin.last (m + 1)))) (hA : A ≠ 0)
-    (hδ : δ = A ^ 2 + A⁻¹ ^ 2) :
+    (hX : Commute X (e K δ adjFin (Fin.last (m + 1)))) (hA : IsUnit A)
+    (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) :
     e K δ adjFin (Fin.last (m + 1)) * (crossing δ A (Fin.castSucc (Fin.last m)) * X *
         crossingInv δ A (Fin.castSucc (Fin.last m))) * e K δ adjFin (Fin.last (m + 1))
       = e K δ adjFin (Fin.last (m + 1)) * (e K δ adjFin (Fin.castSucc (Fin.last m)) * X *
@@ -98,14 +98,14 @@ theorem cap_conj_cap {m : ℕ} (X : TLFin K δ (m + 2))
     rw [mul_assoc, mul_assoc, hX.eq]; simp only [← mul_assoc]; rw [hgg]
   have hexp : crossing δ A (Fin.castSucc (Fin.last m)) * X *
       crossingInv δ A (Fin.castSucc (Fin.last m))
-      = (A * A⁻¹) • X - A ^ 2 • (X * g') - A⁻¹ ^ 2 • (g' * X) + (A⁻¹ * A) • (g' * X * g') := by
+      = (A * Ring.inverse A) • X - A ^ 2 • (X * g') - Ring.inverse A ^ 2 • (g' * X) + (Ring.inverse A * A) • (g' * X * g') := by
     unfold crossing crossingInv
     simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     module
   rw [hexp]
   simp only [mul_add, mul_sub, add_mul, sub_mul, mul_smul_comm, smul_mul_assoc, h1, h2, h3]
-  rw [mul_inv_cancel₀ hA, inv_mul_cancel₀ hA]
-  have hd : δ • (X * g) = A ^ 2 • (X * g) + A⁻¹ ^ 2 • (X * g) := by rw [← add_smul, ← hδ]
+  rw [Ring.mul_inverse_cancel _ hA, Ring.inverse_mul_cancel _ hA]
+  have hd : δ • (X * g) = A ^ 2 • (X * g) + Ring.inverse A ^ 2 • (X * g) := by rw [← add_smul, ← hδ]
   rw [hd]
   module
 
@@ -114,15 +114,15 @@ theorem cap_conj_cap {m : ℕ} (X : TLFin K δ (m + 2))
 variable (δ A) in
 /-- `Ω_n ∈ TL_{n+1}`: what is left of `hopfW (n + 1)` after its loop strand is closed. -/
 noncomputable def omega : ∀ n : ℕ, TLFin K δ n
-  | 0 => (A ^ 2 * δ - 2 + A⁻¹ ^ 2 * δ) • 1
-  | n + 1 => (A ^ 2 * δ - 2) • hopfW δ A (n + 1) + A⁻¹ ^ 2 • incl δ n (omega n)
+  | 0 => (A ^ 2 * δ - 2 + Ring.inverse A ^ 2 * δ) • 1
+  | n + 1 => (A ^ 2 * δ - 2) • hopfW δ A (n + 1) + Ring.inverse A ^ 2 • incl δ n (omega n)
 
 theorem incl_crossing' {m : ℕ} (i : Fin m) :
     incl δ m (crossing δ A i) = crossing δ A (Fin.castSucc i) := incl_crossing i
 
 /-- **Closing the loop strand of the Hopf word.**
 `e · ι(hopfW (n+1)) · e = ι(ι(Ω_n)) · e`. -/
-theorem cap_hopf (hA : A ≠ 0) : ∀ n : ℕ,
+theorem cap_hopf (hA : IsUnit A) : ∀ n : ℕ,
     e K δ adjFin (Fin.last (n + 1)) * incl δ (n + 1) (hopfW δ A (n + 1)) *
         e K δ adjFin (Fin.last (n + 1))
       = incl δ (n + 1) (incl δ n (omega δ A n)) * e K δ adjFin (Fin.last (n + 1))
@@ -165,25 +165,25 @@ theorem aug_hopfW (n : ℕ) : augmentation K δ adjFin (hopfW δ A n) = A ^ (2 *
   rw [this, List.map_const', List.prod_replicate, hopfList_length]
 
 /-- **The loop scalar.** `aug(Ω_n) = A^{2n+4} + A^{−(2n+4)}`. -/
-theorem aug_omega (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) : ∀ n : ℕ,
-    augmentation K δ adjFin (omega δ A n) = A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)
+theorem aug_omega (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) : ∀ n : ℕ,
+    augmentation K δ adjFin (omega δ A n) = A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)
   | 0 => by
-    have hB : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
+    have hB : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
     simp only [omega, map_smul, map_one, smul_eq_mul, mul_one]
     rw [hδ]
-    linear_combination 2 * (A * A⁻¹ + 1) * hB
+    linear_combination 2 * (A * Ring.inverse A + 1) * hB
   | n + 1 => by
-    have hB : A * A⁻¹ = 1 := mul_inv_cancel₀ hA
+    have hB : A * Ring.inverse A = 1 := Ring.mul_inverse_cancel _ hA
     simp only [omega, map_add, map_smul, aug_incl, smul_eq_mul, aug_hopfW, aug_omega hA hδ n]
     rw [hδ]
-    linear_combination 2 * A ^ (2 * n + 2) * (A * A⁻¹ + 1) * hB
+    linear_combination 2 * A ^ (2 * n + 2) * (A * Ring.inverse A + 1) * hB
 
 /-- **One loop around `p_n` is a scalar.** Closing the loop strand of `hopfW (n+1)` on the
 Jones–Wenzl projector `p_n` multiplies it by `A^{2n+4} + A^{−(2n+4)} = q^{n+2} + q^{−(n+2)}`. -/
-theorem jw_cap_hopf (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) (hS : JWSpec δ n) :
+theorem jw_cap_hopf (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) (hS : JWSpec δ n) :
     incl δ (n + 1) (incl δ n (jw δ n)) * e K δ adjFin (Fin.last (n + 1)) *
         incl δ (n + 1) (hopfW δ A (n + 1)) * e K δ adjFin (Fin.last (n + 1))
-      = (A ^ (2 * n + 4) + A⁻¹ ^ (2 * n + 4)) •
+      = (A ^ (2 * n + 4) + Ring.inverse A ^ (2 * n + 4)) •
         (incl δ (n + 1) (incl δ n (jw δ n)) * e K δ adjFin (Fin.last (n + 1))) := by
   have h := cap_hopf (δ := δ) hA n
   calc _ = incl δ (n + 1) (incl δ n (jw δ n)) * (e K δ adjFin (Fin.last (n + 1)) *
@@ -221,7 +221,7 @@ theorem incl_crossingInv {m : ℕ} (i : Fin m) :
 
 /-- **The passing loop closes to the same meridian.**
 `e · ι(loop n c) · e = ι(ι(ι^c Ω_n)) · e`. -/
-theorem cap_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ c : ℕ,
+theorem cap_loop (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2) (n : ℕ) : ∀ c : ℕ,
     e K δ adjFin (Fin.last (n + c + 1)) * incl δ (n + c + 1) (loop δ A n c) *
         e K δ adjFin (Fin.last (n + c + 1))
       = incl δ (n + c + 1) (incl δ (n + c) (omegaC δ A n c)) *
@@ -255,7 +255,7 @@ theorem cap_loop (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2) (n : ℕ) : ∀ 
 
 /-- **Reidemeister II through the closure.** For a Markov trace with `δε = 1`,
 `τ(ι(x)·σ·ι(w)·σ⁻¹) = τ(ι(x)·e·ι(w)·e)`. -/
-theorem trace_conj {ε : K} (T : MarkovTower δ ε) (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+theorem trace_conj {ε : K} (T : MarkovTower δ ε) (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
     (hε : δ * ε = 1) {m : ℕ} (x w : TLFin K δ m) :
     T.τ (m + 1) (incl δ m x * (crossing δ A (Fin.last m) * incl δ m w *
         crossingInv δ A (Fin.last m)))
@@ -263,8 +263,8 @@ theorem trace_conj {ε : K} (T : MarkovTower δ ε) (hA : A ≠ 0) (hδ : δ = A
         e K δ adjFin (Fin.last m))) := by
   set g := e K δ adjFin (Fin.last m)
   have hexp : crossing δ A (Fin.last m) * incl δ m w * crossingInv δ A (Fin.last m)
-      = (A * A⁻¹) • incl δ m w - A ^ 2 • (incl δ m w * g) - A⁻¹ ^ 2 • (g * incl δ m w)
-        + (A⁻¹ * A) • (g * incl δ m w * g) := by
+      = (A * Ring.inverse A) • incl δ m w - A ^ 2 • (incl δ m w * g) - Ring.inverse A ^ 2 • (g * incl δ m w)
+        + (Ring.inverse A * A) • (g * incl δ m w * g) := by
     unfold crossing crossingInv
     simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
     module
@@ -277,14 +277,14 @@ theorem trace_conj {ε : K} (T : MarkovTower δ ε) (hA : A ≠ 0) (hδ : δ = A
   rw [hexp]
   simp only [mul_add, mul_sub, mul_smul_comm, map_add, map_sub, map_smul, t1, t2, t3,
     smul_eq_mul]
-  rw [mul_inv_cancel₀ hA, inv_mul_cancel₀ hA]
-  have : T.τ m (x * w) - A ^ 2 * (ε * T.τ m (x * w)) - A⁻¹ ^ 2 * (ε * T.τ m (x * w))
+  rw [Ring.mul_inverse_cancel _ hA, Ring.inverse_mul_cancel _ hA]
+  have : T.τ m (x * w) - A ^ 2 * (ε * T.τ m (x * w)) - Ring.inverse A ^ 2 * (ε * T.τ m (x * w))
       = (1 - δ * ε) * T.τ m (x * w) := by linear_combination (ε * T.τ m (x * w)) * hδ
   rw [one_mul, one_mul, this, hε, sub_self, zero_mul, zero_add]
 
 /-- **Meridian removal.** For a Markov trace with `δε = 1`, closing the last strand of
 `ι(x)·loop n (c+1)` leaves `ε` times the trace of `x·ι(ι^c Ω_n)`. -/
-theorem trace_loop {ε : K} (T : MarkovTower δ ε) (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+theorem trace_loop {ε : K} (T : MarkovTower δ ε) (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
     (hε : δ * ε = 1) (n c : ℕ) (x : TLFin K δ (n + c + 1)) :
     T.τ (n + c + 2) (incl δ (n + c + 1) x * loop δ A n (c + 1))
       = ε * T.τ (n + c + 1) (x * incl δ (n + c) (omegaC δ A n c)) := by

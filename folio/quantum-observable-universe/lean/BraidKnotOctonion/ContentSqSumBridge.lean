@@ -35,14 +35,14 @@ open YoungDiagram Finset
 theorem contentSqSum_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
     JucysMurphy.contentSqSum (ofRowLens L hsort)
       = IdentityI.sumSqContents L := by
-  rw [JucysMurphy.contentSqSum, QOU.Mathlib.Schensted.cells_biUnion L hsort,
-    Finset.sum_biUnion (QOU.Mathlib.Schensted.rows_pairwiseDisjoint _ L.length)]
+  rw [JucysMurphy.contentSqSum, Schensted.cells_biUnion L hsort,
+    Finset.sum_biUnion (Schensted.rows_pairwiseDisjoint _ L.length)]
   show ∑ i ∈ Finset.range L.length, _
       = ∑ i ∈ Finset.range L.length,
           ∑ j ∈ Finset.range (L.getD i 0), ((j : ℤ) - (i : ℤ)) ^ 2
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [row_eq_prod, Finset.sum_product, Finset.sum_singleton,
-    QOU.Mathlib.Schensted.rowLen_getD]
+    Schensted.rowLen_getD]
   rfl
 
 /-- Subtracting the row-list content-square sum from the cell-indexed content-square sum cancels to zero (`qou-ircb`). -/

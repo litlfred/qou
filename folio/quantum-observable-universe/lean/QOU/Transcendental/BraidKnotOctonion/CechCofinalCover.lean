@@ -35,7 +35,7 @@ sphere (McCord) is not attempted. Bean `qou-skn4`.
 
 universe w' w v u
 
-namespace QOU.CentralExtension.CechGerbe
+namespace CentralExtension.CechGerbe
 
 open CategoryTheory Opposite
 
@@ -106,9 +106,9 @@ noncomputable def cechH2EquivCofinal : CechH2 𝒜 Cov ≃ H2 𝒰₀.obj 𝒜 w
   left_inv := toCech_toCofinal hcomm 𝒰₀ h₀ cof
   right_inv := toCofinal_toCech hcomm 𝒰₀ h₀ cof
 
-end QOU.CentralExtension.CechGerbe
+end CentralExtension.CechGerbe
 
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 
 open CategoryTheory TopologicalSpace CechGerbe
 
@@ -142,4 +142,4 @@ noncomputable def cechH2EquivMinimal {𝒜 : (Opens X)ᵒᵖ ⥤ GrpCat.{w}}
     CechH2 𝒜 (IsOpenCover (X := X)) ≃ H2 (minimalCover X).obj 𝒜 :=
   cechH2EquivCofinal hcomm (minimalCover X) minimalCover_isOpenCover minimalCover_refines
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech

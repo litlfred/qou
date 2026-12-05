@@ -30,6 +30,7 @@ Declaration names and namespace are unchanged by the split.
 -/
 
 namespace QOU.Archimedean.SubstantiveFillers
+open _root_.ClausenFunctionMathlibFiller
 
 /-! ## (2) Pentagon identity for `Cl_2` -/
 
@@ -113,8 +114,8 @@ class FaddeevKashaevQuasiClassicalLimit
       Tauberian estimate closing it is the open Mathlib input. -/
   convergence_holds :
     Filter.Tendsto
-      (fun n => (1 - q n) * Real.log (QOU.QPochhammer.partialProductLocal (q n) x n))
-      Filter.atTop (nhds (QOU.QPochhammer.LiTwo x))
+      (fun n => (1 - q n) * Real.log (QPochhammer.partialProductLocal (q n) x n))
+      Filter.atTop (nhds (QPochhammer.LiTwo x))
 
 /-- **Conditional theorem (sorry-free).** Given the
     Faddeev-Kashaev class, the boundary case at `x = 0` is

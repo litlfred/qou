@@ -8,7 +8,7 @@ import Mathlib.Tactic.LinearCombination
 
 The energy reading `U = −q ∂_q log m` (def:mass-identity) is the logarithmic derivative along
 `q ∂_q`, the invariant vector field of the multiplicative group `G_m`
-(`QOU.FormalGroups.multiplicative`). At `q = 1` it needs no analysis. The **tangent map**
+(`FormalGroups.multiplicative`). At `q = 1` it needs no analysis. The **tangent map**
 
     tangent : R[q, q⁻¹] →+* R[ε]/(ε²),   q ↦ 1 + ε
 

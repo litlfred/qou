@@ -1,0 +1,11 @@
+{
+  "status": "unknown",
+  "searched": [
+    {
+      "where": "https://www-nds.iaea.org/amdc (IAEA Atomic Mass Data Center, the distributor)",
+      "result": "not reachable from this session's network egress policy; the index page was readable through a fetch tool and lists mass_1.mas20 as an AME2020 file, but states no data licence in the text returned",
+      "on": "2026-12-04"
+    }
+  ],
+  "note": "AME2020 is published in Chinese Physics C 45, 030002 and 030003 (2021). The terms for reuse of the mass tables are NOT established here."
+}

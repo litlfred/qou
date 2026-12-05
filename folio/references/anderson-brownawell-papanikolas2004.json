@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "anderson-brownawell-papanikolas2004",
+  "type": "article-journal",
+  "title": "Determination of the algebraic relations among special $\\Gamma$-values in positive characteristic",
+  "author": [
+    {
+      "family": "Anderson",
+      "given": "Greg W."
+    },
+    {
+      "family": "Brownawell",
+      "given": "W. Dale"
+    },
+    {
+      "family": "Papanikolas",
+      "given": "Matthew A."
+    }
+  ],
+  "container-title": "Annals of Mathematics (2)",
+  "volume": "160",
+  "issue": "1",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "URL": "https://annals.math.princeton.edu/2004/160-1/p06",
+  "arxiv": "math/0207168",
+  "note": "All algebraic relations over the algebraic closure of F_q(θ) among special values of Thakur's geometric Γ and π̃ come from the standard functional equations: the function-field analogue of the Rohrlich–Lang conjecture. Multiplicative form stated as the cited class AndersonBrownawellPapanikolas (MathlibExt/FunctionField/AndersonBrownawellPapanikolas.lean). Record checked on the Annals page and arXiv (2026-12-04); page range not checked."
+}
