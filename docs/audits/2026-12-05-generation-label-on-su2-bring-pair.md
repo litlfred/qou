@@ -348,3 +348,15 @@ sphere has H₁ = 0. The Poincaré sphere's π₁ = 2I does contain Z3, but its 
 Status: worked by hand; the exact-integer check `computations/probes/su2_bring_generation_label/seifert_245_check.py`
 only re-states the arithmetic on the cone orders and H₁ orders and does not compute the Seifert invariants of
 figure-eight +2. No ruling, no N row changed.
+
+## Addendum 12: library source for the {5,4} map and the S₅ action
+
+Library paper `library/arxiv-2402.08782v1` (Hecke–Farey coordinates for Bring's surface; Thm 1 and §2, §9).
+It proves there is a unique regular map of type {5,4} of genus 4 with automorphism group S₅, and gives the
+epimorphism Γ(2,5,4) → S₅, X ↦ (1 5), Y ↦ (5 4 3 2 1), Z ↦ (2 3 4 5), kernel a surface group of index 120
+(Bring's surface = H/H₄(5); counts 30 vertices, 60 edges, 24 faces, χ = −6). These counts match the map built in
+`pic3_split_test.py` (addendum 5), so the construction there is the same map as the paper's. Note the cone generators
+X (order 2) and Z (order 4) map to odd permutations and Y (order 5) to an even one, consistent with the
+point-stabiliser result (Z5/Z4/Z2 only, no Z3). The paper's explicit 24-vertex Hecke–Farey coordinate table and side
+pairings (its Table 3) were not used here: I checked only the theorem and generators, not that the script's S₅
+action equals the paper's under an explicit isomorphism. That identification is the remaining step.
