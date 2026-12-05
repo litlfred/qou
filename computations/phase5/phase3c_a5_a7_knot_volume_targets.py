@@ -20,6 +20,9 @@ This is RESEARCH-LEVEL — no systematic atom→knot rule is known for
 A=5-7. The probe identifies target volumes for knot-census search.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 # Path bridge (subdirectory refactor — Phase 3, 2026-06-02).
@@ -74,7 +77,7 @@ def main():
     # Known knot volumes (m_e units)
     known = [
         ("²H (D)", 2, 1, AME_B_DEUTERON_MEV_VALIDATION, "6₂", 10.149),
-        ("³H (T)", 1, 2, 8.481821, "8₁₁", 18.224),
+        ("³H (T)", 1, 2, _NI.AME2020_B_H3_MEV, "8₁₁", 18.224),
         ("³He", 2, 1, AME_B_HE3_MEV_VALIDATION, "L6a4", 16.356),
         ("⁴He", 2, 2, AME_B_HE4_MEV_VALIDATION, "𝓑₃ (8G)", 8 * float(catalan_G)),
     ]
@@ -94,10 +97,10 @@ def main():
         ("⁵He", 2, 3, None, "unbound (resonance, T½ ≈ 7e-22 s)"),
         ("⁵Li", 3, 2, None, "unbound (resonance, T½ ≈ 3e-22 s)"),
         ("⁶Li", 3, 3, float(AME_B_LI6_MEV_VALIDATION), None),
-        ("⁶He", 2, 4, 29.26836, None),
-        ("⁶Be", 4, 2, 26.92274, None),
-        ("⁷Li", 3, 4, 39.24451, None),
-        ("⁷Be", 4, 3, 37.60040, None),
+        ("⁶He", 2, 4, _NI.AME2020_B_He6_MEV, None),
+        ("⁶Be", 4, 2, _NI.AME2020_B_Be6_MEV, None),
+        ("⁷Li", 3, 4, _NI.AME2020_B_Li7_MEV, None),
+        ("⁷Be", 4, 3, _NI.AME2020_B_Be7_MEV, None),
     ]
 
     print(f"  {'Atom':>6s}  {'Z':>2s}  {'N':>2s}  {'B(AME) MeV':>12s}  {'B/m_e':>10s}  {'Note':>30s}")

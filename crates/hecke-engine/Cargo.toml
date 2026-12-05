@@ -165,6 +165,7 @@ name = "hecke-qvalues"
 path = "src/main.rs"
 
 [dependencies]
+qou-named-inputs = { path = "../qou-named-inputs" }  # named inputs (milestone qou-sdx0, bean sdx7)
 rustc-hash = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

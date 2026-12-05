@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.Adjoin.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -29,8 +29,8 @@ including the convention-D trace of `SchurWeyl.MarkovConventionD`.
 Bean `qou-078y` (Hecke cost bound: `(1 n)` is the transposition that attains the per-length
 maximum `M_n` below the thresholds `q*_n`).
 
-Base ring (§7c): generic `[CommRing R]`, `[Ring A] [Algebra R A]`; the convention-D value needs
-`[Field R]`.
+Base ring (§7c): generic `[CommRing R]`, `[Ring A] [Algebra R A]`; the convention-D value takes `q : Rˣ`
+with `q² + 1` a unit (over a field, `q ≠ 0` and `q² + 1 ≠ 0`).
 -/
 
 namespace QOU.Braiding.LongTransposition
@@ -99,8 +99,10 @@ theorem trace_longTransposition (hquad : ∀ i, s i * s i = h • s i + 1) (h1 :
   rw [longT, hmarkov m _ _ (up_mem s m) (down_mem s m), ← G, trace_G h z s tr hquad h1 hmarkov]
 
 /-- At convention D, `1 + h z_D = (q⁴ + 1)/(q² + 1)`. -/
-theorem one_add_h_zD {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    1 + (q - q⁻¹) * (q ^ 3 / (q ^ 2 + 1)) = (q ^ 4 + 1) / (q ^ 2 + 1) := by
-  field_simp; ring
+theorem one_add_h_zD {K : Type*} [CommRing K] (q : Kˣ) (hq2 : IsUnit ((q : K) ^ 2 + 1)) :
+    1 + ((q : K) - ↑q⁻¹) * ((q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1))
+      = ((q : K) ^ 4 + 1) * Ring.inverse ((q : K) ^ 2 + 1) := by
+  have hr := Ring.mul_inverse_cancel _ hq2
+  linear_combination (-1 : K) * hr + (-((q : K) ^ 2) * Ring.inverse ((q : K) ^ 2 + 1)) * Units.mul_inv q
 
 end QOU.Braiding.LongTransposition

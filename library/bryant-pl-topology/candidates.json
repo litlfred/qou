@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bryant-pl-topology",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/pltop.pdf",
+  "sha256": "eb5d25148f2b08f3a5994006fdb66a32c3c277ebfe85f144f71d56fbfe0f97cf"
+ },
+ "provenance": {
+  "title": "Piecewise linear topology",
+  "year": null
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

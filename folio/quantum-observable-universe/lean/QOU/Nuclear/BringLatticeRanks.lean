@@ -128,7 +128,8 @@ theorem chiH1_eq_two_stdSgn : chiH1 = 2 • chiStdSgn := by
 
 /-! ### Consequence for the magic set -/
 
-open QOU.Common
+open _root_.MagicNumbers
+open _root_.MagicNumbers
 
 /-- The magic numbers that are multiples of 4 are exactly `8, 20, 28`. -/
 theorem magic_four_dvd_iff (n : ℕ) (hn : Saturated n) :

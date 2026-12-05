@@ -17,7 +17,7 @@
   "paper_printed_digits": 10,
   "passes": true,
   "closed_form": "|tau_DG(5_2)| = |2 y_0 + 1| / (2 |y_0 - 1|)",
-  "closed_form_rel_diff": "0.0",
+  "closed_form_rel_diff": "1.55976053681846172534790033784056266175362512182070166494291e-71",
   "scope": "strengthens the c = 1 leg only; 5_2 is one-cusped and this says nothing new about c-dependence",
   "bears_on": [
     "bean qou-fl4t",
@@ -27,5 +27,14 @@
     "PR #4707",
     "PR #4708"
   ],
-  "timestamp": "2026-08-08T00:36:12+00:00"
+  "timestamp": "2026-12-04T19:30:37+00:00",
+  "scriptFile": "one_loop_ohtsuki_5_2_crosscheck_probe.py",
+  "scriptHash": "245466c12c2e",
+  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "engine": "python",
+  "computedAt": "2026-12-04T19:30:37.452865+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

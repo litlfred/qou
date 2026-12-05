@@ -172,10 +172,10 @@ class VdVWhiteheadLemma4 : Prop where
 theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
     (hMaj : Filter.Tendsto
       (fun N : ℕ => (2 * π / N) * Real.log (whiteheadLinkMajorant N))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2))) :
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2))) :
     Filter.Tendsto
       (fun N : ℕ => (2 * π / N) * Real.log ‖whiteheadLinkKashaev N‖)
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2)) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2)) := by
   have hpi := Real.pi_pos
   have h2pi : (0:ℝ) < 2 * π := by linarith
   obtain ⟨p, hp⟩ := VdVWhiteheadLemma4.phase_cost
@@ -184,7 +184,7 @@ theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
   -- restate the hypothesis in the `log(·)/N` normalisation the lemma uses
   have hMaj' : Filter.Tendsto
       (fun N : ℕ => Real.log (whiteheadLinkMajorant N) / (N:ℝ))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2 / (2 * π))) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2 / (2 * π))) := by
     refine (hMaj.div_const (2 * π)).congr (fun N => ?_)
     rcases eq_or_ne ((N:ℝ)) 0 with h | h
     · simp [h]
@@ -192,7 +192,7 @@ theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
   -- the sandwich, in `log(·)/N` form
   have key : Filter.Tendsto
       (fun N : ℕ => Real.log ‖whiteheadLinkKashaev N‖ / (N:ℝ))
-      Filter.atTop (nhds (QOU.Archimedean.Vol_Borromean / 2 / (2 * π))) := by
+      Filter.atTop (nhds (ClausenFunctionMathlibFiller.Vol_Borromean / 2 / (2 * π))) := by
     refine MathlibExt.tendsto_log_div_of_sandwich
       (m := fun N : ℕ => whiteheadLinkMajorant N / (N:ℝ) ^ p)
       (c := fun N : ℕ => (N:ℝ) ^ p) ?_ ?_ ?_ ?_ ?_ ?_
@@ -232,8 +232,8 @@ theorem tendsto_log_norm_whiteheadLinkKashaev_of_majorant [VdVWhiteheadLemma4]
       ring
   -- undo the `2π` normalisation
   have hfin := key.const_mul (2 * π)
-  rw [show (2 * π) * (QOU.Archimedean.Vol_Borromean / 2 / (2 * π))
-      = QOU.Archimedean.Vol_Borromean / 2 by field_simp] at hfin
+  rw [show (2 * π) * (ClausenFunctionMathlibFiller.Vol_Borromean / 2 / (2 * π))
+      = ClausenFunctionMathlibFiller.Vol_Borromean / 2 by field_simp] at hfin
   exact hfin.congr (fun N => by ring)
 
 end QOU.Knot.FigureEightVolume

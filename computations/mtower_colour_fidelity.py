@@ -142,7 +142,7 @@ def main() -> int:
 
     def f(x):
         # Lean-backed Fock-Goncharov `[CommRing R]` slot evaluator (`ColourFidelity.formalSlotFSeries`):
-        # uses cached `[n]_q` ladder for |x| < 1/q (zero log1p calls) and slot product for |x| >= 1/q.
+        # f = h ln E(x), E the Euler divided-power series (one series for all x, one log1p; owner 2026-12-04).
         return slot_f_commring_mpf(x, q, q_inv, eps=mp.mpf(10) ** -(WORK_DPS + 5))
 
     f_li2 = F2C.M.tower_term_li2q  # -Li_2^q(-x), production definition, for the identity check
