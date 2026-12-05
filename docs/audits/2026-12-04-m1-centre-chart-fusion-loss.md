@@ -199,18 +199,29 @@ three-body letter is a sufficient carrier of a positive u₃ in the centre chart
 **Complementary mechanism (M5, PR #11420, `computations/probes/mtower/m5_connected_sum_probe.py`):** the centre chart is
 strictly sub-multiplicative under connected sum (R̂^Z(W₁#W₂)/(R̂₁R̂₂) = 0.73 to 0.99 at k = 1..3; herm is exactly
 multiplicative). So any #-decomposable part of a bound word that the piece split does not separate also reads as
-anti-bound. This acts beside the spectator dilution D of §2, not in place of it; D alone already accounts for the P-cell
-sign on the common-strand comparison.
+anti-bound. M5 later checked that production's bound pieces bond(0) + shifted(Y,1) share two strands, so they are not braid
+connected sums and this mechanism does not act on them. The P-cell sign rests on the spectator dilution D of §2.
 
 **⁴He, F9c's four-body Brunnian `B4-Com` (commutator of commutators), k = 1** (`m1_brunnian_centre_probe.4He.K1.out.txt`):
 centre x(split) 0.2338, x(+coupler) 0.2755, so u₄ = −0.0372 (herm −0.00036). It anti-binds in both charts. So the
 three-body Borromean letter binds and this four-body letter does not, at the colours reached.
 
 **⁴He by the block route, any number of cables** (`computations/probes/mtower/m1_brunnian_block4_probe.py`, left-comb
-basis ((c₀c₁)_{e₁}c₂)_{e₂}…; output `m1_brunnian_block4_probe.4He.K7.out.txt`). It reproduces the direct k = 1 value
-exactly (and the ³H rows). u₄ (cumulative, dimensionless) for B4-Com: −0.0372 (k = 1), −0.1153 (k = 2), −0.0917 (k = 3).
-At k = 3 the level increment turned positive (x(split) 0.303 > x(+coupler) 0.250), so the sign of the limit is not settled
-yet. The tail past k = 3 is bounded by f(1)Σ_{k>3}τ_k = 0.66, which does not decide it. k = 3 took 4 min; k = 4 is running.
+basis ((c₀c₁)_{e₁}c₂)_{e₂}…; each pure generator A_g^± = σ_g^{±2} is built once as an arb_mat on the path basis; output
+`m1_brunnian_block4_probe.4He.K6.out.txt`). It reproduces the direct k = 1 value exactly.
+
+| k | x(split) | x(+B4-Com) | u₄ cumulative |
+|---|---|---|---|
+| 1 | 0.2338 | 0.2755 | −0.0372 |
+| 2 | 0.1578 | 0.2724 | −0.1153 |
+| 3 | 0.3029 | 0.2499 | −0.0917 |
+| 4 | 0.6583 | 0.1329 | +0.0503 |
+
+The sign flips to binding at k = 4. Tail past k = 4: |Σ_{k>4}| ≤ f(1)Σ_{k>4}τ_k = 0.8231 × 0.4884 = 0.402 (proved). So
+u₄ ∈ [−0.352, 0.452] dimensionless, that is **at most 2.06 MeV** in U-1. B4-Com is Brunnian on four cables, so its whole
+binding is the connected u₄, and AME's u₄ is ≈ 9.24 MeV. **The four-body Brunnian letter therefore cannot carry ⁴He's
+connected four-body binding: it gives at most 22 % of it, whatever the higher colours do.** (k = 4 took 8 min; k = 5 is
+running to tighten the interval.)
 
 **Search for a derived weight of the Brunnian channel (§4 open datum).** Corpus grep (folio, skills, qou-mass, Library) for
 Borromean / Brunnian / L6a4 with weight, amplitude, coefficient. Result: no inter-nucleon Brunnian weight is derived on file.

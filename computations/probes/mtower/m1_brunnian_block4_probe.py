@@ -67,6 +67,16 @@ def paths(cols, J):
     return [p for e, p in cur if e == J]
 
 
+@lru_cache(maxsize=None)
+def UT(a, b, c, J):
+    """Transpose of U: {f: [(e, value)]}."""
+    out = {}
+    for e, row in U(a, b, c, J).items():
+        for g, v in row.items():
+            out.setdefault(g, []).append((e, v))
+    return out
+
+
 def apply(vec, cols, gen, s):
     out = {}
     cols = list(cols)
@@ -78,28 +88,43 @@ def apply(vec, cols, gen, s):
             continue
         a = cols[0] if i == 1 else p[i - 2]
         b, c, Jl = cols[i], cols[i + 1], p[i]
-        Uo, Un = U(a, b, c, Jl), U(a, c, b, Jl)
+        Uo, UnT = U(a, b, c, Jl), UT(a, c, b, Jl)
         for g, u in Uo[p[i - 1]].items():
             w = u * lam(b, c, g, s) * v
-            for e2, row in Un.items():
-                if g in row:
-                    q2 = p[:i - 1] + (e2,) + p[i:]
-                    out[q2] = out.get(q2, 0) + row[g] * w
+            for e2, val in UnT.get(g, ()):
+                q2 = p[:i - 1] + (e2,) + p[i:]
+                out[q2] = out.get(q2, 0) + val * w
     cols[i], cols[i + 1] = cols[i + 1], cols[i]
     return out, tuple(cols)
 
 
 @lru_cache(maxsize=None)
 def T(cols, J, word):
+    """Trace of the cable braid on the channel-J multiplicity space. Consecutive equal letters (g, s), (g, s) are a
+    pure generator A_g^s: built once as an arb_mat on the path basis, then the word is a product of arb_mats."""
+    from flint import arb_mat
     ps = paths(cols, J)
+    m = len(ps)
+    idx = {p: i for i, p in enumerate(ps)}
+    i, M = 0, None
+    while i < len(word):
+        g, s = word[i]
+        step = 2 if i + 1 < len(word) and word[i + 1] == (g, s) else 1
+        A = arb_mat(m, m)
+        for j, p0 in enumerate(ps):
+            vec, c = {p0: arb(1)}, cols
+            for _ in range(step):
+                vec, c = apply(vec, c, g, s)
+            if c != cols:
+                raise ValueError("non-pure step; use the 3-cable vector route")
+            for p, v in vec.items():
+                A[idx[p], j] = v
+        M = A if M is None else A * M
+        i += step
     tot = arb(0)
-    for p0 in ps:
-        vec, c = {p0: arb(1)}, cols
-        for g, s in word:
-            vec, c = apply(vec, c, g, s)
-        assert c == cols
-        tot += vec.get(p0, arb(0))
-    return tot, len(ps)
+    for j in range(m):
+        tot += M[j, j]
+    return tot, m
 
 
 @lru_cache(maxsize=None)
