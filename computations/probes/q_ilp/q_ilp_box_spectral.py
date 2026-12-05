@@ -16,6 +16,7 @@ from bisect import bisect_left, bisect_right
 from itertools import product
 from pathlib import Path
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent)); sys.path.insert(0, str(_HERE))
 import photon_pair_chain_hadic_probe as B  # noqa: E402
@@ -343,7 +344,7 @@ def main() -> int:
            "probeB_trD_mean_certified_err_le": (mean_err.upper().str(6) if mean_err is not None else None),
            "pairs_needing_direct_scan": ambiguous, "endpoint_rechecks": rechecked,
            "seconds_char_tables": round(t1 - t0, 1), "seconds_states": round(time.time() - t1, 1)}
-    txt = json.dumps(f64_repr_strings(out), indent=1)
+    txt = json.dumps(q0_stamped(f64_repr_strings(out), "proton"), indent=1)
     print(txt)
     (_HERE / f"q_ilp_box_spectral_k{KMAX}_m{MMAX}.witness.json").write_text(txt + "\n")
     return 0

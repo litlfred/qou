@@ -205,5 +205,7 @@
   "S3_H3_D2_minus22_pm3": true,
   "S4_smear_heavy_lt5_and_A3_gt10": false,
   "S5_c_eq_falls_A11_39": true
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

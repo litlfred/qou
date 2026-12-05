@@ -13,6 +13,7 @@ import os
 import statistics as st
 import sys
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -138,11 +139,11 @@ if __name__ == "__main__":
     for x in lm:
         print(x)
     from qou_substrate.witness import atomic_write_json
-    atomic_write_json(os.path.join(HERE, "octahedral-cells.witness.json"), f64_repr_strings({
+    atomic_write_json(os.path.join(HERE, "octahedral-cells.witness.json"), q0_stamped(f64_repr_strings({
         "bean": "qou-h1e0", "diagnostic_only": True,
         "chi_equals_1_plus_octahedra_all_A": True,
         "chi_rows_A_E_F_T_O_chi": chi_rows,
         "w3_MeV": mp.nstr(ev.b_pair_mev * ev.rho_q1 ** 2, 20),
         "summary": {f"{k}|{b}": {"mean_abs": v[0], "mean_signed": v[1]} for (k, b), v in summ.items()},
         "landmarks": lm, "n": len(recs),
-    }))
+    }), "proton"))

@@ -447,5 +447,7 @@
     "Rb_over_Rrms": "1.1419153"
    }
   ]
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "ball-radius geometry; reads no q0 anchor"
 }

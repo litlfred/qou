@@ -7,6 +7,7 @@ arithmetic, no floats. Mathematics only; model units. Writes q_ilp_bond_minpoly.
 from __future__ import annotations
 import json, sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent)); sys.path.insert(0, str(_HERE))
 import photon_pair_chain_hadic_probe as B  # noqa: E402
@@ -29,7 +30,7 @@ def main() -> int:
             rows.append({"block": li, "bond": i, "dim": n, "minpoly_vanishes": zero})
             assert zero
     out = {"q0": str(Q), "polynomial": "(B - 1)(B + q^2)(B + q^-2)", "rows": rows}
-    txt = json.dumps(out, indent=1)
+    txt = json.dumps(q0_stamped(out, "proton"), indent=1)
     print(txt)
     (_HERE / "q_ilp_bond_minpoly.witness.json").write_text(txt + "\n")
     return 0
