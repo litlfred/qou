@@ -26,16 +26,17 @@ that make it so, by exact certificates, over every commutative ring of character
 The last is the Morse condition. By the implicit function theorem the curve near such a point is
 `z − z₀ = c · (X − a)² + O((X − a)³)` with `c = −∂²_X P / (2 ∂_z P) ≠ 0`: exactly two sheets
 meet, quadratically. The local model is `t² = s`, whose monodromy around `s = 0` swaps the two
-roots `±√s` and fixes the third sheet. That last step, the local monodromy of a nondegenerate
-critical value (Picard–Lefschetz in dimension one, the square-root model), is classical
-topology and is **not formalised** here: Mathlib has no monodromy of a branched cover in usable
-form. Everything it needs from the colour cubic is now a theorem, not a measurement.
+roots `±√s` and fixes the third sheet. Its algebraic content is proved in
+`ColourCubicSquareRootModel` (Puiseux sheets by Hensel's lemma over `R⟦s⟧`; the deck involution
+`s ↦ −s` swaps the two sheets through the branch point and fixes the third). What stays cited is
+only the archimedean step: that continuing the convergent sheets once around `z₀` acts as
+`s ↦ −s`.
 
 So "the shadow of each generator is the transposition of the two colliding sheets" rests on:
-these certificates (proved), plus the square-root local model (classical, cited), plus the
-identification of the aether connection's shadow with the colour-cubic cover (a model choice,
-not proved). The `q = 1` permutation shadow `εP` of `JimboImageTowerPermShadow` is the
-corresponding algebraic statement on the Hecke side.
+these certificates and the algebraic local model (proved), the one archimedean step (classical,
+cited), and the identification of the aether connection's shadow with the colour-cubic cover (a
+model choice, not proved). The `q = 1` permutation shadow `εP` of `JimboImageTowerPermShadow` is
+the corresponding algebraic statement on the Hecke side.
 
 Base ring: `CommRing R` with `CharZero R`; only `10, 20, 8000 ≠ 0` are used.
 

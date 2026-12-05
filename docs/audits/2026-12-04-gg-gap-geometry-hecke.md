@@ -222,10 +222,36 @@ commutative ring of characteristic zero, everything about the colour cubic that 
 - **morse_branch_point:** at every critical point of z, ∂²ₓP ≠ 0 and ∂_zP ≠ 0.
 
 What remains is one classical step and one model choice:
-- **Classical step (cited, not formalised):** the square-root local model. A nondegenerate
+- **Classical step (algebraic part now proved, §4c; archimedean step cited):** the square-root local model. A nondegenerate
   critical value of a one-dimensional projection has local monodromy equal to the swap of the two
   meeting sheets (Picard–Lefschetz in dimension one; Arnold, Gusein-Zade and Varchenko, Vol. II,
   Ch. 1). Mathlib has no branched-cover monodromy to formalise it with.
 - **Model choice (not proved):** that the aether shadow is the colour-cubic cover.
 
 The probe's numerical continuation is now a check of the classical step, not the evidence for it.
+
+### 4c. The square-root local model, algebraically (Carl, Dec 4 8:23 PM ET: "try to do the last formalization")
+
+Mathlib's `Henselian` module is not in our olean cache, so the formal implicit function theorem
+was written directly:
+
+- **`MathlibExt/PowerSeriesHensel.lean`** (namespace `PowerSeries.Hensel`, any commutative ring):
+  Hensel's lemma for `R⟦X⟧`. If `f ∈ R⟦X⟧[Y]` reduces mod `X` to a polynomial with a simple root
+  `w₀` (`f̄(w₀) = 0`, `f̄′(w₀)` a unit), the Newton iterates `w ↦ w − f(w)·f′(w)⁻¹` converge
+  `X`-adically to a root with constant term `w₀` (`root_spec`). Constructive: no completeness
+  instance, no choice beyond `Ring.inverse`.
+- **`BraidKnotOctonion/ColourCubicSquareRootModel.lean`** (any commutative ring): at a critical point
+  `P = ∂ₓP = 0` with `a = 3x₀ + z₀ + 1 = ∂²ₓP/2`, `b = ∂_zP`, put `z = z₀ − a b s²`. Then
+  `P(x₀ + b s w, z₀ − a b s²) = b² s² f(w)` with `f ≡ a(w² − 1) mod s`, so Hensel gives `w(0) = 1`.
+  Proved: `sheetPlus_root`, `sheetMinus_root` (the mirror `σ: s ↦ −s` fixes `z`),
+  `coeff_one_sheet_sub` (`x₊ − x₋ = 2bs + O(s²)`), `cubic_factor`
+  (`P(Y, z) = (Y − x₊)(Y − x₋)(Y − x₃)` over `R⟦s⟧`), `constantCoeff_thirdSheet` (`x₃(0) = x₀ − a`),
+  and `transposition`: with `∂²ₓP` and `2∂_zP` units, the three sheets are as stated and `σ` swaps
+  `x₊ ↔ x₋` and fixes `x₃`. Over a char-0 field the unit hypotheses are `morse_branch_point`.
+
+Remaining, now exactly one archimedean step (cited): the series converge (they are algebraic) and
+continuing `s = √((z₀ − z)/(ab))` once around `z₀` is `s ↦ −s`, so the loop monodromy is `σ`.
+The model choice "aether shadow = colour-cubic cover" is unchanged (not proved, not wired).
+Literature: Eisenbud, *Commutative Algebra*, Thm. 7.3 (Hensel); Arnold–Gusein-Zade–Varchenko
+Vol. II Ch. 1 (Picard–Lefschetz). The Newton proof is standard; nothing here is new mathematics,
+it is the formal record that the transposition shadow needs only the one cited step.
