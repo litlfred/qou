@@ -1,4 +1,4 @@
-import QOU.MassTheory.SurfaceExponentIsDimension
+import QOU.Transcendental.MassTheory.SurfaceExponentIsDimension
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

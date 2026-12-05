@@ -1,4 +1,4 @@
-import QOU.MassTheory.CoordinationSurfaceDeficit
+import QOU.Transcendental.MassTheory.CoordinationSurfaceDeficit
 import Mathlib.Tactic
 
 /-!
