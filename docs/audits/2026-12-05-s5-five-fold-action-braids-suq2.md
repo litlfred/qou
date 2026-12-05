@@ -106,3 +106,51 @@ Scope (a). No gap closes and no number moves. Gain: the √5-swap / odd-permutat
 check on the braiding side (B1, B2) and a geometric one on the pentagon (C1). Not run: the full hexagon equations, SU(2)_3 Frobenius–Schur
 indicators, any tetrahedron-equation solution. No Lean written: no new statement beyond the already-compiled `FibonacciAtRootOfUnity.lean`
 was verified; a hypothesis-only class for B1 would only restate a computation done here with sympy, not a compiled proof.
+
+# Parts E–F: Yang–Baxter, pursued (owner: "pursue Yang–Baxter heavily, I think this is where it is")
+Probe `computations/probes/s5_averaging/yang_baxter_hecke_probe.py`, output `yang_baxter_hecke_out.txt` (exact sympy, symbolic in q). Nothing wired.
+
+## Literature (first; from memory, not re-read)
+Jones 1983/87 (Hecke representations, Markov trace), Wenzl 1988 (Hecke algebras of type A_n at roots of unity), Dipper–James 1986/87 and
+Lascoux–Leclerc–Thibon (blocks of H_n(q) at e-th roots by e-cores; Brauer line for hooks, e = n), Fayers (weight-1 blocks), Kazhdan–Wenzl 1993,
+Ostrik 2003. The S₅ mod-5 Brauer tree 1–4–6–4–1 (hooks) is classical.
+
+## Preregistration (before the run)
+- **E1.** On the 2-dimensional 3-strand fusion block with F = [[a,b],[b,−a]], F² = 1, a = 1/[2]_q, the Yang–Baxter relation for B₁ = diag(1,x),
+  B₂ = F B₁ F has solutions exactly x ∈ {1, −q², −q⁻²}. I.e. YB with this F *is* the Hecke family (eigenvalue ratio −q^{±2}).
+  Negative if another root appears or if −q^{±2} fails.
+- **E2.** The pentagon-golden locus a² + a = 1 is [2]² = [2] + 1, equivalently Φ₁₀(q) = 0. Negative otherwise.
+- **F1.** At q² a primitive 5th root, H₅(q) has blocks by 5-core: principal block = the five hook shapes with dims 1,4,6,4,1 (Brauer line), and
+  (3,2), (2,2,1) are defect-zero blocks (dim 5 each, semisimple).
+- **F2.** Sign twist (conjugate partition) reverses the line; its unique fixed node is (3,1,1), the A₅-split shape.
+- **F3.** The SU(2)₃ (Fibonacci) quotient of TL₅ is the sum of the two-row survivors; dim End(V⊗5) = Σ m².
+
+## Results (all passed)
+| Item | Result |
+|---|---|
+| E1 | all four YB entries factor as (x−1)(x+q²)(q²x+1)·(units); the cubic has exactly roots 1, −q², −q⁻² |
+| E2 | a² + a − 1 ∝ Φ₁₀(q), single irreducible factor |
+| F1 | principal block {(5),(4,1),(3,1,1),(2,1,1,1),(1⁵)} dims 1,4,6,4,1; (3,2) and (2,2,1) alone, dim 5 |
+| F2 | conjugation reverses the line; fixed node (3,1,1) |
+| F3 | A₄-path count: m(spin 3/2) = 3, m(spin 1/2) = 5, Σ m² = 34 = 3² + 5² |
+
+## Reading
+1. **Yang–Baxter fixes the Hecke family, and the golden point is a single cyclotomic condition.** With F² = 1 and a = 1/[2]_q the nontrivial YB
+   roots are exactly the Hecke eigenvalue ratios −q^{±2} (E1); the Fibonacci pentagon (a² + a = 1) sits at Φ₁₀(q) = 0 (E2).
+   So the corpus's Hecke σ (eigenvalues q, −q⁻¹), the Fibonacci braiding and the Yang–Lee braiding are *one* family at four values of q² ∈ primitive
+   5th roots. In particular the four structures {Fib, Fib̄, YL, ȲL} found in part B are H_n(q) at the four primitive 5th roots q².
+2. **The two Z/2's are q ↦ q⁻¹ and the √5 swap.** Mirror = bar involution q ↦ q⁻¹ (ζ ↦ ζ⁻¹, even, already the corpus's bar parity). The odd S₅ element acts
+   as the Galois element ζ ↦ ζ² (Fib ↔ YL). Together they give Gal(ℚ(ζ₅)/ℚ) = Z/4 acting on the specialisations q² of the corpus's own Hecke algebra.
+   "Average over representations" is then a trace over this Z/4 orbit: for a Laurent polynomial P(t) = Σ c_n tⁿ in t = q²,
+   Σ over primitive 5th roots of P = 5·(sum of c_n with 5 | n) − P(1). This is a concrete operation, not run on any corpus observable yet.
+3. **At the mod-5 point the S₅/A₅ question is a Brauer-tree statement.** H₅ at e = 5 has principal block = the hook line 1–4–6–4–1 with simples 1, 3, 3, 1;
+   sign twist reverses the line and fixes only (3,1,1) = S₂ + S₃ (two 3-dimensional simples), the Hecke-at-root-of-unity analogue of 3 ⊕ 3′. The SU(2)₃
+   quotient keeps S₂ (spin 3/2, m = 3) and the defect-zero 5 (spin 1/2, m = 5), and not S₃. This repeats part A's conclusion at the root of unity: SU_q(2) sees
+   only one of the two 3-dimensional halves. Parallel, not proved to be the same structure as the A₅ restriction 3 ⊕ 3′ (different groups; q = 1 versus q² = ζ₅).
+4. **What this says about "where it is".** The five-fold structure and the corpus's Yang–Baxter are the same object: the Hecke family at q² ∈ μ₅. S₅ at q = 1 degenerates to the mod-5
+   Brauer line at e = 5; the corpus's real q₀ > 1 is the same family away from the root of unity, with a = 1/[2]_{q₀} ≈ 0.497 against the golden a = 1/φ ≈ 0.618.
+
+## Verdict
+Scope (a), no number moves, nothing wired, no Lean class compiled (E1 is a polynomial identity proved here by sympy, not Lean; stating it as a Lean class would be a
+restatement, so none written). Untried next steps, in order of value: (i) Galois/Ramanujan average of the Jones/Markov value of the corpus words
+(photon, electron σ₀σ₁σ₀, β_Bor) over the four 5th roots; (ii) the full hexagon (not only YB) via R^{ττ}_1, R^{ττ}_τ twist data; (iii) SU(3)₂-type three-row shapes at q² ∈ μ₅ for the (3,1,1) block.
