@@ -6,6 +6,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Algebra.GeomSum
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.Calculus.Deriv.ZPow
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 
 /-!
@@ -116,21 +118,57 @@ private lemma single_term_limit_pos_one :
     The general proof requires Mathlib's polynomial continuity or
     Filter.Tendsto infrastructure. With `lake build`, use:
       Polynomial.eval_geom_sum + Polynomial.continuous_eval -/
-/-- **External axiom (L'Hôpital): the q-bracket limit
+section SingleTermLimit
+open Filter Topology
+
+/-- **The q-bracket limit (proved; was an external axiom until 2026-12-05)
     `(q^{2s} − 1) / (q² − 1) → s` as `q → 1`.**
 
-    Standard ε-δ continuity statement for a Polynomial-rational
-    function; the limit is `s` by direct L'Hôpital evaluation.
-    Pending Mathlib's Polynomial.continuous_eval + Filter.Tendsto
-    integration. -/
+    Standard ε-δ statement; the limit is the derivative of
+    `x ↦ x ^ s` at `x = 1`, composed with `q ↦ q²`. -/
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
 --      polynomials," Ann. Math. 126 (1987). Verified against the
 --      published version.
 -- Ref: [leitner2026] Ch. 6, §q-momentum
-private axiom single_term_limit (s : ℤ) :
+-- (Was a `private axiom` until 2026-12-05; proved from the derivative of
+-- `x ↦ x ^ s` at `1`, bean `qou-i6cn`.)
+private theorem single_term_limit (s : ℤ) :
     ∀ ε > 0, ∃ δ > 0, ∀ q : ℝ, 0 < |q - 1| → |q - 1| < δ →
-      |(q ^ (2 * s) - 1) / (q ^ 2 - 1) - ↑s| < ε
+      |(q ^ (2 * s) - 1) / (q ^ 2 - 1) - ↑s| < ε := by
+  -- derivative of x ↦ x^s at 1 is s
+  have hd : HasDerivAt (fun x : ℝ => x ^ s) ((s : ℝ) * (1 : ℝ) ^ (s - 1)) 1 :=
+    hasDerivAt_zpow s 1 (Or.inl one_ne_zero)
+  simp only [one_zpow, mul_one] at hd
+  have hslope := hasDerivAt_iff_tendsto_slope.mp hd
+  -- q ↦ q² tends to 1 within the punctured neighbourhood
+  have hsq : Tendsto (fun q : ℝ => q ^ 2) (𝓝[≠] 1) (𝓝[≠] 1) := by
+    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+    · have : Tendsto (fun q : ℝ => q ^ 2) (𝓝 1) (𝓝 (1 ^ 2)) :=
+        (continuous_pow 2).tendsto 1
+      simpa using this.mono_left nhdsWithin_le_nhds
+    · have hpos : ∀ᶠ q in 𝓝[≠] (1 : ℝ), 0 < q :=
+        nhdsWithin_le_nhds (lt_mem_nhds (by norm_num : (0 : ℝ) < 1))
+      filter_upwards [self_mem_nhdsWithin, hpos] with q hq hq0
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hq ⊢
+      intro h
+      have : (q - 1) * (q + 1) = 0 := by nlinarith
+      rcases mul_eq_zero.mp this with h1 | h1
+      · exact hq (by linarith)
+      · linarith
+  have hcomp := hslope.comp hsq
+  intro ε hε
+  rw [Metric.tendsto_nhdsWithin_nhds] at hcomp
+  obtain ⟨δ, hδ, h⟩ := hcomp ε hε
+  refine ⟨δ, hδ, fun q hq0 hqδ => ?_⟩
+  have hq1 : q ≠ 1 := by
+    intro h1; rw [h1] at hq0; simp at hq0
+  have := h (x := q) (by simpa using hq1) (by rwa [Real.dist_eq])
+  rw [Real.dist_eq] at this
+  simp only [Function.comp, slope_def_field, one_zpow] at this
+  rwa [zpow_mul, show ((2 : ℤ)) = ((2 : ℕ) : ℤ) by norm_num, zpow_natCast]
+
+end SingleTermLimit
 
 /-- At q = 1, q-momentum equals the writhe (sum of signs). -/
 -- Ref: [leitner2026] §6/q-momentum
