@@ -240,3 +240,29 @@ Untested next candidate, to be preregistered before any run: re-detrend the base
 shell term included (the macroscopic part refit on residual minus shell energy, as FRDM refits
 its liquid drop), which removes the smooth average of the shell energy that the current
 comparison double counts. Nothing is wired.
+
+## D15 (2026-12-05): on an FRDM-style refit baseline the shell term fits at coefficient ≈ 1 (P24 holds)
+
+Owner card 2026-12-05 (option A, "Contact-dependent budget + FRDM base"): the shell term sits
+on a shell-free macroscopic baseline. Preregistered as addendum D15 before the run; probe
+`frdm_refit_probe.py`, witness `shell-coulomb-attribution-frdm-refit.witness.json`. The D1
+smooth basis is refit to B_pred + δB − B_AME, as FRDM refits its macroscopic part to
+B_exp − E_mic.
+
+| baseline | heavy RMS, D1 → D15a | light RMS | ²⁰⁸Pb residual | joint s* (diagnostic) |
+|---|---|---|---|---|
+| radial (985bae2e9) | 10.31 → **9.73** | 9.57 → 9.31 | −20.6 → **−6.6** | **0.99** |
+| F1 (673c10b84) | 12.68 → 14.45 | 9.37 → 9.25 | +11.1 → +25.1 | −1.44 |
+
+- **The "twice too large" of D12–D14 was the comparison, not the shell term.** Once the smooth
+  part is refit with the shell energy in it, the free least-squares coefficient on δB is 0.99,
+  so the D12a term at coefficient 1 is what the data want. Nothing was tuned: the range,
+  radius, C, depth and γ are as in D12a.
+- **F1 still double counts.** The layered F1 placement already carries shell-like structure,
+  so on it the term worsens the fit at any refit. This is consistent with D13 and with the
+  owner ruling that the shell term belongs on a shell-free baseline.
+- **Scope.** The smooth basis is the D1 diagnostic detrend, not a production macroscopic
+  formula; a production version needs a derived shell-free macroscopic part (the
+  contact-dependent bond budget the binding-scale thread is preregistering). Status:
+  Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
+  `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
