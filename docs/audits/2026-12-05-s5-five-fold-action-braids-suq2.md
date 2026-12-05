@@ -154,3 +154,30 @@ Ostrik 2003. The S₅ mod-5 Brauer tree 1–4–6–4–1 (hooks) is classical.
 Scope (a), no number moves, nothing wired, no Lean class compiled (E1 is a polynomial identity proved here by sympy, not Lean; stating it as a Lean class would be a
 restatement, so none written). Untried next steps, in order of value: (i) Galois/Ramanujan average of the Jones/Markov value of the corpus words
 (photon, electron σ₀σ₁σ₀, β_Bor) over the four 5th roots; (ii) the full hexagon (not only YB) via R^{ττ}_1, R^{ττ}_τ twist data; (iii) SU(3)₂-type three-row shapes at q² ∈ μ₅ for the (3,1,1) block.
+
+# Part G: Galois average of the convention-D Markov trace at q² ∈ μ₅* (preregistered before the run)
+Probe `computations/probes/s5_averaging/galois_average_probe.py`. Literature as Parts E–F (Jones 1987; Lickorish–Millett and Jones 1989 on the Jones polynomial at fifth roots of unity; Ocneanu trace).
+
+**Observables and rule (fixed before running).** On H₃(q) with the convention-D Ocneanu trace (weights y₍₃₎, y₍₂,₁₎, y₍₁³₎ = 0, z = q³/(q²+1)):
+words σ₀σ₁σ₀ (electron), (σ₀σ₁⁻¹)³ (Borromean core β_Bor), σ₀σ₁⁻¹ (photon fourth term, so tr γ = 1 + (φ₀+φ₁)z + φ₀₁·tr(σ₀σ₁⁻¹)), σ₀³ (trefoil), σ₀² (Hopf).
+Rule: for each word evaluate at the four q with q² a primitive 5th root. (i) the full Z/4 average; (ii) the even part under complex conjugation (value in ℚ(√5)); (iii) the odd part under ζ ↦ ζ², which lies in √5·ℚ.
+- **P-G1.** The full average is rational (a trace ℚ(ζ₅) → ℚ divided by 4). Negative if irrational.
+- **P-G2.** The decomposition re = r + s√5 has s ≠ 0 only through the odd part; a Galois average can *cancel* √5 (full average) but cannot *produce* it (only the odd component carries it). So an observable that needs a factor √5 cannot come from averaging; it can only come from a single non-averaged branch, which is a choice of branch.
+- **Flag rule (coordinator lead).** The beta Q_n gap needs a factor 2.2360 within 2.5e-5 of √5 (flagged as selection against the target). Not testable on H₃ words here: the nucleon binding and beta quantities need the multi-strand engine, which was not run. Reported as: any exact r = 0 case (value = s√5) is flagged, not claimed.
+- Not run in this part (stated now): nucleon binding and beta observables (need the 9-strand and larger engine); full hexagons; three-row shapes.
+
+## Part G results (exact; `galois_average_out.txt`; q a primitive 10th root, arithmetic in ℚ(ζ₁₀) reduced mod Φ₁₀, no float64)
+Convention-D weights on H₃: y₍₃₎ = (q⁴+1)/(q²+1)², y₍₂,₁₎ = q²/(q²+1)²; Markov property tr(σ₀σ₁) = z² holds with y₍₁³₎ = 0 (checked symbolically).
+
+| Word | mirror-even value at q = ζ₁₀ | full Z/4 average | Galois-odd part (e₁−e₃)/2 |
+|---|---|---|---|
+| electron σ₀σ₁σ₀ | −7/4 + (3/4)√5 | −7/4 | (3/4)√5 |
+| β_Bor (σ₀σ₁⁻¹)³ | 11 − 5√5 (= −2φ⁻⁵) | 11 | −5√5 |
+| trefoil σ₀³ | −7/4 + (3/4)√5 | −7/4 | (3/4)√5 |
+| Hopf σ₀² | −1/4 + (1/4)√5 | −1/4 | (1/4)√5 |
+| photon term σ₀σ₁⁻¹ | 3/2 − (1/2)√5 (= φ⁻²) | 3/2 | −(1/2)√5 |
+
+- **P-G1 holds.** Every full average is rational. **P-G2 holds.** √5 appears only in the Galois-odd part, with rational coefficient; no value has r = 0, so nothing is pure √5.
+- Electron and trefoil agree at this root although they are different rational functions of q (they differ off Φ₁₀): a coincidence of the specialisation, not a relation of words.
+- **Reading for the beta lead.** Averaging over the Z/4 orbit removes √5 and cannot produce it. √5 enters only as the odd component, and a given observable has it with an undetermined rational weight (3/4, −5, 1/4, −1/2 here), i.e. through a *branch choice* (Fibonacci versus Yang–Lee), which is the selection the flag rule warns about. No Q_n quantity was evaluated, so there is no hit or miss against 2.2360 to report; the multiplier is not shown to be √5 or to come from this. Scale caveat from the Q_β thread acknowledged: the root-of-unity √5 is exact and the real substrate q₀ ≈ 1.11 is not at the root, so a link needs a q-deformation of √5 (e.g. 2[2]_q − 1 or a q-analogue), which this part does not supply. Their candidate list (PR 12148 audit) was not read here.
+- **Flag, not derivation:** nothing wired; scope (a). Next: hexagons, three-row shapes (not run).
