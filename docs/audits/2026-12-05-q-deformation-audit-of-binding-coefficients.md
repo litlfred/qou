@@ -70,3 +70,9 @@ Adding the cited production base (−0.003 / −0.122 / −0.001): TA0 totals �
 
 ## Caveats and not done
 Shell-excluded, A ≤ 60 for TS; mirror pairs top out at A = 80; TA uses the cited production curvature rather than a recompute; the ladder is the analytic T²-form, not the discrete level-filling `ladder_shift`. Gates (`precision-gates.sh`) not run to completion here.
+
+## Update 2026-12-05 21:30Z: the share question after PR 12185
+* **Lone edge:** PR 12185 (`tetra-stokes-bulk-share.md`, Stokes thread, scope b, derived) shows the Ocneanu trace gives one appended crossing exactly the Markov weight z_D = q³/(q²+1) = 0.6127. So "share = Markov weight" has a derivation **for the lone edge only**. Other cells perturb it by 0.2–1 % and the walk never exceeds z_D. The bulk limit is not computed, and 5/8 is not supported.
+* **Few-body shares near 1 have no trace mechanism** (only the port cap). The post-hoc uniform share s\* of PR 12151 (0.98 at ²H falling to 0.614 at A ≥ 28) is therefore not explained by the lone-edge result for light nuclei. I have not rechecked it.
+* **Effect on TS1 here:** the bulk match to z_D now has a derived lone-edge reading, but the Conditional row stays at ½ (owner card 2026-12-05 20:51Z, "Keep ½, search derivation first"). Any row needs a Lean class naming the share as the lone-edge Markov weight, and the corpus Coulomb column (the match does not hold on the lattice column, per the Stokes thread).
+* **Literature (read in part, abstracts and opening sections only):** q-deformed sp(4) pairing and T² terms exist in nucl-th/0703068 with q fitted per (N, T₀); the q-Casimir [J][J+1] is standard in nucl-th/9512017, 9605013, 0311097, with both real-q (sinh) and phase-q (sin) forms. For a phase q, [n]_q is bounded, so the TC/TA exponential overshoot here is a property of real q > 1. Not tested: a phase-q trial.
