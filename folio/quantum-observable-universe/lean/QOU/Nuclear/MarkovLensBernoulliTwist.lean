@@ -199,4 +199,77 @@ theorem fluxElectron_not_multiple :
   norm_num at h2 h3
   linarith
 
+/-! ## Round 4: the stationary measure is the normalised pivotal trace
+
+Categorical reading (`rem:stationary-measure-is-pivotal-trace`). On `V^{⊗n}`, `V` the
+two-dimensional object with basis hole/particle, the pivotal element `K` acts diagonally by
+`q⁻¹` on a hole and `q` on a particle, and `qdim V = [2] = q + q⁻¹`. The normalised pivotal
+trace `Tr(K^{⊗n} · M)/[2]^n` of any operator `M` is the expected diagonal entry of `M` under the
+Bernoulli(`ρ_D`) product measure. Generic `[Field R]`, every `n`. -/
+
+section Pivotal
+
+variable {R : Type*} [Field R]
+
+/-- Pivotal weight of one site: `q⁻¹` on a hole (`false`), `q` on a particle (`true`). -/
+def kWeight (q : R) : Bool → R
+  | false => q⁻¹
+  | true => q
+
+/-- Bernoulli(`ρ_D`) law of one site. -/
+def siteLaw (q : R) : Bool → R
+  | false => 1 - rhoD q
+  | true => rhoD q
+
+/-- One site: the Bernoulli(`ρ_D`) law is the pivotal weight divided by `qdim V = [2]`. -/
+theorem siteLaw_eq_kWeight_div (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (b : Bool) :
+    siteLaw q b = kWeight q b / qd2 q := by
+  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
+  cases b <;> simp only [siteLaw, kWeight, rhoD, qd2] <;> field_simp <;> ring
+
+/-- `n` sites: the product measure of a configuration is its `K^{⊗n}` weight over `[2]^n`. -/
+theorem configLaw_eq_pivotal (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {n : ℕ}
+    (c : Fin n → Bool) :
+    ∏ i, siteLaw q (c i) = (∏ i, kWeight q (c i)) / qd2 q ^ n := by
+  have hpow : qd2 q ^ n = ∏ _i : Fin n, qd2 q := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [hpow, ← Finset.prod_div_distrib]
+  exact Finset.prod_congr rfl (fun i _ => siteLaw_eq_kWeight_div q hq hq2 (c i))
+
+/-- The pivotal trace of the identity on `V^{⊗n}` is `qdim(V)^n = [2]^n`. -/
+theorem pivotalTrace_one (q : R) (n : ℕ) :
+    ∑ c : Fin n → Bool, ∏ i, kWeight q (c i) = qd2 q ^ n := by
+  rw [← Fintype.prod_sum (fun (_ : Fin n) (b : Bool) => kWeight q b)]
+  simp [kWeight, qd2]
+
+/-- The pivotal trace `Tr(K^{⊗n} · M)` on `V^{⊗n}` (`K^{⊗n}` is diagonal). -/
+def pivotalTrace (q : R) {n : ℕ} (M : Matrix (Fin n → Bool) (Fin n → Bool) R) : R :=
+  ∑ c, (∏ i, kWeight q (c i)) * M c c
+
+/-- **Stationary measure = normalised pivotal trace.** For every operator `M` on `V^{⊗n}`,
+`Tr(K^{⊗n} M)/[2]^n` is the Bernoulli(`ρ_D`) expectation of the diagonal entry of `M`. -/
+theorem pivotalTrace_div_eq_expectation (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) {n : ℕ}
+    (M : Matrix (Fin n → Bool) (Fin n → Bool) R) :
+    pivotalTrace q M / qd2 q ^ n = ∑ c, (∏ i, siteLaw q (c i)) * M c c := by
+  unfold pivotalTrace
+  rw [div_eq_mul_inv, Finset.sum_mul]
+  refine Finset.sum_congr rfl (fun c _ => ?_)
+  rw [configLaw_eq_pivotal q hq hq2 c]
+  ring
+
+/-- The measure is a probability measure: total mass `1`. -/
+theorem configLaw_total (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (hd : qd2 q ≠ 0) (n : ℕ) :
+    ∑ c : Fin n → Bool, ∏ i, siteLaw q (c i) = 1 := by
+  simp_rw [configLaw_eq_pivotal q hq hq2, div_eq_mul_inv]
+  rw [← Finset.sum_mul, pivotalTrace_one]
+  exact mul_inv_cancel₀ (pow_ne_zero n hd)
+
+/-- The case asked for: `V^{⊗3}`. -/
+theorem pivotalTrace_div_eq_expectation_three (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (M : Matrix (Fin 3 → Bool) (Fin 3 → Bool) R) :
+    pivotalTrace q M / qd2 q ^ 3 = ∑ c, (∏ i, siteLaw q (c i)) * M c c :=
+  pivotalTrace_div_eq_expectation q hq hq2 M
+
+end Pivotal
+
 end QOU.QBeta.MarkovLensBernoulliTwist
