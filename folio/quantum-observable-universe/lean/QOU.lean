@@ -938,6 +938,7 @@ import QOU.MassTheory.TransportedPairBond
 import QOU.MassTheory.BlockRelabelConjugation
 import QOU.Observations.Calculations
 import QOU.MassTheory.HadronicMass
+import QOU.Transcendental.MassTheory.HadronicMassData
 import QOU.MassTheory.AtomicMass
 import QOU.Core.QuantumObservableUniverse
 import QOU.Core.DilogPentagonAssociator

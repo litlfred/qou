@@ -28,7 +28,7 @@
   ],
   "defines": [
     "flavoured-quantum-observable-universe",
-    "flavour-fundamental"
+    "colour-fundamental"
   ],
   "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
   "text": "flavoured-quantum-observable-universe.md",

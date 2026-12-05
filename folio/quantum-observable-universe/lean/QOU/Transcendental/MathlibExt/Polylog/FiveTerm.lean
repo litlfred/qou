@@ -10,7 +10,7 @@ For `0 < x, y < 1` (Zagier, *The dilogarithm function*, §1, eq. (1.4) in the
       = Li₂((x − xy)/(1 − xy)) + Li₂((y − xy)/(1 − xy))
         + log((1 − x)/(1 − xy)) · log((1 − y)/(1 − xy)).
 
-`Li₂` here is the corpus's real series `QOU.QPochhammer.LiTwo x = Σ_{k≥1} x^k/k²`.
+`Li₂` here is the corpus's real series `QPochhammer.LiTwo x = Σ_{k≥1} x^k/k²`.
 
 ## Where the analysis lives
 
@@ -29,8 +29,8 @@ rest is `linear_combination`.
 ## Already proved elsewhere (not restated here)
 
 * Euler reflection `Li₂(x) + Li₂(1 − x) = π²/6 − log x · log(1 − x)` on `(0,1)`:
-  `QOU.Archimedean.LiTwo_reflection'` (`DilogReflection.lean`).
-* `Li₂(1/2) = π²/12 − (log 2)²/2`: `QOU.Archimedean.LiTwo_half` (same file).
+  `DilogReflection.LiTwo_reflection'` (`DilogReflection.lean`).
+* `Li₂(1/2) = π²/12 − (log 2)²/2`: `DilogReflection.LiTwo_half` (same file).
 -/
 
 namespace QOU.Transcendental.Polylog.FiveTerm
