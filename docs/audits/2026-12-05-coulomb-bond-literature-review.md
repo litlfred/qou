@@ -18,8 +18,11 @@ Not read at all: library 1010.5321, 2402.08782, 2407.04744, 0811.1338, 1105.2919
 ## Not held (library gaps)
 Foster's theorem in higher dimension, FCC lattice Green function, Regge/DEC primary sources, Colin de Verdière circular planar response were found only as references, not as held texts.
 
-## Preregistered test (not run)
+## Preregistered test (run, see computations/probes/pp_coulomb_share_rescoring)
 **Pieper–Wiringa rescoring.** Prediction fixed now: replacing the AME total splitting by (pp-Coulomb share from Table 5) at A=3 moves the 3H/3He error from -22% to within the +-5% band of the heavy pairs; at A=6,7,8 it moves the error by less than 5 points. Failure of the A=3 part means the outlier is not the CSB share. Needs the Table 5 numbers entered as comparison data only, never as a proof input.
 
 ## Prior art
 Coulomb: 2026-12-04 same-lattice radius and np unit audit, 2026-12-05 coulomb-site-sum-heavy-drift, PR 11819. Bond length: PRs 12063, 12069, 12091, 12152 (d and c(A) are one datum; d*=1.4746). Contact bounds: 2026-09-05 max-contact-sub-affine-negative (its "no Bezdek held" line is superseded).
+
+## Result of the Pieper–Wiringa rescoring (run 2026-12-05)
+3H/3He error -22.2% -> -9.2% against the pp-Coulomb share (0.857). Both preregistered predictions failed: A=3 is not within +-5%, and 7Li/7Be moves from -2.4% to +7.1%. The share explains about 13 of the 22 points at A=3 and over-corrects A=7. Scope (a); comparison data only.
