@@ -77,3 +77,20 @@ wrong slope (−0.02) and the diagonal-only choice is not motivated beyond being
   Nothing wired; wiring needs a Lean class carrying the 27-channel closure hypothesis and an owner call.
 * **Leads from the owner's hints, not scored:** the FCC site cluster contains 8 tetrahedra and 32 triangles (counted); averaging pair weight over
   possible output braidings could supply the A-shape. Neither is tested here.
+
+## Addendum 3: the A-shape (preregistration 5, 2 trials) and the asymmetry overlap
+`shape_probe.py`, `shape.witness.json`. Bulk value dim_q(27) = 29.43 times the placed-network fraction (production radial placement),
+against measured c (odd N): 18.4 / 23.1 / 28.2 / 34.4 / 31.8 / 22.4 at band-median A = 24 / 44 / 81 / 127 / 182 / 234.
+* F1 tetrahedra/(2A): 0.35 → 0.63, model 10.4 … 18.6; RMS relative deviation **0.437**. F2 edges/(6A): 0.55 → 0.78, model 16.2 … 23.1; RMS **0.244**.
+  Constant 29.43 baseline: **0.305**. F2 improves the baseline by 20.0 %, exactly at the preregistered threshold, so not counted as a gain
+  (RMS 24 % remains). P1 held (both fractions rise monotonically with A: no fall); P2 held at the threshold.
+* The rise from A≈24 to ≈127 is in the sign of the surface deficit but the model is too small and too weak a rise; the fall for A > 150 is
+  not produced by any surface fraction. **The A-shape is not explained**; tetrahedron fractions of the placement stay below 0.65, which also
+  means the bulk 29.43 is never reached by the model with that factor. Averaging over the 8⊗8 output braidings and shell-closure modulation are not tested.
+* **Asymmetry overlap (PR 12127 reports −26.6 all-A, −31.4 at A ≥ 91, in units of b_pair = 2.278 MeV).** This audit's 29.7 is in units of
+  ε = b_pair·w_like/4 = 0.449 MeV. In b_pair units the pairing need is G·A = 29.7ε = 5.85 b_pair (13.3 MeV), so the two numbers differ by
+  4/w_like = 5.08: **the near-coincidence of "about 30" is a unit coincidence, not a shared scale.** dim_q(27) = 29.43 sits within 10 % of the
+  asymmetry thread's 26.6–31.4 in raw number, which is not evidence: their window is wide and their quantity is a different object (isobar curvature c₂·A).
+  No shared structure is claimed. A scoring would need their preregistered window and a stated reason the same representation enters both.
+* **Lean class for the 27-channel closure: not written.** The container has no Lean toolchain or olean cache (checked: no `lean`/`lake`), and an
+  unverified Lean file is not acceptable under the strict-Lean rules. It needs a verified environment (lean-verifier route).
