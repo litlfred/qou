@@ -4,6 +4,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
+import QOU.Core.ChainTraceFactorRealAlgebra
 
 /-!
 # Real-logarithm specialisation of `QOU.MassTheory.ChainTraceFactor`
@@ -19,14 +20,6 @@ transcendental downstream consumers (`FreeEnergyReadingIsSigned`,
 set_option autoImplicit false
 
 namespace QOU.Mass.ChainTraceFactor
-
-export QOU.MassTheory.ChainTraceFactor (
-  qint3 wPlus wMinus markovZ heckeH deltaPN dPN twoStrandTrace
-  qint3_eq qint3_add_one wPlus_eq wMinus_eq wPlus_add_wMinus
-  twoStrandTrace_eq twoStrandTrace_zero markovZ_sub_heckeH markovZ_mul_mirror
-  markovZ_pos mirror_pos heckeH_nonneg deltaPN_nonneg pn_factor_pos
-  dPN_eq_convex convex_weights_sum dPN_strict_between factors_strict_mono heckeH_pos
-)
 
 open Finset
 
