@@ -1,24 +1,24 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:53:19.791098+00:00",
-  "commitSha": "3518da7256a6368a5d2cc45cd51fc4ffb9cef182",
+  "computedAt": "2026-12-05T10:51:37.077257+00:00",
+  "commitSha": "34e5bb7a4ebca4a48dc715ad80258b6c28c5a5c5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "0",
+      "computed": "1",
       "expected": "0",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "source": "each basis file exists and contains its excerpt"
     }
   ],
-  "allPassed": true,
-  "durationMs": 2,
+  "allPassed": false,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "2b97128796aa",
-  "scriptCommitSha": "f8f973b0091d1bd9d586c431a180f4db2a57b3ba",
+  "scriptHash": "aa8ed83abf2c",
+  "scriptCommitSha": "284522f70e69e992762d9ef25f571d287f5100bb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,8 +28,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -159,7 +161,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3. The gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -176,7 +178,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "INHERITS A CONDITIONAL Q_beta",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3); the gap sits in the C1 trace normalisation |tr V^3|/[2]^3 (it would need x2.40); E_0, the tower factor and C3 cannot carry it",
+        "gloss": "calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -206,8 +208,8 @@
           {
             "label": "conj:ruled-trace-deuteron-bond",
             "md": "folio/quantum-observable-universe/observations/ruled-trace-deuteron-bond.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.RuledTraceBond",
-            "title": "Ruled trace of the deuteron γγ bond"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
+            "title": "The ruled-trace deuteron bond"
           }
         ]
       },
@@ -222,8 +224,8 @@
           {
             "label": "conj:colour-fidelity-bond-premise",
             "md": "folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.ColourFidelityBondPremise",
-            "title": "Colour-fidelity binding under the bond premise"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise",
+            "title": "The colour-fidelity bond premise"
           }
         ]
       },
@@ -303,7 +305,7 @@
             "label": "conj:bond-uses-one-fundamental-port",
             "md": "folio/quantum-observable-universe/observations/bond-uses-one-fundamental-port.md",
             "lean_ref": "qou:QOU.Nuclear.BondFundamentalPortConjecture.BondUsesOneFundamentalPort",
-            "title": "W6: a nuclear bond uses one fundamental port"
+            "title": "Backup (retired 2026-12-04): W6, a nuclear bond uses one fundamental port"
           },
           {
             "label": "conj:linear-spectral-measure",
@@ -551,7 +553,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "computations/per-observable-100x-status.witness.json",
         "basis_excerpt": "qbeta_conditional_t3_split",
-        "gloss": "calibration cross-check, fails x2.404 (rem:calibration-inputs); T^3 weight-trace split on V^3; conditional on C1-C3",
+        "gloss": "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
@@ -833,8 +835,8 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           }
         ]
       },
@@ -897,14 +899,14 @@
           {
             "label": "conj:uniform-sphere-fcc-charge",
             "md": "folio/quantum-observable-universe/observations/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere nuclear charge at the FCC site volume"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
+            "title": "Uniform-sphere charge on the FCC cell volume"
           },
           {
             "label": "conj:alpha-preformation-unity",
             "md": "folio/quantum-observable-universe/observations/alpha-preformation-unity.md",
-            "lean_ref": "qou:QOU.Observations.ConditionalRowConjectures.AlphaPreformationUnity",
-            "title": "Full α preformation in ⁸Be"
+            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
+            "title": "The α-cluster formation probability is one"
           }
         ]
       },
