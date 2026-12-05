@@ -23,6 +23,9 @@
   "label": "conj:decay-energy-scale",
   "kind": "conjecture",
   "title": "C3: the β-decay energy scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
   "tags": [
     "beta-decay"
   ],
@@ -63,7 +66,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:decay-energy-scale">en/quantum-observable-universe/#conj:decay-energy-scale</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture</span> <strong>C3: the β-decay energy scale.</strong> <strong>Conjecture (C3).</strong> The β-decay <code class="language-math math-inline">Q</code>-value is the absolute value of the decay functional times one positive energy scale.</p>
-<p>Under C1–C3, <code class="language-math math-inline">Q_\beta = |f(q)|</code> times the scale (<code>qbeta_eq_of_conjectures</code>). The scale is posited, not derived: whether it is <code class="language-math math-inline">E_0</code> or the unit U-1 that the owner adopted on 2026-12-04, and that the decay functional is scaled by it and by no other factor, is the hypothesis.</p>
+<p>Under C2 and C3, with the decay functional of N33 (the <a href="../../../../../en/quantum-observable-universe/#def:sector-labelled-mass">sector mass</a> difference, for which C1 is a theorem), <code class="language-math math-inline">Q_\beta = |f(q)|</code> times the scale (<code>qbeta_eq_of_conjectures</code>, <code>sectorDecay_isWeightTrace</code>). The scale is posited, not derived: whether it is <code class="language-math math-inline">E_0</code> or the unit U-1 that the owner adopted on 2026-12-04, and that the decay functional is scaled by it and by no other factor, is the hypothesis.</p>
 <p>Lean: class <code>DecayEnergyScale</code> in <a href="../../../../../en/lean/QOU/Nuclear/DecayConjectures.lean"><code>DecayConjectures.lean</code></a>.</p>
 </div>
 <div class="fa-block fa-block-conjecture" markdown="1">
@@ -75,6 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:decay-energy-scale</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>C3: the β-decay energy scale</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-sector-labelled-mass</dd>
 <dt>tags</dt><dd>beta-decay</dd>
 <dt>leanRef</dt><dd>qou:QOU.QBeta.DecayConjectures.DecayEnergyScale</dd>
 <dt>text</dt><dd>decay-energy-scale.md</dd>

@@ -1979,8 +1979,8 @@
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.err_pct",
-    "commitSha": "208f1cb91a8542947092b10ce5e7cf194d085906",
-    "scriptHash": "e757e2502298"
+    "commitSha": "a6a1f52d0708fe773d516cf8a40d0bdc56b5ff47",
+    "scriptHash": "798c7243397b"
    }
   },
   {
@@ -1995,8 +1995,8 @@
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S",
-    "commitSha": "208f1cb91a8542947092b10ce5e7cf194d085906",
-    "scriptHash": "e757e2502298"
+    "commitSha": "a6a1f52d0708fe773d516cf8a40d0bdc56b5ff47",
+    "scriptHash": "798c7243397b"
    }
   },
   {

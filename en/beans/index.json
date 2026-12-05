@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1885,
+      "count": 1883,
       "unit": "open beans"
     }
   },
@@ -16195,7 +16195,7 @@
     },
     {
       "id": "qou-3q7t",
-      "title": "GAP: derive C_knot=5.85 (deuteron Δ_λ deficit) — the real 'improve binding' target, not the scale-ambiguous A=3 near-miss",
+      "title": "GAP (re-scoped 2026-12-05): derive A ≥ 3 binding in the connected channel of a split-multiplicative trace; C_knot retired as a target",
       "status": "todo",
       "type": "task",
       "priority": "normal",
@@ -16203,7 +16203,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-01T23:41:01Z",
-      "updatedAt": "2026-11-29T10:25:59Z",
+      "updatedAt": "2026-12-05T02:40:00Z",
       "preview": "## 2026-08-02 (PR #4556) — single-factor / single-scale route REFUTED with the pinned weight\n\nWith the binding weight now pinned to the derived Wenzl y_λ (#4543), the clean cross-isotope test:\nC_knot(D/T/³He/⁴He) = 5.85/4.44/3.29/9.31 → spread 2.83× → NON-UNIVERSAL.\n\nRULED OUT (all 0-fit): (1) weight (#4543); (2) dimension — f^λ is already tightest (vs d_q 116×, none 122×); (3) any single scale — ",
       "file": "beans/defs/qou-3q7t--gap-derive-c-knot585-deuteron-δ-λ-deficit-the-re.md",
       "page": "qou-3q7t/"
@@ -20614,14 +20614,14 @@
     {
       "id": "qou-5m4f",
       "title": "Deep-dive 4: descent B^desc/B^trans split vs deuteron 37× transseries refutation — reconcile",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-07-18T17:08:37Z",
-      "updatedAt": "2026-11-27T14:18:19Z",
+      "updatedAt": "2026-12-05T02:40:00Z",
       "preview": "mass-categorical-descent: B = B^desc (central/Casimir, liquid-drop backbone) + B^trans (exceptional-divisor blow-up, quantum-dilog corrections). The descent lemma localizes alien/Stokes data into B^trans. BUT deuteron full level-1/2 median Borel–Laplace undershoots B_D ~37× (REFUTED scope-a, representation-independent, 2026-07-13-deuteron-wall-full-transseries-negative.md). Task: is the 37× miss i",
       "file": "beans/defs/qou-5m4f--deep-dive-4-descent-bdescbtrans-split-vs-deuteron.md",
       "page": "qou-5m4f/"
@@ -41970,14 +41970,14 @@
     {
       "id": "qou-e5jf",
       "title": "BLOCKING: three inconsistent deuteron knot assignments block any Bloch-group magnitude",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-10v9",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-16T13:41:44Z",
-      "updatedAt": "2026-11-29T10:25:55Z",
+      "updatedAt": "2026-12-05T02:40:00Z",
       "preview": "The corpus carries three live, inconsistent deuteron knot assignments:\n  braid-closure (canonical for Delta_lambda): trefoil T(2,3), Vol = 0, 2 FLAT tetrahedra, shapes {1/2, 2}\n      -- computations/deltalambda/deuteron-octahedral-gluing.witness.json (SnapPy 3.3.2, 70 dps)\n  census-assigned: 6_2, Vol = 4.40083251612304610144\n      -- knot_volumes.py:139, binding_manybody_series.py:11, 4 probes\n  l",
       "file": "beans/defs/qou-e5jf--blocking-three-inconsistent-deuteron-knot-assignme.md",
       "page": "qou-e5jf/"
@@ -101462,13 +101462,13 @@
         "status": "in-progress",
         "epics": 26,
         "total": 905,
-        "closed": 323,
-        "open": 582,
+        "closed": 325,
+        "open": 580,
         "inProgress": 21,
-        "todo": 561,
+        "todo": 559,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3569060773480663,
+        "share": 0.35911602209944754,
         "page": "qou-10v9/"
       },
       {
@@ -101633,8 +101633,8 @@
       }
     ],
     "orphanOpen": 48,
-    "openTotal": 1885,
-    "coveredOpen": 1827,
+    "openTotal": 1883,
+    "coveredOpen": 1825,
     "duplicateIds": 0
   }
 }

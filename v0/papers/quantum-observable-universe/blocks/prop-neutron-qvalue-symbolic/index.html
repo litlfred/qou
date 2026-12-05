@@ -24,6 +24,7 @@
   "kind": "proposition",
   "title": "Symbolic $Q$-value of free neutron decay",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
@@ -114,10 +115,10 @@ addEventListener("DOMContentLoaded", () => {
   \approx 0.3254 \text{ MeV}
   \qquad (-58.40\%),</code></pre>
 <p>with <code class="language-math math-inline">P(q) = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1</code>. The <code class="language-math math-inline">\Delta</code> value <code class="language-math math-inline">0.4491</code> MeV above is kept as an unscored comparison. Read as <code class="language-math math-inline">\mathfrak{Q}_\beta</code>, the scored value gives <code class="language-math math-inline">\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.8364</code> MeV (<code class="language-math math-inline">-35.3\%</code>).</p>
-<p>The scored value is conditional on conjecture C1 (<code>DecayFunctionalIsWeightTrace</code>), that the decay functional is the <code class="language-math math-inline">T^3</code> weight-space trace. C1 holds if and only if the weak vertex enters the convention-D trace over the nucleon charge sector <code class="language-math math-inline">W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}</code> as the isospin commutator <code class="language-math math-inline">[E, F] = (K - K^{-1})/(q - q^{-1})</code> (<code>QOU.QBeta.FlavourDecayIsospinCommutator.isWeightTrace_iff_eq_epsIso</code>). Under C1,</p>
+<p>The decay functional is the <a href="../../../../../en/quantum-observable-universe/#def:sector-labelled-mass">sector mass</a> of the neutron sector minus that of the proton sector (named choice N33). For it, conjecture C1 (<code>DecayFunctionalIsWeightTrace</code>), that the decay functional is the <code class="language-math math-inline">T^3</code> weight-space trace, is a theorem (<code>QOU.QBeta.DecayConjectures.sectorDecay_isWeightTrace</code>). Equivalently, the weak vertex enters the convention-D trace over the nucleon charge sector <code class="language-math math-inline">W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}</code> as the isospin commutator <code class="language-math math-inline">[E, F] = (K - K^{-1})/(q - q^{-1})</code> (<code>QOU.QBeta.FlavourDecayIsospinCommutator.isWeightTrace_iff_eq_epsIso</code>). The scored value stays conditional on C2 (both nucleon elements are <code class="language-math math-inline">V^3</code>) and C3 (the scale). Then</p>
 <pre><code class="language-math math-display">  \varepsilon_{\mathrm{flavour}}(V^3)
   = -\frac{h\,\chi(V^3)}{[2]_q^3},</code></pre>
-<p>where <code class="language-math math-inline">\chi(V^3)</code> is the trace of <code class="language-math math-inline">V^3</code> on <code class="language-math math-inline">W_{\mathfrak{p}}</code>, equal to its trace on <code class="language-math math-inline">W_{\mathfrak{n}}</code> (<code>epsFlavourV3_eq_neg_h_trace</code>). All flavour content of the scored functional is the factor <code class="language-math math-inline">-h/[2]_q^3</code>. C1 itself remains a conjecture.</p>
+<p>where <code class="language-math math-inline">\chi(V^3)</code> is the trace of <code class="language-math math-inline">V^3</code> on <code class="language-math math-inline">W_{\mathfrak{p}}</code>, equal to its trace on <code class="language-math math-inline">W_{\mathfrak{n}}</code> (<code>epsFlavourV3_eq_neg_h_trace</code>). All flavour content of the scored functional is the factor <code class="language-math math-inline">-h/[2]_q^3</code>.</p>
 <h2>Retired Form A (historical cross-check only)</h2>
 <p>Weighting every basis element by <code class="language-math math-inline">1</code>, the Markov trace at <code class="language-math math-inline">z = 1</code>, gives the coordinate sum</p>
 <pre><code class="language-math math-display">  \Delta(\mathrm{net}) = \frac{h(h - 2)}{2},
@@ -143,7 +144,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:neutron-qvalue-symbolic</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Symbolic $Q$-value of free neutron decay</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-typed-crossing-operator</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-sector-labelled-mass</li><li>papers/quantum-observable-universe/blocks/def-typed-crossing-operator</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
 <dt>tags</dt><dd><ul><li>beta-decay</li><li>q-value</li><li>symbolic</li><li>neutron</li><li>typed-crossing</li><li>prediction</li><li>ansatz-dependent</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Confinement.neutron_qvalue_symbolic</dd>
 <dt>text</dt><dd>neutron-qvalue-symbolic.md</dd>

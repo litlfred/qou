@@ -13,6 +13,9 @@
   "label": "conj:decay-energy-scale",
   "kind": "conjecture",
   "title": "C3: the β-decay energy scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+  ],
   "tags": [
     "beta-decay"
   ],
