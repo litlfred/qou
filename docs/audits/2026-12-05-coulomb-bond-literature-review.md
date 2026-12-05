@@ -33,7 +33,7 @@ Coulomb: 2026-12-04 same-lattice radius and np unit audit, 2026-12-05 coulomb-si
 | arXiv:1010.5321 Formulas on hyperbolic volume | hyperbolic tetrahedra, Vol(4_1) | Reference formulas for tetrahedron volume and dihedral angles. Useful as an independent cross-check of Vol(4_1)=2.0299; no gap closed. Next: cite when the tetrahedron closure constraints are used |
 | arXiv:2402.08782 Hecke-Farey coordinates for Bring's surface | Bring surface S5 (PR 12141/12157) | Directly on topic: Hecke group H4 coordinates for the regular map of Bring's surface. Not yet cited by those PRs. Needs a full read by the S5 thread |
 | arXiv:2407.04744 Magnetic structure of A<=10 nuclei (Norfolk) | mirror displacement, magnetic share | Magnetic and other EM terms are part of the non-Coulomb share (v^gamma,R) seen in the rescoring; a possible source for the residual. Needs reading |
-| arXiv:0811.1338 | not identified (no brief in the index) | Unknown; not judged |
+| arXiv:0811.1338 Modern Theory of Nuclear Forces (Epelbaum) | repulsive partner, eps | Background review of chiral NN forces; no closure |
 | arXiv:1105.2919 Chiral EFT and nuclear forces | repulsive partner, eps = U-1 | Background review of the NN force; no numbers that fix d or eps |
 | arXiv:2207.07246 Path-integral QMC for light nuclei | radii for the Coulomb radius law | Possible source of ab initio point radii for the radius law; needs the radii tables |
 
