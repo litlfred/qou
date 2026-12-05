@@ -211,7 +211,7 @@ open CableTower
 
 /-- A polynomial `p` in `k − 1` letters, placed on the cable with offset `o`: the letter `i` goes to
 `g (o + 1 + i)`. The Jones–Wenzl projector of every cable is the same `p`. -/
-noncomputable def lift (g : ℕ → A) (o k : ℕ) : FreeAlgebra K (Fin (k - 1)) →ₐ[K] A :=
+def lift (g : ℕ → A) (o k : ℕ) : FreeAlgebra K (Fin (k - 1)) →ₐ[K] A :=
   FreeAlgebra.lift K (fun i => g (o + 1 + i.val))
 
 namespace CableTower
