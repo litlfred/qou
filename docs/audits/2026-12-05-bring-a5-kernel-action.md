@@ -137,3 +137,15 @@ torsion is the ℤ/5 used here. Consequences:
 - So a derived link between k ↦ −k and L ↦ −L would be the statement "both are the nontrivial
   element of S₅/A₅ acting by −1". That is true for ℤ/5 (computed) and open for F₃. It is a shared
   symmetry, not an identification of labels, and it does not tie 2/2′ to handedness.
+
+### Closing the link test (result from the generation thread, PR 12108, addendum 10b)
+
+Lean `sigma_carries_Lvec` (no sorry, reported by the generation thread; not re-verified here): any
+σ ∈ S₅ carries the A₄-line of index j to the A₄-line of index σ(j), with scalar sgn σ. So the F₃
+classes ±L are fixed only by the S₄ stabiliser, where an odd element acts by −1; an element outside
+S₄ permutes the five conjugate A₄-lines like five points and does not act on ±L at all.
+
+Conclusion: the parity is **shared, not tied**. Both sides carry the sign character of S₅/A₅ (−1 on
+the ℤ/5 Dirac classes, computed here; sgn σ on the F₃ lines, per 12108), but there is no
+S₅-equivariant identification of the ℤ/5 classes with the F₃ classes, and the Dirac 2/2′ labelling
+adds no orientation beyond that sign. The link test is closed as negative for a tie.
