@@ -1,0 +1,44 @@
+norm-2 vectors: 20
+|S5| = 120 |A5| = 60  det = -1 on all 60 odd elements (they swap the two rulings of the quadric)
+A5 classes (order, trace on V): {(1, 4): 1, (2, 0): 15, (3, 1): 20, (5, -1): 24}
+tau0 = (-0.5 + 0.18667646246280992321j)  j(5 tau0) = -12.5 (paper: -25/2)
+A5-fixed a: 5  b: 1
+  a = ['0', '0', '0', '0'] |theta| = 1.2963
+  a = ['1/5', '4/5', '1/5', '4/5'] |theta| = 1.7105
+  a = ['2/5', '3/5', '2/5', '3/5'] |theta| = 8.3356e-31
+  a = ['3/5', '2/5', '3/5', '2/5'] |theta| = 8.0792e-31
+  a = ['4/5', '1/5', '4/5', '1/5'] |theta| = 1.7105
+theta zeros among A5-fixed points: 2 (N = 7 , dps = 30 )
+ zero a = ['2/5', '3/5', '2/5', '3/5'] |grad| = 1.8212e-30
+   max over A5 of (|R^T H R - c H|, |c-1|) = 2.7768e-28  (0 means invariant with c = 1)
+   Hessian singular values: ['44.9706', '8.99411', '8.99411', '8.99411']
+ zero a = ['3/5', '2/5', '3/5', '2/5'] |grad| = 1.7396e-30
+   max over A5 of (|R^T H R - c H|, |c-1|) = 2.7137e-28  (0 means invariant with c = 1)
+   Hessian singular values: ['44.9706', '8.99411', '8.99411', '8.99411']
+max |A (x) B - g| (up to joint sign) over A5: 1.2304e-29
+
+class (ord, tr_V) | count | |tr A| values | |tr B| values
+(1, 4) 1 ['2.0'] ['2.0']
+(2, 0) 15 ['0.0'] ['0.0']
+(3, 1) 20 ['1.0'] ['1.0']
+(5, -1) 24 ['0.61803399', '1.618034'] ['0.61803399', '1.618034']
+reference |2cos(72 deg)| = 0.61803399  |2cos(144 deg)| = 1.618034
+commuting involution pairs: A anticommute/commute = 15 0   B anticommute/commute = 15 0   (anticommute => projective, genuine rep only of the binary icosahedral group 2I)
+order-5 elements: 24  all have {tr(A)^2, tr(B)^2} = {0.382, 2.618} with A != B: True
+
+paper: det A12(j), (A12 j)^2, tr = (-3.618034 + 1.5955047e-30j)
+first factor : (12)(34) = [u:v]->[-v:u] projectively: True
+   (145): tr^2/det = (1.0 - 1.2086822e-31j)
+   tr^2/det over short words in the generators: ['-2.201585e-59', '0.38196601', '1.0', '4.0']
+second factor : (12)(34) = [u:v]->[-v:u] projectively: True
+   (145): tr^2/det = (1.0 + 5.4288694e-31j)
+   tr^2/det over short words in the generators: ['-2.201585e-59', '1.0', '2.618034', '4.0']
+
+--- S5-odd action (sign-twisted, sigma = -R) ---  |odd| = 60  det = -1
+ sigma(a = ['2/5', '3/5', '2/5', '3/5'] ) = ['3/5', '2/5', '3/5', '2/5']
+ sigma(a = ['3/5', '2/5', '3/5', '2/5'] ) = ['2/5', '3/5', '2/5', '3/5']
+ sigma acts on the five A5-fixed classes as a -> -a: True
+ sigma^T H sigma = c H, c = (1.0 + 0.0j)  residual 2.84e-29
+ |trA(s g s^-1)| = |trB(g)| and |trB(s g s^-1)| = |trA(g)| for all g in A5: True
+ |trA(s g s^-1)| = |trA(g)| on all order-5 g (would be NO exchange): False
+ order-5 elements whose A-trace changes under sigma-conjugation: 24 of 24

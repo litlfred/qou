@@ -37,3 +37,7 @@ So, given N36, the octet-and-decuplet results of the eightfold chapter and the c
 ## Ruling
 
 Owner card 2026-12-05 09:56Z: **B**. Applied: N34 and N35 reworded, the flavoured definition and the eightfold table updated, ruling recorded. Still open (step two): restate the eightfold multiplet results (`Sym³W` decuplet, octet, GMO, PR #11307, `QOU/EightfoldWay/FlavourFundamentalMultiplets.lean`) on the derived flavour triple, and decide whether to rename the defined term and the Lean identifiers.
+
+## Superseding ruling
+
+Owner card tap 2026-12-05 17:56Z, option *"Keep shared (current text)"*: one $W$ serves both the colour and flavour roles; do not split. This supersedes option B above. N34 carries the text; the Greenberg argument is kept as the reason an exact flavour object stays Open.
