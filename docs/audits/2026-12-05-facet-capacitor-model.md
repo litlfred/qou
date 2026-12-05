@@ -72,3 +72,11 @@ Literature: in discrete exterior calculus the Hodge star of a facet 2-form is th
 **G2/G3 stand.** epsilon (the Hodge material constant) is one remaining datum; the 0/48 result of Addendum 3 is unchanged (no new trials). The hinge cut-off delta of the wedge is not fixed by D.
 
 Consequence: the free data reduce to epsilon (and the charge unit for forces) plus delta at hinges. Bean qou-fcep.
+
+## Addendum 5: q-deformed plate weights against the contact share (negative)
+
+Preregistration `computations/probes/facet_capacitor/PREREGISTRATION_QPLATE.md`; probe `qplate_probe.py`, output `qplate_probe.out.txt`.
+
+Question: does a q-deformation of the geometric ratio C_to/C_tt = 2/3, built only from q-numbers and the Kennelly q-barycentre weights (1 : q^2 : q)/[3]_q, reach the contact-share candidates z_D = 0.6127 or 1/2 (PRs 12136/12151/12159)?
+
+Result: of 10 preregistered expressions, 9 reduce to 2/3 at q = 1 (the tenth was rejected by the constraint). At the proton q0 they lie between 0.643 and 0.701; z_D = 0.6127 and 1/2 are not reached: **0 hits within 1 % in 9 trials** (chance expectation about 0.4). Scope (a): these q-deformations of the plate ratio do not give the contact share; no structural exclusion is claimed. The plate ratio itself stays the exact geometric 2/3 of Addendum 4.
