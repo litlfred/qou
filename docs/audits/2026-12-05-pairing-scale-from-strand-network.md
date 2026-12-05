@@ -59,3 +59,21 @@ So the missing factor is not an overlap artefact: against the budgeted ε the ne
 the unbudgeted ε_L about ×10–12 (D1), and ×3–4 for diagonal-only D4 at ε_L. The ε budget is under question (PR 12122),
 so the budget-independent statement is the ε_L column. Not claimed: that ~3–4 (D4, ε_L) is meaningful; D4 has the
 wrong slope (−0.02) and the diagonal-only choice is not motivated beyond being the largest overlap.
+
+## Addendum 2: what structure could hold the factor (preregistrations 3 and 4)
+**Not a hunt for 30.** `PREREGISTRATION_STRUCTURE.md` fixed constraints and an integer list by rule first.
+* **S1, data constraints (`structure.witness.json`).** c(A) = Δ₃/[εΩ_F/(2A)] is flat only in the three wide bands. In six finer bins
+  it runs 18.4 / 23.1 / 28.2 / 34.4 / 31.8 / 22.4 (odd N; odd Z similar, N/Z within 0.6–17 %): it rises to a peak at A ≈ 100–150
+  and falls again. Prediction (a) (flat within 8 %) **false** (spread 61 %); (b) N≈Z held (4–12 % from A=31); (c) light band departs
+  (23.7/26.2 at A 6–16, ambiguous). So no single constant is the whole structure; c(A) has a shell-shaped modulation that stays unexplained.
+* **S2, integer matching (control).** 405 listed products, 115 distinct values, 8 land in [28.5, 31], against ≈10 expected by chance. Integer
+  matching (including the icosahedral 30) cannot discriminate and is not claimed.
+* **Representation candidate (`PREREGISTRATION_REP.md`, `rep.witness.json`).** Disclosure: the hand estimate came from the owner's hint before the
+  preregistration. In flavour SU(3) the NN ¹S₀ channel is the 27 of 8⊗8 (deuteron: 10̄). Weyl q-dimension with [n] = (qⁿ−q⁻ⁿ)/(q−q⁻¹) at q₀:
+  dim_q(27) = [3]²[6]/[2] = **29.430** (classical 27). 8⊗8 check: dim_q(8)² = 68.296 = Σ of the q-dimensions (exact).
+  K1 29.43 in window (needed 29.66 / 30.25 / 29.38: −0.8 %, −2.7 %, +0.2 %); K2 ([n] at q², 37.72) and K3 (1+8+27, 38.69) not.
+  **Reading, not Derived.** The role (pair closure summed over the states of the 27 channel) is a hypothesis; the match is to wide-band
+  medians while c(A) varies 18–34, so it explains the level, not the shape. Dependence on the q-number convention is real (K2 misses).
+  Nothing wired; wiring needs a Lean class carrying the 27-channel closure hypothesis and an owner call.
+* **Leads from the owner's hints, not scored:** the FCC site cluster contains 8 tetrahedra and 32 triangles (counted); averaging pair weight over
+  possible output braidings could supply the A-shape. Neither is tested here.
