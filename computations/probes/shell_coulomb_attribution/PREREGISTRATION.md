@@ -201,3 +201,43 @@ Myers, Swiatecki, At. Data Nucl. Data Tables 59 (1995) 185).
 
 Status of anything that holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C
 premise of `RadialSpinOrbitReductionHypothesis`. Nothing is wired.
+
+## Addendum 2026-12-05 (written before any run of `depth_and_deformation_probe.py`): D14, depth rule versus missing deformation
+
+Context. D13 measured the D12a shell energy on the shell-free radial baseline (985bae2e9): the
+heavy RMS falls only 10.31 → 10.25 MeV and the labelled size diagnostic is s* = +0.53, so the
+term points the right way but is about twice too large on average. D13 left the depth rule
+untested. D14 tests it and one more candidate named in the literature.
+
+Literature (comparison and method only).
+- Depth. In a Woods–Saxon-type well the level spacing near the Fermi surface scales roughly as
+  √V₀ / R (Bohr & Mottelson, Nuclear Structure I, §2-4). Today's rule V₀ = E_F + S̄(A) sits
+  between the two physical bounds E_F (zero separation energy) and E_F + S̄. Over that range
+  √V₀ changes by about 10 %, so a scaling argument says depth cannot supply a factor 2.
+- Deformation. Every arm so far is spherical. Mid-shell nuclei are deformed, and a spherical
+  Strutinsky correction overestimates their (positive, underbinding) shell energy; the ground
+  state shell correction is lowered by the deformation energy, typically by several MeV in the
+  rare-earth and actinide regions (Myers & Swiatecki, Nucl. Phys. 81 (1966) 1, which damps the
+  spherical shell term away from closed shells for this reason; Möller, Nix, Myers, Swiatecki,
+  ADNDT 59 (1995) 185, whose E_mic is taken at the deformed minimum). Spherical shell correction
+  for ²⁰⁸Pb, where deformation is zero, is about −12 to −13 MeV in those tables.
+
+Arms (all on the radial baseline, D12a geometry: folded-Yukawa well, range λ̄_π/2, production
+radius λ̄_π, corpus C, Kruppa smoothing γ = 1.2 ħω; F1 reported alongside for completeness).
+- D14a (depth). Recompute the shell energy with V₀ = E_F (S̄ set to 0) and compare with today's
+  V₀ = E_F + S̄. Report ²⁰⁸Pb δB, the heavy RMS before and after, and s* for both.
+  Prediction P22: s* differs between the two depths by less than 0.15, and ²⁰⁸Pb δB by less
+  than 20 %. If P22 holds, the depth rule is not the cause.
+- D14b (deformation fingerprint). With today's depth, split the heavy band (A > 40) into
+  near-closed (Z or N within 2 of a magic number ≥ 28) and mid-shell (Z and N both at least 6
+  from every magic number ≥ 8). Report s* on each subset, the mean shell energy (−δB) on each,
+  and the fraction of mid-shell nuclei with positive shell energy.
+  Prediction P23: s*(near-closed) ≥ 0.75, s*(mid-shell) < 0.5, and more than half of the
+  mid-shell nuclei carry positive (underbinding) spherical shell energy. If P23 holds, the
+  average "twice too large" is mainly the missing deformation, and the derived next step is a
+  deformed (quadrupole-minimised) well, not a rescaling. If P23 fails, deformation is not the
+  main cause and the excess must be looked for elsewhere.
+
+No constant is chosen. s* is a labelled diagnostic and is never adopted. Status of anything that
+holds: Conditional on `CrossingStrandBondRangeHypothesis` and the C premise of
+`RadialSpinOrbitReductionHypothesis`. Nothing is wired.
