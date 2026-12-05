@@ -2144,6 +2144,9 @@ import QOU.BraidsAndKnots.SpectralSequenceBasicInstances
 import QOU.BraidsAndKnots.LengthSpectralSequenceH2Obstruction
 import QOU.BraidsAndKnots.LengthSpectralSequenceH3
 import QOU.BraidsAndKnots.LengthSpectralSequenceH4
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Table
+import QOU.BraidsAndKnots.LengthSpectralSequenceH4Survival
+import QOU.BraidsAndKnots.LengthSpectralSequenceH3Degree2
 import QOU.BraidsAndKnots.StrongAJFigureEightInstances
 import MathlibExt.RSZIsoformalInterfaceInstances
 import HeckeTemperleyLieb.WenzlSchurElementInstances

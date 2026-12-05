@@ -133,7 +133,7 @@ So no ladder exists to put a tail bound on. Nothing was wired.
   differential at `[5]_q = 0` for `n = 4` and at a primitive 12th root of unity. At `q = ±1` the pages differ
   (`n = 5`: it dies by `d₄`). For `n = 3` this is the Lean obstruction `2[2]_q²[3]_q`. Conjecture (not proved):
   the obstruction polynomial of the last differential vanishes exactly where `∏_{k ≤ n} [k]_q = 0`.
-  Open: `n = 6`, and a reason for the long-lived class.
+  Open: `n = 6`, a reason for the long-lived class, and the degree-three row at `n = 3`.
 - ~~A Lean formalisation of the `n = 3, 4` forcing.~~ `n = 3`, degree-one row: done (2026-12-04 evening,
   `QOU/BraidsAndKnots/LengthSpectralSequenceH3.lean`, theorem `h3_degree_one_row`, no sorry, standard axioms).
   It proves `E₁^{*,1} = ⟨L⟩ ⊕ ⟨δ⟩` (`δ(T₁) = δ(T₂) = T_{w₀}`), `L ∈ Z₂ \ Z₃` with obstruction `h² + 4 = [2]_q²`,
@@ -145,7 +145,21 @@ So no ladder exists to put a tail bound on. Nothing was wired.
   and the weight-`−5` pair `δ₁, δ₂` do not survive to `E₃`, and that `ε` (weight `−4`) does not survive to `E₇`, with
   obstruction `h¹⁸ (h² + 2)(h² + 3)(h² + 4)⁵`; none is a boundary. That these four classes span `E₁^{*,1}` and that
   they survive to `E₂`, `E₆` are exact computations (`gb_spectral_sequence_h4_lean_certificates.py`,
-  `gb_spectral_sequence_degree_one_row_probe.py`), not Lean. Still open: the degree-2 row at `n = 3`.
+  `gb_spectral_sequence_degree_one_row_probe.py`), not Lean.
+  Survival half for `n = 4` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH4Survival.lean`, theorem
+  `h4_degree_one_row_pages`. `2L` and `2(a₀δ₁ + a₁δ₂)` lie in `Z₂` and `2ε` lies in `Z₆`. With the half above,
+  the nonzero differentials out of the degree-one row are exactly `d₂` (rank 3) and `d₆` (rank 1). The proof is by
+  reflection: integer polynomials are coefficient lists, the `H₄` table is matched entry by entry to the one in
+  `LengthSpectralSequenceH4`, and all `24³` entries of `d c` are checked in the kernel (`decide +kernel`).
+  Witnesses: `computations/probes/gb_spectral_sequence_h4_survival_witnesses.py` (page-by-page solve over `ℚ[h]`,
+  denominator 2).
+  Degree-two row at `n = 3` (2026-12-05): `QOU/BraidsAndKnots/LengthSpectralSequenceH3Degree2.lean`, theorem
+  `h3_degree_two_row`. `HH²(NC₃)` is 2-dimensional, all in weight 2 (`Z² = 33`, `B² = 31`). It is spanned by the
+  weight-2 cochains of `d₂(2L)` and `d₄δ`: modulo coboundaries `6·tgtL = 3(h²+4)P + h²Q` and `3·tgtD = (h²+3)Q`,
+  with determinant `(h²+3)(h²+4)/6 = [3]_q[2]_q²/6`. So `E₅^{*,2} = E_∞^{*,2} = 0`, and no class of the degree-two
+  row supports a differential. Certificates: `computations/probes/gb_spectral_sequence_h3_degree_two_row_probe.py`.
+  The same probe computes `HH³(NC₃) = 3`, all in weight 2. Those classes cannot be hit from degree 2, so each must
+  support a differential into degree 4 (computation, not Lean).
 - `E₁^{*,2}` at `n = 4` over `ℚ` is exact only through the forcing argument. A direct rational rank was
   not computed.
 - Kerov coherence for all `k` in Lean (the Young graph with hook lengths).

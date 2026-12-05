@@ -20,7 +20,8 @@ and `gb_spectral_sequence_h4_lean_certificates.py`): `E₁^{*,1} = HH¹(NC₄)` 
 `4`-dimensional, spanned by the length derivation `L` (weight `0`), the pair
 `δ₁ : T₁ ↦ T_{w₀}`, `δ₂ : T₂ ↦ T_{w₀}` (weight `−5`), and
 `ε = E_{5,23} + E_{4,23} + E_{1,21}` (weight `−4`); `L` and the pair lie in
-`Z₂`, `ε` lies in `Z₆`.
+`Z₂`, `ε` lies in `Z₆`. The survival half is proved in
+`LengthSpectralSequenceH4Survival` (`h4_degree_one_row_pages`).
 
 **Proved here (generic commutative ring, no `sorry`).**
 * `lenClass_not_survivesTo_E3`: `a (h² + 4) = 0`.
