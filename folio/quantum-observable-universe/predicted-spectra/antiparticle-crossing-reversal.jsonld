@@ -15,7 +15,12 @@
   "title": "Antiparticles from crossing reversal",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-knot-particle-generation",
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger"
   ],
   "tags": [
     "trefoil",
