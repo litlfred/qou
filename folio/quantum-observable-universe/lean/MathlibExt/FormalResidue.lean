@@ -25,7 +25,7 @@ needs division by exponents, hence `Field K` + `CharZero K` — an algebraic
 hypothesis, not an archimedean one.
 -/
 
-namespace QOU.FormalResidue
+namespace FormalResidue
 
 section CommRing
 
@@ -115,4 +115,4 @@ theorem exists_antideriv_iff_fresidue_eq_zero (f : ℤ → K) :
 
 end CharZeroField
 
-end QOU.FormalResidue
+end FormalResidue

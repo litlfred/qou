@@ -55,7 +55,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Data.Complex.Basic
 
-namespace QOU.OneLoopPrefactorInvariance
+namespace OneLoopPrefactorInvariance
 
 open Real
 
@@ -449,4 +449,4 @@ theorem k_sq_eq_half_of_saddle {θ c k : ℝ} (hsad : 2 * Real.sin θ = 1)
   rw [hsplit, hc, hsad]
   norm_num
 
-end QOU.OneLoopPrefactorInvariance
+end OneLoopPrefactorInvariance

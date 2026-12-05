@@ -3,9 +3,9 @@ import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
 
 /-!
-# QOU.Mathlib.LiouvilleThird — Liouville's third theorem, proved
+# LiouvilleThird — Liouville's third theorem, proved
 
-**Theorem** (`QOU.Mathlib.EllipticDivisorDegree.elliptic_divisor_degree_zero`). For
+**Theorem** (`EllipticDivisorDegree.elliptic_divisor_degree_zero`). For
 `f` meromorphic on `ℂ` and periodic under `ℝ`-independent `ω₁, ω₂`, the divisor of
 `f` sums to zero over the half-open fundamental parallelogram: zeros and poles in
 one cell are equinumerous with multiplicity.
@@ -16,13 +16,13 @@ Bean `qou-z4jb` (owner ruling 2026-11-20 on #8526). Route:
    (connectedness of `ℂ`), the divisor is `0` and the sum is trivially `0`;
 2. orient the second period so `p = exp (2πi ω₂'/ω₁)` has `‖p‖ > 1`;
 3. pull back along `w = exp (2πi z/ω₁)`
-   (`QOU.Mathlib.EllipticAnnulusDescent`): meromorphic on `ℂ*`, orders preserved,
+   (`EllipticAnnulusDescent`): meromorphic on `ℂ*`, orders preserved,
    and `g (p w) = g w`;
 4. choose a radius `ρ` whose circles `|w| = ρ, ‖p‖ρ` avoid every zero, pole and
    removable irregularity of `g` (`exists_clean_radius`);
 5. the annulus argument principle plus the winding identity give
    `Σ_{ρ < |w| < ‖p‖ρ} ord_w g = 0`
-   (`QOU.Mathlib.EllipticAnnulusWinding.annulus_divisor_sum_eq_zero`);
+   (`EllipticAnnulusWinding.annulus_divisor_sum_eq_zero`);
 6. `w ↦ red (ω₁/2πi · log w)` is a bijection from the annulus support onto the
    parallelogram support preserving orders (`red` = reduction modulo the lattice),
    so the two sums agree.
@@ -33,7 +33,7 @@ The main proof raises `maxHeartbeats` (it is one long declaration).
 
 open Filter Topology Complex Metric
 
-namespace QOU.Mathlib.LiouvilleThird
+namespace LiouvilleThird
 
 /-- A set that is locally isolated near every point of a compact set meets that
 compact set in finitely many points. -/
@@ -401,15 +401,15 @@ theorem divisor_sum_eq_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
     rw [hS'] at hw'
     exact hDg w hw'.1.1 hw'.1.2
 
-end QOU.Mathlib.LiouvilleThird
+end LiouvilleThird
 
-namespace QOU.Mathlib.EllipticDivisorDegree
+namespace EllipticDivisorDegree
 
 /-- **Liouville's third theorem: the degree of an elliptic divisor is zero.**
 For `f` meromorphic on `ℂ`, periodic under `ℝ`-independent `ω₁, ω₂`, and `S` the
 finite set of points of the half-open fundamental parallelogram where the divisor
 is nonzero, `Σ_{z∈S} ord_z f = 0`. Proved sorry-free; see
-`QOU.Mathlib.LiouvilleThird.divisor_sum_eq_zero`. (The earlier statement carried
+`LiouvilleThird.divisor_sum_eq_zero`. (The earlier statement carried
 a nonconstancy hypothesis; it is not needed.) -/
 -- Ref: [ahlfors1979] Ahlfors, Complex Analysis, 3rd ed., Ch. 7 §2 (Liouville's
 --   third theorem on elliptic functions).
@@ -421,8 +421,8 @@ theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
       {z | z ∈ fundamentalParallelogram ω₁ ω₂ ∧
         (MeromorphicOn.divisor f Set.univ) z ≠ 0}) :
     ∑ z ∈ S, (MeromorphicOn.divisor f Set.univ) z = 0 :=
-  QOU.Mathlib.LiouvilleThird.divisor_sum_eq_zero hf hindep S hS
+  LiouvilleThird.divisor_sum_eq_zero hf hindep S hS
 
-end QOU.Mathlib.EllipticDivisorDegree
+end EllipticDivisorDegree
 
 

@@ -1,4 +1,5 @@
 import QOU.Core.ArchimedeanStep
+import QOU.Core.CutApply
 import Mathlib.Data.Real.Archimedean
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Topology.Instances.Real.Lemmas
@@ -33,6 +34,7 @@ No `sorry`, no axiom, no empirical input.
 namespace QOU.Transcendental.Realisation.CutRealisation
 
 open QOU.Core.LawvereCut QOU.Core.CutLimit QOU.Core.ArchimedeanStep Filter
+open QOU.Core.CutApply (Cut.MonoOn Cut.InInterval Cut.applyMono)
 
 /-- `x` is a real point of the cut `c` over `ℚ`: it lies between every accepted
 lower and upper rational probe. -/
@@ -123,5 +125,49 @@ theorem tendsto_realise (S : AdelicStep R ℚ) :
         rw [abs_sub_comm (value S)]; exact abs_sub_le _ _ _
     _ ≤ S.rate N + S.rate N := add_le_add h2 h1
     _ < ε := by linarith
+
+/-! ### Functions of a real parameter
+
+A map applied to a cut argument (`QOU.Core.CutApply.Cut.applyMono`) realises to the
+real function applied to the real point, as soon as the map realises pointwise at
+rational arguments to a monotone real function. No continuity is needed beyond the
+modulus that makes the image located. -/
+
+/-- The real point of `applyMono f c` is `g x` when `f a` realises to `g a` at every
+rational `a ∈ [lo, hi]`, `g` is monotone there, and `x` is the real point of `c`. -/
+theorem realPoint_applyMono (f : ℚ → Cut ℚ) {lo hi : ℚ} (hf : Cut.MonoOn f lo hi)
+    {c : Cut ℚ} (hc : Cut.InInterval c lo hi) {g : ℝ → ℝ}
+    (hg : MonotoneOn g (Set.Icc (lo : ℝ) hi))
+    (hfg : ∀ a : ℚ, lo ≤ a → a ≤ hi → RealPoint (f a) (g a)) {x : ℝ} (hx : RealPoint c x) :
+    RealPoint (Cut.applyMono f lo hi hf c) (g x) := by
+  have hlo : (lo : ℝ) ≤ x := hx.1 lo hc.1
+  have hhi : x ≤ (hi : ℝ) := hx.2 hi hc.2
+  constructor
+  · rintro a ⟨a', ha', hla, a₀, ha₀, haa⟩
+    have hax : (a' : ℝ) ≤ x := hx.1 a' ha'
+    have hah : a' ≤ hi := c.ev a' hi ha' hc.2
+    have h1 : (a₀ : ℝ) ≤ g a' := (hfg a' hla hah).1 a₀ ha₀
+    have h2 : g a' ≤ g x :=
+      hg ⟨by exact_mod_cast hla, by exact_mod_cast hah⟩ ⟨hlo, hhi⟩ hax
+    have h3 : (a : ℝ) ≤ a₀ := by exact_mod_cast haa
+    linarith
+  · rintro b ⟨b', hb', hbh, b₀, hb₀, hbb⟩
+    have hxb : x ≤ (b' : ℝ) := hx.2 b' hb'
+    have hlb : lo ≤ b' := c.ev lo b' hc.1 hb'
+    have h1 : g b' ≤ (b₀ : ℝ) := (hfg b' hlb hbh).2 b₀ hb₀
+    have h2 : g x ≤ g b' :=
+      hg ⟨hlo, hhi⟩ ⟨by exact_mod_cast hlb, by exact_mod_cast hbh⟩ hxb
+    have h3 : (b₀ : ℝ) ≤ b := by exact_mod_cast hbb
+    linarith
+
+/-- **Realisation commutes with monotone application.** -/
+theorem realise_applyMono (f : ℚ → Cut ℚ) {lo hi : ℚ} (hf : Cut.MonoOn f lo hi)
+    {c : Cut ℚ} (hc : Cut.InInterval c lo hi) (hcl : c.Located)
+    (him : (Cut.applyMono f lo hi hf c).Located) {g : ℝ → ℝ}
+    (hg : MonotoneOn g (Set.Icc (lo : ℝ) hi))
+    (hfg : ∀ a : ℚ, lo ≤ a → a ≤ hi → RealPoint (f a) (g a)) :
+    realise (Cut.applyMono f lo hi hf c) him = g (realise c hcl) :=
+  (exists_unique_real _ him).unique (realise_spec _ him)
+    (realPoint_applyMono f hf hc hg hfg (realise_spec c hcl))
 
 end QOU.Transcendental.Realisation.CutRealisation

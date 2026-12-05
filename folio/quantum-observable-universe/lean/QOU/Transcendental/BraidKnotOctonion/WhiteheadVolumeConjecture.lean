@@ -294,7 +294,7 @@ theorem innerSum_saddle_scaledLog_diff_tendsto_zero
     → 0).  This isolates the single genuinely-open input (the saddle-value =
     `4G` identification, van der Veen's Clausen/Lobachevsky evaluation) as an
     explicit hypothesis rather than a `sorry`; discharging that hypothesis via
-    the landed `QOU.Infra.Clausen` machinery closes the Whitehead VC. -/
+    the landed `Clausen` machinery closes the Whitehead VC. -/
 theorem whitehead_vc_of_saddle_value
     (nseq kseq : ℕ → ℕ)
     (hvalid : ∀ N, 2 ≤ N →
