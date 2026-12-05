@@ -15,7 +15,8 @@
   "title": "Down quark",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-up-quark",
-    "papers/quantum-observable-universe/blocks/def-coulomb-charge"
+    "papers/quantum-observable-universe/blocks/def-coulomb-charge",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "tags": [
     "quark",

@@ -166,3 +166,17 @@ partial sum over j ≤ J with J ≥ 1/2 is ≥ 1 + [2]_q² > 1, so no positive t
 The unknot test is therefore not decided without a regularisation of dim_q A (a choice); with any
 regularisation that keeps the partial sums' positivity it fails. Recorded as the open part of
 qou-m2tr.
+
+## 8. qou-m2tr follow-up (Dec 5): descent without commutativity; regularised dim_q A = 0
+
+- `QOU/LiftingDescent/DescentByNaturality.lean`: R∘L = id and X∘L = L∘Y give R∘X∘L = Y; intertwiners
+  compose. With L = ℓ^{⊗k}, R = r^{⊗k}, naturality of the braiding makes the braid integrand descend
+  for any A, commutative or not. prop:descended-counted-once no longer needs lem:descent step 2 for
+  braid integrands.
+- `QOU/LiftingDescent/RegularDimension.lean`: h²[n]² = q^{2n} + q^{−2n} − 2. The shift-invariant values
+  of Σ q^{2n} and Σ q^{−2n} sum to −1 (`geometric_pair_sum`); Σ 1 has no shift-invariant value
+  (`constant_has_no_shift_value`); the regularised Σ[n]² is 0 iff the constant part is −1/2 = ζ(0)
+  (`regular_dim_zero_iff`). Under zeta regularisation dim_q A = 0, so dim_q Ω¹_u = d(d−1) = 0 and the
+  unknot test of conj:descended-level-zero passes. Every truncation fails it. The regularisation is
+  the one choice. Observation only: d = 0 matches the zero vacuum mass.
+- Still open: the transient traces of knotted words (J_{Ω¹}(K) for K nontrivial) in the regularised sense.

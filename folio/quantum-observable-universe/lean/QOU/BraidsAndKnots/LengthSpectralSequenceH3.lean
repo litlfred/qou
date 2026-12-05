@@ -41,7 +41,8 @@ Here `h² + 4 = [2]_q²` and `h² + 3 = [3]_q` (`q² + 1 + q⁻²`): the degener
 page is `E₅` exactly when `2 [2]_q [3]_q ≠ 0`, which holds over `ℚ(q)`
 (`h3_degree_one_row`). At a primitive cube or sixth root of unity
 (`[3]_q = 0`) the class `δ` survives to `E₅`. The degree-`2` row
-(`E₁^{*,2}` of weight `2`, dimension `2`) and the `n = 4` pages (`d₂`, `d₆`)
+(`E₁^{*,2}` of weight `2`, dimension `2`, spanned by `d₂ L` and `d₄ δ`; proved in
+`LengthSpectralSequenceH3Degree2`) and the `n = 4` pages (`d₂`, `d₆`)
 are computed exactly in
 `computations/probes/gb_spectral_sequence_generic_exact_probe.py`; the
 statement that `L` dies by `d₂` holds for every `n`
