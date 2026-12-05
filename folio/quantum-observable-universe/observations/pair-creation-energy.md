@@ -25,21 +25,21 @@ $$
   \quad (\text{in Skein units}).
 $$
 
-The positron is the mirror braid $(\sigma_0\sigma_1\sigma_0)^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) with $3$ negative crossings:
+The :refterm[positron]{#positron-knot} is the electron word $\sigma_0\sigma_1\sigma_0$ with dual strand weights ([antiparticle](#def:antiparticle)). Its word is the electron's, so its crossing energy is the electron's, $\mathfrak{E}_{\mathrm{cross}}(e^+) = 3q$. The mirror braid $(\sigma_0\sigma_1\sigma_0)^{-1} \in B_3$ (or $T_{2,3}^{\sigma}$ in the alternative model) is the time-reversed electron $e^-_T$, with $3$ negative crossings:
 
 $$
-  \mathfrak{E}_{\mathrm{cross}}(e^+)
+  \mathfrak{E}_{\mathrm{cross}}(e^-_T)
   =  -3q^{-1}
    \approx  -3 \times 0.9009
   =  -2.703
   \quad (\text{in Skein units}).
 $$
 
-The **crossing energy gap** between the two chiralities is
+The **crossing energy gap** between the electron and its time reversal is
 
 $$
   \Delta \mathfrak{E}_{\mathrm{cross}}
-  =  \mathfrak{E}_{\mathrm{cross}}(e^-) - \mathfrak{E}_{\mathrm{cross}}(e^+)
+  =  \mathfrak{E}_{\mathrm{cross}}(e^-) - \mathfrak{E}_{\mathrm{cross}}(e^-_T)
   =  3(q + q^{-1})
    \approx  6.033
   \quad (\text{in Skein units}).
@@ -60,30 +60,30 @@ $$
 
 | Process | Energy | QOU description |
 |---------|--------|-----------------|
-| Pair production ($\gamma \to e^- e^+$) | $2m_e c^2 \approx 1.022$ MeV | New pair from photons; electron braid + mirror created at :refterm[exceptional divisor]{#exceptional-divisor} |
-| Crossing energy gap (one electron) | $3(q + q^{-1}) \approx 6.03$ Skein units | Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ |
+| Pair production ($\gamma \to e^- e^+$) | $2m_e c^2 \approx 1.022$ MeV | New pair from photons; the electron word twice, with dual weights, created at :refterm[exceptional divisor]{#exceptional-divisor} |
+| Crossing energy gap (electron to time-reversed electron) | $3(q + q^{-1}) \approx 6.03$ Skein units | Full reversal of all 3 crossings; maps to $\Delta E = 6\cosh(\ln q)$ |
 | Complex-$q$ barrier ($\theta = 0 \to \pi$) | Topological, not energetic | Continuous rotation in pre-observable sector; no energy cost in observable sector |
 
 **Physical interpretation of each route.**
 
 1. **Pair production at the exceptional divisor.**  When photons
    with total energy $E \geq 2m_e$ interact at the blow-up locus, they can resolve
-   into an electron--positron braid--mirror pair.  The energy $2m_e$ is *not* the
+   into an electron--positron pair: one word, two dual weight labels.  The energy $2m_e$ is *not* the
    crossing energy gap — it is the mass-energy of the two particles
-   created.  The crossing energies of $e^-$ and $e^+$ have opposite
-   sign and partially cancel in the pair:
+   created.  The two members share a word, so their crossing energies
+   are equal, $\mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^+) = 6q$,
+   and their masses agree because every Markov trace of the word agrees.
+   An electron paired with its time reversal would instead carry
 
    $$
-     \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^+)
+     \mathfrak{E}_{\mathrm{cross}}(e^-) + \mathfrak{E}_{\mathrm{cross}}(e^-_T)
      =  3q - 3q^{-1}
      =  3(q - q^{-1})
       \approx  0.630
-     \quad (\text{Skein units}).
+     \quad (\text{Skein units}),
    $$
 
-   The residual $3(q - q^{-1}) > 0$ is the **net Coulomb repulsion**
-   of the pair — the antisymmetric part of the crossing energy that
-   drives the $e^-$ and $e^+$ apart after creation.  The ratio
+   the antisymmetric part of the crossing energy.  The ratio
 
    $$
      \frac{q - q^{-1}}{q + q^{-1}}
@@ -97,13 +97,14 @@ $$
    coupling scale).
 
 2. **Direct chirality reversal (forbidden in observable sector).**
+   This route is time reversal, not conversion to a positron; converting $e^-$ to $e^+$ dualises the weights and is forbidden by charge and lepton-number conservation.
    Flipping all $3$ positive crossings of the electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$ (closing to the positive Hopf link $T(2,2)$ with linking number $+1$, or $T_{2,3}$ in the single-component alternative) into its negative-crossing mirror $(\sigma_0\sigma_1\sigma_0)^{-1}$ (closing to the negative Hopf link, or $T_{2,3}^{\sigma}$) would require passing through a singular unlinking transition. In the observable sector ($q$ real, $\theta = 0$), no smooth ambient isotopy accomplishes this: the positive and negative closures lie in distinct oriented isotopy classes.
 
 3. **Complex-$q$ rotation (pre-observable).**  In the
    [complex aether](#rem:complex-aether-interpretation)
    framework, the chirality operator
    $\mathcal{X}_\varphi \colon \theta \to \theta + \varphi$ rotates
-   continuously from electron to positron.  This has **zero energy
+   continuously from the electron to its mirror word.  This has **zero energy
    cost** in the pre-observable sector (the rotation is along a
    flat direction of the :refterm[categorical action]{#categorical-action}).  The energy cost
    appears only upon **projection to the observable sector**, where
@@ -112,15 +113,17 @@ $$
 
 **Summary.**
 The energy to "convert" an electron to a positron is either:
-- **$\infty$** (impossible within the observable sector — topologically
-  forbidden),
+- **$\infty$** (impossible within the observable sector — forbidden by
+  charge and lepton number, which the weights carry; reversing the crossings
+  instead reaches the time-reversed electron, which is topologically
+  separated),
 - **$2m_e \approx 1.022$ MeV** (create a new pair at the exceptional divisor),
   or
-- **$0$** (in the pre-observable complex-$q$ sector, chirality
+- **$0$** for the mirror word only (in the pre-observable complex-$q$ sector, chirality
   rotation is free but inaccessible to measurement).
 
 The crossing energy gap $3(q + q^{-1})$ in Skein units sets the
-*algebraic* distance between the two chiralities. Its physical
+*algebraic* distance between the electron and its time reversal; the electron and the positron, which share a word, are at distance zero in it. Its physical
 manifestation is not a single energy threshold but the decomposition
 into symmetric binding ($\cosh$) and antisymmetric Coulomb ($\sinh$)
 channels.

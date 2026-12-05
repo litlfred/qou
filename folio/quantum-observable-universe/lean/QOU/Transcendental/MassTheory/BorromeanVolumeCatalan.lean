@@ -60,6 +60,7 @@ The `axiom`s are tagged with `-- Ref:` citations per AGENTS.md §1
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open Real
 
@@ -174,7 +175,7 @@ theorem lobachevsky_pi_div_four_eq_half_catalan :
       = QOU.Knot.clausen (π / 2) := rfl
   rw [hcl] at hB
   -- (3) the Zagier bridge, then the Catalan bridge
-  have hser : QOU.Knot.clausen (π / 2) = QOU.Archimedean.Cl_2 (π / 2) :=
+  have hser : QOU.Knot.clausen (π / 2) = ClausenFunctionMathlibFiller.Cl_2 (π / 2) :=
     QOU.Knot.clausen_eq_series ⟨by linarith, by linarith⟩
   rw [hser, ← catalan_G_eq_Cl_2_pi_div_two] at hB
   rw [intervalIntegral.integral_neg] at hB

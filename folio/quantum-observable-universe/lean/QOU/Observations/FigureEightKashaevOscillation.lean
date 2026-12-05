@@ -68,6 +68,12 @@ open QOU.Core.GaroufalidisZagierTorsionDenominators
     `a_n = A_n / (B_n · n!)`. -/
 def kashaevCoeff (n : ℕ) : ℚ := garoufalidisExpCoeff n / (Nat.factorial n : ℚ)
 
+/-- Denominator-free form: `n! · a_n = A_n / B_n`, the coefficient of the
+divided-power monomial `x^{[n]}` (bean qou-dk7p). -/
+theorem kashaevCoeff_mul_factorial (n : ℕ) :
+    kashaevCoeff n * (Nat.factorial n : ℚ) = garoufalidisExpCoeff n :=
+  div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr n.factorial_ne_zero)
+
 /-- `a_n > 0` for `n = 0, …, 9`. -/
 theorem kashaevCoeff_pos : ∀ n ∈ ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : List ℕ),
     0 < kashaevCoeff n := by

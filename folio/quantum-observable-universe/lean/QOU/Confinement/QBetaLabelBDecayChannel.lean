@@ -48,6 +48,8 @@ No `sorry`, no axiom, no `native_decide`.
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 
+noncomputable section
+
 namespace QOU.QuarkState.QBetaLabelBDecayChannel
 
 open Matrix QOU.QuarkState.FlavourDoubletFour QOU.QuarkState.FlavourRoundTrip

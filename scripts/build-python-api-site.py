@@ -16,6 +16,13 @@ What is written under --out:
   index.html                    a redirect to the API hub's Python table
                                 (/en/rust-api/#python)
 
+--lean-refs REPORT (scripts/lean-ref-check.py's lean-ref-check/v1 report) adds
+source-link chips (issue #11069) to the pages: an item's tags (`lean-ref`,
+`defined-in`, `term`, `cite`, `satisfies`, `data-ref`) appear under its
+heading, a module-level tag under the module title. The chips are built by
+build-rust-api-site.py's own chip code, so both API sites show one style;
+--lean-site points lean-ref chips into the site's Lean render.
+
 --hub-json writes the rows the hub's Python table shows (one per package: the
 page it links, or the reason it has none). build-rust-api-site.py reads it with
 --python-packages, so there is one API hub, not two.
@@ -32,6 +39,8 @@ Exit: 0 written · 2 no package list.
 from __future__ import annotations
 
 import argparse
+import ast
+import importlib.util
 import html
 import json
 import os
@@ -70,6 +79,11 @@ CHROME_CSS = CHROME_MARK + """
   #navtoggle{top:calc(var(--fa-staging-offset,0px) + var(--fa-page-bar-h,0px) + .5rem)}
 }
 nav.pdoc .attribution{display:none}
+/* Source-link chips (issue #11069), the same look as the API hub's. */
+.fa-chips{line-height:2;margin:.25rem 0 .5rem}
+.fa-chip{display:inline-block;margin:0 .3rem .2rem 0;padding:0 .5rem;border:1px solid var(--accent2,#ccc);border-radius:999px;text-decoration:none;white-space:nowrap}
+.fa-chip-kind{font-size:.8em;opacity:.75}
+.fa-chip-unresolved{border-style:dashed;opacity:.7}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdoc{
   --pdoc-background:#16181c;--text:#d8dde3;--muted:#9aa3ad;--link:#8fb8e8;--link-hover:#b5d0f0;
   --code:#22262c;--active:#3a3f2a;--accent:#1c1f24;--accent2:#333a44;--nav-hover:#262b33;
@@ -97,6 +111,79 @@ def postprocess(page: Path) -> None:
     t = re.sub(r"<script>\s*window\.MathJax\s*=.*?</script>", "", t, flags=re.S)
     t = t.replace("</head>", f"{KATEX_HEAD}<style>{CHROME_CSS}</style></head>", 1)
     page.write_text(t, encoding="utf-8")
+
+
+def rust_site():
+    """build-rust-api-site.py as a module, for its chip code (one implementation)."""
+    spec = importlib.util.spec_from_file_location("build_rust_api_site", Path(__file__).resolve().parent / "build-rust-api-site.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def owner_of(tree: ast.AST, line: int) -> str:
+    """Qualified name of the def/class a tag on `line` belongs to: the innermost
+    one whose span (from 3 lines above its header, where a comment tag sits)
+    contains the line; "" for a module-level tag."""
+    best, best_start = "", -1
+
+    def walk(node, prefix):
+        nonlocal best, best_start
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                start = min([ch.lineno] + [d.lineno for d in ch.decorator_list]) - 3
+                name = f"{prefix}{ch.name}"
+                if start <= line <= (ch.end_lineno or ch.lineno) and start > best_start:
+                    best, best_start = name, start
+                walk(ch, name + ".")
+    walk(tree, "")
+    return best
+
+
+def add_chips(out: Path, pkgs: list[dict], report: Path, lean_site: Path | None) -> int:
+    """Insert source-link chips into the pdoc pages; returns the items given chips."""
+    rs = rust_site()
+    repo = json.loads((ROOT / "qou.json").read_text(encoding="utf-8")).get("repository", "")
+    link = rs.lean_linker(lean_site, out)
+    kinds = ("tag", "schema", *rs.SOURCE_KINDS[1:])
+    refs = [r for r in json.loads(report.read_text(encoding="utf-8")).get("references", [])
+            if r.get("kind") in kinds and r["where"].partition(":")[0].endswith(".py")]
+    roots = [(ROOT / p["importRoot"]).resolve() for p in pkgs if p.get("importRoot")]
+    by_page: dict[Path, dict[str, list[dict]]] = {}
+    trees: dict[Path, ast.AST] = {}
+    for r in refs:
+        path, _, line = r["where"].partition(":")
+        src = (ROOT / path).resolve()
+        root = next((rt for rt in roots if src.is_relative_to(rt)), None)
+        if root is None or not line.isdigit():
+            continue
+        rel = src.relative_to(root).with_suffix("")
+        parts = rel.parts if rel.name != "__init__" else rel.parts[:-1]
+        page = out.joinpath(*parts).with_suffix(".html")
+        if not page.is_file():
+            continue
+        if src not in trees:
+            trees[src] = ast.parse(src.read_text(encoding="utf-8"))
+        by_page.setdefault(page, {}).setdefault(owner_of(trees[src], int(line)), []).append(r)
+    n = 0
+    for page, items in by_page.items():
+        t = page.read_text(encoding="utf-8")
+        for name, group in items.items():
+            chips = [rs.chip_html(r, link, repo) for r in group]
+            bar = f'<div class="fa-chips" title="Source links (issue #11069)">{" ".join(chips)}</div>'
+            if name:
+                anchor = f'<section id="{esc(name)}">'
+                if anchor not in t:
+                    continue
+                t = t.replace(anchor, anchor + bar, 1)
+            else:
+                m = re.search(r'<h1 class="modulename">.*?</h1>', t, flags=re.S)
+                if not m:
+                    continue
+                t = t[:m.end()] + bar + t[m.end():]
+            n += 1
+        page.write_text(t, encoding="utf-8")
+    return n
 
 
 def with_submodules(p: dict) -> list[str]:
@@ -132,6 +219,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", required=True, help="the page directory, e.g. SITE/en/python-api")
     ap.add_argument("--hub-json", help="write the API hub's Python rows here")
+    ap.add_argument("--lean-refs", help="scripts/lean-ref-check.py's report (lean-ref-check/v1); adds source-link chips")
+    ap.add_argument("--lean-site", help="the site's Lean render (SITE/en/lean), for lean-ref chip links")
     a = ap.parse_args()
     if not PACKAGES.is_file():
         print(f"build-python-api-site: {PACKAGES} not found (python3 scripts/gen-python-package-tools.py)", file=sys.stderr)
@@ -176,6 +265,10 @@ def main() -> int:
     pages = sorted(out.rglob("*.html"))
     for pg in pages:
         postprocess(pg)
+    if a.lean_refs and Path(a.lean_refs).is_file():
+        lean_site = Path(a.lean_site).resolve() if a.lean_site else None
+        n = add_chips(out, pkgs, Path(a.lean_refs), lean_site)
+        print(f"build-python-api-site: source-link chips on {n} item(s)", file=sys.stderr)
     (out / "index.html").write_text(
         '<!DOCTYPE html><meta charset="utf-8"><title>Python API</title>'
         '<meta http-equiv="refresh" content="0; url=../rust-api/#python">'

@@ -48,7 +48,7 @@ import QOU.Transcendental.MassTheory.OrthoschemeTiling
 namespace QOU.Archimedean.HyperbolicVolume
 
 open Real Set
-open QOU.Archimedean
+open QOU.Archimedean _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller
 
 /-- **`tan` is negative on `(π/2, π)`** — `sin > 0` and `cos < 0` there.
 Mathlib names the `(-π/2, 0)` case (`Real.tan_neg_of_neg_of_pi_div_two_lt`) but
