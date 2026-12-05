@@ -65,35 +65,10 @@ namespace QOU.Mass.KZGeom.Instance
 open QOU.Mass.KZGeom QOU.Mass.KohnoAssembly QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
 open QOU.MathlibExt.OcneanuTrace QOU.SchurWeyl QOU.SchurWeyl.HeckeInclusion
 open QOU.SchurWeyl.JimboActionKernel AlgebraTowerColimit QOU.SchurWeyl.JimboImageTower
+open QOU.MathlibExt.SeparatedLevel
 open Complex
 
 /-! ## The KZ level maps and the instance -/
-
-/-- Conjugation by a unit, as a ring map. -/
-noncomputable def conjHom {ι : Type*} [Fintype ι] [DecidableEq ι] (W : (Matrix ι ι ℂ)ˣ) :
-    Matrix ι ι ℂ →+* Matrix ι ι ℂ where
-  toFun X := (W⁻¹).val * X * W.val
-  map_one' := by simp
-  map_mul' X Y := by simp only [mul_assoc, Units.mul_inv_cancel_left]
-  map_zero' := by simp
-  map_add' X Y := by simp only [mul_add, add_mul]
-
-theorem conjHom_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (W : (Matrix ι ι ℂ)ˣ)
-    (X : Matrix ι ι ℂ) : conjHom W X = (W⁻¹).val * X * W.val := rfl
-
-theorem conjHom_inv_conjHom {ι : Type*} [Fintype ι] [DecidableEq ι] (W : (Matrix ι ι ℂ)ˣ)
-    (X : Matrix ι ι ℂ) : conjHom W⁻¹ (conjHom W X) = X := by
-  simp only [conjHom_apply, inv_inv, mul_assoc, Units.mul_inv_cancel_left, Units.mul_inv,
-    mul_one]
-
-theorem conjHom_injective {ι : Type*} [Fintype ι] [DecidableEq ι] (W : (Matrix ι ι ℂ)ˣ) :
-    Function.Injective (conjHom W) :=
-  Function.LeftInverse.injective (conjHom_inv_conjHom W)
-
-theorem conjHom_algebraMap {ι : Type*} [Fintype ι] [DecidableEq ι] (W : (Matrix ι ι ℂ)ˣ)
-    (r : ℂ) : conjHom W (algebraMap ℂ (Matrix ι ι ℂ) r) = algebraMap ℂ (Matrix ι ι ℂ) r := by
-  rw [conjHom_apply, Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one,
-    Units.inv_mul]
 
 section KZ
 
@@ -137,9 +112,6 @@ theorem φ_ψ (m : ℕ) (y : Hecke ℂ (qC κ) (qC κ)⁻¹ m) (h) :
   rw [levelEquiv_symm_ψ]
   rfl
 
-theorem φ_injective (m : ℕ) : Function.Injective (φ κ c hκ m) :=
-  (conjHom_injective _).comp (Subtype.val_injective.comp (levelEquiv _ _ hκ m).symm.injective)
-
 /-- The trivial shadow: at one fixed `κ` the only ring map sending `q · 1 ↦ 1` lands in `0`. -/
 def εA {X : Type*} [Ring X] : X →+* PUnit where
   toFun _ := PUnit.unit
@@ -170,7 +142,9 @@ theorem kzInstance :
   separating n a b ha hb hab := by
     obtain ⟨N, hN⟩ := hab
     have h := hN (max N n) (le_max_right _ _) (le_max_left _ _)
-    exact congrArg Subtype.val (φ_injective κ c hκ _ h)
+    have hinj : Function.Injective (φ κ c hκ (max N n)) := (conjHom_injective _).comp
+      (Subtype.val_injective.comp (levelEquiv _ _ hκ (max N n)).symm.injective)
+    exact congrArg Subtype.val (hinj h)
   shadow_at_one := rfl
 
 /-- **So `HeckeMonodromy` holds on this tower because its generators are KZ monodromies.** -/
