@@ -37,6 +37,9 @@ supply). NO fit. Baked SnapPy 3.3.2 constants; `--live` re-verifies.
 EXPLORATORY — asserts the honest negative, no production wiring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -72,13 +75,13 @@ GATE = 0.01                                # <1% = a real match; else no-fit neg
 # precision, so the header's claim is true and re-checkable.
 CUSP = {
     "L6a4": {  # 3He — fully S3-symmetric: 3 identical cusps
-        "vol": 7.327724753417752, "n_cusps": 3,
+        "vol": _NI.VOL_BORROMEAN_15DP, "n_cusps": 3,
         "cusp_shapes": [(-3.3306690738754706e-16+1.999999999999999j), (2.2204460492503086e-16+2.0000000000000004j), (-9.992007221626405e-16+2j)],
-        "meridian": 1.414213562373095, "longitude": 2.8284271247461885,
+        "meridian": _NI.SQRT2, "longitude": 2.8284271247461885,
         "shape_mod": 1.999999999999999,
     },
     "8_11": {  # 3H — 1 cusp
-        "vol": 8.286316817806592, "n_cusps": 1,
+        "vol": _NI.VOL_8_11_15DP, "n_cusps": 1,
         "cusp_shapes": [(4.175600179439673+6.148812917045749j)],
         "meridian": 1.276111204983299, "longitude": 9.484823660339165,
         "shape_mod": 7.432599622431258,

@@ -17,6 +17,7 @@ structures `realStr (orthW c d)` (`realStr_ofComplex`).
 open Complex Filter Topology
 
 namespace QOU.Archimedean.BlochRigidity
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open QOU.Tetraplectic
 

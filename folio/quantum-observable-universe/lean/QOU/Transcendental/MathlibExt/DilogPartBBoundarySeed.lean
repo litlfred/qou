@@ -17,7 +17,7 @@ closes it.  Proved from the continuity of Mathlib's entropy function
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBBoundarySeed
 
 open Filter Topology
 
@@ -70,5 +70,5 @@ theorem boundary_term_vanishes {ι : Type*} {l : Filter ι} {w δ : ι → ℝ} 
           mul_le_mul_of_nonneg_right hwle hnlog
       _ = -(1 / c) * (δ i * Real.log (δ i)) := by ring
 
-end QOU.Archimedean
+end DilogPartBBoundarySeed
 

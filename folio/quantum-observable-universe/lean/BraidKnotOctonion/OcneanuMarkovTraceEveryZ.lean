@@ -108,7 +108,7 @@ weight, for every Young diagram. The case `r = 2` is `wenzlWeight_two_eq_ocneanu
 theorem ocneanuWeight_wenzlZ (q : K) (hq : q ≠ 0) {r : ℕ} (hB : levelBracket r (q ^ 2) ≠ 0)
     (mu : YoungDiagram) :
     ocneanuWeight q (wenzlZ q r) mu = wenzlWeight r (q ^ 2) mu := by
-  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal, nPart,
+  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib, wenzlWeight, schurPrincipal_def, nPart,
     ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib, ← Finset.prod_const,
     ← Finset.prod_div_distrib]
   refine Finset.prod_congr rfl ?_
