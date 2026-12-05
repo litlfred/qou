@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T09:35:00Z
+updated_at: 2026-12-05T09:50:00Z
 parent: qou-s028
 ---
 
@@ -403,3 +403,5 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - Rule in qou-hd05 that affects merging: "Dec 5 09:02Z: merge all ready even if CI red, fix forward." Only their merge thread merges qou.
 - Also new on the beans branch: qou-60re (O'Hara route 1 on signed nucleon terms, WIP handover), qou-x3iv Part 19 (pretzel block orthogonality).
 
+### 7c. Watch log
+- 09:45Z, commit 38992e5bd (PR #11758, thread "Derive n–p flavour ranks and EM term"): the weak-current loop J = Δ(E)Δ(F) gives 1.912 MeV per state, but it is a unit change (axial, g_A), excluded by the per-state premise; scope (a) negative. Lean `QOU/Nuclear/NPCurrentLoopUnit.lean`; audit `docs/audits/2026-12-05-np-current-loop-is-a-unit-change.md`. qou-tcl1/tcl3: only the cell c / r_rms stays open (owner: two arms, none adopted). qou-1j51: C1 is a theorem under named choice N33 (a definition, owner card 2026-12-04 23:43Z); left at todo for the owner to close.
