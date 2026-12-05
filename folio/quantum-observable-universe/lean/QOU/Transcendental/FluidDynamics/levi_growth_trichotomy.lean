@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FieldSimp
 
 /-!
-# QOU.FluidDynamics.levi_growth_trichotomy — growth-exponent trichotomy (re-scoped)
+# QOU.Transcendental.FluidDynamics.levi_growth_trichotomy — growth-exponent trichotomy (re-scoped)
 
 ## 🛑 Re-scoped 2026-10-13 — this file no longer carries Levi data
 

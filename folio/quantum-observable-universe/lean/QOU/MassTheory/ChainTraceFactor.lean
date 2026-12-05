@@ -32,9 +32,10 @@ constants rest on an identity over every `[Field K]` / strictly ordered field `K
   constants `bondConstant* logSym q = -logSym(z + d)` satisfy
   `bondConstantPP < bondConstantPN < bondConstantNN` (`L_strict_mono`).
 
-The real-logarithm specialisations (`logSym = Real.log`, `neg_log_prod`, `L_pp_add_L_nn`,
-`L_nn_eq`) live behind the analytic boundary in
-`QOU.Transcendental.MassTheory.ChainTraceFactorReal`.
+The real-logarithm specialisations (`logSym = Real.log`, `neg_log_prod`, `L_strict_mono`)
+live behind the analytic boundary in `QOU.Transcendental.MassTheory.ChainTraceFactorReal`.
+The identities `L_nn = log q + log (q² + 1)` and `L_pp + L_nn = 2 log (q + q⁻¹)` are stated
+on cuts in `QOU.Core.ChainTraceFactorLogCuts` (`bondNN_logCut`, `bondPPNN_logCut`).
 -/
 
 set_option autoImplicit false

@@ -221,6 +221,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "class CellFibreSteps",
                                  "conditional on CellFibreSteps (unknot = two meridian steps in the exceptional divisor; no instance); "
                                  "step holonomy q proved, step count two assumed; c = q0^2 not blind"),
+    # 2026-12-05 owner tap ("Wire as Conditional row", PR #11819): charge on the FCC sites, pair sum
+    # with no self-term, spacing d = (3/2) lambda_pi and range lambda_pi/2. Spacing and placement are
+    # the hypothesis (bean qou-mbfv); preregistered, S1 and S4 failed.
+    "mirror_coulomb_site_sum": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+                                "class SitePackedCharge",
+                                "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; "
+                                "no instance); pair count Z(Z-1) proved, spacing and placement assumed"),
     "mirror_coulomb_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
                                   "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function "
                                   "& q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass"),
@@ -366,6 +373,7 @@ CONJECTURES: dict[str, list[str]] = {
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
+    "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",

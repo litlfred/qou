@@ -20,10 +20,6 @@ theorem zC_sq_eq {t : ℝ} (ht : 0 < t) : zC (t ^ 2) = zCt t := by
   unfold zC zCt
   rw [Real.sqrt_sq ht.le]
 
-theorem zC_nonneg {q : ℝ} (hq : 0 < q) : 0 ≤ zC q := by
-  unfold zC
-  exact div_nonneg (Real.sqrt_nonneg q) (by linarith)
-
 /-- `z_C < q` for `q > 1`: convention C also lies below `λ₊ = q`. -/
 theorem zC_lt_self {q : ℝ} (hq : 1 < q) : zC q < q := by
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
@@ -36,6 +32,9 @@ theorem zC_lt_self {q : ℝ} (hq : 1 < q) : zC q < q := by
   nlinarith [hs]
 
 theorem cPlus_zC_pos {q : ℝ} (hq : 1 < q) : 0 < cPlus q (zC q) := by
+  have zC_nonneg {q : ℝ} (hq : 0 < q) : 0 ≤ zC q := by
+    unfold zC
+    exact div_nonneg (Real.sqrt_nonneg q) (by linarith)
   have hq0 : (0:ℝ) < q := lt_trans zero_lt_one hq
   refine cPlus_pos hq0 (lt_of_lt_of_le ?_ (zC_nonneg hq0))
   simpa using inv_pos.mpr hq0

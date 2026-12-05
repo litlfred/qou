@@ -18,14 +18,14 @@ All statements are about integers and finite index sets, proved by kernel
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf` by the
 per-theorem transcendental strangler (owner 2026-12-04, bean `qou-tnz4`). Names and
-namespace (`QOU.CentralExtension.Cech.Genus4`) are unchanged.
+namespace (`CentralExtension.Cech.Genus4`) are unchanged.
 
 No `sorry`, no axiom, no empirical input.
 -/
 
 set_option autoImplicit false
 
-namespace QOU.CentralExtension.Cech.Genus4
+namespace CentralExtension.Cech.Genus4
 
 /-! ## §1. Combinatorial Link Ranks, Opposite Vertices, and Scaled-by-90 Gauss–Bonnet Data -/
 
@@ -162,4 +162,4 @@ theorem sum_coneDefect90_eq_euler :
       90 * ((19 : ℤ) - 75 + 50) := by
   decide +kernel
 
-end QOU.CentralExtension.Cech.Genus4
+end CentralExtension.Cech.Genus4

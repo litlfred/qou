@@ -1,7 +1,7 @@
-import QOU.FluidDynamics.levi_growth_trichotomy
+import QOU.Transcendental.FluidDynamics.levi_growth_trichotomy
 
 /-!
-# QOU.FluidDynamics.levi_pair_channel_branch_b — linear growth forces exponent `1` (re-scoped)
+# QOU.Transcendental.FluidDynamics.levi_pair_channel_branch_b — linear growth forces exponent `1` (re-scoped)
 
 ## 🛑 Re-scoped 2026-10-13 — no Levi condition number, no branch verdict
 

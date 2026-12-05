@@ -15,6 +15,8 @@
 
   -- Ref: [macdonald1995] https://doi.org/10.1093/oso/9780198534891.001.0001
   -- Ref: [habiro2000] https://doi.org/10.1007/s002220000013
+
+Archimedean step: T2 `mpOverMe_factored`
 -/
 
 import Mathlib.Data.Nat.Choose.Basic

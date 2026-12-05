@@ -24,6 +24,8 @@ Scope note: the corpus `QCalculus.BraidKnot.towerTerm` is built on the opaque
 `li2_q_residual`, so this file cannot (and does not) identify `towerTerm` with the product;
 that identification is the derived identity `−Li₂^q(−x) = h ln Π(1 + x q^{−1−2m})` of the
 M_tower brief, checked numerically in `computations/_li_2_q_util.py`.
+
+Archimedean step: T2 `inversion_dual_product`
 -/
 
 namespace QOU.MTowerF3b
