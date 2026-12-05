@@ -58,6 +58,8 @@ limits live past the substrate→archimedean wall).
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogReflection
+open _root_.DilogPartBBranchPointSum
 
 open Filter Topology QOU.QPochhammer
 

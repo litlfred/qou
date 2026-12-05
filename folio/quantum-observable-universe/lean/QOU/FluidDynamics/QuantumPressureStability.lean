@@ -4,7 +4,8 @@ import QOU.FluidDynamics.DiscreteQuantumPressure
 # Stability of results under the quantum-pressure term
 
 Issue #11300, audit `docs/audits/2026-12-04-quantum-pressure-stability.md`.
-All statements are over a generic field `K`. No measured value enters.
+All statements are over a generic commutative ring `K`; inverses are
+`Ring.inverse`, and over a field every statement is the old field statement. No measured value enters.
 
 * **Scale balance** (`prop:rydberg-scale-balance`). With level energy
   `E(τ, n) = -κ² / (4 τ n²)`, rescaling the localisation stiffness `τ ↦ λτ` leaves every
@@ -25,40 +26,49 @@ namespace QOU.FluidDynamics.QuantumPressureStability
 
 open QOU.FluidDynamics.DiscreteQuantumPressure
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 section ScaleBalance
 
 /-- Minimum of `K/s² - κ/s` with `K = τ n²` (`prop:rydberg-scale-balance`). -/
-def scaleLevel (κ τ n : K) : K := -κ ^ 2 / (4 * τ * n ^ 2)
+noncomputable def scaleLevel (κ τ n : K) : K := -κ ^ 2 * Ring.inverse (4 * τ * n ^ 2)
 
 /-- Rescaling the stiffness moves every level by `λ⁻¹`. -/
 theorem scaleLevel_smul (κ τ n l : K) :
-    scaleLevel κ (l * τ) n = l⁻¹ * scaleLevel κ τ n := by
+    scaleLevel κ (l * τ) n = Ring.inverse l * scaleLevel κ τ n := by
   unfold scaleLevel
-  rw [show 4 * (l * τ) * n ^ 2 = l * (4 * τ * n ^ 2) by ring, div_mul_eq_div_div_swap,
-    div_eq_mul_inv (-κ ^ 2 / (4 * τ * n ^ 2)) l]
+  rw [show 4 * (l * τ) * n ^ 2 = (4 * τ * n ^ 2) * l by ring, Ring.mul_inverse_rev]
   ring
 
 /-- Level ratios do not depend on the stiffness scale. -/
-theorem scaleLevel_ratio_smul (κ τ n m l : K) (hl : l ≠ 0) :
-    scaleLevel κ (l * τ) n / scaleLevel κ (l * τ) m = scaleLevel κ τ n / scaleLevel κ τ m := by
-  rw [scaleLevel_smul κ τ n l, scaleLevel_smul κ τ m l,
-    mul_div_mul_left _ _ (inv_ne_zero hl)]
+theorem scaleLevel_ratio_smul (κ τ n m l : K) (hl : IsUnit l) :
+    scaleLevel κ (l * τ) n * Ring.inverse (scaleLevel κ (l * τ) m) =
+      scaleLevel κ τ n * Ring.inverse (scaleLevel κ τ m) := by
+  have e : l * Ring.inverse l = 1 := Ring.mul_inverse_cancel _ hl
+  have hii : Ring.inverse (Ring.inverse l) = l :=
+    Ring.inverse_unit (⟨Ring.inverse l, l, Ring.inverse_mul_cancel _ hl, e⟩ : Kˣ)
+  rw [scaleLevel_smul κ τ n l, scaleLevel_smul κ τ m l, Ring.mul_inverse_rev, hii]
+  linear_combination (scaleLevel κ τ n * Ring.inverse (scaleLevel κ τ m)) * e
 
 /-- Under `τ W = 1/(2q²)` and `κ = α/q`, the ground level over the rest weight is `-α²/2`
 for every `q`: the stiffness is absorbed by the calibration. -/
-theorem scaleLevel_one_div_of_calib (α q τ W : K) (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hW : W ≠ 0)
-    (hcal : τ * W = 1 / (2 * q ^ 2)) :
-    scaleLevel (α / q) τ 1 / W = -α ^ 2 / 2 := by
-  have hτ : τ = 1 / (2 * q ^ 2 * W) := by
-    field_simp at hcal ⊢
-    linear_combination hcal
-  subst hτ
+theorem scaleLevel_one_div_of_calib (α q τ W : K) (h2 : IsUnit (2 : K)) (hq : IsUnit q)
+    (hW : IsUnit W) (hcal : τ * W = Ring.inverse (2 * q ^ 2)) :
+    scaleLevel (α * Ring.inverse q) τ 1 * Ring.inverse W = -α ^ 2 * Ring.inverse 2 := by
+  have e2 : 2 * Ring.inverse (2 : K) = 1 := Ring.mul_inverse_cancel _ h2
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have eW : W * Ring.inverse W = 1 := Ring.mul_inverse_cancel _ hW
+  have hτinv : Ring.inverse τ = W * (2 * q ^ 2) :=
+    Ring.inverse_unit (⟨τ, W * (2 * q ^ 2),
+      by linear_combination (2 * q ^ 2) * hcal + Ring.inverse_mul_cancel _ (h2.mul (hq.pow 2)),
+      by linear_combination (2 * q ^ 2) * hcal + Ring.inverse_mul_cancel _ (h2.mul (hq.pow 2))⟩
+      : Kˣ)
   unfold scaleLevel
-  have h4 : (4 : K) = 2 * 2 := by norm_num
-  rw [h4]
-  field_simp
+  rw [show 4 * τ * (1 : K) ^ 2 = τ * (2 * 2) by ring, Ring.mul_inverse_rev, Ring.mul_inverse_rev,
+    hτinv]
+  linear_combination (-α ^ 2 * Ring.inverse (2 : K)) *
+    ((q * Ring.inverse q + 1) * (W * Ring.inverse W) * (2 * Ring.inverse (2 : K)) * eq +
+      (2 * Ring.inverse (2 : K)) * eW + e2)
 
 end ScaleBalance
 
@@ -78,33 +88,36 @@ end Weights
 section Sl2
 
 /-- The bulk pressure of `Rep U_q(sl₂)` is `-q · ħ_q²`, `ħ_q = 1 - q⁻¹`. -/
-theorem two_sub_qtwo_eq_neg_q_hbar_sq (q : K) (hq : q ≠ 0) :
-    2 - (q + q⁻¹) = -(q * (1 - q⁻¹) ^ 2) := by
-  field_simp
-  ring
+theorem two_sub_qtwo_eq_neg_q_hbar_sq (q : K) (hq : IsUnit q) :
+    2 - (q + Ring.inverse q) = -(q * (1 - Ring.inverse q) ^ 2) := by
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  linear_combination (Ring.inverse q - 2) * e
 
 /-- The bulk value vanishes at `q = 1`. -/
-theorem two_sub_qtwo_at_one : (2 : K) - (1 + (1 : K)⁻¹) = 0 := by
-  norm_num
+theorem two_sub_qtwo_at_one : (2 : K) - (1 + Ring.inverse (1 : K)) = 0 := by
+  rw [Ring.inverse_one]
+  ring
 
 /-- Boundary vertex `V₀` (one neighbour, `d₁ = t·d₀`): pressure `1 - t`. -/
-theorem qp_chain_boundary (d : ℕ → K) (t : K) (hd : d 0 ≠ 0) (hrec : d 1 = t * d 0) :
-    -(d 1 - d 0) / d 0 = 1 - t := by
-  rw [hrec, show -(t * d 0 - d 0) = (1 - t) * d 0 by ring, mul_div_assoc, div_self hd,
-    mul_one]
+theorem qp_chain_boundary (d : ℕ → K) (t : K) (hd : IsUnit (d 0)) (hrec : d 1 = t * d 0) :
+    -(d 1 - d 0) * Ring.inverse (d 0) = 1 - t := by
+  have e : d 0 * Ring.inverse (d 0) = 1 := Ring.mul_inverse_cancel _ hd
+  rw [hrec]
+  linear_combination (1 - t) * e
 
 /-- The force between two bulk vertices is `0`, whatever `t`. -/
-theorem bulk_force_eq_zero (d : ℕ → K) (t : K) (n : ℕ) (h1 : d (n + 1) ≠ 0)
-    (h2 : d (n + 2) ≠ 0) (hr1 : d n + d (n + 2) = t * d (n + 1))
+theorem bulk_force_eq_zero (d : ℕ → K) (t : K) (n : ℕ) (h1 : IsUnit (d (n + 1)))
+    (h2 : IsUnit (d (n + 2))) (hr1 : d n + d (n + 2) = t * d (n + 1))
     (hr2 : d (n + 1) + d (n + 3) = t * d (n + 2)) :
-    -((d (n + 1) - d (n + 2)) + (d (n + 3) - d (n + 2))) / d (n + 2) -
-      -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) / d (n + 1) = 0 := by
+    -((d (n + 1) - d (n + 2)) + (d (n + 3) - d (n + 2))) * Ring.inverse (d (n + 2)) -
+      -((d n - d (n + 1)) + (d (n + 2) - d (n + 1))) * Ring.inverse (d (n + 1)) = 0 := by
   rw [qp_chain_bulk d t (n + 1) h2 hr2, qp_chain_bulk d t n h1 hr1, sub_self]
 
 /-- The force from the boundary vertex to the first bulk vertex is `1`, whatever `t`. -/
-theorem boundary_force_eq_one (d : ℕ → K) (t : K) (h0 : d 0 ≠ 0) (h1 : d 1 ≠ 0)
+theorem boundary_force_eq_one (d : ℕ → K) (t : K) (h0 : IsUnit (d 0)) (h1 : IsUnit (d 1))
     (hb : d 1 = t * d 0) (hr : d 0 + d 2 = t * d 1) :
-    -((d 0 - d 1) + (d 2 - d 1)) / d 1 - (-(d 1 - d 0) / d 0) = 1 := by
+    -((d 0 - d 1) + (d 2 - d 1)) * Ring.inverse (d 1) -
+      (-(d 1 - d 0) * Ring.inverse (d 0)) = 1 := by
   rw [qp_chain_bulk d t 0 h1 hr, qp_chain_boundary d t h0 hb]
   ring
 

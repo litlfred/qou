@@ -121,7 +121,7 @@ noncomputable def fiveTwoShapeCubic : ℂ[X] := X ^ 3 - X ^ 2 + 1
     `Vol(S³ ∖ 5₂) = 2.82812…` (one root, cited). -/
 noncomputable def volFiveTwoBloch : ℝ :=
   3 * ∑ z ∈ ((fiveTwoShapeCubic.aroots ℂ).toFinset.filter (fun z => 0 < z.im)),
-    QOU.Archimedean.BlochWigner_lob z
+    BlochWignerLobachevsky.BlochWigner_lob z
 
 /-- **Lean statement** of the `5₂` part of `conj:single-volume-irrationality`. -/
 def FiveTwoVolumeIrrational : Prop := Irrational volFiveTwoBloch

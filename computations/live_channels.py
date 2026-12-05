@@ -77,6 +77,9 @@ guard to fall through.
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 __all__ = [
     "is_live", "live_channels", "dead_channels", "partition_channels",
@@ -174,7 +177,7 @@ if __name__ == "__main__":  # pragma: no cover - self-check
     from murnaghan_nakayama import partitions_of  # noqa: E402
     from wedderburn_jones_markov import y_lambda_at  # noqa: E402
 
-    Q0 = 1.1099785827513808075916690956107688798744991218736
+    Q0 = _NI.Q0_PROTON_PIN_49DP
     print("block vs channel under the production convention\n")
     print(f"  {'n':>2}  {'blocks':>6}  {'live':>4}  {'dead':>4}   dead shapes")
     for n in (3, 4, 5, 6):

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath (workdps=110, outdps=85)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T06:50:00.287663+00:00",
-  "commitSha": "990773c76f6c7bf6e8de8187fe8ad0ec7562de58",
+  "computedAt": "2026-12-04T19:14:01.755826+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
   "assertions": [
     {
       "name": "watson_four_gcomb_normalization_exact",
@@ -82,7 +82,7 @@
   "computation": "watson-cserti-fcc-greens-coulomb-probe",
   "scriptFile": "watson_cserti_fcc_greens_coulomb_probe.py",
   "scriptHash": "e2eff517818a",
-  "scriptCommitSha": "5b0d4b8d9f463c2a7d3f77e8df61d97eded70551",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -95,10 +95,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -361,13 +359,13 @@
         "A": 208,
         "Z": 82,
         "empirical_coulomb_ref_MeV": "808.0",
-        "thomson_watson_blob_MeV": "745.2138555732255470861795405518365289771004496994639493635660545813138205939968110395",
-        "thomson_watson_blob_rel_err": "-0.07770562429056244172502532109921221661249944344125748841142815027065121213614256059471",
-        "thomson_continuum_blob_MeV": "743.6874066076858731811301823058546387191469798747683987606965441221271471229165207026",
-        "thomson_continuum_blob_rel_err": "-0.07959479380236896883523492288879376396145175758073217975161318796766442187757856348693",
+        "thomson_watson_blob_MeV": "749.6859673973527121306116238521210118064125509595815623495737751638467002255200331625",
+        "thomson_watson_blob_rel_err": "-0.07217083242901892063043115859886013390295476366388420501290374360910061853277223618506",
+        "thomson_continuum_blob_MeV": "747.3107540586157913135971334973388677298092537500340985775073115533824826299934193435",
+        "thomson_continuum_blob_rel_err": "-0.07511045289775273352277582487953110429479052753708651166150085203789296704208735229769",
         "origin_shell_thomson_watson_blob_MeV": "750.4928872959740421325765524986814675188074811902681367540460394899448988307769423349",
         "origin_shell_thomson_continuum_blob_MeV": "749.2253388655299487777619333412732403006170747114973042123923953320762695695772328171",
-        "cook_dallacasa_sublattice_unblobbed_MeV": "1033.170446061228787976559874287434809335806889124294157648481059862350998997933707692"
+        "cook_dallacasa_sublattice_unblobbed_MeV": "1022.985254134588200011439723950442288612535826631287596665843170229164286835300339119"
       }
     ]
   },

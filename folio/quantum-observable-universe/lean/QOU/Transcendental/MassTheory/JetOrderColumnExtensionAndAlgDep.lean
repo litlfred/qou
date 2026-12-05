@@ -33,6 +33,7 @@ Resolves both open jet-independence child beans under `08a2` with `0 sorry` and 
 -/
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.ConstantOffOnePoint
 
 open scoped BigOperators
 

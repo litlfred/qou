@@ -40,6 +40,9 @@ the solver and the H_{3A} weights.
 - Console: B(atom) candidates with multi-block H_{3A} corrections
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -94,10 +97,10 @@ B_AME = {
     "3H":   float(AME_B_TRITIUM_MEV_VALIDATION),
     "3He":  float(AME_B_HE3_MEV_VALIDATION),
     "4He": float(AME_B_HE4_MEV_VALIDATION),
-    "5Li": 26.328,
+    "5Li": _NI.AME2020_B_Li5_MEV,
     "6Li": float(AME_B_LI6_MEV_VALIDATION),
-    "7Li": 39.24453,
-    "8Be": 56.49951,
+    "7Li": _NI.AME2020_B_Li7_MEV,
+    "8Be": _NI.AME2020_B_Be8_MEV,
 }
 
 # Atoms in (sym, A, Z, N) tuples — A ≤ 8 only

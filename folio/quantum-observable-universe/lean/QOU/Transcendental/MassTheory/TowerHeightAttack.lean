@@ -96,7 +96,7 @@ grading, and constructing the grading is open (bean `qou-5b23`).
 
 namespace QOU.Archimedean.TowerHeight
 
-open QOU.Archimedean
+open QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
 
 /-! ## §0  A note on universes (AGENTS.md §7d)
 

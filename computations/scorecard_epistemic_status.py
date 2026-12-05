@@ -152,6 +152,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                     "class BondUsesOneFundamentalPort",
                                     "conditional on BondUsesOneFundamentalPort (one fundamental port per bond, cap min(1, 6/deg); "
                                     "no instance); cells keep the strand-pair cap; light band overbinds (+49%), not derived"),
+    # 2026-12-05 (user tap "Yes, wire as Conditional", route A): bonds keep the bulk share 1/2 at
+    # every contact, cells keep the production cap (reading R-b). Reading, not derived. Bean qou-h1e0.
+    "binding_contact_budget": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean",
+                               "class BondShareIsContactCount",
+                               "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); "
+                               "flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); "
+                               "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on its three-strand port cap min(1, 3/deg(v)) "
@@ -328,6 +335,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "nuclear_rest_mass_3d": ["conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_w6_fundamental_port": ["conj:bond-uses-one-fundamental-port", "conj:linear-spectral-measure"],
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "delta_m_np": ["conj:decay-energy-scale"],

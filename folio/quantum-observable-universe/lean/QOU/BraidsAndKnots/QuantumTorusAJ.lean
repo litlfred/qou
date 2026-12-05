@@ -74,7 +74,7 @@ noncomputable section
 namespace QOU.Machinery.QuantumTorusAJ
 
 open SkewMonoidAlgebra
-open QOU.Machinery.QuantumTorus
+open _root_.QuantumTorus
 
 -- The colored-Jones / binding towers this file evaluates on; field-generic.
 variable {K : Type*} [Field K]

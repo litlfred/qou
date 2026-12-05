@@ -54,6 +54,29 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.QBeta.FlavourWeightSplit
 
+section Classes
+
+/-! The two conjecture classes are stated over any commutative ring (the trace components
+`epsP`, `epsN` and the elements `borromeanV3A/B` are defined there); the theorems below are
+over a field. -/
+
+variable {R : Type*} [CommRing R]
+
+/-- **Conjecture C1 (was a ruling).** The decay functional, evaluated on a proton element `Mp`
+(acting on `W_p`) and a neutron element `Mn` (acting on `W_n`), is the difference of the two
+`T³` components of the `U_q(sl₂)` quantum trace normalised by `[2]³`. -/
+class DecayFunctionalIsWeightTrace (q : R)
+    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R) : Prop where
+  eq_weight_trace : ∀ Mp Mn, ε Mp Mn = epsN q Mn - epsP q Mp
+
+/-- **Conjecture C2 (was a ruling).** The proton and neutron elements are the γγ base `V³` on
+their weight spaces. -/
+class NucleonElementsAreGammaGammaBase (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : Prop where
+  proton_eq : Mp = borromeanV3A q
+  neutron_eq : Mn = borromeanV3B q
+
+end Classes
+
 section Generic
 
 variable {R : Type*} [Field R]
@@ -73,19 +96,6 @@ theorem photonPair_trace_n_eq_p (q : R) (hq : q ≠ 0) (φ₀ φ₁ φ₀₁ ψ�
     Matrix.one_apply]
   field_simp
   ring
-
-/-- **Conjecture C1 (was a ruling).** The decay functional, evaluated on a proton element `Mp`
-(acting on `W_p`) and a neutron element `Mn` (acting on `W_n`), is the difference of the two
-`T³` components of the `U_q(sl₂)` quantum trace normalised by `[2]³`. -/
-class DecayFunctionalIsWeightTrace (q : R)
-    (ε : Matrix (Fin 3) (Fin 3) R → Matrix (Fin 3) (Fin 3) R → R) : Prop where
-  eq_weight_trace : ∀ Mp Mn, ε Mp Mn = epsN q Mn - epsP q Mp
-
-/-- **Conjecture C2 (was a ruling).** The proton and neutron elements are the γγ base `V³` on
-their weight spaces. -/
-class NucleonElementsAreGammaGammaBase (q : R) (Mp Mn : Matrix (Fin 3) (Fin 3) R) : Prop where
-  proton_eq : Mp = borromeanV3A q
-  neutron_eq : Mn = borromeanV3B q
 
 /-- Under C1 and C2 the decay functional takes the proved closed form. -/
 theorem decayFunctional_eq_fV3 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)

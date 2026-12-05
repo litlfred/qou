@@ -1,4 +1,4 @@
-The **antineutrino** corresponds to the **:defterm[mirror unknot]{#antineutrino-knot}** $T_{1,0}^{\sigma}$. It serves as the antiparticle of the :refterm[neutrino]{#neutrino-knot}.
+The **antineutrino** corresponds to the **:defterm[mirror unknot]{#antineutrino-knot}** $T_{1,0}^{\sigma}$. It serves as the antiparticle of the :refterm[neutrino]{#neutrino-knot}: the [antiparticle](#def:antiparticle) keeps the word and dualises the strand weight, and since the unknot is its own mirror, the mirror changes nothing here but the orientation.
 
 $$
   \nu^{\sigma} =  T_{1,0}^{\sigma} \qquad \text{(mirror unknot, dashed circle ⊙)}

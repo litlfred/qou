@@ -819,11 +819,40 @@ theorem s_gpmt_egf_eq_exp_mul_a_gpmt {R : Type*} [CommRing R] [Algebra ℚ R] (a
           algebraMap ℚ R (1 / ((K - j).factorial : ℚ)) := by
         rw [halg]; ring
 
+/-- `K! · (1/K!) = 1` after the `ℚ`-algebra map. -/
+theorem factorial_mul_algebraMap_inv_factorial {R : Type*} [CommRing R] [Algebra ℚ R] (K : ℕ) :
+    (K.factorial : R) * algebraMap ℚ R (1 / (K.factorial : ℚ)) = 1 := by
+  have hne : (K.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr K.factorial_ne_zero
+  rw [← map_natCast (algebraMap ℚ R), ← map_mul, mul_one_div_cancel hne, map_one]
+
+/-- Denominator-free form of `aGPMTEgf`: `K! · [X^K] A = a_K`, i.e. in the
+divided-power basis `X^{[K]}` the coefficients are the `a_K` themselves
+(bean qou-dk7p). -/
+theorem factorial_mul_coeff_aGPMTEgf {R : Type*} [CommRing R] [Algebra ℚ R] (a : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (aGPMTEgf a) = a K := by
+  rw [aGPMTEgf, PowerSeries.coeff_mk, ← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
+
+/-- Denominator-free form of `sGPMTEgf`: `K! · [X^K] S = Σ_{j ≤ K} C(K,j) a_j`,
+the binomial (Hurwitz) product of `expDP` with `a` (bean qou-dk7p). -/
+theorem factorial_mul_coeff_sGPMTEgf {R : Type*} [CommRing R] [Algebra ℚ R] (a : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (sGPMTEgf a) =
+      ∑ j ∈ Finset.range (K + 1), (K.choose j : R) * a j := by
+  rw [sGPMTEgf, PowerSeries.coeff_mk, ← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
+
 /-- Connected 2-body-screened Mayer–Ursell exponential generating series (`μ_0 = μ_1 = μ_2 = 0`):
 `M_GPMT(X) = ∑_{K ≥ 3} μ_K X^K / K! ∈ PowerSeries R`. -/
 noncomputable def mGPMT {R : Type*} [CommRing R] [Algebra ℚ R] (μ : ℕ → R) : PowerSeries R :=
   PowerSeries.mk fun K =>
     if K < 3 then 0 else algebraMap ℚ R (1 / (K.factorial : ℚ)) * μ K
+
+/-- Denominator-free form of `mGPMT`: `K! · [X^K] M = μ_K` for `K ≥ 3`, and `0`
+below (bean qou-dk7p). -/
+theorem factorial_mul_coeff_mGPMT {R : Type*} [CommRing R] [Algebra ℚ R] (μ : ℕ → R) (K : ℕ) :
+    (K.factorial : R) * PowerSeries.coeff K (mGPMT μ) = if K < 3 then 0 else μ K := by
+  rw [mGPMT, PowerSeries.coeff_mk]
+  split_ifs
+  · exact mul_zero _
+  · rw [← mul_assoc, factorial_mul_algebraMap_inv_factorial, one_mul]
 
 /-- Formal composition `(PowerSeries.exp R)(M)` for any power series `M` with `coeff 0 M = 0`,
 evaluated directly from the coefficients of `PowerSeries.exp R`. -/
