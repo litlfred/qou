@@ -221,6 +221,31 @@ theorem qInt_inv (hq : q ≠ 0) (n : ℕ) : q ^ n * qInt q⁻¹ (n + 1) = qInt q
     field_simp
     ring
 
+
+/-- The integer-point beta function `B_q(m, n) = [m]!·[n]!/[m+n]!`
+(`= Γ_q(m+1)Γ_q(n+1)/Γ_q(m+n+2)` up to the shift; it is `1/qBinom` by `qBinom_mul_fact`). -/
+noncomputable def qBeta (m n : ℕ) : K := qFact q m * qFact q n / qFact q (m + n)
+
+/-- **Cocycle identity** at integers: `B(x,y)·B(x+y,z) = B(y,z)·B(x,y+z)`, when the
+q-factorials involved are nonzero. -/
+theorem qBeta_cocycle (x y z : ℕ) (hx : qFact q x ≠ 0) (hy : qFact q y ≠ 0)
+    (hz : qFact q z ≠ 0) (hxy : qFact q (x + y) ≠ 0) (hyz : qFact q (y + z) ≠ 0)
+    (hxyz : qFact q (x + y + z) ≠ 0) :
+    qBeta q x y * qBeta q (x + y) z = qBeta q y z * qBeta q x (y + z) := by
+  unfold qBeta
+  rw [show x + (y + z) = x + y + z by ring]
+  field_simp
+
+/-- **Stage identity, division-free form**: `Pₙ(a)·c_n(a) = (q;q)_n` for the factors
+`(1 − q^{k+1})/(1 − a q^k)` of `G_q`, when `c_n(a) ≠ 0`. -/
+theorem stage_mul_cPoch (a : K) (n : ℕ) (hc : cPoch q a n ≠ 0) :
+    (∏ k ∈ range n, ((1 - q ^ (k + 1)) / (1 - a * q ^ k))) * cPoch q a n = qPoch q n := by
+  unfold cPoch qPoch at *
+  rw [← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun k hk => ?_
+  have : 1 - a * q ^ k ≠ 0 := fun h => hc (Finset.prod_eq_zero hk h)
+  field_simp
+
 end Field
 
 end QOU.Core.QGammaTower
