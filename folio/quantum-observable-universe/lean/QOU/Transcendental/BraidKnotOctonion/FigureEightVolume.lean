@@ -159,11 +159,11 @@ theorem kashaev_pos (N : ℕ) (hN : 1 ≤ N) : 0 < kashaev N :=
     but WRONG from its 21st significant figure. The note is left with the value
     it actually carried; a historical record that silently adopts a later
     correction stops being a record. -/
-noncomputable def VOL_4_1 : ℝ := 2 * QOU.Archimedean.Cl_2 (π / 3)
+noncomputable def VOL_4_1 : ℝ := 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)
 
 /-- `VOL_4_1` agrees with the Clausen-filler volume carrier
     `Vol_figure_8 = 2·Cl₂(π/3)` definitionally. -/
-theorem VOL_4_1_eq_vol_figure_8 : VOL_4_1 = QOU.Archimedean.Vol_figure_8 := rfl
+theorem VOL_4_1_eq_vol_figure_8 : VOL_4_1 = ClausenFunctionMathlibFiller.Vol_figure_8 := rfl
 
 /-- The 30-digit decimal approximation of `Vol(4_1)`. An APPROXIMATION carrier
     only — `VOL_4_1 = 2·Cl₂(π/3)` is transcendental; no formal identity between

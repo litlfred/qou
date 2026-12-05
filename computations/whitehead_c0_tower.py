@@ -28,6 +28,9 @@ figure-eight Kashaev value J_HL(e^{2πi/N}) to rel-err ~1e-4 (N ≤ 10).
 Audit-only; no wiring.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import math
@@ -40,8 +43,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from whitehead_fast import closure_norm  # noqa: E402
 
-VOL_4_1 = 2.029883212819307
-VOL_WHITEHEAD = 3.663862376708876          # 4G
+VOL_4_1 = _NI.VOL_4_1_15DP
+VOL_WHITEHEAD = _NI.VOL_WHITEHEAD          # 4G
 FIG8 = [1, -2, 1, -2]
 WHITEHEAD = [1, -2, 1, -2, 1]
 

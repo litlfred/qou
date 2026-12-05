@@ -20,7 +20,7 @@
       `DifferentiableOn.analyticOnNhd`).
     * `QOU.Knot.Kummer.exp_mem_notCut` — the punctured unit circle sits in `notCut`.
     * `QOU.Knot.Kummer.im_cLiTwoExt_exp` — `Im cLiTwoExt(e^{iθ}) = Cl₂(θ)` on `(0,2π)`.
-    * `Lob t = Cl₂(2t)/2` (`QOU.Archimedean.Lob`).
+    * `Lob t = Cl₂(2t)/2` (`BlochWignerLobachevsky.Lob`).
 
   So on `(0, π)`, `Λ t = Im cLiTwoExt(e^{2it}) / 2`, and the right-hand side is
   the entire `exp` precomposed with a real-analytic linear map, then the
@@ -40,6 +40,8 @@ import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 namespace QOU.Archimedean
+open _root_.DilogReflection _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
+open _root_.BlochWignerLobachevsky
 
 open Real Set
 open QOU.MathlibExt (cLiTwoExt notCut)

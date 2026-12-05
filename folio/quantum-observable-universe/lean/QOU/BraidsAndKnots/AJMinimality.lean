@@ -87,7 +87,7 @@ noncomputable section
 
 namespace QOU.Machinery.AJMinimality
 
-open QOU.Machinery.QuantumTorus
+open _root_.QuantumTorus
 open QOU.Machinery.QuantumTorusAJ
 open QOU.Machinery.AJTorusAnnihilation
 open QOU.BraidKnot.AJFigureEight

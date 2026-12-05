@@ -29,7 +29,7 @@ settles the sign. Audit: `docs/audits/2026-09-12-ursell-partition-function-for-b
   = hard core on sites, ensemble = grand canonical over the sub-clusters of a fixed nucleus.
 * **The corpus's multiplicative assembly** is `W(S) = 1 − Z_S` (`MayerThreeBodySign`), and its
   cumulants are Boolean-lattice (inclusion–exclusion) inversions of `W`
-  (`QOU.Mass.PairwiseCumulantVanishing.b3`, `b4`).
+  (`PairwiseCumulantVanishing.b3`, `b4`).
 
 ## What is proved
 
@@ -115,7 +115,7 @@ def W (Z : R) : R := 1 - Z
 
 /-- The corpus's connected three-body cumulant on a triangle of bond factors: the Boolean
 (inclusion–exclusion) inversion `W(123) − W(12) − W(13) − W(23)`, singletons carrying `W = 0`.
-This is `QOU.Mass.PairwiseCumulantVanishing.b3` evaluated on the multiplicative binding. -/
+This is `PairwiseCumulantVanishing.b3` evaluated on the multiplicative binding. -/
 def b3corpus (f12 f13 f23 : R) : R :=
   W (Z3 f12 f13 f23) - W f12 - W f13 - W f23
 
@@ -171,7 +171,7 @@ theorem phi4_eq_connected_sum (g12 g13 g14 g23 g24 g34 : R) :
         + g12*g14*g23*g24*g34 + g13*g14*g23*g24*g34 + g12*g13*g14*g23*g24*g34 := by
   unfold phi4 Z4 phi3; ring
 
-/-- The corpus's four-body cumulant, in the form `QOU.Mass.PairwiseCumulantVanishing.b4` uses:
+/-- The corpus's four-body cumulant, in the form `PairwiseCumulantVanishing.b4` uses:
 `W(1234) − Σ_{pairs} W − Σ_{triples} b₃(T)`, on the multiplicative binding. -/
 def b4corpus (f12 f13 f14 f23 f24 f34 : R) : R :=
   W (Z4 f12 f13 f14 f23 f24 f34)

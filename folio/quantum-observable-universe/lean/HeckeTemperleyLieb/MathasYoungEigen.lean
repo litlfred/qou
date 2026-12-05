@@ -26,7 +26,7 @@ namespace QOU.BraidKnot.CompositionMurphy
 open QOU.BraidKnot.CompositionYoung QOU.BraidKnot.HeckeMurphy QOU.Hecke.TwBasis Equiv
 open QOU.Hecke.SymmetricCoxeter (permCoxeterSystem)
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-- The block index of a composition is monotone. -/
 theorem index_mono {m : ℕ} (c : Composition m) {x y : Fin m} (h : x ≤ y) :

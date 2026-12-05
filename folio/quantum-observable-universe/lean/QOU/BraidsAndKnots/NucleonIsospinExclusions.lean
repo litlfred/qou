@@ -31,6 +31,8 @@ Scope: all three are scope-(b) exclusions inside this setting, resting on the in
 `u ↔ d` complement symmetry. No numerical value enters.
 -/
 
+noncomputable section
+
 namespace QOU.BraidsAndKnots.NucleonIsospinExclusions
 
 open Matrix QOU.BraidsAndKnots.NucleonWeightSpaceTraces
