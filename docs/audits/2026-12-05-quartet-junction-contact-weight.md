@@ -69,3 +69,38 @@ junction (24 strands) is untested, and no Lean class is added because no conditi
 
 `computations/probes/quartet_junction_weight/`: `PREREGISTRATION.md`, `junction_block_size_probe.py`
 (+ `junction-block-size.witness.json`), `junction_singlet_probe.py` (+ `junction-singlet.witness.json`).
+
+## Addendum (same day): 15-strand rows and the preregistered singlet reading
+
+Preregistration `computations/probes/quartet_junction_weight/PREREGISTRATION-singlet.md` (`37ac723f3`),
+pushed before the 18-strand value was computed. No AME value is used.
+
+**15-strand full-trace rows** (`junction_block_size_m5_probe.py`, finished after PR #11857 merged):
+nucleon–tetramer J(1,4)/b_pair = 0.9728, dimer–trimer J(2,3)/b_pair = 0.9546. The unprojected series is
+1, 0.991, 0.982, 0.973, 0.973, 0.955: a slow drift near 1. The 0.33 window is not approached.
+
+**Singlet sector (reading S), new column-wise engine** (`singlet_column_engine.py`, memory O(d), 4 processes,
+validated against the dense engine at 12 strands to 1e-121):
+
+| junction | strands | J0 / b_pair |
+|---|---:|---:|
+| dimer–dimer (2,2) | 12 | 0.5478 (the post-hoc value of the main audit, now the first trend point) |
+| dimer–tetramer (2,4) | 18 | **0.2518** |
+
+Against the preregistered predictions: **P1 holds** (0.252 <= 0.548). **P2 holds, marginally**
+(0.2518 is inside [0.25, 0.45], 0.0018 above the lower edge; the 0.33 audit value is *not* hit, the
+result sits 24 % below it). **P3**: J0(2,4)/J0(2,2) = 0.460 < 0.82, so the trend is a steep fall, not a
+plateau, and the value for two 4-nucleon blocks is not inferable from it. A fall from 0.55 to 0.25 on
+doubling one block means the singlet-projected junction is strongly size dependent, in contrast to the
+flat unprojected series; one projected point at each of two sizes is not a derivation of anything.
+
+**24 strands (J0(4,4)) is not reachable here.** The singlet sector has dimension 208 012. Measured scaling
+of the column engine: 0.1 s (d=132), 61 s (d=4862); extrapolated to d=208 012 with 90 generators this is
+about 43 h on 4 cores, and the engine's `op_mat` builds a dense d×d table (4e10 entries) so it would first
+need a sparse constructor. Both are engineering, not mathematics; neither was done.
+
+**What this changes.** The singlet-projected junction is not near the audit's 0.33 at either size reached
+(0.55 then 0.25) and moves through that value; a crossing of a target by a steep trend between two sizes is
+exactly the situation where reading a weight off it would be selection against the target, so none is read.
+Route 1 remains: unprojected trace ≈ b_pair (scope a), singlet trace size dependent and unresolved at the
+quartet size. Nothing wired; no Lean class.
