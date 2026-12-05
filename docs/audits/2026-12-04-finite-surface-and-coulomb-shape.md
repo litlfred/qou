@@ -317,3 +317,13 @@ Preregistered as addendum D17 before the run; probe `oes_level_spacing_probe.py`
   comparison is order of magnitude). It supports the pairing thread's conclusion that no larger
   pair bonus is needed. Nothing is wired. Status: Conditional on
   `CrossingStrandBondRangeHypothesis` and the C premise of `RadialSpinOrbitReductionHypothesis`.
+## Note 2026-12-05: γγ production forces the two-strand bond
+
+D12 takes `p = 2` from production's port-cap rule. `QOU/Nuclear/BondStrandDecay.lean` (sorry-free;
+axioms propext, Classical.choice, Quot.sound) shows the owner's γγ word-selection ruling forces
+it independently: every γγ word has even length (`gammaGamma_length_even`), so a nonempty γγ bond
+crosses at least two strands, and under `CrossingStrandBondRangeHypothesis` its amplitude is at
+most the two-strand one (`gammaGamma_bond_le_two_strand`, `gammaGamma_bond_at_range`). So the
+range λ̄_π/2 used in D12 follows from two separate corpus rulings, still Conditional on the range
+hypothesis. Literature agrees: one-pion exchange averages out of a closed-shell mean field and
+the scalar two-pion part survives (Ericson & Weise, *Pions and Nuclei*, 1988). No number changes.
