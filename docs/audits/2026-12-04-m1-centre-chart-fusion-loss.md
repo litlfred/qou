@@ -139,7 +139,7 @@ reading of the whole nucleus through one chart value is bounded independently of
 has to act piece-locally: a genuine 3- and 4-nucleon letter (like F9c's Brunnian, which binds only at k ≤ 2) whose
 connected parts are positive. That is the missing datum, stated as sharply as the corpus allows.
 
-### 4b. A Brunnian three-nucleon letter gives a positive connected u₃ in the centre chart (lead, unconverged)
+### 4b. A Brunnian three-nucleon letter gives a positive connected u₃ in the centre chart (converged by the block route: about 3× too large)
 
 Probe `computations/probes/mtower/m1_brunnian_centre_probe.py` (output `.K2.out.txt`). F9c's words (#10576): the split
 nucleus is the p/n words side by side on 3A strands, and the coupler is the Borromean braid on the three nucleon cables (`B3-Bor`).
@@ -155,7 +155,7 @@ strands, so the fusion loss cancels. Production sign convention (form S): B = Σ
 
 In U-1 (4.547 MeV per unit) the K = 2 centre values are 1.11 MeV (³H) and 1.03 MeV (³He); AME's connected u₃ is ≈ 1.43 MeV.
 The herm chart gives a u₃ about 50× smaller. **The Brunnian letter in the centre chart is the first coupler on file with a
-positive connected three-body part of the right order.** It is not converged: k ≥ 3 at 9 strands ran out of memory
+positive connected three-body part of the right order.** At first it was not converged: k ≥ 3 at 9 strands ran out of memory
 (14 GB at k = 3), and the tail bound is |Σ_{k≥3}| ≤ f(1) Σ_{k≥3} τ_k, which is not small. At k = 2 the coupled word sits almost
 on one channel (x ≈ 1e-5), so each further k would add about τ_k f(x(split)) > 0 if the pattern holds; that is a guess, not a bound.
 Caveats: (i) these are F9c's disjoint-nucleon words, not production's shared-strand chain; (ii) the Brunnian letter is a
@@ -168,7 +168,39 @@ Y₁ ⊗ Y₂ ⊗ Y₃, and the coupler is a pure braid of the three cables. Nat
 t_J(split + coupler) = Σ_{J₁,J₂,J₃} Π_i t_{J_i}(Y_i) · T_J(β; J₁, J₂, J₃), where t_{J_i} are the 3-strand nucleon channel
 traces (cheap, any k) and T_J is the channel-J multiplicity trace of the three-strand braid β coloured J₁, J₂, J₃. That
 needs a mixed-colour 3-strand engine (M3's q-6j engine, PR #11620, is uniform-colour) and the nucleon blocks of PR #11652.
-This is the next build.
+Built: `computations/probes/mtower/m1_brunnian_block_probe.py`. It reproduces the direct route exactly at k = 1, 2
+(every digit of the table above), in 0 s.
+
+**Block route to K = 9** (run from computations/: `python3 -I probes/mtower/m1_brunnian_block_probe.py 9`, output
+`m1_brunnian_block_probe.K9.out.txt`; K = 9 took 14 min):
+
+| k | ³H x(split) | ³H x(+Bor) | ³H u₃ cum | ³He x(split) | ³He x(+Bor) | ³He u₃ cum |
+|---|---|---|---|---|---|---|
+| 3 | 0.4008 | 9.8e-4 | 0.4286 | 0.3065 | 1.0e-3 | 0.3697 |
+| 4 | 0.6944 | 8.8e-4 | 0.6203 | 0.6327 | 8.9e-4 | 0.5463 |
+| 5 | 0.8496 | 6.0e-4 | 0.7594 | 0.8692 | 5.9e-4 | 0.6881 |
+| 6 | 0.8559 | 4.3e-4 | 0.8425 | 0.8979 | 4.2e-4 | 0.7747 |
+| 7 | 0.7782 | 3.3e-4 | 0.8871 | 0.8191 | 3.2e-4 | 0.8214 |
+| 8 | 0.6590 | 2.6e-4 | 0.9094 | 0.6975 | 2.5e-4 | 0.8447 |
+| 9 | 0.5286 | 2.1e-4 | 0.9198 | 0.5686 | 2.0e-4 | 0.8559 |
+
+Tail: every slot value lies in [0, f(1)], so |Σ_{k>9}| ≤ f(1) Σ_{k>9} τ_k = 0.8231 × 0.02857 = 0.0235 (proved bound, the
+production colour tail). Hence u₃(³H) ∈ [0.896, 0.943] and u₃(³He) ∈ [0.832, 0.879] dimensionless, that is
+**4.08 to 4.29 MeV (³H) and 3.78 to 4.00 MeV (³He)** in U-1. The increments halve each level (τ ratio 0.571), so the
+values sit near the top of these intervals (a pattern, not a bound).
+
+**Verdict.** The sign question is settled: the Brunnian letter's connected u₃ is positive at every colour reached and in
+the limit. The size is not right. AME's connected u₃ = B₃ − 3B₂ is 1.81 MeV (³H), 1.04 MeV (³He), mean 1.43 MeV, so the
+full-strength Borromean coupler gives 2.3× (³H) to 3.8× (³He) too much, and its ³H − ³He split (0.30 MeV) is the nuclear part only (no
+Coulomb in this chart). We do not tune a strength to close it (no fitting). What the result does fix: a pairwise-trivial
+three-body letter is a sufficient carrier of a positive u₃ in the centre chart, so the missing datum of §4 narrows to the
+**weight** of the Brunnian channel in the nucleus word, which the corpus does not yet derive.
+
+**Complementary mechanism (M5, PR #11420, `computations/probes/mtower/m5_connected_sum_probe.py`):** the centre chart is
+strictly sub-multiplicative under connected sum (R̂^Z(W₁#W₂)/(R̂₁R̂₂) = 0.73 to 0.99 at k = 1..3; herm is exactly
+multiplicative). So any #-decomposable part of a bound word that the piece split does not separate also reads as
+anti-bound. This acts beside the spectator dilution D of §2, not in place of it; D alone already accounts for the P-cell
+sign on the common-strand comparison.
 
 **⁴He, F9c's four-body Brunnian `B4-Com` (commutator of commutators), k = 1** (`m1_brunnian_centre_probe.4He.K1.out.txt`):
 centre x(split) 0.2338, x(+coupler) 0.2755, so u₄ = −0.0372 (herm −0.00036). It anti-binds in both charts. So the
