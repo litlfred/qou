@@ -60,7 +60,7 @@ def main() -> int:
     rows = {}
     for (Z, A), (r_s, dr_s) in MEASURED_RMS_FM.items():
         r_meas, dr = mp.mpf(r_s), mp.mpf(dr_s)
-        r_model = mp.sqrt(mp.mpf(3) / 5) * ce.nuclear_radius_fm(A)
+        r_model = mp.sqrt(mp.mpf(3) / 5) * ce.nuclear_radius_fm(A, cell="one")
         q2 = Z * (Z - 1)
         rows[f"Z{Z}_A{A}"] = {
             "r_rms_measured_fm": r_s,

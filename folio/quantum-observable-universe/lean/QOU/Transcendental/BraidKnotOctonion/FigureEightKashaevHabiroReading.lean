@@ -10,6 +10,8 @@ definition. This file keeps the names it published in step 1 (#9592) as thin
 aliases, so citers do not break.
 
 No empirical value enters this file.
+
+Archimedean step: T2 kashaev_eq_evalRoot_figureEight (the archimedean reading of the Habiro element at ζ_N).
 -/
 
 namespace QOU.Transcendental.FigureEightKashaevHabiroReading

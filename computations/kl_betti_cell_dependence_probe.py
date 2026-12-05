@@ -52,7 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
 m_e = mpf('0.51099895069')
-B_AME_D = _NI.AME2020_B_H2_MEV_5DP
+B_AME_D = _NI.AME2020_B_H2_MEV
 N = 6                         # deuteron lives in H_6 / S_6
 CANONICAL_F_SUM = mpf('-0.743781')   # known f^λ deuteron sum (reproduced below)
 

@@ -59,12 +59,21 @@ def discrete_saddle(N: int):
 
 
 def continuum_saddle_value():
-    """2π·∫_0^{1/2}[log2 + 2 log sin(π(u+1/4)) − log sin(π u)] du, hi precision."""
+    """2π·∫_0^{1/2}[log2 + 2 log sin(π(u+1/4)) − log sin(π u)] du, in CLOSED FORM.
+
+    With ∫_a^b log(2 sin t) dt = Λ(a) − Λ(b) (Lobachevsky Λ, odd and π-periodic):
+      ∫_0^{1/2} log sin(πu) du            = −½ log 2,
+      ∫_0^{1/2} log sin(π(u+¼)) du        = (1/π)[Λ(π/4) − Λ(3π/4)] − ½ log 2,
+    so 2π·I = 2π·log 2 + 4[Λ(π/4) − Λ(3π/4)] − 2π·log 2 − 0 + π·log 2 − π·log 2
+            = 4[Λ(π/4) − Λ(3π/4)].
+    Each Λ is a Clausen closed-form cut (computations/closed_form_cuts.py); no
+    quadrature. The identity Λ(3π/4) = −Λ(π/4), Λ(π/4) = G/2 then gives 4G,
+    which the caller checks against the independent Catalan constant."""
     import mpmath as mp
+    from closed_form_cuts import lobachevsky
     set_compute_dps()
-    f = lambda u: mp.log(2) + 2 * mp.log(mp.sin(mp.pi * (u + mp.mpf(1) / 4))) \
-        - mp.log(mp.sin(mp.pi * u))
-    return 2 * mp.pi * mp.quad(f, [0, mp.mpf(1) / 2])
+    a, b = lobachevsky("1/4"), lobachevsky("3/4")
+    return 4 * (a.mid - b.mid)
 
 
 if __name__ == "__main__":

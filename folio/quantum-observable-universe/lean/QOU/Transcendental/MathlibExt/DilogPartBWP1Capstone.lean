@@ -27,7 +27,8 @@ sequence — remains the research residual (bean `qou-jplv`).
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
 -/
 
-namespace QOU.Archimedean
+namespace DilogPartBWP1Capstone
+open _root_.DilogPartAConvergence _root_.DilogReflection _root_.DilogPartBBoundarySeed _root_.DilogPartBBranchPointSum
 
 open QOU.QPochhammer intervalIntegral Filter Topology
 
@@ -160,4 +161,4 @@ theorem tendsto_wp1_sum_of_no_resonance
     simpa [neg_sub] using this
   exact hneg.congr' (hWP1_eq.mono fun i hi => hi.symm)
 
-end QOU.Archimedean
+end DilogPartBWP1Capstone

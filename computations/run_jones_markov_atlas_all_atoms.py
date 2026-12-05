@@ -99,8 +99,8 @@ B_AME = {
     "4He": float(AME_B_HE4_MEV_VALIDATION),
     "5Li": _NI.AME2020_B_Li5_MEV,
     "6Li": float(AME_B_LI6_MEV_VALIDATION),
-    "7Li": _NI.AME2020_B_Li7_MEV_5DP_ALT3,
-    "8Be": _NI.AME2020_B_Be8_MEV_5DP,
+    "7Li": _NI.AME2020_B_Li7_MEV,
+    "8Be": _NI.AME2020_B_Be8_MEV,
 }
 
 # Atoms in (sym, A, Z, N) tuples — A ≤ 8 only

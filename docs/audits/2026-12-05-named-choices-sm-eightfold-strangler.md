@@ -132,3 +132,14 @@ Register: 28 → 27 active.
 | N37 | N36 | the helicity sign; `prop:chirality-independent-of-crossing` shows it is not the crossing sign, so N29 does not fix it |
 | N39 | N5 | superseded as a generation rule by N5; it now feeds nothing current, so it could be retired |
 | N40 | N34 | the (3,4) pair was selected against the measured ratio; no derivation route found in the corpus (`kaon.md` says only that the kaon has the pion word with one strand of another generation) |
+
+## 7. Hecke relation on V⊗V reduced to the Temperley–Lieb premise (bean qou-x09d)
+
+`QOU.Core.KauffmanCrossing.hecke_quadratic_of_tl`
+([`QOU/Core/KauffmanCrossingHeckeQuadratic.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/KauffmanCrossingHeckeQuadratic.lean),
+sorry-free, axioms `propext`, `Quot.sound`): over any commutative ring `K` and `K`-algebra `R`, if
+`e² = δ·e` with `δ = −(A² + A⁻²)`, then the Kauffman crossing `c = A + A⁻¹·e` satisfies
+`(c − A)(c + A⁻³) = 0` (Kauffman 1987). So the Hecke quadratic that N36 places the matter pair in
+holds once the Temperley–Lieb relation holds. The TL relation itself is still a premise, not a
+consequence of `Λ²V ≅ 𝟙` (spin-1 counterexample stands). qou-x09d narrows to: derive `e² = δ·e`
+from the axioms, or register it as a named choice.

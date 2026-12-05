@@ -191,12 +191,11 @@ def main() -> None:
     # Part 2: Closed-form bar-odd projection in K_{5_2} * Q(sqrt(-23))
     # -----------------------------------------------------------------------
     # High-precision roots of x^3 - 2x^2 + 3x - 1 = 0
-    roots = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=100)
-    r_real = [r for r in roots if abs(mp.im(r)) < mp.mpf("1e-50")]
-    r_cplx = [r for r in roots if r not in r_real]
-    xi0 = mp.re(r_real[0])
-    xi1 = [r for r in r_cplx if mp.im(r) > 0][0]
-    xi2 = [r for r in r_cplx if mp.im(r) < 0][0]
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[1]))
+    from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+    roots = all_roots_mp([1, -2, 3, -1])
+    xi0, xi1, xi2 = roots  # real, Im > 0, Im < 0
 
     # Verify (xi_1 - xi_2) / i = ((10*xi_0^2 - 17*xi_0 + 18) / 23) * sqrt(23)
     # Note: 10*xi_0^2 - 17*xi_0 + 18 = 23 / (3*xi_0^2 - 4*xi_0 + 3) > 0, so

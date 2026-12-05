@@ -77,7 +77,7 @@ def _ser(o):
 AME = {
     "D":   AME_B_DEUTERON_MEV_VALIDATION,
     "T":   AME_B_TRITIUM_MEV_VALIDATION,
-    "³He": _NI.AME2020_B_He3_MEV_6DP_ALT2,
+    "³He": _NI.AME2020_B_He3_MEV,
     "⁴He": AME_B_HE4_MEV_VALIDATION,
 }
 

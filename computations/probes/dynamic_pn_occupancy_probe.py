@@ -111,7 +111,7 @@ def main():
     
     isotopes = [
         ("2H", 1, 1, 1, AME_B_DEUTERON_MEV_VALIDATION),
-        ("3H", 1, 2, 0.5, _NI.AME2020_B_H3_MEV_6DP_ALT2),
+        ("3H", 1, 2, 0.5, _NI.AME2020_B_H3_MEV),
         ("3He", 2, 1, 0.5, AME_B_HE3_MEV_VALIDATION),
         ("4He", 2, 2, 0, AME_B_HE4_MEV_VALIDATION)
     ]

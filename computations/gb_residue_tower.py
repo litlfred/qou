@@ -234,8 +234,8 @@ if __name__ == "__main__":
         ("3He", 2,  1,   7.72),
         ("4He", 2,  2,  28.30),
         ("6Li", 3,  3,  32.00),
-        ("12C", 6,  6,  _NI.AME2020_B_C12_MEV_2DP),
-        ("16O", 8,  8, _NI.AME2020_B_O16_MEV_2DP),
+        ("12C", 6,  6,  _NI.AME2020_B_C12_MEV),
+        ("16O", 8,  8, _NI.AME2020_B_O16_MEV),
     ]
 
     # β-decay calibration (same as crt_markov.py __main__).

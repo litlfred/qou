@@ -28,6 +28,7 @@ cut of `Cl₂(π/3)` and is not stated in this file. No empirical value appears.
 -/
 
 namespace QOU.Archimedean.NahmRegulator
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open Complex QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TwistKnotNahm
 open QOU.Archimedean.FiveTermProof QOU.MathlibExt

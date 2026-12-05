@@ -78,7 +78,7 @@ No hypothesis at all: `inv_inv` holds unconditionally in a field, so this is an
 identity of the *definition*, not a statement about a regular `q`. -/
 theorem qIntBal_bar_even (q : R) (n : ℕ) :
     qIntBal q⁻¹ n = qIntBal q n := by
-  unfold qIntBal
+  rw [QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div, QOU.Mass.QHookDimensionBalanced.qIntBal_eq_div]
   rw [inv_inv]
   -- `(q⁻¹^n − q^n)/(q⁻¹ − q) = (q^n − q⁻¹^n)/(q − q⁻¹)`: negate top and bottom.
   rw [show q⁻¹ ^ n - q ^ n = -(q ^ n - q⁻¹ ^ n) by ring,

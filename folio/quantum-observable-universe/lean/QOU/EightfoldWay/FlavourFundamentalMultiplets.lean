@@ -11,6 +11,16 @@ Bean `qou-3oi0` (the full flavour decuplet, unblocked by the owner's answer to `
 2026-11-27, option A: the flavour fundamental `W` is an **axiom datum** with `Λ³W ≅ 𝟙`,
 see `QOU.Core.FlavouredQuantumObservableUniverse`).  Stability epic, sibling S1.
 
+## Reading after the 2026-12-05 owner ruling
+
+The owner ruled that the axiom datum `W` is the **colour** fundamental and that the flavour
+triple `u, d, s` is derived (two weights of `V` plus the generation-two down strand), so flavour
+`SU(3)` is approximate (Greenberg 1964 `[greenberg1964]`). Items 2–6 below are weight and
+matrix arithmetic on three labelled weights and hold verbatim for the derived triple; they are
+the approximate-flavour statements. Item 1 ties the count `10` to `Λ³W ≅ 𝟙`, which is now the
+colour volume form, so it counts the monomials of `Sym³` of the colour triple, not the baryon
+decuplet. Identifier names are unchanged pending an owner decision on renaming.
+
 ## Tier
 
 Everything here is tier **standard**: it is true of the defining representation of any

@@ -53,7 +53,7 @@ from q_parameter import q_at  # noqa: E402
 # B_AME: AME2020 total binding energies.
 QUARTET_A9 = [
     ("9Li", 3, 6, _NI.AME2020_B_Li9_MEV),
-    ("9Be", 4, 5, _NI.AME2020_B_Be9_MEV_4DP),
+    ("9Be", 4, 5, _NI.AME2020_B_Be9_MEV),
     ("9B",  5, 4, _NI.AME2020_B_B9_MEV),
     ("9C",  6, 3, _NI.AME2020_B_C9_MEV),
 ]

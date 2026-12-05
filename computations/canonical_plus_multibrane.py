@@ -494,7 +494,7 @@ def binding_canonical_plus_multibrane(
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D", 1, 1, _NI.AME2020_B_H2_MEV_5DP),
+        ("D", 1, 1, _NI.AME2020_B_H2_MEV),
     ]
     print("=" * 100)
     print("CANONICAL MARKOV + MULTI-BRANE Φ_q TOWER")

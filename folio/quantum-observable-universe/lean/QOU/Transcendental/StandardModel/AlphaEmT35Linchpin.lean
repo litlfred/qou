@@ -336,9 +336,8 @@ theorem qIntBal_9_10_laurent_and_cyclotomic (q : K) (hq : q ≠ 0) (hsub : q - q
   have h2 : qIntBal q 2 = q + q⁻¹ := by
     rw [qIntBal_def, div_eq_iff hsub]
     ring
-  refine ⟨h9, h10, rfl, ?_⟩
-  rw [h2, mul_div_right_comm]
-  rfl
+  refine ⟨h9, h10, (qIntBal_def q 10).symm, ?_⟩
+  rw [h2, mul_div_right_comm, qIntBal_def]
 
 /-- **`U_q(sl₂)` Clebsch–Gordan Expansion of `[9]_q [10]_q`:**
 In any field `K` (`q ≠ 0`, `q - q⁻¹ ≠ 0`), the force-carrier tree product `[9]_q [10]_q` decomposes

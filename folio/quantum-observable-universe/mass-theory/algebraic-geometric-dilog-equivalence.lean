@@ -42,7 +42,7 @@ its negation.  (The inconsistency was latent only because
 
 And the corpus does not merely have the *mechanism*; it has the
 **concrete function and an unconditional vanishing theorem**.
-`QOU.Archimedean.BlochWigner_lob : ℂ → ℝ` is a real definition
+`BlochWignerLobachevsky.BlochWigner_lob : ℂ → ℝ` is a real definition
 (Milnor's `Λ(α)+Λ(β)+Λ(γ)`, not an `opaque`), and
 `QOU.Knot.FlatTet.BlochWigner_lob_ofReal` proves
 `BlochWigner_lob (x : ℂ) = 0` for **every** real `x`, with no
@@ -98,14 +98,14 @@ noncomputable def partialProductLocal (q x : ℝ) (n : ℕ) : ℝ :=
 -- Ref: [leitner2026] rem:kashaev-volume-density
 -- Ref: [zagier1986] https://doi.org/10.1007/BF01388528 (Bloch-Wigner D)
 noncomputable def BlochWignerD (z : ℍ) : ℝ :=
-  QOU.Archimedean.BlochWigner_lob (z : ℂ)
+  BlochWignerLobachevsky.BlochWigner_lob (z : ℂ)
 
 /-- **The discharge is definitional.**  `BlochWignerD` unfolds to the
     corpus's concrete Bloch-Wigner on the underlying complex point;
     nothing about the conjecture is hidden behind an `opaque` any
     more. -/
 theorem blochWignerD_eq (z : ℍ) :
-    BlochWignerD z = QOU.Archimedean.BlochWigner_lob (z : ℂ) := rfl
+    BlochWignerD z = BlochWignerLobachevsky.BlochWigner_lob (z : ℂ) := rfl
 
 /-! ## Why the shape may not be real (the retyping, justified)
 

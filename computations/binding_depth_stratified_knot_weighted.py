@@ -242,7 +242,7 @@ def main() -> int:
           f"{all_results[best_beta]['max_over_min']:.4f})")
 
     builder.add_assertion(
-        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV_8DP,
+        "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
         tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
     )
     builder.save()
