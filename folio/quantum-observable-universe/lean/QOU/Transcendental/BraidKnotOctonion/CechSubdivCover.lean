@@ -37,11 +37,11 @@ The identification of the genus-4 model with Bring's curve is a citation, and
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
 -/
 open CategoryTheory Opposite TopologicalSpace
-open QOU.CentralExtension.CechGerbe
+open CentralExtension.CechGerbe
 
 set_option linter.unusedSectionVars false
 
-namespace QOU.CentralExtension.Cech.PL
+namespace CentralExtension.Cech.PL
 
 /-! ### Transport along a homeomorphism -/
 
@@ -360,4 +360,4 @@ end Tri
 
 end StepCover
 
-end QOU.CentralExtension.Cech.PL
+end CentralExtension.Cech.PL

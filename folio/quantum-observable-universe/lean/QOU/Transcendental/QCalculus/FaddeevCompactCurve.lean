@@ -23,6 +23,8 @@ statement. A bounded-meromorphic instance (`BoundedMeromorphicLiouville`) and th
 function field of `E` are natural further instances, not built here.
 
 -- Ref: [leitner2026] /mnt/project-files/qou-categorify-audit/analytic-steps-ranked-2026-11-15.md item 3
+
+Archimedean step: T1 ratio_const_of_entire
 -/
 open Complex Module
 open QOU.MathlibExt.FaddeevQuantumDilogarithm

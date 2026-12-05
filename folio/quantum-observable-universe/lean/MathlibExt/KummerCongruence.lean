@@ -51,7 +51,7 @@ def CongrModPow (p e : ℕ) (a b : ℚ) : Prop :=
   ∃ n d : ℤ, ¬ (p : ℤ) ∣ d ∧ a - b = (p : ℚ) ^ e * n / d
 
 /-- **Kummer's congruences** (proved for every prime as
-`KummerAdams.kummerCongruence`). For an odd prime `p` and even
+`MathlibExt.KummerAdams.kummerCongruence`). For an odd prime `p` and even
 `k, k' ≥ 2` with `k ≡ k'` mod `(p − 1) p^{e−1}` and `p − 1 ∤ k`, the regularised values agree
 mod `p^e`. Ref: Washington, *Introduction to Cyclotomic Fields*, Cor. 5.14. -/
 def KummerCongruence (p : ℕ) : Prop :=
@@ -212,7 +212,8 @@ theorem congrModPow_one_of_padicNorm_le {p : ℕ} [hp : Fact p.Prime] {a b : ℚ
     exact h
   refine ⟨y.num, y.den, not_dvd_den_of_padicNorm_le_one hyle, ?_⟩
   rw [pow_one, mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den,
-    hy, mul_div_cancel₀ _ hp0]
+    hy]
+  field_simp
 
 open VonStaudt in
 /-- The regularised values are `p`-adically close along `k, k + t(p − 1)` (`p ≥ 5`, `p ∤ k, k'`). -/
@@ -242,9 +243,7 @@ theorem padicNorm_zetaReg_sub_le {p : ℕ} [hp : Fact p.Prime] (hp5 : 5 ≤ p) (
   have hsplit : zetaReg p k - zetaReg p k' =
       ((k : ℚ) * bernoulli k' - (k' : ℚ) * bernoulli k) / ((k : ℚ) * k') +
         ((p : ℚ) ^ (k - 1) * bernoulli k / k + -((p : ℚ) ^ (k' - 1) * bernoulli k' / k')) := by
-    unfold zetaReg
-    linear_combination (-(bernoulli k' / k')) * mul_inv_cancel₀ hk0 +
-      (bernoulli k / k) * mul_inv_cancel₀ hk'0
+    unfold zetaReg; field_simp; ring
   rw [hsplit]
   refine padicNorm.nonarchimedean.trans (max_le ?_ (padicNorm.nonarchimedean.trans (max_le ?_ ?_)))
   · rw [padicNorm.div, padicNorm.mul, hnk, hnk', mul_one, div_one]; exact hcross
@@ -284,8 +283,8 @@ theorem kummer_mod_p {p : ℕ} [hp : Fact p.Prime] {k k' : ℕ} (hk2 : 2 ≤ k) 
     exact padicNorm_zetaReg_sub_le hp5 k' t hk'2 hk'e hk'd hpk' hpk
 
 /-- **`KummerCongruence p` at level `e = 1`, for every prime `p`, when `p ∤ k, k'`.** The
-levels `e ≥ 2` (with `p ∤ k, k'`) are `KummerLevels.kummerCongruence_coprime`; the
-full statement is `KummerAdams.kummerCongruence`. -/
+levels `e ≥ 2` (with `p ∤ k, k'`) are `MathlibExt.KummerLevels.kummerCongruence_coprime`; the
+full statement is `MathlibExt.KummerAdams.kummerCongruence`. -/
 theorem kummerCongruence_level_one (p : ℕ) [Fact p.Prime] :
     ∀ k k' : ℕ, 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k → ¬ p ∣ k' →
       k ≡ k' [MOD (p - 1) * p ^ (1 - 1)] → CongrModPow p 1 (zetaReg p k) (zetaReg p k') := by

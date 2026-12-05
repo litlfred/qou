@@ -5,6 +5,7 @@ import itertools
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -52,7 +53,7 @@ def main() -> int:
     print("pair      phi     c_L1    c_L2   err q0²   err L1   err L2")
     for nm, z1, z2, A in P.MIR.PAIRS:
         split = P.MIR.split_ame(z1, z2, A)
-        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A, cell="one"))
         e = {k: d1 / c / split - 1 for k, c in (("q0sq", q0 ** 2), ("L1", L1(A)), ("L2", L2(A)))}
         for k in e: mir[k].append(e[k])
         print(f"{nm:<9} {mp.nstr(phi[A],3):>6} {mp.nstr(L1(A),4):>7} {mp.nstr(L2(A),4):>7} "
@@ -92,8 +93,8 @@ def main() -> int:
     print("\nmedian |err|:", {k: mp.nstr(100 * v, 4) for k, v in med.items()}, " max phi:", mp.nstr(max(phi.values()), 4))
     print("C0 cfcc/q0^-2 - 1 =", res["C0_cfcc_over_q0m2_minus1"])
     print(json.dumps(checks, indent=1))
-    (_HERE / "c-of-A.witness.json").write_text(json.dumps({"id": "coulomb-c-of-A", "prereg": "PREREGISTRATION-c-of-A.md",
-                                                           "data": res}, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "c-of-A.witness.json").write_text(json.dumps(q0_stamped({"id": "coulomb-c-of-A", "prereg": "PREREGISTRATION-c-of-A.md",
+                                                           "data": res}, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

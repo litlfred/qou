@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:p-from-braid-mirror",
   title:
-    "Parity $P$ as mirror reflection of the braid diagram (writhe sign flip)",
+    "The braid-diagram mirror (writhe sign flip) is time reversal, not parity",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.PFromBraidMirror",
     validation: "not_checked",
@@ -32,6 +32,7 @@ export default conjecture({
     "conditional-on-class",
   ],
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-05", body: "Reworded to Route A (owner tap \"Reword the block only\", 2026-12-05, relayed by the coordinator; issue #11821). Crossing reversal σ_i ↦ σ_i⁻¹ with q fixed is read as time reversal, not parity; the former parity reading and the bar = P·C·T factorisation are marked withdrawn. The tension with prop:t-from-trace-cyclicity (word reversal also named T) is recorded as open. Label, kind and every Lean statement unchanged; no number changed. Quark rows keyed to crossing sign are left flagged (audit docs/audits/2026-12-05-route-a-positron-mirror-sweep.md item 5).", see: "https://github.com/litlfred/qou/issues/11821" },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: FALSE on H_n(q) (true on B_n). σ_i ↦ σ_i⁻¹ with q fixed is an automorphism of B_n but does not descend to H_n(q): with σ² = (q−1)σ + q and q a unit, any algebra endomorphism sending σ to σ⁻¹ forces (q−1)(q+1)² = 0 (apply the trivial character σ ↦ q). The parameter-fixing automorphism is the sign twist σ ↦ −q·σ⁻¹ (KT) / σ ↦ −σ⁻¹ (symmetric). Lean: `QOU.BraidsAndKnots.MirrorNotHecke.kt_mirror_forces` (any algebra endomorphism of `IwahoriHecke K q n` sending one σ_i to a left inverse of σ_i forces (q−1)(q+1)²=0) and `no_mirror_endomorphism` (none exists over a domain for q ∉ {1,−1}). This strengthens `no_linear_flip` (2026-11-15) from letter-linear maps to all algebra endomorphisms.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - Composite CPT: [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): - [CPT-saturation as Type-B fold-orbit closure: deriving $\\rho_F \\in \\{m_e, 2m_e\\}$ from crystal structure](#conj:cpt-orbit-closure-density)\n  becomes a corollary of $\\mathrm{CPT} = C \\cdot P \\cdot T$ once all\n  three factors are established." },

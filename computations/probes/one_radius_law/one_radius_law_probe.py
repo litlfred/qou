@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _SIB = _HERE.parent / "coulomb_alpha_one_radius"
@@ -109,7 +110,7 @@ def main() -> int:
     print("post-hoc variant median", mp.nstr(100*med(eX), 4), "%, σ =", mp.nstr(sig_x*lam, 5), "fm")
     print("σ =", mp.nstr(sig, 6), "λ̄_π =", mp.nstr(sig * lam, 5), "fm;  (c_fcc/q0²)² =", out["fermi_gas_a_kin_ratio_q0sq_vs_core"])
     print(json.dumps(checks, indent=1))
-    (_HERE / "one-radius-law.witness.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "one-radius-law.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

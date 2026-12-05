@@ -19,6 +19,15 @@
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
    "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean": {
+   "ivt": "the zero is located by the exact rational cut (893108/10^7, 893109/10^7); IVT only inhabits it (qou-sdx1)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Core/FiveTwoArgSector.lean": {
+   "doc:numeric": "docstring text moved verbatim from Transcendental/Nuclear/FiveTwoArgSector.lean by the S1 strangler split; it recalls a measured margin of a sign inequality that the file then proves, and states no saddle location. The saddle is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1."
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": {
+   "doc:numeric": "doc paragraphs about probes and numerical checks sit in the same comment block as the word saddle after the S1 split moved declarations to Core/FiveTwoSaddleSumRule.lean; the location is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1 and the sum rule is proved."
   }
  }
 }

@@ -21,7 +21,7 @@ namespace QOU.Information.JonesTractable
 
 /-- The 12th cyclotomic field `ℚ(ζ₁₂)`, algebraic home of the 1st, 2nd, 3rd, 4th, and 6th
 roots of unity. -/
-noncomputable abbrev C12 : Type := CyclotomicField 12 ℚ
+abbrev C12 : Type := CyclotomicField 12 ℚ
 
 /-- Canonical primitive 12th root of unity `ζ₁₂ ∈ ℚ(ζ₁₂)`. -/
 noncomputable def zeta12 : C12 := IsCyclotomicExtension.zeta 12 ℚ C12

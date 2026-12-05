@@ -14,7 +14,7 @@
   prune — rests on `α` being bar-**ODD**.
 
   Under convention C that holds, because `z_C` is bar-EVEN
-  (`QOU.QBeta.z_bar_invariant`) and
+  (`ZBarParity.z_bar_invariant`) and
   `QOU.QBeta.eigenphase_barOdd_of_barEven` then gives bar-oddness.
 
   Under convention D it **fails**. `z_D = q³/(q²+1)` satisfies the full-bar

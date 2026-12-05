@@ -48,6 +48,7 @@ provides a concrete Lean handle for downstream usage.
 -/
 
 namespace QOU.Archimedean.DeeperFillers
+open _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky
 
 /-! ## (A) Height-6 partition enumeration -/
 

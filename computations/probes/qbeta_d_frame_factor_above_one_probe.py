@@ -31,6 +31,7 @@ import json
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -199,7 +200,7 @@ def main() -> int:
             "The measured Q_beta is a comparison column only.",
         ],
     }
-    (HERE / "qbeta-d-frame-factor-above-one.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+    (HERE / "qbeta-d-frame-factor-above-one.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
     print(f"{sum(checks.values())}/{len(checks)} checks pass")
     return 0 if all(checks.values()) else 1
 

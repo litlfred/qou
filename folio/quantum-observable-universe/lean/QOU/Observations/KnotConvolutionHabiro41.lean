@@ -27,7 +27,7 @@ characteristic `0`. No measured values.
 
 namespace QOU.Observations.KnotConvolutionOperator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 noncomputable section
 

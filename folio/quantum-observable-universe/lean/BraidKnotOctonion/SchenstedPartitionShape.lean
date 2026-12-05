@@ -58,14 +58,14 @@ theorem sum_range_getD_nat : ∀ (l : List ℕ), ∑ i ∈ Finset.range l.length
 union of the rows, and a row is a singleton times a range. -/
 theorem card_cells_ofRowLens (L : List ℕ) (hsort : L.Sorted (· ≥ ·)) :
     (ofRowLens L hsort).cells.card = L.sum := by
-  rw [QOU.Mathlib.Schensted.cells_biUnion L hsort,
+  rw [Schensted.cells_biUnion L hsort,
     Finset.card_biUnion (fun i hi i' hi' hne =>
-      QOU.Mathlib.Schensted.rows_pairwiseDisjoint _ L.length (by simpa using hi)
+      Schensted.rows_pairwiseDisjoint _ L.length (by simpa using hi)
         (by simpa using hi') hne)]
   rw [← sum_range_getD_nat L]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [row_eq_prod, Finset.card_product, Finset.card_singleton, Finset.card_range, one_mul,
-    QOU.Mathlib.Schensted.rowLen_getD]
+    Schensted.rowLen_getD]
 
 /-- A diagram's cell count is the sum of its own row lengths. -/
 theorem card_cells_eq_rowLens_sum (μ : YoungDiagram) : μ.cells.card = μ.rowLens.sum := by
@@ -107,7 +107,7 @@ theorem exists_partitionShape_eq (μ : YoungDiagram) (h : μ.cells.card = n) :
     ?_⟩
   · rw [show ((↑μ.rowLens : Multiset ℕ)).sum = μ.rowLens.sum from rfl,
       ← card_cells_eq_rowLens_sum, h]
-  · exact (QOU.Mathlib.Schensted.ofRowLens_congr _ μ.rowLens_sorted
+  · exact (Schensted.ofRowLens_congr _ μ.rowLens_sorted
       (sort_coe_of_sorted μ.rowLens_sorted)).trans ofRowLens_to_rowLens_eq_self
 
 /-- **Partitions of `n` are exactly the Young diagrams with `n` cells.** -/

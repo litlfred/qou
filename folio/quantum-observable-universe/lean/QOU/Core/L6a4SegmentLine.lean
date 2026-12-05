@@ -14,7 +14,7 @@ Over any commutative ring `R`, `line p x 0 = vol p` and `line p x 1 = vol x`: bo
 `ring` identities inside the argument of `L`, independent of what `L` is.
 
 Extracted from `QOU.Transcendental.BraidKnotOctonion.L6a4VolumeMaximum`, where `L` is
-`QOU.Archimedean.Lob` and `c = π`. The one bridge is definitional: that module's
+`BlochWignerLobachevsky.Lob` and `c = π`. The one bridge is definitional: that module's
 `line`/`vol` are `segLine Lob π`/`segVol Lob π` by unfolding (`L6a4VolumeMaximum.line_one`
 is `segLine_one Lob π`).
 

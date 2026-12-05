@@ -5,7 +5,7 @@ Bean `qou-serz` (parent `qou-2tzh`), related `qou-jbnv`. Date 2026-12-05.
 **Verdict: scope-(a) negative.** The model cannot derive Δ_R^V today. Of its four leading terms,
 the model fixes the overall factor α/2π (conditional α, Form B) and the coefficients of the two
 logarithms. The second coefficient is 6Q̄ = 3Y and is 1 only if the quark hypercharge Y is 1/3,
-and Y is open in the corpus. Every scale and hadronic constant (M_Z, m_A, C_Born, A_g, and the
+and Y = 1/3 is Conditional on named choices N37 and N42 (see [the hypercharge inputs audit](2026-12-05-hypercharge-inputs.md)). Every scale and hadronic constant (M_Z, m_A, C_Born, A_g, and the
 whole Seng et al. dispersion integral) has no model counterpart. Importing them would be
 fitting. This is a statement about the construction available now, not a structural exclusion.
 
@@ -75,6 +75,6 @@ model number. The τ_n/Ft ratio (`rate_ratio_eq`) needs no Δ_R^V and remains th
 
 ## 6. What would close it
 
-An instance of `InnerRadiativeBoxClass` needs, from the model: the quark hypercharge (open),
+An instance of `InnerRadiativeBoxClass` needs, from the model: the quark hypercharge (Conditional on N37, N42; class `HyperchargeInputs` has no instance),
 an electroweak scale for M_Z (needs sin²θ_W running), and nucleon form factors and F₃⁽⁰⁾ to
 replace C_Born and A_g. Each is its own open item; none is a γW-box problem in isolation.

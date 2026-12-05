@@ -57,7 +57,7 @@ open Real
     `(2π/N)·log ⟨4₁⟩_N ≤ Vol(4₁) + (2π/N)·log N + 4·E(N)`. -/
 theorem two_pi_log_kashaev_le_level {N : ℕ} (hN6 : 6 ≤ N) :
     (2 * π / (N : ℝ)) * Real.log (kashaev N)
-      ≤ (2 * π / N) * Real.log N + 2 * QOU.Archimedean.Cl_2 (π / 3)
+      ≤ (2 * π / N) * Real.log N + 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)
           + 4 * masterErr N := by
   have hN1 : 1 ≤ N := by omega
   have hN4 : 4 ≤ N := by omega
@@ -76,7 +76,7 @@ theorem two_pi_log_kashaev_le_level {N : ℕ} (hN6 : 6 ≤ N) :
     calc (2 * π / (N:ℝ)) * Real.log (kashaev N)
         ≤ (2 * π / N) * (Real.log N + 0) := hmulE1
       _ = (2 * π / N) * Real.log N := by ring
-      _ ≤ (2 * π / N) * Real.log N + 2 * QOU.Archimedean.Cl_2 (π / 3)
+      _ ≤ (2 * π / N) * Real.log N + 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)
             + 4 * masterErr N := by linarith
   · have hk₀N1 : k₀ ≤ N - 1 := by omega
     have hdev := abs_deviation_le_masterErr (N := N) (k := k₀) hN4 hk₀1 hk₀N1
@@ -89,7 +89,7 @@ theorem two_pi_log_kashaev_le_level {N : ℕ} (hN6 : 6 ≤ N) :
             Real.log (2 * Real.sin ((j : ℝ) * (π / N))))) := hmulE1
       _ = (2 * π / N) * Real.log N + 4 * ((π / N) * (∑ j ∈ Finset.Icc 1 k₀,
             Real.log (2 * Real.sin ((j : ℝ) * (π / N))))) := by ring
-      _ ≤ (2 * π / N) * Real.log N + 2 * QOU.Archimedean.Cl_2 (π / 3)
+      _ ≤ (2 * π / N) * Real.log N + 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3)
             + 4 * masterErr N := by linarith [hdev.2, hF]
 
 /-- The saddle grid point `x_N = 2⌊5N/6⌋·(π/N)` sits in `[5π/3 − 5π/(3N), 5π/3]`. -/
@@ -120,15 +120,15 @@ theorem saddle_grid_mem {N : ℕ} (hN1 : 1 ≤ N) :
     Mean value theorem with `Cl₂′(t) = −log(2 sin(t/2))` and `2 sin(t/2) ≤ 2`. -/
 theorem clausen_le_near_saddle {N : ℕ} (hN6 : 6 ≤ N) {x : ℝ}
     (hlo : 5 * π / 3 - 5 * π / (3 * N) ≤ x) (hhi : x ≤ 5 * π / 3) :
-    clausen x ≤ -QOU.Archimedean.Cl_2 (π / 3) + Real.log 2 * (5 * π / 3 - x) := by
+    clausen x ≤ -ClausenFunctionMathlibFiller.Cl_2 (π / 3) + Real.log 2 * (5 * π / 3 - x) := by
   have hpi := Real.pi_pos
   have hNpos : (6:ℝ) ≤ N := by exact_mod_cast hN6
   have hstep : 5 * π / (3 * N) ≤ 5 * π / 18 := by
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
     nlinarith
   have hx0 : 0 < x := by linarith
-  have h53 : clausen (5 * π / 3) = -QOU.Archimedean.Cl_2 (π / 3) := by
-    have heq : clausen (5 * π / 3) = QOU.Archimedean.Cl_2 (5 * π / 3) :=
+  have h53 : clausen (5 * π / 3) = -ClausenFunctionMathlibFiller.Cl_2 (π / 3) := by
+    have heq : clausen (5 * π / 3) = ClausenFunctionMathlibFiller.Cl_2 (5 * π / 3) :=
       clausen_eq_series ⟨by linarith, by linarith⟩
     have h2 := Cl_2_two_pi_sub (π / 3)
     rw [show 2 * π - π / 3 = 5 * π / 3 by ring] at h2
@@ -157,7 +157,7 @@ theorem clausen_le_near_saddle {N : ℕ} (hN6 : 6 ≤ N) {x : ℝ}
     For every `N ≥ 6`,
     `Vol(4₁) − 4·E(N) − (10π/3N)·log 2 ≤ (2π/N)·log ⟨4₁⟩_N`. -/
 theorem level_le_two_pi_log_kashaev {N : ℕ} (hN6 : 6 ≤ N) :
-    2 * QOU.Archimedean.Cl_2 (π / 3) - 4 * masterErr N
+    2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) - 4 * masterErr N
         - 10 * π / (3 * N) * Real.log 2
       ≤ (2 * π / (N : ℝ)) * Real.log (kashaev N) := by
   have hpi := Real.pi_pos
@@ -189,7 +189,7 @@ theorem level_le_two_pi_log_kashaev {N : ℕ} (hN6 : 6 ≤ N) :
     mul_le_mul_of_nonneg_left (by linarith) hlog2
   have hconst : 10 * π / (3 * N) * Real.log 2 = 2 * (Real.log 2 * (5 * π / (3 * N))) := by
     ring
-  calc 2 * QOU.Archimedean.Cl_2 (π / 3) - 4 * masterErr N
+  calc 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) - 4 * masterErr N
           - 10 * π / (3 * N) * Real.log 2
       ≤ 4 * (-clausen (2 * ((k:ℝ) * (π / N))) / 2) - 4 * masterErr N := by
         rw [hconst]; linarith
@@ -207,7 +207,7 @@ theorem vol41_mem_level_cut {N : ℕ} (hN6 : 6 ≤ N) :
         - 4 * masterErr N ≤ VOL_4_1
       ∧ VOL_4_1 ≤ (2 * π / (N : ℝ)) * Real.log (kashaev N) + 4 * masterErr N
         + 10 * π / (3 * N) * Real.log 2 := by
-  have h : VOL_4_1 = 2 * QOU.Archimedean.Cl_2 (π / 3) := rfl
+  have h : VOL_4_1 = 2 * ClausenFunctionMathlibFiller.Cl_2 (π / 3) := rfl
   rw [h]
   have hu := two_pi_log_kashaev_le_level hN6
   have hl := level_le_two_pi_log_kashaev hN6

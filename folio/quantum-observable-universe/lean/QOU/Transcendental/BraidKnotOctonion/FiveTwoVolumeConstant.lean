@@ -255,7 +255,7 @@ theorem one_sub_fiveTwoShape_ne_zero : (1 : ℂ) - fiveTwoShape ≠ 0 :=
 
 /-- The branch form of the cubic: `y² = (1−y)³`. -/
 theorem fiveTwoShape_sq_eq_cube : fiveTwoShape ^ 2 = (1 - fiveTwoShape) ^ 3 :=
-  (QOU.QBeta.FiveTwo.cubic_iff_sq_eq_cube _).mp fiveTwoShape_cubic
+  (FiveTwo.cubic_iff_sq_eq_cube _).mp fiveTwoShape_cubic
 
 /-- **Edge 0** reduces to the saddle cubic: `y²·z′·(z″)⁴ = 1` iff `y² = (1−y)³`. -/
 theorem edge_zero :

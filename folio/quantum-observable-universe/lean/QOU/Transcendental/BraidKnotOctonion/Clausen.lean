@@ -35,6 +35,8 @@
   Archimedean (ℝ).
 
   -- Ref: [murakami-murakami2001] https://doi.org/10.1007/BF02392716
+
+Archimedean step: T2 `clausen_eq_series` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Integrability.LogMeromorphic
@@ -47,8 +49,13 @@ import Mathlib.Analysis.Complex.AbelLimit
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SumIntegralComparisons
 import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Core.PolylogArgumentAlgebra
 
 namespace QOU.Knot
+
+/-! The algebraic lemmas of this file live in `QOU.Core.PolylogArgumentAlgebra` (over any
+additive commutative group); they are re-exported here under their old names. -/
+export QOU.Core.PolylogArgumentAlgebra (sum_Icc_succ_eq_sum_Ico sum_Ico_eq_add_sum_Icc_sub)
 
 open Real intervalIntegral MeasureTheory Filter Topology
 
@@ -908,41 +915,6 @@ theorem integral_le_sum_log_sin_Icc {N k : ℕ} (hN : 1 ≤ N) (hk : 1 ≤ k)
           omega
   rw [hsplit, mul_add]
   linarith
-
-/-- **E4e reindex helper (sorry-free).** Shifting a sum from the Kashaev index
-    set `Icc (m+1) k` to right-endpoint form over `Ico m k`. -/
-theorem sum_Icc_succ_eq_sum_Ico (g : ℕ → ℝ) (m k : ℕ) :
-    ∑ j ∈ Finset.Icc (m + 1) k, g j = ∑ i ∈ Finset.Ico m k, g (i + 1) := by
-  rw [← Nat.Ico_succ_right,
-    show Finset.Ico (m + 1) (k + 1)
-      = Finset.map ⟨fun i => i + 1, fun a b h => by simpa using h⟩ (Finset.Ico m k)
-      from ?_,
-    Finset.sum_map]
-  · rfl
-  · ext x
-    simp only [Finset.mem_Ico, Finset.mem_map, Function.Embedding.coeFn_mk]
-    constructor
-    · intro hx
-      exact ⟨x - 1, by omega, by omega⟩
-    · rintro ⟨y, hy, rfl⟩
-      omega
-
-/-- **E4e decomposition helper (sorry-free).** The left-endpoint sum over
-    `Ico m k` in terms of the Kashaev index set: for `m ≤ k`,
-    `Σ_{Ico m k} g = g(m) + Σ_{Icc (m+1) k} g − g(k)`. -/
-theorem sum_Ico_eq_add_sum_Icc_sub (g : ℕ → ℝ) {m k : ℕ} (hmk : m ≤ k) :
-    ∑ i ∈ Finset.Ico m k, g i
-      = g m + (∑ j ∈ Finset.Icc (m + 1) k, g j) - g k := by
-  rcases eq_or_lt_of_le hmk with rfl | hlt
-  · simp
-  · have h1 : Finset.Ico m k = insert m (Finset.Ico (m + 1) k) := by
-      ext x
-      simp only [Finset.mem_Ico, Finset.mem_insert]
-      omega
-    have h2 : Finset.Icc (m + 1) k = insert k (Finset.Ico (m + 1) k) := by
-      rw [← Nat.Ico_succ_right, Nat.Ico_succ_right_eq_insert_Ico (by omega)]
-    rw [h1, Finset.sum_insert (by simp), h2, Finset.sum_insert (by simp)]
-    ring
 
 /-- **Saddle brick E4e-ii, upper (sorry-free).** Falling-half Kashaev-indexed
     upper bound: on `[mπ/N, kπ/N] ⊆ [π/2, π)`,

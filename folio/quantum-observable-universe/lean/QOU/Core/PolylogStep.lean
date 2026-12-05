@@ -17,7 +17,7 @@ This file is its algebraic side; nothing here mentions `ℝ`.
 Instances: `liStep s hs x hx`; `liTwoStep x hx` (`s = 2`, the dilogarithm);
 `zetaStep s hs = liStep s hs 1 _`, the value `ζ(s) = Li_s(1)` for integer `s ≥ 2`.
 
-The naming bridges (`QOU.QPochhammer.LiTwo x = value (liTwoStep x)` and
+The naming bridges (`QPochhammer.LiTwo x = value (liTwoStep x)` and
 `riemannZeta s = value (zetaStep s)`) are in `QOU/Transcendental/Bridges/Periods/`.
 
 No `sorry`, no axiom, no empirical input.

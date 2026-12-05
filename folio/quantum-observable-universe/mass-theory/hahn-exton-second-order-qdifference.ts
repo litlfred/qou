@@ -4,7 +4,7 @@ export default lemma({
   label: "lem:hahn-exton-second-order-qdifference",
   title: "Second-order $q$-difference equation for the Hahn--Exton $q$-Bessel generating function",
   lean: {
-    ref: "qou:QOU.Nuclear.QBeta.qbessel_second_order_recurrence",
+    ref: "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
     validation: "validated",
   },
   uses: ["prf:q-bessel-c-k-recurrence-cfinite"],

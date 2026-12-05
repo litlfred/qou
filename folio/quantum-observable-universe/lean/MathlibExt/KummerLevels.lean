@@ -366,9 +366,7 @@ theorem padicNorm_zetaReg_sub_le_pow (hp5 : 5 ≤ p) (e : ℕ) (he : 1 ≤ e) (k
       -((A / k + -(A' / k')) + (((c : ℚ) ^ (k - 1) * (W p e c k : ℚ) -
         (c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) +
         ((c : ℚ) ^ k' - (c : ℚ) ^ k) * ((1 - (p : ℚ) ^ (k' - 1)) * bernoulli k' / k'))) := by
-    rw [hA, hA']; unfold zetaReg
-    linear_combination (-((c : ℚ) ^ (k - 1) * (W p e c k : ℚ))) * mul_inv_cancel₀ hk0 +
-      ((c : ℚ) ^ (k' - 1) * (W p e c k' : ℚ)) * mul_inv_cancel₀ hk'0
+    rw [hA, hA']; unfold zetaReg; field_simp; ring
   have hfin : padicNorm p (((c : ℚ) ^ k - 1) * (zetaReg p k - zetaReg p k')) ≤
       ((p : ℚ)⁻¹) ^ e := by
     rw [hid, padicNorm.neg]
@@ -392,12 +390,12 @@ theorem congrModPow_of_padicNorm_le (e : ℕ) {a b : ℚ}
     rw [hy, padicNorm.div, padicNorm_p_pow, div_le_one₀ (pow_pos inv_pos' e)]
     exact h
   refine ⟨y.num, y.den, not_dvd_den_of_padicNorm_le_one hyle, ?_⟩
-  rw [mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den, hy,
-    mul_div_cancel₀ _ hp0]
+  rw [mul_div_assoc, show ((y.den : ℤ) : ℚ) = (y.den : ℚ) by norm_cast, Rat.num_div_den, hy]
+  field_simp
 
 /-- **`KummerCongruence p` at every level, for every prime `p`, when `p ∤ k, k'`.** The named
 Prop `KummerCongruence p` also covers the classes `p ∣ k`; see
-`KummerAdams.kummerCongruence`. -/
+`MathlibExt.KummerAdams.kummerCongruence`. -/
 theorem kummerCongruence_coprime (p : ℕ) [hp : Fact p.Prime] :
     ∀ e k k' : ℕ, 1 ≤ e → 2 ≤ k → 2 ≤ k' → Even k → Even k' → ¬ (p - 1) ∣ k → ¬ p ∣ k →
       ¬ p ∣ k' → k ≡ k' [MOD (p - 1) * p ^ (e - 1)] →
