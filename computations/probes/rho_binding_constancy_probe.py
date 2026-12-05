@@ -42,8 +42,8 @@ Q0 = Q_MP
 # AME2020 binding energies (MeV).
 B_OBS = {
     "D":   (1, 1, AME_B_DEUTERON_MEV_VALIDATION),
-    "T":   (1, 2, _NI.AME2020_B_H3_MEV_6DP_ALT2),
-    "He3": (2, 1, _NI.AME2020_B_He3_MEV_6DP_ALT2),
+    "T":   (1, 2, _NI.AME2020_B_H3_MEV),
+    "He3": (2, 1, _NI.AME2020_B_He3_MEV),
 }
 
 

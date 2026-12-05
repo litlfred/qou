@@ -61,8 +61,8 @@ from codata_constants import (
 )
 set_compute_dps()  # canonical COMPUTE_DPS (=70) — matches WitnessBuilder precisionMetadata
 
-ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV_6DP_ALT2, 1, 3),
-       "3He": (_NI.AME2020_B_He3_MEV_6DP_ALT2, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
+ISO = {"D": (AME_B_DEUTERON_MEV_VALIDATION, 1, 2), "T": (_NI.AME2020_B_H3_MEV, 1, 3),
+       "3He": (_NI.AME2020_B_He3_MEV, 2, 3), "4He": (AME_B_HE4_MEV_VALIDATION, 2, 4)}
 
 
 def b_strong(B, Z, A):

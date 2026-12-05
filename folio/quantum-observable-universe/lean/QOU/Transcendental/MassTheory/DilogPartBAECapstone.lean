@@ -40,6 +40,7 @@ This module bridges that gap directly (**Brick 4 — glue to the Riemann/Euler P
 set_option autoImplicit false
 
 namespace QOU.Archimedean
+open _root_.DilogPartBBoundarySeed _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection _root_.DilogPartBWP1Capstone
 
 open Filter Topology MeasureTheory QOU.QPochhammer intervalIntegral
 

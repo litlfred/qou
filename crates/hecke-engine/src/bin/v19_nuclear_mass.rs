@@ -133,21 +133,21 @@ fn main() {
     let isotopes: Vec<(usize, usize, &str, f64)> = vec![
         // Period 1
         (1, 0, "H",    qou_named_inputs::AME2020_NUCLEAR_MASS_H1_MEV),
-        (2, 2, "He",   qou_named_inputs::AME2020_NUCLEAR_MASS_He4_MEV_3DP),
+        (2, 2, "He",   qou_named_inputs::AME2020_NUCLEAR_MASS_He4_MEV),
         // Period 2
         (3, 4, "Li",   qou_named_inputs::AME2020_NUCLEAR_MASS_Li7_MEV),
-        (4, 5, "Be",   qou_named_inputs::AME2020_NUCLEAR_MASS_Be9_MEV_3DP_ALT2),
-        (5, 6, "B",   qou_named_inputs::AME2020_NUCLEAR_MASS_B11_MEV_3DP_ALT2),
-        (6, 6, "C",   qou_named_inputs::AME2020_NUCLEAR_MASS_C12_MEV_3DP_ALT2),
-        (7, 7, "N",   qou_named_inputs::AME2020_NUCLEAR_MASS_N14_MEV_3DP_ALT2),
-        (8, 8, "O",   qou_named_inputs::AME2020_NUCLEAR_MASS_O16_MEV_3DP_ALT2),
-        (9, 10,"F",   qou_named_inputs::AME2020_NUCLEAR_MASS_F19_MEV_3DP_ALT2),
-        (10,10,"Ne",  qou_named_inputs::AME2020_NUCLEAR_MASS_Ne20_MEV_3DP_ALT2),
+        (4, 5, "Be",   qou_named_inputs::AME2020_NUCLEAR_MASS_Be9_MEV),
+        (5, 6, "B",   qou_named_inputs::AME2020_NUCLEAR_MASS_B11_MEV),
+        (6, 6, "C",   qou_named_inputs::AME2020_NUCLEAR_MASS_C12_MEV),
+        (7, 7, "N",   qou_named_inputs::AME2020_NUCLEAR_MASS_N14_MEV),
+        (8, 8, "O",   qou_named_inputs::AME2020_NUCLEAR_MASS_O16_MEV),
+        (9, 10,"F",   qou_named_inputs::AME2020_NUCLEAR_MASS_F19_MEV),
+        (10,10,"Ne",  qou_named_inputs::AME2020_NUCLEAR_MASS_Ne20_MEV),
         // Period 3
-        (11,12,"Na",  qou_named_inputs::AME2020_NUCLEAR_MASS_Na23_MEV_3DP_ALT2),
-        (12,12,"Mg",  qou_named_inputs::AME2020_NUCLEAR_MASS_Mg24_MEV_3DP),
-        (13,14,"Al",  qou_named_inputs::AME2020_NUCLEAR_MASS_Al27_MEV_3DP),
-        (14,14,"Si",  qou_named_inputs::AME2020_NUCLEAR_MASS_Si28_MEV_3DP),
+        (11,12,"Na",  qou_named_inputs::AME2020_NUCLEAR_MASS_Na23_MEV),
+        (12,12,"Mg",  qou_named_inputs::AME2020_NUCLEAR_MASS_Mg24_MEV),
+        (13,14,"Al",  qou_named_inputs::AME2020_NUCLEAR_MASS_Al27_MEV),
+        (14,14,"Si",  qou_named_inputs::AME2020_NUCLEAR_MASS_Si28_MEV),
         (15,16,"P",   qou_named_inputs::AME2020_NUCLEAR_MASS_P31_MEV),
         (16,16,"S",   qou_named_inputs::AME2020_NUCLEAR_MASS_S32_MEV),
         (17,18,"Cl",  qou_named_inputs::AME2020_NUCLEAR_MASS_Cl35_MEV),
@@ -161,7 +161,7 @@ fn main() {
         (23,28,"V",   47449.459),   // ⁵¹V
         (24,28,"Cr",  48441.703),   // ⁵²Cr
         (25,30,"Mn",  51147.752),   // ⁵⁵Mn
-        (26,30,"Fe",  qou_named_inputs::AME2020_NUCLEAR_MASS_Fe56_MEV_3DP),   // ⁵⁶Fe
+        (26,30,"Fe",  qou_named_inputs::AME2020_NUCLEAR_MASS_Fe56_MEV),   // ⁵⁶Fe
         (27,32,"Co",  54858.006),   // ⁵⁹Co
         (28,30,"Ni",  53950.826),   // ⁵⁸Ni
         (29,34,"Cu",  58604.360),   // ⁶³Cu

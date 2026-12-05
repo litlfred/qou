@@ -38,8 +38,8 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 
 # AME2020 totals (MeV) — comparison target only.
 AME = {"D": (1, 1, float(AME_B_DEUTERON_MEV_VALIDATION)), "T": (1, 2, float(AME_B_TRITIUM_MEV_VALIDATION)), "3He": (2, 1, float(AME_B_HE3_MEV_VALIDATION)),
-       "4He": (2, 2, AME_B_HE4_MEV_VALIDATION), "6Li": (3, 3, _NI.AME2020_B_Li6_MEV_6DP),
-       "12C": (6, 6, _NI.AME2020_B_C12_MEV_6DP), "16O": (8, 8, _NI.AME2020_B_O16_MEV_3DP), "56Fe": (26, 30, _NI.AME2020_B_Fe56_MEV)}
+       "4He": (2, 2, AME_B_HE4_MEV_VALIDATION), "6Li": (3, 3, _NI.AME2020_B_Li6_MEV),
+       "12C": (6, 6, _NI.AME2020_B_C12_MEV), "16O": (8, 8, _NI.AME2020_B_O16_MEV), "56Fe": (26, 30, _NI.AME2020_B_Fe56_MEV)}
 
 # canonical flat sgn(w₀)·dim net/target (classic q-dim), read from the
 # 2026-06-28 cancellation/A-scaling witness (D/T/³He/⁴He only).

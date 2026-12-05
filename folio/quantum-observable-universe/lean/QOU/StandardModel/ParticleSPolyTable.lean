@@ -137,15 +137,15 @@ theorem s_electron_electron_overlap_19 :
       0 := by
   gs_reduce
 
-/-- `S(e⁻, e⁺)`, overlap at `ab·a·ba`. -/
-theorem s_electron_positron_overlap_20 :
-    (1) • (electron h * (b h * a h)) - (1) • ((a h * b h) * positron h) =
+/-- `S(e⁻, e⁻ᵀ)`, overlap at `ab·a·ba`. -/
+theorem s_electron_electronTR_overlap_20 :
+    (1) • (electron h * (b h * a h)) - (1) • ((a h * b h) * electronTimeReversed h) =
       (h) • (1) + (h) • (a h * b h) + (h) • (b h * a h) + (h ^ 2) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(e⁻, e⁺)`, inclusion at `[aba]`. -/
-theorem s_electron_positron_inclusion_21 :
-    (1) • (electron h) - (1) • (positron h) =
+/-- `S(e⁻, e⁻ᵀ)`, inclusion at `[aba]`. -/
+theorem s_electron_electronTR_inclusion_21 :
+    (1) • (electron h) - (1) • (electronTimeReversed h) =
       (h ^ 3 + h) • (1) + (-h ^ 2) • (a h) + (-h ^ 2) • (b h) + (h) • (a h * b h) + (h) • (b h * a h) := by
   gs_reduce
 
@@ -221,117 +221,117 @@ theorem s_electron_trefoil_inclusion_33 :
       (-h) • (a h * b h) := by
   gs_reduce
 
-/-- `S(e⁺, V)`, overlap at `ab·a·b`. -/
-theorem s_positron_V_overlap_34 :
-    (1) • (positron h * (b h)) - (1) • ((a h * b h) * vtx h) =
+/-- `S(e⁻ᵀ, V)`, overlap at `ab·a·b`. -/
+theorem s_electronTR_V_overlap_34 :
+    (1) • (electronTimeReversed h * (b h)) - (1) • ((a h * b h) * vtx h) =
       (h ^ 2) • (1) + (-h) • (a h) + (-h) • (b h) := by
   gs_reduce
 
-/-- `S(e⁺, V)`, inclusion at `[ab]a`. -/
-theorem s_positron_V_inclusion_35 :
-    (1) • (positron h) - (1) • (vtx h * (a h)) =
+/-- `S(e⁻ᵀ, V)`, inclusion at `[ab]a`. -/
+theorem s_electronTR_V_inclusion_35 :
+    (1) • (electronTimeReversed h) - (1) • (vtx h * (a h)) =
       (-h ^ 3) • (1) + (2*h ^ 2) • (a h) + (h ^ 2) • (b h) + (-h) • (a h * b h) + (-h) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, γ(φ))`, overlap at `ab·a·b`. -/
-theorem s_positron_photon_overlap_36 :
-    (p01) • (positron h * (b h)) - (1) • ((a h * b h) * photon h p0 p1 p01) =
+/-- `S(e⁻ᵀ, γ(φ))`, overlap at `ab·a·b`. -/
+theorem s_electronTR_photon_overlap_36 :
+    (p01) • (electronTimeReversed h * (b h)) - (1) • ((a h * b h) * photon h p0 p1 p01) =
       (h ^ 2*p01) • (1) + (-h*p01 - p1) • (a h) + (-h*p01) • (b h) + (-h*p1 - 1) • (a h * b h) + (-p0) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, γ(φ))`, inclusion at `[ab]a`. -/
-theorem s_positron_photon_inclusion_37 :
-    (p01) • (positron h) - (1) • (photon h p0 p1 p01 * (a h)) =
+/-- `S(e⁻ᵀ, γ(φ))`, inclusion at `[ab]a`. -/
+theorem s_electronTR_photon_inclusion_37 :
+    (p01) • (electronTimeReversed h) - (1) • (photon h p0 p1 p01 * (a h)) =
       (-h ^ 3*p01 - p0) • (1) + (2*h ^ 2*p01 - h*p0 - 1) • (a h) + (h ^ 2*p01) • (b h) + (-h*p01) • (a h * b h) + (-h*p01 - p1) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, e⁻)`, overlap at `ab·a·ba`. -/
-theorem s_positron_electron_overlap_38 :
-    (1) • (positron h * (b h * a h)) - (1) • ((a h * b h) * electron h) =
+/-- `S(e⁻ᵀ, e⁻)`, overlap at `ab·a·ba`. -/
+theorem s_electronTR_electron_overlap_38 :
+    (1) • (electronTimeReversed h * (b h * a h)) - (1) • ((a h * b h) * electron h) =
       (-h) • (1) + (-h) • (a h * b h) + (-h) • (b h * a h) + (-h ^ 2) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, e⁻)`, inclusion at `[aba]`. -/
-theorem s_positron_electron_inclusion_39 :
-    (1) • (positron h) - (1) • (electron h) =
+/-- `S(e⁻ᵀ, e⁻)`, inclusion at `[aba]`. -/
+theorem s_electronTR_electron_inclusion_39 :
+    (1) • (electronTimeReversed h) - (1) • (electron h) =
       (-h ^ 3 - h) • (1) + (h ^ 2) • (a h) + (h ^ 2) • (b h) + (-h) • (a h * b h) + (-h) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, e⁺)`, overlap at `ab·a·ba`. -/
-theorem s_positron_positron_overlap_40 :
-    (1) • (positron h * (b h * a h)) - (1) • ((a h * b h) * positron h) =
+/-- `S(e⁻ᵀ, e⁻ᵀ)`, overlap at `ab·a·ba`. -/
+theorem s_electronTR_electronTR_overlap_40 :
+    (1) • (electronTimeReversed h * (b h * a h)) - (1) • ((a h * b h) * electronTimeReversed h) =
       0 := by
   gs_reduce
 
-/-- `S(e⁺, μ)`, overlap at `ab·a·b`. -/
-theorem s_positron_muon_overlap_41 :
-    (h ^ 3 + 2*h) • (positron h * (b h)) - (1) • ((a h * b h) * muon h) =
+/-- `S(e⁻ᵀ, μ)`, overlap at `ab·a·b`. -/
+theorem s_electronTR_muon_overlap_41 :
+    (h ^ 3 + 2*h) • (electronTimeReversed h * (b h)) - (1) • ((a h * b h) * muon h) =
       (h ^ 5 + 2*h ^ 3) • (1) + (-h ^ 4 - 3*h ^ 2 - 1) • (a h) + (-h ^ 4 - 2*h ^ 2) • (b h) := by
   gs_reduce
 
-/-- `S(e⁺, μ)`, inclusion at `[ab]a`. -/
-theorem s_positron_muon_inclusion_42 :
-    (h ^ 3 + 2*h) • (positron h) - (1) • (muon h * (a h)) =
+/-- `S(e⁻ᵀ, μ)`, inclusion at `[ab]a`. -/
+theorem s_electronTR_muon_inclusion_42 :
+    (h ^ 3 + 2*h) • (electronTimeReversed h) - (1) • (muon h * (a h)) =
       (-h ^ 6 - 2*h ^ 4) • (1) + (2*h ^ 5 + 5*h ^ 3 + h) • (a h) + (h ^ 5 + 2*h ^ 3) • (b h) + (-h ^ 4 - 2*h ^ 2) • (a h * b h) + (-h ^ 4 - 3*h ^ 2 - 1) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, τ)`, overlap at `ab·a·b`. -/
-theorem s_positron_tau_overlap_43 :
-    (h ^ 5 + 4*h ^ 3 + 3*h) • (positron h * (b h)) - (1) • ((a h * b h) * tau h) =
+/-- `S(e⁻ᵀ, τ)`, overlap at `ab·a·b`. -/
+theorem s_electronTR_tau_overlap_43 :
+    (h ^ 5 + 4*h ^ 3 + 3*h) • (electronTimeReversed h * (b h)) - (1) • ((a h * b h) * tau h) =
       (h ^ 7 + 4*h ^ 5 + 3*h ^ 3) • (1) + (-h ^ 6 - 5*h ^ 4 - 6*h ^ 2 - 1) • (a h) + (-h ^ 6 - 4*h ^ 4 - 3*h ^ 2) • (b h) := by
   gs_reduce
 
-/-- `S(e⁺, τ)`, inclusion at `[ab]a`. -/
-theorem s_positron_tau_inclusion_44 :
-    (h ^ 5 + 4*h ^ 3 + 3*h) • (positron h) - (1) • (tau h * (a h)) =
+/-- `S(e⁻ᵀ, τ)`, inclusion at `[ab]a`. -/
+theorem s_electronTR_tau_inclusion_44 :
+    (h ^ 5 + 4*h ^ 3 + 3*h) • (electronTimeReversed h) - (1) • (tau h * (a h)) =
       (-h ^ 8 - 4*h ^ 6 - 3*h ^ 4) • (1) + (2*h ^ 7 + 9*h ^ 5 + 9*h ^ 3 + h) • (a h) + (h ^ 7 + 4*h ^ 5 + 3*h ^ 3) • (b h) + (-h ^ 6 - 4*h ^ 4 - 3*h ^ 2) • (a h * b h) + (-h ^ 6 - 5*h ^ 4 - 6*h ^ 2 - 1) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, β_Bor)`, inclusion at `a[ba]`. -/
-theorem s_positron_borromean_inclusion_45 :
-    (-h ^ 2) • (positron h) - (1) • ((a h) * borromean h) =
+/-- `S(e⁻ᵀ, β_Bor)`, inclusion at `a[ba]`. -/
+theorem s_electronTR_borromean_inclusion_45 :
+    (-h ^ 2) • (electronTimeReversed h) - (1) • ((a h) * borromean h) =
       (2*h ^ 5 + 2*h ^ 3) • (1) + (h ^ 6 + h ^ 4 - 1) • (a h) + (-2*h ^ 4 - h ^ 2) • (b h) + (-h ^ 5 - h ^ 3) • (a h * b h) + (h ^ 3) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, 4₁)`, inclusion at `a[ba]`. -/
-theorem s_positron_figEight_inclusion_46 :
-    (1) • (positron h) - (1) • ((a h) * figEight h) =
+/-- `S(e⁻ᵀ, 4₁)`, inclusion at `a[ba]`. -/
+theorem s_electronTR_figEight_inclusion_46 :
+    (1) • (electronTimeReversed h) - (1) • ((a h) * figEight h) =
       (-2*h ^ 3 - h) • (1) + (-h ^ 4) • (a h) + (2*h ^ 2) • (b h) + (h ^ 3) • (a h * b h) + (-h) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, L₊)`, overlap at `ab·a·b`. -/
-theorem s_positron_lplus_overlap_47 :
-    (1) • (positron h * (b h)) - (1) • ((a h * b h) * lplus h) =
+/-- `S(e⁻ᵀ, L₊)`, overlap at `ab·a·b`. -/
+theorem s_electronTR_lplus_overlap_47 :
+    (1) • (electronTimeReversed h * (b h)) - (1) • ((a h * b h) * lplus h) =
       (h ^ 2) • (1) + (-h) • (a h) + (-h) • (b h) + (-h) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, L₊)`, inclusion at `[ab]a`. -/
-theorem s_positron_lplus_inclusion_48 :
-    (1) • (positron h) - (1) • (lplus h * (a h)) =
+/-- `S(e⁻ᵀ, L₊)`, inclusion at `[ab]a`. -/
+theorem s_electronTR_lplus_inclusion_48 :
+    (1) • (electronTimeReversed h) - (1) • (lplus h * (a h)) =
       (-h ^ 3 - h) • (1) + (h ^ 2) • (a h) + (h ^ 2) • (b h) + (-h) • (a h * b h) + (-h) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, M)`, overlap at `ab·a·ba`. -/
-theorem s_positron_mword_overlap_49 :
-    (h ^ 3 + h) • (positron h * (b h * a h)) - (1) • ((a h * b h) * mword h) =
+/-- `S(e⁻ᵀ, M)`, overlap at `ab·a·ba`. -/
+theorem s_electronTR_mword_overlap_49 :
+    (h ^ 3 + h) • (electronTimeReversed h * (b h * a h)) - (1) • ((a h * b h) * mword h) =
       (-h ^ 4 - 2*h ^ 2) • (1) + (-h ^ 3 - h) • (a h) + (-h ^ 4 - 2*h ^ 2) • (a h * b h) + (-h ^ 4 - 2*h ^ 2 - 1) • (b h * a h) + (-h ^ 5 - 3*h ^ 3 - h) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, M)`, inclusion at `[aba]`. -/
-theorem s_positron_mword_inclusion_50 :
-    (h ^ 3 + h) • (positron h) - (1) • (mword h) =
+/-- `S(e⁻ᵀ, M)`, inclusion at `[aba]`. -/
+theorem s_electronTR_mword_inclusion_50 :
+    (h ^ 3 + h) • (electronTimeReversed h) - (1) • (mword h) =
       (-h ^ 6 - 2*h ^ 4 - h ^ 2) • (1) + (h ^ 5 + h ^ 3) • (a h) + (h ^ 5 + h ^ 3 - h) • (b h) + (-h ^ 4 - 2*h ^ 2 - 1) • (a h * b h) + (-h ^ 4 - 2*h ^ 2) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, T₃)`, inclusion at `[a]ba`. -/
-theorem s_positron_trefoil_inclusion_51 :
-    (h ^ 2 + 1) • (positron h) - (1) • (trefoil h * (b h * a h)) =
+/-- `S(e⁻ᵀ, T₃)`, inclusion at `[a]ba`. -/
+theorem s_electronTR_trefoil_inclusion_51 :
+    (h ^ 2 + 1) • (electronTimeReversed h) - (1) • (trefoil h * (b h * a h)) =
       (-h ^ 5 - 2*h ^ 3 - h) • (1) + (h ^ 4 + h ^ 2) • (a h) + (h ^ 4 + h ^ 2) • (b h) + (-h ^ 3 - h) • (a h * b h) + (-h ^ 3 - 2*h) • (b h * a h) := by
   gs_reduce
 
-/-- `S(e⁺, T₃)`, inclusion at `ab[a]`. -/
-theorem s_positron_trefoil_inclusion_52 :
-    (h ^ 2 + 1) • (positron h) - (1) • ((a h * b h) * trefoil h) =
+/-- `S(e⁻ᵀ, T₃)`, inclusion at `ab[a]`. -/
+theorem s_electronTR_trefoil_inclusion_52 :
+    (h ^ 2 + 1) • (electronTimeReversed h) - (1) • ((a h * b h) * trefoil h) =
       (-h ^ 5 - 2*h ^ 3 - h) • (1) + (h ^ 4 + h ^ 2) • (a h) + (h ^ 4 + h ^ 2) • (b h) + (-h ^ 3 - 2*h) • (a h * b h) + (-h ^ 3 - h) • (b h * a h) := by
   gs_reduce
 
@@ -437,9 +437,9 @@ theorem s_borromean_electron_overlap_69 :
       (h ^ 4 + h ^ 2) • (1) + (h ^ 5 + 2*h ^ 3) • (a h) + (1) • (b h * a h) := by
   gs_reduce
 
-/-- `S(β_Bor, e⁺)`, overlap at `b·a·ba`. -/
-theorem s_borromean_positron_overlap_70 :
-    (1) • (borromean h * (b h * a h)) - (-h ^ 2) • ((b h) * positron h) =
+/-- `S(β_Bor, e⁻ᵀ)`, overlap at `b·a·ba`. -/
+theorem s_borromean_electronTR_overlap_70 :
+    (1) • (borromean h * (b h * a h)) - (-h ^ 2) • ((b h) * electronTimeReversed h) =
       (2*h ^ 4 + h ^ 2) • (1) + (h ^ 5 + h ^ 3) • (a h) + (-h ^ 3) • (b h) + (1) • (b h * a h) + (-h ^ 3) • (a h * b h * a h) := by
   gs_reduce
 
@@ -497,9 +497,9 @@ theorem s_figEight_electron_overlap_79 :
       (-h ^ 2) • (1) + (-h ^ 3 - h) • (a h) := by
   gs_reduce
 
-/-- `S(4₁, e⁺)`, overlap at `b·a·ba`. -/
-theorem s_figEight_positron_overlap_80 :
-    (1) • (figEight h * (b h * a h)) - (1) • ((b h) * positron h) =
+/-- `S(4₁, e⁻ᵀ)`, overlap at `b·a·ba`. -/
+theorem s_figEight_electronTR_overlap_80 :
+    (1) • (figEight h * (b h * a h)) - (1) • ((b h) * electronTimeReversed h) =
       (-2*h ^ 2) • (1) + (-h ^ 3) • (a h) + (h) • (b h) + (h) • (a h * b h * a h) := by
   gs_reduce
 
@@ -617,15 +617,15 @@ theorem s_mword_electron_inclusion_99 :
       (h) • (b h) + (h ^ 2 + 1) • (a h * b h) + (h ^ 2) • (b h * a h) := by
   gs_reduce
 
-/-- `S(M, e⁺)`, overlap at `ab·a·ba`. -/
-theorem s_mword_positron_overlap_100 :
-    (1) • (mword h * (b h * a h)) - (h ^ 3 + h) • ((a h * b h) * positron h) =
+/-- `S(M, e⁻ᵀ)`, overlap at `ab·a·ba`. -/
+theorem s_mword_electronTR_overlap_100 :
+    (1) • (mword h * (b h * a h)) - (h ^ 3 + h) • ((a h * b h) * electronTimeReversed h) =
       (h ^ 4 + 2*h ^ 2 + 1) • (1) + (h ^ 3 + 2*h) • (a h) + (h ^ 4 + 2*h ^ 2) • (a h * b h) + (h ^ 4 + 2*h ^ 2) • (b h * a h) + (h ^ 5 + 3*h ^ 3 + h) • (a h * b h * a h) := by
   gs_reduce
 
-/-- `S(M, e⁺)`, inclusion at `[aba]`. -/
-theorem s_mword_positron_inclusion_101 :
-    (1) • (mword h) - (h ^ 3 + h) • (positron h) =
+/-- `S(M, e⁻ᵀ)`, inclusion at `[aba]`. -/
+theorem s_mword_electronTR_inclusion_101 :
+    (1) • (mword h) - (h ^ 3 + h) • (electronTimeReversed h) =
       (h ^ 6 + 2*h ^ 4 + h ^ 2) • (1) + (-h ^ 5 - h ^ 3) • (a h) + (-h ^ 5 - h ^ 3 + h) • (b h) + (h ^ 4 + 2*h ^ 2 + 1) • (a h * b h) + (h ^ 4 + 2*h ^ 2) • (b h * a h) := by
   gs_reduce
 

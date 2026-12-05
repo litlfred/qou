@@ -14,7 +14,7 @@ c2 = -1
 ladder_factor = (1 + c2 * u_lad**2)
 
 base_Q = float(dm.q_beta_predicted_mev())
-codata_Q = _NI.Q_BETA_MEV_AME_7DP  # Approximate CODATA
+codata_Q = _NI.Q_BETA_MEV_AME  # Approximate CODATA
 
 new_Q = float(base_Q * ladder_factor)
 

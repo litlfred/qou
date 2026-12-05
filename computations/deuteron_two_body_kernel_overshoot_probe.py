@@ -177,7 +177,7 @@ def locate_the_miss(me, q):
     rows = []
 
     # (1) the colour weight t — the only interface degree of freedom
-    t_star = mp.findroot(lambda x: B_sym_2H(me, q, x) - B_AME_2H, mp.mpf("0.27"))
+    t_star = mp.findroot(lambda x: B_sym_2H(me, q, x) - B_AME_2H, mp.mpf("0.27"))  # measured-inverse: target is the AME binding
     delta_over_4 = flavor_split_leading(q) / 4
     rows.append({
         "ingredient": "colour weight t",
@@ -235,7 +235,7 @@ def locate_the_miss(me, q):
 
     # (5) the substrate modulus q itself, if the pin were abandoned
     try:
-        q_star = mp.findroot(lambda x: B_sym_2H(me, x, t_derived(x)) - B_AME_2H,
+        q_star = mp.findroot(lambda x: B_sym_2H(me, x, t_derived(x)) - B_AME_2H,  # measured-inverse: target is the AME binding
                              q * mp.mpf("0.9"))
         rows.append({
             "ingredient": "substrate modulus q_0 (pin abandoned)",
