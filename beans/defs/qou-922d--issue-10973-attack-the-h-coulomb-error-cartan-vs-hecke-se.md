@@ -8,7 +8,7 @@ tags:
     - github-issue
     - issue-mirror-2026-12-04
 created_at: 2026-12-04T15:51:31Z
-updated_at: 2026-12-04T15:51:31Z
+updated_at: 2026-12-05T09:00:00Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,5 @@ completed and close the issue. Otherwise record what is still open here.
 5. Try to derive c, or show it 
 
 [... truncated; see the issue]
+
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open: the attack itself is open PR #10975 (Cartan vs Hecke, graph circuit, cell radius c). The merged PRs are context only (#10965 charge symmetry, #10967 chiral holonomy negative).
