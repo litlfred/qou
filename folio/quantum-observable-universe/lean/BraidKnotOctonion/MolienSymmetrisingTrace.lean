@@ -59,7 +59,7 @@ LaTeX label: `thm:molien-symmetrising-trace`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib
+open YoungDiagram Finset Polynomial QOU.QBeta.WenzlWeight QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio
 
 section Generic
 

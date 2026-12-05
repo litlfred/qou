@@ -35,7 +35,11 @@ namespace QOU.Observations.ConnectorStokesJacobian
 
 /-- Algebraic backward `q`-step `ℏ_q = 1 − q⁻¹` over a commutative ring (`q⁻¹ = Ring.inverse q`). -/
 noncomputable def hbarQAlg {K : Type*} [CommRing K] (q : K) : K :=
-  QOU.Core.QStep.stepBwd (Ring.inverse q)
+  QStep.stepBwd (Ring.inverse q)
+
+/-- Over a field, `ℏ_q = 1 − 1/q`. -/
+theorem hbarQAlg_eq_one_sub_div {K : Type*} [Field K] (q : K) : hbarQAlg q = 1 - 1 / q := by
+  simp [hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv']
 
 /-- `Ring.inverse a = b` once `a * b = 1`. -/
 private lemma inv_eq {R : Type*} [CommRing R] {a b : R} (h : a * b = 1) : Ring.inverse a = b :=

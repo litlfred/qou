@@ -20,50 +20,50 @@ real part, `Re Li₂(x)`, not at the `tsum`; that needs the complex dilogarithm
 is used.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
+
+Archimedean step: T2 `not_archimedeanLimit_of_lt_neg_one`
 -/
 
 namespace QOU.Archimedean
 
-open QOU.QPochhammer
-
-/-- For `|x| > 1` the dilogarithm series is not summable, so `LiTwo x = 0`. -/
-theorem LiTwo_eq_zero_of_one_lt_abs {x : ℝ} (hx : 1 < |x|) : LiTwo x = 0 := by
-  unfold LiTwo
-  apply tsum_eq_zero_of_not_summable
-  intro hs
-  have ht := hs.tendsto_atTop_zero
-  -- `(k+1)² / |x|^(k+1) → 0`, so eventually `|x|^(k+1) > (k+1)²`.
-  have hlim : Filter.Tendsto (fun k : ℕ => ((k : ℝ) ^ 2) / |x| ^ k)
-      Filter.atTop (nhds 0) :=
-    tendsto_pow_const_div_const_pow_of_one_lt 2 hx
-  have hlim' : Filter.Tendsto (fun k : ℕ => (((k + 1 : ℕ) : ℝ) ^ 2) / |x| ^ (k + 1))
-      Filter.atTop (nhds 0) := hlim.comp (Filter.tendsto_add_atTop_nat 1)
-  have e1 := (hlim'.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1)))
-  have e2 := (ht.norm.eventually (gt_mem_nhds (by rw [norm_zero]; norm_num : ‖(0 : ℝ)‖ < 1)))
-  obtain ⟨k, hk1, hk2⟩ := (e1.and e2).exists
-  have hxk : 0 < |x| ^ (k + 1) := pow_pos (lt_trans one_pos hx) _
-  have hk0 : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
-  push_cast at hk1
-  rw [div_lt_one hxk] at hk1
-  rw [norm_div, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hk0,
-    div_lt_one hk0] at hk2
-  linarith
-
-/-- For `x < 0` (all factors `> 1`), `log Φ_n = -Σ log(1 - x qᵏ)`. -/
-theorem log_partialProduct_eq_neg_sum_of_neg {q x : ℝ} (hx : x < 0) (hq0 : 0 < q)
-    (n : ℕ) :
-    Real.log (partialProductLocal q x n)
-      = -∑ k ∈ Finset.range n, Real.log (1 - x * q ^ k) := by
-  have hfac : ∀ k ∈ Finset.range n, (1 - x * q ^ k) ≠ 0 := by
-    intro k _
-    have : x * q ^ k < 0 := mul_neg_of_neg_of_pos hx (pow_pos hq0 k)
-    exact ne_of_gt (by linarith)
-  unfold partialProductLocal
-  rw [Real.log_inv, denomPolyLocal_eq_prod, Real.log_prod _ _ hfac]
+open _root_.QPochhammer
 
 /-- **`ArchimedeanLimit x` is false for every `x < -1`.** -/
 theorem not_archimedeanLimit_of_lt_neg_one {x : ℝ} (hx : x < -1) :
     ¬ ArchimedeanLimit x := by
+  /- For `x < 0` (all factors `> 1`), `log Φ_n = -Σ log(1 - x qᵏ)`. -/
+  have log_partialProduct_eq_neg_sum_of_neg {q x : ℝ} (hx : x < 0) (hq0 : 0 < q)
+      (n : ℕ) :
+      Real.log (partialProductLocal q x n)
+        = -∑ k ∈ Finset.range n, Real.log (1 - x * q ^ k) := by
+    have hfac : ∀ k ∈ Finset.range n, (1 - x * q ^ k) ≠ 0 := by
+      intro k _
+      have : x * q ^ k < 0 := mul_neg_of_neg_of_pos hx (pow_pos hq0 k)
+      exact ne_of_gt (by linarith)
+    unfold partialProductLocal
+    rw [Real.log_inv, denomPolyLocal_eq_prod, Real.log_prod _ _ hfac]
+  /- For `|x| > 1` the dilogarithm series is not summable, so `LiTwo x = 0`. -/
+  have LiTwo_eq_zero_of_one_lt_abs {x : ℝ} (hx : 1 < |x|) : LiTwo x = 0 := by
+    unfold LiTwo
+    apply tsum_eq_zero_of_not_summable
+    intro hs
+    have ht := hs.tendsto_atTop_zero
+    -- `(k+1)² / |x|^(k+1) → 0`, so eventually `|x|^(k+1) > (k+1)²`.
+    have hlim : Filter.Tendsto (fun k : ℕ => ((k : ℝ) ^ 2) / |x| ^ k)
+        Filter.atTop (nhds 0) :=
+      tendsto_pow_const_div_const_pow_of_one_lt 2 hx
+    have hlim' : Filter.Tendsto (fun k : ℕ => (((k + 1 : ℕ) : ℝ) ^ 2) / |x| ^ (k + 1))
+        Filter.atTop (nhds 0) := hlim.comp (Filter.tendsto_add_atTop_nat 1)
+    have e1 := (hlim'.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1)))
+    have e2 := (ht.norm.eventually (gt_mem_nhds (by rw [norm_zero]; norm_num : ‖(0 : ℝ)‖ < 1)))
+    obtain ⟨k, hk1, hk2⟩ := (e1.and e2).exists
+    have hxk : 0 < |x| ^ (k + 1) := pow_pos (lt_trans one_pos hx) _
+    have hk0 : (0 : ℝ) < ((k : ℝ) + 1) ^ 2 := by positivity
+    push_cast at hk1
+    rw [div_lt_one hxk] at hk1
+    rw [norm_div, norm_pow, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hk0,
+      div_lt_one hk0] at hk2
+    linarith
   intro h
   have hL : LiTwo x = 0 :=
     LiTwo_eq_zero_of_one_lt_abs (by rw [abs_of_neg (by linarith)]; linarith)

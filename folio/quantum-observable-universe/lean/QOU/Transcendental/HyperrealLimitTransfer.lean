@@ -168,15 +168,14 @@ Two witnesses, so the claim is a theorem rather than a reading of the definition
 Conway gives `birthday 2 = 2` and `birthday ω = ω`; `flatBirthday` gives `1` for both,
 and `1 < ω`. -/
 
-/-- Conway: `birthday ω = ω`.  Here: `1`, and `1 ≠ ω`. -/
-theorem flatBirthday_omega : flatBirthday Hyperreal.omega = 1 := by
-  simp [flatBirthday, Hyperreal.omega_ne_zero]
-
 /-- **The two-valued model is not Conway's birthday**, stated as an inequality that
 does not depend on knowing `flatBirthday`'s definition: an element strictly above every
 natural number is assigned a birthday strictly below `ω`. -/
 theorem flatBirthday_omega_lt_omega0 :
     flatBirthday Hyperreal.omega < Ordinal.omega0 := by
+  /- Conway: `birthday ω = ω`.  Here: `1`, and `1 ≠ ω`. -/
+  have flatBirthday_omega : flatBirthday Hyperreal.omega = 1 := by
+    simp [flatBirthday, Hyperreal.omega_ne_zero]
   rw [flatBirthday_omega]
   exact Ordinal.one_lt_omega0
 

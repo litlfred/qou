@@ -28,14 +28,13 @@ theorem rpow_neg_half (q : ℝ) (hq : 0 < q) :
   rw [show ((-1 : ℝ) / 2) = -((1 : ℝ) / 2) by ring]
   rw [Real.rpow_neg (le_of_lt hq), rpow_half q (le_of_lt hq)]
 
-/-- `(sqrt q)^2 = q` for `q ≥ 0`. -/
-theorem sqrt_sq_eq (q : ℝ) (hq : 0 ≤ q) :
-    (Real.sqrt q) ^ 2 = q := by
-  rw [sq, Real.mul_self_sqrt hq]
-
 /-- `q^{5/2} = (sqrt q)^5` for `q ≥ 0`. -/
 theorem rpow_five_half (q : ℝ) (hq : 0 ≤ q) :
     q ^ ((5 : ℝ) / 2) = (Real.sqrt q) ^ 5 := by
+  /- `(sqrt q)^2 = q` for `q ≥ 0`. -/
+  have sqrt_sq_eq (q : ℝ) (hq : 0 ≤ q) :
+      (Real.sqrt q) ^ 2 = q := by
+    rw [sq, Real.mul_self_sqrt hq]
   have h_decomp : ((5 : ℝ) / 2) = 2 + (1 : ℝ) / 2 := by ring
   rw [h_decomp]
   rcases eq_or_lt_of_le hq with rfl | hq_pos

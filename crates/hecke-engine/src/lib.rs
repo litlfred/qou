@@ -45,6 +45,7 @@ pub mod cross_level_embedding;
 pub mod dense_la_mpfr;
 #[cfg(feature = "mpfr")]
 pub mod gap1b_hoefsmit_mpfr;
+pub mod kg;
 #[cfg(feature = "mpfr")]
 pub mod tl_cable;
 pub mod gb_nf_reducer;

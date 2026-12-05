@@ -46,6 +46,8 @@
 
   -- Ref: [thurston1978] Ch. 7 (Λ and the ideal-simplex volume)
   -- Ref: [milnor1982] https://doi.org/10.1090/S0273-0979-1982-14958-8
+
+Archimedean step: T1 `hasDerivAt_Lob` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 import Mathlib.Tactic

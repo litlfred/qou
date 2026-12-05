@@ -24,10 +24,6 @@ noncomputable def stokesJacobian (q : ℝ) : ℝ := q / (Real.log q) ^ 2
 /-- `ℏ_q = 1 − q⁻¹`. -/
 noncomputable def hbarQ (q : ℝ) : ℝ := hbarQAlg q
 
-/-- `ℏ_q = 1 − 1/q` on `ℝ`. -/
-theorem hbarQ_def (q : ℝ) : hbarQ q = 1 - 1 / q := by
-  simp [hbarQ, hbarQAlg, QOU.Core.QStep.stepBwd, Ring.inverse_eq_inv']
-
 /-! ## Item 1: the chain rule -/
 
 /-- **Chain rule.** For `q > 1`, `d/dℏ [−Vol / (−log(1 − ℏ))]` at `ℏ = 1 − 1/q`
@@ -36,7 +32,7 @@ theorem stokesJacobian_hasDerivAt (V q : ℝ) (hq : 1 < q) :
     HasDerivAt (fun h : ℝ => -V / (-Real.log (1 - h)))
       (V * stokesJacobian q) (hbarQ q) := by
   have hq0 : 0 < q := lt_trans one_pos hq
-  have h1 : 1 - hbarQ q = 1 / q := by rw [hbarQ_def]; ring
+  have h1 : 1 - hbarQ q = 1 / q := by rw [hbarQ, hbarQAlg_eq_one_sub_div]; ring
   have hne1 : 1 - hbarQ q ≠ 0 := by rw [h1]; positivity
   have hlog : Real.log (1 - hbarQ q) = -Real.log q := by
     rw [h1, one_div, Real.log_inv]
@@ -55,25 +51,21 @@ theorem stokesJacobian_hasDerivAt (V q : ℝ) (hq : 1 < q) :
 
 /-! ## Item 2: the `1/12` asymptotic (via `stokesJacobian_sub_hbar_bounds_alg`) -/
 
-private lemma remainder_nonneg {x : ℝ} (hx : 0 ≤ x) :
-    0 ≤ Real.exp x - 1 - taylor4 x := by
-  have h := Real.sum_le_exp_of_nonneg hx 5
-  simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
-  linarith
-
-private lemma remainder_le {x : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 1) :
-    Real.exp x - 1 - taylor4 x ≤ x ^ 5 / 100 := by
-  have h := Real.exp_bound' hx hx1 (n := 5) (by norm_num)
-  simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
-  nlinarith [pow_nonneg hx 5]
-
 /-- **Two-sided bound** (item 2). For `x > 0`, `eˣ/x² − 1/(1 − e⁻ˣ)² ≥ 1/12`;
 for `0 < x ≤ 1/2` also `≤ 1/12 + x/4`. -/
 theorem stokesJacobian_sub_hbar_bounds {x : ℝ} (hx : 0 < x) :
     1 / 12 ≤ Real.exp x / x ^ 2 - 1 / (1 - Real.exp (-x)) ^ 2 ∧
       (x ≤ 1 / 2 → Real.exp x / x ^ 2 - 1 / (1 - Real.exp (-x)) ^ 2 ≤ 1 / 12 + x / 4) := by
-  have h := stokesJacobian_sub_hbar_bounds_alg (E := Real.exp x) hx
-    (remainder_nonneg hx.le) (fun hx2 => remainder_le hx.le (by linarith))
+  have remainder_nonneg : 0 ≤ Real.exp x - 1 - taylor4 x := by
+    have h := Real.sum_le_exp_of_nonneg hx.le 5
+    simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
+    linarith
+  have remainder_le : x ≤ 1 / 2 → Real.exp x - 1 - taylor4 x ≤ x ^ 5 / 100 := by
+    intro hx2
+    have h := Real.exp_bound' hx.le (by linarith : x ≤ 1) (n := 5) (by norm_num)
+    simp [Finset.sum_range_succ, Nat.factorial, taylor4] at h ⊢
+    nlinarith [pow_nonneg hx.le 5]
+  have h := stokesJacobian_sub_hbar_bounds_alg (E := Real.exp x) hx remainder_nonneg remainder_le
   rwa [← Real.exp_neg] at h
 
 /-- **`x → 0⁺` limit** (item 2): `eˣ/x² − 1/(1 − e⁻ˣ)² → 1/12`. -/
@@ -92,14 +84,6 @@ theorem tendsto_exp_div_sq_sub_hbar :
   · filter_upwards [hev] with x hx
     exact (stokesJacobian_sub_hbar_bounds hx.1).2 hx.2.le
 
-private lemma stokesJacobian_sub_eq {q : ℝ} (hq : 0 < q) :
-    stokesJacobian q - 1 / hbarQ q ^ 2 =
-      Real.exp (Real.log q) / (Real.log q) ^ 2 -
-        1 / (1 - Real.exp (-Real.log q)) ^ 2 := by
-  unfold stokesJacobian
-  simp only [hbarQ_def]
-  rw [Real.exp_log hq, Real.exp_neg, Real.exp_log hq, one_div q]
-
 /-- **`q → 1⁺` limit** (item 2): `q/(ln q)² − 1/ℏ_q² → 1/12`. -/
 theorem tendsto_stokesJacobian_sub_hbar :
     Tendsto (fun q : ℝ => stokesJacobian q - 1 / hbarQ q ^ 2) (𝓝[>] 1) (𝓝 (1 / 12)) := by
@@ -115,7 +99,13 @@ theorem tendsto_stokesJacobian_sub_hbar :
   filter_upwards [self_mem_nhdsWithin] with q hq
   have hq0 : (0 : ℝ) < q := lt_trans one_pos hq
   simp only [Function.comp]
-  rw [stokesJacobian_sub_eq hq0]
+  have hsub : stokesJacobian q - 1 / hbarQ q ^ 2 =
+      Real.exp (Real.log q) / (Real.log q) ^ 2 -
+        1 / (1 - Real.exp (-Real.log q)) ^ 2 := by
+    unfold stokesJacobian
+    simp only [hbarQ, hbarQAlg_eq_one_sub_div]
+    rw [Real.exp_log hq0, Real.exp_neg, Real.exp_log hq0, one_div q]
+  rw [hsub]
 
 /-! ## Item 4: signs -/
 
@@ -127,7 +117,14 @@ theorem stokesJacobian_pos {q : ℝ} (hq : 1 < q) : 0 < stokesJacobian q := by
 /-- `F(q) − 1/ℏ_q² ≥ 1/12` for every `q > 1`. -/
 theorem stokesJacobian_sub_hbar_ge {q : ℝ} (hq : 1 < q) :
     1 / 12 ≤ stokesJacobian q - 1 / hbarQ q ^ 2 := by
-  rw [stokesJacobian_sub_eq (lt_trans one_pos hq)]
+  have hq0 : (0 : ℝ) < q := lt_trans one_pos hq
+  have hsub : stokesJacobian q - 1 / hbarQ q ^ 2 =
+      Real.exp (Real.log q) / (Real.log q) ^ 2 -
+        1 / (1 - Real.exp (-Real.log q)) ^ 2 := by
+    unfold stokesJacobian
+    simp only [hbarQ, hbarQAlg_eq_one_sub_div]
+    rw [Real.exp_log hq0, Real.exp_neg, Real.exp_log hq0, one_div q]
+  rw [hsub]
   exact (stokesJacobian_sub_hbar_bounds (Real.log_pos hq)).1
 
 /-- `F(q) > 1/ℏ_q²` for every `q > 1`. -/
@@ -175,7 +172,7 @@ theorem inv_hbarQ_sq_eq_stokesJacobian_mul_Ahat_sq {q : ℝ} (hq : 1 < q) :
   have hl : Real.log q ≠ 0 := (Real.log_pos hq).ne'
   have h := inv_one_sub_exp_neg_sq_eq hl
   rw [Real.exp_neg, Real.exp_log hq0] at h
-  simp only [hbarQ_def]
+  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
   unfold stokesJacobian
   rw [one_div q, h]
 
@@ -187,7 +184,7 @@ theorem hasSum_inv_pow_inv_hbarQ {q : ℝ} (hq : 1 < q) :
   have h0 : 0 ≤ q⁻¹ := inv_nonneg.2 (by linarith)
   have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   have h := hasSum_geometric_of_lt_one h0 h1
-  simp only [hbarQ_def]
+  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
   rw [one_div]
   exact h
 
@@ -206,7 +203,7 @@ theorem hasSum_succ_mul_inv_pow_inv_hbarQ_sq {q : ℝ} (hq : 1 < q) :
     funext n; ring
   rw [hf]
   convert hsum using 1
-  simp only [hbarQ_def]
+  simp only [hbarQ, hbarQAlg_eq_one_sub_div]
   rw [one_div]
   field_simp
   ring

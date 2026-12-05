@@ -13,7 +13,7 @@ closure permutation `QOU.Knot.BraidClosure.closurePerm`. No measured value enter
 | term | word | closure | source of the word |
 |---|---|---|---|
 | antiparticle | same word, dual strand weights | same closure | `def:antiparticle`, owner 2026-12-05 (Route A) |
-| time reversal | reverse every crossing | same components | named choice N29 |
+| crossing reversal | reverse every crossing | same components | named choice N29; equals time reversal (braid inversion) on traces and on palindromic words, owner 2026-12-05 |
 | muon | `σ₀⁴σ₁⁻¹ ∈ B₃` | `T(2,4)`, lk 2 | owner 2026-11-28 (least-crossing ladder) |
 | tau lepton | `σ₀⁶σ₁⁻¹ ∈ B₃` | `T(2,6)`, lk 3 | owner 2026-11-29 (the `T(2,6)` class) |
 | lepton | `e, μ, τ` or the neutrino | | the ladder plus the unknot |
@@ -35,49 +35,52 @@ namespace QOU.StandardModel.Particles
 
 open QOU.BraidKnot QOU.Knot.BraidClosure
 
-/-! ## Time reversal -/
+/-! ## Crossing reversal -/
 
-/-- **Time reversal.** Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
+/-- **Crossing reversal** (the mirror). Reverse every crossing and keep the letters in order: `σᵢ ↦ σᵢ⁻¹`,
 `σᵢ⁻¹ ↦ σᵢ`. The positive crossing is the forward direction of time (named choice N29), so this
-sends a word to its time-reversed mirror. It is *not* the antiparticle map (owner card
+sends a word to its mirror. Time reversal `T` is braid inversion `β ↦ β⁻¹` (owner card 2026-12-05, option A); crossing reversal equals it on every Markov trace and on palindromic words such as the electron and the pion (`QOU.BraidsAndKnots.TwoTimeReversals`). Until the same day this map was called `timeReversal`. It is *not* the antiparticle map (owner card
 2026-12-05, Route A: "weights flip"); see `antiparticle` below. Until 2026-12-05 this map was
 called `antiparticle`. -/
-def timeReversal {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
+def crossingReversal {n : ℕ} (w : BraidWord n) : BraidWord n := w.map flipSign
 
-@[simp] theorem timeReversal_nil {n : ℕ} : timeReversal ([] : BraidWord n) = [] := rfl
+@[deprecated crossingReversal (since := "2026-12-05")]
+alias timeReversal := crossingReversal
 
-@[simp] theorem timeReversal_cons {n : ℕ} (c : BraidCrossing n) (w : BraidWord n) :
-    timeReversal (c :: w) = flipSign c :: timeReversal w := rfl
+@[simp] theorem crossingReversal_nil {n : ℕ} : crossingReversal ([] : BraidWord n) = [] := rfl
 
-/-- Time reversal is an involution. -/
-theorem timeReversal_timeReversal {n : ℕ} (w : BraidWord n) :
-    timeReversal (timeReversal w) = w := by
+@[simp] theorem crossingReversal_cons {n : ℕ} (c : BraidCrossing n) (w : BraidWord n) :
+    crossingReversal (c :: w) = flipSign c :: crossingReversal w := rfl
+
+/-- Crossing reversal is an involution. -/
+theorem crossingReversal_crossingReversal {n : ℕ} (w : BraidWord n) :
+    crossingReversal (crossingReversal w) = w := by
   induction w with
   | nil => rfl
   | cons c w ih =>
-    simp only [timeReversal_cons, ih]
+    simp only [crossingReversal_cons, ih]
     cases c; simp [flipSign]
 
-/-- Time reversal negates the writhe. -/
-theorem writhe_timeReversal {n : ℕ} (w : BraidWord n) :
-    BraidWord.writhe (timeReversal w) = - BraidWord.writhe w := by
+/-- Crossing reversal negates the writhe. -/
+theorem writhe_crossingReversal {n : ℕ} (w : BraidWord n) :
+    BraidWord.writhe (crossingReversal w) = - BraidWord.writhe w := by
   induction w with
   | nil => simp
   | cons c w ih =>
-    simp only [timeReversal_cons, BraidWord.writhe_cons, ih, flipSign]
+    simp only [crossingReversal_cons, BraidWord.writhe_cons, ih, flipSign]
     cases c.positive <;> simp <;> ring
 
-/-- Time reversal permutes the strands as the word does. -/
-theorem closurePerm_timeReversal {n : ℕ} (w : BraidWord n) :
-    closurePerm (timeReversal w) = closurePerm w := by
+/-- Crossing reversal permutes the strands as the word does. -/
+theorem closurePerm_crossingReversal {n : ℕ} (w : BraidWord n) :
+    closurePerm (crossingReversal w) = closurePerm w := by
   induction w with
   | nil => rfl
   | cons c w ih => simp [ih]
 
-/-- So the time-reversed word closes to the same number of components. -/
-theorem components_timeReversal {n : ℕ} (w : BraidWord n) :
-    components (timeReversal w) = components w := by
-  simp [components, closurePerm_timeReversal]
+/-- So the crossing-reversed word closes to the same number of components. -/
+theorem components_crossingReversal {n : ℕ} (w : BraidWord n) :
+    components (crossingReversal w) = components w := by
+  simp [components, closurePerm_crossingReversal]
 
 /-! ## Strand weights and the antiparticle -/
 
@@ -150,7 +153,7 @@ structure WeightedWord (n : ℕ) where
 
 /-- **Antiparticle** (`def:antiparticle`; owner card 2026-12-05, Route A). The antiparticle keeps
 the word and replaces every strand weight by its dual, `λᵢ ↦ -λᵢ`, where `λᵢ` is the whole weight
-of the strand (`T₃`, `B` and `Y` together). Crossing reversal is `timeReversal`, a different
+of the strand (`T₃`, `B` and `Y` together). Crossing reversal is `crossingReversal`, a different
 involution. -/
 def antiparticle {n : ℕ} (x : WeightedWord n) : WeightedWord n :=
   ⟨x.word, fun i => -x.weight i⟩
@@ -184,9 +187,9 @@ theorem charge_antiparticle {n : ℕ} (x : WeightedWord n) :
     (antiparticle x).charge = - x.charge := by
   simp [WeightedWord.charge, StrandWeight.charge_neg, Finset.sum_neg_distrib]
 
-/-- The antiparticle commutes with time reversal of the word. -/
-theorem antiparticle_timeReversal {n : ℕ} (x : WeightedWord n) :
-    antiparticle ⟨timeReversal x.word, x.weight⟩ = ⟨timeReversal x.word, (antiparticle x).weight⟩ :=
+/-- The antiparticle commutes with crossing reversal of the word. -/
+theorem antiparticle_crossingReversal {n : ℕ} (x : WeightedWord n) :
+    antiparticle ⟨crossingReversal x.word, x.weight⟩ = ⟨crossingReversal x.word, (antiparticle x).weight⟩ :=
   rfl
 
 /-! ## Linking -/
@@ -257,12 +260,12 @@ def pionPlusWord : BraidWord 2 := torusWord2 2 true
 
 /-- The time-reversed pion word `σ₀⁻²`. Until 2026-12-05 this was called `pionMinusWord`; under
 Route A the `π⁻` word is `σ₀²` itself, with dual weights. -/
-def pionTimeReversedWord : BraidWord 2 := timeReversal pionPlusWord
+def pionTimeReversedWord : BraidWord 2 := crossingReversal pionPlusWord
 
 /-- The time-reversed electron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹`, the mirror of the electron. Until 2026-12-05
 the corpus called this word the positron; under Route A the positron is `electronWord` with dual
 weights. -/
-def electronTimeReversedWord : BraidWord 3 := timeReversal electronWord
+def electronTimeReversedWord : BraidWord 3 := crossingReversal electronWord
 
 /-- The time-reversed electron is a different word from the electron: its writhe is `-3`. -/
 theorem writhe_electronTimeReversedWord : BraidWord.writhe electronTimeReversedWord = -3 := by
@@ -323,9 +326,9 @@ theorem boson_linking :
       linkingSum pionPlusWord = 2 := by
   decide
 
-/-- Time reversal reverses the linking number (checked on the pion and the muon). -/
-theorem linking_timeReversal_examples :
-    linkingSum pionTimeReversedWord = -2 ∧ linkingSum (timeReversal muonWord) = -4 := by
+/-- Crossing reversal reverses the linking number (checked on the pion and the muon). -/
+theorem linking_crossingReversal_examples :
+    linkingSum pionTimeReversedWord = -2 ∧ linkingSum (crossingReversal muonWord) = -4 := by
   decide
 
 /-! ## Components -/

@@ -21,7 +21,7 @@ inverses of generators.
 
 open Set Filter Topology
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 section General
 
@@ -158,4 +158,4 @@ theorem continuous_kzBraidRep (b : BraidGroup m) :
 
 end Braid
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

@@ -105,7 +105,7 @@ pub const NF_NAMES: [&str; 6] = ["gamma", "sigma_0", "sigma_1", "L_plus", "L_min
 /// `precision_scalar` and `laurent_poly_q`: test inputs exercising rounding
 /// and precision machinery, not the substrate anchor, with tolerances (down
 /// to 1e-4) orders of magnitude larger than the 1.15e-8 re-pin.
-pub const Q_0: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
+pub const Q_0: f64 = 1.1099785827513808; // provenance-ok: f64 shadow of qou_constants::q0::proton, pinned by test q0_shadow_is_the_solved_proton_pin
 
 /// z = q³/(q² + 1) — Markov closure parameter, **trace convention D**
 /// (SU(2)/Temperley–Lieb, Jones).
@@ -690,6 +690,14 @@ mod tests {
         ge::round_mat(&ge::gram_with_weights(&ge::rat(q), &wr))
     }
 
+    /// `Q_0` is an f64 shadow of the proton pin. It may not drift from the pin
+    /// `qou_constants::q0` solves from the KG's CODATA `m_p/m_e` (issue #11247).
+    #[test]
+    #[cfg(feature = "mpfr")]
+    fn q0_shadow_is_the_solved_proton_pin() {
+        assert_eq!(Q_0, qou_constants::q0::proton(320).to_f64());
+    }
+
     #[test]
     fn z_at_q0_matches_python() {
         // Pin history:
@@ -955,7 +963,7 @@ mod tests {
     /// does not prejudge, that decision.
     #[test]
     fn quotient_inverse_matches_python_pinv() {
-        const Q_PROTON: f64 = qou_named_inputs::Q0_PROTON_PIN_16DP;
+        const Q_PROTON: f64 = 1.1099785827513808;
         let p = gram_quotient_inverse(Q_PROTON);
         // pyhecke.gram.G_PINV row 0 at the proton pin.
         let expected_row0 = [

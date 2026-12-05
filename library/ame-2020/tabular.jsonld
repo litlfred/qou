@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-tabular-records/v1",
+  "@id": "library/ame-2020/tabular",
+  "format": "fixed-width",
+  "source": {
+    "file": "library/mass_1.mas20.txt",
+    "sha256": "e8599c6d7f724fac91934e59f1b9de8fb8f63e820f4b39456b790665ed2a3307",
+    "bytes": 472648,
+    "edition": "AME2020",
+    "publisher": "IAEA Atomic Mass Data Center",
+    "primaryUrl": "https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt",
+    "citation": "W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021); M. Wang et al., Chinese Physics C 45, 030003 (2021)",
+    "fortranFormat": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6"
+  },
+  "sheets": [
+    {
+      "name": "AME2020 atomic masses",
+      "headers": [
+        "Nuclide",
+        "Mass excess",
+        "Binding energy/A",
+        "Beta-decay energy",
+        "Atomic mass"
+      ],
+      "rows": 3558,
+      "columns": 5
+    }
+  ]
+}
