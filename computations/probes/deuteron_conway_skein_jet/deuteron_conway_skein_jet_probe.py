@@ -21,6 +21,7 @@ from pathlib import Path
 import mpmath as mp
 import sympy as sp
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent.parent
@@ -90,7 +91,7 @@ def main() -> int:
     assert sym["hecke_cube_remainder_zero"] and sym["conway_parity"]
     assert sym["one_plus_h2_is_balanced_alexander"] and sym["conway_T2_3"] == "z**2 + 1"
     path = _HERE / "deuteron-conway-skein-jet.witness.json"
-    path.write_text(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_json_default) + "\n")
+    path.write_text(json.dumps(q0_stamped(out, "proton"), indent=2, ensure_ascii=False, default=_mpf_json_default) + "\n")
     for k, v in rows.items():
         print(f"{k:50s} {mp.nstr(v, 10):>14s} MeV  {mp.nstr(100*(v/AME_D_MEV-1), 5):>9s} %")
     print("witness ->", path)

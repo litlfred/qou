@@ -16,6 +16,8 @@
  "probeB_trD_mean_certified_err_le": "[0.272311 +/- 1.61e-7]",
  "pairs_needing_direct_scan": 0,
  "endpoint_rechecks": 236281,
- "seconds_char_tables": "60.5",
- "seconds_states": "89.3"
+ "seconds_char_tables": "38.6",
+ "seconds_states": "77.7",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -12,6 +12,7 @@ Output: computations/probes/mu-p-positive-dressing-probe.witness.json
 """
 import json, os, sys
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools/qou-substrate/python"))
@@ -62,5 +63,5 @@ out = {
 }
 assert t_M > 0 and S_need < 6 and g_F > 1 and g_shared < 1
 with open(os.path.join(HERE, "mu-p-positive-dressing-probe.witness.json"), "w") as f:
-    json.dump(out, f, indent=2, ensure_ascii=False, default=_mpf_json_default)
+    json.dump(q0_stamped(out, "proton"), f, indent=2, ensure_ascii=False, default=_mpf_json_default)
 print(json.dumps(out, indent=2, ensure_ascii=False, default=_mpf_json_default))

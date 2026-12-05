@@ -34,6 +34,7 @@ from math import comb
 from pathlib import Path
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -226,7 +227,7 @@ def main() -> int:
     out = {"bean": "qou-o16c", "transitions": len(T), "weights_at_q0": {"b_pair": BP, "like_over_pn": R, "w_edge_pn": W["e"], "w_face": W["f"], "w_tet": W["t"], "w_hinge": W["h"]},
            "free_np_piece_MeV": round(free_miss, 5), "fits": fits, "bands": bands, "qbeta_scores": scores, "local_search": search,
            "note": "diagnostic only; AME2020 is the comparison boundary; nothing fitted or wired"}
-    OUT.write_text(json.dumps(f64_repr_strings(out), indent=1, default=_mpf_json_default) + "\n")
+    OUT.write_text(json.dumps(q0_stamped(f64_repr_strings(out), "proton"), indent=1, default=_mpf_json_default) + "\n")
     print(json.dumps({k: out[k] for k in ("transitions", "fits", "qbeta_scores")}, indent=1, default=_mpf_json_default))
     for s in search:
         print(s)

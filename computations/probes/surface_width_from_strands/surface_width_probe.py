@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 _HERE = Path(__file__).resolve().parent
 _SIB = _HERE.parent / "coulomb_alpha_one_radius"
@@ -76,7 +77,7 @@ def main() -> int:
         "P5_k2_helm_sigma_le_1p0fm_range": bool(r(k2["helm_equiv_sigma_fm"]) <= mp.mpf("1.05")),
     }
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "surface-width-from-strands.witness.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    (_HERE / "surface-width-from-strands.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

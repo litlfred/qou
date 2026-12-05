@@ -5427,7 +5427,9 @@
   "all_trD_positive": true
  },
  "cost_min": 30,
- "seconds_char_tables": "33.2",
- "seconds_states": "0.6",
- "matches_ehrhart_extend_k12_m4": true
+ "seconds_char_tables": "16.8",
+ "seconds_states": "0.2",
+ "matches_ehrhart_extend_k12_m4": true,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
