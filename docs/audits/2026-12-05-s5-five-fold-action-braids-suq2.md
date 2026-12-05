@@ -200,3 +200,31 @@ Limit: this checks the hexagon in the single block Hom(τ³, τ) only; the remai
 
 Reading: mirror is complex conjugation of all data; Fibonacci ↔ Yang–Lee is ζ ↦ ζ² (θ: e^{4πi/5} ↦ e^{8πi/5} = e^{−2πi/5}, which is the YL-mirror entry). The Z/4 orbit of Parts B/E is reproduced at the level of θ.
 **Not run:** three-row shapes at q² ∈ μ₅ (part of the (3,1,1) question); full-category hexagons; nucleon binding and beta observables.
+
+# Part I: three-row shapes via SU(3)₂ (preregistered, run)
+Probe `three_row_probe.py`, output `three_row_out.txt` (exact integer fusion-graph walk).
+Literature: level-rank duality SU(N)_k ↔ SU(k)_N (Frenkel–Wang; Kac–Peterson), Wenzl on Hecke quotients at roots of unity. Not re-read.
+
+**Preregistration.** At q² a primitive 5th root, the Hecke quotient on 5 strands that sees three-row shapes is the SU(3) level-2 category (level-rank dual of SU(2)₃). Prediction P-I1: its 5-strand image has dimension 34 = 3²+5², same as SU(2)₃. Negative if not.
+
+**Results.** Walk on the SU(3)₂ fusion graph (6 simples) gives multiplicities {(0,1):5, (2,0):3}, Σm² = 34, against 103 for generic SU(3). P-I1 holds. Simples of H₅ at e=5 with dims 1,3,3,1,5,5: the subsets with Σ squares 34 are {S2 or S3} + {P32 or P221}. Labels (0,1)↔(2,2,1), (2,0)↔(3,1,1) (Schur–Weyl).
+Reading (hypothesis, not shown): the level-rank dual selects the (3,1,1) side, i.e. the other 3-dimensional half and the other 5, which is where the A5-only splitting 3⊕3′ lives. The probe does not determine S2 versus S3 for the two-row side; not run.
+Scope (a). Nothing wired.
+
+# Part J: closed-form Q_n quantities versus √5 (preregistered, run; engine NOT run)
+Probe `qn_closed_form_probe.py`, output `qn_closed_form_out.txt`.
+Literature: PR 12148 audit candidate list was not read here.
+
+**Preregistration.** At the root, for five closed-form quantities (Q_A/m_e, z_D, E₀ scale q(q−1), [2]_q, tr(σ₀σ₁⁻¹)), compute the mirror-even part and the ratio of Galois-conjugate real parts; flag any |ratio − √5| < 2.5e-5. Negative if none.
+
+**Results.** Ratios: −0.1459, 0.1459, 1.0, −2.618, 0.1459; |ratio|−√5 = −2.090, −2.090, −1.236, +0.382, −2.090. No hit. (0.1459 = φ⁻⁵·... is a golden-power ratio, not √5.)
+**Limit, stated plainly:** the multi-strand binding engine and the isospin-slope comparison (PR 12144) were NOT run. This is only the closed-form pre-screen; absence here says nothing about the full Q_n. Flag rule: a hit would be selection, not derivation.
+
+# Part K: hyperbolic shape variables and the pentagon (preregistered, run)
+Probe `shape_pentagon_probe.py`, output `shape_pentagon_out.txt`.
+Literature: Thurston notes (shapes, edge equations), Neumann–Zagier 1985, Faddeev–Kashaev 1994 / Kashaev 1997 (quantum dilogarithm pentagon ⇒ Yang–Baxter). Not re-read. "Shape" read as ideal-tetrahedron shape z; if Young shapes were meant, Parts A and F apply.
+
+**Preregistration.** (P-K1) the Lyness map x_{n+1}=(1+x_n)/x_{n−1} has period exactly 5 with golden fixed points; (P-K2) the shape triple z→1/(1−z)→1−1/z has order 3; (P-K3) the isosceles shape e^{2πi/5} satisfies the edge equation with five tetrahedra. Negative if any fails.
+
+**Results.** All hold: period 5 exact (none shorter), fixed points φ and 1−φ (Galois pair), Z/3 true, dihedral angles (2/5, 3/10, 3/10)π, 5·(2/5)=2.
+Connection: the pentagon relation is the 2–3 Pachner move on 5 points (S5 permutes the 5 vertices of the bipyramid); at the quantum level the Faddeev dilogarithm pentagon gives the Kashaev R-matrix and Yang–Baxter, which is the Hecke family of Parts E–F. The classical period-5 cycle and the quantum Φ₁₀ condition are the same Z/5, but no map between a corpus braid word and a shape was constructed. Scope (a). Nothing wired.
