@@ -209,3 +209,23 @@ action of S_{n+1} on (ℚ²)^{⊗(n+1)}.
   over q ↦ 1, and both εAR and εP qualify.
 - **Not proved:** that the colour-cubic monodromy is this transposition is still the measured
   probe fact. Nothing is wired.
+
+### 4b. The colour-cubic side: every branch point is a Morse branch point
+
+`BraidKnotOctonion/ColourCubicMorseBranch.lean` proves, by exact certificates over any
+commutative ring of characteristic zero, everything about the colour cubic that the probe's
+"local monodromy is a transposition" rests on:
+- **disc_of_critical:** Δ = a·P + b·∂ₓP, so wherever two sheets meet, Δ(z) = 0.
+- **curve_smooth:** 10 = a·P + b·∂ₓP + c·∂_zP, so the curve has no singular point.
+- **no_triple_root:** 20 = a·P + b·∂ₓP + c·∂²ₓP, so three sheets never meet.
+- **disc_simple_roots:** 8000 = u·Δ + v·Δ′, so there are six distinct branch points.
+- **morse_branch_point:** at every critical point of z, ∂²ₓP ≠ 0 and ∂_zP ≠ 0.
+
+What remains is one classical step and one model choice:
+- **Classical step (cited, not formalised):** the square-root local model. A nondegenerate
+  critical value of a one-dimensional projection has local monodromy equal to the swap of the two
+  meeting sheets (Picard–Lefschetz in dimension one; Arnold, Gusein-Zade and Varchenko, Vol. II,
+  Ch. 1). Mathlib has no branched-cover monodromy to formalise it with.
+- **Model choice (not proved):** that the aether shadow is the colour-cubic cover.
+
+The probe's numerical continuation is now a check of the classical step, not the evidence for it.
