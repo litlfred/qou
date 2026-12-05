@@ -51,9 +51,8 @@ theorem n4_iff {κ : Type} (W : κ → Opens X) (i j k l : κ) :
     N4 W i j k l ↔ ∃ t, t ∈ W i ∧ t ∈ W j ∧ t ∈ W k ∧ t ∈ W l := by
   simp only [N4, Set.Nonempty, Opens.coe_inf, Set.mem_inter_iff, SetLike.mem_coe, and_assoc]
 
-variable {ι : Type}
+variable {ι : Type} [DecidableEq ι]
 
-open Classical in
 /-- The family obtained by cutting `U v` into `A` (index `none`) and `B`
 (index `some v`). -/
 noncomputable def splitFam (U : ι → Opens X) (v : ι) (A B : Opens X) : Option ι → Opens X
@@ -65,7 +64,9 @@ def splitR (v : ι) : Option ι → ι := fun x => x.elim v id
 
 variable {U : ι → Opens X} {v : ι} {A B : Opens X}
 
+omit [DecidableEq ι] in
 @[simp] theorem splitR_none : splitR v none = v := rfl
+omit [DecidableEq ι] in
 @[simp] theorem splitR_some (i : ι) : splitR v (some i) = i := rfl
 @[simp] theorem splitFam_none : splitFam U v A B none = A := rfl
 @[simp] theorem splitFam_some_v : splitFam U v A B (some v) = B := by simp [splitFam]
@@ -106,6 +107,7 @@ theorem split_link {P : Set X} (hP : IsPreconnected P) (hPAB : ∀ t ∈ P, t �
     (fun t ht => hPAB t ht) ⟨s, hs, hsA⟩ ⟨t, ht, htB⟩
   exact ⟨u, hu, huA, huB⟩
 
+omit [DecidableEq ι] in
 theorem mem_A_or_B (hcov : U v ≤ A ⊔ B) {t : X} (ht : t ∈ U v) : t ∈ A ∨ t ∈ B := by
   have := hcov ht
   have h2 : t ∈ (A : Set X) ∪ B := by rw [← Opens.coe_sup]; exact this
