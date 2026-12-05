@@ -94,6 +94,9 @@ import QOU.Core.OddPowerStep
 import QOU.Transcendental.Bridges.Periods.Log
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.Pi
+import QOU.Core.PolylogStep
+import QOU.Transcendental.Bridges.Periods.Polylog
+import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Core.CutAtlas
 import QOU.Core.ExpAtlas
 import QOU.Core.TowerProfile
