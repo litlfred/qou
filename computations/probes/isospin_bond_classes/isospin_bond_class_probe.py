@@ -176,7 +176,7 @@ def main() -> int:
             q = float(e["beta_decay_energy_keV"]) / 1000
             if q > 0.01:
                 Q[(z, a - z)] = q
-    eps_f = 24.0751602024836  # computations/pauli_ladder_conditional.py at the model m_N
+    eps_f = float(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'pauli-ladder-conditional.witness.json'))['data']['inputs']['eps_F_MeV'])  # computations/pauli_ladder_conditional.py at the model m_N
     summ = json.loads(MT.read_text())["data"]["summary"]
     free_miss = (float(summ["m_n_pred_MeV"]) - float(summ["m_p_pred_MeV"])) - float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION)  # model minus AME n-p
     T = []

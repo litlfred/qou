@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().par
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION
 E=json.load(open(__import__('pathlib').Path(__file__).with_name('E.json'))); by={(r['Z'],r['N']):r for r in E}
 O=json.load(open(__import__('pathlib').Path(__file__).with_name('per_transition.json')))
-eps=24.0751602024836
+eps=float(__import__('json').load(open(__import__('pathlib').Path(__file__).resolve().parents[2] / 'pauli-ladder-conditional.witness.json'))['data']['inputs']['eps_F_MeV'])
 def lad(n,d): m=n//2; return d*m*(m-1) if n%2==0 else d*m*m
 def sh(N,Z):
     a=N+Z; d=8*eps/(3*a); mr=a/4; return lad(N,d)+lad(Z,d)-2*d*mr*(mr-1)
