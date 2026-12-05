@@ -325,6 +325,34 @@ Consequence for u₃: the over-binding has two non-unitary sources, the coupler'
 reading has so far been applied to the coupler only. Applying it to the nucleon words as well is the consistent test, and
 it is the next step.
 
+**Polar reading on the nucleons as well** (`computations/probes/mtower/m1_polar_nucleon_probe.py`, output `.K9.out.txt`).
+The engine's nucleon letter is L = αB σ_E + (β/B) σ_E⁻¹ with σ_E = s_k R and s_k = q^{k(k+2)/2}. This was checked: the
+engine's one-letter channel traces are s_k times the block route's R traces, ratio 1.1694 = q₀^{3/2} at k = 1 and
+1.5180 = q₀⁴ at k = 2. On channel c of its strand pair, L is the scalar L_c = αB s_k λ_c + β/(B s_k) λ_c⁻¹, and its polar
+part is sign(L_c). This is the polar decomposition of the letter operator, the same reading as σ ↦ sign(λ) for the
+coupler. Validation: the block route with the real L_c reproduces the engine's nucleon channel traces on every channel at
+k = 1, 2 (difference 0 at working precision). With polar nucleons and the polar coupler:
+
+| k | polar split x | polar coupled x | u₃ cumulative |
+|---|---|---|---|
+| 1 | 0.4467 | 0.4423 | 0.0036 |
+| 2 | 0.3751 | 0.3309 | 0.0322 |
+| 3 | 0.3346 | 0.1368 | 0.1220 |
+| 4 | 0.2942 | 0.0114 | 0.2062 |
+| 5 | 0.2612 | 9.2e-4 | 0.2538 |
+| 6 | 0.2336 | 4.6e-4 | 0.2793 |
+| 7 | 0.2115 | 1.8e-4 | 0.2928 |
+| 8 | 0.1937 | 2.9e-4 | 0.3000 |
+| 9 | 0.1796 | 6.7e-5 | 0.3038 |
+
+With the proved tail past 9 (≤ 0.0235), u₃ ∈ [0.280, 0.327], that is **1.27 to 1.49 MeV in U-1, the same for ³H and ³He**.
+The sign-only letters forget the p/n difference, because the two nucleon words differ only in letter magnitudes. AME's
+connected u₃ is 1.81 (³H) and 1.04 (³He) MeV, mean 1.43. This is the first reading on file that is neither 2–4× too large
+nor 1000× too small. It is reported in the order it was derived (the reading was fixed before the comparison, as the
+consistent completion of the coupler-only polar test) and nothing is wired. Open points: (i) the polar reading is not yet
+shown to be Markov compatible or presentation independent, since sign(L_c) is taken letter by letter; (ii) the p/n split
+is lost; (iii) a production row needs Carl's tap.
+
 **Why a Brunnian letter isolates u₃ (Lean, PR #11646, `QOU/Core/BraidCounit.lean`, "Find braided Leibniz calculus
 literature" thread):** `kappa3_brunnian`: if the connected two-point function κ₂ vanishes on all three pairs, then
 κ₃(x,y,z) = ε(xyz) − ε(x)ε(y)ε(z), the defect of discarding after the three-strand fusion. `kappa3_centre_pos` gives a
