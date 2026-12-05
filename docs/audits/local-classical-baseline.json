@@ -3,9 +3,9 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 1125,
-  "open": 198,
-  "constant": 94
+  "tactic": 1120,
+  "open": 191,
+  "constant": 87
  },
  "files": {
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
@@ -133,9 +133,6 @@
   },
   "lean/BraidKnotOctonion/JucysMurphyOV.lean": {
    "tactic": 3
-  },
-  "lean/BraidKnotOctonion/KeystoneRootsToQ0Bridge.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/M1EdgeCalculus.lean": {
    "tactic": 14
@@ -626,8 +623,7 @@
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
-   "tactic": 1,
-   "open": 2
+   "open": 1
   },
   "lean/HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
    "tactic": 1
@@ -694,10 +690,6 @@
   },
   "lean/HeckeTemperleyLieb/TLGlued.lean": {
    "constant": 3
-  },
-  "lean/HeckeTemperleyLieb/TableauCells.lean": {
-   "tactic": 1,
-   "open": 1
   },
   "lean/HeckeTemperleyLieb/TauDualBasis.lean": {
    "tactic": 3
@@ -941,8 +933,7 @@
    "tactic": 1
   },
   "lean/MathlibExt/RothSelection.lean": {
-   "tactic": 3,
-   "constant": 7
+   "tactic": 2
   },
   "lean/MathlibExt/RothSiegelBound.lean": {
    "tactic": 5
@@ -1394,12 +1385,10 @@
    "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": {
-   "tactic": 2,
-   "open": 2
+   "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/CechSplit.lean": {
-   "tactic": 2,
-   "open": 1
+   "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/CechSubdivMesh.lean": {
    "tactic": 2,
@@ -1621,8 +1610,7 @@
    "tactic": 1
   },
   "lean/TwistedFrobeniusHopf/BlockMeasureFromFrobeniusPairing.lean": {
-   "tactic": 2,
-   "open": 2
+   "tactic": 1
   },
   "lean/TwistedFrobeniusHopf/NakayamaTwist.lean": {
    "tactic": 2
