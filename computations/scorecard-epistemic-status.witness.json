@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T14:34:53.856108+00:00",
-  "commitSha": "1e7fe6747215e813348e58463a474095243fdf37",
+  "computedAt": "2026-12-05T14:49:17.858520+00:00",
+  "commitSha": "f029f5eea780013d02c2d0ade65304e06de7cb45",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "51363bb7bc05",
-  "scriptCommitSha": "ea6f3b29cbb558911510297ce57a3367414060f8",
+  "scriptHash": "f10b73d46259",
+  "scriptCommitSha": "b6a420cccebfee00263e6c9e6bc8c998dcef9ffb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -904,6 +904,22 @@
         ],
         "name": "nucleon axial coupling"
       },
+      "g_a_shared_g": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/NucleonMagneticMoment.lean",
+        "basis_excerpt": "class SharedGWithinLargeNcBand",
+        "gloss": "g_A = G(q_0) d with the magnetic row's G = 3 - 4/[3]_{q_0} and d = [3]/[2]^2; no fitted parameter, conditional on SharedGWithinLargeNcBand (no instance): the two G's agree within the large-N_c relative band 1/N_c^2",
+        "conjectures": [
+          {
+            "label": "conj:shared-g-within-large-nc-band",
+            "md": "folio/quantum-observable-universe/eightfold-way/shared-g-within-large-nc-band.md",
+            "lean_ref": "qou:QOU.StandardModel.NucleonMagneticMoment.SharedGWithinLargeNcBand",
+            "title": "The axial and magnetic spin-isospin elements agree within the large-$N_c$ band"
+          }
+        ]
+      },
       "mu_p_mu_n": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1255,7 +1271,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 34,
+      "Conditional": 35,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

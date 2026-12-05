@@ -2426,6 +2426,7 @@ import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
+import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.HyperchargeWittOrientation
@@ -2615,7 +2616,6 @@ import HeckeTemperleyLieb.BeasleyWittenHeckeModularCorroboration
 import QOU.Confinement.lp_dual_stability
 import QOU.Confinement.AtomicAndHadronicLpStabilityCommRing
 import QOU.Core.AtomicLpStabilityRealBridge
-import QOU.Transcendental.Confinement.AtomicLpStabilityRealBridge
 import QOU.BraidsAndKnots.SkeinResolutionObstruction
 import QOU.BraidsAndKnots.FrobeniusSelfDualityForcesLPDualExtraction
 import QOU.BraidsAndKnots.SpinInvolutionLPDualInvariance

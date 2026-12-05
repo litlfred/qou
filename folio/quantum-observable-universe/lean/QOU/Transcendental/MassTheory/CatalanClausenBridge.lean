@@ -9,7 +9,7 @@ other, and until now nothing connected them:
 
 * `QOU.Archimedean.HyperbolicVolumeTranscendence.catalan_G`
   `:= ∑' k, (-1)^k / (2k+1)^2` — the alternating series;
-* `QOU.Archimedean.ClausenFunctionMathlibFiller.Catalan_constant`
+* `ClausenFunctionMathlibFiller.Catalan_constant`
   `:= Cl_2 (π/2)`, where `Cl_2 θ := ∑' k, sin((k+1)θ) / (k+1)^2` — the Clausen value.
 
 The filler's `catalan_constant_eq_cl_2_pi_over_2` is `rfl`: it restates a *definition*

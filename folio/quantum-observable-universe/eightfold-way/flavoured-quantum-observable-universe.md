@@ -1,6 +1,6 @@
 *A :defterm[flavoured quantum observable universe]{#flavoured-quantum-observable-universe} is a
 [quantum observable universe](#def:quantum-observable-universe) together with a second object
-$W$ of its category, the :defterm[flavour fundamental]{#flavour-fundamental}, and the following
+$W$ of its category, the :defterm[colour fundamental]{#colour-fundamental}, and the following
 data:*
 
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
