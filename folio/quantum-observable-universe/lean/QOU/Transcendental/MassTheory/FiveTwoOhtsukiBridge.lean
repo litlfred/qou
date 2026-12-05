@@ -404,13 +404,15 @@ theorem xOf_eq_one_div_sq {y : ℂ} (hy : y ≠ 0) (hy1 : y ≠ 1)
 /-- `1 − 1/x₀ = 1/w`, and — a small surprise — **the cubic is not needed**.
 
 `x₀ = 1 − 1/y` is the order-3 Möbius map, so `1 − 1/x₀` is that map applied
-twice, which the 3-cycle already evaluates: it is `one_sub_inv_mobius` in
-`BlochWignerSymmetry.lean`, proved there for every `y ∉ {0,1}`. An earlier draft
+twice, which the 3-cycle already evaluates: it is `one_sub_inverse_mobius` in
+`QOU.Core.IdealTetrahedronShapeCycle`, proved there for every admissible `y`. An earlier draft
 routed this through `w³ = w − 1` and needed the root; that was strictly more
 than the fact costs. -/
 theorem one_sub_one_div_xOf {y : ℂ} (hy : y ≠ 0) (hy1 : y ≠ 1) :
-    1 - 1 / xOf y = 1 / (1 - y) :=
-  one_sub_inv_mobius y hy hy1
+    1 - 1 / xOf y = 1 / (1 - y) := by
+  simpa only [xOf, Ring.inverse_eq_inv', one_div] using
+    QOU.Core.IdealTetrahedronShapeCycle.one_sub_inverse_mobius (isUnit_iff_ne_zero.2 hy)
+      (isUnit_iff_ne_zero.2 (sub_ne_zero.2 (Ne.symm hy1)))
 
 /-! ### `Re(1 − y₀) > 0` — the one place a *root* is analysed, not the cubic
 

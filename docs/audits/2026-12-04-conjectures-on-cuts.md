@@ -44,6 +44,15 @@ RH thread: one RH statement, not two.
   with `BorromeanVolumeIrrational`, `FigureEightVolumeIrrational`,
   `FigureEightBorromeanLinIndep`.
 
+### Done in the π batch (stacked on the bridges thread's π bridge)
+- `QOU/Core/PeriodTranscendenceCuts.lean`: `FigureEightVolumeTranscendentalCut`,
+  `BorromeanVolumeTranscendentalCut`, `PiFigureEightAlgIndepCut`,
+  `PiBorromeanAlgIndepCut` (GKZ, open) and `CDTCut` (literature theorem, named,
+  not assumed).
+- `Bridges/Periods/PeriodTranscendence.lean`: each is equivalent to the
+  real-number statement (transcendence of `Vol(4₁)`, `Vol(Borromean)`;
+  algebraic independence of `π` with `S`, `G`; `1, π², S` linearly independent).
+
 ### Still to do (waiting on bridges)
 
 Coev: none of these needs `[Coev]`. Where no rate is known the statement is a
