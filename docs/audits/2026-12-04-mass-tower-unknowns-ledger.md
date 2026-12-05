@@ -723,3 +723,28 @@ E_Z(γ₂(W)) = tr(W_J²)/(2 d_J), gives the conjugation-invariant chart
 R^dp_k = [k+1]ⁿ J_k(W²)/J_k(W)² (`m5_dp_moment_chart_probe.py`). It equals R^Z on 2-strand words,
 fails x ≤ 1 on the G cell (R^dp_1 = 0.9971), is not Markov (stabilisation ratio 1.25–10.5) and not
 multiplicative (#-ratio 0.81–0.98). Negative; kept only as a record.
+
+### "q divided powers" (owner 01:47Z): the q-divided-power average
+
+The centre average divides block J by the integer d_J, which is not a divided-power denominator
+(`isUnit_card_of_tracial_state`). Its q-analogue, the balanced q-ballot number (q-hook formula; at
+k = 1, M_J is the two-row module (n−m, m), J = n − 2m),
+d_J(q) = [n]_q! [J+1]_q / ([m]_q! [n−m+1]_q!),
+has an inverse whose only denominators are q-factorials and q-integers, i.e. it lives in the
+q-divided-power ring. With the Cauchy–Schwarz normaliser Σ_J [J+1] d_J(q) in place of [2]ⁿ, the
+q-averaged chart keeps x ≤ 1 by construction and is conjugation invariant (it uses only the traces
+t_J). Probe `m5_q_divided_average_probe.py` (k = 1, q₀):
+
+| word | R^q | R^Z |
+|---|---|---|
+| Hopf σ₀² | 1.025851 | 1.025851 |
+| Hopf σ₀σ₁σ₀ | 1.983946 | 1.978614 |
+| trefoil | 2.138803 | 2.138803 |
+| fig-8 | 7.757415 | 7.743644 |
+| G cell | 1.0000174 | 1.0000021 |
+
+Near q₀ the q-average is the centre average to 3–4 digits. It inherits the same two defects
+(stabilisation ratio word-dependent, 1.35–2.23; #-ratio 0.71–0.99), so the prime-piece rule still
+applies to it. Next: (a) k ≥ 2 (q-weighted path counts on the fusion graph of V_k); (b) Lean the
+q-hook identity over a commutative ring so 1/d_J(q) is a ring element after inverting q-factorials;
+(c) a card on whether the q-average should replace E_Z's integer normaliser in production.
