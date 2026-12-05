@@ -26,16 +26,17 @@ namespace QOU.HeckeTemperleyLieb.TLKauffmanCrossing
 
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 
-variable {K : Type*} [Field K] {δ A : K} (hA : A ≠ 0) (hδ : δ = -(A ^ 2 + A⁻¹ ^ 2))
+variable {K : Type*} [CommRing K] {δ A : K} (hA : IsUnit A)
+  (hδ : δ = -(A ^ 2 + Ring.inverse A ^ 2))
   {n : ℕ}
 
 variable (δ A) in
 /-- The Kauffman crossing `σᵢ = A·1 + A⁻¹·eᵢ`. -/
-noncomputable def crossing (i : Fin n) : TLFin K δ n := A • 1 + A⁻¹ • e K δ adjFin i
+noncomputable def crossing (i : Fin n) : TLFin K δ n := A • 1 + Ring.inverse A • e K δ adjFin i
 
 variable (δ A) in
 /-- The candidate inverse crossing `A⁻¹·1 + A·eᵢ`. -/
-noncomputable def crossingInv (i : Fin n) : TLFin K δ n := A⁻¹ • 1 + A • e K δ adjFin i
+noncomputable def crossingInv (i : Fin n) : TLFin K δ n := Ring.inverse A • 1 + A • e K δ adjFin i
 
 include hA hδ in
 theorem crossing_mul_crossingInv (i : Fin n) :
@@ -43,7 +44,10 @@ theorem crossing_mul_crossingInv (i : Fin n) :
   unfold crossing crossingInv
   simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     e_sq']
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (-A^2 - Ring.inverse A^2) * e
 
 include hA hδ in
 theorem crossingInv_mul_crossing (i : Fin n) :
@@ -51,7 +55,10 @@ theorem crossingInv_mul_crossing (i : Fin n) :
   unfold crossing crossingInv
   simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     e_sq']
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (1) * e
+  · linear_combination (-A^2 - Ring.inverse A^2) * e
 
 theorem crossing_commute {i j : Fin n} (h : ¬ (i.val + 1 = j.val ∨ j.val + 1 = i.val)) :
     crossing δ A i * crossing δ A j = crossing δ A j * crossing δ A i := by
@@ -76,7 +83,12 @@ theorem crossing_braid {i j : Fin n} (h : i.val + 1 = j.val ∨ j.val + 1 = i.va
   unfold crossing
   simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
     mul_assoc, hiji', hjij', hi, hj]
-  match_scalars <;> (try simp only [hδ]) <;> field_simp <;> ring
+  have e := Ring.mul_inverse_cancel _ hA
+  match_scalars <;> (try simp only [hδ])
+  · linear_combination (-Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · linear_combination (Ring.inverse A*(A^2 + Ring.inverse A^2)) * e
+  · ring
+  · ring
 
 /-- The Jones–Wenzl projector absorbs a crossing on the right as the scalar `A`. -/
 theorem jw_mul_crossing (hS : JWSpec δ n) (i : Fin n) :
@@ -117,9 +129,10 @@ theorem jw_mul_fullTwist (hS : JWSpec δ n) :
     | succ m ih => rw [pow_succ, ← mul_assoc, ih, smul_mul_assoc, hstep, smul_smul, pow_succ]
   rw [fullTwist, key, ← pow_mul]
 
-/-- With the corpus genericity hypothesis, the twist scalar holds for the actual `jw δ n`. -/
-theorem jw_mul_fullTwist_of_qint (hg : ∀ k ≤ n, qint δ (k + 1) ≠ 0) :
+/-- With the corpus genericity hypothesis (each `[k + 1]` a unit; over a field, `[k + 1] ≠ 0` via
+`Ne.isUnit`), the twist scalar holds for the actual `jw δ n`. -/
+theorem jw_mul_fullTwist_of_qint (hg : ∀ k ≤ n, IsUnit (qint δ (k + 1))) :
     jw δ n * fullTwist δ A n = A ^ (n * (n + 1)) • jw δ n :=
-  jw_mul_fullTwist (jw_spec δ n hg)
+  jw_mul_fullTwist (jw_spec_of_isUnit δ n hg)
 
 end QOU.HeckeTemperleyLieb.TLKauffmanCrossing

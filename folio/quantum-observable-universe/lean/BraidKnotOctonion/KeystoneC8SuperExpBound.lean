@@ -100,7 +100,7 @@ theorem c8_lower_bound {ι : Type*} (s : Finset ι) (f g : ι → ℝ) (kfac Ik 
 /-! ## Involution numbers (concrete; `I(k) = Σ_{λ⊢k} f^λ` at q=1)
 
 **This file used to define its own `involutionNumber`.** It was a second, independent
-definition of the sequence `QOU.Mass.involutionNumber` already carried — same two base cases,
+definition of the sequence `InvolutionNumbers.involutionNumber` already carried — same two base cases,
 same recurrence, no shared code. The duplication was harmless only by luck: the two constants
 were distinct, so a lemma proved about one said nothing about the other, and bridging them
 needed an explicit induction (`involutionNumber_eq_keystone`, now deleted as redundant).
@@ -113,7 +113,7 @@ every existing reference and the fully-qualified name both still work.
 `I(k) = Σ_{λ⊢k} f^λ` — the `q=1` value of the QOU na-Stokes period `S(n) = Σ_λ dim_q(λ)` — is
 proved in `QOU.Mass.sum_numSYT_eq_involutionNumber`. -/
 
-export QOU.Mass (involutionNumber involutionNumber_zero involutionNumber_one
+export InvolutionNumbers (involutionNumber involutionNumber_zero involutionNumber_one
   involutionNumber_succ_succ)
 
 /-- `I(n) ≤ n!` — the involution numbers are dominated by the factorial (so the C8

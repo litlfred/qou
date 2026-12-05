@@ -1,12 +1,13 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import MathlibExt.QStep
 
@@ -334,10 +335,10 @@ theorem cross3_lagrange_identity (u v : Fin 3 → R) :
   simp [dot3, cross3]; ring
 
 /-- Fundamental `4 × 4` Jimbo braiding matrix `Ř(q)` on `V₀ ⊗ V₀`, routed through
-`QOU.Core.QStep.stepTwo`. -/
+`QStep.stepTwo`. -/
 def rCheckFund (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
   !![q, 0, 0, 0;
-     0, QOU.Core.QStep.stepTwo q qinv, 1, 0;
+     0, QStep.stepTwo q qinv, 1, 0;
      0, 1, 0, 0;
      0, 0, 0, q]
 
@@ -345,7 +346,7 @@ def rCheckFund (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
 def rCheckFundInv (q qinv : R) : Matrix (Fin 4) (Fin 4) R :=
   !![qinv, 0, 0, 0;
      0, 0, 1, 0;
-     0, 1, -QOU.Core.QStep.stepTwo q qinv, 0;
+     0, 1, -QStep.stepTwo q qinv, 0;
      0, 0, 0, qinv]
 
 /-- `Ř(q) Ř⁻¹(q) = 1` whenever `q * q⁻¹ = 1`. -/
@@ -353,7 +354,7 @@ theorem rCheckFund_mul_inv {q qinv : R} (hq : q * qinv = 1) :
     rCheckFund q qinv * rCheckFundInv q qinv = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four, hq]
+    simp [rCheckFund, rCheckFundInv, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four, hq]
 
 /-- Hecke eigenvalue equation `(Ř - q · 1)(Ř + q⁻¹ · 1) = 0` (`+q` on `V₁`, `-q⁻¹` on `Λ²_q V₀`). -/
 theorem rCheckFund_hecke {q qinv : R} (hq : q * qinv = 1) :
@@ -361,16 +362,16 @@ theorem rCheckFund_hecke {q qinv : R} (hq : q * qinv = 1) :
       (rCheckFund q qinv + qinv • (1 : Matrix (Fin 4) (Fin 4) R)) = 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [rCheckFund, QOU.Core.QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    simp [rCheckFund, QStep.stepTwo, Matrix.mul_apply, Fin.sum_univ_four] <;>
     linear_combination -hq
 
 /-- **Clasp skein difference (`Ř - Ř⁻¹ = stepTwo(q, q⁻¹) · 1`):** positive vs. negative crossings
 differ by the canonical two-sided step `h(q) = q - q⁻¹`. -/
 theorem rCheckFund_clasp_diff (q qinv : R) :
     rCheckFund q qinv - rCheckFundInv q qinv =
-      QOU.Core.QStep.stepTwo q qinv • (1 : Matrix (Fin 4) (Fin 4) R) := by
+      QStep.stepTwo q qinv • (1 : Matrix (Fin 4) (Fin 4) R) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo]
+  fin_cases i <;> fin_cases j <;> simp [rCheckFund, rCheckFundInv, QStep.stepTwo]
 
 /-- **Hopf–Ampère Linking Law (`[CommRing R]`):**
 Weighting `V₀ ⊗ V₀` by the Cartan `K ⊗ K` diagonal `(q², 1, 1, q⁻²)`, the quantum trace of the
@@ -383,65 +384,44 @@ theorem hopf_ampere_quantum_trace (q qinv : R) :
     let hopfDiff := rCheckFund q qinv * rCheckFund q qinv -
       rCheckFundInv q qinv * rCheckFundInv q qinv
     (∑ a : Fin 4, hopfQuantumWeights q qinv a * hopfDiff a a) =
-      (q + qinv) * (q ^ 2 + qinv ^ 2) * QOU.Core.QStep.stepTwo q qinv := by
+      (q + qinv) * (q ^ 2 + qinv ^ 2) * QStep.stepTwo q qinv := by
   intro hopfDiff
-  simp [hopfDiff, hopfQuantumWeights, rCheckFund, rCheckFundInv, QOU.Core.QStep.stepTwo,
+  simp [hopfDiff, hopfQuantumWeights, rCheckFund, rCheckFundInv, QStep.stepTwo,
     Fin.sum_univ_four]
   ring
 
 /-- Mirror inversion `(q, q⁻¹) ↦ (q⁻¹, q)` reverses the sign of `stepTwo(q, q⁻¹)`. -/
 theorem heckeDiff_mirror_neg (q qinv : R) :
-    QOU.Core.QStep.stepTwo qinv q = -QOU.Core.QStep.stepTwo q qinv := by
-  unfold QOU.Core.QStep.stepTwo
+    QStep.stepTwo qinv q = -QStep.stepTwo q qinv := by
+  unfold QStep.stepTwo
   ring
 
 end SpatialCrossProduct
 
-/-- The inverse of a positive unit of a strictly ordered commutative ring is positive. -/
-theorem val_inv_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {q : Kˣ}
-    (hq : 0 < (q : K)) : 0 < ((q⁻¹ : Kˣ) : K) := by
-  have hm : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
-  by_contra h
-  push_neg at h
-  have : (q : K) * ((q⁻¹ : Kˣ) : K) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq.le h
-  linarith
-
-/-- `Ring.inverse` of a positive unit is positive. -/
-theorem inverse_pos_of_isUnit {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x : K} (hx : IsUnit x) (h : 0 < x) : 0 < Ring.inverse x := by
-  have hm : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel x hx
-  by_contra h'
-  push_neg at h'
-  have : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h.le h'
-  linarith
-
-/-- **Canonical Right-Hand Clasp Positivity:** over any strictly ordered commutative ring, a unit
-`q > 1` strictly forces `h(q) = q - q⁻¹ > 0`, selecting a unique positive clasp / Ampère
-orientation with zero sign choice. -/
-theorem right_hand_clasp_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : Kˣ} (hq : 1 < (q : K)) : 0 < (q : K) - ((q⁻¹ : Kˣ) : K) := by
-  have hm : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
-  have hi0 := val_inv_pos (lt_trans zero_lt_one hq)
-  nlinarith [mul_pos (sub_pos.mpr hq) hi0]
+/-- **Canonical Right-Hand Clasp Positivity:** over any ordered field, `q > 1` strictly forces
+`h(q) = q - q⁻¹ > 0`, selecting a unique positive clasp / Ampère orientation with zero sign choice. -/
+theorem right_hand_clasp_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) : 0 < q - q⁻¹ := by
+  have hinv_lt : q⁻¹ < 1 := inv_lt_one_iff₀.mpr (Or.inr hq)
+  exact sub_pos.mpr (lt_trans hinv_lt hq)
 
 /-- **Theorem 2 (`suq2_spatial_cross_product_and_chirality`):**
 Packages spin-1 rank `3`, `cross3` orthogonality & Lagrange identity, clasp skein difference
 `Ř - Ř⁻¹ = (q - q⁻¹) • 1`, and strict right-handed clasp positivity `0 < q - q⁻¹` for `1 < q`. -/
 theorem suq2_spatial_cross_product_and_chirality
-    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : Kˣ} (hq : 1 < (q : K)) (u v : Fin 3 → K) :
+    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {q : K} (hq : 1 < q) (u v : Fin 3 → K) :
     Fintype.card (Fin 2 × Fin 2) - Fintype.card (Fin 1) = 3 ∧
       dot3 u (cross3 u v) = 0 ∧
       dot3 v (cross3 u v) = 0 ∧
       dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v ∧
-      rCheckFund (q : K) ((q⁻¹ : Kˣ) : K) - rCheckFundInv (q : K) ((q⁻¹ : Kˣ) : K) =
-        ((q : K) - ((q⁻¹ : Kˣ) : K)) • (1 : Matrix (Fin 4) (Fin 4) K) ∧
-      0 < (q : K) - ((q⁻¹ : Kˣ) : K) :=
+      rCheckFund q q⁻¹ - rCheckFundInv q q⁻¹ = (q - q⁻¹) • (1 : Matrix (Fin 4) (Fin 4) K) ∧
+      0 < q - q⁻¹ :=
   ⟨spin_half_tensor_triplet_rank,
    dot3_cross3_self_left u v,
    dot3_cross3_self_right u v,
    cross3_lagrange_identity u v,
-   rCheckFund_clasp_diff (q : K) ((q⁻¹ : Kˣ) : K),
+   rCheckFund_clasp_diff q q⁻¹,
    right_hand_clasp_pos hq⟩
 
 /-! ## §3 Tellegen Gyrator, Zero Magnetic Work, Faraday–Lenz Sign, & Emergent Inductance -/
@@ -465,23 +445,19 @@ def gyratorMat (γ : R) : Matrix (Fin 2) (Fin 2) R :=
 theorem capMat_det (qinv : R) : (capMat qinv).det = qinv := by
   simp [capMat, Matrix.det_fin_two_of]
 
-/-- Cleared `[CommRing R]` decomposition of `E_std` via `QOU.Core.QStep.stepBwd`:
+/-- Cleared `[CommRing R]` decomposition of `E_std` via `QStep.stepBwd`:
 `2 • E_std(q⁻¹) = stepBwd(q⁻¹) • σ_x + G_{1 + q⁻¹}`. -/
 theorem capMat_two_smul_decomp (qinv : R) :
-    (2 : R) • capMat qinv = QOU.Core.QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv) := by
+    (2 : R) • capMat qinv = QStep.stepBwd qinv • symExchMat + gyratorMat (1 + qinv) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [capMat, symExchMat, gyratorMat, QOU.Core.QStep.stepBwd] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> ring
 
-/-- Exact decomposition `E_std(q⁻¹) = (stepBwd(q⁻¹)/2) • σ_x + G_{(1 + q⁻¹)/2}` over any
-commutative ring in which `2` is a unit (`/2` is `Ring.inverse 2`). -/
-theorem capMat_sym_gyrator_decomp {K : Type*} [CommRing K] (h2 : IsUnit (2 : K)) (qinv : K) :
-    capMat qinv = (QOU.Core.QStep.stepBwd qinv * Ring.inverse 2) • symExchMat +
-      gyratorMat ((1 + qinv) * Ring.inverse 2) := by
-  have hI : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2
+/-- Exact `[Field K]` decomposition `E_std(q⁻¹) = (stepBwd(q⁻¹)/2) • σ_x + G_{(1 + q⁻¹)/2}`. -/
+theorem capMat_sym_gyrator_decomp {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (q : K) :
+    capMat q⁻¹ = (QStep.stepBwd q⁻¹ / 2) • symExchMat + gyratorMat ((1 + q⁻¹) / 2) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [capMat, symExchMat, gyratorMat, QOU.Core.QStep.stepBwd] <;>
-    first | ring1 | linear_combination (-1 : K) * hI | linear_combination qinv * hI
+    simp [capMat, symExchMat, gyratorMat, QStep.stepBwd] <;> field_simp [h2] <;> ring
 
 /-- Gyrator constitutive equations with Faraday–Lenz opposing sign:
 `v₀ = +γ i₁` and `v₁ = -γ i₀`. -/
@@ -519,51 +495,46 @@ end Gyrator
 
 section OrderedGyrator
 
-variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Gyrator modulus `γ(q) = (1 + q⁻¹) / 2` extracted from `E_std(q⁻¹)` (`/2` is
-`Ring.inverse 2`). -/
-noncomputable def gyratorModulus (q : Kˣ) : K :=
-  (1 + ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2
+/-- Gyrator modulus `γ(q) = (1 + q⁻¹) / 2` extracted from `E_std(q⁻¹)`. -/
+def gyratorModulus (q : K) : K :=
+  (1 + q⁻¹) / 2
 
 /-- Emergent inductance `L_eff(q, C) = γ(q)² C`. -/
-noncomputable def emergentInductance (q : Kˣ) (C : K) : K :=
+def emergentInductance (q C : K) : K :=
   gyratorModulus q ^ 2 * C
 
-theorem gyrator_modulus_pos {q : Kˣ} (hq : 0 < (q : K)) (h2 : IsUnit (2 : K)) :
-    0 < gyratorModulus q := by
+theorem gyrator_modulus_pos {q : K} (hq : 0 < q) : 0 < gyratorModulus q := by
   unfold gyratorModulus
-  exact mul_pos (add_pos zero_lt_one (val_inv_pos hq)) (inverse_pos_of_isUnit h2 zero_lt_two)
+  exact div_pos (add_pos zero_lt_one (inv_pos.mpr hq)) zero_lt_two
 
 /-- For `q > 0` and capacitance `C > 0`, emergent inductance `L_eff = γ(q)² C` is strictly positive. -/
-theorem emergent_inductance_pos {q : Kˣ} {C : K} (hq : 0 < (q : K)) (h2 : IsUnit (2 : K))
-    (hC : 0 < C) : 0 < emergentInductance q C := by
+theorem emergent_inductance_pos {q C : K} (hq : 0 < q) (hC : 0 < C) :
+    0 < emergentInductance q C := by
   unfold emergentInductance
-  exact mul_pos (pow_pos (gyrator_modulus_pos hq h2) 2) hC
+  exact mul_pos (sq_pos_of_pos (gyrator_modulus_pos hq)) hC
 
 /-- Two capacitors `C₁, C₂ > 0` coupled through `G_{γ(q)}` form a lossless `LC` resonator with
-strictly positive squared eigenfrequency `ω₀² = (γ(q)² C₁ C₂)⁻¹ > 0` (`Ring.inverse` of a unit). -/
-theorem lc_gyrator_eigenfreq_pos {q : Kˣ} {C1 C2 : K} (hq : 0 < (q : K)) (h2 : IsUnit (2 : K))
-    (hC1 : 0 < C1) (hC2 : 0 < C2) (hω : IsUnit (gyratorModulus q ^ 2 * C1 * C2)) :
-    0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) :=
-  inverse_pos_of_isUnit hω (mul_pos (mul_pos (pow_pos (gyrator_modulus_pos hq h2) 2) hC1) hC2)
+strictly positive squared eigenfrequency `ω₀² = (γ(q)² C₁ C₂)⁻¹ > 0`. -/
+theorem lc_gyrator_eigenfreq_pos {q C1 C2 : K} (hq : 0 < q) (hC1 : 0 < C1) (hC2 : 0 < C2) :
+    0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹ := by
+  exact inv_pos.mpr (mul_pos (mul_pos (sq_pos_of_pos (gyrator_modulus_pos hq)) hC1) hC2)
 
 /-- **Theorem 3 (`suq2_cap_gyrator_and_emergent_inductance`):**
 Packages the `E_std` symmetric+gyrator decomposition, identical zero power `iᵀ G_γ i = 0`,
 inductive impedance inversion `v₀ = L_eff s i₀`, `L_eff = γ(q)² C > 0`, and `ω₀² > 0`. -/
-theorem suq2_cap_gyrator_and_emergent_inductance {q : Kˣ} {C C1 C2 : K}
-    (hq : 0 < (q : K)) (h2 : IsUnit (2 : K)) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
-    (hω : IsUnit (gyratorModulus q ^ 2 * C1 * C2)) (i : Fin 2 → K) :
-    capMat ((q⁻¹ : Kˣ) : K) =
-        ((1 - ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
+theorem suq2_cap_gyrator_and_emergent_inductance {q C C1 C2 : K}
+    (hq : 0 < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2) (i : Fin 2 → K) :
+    capMat q⁻¹ = ((1 - q⁻¹) / 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
       i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
         i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
       0 < emergentInductance q C ∧
-      0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) :=
-  ⟨capMat_sym_gyrator_decomp h2 _,
+      0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹ :=
+  ⟨capMat_sym_gyrator_decomp two_ne_zero q,
    gyrator_power_zero (gyratorModulus q) i,
-   emergent_inductance_pos hq h2 hC,
-   lc_gyrator_eigenfreq_pos hq h2 hC1 hC2 hω⟩
+   emergent_inductance_pos hq hC,
+   lc_gyrator_eigenfreq_pos hq hC1 hC2⟩
 
 end OrderedGyrator
 
@@ -618,22 +589,23 @@ theorem tlSignedLoopWeight_succ {R : Type*} [CommRing R] (δ : R) (β1 : ℕ) :
 
 section OrderedLoop
 
-variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 theorem abs_tlSignedLoopWeight {δ : K} (hδ : 0 ≤ δ) (β1 : ℕ) :
     |tlSignedLoopWeight δ β1| = δ ^ β1 := by
   unfold tlSignedLoopWeight
   rw [abs_pow, abs_neg, abs_of_nonneg hδ]
 
-/-- Strict AM–GM inequality `[2]_q = q + q⁻¹ > 2` for every unit `q > 0` with `q ≠ 1`. -/
-theorem twoQ_gt_two_of_pos_ne_one {q : Kˣ} (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) :
-    2 < (q : K) + ((q⁻¹ : Kˣ) : K) := by
-  have hm : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
-  have hsq : 0 < ((q : K) - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hq1)
-  have hp := mul_pos hsq (val_inv_pos hq0)
-  have e : ((q : K) - 1) ^ 2 * ((q⁻¹ : Kˣ) : K) = (q : K) + ((q⁻¹ : Kˣ) : K) - 2 := by
-    linear_combination ((q : K) - 2) * hm
-  linarith
+/-- Strict AM–GM inequality `[2]_q = q + q⁻¹ > 2` for every `q > 0` with `q ≠ 1`. -/
+theorem twoQ_gt_two_of_pos_ne_one {q : K} (hq0 : 0 < q) (hq1 : q ≠ 1) :
+    2 < q + q⁻¹ := by
+  have hsq : 0 < (q - 1) ^ 2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hq1)
+  have hdiv : 0 < (q - 1) ^ 2 / q := div_pos hsq hq0
+  have heq : (q - 1) ^ 2 / q = q + q⁻¹ - 2 := by
+    field_simp [hq0.ne']
+    ring
+  rw [heq] at hdiv
+  exact sub_pos.mp hdiv
 
 /-- Bernoulli lower bound `1 + β₁ (δ - 1) ≤ δ^{β₁}` for `δ ≥ 1`. -/
 theorem tlLoopWeight_bernoulli_lower {δ : K} (hδ : 1 ≤ δ) (β1 : ℕ) :
@@ -681,14 +653,13 @@ theorem tlLoopWeight_K4_strict_superadditive {δ : K} (hδ2 : 2 < δ) :
 For `q > 0, q ≠ 1`, the cycle ranks of `K₂, K₃, K₄` are `0, 1, 3`, the loop modulus `[2]_q`
 satisfies `2 < q + q⁻¹`, and the `K₄` loop weight `(q + q⁻¹)³` strictly beats both `8` and the
 3-loop additive bound `1 + 3((q + q⁻¹) - 1)`. -/
-theorem skein_cycle_weight_super_additive {q : Kˣ} (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) :
+theorem skein_cycle_weight_super_additive {q : K} (hq0 : 0 < q) (hq1 : q ≠ 1) :
     completeGraphCycleRank 2 = 0 ∧
       completeGraphCycleRank 3 = 1 ∧
       completeGraphCycleRank 4 = 3 ∧
-      2 < (q : K) + ((q⁻¹ : Kˣ) : K) ∧
-      1 + 3 * (((q : K) + ((q⁻¹ : Kˣ) : K)) - 1) <
-        ((q : K) + ((q⁻¹ : Kˣ) : K)) ^ completeGraphCycleRank 4 ∧
-      8 < ((q : K) + ((q⁻¹ : Kˣ) : K)) ^ completeGraphCycleRank 4 := by
+      2 < q + q⁻¹ ∧
+      1 + 3 * ((q + q⁻¹) - 1) < (q + q⁻¹) ^ completeGraphCycleRank 4 ∧
+      8 < (q + q⁻¹) ^ completeGraphCycleRank 4 := by
   have h2q := twoQ_gt_two_of_pos_ne_one hq0 hq1
   rcases tlLoopWeight_K4_strict_superadditive h2q with ⟨hsup, h8⟩
   refine ⟨cycleRank_K2, cycleRank_K3, cycleRank_K4, h2q, ?_, ?_⟩
@@ -710,32 +681,30 @@ Combines:
 4. Tetrahedral cycle-rank jump `0, 1, 3` and strict `[2]_q³ > 8` loop amplification. -/
 theorem suq2_network_electrodynamics_package
     {V E K : Type*} [Fintype V] [DecidableEq V] [Fintype E]
-    [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     {G : DirectedOpenGraph V E} {J : E → K} (hJ : CartanWeightConserving G J)
-    {q : Kˣ} {C C1 C2 : K} (hq1 : 1 < (q : K)) (h2 : IsUnit (2 : K)) (hC : 0 < C) (hC1 : 0 < C1)
-    (hC2 : 0 < C2) (hω : IsUnit (gyratorModulus q ^ 2 * C1 * C2))
+    {q C C1 C2 : K} (hq1 : 1 < q) (hC : 0 < C) (hC1 : 0 < C1) (hC2 : 0 < C2)
     (u v : Fin 3 → K) (i : Fin 2 → K) :
     (∑ w ∈ univ.filter (fun w => G.isInternal w = false), nodalNetCurrent G J w) = 0 ∧
       Fintype.card (Fin 2 × Fin 2) - Fintype.card (Fin 1) = 3 ∧
       dot3 (cross3 u v) (cross3 u v) + (dot3 u v) ^ 2 = dot3 u u * dot3 v v ∧
-      0 < (q : K) - ((q⁻¹ : Kˣ) : K) ∧
-      capMat ((q⁻¹ : Kˣ) : K) =
-        ((1 - ((q⁻¹ : Kˣ) : K)) * Ring.inverse 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
+      0 < q - q⁻¹ ∧
+      capMat q⁻¹ = ((1 - q⁻¹) / 2) • symExchMat + gyratorMat (gyratorModulus q) ∧
       i 0 * (gyratorMat (gyratorModulus q) *ᵥ i) 0 +
         i 1 * (gyratorMat (gyratorModulus q) *ᵥ i) 1 = 0 ∧
       0 < emergentInductance q C ∧
-      0 < Ring.inverse (gyratorModulus q ^ 2 * C1 * C2) ∧
-      8 < ((q : K) + ((q⁻¹ : Kˣ) : K)) ^ completeGraphCycleRank 4 := by
-  have hq0 : 0 < (q : K) := lt_trans zero_lt_one hq1
-  have hqne : (q : K) ≠ 1 := ne_of_gt hq1
+      0 < (gyratorModulus q ^ 2 * C1 * C2)⁻¹ ∧
+      8 < (q + q⁻¹) ^ completeGraphCycleRank 4 := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq1
+  have hqne : q ≠ 1 := ne_of_gt hq1
   exact ⟨boundary_kcl_of_intertwiner hJ,
     spin_half_tensor_triplet_rank,
     cross3_lagrange_identity u v,
     right_hand_clasp_pos hq1,
-    capMat_sym_gyrator_decomp h2 _,
+    capMat_sym_gyrator_decomp two_ne_zero q,
     gyrator_power_zero (gyratorModulus q) i,
-    emergent_inductance_pos hq0 h2 hC,
-    lc_gyrator_eigenfreq_pos hq0 h2 hC1 hC2 hω,
+    emergent_inductance_pos hq0 hC,
+    lc_gyrator_eigenfreq_pos hq0 hC1 hC2,
     (skein_cycle_weight_super_additive hq0 hqne).2.2.2.2.2⟩
 
 end QOU.Core.Suq2NetworkElectrodynamics

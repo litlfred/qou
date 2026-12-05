@@ -176,15 +176,26 @@ def _mk_over_mpi_at(q: mpf) -> mpf:
 
 
 def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
-    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3."""
+    """Conditional pivotal T^3 weight-trace base Q_beta(m_e, q) on Borromean V^3.
+
+    Per-state normalisation (owner rulings 2026-12-05: card
+    ``cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF`` "Per-state expectation (/ dim W)",
+    and card ``cmsg_011bkBLBMGfXd4kzKFRJBWKuPTKzXm6bvwE7USSsfJUztR`` "Per-state, divide by 3"
+    for this row): each nucleon sector's K-weighted trace is divided by dim W = 3, not by the
+    Markov normalisation [2]^3 = (q^2+1)^3/q^3, so eps = ([2]^3/3) * eps_flavour(V^3). Same as
+    ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
+    ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
+    (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+    """
     q2: mpf = q ** 2
     poly: mpf = (
         q ** 12 - mpf(3) * q ** 10 + mpf(3) * q ** 8 - mpf(5) * q ** 6
         + mpf(3) * q ** 4 - mpf(3) * q2 + mpf(1)
     )
     eps_flavour: mpf = abs((q2 - mpf(1)) * poly / (q ** 4 * (q2 + mpf(1)) ** 3))
+    per_state: mpf = (q2 + mpf(1)) ** 3 / (mpf(3) * q ** 3)
     e0_tower: mpf = qbeta_e0.canonical(q=q, m_e=m_e)
-    return eps_flavour * e0_tower
+    return per_state * eps_flavour * e0_tower
 
 
 def _tm_log_abs_skein(z_p: int, n_n: int, q: mpf) -> mpf:

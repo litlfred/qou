@@ -61,6 +61,8 @@ primitive would have repeated it.
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms. `qou-clx8` is explicit
 that closing it does not move the sum rule; Route 5 is a restatement.
+
+Archimedean step: T1 `analyticOnNhd_cLiTwoExt` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt

@@ -16,7 +16,7 @@ universe w' w v u
 
 open CategoryTheory Opposite TopologicalSpace
 
-namespace QOU.CentralExtension
+namespace CentralExtension
 
 namespace Cech
 
@@ -510,4 +510,4 @@ theorem exists_nthRoot_iff :
 
 end Cech
 
-end QOU.CentralExtension
+end CentralExtension

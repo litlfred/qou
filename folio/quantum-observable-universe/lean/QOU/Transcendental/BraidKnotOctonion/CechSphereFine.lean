@@ -31,7 +31,7 @@ lemma; that is step P4 in `CechSphereGood`, which gives the instance
 -- Ref: [manuscript] lifting-and-descent, route R3, surface step C2
 -/
 open CategoryTheory Opposite TopologicalSpace
-namespace QOU.CentralExtension.Cech
+namespace CentralExtension.Cech
 open CechGerbe
 
 section PullPull
@@ -419,4 +419,4 @@ theorem exists_fine {η : ℝ} (hη : 0 < η) :
   · have := hL j; linarith
   · have := hM j; linarith
 
-end QOU.CentralExtension.Cech
+end CentralExtension.Cech
