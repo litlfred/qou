@@ -136,7 +136,14 @@ PRs: 11275, 11276. User ruled option A (U-1) at 15:09Z. _(thread to update)_
 - Updated-at: 2026-12-05T01:05Z
 
 ### Fix mathlib4 sidebar and module tables — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuR3GvwruJHDLF1mChMRn8gi
-_(thread to update)_
+- **Purpose:** the shared QA report page (one data shape and renderer for every QA report: swappable views, filters, drop-down detail panels that load on demand, actionable messages), plus earlier mathlib4 volume site and Lean viewer fixes.
+- **Status:** done and merged: cat-harness-tools #2611, #2619, #2620 (shared page, filters, drop-down panels); fhir-harness #469 (FHIR integrated QA viewer beside Publisher qa.html); cat-harness #1467 (actionable-check-message convention); folio-assistant-core #939; folio-assistant-sci #263.
+- **Open PRs:** folio-assistant-sci #264 (Lean viewer light/dark + lean-volume-qa on the shared page): only red gate is `gen:jsonld:check`, which is red on main too and clears once folio-assistant #3229 (re-pin past cat-harness #1470) merges; then re-run its checks. folio-assistant-core #932 (∀ pane Mathlib links): needs user tap.
+- **Branches:** sci `claude/project-thread-lean-viewer-site-scheme`; core #932's branch.
+- **Beans:** none of its own.
+- **Waiting on user:** merge taps for sci #264 (after re-run) and core #932.
+- **Next step:** after #3229 merges, re-run sci #264 checks. Then continue the review of all QA check messages so each names what failed and what to do (checkers in cat-harness-tools `qa-checkers-extended.ts`/`qa-checkers-uses.ts` and sci `qa-checkers-uses/wall/triviality/vacuity.ts`; confirm qa-sweep persists hits into `evidence`). Also: write the KG skill/process with I/O contract for the shared QA page and link it from chunk-capacity §QA reports; re-pin cat-harness-tools in the mathlib4 fork.
+- **Updated:** 2026-12-05T01:05Z
 
 ### Report mathlib4 fork narrative backfill status — https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuMRCcEtgxDAFvjwPTofjtbp
 Blocked on user (Pages / default branch). _(thread to update)_
