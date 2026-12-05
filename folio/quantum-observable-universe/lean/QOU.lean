@@ -2866,6 +2866,11 @@ import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.TetrahedronDimerPacking
+import QOU.Transcendental.MathlibExt.Polylog.Basic
+import QOU.Transcendental.MathlibExt.Polylog.DilogBridge
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Transcendental.Core.PolylogLocatedCut
 import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Core.BlochDefectJet
@@ -2873,10 +2878,8 @@ import QOU.Transcendental.Core.BlochDefectJet
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 import QOU.Transcendental.MassTheory.HeatKernelLeadingCoeffGaussian
 import QOU.Core.HeatKernelDividedPower
-import QOU.Transcendental.Core.GeometricSeriesLocatedCut
 import QOU.Transcendental.MassTheory.BernoulliInvExpSeries
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
-import QOU.Transcendental.Core.InvSquareRateLocatedCut
 import QOU.Transcendental.MassTheory.BlochDefectCalculus
 import QOU.Transcendental.MassTheory.BlochDefectCalculusInstance
 import QOU.Transcendental.MassTheory.GaussMassLatticeTheta
