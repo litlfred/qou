@@ -1,9 +1,10 @@
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp, pickle, mpmath as mp, random
 q=sp.symbols('q'); V=sp.symbols('f0 f1 f01 p0 p1 p01')
 eqs=pickle.load(open('/tmp/g/eqs.pkl','rb'))
 import importlib.util,sys
 for qq in [sp.Integer(2),sp.Rational(111,100)]:
-    vals=[e.subs(q,qq) for e in eqs]; F=sp.lambdify(V,vals,'mpmath'); mp.mp.dps=30
+    vals=[e.subs(q,qq) for e in eqs]; F=sp.lambdify(V,vals,'mpmath'); set_compute_dps(30)
     qf=mp.mpf(qq.p)/qq.q; h=qf-1/qf
     # characters of photon on irreps: trivial, sign, 2dim trace
     # sigma0->q,sigma1->q ; V->1 ; sign: -1/q,-1/q, V->1; 2dim: need traces of s0,s1,V

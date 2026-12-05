@@ -1,6 +1,7 @@
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sympy as sp, pickle, mpmath as mp, random
 q=sp.symbols('q'); V=sp.symbols('f0 f1 f01 p0 p1 p01')
-eqs=pickle.load(open('/tmp/g/eqs.pkl','rb')); mp.mp.dps=30
+eqs=pickle.load(open('/tmp/g/eqs.pkl','rb')); set_compute_dps(30)
 for qq in [sp.Integer(2),sp.Rational(111,100)]:
     F=sp.lambdify(V,[e.subs(q,qq) for e in eqs],'mpmath')
     sols=[];random.seed(3)
