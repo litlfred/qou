@@ -240,6 +240,60 @@ in 4 S5-orbits (Addendum 4) and does not fix a first member of the cycle. The el
 Reading and not derived. Closed here; the open items are the premise itself and the non-canonical
 starting point of the Z3 cycle.
 
+## Addendum 8: Kummer / μ₃ / Cartier-dual reading
+
+**Corpus.** Cartier duality exists in Lean only as the formal-group step
+`LiftingDescent/Cartier.lean` (divided-power bialgebra = `Dist` of a formal group law; Leitner 2005 Prop. 4.2.7)
+and the Ĝ_m logarithm (`GmLogMorphism.lean`, `ExpHalfTruncGm.lean`). The
+Prym class enters `BringPrymRiemannRochGenerations.lean` as `kummerClass` with `three_torsion`
+inside a hypothesis class. No file ties the Kummer sequence to the Weil pairing on Pic⁰[3].
+
+**Standard facts used (textbook, not re-derived here; Kummer theory, Mumford *Abelian Varieties* §20,
+Waterhouse, Oort–Tate for order-p group schemes):**
+`1 → μ₃ → G_m → G_m → 1` gives Pic⁰(C)[3] ≅ H¹(C, μ₃) over a base where 3 is invertible, and the
+Weil pairing `e₃ : J[3] × J[3] → μ₃` is alternating, nondegenerate and equivariant for automorphisms of C
+(automorphisms act trivially on μ₃ over ℂ). Cartier dual of Z/3 is μ₃.
+
+**What integration does and does not do.**
+1. Two different Z/3's appear and must not be conflated: the coefficient group μ₃ (target of `e₃`, Kummer
+   kernel) and the symmetry Z3 ⊂ N_{S5}(A4) cycling the A4-fixed triple. The Kummer picture
+   fixes neither a first member of the Z3 cycle nor the class L.
+2. Identifying μ₃ ≅ Z/3 (needed to speak of H¹ with F₃-coefficients, as in the 8-dim module M) requires a
+   primitive root. Lean: `KummerRootChoiceTorsor.sq_is_other_root` proves over any integral domain that the
+   two primitive roots are exchanged by x ↦ x², with `1 + x + x² = 0`. So the choice is a Z/2-torsor,
+   i.e. a sign; in the pairing it is the orientation of `e₃`, the same Z/2 as the L/R parity (N37/G9).
+3. So the Kummer reading **restates** the labelling ambiguity as the sign of the Weil pairing; it does not
+   remove it. A genuine gain would be an independent source of orientation (e.g. complex conjugation on
+   the Bring curve defined over a real form); not found in corpus, not claimed.
+4. The ζ³ = 1 target (N29) is available as the arithmetic of μ₃ itself, but only conditionally on the
+   premise that the Reeb step acts through μ₃; unproved.
+
+Status: conditional only; no ruling recorded; no N row closed. Lean:
+`folio/quantum-observable-universe/lean/QOU/StandardModel/KummerRootChoiceTorsor.lean` (lean-direct exit 0, no sorry).
+Still open: quaternion/octonion readings, adeles/group schemes.
+
+## Addendum 9: quaternion and octonion readings
+
+**Quaternions (icosians, Hurwitz).** The binary icosahedral group 2I ⊂ unit quaternions (the icosians) double
+covers A5; its subgroup 2T (binary tetrahedral, Hurwitz units) double covers A4 ⊃ V4, with Q8 = {±1,±i,±j,±k} covering V4.
+The Z3 of the A4-normaliser is conjugation by ω = (−1+i+j+k)/2. Lean
+(`HurwitzOmegaCyclesImaginaryUnits.lean`, exit 0, no sorry): ω³ = 1 and conjugation by ω sends i ↦ k ↦ j ↦ i.
+So the quaternion picture is the audit's own finding in different words: the triple is {i,j,k} = the three
+nonidentity elements of V4 = the A4-restricted irreducible 3, with a cyclic Z3 and no distinguished start. The icosian
+structure adds nothing that selects a first member; the Z3 orientation (i→k→j vs the reverse) is again a Z/2 choice
+(ω versus ω̄), the same parity as in addendum 8.
+
+**Octonions (G2, triality).** Existing thread: [`2026-12-04-bring-s3-cover-wg2-octonion.md`](2026-12-04-bring-s3-cover-wg2-octonion.md)
+realises W(G2) = S3 × Z/2 in Aut(𝕆), with S3 permuting the three complex colour lines of e₁^⊥ ≅ ℂ³.
+Spectrum check on Im 𝕆 (7-dim), by hand: the generation Z3 (SO(3) = Aut(ℍ) ⊂ G2 acting on 𝕆 = ℍ ⊕ ℍℓ) has
+eigenvalues 1 (×3), ω (×2), ω² (×2); the colour Z3 (cyclic permutation of the three lines plus e₁ fixed) has the
+same. Equal spectra are necessary, not sufficient, for G2-conjugacy; conjugacy is **not checked**. If they are
+conjugate, the generation triple and the colour triple would be identified up to the same Z/2, which is target (1)
+of the relay (generation triple ≅ colour W, equivariantly). That is a candidate, not a result.
+
+**N rows touched.** N5 (count 3 only, via the three units; the even ladder T(2,2g) is not selected), N30/N34 (only
+if the conjugacy above holds, and would bind colour and generation), N37/G9 (the Z/2 of ω vs ω̄). None closed.
+Literature not re-read this tranche (Conway–Smith, Baez on octonions, Dixon/Furey): cited from the existing audit only.
 ## Addendum 7: Lean conditional layer (`GenerationLabelConditional.lean`)
 
 File: `folio/quantum-observable-universe/lean/QOU/StandardModel/GenerationLabelConditional.lean`
