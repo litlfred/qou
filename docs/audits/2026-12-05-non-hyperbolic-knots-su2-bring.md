@@ -175,3 +175,24 @@ SnapPy volumes of the closed fillings are meaningless for the non-hyperbolic one
 
 **Trial count.** 4 braid words; 25 retriangulations per hyperbolic piece. **Scope of any negative:** (a), these words only; no other γγ word is claimed excluded.
 **Not allowed:** adjusting the words, adding bonds or choosing letters to land on 6₂ or 8₁₁.
+
+## 14. Results of the γγ closure probe (run after commit 2cc81463e)
+
+Probe [`gg_closure_identification_probe.py`](../../computations/probes/gg_closure_identification_probe.py), data `gg-closure-identification.json`. SnapPy 3.3.2, spherogram 2.4.1. Words exactly as preregistered in section 13.
+
+| Word | Strands | Components | Result |
+|---|---|---|---|
+| ²H free, `V³ ⊔ V³` | 6 | 6 | splits into **two Borromean rings**, L6a4 each, Vol 7.327725, all 25 retriangulations geometric |
+| ²H atom, bond `V(1)³` | 6 | 6 | one 16-crossing piece, **no** geometric triangulation in 25 trials (volume not defined) |
+| ²H atom, bond `V(2)³` | 6 | 6 | same: 16 crossings, 0 of 25 geometric |
+| ³H and ³He atom, bonds `V³` | 9 | 9 | one 26-crossing piece, 0 of 25 geometric |
+
+| Prediction | Outcome |
+|---|---|
+| P7: ≥ 6 components for ²H, ≥ 9 for ³H, so no 1-component knot | **Holds** (6 and 9). 6₂ and 8₁₁ cannot be these closures |
+| P8: no prime piece has Vol 4.40083 or 8.28632 | **Holds, but weakly.** The only geometric pieces are the two Borromean rings (7.327725). The atom closures returned no geometric structure at all, so no volume exists to compare. That is a failure of SnapPy to give a hyperbolic structure on spherogram's prime pieces, not a proof that the closures are non-hyperbolic; spherogram's connected-sum splitting may also be incomplete. Scope (a) |
+| P9: ³H and ³He are the same word | **Holds by construction**, since p and n coincide in the γγ rule |
+
+**Reading.** The γγ rule derives the nucleon (Borromean, which is the old ³He link) and, for A = 2, 3, a **multi-component link with no volume**, not 6₂ or 8₁₁. So the hand-assigned 6₂ and 8₁₁ are not derivable from the current γγ words; they are a different kind of object (one component, positive volume) and nothing in the derived words contains them. The ³H versus ³He distinction that the old assignment carried (8₁₁ against L6a4) disappears in the derived route.
+
+**What would be needed for a derivation** (stated, not done): a ruled γγ nuclear word (`qou-ales`, still open, the replacement of `nuc11_interleaved` and of the superseded interface letters) whose closure or whose Markov-trace data separates ²H, ³H, ³He. Until then the assigned knots remain labelled assignments by census and must not be quoted as derived.
