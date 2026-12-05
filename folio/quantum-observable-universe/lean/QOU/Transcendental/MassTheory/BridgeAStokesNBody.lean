@@ -91,10 +91,11 @@ noncomputable def nbodyForm (M : Fin n → Fin n → A) (z : Fin n → ℂ) : (F
   ∑ a, ∑ b, ((2 : ℂ)⁻¹ * (z a - z b)⁻¹) • (pairDiff a b).smulRight (M a b)
 
 theorem nbodyForm_apply (M : Fin n → Fin n → A) (z u : Fin n → ℂ) :
-    nbodyForm M z u = ∑ a, ∑ b, ((2 : ℂ)⁻¹ * (z a - z b)⁻¹ * (u a - u b)) • M a b := by
-  simp only [nbodyForm, ContinuousLinearMap.coe_sum', Finset.sum_apply,
-    ContinuousLinearMap.coe_smul', Pi.smul_apply, ContinuousLinearMap.smulRight_apply,
-    pairDiff_apply, smul_smul]
+    nbodyForm M z u = ∑ a, ∑ b, ((2 : ℂ)⁻¹ * (z a - z b)⁻¹ * (u a - u b)) • M a b :=
+  -- the `ArnoldSumBridge` bridge, then the Core evaluation formula
+  (LinearMap.congr_fun
+    (coe_arnoldSum _ (fun _ _ => rfl) (fun a b => (2 : ℂ)⁻¹ * (z a - z b)⁻¹) M) u).trans
+    (QOU.Core.ArnoldFormLinear.form_apply _ _ u)
 
 /-- For symmetric residues the form is the Arnold form `Σ_m u_m Σ_j (z_m − z_j)⁻¹ M_mj` of
 `LagrangianKZ`, so P2 is exactly the Arnold class used there. -/
@@ -115,13 +116,14 @@ read off the residue; nothing is chosen. -/
 theorem nbodyForm_eq_kzForm (ρ : Equiv.Perm (Fin n) →* A) {α β : ℂ} (hβ : β ≠ 0) :
     nbodyForm (pairResid ρ α β) = kzForm ρ (β / 2) (-α / β) := by
   funext z
-  refine ContinuousLinearMap.ext fun u => ?_
-  rw [nbodyForm_apply]
-  simp only [kzForm, ContinuousLinearMap.coe_sum', Finset.sum_apply,
-    ContinuousLinearMap.coe_smul', Pi.smul_apply, kzL_apply, smul_smul]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  simp only [pairResid, resid, Algebra.algebraMap_eq_smul_one]
-  match_scalars <;> field_simp
+  apply ContinuousLinearMap.coe_injective
+  -- both sides are bundled Arnold sums (`coe_arnoldSum`); compare their terms in Core
+  refine (coe_arnoldSum _ (fun _ _ => rfl) (fun a b => (2 : ℂ)⁻¹ * (z a - z b)⁻¹)
+    (pairResid ρ α β)).trans (Eq.trans ?_ (coe_arnoldSum _ (fun _ _ => rfl)
+      (fun a b => β / 2 * (z a - z b)⁻¹) (resid ρ (-α / β))).symm)
+  refine QOU.Core.ArnoldFormLinear.form_congr fun a b => ?_
+  rw [pairResid, resid, QOU.Core.ArnoldFormLinear.pairResid_rescale (mul_inv_cancel₀ hβ),
+    div_eq_mul_inv, neg_div, div_eq_mul_inv]
 
 /-- The `n`-body connection is flat on `Conf_n`, for every `n`. -/
 theorem nbodyForm_isFlatOn (ρ : Equiv.Perm (Fin n) →* A) {α β : ℂ} (hβ : β ≠ 0) :

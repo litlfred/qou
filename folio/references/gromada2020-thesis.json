@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gromada2020-thesis",
+  "type": "thesis",
+  "title": "Compact matrix quantum groups and their representation categories",
+  "author": [
+    {
+      "family": "Gromada",
+      "given": "Daniel"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "container-title": "Universität des Saarlandes (dissertation)",
+  "note": "Referenced source (text withheld, fair use): library/gromada2020-thesis/. Uploaded copy: dis.pdf."
+}

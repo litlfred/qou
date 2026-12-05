@@ -1,8 +1,8 @@
-The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image, the positron $e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ ([positron](#def:positron-knot)), has all crossings reversed.
+The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:electron-knot)). Its mirror image $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$ has all crossings reversed. Crossing reversal is time reversal; the [antiparticle](#def:antiparticle) is the dual-weight map, so the [positron](#def:positron-knot) is the electron word with dual weights, and the mirror word is the time-reversed electron.
 
 **Statement.**
 
-1. **Crossing reversal defines antiparticles.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the antihadron $\mathfrak{H}^{\sigma}$ of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
+1. **Crossing reversal is time reversal.** Replacing every constituent $K_i$ with its mirror $K_i^{\sigma}$ yields the time-reversed hadron $\mathfrak{H}^{\sigma}$ of a composite :refterm[hadron]{#hadron} $\mathfrak{H} = [K_1, \ldots, K_n]_p \oplus \mathcal{L}$. The braid word $\beta$ representing the linking has all crossing signs reversed.
 2. **Crossing energy sign reversal.** The [crossing energy](#def:crossing-energy) of $\mathfrak{H}$ is
 
    $$
@@ -18,7 +18,7 @@ The electron is the word $e^- = \sigma_0\sigma_1\sigma_0$ ([electron](#def:elect
    $$
 
    Positive crossings ($+q$) become negative ($-q^{-1}$) and vice versa.
-3. **:refterm[Coulomb charge]{#coulomb-charge} reversal.** The antisymmetric component of the crossing energy determines the Coulomb channel. This reverses sign: $Q(\mathfrak{H}^{\sigma}) = -Q(\mathfrak{H})$. The antiproton specifically carries $Q(\mathfrak{p}^{\sigma}) = -1$.
-4. **Topological mass invariance.** The mirror operation preserves the knot type and its hyperbolic volume. The topological mass of a particle equals that of its antiparticle: $m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) = m_{\mathrm{topological}}(\mathfrak{H})$.
+3. **:refterm[Coulomb charge]{#coulomb-charge} reversal.** The antisymmetric component of the crossing energy determines the Coulomb channel. This reverses sign: $Q(\mathfrak{H}^{\sigma}) = -Q(\mathfrak{H})$. For the proton the Borromean word is conjugate to its mirror, so $\mathfrak{p}^{\sigma}$ has the same word and the same trace as $\mathfrak{p}$; the antiproton is distinguished by its dual weights, not by $\sigma$.
+4. **Topological mass invariance.** The mirror operation preserves the knot type and its hyperbolic volume. The topological mass of a particle equals that of its time reversal (and, the word being unchanged, of its antiparticle): $m_{\mathrm{topological}}(\mathfrak{H}^{\sigma}) = m_{\mathrm{topological}}(\mathfrak{H})$.
 
 **Scope of item 3.** The quantity $Q$ in item 3 is the Coulomb channel of [the Coulomb charge](#def:coulomb-charge), which is not the electric charge. For a charged lepton the mirror word is the inverse word up to cyclic rotation (for the electron, $(\sigma_0\sigma_1\sigma_0)^{-1} = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$), so the antilepton closes to the same link with its orientation reversed. The electric-charge sign of the antilepton is this orientation reversal; the electric charge itself lives on the module ([what a lepton word carries](#rem:lepton-word-gauge-ledger)).

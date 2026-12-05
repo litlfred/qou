@@ -14,6 +14,9 @@ H₅ has 7 irreps with dims [1, 4, 5, 6, 5, 4, 1].
   Multi-dim: (4,1) dim 4, (3,2) dim 5, (3,1,1) dim 6, ...
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -93,7 +96,7 @@ def main():
     print("  Eigenvalue/Reeb extension to H₃, H₄, H₅")
     print("=" * 70)
 
-    vol41 = 2.0298832128
+    vol41 = _NI.VOL_4_1_10DP
 
     # Coverage tallies for the "extends beyond H₃" claim, kept for levels 4 and
     # 5 only — H₃ is the already-proved baseline this probe extends past.

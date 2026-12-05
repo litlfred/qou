@@ -48,6 +48,9 @@ Scope doc: docs/audits/2026-07-26-borromean-kashaev-positive-sum-feasibility.md.
 Audit-only; no wiring.  Witness: borromean-kashaev-positive-sum-probe.witness.json
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import hashlib
 import json
@@ -55,7 +58,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-G8 = 7.327724753  # 8 * Catalan constant = Vol(Borromean rings), 10 sig figs
+G8 = _NI.VOL_BORROMEAN_9DP  # 8 * Catalan constant = Vol(Borromean rings), 10 sig figs
 
 
 def probe(N: int):

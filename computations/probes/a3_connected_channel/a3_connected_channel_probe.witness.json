@@ -1,0 +1,71 @@
+{
+ "schema": "witness/v1",
+ "producer": "computations/probes/a3_connected_channel/a3_connected_channel_probe.py",
+ "computation": "a3-connected-channel",
+ "audit_only": true,
+ "free_parameters": 0,
+ "reads_measured_values": "comparison column only",
+ "q0Anchor": "proton",
+ "convention": "D",
+ "result": {
+  "2": {
+   "C_A_exact": "(q**4 - q**2 + 1)/q**2",
+   "C_A": "1.04370620853252",
+   "C_A_bar_even": "1.04370620853252",
+   "total_over_trc": "1.38492439155649",
+   "E_plus_MeV": "2.13063837805",
+   "B_primary_MeV": "2.22376050331",
+   "B_arm_b_MeV": "2.22376050331",
+   "n_terms": 2,
+   "n_connected_terms": 1,
+   "vs_AME": {
+    "D": {
+     "AME": "2.2245662",
+     "primary_pct": "-0.0362181",
+     "arm_b_pct": "-0.0362181"
+    }
+   }
+  },
+  "3": {
+   "C_A_exact": "(q**14 - q**10 + q**8 - q**4 + 2*q**2 - 1)/q**8",
+   "C_A": "1.61477574334106",
+   "C_A_bar_even": "1.12804272953879",
+   "total_over_trc": "2.44346866393984",
+   "E_plus_MeV": "4.5996184569",
+   "B_primary_MeV": "7.42735231283",
+   "B_arm_b_MeV": "5.18856615896",
+   "n_terms": 6,
+   "n_connected_terms": 3,
+   "vs_AME": {
+    "T": {
+     "AME": "8.4817962",
+     "primary_pct": "-12.4318",
+     "arm_b_pct": "-38.827"
+    },
+    "3He": {
+     "AME": "7.71804132",
+     "primary_pct": "-3.76636",
+     "arm_b_pct": "-32.7735"
+    }
+   }
+  },
+  "4": {
+   "C_A_exact": "(q**24 + q**20 - 2*q**18 + 2*q**14 - 2*q**12 + 3*q**8 - 3*q**6 + q**4 + q**2 - 1)/q**12",
+   "C_A": "3.39810773532818",
+   "C_A_bar_even": "1.63029526114752",
+   "total_over_trc": "5.27606976917616",
+   "E_plus_MeV": "8.2971487661",
+   "B_primary_MeV": "28.1946054032",
+   "B_arm_b_MeV": "13.5268023144",
+   "n_terms": 24,
+   "n_connected_terms": 13,
+   "vs_AME": {
+    "4He": {
+     "AME": "28.2956624",
+     "primary_pct": "-0.357147",
+     "arm_b_pct": "-52.1948"
+    }
+   }
+  }
+ }
+}
