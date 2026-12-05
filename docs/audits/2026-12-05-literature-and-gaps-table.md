@@ -71,7 +71,7 @@ Per-paper table, read depth and the half-twist probe in [`2026-12-05-uploads-ten
 | Gap | Papers added | What each gives | Verdict | Status of tests |
 |---|---|---|---|---|
 | **Binding, SU(4) structure, contact budget** | Lu et al. 1812.10928 | SU(4)-invariant pionless lattice interaction, one three-body contact, four fitted parameters | comparator / context (a fit) | none |
-| **Alpha-cluster binding, edge share** | Elhatisari et al. 1602.04539 | alpha-like energies as integer multiples of E(4He) for a nonlocal interaction; experiment gives 2.000, 3.257, 4.510, 5.677 | comparator | alpha-multiple ratio test stated, not run (needs production table) |
+| **Alpha-cluster binding, edge share** | Elhatisari et al. 1602.04539 | alpha-like energies as integer multiples of E(4He) for a nonlocal interaction; experiment gives 2.000, 3.257, 4.510, 5.677 | comparator | alpha-multiple differences run: FAIL. Model Δ_2 = B(8Be) − 2B(4He) = +4.39 MeV against −0.092 (strong part, not Coulomb); 4He itself −28.7 % |
 | **Electron word, half-twist** | Snyder–Tingley 0810.0084 | half-ribbon element, pivotal sign choice, Z/4 twist for sl4 | context | half-twist probe on H_3(q): 5 of 5 pass, electron (2,1) character 0 for all q (already recorded) |
 | **Hecke closures, cables** | Morton–Manchón 0707.2851 | Schur functions and Turaev basis of the Homfly skein | background | none |
 | **Torus-knot invariants** | Brini–Eynard–Mariño 1105.2012 | B-model curve for torus knots | background | none |
