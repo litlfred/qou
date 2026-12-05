@@ -63,7 +63,7 @@ except Exception as e:  # pragma: no cover
 me = _NI.M_E_MEV_11DP   # CODATA m_e (MeV)
 rho_F, A = 2, 4
 B_magic = rho_F * me * A * float(eightG)
-B_AME = _NI.AME2020_B_He4_MEV_4DP       # ⁴He AME2020 binding (MeV)
+B_AME = _NI.AME2020_B_He4_MEV       # ⁴He AME2020 binding (MeV)
 ratio = B_AME / B_magic
 print()
 print("=" * 66)

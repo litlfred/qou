@@ -77,7 +77,7 @@ def main():
     # Known knot volumes (m_e units)
     known = [
         ("²H (D)", 2, 1, AME_B_DEUTERON_MEV_VALIDATION, "6₂", 10.149),
-        ("³H (T)", 1, 2, _NI.AME2020_B_H3_MEV_6DP_ALT2, "8₁₁", 18.224),
+        ("³H (T)", 1, 2, _NI.AME2020_B_H3_MEV, "8₁₁", 18.224),
         ("³He", 2, 1, AME_B_HE3_MEV_VALIDATION, "L6a4", 16.356),
         ("⁴He", 2, 2, AME_B_HE4_MEV_VALIDATION, "𝓑₃ (8G)", 8 * float(catalan_G)),
     ]
@@ -97,9 +97,9 @@ def main():
         ("⁵He", 2, 3, None, "unbound (resonance, T½ ≈ 7e-22 s)"),
         ("⁵Li", 3, 2, None, "unbound (resonance, T½ ≈ 3e-22 s)"),
         ("⁶Li", 3, 3, float(AME_B_LI6_MEV_VALIDATION), None),
-        ("⁶He", 2, 4, _NI.AME2020_B_He6_MEV_5DP, None),
-        ("⁶Be", 4, 2, _NI.AME2020_B_Be6_MEV_5DP, None),
-        ("⁷Li", 3, 4, _NI.AME2020_B_Li7_MEV_5DP, None),
+        ("⁶He", 2, 4, _NI.AME2020_B_He6_MEV, None),
+        ("⁶Be", 4, 2, _NI.AME2020_B_Be6_MEV, None),
+        ("⁷Li", 3, 4, _NI.AME2020_B_Li7_MEV, None),
         ("⁷Be", 4, 3, _NI.AME2020_B_Be7_MEV, None),
     ]
 

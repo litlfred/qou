@@ -14,6 +14,8 @@ statement on the lower half plane, so that `D` is given by the Λ-sum on all of
 * `blochD_eq_lob_signed`: for `Im z ≠ 0`, the two cases together.
 
 -- Ref: [neumann-zagier1985] https://doi.org/10.1016/0040-9383(85)90004-7
+
+Archimedean step: T2 `blochD_eq_lob_signed` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 open Complex

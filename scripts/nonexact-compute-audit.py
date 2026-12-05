@@ -15,6 +15,8 @@ Clusters (each hit is one code token, comments and strings excluded):
   identify    pslq identify findpoly (a closed form guessed from digits)
   quadrature  quad quadgl quadts dblquad nsum odeint solve_ivp simpson trapz ...
   grid        linspace / logspace / meshgrid (scanning for a location)
+  measured_inverse  a root find whose target is a measured value, marked
+              `# measured-inverse: <reason>` on its line (never exact by nature)
   truncation  identifiers containing `trunc` (series cut at a fixed order)
   precision   mp.dps / mp.prec / getcontext().prec (a value only to N digits)
   literal     float literals with 4+ significant digits (a number typed in)
@@ -99,20 +101,44 @@ def scan_python(text: str) -> dict[str, int]:
         toks = list(tokenize.generate_tokens(io.StringIO(text).readline))
     except (tokenize.TokenError, IndentationError, SyntaxError):
         return out
-    prev = ["", ""]
-    for tok in toks:
-        if tok.type == tokenize.NAME and tok.string == "roots" and prev == ["np", "."]:
+    lines = text.split("\n")
+    sig = [t for t in toks if t.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT,
+                                             tokenize.INDENT, tokenize.DEDENT)]
+    for i, tok in enumerate(sig):
+        before = sig[i - 1].string if i else ""
+        after = sig[i + 1].string if i + 1 < len(sig) else ""
+        after2 = sig[i + 2].string if i + 2 < len(sig) else ""
+        if (tok.type == tokenize.NAME and tok.string == "roots" and before == "."
+                and i >= 2 and sig[i - 2].string == "np"):
             out["rootfind"] = out.get("rootfind", 0) + 1
-        if tok.type not in (tokenize.NL, tokenize.NEWLINE, tokenize.COMMENT):
-            prev = [prev[1], tok.string] if tok.string != "." else [prev[1], "."]
         if tok.type == tokenize.NAME:
+            # Not numeric methods (bean qou-sdx8): the stdlib `bisect` module
+            # (`import bisect`, `bisect.bisect_left`: sorted-list search) and SnapPy's
+            # argument-free `M.identify()` (census lookup by exact isometry
+            # signature, not an integer-relation guess).
+            if tok.string == "bisect" and (after == "." or before in ("import", "from")):
+                continue
+            if tok.string == "identify" and before == "." and after == "(" and after2 == ")":
+                continue
             for c, names in NAMES.items():
                 if tok.string in names:
+                    # A solve whose target is a MEASURED value (a diagnostic: "what
+                    # parameter would reproduce experiment") can never be exact; it is
+                    # counted in its own cluster, flagged by a `# measured-inverse:`
+                    # comment on the line (qou-sdx8, owner card 2026-12-04).
+                    if c == "rootfind" and "measured-inverse:" in lines[tok.start[0] - 1]:
+                        continue  # counted once per marked line below
                     out[c] = out.get(c, 0) + 1
             if "trunc" in tok.string.lower():
                 out["truncation"] = out.get("truncation", 0) + 1
         elif tok.type == tokenize.NUMBER and is_float(tok.string) and sig_digits(tok.string) >= 4:
             out["literal"] = out.get("literal", 0) + 1
+    # One per marked line, whether it calls a root finder or solves in closed form
+    # (e.g. a linear solve for a coefficient that makes a prediction equal a
+    # measured value): the target is measured either way.
+    mi = sum(1 for t in toks if t.type == tokenize.COMMENT and "measured-inverse:" in t.string)
+    if mi:
+        out["measured_inverse"] = out.get("measured_inverse", 0) + mi
     n = len(PREC.findall(text))
     if n:
         out["precision"] = n
@@ -225,7 +251,11 @@ def ratchet(res: dict, rebaseline: bool) -> int:
                 new.append(f)
                 continue
             for c, n in h.items():
-                if n > b.get(c, 0):
+                allowed = b.get(c, 0)
+                if c == "measured_inverse":
+                    # re-labelling a root find as a measured inverse is a move, not growth
+                    allowed += max(0, b.get("rootfind", 0) - h.get("rootfind", 0))
+                if n > allowed:
                     grew.append((f, c, b.get(c, 0), n))
         for f, b in base.items():
             for c, n in b.items():

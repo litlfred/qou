@@ -35,8 +35,8 @@ from _precision import set_compute_dps  # noqa: E402
 
 # AME2020 total binding (MeV)
 B_AME = {"D": float(AME_B_DEUTERON_MEV_VALIDATION), "3He": float(AME_B_HE3_MEV_VALIDATION), "4He": float(AME_B_HE4_MEV_VALIDATION),
-         "6Li": _NI.AME2020_B_Li6_MEV_6DP, "7Li": _NI.AME2020_B_Li7_MEV_6DP_ALT2, "12C": _NI.AME2020_B_C12_MEV_6DP,
-         "16O": _NI.AME2020_B_O16_MEV_6DP, "40Ca": _NI.AME2020_B_Ca40_MEV_3DP}
+         "6Li": _NI.AME2020_B_Li6_MEV, "7Li": _NI.AME2020_B_Li7_MEV, "12C": _NI.AME2020_B_C12_MEV,
+         "16O": _NI.AME2020_B_O16_MEV, "40Ca": _NI.AME2020_B_Ca40_MEV}
 SEQ = [("D", 1, 1), ("3He", 2, 1), ("4He", 2, 2), ("6Li", 3, 3),
        ("7Li", 3, 4), ("12C", 6, 6), ("16O", 8, 8), ("40Ca", 20, 20)]
 

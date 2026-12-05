@@ -39,6 +39,8 @@ hypothesis. For this reason the block is a conjecture (2026-11-21).
 `ℝ` throughout: the statement is about an archimedean norm and a real
 interval integral (`∫ … dt` over the volume measure), which are
 archimedean constructs.
+
+Archimedean step: T3 `tm_dilogarithm_evaluation` (T3: an integral or measure step; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.LiftingDescent

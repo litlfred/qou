@@ -1258,9 +1258,11 @@ def _alpha_em_inv_form_b_at(qq: mpf) -> mpf:
     h2 = (qq - 1 / qq) ** 2
     T = qq * _qb(9) * _qb(10) + mpf(8) / (12 * mp.pi)
     H = _qb(2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch (qou-sdx8)
+    # perturbative branch of 1/a = T + aH(1 - h^2 a), not the root nearest 1/137
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 

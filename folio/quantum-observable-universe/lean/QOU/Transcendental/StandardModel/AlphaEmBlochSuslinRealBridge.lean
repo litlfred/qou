@@ -54,7 +54,7 @@ namespace QOU.Transcendental.StandardModel
 namespace AlphaEmBlochSuslinRealBridge
 
 open QOU.QInteger (qIntBal)
-open QOU.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
+open _root_.QPochhammer (ArchimedeanLimit archimedeanLimit_zero LiTwo LiTwo_duplication)
 open _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogPartAConvergence _root_.DilogReflection _root_.BlochWignerLobachevsky
 open QOU.Archimedean
   (BlochSymmetric SuslinFiveTerm BlochSuslinRigidity blochSuslinRigidity_blochD

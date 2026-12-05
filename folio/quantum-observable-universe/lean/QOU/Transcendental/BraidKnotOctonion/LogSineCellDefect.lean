@@ -18,6 +18,8 @@ remainder) will evaluate this same right-hand side to
 with no range restriction on `n` (the identity is formal — every
 ingredient holds for arbitrary grid points), is what lets the later
 bricks work term-by-term.
+
+Archimedean step: T2 cell_defect_repr (the per-cell defect of log sine).
 -/
 
 /-

@@ -2,6 +2,7 @@ import QOU.Transcendental.MassTheory.ChainTraceFactorReal
 import BraidKnotOctonion.BorromeanMarkovTrace
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
+import QOU.Core.IntraOrderingInvarianceAlgebra
 
 /-!
 # The intra-nucleon ordering: what it moves, and what it provably cannot
@@ -60,19 +61,6 @@ open QOU.Mass.ChainTraceFactor QOU.BraidsAndKnots
 
 /-! ## The bond model cannot see the intra ordering -/
 
-/-- The chain ratio `tr_M(W_atom)/tr_M(W_free)` when the trace factors as
-`intra × interfaces`: the intra factor cancels. -/
-theorem chainRatio_eq_interfaceProd {F P : ℝ} (hF : F ≠ 0) : (F * P) / F = P :=
-  mul_div_cancel_left₀ _ hF
-
-/-- **Ordering invariance of the bond model.** Two intra orderings produce intra
-factors `F₁` and `F₂`; no hypothesis relates them — in the measurement they differ by
-up to `14.325×` — and yet the chain ratio is the same. This is why `L`, the three bond
-constants, and every log-ratio binding number are untouched by the ordering. -/
-theorem chainRatio_eq_of_intra {F₁ F₂ P : ℝ} (h₁ : F₁ ≠ 0) (h₂ : F₂ ≠ 0) :
-    (F₁ * P) / F₁ = (F₂ * P) / F₂ := by
-  rw [chainRatio_eq_interfaceProd h₁, chainRatio_eq_interfaceProd h₂]
-
 /-- **`L` is the interface sum whatever the intra ordering is.** For an arbitrary
 nonzero intra factor `F`, the bond constant read off the chain ratio is the sum of
 `-log(z + dᵢ)` over the interfaces. This is `ChainTraceFactor.neg_log_prod` transported
@@ -99,17 +87,6 @@ by `F₁/F₂` — the same `3.785 … 14.325` the probe measures on the traces 
 theorem chainDiff_scales {F₁ F₂ P : ℝ} (h₂ : F₂ ≠ 0) :
     F₁ - F₁ * P = (F₁ / F₂) * (F₂ - F₂ * P) := by
   field_simp
-
-/-- And it genuinely moves: the difference route distinguishes the orderings whenever
-the intra factors differ and the interface product is not `1`. (At `q₀` every factor
-`z + d` lies in `(0,1)`, so `P ≠ 1` holds for every nonempty chain.) -/
-theorem chainDiff_ne {F₁ F₂ P : ℝ} (hP : P ≠ 1) (hF : F₁ ≠ F₂) :
-    F₁ - F₁ * P ≠ F₂ - F₂ * P := by
-  intro hEq
-  apply hF
-  have h1 : F₁ * (1 - P) = F₂ * (1 - P) := by ring_nf; ring_nf at hEq; linarith
-  have : (1 : ℝ) - P ≠ 0 := sub_ne_zero.mpr (Ne.symm hP)
-  exact mul_right_cancel₀ this h1
 
 /-! ## The two confinement words are different objects
 

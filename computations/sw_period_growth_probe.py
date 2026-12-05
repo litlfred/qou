@@ -62,17 +62,22 @@ disc = sp.discriminant(P, X)
 # The discriminant's coefficients are exact integers; `complex(c)` used to push
 # them through float64 (a NO-FLOAT64 violation, AGENTS.md §probes-are-not-exempt).
 # Carry them as mpf instead.  Fixed 2026-09-03, bean qou-qx7j.
-bps = mp.polyroots([mp.mpf(int(c)) for c in sp.Poly(disc, z).all_coeffs()],
-                   maxsteps=200, extraprec=300)
+import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+_sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+from exact_algebraic import all_roots_mp  # exact: Z-poly + CRootOf cut (qou-sdx8)
+bps = all_roots_mp([int(c) for c in sp.Poly(disc, z).all_coeffs()], multiplicity=True)
 print("color-cubic branch points (disc_X=0):", [mp.nstr(b, 5) for b in bps])
 # verify order-2 branch: at z_k two cubic roots collide (gap → 0).
 # The collision is the whole point, so the default maxsteps=50 cannot resolve it
 # and mpmath raised NoConvergence here -- this probe did not run at all on main.
 zk = bps[0]
-roots = sorted(mp.polyroots([mp.mpf(1), zk + 1, zk**2 + zk + 1,
-                             zk**3 + zk**2 + zk + 1],
-                            maxsteps=200, extraprec=300),
-               key=lambda r: abs(r))
+# Exact (qou-sdx8): at a root of disc_X P the double root is the zero of the first
+# subresultant of (P, P_X), a rational function X0(z); the simple root follows
+# from Vieta, X1 = -(z+1) - 2 X0. No root finder at the branch point.
+_S1 = sp.Poly(sp.subresultants(P, sp.diff(P, X), X)[2], X)
+_X0 = sp.lambdify(z, sp.cancel(-_S1.all_coeffs()[1] / _S1.all_coeffs()[0]), "mpmath")
+_x0 = _X0(zk)
+roots = sorted([_x0, _x0, -(zk + 1) - 2 * _x0], key=lambda r: abs(r))
 gap_min = min(abs(roots[i] - roots[j]) for i in range(3) for j in range(i + 1, 3))
 print(f"min sheet-gap at a branch point = {mp.nstr(gap_min,4)} (→0 ⇒ square-root branch, exponent 1/2)")
 R = min(abs(zk) for zk in bps)  # convergence radius from z=0 (rough scale)

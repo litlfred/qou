@@ -66,7 +66,7 @@ namespace QOU.Core.ElectricalFoldingRebound
 open Finset
 open scoped Matrix
 open MathlibExt.Electrical
-open QOU.Core.QStep
+open _root_.QStep
 open YekutieliIntegration
 
 /-! ## §1. Primary Geometry: $q$-Tetrahedron Hinge-Fold Over an Edge (`Δ_q³ --e₁₂--> Δ_q²`) -/

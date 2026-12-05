@@ -42,7 +42,7 @@ namespace QOU.HeckeTemperleyLieb.TLCableBraiding
 open QOU.MathlibExt.TemperleyLieb QOU.MathlibExt.TemperleyLiebMarkov
 open QOU.HeckeTemperleyLieb.TLPositiveLoop
 
-variable {K : Type*} [Field K] {δ A : K}
+variable {K : Type*} [CommRing K] {δ A : K}
 
 /-! ## Generators and crossings by natural index -/
 
@@ -67,14 +67,14 @@ theorem E_of_lt {i : ℕ} (h : i < N) : E δ N i = e K δ adjFin ⟨i, h⟩ := d
 
 theorem X_of_lt {i : ℕ} (h : i < N) : X δ A N i = crossing δ A ⟨i, h⟩ := dif_pos h
 
-theorem X_eq {i : ℕ} (h : i < N) : X δ A N i = A • 1 - A⁻¹ • E δ N i := by
+theorem X_eq {i : ℕ} (h : i < N) : X δ A N i = A • 1 - Ring.inverse A • E δ N i := by
   rw [X_of_lt h, E_of_lt h]; rfl
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA in
 theorem E_eq {i : ℕ} (h : i < N) : E δ N i = A ^ 2 • 1 - A • X δ A N i := by
-  rw [X_eq h, smul_sub, smul_smul, smul_smul, mul_inv_cancel₀ hA, one_smul, sq]
+  rw [X_eq h, smul_sub, smul_smul, smul_smul, Ring.mul_inverse_cancel _ hA, one_smul, sq]
   abel
 
 include hA hδ in
@@ -109,7 +109,7 @@ theorem X_comm_X {i j : ℕ} (h : i + 2 ≤ j ∨ j + 2 ≤ i) : Commute (X δ A
 
 theorem Xi_comm_X {i j : ℕ} (h : i + 2 ≤ j ∨ j + 2 ≤ i) : Commute (Xi δ A N i) (X δ A N j) := by
   unfold Xi; split_ifs with hi
-  · have : crossingInv δ A ⟨i, hi⟩ = A⁻¹ • 1 - A • E δ N i := by rw [E_of_lt hi]; rfl
+  · have : crossingInv δ A ⟨i, hi⟩ = Ring.inverse A • 1 - A • E δ N i := by rw [E_of_lt hi]; rfl
     rw [this]
     exact ((Commute.one_left _).smul_left _).sub_left ((X_comm_E (Or.symm h)).symm.smul_left _)
   · exact Commute.one_left _
@@ -156,7 +156,7 @@ noncomputable def Hi (s : ℕ) : ℕ → TLFin K δ N
   | 0 => Xi δ A N s
   | m + 1 => Hi s m * Xi δ A N (s + m + 1)
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
 theorem H_mul_Hi (s : ℕ) : ∀ m, H δ A N s m * Hi δ A N s m = 1
@@ -253,7 +253,7 @@ noncomputable def Ci (s : ℕ) : ℕ → ℕ → TLFin K δ N
   | 0, m => Hi δ A N s m
   | n + 1, m => Hi δ A N (s + n + 1) m * Ci s n m
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
 theorem C_mul_Ci (s : ℕ) : ∀ n m, C δ A N s n m * Ci δ A N s n m = 1
@@ -418,7 +418,7 @@ theorem conj_of_gens {M : ℕ} {B : Type*} [Ring B] [Algebra K B]
   | add y z _ _ hy hz => rw [map_add, map_add, mul_add, add_mul, hy, hz]
   | mul y z _ _ hy hz => rw [map_mul, map_mul, ← mul_assoc, hy, mul_assoc, hz, mul_assoc]
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
 /-- **Naturality of the cable crossing, right block.** -/
@@ -490,7 +490,7 @@ theorem pl_D (t M : ℕ) (h : t + M ≤ N) : ∀ (n a : ℕ), a + n ≤ M →
     rw [map_mul, pl_D t M h n (a + 1) (by omega), pl_C t M h a 0 n (by omega)]
     rfl
 
-variable (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 variable (δ A N) in
 /-- The inverse half twist: `Di s (n+1) = Ci s n 0 · Di (s+1) n`. -/
@@ -639,16 +639,16 @@ end Twist
 
 section Cap
 
-variable {N : ℕ} (hA : A ≠ 0) (hδ : δ = A ^ 2 + A⁻¹ ^ 2)
+variable {N : ℕ} (hA : IsUnit A) (hδ : δ = A ^ 2 + Ring.inverse A ^ 2)
 
 include hA hδ in
 /-- A crossing absorbed by its own cap: `σᵢ eᵢ = −A⁻³ eᵢ`. -/
-theorem X_mul_E_self {i : ℕ} (h : i < N) : X δ A N i * E δ N i = (-(A⁻¹ ^ 3)) • E δ N i := by
+theorem X_mul_E_self {i : ℕ} (h : i < N) : X δ A N i * E δ N i = (-(Ring.inverse A ^ 3)) • E δ N i := by
   rw [X_eq h, sub_mul, smul_mul_assoc, one_mul, smul_mul_assoc, E_of_lt h, e_sq', smul_smul,
     ← sub_smul, hδ]
   congr 1
-  field_simp
-  ring
+  have e := Ring.mul_inverse_cancel _ hA
+  · linear_combination (-A) * e
 
 include hA hδ in
 /-- **A cap slides off a double crossing**: `e_{i+1} σᵢσᵢ₊₁σᵢ₊₁σᵢ = e_{i+1}`. -/
@@ -664,20 +664,26 @@ theorem E_mul_loop {i : ℕ} (h : i + 1 < N) :
   have hbab : b * (a * b) = b := by rw [← mul_assoc]; exact e_adjacent_fin (Or.inr rfl)
   have haba : a * (b * a) = a := by rw [← mul_assoc]; exact e_adjacent_fin (Or.inl rfl)
   -- cap slides: `b σᵢσᵢ₊₁ = −b a` and `a σᵢ₊₁σᵢ = −a b`
-  have h1 : b * ((A • 1 - A⁻¹ • a) * (A • 1 - A⁻¹ • b)) = -(b * a) := by
+  have h1 : b * ((A • 1 - Ring.inverse A • a) * (A • 1 - Ring.inverse A • b)) = -(b * a) := by
     simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
       ← mul_assoc, hbb]
     rw [mul_assoc b a b, hbab]
-    match_scalars <;> (try simp only [hδ]) <;> (field_simp; try ring)
-  have h2 : a * ((A • 1 - A⁻¹ • b) * (A • 1 - A⁻¹ • a)) = -(a * b) := by
+    have e := Ring.mul_inverse_cancel _ hA
+    match_scalars <;> (try simp only [hδ])
+    · linear_combination (-A^2 - Ring.inverse A^2) * e
+    · linear_combination (-1) * e
+  have h2 : a * ((A • 1 - Ring.inverse A • b) * (A • 1 - Ring.inverse A • a)) = -(a * b) := by
     simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul,
       ← mul_assoc, haa]
     rw [mul_assoc a b a, haba]
-    match_scalars <;> (try simp only [hδ]) <;> (field_simp; try ring)
-  calc b * ((A • 1 - A⁻¹ • a) * (A • 1 - A⁻¹ • b) * ((A • 1 - A⁻¹ • b) * (A • 1 - A⁻¹ • a)))
-      = (b * ((A • 1 - A⁻¹ • a) * (A • 1 - A⁻¹ • b))) *
-          ((A • 1 - A⁻¹ • b) * (A • 1 - A⁻¹ • a)) := by simp only [mul_assoc]
-    _ = -(b * (a * ((A • 1 - A⁻¹ • b) * (A • 1 - A⁻¹ • a)))) := by
+    have e := Ring.mul_inverse_cancel _ hA
+    match_scalars <;> (try simp only [hδ])
+    · linear_combination (-A^2 - Ring.inverse A^2) * e
+    · linear_combination (-1) * e
+  calc b * ((A • 1 - Ring.inverse A • a) * (A • 1 - Ring.inverse A • b) * ((A • 1 - Ring.inverse A • b) * (A • 1 - Ring.inverse A • a)))
+      = (b * ((A • 1 - Ring.inverse A • a) * (A • 1 - Ring.inverse A • b))) *
+          ((A • 1 - Ring.inverse A • b) * (A • 1 - Ring.inverse A • a)) := by simp only [mul_assoc]
+    _ = -(b * (a * ((A • 1 - Ring.inverse A • b) * (A • 1 - Ring.inverse A • a)))) := by
           rw [h1, neg_mul, mul_assoc]
     _ = b := by rw [h2, mul_neg, neg_neg, hbab]
 

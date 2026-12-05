@@ -55,7 +55,7 @@ the whole statement is empty rather than false.
 
 namespace QOU.SchurWeyl.WtraceRadicalTwoRow
 
-open YoungDiagram QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeInclusion
+open YoungDiagram QOU.Mathlib _root_.PermInversion QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep QOU.SchurWeyl.HeckeInclusion
 
 /-- **A nonzero matrix is seen by the trace form.**
 

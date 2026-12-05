@@ -36,7 +36,7 @@
       "y0_star",
       "y_star"
     ],
-    "ephemeral_duration_carved_out_fields": 143,
+    "ephemeral_duration_carved_out_fields": 144,
     "ephemeral_duration_carved_out_by_file": {
       "computations/probes/large-a-trace-network-extension.witness.json": 13,
       "computations/deltalambda/rev-excess-scaling-exponent.witness.json": 11,
@@ -72,6 +72,7 @@
       "computations/probes/qbeta-nz-even-series-fourone.witness.json": 1,
       "computations/probes/qbeta-sdeformed-leading-bound.witness.json": 1,
       "computations/probes/sdeformed-channel-signflip.witness.json": 1,
+      "computations/probes/strong_deficit_port_cap/strong-deficit-port-cap.witness.json": 1,
       "computations/qbeta/qbeta-asymmetry-sign-is-a-bar-branch.witness.json": 1,
       "computations/qbeta/qbeta-averaging-index-k.witness.json": 1,
       "computations/qbeta/qbeta-bar-branch-refuted.witness.json": 1,
@@ -136,10 +137,10 @@
   },
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "eac6299ee91d",
-  "scriptCommitSha": "24a2a1b2c9e0791f60dd36575164330b9c0a626e",
-  "commitSha": "d9f40a348befd690a160d6c4d1808023f4a0e521",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "commitSha": "d7ca4c0874824e8bd41e3f45af586d0efc831050",
   "engine": "python",
-  "computedAt": "2026-12-03T19:23:33.052295+00:00",
+  "computedAt": "2026-12-04T09:29:36.385740+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -359,7 +359,7 @@ if __name__ == "__main__":
     canon_MeV = r_canon.get("B_MeV", 0)
     print(f"  canonical B = {canon_MeV:+.6f} MeV  ({time.time()-t0:.1f}s)")
 
-    B_AME = _NI.AME2020_B_H2_MEV_5DP
+    B_AME = _NI.AME2020_B_H2_MEV
     print(f"\n{'lift':<40}{'B_canon':>10}{'B_tower':>10}"
           f"{'B_total':>10}{'|Δm/m|%':>10}{'ε':>12}")
     for lift_name, V_a_lift, V_f_lift, eps_order in [

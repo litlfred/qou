@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T09:50:54.612929+00:00",
-  "commitSha": "caeb0003ae27b6f0bd989f38eda505a7f561b4b7",
+  "computedAt": "2026-12-04T09:26:29.122286+00:00",
+  "commitSha": "58e58aa3d19062b5e0344eb667274c3996b4ca38",
   "assertions": [
     {
       "name": "no_missing_provenance",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3,
+  "durationMs": 2,
   "computation": "witness-provenance-audit",
   "scriptFile": "witness_provenance_audit.py",
   "scriptHash": "74ebd15f1d84",
-  "scriptCommitSha": "b6800a5fd7ee565501dc73a46f920705deaa06f9",
+  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,8 +28,13 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "ec613d8db16cfd3d"
   },
   "invocation": {
     "argv": [
@@ -50,18 +55,18 @@
       "-scan.witness.json",
       "-compliance.witness.json"
     ],
-    "legacy_removed_count": 12
+    "legacy_removed_count": 0
   },
   "data": {
     "counts": {
-      "total_scanned": 4093,
+      "total_scanned": 4089,
       "prov_ok": 3407,
       "prov_audit_exempt": 100,
-      "prov_exempt_no_reader": 450,
+      "prov_exempt_no_reader": 446,
       "prov_exempt_acknowledged": 0,
       "prov_missing": 136,
       "prov_parse_error": 0,
-      "completeness_ratio": "0.966772538480332274615196677253848033227461519667725384803323"
+      "completeness_ratio": "0.966740034238200048911714355588163365125947664465639520665199"
     },
     "by_verdict": {
       "PROV_OK": [
@@ -16098,38 +16103,6 @@
         },
         {
           "witness": "colour-hypercharge-y1.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "composite-beta-error-split-B_3d_beta_MeV.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "composite-beta-error-split-B_3d_cas_MeV.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "composite-beta-error-split-B_pred_MeV.witness.json",
-          "missing_fields": [
-            "engine",
-            "scriptFile",
-            "commitSha"
-          ]
-        },
-        {
-          "witness": "composite-beta-error-split.witness.json",
           "missing_fields": [
             "engine",
             "scriptFile",

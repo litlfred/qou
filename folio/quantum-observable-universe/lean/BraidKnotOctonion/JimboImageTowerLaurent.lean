@@ -211,6 +211,24 @@ noncomputable def towerR : MarkovTrace R AR where
 
 @[simp] theorem towerR_z : towerR.z = zD := rfl
 
+/-- **The `R`-tower satisfies `HeckeMonodromy`** for every shadow over `q ↦ 1`: its generators are
+those of the Jimbo image tower over `K`. Purely algebraic (no coupling, no KZ). -/
+theorem towerR_heckeMonodromy {Bε : Type*} [Ring Bε] (ε : AR →+* Bε)
+    (hε : ε (algebraMap R AR (qU : R)) = 1) : QOU.Mass.HeckeMonodromy towerR qU ε where
+  quad i := Subtype.ext (by
+    have hs : ((qU : R) - ((qU⁻¹ : Rˣ) : R)) • gA qK qK_ne_zero i =
+        (qK - qK⁻¹) • gA qK qK_ne_zero i := by
+      rw [← qiK_eq]
+      change (algebraMap R K ((qU : R) - ((qU⁻¹ : Rˣ) : R))) • (gA qK qK_ne_zero i : AK) = _
+      rw [map_sub]
+    change gA qK qK_ne_zero i * gA qK qK_ne_zero i =
+      ((qU : R) - ((qU⁻¹ : Rˣ) : R)) • gA qK qK_ne_zero i + 1
+    rw [hs]
+    exact gA_quad qK qK_ne_zero i)
+  braid i := Subtype.ext (gA_braid qK qK_ne_zero i)
+  far_comm i j hij := Subtype.ext (gA_far_comm qK qK_ne_zero i j hij)
+  shadow_at_one := hε
+
 /-! ## The highest-weight character is `R`-valued, and the shadow -/
 
 /-- The trivial character `σ ↦ q` over `R`. -/
