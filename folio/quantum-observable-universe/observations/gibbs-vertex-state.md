@@ -1,0 +1,13 @@
+**Conjecture (conditional).** Take the doublet $V=\mathbb{C}^2$ with $K=\mathrm{diag}(q,q^{-1})$. Assume (i) the vertex state is the Gibbs state $\omega(x)=\mathrm{tr}(Kx)/[2]$, and (ii) the weak vertex is a two-dimensional representation, so it sits on two doublet legs. The vertex factor of a process is then the uniform-state weight divided by the Gibbs weight of the leg states the vertex occupies. The conjecture is the Lean class `VertexOnExtremalLegs` (and, for the two-leg premise, `TwoDoubletLegs`); neither has an instance.
+
+**What the state does and does not change.** The Gibbs weights of the two states of a doublet are $p_+=q/(q+q^{-1})$ and $p_-=q^{-1}/(q+q^{-1})$, so $p_+/p_-=q^2$. This is the Boltzmann factor of a two-level system: at $q=1$ both weights are $1/2$ and the classical counting is recovered. The braiding eigenvalues ($q$ three times, $-q^{-1}$ once), the Casimir and Jucys–Murphy spectra and the singlet invariant vector do not depend on the state. What changes are expectation values: the singlet carries $1/[2]^2$ and the triplet $[3]/[2]^2$ instead of $1/4$ and $3/4$, and in general a block of spin $j$ with multiplicity $m_j$ in $V^{\otimes n}$ carries $m_j[2j+1]/[2]^n$, which sums to $1$ exactly.
+
+**The Markov parameter.** Among diagonal weights on the second leg, the Gibbs weight is the only one for which the partial trace of the braiding is a scalar. The scalar is $q\,p_+=q^3/(q^2+1)=z_D$. So $z_D$ is the Gibbs mean of the braiding on one leg, not an additional choice. The uniform weight, $K^2$ and $K^{-1}$ all fail this test.
+
+**The vertex factor.** With $o=\tanh\ln q$ one has $2p_+=1+o$ and $2p_-=1-o$, and the ratio of uniform to Gibbs weight is multiplicative over legs. Two legs both up (the highest-weight, one-sided choice) give $(1+o)^{-2}$; both down give $(1-o)^{-2}$; one up and one down, which includes the singlet, give $1/(1-o^2)$ with no handed factor. The premise that the vertex is a doublet pair fixes the leg count at two. It does not fix which leg states the vertex occupies, and the exponent $2$ of the one-sided comparison column holds only for the both-up choice.
+
+**Convention.** $K=q^H$ with $H=\mathrm{diag}(1,-1)$, so $KEK^{-1}=q^2E$. With the Hecke normalisation used here the Gibbs state of $K$ is the one that makes the partial trace of the braiding scalar, whereas $K^2$ is not.
+
+**Haar weights.** For $\mathrm{SU}_q(2)$ at spin $1/2$ the Haar weights $h(a^*a),h(b^*b)$ equal the Gibbs weights at the inverse parameter $q\mapsto q^{-1}$ (Lean `haar_eq_gibbs`, given the cited relation $h(b^*b)(1+Q^2)=1$).
+
+Proved identities: `QOU/Nuclear/GibbsVertexState.lean`. Audit: `docs/audits/2026-12-06-gibbs-state-as-vertex-state.md`.

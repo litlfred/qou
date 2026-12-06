@@ -179,4 +179,50 @@ theorem vertexOnExtremalLegs_iff (N : ℕ) (q qi qTotal qScored : R) (h2 : (2 : 
     · linear_combination h
     · exact absurd h (mul_ne_zero hA hB)
 
+/-- Gibbs weight of one doublet leg in the up (`true`) or down (`false`) state. -/
+def legWeight (b : Bool) (q qi : R) : R := if b then gibbsUp q qi else gibbsDown q qi
+
+/-- **Conjecture (weak vertex = a doublet pair; no instance).** The weak vertex is a 2-dimensional representation, so it lives on two
+doublet legs, with leg states `b1`, `b2`: `Q_total · (w b1)(w b2) = Q_scored · (1/2)²`. The leg states are not fixed by the premise. -/
+class TwoDoubletLegs (b1 b2 : Bool) (q qi qTotal qScored : R) : Prop where
+  scale : qTotal * (legWeight b1 q qi * legWeight b2 q qi) = qScored * (1 / 2 : R) ^ 2
+
+/-- Both legs up (the highest-weight, one-sided choice) is the extremal-vector dictionary with `N = 2`. -/
+theorem twoDoublet_up_up_iff (q qi qTotal qScored : R) :
+    TwoDoubletLegs true true q qi qTotal qScored ↔ VertexOnExtremalLegs 2 q qi qTotal qScored := by
+  constructor
+  · intro h; refine ⟨?_⟩; have := h.scale; simp only [legWeight, if_true] at this; rw [← sq] at this; exact this
+  · intro h; refine ⟨?_⟩; have := h.scale; simp only [legWeight, if_true]; rw [← sq]; exact this
+
+/-- Both legs down is the same dictionary at the exchanged parameter `q ↔ qi`. -/
+theorem twoDoublet_down_down_iff (q qi qTotal qScored : R) :
+    TwoDoubletLegs false false q qi qTotal qScored ↔ VertexOnExtremalLegs 2 qi q qTotal qScored := by
+  have h := (gibbs_swap q qi).1
+  constructor
+  · intro hh; refine ⟨?_⟩; have := hh.scale; simp only [legWeight, if_false] at this; rw [← sq] at this
+    rw [h]; exact this
+  · intro hh; refine ⟨?_⟩; have := hh.scale; rw [h] at this; simp only [legWeight, if_false]; rw [← sq]; exact this
+
+/-- One leg up and one down (the `m = 0` sector, including the singlet): the scaling is bar-even,
+`4 Q_total = Q_scored (q+qi)²`, with no handed factor. -/
+theorem twoDoublet_mixed_iff (q qi qTotal qScored : R) (hqi : q * qi = 1) (h2 : (2 : R) ≠ 0) (hs : q + qi ≠ 0) :
+    TwoDoubletLegs true false q qi qTotal qScored ↔ qTotal * 4 = qScored * (q + qi) ^ 2 := by
+  have hw : legWeight true q qi * legWeight false q qi = 1 / (q + qi) ^ 2 := by
+    simp only [legWeight, if_true, if_false]; exact singlet_weight q qi hqi hs
+  have hs2 : (q + qi) ^ 2 ≠ 0 := pow_ne_zero _ hs
+  have h4 : (4 : R) ≠ 0 := by
+    have := mul_ne_zero h2 h2
+    simpa [show (2 : R) * 2 = 4 by norm_num] using this
+  constructor
+  · intro h
+    have e := h.scale
+    rw [hw] at e
+    field_simp at e
+    linear_combination e
+  · intro g
+    refine ⟨?_⟩
+    rw [hw]
+    field_simp
+    linear_combination g
+
 end QOU.Nuclear.GibbsVertexState
