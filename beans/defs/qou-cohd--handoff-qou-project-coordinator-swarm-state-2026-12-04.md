@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T18:46:00Z
+updated_at: 2026-12-06T18:55:00Z
 parent: qou-s028
 ---
 
@@ -632,6 +632,43 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 - Uploads wanted: Ravenel Green Book, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald; Woronowicz 1987, Klimyk-Schmuedgen, Neshveyev-Tuset; Carlson 1914/1916, Boas ch. 9, Titchmarsh 5.81, Hasse 1930; arxiv.org network access.
 - Carlson theorem parked by the owner. Daily root `import QOU` sweep approved (about 4 h, not yet completed).
 
+### 8G. Open leads (every live lead, with its owning thread; added 2026-12-06 18:50Z at the user's request)
+
+| lead | where it stands | owner |
+|---|---|---|
+| Facet-capacitor scale parameters eps and g | 0 hits in 48 preregistered trials; g = circumcentre separation (DEC premise); eps, g and the charge unit are one free datum, fixable only by the Reading "one strand quantum stores E0"; bean qou-fcep | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFYGrdHwpK4ZWB6EJTErHJU) and [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAoQS5yJ7ctkCybgURUdXJe) |
+| Edge-share exponent and one-cell jump | near-match recorded as unknown mechanism (#12515); one-cell-edge rule is a Core class, row unwired (#12425); about 12 derivation routes negative | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLNc45NiQEoLh1YiY3gyWEx); [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMqz12vWri1q3fobPKra3f8) |
+| Neutron mass offset = Q_beta excess; multiplier 2.2360 not exactly sqrt 5; required phase -0.596 rad | sources tested negative so far (time step, self-energy, network, associator defect) | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) |
+| Proton 12 term | labelled a fit in ACCURACY (#12491); seven derivation searches negative or null | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUzb2BsXhukEQ6FLe3DJUc3) |
+| N42 neutral line of V (bean qou-v42n); N43 spin-orbit 1/2 is a convention; N45 conventions | no corpus object picks the line; table in #12506 | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVV2788gBFGgHaHwhhv9Qqh) |
+| Gibbs vertex weight: D1 sign, D3 uniform-state value, Markov vs fused vertex, EM vertex, second process | PR #12543 and #12546 open, Conditional | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMextVtSyjjDxTNqTE5MfMR); [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHdUtFt29PUmCB49RB6vtx7) |
+| H_q premises T+F and Recip | constant per-level ratio refuted in Lean; Recip is exact identity Y(s)E(-s)=1; PR #12561 open; null set N=12 to fix first | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5) |
+| Doublet rank 2 (not forced by axiom 5) | carried as FlatDoubletPremise; PR #12550 | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNQgtAECE1ZjK3W4MsY4P5B) |
+| Doppler factor through folding | probe merged (#12532); #12553 failed base-ring verify, to fix | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJFdk78tFfxMGqrvtdNLFxW) |
+| Light-band pairing, shell and deformation | D18/D19 deformed shell, qou-jn4w; light band belongs to the shell term | pairing and shell threads in 8C |
+| Generation label and hidden U(1) / SU(2) action | sign bit is chi_3 of Q(omega)/Q; premise, not forced | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5zt87TkjLCaWYdoVrXKgpt) |
+| Rational associator on the adeles: poles, function types, variety | audit note PR #12059 open | project thread cmsg_011bkBLBMGfXd4kzKFRJBWKuVNiNKEymNwehswdFsMF8L5 |
+| Carlson theorem and Gauss multiplication constant | Carlson parked by owner; Wallis/Stirling constant as a cut does not exist yet; sources missing | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH) |
+| Hasse and p-adic zeta | HasseConvergence 26 to 23 (#12507 open), HasseFractionalDividedPower 14, ZetaGrowth 7; Hasse 1930 and Sondow 1994 not held | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) |
+| Root `import QOU` daily sweep | approved, not yet completed (about 4 h) | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3mXDjDzjSpANAC7HNo5uhu) |
+| Uploads needed | Ravenel, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald; Woronowicz 1987, Klimyk-Schmuedgen, Neshveyev-Tuset; Carlson, Boas, Titchmarsh, Hasse; arxiv.org access | user |
+
+### 8H. Functional equations on the adeles; exp, ln, zeta as domains of analytic continuation (added 2026-12-06 18:50Z)
+
+Frame (user): normalise the functional equation on the adeles, and treat exp, ln and zeta as domains of analytic continuation. Rule from the strangler: the finite places are exact algebra (the `AdicCut` tower); the archimedean place enters only as one tail bound and one rate per compact, behind a cut.
+
+**Adelic functional equation and cut.**
+- Tate local functional equations at finite places by finite Fourier (#11506); adelic split of zeta: finite-place compatible system plus archimedean located cuts (#11510); per-theorem transcendental strangler and adelic `ArchimedeanStep` (#11513).
+- q-Gamma place 1: Euler-product adic cut and tail rate (#11992); `SeminormedAdelicStep`, one adelic cut over a FAMILY of compacts, with the pointwise case a special case (#12047, merged). Not in it: holomorphy, O(U), the identity theorem (need C; assigned to the ln-filtration thread).
+- Mass tower and trace formula on the full adeles (#12083, #12095): the mass tower exists only at the real place q = q0; no Selberg/Arthur/Connes trace formula is in the corpus. The natural adelic object is the function field Q(q) with cyclotomic places Phi_m(q), including q^2+1 (denominator of z). `ex:p-adic-realisation` already fixes a per-place q. Open check: whether that realisation carries the Markov trace at z = q^3/(q^2+1). Owner thread: project thread cmsg_011bkBLBMGfXd4kzKFRJBWKuJwcuy26nCgySVn84tS3E5k.
+- Rational associator on adeles (#12059, open audit): poles, function types, affine pro-scheme / GRT_1-torsor. Owner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuVNiNKEymNwehswdFsMF8L5.
+
+**Functional equations as cocycles and torsors.** Audit of the group-scheme view of continuation, functional equations and associators (#12072); Lean cocycle condition for two commuting functional equations, necessary direction, sorry-free (#12076); L2 to L6 functor-of-points tower: formal group points, Cech cocycles, associator functor, free Z^2 orbit sufficiency, Tannakian torsor class (#12098 to #12102). Owner thread: project thread cmsg_011bkBLBMGfXd4kzKFRJBWKuLu1n3DbcasKmpDY5WCvbYA. Open: sufficiency of the cocycle condition beyond a free Z^2 orbit; Tate-curve/Birkhoff clutching; citations from memory not yet checked against library/.
+
+**exp and ln (ln filtration, formal group laws).** Log additivity domain over C for the multiplicative group law (#12023, track A); Rees algebra of an ideal filtration (#12027); coefficients of exp (q-exp) and log fixed by invariance, division-free over CommRing: D_q f = f gives [n]_q! a_n = 1, and (1+x)L' = 1 gives n b_n = (-1)^(n+1) (#12031); [n]_q! = sum over S_n of q^inversions (#12033). Owner's framing: a formal group law fixes the growth rate of its own exp and log (n!, n); Gamma has no group law; SU_q(2) generalises with q-numbers. Not claimed: SU_q(2) matrix coefficients, any theta rate. q-analogues: q-exponential on cuts and q-functional equation exact at the finite places (#11563); CutAtlas with patches and branch jumps, exp functional equation on cuts, Liouville on cuts (#11550); classical Gamma atlas with poles and the Real.Gamma sheet bridge (#11605). Owner thread: project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu9Axon8CamDTn6jpsSEgFJN (ln filtration); atlas work: the tnz1 adoption inside [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuEXfjYUdNXoqD5Ph6NDWmNL).
+
+**Zeta and Gamma as cuts.** Gamma monomial reduction, Euler-sequence reindexing, LogSinCut and sin located cuts (#12370, #12457, #12501, #12475, #12476); GammaLocatedCut (log Gamma(y+m) as a located cut with rate 1/(n+1)) is the base for Gauss multiplication; unchanged debt GammaMultiplication 11, GammaStandardRelations 10, CarlsonTheorem 24, CarlsonReduction 10; next steps and the missing Wallis/Stirling cut are in the gamma section file (8E). Zeta continuation: ContinuationBoundary (#11498), CarlsonReduction (zeta on the left half-plane from rational values plus one type bound, #11505), Hasse-Sondow series algebraically (#11465), Kummer congruences toward the p-adic zeta (#11464); trivial zeros from the q-involution (#11502); Hasse and p-adic strangler wave 1 (#12459, PadicZetaKummer 9 to 6) and design note `/mnt/project-files/strangler-umbrella/zeta-gamma-cut-design-2026-12-06.md` (design only; overlap with Core/GammaLikeEvaluation; Hasse 1930, Sondow 1994 and Titchmarsh ch. II/V not held, ingest before building). Owner threads: [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH) (Gamma), [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) (Hasse and p-adic).
+
 ### 8E. Sibling section files (generated: rerun /mnt/project-files/handoff/pull_sections.py on this bean to refresh)
 
 <!-- section-files:begin -->
@@ -658,6 +695,14 @@ Debt (honest): GammaMultiplication 11, GammaStandardRelations 10, CarlsonTheorem
 Parked by owner: Carlson (revisit after Core/GammaCut and Li2 cuts; sources missing: Carlson 1914/1916, Boas ch.9, Titchmarsh 5.81, Hasse 1930).
 Next: (1) Wallis/Stirling constant cut for (2pi)^((n-1)/2)*sqrt n (does not exist yet); (2) restate Gauss multiplication over Core/GammaLocatedCut; (3) reflection over SinPiCut/LogSinCut (now on main) for GammaStandardRelations. Run strangler-ratchet-diff before each push.
 Open questions: none for the owner right now.
+
+#### Open leads and the continuation domains (exp, log, zeta, adeles)
+Scope note: this thread did NOT work on the adelic functional equation, exp/log or zeta continuation itself; those sit with the Hasse/p-adic thread and the Borromean thread. What I can state, from reading main on 2026-12-06:
+- zeta continuation: Zeta/HasseConvergence + Zeta/ContinuationBoundary (analysis enters through five named inputs H1-H5: strip bound, holomorphic limits, identity principle, Dirichlet region, Mathlib continuation) and Zeta/IntegerFunctionalEquation (zeta at 2m and trivial zeros from the q-involution).
+- exp: Zeta/ArchimedeanExpCut (exp as a located divided-power cut, step T2) over Core/BracketCut.
+- log and sin: logSinCut and SinPiCut (PRs 12475, 12476) are on main; Gamma: Core/GammaLocatedCut (PR 12459) gives log Gamma(y+m) as a cut with rate 1/(n+1).
+- adeles: only BringsSurface/AdelicSubstrate and Core/AdelicMassPlaces exist; I found no Lean file normalising the functional equation on the adeles. Not started in this thread.
+Open leads from here: (a) Wallis/Stirling constant cut (missing, needed for Gauss multiplication on cuts); (b) Gamma reflection over SinPiCut/LogSinCut; (c) Carlson's theorem (parked) is what would make the zeta continuation domain argument cut-form; (d) the Gamma factor of the completed zeta (pi^(-s/2) Gamma(s/2) zeta(s)) is the natural bridge between the Gamma work and the adelic functional equation, via reflection and multiplication.
 
 <!-- file:section-gibbs-gap-survey.md -->
 #### Gibbs-state gap survey (thread: Apply Gibbs-state result to open gaps)
@@ -694,6 +739,27 @@ Done (last 24h):
 
 Open: D1 (sign of weight / why charged for beta-minus), D3 (why scored value is the uniform-state value), Markov vs fused vertex, EM vertex, second scored process (beta-plus/capture, double beta N=4), Kaad-Senior twist normalisation, full KMS uniqueness on SU_q(2) (needs Woronowicz 1987, Klimyk-Schmuedgen, Neshveyev-Tuset uploads), run-validate blocked by unrelated references.bib drift.
 Next: D1 preregistered test using the sign-flip discriminator, once the user/coordinator confirms.
+
+<!-- file:section-hasse-padic-strangler.md -->
+#### Handoff section: Hasse and p-adic strangler rewrite (thread "Rewrite Hasse and p-adic strangler modules")
+
+Umbrella qou-ifwe, issue #12458. Branch claude/project-thread-esjjjm.
+
+#### Done
+- PR 12459 (merged): `Core/PadicNatDensity` (N dense in Z_p, uniform embedding) moved out of PadicZetaKummer, 9 to 6 debt; `Core/GammaLocatedCut` (log Gamma(y+m) as a located cut, rate 1/(n+1)).
+- PR 12507 (open, with the steward): `Core/NewtonDifference` (forward differences, shift recurrence, Newton kernel x(1-x)^n and its bounds, generic CommRing). HasseConvergence debt 26 to 23. Nine-ratchet diff clean, no baseline edit.
+- Design note: /mnt/project-files/strangler-umbrella/zeta-gamma-cut-design-2026-12-06.md.
+
+#### Open
+- HasseConvergence (23): the Mellin/Gamma bound chain (mellin_kernel, norm_delta_le, summable_hasse, hasseConvergesEverywhere, hasseZetaIdentity). Needs one restated archimedean bound. Hermite-Genocchi with a sup bound gives only |(s)_n| (factorial), so it is NOT enough; the decay of (x+1)^(-s-n) along the simplex must be used, or Sondow's base-n differences. Blocked on the Sondow 1994 PDF (not in uploads; bib key sondow1994-zeta-euler-transformation). Hasse 1930 is also missing.
+- HasseFractionalDividedPower (14), ZetaGrowth (7), PadicZetaKummer (6): not yet started beyond the merged move. PadicZetaKummer's epsilon-delta continuity could become congruence statements.
+- Gamma-thread note: no cut yet for the Wallis/Stirling constant (2 pi)^((n-1)/2) n^(1/2), nor for sin at rational arguments (PR 12475/12476 added logSinCut and CutLe on main; check whether they cover it).
+
+#### Normalising the functional equation on the adeles; exp, log, zeta as domains of analytic continuation
+I have NOT worked on the adelic functional equation, nor on exp/log domains. What exists in my modules that bears on it:
+- `hasseZetaIdentity` (HasseConvergence): the Hasse-Sondow series is entire and equals (1 - 2^(1-s)) zeta(s) on C minus {1}, by the identity principle. This is the continuation of zeta currently in the corpus; it uses Gamma/Mellin, which is exactly the archimedean debt to restate.
+- `padicZeta`, `padicZeta_unique`, `zetaReg_eq_riemannZeta` (PadicZetaKummer): the p-adic zeta continuation by density of N in Z_p.
+- Open lead: a located-cut restatement of the continuation would let the adelic normalisation be stated place by place (archimedean cut for Gamma, p-adic congruences for padicZeta) without a global analytic step. Nothing is written for this; it is a lead, not a result.
 
 <!-- file:section-lean-verify-queue.md -->
 #### Section: Lean verify queue (verifier thread)
@@ -765,7 +831,7 @@ Audit: docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md; code computatio
 - Ratchet diff clean; nothing rebaselined.
 
 #### Open
-- PR 12556 waits on the owner's merge OK. The composite-Q worsening changes headline figures, so look at it first.
+- PR 12556 MERGED 2026-12-06 on owner tap. Site rebuild per post-merge-rebuild is for the merge steward.
 - Remaining precision-gate reds belong to other threads: neutron_chiral_g2_q_corrections, neutron_fold_during_decay, neutron_unit_cells, neutron_vertex_factor (json encoder) and the electron_scale_term probe (import-time dps).
 - I found 1009 beta- transitions, not 1013; no 1013 table found.
 
