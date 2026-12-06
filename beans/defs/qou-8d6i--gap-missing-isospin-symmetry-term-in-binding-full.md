@@ -154,3 +154,6 @@ See section file Milestone 15 and computations/probes/spacing_vs_radius_law/. Ra
 
 ## 3i. Strategy file Steps 1-3, term table, Lean identities
 See section file Milestone 16 and docs/audits/2026-12-06-binding-term-origins.md. D0: one-sided missing c2A 56.6/63.7/70.6/69.6 (vs 25.8/56.2/71.2/69.6): cusp leakage explains the low light bands. Coordination ladder column Conditional, decoy-matched, not evidence for the reading. Lean: SymmetryContentIdentities.lean.
+
+### 3j. Round 4 strategy execution (2026-12-06, Conditional)
+a_kin 8.0224 (sphere r0 = lambda_pi) vs 11.6732 (FCC r0 = 0.829 lambda_pi), exact ratio c^2 = 0.68725 (not 11/16): density choice; Coulomb uses the sphere radius, ladder the FCC one (flag). P1 L_rob: no candidate passes the gate on 120 one-sided chains; Y1 has 17 negative chains. Single factor per term: tet f=1.375 and Coulomb f=0.85 only ones beating within-A shuffled decoy; dB median still 3.8-4.0 MeV. D0-b b0 slope vs A +0.43; D0-c ee/oo means within ~10 % of odd-A profile. Lean ExtensivePairWeight added. See docs/audits/2026-12-06-binding-term-origins.md Round 4.
