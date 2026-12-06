@@ -1,3 +1,4 @@
+from qou_substrate.witness import _mpf_strict_json_default
 import sys, itertools, time, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -54,5 +55,5 @@ res = {}
 for n, Lmax in ((3, 5), (4, 4), (5, 4)):
     full = list(parts(n)); two = [s for s in full if len(s) <= 2]
     res[f"n{n}"] = {"full_Hn": measure(n, Lmax, full), "two_row_quotient": measure(n, Lmax, two)}
-    print(n, json.dumps(res[f"n{n}"]), flush=True)
-json.dump(res, open(H / "dedup-measure.json", "w"), indent=1)
+    print(n, json.dumps(res[f"n{n}"], default=_mpf_strict_json_default), flush=True)
+json.dump(res, open(H / "dedup-measure.json", "w"), indent=1, default=_mpf_strict_json_default)

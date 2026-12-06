@@ -1,3 +1,4 @@
+from qou_substrate.witness import _mpf_strict_json_default
 import json, pathlib
 from mpmath import mp, mpf, log, sqrt
 from qou_substrate.precision import set_compute_dps
@@ -16,4 +17,4 @@ spread = max(logs) - min(logs)
 null = len(vals) * (log(hi) - log(lo)) / spread
 res = {"N": len(vals), "hits": hits, "n_hits": len(hits), "null_expected": str(null), "null_2sigma_bound": str(null + 2*sqrt(null)),
        "label": "comparison only; scope (a); nothing wired"}
-pathlib.Path(__file__).with_name("result.json").write_text(json.dumps(res, indent=1)); print(json.dumps(res, indent=1))
+pathlib.Path(__file__).with_name("result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default)); print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

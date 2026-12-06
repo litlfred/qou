@@ -28,6 +28,7 @@
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
 import QOU.Core.SharpBandPeaks
+import QOU.Core.BorromeanSharpBandAlg
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpBand
 import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -115,32 +116,6 @@ theorem log_borromeanTerm_succ_sub {N l : ℕ} (hN : 2 ≤ N) (hsurv : N ≤ 2 *
 
 /-! ## Part 2 — the derivative of `φ` and its bounds -/
 
-/-- `tan(u/2) + cot u = 1/sin u`. -/
-private theorem tan_half_add_cot {u : ℝ} (hc : Real.cos (u / 2) ≠ 0) (hs : Real.sin u ≠ 0) :
-    Real.sin (u / 2) / Real.cos (u / 2) + Real.cos u / Real.sin u = 1 / Real.sin u := by
-  have hu : u = 2 * (u / 2) := by ring
-  have hsu : Real.sin u = 2 * Real.sin (u / 2) * Real.cos (u / 2) := by
-    conv_lhs => rw [hu]
-    exact Real.sin_two_mul _
-  have hcu : Real.cos u = Real.cos (u / 2) ^ 2 - Real.sin (u / 2) ^ 2 := by
-    conv_lhs => rw [hu]
-    rw [Real.cos_two_mul, ← Real.sin_sq_add_cos_sq (u / 2)]; ring
-  rw [div_add_div _ _ hc hs, div_eq_div_iff (mul_ne_zero hc hs) hs]
-  rw [hcu]
-  have := Real.sin_sq_add_cos_sq (u / 2)
-  rw [hsu]
-  linear_combination (2 * Real.sin (u / 2) * Real.cos (u / 2) * Real.cos (u / 2)) * this
-
-/-- `tan(u/2) + cot(u+h) = cos(u/2+h)/(cos(u/2)·sin(u+h))`. -/
-private theorem tan_half_add_cot_shift {u h : ℝ} (hc : Real.cos (u / 2) ≠ 0)
-    (hs : Real.sin (u + h) ≠ 0) :
-    Real.sin (u / 2) / Real.cos (u / 2) + Real.cos (u + h) / Real.sin (u + h)
-      = Real.cos (u / 2 + h) / (Real.cos (u / 2) * Real.sin (u + h)) := by
-  rw [div_add_div _ _ hc hs]
-  congr 1
-  have : u / 2 + h = (u + h) - u / 2 := by ring
-  rw [this, Real.cos_sub]; ring
-
 /-- `−φ′(u) = 1/sin u + cos(u/2+h)/(cos(u/2) sin(u+h))` on `0 < u`, `u + h < π`. -/
 theorem hasDerivAt_borPhi {h u : ℝ} (hh : 0 < h) (h0 : 0 < u) (h1 : u + h < π) :
     HasDerivAt (borPhi h)
@@ -163,8 +138,23 @@ theorem hasDerivAt_borPhi {h u : ℝ} (hh : 0 < h) (h0 : 0 < u) (h1 : u + h < π
   have hD := (hA.sub hB).sub hC
   unfold borPhi
   convert hD using 1
-  have i1 := tan_half_add_cot hc.ne' hs.ne'
-  have i2 := tan_half_add_cot_shift (h := h) hc.ne' hs2.ne'
+  have hcu : Real.cos u = Real.cos (u / 2) ^ 2 - Real.sin (u / 2) ^ 2 := by
+    conv_lhs => rw [show u = 2 * (u / 2) by ring]
+    rw [Real.cos_two_mul, ← Real.sin_sq_add_cos_sq (u / 2)]; ring
+  have j1 := tan_half_add_cot_alg (s₁ := Real.sin (u / 2)) (c₁ := Real.cos (u / 2))
+    (s := Real.sin u) (c := Real.cos u)
+    (by conv_lhs => rw [show u = 2 * (u / 2) by ring]
+        exact Real.sin_two_mul _) hcu (Real.sin_sq_add_cos_sq (u / 2))
+  have j2 := tan_half_add_cot_shift_alg (s₁ := Real.sin (u / 2)) (c₁ := Real.cos (u / 2))
+    (S := Real.sin (u + h)) (C := Real.cos (u + h)) (X := Real.cos (u / 2 + h))
+    (by rw [show u / 2 + h = (u + h) - u / 2 by ring, Real.cos_sub])
+  have i1 : Real.sin (u / 2) / Real.cos (u / 2) + Real.cos u / Real.sin u = 1 / Real.sin u := by
+    rw [div_add_div _ _ hc.ne' hs.ne', div_eq_div_iff (mul_ne_zero hc.ne' hs.ne') hs.ne']
+    linear_combination Real.sin u * j1
+  have i2 : Real.sin (u / 2) / Real.cos (u / 2) + Real.cos (u + h) / Real.sin (u + h)
+      = Real.cos (u / 2 + h) / (Real.cos (u / 2) * Real.sin (u + h)) := by
+    rw [div_add_div _ _ hc.ne' hs2.ne']
+    congr 1
   rw [← i1, ← i2]
   field_simp
   ring
@@ -374,42 +364,10 @@ theorem abs_borPhi_sub_le {h u τ : ℝ} (hh : 0 < h) (hτu : |u - π / 2| ≤ �
 
 /-! ## Part 3 — Gaussian bounds around the peak `l₀ = ⌊(3N−1)/4⌋` -/
 
-/-- `u_{l₀+j} = π/2 + (2j + ε)h` with `ε = (4l₀ + 4 − 3N)/2 ∈ [0, 3/2]`. -/
-theorem borU_peak_add {N j : ℕ} (hN : 4 ≤ N) :
-    borU N (borPeak N + j)
-      = π / 2 + (2 * (j : ℝ) + (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) * (π / N) := by
-  have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  unfold borU
-  have h1 : N ≤ 2 * (borPeak N + j) + 2 := by unfold borPeak; omega
-  rw [Nat.cast_sub h1]
-  push_cast
-  field_simp
-  ring
-
-/-- `u_{l₀−j} = π/2 + (ε − 2j)h` for `j ≤ l₀`. -/
-theorem borU_peak_sub {N j : ℕ} (hN : 4 ≤ N) (hj : 2 * j + N ≤ 2 * borPeak N + 2) :
-    borU N (borPeak N - j)
-      = π / 2 + ((4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 - 2 * (j : ℝ)) * (π / N) := by
-  have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  unfold borU
-  have h1 : N ≤ 2 * (borPeak N - j) + 2 := by omega
-  rw [Nat.cast_sub h1, Nat.cast_add, Nat.cast_mul, Nat.cast_sub (by omega : j ≤ borPeak N)]
-  push_cast
-  field_simp
-  ring
-
 /-! ### Shorthand facts at the peak -/
 
 /-- `η_N = 1/cos h − 1 ≥ φ(π/2) ≥ 0`. -/
 noncomputable def borEta (N : ℕ) : ℝ := 1 / Real.cos (π / N) - 1
-
-theorem borH_bounds {N : ℕ} (hN : 4 ≤ N) : 0 < π / N ∧ π / N ≤ π / 4 ∧ π / N < 1 := by
-  have hpi := Real.pi_pos
-  have hpi4 := Real.pi_lt_four
-  have hN4 : (4:ℝ) ≤ N := by exact_mod_cast hN
-  have hNpos : (0:ℝ) < N := by linarith
-  refine ⟨by positivity, div_le_div_of_nonneg_left hpi.le (by norm_num) hN4, ?_⟩
-  rw [div_lt_one hNpos]; linarith
 
 /-- **Right side, global curvature 1.** For `l₀ + m ≤ N − 1`:
 `log T_{l₀+m} ≤ log T_{l₀} + 2ηm − 2h·m(m−1)`. -/
@@ -417,7 +375,9 @@ theorem log_borTerm_peak_add_le_global {N m : ℕ} (hN : 4 ≤ N) (hm : borPeak 
     Real.log (borromeanTerm N (borPeak N + m))
       ≤ Real.log (borromeanTerm N (borPeak N)) + 2 * borEta N * m
         - 2 * (π / N) * ((m : ℝ) * ((m : ℝ) - 1)) := by
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   induction m with
   | zero => simp
@@ -426,7 +386,9 @@ theorem log_borTerm_peak_add_le_global {N m : ℕ} (hN : 4 ≤ N) (hm : borPeak 
     have hstep := log_borromeanTerm_succ_sub (N := N) (l := borPeak N + m) (by omega)
       (by have := borPeak_ge hN; omega) (by omega)
     obtain ⟨he0, he1⟩ := borPeak_eps hN
-    have hu := borU_peak_add (N := N) (j := m) hN
+    have hu : borU N (borPeak N + m) = π / 2 + (2 * ((m : ℕ) : ℝ) + (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) * (π / N) :=
+      borU_peak_add_alg (p := π) (h := π / N) (p2 := π / 2) (e := (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) hN
+        (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) (by ring) (by ring)
     have hu1 : π / 2 ≤ borU N (borPeak N + m) := by rw [hu]; nlinarith
     have hu2 : borU N (borPeak N + m) / 2 + π / N ≤ π / 2 := by
       unfold borU
@@ -453,7 +415,9 @@ theorem log_borTerm_peak_add_le_window {N m : ℕ} (hN : 12 ≤ N) (hm : 12 * m 
     Real.log (borromeanTerm N (borPeak N + m))
       ≤ Real.log (borromeanTerm N (borPeak N)) + 2 * borEta N * m
         - 2 * (2 - 3 * (π / N)) * (π / N) * ((m : ℝ) * ((m : ℝ) - 1)) := by
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds (by omega : 4 ≤ N)
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four (by omega : 4 ≤ N)
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hpi4 := Real.pi_lt_four
   have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
@@ -467,7 +431,9 @@ theorem log_borTerm_peak_add_le_window {N m : ℕ} (hN : 12 ≤ N) (hm : 12 * m 
     have hstep := log_borromeanTerm_succ_sub (N := N) (l := borPeak N + m) (by omega)
       (by have := borPeak_ge (by omega : 4 ≤ N); omega) (by unfold borPeak; omega)
     obtain ⟨he0, he1⟩ := borPeak_eps (by omega : 4 ≤ N)
-    have hu := borU_peak_add (N := N) (j := m) (by omega)
+    have hu : borU N (borPeak N + m) = π / 2 + (2 * ((m : ℕ) : ℝ) + (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) * (π / N) :=
+      borU_peak_add_alg (p := π) (h := π / N) (p2 := π / 2) (e := (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) (by omega)
+        (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) (by ring) (by ring)
     have hu1 : π / 2 ≤ borU N (borPeak N + m) := by rw [hu]; nlinarith
     have hmN : (12 : ℝ) * ((m : ℝ) + 1) ≤ N := by exact_mod_cast hm
     have hmh : (2 * (m : ℝ) + 3 / 2) * (π / N) ≤ π / 6 := by
@@ -498,7 +464,9 @@ theorem log_borTerm_peak_sub_le {N m : ℕ} (hN12 : 12 ≤ N) (hm : N ≤ 2 * (b
       ≤ Real.log (borromeanTerm N (borPeak N))
         - 2 * (2 - 3 * (π / N)) * (π / N) * ((m : ℝ) * ((m : ℝ) - 1)) := by
   have hN : 4 ≤ N := by omega
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hpi4 := Real.pi_lt_four
   have hκ : 0 ≤ 2 - 3 * (π / N) := by
@@ -513,7 +481,9 @@ theorem log_borTerm_peak_sub_le {N m : ℕ} (hN12 : 12 ≤ N) (hm : N ≤ 2 * (b
       (by omega) (by have := borPeak_lt hN; omega)
     rw [show borPeak N - (m + 1) + 1 = borPeak N - m by omega] at hstep
     obtain ⟨he0, he1⟩ := borPeak_eps hN
-    have hu := borU_peak_sub (N := N) (j := m + 1) hN (by omega)
+    have hu : borU N (borPeak N - (m + 1)) = π / 2 + ((4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 - 2 * ((m + 1 : ℕ) : ℝ)) * (π / N) :=
+      borU_peak_sub_alg (p := π) (h := π / N) (p2 := π / 2) (e := (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) hN (by omega)
+        (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) (by ring) (by ring)
     push_cast at hu
     have hu0 : 0 < borU N (borPeak N - (m + 1)) := by
       unfold borU
@@ -543,7 +513,9 @@ theorem le_log_borTerm_peak_add {N m W : ℕ} (hN : 4 ≤ N) (hm : m ≤ W)
     (hτπ : 2 * ((W : ℝ) + 1) * (π / N) + 2 * (π / N) ≤ π / 2) :
     Real.log (borromeanTerm N (borPeak N)) - 2 * borLam N W * (π / N) * ((m : ℝ) ^ 2 + m)
       ≤ Real.log (borromeanTerm N (borPeak N + m)) := by
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hlam : 0 ≤ borLam N W := by
     unfold borLam; apply div_nonneg (by norm_num); linarith
@@ -554,7 +526,9 @@ theorem le_log_borTerm_peak_add {N m W : ℕ} (hN : 4 ≤ N) (hm : m ≤ W)
     have hstep := log_borromeanTerm_succ_sub (N := N) (l := borPeak N + m) (by omega)
       (by have := borPeak_ge hN; omega) (by omega)
     obtain ⟨he0, he1⟩ := borPeak_eps hN
-    have hu := borU_peak_add (N := N) (j := m) hN
+    have hu : borU N (borPeak N + m) = π / 2 + (2 * ((m : ℕ) : ℝ) + (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) * (π / N) :=
+      borU_peak_add_alg (p := π) (h := π / N) (p2 := π / 2) (e := (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) hN
+        (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) (by ring) (by ring)
     have hmW : (m : ℝ) + 1 ≤ W := by exact_mod_cast hm
     have hd0 : 0 ≤ borU N (borPeak N + m) - π / 2 := by rw [hu]; nlinarith
     have hd1 : borU N (borPeak N + m) - π / 2 ≤ (2 * (m : ℝ) + 2) * (π / N) := by
@@ -581,7 +555,9 @@ theorem le_log_borTerm_peak_sub {N m W : ℕ} (hN : 4 ≤ N) (hm : m ≤ W)
     Real.log (borromeanTerm N (borPeak N)) - 2 * borEta N * m
         - 2 * borLam N W * (π / N) * ((m : ℝ) ^ 2 + m)
       ≤ Real.log (borromeanTerm N (borPeak N - m)) := by
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hlam : 0 ≤ borLam N W := by
     unfold borLam; apply div_nonneg (by norm_num); linarith
@@ -593,7 +569,9 @@ theorem le_log_borTerm_peak_sub {N m W : ℕ} (hN : 4 ≤ N) (hm : m ≤ W)
       (by omega) (by have := borPeak_lt hN; omega)
     rw [show borPeak N - (m + 1) + 1 = borPeak N - m by omega] at hstep
     obtain ⟨he0, he1⟩ := borPeak_eps hN
-    have hu := borU_peak_sub (N := N) (j := m + 1) hN (by omega)
+    have hu : borU N (borPeak N - (m + 1)) = π / 2 + ((4 * (borPeak N : ℝ) + 4 - 3 * N) / 2 - 2 * ((m + 1 : ℕ) : ℝ)) * (π / N) :=
+      borU_peak_sub_alg (p := π) (h := π / N) (p2 := π / 2) (e := (4 * (borPeak N : ℝ) + 4 - 3 * N) / 2) hN (by omega)
+        (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) (by ring) (by ring)
     push_cast at hu
     have hmW : (m : ℝ) + 1 ≤ W := by exact_mod_cast hm
     have hd0 : borU N (borPeak N - (m + 1)) - π / 2 ≤ 0 := by rw [hu]; nlinarith
@@ -636,26 +614,6 @@ theorem sum_exp_neg_mul_mul_pred_le {a : ℝ} (ha : 0 < a) (n : ℕ) :
   have hG := MathlibExt.sum_exp_neg_mul_succ_sq_le ha n
   linarith
 
-/-- **The split at the peak.**  `⟨B⟩_N = Σ_{x<A} T_{l₀−(x+1)} + Σ_{m<N−l₀} T_{l₀+m}`,
-`A = l₀ − ⌊N/2⌋`. -/
-theorem borromeanKashaev_split {N : ℕ} (hN : 4 ≤ N) :
-    borromeanKashaev N
-      = ∑ x ∈ Finset.range (borPeak N - N / 2), borromeanTerm N (borPeak N - (x + 1))
-        + ∑ m ∈ Finset.range (N - borPeak N), borromeanTerm N (borPeak N + m) := by
-  have hge := borPeak_ge hN
-  have hlt := borPeak_lt hN
-  unfold borromeanKashaev
-  rw [show Finset.Icc (N / 2) (N - 1) = Finset.Ico (N / 2) N by
-    ext j; simp only [Finset.mem_Icc, Finset.mem_Ico]; omega, Finset.sum_Ico_eq_sum_range,
-    show N - N / 2 = (borPeak N - N / 2) + (N - borPeak N) by omega, Finset.sum_range_add]
-  congr 1
-  · rw [← Finset.sum_range_reflect]
-    refine Finset.sum_congr rfl fun x hx => ?_
-    have := Finset.mem_range.mp hx
-    congr 1; omega
-  · refine Finset.sum_congr rfl fun x _ => ?_
-    congr 1; omega
-
 /-- The window width `W′ = ⌊N/12⌋` where the curvature is at least `2 − 3h`. -/
 def borWin (N : ℕ) : ℕ := N / 12
 
@@ -673,7 +631,9 @@ set_option maxHeartbeats 1000000 in
 theorem borromeanKashaev_le_peak_mul {N : ℕ} (hN : 48 ≤ N) :
     borromeanKashaev N ≤ borromeanTerm N (borPeak N) * borUpper N := by
   have hN4 : 4 ≤ N := by omega
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN4
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN4
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hge := borPeak_ge hN4
   have hlt := borPeak_lt hN4
@@ -756,7 +716,7 @@ theorem borromeanKashaev_le_peak_mul {N : ℕ} (hN : 48 ≤ N) :
           have h0 : (0:ℝ) ≤ Real.exp (-a * (((0 : ℕ) : ℝ) * (((0 : ℕ) : ℝ) - 1))) :=
             (Real.exp_pos _).le
           exact le_trans (le_add_of_nonneg_right h0) h1
-  rw [borromeanKashaev_split hN4]
+  rw [borromeanKashaev, sum_split_peak (borromeanTerm N) hN4]
   unfold borUpper
   rw [← hE, ← hc, ← ha]
   have hs0 : 0 ≤ Real.sqrt (π / a) := Real.sqrt_nonneg _
@@ -785,7 +745,9 @@ theorem peak_mul_le_borromeanKashaev {N W : ℕ} (hN : 4 ≤ N) (hWr : borPeak N
     (hτ : (2 * ((W : ℝ) + 1) * (π / N) + π / N) ^ 2 < 2)
     (hτπ : 2 * ((W : ℝ) + 1) * (π / N) + 2 * (π / N) ≤ π / 2) :
     borromeanTerm N (borPeak N) * borLower N W ≤ borromeanKashaev N := by
-  obtain ⟨hh0, hh4, hh1⟩ := borH_bounds hN
+  obtain ⟨hh0, hh4', hh1⟩ := borH_bounds_alg (h := π / N) (p := π) (N := N)
+    (by have : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega); field_simp) Real.pi_pos Real.pi_lt_four hN
+  have hh4 : π / N ≤ π / 4 := by linarith
   have hpi := Real.pi_pos
   have hge := borPeak_ge hN
   have hlt := borPeak_lt hN
@@ -880,7 +842,7 @@ theorem peak_mul_le_borromeanKashaev {N W : ℕ} (hN : 4 ≤ N) (hWr : borPeak N
     have := Finset.sum_nonneg (s := Finset.range (W + 1))
       (f := fun i => Real.exp (-b * (((i + 1 : ℕ) : ℝ)) ^ 2)) fun _ _ => (Real.exp_pos _).le
     linarith
-  rw [borromeanKashaev_split hN]
+  rw [borromeanKashaev, sum_split_peak (borromeanTerm N) hN]
   unfold borLower
   rw [← hD, ← hb]
   have hR' : T0 * D * (S - 1) ≤ T0 * (S - 1) := by
@@ -920,24 +882,6 @@ noncomputable def borPeakErr (N : ℕ) : ℝ :=
     + (2 * N / π) * (4 * (4 * |borTheta N - 3 * π / 4| ^ 3 / 6)
         + 4 * |borThetaI N - π / 2| ^ 3 / 6)
 
-/-- Offsets: `θ₀ − 3π/4 ∈ [−h, −h/4]` and `θᵢ − π/2 = 2(θ₀ − 3π/4) + h`. -/
-theorem borTheta_offsets {N : ℕ} (hN : 4 ≤ N) :
-    -(π / N) ≤ borTheta N - 3 * π / 4 ∧ borTheta N - 3 * π / 4 ≤ -(π / N) / 4
-      ∧ borThetaI N - π / 2 = 2 * (borTheta N - 3 * π / 4) + π / N := by
-  have hpi := Real.pi_pos
-  have hNpos : (0:ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  obtain ⟨he0, he1⟩ := borPeak_eps hN
-  have hge := borPeak_ge hN
-  have e1 : borTheta N - 3 * π / 4 = ((4 * (borPeak N : ℝ) - 3 * N) / 4) * (π / N) := by
-    unfold borTheta; field_simp
-  have e2 : borThetaI N - π / 2 = (2 * (borPeak N : ℝ) + 1 - 3 * N / 2) * (π / N) := by
-    unfold borThetaI; rw [Nat.cast_sub (by omega)]; push_cast; field_simp; ring
-  have hh : 0 < π / N := by positivity
-  refine ⟨?_, ?_, ?_⟩
-  · rw [e1]; nlinarith
-  · rw [e1]; nlinarith
-  · rw [e1, e2]; ring
-
 set_option maxHeartbeats 1000000 in
 /-- **The peak value.**  For `N ≥ 12`,
 `|log T_{l₀} − (4NG/π + log N − log 2 + c_N)| ≤ e_N`. -/
@@ -953,7 +897,16 @@ theorem abs_log_borromeanPeak_sub_le {N : ℕ} (hN : 12 ≤ N) :
   have hh12 : π / N ≤ π / 12 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   have hh : 0 < π / N := by positivity
-  obtain ⟨o1, o2, o3⟩ := borTheta_offsets hN4
+  obtain ⟨o1, o2, o3⟩ : -(π / N) ≤ borTheta N - 3 * π / 4 ∧ borTheta N - 3 * π / 4 ≤ -(π / N) / 4
+      ∧ borThetaI N - π / 2 = 2 * (borTheta N - 3 * π / 4) + π / N := by
+    have hNne : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+    obtain ⟨c1, c2, c3⟩ := borTheta_offsets_alg (p := π) (h := π / N) (p2 := π / 2)
+      (t := 3 * π / 4) hN4 (by field_simp) (by ring) (by ring) hh
+    have e1 : borTheta N = (borPeak N : ℝ) * (π / N) := by unfold borTheta; ring
+    have e2 : borThetaI N = ((2 * borPeak N + 1 - N : ℕ) : ℝ) * (π / N) := by
+      unfold borThetaI; ring
+    rw [e1, e2]
+    refine ⟨by linarith, by linarith, by linarith⟩
   have heq := log_borromeanTerm_eq_kashaev (N := N) (l := borPeak N) (by omega) (by omega)
     (by omega)
   have hp1 := log_kashaevProd_asymptotic (N := N) (k := borPeak N) (by omega) (by omega) hN4

@@ -5,6 +5,7 @@ MYDIR = Path(__file__).resolve().parent
 HERE = MYDIR
 sys.path.insert(0, str(MYDIR.parent / "edge_share_triangle_count"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import q0_stamped  # noqa: E402
 set_compute_dps(30)
 from tl_core import *            # mp, q, delta, zD, ev, apply_sig, letter, ident, tau, compose
 TOL = mp.mpf(10) ** -20
@@ -113,4 +114,4 @@ out["C3"] = {"rows": [{"A": A, "n_e": ne, "n_t": nt, "L": s(L, 12), "sign": sg} 
              "integer_combinations_found(a n_e + b n_t + c V)": sol,
              "residual_L_minus_n_e": [s(L - ne, 8) for A, ne, nt, L, _ in rows], "residual_L_minus_n_t": [s(L - nt, 8) for A, ne, nt, L, _ in rows]}
 print("C3 solutions", sol, flush=True)
-json.dump(out, open(MYDIR / "triangle-one-crossing.witness.json", "w"), indent=1)
+json.dump(q0_stamped(out, 'proton'), open(MYDIR / "triangle-one-crossing.witness.json", "w"), indent=1)
