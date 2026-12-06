@@ -58,3 +58,6 @@ Rule (reading, Conditional): every vertex carries the symmetric average of its h
 | Δm_np | 1.459343 MeV (+12.84 %) | 1.289137 MeV (−0.32 %) | wired in the m_n rows |
 | tritium Q | uses the 9-strand Weyl-balanced Q (0.78156), not the scored Q | no change | not a consumer |
 | τ_n | uses G_F, g_A, V_ud, f_C, no scored Q | no change in the compute; phase space ∝ Δ: f(1.289)/f(1.2933 exp) = 0.979 (no-Coulomb Fermi integral), so τ_n would move by about +2.1 % if Δ were taken from this cell | flagged, not wired |
+
+### Markov double-count test (preregistered, exact; `computations/probes/vertex_rule_check/`, test D)
+Result: **no Markov double count in the scored per-state cell.** ε_flavour(V³) = ((1+o)/2)³·(q²−1)P(q)/q¹⁰ exactly, so it carries the three handed Markov factors z_D/q = (1+o)/2. The per-state factor [2]³/3 cancels them exactly (((1+o)/2)³·[2]³/q³ = 1), leaving Q = (q²−1)P(q)/(3q⁷)·E₀, free of any handed Markov factor. So (1+o)⁻² adds a handed factor to a cell that has none; it does not repeat one. The Markov-normalisation cell (÷[2]³ only, −55 %) still carries ((1+o)/2)³. Scope (a): this shows no cancellation-free double count; it does not derive the exponent 2.
