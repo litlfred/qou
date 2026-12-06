@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T20:18Z
+updated_at: 2026-12-06T20:20Z
 parent: qou-s028
 ---
 
@@ -482,6 +482,7 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 - **New threads:** [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) (scope (a) diagnostic; no braid relation produces (N-Z)^2/A; G2 open; bean for a symmetry-energy work item requested); [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W); [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) (done, negative). The Doppler thread was reopened to test "folding is a dilation".
 - **Update 19:35Z:** PR 12572 (Doppler thread: result of the folding-is-a-dilation test; see its section file); PR 12529 now retired under option A of the numeric-vs-Lean card (the held-draft status is closed); PR 12556 (shifted nucleon mass) is MERGED, not held; PR 12569 (adelic functional equation) in; term-origin level-growth results and bean qou-8d6i filed under epic qou-2tzh and milestone qou-10v9; a memory-migration section was added by its owner. The site and PDF publish is running (about an hour).
 - **Update 19:55Z (coordinator request 19:46Z):** (1) Memory migration: section-memory-migration.md is owned by [Move project memory into knowledge graph](#cmsg_011bkBLBMGfXd4kzKFRJBWKuDPKYRpPtMJV53XsQoHooga): qou PR 12573 (issue 12571), cat-harness PR 1493 (issue 1492, opened 19:55Z, gates not yet run). The user ruling is NO PROJECT MEMORY: the project settings instructions now say so, and all state lives in the knowledge graph, beans and the repo MEMORY.md. The owner still has to paste project-instructions.txt into Project settings. (2) Bean qou-8d6i (owner [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp)): milestone 9 level growth (c2*A linear in fold level, best shape but not significant); milestone 10 a fold level is a completed taxicab layer (closures 4,16,40,80,140), not tracked in production; milestone 11 spacing candidates for the 11 to 18 MeV layer (nothing derived; E0*[3]_q = 12.74 closest, not significant); milestone 12 quantum pressure (Fermi degeneracy and the recursion are one ladder); milestone 14 Lean plus exposition: QOU/Nuclear/FoldLevelLadder.lean, sorry-free, PR 12567. Details are in 8E under section-binding-term-origins.md.
+- **Update 20:20Z:** new thread [Conjecture layer spacing and radius law](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNnU6hWrLFBWD8iXuXfkFYd) (issue 12574, PR 12575 stacked on 12567, bean qou-8d6i; section-spacing-radius-law.md). Nothing wired; fixed spacing E0[3]q beats the radius law but a flat decoy does as well. Its decision card (Conditional row for F(E0[3]q)?) is open and unanswered in the project chat.
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
