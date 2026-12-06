@@ -30,3 +30,23 @@ Predictions:
 5. The signed fold count of the alternating word is 0 (epsilon_t = (-1)^t over 12 steps), so a signed sum of equal per-fold terms cancels exactly and cannot give a nonzero shift.
 6. Structural: no lepton fold appears in the proton identity, so the decay-fold reading cannot explain the 12 there; at most it relates to m_e in m_n = m_p + Q + m_e.
 Overall verdict expected: scope-(a) negative; the 12 stays a selected integer, the Q_beta excess stays with the neutron thread (qou-99qc). No Lean class warranted since there is no content-bearing hypothesis beyond the target; no Conditional row.
+
+## 3. Results
+
+Run: `python3 computations/probes/decay_tetrahedron_fold/decay_tetrahedron_fold_probe.py` (output `probe.out.txt`, mpmath 50 dps, closed forms only, `scripts/nonexact-compute-audit.py --check` green).
+
+Word check, recomputed from V0^3 V3^2 V4: 12 folds = 6 (core) + 6 (lepton), 7 components, alternating, signed fold count sum eps = 0.
+Targets: A 4.4776458e-4 m_e; B 0.32487468 m_e; B_rel 0.212199; C (m_n - m_p) 2.5309886 m_e.
+
+| target | trials | within 2x | hits (10 %) | decoy null mean | nearest (not a result) |
+|---|---|---|---|---|---|
+| A | 21 | 0 | 0 | 0.13 | V_T x 1 fold, ratio 2.36 |
+| B | 21 | 3 | 0 | 0.31 | 6 h^2, ratio 0.81 |
+| B_rel | 21 | 3 | 0 | 0.56 | 12 delta, ratio 0.86 |
+| C | 21 | 0 | 0 | 0.13 | 12 h^2, ratio 0.21 (max reach 0.52 vs 2.53) |
+
+Verdict against the preregistration: predictions 1 to 6 all held. No hit, so nothing to compare with the null. The corpus fold count is exactly 12 = 6 + 6 and is a q-independent integer, so it cannot supply the pin-dependent 4.4776e-4 m_e; the per-fold q-tetrahedron pieces start at 1e-3 (V_T) or higher, 2.4 times too large even for one fold. The alternating word has signed count 0, so equal per-fold terms of alternating sign cancel. m_n - m_p and the Q_beta excess are not reached by any n X.
+
+What the reading does give, as a counting statement only: the folding-word length 12 is 2 x the 6 core folds, matching 2 x |S3| and 2 F_Bor(1) already listed as readings; it is the same integer reached by another route, not a derivation. Under the corpus, the lepton folds (steps 6 to 11) are absent from the proton identity, so the 12 there cannot come from the decay. The decay folds belong to m_n = m_p + Q + m_e, and under reading R1 the decay adds no fold at all.
+
+Scope-(a) negative for A, B, B_rel, C. No structural exclusion is claimed (no proved invariant). The 12 stays a selected integer, the Q_beta excess stays with `qou-99qc`. Open, not attempted: a derived q-dependent fold weight (a trace over the 6 lepton folds) would need a Lean class for `FoldSlotShift` first; none is added.
