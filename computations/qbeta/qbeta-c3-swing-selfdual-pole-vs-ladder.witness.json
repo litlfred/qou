@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T12:18:05.544970+00:00",
-  "commitSha": "89fa67f5051422e3a5a2cd77aa48672d780e1657",
+  "computedAt": "2026-12-06T12:40:39.874994+00:00",
+  "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
   "assertions": [
     {
       "name": "qstar_is_simple_zero_no_pole",
@@ -23,7 +23,7 @@
     {
       "name": "swing_is_ladder_1_over_u3_smooth_prefactor",
       "computed": "2.37162920025297513867343646864490896885001945269503608063580",
-      "expected": 2.37,
+      "expected": "2.37000000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.5",
       "source": "S'(q*) = 2.37 x (1/u^3), smooth O(1) prefactor -- the merged 1/u^3 capstone (#3636) stands; the swing is a representation artifact, not a self-dual pole"
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "qbeta-c3-swing-selfdual-pole-vs-ladder",
   "scriptFile": "qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py",
-  "scriptHash": "be63ad29bc17",
-  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "scriptHash": "81eee20f1da9",
+  "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
