@@ -51,3 +51,10 @@ other mentions of the producer are the q0 manifest, provenance/drift/q0 audit wi
 `H4GPMTCumulantRatio.lean` about other theorems. No scored value moves: the scored cell uses the covariant all-pairs
 shift (0), so m_n stays on the one-term value. The witness is not regenerated (needs the engine environment), so it still
 shows the old assertion name and allPassed False until the producer is re-run.
+
+## Update: pole-order law retired (owner card tap 2026-12-06 19:25Z, option A)
+`QOU/BraidsAndKnots/CommutativeCrossingEnergy.lean` moved to the Recycle Bin
+(`fsh-guts/retired-lean/braids-and-knots/`, bin commit 66fc5da41) and its import removed from `BraidKnot.lean`.
+Not done: the content-block sibling `climax-volume-mass/commutative-crossing-energy.lean` (and its `.md`/`.ts`) still
+carry the law; it is not in the Lake build. Not machine-validated: `lean` and the block validator were not run here.
+Needs a follow-up decision on the block; bean qou-g94g stays open for that.
