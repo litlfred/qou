@@ -23,6 +23,7 @@ export default prose({
     "row-delta-m-np",
     "row-binding-pauli-ladder",
     "row-tetrahedral-3d-simplicial",
+    "row-binding-pauli-ladder-edge-share",
     "row-q-beta-pauli-ladder",
     "row-q-beta-pauli-pairing",
     "row-nuclear-rest-mass-3d",
