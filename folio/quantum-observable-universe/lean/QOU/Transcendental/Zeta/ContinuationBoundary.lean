@@ -1,3 +1,4 @@
+import QOU.Transcendental.Core.HasseControl
 import QOU.Transcendental.Zeta.HasseConvergence
 import QOU.Core.CutLimit
 
@@ -90,8 +91,15 @@ theorem norm_delta_sub_nat_le {t : ℂ} (ht : 0 < t.re) (i n : ℕ) :
   induction i generalizing n with
   | zero => simpa using I.strip_bound ht n
   | succ i ih =>
-    have := norm_delta_sub_one_le (t := t - i) (C := 2 ^ i * I.B t) ih n
+    have hp : ∀ k : ℕ, ((k : ℂ) + 1) ^ (-(t - i - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-(t - i)) :=
+      fun k => by
+        have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+        rw [show -(t - i - 1) = 1 + -(t - i) by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
+    have := (QOU.Transcendental.Core.HasseControl.PolyGrowth.shift (f := fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i)))
+      (C := 2 ^ i * I.B t) (i := i) (fun m => ih m)) n
+    simp only [delta, hp] at this ⊢
     rw [show t - ((i + 1 : ℕ) : ℂ) = t - i - 1 by push_cast; ring, pow_succ]
+    simp only [hp, QOU.Core.NewtonDifference.fwdDiff] at this ⊢
     linarith
 
 /-- **Convergence for every `s`**, from (H1) alone plus algebra. -/
@@ -99,7 +107,7 @@ theorem summable (s : ℂ) :
     Summable fun n : ℕ => ‖(1 / 2 : ℂ) ^ (n + 1) * delta n s‖ := by
   obtain ⟨i, hi⟩ := exists_nat_gt (-s.re)
   have ht : 0 < (s + i).re := by simp; linarith
-  refine (summable_majorant (2 ^ i * I.B (s + i)) i).of_nonneg_of_le
+  refine (QOU.Transcendental.Core.HasseControl.summable_majorant (2 ^ i * I.B (s + i)) i).of_nonneg_of_le
     (fun _ => norm_nonneg _) fun n => ?_
   rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
   have := I.norm_delta_sub_nat_le ht i n
@@ -122,7 +130,7 @@ theorem differentiable : Differentiable ℂ hasse := by
   obtain ⟨A, hA⟩ := (isCompact_closedBall c (1 / 2)).exists_bound_of_continuousOn
     (I.B_cont.mono hK)
   have hU : DifferentiableOn ℂ hasse (Metric.ball s₀ (1 / 2)) := by
-    refine I.holo_tsum _ _ _ Metric.isOpen_ball (summable_majorant (2 ^ i * A) i)
+    refine I.holo_tsum _ _ _ Metric.isOpen_ball (QOU.Transcendental.Core.HasseControl.summable_majorant (2 ^ i * A) i)
       (fun n => ((differentiable_delta n).const_mul _).differentiableOn) fun n w hw => ?_
     have hwK : w + i ∈ Metric.closedBall c (1 / 2) := by
       rw [Metric.mem_closedBall, dist_add_right]; exact le_of_lt hw

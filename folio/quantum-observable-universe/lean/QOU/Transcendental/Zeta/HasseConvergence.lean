@@ -1,4 +1,5 @@
 import QOU.Core.NewtonDifference
+import QOU.Transcendental.Core.HasseControl
 import MathlibExt.HasseNewtonZeta
 import QOU.Transcendental.Zeta.HasseNegativeIntegers
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
@@ -338,37 +339,6 @@ theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
   have := QOU.Core.NewtonDifference.fwdDiff_shift_mul (R := ℂ) m fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
   simpa only [delta, hp, show ((m : ℂ) + 2) = (m + 2 : ℂ) from rfl] using this
 
-/-- One step down in `s` costs one factor of `n + 1`. -/
-theorem norm_delta_sub_one_le {t : ℂ} {C : ℝ} {i : ℕ}
-    (h : ∀ m : ℕ, ‖delta m t‖ ≤ C * ((m : ℝ) + 1) ^ i) (n : ℕ) :
-    ‖delta n (t - 1)‖ ≤ 2 * C * ((n : ℝ) + 1) ^ (i + 1) := by
-  have hC : 1 ≤ C := by simpa [delta_zero] using h 0
-  rcases n with _ | m
-  · simp [delta_zero]; linarith
-  · rw [delta_succ_sub_one]
-    have h1 := h (m + 1)
-    have h2 := h m
-    push_cast at h1 ⊢
-    have hm : ((m : ℝ) + 1) ^ i ≤ ((m : ℝ) + 1 + 1) ^ i :=
-      pow_le_pow_left₀ (by positivity) (by linarith) i
-    calc ‖(m + 2 : ℂ) * delta (m + 1) t - (m + 1 : ℂ) * delta m t‖
-        ≤ ‖(m + 2 : ℂ)‖ * ‖delta (m + 1) t‖ + ‖(m + 1 : ℂ)‖ * ‖delta m t‖ := by
-          rw [← norm_mul, ← norm_mul]; exact norm_sub_le _ _
-      _ ≤ ((m : ℝ) + 2) * (C * ((m : ℝ) + 1 + 1) ^ i) + ((m : ℝ) + 1) * (C * ((m : ℝ) + 1) ^ i) := by
-          have e1 : ‖(m + 2 : ℂ)‖ = (m : ℝ) + 2 := by
-            rw [show (m + 2 : ℂ) = ((m + 2 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
-            push_cast; ring
-          have e2 : ‖(m + 1 : ℂ)‖ = (m : ℝ) + 1 := by
-            rw [show (m + 1 : ℂ) = ((m + 1 : ℕ) : ℂ) by push_cast; ring, Complex.norm_natCast]
-            push_cast; ring
-          rw [e1, e2]
-          gcongr
-      _ ≤ 2 * C * ((m : ℝ) + 1 + 1) ^ (i + 1) := by
-          rw [pow_succ]
-          have hC0 : 0 ≤ C := by linarith
-          nlinarith [mul_le_mul_of_nonneg_left hm (show 0 ≤ C * ((m : ℝ) + 1) by positivity),
-            pow_nonneg (show (0 : ℝ) ≤ (m : ℝ) + 1 + 1 by positivity) i]
-
 /-- The constant `Γ(Re t)/‖Γ(t)‖` of the uniform bound. -/
 noncomputable def gammaRatio (t : ℂ) : ℝ := Real.Gamma t.re / ‖Complex.Gamma t‖
 
@@ -379,24 +349,23 @@ theorem norm_delta_sub_nat_le {t : ℂ} (ht : 0 < t.re) (i : ℕ) (n : ℕ) :
   induction i generalizing n with
   | zero => simpa [gammaRatio] using norm_delta_le n ht
   | succ i ih =>
-    have := norm_delta_sub_one_le (t := t - i) (C := 2 ^ i * gammaRatio t) ih n
+    have hp : ∀ k : ℕ, ((k : ℂ) + 1) ^ (-(t - i - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-(t - i)) :=
+      fun k => by
+        have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
+        rw [show -(t - i - 1) = 1 + -(t - i) by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
+    have := (QOU.Transcendental.Core.HasseControl.PolyGrowth.shift (f := fun k : ℕ => ((k : ℂ) + 1) ^ (-(t - i)))
+      (C := 2 ^ i * gammaRatio t) (i := i) (fun m => ih m)) n
+    simp only [delta, hp] at this ⊢
     rw [show t - ((i + 1 : ℕ) : ℂ) = t - i - 1 by push_cast; ring, pow_succ]
+    simp only [hp, QOU.Core.NewtonDifference.fwdDiff] at this ⊢
     linarith
-
-/-- The majorant `2^{−n−1} A (n+1)^i` is summable. -/
-theorem summable_majorant (A : ℝ) (i : ℕ) :
-    Summable fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1) * (A * ((n : ℝ) + 1) ^ i) := by
-  have h := (summable_nat_add_iff 1).2
-    (summable_pow_mul_geometric_of_norm_lt_one (R := ℝ) i (r := 1 / 2) (by norm_num))
-  refine (h.mul_left A).congr fun n => ?_
-  push_cast; ring
 
 /-- **The Hasse–Sondow series converges absolutely for every complex `s`.** -/
 theorem summable_norm_hasse (s : ℂ) :
     Summable fun n : ℕ => ‖(1 / 2 : ℂ) ^ (n + 1) * delta n s‖ := by
   obtain ⟨i, hi⟩ := exists_nat_gt (-s.re)
   have ht : 0 < (s + i).re := by simp; linarith
-  refine (summable_majorant (2 ^ i * gammaRatio (s + i)) i).of_nonneg_of_le
+  refine (QOU.Transcendental.Core.HasseControl.summable_majorant (2 ^ i * gammaRatio (s + i)) i).of_nonneg_of_le
     (fun _ => norm_nonneg _) fun n => ?_
   rw [norm_mul, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
   have := norm_delta_sub_nat_le ht i n
@@ -446,7 +415,7 @@ theorem differentiable_hasse :
     (continuousOn_gammaRatio.mono hK)
   have hU : DifferentiableOn ℂ (fun s => ∑' n : ℕ, (1 / 2 : ℂ) ^ (n + 1) * delta n s)
       (Metric.ball s₀ (1 / 2)) := by
-    refine Complex.differentiableOn_tsum_of_summable_norm (summable_majorant (2 ^ i * A) i)
+    refine Complex.differentiableOn_tsum_of_summable_norm (QOU.Transcendental.Core.HasseControl.summable_majorant (2 ^ i * A) i)
       (fun n => ((differentiable_delta n).const_mul _).differentiableOn) Metric.isOpen_ball
       fun n w hw => ?_
     have hwK : w + i ∈ Metric.closedBall c (1 / 2) := by
