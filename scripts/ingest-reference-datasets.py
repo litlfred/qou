@@ -74,7 +74,32 @@ def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def _conform_tabular_v1(rec: dict) -> dict:
+    """Fill the fields the platform's ``folio-tabular-records/v1`` schema and ``check:l1-complete`` require.
+
+    Shapes here are COUNTED from the parsed rows, so ``shape_source`` is ``counted``. The
+    source file's mtime is not recorded (``null``, a determined unknown), and the file is a
+    text/database file with no magic bytes, so ``mimetype_source`` is ``unrecognised`` with
+    ``mimetype_sniffed`` ``null`` — the pairing the platform's source schema requires.
+    The narrative slot starts ``not-authored``; no agent text is invented.
+    """
+    rec["source"] = {
+        **rec["source"],
+        "mtime": None,
+        "mimetype_sniffed": None,
+        "mimetype_source": "unrecognised",
+    }
+    for sheet in rec["sheets"]:
+        sheet.setdefault("shape_source", "counted")
+    rec["n_sheets"] = len(rec["sheets"])
+    rec["header_vocabulary"] = list(dict.fromkeys(h for sh in rec["sheets"] for h in sh["headers"]))
+    rec["narrative"] = {"text": None, "state": "not-authored"}
+    return rec
+
+
 def dump(obj) -> str:
+    if isinstance(obj, dict) and obj.get("$schema") == "folio-tabular-records/v1":
+        obj = _conform_tabular_v1(obj)
     return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
 
 
