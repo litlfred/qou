@@ -19,3 +19,9 @@ Regress dB on the asymmetry difference x = 4(N-Z-1)/A, per band. AME: slope 9.8,
 
 ## Verdict
 Scope (a): computing the difference first and applying a scale does not help. No per-difference scale can be a Conditional row because the factor is not stable across bands (T3 fails by the preregistered 10% spread rule). The way to reduce the exaggeration is a derived isospin-slope term for the binding difference, which already sits on the asymmetry thread (qou-h1e0). Nothing wired, no Lean class added, nothing deleted.
+
+## Post-failure backups (comparison only)
+- **Band-scaled difference:** diagnostic oracle only; helps A 1-19 alone.
+- **SU(4)-Casimir column** (`B_3d_cas_MeV`): median Q error 69.5% vs 129.5% production, but slope 1.0, 1.7, 2.1, -3.9 MeV (R^2 0.01-0.03) against AME 9.8-16.8: its gain is constant and Coulomb, not isospin slope.
+- **Direct local word difference, A<=20** (43 transitions, strong part): flipping one site, only cells incident to it survive; the local sum equals the difference of two absolute strong sums to 2.8e-69 MeV. Same number, so amplification is unchanged. Its isospin slope is 1.34 MeV (R^2 0.05) vs AME 10.95 (R^2 0.60). The slope is linear in the pair-minus-like bond weight, so a derived slope needs a larger pair/like contrast, not a scale on the difference.
+- Not done: a Lean class and Conditional row for an SU(4) slope term (no derived slope exists to state).
