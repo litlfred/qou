@@ -1,3 +1,4 @@
+from qou_substrate.witness import _mpf_strict_json_default
 import sympy as sp, json, mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
@@ -30,5 +31,5 @@ out["indicators"] = {"a_Dplus_gt_Dminus": bool((q0 - 1) > (1 - 1/q0)), "b_q_gt_a
 out["H1"] = "SUPPORTED" if all(out["indicators"][k] for k in ("a_Dplus_gt_Dminus", "b_q_gt_abs_inv", "c_forward_cheaper_in_ILP")) else "REFUTED as a unique selector"
 gives_half = any(r["identical_to_P"] for r in rows.values())
 out["H2"] = "gives the 1/2" if gives_half else ("only the (q-1)/(q+1) factor: P = T (q+1)/2" if sp.simplify(P / T - (q + 1) / 2) == 0 else "inconclusive")
-print(json.dumps({k: v for k, v in out.items() if k != "candidates"}, indent=1))
-json.dump(q0_stamped(out, 'proton'), open(Path(__file__).parent / "q-arrow.witness.json", "w"), indent=1)
+print(json.dumps({k: v for k, v in out.items() if k != "candidates"}, indent=1, default=_mpf_strict_json_default))
+json.dump(q0_stamped(out, 'proton'), open(Path(__file__).parent / "q-arrow.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

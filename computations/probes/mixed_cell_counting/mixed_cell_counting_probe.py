@@ -1,5 +1,6 @@
 """Mixed-cell counting on the production radial FCC complex (qou-o16c follow-up). Trials in PREREGISTRATION.md.
 Model-internal counting, no AME. Integer counts; cap weights and fits in mpmath (30 dps), no float64 arithmetic."""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, random
 HERE = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python"), os.path.join(COMP, "..", "tools", "pyhecke", "python")]
@@ -70,4 +71,4 @@ from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json, _mpf
 w = {"probe": "mixed_cell_counting", "data": out, "scriptFile": os.path.basename(__file__), "status": "diagnostic scope (a); preregistered; model-internal counts; nothing wired"}
 _WB.stamp_staleness_metadata(w, script_path=__file__, q0_anchor="proton", q0_anchor_reason="evaluator at q_at(85), proton pin")
 atomic_write_json(os.path.join(HERE, "mixed-cell-counting.witness.json"), w)
-print(json.dumps(out["identity_tm_eq_2epp"]))
+print(json.dumps(out["identity_tm_eq_2epp"], default=_mpf_strict_json_default))

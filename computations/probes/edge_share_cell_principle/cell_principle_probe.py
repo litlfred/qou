@@ -1,5 +1,6 @@
 """Candidates A, B (per-edge cell shares) and diagnostic D (chordality) of PREREGISTRATION.md. mpmath only, 30 dps, scope (a), nothing wired.
 Needs ../binding_error_budget/rows_cache.json. Shares are mpf throughout (no float arithmetic)."""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -87,5 +88,5 @@ ec = [abs(x) for x, c in ce if c]; en = [abs(x) for x, c in ce if not c]
 out["N3_mean_abs_err_chordal_A<=60"] = mp.nstr(mp.fsum(ec) / max(1, len(ec)), 5) + f" (n={len(ec)})"
 out["N3_mean_abs_err_nonchordal_A<=60"] = mp.nstr(mp.fsum(en) / max(1, len(en)), 5) + f" (n={len(en)})"
 from qou_substrate.witness import q0_stamped
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cell-principle.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cell-principle.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
 for k in ("identity_sum_t_e_eq_3n_t", "max_A_minus_N3_share", "chordal_by_A", "N3_mean_abs_err_chordal_A<=60", "N3_mean_abs_err_nonchordal_A<=60", "bulk_analytic"): print(k, out[k])

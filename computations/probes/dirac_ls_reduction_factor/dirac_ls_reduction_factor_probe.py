@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Candidates T1-T3 of PREREGISTRATION.md. Exact/50-digit mpmath. Nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 import sys, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -33,5 +34,5 @@ for k in ("T1_tanh_half_lambda", "T2_max_split_over_mean_spacing", "T2_min_nonze
         v = mp.mpf(v); out[k + "_rel_gap_to_premise"] = mp.nstr((v - prem) / prem, 6)
         out[k + "_in_window"] = bool(mp.mpf("0.05") <= v <= mp.mpf("0.08"))
         out[k + "_equals_premise"] = bool(abs(v - prem) < mp.mpf(10)**-20)
-print(json.dumps(out, indent=1))
-(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(__import__('qou_substrate.witness',fromlist=['q0_stamped']).q0_stamped(out, 'proton'), indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(__import__('qou_substrate.witness',fromlist=['q0_stamped']).q0_stamped(out, 'proton'), indent=1, default=_mpf_strict_json_default))

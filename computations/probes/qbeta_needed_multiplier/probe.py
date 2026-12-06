@@ -1,4 +1,5 @@
 """Needed multiplier on the Markov flavour eps for the scored Q_beta. See PREREGISTRATION.md."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys, pathlib, itertools
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
@@ -26,4 +27,4 @@ expected = len(pool)*2*rel/span
 out = dict(M=str(M), nearest=near[0], nearest_value=str(near[1]), rel_dist=float(rel), pool_size=len(pool),
            expected_chance_matches=float(expected), notable=bool(expected < .05),
            Q_scored_per_state=str(eps*E0*(mp.mpf(1)/(1))*((q+1/q)**3/3)))
-json.dump(out, open(HERE/'result.json', 'w'), indent=1); print(json.dumps(out, indent=1))
+json.dump(out, open(HERE/'result.json', 'w'), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
