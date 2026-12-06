@@ -7,5 +7,6 @@
       "on": "2026-12-04"
     }
   ],
-  "note": "AME2020 is published in Chinese Physics C 45, 030002 and 030003 (2021). The terms for reuse of the mass tables are NOT established here."
+  "citationRequirement": "Any work that will use these files should make reference to these papers and not to the electronic files. (AMDC index page, https://www-nds.iaea.org/amdc/, read through a fetch tool on 2026-12-06; the papers are Chinese Phys. C 45, 030002 and 030003 (2021).)",
+  "note": "AME2020 is published in Chinese Physics C 45, 030002 and 030003 (2021). The AMDC page states a citation requirement and no licence or copyright terms; the terms for reuse of the mass tables are NOT established here."
 }
