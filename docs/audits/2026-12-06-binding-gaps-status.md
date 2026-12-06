@@ -208,7 +208,7 @@ Parity classes (even-even, odd-A, odd-odd) all have 6.0 to 6.2 % mean error: the
 | **ladder + edge share (uncapped)** | **3.43 / 1.98** (heavy 1.98; light A ≤ 20 14.3 → 27.3 %) |
 | ladder + edge share, compiled capped class | 5.23 / 4.78 |
 
-The compiled Lean class in production carries the **capped** exponent. PR 12275's body says its new uncapped class was uncompiled. **Update (coordinator, 2026-12-06 00:03Z, not re-verified by me):** the class `EdgeShareIsMarkovPowerOfCellsUncapped` has since been compiled lean-direct with axioms propext, Classical.choice, Quot.sound only, after a probe precision fix, and PR 12275 is probably mergeable (GitHub reports it open and clean). Wiring is still a separate, Conditional step.
+The compiled Lean class in production carries the **capped** exponent. PR 12275's body says its new uncapped class was uncompiled. **Update (coordinator, 2026-12-06 00:03Z, not re-verified by me):** the class `EdgeShareIsMarkovPowerOfCellsUncapped` has since been compiled lean-direct with axioms propext, Classical.choice, Quot.sound only, after a probe precision fix, and PR 12275 has since **merged** (GitHub, checked 2026-12-06 00:05Z). Wiring is still a separate, Conditional step.
 
 ### 5.4 Residual regressions (diagnostic, shapes are collinear)
 
