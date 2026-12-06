@@ -12,13 +12,13 @@
   }
  ],
  "current": {
-  "pages": 87798,
+  "pages": 80847,
   "counts": {
    "siteNav": 0,
-   "search": 77348,
-   "navbarRow": 77348,
-   "rail": 80026,
-   "translationMeta": 5334
+   "search": 72800,
+   "navbarRow": 72800,
+   "rail": 75478,
+   "translationMeta": 2822
   },
   "dirs": [
    "about",
@@ -64,12 +64,12 @@
   ]
  },
  "candidate": {
-  "pages": 80838,
+  "pages": 80839,
   "counts": {
    "siteNav": 0,
-   "search": 72791,
-   "navbarRow": 72791,
-   "rail": 75469,
+   "search": 72792,
+   "navbarRow": 72792,
+   "rail": 75470,
    "translationMeta": 2816
   },
   "dirs": [

@@ -1,10 +1,14 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 80843,
+ "pages": 80844,
  "unresolved": [
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
+  },
+  {
+   "page": "ar/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
   },
   {
    "page": "ar/quantum-observable-universe/index.hydrated.html",
@@ -2252,6 +2256,10 @@
   },
   {
    "page": "es/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
+  },
+  {
+   "page": "es/quantum-observable-universe/index.hydrated.html",
    "href": "../../en/lean/MathlibExt/ClausenFunctionMathlibFiller.lean"
   },
   {
@@ -2285,6 +2293,10 @@
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
+  },
+  {
+   "page": "fr/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
   },
   {
    "page": "fr/quantum-observable-universe/index.hydrated.html",
@@ -2329,6 +2341,10 @@
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
+  },
+  {
+   "page": "ru/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
   },
   {
    "page": "ru/quantum-observable-universe/index.hydrated.html",
@@ -2721,6 +2737,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation/index.html",
@@ -3969,6 +3989,10 @@
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",
    "href": "../../../docs/audits/2026-12-06-neutron-mass-offset-decomposition.md"
+  },
+  {
+   "page": "zh/quantum-observable-universe/index.hydrated.html",
+   "href": "../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md"
   },
   {
    "page": "zh/quantum-observable-universe/index.hydrated.html",

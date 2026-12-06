@@ -1512,10 +1512,10 @@
 <tr>
 <td style="text-align:left">Pauli-ladder variant: \(B_{\mathrm{pred}}\) minus the two-species ladder energy at \(d = 8\varepsilon_F/(3A)\) (all \(A \ge 2\))</td>
 <td style="text-align:right"><code>2542</code></td>
-<td style="text-align:right"><code>2540/2542</code></td>
-<td style="text-align:right"><code>35.00%</code></td>
-<td style="text-align:right"><code>35.40%</code></td>
-<td style="text-align:right"><code>3.54e+14</code></td>
+<td style="text-align:right"><code>2539/2542</code></td>
+<td style="text-align:right"><code>11.17%</code></td>
+<td style="text-align:right"><code>9.44%</code></td>
+<td style="text-align:right"><code>9.44e+13</code></td>
 <td style="text-align:right">—</td>
 <td style="text-align:right"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md"><code>conj:pauli-ladder-fermi-spacing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>; depends on rows: 3D tetrahedral production binding</td>
 </tr>
@@ -2109,6 +2109,26 @@
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a>: backup: first-order form of (1+o)^{-2}, no framework of its own; conditional on <code>C1–C3</code> and <code>TwoVertexOneSided</code> (<code>conj:one-sided-vertex-normalisation</code>); exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null (<code>2</code> hits within 1 % vs null <code>0.41</code>), so a selection flag, not a prediction; \(Q\) moves <code>0.948344</code> to <code>0.785100 MeV</code>; downstream \(\Delta m_{np}\) becomes <code>1.296099 MeV</code> (<code>+0.21%</code> against the scored <code>+12.84%</code>); never Derived, the scored \(m_n\) row is unchanged; <a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md">audit</a>; agreement <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">discrepant</a></td>
 </tr>
 <tr>
+<td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \(1/(1+o\oplus o)\)</td>
+<td style="text-align:left">\(m_p + m_e + Q\cdot1/(1+o\oplus o)\), \(o = \tanh\ln q = 0.103964\)</td>
+<td style="text-align:right"><code>939.569636 MeV</code></td>
+<td style="text-align:right"><code>939.565422 MeV</code></td>
+<td style="text-align:right"><code>+4.49 ppm</code></td>
+<td style="text-align:right"><code>4.49e+9</code></td>
+<td style="text-align:right"><code>+8780.2σ</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a>: backup: composed-rapidity reading, differs from the product reading by exactly \(1+o^2\) (Lean <code>sq_one_add_eq_compose</code>, class <code>ComposedRapidityVertex</code>); conditional on <code>C1–C3</code> and <code>ComposedRapidityVertex</code> (<code>conj:one-sided-vertex-normalisation</code>); exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null (<code>2</code> hits within 1 % vs null <code>0.41</code>), so a selection flag, not a prediction; \(Q\) moves <code>0.948344</code> to <code>0.786548 MeV</code>; downstream \(\Delta m_{np}\) becomes <code>1.297547 MeV</code> (<code>+0.33%</code> against the scored <code>+12.84%</code>); never Derived, the scored \(m_n\) row is unchanged; <a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md">audit</a>; agreement <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">discrepant</a></td>
+</tr>
+<tr>
+<td style="text-align:left">Neutron \(m_n\), labelled comparison with one-sided weak vertex \(1/((1+qo)(1+o/q))\)</td>
+<td style="text-align:left">\(m_p + m_e + Q\cdot1/((1+qo)(1+o/q))\), \(o = \tanh\ln q = 0.103964\)</td>
+<td style="text-align:right"><code>939.560503 MeV</code></td>
+<td style="text-align:right"><code>939.565422 MeV</code></td>
+<td style="text-align:right"><code>-5.24 ppm</code></td>
+<td style="text-align:right"><code>5.24e+9</code></td>
+<td style="text-align:right"><code>-10247.2σ</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/decay-energy-scale.md"><code>conj:decay-energy-scale</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md"><code>conj:one-sided-vertex-normalisation</code></a>: backup: quantum Hilbert-series reading \(1/(1+[2]_q o+o^2)\) from the \(U_q(\mathfrak{su}_2)\) Hilbert series \(\sum[n+1]_q t^n\) at \(t=-o\) (Lean <code>hilbert_factor</code>, class <code>QuantumHilbertVertex</code>); counted in the selection null set, F_req was seen before it was written; conditional on <code>C1–C3</code> and <code>QuantumHilbertVertex</code> (<code>conj:one-sided-vertex-normalisation</code>); exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null (<code>2</code> hits within 1 % vs null <code>0.41</code>), so a selection flag, not a prediction; \(Q\) moves <code>0.948344</code> to <code>0.777415 MeV</code>; downstream \(\Delta m_{np}\) becomes <code>1.288414 MeV</code> (<code>-0.38%</code> against the scored <code>+12.84%</code>); never Derived, the scored \(m_n\) row is unchanged; <a href="https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md">audit</a>; agreement <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">discrepant</a></td>
+</tr>
+<tr>
 <td style="text-align:left">Neutron \(\beta\)-decay \(Q\), labelled comparison with one-sided weak vertex \((1+o)^{-2}\)</td>
 <td style="text-align:left">\(Q\cdot(1+o)^{-2}\)</td>
 <td style="text-align:right"><code>0.77814 MeV</code></td>
@@ -2281,20 +2301,20 @@
 <tr>
 <td style="text-align:left"><strong>Production binding + Pauli ladder (\(A \ge 2\))</strong></td>
 <td style="text-align:right"><code>1009</code></td>
-<td style="text-align:right"><code>947/1009</code></td>
-<td style="text-align:right"><code>207.1%</code></td>
-<td style="text-align:right"><strong><code>46.4%</code></strong></td>
-<td style="text-align:right"><code>4.64e+14</code></td>
+<td style="text-align:right"><code>1004/1009</code></td>
+<td style="text-align:right"><code>383.0%</code></td>
+<td style="text-align:right"><strong><code>69.2%</code></strong></td>
+<td style="text-align:right"><code>6.92e+14</code></td>
 <td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md"><code>conj:pauli-ladder-fermi-spacing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>; depends on rows: binding with Pauli ladder: adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Production binding + Pauli ladder + T = 1 pairing (\(A \ge 2\))</strong></td>
 <td style="text-align:right"><code>1009</code></td>
-<td style="text-align:right"><code>957/1009</code></td>
-<td style="text-align:right"><code>206.5%</code></td>
-<td style="text-align:right"><strong><code>42.9%</code></strong></td>
-<td style="text-align:right"><code>4.29e+14</code></td>
-<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/t1-interface-pairing.md"><code>conj:t1-interface-pairing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md"><code>conj:pauli-ladder-fermi-spacing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>; depends on rows: beta-decay Q-values with Pauli ladder: adds one pair bonus \(P = -\mathrm{U}_1 \ln \mu_+ \approx 1.2785\) MeV per completed like pair (test not blind: target known); light band \(A\) 17–56 not helped (median <code>24.7%</code> → <code>25.1%</code>): it needs about 2.12 MeV, so \(P\) is about 40 % short there; no shell term</td>
+<td style="text-align:right"><code>1005/1009</code></td>
+<td style="text-align:right"><code>381.7%</code></td>
+<td style="text-align:right"><strong><code>69.8%</code></strong></td>
+<td style="text-align:right"><code>6.98e+14</code></td>
+<td style="text-align:left"><strong><a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/notation/glossary-estimate-status.md">Conditional</a></strong> on <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/t1-interface-pairing.md"><code>conj:t1-interface-pairing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md"><code>conj:pauli-ladder-fermi-spacing</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/three-strand-port-cap.md"><code>conj:three-strand-port-cap</code></a>, <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/linear-spectral-measure.md"><code>conj:linear-spectral-measure</code></a>; depends on rows: beta-decay Q-values with Pauli ladder: adds one pair bonus \(P = -\mathrm{U}_1 \ln \mu_+ \approx 1.2785\) MeV per completed like pair (test not blind: target known); light band \(A\) 17–56 not helped (median <code>26.5%</code> → <code>26.0%</code>): it needs about 2.12 MeV, so \(P\) is about 40 % short there; no shell term</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>3D \(q\)-Tetrahedral, production binding (\(A \ge 2\), \(\beta\)-gap)</strong></td>
@@ -3156,7 +3176,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/pauli-ladder-conditional.witness.json"><code>computations/pauli-ladder-conditional.witness.json</code></a></td>
-<td style="text-align:right"><code>de0bf996a18d</code></td>
+<td style="text-align:right"><code>b252954bfdb8</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)</td>
 </tr>

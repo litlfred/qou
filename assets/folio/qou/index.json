@@ -25914,7 +25914,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/accuracy-dashboard.md",
-          "bytes": 21409,
+          "bytes": 21410,
           "size": "20.9 KB"
         },
         {
@@ -53129,8 +53129,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-          "bytes": 4762,
-          "size": "4.7 KB"
+          "bytes": 7833,
+          "size": "7.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/OptionELevelAcceptanceTest.lean",
@@ -54731,6 +54731,11 @@
           "path": "quantum-observable-universe/lean/QOU/Photon.lean",
           "bytes": 32,
           "size": "32 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Probes/DopplerBranching.lean",
+          "bytes": 3803,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/QGeometricLanglands/QOperHeckeCommRingAndSkyscraper.lean",
@@ -102304,8 +102309,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
-          "bytes": 2500,
-          "size": "2.4 KB"
+          "bytes": 4123,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/observations/one-sided-vertex-normalisation.ts",
