@@ -1,0 +1,70 @@
+---
+# qou-8d6i
+title: 'GAP: missing isospin symmetry term in binding, full status, tests and leads'
+status: todo
+type: task
+priority: high
+tags:
+    - binding
+    - symmetry-energy
+created_at: 2026-12-06T19:24:56Z
+updated_at: 2026-12-06T19:24:56Z
+---
+
+Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread "Trace origin of each binding term". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half), qou-jn4w (shell), qou-brng (saturated fraction), qou-cohd (swarm handoff). Issue litlfred/qou#12566, PR #12567. Full log: handoff/section-binding-term-origins.md (project files); this bean is its durable summary.
+
+## 1. Where the error sits (PR 12563, issue 12562)
+Beta Q is a parent-daughter binding difference; the 0.56 % binding error is amplified about 221x. Model error is the differential part (e_p - e_d median 0.56 % x B_d/Q 221); the common part is 5e-5 of squared error; corr(e_p,e_d) = 0.73; ln(B_d/B_p) needed to 0.0045 % for 1 % Q. About 75-77 % of variance is asymmetry shape, pairing and Coulomb about 6 points, 18 % per-nuclide scatter. Missing asymmetry coefficient about 14 MeV, pairing about -9.2/sqrt(A), constant about +3 MeV. Coordinate change (rho, ln rho, o) does not help (dQ/drho invariant to 7e-37).
+
+## 2. Provenance of the symmetry term (answer to "where does it come from")
+No braid relation produces (N-Z)^2/A. Four pieces carry isospin:
+1. Production strong part (cells face/tet/hinge + edges): isospin only through which strands are p or n, giving cell-type weights. Model T_z^2 coefficient -0.13 vs AME -1.52; |T_z| cusp about 6x AME. Not a Casimir.
+2. Flavour K = q^H is grouplike, rank 1: M_flav = M0 - Z delta, delta = 2 E0 ln q; exact zero second difference along an isobar (NucleusFlavourTerm.lean flavourMass_second_difference). Gives the beta step, never a parabola. Checked at higher weights: ln K linear in T_z exactly (d2 = 0).
+3. Ledger gaps: G2 (block-dependent braid coefficient T(T+1) at level 3A, "evaluate the convention-D trace block by block", NOT DONE) and G3 (em rank 0-2, Coulomb Z(Z-1)/2). G2 is the candidate home of the term.
+4. Conditional, not in production: Pauli ladder (PR 11262/12127; PauliLadderSymmetry.lean sorry-free), a_kin = eps_F/3 = 11.673 MeV on 4T^2/A. Level filling is derived; spacing at corpus density is a Reading. Discrepancy: 8.025 (PR 11877 text) vs 11.673 (committed witness), unresolved. DOS mass factor 4.79/11.67 explains why the cochain Laplacian gives only part (PR 12379 volume-deficit audit).
+Vertex/operator tables (VOA dictionary, six-operators, knot-operator basis, nuclear operator dictionary C1-C7): no symmetry-energy, isospin Casimir or T(T+1) row. Isospin is Tower-invisible (Schur-Weyl): it enters only through the block label lambda = (m,k), T = (m-k)/2, so the missing row is a G2 block-label weight.
+Weights: ladder weight = single-particle spacing d, cost d(N-Z)^2/8. Two-coupling SU(4): V = w10 P(S=1,T=0) + w01 P(S=0,T=1); kappa = gW/32, mu = -gD/16, mu/kappa = -0.786, w10/w01 = 2.30 fixed by Markov weights; scale g not derived (N-14 gap 122x short). Gibbs weights p+- = q^+-1/[2] = (1+-o)/2, z_D = q p+ give the linear piece only.
+
+## 3. Every test and its verdict (all scope a, float64 sanity probes in handoff/probes/, not witnesses)
+| test | result | verdict |
+|---|---|---|
+| U_q(sl2) coproduct, [E,F] relation, Casimir spectrum n=2..5 | [E,F] error 9e-16; eigenvalues (q^(2T+1)+q^-(2T+1))/(q-1/q)^2, multiplicities, weights correct to 6e-14 | holds |
+| Higher flavour weights (rank above 1) | ln K linear; q-Casimir parabolic only for (2T+1)h below about 1 (T below about 5 at q0), plain exponential, log linear beyond | does not supply a parabola |
+| T^2 (ladder) on 125 AME odd-A chains, 4 bands, target (-25.8,-56.2,-71.2,-69.6) | dist 1.65; decoy 5th pct 1.64, median 3.14; fraction of decoys at least as bad 0.92 | best shape but a free scale does as well |
+| T(T+1) | dist 1.86, 0.74 | marginally worse than T^2 |
+| [T][T+1] real q0 | dist 18.3 (x3 at A57-150, x22 at A151-300), 0.10 | fails: exponential growth |
+| phase-q sin(n theta)/sin(theta) | 3.96, sign flips, 0.33 | fails |
+| saturating T^2/(1+T/Tc) | 3.0, 0.55 | fails (loses the rise) |
+| ln-Casimir | 14.8, 0.14 | fails |
+| Lattice surface fraction on FCC shell ordering | 1-F = 1.30 A^(-1/3) (derived by counting, 1.28-1.36); shape dist 1.17 vs decoy median 1.60; better than 76 % of decoys | right direction and form, not significant, size and light-A steepness not derived; best-fit k at range edge (10) |
+| Associator | Drinfeld associator defect 0, change of associator is gauge conjugation, traces invariant (audit 2026-12-06-associator-defect-accuracy-error-test, not rerun) | not a candidate |
+| Dirac sector (n12 grading, induced characters, l.s) | controls l.s and l^2 (ratio about right, 1.4x strong), no row on T(T+1) | not an isospin parabola |
+| Kostant cubic Dirac, D^2 = Omega_g - Omega_h + const | not tested | untested lead for the quadratic term origin |
+| Electrical-network bound on [T][T+1] growth | network scaling document not located; no bound found | not run |
+| Flavour higher weights | see above | negative |
+| Level/fold growth and spectrum dual (user question 19:03Z) | queued | NOT RUN |
+Key conclusion: the real defect is the A-SHAPE. The target magnitude rises with A (-26 to -70) while every form tried is flat or falls; taming Casimir growth is not what is missing. An A-dependent coefficient is (surface/volume, a_A = a_V/(1+kA^(-1/3)), literature).
+
+## 4. q-dependence and special values
+C(T) = 1/(2h^2) + T(T+1) + 1/4 + O((2T+1)^2 h^2/12), h = ln q. Weights, Casimir, [2T+1]_q, Gibbs p+-, z_D all explicit in q. Special q: q = 1 (pole 1/(2h^2), weights collapse, C[S_n]); q^2 = -1 ([2] = 0, Gibbs trace zero, non-semisimple, TL delta 0); q = e^(i pi/l) (truncation T below (l-2)/2, linkage 2T+1 with 2l-(2T+1) share a Casimir, blocks T and l-1-T pair up); real q > 1 semisimple, no collapse. Corpus points q0 = 1.1099785827513808, q* about 1.371, q = 1+sqrt2 (zero of Q_beta base) are all real > 1; nearest special point q = 1 at h = 0.104. Strand count: block lambda = (n-k,k), T = (n-2k)/2, multiplicity C(n,k) - C(n,k-1); heavy nuclei need T up to about 25, i.e. n at least 50 (A-doublet reading) or 150 (3A reading); which n governs is the G2 question. Collapse fixes the weight T_z, not T (G5 isospin-state).
+
+## 5. Anomaly table (captured by model?)
+Coulomb PARTLY (22-24 % short A>=17, qou-usft radius law); d-u / EM splitting PARTLY (linear only); CSB/CIB NN forces NOT captured (mixed-edge relabel C2 model b unscored, owner a vs b); rho-omega mixing NOT; Nolen-Schiffer PARTLY (Coulomb term, same-sign shortfall 0.76-0.78); bulk symmetry energy PARTLY (ladder Conditional); surface symmetry PARTLY (lattice 1.3 A^-1/3); Wigner/SU(4) PARTLY (class compiled, no instance); isospin 3-body NOT; np vs nn/pp pairing PARTLY (t1-interface-pairing Conditional, PR 11746).
+
+## 6. Earlier findings from other threads (not redone here)
+Asymmetry shortfall audit 2026-12-05 (c2*A residual +6 at A16-40 to -24..-39 at A>=41; tetrahedra carry about half of the A-shape loss); contact-budget base audit; Pauli ladder PR 11262 (curvature 8.30 of 19.26 missing; a_kin route leaves 0.28); PR 12127; PR 12379 (lattice DOS mass); heavy-asymmetry A-shape and volume-deficit audits 2026-12-06; PR 12144/12147/12046 as cited by the coordinator (not re-read in this thread, verify before use); q-deformation audit (q-numbers are rep dimensions); bar-symmetry screening rule PR 12417 (swaps move 0.5-3 %, above 10 % are bar-asymmetric framing factors, e.g. edge share +22.5 % = q^2 in z_D = q^2/[2]).
+
+## 7. Literature
+Held (PR 12541 light ingest): Lattimer-Prakash 2000 (astro-ph/0002232), Danielewicz-Lee 2009 (0807.3743), Bulgac-Shaginyan 1999 (nucl-th/9901100), Myers-Swiatecki 1967 (UCRL-17724) and 1979 neutron skin (LBL-9306), Weizsacker 1935, Drinfeld 1990 and 1991, Meinrenken cubic Dirac (infinite-dimensional), Shi 2023 notes (not Fetter-Walecka). Also held: CD-Bonn nucl-th/0006014, AV18 nucl-th/0103005, chiral EFT 0811.1338, 1105.2919, 1906.12122, 2007.15570, nucl-th/0507033. STILL MISSING: Bethe-Bacher 1936 Rev Mod Phys 8 82; Wigner 1937 Phys Rev 51 106; Nolen-Schiffer 1969 Ann Rev Nucl Sci 19 471; Kostant 1999 Duke Math J 100 447 (original cubic Dirac); Lusztig 1989 Contemp Math 82 59; Andersen-Polo-Wen 1991 Invent Math 104 1; Jimbo 1986 Lett Math Phys 11 247; Kassel GTM 155; Ring-Schuck or Fetter-Walecka. Journal fields from memory marked verify in the thread post.
+
+## 8. Ranked leads and next steps (owner = this thread unless noted)
+1. G2 block-by-block evaluation: convention-D Markov trace at level 3A, T(T+1) coefficient per Wedderburn block (derives the quadratic term; needs Lean character check of QOU/Nuclear/* vs tables). Owner: this thread plus Lean sibling.
+2. A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; fix the a_kin 8.025 vs 11.673 discrepancy first. Owner: this thread, check with the asymmetry-A-shape thread.
+3. Level and fold growth test (tower levels, folds by layers closing at 4, 16, 40, 80, 140, compact fill F1), polynomial per folding, spectrum-dual reading, with decoy null. Queued.
+4. Kostant cubic Dirac as origin of T(T+1) via SU(4) over SU(2)_I x SU(2)_S Casimir difference; needs Kostant 1999.
+5. Two-coupling SU(4) scale g (122x short at N-14): underived, owner call on instance.
+6. Electrical-network ceiling: locate scaling document, test bound; low priority.
+7. Owner decisions: CSB model (a) vs (b); lumped vs separate bookkeeping; wiring of R1 T(T+1) / R2 q-Casimir columns needs a compiled Lean class first (R3 G2 and R4 SU(4) not wireable: no number).
+Not leads (negative, scope a): taming q-Casimir growth, phase-q, saturating forms, associator, flavour higher weights.
+
+Rules in force: Conditional never Derived, no empirical inputs in formal proofs, never rebaseline, preregistration at computations/probes/symmetry_readings_conditional/PREREGISTRATION.md.
