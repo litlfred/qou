@@ -1,0 +1,42 @@
+# Is the Dirac operator a mixed-degree operator whose degree-change cost carries the binding gaps? (scope a, negative as tested)
+
+Date 2026-12-06. Preregistration (committed before any number): `computations/probes/mixed_degree_dirac/PREREGISTRATION.md`. Probes: `algebra_probe.py` (exact sympy, `algebra_probe.out.txt`), `lattice_probe.py` (mpmath 30 dps, `lattice_probe.out.txt`, `mixed-degree-lattice.witness.json`). Nothing wired, nothing Derived, no Lean class. AME enters only as the size of the gaps being compared.
+
+## Literature first
+Held in the corpus: Dabrowski, Landi, Sitarz, van Suijlekom, Varilly, *The Dirac operator on SU_q(2)* (math/0411609): spinors `W_j^up (dim (2j+1)(2j+2)) + W_j^down (dim 2j(2j+1))`, D isospectral to the classical Dirac operator, q enters only through the algebra and the U_q-action (audits 2026-12-05-n12-dirac-sector-grading, -dirac-induced-characters). Kostant cubic Dirac operator (D^2 = Casimir difference). Chirality audit 2026-12-05 (V^3 mirror-even, mirror-odd terms odd in h). Forward-only audits (PR 12145). Outside: the lattice Dirac operator splits into a chirality-reversing hopping term (sin, off-diagonal in chiral blocks) and a chirality-preserving Wilson term (diagonal, removes doublers; Wilson 1977, Nielsen-Ninomiya, Ginsparg-Wilson; e.g. [hep-lat/9410008](https://arxiv.org/pdf/hep-lat/9410008)); named from memory, not re-read.
+
+## Terms I could not resolve from the repo (please confirm)
+"card roll / increases in power" (read: a degree lift, length or power of the generator); "mask calculation" (read: chirality projectors and the contact/edge mask of the evaluator); "4.8 vs 11.67 MeV" (read: lattice asymmetry coefficient 4.79 MeV vs continuum a_kin 11.67 MeV, ratio 0.410, PR on the discrete ladder).
+
+## Result 1 (exact): the handedness split is a scalar, and the cost is even in h
+Hecke algebra, sigma^2 = h sigma + 1, 2-dim regular rep on (1, sigma) (degree 0, 1): L_sigma = [[0,1],[1,h]], L_{sigma^-1} = L_sigma - h.
+* Lift is the off-diagonal entry; preserving is the diagonal h. The two handednesses lift identically except for a degree-0 admixture -h: **sigma lifts 1 to sigma, sigma^-1 lifts 1 to sigma - h**.
+* sigma - sigma^-1 = h*identity (P2), also on H_3 (6-dim, asserted): the odd part of the generator is a scalar of degree 0. A sibling thread reports the same for D+ and D- (PR 12394: D+ - D- = (number of generators) h, commuting in the (2,1) block); consistent, not independently checked here.
+* D = sigma + sigma^-1 satisfies **D^2 = h^2 + 4 on H_2** (exact). The whole degree-change cost over classical is h^2 = (q-1)^2 (q+1)^2/q^2, even in h (bar-even). On H_3 the trace of D^2 over 6 is 4(q^4+4q^2+1)/(3 q^2), classical 8; excess (4/3) h^2.
+* Hence (P2) no handedness-reversing (mirror-odd) piece can carry a classical q = 1 gap; the even cost h^2 is the only candidate and it vanishes at q = 1.
+
+## Result 2: size (P3 held)
+h^2 = 0.043706 at the proton pin; 6 degree changes per nucleon give 6 h^2 = 0.262, and the excess of H_3 is 0.058. Needed factors: 4He 1.403 (28.296 / 20.167), asymmetry coefficient 1.85 (model 0.54 of AME), lattice a_A 2.44 (1/0.410), alpha-multiple excess about 57 % of D(20Ne). A cost of order h^2 per lift is one to two orders too small unless the number of lifts per nucleus is of order 10-50 per nucleon; the corpus word has 6 per nucleon plus bond letters.
+
+## Result 3: lattice Dirac split (P4 held)
+FCC six pair directions psi = phi_i +- phi_j; D = reversing (sin psi, off-diagonal) + preserving (r * sum(1 - cos psi), diagonal); D^dagger D = sum sin^2 psi + (r sum(1-cos psi))^2, normalised to 4|phi|^2 at low k. Baseline reproduced: mu(1/4) = 10.32 (audit 10.33), rho = 0.408 (audit 0.410). Grid M = 60 with permutation symmetry.
+
+| case (r declared before the run) | mu(1/4) | rho vs two-valley continuum | note |
+|---|---|---|---|
+| baseline nn band | 10.32 | 0.408 | reproduces audit |
+| r = 0 (reversing only) | 2.58 | 0.094 (0.378 against its true 16 valleys) | 8x doublers; extra states, not a physical closure |
+| r = h/2 = 0.105 | 2.99 | 0.102 | doublers survive (r^2 W^2 small) |
+| r = h = 0.209 (Hecke amplitude ratio) | 4.03 | 0.113 | same |
+| r = 1 (Wilson) | 29.9 | 2.05 | band too stiff |
+| scan r = 0.25 / 0.4 / 0.5 / 0.6 / 0.75 / 0.9 | 4.59 / 7.15 / 9.61 / 12.70 / 18.19 / 24.82 | 0.127 / 0.266 / 0.375 / 0.600 / **1.059** / 1.593 | |
+
+So the algebra-derived preserving weight (r = h/2, h) does not lift the doublers, and every such value is far from 1. Only r near 0.73 gives rho = 1; that is a needed value (reported, not adopted). It is not h, h/2, z_D = 0.613, 1/2, or q-1; I found no corpus quantity at 0.73. **Numerology flag, not a claim:** 1/h = 4.783 is within 0.1 % of the lattice coefficient 4.788 MeV; it is a dimensionless number against a coefficient in MeV, no mechanism, and the lattice coefficient depends on the band, not on h.
+
+## Result 4: SU(2) content and where each enters (P5 held)
+Printed in `algebra_probe.out.txt` for 2j = 0..6 (dimension, dim_q = [2j+1]_q, Casimir q^(2j+1)+q^-(2j+1), twist q^(j(j+1)), W_j^up/down dimensions). All of dim_q, Casimir, twist are bar-even (asserted). Entry points: dim_q in the Markov weights y_lambda and Molien weights (even); Casimir in the Dirac squared spectrum of Kostant/DLSSV (D^2 = Casimir difference); ribbon twist in the spin-orbit ratio (PR on twist); the Dirac eigenspaces W_j^up/down carry the only chirality grading and are classically isospectral, so the spectral triple has **zero** degree-change cost. Cost exists only in the Hecke realisation, and there it is h^2.
+
+## Verdict
+Scope (a): a degree-change cost in the Hecke/braid realisation of the Dirac operator, D^2 - D^2_classical = h^2 per generator, is exact but too small by one to two orders for the 4He, asymmetry and lattice gaps; the handedness-reversing piece is a scalar odd in h and cannot touch classical values; the lattice Dirac split with the Hecke amplitude ratio does not close the 0.41 band mismatch, and the only closing weight (about 0.73) is a needed value with no corpus source. This does not exclude a word-ordered or position-weighted lift (the sibling report points the same way) or a cost multiplied by lift counts far above 6 per nucleon; neither was tested. Not tested: the tetrated folding and non-abelian Stokes polylogarithm route (needs the production folding word and a Stokes coefficient; no cost functional exists in the corpus to evaluate).
+## Next steps (suggested)
+1. Count lifts per nucleus in the production folding words and test the cost h^2 * n_lifts(A) against the 4He and alpha-multiple excess (needs the production word list).
+2. State the cost as a Lean class on H_2 (D^2 = h^2 + 4 is a one-line ring identity) before any wiring.
