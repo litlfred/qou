@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:00:00Z
+updated_at: 2026-12-06T19:13:00Z
 parent: qou-s028
 ---
 
@@ -714,6 +714,17 @@ Threads that still need a section file or a nudge: the doublet-rank thread, the 
 ### 8E. Sibling section files (generated: rerun /mnt/project-files/handoff/pull_sections.py on this bean to refresh)
 
 <!-- section-files:begin -->
+<!-- file:section-adelic-functional-equation.md -->
+#### Adelic functional equation on the Gamma cut — thread cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W
+Issue litlfred/qou#12568. Branch claude/project-thread-eqi1ke.
+Milestone 1 (2026-12-06), sorry-free, axioms propext/Classical.choice/Quot.sound only, strangler ratchets clean (9), KG check PASS:
+- Zeta/AdelicGammaFactor.lean: `adelic_gamma_ratio_convergesTo`. For 0<s<1 the Euler sequences logΓ(s/2) − logΓ((1−s)/2) − logΓ(s) converge as a located cut to the elementary constant (1−s)log2 − ½logπ + log cos(πs/2). That is Γ_ℝ(s)/Γ_ℝ(1−s) = 2(2π)^(-s)cos(πs/2)Γ(s), from Mathlib duplication (s/2) and reflection ((1+s)/2).
+- Zeta/AdelicFunctionalEquation.lean: `adelic_functional_equation_cut` for real t>1. Place by place: t=y+m; each finite place p gives a geometric cut to (1−p^(-t))⁻¹; archimedean sequence × Euler partial products is a located cut whose point is ζ(1−t).
+Named Mathlib inputs (not re-proved): riemannZeta_one_sub (continuation, H5 of ContinuationBoundary) and riemannZeta_eulerProduct (Re>1).
+Debt/limits: statement only for t>1; critical strip and continuation as a cut not done; no Wallis/Stirling constant cut; p-adic via congruences (Tate local equation at p, ε-factor) not done; no Hecke L or Iwasawa-Tate integral; literature note: Tate/Iwasawa cited from memory, sources not fetched (arxiv blocked).
+Next: (1) Gauss multiplication on cuts needs the Wallis/Stirling constant cut; (2) local gamma factor γ_p(s)=L_p(1−s)/L_p(s) and the global identity ∏γ_v=1 stated for the continued ζ; (3) 0<s<1 version of the assembled equation needs continuation as cut (Carlson, parked).
+Environment note: Mathlib olean for NumberTheory.EulerProduct.DirichletLSeries was missing from the cache; built via scripts/build-missing-mathlib-oleans.sh (12 modules, not seeded).
+
 <!-- file:section-beta-decay-log-coordinates.md -->
 #### Section: beta-decay differences in log coordinates
 
@@ -824,6 +835,103 @@ evaluation as the candidate origin. Literature note: Wigner, Franzini-Radicati, 
 
 #### Standing constraints
 Conditional only, compiled Lean class before wiring, decoy null, no rebaseline, no AME in derivations, env needs pip mpmath (installed this session).
+
+#### Milestone 2 (19:05Z): higher-weight flavour, characters and Casimir eigenvalues (user: "flavors need higher weights; check eigenvalues and weights")
+Script: /mnt/project-files/handoff/probes/uq_casimir_check.py (numpy float64, q0 proton pin; a sanity check, NOT a witness, not for the repo's precision gates).
+Checks, n = 2..5 strands of spin-1/2, coproduct E=sum 1..E K..K, F=sum K^-1..F 1.., K=K^n:
+- Relation [E,F] = (K-K^-1)/(q-q^-1): max error 9e-16 (holds).
+- Casimir C = FE + (qK+q^-1K^-1)/(q-q^-1)^2 spectrum equals (q^(2T+1)+q^-(2T+1))/(q-q^-1)^2 with multiplicity (2T+1)*mult(T), all n: max error 6e-14 (eigenvalues and multiplicities correct, weights T_z = -T..T).
+Findings (scope a):
+1. ln K eigenvalue is exactly linear in T_z (d2 = 0): confirms flavour = rank 1, no parabola, at any weight.
+2. Classical T(T+1): d2 = 2 constant. Casimir eigenvalue: d2 = 2.1, 3.5, 9.1 at T = 1, 5, 10 (exponential). ln(Casimir eigenvalue): d2 = 0.039, 0.015, 0.002, tending to 0, because ln C ~ (2T+1) ln q at large T. So the q-Casimir is parabolic only for T ln q below about 1/2 (T below about 5 at q0 = 1.11); beyond it the log form is LINEAR and the plain form is EXPONENTIAL. Neither stays quadratic, which is the origin of the heavy-A failure, not a numerical slip.
+3. Higher weights (rank above 1 of the same SU_q(2)) therefore do NOT supply the parabola by themselves; the parabola needs a quadratic central element whose classical limit is T(T+1), and for real q > 1 the corpus's U_q(sl2) Casimir has none beyond small T.
+Not checked: Lean definitions vs these tables (QOU/Nuclear/* characters), SU(3) flavour (hypercharge Y adds a second Cartan, K_Y linear in Y again), SU(4) characters (NucleonSU4Characters proved in Lean, PR 12080, not re-verified here), decoy null for this question.
+
+#### Milestone 3 (19:10Z): eigenweights vs strand count, symmetries that collapse them (user questions)
+Standard Schur-Weyl for U_q(sl2) x H_n(q) on n spin-1/2 strands (holds for generic q, including real q0 > 1; checked numerically n=2..5 in Milestone 2):
+- Blocks: lambda = (n-k, k), 0 <= k <= n/2, T = (n-2k)/2. So T runs n/2, n/2-1, ... down to 0 (n even) or 1/2 (n odd). A given T needs n >= 2T strands, and n of the same parity.
+- Multiplicity of the T block (Hecke irrep dim) f = C(n,k) - C(n,k-1). Weight T_z = -T..T each once per block. Weight space T_z has dim C(n, n/2 - T_z).
+- Casimir eigenvalue depends on T only: (q^(2T+1)+q^-(2T+1))/(q-q^-1)^2; classical limit T(T+1).
+Which n? Two readings in the corpus, not reconciled here: flavour doublets, one per nucleon, so n = A (NucleusFlavourTerm: A disjoint blocks, K weight per block); and the ledger's G2 "3A/2+1 blocks of H_3A" at 3A strands. For the isospin parabola the A-doublet reading needs T <= A/2; the 3A reading needs the colour-strand decomposition. Which governs binding is the open G2 question.
+Symmetries that collapse configurations onto the same weight:
+- S_n / braid-group centraliser: weight depends only on counts (Z, N), not on which strands are p (flavourMass_isobar). Collapse is exact.
+- Weyl reflection T_z -> -T_z: Casimir eigenvalue is invariant; mirror nuclei share T (charge symmetry in the Casimir; broken only by Coulomb and CSB).
+- Bar involution q -> 1/q: the Casimir eigenvalue is bar-even; K^H weight is bar-odd (ln K = 2 T_z ln q). So a bar-even symmetry term is a Casimir function, and the linear flavour term is bar-odd; consistent with the screening rule in PR 12417.
+- Hecke/TL quotient: collapses blocks with 3+ rows (convention D, y_(1^3)=0); at n = 3A this removes the high-antisymmetry blocks but keeps all (2,1)-type blocks that carry T.
+What the collapse does NOT fix: T itself. For a nucleus with fixed (Z,N) the weight T_z = (Z-N)/2 is fixed, but T >= |T_z| is not: which T the ground state sits in (T = |T_z|) is a minimum-energy selection, the same choice as the corpus G5 isospin-state question. So the collapse fixes the weight, not the Casimir.
+Tie to A: coefficient scales as a * 4 T(T+1)/A with spacing d ~ 1/A (ladder). Heavy nuclei have |T_z|/A ~ 0.1-0.2, so T up to ~25, i.e. n >= 50 strands (A-doublet reading) or 150 (3A); at T ln q0 above about 0.5 the q-Casimir is no longer parabolic (Milestone 2). So the strand count enters through the allowed T and through where the q-Casimir leaves its parabolic range; it does not by itself give the coefficient.
+Link to G2: the missing row is the Casimir function of T on the H_3A block decomposition with weight set by the Markov trace y_lambda; that block-by-block evaluation is still not done. Not run: any numerical test of this tie, no decoy null.
+
+#### Milestone 4 (19:15Z): is the second difference controlled by the Dirac operator or the associator?
+Read: docs/audits/2026-12-06-associator-defect-accuracy-error-test.md (preregistered, merged audit), 2026-12-05-dirac-induced-characters.md, n12-dirac-sector-grading, shell-knot-per-edge-row-and-dirac-ls.
+- ASSOCIATOR: the corpus has already tested this. Drinfeld associator is an exact solution of pentagon/hexagon, defect zero at every order (library drinfeld1991, Kohno, Furusho, Alekseev-Podkopaeva-Severa); a change of associator acts by gauge conjugation on the braid image, so every Markov trace (Q_beta, c_k, binding rows built from traces) is unchanged. The only cubic freedom is a GRT1 torsor choice (zeta(3) for KZ vs 0 for the even rational one). So the associator cannot supply a cubic term cancelling the exponential growth of [T][T+1]: the growth is in the Casimir eigenvalue itself (Milestone 2), not an associativity defect. Verdict: NOT plausible, by the corpus's own audit (I did not rerun it).
+- DIRAC: the Dirac sector work in the corpus (n12 grading, induced characters, spin-orbit l.s) controls the l.s and l^2 structure (spin-orbit/l^2 ratio about right, 1.4x too strong), not an isospin parabola. No row there ties to T(T+1).
+- Plausible but UNTESTED lead (literature, not in held library, not verified in the corpus): Kostant's cubic Dirac operator squares to a difference of quadratic Casimirs, D^2 = Omega_g - Omega_h + const. If the nuclear isospin Casimir is a Casimir difference between a larger algebra (SU(4) supermultiplet) and a subalgebra (SU(2)_I x SU(2)_S), a Dirac-type operator would control the T(T+1) piece; its cubic term is structure constants, an associativity-like object but classical. This is a candidate origin for the quadratic term, not for taming growth, and it is not scored. No decoy null run.
+- How to control the second difference, from Milestone 2: it is the Casimir (a central quadratic element). Controlled by choosing the central element: classical T(T+1) (d2 = 2), or q-version (exponential). Neither Dirac nor associator changes that choice in the corpus today.
+Status: no candidate scored; nothing wired.
+
+#### Milestone 5 (19:25Z): scored the Casimir variants on AME chains (user: "try these possibilities and leads")
+Script: /mnt/project-files/handoff/probes/casimir_forms_band_test.py (float64 sanity probe, NOT a witness; scope a, nothing wired).
+Setup: 125 AME2020 odd-A isobar chains (A >= 16, >= 4 members, measured only). Each form f(T), T = |T_z|, energy 4 a_kin f(T)/A with a_kin = 11.673 (the committed ladder value; NOT retuned). c2*A = -4 a_kin * (T_z^2 coefficient of free-linear fit of f), median per band. Target = missing curvature c2*A from the asymmetry-shortfall audit (pre-ladder band medians -25.8, -56.2, -71.2, -69.6; that target is taken from the audit, not recomputed). Distance = sum over bands of |c2A - target|/|target|.
+| form | A16-40 | 41-90 | 91-150 | 151-250 | dist |
+|---|---|---|---|---|---|
+| T^2 (ladder, wired) | -46.7 | -46.7 | -46.7 | -46.7 | 1.65 |
+| T(T+1) | -52.8 | -48.1 | -46.7 | -46.7 | 1.86 |
+| [T][T+1], real q0 | -61.7 | -69.0 | -213.1 | -1089.4 | 18.3 |
+| phase-q, sin(n th)/sin(th), th = ln q0 | -44.8 | -31.0 | +20.6 | +33.8 | 3.96 (sign flips) |
+| T^2/(1+T/Tc), Tc = 1/(2 ln q0) | -19.5 | -11.7 | -2.1 | -0.5 | 3.0 |
+| ln-Casimir/(ln q)^2 | -282 | +67 | +40 | +5 | 14.8 |
+Decoy null (200 T^2 shapes with scale log-uniform in 0.1-10 x a_kin): distance 5th/50th/95th pct = 1.64 / 3.14 / 26.8, min 1.58. Candidate fraction of decoys at least as bad: T^2 0.92, T(T+1) 0.74, saturating 0.55, phase-q 0.33, ln form 0.14, real-q 0.10.
+Reading (Conditional comparison only):
+1. T^2 and T(T+1) are the best shapes, but T^2 only just sits at the decoy 5th percentile (1.65 vs 1.64): a free scale does as well, so the shape is not evidence beyond its derivation.
+2. Real-q [T][T+1] is worse than 90 % of decoys. Phase-q and the saturating forms taming the growth overshoot downward and lose the required rise. No taming form helps.
+3. The real defect is the A-shape: the target magnitude RISES with A (-26 to -70) while every form here is flat or falls. This is the known "base A-shape wrong" finding; none of these forms addresses it. Taming the Casimir growth is therefore not what is missing; an A-dependent coefficient is (surface/volume a_A(A) = a_V/(1+k A^(-1/3)), literature, not derived here).
+Leads not testable now: Kostant cubic Dirac (needs the SU(4) subalgebra decomposition in Lean; not done); electrical-network ceiling (the network scaling document not located; no bound found). Nothing wired, no PR content changed.
+
+#### Milestone 6 (19:35Z): what acts asymmetrically on isospin (literature) and the surface-volume / q-tetrahedral growth test
+#### Held literature (literature first; grep of library/*/sections)
+Held: CD-Bonn (nucl-th/0006014, sections "Charge symmetry breaking", "Charge dependence"); AV18 + currents (nucl-th/0103005, EM terms, charge-dependent and charge-asymmetric parts; p-shell T=3/2 NNN forces); chiral EFT reviews 0811.1338, 1105.2919, 1906.12122 (charge dependence, isospin-breaking); 2007.15570 (p-shell charge-dependence, Nolen-type mention); nucl-th/0507033 section 3.5 "Symmetry Energy" (virial EOS, low density); 2207.07246 (cites a symmetry-energy decomposition). NOT held (no hit, comparison side only): Danielewicz-Lee 2009 (one stray mention), Myers-Swiatecki 1966, Jensen-Hansen-Jonson, Nolen-Schiffer 1969 papers, Wigner-energy and surface-symmetry papers. So the a_V/(1+kA^-1/3) form is not backed by a held source; it comes from the 2026-12-05/06 audits' context citations.
+#### Candidate asymmetric isospin actors -> corpus slot
+| actor | corpus slot | could carry an A- and T-dependent coefficient? |
+|---|---|---|
+| Coulomb (Z(Z-1), radius law) | corpus coulomb_energy, G3 rank 2; production 22-24 % short A>=17 | yes, T_z^2 part; radius law open (qou-usft) |
+| d-u mass difference, EM mass splitting | flavour rank-1 term delta = 2 E0 ln q (NucleusFlavourTerm) | linear in Z only; zero second difference (Milestone 2) |
+| CSB/CIB NN forces (CD-Bonn, AV18) | mixed-type edge d (T_mix) = per-crossing relabel C2, model (b) of the nuclear operator dictionary | not yet scored; model (a) vs (b) owner decision |
+| rho-omega mixing, pion-mass splitting | none located in corpus | no |
+| Pauli blocking / kinetic symmetry energy | Pauli ladder (wired Conditional), spacing 1/A | T^2 term, A-independent c2*A |
+| symmetry-energy surface part, np vs nn/pp pairing, Wigner term | surface: no slot; pairing: t1-interface-pairing (Conditional); Wigner SU(4): two-coupling class, no scale | surface is the only one with the right A-shape |
+| isospin-dependent 3-body forces | none; Borromean V^3 / chain b3 are three-body but isospin-blind | open |
+#### Geometric surface fraction on the corpus FCC shell ordering (derived by counting, no fit)
+Probe: handoff/probes/surface_fraction_shape_test.py (float64 sanity, NOT a witness). F(A) = mean contact count /12 of the first A sites of build_fcc_shell_ordering: 0.571, 0.682, 0.739, 0.768 at A = 28, 65, 120, 200 (also 0.803 at 300, 0.821 at 430). 1 - F = k_geom A^(-1/3) with k_geom = 1.30 (1.28-1.36 over A 65-430): so the missing-contact fraction has the literature surface form with a lattice-derived k ~ 1.3. Boundary-site fraction itself is large (0.86 to 0.54) because the FCC shell layers are thin; the contact-weighted fraction is the meaningful one.
+Shape test against the missing-curvature target (-25.8,-56.2,-71.2,-69.6 normalised to the heaviest band): target shape 0.37, 0.81, 1.02, 1.0; geometric F shape 0.75, 0.89, 0.96, 1.0 (distance 1.17); 1/(1+1.3 A^(-1/3)) shape 0.86, 0.92, 0.97 (distance 1.51). Decoy null (k log-uniform 0.1-10, 500 draws): distance 5th/50th/95th pct 0.89/1.60/1.90. Geometric is better than 76 % of decoys (fraction at least as bad = 0.76), not significant at 95 %. Best-fit k sits at the edge of the range (10), i.e. the target rises far faster at light A than surface geometry allows. Reading: DERIVED part: the 1/(1+kA^(-1/3)) shape and k ~ 1.3 from contact counting; NOT derived: the volume coefficient (kinetic a_kin = 11.67 vs needed a_V ~ 22, DOS mass factor 4.79/11.67 audit), the light-band target (which is distorted because the base over-captures at A 16-40 and the shell term is excluded), and the q-tetrahedral version (replace counts by q-dimensions of tet/hinge/edge cells; not built). Verdict: surface geometry supplies the right direction and a derived k, but not the size or the light-band steepness; no row wired, no Lean class compiled, nothing Derived.
+
+#### Milestone 7 (19:45Z): anomaly capture table, explicit q-dependence, collapse at special q
+#### 1. Isospin-asymmetry anomalies: captured by our model?
+| anomaly / actor | status | corpus slot (or none) | note |
+|---|---|---|---|
+| Coulomb (Z(Z-1), radius law) | PARTLY | corpus Coulomb, G3 rank 2, q-Hankel A<=4, derived p-shell, ball above | 22-24 % short at A>=17 (qou-usft radius law); pair count stays classical |
+| d-u mass difference, EM mass splitting | PARTLY | flavour rank-1 term delta = 2 E0 ln q; n-p cell | linear in Z only, zero second difference; n-p EM scale open |
+| charge-symmetry / charge-independence breaking NN forces (CD-Bonn, AV18) | NOT captured | mixed-edge relabel C2 (model b) exists in the operator dictionary, unscored | owner decision a vs b |
+| rho-omega mixing | NOT captured | none | |
+| Nolen-Schiffer anomaly (mirror-energy shortfall) | PARTLY | mirror displacement = Coulomb term; 0.76-0.78 median pred/AME at A>=17 is the same sign of shortfall | not separately modelled |
+| symmetry energy (bulk, T^2) | PARTLY | Pauli ladder (Conditional); production has cusp 6x AME, curvature 28 % at median | G2 row missing |
+| symmetry energy surface part (A-dependence) | PARTLY | lattice missing-contact fraction 1-F = 1.3 A^(-1/3) (derived count, Milestone 6) | size and light-A steepness not derived |
+| Wigner energy / SU(4) supermultiplet | PARTLY | two-coupling class compiled, no instance; scale not derived | |
+| isospin-dependent three-body forces, Pauli blocking | NOT captured / ladder | Borromean chain b3 is isospin-blind; ladder covers blocking at one-body level | |
+| np pairing vs nn/pp (odd-even) | PARTLY | t1-interface-pairing Conditional (0.64 MeV staggering, 42-75 % of AME, no A-fall) | |
+#### 2. Are eigenvalues and weights explicitly q-dependent? Yes, all of them
+- Casimir on spin T: C(T) = (q^(2T+1) + q^-(2T+1))/(q - q^-1)^2 (checked numerically n = 2..5, 6e-14).
+- Flavour weight: K = q^H with eigenvalue q^(2 T_z) on the T_z weight space; ln K = 2 T_z ln q.
+- Gibbs weights on V = C^2: p+ = q/[2] = (1+o)/2, p- = q^-1/[2] = (1-o)/2, o = tanh(ln q), p+/p- = q^2; Markov weight z_D = q p+ = q^3/(q^2+1).
+- q-dimension [2T+1]_q = (q^(2T+1) - q^-(2T+1))/(q - q^-1), q-Casimir product [T][T+1].
+- Expansion about q = 1 (h = ln q): C(T) = 1/(2h^2) + T(T+1) + 1/4 + (h^2/12)*((2T+1)^4 ...)/... : the T-dependence is T(T+1) plus a q-dependent T-independent constant 1/(2h^2)+1/4 and quartic corrections of relative size ((2T+1)h)^2/12. The correction reaches 10 % at (2T+1)h about 1.1, i.e. T about 4.8 at q0 (matches the earlier T ln q about 0.5).
+#### 3. Special q: where weights and eigenvalues coincide or split
+- q = 1 (h = 0): Casimir has a double pole 1/(2h^2) (a T-independent constant), T-dependence reduces to classical T(T+1); weights p+ = p- = 1/2, K = 1 (all weights collapse onto one, weight multiplicity splitting disappears), Hecke algebra becomes C[S_n] (semisimple for all n).
+- q^2 = -1 (q = +-i): [2]_q = 0, z_D and p+ have poles (Gibbs trace Z = [2] = 0), Markov weights y_lambda blow up: non-semisimple, Temperley-Lieb at delta = 0.
+- Roots of unity q = e^(i pi/l): [l]_q = 0, H_n(q) non-semisimple for n >= l, tensor products truncate at T <= (l-2)/2 (fusion / RT quotient); Casimir values coincide for 2T+1 and 2l-(2T+1) (linkage / affine Weyl reflection), so blocks T and l-1-T share a Casimir: weights and eigenvalues collapse in pairs.
+- Real q > 1: no [k]_q vanishes, H_n(q) is semisimple for every n, no collapse; q-Casimir eigenvalues strictly increase in T (no coincidences), which is why it grows exponentially instead of truncating.
+- Real-q special values in the corpus: q^2 - 2q - 1 = 0 at q = 1 + sqrt2 = 2.414 (zero of the Q_beta base factor), and z_D = q^3/(q^2+1) has no real pole.
+Scored points: q0 proton pin 1.1099785827513808, muon pin 1.1099785956, decay-sector q* about 1.371 (conditional on H1). All are real and > 1, so none sits on a root of unity or a pole. The nearest special point is q = 1 at distance 0.11 (h = 0.104): the classical limit is close, which is why T(T+1) with a small q-correction is a good low-T approximation and why the collapse parameter is (2T+1)h, not q-1 itself. Not tested: a phase-q point (|q|=1), which would need a different evaluation than the proton pin.
 
 <!-- file:section-doublet-rank.md -->
 #### Section: weak doublet rank (thread "Prove weak doublet rank")
