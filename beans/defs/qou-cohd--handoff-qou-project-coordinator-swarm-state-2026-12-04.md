@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:46:00Z
+updated_at: 2026-12-06T19:57Z
 parent: qou-s028
 ---
 
@@ -481,6 +481,7 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 - **Merged or pushed (as far as this thread verified):** PR 12550 (doublet rank: polynomial constancy lemma, sorry-free over an integral domain; strangler diff unconfirmed); PR 12553 (Doppler: `DopplerBranching.lean` restated over CommRing with units, 9 ratchets clean, ready for the merge steward); PR 12561 (FGL thread, T+F and Recip attempt, open); PR 12556 (shifted nucleon mass, merged); PR 12563 (beta decay in log coordinates, negative: the error is about 77% missing symmetry energy); PR 12569 (adelic functional equation on the Gamma cut). PRs 12546 and 12560 were named by the coordinator; this thread has not verified their topic.
 - **New threads:** [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) (scope (a) diagnostic; no braid relation produces (N-Z)^2/A; G2 open; bean for a symmetry-energy work item requested); [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W); [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) (done, negative). The Doppler thread was reopened to test "folding is a dilation".
 - **Update 19:35Z:** PR 12572 (Doppler thread: result of the folding-is-a-dilation test; see its section file); PR 12529 now retired under option A of the numeric-vs-Lean card (the held-draft status is closed); PR 12556 (shifted nucleon mass) is MERGED, not held; PR 12569 (adelic functional equation) in; term-origin level-growth results and bean qou-8d6i filed under epic qou-2tzh and milestone qou-10v9; a memory-migration section was added by its owner. The site and PDF publish is running (about an hour).
+- **Update 19:55Z (coordinator request 19:46Z):** (1) Memory migration: section-memory-migration.md is owned by [Move project memory into knowledge graph](#cmsg_011bkBLBMGfXd4kzKFRJBWKuDPKYRpPtMJV53XsQoHooga): qou PR 12573 (issue 12571), cat-harness PR 1493 (issue 1492, opened 19:55Z, gates not yet run). The user ruling is NO PROJECT MEMORY: the project settings instructions now say so, and all state lives in the knowledge graph, beans and the repo MEMORY.md. The owner still has to paste project-instructions.txt into Project settings. (2) Bean qou-8d6i (owner [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp)): milestone 9 level growth (c2*A linear in fold level, best shape but not significant); milestone 10 a fold level is a completed taxicab layer (closures 4,16,40,80,140), not tracked in production; milestone 11 spacing candidates for the 11 to 18 MeV layer (nothing derived; E0*[3]_q = 12.74 closest, not significant); milestone 12 quantum pressure (Fermi degeneracy and the recursion are one ladder); milestone 14 Lean plus exposition: QOU/Nuclear/FoldLevelLadder.lean, sorry-free, PR 12567. Details are in 8E under section-binding-term-origins.md.
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
@@ -976,6 +977,12 @@ Bean qou-8d6i section 3d, probe spacing_candidates_test.py. 16 candidates fed as
 
 #### Milestone 12: quantum pressure and the Fermi gas
 Bean qou-8d6i section 3e, probe quantum_pressure_surface_test.py. Fermi degeneracy (bulk a_kin) vs Bohm gradient (surface; q-shift -q*hbar_q^2 = 0.0109 cancels). The recursion and the Fermi gas are one ladder: hbar-omega ~ A^(-1/3) gives flat c2A (a_kin about 17.5 needed, 11.67 is 0.67 of it); the A^(1/3) rise needs fixed hbar-omega = density rising with A, no saturation, not wired. Bulk+surface with natural a_V, k reaches only decoy median (dist 1.57); surface form too slow (1.2x vs target 2.7x). Scope a.
+
+#### Milestone 13 — per-fold quantum pressure
+Per-fold discrete pressure step 12-2n_k sums to the cut = 12A-2E_contacts = the contact budget already in production. Species-resolved piece has negative T^2 coefficient (wrong sign). q-ILP weight q^-2=0.8117 gives c2*A ~ 3 MeV vs 26-71 needed. Not the missing piece. Bean qou-8d6i §3f. Probe: probes/fold_quantum_pressure_test.py.
+
+#### Milestone 14 — Lean + exposition (PR 12567, commit f08d16d42)
+QOU/Nuclear/FoldLevelLadder.lean, sorry-free, lean-direct exit 0: foldClosure 3*C(n)=2n(n+1)(n+2); second differences (affine, quadratic, Casimir); flavour log-linearity; q-Casimir bar/linkage; closure*spacing = (2/3)(n+2)*omega under classes UniformLayerSpacing / FermiGasSpacing (no instance). Exposition: prop:fold-level-ladder-scaling, rem:fold-level-ladder-how-it-fits, intro paragraph in conditional-hypotheses-intro. KG check PASS. Unproved: that omega(A) follows the radius law (Conditional class), and any link to the 11-18 MeV spacing.
 
 <!-- file:section-doppler-folding.md -->
 #### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
