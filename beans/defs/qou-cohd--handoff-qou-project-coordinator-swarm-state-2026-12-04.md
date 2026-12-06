@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:57Z
+updated_at: 2026-12-06T20:02Z
 parent: qou-s028
 ---
 
@@ -754,6 +754,12 @@ Admitted crossings as Prop structures in `Zeta/CriticalStripInputs.lean`: EtaStr
 
 Next to strangle: GaussMultiplicationCut general n by induction from n=2 plus Stirling constant; EtaRate from alternating series; the rest wait on the Hasse thread (qou-rhs1).
 
+#### Milestone 2b: cut versions (PR 12569, push 2)
+
+Proved: `GaussMultiplicationCut.gauss_multiplication_convergesTo` (all n), `EtaStripCut.eta_partial_sums_cut`, `CriticalStripInputs.strip_functional_equation` (real form, Mathlib `riemannZeta_one_sub`), `strip_functional_equation_cut` unconditional.
+Still admitted: `EtaIdentification`, `StripGrowthBound`, `GammaVerticalDecay`. `eta_strip_continuation` is conditional on `EtaIdentification`.
+Not done: Poisson summation / theta as a cut; the FE is proved from Mathlib's reals, not derived from cuts.
+
 <!-- file:section-beta-decay-log-coordinates.md -->
 #### Section: beta-decay differences in log coordinates
 
@@ -984,6 +990,12 @@ Per-fold discrete pressure step 12-2n_k sums to the cut = 12A-2E_contacts = the 
 #### Milestone 14 — Lean + exposition (PR 12567, commit f08d16d42)
 QOU/Nuclear/FoldLevelLadder.lean, sorry-free, lean-direct exit 0: foldClosure 3*C(n)=2n(n+1)(n+2); second differences (affine, quadratic, Casimir); flavour log-linearity; q-Casimir bar/linkage; closure*spacing = (2/3)(n+2)*omega under classes UniformLayerSpacing / FermiGasSpacing (no instance). Exposition: prop:fold-level-ladder-scaling, rem:fold-level-ladder-how-it-fits, intro paragraph in conditional-hypotheses-intro. KG check PASS. Unproved: that omega(A) follows the radius law (Conditional class), and any link to the 11-18 MeV spacing.
 
+#### Milestone 15 — spacing vs radius law probe (handed to sibling thread "Conjecture layer spacing and radius law")
+Probe: computations/probes/spacing_vs_radius_law/ (spacing_radius_law_probe.py, shape_vs_scale_diagnostic.py, result.json, shape_vs_scale.json). Scope (a), nothing wired, float64 not used for results. Uses the Lean law d(A)=(2/3)(n+2)omega/A, 3A=2n(n+1)(n+2); radius law <=> omega_R=4 eps_F/(n+2), reproduces production d=8 eps_F/(3A) exactly. eps_F=35.02 MeV.
+Median composite Q_beta- error (production radius row 69.2 %, binding median 9.44 %): fixed omega matched at A=16/40/80 -> 205/141/95 % (worse); omega=E0[3]_q=12.74 MeV -> 53.0 % (binding 7.81 %, decoy percentile 21 / 5.5; selection hazard, scale not derived); crossover max(omega_R, omega_ref) no gain. Decoy null (400 draws of d_R (A/40)^p) puts the radius row at the 46th percentile.
+Diagnostic (a scan, not wired): with scale freed, radius best 47.5 % at 0.7x, fixed40 48.0 % at 0.5x, other shapes 49-65 %. So SHAPE (radius vs fixed) does not separate; the SCALE of d does (about 0.5-0.7 of the Fermi spacing). Same message as a_kin moving results. Bug found and fixed in my probe: score cache keyed by id() of garbage-collected lambdas gave stale decoys; first numbers were discarded.
+Open for the sibling: derive the scale (a_kin 8.025 vs 11.673 unresolved), Lean conjecture classes for the variants, Conditional wiring only if a derived scale lands.
+
 <!-- file:section-doppler-folding.md -->
 #### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
 Updated 2026-12-06. Scope (a) throughout, Conditional, nothing Derived. Probes in qou `computations/probes/doppler_fold/` (findings.md has the full log).
@@ -1156,6 +1168,11 @@ I have NOT worked on the adelic functional equation, nor on exp/log domains. Wha
 - `padicZeta`, `padicZeta_unique`, `zetaReg_eq_riemannZeta` (PadicZetaKummer): the p-adic zeta continuation by density of N in Z_p.
 - Open lead: a located-cut restatement of the continuation would let the adelic normalisation be stated place by place (archimedean cut for Gamma, p-adic congruences for padicZeta) without a global analytic step. Nothing is written for this; it is a lead, not a result.
 
+#### Update 2026-12-06 evening: control results written up
+- PR 12507 now also carries `QOU/Transcendental/Core/HasseControl{Def,Shift,Majorant,Summable,Tsum}.lean`: hypothesis `PolyGrowth f C i` (‖Δ_n f‖ ≤ C(n+1)^i), then shift (i to i+1, C to 2C), summability, and tsum bound C, each derived from the hypothesis, one statement per module. The admitted crossing is the single instance PolyGrowth (k+1)^(-s) (Γ(Re s)/‖Γ(s)‖) 0 for Re s > 0, i.e. `HasseConvergence.norm_delta_le`. Ratchet clean (9/9), no baseline edit.
+- Critical strip: the adelic thread (PR 12569, issue 12568) owns the eta strip continuation, strip functional equation, Stirling/Wallis cut, Gauss multiplication and reflection. Not duplicated here.
+- Still unwritten from me: the p-adic zeta congruence-control statement (Kummer congruences as the control for `uniformContinuous_padicZeta`).
+
 <!-- file:section-ingest-17.md -->
 #### Section: "Ingest 17 more uploaded papers" (literature light-ingest)
 
@@ -1226,6 +1243,7 @@ Updated 2026-12-06 19:40Z. Issue litlfred/qou#12571. Branch claude/project-threa
 - Pending: PR; cat-harness PR (statement no-project-memory) needs repo access; owner pastes project-instructions.txt.
 - PR 12573 opened 19:45Z.
 - cat-harness PR 1493 (issue 1492) opened 19:55Z: statement no-project-memory + 3 skill pointers. Not gate-run.
+- qou PR 12573 MERGED 19:53Z. cat-harness 1493 pending.
 
 <!-- file:section-neutron-mass-thread.md -->
 #### Neutron mass offset thread ("Take apart neutron mass discrepancy")
