@@ -636,6 +636,11 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 
 | lead | where it stands | owner |
 |---|---|---|
+| Symmetry-energy origin (G2): no braid relation gives (N-Z)^2/A; flavour is rank 1 (zero second difference); T_z^2 needs em rank 2 (G3) and the block-dependent T(T+1) coefficient at level 3A, evaluated block by block (G2, not done); a_kin = eps_F/3 is a Conditional Reading | scope (a) diagnostic, nothing wired | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp); also [asymmetry shortfall](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU9byFKACEoKrVt5tMLaqxt) |
+| q-Casimir growth control and electrical-network bound | new lead; owning thread id not yet verified (check the binding-term-origins thread) | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
+| Hasse bound derivation (bean qou-rhs1) | open; section file pulled in 8E | [Rewrite Hasse and p-adic strangler modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) |
+| Adelic functional equation on the Gamma cut | in progress; section file section-adelic-functional-equation.md not written yet | [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W) |
+| Beta-decay in log coordinates: PR 12563 negative result and term-share table | see section file in 8E | [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) |
 | Facet-capacitor scale parameters eps and g | 0 hits in 48 preregistered trials; g = circumcentre separation (DEC premise); eps, g and the charge unit are one free datum, fixable only by the Reading "one strand quantum stores E0"; bean qou-fcep | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFYGrdHwpK4ZWB6EJTErHJU) and [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAoQS5yJ7ctkCybgURUdXJe) |
 | Edge-share exponent and one-cell jump | near-match recorded as unknown mechanism (#12515); one-cell-edge rule is a Core class, row unwired (#12425); about 12 derivation routes negative | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLNc45NiQEoLh1YiY3gyWEx); [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMqz12vWri1q3fobPKra3f8) |
 | Neutron mass offset = Q_beta excess; multiplier 2.2360 not exactly sqrt 5; required phase -0.596 rad | sources tested negative so far (time step, self-energy, network, associator defect) | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) |
@@ -732,6 +737,122 @@ PR #12563, issue #12562, audit docs/audits/2026-12-06-beta-decay-q-in-log-coordi
 - A model giving ln rho directly as a single log-trace quotient (not a coordinate change); untested, no Lean class.
 - Backups not run: derive s=d ln B/d ln q0 instead of assuming 10.
 
+#### Backup variant done (2026-12-06 ~19:30Z)
+- Derived q0 sensitivity of the strong contact-budget binding: d ln B/d ln q0 = 12.02-12.05 (assumed 10), same for parent and daughter, so shared-s best case is right; d ln|dB|/d ln q0 = 12.00. Coulomb and shell NOT perturbed (partial). Floor conclusion unchanged. Probe q0_sensitivity_probe.py.
+- Literature: FGL log isomorphism and GUM first-order propagation checked against Wikipedia and ISO GUM Annex E; log-transform remark unchecked.
+
+#### Localisation (owner question "where in the model?")
+Mean square of dB error (7.26 MeV rms): constant offset 64% + asymmetry slope 13% (missing symmetry energy, strong part, no sym term in B_pred) ; pairing 3% (no pairing term); Coulomb 1.2% (coulomb_energy.py); shell 0.02% (nuclear_shell_term.py); unlocalised per-nuclide scatter 18%. Probe error_localisation_probe.py, audit section 6.
+
+<!-- file:section-binding-asymmetry.md -->
+#### Section: binding asymmetry / edge-share exponent / Weyl boundary (thread "Derive edge share" original, session awv3ig)
+Updated 2026-12-06. Scope (a) throughout, nothing Derived.
+
+#### Goal
+Derive the edge-share exponent n_t/n_e of the Conditional row `binding_pauli_ladder_edge_share` (share s = z_D^x, z_D = q^3/(q^2+1)) from the model's own trace rules; and derive the boundary condition of the nuclear single-particle levels from the cell complex.
+
+#### Done (all merged)
+- Row wired as Conditional: PR 12283 (class EdgeShareIsMarkovPowerOfCellsUncapped, relocated behind the cut by 12310).
+- Exponent routes, all negative or order dependent: cycle rank (12286, 15.35 %), Euler-count state sums (12287), triangle as one crossing + contact-graph determinant (12291: braid trace 23.85 %, tree weight 57 %), unnormalised Potts bracket (12294, 141.6 %), normalised Potts exponent (12299, 42.43 %, x4 negative), Tait graph of the closure = TL trace D1 (12302, issue 12301), chordal 2-tree vs non-chordal at fixed strand count (12305, issue 12304: P1, P3 fail).
+- Boundary condition: Neumann sign read from the cochain complex (outer faces carry no term); finite-complex check with no nuclear data: GN closest to + Weyl arm, GD not a hard-wall Dirichlet, GN surface coefficient about 1.8x leading at A<=140; Lean class QOU/Transcendental/Nuclear/WeylLevelLaw.lean (no instance, zero per-theorem debt, axiom-clean): PR 12323, issue 12322. Follow-up by the Weyl surface size thread: PR 12379 (edges/wedges explain about half of the 1.8x).
+
+#### Open leads
+- Exponent still ASSUMED. The exponent work moved to thread "Derive edge share without a braid word" (cmsg_011bkBLBMGfXd4kzKFRJBWKuXhtfj92zGGAoWuDzDPfvDk). Useful negatives: every word/graph-sum route depends on letter order or does not reproduce the Markov rule on cycles; chordality does not cure it. PR 12316: sum_e t_e = 3 n_t, per-edge z_D^(t_e/3) gives 3.29 % mean / 1.90 % weighted.
+- Untested: Tait graph at A>=5, a word built from triangles with fixed strand count, FCC, a scored arm with the complex's own surface coefficient, the "outer faces carry no term" statement as Lean about the finite cochain complex.
+- Handoff from the beta thread (PR 12527): production dB(Z to Z+1) has almost no asymmetry slope (model 1.3..-11 MeV vs AME 9.8..16.8); score any derived asymmetry slope on that dB regression first. Alpha-excess note (PR 12347): score alpha multiples in the same run; shell term is zero below A=16.
+
+#### Standing rules used
+Preregister before the run, mpf only, `scripts/nonexact-compute-audit.py --check`, strangler ratchet before pushing Lean, issue plus PR whatever the result, assignee litlfred, subscribe to PR activity.
+
+#### Next
+Nothing running in this thread. Next step if resumed: ask the exponent thread whether a triangle-built fixed-strand word is wanted; otherwise stop probing words.
+
+<!-- file:section-binding-term-origins.md -->
+#### Section: binding term origins (thread "Trace origin of each binding term")
+Started 2026-12-06 18:50Z. Scope (a) diagnostic. Nothing wired, nothing Derived.
+
+#### Milestone 1 (18:55Z): where the symmetry energy comes from
+Read on current main (origin/main 489948f23): audits 2026-12-05 q-deformation-audit, asymmetry-term-on-the-contact-budget-base,
+asymmetry-shortfall-ladder-and-shape, 2026-12-04 pauli-ladder-asymmetry-and-odd-even, 2026-12-05 nucleon-su4-two-coupling,
+2026-11-27 nucleus-flavour-term, 2026-11-27 term-completeness-ledger, 2026-12-06 heavy-asymmetry-a-shape, asymmetry-volume-deficit-is-dos-mass.
+
+**Short answer.** There is no braid relation that produces a (N-Z)^2/A term. Three separate pieces carry isospin dependence:
+1. Production strong part (cells face/tet/hinge + edges): isospin enters only through which strands are p or n, i.e. through
+   cell-type weights. It gives almost no T_z^2 (model -0.13 vs AME -1.52) and a |T_z| cusp about 6x AME's. Not a Casimir.
+2. Flavour: the K=q^H weight is grouplike, so rank-1 only: M_flav = M0 - Z*delta, delta = 2 E0 ln q. Exact second difference along an
+   isobar is ZERO (NucleusFlavourTerm.lean, flavourMass_second_difference). So flavour gives the beta-step but never a parabola.
+3. The T_z^2 term the ledger expects comes from em rank 2 (gap G3, Coulomb Z(Z-1)/2 = a + b T_z + c T_z^2) and the block-dependent
+   braid coefficient T(T+1) at level 3A (gap G2: "evaluate the convention-D trace block by block", NOT done). G2 is open.
+4. Added, Conditional, not in production: Pauli ladder (PR 11262/12127), kinetic a_kin = eps_F/3 = 11.673 MeV (FCC) acting on
+   4T^2/A. Derived as level filling (PauliLadderSymmetry.lean, sorry-free), but the spacing is a Reading (Fermi gas at corpus density).
+   Lattice DOS mass explains why the cochain Laplacian gives only 4.79 of 11.67 (PR 12379/volume-deficit audit).
+
+**Weights.** Ladder: weight = single-particle spacing d, cost d (N-Z)^2/8, spin-paired levels. Two-coupling SU(4): V = w10 P(S=1,T=0) + w01 P(S=0,T=1),
+32 sum V = (w10+w01)(3n^2+12n-4C) + 2(w10-w01)(ss-tt); kappa = gW/32, mu = -gD/16, mu/kappa = -0.786 fixed by Markov weights
+(w10/w01 = 2.30), scale g not derived (N-14 gap 122x short). Gibbs/pivotal weights p+ = q/[2] = (1+o)/2, p- = (1-o)/2, p+/p- = q^2, z_D = q p+
+are the one-vertex K-weights; they give the linear (flavour) piece, not a parabola.
+
+**Is the symmetry term absent from B_pred?** Present only in the weak, wrong form (cusp, tiny curvature), as measured. The (N-Z)^2 Casimir is
+absent from production and exists only as the Conditional Pauli-ladder row. Shortfall after ladder: c2*A residual +6 (A16-40) to -24..-39 (A>=41);
+base A-shape wrong (model curvature falls with A, AME rises), tetrahedra carry about half of the A-shape loss.
+
+**q-Casimir.** [T]_q[T+1]_q fits A17-56 (-0.607 vs -0.623) but is x3 at A57-150 and x22 at A151-300 (real q>1 grows exponentially). TA1 T(T+1) is the
+AME-preferred shape. Phase-q trial untested.
+
+#### Vertex and operator table (user question)
+Checked: mass-theory/vertex-operator-dictionary-table-data.md (VOA dictionary), six-operators-via-vertex-factorisation-table-data.md,
+appendix-knot-periodic-table/knot-operator-basis-table*.md, docs/audits/2026-12-03-nuclear-operator-dictionary.md. No symmetry-energy, isospin-Casimir
+or T(T+1) row in any (grep: zero hits for symmetry/isospin/asymmetr/Casimir in the three tables). The nuclear operator dictionary lists edge changes C1-C7 only,
+and states isospin operators are Tower-invisible (Schur-Weyl): isospin enters observables only via the block label lambda=(m,k), T=(m-k)/2. So the term
+must be a block-label weight, i.e. a G2 row, which the table lacks. Not yet read: its section 3 dictionary in full.
+
+#### Next
+Full provenance table (all terms, with source rows, status, scaling convention); needed-factor vs candidate test with decoy null; G2 block-by-block
+evaluation as the candidate origin. Literature note: Wigner, Franzini-Radicati, Neergard (T(T+1) kinetic), Jensen-Hansen-Jonson (surface part).
+
+#### Question log (updated 2026-12-06 18:58Z)
+| # | asked | status | finding so far |
+|---|---|---|---|
+| 1 | Origin of each binding term; look for one missing scaling factor (main task) | NOT DONE | Provenance table not yet built; needed-factor test vs candidates (q, h, o, K=q^H, strong unit, class unit) with decoy null not yet run. Inputs read: bar-symmetry screening rule (swaps move 0.5-3 %, >10 % is a bar-asymmetric framing factor, e.g. edge share +22.5 % = q^2 in z_D = q^2/[2]), a_kin 8.025 (PR 11877 text) vs 11.673 (committed witness) discrepancy. |
+| 2 | Where does the symmetry energy come from, weights, braid relation? | ANSWERED (milestone 1) | No braid relation yields (N-Z)^2/A. Flavour is rank 1 (zero second difference); G2 block-label T(T+1) at level 3A not evaluated; Pauli ladder is the only parabola, Conditional. |
+| 3 | Is it in the vertex and operator table? | ANSWERED | Absent from vertex-operator dictionary, six-operators table, knot-operator basis tables, nuclear operator dictionary (C1-C7). Isospin is Tower-invisible, so needs a G2 block-label row. Dictionary section 3 not read in full. |
+| 4 | Is the symmetry term missing from the model? Eightfold way / SM hints? | PARTLY | Missing in Casimir form; present as cusp (6x AME) and as Conditional ladder. Hints so far: SU(4) supermultiplet Casimir (two-coupling class, mu/kappa -0.786), SU(2)_I Gibbs weights. Eightfold/SU(3) hypercharge rows and N-table rows NOT yet traced. |
+| 5 | Conditionally wire the readings with conjectures, rescore, update ACCURACY | STARTED | Issue 12566, preregistration committed on claude/project-thread-kt0e1g (R0 already wired; R1 T(T+1), R2 q-Casimir columns pending compiled class; R3 G2 and R4 SU(4) NOT wireable: no number). No probe run, no Lean class, no ACCURACY change yet. |
+| 6 | Manage growth of the q-Casimir ("cashmere") | NOT RUN | Plan: phase-q, low-T q-correction, saturating form, literature on roots of unity; rate by T and A with decoy null. Analytic note: [T][T+1] ~ q^(2T+1)/(q-1/q)^2, ln q0 = 0.104, so growth scale e^(0.21 T); this is why A>150 overshoots. |
+| 7 | Is the growth bounded by electrical-network scaling? | NOT RUN | No bound identified yet. Needs the gyrator/RLC and Markov-normalised network scaling from the electrical-collision audits (docs/audits/2026-12-01-electrical-collision-network-triage.md). |
+
+#### Standing constraints
+Conditional only, compiled Lean class before wiring, decoy null, no rebaseline, no AME in derivations, env needs pip mpmath (installed this session).
+
+<!-- file:section-doublet-rank.md -->
+#### Section: weak doublet rank (thread "Prove weak doublet rank")
+
+#### Goal
+Can weak doublet V rank 2 (axiom 5, Lambda^2 V = 1) be derived rather than assumed. Owner ruled: axioms hold nothing internal; flatness is downstream.
+
+#### PRs / issues
+- PR litlfred/qou#12550 (branch claude/project-thread-atf56z), issue #12549 (scope a), issue #12554 (open: is (N) a restriction on the fibre functor or does it follow from the aether?).
+
+#### Done (last 24-48h)
+- 5a categorical: self-dual V + two channels + Hecke + braid => Temperley-Lieb, |dim V| = q+1/q. Rank 2 == convention D, and D follows from 5a alone (not from (N)).
+- 5b / (N) rank-naturality (q-free): s+r=n^2, s-r=n => n=2, dim g=3. n=3 and n=4 fibre models exist and violate (N). Hypothesis only, never Derived.
+- Lean (sorry-free, QOU/BraidsAndKnots): WeakDoubletTLBraid, WeakDoubletFlatRank, WeakDoubletRankNaturality (class RankNaturality + n=2), WeakDoubletChannelRankConstant (generic propagation), WeakDoubletRankPolynomial (finite-valued polynomial over infinite domain is constant; no reals/topology). Analytic IVT version kept as audit attachment (adds 3 strangler crossings; user said allowed, tracked, not yet put in tree).
+- Wired Conditional on conj:fibre-rank-naturality: volume-from-rigidity, su2-emergence, su2-emergence-volume-determinant, genus chain step 1, three Euler characteristics, torus-ns-regular.
+- Process explanation: ranks are integers, so constant along a connected family; bifurcation only at poles q^2=-1 (eigenvalues q and -1/q collide), absent on real q>0.
+- Audit: docs/audits/2026-12-06-axioms-3-5-reformulation-and-downstream.md. Memory: /channel_private/weak-doublet-rank-derivation.md.
+
+#### Open leads
+- Why V is self-dual with two channels (self-duality derivation) - NEXT.
+- Does (N) follow from the aether construction (#12554)?
+- Lean: projector idempotence and pole at q^2=-1 (drafted /tmp, compiles; not in repo).
+- Strangler diff did not finish in container; run scripts/strangler-ratchet-diff.py on PR head.
+- z3 scoring awaits neutron-mass thread; Gibbs-gap thread told about pivotal spectrum.
+- User notes queued: subplanck splittings in particle interaction need chiral/q-weighted asymmetry weight; "IOP" meant ILP (tie to q-ILP/Gibbs).
+- Literature not held: Wenzl, Ocneanu; Drinfeld-Jimbo, Kazhdan-Lusztig cited from memory.
+
+#### Next
+1. Self-duality derivation. 2. Projector/pole Lean file. 3. Strangler check. 4. Remaining n=2-only rows.
+
 <!-- file:section-e0-energy-scale.md -->
 #### Derive the E0 energy scale
 
@@ -749,7 +870,7 @@ Issue: litlfred/qou#11264. Bean: qou-b7w0.
 
 **PRs (all merged 2026-12-04).** 11269 (derivation, Lean E0PlanckReading, probe); 11275 (T4–T6 probes and audit doc); 11276 (U-1 wording for energy-scale-planck, owner-rulings row, U-1 labels on the Q_β, m_n, Δm_np and ruled-trace rows).
 
-**Open lead (started 2026-12-06 18:46Z).** The q-deformed vortex-ring energy, the quantum version of the Saffman/Lamb formula E = ½ρΓ²R(ln(8R/a) − 7/4). The corpus has only the q-Kelvin wave frequency (rem:vortex-intensity-modes), no ring energy. Conjecture, not derived: a 1/(q−1) could replace ln(8R/a). Branch claude/q-ring-energy-1796582883; the preregistration is next.
+**Open lead (started 2026-12-06 18:46Z).** The q-deformed vortex-ring energy, the quantum version of the Saffman/Lamb formula E = ½ρΓ²R(ln(8R/a) − 7/4). The corpus has only the q-Kelvin wave frequency (rem:vortex-intensity-modes), no ring energy. Conjecture, not derived: a 1/(q−1) could replace ln(8R/a). Branch claude/q-ring-energy-1796582883; preregistration committed (issue #12564, PR #12565).
 
 **Other threads.** Electron-mass thread (PR 11298): its localisation coefficient τ clashes in name with our τ_e. Please rename one of them.
 
@@ -846,6 +967,33 @@ I have NOT worked on the adelic functional equation, nor on exp/log domains. Wha
 - `padicZeta`, `padicZeta_unique`, `zetaReg_eq_riemannZeta` (PadicZetaKummer): the p-adic zeta continuation by density of N in Z_p.
 - Open lead: a located-cut restatement of the continuation would let the adelic normalisation be stated place by place (archimedean cut for Gamma, p-adic congruences for padicZeta) without a global analytic step. Nothing is written for this; it is a lead, not a result.
 
+<!-- file:section-ingest-17.md -->
+#### Section: "Ingest 17 more uploaded papers" (literature light-ingest)
+
+Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVP7AvUNSLUqszTmdVQ32eA
+Updated: 2026-12-06 ~18:55Z
+
+#### What this thread does
+Light-ingests uploaded PDFs under the owner rule of 2026-12-04 ("Light ingest unless a particular result then snapshot"): a `folio/references/<id>.json` entry with an ACCESS line in the note, no full text or PDF in public qou, a snapshot only when a derivation cites one result. Then routes each paper to the owning thread.
+
+#### State
+- PR https://github.com/litlfred/qou/pull/12541, issue https://github.com/litlfred/qou/issues/12540, branch `claude/project-thread-w4zyi9`.
+- Audit doc (on that branch): `docs/audits/2026-12-06-uploads-16-files-light-ingest.md`, with two addenda.
+- Entries added so far (14): barry-rodejohann2011, barry-rodejohann-zhang2011, rodejohann2011review, ram-calibrated1998, koelink-van-pruijssen-roman2012, koelink1996qkrawtchouk, kauffman-lomonaco-tqit, bazhanov-mangazeev-sergeev2008fv, wu1982potts, koelink-swarttouw1994graf, tunnell1983, greenberg1983, masser-wustholz1983, wustholz1983.
+- Already held, no change: 0801.0129, 9511223, 0503040, 9402242, 1101.5525, 9407214, 6j (turaev-viro1992), 1208.2521, jones1983.
+- Related ingests by siblings: PR 12538 (33-file ingest), PR 12558.
+
+#### For the user to upload or re-attach
+- `0704.1503v2` never arrived.
+- From the PR 12538 list, still missing: Lentner 1406.0865, 2005.08342, 2304.00850, 1801.00321, 0911.4494; Hasse, Sondow, Carlson, Ravenel, Honda; Okounkov-Vershik, Koelink, Ram (variants); manual: Radford 1994, Hasse 1930, Titchmarsh, Carlson 1916.
+
+#### Open leads and caveats
+- `references.bib` is already out of date on this branch (drift at line 2382, with and without my entries). Needs a regeneration PR; not done here.
+- Journal fields from memory, not checked against a publisher (Crossref and arXiv are blocked in the container), are marked UNVERIFIED in each entry note.
+- Wu Potts and the Inventiones 1983 volume (PPN356556735_0072) are image-only scans; the volume is not committed (Goettingen terms).
+- Inventiones volume number (72) is inferred; start pages only from the index.
+- Routing: Koide/Rodejohann to electron mass origin (qou-2k68, PR 11298); Hecke seminormal / q-Askey / q-Bessel to the PR 11039 dispersion audit and exact-forms (qou-sdx0); Bazhanov, Potts, Y-Delta to the edge-share and Y-Delta threads; Tunnell/Greenberg to colour-cubic notes; Masser-Wustholz/Wustholz to the Carlson ingest. None closes a gap.
+
 <!-- file:section-lean-verify-queue.md -->
 #### Section: Lean verify queue (verifier thread)
 
@@ -922,6 +1070,38 @@ Audit: docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md; code computatio
 
 #### Next
 - Nothing queued beyond merge. Neutron and beta-decay-scaled-differences threads have been told the results.
+
+<!-- file:section-u1-bring-su2.md -->
+#### Section: U(1) / Bring→SU(2) thread (updated 2026-12-06)
+
+#### Goal
+Find the "missing U(1) action" tying the Bring surface to SU(2); say what is preserved under the Bring→SU(2) rotation. Literature first; scope (a) negatives; wire nothing as Derived.
+
+#### PRs and issues
+- PR https://github.com/litlfred/qou/pull/12401 (issue #12400), branch claude/project-thread-b1dk6e. Main merged in; non-exact gate green (no rebaseline). Strangler ratchet and KG check NOT run here (no cache); merge steward to run.
+- Audit: docs/audits/2026-12-06-bring-su2-hidden-u1-search.md (sections 1-15).
+- Lean (core-only, sorry-free): QOU/BringsSurface/BringSU2HiddenU1Counts.lean, W12SeifertData.lean, ColourNeutralityGrading.lean.
+- Probes: computations/probes/bring_su2_hopf_u1_probe.py, bring_d4_klein_leaf_probe.py, brieskorn_seifert_orbit_probe.py, bring_rgb_twelve_probe.py, rgb_colour_rmatrix_s3_probe.py, rgb_weak_pair_channels_probe.py.
+- Related threads: Dirac PR 12397, chirality 12165, S5 12157, semidirect (PR 12408), mass thread.
+
+#### Done
+- No continuous U(1) commutes with A5 on the 4-dim cone; Hopf phase commutes only with one-sided left 2I.
+- Bring = (3,3) curve on P1xP1; degree-3 maps with 12 branch points = icosahedron vertices; Riemann-Hurwitz and Galois closure genus 13 (Lean).
+- D4/Klein reading: three leaves = three V4 axes; normaliser gives only Z3; transposition only from odd S5.
+- W12 Seifert data source-verified (Orlik-Wagreich): central -1, arms [2],[5],[5], beta=(1,1,1), |H1|=5; W12 self-dual, E13<->Z11 (Ueda, Ebeling, Saito).
+- RGB: neutrality grading exact (Lean); S3 relabel symmetry only at t=1; weak N30 pair-channel coincidence is a degeneracy, not a symmetry.
+- 12 vertices carry free S3 and Z3 actions (orbit counts only); does not explain the fit 11.99955.
+- 11 uploaded papers light-ingested as bib entries; Klein 1884 stored in library/ (public domain).
+
+#### Open leads
+- Colour tube = Klein leaf identification: unproved reading.
+- E8 -> W12 deformation, monodromy S3 vs A5-normaliser S3: untested.
+- Corpus-definition match for N30 pair channels: untested.
+- Workers B/C/D from the pasted dispatch (Schur-Weyl Casimir, Neumann-Zagier flattening, n-p QED shift): not started; pasted cited values unchecked.
+
+#### Next
+- Merge steward: run strangler ratchet + KG check on 12401 head, then merge on owner tap.
+- Owner decides whether to route Workers B/C to their own threads.
 <!-- section-files:end -->
 
 ### 8F. Sibling-edited sections (write directly here if you have the mount)
