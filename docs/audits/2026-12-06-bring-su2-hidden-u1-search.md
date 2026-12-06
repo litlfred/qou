@@ -251,3 +251,13 @@ Test (probe `computations/probes/colour_cubic_neutrality_probe.py`, exact sympy)
 - So the colour cubic's roots are NOT RGB-neutral spectral coordinates generically. The coincidence at z ∈ {0, ω, ω²} is isolated and unexplained.
 
 Conclusion (scope (a)): no match between the corpus colour cubic and the neutral cubic; the colour tubes/Bring surface carrying these coordinates stays an untested reading and is stated as no Conditional class.
+
+## 19. Other representations and channels (`ChartNeutralityOtherReps.lean`, core-only)
+
+Proved for both charts (ε = ±1): the SU(2) doublet pair (weights ±u) and the adjoint triplet {+u, 0, −u} are neutral; the SU(4) fundamental (n = 4) has first component E4 = e1+e3 (odd elementary part, cleared) and the neutrality is S4-symmetric (adjacent transpositions); in the hyperbolic chart a boundary pair (o = +1, o = −1) sends any further product to (0,0), so for every n ≥ 2 the neutral locus contains the boundary strata, while the circular pair has norm b²+a² and never collapses.
+
+Reading, with its honest limits:
+- The corpus mixed pair channels, eigenvalues −t/s and −s/t, have product 1, so they form a neutral doublet pair. This is expected for any 2-dim block of determinant 1 and carries no information about the S3 or 6/9 multiplicity finding of section 14.
+- For a self-conjugate set of weights (SU(2) adjoint, V ⊕ V* of the SU(5) candidate) neutrality of the total is automatic because the set is closed under negation. It then selects nothing; only a chosen subset (a triple, or SU(n) fundamental with det = 1) gives a non-trivial cubic/quartic constraint.
+- Flavour/isospin and "characters" are not tested: no corpus map from flavour labels to spectral coordinates was found, so any such test would be a definition I make, not a corpus match.
+No Conditional class stated; nothing wired.
