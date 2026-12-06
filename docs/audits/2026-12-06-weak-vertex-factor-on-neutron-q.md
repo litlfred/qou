@@ -69,3 +69,9 @@ Probe: `computations/probes/gibbs_vertex_average/` (PREREGISTRATION.md written f
 - On V (x) V the Gibbs state is the product measure, and it agrees with the quantum-trace decomposition (spin 1 plus spin 0), so two independent vertices give (1+o)^-2.
 - A single shared (fused) vertex gives exponent 1, so k = 2 is tied to the vertex count and is NOT derived here. The step "replace the Gibbs weight by the uniform one at each vertex" is still an assumption.
 - Not tested: R-matrix eigenvalue tilt (q, -q^-1), q-ILP weights, strong and EM vertices. Status stays Conditional.
+
+## Why k = 2: product vs composed readings (preregistered, scope a)
+
+Probe `computations/probes/exponent_two/` (PREREGISTRATION.md first). Exact: with o ⊕ o = 2o/(1+o²), (1+o)² = (1+o ⊕ o)(1+o²) (Lean `sq_one_add_eq_compose`, sorry-free). So the product reading P = (1+o)⁻² (−0.536 % from F_req = 0.824946708) and the composed-rapidity reading C = 1/(1+o ⊕ o) = (1+o²)/(1+o)² (+0.539 %) differ by exactly 1+o², and bracket the target almost symmetrically. A single shared vertex (k = 1) is 9.8 % off, so k = 2 does need two vertices.
+
+Post-hoc observation, NOT a result: the geometric mean √(P·C) = √(1+o²)/(1+o)² = 0.8249447 is −2.4 ppm from F_req. I tried it only after seeing the symmetric bracket, so it is a tenth candidate chosen against the target. By the NO FITTING rule that is selection, not derivation. It has no vertex-level reason yet and no independent consumer to test on (every downstream cell uses the same Q). It is recorded here only, not wired, and not added to the scorecard. A reason would have to explain why two vertices combine halfway between probability-multiplying and rapidity-adding; none is on record.
