@@ -150,6 +150,11 @@
   },
   "computations/probes/a3_swave_spread/swave_spread_probe.py": {
    "*": "deliberate cross-check of numeric quadrature against the exact erfc closed form; an exact version would test nothing; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/ho_shell_orbital_grid/ho_shell_orbital_grid_probe.py": {
+   "quadrature": "checks the closed-form oscillator normalisation (integral of R^2 r^2 = 1), an identity, at 50 dps; no result depends on it",
+   "grid": "rendering-only 1D mpmath tables and pixel grid for a figure; no number is a result",
+   "precision": "rendering-only float64 interpolation of the mpmath tables; stated in the figure caption"
   }
  },
  "rust": {
