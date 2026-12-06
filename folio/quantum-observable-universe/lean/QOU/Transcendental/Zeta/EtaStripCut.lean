@@ -24,7 +24,7 @@ open Filter Topology QOU.Core.CutLimit
 /-- **Eta partial sums are a located cut** for every `s > 0`. -/
 theorem eta_partial_sums_cut {s : ℝ} (hs : 0 < s) :
     ∃ L : ℝ, ConvergesTo
-      (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 1) ^ (-s)) L := by
+      (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * Real.rpow ((k : ℝ) + 1) (-s)) L := by
   have hanti : Antitone (fun k : ℕ => ((k : ℝ) + 1) ^ (-s)) := by
     intro a b hab
     exact Real.rpow_le_rpow_of_nonpos (by positivity)

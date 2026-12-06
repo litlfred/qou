@@ -15,8 +15,9 @@ Hypotheses are Prop structures, never axioms. No baseline changes.
 
 | Statement | Lean name | File |
 |---|---|---|
-| Strip functional equation, real form | `strip_functional_equation` | CriticalStripInputs (Mathlib `riemannZeta_one_sub`) |
+| Strip functional equation, real form | `strip_functional_equation_cut` | CriticalStripInputs (Mathlib `riemannZeta_one_sub`) |
 | Gauss multiplication, every `n`, as a cut | `gauss_multiplication_convergesTo` | GaussMultiplicationCut |
+| Gaussian Poisson (theta functional equation) as located cuts | `theta_functional_equation_cut` | ThetaPoissonCut (Mathlib `Real.tsum_exp_neg_mul_int_sq`) |
 | Eta partial sums are a located cut, `s>0` | `eta_partial_sums_cut` | EtaStripCut |
 | Stirling-Wallis constant cut | `stirling_constant_convergesTo` | StirlingWallisCut |
 | Gamma reflection cut, `0<s<1` | `gamma_reflection_convergesTo` | GammaReflectionCut |
@@ -24,9 +25,12 @@ Hypotheses are Prop structures, never axioms. No baseline changes.
 | Adelic gamma ratio cut | `adelic_gamma_ratio_convergesTo` | AdelicGammaFactor |
 | Adelic FE, real `t>1` | `adelic_functional_equation_cut` | AdelicFunctionalEquation |
 
-Conditional: `eta_strip_continuation` (on `EtaIdentification`). Never wire as Derived.
+Conditional: `EtaStripContinuation` (eta cut with identified point; needs `EtaIdentification`). Never wire as Derived.
 
 ## Caveat on "proved"
+
+Update (push 3): the theta transformation is now a pair of located cuts (`ThetaPoissonCut`), so the Poisson input is in cut form. Still open: the Mellin step from theta to `ξ(s)`, which would derive the strip FE from cuts.
+
 
 `strip_functional_equation` takes Mathlib's `ζ` and `Γ` as given real numbers. It is proved, but
 not derived from cuts: the cut-form derivation (Poisson/theta as a cut) is not done.
