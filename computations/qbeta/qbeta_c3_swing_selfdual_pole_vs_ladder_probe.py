@@ -95,7 +95,7 @@ def main() -> int:
     print("=" * 78)
 
     qp, qm = q_at(60), q_muon_at(60)
-    print("\n[0] anchors (deterministic extractor; genuine opposite-sign crossing):")
+    print("\n[0] anchors (deterministic extractor, live CODATA 2022 pins):")
     print(f"    S(proton)={mp.nstr(S(qp),8)}   S(muon)={mp.nstr(S(qm),8)}")
     # Cross-check against the upstream saddle witness, which now derives S_target
     # from the live (CODATA 2022) c_3 extraction instead of typed 2018 literals.
@@ -218,7 +218,7 @@ def main() -> int:
                "swing S'(q*) ~ 3.84e6; scale gap = 1/u^3 up to O(1); q0 not near a u^2->1 locus")
     wb.add_assertion(
         "swing_is_ladder_1_over_u3_smooth_prefactor",
-        computed=prefactor, expected=2.37, tolerance=0.5,
+        computed=prefactor, expected=mp.mpf("2.37"), tolerance=0.5,
         source="S'(q*) = 2.37 x (1/u^3), smooth O(1) prefactor -- the merged 1/u^3 capstone "
                "(#3636) stands; the swing is a representation artifact, not a self-dual pole")
     wb.add_assertion(
