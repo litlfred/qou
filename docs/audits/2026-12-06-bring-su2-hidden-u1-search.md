@@ -188,3 +188,14 @@ Coordinator context: the "missing 12" is the -12 m_e term, which the corpus list
 **Z3 grading and q = t^3 (exact, trivial).** Under q = t^3, every power q^k has t-degree 0 mod 3, so Z3 triality charge is invisible to the q-integers and Hecke eigenvalues: the q-dependent sector lies in the neutral (R+G+B = 0) grade. That is consistent with the owner's picture and also means the grading cannot by itself produce a q-dependent splitting.
 
 **Other sectors (mixed pair channels, weak parameter N30): not tested.** The corpus has no explicit definition of the S3 action on those channels, so there is no object to test. Needed: a definition of how a channel label transforms under (R,G,B) permutations. Nothing wired. Mass thread (cmsg_011bkBLBMGfXd4kzKFRJBWKu1Eb7vM4Mda8r1eUSMnHCxQ) informed.
+
+## 13. Defining the S3 action on the colour sector and testing it (preregistered)
+
+**Definition.** Colour space C^3 with basis R, G, B; braid generators = Jimbo R-matrix of U_t(sl3) on the fundamental (3 strands, 27-dim); S3 = the permutation matrices P_pi applied to every strand (relabelling R,G,B, the Weyl group of A2); neutral sector = weight (1,1,1), the 6 orderings of R,G,B. Predictions P1-P3 are in the probe docstring `rgb_colour_rmatrix_s3_probe.py`, written before the run. Exact Fractions, t = 1, 3/2, 2. Scope (a): colour sector only; the weak sector and the N30 pair channels are **not** included.
+
+**Results (all three predictions confirmed).**
+- P1: weight (triality, R+G+B neutrality) is conserved by every braid generator at every t; the braid relation holds. So the neutral grading is **exact**.
+- P2: relabelling by S3 commutes with the braid generators on the neutral sector at t = 1 (0 of 12 commutators nonzero) and **fails** for t != 1 (10 of 12 nonzero; the other 2 are the identity permutation). So the S3 is a symmetry of the colour braiding only at t = 1; its breaking is proportional to t - 1/t (Hirzebruch-style: the term (t - t^-1) in the R-matrix).
+- P3: the t-singlet in the neutral sector is unique (dimension 1). At t = 1 it is (-1,1,1,-1,-1,1), the sign representation: all 6 relabellings map it to +/- itself. At t = 3/2 and t = 2 only the identity does: the t-singlet is not an S3-eigenvector, e.g. (-27/8, 9/4, 9/4, -3/2, -3/2, 1) at t = 3/2.
+
+**Reading.** The RGB picture survives as an invariant (neutral weight, exact) and as a symmetry only classically (t = 1). With the corpus colour parameter t = q^(1/3) (so q = t^3), t is near 1 but not 1 (numerical illustration only, not used in any proof: t - 1/t is about 0.07 at q = 1.10998), so the S3 breaking is small but nonzero. This answers the extension question for the **colour** sector only: it reaches it as a grading, not as a symmetry. The "N30 coincidence of the two mixed pair channels" needs the weak R-matrix and the corpus pair-channel definition, which this probe does not contain, so it remains untested. Nothing wired.
