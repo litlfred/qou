@@ -1,20 +1,18 @@
-# PROPOSED Conditional row: one-cell edge share (NOT wired; needs the owner's go)
+# Conditional row wired: `binding_one_cell_edge_share` (owner card "Share alone, no ladder", 2026-12-06)
 
-Nothing in this file changes `ACCURACY.md`, `computations/scorecard_epistemic_status.py` or any Derived number. It is the text a wiring commit would use if the owner agrees.
+Supersedes the earlier "proposed, not wired" text of this file. Status **Conditional**, never Derived.
 
-**Row id:** `binding_pauli_ladder_one_cell_edge_share`. **Status:** Conditional on `conj:pauli-ladder-fermi-spacing`, `conj:one-cell-edge-share-rule`, `conj:three-strand-port-cap`, `conj:linear-spectral-measure` (the `binding_pauli_ladder_edge_share` list with the uncapped Markov-power conjecture swapped for the new one). The Lean class `QOU.Core.OneCellEdgeShareRule` compiles, so the standing requirement of a compiled class is met.
+**Row:** `binding_one_cell_edge_share`, Conditional on `conj:one-cell-edge-share-rule` (Lean class `QOU.Core.OneCellEdgeShareRule`, no instance) and the production base's `conj:three-strand-port-cap` and `conj:linear-spectral-measure`. The Pauli-ladder conjectures are deliberately not linked: the owner chose the share alone because the ladder worsens it (`2026-12-06-ladder-plus-one-cell-edge-share.md`).
 
-**Rescore (carried from PR 12412, not re-run here; corpus Coulomb, production shell term, proton pin, 2548 AME2020 nuclei with positive binding):**
-| | mean | weighted | 4He |
-|---|---|---|---|
-| S0 production (1/2 on every edge) | 6.11 % | 4.56 % | -28.7 % |
-| L (z_D at t_e = 0) | 5.85 % | 4.08 % | -28.7 % |
-| **L1 (z_D at t_e <= 1)** | **3.25 %** | **2.14 %** | **-23.7 %** |
-| existing row `binding_pauli_ladder_edge_share` | 3.43 % | 1.98 % | light A <= 20 worsens to 27.3 % |
-Not scored yet on the row's own set (2542, ladder plus share); a wiring commit must rerun that set before quoting a number.
+**Numbers from the preregistered rerun on the full 2542-nucleus table** (corpus Coulomb at its default cell, shell term fixed per nucleus from the production witness, proton pin; control arms reproduce production 6.11 / 4.55 % and the existing ladder-plus-share row 3.43 / 1.98 %):
+| | mean | weighted | light A<=20 | heavy A>=60 | rms |
+|---|---|---|---|---|---|
+| production (1/2) | 6.11 % | 4.55 % | 15.8 % | 4.87 % | 52.7 MeV |
+| **one-cell edge share** | **2.91 %** | **2.14 %** | 13.7 % | 1.92 % | 31.2 MeV |
+4He (PR 12412, shell recomputed, not in this population): -28.7 to -23.7 %. The earlier "3.25 %" mean was on 2548 nuclei with the recomputed shell; quote 2.91 % for the scorecard set.
 
-**Effect on mass error (arithmetic, not measured):** nuclear mass error is the binding error added in MeV, M = Z m_p + N m_n + Z m_e - B. B/M is about 0.9 % for typical nuclei, so a 2.14 % weighted binding error is of order 0.02 % of the mass; at 4He the shift is 1.43 MeV (8.13 to 6.70 MeV under), 0.038 % of its 3727 MeV mass. A mass row would reuse the same B, so it moves with this row and no separate fit enters.
+**Mass effect (arithmetic on the rerun, not a separate fit):** nuclear mass error equals the binding error. The rms binding error falls from 52.7 to 31.2 MeV; at the median table nucleus (A = 135, mass about 1.26e5 MeV on A times the atomic mass unit) that is a relative mass error of 4.2e-4 falling to 2.5e-4. Rows that reuse this binding move with it; none was edited.
 
-**Risks to state at wiring:** (1) the t_e <= 1 switch was chosen after the lone-edge result and one scan point, (2) the jump to 1/2 at two cells is not derived (`2026-12-06-one-cell-edge-share-rule-class.md`), (3) 16O is +1.05 MeV over and 20Ne -7.73 MeV under, 4He still 23.7 % under, (4) the existing row with the uncapped Markov power is better weighted (1.98 %) but worse light; the two readings are competitors, not additive.
+**Reading disclosed:** the jump from 1/2 to the Markov parameter at one cell is not derived (constant at q = 1; Markov multiplicativity gives its square at two cells), and the switch point t_e <= 1 was chosen after the lone-edge result.
 
-**Coordination:** the thread "Link binding fixes to mass error via braid relations" and the thread "Audit classical vs quantum formulas" should be told if the owner wires this; I have not edited their files.
+**Production default unchanged.** `binding_pauli_ladder_edge_share` and the production share 1/2 are untouched; this is a new scored row only. Coordination: told in this PR; the mass-error and classical-vs-quantum audit threads should read it before reusing the binding.
