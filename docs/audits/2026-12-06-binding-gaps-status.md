@@ -43,7 +43,7 @@ Levels are as the repo states them. "Closed" never means "derived from nothing":
 | 3D tetrahedral simplicial binding | Conditional | same class + `three-strand-port-cap`, `linear-spectral-measure`, `folded-yukawa-shell-term` | scorecard rows `tetrahedral_3d_simplicial`, `nuclear_rest_mass_3d` |
 | min-of-vertex-caps port budget | Conditional (older alternative, 31–44 % scale) | `PerNucleonPortBudget` | scorecard row `binding_min_port_budget` |
 | folded-Yukawa shell term (A ≥ 16) | Conditional | `ShellTerm`, resting on bond-range and radial spin-orbit classes | scorecard rows above |
-| derived Pauli ladder (a_kin from the Fermi level) | Conditional row | see PR 11262 and PR 12110 *(title only)*; production a_kin = 11.673 MeV (FCC radius law), **not** the 8.025 MeV used in PR 12273 (correction in PR 12275) | PR 12275 body |
+| derived Pauli ladder (a_kin from the Fermi level) | Conditional row | see PR 11262 and PR 12110 *(title only)*; production a_kin = 11.673 MeV (FCC radius law), **not** the 8.025 MeV used in PR 12273 (correction in PR 12275 body; confirmed by the coordinator) | PR 12275 body |
 
 ### 2.2 Derived or proved pieces that bear on binding
 
@@ -126,6 +126,7 @@ Lesson recorded across these: s tends to 1 for few cells and to z_D for many, an
 | 12232 | degree cap, cells off, flat-share solve | no flat share fits |
 | 12240 | mpf accumulation follow-up | no value moved |
 | 12269 | node weight budget variants | all negative |
+| 12280 (open) | alpha-contact term | negative: bridge edges (edges in no tetrahedron) carry the 8Be sign error; zeroing them overshoots; no variant passes (PR body; audit not read) |
 
 ### 4.3 Asymmetry
 
@@ -207,7 +208,7 @@ Parity classes (even-even, odd-A, odd-odd) all have 6.0 to 6.2 % mean error: the
 | **ladder + edge share (uncapped)** | **3.43 / 1.98** (heavy 1.98; light A ≤ 20 14.3 → 27.3 %) |
 | ladder + edge share, compiled capped class | 5.23 / 4.78 |
 
-The compiled Lean class carries the **capped** exponent. The uncapped class in PR 12275 is uncompiled, so the 3.43 / 1.98 % configuration is **not** wireable under the repo's rules until it is checked lean-direct.
+The compiled Lean class in production carries the **capped** exponent. PR 12275's body says its new uncapped class was uncompiled. **Update (coordinator, 2026-12-06 00:03Z, not re-verified by me):** the class `EdgeShareIsMarkovPowerOfCellsUncapped` has since been compiled lean-direct with axioms propext, Classical.choice, Quot.sound only, after a probe precision fix, and PR 12275 is probably mergeable (GitHub reports it open and clean). Wiring is still a separate, Conditional step.
 
 ### 5.4 Residual regressions (diagnostic, shapes are collinear)
 
@@ -235,7 +236,7 @@ These are recommendations, marked as my judgement. Each is scope (a) until a der
 ### 6.3 Alpha clusters (rank 3)
 
 * **State.** 8Be − 2·4He = +4.39 MeV against −0.09 (the inter-alpha edges carry an over-binding, PR 12229), while the alpha class as a whole is 12.6 % mean error under production. s = z_D repairs alpha and medium nuclei at the cost of heavy.
-* **Recommended attack.** The same smooth-transition structure as §6.1: inter-alpha edges are the edges of the *few-cell* regime. A derived rule for the edge share should reproduce alpha multiples as a by-product; if it cannot, an alpha-contact term in the Hafstad–Teller form (constant per alpha–alpha contact) with a derived count is the next candidate. The alpha-contact term is in progress in the "Close nuclear binding accuracy gaps" thread; its result is not in the repo yet **UNVERIFIED**.
+* **Recommended attack.** The same smooth-transition structure as §6.1: inter-alpha edges are the edges of the *few-cell* regime. A derived rule for the edge share should reproduce alpha multiples as a by-product; if it cannot, an alpha-contact term in the Hafstad–Teller form (constant per alpha–alpha contact) with a derived count is the next candidate. The alpha-contact term is now PR 12280 and is **negative**: the 8Be sign error sits on bridge edges (edges in no tetrahedron); zeroing them overshoots and no variant passes. So the contact-term route is also closed as tested; the open question stays the smooth few-cell to many-cell transition of §6.1.
 
 ### 6.4 Coulomb and d (rank 5)
 
@@ -285,9 +286,10 @@ These are recommendations, marked as my judgement. Each is scope (a) until a der
 ## 8. What I could not verify
 
 * The beans (`cat/cat-harness/beans`) were not mounted in this container. Bean ids come from the PR text, audit files and the project memory index, not from reading the beans. Bean state (todo, in-progress, completed) is therefore not stated here.
-* The coordinator's lead "production edge share 1/2, cap min(z_D, 6/degree)": the repo code (`strong_contact_budget_mev`) uses share 1/2 with **edges not capped**, cells capped by min(1, 3/deg). A cap of 6/degree appears only as the retired BACKUP row ("one fundamental port per bond, cap min(1, 6/deg)") and the W6 row. I could not locate a production rule with `min(z_D, 6/degree)`; it may be the compiled capped class referenced in PR 12275. **UNVERIFIED.**
+* The coordinator's lead "production edge share 1/2, cap min(z_D, 6/degree)": the repo code (`strong_contact_budget_mev`) uses share 1/2 with **edges not capped**, cells capped by min(1, 3/deg). A cap of 6/degree appears only as the retired BACKUP row ("one fundamental port per bond, cap min(1, 6/deg)") and the W6 row. I could not locate a production rule with `min(z_D, 6/degree)`. **Resolution:** the document is right about production. Where I found it: `computations/tetrahedral_3d_simplicial_binding.py` (`strong_contact_budget_mev`, lines ≈ 832–860: `s = 1/2`, `e_uncapped` for edges; `CAP_PORTS = 3` for cells) and `computations/scorecard_epistemic_status.py` (rows `binding_contact_budget` and the retired BACKUP "cap min(1, 6/deg)"). The `6/deg` cap is the retired one-port-per-bond rule (mean 8.1 %, `2026-12-05-binding-scale-u1-kinetic-term.md`) and the W6 row. The `min(z_D, …)` capped form the lead may mean is the **exponent** cap min(1, n_t/n_e) of the compiled edge-share class (PR 12238, N1), not a production rule. Not verified beyond that.
 * PR 12275 numbers are from the PR body only; its audit file `2026-12-05-ladder-plus-edge-share.md` is not on main.
-* The alpha-contact term thread has no PR in the repo yet.
+* PR 12280's result is from its body only (one line); I did not read its audit.
+* The compile status of `EdgeShareIsMarkovPowerOfCellsUncapped` is the coordinator's report; PR 12275's own body still says uncompiled.
 * PRs 12147 (closed, unmerged), 12159, 12132, 12149 are known from titles only here.
 * No numbers were recomputed in this session. Every figure is quoted from the audit, PR body or witness named beside it.
 
