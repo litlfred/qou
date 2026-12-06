@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "connected_to_ci_pipeline",
+ "family": "other",
+ "commit": "7a3c3b6d719ed35ed91077e604cfa0de33e19972",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 4
+ }
+}

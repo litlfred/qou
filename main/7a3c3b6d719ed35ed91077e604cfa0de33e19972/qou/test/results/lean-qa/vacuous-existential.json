@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuous-existential",
+  "title": "Vacuous existentials (`∃ x, x = e := ⟨e, rfl⟩`)",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-vacuous-existential-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 5.5,
+  "output_sha256": "3a3e3094952cedaba982d2b300bbf95f445f3e8f404d7345943d96ed84800543",
+  "output_head": "scanned 7151 .lean files\nvacuous-existential candidates: 2 in 2 files\nfolio/quantum-observable-universe/predicted-spectra/gram-determinant-plancherel-ratio.lean:90  [rfl-witness]\n    theorem gram_determinant_plancherel_ratio : ∃ κ, κ = gramKappa n q_factorial n_factorial cs cw\nfolio/quantum-observable-universe/quantum-observable-universes/spectral-chart-correspondence.lean:136  [rfl-witness]\n    theorem chart_glue_from_spectrum : ∃ κ, κ = ↑bed.lam_sym⁻¹",
+  "counts": {
+    "warn": 1
+  }
+}
