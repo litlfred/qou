@@ -165,6 +165,7 @@ export default chapter({
         "substrate-parameter",
         "substrate-parameter-limits-and-lusztig",
         "aether-parameter-formal-group",
+        "hyperbolic-coordinate-o",
         "q-generic-ground-ring",
         "ontological-transcription-counting-ring",
         "ontological-transcription-counting-ring-proof",
