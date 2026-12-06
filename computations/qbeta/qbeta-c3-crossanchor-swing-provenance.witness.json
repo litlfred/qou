@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:45:50.296214+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-06T13:57:03.742547+00:00",
+  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
   "assertions": [
     {
       "name": "published_2_98_pct_does_not_reproduce_from_current_anchors",
@@ -14,11 +14,11 @@
     },
     {
       "name": "published_figures_reproduce_from_the_SUPERSEDED_muon_value",
-      "computed": "0",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": 0,
-      "source": "against the pre-#1422 muon c_3 = -2.00973976098 the gap is 12.4642 % normalised by 2 and 14.1603 % normalised by |c_3 proton| — i.e. exactly the corpus's 2.98 % and 2.88 %. They are one stale gap under two normalisations, not two measurements."
+      "source": "against the pre-#1422 muon c_3 = -2.00973976098 the gap is 2.98014 % normalised by 2 and 2.88028 % normalised by |c_3 proton| (proton extracted on the AME-2020 direct Q) — i.e. exactly the corpus's 2.98 % and 2.88 %. They are one stale gap under two normalisations, not two measurements."
     },
     {
       "name": "stale_extraction_and_candidate_model_are_distinct_objects",
@@ -29,12 +29,12 @@
       "source": "|-2.00973976098 - -2.00981718853| = 7.74275e-5. They agree to four decimals and the corpus writes both as '-2.0097'/'-2.0098'. Identifying them by eye is a live hazard — an earlier pass of this investigation did so and had to retract."
     }
   ],
-  "allPassed": false,
-  "durationMs": 3,
+  "allPassed": true,
+  "durationMs": 4,
   "computation": "qbeta-c3-crossanchor-swing-provenance",
   "scriptFile": "qbeta_c3_crossanchor_swing_provenance_probe.py",
-  "scriptHash": "7104cf2eef38",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "ca1fa815582c",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,8 +46,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -75,9 +78,9 @@
       "pct_normalised_by_candidate_2": "2.47410393002446851608358136371253413595199284670251475210120"
     },
     "swing_stale_as_published": {
-      "absolute": "0.249284902646558862700587514620733772149050681532399212754078",
-      "pct_normalised_by_c3_proton": "14.1602553150774598780790493973805659542912737094387144263455",
-      "pct_normalised_by_candidate_2": "12.4642451323279431350293757310366886074525340766199606377039"
+      "absolute": "0.0596028161361678378797195172496285890220309968825133609103461",
+      "pct_normalised_by_c3_proton": "2.88027786193134923068878456722044173761383263629313988352138",
+      "pct_normalised_by_candidate_2": "2.98014080680839189398597586248142945110154984412566804551731"
     },
     "coincidence_guard": {
       "stale_muon_extraction": "-2.00973976097900000000000000000000000000000000000000000000000",
