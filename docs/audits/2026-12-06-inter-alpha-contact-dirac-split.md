@@ -66,3 +66,30 @@ J0(m,m)/b_pair by junction-letter handedness:
 Predictions: P1 held (same-handed junctions are 10 to 100 times the mixed ones in magnitude). P2 held only for REV (+16.8 at m = 4). P3 held: no variant is in [0.25, 0.45] at m = 4. P4 held: rho_m = MIXED/PRES = -0.0155, 0.0131, 0.0602, 0.0100, 0.0071, 0.0106 and MIXED/REV = -0.0263, 0.0129, 0.0070, -0.0078, 0.1433, 0.0225, so the cancellation fraction changes sign and varies by more than a factor of ten: it is not a constant and not a weight.
 
 Verdict: negative, scope (a). The singlet junction is dominated by the same-handed letters, each oscillating in sign with block size, and the corpus mixed word is the small difference between them. The preserving and reversing singlet junctions are not a candidate contact weight (tens of b_pair, sign-oscillating), and the small mixed value that production uses has no stable positive value at quartet size either. Whatever sets an inter-alpha contact in the AME data, it is not the singlet trace of a junction word of this family. Nothing wired; no Lean class.
+
+## Part 5: Wigner-cap derivation (option A of the owner's card; `computations/probes/inter_alpha_cap/`, preregistered twice, cap_probe.py, total_D_probe.py)
+Literature first: Wigner 1937, Hafstad-Teller 1938, Cook-Dallacasa 1987, Brink and Bloch-Brink-Margenau; the corpus cap is `sqrt(min(1,3/d_u) min(1,3/d_v))`, CAP_PORTS = 3.
+
+**Edge counts in bond units** (K0 production cap, K1 min-form, K2 uncapped, K3 hard vertex budget 3), D = E(4n) - n E(4): K2 gives +6, +14, +24, +33 (per AME contact 6.0, 4.7, 4.0, 4.1; spread 43 %), K0 gives -0.27, -0.32, -0.47, -0.77, K1 -2.2 to -5.0, K3 -1.5 to -3.4. The Wigner cap makes the edge term **alpha-additive** (D close to 0), i.e. it removes the whole inter-alpha edge surplus (and slightly overshoots), rather than weighting inter-quartet edges at a contact weight. P1 held (spread above 20 %), P2 held (uncapped about 4 to 6 per contact), P3 held, P4 failed (the cap is not inactive at these sizes: K0 is 35 to 54 % below uncapped; model degrees reach 6, 9, 9, 12 at A = 8, 12, 16, 20).
+
+**Production does not apply the cap to edges** (S0: edges at share 1/2, uncapped; cap only on cells). Full D(n alpha) = B(n alpha) - n B(4He), MeV, error D_model - D_AME:
+
+| rule | 8Be | 12C | 16O | 20Ne | 4He err |
+|---|---|---|---|---|---|
+| S0 production | +4.5 | +5.6 | +22.6 | +21.6 | -28.7 % |
+| capped edges, share 1 (cap_edges=True) | -2.4 | -9.8 | -3.9 | -15.2 | -6.3 % |
+| as above, cells uncapped | +14.5 | +32.8 | +80.9 | +105.2 | -6.3 % |
+
+Capped edges at share 1 bring 16O inside 5 MeV (-3.9) and 8Be to -2.4, but 12C worsens from +5.6 to -9.8 and 20Ne is -15.2, and the cap now over-removes (D is below AME at 12C and 20Ne). **Bar not met** (needs < 5 MeV at 16O and 20Ne with 8Be and 12C not worsened by more than 2 MeV). Nuclei themselves: -10.6, -16.5, -8.6, -15.0 % versus S0 -20.8, -20.4, -7.8, -11.9 %; 4He residual -6.3 % is carried unchanged (P7 held). So the cap rule is a real mechanism for the 16O/20Ne excess (it removes 26.5 MeV at 16O and 36.8 MeV at 20Ne) but not a derived contact weight: it zeroes the inter-alpha edge term and leaves the AME contact energy (2.4 MeV per contact) to be supplied by the cells, and it moves 12C the wrong way. Scope (a). Nothing wired.
+
+## Part 6: option B backup, non-singlet spin sectors (`PREREGISTRATION-nonsinglet.md`, `nonsinglet_probe.py`)
+Same engine, weight delta_{j,jf} (sector parity forces even m). jf = 0 reproduces the committed series and the dense engine agrees for jf = 0, 1, 2 at 6 and 12 strands.
+
+| sector | J(2,2)/b | J(4,4)/b | J(6,6)/b |
+|---|---|---|---|
+| j = 0 | +0.548 | -0.131 | -0.461 |
+| j = 1 | +0.409 | +0.108 | -0.250 |
+| j = 2 | +1.659 | +0.709 | +0.206 |
+| j = 3 | +6.975 | +1.919 | +0.972 |
+
+P1 held at m = 4 (no sector in [0.25, 0.45]; j = 1 is 0.108, j = 2 is 0.709). P2 failed: j = 2 and 3 stay positive and decay monotonically with block size, the closest shape to a screened contact weight. The j = 2 series crosses the window between m = 4 (0.709) and m = 6 (0.206) but odd m has no entry (odd strand counts exclude even sectors), so the crossing is not sampled and I do not interpolate it. The engine carries SU(2) spin only, not the SU(4) isospin-spin structure of an alpha, so these are not alpha-alpha weights; no derivation selects a sector. Negative, scope (a).
