@@ -50,7 +50,7 @@ defect is zero at every order. What exists at cubic order is a choice inside a t
 |---|---|
 | T1 braid defect in H₃(q) 2-dim rep, and both Hecke quadratic relations | zero matrices (P1 holds) |
 | T2 trace of V³ and σ₀σ₁σ₀ under 5 random rational gauge conjugations | identical (P2 holds) |
-| T3 display only, proton q₀: ζ(3)h³/(2π)³ = 5.505e-6, \|c₃\|u³ = 1.280e-6, ratio 4.30 | same order of magnitude, ratio 4.30, not evidence (P3) |
+| T3 display only, proton q₀: ζ(3)h³/(2π)³ = 5.505e-6, \|c₃\|u³ = 1.088e-6, ratio 5.06 | ratio 5.06, not evidence (P3) |
 
 A first draft of the probe had a wrong projector parameter and reported a spurious nonzero
 braid defect; it was corrected to the Temperley–Lieb value p = 1/[2]² and rerun. T1 and T2 are
@@ -78,22 +78,22 @@ B = h t₂₃, t = P − 1/2 on C²⊗C² (eigenvalues 1/2, −3/2, which matche
 Cubic term of Φ_KZ: −ζ(3)/(2πi)³ ·h³· W₃, W₃ = [t₁₂,[t₁₂,t₂₃]] + [[t₁₂,t₂₃],t₂₃].
 
 **Preregistered (before the run):** the factor is the eigenvalue of W₃ on the spin-1/2 sector,
-q-independent; the claim "associator cubic term explains c₃" needs |λ| ≈ 0.2325 (= |c₃|u³ /
+q-independent; the claim "associator cubic term explains c₃" needs |λ| ≈ 0.1976 (= |c₃|u³ /
 (ζ(3)h³/(2π)³)) and compatible sign. Backups z_D^k (k = 1, 2, 3) and q-dependent forms are reported
 and flagged numerology unless the exact factor supports them.
 
 **Results.** W₃ is symmetric, traceless, and zero on the spin-3/2 sector. On the spin-1/2 sector
-its eigenvalues are exactly ±6 (tr W₃² = 144, λ² = 36). So |λ| = 6, which is **25.8× the needed
-0.2325** (a different t-normalisation, e.g. σ·σ/4, rescales it by 1/8 to 0.75, still 3.2×, and
+its eigenvalues are exactly ±6 (tr W₃² = 144, λ² = 36). So |λ| = 6, which is **30.4× the needed
+0.1976** (a different t-normalisation, e.g. σ·σ/4, rescales it by 1/8 to 0.75, still 3.8×, and
 that normalisation does not match q = e^h). The cubic coefficient −ζ(3)/(2πi)³ is also purely
 imaginary for real h, so a sign comparison with the real c₃ is not even type-compatible.
 
-| backup | value at proton q₀ | vs needed 0.2325 | status |
+| backup | value at proton q₀ | vs needed 0.1976 | status |
 |---|---|---|---|
-| exact \|λ\| | 6 | ×25.8 | fails |
-| z_D | 0.6127 | +163 % | fails |
-| z_D² | 0.3754 | +61 % | fails |
-| z_D³ | 0.2300 | −1.07 % | numerology: u is quoted to 3 digits (≈1.8 % in u³), exponent chosen after the fact, and the exact factor is 6, not z_D³ |
+| exact \|λ\| | 6 | ×30.4 | fails |
+| z_D | 0.6127 | +210 % | fails |
+| z_D² | 0.3754 | +90 % | fails |
+| z_D³ | 0.2300 | +16.4 % | fails; the −1.07 % seen with a typed c₃ = −2.0693 vanished when c₃ was taken live (`c3_proton_extracted`, −1.7605), which confirms it was numerology |
 | 2 z_D, 1/[2]_q², (q²−1)/(q²+1) | 1.225, 0.2473, 0.1040 | far / +6 % / −55 % | q-dependent forms enter at order h⁴+, not as a cubic coefficient; fail |
 
 Conclusion: the exact factor does not support any z_D variant. Also, since W₃ enters traces only
@@ -131,3 +131,11 @@ Predictions, written before the run:
   phase the ladder needs. It is therefore the first place in this thread where the associator
   genuinely matters, but only for a quantity whose target value (α, qou-pdix) is itself underived.
   Scope (a); nothing wired.
+
+### Correction (2026-12-06, gate fix)
+
+The first run typed c₃ = −2.0693 and u = 0.00852 as literals. The non-exact compute gate flagged
+the literals; with c₃ read live (`qbeta_utils.c3_proton_extracted()` = −1.76045) and u derived
+from q (u = b·ℏ_q²), the needed factor is 0.1976 (not 0.2325), and the figures above are updated.
+Conclusions are unchanged and the z_D³ near-match disappeared (1.07 % → 16.4 %), as flagged.
+The typed c₃ came from stale prose, not from the producer.
