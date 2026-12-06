@@ -2,7 +2,6 @@ import Mathlib.Algebra.Algebra.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.LinearCombination
@@ -203,91 +202,6 @@ theorem theta_Dminus (h : R) (s : A) : theta h s - h • (1 : A) = -s := by
   unfold theta; abel
 
 end Abstract
-
-section Block
-
-open Matrix
-
-variable {F : Type*} [Field F]
-
-/-- The two-dimensional block (shape `(2,1)`) of `H₃(q)`, `h = q − q⁻¹`. Inverses are needed here,
-so this section is over a field (§7c). -/
-def S0 (q : F) : Matrix (Fin 2) (Fin 2) F := !![q, 0; 0, -q⁻¹]
-def S1 (q : F) : Matrix (Fin 2) (Fin 2) F :=
-  !![-(q * (q ^ 2 + 1))⁻¹, 1; (q ^ 4 + q ^ 2 + 1) * ((q ^ 2 + 1) ^ 2)⁻¹, q ^ 3 * (q ^ 2 + 1)⁻¹]
-/-- The intertwiner `J s_i = −s_i⁻¹ J`, unique up to the scalar `t` (here `t` already carries the
-factor `q⁴+q²+1`, so no extra inverse is needed). -/
-def Jb (q t : F) : Matrix (Fin 2) (Fin 2) F :=
-  !![0, -((q ^ 2 + 1) ^ 2 * t); (q ^ 4 + q ^ 2 + 1) * t, 0]
-
-variable (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0)
-
-include hq hd in
-theorem block_pair : HeckePair (q - q⁻¹) (S0 q) (S1 q) := by
-  refine ⟨?_, ?_, ?_⟩ <;>
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-    simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
-
-include hq hd in
-theorem block_J (t : F) :
-    Jb q t * S0 q = theta (q - q⁻¹) (S0 q) * Jb q t ∧
-    Jb q t * S1 q = theta (q - q⁻¹) (S1 q) * Jb q t := by
-  constructor <;>
-  · ext i j
-    fin_cases i <;> fin_cases j <;>
-    simp [theta, S0, S1, Jb, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
-
-include hq hd in
-theorem block_c_cubed : (S0 q * S1 q) * (S0 q * S1 q) * (S0 q * S1 q) = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-  simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> field_simp <;> ring
-
-include hq hd in
-theorem block_c_ne_one : S0 q * S1 q ≠ 1 := by
-  intro h
-  have := congrFun (congrFun h 0) 1
-  simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two] at this
-  exact hq this
-
-include hq hd in
-theorem block_JJ (t : F) :
-    Jb q t * Jb q t = (-((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * t ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) F) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-  simp [Jb, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
-
-end Block
-
-section BlockSemidirect
-
-variable {F : Type*} [Field F] (q t : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0)
-
-include hq hd in
-/-- **Semidirect structure on the `(2,1)` block.** Let `t` satisfy `(q²+1)²(q⁴+q²+1) t² = 1`
-(a normalisation, so that `J² = −1`; it exists whenever that constant is a square). Then
-`c = s₀ s₁` and `K = s₀ J` satisfy the dihedral presentation of `S₃`
-`c³ = 1, K² = 1, K c = c⁻¹ K`, with `c ≠ 1` and `c K ≠ K c`. -/
-theorem block_semidirect (ht : (q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * t ^ 2 = 1) :
-    (S0 q * S1 q) * (S0 q * S1 q) * (S0 q * S1 q) = 1 ∧
-    (S0 q * Jb q t) * (S0 q * Jb q t) = 1 ∧
-    (S0 q * Jb q t) * (S0 q * S1 q)
-      = ((S0 q * S1 q) * (S0 q * S1 q)) * (S0 q * Jb q t) ∧
-    S0 q * S1 q ≠ 1 ∧ ¬ ((S0 q * S1 q) * (S0 q * Jb q t) = (S0 q * Jb q t) * (S0 q * S1 q)) := by
-  have p := block_pair q hq hd
-  obtain ⟨j0, j1⟩ := block_J q hq hd t
-  have hJJ : Jb q t * Jb q t = -1 := by
-    rw [block_JJ q hq hd t]
-    have : -((q ^ 2 + 1) ^ 2 * (q ^ 4 + q ^ 2 + 1) * t ^ 2) = -1 := by rw [ht]
-    rw [this]; simp
-  have hc3 := block_c_cubed q hq hd
-  obtain ⟨hK, hKc⟩ := dihedral_relations p j0 j1 hJJ hc3
-  refine ⟨hc3, hK, hKc, block_c_ne_one q hq hd, ?_⟩
-  exact noncommute_of_c_ne_one (u := 1) isUnit_one hc3 (block_c_ne_one q hq hd) hKc
-    (by rw [hK]; exact (one_smul F _).symm)
-
-end BlockSemidirect
 
 section Monodromy
 

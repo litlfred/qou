@@ -11,10 +11,10 @@ Kohno/Drinfeld normalisation of the KZ statement.
 ## Claim table
 | # | Claim | Status | Where |
 |---|---|---|---|
-| 1 | θ(s)=h−s=−s⁻¹ preserves the Hecke quadratic and braid relation, θ²=id | **Lean** sorry-free (generic ring) | `HeckeQuantumInvolution.theta_*` |
+| 1 | θ(s)=h−s=−s⁻¹ preserves the Hecke quadratic and braid relation, θ²=id | **Lean** sorry-free (generic ring) | `HeckeQuantumInvolution.theta_*` (file `QOU/BraidsAndKnots/HeckeQuantumInvolution.lean`; block in `…Block.lean`) |
 | 2 | D₊−D₋=h·1 and θ(D₊)=−D₋ | **Lean** | `Dplus_sub_Dminus`, `theta_Dminus` |
 | 3 | With c=σ₀σ₁, J intertwining θ, K=σ₀J: KcK⁻¹=c⁻¹, K²=−J² | **Lean** (abstract, generic ring) | `dihedral_relations`, `K_sq` |
-| 4 | c³=1 on the (2,1) block, c≠1, K and c do not commute (non-abelian, order ≥ 6 image) | **Lean** over a field, explicit 2×2 | `block_c_cubed`, `block_semidirect` |
+| 4 | c³=1 on the (2,1) block, c≠1, K and c do not commute (non-abelian, order ≥ 6 image) | **Lean** over a generic commutative ring (inverses as parameters), explicit 2×2 | `block_c_cubed`, `block_semidirect` |
 | 5 | Image in PGL₂ has order exactly 6 (S3) at q=2,3,5/3 | **exact probe** (Fractions), not Lean | `computations/probes/hecke_quantum_involution/` |
 | 6 | With u²=1 the group is Dic3 (K²=−1), true S3 only if J²=−1 | **Lean** (K_sq) — corrects PR 12397's "Z3⋊Z2" wording to "in PGL₂ / J²=−1" | |
 | 7 | This S3 is a finite subgroup of the torus normaliser, not the image of B3 (B3 image is Zariski dense) | **argument**, not Lean | |
