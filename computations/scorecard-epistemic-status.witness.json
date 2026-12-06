@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T12:25:51.704392+00:00",
-  "commitSha": "549d3523220777ceba47e288dff016e83d5537b4",
+  "computedAt": "2026-12-06T14:11:13.070195+00:00",
+  "commitSha": "f088633167aec299bf7338f9eb67e014c8cd02c5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8de61ab050e9",
-  "scriptCommitSha": "549d3523220777ceba47e288dff016e83d5537b4",
+  "scriptHash": "358339f0816f",
+  "scriptCommitSha": "c7de3b653a1832f8f2ca7898ce1ea2419a4ca9a3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -921,6 +921,28 @@
           }
         ]
       },
+      "m_n_one_sided_vertex": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "basis_excerpt": "class TwoVertexOneSided",
+        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:one-sided-vertex-normalisation",
+            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
+            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
+            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
+          }
+        ]
+      },
       "q_beta_nine_strand": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1400,7 +1422,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 39,
+      "Conditional": 40,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

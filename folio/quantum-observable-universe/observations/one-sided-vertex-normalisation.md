@@ -1,0 +1,5 @@
+**Conjecture.** With $o = (q-q^{-1})/(q+q^{-1}) = \tanh\ln q$, the total $Q_\beta$ is the scored $Q_\beta$ times $(1+o)^{-2}$: the scored value uses the symmetric average $[2]/2$ at each of two weak vertices, and the one-sided right-handed weight $q$ replaces it at both.
+
+The weight ratio is $1+o = 2q^2/(q^2+1)$ and $(1+o)/(1-o) = q^2$ (`one_add_oddPart_mul`, `one_add_eq_sq_mul`, sorry-free). At $q_0$, $o \approx 0.10396$, the multiplier is $\approx 0.8205$ against the needed $0.8249$, and $Q$ moves from $0.948344$ to $\approx 0.7781$ MeV, so $m_n$ lies about $-4.5$ ppm from the comparison value. The vertex count $2$ and the replace-the-average step are not derived, and the exponent was chosen after a first null (2 hits within 1 % against an expected $0.41$). The left-handed twin $(1-o)^2$ and the first-order form $1/(1+2o)$ are carried as backups. The row is a labelled comparison and never Derived.
+
+Lean: class `TwoVertexOneSided` in [`OneSidedVertexNormalisation.lean`](../lean/QOU/Nuclear/OneSidedVertexNormalisation.lean). Audit: [`docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md`](../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md).

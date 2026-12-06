@@ -293,6 +293,10 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "class EMInsertionAddsToQ",
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
                          "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
+    "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+                             "class TwoVertexOneSided",
+                             "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
+                             "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -407,6 +411,7 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
     "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
+    "m_n_one_sided_vertex": ["conj:decay-energy-scale", "conj:one-sided-vertex-normalisation"],
     "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
