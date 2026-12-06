@@ -7,6 +7,6 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:edge-share-unknown-mechanism",
   title: "Bulk edge share as a Markov power (unknown mechanism)",
-  lean: { ref: "qou:QOU.Core.BulkShareIsMarkovPowerSqrtTwo" },
+  lean: { ref: "qou:QOU.Nuclear.BulkShareIsMarkovPowerSqrtTwo" },
   tags: ["nuclear-binding", "edge-share"],
 });
