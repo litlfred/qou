@@ -150,9 +150,6 @@
   },
   "computations/probes/a3_swave_spread/swave_spread_probe.py": {
    "*": "deliberate cross-check of numeric quadrature against the exact erfc closed form; an exact version would test nothing; owner card 2026-12-06 'exclude all 16 with reasons'"
-  },
-  "computations/probes/s5_averaging/yb_word_table_probe.py": {
-   "precision": "numerical check at 50 digits of a braid-relation identity and of word traces; the identity (s0 s1 s0 = s1 s0 s1 in the 2-dim Hecke block) is exact and proved symbolically in Parts B/E of the S5 audit; traces are diagnostic values, not inputs to any claim"
   }
  },
  "rust": {

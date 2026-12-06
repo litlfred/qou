@@ -1,8 +1,11 @@
 """Part L probe. mpmath only. 2-dim Hecke block of H3(q): s0=diag(q,-1/q), s1=F s0 F, F=[[a,b],[b,-a]], a=1/[2]_q, b^2=1-a^2.
 Reports, per corpus word: braid-relation residual (YB: s0 s1 s0 - s1 s0 s1), eigenvalue ratio -q^2, trace of the word,
 at proton q0 and at q^2 = zeta5^k (q = x^3)."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
+from qou_substrate.precision import set_compute_dps
 from mpmath import mp, mpf, mpc, matrix, exp, pi, sqrt, nstr, norm, eye, inverse
-mp.dps = 50
+set_compute_dps()
 def rep(q):
     a = 1/(q+1/q); b = sqrt(1-a*a)
     F = matrix([[a,b],[b,-a]]); s0 = matrix([[q,0],[0,-1/q]])
