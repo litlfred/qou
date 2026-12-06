@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.PolylogTermAlgebra
 
@@ -39,8 +38,8 @@ theorem ratCoeff_mul (s : ℕ) {N : ℕ} (hN : 0 < N) (k : ℕ) :
     have hk' : (k : ℚ) ≠ 0 := by exact_mod_cast hk
     simp only [hNk, hk, if_false]
     push_cast
-    rw [mul_pow]
-    field_simp
+    rw [mul_pow, one_div, one_div, mul_inv, ← mul_assoc,
+      mul_inv_cancel₀ (pow_ne_zero _ hN'), one_mul]
 
 /-- Duplication, coefficient form: `2^s (cₙ + (−1)ⁿ cₙ) = 2 · [n even] · c_{n/2}`. -/
 theorem dup_coeff (s n : ℕ) :

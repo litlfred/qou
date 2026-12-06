@@ -194,6 +194,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                "conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); "
                                "flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); "
                                "share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived"),
+    # 2026-12-06 (user tap "Wire conditional"; carrier "Prefactor-stripped log"): the Kashaev hbar-derivative
+    # readout of Vol/hbar^2. A reading, not a derived identity: probes in computations/probes/kashaev_leads_l1_l3.
+    "kashaev_hbar_readout": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean",
+                             "class HbarDerivativeCarrier",
+                             "conditional on HbarDerivativeCarrier (the hbar-derivative of the prefactor-stripped log-mass is Vol/hbar^2; "
+                             "no instance for a physical family); the central difference of log<4_1>_N converges to Vol with O(hbar^2) error; "
+                             "assumes the variable is hbar_q = 1 - 1/q, not log q (factor 0.90); no integer N hits m_mu/m_e (-1.4 % at N = 63, +1.8 % at N = 64); "
+                             "not derived, no number scored; def:mass-identity unchanged"),
     "tetrahedral_3d_simplicial": ("Conditional", "computations/tetrahedral_3d_simplicial_binding.py",
                                   "zero fitted parameters",
                                   "no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, "
@@ -394,6 +402,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term"],
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure"],
+    "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
@@ -486,6 +495,7 @@ NAMES: dict[str, str] = {
     "q_beta_pauli_ladder": "beta-decay Q-values with Pauli ladder",
     "q_beta_pauli_pairing": "beta-decay Q-values with Pauli ladder and pairing",
     "binding_pauli_ladder": "binding with Pauli ladder", "binding_pauli_ladder_edge_share": "binding with Pauli ladder and edge share", "binding_one_cell_edge_share": "binding with one-cell edge share", "tetrahedral_3d_simplicial": "3D tetrahedral production binding",
+    "kashaev_hbar_readout": "Kashaev hbar-derivative readout of the muon relation",
     "alpha_form_b": "fine-structure constant, Form B", "alpha_form_c": "fine-structure constant, Form C",
     "rydberg_form_b": "Rydberg energy, Form B", "rydberg_form_c": "Rydberg energy, Form C",
     "be8_wkb_width": "beryllium-8 width", "q_beta_tritium_15_strand": "tritium beta-decay Q-value",

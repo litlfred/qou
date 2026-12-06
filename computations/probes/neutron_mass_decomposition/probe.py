@@ -8,7 +8,8 @@ ROOT = HERE.parents[2]
 for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 import mpmath as mp
-mp.mp.dps = 40
+from qou_substrate.precision import COMPUTE_DPS
+mp.mp.dps = COMPUTE_DPS
 import derived_masses as dm
 import qbeta.qbeta_e0 as e0
 import qou_substrate.constants as C
@@ -66,7 +67,7 @@ for _ in range(N):
     g = grid(qq); c = g[("canonical", "D+ forward")]
     # random target factor in the same log-range as F_req neighbourhood: hits vs fixed F_req
     nhit += sum(1 for v in g.values() if abs(v / c * mpf(0)+ (v / c) / Fr - 1) < mpf("0.01"))
-res["P2"] = {"n_cells": len(mult), "best": sorted(((float(abs(m / Fr - 1)), k) for k, m in mult.items()))[:4],
+res["P2"] = {"n_cells": len(mult), "best": [(mp.nstr(d, 12), k) for d, k in sorted(((abs(m / Fr - 1), k) for k, m in mult.items()))[:4]],
              "hits_within_1pct": [list(h) for h in hits], "null_hits_per_q": nhit / N,
              "multipliers": {f"{a}|{b}": mp.nstr(m, 6) for (a, b), m in mult.items()}}
 
@@ -103,9 +104,9 @@ p4 = {k: {"mult": mp.nstr(v, 6), "Q_after": mp.nstr(v * Qs, 6), "vs_target_pct":
           "hit": abs(v * Qs / Qt - 1) < mpf("0.01")} for k, v in net.items()}
 # null: fraction of random log-uniform multipliers in [0.3,3] that land in the 1% window
 span = mp.log(3) - mp.log(mpf("0.3"))
-null_per_cand = float(2 * mpf("0.01") / span)
+null_per_cand = 2 * mpf("0.01") / span
 res["P4"] = {"gamma": mp.nstr(gam, 10), "candidates": p4, "n": len(net),
-             "hits": [k for k, v in p4.items() if v["hit"]], "null_hits_expected": len(net) * null_per_cand}
+             "hits": [k for k, v in p4.items() if v["hit"]], "null_hits_expected": mp.nstr(len(net) * null_per_cand, 12)}
 
 # P5 -------------------------------------------------------------------
 f = lambda x: dm.q_beta_scored_mev(x, me) - Qt

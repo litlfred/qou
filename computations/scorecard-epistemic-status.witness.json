@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T12:16:55.532355+00:00",
-  "commitSha": "01fb5ffb280a4500de94e6ce6dc115561eeaadd9",
+  "computedAt": "2026-12-06T12:25:51.704392+00:00",
+  "commitSha": "549d3523220777ceba47e288dff016e83d5537b4",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "8b94f29541a2",
-  "scriptCommitSha": "82e05f97523bb6285491f78bc4e0367d8d53900e",
+  "scriptHash": "8de61ab050e9",
+  "scriptCommitSha": "549d3523220777ceba47e288dff016e83d5537b4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -558,6 +558,23 @@
             "title": "Linear spectral measure of the production pair weight"
           }
         ]
+      },
+      "kashaev_hbar_readout": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean",
+        "basis_excerpt": "class HbarDerivativeCarrier",
+        "gloss": "conditional on HbarDerivativeCarrier (the hbar-derivative of the prefactor-stripped log-mass is Vol/hbar^2; no instance for a physical family); the central difference of log<4_1>_N converges to Vol with O(hbar^2) error; assumes the variable is hbar_q = 1 - 1/q, not log q (factor 0.90); no integer N hits m_mu/m_e (-1.4 % at N = 63, +1.8 % at N = 64); not derived, no number scored; def:mass-identity unchanged",
+        "conjectures": [
+          {
+            "label": "conj:hbar-derivative-reading",
+            "md": "folio/quantum-observable-universe/observations/hbar-derivative-reading.md",
+            "lean_ref": "qou:QOU.Transcendental.MassTheory.HbarCarrier.HbarDerivativeCarrier",
+            "title": "The hbar-derivative of the stripped log-mass reads as Vol over hbar squared"
+          }
+        ],
+        "name": "Kashaev hbar-derivative readout of the muon relation"
       },
       "tetrahedral_3d_simplicial": {
         "status": "Conditional",
@@ -1383,7 +1400,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 38,
+      "Conditional": 39,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []
