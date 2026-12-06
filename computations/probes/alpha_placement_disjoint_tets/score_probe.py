@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Score placement rules P0, G1, G2 on alpha multiples, 4He and the AME table (S0 production share 1/2 and LE).
 Scope (a); nothing wired. mpmath, set_compute_dps, corpus coulomb_energy_mev, proton pin. Usage: score_probe.py RULE [AMAX]"""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys, time
 from pathlib import Path
 import mpmath as mp
@@ -71,5 +72,5 @@ for base in ("S0", "LE"):
     es = sorted(errs)
     out["table"][base] = {"n": len(errs), "mean_abs_rel_pct": f(100 * mp.fsum(errs) / len(errs)), "median_abs_rel_pct": f(100 * es[len(es) // 2]),
                           "mean_abs_rel_pct_A_ge_16": f(100 * mp.fsum(e for e, k in zip(errs, keys) if sum(k) >= 16) / max(1, sum(1 for k in keys if sum(k) >= 16)))}
-json.dump(out, open(HERE / f"score_{rule}_A{min(AMAX, 999)}.json", "w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open(HERE / f"score_{rule}_A{min(AMAX, 999)}.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
