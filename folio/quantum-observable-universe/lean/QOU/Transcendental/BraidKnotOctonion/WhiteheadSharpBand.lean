@@ -16,7 +16,7 @@
 
       [k+M choose M]_q = [M choose k]_q,       S_{M,k+1}/S_{M,k} = ([M−k]/[k+1])²
 
-  (`whiteheadTerm_succ_mul`, `whiteheadTerm_reflect`).  Consequences:
+  (`QOU.Core.WhiteheadBand.prod_Icc_succ_shift`, `prod_Icc_reflect`, `sym_split`, in `QOU/Core/WhiteheadBandAlgebra.lean`).  Consequences:
 
   * the sum is EXACTLY symmetric, `S_{M,k} = S_{M,M−k}`: the peak sits at `M/2`
     and the odd (cubic) Laplace term vanishes identically;
@@ -51,6 +51,7 @@
   Archimedean (ℝ).  Lives under `QOU/Transcendental/`.
 -/
 import QOU.Core.SharpBandPeaks
+import QOU.Core.WhiteheadBandAlgebra
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
@@ -122,44 +123,6 @@ private theorem sin_reflect {M j : ℕ} (hj : j ≤ 2 * M + 1) :
     field_simp
   rw [this, Real.sin_pi_sub]
 
-/-- **Exact ratio (the quantum binomial recurrence).**  For `k < M`,
-`S_{M,k+1} · (2 sin((k+1)h))² = S_{M,k} · (2 sin((k+M+1)h))²`. -/
-theorem whiteheadNum_succ_mul {N M k : ℕ} :
-    whiteheadNum N M (k + 1) * (2 * Real.sin (((k + 1 : ℕ) : ℝ) * (π / N))) ^ 2
-      = whiteheadNum N M k * (2 * Real.sin (((k + M + 1 : ℕ) : ℝ) * (π / N))) ^ 2 := by
-  unfold whiteheadNum
-  set f : ℕ → ℝ := fun j => (2 * Real.sin ((j : ℝ) * (π / N))) ^ 2 with hf
-  have htop : ∏ j ∈ Finset.Icc (k + 1) (k + M + 1), f j
-      = (∏ j ∈ Finset.Icc (k + 1) (k + M), f j) * f (k + M + 1) :=
-    Finset.prod_Icc_succ_top (by omega) f
-  have hbot : ∏ j ∈ Finset.Icc (k + 1) (k + M + 1), f j
-      = f (k + 1) * ∏ j ∈ Finset.Icc (k + 1 + 1) (k + 1 + M), f j := by
-    rw [Finset.Icc_eq_cons_Ioc (by omega), Finset.prod_cons, ← Finset.Icc_succ_left_eq_Ioc, Nat.succ_eq_succ,
-      show (k + 1).succ = k + 1 + 1 from rfl, show k + M + 1 = k + 1 + M by omega]
-  have e1 : ∀ j : ℕ, f j = (2 * Real.sin ((j : ℝ) * (π / N))) ^ 2 := fun j => rfl
-  calc (∏ j ∈ Finset.Icc (k + 1 + 1) (k + 1 + M), f j) * f (k + 1)
-      = ∏ j ∈ Finset.Icc (k + 1) (k + M + 1), f j := by rw [hbot]; ring
-    _ = (∏ j ∈ Finset.Icc (k + 1) (k + M), f j) * f (k + M + 1) := htop
-
-/-- **Exact symmetry `S_{M,k} = S_{M,M−k}`** (`N = 2M+1`): the reflection
-`j ↦ N − j` maps the window `(k, k+M]` onto `(M−k, 2M−k]`, and
-`sin(π − x) = sin x`.  In `U_q(su₂)` terms `[k+M choose M]_q = [M choose k]_q`. -/
-theorem whiteheadTerm_reflect {M k : ℕ} (hk : k ≤ M) :
-    whiteheadTerm (2 * M + 1) M (M - k) = whiteheadTerm (2 * M + 1) M k := by
-  unfold whiteheadTerm
-  congr 1
-  unfold whiteheadNum
-  refine Finset.prod_nbij' (fun j => (2 * M + 1) - j) (fun j => (2 * M + 1) - j)
-    ?_ ?_ ?_ ?_ ?_
-  · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj ⊢; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
-  · intro j hj; simp only [Finset.mem_Icc] at hj; dsimp only; omega
-  · intro j hj
-    simp only [Finset.mem_Icc] at hj
-    dsimp only
-    rw [sin_reflect (by omega)]
-
 /-! ## Part 3 — strong log-concavity with explicit constants -/
 
 /-- The log-ratio function `ψ(s) = log sin(σ − s) − log sin(σ + s)`. -/
@@ -192,14 +155,6 @@ private theorem hasDerivAt_psiLR {σ s : ℝ} (h1 : 0 < σ - s) (h2 : σ + s < �
   field_simp
   ring
 
-/-- `sin(σ−s)·sin(σ+s) = sin²σ − sin²s`. -/
-private theorem sin_sub_mul_sin_add (σ s : ℝ) :
-    Real.sin (σ - s) * Real.sin (σ + s) = Real.sin σ ^ 2 - Real.sin s ^ 2 := by
-  rw [Real.sin_sub, Real.sin_add]
-  have h1 := Real.sin_sq_add_cos_sq σ
-  have h2 := Real.sin_sq_add_cos_sq s
-  nlinarith [h1, h2]
-
 /-- **Global strong log-concavity.**  For `0 < σ ≤ π/2` and `0 ≤ t < σ`,
 `log sin(σ−t) − log sin(σ+t) ≤ −(sin 2σ / sin²σ)·t`. -/
 theorem psi_le_neg_curv_mul {σ t : ℝ} (hσ : 0 < σ) (hσ2 : σ ≤ π / 2) (ht : 0 ≤ t)
@@ -227,7 +182,11 @@ theorem psi_le_neg_curv_mul {σ t : ℝ} (hσ : 0 < σ) (hσ2 : σ ≤ π / 2) (
   have hq : 0 < Real.sin (σ + c) :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith [hc.1]) (by linarith [hc.2])
   have hpq : Real.sin (σ - c) * Real.sin (σ + c) ≤ Real.sin σ ^ 2 := by
-    rw [sin_sub_mul_sin_add]; nlinarith [sq_nonneg (Real.sin c)]
+    rw [show Real.sin (σ - c) * Real.sin (σ + c) = Real.sin σ ^ 2 - Real.sin c ^ 2 by
+      rw [Real.sin_sub, Real.sin_add]
+      exact QOU.Core.WhiteheadBand.sin_sub_mul_sin_add_of_sq_add_sq _ _ _ _
+        (Real.sin_sq_add_cos_sq σ) (Real.sin_sq_add_cos_sq c)]
+    nlinarith [sq_nonneg (Real.sin c)]
   have hfrac : Real.sin (2 * σ) / Real.sin σ ^ 2
       ≤ Real.sin (2 * σ) / (Real.sin (σ - c) * Real.sin (σ + c)) :=
     div_le_div_of_nonneg_left hs2 (by positivity) hpq
@@ -275,7 +234,11 @@ theorem neg_two_mul_div_le_psi {σ t τ : ℝ} (hσ : π / 4 ≤ σ) (hσ2 : σ 
       Real.sin_nonneg_of_nonneg_of_le_pi hc.1.le (by linarith [hc.2])
     nlinarith [hc.2]
   have hpq : 1 / 2 - τ ^ 2 ≤ Real.sin (σ - c) * Real.sin (σ + c) := by
-    rw [sin_sub_mul_sin_add]; linarith
+    rw [show Real.sin (σ - c) * Real.sin (σ + c) = Real.sin σ ^ 2 - Real.sin c ^ 2 by
+      rw [Real.sin_sub, Real.sin_add]
+      exact QOU.Core.WhiteheadBand.sin_sub_mul_sin_add_of_sq_add_sq _ _ _ _
+        (Real.sin_sq_add_cos_sq σ) (Real.sin_sq_add_cos_sq c)]
+    linarith
   have hpq0 : 0 < 1 / 2 - τ ^ 2 := by linarith
   have hs2 : Real.sin (2 * σ) ≤ 1 := Real.sin_le_one _
   have hs20 : 0 ≤ Real.sin (2 * σ) :=
@@ -309,15 +272,9 @@ noncomputable def whOffset (M k : ℕ) : ℝ :=
 /-- The global curvature constant `κ_N = sin 2σ / sin²σ`. -/
 noncomputable def whCurv (M : ℕ) : ℝ := Real.sin (2 * whSigma M) / Real.sin (whSigma M) ^ 2
 
-theorem whSigma_eq (M : ℕ) : whSigma M = π / 4 + π / ((2 * M + 1 : ℕ) : ℝ) / 4 := by
-  unfold whSigma
-  have hN : (0:ℝ) < ((2 * M + 1 : ℕ) : ℝ) := by positivity
-  push_cast at hN ⊢
-  field_simp
-  ring
-
 theorem whSigma_bounds (M : ℕ) : π / 4 ≤ whSigma M ∧ whSigma M ≤ π / 2 := by
-  rw [whSigma_eq]
+  unfold whSigma
+  rw [QOU.Core.WhiteheadBand.half_sum_shift]
   have hpi := Real.pi_pos
   have hN : (1:ℝ) ≤ ((2 * M + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ 2 * M + 1)
   have h : π / ((2 * M + 1 : ℕ) : ℝ) ≤ π := div_le_self hpi.le hN
@@ -338,7 +295,10 @@ theorem log_whiteheadTerm_succ_sub {M k : ℕ} (hk : k < M) :
   have hden := whiteheadDen_pos (N := N) (M := M) (by omega)
   have hsA := sin_grid_pos (N := N) (j := k + 1) (by omega) (by omega)
   have hsB := sin_grid_pos (N := N) (j := k + M + 1) (by omega) (by omega)
-  have hrat := whiteheadNum_succ_mul (N := N) (M := M) (k := k)
+  have hrat : whiteheadNum N M (k + 1) * (2 * Real.sin (((k + 1 : ℕ) : ℝ) * (π / N))) ^ 2
+      = whiteheadNum N M k * (2 * Real.sin (((k + M + 1 : ℕ) : ℝ) * (π / N))) ^ 2 := by
+    unfold whiteheadNum
+    exact QOU.Core.WhiteheadBand.prod_Icc_succ_shift (fun j : ℕ => (2 * Real.sin ((j : ℝ) * (π / N))) ^ 2) M k
   have hlog := congrArg Real.log hrat
   rw [Real.log_mul hnum1.ne' (by positivity), Real.log_mul hnum0.ne' (by positivity),
     Real.log_pow, Real.log_pow, Real.log_mul two_ne_zero hsA.ne',
@@ -364,11 +324,6 @@ theorem log_whiteheadTerm_succ_sub {M k : ℕ} (hk : k < M) :
   push_cast at hlog
   linarith [hlog]
 
-theorem whOffset_peak_add (M j : ℕ) :
-    whOffset M (whPeak M + j) = ((2 * (j : ℝ)) + (2 * (whPeak M : ℝ) + 1 - M))
-      * (π / ((2 * M + 1 : ℕ) : ℝ)) / 2 := by
-  unfold whOffset; push_cast; ring
-
 /-- **Gaussian majorant on the right of the peak** (global, every `m`):
 `log S_{k₀+m} ≤ log S_{k₀} − κ_N h·m(m−1)`. -/
 theorem log_whiteheadTerm_peak_add_le {M m : ℕ} (hm : whPeak M + m ≤ M) :
@@ -386,7 +341,7 @@ theorem log_whiteheadTerm_peak_add_le {M m : ℕ} (hm : whPeak M + m ≤ M) :
     have hh : 0 < π / ((2 * M + 1 : ℕ) : ℝ) := by positivity
     obtain ⟨hp0, hp1⟩ := peak_parity M
     have ht0 : (m : ℝ) * (π / ((2 * M + 1 : ℕ) : ℝ)) ≤ whOffset M (whPeak M + m) := by
-      rw [whOffset_peak_add]; nlinarith
+      unfold whOffset; rw [QOU.Core.WhiteheadBand.offset_peak_add]; nlinarith
     have ht0' : 0 ≤ whOffset M (whPeak M + m) := le_trans (by positivity) ht0
     have htσ : whOffset M (whPeak M + m) < whSigma M := by
       unfold whOffset whSigma
@@ -428,9 +383,9 @@ theorem le_log_whiteheadTerm_peak_add {M m W : ℕ} (hm : m ≤ W) (hW : whPeak 
     have hh : 0 < h := by positivity
     obtain ⟨hp0, hp1⟩ := peak_parity M
     have ht0 : 0 ≤ whOffset M (whPeak M + m) := by
-      rw [whOffset_peak_add]; positivity
+      unfold whOffset; rw [QOU.Core.WhiteheadBand.offset_peak_add]; positivity
     have ht1 : whOffset M (whPeak M + m) ≤ (2 * (m : ℝ) + 1) * h / 2 := by
-      rw [whOffset_peak_add]; nlinarith
+      unfold whOffset; rw [QOU.Core.WhiteheadBand.offset_peak_add]; nlinarith
     have hmW : (m : ℝ) + 1 ≤ W := by exact_mod_cast hm
     have htτ : whOffset M (whPeak M + m) ≤ (W : ℝ) * h := by nlinarith
     have htσ : whOffset M (whPeak M + m) < whSigma M := by
@@ -487,57 +442,23 @@ theorem whiteheadTerm_peak_add_le {M m : ℕ} (hm : whPeak M + m ≤ M) :
 noncomputable def whRight (M : ℕ) : ℝ :=
   ∑ m ∈ Finset.range (M + 1 - whPeak M), whiteheadTerm (2 * M + 1) M (whPeak M + m)
 
-/-- **The symmetric split.**  `P_M = 2A − E` with `0 ≤ E ≤ 2 S_{k₀}`. -/
-theorem whiteheadKashaev_eq_two_right_sub (M : ℕ) :
-    ∃ E : ℝ, 0 ≤ E ∧ E ≤ 2 * whiteheadTerm (2 * M + 1) M (whPeak M)
-      ∧ whiteheadKashaev (2 * M + 1) M = 2 * whRight M - E := by
-  set k₀ := whPeak M with hk₀
-  set S := whiteheadTerm (2 * M + 1) M with hS
-  have hk₀M : 2 * k₀ ≤ M := by rw [hk₀]; unfold whPeak; omega
-  have hk₀M' : M ≤ 2 * k₀ + 1 := by rw [hk₀]; unfold whPeak; omega
-  set e := M + 1 - 2 * k₀ with he
-  -- P = Σ_{k<k₀} S_k + A
-  have hP : whiteheadKashaev (2 * M + 1) M
-      = ∑ x ∈ Finset.range k₀, S x + whRight M := by
-    unfold whiteheadKashaev whRight
-    rw [← hk₀, show M + 1 = k₀ + (M + 1 - k₀) by omega, Finset.sum_range_add]
-    congr 1
-    refine Finset.sum_congr (by congr 1; omega) fun x _ => rfl
-  -- left half by reflection
-  have hB : ∑ x ∈ Finset.range k₀, S x
-      = ∑ x ∈ Finset.range k₀, S (k₀ + e + x) := by
-    rw [← Finset.sum_range_reflect]
-    refine Finset.sum_congr rfl fun x hx => ?_
-    have hx' := Finset.mem_range.mp hx
-    rw [hS, ← whiteheadTerm_reflect (M := M) (k := k₀ - 1 - x) (by omega)]
-    congr 1
-    omega
-  -- A = E + B
-  have hA : whRight M = ∑ m ∈ Finset.range e, S (k₀ + m)
-      + ∑ x ∈ Finset.range k₀, S (k₀ + e + x) := by
-    unfold whRight
-    rw [← hk₀, show M + 1 - k₀ = e + k₀ by omega, Finset.sum_range_add]
-    congr 1
-    refine Finset.sum_congr rfl fun x _ => by congr 1; omega
-  refine ⟨∑ m ∈ Finset.range e, S (k₀ + m), ?_, ?_, ?_⟩
-  · exact Finset.sum_nonneg fun m hm =>
-      (whiteheadTerm_pos (by have := Finset.mem_range.mp hm; omega)).le
-  · have hle : ∀ m ∈ Finset.range e, S (k₀ + m) ≤ S k₀ := fun m hm => by
-      have := Finset.mem_range.mp hm
-      exact whiteheadTerm_peak_add_le (by omega)
-    have h1 := Finset.sum_le_sum hle
-    rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at h1
-    have he2 : (e : ℝ) ≤ 2 := by exact_mod_cast (by omega : e ≤ 2)
-    have hS0 : 0 < S k₀ := whiteheadTerm_pos (by omega)
-    nlinarith
-  · rw [hP, hB, hA]; ring
-
 /-- **Upper band.**  `P_M ≤ S_{k₀}·(4 + √(π/(κ_N h)))`. -/
 theorem whiteheadKashaev_le_peak_mul {M : ℕ} (hM1 : 1 ≤ M) :
     whiteheadKashaev (2 * M + 1) M
       ≤ whiteheadTerm (2 * M + 1) M (whPeak M)
         * (4 + Real.sqrt (π / (whCurv M * (π / ((2 * M + 1 : ℕ) : ℝ))))) := by
-  obtain ⟨E, hE0, _, hP⟩ := whiteheadKashaev_eq_two_right_sub M
+  obtain ⟨E, hE0, hE2raw, hPraw⟩ := QOU.Core.WhiteheadBand.sym_split (whiteheadTerm (2 * M + 1) M) M
+    (fun k hk => by
+      unfold whiteheadTerm whiteheadNum
+      congr 1
+      exact QOU.Core.WhiteheadBand.prod_Icc_reflect
+        (fun j : ℕ => (2 * Real.sin ((j : ℝ) * (π / ((2 * M + 1 : ℕ) : ℝ)))) ^ 2) hk
+        (fun j hj => by dsimp only; rw [sin_reflect hj]))
+    (fun k hk => whiteheadTerm_pos (N := 2 * M + 1) (M := M) (k := k) (by omega))
+    (fun m hm => whiteheadTerm_peak_add_le (M := M) (m := m) hm)
+  have hE2 : E ≤ 2 * whiteheadTerm (2 * M + 1) M (whPeak M) := hE2raw
+  have hP : whiteheadKashaev (2 * M + 1) M = 2 * whRight M - E := by
+    unfold whiteheadKashaev whRight whPeak; exact hPraw
   set S0 := whiteheadTerm (2 * M + 1) M (whPeak M) with hS0
   set h := π / ((2 * M + 1 : ℕ) : ℝ) with hh
   have hpi := Real.pi_pos
@@ -549,7 +470,7 @@ theorem whiteheadKashaev_le_peak_mul {M : ℕ} (hM1 : 1 ≤ M) :
     · apply Real.sin_pos_of_pos_of_lt_pi (by linarith)
       have hN3 : (3:ℝ) ≤ ((2 * M + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 3 ≤ 2 * M + 1)
       have : π / ((2 * M + 1 : ℕ) : ℝ) ≤ π / 3 := div_le_div_of_nonneg_left hpi.le (by norm_num) hN3
-      rw [whSigma_eq]; linarith
+      unfold whSigma; rw [QOU.Core.WhiteheadBand.half_sum_shift]; linarith
     · have : 0 < Real.sin (whSigma M) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
       positivity
   set a := whCurv M * h with ha
@@ -612,7 +533,18 @@ theorem peak_mul_le_whiteheadKashaev {M W : ℕ} (hW : whPeak M + W ≤ M)
     whiteheadTerm (2 * M + 1) M (whPeak M)
         * (Real.sqrt (π / whLowRate M W) - 2 * whTail M W - 2)
       ≤ whiteheadKashaev (2 * M + 1) M := by
-  obtain ⟨E, _, hE2, hP⟩ := whiteheadKashaev_eq_two_right_sub M
+  obtain ⟨E, hE0, hE2raw, hPraw⟩ := QOU.Core.WhiteheadBand.sym_split (whiteheadTerm (2 * M + 1) M) M
+    (fun k hk => by
+      unfold whiteheadTerm whiteheadNum
+      congr 1
+      exact QOU.Core.WhiteheadBand.prod_Icc_reflect
+        (fun j : ℕ => (2 * Real.sin ((j : ℝ) * (π / ((2 * M + 1 : ℕ) : ℝ)))) ^ 2) hk
+        (fun j hj => by dsimp only; rw [sin_reflect hj]))
+    (fun k hk => whiteheadTerm_pos (N := 2 * M + 1) (M := M) (k := k) (by omega))
+    (fun m hm => whiteheadTerm_peak_add_le (M := M) (m := m) hm)
+  have hE2 : E ≤ 2 * whiteheadTerm (2 * M + 1) M (whPeak M) := hE2raw
+  have hP : whiteheadKashaev (2 * M + 1) M = 2 * whRight M - E := by
+    unfold whiteheadKashaev whRight whPeak; exact hPraw
   set S0 := whiteheadTerm (2 * M + 1) M (whPeak M) with hS0
   have hpi := Real.pi_pos
   have hh0 : 0 < π / ((2 * M + 1 : ℕ) : ℝ) := by positivity
