@@ -1,23 +1,23 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-21T02:50:45.089166+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-06T04:45:52.814587+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "qbeta_c3_3rung_at_least_one_passes_10_ppm",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "source": "8 ℏ_q^3-scale 3rd-rung candidates for Q_β c_3. PASS established: T7 = ℏ_q^3 / [2]_q closes c_3 to 2.65 ppm via the universal [3]_q / 25 Habiro structure (paralleling m_μ V9)."
     }
   ],
-  "allPassed": true,
-  "durationMs": 4,
+  "allPassed": false,
+  "durationMs": 35,
   "computation": "qbeta-c3-three-rung-probe",
   "scriptFile": "qbeta_c3_three_rung_probe.py",
-  "scriptHash": "522e139c2479",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "931346186839",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -42,12 +39,12 @@
     "reproduce": "python3 -u computations/qbeta_c3_three_rung_probe.py"
   },
   "data": {
-    "residual_factor_mpf_str": "1.00047529877842475988303021024",
-    "residual_delta_mpf_str": "0.000475298778424759883030210240995",
-    "target_c_3": "-2.06934257711516783787971951725",
+    "residual_factor_mpf_str": "0.851135824417947501424867017126",
+    "residual_delta_mpf_str": "-0.148864175582052498575132982874",
+    "target_c_3": "-1.76045485833244113729941248538",
     "q_substrate": "1.10997858275138080759166909561",
-    "q9_baseline_err_ppm": 475.0729768192151,
-    "residual_delta_needed": 0.0004752987784247599,
+    "q9_baseline_err_ppm": 174900.61082066878,
+    "residual_delta_needed": -0.1488641755820525,
     "candidates_tested": [
       "T1. ℏ_q^3 / 2",
       "T2. ℏ_q^3 × q / 2",
@@ -61,60 +58,60 @@
     "per_candidate_results": {
       "q9_baseline": {
         "pred": "-2.06835948837699898892262991613",
-        "err_ppm": 475.0729768192151
+        "err_ppm": 174900.61082066878
       },
       "T1. ℏ_q^3 / 2": {
         "delta_3": "0.000486351840308011936411518943434",
         "pred": "-2.06935344865256769059876239437",
-        "err_ppm": 5.2536189609593436,
-        "passed": true
+        "err_ppm": 175465.21505966084,
+        "passed": false
       },
       "T2. ℏ_q^3 × q / 2": {
         "delta_3": "0.000539840126423612970961460456149",
         "pred": "-2.06946276299498590832725531659",
-        "err_ppm": 58.0792572226583,
+        "err_ppm": 175527.3094336806,
         "passed": false
       },
       "T3. ℏ_q^3 × [2]_q / 4": {
         "delta_3": "0.000489001695896311954713986428304",
         "pred": "-2.06935886417888521394470317037",
-        "err_ppm": 7.870646406010531,
-        "passed": true
+        "err_ppm": 175468.29126822815,
+        "passed": false
       },
       "T4. ℏ_q^3 × b / 2": {
         "delta_3": "0.000421951107590459364078817402194",
         "pred": "-2.06922183247527878488981398437",
-        "err_ppm": 58.34927538067711,
+        "err_ppm": 175390.45246255933,
         "passed": false
       },
       "T5. ℏ_q^2 × hbar_q × [3]_q / 25  (parallel structure)": {
         "delta_3": "0.000118424969270137089003519774688",
         "pred": "-2.06860151422194164122066806443",
-        "err_ppm": 358.11513348326247,
+        "err_ppm": 175038.08997487547,
         "passed": false
       },
       "T6. ℏ_q^2 × hbar_q × q / 20": {
         "delta_3": "0.0000539840126423612970961460456149",
         "pred": "-2.06846981583879768086309245617",
-        "err_ppm": 421.75775341502776,
+        "err_ppm": 174963.28068196995,
         "passed": false
       },
       "T7. ℏ_q^3 / [2]_q": {
         "delta_3": "0.000483716344045452035228220508181",
         "pred": "-2.06934806247249333267102942082",
-        "err_ppm": 2.650772948934258,
-        "passed": true
+        "err_ppm": 175462.1555207872,
+        "passed": false
       },
       "T8. ℏ_q^3 × (q + q⁻¹) / 4": {
         "delta_3": "0.000489001695896311954713986428304",
         "pred": "-2.06935886417888521394470317037",
-        "err_ppm": 7.870646406010531,
-        "passed": true
+        "err_ppm": 175468.29126822815,
+        "passed": false
       }
     },
-    "best_candidate_name": "T7. ℏ_q^3 / [2]_q",
-    "best_candidate_err_ppm": 2.650772948934258,
-    "any_candidate_passes_10_ppm": true
+    "best_candidate_name": "Q9 baseline (no δ_3)",
+    "best_candidate_err_ppm": 174900.61082066878,
+    "any_candidate_passes_10_ppm": false
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
