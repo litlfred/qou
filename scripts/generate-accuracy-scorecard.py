@@ -90,6 +90,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json", "§3.2c (contact-budget row, conditional)"),
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
+    ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
@@ -868,6 +869,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
     )
 
+    um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]
+    um, um_l1, um_lt = um_w["U_sqrt2"]["all"], um_w["L1"]["all"], um_w["U_sqrt2"]["light A<=20"]
+    binding_3d_band_rows.append(
+        f"| Unknown-mechanism bulk share: bond share the Markov parameter on edges in at most one tetrahedron and the Markov parameter to the power $\\sqrt{{2}}$ on the others (equal to $1/2$ to `0.032%`), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row, which gives `{_fmt_fixed(_m(um_l1['mean_abs_pct']), 2)}%`) | `{int(um['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(um['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(um['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(um_lt['mean_abs_pct']), 1)}%`; the change from the one-cell row is arithmetic, not evidence) | "
+        f"`{_fmt_ppq(_m(um['mean_abs_pct']) / HUNDRED)}` | {_st('binding_edge_share_unknown_mechanism')} |"
+    )
+
     binding_3d_bench_rows: list[str] = []
     t3d_bench_by_zn: dict[tuple[int, int], dict[str, Any]] = {}
     for br in t3d_bench:
@@ -1406,6 +1416,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`)"),
         ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
         ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
+        ("1/(1+o\\oplus o)", 1 / (1 + 2 * _o / (1 + _o ** 2)), "backup: composed-rapidity reading, differs from the product reading by exactly $1+o^2$ (Lean `sq_one_add_eq_compose`, class `ComposedRapidityVertex`)"),
+        ("1/((1+qo)(1+o/q))", 1 / ((1 + ((1 + _o) / (1 - _o)) ** _m("0.5") * _o) * (1 + _o / ((1 + _o) / (1 - _o)) ** _m("0.5"))), "backup: quantum Hilbert-series reading $1/(1+[2]_q o+o^2)$ from the $U_q(\\mathfrak{su}_2)$ Hilbert series $\\sum[n+1]_q t^n$ at $t=-o$ (Lean `hilbert_factor`, class `QuantumHilbertVertex`); counted in the selection null set, F_req was seen before it was written"),
     ):
         _q_v = _q_sc * _vmult
         _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
@@ -1418,7 +1430,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Neutron $m_n$, labelled comparison with one-sided weak vertex ${_vlabel}$ | $m_p + m_e + Q\\cdot{_vlabel}$, $o = \\tanh\\ln q = {_fmt_fixed(_o, 6)}$ | "
             f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
             f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
-            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `TwoVertexOneSided` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
+            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `{'ComposedRapidityVertex' if 'oplus' in _vlabel else ('QuantumHilbertVertex' if '(1+qo)' in _vlabel else 'TwoVertexOneSided')}` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
             f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
             f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
         )
