@@ -50,3 +50,17 @@ Jones 1987 (Hecke algebra representations, TL), Kauffman, Kassel (TL and Rep U_q
 | 8 | Minimality: N = 1 is excluded by chirality, so N = 2 is the smallest chiral object | parsimony only, not a derivation | none |
 
 Recommended order: 3, 1, 2, 5, then the uploads (6, 7). Vector 3 is cheapest and decides whether U6/U7 can be derived at all.
+
+## Round 2 (owner: "Fix the issues that you found and work on the open unknowns")
+**Fixed.** The classical count `rank(Lambda^2 V) = C(rank V, 2)` is now stated with its hypothesis in three blocks: `volume-from-rigidity.md`, `volume-from-rigidity-proof.md`, `su2-emergence.md` (the fibre braiding deforms the flip flatly; otherwise only the categorical dimension `q + 1/q` is fixed and fibres of every dimension n >= 2 occur). Derived from the corpus artifact `FibreFunctorDimensionNotCategorical.lean` plus T12 and T15 below, so it falls under the corpus-derived exemption; no number, no Lean statement and no theorem conclusion beyond that qualification changes.
+
+**T15 (new).** A symplectic-type fibre, `E = E2(q) + E2(i)`, n = 4: snake error 0, braid error 4e-51, Hecke error 8e-51, `delta = -(q + 1/q)`, antisymmetric channel rank 1, `tr sigma = 15.75` (flip would give 4). So the `volume-from-rigidity` remark that symplectic self-dual simple objects exist in every even rank is realised inside the same TL category with `Lambda^2 V = 1` throughout; parity of n does not decide it.
+
+**U6, U7 (self-duality, two channels): reduced, not closed.**
+- Axioms 1 to 4 are statements in the category (Hom spaces of the Hopf-Haar object); every fibre functor of the TL category gives the same Hom spaces. So they cannot distinguish the n = 2, 3, 4 fibres above, and cannot be what fixes n. They could still decide self-duality of V versus the non-self-dual W, but see the next point.
+- Axiom 3 read literally (`Hom(1, Ad(A)) = 0` on the reduced adjoint) looks unsatisfiable for any nontrivial coend, because the characters `chi_V - dim V` are conjugation invariants in `ker(epsilon)`. I did not settle which reading the block intends (an adjoint of the Lie-algebra type would differ), so this is **not** a finding that the axiom is wrong. It means axiom 3 cannot be used as a self-duality selector until its reading is fixed. Question for the owner thread that wrote it.
+- U7 is the same content as convention D (rank 2 equals `y_(1^3) = 0`), so it is derived exactly when D7 is.
+
+**U8 (flatness): reduced to one statement, Lean not yet written.** Statement: a family `sigma(q)` of Hecke braidings on `R^n x R^n` with `sigma(1) = flip` has antisymmetric rank `n(n-1)/2` for all q (trace is continuous and the rank is an integer). Needs the Lean olean cache, which this container does not have (no `lean`, no cache); listed for a container that restores it.
+
+**Still open:** why V is self-dual rather than W-like; why V x V has only two channels; the reading of axiom 3; Lean for U8 and for the T10 braid identity; scoring `z_3` against `z_D` (neutron thread's element).

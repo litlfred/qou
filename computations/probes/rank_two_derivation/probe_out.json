@@ -53,6 +53,16 @@
    "hecke_err": "1.3051e-50",
    "antisym_channel_rank": 1,
    "tr_sigma": "7.9789103780553"
+  },
+  {
+   "n": 4,
+   "delta": "-2.0108968667071222983",
+   "target -(q+1/q)": "-2.0108968667071222983",
+   "snake_err": "0.0",
+   "braid_err": "3.8835e-51",
+   "hecke_err": "8.0147e-51",
+   "antisym_channel_rank": 1,
+   "tr_sigma": "15.748760457315"
   }
  ],
  "T13": {
