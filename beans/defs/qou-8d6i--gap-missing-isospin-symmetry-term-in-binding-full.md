@@ -151,3 +151,6 @@ FoldLevelLadder.lean proves the structural pieces sorry-free over generic rings:
 
 ## 3h. Spacing vs radius law (handed to the sibling thread)
 See section file Milestone 15 and computations/probes/spacing_vs_radius_law/. Radius row sits mid-null; fixed omega at matched scale is worse; freeing the scale makes shape irrelevant (47.5 vs 48.0 % median Q) and the 0.5-0.7x scale carries the gain. omega=E0[3]_q is better (53 %) but a selection hazard. Nothing wired.
+
+## 3i. Strategy file Steps 1-3, term table, Lean identities
+See section file Milestone 16 and docs/audits/2026-12-06-binding-term-origins.md. D0: one-sided missing c2A 56.6/63.7/70.6/69.6 (vs 25.8/56.2/71.2/69.6): cusp leakage explains the low light bands. Coordination ladder column Conditional, decoy-matched, not evidence for the reading. Lean: SymmetryContentIdentities.lean.
