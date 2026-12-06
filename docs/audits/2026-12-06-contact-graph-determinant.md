@@ -20,7 +20,7 @@ D1 braid trace: x1 = ln|tau(W_e)| / (n_e ln z_D) for the edge word (one conjugat
 | 7 | 0.714 | 0.189 | 0.034 to 0.323 | -0.569 |
 | 8 | 0.778 | 0.208 | 0.165 to 0.280 | -0.617 |
 
-Mean |error| % on the 15 table nuclei with A = 3..8 (A = 4 has no row in the 2542-nucleus table; A = 2 is out of range of the graphs): n_t/n_e **13.88**, D1 **23.85** (A = 6, 7, 8 over-bind by 21, 25, 35 %), D2 **57.32**.
+Mean |error| % on the 15 table nuclei with A = 3..8 (A = 4 (4He) has no row in the cached 2542-nucleus table, so the key light nucleus is not scored here; A = 2 is out of range of the graphs): n_t/n_e **13.88**, D1 **23.85** (A = 6, 7, 8 over-bind by 21, 25, 35 %), D2 **57.32**.
 
 Predictions: P1 (D1 order dependent, spread over 20 % of its value) held: spread 55 to 183 %, and x1 changes sign at A = 4 and 6 for some orders. **P2 failed**: D1 does not lower the mean error (23.85 against 13.88); it improves A = 3 and A = 5 only. P3 (x1 not monotone in A) held. P4 (D2 worse) held; x2 is negative because the tree weight exceeds 1, so the matrix-tree weight is not a share.
 
