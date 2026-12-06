@@ -15,7 +15,8 @@ for p in (COMP, COMP / "substrate", COMP.parent / "tools" / "qou-substrate" / "p
     sys.path.insert(0, str(p))
 from q_parameter import Q_MP as Q0  # noqa: E402  proton pin
 
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 LAM = mp.log(Q0)
 H = Q0 - 1
