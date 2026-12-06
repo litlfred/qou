@@ -3,7 +3,7 @@
  "computation": "beta-error-floor",
  "scriptFile": "beta_error_floor_probe.py",
  "scriptHash": "1c5b7c5ac954",
- "computedAt": "2026-12-06T14:31:21.247755+00:00",
+ "computedAt": "2026-12-06T14:57:51.053102+00:00",
  "q0Anchor": "proton",
  "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
  "assertions": [
