@@ -26,3 +26,18 @@ Predictions: P1 (D1 order dependent, spread over 20 % of its value) held: spread
 
 ## Reading
 The braid trace of the edge word is not a function of the graph: its exponent depends on the order of the letters by a factor of order 1, so it cannot be the edge share. The tree determinant is covariant under Y to Delta up to S, but a bare tree count is not a Markov weight. Scope (a): this excludes the unweighted edge word and the unit-weight tree count, not a determinant with weights from the production caps or a Potts free energy per edge (not built; needs the FK weight map of the bracket, section 4 of 0710.4152, not reached). The exponent stays assumed. Not tested: A > 8, the 8Be bridge sign.
+
+## Addendum: Potts / Kauffman-bracket free energy per edge (D3)
+Preregistered in `PREREGISTRATION_POTTS.md` before the run; probe `potts_probe.py`, witness `potts.witness.json`. Weight map from the literature thread (arXiv:0710.4152 sec 4.1 eq 5; my matching to sigma = q - e, which the paper does not state): Z = sum over edge subsets Q^{k(S)} prod w with Q = [2]_q^2, w = -q[2]_q; bracket = [2]_q^{A-1} q^{-n_e/2} Z (all edges positive). All 2^{n_e} subsets summed exactly (n_e <= 18), mpf.
+
+| A | sign of Z | ln abs(bracket) | x3 = ln abs(bracket) / (n_e ln z_D) |
+|---|---|---|---|
+| 3 | - | 4.569 | -3.109 |
+| 4 | - | 6.984 | -2.376 |
+| 5 | - | 7.346 | -1.874 |
+| 6 | + | 9.959 | -1.848 |
+| 7 | + | 9.805 | -1.430 |
+| 8 | + | 12.223 | -1.386 |
+
+Mean |error| on the 15 nuclei A = 3..8: **141.6 %** (against 13.88 % for n_t/n_e). Predictions: P1 (x3 differs from n_t/n_e by more than 0.2) held, with a sign flip of Z between A = 5 and 6; P2 (smooth in A, unlike the braid trace) held, x3 rises monotonically; P3 (no improvement) held.
+Reading: the bracket is an unnormalised Laurent value (Q is about 4 and w has modulus above 1), so ln abs(bracket) is positive and x3 is negative, giving a share above 1. To be a Markov weight it needs a derived normalisation (the loop-count denominator of the trace), which the paper's map does not supply and which I did not choose after seeing the result. Scope (a): excludes this unnormalised map on the all-positive graph, not a normalised Potts free energy. Exponent stays assumed.
