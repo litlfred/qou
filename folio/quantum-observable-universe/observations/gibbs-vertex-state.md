@@ -12,4 +12,6 @@
 
 **Why highest weight.** In $V\\otimes V$ the only basis vectors of non-zero weight are both-up and both-down (Lean `charged_pair_extremal`). So if the weak vertex carries charge, that is, has non-zero weight, it is automatically extremal, and the exponent $2$ is the leg count. A neutral vertex (photon, $Z$) has weight $0$ and gets $1/(1-o^2)$, with no handed factor. That a weak vertex is charged is part of the dictionary, not proved. The sign of the weight is the charge of the process: the both-down value $(1-o)^{-2}$ belongs to the conjugate process, not to the same one.
 
+**Singlet projected out.** The $q$-antisymmetriser annihilates both-up, so no $q$-antisymmetric vector of weight $2$ exists; the only $q$-antisymmetric highest-weight vector is the singlet. A variant of the conjecture removes the singlet and takes the uniform reference over the three-dimensional $q$-symmetric block: the factor is then $[3]/(3q^2)$, which equals the product reading times the bar-even correction $4[3]/(3[2]^2)=1+\tfrac13 t^2+O(t^4)$ with $q=e^t$ (Lean `SymmetricBlockVertex`, no instance). It is one of several readings examined and is not selected.
+
 Proved identities: `QOU/Nuclear/GibbsVertexState.lean`. Audit: `docs/audits/2026-12-06-gibbs-state-as-vertex-state.md`.

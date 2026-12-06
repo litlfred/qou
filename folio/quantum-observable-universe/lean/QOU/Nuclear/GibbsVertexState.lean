@@ -245,4 +245,23 @@ theorem pair_gibbs_down_down (q qi : R) :
 theorem pair_gibbs_mixed_comm (q qi : R) :
     legWeight true q qi * legWeight false q qi = legWeight false q qi * legWeight true q qi := mul_comm _ _
 
+/-- **Conjecture (singlet projected out; no instance).** The vertex lives on the highest-weight vector of the `q`-symmetric
+triplet block (the `q`-antisymmetric singlet is removed), with the uniform reference uniform over that 3-dimensional block:
+`Q_total · q²/[3] = Q_scored · (1/3)`, with `[3] = q² + 1 + qi²`. -/
+class SymmetricBlockVertex (q qi qTotal qScored : R) : Prop where
+  scale : qTotal * (q ^ 2 / (q ^ 2 + 1 + qi ^ 2)) = qScored * (1 / 3 : R)
+
+theorem symmetricBlockVertex_iff (q qi qTotal qScored : R) (h3 : (3 : R) ≠ 0) (hb : q ^ 2 + 1 + qi ^ 2 ≠ 0) :
+    SymmetricBlockVertex q qi qTotal qScored ↔ qTotal * (3 * q ^ 2) = qScored * (q ^ 2 + 1 + qi ^ 2) := by
+  constructor
+  · intro h; have e := h.scale; field_simp at e; linear_combination e
+  · intro g; refine ⟨?_⟩; field_simp; linear_combination g
+
+/-- The block factor is the product reading times a bar-even correction: `[3]/(3q²) = ((q+qi)²/(4q²)) · (4[3]/(3(q+qi)²))`. -/
+theorem block_factor_eq_product_times_correction (q qi : R) (h3 : (3 : R) ≠ 0) (h4 : (4 : R) ≠ 0)
+    (hq : q ≠ 0) (hs : q + qi ≠ 0) :
+    (q ^ 2 + 1 + qi ^ 2) / (3 * q ^ 2) =
+      ((q + qi) ^ 2 / (4 * q ^ 2)) * (4 * (q ^ 2 + 1 + qi ^ 2) / (3 * (q + qi) ^ 2)) := by
+  field_simp
+
 end QOU.Nuclear.GibbsVertexState
