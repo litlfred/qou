@@ -3,6 +3,8 @@ import sys, os, json, math, itertools
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 import sympy as sp
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 prev = json.load(open(os.path.join(HERE, "pairing-scale.witness.json")))
@@ -28,12 +30,12 @@ def I_mean(k):
     n = len(orb)
     return sp.Rational(tot)/n**2, sp.Rational(diag)/n   # in units (2 pi)^{-3/2} b^-3
 def shell_info(A):
-    cap_c = 0; k = 0; S = 0; filled_species = 0; n = A/2.0
+    cap_c = 0; k = 0; S = 0; filled_species = 0; n = mp.mpf(A)/2
     while True:
         cap = (k+1)*(k+2)
         if cap_c + cap >= n: S += 2*(n-cap_c)*(k+1.5); return k, S
         S += 2*cap*(k+1.5); cap_c += cap; k += 1
-mpi, mN = 139.57, 938.690
+mpi, mN = mp.mpf("139.57"), mp.mpf("938.690")
 tgt = {b: mp.mpf(prev["target_Delta3_median"][str(b)]) for b in [(17,56),(57,150),(151,400)]}
 ame = json.load(open(os.path.join(HERE, "..", "..", "data", "ame2020.json")), parse_float=str)["entries"]
 Bm = {(int(e["Z"]), int(e["N"])): 1 for e in ame if int(e["A"]) >= 4 and not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None}
@@ -48,21 +50,22 @@ import re
 for b in Am: pass
 res = {"trials": {}, "slopes": {}}
 rows = {}
-for eps_name, eps in (("eps_0.449", 0.449), ("eps_L_1.7955", 1.7955)):
+for eps_name, eps in (("eps_0.449", mp.mpf("0.449")), ("eps_L_1.7955", mp.mpf("1.7955"))):
     for tr in ("D1", "D2", "D3", "D4"):
         vals = []
         for b, A in Am.items():
             k, S = shell_info(A); Om = (k+1)*(k+2)//2
-            hw = mpi**2*S/(mN*0.6*A**(5/3))   # MeV, lambda_pi = 1 units: b^2 = mpi^2/(mN hw)
-            b2 = mpi**2/(mN*hw); bb3 = b2**1.5
+            hw = mpi**2*S/(mN*mp.mpf("0.6")*mp.mpf(A)**(mp.mpf(5)/3))   # MeV, lambda_pi = 1 units: b^2 = mpi^2/(mN hw)
+            b2 = mpi**2/(mN*hw); bb3 = b2**mp.mpf("1.5")
             Imean, Idiag = I_mean(k)
-            I = float(Idiag if tr == "D4" else Imean)*(2*math.pi)**-1.5/bb3
-            D = 0.5*Om*eps*(4*math.pi/3)*I
-            D *= {"D1": 1, "D2": float(y11), "D3": float(th), "D4": 1}[tr]
-            vals.append((A, D, D/float(tgt[b])))
-        slope = math.log(vals[2][1]/vals[0][1])/math.log(vals[2][0]/vals[0][0])
-        ok = all(0.5 <= v[2] <= 2 for v in vals) and -0.40 <= slope <= -0.15
-        res["trials"][f"{tr}@{eps_name}"] = {"ratio_to_target": [round(v[2], 4) for v in vals], "slope": round(slope, 3), "passes": ok}
+            _r = Idiag if tr == "D4" else Imean
+            I = mp.mpf(_r.p)/_r.q*(2*mp.pi)**mp.mpf("-1.5")/bb3
+            D = mp.mpf("0.5")*Om*eps*(4*mp.pi/3)*I
+            D *= {"D1": 1, "D2": y11, "D3": th, "D4": 1}[tr]
+            vals.append((A, D, D/tgt[b]))
+        slope = mp.log(vals[2][1]/vals[0][1])/mp.log(mp.mpf(vals[2][0])/vals[0][0])
+        ok = all(mp.mpf("0.5") <= v[2] <= 2 for v in vals) and mp.mpf("-0.40") <= slope <= mp.mpf("-0.15")
+        res["trials"][f"{tr}@{eps_name}"] = {"ratio_to_target": [mp.nstr(v[2], 6) for v in vals], "slope": mp.nstr(slope, 6), "passes": ok}
 res["bands_A"] = {str(k): v for k, v in Am.items()}
 res["D1_over_T1_check_0.449"] = None
 print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(HERE, "orbit-pair.witness.json"), "w"), indent=1)

@@ -2,6 +2,8 @@
 import os, sys, json, random, itertools
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "edge_share_triangle_count"))
 from tl_core import *
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)  # same N tl_core/common set at import; explicit and above the constants
 lz = mp.log(zD)
 def tri(E, A):
     s = {frozenset(e) for e in E}
