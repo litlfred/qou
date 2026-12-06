@@ -43,3 +43,11 @@ No external literature applies: both items are internal producer-vs-Lean bookkee
 ## Not done
 Items needing the engine (pyhecke_native, absent here): regenerating the Wedderburn v2 and per-irrep-pole
 witnesses. Not examined: chi-convention-audit, alpha_em, deltalambda extensivity, em-linking-upper-bound.
+
+## Update: assertion flipped (owner 2026-12-06 "just give it a try")
+`two_term_neutron_mass_reduces_codata_residual` is replaced by `two_term_neutron_mass_does_not_reduce_codata_residual`
+(|2-term err| > |1-term err|, the measured sign). Downstream impact, grepped: nothing reads the assertion. The only
+other mentions of the producer are the q0 manifest, provenance/drift/q0 audit witnesses (file lists) and docstrings in
+`H4GPMTCumulantRatio.lean` about other theorems. No scored value moves: the scored cell uses the covariant all-pairs
+shift (0), so m_n stays on the one-term value. The witness is not regenerated (needs the engine environment), so it still
+shows the old assertion name and allPassed False until the producer is re-run.

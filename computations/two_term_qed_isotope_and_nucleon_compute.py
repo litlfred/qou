@@ -817,14 +817,14 @@ def main() -> int:
         ),
     )
     w.add_assertion(
-        "two_term_neutron_mass_reduces_codata_residual",
-        computed=abs(raw["mn_2term_plain_err_ppb"]) < abs(raw["mn_1term_err_ppb"]),
+        "two_term_neutron_mass_does_not_reduce_codata_residual",
+        computed=abs(raw["mn_2term_plain_err_ppb"]) > abs(raw["mn_1term_err_ppb"]),
         expected=True,
-        # DOCUMENTED NEGATIVE (2026-12-06): False on the ruled convention-D base. The 2-term QED
+        # DOCUMENTED NEGATIVE (2026-12-06), flipped to assert the measured sign (owner: 'just give it a try'). The old claim is False on the ruled convention-D base. The 2-term QED
         # shift moves m_n from -486288 to -486641 ppb, i.e. away from CODATA. The previously cited
         # Lean theorem (QOU.QuantumObservableUniverses.CategoricalLagrangianTwoTermBridge.
         # neutron_twoTerm_mass_lt_oneTerm_mass) does not exist; the inequality was a numeric
-        # observation of an older, small-error base. Left red on purpose: relaxing it is an owner call.
+        # observation of an older, small-error base.
         source="numeric only, no Lean theorem (see docs/audits/2026-12-06-numeric-vs-lean-disagreements-closure.md)",
     )
     w.add_assertion(
