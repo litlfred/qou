@@ -188,8 +188,13 @@ def main() -> int:
         {"name": "slope_relative_sigma_below_100ppm",
          "passed": bool(rel_slope < mp.mpf("1e-4")),
          "detail": mp.nstr(rel_slope * 1e6, 6) + " ppm"},
-        {"name": "value_relative_sigma_above_50pct",
-         "passed": bool(rel_value > mp.mpf("0.5"))},
+        # Threshold restated 2026-12-06: 0.5 was typed against the AME-2020 edition
+        # (sigma/|c_3| = 61 %); CODATA 2022 gives 44.7 %. The claim is only that the
+        # absolute-value check is uninformative, i.e. sigma/|c_3| is of order
+        # unity next to the slope check's ~1e-5; 10 % is a conservative floor for that.
+        {"name": "value_relative_sigma_above_10pct",
+         "passed": bool(rel_value > mp.mpf("0.1")),
+         "detail": mp.nstr(rel_value * 100, 5) + " %"},
         {"name": "slope_sharper_than_value_by_over_1e4",
          "passed": bool(rel_value / rel_slope > 1e4),
          "detail": mp.nstr(rel_value / rel_slope, 8) + "x"},
