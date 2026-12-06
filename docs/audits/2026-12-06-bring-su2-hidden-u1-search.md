@@ -209,3 +209,13 @@ Probe `computations/probes/rgb_weak_pair_channels_probe.py`; predictions P1-P3 i
 - **P3 confirmed:** the two *mixed* channels (colour sym x weak anti: -t/s; colour anti x weak sym: -s/t) have equal eigenvalue iff s = t. That is the N30 coincidence, and it is an exact identity of this construction. But their multiplicities are **6 and 9**, never equal, so no symmetry exchanges them. At s = t they merge into a single 15-dimensional eigenspace (observed nullity 15 = 6 + 9), i.e. the coincidence is a **degeneracy of eigenvalues**, not a symmetry between the channels.
 
 **Reading.** If "weak also uses t^3" means s = t, the mixed channels become eigenvalue-degenerate, which is the corpus remark; the RGB picture does not turn that degeneracy into an S3 (or colour-weak) symmetry, since the channel dimensions 6 and 9 differ. The grading extends to the weak sector; the symmetry does not. The match of this construction to the corpus N30 definition is not verified. Nothing wired.
+
+## 15. Literature check against the ingested sources (2026-12-06)
+
+Source-verified (Orlik–Wagreich 1971 Thm 2.5.1, §3.4, Thm 3.6.1; Milnor 1975; Ueda Table; Ebeling 2016 Table 1; Saito 1998 table):
+
+- E8 (x²+y³+z⁵): central −2, arms [2],[2,2],[2,2,2,2], e = −1/30 (calibration of the convention).
+- W12 (x²+y⁴+z⁵, weights (10,5,4;20)): orbit orders (2,5,5), β = (1,1,1), b = 1, e = −1/10, central curve −1, arms [2],[5],[5]. The two 5-arms are exchanged by x → −x and are isomorphic. They are not dual to each other. Each is HJ-dual to the 5-arm of E8. |H1| = 5.
+- Strange duality (Ueda, Ebeling Table 1): W12 has Dolgachev (2,5,5) and Gabrielov (2,5,5) and is self-dual. E13 has Dolgachev (2,4,5), Gabrielov (2,3,8), and its dual is Z11. Saito's table gives W12 255/255 and Z11 238/245.
+
+Scope: these are classification facts about singularities. Nothing here supplies a U(1), identifies colour tubes with arms, or explains the 12. Bibliographic entries for the 11 uploaded works were added as light ingest (several journal details marked UNVERIFIED); no PDFs enter public qou.
