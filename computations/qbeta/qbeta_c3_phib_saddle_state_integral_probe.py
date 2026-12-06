@@ -58,7 +58,11 @@ set_compute_dps()
 with mp.workdps(50):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
     KAPPA1 = +(11 * mp.sqrt(3) * mp.pi / 108)
-S_TARGET = {"proton": mp.mpf("-0.03945936"), "muon": mp.mpf("0.00968298")}
+# S = c_3 + Vol(4_1), with c_3 re-extracted at the live (CODATA 2022) Q_beta and
+# the live anchors (derived, not typed; the old literals were the CODATA-2018 values).
+from qbeta_utils import c3_extracted_at_q  # noqa: E402
+S_TARGET = {"proton": +(c3_extracted_at_q(q_at(50)) + VOL41),
+            "muon": +(c3_extracted_at_q(q_muon_at(50)) + VOL41)}
 
 
 def main() -> int:
