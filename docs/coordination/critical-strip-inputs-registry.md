@@ -37,3 +37,5 @@ Update (push 3): the theta transformation is now a pair of located cuts (`ThetaP
 not derived from cuts: the cut-form derivation (Poisson/theta as a cut) is not done.
 
 Update (push 4): termwise Mellin step is a cut (`MellinGaussianCut`: ∫ t^(a-1)e^(-rt) = r^(-a)Γ(a)). Still open: exchanging the sum over n with the integral (Mellin of θ-1 = Γ_ℝ(s)ζ(s) for s>1) and the continuation of that identity to the strip; both are admitted work, not yet stated as structures.
+
+Update (push 5): sum/integral exchange done. `MellinThetaCut.mellin_theta_convergesTo` (a>1/2, Mellin of the theta tail as a cut, via absolute convergence and Tannery) and `MellinThetaZetaCut.mellin_theta_zeta_convergesTo` (real s>1: point π^(-s/2)Γ(s/2) Re ζ(s)). Proved, no new admitted structures. Remaining for a cut-derived strip FE: continuation of the Mellin identity to 0<s<1 via the theta tail split at t=1 (uses ThetaPoissonCut); admitted until done, owner adelic thread; EtaIdentification stays with the Hasse thread.
