@@ -145,3 +145,20 @@ Probe `computations/probes/bring_d4_klein_leaf_probe.py` (exact permutations, no
 - Centraliser of an involution: order 4 in A5, 8 in S5.
 
 So for the D4 star (central sphere plus three leaves, leaves = the three axes of V4 = image of Q8), A5 supplies the Z3 on the leaves and only the odd S5 elements supply the Z2: the Z3 x| Z2 = S3 sits in S5, not A5. This is exact; "the leaves are the colour tubes" and "q = t^3, N30" remain readings, untested. Per owner (2026-12-06), `BringBranchIcosahedron` stays a linked conjecture class with no dashboard row.
+
+## 9. Option B: corpus colour test and Seifert/arm geometry (owner tapped B, 2026-12-06)
+
+**Literature (checked first).** arxiv.org is blocked by the proxy (403). `library/INDEX.md` holds only one Brieskorn-related source (`arxiv-math-ph-0405028v2`, WRT invariants of Brieskorn homology spheres); no Brieskorn singularity classification, Dolgachev or Gabrielov source is held. Sources needed: Brieskorn 1966 (Beispiele zur Differentialtopologie von Singularitaeten), Orlik-Wagreich 1971 (Seifert n-manifolds), Dolgachev 1974 / Gabrielov 1974 (strange duality), Neumann-Raymond. The numbers below use only the standard C*-orbit counting and the formula e = -d/(w1 w2 w3), so they do not depend on ingestion; the **names** (E13/W12, strange duality) remain unverified.
+
+**A. Corpus colour test: not run, and why.** The N30 factor in the corpus (`docs/audits/2026-12-04-flavour-c1-labelled-trace.md`, braided-literature-gaps) is a trace weighting `(-q^-1)^{n+}` on the labelled mass trace, not a statement about three tubes permuted by S3. The premise "if weak also uses t^3 the two mixed pair channels coincide" is a parameter-coincidence remark (PR 11956, closed) with no symmetry content to test against. There is no corpus object on which "S3 permutes three colour tubes" is defined, so no exact test exists yet. Status: **reading, untestable as stated**; a test needs a definition of the tube permutation action on the labelled trace first.
+
+**B. Exact orbit data** (`computations/probes/brieskorn_seifert_orbit_probe.py`, Fractions, no floats; scope (a)):
+
+| link | weights | exceptional orbit orders | e = -d/(w1w2w3) | chi_orb (g=0) |
+|---|---|---|---|---|
+| x^2+y^3+z^5 | (15,10,6) | (2,3,5) | -1/30 | 1/30 |
+| x^2+y^4+z^5 | (10,5,4) | **(2,5,5)** | -1/10 | -1/10 |
+
+Confirms the (2,5,5) correction by an independent count. Admissible Seifert data for W12 consistent with e (orbit orders (2,5,5); b + sum beta/alpha = 1/10): (b;beta) in {(-1;1,1,2), (-1;1,2,1), (-2;1,4,4)}, so the beta invariants are **not pinned** by e alone (sign convention also unchecked). The genus-0 base is forced by chi_orb = -1/10 matching the 60:1 Bring cover (chi = -6).
+
+**Consequence for D4 vs W12 (counting, exact):** the minimal good resolution of the A5-quotient cone is a star with a central sphere and three arms of orders 2, 5, 5. These are not isomorphic, so **no Z3 permutes the three arms**; only the two order-5 arms can be swapped, by odd S5 elements. The D4 star (arms 2,2,2, S3 symmetric) is the link base S^2(2,2,2) of C^2/Q8, i.e. the quotient by V4 only (degree 15 over S^2(2,3,5)). So the D4 picture with the Z3 on three leaves lives on the **V4-quotient**, and the W12 picture is the **A5-quotient**; they are different quotients, not the same star. Arm shapes (continued fractions alpha/beta) are not computed since beta is undetermined. No claim here that either is the Bring degeneration. Nothing wired.
