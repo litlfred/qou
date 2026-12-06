@@ -22,8 +22,7 @@
     "weak-doublet",
     "conditional"
   ],
-  "leanRef": "qou:QOU.QuantumObservableUniverses.FibreRankNaturality",
+  "leanRef": "qou:QOU.BraidsAndKnots.WeakDoubletRankNaturality",
   "text": "fibre-rank-naturality.md",
-  "leanSource": "fibre-rank-naturality.lean",
   "provenance": "authored"
 }

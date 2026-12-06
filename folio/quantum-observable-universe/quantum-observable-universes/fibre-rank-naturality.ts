@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:fibre-rank-naturality",
   title: "Rank-naturality of the fibre braiding (channel ranks of a symmetry)",
-  lean: { ref: "qou:QOU.QuantumObservableUniverses.FibreRankNaturality" },
+  lean: { ref: "qou:QOU.BraidsAndKnots.WeakDoubletRankNaturality" },
   uses: ["def:quantum-observable-universe"],
   tags: ["fibre-functor", "braiding", "weak-doublet", "conditional"],
   authorNotes: [
