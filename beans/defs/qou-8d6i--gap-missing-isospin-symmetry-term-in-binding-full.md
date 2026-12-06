@@ -42,8 +42,21 @@ Weights: ladder weight = single-particle spacing d, cost d(N-Z)^2/8. Two-couplin
 | Kostant cubic Dirac, D^2 = Omega_g - Omega_h + const | not tested | untested lead for the quadratic term origin |
 | Electrical-network bound on [T][T+1] growth | network scaling document not located; no bound found | not run |
 | Flavour higher weights | see above | negative |
-| Level/fold growth and spectrum dual (user question 19:03Z) | queued | NOT RUN |
+| Level/fold growth and spectrum dual (user question 19:03Z) | see section 3a | not significant |
 Key conclusion: the real defect is the A-SHAPE. The target magnitude rises with A (-26 to -70) while every form tried is flat or falls; taming Casimir growth is not what is missing. An A-dependent coefficient is (surface/volume, a_A = a_V/(1+kA^(-1/3)), literature).
+
+## 3a. Level-growth and spectrum-dual test (run 2026-12-06, probe handoff/probes/level_growth_dual_test.py, float64 sanity, not a witness)
+Setup: fold closures 4,16,40,80,140 = 4*C(n+2,3); continuous level L(A) by interpolation; band median A 28/65/120/200 give L = 2.5/3.6/4.7/5.7. Target magnitude of missing curvature c2*A = 25.8/56.2/71.2/69.6 (audit, not recomputed), shape 0.37/0.81/1.02/1.0. Each candidate g(L) gets ONE best-fit scale; distance = sum |pred-target|/target. Decoy null: 2000 power laws L^p, p uniform in [-2,3], same best-scale fit: distance 5th/50th/95th pct 0.59/1.55/3.42, min 0.54.
+| candidate | dist | fraction of decoys at least as bad |
+|---|---|---|
+| L (linear in level, i.e. A^(1/3)) | 0.66 | 0.89 |
+| surface-per-level 1/(1+3/L) | 0.98 | 0.72 |
+| L/(L+2) saturating | 1.10 | 0.67 |
+| L^2 | 1.16 | 0.65 |
+| dual degeneracy A/L^2 | 1.14 | 0.66 |
+| L^3 (= A) | 1.90 | 0.35 |
+| 1/L (dual size) | 2.86 | 0.19 |
+Reading (scope a, Conditional comparison only): the best polynomial is linear in the level count, c2*A ~ 13.5 L, which is the right direction (rises, flattens) and matches the rise-with-A that every Casimir form missed (Milestone 5). But it sits at the decoy 5-th percentile only (0.66 vs 0.59 pct 5), p about 0.11, the scale 13.5 MeV is free and not derived, and four band medians cannot separate it from L^p decoys, so it is NOT evidence. The spectrum-dual readings (1/L, A/L^2, degeneracy dual) do no better than their non-dual partners, and the decreasing dual 1/L is worst. No dual-spectrum contribution is seen. Not done: per-chain fit (needs per-chain binding residuals, which this probe does not read), q-dimension (q-tetrahedral) version of level degeneracy, Hilbert-series dual with the bar involution on the real fold spectrum, and the compact fill F1 variant. Nothing wired.
 
 ## 4. q-dependence and special values
 C(T) = 1/(2h^2) + T(T+1) + 1/4 + O((2T+1)^2 h^2/12), h = ln q. Weights, Casimir, [2T+1]_q, Gibbs p+-, z_D all explicit in q. Special q: q = 1 (pole 1/(2h^2), weights collapse, C[S_n]); q^2 = -1 ([2] = 0, Gibbs trace zero, non-semisimple, TL delta 0); q = e^(i pi/l) (truncation T below (l-2)/2, linkage 2T+1 with 2l-(2T+1) share a Casimir, blocks T and l-1-T pair up); real q > 1 semisimple, no collapse. Corpus points q0 = 1.1099785827513808, q* about 1.371, q = 1+sqrt2 (zero of Q_beta base) are all real > 1; nearest special point q = 1 at h = 0.104. Strand count: block lambda = (n-k,k), T = (n-2k)/2, multiplicity C(n,k) - C(n,k-1); heavy nuclei need T up to about 25, i.e. n at least 50 (A-doublet reading) or 150 (3A reading); which n governs is the G2 question. Collapse fixes the weight T_z, not T (G5 isospin-state).
@@ -60,7 +73,7 @@ Held (PR 12541 light ingest): Lattimer-Prakash 2000 (astro-ph/0002232), Danielew
 ## 8. Ranked leads and next steps (owner = this thread unless noted)
 1. G2 block-by-block evaluation: convention-D Markov trace at level 3A, T(T+1) coefficient per Wedderburn block (derives the quadratic term; needs Lean character check of QOU/Nuclear/* vs tables). Owner: this thread plus Lean sibling.
 2. A-dependent coefficient: q-tetrahedral surface fraction (q-dimensions of tet/hinge/edge cells instead of counts), compiled Lean class, then Conditional column; fix the a_kin 8.025 vs 11.673 discrepancy first. Owner: this thread, check with the asymmetry-A-shape thread.
-3. Level and fold growth test (tower levels, folds by layers closing at 4, 16, 40, 80, 140, compact fill F1), polynomial per folding, spectrum-dual reading, with decoy null. Queued.
+3. Level and fold growth: run (section 3a), linear-in-level best but not significant; remaining: per-chain fit, q-dimension version, F1 variant.
 4. Kostant cubic Dirac as origin of T(T+1) via SU(4) over SU(2)_I x SU(2)_S Casimir difference; needs Kostant 1999.
 5. Two-coupling SU(4) scale g (122x short at N-14): underived, owner call on instance.
 6. Electrical-network ceiling: locate scaling document, test bound; low priority.
