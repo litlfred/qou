@@ -58,3 +58,12 @@ shows the old assertion name and allPassed False until the producer is re-run.
 Not done: the content-block sibling `climax-volume-mass/commutative-crossing-energy.lean` (and its `.md`/`.ts`) still
 carry the law; it is not in the Lake build. Not machine-validated: `lean` and the block validator were not run here.
 Needs a follow-up decision on the block; bean qou-g94g stays open for that.
+
+## Update: content blocks fixed (owner 2026-12-06 19:28Z)
+- Sibling `climax-volume-mass/commutative-crossing-energy.lean` retired to fsh-guts (bin commit 5841798eb). The remark block itself
+  (commutative limit) never stated the law and stays.
+- `climax-volume-mass/branch-phase-mass-tower-witness.md` Caveat stated the law as verified; rewritten to say the earlier closed
+  form is not reproduced under convention D (only helium-3 agrees) and the 0.30% claim is not carried over.
+- Checks run: deletion guard OK (2 deletions recycled); KG JSON-LD check PASS after regenerating one node.
+- Checks not run: `lean` on `BraidKnot.lean` (import removed), render-QA of the edited block, precision gates (no computations
+  change beyond a docstring), `.qa.json` sidecar refresh. Bean qou-g94g not closed: no beans mount in this container.
