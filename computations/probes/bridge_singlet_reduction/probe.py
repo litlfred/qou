@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bridge singlet reduction (issue 12284), variants S0, B1, B2, B3 of PREREGISTRATION.md. Scope (a); nothing wired."""
-import json, sys, statistics as st
+import json, sys
 from collections import defaultdict
 from pathlib import Path
 import mpmath as mp
