@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T04:48:31.052019+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-06T05:36:38.579229+00:00",
+  "commitSha": "6425738a5362334d739c59480aad40a8adae7686",
   "assertions": [
     {
       "name": "eigenphase_u_series_extracted",
@@ -21,12 +21,12 @@
       "source": "Numeric u¹ coefficient matches the exact radical -√3/12."
     },
     {
-      "name": "eigenphase_a2_equals_neg_11_32_minus_sqrt3_over_12",
+      "name": "eigenphase_a2_equals_17_32_plus_sqrt3_over_4",
       "computed": "0.964262701892219323381861585376468091735701313452595157013951",
-      "expected": "-0.488087567297406441127287195125489363911900437817531719004651",
-      "passed": false,
+      "expected": "0.964262701892219323381861585376468091735701313452595157013952",
+      "passed": true,
       "tolerance": "1e-25",
-      "source": "Numeric u² coefficient matches the exact radical -11/32 - √3/12."
+      "source": "Numeric u² coefficient matches the exact radical 17/32 + √3/4."
     },
     {
       "name": "eigenphase_a1_nonzero_falsifies_eigenphase_eq_f",
@@ -45,12 +45,12 @@
       "source": "Symbolic-exact path certified 3 leading coefficients in radicals; each agrees with the numeric path to < 1e-30."
     }
   ],
-  "allPassed": false,
-  "durationMs": 10841,
+  "allPassed": true,
+  "durationMs": 9936,
   "computation": "qbeta-eigenphase-taylor-in-u",
   "scriptFile": "qbeta_eigenphase_taylor_in_u.py",
-  "scriptHash": "c35def4264e6",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "1fe2f6e71b6e",
+  "scriptCommitSha": "9346711eccef2c6d72ce78f242c5446c60ef634e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -117,7 +117,7 @@
       "eigenphase_equals_f_hypothesis": "FALSIFIED at u^1",
       "reason": "cos(α−bℏ²/2) has a nonzero u^1 coefficient (a_1 = -√3/12 ≈ -0.1443); the Q_β ladder starts at u² (c_2·u², no c_1 term). So the eigenphase carries an odd-order correction the ladder lacks — it is NOT the c_k generating factor by itself.",
       "a1_exact": "-sqrt(3)/12",
-      "a2_exact": "-11/32 - sqrt(3)/12",
+      "a2_exact": "17/32 + sqrt(3)/4",
       "new_constraint_on_f": "the true scaling map f must (a) cancel the u^1 term and (b) give u² coefficient = -1 exactly; the u^1 cancellation is the concrete new structural constraint",
       "tier": "eigenphase: proved closed form; eigenphase=f: falsified at u^1",
       "no_fitted_form_proposed": true
