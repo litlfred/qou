@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:43:40.024456+00:00",
-  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
+  "computedAt": "2026-12-06T16:39:57.826237+00:00",
+  "commitSha": "2ec3a75eef10f5f901d8824016152f7fa0a739a5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "964861c20767",
-  "scriptCommitSha": "19863880da7d44e7055ddb9f64cc720fbe41de58",
+  "scriptHash": "4ca6576bbb59",
+  "scriptCommitSha": "2ec3a75eef10f5f901d8824016152f7fa0a739a5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -934,6 +934,50 @@
         "conjecture_missing": "the reading that the weak amplitude is the weight-trace functional (def:decay-functional-weight-trace) on the selected V^3 elements",
         "name": "neutron beta-decay Q-value"
       },
+      "m_n_em_insertion": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
+        "basis_excerpt": "class EMInsertionAddsToQ",
+        "gloss": "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:em-insertion-adds-to-qbeta",
+            "md": "folio/quantum-observable-universe/observations/em-insertion-adds-to-qbeta.md",
+            "lean_ref": "qou:QOU.Nuclear.EMInsertionNeutronMass.EMInsertionAddsToQ",
+            "title": "The raw all-pairs charge insertion adds to $Q_\\beta$"
+          }
+        ]
+      },
+      "m_n_one_sided_vertex": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+        "basis_excerpt": "class OneSidedVertexNormalised",
+        "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
+        "conjectures": [
+          {
+            "label": "conj:decay-energy-scale",
+            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "lean_ref": "qou:QOU.QBeta.DecayConjectures.DecayEnergyScale",
+            "title": "C3: the β-decay energy scale"
+          },
+          {
+            "label": "conj:one-sided-vertex-normalisation",
+            "md": "folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md",
+            "lean_ref": "qou:QOU.Nuclear.OneSidedVertexNormalisation.TwoVertexOneSided",
+            "title": "A one-sided right-handed weight replaces the symmetric average at both weak vertices of $Q_\\beta$"
+          }
+        ]
+      },
       "q_beta_nine_strand": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1413,7 +1457,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 39,
+      "Conditional": 41,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

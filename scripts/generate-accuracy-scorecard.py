@@ -1389,6 +1389,58 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
+    _nmd = json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["results"]
+    _em = _nmd["P3"]["candidates"]["raw all-pairs insertion (derived, comparison-only in corpus)"]
+    _mn_o = obs["m_n_MeV"]
+    _q_sc = _m(json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["Q_scored"])
+    _mn_em = _m(_mn_o["pred"]) - _q_sc + _m(_em["Q_after"])
+    _mn_em_rel = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+    _mn_em_pull = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
+    beta_bench_rows.append(
+        f"| Neutron $m_n$, labelled comparison with EM insertion | $m_p + m_e + Q + \\Delta_{{\\mathrm{{EM}}}}$, raw all-pairs charge insertion "
+        f"$\\Delta_{{\\mathrm{{EM}}}} = {_fmt_fixed(_m(_em['shift_MeV']), 4, signed=True)}\\;\\mathrm{{MeV}}$ (closed form `deltaT_allPairs_raw_eq`) | "
+        f"`{_fmt_fixed(_mn_em, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
+        f"`{_fmt_rel_human(_mn_em_rel)}` | `{_fmt_ppq(_mn_em_rel)}` | `{_fmt_fixed(_mn_em_pull, 1, signed=True)}σ` | "
+        f"{_st('m_n_em_insertion')}: conditional on `C1–C3` and `EMInsertionAddsToQ` (`conj:em-insertion-adds-to-qbeta`, assumption: the raw insertion adds to $Q$; the scored path adds none because the connected part vanishes on $V^3$); "
+        f"$Q$ moves `0.948344` to `{_fmt_fixed(_m(_em['Q_after']), 6)} MeV`, still `+{_fmt_fixed(_m(_em['vs_target_pct']), 1)}%` on $Q$, closing `{_fmt_fixed(_m(_em['fraction_of_needed']) * 100, 0)}%` of the offset; "
+        f"never Derived, the scored $m_n$ row is unchanged; decomposition in [the audit](docs/audits/2026-12-06-neutron-mass-offset-decomposition.md); agreement [discrepant]({gl_rel}) |"
+    )
+    _mn_sc_rel = (_m(_mn_o["pred"]) - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+    _vf = json.loads((REPO_ROOT / "computations/probes/neutron_vertex_factor/result.json").read_text())
+    _o = _m(_vf["o"])
+    _vf_note = (
+        "exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null "
+        f"(`{_vf['hits_within_1pct']}` hits within 1 % vs null `{_fmt_fixed(_m(_vf['null_hits_expected']), 2)}`), so a selection flag, not a prediction"
+    )
+    for _vlabel, _vmult, _vrole in (
+        ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`)"),
+        ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
+        ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
+    ):
+        _q_v = _q_sc * _vmult
+        _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
+        _dnp_exp = _m(obs["delta_m_np_MeV"]["exp"])
+        _dnp_v = _m(obs["delta_m_np_MeV"]["pred"]) - _q_sc + _q_v
+        _dnp_rel = (_dnp_v - _dnp_exp) / _dnp_exp
+        _mn_v_rel = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+        _mn_v_pull = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
+        beta_bench_rows.append(
+            f"| Neutron $m_n$, labelled comparison with one-sided weak vertex ${_vlabel}$ | $m_p + m_e + Q\\cdot{_vlabel}$, $o = \\tanh\\ln q = {_fmt_fixed(_o, 6)}$ | "
+            f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
+            f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
+            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `TwoVertexOneSided` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
+            f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
+            f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
+        )
+    _qb = obs["q_beta_base_MeV"]
+    _qb_v = _m(_qb["pred"]) - _q_sc + _q_sc * (1 + _o) ** -2
+    _qb_rel = (_qb_v - _m(_qb["exp"])) / _m(_qb["exp"])
+    beta_bench_rows.append(
+        f"| Neutron $\\beta$-decay $Q$, labelled comparison with one-sided weak vertex $(1+o)^{{-2}}$ | $Q\\cdot(1+o)^{{-2}}$ | "
+        f"`{_fmt_fixed(_qb_v, 5)} MeV` | `{_fmt_fixed(_m(_qb['exp']), 5)} MeV` | `{_fmt_rel_human(_qb_rel)}` | `{_fmt_ppq(_qb_rel)}` | "
+        f"n/a | "
+        f"{_st('m_n_one_sided_vertex')}: conditional on `C1–C3` and `TwoVertexOneSided`; exponent 2 underived, selection flag as in the $m_n$ rows; scored $Q$ row unchanged; never Derived; agreement [discrepant]({gl_rel}) |"
+    )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "
@@ -2097,14 +2149,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| **1. Mass** (Elementary & Hadrons) | $m_\\mu, m_\\tau/m_e, m_K/m_\\pi, m_K, m_n$ (+ 3 pins) | `6` (+3 pins) | "
             f"`81.1 ppm` (`136 ppb` excl. $m_n, m_\\tau$) | `{_fmt_fixed(elem_med_ppm, 1)} ppm` (`211 ppb` $m_\\mu$) | `5.14e+07` to `4.86e+11` | "
             f"**`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | **`3 / 6`** ($m_K/m_\\pi, m_K, m_\\tau/m_e$) | "
-            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`-486 ppm`) open | "
+            f"**High** on selected $m_K/m_\\pi$ (`{_fmt_fixed(mk_ppb_val, 3, signed=True)} ppb`, `<0.002σ`), $m_\\mu$ (`+211 ppb`), & derived $m_\\tau/m_e$ (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24); $m_n$ (`{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored, `-460 ppm` Markov-normalisation cell) open | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | {_group(cat1_pairs)} |"
         ),
         (
             f"| **1. Mass** (Nuclear Rest Mass $A \\ge 2$) | 3D $q$-tetrahedral `m_symbolic_MeV` vs AME2020 | `{len(nuclide_records)}` | "
             f"`{_fmt_fixed(_mean(all_m_rels) * HUNDRED, 3)}%` | `{_fmt_fixed(_median(all_m_rels) * HUNDRED, 3)}%` | "
             f"`{_fmt_ppq(_median(all_m_rels))}` | `{nuc_m_1s} / {len(nuclide_records)}` | `{nuc_m_3s} / {len(nuclide_records)}` | "
-            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `-486 ppm` constituent $m_n$) | "
+            f"**`~{_fmt_fixed((1 - _mean(all_m_rels)) * HUNDRED, 2)}%` rest-mass accuracy** (binding error dominates since the corpus-Coulomb switch, 2026-12-04; `{_fmt_fixed(_mn_sc_rel * 1000000, 0, signed=True)} ppm` scored constituent $m_n$) | "
             f"**Not at `1 ppQ`** (`~{_fmt_ppq(_median(all_m_rels))} ppQ`) | {_status('nuclear_rest_mass_3d')} (no fitted parameter, conditional on 3-strand port cap & linear spectral measure) |"
         ),
         (

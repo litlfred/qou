@@ -157,6 +157,8 @@ export default chapter({
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "decay-energy-scale",
+        "em-insertion-adds-to-qbeta",
+        "one-sided-vertex-normalisation",
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
         "muon-lepton-relation",

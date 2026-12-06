@@ -1,0 +1,71 @@
+# Weak-vertex factor on the neutron Q (scope a, preregistered, conditional)
+
+Probe: `computations/probes/neutron_vertex_factor/` (PREREGISTRATION.md, probe.py, result.json).
+Lean: `QOU/Nuclear/OneSidedVertexNormalisation.lean` (sorry-free, class `TwoVertexOneSided`, no instance).
+
+## Literature first
+The chirality pieces are already in the corpus: the one-sided vertex `W_L = q⁻¹J`, `W_R = qJ`
+(`weak_left`), `o = h/[2] = tanh(ln q)` and `(1+o)/(1−o) = q²`
+(`2026-12-05-chirality-audit-beta-binding-mass.md`). The charged current in the Standard Model is
+purely left-handed (V−A; Feynman and Gell-Mann 1958, Sudarshan and Marshak 1958), which is the
+only external reason a one-sided weight, rather than a symmetric average, might sit at a weak vertex.
+
+## Result
+Needed multiplier on the scored Q: F_req = 0.824947 (scored Q 0.948344 against 0.782333 MeV).
+Nine preregistered candidates, null 0.41 hits within 1 %, observed 2.
+
+| candidate | multiplier | off F_req |
+|---|---|---|
+| lead 1/(1+2o) | 0.827864 | +0.354 % |
+| (1+o)^-2 | 0.820522 | −0.536 % |
+| (1−o)^2 | 0.802881 | −2.675 % |
+| the other six | | 8.6 % to far |
+
+Q for (1+o)^-2 is 0.778138 MeV; m_n offset −4.5 ppm, against +176.7 ppm for the scored cell.
+
+## What can be derived
+`(1+o) = 2q²/(q²+1)` and `(1+o)/(1−o) = q²` are proved (Lean). The exponent is not derived.
+Framework in which (1+o)^-2 could hold: the scored Q uses the symmetric average ([2]/2) at each of
+two weak vertices (the quark current and the lepton current), and the one-sided right-handed weight
+replaces it at both. Then Q_total = Q_scored·(1+o)^-2. This is the class `TwoVertexOneSided`.
+`1/(1+2o)` is the first-order form of (1+o)^-2 (`1+2o` against `(1+o)²=1+2o+o²`); it has no
+framework of its own, and the 2 there is the vertex count, not a derived constant.
+
+## Standing and flags
+- Better than the scored cell (+176.7 ppm) by a factor of about 40 in |offset|. Not an independent
+  prediction: the exponent 2 was chosen after the first null (selection against the target, a flag).
+- One-sided, handed weight is a definite sign choice: (1−o)^2 is the left-handed twin and misses by 2.7 %.
+- The Markov-cell comparison: the current Markov cell reads about −460 ppm (the label −486 is stale).
+- Not Derived. The vertex count k = 2 and the replace-the-average step are unproved; the R2 of the
+  earlier G2-twist test was below 0.04, so this does not rest on isospin.
+- Backups tried and reported: all nine, including both handednesses and k = 1, 2.
+
+Recommendation (judgement): carry (1+o)^-2 as a labelled Conditional comparison column next to the
+scored cell, with the class as its only open input, and keep the scored row unchanged.
+
+## All-vertices rule, preregistered exact check, and consumers (appended)
+Probe `computations/probes/vertex_rule_check/` (PREREGISTRATION.md, probe.py, probe_out.txt), exact sympy.
+Rule (reading, Conditional): every vertex carries the symmetric average of its handed weights; a vertex with W_L = W_R contributes 1; a handed vertex contributes (avg/W_R) per vertex.
+- Prediction "strong, EM and Markov-normalisation vertices contribute 1": **fails for Markov.** z_D = q(1+o)/2 exactly (also Lean `markov_param_handed`, sorry-free): the Markov parameter already carries the right-handed weight (1+o)/2. Strong and EM were not shown handed or unhanded here; untested.
+- T1 (monomial in (1+o),(1−o),q): holds for the weak factor and for z_D. T3: the product of two right weights is not the o-sum law; (1+o1)(1+o2)/(1+o1 o2) = 1+(o1⊕o2) exactly, so two vertices compose as a group law only after the 1/(1+o1 o2) correction.
+- Open consequence: if Markov is already handed by (1+o)/2, the scored Q may already contain one handed factor, so (1+o)^-2 may double-count. Not tested.
+
+### Consumers of Q_β, comparison columns (scored rows unchanged)
+| Consumer | scored | with (1+o)^-2 | status |
+|---|---|---|---|
+| Q_β (neutron) | 0.948344 MeV (+21.2 % vs 0.782333) | 0.77814 MeV (−0.54 %) | Conditional row wired |
+| m_n | +176.7 ppm | −4.5 ppm | wired |
+| Δm_np | 1.459343 MeV (+12.84 %) | 1.289137 MeV (−0.32 %) | wired in the m_n rows |
+| tritium Q | uses the 9-strand Weyl-balanced Q (0.78156), not the scored Q | no change | not a consumer |
+| τ_n | uses G_F, g_A, V_ud, f_C, no scored Q | no change in the compute; phase space ∝ Δ: f(1.289)/f(1.2933 exp) = 0.979 (no-Coulomb Fermi integral), so τ_n would move by about +2.1 % if Δ were taken from this cell | flagged, not wired |
+
+### Markov double-count test (preregistered, exact; `computations/probes/vertex_rule_check/`, test D)
+Result: **no Markov double count in the scored per-state cell.** ε_flavour(V³) = ((1+o)/2)³·(q²−1)P(q)/q¹⁰ exactly, so it carries the three handed Markov factors z_D/q = (1+o)/2. The per-state factor [2]³/3 cancels them exactly (((1+o)/2)³·[2]³/q³ = 1), leaving Q = (q²−1)P(q)/(3q⁷)·E₀, free of any handed Markov factor. So (1+o)⁻² adds a handed factor to a cell that has none; it does not repeat one. The Markov-normalisation cell (÷[2]³ only, −55 %) still carries ((1+o)/2)³. Scope (a): this shows no cancellation-free double count; it does not derive the exponent 2.
+
+## Gibbs-state reading (preregistered exact test, scope a)
+
+Probe: `computations/probes/gibbs_vertex_average/` (PREREGISTRATION.md written first). On U_q(sl2), V = C^2, K = diag(q, q^-1), the quantum-trace (Gibbs) state has p+ = (1+o)/2. All of G1 to G5 pass exactly:
+- The per-vertex factor avg/W_R = 1/(1+o) is exactly (uniform weight 1/2) / (Gibbs weight p+ of the up state).
+- On V (x) V the Gibbs state is the product measure, and it agrees with the quantum-trace decomposition (spin 1 plus spin 0), so two independent vertices give (1+o)^-2.
+- A single shared (fused) vertex gives exponent 1, so k = 2 is tied to the vertex count and is NOT derived here. The step "replace the Gibbs weight by the uniform one at each vertex" is still an assumption.
+- Not tested: R-matrix eigenvalue tilt (q, -q^-1), q-ILP weights, strong and EM vertices. Status stays Conditional.
