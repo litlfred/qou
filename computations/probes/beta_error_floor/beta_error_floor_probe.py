@@ -1,14 +1,24 @@
 """Irreducible error floor of beta-minus Q. Preregistration beside this file. Exact Fractions."""
 import json, os, sys, hashlib, datetime
 from fractions import Fraction as F
-from statistics import median
+from mpmath import mp, mpf, nstr
+mp.dps = 50
+
+def median(xs):
+    s = sorted(xs); n = len(s)
+    return s[n//2] if n % 2 else (s[n//2-1] + s[n//2]) / 2
+
+def ns(x, d=8):
+    """Exact Fraction -> decimal string (display/serialisation only)."""
+    x = F(x)
+    return nstr(mpf(x.numerator) / mpf(x.denominator), d)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 
-def fr(x): return F(repr(x)) if isinstance(x, float) else F(x)
+def fr(x): return F(str(x))
 def pct(xs, p):
     s = sorted(xs); i = (len(s)-1)*p
-    lo = int(i); hi = min(lo+1, len(s)-1)
+    lo = i.numerator // i.denominator; hi = min(lo+1, len(s)-1)
     return s[lo] + (s[hi]-s[lo])*(i-lo)
 
 ame = json.load(open(os.path.join(ROOT, "qou-mass/src/qou_mass/data/ame2020.json")))["entries"]
@@ -43,38 +53,40 @@ for e in ame:
 def band(a): 
     for n, lo, hi in BANDS:
         if lo <= a <= hi: return n
-out = {"S_q0_assumed": S_Q0, "eps_me": float(EPS_ME), "eps_q0": float(EPS_Q0), "bands": {}}
+out = {"S_q0_assumed": S_Q0, "eps_me": ns(EPS_ME), "eps_q0": ns(EPS_Q0), "bands": {}}
 # free neutron
-fn = dict(Q_keV=float(QN), F1=float(QN_U/QN), amp_Qn=1.0, F2_me=float(EPS_ME), F2_q0=float(S_Q0*EPS_Q0))
+fn = dict(Q_keV=ns(QN), F1=ns(QN_U/QN), amp_Qn="1", F2_me=ns(EPS_ME), F2_q0=ns(S_Q0*EPS_Q0))
 out["bands"]["A=1 free n"] = fn
 for n, lo, hi in BANDS[1:]:
     ts = [t for t in T if band(t["A"]) == n]
     if not ts: continue
     F1 = [t["U"]/t["Q"] for t in ts]; amp = [t["B"]/t["Q"] for t in ts]; ampn = [QN/t["Q"] for t in ts]
     req = [F("0.01")/a for a in amp]                         # binding accuracy needed for 1 % Q
-    f2 = [S_Q0*EPS_Q0*a + EPS_ME*0 for a in amp]            # q0 sensitivity amplified by B/Q; m_e is common-mode
-    f3 = [F("34.3e-3")*F(t["Z"])**F("1.39") / t["Q"] for t in ts] if False else [ (34.3e-3*float(t["Z"])**1.39)/float(t["Q"]) for t in ts]
+    f2 = [S_Q0*EPS_Q0*a for a in amp]                       # q0 sensitivity amplified by B/Q; m_e is common-mode
+    # Thomas-Fermi electron-binding difference 34.3 Z^1.39 eV (keV units); irrational power in mpmath, rationalised for display
+    f3 = [F(str(nstr(mpf("34.3e-3") * mpf(t["Z"])**mpf("1.39"), 30))) / t["Q"] for t in ts]
     em = [t["err_model"] for t in ts if "err_model" in t]
-    b = dict(N=len(ts), amp_B_over_Q_med=float(median(amp)), amp_Qn_over_Q_med=float(median(ampn)),
-             amp_B_over_Q_p16=float(pct(amp,.16)), amp_B_over_Q_p84=float(pct(amp,.84)),
-             F1_med=float(median(F1)), F1_p16=float(pct(F1,.16)), F1_p84=float(pct(F1,.84)),
-             F1_below_1pct=sum(1 for x in F1 if x < F("0.01"))/len(F1), F1_below_0p1pct=sum(1 for x in F1 if x < F("0.001"))/len(F1),
-             F2_q0_med=float(median(f2)), F2_me=float(EPS_ME), F3_e_binding_med=float(median(f3)),
-             req_binding_for_1pct_med=float(median(req)), req_binding_for_1pct_p16=float(pct(req,.16)),
-             N_model=len(em), model_err_med=float(median(em)) if em else None,
-             irreducible_share_sq=(float(median(F1))/float(median(em)))**2 if em else None)
+    mF1, mem = median(F1), (median(em) if em else None)
+    b = dict(N=len(ts), amp_B_over_Q_med=ns(median(amp)), amp_Qn_over_Q_med=ns(median(ampn)),
+             amp_B_over_Q_p16=ns(pct(amp, F(16, 100))), amp_B_over_Q_p84=ns(pct(amp, F(84, 100))),
+             F1_med=ns(mF1), F1_p16=ns(pct(F1, F(16, 100))), F1_p84=ns(pct(F1, F(84, 100))),
+             F1_below_1pct=ns(F(sum(1 for x in F1 if x < F("0.01")), len(F1))), F1_below_0p1pct=ns(F(sum(1 for x in F1 if x < F("0.001")), len(F1))),
+             F2_q0_med=ns(median(f2)), F2_me=ns(EPS_ME), F3_e_binding_med=ns(median(f3)),
+             req_binding_for_1pct_med=ns(median(req)), req_binding_for_1pct_p16=ns(pct(req, F(16, 100))),
+             N_model=len(em), model_err_med=ns(mem) if em else None,
+             irreducible_share_sq=ns((mF1/mem)**2) if em else None)
     out["bands"][n] = b
 ts = T
 em = [t["err_model"] for t in ts if "err_model" in t]
 F1 = [t["U"]/t["Q"] for t in ts]
-out["all"] = dict(N=len(ts), F1_med=float(median(F1)), F1_below_1pct=sum(1 for x in F1 if x<F("0.01"))/len(F1),
-                  model_err_med=float(median(em)), N_model=len(em))
+out["all"] = dict(N=len(ts), F1_med=ns(median(F1)), F1_below_1pct=ns(F(sum(1 for x in F1 if x < F("0.01")), len(F1))),
+                  model_err_med=ns(median(em)), N_model=len(em))
 # assertions (preregistered expectations)
 b = out["bands"]
 checks = {
- "E1_F1_med_below_1pct_A_lt_151": all(b[k]["F1_med"] < 0.01 for k in ("2-16","17-56","57-150")),
- "E2_F2_much_smaller_than_F1": all(b[k]["F2_q0_med"] < 1e-3*b[k]["F1_med"] for k in b if k != "A=1 free n"),
- "E4_irreducible_share_lt_1e-3": all(b[k]["irreducible_share_sq"] < 1e-3 for k in b if k != "A=1 free n" and b[k]["irreducible_share_sq"] is not None),
+ "E1_F1_med_below_1pct_A_lt_151": all(mpf(b[k]["F1_med"]) < mpf("0.01") for k in ("2-16","17-56","57-150")),
+ "E2_F2_much_smaller_than_F1": all(mpf(b[k]["F2_q0_med"]) < mpf("1e-3")*mpf(b[k]["F1_med"]) for k in b if k != "A=1 free n"),
+ "E4_irreducible_share_lt_1e-3": all(mpf(b[k]["irreducible_share_sq"]) < mpf("1e-3") for k in b if k != "A=1 free n" and b[k]["irreducible_share_sq"] is not None),
 }
 out["checks"] = checks
 wit = {"engine": "python", "computation": "beta-error-floor", "scriptFile": "beta_error_floor_probe.py",
