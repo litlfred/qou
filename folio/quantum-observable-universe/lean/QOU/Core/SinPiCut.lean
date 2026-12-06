@@ -145,4 +145,24 @@ theorem sinPiCut_reflect {r : ℚ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : sinPiCut (1 -
   · have : 1 - r ≤ 1 / 2 := by linarith [not_le.mp h]
     rw [dif_pos this, dif_neg h]
 
+/-! ## `sin(rπ)` for `r ∈ [0, 2]`, signed -/
+
+/-- `sin(rπ)` for `r ∈ [0, 2]`: `sin((r−1)π) = −sin(rπ)` above `1`. -/
+noncomputable def sinPiCut2 (r : ℚ) : Cut ℚ :=
+  if r ≤ 1 then sinPiCut r
+  else QOU.Core.CutArithmeticSigned.Cut.neg (sinPiCut (r - 1))
+
+theorem sinPiCut2_located {r : ℚ} (h0 : 0 ≤ r) (h2 : r ≤ 2) : (sinPiCut2 r).Located := by
+  unfold sinPiCut2
+  split_ifs with h
+  · exact sinPiCut_located h0 h
+  · exact QOU.Core.CutArithmeticSigned.Cut.neg_located
+      (sinPiCut_located (by linarith [not_le.mp h]) (by linarith))
+
+/-- `cos(rπ) = sin((1/2 + r)π)` for `r ∈ [−1/2, 3/2]`. -/
+noncomputable def cosPiCut2 (r : ℚ) : Cut ℚ := sinPiCut2 (1 / 2 + r)
+
+theorem cosPiCut2_located {r : ℚ} (h0 : -1 / 2 ≤ r) (h2 : r ≤ 3 / 2) :
+    (cosPiCut2 r).Located := sinPiCut2_located (by linarith) (by linarith)
+
 end QOU.Core.SinPiCut
