@@ -8,6 +8,6 @@ AME2020 direct      proton-muon swing -0.049482265
 CODATA2022 derived  proton-muon swing -0.049482079
    proton  gap to -2: 11.977 %   S_leak=c3+Vol41: 0.26942835
    muon    gap to -2: 14.451 %   S_leak=c3+Vol41: 0.31891043
-AME2020 direct      q*=1.10997859303152  inside [q_p,q_mu]=True  (q*-q_p)/q_p = 9.2616 ppb
-CODATA2022 derived  q*=1.10997851255862  inside [q_p,q_mu]=False  (q*-q_p)/q_p = -63.238 ppb
+AME2020 direct      S(proton)=-0.039459364  S(muon)=0.010022901  sign change between anchors (q* exists there)=True
+CODATA2022 derived  S(proton)=0.26942835  S(muon)=0.31891043  sign change between anchors (q* exists there)=False
 Q edition shift (MeV): 1.4931e-7  ppb: 190.85213

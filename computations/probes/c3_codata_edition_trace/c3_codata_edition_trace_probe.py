@@ -16,14 +16,15 @@ from pathlib import Path
 _COMP = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_COMP)); sys.path.insert(0, str(_COMP / "qbeta"))
 import _path_bridge  # noqa: F401,E402
-from mpmath import mp, mpf, nstr, findroot  # noqa: E402
+from mpmath import mp, mpf, nstr  # noqa: E402
+from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV, Q_BETA_MEV_ERR  # noqa: E402
 from codata_2022_source import Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.constants import q_muon_at  # noqa: E402
 from qbeta_utils import c3_target_at  # noqa: E402
 
-mp.dps = 50
+mp.dps = COMPUTE_DPS
 m_e = mpf(M_E_MEV)
 vol41 = 2 * mp.clsin(2, mp.pi / 3)
 targets = {"AME2020 direct": (mpf(str(Q_BETA_MEV_AME)), mpf(str(Q_BETA_MEV_AME_ERR))),
@@ -47,10 +48,11 @@ for n in targets:
         print(f"   {a:7s} gap to -2: {nstr(100 * abs(v + 2) / 2, 5)} %   "
               f"S_leak=c3+Vol41: {nstr(v + vol41, 8)}")
 for n, (Q, _) in targets.items():
-    qs = findroot(lambda x: c3_target_at(x, Q, m_e, convention="C") + vol41,
-                  (anchors["proton"] + anchors["muon"]) / 2)
-    lo, hi = sorted(anchors.values())
-    print(f"{n:19s} q*={nstr(qs, 15)}  inside [q_p,q_mu]={lo <= qs <= hi}  "
-          f"(q*-q_p)/q_p = {nstr((qs - anchors['proton']) / anchors['proton'] * mpf(10)**9, 5)} ppb")
+    # S(q) = c3(q) + Vol(4_1): a zero q* between the anchors exists iff S changes sign
+    # across them (no root-finding needed to decide that).
+    s_p = c3_target_at(anchors["proton"], Q, m_e, convention="C") + vol41
+    s_m = c3_target_at(anchors["muon"], Q, m_e, convention="C") + vol41
+    print(f"{n:19s} S(proton)={nstr(s_p, 8)}  S(muon)={nstr(s_m, 8)}  "
+          f"sign change between anchors (q* exists there)={(s_p > 0) != (s_m > 0)}")
 dq = targets["CODATA2022 derived"][0] - targets["AME2020 direct"][0]
 print("Q edition shift (MeV):", nstr(dq, 8), " ppb:", nstr(dq / targets["AME2020 direct"][0] * mpf(10)**9, 8))

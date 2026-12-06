@@ -120,7 +120,7 @@ theorem not_bar_even_of_sq_ne_one {R : Type*} [CommRing R]
 
 The fibre-side spec for the `c_k` evaluation map (handed to the z→c_k f-map
 keystone, PR #3458). The observed cross-anchor `c_3` swing
-(`c_3(q_p) = −2.0693` proton [AME-2020 Q; CODATA-2022 re-extraction −1.7605, σ≈0.79]; vs `−2.01986031` muon at the CODATA-2022 pin —
+(`c_3(q_p) = −2.0693` proton vs `−2.01986031` muon at the CODATA-2022 pin —
 `−2.02020024` was the superseded CODATA-2018 one; `Δq = 1.28×10⁻⁸`) demands a
 slope `dc_3/dq ≈ 3.84×10⁶`, which for a **smooth real function of `q`** requires
 a singularity within `≈ 5.4×10⁻⁷` of `q_0` (the real-`q` impossibility, PR
