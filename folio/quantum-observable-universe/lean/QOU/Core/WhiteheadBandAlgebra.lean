@@ -60,7 +60,7 @@ theorem prod_Icc_reflect {R : Type*} [CommMonoid R] (f : ℕ → R) {M k : ℕ} 
 /-- **The symmetric split.**  For a positive reflection-symmetric sequence `S` on `0..M` with
 `S (⌊M/2⌋ + m) ≤ S ⌊M/2⌋`, the sum is twice the right half minus a middle correction
 `E ∈ [0, 2 S ⌊M/2⌋]`. -/
-theorem sym_split {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+theorem sym_split {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (S : ℕ → R) (M : ℕ)
     (hrefl : ∀ k, k ≤ M → S (M - k) = S k) (hpos : ∀ k, k ≤ M → 0 < S k)
     (hpk : ∀ m, M / 2 + m ≤ M → S (M / 2 + m) ≤ S (M / 2)) :
@@ -109,22 +109,15 @@ theorem sin_sub_mul_sin_add_of_sq_add_sq {R : Type*} [CommRing R] (s₁ c₁ s�
   have e2 : c₂ ^ 2 = 1 - s₂ ^ 2 := by linear_combination h₂
   linear_combination (s₁ ^ 2) * e2 - (s₂ ^ 2) * e1
 
-/-- `σ = (M+1)h/2 = p/4 + h/4` for `h = p/(2M+1)`. -/
-theorem half_sum_shift {R : Type*} [Field R] [CharZero R] (M : ℕ) (p : R) :
-    ((M : R) + 1) * (p / ((2 * M + 1 : ℕ) : R)) / 2
-      = p / 4 + p / ((2 * M + 1 : ℕ) : R) / 4 := by
-  have hN : ((2 * M + 1 : ℕ) : R) ≠ 0 := by exact_mod_cast (by omega : 2 * M + 1 ≠ 0)
-  push_cast at hN ⊢
-  have hN' : (1 + (M : R) * 2) ≠ 0 := by intro h; apply hN; linear_combination h
-  field_simp
-  ring_nf
-  field_simp
-  ring
+/-- `σ = (M+1)h/2 = p/4 + h/4` for `h = p/(2M+1)`, multiplied out: from `(2M+1)·h = p`,
+`2·((M+1)·h) = p + h`. -/
+theorem half_sum_shift {R : Type*} [CommRing R] (M : ℕ) (p h : R) (hh : (2 * (M : R) + 1) * h = p) :
+    2 * (((M : R) + 1) * h) = p + h := by
+  rw [← hh]; ring
 
-/-- The offset at `k₀ + j`: `(2(k₀+j) + 1 − M)·h/2 = (2j + (2k₀+1−M))·h/2`. -/
-theorem offset_peak_add {R : Type*} [Field R] (M k₀ j : ℕ) (h : R) :
-    (2 * ((k₀ + j : ℕ) : R) + 1 - M) * h / 2
-      = ((2 * (j : R)) + (2 * (k₀ : R) + 1 - M)) * h / 2 := by
+/-- The offset numerator at `k₀ + j`: `2(k₀+j) + 1 − M = 2j + (2k₀ + 1 − M)`. -/
+theorem offset_peak_add {R : Type*} [CommRing R] (M k₀ j : ℕ) :
+    (2 * ((k₀ + j : ℕ) : R) + 1 - M) = (2 * (j : R)) + (2 * (k₀ : R) + 1 - M) := by
   push_cast; ring
 
 end QOU.Core.WhiteheadBand
