@@ -12,7 +12,10 @@
     "obtainedFrom": "PyPI package pdg==0.1.4 (https://pypi.org/project/pdg/0.1.4/), file pdg/pdg.sqlite, the PDG's own 2024 database release (data_release_timestamp 2025-04-14 13:53:03 PDT). pdg.lbl.gov itself is refused by this session's network policy.",
     "citation": "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)",
     "dataRelease": "2025-04-14 13:53:03 PDT",
-    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns"
+    "selection": "pdgdata rows with in_summary_table = 1 and data_type in (M, G, T); values read from display_value_text, never from the REAL columns",
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
   },
   "sheets": [
     {
@@ -25,7 +28,20 @@
         "Unit"
       ],
       "rows": 936,
-      "columns": 5
+      "columns": 5,
+      "shape_source": "counted"
     }
-  ]
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Quantity",
+    "PDG id",
+    "Value",
+    "Uncertainty",
+    "Unit"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
 }

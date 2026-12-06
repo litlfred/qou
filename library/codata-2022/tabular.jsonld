@@ -9,7 +9,10 @@
     "edition": "CODATA 2022",
     "publisher": "NIST",
     "primaryUrl": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
-    "obtainedFrom": "SciPy 1.18.1 (PyPI), scipy/constants/_codata.py, block txt2022: SciPy's verbatim embed of NIST's allascii table; physics.nist.gov itself is blocked by this session's network policy"
+    "obtainedFrom": "SciPy 1.18.1 (PyPI), scipy/constants/_codata.py, block txt2022: SciPy's verbatim embed of NIST's allascii table; physics.nist.gov itself is blocked by this session's network policy",
+    "mtime": null,
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
   },
   "sheets": [
     {
@@ -21,7 +24,19 @@
         "Unit"
       ],
       "rows": 355,
-      "columns": 4
+      "columns": 4,
+      "shape_source": "counted"
     }
-  ]
+  ],
+  "n_sheets": 1,
+  "header_vocabulary": [
+    "Quantity",
+    "Value",
+    "Uncertainty",
+    "Unit"
+  ],
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  }
 }
