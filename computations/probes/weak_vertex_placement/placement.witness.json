@@ -73,5 +73,7 @@
  "P1": true,
  "P2": true,
  "P3": true,
- "scope": "(a) exact, no measured input, nothing selected, nothing wired"
+ "scope": "(a) exact, no measured input, nothing selected, nothing wired",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact symbolic H_3 trace in generic q; never reads q0"
 }

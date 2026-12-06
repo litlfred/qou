@@ -4,6 +4,7 @@ Preregistered in PREREGISTRATION.md. mpmath mpf only. Zeros by sign-change isola
 refinement to width < 1e-25, signs checked at 60 and 80 digits, completeness by interlacing
 (Neumann) or by the bound-state counting theorem (finite well)."""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 from mpmath import mp
@@ -145,8 +146,8 @@ def main():
             h, cl, tot = score(build(fin, 208, C, U))
             sens[f"depth x{fac}, C={name}"] = dict(hits=h, closures=cl, bound_states=tot)
     res["EXPLORATORY depth sensitivity, A=208"] = sens
-    print(json.dumps(res, indent=1))
-    (HERE / "result.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+    (HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

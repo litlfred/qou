@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Lone-edge share from Stokes walk geometry (PREREGISTRATION.md, committed first). mpmath only.
 Needs TetrahedralSimplicialEvaluator.strong_contact_budget_mev (PR 12115); pass its file dir as argv[1] if not on main."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import json, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -59,10 +61,10 @@ import statistics
 out["median_abs_A2_30_POST_HOC"] = {r: mp.nstr(statistics.median([abs(v[r]) for v in rows.values()]), 6) for r in SH}
 out["within10pct_POST_HOC"] = {r: sum(1 for v in rows.values() if abs(v[r]) <= 10) for r in SH}
 out["n_nuclei"] = len(rows)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 (HERE / "lone-edge-share.witness.json").write_text(json.dumps(
     {"schema": "witness/v1", "producer": "computations/probes/lone_edge_share/lone_edge_share_probe.py", "audit_only": True,
-     "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "comparison column only", "result": out}, indent=1) + "\n")
+     "free_parameters": 0, "q0Anchor": "proton", "reads_measured_values": "comparison column only", "result": out}, indent=1, default=_mpf_strict_json_default) + "\n")
 if __name__ == "__main__" and "--rows" in sys.argv:
     for zn in ((3, 3), (6, 6), (8, 8), (10, 10), (14, 14), (13, 14)):
         print(zn, {r: mp.nstr(v, 5) for r, v in rows[zn].items()})
@@ -86,7 +88,7 @@ if __name__ == "__main__" and "--paired" in sys.argv:
     for (Z, N), v in pop.items():
         byA.setdefault(Z + N, []).append(v)
     P["per_A_median_signed_R0_R4"] = {A: (mp.nstr(statistics.median([x["R0"] for x in vs]), 4), mp.nstr(statistics.median([x["R4"] for x in vs]), 4), len(vs)) for A, vs in sorted(byA.items())}
-    print(json.dumps(P, indent=1))
-    (HERE / "lone-edge-share-paired.witness.json").write_text(json.dumps(
+    print(json.dumps(P, indent=1, default=_mpf_strict_json_default))
+    (HERE / "lone-edge-share-paired.witness.json").write_text(json.dumps(q0_stamped(
         {"schema": "witness/v1", "producer": "computations/probes/lone_edge_share/lone_edge_share_probe.py --paired", "audit_only": True,
-         "free_parameters": 0, "reads_measured_values": "comparison column and population cut", "result": P}, indent=1) + "\n")
+         "free_parameters": 0, "reads_measured_values": "comparison column and population cut", "result": P}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")

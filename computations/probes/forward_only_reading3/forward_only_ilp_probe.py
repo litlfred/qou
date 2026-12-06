@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped
 import sys, json, itertools, warnings
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -61,4 +62,4 @@ for L in (2, 3, 4):
 sup = all("min_E" in res[f"L{L}"]["A+"] and abs(mp.mpf(res[f"L{L}"]["A+-"]["min_E"]) - mp.mpf(res[f"L{L}"]["A+"]["min_E"])) < 1e-12 for L in (2, 3, 4))
 ref = any(("min_E" not in res[f"L{L}"]["A+"]) or mp.mpf(res[f"L{L}"]["A+-"]["min_E"]) < mp.mpf(res[f"L{L}"]["A+"]["min_E"]) - 1e-12 for L in (2, 3, 4))
 res["outcome"] = "REFUTED" if ref else ("SUPPORTED" if sup else "not decided by the cost")
-print(res["outcome"]); (H / "forward-only-ilp.witness.json").write_text(json.dumps(res, indent=1, default=str))
+print(res["outcome"]); (H / "forward-only-ilp.witness.json").write_text(json.dumps(q0_stamped(res, "proton"), indent=1, default=str))

@@ -44,7 +44,7 @@ def main() -> int:
     wb = WitnessBuilder("qbeta-c3-three-rung-probe", engine="mpmath")
 
     q_mp = Q_MP
-    target_c3 = mpf("-2.06934257711516783787971951725")
+    target_c3 = __import__("qbeta_utils").c3_proton_extracted(60)
 
     hbar_q = (q_mp - 1) / q_mp
     base = -(q_mp ** 2 + q_mp ** -2)
