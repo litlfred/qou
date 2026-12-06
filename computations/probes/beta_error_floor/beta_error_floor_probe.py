@@ -2,7 +2,8 @@
 import json, os, sys, hashlib, datetime
 from fractions import Fraction as F
 from mpmath import mp, mpf, nstr
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(50)
 
 def median(xs):
     s = sorted(xs); n = len(s)

@@ -9,7 +9,8 @@ of any physical claim.
 import itertools
 from mpmath import mp, mpf, mpc, matrix, polyroots, pi, sqrt, eig, arg, acos, fabs, nstr, lu_solve, svd_c, mpmathify
 
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(60)
 I = mpc(0, 1)
 
 
