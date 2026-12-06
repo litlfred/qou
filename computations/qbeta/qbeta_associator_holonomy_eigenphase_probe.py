@@ -27,7 +27,7 @@ kap2=-tr(K2)/4
 try:
     from mpmath import mp,mpf,zeta,pi,log,sqrt
     from qou_substrate import set_compute_dps, q_at
-    mp.dps=25
+    set_compute_dps()
     h=log(q_at()); a=h**2/24; b=zeta(3)*h**3/(2*pi)**3; kap=sqrt(mpf(kap2.numerator)/kap2.denominator)
     th_even=a*kap; th_kz=sqrt((a*kap)**2+36*b**2)
     print("theta(even rational, through deg 3) =",mp.nstr(th_even,10))
