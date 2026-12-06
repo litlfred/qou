@@ -44,9 +44,9 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 | Kind of derived quantity | Floor even if the theory is exact | Where the floor comes from | Reading |
 |---|---:|---|---|
 | Exact identities of the trace (Hecke, Markov, $q$-integer identities) | below `1e-50` | exact arithmetic | no empirical floor |
-| Dimensionless ratios built from $q_0$ | `8.3e-13` times the sensitivity $s = d\ln O/d\ln q_0$ (`10` assumed as an upper bound, so at most `8e-12`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
+| Dimensionless ratios built from $q_0$ | `8.3e-13` times the sensitivity $s = d\ln O/d\ln q_0$ (`10` assumed as an upper bound, so at most `8.3e-12`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
 | Dimensional quantities in MeV | `3.13e-10` (`0.313 ppb`) | $m_e$ uncertainty (CODATA 2022), common to all energies | the floor of every mass row |
-| Free-neutron $Q_{\beta^-}$ ($782.347\;\mathrm{keV}$) | `5.11e-07` (`0.51 ppm`) | AME2020 uncertainty $0.0004\;\mathrm{keV}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
+| Free-neutron $Q_{\beta^-}$ ($782.347\;\mathrm{keV}$) | `5.11e-7` (`0.511 ppm`) | AME2020 uncertainty $0.0004\;\mathrm{keV}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
 | Nuclear $\beta^-$ $Q$ values, by mass band | table below | AME2020 uncertainty of $Q$, amplified binding errors | table below |
 
 **Nuclear $\beta^-$ decay, by mass band** (`1,013` measured transitions with $Q > 10\;\mathrm{keV}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today" is the median $|\Delta Q|/Q$ of the production binding with the measured $Q_n$ (so only binding enters), with the number of transitions.
@@ -55,8 +55,8 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Very low-$A$ ($2\text{--}16$) | `31` | `3.76` | `0.06%` (`0.002%` to `0.48%`) | `97%` | `3.1e-11` | `0.266%` | `71%` (`27`) |
 | Low/mid-$A$ ($17\text{--}56$) | `175` | `34.6` | `0.17%` (`0.017%` to `1.1%`) | `82%` | `2.9e-10` | `0.0289%` | `77%` (`175`) |
-| High-$A$ ($57\text{--}150$) | `514` | `178` | `0.16%` (`0.048%` to `0.68%`) | `89%` | `1.5e-09` | `0.0056%` | `110%` (`514`) |
-| Very high-$A$ ($\ge 151$) | `293` | `810` | `0.4%` (`0.088%` to `1.7%`) | `73%` | `6.7e-09` | `0.00123%` | `301%` (`293`) |
+| High-$A$ ($57\text{--}150$) | `514` | `178` | `0.16%` (`0.048%` to `0.68%`) | `89%` | `1.5e-9` | `0.0056%` | `110%` (`514`) |
+| Very high-$A$ ($\ge 151$) | `293` | `810` | `0.4%` (`0.088%` to `1.7%`) | `73%` | `6.7e-9` | `0.00123%` | `301%` (`293`) |
 
 **What to expect.**
 
@@ -610,6 +610,6 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json`](computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json) | `d0c4844689ed` | `allPassed: true` | §3.4a (tau_n outer-correction row, conditional) |
 | [`computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json`](computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json) | `d6a8a7d4bcbe` | `allPassed: true` | §3.4a (mu_p/mu_n row, conditional) |
 | [`computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json`](computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json) | `7ca927e9065d` | `allPassed: true` | §2, §3.3a, §3.7a, §4 |
-| [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json) | `633f810a6189` | `allPassed: true` | §1b (error floors and what to expect for beta-decay Q) |
+| [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json) | `92ef328f00ce` | `allPassed: true` | §1b (error floors and what to expect for beta-decay Q) |
 | [`computations/pauli-ladder-conditional.witness.json`](computations/pauli-ladder-conditional.witness.json) | `de0bf996a18d` | `allPassed: true` | §2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional) |
 | [`computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json) | `7dcd0d05cd07` | `allPassed: true` | §2, §3.4b (production-binding beta row) |

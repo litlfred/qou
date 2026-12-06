@@ -344,10 +344,26 @@ def _rel_to_repo(p: Path) -> str:
         return str(p)
 
 
-def _pct_s(x: float) -> str:
-    """Relative error as a percent string with 2 significant figures."""
-    v = x * 100
-    return f"{v:.0f}%" if v >= 10 else f"{v:.2g}%"
+def _pct_s(x: Any) -> str:
+    """Relative error (decimal string or mpf) as a percent string, 2 significant figures."""
+    v = _m(x) * HUNDRED
+    return f"{_g(v, 2)}%"
+
+
+def _g(x: Any, sig: int = 3) -> str:
+    v = _m(x)
+    if abs(v) >= mpf(10) ** sig:
+        return str(int(nint(v)))
+    r = mp.nstr(v, sig, min_fixed=-6, max_fixed=sig + 3)
+    return r[:-2] if r.endswith(".0") else r
+
+
+def _ipct(x: Any) -> str:
+    return str(int(nint(_m(x) * HUNDRED)))
+
+
+def _e(x: Any, sig: int = 2) -> str:
+    return _fmt_sci(_m(x), sig)
 
 
 def _error_floor_block(ef: dict[str, Any]) -> str:
@@ -361,10 +377,10 @@ def _error_floor_block(ef: dict[str, Any]) -> str:
     for n in names:
         r = b[n]
         rows.append(
-            f"| {lab[n]} | `{r['N']}` | `{r['amp_B_over_Q_med']:.3g}` | "
+            f"| {lab[n]} | `{r['N']}` | `{_g(r['amp_B_over_Q_med'])}` | "
             f"`{_pct_s(r['F1_med'])}` (`{_pct_s(r['F1_p16'])}` to `{_pct_s(r['F1_p84'])}`) | "
-            f"`{r['F1_below_1pct']*100:.0f}%` | `{r['F2_q0_med']:.1e}` | "
-            f"`{r['req_binding_for_1pct_med']*100:.3g}%` | `{_pct_s(r['model_err_med'])}` (`{r['N_model']}`) |"
+            f"`{_ipct(r['F1_below_1pct'])}%` | `{_e(r['F2_q0_med'])}` | "
+            f"`{_g(_m(r['req_binding_for_1pct_med'])*HUNDRED)}%` | `{_pct_s(r['model_err_med'])}` (`{r['N_model']}`) |"
         )
     al = ef["all"]
     return rf"""## 1b. What Accuracy to Expect: Error Floors for Derived Formulas
@@ -376,9 +392,9 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 | Kind of derived quantity | Floor even if the theory is exact | Where the floor comes from | Reading |
 |---|---:|---|---|
 | Exact identities of the trace (Hecke, Markov, $q$-integer identities) | below `1e-50` | exact arithmetic | no empirical floor |
-| Dimensionless ratios built from $q_0$ | `{ef['eps_q0']:.1e}` times the sensitivity $s = d\ln O/d\ln q_0$ (`{ef['S_q0_assumed']}` assumed as an upper bound, so at most `{ef['eps_q0']*ef['S_q0_assumed']:.0e}`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
-| Dimensional quantities in MeV | `{ef['eps_me']:.2e}` (`{ef['eps_me']*1e9:.3f} ppb`) | $m_e$ uncertainty (CODATA 2022), common to all energies | the floor of every mass row |
-| Free-neutron $Q_{{\beta^-}}$ ($782.347\;\mathrm{{keV}}$) | `{fn['F1']:.2e}` (`{fn['F1']*1e6:.2f} ppm`) | AME2020 uncertainty $0.0004\;\mathrm{{keV}}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
+| Dimensionless ratios built from $q_0$ | `{_e(ef['eps_q0'])}` times the sensitivity $s = d\ln O/d\ln q_0$ (`{ef['S_q0_assumed']}` assumed as an upper bound, so at most `{_e(_m(ef['eps_q0'])*ef['S_q0_assumed'], 1)}`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
+| Dimensional quantities in MeV | `{_e(ef['eps_me'], 3)}` (`{_g(_m(ef['eps_me'])*TEN_9, 3)} ppb`) | $m_e$ uncertainty (CODATA 2022), common to all energies | the floor of every mass row |
+| Free-neutron $Q_{{\beta^-}}$ ($782.347\;\mathrm{{keV}}$) | `{_e(fn['F1'], 3)}` (`{_g(_m(fn['F1'])*TEN_6, 3)} ppm`) | AME2020 uncertainty $0.0004\;\mathrm{{keV}}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
 | Nuclear $\beta^-$ $Q$ values, by mass band | table below | AME2020 uncertainty of $Q$, amplified binding errors | table below |
 
 **Nuclear $\beta^-$ decay, by mass band** (`{al['N']:,}` measured transitions with $Q > 10\;\mathrm{{keV}}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today" is the median $|\Delta Q|/Q$ of the production binding with the measured $Q_n$ (so only binding enters), with the number of transitions.
@@ -389,10 +405,10 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 
 **What to expect.**
 
-1. **Theory-limited spread of the beta-decay table: about `{al['F1_med']*100:.2g}%` median, and `{al['F1_below_1pct']*100:.0f}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{b['2-16']['F1_med']*100:.2g}%` for light nuclei to `{b['>=151']['F1_med']*100:.2g}%` for the heaviest bands, whose $Q$ values are measured least well.
+1. **Theory-limited spread of the beta-decay table: about `{_g(_m(al['F1_med'])*HUNDRED, 2)}%` median, and `{_ipct(al['F1_below_1pct'])}%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `{_g(_m(b['2-16']['F1_med'])*HUNDRED, 2)}%` for light nuclei to `{_g(_m(b['>=151']['F1_med'])*HUNDRED, 2)}%` for the heaviest bands, whose $Q$ values are measured least well.
 2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{{5}}$ to $10^{{7}}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
-3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{b['57-150']['req_binding_for_1pct_med']*100:.1g}%` (high-$A$ median) or better, against a present binding error of about `5%`. Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
-4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{b['57-150']['F3_e_binding_med']*100:.2g}%` of $Q$ at high $A$ and `{b['>=151']['F3_e_binding_med']*100:.2g}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
+3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `{_g(_m(b['57-150']['req_binding_for_1pct_med'])*HUNDRED, 1)}%` (high-$A$ median) or better, against a present binding error of about `5%`. Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
+4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{{1.39}}\;\mathrm{{eV}}$ (Thomas–Fermi estimate, comparison context only): median `{_g(_m(b['57-150']['F3_e_binding_med'])*HUNDRED, 2)}%` of $Q$ at high $A$ and `{_g(_m(b['>=151']['F3_e_binding_med'])*HUNDRED, 2)}%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
 
 *Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
 """
