@@ -1,0 +1,10 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ahmedovduru1998",
+  "type": "article",
+  "title": "Green Function on the Quantum Plane",
+  "author": [{"family":"Ahmedov","given":"H."},{"family":"Duru","given":"I. H."}],
+  "issued": {"date-parts": [[1998]]},
+  "URL": "https://arxiv.org/abs/math/9812108",
+  "note": "ACCESS: arXiv math/9812108v1 (open); light ingest only. Hahn-Exton q-Bessel function as zonal spherical function on E_q(2)/U(1); q-Hankel Green function."
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bao-song2022-symmetric-subgroup-schemes",
+  "type": "article",
+  "title": "Symmetric subgroup schemes, Frobenius splittings, and quantum symmetric pairs",
+  "author": [
+    {
+      "family": "Bao",
+      "given": "Huanchen"
+    },
+    {
+      "family": "Song",
+      "given": "Jinfeng"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "number": "arXiv:2212.13426",
+  "note": "ACCESS: arXiv open page; v1 27 Dec 2022, math.RT, 65 pp. Context for Frobenius/divided-power structures on quantum symmetric pairs. UNVERIFIED: journal venue. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

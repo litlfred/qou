@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "panov1999",
+  "type": "article",
+  "title": "Calculation of Hirzebruch genera for manifolds acted on by the group Z/p via invariants of the action",
+  "author": [
+    {
+      "family": "Panov",
+      "given": "Taras E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "number": "math/9909081",
+  "URL": "https://ar5iv.labs.arxiv.org/html/math/9909081",
+  "note": "Light-ingest 2026-12-06: arXiv preprint (journal version not verified). Read through the ar5iv rendering (arxiv.org itself is blocked). States the signature genus Q(x)=x/tanh x with logarithm arctanh, the Â genus Q(x)=(x/2)/sinh(x/2) with logarithm 2 arcsinh(u/2), and F(u,v)=g^{-1}(g(u)+g(v)). Does NOT state the law (u+v)/(1+uv) in the portion read."
+}
