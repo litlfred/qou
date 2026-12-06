@@ -47,3 +47,12 @@ Crossref and arXiv are blocked in this container, so no DOI was resolved. Unveri
 | Quantum 6j-symbols, state sums, topological quantum computation | 6j, Quanta | Pachner / pentagon block; Kauffman-Lomonaco held entries |
 
 None of these papers closes an open gap, and no claim in the corpus changed.
+
+## Addendum: two more files (1208.2521v1, 9404217v1)
+
+Both arrived.
+
+- `1208.2521v1` (Koornwinder-Swarttouw, q-analogues of the Fourier and Hankel transforms) is already held as `koornwinderswarttouw1992` and `library/arxiv-1208.2521v1`. No change.
+- `9404217v1` (Koelink-Swarttouw, q-analogue of Graf's addition formula for the Hahn-Exton q-Bessel function) is new: entry `koelink-swarttouw1994graf`, journal fields UNVERIFIED, no PDF committed.
+
+Routing: both go to the q-Askey / q-Bessel dispersion audit thread (PR 11039), next to `koelink1994` and `koelink-swarttouw-1994`. Neither closes a gap.
