@@ -56,3 +56,13 @@ Preregistered in `PREREGISTRATION_POTTS_NORMALISED.md` before the run (commit be
 
 Mean |error| on the 15 nuclei A = 3..8: **42.43 %** against 13.88 % for n_t/n_e (by A: 3 9.6, 5 6.7, 6 47.5, 7 39.2, 8 61.7). All four preregistered predictions failed: P1 (x4(3) in [0.251, 0.427]), P2 (smooth and below the triangle exponent), P3 (beats 13.88 %), P4 (sign stable). x4 is negative at every A, i.e. the implied share exceeds 1, and the sign of tau_P flips between A = 5 and 6.
 Reading: the normalisation that is right on trees is not a weight on graphs with cycles; cycles bring |tau_P| above 1. Scope (a): excludes this normalised Potts map on the contact graph, not the Tait graph of the closure or a different state-sum. Exponent stays assumed; the row stays Conditional; nothing wired.
+
+## Addendum: Tait graph of the closure of the edge word (D5, Reading)
+Preregistered in `PREREGISTRATION_TAIT.md` before the run; probe `tait_probe.py`, witness `tait.witness.json`. Reading asked for by the coordinator: take the Tait graph T(w) of the closure of the edge word (letters C(i,k) = s_{k-1}..s_i..s_{k-1}^-1) and run the Potts sum on it. Built the signed checkerboard graph and summed all states exactly (mpf, loops = 2k(S) + |S| - |V|).
+
+| A | crossings | V(T) | contact n_e | Potts on T(w) | tl_core run | difference |
+|---|---|---|---|---|---|---|
+| 3 | 5 | 3 | 3 | 0.691166478358445 | 0.691166478358445 | 5.9e-31 |
+| 4 | 14 | 8 | 6 | 0.490060478415751 | 0.490060478415751 | 4.4e-28 |
+
+P1 held: the Tait-graph Potts sum equals the TL braid trace of the word. So this candidate is D1 rewritten (23.85 % mean error, letter-order dependent), not a new test. T(w) has 2(k-i)-1 edges per letter (5 and 14 edges against 3 and 6 contact edges), so it is not the contact graph, and it changes with letter order. A >= 5 not run (2^crossings), the equivalence there is the standard Potts/bracket theorem, not a result here. Scope (a): the identification "contact graph = Tait graph of its closure" is unavailable as a derivation, and the Tait route returns the order-dependent braid trace. Exponent stays assumed.
