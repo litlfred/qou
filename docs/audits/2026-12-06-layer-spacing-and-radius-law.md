@@ -54,3 +54,9 @@ Mixed forms, the surface-degenerate form, four w values and the decoy grids (w a
 
 ## Not claimed
 No derivation of w. No claim that the isospin curvature rise with A is explained: the flat decoy matches the gain. ACCURACY.md and the scorecard are not changed by this document.
+
+## Attempt to derive omega (owner, 2026-12-06 21:22Z): negative, scope (a)
+Literature first: the harmonic-oscillator shell gap hbar omega = 41 A^(-1/3) MeV (Bohr-Mottelson, held as the oscillator closures in `2026-12-04-tetra-fold-magic-shell.md`, Cook's FCC model) IS the radius law; a fixed omega is the opposite reading, an Einstein (lattice-cage) oscillator with a bond-fixed stiffness. Missing from the library: Wigner, Bethe-Bacher, Nolen-Schiffer, Fetter-Walecka.
+1. **E0 [3]_q cannot be tied to the radius law.** E0 [3]_q depends on (m_e, q0) only; the radius-law constant c = 4 eps_F depends on (m_pi, m_N, lambda_pi). The corpus holds m_pi independent of (m_e, q0) (CAL-3), so no identity in the corpus relates the two, and the matching condition 4 w = c at A = 16 fails by the factor E0 [3]_q / eps_F = 0.364. Fixed-omega and radius-law are different data, not one datum read twice.
+2. **Einstein-oscillator estimate.** omega = hbar sqrt(U1 / (m_N lambda^2)) with the ruled bond unit U1 = m_e/f = 4.500 MeV and the two ranges declared in advance (`omega_candidates.py`): lambda = lambda_pi-bar gives omega = 9.66 MeV (binding mean 8.08 %, Q median 70.6 %, i.e. R's Q); lambda = lambda_pi-bar/2 gives 19.33 MeV (10.24 %, 60.6 %). Neither equals E0 [3]_q = 12.74. The form V'' = U/lambda^2 is a stipulation (a pure exponential has no minimum; the repulsive partner is the open item of bean qou-mbfv), so this is a dimensional estimate, not a derivation.
+3. Conclusion: omega is not derived. No Lean class is added for it. Three candidate values (9.66, 12.74, 19.33) score between 8.1 and 10.2 % binding and 53 to 71 % Q; the data do not choose, and the flat-decoy result still stands.
