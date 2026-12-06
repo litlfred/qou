@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Single-strand Yukawa profile and r_s (bean qou-mbfv). See PREREGISTRATION.md. mpmath, closed forms (Lambert W), no root-finds."""
+from qou_substrate.witness import q0_stamped
 import json, sys
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
@@ -40,4 +41,4 @@ out = {"rows": rows, "within_1pct": within1, "Y3": Y3, "d_half": n(d_half, 8),
                   "Y3_within_1.5pct": abs(mp.mpf(Y3["c_eff3_at_d_half_over_q0sq_pct"])) < mp.mpf("1.5"),
                   "Y4_at_most_2_hits": len(within1) <= 2, "Y5_d_half_ne_3_2": d_half != mp.mpf(3) / 2}}
 print(json.dumps({"within_1pct": within1, "Y3": Y3, "checks": out["checks"]}, indent=1))
-(_HERE / "yukawa.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+(_HERE / "yukawa.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")

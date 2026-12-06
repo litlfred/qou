@@ -2,6 +2,7 @@
 """Hard-wall (Dirichlet) ball levels plus corpus spin-orbit C, closure test. Preregistered
 in PREREGISTRATION.md. mpmath mpf only; zeros by mpmath besseljzero."""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 from mpmath import mp
@@ -49,8 +50,8 @@ def main():
         for name, C in (("0", mp.mpf(0)), ("-(q-1)", -H), ("-(q-1)/2", -H / 2)):
             h, cl = score(levels(A, C))
             res[f"A={A}, C={name}"] = dict(hits=h, closures=cl)
-    print(json.dumps(res, indent=1))
-    (HERE / "result.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+    (HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

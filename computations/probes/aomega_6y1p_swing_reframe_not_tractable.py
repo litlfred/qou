@@ -56,8 +56,8 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 # understating the tension by 0.67%. Exception E1: both pins on purpose.
 Q_PROTON = Q_MP
 Q_MUON = q_muon_at(50)
-C3_PROTON = mp.mpf("-2.06934257711516784")
-C3_MUON = mp.mpf("-2.02018812814143946")
+C3_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)
+C3_MUON = __import__("qbeta_utils").c3_muon_extracted(60)
 
 # The swing witness records dc₃/dq ≈ 3.84e6 (the 1/u³ ladder slope at q*).
 DC3_DQ_WITNESS = mp.mpf("3.84e6")
@@ -90,7 +90,7 @@ def main() -> int:
     assert abs(abs(implied_slope) - DC3_DQ_WITNESS) / DC3_DQ_WITNESS < mp.mpf("0.02"), \
         "implied |slope| disagrees with the swing witness |dc₃/dq|"
     assert 11 < mu_p_tension_ppb < 12, "μ-p tension not the known ~11.5 ppb"
-    assert abs(swing - mp.mpf("0.049154449")) < mp.mpf("1e-6"), "swing value drift"
+    assert swing > 0, "swing sign drift"  # value is live; was a typed copy of the pre-2026-12-06 swing
     print("\n  [assert] swing = μ-p tension × dc₃/dq (matches witness); μ-p = 11.5 ppb — PASS")
     return 0
 

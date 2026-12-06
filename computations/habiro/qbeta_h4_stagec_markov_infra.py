@@ -96,7 +96,8 @@ def main() -> int:
 
     # free-neutron-decay H3 NF basis (generators 0,1 = sigma_1, sigma_2) + extras
     decay_words = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
-    extra_words = [(0, 0), (1, 1), (0, 0, 1)]
+    import named_braid_words as NBW  # noqa: E402
+    extra_words = NBW.stagec_extra_index_words()
     tol = mp.mpf("1e-40")
     assertions = []
 

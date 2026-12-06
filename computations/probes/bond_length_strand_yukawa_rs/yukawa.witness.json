@@ -141,5 +141,7 @@
   "Y3_within_1.5pct": true,
   "Y4_at_most_2_hits": false,
   "Y5_d_half_ne_3_2": true
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

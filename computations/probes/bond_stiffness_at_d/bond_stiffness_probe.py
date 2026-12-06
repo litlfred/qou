@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stiffness of the strand-pair bond at d (bean qou-mbfv). See PREREGISTRATION.md. mpmath."""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json
@@ -40,8 +41,8 @@ def main():
         "S3_unit_choice_changes_gt30pct": bool(abs(mp.mpf(r["d=3/2,eps=hbar_c/d"]["hbar_omega_MeV"]) / mp.mpf(r["d=3/2,eps=m_pi"]["hbar_omega_MeV"]) - 1) > mp.mpf("0.3")),
         "S4_sigma0_below_half_lam": bool(mp.mpf(r["d=3/2,eps=m_pi"]["sigma0_over_lam"]) < mp.mpf("0.5")),
     }
-    print(json.dumps(out["checks"], indent=1))
-    (_HERE / "bond-stiffness.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "constants (m_pi, m_N) and exp(-2d) only; never reads q0"), indent=1) + "\n")
+    print(json.dumps(out["checks"], indent=1, default=_mpf_strict_json_default))
+    (_HERE / "bond-stiffness.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "constants (m_pi, m_N) and exp(-2d) only; never reads q0"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 main()

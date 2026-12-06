@@ -72,7 +72,8 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 DPS = 60
 set_compute_dps(DPS)
 
-BOND = [(2, "sigma"), (3, "sigma_inv")] * 3   # V1^3, the canonical right-borrowing bond
+import named_braid_words as NBW  # noqa: E402
+BOND = NBW.borromean_core("gen_name", gens=(2, 3))   # V1^3, the canonical right-borrowing bond
 
 
 def nucleon(kind: str, g0: int) -> list[tuple[int, str]]:

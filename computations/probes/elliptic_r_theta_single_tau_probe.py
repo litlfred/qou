@@ -53,7 +53,7 @@ Q0_MUON = Q_MP
 # c₃ empirical values (cited; convention spread is itself part of the story).
 C3_Q1_SHADOW = mp.mpf("-2")           # q=1 canonical shadow J_Hopf(1) = -2 (KC10/KC20)
 C3_MUON = mp.mpf("-2.0202")           # muon (CAL-2) pin, q-beta-c3-continuum-geometry.md
-C3_PROTON = mp.mpf("-2.06934257711516783787971951725")  # proton pin (mult), constants
+C3_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)  # proton pin (mult), constants
 
 
 # The bound the θ-degeneration source string has always quoted ("verified to

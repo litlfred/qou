@@ -1,4 +1,5 @@
 """Required N=1 phase of the Q_beta ladder on the per-state scored base (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
 import sys, os, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
@@ -35,5 +36,5 @@ need = abs(F_req - 1)
 out["P3_c2_needed"] = mp.nstr(need / u ** 2, 6); out["P3_c3_needed"] = mp.nstr(need / u ** 3, 6)
 out["P3_holds"] = bool(need / u ** 2 >= 2000 and need / u ** 3 >= 3e5)
 out["scope"] = "scope (a), about this ladder with this phase ansatz; nothing wired"
-print(json.dumps(out, indent=1))
-json.dump(q0_stamped(out, 'proton'), open(os.path.join(HERE, "required-phase.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(q0_stamped(out, 'proton'), open(os.path.join(HERE, "required-phase.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

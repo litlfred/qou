@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Strand tube radius vs wall R_N (bean qou-mbfv). See PREREGISTRATION.md. mpmath, no root-finds."""
+from qou_substrate import codata as _codata_alpha  # noqa: E402
+from qou_substrate.witness import q0_stamped
 import json, sys
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
@@ -11,7 +13,7 @@ mp = SW.mp; P = SW.P
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 q0 = P.q_at(dps=P.WORK_DPS)
 MPI = P.ALPHA.M_PI_CHARGED_MEV
-HBARC = mp.mpf("197.3269804"); ALPHA = mp.mpf(1) / mp.mpf("137.035999")
+HBARC = mp.mpf("197.3269804"); ALPHA = mp.mpf(1) / mp.mpf(_codata_alpha.codata("inverse fine-structure constant").value_str)
 lam = HBARC / MPI                              # lambda-bar_pi in fm
 s3 = mp.sqrt(3)
 k = 2 * s3 - 3                                  # r_s / R_N
@@ -44,4 +46,4 @@ S4 = inside and (2 * r_hi / k / lam) / (2 * r_lo / k / lam) > 2
 out = {"r_s_over_R_N": n(k, 10), "r_s_need_over_lambda": n(rs_need, 8), "rows": rows, "S3_hits": S3v, "S4_window": win,
        "checks": {"S1_homogeneous_exact": bool(S1), "S2_le_one_hit": bool(S2), "S3_no_corpus_combo": len(S3v) == 0, "S4_inside_wide_window": bool(S4)}}
 print(json.dumps(out, indent=1))
-(_HERE / "tube.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+(_HERE / "tube.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")

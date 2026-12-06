@@ -1,4 +1,5 @@
 """Compute the FCC LGF at the needed orbit classes in parallel (mpmath, dps 18); cache to g_classes.json."""
+from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json, sys, time
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from multiprocessing import Pool
@@ -35,5 +36,5 @@ if __name__ == "__main__":
     cl = needed(); print(len(cl), "classes", flush=True)
     with Pool(4) as p:
         res = dict(p.imap_unordered(work, cl))
-    (HERE / "g_classes.json").write_text(json.dumps({str(k): v for k, v in res.items()}, indent=1) + "\n")
+    (HERE / "g_classes.json").write_text(json.dumps({str(k): v for k, v in res.items()}, indent=1, default=_mpf_strict_json_default) + "\n")
     print("done", flush=True)

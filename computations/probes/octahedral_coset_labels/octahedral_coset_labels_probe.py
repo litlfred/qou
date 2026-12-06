@@ -2,6 +2,7 @@
 Readings and predictions P1-P5 in PREREGISTRATION.md (committed before this ran).
 No AME value is used. All arithmetic in mpmath."""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json, os, sys
 from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 from qou_substrate.precision import f64_repr_strings  # noqa: E402
@@ -107,6 +108,6 @@ def main():
     uni = [r for r in rows if r["labels_doubled"] == [2, 2, 2]]
     out["Q4_uniform_j1_Z_full"] = uni[0]["Z_diag_A"] if uni else None
     json.dump(q0_stamped(f64_repr_strings(out), "proton"), open(os.path.join(HERE, "octahedral-coset-labels.witness.json"), "w"), indent=1, default=_mpf_json_default)
-    print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1, default=_mpf_strict_json_default))
     for r in rows: print(r["labels_doubled"], r["Z_diag_A"], r["Z_diag_B"], r["Z_diag_C"], r["Z_same_A"])
 main()

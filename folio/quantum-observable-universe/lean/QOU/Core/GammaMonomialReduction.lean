@@ -183,7 +183,7 @@ theorem gammaBasis_mem_reducibleTo_of_unit (S : StandardMem G) {g : ℚ} {N : �
   have hNq : (0 : ℚ) < N := by exact_mod_cast hN0
   set k : ℤ := z - m * N with hk
   have hrk : r = k / N := by
-    rw [hk]; push_cast; rw [← hz, hm]; field_simp; ring
+    rw [hk]; push_cast; rw [eq_div_iff hNq.ne', ← hz, hm]; ring
   have hk0 : 0 < k := by
     have : (0 : ℚ) < k := by rw [hrk] at hr0; exact (div_pos_iff_of_pos_right hNq).mp hr0
     exact_mod_cast this

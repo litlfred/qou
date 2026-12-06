@@ -24,7 +24,7 @@ def main():
     
     Q_BETA_CODATA = mp.mpf("0.78233341")
     Q_N2 = mp.mpf("0.782334410277840137760143636388")
-    C3_TARGET = mp.mpf("-2.06934257711516783787971951725")
+    C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
     
     q_sym = sp.Symbol("q", positive=True)
     p_crossings = atom_canonical_crossings(1, 0, include_inter=False)

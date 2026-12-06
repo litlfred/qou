@@ -47,6 +47,26 @@
     "option": "A",
     "judgement": "My judgement: A proves the only new mathematics and fixes stale wording without adding or removing any assumption."
   },
+  "selection": {
+    "mode": "multi",
+    "exclusive": [
+      [
+        "A",
+        "B",
+        "D"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "text": "A, B and D exclude one another: B is the part of A without the wording fix, and D changes nothing. C can be combined with A or B, but not with D.",
+    "backupOrder": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
   "options": [
     {
       "letter": "A",
