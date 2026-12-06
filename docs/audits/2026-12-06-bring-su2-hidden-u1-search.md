@@ -135,3 +135,13 @@ Statuses: **L** = Lean-checked (core-only, `lean -DautoImplicit=false`, `#print 
 | 16 | E8 -> W12 deformation resolution picture, arm shapes | **R** | Untested |
 
 Lean file compiled core-only; Mathlib import was not needed, so the strangler-ratchet and KG checks were not run in this container.
+
+## 8. D4 / Klein leaf test (owner chose the D4 reading, 2026-12-06)
+
+Probe `computations/probes/bring_d4_klein_leaf_probe.py` (exact permutations, no floats; scope (a), a finite-group check):
+
+- A5 has 5 Klein four-groups (15 involutions). Each has normaliser A4 (order 12), which induces exactly the 3 cyclic permutations of its three axes, and **no** transposition of axes.
+- S5 has normaliser S4 (order 24) inducing all of S3 on the axes; the 12 elements inducing a transposition are all odd.
+- Centraliser of an involution: order 4 in A5, 8 in S5.
+
+So for the D4 star (central sphere plus three leaves, leaves = the three axes of V4 = image of Q8), A5 supplies the Z3 on the leaves and only the odd S5 elements supply the Z2: the Z3 x| Z2 = S3 sits in S5, not A5. This is exact; "the leaves are the colour tubes" and "q = t^3, N30" remain readings, untested. Per owner (2026-12-06), `BringBranchIcosahedron` stays a linked conjecture class with no dashboard row.
