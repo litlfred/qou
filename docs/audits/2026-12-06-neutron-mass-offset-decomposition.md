@@ -19,7 +19,7 @@ and `Q = |eps_flavour(V^3)| x per-state x E0`.
 
 | piece | value | share of m_n | error against the comparison number |
 |---|---|---|---|
-| m_p (pin, round trip) | 938.272089 MeV | 99.857 % | -2.7e-9 MeV (none) |
+| m_p (pin, round trip) | 938.272089 MeV | 99.845 % | -2.7e-9 MeV (none) |
 | m_e (CAL-1 input) | 0.510999 MeV | 0.054 % | 0 (input) |
 | Q (scored D1 = A, per-state) | 0.948344 MeV | 0.101 % | **+0.166011 MeV (+21.22 %)** |
 | m_n | 939.731433 MeV | | **+0.166011 MeV = +176.689 ppm** |
@@ -33,9 +33,9 @@ Inside Q (natural logs, P1: the five terms sum to ln(Q/m_e) with error 4.6e-41):
 | \|eps_flavour(V^3)\| | 0.0769805 | -2.5642 | flavour weight split of the z_D trace on V^3 |
 | per-state [2]^3/3 | 2.710492 | +0.9971 | sector normalisation, owner ruling 2026-12-05 (divide by dim W) |
 | 1/(q(q-1)) | 8.191761 | +2.1031 | order-zero E0 / m_e: the forward step D+ = q-1 |
-| tower 1/(1 - hbar_q^2) | 1.009916 | +0.0099 | tower sum (series itself open, qou-y3bm) |
+| tower 1/(1 - hbar_q^2) | 1.009914 | +0.0099 | tower sum (series itself open, qou-y3bm) |
 | 1/u (class unit) | 1.075116 | +0.0724 | U-1 on the braid class, owner ruling 2026-12-04 |
-| **Q / m_e** | 1.855754 | +0.6183 | needed: 1.5310, i.e. ln F_req = **-0.19244**, F_req = **0.824947** |
+| **Q / m_e** | 1.8559 | +0.6183 | needed: 1.5310, i.e. ln F_req = **-0.19244**, F_req = **0.824947** |
 
 If one factor alone carried the miss, the per-state factor would have to be 2.2360, which is the multiplier of the sqrt(5) flag audit
 (already excluded as an equality by `2026-12-06-qbeta-sqrt5-premise-test.md`); or E0 would have to be 3.749 MeV instead of 4.545.
