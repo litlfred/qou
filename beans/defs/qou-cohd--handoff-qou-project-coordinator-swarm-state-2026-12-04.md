@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:30:00Z
+updated_at: 2026-12-06T19:31:00Z
 parent: qou-s028
 ---
 
@@ -644,6 +644,7 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 
 | lead | where it stands | owner |
 |---|---|---|
+| Missing isospin symmetry term in binding (bean qou-8d6i: full status, tests and leads) | owned by the term-origin thread; supersedes the loose symmetry-energy row above for tracking | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
 | Symmetry-energy origin (G2): no braid relation gives (N-Z)^2/A; flavour is rank 1 (zero second difference); T_z^2 needs em rank 2 (G3) and the block-dependent T(T+1) coefficient at level 3A, evaluated block by block (G2, not done); a_kin = eps_F/3 is a Conditional Reading | scope (a) diagnostic, nothing wired | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp); also [asymmetry shortfall](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU9byFKACEoKrVt5tMLaqxt) |
 | q-Casimir growth control and electrical-network bound | new lead; owning thread id not yet verified (check the binding-term-origins thread) | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
 | Hasse bound derivation (bean qou-rhs1) | open; section file pulled in 8E | [Rewrite Hasse and p-adic strangler modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) |
@@ -949,6 +950,10 @@ Shape test against the missing-curvature target (-25.8,-56.2,-71.2,-69.6 normali
 - Real q > 1: no [k]_q vanishes, H_n(q) is semisimple for every n, no collapse; q-Casimir eigenvalues strictly increase in T (no coincidences), which is why it grows exponentially instead of truncating.
 - Real-q special values in the corpus: q^2 - 2q - 1 = 0 at q = 1 + sqrt2 = 2.414 (zero of the Q_beta base factor), and z_D = q^3/(q^2+1) has no real pole.
 Scored points: q0 proton pin 1.1099785827513808, muon pin 1.1099785956, decay-sector q* about 1.371 (conditional on H1). All are real and > 1, so none sits on a root of unity or a pole. The nearest special point is q = 1 at distance 0.11 (h = 0.104): the classical limit is close, which is why T(T+1) with a small q-correction is a good low-T approximation and why the collapse parameter is (2T+1)h, not q-1 itself. Not tested: a phase-q point (|q|=1), which would need a different evaluation than the proton pin.
+
+#### Milestone 8 (bean written): durable work item
+Bean qou-8d6i (GAP: missing isospin symmetry term in binding, full status, tests and leads), pushed to cat/cat-harness/beans at def851fc7. https://github.com/litlfred/qou/blob/def851fc7e93/beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md
+Level-growth / spectrum-dual question still queued. Handover bean "8G": not identified in the beans mount; linked from here and cited qou-cohd as swarm handoff.
 
 <!-- file:section-doublet-rank.md -->
 #### Section: weak doublet rank (thread "Prove weak doublet rank")
