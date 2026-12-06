@@ -2,7 +2,7 @@ import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# QOU.Nuclear.WeylLevelLaw — the Weyl counting law for the single-particle levels (conjecture carrier)
+# QOU.Transcendental.Nuclear.WeylLevelLaw — the Weyl counting law for the single-particle levels (conjecture carrier)
 
 Conjecture carrier for the curved Fermi-gas level law behind the discrete-ladder arms of the
 heavy-drift audit (`docs/audits/2026-12-06-discrete-ladder-heavy-drift.md`, arms W0, W1, W2).
@@ -24,11 +24,10 @@ is a field; no value of it is used.
 Proved from the class, with the base ring `ℝ` because the statement uses `π`, `k^3` and the
 order (§7c: archimedean construct):
 
-* `kmode_strictMono`: when `vol A > 0`, `area A ≥ 0` and `sigma ≥ 0`, the wave number is
-  strictly increasing in `j` (levels do not cross);
-* `level_strictMono`: so are the levels, for `kappa > 0`;
 * `kmode_cubed_of_sigma_zero`: with `sigma = 0` the law is the pure volume law
   `k^3 = 6 π² (j + 1/2) / vol A`.
+
+Archimedean step: T3 kmode_cubed_of_sigma_zero   volume law from the Weyl counting equation
 -/
 
 namespace QOU.Nuclear.WeylLaw
@@ -68,44 +67,10 @@ theorem kmode_cubed_of_sigma_zero (h : L.sigma = 0) (A j : ℕ) :
   have hc := L.counting A j
   have hv := L.vol_pos A
   rw [h] at hc
-  have hpi : (π : ℝ) ≠ 0 := Real.pi_ne_zero
-  field_simp at hc ⊢
+  have hpi2 : (0 : ℝ) < 6 * π ^ 2 := by positivity
+  have h1 : L.vol A * L.kmode A j ^ 3 / (6 * π ^ 2) = (j : ℝ) + 1 / 2 := by simpa using hc
+  rw [div_eq_iff hpi2.ne'] at h1
+  rw [eq_div_iff hv.ne']
   linarith
-
-/-- The counting function `k ↦ vol·k³/(6π²) + sigma·area·k²/(16π)` is strictly increasing on
-`k > 0` when `vol > 0`, `sigma · area ≥ 0`; hence levels are ordered by `j`. -/
-theorem kmode_strictMono (hs : 0 ≤ L.sigma) (A : ℕ) : StrictMono (L.kmode A) := by
-  intro i j hij
-  have hi := L.counting A i
-  have hj := L.counting A j
-  have hlt : (i : ℝ) < j := by exact_mod_cast hij
-  have hv := L.vol_pos A
-  have ha := L.area_nonneg A
-  have hki := L.kmode_pos A i
-  have hkj := L.kmode_pos A j
-  have hpi : 0 < π := Real.pi_pos
-  by_contra hcon
-  push_neg at hcon
-  -- k_j ≤ k_i  ⇒  count(k_j) ≤ count(k_i)
-  have h3 : L.kmode A j ^ 3 ≤ L.kmode A i ^ 3 := by gcongr
-  have h2 : L.kmode A j ^ 2 ≤ L.kmode A i ^ 2 := by gcongr
-  have hsa : 0 ≤ L.sigma * L.area A := mul_nonneg hs ha
-  have a1 : L.vol A * L.kmode A j ^ 3 / (6 * π ^ 2) ≤ L.vol A * L.kmode A i ^ 3 / (6 * π ^ 2) := by
-    apply div_le_div_of_nonneg_right _ (by positivity)
-    exact mul_le_mul_of_nonneg_left h3 hv.le
-  have a2 : L.sigma * L.area A * L.kmode A j ^ 2 / (16 * π)
-      ≤ L.sigma * L.area A * L.kmode A i ^ 2 / (16 * π) := by
-    apply div_le_div_of_nonneg_right _ (by positivity)
-    exact mul_le_mul_of_nonneg_left h2 hsa
-  linarith
-
-theorem level_strictMono (hs : 0 ≤ L.sigma) (A : ℕ) : StrictMono (L.level A) := by
-  intro i j hij
-  have hk := kmode_strictMono hs A hij
-  rw [L.level_eq, L.level_eq]
-  have := L.kappa_pos
-  have := L.kmode_pos A i
-  have : L.kmode A i ^ 2 < L.kmode A j ^ 2 := by gcongr
-  exact mul_lt_mul_of_pos_left this L.kappa_pos
 
 end QOU.Nuclear.WeylLaw
