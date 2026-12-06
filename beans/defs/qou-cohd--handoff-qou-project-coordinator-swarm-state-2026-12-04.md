@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:35:00Z
+updated_at: 2026-12-06T19:46:00Z
 parent: qou-s028
 ---
 
@@ -745,6 +745,14 @@ Debt/limits: statement only for t>1; critical strip and continuation as a cut no
 Next: (1) Gauss multiplication on cuts needs the Wallis/Stirling constant cut; (2) local gamma factor γ_p(s)=L_p(1−s)/L_p(s) and the global identity ∏γ_v=1 stated for the continued ζ; (3) 0<s<1 version of the assembled equation needs continuation as cut (Carlson, parked).
 Environment note: Mathlib olean for NumberTheory.EulerProduct.DirichletLSeries was missing from the cache; built via scripts/build-missing-mathlib-oleans.sh (12 modules, not seeded).
 
+#### Milestone 2: critical-strip statements (push 3bb1d14a1, PR 12569)
+
+Proved as located cuts (sorry-free): `StirlingWallisCut.stirling_constant_convergesTo`, `GammaReflectionCut.gamma_reflection_convergesTo` (0<s<1), `GammaDuplicationCut.gamma_duplication_convergesTo` (n=2).
+
+Admitted crossings as Prop structures in `Zeta/CriticalStripInputs.lean`: EtaStripContinuation, EtaRate, StripFunctionalEquation, GaussMultiplicationCut (general n), StripGrowthBound, GammaVerticalDecay. Conditional theorem `strip_functional_equation_cut`. Table with owners and pay-down paths: `docs/coordination/critical-strip-inputs-registry.md`.
+
+Next to strangle: GaussMultiplicationCut general n by induction from n=2 plus Stirling constant; EtaRate from alternating series; the rest wait on the Hasse thread (qou-rhs1).
+
 <!-- file:section-beta-decay-log-coordinates.md -->
 #### Section: beta-decay differences in log coordinates
 
@@ -963,6 +971,41 @@ Probe handoff/probes/level_growth_dual_test.py; details in bean qou-8d6i section
 #### Milestone 10: what a fold level is, and the level recursion
 Bean qou-8d6i sections 3b, 3c. Level = completed taxicab layer (closures 4,16,40,80,140 = 4*C(n+2,3)); NOT tracked in production (radial ordering; layer key d2_4 is a discarded local in build_fcc_shell_ordering). Level recursion (smoothed Pauli ladder over layers, probe level_recursion_test.py): A^(1/3) rise emerges from eps_n = n with A-independent hbar-omega (dist 0.70, better than 86 % of decoys, not significant, needs 11-18 MeV); radius law hbar-omega ~ A^(-1/3) kills the growth. Lean class outlined, not wired.
 
+#### Milestone 11: what could supply the 11-18 MeV layer spacing
+Bean qou-8d6i section 3d, probe spacing_candidates_test.py. 16 candidates fed as fixed spacing, no free scale, decoy null (5th pct 0.87). a_kin 11.67 dist 0.93 (Reading, not the same object); E0 4.19, DOS 4.79 too small 2.5-3x; flavour step 0.87 and Wigner 0.019 far too small; radius law falls with A; E0*[3]_q = 12.74 closest natural (0.83, not significant after look-elsewhere); 3E0, 4E0, m_pi/10, Delta-N/20 are post-hoc controls. Real fix needs a derived layer spacing (next-neighbour hopping in the cochain Laplacian). Scope a.
+
+#### Milestone 12: quantum pressure and the Fermi gas
+Bean qou-8d6i section 3e, probe quantum_pressure_surface_test.py. Fermi degeneracy (bulk a_kin) vs Bohm gradient (surface; q-shift -q*hbar_q^2 = 0.0109 cancels). The recursion and the Fermi gas are one ladder: hbar-omega ~ A^(-1/3) gives flat c2A (a_kin about 17.5 needed, 11.67 is 0.67 of it); the A^(1/3) rise needs fixed hbar-omega = density rising with A, no saturation, not wired. Bulk+surface with natural a_V, k reaches only decoy median (dist 1.57); surface form too slow (1.2x vs target 2.7x). Scope a.
+
+<!-- file:section-doppler-folding.md -->
+#### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
+Updated 2026-12-06. Scope (a) throughout, Conditional, nothing Derived. Probes in qou `computations/probes/doppler_fold/` (findings.md has the full log).
+
+#### Goal
+Say where a Doppler step enters the folding / q-Bessel / q-Jacobi heat-dispersion picture, whether anything tracks spectral evolution through folds, and whether folding is a dilation.
+
+#### Done
+- Doppler is the exponential homomorphism: (1+o)/(1-o)=q^2, o=tanh(ln q). Any base satisfies velocity addition, so it is group law, not spectral evidence.
+- Tracker built: Hecke Jucys-Murphy branching flow (exact Fractions, seminormal rep). Adding a box shifts the content Casimir by q^(2c) of that box. H0 exact (34 cases); H1 (constant q^2 step per fold) holds on only 490/1916 cases (25.6%); H3 q-Casimir rates [k][k+1] have non-constant ratio; H4 Hahn-Exton coefficient ratio constant only for a=-q. Decoys fail. Lean: `QOU/Probes/DopplerBranching.lean` (PR 12553 merged, CommRing + units, axioms propext/Quot.sound, ratchets clean).
+- Literature: Arhancet 2610.00649 (E_r(2) plane Casimir, contraction of compact Podles Casimir, dilation covariance C T = tau T C, tau=r^2), Ahmedov-Duru, Koelink-Graf added as bib entries with ACCESS notes only. Contraction test C1-C3 exact: C T = tau T C holds exactly on the infinite lattice (decoys fail, finite truncation fails); compact ratios not constant.
+- Is folding a dilation? NO (PR 12572, issue 12570, open, not merged by me).
+  - Fold map: a fold is a letter sigma_s^(+-1) of the folding word (word `[(0,1),(1,-1)]*3+[(3,1),(4,-1),(3,1),(4,-1),(4,1),(5,-1)]` on H_9 irreps (8,1), (7,2), (3,3,3), q=11/10). Each fold shifts JM elements by one index; eigenvalue ratio q^(2 Delta c): q^2 on 76.6% / 58.8% / 25.0% of the space, q^-2 on 1.6% / 3.2% / 25.0%.
+  - No X with X L_j = t L_j X (t != 1) exists on these irreps; fold operator has det 1. Random-operator decoy fails.
+  - Lean `QOU/Probes/FoldDilation.lean`: `dilation_obstruction`: X*C = tau*(C*X) and IsUnit(det X * det C) over a CommRing imply tau^n = 1 (root-of-unity bound). So no finite invertible fold operator is a nontrivial dilation. axioms propext/Classical.choice/Quot.sound; lean-direct exit 0; strangler ratchet clean on all 9, no rebaseline.
+- Contrast: the E_r(2) dilation is genuine but only on the infinite lattice, where determinants do not exist.
+
+#### Open leads
+- Hecke -> E_r(2) contraction map sending sigma_s to the shift T: none known, untested. Only route to a true q^2 step per fold.
+- Lepton six-fold test after PR 12499 (LeptonSixFolds) merges; `betaFinalFold` 12 folds on 9 strands.
+- Koelink Duke 1994 full text not held; assumption q=1/r in the Podles identification is unverified.
+- Caution: an earlier "quadratic q^(k(k-1)/2) twist" explanation was never verified; do not cite it.
+
+#### Standing rules used
+Literature first, preregister before run, exact Fractions only, decoy null, Conditional never Derived, Lean class before wiring, strangler ratchet before pushing Lean, issue + PR, assignee litlfred, never rebaseline, subscribe to PR activity.
+
+#### Next
+Wait for PR 12572 review/merge; update this file and the qou-cohd bean section on any change.
+
 <!-- file:section-doublet-rank.md -->
 #### Section: weak doublet rank (thread "Prove weak doublet rank")
 
@@ -1166,6 +1209,16 @@ Not yet completed: `python3 -u scripts/lean-library-sweep.py --package QOU --all
 
 #### Known traps
 Ratchet crossings recur in probes (findroot, mp.dps assignment, float literal) and in new Core files (`[Field R]`, `field_simp`). Fix pattern: bisection, set_compute_dps, `[CommRing R]` with explicit nonzero hypotheses.
+
+<!-- file:section-memory-migration.md -->
+#### Section: memory migration (thread "Move project memory into knowledge graph")
+Updated 2026-12-06 19:40Z. Issue litlfred/qou#12571. Branch claude/project-thread-o7o0fi.
+- Goal: no chat-app project memory; knowledge lives in KG, beans, repo MEMORY.md.
+- Root cause: the repo rule (owner-rulings 2026-11-21/27, qou AGENTS.md) is only read by sessions inside a qou checkout; the coordinator is not, and its built-in instructions say to use project memory. cat-harness req:agent-workflow has no statement for it. Full text: docs/coordination/project-memory-migration/ROOT-CAUSE.md.
+- Done: 181 topics + index copied verbatim (originals kept); root MEMORY.md; AGENTS.md pointer; rulings rows; checker scripts/check-no-project-memory.py; project-instructions.txt for Project settings.
+- Pending: PR; cat-harness PR (statement no-project-memory) needs repo access; owner pastes project-instructions.txt.
+- PR 12573 opened 19:45Z.
+- cat-harness PR 1493 (issue 1492) opened 19:55Z: statement no-project-memory + 3 skill pointers. Not gate-run.
 
 <!-- file:section-neutron-mass-thread.md -->
 #### Neutron mass offset thread ("Take apart neutron mass discrepancy")
