@@ -198,7 +198,7 @@ def main() -> int:
     builder.add_assertion(
         "data_loaded",
         computed=B_AME["D"],
-        expected=2.22456607,
+        expected=AME_B_DEUTERON_MEV_VALIDATION,
         tolerance=1e-10,
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
