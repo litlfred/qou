@@ -1,6 +1,7 @@
 import json, os
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 here = os.path.dirname(os.path.abspath(__file__))
 rows = json.load(open(os.path.join(here, 'per_row.json')))
 def s(d): return 4*d if d >= 2 else (0 if d == 1 else 4*d - 8)

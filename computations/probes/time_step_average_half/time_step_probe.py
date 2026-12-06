@@ -1,10 +1,11 @@
 import sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 H = Path(__file__).resolve().parent
 [sys.path.insert(0, str(p)) for p in (H.parents[1], H.parents[1] / "substrate", H.parents[2] / "tools" / "qou-substrate" / "python")]
 import mpmath as mp
 from q_parameter import Q_MP as q
-mp.mp.dps = 50
+set_compute_dps(50)
 Dp, Dm, h = q - 1, 1 - 1 / q, q - 1 / q
 prem = Dp / 2
 c = {"F1_h/2": h / 2, "F2_signed_mean": (Dp - Dm) / 2, "F3_harmonic": Dp * Dm / h, "F4_geometric": mp.sqrt(Dp * Dm),

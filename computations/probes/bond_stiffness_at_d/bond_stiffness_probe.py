@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Stiffness of the strand-pair bond at d (bean qou-mbfv). See PREREGISTRATION.md. mpmath."""
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = 50
+set_compute_dps(50)
 _HERE = Path(__file__).resolve().parent
 MPI = mp.mpf("139.57039")      # CAL-3 proxy, MeV (comparison/unit only)
 MN_OVER_MPI = mp.mpf("938.919") / MPI  # comparison value, premise B3

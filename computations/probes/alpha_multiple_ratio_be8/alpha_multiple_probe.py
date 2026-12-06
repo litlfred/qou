@@ -1,6 +1,7 @@
 """Alpha-multiple differences Delta_n = B(4n) - n B(4He) in the production path. See PREREGISTRATION.md.
 Re-implements the three production lines of mass_table_comprehensive.main (B_pred = strong_contact_budget - E_C; + shell delta_b)."""
 import os, sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 _R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
 sys.path[:0] = [os.path.join(_R, "computations"), os.path.join(_R, "tools", "qou-substrate", "python"), os.path.join(_R, "tools", "pyhecke", "python")]
 import mpmath as mp
@@ -9,7 +10,7 @@ from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator
 from nuclear_shell_term import ShellTerm
 from coulomb_energy import coulomb_energy_mev
 import mass_table_comprehensive as M
-mp.mp.dps = 30
+set_compute_dps(30)
 q = q_at(30)
 nuc = M.borromean_mass_prediction(q, 1, 0)
 mpp = nuc["m_p_pred_MeV"]

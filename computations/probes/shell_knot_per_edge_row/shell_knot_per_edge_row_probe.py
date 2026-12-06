@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Part A of PREREGISTRATION.md: knot per edge row from cell geometry (rules R1, R2). Nothing wired."""
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys, warnings, random
 from pathlib import Path
 warnings.filterwarnings("ignore")
@@ -13,7 +14,7 @@ import snappy  # noqa: E402,F401
 import spherogram as sp  # noqa: E402
 import tetrahedral_3d_simplicial_binding as TB  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 CLOS = [4, 10, 14, 20, 25, 35, 41, 63]
 REF = ["8_5", "8_9", "8_10", "8_16", "8_17", "10_64", "10_79", "10_91", "10_94", "10_99",
        "10_100", "10_104", "10_106", "10_109", "4_1"]

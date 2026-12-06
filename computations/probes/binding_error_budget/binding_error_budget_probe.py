@@ -2,11 +2,12 @@
 See PREREGISTRATION.md. mpmath only; re-implements strong_contact_budget_mev split into edge and cells and
 checks the sum against the committed mass-table witness. Regression shapes are comparison-side diagnostics."""
 import os, sys, json, time
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", "..", "..")
 COMP = os.path.join(R, "computations")
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(R, "tools", "qou-substrate", "python"), os.path.join(R, "tools", "pyhecke", "python")]
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 from qou_substrate.constants import q_at, M_E_MEV
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator
 from coulomb_energy import coulomb_energy_mev

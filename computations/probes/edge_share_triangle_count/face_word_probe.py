@@ -1,9 +1,10 @@
 import sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 from itertools import combinations
 sys.path.insert(0,str(Path(__file__).parent))
 from common import *
-mp.mp.dps=30
+set_compute_dps(30)
 delta=q+1/q
 def compose(d1,d2,n):
     # matchings on 2n pts: 0..n-1 top, n..2n-1 bottom. stack d2 below d1.

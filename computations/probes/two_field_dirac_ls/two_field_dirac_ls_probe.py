@@ -1,10 +1,11 @@
 import sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 H = Path(__file__).resolve().parent
 [sys.path.insert(0, str(p)) for p in (H.parents[1], H.parents[1] / "substrate", H.parents[2] / "tools" / "qou-substrate" / "python")]
 import mpmath as mp
 from q_parameter import Q_MP as q
-mp.mp.dps = 50
+set_compute_dps(50)
 prem = (q - 1) / 2
 out = {}
 for name, k in (("K1", q**-2 * (q - 1)), ("K2", q - 1)):

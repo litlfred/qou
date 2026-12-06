@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Per-vertex port load of the production cap (see PREREGISTRATION.md). mpf only."""
 import sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 sys.path.insert(0, "computations")
 import mpmath as mp
 import tetrahedral_3d_simplicial_binding as T
 
-mp.mp.dps = 50
+set_compute_dps(50)
 pts = T.build_fcc_shell_ordering(220)
 for A in (4, 8, 16, 28, 40, 56, 80, 140, 208):
     P = pts[:A]

@@ -6,6 +6,7 @@ mpmath only (dps 20). Coulomb column used: corpus `coulomb_energy_mev` through
 Nothing wired; AME2020 is the comparison boundary only.
 """
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
 from qou_substrate.witness import q0_stamped  # noqa: E402
@@ -19,7 +20,7 @@ import lgf  # noqa: E402
 import lattice_strand_sum_probe as L  # noqa: E402
 P = L.P
 mp = P.mp
-mp.dps = 18
+set_compute_dps(18)
 _cache: dict = {}
 
 

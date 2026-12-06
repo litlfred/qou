@@ -1,6 +1,7 @@
 import sympy as sp, json, mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
-mp.mp.dps = 60
+set_compute_dps(60)
 q = sp.symbols('q', positive=True)
 Fq = q - 1; Fb = Fq.subs(q, 1/q)
 O = sp.simplify((Fq - Fb) / 2); E = sp.simplify((Fq + Fb) / 2)

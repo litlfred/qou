@@ -1,12 +1,13 @@
 """Levers on the charge-symmetric base (see PREREGISTRATION.md). mpmath only; shell term is the corpus float64-intentional one."""
 import sys, json, os, time
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 for p in (COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python"),
           os.path.join(COMP, "probes", "binding_error_anatomy")):
     sys.path.insert(0, p)
 import mpmath as mp
-mp.mp.dps = 50
+set_compute_dps(50)
 from binding_error_anatomy_probe import terms
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator
 from nuclear_shell_term import ShellTerm

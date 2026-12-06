@@ -1,6 +1,7 @@
 """Cell-level edge share rules R0,R1,N1,N3 on the full 2542-nuclide table (PREREGISTRATION_CELL_SHARE_FULL.md). mpmath."""
 import os, json, mpmath as mp
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(30)
 H = os.path.dirname(os.path.abspath(__file__)); F = lambda x: mp.mpf(str(x))
 d = json.load(open(os.path.join(H, "rows_cache.json"))); zD = F(d["zD"]); rows = d["rows"]
 CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60}

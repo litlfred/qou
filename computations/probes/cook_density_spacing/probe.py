@@ -1,6 +1,7 @@
 import json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mp,mpf,sqrt,cbrt
-mp.dps=30
+set_compute_dps(30)
 hbarc=mpf('197.3269804'); mpi=mpf('139.57039'); lam=hbarc/mpi
 rho0=mpf('0.170')
 d=cbrt(sqrt(2)/rho0); print("d fm",d,"d/lam",d/lam,"lam",lam)

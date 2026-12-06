@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Repulsive strength c from network conductance? See PREREGISTRATION.md (committed first). mpmath exact-ish."""
 import itertools, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = 40
+set_compute_dps(40)
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 
 

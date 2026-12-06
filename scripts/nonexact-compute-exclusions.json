@@ -102,6 +102,54 @@
   },
   "computations/probes/facet_capacitor/scale_spring_probe.py": {
    "precision": "evaluates exact algebraic candidates at the proton q0 against stated targets; mpf is the evaluator"
+  },
+  "computations/probes/beta_residual_shell_locus/mirror_probe.py": {
+   "*": "typed measured/target value the probe compares against (comparison input, not a derived value); owner card 2026-12-06 'exclude all 16 with reasons'; same class as DNP_M"
+  },
+  "computations/probes/beta_residual_shell_locus/probe.py": {
+   "*": "typed measured/target value the probe compares against (comparison input, not a derived value); owner card 2026-12-06 'exclude all 16 with reasons'; same class as DNP_M"
+  },
+  "computations/probes/gg_closure_identification_probe.py": {
+   "*": "tabulated hyperbolic volumes of 6_2 and 8_11 are the comparison targets; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/input_alignment_averaging/input_alignment_probe.py": {
+   "*": "z_D and Q_beta target values are the alignment test's comparison targets; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/pairing_strand_scale/orbit_probe.py": {
+   "*": "typed PDG-style m_pi, m_N and scan constants are measured comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/pairing_strand_scale/rep_probe.py": {
+   "*": "recorded 'needed c' values from earlier results are the probe's comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/qbeta_hypercharge_stokes/probe.py": {
+   "*": "typed tables of recorded prior-probe outputs (traces, d3, deltaRV, R) are its comparison inputs; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/tau_n_rc_gA_matrix/probe.py": {
+   "*": "neutron lifetime, g_A and radiative-correction values are experimental/literature inputs being compared; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_length_cell_consistency_all_a/cell_consistency_probe.py": {
+   "*": "float linear fit of upstream float data and a 1.4746 comparison constant; exact rewrite would change printed digits; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/binding_error_budget/budget_analysis.py": {
+   "*": "hand-written least squares on float upstream data; exact rewrite would change printed digits; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_length_d_derivation/bond_length_d_probe.py": {
+   "*": "solves a Yukawa ball self-energy for d by bisection; transcendental, no closed-form inverse, and the numerical solve is the probe's question; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bring_flat_twisted_dirac/a5_kernel_action.py": {
+   "*": "inverts the j-invariant at a non-CM point (tau0 transcendental by Schneider); no closed form, enclosure would still be numeric; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bring_flat_twisted_dirac/period_check.py": {
+   "*": "inverts the j-invariant at a non-CM point (tau0 transcendental by Schneider); no closed form, enclosure would still be numeric; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/coulomb_fcc_lgf_site_sum/lgf.py": {
+   "*": "2D quadrature for the FCC lattice Green function at general (x,y,z) after an exact kx integral; no general closed form; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/bond_port_count/g_probe.py": {
+   "*": "scipy quad of oscillator-shell integrals and typed hbar*c, m_N, m_pi inputs; exact rewrite would change digits at 1e-16; owner card 2026-12-06 'exclude all 16 with reasons'"
+  },
+  "computations/probes/a3_swave_spread/swave_spread_probe.py": {
+   "*": "deliberate cross-check of numeric quadrature against the exact erfc closed form; an exact version would test nothing; owner card 2026-12-06 'exclude all 16 with reasons'"
   }
  },
  "rust": {
