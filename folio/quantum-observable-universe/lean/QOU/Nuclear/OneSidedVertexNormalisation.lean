@@ -98,4 +98,12 @@ theorem avg_over_right_sq [NoZeroDivisors R] (q qi o f : R)
   calc f ^ 2 * (1 + o) ^ 2 = (f * (1 + o)) ^ 2 := by ring
     _ = 1 := by rw [h]; ring
 
+
+/-- Composed-rapidity reading of two vertices: with `d·(1+o²) = 2o` (the formal-group sum
+`o ⊕ o`), `(1+o)² = (1+d)·(1+o²)`. So the product reading differs from the composed reading
+by exactly the factor `1+o²`. -/
+theorem sq_one_add_eq_compose (o d : R) (hd : d * (1 + o ^ 2) = 2 * o) :
+    (1 + o) ^ 2 = (1 + d) * (1 + o ^ 2) := by
+  linear_combination -hd
+
 end QOU.Nuclear.OneSidedVertexNormalisation
