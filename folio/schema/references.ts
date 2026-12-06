@@ -3836,6 +3836,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-penneys-plavnik2018" },
   // 2026-12-05: ten-paper upload batch (issue ingest thread), light ingest.
   { id: "lu-et-al-2019-essential-elements" },
+  { id: "purcell2020-hyperbolic-knot-theory" },
+  { id: "ge2026-geometric-ideal-triangulations" },
+  { id: "luo2008-schlafli" },
+  { id: "rivin2005-degenerating-polyhedra" },
+  { id: "rivin-schlenker2000-schlafli" },
   { id: "elhatisari-et-al-2016-quantum-phase-transition" },
   { id: "morton-manchon-2007-homfly-annulus" },
   { id: "snyder-tingley-2009-half-twist" },
