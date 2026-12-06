@@ -74,7 +74,11 @@ out["D2_cusp_median"] = {k: mp.nstr(med([d[k] for d in cusp]), 5) for k in (list
 # D4 Weyl bracket: n and p in an FCC ball at the ladder density, g=2, finite-size level law N = 2[V k^3/6pi^2 - sig S k^2/16 pi], sig=+1 Dirichlet, -1 Neumann
 rho = mp.sqrt(2) / (mp.mpf(3) / 2 * R0_FM) ** 3
 def curv(Nn, V, S, sig):   # E''(N)=dEps/dN = (hbar^2 k/m)/(dN/dk)
-    kk = mp.findroot(lambda k: 2 * (V * k ** 3 / (6 * mp.pi ** 2) - sig * S * k ** 2 / (16 * mp.pi)) - Nn, (3 * mp.pi ** 2 * Nn / (2 * V)) ** (mp.mpf(1) / 3))
+    c3 = V / (3 * mp.pi ** 2); c2 = sig * S / (8 * mp.pi)           # c3 k^3 - c2 k^2 = N: closed-form (Cardano) root, no root-find
+    P = -c2 ** 2 / (3 * c3 ** 2); Qd = -2 * c2 ** 3 / (27 * c3 ** 3) - Nn / c3; D = Qd ** 2 / 4 + P ** 3 / 27
+    assert D > 0                                                    # one real root
+    rc = lambda x: mp.sign(x) * mp.cbrt(abs(x))
+    kk = rc(-Qd / 2 + mp.sqrt(D)) + rc(-Qd / 2 - mp.sqrt(D)) + c2 / (3 * c3)
     dN = 2 * (V * kk ** 2 / (2 * mp.pi ** 2) - sig * S * kk / (8 * mp.pi))
     return HBAR_C_MEV_FM ** 2 / m_n * kk / dN
 g = {}
