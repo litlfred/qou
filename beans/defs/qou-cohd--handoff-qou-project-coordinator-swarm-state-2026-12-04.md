@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T18:55:00Z
+updated_at: 2026-12-06T19:00:00Z
 parent: qou-s028
 ---
 
@@ -669,9 +669,94 @@ Frame (user): normalise the functional equation on the adeles, and treat exp, ln
 
 **Zeta and Gamma as cuts.** Gamma monomial reduction, Euler-sequence reindexing, LogSinCut and sin located cuts (#12370, #12457, #12501, #12475, #12476); GammaLocatedCut (log Gamma(y+m) as a located cut with rate 1/(n+1)) is the base for Gauss multiplication; unchanged debt GammaMultiplication 11, GammaStandardRelations 10, CarlsonTheorem 24, CarlsonReduction 10; next steps and the missing Wallis/Stirling cut are in the gamma section file (8E). Zeta continuation: ContinuationBoundary (#11498), CarlsonReduction (zeta on the left half-plane from rational values plus one type bound, #11505), Hasse-Sondow series algebraically (#11465), Kummer congruences toward the p-adic zeta (#11464); trivial zeros from the q-involution (#11502); Hasse and p-adic strangler wave 1 (#12459, PadicZetaKummer 9 to 6) and design note `/mnt/project-files/strangler-umbrella/zeta-gamma-cut-design-2026-12-06.md` (design only; overlap with Core/GammaLikeEvaluation; Hasse 1930, Sondow 1994 and Titchmarsh ch. II/V not held, ingest before building). Owner threads: [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH) (Gamma), [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) (Hasse and p-adic).
 
+### 8I. Sweep of idle, finished and archived threads (2026-12-06 18:55Z)
+
+Checked against the thread list, not PR bodies. The ln-filtration, cocycle, adelic mass-tower and associator thread ids in 8H are verified against list_threads. Archived or resolved threads read so far carry no open lead not already in 8G; resolved threads were listed but not all read.
+
+| Thread | Open lead or state |
+|---|---|
+| [Close open numeric-vs-Lean disagreements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKuwgCS9vGbDtZpEpjsnbJx) | BLOCKED on user card: retire the Lean def `ord_u_zero_trM` or restate against current witnesses. PR 12529 held as draft. |
+| [Derive the doublet rank so it is not an axiom](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNQgtAECE1ZjK3W4MsY4P5B) | Polynomial constancy lemma on PR 12550 (strangler diff timed out, unconfirmed); next is the self-duality derivation. Has not written its handover section yet. |
+| [Ingest 17 more uploaded papers](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVP7AvUNSLUqszTmdVQ32eA) | 0704.1503v2 never arrived (re-attach); references.bib needs regenerating; Wu Potts and Inventiones scans have no text layer; PRs 12538, 12541, 12558. |
+| [Find hidden U(1) action linking Bring surface and SU(2)](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5zt87TkjLCaWYdoVrXKgpt) | PR 12401 merged with main; strangler diff and KG check not run (no cache), so the merge steward must run them on the new head. |
+| [Rewrite KashaevConstant archimedean statements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJw5pMoyVQyMdh5siN3F5rN) | Kashaev excess still 36; restating peak and tail bounds over LogSinCut (PR 12475 merged). |
+| [Rewrite BorromeanSharpBand archimedean statements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWKKpQ6YQki3oe2MjZsVidx) | Debt 25 excess; B4 slope brackets over logSinCut then five peak inequalities; restatement PR does not exist yet. |
+| [Re-baseline c_3 assertions on CODATA 2022](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6Y6VarAJJTQpUGtXYhgx9z) | PR 12517: 4 precision gates red, none its own (mixed mpf/f64 gate red on clean main; beta_error_floor_probe and final_attempt_probe json.dump; unstamped final-attempt witness). Steward to check 12512/12513. |
+| [Prove Neumann–Zagier flattening for W12](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLHUp4T7hYo2Tc457CoivRK) | PR 12478 stacked on 12401. W12 is Seifert fibred, so no ideal triangulation; only the plumbing-datum algebra is proved. Neumann 2004 and Dimofte–Garoufalidis cited from memory, not in library/. Scope was chosen blind. |
+| [Strangle the analytic and transcendental epic](#cmsg_011bkBLBMGfXd4kzKFRJBWKuEXfjYUdNXoqD5Ph6NDWmNL) | Remaining complex/real files and four volume-value files; tnz1 atlas work. |
+| [Attack binding asymmetry coefficient shortfall](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU9byFKACEoKrVt5tMLaqxt) | Production dB(Z→Z+1) has almost no isospin slope (model 1.3, 3.2, 1.5, −11.0 vs AME 9.8, 16.4, 16.8, 12.9 MeV). Missing asymmetry term, not a scale. Bean qou-h1e0, PR 12527, issue 12526. Score any derived slope on the dB regression first. |
+| [Improve proton and muon mass accuracy](#cmsg_011bkBLBMGfXd4kzKFRJBWKu1Eb7vM4Mda8r1eUSMnHCxQ) | PR 12499 (lepton folds in Lean) still open; proton 12 is a fit, so the 211 ppb m_μ is a statement about that fitted route; diagnostic for the continuous value replacing 6 was planned. |
+| [Derive the one-cell edge-share jump](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMqzG12vWri1q3fobPKra3f8) | PR 12539: Hilbert-series (TL_3) weights give uniform levels but do not derive the jump 1/2 to z_D. Open: that level means word length; table has no edges in three or more tetrahedra. |
+| [Rebuild beta accuracy table on new binding](#cmsg_011bkBLBMGfXd4kzKFRJBWKu62N3wAUmunUzXqrorxKUhh) | BLOCKED on user: regenerate Table 3.4b and row-4 summary on the new binding (headline 166.8% to 129.5%); TM scale c underived. |
+| [Streamline merge and CI, move QA post-merge](#cmsg_011bkBLBMGfXd4kzKFRJBWKuDZ1iWfueZ9iA9opKVtQA2F) | BLOCKED: per-repo plan needs required-check lists from repo settings; settings changes wait for the owner tap. |
+| [Work backwards from the deuteron to fix g](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFTCQPmpQgW4K1dAv8tHjvD) | BLOCKED: PR 12097 precision gates never run; no test for the K offset; a user message was unparsable. |
+| [Strangle the N1–N29 named-choices table](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHCxsbPbtWoaBvz6f252ob6) | BLOCKED: generation-symmetry targets sent (N5, N29, N30, N37/G9); S4 premise stays an explicit hypothesis class with no instance. |
+| [Rebuild blocked PRs as linear branches](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKXqkqaLwySQDeMWbbLQxAr) | PR 11748 (deletes 147k files) needs the user to close it on GitHub; keep the branch. |
+| [Prove q-Gamma in full and strangle continuation](#cmsg_011bkBLBMGfXd4kzKFRJBWKuV1Gd5M8qRhFV86iJ54dbk3) | Natural-boundary |q|=1 no-go recorded; finite places are q-adic ideals (see the mass-tower thread). |
+| [Formalize ln filtration as topos structure](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9Axon8CamDTn6jpsSEgFJN) | Waiting on PR 12047 (seminormed adelic step); then S3 of the Tate-curve plan (theta locally uniform convergence), which needs a product-of-factors tail bound. A10–A13 (zeta, Tate, Faltings) in the notes; Lean has no prime-indexed cut yet. |
+| [Trace error source via tetrahedral Stokes pairing](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWr6HHm5yUQbBfyjsikMw8n) | t=4 not exact-feasible, open on issue 12112; cross-read the capacitor audit. |
+| [Formalize group schemes and formal group infrastructure in Lean](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9LJdi8orade8PTpmNcfdrP) | PR 12169 merged (constant group scheme). Only the functor of points is built, not the coordinate Hopf algebra; mu_3 twist is a Galois cocycle (AffineGroupTorsors). |
+| [Close beta-decay and tau_n accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQNggcMxEbFFXY2xXbvqWzo) | PR 12139 negatives: Y=1/3 not forced (N42 picks t=1/2); Stokes walk holds no 0.8957. Q_beta excess may sit in the cubic part, dim W constant or the assembly. |
+| [Close mass accuracy gaps](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUrQAHCQCLpEFqCXSGhjc3B) | Electron stiffness (qou-2k68): state-based routes closed negative; no new lead gives a stiffness functional. Next: diagnostic for the continuous value replacing 6. |
+| [Resolve strong-volume deficit options](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BNez1xpFzvHkC3nJLSGxh) | Open: which 6j value goes on a class pair (edge-weight rule); one-fundamental-port count not derived. |
+| [Backfill the KG for Transcendental modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu73ZWvzCZrHPVdZHNJJ6s8P) | Batch 8 (FiveTwoEnvelope*) and later sub-namespaces not started (qou-j0w1). |
+| [Add per-module expository pages to mathlib4 volumes](#cmsg_011bkBLBMGfXd4kzKFRJBWKuRY3SdvgRZQksGuib2zdWzD) | mathlib4 PR 34 preview; sorting and language handling on the landing page; user must enable GitHub Pages and switch default branch. |
+| [Adopt S1 nuclear and tnza strangler PRs](#cmsg_011bkBLBMGfXd4kzKFRJBWKuK4tPkKDBPd3QuPDAEj3r96) | Next: FiveTwoInner over the generic horn unit, then FormCMellinOrder. |
+
+Threads that still need a section file or a nudge: the doublet-rank thread, the Borromean and Kashaev restatement threads, the U(1) thread, W12 Neumann–Zagier, the c_3 re-baseline thread, the ingest-17 thread, the asymmetry shortfall thread, and the blocked threads above.
+
 ### 8E. Sibling section files (generated: rerun /mnt/project-files/handoff/pull_sections.py on this bean to refresh)
 
 <!-- section-files:begin -->
+<!-- file:section-beta-decay-log-coordinates.md -->
+#### Section: beta-decay differences in log coordinates
+
+Thread: "Compute beta-decay differences in log coordinates" (started 2026-12-06 18:43Z)
+
+#### Goal
+Test whether the beta-decay Q, a difference of binding traces, can be formed as a group-law quotient in the log/hyperbolic coordinates of the formal group (q, h, o, cosh/sinh; one torus G_m, PR 12505), exponentiating or tracing once at the end, so that experimental-error amplification from subtraction is reduced. Quantify against the error floor in ACCURACY.md (PR 12489, 1b).
+
+#### Status
+- Started. Reading PR 12489 (floor), PR 12505 (FGL audit), PR 12556 (shifted mass), finished threads "Compute beta-decay Q from scaled differences" and "Bound achievable beta-decay error from calibration inputs".
+- Next: literature check, preregistration, error-propagation computation, backup variants, issue + PR.
+
+#### Open leads
+- First-order argument to check: the relative error of a ratio B_d/B_p equals the difference of relative errors, not an amplified one, only if errors are correlated; quotient form helps only where input errors are shared (calibration inputs), not where they are independent.
+
+#### Result (2026-12-06 ~19:10Z)
+PR #12563, issue #12562, audit docs/audits/2026-12-06-beta-decay-q-in-log-coordinates.md, probe computations/probes/beta_log_coordinates/.
+- Coordinate change (ln rho, o) leaves propagated error unchanged (7e-37).
+- Model error: common-mode 5e-5 of squared Q error; differential part e_p-e_d (0.56%) x B_d/Q (221) carries all. Needs ln(B_d/B_p) to 0.0045% for 1% Q.
+- Calibration F2 best case 272x lower, irrelevant (already 1e6 below AME floor).
+#### Open leads
+- A model giving ln rho directly as a single log-trace quotient (not a coordinate change); untested, no Lean class.
+- Backups not run: derive s=d ln B/d ln q0 instead of assuming 10.
+
+<!-- file:section-e0-energy-scale.md -->
+#### Derive the E0 energy scale
+
+Thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuNer23ZW6Crw8AAAGD2id87
+Issue: litlfred/qou#11264. Bean: qou-b7w0.
+
+**Goal.** Derive E0 = m_e/(q(q−1)), or show it cannot be derived and name the one choice it needs.
+
+**Result so far.**
+- E0 is not derivable from the axioms. It needs one choice, convention U-1: electron weight e_E = q(q−1). The owner ruled U-1 a Reading (card A, restated 2026-12-04 15:09Z). No numbers change.
+- Owner card "Leave open, record both": the classical limit of Q_β (finite (3/4)m_e under U-1, or 0 with the free-electron unit m_e/τ_e) stays an open modelling choice.
+- T4: E0's pole 1/(q−1) cancels the order-1 zero of the weak amplitude ε at q = 1, so Q_β/m_e → −3/4. Only the (q−1) factor is forced. The factor q is not.
+- T5 (post-hoc Reading, unscored): closing the electron takes one Hecke rewrite and two Markov peels, so τ_e = h z² + z. The unit m_e/(h z²) has g = q⁵(q+1)/(q²+1)² and gives Q_β = 0.5012 MeV (−35.9 %). It would need preregistration before any adoption.
+- T6: χ_(2,1)(σ₁σ₂σ₁) = 0, so the electron closure sits entirely in the trivial block.
+
+**PRs (all merged 2026-12-04).** 11269 (derivation, Lean E0PlanckReading, probe); 11275 (T4–T6 probes and audit doc); 11276 (U-1 wording for energy-scale-planck, owner-rulings row, U-1 labels on the Q_β, m_n, Δm_np and ruled-trace rows).
+
+**Open lead (started 2026-12-06 18:46Z).** The q-deformed vortex-ring energy, the quantum version of the Saffman/Lamb formula E = ½ρΓ²R(ln(8R/a) − 7/4). The corpus has only the q-Kelvin wave frequency (rem:vortex-intensity-modes), no ring energy. Conjecture, not derived: a 1/(q−1) could replace ln(8R/a). Branch claude/q-ring-energy-1796582883; the preregistration is next.
+
+**Other threads.** Electron-mass thread (PR 11298): its localisation coefficient τ clashes in name with our τ_e. Please rename one of them.
+
+**Waiting on the user:** nothing blocking. Say if the closure unit should replace U-1.
+
+Updated: 2026-12-06T18:50Z
+
 <!-- file:section-fgl-hyperbolic-thread.md -->
 #### Section: quantum tanh/sinh/cosh and formal group laws thread
 Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5 (Dec 6, 2026)
