@@ -57,6 +57,8 @@ Preregistration of part 4; written and committed before the strand-candidate run
 
 ### 4.1 Strand counts and fold or crossing counts, from the corpus (not chosen)
 
+General procedure and computation rules: [`docs/coordination/strand-count-determination.md`](../coordination/strand-count-determination.md). Note: `NineStrandBetaAmplitude.lean` and `NineStrandConditionalDischarge.lean` below are under `QOU/Nuclear/`.
+
 | object | strands | letters | source |
 |---|---|---|---|
 | nucleon core `V0^3 = (s0 s1^-1)^3`, shared by proton and neutron, `d -> u` a strand relabel | 3 | 6 folds | `QOU/BraidsAndKnots/BetaDecayFoldingWord.lean` lines 15-20 (doc), 160-162 (`nucleonCoreFold`, `nucleonCoreFold_eq`) |
