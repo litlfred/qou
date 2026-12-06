@@ -4,7 +4,7 @@ Date 2026-12-06. Scope: audit and preregistered tests only. No compute wired, no
 
 Owner question (2026-12-06): where else can the quantum tanh, sinh and cosh be used; are the coordinate changes and formal group laws tracked; is a U(1) where they come from; do not assume every group law is one-dimensional.
 
-## 0. Literature first (recalled, not re-fetched)
+## 0. Literature first (partly verified; see section 7 and the ingest ledger)
 
 Library check: `library/` holds Leitner's thesis on non-commutative formal groups (`leitner2005`) and the corpus has the group-scheme inventory plan (`docs/audits/2026-12-05-group-scheme-infrastructure-inventory-and-plan.md`, which lists Demazure–Gabriel, Waterhouse, Hazewinkel as still to fetch). Lazard, Quillen, Honda and Fröhlich are **not** in `library/`. The following is from memory and must be checked against the source before it enters any block.
 
@@ -85,3 +85,19 @@ Cost: T1 to T3 and T6, T7 are `sympy` identities on already-stored words; T4 is 
 1. Add a notation-register row and a short definition block for `o` as the hyperbolic (Cayley) coordinate of `G_m`, and a remark stating that `hbar_q`, `o`, rapidity and `(cosh, sinh)` are four coordinates of one torus. Mechanical, no new claim. Needs owner consent (content change).
 2. Fetch Lazard, Quillen, Honda, Hirzebruch (signature genus) and ingest, then upgrade section 0 from recalled to cited.
 3. Run T1 to T3 with the neutron thread when the all-vertices rule is drafted.
+
+## 7. Follow-up runs (2026-12-06, same PR)
+
+Ledger: [`2026-12-06-fgl-literature-ingest-ledger.md`](2026-12-06-fgl-literature-ingest-ledger.md). Invariants: [`2026-12-06-hyperbolic-braid-invariants-for-gaps.md`](2026-12-06-hyperbolic-braid-invariants-for-gaps.md). Higher-dimensional: `computations/probes/fgl_higherdim/findings.md`. T1 to T3: `computations/probes/fgl/T123_*`.
+
+**Literature, verified in fetched text.** Lazard 1955 Theorem II (universal law over a polynomial ring); Quillen 1969 Theorem 2 (cobordism law is universal); signature genus characteristic series `x/tanh x` with logarithm `arctanh` and `A-hat` with `(x/2)/sinh(x/2)`, logarithm `2 arcsinh(u/2)` (Panov, math/9909081). Correction to section 0: the `A-hat` law is the **arcsinh** law, not a tanh law. The explicit law `(u+v)/(1+uv)` is on Wikipedia as the tanh addition formula; no paper source printed it for the signature genus, it follows from `arctanh` plus the tanh addition identity. Still unverified: Q-algebra isomorphism to the additive law (no quotation), the Dickson/Lattes link, and "a Drinfeld twist is a coordinate change" (this audit's heuristic, no source says it).
+
+**T1 to T3 pass, with decoys.** Every framework factor `(1 +- o)^a` is a monomial `c q^m [2]^n` (`1+o = 2q/[2]`, `1-o = 2/(q[2])`); the four decoys (`1/(1+2o)`, `1+o^2`, `1+h`, `(1+o)/(2+o)`) are not. No single-handed factor is bar-even; the left-right product is. The product reading `(1+o)^2` and composed rapidity `1+o(q^2)` differ by exactly `2q^4(q^2-1)^2 / ((q^2+1)^2 (q^4+1))` (the preregistered closed form in the draft prereg was a rough sketch; the exact run supersedes it). So `(1+o)^-2` is `q^-2 [2]^2/4`: the `q^-2` part is forced by the Hecke relation, the even weight `[2]^2/4` is a normalisation convention.
+
+**T5 to T8, all as preregistered.**
+- T5: the N30 statement "depends on both parameters only through one combination iff the two mixed channels coincide" is **false as written** (scope-(a) negative): at `a = b` the first transverse derivative vanishes but the second does not for 3 of 5 words. In one algebra `(sigma - t1)(sigma - t2) = 0`, at the Jones-type tie `z = t1^2/(t1 - t2)` the Markov numerator depends only on `r = t1/t2`, and at `(t1, t2) = (q, -1/q)` that `z` is exactly `z_D`. Not tested: whether the corpus weak parameter equals `t^3`.
+- T6: the rank-2 analogue of `o` (Weyl denominator over fundamental character) is **not** componentwise (Jacobian rank 3 against the componentwise decoy's rank 2), and its addition law is a correspondence, not a rational map. Caveat: partly from the antisymmetric choice of denominator; a Weyl-invariant analogue is untested.
+- T7: a Drinfeld twist changes the coproduct and leaves `[n]_q` unchanged. Traces of braid words are unchanged for the Cartan and E-only twists with the plain pivotal element; for the E-and-F twist they are unchanged only with the twisted pivotal element. So the section-4 statement holds **only with the twisted pivotal element**.
+- T8: the cubic 50a1 is supersingular at p = 29 and 59 (formal group of height 2, not `G_m-hat`) and ordinary elsewhere up to 60 but with `a_p != p+1`, so no good prime up to 60 gives `G_m-hat` over `Z_p`. Negative for "the colour cubic is a G_m in disguise". The additive prime 5 and the multiplicative prime 2 are not covered; isogeny to 50a1 is taken from the corpus.
+
+**Invariants algebra.** Bar is the formal inverse in every coordinate; `o` and `h` are odd, `[n]`, `o^2`, `h^2` even; `hbar` and `z_D` have no definite parity (`z_D = h/2 + even`). Bar covariance of the Markov parameter holds iff `z(q) - z(1/q) = h`: covariant `z = q, z_D, h/2`; not covariant `z = 1` (the retired base), `z_C`. Bar covariance does **not** choose `z_D` over `z = q`. Gap verdicts: n-p unit x2 silent; y3 constrains (`y_(1^3)` vanishes exactly at `z in {q, z_D}`); edge-share exponent constrains weakly; d versus c(A) silent; Pauli cap constrains (the number 3 is not derived). Nothing is closed.
