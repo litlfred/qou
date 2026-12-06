@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Joint score: placement rule x 4He quartet repair (J0 production, J1 share 1 in quartets, J2 = J1 + singlet U_a), PR 12357 rules.
 Quartets under G2 are the placed unit tetrahedra (index chunks of 4); under P0 a maximal disjoint packing. Scope (a); nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 import mpmath as mp
@@ -68,4 +69,4 @@ for rule in ("P0", "G2"):
             b = B(2 * k, 2 * k, quartets, m)
             rr[str(a)][m] = {"D": mp.nstr(b - k * Bhe[m], 6), "D_minus_AME": mp.nstr(b - k * Bhe[m] - Dame, 5), "B_err_pct": mp.nstr(100 * (b - Bam) / Bam, 5)}
     res[rule] = rr
-json.dump(res, open(HERE / "joint.json", "w"), indent=1); print(json.dumps(res, indent=1))
+json.dump(res, open(HERE / "joint.json", "w"), indent=1, default=_mpf_strict_json_default); print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
