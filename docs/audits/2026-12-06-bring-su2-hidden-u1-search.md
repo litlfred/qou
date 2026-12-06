@@ -219,3 +219,14 @@ Source-verified (Orlik–Wagreich 1971 Thm 2.5.1, §3.4, Thm 3.6.1; Milnor 1975;
 - Strange duality (Ueda, Ebeling Table 1): W12 has Dolgachev (2,5,5) and Gabrielov (2,5,5) and is self-dual. E13 has Dolgachev (2,4,5), Gabrielov (2,3,8), and its dual is Z11. Saito's table gives W12 255/255 and Z11 238/245.
 
 Scope: these are classification facts about singularities. Nothing here supplies a U(1), identifies colour tubes with arms, or explains the 12. Bibliographic entries for the 11 uploaded works were added as light ingest (several journal details marked UNVERIFIED); no PDFs enter public qou.
+
+## 16. Projective tanh / arctan chart (owner direction 2026-12-06 21:46Z)
+
+Literature/corpus first: the corpus already records the hyperbolic law `(o+o')/(1+oo')` and `(1+o)/(1-o) = q²` ([`2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md`](2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md) P1, P2). The circular law `(t+t')/(1-tt')` is the arctan analogue by tan(iu) = i tanh u; I did not look for a source for a "quantum arctan".
+
+Result (Lean, core-only, `QOU/BringsSurface/TanhChartGroupLaw.lean`, standard axioms): on the projective chart (a,b) the two laws are one formula `(ab'+a'b, bb'+ε·aa')`, i.e. multiplication in Z[x]/(x²−ε).
+- Commutative, associative, identity o = 0, norm b²−εa² multiplicative, for ε = ±1.
+- Hyperbolic (tanh, ε = +1): the boundary points o = ±1 have norm 0. The law is absorbing there, (1,1)·(a,b) = (a+b)(1,1), and (o=+1)·(o=−1) = 0/0. So at "infinity" (q → 0 or ∞) the group law degenerates.
+- Circular (arctan, ε = −1): the norm vanishes only at (0,0). The point at infinity (1,0), θ = π/2, is an invertible group element. No degeneration.
+
+Reading (not proved): the passage SU(2) → Bring by e^{iθ} → real hyperbolic chart is the change Z[x]/(x²+1) → Z[x]/(x²−1). The first is a division-type algebra on the real chart, the second has zero divisors at the boundary. That matches the owner's "group law vanishes at the infinities" as an algebra change, not a lost law. Whether the Bring surface sits at the boundary is NOT shown; no Conditional class stated, because any such class would restate the reading. Nothing wired.
