@@ -2,7 +2,7 @@
 Run: python3 -I final_attempt_probe.py"""
 import json, itertools
 import sympy as sp
-from mpmath import mpf, log, sqrt
+from mpmath import mpf, log, sqrt, eps
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.constants import q_at
 set_compute_dps(40)
@@ -18,7 +18,7 @@ cands = set()
 for b in range(1, 13):
     for a in range(1, 4*b+1): cands.add(("%d/%d" % (a, b), mpf(a)/b))
 for n in range(2, 11): cands.add(("sqrt%d" % n, sqrt(n)))
-window = [k for k, v in cands if abs(v/x-1) <= gap*mpf("1.0000001")]
+window = [k for k, v in cands if abs(v/x-1) <= gap + eps]
 out = {"C1_exact_identities": C1, "q0": str(q0), "zD": str(z), "x_for_half": str(x), "x_over_sqrt2_minus_1": str(x/sqrt(2)-1),
        "C2_candidates_within_gap": sorted(set(window)), "C2_n_candidates": len(cands),
        "C2_window_rel": str(gap),

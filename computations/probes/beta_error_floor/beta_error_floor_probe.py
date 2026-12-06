@@ -1,9 +1,10 @@
 """Irreducible error floor of beta-minus Q. Preregistration beside this file. Exact Fractions."""
 import json, os, sys, hashlib, datetime
 from fractions import Fraction as F
-from mpmath import mp, mpf, nstr
+from mpmath import mpf, nstr
 from qou_substrate.precision import set_compute_dps
-set_compute_dps(50)
+
+set_compute_dps()
 
 def median(xs):
     s = sorted(xs); n = len(s)
