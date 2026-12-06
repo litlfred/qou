@@ -1,0 +1,221 @@
+# Hidden U(1) between the Bring surface and SU(2): what is preserved, and the Z3, Z2, S3 structure
+
+**Date:** 2026-12-06. **Scope:** (a), a structural check. No empirical input, nothing wired to production.
+**Probe:** [`computations/probes/bring_su2_hopf_u1_probe.py`](../../computations/probes/bring_su2_hopf_u1_probe.py) (mpmath, 60 dps; output in §4).
+**Questions (owner, 2026-12-06):** is there a missing U(1) action tying the Bring surface to SU(2)? Do quaternions act on the Bring surface? Is the Bring surface three stacked spheres covering a sphere? Is there a Z2 × Z3 or a semidirect product Z3 ⋊ Z2? Does the Hopf map have a degree-3 cover of the fibre?
+
+## 1. Literature and corpus first
+
+Corpus (read, not re-derived): [`2026-06-01-s5-so3-su2-u1-fiber-action`](2026-06-01-s5-so3-su2-u1-fiber-action.md), [`2026-06-13-bring-fiber-action-falsification`](2026-06-13-bring-fiber-action-falsification.md), [`2026-06-18-bring-fiber-action-devacuify`](2026-06-18-bring-fiber-action-devacuify.md), [`2026-06-16-s5so3-hopf-coupling-and-reeb-obstruction`](2026-06-16-s5so3-hopf-coupling-and-reeb-obstruction.md), [`2026-12-05-s5-five-fold-action-braids-suq2`](2026-12-05-s5-five-fold-action-braids-suq2.md), [`2026-12-05-non-hyperbolic-knots-su2-bring`](2026-12-05-non-hyperbolic-knots-su2-bring.md), [`2026-07-12-keystone-wlambda-derivation-mckay-e8-route`](2026-07-12-keystone-wlambda-derivation-mckay-e8-route.md). The corpus already has the Hopf moment map (the spin Reeb U(1) is the Hopf fibre) and the verdict that the colour Reeb is transverse to it.
+
+Classical sources (cited from memory; **not in `library/`**, so not checked against text here, and the library grep for Dolgachev, Brieskorn, Slodowy, McKay returned nothing): Klein, *Vorlesungen über das Ikosaeder* (1884); Brieskorn 1966 (the link of x²+y³+z⁵ is the Poincaré sphere S³/2I); Dolgachev 1975 (the link of a triangle singularity x^p+y^q+z^r is a circle bundle over the orbifold sphere P¹(p,q,r)). Ingesting these is a follow-up.
+
+## 2. Predictions (stated in the project thread before the probe ran)
+
+P1. The commutant of the binary icosahedral group 2I on C² is the scalars, so the only continuous symmetry commuting with SU(2) and 2I is the Hopf phase.
+P2. Bring's curve, in the canonical model Σx=Σx²=Σx³=0 ⊂ P⁴, lies on the quadric Σx²=0 of the S5 standard representation. That quadric is P¹×P¹, and A5 ⊂ SO(4) = (SU(2)×SU(2))/Z2 (quaternion left and right multiplication) preserves both rulings. Odd permutations have determinant −1 and swap the rulings.
+P3. Each ruling projects the curve to a sphere with degree 3 (genus 4 gives 12 simple branch points). A5 acts on that sphere by icosahedral rotations, and an A5-invariant 12-point set is forced to be the 12 icosahedron vertices.
+P4. A5 acts on the two spheres through Galois-conjugate icosahedral lifts: a 5-cycle has rotation angle 2π/5 on one sphere and 4π/5 on the other.
+P5. A Z3 ⊂ A5 fixes two points of the base sphere and permutes the three sheets over each cyclically.
+
+## 3. Results (probe output is §4; nothing below was tuned)
+
+**R1 (P1 holds).** |2I| = 120 and the commutant on C² is 1-dimensional, so scalars only. The unique U(1) commuting with SU(2)_L is the Hopf fibre, which is right multiplication by e^{iθ}. So "the" candidate hidden U(1) is the Hopf circle, with generator the fibre charge K_z.
+
+**R2 (P2 holds).** The Bring curve is a (3,3) curve on P¹×P¹ (arithmetic genus (3−1)(3−1) = 4, matching). A5 preserves the rulings and S5 \ A5 swaps them. The two spheres are the left and right quaternion spheres. So yes, quaternions act: SO(4) acts on the quadric, and A5 sits in it. The quaternionic structure is the 2I (icosians) on the left and a Galois-conjugate copy on the right.
+
+**R3 (P3 holds).** Discriminant of degree 12 with 12 simple roots (minimum separation 0.586). Pairwise dot products on S² are exactly {−1, −1/√5, +1/√5, +1}, the icosahedron pattern. So the Bring surface is a 3-sheeted cover of S² (three stacked spheres, joined crosswise at the 12 vertices of an icosahedron, 2 sheets per vertex), and this is the cover the owner described. Riemann–Hurwitz: 2·4−2 = 3·(−2) + 12.
+
+**R4 (P4 holds).** The 5-cycle has rotation angle 2/5 of a turn on one sphere and 1/5 on the other. The Z3 and Z2 classes have the same angle (1/3, 1/2) on both. So A5 acts through (ρ, ρ∘Galois), where Galois is √5 → −√5.
+
+**R5 (P5 holds).** For the 3-cycle, over both fixed points of the base sphere, the three sheets are permuted cyclically. So Z3 ⊂ A5 rotates the base by 2π/3 and cycles the three stacked sheets at its poles: a Z3 that acts on the three-fold structure and the base at once.
+
+**Consequences for the Z2, Z3 and S3 question** (R6 to R8 are deduced from R1 to R5 and standard group theory, not separately machine-checked):
+
+- R6. There are two different Z2s. (i) The centre {±1} of SU(2). It equals SU(2) ∩ (Hopf U(1)), it is the SU(2) → SO(3) double cover, and it acts trivially on P¹, so it is invisible on the Bring surface. (ii) S5/A5, which swaps the two spheres and is a Galois action. S5 contains no copy of either: S5 is not a subgroup of SO(3), SU(2) or O(3) (its centre is trivial while the only order-120 finite subgroup of O(3) is A5×Z2).
+- R7. Z3 and the central Z2 commute: in SU(2), an element of order 6 generates Z6 = Z2 × Z3 inside a maximal torus. The involutions in N_{A5}(Z3) invert the Z3, so the group generated is S3 = Z3 ⋊ Z2 ⊂ A5 (binary dihedral Dic3 of order 12 in 2I). That S3 sits in O(2) = U(1) ⋊ Z2, the normaliser of the maximal torus about the Z3 axis. So the semidirect product the owner suspected is a torus normaliser: the U(1) is the axis rotation, the Z2 flips the axis.
+- R8. Separately, the monodromy group of the degree-3 map is S3: the 12 simple branch points give transpositions, and a transitive group of S3 generated by transpositions is S3. Whether this monodromy S3 coincides with the A5-normaliser S3 is **not** tested here.
+
+**The Hopf map and a degree-3 fibre cover.** Yes. Z3 ⊂ U(1) acts freely on S³; S³ → S³/Z3 = L(3,1) is a degree-3 covering that wraps each Hopf fibre 3:1 and is the identity on the base S². L(3,1) → S² is a circle bundle of Euler number 3; Z2 gives SO(3) = L(2,1) and Z6 gives L(6,1). **This is a 3 in the fibre direction.** The Bring trigonal map is a 3 in the base direction (three sheets over S²). They are different covers, and the relation (if any) goes through Z3 ⊂ A5 acting on both (R5), not through the Hopf cover. Note also that the Seifert picture is the same family: the link of x²+y³+z⁵ is S³/2I, a circle bundle over S²(2,3,5), and the link of x²+y⁴+z⁵ (Arnold's W12) is a circle bundle over the orbifold P¹(2,5,5). **Correction (2026-12-06, same day):** an earlier version of this paragraph, and my first chat message, said the base is (2,4,5). That is wrong. From the stabilisers of the weight-(10,5,4) C*-action: the two lines x=±iy², z=0 give two orbits with stabiliser order 5, the curve y=0 gives one orbit with stabiliser 2, so the base is (2,5,5) (derived by hand, not machine-checked). This is the signature of Bring/A5. Bring itself is a 120:1 cover of P¹(2,4,5) (check: 2g−2 = 120·(−2 + ½ + ¾ + ⅘) = 6) and a 60:1 cover of P¹(2,5,5) (60·(−2 + ½ + ⅘ + ⅘) = 6); Bring/A5 → Bring/S5 is a two-fold branched cover of spheres, (2,5,5) over (2,4,5). The pair (2,4,5), (2,5,5) is, as I recall, the Dolgachev/Gabrielov pair of Arnold's strange duality between E13 and W12 (not verified which is which).
+
+## 4. Probe output (verbatim, `python3 computations/probes/bring_su2_hopf_u1_probe.py`)
+
+```
+A. |2I| = 120 ; commutant dimension on C^2 = 1 (1 = scalars only); sing vals ['2.0933', '2.0', '0.61803', '1.3945e-61']
+B. quadric sum x^2 on the Segre parametrisation (should be 0): (-4.2783e-61 - 7.7788e-62j)
+   discriminant degree <= 12? coefficients above 12: ['1.31e-53', '1.14e-54', '5.93e-56', '1.41e-57']
+   number of branch points: 12
+   min separation (simple branching if > 0): 0.585886
+   pairwise dot products of the 12 branch points on S^2: ['-0.4472136', '-1.0', '0.4472136', '1.0']
+   icosahedron predicts: -1, -1/sqrt5= -0.4472136 , +1/sqrt5= 0.4472136 , 1
+C. 5-cycle (12345) det sign 1 | rotation angle/2pi on s-sphere: 0.4 | on t-sphere: 0.2
+C. 3-cycle (123) det sign 1 | rotation angle/2pi on s-sphere: 0.3333333333 | on t-sphere: 0.3333333333
+C. (12)(34) det sign 1 | rotation angle/2pi on s-sphere: 0.5 | on t-sphere: 0.5
+   (1/5 = 0.2, 2/5 = 0.4; 5-cycle should show 1/5 on one sphere and 2/5 on the other if Galois-twisted)
+   transposition (12): det sign -1 => swaps the two rulings (the two g^1_3)
+D. fixed point 0 of the 3-cycle on the s-sphere: fibre has 3 points; Z3 permutes them as [2, 0, 1] (identity=[0,1,2])
+   distance to nearest branch point: 0.41428
+D. fixed point 1 of the 3-cycle on the s-sphere: fibre has 3 points; Z3 permutes them as [1, 2, 0] (identity=[0,1,2])
+   distance to nearest branch point: 0.72023
+E. s-sphere: dot products of the 3 involution axes of V4: ['1.9446923e-62', '7.7787691e-62', '-1.1668154e-61'] (0 = mutually orthogonal)
+   the 3-cycle (123) sends axis 0,1,2 to axes [2, 0, 1] (a cyclic shift = Z3 permuting the three axes)
+E. t-sphere: dot products of the 3 involution axes of V4: ['3.7479828e-62', '4.3496727e-62', '7.7787691e-62'] (0 = mutually orthogonal)
+   the 3-cycle (123) sends axis 0,1,2 to axes [2, 0, 1] (a cyclic shift = Z3 permuting the three axes)
+```
+
+## 5. What this does and does not establish
+
+- **Established (scope a, computed):** R1 to R5.
+- **Answer to "what is preserved through the rotation":** the finite group A5 (and S5 including the Galois swap), together with the icosahedral 12-point branch locus and the cyclic action of Z3 on the three sheets. No continuous symmetry is preserved: Aut(Bring) is the finite S5, so the Hopf U(1) is **not** a symmetry of the Bring surface. By representation theory (S³(ρ)⊗S³(ρ′) = 4′⊗4′ contains the trivial representation once, **not machine-checked here**) the A5-invariant (3,3) curve is unique, so Bring is rigid and the Hopf U(1) moves it to a non-invariant curve instead of fixing it.
+- **Not established:** a physical role for any of these; that the Hopf K_z of the Dirac thread is the colour or generation charge; any link to the colour Reeb flow (the earlier transversality result stands). The picture of an exceptional divisor with three holes collapsing to three stacked spheres is **my reading** as the trigonal cover plus its stable degeneration (three P¹ meeting pairwise in 2 points each has 6 nodes and arithmetic genus 6−3+1 = 4); the deformation from the E8 resolution (8 spheres) was not tested.
+- **Honest negative:** nothing here derives a U(1). The U(1) candidates are the Hopf circle (commutes with 2I, not a Bring symmetry) and the torus U(1) about a Z3 axis (contains Z3, normalised by the S3, not commuting with A5).
+
+## 5a. Pinching the genus-4 surface, and the functional equation (owner follow-up, same day)
+
+**Reading adopted.** Pinch disjoint curves on the genus-4 Bring surface until three spheres remain, and let those collapse onto one sphere as the three sheets of the degree-3 cover.
+
+- **Topology (derived, not machine-checked).** Three spheres cannot come from pinching three curves. A genus-4 surface with three spheres as components needs 6 nodes (arithmetic genus 6 − 3 + 1 = 4), for example each pair of spheres meeting twice. Each sphere then carries 4 marked points, and 3 × χ(sphere minus 4 points) = 3 × (−2) = −6 = χ(genus 4). So each sphere has four holes, not three.
+- **Branch-point picture.** In the degree-3 map the 12 simple branch points collide in pairs. A colliding pair with the same transposition pinches one node. Six nodes means two nodes per transposition type (12), (13), (23). The three sheets then become three separate spheres over S², joined at the six nodes. The monodromy group is still S3.
+- **Not tested:** whether the A5-symmetric Bring curve lies on a family reaching this limit. The 6 antipodal pairs of icosahedron vertices are permuted by A5, but a collision breaks the rotation symmetry, so any such path leaves the A5-invariant locus.
+- **The analytic function and its functional equation (derived from R3, not machine-checked).** The three sheets are the roots t₁(s), t₂(s), t₃(s) of the cubic Σ cⱼ(s) tʲ = 0 whose discriminant D(s) has degree 12 with 12 simple roots (R3). The functional equation is the cubic itself, ∏(T − tᵢ(s)) = 0, with coefficients rational in s. Its Galois group over C(s) is S3 because D is not a square (simple roots) and the curve is irreducible. The resolvent gives the semidirect structure:
+  - Z2 acts as w ↦ −w on the hyperelliptic curve w² = D(s), of genus 5, and the closure over it is an unramified Z3 cover.
+  - Genus check: the Galois closure has 2g−2 = 6(−2) + 36 = 24, so g = 13, and 24 = 3 × 8 with 8 = 2·5 − 2 (unramified).
+  - The involution inverts the Z3 (a transposition conjugates a 3-cycle to its inverse), so the group is Z3 ⋊ Z2 = S3 and not Z6.
+  - Since the 12 branch points are the icosahedron vertices, D(s) is, up to rotation, Klein's degree-12 vertex form, so w² = D(s) carries an A5 action.
+- **What this does not show:** that the monodromy S3 is the S3 inside A5 (R8), or that any physical function obeys this equation.
+
+## 5b. Four spheres (spacetime plus three colour tubes), the exceptional divisor, and what the corpus already has
+
+**Corpus first (found after the first push; my R2 and R3 overlap with it).** `BringsSurface/BringConeTwoIAction.lean` (sorry-free) builds the A5 action on the quaternion cone as g·p = g p σ(g)⁻¹ with σ the √5 Galois twist, and checks the character 4, 0, 1, −1, −1; odd elements of S5 have determinant −1. `BringsSurface/DegreeThreeFromQuadric.lean` (sorry-free) gives the quadric argument: bidegree (3,3) on P¹×P¹, genus 4, minimal 12-point A5-orbit. `BringsSurface/IcosahedralBranchedCoversG2.lean` (sorry-free) already has the degree-2 genus-5 cover y² = f₁₂, so **the genus-5 hyperelliptic curve in §5a is that object**, and the Galois closure of the trigonal map is an unramified Z3 cover of it (my derivation). `BringsSurface/BringCone.lean` models the cone on `Quaternion R`. What the corpus does not have, and the probe adds, is the numerical check that the branch set is the icosahedron, the 2/5 vs 1/5 angles, the Z3 sheet cycling, and (E) the V4 axes.
+
+**Node count.** A genus-4 curve whose normalisation is four spheres needs 7 nodes (7 − 4 + 1 = 4). A Z3-symmetric configuration with one distinguished sphere S and three permuted spheres Tᵢ has Z3-orbits of nodes of size 3, except nodes fixed by the Z3, which can only lie on S. Since 7 ≡ 1 (mod 3), such a degeneration needs a self-node on S. Example: S meets each Tᵢ once, the Tᵢ meet pairwise once, and S has a self-node. Without the self-node (the complete graph K4, 6 nodes) the genus is 3. (Derived by counting.)
+
+**D4 reading (star graph, Z3 or S3 permuting the three arms).** The resolution of C²/Q8, the D4 singularity, has exceptional divisor one central sphere and three leaf spheres, a tree with arithmetic genus 0, and S3 = Out(Q8) permutes the leaves (triality). So this exceptional divisor is four spheres, but it is a tree and not the genus-4 curve: it cannot be the degeneration of Bring. Compatibility with Bring: probe E shows the three involutions of the Klein four-group V4 ⊂ A5 (image of Q8 ⊂ 2I) have **mutually orthogonal axes on both spheres, and the 3-cycle (123) permutes them cyclically**. So Z3 ⊂ A5 permutes three orthogonal two-fold axes. The transposition Z2 of S3 is not in A5 (it would need the octahedral S4, and A5 ∩ S4 = A4); it is realised only by the odd elements of S5, which swap the two spheres. (The last point is group theory, not probed.)
+
+**W12 reading (star graph with arms of unequal order).** The cone over Bring modulo A5 is a W12-type singularity whose link is a circle bundle over P¹(2,5,5). A resolution of it has a central sphere (Bring/A5) and three arms attached at the three cone points of orders 2, 5, 5. This also gives four-or-more spheres with one central sphere and three arms, but the arms are not permuted by a Z3: only the two order-5 arms are swapped, by S5/A5 = Z2. Arm chain shapes (Seifert invariants) are **not computed**. Whether the three arms are the colour tubes is the owner's reading and is not tested here.
+
+**What this does not establish.** That any four-sphere configuration is the exceptional divisor of an E8 → (2,4,5) deformation, or that the arms correspond to colour. In the corpus, N30 (the weak braid parameter) is open (docs/audits/2026-12-05, "colour q = t³"); nothing here fixes it.
+
+## 5c. The semidirect product and the non-abelian Stokes calculation
+
+`BringsSurface/NonabelianStokesTrace.lean` (sorry-free) already contains the relevant fact: `gaugeHol_eq` (holonomy transforms by conjugation under a vertex gauge), `classFun_gaugeHol_closed` (class functions of closed holonomy are gauge-invariant), and `perm3_fixCount_product_not_determined`: for S3 acting on three points, the character fixCount of a product of holonomies is **not** a function of the characters of the factors. The three-sheeted cover supplies the S3 case concretely: the monodromy around each of the 12 branch points is a transposition (fixCount 1), and the product of two such is the identity (fixCount 3) or a 3-cycle (fixCount 0), so traces do not determine traces of products. The non-abelian Stokes statement, face holonomies multiply to the boundary holonomy, holds with the product of all 12 transpositions equal to the identity (12 is even, matching the degree-12 discriminant). The abelianisation of S3 is the sign Z2, and that Z2 is what the trace-level (abelian) Stokes shadow retains. (Derived from the existing Lean lemma plus the probe's branch count; not a new Lean statement.)
+
+## 6. Follow-ups (not started)
+
+1. Check whether monodromy S3 equals the A5-normaliser S3 (R8).
+2. Ingest Klein, Brieskorn, Dolgachev into `library/`.
+3. Test the E8 exceptional divisor deformation (Arnold adjacency W12 to E8, Brieskorn–Slodowy simultaneous resolution; the Weyl group of A4 is S5).
+4. Machine-check the invariant-form uniqueness (R5 caveat).
+5. Tie the Z3 sheet-cycling to the three-colour/three-generation structure only if an owner-approved Lean conjecture class exists first (none wired here).
+
+
+## 7. Corrected claim table (status of every assertion)
+
+Statuses: **L** = Lean-checked (core-only, `lean -DautoImplicit=false`, `#print axioms` clean, file
+`QOU/BringsSurface/BringSU2HiddenU1Counts.lean`); **P** = exact-arithmetic probe (70 dps, residuals ~1e-61, not a proof);
+**C** = counting/derivation argument; **R** = reading (not established); **U** = recalled, unverified.
+
+| # | Assertion | Status | Correction / note |
+|---|---|---|---|
+| 1 | 2I has 120 elements; commutant of 2I on C^2 is the scalars | P | Closure to 120 asserted numerically |
+| 2 | Hopf U(1) commutes with SU(2) | C | Only with the ONE-SIDED left 2I. On the 4-dim Bring cone with the twisted A5 action the commutant is 1-dim (P): no continuous U(1) commutes with A5 |
+| 3 | Bring is a (3,3) curve on P1xP1; A5 in SO(4) | P | The Bring curve is the unique A5-invariant (3,3) form (P, probe section F), upgraded from "not machine-checked" |
+| 4 | 12 simple branch points = icosahedron vertices (both rulings) | P | Per-point icosahedron counts (1,5,5,1) at all 12; **not** Lean-proved: named conjecture class `BringBranchIcosahedron` |
+| 5 | RH: 2*4-2 = 3(-2)+12; genus 13 closure; genus-5 hyperelliptic; unramified Z3 | **L** | `bring_riemann_hurwitz`, `galois_closure_genus`, `hyperelliptic_genus5`, `closure_unramified_z3` |
+| 6 | Z3 cycles the three sheets over its fixed points | P | Observed permutation [2,0,1] / [1,2,0]; not Lean |
+| 7 | Z3 cycles the three V4 axes (A4 in SO(3)) | **L** | `cyc_cycles_axes_*` (concrete integer matrices). That V4 inside A5 is this V4 is a reading of the embedding (P: axes orthogonal, 1e-62) |
+| 8 | Monodromy is S3 = Z3 x| Z2, transposition inverts the 3-cycle | **L** (the group fact) | `transposition_inverts_c3`, `s3_nonabelian`. That the Bring monodromy IS this S3: C (12 transpositions, transitive). Identification with the braid-block S3 or the A5-normaliser S3 is only a **reading** (gap G1 of the semidirect thread, PR 12408) |
+| 9 | Node counting: 4 spheres genus 4 needs 7 nodes; K4 gives genus 3; 3 spheres, 6 nodes, genus 4 | **L** | `nodes_forced`, `k4_has_genus3`, `three_spheres_six_nodes_genus4`. Z3-fixed node: 7 mod 3 = 1 (L), assuming Z3 acts by automorphisms of the stable curve (assumption) |
+| 10 | Orbifold chi: (2,3,5)=1/30, (2,4,5)=-1/20, (2,5,5)=-1/10; Bring chi -6 from 120x and 60x | **L** (arithmetic) | `chi_235`, `chi_245`, `chi_255` and `_value` |
+| 11 | Link of x^2+y^4+z^5 is over (2,5,5), not (2,4,5) | U | Corrected in thread. Strange-duality assignment E13/W12 recalled, unverified; Seifert beta invariants not checked |
+| 12 | Hopf generator "is" K_z = J_z + sigma_z/2 of the Dirac thread | **R, downgraded** | Not verified; do not cite |
+| 13 | S5 is the only order-120 subgroup of O(3) | **wrong, withdrawn** | Correct: S5 is non-solvable with trivial centre, embeds in none of SO(3), SU(2), O(3); the non-solvable finite subgroups of O(3) are A5 and A5 x Z2. In SU(2) there is a unique involution while S5 has many (C, not Lean) |
+| 14 | Transposition of S3 needs the octahedral S4; A5 meets S4 in A4 | C (recalled group theory) | Hence the transposition is realised only by odd S5 elements; not Lean here |
+| 15 | Colour q = t^3 / N30 identification with the three tubes | **R** | No test run |
+| 16 | E8 -> W12 deformation resolution picture, arm shapes | **R** | Untested |
+
+Lean file compiled core-only; Mathlib import was not needed, so the strangler-ratchet and KG checks were not run in this container.
+
+## 8. D4 / Klein leaf test (owner chose the D4 reading, 2026-12-06)
+
+Probe `computations/probes/bring_d4_klein_leaf_probe.py` (exact permutations, no floats; scope (a), a finite-group check):
+
+- A5 has 5 Klein four-groups (15 involutions). Each has normaliser A4 (order 12), which induces exactly the 3 cyclic permutations of its three axes, and **no** transposition of axes.
+- S5 has normaliser S4 (order 24) inducing all of S3 on the axes; the 12 elements inducing a transposition are all odd.
+- Centraliser of an involution: order 4 in A5, 8 in S5.
+
+So for the D4 star (central sphere plus three leaves, leaves = the three axes of V4 = image of Q8), A5 supplies the Z3 on the leaves and only the odd S5 elements supply the Z2: the Z3 x| Z2 = S3 sits in S5, not A5. This is exact; "the leaves are the colour tubes" and "q = t^3, N30" remain readings, untested. Per owner (2026-12-06), `BringBranchIcosahedron` stays a linked conjecture class with no dashboard row.
+
+## 9. Option B: corpus colour test and Seifert/arm geometry (owner tapped B, 2026-12-06)
+
+**Literature (checked first).** arxiv.org is blocked by the proxy (403). `library/INDEX.md` holds only one Brieskorn-related source (`arxiv-math-ph-0405028v2`, WRT invariants of Brieskorn homology spheres); no Brieskorn singularity classification, Dolgachev or Gabrielov source is held. Sources needed: Brieskorn 1966 (Beispiele zur Differentialtopologie von Singularitaeten), Orlik-Wagreich 1971 (Seifert n-manifolds), Dolgachev 1974 / Gabrielov 1974 (strange duality), Neumann-Raymond. The numbers below use only the standard C*-orbit counting and the formula e = -d/(w1 w2 w3), so they do not depend on ingestion; the **names** (E13/W12, strange duality) remain unverified.
+
+**A. Corpus colour test: not run, and why.** The N30 factor in the corpus (`docs/audits/2026-12-04-flavour-c1-labelled-trace.md`, braided-literature-gaps) is a trace weighting `(-q^-1)^{n+}` on the labelled mass trace, not a statement about three tubes permuted by S3. The premise "if weak also uses t^3 the two mixed pair channels coincide" is a parameter-coincidence remark (PR 11956, closed) with no symmetry content to test against. There is no corpus object on which "S3 permutes three colour tubes" is defined, so no exact test exists yet. Status: **reading, untestable as stated**; a test needs a definition of the tube permutation action on the labelled trace first.
+
+**B. Exact orbit data** (`computations/probes/brieskorn_seifert_orbit_probe.py`, Fractions, no floats; scope (a)):
+
+| link | weights | exceptional orbit orders | e = -d/(w1w2w3) | chi_orb (g=0) |
+|---|---|---|---|---|
+| x^2+y^3+z^5 | (15,10,6) | (2,3,5) | -1/30 | 1/30 |
+| x^2+y^4+z^5 | (10,5,4) | **(2,5,5)** | -1/10 | -1/10 |
+
+Confirms the (2,5,5) correction by an independent count. Admissible Seifert data for W12 consistent with e (orbit orders (2,5,5); b + sum beta/alpha = 1/10): (b;beta) in {(-1;1,1,2), (-1;1,2,1), (-2;1,4,4)}, so the beta invariants are **not pinned** by e alone (sign convention also unchecked). The genus-0 base is forced by chi_orb = -1/10 matching the 60:1 Bring cover (chi = -6).
+
+**Consequence for D4 vs W12 (counting, exact):** the minimal good resolution of the A5-quotient cone is a star with a central sphere and three arms of orders 2, 5, 5. These are not isomorphic, so **no Z3 permutes the three arms**; only the two order-5 arms can be swapped, by odd S5 elements. The D4 star (arms 2,2,2, S3 symmetric) is the link base S^2(2,2,2) of C^2/Q8, i.e. the quotient by V4 only (degree 15 over S^2(2,3,5)). So the D4 picture with the Z3 on three leaves lives on the **V4-quotient**, and the W12 picture is the **A5-quotient**; they are different quotients, not the same star. Arm shapes (continued fractions alpha/beta) are not computed since beta is undetermined. No claim here that either is the Bring degeneration. Nothing wired.
+
+## 10. Colour as an invariant of the three leaves (owner, 2026-12-06: "color tubes have an action, or at least an invariant; think of RGB adding together")
+
+Taken as: the three leaves carry R, G, B, the invariant is that they add to neutral (white), and S3 permutes them.
+
+**Exact, Lean-checked (`BringSU2HiddenU1Counts.lean`, core-only, axioms clean):** project the three Klein axes e_x, e_y, e_z to the plane orthogonal to (1,1,1); times 3 they are (2,-1,-1), (-1,2,-1), (-1,-1,2). Then (a) they sum to 0 (`rgb_sum_zero`), (b) all have equal length with pairwise dot product -1/2 of it, i.e. 120 degrees (`rgb_gram`), (c) the A4 three-cycle rotates R to G to B (`rot_cycles_rgb`), (d) the sum is S3-symmetric and a coordinate transposition is the reflection in this plane (`rgb_sum_symmetric`, `swap_is_reflection`). This is the weight triangle of the fundamental of SU(3) with its Weyl group S3 = Z3 x| Z2: the Z3 is the A5 (A4) action, the Z2 needs odd S5, as in section 8. The invariant "R+G+B = 0" is the Z3 triality neutrality (centre of SU(3) acting by omega on each).
+
+**Status:** the *structure* is exact and gives the owner's action and invariant a precise form. That the leaves ARE the corpus colour tubes, and that the corpus colour q = t^3 is this Z3 grading, remain **readings** (no derivation). Caution: the tetra Stokes pairing probe (PR 12113) found the Ocneanu weight of the colour-singlet rectangle exactly 0 at z_D; the neutrality here is a statement about leaf vectors, not about that trace weight, and the two must not be conflated.
+
+## 11. Are the two order-5 arms dual? And does RGB explain the 12?
+
+**Arms (exact, `brieskorn_seifert_orbit_probe.py`).** The convention in section 9 was unchecked; it is now fixed on E8 (e = -b + sum beta/alpha, central curve self-intersection -b, arms alpha/beta as Hirzebruch-Jung continued fractions: E8 gives b=2, arms [2],[2,2],[2,2,2,2], e=-1/30, correct). For W12 the two order-5 orbits are exchanged by x -> -x, a holomorphic, orientation-preserving automorphism commuting with the C* action, so their beta are **equal**, not dual. That leaves a unique solution: central -1, arms [2], [5], [5] (e = -1/10). **Correction:** this replaces the three "admissible sets" of section 9, which used the wrong sign convention. The assumption is that x -> -x exchanges the two orbits (true by the orbit construction x = +/- i y^2). The two 5-arms are therefore isomorphic, not dual to each other. But each is Hirzebruch-Jung **dual** (beta <-> alpha - beta) to E8's 5-arm: [2,2,2,2] = 5/4 in E8 against [5] = 5/1 in W12. Not checked against the literature (sources still needed).
+
+**RGB and the 12 (preregistered; `bring_rgb_twelve_probe.py`, exact permutations).** Prediction stated before the run: P1, a Z3 acts freely on the 12 icosahedron vertices; P2, N_A5(Z3) = S3 acts freely too. Result: Z3 orbits [3,3,3,3]; N_A5(Z3) has order 6, is non-abelian, orbits [6,6], all stabilisers trivial. So 12 = 4 x 3 = 2 x 6, with S3 acting freely on the vertices. **Honest reading: this does not explain the 12.** 3 | 12 is forced by any free Z3, and 12 is already forced by Riemann-Hurwitz (genus 4, degree 3: 2*4-2 = 3(-2)+12, Lean-proved) and by the minimal A5-orbit of size 12 (`min_orbit_twelve` in the corpus). RGB gives the 12 vertices the structure of 4 colour triples, and note this S3 (inside A5, acting on vertices) is a different S3 from the Klein-axis S3 of section 10 (which needs odd S5). "Missing 12" interpreted as the 12 branch points; if the owner meant another twelve (e.g. gauge bosons, 12 fermions), that is untested and untouched. Nothing wired.
+
+## 12. The 12 in m_p = 2(m_mu F_Bor - 6 m_e), and the other colour sectors
+
+Coordinator context: the "missing 12" is the -12 m_e term, which the corpus lists as 2|S3|, 4 F_e(1), or the Borromean crossing count, with fitted value 11.99955.
+
+**What is exact (section 11 probe).** The 12 icosahedron vertices carry a free action of S3 = N_A5(Z3) with 2 regular orbits (12 = 2 x |S3| = 2 x 6) and of Z3 with 4 orbits (12 = 4 x 3). Taking F_e(1) = 3 (as the corpus reading 4 F_e(1) = 12 implies; not re-derived here), two of the three corpus readings, 2|S3| and 4 F_e(1), are **orbit decompositions of the same free action**. So they are not independent coincidences of 12 with different groups; they are two ways of cutting one set.
+
+**What it does not do.** (i) It does not **select** between the readings: both are orbit counts of one action. (ii) It cannot explain the fit value 11.99955 (relative offset 3.75e-5 from the integer 12): an integer vertex count has no such correction. (iii) It gives no mechanism taking the vertices of the Bring branch locus to units of m_e: that identification is a reading. (iv) 12 is already forced on the geometric side by Riemann-Hurwitz (Lean-proved) and the minimal A5-orbit.
+
+**Z3 grading and q = t^3 (exact, trivial).** Under q = t^3, every power q^k has t-degree 0 mod 3, so Z3 triality charge is invisible to the q-integers and Hecke eigenvalues: the q-dependent sector lies in the neutral (R+G+B = 0) grade. That is consistent with the owner's picture and also means the grading cannot by itself produce a q-dependent splitting.
+
+**Other sectors (mixed pair channels, weak parameter N30): not tested.** The corpus has no explicit definition of the S3 action on those channels, so there is no object to test. Needed: a definition of how a channel label transforms under (R,G,B) permutations. Nothing wired. Mass thread (cmsg_011bkBLBMGfXd4kzKFRJBWKu1Eb7vM4Mda8r1eUSMnHCxQ) informed.
+
+## 13. Defining the S3 action on the colour sector and testing it (preregistered)
+
+**Definition.** Colour space C^3 with basis R, G, B; braid generators = Jimbo R-matrix of U_t(sl3) on the fundamental (3 strands, 27-dim); S3 = the permutation matrices P_pi applied to every strand (relabelling R,G,B, the Weyl group of A2); neutral sector = weight (1,1,1), the 6 orderings of R,G,B. Predictions P1-P3 are in the probe docstring `rgb_colour_rmatrix_s3_probe.py`, written before the run. Exact Fractions, t = 1, 3/2, 2. Scope (a): colour sector only; the weak sector and the N30 pair channels are **not** included.
+
+**Results (all three predictions confirmed).**
+- P1: weight (triality, R+G+B neutrality) is conserved by every braid generator at every t; the braid relation holds. So the neutral grading is **exact**.
+- P2: relabelling by S3 commutes with the braid generators on the neutral sector at t = 1 (0 of 12 commutators nonzero) and **fails** for t != 1 (10 of 12 nonzero; the other 2 are the identity permutation). So the S3 is a symmetry of the colour braiding only at t = 1; its breaking is proportional to t - 1/t (Hirzebruch-style: the term (t - t^-1) in the R-matrix).
+- P3: the t-singlet in the neutral sector is unique (dimension 1). At t = 1 it is (-1,1,1,-1,-1,1), the sign representation: all 6 relabellings map it to +/- itself. At t = 3/2 and t = 2 only the identity does: the t-singlet is not an S3-eigenvector, e.g. (-27/8, 9/4, 9/4, -3/2, -3/2, 1) at t = 3/2.
+
+**Reading.** The RGB picture survives as an invariant (neutral weight, exact) and as a symmetry only classically (t = 1). With the corpus colour parameter t = q^(1/3) (so q = t^3), t is near 1 but not 1 (numerical illustration only, not used in any proof: t - 1/t is about 0.07 at q = 1.10998), so the S3 breaking is small but nonzero. This answers the extension question for the **colour** sector only: it reaches it as a grading, not as a symmetry. The "N30 coincidence of the two mixed pair channels" needs the weak R-matrix and the corpus pair-channel definition, which this probe does not contain, so it remains untested. Nothing wired.
+
+## 14. Weak sector, combined (triality, T3) grading and the mixed pair channels (preregistered)
+
+Probe `computations/probes/rgb_weak_pair_channels_probe.py`; predictions P1-P3 in its docstring, written before the run. Construction (mine, not the corpus definition of "pair channel"): quark strand = C^3 (colour, U_t(sl3)) x C^2 (weak, U_s(sl2)); two-strand generator on the 36-dim space = R_colour (x) R_weak. Exact Fractions.
+
+- **P1 confirmed:** the combined generator conserves (colour weight, T3) exactly, at t = s = 3/2 and at t = 3/2, s = 2. So the combined RGB (triality) x T3 grading is exact in the weak sector as well.
+- **P2 confirmed (s != t):** eigenvalues ts, -t/s, -s/t, 1/(ts) with multiplicities 18, 6, 9, 3 (colour sym 6 / anti 3 times weak sym 3 / anti 1); total 36.
+- **P3 confirmed:** the two *mixed* channels (colour sym x weak anti: -t/s; colour anti x weak sym: -s/t) have equal eigenvalue iff s = t. That is the N30 coincidence, and it is an exact identity of this construction. But their multiplicities are **6 and 9**, never equal, so no symmetry exchanges them. At s = t they merge into a single 15-dimensional eigenspace (observed nullity 15 = 6 + 9), i.e. the coincidence is a **degeneracy of eigenvalues**, not a symmetry between the channels.
+
+**Reading.** If "weak also uses t^3" means s = t, the mixed channels become eigenvalue-degenerate, which is the corpus remark; the RGB picture does not turn that degeneracy into an S3 (or colour-weak) symmetry, since the channel dimensions 6 and 9 differ. The grading extends to the weak sector; the symmetry does not. The match of this construction to the corpus N30 definition is not verified. Nothing wired.
+
+## 15. Literature check against the ingested sources (2026-12-06)
+
+Source-verified (Orlik–Wagreich 1971 Thm 2.5.1, §3.4, Thm 3.6.1; Milnor 1975; Ueda Table; Ebeling 2016 Table 1; Saito 1998 table):
+
+- E8 (x²+y³+z⁵): central −2, arms [2],[2,2],[2,2,2,2], e = −1/30 (calibration of the convention).
+- W12 (x²+y⁴+z⁵, weights (10,5,4;20)): orbit orders (2,5,5), β = (1,1,1), b = 1, e = −1/10, central curve −1, arms [2],[5],[5]. The two 5-arms are exchanged by x → −x and are isomorphic. They are not dual to each other. Each is HJ-dual to the 5-arm of E8. |H1| = 5.
+- Strange duality (Ueda, Ebeling Table 1): W12 has Dolgachev (2,5,5) and Gabrielov (2,5,5) and is self-dual. E13 has Dolgachev (2,4,5), Gabrielov (2,3,8), and its dual is Z11. Saito's table gives W12 255/255 and Z11 238/245.
+
+Scope: these are classification facts about singularities. Nothing here supplies a U(1), identifies colour tubes with arms, or explains the 12. Bibliographic entries for the 11 uploaded works were added as light ingest (several journal details marked UNVERIFIED); no PDFs enter public qou.
