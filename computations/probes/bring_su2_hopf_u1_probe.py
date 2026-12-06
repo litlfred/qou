@@ -241,3 +241,34 @@ for n in range(2):
     # is this fixed point a branch point of the g^1_3?
     dmin = min(abs(sp - r) for r in roots)
     print("   distance to nearest branch point:", nstr(dmin, 5))
+
+# ---------- E. Klein four-group V4 = {(12)(34),(13)(24),(14)(23)} in A5: three orthogonal axes ----------
+def mobius(U, s):
+    return (U[1, 0] + U[1, 1] * s) / (U[0, 0] + U[0, 1] * s)
+
+
+def axes(U):
+    _, Ev = eig(U)
+    return [Ev[1, n] / Ev[0, n] for n in range(2)]
+
+
+invs = [(1, 0, 3, 2, 4), (2, 3, 0, 1, 4), (3, 2, 1, 0, 4)]
+for side, idx in (("s", 0), ("t", 1)):
+    ax = []
+    for p in invs:
+        ax.append(axes(factors(p)[idx])[0])
+    vecs3 = [sph(a) for a in ax]
+    dd = [nstr(sum(x * y for x, y in zip(vecs3[i], vecs3[j])), 8) for i in range(3) for j in range(i + 1, 3)]
+    print("E.", side + "-sphere: dot products of the 3 involution axes of V4:", dd, "(0 = mutually orthogonal)")
+    A3 = factors((1, 2, 0, 3, 4))[idx]
+    img = []
+    for a in ax:
+        b = mobius(A3, a)
+        # axis is an antipodal pair; compare points up to antipode
+        hit = None
+        for k, p in enumerate(invs):
+            pair = axes(factors(p)[idx])
+            if min(abs(b - pair[0]), abs(b - pair[1])) < mpf(10) ** -30:
+                hit = k
+        img.append(hit)
+    print("   the 3-cycle (123) sends axis 0,1,2 to axes", img, "(a cyclic shift = Z3 permuting the three axes)")
