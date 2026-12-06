@@ -1,7 +1,10 @@
 """Chordal vs non-chordal complexes, fixed A, TL edge-word trace spread. mpf only, scope (a), nothing wired."""
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, sys, json, random, itertools
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "edge_share_triangle_count"))
 from tl_core import *
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)  # same N tl_core/common set at import; explicit and above the constants
 lz = mp.log(zD)
 def tri(E, A):
     s = {frozenset(e) for e in E}
@@ -28,4 +31,4 @@ for name, (A, E, kind) in C.items():
     out[name] = {"A": A, "kind": kind, "n_e": ne, "n_t": nt, "nt_over_ne": mp.nstr(tgt, 6), "mean": mp.nstr(mean, 6), "p10": mp.nstr(lo, 6), "p90": mp.nstr(hi, 6),
                  "width": mp.nstr(hi - lo, 4), "inside": bool(lo <= tgt <= hi)}
     print(name, out[name], flush=True)
-json.dump(out, open(os.path.join(H, "chordal.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "chordal.witness.json"), "w"), indent=1)

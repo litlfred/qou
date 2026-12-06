@@ -1,6 +1,7 @@
 """Term-by-term binding error budget of the production contact-budget model vs AME2020 (diagnostic).
 See PREREGISTRATION.md. mpmath only; re-implements strong_contact_budget_mev split into edge and cells and
 checks the sum against the committed mass-table witness. Regression shapes are comparison-side diagnostics."""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, time
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", "..", "..")
@@ -40,5 +41,5 @@ if not os.path.exists(CACHE):
         out.append({"Z": Z, "N": N, "edge_unc": str(eu), "face": str(face), "tet": str(tet), "hinge": str(hin), "Cc": str(Cc),
                     "shell": str(shell), "n_t": len(comp["tri_caps"]), "n_e": len(comp["edge_caps"]), "Bwit": str(bw), "Bame": str(F(e["binding_energy_total_keV"]) / 1000)})
         if len(out) % 300 == 0: print(f"[{time.time()-T0:6.0f}s] {len(out)} A={A}", flush=True)
-    json.dump({"zD": str(zD), "rows": out, "max_abs_shell_below_A16": str(worst)}, open(CACHE, "w"))
+    json.dump({"zD": str(zD), "rows": out, "max_abs_shell_below_A16": str(worst)}, open(CACHE, "w"), default=_mpf_strict_json_default)
 print("rows cached", flush=True)

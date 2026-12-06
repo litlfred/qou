@@ -41,12 +41,12 @@ def main():
                 cnt = dist_counts(pts_all[:A])
                 npairs = A * (A - 1) // 2
                 ds[A] = L.solve_decreasing(lambda x: L.S_sum(cnt, x, a, aq, hbar_c) / npairs - e_ball, lam / 20, 20 * lam) / lam
-            sel = [float(ds[A]) for A in range(11, 60)]
+            sel = [ds[A] for A in range(11, 60)]
             sp = max(sel) / min(sel) - 1
             key = pl + arm
             out["d_star_over_lambda"][key] = {str(A): mp.nstr(v, 8) for A, v in ds.items()}
-            out["spread_11_59"][key] = sp
-            out["checks"][key] = {"T1_spread_lt_5pct": bool(sp < 0.05)}
+            out["spread_11_59"][key] = mp.nstr(sp, 30)
+            out["checks"][key] = {"T1_spread_lt_5pct": bool(sp < mp.mpf("0.05"))}
             print(key, "spread %.1f%%" % (100 * sp), " ".join("%d:%.3f" % (A, float(ds[A])) for A in (3, 4, 7, 12, 16, 24, 32, 40, 50, 60)))
     (_HERE / "placement.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
 

@@ -1,0 +1,39 @@
+{
+ "premise_mN_over_mpi": "6.72",
+ "rows": {
+  "m_pi": {
+   "eps_over_mpi": "1.0",
+   "d_star": null,
+   "E_per_A_over_mpi": null,
+   "vs_3_2_pct": null
+  },
+  "hbar c/d": {
+   "eps_over_mpi": "1/d",
+   "d_star": null,
+   "E_per_A_over_mpi": null,
+   "vs_3_2_pct": null
+  },
+  "2 m_pi": {
+   "eps_over_mpi": "2.0",
+   "d_star": null,
+   "E_per_A_over_mpi": null,
+   "vs_3_2_pct": null
+  },
+  "E0 = m_e/(q0(q0-1))": {
+   "eps_over_mpi": "0.0299919",
+   "d_star": null,
+   "E_per_A_over_mpi": null,
+   "vs_3_2_pct": null
+  }
+ },
+ "eps_needed_for_d_3_2_over_mpi": "0.171535",
+ "checks": {
+  "K6_continuum_no_interior_minimum_any_eps": true,
+  "K1_spread_gt_0.5": false,
+  "K2_at_most_one_within_5pct": true,
+  "K3_eps_need_not_a_candidate_10pct": true,
+  "K4_c_3over2_k4": "10.0428"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

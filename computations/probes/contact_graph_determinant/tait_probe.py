@@ -1,4 +1,5 @@
 """Tait graph of closure of the edge word: Potts sum == TL trace check, A=3,4. mpf only, scope (a), nothing wired."""
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "edge_share_triangle_count"))
 from tl_core import *
@@ -55,4 +56,4 @@ if __name__ == "__main__":
         w = word_of(E); t, ne, V = tait_sum(w, A); r = run(E, A)
         out[A] = {"crossings": len(w), "V": V, "tait_potts": mp.nstr(t, 15), "tl_run": mp.nstr(r, 15), "diff": mp.nstr(abs(t - r), 5), "contact_n_e": len(E)}
         print(A, out[A], flush=True)
-    json.dump(out, open(os.path.join(H, "tait.witness.json"), "w"), indent=1)
+    json.dump(q0_stamped({"result": out}, "proton"), open(os.path.join(H, "tait.witness.json"), "w"), indent=1)

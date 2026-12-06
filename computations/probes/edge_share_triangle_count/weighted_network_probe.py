@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Weighted / face / response-matrix network readouts (PREREGISTRATION_NETWORK_{W,F,C}.md). Needs PR 12115 evaluator in /tmp/ev."""
+from qou_substrate.witness import q0_stamped
 import statistics, json
 from common import *
 from flint import arb_mat, arb, ctx
@@ -85,4 +86,4 @@ def mmean(xs):
     xs=list(xs); return mp.fsum(xs)/len(xs)
 out["mean_share_by_A"]={str(A):{k:mp.nstr(mmean(rows[z]["share"][k] for z in rows if sum(z)==A),5) for k in ("N1","NZ4","WL","WZ1","FL","FZ1","CL","CZ1")} for A in (3,4,8,16,28,40,100,208)}
 print(json.dumps(out,indent=1,default=str))
-(HERE/"weighted-network.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/weighted_network_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps; shares mpf, serialised as strings","result":out},indent=1,default=str)+"\n")
+(HERE/"weighted-network.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/weighted_network_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps; shares mpf, serialised as strings","result":out},"proton"),indent=1,default=str)+"\n")

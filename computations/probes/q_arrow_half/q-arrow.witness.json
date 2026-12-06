@@ -64,5 +64,7 @@
   "c_note": "A- min E < A+ min E in 8 of 9 (n,L) cases of forward-only-h4h5.witness.json; H5 L=2 forward lower"
  },
  "H1": "REFUTED as a unique selector",
- "H2": "only the (q-1)/(q+1) factor: P = T (q+1)/2"
+ "H2": "only the (q-1)/(q+1) factor: P = T (q+1)/2",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

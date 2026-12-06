@@ -54,10 +54,13 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevRatioExpansion
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
+import QOU.Core.FiveTwoHornAlgebra
+import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
 
 namespace QOU.Knot.FiveTwoHorn
 
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
+open _root_.BlochWignerLobachevsky
 
 /-! ## The horn unit and the polar form of `(ζ;ζ)_n` -/
 
@@ -214,32 +217,20 @@ theorem sinProd_sq (N n : ℕ) : sinProd N n ^ 2 = kashaevProd N n := by
 falling to `N/6`, rising to `5N/6`, then falling only to `kashaevProd N (N−1) = N²`. -/
 theorem kashaevProd_ge_min {N k : ℕ} (hN : N ≠ 0) (hk : k < N) :
     kashaevProd N (N / 6) ≤ kashaevProd N k := by
-  rcases le_or_gt k (N / 6) with h1 | h1
-  · exact kashaevProd_le_of_falling_small hN h1 (fun j _ hj => by
-      exact_mod_cast (by omega : 6 * j ≤ N))
-  rcases le_or_gt (6 * k) (5 * N) with h2 | h2
-  · exact kashaevProd_le_of_rising hN (le_of_lt h1) (fun j hj1 hj2 =>
-      ⟨by exact_mod_cast (by omega : N ≤ 6 * j), by exact_mod_cast (by omega : 6 * j ≤ 5 * N)⟩)
-  · have hlow : kashaevProd N (N / 6) ≤ 1 := by
-      have := kashaevProd_le_of_falling_small hN (Nat.zero_le (N / 6)) (fun j _ hj => by
-        exact_mod_cast (by omega : 6 * j ≤ N))
-      simpa using this
-    have hfall : kashaevProd N (N - 1) ≤ kashaevProd N k :=
-      kashaevProd_le_of_falling hN (by omega) (by omega) (fun j hj _ => by
-        exact_mod_cast (by omega : 5 * N ≤ 6 * j))
-    rw [kashaevProd_endpoint hN] at hfall
-    have hN1 : (1 : ℝ) ≤ (N : ℝ) ^ 2 := by
-      have : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hN
-      nlinarith
-    linarith
-
-theorem sinProd_ge_min {N k : ℕ} (hN : N ≠ 0) (hk : k < N) :
-    sinProd N (N / 6) ≤ sinProd N k := by
-  have h0 : 0 < sinProd N (N / 6) := sinProd_pos (by omega)
-  have hk0 : 0 < sinProd N k := sinProd_pos hk
-  have hsq := kashaevProd_ge_min hN hk
-  rw [← sinProd_sq, ← sinProd_sq] at hsq
-  nlinarith
+  have hdiv1 := Nat.div_add_mod N 6
+  have hmod1 : N % 6 < 6 := Nat.mod_lt _ (by norm_num)
+  have hend : 1 ≤ kashaevProd N (N - 1) := by
+    rw [kashaevProd_endpoint hN]
+    have : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hN
+    nlinarith
+  -- down–up–down argmin of the Kashaev factors (algebra: `Core/FiveTwoHornAlgebra`)
+  have hn6 : 5 * N / 6 < N := by omega
+  exact QOU.Core.FiveTwoHornAlgebra.levelProd_argmin_le (fun j => (kashaevFactor_signs hN j).1)
+    (kstar := 5 * N / 6)
+    (fun j _ hj => ((kashaevFactor_signs hN j).2 (by omega)).1 (by omega))
+    (fun j hj1 hj2 => ((kashaevFactor_signs hN j).2 (by omega)).2.1 (by omega) (by omega))
+    (fun j hj1 hj2 => ((kashaevFactor_signs hN j).2 (by omega)).2.2 (by omega))
+    hend hn6 hk
 
 /-! ## The unconditional per-level bound -/
 
@@ -247,8 +238,12 @@ theorem norm_ohtsukiTerm_le {N i j : ℕ} (hi : i < N) (hj : j < N) :
     ‖ohtsukiTerm N i j‖ ≤ (N : ℝ) ^ 2 / sinProd N (N / 6) ^ 3 := by
   have hN : N ≠ 0 := by omega
   have hs : 0 < sinProd N (N / 6) := sinProd_pos (by omega)
-  have hsi := sinProd_ge_min hN hi
-  have hsj := sinProd_ge_min hN hj
+  -- `S_k ≥ s_N` from `S_k² = kashaevProd N k ≥ kashaevProd N (N/6) = s_N²` (algebra in Core)
+  have hge : ∀ {k : ℕ}, k < N → sinProd N (N / 6) ≤ sinProd N k := fun {k} hk =>
+    QOU.Core.FiveTwoHornAlgebra.le_of_sq_le hs (sinProd_pos hk) (by
+      rw [sinProd_sq, sinProd_sq]; exact kashaevProd_ge_min hN hk)
+  have hsi := hge hi
+  have hsj := hge hj
   have hamp : 0 < ohtsukiAmp N i j := by
     unfold ohtsukiAmp
     have := sinProd_pos hi
@@ -370,55 +365,28 @@ theorem norm_ohtsukiSum_le_rate {N : ℕ} (hN : 6 ≤ N) :
 
 /-! ## Reflection: `S_i · S_{N−1−i} = N`, so the amplitudes are 4₁ terms read backwards -/
 
-theorem sinProd_endpoint {N : ℕ} (hN : N ≠ 0) : sinProd N (N - 1) = N := by
-  have h := kashaevProd_endpoint hN
-  rw [← sinProd_sq] at h
-  have hpos := sinProd_pos (show N - 1 < N by omega)
-  have hN0 : (0 : ℝ) ≤ N := Nat.cast_nonneg N
-  nlinarith [sq_nonneg (sinProd N (N - 1) - N), sq_nonneg (sinProd N (N - 1) + N)]
-
 /-- **Horn reflection.** `S_i · S_{N−1−i} = N` for `i < N`: the factor
 `2 sin((N−j)π/N) = 2 sin(jπ/N)` moves from one product to the other, and the
-endpoint is `∏_{j<N} 2 sin(jπ/N) = N`. -/
+endpoint is `∏_{j<N} 2 sin(jπ/N) = N`. The partial-product law and the endpoint root are
+algebra of an abstract factor sequence (`Core/FiveTwoHornAlgebra`); this is its one
+application to `2 sin(jπ/N)`. -/
 theorem sinProd_reflect {N i : ℕ} (hi : i < N) :
     sinProd N i * sinProd N (N - 1 - i) = N := by
   have hN : N ≠ 0 := by omega
-  induction i with
-  | zero =>
-    have h0 : sinProd N 0 = 1 := by simp [sinProd]
-    simp only [Nat.sub_zero, h0, one_mul, sinProd_endpoint hN]
-  | succ i ih =>
-    have ih := ih (by omega)
-    have h1 : sinProd N (i + 1)
-        = sinProd N i * (2 * Real.sin (((i + 1 : ℕ) : ℝ) * π / N)) := by
-      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
-    have h2 : sinProd N (N - 1 - i)
-        = sinProd N (N - 1 - (i + 1)) * (2 * Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)) := by
-      rw [show N - 1 - i = (N - 1 - (i + 1)) + 1 by omega]
-      unfold sinProd; rw [Finset.prod_Icc_succ_top (by omega)]
-    have hsin : Real.sin (((N - 1 - i : ℕ) : ℝ) * π / N)
-        = Real.sin (((i + 1 : ℕ) : ℝ) * π / N) := by
-      have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
-      rw [show ((N - 1 - i : ℕ) : ℝ) * π / N = π - ((i + 1 : ℕ) : ℝ) * π / N by
-        rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; field_simp; push_cast; ring,
-        Real.sin_pi_sub]
-    rw [h2, hsin] at ih
-    rw [h1]; linarith
+  have hend : sinProd N (N - 1) = N := by
+    have h := kashaevProd_endpoint hN
+    rw [← sinProd_sq] at h
+    exact QOU.Core.FiveTwoHornAlgebra.eq_of_sq_eq (sinProd_pos (show N - 1 < N by omega))
+      (Nat.cast_nonneg N) (by rw [h])
+  have hNR : (N : ℝ) ≠ 0 := by exact_mod_cast hN
+  exact QOU.Core.FiveTwoHornAlgebra.prod_reflect (fun j => 2 * Real.sin ((j : ℝ) * π / N)) hN
+    (fun j hj1 hjN => by
+      show 2 * Real.sin (((N - j : ℕ) : ℝ) * π / N) = 2 * Real.sin ((j : ℝ) * π / N)
+      rw [show ((N - j : ℕ) : ℝ) * π / N = π - (j : ℝ) * π / N by
+        rw [Nat.cast_sub hjN.le]; field_simp, Real.sin_pi_sub])
+    hend hi
 
-/-- The Ohtsuki amplitude in reflected form: `N²/(S_i S_j²) = S_{N−1−i} S_{N−1−j}² / N`. -/
-theorem ohtsukiAmp_reflect {N i j : ℕ} (hi : i < N) (hj : j < N) :
-    ohtsukiAmp N i j = sinProd N (N - 1 - i) * sinProd N (N - 1 - j) ^ 2 / N := by
-  have hri := sinProd_reflect hi
-  have hrj := sinProd_reflect hj
-  have hSi := (sinProd_pos hi).ne'
-  have hSj := (sinProd_pos hj).ne'
-  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  have ei : sinProd N (N - 1 - i) = N / sinProd N i := by
-    rw [eq_div_iff hSi, ← hri]; ring
-  have ej : sinProd N (N - 1 - j) = N / sinProd N j := by
-    rw [eq_div_iff hSj, ← hrj]; ring
-  unfold ohtsukiAmp
-  rw [ei, ej]
-  field_simp
+/-! The reflected amplitude `N²/(S_i S_j²) = S_{N−1−i} S_{N−1−j}² / N` is
+`QOU.Core.FiveTwoHornAlgebra.amp_reflect` applied to `sinProd_reflect`. -/
 
 end QOU.Knot.FiveTwoHorn

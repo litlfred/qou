@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Input-alignment averaging probe. Preregistration: PREREGISTRATION.md (committed first, incl. Addendum A).
 Exact in Q(q) with sympy; numerals mpmath at proton pin q0 = 1.1099785827513808. No fitted parameter."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import itertools, json, math
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction
@@ -97,11 +99,11 @@ for tn, tv in targets.items():
     tv = mm.mpf(tv)
     h = [k for k, v in pool.items() if v > 0 and abs(v - tv) / tv < mm.mpf("0.05")]
     hits[tn] = h
-    nulls[tn] = float(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo))
+    nulls[tn] = mm.nstr(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo), 30)
 out = {"q0": "1.1099785827513808", "n_pool": len(pool), "rows": rows, "addendum_A": tab,
        "hits": hits, "null_expected_hits": nulls, "pool": {k: str(mm.nstr(v, 12)) for k, v in pool.items()}}
-Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
 print("pool", len(pool))
 for r in rows: print(r["set"], r["rule"], r["class"], r["exact"], r["value"][:10])
-print(json.dumps(tab, indent=1))
-for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % nulls[t], hits[t][:6])
+print(json.dumps(tab, indent=1, default=_mpf_strict_json_default))
+for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % float(nulls[t]), hits[t][:6])

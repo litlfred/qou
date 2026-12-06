@@ -1,4 +1,6 @@
 """A=3 zero-point spread of site positions (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import sys, os, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,4 +46,4 @@ for name, a in (("smeared_a=lam/2", LAM / 2), ("point", None)):
                              max_over_sigma=mp.nstr(max(vals), 8), reaches_AME=bool(max(vals) >= AME),
                              err_pct_sigma0=mp.nstr((vals[0] - AME) / AME * 100, 5))
     print(name, out["arms"][name], flush=True)
-json.dump(out, open(os.path.join(HERE, "zero-point-spread.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "zero-point-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

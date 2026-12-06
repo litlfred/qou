@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Round 2 (PREREGISTRATION.md Addendum B, committed first): pn vs like alignment weights; q-6j cell weights.
 Exact in Q(q)/sympy; numerals at proton pin q0 = 1.1099785827513808; 0 fitted parameters."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped
 import itertools, json, random
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -72,11 +74,11 @@ for _ in range(20000):
     tv = mm.mpf(2) ** random.uniform(-1, 1)
     nulls.append(sum(1 for v in pool1.values() if abs(v - tv) / tv < mm.mpf("0.05")) > 0)
 out = {"test1": t1, "test2": t2, "hits1": hits1, "hits2": hits2,
-       "null_prob_any_pool1_hit": sum(nulls) / len(nulls), "n_pool1": len(pool1), "n_tetra_distinct": len(t2),
+       "null_prob_any_pool1_hit": mm.nstr(mm.mpf(sum(nulls)) / len(nulls), 30), "n_pool1": len(pool1), "n_tetra_distinct": len(t2),
        "targets2": {k: str(mm.nstr(v, 10)) for k, v in tg2.items()}}
-Path(__file__).with_name("input-alignment-round2.witness.json").write_text(json.dumps(out, indent=1))
+Path(__file__).with_name("input-alignment-round2.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
 for r in t1: print(r["key"], r["exact"][:40], r["value"])
-print("hits1", json.dumps(hits1)); print("null_any", out["null_prob_any_pool1_hit"])
+print("hits1", json.dumps(hits1, default=_mpf_strict_json_default)); print("null_any", float(out["null_prob_any_pool1_hit"]))
 print("targets2", out["targets2"])
 for r in t2: print(r)
-print("hits2", json.dumps(hits2))
+print("hits2", json.dumps(hits2, default=_mpf_strict_json_default))
