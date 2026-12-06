@@ -1,5 +1,6 @@
 """q-deformed plate weights vs the contact share (preregistered in PREREGISTRATION_QPLATE.md).
 Family F: ten expressions in q-numbers / Kennelly weights, each equal to 2/3 at q=1."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf
 mp.dps=50
 def n(k,q): return (q**k-q**-k)/(q-1/q)
@@ -17,7 +18,7 @@ def fam(q):
      "[2]_{q^2}/[3]_{q^2}":n(2,q**2)/n(3,q**2),
      "2/(1+[2])":2/(1+n2),
     }
-q0=mpf("1.1099785827513808"); zD=q0**3/(q0**2+1)
+q0=Q_MP; zD=q0**3/(q0**2+1)
 f1=fam(1+mpf("1e-25")); f=fam(q0)
 tgt={"z_D":zD,"1/2":mpf(1)/2}
 N=0; hits=[]

@@ -15,6 +15,7 @@ Preregistered predictions (negative if false):
       Family = {c1,c2,c3}.  Hit: within 2.5e-5 of M (flag only; family chosen before running, 3 items).
 Any hit is a flag (selection), not a derivation.
 """
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf, mpc, sqrt, exp, pi, nstr, fabs
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(50)
@@ -23,7 +24,7 @@ def m_of(q):
     x = q*q
     P = x**3*(x-1)**3 - (4*x**3 - 3*x**2 + 3*x - 1)
     return (x-1)*P/((x+1)**3*q**4)
-q0 = mpf('1.1099785827513808')
+q0 = Q_MP
 M = mpf('2.2360116'); S = mpf('11.4')/mpf('1.78')
 print("P1 |m(q0)| =", nstr(m_of(q0), 12), " per-state:", nstr(m_of(q0)*(q0+1/q0)**3/3, 12))
 z = exp(2j*pi/5)

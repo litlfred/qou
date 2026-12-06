@@ -1,9 +1,10 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json, mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 set_compute_dps(60)
-Q0 = mp.mpf("1.10997858275138")
+Q0 = Q_MP
 TOL = mp.mpf(10) ** -30
 def setup(q):
     h = q - 1/q; delta = q + 1/q
