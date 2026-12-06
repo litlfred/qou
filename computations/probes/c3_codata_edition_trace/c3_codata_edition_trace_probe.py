@@ -17,14 +17,14 @@ _COMP = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(_COMP)); sys.path.insert(0, str(_COMP / "qbeta"))
 import _path_bridge  # noqa: F401,E402
 from mpmath import mp, mpf, nstr  # noqa: E402
-from qou_substrate.precision import COMPUTE_DPS  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV, Q_BETA_MEV_ERR  # noqa: E402
 from codata_2022_source import Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.constants import q_muon_at  # noqa: E402
 from qbeta_utils import c3_target_at  # noqa: E402
 
-mp.dps = COMPUTE_DPS
+set_compute_dps()
 m_e = mpf(M_E_MEV)
 vol41 = 2 * mp.clsin(2, mp.pi / 3)
 targets = {"AME2020 direct": (mpf(str(Q_BETA_MEV_AME)), mpf(str(Q_BETA_MEV_AME_ERR))),
