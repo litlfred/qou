@@ -71,17 +71,6 @@ theorem sqrtPi_eq : (π : ℂ) ^ ((1 : ℂ) / 2) = ((√π : ℝ) : ℂ) := by
 theorem sqrtPi_ne_zero : ((√π : ℝ) : ℂ) ≠ 0 := by
   exact_mod_cast (Real.sqrt_pos.mpr Real.pi_pos).ne'
 
-/-- `gammaMonomialValue` is `monoEval` at the pair `(a ↦ Γ(a), π^{1/2})`. -/
-theorem gammaMonomialValue_eq_monoEval (v : GammaMonomial) :
-    gammaMonomialValue v =
-      monoEval (fun a : ℚ => Gamma (a : ℂ)) ((π : ℂ) ^ ((1 : ℂ) / 2)) v := by
-  have hpi : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  simp only [gammaMonomialValue, monoEval]
-  congr 1
-  rw [cpow_def_of_ne_zero hpi, cpow_def_of_ne_zero hpi, ← Complex.exp_int_mul]
-  congr 1
-  ring
-
 /-- Legendre duplication at `1/6`: `π^{−1/2} Γ(1/6) Γ(2/3) Γ(1/3)^{−1} = 2^{2/3}`. -/
 theorem monoEval_multiplicationRel_two_one_sixth :
     monoEval (fun a : ℚ => Gamma (a : ℂ)) ((π : ℂ) ^ ((1 : ℂ) / 2))
