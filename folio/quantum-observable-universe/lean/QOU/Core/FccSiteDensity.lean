@@ -6,7 +6,6 @@ import Mathlib.Algebra.Ring.Defs
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -64,7 +63,7 @@ theorem site_density_eq [IsDomain R] (h4 : (4 : R) ≠ 0) (a r ρ : R) (hr : r *
 end Generic
 
 section Ordered
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Site density of the FCC lattice with nearest-neighbour spacing `a`, given `r` standing for `√2`:
 four sites per cube of side `a r`. -/
@@ -77,15 +76,18 @@ theorem siteDensityWith_eq {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a)
     calc (a * r) ^ 3 = a ^ 3 * (r * r) * r := by ring
       _ = a ^ 3 * (2 * r) := by rw [hr]; ring
   rw [this]
-  have : a ^ 3 ≠ 0 := by positivity
-  field_simp
-  nlinarith [hr]
+  have h3 : a ^ 3 ≠ 0 := by positivity
+  have h2 : a ^ 3 * (2 * r) ≠ 0 := by positivity
+  rw [div_eq_div_iff h2 h3]
+  calc 4 * a ^ 3 = 2 * a ^ 3 * 2 := by ring
+    _ = 2 * a ^ 3 * (r * r) := by rw [hr]
+    _ = r * (a ^ 3 * (2 * r)) := by ring
 
 theorem siteDensityWith_mul_cube {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a) :
     siteDensityWith r a * a ^ 3 = r := by
   rw [siteDensityWith_eq hr hr0 ha]
   have : a ^ 3 ≠ 0 := by positivity
-  field_simp
+  exact div_mul_cancel₀ r this
 
 theorem siteDensityWith_pos {r a : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 < a) :
     0 < siteDensityWith r a := by
@@ -105,8 +107,9 @@ theorem cube_spacing_eq_of {r a ρ : K} (hr : r * r = 2) (hr0 : 0 < r) (ha : 0 <
   rw [hρ] at hp
   have := siteDensityWith_mul_cube hr hr0 ha
   rw [hρ] at this
-  field_simp
-  linarith
+  have hρ0 : ρ ≠ 0 := hp.ne'
+  rw [eq_div_iff hρ0, mul_comm]
+  exact this
 
 end Ordered
 

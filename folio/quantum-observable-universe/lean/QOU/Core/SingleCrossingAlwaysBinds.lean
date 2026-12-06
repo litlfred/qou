@@ -129,8 +129,13 @@ theorem markovZ_sub_heckeH {q : ℝ} (hq : 0 < q) :
     markovZ q - heckeH q = 1 / (q * (q ^ 2 + 1)) := by
   have h1 : (q:ℝ) ^ 2 + 1 ≠ 0 := by positivity
   have hq' : (q:ℝ) ≠ 0 := ne_of_gt hq
-  rw [markovZ, heckeH]
-  field_simp
+  have hh : heckeH q = (q ^ 2 - 1) / q := by
+    rw [eq_div_iff hq']
+    unfold heckeH QStep.stepTwo
+    rw [sub_mul, inv_mul_cancel₀ hq']
+    ring
+  rw [markovZ, hh, div_sub_div _ _ h1 hq', div_eq_div_iff (mul_ne_zero h1 hq')
+    (mul_ne_zero hq' h1)]
   ring
 
 /-- **`h < z` for every `q > 0`, unconditionally**, by the exact gap above. This
@@ -172,8 +177,8 @@ This is the writhe: the normalisation `(1-h)^(e/2)` depends on the exponent sum,
 which is a property of the *word*, not of the Wedderburn block, so both channels
 receive it identically and it cancels here. -/
 theorem common_factor_cancels_in_ratio {a b c : ℝ} (hc : c ≠ 0) (hb : b ≠ 0) :
-    (a * c) / (b * c) = a / b := by
-  field_simp
+    (a * c) / (b * c) = a / b :=
+  mul_div_mul_right a b hc
 
 /-- **A reciprocal (T-odd) grading does move the ratio.** If the two channels
 receive `t` and `t⁻¹`, the ratio is multiplied by `t²` — strictly monotone in `t`,
@@ -184,7 +189,10 @@ This is the ribbon twist: `θ_λ = q^{c(λ)}` with `c(λ') = -c(λ)`
 `q^{f}` and the antisymmetric block `q^{-f}`. -/
 theorem reciprocal_factors_scale_ratio {a b t : ℝ} (ht : t ≠ 0) (hb : b ≠ 0) :
     (a * t) / (b * t⁻¹) = (a / b) * t ^ 2 := by
-  field_simp
+  rw [div_eq_iff (mul_ne_zero hb (inv_ne_zero ht)), div_eq_mul_inv]
+  have E1 : b⁻¹ * b = 1 := inv_mul_cancel₀ hb
+  have E2 : t * t⁻¹ = 1 := mul_inv_cancel₀ ht
+  linear_combination (-(a * t)) * E1 + (-(a * t) * (b⁻¹ * b)) * E2
 
 /-- **A non-negative writhe exponent can never unbind** (generic in the power operation).
 The writhe grading sends `μ ↦ μ · c^e` with `0 ≤ c ≤ 1`. For `e ≥ 0` any power `pw c e` in `[0,1]`
