@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "chen-mcphail-snyder-morrison-snyder2021",
+  "type": "article-journal",
+  "title": "Kashaev-Reshetikhin invariants of links",
+  "author": [
+    {
+      "family": "Chen",
+      "given": "Kai-Chieh"
+    },
+    {
+      "family": "McPhail-Snyder",
+      "given": "Calvin"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2108.06561",
+  "note": "ACCESS: arXiv open page; PDF read in full 2026-12-05 from an owner-supplied copy, held in qou-private, not redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages (authors, title and year from the PDF itself). Verdict: Section 2.2 (Theorem 2.6, Proposition 2.8) gives the Casimir of quantum sl2 at a root of unity: if the central character has tr chi = lambda + 1/lambda then the Casimir acts by mu + 1/mu with mu^l = lambda. That is sl2 only and a root of unity, whereas the corpus needs real q0 > 1 and U_q(gl_N) shapes, so it is context for the ribbon-twist-equals-Casimir question, not the rule asked for."
+}

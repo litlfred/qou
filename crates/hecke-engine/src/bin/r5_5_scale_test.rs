@@ -11,7 +11,7 @@ use hecke_engine::sdp_solve_canonical_t_w::{
 use std::time::Instant;
 
 fn main() {
-    let q = 1.1097;
+    let q = hecke_engine::gram::Q_0; // solved proton pin (was 1.1097, 251 ppm off)
     println!("══════════════════════════════════════════════════════════════════════");
     println!("  R5.5 scaling sanity check (canonical-T_w SDP, identity anchor)");
     println!("══════════════════════════════════════════════════════════════════════");

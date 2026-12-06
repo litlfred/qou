@@ -116,6 +116,14 @@ GATES=(
   # above owns). Blocks NEW copies; the 264 existing await a hand pass,
   # because some are deliberate freezes. Bean qou-psjm.
   "witness-value copy ratchet|computations/audits/witness_value_copy_audit.py|--baseline|yes|yes"
+  # The Rust half of the two ratchets above (issue #11247). Every CODATA/AME
+  # value a crate uses must come from qou-constants, generated from
+  # library/codata-* and library/ame-2020; q0 must be solved, never typed. The
+  # check keys a finding by (file, kind, literal), not by line, so moving a
+  # line is not "new". Ratchet, not --strict: 45 findings (39 keys) sit in the
+  # f64 hecke-engine bins and qou-gg-eval at arrival, so --strict would be red
+  # on arrival. The baseline drains only; --write-baseline refuses to grow it.
+  "rust constant provenance|scripts/rust-constant-provenance-check.py|--baseline|yes|yes"
   # The OTHER HALF of the ratchet above, split from it on 2026-08-24 (bean
   # qou-xt5l). The ratchet asks "did a value lose digits a double cannot
   # hold?"; an integral float answers no, because integers are exact in

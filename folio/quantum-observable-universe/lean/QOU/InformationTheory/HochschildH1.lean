@@ -99,7 +99,7 @@ def HH1 : Submodule R (DerivationQuotient R A) :=
     nonzero (`res ≠ 0`) is exactly: some derivation at the fibre level `H_n(ζ)` has
     **nonzero** class — an outer derivation. (No such class is constructed here;
     PROBE A computes `dim HH1(H₃(ζ)) = 1`.) -/
-noncomputable def hh1Class (D : A →ₗ[R] A) : DerivationQuotient R A :=
+def hh1Class (D : A →ₗ[R] A) : DerivationQuotient R A :=
   (innerDerivationSubmodule R A).mkQ D
 
 /-- **Inner derivations are exactly the trivial classes (sorry-free).**  If `D` is

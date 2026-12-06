@@ -28,7 +28,7 @@ already-proved sorry-free bricks.  The class carries the **hypothesis**; the the
   - `wp1_outer_tendsto` (#4343, `DilogPartBIteratedLimit`): the iterated W-P1 bulk limit
     `fun ρ ↦ Li₂ x − Li₂ ρ → Li₂ x − π²/6` as `ρ → 1⁻` (sorry-free; the inner `q→1⁺`
     value `Li₂ x − Li₂ ρ` is `wp1_bulk_tendsto`).
-  - `QOU.QPochhammer.euler_tail_asymptotic` (W-P2, `DilogPartBEulerTail`): the Euler /
+  - `QPochhammer.euler_tail_asymptotic` (W-P2, `DilogPartBEulerTail`): the Euler /
     Dedekind-eta tail `→ π²/6` (sorry-free).
 
 ## Why this is NON-VACUOUS (anti-laundering, AGENTS.md "Axiomatization is NOT a Proof")
@@ -59,11 +59,15 @@ assembly, not a generic-ring identity.
 
 -- Ref: [leitner2026] docs/coordination/dilog-part-b-cusp-attack.md (2026-07-26 na-Stokes insight); bean qou-zbcj
 -- Ref: [yekutieli2015] https://doi.org/10.1142/9537
+
+Archimedean step: T2 `naStokes_physical_partB_value` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogPartAConvergence _root_.DilogPartBBranchPointSum _root_.DilogReflection
+open _root_.DilogPartBIteratedLimit
 
-open Filter Topology QOU.QPochhammer
+open Filter Topology _root_.QPochhammer
 
 /-- **Na-Stokes path-ordering identification for Dilog Part B (primary conjecture).**
 
@@ -104,7 +108,7 @@ class NaStokesPartBOrdering (x : ℝ) where
 
     Derived, not projected: `tendsto_nhds_unique` forces `wp1Physical = Li₂ x − π²/6`
     (against the proved `wp1_outer_tendsto`) and `wp2Physical = π²/6` (against the proved
-    `QOU.QPochhammer.euler_tail_asymptotic`) by uniqueness of limits, then the additive
+    `QPochhammer.euler_tail_asymptotic`) by uniqueness of limits, then the additive
     assembly gives `(Li₂ x − π²/6) − π²/6 = Li₂ x − π²/3`.  The `−π²/3` is an *abelian* dilog
     cusp value (two `Li₂(1) = π²/6` boundary terms), **not** a claimed curvature term
     (see the audit cross-referenced in the module docstring). -/
@@ -113,7 +117,7 @@ theorem naStokes_physical_partB_value (x : ℝ) [nrm : NaStokesPartBOrdering x] 
   have h1 : nrm.wp1Physical = LiTwo x - Real.pi ^ 2 / 6 :=
     tendsto_nhds_unique nrm.wp1_iterated_identification (wp1_outer_tendsto x)
   have h2 : nrm.wp2Physical = Real.pi ^ 2 / 6 :=
-    tendsto_nhds_unique nrm.wp2_euler_tail_identification QOU.QPochhammer.euler_tail_asymptotic
+    tendsto_nhds_unique nrm.wp2_euler_tail_identification QPochhammer.euler_tail_asymptotic
   rw [nrm.partB_assembly, h1, h2]; ring
 
 end QOU.Archimedean

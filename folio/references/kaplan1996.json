@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kaplan1996",
+  "type": "article-journal",
+  "title": "The Spin-Flavor Dependence of Nuclear Forces from Large-N QCD",
+  "author": [
+    {
+      "family": "Kaplan",
+      "given": "D. B."
+    },
+    {
+      "family": "Savage",
+      "given": "M. J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1996
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/9509371",
+  "note": "arXiv:hep-ph/9509371. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Lett. B (inferred from DOI 10.1016/0370-2693)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1016/0370-2693(95)01277-X"
+}

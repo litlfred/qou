@@ -1,0 +1,85 @@
+{
+ "schema": "qou-probe-witness",
+ "producer": "coulomb_braid_stiffness_probe.py",
+ "issue": 10973,
+ "q0": "1.1099785827513808075916690956107688798744991218736",
+ "dps": 30,
+ "input": "coulomb-graph-pauli.witness.json (E12)",
+ "data": {
+  "c_free_rows": [
+   {
+    "pair": "14C/14N(T=1)",
+    "A": 14,
+    "p1": "0.703297",
+    "sqrt_w_ratio": "1.0409793",
+    "HF_rho_over_cmp": "1.82945",
+    "direct_rho_over_cmp": "0.927744"
+   },
+   {
+    "pair": "7Li/7Be",
+    "A": 7,
+    "p1": "0.642857",
+    "sqrt_w_ratio": "1.0289668",
+    "HF_rho_over_cmp": "1.43177",
+    "direct_rho_over_cmp": "0.856002"
+   },
+   {
+    "pair": "11B/11C",
+    "A": 11,
+    "p1": "0.681818",
+    "sqrt_w_ratio": "1.0367263",
+    "HF_rho_over_cmp": "1.47927",
+    "direct_rho_over_cmp": "0.829381"
+   },
+   {
+    "pair": "13C/13N",
+    "A": 13,
+    "p1": "0.692308",
+    "sqrt_w_ratio": "1.0388055",
+    "HF_rho_over_cmp": "1.86903",
+    "direct_rho_over_cmp": "0.936849"
+   },
+   {
+    "pair": "15N/15O",
+    "A": 15,
+    "p1": "0.7",
+    "sqrt_w_ratio": "1.0403277",
+    "HF_rho_over_cmp": "1.58341",
+    "direct_rho_over_cmp": "0.862094"
+   },
+   {
+    "pair": "23Na/23Mg",
+    "A": 23,
+    "p1": "0.717391",
+    "sqrt_w_ratio": "1.0437608",
+    "HF_rho_over_cmp": "1.61537",
+    "direct_rho_over_cmp": "0.855776"
+   },
+   {
+    "pair": "27Al/27Si",
+    "A": 27,
+    "p1": "0.722222",
+    "sqrt_w_ratio": "1.0447124",
+    "HF_rho_over_cmp": "1.62808",
+    "direct_rho_over_cmp": "0.85402"
+   },
+   {
+    "pair": "39K/39Ca",
+    "A": 39,
+    "p1": "0.730769",
+    "sqrt_w_ratio": "1.046394",
+    "HF_rho_over_cmp": "1.75717",
+    "direct_rho_over_cmp": "0.9093"
+   }
+  ],
+  "median_c_free": {
+   "HF": "0.615365925746",
+   "direct": "0.143998436361"
+  },
+  "P14b_direct_below_E12": true,
+  "P14c": "d not derived",
+  "note": "E12 inputs are 6-sig-fig strings; ratios good to ~1e-6"
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

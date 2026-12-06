@@ -1,0 +1,83 @@
+{
+ "trials": {
+  "D1@eps_0.449": {
+   "ratio_to_target": [
+    0.0241,
+    0.0198,
+    0.0207
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D2@eps_0.449": {
+   "ratio_to_target": [
+    0.006,
+    0.0049,
+    0.0051
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D3@eps_0.449": {
+   "ratio_to_target": [
+    0.005,
+    0.0041,
+    0.0043
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D4@eps_0.449": {
+   "ratio_to_target": [
+    0.0595,
+    0.0708,
+    0.0838
+   ],
+   "slope": -0.022,
+   "passes": false
+  },
+  "D1@eps_L_1.7955": {
+   "ratio_to_target": [
+    0.0964,
+    0.0793,
+    0.0829
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D2@eps_L_1.7955": {
+   "ratio_to_target": [
+    0.0238,
+    0.0196,
+    0.0205
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D3@eps_L_1.7955": {
+   "ratio_to_target": [
+    0.0198,
+    0.0163,
+    0.017
+   ],
+   "slope": -0.327,
+   "passes": false
+  },
+  "D4@eps_L_1.7955": {
+   "ratio_to_target": [
+    0.2381,
+    0.2831,
+    0.335
+   ],
+   "slope": -0.022,
+   "passes": false
+  }
+ },
+ "slopes": {},
+ "bands_A": {
+  "(17, 56)": 38,
+  "(57, 150)": 107,
+  "(151, 400)": 191
+ },
+ "D1_over_T1_check_0.449": null
+}

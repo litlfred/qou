@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "edie-michell-morrison2017",
+  "type": "article-journal",
+  "title": "A field guide to categories with A_n fusion rules",
+  "author": [
+    {
+      "family": "Edie-Michell",
+      "given": "Cain"
+    },
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "number": "arXiv:1710.07362",
+  "note": "ACCESS: arXiv open page; PDF read for this ingest 2026-12-05 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages and DOI (authors, title, year and arXiv number from the PDF itself). Recalled venue (UNVERIFIED). Verdict at full-read depth for 0907.0256 and 0704.1503 (key theorems, relations and proofs read); abstract, introduction and main theorems only for 1004.0665 and 1710.07362: Classifies fusion categories with A_{k+1} fusion rules (monoidal: m in Z/(k+2) coprime to k+2, minimal field Q(q), q=exp(m pi i/(k+2)); braided: l in Z/4(k+2)), Galois equivalence classes, auto-equivalence groups, Drinfeld centres. Source for the Galois-orbit statements on TL/Jones-Wenzl categories at roots of unity; analogy for any real q0. Galois-question reading is with the S5 thread."
+}

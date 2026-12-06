@@ -250,7 +250,7 @@ theorem dualPairing_AB_DG_nondegenerate_left (hp : ∀ k : ℕ, ((q : K) * q) ^ 
     have hQ := h Q
     rw [dualProduct_AB_DG_eq_ev, map_smul, smul_eq_mul, map_mul] at hQ
     exact (mul_eq_zero.mp hQ).resolve_left hqa
-  have hzero := cartan_pairing_nondegenerate' q hp _ hcart
+  have hzero := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ hcart
   have hw0 : weightPolyAD q a * (X : K[X]) ^ m ≠ 0 :=
     mul_ne_zero (weightPolyAD_ne_zero q a) (pow_ne_zero m X_ne_zero)
   have hsc0 : scalePoly (((q : K) * q) ^ a) P = 0 := (mul_eq_zero.mp hzero).resolve_left hw0
@@ -270,7 +270,7 @@ theorem dualPairing_AG_DB_nondegenerate_left (hp : ∀ k : ℕ, ((q : K) * q) ^ 
     have hQ := h Q
     rw [dualProduct_AG_DB_eq_ev, map_smul, smul_eq_mul, map_mul] at hQ
     exact (mul_eq_zero.mp hQ).resolve_left hqa
-  have hzero := cartan_pairing_nondegenerate' q hp _ hcart
+  have hzero := cartan_pairing_nondegenerate' q (fun m => (sub_ne_zero.2 (Ne.symm (hp m))).isUnit) _ hcart
   have hw0 : weightPolyAD q a * (X : K[X]) ^ m ≠ 0 :=
     mul_ne_zero (weightPolyAD_ne_zero q a) (pow_ne_zero m X_ne_zero)
   have hsc0 : scalePoly (((q : K) * q) ^ a) P = 0 := (mul_eq_zero.mp hzero).resolve_left hw0

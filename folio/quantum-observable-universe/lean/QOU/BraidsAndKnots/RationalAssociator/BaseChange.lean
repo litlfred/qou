@@ -3,14 +3,14 @@ import QOU.BraidsAndKnots.RationalAssociator.AssociatorInduction
 namespace QOU.BraidsAndKnots.RationalAssociator
 open TensorProduct
 
-variable {K : Type*} [Field K] [Algebra ℚ K]
+variable {K : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K]
 
 section EvalK
 variable {S : Type*} [Ring S] [Algebra K S] [Algebra ℚ S] [IsScalarTower ℚ K S]
 
 /-- Evaluation of a polynomial with coefficients in `K`, written `K ⊗[ℚ] ℚ⟨X, Y⟩`, at two
 elements of a `K`-algebra. -/
-noncomputable def evK (a b : S) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) →ₐ[K] S :=
+def evK (a b : S) : K ⊗[ℚ] FreeAlgebra ℚ (Fin 2) →ₐ[K] S :=
   Algebra.TensorProduct.lift (Algebra.ofId K S) (eval a b)
     (fun k _ => Algebra.commute_algebraMap_left k _)
 
@@ -26,7 +26,7 @@ end EvalK
 
 variable (K) in
 /-- `ι : U4 N → K ⊗ U4 N`. -/
-noncomputable abbrev ιK (N : ℕ) : U4 N →ₐ[ℚ] K ⊗[ℚ] U4 N := Algebra.TensorProduct.includeRight
+abbrev ιK (N : ℕ) : U4 N →ₐ[ℚ] K ⊗[ℚ] U4 N := Algebra.TensorProduct.includeRight
 
 theorem ιK_apply {N : ℕ} (u : U4 N) : ιK K N u = (1 : K) ⊗ₜ u := rfl
 
@@ -47,7 +47,7 @@ variable {N : ℕ}
 
 variable (K) in
 /-- `K ⊗ Fil N m` inside `K ⊗ U4 N`. -/
-noncomputable def FilK (N m : ℕ) : Submodule ℚ (K ⊗[ℚ] U4 N) :=
+def FilK (N m : ℕ) : Submodule ℚ (K ⊗[ℚ] U4 N) :=
   LinearMap.range (LinearMap.lTensor K (Fil N m).subtype)
 
 theorem tmul_mem_FilK {m : ℕ} (k : K) {u : U4 N} (hu : u ∈ Fil N m) : k ⊗ₜ u ∈ FilK K N m :=
@@ -97,7 +97,7 @@ theorem ιK_mem_FilK {m : ℕ} {u : U4 N} (hu : u ∈ Fil N m) : ιK K N u ∈ F
 
 variable (K) in
 /-- `K ⊗ Fil N 1` as a two-sided ideal of `K ⊗ U4 N`. -/
-noncomputable def filKIdeal (N : ℕ) : TwoSidedIdeal (K ⊗[ℚ] U4 N) :=
+def filKIdeal (N : ℕ) : TwoSidedIdeal (K ⊗[ℚ] U4 N) :=
   TwoSidedIdeal.mk' (FilK K N 1 : Set (K ⊗[ℚ] U4 N)) (zero_mem _) add_mem neg_mem
     (fun {x y} hy => mul_mem_FilK' (by omega) (mem_FilK_zero x) hy)
     (fun {x y} hx => mul_mem_FilK' (by omega) hx (mem_FilK_zero y))
@@ -120,7 +120,7 @@ section FFK
 
 variable (K) in
 /-- `K ⊗ FF m` inside `K ⊗ ℚ⟨X, Y⟩`. -/
-noncomputable def FFK (m : ℕ) : Submodule ℚ (K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :=
+def FFK (m : ℕ) : Submodule ℚ (K ⊗[ℚ] FreeAlgebra ℚ (Fin 2)) :=
   LinearMap.range (LinearMap.lTensor K (FF m).subtype)
 
 theorem tmul_mem_FFK {m : ℕ} (k : K) {p : FreeAlgebra ℚ (Fin 2)} (hp : p ∈ FF m) :
@@ -189,15 +189,15 @@ section B0
 variable {d : ℕ}
 
 /-- The (5.12) component of the target at a pair. -/
-noncomputable def projInv {N : ℕ} (p : InvIdx N) : AssocTarget N →ₗ[ℚ] U4 N :=
+def projInv {N : ℕ} (p : InvIdx N) : AssocTarget N →ₗ[ℚ] U4 N :=
   LinearMap.proj p ∘ₗ LinearMap.fst ℚ _ _
 
 /-- The hexagon component of the target. -/
-noncomputable def projHex (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
+def projHex (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
   LinearMap.fst ℚ _ _ ∘ₗ LinearMap.snd ℚ _ _
 
 /-- The pentagon component of the target. -/
-noncomputable def projPent (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
+def projPent (N : ℕ) : AssocTarget N →ₗ[ℚ] U4 N :=
   LinearMap.snd ℚ _ _ ∘ₗ LinearMap.snd ℚ _ _
 
 theorem target_ext {N : ℕ} {u v : AssocTarget N} (h1 : ∀ p, projInv p u = projInv p v)

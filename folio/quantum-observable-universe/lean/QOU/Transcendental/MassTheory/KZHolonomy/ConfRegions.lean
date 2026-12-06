@@ -25,7 +25,7 @@ Every configuration `z` has a unique *lexicographic order* `σ_z`: the permutati
 
 set_option autoImplicit false
 
-namespace QOU.Mass.KZHolonomy
+namespace KZHolonomy
 
 open Set Complex
 
@@ -333,4 +333,4 @@ theorem lexSorted_of_mem_region {τ : Equiv.Perm (Fin (m + 1))} {j : Fin m}
         rw [e1, e2] at hkl
         exact absurd hkl (not_lt.2 (Fin.castSucc_lt_succ j).le)))
 
-end QOU.Mass.KZHolonomy
+end KZHolonomy

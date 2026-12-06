@@ -1,0 +1,5 @@
+# Preregistration 4: one assembly on the corpus Coulomb (committed before the run)
+
+Coordinator instruction 2026-12-05 20:35Z: use `coulomb_energy.coulomb_energy_mev` (c = q0^2, the Coulomb of merged PR 12115). Evaluator checked: `computations/tetrahedral_3d_simplicial_binding.py` on origin/main is byte-identical to the file used in the earlier runs; its `TetrahedralSimplicialEvaluator.evaluate()` returns lattice `coul_cas_MeV`/`coul_beta_MeV` (3-4x smaller), which addendum 3 used; the merged table path uses `coulomb_energy_mev`.
+Assembly (fixed): E = s*edges(uncapped) + cells(bond_share=0) - coulomb_energy_mev(Z,A) + shell, shell = evaluate()["b_pred_belt_occ_MeV"] - ["b_pred_beta_MeV"] (Coulomb-independent). Two columns reported: A = without shell (the original reading), B = with shell.
+Rules R0, R1, N1, N5 (as before). Criteria C1 light (2H,3H,3He,4He) within 10 %, C2 wins >=60 % and |median signed| <=5 % (A=5..40, B/A>=5), C3 per-A band <=10 % (A>=7). 4 rules x 2 columns x 3 criteria = 24 checks. Prediction: column A reproduces the earlier table; shell changes only nuclei near closures.

@@ -22,11 +22,14 @@ applies — and needs boundary values from off the cut.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T2 `LiTwo_neg_one` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
-open Real Complex QOU.MathlibExt QOU.QPochhammer
+open Real Complex QOU.MathlibExt _root_.QPochhammer
 open _root_.MathlibExt
 
 /-- **`LiTwo(−1) = −π²/12`.** The corpus's series at `x = −1` is exactly the

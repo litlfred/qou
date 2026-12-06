@@ -35,8 +35,9 @@ theorem electron_closure_two_components :
     numCycles (permOf ({} : Electron).braidLetters) = 2 :=
   numCycles_s0s1s0
 
-/-- The closure of the positron word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` also has two components
-(the negative Hopf link): crossing signs do not change the permutation. -/
+/-- The positron's closure also has two components: the positron keeps the electron's word
+and dualises its strand weights (Route A). The time-reversed word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` has the
+same permutation too, since crossing signs do not change it. -/
 -- Ref: [kassel2008] §2.2
 theorem positron_closure_two_components :
     numCycles (permOf ({} : Positron).braidLetters) = 2 :=

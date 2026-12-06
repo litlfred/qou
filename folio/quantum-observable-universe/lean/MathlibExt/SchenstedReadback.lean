@@ -29,7 +29,7 @@ here claims them.
 Pure combinatorics on `ℕ`; nothing archimedean.
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
 
 /-- **Locate a timestamp.** The index of the first row of `Q` containing `t`, if any. -/
 def qRowOf : List (List ℕ) → ℕ → Option ℕ
@@ -88,4 +88,4 @@ theorem qRowOf_qAppend_of_ne : ∀ (Q : List (List ℕ)) (i s t : ℕ), t ≠ s 
       · rw [if_pos hr, if_pos hr]
       · rw [if_neg hr, if_neg hr, qRowOf_qAppend_of_ne T i s t hts]
 
-end QOU.Mathlib.Schensted
+end Schensted

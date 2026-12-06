@@ -17,6 +17,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 MC = HERE.parent / "binding_merge_cap"
@@ -83,4 +84,4 @@ _w.setdefault("scriptFile", os.path.basename(__file__))
 _WB.stamp_staleness_metadata(_w, script_path=__file__, q0_anchor="proton",
                              q0_anchor_reason="reads proton-pin checkpoints; A = 3 evaluation uses the same corpus helpers")
 atomic_write_json(str(HERE / "strand-routing-locality.witness.json"), _w)
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_json_default))

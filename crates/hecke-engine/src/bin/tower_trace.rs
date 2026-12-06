@@ -48,7 +48,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use std::time::Instant;
 
-const Q0_STR: &str = "1.1099785827513808075916690956107688798744991218736";
+/// The proton pin as a 50-significant-digit decimal, SOLVED from the KG's CODATA
+/// `m_p/m_e` by [`qou_constants::q0`] (issue #11247) rather than typed.
+fn q0_str() -> String {
+    qou_constants::q0::decimal(&qou_constants::q0::proton(320), 50)
+}
 
 /// MPFR precision for `dps` decimal places: ceil(dps * log2(10)) + 32 guard
 /// bits, computed in integers (log2(10) < 3.3220).
@@ -194,7 +198,7 @@ struct Scalars {
 
 impl Scalars {
     fn new(prec: u32) -> Scalars {
-        let q = Float::with_val(prec, Float::parse(Q0_STR).expect("q0 parses"));
+        let q = Float::with_val(prec, Float::parse(q0_str()).expect("q0 parses"));
         let qi = Float::with_val(prec, 1u32) / &q;
         let h = Float::with_val(prec, &q - &qi);
         let q2 = Float::with_val(prec, &q * &q);
@@ -1389,10 +1393,10 @@ fn main() {
             "producer": "tools/hecke-engine/src/bin/tower_trace.rs",
             "producer_binary": "hecke-tower-trace (cargo build --release --bin hecke-tower-trace --features mpfr)",
             "python_reference_producer": "computations/probes/markov_trace_two_row_tower_probe.py",
-            "q0": Q0_STR,
+            "q0": q0_str(),
             "q0_anchor": "proton",
             "q0Anchor": "proton",
-            "q0Value": Q0_STR,
+            "q0Value": q0_str(),
             "z": "q^3/(q^2+1)",
             "dps": dps,
             "check_dps": check_dps,

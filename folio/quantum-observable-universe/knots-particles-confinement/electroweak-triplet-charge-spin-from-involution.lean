@@ -633,35 +633,39 @@ test: which-slot-is-`W` is STILL free, and the neutral slot is forced to be MIXE
 `writheI3_does_not_select_neutral_slot` used the *unsigned* surviving map on the
 all-positive carriers. The prior result named the two ingredients that *might*
 force the label: a **signed** `σ ↔ σ⁻¹` crossing asymmetry, and a second
-baryon/color-trace charge. This section tests the signed / charge-conjugation
-route and proves the sharper negative honestly.
+baryon/color-trace charge. This section tests the signed `σ ↔ σ⁻¹` route.
 
-**Charge conjugation is crossing reversal** (`predicted-spectra/
-chirality-trefoil-electron-positron`): `C = σ ↔ σ⁻¹` reverses every crossing, so
-it negates the signed writhe and `Q(𝔭^σ) = −Q(𝔭)`. A carrier is **neutral iff it
-is a fixed point of `C`** (its own antiparticle) — i.e. **C-invariant**, i.e.
-**amphichiral** (`w = −w`). The signed test therefore replaces the all-positive
-magnitude ladder with a genuine sign charge; below it is shown to (i) leave ≥ 2
-labelings consistent (no forcing), while (ii) *excluding every pure even-twist
-slot* from being the neutral member — so the neutral `Z` is necessarily the mixed
-`W³/B → Z` (Weinberg) state, not a single slot. -/
+**Crossing reversal (the mirror, equal to time reversal on traces) is not charge conjugation** (owner card
+2026-12-05, Route A: "weights flip"; `def:antiparticle`). `T = σ ↔ σ⁻¹` reverses every
+crossing and negates the signed writhe; the antiparticle map `C` keeps the word and
+dualises the whole strand weight (`T₃`, `B`, `Y`), so electric neutrality is a statement
+about weights, not about the word. The theorems below are about `T`: a carrier is
+**`T`-invariant iff amphichiral** (`w = −w`, i.e. `w = 0`); (i) the signed test leaves
+≥ 2 labelings consistent (no forcing); (ii) no pure even-twist slot is `T`-invariant.
+
+**What changed (2026-12-05).** Until Route A this section read `T` as `C` and concluded
+from (ii) that the neutral `Z` is necessarily the mixed `W³/B → Z` state. That step used
+"neutral ⟺ own antiparticle ⟺ `T`-invariant", which no longer holds: a carrier is its
+own antiparticle when its weights are self-dual, whatever its writhe. So (ii) is a
+statement about time reversal only, and the "necessarily mixed" conclusion is no longer
+forced by this section (scope (a): the argument, not the mixing, is withdrawn). The Lean
+names (`cInvariant_*`, `signed_C_*`) predate the ruling and are kept. -/
 
 section SignedCrossing
 
-/-- Charge conjugation `C` on the signed writhe: crossing reversal `σ ↔ σ⁻¹`
-negates every crossing sign, hence negates the writhe (`predicted-spectra/
-chirality-trefoil-electron-positron`: `Q(𝔭^σ) = −Q(𝔭)`). -/
+/-- Crossing reversal `σ ↔ σ⁻¹` on the signed writhe: it negates every crossing sign,
+hence the writhe. Under Route A (owner card 2026-12-05) this is time reversal `T`; charge
+conjugation acts on the strand weights instead. -/
 def crossingReversal (w : ℤ) : ℤ := -w
 
-/-- `C` is an involution (`σ² = id`), matching the fibre-adjoint involution of
-`chirality-trefoil`. -/
+/-- Crossing reversal is an involution. -/
 theorem crossingReversal_involutive (w : ℤ) :
     crossingReversal (crossingReversal w) = w := by
   unfold crossingReversal; ring
 
-/-- **C-invariance ⟺ amphichirality ⟺ zero signed writhe.** A carrier is a fixed
-point of charge conjugation (its own antiparticle — the neutrality criterion of
-`chirality-trefoil`) exactly when its signed writhe vanishes. Over `ℤ` the content
+/-- **`T`-invariance ⟺ amphichirality ⟺ zero signed writhe.** A carrier is a fixed
+point of crossing reversal (time reversal under Route A; the name `cInvariant` predates
+the ruling) exactly when its signed writhe vanishes. Over `ℤ` the content
 is `−w = w ↔ 2w = 0 ↔ w = 0` — the load-bearing step (`omega`), *not* a type
 tautology. -/
 theorem cInvariant_iff_writhe_zero (w : ℤ) : crossingReversal w = w ↔ w = 0 := by
@@ -672,10 +676,10 @@ theorem cInvariant_iff_writhe_zero (w : ℤ) : crossingReversal w = w ↔ w = 0 
 layer. -/
 def evenTwistSignedWrithe (k : ℕ) : ℤ := 2 * (k : ℤ)
 
-/-- **No pure even-twist carrier is C-invariant / amphichiral.** For `k ≥ 1` the
-signed writhe `2k ≠ 0`, so `C` never fixes it: the all-positive braid `σ₁^{2k}` is
-genuinely chiral. Hence **no pure even-twist slot** can be the neutral (C-fixed)
-electroweak member. The proof genuinely runs `cInvariant_iff_writhe_zero` against
+/-- **No pure even-twist carrier is `T`-invariant / amphichiral.** For `k ≥ 1` the
+signed writhe `2k ≠ 0`, so crossing reversal never fixes it: the all-positive braid
+`σ₁^{2k}` is genuinely chiral. Under Route A this says nothing about electric neutrality,
+which is read from the strand weights. The proof genuinely runs `cInvariant_iff_writhe_zero` against
 `2k ≠ 0` — it is not vacuous. -/
 theorem evenTwist_not_cInvariant {k : ℕ} (hk : 1 ≤ k) :
     crossingReversal (evenTwistSignedWrithe k) ≠ evenTwistSignedWrithe k := by
@@ -683,15 +687,16 @@ theorem evenTwist_not_cInvariant {k : ℕ} (hk : 1 ≤ k) :
   unfold evenTwistSignedWrithe; omega
 
 /-- A **signed** crossing→charge labeling of the two vector slots (crossing counts
-`4` and `6`): each slot carries a signed writhe, and — by
-`cInvariant_iff_writhe_zero` — the **neutral** slot is the C-invariant one
-(`sw = 0`) and the **charged** slot the chiral one (`sw ≠ 0`). A valid electroweak
+`4` and `6`): each slot carries a signed writhe, and the slot read as neutral is the
+`T`-invariant one (`sw = 0`), the charged slot the chiral one (`sw ≠ 0`). This
+"neutral ⟺ `T`-invariant" reading is the pre-Route-A one; it is kept as a hypothesis
+of the structure, not asserted as the corpus reading. A valid electroweak
 labeling makes exactly one vector slot neutral (the `Z`/`W³`) and the other
 charged (the `W`). -/
 structure SignedEWLabeling where
   /-- Signed writhe at each vector-slot crossing count. -/
   sw : ℕ → ℤ
-  /-- Exactly one vector slot is C-invariant (neutral); the other is chiral. -/
+  /-- Exactly one vector slot is `T`-invariant (read as neutral); the other is chiral. -/
   neutral_at_4_xor_6 :
     (sw 4 = 0 ∧ sw 6 ≠ 0) ∨ (sw 4 ≠ 0 ∧ sw 6 = 0)
 
@@ -702,15 +707,15 @@ def signedWat4 : SignedEWLabeling where
   neutral_at_4_xor_6 := Or.inr ⟨by decide, by decide⟩
 
 /-- The mirror signed labeling: neutral at slot `4`, charged `W` (chiral,
-`sw = 2`) at slot `6`. Equally C-consistent. -/
+`sw = 2`) at slot `6`. Equally consistent. -/
 def signedWat6 : SignedEWLabeling where
   sw := fun k => if k = 6 then 2 else 0
   neutral_at_4_xor_6 := Or.inl ⟨by decide, by decide⟩
 
 /-- **The signed / C-invariance criterion does NOT force which slot is `W`.** Both
 `signedWat4` (paper: `W` chiral at slot 4, `Z` amphichiral at slot 6) and
-`signedWat6` (mirror) are valid `SignedEWLabeling`s satisfying the full
-charge-conjugation neutrality constraint, yet they disagree on the charged slot
+`signedWat6` (mirror) are valid `SignedEWLabeling`s satisfying the
+`T`-invariance constraint, yet they disagree on the charged slot
 (`sw 4 = 2` vs `sw 4 = 0`). Admitting the *signed* `σ ↔ σ⁻¹` asymmetry — the first
 ingredient the prior result named — therefore leaves ≥ 2 labelings consistent: it
 constrains the neutral slot to be **amphichiral**, but not **which** slot. -/
@@ -740,24 +745,23 @@ theorem second_charge_would_force_neutral_slot
   · exact iff_of_true h4 rfl
   · exact iff_of_false h6 (by decide)
 
-/-- **Capstone (honest stronger negative).** Neither ingredient the prior result
-named forces which pure even-twist slot hosts the charged `W`:
+/-- **Capstone.** Neither ingredient the prior result named forces which pure
+even-twist slot hosts the charged `W`:
 
-* the **signed `σ ↔ σ⁻¹` asymmetry** leaves ≥ 2 C-consistent labelings — two
+* the **signed `σ ↔ σ⁻¹` asymmetry** leaves ≥ 2 consistent labelings — two
   distinct labelings disagree on the `W` slot (`signedWat4 ≠ signedWat6`, and
   `sw 4` differs);
-* the neutrality criterion **is** C-invariance ⟺ amphichirality (`∀ w, −w = w ↔
-  w = 0`), and **no pure even-twist carrier is amphichiral** — all three carriers
-  `σ₁⁴` (k=2), `σ₃⁶` (k=3), `σ₅⁸` (k=4) are chiral — so the neutral electroweak
-  boson is *necessarily not a single even-twist slot* but the **mixed `W³/B → Z`
-  (Weinberg) state**.
+* `T`-invariance ⟺ amphichirality (`∀ w, −w = w ↔ w = 0`), and **no pure even-twist
+  carrier is amphichiral** — all three carriers `σ₁⁴` (k=2), `σ₃⁶` (k=3), `σ₅⁸` (k=4)
+  are chiral.
 
-Hence which-slot-is-`W` is fixed **only by the mixing / combination data**, not by
-any single-slot topological invariant — strengthening `which_slot_is_W_free` with
-the *reason*: the correct neutrality criterion (charge-conjugation invariance)
-excludes every chiral slot from being neutral. The remaining tie-breaker, a second
-baryon/color-trace charge (`second_charge_would_force_neutral_slot`), is a missing
-corpus object, not supplied. -/
+Until 2026-12-05 the second bullet was read, through "neutral ⟺ own antiparticle ⟺
+`T`-invariant", as forcing the neutral boson to be the mixed `W³/B → Z` state. Under
+Route A the antiparticle dualises strand weights and keeps the word, so neutrality is not
+`T`-invariance and that reading is withdrawn (scope (a)); the theorem's name predates
+the ruling. Which-slot-is-`W` is still not fixed by any single-slot topological
+invariant. The remaining tie-breaker, a second baryon/color-trace charge
+(`second_charge_would_force_neutral_slot`), is a missing corpus object. -/
 theorem signed_C_does_not_force_W_slot_but_forces_neutral_mixed :
     (signedWat4 ≠ signedWat6 ∧ signedWat4.sw 4 ≠ signedWat6.sw 4) ∧
     (∀ w : ℤ, crossingReversal w = w ↔ w = 0) ∧

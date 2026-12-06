@@ -1,0 +1,13 @@
+import { conjecture } from "../../schema/builders";
+
+/**
+ * Hypothesis behind the Conditional scorecard row `mirror_coulomb_site_sum` (owner tap,
+ * 2026-12-05: "Wire as Conditional row"). Axiomatised as a content-bearing Lean class with
+ * no instance. Audit: docs/audits/2026-12-05-coulomb-site-sum-heavy-drift.md (PR #11819).
+ */
+export default conjecture({
+  label: "conj:site-packed-charge",
+  title: "Nuclear charge sits on packed sites one bond apart",
+  lean: { ref: "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge" },
+  tags: ["coulomb", "nuclear-radius", "mirror-nuclei"],
+});

@@ -91,7 +91,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → Type*}
   [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)] [∀ i, Nonempty (d i)]
 
 /-- Projection onto the centre: block `i` goes to `(tr xᵢ / dᵢ) · 1`. -/
-noncomputable def centreProj (x : ∀ i, Matrix (d i) (d i) K) : ∀ i, Matrix (d i) (d i) K :=
+def centreProj (x : ∀ i, Matrix (d i) (d i) K) : ∀ i, Matrix (d i) (d i) K :=
   fun i => (trace (x i) / (Fintype.card (d i) : K)) • (1 : Matrix (d i) (d i) K)
 
 omit [Fintype ι] [DecidableEq ι] [∀ i, Nonempty (d i)] in

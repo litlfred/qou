@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "terekli-2026-quantum-group-package",
+  "type": "article",
+  "title": "quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)",
+  "author": [
+    {
+      "family": "Terekli",
+      "given": "Taha Berk"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2610.07867",
+  "note": "ACCESS: arXiv open page; PDF read (abstract, introduction) for this ingest 2026-12-05 from an owner-supplied copy (v1, 6 Oct 2026), not placed in library/ or redistributed (light ingest, owner 2026-12-04). Preprint, no journal venue. SymPy package returning exact residual matrices for braid, Hecke, YBE and coproduct-intertwining checks. Verdict: a possible checking tool (convention audit of an R-matrix); no physics content."
+}

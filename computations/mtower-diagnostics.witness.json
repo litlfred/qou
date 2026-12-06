@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-01T09:48:54.744428+00:00",
-  "commitSha": "2ddeacdc4bb5cf50a5e16155f4521699b4040517",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T22:02:24.652838+00:00",
+  "commitSha": "2c7ac1626d7b21d90a3254db07b7a0e2427bd8cd",
   "assertions": [
     {
       "name": "f1_closed_form_within_stated_remainder",
@@ -22,7 +22,7 @@
     },
     {
       "name": "production_row_is_markov_state_of_k0_mass",
-      "computed": "4.249e-20",
+      "computed": "1.6998e-20",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-15",
@@ -30,19 +30,19 @@
     },
     {
       "name": "markov_state_total_is_bracket2_squared",
-      "computed": "5.7149e-101",
+      "computed": "0.0",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-60",
       "source": "Sum_k>=0 [k+1]/[2]^k = [2]^2"
     },
     {
-      "name": "production_D_masses_match_F10o_K20",
-      "computed": "4.6415e-15",
-      "expected": "0",
+      "name": "production_and_F10o_agree_neutron_heavier_at_K20",
+      "computed": 1,
+      "expected": 1,
       "passed": true,
-      "tolerance": "1e-13",
-      "source": "F10o f10o_highk_probe.out.txt K = 20 row (15 printed digits)"
+      "tolerance": 0,
+      "source": "F10o f10o_highk_probe.out.txt K = 20 row (herm chart) vs production (centre chart)"
     },
     {
       "name": "q_koide_split_exact",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 14,
   "computation": "mtower-diagnostics",
   "scriptFile": "mtower_diagnostics.py",
-  "scriptHash": "2eb1130ce68a",
-  "scriptCommitSha": "5a8b6083455368f49f17ca9ef211628db30fb9a3",
+  "scriptHash": "e0db6f6bfc59",
+  "scriptCommitSha": "f753d98f879c5de4152ad0ff3f361c6999ad9f3c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -84,9 +84,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -146,20 +145,22 @@
     },
     "production_row_k0_state": {
       "statement": "The scored row's mass is phi_Markov(M(W)), M(W) = Sum_k m_k [V_k] in K0(Rep U_q sl2) (F12k, PR #10616), with the Markov (closed-link trace) state phi([V_k]) = tau(P_k) = [k+1]/[2]^k and m_k = f(1/R^_k) - f(1) (form S): M_S = Sum_k tau(P_k)(f(1/R^_k) - f(1)).",
-      "recomputed_from_R_hat_max_dev": "4.249e-20",
+      "recomputed_from_R_hat_max_dev": "1.6998e-20",
       "markov_total_Sum_k_ge_0_tau": "4.04370620853252198940201933568",
       "bracket_2_squared": "4.04370620853252198940201933568",
       "note": "recomputed from the witness's 20-digit R^_k, so agreement is to ~1e-18, not 1e-40",
       "lean": "computations/probes/mtower/f12k_k0_states.lean (F12k: multiplicative_state_forced, qdim_bridge)",
       "cross_check_F10o_K20": {
-        "D_p_this": "2.1248241214301886507",
+        "D_p_this": "1.5125404176695192043",
         "D_p_F10o": "2.12482412143019",
-        "D_n_this": "2.2865245384475146415",
+        "D_n_this": "1.6020902470114710305",
         "D_n_F10o": "2.28652453844751",
-        "max_dev": "4.6415e-15",
+        "max_dev": "0.68443",
         "source": "computations/probes/mtower/f10o_highk_probe.out.txt (sha dd112f01ce5f)",
         "K": 20,
-        "Sum_k1_to_K_tau": "3.0436614806680389469"
+        "Sum_k1_to_K_tau": "3.0436614806680389469",
+        "reading": "RECORD ONLY (the equality check production_D_masses_match_F10o_K20, tol 1e-13, is retired 2026-12-05): the F10o reference was computed on the former herm chart (fixed presentations, doubled word W^+ W, per-piece bond reference), where it agreed with production to 4.6e-15. Production has been the centre chart (E_Z conjugation average) with the common strand space bond reference since 2026-12-04 (owner cards), so max_dev is a chart difference, not an error. Backup reproduction: QOU_MTOWER_CHART=herm QOU_MTOWER_BOND_REF=per_piece.",
+        "same_sign_of_Delta_D": true
       }
     },
     "diagnostic_routes": [
@@ -292,7 +293,7 @@
       ],
       "all_positive": true,
       "Delta_D_K20_F10o": "0.161700417017326",
-      "Delta_D_K20_this_witness": "0.16170041701732599078",
+      "Delta_D_K20_this_witness": "0.089549829341951826232",
       "status": "sign derived on the k tested; all-k only at first order in hbar (premise P_first_order); the electron-unit ratio is refuted; nothing adopted",
       "lean": "computations/probes/mtower/f10o_free_neutron.lean (termwise_sign, diff_tail_bound); f10o2_first_order.lean (leading_gap_pos)",
       "pr": "#10610, #10619",

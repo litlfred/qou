@@ -1,0 +1,17 @@
+R0|all {'n': 2542, 'mean_abs_pct': '6.107', 'median_signed_pct': '-5.34', 'rms_MeV': '52.71'}
+R0|light A<=20 {'n': 95, 'mean_abs_pct': '15.79', 'median_signed_pct': '-9.002', 'rms_MeV': '13.48'}
+R0|medium 20<A<60 {'n': 325, 'mean_abs_pct': '11.36', 'median_signed_pct': '-11.01', 'rms_MeV': '43.81'}
+R0|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.869', 'median_signed_pct': '-4.698', 'rms_MeV': '55.01'}
+R1|all {'n': 2542, 'mean_abs_pct': '7.88', 'median_signed_pct': '7.377', 'rms_MeV': '121.9'}
+R1|light A<=20 {'n': 95, 'mean_abs_pct': '13.93', 'median_signed_pct': '0.5667', 'rms_MeV': '12.53'}
+R1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '4.17', 'median_signed_pct': '-0.7335', 'rms_MeV': '16.54'}
+R1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '8.177', 'median_signed_pct': '8.225', 'rms_MeV': '133.3'}
+N1|all {'n': 2542, 'mean_abs_pct': '7.894', 'median_signed_pct': '7.411', 'rms_MeV': '121.9'}
+N1|light A<=20 {'n': 95, 'mean_abs_pct': '14.31', 'median_signed_pct': '3.039', 'rms_MeV': '13.44'}
+N1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '4.176', 'median_signed_pct': '-0.5149', 'rms_MeV': '16.55'}
+N1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '8.177', 'median_signed_pct': '8.225', 'rms_MeV': '133.3'}
+N3|all {'n': 2542, 'mean_abs_pct': '3.917', 'median_signed_pct': '2.766', 'rms_MeV': '57.15'}
+N3|light A<=20 {'n': 95, 'mean_abs_pct': '14.31', 'median_signed_pct': '3.039', 'rms_MeV': '13.44'}
+N3|medium 20<A<60 {'n': 325, 'mean_abs_pct': '4.588', 'median_signed_pct': '-1.718', 'rms_MeV': '18.32'}
+N3|heavy A>=60 {'n': 2122, 'mean_abs_pct': '3.349', 'median_signed_pct': '3.201', 'rms_MeV': '62.08'}
+n_t_over_n_e_mean_by_A {'A<=20': '0.845', '20-59': '1.034', '60-119': '1.115', '120+': '1.163'}

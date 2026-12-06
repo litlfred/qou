@@ -1,0 +1,6 @@
+V|A5 = {'1': 0, '3': 0, "3'": 0, '4': 1, '5': 0}
+Lambda2 V|A5 = {'1': 0, '3': 1, "3'": 1, '4': 0, '5': 0}
+chi_3(g)=0 for g of order 3 => eigenvalues {1,w,w^2} (regular rep of Z3): trace 0, det 1 in SO(3)
+chi_3((12)(34)) = -1 => V4 acts on 3 by the three distinct nontrivial characters
+|N_A5(Z3)|= 6  elements inverting z: 3
+odd elements: chi_{(3,1,1)}(5-cycle-class swap) -> chi(5-cycle)= 1  (=1, equal on both classes; sum T1+T2 invariant)

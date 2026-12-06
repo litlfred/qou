@@ -35,7 +35,7 @@ universe w
 
 namespace StackGerbe
 
-open CategoryTheory Opposite QOU.CentralExtension
+open CategoryTheory Opposite _root_.CentralExtension
 
 variable {C : Type w} [Category.{w} C] {I : Type w} {U : I → C}
 

@@ -1,6 +1,7 @@
 import QOU.MassTheory.MTower.TriangularStrip
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.TriangularStripRealAlgebra
 
 /-!
 # The triangular strip — evaluation layer (`ℝ`)
@@ -23,17 +24,6 @@ No `sorry`, no axiom.
 namespace QOU.MassTheory.MTower.KenyonChainKron
 
 open Real
-
-/-- On the matching curve with `m² > 0`, `xy < 1`. -/
-theorem tri_curve_xy_lt_one {m2 x y : ℝ} (hm : 0 < m2) (hx : 0 < x)
-    (h : 2 * (x + y) ^ 2 = m2 * (1 - x * y)) : x * y < 1 := by
-  by_contra hc
-  push_neg at hc
-  have h1 : m2 * (1 - x * y) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hm.le (by linarith)
-  have hy : 0 < y := by
-    by_contra hy; push_neg at hy; nlinarith
-  have h2 : 0 < (x + y) ^ 2 := by positivity
-  linarith
 
 /-- The triangle faces close: `θ₁ + θ₂ + θ₃ = π/2`. -/
 theorem tri_angles_close {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hxy : x * y < 1) :
@@ -84,14 +74,5 @@ theorem tri_family {m2 y : ℝ} (hm : 0 < m2) (hy : 0 < y) (hym : 2 * y ^ 2 < m2
   have hxy := tri_curve_xy_lt_one hm hx hcurve
   refine ⟨x, hx, hxy, tri_angles_close hx hy hxy, ?_⟩
   exact (tri_matches_iff m2 x y (by linarith)).mpr hcurve
-
-/-- **P2, square strip.** One cross edge per side forces the angle: the positive solution of
-`2t² = m²` is unique. -/
-theorem square_angle_unique {m2 t t' : ℝ} (ht : 0 < t) (ht' : 0 < t')
-    (h : 2 * t ^ 2 = m2) (h' : 2 * t' ^ 2 = m2) : t = t' := by
-  have : (t - t') * (t + t') = 0 := by nlinarith
-  rcases mul_eq_zero.mp this with e | e
-  · linarith
-  · linarith
 
 end QOU.MassTheory.MTower.KenyonChainKron

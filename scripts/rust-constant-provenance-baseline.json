@@ -1,0 +1,5 @@
+{
+ "schema": "qou-rust-constant-provenance-baseline/v1",
+ "note": "Tolerated backlog of hand-typed CODATA/AME/q0 literals in Rust (issue #11247). Drains only; scripts/rust-constant-provenance-check.py --baseline blocks new ones.",
+ "entries": []
+}

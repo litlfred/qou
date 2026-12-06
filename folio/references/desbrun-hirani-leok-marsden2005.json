@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "desbrun-hirani-leok-marsden2005",
+  "type": "article",
+  "title": "Discrete exterior calculus",
+  "author": [
+    {
+      "family": "Desbrun",
+      "given": "M."
+    },
+    {
+      "family": "Hirani",
+      "given": "A. N."
+    },
+    {
+      "family": "Leok",
+      "given": "M."
+    },
+    {
+      "family": "Marsden",
+      "given": "J. E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0508341",
+  "note": "UNVERIFIED: all bibliographic fields recalled from memory, not resolved online (arXiv and Crossref blocked in this container); arXiv:math/0508341. ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

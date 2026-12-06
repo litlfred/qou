@@ -38,7 +38,7 @@ fn matrix_max_abs_diff(a: &[Vec<f64>], b: &[Vec<f64>]) -> f64 {
 }
 
 fn main() {
-    let q = 1.1097;
+    let q = hecke_engine::gram::Q_0; // solved proton pin (was 1.1097, 251 ppm off)
     println!("══════════════════════════════════════════════════════════════════════");
     println!("  H_5 anomaly diagnostic");
     println!("══════════════════════════════════════════════════════════════════════");

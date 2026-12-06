@@ -1,0 +1,12 @@
+P2_pass True
+P2_w_over_b_pair 0.248565
+P3_mV_MeV 3.8574
+P3_mS_MeV 6.82472
+P3_pass True
+bands {'16-40': {'n': 192, 'mean_R_per_contact_MeV': '0.395737', 'mean_R_per_A_MeV': '1.37346'}, '41-100': {'n': 598, 'mean_R_per_contact_MeV': '0.570059', 'mean_R_per_A_MeV': '2.31808'}, '101-160': {'n': 760, 'mean_R_per_contact_MeV': '0.573282', 'mean_R_per_A_MeV': '2.54389'}, '161-300': {'n': 934, 'mean_R_per_contact_MeV': '0.567112', 'mean_R_per_A_MeV': '2.6278'}}
+note Diagnostic shape measurement against AME2020 (comparison boundary). Not a fit that enters anything.
+overall n=2542  prod 29.99  W6 7.9434  face 7.9434 (%)
+(5, 16) 65 prod 27.248 W6 46.549 face 46.549 face signed 46.282
+(17, 56) 327 prod 22.399 W6 13.232 face 13.232 face signed 12.903
+(57, 150) 1083 prod 28.923 W6 6.6635 face 6.6635 face signed 6.6635
+(151, 400) 1067 prod 33.567 W6 5.2699 face 5.2699 face signed 5.2699
