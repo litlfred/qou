@@ -42,3 +42,19 @@ framework of its own, and the 2 there is the vertex count, not a derived constan
 
 Recommendation (judgement): carry (1+o)^-2 as a labelled Conditional comparison column next to the
 scored cell, with the class as its only open input, and keep the scored row unchanged.
+
+## All-vertices rule, preregistered exact check, and consumers (appended)
+Probe `computations/probes/vertex_rule_check/` (PREREGISTRATION.md, probe.py, probe_out.txt), exact sympy.
+Rule (reading, Conditional): every vertex carries the symmetric average of its handed weights; a vertex with W_L = W_R contributes 1; a handed vertex contributes (avg/W_R) per vertex.
+- Prediction "strong, EM and Markov-normalisation vertices contribute 1": **fails for Markov.** z_D = q(1+o)/2 exactly (also Lean `markov_param_handed`, sorry-free): the Markov parameter already carries the right-handed weight (1+o)/2. Strong and EM were not shown handed or unhanded here; untested.
+- T1 (monomial in (1+o),(1−o),q): holds for the weak factor and for z_D. T3: the product of two right weights is not the o-sum law; (1+o1)(1+o2)/(1+o1 o2) = 1+(o1⊕o2) exactly, so two vertices compose as a group law only after the 1/(1+o1 o2) correction.
+- Open consequence: if Markov is already handed by (1+o)/2, the scored Q may already contain one handed factor, so (1+o)^-2 may double-count. Not tested.
+
+### Consumers of Q_β, comparison columns (scored rows unchanged)
+| Consumer | scored | with (1+o)^-2 | status |
+|---|---|---|---|
+| Q_β (neutron) | 0.948344 MeV (+21.2 % vs 0.782333) | 0.77814 MeV (−0.54 %) | Conditional row wired |
+| m_n | +176.7 ppm | −4.5 ppm | wired |
+| Δm_np | 1.459343 MeV (+12.84 %) | 1.289137 MeV (−0.32 %) | wired in the m_n rows |
+| tritium Q | uses the 9-strand Weyl-balanced Q (0.78156), not the scored Q | no change | not a consumer |
+| τ_n | uses G_F, g_A, V_ud, f_C, no scored Q | no change in the compute; phase space ∝ Δ: f(1.289)/f(1.2933 exp) = 0.979 (no-Coulomb Fermi integral), so τ_n would move by about +2.1 % if Δ were taken from this cell | flagged, not wired |

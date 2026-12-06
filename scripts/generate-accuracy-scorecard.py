@@ -1351,6 +1351,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
             f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
         )
+    _qb = obs["q_beta_base_MeV"]
+    _qb_v = _m(_qb["pred"]) - _q_sc + _q_sc * (1 + _o) ** -2
+    _qb_rel = (_qb_v - _m(_qb["exp"])) / _m(_qb["exp"])
+    beta_bench_rows.append(
+        f"| Neutron $\\beta$-decay $Q$, labelled comparison with one-sided weak vertex $(1+o)^{{-2}}$ | $Q\\cdot(1+o)^{{-2}}$ | "
+        f"`{_fmt_fixed(_qb_v, 5)} MeV` | `{_fmt_fixed(_m(_qb['exp']), 5)} MeV` | `{_fmt_rel_human(_qb_rel)}` | `{_fmt_ppq(_qb_rel)}` | "
+        f"n/a | "
+        f"{_st('m_n_one_sided_vertex')}: conditional on `C1–C3` and `TwoVertexOneSided`; exponent 2 underived, selection flag as in the $m_n$ rows; scored $Q$ row unchanged; never Derived; agreement [discrepant]({gl_rel}) |"
+    )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "

@@ -57,4 +57,18 @@ theorem total_mul_one_add_pow [NoZeroDivisors R] (k : ℕ) (q qi o qTotal qScore
   apply mul_right_cancel₀ hk
   linear_combination h1
 
+/-- The Markov parameter `z_D = q³/(q²+1)` already carries the right-handed weight:
+`2·z_D = q·(1+o)`. So the Markov vertex is handed, not symmetric. -/
+theorem markov_param_handed [NoZeroDivisors R] (q qi o z : R) (hq : q ≠ 0) (hqi : q * qi = 1)
+    (ho : o * (q + qi) = q - qi) (hz : z * (q ^ 2 + 1) = q ^ 3) (hs : q + qi ≠ 0) :
+    2 * z = q * (1 + o) := by
+  have h1 : z * (q + qi) = q ^ 2 := by
+    have : q * (z * (q + qi)) = q * q ^ 2 := by
+      linear_combination hz + z * hqi
+    exact mul_left_cancel₀ hq this
+  have h2 : (1 + o) * (q + qi) = 2 * q := one_add_oddPart_mul q qi o ho
+  have h3 : (2 * z) * (q + qi) = (q * (1 + o)) * (q + qi) := by
+    linear_combination 2 * h1 - q * h2
+  exact mul_right_cancel₀ hs h3
+
 end QOU.Nuclear.OneSidedVertexNormalisation
