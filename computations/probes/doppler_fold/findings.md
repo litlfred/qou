@@ -6,3 +6,12 @@
 - H4: rescaled ratio constant for a=-q only; multiplying by q^(+-2k) breaks it. A per-fold Doppler rescale does not turn a general q-Bessel mode into the single Hahn-Exton mode.
 - Not done: Lean statements (no toolchain in session); fold-weight tests on lepton six folds (PR 12499 not merged); web literature only searched, arxiv.org blocked.
 Literature: library arxiv-math-0503040v3 and arxiv-q-alg-9608020v2 hit on Jucys-Murphy/Okounkov-Vershik terms; web: Mathas-type JM eigenvalue results (arXiv 1206.0612, 0912.3701). Uploads wanted: Koelink 1994 (E_q(2), Hahn-Exton), Okounkov-Vershik, Ram "Seminormal representations of Weyl groups and Iwahori-Hecke algebras".
+
+## Literature check (2026-12-06, after uploads; checked against the PDFs, not recalled)
+- Isaev-Ogievetsky arXiv:0912.3701 (held as library/arxiv-0912.3701v1): content q^(2(n-m)) assigned to each node of a standard tableau; content strings of tableaux (1, q^2, q^-2, ...) confirm H0 and the branch-dependent shift.
+- Okounkov-Vershik (library/arxiv-math-0503040v3) and Ram (library/arxiv-math-9511223v1) already held; the earlier "missing" list was wrong for these two.
+- Koelink arXiv:math/9409231 (Graf addition formula): treats the group of plane motions and the Hahn-Exton product formula. This is NOT the Duke 1994 paper (E_q(2) and Hahn-Exton, Duke Math J. 76); the Duke paper is still missing and its statements were not checked here.
+- Ahmedov-Duru math/9812108: Hahn-Exton function as zonal spherical function on E_q(2)/U(1), Green function on the quantum plane (checked in text).
+- Arhancet 2610.00649: bilateral birth-death operator with Hahn-Exton eigenfunctions; for alpha=d it is the radial part of a Casimir on E_r(2)/T with completely positive heat semigroup, obtained by CONTRACTION of the Casimir dynamics on the Podleś sphere (Mosco convergence). This is the closest thing found to a tracker of q-Bessel heat spectra under a flow: a contraction compact -> E_r(2). It is a different flow from the JM branching tracker (contraction parameter, not folds). Whether either carries a q^2 Doppler step is untested.
+- Not verified: the Lean snippet quoted in the thread (no toolchain in session); the Borel/Hahn "quadratic q^(k(k-1)/2) twist" explanation of why q^(+-2k) rescale fails is a plausible reading of the 1phi1 form, not something checked against a source here.
+- Per light-ingest rule: no full text added to qou; Arhancet and Ahmedov-Duru/Koelink need bib entries with access status only.
