@@ -115,7 +115,7 @@ theorem abs_kashaev_sub_model_le_explicit {N W : ℕ} (hN : 100 ≤ N) (hW : 12 
                                    / N))) := by
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hθ := abs_le.mp (QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le)
+  have hθ := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
   have hπN : π / N ≤ π / 100 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   obtain ⟨_, hθhi⟩ := argmax_angle_mem (N := N) (by omega)
