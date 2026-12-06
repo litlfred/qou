@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "perez-marco2020-definition-euler-gamma",
+  "type": "article-journal",
+  "title": "On the definition of Euler Gamma function",
+  "author": [
+    {
+      "family": "Perez-Marco",
+      "given": "Ricardo"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2001.04445",
+  "note": "ACCESS: arXiv open page (v2, 27 Jan 2021); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: journal venue. Characterises Gamma as the unique finite-order meromorphic function with Gamma(s+1)=s Gamma(s), poles at the non-positive integers, Gamma(1)=1; the proof uses Carlson's theorem (Theorem 3.10, stated for exponential type, cited as Carlson 1914). Relevance: GammaMultiplication / Bohr-Mollerup gamma thread and a statement of Carlson's theorem."
+}
