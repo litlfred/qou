@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T22:23Z
+updated_at: 2026-12-06T22:40Z
 parent: qou-s028
 ---
 
@@ -493,6 +493,7 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
   - PR 12401 (U(1) / Bring SU(2) thread): sections 16 and 17. Tanh and arctan charts are one law in Z[x]/(x^2-eps); hyperbolic boundary o=+-1 has norm 0 and degenerates, the circular chart does not; Bring-at-boundary NOT shown, nothing wired. RGB neutrality grading exact in Lean; S3 relabel symmetry only at t=1; the weak N30 pair-channel coincidence is a degeneracy, not a symmetry. Strangler ratchet and KG check NOT run on 12401: the merge steward must run them and merge on the owner tap. The coordinator reports an extension to other channels; its detail is not in the section file yet.
   - cat-harness PR 1495: swarm handover duties in the KG; gates thread cmsg_011bkBLBMGfXd4kzKFRJBWKu3J352Mssc9PKs2y7A8ix4s (qou-side thread cmsg_011bkBLBMGfXd4kzKFRJBWKu37H7BsPRQLs2LA1sMK3r6h).
   - README regeneration PR 12577; site and PDF publish done (coordinator report; not verified by this thread).
+- **Update 22:40Z (U(1) / Bring-to-SU(2) thread):** PR 12401 is MERGED (audit sections 21 to 28 plus 4 core-Lean files; strangler ratchet 9/9 clean, KG check passes, lean-direct exit 0). This supersedes the 21:52Z note that the ratchet and KG check were not run. Results are scope-(a) negatives: the H_3(q) block matches the A5 axes only at roots of unity; symmetry alone cannot lower Q; the n-p ratio is the already-flagged 2.2360116. Open (all waiting on the term-origin thread): the Mathlib compile, the decoy null (no definition found), N30 mixed pairs, the Coulomb edge test. New repo https://github.com/litlfred/mathlib4-contrib, harness PR 2 open, port of the generic-ring files next. Full text: section-u1-bring-su2.md.
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
@@ -1412,6 +1413,17 @@ Find the "missing U(1) action" tying the Bring surface to SU(2); say what is pre
 
 #### Update (audit 17-21)
 Audit §17-§21 pushed (PR 12401): spectral neutrality cubic, other reps, colour cubic negative, Cartan/one-sided ideals in M_2, and H_3(q) 2-dim block vs six icosahedral axes (match only at q^2 primitive 10th root; no match at real q0). Gates: non-exact audit green, KG check passes; strangler ratchet re-run on merged head in progress (/tmp/ratchet_head2.txt). All scope (a); nothing Conditional stated, nothing wired.
+
+#### Update 2026-12-06 22:38Z (audit §22-§28; PR litlfred/qou#12401 MERGED)
+- §21 H_3(q) block vs A5 axes: cross-ratio -[3]_q vs -phi^{±2}; agree only at q^2 a primitive 10th root of unity, not real q0. Scope-(a) negative.
+- §22 Lean attempt at the §20 reading: ideals L_v in M_2, left not right, L_v ⊆ L_w iff cross=0 (core Lean, Int).
+- §23 generic commutative ring R (Lean.Grind.CommRing; IdealsPointsCommRing, ChartAlgebraCommRing); divided powers noted, exp(t x) not written.
+- §24 vertex bar-swap table: bar-even content of a handed factor is >1, so symmetry alone cannot lower Q; strong V^3 vertex is the only bar-fixed one.
+- §25 chiral projectors: bar = mirror, q -> -1/q swaps projectors; weak insertion fails for T(3,5) (-9.33%).
+- §26 corpus check MathlibExt/MatrixSemisimple.lean; §27 chart algebra + Coulomb/share/n-p; §28 n-p lead already in corpus (ratio 2.2360116 = flagged M, no new hit).
+- Gates at head 7e303ee71f06: strangler ratchet 9/9 clean, KG check PASS, lean-direct exit 0 on 4 new files.
+- Not done: Mathlib compile, decoy null (definition not found), N30 mixed pairs, Coulomb edge vs decoy null (waiting on term-origin thread).
+- New repo: https://github.com/litlfred/mathlib4-contrib (harness PR #2 open). Port of generic-ring files is next, separate PR.
 <!-- section-files:end -->
 
 ### 8F. Sibling-edited sections (write directly here if you have the mount)
