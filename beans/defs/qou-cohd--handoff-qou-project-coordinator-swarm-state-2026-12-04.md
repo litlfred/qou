@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:31:00Z
+updated_at: 2026-12-06T19:30:00Z
 parent: qou-s028
 ---
 
@@ -954,6 +954,9 @@ Scored points: q0 proton pin 1.1099785827513808, muon pin 1.1099785956, decay-se
 #### Milestone 8 (bean written): durable work item
 Bean qou-8d6i (GAP: missing isospin symmetry term in binding, full status, tests and leads), pushed to cat/cat-harness/beans at def851fc7. https://github.com/litlfred/qou/blob/def851fc7e93/beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md
 Level-growth / spectrum-dual question still queued. Handover bean "8G": not identified in the beans mount; linked from here and cited qou-cohd as swarm handoff.
+
+#### Milestone 9: level-growth and spectrum-dual test (user 19:03Z)
+Probe handoff/probes/level_growth_dual_test.py; details in bean qou-8d6i section 3a. Result: c2*A linear in fold level L (about 13.5 L, free scale) is the best shape (dist 0.66, better than 89 % of 2000 power-law decoys, decoy 5th pct 0.59), not significant; L^2, saturating, surface-per-level, dual A/L^2 and 1/L all weaker, the decreasing dual worst. No dual-spectrum contribution seen. Not done: per-chain fit, q-dimension level degeneracy, bar-involution Hilbert-series dual, F1 variant. Scope a, nothing wired.
 
 <!-- file:section-doublet-rank.md -->
 #### Section: weak doublet rank (thread "Prove weak doublet rank")
