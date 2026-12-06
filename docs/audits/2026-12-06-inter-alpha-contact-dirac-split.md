@@ -18,3 +18,15 @@ Negative, scope (a): the split in the 2D block is a scalar shift, so it cannot b
 
 ## Not established
 Whether the Markov trace at z_D selects a weighting of D_+ versus D_-; whether the alpha singlet corresponds to the 2D block at all (4He is a 12-strand word, the 2D block is H_3).
+
+## Part 2: handedness of the junction letters (preregistered, `PREREGISTRATION-junction-handedness.md`)
+Arb-exact engine of quartet_junction_weight, proton q0, junction word between nucleon blocks varied; probe `junction_handedness_probe.py`, witness `junction-handedness.witness.json`.
+
+| junction word | J(1,1) | J(2,2) | J(2,2)/J(1,1) |
+|---|---|---|---|
+| (s2 s3^-1)^3 corpus, mixed | 0.0020554 | 0.0019993 | 0.9727 |
+| (s2^-1 s3)^3 mixed | 0.0022888 | 0.0022264 | 0.9727 |
+| (s2 s3)^3 preserving | 0.056589 | 0.045747 | 0.8084 |
+| (s2^-1 s3^-1)^3 reversing | 0.061093 | 0.048524 | 0.7943 |
+
+The mixed corpus word reproduces the published b_pair (2.0554e-3) and ratio 0.973. P1 held (preserving and reversing junctions differ by 8 % in J(1,1), though D+ - D- is scalar: the word order matters, not the sums). P2 held (all ratios above 0.79). P3 held: none in [0.25, 0.45]. New fact: a same-handed junction weighs 28 to 30 times the mixed one, so the mixed word is a near-cancellation of preserving and reversing contributions; handedness mixing, not block size, sets the junction scale. Negative for the contact weight (scope a): block-size dependence stays 3 to 21 %, far from the 3.5-edges-per-contact reduction. Open lead: the near-cancellation fraction (0.0021/0.057 = 0.036) as a cancellation measure of preserving against reversing; not claimed (one number, no derivation).
