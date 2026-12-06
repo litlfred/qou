@@ -7,7 +7,8 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent / "surface_width_from_strands"))
 import surface_width_probe as SW  # noqa: E402
 mp = SW.mp; P = SW.P
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 q0 = P.q_at(dps=P.WORK_DPS)
 MPI = P.ALPHA.M_PI_CHARGED_MEV
@@ -36,13 +37,13 @@ def E(d, eps):
     return -(e / 2) * S(d) + TF(d)
 
 def dstar(eps):
-    """local minimum with E<0 on a scan d in [0.9, 4]; refine by dE/dd = 0. None if no bound minimum."""
+    """local minimum with E<0 on a scan d in [0.9, 4]; grid minimum only. None if no bound minimum."""
     ds = [mp.mpf(i) / 200 for i in range(180, 801)]
     es = [E(d, eps) for d in ds]
     best = None
     for i in range(1, len(ds) - 1):
         if es[i] < es[i - 1] and es[i] < es[i + 1] and es[i] < 0:
-            d0 = mp.findroot(lambda x: mp.diff(lambda y: E(y, eps), x), ds[i])
+            d0 = ds[i]  # grid bracket only (no root refinement: none occurs, see audit)
             if best is None or E(d0, eps) < E(best, eps):
                 best = d0
     return best

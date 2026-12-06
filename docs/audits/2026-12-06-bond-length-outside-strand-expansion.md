@@ -22,5 +22,8 @@ K6 was added after the first run and is labelled post hoc; it is an exact two-li
 3. **ε.** Still the U-1 premise. No new unit; no candidate is singled out.
 4. **Blockers unchanged:** the repulsive scale (now one more candidate excluded: Fermi pressure alone), ε (U-1), m_N/m_π (premise).
 
+## Cited, not re-derived
+PR #12341 (facet capacitor, Addendum 6): on the tet-oct honeycomb with circumcentre plates the effective permittivity is exactly ε (ratio 1, sympy), so ε is a unit and not a geometric datum; Q = e with d = 3/2 λ̄_π gives a facet force 194× below 0.9 GeV/fm, so the facet unit charge is not the electron charge. This agrees with item 3: only an energy unit or a named charge unit can fix ε.
+
 ## Not established
 Whether a three-body or strand-crossing repulsion with growth faster than ρ exists in the corpus; whether the contact length λ̄_π has a derivation from the pion ball. Next: test the contact-length premise directly (what fixes the nucleon ball diameter at λ̄_π).
