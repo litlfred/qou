@@ -37,21 +37,34 @@ binding gains shrink to hundredths of a percent; (2) a floor of 0.0103 % (176.7 
 neutron mass, independent of binding; (3) the sigma-pull columns do not move: sigma_m comes from
 keV-level B_AME and the nucleon masses, so "within 1 sigma" needs binding to keV, and stays 1/2542.
 
-## Stale labels found (not changed here)
+## Stale labels, reconciled with evidence (changed in ACCURACY.md through the generator)
 
-* The scorecard text and `canonical_mass.py` say the constituent m_n is `-486 ppm`; the committed witness gives +176.7 ppm (m_n,pred 939.73143 vs 939.56542).
-* ACCURACY.md row 1 shows 0.062 % mean mass error, the prose near line 472 says ~0.049 %.
-Both need an owner-side reconciliation; the first may be the scored D1 = A value versus another pin.
+* **`-486 ppm` constituent m_n** was the value before the 2026-12-05 per-state Q_β normalisation.
+  `computations/m_p_substrate_identity_50dps.py` (header, lines 11-13 and 351-356) now states +177 ppm
+  ("+21.2 % on Q_β"), and `master-atlas-80dps` carries rel_ppb 176 688.7. The scorecard cell and the
+  template sentence ("-0.4569 MeV shortfall") now read the witness. `canonical_mass.py` docstrings
+  (lines 25, 85) still say -486 ppm; they are code comments in a Python file and are left for the owning thread.
+* **0.049 % / 0.047 %** was hard-coded prose in the template; the table in the same file reads 0.062 % / 0.058 %. The prose now takes the generated numbers.
+* The accuracy-gap audit rows (Q_β 5.5e8 ppb, m_n 4.6e5 ppb) come from `per-observable-100x-status` on the
+  binding-scored element, a different row from the free-neutron facade; three Q_β values coexist. They are not merged here.
 
-## Is there a braid/Hecke relation linking the two?
+## m_n offset versus the Q_β row
 
-Read from `tetrahedral_3d_simplicial_binding.py` and `canonical_mass.py`: binding uses
-`b_pair = m_e (1+q)/hbar^3 * b1_k2_markov` with the like/unlike ratio `w_like_over_pn` (Markov trace on the K2 slot);
-the neutron mass uses `m_p + m_e + Q_beta`-type scored D1 = A (`|eps_flavour(V^3)| E0`). The only shared
-inputs are q0 and m_e; no shared trace coefficient or edge share enters both. The one candidate link is the
-open n-p unit: it sets d_n (mass) and the unlike-vs-like pair weight (asymmetry term of binding). That is a
-hypothesis; it would need a Lean class stating one n-p unit controls both, and no instance exists.
-Nothing is claimed as derived.
+`m_n - m_p - m_e = Q_β` and m_p is pinned (d_p = -2.7e-9 MeV), so d_n = +0.166011 MeV is the Q_β offset itself:
+0.166011 / 0.782333 = +21.2 %, the figure the producer states. So the neutron floor in the mass row is not an independent defect: it is the free-neutron Q_β error
+(`qou-1j51`, `2026-12-05-np-current-loop-is-a-unit-change.md`: per-state cell 0.948 MeV against a strong target 1.66 to 1.87 MeV by literature). Closing the n–p unit closes the floor.
+
+## Can the n–p unit become a Lean conjecture class?
+
+Not written, and I recommend waiting for your word: it would be a new conjecture. A content-bearing class needs a
+stated functional relation, and the corpus has none. The two sides are separate objects: d_n comes from |ε_flavour(V³)|·E₀ (weak/flavour cell), the like/unlike ratio `w_like_over_pn` from the K2 slot-1 Markov
+invariant in `tetrahedral_3d_simplicial_binding.py`. A candidate statement would be: *one unit U controls both the neutron-minus-proton cell and the like/unlike pair-weight ratio*. Without a derived coefficient
+that class would be empty or fitted, which the rules forbid. The testable precursor: compare the asymmetry-term shortfall (PR 12392) with the Q_β shortfall under the same unit factor.
+
+## Literature
+
+Nuclear mass = Z m_p + N m_n - B is the textbook definition (Bethe–Weizsäcker mass formula). AME2020 (Huang et al. 2021, Chin. Phys. C 45 030002, held in `library/huang-2021-chinese-phys-c-45-030002`)
+defines atomic mass with the electron binding energy B_e; AME binding energies therefore carry B_e (about 14.4 Z^2.39 eV), at most ~4 ppm of M for Pb, below the neutron floor (177 ppm) by 40x.
 
 ## Options (default: nothing changes)
 
