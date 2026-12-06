@@ -102,6 +102,34 @@ theorem cyc_cycles_axes_zx : eqM (mmul cyc (mmul dz cycT)) dx = true := by decid
 theorem v4_relation : eqM (mmul dx dy) dz = true := by decide
 theorem v4_involutions : eqM (mmul dx dx) idM = true := by decide
 
+
+/-! ## Colour-neutrality on the three leaves (RGB picture)
+
+Project the three axis vectors `e_x,e_y,e_z` to the plane orthogonal to `(1,1,1)`;
+scaled by 3 they are `(2,-1,-1)`, `(-1,2,-1)`, `(-1,-1,2)`: the weight triangle of the
+fundamental of SU(3).  The invariant is the sum (colour neutral, "R+G+B = white") and the
+S3 acts as the Weyl group of A2.  This is a statement about the Klein axes only; that the
+leaves ARE colour tubes is a reading. -/
+
+abbrev V3 := Int × Int × Int
+def vR : V3 := (2, -1, -1)
+def vG : V3 := (-1, 2, -1)
+def vB : V3 := (-1, -1, 2)
+def vadd (a b : V3) : V3 := (a.1 + b.1, a.2.1 + b.2.1, a.2.2 + b.2.2)
+def vdot (a b : V3) : Int := a.1 * b.1 + a.2.1 * b.2.1 + a.2.2 * b.2.2
+def rot (a : V3) : V3 := (a.2.2, a.1, a.2.1)       -- the Z3 coordinate cycle
+
+theorem rgb_sum_zero : vadd vR (vadd vG vB) = (0, 0, 0) := by decide
+/-- All three have the same length and pairwise dot product -3: angle 120 degrees (cos = -1/2). -/
+theorem rgb_gram : vdot vR vR = 6 ∧ vdot vG vG = 6 ∧ vdot vB vB = 6 ∧
+    vdot vR vG = -3 ∧ vdot vG vB = -3 ∧ vdot vR vB = -3 := by decide
+/-- The Z3 cycle permutes R -> G -> B -> R (rotation by 120 degrees of the weight plane). -/
+theorem rot_cycles_rgb : rot vR = vG ∧ rot vG = vB ∧ rot vB = vR := by decide
+/-- The sum is invariant under the S3 permutations of the three leaves. -/
+theorem rgb_sum_symmetric : vadd vG (vadd vR vB) = (0, 0, 0) ∧ vadd vB (vadd vG vR) = (0, 0, 0) := by decide
+/-- A transposition of coordinates is the reflection in the weight plane: it swaps G and B, fixes R. -/
+theorem swap_is_reflection : (vR.1, vR.2.2, vR.2.1) = vR ∧ (vG.1, vG.2.2, vG.2.1) = vB := by decide
+
 /-! ## Named conjecture classes (content-bearing; nothing wired) -/
 
 /-- Data of a degree-3 cover of the sphere with a finite branch set. -/
@@ -122,5 +150,6 @@ theorem bring_cover_data_exists : ∃ c : CoverData, c.deg = 3 ∧ c.genus = 4 �
 
 end QOU.BringsSurface.HiddenU1
 
+#print axioms QOU.BringsSurface.HiddenU1.rot_cycles_rgb
 #print axioms QOU.BringsSurface.HiddenU1.cyc_cycles_axes_xy
 #print axioms QOU.BringsSurface.HiddenU1.transposition_inverts_c3
