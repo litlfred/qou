@@ -13,7 +13,7 @@ $$
 
 so $G \subseteq \mathrm{SU}(2)$ — or its split real form $\mathrm{SL}(2,\mathbb{R})$, depending on the signature of the :refterm[Frobenius pairing]{#frobenius-pairing}.
 
-**The two conclusions are independent, and only the first is about the rank.** That $g$ unitary with $\det g = 1$ lies in the special unitary group holds at *every* $N$; it carries no rank content whatever. What fixes $N = 2$ is hypothesis (1) alone, via $\dim \Lambda^2 V = \binom{N}{2} = 1 \iff N = 2$.
+**The two conclusions are independent, and only the first is about the rank.** That $g$ unitary with $\det g = 1$ lies in the special unitary group holds at *every* $N$; it carries no rank content whatever. What fixes $N = 2$ is hypothesis (1) alone, via $\dim \Lambda^2 V = \binom{N}{2} = 1 \iff N = 2$, which uses the classical count: it holds when the fibre braiding deforms the flip flatly (antisymmetric rank constant in $q$). Without that, a fibre of any dimension $n \geq 2$ can have a rank-one antisymmetric channel for $q \neq 1$.
 
 **Non-vacuity.** Hypothesis (1) is doing work rather than following from (2). At $N = 3$ it fails — $\dim \Lambda^2 V = 3$ — while the subgroup half applies at $N = 3$ unchanged. So the volume constraint is exactly what distinguishes rank two.
 

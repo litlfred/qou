@@ -63,12 +63,16 @@ def Emat(n, qq):
     E = mp.zeros(n, n)
     if n == 2:
         s = qq
+    elif n == 4:
+        s = qq
     else:
         # s + 1/s = q + 1/q + 1
         c = qq + 1 / qq + 1
         s = (c + mp.sqrt(c * c - 4)) / 2
     E[0, 1] = 1; E[1, 0] = -s
     if n == 3: E[2, 2] = 1
+    if n == 4:
+        E[0, 1] = 1; E[1, 0] = -qq; E[2, 3] = 1; E[3, 2] = -mp.mpc(0, 1)
     return E
 def kron(A, B):
     m, n = A.rows, A.cols; p, r = B.rows, B.cols
@@ -98,12 +102,12 @@ def model(n, qq):
     braid = mp.norm(s1 * s2 * s1 - s2 * s1 * s2)
     hecke = mp.norm((sig - qq * I2) * (sig + I2 / qq))
     Pm = e / delta
-    rank_m = int(mp.nint(sum(Pm[i, i] for i in range(n * n))))
+    rank_m = int(mp.nint(mp.re(sum(Pm[i, i] for i in range(n * n)))))
     tr_sig = sum(sig[i, i] for i in range(n * n))
-    return {'n': n, 'delta': mp.nstr(delta, 20), 'target -(q+1/q)': mp.nstr(-(qq + 1 / qq), 20),
+    return {'n': n, 'delta': mp.nstr(mp.re(delta), 20), 'target -(q+1/q)': mp.nstr(-(qq + 1 / qq), 20),
             'snake_err': mp.nstr(snake, 5), 'braid_err': mp.nstr(braid, 5), 'hecke_err': mp.nstr(hecke, 5),
-            'antisym_channel_rank': rank_m, 'tr_sigma': mp.nstr(tr_sig, 15)}
-out['T12'] = [model(2, q0), model(3, q0)]
+            'antisym_channel_rank': rank_m, 'tr_sigma': mp.nstr(mp.re(tr_sig), 15)}
+out['T12'] = [model(2, q0), model(3, q0), model(4, q0)]
 # ---------- T13: flat limit q -> 1: sigma must be the flip: tr = n ; with antisym rank r: tr = n^2 - 2 r
 out['T13'] = {'condition': 'tr(sigma)|q=1 = n and tr(sigma) = n^2 - 2 r',
               'r=1 => n': sorted(int(x) for x in sp.solve(sp.Symbol('n')**2 - 2 - sp.Symbol('n'), sp.Symbol('n')) if x.is_integer),
