@@ -27,6 +27,7 @@
 -/
 import QOU.Transcendental.MassTheory.FiveTwoInnerRecurrence
 import QOU.Core.FiveTwoGronwallDiscrete
+import QOU.Core.GeometricPochhammerSucc
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
@@ -79,9 +80,6 @@ theorem norm_one_add_pN_pow {N k : ℕ} (hN : N ≠ 0) (hk : k ≤ N) :
 
 noncomputable def pPoch (N i : ℕ) : ℂ := ∏ k ∈ Finset.Icc 1 i, (1 - pN N ^ k)
 
-theorem pPoch_succ (N i : ℕ) : pPoch N (i + 1) = pPoch N i * (1 - pN N ^ (i + 1)) := by
-  unfold pPoch; rw [Finset.prod_Icc_succ_top (by omega)]
-
 theorem norm_pPoch {N i : ℕ} (hi : i ≤ 2 * N) : ‖pPoch N i‖ = sinProd (2 * N) i := by
   unfold pPoch sinProd
   rw [norm_prod]
@@ -110,7 +108,11 @@ theorem Rseq_rec {N m : ℕ} (hN : N ≠ 0) :
     rw [hy, ← pN_sq, ← pow_mul]; ring
   rw [ey] at hrec
   unfold Rseq
-  rw [show m + 2 = m + 1 + 1 by ring, pPoch_succ N (m + 1), pPoch_succ N m]
+  have hp1 : pPoch N (m + 1 + 1) = pPoch N (m + 1) * (1 - pN N ^ (m + 1 + 1)) :=
+    QOU.Core.geomPoch_sub_succ (pN N) (m + 1)
+  have hp0 : pPoch N (m + 1) = pPoch N m * (1 - pN N ^ (m + 1)) :=
+    QOU.Core.geomPoch_sub_succ (pN N) m
+  rw [show m + 2 = m + 1 + 1 by ring, hp1, hp0]
   rw [show m + 1 + 1 = m + 2 by ring]
   linear_combination (pPoch N m * (1 - pN N ^ (m + 1))) * hrec
 
