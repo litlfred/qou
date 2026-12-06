@@ -64,7 +64,8 @@ theorem tendsto_N_mul_gaussCoeff :
 theorem gaussCoeff_pos {N : ℕ} (hN : 6 ≤ N) : 0 < kashaevGaussCoeff N (5 * N / 6) := by
   have hpi := Real.pi_pos
   have hNR : (6 : ℝ) ≤ N := by exact_mod_cast hN
-  have h := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
+  have h := abs_le.mp ((QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N))
   have hπN : π / N ≤ π / 6 := div_le_div_of_nonneg_left hpi.le (by norm_num) hNR
   apply kashaevGaussCoeff_pos (by omega)
   · have := h.1; unfold saddleAngle at this; linarith
@@ -103,7 +104,8 @@ theorem abs_gaussTilt_le {N : ℕ} (hN : 12 ≤ N) :
   have hpi := Real.pi_pos
   have hNR : (12 : ℝ) ≤ N := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
-  have hθ := saddleAngle_sub_le (N := N) (by omega)
+  have hθ := (QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N)
   have hs : |Real.sin (saddleAngle N) - 1 / 2| ≤ π / N := by
     rw [← sin_five_pi_div_six]
     exact (abs_sin_sub_sin_le' _ _).trans hθ
@@ -497,7 +499,8 @@ theorem eventually_abs_kashaev_sub_model :
   filter_upwards [eventually_twelve_winW, eventually_ge_atTop 100] with N hW hN
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hθ := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
+  have hθ := abs_le.mp ((QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N))
   have hπN : π / N ≤ π / 100 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   obtain ⟨_, hθhi⟩ := argmax_angle_mem (N := N) (by omega)
@@ -798,7 +801,7 @@ theorem eventually_abs_kashaev_div_sub_one :
     rw [hYdef]; positivity
   have hX0 : 0 ≤ winX N := by
     unfold winX
-    have := one_sub_exp_neg_pos (x := π ^ 2 / a) (by positivity)
+    have := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 (by positivity : (0:ℝ) < π ^ 2 / a)))
     rw [← ha]; positivity
   have hEGle : E / winG N ≤ winX N + Real.exp (L ^ 2 / a) * (5 * winPhi N) * winS N := by
     rw [hEG]
