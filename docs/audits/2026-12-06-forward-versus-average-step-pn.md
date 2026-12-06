@@ -21,3 +21,18 @@ x ↦ (1+x/2)/(1−x/2) is the Cayley / bilinear transform. Held-library check o
 Scope (a), Conditional. The forward step is a fact about the anchor (already in force), not a derivation; the exponent 2 and the replace-the-average step remain underived. Euler analogues add no independent hit. No Lean class added (nothing wired; the existing `OneSidedVertexNormalised` class carries the Conditional row). ACCURACY.md unchanged.
 
 Recommendation (judgement): keep the forward anchoring as is; do not adopt midpoint anchoring (it breaks the proton pin by +90.7 ppm). If the owner wants the Euler/Cayley picture recorded, it is a remark on the average step being the exact bilinear transform.
+
+## Appendix: trapezoid (midpoint) anchoring run through the mass tables (user chose the trapezoid step, 2026-12-06)
+Probe `tables.py` (exact mpmath; reproduces the forward-column figures of `2026-12-06-shifted-nucleon-mass-consumers.md`). Mass column = Z m_p + N m_n − B, so a re-anchoring shifts it by Z·dp + N·dn; binding B is byte-identical in every scenario (B does not read m_p or m_n).
+Midpoint = M_N held at the scored 939.00176 MeV, pair split ±Δ′/2; trapezoid multiplier F = ((1−o/2)/(1+o/2))², Q′ = Q·F.
+
+| scenario | dm_p / dm_n (ppm) | m_symbolic mean / median err (2542) | m_ruled mean / median | composite β⁻ median / mean, m_ruled (1009) |
+|---|---|---|---|---|
+| scored (forward, F=1) | 0 / 0 | 0.06224 % / 0.05798 % | 0.6078 % / 0.6188 % | 81.99 % / 109.44 % |
+| forward, F=(1+o)⁻² | 0 / −181.1 | 0.05224 % / 0.04754 % | 0.5973 % / 0.6083 % | 84.64 % / 103.43 % |
+| midpoint, F=(1+o)⁻² | +90.7 / −90.6 | 0.06095 % / 0.05653 % | 0.6064 % / 0.6174 % | 84.64 % / 103.43 % |
+| forward, F=trapezoid | 0 / −189.6 | 0.05179 % / 0.04703 % | 0.5968 % / 0.6078 % | 84.80 % / 103.16 % |
+| midpoint, F=trapezoid | +95.0 / −94.8 | 0.06089 % / 0.05646 % | 0.6064 % / 0.6173 % | 84.80 % / 103.16 % |
+
+Reading. (1) Composite β⁻ depends only on the step Δ′, not on the anchoring (Q shifts by dn − dp), so forward and midpoint give identical β rows; the trapezoid multiplier is a hair worse on the free neutron (−1.56 % vs −0.54 % from the needed Q) but the β median moves 0.16 pt differently (84.80 vs 84.64 %). (2) Midpoint anchoring keeps about 10 % of the forward mass gain (m_symbolic 0.0622 → 0.0610 vs 0.0522) because it spends half of dm on the protons, which are +90 ppm off the pin; it improves nothing that forward does not improve more, and breaks the proton pin. (3) The ladder spacing reads M_N: midpoint leaves it at the scored value (no ladder change); forward lowers it by 0.0851 MeV (+0.0005 pt, as audited). (4) Decoy null: unchanged, one correlated family, expected 0.75 hits against 8 of 20 correlated. Negative result: the trapezoid (average) step as an explicit desymmetrization is not preferred over the forward step on any row, and the composite β⁻ median worsens in every one-sided/trapezoid scenario (81.99 → 84.6–84.8 %).
+Checks: `scripts/precision-gates.sh --changed` was started but did not finish in this container (it needed `pip install -e tools/qou-substrate` and then ran over 2 min; known from sibling threads); it did not complete, so it is not green. The probe uses mpmath only (float() only inside print).
