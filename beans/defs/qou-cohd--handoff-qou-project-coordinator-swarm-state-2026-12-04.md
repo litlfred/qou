@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T22:00Z
+updated_at: 2026-12-06T22:23Z
 parent: qou-s028
 ---
 
@@ -1409,6 +1409,9 @@ Find the "missing U(1) action" tying the Bring surface to SU(2); say what is pre
 #### Update 2026-12-06 evening: tanh/arctan chart
 - TanhChartGroupLaw.lean + audit section 16 (PR 12401). Tanh and arctan charts are one law in Z[x]/(x^2-eps). Hyperbolic boundary o=±1 has norm 0 and degenerates; circular chart has no degeneration. Bring-at-boundary identification NOT shown; no Conditional class; nothing wired.
 - Open: quantum arctan not looked up in literature; strangler/KG not run.
+
+#### Update (audit 17-21)
+Audit §17-§21 pushed (PR 12401): spectral neutrality cubic, other reps, colour cubic negative, Cartan/one-sided ideals in M_2, and H_3(q) 2-dim block vs six icosahedral axes (match only at q^2 primitive 10th root; no match at real q0). Gates: non-exact audit green, KG check passes; strangler ratchet re-run on merged head in progress (/tmp/ratchet_head2.txt). All scope (a); nothing Conditional stated, nothing wired.
 <!-- section-files:end -->
 
 ### 8F. Sibling-edited sections (write directly here if you have the mount)
