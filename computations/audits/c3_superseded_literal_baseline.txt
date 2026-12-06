@@ -14,7 +14,10 @@ probes/qbeta_complex_c3_fibre_probe.py
 probes/qbeta_exponentiated_per_block_probe.py
 probes/qbeta_habiro_cyclotomic_probe.py
 probes/qbeta_habiro_element_probe.py
+probes/qbeta_multiblock_ck_lambda_probe.py
 probes/qbeta_wenzl_habiro_ansatz_probe.py
+qbeta/c3_even_canonical_split_contradiction.py
+qbeta/qbeta_bar_odd_qq_coefficient_leg_probe.py
 qbeta/qbeta_c3_complex_habiro_cross_anchor_probe.py
 qbeta/qbeta_c3_cross_anchor_exactness_probe.py
 qbeta/qbeta_c3_derivative_vs_value_precision_probe.py
