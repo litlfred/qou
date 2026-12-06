@@ -51,6 +51,7 @@ satisfies the general request-for-input contract.
 | `options[].cardLine` | the tap-card line | (rendered) |
 | `claims[]` | the statements the decision rests on | (qou only) |
 | `glossary` | "jargon should be kept out" | `glossary` |
+| `selection` (`mode`, `exclusive`, `text`, `backupOrder`) | multi-select; which options exclude which (owner, 2026-12-06) | (qou only; rendered) |
 | `question`, `reversible`, `othersPending` | | same |
 | `branch` | commands from `~/space_cats` | (qou only) |
 
@@ -74,11 +75,27 @@ satisfies the general request-for-input contract.
    `python3 scripts/check-decision-card.py card.json --prose`. This is the copy that
    lasts; an answered card shows only the choice.
 4. **Then post the tap card** from `--card` (question, options with label and
-   consequence, recommended first, reason). Never ask for a typed reply.
+   consequence, recommended first, reason). Never ask for a typed reply. Where the
+   payload says `multiSelect: true`, post it as a multi-select card (the card tool's
+   multi-select mode, or one tap per option if the tool has none), so the owner can
+   tap several options in one go.
 5. **If you are a thread, not the one talking with the owner,** also hand the card to
    the coordinator (`message_coordinator` with the prose and the card JSON) so the
    owner sees it where they are. Your own thread is never the only copy.
-6. **Record the answer.** A ruling becomes a dated row, verbatim, in
+6. **Try the others as backups** (owner, 2026-12-06, verbatim: *"In all of the questions
+   where there were options, the siblings should try the others as backups as well. Next
+   time siblings should use multi-select where possible."*). After the owner answers, do
+   what they picked first. Then try every remaining option that the picks do not exclude
+   (per `selection.exclusive`), in `selection.backupOrder` (default: recommended first,
+   then letter order), unless the owner left one out. Each backup runs as a labelled
+   attempt: in its own PR or its own commit, clearly marked as a backup, never merged in
+   place of the pick. Report each result, positive or negative, with the evidence, in
+   the thread. A backup that fails is a Negative result worth recording, not an error.
+   An irreversible option is never tried as a backup without the owner's answer, and
+   the default on silence still takes one option only; backups apply only after an
+   answer. Nothing is deleted: a backup that is not used stays on its branch or in
+   [`fsh-guts`](fsh-guts-recycle-bin.md).
+7. **Record the answer.** A ruling becomes a dated row, verbatim, in
    [`owner-rulings.md`](../../docs/coordination/owner-rulings.md) in the same turn.
 
 ## The rules, and what the checker enforces
@@ -91,6 +108,7 @@ satisfies the general request-for-input contract.
 | **Default if unanswered is always stated**, as an option letter or as "nothing changes". If the step cannot be undone, silence takes no option and the work waits. | Silence must never block reversible work, and must never trigger irreversible work. | schema (required), checker |
 | **Exactly one Recommended option**, shown first, with a one-line judgement marked as yours ("My judgement: ..."). A combination of steps is written as its own option. | A card tool marks one option; a reader who does not want to decide takes the first. | schema, checker |
 | Each option gives **means, gains, costs, risks, commits to**. Costs are concrete (files, lines, time, compute). | The owner compares rows, not adjectives. | schema |
+| **Multi-select by default; say which options exclude each other.** Options that can be combined make the card multi-select (`selection.mode: multi`); the card lists the groups of options that rule each other out (`selection.exclusive`) and says why in plain words (`selection.text`). Only when every option excludes every other is the card `single`. The recommendation stays one letter (the card tool marks one); a combination is still its own option. | The owner taps; one tap per wanted option is cheaper than a typed "A and C", and the untried alternatives are the backups if the pick fails. | schema (required), checker (mode matches the pairs; letters exist), renderer (`multiSelect`, prose line) |
 | **Every claim is labelled.** Derived (needs an evidence link: Lean declaration or proof), Conditional (needs links to what it is conditional on), Open (not yet proved), Reading (an interpretation), Negative (needs evidence and scope), Measured comparison (a number against experiment). A named choice written into a definition is still Conditional on that choice. | Speculation must never read as derived; measured values never enter a formal proof. | schema, checker (missing links; "is derived" wording under a non-Derived label) |
 | **Numbers that move** are stated: which rows of the accuracy table or dashboard change, or "none". | That is what a referee reads. | schema |
 | **Tap-card limits:** label at most 40 bytes, card line at most 200 bytes, judgement at most 200 bytes, question about twelve words, plain text. | The card tool cuts longer text. | checker |
