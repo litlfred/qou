@@ -13,6 +13,7 @@ import sys
 from itertools import permutations
 import sympy as sp
 import mpmath as mpm
+from qou_substrate.precision import set_compute_dps
 
 q, z = sp.symbols('q z', positive=True)
 h = q - 1/q
@@ -60,9 +61,14 @@ FBOR1 = sp.cancel(FBOR).subs(q, 1); FE1 = sp.cancel(FE).subs(q, 1)
 R_MU = '206.7682827'          # CODATA 2022 m_mu/m_e (input)
 R_P = '1836.152673426'        # CODATA 2022 m_p/m_e (input)
 Q_P = '1.1099785827513808075916690956107688798744991218736'  # proton pin, computations/m-p-substrate-identity-50dps.witness.json q0Value (input)
-TOL = mpm.mpf('0.10')         # preregistered: ~ sigma(m_mu/m_e) / split
-COEFS = [mpm.mpf(1)/12, mpm.mpf(1)/6, mpm.mpf(1)/4, mpm.mpf(1)/3, mpm.mpf(1)/2,
-         mpm.mpf(1), mpm.mpf(2), mpm.mpf(3), mpm.mpf(4), mpm.mpf(6), mpm.mpf(12)]
+# mpf constants are built by these functions, called only after main() has raised the
+# working precision (a module-level mpf literal would be rounded at the import-time default).
+def _tol():
+    return mpm.mpf('0.10')         # preregistered: ~ sigma(m_mu/m_e) / split
+
+def _coefs():
+    return [mpm.mpf(1)/12, mpm.mpf(1)/6, mpm.mpf(1)/4, mpm.mpf(1)/3, mpm.mpf(1)/2,
+            mpm.mpf(1), mpm.mpf(2), mpm.mpf(3), mpm.mpf(4), mpm.mpf(6), mpm.mpf(12)]
 CLAB = ['1/12', '1/6', '1/4', '1/3', '1/2', '1', '2', '3', '4', '6', '12']
 
 def scales(qq):
@@ -88,17 +94,18 @@ def targets():
 def candidates(qq):
     hb, hh, b, u = scales(qq)
     out = []
+    coefs = _coefs()
     bases = {'hbar': hb, 'h': hh, 'u': u}
     for nm, x in bases.items():
         for k in range(1, 9):
-            for cl, c in zip(CLAB, COEFS):
+            for cl, c in zip(CLAB, coefs):
                 out.append((f"{cl}*{nm}^{k}", c*x**k, 'monomial'))
     Fe3 = fE(qq) - 3; Fb = fBor(qq) - mpm.mpf(sp.N(FBOR1, 40))
     st = {'Fe-3': Fe3, 'FBor-FBor(1)': Fb, '[2]-2': qint(2, qq) - 2,
           '[3]-3': qint(3, qq) - 3, '[4]-4': qint(4, qq) - 4}
     for nm, x in st.items():
         for p in (1, 2):
-            for cl, c in zip(CLAB, COEFS):
+            for cl, c in zip(CLAB, coefs):
                 out.append((f"{cl}*({nm})^{p}", c*x**p, 'structural'))
     return out
 
@@ -112,7 +119,9 @@ def hits(val, target):
     return r
 
 def main():
+    set_compute_dps(70)   # entry-point precision; nothing is set at import
     with mpm.workdps(70):
+        TOL = _tol()
         t = targets()
         hb, hh, b, u = scales(t['qm'])
         print("q_mu =", mpm.nstr(t['qm'], 25)); print("q_p  =", mpm.nstr(t['qp'], 20))
