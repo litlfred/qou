@@ -62,11 +62,16 @@ print("T2 gauge-conjugation trace invariance (exact, 5 random gauges):", "PASS" 
 print("T2 tr V^3 exact at q=11/10:", tr(V3))
 
 try:
-    from mpmath import mp, mpf, zeta, pi, log
-    mp.dps = 30
-    q0 = mpf('1.1099785827513808'); h = log(q0)
+    from mpmath import mp, mpf, zeta, pi, log, sqrt as mpsqrt
+    from qou_substrate import set_compute_dps, q_at
+    set_compute_dps()
+    q0 = q_at(); h = log(q0)
     assoc = zeta(3)/(2*pi)**3*h**3
-    c3u3 = mpf('2.0693425771')*mpf('0.00852')**3
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from qbeta_utils import c3_proton_extracted
+    hh = q0 - 1/q0; u = mpsqrt((hh**2+3)/(hh**2+4))*((q0-1)/q0)**2   # u = b*hbar_q^2, b = sqrt((h^2+3)/(h^2+4))
+    c3u3 = abs(c3_proton_extracted())*u**3
     print("T3 display only: zeta(3)h^3/(2pi)^3 =", mp.nstr(assoc, 6), " |c3|u^3 =", mp.nstr(c3u3, 6), " ratio", mp.nstr(assoc/c3u3, 4))
 except ImportError:
     print("T3 skipped (no mpmath)")

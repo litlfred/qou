@@ -26,8 +26,9 @@ K2=mm(K,K); print("tr K^2 =",tr(K2)," -> kappa^2 = -tr(K^2)/4 =",-tr(K2)/4)
 kap2=-tr(K2)/4
 try:
     from mpmath import mp,mpf,zeta,pi,log,sqrt
+    from qou_substrate import set_compute_dps, q_at
     mp.dps=25
-    h=log(mpf('1.1099785827513808')); a=h**2/24; b=zeta(3)*h**3/(2*pi)**3; kap=sqrt(mpf(kap2.numerator)/kap2.denominator)
+    h=log(q_at()); a=h**2/24; b=zeta(3)*h**3/(2*pi)**3; kap=sqrt(mpf(kap2.numerator)/kap2.denominator)
     th_even=a*kap; th_kz=sqrt((a*kap)**2+36*b**2)
     print("theta(even rational, through deg 3) =",mp.nstr(th_even,10))
     print("theta(KZ, through deg 3)            =",mp.nstr(th_kz,10))

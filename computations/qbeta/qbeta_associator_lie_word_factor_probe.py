@@ -53,9 +53,15 @@ print("W3^4 - lam2 W3^2 == 0 :", all(x == 0 for r in chk for x in r))
 print("W3 is symmetric (real eigenvalues +-lambda):", all(W3[i][j] == W3[j][i] for i in range(8) for j in range(8)))
 try:
     from mpmath import mp, mpf, zeta, pi, log, sqrt
-    mp.dps = 25
+    from qou_substrate import set_compute_dps, q_at
+    set_compute_dps()
     lam = sqrt(mpf(lam2.numerator)/lam2.denominator)
-    q0 = mpf('1.1099785827513808'); h = log(q0); u = mpf('0.00852'); c3 = mpf('2.0693425771')
+    q0 = q_at(); h = log(q0); 
+    import sys, pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    from qbeta_utils import c3_proton_extracted
+    hh = q0 - 1/q0; u = sqrt((hh**2+3)/(hh**2+4))*((q0-1)/q0)**2   # u = b*hbar_q^2
+    c3 = abs(c3_proton_extracted())
     zD = q0**3/(q0**2+1)
     need = c3*u**3/(zeta(3)*h**3/(2*pi)**3)
     print("|lambda| =", mp.nstr(lam, 8), "  factor needed (|c3|u^3 / (zeta3 h^3/(2pi)^3)) =", mp.nstr(need, 6))
