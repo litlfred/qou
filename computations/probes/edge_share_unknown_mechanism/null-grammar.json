@@ -1,10 +1,10 @@
 {
- "x0": 1.41487661107,
- "miss": 0.000663048696904811,
- "grammar_size": 109,
- "in_window": 22,
- "p_random_hit": 0.057185,
- "close_values": [
-  1.414213562373
- ]
+  "x0": "1.41487661107",
+  "miss": "0.0006630487",
+  "grammar_size": 109,
+  "in_window": 22,
+  "p_random_hit_exact_union": "0.0570222",
+  "close_values": [
+    "1.41421356237"
+  ]
 }

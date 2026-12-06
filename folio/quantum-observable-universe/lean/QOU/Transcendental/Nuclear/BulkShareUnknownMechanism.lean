@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 
 /-!
-# QOU.Core.BulkShareUnknownMechanism — the bulk edge share as an UNKNOWN-MECHANISM Markov power (hypothesis class only, NO instance)
+# QOU.Transcendental.Nuclear.BulkShareUnknownMechanism — the bulk edge share as an UNKNOWN-MECHANISM Markov power (hypothesis class only, NO instance)
 
 Conjecture carrier for the reading audited in `docs/audits/2026-12-06-edge-share-unknown-mechanism-column.md`:
 the bulk edge share `1/2` of the production complex is the Markov parameter `zD = q³/(q²+1)` raised to the
@@ -20,7 +20,7 @@ supplies no mechanism. What is proved around it, all over `ℝ` because the real
 No `sorry`, no axiom.
 -/
 
-namespace QOU.Core
+namespace QOU.Nuclear
 
 /-- Hypothesis: the bulk share is the Markov parameter to the constant power `√2`. No instance is claimed. -/
 class BulkShareIsMarkovPowerSqrtTwo (zD share : ℝ) : Prop where
@@ -48,4 +48,4 @@ theorem BulkShareIsMarkovPowerSqrtTwo.share_ne_half_at_zD_half {share : ℝ}
   rw [h.share_eq]
   exact ne_of_lt sqrt_two_share_lt_half_at_zD_half
 
-end QOU.Core
+end QOU.Nuclear

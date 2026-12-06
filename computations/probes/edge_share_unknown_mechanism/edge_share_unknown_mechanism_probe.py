@@ -69,7 +69,7 @@ if __name__ == "__main__":
     sp = get_split(); half = mp.mpf(1) / 2
     xq = mp.log(half) / mp.log(zD)
     arms = {"P (1/2 everywhere)": (half, half), "L1": (zD, half), "U_sqrt2": (zD, zD ** mp.sqrt(2)), "U_x(q)": (zD, zD ** xq)}
-    dec = {"1.2": F(1.2), "1.3": F(1.3), "4/3": F(4) / 3, "1.5": F(1.5), "pi/2": mp.pi / 2, "1.6": F(1.6), "phi": (1 + mp.sqrt(5)) / 2, "e/2": mp.e / 2}
+    dec = {"1.2": F("1.2"), "1.3": F("1.3"), "4/3": F(4) / 3, "1.5": F("1.5"), "pi/2": mp.pi / 2, "1.6": F("1.6"), "phi": (1 + mp.sqrt(5)) / 2, "e/2": mp.e / 2}
     for k, y in dec.items(): arms[f"decoy y={k}"] = (zD, zD ** y)
     out = {"zD": mp.nstr(zD, 15), "x_q0": mp.nstr(xq, 12), "sqrt2": mp.nstr(mp.sqrt(2), 12), "zD_pow_sqrt2": mp.nstr(zD ** mp.sqrt(2), 12), "rel_miss_half_pct": mp.nstr(100 * (zD ** mp.sqrt(2) - half) / half, 6), "arms": {}}
     for nm, (s1, s2) in arms.items():
@@ -77,7 +77,7 @@ if __name__ == "__main__":
         print(nm, "share bulk", mp.nstr(s2, 6), "all", out["arms"][nm]["all"], "light", out["arms"][nm]["light A<=20"]["weighted_abs_pct"], "2H", out["arms"][nm]["2H"], "3H", out["arms"][nm]["3H"])
     scan = []
     y = mp.mpf(1)
-    while y <= 2.0001:
+    while y <= mp.mpf("2.0001"):
         r = score(sp, zD, zD ** y); scan.append((y, r["all"]["weighted_abs_pct"], r["all"]["mean_abs_pct"], r["heavy A>=60"]["weighted_abs_pct"]))
         y += mp.mpf("0.01")
     yw = min(scan, key=lambda t: t[1]); ym = min(scan, key=lambda t: t[2]); yh = min(scan, key=lambda t: t[3])
