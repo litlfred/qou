@@ -69,3 +69,32 @@ cubic coefficient cannot be "predicted" by ζ(3) without choosing the Lie-word f
 An observable computed as an open-path/Stokes holonomy or through the n=3 KZ pullback that
 is shown to differ between associators in the torsor. Recommendation (judgement): do not
 pursue further on traces; fold P4 into `qou-undc`. If nothing is done, nothing changes.
+
+## Addendum: exact Lie-word factor and z_D backups
+
+Probe `computations/qbeta/qbeta_associator_lie_word_factor_probe.py` (exact over Q). Convention
+(sign is convention-dependent, size is not): connection (1/(2πi))(A dz/z + B dz/(z−1)), A = h t₁₂,
+B = h t₂₃, t = P − 1/2 on C²⊗C² (eigenvalues 1/2, −3/2, which matches R = exp(h t) and q = e^h).
+Cubic term of Φ_KZ: −ζ(3)/(2πi)³ ·h³· W₃, W₃ = [t₁₂,[t₁₂,t₂₃]] + [[t₁₂,t₂₃],t₂₃].
+
+**Preregistered (before the run):** the factor is the eigenvalue of W₃ on the spin-1/2 sector,
+q-independent; the claim "associator cubic term explains c₃" needs |λ| ≈ 0.2325 (= |c₃|u³ /
+(ζ(3)h³/(2π)³)) and compatible sign. Backups z_D^k (k = 1, 2, 3) and q-dependent forms are reported
+and flagged numerology unless the exact factor supports them.
+
+**Results.** W₃ is symmetric, traceless, and zero on the spin-3/2 sector. On the spin-1/2 sector
+its eigenvalues are exactly ±6 (tr W₃² = 144, λ² = 36). So |λ| = 6, which is **25.8× the needed
+0.2325** (a different t-normalisation, e.g. σ·σ/4, rescales it by 1/8 to 0.75, still 3.2×, and
+that normalisation does not match q = e^h). The cubic coefficient −ζ(3)/(2πi)³ is also purely
+imaginary for real h, so a sign comparison with the real c₃ is not even type-compatible.
+
+| backup | value at proton q₀ | vs needed 0.2325 | status |
+|---|---|---|---|
+| exact \|λ\| | 6 | ×25.8 | fails |
+| z_D | 0.6127 | +163 % | fails |
+| z_D² | 0.3754 | +61 % | fails |
+| z_D³ | 0.2300 | −1.07 % | numerology: u is quoted to 3 digits (≈1.8 % in u³), exponent chosen after the fact, and the exact factor is 6, not z_D³ |
+| 2 z_D, 1/[2]_q², (q²−1)/(q²+1) | 1.225, 0.2473, 0.1040 | far / +6 % / −55 % | q-dependent forms enter at order h⁴+, not as a cubic coefficient; fail |
+
+Conclusion: the exact factor does not support any z_D variant. Also, since W₃ enters traces only
+through gauge conjugation (T2), it does not shift a Markov trace at all. Scope (a); nothing wired.
