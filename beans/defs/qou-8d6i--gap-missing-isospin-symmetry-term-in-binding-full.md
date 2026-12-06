@@ -157,3 +157,6 @@ See section file Milestone 16 and docs/audits/2026-12-06-binding-term-origins.md
 
 ### 3j. Round 4 strategy execution (2026-12-06, Conditional)
 a_kin 8.0224 (sphere r0 = lambda_pi) vs 11.6732 (FCC r0 = 0.829 lambda_pi), exact ratio c^2 = 0.68725 (not 11/16): density choice; Coulomb uses the sphere radius, ladder the FCC one (flag). P1 L_rob: no candidate passes the gate on 120 one-sided chains; Y1 has 17 negative chains. Single factor per term: tet f=1.375 and Coulomb f=0.85 only ones beating within-A shuffled decoy; dB median still 3.8-4.0 MeV. D0-b b0 slope vs A +0.43; D0-c ee/oo means within ~10 % of odd-A profile. Lean ExtensivePairWeight added. See docs/audits/2026-12-06-binding-term-origins.md Round 4.
+
+### 3k (2026-12-06 late): merge blockers for PR 12567
+Lean files restated division-free (strangler clean, no rebaseline); probes fixed for nonexact-compute and mpf json. Remaining precision-gate reds belong to other threads' probes. U(1) thread told no binding row carries a one-sided (1+o)^-2.
