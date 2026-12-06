@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-docstring-sorry-mismatch",
+ "family": "proof-integrity",
+ "commit": "0d69ba2888ad482c45c9f14fb0eef9578ff4effb",
+ "counts": {
+  "pass": 4
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 4
+ }
+}

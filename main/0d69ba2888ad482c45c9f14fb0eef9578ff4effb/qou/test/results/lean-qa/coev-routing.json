@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "coev-routing",
+  "title": "Coev routing (non-constructive content in QOU/Transcendental/ goes through a rate, a resolution or a named [Coev] conjecture)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-27, 2026-11-30, epic qou-dk7p",
+  "command": "python3 scripts/coev-routing-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 9.3,
+  "output_sha256": "fbd3b553a19492c5130a1608481b9658ec5796fba17820be0406ebdc171d33f2",
+  "output_head": "NEW       BraidKnotOctonion/TwistFillingNZ.lean::fillRoot  ['classical-choice']\nNEW       MassTheory/FigureEightVolumeCDT.lean::dirichletLChiMinus3Two  ['limit-existence']\nNEW       MassTheory/FigureEightVolumeCDT.lean::sixTail  ['limit-existence']\nNEW       MathlibExt/Polylog/Clausen.lean::clausenTwo  ['limit-existence']\nNEW       MathlibExt/Polylog/ClausenHorn.lean::zetaR  ['limit-existence']\nGONE      BraidKnotOctonion/CechSplit.lean::N3  (run --shrink: it is routed or removed)\nGONE      BraidKnotOctonion/CechSplit.lean::N4  (run --shrink: it is routed or removed)\nGONE      BraidKnotOctonion/CechSplit.lean::splitFam  (run --shrink: it is routed or removed)\nGONE      BraidKnotOctonion/CechSplit.lean::splitR  (run --shrink: it is routed or removed)\nGONE      HyperrealLimitTransfer.lean::flatBirthday  (run --shrink: it is routed or removed)\nGONE      HyperrealLimitTransfer.lean::hyperrealOfReal  (run --shrink: it is routed or removed)\nunrouted transcendental quantities in QOU/Transcendental/: 85 (baseline 86), new 5, gone 6; [Coev] binders outside a named conjecture: 0",
+  "counts": {
+    "fail": 1
+  }
+}
