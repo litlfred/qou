@@ -1308,6 +1308,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `0.73521 MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
         f"agreement [discrepant]({gl_rel}) |"
     )
+    _nmd = json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["results"]
+    _em = _nmd["P3"]["candidates"]["raw all-pairs insertion (derived, comparison-only in corpus)"]
+    _mn_o = obs["m_n_MeV"]
+    _q_sc = _m(json.loads((REPO_ROOT / "computations/probes/neutron_mass_decomposition/result.json").read_text())["Q_scored"])
+    _mn_em = _m(_mn_o["pred"]) - _q_sc + _m(_em["Q_after"])
+    _mn_em_rel = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
+    _mn_em_pull = (_mn_em - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
+    beta_bench_rows.append(
+        f"| Neutron $m_n$, labelled comparison with EM insertion | $m_p + m_e + Q + \\Delta_{{\\mathrm{{EM}}}}$, raw all-pairs charge insertion "
+        f"$\\Delta_{{\\mathrm{{EM}}}} = {_fmt_fixed(_m(_em['shift_MeV']), 4, signed=True)}\\;\\mathrm{{MeV}}$ (closed form `deltaT_allPairs_raw_eq`) | "
+        f"`{_fmt_fixed(_mn_em, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
+        f"`{_fmt_rel_human(_mn_em_rel)}` | `{_fmt_ppq(_mn_em_rel)}` | `{_fmt_fixed(_mn_em_pull, 1, signed=True)}σ` | "
+        f"{_st('m_n_em_insertion')}: conditional on `C1–C3` and `EMInsertionAddsToQ` (`conj:em-insertion-adds-to-qbeta`, assumption: the raw insertion adds to $Q$; the scored path adds none because the connected part vanishes on $V^3$); "
+        f"$Q$ moves `0.948344` to `{_fmt_fixed(_m(_em['Q_after']), 6)} MeV`, still `+{_fmt_fixed(_m(_em['vs_target_pct']), 1)}%` on $Q$, closing `{_fmt_fixed(_m(_em['fraction_of_needed']) * 100, 0)}%` of the offset; "
+        f"never Derived, the scored $m_n$ row is unchanged; decomposition in [the audit](docs/audits/2026-12-06-neutron-mass-offset-decomposition.md); agreement [discrepant]({gl_rel}) |"
+    )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "
