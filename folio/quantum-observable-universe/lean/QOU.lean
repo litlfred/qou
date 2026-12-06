@@ -397,6 +397,8 @@ import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
+import QOU.Transcendental.MassTheory.KashaevCarrierFacts
+import QOU.Transcendental.MassTheory.KashaevCarrierBridge
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio
