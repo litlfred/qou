@@ -71,4 +71,31 @@ theorem markov_param_handed [NoZeroDivisors R] (q qi o z : R) (hq : q ≠ 0) (hq
     linear_combination 2 * h1 - q * h2
   exact mul_right_cancel₀ hs h3
 
+
+/-- Gibbs reading: the quantum-trace probability `p` of the up state (`p·(q+qi) = q`)
+satisfies `2p = 1+o`. -/
+theorem gibbs_up_prob [NoZeroDivisors R] (q qi o p : R)
+    (ho : o * (q + qi) = q - qi) (hp : p * (q + qi) = q) (hs : q + qi ≠ 0) :
+    2 * p = 1 + o := by
+  have h2 : (1 + o) * (q + qi) = 2 * q := one_add_oddPart_mul q qi o ho
+  apply mul_right_cancel₀ hs
+  linear_combination 2 * hp - h2
+
+/-- The per-vertex factor "symmetric average over right weight", `f·(2q) = q+qi`,
+is the inverse of `1+o`, i.e. uniform weight over Gibbs weight of the up state. -/
+theorem avg_over_right_mul [NoZeroDivisors R] (q qi o f : R)
+    (ho : o * (q + qi) = q - qi) (hf : f * (2 * q) = q + qi) (hs : q + qi ≠ 0) :
+    f * (1 + o) = 1 := by
+  have h2 : (1 + o) * (q + qi) = 2 * q := one_add_oddPart_mul q qi o ho
+  apply mul_right_cancel₀ hs
+  linear_combination (f) * h2 + hf
+
+/-- Two independent vertices: the product factor is `(f·(1+o))²`-trivial, i.e. `f²(1+o)² = 1`. -/
+theorem avg_over_right_sq [NoZeroDivisors R] (q qi o f : R)
+    (ho : o * (q + qi) = q - qi) (hf : f * (2 * q) = q + qi) (hs : q + qi ≠ 0) :
+    f ^ 2 * (1 + o) ^ 2 = 1 := by
+  have h := avg_over_right_mul q qi o f ho hf hs
+  calc f ^ 2 * (1 + o) ^ 2 = (f * (1 + o)) ^ 2 := by ring
+    _ = 1 := by rw [h]; ring
+
 end QOU.Nuclear.OneSidedVertexNormalisation
