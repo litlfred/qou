@@ -48,3 +48,21 @@ So the quartet-quartet singlet junction is **negative**, -0.131 b_pair: not the 
 Interpretation, flagged as reading: a negative junction means the singlet-projected word increases the energy functional of two quartets placed in contact, i.e. an anti-binding (repulsive) inter-quartet contact, qualitatively the Hafstad-Teller direction (alpha-alpha contact is weak) but with the wrong sign for AME's positive contact energy. Not claimed.
 
 Leads 1 and 2 (handedness split of the singlet junction; derive the cancellation fraction) need the transfer engine to accept a sign-parameterised junction word; not run.
+
+## Part 4: handedness split of the singlet junction (leads 1, 2; `PREREGISTRATION-singlet-handedness.md`, committed first)
+Sign-parameterised copy of the exact transfer engine (`transfer_engine_signed.py`, source-patched so the original is untouched), j=0 singlet sector, Arb-exact, proton q0, no AME. Validated before use: V1 the MIXED variant reproduces the committed series `J0(m,m)/b` for m=1..6 digit for digit; V2 all four variants agree with the dense singlet evaluator at 6 and 12 strands to 15 digits (assert in the probe). Probe `singlet_handedness_probe.py`, witness `singlet-handedness.witness.json`.
+
+J0(m,m)/b_pair by junction-letter handedness:
+
+| m (strands 3m each side) | MIXED (+,-) corpus | PRES (+,+) | REV (-,-) | MIXED2 (-,+) |
+|---|---|---|---|---|
+| 1 | -0.364 | +23.44 | +13.84 | -0.187 |
+| 2 | +0.548 | +41.75 | +42.59 | +0.611 |
+| 3 | +0.213 | +3.54 | +30.58 | +0.278 |
+| 4 (quartets, 24 strands) | -0.131 | -13.06 | +16.76 | -0.098 |
+| 5 | -0.182 | -25.67 | -1.27 | -0.156 |
+| 6 | -0.461 | -43.53 | -20.49 | -0.461 |
+
+Predictions: P1 held (same-handed junctions are 10 to 100 times the mixed ones in magnitude). P2 held only for REV (+16.8 at m = 4). P3 held: no variant is in [0.25, 0.45] at m = 4. P4 held: rho_m = MIXED/PRES = -0.0155, 0.0131, 0.0602, 0.0100, 0.0071, 0.0106 and MIXED/REV = -0.0263, 0.0129, 0.0070, -0.0078, 0.1433, 0.0225, so the cancellation fraction changes sign and varies by more than a factor of ten: it is not a constant and not a weight.
+
+Verdict: negative, scope (a). The singlet junction is dominated by the same-handed letters, each oscillating in sign with block size, and the corpus mixed word is the small difference between them. The preserving and reversing singlet junctions are not a candidate contact weight (tens of b_pair, sign-oscillating), and the small mixed value that production uses has no stable positive value at quartet size either. Whatever sets an inter-alpha contact in the AME data, it is not the singlet trace of a junction word of this family. Nothing wired; no Lean class.
