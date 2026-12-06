@@ -199,3 +199,13 @@ Coordinator context: the "missing 12" is the -12 m_e term, which the corpus list
 - P3: the t-singlet in the neutral sector is unique (dimension 1). At t = 1 it is (-1,1,1,-1,-1,1), the sign representation: all 6 relabellings map it to +/- itself. At t = 3/2 and t = 2 only the identity does: the t-singlet is not an S3-eigenvector, e.g. (-27/8, 9/4, 9/4, -3/2, -3/2, 1) at t = 3/2.
 
 **Reading.** The RGB picture survives as an invariant (neutral weight, exact) and as a symmetry only classically (t = 1). With the corpus colour parameter t = q^(1/3) (so q = t^3), t is near 1 but not 1 (numerical illustration only, not used in any proof: t - 1/t is about 0.07 at q = 1.10998), so the S3 breaking is small but nonzero. This answers the extension question for the **colour** sector only: it reaches it as a grading, not as a symmetry. The "N30 coincidence of the two mixed pair channels" needs the weak R-matrix and the corpus pair-channel definition, which this probe does not contain, so it remains untested. Nothing wired.
+
+## 14. Weak sector, combined (triality, T3) grading and the mixed pair channels (preregistered)
+
+Probe `computations/probes/rgb_weak_pair_channels_probe.py`; predictions P1-P3 in its docstring, written before the run. Construction (mine, not the corpus definition of "pair channel"): quark strand = C^3 (colour, U_t(sl3)) x C^2 (weak, U_s(sl2)); two-strand generator on the 36-dim space = R_colour (x) R_weak. Exact Fractions.
+
+- **P1 confirmed:** the combined generator conserves (colour weight, T3) exactly, at t = s = 3/2 and at t = 3/2, s = 2. So the combined RGB (triality) x T3 grading is exact in the weak sector as well.
+- **P2 confirmed (s != t):** eigenvalues ts, -t/s, -s/t, 1/(ts) with multiplicities 18, 6, 9, 3 (colour sym 6 / anti 3 times weak sym 3 / anti 1); total 36.
+- **P3 confirmed:** the two *mixed* channels (colour sym x weak anti: -t/s; colour anti x weak sym: -s/t) have equal eigenvalue iff s = t. That is the N30 coincidence, and it is an exact identity of this construction. But their multiplicities are **6 and 9**, never equal, so no symmetry exchanges them. At s = t they merge into a single 15-dimensional eigenspace (observed nullity 15 = 6 + 9), i.e. the coincidence is a **degeneracy of eigenvalues**, not a symmetry between the channels.
+
+**Reading.** If "weak also uses t^3" means s = t, the mixed channels become eigenvalue-degenerate, which is the corpus remark; the RGB picture does not turn that degeneracy into an S3 (or colour-weak) symmetry, since the channel dimensions 6 and 9 differ. The grading extends to the weak sector; the symmetry does not. The match of this construction to the corpus N30 definition is not verified. Nothing wired.
