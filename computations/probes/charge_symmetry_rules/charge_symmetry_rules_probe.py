@@ -1,4 +1,5 @@
 """Charge-symmetric placement rules R0/R1/R2 (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import sys, json, os
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,4 +74,4 @@ res["P2_within_1pt"] = bool(abs(mean(1) - mean(0)) < mp.mpf("0.01") and abs(mean
 res["coulomb_column"] = MODE
 res["scope"] = "diagnostic scope (a); nothing wired"
 print(json.dumps(res, indent=1))
-json.dump(res, open(os.path.join(HERE, ("charge-symmetry-rules.witness.json" if MODE=="lattice" else "charge-symmetry-rules-corpus-coulomb.witness.json")), "w"), indent=1)
+json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, ("charge-symmetry-rules.witness.json" if MODE=="lattice" else "charge-symmetry-rules-corpus-coulomb.witness.json")), "w"), indent=1)

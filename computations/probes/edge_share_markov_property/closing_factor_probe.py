@@ -1,4 +1,5 @@
 """Closing-triangle factor: tau(e)=1/[2] vs z_D (see PREREGISTRATION_CLOSING.md). mpmath + sympy exact identity, scope (a), nothing wired."""
+from qou_substrate.witness import q0_stamped
 import os, sys, json, sympy as sp, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -38,4 +39,4 @@ for nm, w in (("W0", zD), ("W1", w1)):
     for cn, f in CL.items(): out[f"{nm}|{cn}"] = stat(w, f)
     print(nm, {k: v for k, v in out.items() if k.startswith(nm)}, flush=True)
 print({k: out[k] for k in ("q0", "w1_tau_e", "ratio_w1_over_zD", "q^-2", "bulk_share_W0", "bulk_share_W1")})
-json.dump(out, open(os.path.join(H, "closing-factor.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "closing-factor.witness.json"), "w"), indent=1)

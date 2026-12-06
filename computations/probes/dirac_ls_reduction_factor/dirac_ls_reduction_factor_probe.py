@@ -34,4 +34,4 @@ for k in ("T1_tanh_half_lambda", "T2_max_split_over_mean_spacing", "T2_min_nonze
         out[k + "_in_window"] = bool(mp.mpf("0.05") <= v <= mp.mpf("0.08"))
         out[k + "_equals_premise"] = bool(abs(v - prem) < mp.mpf(10)**-20)
 print(json.dumps(out, indent=1))
-(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(out, indent=1))
+(HERE / "dirac-ls-reduction-factor.witness.json").write_text(json.dumps(__import__('qou_substrate.witness',fromlist=['q0_stamped']).q0_stamped(out, 'proton'), indent=1))

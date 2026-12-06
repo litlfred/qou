@@ -1,3 +1,5 @@
+import QOU.Core.KashaevSaddleFloor
+import QOU.Core.KashaevWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 
@@ -35,29 +37,12 @@ open Real Filter Topology
 
 /-! ## The saddle angle -/
 
-theorem saddleAngle_sub_le {N : ℕ} (hN : 0 < N) :
-    |saddleAngle N - 5 * π / 6| ≤ π / N := by
-  have hpi := Real.pi_pos
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  have h1 : 6 * (5 * N / 6) ≤ 5 * N := Nat.mul_div_le (5 * N) 6
-  have h2 : 5 * N < 6 * (5 * N / 6) + 6 := by omega
-  have h1R : 6 * ((5 * N / 6 : ℕ) : ℝ) ≤ 5 * N := by exact_mod_cast h1
-  have h2R : 5 * (N : ℝ) < 6 * ((5 * N / 6 : ℕ) : ℝ) + 6 := by exact_mod_cast h2
-  unfold saddleAngle
-  rw [abs_le]
-  constructor
-  · rw [show -(π / N) = (-1 : ℝ) * π / N by ring, le_sub_iff_add_le, div_add' _ _ _ hNR.ne',
-      div_le_div_iff_of_pos_right hNR]
-    nlinarith
-  · rw [sub_le_iff_le_add, div_add' _ _ _ hNR.ne', div_le_div_iff_of_pos_right hNR]
-    nlinarith
-
 theorem tendsto_saddleAngle : Tendsto saddleAngle atTop (𝓝 (5 * π / 6)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero' (Eventually.of_forall fun N => norm_nonneg _) ?_
     ((tendsto_const_div_atTop_nhds_zero_nat π))
   filter_upwards [eventually_gt_atTop 0] with N hN
-  exact saddleAngle_sub_le hN
+  exact QOU.Core.saddleFloor_mul_sub_le hN Real.pi_pos.le
 
 /-- `N·a_N → π√3`, `a_N` the Gaussian coefficient at the saddle. -/
 theorem tendsto_N_mul_gaussCoeff :
@@ -80,7 +65,8 @@ theorem tendsto_N_mul_gaussCoeff :
 theorem gaussCoeff_pos {N : ℕ} (hN : 6 ≤ N) : 0 < kashaevGaussCoeff N (5 * N / 6) := by
   have hpi := Real.pi_pos
   have hNR : (6 : ℝ) ≤ N := by exact_mod_cast hN
-  have h := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
+  have h := abs_le.mp ((QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N))
   have hπN : π / N ≤ π / 6 := div_le_div_of_nonneg_left hpi.le (by norm_num) hNR
   apply kashaevGaussCoeff_pos (by omega)
   · have := h.1; unfold saddleAngle at this; linarith
@@ -119,7 +105,8 @@ theorem abs_gaussTilt_le {N : ℕ} (hN : 12 ≤ N) :
   have hpi := Real.pi_pos
   have hNR : (12 : ℝ) ≤ N := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
-  have hθ := saddleAngle_sub_le (N := N) (by omega)
+  have hθ := (QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N)
   have hs : |Real.sin (saddleAngle N) - 1 / 2| ≤ π / N := by
     rw [← sin_five_pi_div_six]
     exact (abs_sin_sub_sin_le' _ _).trans hθ
@@ -212,26 +199,15 @@ theorem tendsto_cos_saddleAngle :
   have := (Real.continuous_cos.tendsto _).comp tendsto_saddleAngle
   rwa [cos_five_pi_div_six] at this
 
-theorem tendsto_inv_natCast_sq :
-    Tendsto (fun N : ℕ => 1 / (N : ℝ) ^ 2) atTop (𝓝 0) := by
-  have h := (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)).mul
-    (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
-  rw [mul_zero] at h
-  exact h.congr fun N => by ring
-
-theorem tendsto_argmax_atTop : Tendsto (fun N : ℕ => 5 * N / 6) atTop atTop :=
-  (Nat.tendsto_div_const_atTop (by norm_num)).comp
-    (tendsto_id.const_mul_atTop' (by norm_num : 0 < 5))
-
 /-- `e_N → 0`. -/
 theorem tendsto_bandPeakErr : Tendsto bandPeakErr atTop (𝓝 0) := by
   have hpi := Real.pi_pos
   have hk : Tendsto (fun N : ℕ => 1 / (144 * ((5 * N / 6 : ℕ) : ℝ) ^ 2)) atTop (𝓝 0) := by
-    have h := (tendsto_inv_natCast_sq.comp tendsto_argmax_atTop).const_mul (1 / 144)
+    have h := ((tendsto_const_div_pow (1 : ℝ) 2 (by norm_num)).comp QOU.Core.tendsto_fiveSixths_atTop).const_mul (1 / 144)
     rw [mul_zero] at h
     exact h.congr fun N => by simp [Function.comp]; ring
   have hN1 := tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)
-  have hN2 := tendsto_inv_natCast_sq
+  have hN2 := (tendsto_const_div_pow (1 : ℝ) 2 (by norm_num))
   have hs := tendsto_sin_saddleAngle
   have hs2 : Tendsto (fun N : ℕ => 1 / (12 * Real.sin (saddleAngle N) ^ 2)) atTop
       (𝓝 (1 / (12 * (1 / 2) ^ 2))) :=
@@ -305,68 +281,52 @@ theorem tendsto_peak_ratio :
 
 /-! ## The window `W = ⌊N^{5/8}⌋` -/
 
-/-- The window half-width `W_N = ⌊N^{5/8}⌋`. -/
-noncomputable def winW (N : ℕ) : ℕ := ⌊(N : ℝ) ^ ((5 : ℝ) / 8)⌋₊
+/-- The window half-width `W_N = ⌊N^{5/8}⌋`, defined exactly over `ℕ`
+(`QOU.Core.kashaevWindow`: the largest `W` with `W⁸ ≤ N⁵`). -/
+def winW (N : ℕ) : ℕ := QOU.Core.kashaevWindow N
 
-theorem winW_le (N : ℕ) : (winW N : ℝ) ≤ (N : ℝ) ^ ((5 : ℝ) / 8) :=
-  Nat.floor_le (by positivity)
+/-- If `f ≥ 0`, `f⁸ ≤ g` eventually and `g → 0`, then `f → 0`. -/
+theorem tendsto_zero_of_pow_eight_le {f g : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n)
+    (hfg : ∀ᶠ n in atTop, f n ^ 8 ≤ g n) (hg : Tendsto g atTop (𝓝 0)) :
+    Tendsto f atTop (𝓝 0) := by
+  have h0 : Tendsto (fun n => g n ^ ((1 : ℝ) / 8)) atTop (𝓝 0) := by
+    have := hg.rpow_const (p := (1 : ℝ) / 8) (Or.inr (by norm_num))
+    simpa [Real.zero_rpow] using this
+  refine squeeze_zero' (Eventually.of_forall hf) ?_ h0
+  filter_upwards [hfg] with n h
+  calc f n = (f n ^ 8) ^ ((1 : ℝ) / 8) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul (hf n)]; norm_num
+    _ ≤ _ := Real.rpow_le_rpow (by positivity) h (by norm_num)
 
-theorem lt_winW_add_one (N : ℕ) : (N : ℝ) ^ ((5 : ℝ) / 8) < winW N + 1 :=
-  Nat.lt_floor_add_one _
-
-/-- `N^{5/8} = N · N^{−3/8}`. -/
-theorem rpow_five_eighths_eq {N : ℕ} (hN : 0 < N) :
-    (N : ℝ) ^ ((5 : ℝ) / 8) = (N : ℝ) * (N : ℝ) ^ (-(3 : ℝ) / 8) := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [← Real.rpow_one_add' hNR.le (by norm_num)]
-  norm_num
-
-theorem tendsto_rpow_neg_three_eighths :
-    Tendsto (fun N : ℕ => (N : ℝ) ^ (-(3 : ℝ) / 8)) atTop (𝓝 0) := by
-  have := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 3 / 8)).comp
-    tendsto_natCast_atTop_atTop
-  exact this.congr fun N => by simp [Function.comp]; ring_nf
+theorem tendsto_winW_div : Tendsto (fun N : ℕ => (winW N : ℝ) / N) atTop (𝓝 0) := by
+  refine tendsto_zero_of_pow_eight_le (fun N => by positivity) ?_
+    (tendsto_const_div_pow (1 : ℝ) 3 (by norm_num))
+  filter_upwards [eventually_gt_atTop 0] with N hN
+  exact QOU.Core.kashaevWindow_div_pow_le hN
 
 /-- Eventually `12·(W + 1) ≤ N`. -/
 theorem eventually_twelve_winW : ∀ᶠ N : ℕ in atTop, 12 * (winW N + 1) ≤ N := by
-  have h := tendsto_rpow_neg_three_eighths.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 24))
+  have h := tendsto_winW_div.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 24))
   filter_upwards [h, eventually_ge_atTop 24] with N h1 hN
   have hNR : (24 : ℝ) ≤ N := by exact_mod_cast hN
-  have hW := winW_le N
-  rw [rpow_five_eighths_eq (by omega)] at hW
-  have : (winW N : ℝ) ≤ N / 24 := by nlinarith
+  have hN0 : (0 : ℝ) < N := by linarith
+  have : (winW N : ℝ) ≤ N / 24 := by
+    rw [div_lt_iff₀ hN0] at h1; linarith
   have h12 : ((12 * (winW N + 1) : ℕ) : ℝ) ≤ N := by push_cast; linarith
   exact_mod_cast h12
 
-theorem winW_div_le {N : ℕ} (hN : 0 < N) : (winW N : ℝ) / N ≤ (N : ℝ) ^ (-(3 : ℝ) / 8) := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [div_le_iff₀ hNR, mul_comm, ← rpow_five_eighths_eq hN]; exact winW_le N
-
-theorem tendsto_winW_div : Tendsto (fun N : ℕ => (winW N : ℝ) / N) atTop (𝓝 0) := by
-  refine squeeze_zero' (Eventually.of_forall fun N => by positivity) ?_
-    tendsto_rpow_neg_three_eighths
-  filter_upwards [eventually_gt_atTop 0] with N hN; exact winW_div_le hN
-
 theorem tendsto_winW_cube_div : Tendsto (fun N : ℕ => (winW N : ℝ) ^ 3 / (N : ℝ) ^ 2) atTop (𝓝 0) := by
-  have h3 := tendsto_rpow_neg_three_eighths.pow 3
-  have h := h3.mul_const (1 : ℝ)
-  -- W³/N² = (W/N)³·N ≤ N^{−9/8}·N = N^{−1/8}
-  have h8 : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(1 : ℝ) / 8)) atTop (𝓝 0) := by
-    have := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 8)).comp
-      tendsto_natCast_atTop_atTop
-    exact this.congr fun N => by simp [Function.comp]; ring_nf
-  refine squeeze_zero' (Eventually.of_forall fun N => by positivity) ?_ h8
+  refine tendsto_zero_of_pow_eight_le (fun N => by positivity) ?_
+    (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
   filter_upwards [eventually_gt_atTop 0] with N hN
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  have hW := winW_le N
-  have hW3 : (winW N : ℝ) ^ 3 ≤ ((N : ℝ) ^ ((5 : ℝ) / 8)) ^ 3 :=
-    pow_le_pow_left₀ (by positivity) hW 3
-  rw [div_le_iff₀ (by positivity)]
-  calc (winW N : ℝ) ^ 3 ≤ ((N : ℝ) ^ ((5 : ℝ) / 8)) ^ 3 := hW3
-    _ = (N : ℝ) ^ (-(1 : ℝ) / 8) * (N : ℝ) ^ 2 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul hNR.le, ← Real.rpow_natCast (N : ℝ) 2,
-        ← Real.rpow_add hNR]
-      norm_num
+  have h8 : ((winW N : ℕ) : ℝ) ^ 8 ≤ (N : ℝ) ^ 5 := by
+    exact_mod_cast QOU.Core.kashaevWindow_pow_le N
+  have h24 : ((winW N : ℝ) ^ 8) ^ 3 ≤ ((N : ℝ) ^ 5) ^ 3 := pow_le_pow_left₀ (by positivity) h8 3
+  have e : ((winW N : ℝ) ^ 3 / (N : ℝ) ^ 2) ^ 8 = ((winW N : ℝ) ^ 8) ^ 3 / (N : ℝ) ^ 16 := by
+    rw [div_pow]; ring
+  rw [e, div_le_div_iff₀ (by positivity) hNR]
+  nlinarith [pow_pos hNR 16, pow_pos hNR 15]
 
 /-- `W(W+1)/N ≥ N^{1/4}/2` eventually. -/
 theorem eventually_winW_sq_ge :
@@ -376,7 +336,14 @@ theorem eventually_winW_sq_ge :
   filter_upwards [hbig.eventually_ge_atTop 2, eventually_gt_atTop 0] with N h2 hN
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   set r := (N : ℝ) ^ ((5 : ℝ) / 8) with hr
-  have hW1 := lt_winW_add_one N
+  have hr8 : r ^ 8 = (N : ℝ) ^ 5 := by
+    rw [hr, ← Real.rpow_natCast, ← Real.rpow_mul hNR.le, ← Real.rpow_natCast (N : ℝ) 5]; norm_num
+  have hW1 : r < winW N + 1 := by
+    by_contra hcon; push_neg at hcon
+    have h1 : ((winW N : ℝ) + 1) ^ 8 ≤ r ^ 8 := pow_le_pow_left₀ (by positivity) hcon 8
+    have h2 : ((winW N + 1 : ℕ) : ℝ) ^ 8 > (N : ℝ) ^ 5 := by
+      exact_mod_cast QOU.Core.lt_kashaevWindow_succ_pow N
+    push_cast at h2; linarith
   have hW0 : r / 2 ≤ (winW N : ℝ) := by linarith
   have hsq : r * r = (N : ℝ) ^ ((1 : ℝ) / 4) * N := by
     rw [hr, ← Real.rpow_add hNR, ← Real.rpow_add_one hNR.ne']; norm_num
@@ -444,7 +411,7 @@ noncomputable def winB (N : ℕ) : ℝ :=
     + 4 * π * (winW N : ℝ) / N + 16 * π ^ 2 * (winW N : ℝ) / (6 * (N : ℝ) ^ 2)
 
 theorem tendsto_winB : Tendsto winB atTop (𝓝 0) := by
-  have hN2 := tendsto_inv_natCast_sq
+  have hN2 := (tendsto_const_div_pow (1 : ℝ) 2 (by norm_num))
   have hW1 := tendsto_winW_div
   have hW3 := tendsto_winW_cube_div
   have hN1 := tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)
@@ -524,7 +491,8 @@ theorem eventually_abs_kashaev_sub_model :
   filter_upwards [eventually_twelve_winW, eventually_ge_atTop 100] with N hW hN
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hθ := abs_le.mp (saddleAngle_sub_le (N := N) (by omega))
+  have hθ := abs_le.mp ((QOU.Core.saddleFloor_mul_sub_le (R := ℝ) (N := N) (by omega) Real.pi_pos.le :
+    |saddleAngle N - 5 * π / 6| ≤ π / N))
   have hπN : π / N ≤ π / 100 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   obtain ⟨_, hθhi⟩ := argmax_angle_mem (N := N) (by omega)
@@ -592,15 +560,11 @@ theorem eventually_gaussCoeff_bounds :
     with N h1 h2
   exact ⟨h1, h2⟩
 
-theorem one_sub_exp_neg_pos {x : ℝ} (hx : 0 < x) : 0 < 1 - Real.exp (-x) := by
-  have := Real.exp_lt_exp.mpr (show -x < 0 by linarith)
-  rw [Real.exp_zero] at this; linarith
-
 /-- `1 + 2e^{−x}/(1 − e^{−x}) ≤ 3 + 2/x` for `x > 0`. -/
 theorem one_add_geom_le {x : ℝ} (hx : 0 < x) :
     1 + 2 * Real.exp (-x) / (1 - Real.exp (-x)) ≤ 3 + 2 / x := by
   have he := Real.add_one_le_exp x
-  have hden := one_sub_exp_neg_pos hx
+  have hden := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 hx))
   have hm : Real.exp (-x) * Real.exp x = 1 := by rw [← Real.exp_add]; simp
   have hpos := Real.exp_pos (-x)
   have key : 2 * Real.exp (-x) / (1 - Real.exp (-x)) ≤ 2 / x := by
@@ -641,7 +605,7 @@ theorem eventually_gaussY_le :
         mul_le_mul (Real.exp_le_exp.mpr hexp) (hg.trans hg2)
           (by have := Real.exp_pos (-a / 4)
               have hd : 0 < 1 - Real.exp (-a / 4) := by
-                have := one_sub_exp_neg_pos (x := a / 4) (by positivity)
+                have := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 (by positivity : (0:ℝ) < a / 4)))
                 rwa [show -(a / 4) = -a / 4 by ring] at this
               positivity) (Real.exp_pos _).le
     _ = 5 * ((N : ℝ) * Real.exp (-((N : ℝ) ^ ((1 : ℝ) / 4) / 2))) := by ring
@@ -824,12 +788,12 @@ theorem eventually_abs_kashaev_div_sub_one :
       * (1 + 2 * Real.exp (-a / 4) / (1 - Real.exp (-a / 4))) with hYdef
   have hY0 : 0 ≤ Y := by
     have hd : 0 < 1 - Real.exp (-a / 4) := by
-      have := one_sub_exp_neg_pos (x := a / 4) (by positivity)
+      have := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 (by positivity : (0:ℝ) < a / 4)))
       rwa [show -(a / 4) = -a / 4 by ring] at this
     rw [hYdef]; positivity
   have hX0 : 0 ≤ winX N := by
     unfold winX
-    have := one_sub_exp_neg_pos (x := π ^ 2 / a) (by positivity)
+    have := sub_pos.2 (Real.exp_lt_one_iff.2 (neg_lt_zero.2 (by positivity : (0:ℝ) < π ^ 2 / a)))
     rw [← ha]; positivity
   have hEGle : E / winG N ≤ winX N + Real.exp (L ^ 2 / a) * (5 * winPhi N) * winS N := by
     rw [hEG]

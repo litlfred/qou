@@ -26,5 +26,6 @@ for arm in ("T", "C"):
         out[f"{arm}|{cn}"] = {"n": n, "mean_abs_pct": mp.nstr(100 * mp.fsum(abs(x) for x in ep) / n, 4),
             "weighted_abs_pct": mp.nstr(100 * mp.fsum(abs(x) for x in e) / mp.fsum(bs), 4),
             "median_signed_pct": mp.nstr(100 * sorted(ep)[n // 2], 4)}
-json.dump(out, open(os.path.join(H, "cycle-rank.witness.json"), "w"), indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cycle-rank.witness.json"), "w"), indent=1)
 for k, v in out.items(): print(k, v)

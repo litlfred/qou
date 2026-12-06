@@ -1,5 +1,6 @@
 import QOU.Core.TwistFillingQr
 import QOU.Core.ImaginaryUnitZpow
+import QOU.Core.TwistFillingNZAlgebra
 import QOU.Transcendental.BraidKnotOctonion.KummerRadial
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
@@ -39,12 +40,6 @@ namespace QOU.Transcendental.TwistFillingNZ
 open Complex QOU.Archimedean BlochWignerLobachevsky _root_.ClausenFunctionMathlibFiller QOU.Transcendental.TwistFillingVolume
 
 /-! ## The chain rule for `D` along a curve in the upper half plane -/
-
-theorem one_sub_mem_slitPlane {z : ℂ} (hz : 0 < z.im) : 1 - z ∈ slitPlane := by
-  rw [mem_slitPlane_iff]; right; simp; linarith
-
-theorem mem_slitPlane_of_im_pos {z : ℂ} (hz : 0 < z.im) : z ∈ slitPlane := by
-  rw [mem_slitPlane_iff]; right; exact ne_of_gt hz
 
 /-- `d/dt D(γ t) = log|γ| · Im(γ′/(γ − 1)) − log|1 − γ| · Im(γ′/γ)` for `Im γ > 0`. -/
 theorem hasDerivAt_D_comp {γ : ℝ → ℂ} {γ' : ℂ} {t : ℝ} (hγ : HasDerivAt γ γ' t)
@@ -220,11 +215,6 @@ theorem ell_zero : ell 0 = I * (Real.pi / 2 : ℝ) := by
 theorem im_abs_lt_of_norm_le {y : ℂ} (hy : ‖y‖ ≤ 1 / 4) : |y.im| < Real.pi / 2 := by
   have := Complex.abs_im_le_norm y
   linarith [Real.two_le_pi]
-
-theorem norm_ofReal_mul_le {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (y : ℂ) :
-    ‖(t : ℂ) * y‖ ≤ ‖y‖ := by
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ht.1]
-  nlinarith [norm_nonneg y, ht.2]
 
 /-- `ℓ(y) = iπ/2 + iy + O(|y|³)`: `|ℓ(y) − iπ/2 − iy| ≤ 4|y|³` for `|y| ≤ 1/4`. -/
 theorem norm_ell_sub_le {y : ℂ} (hy : ‖y‖ ≤ 1 / 4) :
@@ -449,13 +439,6 @@ theorem phi_lipschitz {x y : ℂ} (hx : ‖x‖ ≤ 1 / 4) (hy : ‖y‖ ≤ 1 /
 /-- The filling map `T(x) = (2πi − φ(x))/(k + i)`; its fixed points solve
 `k x + ℓ(x) − iπ/2 = 2πi`, i.e. the `(1, n)` filling with `k = 4n + 1`. -/
 noncomputable def fillT (k : ℤ) (x : ℂ) : ℂ := (2 * Real.pi * I - phi x) / ((k : ℂ) + I)
-
-theorem normSq_k_add_I (k : ℤ) : ‖(k : ℂ) + I‖ ^ 2 = (k : ℝ) ^ 2 + 1 := by
-  rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; simp; ring
-
-theorem norm_k_add_I_ge {k : ℤ} (hk : (800 : ℝ) ≤ (k : ℝ) ^ 2 + 1) : 28 ≤ ‖(k : ℂ) + I‖ := by
-  have h := normSq_k_add_I k
-  nlinarith [norm_nonneg ((k : ℂ) + I)]
 
 theorem norm_two_pi_I_sub_le {x : ℂ} (hx : ‖x‖ ≤ 1 / 4) :
     ‖2 * Real.pi * I - phi x‖ ≤ 7 := by

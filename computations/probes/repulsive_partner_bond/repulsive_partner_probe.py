@@ -6,6 +6,7 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE.parent / "surface_width_from_strands"))
 import surface_width_probe as SW  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 mp = SW.mp
 P = SW.P
 n = lambda x, k=7: mp.nstr(x, k)  # noqa: E731
@@ -56,7 +57,7 @@ def main():
         print(k, v)
     print("needed c:", out["needed_c"], " hits:", out["hits_k'=3"], out["hits_k'=4"], " N=", N)
     print(json.dumps(out["checks"], indent=1))
-    (_HERE / "repulsive-partner.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (_HERE / "repulsive-partner.witness.json").write_text(json.dumps(q0_stamped(out, 'proton'), indent=1) + "\n")
 
 
 main()

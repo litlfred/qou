@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Sensitivity of the bond hbar omega to the mass premise (bean qou-mbfv). See PREREGISTRATION.md."""
+from qou_substrate.witness import q0_stamped
 import json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -14,4 +15,4 @@ out = {"hw_base_MeV": mp.nstr(base, 7), "ten_pct_change": mp.nstr(r10, 5), "roun
        "checks": {"M2_ten_pct_gives_4p7pct": bool(abs(r10 + mp.mpf("0.0465")) < mp.mpf("0.002")),
                   "M3_roundtrip_under_0p1pct": bool(abs(rt) < mp.mpf("0.001"))}}
 print(json.dumps(out, indent=1))
-(Path(__file__).resolve().parent / "mass-ratio.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+(Path(__file__).resolve().parent / "mass-ratio.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "plain MeV mass-premise sensitivity; never reads q0"), indent=1) + "\n")
