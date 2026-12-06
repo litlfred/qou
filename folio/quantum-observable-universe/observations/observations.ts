@@ -127,6 +127,7 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "edge-share-markov-power-uncapped",
         "folded-yukawa-shell-term",
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",

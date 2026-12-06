@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T21:47:09.075409+00:00",
-  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
+  "computedAt": "2026-12-06T00:06:30.193617+00:00",
+  "commitSha": "d3e38187eca7976cc7528e15531219232aced1a4",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "455e69248714",
-  "scriptCommitSha": "7462baabbb7adfd889d0dca05986cbd2f0ab6a7f",
+  "scriptHash": "57e9769194ba",
+  "scriptCommitSha": "f528355fe2f29f72aa0b83e0338290767acde3d0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -344,6 +344,48 @@
           }
         ],
         "name": "binding with Pauli ladder"
+      },
+      "binding_pauli_ladder_edge_share": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
+        "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
+        "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
+        "conjectures": [
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:edge-share-markov-power-uncapped",
+            "md": "folio/quantum-observable-universe/observations/edge-share-markov-power-uncapped.md",
+            "lean_ref": "qou:QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped",
+            "title": "Edge share as an uncapped Markov power of completed cells"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy"
+          }
+        ],
+        "name": "binding with Pauli ladder and edge share"
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -1283,7 +1325,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 35,
+      "Conditional": 36,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

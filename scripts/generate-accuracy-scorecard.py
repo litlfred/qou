@@ -88,6 +88,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json", "§2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1"),
     ("computations/probes/extensive_term_contact/w6-reading.witness.json", "§3.2c (W6 row, backup)"),
     ("computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json", "§3.2c (contact-budget row, conditional)"),
+    ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
@@ -774,6 +775,16 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"signed `{_fmt_fixed(_m(cb['signed_pct_2-16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(cb['signed_pct_151-400']), 1, signed=True)}%` $A > 150$; "
         f"flat remainder above $A=16$ is the open pair-weight scale) | "
         f"`{_fmt_ppq(_m(cb['T2_median_abs_pct']) / HUNDRED)}` | {_st('binding_contact_budget')} |"
+    )
+
+    le_w = loaded["computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"]
+    le, le_e, le_p = le_w["LE|all"], le_w["E|all"], le_w["P|all"]
+    le_l, le_ln = le_w["LE|light A<=20"], le_w["E|light A<=20"]
+    binding_3d_band_rows.append(
+        f"| Ladder plus edge share: bond share (Markov parameter to the triangle-per-edge power) and the Pauli-ladder energy (all $A \\ge 2$; corpus Coulomb at its default cell; production on the same set `{_fmt_fixed(_m(le_p['mean_abs_pct']), 2)}%`, edge share alone `{_fmt_fixed(_m(le_e['mean_abs_pct']), 2)}%`) | `{int(le['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(le['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(le['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ worsens to `{_fmt_fixed(_m(le_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(le_ln['mean_abs_pct']), 1)}%`) | "
+        f"`{_fmt_ppq(_m(le['mean_abs_pct']) / HUNDRED)}` | {_st('binding_pauli_ladder_edge_share')} |"
     )
 
     binding_3d_bench_rows: list[str] = []
