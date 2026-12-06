@@ -174,6 +174,9 @@ Evaluating the 3D $\Lambda_{\mathrm{FCC}}$ simplicial complex (`prop:tetrahedral
 |---|---|---:|---:|---:|---:|---:|---|
 {{BETA_BENCHMARK_ROWS}}
 
+
+*Where the neutron-mass offset comes from.* The whole $+0.166\;\mathrm{MeV}$ ($+177$ ppm) offset of the scored $m_n$ is the $Q_\beta$ excess ($0.948344$ against $0.782333\;\mathrm{MeV}$): $m_p$ is a calibration round trip and $m_e$ is the input. Scope (a) tests, none of which closes it: the step choice ($D^+$, $D^-$, geometric mean; $0/20$ cells within $1\%$), a gyrator or RLC network reading ($0/20$), the derived raw EM insertion ($-0.0565\;\mathrm{MeV}$, closes $34\%$, the comparison row above), literature EM terms (overshoot $2$–$4\times$), and a re-pin of $q_0$ (would need $q^*=1.371$, outside the proton pin). Decomposition of $Q/m_e$: flavour split $0.07698$, per-state factor $2.7105$, order-zero $E_0$ factor $8.1918$, tower $1.0099$, class unit $1.0751$; the factor still needed is $0.824947$. Probe, preregistration and full table: [audit](docs/audits/2026-12-06-neutron-mass-offset-decomposition.md).
+
 *Note on Table 3.4a.* The transfer-matrix rows use form (a), $Q = |\log_q(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,\hbar_q\,m_e/3$ (`computations/spectral_decomposition_qvalue_d.py`). Form (b), $|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|\,m_e/3$, is the deprecated normalisation; it differs from (a) only by the constant $\hbar_q/\ln q$. Form (c), the $q$-weighted channel model of `appendix-mass-binding-algorithms/qvalue-derivation-chain.md`, is a separate model and is not adopted. The scale constant $c$ in $Q = c\,|\ln(P_{\mathrm{dau}}/P_{\mathrm{par}})|$ is chosen, not derived: `QOU.Nuclear.LogFormUniqueness.eq_mul_log_of_mul_add` forces the $c\log$ form and leaves $c$ free.
 
 #### Table 3.4b: Isobaric Mass-Difference $Q_{\beta^-} = M(Z, N) - M(Z+1, N-1) - m_e$ Across Measured $\beta^-$ Emitters
