@@ -1,7 +1,8 @@
 """Where could the order-zero-E0 Q_beta excess (R = 0.8957) live? Requirement table; see addendum in the audit. Closed forms only."""
 import json, pathlib
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 q = mp.mpf('1.1099785827513808'); x = q*q; me = mp.mpf('0.51099895069'); T = mp.mpf('0.78233343')  # T comparison only
 P = x**6-3*x**5+3*x**4-5*x**3+3*x**2-3*x+1
 assert abs(P-(x**3*(x-1)**3-(4*x**3-3*x**2+3*x-1))) < mp.mpf(10)**-25   # exact split of P

@@ -1,5 +1,6 @@
 from mpmath import mp, mpf
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 q = mpf('1.1099785827513808'); MU = mpf('-0.786')
 def qn(e): return (q**e - q**(-e)) / (q - 1/q)
 def shape(A, T):  # T integer isospin, rows (a+T/2, a+T/2, a-T/2, a-T/2), a = A/4

@@ -1,9 +1,10 @@
 """Word scan on V_(2,1); see PREREGISTRATION.md."""
 import itertools, json, pathlib, sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
 for p in ("computations","tools/qou-substrate/python"): sys.path.insert(0,str(R/p))
 from mpmath import mp, mpf, matrix, findroot, sin, cos, acos, pi
-mp.dps = 40
+set_compute_dps(40)
 import qou_substrate.constants as C
 q = mpf(C.Q_50_DIGIT_STR)
 s0 = matrix([[q,0],[0,-1/q]])

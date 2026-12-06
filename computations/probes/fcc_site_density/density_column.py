@@ -1,6 +1,7 @@
 """FCC site-density comparison column (scope (a)). See PREREGISTRATION.md."""
 from mpmath import mp, mpf, sqrt
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 LAM = mpf("1.41382")          # fm, lambda-bar_pi
 RHO_REF = mpf("0.17")         # fm^-3, comparison target only
 

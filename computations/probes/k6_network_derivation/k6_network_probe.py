@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Preregistered test (PREREGISTRATION.md): do two-nucleon Tait networks W(k0,k1;m) give c=3?"""
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[3]
@@ -15,7 +16,7 @@ TARGETS = {"c_d32": mp.mpf("2.987793"), "c_dstar": mp.mpf("2.912916")}
 WIN = mp.mpf("0.03")
 
 def main():
-    mp.mp.dps = WORK_DPS
+    set_compute_dps(WORK_DPS)
     q0 = q_at(dps=WORK_DPS)
     rows = []
     for wname, (cp, cn) in {"unit": (mp.mpf(1), mp.mpf(1)), "chiral": (q0, 1 / q0)}.items():

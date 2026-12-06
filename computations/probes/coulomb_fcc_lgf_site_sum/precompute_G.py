@@ -1,11 +1,12 @@
 """Compute the FCC LGF at the needed orbit classes in parallel (mpmath, dps 18); cache to g_classes.json."""
 import itertools, json, sys, time
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from multiprocessing import Pool
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
 import lgf
-mp.dps = 18
+set_compute_dps(18)
 HERE = Path(__file__).parent
 
 def ball(n):
@@ -25,7 +26,7 @@ def needed():
     return sorted(cl, key=lambda c: sum(k * k for k in c), reverse=True)
 
 def work(c):
-    mp.dps = 18
+    set_compute_dps(18)
     t = time.time(); v = lgf.G(*c)
     print(c, mp.nstr(v, 16), round(time.time() - t, 1), "s", flush=True)
     return c, mp.nstr(v, 18)

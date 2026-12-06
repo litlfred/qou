@@ -2,10 +2,11 @@
 """Minimum of the strand-cluster-expansion bond V_N(y)=-sum_{k=2}^N (-1)^k w_k y^k, y=exp(-r/lam). See PREREGISTRATION.md (pushed first).
 mpmath only; no datum read. Units eps=1, lam=1."""
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = 40
+set_compute_dps(40)
 _HERE = Path(__file__).resolve().parent
 W = {"C(k,2)": lambda k: mp.binomial(k, 2), "1": lambda k: mp.mpf(1), "k-1": lambda k: mp.mpf(k - 1)}
 

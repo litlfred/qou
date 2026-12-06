@@ -1,5 +1,6 @@
 from mpmath import mp, mpf
-mp.dps = 60
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(60)
 M = dict(N=mpf('938.919'), L=mpf('1115.683'), S=mpf('1193.15'), X=mpf('1318.07'))
 q0 = mpf('1.1099785827513808')
 def qn(n, q):

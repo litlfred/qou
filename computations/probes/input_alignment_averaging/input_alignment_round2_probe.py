@@ -2,10 +2,11 @@
 """Round 2 (PREREGISTRATION.md Addendum B, committed first): pn vs like alignment weights; q-6j cell weights.
 Exact in Q(q)/sympy; numerals at proton pin q0 = 1.1099785827513808; 0 fitted parameters."""
 import itertools, json, random
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import sympy as sp
 import mpmath as mm
-mm.mp.dps = 40
+set_compute_dps(40)
 q = sp.symbols("q", positive=True)
 QS = "1.1099785827513808"
 ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float(QS, 50)), 40)))  # noqa: E731

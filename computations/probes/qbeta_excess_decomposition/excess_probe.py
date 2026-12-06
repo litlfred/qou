@@ -1,10 +1,11 @@
 """Decompose the per-state Q_beta base by E0 form. See PREREGISTRATION.md."""
 import json, pathlib, sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(R / p))
 from mpmath import mp, mpf
-mp.dps = 60
+set_compute_dps(60)
 import master_atlas_jacobian_80dps as M
 import qbeta_e0 as E
 import qou_substrate.constants as C

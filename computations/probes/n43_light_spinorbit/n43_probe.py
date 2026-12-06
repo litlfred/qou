@@ -1,5 +1,6 @@
 from mpmath import mp, mpf, cbrt
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 HC = mpf('197.3269804'); MPI = mpf('139.57039'); MP = mpf('938.272')
 q0 = mpf('1.1099785827513808')
 lam = HC / MPI

@@ -1,5 +1,6 @@
 import mpmath as mp, itertools
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 def tableaux(shape):
     n = sum(shape); res = []
     def rec(rows, k):

@@ -1,10 +1,11 @@
 """Preregistered: docs/audits/2026-12-05-non-hyperbolic-knots-su2-bring.md sections 15-16.
 Alternating 3-braid closures: hyperbolic, genus<=4, writhe 0, reading 3 (2-dim H_3 trace >= 0), unseen in corpus."""
 import warnings; warnings.filterwarnings("ignore")
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import snappy, spherogram, json, re, itertools, statistics, subprocess
 import knot_floer_homology as kfh
 from mpmath import mp, mpf, matrix
-mp.dps = 50
+set_compute_dps(50)
 q = mpf("1.1099785827513808")           # proton pin, sign only
 
 s1 = matrix([[q, 0], [0, -1/q]])

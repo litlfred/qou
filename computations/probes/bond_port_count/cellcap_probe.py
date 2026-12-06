@@ -1,9 +1,10 @@
 import sys, os, json, inspect, itertools
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMP); sys.path.insert(0, os.path.join(COMP, "substrate"))
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp
-mp.mp.dps = 85
+set_compute_dps(85)
 import tetrahedral_3d_simplicial_binding as TB
 from coulomb_energy import coulomb_energy_mev
 ORIG = TB.precompute_complex_for_a; SRC = inspect.getsource(ORIG)

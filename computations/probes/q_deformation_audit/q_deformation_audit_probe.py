@@ -1,11 +1,12 @@
 """q-deformation audit of binding coefficients (see PREREGISTRATION.md). mpmath only; nothing wired."""
 import sys, json, os, statistics
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 for p in (COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", "tools", "qou-substrate", "python")):
     sys.path.insert(0, p)
 import mpmath as mp
-mp.mp.dps = 50
+set_compute_dps(50)
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 from coulomb_energy import coulomb_energy_mev, R0_FM, HBAR_C_MEV_FM

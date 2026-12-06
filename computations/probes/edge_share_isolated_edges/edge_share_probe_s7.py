@@ -2,13 +2,14 @@
 """Edge share on cell-free edges: variants S0-S3 over the 2542 AME nuclei (see PREREGISTRATION.md).
 Scope (a); nothing wired. mpmath; production recipe of PR 12115 with only the edge share changed."""
 import json, sys, statistics as st
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from collections import defaultdict
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 sys.path[:0] = [str(COMP), str(COMP / "substrate")]
-mp.mp.dps = 30
+set_compute_dps(30)
 from qou_substrate.constants import q_at
 from mass_table_comprehensive import borromean_mass_prediction, M_E_MEV
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
