@@ -230,3 +230,13 @@ Result (Lean, core-only, `QOU/BringsSurface/TanhChartGroupLaw.lean`, standard ax
 - Circular (arctan, ε = −1): the norm vanishes only at (0,0). The point at infinity (1,0), θ = π/2, is an invertible group element. No degeneration.
 
 Reading (not proved): the passage SU(2) → Bring by e^{iθ} → real hyperbolic chart is the change Z[x]/(x²+1) → Z[x]/(x²−1). The first is a division-type algebra on the real chart, the second has zero divisors at the boundary. That matches the owner's "group law vanishes at the infinities" as an algebra change, not a lost law. Whether the Bring surface sits at the boundary is NOT shown; no Conditional class stated, because any such class would restate the reading. Nothing wired.
+
+## 17. Spectral neutrality in the tanh/arctan chart; literature on split-complex and q-tangent
+
+Literature (search only, pages NOT read): split-complex (hyperbolic) numbers and rapidity addition, standard references (Wikipedia "Split-complex number", "Rapidity"; Oregon State GELG notes); q-tangent: Gessel-type continued fraction for a q-tangent (arXiv math/0008180, 0805.1549), q-trigonometric functions (arXiv 1006.5652). None checked for a q-deformed addition law with a group structure; the q-tangent papers concern continued fractions/generating functions. So "quantum arctan with a group law" is unsourced here.
+
+Result (Lean, core-only, `SpectralNeutralityTanhChart.lean`): three spectral coordinates with additive sum zero (RGB neutrality) are, in the chart, the single cubic `E = a1b2b3 + a2b1b3 + a3b1b2 + ε a1a2a3 = 0`; in o-terms (tanh) `o_R+o_G+o_B+o_Ro_Go_B = 0`. E is the first component of the iterated chart product, and is S3-symmetric under permuting colours.
+- Hyperbolic chart: if one colour is at the boundary o = +1 then (1+o_G)(1+o_B) = 0, so another is at o = −1, and then the third is free: the neutral surface contains lines (1,−1,t). The group law degenerating at infinity is exactly the neutral surface acquiring boundary lines.
+- Circular chart: with one colour at infinity (θ = π/2) neutrality is t_q t_r = 1, a real relation between the other two; no forced boundary.
+
+Not shown: that the colour tubes or the Bring surface carry these spectral coordinates; the cubic surface is not identified with the corpus colour cubic. No derivation gap is closed; no number moves.
