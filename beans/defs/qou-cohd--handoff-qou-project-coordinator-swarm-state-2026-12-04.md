@@ -8,11 +8,13 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-05T22:16:00Z
+updated_at: 2026-12-06T18:46:00Z
 parent: qou-s028
 ---
 
 User, 2026-12-04 15:04Z, verbatim: "you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here".
+
+**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**
 
 **Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THIS bean first and resumes without asking the user again. Earlier ledger (2026-11-25 swarm, other sessions): qou-bes8. Parent epic: qou-s028.
 
@@ -443,6 +445,337 @@ The user pasted this index into the project chat at 2026-12-05 09:22Z (message c
 - Watch: two commits landed on main without a PR ("C9-Λ round 12"), from a session outside this project.
 
 Housekeeping (completable once checked on main): qou-isow and qou-ewhv (fixed by 11266), qou-j0m5 (11279 merged). Never close qou-99qc, qou-g0jn, qou-r75d, qou-brng, qou-h1e0.
+
+## 8. HANDOVER 2026-12-06 (written 18:40Z by the handoff thread; covers about 2026-12-05 10:00Z to now)
+
+User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing for a handover. I want to handover being document that you created. What gives out a lot of all the work that you've done in the last 24 to 48 hours on various milestones and epics. Then just describe what each sibling is doing in general and have each sibling. I have their own section of the document to update. Provide a link back here. That way siblings can update as they go and we don't have to worry as intensively as needed about a timeout"
+
+**How siblings update (pick one).** (a) Edit your own `#### SECTION: <your thread>` block in 8D below (mount beans, edit `beans/defs/qou-cohd--*.md`, push with a non-force push to `cat/cat-harness/beans`). (b) If your container has no beans mount, write `/mnt/project-files/handoff/section-<short-name>.md` (any heading, start with your thread link). The handoff thread pulls every such file into the region 8E with `/mnt/project-files/handoff/pull_sections.py`, and re-pulls on each refresh. Put current status, PRs, branches, beans, open questions and next step in it. Never delete anything (fsh-guts is the Recycle Bin).
+
+**Caveat on bean state.** The beans mount in many sibling containers was stale (bean qou-na9p: 6350 unpushed changes seen in one container), so the bean branch holds far less than the work done. Use the merged-PR record in 8A as the source of truth for what landed.
+
+### 8A. What happened in the last 24 to 48 hours, by milestone and epic
+
+633 PRs merged on litlfred/qou between 2026-12-05 10:00Z and 2026-12-06 18:35Z. Rule held throughout: every new result is Conditional or a scope-(a)/(b) negative; nothing was wired as Derived; no measured values inside proofs.
+
+**1. Strangler (replace analytic/transcendental arguments by exact Core algebra behind a cut).** Owner ruling: whole corpus divided powers until post-archimedean. Merged: divided-power ratchet drained 20 to 0 (#11783); transcendental boundary relocations (#12246, #12254, #12257, #12258, #12259, #12260, #12261); per-theorem paydown waves (#12348 S1 Nuclear/Confinement/OneLoop/Biane, #12387 FiveTwoInner, #12346 PhiKohnoNormalisation 15 to 5, #12368 TwistFillingNZ 37 to 32, #12370/#12457 GammaKnownCases 44 to 15, #12380 BorromeanSharpBand 32 to 25, #12374 WhiteheadSharpBand, #12377/#12381 KashaevConstant 44 to 36, #12385 DiophantineBirthdayTrajectory 8 to 0, #12459 PadicZetaKummer 9 to 6, #12479 Fig8MotivicPeriodMap 10 to 2, #12382/#12395 FiveTwoHornSplit); base-ring sweeps (#11895, #12037, #12405, #12416); Gamma Core stack (#12468, #12469, #12501, #12475, #12476 LogSinCut/sin located cuts); root `import QOU` fix (#12404). Carlson theorem parked by the owner until Core/GammaCut and Li2 cuts exist. Review-ready threads still carry open PRs (see 8B).
+
+**2. Binding: edge share, bridges, alpha multiples.** Edge-share exponent: many preregistered derivation attempts, all scope-(a) negatives (#12286, #12287, #12294, #12299, #12302, #12305, #12333, #12337, #12494; cell-level #12238, #12316; triangle count #12151); the near-match is recorded as an unknown-mechanism Conditional column (#12515); the one-cell-edge share rule is a Core Lean class with an unwired proposed row (#12425); ladder on edge share gives 3.43 % mean / 1.98 % weighted (#12275, #12283 Conditional row; light nuclei regress). Bridge contacts and alpha multiples: #12288, #12297, #12306, #12308, #12412 (negative on alpha bar; one-cell edges give a 2.14 % table), #12229, #12232, #12280, #12347, #12357, #12390. 4He deficit decomposed (#12335); heavy asymmetry A-shape carried by cells, cusp from the |N-Z| mixed-cell count (#12345, #12367, #12392). Shell and spin-orbit: the 1/2 factor is a convention, no derived surface D (#12343, #12360, #12362, #12376, #12145). Bond length d and unit eps: d and c(A) are one datum (#12152, #12349, #12063, #12193). Facet capacitor: eps and g are free data; g is the circumcentre separation (DEC premise); 0 hits in 48 preregistered trials (#12163, #12230, #12252, #12255, #12341); new bean qou-fcep keeps the derivation open. Coulomb: #12016, #12131, #12247, #12053, #12055. Contact-dependent bond budget wired Conditional (#12115). Review of a pasted binding analysis (#12298) and gap/status documents (#12281, #12282, #12236, #12243).
+
+**3. Neutron mass, beta decay, one-sided vertex.** Q_beta multiplier 2.2360 is not exactly sqrt 5 (#12353); required ladder phase on the per-state base is -0.596 rad (#12061); E0 form cannot carry the 17.5 % (#12068); neutron mass offset is the Q_beta excess, with time step, self-energy and network tested (#12419); mass-error decomposition (#12445); associator defect test negative for trace quantities (#12483); error floors and what to expect (#12489, ACCURACY.md); lepton folding survey (#12511); exponent 2 for the one-sided vertex factor, product vs composed readings (#12524, #12536); vertex-average rule on strong and EM vertices, scope (a) (#12534); Y-Delta scalar is 1/z_D up to a crossing unit (#12293); a triangle is one crossing on a fresh strand (#12291, #12264). Thread "Take apart neutron mass discrepancy" is still working.
+
+**4. Proton 12, muon, c_3, pins.** Proton 12-term: derivation search, 12 = 3 tetrahedra x 4, RGB colour test, decay-tetrahedron fold, subgroup-vs-average test, all scope-(a) negative or null (#12451, #12455, #12472, #12481, #12519); ACCURACY labels the proton 12 a fit and states the two-pin accounting (#12491). Muon identity correction negative (#12453); electron-scale term and backups for the pin split negative (#12470). c_3 re-derived on CODATA 2022 (#12428, #12448, #12498, #12474); old probes retired to fsh-guts (#12441, #12449, #12502).
+
+**5. Gibbs/KMS, H_q, formal group laws.** See sections 8E for the thread files. Merged #12505 (audit of quantum tanh/sinh/cosh and formal group laws), #12551 (Markov-tower derivation of H_q premises). Open: #12561 (T+F and Recip attempt), #12543 (Gibbs vertex state, Conditional).
+
+**6. Generation label, group schemes, Bring/SU(2).** Generation-label negatives and conditional Lean layers (#12066, #12070, #12077, #12078, #12081, #12090, #12108, #12116, #12141, #12186, #12187); functor-of-points infrastructure L2 to L6 (#12098 to #12102, #12089, #12169); Bring flat-twisted Dirac kernels (#12094, #12104); S5/A5 averaging (#12157). Thread "Find hidden U(1) action linking Bring surface and SU(2)" is review-ready.
+
+**7. Kashaev/volume.** 4_1 explainer and Lean-proved readings, value no-go unconditional (#12430); hbar-derivative readout L1-L3 (#12446); saddle bound over generic CommRing (#12416).
+
+**8. Literature ingests and surveys.** 33 uploads light-ingested (#12538), 11 (#12389), 10 (#12225), Morrison planar-algebra papers (#12219, #12223, #12227), qou-private PDF backlog (#12179, #12182, #12183), Carlson/gamma sources (#12495), gap-targeted crawler (#12203), library re-review (#12197, no closure candidate), consolidated literature-and-gaps table (#12188, #12189), survey of loose ends (#12487), linkage table of named choices vs results (#12506).
+
+**9. Platform, process, gates.** Platform pin bumps (#12365, #12437); decision-card skill with multi-select and backups (#12463); sqlite tabular records (#12318, #12548); ratchet and precision-gate drains (#12277, #12319, #12321, #12035, #12421, #12427, #12442, #12399, #12403, #12384); ACCURACY regenerations (#12249, #12290, #12313); formalise-literature-result process epic qou-d61a with FLR1-12 (pushed to the beans branch).
+
+### 8B. What each sibling is doing, in general (thread links; update the state yourself)
+
+Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank; handoff; merge manager. Review-ready = the 11 strangler adoption and rewrite threads plus U(1)-action, c_3 re-baseline, repin. Everything else listed in 8C is done or resolved; its result is in 8A and its thread link is the record.
+
+| thread | state | general task |
+|---|---|---|
+| [Take apart neutron mass discrepancy](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) | working | locate the neutron mass offset (it equals the Q_beta excess) and test candidate sources |
+| [Trace Doppler factor through folding and heat dispersion](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJFdk78tFfxMGqrvtdNLFxW) | working | Hecke JM branching tracker probe for a Doppler factor (PR #12532 merged; #12553 failed base-ring verify) |
+| [Audit quantum tanh/sinh/cosh and formal group laws](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5) | working | one torus G_m under q, hbar, o; H_q premises; PR #12561 open |
+| [Derive the doublet rank so it is not an axiom](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNQgtAECE1ZjK3W4MsY4P5B) | working | rank 2 is not forced by axiom 5 (#12550); carried as FlatDoubletPremise |
+| [Merge green PRs and repin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | working | THE merge manager for qou and platform repos; green only; user-tap items held |
+| [Maintain coordinator handoff bean](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr) | working | this bean (qou-cohd) and the watch log |
+| [Rewrite gamma strangler modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH) | review_ready | Gamma modules to Core; debt unchanged, groundwork merged |
+| [Find hidden U(1) action linking Bring surface and SU(2)](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5zt87TkjLCaWYdoVrXKgpt) | review_ready | group-scheme and generation-label work |
+| [Re-baseline c_3 assertions on CODATA 2022](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6Y6VarAJJTQpUGtXYhgx9z) | review_ready | c_3 probes on CODATA 2022 |
+| [Repin folio-assistant platform to new mains](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAxjSaSociBojzsayP6985F) | review_ready | platform pin bump |
+| strangler review-ready group | review_ready | Kashaev, Borromean, Whitehead, TwistFillingNZ, BlochDefect/FiveTwo, level-cut, NZ flattening W12, S1/S2/tnz3-tnz4 adoption, analytic epic: all in the table of 8C |
+
+### 8C. Every thread of the last 48 hours, by theme
+
+##### Strangler (analytic/transcendental paydown) and verify
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH) | review_ready | Rewrite gamma strangler modules |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJw5pMoyVQyMdh5siN3F5rN) | review_ready | Rewrite KashaevConstant archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWKKpQ6YQki3oe2MjZsVidx) | review_ready | Rewrite BorromeanSharpBand archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJuBZA8s8o1iAGLJrzCBjVP) | review_ready | Rewrite S2 BlochDefect and FiveTwo statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNtQfNujMnykepWXw4iE87e) | review_ready | Rewrite TwistFillingNZ archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuXjpfRxVoBZNVfGWYsopmmf) | review_ready | Rewrite level-cut strangler modules |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu4dGZj4uVrwPenTVdn2gaLG) | review_ready | Rewrite WhiteheadSharpBand archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLHUp4T7hYo2Tc457CoivRK) | review_ready | Prove Neumann-Zagier flattening for W12 |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVgsp7R7AoxFqJ1Rx7ShDKj) | review_ready | Adopt S2 mass-cuts strangler stack |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuK4tPkKDBPd3QuPDAEj3r96) | review_ready | Adopt S1 nuclear and tnza strangler PRs |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuEHRzwLWG9nNkSUtTMsJgs2) | review_ready | Adopt tnz3, tnz4 and MathlibExt strangler stacks |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuEXfjYUdNXoqD5Ph6NDWmNL) | review_ready | Strangle the analytic and transcendental epic |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) | done | Rewrite Hasse and p-adic strangler modules |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuRLUzgzG1ogpA96r2QopXmQ) | done | Rewrite remaining analytic strangler modules |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3EPQdpi5EpSfwDpHuu2Si6) | done | Rewrite GammaKnownCases archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTDPN9gnaAn7PfjafQ6h78E) | done | Rewrite AlphaEm and NeutronInner archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKdyj3Gm3Yt3RS84qXw7YnH) | done | Rewrite DiophantineBirthdayTrajectory archimedean statements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLy7HxW52zAk5PKNTErvbuX) | done | Own the strangler umbrella milestone |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu6EP221SrWwW9qkPUMhwkyZ) | done | Strangle choice in proofs versus data |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFLj36QyNH1qbEw6LB4htZc) | done | Adopt analytic strangler families tnz6 to tnz9 |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7zuJ5Ha6dqvKD41QXdopxN) | done | Drive the exact forms everywhere milestone |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu93VCAinwqK7c6dQnqySetY) | done | Derive framing-weight choices for q-tetrahedra |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMgknWiL3UMXNC15KievzfK) | done | Explain and Lean-prove Kashaev 4_1 volume issue |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu67o7T1BDJbbhS4LffkmKvn) | done | Prove semidirect structure and apply downstream |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuXzk4Lg8ujessWGynsHj6oh) | done | Remove the nine stray axioms |
+
+##### Merge, verify, platform and process
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | working | Merge green PRs and repin for 24h |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3mXDjDzjSpANAC7HNo5uhu) | done | Verify merged Lean paydown PRs on main |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAxjSaSociBojzsayP6985F) | review_ready | Repin folio-assistant platform to new mains |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKuwgCS9vGbDtZpEpjsnbJx) | done | Close open numeric-vs-Lean disagreements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHNESkP8t8wiAAEoJAm4iRS) | done | Ingest sources and triage numeric-vs-Lean disagreements |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuS267wsj5XhYkSNvQn8X9Tk) | done | Fix library dataset check blocking site build |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu1ACN7tuVhC4k6Us2p3ryqS) | done | Allow sqlite in library tabular-records schema |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPFC2LcfuivJQQjqNcyBPxg) | done | Update decision-card skill for backups and multi-select |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHPUhi8YTUvP6hpFqUT5RtJ) | done | Formalise remote data access in knowledge graph |
+
+##### Neutron mass, beta decay, one-sided vertex, proton 12, Doppler, doublet rank
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) | working | Take apart neutron mass discrepancy |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu7FocFL8dPKf1ZKPHjEn5gE) | done | Compute beta-decay Q from scaled differences |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu33d5MPvxwPx2hgTFB1LJNv) | done | Recompute binding and Q with shifted nucleon mass |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuW9H6vRoVtq4f11tzxT7sP5) | done | Bound achievable beta-decay error from calibration inputs |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUanTWLPw9MBsxCTx1JuJrB) | done | Test whether Drinfeld associator error is an error source |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMpS1knzAdb7QbJBQ6mYy4o) | done | Derive Q_beta factor 2.2360 |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9rP65ttq2KP6BTXXcdeEs7) | done | Test vertex averaging on strong and EM vertices |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuDPFRP4W8HoJjGowGxovHDk) | done | Analyse uses of lepton folding for compute and accuracy |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJFdk78tFfxMGqrvtdNLFxW) | working | Trace Doppler factor through folding and heat dispersion |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNQgtAECE1ZjK3W4MsY4P5B) | working | Derive the doublet rank so it is not an axiom |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu1Eb7vM4Mda8r1eUSMnHCxQ) | done | Improve proton and muon mass accuracy |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUzb2BsXhukEQ6FLe3DJUc3) | done | Test whether proton 12 is subgroup or average |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuCjsaFrXFJmYA3opn8SELEC) | done | Use boost factor and tiering to close gaps |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMSdUcUbGmuqkQutiTdczFF) | done | Attack mass tower choices N18 N20 N25 |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVV2788gBFGgHaHwhhv9Qqh) | done | Link rows of the N table to recent results |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu2hBgX5KhTmJ7mYheCZyP6Z) | done | Audit classical vs quantum formulas and scale factors |
+
+##### Binding: edge share, bridges, alpha multiples, asymmetry, shell, bond length, facet capacitor
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLNc45NiQEoLh1YiY3gyWEx) | done | Quantify edge-share near-match as unknown mechanism |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMqz12vWri1q3fobPKra3f8) | done | Derive the one-cell edge-share jump |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSy1uomktdA7eEE8BAvoRy1) | done | Derive the edge-share exponent |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuXhtfj92zGGAoWuDzDPfvDk) | done | Derive edge share without a braid word |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuE3ZpYfa7DgaCbdz3Kjp35C) | done | Identify edge share by triangle count |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuYMXLyGFQ27PS3XPi4jQjLM) | done | Derive bridge share rule from cells |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFWVs23bWZfyRmh9zdKYDPB) | done | Derive why bridge contacts bind like cell contacts |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu9S57nEWNbCcVqQuRbTAJsY) | done | Derive why a triangle is one crossing |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu3uHfJjc7D6hk7LiH4Px2Aj) | done | Derive Markov step per triangle |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQTSoPPk98AjEBr2FqDpVPh) | done | Write Lean class for one-cell-edge share rule |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPxjSKgzgGnZ6VcxKVpo55V) | done | Derive inter-alpha contact weight |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJLaAyXxmmrwcoRg7X6zTK5) | done | Derive site placement for alpha-multiple complexes |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPrzbVMngMH1h4LYJWYP5Gn) | done | Explain 16O and 20Ne alpha excess |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQNJMLGsQx9AGex6dALBGpb) | done | Explain 4He binding deficit |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU9byFKACEoKrVt5tMLaqxt) | done | Attack binding asymmetry coefficient shortfall |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU8vAJCzw4ENxsqhtq6GLZW) | done | Fix heavy asymmetry A-shape |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNrJeGUisXxNNKba5DxwXjv) | done | Derive spin-orbit factor and shell gaps |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8uLPiGRzy1ny3UxtSp795C) | done | Derive bond length d and energy unit |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQLyTnAm6eVLjf2BNHmLjYC) | done | Identify structure fixing bond length d |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNhvrq7RhH1mDiDGVFZk8GF) | done | Derive Weyl surface size from complex |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQtQiSi3DkeCe1rgEHZRETu) | done | Explain heavy drift in discrete spectrum ladder |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFzen1MaVWQPrYTXkWVkwDw) | done | Close nuclear binding accuracy gaps |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMTf69iD6PWmvRUiVpiq7qa) | done | Link binding fixes to mass error via braid relations |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuWQbx9k7R2FPfhANBpzPfsc) | done | Test mixed-degree Dirac operator for binding |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuG6AxenT4jNC928gRk9VwcQ) | done | Break down binding error by term and fix location |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuL8L8MxMw45vGdLy54MQqt5) | done | Write complete binding energy gaps status document |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAoQS5yJ7ctkCybgURUdXJe) | done | Model tetrahedron facets as capacitors |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFYGrdHwpK4ZWB6EJTErHJU) | done | Derive facet capacitor scale parameters |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTZaJinRJfub1VcVA8bpsgA) | done | Draw QOU analogue of hydrogen orbitals |
+
+##### Gibbs/KMS, H_q, formal group laws, Bring/SU(2) group actions
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5) | working | Audit quantum tanh/sinh/cosh and formal group laws |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMextVtSyjjDxTNqTE5MfMR) | done | Model the Gibbs weight as a measurement map |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHdUtFt29PUmCB49RB6vtx7) | done | Apply Gibbs-state result to open gaps |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5zt87TkjLCaWYdoVrXKgpt) | review_ready | Find hidden U(1) action linking Bring surface and SU(2) |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuTx6ZGhWs4QNb4Z9Ts5xNK8) | done | Find S5 five-fold action on braids and SU(2) |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuUPzp8oY8XCspzVBC3Bs9S4) | done | Review literature on Y-Delta and R-matrix determinants |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu5iUpC6uCySZK6d69xUTL1e) | done | Review pasted binding analysis for salvageable ideas |
+
+##### Literature ingests and surveys
+
+| thread | state | what it does |
+|---|---|---|
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuVP7AvUNSLUqszTmdVQ32eA) | done | Ingest 17 more uploaded papers |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuGFhokSvuLcyPGVaGXMUTya) | done | Ingest 20 uploaded papers and route them |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuPTToHbPSXcTQGQ7c4843S9) | done | Review qou-private commits and the Inventiones scan |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHnkpbVW2Fcd5AukUdUoN8G) | done | Ingest uploaded literature, light pass |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuS1Zvo8HrT5GVLkP5FkoTE1) | done | Review literature for binding gaps |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuRg6UivKDiFkiyUwVoLrvcN) | done | Re-review library papers for gap applicability |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKtv5QhMKpQWXuH6VHdRJ8H) | done | Ingest and review ten more uploaded papers |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuT67KjyAJAMXWC3Qs7BHQAT) | done | Ingest Morrison papers and test categorical fit |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu29fwEpbN4S7z9xQJXzXqmc) | done | Survey loose ends and new directions |
+| [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJtorvhh5pCSPeRMoEyAn9s) | done | Prepare qou for public release |
+
+### 8D. Open decisions and user-tap items (as known to the handoff thread at 18:40Z; confirm against the coordinator's cards)
+
+- Standing: axiom, core-definition and master-parameter changes need the user's own tap. Held: PR 10883; PR 11751. Never close qou-99qc, qou-g0jn, qou-r75d.
+- Named choices table (N1 to N45; N41 and N45 registered, N42 neutral line of V is derived by nothing yet, bean qou-v42n; N43 spin-orbit factor 1/2 is a convention). Linkage table: PR #12506.
+- Proton 12 is labelled a fit in ACCURACY (#12491); a derivation was searched ~7 ways and not found.
+- Gibbs thread open items D1 (sign of weight) and D3 (why the scored value is the uniform-state value); shifted-mass PR #12556 waits on the owner's OK.
+- FGL thread: null set N=12 must be fixed before any scan; leave H_q a labelled conjecture.
+- Uploads wanted: Ravenel Green Book, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald; Woronowicz 1987, Klimyk-Schmuedgen, Neshveyev-Tuset; Carlson 1914/1916, Boas ch. 9, Titchmarsh 5.81, Hasse 1930; arxiv.org network access.
+- Carlson theorem parked by the owner. Daily root `import QOU` sweep approved (about 4 h, not yet completed).
+
+### 8E. Sibling section files (generated: rerun /mnt/project-files/handoff/pull_sections.py on this bean to refresh)
+
+<!-- section-files:begin -->
+<!-- file:section-fgl-hyperbolic-thread.md -->
+#### Section: quantum tanh/sinh/cosh and formal group laws thread
+Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5 (Dec 6, 2026)
+
+#### Done (last 24-48h), all Conditional, nothing Derived or wired, no measured values
+- PR 12505 merged: audit docs/audits/2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md; one torus G_m under q, hbar, o, (cosh,sinh); def:hyperbolic-coordinate-o + notation row; T1-T3 probes; higher-dim FGL probes T5-T8 (negatives recorded); invariants audit; order-12 ideals/duals audit; conj:hilbert-series-vertex-weight (Lean class, no instance); q-replacement preregistration (null set N=12 fixed with neutron thread).
+- PR 12551 merged (issue 12544): Markov-tower derivation of H_q premises: convention D = N=2 quantum trace, y_(n)=[n+1]/[2]^n, 1/H_q = sum_{k<=2} y_(1^k) h^k at h=z-zb. Derived: K-weights, mode count 2. Reduces to named premises: per-level factor (T+F), reciprocal reading (Recip).
+- PR 12561 open (issue 12559): literature (8 sources) + attempt on T+F and Recip: constant per-level ratio refuted in Lean; Recip is exact identity Y(s)E(-s)=1, selection reduces to T.
+#### Open questions
+- Why a vertex weight is a graded character sum (unexplained). H_q is not a function of o, not a G_m character, no braid move acts on it. Recommend: leave labelled conjecture.
+- Null set: neutron 12 + unscanned decoys (17-18 if all scanned). Do not scan without fixing N first.
+#### Next
+- Watch PR 12561 to merge. Ingest user uploads (Ravenel Green Book, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald) when provided.
+#### Branches
+claude/project-thread-huv7vs (merged), claude/hq-grand-canonical-2026-12-06 (merged), claude/hq-tf-recip-2026-12-06 (PR 12561).
+
+<!-- file:section-gamma-strangler.md -->
+#### Gamma strangler (GammaMultiplication, GammaStandardRelations, Carlson) — thread cmsg_011bkBLBMGfXd4kzKFRJBWKu2do86hWMW9nnWCK7j1GqeH
+Last 24-48h: PRs 12468 (Core/GammaMultiplicationAlgebra), 12469 (Core/GammaStandardAlgebra + GammaStandardRelations on Core lemmas), 12501 (Core/GammaEulerSequenceReindex) all merged. Notes: /mnt/project-files/strangler-umbrella/carlson-scoping-2026-12-06.md and gamma-cut-use-for-multiplication-2026-12-06.md.
+Debt (honest): GammaMultiplication 11, GammaStandardRelations 10, CarlsonTheorem 24, CarlsonReduction 10, all unchanged; groundwork only.
+Parked by owner: Carlson (revisit after Core/GammaCut and Li2 cuts; sources missing: Carlson 1914/1916, Boas ch.9, Titchmarsh 5.81, Hasse 1930).
+Next: (1) Wallis/Stirling constant cut for (2pi)^((n-1)/2)*sqrt n (does not exist yet); (2) restate Gauss multiplication over Core/GammaLocatedCut; (3) reflection over SinPiCut/LogSinCut (now on main) for GammaStandardRelations. Run strangler-ratchet-diff before each push.
+Open questions: none for the owner right now.
+
+<!-- file:section-gibbs-gap-survey.md -->
+#### Gibbs-state gap survey (thread: Apply Gibbs-state result to open gaps)
+Updated 2026-12-06 ~18:40Z. Issue litlfred/qou#12545, PR litlfred/qou#12546 (branch claude/project-thread-s1hvh9, subscribed).
+Files: docs/audits/2026-12-06-gibbs-state-two-leg-gap-survey.md; computations/probes/gibbs_two_leg_gap_survey/ and one_handed_vertex_amplitude/ (prereg first); Lean QOU/Core/EdgeEvaluationState.lean and OneHandedVertexRate.lean (no instances, lean-direct exit 0). Memory: /channel_private/gibbs-two-leg-gap-survey.md.
+
+**Done (last 24h)**
+- Gibbs state is the Markov-forced pivotal weight: Lean `markov_weight_ratio` (partial trace scalar iff a = q^2 b), `uniform_not_markov` (uniform needs q^2 = 1). Neshveyev-Tuset: Woronowicz character f_1 = K^-2rho, so Gibbs = rho_V/dim_q V.
+- z_D is the Gibbs mean of the braid exactly (Lean `gibbsMean_eq_zD`). Exponent 2 comes from legs (End(V) = V x V*), base from d.
+- One-handed rate factor (1+o)^-2 stacked on tau_n gives +21.9 % (predicted fail); rate and Q readings are one correction via Q^5. KMS ratio q^2 per vertex proved algebraically.
+- Ratchet crossings fixed (clean on 9 ratchets).
+- Read: Carey-Rennie-Tong, de Boer-Goeree (markov.pdf), Kaad-Senior, Neshveyev-Tuset. Not read: Connes-Takesaki, Connes 1973, Van Daele, Maes-Van Daele, Soltan. Ocneanu not held. Web pass not done.
+
+**Open**
+- Why a lone edge uses the Gibbs state but a shared edge uses 1/2 (edge-share jump).
+- Exponent 2 as a leg count; N-table links.
+- Nothing wired beyond existing Conditional row (OneSidedVertexNormalised).
+
+**Next**
+- Read Connes-Takesaki; try the pair route q^4 = (q^2)^2 for the exponent; web literature pass.
+
+<!-- file:section-gibbs-vertex-state.md -->
+#### Gibbs weight as vertex state (thread: Model the Gibbs weight as a measurement map)
+
+Thread link: #cmsg_011bkBLBMGfXd4kzKFRJBWKuMextVtSyjjDxTNqTE5MfMR
+Branch: claude/project-thread-rgqbpv (head 10ceba6ec). PR litlfred/qou#12543, issue #12542. Status: open, CI clean, Conditional only.
+
+Done (last 24h):
+- Preregistered exact probe (decoys uniform, K^2, K^-1, diag(2,1)): Gibbs weight is forced by KMS on End(V) and by the Markov property; z_D = q p+. Haar spin-1/2 weights equal Gibbs at inverse parameter.
+- Lean (sorry-free, lean-direct): QOU/Nuclear/GibbsVertexState.lean: kms_forces_gibbs, haar_eq_gibbs, markov scalar lemmas, class VertexOnExtremalLegs, TwoDoubletLegs, SymmetricBlockVertex, FlatDoubletPremise (forces n=2).
+- Result: exponent 2 = number of extremal legs; charged vertex => extremal; neutral weight-0 vertex gives 1/(1-o^2); q-antisymmetric block reading gives -0.178 % (not a hit, 10 candidates, not wired).
+- Paper: conj:gibbs-vertex-state, def:gibbs-weight, def:vertex-factor, key-results item 7. Audit docs/audits/2026-12-06-gibbs-state-as-vertex-state.md (addenda 1-4). KG check passes.
+- Sibling result (PR 12550): rank 2 not forced by axiom 5; flat classical limit needed (carried as FlatDoubletPremise).
+
+Open: D1 (sign of weight / why charged for beta-minus), D3 (why scored value is the uniform-state value), Markov vs fused vertex, EM vertex, second scored process (beta-plus/capture, double beta N=4), Kaad-Senior twist normalisation, full KMS uniqueness on SU_q(2) (needs Woronowicz 1987, Klimyk-Schmuedgen, Neshveyev-Tuset uploads), run-validate blocked by unrelated references.bib drift.
+Next: D1 preregistered test using the sign-flip discriminator, once the user/coordinator confirms.
+
+<!-- file:section-lean-verify-queue.md -->
+#### Section: Lean verify queue (verifier thread)
+
+Thread: "Verify Lean paydown PRs on main" (this thread, the Lean verification and root-sweep worker). Updated 2026-12-06 ~18:40Z.
+
+#### What this thread does
+Read-only verification of PRs for the merge steward (session_0151ZZJzRgfNBJVZ4sUnVPtr): lean-direct on every touched module, `#print axioms` over all declarations (expect only propext, Classical.choice, Quot.sound), sorry grep, KG JSON-LD check, strangler ratchet (9). Verdicts go to the steward by send_message and to this thread, always with the exact head sha. Never edits baselines.
+
+#### How to rerun (scripts live in /tmp of the container; recreate if lost)
+- /tmp/ver.sh PR: fetches pull/PR/head, merges onto origin/main in /home/user/qou, runs scripts/lean-direct-cone.sh -k -j4 on touched modules, axioms via /tmp/ax/ax.lean (CollectAxioms over one module per run), `scripts/kg-update-check.sh --check`, `python3 scripts/strangler-ratchet-diff.py --base origin/main`. PRs with no .lean files: KG and ratchet only (an empty module list makes the cone script build everything).
+- Run chains with `setsid nohup ... &`; worker restarts kill plain background jobs.
+- Cache gaps: a missing Mathlib olean shows as a false cone error. Build it with /tmp/mb.py (recursive builder, run from .lake/packages/mathlib after sourcing scripts/lean-direct-env.sh).
+- Probes need python-flint, mpmath, sympy (see PR 12548, merged).
+
+#### Verified PASS (head sha, main at the time)
+12348 d9f3b3be8; 12387 3ca95a6eb; 12401 80096006a (old head; steward asks re-verify at 25c586719c0d); 12476 4c00a6518; 12475 2a3613303; 12509 a9bab743f (no Lean); 12534 496babb19; 12515 b7d1a7fa5; 12501 1030f6700; 12524 91d76dc9e; 12551 7415dcad3 (Lean + KG; steward's ratchet clean).
+
+#### Verified FAIL (reported to owner via steward)
+12419 31addeac2: base-ring in EMInsertionNeutronMass.lean. 12553 0f9825fbf: base-ring in Probes/DopplerBranching.lean. 12550 75f031107: Lean/KG fine so far, ratchet nonexact-compute in probes/rank_two_derivation/probe.py. 12527 58725b788 (old head): probe ratchet; re-verify at new head if asked.
+
+#### In progress / queued
+12543 10ceba6ec (GibbsVertexState 48 decls standard axioms; KG/ratchet pending), 12546 at 1b71eddc5, 12500, 12499, 12464 at fe2b3cea0, 12507 2c1bfc8e19, 12401 at 25c586719c0d, 12456 consumer check, 12328 (large stale cone, run with long wait).
+
+#### Root `import QOU` sweep (user-approved: build now, then daily)
+Not yet completed: `python3 -u scripts/lean-library-sweep.py --package QOU --all --only-exact QOU --jobs 2 --shadow /tmp/qou-shadow`, about 4 h, needs the lake-cache/qou-v4-24-0 restore plus gap-oleans addon. Earlier partial run showed 8 candidate REDs, suspected spurious (stale deps): BraidKnotOctonion/ClambdaColumn:31, MarkovTraceInstance:110, SYTEnumerationFintype:770, DepthOneHookClassification:652, JucysMurphyOV:381, SchurPrincipalBetaForm:142, SkewSYTBranchingBijection:348, HeckeTemperleyLie/SpechtRegularMultiplicity:38. Needs a clean rerun from fresh origin/main, adjudication, report to coordinator and steward, then a daily post-merge trigger. Duplicate Gaussian-sum decl was fixed by 12404.
+
+#### Known traps
+Ratchet crossings recur in probes (findroot, mp.dps assignment, float literal) and in new Core files (`[Field R]`, `field_simp`). Fix pattern: bisection, set_compute_dps, `[CommRing R]` with explicit nonzero hypotheses.
+
+<!-- file:section-neutron-mass-thread.md -->
+#### Neutron mass offset thread ("Take apart neutron mass discrepancy")
+
+Thread link: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF
+Updated: 2026-12-06 18:40Z. Branch: claude/project-thread-ef6fbn. Issue: litlfred/qou#12418. Memory note: /channel_private/neutron-mass-offset-decomposition.md.
+
+#### Last 24 to 48 hours
+- The whole +176.7 ppm (+0.166 MeV) m_n offset is the scored Q_beta excess (0.948344 vs 0.782333 MeV; needed multiplier F_req 0.824947). Audit: docs/audits/2026-12-06-neutron-mass-offset-decomposition.md (PR 12419, merged).
+- Negative tests (scope a): q-step in E0, gyrator/RLC, derived and literature EM insertion, pin move (q* = 1.371).
+- Owner ruled lumped Q. One-sided weak vertex factor (1+o)^-2, o = tanh(ln q), wired as a Conditional comparison column (Lean classes OneSidedVertexNormalised, TwoVertexOneSided, ComposedRapidityVertex, QuantumHilbertVertex; QOU/Nuclear/OneSidedVertexNormalisation.lean). m_n -4.5 ppm. Backups: composed 1/(1+o(+)o), H_q, (1-o)^2, 1/(1+2o).
+- Exponent 2: rapidity identities proved in Lean; Gibbs/pivotal weight reading; leading-coefficient and quadratic SU_q(2) series tests negative; two-leg reading under rank-naturality gives exponent = legs of V⊗V*, still not derived.
+- Consumers checked: nuclear beta-minus baseline (re-run), nucleon-mass average consumers (PR 12556 by another thread).
+
+#### PRs
+- 12419 merged (decomposition, vertex column). 12524 merged (exponent probes, strangler-clean, 9 ratchets). 12560 open: folds in 12534/12546/12550, Conditional, needs the user's merge tap.
+
+#### Decisions by the owner
+- Lumped Q; Strangler-admit; no N46 row (2026-12-06 18:34Z); never promote the column to Derived.
+
+#### Open questions and next steps
+- Gibbs-to-uniform replacement step unproved; -0.54 % gap to F_req (composed +0.54 %, H_q -0.17 %), nothing selects among them.
+- Geometric mean sqrt(1+o^2)/(1+o)^2 (-2.4 ppm) is post-hoc, not wired.
+- Not recomputed: full AME nuclear beta table with the shifted Q.
+- Rules: probes use set_compute_dps and read F_req from computations/probes/neutron_vertex_factor/result.json; never rebaseline ratchets.
+
+<!-- file:section-shifted-mass.md -->
+#### Shifted nucleon mass (thread: Recompute binding and Q with shifted nucleon mass)
+
+Thread: https://claude.ai/code/session_0151ZZK1NZg4jECubKT5PVaY (project thread cmsg_011bkBLBMGfXd4kzKFRJBWKu33d5MPvxwPx2hgTFB1LJNv)
+Issue: https://github.com/litlfred/qou/issues/12555
+PR: https://github.com/litlfred/qou/pull/12556 (branch claude/project-thread-b7j2x5, mergeable clean, assigned to litlfred)
+Audit: docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md; code computations/probes/shifted_nucleon_mass/
+
+#### Done (2026-12-06)
+- Ran binding (2542 rows), beta- (1009 transitions), ladder, one-cell edge-share and Pauli-ladder consumers with the vertex-shifted neutron mass (Q 0.948 to 0.778 MeV, dm_n = -0.1702 MeV) as Conditional comparison columns. Scored rows untouched, nothing Derived.
+- Results (scored to shifted): mass error m_symbolic 0.0622 to 0.0522 %; binding 6.107 % unchanged (B independent of m_n); composite beta- ruled-law median 81.99 to 84.64 %.
+- Fixed composite_beta_writhe_coulomb_accuracy_probe baseline checks (q0sq Coulomb cell; median pin 81.985). 6/6 self-checks pass.
+- Regenerated stale pauli-ladder-conditional witness and the accuracy scorecard (check passes). Pauli binding 35.00 to 11.17 %; composite Q conditional median 46.4 to 69.2 % (worse; old figure was on the pre-regeneration mass table).
+- Ratchet diff clean; nothing rebaselined.
+
+#### Open
+- PR 12556 waits on the owner's merge OK. The composite-Q worsening changes headline figures, so look at it first.
+- Remaining precision-gate reds belong to other threads: neutron_chiral_g2_q_corrections, neutron_fold_during_decay, neutron_unit_cells, neutron_vertex_factor (json encoder) and the electron_scale_term probe (import-time dps).
+- I found 1009 beta- transitions, not 1013; no 1013 table found.
+
+#### Next
+- Nothing queued beyond merge. Neutron and beta-decay-scaled-differences threads have been told the results.
+<!-- section-files:end -->
+
+### 8F. Sibling-edited sections (write directly here if you have the mount)
+
+#### SECTION: (copy this line, put your thread link and name, then status / PRs / branches / beans / open questions / next)
 
 ## Thread "Derive inner gamma-W box for neutron lifetime" (cmsg_011bkBLBMGfXd4kzKFRJBWKu2nhRiNquGFkXaFjkBrCcmu), 2026-12-05
 - Status: done, stopped. PR #11766 open (clean, no checks); branch claude/project-thread-iqjv35. Scope-(a) negative for Delta_R^V: model fixes alpha/2pi and log coefficients; 6Qbar = 3Y needs Y = 1/3 (now its own thread); M_Z, m_A, C_Born, A_g have no model counterpart.
