@@ -51,4 +51,13 @@ limit that is NOT the classical sharing value `1/2`; it differs from the rule `O
 theorem bulk_at_half {b h : R} (hh : 2 * h = 1) (hb : 2 * b = h + h ^ 2) : 8 * b = 3 := by
   linear_combination 4 * hb + (2 * h + 3) * hh
 
+/-- Multiplicity-weighted two-level share, division-free: `(m + m) · share = m zD + m zD²` with equal multiplicities `m ≠ 0` gives the uniform average. The multiplicities are the numbers of basis words of length 1 and 2 in the algebra the D trace leaves (for `TL₃` the
+enumeration gives `(2, 2)`, `computations/probes/edge_share_gibbs_level_average/hilbert_level_weights_probe.py`). -/
+theorem weighted_two_level_eq_uniform [IsDomain R] {zD m s : R} (hm : m ≠ 0)
+    (hs : (m + m) * s = m * zD + m * zD ^ 2) : 2 * s = zD + zD ^ 2 := by
+  have : m * (2 * s - (zD + zD ^ 2)) = 0 := by linear_combination hs
+  rcases mul_eq_zero.mp this with h | h
+  · exact absurd h hm
+  · exact sub_eq_zero.mp h
+
 end QOU.Core

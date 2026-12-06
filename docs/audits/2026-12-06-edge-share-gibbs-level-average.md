@@ -29,3 +29,18 @@ A bulk scan (diagnostic only) puts the optimum at 0.493 for the mean and 0.487 f
 - **Selection caution.** 0.494 against the scan optimum 0.493 (mean) is one matching number among scan values the table cannot separate from 0.4973 (D1). Not evidence for the reading over D1.
 
 Verdict: scope (a) for the jump (not derived); the reading survives as a consistent, parameter-free, slightly better bulk, with depth 2 untestable on this table. No row wired: the gain is 0.03 / 0.14 points and the premises (uniform levels, level count = cell count) are undeduced. Lean carrier compiled, no instance. If wired later it must be Conditional, linked to the carrier.
+
+## Hilbert-series angle (added after the owner asked for it; preregistered in `HILBERT_PREREGISTRATION.md` first)
+**Question.** Can the undeduced "uniform" premise come from the graded dimensions of the algebra the D trace leaves?
+
+**Enumeration (exact, in `hilbert_level_weights_probe.py`).** On three strands the D trace leaves the Temperley-Lieb quotient TL_3, 5 planar diagrams (= 1^2 + 2^2). Graded by minimal word length in e_1, e_2 its Hilbert series is 1 + 2t + 2t^2. Levels 1 and 2 have equal multiplicity 2, so the multiplicity-weighted level average is exactly the uniform average (Lean `weighted_two_level_eq_uniform`, exit 0). So "uniform" is no longer a bare assumption; it is a basis count. Remaining premises: level = word length, levels met = cell count, three-strand algebra.
+
+**Competing weights tested on the table (preregistered).**
+| arm | bulk | all mean % | all weighted % |
+|---|---|---|---|
+| TL_3 Hilbert (= G2) | 0.4940 | 2.875 | 1.998 |
+| V1 Molien fake-degree on surviving rows, level = rows (weights 1, 2q(1+q)) | 0.4171 | 6.391 | 5.542 |
+| V2 Plancherel f^2 (1, 4) | 0.4228 | 6.030 | 5.128 |
+V1 and V2 are worse than the production share 1/2 (6.107 / 4.554), so the table prefers basis-count weights over representation-dimension weights. My preregistered number for V2 (about 0.30) was wrong, because it used z = 1/2 (q = 1); at q0 it is 0.4228. The direction of Q2 held.
+
+**Honest limits.** This does not derive the jump, it does not make G2 independent evidence (the Hilbert weights give G2 by construction), and the choice between basis-count and representation-dimension weights is made on one table. Edges in three or more tetrahedra would test depth, and do not occur in the table. Nothing wired.
