@@ -35,8 +35,20 @@ with mp.workdps(50):
 
     print('\n== Part 2: q-dependent tetrahedron pieces at the muon pin vs s ==')
     def theta(l): c = mp.cosh(l); return mp.acos(c / (1 + 2*c))
-    def Vtet(l):  # Schlafli: dV = -3 l dtheta (6 equal edges, curvature -1)
-        return -3 * mp.quad(lambda x: x * mp.diff(theta, x), [0, l])
+    def Vtet(l):
+        # Exact closed form (Murakami-Yano / Ushijima) for the regular tetrahedron, all six dihedral
+        # angles theta, t = e^{i theta}: V = Im(U(z-) - U(z+))/2 with
+        # U(z) = (Li2(z) + 3 Li2(t^4 z) - 4 Li2(-t^3 z))/2 and z+- the roots of the quadratic
+        # c3 z^2 + c2 z + c1 = 0 left after the critical-point equation (1+t^3 z)^4 = (1-z)(1-t^4 z)^3
+        # loses its z=0 root and its z^4 term (t^12 = (t^4)^3).
+        # Checked against Schlafli quadrature (dV = -3 l dtheta): agrees to >= 48 digits at l = 0.05..1,
+        # reaches 3 Lambda(pi/3) as l -> infinity, and ~ l^3 -> 0 as l -> 0.
+        t = mp.expjpi(theta(l) / mp.pi); a = t**3; b = t**4
+        c1 = 4*a + 3*b + 1; c2 = 6*a**2 - 3*b**2 - 3*b; c3 = 4*a**3 + b**3 + 3*b**2
+        d = mp.sqrt(c2**2 - 4*c1*c3)
+        zp, zm = (-c2 + d) / (2*c3), (-c2 - d) / (2*c3)
+        U = lambda z: (mp.polylog(2, z) + 3*mp.polylog(2, b*z) - 4*mp.polylog(2, -a*z)) / 2
+        return mp.im(U(zm) - U(zp)) / 2
     print('validation: V_T(edge 30) =', mp.nstr(Vtet(S(30)), 12), ' ideal =', mp.nstr(V_IDEAL_TET, 12))
     q = q_mu; l = 2 * mp.log(q); h = q - 1/q; hb = 1 - 1/q
     th = theta(l); thE = mp.acos(S(1)/3)
