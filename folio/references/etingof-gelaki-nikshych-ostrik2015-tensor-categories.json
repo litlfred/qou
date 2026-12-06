@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "etingof-gelaki-nikshych-ostrik2015-tensor-categories",
+  "type": "book",
+  "title": "Tensor categories",
+  "author": [
+    {
+      "family": "Etingof",
+      "given": "Pavel"
+    },
+    {
+      "family": "Gelaki",
+      "given": "Shlomo"
+    },
+    {
+      "family": "Nikshych",
+      "given": "Dmitri"
+    },
+    {
+      "family": "Ostrik",
+      "given": "Victor"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "publisher": "American Mathematical Society",
+  "collection-title": "Mathematical Surveys and Monographs",
+  "collection-number": "205",
+  "note": "ACCESS: author-hosted PDF (362 pp., MIT), supplied by the owner; not placed in library/ or redistributed (light ingest). Light ingest 2026-12-06; PDF not placed in library/."
+}
