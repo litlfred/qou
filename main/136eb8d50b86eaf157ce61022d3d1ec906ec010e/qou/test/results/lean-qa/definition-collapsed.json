@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 12.9,
+  "output_sha256": "daf51dcdab3f8a8ffd3b5e29d70924bdc0e649649bf470d2b5ea35cea3eab986",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:409  newton_girard_two  (proof is `simp`/`unfold` over local def(s): elemSym1, elemSym2, newtonPow)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:415  newton_girard_three  (proof is `simp`/`unfold` over local def(s): elemSym1, elemSym2, elemSym3, newtonPow)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:421  newton_girard_four  (proof is `simp`/`unfold` over local def(s): elemSym1, elemSym2, elemSym3, elemSym4)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:430  newton_girard_five  (proof is `simp`/`unfold` over local def(s): elemSym1, elemSym2, elemSym3, elemSym4)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:650  c4_cubed_sub_c6_sq_eq_1728_disc  (proof is `simp`/`unfold` over local def(s): b2, b4, b6, b8)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:703  ec50e_integral_three_torsion_points  (proof is `simp`/`unfold` over local def(s): ec50E, evalPoly)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:830  card_eq_twelve  (proof is `simp`/`unfold` over local def(s): equivProd)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:867  one_mul_op  (proof is `simp`/`unfold` over local def(s): mulOp)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean:870  mul_op_one  (proof is `simp`/`unfold` over local def(s): mulOp)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/PolyhedralDomination.lean:110  toDomination_val  (proof is `simp`/`unfold` over local def(s): toDomination)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/PolyhedralDomination.lean:153  trivialFace_separates_nothing  (proof is `simp`/`unfold` over local def(s): Separates, trivialFace)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/GluedSphereKnotsTransfer.lean:155  chain_trace  (proof is `simp`/`unfold` over local def(s): s1, s2, s3)\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/ChainTraceProduct.lean:66  star_chain  (proof is `simp`/`unfold` over local def(s): chain)\n  ... and 5636 more",
+  "counts": {
+    "warn": 1
+  }
+}

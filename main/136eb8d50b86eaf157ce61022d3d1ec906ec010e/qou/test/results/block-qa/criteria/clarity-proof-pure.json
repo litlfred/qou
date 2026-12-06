@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "clarity-proof-pure",
+ "family": "statement",
+ "commit": "136eb8d50b86eaf157ce61022d3d1ec906ec010e",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 1
+ }
+}

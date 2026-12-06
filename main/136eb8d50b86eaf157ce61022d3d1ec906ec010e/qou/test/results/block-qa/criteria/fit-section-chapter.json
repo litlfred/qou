@@ -1,0 +1,17 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "fit-section-chapter",
+ "family": "other",
+ "commit": "136eb8d50b86eaf157ce61022d3d1ec906ec010e",
+ "counts": {
+  "pass": 835,
+  "warn": 4,
+  "unknown": 1853
+ },
+ "stale": 1853,
+ "by_reviewer": {
+  "agent:unknown": 1853,
+  "agent:pass": 835,
+  "agent:warn": 4
+ }
+}

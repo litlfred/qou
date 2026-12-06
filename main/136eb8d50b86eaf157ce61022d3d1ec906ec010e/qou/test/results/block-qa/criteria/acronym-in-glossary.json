@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "acronym-in-glossary",
+ "family": "other",
+ "commit": "136eb8d50b86eaf157ce61022d3d1ec906ec010e",
+ "counts": {
+  "pass": 292,
+  "warn": 339
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 292,
+  "script:warn": 339
+ }
+}
