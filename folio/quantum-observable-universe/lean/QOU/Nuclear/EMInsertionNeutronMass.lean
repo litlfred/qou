@@ -58,4 +58,34 @@ theorem shift_eq_flavour (q me qTotal qScored : R) (hq : q ≠ 0) (hq2 : q ^ 2 +
   unfold fV3
   field_simp
 
+
+/-! ## Which operators the insertion touches
+
+The summed pair charge `Q₁₂+Q₂₃+Q₁₃` is a scalar on each nucleon: `0` on the proton and
+`-1/3` on the neutron. So the insertion is central (commutes with every braid operator on the
+weight space), vanishes on the proton, and sees the neutron only through the plain trace of
+`V³ᴮ`. It carries no separate handedness information beyond that trace. -/
+
+theorem pairSum_proton :
+    (Q12p + Q23p + Q13p : Matrix (Fin 3) (Fin 3) R) = 0 := by
+  rw [QPairP_eq_sum]; rfl
+
+theorem pairSum_neutron (h3 : (3 : R) ≠ 0) :
+    (Q12n + Q23n + Q13n : Matrix (Fin 3) (Fin 3) R) = (-1 / 3 : R) • 1 := by
+  rw [QPairN_eq_sum h3]; rfl
+
+/-- The pair-sum operator commutes with every operator on the neutron weight space. -/
+theorem pairSum_neutron_central (h3 : (3 : R) ≠ 0) (M : Matrix (Fin 3) (Fin 3) R) :
+    (Q12n + Q23n + Q13n) * M = M * (Q12n + Q23n + Q13n) := by
+  rw [pairSum_neutron h3]; simp
+
+/-- The raw insertion depends on the braid only through `tr V³ᴮ`. -/
+theorem insertion_only_trace (q : R) (h3 : (3 : R) ≠ 0) :
+    trace (Kn q * ((Q12n + Q23n + Q13n) * borromeanV3B q)) -
+        trace (Kp q * ((Q12p + Q23p + Q13p) * borromeanV3A q)) =
+      (-1 / 3 : R) * q⁻¹ * trace (borromeanV3B q) := by
+  rw [pairSum_neutron h3, pairSum_proton, Kn]
+  simp [Matrix.trace_smul]
+  ring
+
 end QOU.Nuclear.EMInsertionNeutronMass
