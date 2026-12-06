@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-placeholder-stub",
+ "family": "proof-integrity",
+ "commit": "da9b70d494d44319a1ccdf2763145f15849b4cce",
+ "counts": {
+  "pass": 224
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 177,
+  "script:n/a": 86,
+  "agent:pass": 47
+ }
+}

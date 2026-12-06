@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 72.3,
+  "output_sha256": "1e7a6003436e5082f6526d94cc49b66340adf743d0c3c76049951d8af73904ae",
+  "output_head": "GREW   QOU/Transcendental/Zeta/HasseConvergence.lean  0 -> 26\nGREW   QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean  0 -> 14\nGREW   QOU/Transcendental/Zeta/KloostermanSelbergDual.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/PadicZetaKummer.lean  0 -> 6\nGREW   QOU/Transcendental/Zeta/SpectralLinearIndependence.lean  0 -> 5\nGREW   QOU/Transcendental/Zeta/WeilPositivity.lean  0 -> 5\nGREW   QOU/Transcendental/Zeta/ZetaGrowth.lean  0 -> 7\nDRAINED QOU/Transcendental/BraidKnotOctonion/CechSplit.lean  3 -> 1  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/NahmRegulator.lean  5 -> 4  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechChernClassH2.lean  15 -> 13  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean  29 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/SingleCrossingAlwaysBinds.lean  6 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean  3 -> 0  (lower the baseline)\nper-theorem debt: 7858 (baseline 7093), grew 110, drained 6, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

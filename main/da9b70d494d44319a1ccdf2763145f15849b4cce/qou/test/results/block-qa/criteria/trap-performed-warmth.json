@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-performed-warmth",
+ "family": "one-voice",
+ "commit": "da9b70d494d44319a1ccdf2763145f15849b4cce",
+ "counts": {
+  "pass": 3434
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 64,
+  "agent:pass": 3039,
+  "script:pass": 395
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "compute-lp-dual-present",
+ "family": "other",
+ "commit": "da9b70d494d44319a1ccdf2763145f15849b4cce",
+ "counts": {
+  "pass": 3499,
+  "fail": 3
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3499,
+  "script:fail": 3
+ }
+}

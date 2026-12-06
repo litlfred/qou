@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "structure-word",
+  "title": "Names asserting a structure the declaration lacks",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-structure-word-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 12.4,
+  "output_sha256": "fee32f1c93e8ad0add670e8248c7ec1558ee274a49c32610cc9b81290c2e47c0",
+  "output_head": "rev=WORKING TREE   provable=73271   unearned-structure-word=57\n   iff          18\n   unique       15\n   continuous   6\n   iso          6\n   injective    4\n   surjective   3\n   integrable   2\n   bijection    2\n   isomorphism  1\n[bijection] folio/quantum-observable-universe/lean/QOU/MassTheory/ContiguousLayoutAndTwoRowIsospinChannel.lean:67  twoRow_isospin_bijection_and_selfConjugate_cutoff\n        theorem twoRow_isospin_bijection_and_selfConjugate_cutoff (a b : ℕ) (hba : b ≤ a) : twoRowMassNumber a b + twoRowTwiceIsospin a b = 2 * a ∧ twoRowMassNumber a b - twoRowTwiceIsospin a b = 2 * b ∧ twoR\n[bijection] folio/quantum-observable-universe/lean/QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean:193  k4_tait_bijection_and_k5_obstruction\n        theorem k4_tait_bijection_and_k5_obstruction : (∀ u v : Fin 4, k4TaitEdgeColour u v = k4TaitEdgeColour v u) ∧ (∀ u v w : Fin 4, u ≠ v → u ≠ w → v ≠ w → k4TaitEdgeColour u v ≠ k4TaitEdgeColour u w) ∧ (",
+  "counts": {
+    "warn": 1
+  }
+}
