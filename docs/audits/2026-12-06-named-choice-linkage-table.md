@@ -62,3 +62,14 @@ graph LR
 3. **L4**: bar parity gives an exact, data-free screen on N43's four readings.
 
 Not done: no Lean written, no row text changed, L9 and L3 await sources.
+
+## 5. Leads from the Gibbs survey (PR 12546, unmerged; relayed by its thread, not re-read here)
+
+| ID | Rows | Kind | Lead | Status |
+|---|---|---|---|---|
+| L12 | N32 | supports | `q <-> 1/q` swaps the Gibbs weights `p+`, `p-`, so antiparticle weights are Gibbs at `1/q` | Reading; pending 12546 |
+| L13 | N15 | constrains | Gibbs on `V_1` is `q/[2]`, not `1/2`, consistent with the 12-05 audit | pending 12546 |
+| L14 | N13 | third route | Markov property forces pivotal `D`, `z_r = q^r/[r]` for `r = 2,3,4` | pending 12546 |
+| L15 | N33, N34 | no link | pivotal structure does not flip with braid sign; rank stays an axiom | pending 12546 |
+
+None applied to the register; add after 12546 merges and the claims are re-read.
