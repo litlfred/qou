@@ -8,11 +8,12 @@ import mpmath as mp
 import spacing_radius_law_probe as P
 import tetrahedral_3d_simplicial_binding as TB
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default
 from q_parameter import q_at
 from codata_constants import M_E_MEV
 P.DIAG = True
 score, var = P.main()
-mp.mp.dps = 40
+set_compute_dps(40)
 summ = json.load(open(os.path.join(COMPD, "mass-table-comprehensive.witness.json")))["data"]["summary"]
 ev = TB.TetrahedralSimplicialEvaluator(q_at(85), mp.mpf(str(M_E_MEV)), mp.mpf(summ["m_p_pred_MeV"]), max_a=430)
 ev._fcc_pts = TB.build_fcc_shell_ordering(430, layers=False); ev._comp_cache.clear(); ev._zn_cache.clear()
@@ -41,5 +42,5 @@ for k, r in res.items():
     r["decoy_pct_qbeta"] = sum(1 for x in nq if x <= qv)/2
     r["decoy_pct_binding"] = sum(1 for x in nb if x <= bv)/2
 res["null_range"] = {"qbeta": [mp.nstr(min(nq)*100,5), mp.nstr(max(nq)*100,5)], "binding": [mp.nstr(min(nb)*100,5), mp.nstr(max(nb)*100,5)]}
-json.dump(res, open(os.path.join(HERE, "coordination_ladder_result.json"), "w"), indent=1, default=str)
-print(json.dumps(res, indent=1, default=str))
+json.dump(res, open(os.path.join(HERE, "coordination_ladder_result.json"), "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

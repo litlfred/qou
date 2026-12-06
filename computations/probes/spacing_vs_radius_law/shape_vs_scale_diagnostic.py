@@ -6,6 +6,7 @@ Shapes: radius (A*d const), fixed omega matched to radius at A=40, and radius * 
 import json, sys
 from pathlib import Path
 from mpmath import mp, mpf
+from qou_substrate.witness import _mpf_strict_json_default
 sys.path.insert(0, str(Path(__file__).parent))
 import spacing_radius_law_probe as P
 P.DIAG = True
@@ -24,4 +25,4 @@ for name, f in shapes.items():
             best = v
     out[name] = {"best_scale": best[1], "qbeta_median_pct": best[2], "binding_median_pct": best[3]}
     print(name, out[name], flush=True)
-json.dump(out, open(Path(__file__).parent / "shape_vs_scale.json", "w"), indent=1)
+json.dump(out, open(Path(__file__).parent / "shape_vs_scale.json", "w"), indent=1, default=_mpf_strict_json_default)

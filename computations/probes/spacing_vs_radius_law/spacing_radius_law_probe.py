@@ -18,7 +18,9 @@ Float64 is not used for results; random exponents only choose the decoy shape.
 from __future__ import annotations
 import json, random, sys
 from pathlib import Path
-from mpmath import mp, mpf, pi, findroot, sqrt
+from mpmath import mp, mpf, pi, sqrt
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.precision import set_compute_dps
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
@@ -29,7 +31,7 @@ from q_parameter import q_at
 from codata_constants import M_E_MEV
 import pauli_ladder_conditional as plc
 
-mp.dps = 40
+set_compute_dps(40)
 H = mpf(100)
 MASS = COMP / "mass-table-comprehensive.witness.json"
 T3D = COMP / "probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"
@@ -38,7 +40,10 @@ BANDS = plc.BANDS
 
 
 def n_of_a(a):
-    return findroot(lambda n: 2 * n * (n + 1) * (n + 2) - 3 * mpf(a), mpf(a) ** (mpf(1) / 3))
+    """Real root n of 2n(n+1)(n+2) = 3a in closed form: n = m - 1, m^3 - m = 3a/2 (Cardano, exact radicals)."""
+    h = mpf(3) * mpf(a) / 4
+    d = mp.sqrt(h * h - mpf(1) / 27)
+    return mp.cbrt(h + d) + mp.cbrt(h - d) - 1
 
 
 DIAG = False
@@ -141,8 +146,8 @@ def main():
            "omega_ref": {k: plc.s(v, 8) for k, v in ref.items()}, "variants": res,
            "null": {"draws": 400, "binding_median_range": [plc.s(min(null_b) * H, 5), plc.s(max(null_b) * H, 5)],
                     "qbeta_median_range": [plc.s(min(null_q) * H, 5), plc.s(max(null_q) * H, 5)]}}
-    (HERE / "result.json").write_text(json.dumps(out, indent=1, default=str))
-    print(json.dumps(out, indent=1, default=str))
+    (HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

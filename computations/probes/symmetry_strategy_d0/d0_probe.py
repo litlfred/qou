@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.pa
 sys.path.insert(0, COMPD)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import _mpf_strict_json_default
 set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from coulomb_energy import coulomb_energy_mev
@@ -109,8 +110,8 @@ def shape_test(t):
         res[name] = {"ratios": [mp.nstr(x,5) for x in r], "spread_max/min": mp.nstr(max(r)/min(r),4)}
     return res
 out["shape_test_all_points"] = shape_test(tgt); out["shape_test_one_sided"] = shape_test(tgt1)
-json.dump(out, open(os.path.join(HERE,"result.json"),"w"), indent=1, default=str)
-print(json.dumps(out, indent=1, default=str))
+json.dump(out, open(os.path.join(HERE,"result.json"),"w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 # ---- D0-b: first-difference secant check on one-sided odd-A chains (strategy Round 4 s3.1) ----
 R = lambda r: (r["B"] + r["C"]) - r["S"]          # missing = AME(+Coulomb) minus model strong, sign as the curvature rows
@@ -161,5 +162,5 @@ for k, dct in dc.items():
             v = [x for (c, A), xs in dct.items() if c == cls and lo <= A <= hi for x in xs]
             if v: res_c[k][cls][f"{lo}-{hi}"] = {"n": len(v), "median_missing_c2A": mp.nstr(med(v), 5)}
 out["D0c_even_A_step2"] = res_c
-json.dump(out, open(os.path.join(HERE,"result.json"),"w"), indent=1, default=str)
-print(json.dumps({k: out[k] for k in ("D0b_secant","D0c_even_A_step2")}, indent=1, default=str))
+json.dump(out, open(os.path.join(HERE,"result.json"),"w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps({k: out[k] for k in ("D0b_secant","D0c_even_A_step2")}, indent=1, default=_mpf_strict_json_default))

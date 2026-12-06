@@ -8,7 +8,9 @@ is compared with the decoy gains (percentile). The best f is a fit location, rep
 import json, random, sys
 from pathlib import Path
 from mpmath import mp, mpf
-mp.dps = 30
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 HERE = Path(__file__).resolve().parent
 rows = json.loads((HERE.parents[0] / "binding_error_budget" / "rows_cache.json").read_text())["rows"]
 F = mpf
@@ -67,4 +69,4 @@ for name in ("edge", "face", "tet", "hinge", "coulomb", "shell"):
         "f_at_grid_edge": bf_b[0] in (GRID[0], GRID[-1]) or bf_q[0] in (GRID[0], GRID[-1]),
     }
     print(name, res["terms"][name], flush=True)
-(HERE / "result.json").write_text(json.dumps(res, indent=1))
+(HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))

@@ -7,7 +7,9 @@ Gate (strategy file): L_rob(g) < L_rob(1) AND percentile <= 5 %. mpmath only; ra
 import json, random
 from pathlib import Path
 from mpmath import mp, mpf
-mp.dps = 30
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 HERE = Path(__file__).resolve().parent
 per = [d for d in json.loads((HERE / "result.json").read_text())["per_chain"] if d["one_missing"] is not None]
 A = [d["A"] for d in per]
@@ -30,7 +32,10 @@ def spear(x, y):
     num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
     return num / mp.sqrt(sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry))
 def n_of(a):
-    return mp.findroot(lambda n: 2 * n * (n + 1) * (n + 2) - 3 * mpf(a), mpf(a) ** (mpf(1) / 3))
+    """Real root n of 2n(n+1)(n+2) = 3a in closed form: n = m - 1, m^3 - m = 3a/2 (Cardano, exact radicals)."""
+    h = mpf(3) * mpf(a) / 4
+    d = mp.sqrt(h * h - mpf(1) / 27)
+    return mp.cbrt(h + d) + mp.cbrt(h - d) - 1
 
 cands = {
     "constant (radius law, A*d const)": lambda i: mpf(1),
@@ -56,5 +61,5 @@ for nm, Y in (("Y0_total", Y0), ("Y1_minus_4akin", Y1)):
         res["cands"][cn] = {"L_rob": mp.nstr(L, 5), "decoy_percentile": pct, "abs_spearman_A": mp.nstr(abs(spear(A, r)), 4),
                             "beats_constant": bool(L < base), "gate_pass": bool(L < base and pct <= 5)}
     out["inputs"][nm].update(res) if nm in out["inputs"] else out["inputs"].__setitem__(nm, res)
-(HERE / "p1_result.json").write_text(json.dumps(out, indent=1))
-print(json.dumps(out, indent=1))
+(HERE / "p1_result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
