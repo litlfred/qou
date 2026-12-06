@@ -308,6 +308,7 @@ import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
 import QOU.Core.PolylogTermAlgebra
+import QOU.Core.PolylogCoefficientIdentities
 import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
@@ -795,6 +796,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
+import QOU.Core.TwistFillingNZAlgebra
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
