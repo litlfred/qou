@@ -398,3 +398,13 @@ What this does and does not close of the section 22 list: it supplies the Mathli
 - **N30 mixed pair channels:** I found only the flavour-blindness note (same word V³ for p and n; N30 as written cannot see weight vectors). I did not find the pair-channel definitions the owner's memory refers to, so not tested.
 
 Verdict for the owner's question "does the symmetry constrain the asymmetric terms": **open, with one lead**. The p ↔ n asymmetry is the bar-odd sector difference, which forces the form −h·t if the sector traces agree. Everything else (weak side and exponent, share switch point, Coulomb path-length choice) is not fixed by the swap. Nothing is wired; all Conditional.
+
+## 28. "Try": the n-p unit lead, checked against the corpus (it is already there)
+
+Literature first, and it changed the answer: the corpus already holds the lead I called Conditional in section 27. `FlavourWeightSplitPivotalSkewHowe.lean` proves the pivotal weights (q on the three uud states, q⁻¹ on the three udd states), `pivotal_proton_minus_neutron_eq_neg_epsFlavourV3`, and the bar-oddness `fV3_bar_odd`; `2026-12-04-flavour-c1-labelled-trace.md` states `tr_{W_p}(V³) = tr_{W_n}(V³) = −P(q)/q⁶` and `ε_n − ε_p = fV3`.
+
+1. **Sector traces agree: yes, already proved in the corpus.** Reason (Schur-Weyl, my reading of why): V^⊗3 = V_{3/2}⊗(3) ⊕ V_{1/2}⊗(2,1), so the weight +1/2 and −1/2 spaces are both (3) ⊕ (2,1) as H_3-modules, hence every word in H_3 has the same trace on both. I did not re-prove this in Lean; the corpus lemma is the proof of record.
+2. **Coefficient: fixed, no free parameter.** Independent exact check (sympy): with V = σ0σ1⁻¹ having trivial character (1) and the (2,1) block having det 1 and trace T = −(1+h²), tr_W(V³) = 1 + T³ − 3T = −(q¹² − 3q¹⁰ + 3q⁸ − 5q⁶ + 3q⁴ − 3q² + 1)/q⁶, which is exactly −polyP/q⁶ of the corpus. So ε_n − ε_p = −h · tr_W(V³)/[2]³ = fV3 with no further coefficient.
+3. **Data.** At the proton pin |fV3| = 0.0769805346. The needed |ε| (corpus, 0.78233343/4.54503176) is 0.1721293648. Ratio 2.23601155, which is the already-flagged multiplier M = 2.2360116 of `2026-12-05-qbeta-needed-multiplier-sqrt5-flag.md` (5.6e-5 below √5, flagged there as no hit). So nothing new: the same flag, now seen to be the ratio of the needed value to the symmetric-trace value fV3. I did not run a decoy null on it; I did not find the decoy-null definition. Scope (a), nothing wired.
+
+Negative: the symmetry does not produce the factor 2.236; it only forces the form (bar-odd, proportional to h). The sign convention (u carries q) is the corpus's section 5 sign bit.
