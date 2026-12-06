@@ -14,7 +14,7 @@ assert mu / kappa == -rho
 lin_over_quad = (8 * kappa - 2 * mu) / (kappa - mu)
 split = E0 * D
 # P4/P5 checks
-assert abs(float(rho) - 0.786081579858718) < 1e-12
+assert abs(rho - F('0.786081579858718')) < F(1, 10**12)
 res = {
  "label": "Reading, mean-field uniform pair scale; not Derived; no instance wired",
  "kappa_MeV": mp.nstr(mp.mpf(kappa.numerator) / kappa.denominator, 40),

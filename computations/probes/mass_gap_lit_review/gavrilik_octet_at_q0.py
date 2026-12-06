@@ -12,9 +12,13 @@ def res(q):
 for name, q in [('1', mpf(1)), ('q0', q0), ('q0^(1/3)', q0**(mpf(1)/3)), ('q0^(2/3)', q0**(mpf(2)/3))]:
     d, r = res(q)
     print(name, mp.nstr(q, 12), 'residual MeV', mp.nstr(d, 8), 'rel', mp.nstr(r, 5))
-# roots of residual in x=q^2 for context
-from mpmath import findroot
+# roots of residual in x=q^2 for context. Exact: x*res = (L-X)x^2 + (L+S-N-X)x + (L-N)
+# (since [3]=x+1+1/x, [2](N/q+qX) = N(1+1/x)+X(x+1)), so the roots are the closed-form quadratic roots.
+_a = M['L'] - M['X']; _b = M['L'] + M['S'] - M['N'] - M['X']; _c = M['L'] - M['N']
+_disc = _b**2 - 4*_a*_c
+_roots = [(-_b + sg*mp.sqrt(_disc))/(2*_a) for sg in (1, -1)] if _disc >= 0 else []
 for g in (1.07, 0.9):
-    try:
-        x = findroot(lambda x: res(mp.sqrt(x))[0], g); print('root x', mp.nstr(x, 8), 'q', mp.nstr(mp.sqrt(x), 8))
-    except Exception as e: print('no root', g, e)
+    if _roots:
+        x = min(_roots, key=lambda r: abs(r - g)); print('root x', mp.nstr(x, 8), 'q', mp.nstr(mp.sqrt(x), 8))
+    else:
+        print('no root', g)
