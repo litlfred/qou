@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T13:57:10.483152+00:00",
-  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
+  "computedAt": "2026-12-06T20:05:18.662610+00:00",
+  "commitSha": "e0b6e10900975f82f71ab6ecf47026563448bca1",
   "assertions": [
     {
       "name": "no_q0_flip",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 4,
   "computation": "q0-anchor-consistency-audit",
   "scriptFile": "q0_anchor_consistency_audit.py",
   "scriptHash": "e7ef14f0a293",
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -44,13 +44,8 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -62,16 +57,16 @@
   "description": "Flip-flop detector: enforces that each witness's q0Value matches the canonical pin for its q0Anchor (muon vs proton). Q0_FLIP is a CI-failing anchor/value disagreement. Anchor recording landed in PR #4020. Q0_INDEPENDENT records a producer that never reads q₀ at all — a positive, producer-declared statement, distinct from Q0_AMBIGUOUS (depends on q₀, pin undetermined) and from Q0_ANCHOR_MISSING (nothing recorded). Q0_ANCHOR_UNRECOGNISED is an anchor label that maps to no pin, so NO comparison was made — also CI-failing, because 'could not check' is not green, but not a flip and counted apart from one.",
   "data": {
     "counts": {
-      "Q0_OK": 2164,
+      "Q0_OK": 2165,
       "Q0_AMBIGUOUS": 20,
       "Q0_AMBIGUOUS_NO_REASON": 10,
-      "Q0_INDEPENDENT": 397,
+      "Q0_INDEPENDENT": 396,
       "Q0_INDEPENDENT_NO_REASON": 6,
       "Q0_COMPARISON": 60,
       "Q0_COMPARISON_NO_REASON": 0,
       "Q0_COMPARISON_NO_VALUES": 7,
       "Q0_ANCHOR_MISSING": 1371,
-      "Q0_VALUE_MISSING": 182,
+      "Q0_VALUE_MISSING": 183,
       "Q0_AUDIT_EXEMPT": 102,
       "Q0_PARSE_ERROR": 0,
       "Q0_ANCHOR_UNRECOGNISED": 0,
@@ -770,10 +765,6 @@
         },
         {
           "witness": "c-alpha-from-Q-beta-trace.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "c3-hopf-habiro-analysis.witness.json",
           "detail": ""
         },
         {
@@ -3701,7 +3692,15 @@
           "detail": ""
         },
         {
+          "witness": "mass-ratio-vs-filling.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "x050-50a-hecke-gate-probe.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "yd-exact.witness.json",
           "detail": ""
         },
         {
@@ -3938,10 +3937,6 @@
         },
         {
           "witness": "qbeta-c3-borel-pade-deformed-rungs.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qbeta-c3-closure-piecewise-fibre-archimedean-probe.witness.json",
           "detail": ""
         },
         {
@@ -9863,6 +9858,10 @@
           "detail": ""
         },
         {
+          "witness": "final-attempt.witness.json",
+          "detail": ""
+        },
+        {
           "witness": "alpha-cluster-share.witness.json",
           "detail": ""
         },
@@ -9948,6 +9947,14 @@
         },
         {
           "witness": "yd-fresh.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "downstream.witness.json",
+          "detail": ""
+        },
+        {
+          "witness": "edge-share-unknown-mechanism.witness.json",
           "detail": ""
         },
         {
@@ -12799,10 +12806,6 @@
           "detail": ""
         },
         {
-          "witness": "qbeta-composite4-fibre-root-of-unity-probe.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "qbeta-composite4-wenzl-qpochhammer-first-probe.witness.json",
           "detail": ""
         },
@@ -13540,10 +13543,6 @@
         },
         {
           "witness": "weak-scale-crossing-count-nv.witness.json",
-          "detail": ""
-        },
-        {
-          "witness": "qbeta-c3-three-rung-probe.witness.json",
           "detail": ""
         },
         {
@@ -15969,10 +15968,6 @@
           "detail": ""
         },
         {
-          "witness": "qbeta-rung1-div25-framing-squared-test.witness.json",
-          "detail": ""
-        },
-        {
           "witness": "qbeta-scored-element-is-not-gamma-gamma-produced.witness.json",
           "detail": ""
         },
@@ -16606,6 +16601,10 @@
         },
         {
           "witness": "mirror-placement.witness.json",
+          "detail": "anchor=proton"
+        },
+        {
+          "witness": "beta-error-floor.witness.json",
           "detail": "anchor=proton"
         },
         {
