@@ -277,11 +277,12 @@
    "null_hits_expected": "0.173717792761"
   },
   "P5": {
-   "q_star": "1.37140895693",
-   "dq_over_q_pct": "23.5527",
+   "method": "first-order closed form, no root finder",
+   "q_star": "1.65275257285",
+   "dq_over_q_pct": "48.8995",
    "dlnQ_dlnq": "-0.483386",
-   "m_p_at_q_star_MeV": "62.1321832675",
-   "m_p_shift_ppm": "-933780.21",
+   "m_p_at_q_star_MeV": "-5.27442638654",
+   "m_p_shift_ppm": "-1005621.4",
    "pin_can_absorb": false
   }
  }

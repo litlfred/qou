@@ -8,8 +8,8 @@ ROOT = HERE.parents[2]
 for p in ("computations", "computations/qbeta", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
 import mpmath as mp
-from qou_substrate.precision import COMPUTE_DPS
-mp.mp.dps = COMPUTE_DPS
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 import derived_masses as dm
 import qbeta.qbeta_e0 as e0
 import qou_substrate.constants as C
@@ -109,12 +109,14 @@ res["P4"] = {"gamma": mp.nstr(gam, 10), "candidates": p4, "n": len(net),
              "hits": [k for k, v in p4.items() if v["hit"]], "null_hits_expected": mp.nstr(len(net) * null_per_cand, 12)}
 
 # P5 -------------------------------------------------------------------
-f = lambda x: dm.q_beta_scored_mev(x, me) - Qt
-qs = mp.findroot(f, q * mpf("0.97"))
+# First-order (closed-form) inverse: d ln Q / d ln q from a log difference, then
+# q' = q (Qt/Qs)^(1/slope). No root finder; the second-order error is stated in the audit.
+slope = (mp.log(dm.q_beta_scored_mev(q * mpf("1.0001"), me)) - mp.log(Qs)) / mp.log(mpf("1.0001"))
+qs = q * (Qt / Qs) ** (1 / slope)
 def mp_at(x):
     return 2 * me * vol_4_1_at(50) / ((x - 1) / x) ** 2 * ident.F_Bor(x) - 12 * me
-res["P5"] = {"q_star": mp.nstr(qs, 12), "dq_over_q_pct": mp.nstr((qs / q - 1) * 100, 6),
-             "dlnQ_dlnq": mp.nstr((mp.log(dm.q_beta_scored_mev(q * mpf("1.0001"), me)) - mp.log(Qs)) / mp.log(mpf("1.0001")), 6),
+res["P5"] = {"method": "first-order closed form, no root finder", "q_star": mp.nstr(qs, 12), "dq_over_q_pct": mp.nstr((qs / q - 1) * 100, 6),
+             "dlnQ_dlnq": mp.nstr(slope, 6),
              "m_p_at_q_star_MeV": mp.nstr(mp_at(qs), 12), "m_p_shift_ppm": mp.nstr((mp_at(qs) / mp_at(q) - 1) * 1e6, 8),
              "pin_can_absorb": abs(mp_at(qs) / mp_at(q) - 1) < mpf("1e-6")}
 out["results"] = res

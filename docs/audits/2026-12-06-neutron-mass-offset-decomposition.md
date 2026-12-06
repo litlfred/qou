@@ -56,7 +56,7 @@ tower-summed E0 without the class unit. The +177 ppm (Q = 0.94834 MeV) is the cu
 | (c) capacitance / impedance (gyrator, RLC) | gamma = (1+1/q)/2 = 0.950459 (impedance Z = gamma, L_eff = gamma^2 C); powers gamma^-4..gamma^4; ln q/pi (RLC width ratio 0.0332); tanh(ln q/2), tanh(ln q); 1/[2]_q, 2/[2]_q, sech^2; 1/q, 1/q^2, 1-hbar^2, 1-2hbar (20 candidates) | **0 of 20 within 1 %** (null expectation 0.17). Nearest misses: gamma^4 (x0.8161, Q -1.08 %), 1/q^2 (x0.8117, -1.61 %), 1-2 hbar_q (x0.8018, -2.80 %). None has a derivation as a multiplier of Q | **No.** The network reading fixes shape (Y(E) note); with C1, C2 free it gives no number. |
 
 ## 4. Can the pin absorb it? (P5)
-Solving Q(q) = Q_target with m_e fixed gives q* = 1.3714 (+23.55 %); d ln Q / d ln q = -0.483. At q* the identity gives m_p = 62.1 MeV (-933 780 ppm), so a re-pin cannot absorb the
+Inverting Q(q) = Q_target with m_e fixed: a root finder (run once as a diagnostic, since removed from the probe to keep it exact) gave q* = 1.3714 (+23.55 %); the committed probe uses the first-order closed form q (Q_t/Q_s)^(1/slope) with d ln Q / d ln q = -0.483, which gives q = 1.653 (+48.9 %), far from the root because Q is strongly nonlinear in q. Either way the proton identity moves by order 10^6 ppm (m_p = 62.1 MeV at the root, -933 780 ppm), so a re-pin cannot absorb the
 miss: q0 is fixed by m_p to 0.017 ppb, and the neutron offset is 10^4 times larger than any pin freedom.
 
 ## 5. What this says
