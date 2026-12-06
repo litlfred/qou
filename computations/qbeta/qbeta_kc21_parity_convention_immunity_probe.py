@@ -109,7 +109,7 @@ C2 = mp.mpf("-1")  # Lean-proved Taylor-exact rung (C-frame object, PR #5107)
 
 # Committed corpus value for the C-frame extraction at the proton pin
 # (registry section 9f window endpoint; qbeta-c3-barodd-sleak.witness.json).
-CORPUS_C3_PROTON = mp.mpf("-2.06934258")
+CORPUS_C3_PROTON = __import__("qbeta.qbeta_utils",fromlist=["x"]).c3_proton_extracted(60)
 
 # eps ladder: six decades, so a parity that held only at linear order in eps
 # would be caught at the large end.

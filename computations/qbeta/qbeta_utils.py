@@ -490,7 +490,7 @@ def c3_proton_extracted(dps: int | None = None) -> mpf:
     mpf(M_E_MEV)` (CODATA 2022). At 70 dps it reproduces the committed
     `qbeta-ck-cache.witness.json` value (regenerated 2026-12-06: -1.7604548583...;
     it read -2.0693425771... while that witness was computed against the AME-2020
-    direct Q 0.78233341). sigma(c_3) from sigma(Q) alone is `c3_sigma_at_q`.
+    direct Q 0.78233356). sigma(c_3) from sigma(Q) alone is `c3_sigma_at_q`.
 
     WHY THIS EXISTS (2026-10-13, owner-authorised trace). Seven probes typed
     `c_3 = -2.0693425728`, which is 4.3e-9 (2.1e-9 relative) from every
