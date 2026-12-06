@@ -1,0 +1,49 @@
+# Light ingest of 16 uploaded papers (2026-12-06)
+
+Standing rule (owner 2026-12-04, "Light ingest unless a particular result then snapshot"): a `folio/references` entry with an ACCESS line, no full text in public qou, and a snapshot only where a derivation cites one result. No derivation here cites a specific result from these papers, so nothing is snapshotted. Nothing in this note is an empirical input to a proof.
+
+The request listed 17 files. **Only 16 arrived. `0704.1503v2` (the 17th) never reached the container; please re-attach it.** (`0704.1503` is cited by `morrison2007-thesis`, `calegari-morrison-snyder2011` and `morrison2009-g2-surjects` as a related-work number, but its title was not read, so no identification is claimed.) The sibling audit `2026-12-06-uploads-33-files-ingest-and-routing.md` (PR 12538) is not on `main` yet, so duplicates were checked against `folio/references/` and `library/` directly.
+
+## Already held (no new entry)
+
+| File | Held as | Note |
+|---|---|---|
+| 0801.0129v3 | `bazhanov-mangazeev-sergeev2008`, `library/arxiv-0801.0129v3` | Quantum geometry of 3-dimensional lattices |
+| 9511223v1 | `ram1997`, `library/arxiv-math-9511223v1` | seminormal representations |
+| 0503040v3 | `vershik-okounkov2005`, `library/arxiv-math-0503040v3` | |
+| 9402242v1 | `foot1994` | Koide note |
+| 1101.5525v1 | `rodejohann2011` | Extended empirical fermion mass relation |
+| 9407214v1 | `koelink1994b` | entry marked UNVERIFIED for journal fields; the PDF confirms authors and title; journal not on page 1 |
+| 6j.pdf | `turaev-viro1992` | Topology 31 (1992) 865-902, confirmed by the PDF header |
+
+## New entries (9)
+
+| File | Entry | Journal fields |
+|---|---|---|
+| 1007.5217v2 | `barry-rodejohann2011` | UNVERIFIED (from memory) |
+| 1105.3911v2 | `barry-rodejohann-zhang2011` | UNVERIFIED |
+| 1106.1334v3 | `rodejohann2011review` | UNVERIFIED |
+| 0401323v2 | `ram-calibrated1998` | none recorded (preprint) |
+| 1012.2719v2 | `koelink-van-pruijssen-roman2012` | UNVERIFIED |
+| 9605040v1 | `koelink1996qkrawtchouk` | UNVERIFIED |
+| Quanta.pdf | `kauffman-lomonaco-tqit` | no date or venue on the PDF; title and authors only |
+| 0706.3077v2 | `bazhanov-mangazeev-sergeev2008fv` | Phys. Lett. A 372 (2008) 1547, as recorded in the existing `library/arxiv-0706.3077v2/licence.json` |
+| wu-potts.pdf | `wu1982potts` | Rev. Mod. Phys. 54, 235 (1982), read off the scan's first page; scan is image-only (no text layer, 34 pages) |
+
+Crossref and arXiv are blocked in this container, so no DOI was resolved. Unverified fields are labelled as such in each entry's note.
+
+`references.bib` was **not** regenerated: it was already out of date on this branch before my change (`check-references-bib.ts` reports drift at line 2382 with and without these entries). The nine entries pass registry validation on import.
+
+## Routing
+
+| Topic | Papers | Owner |
+|---|---|---|
+| Koide relation and its neutrino extension | foot1994, 1101.5525, 1106.1334 | electron mass origin (bean qou-2k68, PR 11298); the Koide label work |
+| Neutrino mass sum-rules, sterile neutrinos | 1007.5217, 1105.3911 | none: particle phenomenology, no gap; held for reference only |
+| Jucys-Murphy / seminormal / calibrated Hecke representations | 0401323, 9511223, 0503040 | mass tower and H_n(q) seminormal work (exact-forms milestone qou-sdx0) |
+| q-Askey, Askey-Wilson, q-Krawtchouk, matrix-valued polynomials on SU(2) | 9407214, 9605040, 1012.2719 | q-Askey dispersion audit (PR 11039 thread) |
+| Tetrahedron equation, Faddeev-Volkov, lattice integrability | 0801.0129, 0706.3077 | edge-share and Y-Delta threads; F12 mass-tower bibliography |
+| Potts / Tutte / Fortuin-Kasteleyn | wu-potts | Y-Delta / Tutte-Potts literature note (`yd-rmatrix-literature`) |
+| Quantum 6j-symbols, state sums, topological quantum computation | 6j, Quanta | Pachner / pentagon block; Kauffman-Lomonaco held entries |
+
+None of these papers closes an open gap, and no claim in the corpus changed.
