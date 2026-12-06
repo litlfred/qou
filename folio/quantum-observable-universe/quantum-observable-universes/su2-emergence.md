@@ -1,3 +1,5 @@
+**Theorem (conditional on [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality)).** The rank conclusion $N = 2$ below rests on the classical count of the antisymmetric channel; the subgroup conclusion does not.
+
 Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}, and let $V$ denote the :refterm[fundamental object]{#fundamental-object} of its fibre, of dimension $N$. Suppose
 
 1. **(volume)** the volume form is non-degenerate in the strong sense $\Lambda^2 V \cong \mathbb{1}$, equivalently $\dim \Lambda^2 V = 1$; and
