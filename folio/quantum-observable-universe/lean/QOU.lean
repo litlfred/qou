@@ -2577,6 +2577,12 @@ import QOU.StandardModel.AlphaEmBlochCatalanConditionalDischarge
 import QOU.Transcendental.StandardModel.AlphaEmBlochSuslinRealBridge
 import QOU.Transcendental.StandardModel.AlphaEmDysonChain
 import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
+import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
+import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
+import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
+import QOU.Core.AlphaEmFormBFormCAlgebra
+import QOU.Core.InnerRadiativeBoxAlgebra
+import QOU.Core.TwoStageFunctionalAdd
 import QOU.Transcendental.MassTheory.DeltaB3DilogIntegral
 import QOU.MassTheory.PhysicsProofGapsClosure
 import QOU.Observations.NVTowerDepthNinetyBridge

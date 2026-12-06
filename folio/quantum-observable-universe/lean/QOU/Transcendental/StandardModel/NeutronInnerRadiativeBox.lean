@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic
 import QOU.StandardModel.NeutronInnerCharges
+import QOU.Core.InnerRadiativeBoxAlgebra
 
 /-!
 # Inner radiative correction `Δ_R^V` to neutron decay: what the model fixes
@@ -34,6 +35,8 @@ identification or supplies `M_Z`, `m_A`, `C_Born` or `A_g` from the model.
 
 namespace QOU.StandardModel.NeutronInnerRadiativeBox
 
+open QOU.Core.InnerRadiativeBoxAlgebra (bracketOf bracketOf_scale affine_shift)
+
 
 /-! ## Section 2: the decomposition as a conjecture class -/
 
@@ -41,7 +44,7 @@ section Box
 
 /-- The bracket of the inner correction, `3 ln(M_Z/m_p) + 6 Q̄ ln(M_Z/m_A) + 2 C_Born + A_g`. -/
 noncomputable def innerBracket (Y MZ mp mA CBorn Ag : ℝ) : ℝ :=
-  3 * Real.log (MZ / mp) + axialLogCoeff Y * Real.log (MZ / mA) + 2 * CBorn + Ag
+  bracketOf Real.log Y MZ mp mA CBorn Ag
 
 /-- **Conjecture (open, no instance).** The model's inner radiative correction to neutron
 decay has the Sirlin–Marciano decomposition with the model's fine-structure constant `alpha`
@@ -65,27 +68,22 @@ class InnerRadiativeBoxClass where
   mp_pos : 0 < mp
   mA_pos : 0 < mA
 
-/-- Rescaling the high scale `M_Z ↦ k · M_Z` shifts the bracket by `(3 + 3Y) ln k`. -/
-theorem innerBracket_scale (Y MZ mp mA CBorn Ag k : ℝ)
-    (hMZ : 0 < MZ) (hmp : 0 < mp) (hmA : 0 < mA) (hk : 0 < k) :
-    innerBracket Y (k * MZ) mp mA CBorn Ag =
-      innerBracket Y MZ mp mA CBorn Ag + (3 + 3 * Y) * Real.log k := by
-  unfold innerBracket
-  rw [axialLogCoeff_eq two_ne_zero]
-  have e1 : k * MZ / mp = k * (MZ / mp) := by ring
-  have e2 : k * MZ / mA = k * (MZ / mA) := by ring
-  rw [e1, e2, Real.log_mul hk.ne' (div_pos hMZ hmp).ne',
-    Real.log_mul hk.ne' (div_pos hMZ hmA).ne']
-  ring
-
 /-- Under the class, the inner correction recomputed at a rescaled high scale differs by
-`(α/2π)(3 + 3Y) ln k`: the choice of high scale is a choice of `Δ_R^V`. -/
+`(α/2π)(3 + 3Y) ln k`: the choice of high scale is a choice of `Δ_R^V`. This is the module's
+one archimedean statement; its algebra (`bracketOf_scale`, `affine_shift`) is in
+`QOU.Core.InnerRadiativeBoxAlgebra`, and what remains here is additivity of `Real.log` and the
+`π` of the prefactor. -/
 theorem deltaRV_scale_shift [inst : InnerRadiativeBoxClass] (k : ℝ) (hk : 0 < k) :
     inst.alpha / (2 * Real.pi) *
         innerBracket inst.Y (k * inst.MZ) inst.mp inst.mA inst.CBorn inst.Ag + inst.rest =
       inst.deltaRV + inst.alpha / (2 * Real.pi) * (3 + 3 * inst.Y) * Real.log k := by
-  rw [innerBracket_scale _ _ _ _ _ _ _ inst.MZ_pos inst.mp_pos inst.mA_pos hk,
-    inst.deltaRV_eq]
+  have hb : innerBracket inst.Y (k * inst.MZ) inst.mp inst.mA inst.CBorn inst.Ag =
+      innerBracket inst.Y inst.MZ inst.mp inst.mA inst.CBorn inst.Ag
+        + (3 + 3 * inst.Y) * Real.log k :=
+    bracketOf_scale two_ne_zero Real.log inst.Y inst.MZ inst.mp inst.mA inst.CBorn inst.Ag k
+      (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mp_pos).ne')
+      (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mA_pos).ne')
+  rw [affine_shift _ _ _ _ _ hb, inst.deltaRV_eq]
   ring
 
 end Box
