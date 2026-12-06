@@ -187,6 +187,8 @@ import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.SurfaceExponentChainAlgebra
+import QOU.Core.BlochDefectCalculusAlgebra
+import QOU.Core.FiveTwoHornAlgebra
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
@@ -256,6 +258,7 @@ import QOU.Core.ConjectureCutForms
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.AlternatingSeriesStep
 import QOU.Core.KashaevSaddleFloor
+import QOU.Core.KashaevWindow
 import QOU.Core.PeriodConjectureCuts
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird

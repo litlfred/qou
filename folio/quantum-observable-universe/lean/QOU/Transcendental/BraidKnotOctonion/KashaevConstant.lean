@@ -1,4 +1,5 @@
 import QOU.Core.KashaevSaddleFloor
+import QOU.Core.KashaevWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevFullSum
 import QOU.Transcendental.BraidKnotOctonion.KashaevSharpBand
 
@@ -280,68 +281,52 @@ theorem tendsto_peak_ratio :
 
 /-! ## The window `W = ⌊N^{5/8}⌋` -/
 
-/-- The window half-width `W_N = ⌊N^{5/8}⌋`. -/
-noncomputable def winW (N : ℕ) : ℕ := ⌊(N : ℝ) ^ ((5 : ℝ) / 8)⌋₊
+/-- The window half-width `W_N = ⌊N^{5/8}⌋`, defined exactly over `ℕ`
+(`QOU.Core.kashaevWindow`: the largest `W` with `W⁸ ≤ N⁵`). -/
+def winW (N : ℕ) : ℕ := QOU.Core.kashaevWindow N
 
-theorem winW_le (N : ℕ) : (winW N : ℝ) ≤ (N : ℝ) ^ ((5 : ℝ) / 8) :=
-  Nat.floor_le (by positivity)
+/-- If `f ≥ 0`, `f⁸ ≤ g` eventually and `g → 0`, then `f → 0`. -/
+theorem tendsto_zero_of_pow_eight_le {f g : ℕ → ℝ} (hf : ∀ n, 0 ≤ f n)
+    (hfg : ∀ᶠ n in atTop, f n ^ 8 ≤ g n) (hg : Tendsto g atTop (𝓝 0)) :
+    Tendsto f atTop (𝓝 0) := by
+  have h0 : Tendsto (fun n => g n ^ ((1 : ℝ) / 8)) atTop (𝓝 0) := by
+    have := hg.rpow_const (p := (1 : ℝ) / 8) (Or.inr (by norm_num))
+    simpa [Real.zero_rpow] using this
+  refine squeeze_zero' (Eventually.of_forall hf) ?_ h0
+  filter_upwards [hfg] with n h
+  calc f n = (f n ^ 8) ^ ((1 : ℝ) / 8) := by
+        rw [← Real.rpow_natCast, ← Real.rpow_mul (hf n)]; norm_num
+    _ ≤ _ := Real.rpow_le_rpow (by positivity) h (by norm_num)
 
-theorem lt_winW_add_one (N : ℕ) : (N : ℝ) ^ ((5 : ℝ) / 8) < winW N + 1 :=
-  Nat.lt_floor_add_one _
-
-/-- `N^{5/8} = N · N^{−3/8}`. -/
-theorem rpow_five_eighths_eq {N : ℕ} (hN : 0 < N) :
-    (N : ℝ) ^ ((5 : ℝ) / 8) = (N : ℝ) * (N : ℝ) ^ (-(3 : ℝ) / 8) := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [← Real.rpow_one_add' hNR.le (by norm_num)]
-  norm_num
-
-theorem tendsto_rpow_neg_three_eighths :
-    Tendsto (fun N : ℕ => (N : ℝ) ^ (-(3 : ℝ) / 8)) atTop (𝓝 0) := by
-  have := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 3 / 8)).comp
-    tendsto_natCast_atTop_atTop
-  exact this.congr fun N => by simp [Function.comp]; ring_nf
+theorem tendsto_winW_div : Tendsto (fun N : ℕ => (winW N : ℝ) / N) atTop (𝓝 0) := by
+  refine tendsto_zero_of_pow_eight_le (fun N => by positivity) ?_
+    (tendsto_const_div_pow (1 : ℝ) 3 (by norm_num))
+  filter_upwards [eventually_gt_atTop 0] with N hN
+  exact QOU.Core.kashaevWindow_div_pow_le hN
 
 /-- Eventually `12·(W + 1) ≤ N`. -/
 theorem eventually_twelve_winW : ∀ᶠ N : ℕ in atTop, 12 * (winW N + 1) ≤ N := by
-  have h := tendsto_rpow_neg_three_eighths.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 24))
+  have h := tendsto_winW_div.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 24))
   filter_upwards [h, eventually_ge_atTop 24] with N h1 hN
   have hNR : (24 : ℝ) ≤ N := by exact_mod_cast hN
-  have hW := winW_le N
-  rw [rpow_five_eighths_eq (by omega)] at hW
-  have : (winW N : ℝ) ≤ N / 24 := by nlinarith
+  have hN0 : (0 : ℝ) < N := by linarith
+  have : (winW N : ℝ) ≤ N / 24 := by
+    rw [div_lt_iff₀ hN0] at h1; linarith
   have h12 : ((12 * (winW N + 1) : ℕ) : ℝ) ≤ N := by push_cast; linarith
   exact_mod_cast h12
 
-theorem winW_div_le {N : ℕ} (hN : 0 < N) : (winW N : ℝ) / N ≤ (N : ℝ) ^ (-(3 : ℝ) / 8) := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [div_le_iff₀ hNR, mul_comm, ← rpow_five_eighths_eq hN]; exact winW_le N
-
-theorem tendsto_winW_div : Tendsto (fun N : ℕ => (winW N : ℝ) / N) atTop (𝓝 0) := by
-  refine squeeze_zero' (Eventually.of_forall fun N => by positivity) ?_
-    tendsto_rpow_neg_three_eighths
-  filter_upwards [eventually_gt_atTop 0] with N hN; exact winW_div_le hN
-
 theorem tendsto_winW_cube_div : Tendsto (fun N : ℕ => (winW N : ℝ) ^ 3 / (N : ℝ) ^ 2) atTop (𝓝 0) := by
-  have h3 := tendsto_rpow_neg_three_eighths.pow 3
-  have h := h3.mul_const (1 : ℝ)
-  -- W³/N² = (W/N)³·N ≤ N^{−9/8}·N = N^{−1/8}
-  have h8 : Tendsto (fun N : ℕ => (N : ℝ) ^ (-(1 : ℝ) / 8)) atTop (𝓝 0) := by
-    have := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 8)).comp
-      tendsto_natCast_atTop_atTop
-    exact this.congr fun N => by simp [Function.comp]; ring_nf
-  refine squeeze_zero' (Eventually.of_forall fun N => by positivity) ?_ h8
+  refine tendsto_zero_of_pow_eight_le (fun N => by positivity) ?_
+    (tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ))
   filter_upwards [eventually_gt_atTop 0] with N hN
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  have hW := winW_le N
-  have hW3 : (winW N : ℝ) ^ 3 ≤ ((N : ℝ) ^ ((5 : ℝ) / 8)) ^ 3 :=
-    pow_le_pow_left₀ (by positivity) hW 3
-  rw [div_le_iff₀ (by positivity)]
-  calc (winW N : ℝ) ^ 3 ≤ ((N : ℝ) ^ ((5 : ℝ) / 8)) ^ 3 := hW3
-    _ = (N : ℝ) ^ (-(1 : ℝ) / 8) * (N : ℝ) ^ 2 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_mul hNR.le, ← Real.rpow_natCast (N : ℝ) 2,
-        ← Real.rpow_add hNR]
-      norm_num
+  have h8 : ((winW N : ℕ) : ℝ) ^ 8 ≤ (N : ℝ) ^ 5 := by
+    exact_mod_cast QOU.Core.kashaevWindow_pow_le N
+  have h24 : ((winW N : ℝ) ^ 8) ^ 3 ≤ ((N : ℝ) ^ 5) ^ 3 := pow_le_pow_left₀ (by positivity) h8 3
+  have e : ((winW N : ℝ) ^ 3 / (N : ℝ) ^ 2) ^ 8 = ((winW N : ℝ) ^ 8) ^ 3 / (N : ℝ) ^ 16 := by
+    rw [div_pow]; ring
+  rw [e, div_le_div_iff₀ (by positivity) hNR]
+  nlinarith [pow_pos hNR 16, pow_pos hNR 15]
 
 /-- `W(W+1)/N ≥ N^{1/4}/2` eventually. -/
 theorem eventually_winW_sq_ge :
@@ -351,7 +336,14 @@ theorem eventually_winW_sq_ge :
   filter_upwards [hbig.eventually_ge_atTop 2, eventually_gt_atTop 0] with N h2 hN
   have hNR : (0 : ℝ) < N := by exact_mod_cast hN
   set r := (N : ℝ) ^ ((5 : ℝ) / 8) with hr
-  have hW1 := lt_winW_add_one N
+  have hr8 : r ^ 8 = (N : ℝ) ^ 5 := by
+    rw [hr, ← Real.rpow_natCast, ← Real.rpow_mul hNR.le, ← Real.rpow_natCast (N : ℝ) 5]; norm_num
+  have hW1 : r < winW N + 1 := by
+    by_contra hcon; push_neg at hcon
+    have h1 : ((winW N : ℝ) + 1) ^ 8 ≤ r ^ 8 := pow_le_pow_left₀ (by positivity) hcon 8
+    have h2 : ((winW N + 1 : ℕ) : ℝ) ^ 8 > (N : ℝ) ^ 5 := by
+      exact_mod_cast QOU.Core.lt_kashaevWindow_succ_pow N
+    push_cast at h2; linarith
   have hW0 : r / 2 ≤ (winW N : ℝ) := by linarith
   have hsq : r * r = (N : ℝ) ^ ((1 : ℝ) / 4) * N := by
     rw [hr, ← Real.rpow_add hNR, ← Real.rpow_add_one hNR.ne']; norm_num
