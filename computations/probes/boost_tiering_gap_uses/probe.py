@@ -3,8 +3,9 @@
 q0 = proton pin recorded in computations/probes/edge_share_final_attempt/final-attempt.witness.json.
 Measured/literature numbers (F_req, errors, fractions) are comparison columns only."""
 import json, itertools
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import mpmath as mp
-mp.mp.dps = 50
+set_compute_dps(50)
 q = mp.mpf("1.109978582751380807591669095610768879874")
 eta = mp.log(q); h = q - 1/q; o = mp.tanh(eta); zD = q**3/(q**2 + 1)
 F_REQ = mp.mpf("0.824946708")
@@ -42,7 +43,14 @@ out["U1"] = {"c=1": {"hits": h1, "of": n1, "best": b1}, "boost_set": {"hits": hb
 # ---- U2 ----
 x0 = mp.log(2)/mp.log(1/zD)
 rel = x0/mp.sqrt(2) - 1
-qstar = mp.findroot(lambda t: mp.log(2)/mp.log(1/(t**3/(t**2+1))) - mp.sqrt(2), q)
+def _gap(t): return mp.log(2)/mp.log(1/(t**3/(t**2+1))) - mp.sqrt(2)
+lo, hi = q*(1-mp.mpf("1e-3")), q*(1+mp.mpf("1e-3"))   # bisection, bracket checked by sign
+assert _gap(lo)*_gap(hi) < 0
+for _ in range(170):
+    mid = (lo+hi)/2
+    if _gap(lo)*_gap(mid) <= 0: hi = mid
+    else: lo = mid
+qstar = (lo+hi)/2
 def zD_of(t): return t**3/(t**2+1)
 ra = {k: mp.nstr(abs(zD**c - mp.mpf(1)/2)/(mp.mpf(1)/2)*100, 4) for k, c in {**boost, **decoy}.items()}
 rb = {k: mp.nstr(abs(zD_of(q**c) - mp.mpf(1)/2)/(mp.mpf(1)/2)*100, 4) for k, c in {**boost, **decoy}.items()}
