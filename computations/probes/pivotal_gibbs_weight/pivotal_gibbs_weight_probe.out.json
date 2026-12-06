@@ -1,0 +1,12 @@
+{
+ "o_equals_tanh_ln_q": true,
+ "p_plus_equals_(1+o)/2": true,
+ "p_minus_equals_(1-o)/2": true,
+ "p_plus_over_p_minus_equals_q2": true,
+ "(1+o)^-2_equals_(d/(2q))^2": true,
+ "(1+o)^-2_equals_1/(2 p+)^2": true,
+ "q->1 limit of (1+o)^-2": "1",
+ "weights_sum_to_1": true,
+ "z_D_equals_q_p_plus": true,
+ "d_V_dual_equals_d_V": true
+}

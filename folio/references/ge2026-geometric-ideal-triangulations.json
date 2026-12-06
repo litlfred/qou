@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ge2026-geometric-ideal-triangulations",
+  "type": "article",
+  "title": "Geometric ideal triangulations of hyperbolic 3-manifolds",
+  "author": [
+    {
+      "family": "Ge",
+      "given": "Huabin"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        23
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2609.27635",
+  "note": "arXiv:2609.27635v1 [math.GT], 23 Sep 2026, 20 pp. ACCESS: arXiv preprint, no licence stated on the copy; not placed in library/. STATUS: UNREFEREED single-author preprint claiming to resolve Thurston's geometric ideal triangulation conjecture (every finite-volume cusped hyperbolic 3-manifold has a finite geometric ideal triangulation), via Epstein-Penner decomposition plus a compatible-tetrahedralization theorem for affinely paired polyhedra. Authors state ChatGPT was used for English editing. Treat the main theorem as a claim, not an established result, until refereed; do not let a formal statement depend on it unconditionally."
+}

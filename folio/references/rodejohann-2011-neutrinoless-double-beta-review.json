@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rodejohann-2011-neutrinoless-double-beta-review",
+  "type": "article-journal",
+  "title": "Neutrino-less double beta decay and particle physics",
+  "author": [
+    {
+      "family": "Rodejohann",
+      "given": "Werner"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "number": "arXiv:1106.1334",
+  "container-title": "International Journal of Modern Physics E",
+  "note": "ACCESS: arXiv open page; UNVERIFIED: volume, pages, DOI (v3, 17 Oct 2011, 96 pp.). Review of 0nubb particle-physics aspects, neutrino mass and Majorana phases. Background only. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}

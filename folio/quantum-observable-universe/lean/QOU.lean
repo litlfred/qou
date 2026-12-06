@@ -261,6 +261,9 @@ import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Core.AlternatingSeriesStep
 import QOU.Core.KashaevSaddleFloor
 import QOU.Core.KashaevWindow
+import QOU.Core.LogSinCut
+import QOU.Core.SinPiCut
+import QOU.Core.CutLeOrder
 import QOU.Core.PeriodConjectureCuts
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
