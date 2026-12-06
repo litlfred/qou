@@ -127,6 +127,7 @@ export default chapter({
       blocks: [
         "conditional-hypotheses-intro",
         "pauli-ladder-fermi-spacing",
+        "layer-spacing-law",
         "fold-level-ladder-scaling",
         "fold-level-ladder-how-it-fits",
         "edge-share-markov-power-uncapped",

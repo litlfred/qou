@@ -8,14 +8,17 @@ so L(C(n)) = n. The ladder spacing is written d(A) = 8 a(A)/A, a(A) the asymmetr
 """
 from __future__ import annotations
 
-from mpmath import findroot, mp, mpf
+from mpmath import acosh, cosh, mp, mpf, sqrt
 
 
 def fold_L(a: int | mpf) -> mpf:
-    """Continuous layer index: 2 L (L+1)(L+2) = 3 A, L > 0."""
+    """Continuous layer index: 2 L (L+1)(L+2) = 3 A, L > 0, in closed form.
+
+    With y = L + 1 the equation is y^3 - y = 3A/2; y = (2/sqrt 3) cosh t gives cosh 3t = 9 sqrt3 A / 4
+    (valid for A >= 1, where the argument exceeds 1), so L = (2/sqrt 3) cosh(acosh(9 sqrt3 A/4)/3) - 1.
+    """
     a = mpf(a)
-    g = (3 * a / 2) ** (mpf(1) / 3)
-    return findroot(lambda x: x * (x + 1) * (x + 2) - 3 * a / 2, g)
+    return 2 / sqrt(3) * cosh(acosh(9 * sqrt(3) * a / 4) / 3) - 1
 
 
 def fold_layer_index(a: int) -> int:

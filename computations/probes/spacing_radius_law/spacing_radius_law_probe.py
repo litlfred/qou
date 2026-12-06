@@ -11,7 +11,7 @@ import pauli_ladder_conditional as P
 from fold_level_spacing import fold_L
 from q_parameter import q_at
 from codata_constants import M_E_MEV
-mp.dps = 30
+mp.workdps(30).__enter__()  # 30 dps for the whole script
 HUND = mpf(100)
 mt = json.loads(P.MASS_TABLE.read_text())["data"]; summ = mt["summary"]
 m_n = (mpf(summ["m_p_pred_MeV"]) + mpf(summ["m_n_pred_MeV"])) / 2

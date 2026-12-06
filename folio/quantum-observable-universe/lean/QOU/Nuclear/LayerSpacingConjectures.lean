@@ -107,20 +107,39 @@ theorem surface_coeff {a : ℕ → R} {c : R} [h : SurfaceDegenerateLaw a c] {n 
   apply mul_left_cancel₀ hC
   linear_combination ((n : R) + 2) * h1 - c * hl
 
+/-- **Conjecture (Reading, no instance): the layer spacing law, one family.** The layer spacing is a
+radius-law part `c₀ / (n+2)` plus a fixed part `w`: `ω n = c₀/(n+2) + w`. The radius law is the instance
+`w = 0`, the fixed spacing `c₀ = 0`, the mixed law both nonzero. Which `(c₀, w)` governs is open. -/
+class LayerSpacingLaw (ω : ℕ → R) (c₀ w : R) : Prop where
+  law : ∀ n : ℕ, 1 ≤ n → ω n * ((n : R) + 2) = c₀ + ((n : R) + 2) * w
+
+/-- Family coefficient: `12 a = c₀ + (n+2) w`. -/
+theorem family_coeff {ω : ℕ → R} {c₀ w : R} [h : LayerSpacingLaw ω c₀ w] {n : ℕ} (hn : 1 ≤ n) :
+    12 * asymCoeff ω n = c₀ + ((n : R) + 2) * w := by
+  rw [twelve_asymCoeff ω hn]
+  linear_combination h.law n hn
+
+/-- The radius law is the instance `w = 0`. -/
+instance radius_instance {ω : ℕ → R} {c : R} [h : FermiGasSpacing ω c] : LayerSpacingLaw ω c 0 where
+  law n _ := by rw [← h.flat n]; ring
+
+/-- The fixed spacing is the instance `c₀ = 0`. -/
+instance fixed_instance {ω : ℕ → R} {ω₀ : R} [h : FixedSpacingLaw ω ω₀] : LayerSpacingLaw ω 0 ω₀ where
+  law n hn := by
+    have := h.law n hn
+    rw [this]; ring
+
 end Generic
 
 section Ordered
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- Fixed positive spacing: the coefficient grows strictly with the layer, unlike the flat radius law. -/
-theorem fixed_coeff_strictMono {ω : ℕ → F} {ω₀ : F} [h : FixedSpacingLaw ω ω₀] (hpos : 0 < ω₀)
-    {n m : ℕ} (hn : 1 ≤ n) (hnm : n < m) : asymCoeff ω n < asymCoeff ω m := by
-  have e1 := fixed_coeff (ω := ω) (ω₀ := ω₀) hn
-  have e2 := fixed_coeff (ω := ω) (ω₀ := ω₀) (n := m) (by omega)
+/-- Fixed positive spacing: the right-hand side `(n+2) ω₀` of `fixed_coeff` (that is, `12 a`) grows strictly
+with the layer, unlike the flat radius law. -/
+theorem fixed_coeff_strictMono {ω₀ : F} (hpos : 0 < ω₀) {n m : ℕ} (hnm : n < m) :
+    ((n : F) + 2) * ω₀ < ((m : F) + 2) * ω₀ := by
   have hlt : (n : F) < m := by exact_mod_cast hnm
-  have : 12 * asymCoeff ω n < 12 * asymCoeff ω m := by
-    rw [e1, e2]; nlinarith
-  linarith
+  nlinarith
 
 end Ordered
 

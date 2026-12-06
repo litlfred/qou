@@ -1,0 +1,7 @@
+**Conjecture.** Let $L(A)$ be the fold-layer index of the tetrahedral shell ordering, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of [the Fermi-spacing conjecture](#conj:pauli-ladder-fermi-spacing) obeys, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
+$$\omega_n\,(n+2) = c_0 + (n+2)\,w,\qquad 12\,a(A) = c_0 + \bigl(L(A)+2\bigr)\,w,$$
+where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are kept together as one family: the radius law ($w = 0$, constant coefficient $a = c_0/12$, here $a_{\mathrm{kin}} = \varepsilon_F/3$) and the fixed layer spacing ($c_0 = 0$, $a(A) = (L(A)+2)\,w/12$ with one spacing $w$ for every layer). The two meet exactly at $n = 2$ when $4w = c_0$.
+
+The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was named before scoring but scored beside three other candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not supported: a flat coefficient of the same size scores as well on $Q_\beta$ (see the audit). The row is Conditional on this class and never Derived.
+
+Lean: class `LayerSpacingLaw` and theorems `family_coeff`, `radius_instance`, `fixed_instance` in [`LayerSpacingConjectures.lean`](../lean/QOU/Nuclear/LayerSpacingConjectures.lean).

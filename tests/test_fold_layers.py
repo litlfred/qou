@@ -22,6 +22,8 @@ def test_layer_hook_matches_placement_and_closures():
 
 
 def test_continuous_index_hits_integers_at_closures():
-    for n, c in ((1, 4), (2, 16), (3, 40), (4, 80), (5, 140)):
-        assert abs(fold_L(c) - n) < 1e-20
+    from mpmath import mp
+    with mp.workdps(30):
+        for n, c in ((1, 4), (2, 16), (3, 40), (4, 80), (5, 140)):
+            assert abs(fold_L(c) - n) < 1e-20
         assert fold_layer_index(c) == n and fold_layer_index(c + 1) == n + 1

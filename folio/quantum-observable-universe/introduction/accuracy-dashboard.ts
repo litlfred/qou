@@ -26,6 +26,8 @@ export default prose({
     "row-binding-pauli-ladder-edge-share",
     "row-binding-one-cell-edge-share",
     "row-binding-edge-share-unknown-mechanism",
+    "row-binding-layer-spacing",
+    "row-q-beta-layer-spacing",
     "row-q-beta-pauli-ladder",
     "row-q-beta-pauli-pairing",
     "row-nuclear-rest-mass-3d",

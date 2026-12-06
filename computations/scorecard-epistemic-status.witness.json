@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T17:22:14.371545+00:00",
-  "commitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
+  "computedAt": "2026-12-06T21:32:39.685560+00:00",
+  "commitSha": "4ccd57e877db9bf3dd870ae5000d337541a2a575",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4ca6576bbb59",
-  "scriptCommitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
+  "scriptHash": "0fee45cf26c6",
+  "scriptCommitSha": "d4b2d747a1bfcb204924d6c55547187b2a29e5e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,9 +28,7 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
-    "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -457,6 +455,90 @@
           }
         ],
         "name": "binding with unknown-mechanism bulk share"
+      },
+      "binding_layer_spacing": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingConjectures.lean",
+        "basis_excerpt": "class LayerSpacingLaw",
+        "gloss": "production binding minus the Pauli-ladder energy at the fixed layer spacing a(A) = (L(A)+2) w / 12, w = E0 [3]_q; conditional on LayerSpacingLaw (no instance) and on the production binding's own port cap and spectral measure; w is one of four candidates scored, not derived (selection hazard); a flat coefficient of the same size scores as well, so the layer shape is not supported by the data; no fitted parameter",
+        "conjectures": [
+          {
+            "label": "conj:layer-spacing-law",
+            "md": "folio/quantum-observable-universe/observations/layer-spacing-law.md",
+            "lean_ref": "qou:QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw",
+            "title": "Pauli-ladder spacing law over the tetrahedral fold layers"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "tetrahedral_3d_simplicial",
+            "verified": true,
+            "note": "production binding minus the ladder energy at the layer spacing"
+          }
+        ],
+        "name": "binding with layer-spacing ladder"
+      },
+      "q_beta_layer_spacing": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingConjectures.lean",
+        "basis_excerpt": "class LayerSpacingLaw",
+        "gloss": "composite Q_beta- on the layer-spacing binding; conditional on LayerSpacingLaw and the production binding; same selection hazard and shape null as binding_layer_spacing",
+        "conjectures": [
+          {
+            "label": "conj:layer-spacing-law",
+            "md": "folio/quantum-observable-universe/observations/layer-spacing-law.md",
+            "lean_ref": "qou:QOU.Nuclear.LayerSpacingConjectures.LayerSpacingLaw",
+            "title": "Pauli-ladder spacing law over the tetrahedral fold layers"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          },
+          {
+            "label": "conj:three-strand-port-cap",
+            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+            "title": "Three-strand port cap of the production binding"
+          },
+          {
+            "label": "conj:linear-spectral-measure",
+            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
+            "title": "Linear spectral measure of the production pair weight"
+          }
+        ],
+        "depends_on": [
+          {
+            "row": "binding_layer_spacing",
+            "verified": true,
+            "note": "composite Q-value computed on the layer-spacing binding"
+          }
+        ],
+        "name": "beta-decay Q-values with layer-spacing ladder"
       },
       "q_beta_pauli_ladder": {
         "status": "Conditional",
@@ -1457,7 +1539,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 41,
+      "Conditional": 43,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

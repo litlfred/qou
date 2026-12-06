@@ -100,6 +100,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json", "§3.4a (mu_p/mu_n row, conditional)"),
     ("computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json", "§2, §3.3a, §3.7a, §4"),
     ("computations/probes/beta_error_floor/beta-error-floor.witness.json", "§1b (error floors and what to expect for beta-decay Q)"),
+    ("computations/layer-spacing-conditional.witness.json", "§2b, §3.4b (layer-spacing Pauli-ladder rows, conditional)"),
     ("computations/pauli-ladder-conditional.witness.json", "§2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional)"),
     ("computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json", "§2, §3.4b (production-binding beta row)"),
 ]
@@ -502,6 +503,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     asp = loaded["computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.witness.json"]["data"]
     wfcc = loaded["computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json"]["data"]
     pl = loaded["computations/pauli-ladder-conditional.witness.json"]["data"]
+    ls_ = loaded["computations/layer-spacing-conditional.witness.json"]["data"]
     cbeta_prod = loaded["computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json"]["data"]
 
     def _status(rid: str) -> str:
@@ -769,6 +771,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(all $A \\ge 2$) | `{int(plb['count'])}` | `{int(plb['conditional_bound'])}/{int(plb['count'])}` | "
         f"`{_fmt_fixed(_m(plb['conditional_mean_abs_pct']), 2)}%` | `{_fmt_fixed(_m(plb['conditional_median_abs_pct']), 2)}%` | "
         f"`{_fmt_ppq(_m(plb['conditional_median_abs_pct']) / HUNDRED)}` | — | {_st('binding_pauli_ladder')} |"
+    )
+
+    lsb = ls_["binding"]
+    binding_band_rows.append(
+        f"| Layer-spacing variant: $B_{{\\mathrm{{pred}}}}$ minus the ladder energy at the fixed fold-layer spacing $a = (L+2)\\,E_0[3]_q/12$ "
+        f"(all $A \\ge 2$; the radius law is the row above) | `{int(lsb['count'])}` | — | "
+        f"`{_fmt_fixed(_m(lsb['binding_mean_abs_pct']), 2)}%` | `{_fmt_fixed(_m(lsb['binding_median_abs_pct']), 2)}%` | "
+        f"`{_fmt_ppq(_m(lsb['binding_median_abs_pct']) / HUNDRED)}` | — | {_st('binding_layer_spacing')} |"
     )
 
     # ── Zero-Fit 3D q-Tetrahedral Simplicial Network (3.2c) ───────────────────
@@ -1628,12 +1638,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     for _k, _lbl, _rid, _diag in (
         ("conditional", "**Production binding + Pauli ladder ($A \\ge 2$)**", "q_beta_pauli_ladder",
          "adds the Pauli occupation energy (asymmetry and mean-field odd-even); no pairing gap, no shell term"),
+        ("layer", "**Production binding + layer-spacing ladder ($A \\ge 2$)**", "q_beta_layer_spacing",
+         "fixed spacing $a = (L+2)E_0[3]_q/12$ (one of four candidates scored; a flat coefficient does as well); no pairing gap, no shell term"),
         ("conditional_pair", "**Production binding + Pauli ladder + T = 1 pairing ($A \\ge 2$)**", "q_beta_pauli_pairing",
          "adds one pair bonus $P = -\\mathrm{U}_1 \\ln \\mu_+ \\approx "
          f"{_fmt_fixed(_m(pl['t1_pairing']['P_MeV']), 4)}$ MeV per completed like pair (test not blind: target known); "
          f"light band $A$ 17–56 not helped (median `{_fmt_fixed(_m(plq['conditional_median_abs_pct_by_band']['A_17_to_56']), 1)}%` → "
          f"`{_fmt_fixed(_m(plq['conditional_pair_median_abs_pct_by_band']['A_17_to_56']), 1)}%`): it needs about 2.12 MeV, so $P$ is about 40 % short there; no shell term"),
     ):
+        if _k == "layer":
+            _lq = ls_["composite_qbeta"]
+            beta_band_rows.append(
+                f"| {_lbl} | `{int(_lq['count'])}` | `{int(_lq['qbeta_exothermic'])}/{int(_lq['count'])}` | "
+                f"`{_fmt_fixed(_m(_lq['qbeta_mean_abs_pct']), 1)}%` | **`{_fmt_fixed(_m(_lq['qbeta_median_abs_pct']), 1)}%`** | "
+                f"`{_fmt_ppq(_m(_lq['qbeta_median_abs_pct']) / HUNDRED)}` | {_st(_rid)}: {_diag} |"
+            )
+            continue
         beta_band_rows.append(
             f"| {_lbl} | `{plq_n}` | `{int(plq[_k + '_exothermic'])}/{plq_n}` | "
             f"`{_fmt_fixed(_m(plq[_k + '_mean_abs_pct']), 1)}%` | **`{_fmt_fixed(_m(plq[_k + '_median_abs_pct']), 1)}%`** | "
