@@ -3,10 +3,15 @@
 Requested by ofri. Scope (a): nothing is wired and no production weight is changed.
 Probe: `computations/probes/framing_weights_one_grading/framing_grading_probe.py` (sympy exact
 identities, mpf numerics at the proton pin q₀ = 1.1099785827513808 as a display value, witness
-`framing-grading.witness.json`). **No Lean in this PR**: no Lean toolchain was reachable in this
-container, so nothing below is machine-checked in Lean; the proofs are hand algebra plus the exact
-checks named. The `precision-gates.sh` preflight also could not run (`qou_substrate` does not import
-here), so it examined nothing.
+`framing-grading.witness.json`). Lean (generic field, `lean`-direct exit 0, sorry-free, axioms
+only propext/Classical.choice/Quot.sound; `inv_hecke` uses propext only):
+[`QOU/Core/FramingGrading.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/FramingGrading.lean)
+(`contentSum_four` = P1, `twist_eq_framing`, `inv_hecke` = P2, `zD_framing`, `zD_ratio`, `trace_inv`,
+`qint_bar`, `jackson_ratio`) and
+[`QOU/Core/QTetBarEven.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/QTetBarEven.lean)
+(`tetEval_bar`). Not Lean-proved: P3 (the n = 3 Ocneanu weights, checked in sympy; the vanishing at
+z_D is already `threeRow_eq_zero_of_jones_ocneanu`) and P4 (exact checks only). The `precision-gates.sh`
+preflight could not run (`qou_substrate` does not import here).
 
 ## Literature first
 Standard sources, **not re-read in this pass** (cited from memory, to be checked before any of it
@@ -101,14 +106,14 @@ bare q⁻² from the non-symmetric measure, a framing-type factor no q-tetrahedr
 the base (q or q²) is a second free choice. Recommendation (my judgement): [3]/[5] or 3/5 only.
 
 ## 3. Are the q-tetrahedron weights correct?
-**Not testable in the repo as it stands.** `QTetrahedron.lean` is combinatorics only (its header
+**Now partly testable.** `QTetBarEven.lean` defines the Kauffman–Lins evaluation (formula transcribed from memory of the 1994 text; only the trivial value Tet[0 0 0; 0 0 0] = 1 was checked, not a nonzero known 6j) and proves `tetEval_bar : tetEval q⁻¹ = tetEval q` for every colouring, for any normalisation built from quantum factorials. Before this file: `QTetrahedron.lean` is combinatorics only (its header
 says the TL 6j evaluation is a separate file that does not exist). Standard fact: in the
 tetrahedral-symmetric normalisation the TL 6j and Turaev–Viro weights use only d_j = [2j+1] and
 square-root vertex normalisations, all bar-even; framing θ enters only in unnormalised
 Kauffman–Lins vertices and cancels. So every odd weight in production (barycentric 1 : q² : q,
 conductances 1, q, q⁻¹, fold-ribbon signs) is a chiral dictionary, not a 6j output. That is
 consistent with the corpus's own labels, and nothing is shown wrong against a 6j because no 6j is
-evaluated. A Lean/exact 6j evaluation is the missing step and is the thing to build next.
+evaluated. The remaining step is to validate `tetEval` against known 6j values and then compare production weights to it.
 
 ## 4. The proposed picture (knot complement, exceptional divisor, volume, conductance)
 
@@ -138,5 +143,5 @@ evaluated. A Lean/exact 6j evaluation is the missing step and is the thing to bu
 1. Record P1–P4 as the framing classification; require every odd q-power in a production weight to
    name its framing number (exponent of θ) and say whether it is a chosen dictionary entry.
 2. Keep z_D (derived); drop nothing. Use [3]/[5] or 3/5, not Jackson, until an instance fixes the framing.
-3. Build the TL 6j evaluation in Lean (generic ring) so weights 1 : q² : q can be compared against it.
+3. Validate `tetEval` against known 6j values, then compare weights 1 : q² : q against it.
 4. Default if nobody answers: nothing changes in production.
