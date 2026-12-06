@@ -117,6 +117,9 @@ def _split_md_row(row: str) -> list[str]:
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
 
 
+_NEUTRON_BEST: dict[str, str] = {}
+_NEUTRON_ROWS = (('Neutron $m_n$', 'm_n_MeV'), ('Nucleon split', 'delta_m_np_MeV'))
+
 _PM_RE = re.compile(r"`?\s*([+-]?\d[\d.]*(?:[eE][+-]?\d+)?)\s*(?:±|\\pm)\s*([\d.]+(?:[eE][+-]?\d+)?)")
 
 
@@ -134,6 +137,34 @@ def _target_cell(exp_cell: str) -> str:
     if r < mpf("1e-3"):
         return f"`{_fmt_fixed(r * TEN_6, 1)} ppm`"
     return f"`{_fmt_fixed(r * HUNDRED, 2)}%`"
+
+
+def _split_dc(hdr: list[str], cells: list[str], n: int) -> list[str]:
+    """Replace the Relative Error cell by Derived and Conditional cells, linked from Status."""
+    ri = next(k for k, h in enumerate(hdr) if "Relative Error" in h)
+    si = next(k for k, h in enumerate(hdr) if h.startswith("Status"))
+    if n == 0:
+        return cells[:ri] + ["Derived error (main theorem linked)", "Conditional error (conjecture linked; best or default, others linked)"] + cells[ri + 1:]
+    if n == 1:
+        return cells[:ri] + ["---:", "---:"] + cells[ri + 1:]
+    rel, stc = cells[ri], cells[si]
+    m = re.search(r"\*\*\[(\w+)\]", stc)
+    word = m.group(1) if m else "Unclassified"
+    conj = re.findall(r"\[`conj:[^`]*`\]\([^)]*\)", stc)
+    thm = re.search(r"\[main theorem or derivation\]\([^)]*\)", stc)
+    d, c = "—", "—"
+    if word == "Derived":
+        d = rel + (" " + thm.group(0) if thm else " (no theorem link recorded)")
+    elif word == "Conditional":
+        c = rel + (" on " + ", ".join(conj) if conj else " (no paper conjecture link recorded)")
+    elif word == "Calibration":
+        d, c = "input", "input"
+    else:
+        c = f"{rel} ({word})"
+    for lab, key in _NEUTRON_ROWS:
+        if cells[0].startswith(lab) and key in _NEUTRON_BEST:
+            c = _NEUTRON_BEST[key] + f"; scored {rel}"
+    return cells[:ri] + [d, c] + cells[ri + 1:]
 
 
 def _add_target_columns(text: str) -> str:
@@ -168,6 +199,9 @@ def _add_target_columns(text: str) -> str:
                     else:
                         new = _target_cell(cells[idx]) if idx < len(cells) else "n/a"
                     cells.insert(idx + 1, new)
+                    if any("Relative Error" in h for h in hdr) and any(h.startswith("Status") for h in hdr):
+                        hh = list(hdr); hh.insert(idx + 1, "t")
+                        cells = _split_dc(hh, cells, n)
                     if n == 1:
                         out.append("|" + "|".join(cells) + "|")
                     else:
@@ -558,7 +592,7 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
     q_v = q_sc * f
     neutron_best = {"m_n_MeV": _m(obs["m_n_MeV"]["pred"]) - q_sc + q_v, "q_beta_base_MeV": q_v,
                     "delta_m_np_MeV": _m(obs["delta_m_np_MeV"]["pred"]) - q_sc + q_v}
-    link = f"#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks)"
+    link = f"#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks"
     rows: list[str] = []
     for key, (src, tag) in _OBS_SOURCES.items():
         x = obs[key]
@@ -590,6 +624,7 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
                 cjv = [f"[`{c['label']}`]({c['md']})" for c in ev.get("conjectures", [])]
                 lkv = " on " + ", ".join(cjv) if cjv else " (no paper conjecture link recorded)"
                 eb = abs(neutron_best[key] - _m(x["exp"])) / abs(_m(x["exp"]))
+                _NEUTRON_BEST[key] = (f"**`{_fmt_rel_human(eb, signed=False)}`** one-sided vertex $(1+o)^{{-2}}$ ([others]({link}))" + lkv)
                 cell_c = f"**`{_fmt_rel_human(eb, signed=False)}`** one-sided vertex $(1+o)^{{-2}}$ ([others]({link})){lkv}; scored `{_fmt_rel_human(e, signed=False)}`"
         rows.append(f"| {_OBS_LABELS[key]} | {cell_d} | {cell_c} | `{_e(fl, 3)}` | {src} |")
     b_rel, m_rel = [], []
@@ -780,8 +815,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         names = _dep_names(rid, lambda r, n: n)
         return ("; depends on rows: " + ", ".join(names)) if names else ""
 
+    def _derived_md(rid: str) -> str:
+        r = es_rows.get(rid, {})
+        if r.get("status") != "Derived" or not r.get("basis"):
+            return ""
+        return f" via [main theorem or derivation]({r['basis']})"
+
     def _st(rid: str) -> str:
-        return f"**[{_status(rid)}]({gl_rel})**{_conj_md(rid)}{_deps_md(rid)}"
+        return f"**[{_status(rid)}]({gl_rel})**{_derived_md(rid)}{_conj_md(rid)}{_deps_md(rid)}"
 
     def _ag(rid: str | None, pull: Any) -> str:
         a = _agreement(rid, pull)
@@ -1170,8 +1211,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
         _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,|\\operatorname{tr} V^3|$ (owner 2026-12-05)", rid="m_n"),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,|\\operatorname{tr} V^3|$ (owner 2026-12-05)", rid="delta_m_np"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="m_n"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); unit $E_0$ in convention U-1, a Reading; **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="delta_m_np"),
     ]
 
     # ── Representative nuclide benchmarks (3.1c) ──────────────────────────────
@@ -1744,7 +1785,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"{_st('g_a_shared_g')}: on `SharedGWithinLargeNcBand` (`QOU.StandardModel.NucleonMagneticMoment`, no instance). "
             f"Shown beside the $5/3$ row, not instead of it: the two forms of $G$ differ by "
             f"`{_fmt_rel_human(mmw_gap)}` in the needed $G$, inside the large-$N_c$ relative band $1/N_c^2$, so neither is selected by accuracy. "
-            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $|V_{{us}}|$; this form does not |"
+            f"Against PDG $\\lambda$ it is `{_fmt_rel_human(ga_shared_lam_rel)}`. The $5/3$ form carries the Cayley skein link to $\\lvert V_{{us}}\\rvert$; this form does not |"
         ),
         (
             f"| Nucleon magnetic-moment ratio $\\mu_p/\\mu_n$ | "
