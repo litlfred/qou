@@ -3905,6 +3905,21 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bloomheyer2008" },
   { id: "fechner2021" },
   { id: "gouldlekatsas2005" },
+  { id: "carey-rennie-tong2008" },
+  { id: "connes-takesaki1977" },
+  { id: "connes1973-type-iii" },
+  { id: "deboer-goeree1990" },
+  { id: "deligne2002-categories-tensorielles" },
+  { id: "flag2021" },
+  { id: "freyd-etal1985" },
+  { id: "kaad-senior2011" },
+  { id: "kazhdan-lusztig1993-tensor-ii" },
+  { id: "kazhdan-lusztig1994-tensor-iv" },
+  { id: "maes-vandaele1998" },
+  { id: "neshveyev-tuset2014-cqg" },
+  { id: "roche1990" },
+  { id: "soltan2007-bohr" },
+  { id: "vandaele1995-haar" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
