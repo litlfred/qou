@@ -1,6 +1,8 @@
 import QOU.Transcendental.Zeta.GammaDuplicationCut
 import QOU.Transcendental.Zeta.GammaReflectionCut
 import QOU.Transcendental.Zeta.StirlingWallisCut
+import QOU.Transcendental.Zeta.EtaStripCut
+import QOU.Transcendental.Zeta.GaussMultiplicationCut
 import QOU.Transcendental.Zeta.AdelicFunctionalEquation
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 
@@ -8,27 +10,18 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 # Named analytic inputs of the critical strip `0 < Re s < 1`
 
 The adelic functional equation is assembled for real `t > 1` in `AdelicFunctionalEquation`. The
-strip needs analysis that is not yet read as located cuts. This file states each such result as a
-field of a structure (a hypothesis, never an axiom), so a theorem that uses it carries the
-hypothesis in its type and nothing is hidden. Each field is a true statement about `ζ` and `Γ`;
-none is proved here. They are the admitted crossings listed in
-`docs/coordination/critical-strip-inputs-registry.md`.
+strip needs more. What is proved, and what is still a hypothesis:
 
-* `EtaStripContinuation`: on `0 < s < 1` the Dirichlet eta partial sums form a located cut
-  whose point is `(1 − 2^{1−s}) ζ(s)` (the continuation to the strip as a cut; alternating series
-  error `≤ (n+1)^{-s}`). Paid down by `HasseConvergence` (owner: Hasse thread).
-* `StripFunctionalEquation`: `ζ(1 − s) = 2 (2π)^{-s} cos(πs/2) Γ(s) ζ(s)` for `0 < s < 1`, real form.
-  Mathlib: `riemannZeta_one_sub`.
-* `GaussMultiplicationCut`: general `n`; the cases `n = 1, 2` are proved
-  (`GammaDuplicationCut`), the constant `(n−1)/2 · log (2π)` is the Stirling–Wallis cut.
-* `StripGrowthBound`: convexity bound for `ζ` on `0 ≤ Re s ≤ 1`, `|Im s| ≥ 1`
-  (Phragmén–Lindelöf; see `ZetaGrowth` for the Carlson-type bound at `Re s ≥ 0`).
-* `GammaVerticalDecay`: `‖Γ(σ + it)‖ ≤ C e^{-π|t|/2} (1+|t|)^{σ-1/2}` on a vertical strip.
-* `EtaRate`: the eta cut has the explicit rate `(n+1)^{-s}`.
+* **Proved** `strip_functional_equation` (real form of `ζ(1−s) = 2(2π)^{-s} cos(πs/2) Γ(s) ζ(s)`, from
+  Mathlib's `riemannZeta_one_sub`), `gauss_multiplication_cut` (general `n`, `GaussMultiplicationCut`),
+  the eta partial sums as a located cut (`EtaStripCut`), the Γ reflection and duplication cuts, the
+  Stirling–Wallis constant, and `strip_functional_equation_cut`.
+* **Admitted as a hypothesis**, never an axiom, each a true statement:
+  `EtaIdentification` (the eta limit is `(1 − 2^{1−s}) ζ(s)`; Hasse/Dirichlet, H4),
+  `StripGrowthBound` (convexity bound; Phragmén–Lindelöf), `GammaVerticalDecay` (Stirling in a strip).
+* `eta_strip_continuation` is conditional on `EtaIdentification`.
 
-`strip_functional_equation_cut` is the conditional statement: given `StripFunctionalEquation`
-and the proved reflection cut, `ζ(1−s)` and the Γ-side expression are equal as real numbers, and
-the reflection cut gives the Γ-pair constant. Sorry-free, no axioms.
+Registry: `docs/coordination/critical-strip-inputs-registry.md`. Sorry-free, no axioms.
 
 Literature: Titchmarsh, *The Theory of the Riemann Zeta-Function* §§2.1, 2.3, 5.1;
 Edwards, *Riemann's Zeta Function* §1.6; Tate (1950) thesis. Archimedean step: T2.
@@ -38,34 +31,58 @@ namespace QOU.Transcendental.Zeta.CriticalStripInputs
 
 open QOU.Core.CutLimit
 
-/-- Continuation to the strip, as a located cut of the Dirichlet eta partial sums. -/
-structure EtaStripContinuation : Prop where
-  eta_cut : ∀ {s : ℝ}, 0 < s → s < 1 →
+/-- **The one admitted identification on the strip**: the eta limit (the point of the cut
+`EtaStripCut.eta_partial_sums_cut`) is `(1 − 2^{1−s}) ζ(s)` for `0 < s < 1`. This is the
+Hasse/Dirichlet step (H4 of `ContinuationBoundary`); `ζ` here is Mathlib's continuation. -/
+structure EtaIdentification : Prop where
+  ident : ∀ {s : ℝ}, 0 < s → s < 1 → ∀ L : ℝ,
+    ConvergesTo
+      (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 1) ^ (-s)) L →
+      L = (1 - 2 ^ (1 - s)) * (riemannZeta (s : ℂ)).re
+
+/-- Continuation to the strip as a located cut, from the proved eta cut and the identification. -/
+theorem eta_strip_continuation (H : EtaIdentification) {s : ℝ} (h0 : 0 < s) (h1 : s < 1) :
     ConvergesTo
       (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 1) ^ (-s))
-      ((1 - 2 ^ (1 - s)) * (riemannZeta (s : ℂ)).re)
+      ((1 - 2 ^ (1 - s)) * (riemannZeta (s : ℂ)).re) := by
+  obtain ⟨L, hL⟩ := QOU.Transcendental.Zeta.EtaStripCut.eta_partial_sums_cut h0
+  rwa [← H.ident h0 h1 L hL]
 
-/-- Explicit alternating-series rate for the eta cut on the strip. -/
-structure EtaRate : Prop where
-  rate : ∀ {s : ℝ}, 0 < s → s < 1 → ∀ n : ℕ,
-    |(∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 1) ^ (-s))
-      - (1 - 2 ^ (1 - s)) * (riemannZeta (s : ℂ)).re| ≤ ((n : ℝ) + 2) ^ (-s)
-
-/-- The functional equation on the strip, real form. -/
-structure StripFunctionalEquation : Prop where
-  fe : ∀ {s : ℝ}, 0 < s → s < 1 →
+/-- **The functional equation on the strip, real form: PROVED** from Mathlib's
+`riemannZeta_one_sub` (no longer an admitted crossing). -/
+theorem strip_functional_equation {s : ℝ} (h0 : 0 < s) (h1 : s < 1) :
     (riemannZeta ((1 - s : ℝ) : ℂ)).re =
       2 * (2 * Real.pi) ^ (-s) * Real.cos (Real.pi * s / 2) * Real.Gamma s *
-        (riemannZeta (s : ℂ)).re
+        (riemannZeta (s : ℂ)).re := by
+  have hs : ∀ n : ℕ, (s : ℂ) ≠ -n := by
+    intro n h
+    have := congrArg Complex.re h
+    simp at this
+    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    linarith
+  have hs' : (s : ℂ) ≠ 1 := by
+    intro h; have := congrArg Complex.re h; simp at this; linarith
+  have h := riemannZeta_one_sub hs hs'
+  have e1 : ((1 - s : ℝ) : ℂ) = 1 - (s : ℂ) := by push_cast; ring
+  rw [e1, h]
+  have hc : (((2 * Real.pi) ^ (-s) : ℝ) : ℂ) = (2 * (Real.pi : ℂ)) ^ (-(s : ℂ)) := by
+    rw [Complex.ofReal_cpow (by positivity)]; push_cast; rfl
+  have e2 : (2 : ℂ) * (2 * (Real.pi : ℂ)) ^ (-(s : ℂ)) * Complex.Gamma s
+      * Complex.cos ((Real.pi : ℂ) * s / 2) * riemannZeta s
+      = ((2 * (2 * Real.pi) ^ (-s) * Real.cos (Real.pi * s / 2) * Real.Gamma s : ℝ) : ℂ)
+        * riemannZeta s := by
+    rw [← hc, Complex.Gamma_ofReal]; push_cast; ring
+  rw [e2, Complex.re_ofReal_mul]
 
-/-- Gauss multiplication for general `n` as a located cut. -/
-structure GaussMultiplicationCut : Prop where
-  mult : ∀ {n : ℕ} {s : ℝ}, 1 ≤ n → 0 < s → s ≤ 1 / (n : ℝ) →
+/-- Gauss multiplication for general `n`: **PROVED** (`GaussMultiplicationCut`). -/
+theorem gauss_multiplication_cut {n : ℕ} {s : ℝ} (hn : 1 ≤ n) (h0 : 0 < s)
+    (h1 : s ≤ 1 / (n : ℝ)) :
     ConvergesTo
       (fun m : ℕ => (∑ k ∈ Finset.range n,
           Real.BohrMollerup.logGammaSeq (s + (k : ℝ) / n) (m + 1))
         - Real.BohrMollerup.logGammaSeq ((n : ℝ) * s) (m + 1))
-      (((n : ℝ) - 1) / 2 * Real.log (2 * Real.pi) + (1 / 2 - (n : ℝ) * s) * Real.log n)
+      (((n : ℝ) - 1) / 2 * Real.log (2 * Real.pi) + (1 / 2 - (n : ℝ) * s) * Real.log n) :=
+  QOU.Transcendental.Zeta.GaussMultiplicationCut.gauss_multiplication_convergesTo hn h0 h1
 
 /-- Convexity-type growth of `ζ` on the closed strip, away from the pole. -/
 structure StripGrowthBound : Prop where
@@ -79,11 +96,8 @@ structure GammaVerticalDecay : Prop where
     a ≤ s.re → s.re ≤ b → 1 ≤ |s.im| →
       ‖Complex.Gamma s‖ ≤ C * Real.exp (-(Real.pi / 2) * |s.im|) * (1 + |s.im|) ^ (s.re - 1 / 2)
 
-/-- **The strip functional equation, with its Γ-pair as a located cut.** Given the strip
-functional equation as a hypothesis, the two sides agree as reals, and (proved) the Γ-pair of
-the reflection cut converges to `log π − log sin(π s)`. -/
-theorem strip_functional_equation_cut (H : StripFunctionalEquation) {s : ℝ} (h0 : 0 < s)
-    (h1 : s < 1) :
+/-- **The strip functional equation with its Γ-pair as a located cut**, unconditional. -/
+theorem strip_functional_equation_cut {s : ℝ} (h0 : 0 < s) (h1 : s < 1) :
     (riemannZeta ((1 - s : ℝ) : ℂ)).re =
         2 * (2 * Real.pi) ^ (-s) * Real.cos (Real.pi * s / 2) * Real.Gamma s *
           (riemannZeta (s : ℂ)).re ∧
@@ -91,6 +105,7 @@ theorem strip_functional_equation_cut (H : StripFunctionalEquation) {s : ℝ} (h
         (fun n : ℕ => Real.BohrMollerup.logGammaSeq s (n + 1)
           + Real.BohrMollerup.logGammaSeq (1 - s) (n + 1))
         (Real.log Real.pi - Real.log (Real.sin (Real.pi * s))) :=
-  ⟨H.fe h0 h1, QOU.Transcendental.Zeta.GammaReflectionCut.gamma_reflection_convergesTo h0 h1⟩
+  ⟨strip_functional_equation h0 h1,
+    QOU.Transcendental.Zeta.GammaReflectionCut.gamma_reflection_convergesTo h0 h1⟩
 
 end QOU.Transcendental.Zeta.CriticalStripInputs
