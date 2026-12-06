@@ -1,8 +1,7 @@
 import json, pathlib
-from decimal import Decimal as mpf, getcontext
-getcontext().prec = 40
-log = lambda x: x.ln()
-sqrt = lambda x: x.sqrt()
+from mpmath import mp, mpf, log, sqrt
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(40)
 q = mpf("1.109978582751380807591669095610768879874"); h = q - 1/q
 C = {"E0": mpf("4.22748335562903055"), "m_e": mpf("0.51099895"), "MorseD": mpf("2.32"),
      "Morse_hw_half": mpf("13.865"), "Qb_zD": mpf("0.4447004085"), "Qb_scored": mpf("0.65185631"),

@@ -1,4 +1,5 @@
 import sys, json, itertools, warnings
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 warnings.filterwarnings("ignore")
 H = Path(__file__).resolve().parent
@@ -6,7 +7,7 @@ C = H.parents[1] / "qbeta"
 [sys.path.insert(0, str(p)) for p in (C, C.parent, C.parent / "substrate", C.parent.parent / "tools" / "qou-substrate" / "python")]
 import qbeta_ecat_block_cost_vector_probe as B
 mp = B.mp
-mp.mp.dps = 60
+set_compute_dps(60)
 q, h, ZD = B.Q0, B.H0, B.ZD
 y = B.y_lambda()
 TOL = mp.mpf(10) ** -30

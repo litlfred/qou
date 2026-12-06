@@ -1,7 +1,8 @@
 """Markov-trace z family test, see PREREGISTRATION.md. sympy exact + mpmath 50 dps. No float64."""
 import sympy as sp, mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from sympy.utilities.iterables import partitions
-mp.mp.dps=50
+set_compute_dps(50)
 q=sp.symbols('q',positive=True)
 def parts(n):
     return [tuple(sorted(sum(([k]*m for k,m in p.items()),[]),reverse=True)) for p in partitions(n)]

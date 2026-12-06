@@ -1,5 +1,6 @@
 from mpmath import mp, mpf
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 q = mpf('1.1099785827513808'); MU = mpf('-0.786')
 def qn(c): return (q**c - q**(-c)) / (q - 1/q)
 def E(rows, S, T, deform):

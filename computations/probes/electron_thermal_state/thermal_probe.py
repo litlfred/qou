@@ -1,5 +1,6 @@
 import mpmath as mp
-mp.mp.dps = 40
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)
 def run(q, beta):
     s1 = mp.diag([q, -1/q])
     b, c = 1, (q**4+q**2+1)/(q**2+1)**2

@@ -1,6 +1,7 @@
 import itertools, json, mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
-mp.mp.dps = 60
+set_compute_dps(60)
 Q0 = mp.mpf("1.10997858275138")
 TOL = mp.mpf(10) ** -30
 def setup(q):

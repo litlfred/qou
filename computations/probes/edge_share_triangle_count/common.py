@@ -1,9 +1,10 @@
 import sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import mpmath as mp
 HERE=Path(__file__).resolve().parent; COMP=HERE.parents[1]
 sys.path[:0]=["/tmp/ev",str(COMP),str(COMP/"substrate")]
-mp.mp.dps=30
+set_compute_dps(30)
 from qou_substrate.constants import q_at
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T
 from mass_table_comprehensive import borromean_mass_prediction, M_E_MEV

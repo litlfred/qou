@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Face-port accounting (PREREGISTRATION_FACE_PORTS.md). mpf only."""
 import sys
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 sys.path.insert(0, "computations")
 import mpmath as mp
 import tetrahedral_3d_simplicial_binding as T
 
-mp.mp.dps = 50
+set_compute_dps(50)
 pts = T.build_fcc_shell_ordering(220)
 third = mp.mpf(1) / 3
 for A in (16, 80, 208):

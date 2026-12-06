@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Candidates T1-T3 of PREREGISTRATION.md. Exact/50-digit mpmath. Nothing wired."""
 import sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 [sys.path.insert(0, str(p)) for p in (HERE.parents[1], HERE.parents[1] / "substrate", HERE.parents[2] / "tools" / "qou-substrate" / "python")]
 import mpmath as mp
 from q_parameter import Q_MP as q
-mp.mp.dps = 50
+set_compute_dps(50)
 prem = (q - 1) / 2
 out = {"premise_(q0-1)/2": mp.nstr(prem, 20)}
 out["T1_tanh_half_lambda"] = mp.nstr((q - 1) / (q + 1), 20)
