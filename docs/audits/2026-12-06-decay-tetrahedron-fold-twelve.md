@@ -50,3 +50,31 @@ Verdict against the preregistration: predictions 1 to 6 all held. No hit, so not
 What the reading does give, as a counting statement only: the folding-word length 12 is 2 x the 6 core folds, matching 2 x |S3| and 2 F_Bor(1) already listed as readings; it is the same integer reached by another route, not a derivation. Under the corpus, the lepton folds (steps 6 to 11) are absent from the proton identity, so the 12 there cannot come from the decay. The decay folds belong to m_n = m_p + Q + m_e, and under reading R1 the decay adds no fold at all.
 
 Scope-(a) negative for A, B, B_rel, C. No structural exclusion is claimed (no proved invariant). The 12 stays a selected integer, the Q_beta excess stays with `qou-99qc`. Open, not attempted: a derived q-dependent fold weight (a trace over the 6 lepton folds) would need a Lean class for `FoldSlotShift` first; none is added.
+
+## 4. Strand count: what the corpus fixes (follow-up, owner question "How many strands? Why are we guessing?")
+
+Preregistration of part 4; written and committed before the strand-candidate run. Scope (a). Nothing Derived.
+
+### 4.1 Strand counts and fold or crossing counts, from the corpus (not chosen)
+
+| object | strands | letters | source |
+|---|---|---|---|
+| nucleon core `V0^3 = (s0 s1^-1)^3`, shared by proton and neutron, `d -> u` a strand relabel | 3 | 6 folds | `QOU/BraidsAndKnots/BetaDecayFoldingWord.lean` lines 15-20 (doc), 160-162 (`nucleonCoreFold`, `nucleonCoreFold_eq`) |
+| full nucleon block (`nuc11_interleaved` = `NUC9 + [0,0]`, 9 letters of `(s0 s1^-1)^3` plus quark pairs, plus gluon `s0 s0`) | 3 | 11 crossings, 2 of them same-sign adjacent, so not a folding word | `computations/probes/bring_route2/bring_route2_probe.py` lines 27-30; `tools/pyhecke/python/pyhecke/atom.py` `nucleon_gen_chains` (11-crossing multiset) and `atom_braid_word_3A(1,0)` returns 11 letters (measured) |
+| lepton word `V0^2 V1 = s0 s1^-1 s0 s1^-1 s1 s2^-1` (cost-minimal gamma-gamma pair) | 6 (generators 0 to 2 act, strands 4 and 5 spare unknots) | 6 folds | `BetaDecayFoldingWord.lean` lines 20-22, 165-183 (`leptonFold`, `leptonFold_closure`); `NineStrandBetaAmplitude.lean` lines 11-13, "six-strand gamma-gamma lepton sector" |
+| initial state `n (x) Omega6`, `Omega6 = 1_6` the split vacuum (`vacuumWord6 = []`) | 3 + 6 = 9 | 6 folds (core only), or 11 crossings with the full nucleon block | `NineStrandBetaAmplitude.lean` lines 9-13 (`n (x) Omega^(6) -> p (x) (e- u nubar u 0_1)`); `NineStrandConditionalDischarge.lean` lines 40-50 (`vacuum6_vs_hopf_closure_distinct`, `Omega_init = 1_6`) |
+| final state `betaFinalFold = vertexChain [0,0,0,3,3,4]` | 9 (generators 0 to 5 act, strands 7 and 8 spare) | 12 folds (`betaFinalFold_length`), 7 components (`betaFinalFold_components`); with the 11-crossing block in place of the core, 11 + 6 = 17 crossings | `BetaDecayFoldingWord.lean` lines 189-203; `docs/coordination/folding-words.md` table row `betaFinalFold` |
+| decay step alone | 6 (the lepton strands) | 6 folds under the split-vacuum reading (`decay_from_split_vacuum`, line 214); 0 folds under the corpus reading R1 | `BetaDecayFoldingWord.lean` lines 43-46 |
+| nuclei for reference, not a decay: 2H, 4He | 6, 12 (3A) | 23, 47 crossings (`atom_braid_word_3A(1,1)`, `(2,2)`, measured here) | `computations/mass_at_3A_proper.py` line 501; `docs/audits/2026-11-27-ring-binding-and-decay.md` row "4He V2V3V4V8 12 strands" |
+
+### 4.2 Where the corpus fixes the strand count of the proton-to-neutron decay system, and where not
+
+Fixed: the decay system is NINE strands, both before and after (3 nucleon + 6 lepton). The corpus has no twelve-strand word for the decay. The only 12-strand objects in the corpus are the 4He word (A = 4, 3A = 12) and the 12 folds of `betaFinalFold`, which live on 9 strands. So the number 12 appears in the decay as a FOLD count (12 folds on 9 strands), and as a strand count only for 4He. The earlier 12-strand wording in this thread conflated the two.
+
+Not fixed (underived): (i) the initial 9-strand state `n (x) 1_6` has a word only by the modelling postulate `Omega_init = 1_6`; (ii) steps 6 to 11 of the fold chain are conditional on the unproved class `FoldSlotShift` (C-FW1) because the lepton word leaves the single strip at fold 4; (iii) whether the decay adds 6 folds (split vacuum) or 0 (R1) is an open reading; (iv) no corpus object is the initial and final states on one strip (stacked 3 + 9 or 9 + 9 strands). So any "full combined word" of 12 or 18 strands is a construction of this probe, not a corpus word.
+
+### 4.3 Preregistered candidates (fixed now, before running)
+
+Distinct integer multipliers n drawn from 4.1, nothing else: strand counts 3, 6, 9, 12 (strands used as multipliers only as an orientation family, labelled numerology-risk); fold or crossing counts 6 (core, lepton word, split-vacuum decay step, initial state core-only), 11 (full nucleon block), 12 (betaFinalFold), 17 (final word with full nucleon block), 18 (stacked initial + final folds 6 + 12), 28 (stacked with full nucleon blocks, 11 + 17), 23 (2H), 47 (4He). The R1 decay-added count 0 gives X = 0 and is recorded, not trialled. Pieces X as in section 2 (7 pieces, fixed, same targets A, B, B_rel, C, same 10 % window, same 16 decoys). Candidates = 12 distinct n x 7 pieces = 84 trials per target.
+
+Predictions: (1) no hit on A: smallest per-fold piece V_T is 2.4 times the target at n = 1 and n only grows. (2) With more integers than in section 2 the decoy mean rises (expected 0.3 to 1.5 hits per decoy target), so a single hit on B, B_rel or C will not exceed the null and is not read as a result. (3) C (2.53 m_e) is reached numerically only by large n (strands times h^2 etc.); any such hit is a count coincidence: the n must be the corpus count of the object that carries the decay (9 strands, 12 folds), and 12 h^2 = 0.524 misses by 5x. (4) A non-negative signed count cannot be built from the alternating word (signed sum 0); the 17- and 28-letter words are not alternating and their signed count is undefined because the gluon and quark-pair letters are averaged, so no signed trial is run. Expected verdict: scope-(a) negative for all candidates; the strand count of the decay is 9 and the 12 stays a fold count.
