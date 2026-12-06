@@ -641,6 +641,7 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 | Hasse bound derivation (bean qou-rhs1) | open; section file pulled in 8E | [Rewrite Hasse and p-adic strangler modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) |
 | Adelic functional equation on the Gamma cut | in progress; section file section-adelic-functional-equation.md not written yet | [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W) |
 | Beta-decay in log coordinates: PR 12563 negative result and term-share table | see section file in 8E | [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) |
+| Flavour with higher weights (rank above 1) and a character eigenvalue and weight check | new lead from the term-origin work | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
 | Facet-capacitor scale parameters eps and g | 0 hits in 48 preregistered trials; g = circumcentre separation (DEC premise); eps, g and the charge unit are one free datum, fixable only by the Reading "one strand quantum stores E0"; bean qou-fcep | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuFYGrdHwpK4ZWB6EJTErHJU) and [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAoQS5yJ7ctkCybgURUdXJe) |
 | Edge-share exponent and one-cell jump | near-match recorded as unknown mechanism (#12515); one-cell-edge rule is a Core class, row unwired (#12425); about 12 derivation routes negative | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuLNc45NiQEoLh1YiY3gyWEx); [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKuMqz12vWri1q3fobPKra3f8) |
 | Neutron mass offset = Q_beta excess; multiplier 2.2360 not exactly sqrt 5; required phase -0.596 rad | sources tested negative so far (time step, self-energy, network, associator defect) | [thread](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) |
@@ -1027,7 +1028,7 @@ Ratchet crossings recur in probes (findroot, mp.dps assignment, float literal) a
 #### Neutron mass offset thread ("Take apart neutron mass discrepancy")
 
 Thread link: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF
-Updated: 2026-12-06 18:40Z. Branch: claude/project-thread-ef6fbn. Issue: litlfred/qou#12418. Memory note: /channel_private/neutron-mass-offset-decomposition.md.
+Updated: 2026-12-06 18:57Z. Branch: claude/project-thread-ef6fbn. Issue: litlfred/qou#12418. Memory note: /channel_private/neutron-mass-offset-decomposition.md.
 
 #### Last 24 to 48 hours
 - The whole +176.7 ppm (+0.166 MeV) m_n offset is the scored Q_beta excess (0.948344 vs 0.782333 MeV; needed multiplier F_req 0.824947). Audit: docs/audits/2026-12-06-neutron-mass-offset-decomposition.md (PR 12419, merged).
@@ -1037,7 +1038,7 @@ Updated: 2026-12-06 18:40Z. Branch: claude/project-thread-ef6fbn. Issue: litlfre
 - Consumers checked: nuclear beta-minus baseline (re-run), nucleon-mass average consumers (PR 12556 by another thread).
 
 #### PRs
-- 12419 merged (decomposition, vertex column). 12524 merged (exponent probes, strangler-clean, 9 ratchets). 12560 open: folds in 12534/12546/12550, Conditional, needs the user's merge tap.
+- 12419, 12524 and 12560 merged (12560 merged 2026-12-06 18:55Z). No open PRs from this thread.
 
 #### Decisions by the owner
 - Lumped Q; Strangler-admit; no N46 row (2026-12-06 18:34Z); never promote the column to Derived.
