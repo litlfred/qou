@@ -70,3 +70,13 @@ Routing: both go to the q-Askey / q-Bessel dispersion audit thread (PR 11039), n
 **Not ingested** (no tie to a QOU thread): Goresky-MacPherson, Harer, Quinn, Philippon, Lelong, Giaquinta-Giusti, Appel-Schupp, Gruson-Lazarsfeld-Peskine, Rocha-Caridi-Wallach, Robinson, Martinez-Villa-Pena, Baldoni Silba-Barbasch, Berthelot-Ogus, Boichu-Coeure, Damon-Gaffney, Duistermaat-Heckman.
 
 **Routing.** Jones 1983 to the subfactor / TL block owners (already cited). Tunnell and Greenberg to the colour-cubic / elliptic-curve notes. Masser-Wustholz and Wustholz to the Carlson / Lindemann-Weierstrass transcendence ingest (the still-missing Hasse/Sondow/Carlson list). If a specific theorem from this volume is cited later, snapshot that page only.
+
+## Addendum 3: ten more files (nuclear EOS, Drinfeld, Weizsaecker, Myers-Swiatecki)
+
+Already held, no change: `aa53_1.pdf` (Drinfeld, Quasi-Hopf algebras, Russian original of `drinfeld1990`), `qbarsurq.pdf` (Drinfeld, quasitriangular quasi-Hopf algebras and Gal(Q-bar/Q), Leningrad Math. J. 2 (1991), held as `drinfeld1991`), `Weizsaecker_Kernmassen.pdf` (`weizsacker1935`).
+
+New entries: `lattimer-prakash2000` (astro-ph/0002232), `bulgac-shaginyan1999` (nucl-th/9901100), `danielewicz-lee2009` (0807.3743), `myers-swiatecki1967average` (UCRL-17724), `myers-swiatecki1979neutron-skin` (LBL-9306), `meinrenken-cubic-dirac-infinite` (kmoody.pdf; no arXiv number or journal on the pages read), and `shi2023many-particle`.
+
+**Correction to the request.** `Quantum_Theory_of_Many_Particle_Systems.pdf` is not Fetter-Walecka. It is 109-page lecture notes by Junren Shi (Peking University), dated 28 March 2023. `fetter2009` in the registry is a different paper (Rotating trapped BEC, Rev. Mod. Phys. 81). Fetter-Walecka itself is not held.
+
+All journal fields not read off the PDF are UNVERIFIED. No PDF committed. Routing: Lattimer-Prakash, Danielewicz-Lee, Myers-Swiatecki, Weizsaecker to the binding / asymmetry-term and term-origin threads; Bulgac-Shaginyan to the Coulomb-shape / mirror-displacement threads; Drinfeld and Meinrenken to the quasi-Hopf / KZ associator and Lie-algebra Dirac work; Shi to background only.
