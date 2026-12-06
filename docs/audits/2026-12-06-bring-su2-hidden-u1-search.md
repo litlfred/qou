@@ -271,3 +271,29 @@ Proved in Lean (core-only, standard axioms): (i) the split chart algebra Z[x]/(x
 Reading (not proved here): a left ideal {A : Av = 0} is determined by the line spanned by v, so one-sided ideals of M_2 are indexed by points of P¹ (left) and the dual P¹ (right); a Cartan subalgebra is an unordered pair of points. Split chart = a real pair of points (the boundary o = ±1), circular chart = a conjugate pair. In the 2-dim block of H_3(q) ≅ C ⊕ C ⊕ M_2(C) the same picture applies. This matches the owner's earlier "projective / dual space" remark and the six antipodal axes of the icosahedron (six Cartan subalgebras) but I did not test the A5 side.
 
 The commutative chart algebra has left = right ideals; the asymmetry lives only in the M_2 that contains it. No Conditional class stated; nothing wired.
+
+## 21. The 2-dimensional block of H_3(q) and the six icosahedral axes (scope (a), exact)
+
+Probe: `computations/probes/hecke2_a5_cartan_axes_probe.py` (exact sympy, run this session, all lines printed True or exact values).
+
+**Literature first.** The 2-dim block of H_3(q) is the partition (2,1) representation; its two Hecke generators have rank-1 sigma-plus projectors, and the braid relation fixes the angle between them (Hoefsmit/Wenzl form; the corpus already uses cos^2 = 1/[2]^2, cf. section 8 of this audit and the Jones-Wenzl material). I did not find a source relating the eigenlines of this block to the icosahedral axes, so the comparison below is new bookkeeping, not a citation.
+
+**Result 1 (exact).** In the 2-dim block, sigma_i = q P_i^+ - q^-1 P_i^-, with P_1^+ = diag(1,0) and P_2^+ the projector on (c,s), c = 1/[2]_q. The Hecke relation holds identically, and the braid relation checks exactly. The four eigenlines (two per generator) are four points of P^1, and their cross-ratio is -tan^2(phi) = -([2]_q^2 - 1) = -[3]_q. So the only invariant of the picture is [3]_q.
+
+**Result 2 (exact).** The 12 icosahedron vertices give 6 antipodal axes. Every pair of axes has cos(theta) = +-1/sqrt5. An antipodal pair of points of the sphere is the Cartan subalgebra of SU(2) about that axis; the cross-ratio of two such pairs is -tan^2(theta/2), which takes exactly two values: -phi^-2 = -(3-sqrt5)/2 and -phi^2 = -(3+sqrt5)/2.
+
+**Result 3 (matching condition, exact).** The two pictures agree iff [3]_q = phi^2 or phi^-2, i.e. [2]_q^2 = (5+-sqrt5)/2, i.e. q^2 is a primitive 10th root of unity (q = e^{i pi/10} gives [3] = phi^2, q = e^{3 i pi/10} gives [3] = phi^-2).
+
+**Negatives and scope.**
+- At the real physical q0 about 1.11 the block has [3] about 3.04, which equals neither value. The match holds only at a root of unity, so it does not connect the real-q Hecke block to A5 at the pin.
+- The matching is a coincidence-of-invariant statement. I chose q to make the cross-ratios agree; that is selection, not derivation, and it is not evidence for anything. No class is stated and nothing is wired.
+- Both pictures are the same kind of object (a pair of points of P^1 per Cartan), but they sit on different real forms: for real q the sigma eigenvalues q, -q^-1 are real (boost, split chart); the SU(2) axis Cartan is a rotation (circular chart). Same axis, different real form is the tanh versus arctan statement of section 16, restated here; it is not a new theorem.
+
+**Where the one-sided binding and weak-vertex factors sit (exact identities, all checked).** With o = tanh(ln q):
+- (1+o)/(1-o) = q^2, and the two characters of the chart element (o,1) are 1+o and 1-o (section 20).
+- (1+o)^-2 = (1-o^2)^-1 q^-2 and (1-o)^-2 = (1-o^2)^-1 q^2. So the one-sided weak-vertex factor (1+o)^-2 is the symmetric norm factor (1-o^2)^-1 times q^-2, and the other one-sided choice is the same with q^+2.
+- The bar involution q -> 1/q sends o -> -o and swaps the two characters.
+
+Reading (not proved): a one-sided factor is a power of one character, that is a projection onto one of the two points (one one-sided ideal), whereas the norm is the two-sided object. This restates, in chart language, that the one-sided factor is bar-odd times a bar-even norm; it does not explain why the exponent is 2, and it selects neither choice. The exponent and the side remain the open items of the weak-vertex thread.
+
+**Not tested.** The A5 element action on the six Cartans (A5 permutes the 6 axes as PSL2(F5) acts on P^1(F5)); the 3-dim and 4-dim blocks; whether any natural map sends the six axes to the six one-sided ideals of H_3(q). No source found for such a map.
