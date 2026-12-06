@@ -1,6 +1,6 @@
 # Edge share near-match as an unknown-mechanism column (scope a; nothing Derived)
 
-Probe `computations/probes/edge_share_unknown_mechanism/` (preregistered first), Lean `QOU/Transcendental/Nuclear/BulkShareUnknownMechanism.lean` (exit 0, no sorryAx). Compared against AME2020, 2542 nuclei, proton pin, same table and conventions as `ladder_plus_one_cell_edge_share`.
+Probe `computations/probes/edge_share_unknown_mechanism/` (preregistered first), Lean `QOU/Core/BulkShareUnknownMechanism.lean` (exit 0, no sorryAx). Compared against AME2020, 2542 nuclei, proton pin, same table and conventions as `ladder_plus_one_cell_edge_share`.
 
 ## Literature
 Prior corpus searches (PR 12494, 12333, 12151, 12425; Y-Delta / Tutte-Potts / TL review `yd-rmatrix-literature`) found no known mechanism: Markov stabilisation gives one z_D per added strand, so only exponent V-2; a triangle that closes an existing cycle (2-handle/skein) has no Markov-step account. The uploaded Gamma/zeta papers are unrelated. This audit did not find a new source.

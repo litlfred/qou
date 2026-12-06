@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T17:13:19.201562+00:00",
-  "commitSha": "cb74003bcf713db3fa880eea8b5d4a5f5228c8a2",
+  "computedAt": "2026-12-06T17:22:14.371545+00:00",
+  "commitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b2a5fbae676b",
-  "scriptCommitSha": "8cb33728bb752f944890f3638f49e5daec970d1f",
+  "scriptHash": "4ca6576bbb59",
+  "scriptCommitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -426,14 +426,14 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/BulkShareUnknownMechanism.lean",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Core/BulkShareUnknownMechanism.lean",
         "basis_excerpt": "class BulkShareIsMarkovPowerSqrtTwo",
         "gloss": "conditional on BulkShareIsMarkovPowerSqrtTwo (bulk share = Markov parameter to the constant power sqrt 2; no instance, NO mechanism); numerically the same row as binding_one_cell_edge_share (zD^sqrt2 = 1/2 to 0.032 %), so the change from it is arithmetic, not evidence; the data fix the bulk exponent only to about 1.44-1.47 (weighted optimum 1.47, sqrt 2 = 1.414 is not the optimum); the constant-sqrt2 rule has no classical limit equal to 1/2 (proved: (1/2)^sqrt2 < 1/2); the q-dependent exponent x(q) = log_zD(1/2) is a definition (proved), not content; selection hazard: about 6 % chance a nice exponent lands this close by luck in the grammar tested; 4He and light nuclei unchanged from the one-cell row",
         "conjectures": [
           {
             "label": "conj:edge-share-unknown-mechanism",
             "md": "folio/quantum-observable-universe/observations/edge-share-unknown-mechanism.md",
-            "lean_ref": "qou:QOU.Nuclear.BulkShareIsMarkovPowerSqrtTwo",
+            "lean_ref": "qou:QOU.Core.BulkShareIsMarkovPowerSqrtTwo",
             "title": "Bulk edge share as a Markov power (unknown mechanism)"
           },
           {

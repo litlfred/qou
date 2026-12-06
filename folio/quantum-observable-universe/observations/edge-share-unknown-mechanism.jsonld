@@ -17,7 +17,7 @@
     "nuclear-binding",
     "edge-share"
   ],
-  "leanRef": "qou:QOU.Nuclear.BulkShareIsMarkovPowerSqrtTwo",
+  "leanRef": "qou:QOU.Core.BulkShareIsMarkovPowerSqrtTwo",
   "text": "edge-share-unknown-mechanism.md",
   "provenance": "authored"
 }
