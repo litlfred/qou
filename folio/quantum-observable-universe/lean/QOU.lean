@@ -186,6 +186,7 @@ import QOU.Core.GammaGammaIsospinChannel
 import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
+import QOU.Core.SurfaceExponentChainAlgebra
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
@@ -307,6 +308,7 @@ import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
 import QOU.Core.PolylogTermAlgebra
+import QOU.Core.PolylogCoefficientIdentities
 import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
@@ -794,6 +796,7 @@ import QOU.Transcendental.BraidKnotOctonion.LobNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
+import QOU.Core.TwistFillingNZAlgebra
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -2159,6 +2162,7 @@ import MathlibExt.RothSelection
 -- Both constants are inert in r, so log b is LINEAR in sum r_h -- which is what lets
 -- the log N on the two sides of b^{mq} <= H_0^{r_0 p} cancel.  The coordinate-vs-house
 -- comparison is Mathlib's basis_repr_norm_le_const_mul_house, so the arc assumes nothing.
+import QOU.Core.RothArithmetic
 import QOU.Transcendental.MathlibExt.RothSiegelBound
 -- The exchange between the two currencies the chain is stated in.  The selection produces
 -- heights and a threshold N; roth_contradiction_of_normalisation consumes real constants

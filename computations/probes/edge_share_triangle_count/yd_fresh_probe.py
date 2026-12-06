@@ -29,4 +29,5 @@ for A in (3,4,5):
     # reversed order of faces
     rep("V2rev",[("C",c,A+m) for m in reversed(range(nt)) for c in T[m]])
     rows.append(r); print(r,flush=True)
-json.dump(rows,open(Path(__file__).parent/"yd-fresh.witness.json","w"),indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/yd_fresh_probe.py","audit_only":True,"free_parameters":0,"result":rows},"proton"),open(Path(__file__).parent/"yd-fresh.witness.json","w"),indent=1)

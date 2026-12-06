@@ -2,7 +2,14 @@
 arb + mpmath only (no float64, no root-find: levels are read off monotone tables by linear scan / bisect interpolation), scope (a), nothing wired.
 Needs /tmp/ddhd_levels.json (discrete_ladder_heavy_drift/levels_probe.py) and binding_error_budget/rows_cache.json.
 Usage: python3 weyl_surface_probe.py table | spectrum | score   (stages share /tmp/wss_tables.json and weyl-surface.witness.json)"""
-import os, sys, json, bisect, time
+import os, sys, json, time
+
+def _upper(xs, x):
+    # first index with xs[i] > x (linear scan over a sorted table; table lookup, not a root-find)
+    for i, v in enumerate(xs):
+        if v > x: return i
+    return len(xs)
+
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 import mpmath as mp
@@ -73,7 +80,7 @@ def build_tables(Mg, mmax, dm):
         rows.append({"mu": (a[0] + b[0]) / 2, "f": (a[1] + b[1]) / 2, "W": (b[2] - a[2]) / (2 * dm), "dF": (b[1] - a[1]) / dm, "G2": (b[3] - a[3]) / dm})
     return rows
 def lin(xs, ys, x):
-    i = max(1, min(len(xs) - 1, bisect.bisect_right(xs, x)))
+    i = max(1, min(len(xs) - 1, _upper(xs, x)))
     t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + t * (ys[i] - ys[i - 1])
 TAB = "/tmp/wss_tables.json"; WIT = os.path.join(H, "weyl-surface.witness.json")
 Vc = 1 / mp.sqrt(2); Fc = mp.sqrt(2) / 4          # b = 1: V_c = b^3/sqrt2, F = b^2 sqrt2/4
@@ -164,7 +171,7 @@ def stage_spectrum():
                 a0 = Arm(tab, A, volk, S); num = mp.mpf(0); den = mp.mpf(0)
                 for mu, cnt in gr:
                     if shape == "par": nv = parab_N(A, mu, 0, S); sh = S * (mu / 2) / (16 * mp.pi)
-                    else: i = bisect.bisect_right(tab["mu"], mu); nv = lin(tab["mu"], [A * f for f in tab["f"]], mu); sh = S / (16 * mp.pi ** 2) * lin(tab["mu"], tab["W"], mu)
+                    else: i = _upper(tab["mu"], mu); nv = lin(tab["mu"], [A * f for f in tab["f"]], mu); sh = S / (16 * mp.pi ** 2) * lin(tab["mu"], tab["W"], mu)
                     r = cnt - nv; num += r * sh; den += sh * sh
                 res["sigma_hat_" + shape] = mp.nstr(num / den, 5)
             Req = (3 * A * Vc / (4 * mp.pi)) ** (mp.mpf(1) / 3)
