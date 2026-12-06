@@ -26,53 +26,10 @@
   ≤ 0.2916 < 0.4588, so any sub-exponential loss there does not move the rate.
 -/
 import QOU.Transcendental.MassTheory.FiveTwoInnerRecurrence
+import QOU.Core.FiveTwoGronwallDiscrete
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
-
-/-- One step of the two-scale discrete Gronwall bound. -/
-theorem gronwall_step {r r' d d' b l : ℝ} (hl : 0 < l) (hr : 0 ≤ r) (hd' : 0 ≤ d')
-    (_hb : 0 ≤ b)
-    (hd : d ≤ d' + l ^ 2 * r + b) (hr' : r' ≤ r + d) :
-    r' + d / l ≤ (1 + l) ^ 2 * (r + d' / l) + (1 + 1 / l) * b := by
-  have hl' : 0 < 1 / l := by positivity
-  have key : r' + d / l ≤ r + (1 + 1 / l) * d := by
-    have : d / l = (1 / l) * d := by ring
-    nlinarith
-  have hdd : (1 + 1 / l) * d ≤ (1 + 1 / l) * (d' + l ^ 2 * r + b) :=
-    mul_le_mul_of_nonneg_left hd (by positivity)
-  have e1 : (1 + 1 / l) * (l ^ 2 * r) = (l ^ 2 + l) * r := by field_simp
-  have e2 : (1 + l) ^ 2 * (d' / l) = (1 / l + 2 + l) * d' := by field_simp; ring
-  nlinarith [mul_nonneg hl.le hr, mul_nonneg hl.le hd', mul_nonneg (by norm_num : (0:ℝ) ≤ 1) hd']
-
-/-- **Discrete Gronwall for a neutral second-order recurrence.** If
-`‖R(k+2) − R(k+1)‖ ≤ ‖R(k+1) − R k‖ + l²‖R(k+1)‖ + B` for all `k < n`, then
-`‖R(n+1)‖ ≤ (1+l)^{2n} (‖R 1‖ + ‖R 1 − R 0‖/l + n(1 + 1/l)B)`. -/
-theorem gronwall_neutral {R : ℕ → ℂ} {l B : ℝ} (hl : 0 < l) (hB : 0 ≤ B) (n : ℕ)
-    (h : ∀ k < n, ‖R (k + 2) - R (k + 1)‖ ≤ ‖R (k + 1) - R k‖ + l ^ 2 * ‖R (k + 1)‖ + B) :
-    ‖R (n + 1)‖ + ‖R (n + 1) - R n‖ / l
-      ≤ (1 + l) ^ (2 * n) * (‖R 1‖ + ‖R 1 - R 0‖ / l + n * (1 + 1 / l) * B) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have ih := ih (fun k hk => h k (by omega))
-    have hstep := gronwall_step (r := ‖R (n + 1)‖) (r' := ‖R (n + 2)‖)
-      (d := ‖R (n + 2) - R (n + 1)‖) (d' := ‖R (n + 1) - R n‖) (b := B) hl (norm_nonneg _)
-      (norm_nonneg _) hB (h n (by omega))
-      (by have := norm_add_le (R (n + 1)) (R (n + 2) - R (n + 1)); simpa using this)
-    have hpow : (1 : ℝ) ≤ (1 + l) ^ (2 * n) := one_le_pow₀ (by linarith)
-    have hq : 0 ≤ (1 + l) ^ 2 := by positivity
-    calc ‖R (n + 1 + 1)‖ + ‖R (n + 1 + 1) - R (n + 1)‖ / l
-        ≤ (1 + l) ^ 2 * (‖R (n + 1)‖ + ‖R (n + 1) - R n‖ / l) + (1 + 1 / l) * B := hstep
-      _ ≤ (1 + l) ^ 2 * ((1 + l) ^ (2 * n) * (‖R 1‖ + ‖R 1 - R 0‖ / l + n * (1 + 1 / l) * B))
-            + (1 + 1 / l) * B := by gcongr
-      _ ≤ (1 + l) ^ (2 * (n + 1)) * (‖R 1‖ + ‖R 1 - R 0‖ / l + ((n + 1 : ℕ) : ℝ) * (1 + 1 / l) * B) := by
-          rw [show 2 * (n + 1) = 2 + 2 * n by ring, pow_add]
-          push_cast
-          have hc : 0 ≤ (1 + 1 / l) * B := by positivity
-          have h2 : (1 : ℝ) ≤ (1 + l) ^ 2 * (1 + l) ^ (2 * n) := by nlinarith
-          nlinarith [mul_le_mul_of_nonneg_right h2 hc]
-
 
 /-! ## The half-angle unit `p = e^{−iπ/N}` and the level-2N horn product -/
 
@@ -254,37 +211,6 @@ theorem horn_law_first_half {N n : ℕ} (hN : N ≠ 0) (hn : 2 * (n + 1) ≤ N) 
 On `i ≤ N/3` the second mode is contracted by at least `3/5` per step
 (`sin(π/6)/cos(π/6) = 1/√3 < 3/5`), so the loss is a constant, `e^{5π/6} < 14`,
 not `e^{O(√N)}`. The rate maximum `a = 0.2389` lies in this range. -/
-
-theorem gronwall_contract_step {r r' d d' b a : ℝ} (ha : 0 ≤ a) (hr : 0 ≤ r) (hd' : 0 ≤ d')
-    (hd : d ≤ 3 / 5 * d' + a * r + b) (hr' : r' ≤ r + d) :
-    r' + 3 / 2 * d ≤ (1 + 5 / 2 * a) * (r + 3 / 2 * d') + 5 / 2 * b := by
-  nlinarith [mul_nonneg ha hr, mul_nonneg ha hd']
-
-theorem gronwall_contract {R : ℕ → ℂ} {a B : ℝ} (ha : 0 ≤ a) (hB : 0 ≤ B) (n : ℕ)
-    (h : ∀ k < n, ‖R (k + 2) - R (k + 1)‖
-      ≤ 3 / 5 * ‖R (k + 1) - R k‖ + a * ‖R (k + 1)‖ + B) :
-    ‖R (n + 1)‖ + 3 / 2 * ‖R (n + 1) - R n‖
-      ≤ (1 + 5 / 2 * a) ^ n * (‖R 1‖ + 3 / 2 * ‖R 1 - R 0‖ + n * (5 / 2 * B)) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have ih := ih (fun k hk => h k (by omega))
-    have hstep := gronwall_contract_step (r := ‖R (n + 1)‖) (r' := ‖R (n + 2)‖)
-      (d := ‖R (n + 2) - R (n + 1)‖) (d' := ‖R (n + 1) - R n‖) (b := B) ha (norm_nonneg _) (norm_nonneg _)
-      (h n (by omega))
-      (by have := norm_add_le (R (n + 1)) (R (n + 2) - R (n + 1)); simpa using this)
-    have hpow : (1 : ℝ) ≤ (1 + 5 / 2 * a) ^ n := one_le_pow₀ (by linarith)
-    calc ‖R (n + 1 + 1)‖ + 3 / 2 * ‖R (n + 1 + 1) - R (n + 1)‖
-        ≤ (1 + 5 / 2 * a) * (‖R (n + 1)‖ + 3 / 2 * ‖R (n + 1) - R n‖) + 5 / 2 * B := hstep
-      _ ≤ (1 + 5 / 2 * a) * ((1 + 5 / 2 * a) ^ n
-            * (‖R 1‖ + 3 / 2 * ‖R 1 - R 0‖ + n * (5 / 2 * B))) + 5 / 2 * B := by
-          gcongr
-      _ ≤ (1 + 5 / 2 * a) ^ (n + 1)
-            * (‖R 1‖ + 3 / 2 * ‖R 1 - R 0‖ + ((n + 1 : ℕ) : ℝ) * (5 / 2 * B)) := by
-          rw [pow_succ]; push_cast
-          have hc : 0 ≤ 5 / 2 * B := by positivity
-          have h2 : (1 : ℝ) ≤ (1 + 5 / 2 * a) ^ n * (1 + 5 / 2 * a) := by nlinarith
-          nlinarith [mul_le_mul_of_nonneg_right h2 hc]
 
 /-- One contracted step, for `3(m+2) ≤ N`. -/
 theorem Rseq_step_contract {N m : ℕ} (hN : N ≠ 0) (hm : 3 * (m + 2) ≤ N) :

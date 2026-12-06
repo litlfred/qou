@@ -14,29 +14,10 @@
   constant loss, and only the boundary values F(1), F(ζ) remain.
 -/
 import QOU.Transcendental.MassTheory.FiveTwoInnerGronwall
+import QOU.Core.FiveTwoGronwallDiscrete
 
 namespace QOU.Knot.FiveTwoHorn
 open Real QOU.Archimedean QOU.Knot.FigureEightVolume
-
-/-- Generic contracted step: from `c·D = a·D' + b·R' − P` with `‖a‖ ≤ κ‖c‖`,
-`‖b‖ ≤ ε‖c‖`, `1 ≤ ‖c‖`, get `‖D‖ ≤ κ‖D'‖ + ε‖R'‖ + ‖P‖`. -/
-theorem step_of_rec {c a b P D D' R' : ℂ} {κ e : ℝ}
-    (hrec : c * D = a * D' + b * R' - P) (ha : ‖a‖ ≤ κ * ‖c‖) (hb : ‖b‖ ≤ e * ‖c‖)
-    (hc : 1 ≤ ‖c‖) :
-    ‖D‖ ≤ κ * ‖D'‖ + e * ‖R'‖ + ‖P‖ := by
-  have hcpos : 0 < ‖c‖ := by linarith
-  have h : ‖c‖ * ‖D‖ ≤ ‖c‖ * (κ * ‖D'‖ + e * ‖R'‖ + ‖P‖) := by
-    rw [← norm_mul, hrec]
-    calc ‖a * D' + b * R' - P‖ ≤ ‖a‖ * ‖D'‖ + ‖b‖ * ‖R'‖ + ‖P‖ := by
-          refine le_trans (norm_sub_le _ _) ?_
-          gcongr
-          refine le_trans (norm_add_le _ _) ?_
-          rw [norm_mul, norm_mul]
-      _ ≤ κ * ‖c‖ * ‖D'‖ + e * ‖c‖ * ‖R'‖ + ‖c‖ * ‖P‖ := by
-          gcongr
-          nlinarith [norm_nonneg P]
-      _ = _ := by ring
-  exact le_of_mul_le_mul_left h hcpos
 
 /-! ## The mirror half: `s = e^{iπ/N}`, `s² = ζ`, running up from `y = ζ` -/
 
