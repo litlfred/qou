@@ -1,0 +1,20 @@
+== L1 ==
+30 central -0.00322565 forward 0.0312234
+60 central -0.000777408 forward 0.0161673
+63 central -0.000704034 forward 0.0154211
+120 central -0.000191321 forward 0.00821147
+240 central -4.7479e-5 forward 0.00413655
+ratio central 60/120 4.06337  120/240 4.02959
+ratio forward 60/120 1.96886
+== L2 ==
+q0 1.10997859564274 ell=log q0 0.104340731934 hbar_q 0.0990817265076
+hbar_q/log q0 0.949597771373  1-ell/2 0.947829634033  residual 0.00176814  residual/ell^2 0.162408
+(hbar_q/log q0)^2 - 1 -0.098264073
+q' = exp(hbar_q) 1.10415653473  q'/q0 - 1 -0.0052452011
+== L3 ==
+N*=2pi/log q0 60.21795315  2pi/hbar_q 63.41416857
+60 central reading / (m_mu/m_e) - 1 -0.105476
+61 central reading / (m_mu/m_e) - 1 -0.075386
+63 central reading / (m_mu/m_e) - 1 -0.0137145
+64 central reading / (m_mu/m_e) - 1 0.0178672
+integer spacing 1/N at 61: 0.01639

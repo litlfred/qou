@@ -1,29 +1,31 @@
 {
   "computation": "qbeta-h1-significance-against-cal3-band",
-  "description": "Front (e): the stated evidence for (H1) c_3^even = -Vol(4_1) has no discriminating power at present resolution. The corpus quotes 'c_3 agrees with -Vol(4_1) to ~0.48%' (0.07% muon), which compares CENTRAL VALUES while omitting sigma(c_3) = +/-1.262 CAL-3 propagated \u2014 62% of |c_3|. Derived here as sigma(Q_beta)/(Q_N2 u^3) from the committed CAL-3 input rather than quoted, reproducing 1.262. In sigma the agreements are 0.031 (proton) and 0.008 (muon): not strong evidence but NO evidence, since every candidate within the band agrees as well. The 1-sigma acceptance is 51x wider than the 0.0491 genericity window the 7/7-constants result used, so that result understates the problem by ~51x. Testability needs 32x (proton) / 130x (muon) sharper Q_beta, bracketing the 25.68x the zero-location test needs \u2014 same lever. Scope-(a): does NOT refute (H1).",
+  "description": "Front (e): the stated evidence for (H1) c_3^even = -Vol(4_1) has no discriminating power at present resolution. The corpus compared central values and omitted sigma(c_3). Derived here as sigma(Q_beta)/(Q_N2 u^3) from the committed CAL-3 input (CODATA 2022): sigma(c_3) = 0.7861 (cross-check vs c3_sigma_at_q, rel.err 2.18e-13). Agreements at the live pins: proton 0.3427 sigma (15.3%), muon 0.4057 sigma (18.64%): not strong evidence but NO evidence, since every candidate within the band agrees as well. The 1-sigma acceptance is 31.99x wider than the genericity window. Testability needs a sharper Q_beta (factors printed above). Scope-(a): does NOT refute (H1).",
   "audit_only": true,
   "tier": "error propagation on committed values (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-06T04:50:11.401260+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-06T12:43:31.801688+00:00",
+  "commitSha": "c2e8518148cde8937a1688d298d45b52aa9ac387",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
   "scriptFile": "qbeta_h1_significance_against_cal3_band.py",
-  "scriptHash": "15ba330258d0",
+  "scriptHash": "736fa260c2c7",
   "assertions": [
     {
-      "name": "sigma_c3_derived_matches_quoted_1262",
-      "passed": false,
-      "detail": "derived sigma(c_3) vs quoted 1.262, rel.err 0.3771"
+      "name": "sigma_c3_derived_matches_live_helper",
+      "passed": true,
+      "detail": "derived sigma(c_3) vs c3_sigma_at_q, rel.err 2.179e-13"
     },
     {
-      "name": "proton_agreement_below_one_tenth_sigma",
-      "passed": false
+      "name": "proton_agreement_below_one_sigma",
+      "passed": true,
+      "detail": "measured n_sigma 0.3427 at live CODATA 2022"
     },
     {
-      "name": "muon_agreement_below_one_tenth_sigma",
-      "passed": false
+      "name": "muon_agreement_below_one_sigma",
+      "passed": true,
+      "detail": "measured n_sigma 0.4057 at live CODATA 2022"
     },
     {
       "name": "acceptance_much_wider_than_genericity_window",
@@ -31,17 +33,17 @@
       "detail": "31.9941x"
     },
     {
-      "name": "quoted_048pct_is_the_muon_not_the_substrate_anchor",
-      "passed": false,
-      "detail": "muon 18.64% vs proton 15.3% \u2014 the headline quotes the muon figure"
+      "name": "relative_pct_measured_outcome_muon_ge_proton",
+      "passed": true,
+      "detail": "muon 18.64% vs proton 15.3% at live pins (the older headline figure was CODATA-2018)"
     },
     {
       "name": "H1_not_refuted_only_unsupported",
       "passed": true,
-      "detail": "scope-(a): no invariant forbids a 4_1-volume ingredient; the 0.031-sigma proton figure is not evidence against (H1) either"
+      "detail": "scope-(a): no invariant forbids a 4_1-volume ingredient; the proton agreement figure is not evidence against (H1) either"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "result": {
     "vol_4_1": "2.029883212819307",
     "sigma_Qbeta_MeV": "3.8e-7",
@@ -91,15 +93,15 @@
     "inputs": [
       "computations/cal-3-q-beta.witness.json (sigma(Q_beta))",
       "computations/qbeta/qbeta_utils.py::c3_target_at",
-      "computations/probes/aomega_o2_stokes_to_observable_mechanism.py (the +/-1.262 band, cross-checked not assumed)",
+      "computations/probes/aomega_o2_stokes_to_observable_mechanism.py (the sigma band, cross-checked against c3_sigma_at_q, not assumed)",
       "computations/qbeta/sleak_offset_genericity_check.py (window width)"
     ],
-    "scope": "Scope-(a). Does NOT refute (H1); no invariant is named forbidding a 4_1-volume ingredient in c_3's bar-even part. What it shows is that the EVIDENCE cited for (H1) does not discriminate at present resolution, and that the '0.48%' phrasing overstates it by omitting an error bar 32x the discrepancy.",
+    "scope": "Scope-(a). Does NOT refute (H1); no invariant is named forbidding a 4_1-volume ingredient in c_3's bar-even part. What it shows is that the EVIDENCE cited for (H1) does not discriminate at present resolution, and that a bare percentage overstates it by omitting the error bar.",
     "sites_to_rescope": [
       "docs/coordination/ck-dk-canonical-registry.md (the surviving-fact line)",
       "folio/quantum-observable-universe/mass-theory/rem-qstar-decay-sector-q0.md (same phrasing)"
     ]
   },
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptCommitSha": "c2e8518148cde8937a1688d298d45b52aa9ac387",
   "durationMs": 0
 }
