@@ -35,6 +35,40 @@ Because every dimensional mass prediction $O(m_e, q_0, m_{\pi^\pm})$ scales line
 
 ---
 
+## 1b. What Accuracy to Expect: Error Floors for Derived Formulas
+
+A derived formula cannot be shown more accurate than the data it is compared with, and a *difference* of large derived quantities magnifies any relative error in them. This section states, for each kind of derived quantity, the smallest spread a model could show **even if the theory were exact**. Measured values enter only as the comparison boundary, never as input to a derivation.
+
+**How a floor is built.** A model value carries three independent uncertainties. (1) The *calibration inputs* ($m_e$, $m_p/m_e$ through $q_0$): every energy is proportional to $m_e$, so an $m_e$ error moves all masses, binding energies and $Q$ together by the same fraction and is **not** magnified in a $Q$ value; the $q_0$ error is magnified by the amplification factor below. (2) The *experimental uncertainty of the comparison value* (AME2020), which is the resolution limit of any test. (3) The *amplification*: for a decay $Q = Q_n - \Delta B$ with $\Delta B = B(\text{parent}) - B(\text{daughter})$, a relative error $\epsilon$ in the binding energies $B$ appears in $Q$ as $\epsilon \cdot B/Q$.
+
+| Kind of derived quantity | Floor even if the theory is exact | Where the floor comes from | Reading |
+|---|---:|---|---|
+| Exact identities of the trace (Hecke, Markov, $q$-integer identities) | below `1e-50` | exact arithmetic | no empirical floor |
+| Dimensionless ratios built from $q_0$ | `8.3e-13` times the sensitivity $s = d\ln O/d\ln q_0$ (`10` assumed as an upper bound, so at most `8.3e-12`) | propagated $m_p/m_e$ uncertainty (CODATA 2022) | far below every measured comparison |
+| Dimensional quantities in MeV | `3.13e-10` (`0.313 ppb`) | $m_e$ uncertainty (CODATA 2022), common to all energies | the floor of every mass row |
+| Free-neutron $Q_{\beta^-}$ ($782.347\;\mathrm{keV}$) | `5.11e-7` (`0.511 ppm`) | AME2020 uncertainty $0.0004\;\mathrm{keV}$ | the model's `+177 ppm` and `-486 ppm` cells are about `350` and `950` times this floor |
+| Nuclear $\beta^-$ $Q$ values, by mass band | table below | AME2020 uncertainty of $Q$, amplified binding errors | table below |
+
+**Nuclear $\beta^-$ decay, by mass band** (`1,013` measured transitions with $Q > 10\;\mathrm{keV}$, exact fractions from AME2020). "Floor" is the median AME relative uncertainty of $Q$ (16th to 84th percentile in brackets): a model that is exactly right would still scatter about this much against the table. "Binding accuracy needed" is the relative accuracy of $B$ itself that a `1%` $Q$ requires, $1\% \cdot Q/B$. "Model error today" is the median $|\Delta Q|/Q$ of the production binding with the measured $Q_n$ (so only binding enters), with the number of transitions.
+
+| Mass band | $N$ | Amplification $B/Q$ (median) | Floor: AME resolution of $Q$ | Transitions resolved to `< 1%` | Floor from $q_0$ ($s = 10$) | Binding accuracy needed for `1%` in $Q$ | Model error today |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Very low-$A$ ($2\text{--}16$) | `31` | `3.76` | `0.06%` (`0.002%` to `0.48%`) | `97%` | `3.1e-11` | `0.266%` | `71%` (`27`) |
+| Low/mid-$A$ ($17\text{--}56$) | `175` | `34.6` | `0.17%` (`0.017%` to `1.1%`) | `82%` | `2.9e-10` | `0.0289%` | `77%` (`175`) |
+| High-$A$ ($57\text{--}150$) | `514` | `178` | `0.16%` (`0.048%` to `0.68%`) | `89%` | `1.5e-9` | `0.0056%` | `110%` (`514`) |
+| Very high-$A$ ($\ge 151$) | `293` | `810` | `0.4%` (`0.088%` to `1.7%`) | `73%` | `6.7e-9` | `0.00123%` | `301%` (`293`) |
+
+**What to expect.**
+
+1. **Theory-limited spread of the beta-decay table: about `0.21%` median, and `84%` of transitions can be tested to better than `1%`.** If every derived $Q$ were exactly right, the median scatter against AME2020 would be this, rising from `0.06%` for light nuclei to `0.4%` for the heaviest bands, whose $Q$ values are measured least well.
+2. **The calibration inputs are not the limit.** The $q_0$ floor is $10^{5}$ to $10^{7}$ times smaller than the experimental floor in every band, and the $m_e$ floor cancels in $Q$. The beta-decay error the framework shows today is therefore model error, not calibration error: the share of the squared error that is irreducible is below `1e-5` in every band.
+3. **The price of the amplification is binding accuracy.** To reach the floor a derivation must get $B$ right to `0.006%` (high-$A$ median) or better, against a present binding error of about `5%`. Each factor of ten in $B/Q$ costs a factor of ten in required binding accuracy, so heavier bands are harder, not easier.
+4. **One modelling choice sits near the floor.** $Q$ is a difference of atomic masses, so the change in electron binding energy between parent and daughter enters at about $34.3\,Z^{1.39}\;\mathrm{eV}$ (Thomas–Fermi estimate, comparison context only): median `0.12%` of $Q$ at high $A$ and `0.74%` at very high $A$. A model of nuclear masses that omits it cannot beat that level; it is a modelling term that can be added, not an irreducible floor.
+
+*Method and limits.* Witness: [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json), preregistration beside it. The $q_0$ sensitivity bound $s$ is an assumption (not derived), stated in the table. The calibration era used is CODATA 2022 for $m_e$ and $m_p/m_e$ and AME2020 for the comparison values; a later evaluation lowers the floors above, the amplification factors do not change. The "Model error today" column uses the measured free-neutron $Q_n$ to isolate the binding part, so it differs from the composite rows of Table 3.4b, which use the model's own $Q_n$.
+
+---
+
 ## 2. Executive Scorecard Across All Six Categories
 
 | Category | Regime / Observable Scope | $N$ | Mean $\|\Delta\|/O_{\mathrm{exp}}$ | Median $\|\Delta\|/O_{\mathrm{exp}}$ | Typical `ppQ` Error Scale | Within $\le 1\sigma_{\mathrm{exp}}$ | Within $\le 3\sigma_{\mathrm{exp}}$ | Observational Verdict | `1 ppQ` ($10^{-15}$) Verdict | Epistemic Status | Within $\le 1\sigma_{\mathrm{exp}}$, Derived rows only |
@@ -576,5 +610,6 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json`](computations/probes/neutron-outer-rc-and-ft-ratio-probe.witness.json) | `d0c4844689ed` | `allPassed: true` | §3.4a (tau_n outer-correction row, conditional) |
 | [`computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json`](computations/probes/magnetic_moment_definition/magnetic-moment-definition.witness.json) | `d6a8a7d4bcbe` | `allPassed: true` | §3.4a (mu_p/mu_n row, conditional) |
 | [`computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json`](computations/probes/watson-cserti-fcc-greens-coulomb-probe.witness.json) | `7ca927e9065d` | `allPassed: true` | §2, §3.3a, §3.7a, §4 |
+| [`computations/probes/beta_error_floor/beta-error-floor.witness.json`](computations/probes/beta_error_floor/beta-error-floor.witness.json) | `92ef328f00ce` | `allPassed: true` | §1b (error floors and what to expect for beta-decay Q) |
 | [`computations/pauli-ladder-conditional.witness.json`](computations/pauli-ladder-conditional.witness.json) | `de0bf996a18d` | `allPassed: true` | §2b, §3.2b, §3.4b (Pauli-ladder rows and production-binding Q_beta row, conditional) |
 | [`computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json`](computations/probes/composite_beta_error_split/composite-beta-error-split-B_pred_MeV.witness.json) | `7dcd0d05cd07` | `allPassed: true` | §2, §3.4b (production-binding beta row) |
