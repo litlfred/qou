@@ -294,7 +294,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                          "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
                          "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
     "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-                             "class TwoVertexOneSided",
+                             "class OneSidedVertexNormalised",
                              "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
                              "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",

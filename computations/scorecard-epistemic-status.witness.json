@@ -1,12 +1,12 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:27:52.878756+00:00",
-  "commitSha": "ad7406406a8a7735b6fda2444db5f9c41a461bfb",
+  "computedAt": "2026-12-06T14:28:11.691796+00:00",
+  "commitSha": "8fb0d2a3135c5f11e6dc08cede39063b27b061a2",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "2",
+      "computed": "1",
       "expected": "0",
       "passed": false,
       "tolerance": "0",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "7eaef721cc1d",
-  "scriptCommitSha": "7f2141e556c00e6e89eaaf716ed8f84f4bae2717",
+  "scriptHash": "1c56ec15a2b5",
+  "scriptCommitSha": "8fb0d2a3135c5f11e6dc08cede39063b27b061a2",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -926,7 +926,7 @@
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
-        "basis_excerpt": "class TwoVertexOneSided",
+        "basis_excerpt": "class OneSidedVertexNormalised",
         "gloss": "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived",
         "conjectures": [
           {
