@@ -44,7 +44,7 @@ section Box
 
 /-- The bracket of the inner correction, `3 ln(M_Z/m_p) + 6 Q̄ ln(M_Z/m_A) + 2 C_Born + A_g`. -/
 noncomputable def innerBracket (Y MZ mp mA CBorn Ag : ℝ) : ℝ :=
-  bracketOf Real.log Y MZ mp mA CBorn Ag
+  bracketOf Real.log (axialLogCoeff Y) (MZ / mp) (MZ / mA) CBorn Ag
 
 /-- **Conjecture (open, no instance).** The model's inner radiative correction to neutron
 decay has the Sirlin–Marciano decomposition with the model's fine-structure constant `alpha`
@@ -77,10 +77,14 @@ theorem deltaRV_scale_shift [inst : InnerRadiativeBoxClass] (k : ℝ) (hk : 0 < 
     inst.alpha / (2 * Real.pi) *
         innerBracket inst.Y (k * inst.MZ) inst.mp inst.mA inst.CBorn inst.Ag + inst.rest =
       inst.deltaRV + inst.alpha / (2 * Real.pi) * (3 + 3 * inst.Y) * Real.log k := by
+  have e1 : k * inst.MZ / inst.mp = k * (inst.MZ / inst.mp) := by ring
+  have e2 : k * inst.MZ / inst.mA = k * (inst.MZ / inst.mA) := by ring
   have hb : innerBracket inst.Y (k * inst.MZ) inst.mp inst.mA inst.CBorn inst.Ag =
       innerBracket inst.Y inst.MZ inst.mp inst.mA inst.CBorn inst.Ag
-        + (3 + 3 * inst.Y) * Real.log k :=
-    bracketOf_scale two_ne_zero Real.log inst.Y inst.MZ inst.mp inst.mA inst.CBorn inst.Ag k
+        + (3 + 3 * inst.Y) * Real.log k := by
+    unfold innerBracket
+    rw [e1, e2, ← axialLogCoeff_eq (two_ne_zero : (2 : ℝ) ≠ 0) inst.Y]
+    exact bracketOf_scale Real.log _ _ _ _ _ k
       (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mp_pos).ne')
       (Real.log_mul hk.ne' (div_pos inst.MZ_pos inst.mA_pos).ne')
   rw [affine_shift _ _ _ _ _ hb, inst.deltaRV_eq]

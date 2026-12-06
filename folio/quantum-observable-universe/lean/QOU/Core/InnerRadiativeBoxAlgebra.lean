@@ -1,44 +1,39 @@
 import Mathlib.Tactic
-import QOU.StandardModel.NeutronInnerCharges
 
 /-!
-# The inner-correction bracket over an abstract logarithm (generic field)
+# The inner-correction bracket over an abstract logarithm (generic commutative ring)
 
 Algebra of `QOU.Transcendental.StandardModel.NeutronInnerRadiativeBox`, moved here by the
-per-theorem strangler (issue #12311). Nothing here names `ℝ`, `Real.log` or `π`: the logarithm
-is an arbitrary function `L : F → F`, and the only property used is its additivity on the two
-products that occur, supplied as hypotheses. The archimedean step (additivity of `Real.log`,
-and the `π` in the prefactor `α/2π`) stays in the Transcendental module as its single
-archimedean statement.
+per-theorem strangler (issue #12311). Nothing here names `ℝ`, `Real.log` or `π`, and no
+division: the logarithm is an arbitrary function `L : R → R`, the two scale ratios `M_Z/m_p`
+and `M_Z/m_A` are arguments `rp`, `ra`, and the axial coefficient `6 Q̄` is an argument `ax`.
+The only property of `L` used is additivity on the two products that occur, supplied as
+hypotheses. The archimedean step (additivity of `Real.log`, and the `π` in the prefactor
+`α/2π`) stays in the Transcendental module as its single archimedean statement.
 
 -- Ref: [leitner2026] Weak sector, free-neutron lifetime item (open).
 -/
 
 namespace QOU.Core.InnerRadiativeBoxAlgebra
 
-open QOU.StandardModel.NeutronInnerRadiativeBox (axialLogCoeff axialLogCoeff_eq)
+variable {R : Type*} [CommRing R]
 
-variable {F : Type*} [Field F]
+/-- The bracket `3 L(M_Z/m_p) + ax · L(M_Z/m_A) + 2 C_Born + A_g` for an abstract logarithm `L`,
+with the two ratios `rp = M_Z/m_p`, `ra = M_Z/m_A` and the axial coefficient `ax = 6 Q̄` given. -/
+def bracketOf (L : R → R) (ax rp ra CBorn Ag : R) : R :=
+  3 * L rp + ax * L ra + 2 * CBorn + Ag
 
-/-- The bracket `3 L(M_Z/m_p) + 6 Q̄ L(M_Z/m_A) + 2 C_Born + A_g` for an abstract logarithm `L`. -/
-def bracketOf (L : F → F) (Y MZ mp mA CBorn Ag : F) : F :=
-  3 * L (MZ / mp) + axialLogCoeff Y * L (MZ / mA) + 2 * CBorn + Ag
-
-/-- Rescaling the high scale `M_Z ↦ k · M_Z` shifts the bracket by `(3 + 3Y) L(k)`, given that
-`L` is additive on the two products `k · (M_Z/m_p)` and `k · (M_Z/m_A)`. -/
-theorem bracketOf_scale (h2 : (2 : F) ≠ 0) (L : F → F) (Y MZ mp mA CBorn Ag k : F)
-    (h₁ : L (k * (MZ / mp)) = L k + L (MZ / mp))
-    (h₂ : L (k * (MZ / mA)) = L k + L (MZ / mA)) :
-    bracketOf L Y (k * MZ) mp mA CBorn Ag = bracketOf L Y MZ mp mA CBorn Ag + (3 + 3 * Y) * L k := by
+/-- Rescaling both ratios by `k` shifts the bracket by `(3 + ax) L(k)`, given that `L` is
+additive on `k · rp` and `k · ra`. -/
+theorem bracketOf_scale (L : R → R) (ax rp ra CBorn Ag k : R)
+    (h₁ : L (k * rp) = L k + L rp) (h₂ : L (k * ra) = L k + L ra) :
+    bracketOf L ax (k * rp) (k * ra) CBorn Ag = bracketOf L ax rp ra CBorn Ag + (3 + ax) * L k := by
   unfold bracketOf
-  rw [axialLogCoeff_eq h2]
-  have e1 : k * MZ / mp = k * (MZ / mp) := by ring
-  have e2 : k * MZ / mA = k * (MZ / mA) := by ring
-  rw [e1, e2, h₁, h₂]
+  rw [h₁, h₂]
   ring
 
 /-- A value `a · B + rest` moves by `a · c` when the bracket `B` moves by `c`. -/
-theorem affine_shift {R : Type*} [CommRing R] (a B B' c rest : R) (h : B' = B + c) :
+theorem affine_shift (a B B' c rest : R) (h : B' = B + c) :
     a * B' + rest = (a * B + rest) + a * c := by
   subst h
   ring
