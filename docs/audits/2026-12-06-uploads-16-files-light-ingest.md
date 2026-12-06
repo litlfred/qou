@@ -56,3 +56,17 @@ Both arrived.
 - `9404217v1` (Koelink-Swarttouw, q-analogue of Graf's addition formula for the Hahn-Exton q-Bessel function) is new: entry `koelink-swarttouw1994graf`, journal fields UNVERIFIED, no PDF committed.
 
 Routing: both go to the q-Askey / q-Bessel dispersion audit thread (PR 11039), next to `koelink1994` and `koelink-swarttouw-1994`. Neither closes a gap.
+
+## Addendum 2: `PPN356556735_0072.pdf` (project files)
+
+**What it is.** A whole volume, not a paper: Springer's *Inventiones Mathematicae*, 1983, digitised by the Gottingen State and University Library (work id PPN356556735_0072). 514 pages. It is an **image-only scan with no text layer** (only the two cover pages carry text), so nothing was machine-read; the volume index and the title page were read by eye. Judged from the index the volume is vol. 72, but the number is not legible on the pages I viewed.
+
+**Access.** The library's terms bar reproduction and redistribution without written permission, so the scan is not committed. Light ingest only.
+
+**Already held:** Jones, Index for subfactors (`jones1983`, p. 1 of the volume).
+
+**New entries (start pages only, from the volume index; UNVERIFIED against the publisher):** `tunnell1983` (p. 323, congruent numbers and weight-3/2 forms), `greenberg1983` (p. 241, Birch and Swinnerton-Dyer), `masser-wustholz1983` (p. 407) and `wustholz1983` (p. 363), both transcendence.
+
+**Not ingested** (no tie to a QOU thread): Goresky-MacPherson, Harer, Quinn, Philippon, Lelong, Giaquinta-Giusti, Appel-Schupp, Gruson-Lazarsfeld-Peskine, Rocha-Caridi-Wallach, Robinson, Martinez-Villa-Pena, Baldoni Silba-Barbasch, Berthelot-Ogus, Boichu-Coeure, Damon-Gaffney, Duistermaat-Heckman.
+
+**Routing.** Jones 1983 to the subfactor / TL block owners (already cited). Tunnell and Greenberg to the colour-cubic / elliptic-curve notes. Masser-Wustholz and Wustholz to the Carlson / Lindemann-Weierstrass transcendence ingest (the still-missing Hasse/Sondow/Carlson list). If a specific theorem from this volume is cited later, snapshot that page only.
