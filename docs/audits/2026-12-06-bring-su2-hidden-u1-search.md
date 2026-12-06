@@ -261,3 +261,13 @@ Reading, with its honest limits:
 - For a self-conjugate set of weights (SU(2) adjoint, V ⊕ V* of the SU(5) candidate) neutrality of the total is automatic because the set is closed under negation. It then selects nothing; only a chosen subset (a triple, or SU(n) fundamental with det = 1) gives a non-trivial cubic/quartic constraint.
 - Flavour/isospin and "characters" are not tested: no corpus map from flavour labels to spectral coordinates was found, so any such test would be a definition I make, not a corpus match.
 No Conditional class stated; nothing wired.
+
+## 20. One-sided ideals, Cartan subalgebras of M_2 and the shadow on the chart (`ChartCartanOneSidedIdeals.lean`)
+
+Sources read: Wikipedia "Ideal (ring theory)" (left/right/two-sided ideals; matrix rings over a skew field are simple; the example that matrices with a zero column form a left ideal that is not a right ideal) and "Artin–Wedderburn theorem" (semisimple ring = product of matrix rings over division rings, factors unique). The fetched pages did not state the minimal-left-ideal classification of M_n(D) or any Spec of a non-commutative ring, so those are used below only as standard linear algebra, not as quoted results.
+
+Proved in Lean (core-only, standard axioms): (i) the split chart algebra Z[x]/(x²−1) embeds multiplicatively as the diagonal matrices diag(b+a, b−a) in M_2, its two characters b+a and b−a are multiplicative, and the circular chart algebra embeds as the rotation matrices; (ii) the second-column-zero matrices form a left ideal of M_2 that is not a right ideal, inside a ring (M_2) with no nontrivial two-sided ideals.
+
+Reading (not proved here): a left ideal {A : Av = 0} is determined by the line spanned by v, so one-sided ideals of M_2 are indexed by points of P¹ (left) and the dual P¹ (right); a Cartan subalgebra is an unordered pair of points. Split chart = a real pair of points (the boundary o = ±1), circular chart = a conjugate pair. In the 2-dim block of H_3(q) ≅ C ⊕ C ⊕ M_2(C) the same picture applies. This matches the owner's earlier "projective / dual space" remark and the six antipodal axes of the icosahedron (six Cartan subalgebras) but I did not test the A5 side.
+
+The commutative chart algebra has left = right ideals; the asymmetry lives only in the M_2 that contains it. No Conditional class stated; nothing wired.
