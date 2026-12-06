@@ -18,6 +18,7 @@ Hypotheses are Prop structures, never axioms. No baseline changes.
 | Strip functional equation, real form | `strip_functional_equation_cut` | CriticalStripInputs (Mathlib `riemannZeta_one_sub`) |
 | Gauss multiplication, every `n`, as a cut | `gauss_multiplication_convergesTo` | GaussMultiplicationCut |
 | Gaussian Poisson (theta functional equation) as located cuts | `theta_functional_equation_cut` | ThetaPoissonCut (Mathlib `Real.tsum_exp_neg_mul_int_sq`) |
+| Mellin transform of the Gaussian kernel (termwise θ→ξ step) as a cut | `mellin_gaussian_convergesTo` | MellinGaussianCut |
 | Eta partial sums are a located cut, `s>0` | `eta_partial_sums_cut` | EtaStripCut |
 | Stirling-Wallis constant cut | `stirling_constant_convergesTo` | StirlingWallisCut |
 | Gamma reflection cut, `0<s<1` | `gamma_reflection_convergesTo` | GammaReflectionCut |
@@ -34,3 +35,5 @@ Update (push 3): the theta transformation is now a pair of located cuts (`ThetaP
 
 `strip_functional_equation` takes Mathlib's `ζ` and `Γ` as given real numbers. It is proved, but
 not derived from cuts: the cut-form derivation (Poisson/theta as a cut) is not done.
+
+Update (push 4): termwise Mellin step is a cut (`MellinGaussianCut`: ∫ t^(a-1)e^(-rt) = r^(-a)Γ(a)). Still open: exchanging the sum over n with the integral (Mellin of θ-1 = Γ_ℝ(s)ζ(s) for s>1) and the continuation of that identity to the strip; both are admitted work, not yet stated as structures.
