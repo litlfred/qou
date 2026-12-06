@@ -7,9 +7,8 @@ Sibling of `EdgeShareIsMarkovPowerOfCells` (which carries the cap `min 1`). The 
 `docs/audits/2026-12-05-ladder-plus-edge-share.md` finds the capped rule over-binds heavy nuclei and the uncapped one
 `zD ^ (nTri / nEdges)` does not, so the class that would justify a Conditional row has to state the uncapped exponent.
 
-STATUS: NOT YET COMPILED. Written without a Lean toolchain in the authoring container; it mirrors the capped class
-line for line with the `min` removed. It must pass `lean`-direct (`-DautoImplicit=false -s 65536`) and `#print axioms`
-before anything cites it. The class has NO instance: it is a hypothesis carrier, no value is derived. Archimedean on
+STATUS: compiled with `lean`-direct (exit 0) and `#print axioms` shows only propext, Classical.choice, Quot.sound
+(merge steward, 2026-12-06): sorry-free. It mirrors the capped class with the `min` removed. The class has NO instance: it is a hypothesis carrier, no value is derived. Archimedean on
 purpose (`Real.rpow`, §7c); no empirical input.
 -/
 
