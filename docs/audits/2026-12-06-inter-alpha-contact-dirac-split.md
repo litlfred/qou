@@ -1,0 +1,20 @@
+# Inter-alpha contact weight from a handedness-split Dirac operator (scope a, nothing wired)
+
+Date 2026-12-06. Preregistration `computations/probes/inter_alpha_dirac_split/PREREGISTRATION.md` (committed before the run). Probe `dirac_split_probe.py`, output `dirac_split_probe.out.txt`. mpmath 60 dps, proton q0. No AME value is an input.
+
+## Literature first
+Hafstad-Teller 1938 (constant energy per alpha-alpha contact), Wigner 1937 saturation, Brink and Bloch-Brink-Margenau (weak inter-alpha force, alphas are SU(4) singlets), Elhatisari et al. lattice alpha-alpha (held, PR 12225). Corpus: junction trace near b_pair for any blocks and 0.548 b_pair after singlet projection (quartet_junction_weight, PR 11840 route 1); 4He residual 1.78 MeV (PR 12335); 8Be bridge sign (PR 12229). No source gives a derived inter-alpha weight from braid data.
+
+## Owner direction followed
+Split the Dirac operator into a handedness-preserving and a handedness-reversing degree-lifting part and view it in the two-dimensional representation. Realised on the (2,1) block of H_3(q): D_+ = s_0 + s_1, D_- = s_0^-1 + s_1^-1.
+
+## Result
+- Exactly D_+ - D_- = 2h (h = q - 1/q = 0.20906), from the skein relation. So in the 2D block the two parts differ by a scalar: they commute (commutator 1.6e-61), and spectra are mirrored, D_+ = {1.2091, -0.7909}, D_- = {0.7909, -1.2091}.
+- R1, R2, R3 (trace, Frobenius, spectral-radius ratios) are exactly 1; R4 (non-commutation) is 0. The preserving/reversing split carries **no handedness-asymmetric weight at q-generic in 2D**: the reversing lift is the preserving lift shifted by the constant 2h, which is the only place q != 1 enters.
+- R5 = 0.3142 falls in the target window [0.25, 0.45]. By the preregistered bar this is **not claimed**: R5 is one of five functionals fixed in advance, its denominator is a convention, and nothing derives "contact = R5". Reported as a near-miss, the numerology the NO-FITTING ruling forbids reading as evidence.
+
+## Verdict
+Negative, scope (a): the split in the 2D block is a scalar shift, so it cannot by itself distinguish an inter-alpha contact from a bonded junction. Not a refutation of the split: an inter-alpha contact needs the pair of singlet blocks, i.e. the 2D rep on each side coupled through a 4-dim (2,1)x(2,1) space where D_+ and D_- need not commute. Next step (not run): the same split on the tensor product of two 2D blocks, with the junction word (s2 s3^-1)^3 decomposed into preserving and reversing letters, then ask whether the singlet projection (0.548 b_pair, PR 11840) is the handedness-preserving part. No Lean class added: no Conditional row proposed.
+
+## Not established
+Whether the Markov trace at z_D selects a weighting of D_+ versus D_-; whether the alpha singlet corresponds to the 2D block at all (4He is a 12-strand word, the 2D block is H_3).
