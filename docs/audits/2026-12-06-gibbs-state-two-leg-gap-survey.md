@@ -79,3 +79,13 @@ Preregistration 3: `PREREGISTRATION_3.md`; probe `probe3.py`, output `probe3_out
 Backups tried (the other vectors from the ranked table): #4 neutral current and #6 colour vertex need a scored row that does not exist (untestable); #5 the Connes-cocycle reading of dω_uniform/dω_Gibbs needs literature not held (Connes, Takesaki). Not tried further.
 
 New open question this produced (for the owner): **which vertex of a decay carries the factor, and is it on the amplitude or on the Q-value?** Vector 1 excludes the Q-value for a handed factor, vector 3 excludes counting both vertices; the only surviving form is one handed vertex amplitude.
+
+## One-handed vertex amplitude (scope a, Conditional)
+
+Probe `computations/probes/one_handed_vertex_amplitude/` (prereg first; `probe_out.txt`). Lean `QOU/Core/OneHandedVertexRate.lean` (lean-direct exit 0, class `OneHandedVertexRate`, no instance; `kms_ratio : 1+o = q^2 (1-o)` proved over a generic CommRing).
+
+- P1 holds algebraically: KMS gives the handed ratio `q^2` per vertex, so the favoured leg carries `(1+o)` and the suppressed leg `(1-o)`. This fixes the ratio, not an overall `(1+o)^-1`.
+- P2 (predicted FAIL) confirmed: a rate factor `(1+o)^-2 = 0.8205` stacked on the baseline tau_n (shared-G, Seng/CMS, 878.29 s, -0.01 %) gives 1070 s, +21.9 %. Decoys: `1/(1+2o)` +20.8 %, `(1-o)^2` +24.5 %, `q^-2` per vertex +23.2 %, `q^-4` +51.8 %; only the uniform (no factor) case passes tau_n.
+- P3 confirmed: through the Q^5 phase space, rate factor 0.8205 equals a Q factor 0.9612. So the amplitude/rate reading and the Q reading are ONE correction, not two. The m_n offset favours it; tau_n disfavours it when it is stacked on a baseline that already matches. A consistent use must pick one level; tau_n then constrains the Q reading as well (about +2 % as already recorded).
+- Verdict: no gap closed. Nothing wired as a Conditional row beyond the existing `OneSidedVertexNormalised` one; the new class is the statement a future derivation of the exponent would have to discharge.
+- Literature: Wenzl 1988, Woronowicz 1987 and Habbestad-Neshveyev 2021 are held but NOT read in depth; Ocneanu, Carey-Rennie-Tong 0802.0317, Kaad-Senior, Klimyk-Schmuedgen, Connes-Takesaki are not held (upload list sent). Web pass not done.
