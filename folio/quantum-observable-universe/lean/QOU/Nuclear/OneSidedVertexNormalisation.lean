@@ -142,4 +142,16 @@ theorem composed_scale (o d qTotal qScored : R) [ComposedRapidityVertex o d qTot
   rw [sq_one_add_eq_compose o d hc]
   linear_combination (1 + o ^ 2) * hs
 
+
+/-- **Conjecture (quantum Hilbert-series reading).** The `U_q(su₂)` Hilbert series
+`Σ [n+1]_q tⁿ = 1/((1−qt)(1−t/q))` at `t = −o` replaces `(1+o)⁻²` by `1/((1+q·o)(1+qi·o))`:
+the total `Q` times `(1+q·o)(1+qi·o)` is the scored `Q`. -/
+class QuantumHilbertVertex (q qi o qTotal qScored : R) : Prop where
+  scale : qTotal * ((1 + q * o) * (1 + qi * o)) = qScored
+
+/-- `(1+q·o)(1+qi·o) = 1 + (q+qi)·o + o²` when `q·qi = 1`: the `2` of `(1+o)²` becomes `[2]_q`. -/
+theorem hilbert_factor (q qi o : R) (hqi : q * qi = 1) :
+    (1 + q * o) * (1 + qi * o) = 1 + (q + qi) * o + o ^ 2 := by
+  linear_combination o ^ 2 * hqi
+
 end QOU.Nuclear.OneSidedVertexNormalisation
