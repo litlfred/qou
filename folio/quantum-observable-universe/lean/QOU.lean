@@ -3106,6 +3106,7 @@ import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.OctahedralShapeDilogJet
 import QOU.Core.FiveTwoShapeDilogJet
 import QOU.Core.WeightTwoMotivicLayer
+import QOU.Core.WeightTwoPeriodEval
 import QOU.Transcendental.BraidKnotOctonion.SchwarzChristoffelVolumeSqueeze
 import QOU.Nuclear.NineStrandConditionalDischarge
 import QOU.MassTheory.TriangulationBlochClass
