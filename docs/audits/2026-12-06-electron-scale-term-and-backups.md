@@ -35,4 +35,20 @@ Predictions:
 
 ## 3. Results
 
-(filled after the run)
+Run: `python3 computations/probes/electron_scale_term/electron_scale_term_probe.py` (2 s, 70 dps, exact H_3 in sympy). Proton relation residual at the witness pin: -7.4e-46 m_e (the input is consistent). q_mu = 1.109978595642739046681795.
+
+| target | trials | within 2x | hits (10%) | decoy null mean |
+|---|---|---|---|---|
+| A (+4.4776e-4 m_e) | 374 | 28 | 5 | 4.06 |
+| B (-2.1121e-7) | 374 | 11 | 1 | 1.88 |
+| C (-1.1614e-8) | 376 | 7 | 1 | 1.50 |
+
+Hits: A: 6 u^2 (0.972), 4([2]-2)^2 (1.061), (1/4) h^4 (1.067), (1/4)([3]-3)^2 (1.067, the same number as h^4 since [3]-3 = h^2), (1/2) hbar_q^3 (1.086). B: (1/3) u^3 (0.975). C: 2 u^4 (0.906).
+Direct readings: 12-4F_e(q0) = -0.3735, 6-2F_e(q0) = -0.1867, F_e(q0)-3 = 0.0934, h^5 = 3.99e-4 (ratio 0.89 to A, outside tolerance, and exponent 5 is not derived).
+
+Verdict against the preregistration (predictions 1 to 5 all held):
+- Every hit carries a coefficient from the tuned menu (none has coefficient 1; 6, 4, 1/4, 1/2, 1/3, 2 are all chosen). None qualifies.
+- Hit counts equal the decoy null (5 vs 4.1, 1 vs 1.9, 1 vs 1.5): no excess over chance. The foreseen 6 u^2 appeared as predicted.
+- B and C targets are negative and every hit is positive, so a sign must also be supplied by hand.
+- No orientation ratio is reported as derived: none has a derivation of its coefficient or exponent. Scope-(a) negative for A, B and C in this family; no structural exclusion is claimed. The ladder terms |c2|u^2 and |c5|u^5 are 7.25e-5 and 2.6e-11: neither is within 2x of C.
+- The electron-scale term A (q-independent additive, or u^2 order) remains unexplained; a derivation, not a scan, is what is missing.
