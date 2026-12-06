@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T00:06:30.193617+00:00",
-  "commitSha": "d3e38187eca7976cc7528e15531219232aced1a4",
+  "computedAt": "2026-12-06T01:34:09.051214+00:00",
+  "commitSha": "fc66521dfe43644b6b591ea7aea4813bb48bb315",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 7,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "57e9769194ba",
-  "scriptCommitSha": "f528355fe2f29f72aa0b83e0338290767acde3d0",
+  "scriptHash": "05f97596f657",
+  "scriptCommitSha": "fc66521dfe43644b6b591ea7aea4813bb48bb315",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
@@ -349,7 +349,7 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
         "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
         "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "conjectures": [

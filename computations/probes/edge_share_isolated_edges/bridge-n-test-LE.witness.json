@@ -1,0 +1,88 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-06T01:27:19.402495+00:00",
+  "commitSha": "35d22e322659c33645305dadd28f57425e01d01d",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "bridge-n-test-LE",
+  "scriptFile": "bridge_n_probe_le.py",
+  "scriptHash": "df3a8426c454",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.4.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/edge_share_isolated_edges/bridge_n_probe_le.py"
+    ],
+    "reproduce": "python3 -u computations/probes/edge_share_isolated_edges/bridge_n_probe_le.py"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluator proton pin",
+  "weight_family": "markov_y_lambda_convention_D",
+  "description": "PROBE scope (a): flat bridge share solved to D=AME vs number of tetrahedra joined; corpus coulomb_energy_mev; nothing wired.",
+  "results": {
+    "8": {
+      "s_b": "0.29375",
+      "s_b_over_zD": "0.47945",
+      "n_bridge": 7,
+      "mean_n_b": "1.143",
+      "n_b_counts": {
+        "2": 2,
+        "1": 4,
+        "0": 1
+      },
+      "D_LE": "5.7424",
+      "D_AME": "-0.09184"
+    },
+    "12": {
+      "s_b": "0.31585",
+      "s_b_over_zD": "0.51551",
+      "n_bridge": 11,
+      "mean_n_b": "1.636",
+      "n_b_counts": {
+        "2": 7,
+        "1": 4
+      },
+      "D_LE": "15.435",
+      "D_AME": "7.2747"
+    },
+    "16": {
+      "s_b": "-0.32011",
+      "s_b_over_zD": "-0.52247",
+      "n_bridge": 12,
+      "mean_n_b": "2.0",
+      "n_b_counts": {
+        "2": 12
+      },
+      "D_LE": "41.142",
+      "D_AME": "14.437"
+    },
+    "20": {
+      "s_b": "-0.815",
+      "s_b_over_zD": "-1.3302",
+      "n_bridge": 8,
+      "mean_n_b": "2.75",
+      "n_b_counts": {
+        "3": 4,
+        "4": 1,
+        "2": 3
+      },
+      "D_LE": "44.177",
+      "D_AME": "19.167"
+    }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
