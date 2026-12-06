@@ -170,11 +170,6 @@ theorem rohrlichLangDenominator_of_conjecture (h : RohrlichLangConjecture) (N : 
     RohrlichLangDenominator N :=
   fun v hv _ halg => h v hv (by rw [gammaMonomialValue_eq_monoEval]; exact halg)
 
-/-- Denominator `N` follows from any multiple `M` of `N`. -/
-theorem RohrlichLangDenominator.of_dvd {N M : ℕ} (hNM : N ∣ M) (h : RohrlichLangDenominator M) :
-    RohrlichLangDenominator N :=
-  RLDenominator.of_dvd hNM h
-
 /-- The reduction step: `RohrlichLangDenominator N` from a single `Γ(g)` independent of `π` to
 which all `Γ(k/N)`, `1 ≤ k ≤ N`, reduce. -/
 theorem rohrlichLangDenominator_of_reduction {g : ℚ} (hg : 0 < g) {N : ℕ} (hN : 0 < N)
@@ -265,9 +260,9 @@ theorem rohrlichLangDenominator_of_mem [ChudnovskyOneThird] [ChudnovskyOneFourth
     (hN : N ∈ ({1, 2, 3, 4, 6} : Finset ℕ)) : RohrlichLangDenominator N := by
   simp only [Finset.mem_insert, Finset.mem_singleton] at hN
   rcases hN with rfl | rfl | rfl | rfl | rfl
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
-  · exact rohrlichLangDenominator_six.of_dvd (by norm_num)
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
+  · exact RLDenominator.of_dvd (L := gammaLike) (by norm_num) rohrlichLangDenominator_six
   · exact rohrlichLangDenominator_four
   · exact rohrlichLangDenominator_six
 
