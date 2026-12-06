@@ -1,7 +1,8 @@
 import json, itertools
 import sympy as sp
 import mpmath as mp
-mp.mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()  # repo precision (70 dps); no typed-in precision
 out = {}
 # ---------- T10: braid relation on TL_3, left regular representation, symbolic
 a, b, d, t, q = sp.symbols('a b delta tau q')

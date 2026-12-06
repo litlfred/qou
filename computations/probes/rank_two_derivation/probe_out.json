@@ -40,7 +40,7 @@
    "target -(q+1/q)": "-2.0108968667071222983",
    "snake_err": "0.0",
    "braid_err": "0.0",
-   "hecke_err": "3.9382e-52",
+   "hecke_err": "2.7682e-72",
    "antisym_channel_rank": 1,
    "tr_sigma": "2.4290174642984"
   },
@@ -49,8 +49,8 @@
    "delta": "-2.0108968667071222983",
    "target -(q+1/q)": "-2.0108968667071222983",
    "snake_err": "0.0",
-   "braid_err": "3.8064e-50",
-   "hecke_err": "1.3051e-50",
+   "braid_err": "1.1423e-70",
+   "hecke_err": "3.6173e-71",
    "antisym_channel_rank": 1,
    "tr_sigma": "7.9789103780553"
   },
@@ -59,8 +59,8 @@
    "delta": "-2.0108968667071222983",
    "target -(q+1/q)": "-2.0108968667071222983",
    "snake_err": "0.0",
-   "braid_err": "3.8835e-51",
-   "hecke_err": "8.0147e-51",
+   "braid_err": "6.4121e-72",
+   "hecke_err": "4.7947e-72",
    "antisym_channel_rank": 1,
    "tr_sigma": "15.748760457315"
   }
