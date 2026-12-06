@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "foreshadows-point-forward",
+ "family": "other",
+ "commit": "ff303581af487b1b84409e97d84d0552f8dc33b6",
+ "counts": {
+  "pass": 19,
+  "fail": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 971,
+  "script:pass": 19,
+  "script:fail": 2
+ }
+}

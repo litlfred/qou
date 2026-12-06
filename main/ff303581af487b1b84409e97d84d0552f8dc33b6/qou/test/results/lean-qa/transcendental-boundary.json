@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-boundary",
+  "title": "Transcendental boundary (analysis only inside QOU/Transcendental/)",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-27, epic qou-dk7p",
+  "command": "python3 scripts/transcendental-boundary-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 22.5,
+  "output_sha256": "b1b7d9fc6ee1500e9051152fd6c346c9ed2ffe1a527e45ffcf32d3475cc7000f",
+  "output_head": "NEW  QOU/Nuclear/WeylLevelLaw.lean  ['transcendental-function']\noutside boundary: 1 (baseline 0), new 1, gone 0",
+  "counts": {
+    "fail": 1
+  }
+}

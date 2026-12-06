@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "detangler-block-tanglement",
+ "family": "other",
+ "commit": "ff303581af487b1b84409e97d84d0552f8dc33b6",
+ "counts": {
+  "pass": 3229,
+  "warn": 241,
+  "fail": 7
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3229,
+  "script:warn": 241,
+  "script:fail": 7,
+  "script:n/a": 25
+ }
+}

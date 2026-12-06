@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "axiom-degenerate-risk",
+  "title": "Axioms ranked by degenerate-instance risk",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-axiom-degenerate-risk-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 8.6,
+  "output_sha256": "f558a4d428df8ef459dfc95dfd4ea9a0fccfe4323851c2913f8792b8f677e4a8",
+  "output_head": "axioms scanned : 9\nflagged (>= 5) : 0\nThese are candidates for a degenerate-instance refutation attempt.\nA high score is NOT evidence of falsity; only a Lean term settles it.\nself-test against the five known-false SDP axioms (embedded fixtures):\n  ok  strict_complementarity_unique_axiom            score=9  collapsing-conclusion,no-positivity/rank/nondegeneracy-guard,universally-quantified-over-an-index-type,overquantified:concludes-X=Y-from-fX=fY-without-injectivity\n  ok  slater_strict_complementarity_kernel_axiom     score=11  collapsing-conclusion,product-equation-hypothesis(vacuous-when-a-factor-is-0),no-positivity/rank/nondegeneracy-guard,universally-quantified-over-an-index-type,overquantified:concludes-X=Y-from-fX=fY-without-injectivity\n  ok  SDPRankUniqueness                              score=8  collapsing-conclusion,product-equation-hypothesis(vacuous-when-a-factor-is-0),no-positivity/rank/nondegeneracy-guard,universally-quantified-over-an-index-type\n  ok  strict_complementarity_kernel_disjoint         score=6  collapsing-conclusion,no-positivity/rank/nondegeneracy-guard,universally-quantified-over-an-index-type\n  ok  affine_slater_rigidity                         score=9  collapsing-conclusion,product-equation-hypothesis(vacuous-when-a-factor-is-0),universally-quantified-over-an-index-type,overquantified:concludes-X=Y-from-fX=fY-without-injectivity\n  -- over-quantification fixtures (axioms deleted; text from their post-mortems) --\n  ok  b1_hyperbolic_rows                             overquantified:conclusion-relates-binders-no-hypothesis-ties (weight 0 -- fires on 28 % of axioms; read only with a primary signal)\n  ok  dressed_mass_split_substrate_closed_form       overquantified:conclusion-relates-binders-no-hypothesis-ties (weight 0 -- fires on 28 % of axioms; read only with a primary signal)\nself-test passed",
+  "counts": {
+    "warn": 1
+  }
+}

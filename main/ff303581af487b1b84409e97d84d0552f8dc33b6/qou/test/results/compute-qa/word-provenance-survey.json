@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "word-provenance-survey",
+  "node": "Task_Words",
+  "title": "word-provenance survey (informational)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "advisory",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 14.3,
+  "output_sha256": "406d309cb4cf8d6418d662e5a9bfa259b98447364fce1e758514f7e855e8d2b1",
+  "output_head": "word-provenance-gate: clean -- 6337 file(s) under computations/, no unannotated word literals.\n<unknown>:4: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:56: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:6: SyntaxWarning: invalid escape sequence '\\*'\n<unknown>:35: SyntaxWarning: invalid escape sequence '\\;'\n<unknown>:49: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:25: SyntaxWarning: invalid escape sequence '\\m'\n<unknown>:31: SyntaxWarning: invalid escape sequence '\\('\n<unknown>:32: SyntaxWarning: invalid escape sequence '\\_'\n<unknown>:56: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:3: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:58: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:49: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:38: SyntaxWarning: invalid escape sequence '\\|'",
+  "counts": {
+    "pass": 1
+  }
+}
