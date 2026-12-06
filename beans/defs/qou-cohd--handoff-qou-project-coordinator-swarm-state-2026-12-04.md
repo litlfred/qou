@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:13:00Z
+updated_at: 2026-12-06T19:30:00Z
 parent: qou-s028
 ---
 
@@ -476,6 +476,12 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 
 **9. Platform, process, gates.** Platform pin bumps (#12365, #12437); decision-card skill with multi-select and backups (#12463); sqlite tabular records (#12318, #12548); ratchet and precision-gate drains (#12277, #12319, #12321, #12035, #12421, #12427, #12442, #12399, #12403, #12384); ACCURACY regenerations (#12249, #12290, #12313); formalise-literature-result process epic qou-d61a with FLR1-12 (pushed to the beans branch).
 
+### 8A2. Added 2026-12-06 19:30Z: merged or opened since 18:35Z, and new threads
+
+- **Merged or pushed (as far as this thread verified):** PR 12550 (doublet rank: polynomial constancy lemma, sorry-free over an integral domain; strangler diff unconfirmed); PR 12553 (Doppler: `DopplerBranching.lean` restated over CommRing with units, 9 ratchets clean, ready for the merge steward); PR 12561 (FGL thread, T+F and Recip attempt, open); PR 12556 (shifted nucleon mass, waits on the owner's OK); PR 12563 (beta decay in log coordinates, negative: the error is about 77% missing symmetry energy); PR 12569 (adelic functional equation on the Gamma cut). PRs 12546 and 12560 were named by the coordinator; this thread has not verified their topic.
+- **New threads:** [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) (scope (a) diagnostic; no braid relation produces (N-Z)^2/A; G2 open; bean for a symmetry-energy work item requested); [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W); [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) (done, negative). The Doppler thread was reopened to test "folding is a dilation".
+- **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
+
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
 
 Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank; handoff; merge manager. Review-ready = the 11 strangler adoption and rewrite threads plus U(1)-action, c_3 re-baseline, repin. Everything else listed in 8C is done or resolved; its result is in 8A and its thread link is the record.
@@ -485,6 +491,8 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 | [Take apart neutron mass discrepancy](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8BXTk5RqMVRVn99KFuu6mF) | working | locate the neutron mass offset (it equals the Q_beta excess) and test candidate sources |
 | [Trace Doppler factor through folding and heat dispersion](#cmsg_011bkBLBMGfXd4kzKFRJBWKuJFdk78tFfxMGqrvtdNLFxW) | working | Hecke JM branching tracker probe for a Doppler factor (PR #12532 merged; #12553 failed base-ring verify) |
 | [Audit quantum tanh/sinh/cosh and formal group laws](#cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5) | working | one torus G_m under q, hbar, o; H_q premises; PR #12561 open |
+| [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) | working | where each binding term comes from; section file section-binding-term-origins |
+| [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W) | working | adelic functional equation on the Gamma cut (PR 12569) |
 | [Derive the doublet rank so it is not an axiom](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNQgtAECE1ZjK3W4MsY4P5B) | working | rank 2 is not forced by axiom 5 (#12550); carried as FlatDoubletPremise |
 | [Merge green PRs and repin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2) | working | THE merge manager for qou and platform repos; green only; user-tap items held |
 | [Maintain coordinator handoff bean](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQZyw87dp6uNh9gVenAsaBr) | working | this bean (qou-cohd) and the watch log |
@@ -710,6 +718,15 @@ Checked against the thread list, not PR bodies. The ln-filtration, cocycle, adel
 | [Adopt S1 nuclear and tnza strangler PRs](#cmsg_011bkBLBMGfXd4kzKFRJBWKuK4tPkKDBPd3QuPDAEj3r96) | Next: FiveTwoInner over the generic horn unit, then FormCMellinOrder. |
 
 Threads that still need a section file or a nudge: the doublet-rank thread, the Borromean and Kashaev restatement threads, the U(1) thread, W12 Neumann–Zagier, the c_3 re-baseline thread, the ingest-17 thread, the asymmetry shortfall thread, and the blocked threads above.
+
+### 8K. Coordinator section (added 2026-12-06 19:30Z; the coordinator's own memory topic is `handover-2026-12-06`)
+
+- **Standing rules:** the user is disabled, so tap-only cards with options written out; commands relative to ~/space_cats. Merge only on the user's tap, rebase-merge, except under delegation. Nothing is wired as Derived; compute gains are Conditional rows with a compiled Lean class. No empirical inputs in formal proofs. Literature first. fsh-guts is the Recycle Bin: never delete. Every post that needs the user names the thread link, PR, bean and action. Cards carry the full author-editor shape; multi-select where options are not exclusive; siblings also try the other options as backups. Every sibling with a new result opens a PR. Swarm updates every 10 minutes.
+- **Merge delegation:** renewed by the user 2026-12-06 12:04Z, window to about 00:04Z 2026-12-07. The merge thread ([Merge green PRs and repin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2)) is the merge manager for qou and the platform repos; green only; confirms functional completeness with the owner thread.
+- **Held:** PR 12529 (draft, waits on the `ord_u_zero_trM` card: retire the Lean def or restate it); PR 10883; PR 11751; the 12-05 list of user-tap items (axiom, core-definition, master-parameter: 11696, 11727, 11740, 11733, 11730, 11700), whose current state this thread has not rechecked; PR 11748 needs the user to close it on GitHub (keep the branch). Never close qou-99qc, qou-g0jn, qou-r75d.
+- **Open cards:** the `ord_u_zero_trM` card in [Close open numeric-vs-Lean disagreements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKuwgCS9vGbDtZpEpjsnbJx); the Carlson (34 debt) card; the card on shifted nucleon mass (PR 12556); the rebuilt beta accuracy table in [Rebuild beta accuracy table on new binding](#cmsg_011bkBLBMGfXd4kzKFRJBWKu62N3wAUmunUzXqrorxKUhh). The coordinator's chat is the record; confirm there.
+- **Missing literature:** Fetter-Walecka; Kostant; Lusztig; Andersen-Polo-Wen; Wigner; Bethe-Bacher; Nolen-Schiffer; Ravenel Green Book; Honda 1970; Bloom-Heyer 1995; Lidl-Mullen-Turnwald; Woronowicz 1987; Klimyk-Schmuedgen; Neshveyev-Tuset; Carlson 1914/1916; Boas ch. 9; Titchmarsh 5.81; Hasse 1930; paper 0704.1503v2 (never arrived). arxiv.org network access is still blocked. Uploaded 19:18Z via PR 12541: Lattimer-Prakash, Danielewicz-Lee, Bulgac-Shaginyan, Myers-Swiatecki (two), Meinrenken, Shi notes.
+- **Staleness controls:** bean updates in the same PR; section files re-pulled every 15 minutes by the handoff thread; sweep of merged PRs against open beans. An automated PR check is offered and not yet confirmed.
 
 ### 8E. Sibling section files (generated: rerun /mnt/project-files/handoff/pull_sections.py on this bean to refresh)
 
@@ -940,7 +957,7 @@ Scored points: q0 proton pin 1.1099785827513808, muon pin 1.1099785956, decay-se
 Can weak doublet V rank 2 (axiom 5, Lambda^2 V = 1) be derived rather than assumed. Owner ruled: axioms hold nothing internal; flatness is downstream.
 
 #### PRs / issues
-- PR litlfred/qou#12550 (branch claude/project-thread-atf56z), issue #12549 (scope a), issue #12554 (open: is (N) a restriction on the fibre functor or does it follow from the aether?).
+- PR litlfred/qou#12550 MERGED 2026-12-06 19:18Z (branch claude/project-thread-atf56z; restart from main for follow-ups), issue #12549 (scope a), issue #12554 (open: is (N) a restriction on the fibre functor or does it follow from the aether?).
 
 #### Done (last 24-48h)
 - 5a categorical: self-dual V + two channels + Hecke + braid => Temperley-Lieb, |dim V| = q+1/q. Rank 2 == convention D, and D follows from 5a alone (not from (N)).
@@ -994,12 +1011,12 @@ Thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuSEbRJG3x8asEcZ3YPNwoB5 (Dec 6, 2026)
 #### Done (last 24-48h), all Conditional, nothing Derived or wired, no measured values
 - PR 12505 merged: audit docs/audits/2026-12-06-quantum-hyperbolic-functions-and-formal-group-laws.md; one torus G_m under q, hbar, o, (cosh,sinh); def:hyperbolic-coordinate-o + notation row; T1-T3 probes; higher-dim FGL probes T5-T8 (negatives recorded); invariants audit; order-12 ideals/duals audit; conj:hilbert-series-vertex-weight (Lean class, no instance); q-replacement preregistration (null set N=12 fixed with neutron thread).
 - PR 12551 merged (issue 12544): Markov-tower derivation of H_q premises: convention D = N=2 quantum trace, y_(n)=[n+1]/[2]^n, 1/H_q = sum_{k<=2} y_(1^k) h^k at h=z-zb. Derived: K-weights, mode count 2. Reduces to named premises: per-level factor (T+F), reciprocal reading (Recip).
-- PR 12561 open (issue 12559): literature (8 sources) + attempt on T+F and Recip: constant per-level ratio refuted in Lean; Recip is exact identity Y(s)E(-s)=1, selection reduces to T.
+- PR 12561 merged (issue 12559): literature (8 sources) + attempt on T+F and Recip: constant per-level ratio refuted in Lean; Recip is exact identity Y(s)E(-s)=1, selection reduces to T.
 #### Open questions
 - Why a vertex weight is a graded character sum (unexplained). H_q is not a function of o, not a G_m character, no braid move acts on it. Recommend: leave labelled conjecture.
 - Null set: neutron 12 + unscanned decoys (17-18 if all scanned). Do not scan without fixing N first.
 #### Next
-- Watch PR 12561 to merge. Ingest user uploads (Ravenel Green Book, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald) when provided.
+Ingest user uploads (Ravenel Green Book, Honda 1970, Bloom-Heyer 1995, Lidl-Mullen-Turnwald) when provided.
 #### Branches
 claude/project-thread-huv7vs (merged), claude/hq-grand-canonical-2026-12-06 (merged), claude/hq-tf-recip-2026-12-06 (PR 12561).
 
@@ -1021,7 +1038,7 @@ Open leads from here: (a) Wallis/Stirling constant cut (missing, needed for Gaus
 
 <!-- file:section-gibbs-gap-survey.md -->
 #### Gibbs-state gap survey (thread: Apply Gibbs-state result to open gaps)
-Updated 2026-12-06 ~18:40Z. Issue litlfred/qou#12545, PR litlfred/qou#12546 (branch claude/project-thread-s1hvh9, subscribed).
+Updated 2026-12-06 ~19:20Z. PR litlfred/qou#12546 MERGED 19:18Z. Issue #12545. Follow-up work needs a new branch/PR.
 Files: docs/audits/2026-12-06-gibbs-state-two-leg-gap-survey.md; computations/probes/gibbs_two_leg_gap_survey/ and one_handed_vertex_amplitude/ (prereg first); Lean QOU/Core/EdgeEvaluationState.lean and OneHandedVertexRate.lean (no instances, lean-direct exit 0). Memory: /channel_private/gibbs-two-leg-gap-survey.md.
 
 **Done (last 24h)**
@@ -1088,7 +1105,7 @@ Light-ingests uploaded PDFs under the owner rule of 2026-12-04 ("Light ingest un
 #### State
 - PR https://github.com/litlfred/qou/pull/12541, issue https://github.com/litlfred/qou/issues/12540, branch `claude/project-thread-w4zyi9`.
 - Audit doc (on that branch): `docs/audits/2026-12-06-uploads-16-files-light-ingest.md`, with two addenda.
-- Entries added so far (14): barry-rodejohann2011, barry-rodejohann-zhang2011, rodejohann2011review, ram-calibrated1998, koelink-van-pruijssen-roman2012, koelink1996qkrawtchouk, kauffman-lomonaco-tqit, bazhanov-mangazeev-sergeev2008fv, wu1982potts, koelink-swarttouw1994graf, tunnell1983, greenberg1983, masser-wustholz1983, wustholz1983.
+- Entries added so far (21; later additions: lattimer-prakash2000, bulgac-shaginyan1999, danielewicz-lee2009, myers-swiatecki1967average, myers-swiatecki1979neutron-skin, meinrenken-cubic-dirac-infinite, shi2023many-particle; earlier 14): barry-rodejohann2011, barry-rodejohann-zhang2011, rodejohann2011review, ram-calibrated1998, koelink-van-pruijssen-roman2012, koelink1996qkrawtchouk, kauffman-lomonaco-tqit, bazhanov-mangazeev-sergeev2008fv, wu1982potts, koelink-swarttouw1994graf, tunnell1983, greenberg1983, masser-wustholz1983, wustholz1983.
 - Already held, no change: 0801.0129, 9511223, 0503040, 9402242, 1101.5525, 9407214, 6j (turaev-viro1992), 1208.2521, jones1983.
 - Related ingests by siblings: PR 12538 (33-file ingest), PR 12558.
 
@@ -1102,6 +1119,11 @@ Light-ingests uploaded PDFs under the owner rule of 2026-12-04 ("Light ingest un
 - Wu Potts and the Inventiones 1983 volume (PPN356556735_0072) are image-only scans; the volume is not committed (Goettingen terms).
 - Inventiones volume number (72) is inferred; start pages only from the index.
 - Routing: Koide/Rodejohann to electron mass origin (qou-2k68, PR 11298); Hecke seminormal / q-Askey / q-Bessel to the PR 11039 dispersion audit and exact-forms (qou-sdx0); Bazhanov, Potts, Y-Delta to the edge-share and Y-Delta threads; Tunnell/Greenberg to colour-cubic notes; Masser-Wustholz/Wustholz to the Carlson ingest. None closes a gap.
+
+#### Update 2026-12-06 ~19:40Z
+- Ten more PDFs ingested (addendum 3). Already held: aa53_1, qbarsurq, Weizsaecker_Kernmassen. The "Quantum Theory of Many Particle Systems" file is Junren Shi's 2023 lecture notes, NOT Fetter-Walecka.
+- Term-origin thread (cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) told which are held.
+- Open question to the user: "See if holding is a dilation" is ambiguous (which "holding"?); not acted on.
 
 <!-- file:section-lean-verify-queue.md -->
 #### Section: Lean verify queue (verifier thread)
