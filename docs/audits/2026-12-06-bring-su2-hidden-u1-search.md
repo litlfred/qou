@@ -107,3 +107,31 @@ E. t-sphere: dot products of the 3 involution axes of V4: ['3.7479828e-62', '4.3
 3. Test the E8 exceptional divisor deformation (Arnold adjacency W12 to E8, Brieskorn–Slodowy simultaneous resolution; the Weyl group of A4 is S5).
 4. Machine-check the invariant-form uniqueness (R5 caveat).
 5. Tie the Z3 sheet-cycling to the three-colour/three-generation structure only if an owner-approved Lean conjecture class exists first (none wired here).
+
+
+## 7. Corrected claim table (status of every assertion)
+
+Statuses: **L** = Lean-checked (core-only, `lean -DautoImplicit=false`, `#print axioms` clean, file
+`QOU/BringsSurface/BringSU2HiddenU1Counts.lean`); **P** = exact-arithmetic probe (70 dps, residuals ~1e-61, not a proof);
+**C** = counting/derivation argument; **R** = reading (not established); **U** = recalled, unverified.
+
+| # | Assertion | Status | Correction / note |
+|---|---|---|---|
+| 1 | 2I has 120 elements; commutant of 2I on C^2 is the scalars | P | Closure to 120 asserted numerically |
+| 2 | Hopf U(1) commutes with SU(2) | C | Only with the ONE-SIDED left 2I. On the 4-dim Bring cone with the twisted A5 action the commutant is 1-dim (P): no continuous U(1) commutes with A5 |
+| 3 | Bring is a (3,3) curve on P1xP1; A5 in SO(4) | P | The Bring curve is the unique A5-invariant (3,3) form (P, probe section F), upgraded from "not machine-checked" |
+| 4 | 12 simple branch points = icosahedron vertices (both rulings) | P | Per-point icosahedron counts (1,5,5,1) at all 12; **not** Lean-proved: named conjecture class `BringBranchIcosahedron` |
+| 5 | RH: 2*4-2 = 3(-2)+12; genus 13 closure; genus-5 hyperelliptic; unramified Z3 | **L** | `bring_riemann_hurwitz`, `galois_closure_genus`, `hyperelliptic_genus5`, `closure_unramified_z3` |
+| 6 | Z3 cycles the three sheets over its fixed points | P | Observed permutation [2,0,1] / [1,2,0]; not Lean |
+| 7 | Z3 cycles the three V4 axes (A4 in SO(3)) | **L** | `cyc_cycles_axes_*` (concrete integer matrices). That V4 inside A5 is this V4 is a reading of the embedding (P: axes orthogonal, 1e-62) |
+| 8 | Monodromy is S3 = Z3 x| Z2, transposition inverts the 3-cycle | **L** (the group fact) | `transposition_inverts_c3`, `s3_nonabelian`. That the Bring monodromy IS this S3: C (12 transpositions, transitive). Identification with the braid-block S3 or the A5-normaliser S3 is only a **reading** (gap G1 of the semidirect thread, PR 12408) |
+| 9 | Node counting: 4 spheres genus 4 needs 7 nodes; K4 gives genus 3; 3 spheres, 6 nodes, genus 4 | **L** | `nodes_forced`, `k4_has_genus3`, `three_spheres_six_nodes_genus4`. Z3-fixed node: 7 mod 3 = 1 (L), assuming Z3 acts by automorphisms of the stable curve (assumption) |
+| 10 | Orbifold chi: (2,3,5)=1/30, (2,4,5)=-1/20, (2,5,5)=-1/10; Bring chi -6 from 120x and 60x | **L** (arithmetic) | `chi_235`, `chi_245`, `chi_255` and `_value` |
+| 11 | Link of x^2+y^4+z^5 is over (2,5,5), not (2,4,5) | U | Corrected in thread. Strange-duality assignment E13/W12 recalled, unverified; Seifert beta invariants not checked |
+| 12 | Hopf generator "is" K_z = J_z + sigma_z/2 of the Dirac thread | **R, downgraded** | Not verified; do not cite |
+| 13 | S5 is the only order-120 subgroup of O(3) | **wrong, withdrawn** | Correct: S5 is non-solvable with trivial centre, embeds in none of SO(3), SU(2), O(3); the non-solvable finite subgroups of O(3) are A5 and A5 x Z2. In SU(2) there is a unique involution while S5 has many (C, not Lean) |
+| 14 | Transposition of S3 needs the octahedral S4; A5 meets S4 in A4 | C (recalled group theory) | Hence the transposition is realised only by odd S5 elements; not Lean here |
+| 15 | Colour q = t^3 / N30 identification with the three tubes | **R** | No test run |
+| 16 | E8 -> W12 deformation resolution picture, arm shapes | **R** | Untested |
+
+Lean file compiled core-only; Mathlib import was not needed, so the strangler-ratchet and KG checks were not run in this container.

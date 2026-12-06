@@ -162,8 +162,9 @@ def det_sign(p):
     return s
 
 
-def factors(p):
-    """For an even perm return (A,B) in SU(2) with action s->A s, t->B t."""
+def factors(p, swap=False, want_residual=False):
+    """For an even perm return (A,B) in SU(2) with action s->A s, t->B t.
+    swap=True: factor M composed with the swap of the two spheres (odd perms)."""
     Y = Bm.T * perm_matrix(p) * Bm
     M = T * Y * Tinv
     # order X = (X00,X11,X01,X10) with u=X00 v=X11 w=X01 z=-X10
@@ -172,7 +173,8 @@ def factors(p):
     Mt = {}
     for a, ia in idx.items():
         for b, ib in idx.items():
-            Mt[(a, b)] = M[ia, ib] * sg[a] * sg[b]
+            bb = (b[1], b[0]) if swap else b
+            Mt[(a, b)] = M[ia, idx[bb]] * sg[a] * sg[bb]
     # R[(i,k),(j,l)] = Mt[((i,j),(k,l))]
     best = max(itertools.product(range(2), repeat=4), key=lambda q: abs(Mt[((q[0], q[2]), (q[1], q[3]))]))
     i0, k0, j0, l0 = best
@@ -192,6 +194,9 @@ def factors(p):
     dB = Bq[0, 0] * Bq[1, 1] - Bq[0, 1] * Bq[1, 0]
     A = A / sqrt(dA)
     Bq = Bq / sqrt(dB)
+    if want_residual:
+        res = max(abs(Mt[((i, j), (k, l))] - A[i, k] * Bq[j, l]) for i in range(2) for j in range(2) for k in range(2) for l in range(2))
+        return A, Bq, res
     return A, Bq
 
 
@@ -272,3 +277,75 @@ for side, idx in (("s", 0), ("t", 1)):
                 hit = k
         img.append(hit)
     print("   the 3-cycle (123) sends axis 0,1,2 to axes", img, "(a cyclic shift = Z3 permuting the three axes)")
+
+
+# ---------- F. audit additions (2026-12-06, claim-table pass) ----------
+print("F. residual |M - A(x)B| for the even elements:",
+      [nstr(factors(p, want_residual=True)[2], 3) for p in tests.values()])
+# NOTE: for the odd element the sign/ordering of the swap is only checked up to the residual below
+_, _, r_odd = factors((1, 0, 2, 3, 4), swap=True, want_residual=True)
+print("   odd element (12) factors as (A(x)B) o swap with residual", nstr(r_odd, 3), "(small => it swaps the two spheres)")
+
+# icosahedron pattern: each of the 12 points has exactly 1 at -1, 5 at -1/sqrt5, 5 at +1/sqrt5
+pat = []
+for p_ in P:
+    ds = sorted(nstr(sum(a * b for a, b in zip(p_, q_)), 6) for q_ in P)
+    pat.append((ds.count(nstr(mpf(-1), 6)), ds.count(nstr(-1 / sqrt(5), 6)), ds.count(nstr(1 / sqrt(5), 6)), ds.count(nstr(mpf(1), 6))))
+print("   per-point counts (at -1, -1/sqrt5, +1/sqrt5, +1):", sorted(set(pat)), "(icosahedron: (1,5,5,1))")
+print("   leading discriminant coefficient |c12| =", nstr(abs(coef[12]), 5), "(nonzero => infinity is not a branch point)")
+print("   max |D(root)| over the 12 roots:", nstr(max(abs(disc(r)) for r in roots), 3))
+print("   quadric check at 5 random points:", [nstr(abs(F(mpf(k) / 7 + I * mpf(k % 3), mpf(-k) / 5 + I / (k + 1))[1]), 3) for k in range(1, 6)])
+
+# commutant of the A5 action on the 4-dim real cone (generators: 5-cycle and 3-cycle)
+def commutant_nullity4(mats):
+    big = matrix(16 * len(mats), 16)
+    for r, Mg in enumerate(mats):
+        for a in range(4):
+            for b in range(4):
+                X = matrix(4, 4)
+                X[a, b] = 1
+                C = Mg * X - X * Mg
+                for i in range(4):
+                    for j in range(4):
+                        big[16 * r + 4 * i + j, 4 * a + b] = C[i, j]
+    sv = svd_c(big, compute_uv=False)
+    return sum(1 for x in sv if x < mpf(10) ** (-40))
+Ys = [Bm.T * perm_matrix(q_) * Bm for q_ in [(1, 2, 3, 4, 0), (1, 2, 0, 3, 4)]]
+print("F. commutant of A5 on the 4-dim cone (complex dimension):", commutant_nullity4(Ys), "(1 = scalars only: NO continuous U(1) commutes with A5)")
+# ... while right multiplication by U(1) commutes with the LEFT 2I alone: section A.
+
+# unique invariant (3,3) form: dim (Sym^3 rho (x) Sym^3 rho')^{2I}, rho' = Galois conjugate
+phi = (1 + sqrt(5)) / 2
+phib = (1 - sqrt(5)) / 2
+s0 = quat_to_su2(mpf(1) / 2, mpf(1) / 2, mpf(1) / 2, mpf(1) / 2)
+t0 = quat_to_su2(phi / 2, 1 / (2 * phi), mpf(1) / 2, 0)
+t1 = quat_to_su2(phib / 2, -phi / 2, mpf(1) / 2, 0)  # sqrt5 -> -sqrt5 : phi -> phib, 1/phi -> -phi
+def pkey(a, b):
+    return key(a) + key(b)
+start = (matrix([[1, 0], [0, 1]]), matrix([[1, 0], [0, 1]]))
+seen = {pkey(*start): start}
+front = [start]
+while front:
+    assert len(seen) <= 120
+    nxt = []
+    for (a, b) in front:
+        for (ga, gb) in [(s0, s0), (t0, t1)]:
+            c = (a * ga, b * gb)
+            k = pkey(*c)
+            if k not in seen:
+                seen[k] = c
+                nxt.append(c)
+    front = nxt
+tr = lambda U: (U[0, 0] + U[1, 1]).real
+chi3 = lambda U: tr(U) ** 3 - 2 * tr(U)
+dim_inv = sum(chi3(a) * chi3(b) for (a, b) in seen.values()) / len(seen)
+print("F. group of pairs (g, Galois g) has order", len(seen), "; dim of invariant (3,3) forms =", nstr(dim_inv, 12))
+
+# exact orbifold arithmetic
+from fractions import Fraction as Fr
+def chi_orb(ns):
+    return 2 - sum(Fr(1) - Fr(1, n) for n in ns)
+print("F. orbifold chi: (2,4,5)", chi_orb((2, 4, 5)), " (2,5,5)", chi_orb((2, 5, 5)), " (2,3,5)", chi_orb((2, 3, 5)))
+print("   Bring chi = 2-2*4 = -6 :", 120 * chi_orb((2, 4, 5)), 60 * chi_orb((2, 5, 5)))
+print("   W12 = x^2+y^4+z^5, weights (10,5,4), degree 20: -chi_orb = d(d-sum w)/(prod w) =", Fr(20 * (20 - 19), 10 * 5 * 4),
+      "; Bring cone / A5: deg K / 60 =", Fr(6, 60))
