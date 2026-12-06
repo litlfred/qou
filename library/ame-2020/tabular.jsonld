@@ -43,7 +43,7 @@
       },
       "terms": {
         "file": "library/ame-2020/licence.json",
-        "status": "unknown",
+        "status": "stated",
         "citationRequirement": "the AMDC asks that AME2020 be cited as the two Chinese Physics C 45 papers above"
       },
       "format": {

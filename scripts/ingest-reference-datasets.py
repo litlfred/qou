@@ -76,7 +76,10 @@ NIST_LICENCE = {
     "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. Residual: NIST's SRD copyright statement (15 U.S.C. 290e) was not shown to exclude CODATA; a check of NIST's CODATA terms from an environment that can reach physics.nist.gov would close it.",
 }
 AME_LICENCE = {
-    "status": "unknown",
+    "status": "stated",
+    "id": "LicenseRef-IAEA-Open-Attribution",
+    "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Iaea is open with attribution.'): IAEA/AMDC data is open, attribution required. The AMDC index page itself states only a citation requirement, no licence text; the ruling governs for this repository.",
+    "attribution": "Source: IAEA Atomic Mass Data Center (AMDC), Atomic Mass Evaluation AME2020, https://www-nds.iaea.org/amdc/ . Cite W.J. Huang, M. Wang, F.G. Kondev, G. Audi, S. Naimi, Chinese Physics C 45, 030002 (2021) and M. Wang et al., Chinese Physics C 45, 030003 (2021), not the electronic file.",
     "searched": [
         {
             "where": "https://www-nds.iaea.org/amdc (IAEA Atomic Mass Data Center, the distributor)",
@@ -85,7 +88,7 @@ AME_LICENCE = {
         }
     ],
     "citationRequirement": "Any work that will use these files should make reference to these papers and not to the electronic files. (AMDC index page, https://www-nds.iaea.org/amdc/, read through a fetch tool on 2026-12-06; the papers are Chinese Phys. C 45, 030002 and 030003 (2021).)",
-    "note": "AME2020 is published in Chinese Physics C 45, 030002 and 030003 (2021). The AMDC page states a citation requirement and no licence or copyright terms; the terms for reuse of the mass tables are NOT established here.",
+    "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. The AMDC page states a citation requirement and no licence text; the written IAEA terms were not found.",
 }
 
 
@@ -373,7 +376,7 @@ def ame_entry() -> dict[str, str]:
                         via={"kind": "git", "name": "litlfred/qou", "version": "2c02eb143", "path": "library/mass_1.mas20.txt",
                              "reason": "the file was committed to this repository on 2026-12-05 (commit 2c02eb143); the download URL and date of the original fetch were not recorded, so the primary URL is the AMDC's published address for this file, not a recorded fetch"},
                         tool="git (committed verbatim); no fetch tool recorded",
-                        sha=hashlib.sha256(raw).hexdigest(), nbytes=len(raw), licence_status="unknown",
+                        sha=hashlib.sha256(raw).hexdigest(), nbytes=len(raw), licence_status="stated",
                         citation_requirement="the AMDC asks that AME2020 be cited as the two Chinese Physics C 45 papers above",
                         fmt={"id": "fixed-width", "layoutKind": "fortran-format", "headerLines": start,
                              "layout": "a1,i3,i5,i5,i5,1x,a3,a4,1x,f14.6,f12.6,f13.5,1x,f10.5,1x,a2,f13.5,f11.5,1x,i3,1x,f13.6,f12.6 (the file's own header); '#' marks an estimated value (replaced by a decimal point in the record, with the estimate flag kept); '*' marks not calculable"},
