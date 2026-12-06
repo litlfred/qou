@@ -289,6 +289,14 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     "q_beta_free_neutron": ("Conditional", PER_OBS, "qbeta_conditional_t3_split",
                             "calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation "
                             "([2]^3/3, owner 2026-12-05); conditional on C1-C3"),
+    "m_n_em_insertion": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EMInsertionNeutronMass.lean",
+                         "class EMInsertionAddsToQ",
+                         "labelled comparison column for m_n: scored Q plus the raw all-pairs charge insertion (derived closed form, "
+                         "QOU.Nuclear.EMInsertionNeutronMass); conditional on C1-C3 and EMInsertionAddsToQ; still +14.0 % on Q, never Derived"),
+    "m_n_one_sided_vertex": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean",
+                             "class OneSidedVertexNormalised",
+                             "labelled comparison column for m_n: scored Q times (1+o)^-2, o = tanh(ln q), one-sided right-handed weight at two weak "
+                             "vertices; conditional on C1-C3 and TwoVertexOneSided; exponent 2 underived, selected after a first null; never Derived"),
     "q_beta_nine_strand": ("Conditional", "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
                            "C9-Lambda",
                            "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); "
@@ -402,6 +410,8 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "q_beta_free_neutron": ["conj:decay-energy-scale"],
     "m_n": ["conj:decay-energy-scale"],
+    "m_n_em_insertion": ["conj:decay-energy-scale", "conj:em-insertion-adds-to-qbeta"],
+    "m_n_one_sided_vertex": ["conj:decay-energy-scale", "conj:one-sided-vertex-normalisation"],
     "delta_m_np": ["conj:decay-energy-scale"],
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
