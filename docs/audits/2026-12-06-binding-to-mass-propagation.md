@@ -66,6 +66,36 @@ that class would be empty or fitted, which the rules forbid. The testable precur
 Nuclear mass = Z m_p + N m_n - B is the textbook definition (Bethe–Weizsäcker mass formula). AME2020 (Huang et al. 2021, Chin. Phys. C 45 030002, held in `library/huang-2021-chinese-phys-c-45-030002`)
 defines atomic mass with the electron binding energy B_e; AME binding energies therefore carry B_e (about 14.4 Z^2.39 eV), at most ~4 ppm of M for Pb, below the neutron floor (177 ppm) by 40x.
 
+## Bridge-share rule L1 (PR 12412) measured on the scored mass: sample of 203 nuclides
+
+Method: the PR 12412 probe, rerun on a fixed-seed random sample of 203 AME nuclides (the full 2548 needs hours here; the run dumped B per nuclide),
+production B from the committed table, scored mass as above. Sample, not the full table: the sample's own L1 binding mean is 2.42 % (PR: 3.25 % on all).
+
+| (203 nuclides) | production | L1 (z_D for edges in at most one tetrahedron) |
+|---|---|---|
+| mean binding error | 6.04 % | 2.42 % |
+| mean mass error | 0.0637 % | 0.0229 % |
+| mass error with neutron offset removed | 0.0535 % | 0.0211 % |
+| neutron floor (unchanged) | 0.0103 % | 0.0103 % |
+
+So the rule is worth a factor 2.8 on the scored mass; the neutron offset is then the largest single piece left.
+Status: probe (measured), the rule itself is a Reading.
+
+## Does the z_D edge share touch the proton mass? (question of 2026-12-06 04:24Z)
+
+1. **Proton: no.** m_p,pred = 938.272089 MeV is the facade pin (`canonical_mass.proton_neutron_mass_mev`); the table's single-nucleon rows carry B = null, and edge shares enter only the strong sum over bonded edges of A >= 2. The m_p round trip stays at -2.7e-9 MeV. Measured, not argued.
+2. **What changes (measured with the probe's `Bfull`, S0 = share 1/2, L1 = z_D for edges in at most one cell):**
+
+| nucleus | AME B (MeV) | S0 | L1 | error S0 -> L1 | mass shift (ppm of M) |
+|---|---|---|---|---|---|
+| 2H | 2.2246 | 1.1391 | 1.3959 | -48.8 % -> -37.3 % | -137 (nuclear mass falls by 0.257 MeV) |
+| 3H | 8.4818 | 5.9564 | 6.6722 | -29.8 % -> -21.3 % | -255 |
+| 3He | 7.7180 | 5.1868 | 5.9026 | -32.8 % -> -23.5 % | -255 |
+| 4He | 28.2957 | 20.1673 | 21.5989 | -28.7 % -> -23.7 % | -384 |
+
+   Not changed: m_p, the free neutron mass and the n–p split (the neutron offset +0.166 MeV is the scored Q_β cell, `|ε|·E₀`, independent of bond shares), and the free-neutron Q_β. The composite β⁻ Q-values (binding differences) do change; not recomputed here.
+3. **Can z_D be tied to something else? Partly.** Proved (Lean, sorry-free, corpus): z_D = q³/(q²+1) = q²/[2]_q is the Markov parameter with y_(1³) = 0, i.e. convention D (`QOU.BraidsAndKnots.FibreDimensionForcesTL.threeRow_eq_zero_of_jones_ocneanu`); its value at the proton pin is 0.612688037, so the number has no free parameter and is tied to the proton pin only through q₀ (it is not tied to m_p itself). Probe: "one Markov step for an edge in at most one cell" gives the 2.14 % weighted table (PR 12412, one preregistered trial). Reading: that t_e <= 1 edges carry one Markov step instead of 1/2; the same weight is already used for lone edges (PR 12185) and per cell (PR 12242). A conditional link would be exactly that class (PR 12425); it should name z_D, not the table result, as its content, and the 4He edges still want a share near 1 (PR 12335), so the rule is only part of the story.
+
 ## Options (default: nothing changes)
 
 1. Record the propagation factor and neutron floor in ACCURACY.md next to the mass row (recommended: it stops binding progress being judged on this row).
