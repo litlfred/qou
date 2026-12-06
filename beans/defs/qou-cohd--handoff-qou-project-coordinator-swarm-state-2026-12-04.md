@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T21:21Z
+updated_at: 2026-12-06T21:52Z
 parent: qou-s028
 ---
 
@@ -485,6 +485,7 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 - **Update 20:20Z:** new thread [Conjecture layer spacing and radius law](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNnU6hWrLFBWD8iXuXfkFYd) (issue 12574, PR 12575 stacked on 12567, bean qou-8d6i; section-spacing-radius-law.md). Nothing wired; fixed spacing E0[3]q beats the radius law but a flat decoy does as well. Its decision card (Conditional row for F(E0[3]q)?) is open and unanswered in the project chat.
 - **Update 21:10Z (coordinator request 21:06Z):** Term-origin thread: milestone 15 (spacing vs radius law probe) done: shape does not separate radius from fixed spacing, the scale (about 0.5 to 0.7 of the Fermi spacing) does; a_kin 8.025 vs 11.673 unresolved. The binding-term PROVENANCE TABLE is NOT built yet: it is open task 1 in section-binding-term-origins.md ("Next"); when its owner reports it, its location will be added here. Spacing thread ([link](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNnU6hWrLFBWD8iXuXfkFYd)): LayerSpacingConjectures.lean (three classes, no instances, sorry-free), production hook build_fcc_shell_layers (placement unchanged), rescoring says no ladder is still best; Conditional-row card open. Gamma-cut thread ([link](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W)): the truncated Mellin cut of the theta function is proved (via ThetaPsiInversion); still admitted are only the strip continuation 0<s<1 (StripThetaContinuation, Hasse thread), EtaIdentification, StripGrowthBound, GammaVerticalDecay. Hasse thread: Sondow 1994 read, which unblocks the restatement: one archimedean bound |Delta^k n^-s| <= |(s)_k| / n^(sigma+k) plus generic Euler-transform domination; PolyGrowth/HasseControl is off the critical path. Merge thread: site and PDF publish done; README stale-row fix in progress (no section file; status from the coordinator).
 - **Update 21:15Z:** the binding-term PROVENANCE TABLE now exists: `docs/audits/2026-12-06-binding-term-origins.md` on qou PR 12567 (12 rows), plus Milestone 16 in section-binding-term-origins.md and section 3i of bean qou-8d6i (owner [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp)). This supersedes the 21:10Z note that it was not built.
+- **Update 21:52Z (coordinator note 21:50Z):** (1) PR 12401, TanhChartGroupLaw.lean, audit section 16: the tanh chart has boundary points of zero norm where the group law degenerates; the arctan chart does not degenerate; Bring-at-boundary is NOT shown; nothing wired. The strangler ratchet and the KG check have NOT been run on PR 12401. (2) Spacing thread: its family row is in PR 12575 as a Conditional row. (3) Accuracy PRs: 12579 merged; 12581 and 12583 pending. (4) New thread [records swarm handover duties in the KG](#cmsg_011bkBLBMGfXd4kzKFRJBWKu37H7BsPRQLs2LA1sMK3r6h) (title not verified from the thread list).
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
@@ -1035,6 +1036,14 @@ Open for the sibling: derive the scale (a_kin 8.025 vs 11.673 unresolved), Lean 
 - Lean: QOU/Nuclear/SymmetryContentIdentities.lean (sorry-free, lean-direct exit 0): contentSum_swap (transpose negates content), twoRow_content, fourRow_content, sq_sum_le_weighted, weighted_equality, class CoordinationStiffnessReading (no instance).
 - NOT proved, and the strategy file flags it itself: the 1/A normalisation of the Hecke full-twist (its Critique 1 is "fatal unless resolved"). I did not state it as a theorem.
 
+#### Milestone 17 (2026-12-06 ~22:00Z): Round 4 strategy file executed (all Conditional)
+- a_kin: 8.0224 MeV = sphere r0 = R0_FM (lambda_pi) vs 11.6732 = FCC r0 = 0.829 R0_FM; exact ratio c^2 = 0.687248, not 11/16 (3.7e-4 off). Density choice, not a bug. Flag: Coulomb uses the sphere radius, ladder uses FCC.
+- P1 L_rob test (120 one-sided chains, 400 decoys): no candidate passes; scatter 28 % dominates. Y1 = Y0 - 4 a_kin has 17 negative chains, the one "pass" (extensive A) is not trusted.
+- Single factor per term (probes/single_factor_term_test): only tet (f 1.375) and Coulomb (f 0.85) beat the within-A shuffled decoy on both scores; dB median stays 3.8-4.0 MeV. f is a fit location.
+- D0-b: b0 positive in 110/120, slope vs A +0.43 (not -0.39). D0-c: ee/oo means within ~10 % of odd-A profile, ee/oo split up to 30 % (pairing).
+- Lean: ExtensivePairWeight class (no instance) + two conditional theorems, exit 0.
+- Record: docs/audits/2026-12-06-binding-term-origins.md, Round 4 section.
+
 <!-- file:section-doppler-folding.md -->
 #### Section: Doppler / folding / heat dispersion (thread "Trace Doppler factor through folding and heat dispersion", session 0151ZZJxm9)
 Updated 2026-12-06. Scope (a) throughout, Conditional, nothing Derived. Probes in qou `computations/probes/doppler_fold/` (findings.md has the full log).
@@ -1352,6 +1361,12 @@ Started 2026-12-06 19:54Z. Issue qou#12574, PR qou#12575 (stacked on 12567), bea
 - Open: Conditional row for F(E0[3]q)? F(a_kin) scores within noise, so the data cannot choose; decision card raised for the user. ACCURACY.md untouched.
 - Missing literature: Wigner, Bethe-Bacher, Nolen-Schiffer, Fetter-Walecka (not ingested; arxiv blocked).
 
+#### Milestone 2 (2026-12-06)
+- Omega derivation: negative (m_pi independent of (m_e, q0); Einstein-oscillator estimate); audit docs/audits/2026-12-06-layer-spacing-and-radius-law.md.
+- Owner chose "One family row, both instances": class LayerSpacingLaw (radius w=0, fixed c0=0), conj:layer-spacing-law, Conditional rows binding_layer_spacing (mean 8.74 %) and q_beta_layer_spacing (median 53.0 %), commit 0a24c41c6 on claude/project-thread-xhmeq9, PR 12575.
+- Shape null: flat coefficient does as well; omega = E0[3]_q selected among four. Never Derived.
+- Open: one base-ring strangler crossing (division by 8), FoldLevelLadder crossings belong to the other open PR; precision gates full run was killed by timeout (run in background before merge).
+
 <!-- file:section-u1-bring-su2.md -->
 #### Section: U(1) / Bring→SU(2) thread (updated 2026-12-06)
 
@@ -1383,6 +1398,10 @@ Find the "missing U(1) action" tying the Bring surface to SU(2); say what is pre
 #### Next
 - Merge steward: run strangler ratchet + KG check on 12401 head, then merge on owner tap.
 - Owner decides whether to route Workers B/C to their own threads.
+
+#### Update 2026-12-06 evening: tanh/arctan chart
+- TanhChartGroupLaw.lean + audit section 16 (PR 12401). Tanh and arctan charts are one law in Z[x]/(x^2-eps). Hyperbolic boundary o=±1 has norm 0 and degenerates; circular chart has no degeneration. Bring-at-boundary identification NOT shown; no Conditional class; nothing wired.
+- Open: quantum arctan not looked up in literature; strangler/KG not run.
 <!-- section-files:end -->
 
 ### 8F. Sibling-edited sections (write directly here if you have the mount)
