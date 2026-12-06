@@ -1,0 +1,22 @@
+word length 12  core 6  lepton 6  components of permutation 7 (Lean: 7)
+signed fold count sum eps = 0  alternating: True
+targets: A 0.00044776458  B 0.32487468  B_rel 0.212199  C 2.5309886
+  piece V_T       muon pin   0.0010577205   proton pin   0.0010577201
+  piece delta     muon pin    0.015223824   proton pin    0.015223821
+  piece dtheta_T  muon pin  -0.0025395747   proton pin  -0.0025395741
+  piece dtheta_O  muon pin  -0.0050723373   proton pin  -0.0050723361
+  piece h^2       muon pin    0.043706218   proton pin    0.043706209
+  piece hbar^2    muon pin   0.0098171885   proton pin   0.0098171865
+  piece u         muon pin   0.0085172364   proton pin   0.0085172346
+
+target   within2x  hits(10%)  decoy-mean-hits   hits
+A              0         0           0.125   
+        nearest: V_T x 1 fold ratio 2.362; dtheta_T x 1 fold ratio 5.672
+B              3         0           0.313   
+        nearest: h^2 x 6 (core V0^3 / lepton word) ratio 0.8072; h^2 x 12 (betaFinalFold) ratio 1.614
+B_rel          3         0           0.563   
+        nearest: delta x 12 (betaFinalFold) ratio 0.8609; h^2 x 6 (core V0^3 / lepton word) ratio 1.236
+C              0         0           0.125   
+        nearest: h^2 x 12 (betaFinalFold) ratio 0.2072; h^2 x 6 (core V0^3 / lepton word) ratio 0.1036
+
+largest n X on C (12 h^2): 0.524475  vs C 2.53099
