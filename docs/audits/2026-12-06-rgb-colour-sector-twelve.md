@@ -22,3 +22,21 @@ P1 G1-G3 hold exactly. P2 every N-count equals 12 (they are integers; many route
 
 ## Hit criterion (fixed)
 A hit is flagged only if: the candidate is built from the lists above with no free integer; |X_cand - X(q_mu)| <= 2 sigma_X; and the sign and size are right. Otherwise report a null.
+
+## Findings (run after the commit of the preregistration, 148c04b57ea)
+Probe `rgb_twelve_probe.py`, output `rgb_twelve_probe.out.json`; `scripts/nonexact-compute-audit.py --check` green (0 new, 0 grown); mpmath at 60 dps inside `workdps`, closed forms only (`q_mu = 1/(1 - sqrt(Vol/R))`, F_Bor closed form), CODATA 2022 as labelled inputs.
+
+**Target reproduced.** q_mu = 1.1099785956427390467, q_p = 1.1099785827513808076; X(q_p) = 12 exactly; X(q_mu) = 11.99955223542 (owner 11.99955224), deficit 4.477646e-4, relative 3.73137e-5. sigma_X = 4.716e-5 (almost all from sigma_R = 4.6e-6; m_p/m_e adds 3.2e-8). So the integer 12 misses by 9.49 sigma_X, which is the mu-p tension restated, not a new number.
+
+**P1 geometry holds exactly (Fractions).** The three projected axes have equal norm, pairwise cosine -1/2 (120 degrees) and sum 0. S3 acts on them with one orbit of size 3, on the 6 roots as a regular orbit, and 3 (x) 3bar has weight 0 with multiplicity 3 (adjoint 2, singlet 1; 9 = 8 + 1). 2|S3| = 4|Z3| = |A4| = 12.
+
+**P2 held:** N1 to N7 all equal 12, by seven different routes. Because many routes land on 12, the integer is not evidence for any one of them. One structural observation that is only a reading: the plane perpendicular to (1,1,1) is the 2-dim standard rep of S3, so dim V_(2,1) x |S3| is "dim of the weight plane x |Weyl group of sl3|". That is the same factorisation already in canonical_mass.py, now with a colour name; it does not derive the 12 and does not touch the shortfall.
+
+**P3 held: zero hits.** Quantum-dimension counterparts at q_mu: Q1 4[3] = 12.1748, Q2 3[4] = 12.3290, Q3 2[3]! = 12.2412, Q4 = Q5 = Q6 [3]^2+[3] = 12.3079 (algebraically identical), Q7 12.2641, Q10 = Q1; all above 12 (wrong sign, as [n]_q > n) and 3700 to 7000 sigma_X away. Q9 12*3/[3] = 11.8277 has the right sign but misses by -3644 sigma_X (about 380 times the needed deficit). Note Q1 = Q10 and Q4 = Q5 = Q6 so only 6 independent q-values were tested, not 10.
+
+**P4 held (magnitudes only):** needed relative deficit 3.73e-5; h^2 = 0.0437, hbar_q^2 = 0.00982, pin offset q_p/q_m - 1 = -1.16e-8. The colour-sector deviations from integers (order h^2) are 10^3 times too large. No expression was searched to match the small number.
+
+**Extensions (counts only, no hit possible):** E1 weak doublet components per generation 8; E2 gauge bosons 8+3+1 = 12; E4 generation permutations |S3| = 6. Each can be read as a 12 or a 6, which is the same non-uniqueness as P2.
+
+## Verdict
+Null, scope (a). The RGB / Weyl-S3 picture gives a clean geometric reading of why 6 and 2 appear (weight plane of dimension 2, Weyl group of order 6), and the integer 12 has many equal colour-sector counts. It does not explain the q-dependent shortfall: every quantum-dimension deformation of the colour counts moves 12 by order h^2 (about 0.2 to 0.3) in the wrong direction, a factor 400 to 700 more than the needed 4.5e-4. The shortfall is the mu-p tension (11.6 ppb in q) seen through X; a colour count would have to be q-independent, so it cannot cure a q-dependent residual at all. No hit flagged. Not tested: whether a non-quantum-dimension q-dependence (a different Hecke or Markov weight on the colour sector, e.g. the Ocneanu weight y_(2,1)) gives a correction at the 4.5e-4 scale; that would need a corpus derivation of which weight applies and is the natural next lever. Nothing wired, no Conditional row, no Derived.
