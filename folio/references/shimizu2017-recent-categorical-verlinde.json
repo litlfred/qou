@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "shimizu2017-recent-categorical-verlinde",
+  "type": "article",
+  "title": "Recent developments of the categorical Verlinde formula",
+  "author": [
+    {
+      "family": "Shimizu",
+      "given": "Kenichi"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "number": "arXiv:1708.09063",
+  "note": "ACCESS: arXiv open page; Proceedings, Number theory, Hopf algebras and related topics, Toyama, Feb 2017; math.QA, 17 pp. Survey of non-semisimple modular tensor categories (Lyubashenko). Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}
