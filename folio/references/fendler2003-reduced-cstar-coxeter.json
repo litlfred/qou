@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fendler2003-reduced-cstar-coxeter",
+  "type": "article",
+  "title": "Simplicity of the reduced C*-algebras of certain Coxeter groups",
+  "author": [
+    {
+      "family": "Fendler",
+      "given": "Gero"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "number": "arXiv:math/0308255",
+  "note": "ACCESS: arXiv open page; v1 27 Aug 2003, math.OA, 15 pp. UNVERIFIED: journal venue. Reduced C*-algebra simplicity for indecomposable Coxeter systems with a bilinear-form condition; relevant to C*-norm questions on Hecke/Coxeter algebras only by analogy. Light ingest 2026-12-06 (owner rule 2026-12-04): owner-supplied PDF read for identification, not placed in library/ or redistributed."
+}
