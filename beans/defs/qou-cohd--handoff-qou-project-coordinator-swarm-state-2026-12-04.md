@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T20:02Z
+updated_at: 2026-12-06T20:18Z
 parent: qou-s028
 ---
 
@@ -760,6 +760,19 @@ Proved: `GaussMultiplicationCut.gauss_multiplication_convergesTo` (all n), `EtaS
 Still admitted: `EtaIdentification`, `StripGrowthBound`, `GammaVerticalDecay`. `eta_strip_continuation` is conditional on `EtaIdentification`.
 Not done: Poisson summation / theta as a cut; the FE is proved from Mathlib's reals, not derived from cuts.
 
+#### Milestone 2c: Poisson/theta as a cut (PR 12569, push 3)
+
+Proved: `ThetaPoissonCut.theta_functional_equation_cut` (θ(a), θ(1/a) located cuts, T = a^(-1/2) U). Modules folded so the per-theorem ratchet is clean; `CriticalStripInputs` now has one theorem (`strip_functional_equation_cut`) and structures `EtaIdentification`, `EtaStripContinuation`, `StripGrowthBound`, `GammaVerticalDecay`.
+Open: Mellin step theta -> xi(s) (derives the strip FE from cuts); EtaIdentification (Hasse thread).
+
+#### Milestone 2d: Mellin step (PR 12569, push 4)
+
+Proved: `MellinGaussianCut.mellin_gaussian_convergesTo` (termwise Mellin of e^(-rt), a cut with point r^(-a)Γ(a)). Open: sum/integral exchange to get Γ_ℝ(s)ζ(s)=Mellin(θ-1) for s>1 as a cut, then the strip continuation (needs the Poisson cut already proved plus H4 from the Hasse thread).
+
+#### Milestone 2e: sum/integral swap (PR 12569, push 5)
+
+Proved: `MellinThetaCut.mellin_theta_convergesTo`; `MellinThetaZetaCut.mellin_theta_zeta_convergesTo` (real s>1, point π^(-s/2)Γ(s/2)Re ζ(s)). Both theta inputs of Riemann's proof (Poisson, Mellin) are now located cuts for s>1. Open: strip continuation by splitting the θ tail at t=1 and applying the Poisson cut; then the FE on the strip is derived from cuts rather than from Mathlib.
+
 <!-- file:section-beta-decay-log-coordinates.md -->
 #### Section: beta-decay differences in log coordinates
 
@@ -1173,6 +1186,13 @@ I have NOT worked on the adelic functional equation, nor on exp/log domains. Wha
 - Critical strip: the adelic thread (PR 12569, issue 12568) owns the eta strip continuation, strip functional equation, Stirling/Wallis cut, Gauss multiplication and reflection. Not duplicated here.
 - Still unwritten from me: the p-adic zeta congruence-control statement (Kummer congruences as the control for `uniformContinuous_padicZeta`).
 
+#### Sondow 1994 read (2026-12-06 evening): UNBLOCKS the Hasse restatement
+Source: /mnt/user-data/uploads/ae43e2eb-S0002-9939-1994-1172954-7.pdf (Proc. AMS 120, 421-424), section 3, eq (6) and proof of the Theorem.
+- The only archimedean input is: |Δ^k n^{-s}| ≤ |(s)_k| / n^{σ+k} for fixed k, n ≥ 1, σ+k > 0, from the k-fold integral Δ^k n^{-s} = (s)_k ∫_{[0,1]^k} (n+x_1+…+x_k)^{-s-k} dx (iterated FTC; no Gamma, no Mellin).
+- Convergence everywhere then needs NO polynomial growth in n of Δ_n(s). Fix k with σ+k>1. Σ_n (-1)^{n-1} Δ^k n^{-s} is dominated by Σ M_n, M_n = max|(s)_k|/n^{σ+k} (summable). The Euler transform (Σ_j 2^{-j-1} Δ^j of the series) of a series dominated by a positive summable series is dominated by the Euler transform of the majorant, and Σ_j 2^{-j-1} Σ_i C(j,i) M_{i+1} = Σ_i M_{i+1} (Fubini on positive terms; Σ_{j≥i} C(j,i)2^{-j-1} = 1). Δ^jΔ^k = Δ^{j+k} gives the tail of the Hasse series; the first k terms are finite.
+- So the restatement is: ONE archimedean statement (the Sondow bound, real-analytic, cpow derivative) + generic Core (Euler-transform domination, Δ^jΔ^k = Δ^{j+k}, positive-term double series). This replaces the Mellin/Gamma chain (mellin_kernel, norm_Gamma_mul_delta_le, norm_delta_le, hasSum_mellin_*, eta kernels) for convergence; the identification with (1-2^{1-s})ζ(s) still needs the Re s>1 identity or the adelic thread's eta cut.
+- Caveat: Sondow proves convergence and entire-ness (uniform on compacts) but not the uniform-in-n Γ bound; PolyGrowth/HasseControl stays valid but is no longer on the critical path.
+
 <!-- file:section-ingest-17.md -->
 #### Section: "Ingest 17 more uploaded papers" (literature light-ingest)
 
@@ -1244,6 +1264,7 @@ Updated 2026-12-06 19:40Z. Issue litlfred/qou#12571. Branch claude/project-threa
 - PR 12573 opened 19:45Z.
 - cat-harness PR 1493 (issue 1492) opened 19:55Z: statement no-project-memory + 3 skill pointers. Not gate-run.
 - qou PR 12573 MERGED 19:53Z. cat-harness 1493 pending.
+- cat-harness PR 1493 MERGED 20:06Z. Remaining: owner pastes project-instructions.txt into Project settings; qou swarm-sibling-launch line follow-up.
 
 <!-- file:section-neutron-mass-thread.md -->
 #### Neutron mass offset thread ("Take apart neutron mass discrepancy")
@@ -1292,6 +1313,18 @@ Audit: docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md; code computatio
 
 #### Next
 - Nothing queued beyond merge. Neutron and beta-decay-scaled-differences threads have been told the results.
+
+<!-- file:section-spacing-radius-law.md -->
+#### Section: spacing and radius law (thread "Conjecture layer spacing and radius law")
+Started 2026-12-06 19:54Z. Issue qou#12574, PR qou#12575 (stacked on 12567), bean qou-8d6i (beans mount not available in this thread; update the bean from this file).
+
+#### Milestone 1 (20:45Z): conjectures, hook, rescoring done; nothing wired
+- Lean QOU/Nuclear/LayerSpacingConjectures.lean: FixedSpacingLaw, MixedSpacingLaw, SurfaceDegenerateLaw (no instances); sorry-free theorems; fixed and radius law meet at A=16 iff 4w=c; surface share of the fold is exactly 3/(L+2).
+- Production hook build_fcc_shell_layers (placement unchanged, test added). L(A) = fold_level_spacing.fold_L.
+- Rescoring (binding 2542, Q 1009): fixed w=E0[3]q beats radius law R in every band (binding mean 11.17 -> 8.74, Q median 69.2 -> 53.0), but a flat decoy coefficient does as well or better (best flat a=9.16: Q med 43.4); so the A^(1/3) rise is not evidence. Mixed forms worse than R. F(eps_F) much worse. No ladder at all still has the best binding mean (6.11).
+- Preregistered predictions P1, P2, P4 failed (diagnostic a* from AME chain curvature was the wrong guide to the scored error).
+- Open: Conditional row for F(E0[3]q)? F(a_kin) scores within noise, so the data cannot choose; decision card raised for the user. ACCURACY.md untouched.
+- Missing literature: Wigner, Bethe-Bacher, Nolen-Schiffer, Fetter-Walecka (not ingested; arxiv blocked).
 
 <!-- file:section-u1-bring-su2.md -->
 #### Section: U(1) / Bring→SU(2) thread (updated 2026-12-06)
