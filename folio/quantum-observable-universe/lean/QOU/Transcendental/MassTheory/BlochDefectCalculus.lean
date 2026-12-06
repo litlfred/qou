@@ -6,6 +6,7 @@ import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.PSeries
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Core.BlochDefectCalculusAlgebra
 
 /-!
 # The calculus of the weight-three defect `ζ(3) − Li₃(e^{−x})`
@@ -70,13 +71,6 @@ noncomputable def F2 (y : ℝ) : ℝ := log (1 - exp (-y))
 
 /-! ## Elementary facts -/
 
-theorem succ_pos' (n : ℕ) : (0 : ℝ) < (n : ℝ) + 1 := by positivity
-
-/-- `e^{−(n+1)y} = (e^{−y})^{n+1}`. -/
-theorem exp_neg_mul_eq_pow (n : ℕ) (y : ℝ) :
-    exp (-(((n : ℝ) + 1) * y)) = exp (-y) ^ (n + 1) := by
-  rw [← Real.exp_nat_mul]; push_cast; ring_nf
-
 /-- For `y ≥ 0`, `e^{−(n+1)y} ≤ 1`. -/
 theorem exp_neg_mul_le_one (n : ℕ) {y : ℝ} (hy : 0 ≤ y) : exp (-(((n : ℝ) + 1) * y)) ≤ 1 := by
   rw [exp_le_one_iff]; have := succ_pos' n; nlinarith
@@ -131,7 +125,7 @@ theorem abs_g2_le (n : ℕ) {a y : ℝ} (hy : a < y) :
   have hc := succ_pos' n
   have hp := exp_pos (-(((n : ℝ) + 1) * y))
   rw [Real.norm_eq_abs, g2, abs_neg, abs_div, abs_of_pos hp, abs_of_pos hc,
-    ← exp_neg_mul_eq_pow]
+    ← multiplicative_succ_mul exp Real.exp_add n _]
   calc exp (-(((n : ℝ) + 1) * y)) / ((n : ℝ) + 1) ≤ exp (-(((n : ℝ) + 1) * y)) := by
         apply div_le_self hp.le; linarith
     _ ≤ exp (-(((n : ℝ) + 1) * a)) := by
@@ -158,7 +152,7 @@ theorem hasSum_g2 {y : ℝ} (hy : 0 < y) : HasSum (fun n => g2 n y) (F2 y) := by
   rw [neg_neg] at h
   convert h using 1
   funext n
-  rw [g2, exp_neg_mul_eq_pow]
+  rw [g2, multiplicative_succ_mul exp Real.exp_add n y]
 
 /-- **`F₁′ = F₂` on `x > 0`.** -/
 theorem hasDerivAt_F1 {x : ℝ} (hx : 0 < x) : HasDerivAt F1 (F2 x) x := by
@@ -251,7 +245,7 @@ theorem deltaB3_exp_half (y : ℝ) :
   congr 1; funext n
   have : (exp (y / 2) ^ 2)⁻¹ = exp (-y) := by
     rw [← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  rw [this, ← exp_neg_mul_eq_pow]; push_cast; ring_nf
+  rw [this, ← multiplicative_succ_mul exp Real.exp_add n _]; push_cast; ring_nf
 
 theorem deltaB3_exp_half_fun :
     (fun y => AlphaEmFormCConditionalContent.deltaB3 (exp (y / 2))) = F0 :=
