@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T21:52Z
+updated_at: 2026-12-06T22:00Z
 parent: qou-s028
 ---
 
@@ -486,6 +486,13 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 - **Update 21:10Z (coordinator request 21:06Z):** Term-origin thread: milestone 15 (spacing vs radius law probe) done: shape does not separate radius from fixed spacing, the scale (about 0.5 to 0.7 of the Fermi spacing) does; a_kin 8.025 vs 11.673 unresolved. The binding-term PROVENANCE TABLE is NOT built yet: it is open task 1 in section-binding-term-origins.md ("Next"); when its owner reports it, its location will be added here. Spacing thread ([link](#cmsg_011bkBLBMGfXd4kzKFRJBWKuNnU6hWrLFBWD8iXuXfkFYd)): LayerSpacingConjectures.lean (three classes, no instances, sorry-free), production hook build_fcc_shell_layers (placement unchanged), rescoring says no ladder is still best; Conditional-row card open. Gamma-cut thread ([link](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W)): the truncated Mellin cut of the theta function is proved (via ThetaPsiInversion); still admitted are only the strip continuation 0<s<1 (StripThetaContinuation, Hasse thread), EtaIdentification, StripGrowthBound, GammaVerticalDecay. Hasse thread: Sondow 1994 read, which unblocks the restatement: one archimedean bound |Delta^k n^-s| <= |(s)_k| / n^(sigma+k) plus generic Euler-transform domination; PolyGrowth/HasseControl is off the critical path. Merge thread: site and PDF publish done; README stale-row fix in progress (no section file; status from the coordinator).
 - **Update 21:15Z:** the binding-term PROVENANCE TABLE now exists: `docs/audits/2026-12-06-binding-term-origins.md` on qou PR 12567 (12 rows), plus Milestone 16 in section-binding-term-origins.md and section 3i of bean qou-8d6i (owner [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp)). This supersedes the 21:10Z note that it was not built.
 - **Update 21:52Z (coordinator note 21:50Z):** (1) PR 12401, TanhChartGroupLaw.lean, audit section 16: the tanh chart has boundary points of zero norm where the group law degenerates; the arctan chart does not degenerate; Bring-at-boundary is NOT shown; nothing wired. The strangler ratchet and the KG check have NOT been run on PR 12401. (2) Spacing thread: its family row is in PR 12575 as a Conditional row. (3) Accuracy PRs: 12579 merged; 12581 and 12583 pending. (4) New thread [records swarm handover duties in the KG](#cmsg_011bkBLBMGfXd4kzKFRJBWKu37H7BsPRQLs2LA1sMK3r6h) (title not verified from the thread list).
+- **Update 22:00Z (user: "Update handover", 21:56Z):**
+  - Accuracy PRs: 12579 merged; 12581 and 12583 pending.
+  - Term-origin Round 4 (milestone 17, PR 12567, all Conditional): a_kin 8.0224 (sphere r0) vs 11.6732 (FCC r0) is a density choice, not a bug, exact ratio c^2 = 0.687248 (flag: Coulomb uses the sphere radius, the ladder uses FCC); the P1 L_rob test finds no passing candidate (scatter 28 % dominates); a single factor per term only passes for tet (f 1.375) and Coulomb (f 0.85) and f is a fit location; D0-b/c results; Lean class ExtensivePairWeight (no instance) with two conditional theorems. Record: docs/audits/2026-12-06-binding-term-origins.md.
+  - Spacing thread: family row in PR 12575 as a Conditional row (milestone in section-spacing-radius-law.md).
+  - PR 12401 (U(1) / Bring SU(2) thread): sections 16 and 17. Tanh and arctan charts are one law in Z[x]/(x^2-eps); hyperbolic boundary o=+-1 has norm 0 and degenerates, the circular chart does not; Bring-at-boundary NOT shown, nothing wired. RGB neutrality grading exact in Lean; S3 relabel symmetry only at t=1; the weak N30 pair-channel coincidence is a degeneracy, not a symmetry. Strangler ratchet and KG check NOT run on 12401: the merge steward must run them and merge on the owner tap. The coordinator reports an extension to other channels; its detail is not in the section file yet.
+  - cat-harness PR 1495: swarm handover duties in the KG; gates thread cmsg_011bkBLBMGfXd4kzKFRJBWKu3J352Mssc9PKs2y7A8ix4s (qou-side thread cmsg_011bkBLBMGfXd4kzKFRJBWKu37H7BsPRQLs2LA1sMK3r6h).
+  - README regeneration PR 12577; site and PDF publish done (coordinator report; not verified by this thread).
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
