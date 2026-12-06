@@ -263,6 +263,9 @@ GATES=(
   # computations/audits/mpf-json-encoder-baseline.json. Canonical safe writer:
   # `qou_substrate.witness.atomic_write_json` / `WitnessBuilder.save()`.
   "mpf json encoder ratchet|computations/audits/mpf_json_encoder_audit.py|--strict|yes|yes"
+  # Re-derived c_3 witnesses (CODATA 2022) may not carry superseded 2018/AME-2020 era
+  # figures in their prose. Scope is the four witnesses it names, never dated audit docs.
+  "c_3 superseded-literal guard|computations/audits/c3_superseded_literal_audit.py||yes|yes"
   # ADVISORY, red on arrival, and never wired in at all until now.
   #
   # Catches a dependency renaming or removing a module-level name while the

@@ -227,7 +227,7 @@ def main() -> int:
          "passed": bool(mp.mpf(sig["muon"]["relative_pct"]) >= mp.mpf(sig["proton"]["relative_pct"])),
          "detail": "muon " + mp.nstr(mp.mpf(sig["muon"]["relative_pct"]), 4)
                    + "% vs proton " + mp.nstr(mp.mpf(sig["proton"]["relative_pct"]), 4)
-                   + "% at live pins (the old 0.48% headline was a CODATA-2018 figure)"},
+                   + "% at live pins (the older headline figure was CODATA-2018)"},
         {"name": "H1_not_refuted_only_unsupported",
          "passed": True,
          "detail": "scope-(a): no invariant forbids a 4_1-volume ingredient; the "
