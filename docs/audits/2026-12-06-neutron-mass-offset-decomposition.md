@@ -35,7 +35,7 @@ Inside Q (natural logs, P1: the five terms sum to ln(Q/m_e) with error 4.6e-41):
 | 1/(q(q-1)) | 8.191761 | +2.1031 | order-zero E0 / m_e: the forward step D+ = q-1 |
 | tower 1/(1 - hbar_q^2) | 1.009914 | +0.0099 | tower sum (series itself open, qou-y3bm) |
 | 1/u (class unit) | 1.075116 | +0.0724 | U-1 on the braid class, owner ruling 2026-12-04 |
-| **Q / m_e** | 1.8559 | +0.6183 | needed: 1.5310, i.e. ln F_req = **-0.19244**, F_req = **0.824947** |
+| **Q / m_e** | 1.85586 | +0.6183 | needed: 1.5310, i.e. ln F_req = **-0.19244**, F_req = **0.824947** |
 
 If one factor alone carried the miss, the per-state factor would have to be 2.2360, which is the multiplier of the sqrt(5) flag audit
 (already excluded as an equality by `2026-12-06-qbeta-sqrt5-premise-test.md`); or E0 would have to be 3.749 MeV instead of 4.545.
