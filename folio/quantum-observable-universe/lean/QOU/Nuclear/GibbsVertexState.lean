@@ -1,0 +1,182 @@
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+
+/-!
+# The Gibbs weight of `K = q^H` as a state: spin-1/2 identities (scope a, Conditional only)
+
+Generic field `R`, `qi` the inverse of `q` (`q * qi = 1`), `q + qi ≠ 0`. No measured value enters.
+
+Proved here (no instance of any class is given):
+* the Gibbs weights `q/(q+qi)`, `qi/(q+qi)` of `K = diag(q, qi)` sum to 1, have ratio `q²`, and are exchanged by `q ↔ qi`;
+* the finite-dimensional KMS relation for the flow `Ad K` on `2×2` matrices forces `ω(E₁₁) = q²·ω(E₂₂)`, hence the Gibbs weights;
+* the Haar weights `h(a*a), h(b*b)` of `SU_q(2)` at spin 1/2 (Carey–Rennie–Tong, Prop. 1 and eq. (2), `n = 1`)
+  equal the Gibbs weights at the inverse parameter (the `q → 1/q` equality);
+* the Markov scalar of the partial quantum trace of the braiding is `q²/(q+qi) = q³/(q²+1)`;
+* the singlet carries `1/(q+qi)²`, and `[2]² = [3] + [1]`;
+* the Hecke relation `(Ř − q)(Ř + qi) = 0` for the explicit `4×4` braiding on `V ⊗ V`;
+* the uniform-over-Gibbs ratio on the extremal vector of `V^{⊗N}` is `(1+o)^{-N}`, on the singlet `1/(1-o²)`.
+
+The class `VertexOnExtremalLegs` is the physical dictionary (Conditional, open): the vertex amplitude sits on the extremal vector of
+`N` legs and the scored value is the uniform-state value. Theorem `vertexOnExtremalLegs_iff` shows it is exactly the
+`OneSidedVertexNormalised N` scaling, so the exponent is the leg count, not a consequence of the Gibbs state alone.
+
+-- Ref: [leitner2026] docs/audits/2026-12-06-gibbs-state-as-vertex-state.md
+-- Ref: Carey, Rennie, Tong, arXiv:0802.0317, Prop. 1 and eq. (2)
+-/
+
+namespace QOU.Nuclear.GibbsVertexState
+
+variable {R : Type*} [Field R]
+
+/-- Gibbs weight of the up state for `K = diag(q, qi)`. -/
+def gibbsUp (q qi : R) : R := q / (q + qi)
+/-- Gibbs weight of the down state. -/
+def gibbsDown (q qi : R) : R := qi / (q + qi)
+
+theorem gibbs_sum (q qi : R) (hs : q + qi ≠ 0) : gibbsUp q qi + gibbsDown q qi = 1 := by
+  unfold gibbsUp gibbsDown; field_simp
+
+theorem gibbs_ratio (q qi : R) (hqi : q * qi = 1) (hs : q + qi ≠ 0) :
+    gibbsUp q qi = q ^ 2 * gibbsDown q qi := by
+  unfold gibbsUp gibbsDown; rw [← mul_div_assoc, div_left_inj' hs]; linear_combination (-q) * hqi
+
+theorem gibbsUp_eq_sq (q qi : R) (hqi : q * qi = 1) (hs : q + qi ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    gibbsUp q qi = q ^ 2 / (q ^ 2 + 1) := by
+  unfold gibbsUp; rw [div_eq_div_iff hs h1]; linear_combination (-q) * hqi
+
+/-- `q ↔ 1/q` exchanges the two Gibbs weights. -/
+theorem gibbs_swap (q qi : R) : gibbsUp qi q = gibbsDown q qi ∧ gibbsDown qi q = gibbsUp q qi := by
+  unfold gibbsUp gibbsDown; rw [add_comm qi q]; exact ⟨rfl, rfl⟩
+
+/-- The KMS relation for the flow `Ad K` on `2×2` matrices forces `ω(E₁₁) = q² ω(E₂₂)`; with `ω(1) = 1` this is the Gibbs weight. -/
+theorem kms_forces_gibbs (q qi : R) (hqi : q * qi = 1) (hs : q + qi ≠ 0)
+    (ω : Matrix (Fin 2) (Fin 2) R →ₗ[R] R) (h1 : ω 1 = 1)
+    (hK : ∀ x y : Matrix (Fin 2) (Fin 2) R,
+      ω (x * y) = ω (y * (!![q, 0; 0, qi] * x * !![qi, 0; 0, q]))) :
+    ω !![1, 0; 0, 0] = gibbsUp q qi := by
+  have e := hK !![0, 1; 0, 0] !![0, 0; 1, 0]
+  have m1 : (!![0, 1; 0, 0] * !![0, 0; 1, 0] : Matrix (Fin 2) (Fin 2) R) = !![1, 0; 0, 0] := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  have m2 : (!![0, 0; 1, 0] * (!![q, 0; 0, qi] * !![0, 1; 0, 0] * !![qi, 0; 0, q]) : Matrix (Fin 2) (Fin 2) R)
+      = (q ^ 2) • !![0, 0; 0, 1] := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+  rw [m1, m2, map_smul] at e
+  simp only [smul_eq_mul] at e
+  have hsum : ω !![1, 0; 0, 0] + ω !![0, 0; 0, 1] = 1 := by
+    have hm : (!![1, 0; 0, 0] + !![0, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R) = 1 := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp
+    rw [← map_add, hm, h1]
+  have hq : q ≠ 0 := by
+    intro h; rw [h] at hqi; simp at hqi
+  have this : ω !![0, 0; 0, 1] = 1 - ω !![1, 0; 0, 0] := by linear_combination hsum
+  rw [this] at e
+  unfold gibbsUp
+  rw [eq_div_iff hs]
+  have h0 : q * (ω !![1, 0; 0, 0] * (q + qi) - q) = 0 := by
+    linear_combination e + (ω !![1, 0; 0, 0]) * hqi
+  rcases mul_eq_zero.mp h0 with h | h
+  · exact absurd h hq
+  · linear_combination h
+
+/-- The Haar weights of `SU_q(2)` at spin 1/2 (Carey–Rennie–Tong, parameter `Q = qi`) are the Gibbs weights:
+from `h(a*a) + h(b*b) = 1` and `h(b*b)(1 + Q²) = 1` one gets `h(b*b) = gibbsUp` and `h(a*a) = gibbsDown`.
+The input `h(b*b)(1+Q²) = 1` is the cited relation, not derived here. -/
+theorem haar_eq_gibbs (q qi x y : R) (hqi : q * qi = 1) (hs : q + qi ≠ 0)
+    (hxy : x + y = 1) (hy : y * (1 + qi ^ 2) = 1) :
+    y = gibbsUp q qi ∧ x = gibbsDown q qi := by
+  have hyU : y = gibbsUp q qi := by
+    unfold gibbsUp; rw [eq_div_iff hs]
+    linear_combination q * hy + (-(y * qi)) * hqi
+  refine ⟨hyU, ?_⟩
+  have := gibbs_sum q qi hs
+  linear_combination hxy - hyU - this
+
+/-- Markov scalar: the partial quantum trace of the braiding `Ř` against `K` on the second leg is the scalar
+`q²/(q+qi)`, the same on both diagonal entries. -/
+theorem markov_scalar_entries (q qi : R) (hqi : q * qi = 1) :
+    q * q + qi * 0 = q * (q - qi) + qi * q := by
+  ring
+
+theorem markov_scalar_eq (q qi : R) (hqi : q * qi = 1) (hq : q ≠ 0) (hs : q + qi ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    (q * q + qi * 0) / (q + qi) = q ^ 3 / (q ^ 2 + 1) := by
+  rw [div_eq_div_iff hs h1]; linear_combination (-(q ^ 2)) * hqi
+
+/-- The singlet carries `1/(q+qi)²`, and `[2]² = [3] + [1]`. -/
+theorem singlet_weight (q qi : R) (hqi : q * qi = 1) (hs : q + qi ≠ 0) :
+    gibbsUp q qi * gibbsDown q qi = 1 / (q + qi) ^ 2 := by
+  unfold gibbsUp gibbsDown; field_simp; linear_combination hqi
+
+theorem qdim_two_sq (q qi : R) (hqi : q * qi = 1) :
+    (q + qi) ^ 2 = (q ^ 2 + 1 + qi ^ 2) + 1 := by
+  linear_combination 2 * hqi
+
+/-- The Hecke relation for the braiding on `V ⊗ V`, eigenvalues `q` (three-dimensional) and `-qi` (singlet). -/
+theorem hecke_relation (q qi : R) (hqi : q * qi = 1) :
+    ((!![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - qi, 0; 0, 0, 0, q] : Matrix (Fin 4) (Fin 4) R) - q • 1) *
+      (!![q, 0, 0, 0; 0, 0, 1, 0; 0, 1, q - qi, 0; 0, 0, 0, q] + qi • 1) = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply, Matrix.sub_apply, Matrix.add_apply] <;>
+    first | ring1 | linear_combination (-1 : R) * hqi | linear_combination hqi | linear_combination (q - qi) * hqi
+
+section Exponent
+
+variable (q qi o : R)
+
+theorem two_gibbsUp (hs : q + qi ≠ 0) (ho : o * (q + qi) = q - qi) : 2 * gibbsUp q qi = 1 + o := by
+  unfold gibbsUp; rw [mul_div_assoc', div_eq_iff hs]; linear_combination (-1 : R) * ho
+
+theorem two_gibbsDown (hs : q + qi ≠ 0) (ho : o * (q + qi) = q - qi) : 2 * gibbsDown q qi = 1 - o := by
+  unfold gibbsDown; rw [mul_div_assoc', div_eq_iff hs]; linear_combination ho
+
+/-- Extremal vector of `N` legs: uniform weight times `(1+o)^N` is the Gibbs weight. -/
+theorem extremal_ratio (N : ℕ) (h2 : (2 : R) ≠ 0) (hs : q + qi ≠ 0) (ho : o * (q + qi) = q - qi) :
+    (1 / 2 : R) ^ N * (1 + o) ^ N = gibbsUp q qi ^ N := by
+  rw [← mul_pow, ← two_gibbsUp q qi o hs ho]; congr 1; field_simp
+
+/-- Singlet: uniform weight `1/4` times `1/(1-o²)` is not the Gibbs weight but the Gibbs weight is `(1-o²)/4`. -/
+theorem singlet_ratio (h2 : (2 : R) ≠ 0) (hs : q + qi ≠ 0) (ho : o * (q + qi) = q - qi) :
+    gibbsUp q qi * gibbsDown q qi = (1 - o ^ 2) / 4 := by
+  have h1 := two_gibbsUp q qi o hs ho
+  have hd := two_gibbsDown q qi o hs ho
+  have : (2 * gibbsUp q qi) * (2 * gibbsDown q qi) = (1 + o) * (1 - o) := by rw [h1, hd]
+  have h4 : (4 : R) ≠ 0 := by
+    have := mul_ne_zero h2 h2
+    simpa [show (2 : R) * 2 = 4 by norm_num] using this
+  rw [eq_div_iff h4]; linear_combination this
+
+end Exponent
+
+/-- **Conjecture (the physical dictionary; no instance).** The vertex amplitude sits on the extremal vector of `N` legs
+and the scored value is the uniform-state value: `Q_total · (Gibbs weight)^N = Q_scored · (uniform weight)^N`. -/
+class VertexOnExtremalLegs (N : ℕ) (q qi qTotal qScored : R) : Prop where
+  scale : qTotal * gibbsUp q qi ^ N = qScored * (1 / 2 : R) ^ N
+
+/-- The dictionary is exactly the `OneSidedVertexNormalised N` scaling `Q_total (2q)^N = Q_scored (q+qi)^N`:
+the exponent is the leg count, and is not a consequence of the Gibbs state alone. -/
+theorem vertexOnExtremalLegs_iff (N : ℕ) (q qi qTotal qScored : R) (h2 : (2 : R) ≠ 0) (hs : q + qi ≠ 0) :
+    VertexOnExtremalLegs N q qi qTotal qScored ↔ qTotal * (2 * q) ^ N = qScored * (q + qi) ^ N := by
+  have hA : (q + qi) ^ N ≠ 0 := pow_ne_zero _ hs
+  have hB : (2 : R) ^ N ≠ 0 := pow_ne_zero _ h2
+  have hu : gibbsUp q qi ^ N * (q + qi) ^ N = q ^ N := by
+    rw [← mul_pow]; unfold gibbsUp; rw [div_mul_cancel₀ _ hs]
+  have hh : (1 / 2 : R) ^ N * 2 ^ N = 1 := by rw [← mul_pow, one_div_mul_cancel h2, one_pow]
+  constructor
+  · intro h
+    rw [mul_pow]
+    linear_combination ((q + qi) ^ N * 2 ^ N) * h.scale + (-(qTotal * 2 ^ N)) * hu + (qScored * (q + qi) ^ N) * hh
+  · intro g
+    refine ⟨?_⟩
+    have h0 : (qTotal * gibbsUp q qi ^ N - qScored * (1 / 2 : R) ^ N) * ((q + qi) ^ N * 2 ^ N) = 0 := by
+      rw [mul_pow] at g
+      linear_combination g + (qTotal * 2 ^ N) * hu - (qScored * (q + qi) ^ N) * hh
+    rcases mul_eq_zero.mp h0 with h | h
+    · linear_combination h
+    · exact absurd h (mul_ne_zero hA hB)
+
+end QOU.Nuclear.GibbsVertexState
