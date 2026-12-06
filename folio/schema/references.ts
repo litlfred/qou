@@ -375,6 +375,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Ciccoli–Koelink–Koornwinder 1999 — big q-Bessel / q-Laguerre spectral duality ──
   { id: "ciccolikoelinkkoornwinder1999" },
+  { id: "arhancet2026" },
+  { id: "ahmedovduru1998" },
+  { id: "koelinkgraf1994" },
 
   // ── Koornwinder 1990 — orthogonal polynomials & quantum groups ──
   { id: "koornwinder1990" },
@@ -3836,6 +3839,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison-penneys-plavnik2018" },
   // 2026-12-05: ten-paper upload batch (issue ingest thread), light ingest.
   { id: "lu-et-al-2019-essential-elements" },
+  { id: "purcell2020-hyperbolic-knot-theory" },
+  { id: "ge2026-geometric-ideal-triangulations" },
+  { id: "luo2008-schlafli" },
+  { id: "rivin2005-degenerating-polyhedra" },
+  { id: "rivin-schlenker2000-schlafli" },
   { id: "elhatisari-et-al-2016-quantum-phase-transition" },
   { id: "morton-manchon-2007-homfly-annulus" },
   { id: "snyder-tingley-2009-half-twist" },
@@ -3862,6 +3870,14 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "morrison2009-g2-surjects" },
   { id: "edie-michell-morrison2017" },
   { id: "morrison2007-thesis" },
+  { id: "lazard1955" },
+  { id: "quillen1969cobordism" },
+  { id: "honda1968" },
+  { id: "honda1970" },
+  { id: "panov1999" },
+  { id: "bloomheyer2008" },
+  { id: "fechner2021" },
+  { id: "gouldlekatsas2005" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
