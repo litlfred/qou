@@ -26,7 +26,7 @@ This module holds the one archimedean statement; the rest moved out (issue #1231
   separates the two conjectures.
 * `twoLoop_coeff_unique`, the positivity of the coefficient and the `q = 1` identities are
   generic field algebra in `QOU.Core.AlphaEmFormBFormCAlgebra` (`coeff_unique`,
-  `zero_ne_loop_coeff`, `habiroNormP_one`); the QED comparison `habiroNorm_one_ne_qed_two_loop`
+  `zero_ne_mul_pos`, `period_eq_two`); the QED comparison `habiroNorm_one_ne_qed_two_loop`
   is in `AlphaEmFormBQedTwoLoopComparison`.
 * `formB_formC_exclusive`: no `(q, α)` satisfies Form B and the pinned Form C together. The two
   are rival statements about the same number, not a refinement of one by the other.
@@ -44,7 +44,7 @@ open QOU.Archimedean.AlphaEmTwoLoopBlochSchwinger
 open QOU.Archimedean.AlphaEmFormCConditionalContent
   (deltaB3 deltaB3_summable deltaB3_term_nonneg FormCPinned)
 open QOU.StandardModel.AlphaEmConditionalReduction
-open QOU.Core.AlphaEmFormBFormCAlgebra (coeff_unique zero_ne_loop_coeff)
+open QOU.Core.AlphaEmFormBFormCAlgebra (coeff_unique zero_ne_mul_pos)
 
 /-- **Form B and Form C are mutually exclusive.** No `(q, α)` satisfies both the additive
 Form-B assembly and the pinned two-loop Bloch–Schwinger fixed point. -/
@@ -52,12 +52,18 @@ theorem formB_formC_exclusive (q μ₁ a₀ α : ℝ) [inst : FormBMinimalKernel
     (hC : FormCPinned q α) : False := by
   have hB := (formBMinimalKernel_imp_twoLoopZeroFixedPoint q μ₁ a₀ α).1
   have hq : 1 < q := inst.one_lt_q
+  have hB' := hB
+  have hC' := hC.two_loop_self_consistent
+  unfold IsTwoLoopBringFixedPoint at hB' hC'
   have heq : (0 : ℝ) = habiroNorm q * (deltaB3 q / (Real.pi * firstBetti 4)) :=
-    coeff_unique inst.alpha_pos.ne' hB hC.two_loop_self_consistent
+    coeff_unique inst.alpha_pos.ne' hB' hC'
   have hq0 : 0 < q := lt_trans zero_lt_one hq
   have hH : 0 < habiroNorm q := by unfold habiroNorm; positivity
   have hD : 0 < deltaB3 q := deltaB3_pos hq
   have hB4 : (0 : ℝ) < firstBetti 4 := by unfold firstBetti; norm_num
-  exact zero_ne_loop_coeff hH hD Real.pi_pos hB4 heq
+  have hx : 0 < deltaB3 q / (Real.pi * firstBetti 4) := by
+    have := Real.pi_pos
+    positivity
+  exact zero_ne_mul_pos hH hx heq
 
 end QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
