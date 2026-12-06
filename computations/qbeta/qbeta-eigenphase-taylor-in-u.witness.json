@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T10:53:04.794884+00:00",
-  "commitSha": "fc0f9fb1406d2d5db726f9bb782ab60f82c8ca1e",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T04:48:31.052019+00:00",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "assertions": [
     {
       "name": "eigenphase_u_series_extracted",
@@ -14,16 +14,16 @@
     },
     {
       "name": "eigenphase_a1_equals_neg_sqrt3_over_12",
-      "computed": "-0.1443375672974064411272871951254893639119004378175317190046506632419888",
-      "expected": "-0.1443375672974064411272871951254893639119004378175317190046505816209944",
+      "computed": "-0.144337567297406441127287195125489363911900437817531719004651",
+      "expected": "-0.144337567297406441127287195125489363911900437817531719004651",
       "passed": true,
       "tolerance": "1e-25",
       "source": "Numeric u¹ coefficient matches the exact radical -√3/12."
     },
     {
       "name": "eigenphase_a2_equals_neg_11_32_minus_sqrt3_over_12",
-      "computed": "0.9642627018922193233818615853764680917357013134525951570139514525924254",
-      "expected": "-0.4880875672974064411272871951254893639119004378175317190046505816209944",
+      "computed": "0.964262701892219323381861585376468091735701313452595157013951",
+      "expected": "-0.488087567297406441127287195125489363911900437817531719004651",
       "passed": false,
       "tolerance": "1e-25",
       "source": "Numeric u² coefficient matches the exact radical -11/32 - √3/12."
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 12474,
+  "durationMs": 10841,
   "computation": "qbeta-eigenphase-taylor-in-u",
   "scriptFile": "qbeta_eigenphase_taylor_in_u.py",
-  "scriptHash": "1145e6130e6a",
-  "scriptCommitSha": "2a068891a8f3fe939159755b24fad8388ab7c8e8",
+  "scriptHash": "c35def4264e6",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,14 +58,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -105,7 +103,7 @@
         {
           "anchor": "m_p-pin",
           "eigenphase_N1_minus_1_over_u2": "-13.79677573",
-          "empirical_c3": -2.0693
+          "empirical_c3": -1.760454858332441
         },
         {
           "anchor": "muon-pin",

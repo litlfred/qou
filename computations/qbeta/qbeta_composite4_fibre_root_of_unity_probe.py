@@ -75,7 +75,7 @@ IM_TOL = mpf(10) ** (-40)
 
 # ── Pinned canonical constants (verified vs main witnesses) ──
 Q0_STR = Q_50_DIGIT_STR
-C3_CAL_STR = "-2.06934257711516783787971951725"
+C3_CAL_STR = __import__("qbeta_utils").c3_proton_str(50)
 
 
 def quantum_int(n: int, q):

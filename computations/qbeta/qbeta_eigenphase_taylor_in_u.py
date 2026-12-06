@@ -87,7 +87,7 @@ Q0_MUON_PIN = "1.1099785955541805752815940796095093779932822799587"
 
 # Empirical c_k (qbeta-ck-truncation-order-analysis.witness.json).
 C2_EMP = mpf("-1")
-C3_EMP_MP = mpf("-2.0693")
+C3_EMP_MP = __import__("qbeta_utils").c3_proton_extracted(60)
 # 🛑 WAS -2.0097 (corrected 2026-08-29, bean `qou-t39x`). That is the pre-#1422
 # value and it matches NO anchor the corpus currently uses. There is no single
 # "muon c_3": re-running the extraction c_3 = (Q_codata/Q_N2 - 1)/u^3 gives a
