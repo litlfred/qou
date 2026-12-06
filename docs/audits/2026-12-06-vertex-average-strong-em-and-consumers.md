@@ -19,6 +19,16 @@ Corpus: `2026-12-06-weak-vertex-factor-on-neutron-q.md` (rule, Gibbs reading, Ma
 | M1 composition | n independent vertices multiply (f_1^2 = 0.8205); a fused vertex gives one factor with summed writhe (f_2 = 0.8294). They differ, so k is a vertex count, not a free constant. Writhe-0 vertices cancel to 1 in any number. |
 | Q1 q-ILP weights | weight q^-cost with cost step 2 between adjacent levels is exactly the Gibbs ratio p-/p+ = q^-2, p+ = (1+o)/2 (exact). The ILP cost is already a Gibbs exponent; the 40-state ILP sums need no extra vertex factor, and p+ is not a new input. This is an identity, not evidence for the rule. |
 
+## E2 follow-up (owner: "Explore the em vertex"): the tree prefactor is already the handed weight
+Probe `em_tree_prefactor_probe.py`, preregistration `PREREGISTRATION_EM2.md` (written first). The Form B/C tree term is q[9]_q[10]_q
+(`alpha-em-two-loop-bloch-schwinger.md`). Its prefactor q is exactly W_R. Replacing it by the symmetric average (q+1/q)/2 multiplies the tree by
+f_1 = 0.905826877183 exactly (checked to 1e-50): 136.823209 becomes 123.938140 (tree alone is -0.155 % from 1/alpha_exp, with the average -9.56 %).
+Reading (Conditional): the EM tree already carries ONE right-handed weight, not the symmetric average, so the rule's 'replace avg by W_R'
+is what Form B/C does at its single tree factor. This answers the open question above: the photon vertex is not exempt, it already carries the handed
+factor, once (k = 1 for a fused vertex, consistent with M1). Caveats: the corpus lists the prefactor q as chosen, not derived, so this is
+a consistency reading, not independent support; and the weak vertex needs the factor *added* (neutron cell, 2 vertices) while the EM tree
+already *has* it, which is an asymmetry the rule does not explain. No row changed.
+
 ## C1 consumer scan (scope a, comparison only)
 48 candidate factors f_w^k (w = +-1..3, k = -4..4) against needed multipliers: Q_beta 0.824947 (two hits, the known (1+o)^-2
 and a w=2 single factor 0.8294 at +0.54 %), n-p unit 2 (hit f_-2^3 = 1.9955), n-p unit 1/2 and spin-orbit 1/2 (hit f_-2^-3 = 0.5011),
