@@ -114,6 +114,38 @@ theorem harmonic_le_arithmetic {ι : Type*} (s : Finset ι) (z : ι → F)
   have := sq_sum_le_weighted s z (fun _ => (1 : F)) h.positive h.nonempty
   simpa using this
 
+/-- HYPOTHESIS (Conditional, no instance): the pair weight multiplying the central log-twist is extensive,
+`alpha A = c / A` for one positive constant `c`. The Hecke tower itself does not derive this: the raw
+content sum is `O(A^2)`, and the `1/A` is a modelling normalisation (strategy file Critique 1). -/
+class ExtensivePairWeight (alpha : ℕ → F) : Prop where
+  extensive_bulk : ∃ c : F, 0 < c ∧ ∀ A : ℕ, 1 ≤ A → alpha A = c / A
+
+/-- Conditional on `ExtensivePairWeight`: the weighted two-row content is `c (A/4 - 1)` plus `(c/A) T(T+1)`. -/
+theorem weighted_twoRow_content (alpha : ℕ → F) [h : ExtensivePairWeight alpha]
+    (A : ℕ) (hA : 1 ≤ A) (T : F) :
+    ∃ c : F, 0 < c ∧
+      alpha A * ((A : F) ^ 2 / 4 - A + T * (T + 1)) = c * ((A : F) / 4 - 1) + c / A * (T * (T + 1)) := by
+  obtain ⟨c, hc, hα⟩ := h.extensive_bulk
+  refine ⟨c, hc, ?_⟩
+  have hA' : (A : F) ≠ 0 := by
+    have : (0 : F) < A := by exact_mod_cast hA
+    exact this.ne'
+  rw [hα A hA]
+  field_simp
+
+/-- Conditional on `ExtensivePairWeight`: the four-row conjugate content gives `-(c/(2A)) T(T+4)` for the
+isospin-dependent part. -/
+theorem weighted_fourRow_isospin (alpha : ℕ → F) [h : ExtensivePairWeight alpha]
+    (A : ℕ) (hA : 1 ≤ A) (T : F) :
+    ∃ c : F, 0 < c ∧ alpha A * (-(1 / 2 : F) * (T * (T + 4))) = -(c / (2 * A)) * (T * (T + 4)) := by
+  obtain ⟨c, hc, hα⟩ := h.extensive_bulk
+  refine ⟨c, hc, ?_⟩
+  have hA' : (A : F) ≠ 0 := by
+    have : (0 : F) < A := by exact_mod_cast hA
+    exact this.ne'
+  rw [hα A hA]
+  field_simp
+
 end Ordered
 
 end QOU.Nuclear.SymmetryContentIdentities

@@ -33,3 +33,19 @@ The original ask also wanted a test of whether one term is off by one scaling fa
 
 ## Literature
 Liquid drop and symmetry term: Weizsaecker 1935, Bethe-Bacher 1936 (cited in the budget audit). Surface-volume symmetry split: Danielewicz-Lee (in the library as uploaded 2026-12-06). Nothing new fetched for this table.
+
+## Round 4 strategy file: execution record (2026-12-06, all Conditional, scope (a))
+
+Probes: `computations/probes/symmetry_strategy_d0/` (`d0_probe.py`, `p1_scale_free_probe.py`, `result.json`, `p1_result.json`) and `computations/probes/single_factor_term_test/`.
+
+**P0, a_kin 8.025 vs 11.673 MeV.** Measured with mpmath from production inputs (m_n model 939.0018 MeV): sphere radius r0 = R0_FM = 1.413817 fm (the charged-pion Compton wavelength) gives eps_F = 24.0672, a_kin = 8.0224 MeV; the FCC Wigner-Seitz radius r0 = c R0_FM, c = (3/(4 pi sqrt 2))^(1/3) (3/2) = 0.8290, gives eps_F = 35.0196, a_kin = 11.6732 MeV. So 8.025 vs 11.673 is the density choice (owner tap 2026-12-04, FCC network), not a bug. Their exact ratio is c^2 = 0.687248, which differs from 11/16 by 3.7e-4 (not 1.6e-5, which came from rounded inputs): the 11/16 finite-shell reading is not supported, the geometric reading is exact. Open consequence: the corpus Coulomb term uses R = lambda_pi A^(1/3) (the sphere radius) while the ladder uses the FCC radius, so the two sit on different densities. Not changed here; flagged for the owner.
+
+**P1, scale-free test** (120 one-sided odd-A chains, 400 seeded decoys g = (A/40)^p, p in U(-1/2,1/2)). Total factor input Y0: L_rob of the constant is 0.285, and every candidate lands at 0.279 to 0.313, decoy percentiles 11.8 to 70. Nothing passes the gate (strictly below constant and decoy percentile at most 5). F_harm is the best at 0.2786 (percentile 11.8) and fails. The chain-to-chain scatter (28 % MAD/median) is larger than any shape effect. Exchange input Y1 = Y0 - 4 a_kin: 17 of 120 chains go negative, which makes the ratio statistic unreliable; "extensive A" passes (percentile 0) but I do not trust that pass because of the negative entries and because it was not preregistered for them. Verdict: no candidate shows a missing A-factor; the symmetric-term scatter dominates.
+
+**Single factor per contact-budget term** (global f on one term, 2542 nuclei, decoy = term shuffled within equal A, 40 draws). Best binding-median f: edge 1.075, face 1.10, tet 1.375, hinge >1.5 (edge of grid), Coulomb 0.85, shell <0.5 (edge). Percentiles vs the shuffled decoy: face 100, tet 100, Coulomb 100, edge 55, shell 95, hinge 17.5; for the differential dB that feeds Q only tet (0.277 MeV gain) and Coulomb (0.230 MeV) reach percentile 100. Best-f for tet (1.375 to 1.475) and Coulomb (0.85) are the only two with Z/N structure carrying the gain; neither equals a q-number I checked, and f is a fit location, not a result. Medians stay at 3.8 to 4.0 MeV in dB, so no single factor closes the Q error.
+
+**D0-b secant.** On 120 one-sided chains the first-difference intercept b0 is positive in 110. Band medians of b0: 3.97, 7.33, 9.22, 12.80 MeV; log-log slope of b0 vs A is +0.43, not -0.39, so the intercept is not the A^-0.39 cusp alone (a linear c1 term contributes). Valley crossing Tz = b0/(2|c2|): 0.89, 3.70, 7.45, 13.35, a steeper rise than A^0.61.
+
+**D0-c even-A step-2** (missing c2*A by band, ee / oo): min Tz >= 1: 16-40 -57.6 / -53.5; 41-90 -54.6 / -78.3; 91-150 -82.4 / -70.0; 151-250 -89.5 / -66.6. Band means (-55.5, -66.5, -76.2, -78.1) are within about 10 % of the odd-A profile; the ee/oo split is a pairing effect of up to 30 %. Strict min Tz >= 2 leaves 1 to 2 points in 16-40.
+
+**Lean.** `ExtensivePairWeight` is a class with no instance in `SymmetryContentIdentities.lean`, with two conditional theorems (`weighted_twoRow_content`, `weighted_fourRow_isospin`); lean-direct exit 0, no sorry. The 1/A normalisation stays unproved as a Hecke-tower statement. Kostant L4 Lean not written.
