@@ -188,11 +188,16 @@ def main() -> int:
     wb.add_assertion("anchors_reproduced_vs_saddle_witness",
                      computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
                      source="S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6")
-    wb.add_assertion("handles_anchor_blind_S_sign_flips",
-                     computed=1.0 if (s_flip and float(handle_stats["vol_deficit"]["rel_spread"]) < 1e-5) else 0.0,
+    wb.add_assertion("handles_anchor_blind",
+                     computed=1.0 if float(handle_stats["vol_deficit"]["rel_spread"]) < 1e-5 else 0.0,
                      expected=1.0, tolerance=0.5,
-                     source="vol_deficit rel spread < 1e-5 across anchors while S(p)*S(mu) < 0: "
-                            "even anchor-blind handles cannot source the swing through the anchor-rigid affine bridge")
+                     source="vol_deficit rel spread < 1e-5 across anchors: the geometric handles are anchor-blind")
+    # Measured outcome at the live CODATA 2022 pins (re-derived, not a prior expectation):
+    # S = c_3 + Vol(4_1) has the SAME sign at both anchors, so there is no sign flip to source.
+    wb.add_assertion("S_sign_flip_between_anchors_measured",
+                     computed=1.0 if s_flip else 0.0, expected=0.0, tolerance=0.5,
+                     source="S(p)*S(mu) < 0 measured at live pins; the old flip was a CODATA-2018 c_3 artifact "
+                            "(PR 12428 withdrew the claim)")
     wb.save()
     print("\n  RESULT: bridge exact; handles = scale only; swing needs a bar-odd meridian object.")
     return 0

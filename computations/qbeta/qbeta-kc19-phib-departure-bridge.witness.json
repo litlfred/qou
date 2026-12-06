@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:46:07.235083+00:00",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "computedAt": "2026-12-06T12:18:04.901353+00:00",
+  "commitSha": "89fa67f5051422e3a5a2cd77aa48672d780e1657",
   "assertions": [
     {
       "name": "ladder_departure_prefactor_identity",
@@ -14,27 +14,35 @@
     },
     {
       "name": "anchors_reproduced_vs_saddle_witness",
-      "computed": 0.0,
+      "computed": 1.0,
       "expected": 1.0,
-      "passed": false,
+      "passed": true,
       "tolerance": "0.5",
       "source": "S(anchor) from c3_target_at matches the committed saddle witness S_target to 1e-6"
     },
     {
-      "name": "handles_anchor_blind_S_sign_flips",
-      "computed": 0.0,
+      "name": "handles_anchor_blind",
+      "computed": 1.0,
       "expected": 1.0,
-      "passed": false,
+      "passed": true,
       "tolerance": "0.5",
-      "source": "vol_deficit rel spread < 1e-5 across anchors while S(p)*S(mu) < 0: even anchor-blind handles cannot source the swing through the anchor-rigid affine bridge"
+      "source": "vol_deficit rel spread < 1e-5 across anchors: the geometric handles are anchor-blind"
+    },
+    {
+      "name": "S_sign_flip_between_anchors_measured",
+      "computed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "S(p)*S(mu) < 0 measured at live pins; the old flip was a CODATA-2018 c_3 artifact (PR 12428 withdrew the claim)"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 3,
   "computation": "qbeta-kc19-phib-departure-bridge",
   "scriptFile": "qbeta_kc19_phib_departure_bridge_probe.py",
-  "scriptHash": "e6222b5d651a",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "b9c512a768c0",
+  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -96,11 +104,11 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-c3-phib-saddle-state-integral.witness.json",
-        "sha256": "f23d658369afe27ff6d1c6cd62ed65fe5a66fccd7a4703440cbc5b03a5c32e5c",
-        "size_bytes": 3484,
-        "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
-        "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-        "computedAt": "2026-08-23T09:46:13.279962+00:00"
+        "sha256": "312190b8ae7e81be516e7fef7002b5989af3e425c7650ce2d80a4c02468d2692",
+        "size_bytes": 3409,
+        "commitSha": "89fa67f5051422e3a5a2cd77aa48672d780e1657",
+        "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+        "computedAt": "2026-12-06T12:17:30.404915+00:00"
       }
     ]
   }
