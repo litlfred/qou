@@ -1338,6 +1338,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ):
         _q_v = _q_sc * _vmult
         _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
+        _dnp_exp = _m(obs["delta_m_np_MeV"]["exp"])
+        _dnp_v = _m(obs["delta_m_np_MeV"]["pred"]) - _q_sc + _q_v
+        _dnp_rel = (_dnp_v - _dnp_exp) / _dnp_exp
         _mn_v_rel = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
         _mn_v_pull = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
         beta_bench_rows.append(
@@ -1345,7 +1348,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
             f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
             f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `TwoVertexOneSided` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
-            f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; never Derived, the scored $m_n$ row is unchanged; "
+            f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
             f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
         )
     beta_bench_rows.append(

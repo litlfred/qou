@@ -5,3 +5,5 @@ The weight ratio is $1+o = 2q^2/(q^2+1)$ and $(1+o)/(1-o) = q^2$ (`one_add_oddPa
 Lean: class `TwoVertexOneSided` in [`OneSidedVertexNormalisation.lean`](../lean/QOU/Nuclear/OneSidedVertexNormalisation.lean). Audit: [`docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md`](../../../docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md).
 
 The per-vertex form is the class `OneSidedVertexNormalised k`: the scored value carries the symmetric average $(W_L+W_R)/2 = (q+q^{-1})/2$ at each of $k$ weak vertices, and $Q \mapsto Q\,(\mathrm{avg}/W_R)^k$. Proved: $\mathrm{avg}/W_R = (1+o)^{-1}$ (`wAvg_div_wR`) and that $k=2$ gives `TwoVertexOneSided` (`two_vertex_of_perVertex`). Open: why $k = 2$, and why the one-sided weight replaces the average.
+
+General reading: every vertex carries the symmetric average of its handed weights in the scored value, and a vertex with $W_L = W_R$ has $\mathrm{avg}/W = 1$, so it contributes no factor. Only a handed vertex (the weak one) shows a factor $(\mathrm{avg}/W_R)$, which is why the rule is invisible elsewhere. This is a reading, not a derived rule.

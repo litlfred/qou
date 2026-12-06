@@ -147,7 +147,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                              "conditional on FermiSpacing (radius-law density and Fermi-gas level spacing, both Readings) "
                              "and on the production binding's own port cap and spectral measure; no fitted parameter"),
     # 2026-12-06 (user choice "Ladder plus edge share"): Pauli ladder on the triangle-count edge share, PR 12275, issue 12274.
-    "binding_pauli_ladder_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
+    "binding_pauli_ladder_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
                                         "class EdgeShareIsMarkovPowerOfCellsUncapped",
                                         "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); "
                                         "the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and "

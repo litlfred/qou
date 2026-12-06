@@ -1,83 +1,60 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.GroupWithZero.Basic
 
 /-!
-# One-sided weak-vertex normalisation of `Q_β` (conjecture)
+# One-sided weak-vertex normalisation of `Q_β` (conjecture, generic ring)
 
-Scope (a): a labelled comparison, never a derived row. The one-sided weak vertex has left and right
-weights `q⁻¹` and `q` against the symmetric average `[2]/2 = (q+q⁻¹)/2`. With `o = (q−q⁻¹)/(q+q⁻¹)`
-the right-handed weight over the average is `1+o = 2q²/(q²+1)`, and `(1+o)/(1−o) = q²`.
+Scope (a): a labelled comparison, never a derived row. Over any commutative ring, with `qi` the
+inverse of `q` (`q * qi = 1`), the left and right vertex weights are `qi` and `q` and their symmetric
+average is `(q + qi)/2`. Division is avoided: the average over the right weight is `(q+qi)/(2q)`.
 
 The class states the single open hypothesis: the scored `Q` carries the symmetric average at each of
-two weak vertices, and the one-sided right-handed weight replaces it at both, so
-`Q_total = Q_scored·(1+o)⁻²`. No instance is given. The theorems derive the closed forms.
+`k` weak vertices, the one-sided right-handed vertex carries `q`, so `Q_total·(2q)^k = Q_scored·(q+qi)^k`.
+`k = 2` is the comparison column of the m_n row. No instance is given. The theorems derive the closed
+forms with `o` the odd part, `o·(q+qi) = q − qi`.
 
 -- Ref: [leitner2026] docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md
 -/
 
 namespace QOU.Nuclear.OneSidedVertexNormalisation
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- Odd part of the one-sided vertex, `o = (q−q⁻¹)/(q+q⁻¹)`. -/
-noncomputable def oddPart (q : R) : R := (q - q⁻¹) / (q + q⁻¹)
+/-- **Conjecture (`k` one-sided vertices replace the symmetric average).** -/
+class OneSidedVertexNormalised (k : ℕ) (q qi qTotal qScored : R) : Prop where
+  scale : qTotal * (2 * q) ^ k = qScored * (q + qi) ^ k
 
-/-- **Conjecture (two one-sided vertices replace the symmetric average).** -/
-class TwoVertexOneSided (q qTotal qScored : R) : Prop where
-  scale : qTotal = qScored * ((1 + oddPart q) ^ 2)⁻¹
+/-- The two-vertex case used by the comparison column. -/
+abbrev TwoVertexOneSided (q qi qTotal qScored : R) : Prop :=
+  OneSidedVertexNormalised 2 q qi qTotal qScored
 
-theorem sum_ne_zero (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) : q + q⁻¹ ≠ 0 := by
-  intro h0
-  apply h
-  have : q * (q + q⁻¹) = 0 := by rw [h0]; ring
-  have e : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
-  rw [e] at this
-  exact this
+/-- `(1+o)(q+qi) = 2q`. -/
+theorem one_add_oddPart_mul (q qi o : R) (ho : o * (q + qi) = q - qi) :
+    (1 + o) * (q + qi) = 2 * q := by
+  linear_combination ho
 
-/-- `(1+o)(q²+1) = 2q²`. -/
-theorem one_add_oddPart_mul (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
-    (1 + oddPart q) * (q ^ 2 + 1) = 2 * q ^ 2 := by
-  have h2 := sum_ne_zero q hq h
-  unfold oddPart
-  field_simp
-  ring
+/-- `1+o = (1−o)·q²` given `q·qi = 1`, cancelling `q+qi`. -/
+theorem one_add_eq_sq_mul [NoZeroDivisors R] (q qi o : R) (hqi : q * qi = 1)
+    (ho : o * (q + qi) = q - qi) (hs : q + qi ≠ 0) :
+    1 + o = (1 - o) * q ^ 2 := by
+  have h : ((1 + o) - (1 - o) * q ^ 2) * (q + qi) = 0 := by
+    linear_combination (1 + q ^ 2) * ho - 2 * q * hqi
+  rcases mul_eq_zero.mp h with h | h
+  · exact sub_eq_zero.mp h
+  · exact absurd h hs
 
-/-- `1+o = (1−o)·q²`, i.e. `(1+o)/(1−o) = q²`. -/
-theorem one_add_eq_sq_mul (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
-    1 + oddPart q = (1 - oddPart q) * q ^ 2 := by
-  have h2 := sum_ne_zero q hq h
-  unfold oddPart
-  field_simp
-  ring
-
-/-! ### The per-vertex form: the scored value is the symmetric average of the two handed weights -/
-
-/-- Left and right vertex weights `W_L = q⁻¹`, `W_R = q` (units of `J`), and their symmetric average. -/
-noncomputable def wAvg (q : R) : R := (q⁻¹ + q) / 2
-
-/-- **Conjecture (per-vertex form).** The scored `Q` carries the symmetric average `(W_L+W_R)/2` at each of
-`k` weak vertices; the one-sided right-handed vertex carries `W_R`, and `Q` scales by `(avg/W_R)^k`.
-The open inputs are the vertex count `k` and that the replacement happens. -/
-class OneSidedVertexNormalised (k : ℕ) (q qTotal qScored : R) : Prop where
-  scale : qTotal = qScored * (wAvg q / q) ^ k
-
-/-- `avg/W_R = (1+o)⁻¹`. -/
-theorem wAvg_div_wR (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
-    wAvg q / q = (1 + oddPart q)⁻¹ := by
-  have h2 := sum_ne_zero q hq h
-  have e : 1 + oddPart q = 2 * q / (q + q⁻¹) := by
-    unfold oddPart; field_simp; ring
-  rw [e, inv_div]
-  unfold wAvg
-  field_simp
-  ring
-
-/-- The per-vertex class at `k = 2` is the two-vertex class. -/
-theorem two_vertex_of_perVertex (q qTotal qScored : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0)
-    [OneSidedVertexNormalised 2 q qTotal qScored] : TwoVertexOneSided q qTotal qScored := by
-  refine ⟨?_⟩
-  rw [OneSidedVertexNormalised.scale (k := 2) (q := q) (qTotal := qTotal) (qScored := qScored),
-    wAvg_div_wR q hq h, inv_pow]
+/-- The class at `k` is `Q_total·(1+o)^k = Q_scored` once `q+qi` is cancelled. -/
+theorem total_mul_one_add_pow [NoZeroDivisors R] (k : ℕ) (q qi o qTotal qScored : R)
+    (ho : o * (q + qi) = q - qi) (hs : q + qi ≠ 0)
+    [OneSidedVertexNormalised k q qi qTotal qScored] :
+    qTotal * (1 + o) ^ k = qScored := by
+  have h1 := OneSidedVertexNormalised.scale (k := k) (q := q) (qi := qi) (qTotal := qTotal) (qScored := qScored)
+  have h2 : (1 + o) * (q + qi) = 2 * q := one_add_oddPart_mul q qi o ho
+  rw [← h2, mul_pow] at h1
+  have hk : (q + qi) ^ k ≠ 0 := pow_ne_zero k hs
+  apply mul_right_cancel₀ hk
+  linear_combination h1
 
 end QOU.Nuclear.OneSidedVertexNormalisation
