@@ -1,4 +1,5 @@
 """Stage 2: class x term error budget from rows_cache.json (see PREREGISTRATION.md). Diagnostic; mpmath."""
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, sys, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -139,7 +140,7 @@ for lab, key in (("model", "B"), ("AME", "Bame")):
     proj[lab] = [S(c, 4) for c in cc5]
 W["liquid_drop_projection_A_ge_16__volume_surface_asym_coulomb_pairing"] = proj
 W["alpha_rows"] = [{"A": o["A"], "B_pred": S(o["B"], 7), "B_AME": S(o["Bame"], 7), "err_MeV": S(o["B"] - o["Bame"], 5)} for o in rows if CLASSES["alpha multiple (N=Z, A=4k, 8..40)"](o) or (o["A"] == 4 and o["Z"] == 2)]
-json.dump(W, open(os.path.join(HERE, "binding-error-budget.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(W, "proton"), open(os.path.join(HERE, "binding-error-budget.witness.json"), "w"), indent=1)
 print("global edge share s*", W["edge_share_best_global"], "fitted aC", W["fitted_aC_MeV"], "strong fit", W["fitted_strong_vol_surf_asym"])
 print("resid coeffs", W["resid_fit_coeffs_NOT_MODEL_TERMS"])
 for cname, c in W["classes"].items():

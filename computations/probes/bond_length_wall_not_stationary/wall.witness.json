@@ -22,5 +22,7 @@
   "L3_V_and_Vprime_vanish_at_contact": true,
   "L4_within_5pct_proton": true,
   "L5_ge_10pct": false
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

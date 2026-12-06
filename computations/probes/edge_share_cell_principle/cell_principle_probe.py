@@ -86,5 +86,6 @@ ce = [(100 * ((zD ** (F(r["n_t"]) / F(r["n_e"]))) * F(r["edge_unc"]) + F(r["face
 ec = [abs(x) for x, c in ce if c]; en = [abs(x) for x, c in ce if not c]
 out["N3_mean_abs_err_chordal_A<=60"] = mp.nstr(mp.fsum(ec) / max(1, len(ec)), 5) + f" (n={len(ec)})"
 out["N3_mean_abs_err_nonchordal_A<=60"] = mp.nstr(mp.fsum(en) / max(1, len(en)), 5) + f" (n={len(en)})"
-json.dump(out, open(os.path.join(H, "cell-principle.witness.json"), "w"), indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cell-principle.witness.json"), "w"), indent=1)
 for k in ("identity_sum_t_e_eq_3n_t", "max_A_minus_N3_share", "chordal_by_A", "N3_mean_abs_err_chordal_A<=60", "N3_mean_abs_err_nonchordal_A<=60", "bulk_analytic"): print(k, out[k])

@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped
 import sys, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -17,4 +18,4 @@ for m in range(1, 7):
     out.append({"m": m, "forward": mp.nstr(f, 12), "reversed": mp.nstr(r, 12), "fwd_ok": bool(f >= 0), "rev_ok": bool(r >= 0)})
 pat_diff = any(o["fwd_ok"] != o["rev_ok"] for o in out)
 res = {"rows": out, "pattern_differs": pat_diff, "supports_forward_forced": any(o["fwd_ok"] and not o["rev_ok"] for o in out)}
-print(json.dumps(res, indent=1)); (H / "forward-only-reading3.witness.json").write_text(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1)); (H / "forward-only-reading3.witness.json").write_text(json.dumps(q0_stamped(res, "proton"), indent=1))

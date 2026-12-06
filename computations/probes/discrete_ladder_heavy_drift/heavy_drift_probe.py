@@ -182,4 +182,5 @@ for lo, hi in ((2, 20), (21, 40), (41, 60), (61, 100), (101, 150), (151, 270)):
     need[("%d-%d" % (lo, hi))] = {"lambda_weighted_L1": mp.nstr(best[0], 4), "weighted_pct_at_best": mp.nstr(100 * best[1], 4), "weighted_pct_at_lam1": mp.nstr(100 * mp.fsum(abs(Ebase[i] - SH["LE"][i] - Bame[i]) for i in ix) / den, 4), "n": len(ix)}
     print("need", lo, hi, need["%d-%d" % (lo, hi)], flush=True)
 out["needed_scale_diagnostic"] = need
-json.dump(out, open(os.path.join(H, "heavy-drift.witness.json"), "w"), indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "heavy-drift.witness.json"), "w"), indent=1)

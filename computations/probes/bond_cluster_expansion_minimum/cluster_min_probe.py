@@ -2,6 +2,7 @@
 """Minimum of the strand-cluster-expansion bond V_N(y)=-sum_{k=2}^N (-1)^k w_k y^k, y=exp(-r/lam). See PREREGISTRATION.md (pushed first).
 mpmath only; no datum read. Units eps=1, lam=1."""
 from __future__ import annotations
+from qou_substrate.witness import q0_stamped  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json
 from pathlib import Path
@@ -49,7 +50,7 @@ def main():
     p4 = all(len(res["C(k,2)"][N]) == 0 for N in (4, 6, 8, 10))
     chk = {"P1": bool(p1), "P2": bool(p2), "P3": bool(p3), "P4": bool(p4)}
     print(chk, "ln(9/2)=", mp.nstr(r3, 10))
-    (_HERE / "cluster-min.witness.json").write_text(json.dumps({"id": "bond-cluster-expansion-minimum", "minima_r_over_lam": res, "ln_9_over_2": mp.nstr(r3, 20), "checks": chk, "note": "units eps=lam=1, mpmath 40 dps, no datum read"}, indent=1) + "\n")
+    (_HERE / "cluster-min.witness.json").write_text(json.dumps(q0_stamped({"id": "bond-cluster-expansion-minimum", "minima_r_over_lam": res, "ln_9_over_2": mp.nstr(r3, 20), "checks": chk, "note": "units eps=lam=1, mpmath 40 dps, no datum read"}, "independent", "pure polynomial minima in units eps=lam=1; never reads q0"), indent=1) + "\n")
 
 
 main()
