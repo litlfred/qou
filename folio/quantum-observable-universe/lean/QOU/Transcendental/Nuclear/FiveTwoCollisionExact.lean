@@ -1,5 +1,4 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
-import QOU.Core.FiveTwoCollisionAlgebra
 
 /-!
 # The 5₂ saddle-pair collision, in exact form (bean qou-sdx2, milestone qou-sdx0)
@@ -36,18 +35,44 @@ noncomputable def collT : ℝ := (1 + collRadical) / 2
 /-- **`cos φ₀`, exactly**: `(3 − (5 + 4√2)·√(8√2 − 11)) / 4`. -/
 noncomputable def collCos : ℝ := 3 / 4 - (5 + 4 * Real.sqrt 2) * collRadical / 4
 
-/-- **`φ₀ = arccos c*`**: the unique collision on the open arc, in closed form. Any zero of `pairDisc`
-has `cos φ = c*` (the location, from the exact algebra of `QOU.Core.FiveTwoCollisionAlgebra`), hence
-`φ = arccos c*`. -/
-theorem collision_eq_arccos {φ : ℝ} (hφ : φ ∈ Set.Ioo 0 π) (hz : pairDisc φ = 0) :
-    φ = Real.arccos collCos := by
-  have hs : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hs0 : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
-  have h11 : (11 : ℝ) ≤ 8 * Real.sqrt 2 := eleven_le_eight_sqrt_two_of hs0 hs
-  have hr : collRadical ^ 2 = 8 * Real.sqrt 2 - 11 := Real.sq_sqrt (by linarith)
-  have hr0 : 0 ≤ collRadical := Real.sqrt_nonneg _
-  have hT : collT = collTG collRadical := rfl
-  have hC : collCos = collCosG (Real.sqrt 2) collRadical := rfl
+theorem sqrt_two_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+
+theorem eleven_le_eight_sqrt_two : (11 : ℝ) ≤ 8 * Real.sqrt 2 := by
+  have h := Real.sqrt_nonneg 2
+  nlinarith [sqrt_two_sq]
+
+theorem collRadical_sq : collRadical ^ 2 = 8 * Real.sqrt 2 - 11 :=
+  Real.sq_sqrt (by linarith [eleven_le_eight_sqrt_two])
+
+theorem collRadical_nonneg : 0 ≤ collRadical := Real.sqrt_nonneg _
+
+theorem half_le_collT : (1 / 2 : ℝ) ≤ collT := by
+  unfold collT; linarith [collRadical_nonneg]
+
+/-- `t*` is a root of the collision quartic. -/
+theorem collQuartic_collT : collQuartic collT = 0 := by
+  unfold collQuartic collT
+  linear_combination 4 * sqrt_two_sq
+    + (collRadical ^ 2 / 16 + Real.sqrt 2 / 2 + 11 / 16) * collRadical_sq
+
+/-- `t*(t* − 1) = 2√2 − 3`. -/
+theorem collT_w : collT ^ 2 - collT = 2 * Real.sqrt 2 - 3 := by
+  unfold collT; linear_combination (1 / 4 : ℝ) * collRadical_sq
+
+/-- The cubic, solved for `c` at `t*`: `2c*·t*(t* − 1) = t*³ + t* − 1`. -/
+theorem collCos_relation :
+    2 * collCos * collT * (collT - 1) = collT ^ 3 + collT - 1 := by
+  unfold collCos collT
+  linear_combination (-4 * collRadical) * sqrt_two_sq
+    + (-(collRadical * Real.sqrt 2) / 2 - 3 * collRadical / 4) * collRadical_sq
+
+theorem collT_w_ne_zero : 2 * Real.sqrt 2 - 3 ≠ 0 := by
+  have h := Real.sqrt_nonneg 2
+  nlinarith [sqrt_two_sq]
+
+/-- **The collision, located exactly.** Any zero of `pairDisc` has `cos φ = c*`. -/
+theorem cos_eq_collCos_of_pairDisc_eq_zero {φ : ℝ}
+    (hz : pairDisc φ = 0) : Real.cos φ = collCos := by
   have hq : collQuartic (realRootPath φ) = 0 := by
     have := pairDisc_mul_eq_collQuartic φ
     rw [hz] at this
@@ -59,24 +84,24 @@ theorem collision_eq_arccos {φ : ℝ} (hφ : φ ∈ Set.Ioo 0 π) (hz : pairDis
             + 2 * Real.cos φ + 1) := rfl
       rw [← this, hz])
   have hh : (1 / 2 : ℝ) ≤ realRootPath φ := by nlinarith [hW, realRootPath_pos φ]
-  have hq0 : collQuartic collT = 0 := by
-    have := collQuarticG_collTG hs hr
-    unfold collQuartic collQuarticG at *; rw [hT]; exact this
   have ht : realRootPath φ = collT :=
-    strictMonoOn_collQuartic.injOn hh (by rw [hT]; exact half_le_collTG hr0) (by rw [hq, hq0])
+    strictMonoOn_collQuartic.injOn hh half_le_collT (by rw [hq, collQuartic_collT])
   have hc := unitCubic_realRootPath φ
   unfold unitCubic at hc
   rw [ht] at hc
-  have hrel : 2 * collCos * collT * (collT - 1) = collT ^ 3 + collT - 1 := by
-    rw [hT, hC]; exact collCosG_relation hs hr
-  have hw : collT ^ 2 - collT = 2 * Real.sqrt 2 - 3 := by rw [hT]; exact collTG_w hr
+  have hrel := collCos_relation
+  have hw := collT_w
   have key : (Real.cos φ - collCos) * (2 * (2 * Real.sqrt 2 - 3)) = 0 := by
     rw [← hw]; linear_combination (-1 : ℝ) * hc - hrel
-  have hcos : Real.cos φ = collCos := by
-    rcases mul_eq_zero.mp key with h | h
-    · linarith
-    · exact absurd (by linarith : 2 * Real.sqrt 2 - 3 = 0) (two_s_sub_three_ne_zero hs0 hs)
-  rw [← hcos, Real.arccos_cos hφ.1.le hφ.2.le]
+  rcases mul_eq_zero.mp key with h | h
+  · linarith
+  · exact absurd (by linarith : 2 * Real.sqrt 2 - 3 = 0) collT_w_ne_zero
+
+/-- **`φ₀ = arccos c*`**: the unique collision on the open arc, in closed form. -/
+theorem collision_eq_arccos {φ : ℝ} (hφ : φ ∈ Set.Ioo 0 π) (hz : pairDisc φ = 0) :
+    φ = Real.arccos collCos := by
+  rw [← cos_eq_collCos_of_pairDisc_eq_zero hz,
+    Real.arccos_cos hφ.1.le hφ.2.le]
 
 /-- The collision exists and sits at `arccos c*`. -/
 theorem pairDisc_arccos_collCos : pairDisc (Real.arccos collCos) = 0 := by

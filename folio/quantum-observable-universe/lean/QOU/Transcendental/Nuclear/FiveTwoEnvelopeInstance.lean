@@ -1112,7 +1112,7 @@ theorem pairDisc_eq_zero_unique {φ₁ φ₂ : ℝ} (h1 : φ₁ ∈ Set.Icc 0 π
 **only** zero of `pairDisc` on the open arc. That is a statement about a quartic
 in `cos φ`, carried here as a hypothesis and discharged by `pairDisc_eq_zero_unique`.
 The root is exact: `cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4`
-(inside `FiveTwoCollisionExact.collision_eq_arccos`). -/
+(`FiveTwoCollisionExact.cos_eq_collCos_of_pairDisc_eq_zero`). -/
 theorem envelopeS_total_concrete_of_unique_collision {c : ℝ} (hc0 : 0 < c) (hcπ : c < π)
     (hcoll : ∀ φ ∈ Set.Ioo (0 : ℝ) π, φ ≠ c → pairDisc φ ≠ 0) :
     envelopeS Yreal (fun u => (Ypair u).1) (fun u => (Ypair u).2) π
