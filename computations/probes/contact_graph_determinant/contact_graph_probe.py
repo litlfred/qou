@@ -3,6 +3,8 @@ import os, sys, json, random
 H = os.path.dirname(os.path.abspath(__file__)); TL = os.path.join(H, "..", "edge_share_triangle_count")
 sys.path.insert(0, TL)
 from tl_core import *   # brings mp, zD, ev, run, letter, tau, ident (tl_core sets precision)
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)  # same N tl_core/common set at import; explicit and above the constants
 from mpmath import matrix, det
 MY = H
 lz = mp.log(zD)
