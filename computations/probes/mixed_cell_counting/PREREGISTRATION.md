@@ -25,3 +25,15 @@ Curvature in T_z then only comes from the perimeter of the proton set: e_pp = 2Z
 
 ## Reporting
 Failures first; counts unweighted and cap-weighted both; say which placement (production radial sublattice vs random draw, fixed seed, mean over 20 draws).
+
+## Addendum, written after run 1 (reported honestly) and before run 2
+Run 1 (T_z >= 0 only, Z from 0.3A to A/2; witness `mixed-cell-counting.witness.json`) FAILED P1 (identity n_mix_tet = 2 e_pp held 0/145: boundary edges lie in 1 tet, 38 of 87 at A = 121;
+at Z = |p_pref| every one of the 136 tets IS mixed, so the exact statement is "mixed iff the even-layer edge is all-proton", not 2 e_pp) and P4 (random placement is NOT 5x more curved: -2.7 vs -4.4 at A = 201).
+Run 1 also did not use the real chains' Z ranges, so it cannot be compared with the PR 12345 band medians. New hypothesis H2, to be tested in run 2:
+the mixed-tet and mixed-face counts are a PEAK at N = Z (Z = |p_pref|, all tets mixed) and one-sided linear away from it, so a quadratic fit sees curvature only on chains that
+STRADDLE N = Z (light, T_z changes sign) and almost none on one-sided heavy chains (T_z > 0 throughout, since A >= 91 AME chains never reach N = Z): the model's curvature is the cusp, not a volume term.
+Run 2 uses the Z set of every AME odd-A chain (from `binding_error_budget/rows_cache.json`), odd A sampled A = 17, 25, ..., 249, the production radial complex.
+* Q1 Cap-weighted tet energy c2*A from the recomputed counts reproduces the PR 12345 per-band medians (-18.3, -9.05, -2.23, -1.10) within 15 % (a validation of the counting code, not a result).
+* Q2 One-sided chains (min T_z >= 1) have |c2*A| of mixed-tet count at least 3x smaller than straddling chains of comparable A; the count c2*A falls with A because the share of straddling chains falls, not because of surface/volume.
+* Q3 Within a straddling chain the count kink at Z = |p_pref| accounts for more than 70 % of the quadratic coefficient: replacing the quadratic by [1, T_z, |T_z|] fit leaves c2 under 30 % of the quadratic value.
+Failure of Q2 or Q3 would send the explanation back to perimeter/surface (run 1 H).
