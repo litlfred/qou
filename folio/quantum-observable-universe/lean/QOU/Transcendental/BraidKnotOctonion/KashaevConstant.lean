@@ -37,28 +37,19 @@ open Real Filter Topology
 
 /-! ## The saddle angle -/
 
-theorem saddleAngle_sub_le {N : ℕ} (hN : 0 < N) :
-    |saddleAngle N - 5 * π / 6| ≤ π / N := by
-  have hNR : (0 : ℝ) < N := by exact_mod_cast hN
-  have h := QOU.Core.saddleFloor_mul_abs_le (R := ℝ) N Real.pi_pos.le
-  have e : saddleAngle N - 5 * π / 6
-      = (6 * ((5 * N / 6 : ℕ) : ℝ) - 5 * N) * π / (6 * N) := by
-    unfold saddleAngle; field_simp
-  rw [e, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 6 * N), abs_mul,
-    abs_of_pos Real.pi_pos] at *
-  rw [div_le_div_iff₀ (by positivity) hNR]
-  nlinarith [Real.pi_pos]
-
-theorem tendsto_argmax_atTop : Tendsto (fun N : ℕ => 5 * N / 6) atTop atTop :=
-  (Nat.tendsto_div_const_atTop (by norm_num)).comp
-    (tendsto_id.const_mul_atTop' (by norm_num : 0 < 5))
-
 theorem tendsto_saddleAngle : Tendsto saddleAngle atTop (𝓝 (5 * π / 6)) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero' (Eventually.of_forall fun N => norm_nonneg _) ?_
     ((tendsto_const_div_atTop_nhds_zero_nat π))
   filter_upwards [eventually_gt_atTop 0] with N hN
-  exact saddleAngle_sub_le hN
+  have hθ_ : |saddleAngle N - 5 * π / 6| ≤ π / N := by
+    have hNR_ : (0 : ℝ) < N := by exact_mod_cast hN
+    have h_ := QOU.Core.saddleAngle_abs_le_inv (R := ℝ) N (θ := saddleAngle N)
+      (iN := (N : ℝ)⁻¹) (s := 1 / 6) Real.pi_pos.le
+      (by unfold saddleAngle; rw [div_eq_mul_inv]) (inv_mul_cancel₀ hNR_.ne')
+      (by positivity) (by norm_num) (by norm_num)
+    rwa [show 5 * π * (1 / 6) = 5 * π / 6 by ring, show π * (N : ℝ)⁻¹ = π / N by ring] at h_
+  exact hθ_
 
 /-- `N·a_N → π√3`, `a_N` the Gaussian coefficient at the saddle. -/
 theorem tendsto_N_mul_gaussCoeff :
@@ -81,7 +72,14 @@ theorem tendsto_N_mul_gaussCoeff :
 theorem gaussCoeff_pos {N : ℕ} (hN : 6 ≤ N) : 0 < kashaevGaussCoeff N (5 * N / 6) := by
   have hpi := Real.pi_pos
   have hNR : (6 : ℝ) ≤ N := by exact_mod_cast hN
-  have h := abs_le.mp ((saddleAngle_sub_le (N := N) (by omega)))
+  have hθ_ : |saddleAngle N - 5 * π / 6| ≤ π / N := by
+    have hNR_ : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h_ := QOU.Core.saddleAngle_abs_le_inv (R := ℝ) N (θ := saddleAngle N)
+      (iN := (N : ℝ)⁻¹) (s := 1 / 6) Real.pi_pos.le
+      (by unfold saddleAngle; rw [div_eq_mul_inv]) (inv_mul_cancel₀ hNR_.ne')
+      (by positivity) (by norm_num) (by norm_num)
+    rwa [show 5 * π * (1 / 6) = 5 * π / 6 by ring, show π * (N : ℝ)⁻¹ = π / N by ring] at h_
+  have h := abs_le.mp hθ_
   have hπN : π / N ≤ π / 6 := div_le_div_of_nonneg_left hpi.le (by norm_num) hNR
   apply kashaevGaussCoeff_pos (by omega)
   · have := h.1; unfold saddleAngle at this; linarith
@@ -120,7 +118,14 @@ theorem abs_gaussTilt_le {N : ℕ} (hN : 12 ≤ N) :
   have hpi := Real.pi_pos
   have hNR : (12 : ℝ) ≤ N := by exact_mod_cast hN
   have hN0 : (0 : ℝ) < N := by linarith
-  have hθ := (saddleAngle_sub_le (N := N) (by omega))
+  have hθ_ : |saddleAngle N - 5 * π / 6| ≤ π / N := by
+    have hNR_ : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h_ := QOU.Core.saddleAngle_abs_le_inv (R := ℝ) N (θ := saddleAngle N)
+      (iN := (N : ℝ)⁻¹) (s := 1 / 6) Real.pi_pos.le
+      (by unfold saddleAngle; rw [div_eq_mul_inv]) (inv_mul_cancel₀ hNR_.ne')
+      (by positivity) (by norm_num) (by norm_num)
+    rwa [show 5 * π * (1 / 6) = 5 * π / 6 by ring, show π * (N : ℝ)⁻¹ = π / N by ring] at h_
+  have hθ := hθ_
   have hs : |Real.sin (saddleAngle N) - 1 / 2| ≤ π / N := by
     rw [← sin_five_pi_div_six]
     exact (abs_sin_sub_sin_le' _ _).trans hθ
@@ -217,7 +222,8 @@ theorem tendsto_cos_saddleAngle :
 theorem tendsto_bandPeakErr : Tendsto bandPeakErr atTop (𝓝 0) := by
   have hpi := Real.pi_pos
   have hk : Tendsto (fun N : ℕ => 1 / (144 * ((5 * N / 6 : ℕ) : ℝ) ^ 2)) atTop (𝓝 0) := by
-    have h := ((tendsto_const_div_pow (1 : ℝ) 2 (by norm_num)).comp tendsto_argmax_atTop).const_mul (1 / 144)
+    have h := ((tendsto_const_div_pow (1 : ℝ) 2 (by norm_num)).comp ((Nat.tendsto_div_const_atTop (n := 6) (by norm_num)).comp
+          (tendsto_id.const_mul_atTop' (by norm_num : 0 < 5)))).const_mul (1 / 144)
     rw [mul_zero] at h
     exact h.congr fun N => by simp [Function.comp]; ring
   have hN1 := tendsto_const_div_atTop_nhds_zero_nat (1 : ℝ)
@@ -510,7 +516,14 @@ theorem eventually_abs_kashaev_sub_model :
   filter_upwards [eventually_twelve_winW, eventually_ge_atTop 100] with N hW hN
   have hpi := Real.pi_pos
   have hNR : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
-  have hθ := abs_le.mp ((saddleAngle_sub_le (N := N) (by omega)))
+  have hθ_ : |saddleAngle N - 5 * π / 6| ≤ π / N := by
+    have hNR_ : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
+    have h_ := QOU.Core.saddleAngle_abs_le_inv (R := ℝ) N (θ := saddleAngle N)
+      (iN := (N : ℝ)⁻¹) (s := 1 / 6) Real.pi_pos.le
+      (by unfold saddleAngle; rw [div_eq_mul_inv]) (inv_mul_cancel₀ hNR_.ne')
+      (by positivity) (by norm_num) (by norm_num)
+    rwa [show 5 * π * (1 / 6) = 5 * π / 6 by ring, show π * (N : ℝ)⁻¹ = π / N by ring] at h_
+  have hθ := abs_le.mp hθ_
   have hπN : π / N ≤ π / 100 :=
     div_le_div_of_nonneg_left hpi.le (by norm_num) (by exact_mod_cast hN)
   obtain ⟨_, hθhi⟩ := argmax_angle_mem (N := N) (by omega)
