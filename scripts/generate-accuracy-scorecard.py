@@ -415,6 +415,160 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 """
 
 
+_OBS_SOURCES = {
+    "m_e_MeV": ("CODATA 2022", "input"),
+    "m_mu_MeV": ("CODATA 2022", ""),
+    "m_p_MeV": ("CODATA 2022", "input"),
+    "m_n_MeV": ("CODATA 2022", ""),
+    "delta_m_np_MeV": ("CODATA 2022 ($m_n - m_p$)", ""),
+    "m_pi_pm_MeV": ("PDG 2024", "input"),
+    "mk_over_mpi": ("PDG 2024", ""),
+    "m_k_pm_MeV": ("PDG 2024", ""),
+    "alpha_em_inv_form_b": ("CODATA 2022", ""),
+    "alpha_em_inv_form_c_bloch_b3": ("CODATA 2022", ""),
+    "rydberg_form_b_eV": ("CODATA 2022", ""),
+    "rydberg_form_c_eV": ("CODATA 2022", ""),
+    "v_ew_GeV": ("PDG 2024 ($G_F$)", ""),
+    "q_beta_base_MeV": ("AME2020", ""),
+    "qbeta_3H_MeV": ("AME2020", ""),
+    "qbeta_14C_MeV": ("AME2020", ""),
+    "qbeta_60Co_MeV": ("AME2020", ""),
+    "qbeta_90Sr_MeV": ("AME2020", ""),
+    "qbeta_137Cs_MeV": ("AME2020", ""),
+    "qbeta_210Bi_MeV": ("AME2020", ""),
+    "theta_ch4_deg": ("as recorded in the witness", ""),
+    "theta_nh3_deg": ("as recorded in the witness", ""),
+    "theta_h2o_deg": ("as recorded in the witness", ""),
+    "theta_c2h4_deg": ("as recorded in the witness", ""),
+    "theta_co2_deg": ("as recorded in the witness", ""),
+    "theta_h2s_deg": ("as recorded in the witness", ""),
+    "L_h2o_kJmol": ("as recorded in the witness", ""),
+}
+_OBS_LABELS = {
+    "m_e_MeV": "Electron mass $m_e$", "m_mu_MeV": "Muon mass $m_\\mu$", "m_p_MeV": "Proton mass $m_p$",
+    "m_n_MeV": "Neutron mass $m_n$ (scored)", "delta_m_np_MeV": "$\\Delta m_{np}$ (scored)",
+    "m_pi_pm_MeV": "Charged-pion mass $m_{\\pi^\\pm}$", "mk_over_mpi": "$m_K/m_\\pi$", "m_k_pm_MeV": "Charged-kaon mass $m_{K^\\pm}$",
+    "alpha_em_inv_form_b": "$\\alpha_{\\mathrm{EM}}^{-1}$ Form B", "alpha_em_inv_form_c_bloch_b3": "$\\alpha_{\\mathrm{EM}}^{-1}$ Form C",
+    "rydberg_form_b_eV": "$R_\\infty h c$ Form B", "rydberg_form_c_eV": "$R_\\infty h c$ Form C", "v_ew_GeV": "Electroweak scale $v_{\\mathrm{weak}}$",
+    "q_beta_base_MeV": "Free-neutron $Q_{\\beta^-}$ (scored)", "qbeta_3H_MeV": "${}^3\\mathrm{H}$ $Q_{\\beta^-}$",
+    "qbeta_14C_MeV": "${}^{14}\\mathrm{C}$ $Q_{\\beta^-}$", "qbeta_60Co_MeV": "${}^{60}\\mathrm{Co}$ $Q_{\\beta^-}$",
+    "qbeta_90Sr_MeV": "${}^{90}\\mathrm{Sr}$ $Q_{\\beta^-}$", "qbeta_137Cs_MeV": "${}^{137}\\mathrm{Cs}$ $Q_{\\beta^-}$",
+    "qbeta_210Bi_MeV": "${}^{210}\\mathrm{Bi}$ $Q_{\\beta^-}$",
+    "theta_ch4_deg": "$\\theta(\\mathrm{CH_4})$", "theta_nh3_deg": "$\\theta(\\mathrm{NH_3})$", "theta_h2o_deg": "$\\theta(\\mathrm{H_2O})$",
+    "theta_c2h4_deg": "$\\theta(\\mathrm{C_2H_4})$", "theta_co2_deg": "$\\theta(\\mathrm{CO_2})$", "theta_h2s_deg": "$\\theta(\\mathrm{H_2S})$",
+    "L_h2o_kJmol": "Water latent heat $L_{\\mathrm{vap}}$",
+}
+
+
+def _shifted_consumer_rows(root: Path) -> tuple[list[str], list[str]]:
+    """Parse the committed outputs of the shifted-neutron-mass probe (comparison only)."""
+    txt = (root / "computations/probes/shifted_nucleon_mass/mass_beta_columns.out.txt").read_text()
+    mass_rows: list[str] = []
+    seen: dict[str, dict[str, tuple[str, str]]] = {}
+    for m in re.finditer(r"mass (\S+)\s+(scored|shifted)\s+n=(\d+) mean\|err\|=([\d.]+)% median=([\d.]+)%", txt):
+        seen.setdefault(m.group(1), {})[m.group(2)] = (m.group(4), m.group(5))
+    names = {"m_symbolic_MeV": "Rest mass, production ($m_{\\mathrm{symbolic}}$), 2542 nuclei",
+             "m_ruled_MeV": "Rest mass, ruled law without EM, 2542 nuclei"}
+    for k, v in seen.items():
+        if "scored" in v and "shifted" in v:
+            mass_rows.append(f"| {names.get(k, k)} | `{v['scored'][0]}%` / `{v['scored'][1]}%` | `{v['shifted'][0]}%` / `{v['shifted'][1]}%` |")
+    beta_rows: list[str] = []
+    bn = {"m_symbolic_MeV": "Composite $\\beta^-$ $Q$ (1009 AME2020), production $m_{\\mathrm{symbolic}}$",
+          "m_ruled_MeV": "Composite $\\beta^-$ $Q$, ruled law (Table 3.4b)",
+          "m_ruled_em_twist_MeV": "Composite $\\beta^-$ $Q$, ruled law with EM and twist"}
+    for m in re.finditer(r"^(m_\w+_MeV)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)", txt, re.M):
+        if m.group(1) in bn:
+            beta_rows.append(f"| {bn[m.group(1)]} | `{m.group(2)}%` / `{m.group(4)}%` | `{m.group(3)}%` / `{m.group(5)}%` |")
+    return mass_rows, beta_rows
+
+
+def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[str, Any]], ef: dict[str, Any],
+                                q_sc: mpf, o: mpf, gl_rel: str, es_rows: dict[str, Any]) -> str:
+    """Section 1c: two prediction columns (Derived, Conditional) beside the observational target error."""
+    rid_of = {"m_e_MeV": "m_e", "m_mu_MeV": "m_mu", "m_p_MeV": "m_p", "m_n_MeV": "m_n", "delta_m_np_MeV": "delta_m_np",
+              "m_pi_pm_MeV": "m_pi", "mk_over_mpi": "mk_over_mpi", "m_k_pm_MeV": "m_k",
+              "alpha_em_inv_form_b": "alpha_form_b", "alpha_em_inv_form_c_bloch_b3": "alpha_form_c",
+              "rydberg_form_b_eV": "rydberg_form_b", "rydberg_form_c_eV": "rydberg_form_c", "v_ew_GeV": "v_weak",
+              "q_beta_base_MeV": "q_beta_free_neutron"}
+    def relfloor(x: dict[str, Any]) -> mpf:
+        return _m(x["sigma_exp"]) / abs(_m(x["exp"]))
+    f = (1 + o) ** -2
+    q_v = q_sc * f
+    neutron_best = {"m_n_MeV": _m(obs["m_n_MeV"]["pred"]) - q_sc + q_v, "q_beta_base_MeV": q_v,
+                    "delta_m_np_MeV": _m(obs["delta_m_np_MeV"]["pred"]) - q_sc + q_v}
+    link = f"#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks)"
+    rows: list[str] = []
+    for key, (src, tag) in _OBS_SOURCES.items():
+        x = obs[key]
+        fl = relfloor(x)
+        rid = rid_of.get(key)
+        er = es_rows.get(rid, {}) if rid else {}
+        st = er.get("status", "Unclassified")
+        if st == "Derived":
+            lk = f" [theorem]({er['basis']})" if er.get("basis") else " (no theorem link recorded)"
+        elif st == "Conditional":
+            cj = [f"[`{c['label']}`]({c['md']})" for c in er.get("conjectures", [])]
+            lk = " on " + ", ".join(cj) if cj else " (no paper conjecture link recorded)"
+        else:
+            lk = ""
+        if x.get("is_calibration_pin"):
+            cell_d, cell_c = "input", "input"
+        else:
+            e = abs(_m(x["rel_ppb"])) / TEN_9
+            val = f"`{_fmt_rel_human(e, signed=False)}`"
+            cell_d, cell_c = "—", "—"
+            if st == "Derived":
+                cell_d = val + lk
+            elif st == "Conditional":
+                cell_c = val + lk
+            else:
+                cell_c = f"{val} ({st}){lk}"
+            if key in neutron_best:
+                ev = es_rows.get("m_n_one_sided_vertex", {})
+                cjv = [f"[`{c['label']}`]({c['md']})" for c in ev.get("conjectures", [])]
+                lkv = " on " + ", ".join(cjv) if cjv else " (no paper conjecture link recorded)"
+                eb = abs(neutron_best[key] - _m(x["exp"])) / abs(_m(x["exp"]))
+                cell_c = f"**`{_fmt_rel_human(eb, signed=False)}`** one-sided vertex $(1+o)^{{-2}}$ ([others]({link})){lkv}; scored `{_fmt_rel_human(e, signed=False)}`"
+        rows.append(f"| {_OBS_LABELS[key]} | {cell_d} | {cell_c} | `{_e(fl, 3)}` | {src} |")
+    b_rel, m_rel = [], []
+    for e in ame:
+        if e.get("binding_energy_estimated") or e.get("binding_energy_per_A_estimated") or not e.get("binding_energy_per_A_keV"):
+            continue
+        if int(e["A"]) < 2:
+            continue
+        b_rel.append(_m(e["binding_energy_per_A_unc_keV"]) / _m(e["binding_energy_per_A_keV"]))
+        if e.get("atomic_mass_unc_micro_u") is not None and not e.get("atomic_mass_estimated"):
+            m_rel.append(_m(e["atomic_mass_unc_micro_u"]) / _m(e["atomic_mass_micro_u"]))
+    b_med, m_med = _median(b_rel), _median(m_rel)
+    rows.append(f"| Binding energy $B$, nuclei $A \\ge 2$ (`{len(b_rel)}` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `{_e(b_med, 3)}` | AME2020 |")
+    rows.append(f"| Atomic mass, nuclei (`{len(m_rel)}` measured), median | — | `0.058%` production | `{_e(m_med, 3)}` | AME2020 |")
+    names = {"2-16": "Very low-$A$ ($2\\text{--}16$)", "17-56": "Low/mid-$A$ ($17\\text{--}56$)", "57-150": "High-$A$ ($57\\text{--}150$)", ">=151": "Very high-$A$ ($\\ge 151$)"}
+    for k, lab in names.items():
+        r = ef["bands"][k]
+        rows.append(f"| Composite $\\beta^-$ $Q$, {lab} (`{r['N']}`), median, measured $Q_n$ | — | `{_pct_s(r['model_err_med'])}` | `{_pct_s(r['F1_med'])}` | AME2020 |")
+    mass_rows, beta_rows = _shifted_consumer_rows(root)
+    return rf"""## 1c. Observational Target Error, Row by Row, and Conditional Improvements
+
+**Observational target.** For each compared row, the smallest relative error any model could show **even if the theory were exact** is the published uncertainty of the experimental value, $\sigma_{{\mathrm{{exp}}}}/|O_{{\mathrm{{exp}}}}|$. A row whose error is within a few times this target is limited by measurement; a row far above it is limited by the model. Calibration inputs add a second, smaller limit (Section 1: `3.13e-10` for MeV quantities from $m_e$, at most `8.3e-12` for dimensionless ones from $q_0$). All values are comparison-boundary quantities; none enters a derivation or a proof.
+
+| Row | Derived: error and main theorem | Conditional: error and conjecture (best or default; others linked) | Observational target error ($\sigma_{{\mathrm{{exp}}}}/O$) | Source of the target |
+|---|---:|---:|---:|---|
+{chr(10).join(rows)}
+
+*Rows with no observational target error.* Rows whose comparison is an exact identity (the charge $Q$, $\Gamma_p = 0$), a sign, a count or a qualitative criterion (BBN gaps, fusion signs, scattering-length signs, ${{}}^1S_0$ flip, VSEPR bond-count criteria, rank and multiplet structure) have no experimental interval to set against: the target is `0` for the exact ones and undefined for the qualitative ones. Rows whose experimental value is itself a model output or carries no recorded uncertainty in the witness (Seifert and Chern–Simons $\alpha^{{-1}}$, $\tau_n$, $g_A^{{(0)}}$, $|V_{{ud}}|$, $|V_{{us}}|$, the $\mu_p/\mu_n$ moments, $\alpha$-decay half-lives, the WKB and fusion rows, $\Gamma({{}}^8\mathrm{{Be}})$) are not in the table: their $\sigma_{{\mathrm{{exp}}}}$ is not carried in the scorecard witnesses, and adding them needs those witnesses extended, not a number typed here.
+
+**What the Conditional neutron improvement does and does not move.** The one-sided weak-vertex factor $(1+o)^{{-2}}$, $o = \tanh\ln q_0 = {_fmt_fixed(o, 6)}$, multiplies the free-neutron $Q$ only. It is Conditional on `conj:one-sided-vertex-normalisation` (exponent 2 and the replace-the-average step are not derived; selected after a first null, so a selection flag), never Derived. Its effect on the consumers, from the committed comparison run (scored / Conditional, mean and median error):
+
+| Consumer | Scored (mean / median) | With the Conditional neutron (mean / median) |
+|---|---:|---:|
+{chr(10).join(mass_rows)}
+{chr(10).join(beta_rows)}
+| Binding energy $B_{{\mathrm{{pred}}}}$, 2542 nuclei | `6.107%` mean | `6.107%` mean (byte-identical: $B$ does not use $m_n$) |
+
+Reading: the factor repairs the neutron rest mass (`+177 ppm` to `-4.5 ppm`) and with it every absolute nuclear mass, about `0.010` points of mean error; it does **not** change the binding error at all. For the composite $\beta^-$ $Q$ of nuclei it shifts every transition by the same `0.170 MeV`, which is `1.1%`, `2.0%`, `3.3%` and `8.7%` of the median $Q$ in the four mass bands (from the $Q_n/Q$ ratios of Section 1b), against model errors of `71%` to `301%`; the median ruled-law error rises from `82.0%` to `84.6%` while the mean falls, because the composite error is a binding difference. Comparison run and consumers: [`computations/probes/shifted_nucleon_mass/`](computations/probes/shifted_nucleon_mass/), [audit](docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md); the weak-vertex candidates and their backups are in Table 3.4a.
+
+"""
+
 def render_scorecard(root: Path) -> tuple[str, list[str]]:
     """Render ACCURACY.md only (kept for callers that need the scorecard alone)."""
     scorecard, _dashboard, errors = render_all(root)
@@ -1434,6 +1588,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
             f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
         )
+    obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
     _qb = obs["q_beta_base_MeV"]
     _qb_v = _m(_qb["pred"]) - _q_sc + _q_sc * (1 + _o) ** -2
     _qb_rel = (_qb_v - _m(_qb["exp"])) / _m(_qb["exp"])
@@ -2228,6 +2383,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     replacements: dict[str, str] = {
         "CALIBRATION_BASELINE_ROWS": "\n".join(calib_rows),
+        "OBSERVATIONAL_TARGET_SECTION": obs_target_section,
         "ERROR_FLOOR_SECTION": _error_floor_block(loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"]),
         "Q0_FLOOR_PPQ": _fmt_fixed(q0_ppq, 1),
         "Q0_FLOOR_PPB": _fmt_fixed(q0_ppb, 6),
