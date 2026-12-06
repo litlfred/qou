@@ -5,6 +5,7 @@ Nothing wired. No measured value enters. Counts are exact integers; volumes are 
 high-precision numbers carried into mpmath; the rebound and medians are mpf.
 """
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 import json
@@ -138,7 +139,7 @@ def fmt(o):
 
 if __name__ == "__main__":
     o = fmt(main())
-    print(json.dumps(o, indent=1))
+    print(json.dumps(o, indent=1, default=_mpf_strict_json_default))
     w = WitnessBuilder("shell-knot-volume", engine="mpmath")
     w.set_description("Does the fold-chain knot volume mark the shell closures? 6 preregistered trials; nothing wired.")
     w.add_data("result", o)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """4He binding deficit decomposition (PREREGISTRATION.md). Scope (a); nothing wired. mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 import mpmath as mp
@@ -124,7 +125,7 @@ for nm, kw in (("production", {}), ("s_zD", dict(s=ZD)), ("cells_uncapped", dict
 B8 = total(4, 4)[0]; B4s1 = total(2, 2, s=mp.mpf(1))[0]
 cross["4He_only_share_1"] = {"D_8Be_2x4He": mp.nstr(B8 - 2 * B4s1, 6), "AME_D": mp.nstr(ame_d[(4, 4)] - 2 * Bame, 5)}
 out["cross_checks"] = cross
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 wb = WitnessBuilder("he4-deficit", engine="mpmath", output_dir=HERE)
 wb.add_assertion("zD", computed=mp.nstr(ZD, 4), expected="0.6127", source="z_D = q^3/(q^2+1) at proton pin")
 print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",

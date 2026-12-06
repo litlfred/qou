@@ -1,4 +1,5 @@
 """Cycle-rank exponent arm vs triangle-count arm. mpmath only, scope (a), nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -27,5 +28,5 @@ for arm in ("T", "C"):
             "weighted_abs_pct": mp.nstr(100 * mp.fsum(abs(x) for x in e) / mp.fsum(bs), 4),
             "median_signed_pct": mp.nstr(100 * sorted(ep)[n // 2], 4)}
 from qou_substrate.witness import q0_stamped
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cycle-rank.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "cycle-rank.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
 for k, v in out.items(): print(k, v)

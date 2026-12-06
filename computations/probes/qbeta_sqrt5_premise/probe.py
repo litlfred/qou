@@ -1,4 +1,5 @@
 """Premise test for the needed Q_beta multiplier = sqrt(5)? See PREREGISTRATION.md (bars fixed before the run)."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 COMP = HERE.parents[1]
@@ -106,5 +107,5 @@ for qq in ('1.001', '1.01', '1.05'):
     except Exception as ex: prof[qq] = repr(ex)
 prof['q0'] = str(Mc)
 out['T5'] = prof
-json.dump(out, open(HERE / 'result.json', 'w'), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open(HERE / 'result.json', 'w'), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

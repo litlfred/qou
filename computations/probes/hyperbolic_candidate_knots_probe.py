@@ -1,5 +1,6 @@
 """Preregistered: docs/audits/2026-12-05-non-hyperbolic-knots-su2-bring.md sections 15-16.
 Alternating 3-braid closures: hyperbolic, genus<=4, writhe 0, reading 3 (2-dim H_3 trace >= 0), unseen in corpus."""
+from qou_substrate.witness import _mpf_strict_json_default
 import warnings; warnings.filterwarnings("ignore")
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import snappy, spherogram, json, re, itertools, statistics, subprocess
@@ -79,7 +80,7 @@ for key, r in sorted(found.items()):
         if wr == 0 and trace(w) >= 0: r["neutral_and_reading3_words"].append(ab)
     res.append(r)
 out = {"calibration": {"traces": cal, "passing": cal_pass}, "n_words": len(words), "n_distinct_hyperbolic_knots": len(res), "knots": res}
-json.dump(out, open("computations/probes/hyperbolic-candidate-knots.json", "w"), indent=1)
+json.dump(out, open("computations/probes/hyperbolic-candidate-knots.json", "w"), indent=1, default=_mpf_strict_json_default)
 print("distinct hyperbolic alternating 3-braid knots:", len(res))
 for r in res:
     if r["genus"] <= 4:

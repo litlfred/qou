@@ -1,3 +1,4 @@
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
 import json, os
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -24,11 +25,11 @@ for k, v in res.items():
     ok['P1'] &= R['C0'] < R['C1']
     ok['P2'] &= abs(R['C1'] - R['C2']) < mp.mpf('0.02')
     ok['P3'] &= mp.mpf(v['C1']['scale']) > 0 and mp.mpf(v['C2']['scale']) > 0
-    print(k, json.dumps(v))
+    print(k, json.dumps(v, default=_mpf_strict_json_default))
 print({k: bool(v) for k, v in ok.items()})
 json.dump(q0_stamped({'results': res, 'predictions_held': {k: bool(v) for k, v in ok.items()},
            'scope': '(a) diagnostic; AME is the comparison target only; nothing wired'}, "proton"),
-          open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1)
+          open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1, default=_mpf_strict_json_default)
 
 # ---- addendum (post hoc): with intercept, centred R^2 ----
 def score_int(sel):
@@ -40,6 +41,6 @@ def score_int(sel):
         c = sxy/sxx; out[k] = {'slope': mp.nstr(c, 8), 'intercept': mp.nstr(mr - c*mx, 8), 'R2': mp.nstr(sxy*sxy/(sxx*sst), 6)}
     return out
 add = {'all': score_int(rows), 'odd_A': score_int([x for x in rows if x['A'] % 2 == 1])}
-for k, v in add.items(): print('with-intercept', k, json.dumps(v))
+for k, v in add.items(): print('with-intercept', k, json.dumps(v, default=_mpf_strict_json_default))
 w = json.load(open(os.path.join(here, 'twist-slope.witness.json'))); w['addendum_with_intercept_post_hoc'] = add
-json.dump(w, open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1)
+json.dump(w, open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1, default=_mpf_strict_json_default)
