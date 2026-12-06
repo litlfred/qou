@@ -249,7 +249,7 @@
    ]
   ]
  },
- "null_prob_any_pool1_hit": 0.2942,
+ "null_prob_any_pool1_hit": "0.2942",
  "n_pool1": 16,
  "n_tetra_distinct": 3,
  "targets2": {
