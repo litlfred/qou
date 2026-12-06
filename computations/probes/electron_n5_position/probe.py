@@ -1,4 +1,7 @@
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import Q_50_DIGIT_STR
+set_compute_dps(40)
 src = open('../electron_thermal_hn/hn_probe.py').read().split('def run')[0]
 exec(src)
 def run(n, q, beta, jm):
@@ -13,7 +16,7 @@ def run(n, q, beta, jm):
             X = mp.diag([(q**(2*c[k-1]) if jm else c[k-1]) for c in cs]); C = X*(H*X-X*H)-(H*X-X*H)*X
             num[k] += y*sum((rh*C*rh)[i, i] for i in range(d))
     return {k: v/(2*Z) for k, v in num.items()}
-qs = (mp.mpf('1.1099785827513808'), mp.mpf(2), mp.mpf(3))
+qs = (mp.mpf(Q_50_DIGIT_STR), mp.mpf(2), mp.mpf(3))
 hits = []
 for jm, ns in ((0, (5, 6)), (1, (3, 4, 5, 6))):
     for n in ns:

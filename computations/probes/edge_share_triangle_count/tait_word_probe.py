@@ -19,4 +19,4 @@ for i,r in enumerate(rows):
     if i:
         p=rows[i-1]; r["d_e"]=r["n_e"]-p["n_e"]; r["d_t"]=r["n_t"]-p["n_t"]; r["d_tet"]=r["n_tet"]-p["n_tet"]
     print(r)
-json.dump(rows,open(Path(__file__).parent/"tait-word.witness.json","w"),indent=1)
+json.dump({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/tait_word_probe.py","audit_only":True,"free_parameters":0,"result":rows},open(Path(__file__).parent/"tait-word.witness.json","w"),indent=1)

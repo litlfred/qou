@@ -30,21 +30,23 @@ def main():
             d = L.solve_decreasing(f, lam / 20, 20 * lam)
             rows.append((A, d / lam))
         res[arm] = rows
-    import numpy as np
     out = {"id": "bond-length-cell-consistency-all-a", "lambda_pi_fm": mp.nstr(lam, 30), "arms": {}}
     chk = {}
     for arm, rows in res.items():
-        sel = [(A, float(d)) for A, d in rows if 11 <= A <= 59]
+        sel = [(A, d) for A, d in rows if 11 <= A <= 59]
         ds = [d for _, d in sel]
         spread = max(ds) / min(ds) - 1
-        x = np.array([A ** (-1 / 3) for A, _ in sel]); y = np.array(ds)
-        sl, ic = np.polyfit(x, y, 1)
-        r2 = 1 - ((y - (sl * x + ic)) ** 2).sum() / ((y - y.mean()) ** 2).sum()
-        d3 = float(dict(rows)[3])
-        chk[arm] = {"T1_const_5pct": bool(spread < 0.05), "T2_linear_R2_gt_0.99": bool(r2 > 0.99), "T3_d3_matches_1.4746_1pct": bool(abs(d3 / 1.4746 - 1) < 0.01)}
+        # exact least-squares line y = sl*x + ic in mpmath (replaces float64 numpy.polyfit)
+        xs = [mp.mpf(A) ** (-mp.mpf(1) / 3) for A, _ in sel]
+        nn = len(xs); mx = sum(xs) / nn; my = sum(ds) / nn
+        sl = sum((x - mx) * (y - my) for x, y in zip(xs, ds)) / sum((x - mx) ** 2 for x in xs)
+        ic = my - sl * mx
+        r2 = 1 - sum((y - (sl * x + ic)) ** 2 for x, y in zip(xs, ds)) / sum((y - my) ** 2 for y in ds)
+        d3 = dict(rows)[3]
+        chk[arm] = {"T1_const_5pct": bool(spread < mp.mpf("0.05")), "T2_linear_R2_gt_0.99": bool(r2 > mp.mpf("0.99")), "T3_d3_matches_1.4746_1pct": bool(abs(d3 / mp.mpf("1.4746") - 1) < mp.mpf("0.01"))}
         print(arm, "d*(3)=%.4f spread(11-59)=%.2f%% slope=%.4f intercept(A->inf)=%.4f R2=%.4f" % (d3, 100 * spread, sl, ic, r2), chk[arm])
         print("  d*(A):", " ".join("%d:%.3f" % (A, float(d)) for A, d in rows if A in (3, 4, 7, 12, 16, 24, 32, 40, 50, 60)))
-        out["arms"][arm] = {"d_star_over_lambda": {str(A): mp.nstr(d, 10) for A, d in rows}, "spread_11_59": spread, "slope": sl, "intercept": ic, "R2": r2}
+        out["arms"][arm] = {"d_star_over_lambda": {str(A): mp.nstr(d, 10) for A, d in rows}, "spread_11_59": mp.nstr(spread, 30), "slope": mp.nstr(sl, 30), "intercept": mp.nstr(ic, 30), "R2": mp.nstr(r2, 30)}
     out["checks"] = chk
     (_HERE / "cell-consistency.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
 

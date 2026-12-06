@@ -97,11 +97,11 @@ for tn, tv in targets.items():
     tv = mm.mpf(tv)
     h = [k for k, v in pool.items() if v > 0 and abs(v - tv) / tv < mm.mpf("0.05")]
     hits[tn] = h
-    nulls[tn] = float(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo))
+    nulls[tn] = mm.nstr(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo), 30)
 out = {"q0": "1.1099785827513808", "n_pool": len(pool), "rows": rows, "addendum_A": tab,
        "hits": hits, "null_expected_hits": nulls, "pool": {k: str(mm.nstr(v, 12)) for k, v in pool.items()}}
 Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(out, indent=1))
 print("pool", len(pool))
 for r in rows: print(r["set"], r["rule"], r["class"], r["exact"], r["value"][:10])
 print(json.dumps(tab, indent=1))
-for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % nulls[t], hits[t][:6])
+for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % float(nulls[t]), hits[t][:6])
