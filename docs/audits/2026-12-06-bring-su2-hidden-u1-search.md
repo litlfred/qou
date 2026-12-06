@@ -240,3 +240,14 @@ Result (Lean, core-only, `SpectralNeutralityTanhChart.lean`): three spectral coo
 - Circular chart: with one colour at infinity (θ = π/2) neutrality is t_q t_r = 1, a real relation between the other two; no forced boundary.
 
 Not shown: that the colour tubes or the Bring surface carry these spectral coordinates; the cubic surface is not identified with the corpus colour cubic. No derivation gap is closed; no number moves.
+
+## 18. Corpus colour cubic against the RGB-neutral cubic; sources actually read
+
+Sources read this time (fetched text; the Wikipedia fetch had its formulas stripped, so only prose is relied on): split-complex numbers (Wikipedia): j² = +1, norm x² − y² multiplicative, invertible iff norm ≠ 0, null elements x ± jx are zero divisors, exp(jθ) boosts add rapidities, and multiplication by a versor preserves the null cone. The tanh velocity-addition formula is NOT stated in the fetched text. q-tangent (arXiv math/0008180, Prodinger conjecture): tan_q = sin_q/cos_q with q-factorial series; no addition formula or group law is stated. So a q-deformed tanh with a group law remains unsourced.
+
+Test (probe `computations/probes/colour_cubic_neutrality_probe.py`, exact sympy): the corpus colour cubic X³ + (z+1)X² + (z²+z+1)X + (z³+z²+z+1) (its roots as three colour coordinates).
+- It is irreducible over Q[z,X]; its discriminant −16z⁶−24z⁵−35z⁴−50z³−35z²−24z−16 is not a square, so the z-monodromy of the three roots contains transpositions, consistent with S3 on three colours (a Galois-group claim only partly checked here: I did not compute the full group).
+- Prediction stated before running: neutrality holds only at isolated z. Result: tanh-chart neutrality `sum + product = −(z+1)(z²+2)`, zero only at z = −1, ±i√2. Product of roots = −1 only at z = 0, ω, ω² (ω a primitive cube root of unity); sign convention matters (product +1 is a different, uglier cubic in z).
+- So the colour cubic's roots are NOT RGB-neutral spectral coordinates generically. The coincidence at z ∈ {0, ω, ω²} is isolated and unexplained.
+
+Conclusion (scope (a)): no match between the corpus colour cubic and the neutral cubic; the colour tubes/Bring surface carrying these coordinates stays an untested reading and is stated as no Conditional class.
