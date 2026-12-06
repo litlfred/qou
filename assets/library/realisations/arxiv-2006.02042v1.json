@@ -39,16 +39,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "The Strong AJ Conjecture for the Figure 8 Knot",
-  "reference": "nguyen-tran-2021",
-  "authors": [
-   "Hoang-An Nguyen",
-   "Anh T. Tran"
-  ],
-  "issued": "2021",
-  "container": "Acta Mathematica Vietnamica",
-  "url": "https://doi.org/10.1007/s40306-020-00401-2"
- }
+ ]
 }

@@ -39,14 +39,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "On quasitriangular quasi-Hopf algebras and a group closely connected with Gal(Q̄/Q)",
-  "reference": "drinfeld1991",
-  "authors": [
-   "V. G. Drinfeld"
-  ],
-  "issued": "1991",
-  "container": "Leningrad Mathematical Journal"
- }
+ ]
 }

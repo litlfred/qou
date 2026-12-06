@@ -35,31 +35,7 @@
     "text": "Let P be a poset on {1, 2, . . . , m}. Suppose that P is naturally",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-1704.05621v2/proposition-2-2.png",
-    "page": 3,
-    "width": 805,
-    "height": 324,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
- ],
- "source": {
-  "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
-  "reference": "kim-song2018",
-  "authors": [
-   "Jang Soo Kim",
-   "U-Keun Song"
-  ],
-  "issued": "2018",
-  "container": "Electronic Journal of Combinatorics",
-  "url": "https://arxiv.org/abs/1704.05621"
- }
+ ]
 }

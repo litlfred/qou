@@ -40,15 +40,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "On cluster theory and quantum dilogarithm identities",
-  "reference": "keller2011",
-  "authors": [
-   "Bernhard Keller"
-  ],
-  "issued": "2011",
-  "container": "Representations of Algebras and Related Topics",
-  "url": "https://arxiv.org/abs/1102.4148"
- }
+ ]
 }

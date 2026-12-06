@@ -71,15 +71,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Low-dimensional lattices. VII. Coordination sequences",
-  "reference": "conway-sloane1997",
-  "authors": [
-   "John H. Conway",
-   "N. J. A. Sloane"
-  ],
-  "issued": "1997",
-  "container": "Proceedings of the Royal Society of London. Series A"
- }
+ ]
 }

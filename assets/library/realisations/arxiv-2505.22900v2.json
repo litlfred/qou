@@ -35,30 +35,7 @@
     "text": "If P is a lattice polytope and λ is an integral form that is generic and positive with respect",
     "truncated": false,
     "layer": "L1"
-   },
-   "snapshot": {
-    "layer": "L1",
-    "href": "assets/library/realisations/snapshots/arxiv-2505.22900v2/theorem-2.png",
-    "page": 1,
-    "width": 1145,
-    "height": 518,
-    "truncated": false,
-    "context": [
-     5,
-     5
-    ],
-    "marked": true
    }
   }
- ],
- "source": {
-  "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
-  "reference": "beck-kunze2025",
-  "authors": [
-   "Matthias Beck",
-   "Thomas Kunze"
-  ],
-  "issued": "2025",
-  "url": "https://arxiv.org/abs/2505.22900"
- }
+ ]
 }

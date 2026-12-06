@@ -111,17 +111,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Functional tetrahedron equation",
-  "reference": "kashaev-korepanov-sergeev1998",
-  "authors": [
-   "R. M. Kashaev",
-   "I. G. Korepanov",
-   "S. M. Sergeev"
-  ],
-  "issued": "1998",
-  "container": "Theoretical and Mathematical Physics",
-  "url": "https://arxiv.org/abs/solv-int/9801015"
- }
+ ]
 }

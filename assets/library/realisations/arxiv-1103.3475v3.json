@@ -129,16 +129,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Electrical networks and Lie theory",
-  "reference": "lam-pylyavskyy2015",
-  "authors": [
-   "Thomas Lam",
-   "Pavlo Pylyavskyy"
-  ],
-  "issued": "2015",
-  "container": "Algebra & Number Theory",
-  "url": "https://arxiv.org/abs/1103.3475"
- }
+ ]
 }

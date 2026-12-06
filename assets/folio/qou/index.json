@@ -15109,8 +15109,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/genus-filtration-derivation-chain.jsonld",
-          "bytes": 901,
-          "size": "901 B"
+          "bytes": 977,
+          "size": "977 B"
         },
         {
           "path": "quantum-observable-universe/brings-surface/genus-filtration-derivation-chain.md",
@@ -15124,8 +15124,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/genus-filtration-derivation-chain.ts",
-          "bytes": 1202,
-          "size": "1.2 KB"
+          "bytes": 1594,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/genus-filtration-ideal-derivation.jsonld",
@@ -16559,7 +16559,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/three-euler-characteristics.jsonld",
-          "bytes": 1486,
+          "bytes": 1562,
           "size": "1.5 KB"
         },
         {
@@ -16574,8 +16574,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/three-euler-characteristics.ts",
-          "bytes": 2900,
-          "size": "2.8 KB"
+          "bytes": 3292,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/thurston-relaxation.jsonld",
@@ -21274,8 +21274,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/torus-ns-regular.jsonld",
-          "bytes": 753,
-          "size": "753 B"
+          "bytes": 829,
+          "size": "829 B"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/torus-ns-regular.md",
@@ -21289,8 +21289,8 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/torus-ns-regular.ts",
-          "bytes": 1337,
-          "size": "1.3 KB"
+          "bytes": 1700,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/tower-quantum-pressure.jsonld",
@@ -41793,6 +41793,31 @@
           "size": "6.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletChannelRankConstant.lean",
+          "bytes": 1660,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletFlatRank.lean",
+          "bytes": 1403,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletRankNaturality.lean",
+          "bytes": 2302,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletRankPolynomial.lean",
+          "bytes": 1296,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakDoubletTLBraid.lean",
+          "bytes": 1157,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/WeakVertexCouplingNormalisation.lean",
           "bytes": 4345,
           "size": "4.2 KB"
@@ -44193,6 +44218,11 @@
           "size": "10.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/EdgeEvaluationState.lean",
+          "bytes": 3026,
+          "size": "3.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/EdgeRowsSatisfiable.lean",
           "bytes": 1115,
           "size": "1.1 KB"
@@ -45253,6 +45283,11 @@
           "size": "4.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/OneHandedVertexRate.lean",
+          "bytes": 1979,
+          "size": "1.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/OneLoopEdgeLatticeAlgebra.lean",
           "bytes": 3895,
           "size": "3.8 KB"
@@ -45669,8 +45704,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/SU2EmergenceRankForced.lean",
-          "bytes": 7511,
-          "size": "7.3 KB"
+          "bytes": 8490,
+          "size": "8.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/SegmentCollisionDatumAlgebra.lean",
@@ -54766,6 +54801,11 @@
           "path": "quantum-observable-universe/lean/QOU/QuantumObservableUniverses/HqMarkovTowerPremises.lean",
           "bytes": 11090,
           "size": "10.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/QuantumObservableUniverses/HqTfRecip.lean",
+          "bytes": 10357,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmBlochCatalanConditionalDischarge.lean",
@@ -114938,6 +114978,21 @@
           "size": "420 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.jsonld",
+          "bytes": 770,
+          "size": "770 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.md",
+          "bytes": 1218,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.ts",
+          "bytes": 1139,
+          "size": "1.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate-remark.jsonld",
           "bytes": 932,
           "size": "932 B"
@@ -117914,7 +117969,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 24881,
+          "bytes": 24914,
           "size": "24.3 KB"
         },
         {
@@ -118624,13 +118679,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.jsonld",
-          "bytes": 861,
-          "size": "861 B"
+          "bytes": 937,
+          "size": "937 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.md",
-          "bytes": 169,
-          "size": "169 B"
+          "bytes": 310,
+          "size": "310 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.qa.json",
@@ -118639,13 +118694,13 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence-volume-determinant.ts",
-          "bytes": 790,
-          "size": "790 B"
+          "bytes": 1152,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence.jsonld",
-          "bytes": 864,
-          "size": "864 B"
+          "bytes": 940,
+          "size": "940 B"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence.lean",
@@ -118654,8 +118709,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence.md",
-          "bytes": 2515,
-          "size": "2.5 KB"
+          "bytes": 2968,
+          "size": "2.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence.qa.json",
@@ -118664,8 +118719,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-emergence.ts",
-          "bytes": 6969,
-          "size": "6.8 KB"
+          "bytes": 7484,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.jsonld",
@@ -119319,8 +119374,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.md",
-          "bytes": 1223,
-          "size": "1.2 KB"
+          "bytes": 1799,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity-proof.qa.json",
@@ -119334,18 +119389,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.jsonld",
-          "bytes": 1128,
-          "size": "1.1 KB"
+          "bytes": 1204,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.lean",
-          "bytes": 4961,
-          "size": "4.8 KB"
+          "bytes": 6076,
+          "size": "5.9 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.md",
-          "bytes": 1285,
-          "size": "1.3 KB"
+          "bytes": 1633,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.qa.json",
@@ -119354,8 +119409,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.ts",
-          "bytes": 941,
-          "size": "941 B"
+          "bytes": 1447,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/wavefront-propagation.jsonld",

@@ -24,6 +24,7 @@
   "kind": "lemma",
   "title": "Volume constraint forces $\\det(g_V) = 1$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "proofs": [
@@ -71,7 +72,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/lem-su2-emergence-volume-determinant</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#lem:su2-emergence-volume-determinant">en/quantum-observable-universe/#lem:su2-emergence-volume-determinant</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Lemma I.2.17</span> <strong>Volume constraint forces <code class="language-math math-inline">\det(g_V) = 1</code>.</strong> Every tensor automorphism <code class="language-math math-inline">g \in G</code> of the fibre functor <code class="language-math math-inline">\tau</code> satisfies the volume constraint <code class="language-math math-inline">\det(g_V) = 1</code>. Consequently, <code class="language-math math-inline">G \subseteq \mathrm{SL}(2, \mathbb{C})</code>.</p>
+<p><span class="fa-block-kind">Lemma I.2.17</span> <strong>Volume constraint forces <code class="language-math math-inline">\det(g_V) = 1</code>.</strong> <strong>Lemma (conditional on <a href="../../../../../en/quantum-observable-universe/#conj:fibre-rank-naturality"><code>conj:fibre-rank-naturality</code></a>), through the rank-two setting of its parent theorem.</strong></p>
+<p>Every tensor automorphism <code class="language-math math-inline">g \in G</code> of the fibre functor <code class="language-math math-inline">\tau</code> satisfies the volume constraint <code class="language-math math-inline">\det(g_V) = 1</code>. Consequently, <code class="language-math math-inline">G \subseteq \mathrm{SL}(2, \mathbb{C})</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -82,7 +84,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>lem:su2-emergence-volume-determinant</dd>
 <dt>kind</dt><dd>lemma</dd>
 <dt>title</dt><dd>Volume constraint forces $\det(g_V) = 1$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-su2-emergence</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality</li><li>papers/quantum-observable-universe/blocks/thm-su2-emergence</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-su2-emergence-volume-determinant</dd>
 <dt>tags</dt><dd><ul><li>tannaka-krein</li><li>volume-constraint</li><li>determinant</li><li>sl2</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.su2_emergence_volume_determinant</dd>

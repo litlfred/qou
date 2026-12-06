@@ -96,15 +96,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Monodromy representations of braid groups and Yang-Baxter equations",
-  "reference": "kohno1987",
-  "authors": [
-   "Toshitake Kohno"
-  ],
-  "issued": "1987",
-  "container": "Annales de l'Institut Fourier",
-  "url": "https://www.numdam.org/item/AIF_1987__37_4_139_0/"
- }
+ ]
 }

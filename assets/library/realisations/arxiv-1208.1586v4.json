@@ -214,16 +214,5 @@
     }
    ]
   }
- ],
- "source": {
-  "title": "Tetrahedron and 3D reflection equations from quantized algebra of functions",
-  "reference": "kuniba-okado2012",
-  "authors": [
-   "Atsuo Kuniba",
-   "Masato Okado"
-  ],
-  "issued": "2012",
-  "container": "Journal of Physics A: Mathematical and Theoretical",
-  "url": "https://arxiv.org/abs/1208.1586"
- }
+ ]
 }

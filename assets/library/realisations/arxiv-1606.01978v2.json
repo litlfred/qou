@@ -254,16 +254,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Combinatorial descriptions of the crystal structure on certain PBW bases",
-  "reference": "salisbury-schultze-tingley2017",
-  "authors": [
-   "Ben Salisbury",
-   "Adam Schultze",
-   "Peter Tingley"
-  ],
-  "issued": "2017",
-  "url": "https://arxiv.org/abs/1606.01978"
- }
+ ]
 }

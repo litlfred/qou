@@ -73,9 +73,15 @@ isomorphism <code class="language-math math-inline">\phi</code>. The duality axi
 <code class="language-math math-inline">(\mathrm{ev}_V \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \mathrm{coev}_V) = \mathrm{id}_V</code> ensure that
 <code class="language-math math-inline">\epsilon</code> is preserved by the rigid dualities of <code class="language-math math-inline">\mathbf{C}</code>.</p>
 <p><em>Rank.</em> If <code class="language-math math-inline">\epsilon \colon \Lambda^2 V \to \mathbf{1}</code> is an isomorphism,
-then <code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = 1</code>, and since
-<code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = \binom{\mathrm{rank}(V)}{2}</code> this forces
-<code class="language-math math-inline">\mathrm{rank}(V) = 2</code>. The alternating condition alone does not give
+then <code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = 1</code>. The count
+<code class="language-math math-inline">\mathrm{rank}(\Lambda^2 V) = \binom{\mathrm{rank}(V)}{2}</code> holds when the braiding on the fibre is the
+symmetry, and for a braiding that deforms the symmetry flatly (the antisymmetric
+channel keeps its rank as <code class="language-math math-inline">q \to 1</code>, where the braiding becomes the flip, so
+<code class="language-math math-inline">\operatorname{tr}\beta = \mathrm{rank}(V)</code>). Under that hypothesis the rank is forced to be
+<code class="language-math math-inline">\mathrm{rank}(V) = 2</code>. Without it the count fails: for <code class="language-math math-inline">q \neq 1</code> there are fibres of every
+dimension <code class="language-math math-inline">n \geq 2</code> with a rank-one antisymmetric channel (the self-dual two-channel
+Temperley--Lieb category), and then <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> fixes only the categorical
+dimension <code class="language-math math-inline">|\dim V| = q + q^{-1}</code>, not <code class="language-math math-inline">n</code>. The alternating condition alone does not give
 this: symplectically self-dual simple objects of every even rank exist,
 and for them <code class="language-math math-inline">\epsilon</code> is an epimorphism from an object of rank
 <code class="language-math math-inline">\binom{\mathrm{rank}(V)}{2} > 1</code>. This is why the rank conclusion carries the hypothesis

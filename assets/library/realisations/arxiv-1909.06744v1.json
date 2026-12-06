@@ -57,14 +57,5 @@
     "layer": "L1"
    }
   }
- ],
- "source": {
-  "title": "Springer correspondence for symmetric spaces",
-  "reference": "shoji2019",
-  "authors": [
-   "Toshiaki Shoji"
-  ],
-  "issued": "2019",
-  "url": "https://arxiv.org/abs/1909.06744"
- }
+ ]
 }
