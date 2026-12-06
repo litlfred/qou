@@ -1,5 +1,4 @@
 import QOU.Core.TwistFillingNZAlgebra
-import Mathlib.Topology.MetricSpace.Contracting
 
 /-!
 # The filling map as a contraction, with the analytic input as two hypotheses
@@ -11,8 +10,9 @@ Moved out of `QOU.Transcendental.TwistFillingNZ` by the per-theorem strangler. T
 * `hc`  : `‖c − φ x‖ ≤ 7` on the ball `‖x‖ ≤ 1/4`   (in the module: `norm_two_pi_I_sub_le`);
 * `hφ`  : `φ` is `1/4`-Lipschitz on that ball           (in the module: `phi_lipschitz`).
 
-With `800 ≤ k² + 1` the map sends the ball to itself, is `1/2`-Lipschitz there, and has a fixed
-point (contraction on a closed ball of a complete space). No exponential, logarithm or `π`.
+With `800 ≤ k² + 1` the map sends the ball to itself and is `1/2`-Lipschitz there. No limit,
+exponential, logarithm or `π`. The fixed point (completeness of `ℂ`) is the single archimedean
+statement, in `QOU.Transcendental.BraidKnotOctonion.FillingFixedPoint`.
 
 Sorry-free, axiom-free, no empirical input.
 -/
@@ -46,29 +46,5 @@ theorem fillGen_lipschitz {c : ℂ} {φ : ℂ → ℂ}
     div_le_iff₀ (by linarith)]
   have := hφ x y hx hy
   nlinarith [norm_nonneg (y - x)]
-
-/-- A fixed point of the filling map in the ball `‖x‖ ≤ 1/4`. -/
-theorem exists_fillGen_fixed {c : ℂ} {φ : ℂ → ℂ} (hc : ∀ x : ℂ, ‖x‖ ≤ 1 / 4 → ‖c - φ x‖ ≤ 7)
-    (hφ : ∀ x y : ℂ, ‖x‖ ≤ 1 / 4 → ‖y‖ ≤ 1 / 4 → ‖φ y - φ x‖ ≤ 1 / 4 * ‖y - x‖) {k : ℤ}
-    (hk : (800 : ℝ) ≤ (k : ℝ) ^ 2 + 1) :
-    ∃ x : ℂ, ‖x‖ ≤ 1 / 4 ∧ fillGen c φ k x = x := by
-  let S : Set ℂ := Metric.closedBall (0 : ℂ) (1 / 4)
-  haveI : IsClosed S := Metric.isClosed_closedBall
-  haveI : CompleteSpace S := IsClosed.completeSpace_coe
-  haveI : Nonempty S := ⟨⟨0, by simp [S]⟩⟩
-  have hS : ∀ p : S, ‖(p : ℂ)‖ ≤ 1 / 4 := fun p => by simpa [S] using p.2
-  let f : S → S := fun p => ⟨fillGen c φ k p, by simpa [S] using fillGen_maps hc hk (hS p)⟩
-  have hf : ContractingWith (1 / 2 : NNReal) f := by
-    refine ⟨by norm_num, ?_⟩
-    refine LipschitzWith.of_dist_le_mul fun p q => ?_
-    have h := fillGen_lipschitz (c := c) hφ hk (hS q) (hS p)
-    have e1 : dist (f p) (f q) = ‖fillGen c φ k p - fillGen c φ k q‖ := by
-      rw [Subtype.dist_eq, Complex.dist_eq]
-    have e2 : dist p q = ‖(p : ℂ) - q‖ := by rw [Subtype.dist_eq, Complex.dist_eq]
-    rw [e1, e2]
-    simpa using h
-  obtain ⟨p, hp⟩ : ∃ p : S, f p = p :=
-    ⟨ContractingWith.fixedPoint f hf, ContractingWith.fixedPoint_isFixedPt hf⟩
-  exact ⟨p, hS p, congrArg Subtype.val hp⟩
 
 end QOU.Core.FillingContraction
