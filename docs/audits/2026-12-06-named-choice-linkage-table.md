@@ -46,6 +46,8 @@ graph LR
 
 ## 3. Proposed edits (not made; owner decides)
 
+**Status of the vertex row (owner, 2026-12-06):** the one-sided weak vertex factor `(1+o)^-2` (PR 12419, Conditional) is the working premise unless compute or Lean fails drastically. Its register row is added by the neutron thread after this PR merges; the `o` notation row by the formal-group thread (PR 12505). Links L2 and L3 are read with that premise; L3 stays pending the definition of `o`.
+
 1. **Add `Q_beta`-sector rows' dependency.** In the "Rests on" of the proposed one-sided-vertex row put N9, N13, N33, N45; add N32 only if the bar-parity test (L3) says odd. The neutron thread proposes the wording; this document supplies the downstream list so the register is edited once.
 2. **Downstream rows of the vertex or `Q_beta`** (every row that scores or reads them): N33 (defined as the difference), N30 (colour factor in the labelled mass), N32 (antiparticle readout), N11 (two-nucleon bond, via the neutron/proton cells), the accuracy rows `Q_beta`, `m_n`, `Delta_pn`, `tau_n`, `g_A/V_ud` and the beta rescore (#11266, #11279), and ACCURACY section 1b. Each is Conditional on the new row, as for N30 to N33.
 3. **N44:** add "the bulk branch is N13 (L1)" to the row so the choice is only the few-cell end.
