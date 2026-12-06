@@ -41,3 +41,18 @@ Preregistered in `PREREGISTRATION_POTTS.md` before the run; probe `potts_probe.p
 
 Mean |error| on the 15 nuclei A = 3..8: **141.6 %** (against 13.88 % for n_t/n_e). Predictions: P1 (x3 differs from n_t/n_e by more than 0.2) held, with a sign flip of Z between A = 5 and 6; P2 (smooth in A, unlike the braid trace) held, x3 rises monotonically; P3 (no improvement) held.
 Reading: the bracket is an unnormalised Laurent value (Q is about 4 and w has modulus above 1), so ln abs(bracket) is positive and x3 is negative, giving a share above 1. To be a Markov weight it needs a derived normalisation (the loop-count denominator of the trace), which the paper's map does not supply and which I did not choose after seeing the result. Scope (a): excludes this unnormalised map on the all-positive graph, not a normalised Potts free energy. Exponent stays assumed.
+
+## Addendum: normalised Potts exponent (D4)
+Preregistered in `PREREGISTRATION_POTTS_NORMALISED.md` before the run (commit before the table was looked at); probe `potts_normalised_probe.py`, witness `potts-normalised.witness.json`. The normalisation is derived from the trace rules, not chosen: tau(sigma) = z_D and the Markov step give tau = z_D^{n_e} exactly on a path, so tau_P(G) = q^{3 n_e} sum_S Q^{k(S)-A} w^{|S|}. Check on paths A = 1..4: |tau_P - z_D^n| below 3e-31, so it reproduces the Markov rule on trees. All 2^{n_e} subsets summed, mpf, graph = contact graph (vertices strands, edges crossings; identifying it with the Tait graph of the closure is only a Reading).
+
+| A | n_e | sign | tau_P | x4 = ln abs(tau_P) / (n_e ln z_D) |
+|---|---|---|---|---|
+| 3 | 3 | - | -1.079 | -0.052 |
+| 4 | 6 | - | -4.442 | -0.507 |
+| 5 | 8 | - | -1.628 | -0.124 |
+| 6 | 11 | + | 8.166 | -0.390 |
+| 7 | 14 | + | 2.575 | -0.138 |
+| 8 | 18 | + | 15.31 | -0.309 |
+
+Mean |error| on the 15 nuclei A = 3..8: **42.43 %** against 13.88 % for n_t/n_e (by A: 3 9.6, 5 6.7, 6 47.5, 7 39.2, 8 61.7). All four preregistered predictions failed: P1 (x4(3) in [0.251, 0.427]), P2 (smooth and below the triangle exponent), P3 (beats 13.88 %), P4 (sign stable). x4 is negative at every A, i.e. the implied share exceeds 1, and the sign of tau_P flips between A = 5 and 6.
+Reading: the normalisation that is right on trees is not a weight on graphs with cycles; cycles bring |tau_P| above 1. Scope (a): excludes this normalised Potts map on the contact graph, not the Tait graph of the closure or a different state-sum. Exponent stays assumed; the row stays Conditional; nothing wired.
