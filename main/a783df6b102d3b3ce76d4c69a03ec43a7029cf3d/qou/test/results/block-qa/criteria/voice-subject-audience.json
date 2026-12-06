@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-subject-audience",
+ "family": "one-voice",
+ "commit": "a783df6b102d3b3ce76d4c69a03ec43a7029cf3d",
+ "counts": {
+  "pass": 4
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 4
+ }
+}

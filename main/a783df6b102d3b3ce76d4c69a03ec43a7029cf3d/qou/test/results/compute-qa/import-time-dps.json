@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "import-time-dps",
+  "node": "Task_Precision",
+  "title": "import-time dps ratchet",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 45.3,
+  "output_sha256": "7374473ed4412fa136d1e3bcb662aa9a7fb49088cbd86a503b9cd575810875c6",
+  "output_head": "SELF-TEST PASSED \u2014 12 cases: lossy literals detected, exactly-representable ones not flagged.\nmodule-scope mpf built before precision is raised: 21  [witness-emitting scripts]\n   proven lossy (literal arg): 3\n   position-risky (expr arg, not statically provable): 18\nfiles affected: 12\n\n  computations/probes/k6_network_derivation/k6_network_probe.py  (3)\n      L15: mpf('2.987793')  [literal]\n      L15: mpf('2.912916')  [literal]\n      L16: mpf('0.03')  [literal]\n  computations/probes/one_loop_cusp_normalisation_tension_probe.py  (3)\n      L152: mpf(<expr>)  [expr]\n      L153: mpf(<expr>)  [expr]\n      L154: mpf(<expr>)  [expr]\n  computations/substrate/q_parameter.py  (3)\n      L254: mpf(<expr>)  [expr]",
+  "counts": {
+    "fail": 1
+  }
+}

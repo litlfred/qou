@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "divided-power",
+  "title": "Divided powers until the archimedean layer (no factorial inverted)",
+  "mode": "strict",
+  "because": "owner rulings 2026-11-29, 2026-12-03; milestone qou-ifwe",
+  "command": "python3 scripts/divided-power-survey.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 12.2,
+  "output_sha256": "a1d98acaab71969da12e509fe9790e738dcb5b7fb984913169a14e82e34c9bb4",
+  "output_head": "divided-power gate RED: factorial division before the archimedean layer.\nRestate over a CommRing with `DividedPowers I` (hI.dpow), or exclude WITH a reason\nin scripts/divided-power-survey-exclusions.json if the division is archimedean or a finite ratio.\n  NEW   folio/quantum-observable-universe/lean/QOU/Core/BlochDefectJetTaylor.lean  | 43: def jetCoeff (k : ℕ) : ℚ := bernoulli (k - 2) / (((k - 2 : ℕ) : ℚ) * (k ! : ℚ))\n  NEW   folio/quantum-observable-universe/lean/QOU/Core/BracketCut.lean  | 119: lemma dpK_eq_div (j : ℕ) (x : K) : (dpK K).dpow j x = x ^ j / (j.factorial : K) := by\n  NEW   folio/quantum-observable-universe/lean/QOU/Core/PolylogBernoulliCoeff.lean  | 29: (zetaNeg m : ℝ) * (-x) ^ (m + s) / ((m + s).factorial : ℝ)\n  NEW   folio/quantum-observable-universe/lean/QOU/Core/QWalkBesselAlgebra.lean  | 20: t ^ (2 * k + n) / ((k ! : ℝ) * ((k + n) ! : ℝ))",
+  "counts": {
+    "fail": 1
+  }
+}
