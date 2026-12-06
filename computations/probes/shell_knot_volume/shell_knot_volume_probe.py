@@ -144,4 +144,5 @@ if __name__ == "__main__":
     w.add_data("result", o)
     for k, v in o["predictions"].items():
         w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md")
-    w.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR
+    w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})

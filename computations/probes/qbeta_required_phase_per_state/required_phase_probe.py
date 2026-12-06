@@ -1,6 +1,7 @@
 """Required N=1 phase of the Q_beta ladder on the per-state scored base (see PREREGISTRATION.md). mpmath only."""
 import sys, os, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 for p in (COMP, os.path.join(COMP, "qbeta"), os.path.join(COMP, "..", "tools", "qou-substrate", "python")):
@@ -35,4 +36,4 @@ out["P3_c2_needed"] = mp.nstr(need / u ** 2, 6); out["P3_c3_needed"] = mp.nstr(n
 out["P3_holds"] = bool(need / u ** 2 >= 2000 and need / u ** 3 >= 3e5)
 out["scope"] = "scope (a), about this ladder with this phase ansatz; nothing wired"
 print(json.dumps(out, indent=1))
-json.dump(out, open(os.path.join(HERE, "required-phase.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, 'proton'), open(os.path.join(HERE, "required-phase.witness.json"), "w"), indent=1)

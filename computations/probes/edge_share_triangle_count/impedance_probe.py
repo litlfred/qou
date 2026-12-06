@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Network-impedance readouts of the edge share (PREREGISTRATION_IMPEDANCE.md). Needs PR 12115 evaluator in /tmp/ev."""
+from qou_substrate.witness import q0_stamped
 import statistics, json, sys
 from common import *
 from flint import arb_mat, arb, ctx
@@ -60,4 +61,4 @@ def mmean(xs):
     xs=list(xs); return mp.fsum(xs)/len(xs)
 out["mean_share_by_A"]={str(A):{k:mp.nstr(mmean(rows[z]["share"][k] for z in rows if sum(z)==A),6) for k in ("N1","NL","NZ1","NZ4")} for A in (3,4,8,16,28,40,60,100,150,208,260)}
 print(json.dumps(out,indent=1,default=str))
-(HERE/"impedance.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/impedance_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps; shares kept as mpf, statistics.median on mpf lists, serialised as strings","result":out},indent=1,default=str)+"\n")
+(HERE/"impedance.witness.json").write_text(json.dumps(q0_stamped({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/impedance_probe.py","audit_only":True,"free_parameters":0,"coulomb":"coulomb_energy.coulomb_energy_mev (corpus, labelled)","arithmetic":"python-flint arb 128-bit + mpmath 30 dps; shares kept as mpf, statistics.median on mpf lists, serialised as strings","result":out},"proton"),indent=1,default=str)+"\n")

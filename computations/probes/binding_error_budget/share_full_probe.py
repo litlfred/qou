@@ -1,4 +1,5 @@
 """Cell-level edge share rules R0,R1,N1,N3 on the full 2542-nuclide table (PREREGISTRATION_CELL_SHARE_FULL.md). mpmath."""
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, json, mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(30)
@@ -25,5 +26,5 @@ for r in rows:
     A = r["Z"] + r["N"]; b = "A<=20" if A <= 20 else ("20-59" if A < 60 else ("60-119" if A < 120 else "120+"))
     xs.setdefault(b, []).append(F(r["n_t"]) / F(r["n_e"]))
 out["n_t_over_n_e_mean_by_A"] = {b: mp.nstr(mp.fsum(v) / len(v), 4) for b, v in xs.items()}
-json.dump(out, open(os.path.join(H, "share-full.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "share-full.witness.json"), "w"), indent=1)
 for k, v in out.items(): print(k, v)

@@ -1,5 +1,6 @@
 """Markov-property reading of the edge-share exponent (see PREREGISTRATION.md). mpmath only, 30 dps, scope (a), nothing wired.
 Needs ../binding_error_budget/rows_cache.json. Shares are mpf throughout."""
+from qou_substrate.witness import q0_stamped
 import os, sys, json, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -46,4 +47,4 @@ out["n_t_equals_A_minus_2"] = {"count": len(two), "of": len(rows), "max_A": max(
                                "n_t_lt_A_minus_2_count": sum(1 for r in rows if 0 < r["n_t"] < r["Z"] + r["N"] - 2)}
 out["bulk_analytic"] = {"N3": mp.nstr(zD ** (mp.mpf(4) / 3), 6), "D": mp.nstr(zD ** (mp.mpf(1) / 6), 6), "derived_fraction": "1/8"}
 print(json.dumps(out["derived_fraction_by_band"]), out["n_t_equals_A_minus_2"], out["bulk_analytic"])
-json.dump(out, open(os.path.join(H, "markov-property.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "markov-property.witness.json"), "w"), indent=1)

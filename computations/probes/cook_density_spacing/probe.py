@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from mpmath import mp,mpf,sqrt,cbrt
@@ -13,4 +14,4 @@ q0=mpf('1.1099785956427390')
 fam={"q0^3":q0**3,"q0^4":q0**4,"1+1/2":mpf(3)/2,"1+1/3":mpf(4)/3}
 t=d/lam
 for k,v in fam.items(): print(k,v,v/t-1); res[k]=dict(v=str(v),rel=str(v/t-1))
-json.dump(res,open("cook-density.witness.json","w"),indent=1)
+json.dump(q0_stamped(res,"independent","q0 appears only as a hardcoded comparison literal for candidate d/lambda ratios; the anchor is not read"),open("cook-density.witness.json","w"),indent=1)

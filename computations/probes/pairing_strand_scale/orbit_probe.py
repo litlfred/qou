@@ -1,4 +1,5 @@
 """Oscillator-orbit contact pair element; trials fixed in PREREGISTRATION_ORBIT.md. Diagnostic only."""
+from qou_substrate.witness import q0_stamped
 import sys, os, json, math, itertools
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..")))
 import sympy as sp
@@ -68,4 +69,4 @@ for eps_name, eps in (("eps_0.449", mp.mpf("0.449")), ("eps_L_1.7955", mp.mpf("1
         res["trials"][f"{tr}@{eps_name}"] = {"ratio_to_target": [mp.nstr(v[2], 6) for v in vals], "slope": mp.nstr(slope, 6), "passes": ok}
 res["bands_A"] = {str(k): v for k, v in Am.items()}
 res["D1_over_T1_check_0.449"] = None
-print(json.dumps(res, indent=1)); json.dump(res, open(os.path.join(HERE, "orbit-pair.witness.json"), "w"), indent=1)
+print(json.dumps(res, indent=1)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "orbit-pair.witness.json"), "w"), indent=1)

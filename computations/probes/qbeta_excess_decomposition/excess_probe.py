@@ -1,6 +1,7 @@
 """Decompose the per-state Q_beta base by E0 form. See PREREGISTRATION.md."""
 import json, pathlib, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 R = pathlib.Path(__file__).resolve().parents[3]
 for p in ("computations", "computations/qbeta", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(R / p))
@@ -37,4 +38,4 @@ out["P1_E0_spread_ok"] = bool(forms["order_zero"]/canon > mpf("0.9"))
 # (First draft compared F_required values against each other, a wrong metric; disclosed in the audit.)
 out["P2_none_within_1pct"] = all(abs(QCOD/(per*eps*v)-1) > mpf("0.01") for v in forms.values())
 print(json.dumps(out, indent=1))
-(pathlib.Path(__file__).parent/"excess-decomposition.witness.json").write_text(json.dumps(out, indent=1))
+(pathlib.Path(__file__).parent/"excess-decomposition.witness.json").write_text(json.dumps(q0_stamped(out, 'proton'), indent=1))
