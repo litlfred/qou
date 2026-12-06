@@ -95,12 +95,19 @@ Under convention D (`z_D = q³/(q²+1)`), `y_μ(z_D) = 0` when `μ` has a third 
 `y_μ(h − z_D) = y_{μ′}(z_D) = 0` when `μ` has a third column. In particular the colour-singlet
 rectangle `(A,A,A)` has weight `0` under both for `A ≥ 3`: the quantum involution does not supply
 the missing singlet weight beyond `A = 2`. -/
-theorem ocneanuWeight_dual_conventionD_eq_zero_of_three_columns {R : Type*} [Field R] (q hh : R)
-    (hq : q ^ 2 + 1 ≠ 0) (hh_eq : q * hh = q ^ 2 - 1) (mu : YoungDiagram) (h : (0, 2) ∈ mu) :
-    ocneanuWeight q (hh - q ^ 3 / (q ^ 2 + 1)) mu = 0 := by
-  rw [ocneanuWeight_dual q _ hh hh_eq mu]
-  apply ocneanuWeight_conventionD_eq_zero_of_three_rows q hq
-  have : (2, 0) ∈ mu.transpose := by rw [mem_transpose]; simpa using h
-  exact (YoungDiagram.mem_iff_lt_rowLen).1 this
+theorem ocneanuWeight_dual_conventionD_eq_zero_of_three_columns {R : Type*} [CommRing R]
+    (q hh zD : R) (hh_eq : q * hh = q ^ 2 - 1) (hz : zD * (q ^ 2 + 1) = q ^ 3)
+    (mu : YoungDiagram) (h : (0, 2) ∈ mu) :
+    ocneanuWeight q (hh - zD) mu = 0 := by
+  rw [ocneanuWeight_dual q zD hh hh_eq mu]
+  have hmem : (2, 0) ∈ mu.transpose.cells := by
+    rw [mem_cells, mem_transpose]; simpa using h
+  unfold ocneanuWeight
+  have : ∏ c ∈ mu.transpose.cells,
+      (q ^ (2 * c.1) * (q ^ 2 - 1 - q * zD) + q ^ (2 * c.2 + 1) * zD) = 0 := by
+    apply Finset.prod_eq_zero hmem
+    show q ^ (2 * 2) * (q ^ 2 - 1 - q * zD) + q ^ (2 * 0 + 1) * zD = 0
+    linear_combination (-q * (q ^ 2 - 1)) * hz
+  rw [this, zero_mul]
 
 end QOU.SchurWeyl

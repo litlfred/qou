@@ -12,7 +12,7 @@ involution (λ ↦ λ′) are standard (Ocneanu; Wenzl; Jones). The corpus formu
 `QOU.SchurWeyl.ocneanuWeight_dual`: if `q·h = q² − 1` then `y_μ(h − z) = y_{μ′}(z)` for every Young
 diagram μ, via the cell-wise identity `q^{2i}(q²−1−q(h−z)) + q^{2j+1}(h−z) = q^{2j}(q²−1−qz) + q^{2i+1}z`
 and `hookLength_transpose` (hook lengths are transpose-invariant on cells of μ).
-`ocneanuWeight_dual_conventionD_eq_zero_of_three_columns` (over a field): the dual trace at
+`ocneanuWeight_dual_conventionD_eq_zero_of_three_columns` (generic ring, `z_D` given by `z_D(q²+1)=q³`): the dual trace at
 `h − z_D` kills every μ with a third column. Axioms: propext, Classical.choice, Quot.sound.
 
 ## Answer to the singlet question (claim 13 was a guess; now settled, scope (a))
