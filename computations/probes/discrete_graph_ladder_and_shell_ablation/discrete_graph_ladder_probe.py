@@ -1,5 +1,6 @@
 """Tests (b) and (c) of PREREGISTRATION.md. mpmath + arb only (no float64), scope (a), nothing wired by this script.
 Needs binding_error_budget/rows_cache.json. Usage: python3 discrete_graph_ladder_probe.py"""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, time, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -43,8 +44,8 @@ for A in As:
     LV[str(A)] = {}
     for kind in ("GD", "GN"):
         ne, lv = levels(A, kind); LV[str(A)][kind] = [mp.nstr(x, 32) for x in lv]; LV[str(A)]["ne"] = ne
-    if A % 20 == 0: print("A", A, "elapsed", round(time.time() - t0), flush=True); json.dump(LV, open(cache, "w"))
-json.dump(LV, open(cache, "w"))
+    if A % 20 == 0: print("A", A, "elapsed", round(time.time() - t0), flush=True); json.dump(LV, open(cache, "w"), default=_mpf_strict_json_default)
+json.dump(LV, open(cache, "w"), default=_mpf_strict_json_default)
 _ne, _lv = levels(130, "GD", True); _q = max(abs(x - mp.mpf(y)) for x, y in zip(_lv, LV["130"]["GD"]))
 print("rigorous-vs-recomputed max level difference at A=130:", mp.nstr(_q, 3))
 ne_by_A = {}
@@ -103,4 +104,5 @@ for nm in ("LE", "GD", "GN"):
         v.sort(); res.append(mp.nstr(v[len(v) // 2], 6))
     out["a_lad_band_median"][nm] = res
 print("a_lad band medians (16-40, 41-90, 91-150, 151+):", out["a_lad_band_median"])
-json.dump(out, open(os.path.join(H, "discrete-graph-ladder.witness.json"), "w"), indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "discrete-graph-ladder.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

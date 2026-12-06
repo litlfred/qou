@@ -91,5 +91,7 @@
  "mean_abs_rel_err_mirror_average": "0.0586342",
  "P2_average_lowers_error": true,
  "nuclei": 24,
- "scope": "diagnostic, scope (a); nothing wired"
+ "scope": "diagnostic, scope (a); nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

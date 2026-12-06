@@ -1,5 +1,6 @@
 """Shape-only probe for the two-coupling SU(4) reading. Exact rationals, no float.
 Inputs: w0, w1, E0 strings from the n14 result JSON. Label: Reading (mean-field), not Derived."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, pathlib
 from fractions import Fraction as F
 from mpmath import mp
@@ -28,5 +29,5 @@ res = {
  "open": ["sign of D (which channel binds more: #11199)", "absolute scale g (h^3, 122x)", "contact P^r treatment"],
  "fitted_parameters": 0,
 }
-pathlib.Path(__file__).with_name("result.json").write_text(json.dumps(res, indent=1))
-print(json.dumps(res, indent=1))
+pathlib.Path(__file__).with_name("result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

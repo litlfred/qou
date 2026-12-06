@@ -11,5 +11,7 @@
  "C2_degeneracy_weighted_mean": "0",
  "C2_unweighted_mean": "-1/4",
  "C2_unweighted_mean_over_ls_plus_minus_gap": "-1/(4*l + 2)",
- "C3_average_over_signs_of_cross_term": "0"
+ "C3_average_over_signs_of_cross_term": "0",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure sympy symbolic algebra; never reads q0"
 }

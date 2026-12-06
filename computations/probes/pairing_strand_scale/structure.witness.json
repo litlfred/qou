@@ -124,5 +124,7 @@
   ],
   "n_hits": 8,
   "chance_expected_uniform_1_100": "10.23"
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads only AME2020 data; never reads q0"
 }

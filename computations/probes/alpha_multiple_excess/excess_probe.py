@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Per-term decomposition of D(n alpha) = B(n alpha) - n B(4He), PREREGISTRATION.md. Scope (a); nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from collections import defaultdict
 from pathlib import Path
@@ -126,7 +127,7 @@ Dp = {}
 for base in ("S0", "LE"):
     Dp[base] = {str(4 * k): f(B(terms(2 * k, 2 * k, base)) - k * ame4) for k in (2, 3, 4, 5)}
 out["addendum_D_with_AME_4He_in_subtraction"] = Dp
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 wb = WitnessBuilder("alpha-multiple-excess", engine="mpmath", output_dir=HERE)
 print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
     "description": "PROBE scope (a): per-term decomposition of D(n alpha); corpus coulomb_energy_mev; nothing wired.", "results": out}))

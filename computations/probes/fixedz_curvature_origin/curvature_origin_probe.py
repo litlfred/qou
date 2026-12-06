@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fixed-Z second difference in N of production binding, split strong / Coulomb, vs AME (qou-o16c)."""
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json, sys
 from pathlib import Path
@@ -49,8 +50,8 @@ for Z, d in chains.items():
                 raw = y[i-1]-2*y[i]+y[i+1]
                 tot += raw; n += 1
 res["P3_strong_A17-56_raw_mean"] = [tot/n if n else None, n]
-print(json.dumps(res, indent=1))
-json.dump(res, open(Path(__file__).with_name("curvature-origin.out.json"), "w"), indent=1)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+json.dump(res, open(Path(__file__).with_name("curvature-origin.out.json"), "w"), indent=1, default=_mpf_strict_json_default)
 
 # P4 (added after the P1-P3 run; reported as exploratory): add the derived-Reading Pauli ladder a_kin=8.025 MeV (PR 11262), 
 # B_ladder = -a (N-Z)^2/A, exact fixed-Z second difference, to the production total; compare with AME.
@@ -70,6 +71,6 @@ for lo, hi in ((17, 56), (57, 150), (151, 300)):
             if None in (x, y, m): continue
             v["model"].append(x); v["model+ladder"].append(y); v["AME"].append(m)
         out[f"A{lo}-{hi}"] = {k: str(mp.nstr(mean(x), 5)) for k, x in v.items()} | {"n": len(v["AME"])}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 res["P4_ladder_added"] = out
-json.dump(res, open(Path(__file__).with_name("curvature-origin.out.json"), "w"), indent=1)
+json.dump(res, open(Path(__file__).with_name("curvature-origin.out.json"), "w"), indent=1, default=_mpf_strict_json_default)

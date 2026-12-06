@@ -1,4 +1,5 @@
 """Shell-closure locus of the composite beta- residual. See PREREGISTRATION.md. Reuses beta_isospin_step/score.py inputs."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, statistics as st, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 BS = HERE.parent / "beta_isospin_step"
@@ -36,4 +37,4 @@ out = dict(n=n, frac_near_magic=f, share_sq_resid_near_magic=s, T1_pass=t1,
            n_into_closure=len(into), mean_r_into=m, se=se, T2_pass=t2,
            rms_r=(sum(x[3]**2 for x in rows)/n)**.5, rms_after_band_parity=(sum(x*x for x in res)/n)**.5,
            mean_r_all=st.mean(x[3] for x in rows))
-json.dump(out, open(HERE/'result.json', 'w'), indent=1); print(json.dumps(out, indent=1))
+json.dump(out, open(HERE/'result.json', 'w'), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

@@ -151,7 +151,7 @@ def main() -> int:
     wb = WitnessBuilder("qbeta-composite-operator-first-test", engine="mpmath")
 
     q_mp = Q_MP
-    target_c3 = mpf("-2.06934257711516783787971951725")
+    target_c3 = __import__("qbeta_utils").c3_proton_extracted(60)
 
     candidates = {
         "C1. Demazure(2,1) x (q;q)_3": composite_1_demazure_x_qpoch,

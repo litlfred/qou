@@ -1,5 +1,6 @@
 import sympy as sp, json
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # noqa: E402
 x, y, z = sp.symbols('x y z', real=True)
 m, f, k, eps = sp.symbols('m f k epsilon', positive=True)
 r = sp.sqrt(x**2 + y**2 + z**2)
@@ -41,4 +42,4 @@ for name, V, fv in (("control f=0,V=0", V0, 0), ("vector only", Vh, 0), ("tensor
     ser = sp.series(c.subs(m, 1/t), t, 0, 3).removeO()
     res[name] = {"sigmaL_eigenvalues": [str(e) for e in ev], "c_exact": str(c), "c_series_in_1_over_m": str(sp.simplify(ser))}
     print(name, ev, "\n  c =", c, "\n  series:", sp.simplify(ser))
-json.dump(res, open(Path(__file__).parent / "thomas-half.witness.json", "w"), indent=1)
+json.dump(q0_stamped(res, 'independent', 'exact sympy Dirac/Thomas-half algebra; never reads q0'), open(Path(__file__).parent / "thomas-half.witness.json", "w"), indent=1)
