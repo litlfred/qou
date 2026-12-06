@@ -1,7 +1,8 @@
 """Asymmetry coefficient of a band vs the continuum Fermi gas at equal density: a_band/a_cont = rho_cont/rho_lat = m_cont*/m_DOS*  (second difference of the level sum). Scan over filling f using the exact tables from weyl_surface_probe.py (stage table). mpmath only, table scans, scope (a)."""
 import json, sys
 from mpmath import mp
-mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 t = json.load(open("/tmp/wss_tables.json"))["Mg200"]
 mu = [mp.mpf(x) for x in t["mu"]]; f = [mp.mpf(x) for x in t["f"]]; dF = [mp.mpf(x) for x in t["dF"]]
 Vc = 1 / mp.sqrt(2)
