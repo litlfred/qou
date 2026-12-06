@@ -32,12 +32,12 @@ theorem norm_div_phase (c ε : ℂ) (hε : ε ^ 2 = -1) : ‖c / ε‖ = ‖c‖
   rw [norm_div, norm_of_sq_eq_neg_one ε hε, div_one]
 
 /-- Branch `ε = i`: `a·i / i = a`. -/
-theorem mul_I_div_I (a : ℂ) : a * I / I = a := by
-  field_simp
+theorem mul_I_div_I (a : ℂ) : a * I / I = a :=
+  mul_div_cancel_right₀ a I_ne_zero
 
 /-- Branch `ε = −i`: `a·i / (−i) = −a`. -/
 theorem mul_I_div_neg_I (a : ℂ) : a * I / (-I) = -a := by
-  field_simp
+  rw [div_neg, mul_div_cancel_right₀ a I_ne_zero]
 
 /-- Two quantities related by a unit phase, `P = ε⁻¹ G`, have the same norm. -/
 theorem norm_eq_of_phase (P G ε : ℂ) (hε : ε ^ 2 = -1) (h : P = ε⁻¹ * G) : ‖P‖ = ‖G‖ := by
@@ -65,6 +65,6 @@ theorem ne_of_phase (P G ε : ℂ) (hε : ε ^ 2 = -1) (hG : G ≠ 0) (h : P = �
 
 /-- The coupling `1/c` normalises a period equal to `c` to `1`. -/
 theorem inv_mul_self_period (c : ℂ) (hc : c ≠ 0) : (1 / c) * c = 1 := by
-  field_simp
+  rw [one_div, inv_mul_cancel₀ hc]
 
 end QOU.Archimedean.PhiKohnoNormalisation
