@@ -66,3 +66,16 @@ Ranked attack vectors **not yet tried** (judgement, not a finding; ranked by cos
 | 4 | Neutral-current row: `1/(1−o²)` factor | the zero-weight prediction | needs a scored neutral-current quantity |
 | 5 | Modular theory: dω_uniform/dω_Gibbs as a Connes cocycle, check whether it is a coboundary | D3 | literature (Connes, Takesaki) not held |
 | 6 | Colour vertex: apply `([3]/3)^k` to the N30 colour factor | rank, N30 | no scored colour row |
+
+## Ranked vectors run (owner, 2026-12-06: run them in order, others as backups)
+Preregistration 3: `PREREGISTRATION_3.md`; probe `probe3.py`, output `probe3_out.json`; Lean `QOU/Core/EdgeEvaluationState.lean` (lean-direct exit 0, sorry-free). Scope (a), Conditional, nothing wired.
+
+| # | Vector | Result | Verdict |
+|---|---|---|---|
+| 1 | β⁺ and electron capture with the E/F factors | Reversal gives `Q(p→n) = −Q(n→p)`, so one m_n − m_p needs one factor on both directions. The handed pair has `F/E = q⁴ = 1.51795` at q₀. A handed factor **on a Q-value** is therefore inconsistent (a 52 % contradiction between forward and reverse). It can only sit on a vertex amplitude or rate, or be symmetric in q ↔ 1/q. | **Negative (a).** D1 survives as an amplitude statement, not an energy statement. Scored nuclear β⁺/EC rows were **not run** (the production pipeline is not in this container); the q⁴ contradiction is algebraic and does not need them. |
+| 2 | Lone vs shared edge as "which state evaluates Ř" | Lean, over a generic ring: `gibbsMean_eq_zD` (the Gibbs product-state mean of Ř is `z_D`), `uniform_gap` (`4(z_D − u)q(q²+1) = (q²−1)²`), and the class `EdgeEvaluatedInState` (lone → Gibbs, shared → bulk value), **no instance**. | **Statement made precise, not derived.** The class says what is assumed; it still gives no reason for the lone/shared split. |
+| 3 | Muon decay as four legs | Predictions, no scored row: same-handed `(1+o)^-4` amplitude 0.6733 (rate 0.4533); handed product `(1−o²)^-2` amplitude 1.0220 (rate 1.0444). **Neutron decay also has two doublet vertices** (quark and lepton). Against `F_req = 0.824947`: `(1+o)^-4` is −18.39 %, the product is +23.88 %, `(1+o)^-3` −9.90 %. Only a single `(1+o)^-2` (−0.54 %) or `1/(1+2o)` (+0.35 %) is near. | **Tension, not support.** If the two-leg premise counts both vertices, the neutron row fails; a rule saying which vertex carries the factor is missing. The 0.54 % near-match was already selection-flagged (null hits 0.41). |
+
+Backups tried (the other vectors from the ranked table): #4 neutral current and #6 colour vertex need a scored row that does not exist (untestable); #5 the Connes-cocycle reading of dω_uniform/dω_Gibbs needs literature not held (Connes, Takesaki). Not tried further.
+
+New open question this produced (for the owner): **which vertex of a decay carries the factor, and is it on the amplitude or on the Q-value?** Vector 1 excludes the Q-value for a handed factor, vector 3 excludes counting both vertices; the only surviving form is one handed vertex amplitude.
