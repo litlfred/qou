@@ -1,6 +1,17 @@
-from mpmath import mp,mpf,log,exp,tanh,sinh,findroot
-mp.dps=30
-q=mpf('1.10997858275138'); lam=log(q); need=mpf('0.824946708')
+import sys, json
+from pathlib import Path
+_ROOT = Path(__file__).resolve().parents[3]
+for _p in ("tools/qou-substrate/python","computations/substrate","computations","computations/probes"):
+    sys.path.insert(0, str(_ROOT / _p))
+import mpmath as mp  # noqa: E402
+from mpmath import mpf  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
+set_compute_dps(30)
+q_PIN = Q_MP
+F_REQ = mpf(json.loads((Path(__file__).resolve().parents[1]/"neutron_vertex_factor"/"result.json").read_text())["F_req"])
+from mpmath import log,exp,tanh,sinh  # noqa: E402
+q=q_PIN; lam=log(q); need=F_REQ
 X={'o=tanh(lam)':tanh(lam),'s=sinh(lam)':sinh(lam),'lam':lam,'t=2tanh(lam/2)':2*tanh(lam/2)}
 def forms(x,k): return {'(1+x)^-k':(1+x)**-k,'1/(1+kx)':1/(1+k*x),'exp(-kx)':exp(-k*x),'(1-x)^k':(1-x)**k}
 print('F_req',need)
