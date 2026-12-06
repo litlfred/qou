@@ -1,9 +1,10 @@
 """Needed multiplier on the Markov flavour eps for the scored Q_beta. See PREREGISTRATION.md."""
 import json, sys, pathlib, itertools
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1])); sys.path.insert(0, str(HERE.parents[1]/'qbeta'))
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 import derived_masses as d
 q = d._q_0(); me = d.M_E_MEV
 E0 = d._qbeta_e0.canonical(q=q, m_e=me); eps = abs(d.eps_flavour_v3(q))

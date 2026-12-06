@@ -2,10 +2,12 @@
 """Minimum of the strand-cluster-expansion bond V_N(y)=-sum_{k=2}^N (-1)^k w_k y^k, y=exp(-r/lam). See PREREGISTRATION.md (pushed first).
 mpmath only; no datum read. Units eps=1, lam=1."""
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 import json
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = 40
+import sympy as sp
+set_compute_dps(40)
 _HERE = Path(__file__).resolve().parent
 W = {"C(k,2)": lambda k: mp.binomial(k, 2), "1": lambda k: mp.mpf(1), "k-1": lambda k: mp.mpf(k - 1)}
 
@@ -14,11 +16,13 @@ def minima(N, w):
     # dV/dy = -sum (-1)^k k w_k y^(k-1); roots in (0,1) -> r = -ln y; keep true minima in r (V'' > 0)
     coeffs = {k - 1: -((-1) ** k) * k * w(k) for k in range(2, N + 1)}
     deg = max(coeffs)
-    poly = [coeffs.get(i, mp.mpf(0)) for i in range(deg, -1, -1)]
+    # integer coefficients: exact real roots (sympy CRootOf, certified isolation), evaluated to 60 digits
+    Y = sp.Symbol("y")
+    P = sp.Poly(sum(sp.Integer(int(c)) * Y**e for e, c in coeffs.items()), Y)
     out = []
-    for z in mp.polyroots(poly, maxsteps=500, extraprec=200):
-        if abs(mp.im(z)) < mp.mpf("1e-20") and 0 < mp.re(z) < 1:
-            y = mp.re(z)
+    for z in P.real_roots():
+        if 0 < z < 1:
+            y = mp.mpf(sp.N(z, 60).__str__())
             V = lambda r: -sum((-1) ** k * w(k) * mp.exp(-k * r) for k in range(2, N + 1))  # noqa: E731
             r = -mp.log(y)
             if mp.diff(V, r, 2) > 0:

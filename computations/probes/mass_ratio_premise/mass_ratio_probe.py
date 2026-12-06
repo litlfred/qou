@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Sensitivity of the bond hbar omega to the mass premise (bean qou-mbfv). See PREREGISTRATION.md."""
 import json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 MPI = mp.mpf("139.57039"); d = mp.mpf(3) / 2; eps = MPI / d
 hw = lambda mn: mp.sqrt(4 * eps * mp.exp(-2 * d) * MPI ** 2 / (mn / 2))  # noqa: E731
 base = hw(mp.mpf("938.919"))

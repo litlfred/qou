@@ -1,10 +1,11 @@
 """A=3 s-wave spread at fixed <r^2> = d^2 (see PREREGISTRATION.md). mpmath only."""
 import sys, os, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.normpath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMP); sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 from coulomb_energy import LAMBDA_BAR_PI_FM as LAM, alpha_em_hbar_c_mev_fm, coulomb_energy_mev
 AHC = alpha_em_hbar_c_mev_fm(); AME = mp.mpf("0.763755")
 def V(r, a):

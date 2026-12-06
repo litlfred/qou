@@ -1,9 +1,10 @@
 """Stage 2: class x term error budget from rows_cache.json (see PREREGISTRATION.md). Diagnostic; mpmath."""
 import os, sys, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python")]
 import mpmath as mp
-mp.mp.dps = 30
+set_compute_dps(30)
 F = lambda x: mp.mpf(str(x)); S = lambda x, n=4: mp.nstr(x, n)
 d = json.load(open(os.path.join(HERE, "rows_cache.json")))
 zD = F(d["zD"]); half = F(1) / 2

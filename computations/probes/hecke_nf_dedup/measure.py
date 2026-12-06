@@ -1,11 +1,12 @@
 import sys, itertools, time, json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 H = Path(__file__).resolve().parent
 C = H.parents[1] / "qbeta"
 [sys.path.insert(0, str(p)) for p in (C, C.parent, C.parent / "substrate", C.parent.parent / "tools" / "qou-substrate" / "python")]
 sys.path.insert(0, str(H.parent / "forward_only_reading3"))
 import mpmath as mp
-mp.mp.dps = 40
+set_compute_dps(40)
 q = mp.mpf('1.1099785956427390466817'); h = q - 1/q   # generic point; identification is q-independent for generic q
 src = open(H.parent/'forward_only_reading3'/'forward_only_h4h5_probe.py').read()
 ns = {'mp': mp, 'q': q, 'h': h}

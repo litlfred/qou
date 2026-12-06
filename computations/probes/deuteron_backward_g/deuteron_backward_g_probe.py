@@ -4,10 +4,11 @@
 mpmath only. Data (AME, a_s, 14N) are targets, never corpus inputs. Scope (a), nothing wired.
 """
 import json
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import mpmath as mp
 
-mp.mp.dps = 60
+set_compute_dps(60)
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
 R = json.load(open(COMP / "probes/n14_isospin_gap_size/n14-isospin-gap-size.result.json"))

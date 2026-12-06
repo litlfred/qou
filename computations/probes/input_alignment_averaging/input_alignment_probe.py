@@ -2,11 +2,12 @@
 """Input-alignment averaging probe. Preregistration: PREREGISTRATION.md (committed first, incl. Addendum A).
 Exact in Q(q) with sympy; numerals mpmath at proton pin q0 = 1.1099785827513808. No fitted parameter."""
 import itertools, json, math
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction
 from pathlib import Path
 import sympy as sp
 import mpmath as mm
-mm.mp.dps = 40
+set_compute_dps(40)
 q = sp.symbols("q", positive=True)
 Q0 = mm.mpf("1.1099785827513808")
 ev = lambda e: mm.mpf(str(sp.N(sp.sympify(e).subs(q, sp.Float("1.1099785827513808", 50)), 40)))  # noqa: E731

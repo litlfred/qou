@@ -5,6 +5,7 @@ Nothing wired. No measured value enters. Counts are exact integers; volumes are 
 high-precision numbers carried into mpmath; the rebound and medians are mpf.
 """
 from __future__ import annotations
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 import json
 import sys
@@ -25,7 +26,7 @@ from qou_substrate.constants import M_P_MEV_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 import tetrahedral_3d_simplicial_binding as TB  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(50)
 CLOSURES = [4, 10, 14, 20, 25, 35, 41, 63]          # C' of the erratum (n = A/4)
 W = list(range(2, 64))
 TOP = 12

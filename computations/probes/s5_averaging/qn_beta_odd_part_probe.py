@@ -16,7 +16,8 @@ Preregistered predictions (negative if false):
 Any hit is a flag (selection), not a derivation.
 """
 from mpmath import mp, mpf, mpc, sqrt, exp, pi, nstr, fabs
-mp.dps = 50
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 def qn(n, q): return (q**n - q**(-n))/(q - 1/q)
 def m_of(q):
     x = q*q
