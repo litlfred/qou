@@ -3134,6 +3134,7 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
+import QOU.Core.NewtonDifference
 import QOU.Core.PadicNatDensity
 import QOU.Transcendental.Core.GammaLocatedCut
 import QOU.Transcendental.Core.BlochDefectJetTaylor

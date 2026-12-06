@@ -1,3 +1,4 @@
+import QOU.Core.NewtonDifference
 import MathlibExt.HasseNewtonZeta
 import QOU.Transcendental.Zeta.HasseNegativeIntegers
 import Mathlib.NumberTheory.LSeries.MellinEqDirichlet
@@ -50,29 +51,10 @@ open Finset MeasureTheory Set Filter
 
 /-- The `n`-th forward difference of `k ↦ (k+1)^{−s}` at `0`. -/
 noncomputable def delta (n : ℕ) (s : ℂ) : ℂ :=
-  ∑ k ∈ range (n + 1), (-1 : ℂ) ^ k * (n.choose k : ℂ) * ((k : ℂ) + 1) ^ (-s)
+  QOU.Core.NewtonDifference.fwdDiff n fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
 
 /-- The Newton kernel `e^{−t}(1 − e^{−t})^n`. -/
 noncomputable def kernel (n : ℕ) (t : ℝ) : ℝ := Real.exp (-t) * (1 - Real.exp (-t)) ^ n
-
-/-- Binomial expansion of the kernel into exponentials. -/
-theorem kernel_expand (n : ℕ) (t : ℝ) :
-    ∑ k ∈ range (n + 1), (-1 : ℝ) ^ k * (n.choose k : ℝ) * Real.exp (-((k : ℝ) + 1) * t) =
-      kernel n t := by
-  rw [kernel, show 1 - Real.exp (-t) = -Real.exp (-t) + 1 by ring, add_pow, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [show -((k : ℝ) + 1) * t = -t + k * (-t) by ring, Real.exp_add, Real.exp_nat_mul,
-    neg_pow, one_pow]
-  ring
-
-theorem kernel_nonneg (n : ℕ) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ kernel n t := by
-  have : Real.exp (-t) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
-  exact mul_nonneg (Real.exp_pos _).le (pow_nonneg (by linarith) _)
-
-theorem kernel_le (n : ℕ) {t : ℝ} (ht : 0 ≤ t) : kernel n t ≤ Real.exp (-t) := by
-  have h1 : Real.exp (-t) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
-  have h0 := Real.exp_pos (-t)
-  exact mul_le_of_le_one_right h0.le (pow_le_one₀ (by linarith) (by linarith))
 
 /-- **Mellin transform of the Newton kernel**: `∫₀^∞ t^{s−1} e^{−t}(1−e^{−t})^n dt = Γ(s) Δ_n(s)`
 for `Re s > 0`. -/
@@ -91,11 +73,17 @@ theorem mellin_kernel (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
         (Real.exp (-((k : ℝ) + 1) * t) : ℂ)) (fun k hk => by simp only [hz k hk, zero_mul])
       (L := SummationFilter.unconditional ℕ)
     convert this using 1
-    rw [← kernel_expand]; push_cast; rfl
+    have hx : ∀ k : ℕ, Real.exp (-((k : ℝ) + 1) * t) = Real.exp (-t) ^ (k + 1) := fun k => by
+      rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    have := QOU.Core.NewtonDifference.newtonKernel_expand n (Real.exp (-t))
+    simp only [← hx] at this
+    rw [show kernel n t = QOU.Core.NewtonDifference.newtonKernel n (Real.exp (-t)) from rfl,
+      ← this]; push_cast; rfl
   have hsum : Summable fun k : ℕ => ‖(-1 : ℂ) ^ k * (n.choose k : ℂ)‖ / ((k : ℝ) + 1) ^ s.re :=
     summable_of_ne_finset_zero (s := range (n + 1)) fun k hk => by simp [hz k hk]
   have H := hasSum_mellin hp hs hF hsum
-  rw [← H.tsum_eq, tsum_eq_sum (s := range (n + 1)), delta, Finset.mul_sum]
+  rw [← H.tsum_eq, tsum_eq_sum (s := range (n + 1)), delta,
+    QOU.Core.NewtonDifference.fwdDiff, Finset.mul_sum]
   · refine Finset.sum_congr rfl fun k _ => ?_
     push_cast
     rw [Complex.cpow_neg, div_eq_mul_inv]; ring
@@ -108,9 +96,10 @@ theorem norm_Gamma_mul_delta_le (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
   refine norm_integral_le_of_norm_le (Real.GammaIntegral_convergent hs) ?_
   refine (ae_restrict_iff' measurableSet_Ioi).mpr (Eventually.of_forall fun t ht => ?_)
   rw [smul_eq_mul, norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re,
-    Complex.one_re, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (kernel_nonneg n
-      (le_of_lt ht)), mul_comm]
-  exact mul_le_mul_of_nonneg_right (kernel_le n (le_of_lt ht)) (Real.rpow_nonneg ht.le _)
+    Complex.one_re, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ kernel n t from QOU.Core.NewtonDifference.newtonKernel_nonneg n
+      (Real.exp_pos _).le (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt ht)))), mul_comm]
+  exact mul_le_mul_of_nonneg_right (QOU.Core.NewtonDifference.newtonKernel_le n (Real.exp_pos _).le
+    (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt ht)))) (Real.rpow_nonneg ht.le _)
 
 /-- **Explicit bound on the forward differences**: `‖Δ_n(s)‖ ≤ Γ(Re s)/‖Γ(s)‖`, uniformly
 in `n`, for `Re s > 0`. -/
@@ -150,7 +139,7 @@ theorem norm_tsum_hasse_le {s : ℂ} (hs : 0 < s.re) :
 open HasseNewton in
 /-- At `s = −m` the forward difference is the rational `d(n, m)` of `MathlibExt.HasseNewtonZeta`. -/
 theorem delta_neg_nat (n m : ℕ) : delta n (-(m : ℂ)) = (d n m : ℂ) := by
-  rw [delta, d]; push_cast
+  rw [delta, QOU.Core.NewtonDifference.fwdDiff, d]; push_cast
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [neg_neg, Complex.cpow_natCast]
 
@@ -232,8 +221,10 @@ theorem hasSum_mellin_kernels {s : ℂ} (hs : 0 < s.re) :
     simp only [hFdef, hgdef]
     rw [norm_mul, Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re, Complex.one_re,
       Complex.norm_real, Real.norm_eq_abs,
-      abs_of_nonneg (mul_nonneg (by positivity) (kernel_nonneg n (le_of_lt ht)))]
-    have := kernel_le n (le_of_lt (show (0 : ℝ) < t from ht))
+      abs_of_nonneg (mul_nonneg (by positivity) (show 0 ≤ kernel n t from QOU.Core.NewtonDifference.newtonKernel_nonneg n
+        (Real.exp_pos _).le (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt ht)))))]
+    have : kernel n t ≤ Real.exp (-t) := QOU.Core.NewtonDifference.newtonKernel_le n (Real.exp_pos (-t)).le
+      (Real.exp_le_one_iff.2 (neg_nonpos.2 (le_of_lt (show (0 : ℝ) < t from ht))))
     have hp := Real.rpow_nonneg (le_of_lt (show (0 : ℝ) < t from ht)) (s.re - 1)
     nlinarith [mul_le_mul_of_nonneg_left this hp, pow_pos (show (0 : ℝ) < 1 / 2 by norm_num) (n + 1)]
   have hFi : ∀ n, Integrable (F n) (volume.restrict (Ioi 0)) := fun n =>
@@ -335,25 +326,17 @@ bound for `Re s > 0`, each step down costs one factor of `n + 1`:
 `‖Δ_n(s − i)‖ ≤ 2^i Γ(Re s)/‖Γ(s)‖ · (n+1)^i` (`norm_delta_sub_nat_le`). Polynomial growth
 against `2^{−n}` gives convergence everywhere. No contour integral is needed. -/
 
-theorem delta_zero (s : ℂ) : delta 0 s = 1 := by simp [delta]
+theorem delta_zero (s : ℂ) : delta 0 s = 1 := by
+  simp [delta, QOU.Core.NewtonDifference.fwdDiff_zero]
 
 /-- **The shift recurrence**: `Δ_{m+1}(s − 1) = (m+2) Δ_{m+1}(s) − (m+1) Δ_m(s)`. -/
 theorem delta_succ_sub_one (m : ℕ) (s : ℂ) :
     delta (m + 1) (s - 1) = (m + 2 : ℂ) * delta (m + 1) s - (m + 1 : ℂ) * delta m s := by
-  have hB : (m + 1 : ℂ) * delta m s = ∑ k ∈ range (m + 1 + 1),
-      (m + 1 : ℂ) * ((-1 : ℂ) ^ k * (m.choose k : ℂ) * ((k : ℂ) + 1) ^ (-s)) := by
-    rw [Finset.sum_range_succ, Nat.choose_succ_self, delta, Finset.mul_sum]; simp
-  rw [hB, delta, delta, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hk' : k ≤ m + 1 := Nat.lt_succ_iff.1 (Finset.mem_range.1 hk)
-  have hc : (m.choose k : ℂ) * (m + 1) = ((m + 1).choose k : ℂ) * ((m + 1 : ℂ) - k) := by
-    have := congrArg (fun x : ℕ => (x : ℂ)) (Nat.choose_mul_succ_eq m k)
-    push_cast [Nat.cast_sub hk'] at this; exact this
-  have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
-  have hp : ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s) := by
+  have hp : ∀ k : ℕ, ((k : ℂ) + 1) ^ (-(s - 1)) = ((k : ℂ) + 1) * ((k : ℂ) + 1) ^ (-s) := fun k => by
+    have hx : ((k : ℂ) + 1) ≠ 0 := by norm_cast
     rw [show -(s - 1) = 1 + -s by ring, Complex.cpow_add _ _ hx, Complex.cpow_one]
-  rw [hp]
-  linear_combination ((-1 : ℂ) ^ k * ((k : ℂ) + 1) ^ (-s)) * hc
+  have := QOU.Core.NewtonDifference.fwdDiff_shift_mul (R := ℂ) m fun k : ℕ => ((k : ℂ) + 1) ^ (-s)
+  simpa only [delta, hp, show ((m : ℂ) + 2) = (m + 2 : ℂ) from rfl] using this
 
 /-- One step down in `s` costs one factor of `n + 1`. -/
 theorem norm_delta_sub_one_le {t : ℂ} {C : ℝ} {i : ℕ}
