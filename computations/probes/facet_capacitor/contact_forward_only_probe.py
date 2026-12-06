@@ -3,12 +3,13 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 H = Path(__file__).resolve().parent
 C = H.parents[1] / "qbeta"
-KAPPA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+KAPPA_S = sys.argv[1] if len(sys.argv) > 1 else "0"
 WT = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 [sys.path.insert(0, str(p)) for p in (C, C.parent, C.parent / "substrate", C.parent.parent / "tools" / "qou-substrate" / "python")]
 import qbeta_ecat_block_cost_vector_probe as B
 mp = B.mp
 mp.mp.dps = 60
+KAPPA = mp.mpf(KAPPA_S)
 q, h, ZD = B.Q0, B.H0, B.ZD
 TOL = mp.mpf(10) ** -30
 delta = q + 1/q
@@ -136,4 +137,4 @@ out["T-S1_exceptions"] = [str(b) for b in bad_S1]
 out["T-S2_backward_survives_symmetrisation"] = bool(bad_S2)
 out["T-S2_cases"] = [str(b) for b in bad_S2]
 print({k: v for k, v in out.items() if k.startswith("T-")})
-json.dump(out, open(H / ("contact-kappa-%s.witness.json" % KAPPA), "w"), indent=1)
+json.dump(out, open(H / ("contact-kappa-%s.witness.json" % KAPPA_S), "w"), indent=1)

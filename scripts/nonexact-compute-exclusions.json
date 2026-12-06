@@ -84,6 +84,24 @@
   },
   "computations/probes/neutron_phase_space_factor_probe.py": {
    "quadrature": "the integrand carries the relativistic Fermi function (complex Gamma function); no closed form exists, so the quadrature is the computation"
+  },
+  "computations/probes/facet_capacitor/contact_forward_only_probe.py": {
+   "precision": "ILP cost evaluated at the proton q0 to 60 digits; the cost is an exact algebraic function of q, mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/eps_g_probe.py": {
+   "precision": "checks exact algebraic values (1/sqrt2, sqrt2/3, sympy) against corpus candidates; mpf only evaluates them"
+  },
+  "computations/probes/facet_capacitor/facet_capacitor_probe.py": {
+   "precision": "checks exact capacitance identities (sympy antiderivative, closed forms); mpf only evaluates them"
+  },
+  "computations/probes/facet_capacitor/interface_twist_probe.py": {
+   "precision": "evaluates exact algebraic twist factors at the proton q0; mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/qplate_probe.py": {
+   "precision": "evaluates exact rational functions of q at the proton q0; mpf is the evaluator"
+  },
+  "computations/probes/facet_capacitor/scale_spring_probe.py": {
+   "precision": "evaluates exact algebraic candidates at the proton q0 against stated targets; mpf is the evaluator"
   }
  },
  "rust": {

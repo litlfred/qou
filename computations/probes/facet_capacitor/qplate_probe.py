@@ -27,4 +27,4 @@ for k in f:
     if ok:
         for tn,tv in tgt.items():
             if abs(f[k]/tv-1)<0.01: hits.append((k,tn))
-print("z_D =",mp.nstr(zD,8),"; N passing =",N,"; hits within 1 %:",hits,"; chance expectation ~",N*0.04)
+print("z_D =",mp.nstr(zD,8),"; N passing =",N,"; hits within 1 %:",hits,"; chance expectation ~",mp.nstr(N*mpf("0.04"),3))
