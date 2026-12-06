@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "name-surface",
+  "title": "Lean name collisions across surfaces",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-name-surface-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 10.5,
+  "output_sha256": "58a449b130444549b7eb173f65b59cd6bb065fc2f7d1e694e4b8b45e7664b9f6",
+  "output_head": "def/abbrev declarations   library 39686   block siblings 2395\n  collision          identical   DRIFTED   what it costs\n  L~L                        8        18   hard import error once anything imports both\n  L~S                       90        48   sibling wins lean.ref; block checkers audit the sibling\n  S~S                       33        22   one name, two meanings; no build consequence\n  1 same-FQN library pair(s) excluded from L~L: at least one\n  side is `private`, so the names are mangled and cannot collide.",
+  "counts": {
+    "warn": 1
+  }
+}

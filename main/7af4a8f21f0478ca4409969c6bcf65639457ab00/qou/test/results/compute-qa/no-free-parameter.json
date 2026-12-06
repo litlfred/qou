@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "no-free-parameter",
+  "node": "Task_Precision",
+  "title": "No-free-parameter certificate",
+  "verdict": "warn",
+  "reason": "gate exited 1 (warn: reported, not failed)",
+  "mode": "warn",
+  "exit_codes": [
+    0,
+    1
+  ],
+  "seconds": 6.0,
+  "output_sha256": "0a519fa15cf162604d95f972142c06249bb5348d6f98f172bf3e559593ece2a0",
+  "output_head": "SELF-TEST PASSED \u2014 classifier separates 14 synthetic cases (unit/structural vs fitted) correctly.\n==========================================================================\nNO-FREE-PARAMETER CERTIFICATE \u2014 canonical prediction path (T5)\n==========================================================================\n  per entry point:\n    OK binding_K_direct               7 mods    0 untraceable   0 unresolved   (per-isotope binding)\n    OK canonical_mass                13 mods    0 untraceable   0 unresolved   (absolute nucleon mass (m_p, m_n))\n    OK meson_mass_from_hecke          9 mods    0 untraceable   0 unresolved   (meson ratios (m_K/m_pi))\n    !! per_observable_100x_status    16 mods    1 untraceable   1 unresolved   (the L2 dashboard \u2014 all seven scored observables)\n    !! qbeta_t4_stokes3_crux_probe    2 mods    3 untraceable   0 unresolved   (theta channel \u2014 the T4 inversion)\n\n  modules in closure: 19\n  unit/structural   : 28\n  adjudicated legit : 0\n  UNTRACEABLE       : 4\n\n  \u26a0 COVERAGE GAP \u2014 1 import(s) not resolved, so NOT audited:\n      flint\n    A green result below does NOT cover these. Resolve them before\n    treating this run as a certificate.",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 6.8,
+  "output_sha256": "d68a1e80b580d7cdf44988270cbef9b6bf3d034a38bd30b3a7c3244c2954d059",
+  "output_head": "NEW  QOU/Nuclear/UqSU4CasimirContentIdentity.lean  field-class: 0 -> 2\nNEW  QOU/Nuclear/WeylLevelLaw.lean  field-tactic: 0 -> 1\nNEW  QOU/Observations/QCltMarkovJonesRootPath.lean  field-tactic: 0 -> 7\nGREW QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean  field-class: 15 -> 16\nGREW QOU/StandardModel/ElectroweakVevGaps.lean  field-class: 3 -> 4\nNEW  QOU/StandardModel/NeutronInnerCharges.lean  field-class: 0 -> 1\nNEW  QOU/StandardModel/NeutronInnerCharges.lean  field-tactic: 0 -> 7\nNEW  QOU/StandardModel/NucleonMagneticMoment.lean  field-class: 0 -> 1\nSTALE HeckeTemperleyLieb/BarWeightFamily.lean  field-tactic: 7 -> 0  (run --shrink)\nSTALE MathlibExt/RothAuxiliary.lean  field-class: 2 -> 0  (run --shrink)\nSTALE MathlibExt/RothAuxiliaryInt.lean  field-class: 2 -> 0  (run --shrink)\nSTALE MathlibExt/RothSiegelBound.lean  field-class: 1 -> 0  (run --shrink)\nSTALE QOU/Confinement/QIntegerMassFormula.lean  field-tactic: 2 -> 0  (run --shrink)\nalgebraic side: 1631 files (baseline 1278, field-bound exceptions 287); totals {'field-class': 3524, 'field-tactic': 3915}; grew 115, stale 5",
+  "counts": {
+    "fail": 1
+  }
+}

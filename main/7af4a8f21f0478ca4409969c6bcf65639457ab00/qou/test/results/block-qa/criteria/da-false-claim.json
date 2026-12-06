@@ -1,0 +1,21 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-false-claim",
+ "family": "other",
+ "commit": "7af4a8f21f0478ca4409969c6bcf65639457ab00",
+ "counts": {
+  "pass": 142,
+  "warn": 18,
+  "fail": 1,
+  "unknown": 2220
+ },
+ "stale": 2220,
+ "by_reviewer": {
+  "agent:unknown": 2220,
+  "script:n/a": 417,
+  "agent:pass": 142,
+  "agent:warn": 18,
+  "agent:n/a": 2,
+  "agent:fail": 1
+ }
+}
