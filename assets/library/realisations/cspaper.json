@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean",
-      "line": 113
+      "line": 115
      },
      "package": "qou",
      "module": "QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers",
@@ -44,5 +44,12 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Combinatorics of triangulations and the Chern-Simons invariant for hyperbolic 3-manifolds",
+  "reference": "neumann-cspaper",
+  "authors": [
+   "Walter D. Neumann"
+  ]
+ }
 }

@@ -15,7 +15,7 @@
       "touchesWorkPlan": false,
       "relaxable": true,
       "incoming": [
-        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_6"
+        "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_7"
       ],
       "outgoing": [],
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"

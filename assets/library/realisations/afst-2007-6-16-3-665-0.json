@@ -59,5 +59,15 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Galois theory of q-difference equations",
+  "reference": "vanderput-reversat2007",
+  "authors": [
+   "Marius van der Put",
+   "Marc Reversat"
+  ],
+  "issued": "2007",
+  "container": "Annales de la Faculté des Sciences de Toulouse"
+ }
 }

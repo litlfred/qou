@@ -90,5 +90,17 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Peacock Patterns and Resurgence in Complex Chern–Simons Theory",
+  "reference": "garoufalidis-gu-marino2023peacock",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Jie Gu",
+   "Marcos Mariño"
+  ],
+  "issued": "2023",
+  "container": "Research in the Mathematical Sciences",
+  "url": "https://arxiv.org/abs/2012.00062"
+ }
 }

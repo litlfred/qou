@@ -62,5 +62,15 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Dilogarithm identities",
+  "reference": "kirillov1995",
+  "authors": [
+   "Anatol N. Kirillov"
+  ],
+  "issued": "1995",
+  "container": "Progress of Theoretical Physics Supplement",
+  "url": "https://doi.org/10.1143/PTPS.118.61"
+ }
 }

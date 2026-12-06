@@ -50,5 +50,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Proof of Chapoton's conjecture on Newton polygons of $q$-Ehrhart polynomials",
+  "reference": "kim-song2018",
+  "authors": [
+   "Jang Soo Kim",
+   "U-Keun Song"
+  ],
+  "issued": "2018",
+  "container": "Electronic Journal of Combinatorics",
+  "url": "https://arxiv.org/abs/1704.05621"
+ }
 }

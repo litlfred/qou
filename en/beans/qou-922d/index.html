@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-922d",
   "dcterms:title": "Issue #10973: Attack the ³H Coulomb error: Cartan vs Hecke sector, graph-circuit Coulomb, cell radius c",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T15:51:31Z",
-  "dcterms:modified": "2026-12-04T15:51:31Z",
+  "dcterms:modified": "2026-12-05T10:38:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-922d--issue-10973-attack-the-h-coulomb-error-cartan-vs-hecke-se.md"
   },
-  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/10973 (no bean was named in it).\nMerged PRs that reference it: #10906, #10965, #10967.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n**Question (owner, 2026-12-03):** How can we attack the Coulomb error? Is the error electromagnetic / Cartan? The charge is stored in the electrical graph: are we using at least the classical, if not the quantum, version of computing charge on a graph (graph circuit)?\n\n**Evidence (why this is open):** with charge symmetry proved on the edge (#10965, pp = nn = np(T=1)), the whole ³H→³He binding-split error is Coulomb: model ΔE_C = 0.94817 MeV (`computations/coulomb_energy.py`, `mirror_displacement_mev(2,1,3)`) against AME 0.76376 MeV (comparison only), +24.1 %. Pieces: q-Hankel shape f = 0.520011 (derived, A ≤ 4), uniform ball for A ≥ 5 (imported), radius λ̄_π·A^{1/3} with coefficient c = 1 (selected). #10871 (merged, Conditional) already uses an infinite FCC lattice circuit Green's function, with a selected spacing d_Bor and a postulated factor q₀⁻².\n\n**Plan (preregistered before any new number):**\n1. Decompose ΔE_C into Cartan coefficient, EM unit, shape, radius coefficient, exchange; say derived / selected / unfixed.\n2. Cartan vs Hecke sector: an exact identity for the mirror split of any pair energy, plus a fixed list of quantum (q-deformed) charge candidates.\n3. Graph circuit: finite nuclear graph (Laplacian pseudo-inverse, grounded variant) and the infinite-lattice circuit already on main, for ³H/³He and ¹⁴C/¹⁴N.\n4. A c-free test of the shape: the ratio ΔE_C(¹⁴C→¹⁴N)/ΔE_C(³H→³He), including the derived p-shell shape (test only, not wired).\n5. Try to derive c, or show it \n\n[... truncated; see the issue]"
+  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/10973 (no bean was named in it).\nMerged PRs that reference it: #10906, #10965, #10967.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n**Question (owner, 2026-12-03):** How can we attack the Coulomb error? Is the error electromagnetic / Cartan? The charge is stored in the electrical graph: are we using at least the classical, if not the quantum, version of computing charge on a graph (graph circuit)?\n\n**Evidence (why this is open):** with charge symmetry proved on the edge (#10965, pp = nn = np(T=1)), the whole ³H→³He binding-split error is Coulomb: model ΔE_C = 0.94817 MeV (`computations/coulomb_energy.py`, `mirror_displacement_mev(2,1,3)`) against AME 0.76376 MeV (comparison only), +24.1 %. Pieces: q-Hankel shape f = 0.520011 (derived, A ≤ 4), uniform ball for A ≥ 5 (imported), radius λ̄_π·A^{1/3} with coefficient c = 1 (selected). #10871 (merged, Conditional) already uses an infinite FCC lattice circuit Green's function, with a selected spacing d_Bor and a postulated factor q₀⁻².\n\n**Plan (preregistered before any new number):**\n1. Decompose ΔE_C into Cartan coefficient, EM unit, shape, radius coefficient, exchange; say derived / selected / unfixed.\n2. Cartan vs Hecke sector: an exact identity for the mirror split of any pair energy, plus a fixed list of quantum (q-deformed) charge candidates.\n3. Graph circuit: finite nuclear graph (Laplacian pseudo-inverse, grounded variant) and the infinite-lattice circuit already on main, for ³H/³He and ¹⁴C/¹⁴N.\n4. A c-free test of the shape: the ratio ΔE_C(¹⁴C→¹⁴N)/ΔE_C(³H→³He), including the derived p-shell shape (test only, not wired).\n5. Try to derive c, or show it \n\n[... truncated; see the issue]\n\n## 2026-12-05 — answered by PR #10975\n\nPR #10975 answers the Cartan-vs-Hecke question; it is complete and in the merge train but NOT yet merged (checked 2026-12-05), so this bean stays todo until it merges. What stays open after it is length c / spacing d, which belongs to qou-mbfv.\n2026-12-05 triage (thread \"Triage the 41 untracked qou issues\"): Kept open: the attack itself is open PR #10975 (Cartan vs Hecke, graph circuit, cell radius c). The merged PRs are context only (#10965 charge symmetry, #10967 chiral holonomy negative).\n\n## 2026-12-05 — closed\n\nPR #10975 merged (verified on GitHub). The remaining length c / spacing d goes to qou-mbfv and the bond-length thread."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-922d</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Issue #10973: Attack the ³H Coulomb error: Cartan vs Hecke sector, graph-circuit Coulomb, cell radius c</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></span>
+      <span>Updated <time datetime="2026-12-05T10:38:00Z">2026-12-05 10:38 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-922d--issue-10973-attack-the-h-coulomb-error-cartan-vs-hecke-se.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-922d--issue-10973-attack-the-h-coulomb-error-cartan-vs-hecke-se.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-922d</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-05T10:38:00Z">2026-12-05 10:38 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1236,6 +1236,11 @@ completed and close the issue. Otherwise record what is still open here.</p>
 <li>Try to derive c, or show it</li>
 </ol>
 <p>[... truncated; see the issue]</p>
+<h2>2026-12-05 — answered by <a href="https://github.com/litlfred/qou/pull/10975">PR #10975</a></h2>
+<p><a href="https://github.com/litlfred/qou/pull/10975">PR #10975</a> answers the Cartan-vs-Hecke question; it is complete and in the merge train but NOT yet merged (checked 2026-12-05), so this bean stays todo until it merges. What stays open after it is length c / spacing d, which belongs to <a href="../qou-mbfv/">qou-mbfv</a>.
+2026-12-05 triage (thread "Triage the 41 untracked qou issues"): Kept open: the attack itself is open <a href="https://github.com/litlfred/qou/pull/10975">PR #10975</a> (Cartan vs Hecke, graph circuit, cell radius c). The merged PRs are context only (<a href="https://github.com/litlfred/qou/issues/10965">#10965</a> charge symmetry, <a href="https://github.com/litlfred/qou/issues/10967">#10967</a> chiral holonomy negative).</p>
+<h2>2026-12-05 — closed</h2>
+<p><a href="https://github.com/litlfred/qou/pull/10975">PR #10975</a> merged (verified on GitHub). The remaining length c / spacing d goes to <a href="../qou-mbfv/">qou-mbfv</a> and the bond-length thread.</p>
 
 
 </section>

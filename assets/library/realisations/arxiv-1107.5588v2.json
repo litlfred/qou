@@ -134,5 +134,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Dimers and cluster integrable systems",
+  "reference": "goncharov-kenyon2013",
+  "authors": [
+   "Alexander B. Goncharov",
+   "Richard Kenyon"
+  ],
+  "issued": "2013",
+  "container": "Annales scientifiques de l'École normale supérieure",
+  "url": "https://arxiv.org/abs/1107.5588"
+ }
 }

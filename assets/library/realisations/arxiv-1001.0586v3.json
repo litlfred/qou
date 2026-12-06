@@ -50,5 +50,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Dense crystalline dimer packings of regular tetrahedra",
+  "reference": "chen-engel-glotzer2010",
+  "authors": [
+   "Elizabeth R. Chen",
+   "Michael Engel",
+   "Sharon C. Glotzer"
+  ],
+  "issued": "2010",
+  "url": "https://arxiv.org/abs/1001.0586"
+ }
 }

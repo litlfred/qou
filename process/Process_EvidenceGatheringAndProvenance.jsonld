@@ -15,15 +15,23 @@
       "startNode": [
         "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/StartEvent_ResearchTopic"
       ],
-      "nodeCount": 9,
-      "flowCount": 9,
+      "nodeCount": 11,
+      "flowCount": 11,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_0",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
+      "from": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/StartEvent_ResearchTopic",
+      "to": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_RescanLibrary",
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
     },
     {
       "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_1",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
-      "from": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/StartEvent_ResearchTopic",
+      "from": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_RescanLibrary",
       "to": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_ScopeShortlist",
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
     },
@@ -90,6 +98,14 @@
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
       "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
       "from": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_RecordProvenance",
+      "to": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_UsefulnessReport",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance#flow/Flow_7",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/SequenceFlow",
+      "partOf": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance",
+      "from": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/Task_UsefulnessReport",
       "to": "https://litlfred.github.io/qou/process/Process_EvidenceGatheringAndProvenance/node/EndEvent_ProvenanceLinked",
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
     }

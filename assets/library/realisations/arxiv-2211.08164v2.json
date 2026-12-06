@@ -61,5 +61,15 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "INFINITELY MANY RIEMANN SURFACES WITH A TRANSITIVE ACTION ON THE WEIERSTRASS POINTS",
+  "reference": "reyescarocca2022",
+  "authors": [
+   "Sebastián Reyes-Carocca",
+   "Pietro Speziali"
+  ],
+  "issued": "2022",
+  "url": "https://arxiv.org/abs/2211.08164"
+ }
 }

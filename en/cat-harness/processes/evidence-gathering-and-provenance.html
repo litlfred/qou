@@ -232,7 +232,7 @@
 </h1>
     
 
-<p><code class="language-plaintext highlighter-rouge">Process_EvidenceGatheringAndProvenance</code> · strict (defaulted) · 6 step(s)</p>
+<p><code class="language-plaintext highlighter-rouge">Process_EvidenceGatheringAndProvenance</code> · strict (defaulted) · 8 step(s)</p>
 
 <p>Ensure every research investigation and document-authoring pass systematically scopes its topic areas, shortlists needed literature and empirical datasets, retrieves them from scholarly and reference databases (Crossref/DOI, arXiv, INSPIRE-HEP, PubMed, Semantic Scholar/OpenAlex/Google Scholar, CODATA/PDG/AME2020), ingests them into QOU’s Knowledge Graph (<code class="language-plaintext highlighter-rouge">folio/references/</code>, <code class="language-plaintext highlighter-rouge">library/</code>, <code class="language-plaintext highlighter-rouge">test/attestations/bib-verification/</code>), assesses exact relevancy and claim scope, and records provenance in block <code class="language-plaintext highlighter-rouge">authorNotes</code> and <code class="language-plaintext highlighter-rouge">cites[]</code> links.</p>
 
@@ -299,7 +299,7 @@
 </h2>
     
 
-<p>Every one of the 6 step(s) is documented.</p>
+<p>Every one of the 8 step(s) is documented.</p>
 
 <div class="table-wrapper"><table>
   <thead>
@@ -312,10 +312,16 @@
   </thead>
   <tbody>
     <tr>
+      <td><a id="step-Task_RescanLibrary"></a><strong>Re-scan the held library for THIS question</strong><br /><code class="language-plaintext highlighter-rouge">Task_RescanLibrary</code></td>
+      <td>Research &amp; authoring agent</td>
+      <td>—</td>
+      <td>Owner, 2026-12-04: “some of it ingested long ago w/o ‘is it useful’ and for only very specific context … so that the Library can be re-looked at whenever there is a new question to see if there’s anything relevant.” Every new question re-reads the whole held library, whatever each document was ingested for: run <code class="language-plaintext highlighter-rouge">scripts/library-question-scan.py "&lt;question terms&gt;"</code> (BM25 over titles, INDEX.md briefs, manifest narratives, candidate statements and reference notes), open the top hits, and record per hit a verdict (on point / background / not relevant) in the audit doc’s literature section. A referenced (fair-use) hit holds only identity and a result index: read the uploaded copy in qou-private before judging it. “Nothing held on point” is a recorded answer.</td>
+    </tr>
+    <tr>
       <td><a id="step-Task_ScopeShortlist"></a><strong>Write topic areas &amp; shortlist papers/data</strong><br /><code class="language-plaintext highlighter-rouge">Task_ScopeShortlist</code></td>
       <td>Research &amp; authoring agent</td>
       <td>—</td>
-      <td>Check existing <code class="language-plaintext highlighter-rouge">library/</code> and <code class="language-plaintext highlighter-rouge">folio/references/</code> holdings first, then write up the topic areas under study and a concrete shortlist of papers, theorems, and datasets needed for each.</td>
+      <td>With the library re-scan’s hits in hand, write up the topic areas under study and a concrete shortlist of papers, theorems, and datasets needed for each.</td>
     </tr>
     <tr>
       <td><a id="step-Task_QueryDatabases"></a><strong>Query DOI, arXiv, PubMed, Scholar &amp; data registries</strong><br /><code class="language-plaintext highlighter-rouge">Task_QueryDatabases</code></td>
@@ -346,6 +352,12 @@
       <td>Research &amp; authoring agent</td>
       <td>—</td>
       <td>Record source provenance (exact theorem/equation/page + convention mapping) in the block’s <code class="language-plaintext highlighter-rouge">.ts</code> <code class="language-plaintext highlighter-rouge">authorNotes</code>, wire <code class="language-plaintext highlighter-rouge">cites: [...]</code>, link citations in <code class="language-plaintext highlighter-rouge">.md</code> prose (<code class="language-plaintext highlighter-rouge">\\cite{key}</code>), and validate with <code class="language-plaintext highlighter-rouge">run-validate.ts</code> + <code class="language-plaintext highlighter-rouge">gen-block-jsonld.sh --check</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="step-Task_UsefulnessReport"></a><strong>Usefulness report to the research project</strong><br /><code class="language-plaintext highlighter-rouge">Task_UsefulnessReport</code></td>
+      <td>Research &amp; authoring agent</td>
+      <td>—</td>
+      <td>Owner, 2026-12-04: “ingestion agent should report back when part of research project - was anything useful”. Per source (newly ingested or re-found by the library scan): what it proves or unblocks, which open gaps and threads it helps, and the impact; “nothing useful” is reported too. Written in the audit doc’s <code class="language-plaintext highlighter-rouge">## Usefulness report</code> and sent to the project chat; each helped thread is messaged. See <a href="https://github.com/litlfred/qou/blob/main/skills/local/document-intake.md"><code class="language-plaintext highlighter-rouge">document-intake</code></a> §Usefulness report.</td>
     </tr>
   </tbody>
 </table></div>

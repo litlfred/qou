@@ -61,5 +61,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Quantum Modular Forms and Resurgence",
+  "reference": "mcspirit-rolen2025",
+  "authors": [
+   "Eleanor McSpirit",
+   "Larry Rolen"
+  ],
+  "issued": "2025",
+  "container": "arXiv preprint",
+  "url": "https://arxiv.org/abs/2505.00799"
+ }
 }

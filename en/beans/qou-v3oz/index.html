@@ -20,7 +20,7 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-11-29T16:44:48Z",
-  "dcterms:modified": "2026-11-29T16:44:48Z",
+  "dcterms:modified": "2026-12-05T10:42:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-myts/",
     "dcterms:identifier": "qou-myts",
@@ -29,7 +29,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v3oz--neutron-c1-trace-normalisation-none-of-the-6-force.md"
   },
-  "dcterms:description": "16 candidates pre-registered; the six forced by a stated principle give at most 0.496 (−44%) where 0.885 is needed (factor ×2.40, not ×2.72). The open step is the β-decay reduction the owner named on 2026-11-21.\n\nSource: /mnt/project-files/accuracy-error-sources-2026-11-29/derive-c1.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\")."
+  "dcterms:description": "16 candidates pre-registered; the six forced by a stated principle give at most 0.496 (−44%) where 0.885 is needed (factor ×2.40, not ×2.72). The open step is the β-decay reduction the owner named on 2026-11-21.\n\nSource: /mnt/project-files/accuracy-error-sources-2026-11-29/derive-c1.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n## 2026-12-05 — housekeeping check (thread \"Tidy binding and beta beans\")\nNOT close-ready. The C1 *shape* is settled: C1 is a theorem under named choice N33 (qou-1j51; DecayConjectures.sectorDecay_isWeightTrace; PR #11747 adds that the Q-value functional must not carry the current insertion). This bean is the *normalisation*, and that is still open: ACCURACY §5.1 row 4 on main gives the conditional T³ split 0.349879 MeV vs 0.7823 (−58.40 %), missing factor 2.40 = 1.76 (Markov weight) × 1.37 (energy scale), and no positive Markov trace supplies the 1.76 (Lean, sorry-free). The energy-scale half is tied to E₀: owner ruled option A on 2026-12-04 15:09Z (U-1, W_e = q(q−1), a Reading; no number moved), see qou-mc6a / PR #11700. No live sibling; stays todo.\n\n## 2026-12-05 — correction: ×2.40 figure is stale\n\nThe \"×2.40 = 1.76 × 1.37\" (in this bean's 2026-12-05 note) and ACCURACY.md lines 325 and 452 (\"−58.40 %\") are stale: they use the older Q_β 0.32543. Live: 0.349879 vs 0.78233 MeV, ×2.236 = 2.0413 (at q = 1) × 1.0954 (flow), per docs/audits/2026-12-05-qbeta-gap-classical-localization.md. ACCURACY rows 109/110/288 \"fails ×2.404\" are stale too (qou-ewhv housekeeping). The open step sits at q = 1 in one of three places: flavour count P(1) = −3, normalisation [2]³ = 8, or unit residue g(1). All three are core-definition choices that need the user's tap. Status unchanged."
 }
 </script>
 <style>
@@ -1190,7 +1190,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-29T16:44:48Z">2026-11-29 16:44 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T16:44:48Z">2026-11-29 16:44 UTC</time></span>
+      <span>Updated <time datetime="2026-12-05T10:42:00Z">2026-12-05 10:42 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v3oz--neutron-c1-trace-normalisation-none-of-the-6-force.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-v3oz--neutron-c1-trace-normalisation-none-of-the-6-force.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1205,7 +1205,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>—</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-myts/">EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)</a> <a href="../qou-myts/"><code>qou-myts</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T16:44:48Z">2026-11-29 16:44 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T16:44:48Z">2026-11-29 16:44 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-05T10:42:00Z">2026-12-05 10:42 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1221,6 +1221,10 @@ details.bb-more > .bb-log-list {
 <section class="bb-body">
 <p>16 candidates pre-registered; the six forced by a stated principle give at most 0.496 (−44%) where 0.885 is needed (factor ×2.40, not ×2.72). The open step is the β-decay reduction the owner named on 2026-11-21.</p>
 <p>Source: /mnt/project-files/accuracy-error-sources-2026-11-29/derive-c1.md (filed 2026-11-29 by the thread "File today's explorations under milestones").</p>
+<h2>2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")</h2>
+<p>NOT close-ready. The C1 <em>shape</em> is settled: C1 is a theorem under named choice N33 (<a href="../qou-1j51/">qou-1j51</a>; DecayConjectures.sectorDecay_isWeightTrace; <a href="https://github.com/litlfred/qou/pull/11747">PR #11747</a> adds that the Q-value functional must not carry the current insertion). This bean is the <em>normalisation</em>, and that is still open: ACCURACY §5.1 row 4 on main gives the conditional T³ split 0.349879 MeV vs 0.7823 (−58.40 %), missing factor 2.40 = 1.76 (Markov weight) × 1.37 (energy scale), and no positive Markov trace supplies the 1.76 (Lean, sorry-free). The energy-scale half is tied to E₀: owner ruled option A on 2026-12-04 15:09Z (U-1, W_e = q(q−1), a Reading; no number moved), see <a href="../qou-mc6a/">qou-mc6a</a> / <a href="https://github.com/litlfred/qou/pull/11700">PR #11700</a>. No live sibling; stays todo.</p>
+<h2>2026-12-05 — correction: ×2.40 figure is stale</h2>
+<p>The "×2.40 = 1.76 × 1.37" (in this bean's 2026-12-05 note) and ACCURACY.md lines 325 and 452 ("−58.40 %") are stale: they use the older Q_β 0.32543. Live: 0.349879 vs 0.78233 MeV, ×2.236 = 2.0413 (at q = 1) × 1.0954 (flow), per docs/audits/2026-12-05-qbeta-gap-classical-localization.md. ACCURACY rows 109/110/288 "fails ×2.404" are stale too (<a href="../qou-ewhv/">qou-ewhv</a> housekeeping). The open step sits at q = 1 in one of three places: flavour count P(1) = −3, normalisation [2]³ = 8, or unit residue g(1). All three are core-definition choices that need the user's tap. Status unchanged.</p>
 
 
 </section>

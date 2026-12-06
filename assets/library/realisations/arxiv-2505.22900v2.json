@@ -50,5 +50,15 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "A closer look at Chapoton's $q$-Ehrhart polynomials",
+  "reference": "beck-kunze2025",
+  "authors": [
+   "Matthias Beck",
+   "Thomas Kunze"
+  ],
+  "issued": "2025",
+  "url": "https://arxiv.org/abs/2505.22900"
+ }
 }

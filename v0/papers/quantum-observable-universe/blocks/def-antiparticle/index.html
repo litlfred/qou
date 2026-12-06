@@ -24,7 +24,9 @@
   "kind": "definition",
   "title": "Antiparticle",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-positron-knot"
+    "papers/quantum-observable-universe/blocks/def-positron-knot",
+    "papers/quantum-observable-universe/blocks/def-categorical-proton",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "tags": [
     "antiparticle",
@@ -70,9 +72,12 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-antiparticle</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">en/quantum-observable-universe/#def:antiparticle</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition</span> <strong>Antiparticle.</strong> The <strong><dfn class="defterm" id="term-antiparticle">antiparticle</dfn></strong> of a particle word <code class="language-math math-inline">w = \sigma_{i_1}^{\varepsilon_1}\cdots\sigma_{i_k}^{\varepsilon_k} \in B_n</code> is the word with every crossing reversed and the letters kept in order:</p>
-<pre><code class="language-math math-display">  \bar w = \sigma_{i_1}^{-\varepsilon_1}\cdots\sigma_{i_k}^{-\varepsilon_k} .</code></pre>
-<p>Positive crossings mark matter and negative crossings antimatter. The map is an involution, it negates the writhe, and it fixes the strand permutation, so <code class="language-math math-inline">\bar w</code> closes to the same number of components as <code class="language-math math-inline">w</code>. The <a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a> is the antiparticle of the electron word.</p>
+<p><span class="fa-block-kind">Definition</span> <strong>Antiparticle.</strong> The <strong><dfn class="defterm" id="term-antiparticle">antiparticle</dfn></strong> of a particle word <code class="language-math math-inline">w \in B_n</code> whose strands carry weights <code class="language-math math-inline">\lambda_1, \dots, \lambda_n</code> of the fibre <code class="language-math math-inline">V</code> is the same word with every strand weight replaced by its dual, <code class="language-math math-inline">\lambda_i \mapsto -\lambda_i</code>, where <code class="language-math math-inline">\lambda_i</code> is the whole weight of the strand, so <code class="language-math math-inline">T_3</code>, the baryon number <code class="language-math math-inline">B</code> and the hypercharge <code class="language-math math-inline">Y</code> all change sign:
+The <strong><dfn class="defterm" id="term-antiparticle">antiparticle</dfn></strong> of a particle word <code class="language-math math-inline">w \in B_n</code> whose strands carry weights <code class="language-math math-inline">\lambda_1, \dots, \lambda_n</code> of the fibre <code class="language-math math-inline">V</code> is the same word with every strand weight replaced by its dual, <code class="language-math math-inline">\lambda_i \mapsto -\lambda_i</code> (so <code class="language-math math-inline">T_3 \mapsto -T_3</code>):</p>
+<pre><code class="language-math math-display">  \overline{(w;\, \lambda_1, \dots, \lambda_n)} = (w;\, -\lambda_1, \dots, -\lambda_n).</code></pre>
+<p>The map is an involution, it fixes the word, and so it fixes the closure and every Markov trace of the word. Charge, which is read from the strand weights, changes sign. Dualising <code class="language-math math-inline">T_3</code> alone would not do: it would give the anti-up the down quark's charge <code class="language-math math-inline">-\tfrac13</code> and the positron charge <code class="language-math math-inline">0</code>. The <a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a> is the antiparticle of the electron.
+The map is an involution, it fixes the word, and so it fixes the closure and every Markov trace of the word. Charge, which is read from the strand weights, changes sign. The <a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a> is the antiparticle of the electron.</p>
+<p>Reversing every crossing, <code class="language-math math-inline">\sigma_{i}^{\varepsilon} \mapsto \sigma_{i}^{-\varepsilon}</code> with the letters kept in order, is a different involution: time reversal. The positive crossing is the forward direction of time (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>, N29), so crossing reversal sends a word to its time-reversed mirror. The two involutions are independent. They must be, because the <a href="../../../../../en/quantum-observable-universe/#def:categorical-proton">Borromean word</a> <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code> is conjugate to its crossing reversal: if crossing reversal were the antiparticle map, the proton and the antiproton would have the same word and the same trace.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 
@@ -83,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:antiparticle</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Antiparticle</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-positron-knot</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-positron-knot</li><li>papers/quantum-observable-universe/blocks/def-categorical-proton</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li></ul></dd>
 <dt>tags</dt><dd><ul><li>antiparticle</li><li>crossing-reversal</li><li>chirality</li></ul></dd>
 <dt>defines</dt><dd>antiparticle</dd>
 <dt>leanRef</dt><dd>qou:QOU.StandardModel.Particles.antiparticle</dd>

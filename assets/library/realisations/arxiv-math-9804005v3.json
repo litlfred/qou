@@ -61,5 +61,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Rings with Auslander Dualizing Complexes",
+  "reference": "yekutieli-zhang1999-auslander-dualizing",
+  "authors": [
+   "Amnon Yekutieli",
+   "James J. Zhang"
+  ],
+  "issued": "1999",
+  "container": "Journal of Algebra",
+  "url": "https://arxiv.org/abs/math/9804005"
+ }
 }

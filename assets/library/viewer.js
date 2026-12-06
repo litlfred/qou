@@ -628,7 +628,8 @@ function realisedStatementHtml(s, root, blockHref){
   var where = [s.section, s.pages ? "p. " + s.pages : ""].filter(Boolean).join(", ");
   var row = s.block && blockHref ? blockHref(s.block) : null;
   var title = '<h3>' + (row ? '<a href="' + esc(row) + '">' + esc(label) + '</a>' : esc(label)) +
-    (s.name ? ' <span class="note">' + esc(s.name) + '</span>' : '') + '</h3>';
+    (s.name ? ' <span class="note">' + esc(s.name) + '</span>' : '') +
+    (s.rung ? ' <span class="pill' + (s.rung === "proved" ? ' ok' : s.rung === "defect" ? ' warn' : '') + '">' + esc(s.rung) + '</span>' : '') + '</h3>';
   var ex = s.excerpt && s.excerpt.text
     ? '<p><span class="layer">' + esc(s.excerpt.layer || "L1") + '</span>the source' + (where ? ', ' + esc(where) : '') + '</p>' +
       '<blockquote>' + esc(s.excerpt.text) + (s.excerpt.truncated ? ' \u2026' : '') + '</blockquote>' +
@@ -647,11 +648,34 @@ function realisedStatementHtml(s, root, blockHref){
   return '<div class="realised" id="real-' + esc(String(s.claim).replace(/[^A-Za-z0-9_-]+/g, "-")) + '">' + title + ex + sn +
     (s.realisations || []).map(function(f){ return realisationForm(f, root); }).join("") + '</div>';
 }
+/* The paper's own card above its Lean: who wrote it, where to read it, and
+   how far each cited result has got (owner, 2026-12-04: fair use only, with
+   links back to the source). Rungs come from cited-result-escalation. */
+var RUNG_WORDS = [["proved", "proved"], ["stated", "stated as a named hypothesis"], ["extracted", "claim node only"], ["defect", "defect (sorry or axiom)"]];
+function realisationHeadHtml(doc){
+  var src = doc && doc.source, ss = (doc && doc.statements) || [];
+  var card = "";
+  if (src && src.title) {
+    var who = (src.authors || []).join(", ");
+    var pub = [src.container, src.issued].filter(Boolean).join(", ");
+    card = '<p><b>' + esc(src.title) + '</b>' + (who ? ' \u2014 ' + esc(who) : '') + (pub ? ' <span class="note">(' + esc(pub) + ')</span>' : '') + '</p>' +
+      (src.url ? '<p>Read the source: <a href="' + esc(src.url) + '">' + esc(src.url) + '</a></p>' : '') +
+      '<p class="note">Quoted here only to identify each result; the text is the authors\u2019.</p>';
+  }
+  var counts = {};
+  ss.forEach(function(s){ if (s.rung) counts[s.rung] = (counts[s.rung] || 0) + 1; });
+  var tally = RUNG_WORDS.filter(function(r){ return counts[r[0]]; }).map(function(r){
+    return '<span><b>' + counts[r[0]] + '</b> ' + esc(r[1]) + '</span>';
+  }).join("");
+  if (!card && !tally) return "";
+  return '<div class="real-head">' + card + (tally ? '<p class="real-tally">' + tally + '</p>' : '') + '</div>';
+}
 function realisationsHtml(doc, root, blockHref, heading){
   var ss = (doc && doc.statements) || [];
   if (!ss.length) return "";
-  return (heading === false ? '' : '<h2>Formal and computable forms <span class="note">(' + ss.length + ' statement' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
-    '<p class="note">Each statement as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>') +
+  return (heading === false ? '' : '<h2>This paper\u2019s Lean <span class="note">(' + ss.length + ' cited result' + (ss.length === 1 ? '' : 's') + ')</span></h2>' +
+    realisationHeadHtml(doc) +
+    '<p class="note">Each result as the source gives it (L1), its reading in words (L2) and its executable form (L3).</p>') +
     ss.map(function(s){ return realisedStatementHtml(s, root, blockHref); }).join("");
 }
 /* A badge on the statement's own row in the block table, pointing up at it. */
@@ -688,7 +712,7 @@ function loadRealisations(id){
     markRealisedRows(doc, rowId);
   }).catch(function(e){
     el.hidden = false;
-    el.innerHTML = '<h2>Formal and computable forms</h2><p class="empty">Could not read them for ' + esc(id) +
+    el.innerHTML = '<h2>This paper’s Lean</h2><p class="empty">Could not read them for ' + esc(id) +
       ' — ' + esc(String(e && e.message || e)) + '. This is a failure to read, not an absence.</p>';
   });
 }

@@ -175,5 +175,14 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Geometry of higher helicities",
+  "reference": "khesin2003",
+  "authors": [
+   "Boris A. Khesin"
+  ],
+  "issued": "2003",
+  "container": "Moscow Mathematical Journal"
+ }
 }

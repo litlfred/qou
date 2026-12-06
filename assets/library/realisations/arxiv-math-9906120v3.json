@@ -52,5 +52,15 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Discrete orthogonal polynomial ensembles and the Plancherel measure",
+  "reference": "johansson2001",
+  "authors": [
+   "Kurt Johansson"
+  ],
+  "issued": "2001",
+  "container": "Annals of Mathematics",
+  "url": "https://arxiv.org/abs/math/9906120"
+ }
 }

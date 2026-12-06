@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-ur83",
   "dcterms:title": "Each content block gets its own page at its IRI, as a backup when the paper page fails to load",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T13:45:00Z",
-  "dcterms:modified": "2026-12-03T15:30:00Z",
+  "dcterms:modified": "2026-12-05T10:22:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ufju/",
     "dcterms:identifier": "qou-ufju",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ur83--each-content-block-gets-its-own-page-at-its-iri-as.md"
   },
-  "dcterms:description": "Owner, 2026-12-01, verbatim: \"loading...\" and \"Shuold have a back up way to see source ifload failes.. each content block has an IRI and should have its own visdualiser/page\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nAt the core pin bebd361 the paper page fills blocks lazily (\"Loading…\" placeholder) and, when a chunk fails, replaces itself with index.hydrated.html (the whole document on one page; scripts/build-document-site.ts lines ~1006, ~1129). So a failed load has one fallback already. What is missing: a page per block at its IRI (with the block's source link), so a link to one block works without the 22 MB hydrated page.\nPlatform work in folio-assistant-core. Not started.\n\n2026-12-03 (session_0151ZZJy). Built in folio-assistant-core PR https://github.com/litlfred/folio-assistant-core/pull/931 (issue #930), branch claude/block-page-fallback-2026-12-03. (1) Each block's page at its IRI (v0/papers/<doc>/blocks/<id>/) now shows the block's text, with math, and a Source link to the file on GitHub; before, it showed only metadata. (2) When a block fails to load, the paper page no longer jumps to the 22 MB whole-document page. The block shows a note with links to its own page and to the whole-document page. Tests: 5 new, pass; 16 build-document-site tests fail the same before and after (environment: init-folio prefix binding). Screenshots: /mnt/project-files/ui-milestone/ui2/{before,after}-block-{stale,fail,iri-page}.png. Loader images come from the published page with the loader swapped in, not from a rebuild. Open until merged, qou is re-pinned, and the site is rebuilt."
+  "dcterms:description": "Owner, 2026-12-01, verbatim: \"loading...\" and \"Shuold have a back up way to see source ifload failes.. each content block has an IRI and should have its own visdualiser/page\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nAt the core pin bebd361 the paper page fills blocks lazily (\"Loading…\" placeholder) and, when a chunk fails, replaces itself with index.hydrated.html (the whole document on one page; scripts/build-document-site.ts lines ~1006, ~1129). So a failed load has one fallback already. What is missing: a page per block at its IRI (with the block's source link), so a link to one block works without the 22 MB hydrated page.\nPlatform work in folio-assistant-core. Not started.\n\n2026-12-03 (session_0151ZZJy). Built in folio-assistant-core PR https://github.com/litlfred/folio-assistant-core/pull/931 (issue #930), branch claude/block-page-fallback-2026-12-03. (1) Each block's page at its IRI (v0/papers/<doc>/blocks/<id>/) now shows the block's text, with math, and a Source link to the file on GitHub; before, it showed only metadata. (2) When a block fails to load, the paper page no longer jumps to the 22 MB whole-document page. The block shows a note with links to its own page and to the whole-document page. Tests: 5 new, pass; 16 build-document-site tests fail the same before and after (environment: init-folio prefix binding). Screenshots: /mnt/project-files/ui-milestone/ui2/{before,after}-block-{stale,fail,iri-page}.png. Loader images come from the published page with the loader swapped in, not from a rebuild. Open until merged, qou is re-pinned, and the site is rebuilt.\n\n\n\n## 2026-12-05 — closed (UI milestone thread, session_0151ZZJx)\n\nThe fix PR is merged and qou main's index.lock.json pins a commit that carries it (GitHub compare: pinned sha is ahead of the merge commit). gh-pages was rebuilt 2026-12-05 10:03Z. Closed under bean qou-ufju."
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-ur83</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-in-progress">in progress</span>
+    <span class="bb-pill is-status is-completed">completed</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Each content block gets its own page at its IRI, as a backup when the paper page fails to load</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></span>
-      <span>Updated <time datetime="2026-12-03T15:30:00Z">2026-12-03 15:30 UTC</time></span>
+      <span>Updated <time datetime="2026-12-05T10:22:29Z">2026-12-05 10:22 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ur83--each-content-block-gets-its-own-page-at-its-iri-as.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-ur83--each-content-block-gets-its-own-page-at-its-iri-as.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-ur83</code></td></tr>
-      <tr><th scope="row">Status</th><td>in progress</td></tr>
+      <tr><th scope="row">Status</th><td>completed</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-ufju/">UI and site presentation</a> <a href="../qou-ufju/"><code>qou-ufju</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-03T13:45:00Z">2026-12-03 13:45 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-03T15:30:00Z">2026-12-03 15:30 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-05T10:22:29Z">2026-12-05 10:22 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1224,6 +1224,8 @@ details.bb-more > .bb-log-list {
 <p>At the core pin bebd361 the paper page fills blocks lazily ("Loading…" placeholder) and, when a chunk fails, replaces itself with index.hydrated.html (the whole document on one page; scripts/build-document-site.ts lines ~1006, ~1129). So a failed load has one fallback already. What is missing: a page per block at its IRI (with the block's source link), so a link to one block works without the 22 MB hydrated page.
 Platform work in folio-assistant-core. Not started.</p>
 <p>2026-12-03 (session_0151ZZJy). Built in folio-assistant-core PR <a href="https://github.com/litlfred/folio-assistant-core/pull/931">https://github.com/litlfred/folio-assistant-core/pull/931</a> (<a href="https://github.com/litlfred/qou/issues/930">issue #930</a>), branch claude/block-page-fallback-2026-12-03. (1) Each block's page at its IRI (v0/papers//blocks//) now shows the block's text, with math, and a Source link to the file on GitHub; before, it showed only metadata. (2) When a block fails to load, the paper page no longer jumps to the 22 MB whole-document page. The block shows a note with links to its own page and to the whole-document page. Tests: 5 new, pass; 16 build-document-site tests fail the same before and after (environment: init-folio prefix binding). Screenshots: /mnt/project-files/ui-milestone/ui2/{before,after}-block-{stale,fail,iri-page}.png. Loader images come from the published page with the loader swapped in, not from a rebuild. Open until merged, qou is re-pinned, and the site is rebuilt.</p>
+<h2>2026-12-05 — closed (UI milestone thread, session_0151ZZJx)</h2>
+<p>The fix PR is merged and qou main's index.lock.json pins a commit that carries it (GitHub compare: pinned sha is ahead of the merge commit). gh-pages was rebuilt 2026-12-05 10:03Z. Closed under bean <a href="../qou-ufju/">qou-ufju</a>.</p>
 
 
 </section>

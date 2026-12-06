@@ -27,7 +27,8 @@
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
-    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "meson",
@@ -78,7 +79,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition</span> <strong>Meson (categorical).</strong> A <strong><dfn class="defterm" id="term-categorical-meson">meson</dfn></strong> is a valence-2 <a href="../../../../../en/quantum-observable-universe/#def:hadron">hadron</a>: a quark and an antiquark. Its braid word is the Hopf class</p>
 <pre><code class="language-math math-display">  \mathfrak{M}_\pm = \sigma_0^{\pm 2} \in B_2 ,</code></pre>
-<p>equivalently <code class="language-math math-inline">\sigma_0^{\pm 2}\sigma_1 \in B_3</code> by one Markov stabilisation. The closure is the Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> (<a href="../../../../../en/quantum-observable-universe/#sec:knot-notation-convention">knot notation</a>). The two signs are the two chiralities, <code class="language-math math-inline">\pi^+ = \sigma_0^2</code> and <code class="language-math math-inline">\pi^- = \sigma_0^{-2}</code>. They are mirror images, and conjugation exchanges them.</p>
+<p>equivalently <code class="language-math math-inline">\sigma_0^{\pm 2}\sigma_1 \in B_3</code> by one Markov stabilisation. The closure is the Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> (<a href="../../../../../en/quantum-observable-universe/#sec:knot-notation-convention">knot notation</a>). The charged pions share the word <code class="language-math math-inline">\sigma_0^{2}</code>: <code class="language-math math-inline">\pi^+</code> carries the weights <code class="language-math math-inline">(u, \bar d)</code> and <code class="language-math math-inline">\pi^- = \overline{\pi^+}</code> the dual weights <code class="language-math math-inline">(d, \bar u)</code> (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>). The mirror word <code class="language-math math-inline">\sigma_0^{-2}</code> is the time reversal of <code class="language-math math-inline">\sigma_0^{2}</code>, not the other charge.</p>
 <p><strong>Why this word.</strong> A quark and an antiquark are two constituents, so the closure has two components, and they are linked, so the components do not split. Among such closures the Hopf link has the fewest crossings, namely two. Read with that principle (<a href="../../../../../en/quantum-observable-universe/#sec:introduction-named-choices">named choices</a>, N26), the meson word is unique up to chirality. The word does not carry colour: every braid word is invertible in the Hecke algebra, <code class="language-math math-inline">\sigma(\sigma - h) = 1</code>, so it has a nonzero image in every Wedderburn block. Whether the pair is a colour singlet is therefore a property of the module, not of the word.</p>
 <p><strong>Normal form.</strong> With <code class="language-math math-inline">h = q - q^{-1}</code> and the Hecke relation <code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + \mathbf{1}</code>,</p>
 <pre><code class="language-math math-display">  \mathfrak{M}_+ = \mathbf{1} + h\,\sigma_0 ,
@@ -95,7 +96,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>def:categorical-meson</dd>
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Meson (categorical)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hadron</li><li>papers/quantum-observable-universe/blocks/def-quark-antiquark-production</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-hadron</li><li>papers/quantum-observable-universe/blocks/def-quark-antiquark-production</li><li>papers/quantum-observable-universe/blocks/sec-knot-notation-convention</li><li>papers/quantum-observable-universe/blocks/sec-introduction-named-choices</li><li>papers/quantum-observable-universe/blocks/def-antiparticle</li></ul></dd>
 <dt>tags</dt><dd><ul><li>meson</li><li>hadron</li><li>knot</li><li>categorical</li><li>quark-antiquark</li></ul></dd>
 <dt>defines</dt><dd>categorical-meson</dd>
 <dt>leanRef</dt><dd>qou:QOU.Torsion.CategoricalMeson</dd>

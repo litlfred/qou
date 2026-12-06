@@ -1,8 +1,0 @@
-TY  - JOUR
-ID  - arxiv-0903.0246v1
-AU  - Macarro∗, L. Narváez
-TI  - Hasse–Schmidt derivations, divided powers and diﬀerential smoothness
-DA  - D:20211127
-UR  - https://arxiv.org/abs/0903.0246
-AB  - Let k be a commutative ring, A a commutative k-algebra and D the ﬁltered ring of k-linear diﬀerential operators of A. We prove that: (1) The graded ring gr D admits a canonical embedding θ into the graded dual of the symmetric algebra of the module ΩA/k of diﬀerentials of A over k, which has a canonical divided power structure. (2) There is a canonical morphism ϑ from the divided power algebra of the module of k-linear Hasse-Schmidt integrable derivations of A to gr D. (3) Morphisms θ and ϑ ﬁt into a canonical commutative diagram.
-ER  - 

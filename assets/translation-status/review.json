@@ -2015,7 +2015,7 @@
      "strings": "folio-assistant-core/process/publication-workflow.json"
     }
    ],
-   "templatesOnly": 32
+   "templatesOnly": 37
   },
   {
    "name": "cat-harness",
@@ -2735,7 +2735,7 @@
      "strings": "cat-harness/start/installation.json"
     }
    ],
-   "templatesOnly": 104
+   "templatesOnly": 108
   },
   {
    "name": "folio-assistant-sci",
@@ -2800,7 +2800,7 @@
      "strings": "folio-assistant-sci/block-kinds.json"
     }
    ],
-   "templatesOnly": 6
+   "templatesOnly": 8
   }
  ]
 }

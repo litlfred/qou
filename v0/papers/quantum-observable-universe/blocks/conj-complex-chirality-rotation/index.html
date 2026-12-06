@@ -73,7 +73,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:complex-chirality-rotation">en/quantum-observable-universe/#conj:complex-chirality-rotation</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture</span> <strong>Chirality as continuous phase rotation in the pre-observable sector.</strong> Let <code class="language-math math-inline">q = |q|e^{i\theta}</code> be a complex <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> with <code class="language-math math-inline">|q| > 1</code> and <code class="language-math math-inline">\theta \in (-\pi, \pi]</code> (<a href="../../../../../en/quantum-observable-universe/#rem:complex-aether-interpretation">complex aether interpretation</a>).</p>
-<p>In the pre-observable sector (before the dagger positive-definiteness axiom), the phase <code class="language-math math-inline">\theta</code> controls the particle-antiparticle distinction:</p>
+<p>In the pre-observable sector (before the dagger positive-definiteness axiom), the phase <code class="language-math math-inline">\theta</code> controls the distinction between a word and its mirror, which is its time reversal (the <a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a> keeps the word, so <code class="language-math math-inline">\theta</code> does not separate a particle from its antiparticle):</p>
 <ol>
 <li>
 <p><strong>Crossing energy phase.</strong> For a torus knot <code class="language-math math-inline">T_{p,k}</code> with <a href="../../../../../en/quantum-observable-universe/#def:crossing-energy">crossing energy</a> <code class="language-math math-inline">\mathcal{S}_c(T_{p,k}; q)</code>, the complex extension is:</p>
@@ -86,22 +86,22 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Chirality interpolation.</strong> The chirality operator <code class="language-math math-inline">\mathcal{X}_\varphi \colon \theta \mapsto \theta + \varphi</code> acts on the phase of <code class="language-math math-inline">q</code>:</p>
 <ul>
 <li><code class="language-math math-inline">\varphi = 0</code>: Identity action.</li>
-<li><code class="language-math math-inline">\varphi = \pi / n_c</code>: Particle and antiparticle crossing energies equalize in magnitude and oppose in phase.</li>
+<li><code class="language-math math-inline">\varphi = \pi / n_c</code>: The crossing energies of a word and its mirror equalize in magnitude and oppose in phase.</li>
 <li><code class="language-math math-inline">\varphi = \pi</code>: Full chirality reversal (<code class="language-math math-inline">q \mapsto |q|e^{i(\theta + \pi)}</code>).</li>
 </ul>
-<p>The discrete <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>/<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-positron-knot">positron</a> flip (<a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil-electron-positron">chirality remark</a>) is the endpoint <code class="language-math math-inline">\varphi = \pi</code> of this rotation.</p>
+<p>The discrete flip of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> word to its mirror, the time-reversed electron (<a href="../../../../../en/quantum-observable-universe/#rem:chirality-trefoil-electron-positron">chirality remark</a>), is the endpoint <code class="language-math math-inline">\varphi = \pi</code> of this rotation.</p>
 </li>
 <li>
-<p><strong>CPT as <code class="language-math math-inline">\mathbb{Z}_2</code> quotient.</strong> The observable sector (<code class="language-math math-inline">\theta = 0</code>) detects only the <code class="language-math math-inline">\mathbb{Z}_2</code> quotient of this <code class="language-math math-inline">\mathrm{U}(1)</code> action. Charge conjugation C is the residue of continuous chirality rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation <code class="language-math math-inline">\mathcal{X}_\pi \circ P \circ T</code> is a symmetry of the categorical action (<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>).</p>
+<p><strong>CPT as <code class="language-math math-inline">\mathbb{Z}_2</code> quotient.</strong> The observable sector (<code class="language-math math-inline">\theta = 0</code>) detects only the <code class="language-math math-inline">\mathbb{Z}_2</code> quotient of this <code class="language-math math-inline">\mathrm{U}(1)</code> action. The residue of continuous chirality rotation is the mirror, which is time reversal; charge conjugation C acts on strand weights and is not reached by the rotation. Parity P and time reversal T descend from pre-observable continuous operations. The CPT theorem means the total rotation <code class="language-math math-inline">\mathcal{X}_\pi \circ P \circ T</code> is a symmetry of the categorical action (<a href="../../../../../en/quantum-observable-universe/#def:categorical-action">categorical action</a>).</p>
 </li>
 </ol>
-<p><strong>Experimental discriminant.</strong> Any pre-observable phase <code class="language-math math-inline">\theta</code> surviving in the observable sector appears as a CP-violating phase in crossing-energy ratios. For the electron-positron system:</p>
+<p><strong>Experimental discriminant.</strong> Any pre-observable phase <code class="language-math math-inline">\theta</code> surviving in the observable sector appears as a CP-violating phase in crossing-energy ratios. For the electron and its mirror:</p>
 <pre><code class="language-math math-display">  \delta_{\mathrm{CP}}
   = 
   \frac{|\mathcal{S}_c(T_{2,3})| - |\mathcal{S}_c(T_{2,3}^{\sigma})|}{|\mathcal{S}_c(T_{2,3})| + |\mathcal{S}_c(T_{2,3}^{\sigma})|}
    \sim 
   \mathcal{O}(\theta^2).</code></pre>
-<p>This vanishes to first order, matching electron-positron mass equality. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.</p>
+<p>This vanishes to first order. The electron and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-positron-knot">positron</a> share a word, so their crossing energies agree for every <code class="language-math math-inline">\theta</code> and their mass equality is exact; the ratio above compares the electron with its time reversal. It contributes at second order to hadronic CP violation, where multiple crossing numbers interact.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 

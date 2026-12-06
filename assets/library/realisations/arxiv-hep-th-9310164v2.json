@@ -52,5 +52,16 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Spherical categories",
+  "reference": "barrett1993",
+  "authors": [
+   "John W. Barrett",
+   "Bruce W. Westbury"
+  ],
+  "issued": "1999",
+  "container": "Advances in Mathematics",
+  "url": "https://arxiv.org/abs/hep-th/9310164"
+ }
 }

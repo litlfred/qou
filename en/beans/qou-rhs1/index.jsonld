@@ -14,7 +14,8 @@
   "dcterms:modified": "2026-12-05T00:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tnz0/",
-    "dcterms:identifier": "qou-tnz0"
+    "dcterms:identifier": "qou-tnz0",
+    "dcterms:title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts"
   },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rhs1--strangle-rh-analytic-modules-per-theorem.md"

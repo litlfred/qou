@@ -268,4 +268,8 @@ html[data-fa-scheme="light"] .lib-page {
 .lib-page .realised figure.snap img { display: block; max-width: 100%; height: auto; border: 1px solid rgba(127,127,127,.35); background: #fff; }
 .lib-page .realised .pill { border: 1px solid currentColor; border-radius: 8px; padding: 0 .4em; font-size: .75rem; }
 .lib-page .pill.l3 { font-size: .72rem; }
+.lib-page .real-head { border: 1px solid rgba(127,127,127,.35); border-radius: 6px; padding: .6rem .8rem; margin: .6rem 0 1rem; }
+.lib-page .real-head p { margin: .2rem 0; }
+.lib-page .real-tally { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.lib-page .real-tally b { font-size: 1.15rem; }
 

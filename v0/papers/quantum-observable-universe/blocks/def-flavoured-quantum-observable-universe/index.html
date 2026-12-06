@@ -27,6 +27,9 @@
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold"
   ],
+  "cites": [
+    "references/greenberg1964"
+  ],
   "tags": [
     "eightfold",
     "flavour",
@@ -35,7 +38,7 @@
   ],
   "defines": [
     "flavoured-quantum-observable-universe",
-    "flavour-fundamental"
+    "colour-fundamental"
   ],
   "leanRef": "qou:QOU.FlavouredQuantumObservableUniverse",
   "text": "flavoured-quantum-observable-universe.md",
@@ -75,7 +78,7 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition</span> <strong>Flavoured quantum observable universe.</strong> <em>A <dfn class="defterm" id="term-flavoured-quantum-observable-universe">flavoured quantum observable universe</dfn> is a
 <a href="../../../../../en/quantum-observable-universe/#def:quantum-observable-universe">quantum observable universe</a> together with a second object
-<code class="language-math math-inline">W</code> of its category, the <dfn class="defterm" id="term-flavour-fundamental">flavour fundamental</dfn>, and the following
+<code class="language-math math-inline">W</code> of its category, the <dfn class="defterm" id="term-colour-fundamental">colour fundamental</dfn>, and the following
 data:</em></p>
 <ol>
 <li><em>an antisymmetrisation <code class="language-math math-inline">\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W</code>,
@@ -87,9 +90,12 @@ an epimorphism;</em></li>
 is kept unchanged for the fundamental <code class="language-math math-inline">V</code>.</em></p>
 <blockquote>
 <p><strong>Scope.</strong> This is an <strong>axiom datum</strong>, not a derivation. Nothing in the framework produces
-<code class="language-math math-inline">W</code>; the block postulates it. Every flavour-<code class="language-math math-inline">\mathrm{SU}(3)</code> statement proved from it ---
+<code class="language-math math-inline">W</code>; the block postulates it. Every <code class="language-math math-inline">\mathrm{SU}(3)</code> statement proved from it ---
 the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-meson">meson</a> octet, the baryon octet and decuplet, the split-bundle hypercharge relations ---
-is a consequence of the <em>extended</em> axioms, and is labelled that way.</p>
+is a consequence of the <em>extended</em> axioms, and is labelled that way. Since the 2026-12-05 owner ruling
+<code class="language-math math-inline">W</code> is read as the colour triple, so the octet and decuplet statements are the arithmetic of a
+three-dimensional object with these weights and apply to the derived, approximate flavour triple;
+they count colour monomials when read on <code class="language-math math-inline">W</code> itself.</p>
 </blockquote>
 <p><strong>Why each clause is there.</strong> At the level of a fibre of dimension <code class="language-math math-inline">n</code>, the volume constraint
 <code class="language-math math-inline">\Lambda^3 W \cong \mathbf{1}</code> forces <code class="language-math math-inline">n = 3</code>, exactly as <code class="language-math math-inline">\Lambda^2 V \cong \mathbf{1}</code> forces
@@ -103,7 +109,7 @@ genuinely new structure, which is the content of the <code class="language-math 
 <p><strong>A model of clause 3.</strong> The octonionic colour triple realises clause 3 at the level of linear
 algebra: the stabilizer <code class="language-math math-inline">\mathfrak{su}(3) \subset \mathrm{Der}(\mathbb{O})</code> of a unit imaginary
 leaves no nonzero bilinear pairing <code class="language-math math-inline">\mathbf{3} \otimes \mathbf{3} \to \mathbf{1}</code> invariant.
-Whether the flavour triple and the colour triple coincide is a separate open problem.</p>
+One object <code class="language-math math-inline">W</code> serves both roles (owner ruling 2026-12-05: keep shared, do not split): it is read as the colour fundamental and as the carrier of the light flavour weights, and the two readings are not separated. With antisymmetric matter strands, three quarks on <code class="language-math math-inline">W</code> span only <code class="language-math math-inline">\Lambda^3 W</code>, a single state; the decuplet as a colour singlet in <code class="language-math math-inline">\mathrm{Sym}^3 F \otimes \Lambda^3 C</code> <span class="cite" data-keys="greenberg1964">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/greenberg1964/">Greenberg 1964</a>]</span> needs a separate flavour triple <code class="language-math math-inline">F</code>, so the multiplet statements here count colour monomials on <code class="language-math math-inline">W</code> and an exact flavour object stays Open. Flavour <code class="language-math math-inline">\mathrm{SU}(3)</code> is approximate.</p>
 <p><strong>Clause 3 from a central phase.</strong> Clause 3 can be traded for a reason. Let <code class="language-math math-inline">z</code> be a
 monoidal natural automorphism of the identity functor that acts on <code class="language-math math-inline">W</code> by a scalar <code class="language-math math-inline">\omega</code>.
 Naturality on <code class="language-math math-inline">\pi_3</code> followed by <code class="language-math math-inline">\varepsilon_3</code> forces <code class="language-math math-inline">(\omega^3 - 1)\cdot \mathrm{id}_{\mathbf{1}} = 0</code>,
@@ -165,8 +171,9 @@ antisymmetric one. The fundamental <code class="language-math math-inline">V</co
 <dt>kind</dt><dd>definition</dd>
 <dt>title</dt><dd>Flavoured quantum observable universe</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/prop-schur-weyl-eightfold</li></ul></dd>
+<dt>cites</dt><dd>references/greenberg1964</dd>
 <dt>tags</dt><dd><ul><li>eightfold</li><li>flavour</li><li>axiom-datum</li><li>volume-form</li></ul></dd>
-<dt>defines</dt><dd><ul><li>flavoured-quantum-observable-universe</li><li>flavour-fundamental</li></ul></dd>
+<dt>defines</dt><dd><ul><li>flavoured-quantum-observable-universe</li><li>colour-fundamental</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.FlavouredQuantumObservableUniverse</dd>
 <dt>text</dt><dd>flavoured-quantum-observable-universe.md</dd>
 <dt>provenance</dt><dd>authored</dd>

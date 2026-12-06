@@ -39,5 +39,14 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Iwahori–Hecke Algebras and Schur Algebras of the Symmetric Group",
+  "reference": "mathas1999",
+  "authors": [
+   "Andrew Mathas"
+  ],
+  "issued": "1999",
+  "url": "https://doi.org/10.1090/ulect/015"
+ }
 }

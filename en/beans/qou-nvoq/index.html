@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-07T08:37:42Z",
-  "dcterms:modified": "2026-11-29T10:23:50Z",
+  "dcterms:modified": "2026-12-05T10:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-v2om/",
     "dcterms:identifier": "qou-v2om",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nvoq--a4-pairing-term-the-proved-delta-lambda-chirality.md"
   },
-  "dcterms:description": "**ROAST:** a single Z/2 from n(lambda) cannot carry the TWO independent parities (N,Z) that the BW pairing term needs (+ / 0 / -). The naive version may be structurally dead. Check whether A-parity supplies the second bit BEFORE running. Insertion point: nowhere -- may already be proved. Cheapest option (hours, bookkeeping).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "**ROAST:** a single Z/2 from n(lambda) cannot carry the TWO independent parities (N,Z) that the BW pairing term needs (+ / 0 / -). The naive version may be structurally dead. Check whether A-parity supplies the second bit BEFORE running. Insertion point: nowhere -- may already be proved. Cheapest option (hours, bookkeeping).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-05 — housekeeping check (thread \"Tidy binding and beta beans\")\nCross-reference, route untested. The pairing thread (PR #11746, bean qou-r6r0) found the j = 0 bond channel cannot carry pairing (single bond ≤ 0.48 MeV, seniority 10–14 % of need, both scope (a)), and that the isospin-triplet interface scalar μ₊ gives P = −U-1·ln μ₊ = 1.2785 MeV vs 1.16–1.22 needed for A > 56 (not blind; light band 40 % short); a Conditional row is being written. That is a different object from the Δ_λ chirality sign, so this bean's route is neither confirmed nor excluded. The ROAST above (one Z/2 cannot carry the two parities N, Z) is still the first check. Offered to the pairing thread as a sibling; until it claims, unowned. Stays todo.\n\n## 2026-12-05 — first check answered by bookkeeping (pairing thread, PR #11746)\n`QOU/Nuclear/T1InterfacePairing.lean` (sorry-free) proves the β⁻ pairing shift is +P (odd-odd parent), −P (even-even), 0 (odd A). That is three values fixed by two bits: A parity (zero vs nonzero) and, at even A, N parity (sign). So a single Z/2 sign cannot carry it alone; a Δ_λ sign could supply the second bit only together with an A-parity factor. The ROAST's worry is confirmed as stated, and this bean's route survives only as \"Δ_λ sign × A-parity\". The μ₊ route (conj:t1-interface-pairing) is now wired as a Conditional row (median 59.0 %); it is a different object and does not settle this bean. Not claimed by the pairing thread; stays todo."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-08-07T08:37:42Z">2026-08-07 08:37 UTC</time></span>
-      <span>Updated <time datetime="2026-11-29T10:23:50Z">2026-11-29 10:23 UTC</time></span>
+      <span>Updated <time datetime="2026-12-05T10:20:00Z">2026-12-05 10:20 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nvoq--a4-pairing-term-the-proved-delta-lambda-chirality.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-nvoq--a4-pairing-term-the-proved-delta-lambda-chirality.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-v2om/">EPIC: close the low-isotope binding defect — five fronts, formalize-first</a> <a href="../qou-v2om/"><code>qou-v2om</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-08-07T08:37:42Z">2026-08-07 08:37 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-11-29T10:23:50Z">2026-11-29 10:23 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-05T10:20:00Z">2026-12-05 10:20 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1223,6 +1223,10 @@ details.bb-more > .bb-log-list {
 <p><strong>ROAST:</strong> a single Z/2 from n(lambda) cannot carry the TWO independent parities (N,Z) that the BW pairing term needs (+ / 0 / -). The naive version may be structurally dead. Check whether A-parity supplies the second bit BEFORE running. Insertion point: nowhere -- may already be proved. Cheapest option (hours, bookkeeping).</p>
 <h2>2026-11-29 — claim released (owner card: reset claims quiet > 3 h)</h2>
 <p>Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with <code>beans update &#x3C;id> --status in-progress</code> if you are working it.</p>
+<h2>2026-12-05 — housekeeping check (thread "Tidy binding and beta beans")</h2>
+<p>Cross-reference, route untested. The pairing thread (<a href="https://github.com/litlfred/qou/pull/11746">PR #11746</a>, bean <a href="../qou-r6r0/">qou-r6r0</a>) found the j = 0 bond channel cannot carry pairing (single bond ≤ 0.48 MeV, seniority 10–14 % of need, both scope (a)), and that the isospin-triplet interface scalar μ₊ gives P = −U-1·ln μ₊ = 1.2785 MeV vs 1.16–1.22 needed for A > 56 (not blind; light band 40 % short); a Conditional row is being written. That is a different object from the Δ_λ chirality sign, so this bean's route is neither confirmed nor excluded. The ROAST above (one Z/2 cannot carry the two parities N, Z) is still the first check. Offered to the pairing thread as a sibling; until it claims, unowned. Stays todo.</p>
+<h2>2026-12-05 — first check answered by bookkeeping (pairing thread, <a href="https://github.com/litlfred/qou/pull/11746">PR #11746</a>)</h2>
+<p><a href="https://github.com/litlfred/qou/blob/HEAD/folio/quantum-observable-universe/lean/QOU/Nuclear/T1InterfacePairing.lean"><code>QOU/Nuclear/T1InterfacePairing.lean</code></a> (sorry-free) proves the β⁻ pairing shift is +P (odd-odd parent), −P (even-even), 0 (odd A). That is three values fixed by two bits: A parity (zero vs nonzero) and, at even A, N parity (sign). So a single Z/2 sign cannot carry it alone; a Δ_λ sign could supply the second bit only together with an A-parity factor. The ROAST's worry is confirmed as stated, and this bean's route survives only as "Δ_λ sign × A-parity". The μ₊ route (conj:t1-interface-pairing) is now wired as a Conditional row (median 59.0 %); it is a different object and does not settle this bean. Not claimed by the pairing thread; stays todo.</p>
 
 
 </section>

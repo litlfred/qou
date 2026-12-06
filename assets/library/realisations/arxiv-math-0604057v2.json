@@ -61,5 +61,15 @@
     "marked": true
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Volume conjecture, regulator and SL2(C)-character variety of a knot",
+  "reference": "li-wang2006",
+  "authors": [
+   "Weiping Li",
+   "Qingxue Wang"
+  ],
+  "issued": "2006",
+  "url": "https://arxiv.org/abs/math/0604057"
+ }
 }

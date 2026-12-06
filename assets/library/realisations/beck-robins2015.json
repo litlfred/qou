@@ -114,5 +114,14 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+  "reference": "beck-robins2015",
+  "authors": [
+   "Matthias Beck",
+   "Sinai Robins"
+  ],
+  "issued": "2015"
+ }
 }

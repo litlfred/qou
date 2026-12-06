@@ -12,11 +12,13 @@
   ],
   "label": "conj:ruled-trace-deuteron-bond",
   "kind": "conjecture",
-  "title": "Ruled trace of the deuteron γγ bond",
+  "title": "The ruled-trace deuteron bond",
   "tags": [
-    "nuclear-binding"
+    "binding",
+    "deuteron",
+    "tower-unit"
   ],
-  "leanRef": "qou:QOU.Observations.ConditionalRowConjectures.RuledTraceBond",
+  "leanRef": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
   "text": "ruled-trace-deuteron-bond.md",
   "provenance": "authored"
 }

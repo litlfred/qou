@@ -88,6 +88,14 @@
       "isTest": false
     },
     {
+      "module": "bootstrap-tools/schemas/message.ts",
+      "instance": "bootstrap-tools",
+      "name": "message",
+      "graphNode": "schema",
+      "summary": "The markdown message: the root I/O contract of any skill a person or an",
+      "isTest": false
+    },
+    {
       "module": "bootstrap-tools/schemas/model-registry.ts",
       "instance": "bootstrap-tools",
       "name": "model-registry",
@@ -4979,6 +4987,79 @@
       "unresolved": [],
       "external": [
         "RELATIVE_INSIDE",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "name": "MessageLinkSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "href",
+          "type": "z.string().describe(\"A URL or a path in the repository.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "label",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "name": "MessageSchema",
+      "module": "bootstrap-tools/schemas/message.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "markdown",
+          "type": "z .string() .describe(\"The message itself, in markdown: the request, the answer, the report, the question.\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "z .string()"
+        },
+        {
+          "name": "links",
+          "type": "z .array(MessageLinkSchema) .optional() .describe(\"Things the message points at, kept apart from the prose so a reader …",
+          "optional": true,
+          "array": true,
+          "card": "0..*"
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [
+        "bootstrap-tools/schemas/message.ts#MessageLinkSchema"
+      ],
+      "unresolved": [],
+      "external": [
         "z"
       ],
       "source": "zod",
@@ -34709,11 +34790,21 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "The `contentType` this adapter specialises, if any."
+        },
+        {
+          "name": "initDirectories",
+          "type": "ContentAdapterInitDirectory[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "doc": "Directories a NEW folio of this content type declares from its first"
         }
       ],
       "extendsNames": [],
       "values": [],
-      "refs": [],
+      "refs": [
+        "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory"
+      ],
       "unresolved": [],
       "external": [],
       "source": "typescript",
@@ -34765,6 +34856,14 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "initDirectories",
+          "type": "z .array( z .object({ id: z.string().min(1), path: z .string() .min(2) .refine( (p) => p.endsWith(\"/\") && !p.startsWith…",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "z .array( z .object({ id: string().min(1), path: z .string() .min(2) .refine( (p) => p.endsWith(\"/\") && !p.startsWith…"
         }
       ],
       "extendsNames": [],
@@ -34775,6 +34874,63 @@
         "z"
       ],
       "source": "zod",
+      "exported": true
+    },
+    {
+      "id": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory",
+      "name": "ContentAdapterInitDirectory",
+      "module": "cat-harness-tools/schemas/kg/cat-harness.ts",
+      "kind": "interface",
+      "doc": "One directory a new folio's declaration gets from its adapter: the declaration's own `directories[]` entry shape.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Folio-relative, ending in `/`."
+        },
+        {
+          "name": "graphTypologies",
+          "type": "string[]",
+          "optional": false,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        }
+      ],
+      "extendsNames": [],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [],
+      "source": "typescript",
       "exported": true
     },
     {
@@ -57997,6 +58153,15 @@
           }
         },
         {
+          "name": "source",
+          "type": "z .object({ title: z.string().min(1), authors: z.array(z.string()).optional(), issued: z.string().optional(), container…",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "z .object({ title: string().min(1), authors: array(string()).optional(), issued: string().optional(), container…",
+          "doc": "Who wrote the source and where to read it (owner, 2026-12-04: \"only fair"
+        },
+        {
           "name": "statements",
           "type": "z.array(RealisedStatementSchema)",
           "optional": false,
@@ -58352,6 +58517,18 @@
           "links": {
             "string": "https://zod.dev/api#strings"
           }
+        },
+        {
+          "name": "rung",
+          "type": "z.string().optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "The ladder rung of the citation (`cited-result-escalation`): `extracted`, `stated`, `proved`, `defect`."
         },
         {
           "name": "block",
@@ -60764,7 +60941,7 @@
         },
         {
           "name": "format",
-          "type": "z.enum([\"xlsx\", \"ods\", \"csv\", \"fixed-width\"])",
+          "type": "z.enum([\"xlsx\", \"ods\", \"csv\", \"fixed-width\", \"sqlite\"])",
           "optional": false,
           "array": false,
           "card": "1..1",
@@ -143787,6 +143964,14 @@
       "array": true
     },
     {
+      "from": "bootstrap-tools/schemas/message.ts#MessageSchema",
+      "to": "bootstrap-tools/schemas/message.ts#MessageLinkSchema",
+      "via": "links",
+      "kind": "field",
+      "optional": true,
+      "array": true
+    },
+    {
       "from": "bootstrap-tools/schemas/model-registry.ts#ModelEntrySchema",
       "to": "bootstrap-tools/schemas/model-registry.ts#ModelIdSchema",
       "via": "id",
@@ -147673,6 +147858,14 @@
       "kind": "field",
       "optional": true,
       "array": false
+    },
+    {
+      "from": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterDeclaration",
+      "to": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentAdapterInitDirectory",
+      "via": "initDirectories",
+      "kind": "field",
+      "optional": true,
+      "array": true
     },
     {
       "from": "cat-harness-tools/schemas/kg/cat-harness.ts#ContentDirectory",

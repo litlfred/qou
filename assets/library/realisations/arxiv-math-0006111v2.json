@@ -16,12 +16,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Observations/BianeConcentration.lean",
-      "line": 141
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
+      "line": 104
      },
      "package": "qou",
-     "module": "QOU.Observations.BianeConcentration",
-     "href": "en/lean/qou/#/m/QOU.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem1",
+     "module": "QOU.Transcendental.Observations.BianeConcentration",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem1",
      "description": {
       "layer": "L2",
       "text": "**Biane, Theorem 1** (moments concentrate). Named hypothesis."
@@ -61,12 +61,12 @@
      "keyword": "def",
      "status": "stated",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/Observations/BianeConcentration.lean",
-      "line": 154
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
+      "line": 117
      },
      "package": "qou",
-     "module": "QOU.Observations.BianeConcentration",
-     "href": "en/lean/qou/#/m/QOU.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem2",
+     "module": "QOU.Transcendental.Observations.BianeConcentration",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.Observations.BianeConcentration/QOU.Observations.BianeConcentration.BianeTheorem2",
      "description": {
       "layer": "L2",
       "text": "**Biane, Theorem 2** (characters concentrate) — the bound the corpus actually quotes.\nNamed hypothesis.\n\ntriage item 31 asks for one)."
@@ -84,5 +84,14 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Approximate factorization and concentration for characters of symmetric groups",
+  "reference": "biane2000",
+  "authors": [
+   "Philippe Biane"
+  ],
+  "issued": "2000",
+  "url": "https://arxiv.org/abs/math/0006111"
+ }
 }

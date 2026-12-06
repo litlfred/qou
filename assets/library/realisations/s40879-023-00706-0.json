@@ -111,5 +111,16 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Bring's curve: old and new",
+  "reference": "braden-disney-hogg-2022",
+  "authors": [
+   "Harry W. Braden",
+   "Linden Disney-Hogg"
+  ],
+  "issued": "2024",
+  "container": "European Journal of Mathematics",
+  "url": "https://arxiv.org/abs/2208.13692"
+ }
 }

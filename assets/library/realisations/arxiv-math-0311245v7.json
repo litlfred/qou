@@ -17,7 +17,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/SuqHaarReal.lean",
-      "line": 58
+      "line": 81
      },
      "package": "qou",
      "module": "QOU.Transcendental.MassTheory.MTower.SuqHaarReal",
@@ -107,5 +107,16 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Cluster ensembles, quantization and the dilogarithm",
+  "reference": "fock-goncharov2009",
+  "authors": [
+   "Vladimir V. Fock",
+   "Alexander B. Goncharov"
+  ],
+  "issued": "2009",
+  "container": "Annales scientifiques de l'École normale supérieure",
+  "url": "https://arxiv.org/abs/math/0311245"
+ }
 }

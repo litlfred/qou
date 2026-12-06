@@ -12,6 +12,86 @@
     {
      "layer": "L3",
      "form": "lean",
+     "name": "QOU.MassTheory.RacahSchultenGordon.QSchultenGordon",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordon.lean",
+      "line": 236
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.RacahSchultenGordon",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordon/QOU.MassTheory.RacahSchultenGordon.QSchultenGordon",
+     "description": {
+      "layer": "L2",
+      "text": "**Named hypothesis: the q-Schulten–Gordon recursion in Racah form.**\n\n\nTaylor–Woodward (2005), Prop. 4.1.1, states the recursion for the unitary 6j symbol\n`Δ(j,j₂,j₃) Δ(j,j₅,j₆) Δ(j₂,j₄,j₆) Δ(j₃,j₄,j₅) · S(j)`. Dividing by the `Δ` product, the\nratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dnF` and\n`upF·upF` (square roots cancel), giving the statement below. TW print the second face of\n`Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the\nexact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.\nStatus: the rows with `j ≥ 1` and plain Racah sums at `j ± 1` are proved in\n`RacahSchultenGordonProof.lean` (`qSchultenGordon_proved`, q-Zeilberger certificate); the\nLeonard column follows unconditionally (`racahCol_eq_overlap_proved`). This `Δ = 0` form is\nproved in full in `RacahSchultenGordonBoundary.lean` (`qSchultenGordon_holds`): above the top\nthe Racah window is empty."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.RacahSchultenGordon.mapU",
+     "keyword": "abbrev",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonRing.lean",
+      "line": 39
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.RacahSchultenGordonRing",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.mapU",
+     "usedBy": [
+      {
+       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonRing.lean",
+      "line": 183
+     },
+     "package": "qou",
+     "module": "QOU.MassTheory.RacahSchultenGordonRing",
+     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordonRing/QOU.MassTheory.RacahSchultenGordon.qSchultenGordon_ring",
+     "description": {
+      "layer": "L2",
+      "text": "**The q-Schulten–Gordon recursion over every commutative ring.** For every unit `q` of\nevery commutative ring `R`, the balanced Racah column satisfies the Taylor–Woodward recursion\nin the `Δ = 0` convention. No hypothesis on `q`: it is the image of the generic case under\n`T ↦ q`. Over a field this contains `qSchultenGordon_holds`."
+     },
+     "usedBy": [
+      {
+       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
+       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
+       "document": "quantum-observable-universe",
+       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
+       "how": "cites",
+       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
+      }
+     ]
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
      "name": "QOU.MassTheory.RacahSchultenGordon.nn",
      "keyword": "def",
      "status": "stated",
@@ -41,7 +121,7 @@
      "status": "proved",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordonProof.lean",
-      "line": 454
+      "line": 455
      },
      "package": "qou",
      "module": "QOU.MassTheory.RacahSchultenGordonProof",
@@ -192,34 +272,6 @@
        "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
       }
      ]
-    },
-    {
-     "layer": "L3",
-     "form": "lean",
-     "name": "QOU.MassTheory.RacahSchultenGordon.QSchultenGordon",
-     "keyword": "def",
-     "status": "stated",
-     "source": {
-      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory/RacahSchultenGordon.lean",
-      "line": 229
-     },
-     "package": "qou",
-     "module": "QOU.MassTheory.RacahSchultenGordon",
-     "href": "en/lean/qou/#/m/QOU.MassTheory.RacahSchultenGordon/QOU.MassTheory.RacahSchultenGordon.QSchultenGordon",
-     "description": {
-      "layer": "L2",
-      "text": "**Named hypothesis: the q-Schulten–Gordon recursion in Racah form.**\n\n\nTaylor–Woodward (2005), Prop. 4.1.1, states the recursion for the unitary 6j symbol\n`Δ(j,j₂,j₃) Δ(j,j₅,j₆) Δ(j₂,j₄,j₆) Δ(j₃,j₄,j₅) · S(j)`. Dividing by the `Δ` product, the\nratios `Q(j) Δ(j-1)/Δ(j)` and `Q(j+1) Δ(j+1)/Δ(j)` are the products `dnF·dnF` and\n`upF·upF` (square roots cancel), giving the statement below. TW print the second face of\n`Q` as `[j₂₄+j₃₄−j₂₃+1][j₂₄+j₃₄−j₂₃]`; the form consistent with face symmetry (and with the\nexact checks in the audit) is `[j₂₄+j₂₃−j₃₄][j₂₄+j₃₄−j₂₃+1]`, used here.\nStatus: the rows with `j ≥ 1` and plain Racah sums at `j ± 1` are proved in\n`RacahSchultenGordonProof.lean` (`qSchultenGordon_proved`, q-Zeilberger certificate); the\nLeonard column follows unconditionally (`racahCol_eq_overlap_proved`). This `Δ = 0` form is\nproved in full in `RacahSchultenGordonBoundary.lean` (`qSchultenGordon_holds`): above the top\nthe Racah window is empty."
-     },
-     "usedBy": [
-      {
-       "label": "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
-       "title": "Ito–Terwilliger $q$-tetrahedron algebra $\\\\boxtimes_q$: five-edge $U_q(L(\\\\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality",
-       "document": "quantum-observable-universe",
-       "path": "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts",
-       "how": "cites",
-       "href": "en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge"
-      }
-     ]
     }
    ],
    "pages": "18",
@@ -230,5 +282,16 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "$6j$ symbols for $U_q(\\mathfrak{sl}_2)$ and non-Euclidean tetrahedra",
+  "reference": "taylor-woodward2005",
+  "authors": [
+   "Yuka U. Taylor",
+   "Christopher T. Woodward"
+  ],
+  "issued": "2005",
+  "container": "Selecta Mathematica (N.S.)",
+  "url": "https://arxiv.org/abs/math/0305113"
+ }
 }

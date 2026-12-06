@@ -497,7 +497,7 @@
 <a href=#495 id=495 data-nosnippet>495</a>            // Numerically: log_q × κ_q = ln × κ  (the ln(q) cancels), so the
 <a href=#496 id=496 data-nosnippet>496</a>            // final Q-value prediction is unchanged from the bare-ln formulation.
 <a href=#497 id=497 data-nosnippet>497</a>            </span><span class="kw">let </span>ln_q = engine.q.ln();
-<a href=#498 id=498 data-nosnippet>498</a>            <span class="kw">let </span>kappa_q = <span class="number">0.510999 </span>/ <span class="number">3.0 </span>* ln_q;  <span class="comment">// κ_q = ln(q) × m_e/3
+<a href=#498 id=498 data-nosnippet>498</a>            <span class="kw">let </span>kappa_q = hecke_engine::kg::value_f64(<span class="kw-2">&amp;</span>qou_constants::codata::M_E_MEV) / <span class="number">3.0 </span>* ln_q;  <span class="comment">// κ_q = ln(q) × m_e/3, m_e from the KG (issue #11247)
 <a href=#499 id=499 data-nosnippet>499</a>            </span><span class="kw">let </span>f_deg2 = <span class="number">0.5904_f64</span>; <span class="kw">let </span>f_pauli = <span class="number">0.6382_f64</span>;
 <a href=#500 id=500 data-nosnippet>500</a>            <span class="kw">let </span>magic = [<span class="number">2</span>,<span class="number">8</span>,<span class="number">20</span>,<span class="number">28</span>,<span class="number">50</span>,<span class="number">82</span>,<span class="number">126</span>];
 <a href=#501 id=501 data-nosnippet>501</a>            <span class="kw">let </span>shell_degree = |n: usize| -&gt; usize {
@@ -508,9 +508,9 @@
 <a href=#506 id=506 data-nosnippet>506</a>
 <a href=#507 id=507 data-nosnippet>507</a>            <span class="kw">struct </span>B { z: usize, n: usize, name: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str, q_exp: f64 }
 <a href=#508 id=508 data-nosnippet>508</a>            <span class="kw">let </span>benchmarks = [
-<a href=#509 id=509 data-nosnippet>509</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:<span class="number">0.01861</span>},B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:<span class="number">0.15648</span>},
-<a href=#510 id=510 data-nosnippet>510</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:<span class="number">0.31817</span>},B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:<span class="number">0.54590</span>},
-<a href=#511 id=511 data-nosnippet>511</a>                B{z:<span class="number">55</span>,n:<span class="number">82</span>,name:<span class="string">"¹³⁷Cs→¹³⁷Ba"</span>,q_exp:<span class="number">0.51400</span>},B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:<span class="number">1.16270</span>},
+<a href=#509 id=509 data-nosnippet>509</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+<a href=#510 id=510 data-nosnippet>510</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:qou_named_inputs::Q_CO60_MEV},B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
+<a href=#511 id=511 data-nosnippet>511</a>                B{z:<span class="number">55</span>,n:<span class="number">82</span>,name:<span class="string">"¹³⁷Cs→¹³⁷Ba"</span>,q_exp:<span class="number">0.51400</span>},B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:qou_named_inputs::Q_BI210_MEV},
 <a href=#512 id=512 data-nosnippet>512</a>            ];
 <a href=#513 id=513 data-nosnippet>513</a>            <span class="macro">println!</span>(<span class="string">"Q-VALUES (transfer matrix, log_q basis, κ_q={:.6} MeV, ln(q)={:.6}, q₀={:.5})"</span>, kappa_q, ln_q, engine.q);
 <a href=#514 id=514 data-nosnippet>514</a>            <span class="macro">println!</span>(<span class="string">"{:&gt;16} {:&gt;8} {:&gt;8} {:&gt;8} {:&gt;8} {:&gt;7}"</span>, <span class="string">"Decay"</span>,<span class="string">"Q_pred"</span>,<span class="string">"Q_exp"</span>,<span class="string">"log_q"</span>,<span class="string">"F"</span>,<span class="string">"Error"</span>);
@@ -569,8 +569,8 @@
 <a href=#567 id=567 data-nosnippet>567</a>            //
 <a href=#568 id=568 data-nosnippet>568</a>            // The neutrino term vanishes: S_q(unknot) = 1, ln(1) = 0.
 <a href=#569 id=569 data-nosnippet>569</a>
-<a href=#570 id=570 data-nosnippet>570</a>            </span><span class="kw">let </span>m_e_mev = <span class="number">0.510999_f64</span>;
-<a href=#571 id=571 data-nosnippet>571</a>            <span class="kw">let </span>kappa = m_e_mev / <span class="number">3.0</span>;                     <span class="comment">// κ = m_e / 3
+<a href=#570 id=570 data-nosnippet>570</a>            </span><span class="kw">let </span>m_e_mev = hecke_engine::kg::value_f64(<span class="kw-2">&amp;</span>qou_constants::codata::M_E_MEV); <span class="comment">// KG, default CODATA edition (issue #11247)
+<a href=#571 id=571 data-nosnippet>571</a>            </span><span class="kw">let </span>kappa = m_e_mev / <span class="number">3.0</span>;                     <span class="comment">// κ = m_e / 3
 <a href=#572 id=572 data-nosnippet>572</a>            </span><span class="kw">let </span>hbar_q = <span class="number">1.0 </span>- engine.qi;                  <span class="comment">// ℏ_q = 1 − q⁻¹
 <a href=#573 id=573 data-nosnippet>573</a>
 <a href=#574 id=574 data-nosnippet>574</a>            // S_q(e) = ln|J(T_{2,3}, q₀)|
@@ -617,12 +617,12 @@
 <a href=#615 id=615 data-nosnippet>615</a>
 <a href=#616 id=616 data-nosnippet>616</a>            <span class="kw">struct </span>B { z: usize, n: usize, name: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str, q_exp: f64 }
 <a href=#617 id=617 data-nosnippet>617</a>            <span class="kw">let </span>benchmarks = [
-<a href=#618 id=618 data-nosnippet>618</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:<span class="number">0.01861</span>},
-<a href=#619 id=619 data-nosnippet>619</a>                B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:<span class="number">0.15648</span>},
-<a href=#620 id=620 data-nosnippet>620</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:<span class="number">0.31817</span>},
-<a href=#621 id=621 data-nosnippet>621</a>                B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:<span class="number">0.54590</span>},
+<a href=#618 id=618 data-nosnippet>618</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+<a href=#619 id=619 data-nosnippet>619</a>                B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+<a href=#620 id=620 data-nosnippet>620</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:qou_named_inputs::Q_CO60_MEV},
+<a href=#621 id=621 data-nosnippet>621</a>                B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
 <a href=#622 id=622 data-nosnippet>622</a>                B{z:<span class="number">55</span>,n:<span class="number">82</span>,name:<span class="string">"¹³⁷Cs→¹³⁷Ba"</span>,q_exp:<span class="number">0.51400</span>},
-<a href=#623 id=623 data-nosnippet>623</a>                B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:<span class="number">1.16270</span>},
+<a href=#623 id=623 data-nosnippet>623</a>                B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:qou_named_inputs::Q_BI210_MEV},
 <a href=#624 id=624 data-nosnippet>624</a>            ];
 <a href=#625 id=625 data-nosnippet>625</a>
 <a href=#626 id=626 data-nosnippet>626</a>            <span class="macro">println!</span>(<span class="string">"{:&gt;16} {:&gt;8} {:&gt;8} {:&gt;8} {:&gt;8} {:&gt;7} {:&gt;7} {:&gt;7} {:&gt;10} {:&gt;8}"</span>,
@@ -731,13 +731,13 @@
 <a href=#729 id=729 data-nosnippet>729</a>            <span class="macro">println!</span>(<span class="string">"    |ΔS(D)| × κ = {:.6} MeV"</span>, delta_binding_D.abs() * kappa);
 <a href=#730 id=730 data-nosnippet>730</a>            <span class="macro">println!</span>();
 <a href=#731 id=731 data-nosnippet>731</a>
-<a href=#732 id=732 data-nosnippet>732</a>            <span class="comment">// Deuterium binding energy: B = m_p + m_n − m_D = 2.22457 MeV
-<a href=#733 id=733 data-nosnippet>733</a>            </span><span class="kw">let </span>b_deuterium_exp = <span class="number">2.22457_f64</span>;
-<a href=#734 id=734 data-nosnippet>734</a>            <span class="kw">let </span>b_deuterium_pred = delta_binding_D.abs() * kappa;
+<a href=#732 id=732 data-nosnippet>732</a>            <span class="comment">// Deuterium binding energy, AME2020 mass-excess route (library/mass_1.mas20.txt): 2.224566229 MeV
+<a href=#733 id=733 data-nosnippet>733</a>            </span><span class="kw">let </span>b_deuterium_exp = hecke_engine::kg::value_f64(<span class="kw-2">&amp;</span>qou_constants::ame2020::B_2H_MEV); <span class="comment">// KG library/ame-2020 (issue #11247)
+<a href=#734 id=734 data-nosnippet>734</a>            </span><span class="kw">let </span>b_deuterium_pred = delta_binding_D.abs() * kappa;
 <a href=#735 id=735 data-nosnippet>735</a>            <span class="kw">let </span>err_d = (b_deuterium_pred - b_deuterium_exp) / b_deuterium_exp * <span class="number">100.0</span>;
 <a href=#736 id=736 data-nosnippet>736</a>            <span class="macro">println!</span>(<span class="string">"  Deuterium binding energy:"</span>);
 <a href=#737 id=737 data-nosnippet>737</a>            <span class="macro">println!</span>(<span class="string">"    B(D)_pred = |ΔS(D)| × κ = {:.6} MeV"</span>, b_deuterium_pred);
-<a href=#738 id=738 data-nosnippet>738</a>            <span class="macro">println!</span>(<span class="string">"    B(D)_exp  = 2.22457 MeV"</span>);
+<a href=#738 id=738 data-nosnippet>738</a>            <span class="macro">println!</span>(<span class="string">"    B(D)_exp  = {} MeV (AME2020)"</span>, qou_constants::ame2020::B_2H_MEV.value);
 <a href=#739 id=739 data-nosnippet>739</a>            <span class="macro">println!</span>(<span class="string">"    Error: {:+.1}%"</span>, err_d);
 <a href=#740 id=740 data-nosnippet>740</a>            <span class="macro">println!</span>();
 <a href=#741 id=741 data-nosnippet>741</a>
@@ -764,8 +764,8 @@
 <a href=#762 id=762 data-nosnippet>762</a>            // Method: same log-ratio transfer-matrix approach as L0 `qvalues`,
 <a href=#763 id=763 data-nosnippet>763</a>            // but with 3A strands and quark-level type classification.
 <a href=#764 id=764 data-nosnippet>764</a>
-<a href=#765 id=765 data-nosnippet>765</a>            </span><span class="kw">let </span>m_e_mev = <span class="number">0.510999_f64</span>;            <span class="comment">// electron rest mass (CODATA 2022)
-<a href=#766 id=766 data-nosnippet>766</a>            </span><span class="kw">let </span>q_neutron_mev = <span class="number">0.78233341_f64</span>;    <span class="comment">// Q(n→p e⁻ ν̄) (CODATA 2022)
+<a href=#765 id=765 data-nosnippet>765</a>            </span><span class="kw">let </span>m_e_mev = hecke_engine::kg::value_f64(<span class="kw-2">&amp;</span>qou_constants::codata::M_E_MEV); <span class="comment">// electron rest mass, KG default CODATA edition (issue #11247)
+<a href=#766 id=766 data-nosnippet>766</a>            </span><span class="kw">let </span>q_neutron_mev = hecke_engine::kg::neutron_beta_q_mev(); <span class="comment">// Q(n→p e⁻ ν̄) = m_n − m_p − m_e from the KG, exact difference, one rounding
 <a href=#767 id=767 data-nosnippet>767</a>            </span><span class="kw">let </span>min_q_threshold = <span class="number">0.001_f64</span>;        <span class="comment">// MeV, filter near-zero noise
 <a href=#768 id=768 data-nosnippet>768</a>
 <a href=#769 id=769 data-nosnippet>769</a>            </span><span class="kw">let </span>ln_q = engine.q.ln();
@@ -847,12 +847,12 @@
 <a href=#845 id=845 data-nosnippet>845</a>            <span class="comment">// ── Benchmark nuclei ────────────────────────────────────
 <a href=#846 id=846 data-nosnippet>846</a>            </span><span class="kw">struct </span>B { z: usize, n: usize, name: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str, q_exp: f64 }
 <a href=#847 id=847 data-nosnippet>847</a>            <span class="kw">let </span>benchmarks = [
-<a href=#848 id=848 data-nosnippet>848</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:<span class="number">0.01861</span>},
-<a href=#849 id=849 data-nosnippet>849</a>                B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:<span class="number">0.15648</span>},
-<a href=#850 id=850 data-nosnippet>850</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:<span class="number">0.31817</span>},
-<a href=#851 id=851 data-nosnippet>851</a>                B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:<span class="number">0.54590</span>},
+<a href=#848 id=848 data-nosnippet>848</a>                B{z:<span class="number">1</span>,n:<span class="number">2</span>,name:<span class="string">"³H→³He"</span>,q_exp:qou_named_inputs::AME2020_QBETA_H3_MEV},
+<a href=#849 id=849 data-nosnippet>849</a>                B{z:<span class="number">6</span>,n:<span class="number">8</span>,name:<span class="string">"¹⁴C→¹⁴N"</span>,q_exp:qou_named_inputs::AME2020_QBETA_C14_MEV},
+<a href=#850 id=850 data-nosnippet>850</a>                B{z:<span class="number">27</span>,n:<span class="number">33</span>,name:<span class="string">"⁶⁰Co→⁶⁰Ni"</span>,q_exp:qou_named_inputs::Q_CO60_MEV},
+<a href=#851 id=851 data-nosnippet>851</a>                B{z:<span class="number">38</span>,n:<span class="number">52</span>,name:<span class="string">"⁹⁰Sr→⁹⁰Y"</span>,q_exp:qou_named_inputs::AME2020_QBETA_Sr90_MEV},
 <a href=#852 id=852 data-nosnippet>852</a>                B{z:<span class="number">55</span>,n:<span class="number">82</span>,name:<span class="string">"¹³⁷Cs→¹³⁷Ba"</span>,q_exp:<span class="number">0.51400</span>},
-<a href=#853 id=853 data-nosnippet>853</a>                B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:<span class="number">1.16270</span>},
+<a href=#853 id=853 data-nosnippet>853</a>                B{z:<span class="number">83</span>,n:<span class="number">127</span>,name:<span class="string">"²¹⁰Bi→²¹⁰Po"</span>,q_exp:qou_named_inputs::Q_BI210_MEV},
 <a href=#854 id=854 data-nosnippet>854</a>            ];
 <a href=#855 id=855 data-nosnippet>855</a>
 <a href=#856 id=856 data-nosnippet>856</a>            <span class="macro">println!</span>(<span class="string">"{:&gt;16} {:&gt;4} {:&gt;5} {:&gt;10} {:&gt;10} {:&gt;10} {:&gt;10} {:&gt;7} {:&gt;10} {:&gt;7}"</span>,

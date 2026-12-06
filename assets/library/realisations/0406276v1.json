@@ -76,5 +76,16 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "The Gauss linking integral on the 3-sphere and in hyperbolic 3-space",
+  "reference": "deturck-gluck2008",
+  "authors": [
+   "Dennis DeTurck",
+   "Herman Gluck"
+  ],
+  "issued": "2008",
+  "container": "Journal of Mathematical Physics",
+  "url": "https://arxiv.org/abs/math/0406276"
+ }
 }

@@ -10,7 +10,7 @@
       "title": "Evidence Gathering, Multi-Database KG Ingestion & Authoring Provenance",
       "description": "Mandatory evidence-gathering, multi-database literature/data retrieval, Knowledge Graph ingestion, relevancy assessment, and authoring provenance workflow for QOU research and authoring agents (owner directive 2026-11-28). Use whenever researching an open mathematical or physical topic, surveying prior art, or authoring/updating content blocks grounded in external papers or reference datasets.",
       "instructionsPath": "skills/local/evidence-gathering-and-provenance.md",
-      "instructionLines": 95,
+      "instructionLines": 102,
       "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
       "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
       "hasInstructions": true,

@@ -1,6 +1,6 @@
 {
   "$schema": "folio-translation-status/v1",
-  "changedAt": "2026-12-05",
+  "changedAt": "2026-12-06",
   "scope": "cat-harness/translations",
   "tile": {
     "translation-sources": {
@@ -127,7 +127,7 @@
           "untranslated": 0
         }
       ],
-      "templates": 116,
+      "templates": 120,
       "catalogues": 15,
       "entries": 733,
       "translated": 684,
@@ -251,7 +251,7 @@
           "untranslated": 0
         }
       ],
-      "templates": 117,
+      "templates": 121,
       "catalogues": 15,
       "entries": 742,
       "translated": 693,
@@ -381,7 +381,7 @@
           "untranslated": 0
         }
       ],
-      "templates": 119,
+      "templates": 123,
       "catalogues": 16,
       "entries": 766,
       "translated": 717,
@@ -504,7 +504,7 @@
           "untranslated": 0
         }
       ],
-      "templates": 116,
+      "templates": 120,
       "catalogues": 15,
       "entries": 733,
       "translated": 684,
@@ -629,7 +629,7 @@
           "untranslated": 0
         }
       ],
-      "templates": 117,
+      "templates": 121,
       "catalogues": 15,
       "entries": 735,
       "translated": 686,
@@ -695,7 +695,7 @@
               "official": "no"
             }
           ],
-          "templates": 38,
+          "templates": 43,
           "catalogues": 6,
           "entries": 361,
           "translated": 361,
@@ -754,7 +754,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 38,
+          "templates": 43,
           "catalogues": 6,
           "entries": 346,
           "translated": 346,
@@ -813,7 +813,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 38,
+          "templates": 43,
           "catalogues": 6,
           "entries": 346,
           "translated": 346,
@@ -872,7 +872,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 38,
+          "templates": 43,
           "catalogues": 6,
           "entries": 346,
           "translated": 346,
@@ -932,7 +932,7 @@
               "official": "no"
             }
           ],
-          "templates": 38,
+          "templates": 43,
           "catalogues": 6,
           "entries": 361,
           "translated": 359,
@@ -962,7 +962,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 7,
+          "templates": 9,
           "catalogues": 1,
           "entries": 7,
           "translated": 7,
@@ -986,7 +986,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 7,
+          "templates": 9,
           "catalogues": 1,
           "entries": 7,
           "translated": 7,
@@ -1010,7 +1010,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 7,
+          "templates": 9,
           "catalogues": 1,
           "entries": 7,
           "translated": 7,
@@ -1034,7 +1034,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 7,
+          "templates": 9,
           "catalogues": 1,
           "entries": 7,
           "translated": 7,
@@ -1058,7 +1058,7 @@
               "untranslated": 0
             }
           ],
-          "templates": 7,
+          "templates": 9,
           "catalogues": 1,
           "entries": 7,
           "translated": 7,

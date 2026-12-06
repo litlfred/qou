@@ -22,7 +22,7 @@
   ],
   "label": "conj:p-from-braid-mirror",
   "kind": "conjecture",
-  "title": "Parity $P$ as mirror reflection of the braid diagram (writhe sign flip)",
+  "title": "The braid-diagram mirror (writhe sign flip) is time reversal, not parity",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure",
     "papers/quantum-observable-universe/blocks/def-bar-involution",
@@ -83,118 +83,111 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:p-from-braid-mirror">en/quantum-observable-universe/#conj:p-from-braid-mirror</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture</span> <strong>Parity <code class="language-math math-inline">P</code> as mirror reflection of the braid diagram (writhe sign flip).</strong> <em>Within the QOU framework, parity <code class="language-math math-inline">P</code> acts as the <strong>mirror reflection
-of the braid diagram</strong> — each positive crossing <code class="language-math math-inline">\sigma_i \mapsto
-\sigma_i^{-1}</code> and vice versa, with the q-parameter held fixed
-(<code class="language-math math-inline">q \mapsto q</code>, not <code class="language-math math-inline">q \mapsto q^{-1}</code>).  Equivalently, <code class="language-math math-inline">P</code> negates
-the signed writhe <code class="language-math math-inline">w(K) \mapsto -w(K)</code> of every braid word.  <code class="language-math math-inline">P</code> is
-an involution (<code class="language-math math-inline">P^2 = \mathrm{id}</code>) and is <strong>distinct from</strong>:</em></p>
+<p><span class="fa-block-kind">Conjecture</span> <strong>The braid-diagram mirror (writhe sign flip) is time reversal, not parity.</strong> <em>Within the QOU framework the <strong>mirror reflection of the braid diagram</strong> — each crossing <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> and vice versa, with the q-parameter held fixed (<code class="language-math math-inline">q \mapsto q</code>, not <code class="language-math math-inline">q \mapsto q^{-1}</code>) — is crossing reversal. It agrees with <strong>time reversal</strong> <code class="language-math math-inline">T</code> (braid inversion <code class="language-math math-inline">\beta \mapsto \beta^{-1}</code>) on every Markov trace and on palindromic words such as the electron, and it is not parity (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>: the antiparticle keeps the word and dualises the strand weights). The mirror negates the signed writhe <code class="language-math math-inline">w(K) \mapsto -w(K)</code> of every braid word, is an involution, and is <strong>distinct from</strong>:</em></p>
 <ul>
 <li><em>the bar-involution <a href="../../../../../en/quantum-observable-universe/#def:bar-involution">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a>,
 which acts as <code class="language-math math-inline">q \mapsto q^{-1}</code> AND <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>
-simultaneously (= composite CPT);</em></li>
+simultaneously;</em></li>
 <li><em>charge conjugation <a href="../../../../../en/quantum-observable-universe/#conj:c-from-color-flavor-swap">Charge conjugation <code class="language-math math-inline">C</code> as the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code></a>,
 which acts on color-sheet flavor labels with no Hecke-
 generator action;</em></li>
-<li><em>time-reversal <a href="../../../../../en/quantum-observable-universe/#prop:t-from-trace-cyclicity">Time-reversal <code class="language-math math-inline">T</code> as Markov-trace word reversal (trace cyclicity dual)</a>,
-which reverses the braid word at the Markov-trace level.</em></li>
+<li><em>word reversal <a href="../../../../../en/quantum-observable-universe/#prop:t-from-trace-cyclicity">Orientation reversal as Markov-trace word reversal (trace cyclicity dual)</a>,
+which reverses the order of the letters of a braid word.</em></li>
 </ul>
+<p>This block formerly read the mirror as parity <code class="language-math math-inline">P</code>. Under the 2026-12-05 rulings, that reading is withdrawn; parity is not the mirror. Two maps on braid words were each called time reversal, the mirror here and the word reversal (now orientation reversal) of <a href="../../../../../en/quantum-observable-universe/#prop:t-from-trace-cyclicity">Orientation reversal as Markov-trace word reversal (trace cyclicity dual)</a>. They are different maps. They commute, each is an involution, and their composite is braid inversion <code class="language-math math-inline">\beta \mapsto \beta^{-1}</code>, the path in configuration space run backwards; the three form a Klein four-group with the identity. On every Markov trace word reversal is invisible, so there crossing reversal and inversion agree; on a palindromic word such as the electron <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> they agree as words (Lean <code>QOU.BraidsAndKnots.TwoTimeReversals</code>: <code>four_distinct</code>, <code>toFree_cpt</code>, <code>markov_cpt_eq_mirror</code>, <code>electron_cpt</code>). Owner card 2026-12-05 (option A): time reversal <code class="language-math math-inline">T</code> is braid inversion; the mirror keeps its name, and word reversal is orientation reversal.</p>
 <h2>The action</h2>
 <p>For a braid word <code class="language-math math-inline">\beta = \sigma_{i_1}^{\epsilon_1} \cdots
-\sigma_{i_\ell}^{\epsilon_\ell}</code> in <code class="language-math math-inline">B_n</code> (or its image in <code class="language-math math-inline">H_n(q)</code>):</p>
-<pre><code class="language-math math-display">  P \;:\;
-  \sigma_{i_k}^{\epsilon_k}
-  \;\longmapsto\;
-  \sigma_{i_k}^{-\epsilon_k}
+\sigma_{i_\ell}^{\epsilon_\ell}</code> in <code class="language-math math-inline">B_n</code>, write <code class="language-math math-inline">\beta^*</code> for its mirror word:</p>
+<pre><code class="language-math math-display">  \beta^* \;=\;
+  \sigma_{i_1}^{-\epsilon_1} \cdots \sigma_{i_\ell}^{-\epsilon_\ell}
   \qquad (q\text{ held fixed}).</code></pre>
-<p>On the writhe, this gives <code class="language-math math-inline">w(P\beta) = -w(\beta)</code> — a sign flip on
+<p>On the writhe, this gives <code class="language-math math-inline">w(\beta^*) = -w(\beta)</code> — a sign flip on
 the bar-anti-symmetric writhe quantity classified in
 <a href="../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"><code>bar-involution-table3-data</code></a>.</p>
-<h2>Disentangling parity from CPT</h2>
-<p>The composite bar-involution acts as both:</p>
+<h2>The mirror and the bar-involution</h2>
+<p>The bar-involution acts as both:</p>
 <pre><code class="language-math math-display">  (\text{bar}) \;:\;
   \sigma_i \mapsto \sigma_i^{-1},
   \qquad
   q \mapsto q^{-1}.</code></pre>
-<p>This is <strong>CPT composed</strong>: bar = <code class="language-math math-inline">P \cdot C \cdot T</code> in the natural
-order, where:</p>
+<p>The former reading split bar into three factors:</p>
 <table>
 <thead>
 <tr>
 <th>Acts on</th>
 <th>Symbol map</th>
+<th>Former reading</th>
+<th>Reading under the 2026-12-05 ruling</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Hecke generator chirality only</td>
-<td><code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>, <code class="language-math math-inline">q</code> fixed (= <strong>P</strong> alone)</td>
+<td><code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code>, <code class="language-math math-inline">q</code> fixed</td>
+<td><code class="language-math math-inline">P</code></td>
+<td>crossing reversal; equals <code class="language-math math-inline">T</code> on traces</td>
 </tr>
 <tr>
 <td>Color sheets only</td>
-<td>flavor <code class="language-math math-inline">u \leftrightarrow \bar u</code> (= <strong>C</strong> alone)</td>
+<td>flavor <code class="language-math math-inline">u \leftrightarrow \bar u</code></td>
+<td><code class="language-math math-inline">C</code></td>
+<td><code class="language-math math-inline">C</code> (unchanged)</td>
 </tr>
 <tr>
 <td>Markov trace cyclicity only</td>
-<td>braid word reversal (= <strong>T</strong> alone)</td>
+<td>braid word reversal</td>
+<td><code class="language-math math-inline">T</code></td>
+<td>orientation reversal; composed with crossing reversal it gives <code class="language-math math-inline">T</code> = braid inversion</td>
 </tr>
 </tbody>
 </table>
-<p>P alone (this conjecture) corresponds to the <strong>first row only</strong> — it
-fixes <code class="language-math math-inline">q</code>, fixes color-sheet flavors, and fixes trace cyclicity; it
-only mirrors the diagram.  Composed with C and T, it recovers the
-bar-involution.</p>
+<p>The mirror (this conjecture) is the first row. It fixes <code class="language-math math-inline">q</code>, fixes color-sheet flavors, and fixes trace cyclicity; it only mirrors the diagram. At the letter level the bar-involution has the profile of time reversal (see the next section), so the factorisation bar <code class="language-math math-inline">= P \cdot C \cdot T</code> is not supported.</p>
 <h2>Structural invariants</h2>
 <ul>
-<li><strong>GB filtration level</strong>: ℓ-dependent per-atom (P preserves Coxeter
+<li><strong>GB filtration level</strong>: ℓ-dependent per-atom (the mirror preserves Coxeter
 length but flips signs of generators).</li>
-<li><strong>Jet order</strong>: <code class="language-math math-inline">h^0</code> (P fixes <code class="language-math math-inline">q</code>; no q-deformation parameter
-enters the P action).</li>
-<li><strong>Bar-symmetry status</strong>: bar-trivial (P does not act on <code class="language-math math-inline">q</code>;
-bar-involution acts on <code class="language-math math-inline">q</code> AND <code class="language-math math-inline">\sigma_i</code>, so P alone is a strict
+<li><strong>Jet order</strong>: <code class="language-math math-inline">h^0</code> (the mirror fixes <code class="language-math math-inline">q</code>; no q-deformation parameter
+enters its action).</li>
+<li><strong>Bar-symmetry status</strong>: bar-trivial (the mirror does not act on <code class="language-math math-inline">q</code>;
+the bar-involution acts on <code class="language-math math-inline">q</code> AND <code class="language-math math-inline">\sigma_i</code>, so the mirror alone is a strict
 sub-action).</li>
 </ul>
-<p>Writhe <code class="language-math math-inline">w(K)</code> (the observable that P negates) is classified in
+<p>Writhe <code class="language-math math-inline">w(K)</code> (the observable that the mirror negates) is classified in
 <a href="../../../../../en/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data"><code>bar-involution-table3-data</code></a>
-as bar-anti-symmetric, consistent: bar reverses writhe via the
-composite <code class="language-math math-inline">P \cdot C \cdot T</code>, of which P is the writhe-acting
-factor.</p>
+as bar-anti-symmetric, consistent: the bar-involution and the mirror both reverse every crossing.</p>
 <h2>Scope at the Hecke-letter level</h2>
-<p><strong><code class="language-math math-inline">P</code> as written is a map on braid words, not on <code class="language-math math-inline">H_n(q)</code>.</strong> The conjecture defines <code class="language-math math-inline">P</code> by <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> with <code class="language-math math-inline">q</code> held fixed. On the braid group <code class="language-math math-inline">B_n</code> this is an involution. It does not descend to the Hecke algebra: an algebra map of <code class="language-math math-inline">H_n(q)</code> that is linear over the scalars and sends a generator to its inverse forces <code class="language-math math-inline">2(q - q^{-1}) = 0</code>, so it exists only when <code class="language-math math-inline">q^2 = 1</code> in characteristic other than <code class="language-math math-inline">2</code>. The reason is that <code class="language-math math-inline">\sigma_i^{-1}</code> satisfies the Hecke relation at the parameter <code class="language-math math-inline">q^{-1}</code>, not at <code class="language-math math-inline">q</code>.</p>
-<p><strong>What does descend.</strong> Let <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code> be the idempotents of <code class="language-math math-inline">\sigma_i</code> for its eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, and let <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> with mirror <code class="language-math math-inline">e^+ = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>, as in the <a href="../../../../../en/quantum-observable-universe/#rem:breit-wheeler-vertex">Breit–Wheeler vertex</a>. Three involutions send a letter to a letter, and they form a Klein four-group.</p>
+<p><strong>The mirror is a map on braid words, not on <code class="language-math math-inline">H_n(q)</code>.</strong> The conjecture defines the mirror by <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> with <code class="language-math math-inline">q</code> held fixed. On the braid group <code class="language-math math-inline">B_n</code> this is an involution. It does not descend to the Hecke algebra: an algebra map of <code class="language-math math-inline">H_n(q)</code> that is linear over the scalars and sends a generator to its inverse forces <code class="language-math math-inline">2(q - q^{-1}) = 0</code>, so it exists only when <code class="language-math math-inline">q^2 = 1</code> in characteristic other than <code class="language-math math-inline">2</code>. The reason is that <code class="language-math math-inline">\sigma_i^{-1}</code> satisfies the Hecke relation at the parameter <code class="language-math math-inline">q^{-1}</code>, not at <code class="language-math math-inline">q</code>.</p>
+<p><strong>What does descend.</strong> Let <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code> be the idempotents of <code class="language-math math-inline">\sigma_i</code> for its eigenvalues <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>, and let <code class="language-math math-inline">e^- = \sigma_0\sigma_1\sigma_0</code> with mirror <code class="language-math math-inline">e^-_T = \sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}</code>, the time-reversed electron (the <a href="../../../../../en/quantum-observable-universe/#def:positron-knot">positron</a> keeps the word <code class="language-math math-inline">e^-</code> and dualises the weights). Three involutions send a letter to a letter, and they form a Klein four-group.</p>
 <ul>
-<li><strong>The mirror <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> together with <code class="language-math math-inline">q \mapsto q^{-1}</code></strong> is the bar involution on a letter. It keeps <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code> and sends <code class="language-math math-inline">e^-</code> to <code class="language-math math-inline">e^+</code>. Its profile is that of <code class="language-math math-inline">C</code>, or of <code class="language-math math-inline">CT</code> if <code class="language-math math-inline">q \mapsto q^{-1}</code> is read as antilinear.</li>
-<li><strong>The map <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i^{-1}</code></strong> keeps <code class="language-math math-inline">q</code>, exchanges <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code>, and sends <code class="language-math math-inline">e^-</code> to <code class="language-math math-inline">-e^+</code>. Its profile is that of <code class="language-math math-inline">CP</code>.</li>
+<li><strong>The mirror <code class="language-math math-inline">\sigma_i \mapsto \sigma_i^{-1}</code> together with <code class="language-math math-inline">q \mapsto q^{-1}</code></strong> is the bar involution on a letter. It keeps <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code> and sends <code class="language-math math-inline">e^-</code> to <code class="language-math math-inline">e^-_T</code>. Crossing reversal agrees with time reversal on traces (<a href="../../../../../en/quantum-observable-universe/#def:antiparticle">antiparticle</a>), so its profile is that of <code class="language-math math-inline">T</code>; it does not act on strand weights, so it is not <code class="language-math math-inline">C</code>.</li>
+<li><strong>The map <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i^{-1}</code></strong> keeps <code class="language-math math-inline">q</code>, exchanges <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code>, and sends <code class="language-math math-inline">e^-</code> to <code class="language-math math-inline">-e^-_T</code>. Its profile is that of <code class="language-math math-inline">PT</code>.</li>
 <li><strong>The map <code class="language-math math-inline">\sigma_i \mapsto -\sigma_i</code> together with <code class="language-math math-inline">q \mapsto q^{-1}</code></strong> exchanges <code class="language-math math-inline">P_+</code> and <code class="language-math math-inline">P_-</code> and sends <code class="language-math math-inline">e^-</code> to <code class="language-math math-inline">-e^-</code>. It is the only one of the three with the profile of <code class="language-math math-inline">P</code>. It is not linear over the scalars unless <code class="language-math math-inline">q^2 = 1</code>, and <code class="language-math math-inline">q \mapsto q^{-1}</code> has no counterpart at the real aether value <code class="language-math math-inline">q_0</code>.</li>
 </ul>
-<p><strong>The bar involution as composite <code class="language-math math-inline">CPT</code>.</strong> At the letter level the bar involution keeps both eigenlines. A map with the profile of <code class="language-math math-inline">CPT</code> would exchange them, as <code class="language-math math-inline">P</code> does. So the factorisation bar <code class="language-math math-inline">= P \cdot C \cdot T</code> in the summary below is not supported at the letter level, where bar has the profile of <code class="language-math math-inline">C</code> (or <code class="language-math math-inline">CT</code>).</p>
-<p><strong>Item 1 below.</strong> Multiplying <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> by <code class="language-math math-inline">\sigma_i^{-2}</code> gives <code class="language-math math-inline">(\sigma_i^{-1})^2 = (q^{-1} - q)\,\sigma_i^{-1} + 1</code>, which is the Hecke relation at <code class="language-math math-inline">q^{-1}</code>. The quadratic at <code class="language-math math-inline">q</code> is therefore not preserved by <code class="language-math math-inline">P</code> with <code class="language-math math-inline">q</code> fixed.</p>
+<p><strong>The bar involution as composite <code class="language-math math-inline">CPT</code>.</strong> At the letter level the bar involution keeps both eigenlines. A map with the profile of <code class="language-math math-inline">CPT</code> would exchange them, as <code class="language-math math-inline">P</code> does. So the former factorisation bar <code class="language-math math-inline">= P \cdot C \cdot T</code> is not supported at the letter level, where bar has the profile of <code class="language-math math-inline">T</code>.</p>
+<p><strong>Item 1 below.</strong> Multiplying <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> by <code class="language-math math-inline">\sigma_i^{-2}</code> gives <code class="language-math math-inline">(\sigma_i^{-1})^2 = (q^{-1} - q)\,\sigma_i^{-1} + 1</code>, which is the Hecke relation at <code class="language-math math-inline">q^{-1}</code>. The quadratic at <code class="language-math math-inline">q</code> is therefore not preserved by the mirror with <code class="language-math math-inline">q</code> fixed.</p>
 <h2>The hypothesis in summary</h2>
-<p>The conjecture asserts an involution <code class="language-math math-inline">P</code> on braid-group elements (<code class="language-math math-inline">P^2 = \mathrm{id}</code>) sending each Hecke generator <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">\sigma_i^{-1}</code>, fixing <code class="language-math math-inline">q</code>, and such that the bar-involution factors as <code class="language-math math-inline">P \circ C \circ T</code>.</p>
+<p>The conjecture asserts an involution on braid-group elements, <code class="language-math math-inline">\beta \mapsto \beta^*</code> with <code class="language-math math-inline">(\beta^*)^* = \beta</code>, sending each generator <code class="language-math math-inline">\sigma_i</code> to <code class="language-math math-inline">\sigma_i^{-1}</code>, fixing <code class="language-math math-inline">q</code>, and negating the writhe; it agrees with time reversal (braid inversion) on every trace and is not parity.</p>
 <h2>Consumers / downstream</h2>
 <ul>
 <li>The writhe-based chirality classification
 <a href="../../../../../en/quantum-observable-universe/#prop:chirality-writhe-ribbon-derivation">Chirality factor <code class="language-math math-inline">1 + w \cdot h</code> from ribbon-twist framing (writhe <code class="language-math math-inline">w</code>)</a>
-gets a categorical home: chirality measures the P-anti-symmetric
-part of a knot, separately from C and T.</li>
+gets a categorical home: chirality measures the mirror-anti-symmetric
+part of a knot, separately from C and from word reversal.</li>
 </ul>
 <h2>What remains open</h2>
 <ol>
-<li><strong>Invariance of the Hecke quadratic under <code class="language-math math-inline">P</code>.</strong> The quadratic is preserved
-(since both <code class="language-math math-inline">\sigma_i</code> and <code class="language-math math-inline">\sigma_i^{-1}</code> satisfy the same
-relation): the quadratic
-<code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> is invariant under P
-because <code class="language-math math-inline">(\sigma_i^{-1} - q)(\sigma_i^{-1} + q^{-1}) = 0</code> also
-holds (multiply the original by <code class="language-math math-inline">\sigma_i^{-2}</code>).</li>
-<li>Closing the conjecture needs the existence of such a map <code class="language-math math-inline">P</code>, and a
-derivation of bar <code class="language-math math-inline">= P \cdot C \cdot T</code> as an identity rather than an assumption.</li>
+<li><strong>Invariance of the Hecke quadratic under the mirror.</strong> The earlier claim was
+that the quadratic <code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> is invariant under the
+mirror because <code class="language-math math-inline">\sigma_i^{-1}</code> satisfies it too. The section above shows that
+<code class="language-math math-inline">\sigma_i^{-1}</code> satisfies the quadratic at <code class="language-math math-inline">q^{-1}</code>, not at <code class="language-math math-inline">q</code>.</li>
+<li>Which map plays the role of parity. How the maps relate, and which carries the name time
+reversal (braid inversion), is settled above.</li>
 </ol>
 <h2>Cross-references</h2>
 <ul>
-<li>The sibling <code class="language-math math-inline">\mathbb{Z}/2</code> factors of CPT — charge conjugation and time
-reversal, this conjecture supplying parity:
+<li>The sibling <code class="language-math math-inline">\mathbb{Z}/2</code> factors — charge conjugation and word reversal:
 <a href="../../../../../en/brings-surface/c-from-color-flavor-swap.md">Charge conjugation <code class="language-math math-inline">C</code> as the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code></a>,
-<a href="../../../../../en/nuclear-interactions/t-from-trace-cyclicity.md">Time-reversal <code class="language-math math-inline">T</code> as Markov-trace word reversal (trace cyclicity dual)</a></li>
+<a href="../../../../../en/nuclear-interactions/t-from-trace-cyclicity.md">Orientation reversal as Markov-trace word reversal (trace cyclicity dual)</a></li>
 <li>Bar-involution: <a href="../../../../../en/braids-and-knots/bar-involution.md">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a> Tables 1-4</li>
 </ul>
 <h2>Refutation of trace preservation at fixed <code class="language-math math-inline">q</code></h2>
@@ -209,7 +202,7 @@ reversal, this conjecture supplying parity:
 <dl>
 <dt>label</dt><dd>conj:p-from-braid-mirror</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>Parity $P$ as mirror reflection of the braid diagram (writhe sign flip)</dd>
+<dt>title</dt><dd>The braid-diagram mirror (writhe sign flip) is time reversal, not parity</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-cpt-d6-d7-d8-closure</li><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density</li><li>papers/quantum-observable-universe/blocks/prop-chirality-writhe-ribbon-derivation</li><li>papers/quantum-observable-universe/blocks/rem-breit-wheeler-vertex</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kassel1995</li><li>references/jones1987</li><li>references/kauffman1991</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:S</li><li>parity</li><li>duality-d7</li><li>braid-mirror</li><li>writhe</li><li>cpt-decomposition</li><li>axiom-class</li><li>open-problem</li><li>conditional-on-class</li></ul></dd>
