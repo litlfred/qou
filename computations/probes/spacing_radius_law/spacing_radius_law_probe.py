@@ -103,4 +103,4 @@ out = {"inputs": {"eps_F": str(EPS), "a_kin": str(AKIN), "E0": str(E0), "E0_3q":
                         "B_band_mean": {a: mp.nstr(b, 6) for a, b in r["B_band_mean"].items()}, "Q_band_med": {a: mp.nstr(b, 6) for a, b in r["Q_band_med"].items()}} for k, r in res.items()},
        "decoy": {"beat_F_eps_B": rankB, "beat_F_eps_Q": rankQ, "best_B_w": mp.nstr(best[0], 8), "best_B": mp.nstr(best[1], 8), "best_Q_w": mp.nstr(bestq[0], 8), "best_Q": mp.nstr(bestq[2], 8)},
        "shape_null": shape, "best_flat": {"B_a": mp.nstr(fb[0],8), "B": mp.nstr(fb[1],8), "Q_a": mp.nstr(fq[0],8), "Q": mp.nstr(fq[2],8)}, "counts": {"binding": len(brow), "qbeta": len(trans)}}
-(H / "spacing-radius-law.result.json").write_text(json.dumps(out, indent=1))
+(H / "spacing-radius-law.result.json").write_text(json.dumps(out, indent=1, default=str))

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath 30 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T21:43:28.794195+00:00",
-  "commitSha": "4ccd57e877db9bf3dd870ae5000d337541a2a575",
+  "computedAt": "2026-12-06T22:07:02.996824+00:00",
+  "commitSha": "0a24c41c6907575d0810d7b021f3431f0f87f47b",
   "assertions": [
     {
       "name": "omega_is_E0_times_3q",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "layer-spacing-conditional",
   "scriptFile": "layer_spacing_conditional.py",
-  "scriptHash": "e054fd7761e7",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "60e4d1f402fa",
+  "scriptCommitSha": "0a24c41c6907575d0810d7b021f3431f0f87f47b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

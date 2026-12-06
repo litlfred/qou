@@ -147,7 +147,7 @@ def main() -> int:
     wb.add_assertion("binding_set_is_production_set", computed=str(len(brow)), expected=str(summ["ame2020_2542_3d_simplicial"]["nuclides_compared"]), tolerance="0", source="mass-table-comprehensive summary")
     wb.add_assertion("qbeta_set_size", computed=str(len(trans)), expected="1009", tolerance="0", source="composite Q_beta- set of the scorecard")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "reads the proton-pinned production mass table; E0 and [3]_q at the proton q0", "q0Value": s(q, 30)})
-    print(json.dumps({"fixed": fmt(fixed), "radius_Q": s(radius["Q_med"]), "null": [beat_b, beat_q]}, indent=1))
+    print(json.dumps({"fixed": fmt(fixed), "radius_Q": s(radius["Q_med"]), "null": [beat_b, beat_q]}, indent=1, default=str))
     return 0
 
 

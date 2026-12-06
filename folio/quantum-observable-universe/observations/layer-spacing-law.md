@@ -4,4 +4,4 @@ where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are 
 
 The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was named before scoring but scored beside three other candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not supported: a flat coefficient of the same size scores as well on $Q_\beta$ (see the audit). The row is Conditional on this class and never Derived.
 
-Lean: class `LayerSpacingLaw` and theorems `family_coeff`, `radius_instance`, `fixed_instance` in [`LayerSpacingConjectures.lean`](../lean/QOU/Nuclear/LayerSpacingConjectures.lean).
+Lean: class `LayerSpacingLaw` and theorems `family_coeff`, `radius_instance`, `fixed_instance`, `IsAsymCoeff` in [`LayerSpacingConjectures.lean`](../lean/QOU/Nuclear/LayerSpacingConjectures.lean).
