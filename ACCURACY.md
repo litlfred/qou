@@ -69,6 +69,64 @@ A derived formula cannot be shown more accurate than the data it is compared wit
 
 ---
 
+## 1c. Observational Target Error, Row by Row, and Conditional Improvements
+
+**Observational target.** For each compared row, the smallest relative error any model could show **even if the theory were exact** is the published uncertainty of the experimental value, $\sigma_{\mathrm{exp}}/|O_{\mathrm{exp}}|$. A row whose error is within a few times this target is limited by measurement; a row far above it is limited by the model. Calibration inputs add a second, smaller limit (Section 1: `3.13e-10` for MeV quantities from $m_e$, at most `8.3e-12` for dimensionless ones from $q_0$). All values are comparison-boundary quantities; none enters a derivation or a proof.
+
+| Row | Derived: error and main theorem | Conditional: error and conjecture (best or default; others linked) | Observational target error ($\sigma_{\mathrm{exp}}/O$) | Source of the target |
+|---|---:|---:|---:|---|
+| Electron mass $m_e$ | input | input | `3.13e-10` | CODATA 2022 |
+| Muon mass $m_\mu$ | — | `211.206 ppb` on [`conj:muon-lepton-relation`](folio/quantum-observable-universe/observations/muon-lepton-relation.md) | `2.18e-8` | CODATA 2022 |
+| Proton mass $m_p$ | input | input | `3.09e-10` | CODATA 2022 |
+| Neutron mass $m_n$ (scored) | — | **`4.47 ppm`** one-sided vertex $(1+o)^{-2}$ ([others](#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks))) on [`conj:decay-energy-scale`](folio/quantum-observable-universe/observations/decay-energy-scale.md), [`conj:one-sided-vertex-normalisation`](folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md); scored `176.69 ppm` | `5.11e-10` | CODATA 2022 |
+| $\Delta m_{np}$ (scored) | — | **`0.32%`** one-sided vertex $(1+o)^{-2}$ ([others](#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks))) on [`conj:decay-energy-scale`](folio/quantum-observable-universe/observations/decay-energy-scale.md), [`conj:one-sided-vertex-normalisation`](folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md); scored `12.84%` | `2.94e-7` | CODATA 2022 ($m_n - m_p$) |
+| Charged-pion mass $m_{\pi^\pm}$ | input | input | `1.29e-6` | PDG 2024 |
+| $m_K/m_\pi$ | — | `51.428 ppb` (Selected) | `2.64e-5` | PDG 2024 |
+| Charged-kaon mass $m_{K^\pm}$ | — | `51.428 ppb` (Selected) | `2.63e-5` | PDG 2024 |
+| $\alpha_{\mathrm{EM}}^{-1}$ Form B | — | `0.365 ppb` on [`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md) | `1.53e-10` | CODATA 2022 |
+| $\alpha_{\mathrm{EM}}^{-1}$ Form C | — | `0.024 ppb` on [`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md) | `1.53e-10` | CODATA 2022 |
+| $R_\infty h c$ Form B | — | `0.725 ppb` on [`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md) | `1.10e-12` | CODATA 2022 |
+| $R_\infty h c$ Form C | — | `0.043 ppb` on [`conj:alpha-em-two-loop-bloch-schwinger`](folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md) | `1.10e-12` | CODATA 2022 |
+| Electroweak scale $v_{\mathrm{weak}}$ | — | `29.374 ppb` on [`conj:electroweak-vev-fixed-point`](folio/quantum-observable-universe/observations/electroweak-vev-fixed-point.md) | `2.57e-7` | PDG 2024 ($G_F$) |
+| Free-neutron $Q_{\beta^-}$ (scored) | — | **`0.54%`** one-sided vertex $(1+o)^{-2}$ ([others](#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks))) on [`conj:decay-energy-scale`](folio/quantum-observable-universe/observations/decay-energy-scale.md), [`conj:one-sided-vertex-normalisation`](folio/quantum-observable-universe/observations/one-sided-vertex-normalisation.md); scored `21.22%` | `4.86e-7` | AME2020 |
+| ${}^3\mathrm{H}$ $Q_{\beta^-}$ | — | `97.50%` (Unclassified) | `5.37e-4` | AME2020 |
+| ${}^{14}\mathrm{C}$ $Q_{\beta^-}$ | — | `8.11%` (Unclassified) | `2.56e-4` | AME2020 |
+| ${}^{60}\mathrm{Co}$ $Q_{\beta^-}$ | — | `73.12%` (Unclassified) | `4.09e-4` | AME2020 |
+| ${}^{90}\mathrm{Sr}$ $Q_{\beta^-}$ | — | `89.96%` (Unclassified) | `1.28e-4` | AME2020 |
+| ${}^{137}\mathrm{Cs}$ $Q_{\beta^-}$ | — | `70.21%` (Unclassified) | `4.09e-4` | AME2020 |
+| ${}^{210}\mathrm{Bi}$ $Q_{\beta^-}$ | — | `55.01%` (Unclassified) | `5.16e-5` | AME2020 |
+| $\theta(\mathrm{CH_4})$ | — | `5.796 ppb` (Unclassified) | `9.13e-5` | as recorded in the witness |
+| $\theta(\mathrm{NH_3})$ | — | `0.20%` (Unclassified) | `4.69e-4` | as recorded in the witness |
+| $\theta(\mathrm{H_2O})$ | — | `0.23%` (Unclassified) | `9.57e-5` | as recorded in the witness |
+| $\theta(\mathrm{C_2H_4})$ | — | `0.54%` (Unclassified) | `8.58e-4` | as recorded in the witness |
+| $\theta(\mathrm{CO_2})$ | — | `0` (Unclassified) | `5.56e-5` | as recorded in the witness |
+| $\theta(\mathrm{H_2S})$ | — | `2.29%` (Unclassified) | `5.43e-4` | as recorded in the witness |
+| Water latent heat $L_{\mathrm{vap}}$ | — | `1.34%` (Unclassified) | `4.92e-4` | as recorded in the witness |
+| Binding energy $B$, nuclei $A \ge 2$ (`2548` measured), median | — | `5.43%` production ([other Conditional columns](#32-category-2--nuclear-binding-energy-bz-n)) | `5.81e-6` | AME2020 |
+| Atomic mass, nuclei (`2548` measured), median | — | `0.058%` production | `5.12e-8` | AME2020 |
+| Composite $\beta^-$ $Q$, Very low-$A$ ($2\text{--}16$) (`31`), median, measured $Q_n$ | — | `71%` | `0.06%` | AME2020 |
+| Composite $\beta^-$ $Q$, Low/mid-$A$ ($17\text{--}56$) (`175`), median, measured $Q_n$ | — | `77%` | `0.17%` | AME2020 |
+| Composite $\beta^-$ $Q$, High-$A$ ($57\text{--}150$) (`514`), median, measured $Q_n$ | — | `110%` | `0.16%` | AME2020 |
+| Composite $\beta^-$ $Q$, Very high-$A$ ($\ge 151$) (`293`), median, measured $Q_n$ | — | `301%` | `0.4%` | AME2020 |
+
+*Rows with no observational target error.* Rows whose comparison is an exact identity (the charge $Q$, $\Gamma_p = 0$), a sign, a count or a qualitative criterion (BBN gaps, fusion signs, scattering-length signs, ${}^1S_0$ flip, VSEPR bond-count criteria, rank and multiplet structure) have no experimental interval to set against: the target is `0` for the exact ones and undefined for the qualitative ones. Rows whose experimental value is itself a model output or carries no recorded uncertainty in the witness (Seifert and Chern–Simons $\alpha^{-1}$, $\tau_n$, $g_A^{(0)}$, $|V_{ud}|$, $|V_{us}|$, the $\mu_p/\mu_n$ moments, $\alpha$-decay half-lives, the WKB and fusion rows, $\Gamma({}^8\mathrm{Be})$) are not in the table: their $\sigma_{\mathrm{exp}}$ is not carried in the scorecard witnesses, and adding them needs those witnesses extended, not a number typed here.
+
+**What the Conditional neutron improvement does and does not move.** The one-sided weak-vertex factor $(1+o)^{-2}$, $o = \tanh\ln q_0 = 0.103964$, multiplies the free-neutron $Q$ only. It is Conditional on `conj:one-sided-vertex-normalisation` (exponent 2 and the replace-the-average step are not derived; selected after a first null, so a selection flag), never Derived. Its effect on the consumers, from the committed comparison run (scored / Conditional, mean and median error):
+
+| Consumer | Scored (mean / median) | With the Conditional neutron (mean / median) |
+|---|---:|---:|
+| Rest mass, production ($m_{\mathrm{symbolic}}$), 2542 nuclei | `0.06224%` / `0.05798%` | `0.05224%` / `0.04754%` |
+| Rest mass, ruled law without EM, 2542 nuclei | `0.60781%` / `0.61881%` | `0.59729%` / `0.60826%` |
+| Composite $\beta^-$ $Q$ (1009 AME2020), production $m_{\mathrm{symbolic}}$ | `119.867%` / `371.557%` | `121.467%` / `380.696%` |
+| Composite $\beta^-$ $Q$, ruled law (Table 3.4b) | `81.991%` / `109.443%` | `84.644%` / `103.431%` |
+| Composite $\beta^-$ $Q$, ruled law with EM and twist | `125.861%` / `1221.906%` | `124.110%` / `1211.061%` |
+| Binding energy $B_{\mathrm{pred}}$, 2542 nuclei | `6.107%` mean | `6.107%` mean (byte-identical: $B$ does not use $m_n$) |
+
+Reading: the factor repairs the neutron rest mass (`+177 ppm` to `-4.5 ppm`) and with it every absolute nuclear mass, about `0.010` points of mean error; it does **not** change the binding error at all. For the composite $\beta^-$ $Q$ of nuclei it shifts every transition by the same `0.170 MeV`, which is `1.1%`, `2.0%`, `3.3%` and `8.7%` of the median $Q$ in the four mass bands (from the $Q_n/Q$ ratios of Section 1b), against model errors of `71%` to `301%`; the median ruled-law error rises from `82.0%` to `84.6%` while the mean falls, because the composite error is a binding difference. Comparison run and consumers: [`computations/probes/shifted_nucleon_mass/`](computations/probes/shifted_nucleon_mass/), [audit](docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md); the weak-vertex candidates and their backups are in Table 3.4a.
+
+
+---
+
 ## 2. Executive Scorecard Across All Six Categories
 
 | Category | Regime / Observable Scope | $N$ | Mean $\|\Delta\|/O_{\mathrm{exp}}$ | Median $\|\Delta\|/O_{\mathrm{exp}}$ | Typical `ppQ` Error Scale | Within $\le 1\sigma_{\mathrm{exp}}$ | Within $\le 3\sigma_{\mathrm{exp}}$ | Observational Verdict | `1 ppQ` ($10^{-15}$) Verdict | Epistemic Status | Within $\le 1\sigma_{\mathrm{exp}}$, Derived rows only |
