@@ -1,8 +1,8 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -81,30 +81,38 @@ theorem k4Lap_reduced_det_one :
 
 section Dual
 
-variable {K : Type*} [Field K]
-
-/-- The inverted-weight Laplacian has the same eigenvector `(1,1,-1,-1)`, eigenvalue `2(b⁻¹+c⁻¹)`. -/
-theorem k4Lap_dual_e1 (a b c : K) :
-    k4Lap a⁻¹ b⁻¹ c⁻¹ *ᵥ ![1, 1, -1, -1] = (2 * (b⁻¹ + c⁻¹)) • ![1, 1, -1, -1] :=
+/-- The inverted-weight Laplacian has the same eigenvector `(1,1,-1,-1)`, eigenvalue `2(b⁻¹+c⁻¹)`.
+Inverses are `Ring.inverse`, so a commutative ring suffices. -/
+theorem k4Lap_dual_e1 (a b c : R) :
+    k4Lap (Ring.inverse a) (Ring.inverse b) (Ring.inverse c) *ᵥ ![1, 1, -1, -1]
+      = (2 * (Ring.inverse b + Ring.inverse c)) • ![1, 1, -1, -1] :=
   k4Lap_mulVec_e1 _ _ _
 
 /-- The inverted-weight Laplacian has eigenvector `(1,-1,1,-1)`, eigenvalue `2(a⁻¹+c⁻¹)`. -/
-theorem k4Lap_dual_e2 (a b c : K) :
-    k4Lap a⁻¹ b⁻¹ c⁻¹ *ᵥ ![1, -1, 1, -1] = (2 * (a⁻¹ + c⁻¹)) • ![1, -1, 1, -1] :=
+theorem k4Lap_dual_e2 (a b c : R) :
+    k4Lap (Ring.inverse a) (Ring.inverse b) (Ring.inverse c) *ᵥ ![1, -1, 1, -1]
+      = (2 * (Ring.inverse a + Ring.inverse c)) • ![1, -1, 1, -1] :=
   k4Lap_mulVec_e2 _ _ _
 
 /-- The inverted-weight Laplacian has eigenvector `(1,-1,-1,1)`, eigenvalue `2(a⁻¹+b⁻¹)`. -/
-theorem k4Lap_dual_e3 (a b c : K) :
-    k4Lap a⁻¹ b⁻¹ c⁻¹ *ᵥ ![1, -1, -1, 1] = (2 * (a⁻¹ + b⁻¹)) • ![1, -1, -1, 1] :=
+theorem k4Lap_dual_e3 (a b c : R) :
+    k4Lap (Ring.inverse a) (Ring.inverse b) (Ring.inverse c) *ᵥ ![1, -1, -1, 1]
+      = (2 * (Ring.inverse a + Ring.inverse b)) • ![1, -1, -1, 1] :=
   k4Lap_mulVec_e3 _ _ _
 
 /-- **Eigenvalue duality** `λ* = λ / (product of the other two weights)`: each dual eigenvalue times
 the product of the two weights it does not involve equals the primal eigenvalue. -/
-theorem k4Lap_dual_eigen_mul (a b c : K) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) :
-    (2 * (b⁻¹ + c⁻¹)) * (b * c) = 2 * (b + c) ∧
-    (2 * (a⁻¹ + c⁻¹)) * (a * c) = 2 * (a + c) ∧
-    (2 * (a⁻¹ + b⁻¹)) * (a * b) = 2 * (a + b) := by
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+theorem k4Lap_dual_eigen_mul (a b c : R) (ha : IsUnit a) (hb : IsUnit b) (hc : IsUnit c) :
+    (2 * (Ring.inverse b + Ring.inverse c)) * (b * c) = 2 * (b + c) ∧
+    (2 * (Ring.inverse a + Ring.inverse c)) * (a * c) = 2 * (a + c) ∧
+    (2 * (Ring.inverse a + Ring.inverse b)) * (a * b) = 2 * (a + b) := by
+  have ha' : Ring.inverse a * a = 1 := Ring.inverse_mul_cancel _ ha
+  have hb' : Ring.inverse b * b = 1 := Ring.inverse_mul_cancel _ hb
+  have hc' : Ring.inverse c * c = 1 := Ring.inverse_mul_cancel _ hc
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination (2 * c) * hb' + (2 * b) * hc'
+  · linear_combination (2 * c) * ha' + (2 * a) * hc'
+  · linear_combination (2 * b) * ha' + (2 * a) * hb'
 
 end Dual
 

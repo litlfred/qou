@@ -1,4 +1,4 @@
-import QOU.Core.PolylogBernoulliCoeff
+import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.MathlibExt.Polylog.Basic
 import QOU.Transcendental.MassTheory.BlochDefectJetAssembly
 import QOU.Transcendental.MassTheory.BlochDefectCalculus

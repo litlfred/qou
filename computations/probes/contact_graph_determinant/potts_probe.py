@@ -2,6 +2,8 @@
 import os, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", "edge_share_triangle_count"))
 from tl_core import *   # mp, zD, ev, set_compute_dps(30)
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)  # same N tl_core/common set at import; explicit and above the constants
 from qou_substrate.constants import q_at
 from collections import Counter
 q = q_at(30); d2 = q + 1 / q; Q = d2 ** 2; w = -q * d2; lz = mp.log(zD)

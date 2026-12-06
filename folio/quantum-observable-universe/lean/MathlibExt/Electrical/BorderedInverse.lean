@@ -4,22 +4,22 @@ import Mathlib.LinearAlgebra.Matrix.Block
 /-!
 # Inverse of a bordered matrix via the Schur complement
 
-For a symmetric invertible `M : Matrix n n K` over a field, a border column `c`
+For a symmetric invertible `M : Matrix n n K` over a commutative ring, a border column `c`
 and a corner `g`, the matrix `[[M, c], [cᵀ, g]]` (a `Matrix.fromBlocks` over
 `n ⊕ Unit`) has two-sided inverse
-`[[M⁻¹ + u uᵀ / k, -u / k], [-uᵀ / k, 1 / k]]`
-where `u = M⁻¹ c` and `k = g - cᵀ M⁻¹ c` is the Schur complement, assumed nonzero.
+`[[M⁻¹ + u uᵀ k⁻¹, -u k⁻¹], [-uᵀ k⁻¹, k⁻¹]]`
+where `u = M⁻¹ c` and `k = g - cᵀ M⁻¹ c` is the Schur complement, assumed a unit.
 
-Generic field `K`; no archimedean structure is used.  The proof is a direct block
+Generic commutative ring `K` (the Schur complement is assumed a unit, and its inverse is `Ring.inverse`); no archimedean structure is used.  The proof is a direct block
 computation (`Matrix.fromBlocks_multiply`), not an appeal to Mathlib's
 Schur-complement API.
 -/
 
-namespace QOU.MathlibExt.Electrical.BorderedInverse
+namespace MathlibExt.Electrical.BorderedInverse
 
 open Matrix
 
-variable {n K : Type*} [Fintype n] [DecidableEq n] [Field K]
+variable {n K : Type*} [Fintype n] [DecidableEq n] [CommRing K]
 
 /-- Border column as an `n × Unit` matrix. -/
 def colOf (c : n → K) : Matrix n Unit K := Matrix.of fun i _ => c i
@@ -38,10 +38,10 @@ noncomputable def schur (M : Matrix n n K) (c : n → K) (g : K) : K := g - c �
 noncomputable def borderedInv (M : Matrix n n K) (c : n → K) (g : K) : Matrix (n ⊕ Unit) (n ⊕ Unit) K :=
   let u : Matrix n Unit K := M⁻¹ * colOf c
   let k := schur M c g
-  Matrix.fromBlocks (M⁻¹ + k⁻¹ • (u * uᵀ)) (-(k⁻¹) • u) (-(k⁻¹) • uᵀ) (scal k⁻¹)
+  Matrix.fromBlocks (M⁻¹ + Ring.inverse k • (u * uᵀ)) (-(Ring.inverse k) • u) (-(Ring.inverse k) • uᵀ) (scal (Ring.inverse k))
 
 theorem bordered_mul_borderedInv (M : Matrix n n K) (c : n → K) (g : K)
-    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : schur M c g ≠ 0) :
+    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : IsUnit (schur M c g)) :
     bordered M c g * borderedInv M c g = 1 := by
   have hMM : M * M⁻¹ = 1 := Matrix.mul_nonsing_inv M hM
   have hsymi : (M⁻¹)ᵀ = M⁻¹ := by
@@ -60,6 +60,7 @@ theorem bordered_mul_borderedInv (M : Matrix n n K) (c : n → K) (g : K)
   have hss' : ∀ (a b : K), scal a * scal b = scal (a * b) := by
     intro a b; ext i j; simp [scal, Matrix.mul_apply]
   have hkdef : schur M c g = g - c ⬝ᵥ (M⁻¹ *ᵥ c) := rfl
+  have hkinv : Ring.inverse (schur M c g) * schur M c g = 1 := Ring.inverse_mul_cancel _ hk
   unfold bordered borderedInv
   simp only
   rw [Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one]
@@ -73,31 +74,27 @@ theorem bordered_mul_borderedInv (M : Matrix n n K) (c : n → K) (g : K)
   · simp only [Matrix.mul_smul, hMu, hsc]
     module
   · simp only [Matrix.mul_add, Matrix.mul_smul, hCt, hsc', ← Matrix.mul_assoc, hs]
-    have h : (1 : K) + k⁻¹ * s - g * k⁻¹ = 0 := by
-      rw [hkdef] at hk ⊢
-      field_simp
-      ring
-    calc _ = ((1 : K) + k⁻¹ * s - g * k⁻¹) • uᵀ := by module
+    have h : (1 : K) + Ring.inverse k * s - g * Ring.inverse k = 0 := by
+      linear_combination (-1 : K) * hkinv + (Ring.inverse k) * hkdef
+    calc _ = ((1 : K) + Ring.inverse k * s - g * Ring.inverse k) • uᵀ := by module
       _ = 0 := by rw [h, zero_smul]
   · rw [Matrix.mul_smul, hs, hss']
     ext i j
     cases i; cases j
     simp only [scal, Matrix.smul_apply, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply_eq,
       smul_eq_mul]
-    rw [hkdef] at hk ⊢
-    field_simp
-    ring
+    linear_combination hkinv - (Ring.inverse k) * hkdef
 
 /-- Two-sided inverse: the stated matrix is also a left inverse. -/
 theorem borderedInv_mul_bordered (M : Matrix n n K) (c : n → K) (g : K)
-    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : schur M c g ≠ 0) :
+    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : IsUnit (schur M c g)) :
     borderedInv M c g * bordered M c g = 1 :=
   Matrix.mul_eq_one_comm.1 (bordered_mul_borderedInv M c g hM hsym hk)
 
 /-- The bordered matrix is invertible with the stated inverse (`Matrix.inv` form). -/
 theorem bordered_inv_eq (M : Matrix n n K) (c : n → K) (g : K)
-    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : schur M c g ≠ 0) :
+    (hM : IsUnit M.det) (hsym : Mᵀ = M) (hk : IsUnit (schur M c g)) :
     (bordered M c g)⁻¹ = borderedInv M c g :=
   Matrix.inv_eq_right_inv (bordered_mul_borderedInv M c g hM hsym hk)
 
-end QOU.MathlibExt.Electrical.BorderedInverse
+end MathlibExt.Electrical.BorderedInverse
