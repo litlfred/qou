@@ -1416,6 +1416,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`)"),
         ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
         ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
+        ("1/(1+o\\oplus o)", 1 / (1 + 2 * _o / (1 + _o ** 2)), "backup: composed-rapidity reading, differs from the product reading by exactly $1+o^2$ (Lean `sq_one_add_eq_compose`, class `ComposedRapidityVertex`)"),
     ):
         _q_v = _q_sc * _vmult
         _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
@@ -1428,7 +1429,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Neutron $m_n$, labelled comparison with one-sided weak vertex ${_vlabel}$ | $m_p + m_e + Q\\cdot{_vlabel}$, $o = \\tanh\\ln q = {_fmt_fixed(_o, 6)}$ | "
             f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
             f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
-            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `TwoVertexOneSided` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
+            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `{'ComposedRapidityVertex' if 'oplus' in _vlabel else 'TwoVertexOneSided'}` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
             f"$Q$ moves `0.948344` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `+12.84%`); never Derived, the scored $m_n$ row is unchanged; "
             f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
         )

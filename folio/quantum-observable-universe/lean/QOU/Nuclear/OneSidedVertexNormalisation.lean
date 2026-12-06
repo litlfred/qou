@@ -106,4 +106,40 @@ theorem sq_one_add_eq_compose (o d : R) (hd : d * (1 + o ^ 2) = 2 * o) :
     (1 + o) ^ 2 = (1 + d) * (1 + o ^ 2) := by
   linear_combination -hd
 
+
+/-- **Doppler identity** (classical Doppler factor `(1+v)/(1−v) = e^{2θ}` with `v = tanh θ`,
+`q = e^θ`): `1 + o = (1 − o)·q²`. Alias of `one_add_eq_sq_mul`. -/
+theorem doppler [NoZeroDivisors R] (q qi o : R) (hqi : q * qi = 1)
+    (ho : o * (q + qi) = q - qi) (hs : q + qi ≠ 0) :
+    1 + o = (1 - o) * q ^ 2 :=
+  one_add_eq_sq_mul q qi o hqi ho hs
+
+/-- **Velocity (rapidity) addition**: for `o_i = (q_i − q_i⁻¹)/(q_i + q_i⁻¹)` the odd part of the
+product `q₁q₂` satisfies `o₁₂·(1 + o₁o₂) = o₁ + o₂`, i.e. `o₁₂ = (o₁+o₂)/(1+o₁o₂)`. -/
+theorem velocity_addition [NoZeroDivisors R] (q1 qi1 q2 qi2 o1 o2 o12 : R)
+    (h1 : o1 * (q1 + qi1) = q1 - qi1) (h2 : o2 * (q2 + qi2) = q2 - qi2)
+    (h12 : o12 * (q1 * q2 + qi1 * qi2) = q1 * q2 - qi1 * qi2)
+    (hs : (q1 + qi1) * (q2 + qi2) ≠ 0) :
+    o12 * (1 + o1 * o2) = o1 + o2 := by
+  apply mul_right_cancel₀ hs
+  have hA : (1 + o1 * o2) * ((q1 + qi1) * (q2 + qi2)) = 2 * (q1 * q2 + qi1 * qi2) := by
+    linear_combination (o2 * (q2 + qi2)) * h1 + (q1 - qi1) * h2 
+  linear_combination o12 * hA + 2 * h12 - (q2 + qi2) * h1 - (q1 + qi1) * h2
+
+
+/-- **Conjecture (composed-rapidity reading of two vertices).** The two right weights compose as
+a rapidity sum, `d = o ⊕ o` (`d·(1+o²) = 2o`), and the total `Q` times `1+d` is the scored `Q`.
+The alternative to `OneSidedVertexNormalised 2`; the two differ by exactly `1+o²`. -/
+class ComposedRapidityVertex (o d qTotal qScored : R) : Prop where
+  compose : d * (1 + o ^ 2) = 2 * o
+  scale : qTotal * (1 + d) = qScored
+
+/-- Under the composed reading, `qTotal·(1+o)² = qScored·(1+o²)`. -/
+theorem composed_scale (o d qTotal qScored : R) [ComposedRapidityVertex o d qTotal qScored] :
+    qTotal * (1 + o) ^ 2 = qScored * (1 + o ^ 2) := by
+  have hc := ComposedRapidityVertex.compose (o := o) (d := d) (qTotal := qTotal) (qScored := qScored)
+  have hs := ComposedRapidityVertex.scale (o := o) (d := d) (qTotal := qTotal) (qScored := qScored)
+  rw [sq_one_add_eq_compose o d hc]
+  linear_combination (1 + o ^ 2) * hs
+
 end QOU.Nuclear.OneSidedVertexNormalisation
