@@ -1,6 +1,7 @@
 """M1..M4 of PREREGISTRATION.md. mpmath only (no float64), scope (a), nothing wired. Needs /tmp/ddhd_levels.json from levels_probe.py and
 binding_error_budget/rows_cache.json. Usage: python3 heavy_drift_probe.py"""
-import os, sys, json, bisect, mpmath as mp
+import os, sys, json, mpmath as mp
+import bisect  # stdlib sorted-list search, not a root find
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 from qou_substrate.precision import set_compute_dps
