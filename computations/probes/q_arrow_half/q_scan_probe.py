@@ -1,8 +1,10 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default
 import itertools, json, mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 set_compute_dps(60)
-Q0 = mp.mpf("1.10997858275138")
+Q0 = Q_MP
 TOL = mp.mpf(10) ** -30
 def setup(q):
     h = q - 1/q; delta = q + 1/q
@@ -40,5 +42,5 @@ for name, q in pts:
         if ep[0] is None or em[0] is None: row[f"L{L}"] = {"feasible_plus": ep[1], "feasible_minus": em[1]}; continue
         G = ep[0] - em[0]
         row[f"L{L}"] = {"minE+": mp.nstr(ep[0], 10), "minE-": mp.nstr(em[0], 10), "G": mp.nstr(G, 10), "G_over_h": mp.nstr(G / h, 8)}
-    out[name] = row; print(name, json.dumps(row))
-json.dump(out, open(Path(__file__).parent / "q-scan.witness.json", "w"), indent=1)
+    out[name] = row; print(name, json.dumps(row, default=_mpf_strict_json_default))
+json.dump(out, open(Path(__file__).parent / "q-scan.witness.json", "w"), indent=1, default=_mpf_strict_json_default)

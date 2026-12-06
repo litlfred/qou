@@ -1,4 +1,6 @@
 """Charge symmetry of the production strong binding term (see PREREGISTRATION.md). mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import sys, json, os
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,4 +39,4 @@ res = dict(rows=rows, P1_all_below_2pct=bool(P1), n_pairs_failing_P1=sum(mp.mpf(
            P2_average_lowers_error=bool(mean(e_sym) < mean(e_prod)), nuclei=len(e_prod),
            scope="diagnostic, scope (a); nothing wired")
 print({k: v for k, v in res.items() if k != "rows"})
-json.dump(res, open(os.path.join(HERE, "charge-symmetry-strong.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "charge-symmetry-strong.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

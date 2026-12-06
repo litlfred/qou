@@ -104,7 +104,7 @@ def main() -> int:
     # Constants defined inside main() per Gemini review (avoid
     # module-level magic numbers).
     Q0_MP = Q_MP
-    C3_TARGET = mp.mpf("-2.069342577")
+    C3_TARGET = __import__("qbeta_utils").c3_proton_extracted(60)
 
     t0 = time.monotonic()
     builder = WitnessBuilder(

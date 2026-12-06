@@ -120,7 +120,7 @@ Q0_MUON = q_muon_at(50)
 # `Q0_MUON` above is 1.10997859555733471…, the frozen pin, so the value below is
 # the one extracted there. Verified by reproducing the corpus PROTON value
 # -2.06934257712 to 12 digits with the same routine.
-C3_EMP_PROTON = mp.mpf("-2.06934257711516783787971951725")
+C3_EMP_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)
 C3_EMP_MUON = mp.mpf("-2.02018812814")
 
 # Exactness tolerance for the c_2 = -1 assertion. An mpf, not the bare `1e-35`

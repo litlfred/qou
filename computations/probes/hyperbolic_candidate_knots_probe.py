@@ -1,12 +1,14 @@
 """Preregistered: docs/audits/2026-12-05-non-hyperbolic-knots-su2-bring.md sections 15-16.
 Alternating 3-braid closures: hyperbolic, genus<=4, writhe 0, reading 3 (2-dim H_3 trace >= 0), unseen in corpus."""
+from qou_substrate.constants import Q_MP  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default
 import warnings; warnings.filterwarnings("ignore")
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import snappy, spherogram, json, re, itertools, statistics, subprocess
 import knot_floer_homology as kfh
 from mpmath import mp, mpf, matrix
 set_compute_dps(50)
-q = mpf("1.1099785827513808")           # proton pin, sign only
+q = Q_MP           # proton pin, sign only
 
 s1 = matrix([[q, 0], [0, -1/q]])
 s2 = matrix([[-1/(q*(q**2+1)), 1], [(q**2-q+1)*(q**2+q+1)/(q**2+1)**2, q**3/(q**2+1)]])
@@ -79,7 +81,7 @@ for key, r in sorted(found.items()):
         if wr == 0 and trace(w) >= 0: r["neutral_and_reading3_words"].append(ab)
     res.append(r)
 out = {"calibration": {"traces": cal, "passing": cal_pass}, "n_words": len(words), "n_distinct_hyperbolic_knots": len(res), "knots": res}
-json.dump(out, open("computations/probes/hyperbolic-candidate-knots.json", "w"), indent=1)
+json.dump(out, open("computations/probes/hyperbolic-candidate-knots.json", "w"), indent=1, default=_mpf_strict_json_default)
 print("distinct hyperbolic alternating 3-braid knots:", len(res))
 for r in res:
     if r["genus"] <= 4:

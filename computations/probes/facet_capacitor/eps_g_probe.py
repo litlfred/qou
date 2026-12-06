@@ -1,4 +1,5 @@
 """Which of epsilon, g, the charge unit can the corpus fix? Preregistered in PREREGISTRATION_EPS_G.md."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 import sympy as sp
 from mpmath import mp, mpf, sqrt, log
 mp.dps = 50
@@ -9,7 +10,7 @@ U_V=C*V**2/2; F_V=U_V/g; U_Q=Q**2/(2*C); F_Q=sp.diff(U_Q,g)
 sub={e:s*e,g:s*g}
 S1=[sp.simplify(x.subs(sub,simultaneous=True)/x) for x in (C,U_V,F_V,F_Q)]
 print("S1 scale factors (C, U_V, F_V, F_Q):",S1)
-q=mpf("1.1099785827513808"); h=q-1/q
+q=Q_MP; h=q-1/q
 # facet capacitance coefficients in units eps*a
 Cto=1/sqrt(2); Ctt=3/(2*sqrt(2))
 res=[]
