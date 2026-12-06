@@ -22,5 +22,7 @@
  "T2_max_split_over_mean_spacing_equals_premise": false,
  "T2_min_nonzero_gap_over_bandwidth_rel_gap_to_premise": "-0.769318",
  "T2_min_nonzero_gap_over_bandwidth_in_window": false,
- "T2_min_nonzero_gap_over_bandwidth_equals_premise": false
+ "T2_min_nonzero_gap_over_bandwidth_equals_premise": false,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

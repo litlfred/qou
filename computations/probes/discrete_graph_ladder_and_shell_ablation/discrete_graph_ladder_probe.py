@@ -103,4 +103,5 @@ for nm in ("LE", "GD", "GN"):
         v.sort(); res.append(mp.nstr(v[len(v) // 2], 6))
     out["a_lad_band_median"][nm] = res
 print("a_lad band medians (16-40, 41-90, 91-150, 151+):", out["a_lad_band_median"])
-json.dump(out, open(os.path.join(H, "discrete-graph-ladder.witness.json"), "w"), indent=1)
+from qou_substrate.witness import q0_stamped
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "discrete-graph-ladder.witness.json"), "w"), indent=1)

@@ -53,5 +53,7 @@
    2473,
    "8.36560354387241123194148871896506453226295778999921892528427"
   ]
- ]
+ ],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure fcc lattice contact-count geometry; never reads q0"
 }

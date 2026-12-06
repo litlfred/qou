@@ -28,5 +28,7 @@
   "S2_within_1p5_of_lit_A3": true,
   "S3_unit_choice_changes_gt30pct": false,
   "S4_sigma0_below_half_lam": false
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "constants (m_pi, m_N) and exp(-2d) only; never reads q0"
 }

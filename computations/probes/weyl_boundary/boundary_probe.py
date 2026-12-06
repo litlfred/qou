@@ -1,4 +1,5 @@
 """Surface term of the finite FCC cell complex: GN/GD low levels vs Weyl arms. No nuclear data. mpf/arb only, scope (a), nothing wired."""
+from qou_substrate.witness import q0_stamped
 import os, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -43,4 +44,4 @@ for A in (20, 40, 60, 100, 140):
             err[nm] = mp.nstr(mp.fsum(e) / len(e), 5)
         out[A][kind] = {"n_e": ne, "n_low": nl, "mean_rel_err": err}
         print(A, kind, out[A][kind], flush=True)
-json.dump(out, open(os.path.join(H, "boundary.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "independent", "boundary-condition algebra from the complex; never reads q0"), open(os.path.join(H, "boundary.witness.json"), "w"), indent=1)

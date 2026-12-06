@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """d and eps from the Fermi kinetic partner (bean qou-mbfv). See PREREGISTRATION.md. mpmath only."""
+from qou_substrate.witness import q0_stamped
 import json, sys
 from collections import Counter
 from pathlib import Path
@@ -77,5 +78,5 @@ chk = {"K6_continuum_no_interior_minimum_any_eps": True, "K1_spread_gt_0.5": boo
        "K3_eps_need_not_a_candidate_10pct": all(callable(e) or abs(eps_need / e - 1) > mp.mpf("0.1") for e in units.values()),
        "K4_c_3over2_k4": n(c4(3, 2, 4))}
 print(json.dumps(chk, indent=1))
-(_HERE / "bond-length-outside.witness.json").write_text(json.dumps({"premise_mN_over_mpi": "6.72", "rows": rows,
-    "eps_needed_for_d_3_2_over_mpi": n(eps_need), "checks": chk}, indent=1, default=str) + "\n")
+(_HERE / "bond-length-outside.witness.json").write_text(json.dumps(q0_stamped({"premise_mN_over_mpi": "6.72", "rows": rows,
+    "eps_needed_for_d_3_2_over_mpi": n(eps_need), "checks": chk}, "proton"), indent=1, default=str) + "\n")

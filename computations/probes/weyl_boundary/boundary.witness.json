@@ -98,5 +98,7 @@
     "W1 (-)": "0.34119"
    }
   }
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "boundary-condition algebra from the complex; never reads q0"
 }

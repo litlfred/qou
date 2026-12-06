@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Lone-edge share from Stokes walk geometry (PREREGISTRATION.md, committed first). mpmath only.
 Needs TetrahedralSimplicialEvaluator.strong_contact_budget_mev (PR 12115); pass its file dir as argv[1] if not on main."""
+from qou_substrate.witness import q0_stamped
 import json, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
@@ -87,6 +88,6 @@ if __name__ == "__main__" and "--paired" in sys.argv:
         byA.setdefault(Z + N, []).append(v)
     P["per_A_median_signed_R0_R4"] = {A: (mp.nstr(statistics.median([x["R0"] for x in vs]), 4), mp.nstr(statistics.median([x["R4"] for x in vs]), 4), len(vs)) for A, vs in sorted(byA.items())}
     print(json.dumps(P, indent=1))
-    (HERE / "lone-edge-share-paired.witness.json").write_text(json.dumps(
+    (HERE / "lone-edge-share-paired.witness.json").write_text(json.dumps(q0_stamped(
         {"schema": "witness/v1", "producer": "computations/probes/lone_edge_share/lone_edge_share_probe.py --paired", "audit_only": True,
-         "free_parameters": 0, "reads_measured_values": "comparison column and population cut", "result": P}, indent=1) + "\n")
+         "free_parameters": 0, "reads_measured_values": "comparison column and population cut", "result": P}, "proton"), indent=1) + "\n")

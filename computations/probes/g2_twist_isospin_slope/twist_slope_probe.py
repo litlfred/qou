@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped
 import json, os
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import mpmath as mp
@@ -25,8 +26,8 @@ for k, v in res.items():
     ok['P3'] &= mp.mpf(v['C1']['scale']) > 0 and mp.mpf(v['C2']['scale']) > 0
     print(k, json.dumps(v))
 print({k: bool(v) for k, v in ok.items()})
-json.dump({'results': res, 'predictions_held': {k: bool(v) for k, v in ok.items()},
-           'scope': '(a) diagnostic; AME is the comparison target only; nothing wired'},
+json.dump(q0_stamped({'results': res, 'predictions_held': {k: bool(v) for k, v in ok.items()},
+           'scope': '(a) diagnostic; AME is the comparison target only; nothing wired'}, "proton"),
           open(os.path.join(here, 'twist-slope.witness.json'), 'w'), indent=1)
 
 # ---- addendum (post hoc): with intercept, centred R^2 ----
