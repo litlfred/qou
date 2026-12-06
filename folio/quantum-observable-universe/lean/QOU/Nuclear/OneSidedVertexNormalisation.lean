@@ -51,4 +51,33 @@ theorem one_add_eq_sq_mul (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
   field_simp
   ring
 
+/-! ### The per-vertex form: the scored value is the symmetric average of the two handed weights -/
+
+/-- Left and right vertex weights `W_L = q⁻¹`, `W_R = q` (units of `J`), and their symmetric average. -/
+noncomputable def wAvg (q : R) : R := (q⁻¹ + q) / 2
+
+/-- **Conjecture (per-vertex form).** The scored `Q` carries the symmetric average `(W_L+W_R)/2` at each of
+`k` weak vertices; the one-sided right-handed vertex carries `W_R`, and `Q` scales by `(avg/W_R)^k`.
+The open inputs are the vertex count `k` and that the replacement happens. -/
+class OneSidedVertexNormalised (k : ℕ) (q qTotal qScored : R) : Prop where
+  scale : qTotal = qScored * (wAvg q / q) ^ k
+
+/-- `avg/W_R = (1+o)⁻¹`. -/
+theorem wAvg_div_wR (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
+    wAvg q / q = (1 + oddPart q)⁻¹ := by
+  have h2 := sum_ne_zero q hq h
+  have e : 1 + oddPart q = 2 * q / (q + q⁻¹) := by
+    unfold oddPart; field_simp; ring
+  rw [e, inv_div]
+  unfold wAvg
+  field_simp
+  ring
+
+/-- The per-vertex class at `k = 2` is the two-vertex class. -/
+theorem two_vertex_of_perVertex (q qTotal qScored : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0)
+    [OneSidedVertexNormalised 2 q qTotal qScored] : TwoVertexOneSided q qTotal qScored := by
+  refine ⟨?_⟩
+  rw [OneSidedVertexNormalised.scale (k := 2) (q := q) (qTotal := qTotal) (qScored := qScored),
+    wAvg_div_wR q hq h, inv_pow]
+
 end QOU.Nuclear.OneSidedVertexNormalisation
