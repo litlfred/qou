@@ -67,16 +67,15 @@ near = [k for k, v in grid.items() if 'rel_to_sqrt5' in v and abs(v['rel_to_sqrt
 out['T2_cells_within_1e-3'] = near
 out['T2_PASS'] = bool(len(near) == 1)
 
-# T3 solve M(q)=sqrt5
-f = lambda q: M(q) - S5
-try:
-    qs = mp.findroot(f, q0 * (1 + mp_('1e-4')), tol=1e-30)
-    out['T3'] = dict(q_star=str(qs), rel_shift=float((qs - q0) / q0), pin_spread_rel=float(abs(q_muon - q0) / q0))
-    out['T3']['PASS'] = bool(abs(qs - q0) / q0 > 10 * abs(q_muon - q0) / q0)
-except Exception as ex:
-    out['T3'] = dict(error=repr(ex))
-dlnM = (mp.log(M(q0 * (1 + mp_('1e-12')))) - mp.log(Mc)) / mp_('1e-12')
-out['T3']['dlnM_dlnq'] = float(dlnM)
+# T3 shift needed (first-order from the log-derivative, then verified by direct evaluation; no root-finder)
+h = mp_(10) ** -12
+dlnM = (mp.log(M(q0 * (1 + h))) - mp.log(Mc)) / h
+rel = mp.log(S5 / Mc) / dlnM
+qs = q0 * (1 + rel)
+resid = (M(qs) - S5) / S5
+out['T3'] = dict(q_star_first_order=str(qs), rel_shift=float(rel), residual_rel_at_qstar=float(resid),
+                 pin_spread_rel=float(abs(q_muon - q0) / q0), dlnM_dlnq=float(dlnM))
+out['T3']['PASS'] = bool(abs(rel) > 10 * abs(q_muon - q0) / q0 and abs(resid) < 1e-3 * abs(Mc / S5 - 1))
 
 # T4 ladder size
 hbar = 1 - 1 / q0

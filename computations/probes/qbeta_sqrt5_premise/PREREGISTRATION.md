@@ -11,7 +11,7 @@ Tests and bars (fixed now):
 - T2 (definition family). M for the preregistered grid E0 in {canonical, class unit, order-zero, tower-summed, electron log unit} x
   eps in {Markov V^3 flavour, per-state}. Report each distance to sqrt5. PASS ("coincidence is specific to one cell") iff exactly
   one cell is within 1e-3 of sqrt5.
-- T3 (where sqrt5 would sit in q). Solve M(q)=sqrt5 for the canonical cell. PASS ("exact sqrt5 needs a different q0")
+- T3 (where sqrt5 would sit in q). Shift needed for M(q)=sqrt5 (first order from d ln M/d ln q, verified by direct evaluation, no root-finder). PASS ("exact sqrt5 needs a different q0")
   iff the solution q* differs from the pinned q0 by more than 10 x the pin spread (proton vs muon pin, 1.2e-8 relative).
 - T4 (ladder size). (M/sqrt5-1)/u^2 with u=b*hbar_q^2 from the ladder; compare with corpus rung coefficients c2=-1, c3=-2.
   PASS ("no single rung closes it") iff |ratio - c_k u^(k-2)| > 10% of the gap for k=2,3.
