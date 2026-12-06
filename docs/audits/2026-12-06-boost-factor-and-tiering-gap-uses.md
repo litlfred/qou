@@ -34,3 +34,14 @@ With eta = ln q and o = tanh eta = h/[2]: (1+o)/(1-o) = q^2 and z_D = q(1+o)/2 (
 
 ## What this means for the gaps
 The boost identity and the tiering framing do not close any gap. They sharpen two things: the one-sided vertex is a Doppler shift, so the only live form is c = 1; and the beta floors need roughly one to two more rungs of a u-type ladder or two to four and a half of an h-type ladder, which tells a future derivation what it must reach. Recommendation (judgement): keep the boost probe and the truncation probe as references, do not spend further passes on boost rescaling of the weak vertex or the edge-share exponent. Default if no one answers: nothing changes.
+
+## Part 2: Lean lemma and joint test (owner chose "Lean lemma then joint test", 2026-12-06)
+
+**Lean.** [`QOU/Core/BoostShareIdentity.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/BoostShareIdentity.lean): over a generic field, `one_add_oneSided`, `one_sub_oneSided`, `doppler_ratio` ((1+o)/(1-o) = q^2) and `two_mul_zD` (2 z_D = q(1+o)). `lean` direct exit 0 with `-DautoImplicit=false -s 65536`; `#print axioms` shows only propext, Classical.choice, Quot.sound; no sorry. The identity is now proved, not only numerically checked. Not wired to any row.
+
+**Joint test** (preregistration `PREREGISTRATION_JOINT.md`, committed before the run; `joint_probe.py`, `joint_out.txt`).
+- J1 jump vs vertex: the jump ratio 1/(2 z_D) = 0.8161 and the vertex (1+o)^-2 = 0.8205 differ by 0.54 % and miss F_req = 0.8249 by 1.08 % and 0.54 %. The agreement is first order in eta = 0.104: both are 1 - 2 eta + c eta^2 with c = 2.5 and 3. Decoys 1 - 2 eta + c eta^2 for c in -2..6 hit within 1 % of F_req only at c = 3, which is the vertex form itself. So the closeness of the jump and the vertex carries no independent evidence.
+- J2 fitted global share s* = 0.5296 versus z_D (1+o)^a q^b, 25 forms: 0 hits; null expectation 0.71 hits per target. s* is a fit, so a hit would not have counted.
+- J3 single q for both: the q that makes (1+o)^-2 equal F_req is 1.106658, 0.30 % below q0, 2.5e6 pin sigmas away. No joint exact solution.
+
+Prediction held on all three. Result: the shared o ties the two objects together but gives no extra constraint that closes either gap. A derivation of the jump or of the vertex factor still has to come from elsewhere; if one lands, this lemma lets the other be checked by one line.
