@@ -3,7 +3,8 @@ Needs binding_error_budget/rows_cache.json (run binding_error_budget_probe.py fi
 import os, sys, json, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 import pauli_ladder_conditional as PL
 from coulomb_energy import HBAR_C_MEV_FM, R0_FM
 F = lambda x: mp.mpf(str(x))
