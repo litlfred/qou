@@ -1965,6 +1965,7 @@ import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
+import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
 import QOU.Transcendental.BirthdayAxiomAudit
