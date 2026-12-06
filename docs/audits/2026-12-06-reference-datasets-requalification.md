@@ -10,7 +10,7 @@ Reused, not invented: DCAT (downloadURL, Distribution), PROV-O (wasDerivedFrom, 
 | Entry | Lacked | Fixed here | Remains |
 |---|---|---|---|
 | ame-2020 | no route record (file arrived by commit 2c02eb143, URL and date unrecorded); licence unknown with thin evidence; no field meanings; no checks record | access record (transport `vendored`, honest about the missing fetch record), fortran layout, citation requirement, 3 more dated licence searches, draft narrative incl. derived `binding_energy_keV`, `#`/`*` handling, checks | `retrievedAt` null (unknowable); licence still `unknown`: needs owner or AMDC answer; independent re-download from the authority |
-| codata-2018 | same; edition not reachable at NIST (serves latest only) | access record via SciPy 1.18.1 embed with file sha256, column-slice layout, narrative (exact/truncated flags) | `retrievedAt` null; licence `unknown` (NIST SRD vs US-government-work not established); embed not compared with a NIST-held 2018 file |
+| codata-2018 | same; licence now STATED as a U.S. government work (owner ruling 2026-12-06) with NIST attribution; edition not reachable at NIST (serves latest only) | access record via SciPy 1.18.1 embed with file sha256, column-slice layout, narrative (exact/truncated flags) | `retrievedAt` null; licence `stated`: U.S. government work, open access on publication, attributed to NIST (owner ruling 2026-12-06; SRD copyright statement 15 U.S.C. 290e not shown to exclude CODATA, residual); embed not compared with a NIST-held 2018 file |
 | codata-2022 | same | same | same; primary URL may later serve a newer edition than the pinned sha |
 | pdg-2024 | licence.json malformed against `source-licence` (wrong keys, string `searched`); no selection statement; no wheel hash | licence rewritten to the stated CC-BY-4.0 shape with basis from `pdginfo.license`; full SQL selection, wheel sha256 6f9ae80e…, tables, valueColumn; narrative with the PDG's own value-type codes from `pdgdoc`; `scale_factor` caveat | `retrievedAt` null; selection rationale is "what the framework compares against", a choice by interest, noted; web terms not consulted; CSVW migration of the selection output is a question for the schema owners |
 
@@ -20,5 +20,5 @@ Round 1 (before fixes) found: no route or transport record, malformed PDG licenc
 ## Not done / listed for others
 - Platform validators (`folio-tabular-records/v1`, `folio-remote-access/v1`, `check:source-licence`) were not run on the composed checkout; recorded as `ran: false`.
 - Generated artefacts (checklist, svg, pot, README) in the sci PR need regeneration with the platform tooling.
-- Licence for AME and CODATA stays `unknown`.
+- AME2020 licence stays `unknown`: the AMDC is the IAEA, not a U.S. agency, so the U.S.-government ruling does not reach it. It needs its own answer.
 - Narratives are drafts by an agent; a human confirms.

@@ -43,7 +43,8 @@
       },
       "terms": {
         "file": "library/codata-2022/licence.json",
-        "status": "unknown"
+        "status": "stated",
+        "citationRequirement": "attribute NIST (U.S. Department of Commerce) as the source: see licence.json `attribution`"
       },
       "format": {
         "id": "fixed-width",

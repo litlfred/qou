@@ -42,7 +42,10 @@ CONTEXT = [
     {"@base": "https://litlfred.github.io/folio/"},
 ]
 NIST_LICENCE = {
-    "status": "unknown",
+    "status": "stated",
+    "id": "LicenseRef-US-Government-Work",
+    "basis": "Owner ruling 2026-12-06 (ofri, verbatim: 'Us government is open access when published on the website'): NIST is a US federal agency, its published CODATA values are a US government work, open access on publication (17 U.S.C. 105: no US copyright). The SRD statement below (Commerce secures copyright on SRD compilations, 15 U.S.C. 290e) was read and is NOT resolved by this ruling for use outside the US; the owner's ruling governs for this repository. Acknowledge NIST as the source.",
+    "attribution": "Source: National Institute of Standards and Technology (NIST), U.S. Department of Commerce, CODATA Internationally Recommended Values of the Fundamental Physical Constants, https://physics.nist.gov/cuu/Constants/ ; edition and citation as in the entry's access record. A U.S. government work.",
     "searched": [
         {
             "where": "https://physics.nist.gov/cuu/Constants/ (NIST, the publisher)",
@@ -70,7 +73,7 @@ NIST_LICENCE = {
             "on": "2026-12-06",
         },
     ],
-    "note": "CODATA values are published by NIST as Standard Reference Data; whether the SRD Act (15 U.S.C. 290e) or U.S. government-work status governs reuse is NOT established here. Next place to look: NIST's CODATA terms-of-use page, from an environment that can reach physics.nist.gov.",
+    "note": "Status moved from unknown to stated on the owner's ruling of 2026-12-06. Residual: NIST's SRD copyright statement (15 U.S.C. 290e) was not shown to exclude CODATA; a check of NIST's CODATA terms from an environment that can reach physics.nist.gov would close it.",
 }
 AME_LICENCE = {
     "status": "unknown",
@@ -253,7 +256,8 @@ def codata_entry(year: int) -> dict[str, str]:
                              "fileSha256": SCIPY_CODATA_FILE_SHA256,
                              "reason": "physics.nist.gov is blocked by the ingesting session's network policy; the NIST address serves the latest edition only, so an older edition needs a versioned copy anyway"},
                         tool="python3 + scipy (import scipy.constants._codata; the txt%d block)" % year,
-                        sha=sha, nbytes=len(text.encode()), licence_status="unknown",
+                        sha=sha, nbytes=len(text.encode()), licence_status="stated",
+                        citation_requirement="attribute NIST (U.S. Department of Commerce) as the source: see licence.json `attribution`",
                         fmt={"id": "fixed-width", "layoutKind": "column-slices", "headerLines": 0,
                              "layout": "quantity = chars 0-60; value = chars 60-85 (spaces inside digits removed; '...' marks a truncated value); uncertainty = chars 85-110 ('(exact)' for defined constants); unit = chars 110-end"},
                         selection={"language": "all", "expectedRows": len(rows), "rationale": "the whole published table: a reference table is taken whole so that no row is chosen for its value"},
