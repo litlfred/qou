@@ -15,9 +15,9 @@ mn = (F(mt["m_p_pred_MeV"]) + F(mt["m_n_pred_MeV"])) / 2
 r0 = (mp.mpf(3) / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3) * (mp.mpf(3) / 2) * R0_FM
 epsF = (9 * mp.pi / 8) ** (mp.mpf(2) / 3) * HBAR_C_MEV_FM ** 2 / (2 * mn * r0 ** 2)
 d = json.load(open(os.path.join(COMP, "probes", "binding_error_budget", "rows_cache.json"))); zD = F(d["zD"]); rows = d["rows"]
-q0 = (zD + mp.sqrt(zD * zD)) and None
-# recover q0 from zD = q^3/(q^2+1) by root finding (no empirical input)
-q0 = mp.findroot(lambda x: x**3 / (x**2 + 1) - zD, mp.mpf("1.11"))
+from qou_substrate.constants import q_at
+q0 = q_at(30)  # same q0 the rows use; consistency with zD asserted below
+assert abs(q0**3 / (q0**2 + 1) - zD) < mp.mpf(10) ** -20
 w1 = q0 - zD; assert abs(w1 - 1 / (q0 + 1 / q0)) < mp.mpf(10) ** -25
 def share(r, w):
     A = r["Z"] + r["N"]; nt, ne = r["n_t"], r["n_e"]; v = min(nt, max(A - 2, 0)); c = nt - v
