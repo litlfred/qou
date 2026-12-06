@@ -46,6 +46,21 @@ Probe `semidirect_probe.py` (sympy, exact, output `semidirect_probe.out.txt`). O
 * Classical limit: at q = 1, theta = sigma -> -sigma and S3 is the symmetric group acting on the 2-dim block; everything above is q-independent in structure, so it supplies no q-dependent energy by itself. The only q-dependent scale remains h^2 (Result 1).
 Verdict for the semidirect idea: **the structure exists and is exact (Z3 x| Z2 on the 2-dim block, theta outer on H_3, D theta-odd)**; it organises the handed split, but it carries no new energy scale, so by itself it cannot account for a gap. What it does constrain: a cost must be theta-even to be mirror-symmetric; D itself (odd) enters only squared. Scope (a); no wiring.
 
+## Result 6: the Dirac operator on S^3 = SU(2), in plain words with a worked example (03:17Z question)
+Probe `dirac_s3_worked_example.py` (exact sympy). Unit S^3 in the left-invariant frame: **D = 2 sigma.J + 3/2**, sigma/2 the two-dimensional spinor (the SU(2) doublet), J the angular momentum of the function (spin j, charge Jz = -j..j), the Hopf-fibre charge being the right action K_z = J_z + sigma_z/2 (conserved).
+* Split: D = [2 sigma_z J_z] (diagonal in the doublet: **handedness-preserving**, keeps the spin component) + [sigma_+ J_- + sigma_- J_+] (off-diagonal: **handedness-reversing**, flips the doublet component and shifts the fibre charge by -+1, so the total K_z is kept) + 3/2. Both parts commute with K_z (asserted). The 3/2 is a scalar shift, like the h-scalar of the Hecke split.
+* Spectrum from K = j +- 1/2: aligned (K = j+1/2) eigenvalue 2j + 3/2, anti-aligned (K = j-1/2) eigenvalue -(2j + 1/2); on S^3 (odd dimension) there is no gamma_5, so the "handedness" is the sign of the eigenvalue and orientation reversal sends D to -D, matching the corpus facts (DLSSV, math/0411609).
+* Small table (counts inside the doublet x spin-j block; times (2j+1) left copies; "Z3 survivors" = states with 2K_z = 0 mod 3, the invariants of the Z3 in the Hopf fibre, i.e. on the lens space L(3,1) if the spin structure adds no twist, which I did not check):
+| 2j | eigenvalue (states, Z3 survivors) |
+|---|---|
+| 0 | 3/2 (2, 0) |
+| 1 | -3/2 (1, 1); 5/2 (3, 1) |
+| 2 | -5/2 (2, 0); 7/2 (4, 2) |
+| 3 | -7/2 (3, 1); 9/2 (5, 1) |
+| 4 | -9/2 (4, 2); 11/2 (6, 2) |
+| 5 | -11/2 (5, 1); 13/2 (7, 3) |
+The Z3 cover keeps about a third of the states and removes the j = 0 doublet entirely (K_z = +-1/2 is not 0 mod 3 in these units), so on the 3-fold cover the lowest mode is not the constant spinor; which survivors carry the three-fold structure depends on the spin-structure choice. Picture: the reversing part is a ladder that trades fibre charge for doublet orientation; the preserving part just counts alignment. This is a restatement of known Dirac-on-S^3 structure and gives no energy by itself.
+
 ## Verdict
 Scope (a): a degree-change cost in the Hecke/braid realisation of the Dirac operator, D^2 - D^2_classical = h^2 per generator, is exact but too small by one to two orders for the 4He, asymmetry and lattice gaps; the handedness-reversing piece is a scalar odd in h and cannot touch classical values; the lattice Dirac split with the Hecke amplitude ratio does not close the 0.41 band mismatch, and the only closing weight (about 0.73) is a needed value with no corpus source. This does not exclude a word-ordered or position-weighted lift (the sibling report points the same way) or a cost multiplied by lift counts far above 6 per nucleon; neither was tested. Not tested: the tetrated folding and non-abelian Stokes polylogarithm route (needs the production folding word and a Stokes coefficient; no cost functional exists in the corpus to evaluate).
 ## Next steps (suggested)
