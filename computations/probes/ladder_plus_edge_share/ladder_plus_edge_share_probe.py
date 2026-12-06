@@ -1,5 +1,6 @@
 """Arms P, L, E, LE of PREREGISTRATION.md on the 2542-nuclide table. mpmath only, scope (a), nothing wired by this script.
 Needs binding_error_budget/rows_cache.json (run binding_error_budget_probe.py first)."""
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
 import os, sys, json, mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -31,5 +32,5 @@ for arm in ("P", "L", "E", "LE", "E1", "LE1"):
         out[f"{arm}|{cn}"] = {"n": n, "mean_abs_pct": mp.nstr(100 * mp.fsum(abs(x) for x in ep) / n, 4),
             "weighted_abs_pct": mp.nstr(100 * mp.fsum(abs(x) for x in e) / mp.fsum(bs), 4),
             "median_signed_pct": mp.nstr(100 * sp[n // 2], 4), "rms_MeV": mp.nstr(mp.sqrt(mp.fsum(x * x for x in e) / n), 4)}
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "ladder-plus-edge-share.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "ladder-plus-edge-share.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
 for k, v in out.items(): print(k, v)

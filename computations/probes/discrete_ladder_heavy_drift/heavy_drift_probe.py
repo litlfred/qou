@@ -1,5 +1,6 @@
 """M1..M4 of PREREGISTRATION.md. mpmath only (no float64), scope (a), nothing wired. Needs /tmp/ddhd_levels.json from levels_probe.py and
 binding_error_budget/rows_cache.json. Usage: python3 heavy_drift_probe.py"""
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json, mpmath as mp
 import bisect  # stdlib sorted-list search, not a root find
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
@@ -183,4 +184,4 @@ for lo, hi in ((2, 20), (21, 40), (41, 60), (61, 100), (101, 150), (151, 270)):
     print("need", lo, hi, need["%d-%d" % (lo, hi)], flush=True)
 out["needed_scale_diagnostic"] = need
 from qou_substrate.witness import q0_stamped
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "heavy-drift.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "heavy-drift.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """d and eps from the Fermi kinetic partner (bean qou-mbfv). See PREREGISTRATION.md. mpmath only."""
+from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
 from qou_substrate.witness import q0_stamped
 import json, sys
 from collections import Counter
@@ -13,7 +14,7 @@ set_compute_dps(40)
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 q0 = P.q_at(dps=P.WORK_DPS)
 MPI = P.ALPHA.M_PI_CHARGED_MEV
-ME = mp.mpf("0.51099895")
+ME = mp.mpf(M_E_MEV_STR)
 R = mp.mpf("6.72")  # premise m_N/m_pi
 
 # FCC shells: points (i,j,k)/sqrt2, i+j+k even, s = (i^2+j^2+k^2)/2 (integer, distance^2 in d^2 units)

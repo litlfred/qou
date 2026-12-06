@@ -187,8 +187,10 @@ import QOU.Core.GammaGammaVertexEigenvalues
 import QOU.Core.CoordinationSurfaceDeficit
 import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.SurfaceExponentChainAlgebra
+import QOU.Core.PeriodPhaseAlgebra
 import QOU.Core.BlochDefectCalculusAlgebra
 import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
@@ -1970,6 +1972,7 @@ import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.DyadicBirthdayHyperreal
 import QOU.Observations.DiophantineBirthday
 import QOU.Observations.DiophantineBirthdayScope
+import QOU.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Observations.GonshorConvergence
 import QOU.Transcendental.BirthdayAxiomAudit

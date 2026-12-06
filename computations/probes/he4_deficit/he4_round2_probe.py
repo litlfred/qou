@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """4He round 2 (PREREGISTRATION_R2.md): singlet residual and joint alpha-multiple score. Scope (a); nothing wired. mpmath only."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 import mpmath as mp
@@ -120,7 +121,7 @@ def ok(a, rule):
     r = joint[a]["rules"][rule]; Dame = mp.mpf(joint[a]["AME_D"]); tol = max(mp.mpf(3), abs(Dame) * mp.mpf("0.25"))
     return all(abs(mp.mpf(x) - Dame) <= tol for x in r["D_range"])
 out["joint_bar"] = {rule: {a: bool(ok(a, rule)) for a in joint} for rule in ("J0", "J1", "J2")}
-print(json.dumps(out, indent=1))
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 wb = WitnessBuilder("he4-round2", engine="mpmath", output_dir=HERE)
 wb.add_assertion("b_pair", computed=mp.nstr(BP, 4), expected="2.278", source="b_pair at proton pin")
 print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",

@@ -4,6 +4,7 @@ edge is shared by 3 cells; an edge met by m cluster cells (m = 1, 2) lies on the
 Wedge term of the counting function, same for Dirichlet and Neumann: N_edge(k) = k L (pi^2 - alpha^2) / (24 pi^2 alpha) (from the 2D corner heat-trace constant (pi^2 - alpha^2)/(24 pi alpha)).
 Exact algebra, mpmath only. Usage: python3 edge_term_probe.py   (writes edge-term.witness.json)"""
 from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import _mpf_strict_json_default
 import os, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.join(H, "..", ".."))
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
@@ -33,4 +34,4 @@ out = {}
 for A in range(2, 271):
     out[A] = edge_coeff(A); Req = (3 * A / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3)
     out[A]["curvature coefficient R_eq/(3 pi)"] = mp.nstr(Req / (3 * mp.pi), 8)
-json.dump(q0_stamped(out, "independent", "exact algebra from the complex; never reads q0"), open(os.path.join(H, "edge-term.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "independent", "exact algebra from the complex; never reads q0"), open(os.path.join(H, "edge-term.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

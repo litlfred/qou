@@ -5,6 +5,7 @@ Preregistered in PREREGISTRATION.md (same directory) before the first run. mpmat
 Convention (units of hbar omega): e = n + 3/2 - C l.s - D (l(l+1) - n(n+3)/2).
 """
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 from mpmath import mp
@@ -81,8 +82,8 @@ def main():
         corpus_candidates=cands,
         best=dict(hits=best[0], C=mp.nstr(best[1][0], 5), D=mp.nstr(best[1][1], 5)),
     )
-    print(json.dumps(res, indent=1))
-    (HERE / "result.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+    (HERE / "result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Pairing scale trials, fixed in PREREGISTRATION.md. Diagnostic; AME2020 only as comparison. mpmath."""
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -53,4 +54,4 @@ for name, f in T.items():
 # needed G (diagnostic): G_needed = 2*Delta/Omega vs eps/A
 res["G_needed_over_eps_per_A"] = {str(b): mp.nstr(2*tgt[b]/omega(int(Am[b]))/(eps/int(Am[b])), 4) for b in bands}
 res["Atarget_slope"] = mp.nstr(mp.log(tgt[bands[2]]/tgt[bands[0]])/mp.log(mp.mpf(Am[bands[2]])/Am[bands[0]]), 6)
-print(json.dumps(res, indent=1)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "pairing-scale.witness.json"), "w"), indent=1)
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(res, "proton"), open(os.path.join(HERE, "pairing-scale.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -1,4 +1,5 @@
 """Stage 2: class x term error budget from rows_cache.json (see PREREGISTRATION.md). Diagnostic; mpmath."""
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, sys, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -140,7 +141,7 @@ for lab, key in (("model", "B"), ("AME", "Bame")):
     proj[lab] = [S(c, 4) for c in cc5]
 W["liquid_drop_projection_A_ge_16__volume_surface_asym_coulomb_pairing"] = proj
 W["alpha_rows"] = [{"A": o["A"], "B_pred": S(o["B"], 7), "B_AME": S(o["Bame"], 7), "err_MeV": S(o["B"] - o["Bame"], 5)} for o in rows if CLASSES["alpha multiple (N=Z, A=4k, 8..40)"](o) or (o["A"] == 4 and o["Z"] == 2)]
-json.dump(q0_stamped(W, "proton"), open(os.path.join(HERE, "binding-error-budget.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(W, "proton"), open(os.path.join(HERE, "binding-error-budget.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
 print("global edge share s*", W["edge_share_best_global"], "fitted aC", W["fitted_aC_MeV"], "strong fit", W["fitted_strong_vol_surf_asym"])
 print("resid coeffs", W["resid_fit_coeffs_NOT_MODEL_TERMS"])
 for cname, c in W["classes"].items():
@@ -152,4 +153,4 @@ for cname, t in W["tier2"]["classes"].items():
     print(cname, "rms2", t["rms_after_strong_deficit_MeV"], "signed2", t["mean_signed_MeV"], "removedBy", t["SSE_removed_by_strong_deficit_pct"], "| in:", t["only_one_in_pct_of_tier2_SSE_removed"], "| uniq:", t["unique_pct_of_tier2_SSE"], "rms4", t["rms_after_all_four_MeV"])
 print("alpha rows", W["alpha_rows"])
 
-print("component rms", json.dumps(W["tier2"]["component_rms_MeV_diagnostic"], indent=0)); print("4-term", W["tier2"]["four_term_coeffs"]); print("LD", W["liquid_drop_projection_A_ge_16__volume_surface_asym_coulomb_pairing"])
+print("component rms", json.dumps(W["tier2"]["component_rms_MeV_diagnostic"], indent=0, default=_mpf_strict_json_default)); print("4-term", W["tier2"]["four_term_coeffs"]); print("LD", W["liquid_drop_projection_A_ge_16__volume_surface_asym_coulomb_pairing"])

@@ -4,6 +4,7 @@ New error = M / T_pp - 1 = (1 + err_D2_a_half) / s - 1, with s = v_C1(pp)/Total 
 GFMC Table 5 (Pieper-Wiringa nucl-th/0103005): A=3 649/757, A=7 (T=1/2) 1447/1588.
 err_D2_a_half is read from the coulomb_lattice_strand_sum witness (proton pin).
 Comparison data only; scope (a). mpmath end to end; the shares are exact rationals."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json
 from pathlib import Path
 import mpmath as mp
@@ -22,4 +23,4 @@ for pair, (num, den) in SHARE.items():
     after = (1 + before) / s - 1
     out[pair] = {"before": fmt(before), "after": fmt(after), "share": fmt(s)}
     print(pair, "before", mp.nstr(before, 6), "after", mp.nstr(after, 6), "share", mp.nstr(s, 6))
-(HERE / "rescoring.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")
+(HERE / "rescoring.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")

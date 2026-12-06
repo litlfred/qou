@@ -1,4 +1,5 @@
 """Per-nucleus contact-graph determinant candidates (A=3..8). mpf only, scope (a), nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped  # noqa: E402
 import os, sys, json, random
 H = os.path.dirname(os.path.abspath(__file__)); TL = os.path.join(H, "..", "edge_share_triangle_count")
@@ -46,4 +47,4 @@ for arm in X:
     out["errors"][arm] = {"n": len(e), "mean_abs_pct": mp.nstr(100 * mp.fsum(abs(v) for _, v in e) / len(e), 4),
         "by_A_signed_pct": {str(A): mp.nstr(100 * mp.fsum(v for a, v in e if a == A) / sum(1 for a, _ in e if a == A), 4) for A in range(3, 9) if any(a == A for a, _ in e)}}
     print(arm, out["errors"][arm])
-json.dump(q0_stamped(out, "proton"), open(os.path.join(MY, "contact-graph.witness.json"), "w"), indent=1)
+json.dump(q0_stamped(out, "proton"), open(os.path.join(MY, "contact-graph.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

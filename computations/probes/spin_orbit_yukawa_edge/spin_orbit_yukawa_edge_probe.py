@@ -3,6 +3,7 @@
 closure test. Preregistered in PREREGISTRATION.md. mpmath mpf only; radial levels from a second-order
 finite-difference matrix with mp.eigsy (eigenvalues only). Units: hbar^2/(m lambda_bar_pi^2) = 1."""
 from __future__ import annotations
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from pathlib import Path
 from mpmath import mp
@@ -87,7 +88,7 @@ def main():
         print("depth", fac, hits, cl, tot, flush=True)
     out = dict(E_F=mp.nstr(EF, 12), note="finite-difference O(h^2); see robustness h=1/10 vs 1/20", results=res,
                EXPLORATORY_depth_A208_C_full=sens)
-    (HERE / "result.json").write_text(json.dumps(out, indent=2))
+    (HERE / "result.json").write_text(json.dumps(out, indent=2, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":
