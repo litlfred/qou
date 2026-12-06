@@ -807,6 +807,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Core.TwistFillingNZAlgebra
+import QOU.Core.FillingContraction
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
