@@ -37,6 +37,8 @@
   "P3": false
  },
  "scope": "(a) diagnostic; AME is the comparison target only; nothing wired",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "addendum_with_intercept_post_hoc": {
   "all": {
    "C0": {

@@ -1,3 +1,4 @@
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import json, os
 import sympy as sp
 q = sp.symbols('q', positive=True); h = q - 1/q
@@ -38,6 +39,6 @@ for name, w in words.items():
 Q['Q1'] = all(not res[n]['None']['mirror_equal'] for n in ('electron s1 s2 s1', 'trefoil s1^3 s2'))
 Q['Q2'] = res['V^3']['None']['mirror_equal'] and not res['V^3']['2']['mirror_equal'] and not res['V^3']['1']['mirror_equal']
 print(Q)
-json.dump({'markov_scalars': [str(sp.factor(a_)), str(sp.factor(b_))], 'results': res, 'predictions_held': Q,
-           'scope': '(a) exact, no measured input, nothing wired'},
+json.dump(q0_stamped({'markov_scalars': [str(sp.factor(a_)), str(sp.factor(b_))], 'results': res, 'predictions_held': Q,
+           'scope': '(a) exact, no measured input, nothing wired'}, 'independent', 'symbolic in formal q; never reads the q0 anchor'),
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mass-weights.witness.json'), 'w'), indent=1)

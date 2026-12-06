@@ -33,5 +33,7 @@
   "K2_at_most_one_within_5pct": true,
   "K3_eps_need_not_a_candidate_10pct": true,
   "K4_c_3over2_k4": "10.0428"
- }
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

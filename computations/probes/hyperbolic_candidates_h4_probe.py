@@ -1,4 +1,6 @@
 """Preregistered: docs/audits/2026-12-05-non-hyperbolic-knots-su2-bring.md sections 19-20."""
+from qou_substrate.constants import Q_MP  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default
 import warnings; warnings.filterwarnings("ignore")
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 import sys, json, re, itertools, statistics, subprocess
@@ -8,7 +10,7 @@ import knot_floer_homology as kfh
 from h4_seminormal import rep
 from mpmath import mp, mpf
 set_compute_dps(40)
-q = mpf("1.1099785827513808"); qf = float(q)
+q = Q_MP; qf = float(q)
 R = {s: [np.array(m, dtype=float) for m in rep(s, q)] for s in [(3,1),(2,2),(2,1)]}
 def blk(s):  # generator + inverse tables
     g = R[s]; return {**{i+1: g[i] for i in range(len(g))}, **{-(i+1): np.linalg.inv(g[i]) for i in range(len(g))}}
@@ -122,7 +124,7 @@ for key, r in sorted(found.items()):
     r["families"] = sorted({f for f, _ in r["words"]}); r["n_words"] = len(r["words"]); r["words"] = r["words"][:3]
     res.append(r)
 out = {"calibration_restriction_error": worst, "h3_cal_pass": cal_pass, "stats": stats, "trivial": trivial, "nonhyperbolic_survivors": nonhyp, "knots": res}
-json.dump(out, open("computations/probes/hyperbolic-candidates-h4.json", "w"), indent=1)
+json.dump(out, open("computations/probes/hyperbolic-candidates-h4.json", "w"), indent=1, default=_mpf_strict_json_default)
 print("survivor closures: trivial", trivial, "nonhyperbolic", nonhyp, "hyperbolic distinct", len(res))
 for r in res:
     print(f'{r["name"]:10s} vol={r["volume"]:.5f} g={r["genus"]} cr={r["crossings"]} seen={r["seen"]} fam={r["families"]} n={r["n_words"]}')

@@ -61,5 +61,7 @@
   "Q2": false,
   "Q3": true
  },
- "scope": "(a) exact, no measured input, nothing wired"
+ "scope": "(a) exact, no measured input, nothing wired",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic in formal q; never reads the q0 anchor"
 }

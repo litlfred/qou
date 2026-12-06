@@ -273,8 +273,10 @@ noncomputable def whOffset (M k : ℕ) : ℝ :=
 noncomputable def whCurv (M : ℕ) : ℝ := Real.sin (2 * whSigma M) / Real.sin (whSigma M) ^ 2
 
 theorem whSigma_bounds (M : ℕ) : π / 4 ≤ whSigma M ∧ whSigma M ≤ π / 2 := by
-  unfold whSigma
-  rw [QOU.Core.WhiteheadBand.half_sum_shift]
+  have hsum : 2 * whSigma M = π / 2 + π / ((2 * M + 1 : ℕ) : ℝ) / 2 := by
+    have h0 := QOU.Core.WhiteheadBand.half_sum_shift M π (π / ((2 * M + 1 : ℕ) : ℝ))
+      (by push_cast; exact mul_div_cancel₀ π (by positivity))
+    unfold whSigma; linarith
   have hpi := Real.pi_pos
   have hN : (1:ℝ) ≤ ((2 * M + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ 2 * M + 1)
   have h : π / ((2 * M + 1 : ℕ) : ℝ) ≤ π := div_le_self hpi.le hN
@@ -470,7 +472,11 @@ theorem whiteheadKashaev_le_peak_mul {M : ℕ} (hM1 : 1 ≤ M) :
     · apply Real.sin_pos_of_pos_of_lt_pi (by linarith)
       have hN3 : (3:ℝ) ≤ ((2 * M + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 3 ≤ 2 * M + 1)
       have : π / ((2 * M + 1 : ℕ) : ℝ) ≤ π / 3 := div_le_div_of_nonneg_left hpi.le (by norm_num) hN3
-      unfold whSigma; rw [QOU.Core.WhiteheadBand.half_sum_shift]; linarith
+      have hsum : 2 * whSigma M = π / 2 + π / ((2 * M + 1 : ℕ) : ℝ) / 2 := by
+        have h0 := QOU.Core.WhiteheadBand.half_sum_shift M π (π / ((2 * M + 1 : ℕ) : ℝ))
+          (by push_cast; exact mul_div_cancel₀ π (by positivity))
+        unfold whSigma; linarith
+      linarith
     · have : 0 < Real.sin (whSigma M) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
       positivity
   set a := whCurv M * h with ha
