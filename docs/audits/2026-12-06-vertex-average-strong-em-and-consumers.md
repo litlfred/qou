@@ -45,3 +45,12 @@ degeneracies have no recorded scalar multiplier, only integer counts, so a hande
 - Open: whether the photon vertex is exempt or already carries the factor in Forms B/C (needs the vertex word of Form B).
   Untested: multi-output processes with a derived outcome set (blocked on the gamma-gamma/SDP outcome set, qou-ales), R-matrix tilt.
 Recommendation (judgement): keep the rule weak-only and Conditional; do not look for strong/EM consumers.
+
+## D1 Mirrored writhe from the Dirac mixed-degree operator (owner request, scope a)
+Probe `dirac_mirrored_writhe_probe.py`, preregistration `PREREGISTRATION_DIRAC.md` (written first). Reading fixed in advance: the equivariant Dirac
+operator on SU_q(2) (Dabrowski et al. 2005; corpus `2026-12-05-n12-dirac-sector-grading.md`) has up and down sectors with opposite-sign eigenvalues
+2j+3/2 and -(2j+1/2); read as writhes, up = +w, down = -w (mirrored). 64 candidates (j = 1/2..7/2, f(w_up)^a f(w_down)^b, and dimension-weighted sector averages).
+Result: **no signal.** Null hit probability 0.38 per target. Q_beta: one hit (j = 5/2, a = 2, b = 1, 0.8206, -0.53 %), selected after the fact; n-p unit 2 and 1/2: no hits.
+The dimension-weighted sector average is 0.894, 1.011, 1.232, 1.594 for j = 1/2, 3/2, 5/2, 7/2: a mixed pair (one up, one down) carries f_w f_-w = cosh^2(w ln q), about 1 % at w = 1, so mirroring cannot supply a factor 2 or 1/2.
+The earlier f_-2^{+-3} near-hits at 2 and 1/2 therefore have no Dirac rule behind them. The Dirac reading (which tensor factor is the fibre spin, eigenvalue as writhe) is a reading, not derived.
+Lean: `QOU/Nuclear/VertexAverageIdentities.lean` (q-ILP Gibbs identity, EM tree handed-weight identity; lean-direct exit 0, no sorry, axioms propext/Classical.choice/Quot.sound only).
