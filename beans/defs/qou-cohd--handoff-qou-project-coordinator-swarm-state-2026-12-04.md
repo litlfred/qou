@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T21:15Z
+updated_at: 2026-12-06T21:21Z
 parent: qou-s028
 ---
 
