@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T20:20Z
+updated_at: 2026-12-06T20:34Z
 parent: qou-s028
 ---
 
@@ -773,6 +773,21 @@ Proved: `MellinGaussianCut.mellin_gaussian_convergesTo` (termwise Mellin of e^(-
 #### Milestone 2e: sum/integral swap (PR 12569, push 5)
 
 Proved: `MellinThetaCut.mellin_theta_convergesTo`; `MellinThetaZetaCut.mellin_theta_zeta_convergesTo` (real s>1, point π^(-s/2)Γ(s/2)Re ζ(s)). Both theta inputs of Riemann's proof (Poisson, Mellin) are now located cuts for s>1. Open: strip continuation by splitting the θ tail at t=1 and applying the Poisson cut; then the FE on the strip is derived from cuts rather than from Mathlib.
+
+#### Milestone 2f: t=1 split, first half (PR 12569, push 6)
+
+Proved: `ThetaPsiInversion.psi_inversion` (psi(1/t) = sqrt t psi(t) + (sqrt t - 1)/2).
+Admitted, named: `StripThetaContinuation` in CriticalStripInputs. To pay down: (1) change of variables t -> 1/t on (0,1) in the truncated Mellin cut, (2) the two elementary integrals giving -1/s - 1/(1-s), (3) s>1 case of the symmetric integral, (4) continuation to the strip by the identity theorem (H3) or Mathlib completedRiemannZeta_eq. Steps 1-3 are cut work; step 4 is complex analysis, Hasse thread's H3.
+
+#### Milestone 2g: the symmetric theta integral for s>1, as a cut
+
+`ThetaSymmetricCut.theta_symmetric_cut` (sorry-free; axioms propext, Classical.choice, Quot.sound): for real s>1,
+the cut of N ↦ ∫_1^{N+1}(t^{s/2−1}+t^{(1−s)/2−1})ψ(t)dt has point π^{−s/2}Γ(s/2)Re ζ(s)+1/s+1/(1−s).
+Proof: split the truncated Mellin cut at t=1, send (0,1) to (1,∞) by t↦1/t (Mathlib one-dimensional change of
+variables), apply ψ(1/t)=√tψ(t)+(√t−1)/2 (`ThetaPsiInversion`), integrate the two powers exactly; the elementary
+terms tend to −1/(1−s)−1/s. ψ is antitone, hence a.e. measurable and bounded on [δ,∞), which gives integrability.
+Still admitted: only the continuation to 0<s<1 (`StripThetaContinuation`, identity theorem H3, Hasse thread),
+plus EtaIdentification, StripGrowthBound, GammaVerticalDecay. Registry updated.
 
 <!-- file:section-beta-decay-log-coordinates.md -->
 #### Section: beta-decay differences in log coordinates
