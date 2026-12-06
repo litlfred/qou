@@ -53,7 +53,12 @@ def total(z, n, s=half, wcell=1, cap_edges=False, cap_cells=True, coul=None):
     return pre + shell.delta_b(z, n, pre), pre, C
 
 def solve(f, lo, hi):
-    return mp.findroot(f, (lo, hi), solver="anderson")
+    """f is affine in its argument at A = 4 (shell term is exactly 0 there), so the chord through two points is the root;
+    the residual is asserted below instead of iterating."""
+    f0, f1 = f(mp.mpf(lo)), f(mp.mpf(hi))
+    x = mp.mpf(lo) - f0 * (mp.mpf(hi) - mp.mpf(lo)) / (f1 - f0)
+    assert abs(f(x)) < mp.mpf(10) ** (-(mp.mp.dps - 10)), "not affine"
+    return x
 
 out = {}
 nuclei = {"2H": (1, 1), "3H": (1, 2), "3He": (2, 1), "4He": (2, 2)}

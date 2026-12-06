@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T02:05:35.666714+00:00",
-  "commitSha": "ed1c76c2f7096df25870d3e7d42d44cbf4574811",
+  "computedAt": "2026-12-06T02:08:07.806088+00:00",
+  "commitSha": "ee25dedf8089a2f4f06b18dbdfad717e23979fc2",
   "assertions": [
     {
       "name": "zD",
@@ -16,8 +16,8 @@
   "durationMs": 4,
   "computation": "he4-deficit",
   "scriptFile": "he4_probe.py",
-  "scriptHash": "0ef873e804bb",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c690e5bdd875",
+  "scriptCommitSha": "16d4066899117206c59616eb8091722895d65f15",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
