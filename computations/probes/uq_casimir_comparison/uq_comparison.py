@@ -1,7 +1,8 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 set_compute_dps(40)
-q = mpf('1.1099785827513808'); MU = mpf('-0.786')
+q = Q_MP; MU = mpf('-0.786')
 def qn(e): return (q**e - q**(-e)) / (q - 1/q)
 def shape(A, T):  # T integer isospin, rows (a+T/2, a+T/2, a-T/2, a-T/2), a = A/4
     a = mpf(A)/4; t = mpf(T)/2

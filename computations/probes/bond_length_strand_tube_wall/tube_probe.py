@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Strand tube radius vs wall R_N (bean qou-mbfv). See PREREGISTRATION.md. mpmath, no root-finds."""
+from qou_substrate import codata as _codata_alpha  # noqa: E402
 import json, sys
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
@@ -11,7 +12,7 @@ mp = SW.mp; P = SW.P
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 q0 = P.q_at(dps=P.WORK_DPS)
 MPI = P.ALPHA.M_PI_CHARGED_MEV
-HBARC = mp.mpf("197.3269804"); ALPHA = mp.mpf(1) / mp.mpf("137.035999")
+HBARC = mp.mpf("197.3269804"); ALPHA = mp.mpf(1) / mp.mpf(_codata_alpha.codata("inverse fine-structure constant").value_str)
 lam = HBARC / MPI                              # lambda-bar_pi in fm
 s3 = mp.sqrt(3)
 k = 2 * s3 - 3                                  # r_s / R_N

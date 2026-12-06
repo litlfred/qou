@@ -1,4 +1,5 @@
 """Preregistered in PREREGISTRATION_SCALES.md: eps is a unit (E1), hinge cut-off under premise W (D1), force unit (F1,F2)."""
+from qou_substrate.constants import Q_MP  # noqa: E402
 import sympy as sp, mpmath as mp, sys
 import importlib.util, os
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python/qou_substrate/precision.py")
@@ -19,7 +20,7 @@ sigma = nfac*C*g_to**2/(3*V)
 print("E1 eps_eff/eps =", sp.simplify(sigma/eps))
 # D1
 theta = mp.acos(mp.mpf(1)/3); h = mp.sqrt(3)/2
-q0 = mp.mpf("1.1099785827513808")
+q0 = Q_MP
 cands = {"1":1,"q":q0,"1/q":1/q0,"q-1":q0-1,"hbar_q":1-1/q0,"hbar_q^2":(1-1/q0)**2,"h":q0-1/q0,"1/2":mp.mpf(1)/2,
  "z_D":q0**3/(q0**2+1),"q(q-1)":q0*(q0-1),"1/(q(q-1))":1/(q0*(q0-1)),"[2]":q0+1/q0}
 hits = 0; trials = 0

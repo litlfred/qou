@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import QOU.Transcendental.FormalGroups.GmPeriod
 import QOU.GaussManin.TateCurveCusp
 import QOU.Core.LegendreNodalFibre
+import QOU.Core.PeriodPhaseAlgebra
 
 /-!
 # Φ, germ route: the Kohno form `dx/y` and `dq/q` have the same vanishing period, up to `1/√(−1)`
@@ -122,56 +123,19 @@ theorem legendrePeriod_eq (ε : ℂ) (hε : ε ≠ 0) : legendrePeriod ε = 2 * 
   rw [hc, circleIntegral.integral_const_mul, h0]
   field_simp
 
-/-- On the branch `ε = i` the period is `+2π`. -/
-theorem legendrePeriod_I : legendrePeriod I = 2 * π := by
-  rw [legendrePeriod_eq I I_ne_zero]; field_simp
-
-/-- On the branch `ε = −i` the period is `−2π`. -/
-theorem legendrePeriod_neg_I : legendrePeriod (-I) = -(2 * π) := by
-  rw [legendrePeriod_eq (-I) (neg_ne_zero.mpr I_ne_zero)]
-  field_simp
-
 /-- **`∮ dx/y = ε⁻¹ · ∮_{|q|=1} dq/q`.** The two forms have the same period up to the factor
 `1/√(−1)`. -/
 theorem legendrePeriod_eq_gm (ε : ℂ) (hε : ε ≠ 0) :
     legendrePeriod ε = ε⁻¹ * ∮ z in C(0, 1), z⁻¹ := by
   rw [legendrePeriod_eq ε hε, gm_period]; field_simp
 
-theorem norm_of_sq_eq_neg_one (ε : ℂ) (hε : ε ^ 2 = -1) : ‖ε‖ = 1 := by
-  have h : ‖ε‖ ^ 2 = 1 := by rw [← norm_pow, hε, norm_neg, norm_one]
-  have h0 : 0 ≤ ‖ε‖ := norm_nonneg _
-  nlinarith [sq_nonneg (‖ε‖ - 1), sq_nonneg (‖ε‖ + 1)]
-
-/-- **The factor is a unit phase:** `|ε⁻¹| = 1`. -/
-theorem norm_factor (ε : ℂ) (hε : ε ^ 2 = -1) : ‖ε⁻¹‖ = 1 := by
-  rw [norm_inv, norm_of_sq_eq_neg_one ε hε, inv_one]
-
-/-- **`‖∮ dx/y‖ = 2π`** on either branch. -/
-theorem norm_legendrePeriod (ε : ℂ) (hε : ε ^ 2 = -1) : ‖legendrePeriod ε‖ = 2 * π := by
-  rw [legendrePeriod_eq ε (ne_zero_of_sq_eq_neg_one ε hε), norm_div,
-    norm_of_sq_eq_neg_one ε hε, div_one, norm_mul, norm_mul, Complex.norm_I, mul_one,
-    Complex.norm_real, Complex.norm_two, Real.norm_eq_abs, abs_of_pos pi_pos]
-
-/-- **Same `2π` share:** `‖∮ dx/y‖ = ‖∮ dq/q‖`. -/
-theorem norm_legendrePeriod_eq_norm_gm (ε : ℂ) (hε : ε ^ 2 = -1) :
-    ‖legendrePeriod ε‖ = ‖∮ z in C(0, 1), z⁻¹‖ := by
-  rw [legendrePeriod_eq_gm ε (ne_zero_of_sq_eq_neg_one ε hε), norm_mul, norm_factor ε hε,
-    one_mul]
-
 /-- The two periods are not equal as complex numbers: `∮ dx/y` is real, `∮ dq/q` is
 imaginary. -/
 theorem legendrePeriod_ne_gm (ε : ℂ) (hε : ε ^ 2 = -1) :
     legendrePeriod ε ≠ ∮ z in C(0, 1), z⁻¹ := by
-  intro h
-  have hε0 := ne_zero_of_sq_eq_neg_one ε hε
-  rw [legendrePeriod_eq_gm ε hε0] at h
   have hg : (∮ z in C(0, 1), z⁻¹) ≠ 0 := by
     rw [gm_period]; simp [pi_ne_zero, I_ne_zero]
-  have h1 : ε⁻¹ = 1 := by
-    have := mul_right_cancel₀ hg (h.trans (one_mul _).symm)
-    exact this
-  have : ε = 1 := by simpa using congrArg (·⁻¹) h1
-  rw [this] at hε; norm_num at hε
+  exact ne_of_phase _ _ ε hε hg (legendrePeriod_eq_gm ε (ne_zero_of_sq_eq_neg_one ε hε))
 
 /-- The **invariant differential** `dx/(2y)` of the Legendre Weierstrass model. -/
 noncomputable def invariantPeriod (ε : ℂ) : ℂ :=
@@ -189,37 +153,13 @@ theorem invariantPeriod_eq (ε : ℂ) (hε : ε ≠ 0) : invariantPeriod ε = π
   change (1 / 2 : ℂ) * legendrePeriod ε = _
   rw [legendrePeriod_eq ε hε]; ring
 
-/-- **`‖∮ dx/(2y)‖ = π`**, half of `‖∮ dq/q‖`. -/
-theorem norm_invariantPeriod (ε : ℂ) (hε : ε ^ 2 = -1) : ‖invariantPeriod ε‖ = π := by
-  rw [invariantPeriod_eq ε (ne_zero_of_sq_eq_neg_one ε hε), norm_div,
-    norm_of_sq_eq_neg_one ε hε, div_one, norm_mul, Complex.norm_I, mul_one,
-    Complex.norm_real, Real.norm_eq_abs, abs_of_pos pi_pos]
-
 /-- The total `dx/y` period of `g` vanishing cycles (each a node of the Legendre type). -/
 noncomputable def kohnoPeriodSum (ε : ℂ) (g : ℕ) : ℂ := ∑ _j : Fin g, legendrePeriod ε
 
-/-- **Total `dx/y` period has norm `π · (2g)` = `π · b₁`**, exactly as for `dq/q`. -/
-theorem norm_kohnoPeriodSum (ε : ℂ) (hε : ε ^ 2 = -1) (g : ℕ) :
-    ‖kohnoPeriodSum ε g‖ = π * (2 * g) := by
-  unfold kohnoPeriodSum
-  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, norm_mul,
-    Complex.norm_natCast, norm_legendrePeriod ε hε]
-  ring
-
-/-- **Same total as `dq/q`:** `‖Σ_g ∮ dx/y‖ = ‖Σ_g ∮ dq/q‖`. -/
-theorem norm_kohnoPeriodSum_eq_gm (ε : ℂ) (hε : ε ^ 2 = -1) (g : ℕ) :
-    ‖kohnoPeriodSum ε g‖ = ‖∑ _j : Fin g, ∮ z in C(0, 1), z⁻¹‖ := by
-  unfold kohnoPeriodSum
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, norm_mul,
-    Complex.norm_natCast]
-  rw [norm_legendrePeriod_eq_norm_gm ε hε]
-
-/-- **KZ/Drinfeld coupling `ħ = 1/(2πi)`:** `∮ ħ · dq/q = 1`. The convention puts the whole
-`2πi` into the coupling; it rescales the connection, not the form `dx/y` or `dq/q`. -/
-theorem kz_normalised_period : (∮ z in C(0, 1), (1 / (2 * π * I)) * z⁻¹) = 1 := by
-  rw [circleIntegral.integral_const_mul, gm_period]
-  have : (2 * π * I : ℂ) ≠ 0 := by simp [pi_ne_zero, I_ne_zero]
-  field_simp
+/-! The norm laws (`‖∮ dx/y‖ = 2π`, `‖∮ dx/(2y)‖ = π`, the branch values `±2π`, the total over `g`
+cycles `π·b₁`, equality of norms with `dq/q`) and the `ħ = 1/(2πi)` normalisation are the
+Core lemmas of `QOU.Core.PeriodPhaseAlgebra` applied to `legendrePeriod_eq`, `invariantPeriod_eq`
+and `gm_period`: the only `π` is in those period identities. -/
 
 end Analysis
 
