@@ -117,3 +117,17 @@ Predictions, written before the run:
   choice" on θ through cubic order. Falsifier: tr(KW₃) ≠ 0.
 * **P7.** This says nothing about which value of θ the ladder needs (α is underived, qou-pdix),
   so no accuracy claim follows; it only bounds how much the associator choice can move it.
+
+### Addendum 2 results (`computations/qbeta/qbeta_associator_holonomy_eigenphase_probe.py`)
+
+* tr(K·W₃) = 0 exactly, and in fact {K, W₃} = 0 as an 8×8 matrix identity, so P5's premise holds.
+  κ² = 3 (tr K² = −12 over the 4-dim spin-1/2 sector).
+* θ (even rational, through degree 3) = 7.857005e-4; θ (KZ, through degree 3) = 7.863945e-4.
+  Relative shift 8.832e-4, against the predicted 18b²/(aκ)² = 8.836e-4 (P5, P6 hold).
+* So the associator choice (ζ(3) vs 0) moves the open-path holonomy eigenphase by about 9 parts in
+  10⁴, entirely through the b² term. No h³ effect on θ. Truncated at degree 3: higher-degree terms
+  of Φ are not included, and the difference between associators at degree 4 is not computed here.
+* P7 stands: this is a bound on how much the choice can move the phase, not a derivation of the
+  phase the ladder needs. It is therefore the first place in this thread where the associator
+  genuinely matters, but only for a quantity whose target value (α, qou-pdix) is itself underived.
+  Scope (a); nothing wired.
