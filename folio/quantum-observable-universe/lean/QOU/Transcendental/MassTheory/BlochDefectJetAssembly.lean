@@ -65,25 +65,13 @@ theorem hasDerivAt_tsum_pow (c : ℕ → ℝ) (j : ℕ) (hj : 1 ≤ j) (R : ℝ)
       funext m; rw [zero_pow (by omega), mul_zero]
     rw [this]; exact summable_zero
 
-/-- The level-`i` coefficients: `c i m = e_{2m+4}·(2m+4)⋯(2m+5−i)`. -/
-noncomputable def lc : ℕ → ℕ → ℝ
-  | 0, m => (jetCoeff (2 * m + 4) : ℝ)
-  | i + 1, m => lc i m * ((2 * m + (4 - i) : ℕ) : ℝ)
-
-theorem lc_three (m : ℕ) :
-    lc 3 m = (bernoulli (2 * m + 2) : ℝ) / (2 * m + 2).factorial := by
-  have h := jetCoeff_third_deriv (2 * m + 4) (by omega)
-  have e1 : 2 * m + 4 - 1 = 2 * m + 3 := by omega
-  have e2 : 2 * m + 4 - 2 = 2 * m + 2 := by omega
-  rw [e1, e2] at h
-  simp only [lc]
-  have hq : ((jetCoeff (2 * m + 4) : ℚ) : ℝ) * ((2 * m + 4 : ℕ) : ℝ) * ((2 * m + 3 : ℕ) : ℝ) *
-      ((2 * m + 2 : ℕ) : ℝ) = (((2 * m + 4 : ℕ) : ℚ) * ((2 * m + 3 : ℕ) : ℚ) *
-        ((2 * m + 2 : ℕ) : ℚ) * jetCoeff (2 * m + 4) : ℚ) := by push_cast; ring
-  rw [show 4 - 0 = 4 by rfl, show 4 - 1 = 3 by rfl, show 4 - 2 = 2 by rfl, hq, h]
-  push_cast; ring
+/-- The level-`i` coefficients, the cast of `QOU.Core.BlochDefectJet.lcQ`
+(`c i m = e_{2m+4}·(2m+4)⋯(2m+5−i)`); their algebra (`lcQ_three`, `abs_lcQ_le`) lives in Core. -/
+noncomputable def lc (i m : ℕ) : ℝ := (QOU.Core.BlochDefectJet.lcQ i m : ℝ)
 
 theorem abs_lc_three_le (m : ℕ) : |lc 3 m| ≤ π ^ 2 / 3 * ((1 / (2 * π)) ^ 2) ^ (m + 1) := by
+  have lc_three : lc 3 m = (bernoulli (2 * m + 2) : ℝ) / (2 * m + 2).factorial := by
+    unfold lc; rw [QOU.Core.BlochDefectJet.lcQ_three]; push_cast; rfl
   rw [lc_three]
   have hB := abs_bernoulli_even_le (m + 1) (by omega)
   rw [show 2 * (m + 1) = 2 * m + 2 by ring, show 2 * m + 2 - 1 = 2 * m + 1 by omega] at hB
@@ -98,19 +86,6 @@ theorem abs_lc_three_le (m : ℕ) : |lc 3 m| ≤ π ^ 2 / 3 * ((1 / (2 * π)) ^ 
         field_simp
         ring
 
-theorem abs_lc_le (i m : ℕ) (hi : i ≤ 3) : |lc i m| ≤ |lc 3 m| := by
-  have step : ∀ i, i < 3 → |lc i m| ≤ |lc (i + 1) m| := by
-    intro i hi
-    simp only [lc]
-    rw [abs_mul, Nat.abs_cast]
-    have : (1 : ℝ) ≤ ((2 * m + (4 - i) : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ 2 * m + (4 - i))
-    nlinarith [abs_nonneg (lc i m)]
-  interval_cases i
-  · exact (step 0 (by norm_num)).trans ((step 1 (by norm_num)).trans (step 2 (by norm_num)))
-  · exact (step 1 (by norm_num)).trans (step 2 (by norm_num))
-  · exact step 2 (by norm_num)
-  · exact le_rfl
-
 theorem summable_lc (i j : ℕ) (hi : i ≤ 3) (R : ℝ) (hR0 : 0 ≤ R) (hR : R < 2 * π) :
     Summable fun m : ℕ => |lc i m| * R ^ (2 * m + j) := by
   have hpi : 0 < π := pi_pos
@@ -124,7 +99,8 @@ theorem summable_lc (i j : ℕ) (hi : i ≤ 3) (R : ℝ) (hR0 : 0 ≤ R) (hR : R
     (summable_geometric_of_lt_one hs0 hs1).mul_left _
   refine Summable.of_nonneg_of_le (fun m => by positivity) (fun m => ?_) hg
   calc |lc i m| * R ^ (2 * m + j) ≤ (π ^ 2 / 3 * ((1 / (2 * π)) ^ 2) ^ (m + 1)) * R ^ (2 * m + j) := by
-        gcongr; exact (abs_lc_le i m hi).trans (abs_lc_three_le m)
+        gcongr; exact (by unfold lc; exact_mod_cast QOU.Core.BlochDefectJet.abs_lcQ_le i m hi : |lc i m| ≤ |lc 3 m|).trans
+          (abs_lc_three_le m)
     _ = π ^ 2 / 3 * (1 / (2 * π)) ^ 2 * R ^ j * s ^ m := by
         simp only [s]
         rw [div_eq_mul_one_div R]
@@ -143,11 +119,11 @@ theorem hasDerivAt_P (i : ℕ) (hi : i < 3) (x : ℝ) (hx : |x| < 2 * π) :
   have hs : Summable fun m : ℕ => |lc i m| * ((2 * m + (4 - i) : ℕ) : ℝ) * R ^ (2 * m + (4 - i) - 1) := by
     have := summable_lc (i + 1) (3 - i) (by omega) R hR0 hR
     convert this using 2 with m
-    simp only [lc]
+    simp only [lc, QOU.Core.BlochDefectJet.lcQ, Rat.cast_mul, Rat.cast_natCast]
     rw [abs_mul, Nat.abs_cast, show 2 * m + (4 - i) - 1 = 2 * m + (3 - i) by omega]
   have h := hasDerivAt_tsum_pow (lc i) (4 - i) (by omega) R hs x hxR
   convert h using 1
-  simp only [P, lc]
+  simp only [P, lc, QOU.Core.BlochDefectJet.lcQ, Rat.cast_mul, Rat.cast_natCast]
   congr 1; funext m
   rw [show 2 * m + (4 - (i + 1)) = 2 * m + (4 - i) - 1 by omega]
 
@@ -156,6 +132,8 @@ theorem P_three (x : ℝ) (hx : 0 < x) (hx2 : x < 2 * π) :
   rw [← (QOU.Archimedean.BernoulliInvExpSeries.hasSum_bernoulli_inv_exp_sub_one x hx hx2).tsum_eq]
   simp only [P]
   congr 1; funext m
+  have lc_three : ∀ m, lc 3 m = (bernoulli (2 * m + 2) : ℝ) / (2 * m + 2).factorial := fun m => by
+    unfold lc; rw [QOU.Core.BlochDefectJet.lcQ_three]; push_cast; rfl
   rw [lc_three]
 
 /-- The jet side `G = main + P₀` and its first two derivatives. -/
@@ -352,7 +330,8 @@ theorem P_convergesTo (i : ℕ) (hi : i ≤ 3) {x : ℝ} (hx : |x| < 2 * π) :
   calc |lc i m * x ^ (2 * m + (4 - i))| = |lc i m| * |x| ^ (2 * m + (4 - i)) := by
         rw [abs_mul, abs_pow]
     _ ≤ (π ^ 2 / 3 * ((1 / (2 * π)) ^ 2) ^ (m + 1)) * |x| ^ (2 * m + (4 - i)) := by
-        gcongr; exact (abs_lc_le i m hi).trans (abs_lc_three_le m)
+        gcongr; exact (by unfold lc; exact_mod_cast QOU.Core.BlochDefectJet.abs_lcQ_le i m hi : |lc i m| ≤ |lc 3 m|).trans
+          (abs_lc_three_le m)
     _ = π ^ 2 / 3 * (1 / (2 * π)) ^ 2 * |x| ^ (4 - i) * ((x / (2 * π)) ^ 2) ^ m := by
         rw [show (x / (2 * π)) ^ 2 = (1 / (2 * π)) ^ 2 * |x| ^ 2 by rw [sq_abs]; ring,
           mul_pow, pow_succ ((1 / (2 * π)) ^ 2) m, pow_add |x| (2 * m) (4 - i), pow_mul |x| 2 m]

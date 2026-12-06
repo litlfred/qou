@@ -1,4 +1,6 @@
 import QOU.Core.BlochDefectJet
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 
 /-!
 # Taylor coefficients of the two-loop Bloch defect jet (ℚ-valued, algebraic)
@@ -97,5 +99,35 @@ theorem hbar_coeffs :
     (2 : ℚ) ^ 3 * jetCoeff 3 = -2 / 3 ∧ (2 : ℚ) ^ 4 * jetCoeff 4 = 1 / 18 ∧
       (2 : ℚ) ^ 6 * jetCoeff 6 = -1 / 1350 := by
   rw [jetCoeff_three, jetCoeff_four, jetCoeff_six]; norm_num
+
+/-- The level-`i` coefficients `c i m = e_{2m+4}·(2m+4)⋯(2m+5−i)` of the `i`-fold derivative of the
+jet, over `ℚ` (the real series of `BlochDefectJetAssembly` is their cast). -/
+def lcQ : ℕ → ℕ → ℚ
+  | 0, m => jetCoeff (2 * m + 4)
+  | i + 1, m => lcQ i m * ((2 * m + (4 - i) : ℕ) : ℚ)
+
+/-- Third level: `c₃ m = B_{2m+2}/(2m+2)!`. -/
+theorem lcQ_three (m : ℕ) : lcQ 3 m = bernoulli (2 * m + 2) / ((2 * m + 2) ! : ℚ) := by
+  have h := jetCoeff_third_deriv (2 * m + 4) (by omega)
+  have e1 : 2 * m + 4 - 1 = 2 * m + 3 := by omega
+  have e2 : 2 * m + 4 - 2 = 2 * m + 2 := by omega
+  rw [e1, e2] at h
+  simp only [lcQ]
+  rw [show 4 - 0 = 4 by rfl, show 4 - 1 = 3 by rfl, show 4 - 2 = 2 by rfl, ← h]
+  ring
+
+/-- The levels grow in absolute value: `|c_i| ≤ |c₃|` for `i ≤ 3`. -/
+theorem abs_lcQ_le (i m : ℕ) (hi : i ≤ 3) : |lcQ i m| ≤ |lcQ 3 m| := by
+  have step : ∀ i, i < 3 → |lcQ i m| ≤ |lcQ (i + 1) m| := by
+    intro i hi
+    simp only [lcQ]
+    rw [abs_mul, Nat.abs_cast]
+    have : (1 : ℚ) ≤ ((2 * m + (4 - i) : ℕ) : ℚ) := by exact_mod_cast (by omega : 1 ≤ 2 * m + (4 - i))
+    nlinarith [abs_nonneg (lcQ i m)]
+  interval_cases i
+  · exact (step 0 (by norm_num)).trans ((step 1 (by norm_num)).trans (step 2 (by norm_num)))
+  · exact (step 1 (by norm_num)).trans (step 2 (by norm_num))
+  · exact step 2 (by norm_num)
+  · exact le_rfl
 
 end QOU.Core.BlochDefectJet
