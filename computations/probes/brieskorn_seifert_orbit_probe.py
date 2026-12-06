@@ -27,3 +27,17 @@ print("W12 (2,4,5): (b;beta) with b+sum beta/alpha = -e:",sols)
 print("star arms orders",orb,"-> Z3 permuting arms impossible (orders 2,5,5); only the two order-5 arms can swap")
 print("D4 star: C^2/Q8 link base S^2(2,2,2): chi",2-3*(1-F(1,2)))
 print("S^2/V4 -> S^2/A5 degree",60//4,"; (2,2,2) vs (2,3,5)")
+
+# --- Corrected Seifert convention (checked on E8): e = -b + sum beta/alpha, central curve self-int -b,
+# arms alpha/beta = Hirzebruch-Jung continued fractions.  E8 check: b=2, betas (1,2,4) -> e=-1/30.
+def hj(a,b):
+    out=[]
+    while b:
+        c=-(-a//b); out.append(c); a,b=b,c*b-a
+    return out
+print("E8 check e:",-2+F(1,2)+F(2,3)+F(4,5),"arms",[hj(2,1),hj(3,2),hj(5,4)])
+# W12: the two order-5 orbits are exchanged by x -> -x (holomorphic, orientation-preserving, commutes with C*),
+# so their betas are EQUAL.  Solve -b + 1/2 + 2*beta/5 = -1/10.
+print("W12 equal-beta solutions:",[(b,bt) for b in range(1,8) for bt in (1,2,3,4) if -b+F(1,2)+2*F(bt,5)==-F(1,10)])
+print("W12 arms:",[hj(2,1),hj(5,1),hj(5,1)],"central -1; e",-1+F(1,2)+F(2,5))
+print("HJ duality beta<->alpha-beta: E8 5-arm",hj(5,4),"vs W12 5-arm",hj(5,1),"dual:",4+1==5)
