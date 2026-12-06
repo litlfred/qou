@@ -189,6 +189,7 @@ import QOU.Core.CoordinationBulkCriterion
 import QOU.Core.SurfaceExponentChainAlgebra
 import QOU.Core.BlochDefectCalculusAlgebra
 import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
