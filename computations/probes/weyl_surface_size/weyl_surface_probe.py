@@ -2,6 +2,7 @@
 arb + mpmath only (no float64, no root-find: levels are read off monotone tables by linear scan / bisect interpolation), scope (a), nothing wired.
 Needs /tmp/ddhd_levels.json (discrete_ladder_heavy_drift/levels_probe.py) and binding_error_budget/rows_cache.json.
 Usage: python3 weyl_surface_probe.py table | spectrum | score   (stages share /tmp/wss_tables.json and weyl-surface.witness.json)"""
+from qou_substrate.witness import q0_stamped
 import os, sys, json, time
 
 def _upper(xs, x):
@@ -138,7 +139,7 @@ class Arm:
                 t = (c - s.N[i - 1]) / (s.N[i] - s.N[i - 1]) if s.N[i - 1] <= c else mp.mpf(0)
                 return s.mus[i - 1] + t * (s.mus[i] - s.mus[i - 1])
         return s.mus[-1]
-EDGE = {k: mp.mpf(v["C_edge (N_edge = C_edge * k, k in 1/b)"]) for k, v in json.load(open(os.path.join(H, "edge-term.witness.json"))).items()}
+EDGE = {k: mp.mpf(v["C_edge (N_edge = C_edge * k, k in 1/b)"]) for k, v in json.load(open(os.path.join(H, "edge-term.witness.json"))).items() if isinstance(v, dict)}
 def groups(lv, tol=mp.mpf(10) ** -12):
     """degenerate groups of sorted eigenvalues -> (mu, staircase midpoint count j0 + m/2)"""
     out = []; i = 0; n = len(lv)
@@ -195,7 +196,7 @@ def stage_spectrum():
             res["n_groups"] = len(gr); row[op] = res
         out["S2"][A] = row; print("S2", A, {op: row[op] for op in row}, flush=True)
     d = json.load(open(WIT)) if os.path.exists(WIT) else {}
-    d["S1"] = out["S1"]; d["S2"] = out["S2"]; json.dump(d, open(WIT, "w"), indent=1)
+    d["S1"] = out["S1"]; d["S2"] = out["S2"]; json.dump(q0_stamped(d, "proton"), open(WIT, "w"), indent=1)
 
 def stage_score():
     import pauli_ladder_conditional as PL
@@ -255,7 +256,7 @@ def stage_score():
         s4["%d-%d" % (lo, hi)].update({"B2/B0": rt("B2", "B0"), "B1/B0": rt("B1", "B0"), "GN/B0": rt("GN", "B0"), "GD/B0": rt("GD", "B0"), "W2/W0": rt("W2", "W0"), "nA": len(Ab)})
         print("S4", lo, hi, s4["%d-%d" % (lo, hi)], flush=True)
     out["S4"] = s4
-    d_ = json.load(open(WIT)) if os.path.exists(WIT) else {}; d_.update(out); json.dump(d_, open(WIT, "w"), indent=1)
+    d_ = json.load(open(WIT)) if os.path.exists(WIT) else {}; d_.update(out); json.dump(q0_stamped(d_, "proton"), open(WIT, "w"), indent=1)
 
 if __name__ == "__main__":
     st = sys.argv[1] if len(sys.argv) > 1 else "table"
