@@ -3,7 +3,8 @@ The probability is the exact measure of the union of intervals [v-miss, v+miss] 
 import json, os
 import mpmath as mp
 from qou_substrate.witness import atomic_write_json
-mp.mp.dps = 30
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(30)
 H = os.path.dirname(os.path.abspath(__file__))
 w = json.load(open(os.path.join(H, "edge-share-unknown-mechanism.witness.json"))); x0 = mp.mpf(w["x_q0"]); miss = abs(mp.sqrt(2) - x0)
 lo, hi = mp.mpf("1.2"), mp.mpf("1.7")

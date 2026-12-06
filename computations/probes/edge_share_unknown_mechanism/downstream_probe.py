@@ -1,7 +1,7 @@
 """Downstream of the unknown-mechanism bulk share (PREREGISTRATION.md §Downstream). Scope (a), mpmath only.
 (1) beta-minus and mirror displacement DeltaB errors on the 2542 table (binding differences; masses cancel);
 (2) D(n alpha) = B(n alpha) - n B(4He) for n = 2..6 via the evaluator, arms P, L1, U_sqrt2."""
-from qou_substrate.witness import _mpf_strict_json_default, q0_stamped
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import os, sys, json
 import mpmath as mp
 import edge_share_unknown_mechanism_probe as E
@@ -64,4 +64,4 @@ for arm in ARMS:
         bk = Bev(2 * k, 2 * k, arm); Dm = bk - k * b4; Da = ame_d[(2 * k, 2 * k)] - k * ame_d[(2, 2)]
         r["D"][str(4 * k)] = {"D_model": f(Dm), "D_AME": f(Da), "excess_MeV": f(Dm - Da), "Bnalpha_err_pct": f(100 * (bk - ame_d[(2 * k, 2 * k)]) / ame_d[(2 * k, 2 * k)])}
     out["alpha"][arm] = r; print(arm, r)
-json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "downstream.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+atomic_write_json(os.path.join(H, "downstream.witness.json"), q0_stamped(out, "proton"))

@@ -1,7 +1,7 @@
 """Arms L1, U_sqrt2, U_x(q), decoys and exponent scan of PREREGISTRATION.md on the 2542-nucleus table.
 mpmath only, scope (a). Needs binding_error_budget/rows_cache.json. The per-nucleus split of the unshared edge sum
 (edges in <=1 tetrahedron vs >=2) is computed once with the evaluator and cached in split_cache.json."""
-from qou_substrate.witness import _mpf_strict_json_default, q0_stamped
+from qou_substrate.witness import atomic_write_json, q0_stamped
 import os, sys, json
 from collections import defaultdict
 from multiprocessing import Pool
@@ -45,7 +45,7 @@ def get_split():
     order = sorted(rows, key=lambda r: -(r["Z"] + r["N"])); sp = {}
     with Pool(4) as p:
         for z, n, a, b in p.imap_unordered(_job, [(r["Z"], r["N"]) for r in order], chunksize=4): sp[(z, n)] = (F(a), F(b))
-    json.dump({f"{k[0]},{k[1]}": [str(v[0]), str(v[1])] for k, v in sp.items()}, open(SPLIT, "w"))
+    atomic_write_json(SPLIT, {f"{k[0]},{k[1]}": [str(v[0]), str(v[1])] for k, v in sp.items()})
     return sp
 CL = {"all": lambda A: True, "light A<=20": lambda A: A <= 20, "medium 20<A<60": lambda A: 20 < A < 60, "heavy A>=60": lambda A: A >= 60}
 def score(sp, s1, s2, sel=None):
@@ -86,4 +86,4 @@ if __name__ == "__main__":
     out["scan_width_0p05"] = [mp.nstr(min(wd), 4), mp.nstr(max(wd), 4)]
     out["scan"] = [[mp.nstr(a, 4), mp.nstr(b, 5), mp.nstr(c, 5), mp.nstr(d, 5)] for a, b, c, d in scan]
     print("argmin", out["scan_argmin"], "width", out["scan_width_0p05"])
-    json.dump(q0_stamped(out, "proton"), open(os.path.join(H, "edge-share-unknown-mechanism.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+    atomic_write_json(os.path.join(H, "edge-share-unknown-mechanism.witness.json"), q0_stamped(out, "proton"))
