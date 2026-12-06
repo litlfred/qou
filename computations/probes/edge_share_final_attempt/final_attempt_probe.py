@@ -1,6 +1,7 @@
 """Final edge-share derivation attempt: C1 parity, C2 classical-limit exponent. mpf/sympy only.
 Run: python3 -I final_attempt_probe.py"""
 import json, itertools
+from qou_substrate.witness import _mpf_strict_json_default, q0_stamped
 import sympy as sp
 from mpmath import mpf, log, sqrt, eps
 from qou_substrate.precision import set_compute_dps
@@ -23,4 +24,5 @@ out = {"C1_exact_identities": C1, "q0": str(q0), "zD": str(z), "x_for_half": str
        "C2_candidates_within_gap": sorted(set(window)), "C2_n_candidates": len(cands),
        "C2_window_rel": str(gap),
        "verdict": "C1 restates Markov stabilisation (z_D = z_D[2]/[2]); odd crossing count gives odd q power, q^2 not supplied. C2 near-match is numerology (x(q) = ln2/ln(1/z_D) is a definition; sqrt2 off 4.7e-4, q-dependent so cannot be exact). Nothing derived."}
-json.dump(out, open("final-attempt.witness.json", "w"), indent=1); print(json.dumps(out, indent=1))
+out = q0_stamped(out, "proton")
+json.dump(out, open("final-attempt.witness.json", "w"), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
