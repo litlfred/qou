@@ -30,3 +30,21 @@ Arb-exact engine of quartet_junction_weight, proton q0, junction word between nu
 | (s2^-1 s3^-1)^3 reversing | 0.061093 | 0.048524 | 0.7943 |
 
 The mixed corpus word reproduces the published b_pair (2.0554e-3) and ratio 0.973. P1 held (preserving and reversing junctions differ by 8 % in J(1,1), though D+ - D- is scalar: the word order matters, not the sums). P2 held (all ratios above 0.79). P3 held: none in [0.25, 0.45]. New fact: a same-handed junction weighs 28 to 30 times the mixed one, so the mixed word is a near-cancellation of preserving and reversing contributions; handedness mixing, not block size, sets the junction scale. Negative for the contact weight (scope a): block-size dependence stays 3 to 21 %, far from the 3.5-edges-per-contact reduction. Open lead: the near-cancellation fraction (0.0021/0.057 = 0.036) as a cancellation measure of preserving against reversing; not claimed (one number, no derivation).
+
+## Part 3: the 24-strand quartet-to-quartet singlet junction (owner asked 2026-12-06; no new heavy compute needed)
+The object already exists. The transfer engine (`quartet_junction_weight/transfer_engine.py`, exact, polynomial in n) gives the lowest-spin M functional, which for even strand counts is the j=0 singlet sector; its M(2), M(4) equal the column-wise singlet M0 to 15 digits (asserted in `singlet_equal_block_series.py`). The column-wise route for d = 208 012 is infeasible here (dense operator tables, ~4e12 Arb operations on 4 cores), and unnecessary.
+
+| equal blocks | strands | J0(m,m) / b_pair |
+|---|---|---|
+| nucleon, nucleon | 6 | -0.3638 |
+| dimer, dimer | 12 | +0.5478 |
+| trimer, trimer | 18 | +0.2131 |
+| **quartet, quartet** | **24** | **-0.1313** |
+| 5, 5 | 30 | -0.1822 |
+| 6, 6 | 36 | -0.4612 |
+
+So the quartet-quartet singlet junction is **negative**, -0.131 b_pair: not the 0.33 of the audit, not 0.5, and not a stable positive weight. J0(2,4) = +0.2518 sits at the lower edge of the earlier window, but the equal-block series changes sign (m = 1, 4, 5, 6 negative), so no block-size trend supports a quartet contact weight. P3 of PREREGISTRATION-singlet applies: the series is not monotone. Scope (a) negative; the J(4,4) value was an unregistered observation in an earlier PR and is only re-read here, not newly discovered.
+
+Interpretation, flagged as reading: a negative junction means the singlet-projected word increases the energy functional of two quartets placed in contact, i.e. an anti-binding (repulsive) inter-quartet contact, qualitatively the Hafstad-Teller direction (alpha-alpha contact is weak) but with the wrong sign for AME's positive contact energy. Not claimed.
+
+Leads 1 and 2 (handedness split of the singlet junction; derive the cancellation fraction) need the transfer engine to accept a sign-parameterised junction word; not run.
