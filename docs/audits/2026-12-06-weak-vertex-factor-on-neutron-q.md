@@ -61,3 +61,11 @@ Rule (reading, Conditional): every vertex carries the symmetric average of its h
 
 ### Markov double-count test (preregistered, exact; `computations/probes/vertex_rule_check/`, test D)
 Result: **no Markov double count in the scored per-state cell.** ε_flavour(V³) = ((1+o)/2)³·(q²−1)P(q)/q¹⁰ exactly, so it carries the three handed Markov factors z_D/q = (1+o)/2. The per-state factor [2]³/3 cancels them exactly (((1+o)/2)³·[2]³/q³ = 1), leaving Q = (q²−1)P(q)/(3q⁷)·E₀, free of any handed Markov factor. So (1+o)⁻² adds a handed factor to a cell that has none; it does not repeat one. The Markov-normalisation cell (÷[2]³ only, −55 %) still carries ((1+o)/2)³. Scope (a): this shows no cancellation-free double count; it does not derive the exponent 2.
+
+## Gibbs-state reading (preregistered exact test, scope a)
+
+Probe: `computations/probes/gibbs_vertex_average/` (PREREGISTRATION.md written first). On U_q(sl2), V = C^2, K = diag(q, q^-1), the quantum-trace (Gibbs) state has p+ = (1+o)/2. All of G1 to G5 pass exactly:
+- The per-vertex factor avg/W_R = 1/(1+o) is exactly (uniform weight 1/2) / (Gibbs weight p+ of the up state).
+- On V (x) V the Gibbs state is the product measure, and it agrees with the quantum-trace decomposition (spin 1 plus spin 0), so two independent vertices give (1+o)^-2.
+- A single shared (fused) vertex gives exponent 1, so k = 2 is tied to the vertex count and is NOT derived here. The step "replace the Gibbs weight by the uniform one at each vertex" is still an assumption.
+- Not tested: R-matrix eigenvalue tilt (q, -q^-1), q-ILP weights, strong and EM vertices. Status stays Conditional.
