@@ -264,4 +264,31 @@ theorem block_factor_eq_product_times_correction (q qi : R) (h3 : (3 : R) ≠ 0)
       ((q + qi) ^ 2 / (4 * q ^ 2)) * (4 * (q ^ 2 + 1 + qi ^ 2) / (3 * (q + qi) ^ 2)) := by
   field_simp
 
+/-- **Conjecture (flat classical limit of the weak fibre; no instance).** The fibre has dimension `n`, and at `q = 1` the braiding is
+the flip, so the antisymmetric channel has rank `n(n-1)/2`; axiom 5 (`Λ²V = 1`) makes that rank `1`. The content is the rank count
+`n(n-1) = 2`, carried as a hypothesis. Without flatness an `n = 3` fibre with a rank-1 antisymmetric channel exists (PR 12550). -/
+class FlatDoubletPremise (n : ℕ) : Prop where
+  antisymRank : n * (n - 1) = 2
+
+/-- Under the flat-limit premise the fibre is the doublet. -/
+theorem flatDoublet_dim_two (n : ℕ) [h : FlatDoubletPremise n] : n = 2 := by
+  have e := h.antisymRank
+  have hn : n ≤ 2 := by
+    by_contra hc
+    have h3 : 3 ≤ n := by omega
+    have : 3 * 2 ≤ n * (n - 1) := Nat.mul_le_mul h3 (by omega)
+    omega
+  have hc : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+  rcases hc with rfl | rfl | rfl
+  · simp at e
+  · simp at e
+  · rfl
+
+/-- Conversely `n = 2` satisfies the premise, so the class is consistent and not vacuous. -/
+theorem flatDoublet_two : FlatDoubletPremise 2 := ⟨by norm_num⟩
+
+/-- Rank-3 fibre violates it: antisymmetric rank would be `3`, not `1`. -/
+theorem flatDoublet_not_three : ¬ FlatDoubletPremise 3 := fun h => by
+  have := h.antisymRank; omega
+
 end QOU.Nuclear.GibbsVertexState
