@@ -190,6 +190,7 @@ import QOU.Core.SurfaceExponentChainAlgebra
 import QOU.Core.PeriodPhaseAlgebra
 import QOU.Core.BlochDefectCalculusAlgebra
 import QOU.Core.FiveTwoHornAlgebra
+import QOU.Core.FiveTwoHornGeneric
 import QOU.Core.IntegerComplementIm
 import QOU.Core.BringCycleCount
 import QOU.Core.Fig8Li2Zeta6Motivic
@@ -395,7 +396,11 @@ import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
 import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.MassTheory.MuonCarrierHeckeObstruction
+import QOU.Core.NonnegSumProd
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
+import QOU.Transcendental.MassTheory.KashaevCarrierFacts
+import QOU.Transcendental.MassTheory.KashaevCarrierBridge
+import QOU.Transcendental.MassTheory.HbarDerivativeCarrier
 import QOU.Transcendental.MassTheory.LevelWeightSign
 import QOU.MassTheory.LevelWeightEnergy
 import QOU.MassTheory.MuonLevelRatio

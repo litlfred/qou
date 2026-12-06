@@ -137,7 +137,7 @@ def main() -> int:
     print()
 
     # Target c_3 per audit doc: -2.069342577 (cal-anchored)
-    c_3_target = mp.mpf("-2.069342577")
+    c_3_target = __import__("qbeta_utils").c3_proton_extracted(60)
     eps_main = (c_3_main_q0 / c_3_target - 1) * mp.mpf("1e6")
     eps_qdef = (c_3_qdef_q0 / c_3_target - 1) * mp.mpf("1e6")
 

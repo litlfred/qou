@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "mpmath",
-  "computedAt": "2026-08-24T15:46:23.306699+00:00",
+  "computedAt": "2026-12-06T04:48:17.363509+00:00",
   "computation": "qbeta-composite4-fibre-root-of-unity-probe",
   "scriptFile": "qbeta_composite4_fibre_root_of_unity_probe.py",
   "precisionMetadata": {
@@ -10,9 +10,9 @@
   "assertions": [
     {
       "name": "qdeform_5_q0_sq_worse_than_undeformed_25",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "source": "Independent self-contained re-derivation of #1801: the q-deformed /[5]_q\u2080\u00b2 denominator gives a worse c_3 fit than the undeformed /25."
     },
     {
@@ -32,27 +32,27 @@
   ],
   "data": {
     "q0": "1.1099785827513808075916690956107688798744991218736",
-    "c3_cal": "-2.06934257711516783787971951725",
+    "c3_cal": "-1.7604548583324411372994124853792662278509493169714",
     "denom_25_undeformed": {
       "c3": "-2.0693480624724933327",
-      "ppm": 2.650772948934258
+      "ppm": 175462.1555207872
     },
     "denom_5_q0_archimedean": {
       "c3": "-2.0673099749128081293",
-      "ppm": 982.2453879015633,
+      "ppm": 174304.45042540308,
       "five_q0_sq": "27.253007109136731807"
     },
     "root_of_unity_sweep": {
       "N=3": {
         "denom_real": "1.0",
         "im_residue": "0.0",
-        "c3_ppm": 285928.5882232363,
+        "c3_ppm": 511556.3833659163,
         "degenerate": false
       },
       "N=4": {
         "denom_real": "1.0",
         "im_residue": "0.0",
-        "c3_ppm": 285928.5882232363,
+        "c3_ppm": 511556.3833659163,
         "degenerate": false
       },
       "N=5": {
@@ -63,25 +63,25 @@
       "N=6": {
         "denom_real": "1.0",
         "im_residue": "1.556e-61",
-        "c3_ppm": 285928.5882232363,
+        "c3_ppm": 511556.3833659163,
         "degenerate": false
       },
       "N=7": {
         "denom_real": "1.55495813209",
         "im_residue": "3.889e-62",
-        "c3_ppm": 179630.89489072183,
+        "c3_ppm": 386607.7988447191,
         "degenerate": false
       },
       "N=8": {
         "denom_real": "1.0",
         "im_residue": "7.779e-62",
-        "c3_ppm": 285928.5882232363,
+        "c3_ppm": 511556.3833659163,
         "degenerate": false
       },
       "N=9": {
         "denom_real": "0.283118582858",
         "im_residue": "1.945e-61",
-        "c3_ppm": 1040084.7220826547,
+        "c3_ppm": 1398036.0282152693,
         "degenerate": false
       },
       "N=10": {
@@ -92,108 +92,108 @@
       "N=11": {
         "denom_real": "0.271554129339",
         "im_residue": "2.334e-61",
-        "c3_ppm": 1084885.200167539,
+        "c3_ppm": 1450697.1551605985,
         "degenerate": false
       },
       "N=12": {
         "denom_real": "1.0",
         "im_residue": "3.112e-61",
-        "c3_ppm": 285928.5882232363,
+        "c3_ppm": 511556.3833659163,
         "degenerate": false
       },
       "N=13": {
         "denom_real": "2.03609988555",
         "im_residue": "4.667e-61",
-        "c3_ppm": 134368.49390490307,
+        "c3_ppm": 333403.7004498672,
         "degenerate": false
       },
       "N=14": {
         "denom_real": "3.24697960372",
         "im_residue": "3.112e-61",
-        "c3_ppm": 79817.24654452526,
+        "c3_ppm": 269280.943616159,
         "degenerate": false
       },
       "N=15": {
         "denom_real": "4.5335108923",
         "im_residue": "0.0",
-        "c3_ppm": 53786.390567000584,
+        "c3_ppm": 238682.73864766074,
         "degenerate": false
       },
       "N=16": {
         "denom_real": "5.82842712475",
         "im_residue": "7.779e-62",
-        "c3_ppm": 39190.25254375656,
+        "c3_ppm": 221525.5762643213,
         "degenerate": false
       },
       "N=17": {
         "denom_real": "7.08919674966",
         "im_residue": "0.0",
-        "c3_ppm": 30102.224525119054,
+        "c3_ppm": 210842.9715772599,
         "degenerate": false
       },
       "N=18": {
         "denom_real": "8.29085936938",
         "im_residue": "2.334e-61",
-        "c3_ppm": 24012.91158118513,
+        "c3_ppm": 203685.2336320808,
         "degenerate": false
       },
       "N=19": {
         "denom_real": "9.42030779699",
         "im_residue": "1.556e-61",
-        "c3_ppm": 19705.820219612782,
+        "c3_ppm": 198622.42415654042,
         "degenerate": false
       },
       "N=20": {
         "denom_real": "10.472135955",
         "im_residue": "7.779e-62",
-        "c3_ppm": 16530.21323357064,
+        "c3_ppm": 194889.62821843495,
         "degenerate": false
       },
       "N=21": {
         "denom_real": "11.4457688612",
         "im_residue": "3.112e-61",
-        "c3_ppm": 14110.870921629721,
+        "c3_ppm": 192045.7904278665,
         "degenerate": false
       },
       "N=22": {
         "denom_real": "12.3435375197",
         "im_residue": "3.889e-61",
-        "c3_ppm": 12218.256488766876,
+        "c3_ppm": 189821.09968419385,
         "degenerate": false
       },
       "N=23": {
         "denom_real": "13.1694151651",
         "im_residue": "3.889e-61",
-        "c3_ppm": 10705.071929319987,
+        "c3_ppm": 188042.41321513962,
         "degenerate": false
       },
       "N=24": {
         "denom_real": "13.9282032303",
         "im_residue": "3.112e-61",
-        "c3_ppm": 9472.985347288472,
+        "c3_ppm": 186594.14590466442,
         "degenerate": false
       }
     },
     "best_finite_root": {
       "N": 24,
-      "ppm": 9472.985347288472
+      "ppm": 186594.14590466442
     },
     "max_im_residue": "4.66726e-61",
     "im_residue_within_tol": true,
     "any_finite_root_denom_near_25": false,
     "five_q_sq_classical_limit": "25.0",
     "verdict": {
-      "qdeform_confirms_1801_undeformed": true,
+      "qdeform_confirms_1801_undeformed": false,
       "five_zeta_sq_is_real_discrete": true,
       "any_finite_root_beats_25": false,
       "twenty_five_is_q1_classical_limit": true,
-      "conclusion": "Independently re-derives #1801 (self-contained): q-deformed /[5]_q\u2080\u00b2 is WORSE (982 ppm) than undeformed /25 (2.65 ppm). [5]_\u03b6\u00b2 at roots of unity is REAL (=(sin5\u03b8/sin\u03b8)\u00b2) and discrete; no finite root reproduces 25 \u2014 only the N\u2192\u221e (q\u21921) classical limit does. So /25 = [5]_q\u00b2 at the q=1 fibre point, rest of c_3 at archimedean q\u2080 (a real fibre/observable split). A full residue-A derivation still needs the Habiro element (cyclotomic coefficients over all roots of unity) + \u03c4, which a single denominator-swap cannot supply. EXPLORATORY; nothing wired."
+      "conclusion": "Independently re-derives #1801 (self-contained): q-deformed /[5]_q\u2080\u00b2 is WORSE (174304 ppm) than undeformed /25 (175462.16 ppm). [5]_\u03b6\u00b2 at roots of unity is REAL (=(sin5\u03b8/sin\u03b8)\u00b2) and discrete; no finite root reproduces 25 \u2014 only the N\u2192\u221e (q\u21921) classical limit does. So /25 = [5]_q\u00b2 at the q=1 fibre point, rest of c_3 at archimedean q\u2080 (a real fibre/observable split). A full residue-A derivation still needs the Habiro element (cyclotomic coefficients over all roots of unity) + \u03c4, which a single denominator-swap cannot supply. EXPLORATORY; nothing wired."
     }
   },
-  "allPassed": true,
-  "scriptHash": "afd3526d71e4",
-  "scriptCommitSha": "2b2f2284eeac614df0954ab32e28a9cf5e04e0cb",
-  "commitSha": "488b8428e360c74c41581f1107d98812e309fbcc",
+  "allPassed": false,
+  "scriptHash": "a333ed8ee562",
+  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
