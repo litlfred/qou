@@ -1,3 +1,4 @@
+from qou_substrate.constants import q_muon_at  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default
 import sys, itertools, time, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -8,7 +9,7 @@ C = H.parents[1] / "qbeta"
 sys.path.insert(0, str(H.parent / "forward_only_reading3"))
 import mpmath as mp
 set_compute_dps(40)
-q = mp.mpf('1.1099785956427390466817'); h = q - 1/q   # generic point; identification is q-independent for generic q
+q = q_muon_at(30); h = q - 1/q   # generic point; identification is q-independent for generic q
 src = open(H.parent/'forward_only_reading3'/'forward_only_h4h5_probe.py').read()
 ns = {'mp': mp, 'q': q, 'h': h}
 exec(src[src.index('def syt'):src.index('def check_irreps')], ns)

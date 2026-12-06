@@ -1,5 +1,10 @@
 """Alpha-multiple differences Delta_n = B(4n) - n B(4He) in the production path. See PREREGISTRATION.md.
 Re-implements the three production lines of mass_table_comprehensive.main (B_pred = strong_contact_budget - E_C; + shell delta_b)."""
+import sys as _sys, pathlib as _pl  # noqa: E402
+_C = _pl.Path(__file__).resolve().parents[2]  # computations/
+for _x in (_C, _C / "substrate"):
+    _sys.path.insert(0, str(_x))
+from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
 import os, sys
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 _R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
@@ -23,7 +28,7 @@ def B(Z, N):
     b0 = strong - ec
     d = sh.delta_b(Z, N, b0)
     return strong, ec, d, b0 + d
-AME = {2: mp.mpf("28.295673"), 4: mp.mpf("56.49950")}  # 4He, 8Be (ame_2020_binding_energies.py docstring)
+AME = {2: AME_B_HE4_MEV_VALIDATION, 4: mp.mpf("56.49950")}  # 4He, 8Be (ame_2020_binding_energies.py docstring)
 rows = {}
 for Z in (2, 4, 6, 8, 10):
     s, ec, d, b = B(Z, Z); rows[Z] = (s, ec, d, b)

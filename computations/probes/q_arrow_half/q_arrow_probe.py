@@ -1,3 +1,4 @@
+from qou_substrate.constants import Q_MP  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default
 import sympy as sp, json, mpmath as mp
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -9,7 +10,7 @@ Fq = q - 1; Fb = Fq.subs(q, 1/q)
 O = sp.simplify((Fq - Fb) / 2); E = sp.simplify((Fq + Fb) / 2)
 P = (q - 1) / 2; T = (q - 1) / (q + 1)
 cands = {"O": O, "E": E, "O-E": O - E, "E/O": E / O, "D+*O/(O+E)": Fq * O / (O + E), "D+*E/O": Fq * E / O}
-q0 = mp.mpf("1.10997858275138")
+q0 = Q_MP
 out = {"O": str(sp.factor(O)), "E": str(sp.factor(E)), "P/T": str(sp.simplify(P / T)),
        "D+ - D-": str(sp.factor(sp.simplify(Fq - (1 - 1/q))))}
 rows = {}

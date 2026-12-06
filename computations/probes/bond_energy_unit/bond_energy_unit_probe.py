@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bond energy unit (bean qou-mbfv). See PREREGISTRATION.md. mpmath, proton pin q0."""
+from qou_substrate.constants import M_E_MEV_STR  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
 import json, sys
 from pathlib import Path
@@ -10,7 +11,7 @@ mp = SW.mp; P = SW.P
 n = lambda x, k=6: mp.nstr(x, k)  # noqa: E731
 q0 = P.q_at(dps=P.WORK_DPS)
 MPI = P.ALPHA.M_PI_CHARGED_MEV
-ME = mp.mpf("0.51099895")  # CAL-1 unit (MeV)
+ME = mp.mpf(M_E_MEV_STR)  # CAL-1 unit (MeV)
 MN = mp.mpf("938.919")     # premise B3, comparison
 d = mp.mpf(3) / 2
 units = {"U-a m_pi": MPI, "U-b hbar c/d": MPI / d, "U-c hbar c/a": 2 * MPI, "U-d E0=m_e/(q0(q0-1))": ME / (q0 * (q0 - 1))}

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """q-6j cell weight vs production rho (PREREGISTRATION_Q6J.md). Exact Fractions at the proton-pin rational q."""
+from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
 from fractions import Fraction
 from itertools import product
 
-q = Fraction("1.1099785827513808")
+q = Fraction(Q_50_DIGIT_STR)
 def qi(n): return (q**n - q**-n) / (q - 1 / q)
 def qf(n):
     r = Fraction(1)
