@@ -104,5 +104,16 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Murnaghan–Nakayama rules for characters of Iwahori–Hecke algebras of classical type",
+  "reference": "halverson_ram_1998",
+  "authors": [
+   "Tom Halverson",
+   "Arun Ram"
+  ],
+  "issued": "1996",
+  "container": "Transactions of the American Mathematical Society",
+  "url": "https://doi.org/10.1090/S0002-9947-96-01622-1"
+ }
 }

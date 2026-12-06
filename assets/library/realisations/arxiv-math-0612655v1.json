@@ -38,5 +38,15 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Homogeneous nearly Kähler manifolds",
+  "reference": "butruille2010",
+  "authors": [
+   "Jean-Baptiste Butruille"
+  ],
+  "issued": "2010",
+  "container": "Handbook of Pseudo-Riemannian Geometry and Supersymmetry",
+  "url": "https://arxiv.org/abs/math/0612655"
+ }
 }

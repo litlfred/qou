@@ -17181,8 +17181,8 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/branch-phase-mass-tower-witness.md",
-          "bytes": 2227,
-          "size": "2.2 KB"
+          "bytes": 2482,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/branch-phase-mass-tower-witness.qa.json",
@@ -17261,13 +17261,8 @@
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/commutative-crossing-energy.jsonld",
-          "bytes": 1149,
+          "bytes": 1097,
           "size": "1.1 KB"
-        },
-        {
-          "path": "quantum-observable-universe/climax-volume-mass/commutative-crossing-energy.lean",
-          "bytes": 4980,
-          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/climax-volume-mass/commutative-crossing-energy.md",
@@ -39881,8 +39876,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidKnot.lean",
-          "bytes": 21605,
-          "size": "21.1 KB"
+          "bytes": 21553,
+          "size": "21.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/BraidMechanics.lean",
@@ -39993,11 +39988,6 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ColourTubeMirrorReading.lean",
           "bytes": 3422,
           "size": "3.3 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/CommutativeCrossingEnergy.lean",
-          "bytes": 4473,
-          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/ComponentCountSelectivity.lean",

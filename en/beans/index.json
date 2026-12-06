@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1897,
+      "count": 1898,
       "unit": "open beans"
     }
   },
@@ -26531,6 +26531,21 @@
       "page": "qou-8d5e/"
     },
     {
+      "id": "qou-8d6i",
+      "title": "GAP: missing isospin symmetry term in binding, full status, tests and leads",
+      "status": "todo",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-2tzh",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-06T19:24:56Z",
+      "updatedAt": "2026-12-06T19:26:21Z",
+      "preview": "Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread \"Trace origin of each binding term\". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half),",
+      "file": "beans/defs/qou-8d6i--gap-missing-isospin-symmetry-term-in-binding-full.md",
+      "page": "qou-8d6i/"
+    },
+    {
       "id": "qou-8dhg",
       "title": "Prove StandardYoungTableau.numSYT_mul_hookProduct",
       "status": "completed",
@@ -38513,7 +38528,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:20:00Z",
-      "updatedAt": "2026-12-06T19:13:00Z",
+      "updatedAt": "2026-12-06T20:20Z",
       "preview": "User, 2026-12-04 15:04Z, verbatim: \"you sthould be getting ready to stall - update you rhadover doc/bean. have sibligns add current status/PR/branches/beans to their own scetion. give LINK to bean here\".\n\n**HANDOVER 2026-12-06: read section 8 first (what changed in 48 h, sibling table, update instructions).**\n\n**Purpose.** When the QOU project coordinator is recycled, a fresh coordinator reads THI",
       "file": "beans/defs/qou-cohd--handoff-qou-project-coordinator-swarm-state-2026-12-04.md",
       "page": "qou-cohd/"
@@ -101956,14 +101971,14 @@
         "file": "beans/defs/qou-10v9--program-l2-at-1-ppq-mass-and-binding-accuracy.md",
         "status": "in-progress",
         "epics": 26,
-        "total": 908,
+        "total": 909,
         "closed": 327,
-        "open": 581,
+        "open": 582,
         "inProgress": 23,
-        "todo": 558,
+        "todo": 559,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.3601321585903084,
+        "share": 0.35973597359735976,
         "page": "qou-10v9/"
       },
       {
@@ -102144,8 +102159,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1897,
-    "coveredOpen": 1828,
+    "openTotal": 1898,
+    "coveredOpen": 1829,
     "duplicateIds": 0
   }
 }

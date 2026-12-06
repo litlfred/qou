@@ -10260,6 +10260,104 @@
         }
       }
     },
+    "/tools/lean-subkgs": {
+      "post": {
+        "operationId": "lean-subkgs",
+        "summary": "One Lean sub-KG viewer per Lake package, derived from the folio's declarations",
+        "description": "Reads the folio's Lake packages from its root lakefile (each `[[require]]` with a local `path`) and joins them to the directories its instance declaration marks with graph typology `lean`, whose `coverage.visualiser` names the route (`en/lean/<package>/index.html`). `--check` fails, naming what to declare, when a package has no viewer; `--list` prints package, directory, route and title; otherwise it cuts each package's sub-KG out of the mounted Lean store with `lean-kg-publish --from-kg`, with `--sibling` for every other package. A package the store does not yet hold gets a placeholder page that says so and links its source (an error with `--strict`). Replaces a hand-kept package list in a folio's site step, so a paper that gains Lean gains its viewer.",
+        "tags": [
+          "lean-html-docs"
+        ],
+        "externalDocs": {
+          "description": "The Tool's page",
+          "url": "folio-assistant-sci/lean-subkgs/"
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "instance": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's instance declaration (`<instance>.json`)."
+                  },
+                  "lakefile": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The folio's root `lakefile.toml`."
+                  },
+                  "check": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Only check that every package has a declared viewer."
+                  },
+                  "list": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "Print `<package>\\t<dir>\\t<route>\\t<title>` per package."
+                  },
+                  "store": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "The mounted Lean store (a viewer directory holding `data/index.json`)."
+                  },
+                  "site": {
+                    "$ref": "#/components/schemas/RepoPath",
+                    "description": "Where the sub-KGs are written, each at its declared route."
+                  },
+                  "strict": {
+                    "$ref": "#/components/schemas/Flag",
+                    "description": "A package missing from the store is an error, not a placeholder."
+                  }
+                },
+                "required": [
+                  "instance",
+                  "lakefile"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The Tool's declared outputs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subKgs": {
+                      "$ref": "#/components/schemas/RepoPath",
+                      "description": "`<site>/<route>/` per package: a `lean-kg-publish` viewer, or a placeholder page when the store is behind."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-tool-iri": "https://litlfred.github.io/folio-assistant/folio-assistant-sci/tools/lean-subkgs.jsonld",
+        "x-invoke": {
+          "shell": "bun run folio-assistant-sci/adapters/paper/lean/lean-subkgs.ts"
+        },
+        "x-install": {
+          "none": true
+        },
+        "x-requires": {
+          "runtime": [
+            "bun"
+          ],
+          "network": false
+        },
+        "x-satisfies": [
+          "lean-html-docs"
+        ],
+        "x-selection": {
+          "when": "In a folio's site build, in place of a loop over a hand-kept package list; `--check` in a folio's QA so a new Lake package without a viewer declaration fails loud.",
+          "limits": "Builds no Lean: a package the store does not hold needs `lean-html-docs` and a store push before its viewer has declarations.",
+          "cost": "As `lean-kg-publish --from-kg`, once per package."
+        }
+      }
+    },
     "/tools/lean-toolchain-setup": {
       "post": {
         "operationId": "lean-toolchain-setup",

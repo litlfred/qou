@@ -3,10 +3,6 @@
  "findings": [
   {
    "check": "coverage",
-   "detail": "en/cat-harness/skills/ (cat-harness declares `skills`)"
-  },
-  {
-   "check": "coverage",
    "detail": "en/folio-assistant-core/bibliography/ (folio-assistant-core declares `bibliography`)"
   }
  ]

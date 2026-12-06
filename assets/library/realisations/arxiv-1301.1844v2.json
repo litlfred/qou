@@ -64,5 +64,15 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "$q$-analogues of Ehrhart polynomials",
+  "reference": "chapoton2016",
+  "authors": [
+   "Frédéric Chapoton"
+  ],
+  "issued": "2016",
+  "container": "Proceedings of the Edinburgh Mathematical Society (2)",
+  "url": "https://arxiv.org/abs/1301.1844"
+ }
 }

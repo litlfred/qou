@@ -44,5 +44,12 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Combinatorics of triangulations and the Chern-Simons invariant for hyperbolic 3-manifolds",
+  "reference": "neumann-cspaper",
+  "authors": [
+   "Walter D. Neumann"
+  ]
+ }
 }

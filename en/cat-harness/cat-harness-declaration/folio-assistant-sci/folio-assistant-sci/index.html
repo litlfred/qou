@@ -361,7 +361,7 @@
     &quot;id&quot;: &quot;sci-processes&quot;,
     &quot;path&quot;: &quot;processes/&quot;,
     &quot;dependents&quot;: &quot;skip&quot;,
-    &quot;description&quot;: &quot;The BPMN and DMN this layer OWNS: the paper&#39;s content processes, grouped by concern exactly as the harness groups its own (`processes/&lt;group&gt;/`, a DMN in `processes/&lt;group&gt;/decisions/`). `content/atomic-mass-drift-check.bpmn`, `content/lean-docs-publish.bpmn` and `content/formalized-publication-authoring.bpmn`. They name Lean and paper skills that live here, which cat-harness cannot reach. Their calls and skill refs that stay generic point DOWN through core to the harness. `authoring-a-paper.bpmn` and its `lean-build-gate.dmn` run on the work plan, so they moved to the opt-in `collab/` sub-graph (owner, 2026-11-13).&quot;,
+    &quot;description&quot;: &quot;The BPMN and DMN this layer OWNS: the paper&#39;s content processes, grouped by concern exactly as the harness groups its own (`processes/&lt;group&gt;/`, a DMN in `processes/&lt;group&gt;/decisions/`). `content/atomic-mass-drift-check.bpmn`, `content/lean-docs-publish.bpmn`, `content/lean-library-ingestion.bpmn` and `content/formalized-publication-authoring.bpmn`. They name Lean and paper skills that live here, which cat-harness cannot reach. Their calls and skill refs that stay generic point DOWN through core to the harness. `authoring-a-paper.bpmn` and its `lean-build-gate.dmn` run on the work plan, so they moved to the opt-in `collab/` sub-graph (owner, 2026-11-13).&quot;,
     &quot;graphTypologies&quot;: [
       &quot;processes&quot;
     ]
@@ -401,6 +401,9 @@
   {
     &quot;id&quot;: &quot;attestations&quot;,
     &quot;path&quot;: &quot;test/attestations/&quot;,
+    &quot;absent&quot;: {
+      &quot;reason&quot;: &quot;No judgement has been recorded on this layer yet; the first qa-attestations/v1 file creates the directory.&quot;
+    },
     &quot;description&quot;: &quot;The judgement half of this instance&#39;s QA verdicts, kept on main: the `pair_attestations` that were carried inside its `kg-qa/v1` sidecars, one `qa-attestations/v1` file per subject at `kg-qa/&lt;mirrored subject path&gt;.attestations.json`. Schema: cat-harness `schemas/qa-attestations.ts`. dependents: reproduce, for the reason the `qa` entry gives.&quot;,
     &quot;graphTypologies&quot;: [
       &quot;attestations&quot;

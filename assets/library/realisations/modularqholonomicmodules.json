@@ -367,5 +367,13 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Modular q-holonomic modules",
+  "reference": "garoufalidis-wheeler-modular",
+  "authors": [
+   "Stavros Garoufalidis",
+   "Campbell Wheeler"
+  ]
+ }
 }

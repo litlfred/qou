@@ -39,5 +39,15 @@
     "layer": "L1"
    }
   }
- ]
+ ],
+ "source": {
+  "title": "Skein-theoretical derivation of some formulas of Habiro",
+  "reference": "masbaum2003",
+  "authors": [
+   "Gregor Masbaum"
+  ],
+  "issued": "2003",
+  "container": "Algebraic & Geometric Topology",
+  "url": "https://doi.org/10.2140/agt.2003.3.537"
+ }
 }

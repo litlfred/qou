@@ -30,5 +30,17 @@
     }
    ]
   }
- ]
+ ],
+ "source": {
+  "title": "A common structure in PBW bases of the nilpotent subalgebra of $U_q(\\mathfrak{g})$ and quantized algebra of functions",
+  "reference": "kuniba-okado-yamada2013",
+  "authors": [
+   "Atsuo Kuniba",
+   "Masato Okado",
+   "Yasuhiko Yamada"
+  ],
+  "issued": "2013",
+  "container": "SIGMA. Symmetry, Integrability and Geometry: Methods and Applications",
+  "url": "https://arxiv.org/abs/1302.6298"
+ }
 }
