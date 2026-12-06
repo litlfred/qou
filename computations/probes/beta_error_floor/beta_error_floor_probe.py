@@ -1,8 +1,11 @@
 """Irreducible error floor of beta-minus Q. Preregistration beside this file. Exact Fractions."""
 import json, os, sys, hashlib, datetime
 from fractions import Fraction as F
-from mpmath import mp, mpf, nstr
-mp.dps = 50
+from mpmath import mpf, nstr
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json
+
+set_compute_dps()
 
 def median(xs):
     s = sorted(xs); n = len(s)
@@ -95,5 +98,5 @@ wit = {"engine": "python", "computation": "beta-error-floor", "scriptFile": "bet
        "q0Anchor": "proton",
        "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
        "assertions": [{"name": k, "passed": v} for k, v in checks.items()], "allPassed": all(checks.values()), "data": out}
-json.dump(wit, open(os.path.join(HERE, "beta-error-floor.witness.json"), "w"), indent=1)
-print(json.dumps(out, indent=1))
+atomic_write_json(os.path.join(HERE, "beta-error-floor.witness.json"), wit, indent=1)
+print("checks:", checks)
