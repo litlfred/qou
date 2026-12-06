@@ -225,4 +225,24 @@ theorem twoDoublet_mixed_iff (q qi qTotal qScored : R) (hqi : q * qi = 1) (h2 : 
     field_simp
     linear_combination g
 
+/-- K-weight (in units where one doublet leg has weight `±1`) of a pair of leg states. -/
+def pairWeight (b1 b2 : Bool) : ℤ := (if b1 then 1 else -1) + (if b2 then 1 else -1)
+
+/-- In `V ⊗ V` the only basis vectors of non-zero weight are the two extremal ones (both legs equal). So a vertex that
+carries charge (non-zero weight) is automatically extremal: this is the combinatorial content of the premise that closes D1. -/
+theorem charged_pair_extremal (b1 b2 : Bool) : pairWeight b1 b2 ≠ 0 ↔ b1 = b2 := by
+  cases b1 <;> cases b2 <;> simp [pairWeight]
+
+/-- The Gibbs weight of a leg pair depends only on its total weight: `q^m/(q+qi)²`. -/
+theorem pair_gibbs_up_up (q qi : R) :
+    legWeight true q qi * legWeight true q qi = q ^ 2 / (q + qi) ^ 2 := by
+  simp only [legWeight, if_true, gibbsUp]; rw [div_mul_div_comm]; ring_nf
+
+theorem pair_gibbs_down_down (q qi : R) :
+    legWeight false q qi * legWeight false q qi = qi ^ 2 / (q + qi) ^ 2 := by
+  simp only [legWeight, Bool.false_eq_true, if_false, gibbsDown]; rw [div_mul_div_comm]; ring_nf
+
+theorem pair_gibbs_mixed_comm (q qi : R) :
+    legWeight true q qi * legWeight false q qi = legWeight false q qi * legWeight true q qi := mul_comm _ _
+
 end QOU.Nuclear.GibbsVertexState

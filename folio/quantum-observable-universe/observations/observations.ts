@@ -158,6 +158,8 @@ export default chapter({
         "decay-energy-scale",
         "em-insertion-adds-to-qbeta",
         "one-sided-vertex-normalisation",
+        "gibbs-weight",
+        "vertex-factor",
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",

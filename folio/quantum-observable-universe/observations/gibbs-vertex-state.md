@@ -10,4 +10,6 @@
 
 **Haar weights.** For $\mathrm{SU}_q(2)$ at spin $1/2$ the Haar weights $h(a^*a),h(b^*b)$ equal the Gibbs weights at the inverse parameter $q\mapsto q^{-1}$ (Lean `haar_eq_gibbs`, given the cited relation $h(b^*b)(1+Q^2)=1$).
 
+**Why highest weight.** In $V\\otimes V$ the only basis vectors of non-zero weight are both-up and both-down (Lean `charged_pair_extremal`). So if the weak vertex carries charge, that is, has non-zero weight, it is automatically extremal, and the exponent $2$ is the leg count. A neutral vertex (photon, $Z$) has weight $0$ and gets $1/(1-o^2)$, with no handed factor. That a weak vertex is charged is part of the dictionary, not proved. The sign of the weight is the charge of the process: the both-down value $(1-o)^{-2}$ belongs to the conjugate process, not to the same one.
+
 Proved identities: `QOU/Nuclear/GibbsVertexState.lean`. Audit: `docs/audits/2026-12-06-gibbs-state-as-vertex-state.md`.
