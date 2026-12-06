@@ -45,3 +45,24 @@ P2L (owner, 2026-12-06): the weak vertex sits on two legs because the weak rep i
 
 ## Routing
 Concrete leads go by message to: the Gibbs-model thread (T1 identification; T4 failure), the edge-share thread (T2), the named-choices thread (N15, N32 readings), the neutron/weak-vertex thread (neutral-current option).
+
+## Chip-away round (owner, 2026-12-06: "Chip away. Narrow surface area unknown. Find attack vectors")
+Preregistration 2: `computations/probes/gibbs_two_leg_gap_survey/PREREGISTRATION_2.md`; probe `probe2.py`, output `probe2_out.json`. All Conditional, scope (a), nothing wired.
+
+| Open gap | One concrete test | Result | Unknown surface now |
+|---|---|---|---|
+| Edge-share jump 1/2 → z_D | T6: evaluate the braiding eigenvalue on V⊗V in the uniform and in the Gibbs product state | `z_D` equals the Gibbs product-state mean of Ř **exactly**; the uniform mean is `(3q²−1)/(4q)`, and `z_D − uniform = (q²−1)²/(4q(q²+1))`. At q₀: 0.61269 vs 0.60725, neither is 1/2. | The jump is **not** uniform→Gibbs at q₀ (1/2 is only the q = 1 limit of both). What is unknown: why a lone edge is evaluated in the Gibbs state and a shared edge is held at the classical 1/2. |
+| Handedness D1 | T7: F = e2⊗e1* | F gets `(1−o)^-2`; F/E = `q⁴` exactly (1.518 at q₀). The factor is handed (q ↔ 1/q). | D1 is a real discriminator: whether β⁺ and β⁻ one-sided factors differ by q⁴. Needs scored β⁺ rows. |
+| Uniform in place of Gibbs (D3) | T8: the density-matrix ratio; the state family q^(βH) | Per-leg ratio is `(Tr K/2)K⁻¹` (e1: `1/(1+o)`, e2: `1/(1−o)`). Markov scalar only at β = 1. | D3 becomes one statement: the scored amplitude is normalised by the classical state (dω_uniform/dω_Gibbs). Why is open. Same question as the edge-share row. |
+| Rank | T9 (T3 earlier) | Colour singlet on W³: uniform/Gibbs = `([3]/3)³`, exact. Per-rep pivotal state gives every `z_r`. | Rank 2 and 3 stay axioms; no scored colour row. |
+| Second scored process | Search of scored rows and audits for a different leg count | None found (no muon-decay, 2νββ or β⁺ row scored). | Unchanged: needs a new scored row. |
+
+Ranked attack vectors **not yet tried** (judgement, not a finding; ranked by cost against the surface each would shrink):
+| # | Vector | Shrinks | Cost |
+|---|---|---|---|
+| 1 | Score a β⁺ or electron-capture row with the E/F factors and compare to β⁻ (tests D1 and the q⁴ prediction) | D1, handedness | one scored row, no new theory |
+| 2 | Derive the lone/shared edge difference as "which state evaluates Ř": uniform when two cells share the edge, Gibbs when one cell does | edge-share jump, D3 | one Lean statement over the Conditional classes |
+| 3 | Muon decay as N = 4 legs (two charged-current vertices): score `(1+o)^-4` against `(1+o)^-2` | exponent, leg count vs d² | needs a muon-lifetime row |
+| 4 | Neutral-current row: `1/(1−o²)` factor | the zero-weight prediction | needs a scored neutral-current quantity |
+| 5 | Modular theory: dω_uniform/dω_Gibbs as a Connes cocycle, check whether it is a coboundary | D3 | literature (Connes, Takesaki) not held |
+| 6 | Colour vertex: apply `([3]/3)^k` to the N30 colour factor | rank, N30 | no scored colour row |
