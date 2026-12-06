@@ -1,5 +1,6 @@
 import QOU.Transcendental.Zeta.GammaRohrlichLang
 import QOU.Core.GammaMonomialAlgebra
+import QOU.Core.GammaMonomialReduction
 import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.FieldTheory.Minpoly.Field
 
@@ -215,91 +216,12 @@ theorem multiplicationRel_two_one_sixth_mem_goodRelations :
   · rw [gammaMonomialValue_multiplicationRel_two_one_sixth]
     exact (cpow_ne_zero_iff_of_exponent_ne_zero (by norm_num)).mpr two_ne_zero
 
-/-! ### Translation: every admissible `Γ(a)` reduces to `Γ(r)`, `r ∈ (0, 1]` -/
-
-theorem shift_nat_mem_goodRelations {a : ℚ} (ha : Admissible a) (n : ℕ) :
-    gammaBasis (a + n) - gammaBasis a ∈ goodRelations := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    have han : Admissible (a + n) := fun m h => ha (m + n) (by push_cast; linarith)
-    have h := goodRelations.add_mem (translationRel_mem_goodRelations han) ih
-    rw [translationRel_eq] at h
-    have e : a + ((n + 1 : ℕ) : ℚ) = a + n + 1 := by push_cast; ring
-    rw [e]; convert h using 1; abel
-
-theorem exists_unit_representative {a : ℚ} (ha : Admissible a) :
-    ∃ r : ℚ, 0 < r ∧ r ≤ 1 ∧ (∃ m : ℤ, a = r + m) ∧
-      gammaBasis a - gammaBasis r ∈ goodRelations := by
-  set m : ℤ := ⌈a⌉ - 1 with hmdef
-  have hlt := Int.ceil_lt_add_one a
-  have hle := Int.le_ceil a
-  have hr0 : 0 < a - m := by rw [hmdef]; push_cast; linarith
-  refine ⟨a - m, hr0, by rw [hmdef]; push_cast; linarith, ⟨m, by ring⟩, ?_⟩
-  rcases le_or_gt 0 m with hm | hm
-  · have h := shift_nat_mem_goodRelations (admissible_of_pos hr0) m.toNat
-    have e : a - m + ((m.toNat : ℕ) : ℚ) = a := by
-      rw [show ((m.toNat : ℕ) : ℚ) = (m : ℚ) by exact_mod_cast Int.toNat_of_nonneg hm]; ring
-    rwa [e] at h
-  · have h := shift_nat_mem_goodRelations ha (-m).toNat
-    have e : a + (((-m).toNat : ℕ) : ℚ) = a - m := by
-      rw [show (((-m).toNat : ℕ) : ℚ) = ((-m : ℤ) : ℚ) by
-        exact_mod_cast Int.toNat_of_nonneg (by omega)]; push_cast; ring
-    rw [e] at h
-    convert goodRelations.neg_mem h using 1; abel
-
-/-! ### Reduction to one `Γ`-value and `π` -/
-
-/-- Monomials `w` such that `2w ≡ x·Γ(g) + y·π^{1/2}` modulo the good relations. -/
-def reducibleTo (g : ℚ) : AddSubgroup GammaMonomial where
-  carrier := {w | ∃ x y : ℤ, (2 : ℤ) • w - (x • gammaBasis g + y • sqrtPiBasis) ∈ goodRelations}
-  zero_mem' := ⟨0, 0, by simp⟩
-  add_mem' := by
-    rintro w w' ⟨x, y, h⟩ ⟨x', y', h'⟩
-    refine ⟨x + x', y + y', ?_⟩
-    convert goodRelations.add_mem h h' using 1
-    simp only [smul_add, add_smul]; abel
-  neg_mem' := by
-    rintro w ⟨x, y, h⟩
-    refine ⟨-x, -y, ?_⟩
-    convert goodRelations.neg_mem h using 1
-    simp only [smul_neg, neg_smul]; abel
-
-theorem goodRelations_le_reducibleTo (g : ℚ) : goodRelations ≤ reducibleTo g := by
-  intro r hr
-  exact ⟨0, 0, by simpa using goodRelations.zsmul_mem hr 2⟩
-
-theorem sqrtPiBasis_mem_reducibleTo (g : ℚ) : sqrtPiBasis ∈ reducibleTo g :=
-  ⟨0, 2, by simp⟩
-
-theorem gammaBasis_self_mem_reducibleTo (g : ℚ) : gammaBasis g ∈ reducibleTo g :=
-  ⟨2, 0, by simp⟩
-
-theorem gammaBasis_one_mem_reducibleTo (g : ℚ) : gammaBasis 1 ∈ reducibleTo g := by
-  apply goodRelations_le_reducibleTo
-  have h := integerRel_mem_goodRelations 0
-  rw [integerRel_eq] at h; simpa using h
-
-theorem gammaBasis_half_mem_reducibleTo (g : ℚ) : gammaBasis (1 / 2) ∈ reducibleTo g := by
-  refine ⟨0, 2, ?_⟩
-  have h := reflectionRel_mem_goodRelations (not_int_one_div (n := 2) le_rfl)
-  rw [reflectionRel_eq] at h
-  have e : (1 : ℚ) - 1 / 2 = 1 / 2 := by norm_num
-  push_cast at h; rw [e] at h
-  convert h using 1; simp only [zero_smul, zero_add]; abel
-
-theorem eq_sum_basis (v : GammaMonomial) :
-    v = (∑ a ∈ v.1.support, v.1 a • gammaBasis a) + v.2 • sqrtPiBasis := by
-  ext x
-  · simp [gammaBasis, sqrtPiBasis, Prod.fst_sum, Finsupp.finset_sum_apply, Finsupp.single_apply]
-  · simp [gammaBasis, sqrtPiBasis, Prod.snd_sum]
-
-theorem mem_reducibleTo_of_support {g : ℚ} {v : GammaMonomial}
-    (h : ∀ a ∈ v.1.support, gammaBasis a ∈ reducibleTo g) : v ∈ reducibleTo g := by
-  rw [eq_sum_basis v]
-  refine (reducibleTo g).add_mem ((reducibleTo g).sum_mem fun a ha => ?_)
-    ((reducibleTo g).zsmul_mem (sqrtPiBasis_mem_reducibleTo g) _)
-  exact (reducibleTo g).zsmul_mem (h a ha) _
+/-- The good relations contain the four generators; the reduction itself is algebra in
+`QOU.Core.GammaMonomialReduction`. -/
+theorem goodRelations_standardMem : StandardMem goodRelations :=
+  ⟨fun _ ha => translationRel_mem_goodRelations ha,
+   fun _ ha => reflectionRel_mem_goodRelations ha,
+   integerRel_mem_goodRelations, multiplicationRel_two_one_sixth_mem_goodRelations⟩
 
 /-- **Reduction theorem.** If every `Γ(a)` in the support reduces to `Γ(g)` and `π`, and the only
 algebraic monomial `Γ(g)^X π^{Y/2}` is trivial, then an algebraic admissible monomial lies in the
@@ -307,7 +229,7 @@ saturation of the standard relations (with multiplier `2`). -/
 theorem mem_saturation_of_reducibleTo {g : ℚ} (hg : Admissible g)
     (hind : ∀ X Y : ℤ, IsAlgebraic ℚ (Gamma (g : ℂ) ^ X * (π : ℂ) ^ ((Y : ℂ) / 2)) →
       X = 0 ∧ Y = 0)
-    {v : GammaMonomial} (hv : IsAdmissible v) (hred : v ∈ reducibleTo g)
+    {v : GammaMonomial} (hv : IsAdmissible v) (hred : v ∈ reducibleTo goodRelations g)
     (halg : IsAlgebraic ℚ (gammaMonomialValue v)) : v ∈ saturation := by
   obtain ⟨x, y, hD⟩ := hred
   obtain ⟨hDstd, hDadm, hDalg, hD0⟩ := hD
@@ -354,102 +276,6 @@ theorem eq_zero_of_isAlgebraic_gamma_pi {c : ℂ}
   obtain ⟨hY, hX⟩ := eq_zero_of_isAlgebraic_zpow_mul_zpow h h2
   exact ⟨by omega, hY⟩
 
-/-! ### The tables for `g = 1/3` (denominators dividing 6) and `g = 1/4` (dividing 4) -/
-
-theorem reflectionRel_third_mem :
-    gammaBasis (1 / 3) + gammaBasis (2 / 3) - (2 : ℤ) • sqrtPiBasis ∈ goodRelations := by
-  have h := reflectionRel_mem_goodRelations (not_int_one_div (n := 3) (by norm_num))
-  rw [reflectionRel_eq] at h
-  have e : (1 : ℚ) - 1 / 3 = 2 / 3 := by norm_num
-  push_cast at h; rwa [e] at h
-
-theorem reflectionRel_sixth_mem :
-    gammaBasis (1 / 6) + gammaBasis (5 / 6) - (2 : ℤ) • sqrtPiBasis ∈ goodRelations := by
-  have h := reflectionRel_mem_goodRelations (not_int_one_div (n := 6) (by norm_num))
-  rw [reflectionRel_eq] at h
-  have e : (1 : ℚ) - 1 / 6 = 5 / 6 := by norm_num
-  push_cast at h; rwa [e] at h
-
-theorem reflectionRel_quarter_mem :
-    gammaBasis (1 / 4) + gammaBasis (3 / 4) - (2 : ℤ) • sqrtPiBasis ∈ goodRelations := by
-  have h := reflectionRel_mem_goodRelations (not_int_one_div (n := 4) (by norm_num))
-  rw [reflectionRel_eq] at h
-  have e : (1 : ℚ) - 1 / 4 = 3 / 4 := by norm_num
-  push_cast at h; rwa [e] at h
-
-theorem multiplication_sixth_mem :
-    gammaBasis (1 / 6) + gammaBasis (2 / 3) - gammaBasis (1 / 3) - sqrtPiBasis ∈ goodRelations := by
-  rw [← multiplicationRel_two_one_sixth]; exact multiplicationRel_two_one_sixth_mem_goodRelations
-
-/-- `2Γ(2/3) ≡ −2Γ(1/3) + 4·π^{1/2}` (reflection at `1/3`). -/
-theorem gammaBasis_two_thirds_mem : gammaBasis (2 / 3) ∈ reducibleTo (1 / 3) := by
-  refine ⟨-2, 4, ?_⟩
-  convert goodRelations.zsmul_mem reflectionRel_third_mem 2 using 1
-  simp only [smul_sub, smul_add, smul_smul]; abel
-
-/-- `2Γ(1/6) ≡ 4Γ(1/3) − 2·π^{1/2}` (duplication at `1/6`, reflection at `1/3`). -/
-theorem gammaBasis_one_sixth_mem : gammaBasis (1 / 6) ∈ reducibleTo (1 / 3) := by
-  refine ⟨4, -2, ?_⟩
-  convert goodRelations.sub_mem (goodRelations.zsmul_mem multiplication_sixth_mem 2)
-    (goodRelations.zsmul_mem reflectionRel_third_mem 2) using 1
-  simp only [smul_sub, smul_add, smul_smul]; abel
-
-/-- `2Γ(5/6) ≡ −4Γ(1/3) + 6·π^{1/2}` (reflection at `1/6` and `1/3`, duplication at `1/6`). -/
-theorem gammaBasis_five_sixths_mem : gammaBasis (5 / 6) ∈ reducibleTo (1 / 3) := by
-  refine ⟨-4, 6, ?_⟩
-  convert goodRelations.zsmul_mem (goodRelations.add_mem (goodRelations.sub_mem
-    reflectionRel_sixth_mem multiplication_sixth_mem) reflectionRel_third_mem) 2 using 1
-  simp only [smul_sub, smul_add, smul_smul]; abel
-
-/-- `2Γ(3/4) ≡ −2Γ(1/4) + 4·π^{1/2}` (reflection at `1/4`). -/
-theorem gammaBasis_three_quarters_mem : gammaBasis (3 / 4) ∈ reducibleTo (1 / 4) := by
-  refine ⟨-2, 4, ?_⟩
-  convert goodRelations.zsmul_mem reflectionRel_quarter_mem 2 using 1
-  simp only [smul_sub, smul_add, smul_smul]; abel
-
-/-- Reduce `a` to its representative `r ∈ (0, 1]`, keeping `r·N ∈ ℤ`. -/
-theorem gammaBasis_mem_reducibleTo_of_unit {g : ℚ} {N : ℕ} (hN0 : 0 < N) {a : ℚ}
-    (ha : Admissible a) (hN : ∃ z : ℤ, a * N = z)
-    (hunit : ∀ k : ℤ, 0 < k → k ≤ N → gammaBasis (k / N) ∈ reducibleTo g) :
-    gammaBasis a ∈ reducibleTo g := by
-  obtain ⟨r, hr0, hr1, ⟨m, hm⟩, hgood⟩ := exists_unit_representative ha
-  obtain ⟨z, hz⟩ := hN
-  have hNq : (0 : ℚ) < N := by exact_mod_cast hN0
-  set k : ℤ := z - m * N with hk
-  have hrk : r = k / N := by
-    rw [hk]; push_cast; rw [← hz, hm]; field_simp; ring
-  have hk0 : 0 < k := by
-    have : (0 : ℚ) < k := by rw [hrk] at hr0; exact (div_pos_iff_of_pos_right hNq).mp hr0
-    exact_mod_cast this
-  have hkN : k ≤ N := by
-    have : (k : ℚ) ≤ N := by rw [hrk] at hr1; exact (div_le_one hNq).mp hr1
-    exact_mod_cast this
-  have hsum : gammaBasis a = (gammaBasis a - gammaBasis r) + gammaBasis r := by abel
-  rw [hsum]
-  exact (reducibleTo g).add_mem (goodRelations_le_reducibleTo g hgood) (hrk ▸ hunit k hk0 hkN)
-
-/-- Every `Γ(k/6)`, `1 ≤ k ≤ 6`, reduces to `Γ(1/3)` and `π`. -/
-theorem gammaBasis_sixths_mem (k : ℤ) (hk0 : 0 < k) (hk : k ≤ (6 : ℕ)) :
-    gammaBasis (k / (6 : ℕ)) ∈ reducibleTo (1 / 3) := by
-  push_cast at hk ⊢
-  interval_cases k <;> norm_num
-  · exact gammaBasis_one_sixth_mem
-  · exact gammaBasis_self_mem_reducibleTo _
-  · exact gammaBasis_half_mem_reducibleTo _
-  · exact gammaBasis_two_thirds_mem
-  · exact gammaBasis_five_sixths_mem
-  · exact gammaBasis_one_mem_reducibleTo _
-
-/-- Every `Γ(k/4)`, `1 ≤ k ≤ 4`, reduces to `Γ(1/4)` and `π`. -/
-theorem gammaBasis_quarters_mem (k : ℤ) (hk0 : 0 < k) (hk : k ≤ (4 : ℕ)) :
-    gammaBasis (k / (4 : ℕ)) ∈ reducibleTo (1 / 4) := by
-  push_cast at hk ⊢
-  interval_cases k <;> norm_num
-  · exact gammaBasis_self_mem_reducibleTo _
-  · exact gammaBasis_half_mem_reducibleTo _
-  · exact gammaBasis_three_quarters_mem
-  · exact gammaBasis_one_mem_reducibleTo _
-
 /-! ### Rohrlich–Lang with bounded denominators -/
 
 /-- **Rohrlich–Lang for denominator `N`**: an admissible monomial in `π` and the `Γ(a)` with
@@ -476,13 +302,13 @@ theorem RohrlichLangDenominator.of_dvd {N M : ℕ} (hNM : N ∣ M) (h : Rohrlich
 which all `Γ(k/N)`, `1 ≤ k ≤ N`, reduce. -/
 theorem rohrlichLangDenominator_of_reduction {g : ℚ} (hg : 0 < g) {N : ℕ} (hN : 0 < N)
     (hind : AlgebraicIndependent ℚ ![(π : ℂ), Gamma (g : ℂ)])
-    (hunit : ∀ k : ℤ, 0 < k → k ≤ N → gammaBasis (k / N) ∈ reducibleTo g) :
+    (hunit : ∀ k : ℤ, 0 < k → k ≤ N → gammaBasis (k / N) ∈ reducibleTo goodRelations g) :
     RohrlichLangDenominator N := by
   intro v hv hS halg
   refine mem_saturation_of_reducibleTo (admissible_of_pos hg)
     (fun X Y hXY => eq_zero_of_isAlgebraic_gamma_pi hind X Y hXY) hv ?_ halg
   exact mem_reducibleTo_of_support fun a ha =>
-    gammaBasis_mem_reducibleTo_of_unit hN (hv a ha) (hS a ha) hunit
+    gammaBasis_mem_reducibleTo_of_unit goodRelations_standardMem hN (hv a ha) (hS a ha) hunit
 
 /-! ### Cited theorems (named, not assumed) -/
 
@@ -550,12 +376,12 @@ and are not stated here. -/
 /-- **Rohrlich–Lang for denominators dividing 6**, from Chudnovsky's `π, Γ(1/3)`. -/
 theorem rohrlichLangDenominator_six [h : ChudnovskyOneThird] : RohrlichLangDenominator 6 :=
   rohrlichLangDenominator_of_reduction (g := 1 / 3) (by norm_num) (by norm_num)
-    h.algebraicIndependent gammaBasis_sixths_mem
+    h.algebraicIndependent (gammaBasis_sixths_mem goodRelations_standardMem)
 
 /-- **Rohrlich–Lang for denominators dividing 4**, from Chudnovsky's `π, Γ(1/4)`. -/
 theorem rohrlichLangDenominator_four [h : ChudnovskyOneFourth] : RohrlichLangDenominator 4 :=
   rohrlichLangDenominator_of_reduction (g := 1 / 4) (by norm_num) (by norm_num)
-    h.algebraicIndependent gammaBasis_quarters_mem
+    h.algebraicIndependent (gammaBasis_quarters_mem goodRelations_standardMem)
 
 /-- **Rohrlich–Lang for each denominator `N ∈ {1, 2, 3, 4, 6}`**, from the two Chudnovsky
 theorems. (A monomial mixing `Γ(1/3)` and `Γ(1/4)` has denominator 12 and is not covered.) -/
