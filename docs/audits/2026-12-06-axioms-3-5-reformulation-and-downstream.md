@@ -35,3 +35,12 @@ Keep axiom 5 as written, add one sentence after it: "The fibre braiding deforms 
 
 ## Not done
 No axiom text edited; no `.jsonld` regenerated; Lean for 5b and 5a pending (toolchain now restored in this container).
+
+## Lean (added after push 64b504574)
+
+Both files are `lean`-direct clean (`-DautoImplicit=false -s 65536`), no `sorry`, no empirical inputs.
+
+- `QOU/BraidsAndKnots/WeakDoubletTLBraid.lean`: `tl_braid_difference`, the T10 identity over a generic commutative ring acting on an algebra. Axioms: `propext`, `Quot.sound`. This is the algebraic step behind 5a (TL forced).
+- `QOU/BraidsAndKnots/WeakDoubletFlatRank.lean`: `flip_antisymmetric_rank` (flip: `2r = n(n-1)`) and `flat_antisymmetric_rank_one_forces_dim_two` (flat rank 1 gives `n = 2`). Flatness is a hypothesis (5b), not derived. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
+
+Status: scope (a). Neither file derives 5b; they show what 5b buys and that 5a's algebra closes.
