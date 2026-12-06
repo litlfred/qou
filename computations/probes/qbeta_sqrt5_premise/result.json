@@ -67,11 +67,12 @@
  ],
  "T2_PASS": true,
  "T3": {
-  "q_star": "1.11001379632416537308843907157371653589",
-  "rel_shift": 3.172455156502135e-05,
+  "q_star_first_order": "1.110013795668415261270400093071229365704",
+  "rel_shift": 3.172396078775591e-05,
+  "residual_rel_at_qstar": -4.699056297954464e-10,
   "pin_spread_rel": 1.1614060342619786e-08,
-  "PASS": true,
-  "dlnM_dlnq": 0.7954319738001289
+  "dlnM_dlnq": 0.7954319738001289,
+  "PASS": true
  },
  "T4_note": "u taken as the corpus-stated 0.00852 (b_sq not importable); ratio uses u^2 only",
  "T4": {

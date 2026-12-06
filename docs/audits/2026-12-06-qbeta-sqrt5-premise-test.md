@@ -19,7 +19,7 @@ mpmath at 40 digits, no float64 arithmetic (float() only to print gaps).
 |---|---|---|
 | T1 uncertainty: gap over combined error > 5 | M = 2.2360115527; √5 − M = 5.64e-5 (rel 2.52e-5). Error: target 6.4e-8 (m_n−m_p ±5e-8 MeV), target-version spread 1.65e-7 (corpus 0.78233343 vs CODATA-2022 0.78233356), pin spread 9.2e-9. Gap is **106×** the combined relative error | PASS: M ≠ √5 at measurement |
 | T2 definition grid (5 E₀ × 2 ε): exactly one cell within 1e-3 | Only canonical·Markov (−2.5e-5). Others: class unit +0.99 %, order-zero +8.6 %, tower-summed +7.5 %, electron-log +228 %; per-state cells 0.82–0.89 (−60 %) or 2.71 (+21 %) | PASS: coincidence is specific to the one owner-ruled cell |
-| T3 exact √5 needs a different q₀ | M(q*) = √5 at q* = 1.1100137963, shift +3.17e-5 relative; the muon–proton pin spread is 1.16e-8, so **2700×** the pin spread. d ln M/d ln q = 0.795 | PASS: exact √5 requires leaving the pinned anchor |
+| T3 exact √5 needs a different q₀ | q* = 1.1100137957 (first-order shift +3.17e-5 relative; residual at q* 4.7e-10, no root-finder); the muon–proton pin spread is 1.16e-8, so **2700×** the pin spread. d ln M/d ln q = 0.795 | PASS: exact √5 requires leaving the pinned anchor |
 | T4 a single ladder rung closes it | (M/√5 − 1)/u² = −0.348 (u = 0.00852). c₂u² = −7.26e-5, c₃u³ = −1.24e-6, both off by more than 10 % of the gap | PASS: no single corpus rung |
 | T5 q-dependence | M(1.001) = 2.0434, M(1.01) = 2.0614, M(1.05) = 2.1362, M(q₀) = 2.2360, and M(1⁺) = 2.04131777 = (Q/m_e)/(3/4) | M varies with q |
 
