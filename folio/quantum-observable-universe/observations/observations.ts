@@ -129,6 +129,7 @@ export default chapter({
         "pauli-ladder-fermi-spacing",
         "edge-share-markov-power-uncapped",
         "one-cell-edge-share-rule",
+        "edge-share-unknown-mechanism",
         "folded-yukawa-shell-term",
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
