@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Bridge share from vertex cell multiplicity (PREREGISTRATION.md). Scope (a); nothing wired."""
+from qou_substrate.witness import _mpf_strict_json_default
 import json, sys
 from collections import defaultdict
 from multiprocessing import Pool
@@ -105,7 +106,7 @@ if __name__ == "__main__":
         row["mean_pct"] = mp.nstr(100 * mp.fsum(errs) / len(errs), 6)
         row["weighted_pct"] = mp.nstr(100 * mp.fsum(abs(B[x][vi] - ame_d[x]) for x in nuclei) / mp.fsum(ame_d[x] for x in nuclei), 6)
         out["alpha"][v] = row
-        print(v, json.dumps(row), flush=True)
+        print(v, json.dumps(row, default=_mpf_strict_json_default), flush=True)
     wb = WitnessBuilder("bridge-cell-property", engine="mpmath", output_dir=HERE)
     wb.add_assertion("zD", computed=mp.nstr(ZD, 4), expected="0.6127", source="z_D = q^3/(q^2+1), proton pin")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
