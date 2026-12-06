@@ -8,7 +8,8 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-06T19:24:56Z
+updated_at: 2026-12-06T19:26:21Z
+parent: qou-2tzh
 ---
 
 Single work item for the MISSING SYMMETRY (isospin / asymmetry) term in the binding model behind composite beta Q. Written 2026-12-06 by thread "Trace origin of each binding term". Scope (a) diagnostics throughout: nothing wired, nothing Derived, every score a Conditional comparison with a decoy null. Related beans: qou-r6r0 (pairing), qou-h1e0 (strong part short), qou-o16c (asymmetry about half), qou-jn4w (shell), qou-brng (saturated fraction), qou-cohd (swarm handoff). Issue litlfred/qou#12566, PR #12567. Full log: handoff/section-binding-term-origins.md (project files); this bean is its durable summary.
