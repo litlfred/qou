@@ -2,13 +2,15 @@
 Run: python3 -I final_attempt_probe.py"""
 import json, itertools
 import sympy as sp
-from mpmath import mp, mpf, log, sqrt
-mp.dps = 40
+from mpmath import mpf, log, sqrt
+from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import q_at
+set_compute_dps(40)
 q = sp.symbols('q', positive=True)
 zD = q**3/(q**2+1); tau_e = q/(q**2+1)           # tau(e)=1/[2], [2]=q+1/q
 C1 = {"zD/tau_e": str(sp.simplify(zD/tau_e)), "zD*[2]-q^2": str(sp.simplify(zD*(q+1/q)-q**2)),
       "zD/(tau_e*q^3)": str(sp.simplify(zD/(tau_e*q**3))), "zD/(tau_e*q)": str(sp.simplify(zD/(tau_e*q)))}
-q0 = mpf('1.1099785827513808'); z = q0**3/(q0**2+1)
+q0 = q_at(40); z = q0**3/(q0**2+1)
 x = log(mpf(1)/2)/log(z)
 # C2: how many simple constants lie within the observed relative gap of sqrt(2)?
 gap = abs(x/sqrt(2)-1)
