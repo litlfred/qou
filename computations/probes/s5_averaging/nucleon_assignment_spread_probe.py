@@ -18,7 +18,8 @@ sys.path.insert(0, os.path.join(here, '..', '..', 'qbeta'))
 sys.path.insert(0, os.path.join(here, '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 spec = importlib.util.spec_from_file_location("census", os.path.join(here, '..', '..', 'qbeta', 'qbeta_delta_candidate_census_probe.py'))
 m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
-mp.dps = max(mp.dps, 40)
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 need = mpf('0.78233343') / mpf('4.54503176')
 rows = []
 for label, d, nn in m.constructed_variants():
