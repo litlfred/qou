@@ -1,0 +1,130 @@
+{
+ "engine": "python",
+ "computation": "beta-error-floor",
+ "scriptFile": "beta_error_floor_probe.py",
+ "scriptHash": "7c09f28204d4",
+ "computedAt": "2026-12-06T13:33:47.308307+00:00",
+ "q0Anchor": "proton",
+ "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
+ "assertions": [
+  {
+   "name": "E1_F1_med_below_1pct_A_lt_151",
+   "passed": true
+  },
+  {
+   "name": "E2_F2_much_smaller_than_F1",
+   "passed": true
+  },
+  {
+   "name": "E4_irreducible_share_lt_1e-3",
+   "passed": true
+  }
+ ],
+ "allPassed": true,
+ "data": {
+  "S_q0_assumed": 10,
+  "eps_me": 3.131e-10,
+  "eps_q0": 8.3e-13,
+  "bands": {
+   "A=1 free n": {
+    "Q_keV": 782.347,
+    "F1": 5.112820781571349e-07,
+    "amp_Qn": 1.0,
+    "F2_me": 3.131e-10,
+    "F2_q0": 8.3e-12
+   },
+   "2-16": {
+    "N": 31,
+    "amp_B_over_Q_med": 3.762887120939676,
+    "amp_Qn_over_Q_med": 0.04888406044166254,
+    "amp_B_over_Q_p16": 1.8981776361901912,
+    "amp_B_over_Q_p84": 10.983566200172078,
+    "F1_med": 0.0005983167410275812,
+    "F1_p16": 1.9578389787447763e-05,
+    "F1_p84": 0.004765172165629088,
+    "F1_below_1pct": 0.967741935483871,
+    "F1_below_0p1pct": 0.5806451612903226,
+    "F2_q0_med": 3.123196310379931e-11,
+    "F2_me": 3.131e-10,
+    "F3_e_binding_med": 1.3718943912593115e-05,
+    "req_binding_for_1pct_med": 0.0026575338772061754,
+    "req_binding_for_1pct_p16": 0.0009106618092871453,
+    "N_model": 27,
+    "model_err_med": 0.7081501186065483,
+    "irreducible_share_sq": 7.138576942334474e-07
+   },
+   "17-56": {
+    "N": 175,
+    "amp_B_over_Q_med": 34.604268751654075,
+    "amp_Qn_over_Q_med": 0.09014415861653448,
+    "amp_B_over_Q_p16": 13.646858150121224,
+    "amp_B_over_Q_p84": 112.12840889382366,
+    "F1_med": 0.0017434088634999617,
+    "F1_p16": 0.00017471593754886866,
+    "F1_p84": 0.011218630206104236,
+    "F1_below_1pct": 0.8228571428571428,
+    "F1_below_0p1pct": 0.4114285714285714,
+    "F2_q0_med": 2.8721543063872884e-10,
+    "F2_me": 3.131e-10,
+    "F3_e_binding_med": 0.0001698012544994563,
+    "req_binding_for_1pct_med": 0.0002889816881196775,
+    "req_binding_for_1pct_p16": 8.918793642170626e-05,
+    "N_model": 175,
+    "model_err_med": 0.7660888386800012,
+    "irreducible_share_sq": 5.178932243276394e-06
+   },
+   "57-150": {
+    "N": 514,
+    "amp_B_over_Q_med": 178.45110883048858,
+    "amp_Qn_over_Q_med": 0.15049567976634023,
+    "amp_B_over_Q_p16": 84.0125530607122,
+    "amp_B_over_Q_p84": 573.0945406250146,
+    "F1_med": 0.0015673610225536145,
+    "F1_p16": 0.0004828099022765894,
+    "F1_p84": 0.006763185858201343,
+    "F1_below_1pct": 0.8949416342412452,
+    "F1_below_0p1pct": 0.3463035019455253,
+    "F2_q0_med": 1.481144203293055e-09,
+    "F2_me": 3.131e-10,
+    "F3_e_binding_med": 0.0012295360377014251,
+    "req_binding_for_1pct_med": 5.6038634490950266e-05,
+    "req_binding_for_1pct_p16": 1.744915485559666e-05,
+    "N_model": 514,
+    "model_err_med": 1.102114359086597,
+    "irreducible_share_sq": 2.0224824581200714e-06
+   },
+   ">=151": {
+    "N": 293,
+    "amp_B_over_Q_med": 810.0403301775528,
+    "amp_Qn_over_Q_med": 0.4000474116932924,
+    "amp_B_over_Q_p16": 354.23218502751394,
+    "amp_B_over_Q_p84": 2754.761143372372,
+    "F1_med": 0.004013531671247281,
+    "F1_p16": 0.0008762557168037005,
+    "F1_p84": 0.016509480567069874,
+    "F1_below_1pct": 0.7337883959044369,
+    "F1_below_0p1pct": 0.18088737201365188,
+    "F2_q0_med": 6.7233347404736885e-09,
+    "F2_me": 3.131e-10,
+    "F3_e_binding_med": 0.007354221272920461,
+    "req_binding_for_1pct_med": 1.234506434736169e-05,
+    "req_binding_for_1pct_p16": 3.63019805996849e-06,
+    "N_model": 293,
+    "model_err_med": 3.010555702028048,
+    "irreducible_share_sq": 1.7772971919062911e-06
+   }
+  },
+  "all": {
+   "N": 1013,
+   "F1_med": 0.0020873440108410356,
+   "F1_below_1pct": 0.8381046396841066,
+   "model_err_med": 1.2141037426950128,
+   "N_model": 1009
+  },
+  "checks": {
+   "E1_F1_med_below_1pct_A_lt_151": true,
+   "E2_F2_much_smaller_than_F1": true,
+   "E4_irreducible_share_lt_1e-3": true
+  }
+ }
+}
