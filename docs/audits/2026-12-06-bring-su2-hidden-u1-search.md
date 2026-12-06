@@ -66,6 +66,20 @@ D. fixed point 1 of the 3-cycle on the s-sphere: fibre has 3 points; Z3 permutes
 - **Not established:** a physical role for any of these; that the Hopf K_z of the Dirac thread is the colour or generation charge; any link to the colour Reeb flow (the earlier transversality result stands). The picture of an exceptional divisor with three holes collapsing to three stacked spheres is **my reading** as the trigonal cover plus its stable degeneration (three P¹ meeting pairwise in 2 points each has 6 nodes and arithmetic genus 6−3+1 = 4); the deformation from the E8 resolution (8 spheres) was not tested.
 - **Honest negative:** nothing here derives a U(1). The U(1) candidates are the Hopf circle (commutes with 2I, not a Bring symmetry) and the torus U(1) about a Z3 axis (contains Z3, normalised by the S3, not commuting with A5).
 
+## 5a. Pinching the genus-4 surface, and the functional equation (owner follow-up, same day)
+
+**Reading adopted.** Pinch disjoint curves on the genus-4 Bring surface until three spheres remain, and let those collapse onto one sphere as the three sheets of the degree-3 cover.
+
+- **Topology (derived, not machine-checked).** Three spheres cannot come from pinching three curves. A genus-4 surface with three spheres as components needs 6 nodes (arithmetic genus 6 − 3 + 1 = 4), for example each pair of spheres meeting twice. Each sphere then carries 4 marked points, and 3 × χ(sphere minus 4 points) = 3 × (−2) = −6 = χ(genus 4). So each sphere has four holes, not three.
+- **Branch-point picture.** In the degree-3 map the 12 simple branch points collide in pairs. A colliding pair with the same transposition pinches one node. Six nodes means two nodes per transposition type (12), (13), (23). The three sheets then become three separate spheres over S², joined at the six nodes. The monodromy group is still S3.
+- **Not tested:** whether the A5-symmetric Bring curve lies on a family reaching this limit. The 6 antipodal pairs of icosahedron vertices are permuted by A5, but a collision breaks the rotation symmetry, so any such path leaves the A5-invariant locus.
+- **The analytic function and its functional equation (derived from R3, not machine-checked).** The three sheets are the roots t₁(s), t₂(s), t₃(s) of the cubic Σ cⱼ(s) tʲ = 0 whose discriminant D(s) has degree 12 with 12 simple roots (R3). The functional equation is the cubic itself, ∏(T − tᵢ(s)) = 0, with coefficients rational in s. Its Galois group over C(s) is S3 because D is not a square (simple roots) and the curve is irreducible. The resolvent gives the semidirect structure:
+  - Z2 acts as w ↦ −w on the hyperelliptic curve w² = D(s), of genus 5, and the closure over it is an unramified Z3 cover.
+  - Genus check: the Galois closure has 2g−2 = 6(−2) + 36 = 24, so g = 13, and 24 = 3 × 8 with 8 = 2·5 − 2 (unramified).
+  - The involution inverts the Z3 (a transposition conjugates a 3-cycle to its inverse), so the group is Z3 ⋊ Z2 = S3 and not Z6.
+  - Since the 12 branch points are the icosahedron vertices, D(s) is, up to rotation, Klein's degree-12 vertex form, so w² = D(s) carries an A5 action.
+- **What this does not show:** that the monodromy S3 is the S3 inside A5 (R8), or that any physical function obeys this equation.
+
 ## 6. Follow-ups (not started)
 
 1. Check whether monodromy S3 equals the A5-normaliser S3 (R8).
