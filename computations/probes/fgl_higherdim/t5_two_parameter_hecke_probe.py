@@ -84,7 +84,6 @@ def tr(x, Z, T1, T2):
 mul, gen, word = make_alg(t1, t2)
 # A1: relations + cyclicity
 sg = {i: gen(i, 1) for i in (1, 2)}
-quad = lambda x: sp.simplify  # noqa
 ok = True
 for i in (1, 2):
     sq = mul(sg[i], sg[i])
