@@ -98,3 +98,22 @@ imaginary for real h, so a sign comparison with the real c₃ is not even type-c
 
 Conclusion: the exact factor does not support any z_D variant. Also, since W₃ enters traces only
 through gauge conjugation (T2), it does not shift a Markov trace at all. Scope (a); nothing wired.
+
+## Addendum 2: non-trace check (open-path holonomy eigenphase), preregistered
+
+The non-trace quantity the corpus names (qou-pdix, open-path / Stokes reading) is the holonomy of
+the KZ connection along the open path 0 to 1. In the sl2 spin-1/2^3 rep this is Φ itself,
+restricted to the 2-dim multiplicity space. Its class function is the eigenphase θ. Unlike a
+Markov trace of a braid word, θ is not invariant under a change of associator (Φ changes by a
+GRT₁ element, not a conjugation).
+
+Predictions, written before the run:
+* **P5.** With X = log Φ truncated at degree 3, X = a·K + i·b·W₃ with K = [t₁₂,t₂₃], a = −h²/24,
+  b = ζ(3)h³/(2π)³. If tr(K·W₃) = 0 on the multiplicity space (K antisymmetric, W₃ symmetric),
+  then X² is scalar and θ² = a²κ² + 36 b², where ±iκ are the eigenvalues of K. So the cubic
+  associator term does **not** shift θ at order h³ (no cross term); it enters only at order b²,
+  i.e. h⁶, relatively ≈ 18 b²/(a²κ²).
+* **P6.** That relative shift (KZ vs even-rational associator) is the full size of "associator
+  choice" on θ through cubic order. Falsifier: tr(KW₃) ≠ 0.
+* **P7.** This says nothing about which value of θ the ladder needs (α is underived, qou-pdix),
+  so no accuracy claim follows; it only bounds how much the associator choice can move it.
