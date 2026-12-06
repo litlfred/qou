@@ -1,8 +1,8 @@
+import Mathlib.Tactic.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 
 /-!
@@ -156,34 +156,32 @@ end Schur
 
 section YDelta
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Kennelly triangle weights from star weights: pairwise sum. -/
-theorem yDelta_sum (a b c : K) (hS : a + b + c ≠ 0) :
-    (a * b / (a + b + c)) * (b * c / (a + b + c)) + (b * c / (a + b + c)) * (c * a / (a + b + c))
-      + (c * a / (a + b + c)) * (a * b / (a + b + c)) = a * b * c / (a + b + c) := by
-  field_simp
-  ring
+/-- Kennelly triangle weights from star weights: pairwise sum.  The inverse of the total
+`a + b + c` is carried as `s` with `(a + b + c) * s = 1`, so no field is needed. -/
+theorem yDelta_sum (a b c s : K) (hs : (a + b + c) * s = 1) :
+    (a * b * s) * (b * c * s) + (b * c * s) * (c * a * s) + (c * a * s) * (a * b * s)
+      = a * b * c * s := by
+  linear_combination (a * b * c * s) * hs
 
 /-- Tree weight of the star equals `S` times that of the Kennelly triangle. -/
-theorem yDelta_tree (a b c : K) (hS : a + b + c ≠ 0) :
+theorem yDelta_tree (a b c s : K) (hs : (a + b + c) * s = 1) :
     a * b * c = (a + b + c) *
-      ((a * b / (a + b + c)) * (b * c / (a + b + c))
-        + (b * c / (a + b + c)) * (c * a / (a + b + c))
-        + (c * a / (a + b + c)) * (a * b / (a + b + c))) := by
-  rw [yDelta_sum a b c hS]
-  field_simp
+      ((a * b * s) * (b * c * s) + (b * c * s) * (c * a * s) + (c * a * s) * (a * b * s)) := by
+  rw [yDelta_sum a b c s hs]
+  linear_combination (-(a * b * c)) * hs
 
 end YDelta
 
 section Series
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Two edges in series next to a host edge `h`. -/
-theorem series_tree (h c₁ c₂ : K) (hc : c₁ + c₂ ≠ 0) :
-    h * c₁ + h * c₂ + c₁ * c₂ = (c₁ + c₂) * (h + c₁ * c₂ / (c₁ + c₂)) := by
-  field_simp
+/-- Two edges in series next to a host edge `h`; `s` is the inverse of `c₁ + c₂`. -/
+theorem series_tree (h c₁ c₂ s : K) (hc : (c₁ + c₂) * s = 1) :
+    h * c₁ + h * c₂ + c₁ * c₂ = (c₁ + c₂) * (h + c₁ * c₂ * s) := by
+  linear_combination (-(c₁ * c₂)) * hc
 
 end Series
 

@@ -3,6 +3,9 @@ import QOU.Core.BlochDefectJet
 /-!
 # Taylor coefficients of the two-loop Bloch defect jet (ℚ-valued, algebraic)
 
+Placed behind the Transcendental cut because `jetCoeff` inverts `k!` (divided-power ratchet; the
+earlier move to Core stated the inversion over `ℚ`).
+
 Bean `qou-l4t2`. Moved here from `QOU.Transcendental.Core.BlochDefectJet` (owner decision,
 issue #11909, "Move algebra to Core"); names, namespace and statements are unchanged. Every
 declaration is a statement about `ℚ`, Mathlib's `bernoulli` and `Nat.factorial`; none uses `ℝ`,
