@@ -152,6 +152,7 @@ export default chapter({
         "colour-fidelity-bond-premise",
         "bond-uses-one-fundamental-port",
         "bond-share-is-contact-count",
+        "hbar-derivative-reading",
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
         "decay-energy-scale",
