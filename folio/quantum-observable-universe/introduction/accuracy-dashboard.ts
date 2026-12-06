@@ -25,6 +25,7 @@ export default prose({
     "row-tetrahedral-3d-simplicial",
     "row-binding-pauli-ladder-edge-share",
     "row-binding-one-cell-edge-share",
+    "row-binding-edge-share-unknown-mechanism",
     "row-q-beta-pauli-ladder",
     "row-q-beta-pauli-pairing",
     "row-nuclear-rest-mass-3d",

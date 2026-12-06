@@ -90,6 +90,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json", "§3.2c (contact-budget row, conditional)"),
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
+    ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
     ("computations/probes/k4_colour_tower_slots_k2/k4-colour-tower-slots-k2.witness.json", "§3.7c"),
     ("computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json", "§3.5b, §4"),
@@ -866,6 +867,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(oc['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(oc['weighted_abs_pct']), 2)}%` weighted "
         f"(light $A \\le 20$ `{_fmt_fixed(_m(oc_l['mean_abs_pct']), 1)}%` from `{_fmt_fixed(_m(oc_pl['mean_abs_pct']), 1)}%`; with the Pauli ladder added the same share gives `{_fmt_fixed(_m(oc_w['L1E|all']['mean_abs_pct']), 2)}%`) | "
         f"`{_fmt_ppq(_m(oc['mean_abs_pct']) / HUNDRED)}` | {_st('binding_one_cell_edge_share')} |"
+    )
+
+    um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]
+    um, um_l1, um_lt = um_w["U_sqrt2"]["all"], um_w["L1"]["all"], um_w["U_sqrt2"]["light A<=20"]
+    binding_3d_band_rows.append(
+        f"| Unknown-mechanism bulk share: bond share the Markov parameter on edges in at most one tetrahedron and the Markov parameter to the power $\\sqrt{{2}}$ on the others (equal to $1/2$ to `0.032%`), no ladder (all $A \\ge 2$; same set and conventions as the one-cell row, which gives `{_fmt_fixed(_m(um_l1['mean_abs_pct']), 2)}%`) | `{int(um['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(um['mean_abs_pct']), 2)}%` mean, `{_fmt_fixed(_m(um['weighted_abs_pct']), 2)}%` weighted "
+        f"(light $A \\le 20$ `{_fmt_fixed(_m(um_lt['mean_abs_pct']), 1)}%`; the change from the one-cell row is arithmetic, not evidence) | "
+        f"`{_fmt_ppq(_m(um['mean_abs_pct']) / HUNDRED)}` | {_st('binding_edge_share_unknown_mechanism')} |"
     )
 
     binding_3d_bench_rows: list[str] = []
