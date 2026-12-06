@@ -1,5 +1,6 @@
+from qou_substrate.precision import set_compute_dps
 import mpmath as mp, random, json
-mp.mp.dps=60
+set_compute_dps()
 q=mp.mpf('1.109978582751380808')
 n=lambda k:(q**k-q**-k)/(q-1/q)
 two,three=n(2),n(3)

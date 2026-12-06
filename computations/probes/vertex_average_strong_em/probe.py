@@ -12,8 +12,9 @@ res['M1_fused_differs']=not ok(f(1)**2-f(2))
 res['M1_w0_cancels']=ok(f(1)*f(-1)-f(1)*f(-1)) and ok(f(0)**3-1)
 p=q**2/(q**2+1)
 res['Q1_gibbs']=ok(p-(1+(q-1/q)/(q+1/q))/2) and ok((1/(1+q**-2))-p)
+from qou_substrate.precision import set_compute_dps
 import mpmath as mp
-mp.mp.dps=60
+set_compute_dps()
 qv=mp.mpf('1.109978582751380808')
 def fnum(w): return ((qv**w+qv**-w)/2)/qv**w
 fw={w:fnum(w) for w in (1,2,3,-1,-2,-3)}

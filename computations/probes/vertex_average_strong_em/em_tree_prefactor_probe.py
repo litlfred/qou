@@ -1,6 +1,7 @@
 # Preregistered in PREREGISTRATION_EM2.md: is the EM tree prefactor q the handed weight W_R (avg/f_1)? mpmath only.
+from qou_substrate.precision import set_compute_dps
 import mpmath as mp
-mp.mp.dps=60
+set_compute_dps()
 q=mp.mpf('1.109978582751380808')
 n=lambda k:(q**k-q**-k)/(q-1/q)
 T=q*n(9)*n(10)
