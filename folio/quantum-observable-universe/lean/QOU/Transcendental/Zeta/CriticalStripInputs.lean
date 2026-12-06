@@ -19,6 +19,7 @@ strip needs more. What is proved, and what is still a hypothesis:
 * **Admitted as a hypothesis**, never an axiom, each a true statement:
   `EtaIdentification` (the eta limit is `(1 − 2^{1−s}) ζ(s)`; Hasse/Dirichlet, H4),
   `StripGrowthBound` (convexity bound; Phragmén–Lindelöf), `GammaVerticalDecay` (Stirling in a strip).
+* `StripThetaContinuation`: the θ-tail continuation to the strip (identity theorem step).
 * `EtaStripContinuation` (structure) is the eta-cut-with-identified-point statement; it follows from
   the proved eta cut plus `EtaIdentification`.
 
@@ -49,6 +50,21 @@ structure EtaStripContinuation : Prop where
     ConvergesTo
       (fun n : ℕ => ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * ((k : ℝ) + 1) ^ (-s))
       ((1 - 2 ^ (1 - s)) * (riemannZeta (s : ℂ)).re)
+
+/-- **The one remaining analytic-continuation step of the theta proof, admitted.** On the strip
+`0 < s < 1` the truncated integrals `∫_1^{N+1} (t^{s/2−1} + t^{(1−s)/2−1}) ψ(t) dt` form a located
+cut whose point is `π^{−s/2} Γ(s/2) Re ζ(s) + 1/s + 1/(1−s)`. For `s > 1` this follows from
+`MellinThetaZetaCut`, `ThetaPsiInversion` and two elementary integrals; its continuation to the
+strip is the identity theorem (H3 of `ContinuationBoundary`) and is true by Mathlib's
+`completedRiemannZeta_eq`. Not a cut statement until it is derived from the `s > 1` case. -/
+structure StripThetaContinuation : Prop where
+  cont : ∀ {s : ℝ}, 0 < s → s < 1 →
+    ConvergesTo
+      (fun N : ℕ => ∫ t in Set.Ioc (1 : ℝ) ((N : ℝ) + 1),
+        (t ^ (s / 2 - 1) + t ^ ((1 - s) / 2 - 1)) *
+          ∑' n : ℕ, Real.exp (-(Real.pi * (((n : ℝ) + 1) ^ 2) * t)))
+      ((1 / Real.pi) ^ (s / 2) * Real.Gamma (s / 2) * (riemannZeta (s : ℂ)).re
+        + 1 / s + 1 / (1 - s))
 
 /-- Convexity-type growth of `ζ` on the closed strip, away from the pole. -/
 structure StripGrowthBound : Prop where

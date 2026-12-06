@@ -11,6 +11,8 @@ Hypotheses are Prop structures, never axioms. No baseline changes.
 | Convexity growth bound for `ζ`, `0≤Re s≤1`, `|Im s|≥1` | `StripGrowthBound` | Phragmen-Lindelof; `ZetaGrowth` | Hasse thread |
 | Vertical decay of `Γ` | `GammaVerticalDecay` | Stirling in a strip | Hasse thread |
 
+| θ-tail Mellin continuation to the strip (cut form), with the Riemann symmetric integral | `StripThetaContinuation` | s>1 case proved (MellinThetaZetaCut, ThetaPsiInversion); strip by identity theorem (H3) or Mathlib `completedRiemannZeta_eq` | adelic thread (change of variables on (0,1) + elementary integrals), H3 with Hasse thread |
+
 ## Proved (no longer crossings)
 
 | Statement | Lean name | File |
@@ -19,6 +21,7 @@ Hypotheses are Prop structures, never axioms. No baseline changes.
 | Gauss multiplication, every `n`, as a cut | `gauss_multiplication_convergesTo` | GaussMultiplicationCut |
 | Gaussian Poisson (theta functional equation) as located cuts | `theta_functional_equation_cut` | ThetaPoissonCut (Mathlib `Real.tsum_exp_neg_mul_int_sq`) |
 | Mellin transform of the Gaussian kernel (termwise θ→ξ step) as a cut | `mellin_gaussian_convergesTo` | MellinGaussianCut |
+| Inversion law of the theta tail ψ(1/t)=√t ψ(t)+(√t−1)/2 | `psi_inversion` | ThetaPsiInversion |
 | Eta partial sums are a located cut, `s>0` | `eta_partial_sums_cut` | EtaStripCut |
 | Stirling-Wallis constant cut | `stirling_constant_convergesTo` | StirlingWallisCut |
 | Gamma reflection cut, `0<s<1` | `gamma_reflection_convergesTo` | GammaReflectionCut |
