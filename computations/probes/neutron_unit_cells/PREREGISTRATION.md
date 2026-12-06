@@ -21,3 +21,6 @@ Cells that change more than one factor are reported but cannot count as a deriva
 
 ## Second target (Markov tower cell)
 Every cell is scored in absolute Q = |eps(V^3)| * E0(T,U) * s against Q_target = 0.78233341 MeV, with s the per-state factor. The Markov cell of the -486 ppm label is the s = 1 variant, so it is covered by the same 80 cells and the same rule.
+
+## Addendum (backup arm, owner standing rule 2026-12-06: try the other options too)
+Split bookkeeping: Q = Q_cell + Delta_EM, with Delta_EM = m_e * eps_flavour(V^3) / (3(q^2-1)) (derived closed form, QOU.Nuclear.EMInsertionNeutronMass; sign negative), added to each of the 80 cells. Same 1 % rule and null estimate (80 cells). Reported side by side, never wired into the scored row.

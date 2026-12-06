@@ -55,5 +55,13 @@ out = {"Q_target": mp.nstr(Qt, 12), "Q_scored": mp.nstr(Qs, 12), "n_cells": len(
        "best": [{k: (mp.nstr(v, 8) if isinstance(v, mp.mpf) else v) for k, v in c.items()} for c in cells[:8]],
        "markov_cell_best": [{k: (mp.nstr(v, 8) if isinstance(v, mp.mpf) else v) for k, v in c.items()}
                             for c in cells if c["S"] == "Markov 1"][:3]}
+dEM = me * dm.eps_flavour_v3(q) / (3 * (q ** 2 - 1))
+assert abs(dEM + mpf("0.0565059")) < mpf("1e-6"), dEM
+cellsEM = [dict(c, Q=c["Q"] + dEM, dev=abs((c["Q"] + dEM) / Qt - 1)) for c in cells]
+hitsEM = [c for c in cellsEM if c["dev"] < mpf("0.01")]
+cellsEM.sort(key=lambda c: c["dev"])
+out["backup_split_EM"] = {"Delta_EM_MeV": mp.nstr(dEM, 8), "hits_within_1pct": len(hitsEM),
+    "null_hits_expected": out["null_hits_expected"],
+    "best": [{k: (mp.nstr(v, 8) if isinstance(v, mp.mpf) else v) for k, v in c.items()} for c in cellsEM[:5]]}
 (HERE / "result.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

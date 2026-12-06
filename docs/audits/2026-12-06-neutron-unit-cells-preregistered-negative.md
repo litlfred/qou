@@ -19,3 +19,9 @@ Scope (a) negative: no combination of the corpus-named tower, unit and per-state
 
 ## Not done
 The tower series itself (qou-y3bm) is open and was not rederived here; the candidates only vary its closed form. Deriving the unit from first principles would need a new object, which is not attempted without a preregistered candidate.
+
+## Backup arm: split strong/EM bookkeeping (owner standing rule 2026-12-06), side by side
+Preregistered in the addendum before the run: Q = Q_cell + Delta_EM with the derived closed form Delta_EM = m_e eps_flavour(V^3)/(3(q^2-1)) = -0.056506 MeV, added to each of the 80 cells, same 1 % rule.
+* **2 cells within 1 %** against a null of 1.0. Rule: notable only if hits exceed 2x the null, so **not notable** (flag only).
+* Best, single change: unit m_e/(h_A z) (the 2-braid Hopf alternative of the 2026-12-04 card, which the owner did not adopt) with the ruled tower and per-state factor, plus Delta_EM: Q = 0.784159 MeV, +0.233 % on Q. Second: same unit, no tower, Q = 0.775906 (-0.82 %), two changes.
+* Reading: this is a selection among 80 cells after a first null; it is a flag, not a derivation. It is conditional on EMInsertionAddsToQ, on a unit the owner has not adopted, and nothing is wired. Worth a derivation attempt only if the 2-braid Hopf unit gets an independent reason (the card's own reason was that the electron does not interact, which is the owner's open objection).
