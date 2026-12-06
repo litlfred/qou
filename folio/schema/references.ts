@@ -375,6 +375,9 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Ciccoli–Koelink–Koornwinder 1999 — big q-Bessel / q-Laguerre spectral duality ──
   { id: "ciccolikoelinkkoornwinder1999" },
+  { id: "arhancet2026" },
+  { id: "ahmedovduru1998" },
+  { id: "koelinkgraf1994" },
 
   // ── Koornwinder 1990 — orthogonal polynomials & quantum groups ──
   { id: "koornwinder1990" },
