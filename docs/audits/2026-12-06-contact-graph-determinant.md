@@ -66,3 +66,21 @@ Preregistered in `PREREGISTRATION_TAIT.md` before the run; probe `tait_probe.py`
 | 4 | 14 | 8 | 6 | 0.490060478415751 | 0.490060478415751 | 4.4e-28 |
 
 P1 held: the Tait-graph Potts sum equals the TL braid trace of the word. So this candidate is D1 rewritten (23.85 % mean error, letter-order dependent), not a new test. T(w) has 2(k-i)-1 edges per letter (5 and 14 edges against 3 and 6 contact edges), so it is not the contact graph, and it changes with letter order. A >= 5 not run (2^crossings), the equivalence there is the standard Potts/bracket theorem, not a result here. Scope (a): the identification "contact graph = Tait graph of its closure" is unavailable as a derivation, and the Tait route returns the order-dependent braid trace. Exponent stays assumed.
+
+## Addendum: chordal (2-tree) versus non-chordal complexes at fixed strand count (D6)
+Preregistered in `PREREGISTRATION_CHORDAL.md`; probe `chordal_probe.py`, witness `chordal.witness.json`. Hypothesis from the literature thread (`yd-rmatrix-lit/graph-sum-alternatives.md`, an inference, not read from a source): on a 2-tree n_t/n_e is the exact fresh-strand count. The per-face z_D of PR 12264 is not reused as an input: here the number of strands is fixed at A by the complex, and the quantity is the exact TL edge-word trace (mpf), x = ln|tau| / (n_e ln z_D), over 120 seeded random (vertex labelling, letter order) draws per complex.
+
+| complex | A | kind | n_e | n_t | n_t/n_e | mean x | 10-90 band | n_t/n_e inside |
+|---|---|---|---|---|---|---|---|---|
+| triangle | 3 | 2-tree | 3 | 1 | 0.333 | 0.326 | 0.251..0.427 | yes |
+| K4 minus edge | 4 | 2-tree | 5 | 2 | 0.400 | 0.300 | 0.102..0.542 | yes |
+| C4 | 4 | non-chordal | 4 | 0 | 0 | 0.555 | 0.438..0.681 | no |
+| K4 | 4 | chordal, not 2-tree | 6 | 4 | 0.667 | 0.179 | -0.123..0.278 | no |
+| fan | 5 | 2-tree | 7 | 3 | 0.429 | 0.321 | 0.113..0.423 | no (just above band) |
+| strip | 5 | 2-tree | 7 | 3 | 0.429 | 0.322 | 0.113..0.423 | no |
+| book | 5 | 2-tree | 7 | 3 | 0.429 | 0.309 | 0.106..0.423 | no |
+| wheel W4 | 5 | non-chordal | 8 | 4 | 0.500 | 0.231 | 0.105..0.380 | no |
+| C5 | 5 | non-chordal | 5 | 0 | 0 | 0.681 | 0.551..0.815 | no |
+
+P1 (n_t/n_e inside the band for every 2-tree) **failed**: the three A = 5 2-trees miss the upper edge (0.4286 against 0.4231). P2 (outside for W4) held, but C4, C5 and K4 are outside too, so it does not separate chordal from non-chordal. P3 (band narrower for 2-trees than for the non-chordal complex at the same A) **failed** at both A: 0.44 against 0.24 at A = 4, 0.31 against 0.26 and 0.27 at A = 5.
+Reading: chordality does not remove the letter-order and labelling dependence of the edge-word trace, and the 2-tree means (0.30 to 0.33) sit below n_t/n_e at A >= 4, so the 2-tree count is not the exponent in this word. Scope (a): excludes the edge-word trace as a realisation of the chordal count at A <= 5; it does not test a word that uses the triangles, A > 5, or FCC. The exponent stays assumed.
