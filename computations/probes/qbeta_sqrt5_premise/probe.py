@@ -52,8 +52,9 @@ sigma_M_rel = mp.sqrt(sigM_rel**2)                  # target uncertainty only; p
 out['T1'].update(sigma_M_rel_target=fl(sigM_rel), target_version_spread_rel=fl(spread_target),
                  pin_spread_rel_M=fl(abs(Mmu - Mc) / Mc), q_muon_minus_q0=str(q_muon - q0))
 gap = abs(Mc - S5) / S5
-out['T1']['gap_over_sigma'] = fl(gap / (sigM_rel + spread_target + abs(Mmu - Mc) / Mc))
-out['T1']['PASS'] = bool(out['T1']['gap_over_sigma'] > 5)
+gos = gap / (sigM_rel + spread_target + abs(Mmu - Mc) / Mc)
+out['T1']['gap_over_sigma'] = fl(gos)
+out['T1']['PASS'] = bool(gos > 5)
 
 # T2 grid
 grid = {}
@@ -64,7 +65,7 @@ for ek in ('canonical', 'class_unit', 'order_zero', 'tower_summed', 'electron_lo
         except Exception as ex:
             grid[f'{ek}|{pk}'] = dict(error=repr(ex))
 out['T2'] = grid
-near = [k for k, v in grid.items() if 'rel_to_sqrt5' in v and abs(v['rel_to_sqrt5']) < 1e-3]
+near = [k for k, v in grid.items() if 'rel_to_sqrt5' in v and abs(mp.mpf(v['rel_to_sqrt5'])) < mp.mpf(10) ** -3]
 out['T2_cells_within_1e-3'] = near
 out['T2_PASS'] = bool(len(near) == 1)
 
