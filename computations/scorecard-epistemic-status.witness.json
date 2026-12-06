@@ -1,24 +1,24 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T14:28:11.691796+00:00",
-  "commitSha": "8fb0d2a3135c5f11e6dc08cede39063b27b061a2",
+  "computedAt": "2026-12-06T14:28:33.756319+00:00",
+  "commitSha": "bf4cd9e365af0e51a21a6676436dee8d1aef0917",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
-      "computed": "1",
+      "computed": "0",
       "expected": "0",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "source": "each basis file exists and contains its excerpt"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "1c56ec15a2b5",
-  "scriptCommitSha": "8fb0d2a3135c5f11e6dc08cede39063b27b061a2",
+  "scriptHash": "98b1ea2881ef",
+  "scriptCommitSha": "bf4cd9e365af0e51a21a6676436dee8d1aef0917",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -349,7 +349,7 @@
         "status": "Conditional",
         "derivation_status": "conditional",
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
         "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
         "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "conjectures": [
