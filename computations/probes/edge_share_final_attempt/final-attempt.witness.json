@@ -1,0 +1,18 @@
+{
+ "C1_exact_identities": {
+  "zD/tau_e": "q**2",
+  "zD*[2]-q^2": "0",
+  "zD/(tau_e*q^3)": "1/q",
+  "zD/(tau_e*q)": "q"
+ },
+ "q0": "1.1099785827513808",
+ "zD": "0.6126880371464652436505588253357421203012",
+ "x_for_half": "1.414876611069510871533255506258233240415",
+ "x_over_sqrt2_minus_1": "0.0004688462294925287420583930776242360576927",
+ "C2_candidates_within_gap": [
+  "sqrt2"
+ ],
+ "C2_n_candidates": 321,
+ "C2_window_rel": "0.0004688462294925287420583930776242360576927",
+ "verdict": "C1 restates Markov stabilisation (z_D = z_D[2]/[2]); odd crossing count gives odd q power, q^2 not supplied. C2 near-match is numerology (x(q) = ln2/ln(1/z_D) is a definition; sqrt2 off 4.7e-4, q-dependent so cannot be exact). Nothing derived."
+}
