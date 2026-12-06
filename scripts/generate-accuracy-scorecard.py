@@ -117,6 +117,68 @@ def _split_md_row(row: str) -> list[str]:
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
 
 
+_PM_RE = re.compile(r"`?\s*([+-]?\d[\d.]*(?:[eE][+-]?\d+)?)\s*(?:±|\\pm)\s*([\d.]+(?:[eE][+-]?\d+)?)")
+
+
+def _target_cell(exp_cell: str) -> str:
+    """Observational target error sigma_exp/|O_exp| from an 'x ± s unit' cell."""
+    m = _PM_RE.search(exp_cell)
+    if not m:
+        return "n/a (no recorded uncertainty)"
+    x, sg = _m(m.group(1)), _m(m.group(2))
+    if x == 0:
+        return "n/a"
+    r = abs(sg / x)
+    if r < mpf("1e-6"):
+        return f"`{_fmt_fixed(r * TEN_9, 2)} ppb`"
+    if r < mpf("1e-3"):
+        return f"`{_fmt_fixed(r * TEN_6, 1)} ppm`"
+    return f"`{_fmt_fixed(r * HUNDRED, 2)}%`"
+
+
+def _add_target_columns(text: str) -> str:
+    """In every 'Table 3.x' table with an Experimental column, add the observational
+    target error column (sigma_exp / O_exp) computed from that column's own cells."""
+    lines = text.split("\n")
+    out: list[str] = []
+    in_t3 = False
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("#### "):
+            in_t3 = ln.startswith("#### Table 3.")
+        if (in_t3 and ln.startswith("|") and i + 1 < len(lines)
+                and re.match(r"^\|[-:| ]+\|$", lines[i + 1])):
+            hdr = _split_md_row(ln)
+            idx = next((k for k, h in enumerate(hdr) if "Experimental" in h), None)
+            j = i
+            block = []
+            while j < len(lines) and lines[j].startswith("|"):
+                block.append(lines[j]); j += 1
+            if idx is None:
+                out.extend(block)
+            else:
+                esc = lambda c: c.replace("|", "\\|")
+                for n, row in enumerate(block):
+                    cells = _split_md_row(row)
+                    if n == 0:
+                        new = "Target error $\\sigma_{\\mathrm{exp}}/O_{\\mathrm{exp}}$"
+                    elif n == 1:
+                        new = "---:"
+                    else:
+                        new = _target_cell(cells[idx]) if idx < len(cells) else "n/a"
+                    cells.insert(idx + 1, new)
+                    if n == 1:
+                        out.append("|" + "|".join(cells) + "|")
+                    else:
+                        out.append("| " + " | ".join(esc(c) for c in cells) + " |")
+            i = j
+            continue
+        out.append(ln)
+        i += 1
+    return "\n".join(out)
+
+
 def _m(val: Any) -> mpf:
     """Convert a JSON string or integer/decimal token to 80-dps mpf via str."""
     return mpf(str(val))
@@ -2550,6 +2612,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     rendered = tmpl
     for key, val in replacements.items():
         rendered = rendered.replace("{{" + key + "}}", val)
+
+    rendered = _add_target_columns(rendered)
 
     unreplaced = re.findall(r"\{\{[A-Z0-9_]+\}\}", rendered)
     if unreplaced:
