@@ -8,7 +8,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-04T15:20:00Z
-updated_at: 2026-12-06T19:30:00Z
+updated_at: 2026-12-06T19:35:00Z
 parent: qou-s028
 ---
 
@@ -478,8 +478,9 @@ User request, 2026-12-06 18:35Z, verbatim: "Tell your agents to start preparing 
 
 ### 8A2. Added 2026-12-06 19:30Z: merged or opened since 18:35Z, and new threads
 
-- **Merged or pushed (as far as this thread verified):** PR 12550 (doublet rank: polynomial constancy lemma, sorry-free over an integral domain; strangler diff unconfirmed); PR 12553 (Doppler: `DopplerBranching.lean` restated over CommRing with units, 9 ratchets clean, ready for the merge steward); PR 12561 (FGL thread, T+F and Recip attempt, open); PR 12556 (shifted nucleon mass, waits on the owner's OK); PR 12563 (beta decay in log coordinates, negative: the error is about 77% missing symmetry energy); PR 12569 (adelic functional equation on the Gamma cut). PRs 12546 and 12560 were named by the coordinator; this thread has not verified their topic.
+- **Merged or pushed (as far as this thread verified):** PR 12550 (doublet rank: polynomial constancy lemma, sorry-free over an integral domain; strangler diff unconfirmed); PR 12553 (Doppler: `DopplerBranching.lean` restated over CommRing with units, 9 ratchets clean, ready for the merge steward); PR 12561 (FGL thread, T+F and Recip attempt, open); PR 12556 (shifted nucleon mass, merged); PR 12563 (beta decay in log coordinates, negative: the error is about 77% missing symmetry energy); PR 12569 (adelic functional equation on the Gamma cut). PRs 12546 and 12560 were named by the coordinator; this thread has not verified their topic.
 - **New threads:** [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) (scope (a) diagnostic; no braid relation produces (N-Z)^2/A; G2 open; bean for a symmetry-energy work item requested); [Normalise adelic functional equation on Gamma cut](#cmsg_011bkBLBMGfXd4kzKFRJBWKu65s3mSs82atPmCRxNmr85W); [Compute beta-decay differences in log coordinates](#cmsg_011bkBLBMGfXd4kzKFRJBWKuHJTGeg4yHRf211iiLJNdGK) (done, negative). The Doppler thread was reopened to test "folding is a dilation".
+- **Update 19:35Z:** PR 12572 (Doppler thread: result of the folding-is-a-dilation test; see its section file); PR 12529 now retired under option A of the numeric-vs-Lean card (the held-draft status is closed); PR 12556 (shifted nucleon mass) is MERGED, not held; PR 12569 (adelic functional equation) in; term-origin level-growth results and bean qou-8d6i filed under epic qou-2tzh and milestone qou-10v9; a memory-migration section was added by its owner. The site and PDF publish is running (about an hour).
 - **Rulings this evening:** no N46 row; rank-naturality stays an assumption (issue 12554); Hasse bound derivation started (bean qou-rhs1).
 
 ### 8B. What each sibling is doing, in general (thread links; update the state yourself)
@@ -644,7 +645,7 @@ Live at 18:35Z: working = neutron mass; Doppler; formal group laws; doublet rank
 
 | lead | where it stands | owner |
 |---|---|---|
-| Missing isospin symmetry term in binding (bean qou-8d6i: full status, tests and leads) | owned by the term-origin thread; supersedes the loose symmetry-energy row above for tracking | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
+| Missing isospin symmetry term in binding (bean qou-8d6i, epic qou-2tzh, milestone qou-10v9; includes the 11 to 18 spacing question and level-growth results: full status, tests and leads) | owned by the term-origin thread; supersedes the loose symmetry-energy row above for tracking | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
 | Symmetry-energy origin (G2): no braid relation gives (N-Z)^2/A; flavour is rank 1 (zero second difference); T_z^2 needs em rank 2 (G3) and the block-dependent T(T+1) coefficient at level 3A, evaluated block by block (G2, not done); a_kin = eps_F/3 is a Conditional Reading | scope (a) diagnostic, nothing wired | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp); also [asymmetry shortfall](#cmsg_011bkBLBMGfXd4kzKFRJBWKuU9byFKACEoKrVt5tMLaqxt) |
 | q-Casimir growth control and electrical-network bound | new lead; owning thread id not yet verified (check the binding-term-origins thread) | [Trace origin of each binding term](#cmsg_011bkBLBMGfXd4kzKFRJBWKuAg2ZdJs8DMjZzfB5ndwCSp) |
 | Hasse bound derivation (bean qou-rhs1) | open; section file pulled in 8E | [Rewrite Hasse and p-adic strangler modules](#cmsg_011bkBLBMGfXd4kzKFRJBWKu8izjrEWR3RaDeGpZNLNguq) |
@@ -723,9 +724,10 @@ Threads that still need a section file or a nudge: the doublet-rank thread, the 
 ### 8K. Coordinator section (added 2026-12-06 19:30Z; the coordinator's own memory topic is `handover-2026-12-06`)
 
 - **Standing rules:** the user is disabled, so tap-only cards with options written out; commands relative to ~/space_cats. Merge only on the user's tap, rebase-merge, except under delegation. Nothing is wired as Derived; compute gains are Conditional rows with a compiled Lean class. No empirical inputs in formal proofs. Literature first. fsh-guts is the Recycle Bin: never delete. Every post that needs the user names the thread link, PR, bean and action. Cards carry the full author-editor shape; multi-select where options are not exclusive; siblings also try the other options as backups. Every sibling with a new result opens a PR. Swarm updates every 10 minutes.
+- **Publish:** the site and PDF publish is running (about an hour from 19:35Z).
 - **Merge delegation:** renewed by the user 2026-12-06 12:04Z, window to about 00:04Z 2026-12-07. The merge thread ([Merge green PRs and repin](#cmsg_011bkBLBMGfXd4kzKFRJBWKuQkkT6nSKarbH8ZGCjoc5Q2)) is the merge manager for qou and the platform repos; green only; confirms functional completeness with the owner thread.
-- **Held:** PR 12529 (draft, waits on the `ord_u_zero_trM` card: retire the Lean def or restate it); PR 10883; PR 11751; the 12-05 list of user-tap items (axiom, core-definition, master-parameter: 11696, 11727, 11740, 11733, 11730, 11700), whose current state this thread has not rechecked; PR 11748 needs the user to close it on GitHub (keep the branch). Never close qou-99qc, qou-g0jn, qou-r75d.
-- **Open cards:** the `ord_u_zero_trM` card in [Close open numeric-vs-Lean disagreements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKuwgCS9vGbDtZpEpjsnbJx); the Carlson (34 debt) card; the card on shifted nucleon mass (PR 12556); the rebuilt beta accuracy table in [Rebuild beta accuracy table on new binding](#cmsg_011bkBLBMGfXd4kzKFRJBWKu62N3wAUmunUzXqrorxKUhh). The coordinator's chat is the record; confirm there.
+- **Held:** (PR 12529 is no longer held: option A, retirement, was chosen; PR 12556 is merged); PR 10883; PR 11751; the 12-05 list of user-tap items (axiom, core-definition, master-parameter: 11696, 11727, 11740, 11733, 11730, 11700), whose current state this thread has not rechecked; PR 11748 needs the user to close it on GitHub (keep the branch). Never close qou-99qc, qou-g0jn, qou-r75d.
+- **Open cards:** the `ord_u_zero_trM` card (answered, option A) in [Close open numeric-vs-Lean disagreements](#cmsg_011bkBLBMGfXd4kzKFRJBWKuKuwgCS9vGbDtZpEpjsnbJx); the Carlson (34 debt) card; the rebuilt beta accuracy table in [Rebuild beta accuracy table on new binding](#cmsg_011bkBLBMGfXd4kzKFRJBWKu62N3wAUmunUzXqrorxKUhh). The coordinator's chat is the record; confirm there.
 - **Missing literature:** Fetter-Walecka; Kostant; Lusztig; Andersen-Polo-Wen; Wigner; Bethe-Bacher; Nolen-Schiffer; Ravenel Green Book; Honda 1970; Bloom-Heyer 1995; Lidl-Mullen-Turnwald; Woronowicz 1987; Klimyk-Schmuedgen; Neshveyev-Tuset; Carlson 1914/1916; Boas ch. 9; Titchmarsh 5.81; Hasse 1930; paper 0704.1503v2 (never arrived). arxiv.org network access is still blocked. Uploaded 19:18Z via PR 12541: Lattimer-Prakash, Danielewicz-Lee, Bulgac-Shaginyan, Myers-Swiatecki (two), Meinrenken, Shi notes.
 - **Staleness controls:** bean updates in the same PR; section files re-pulled every 15 minutes by the handoff thread; sweep of merged PRs against open beans. An automated PR check is offered and not yet confirmed.
 
@@ -957,6 +959,9 @@ Level-growth / spectrum-dual question still queued. Handover bean "8G": not iden
 
 #### Milestone 9: level-growth and spectrum-dual test (user 19:03Z)
 Probe handoff/probes/level_growth_dual_test.py; details in bean qou-8d6i section 3a. Result: c2*A linear in fold level L (about 13.5 L, free scale) is the best shape (dist 0.66, better than 89 % of 2000 power-law decoys, decoy 5th pct 0.59), not significant; L^2, saturating, surface-per-level, dual A/L^2 and 1/L all weaker, the decreasing dual worst. No dual-spectrum contribution seen. Not done: per-chain fit, q-dimension level degeneracy, bar-involution Hilbert-series dual, F1 variant. Scope a, nothing wired.
+
+#### Milestone 10: what a fold level is, and the level recursion
+Bean qou-8d6i sections 3b, 3c. Level = completed taxicab layer (closures 4,16,40,80,140 = 4*C(n+2,3)); NOT tracked in production (radial ordering; layer key d2_4 is a discarded local in build_fcc_shell_ordering). Level recursion (smoothed Pauli ladder over layers, probe level_recursion_test.py): A^(1/3) rise emerges from eps_n = n with A-independent hbar-omega (dist 0.70, better than 86 % of decoys, not significant, needs 11-18 MeV); radius law hbar-omega ~ A^(-1/3) kills the growth. Lean class outlined, not wired.
 
 <!-- file:section-doublet-rank.md -->
 #### Section: weak doublet rank (thread "Prove weak doublet rank")
