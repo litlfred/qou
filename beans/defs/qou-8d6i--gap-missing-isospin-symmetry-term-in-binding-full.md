@@ -148,3 +148,6 @@ Verdict (scope a): the quantum pressure on each fold is real but it is the conta
 
 ## 3g. Lean and exposition (PR 12567, f08d16d42)
 FoldLevelLadder.lean proves the structural pieces sorry-free over generic rings: closure counts, second-difference identities, flavour log-linearity, q-Casimir bar/linkage, closure*spacing law. Fermi-gas / uniform-spacing readings are named classes without instance. Exposition: prop:fold-level-ladder-scaling, rem:fold-level-ladder-how-it-fits. Nothing here closes the missing symmetry term; it pins down what is proved vs assumed.
+
+## 3h. Spacing vs radius law (handed to the sibling thread)
+See section file Milestone 15 and computations/probes/spacing_vs_radius_law/. Radius row sits mid-null; fixed omega at matched scale is worse; freeing the scale makes shape irrelevant (47.5 vs 48.0 % median Q) and the 0.5-0.7x scale carries the gain. omega=E0[3]_q is better (53 %) but a selection hazard. Nothing wired.
