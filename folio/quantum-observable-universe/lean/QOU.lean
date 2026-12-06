@@ -308,6 +308,7 @@ import QOU.Core.GammaMonomialCuts
 import QOU.Core.GammaMonomialAlgebra
 import QOU.Core.BraidSpectralConjectures
 import QOU.Core.PolylogTermAlgebra
+import QOU.Core.PolylogCoefficientIdentities
 import QOU.Transcendental.Core.PolylogBernoulliCoeff
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Core.CutArithmeticSigned
