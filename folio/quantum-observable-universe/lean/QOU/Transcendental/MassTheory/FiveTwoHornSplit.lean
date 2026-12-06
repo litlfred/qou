@@ -88,26 +88,25 @@ theorem norm_hornUnit (N : ℕ) : ‖hornUnit N‖ = 1 := Complex.norm_exp_ofRea
 theorem zetaN_eq (N : ℕ) : zetaN N = hornUnit N ^ 4 := by
   rw [hornUnit_pow, zetaN]; congr 1; push_cast; ring
 
-theorem one_sub_exp_two_mul_I (φ : ℝ) :
-    1 - Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I)
-      = -Complex.I * ((2 * Real.sin φ : ℝ) : ℂ) * Complex.exp ((φ : ℂ) * Complex.I) := by
-  set E := Complex.exp ((φ : ℂ) * Complex.I) with hE
-  set a := Complex.exp (-(φ : ℂ) * Complex.I) with ha
-  have e1 : Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I) = E ^ 2 := by
-    rw [hE, ← Complex.exp_nat_mul]; push_cast; ring_nf
-  have e2 : a * E = 1 := by
-    rw [ha, hE, ← Complex.exp_add]; ring_nf; exact Complex.exp_zero
-  have hs : ((2 * Real.sin φ : ℝ) : ℂ) = 2 * ((a - E) * Complex.I / 2) := by
-    push_cast; rw [Complex.sin]
-  rw [e1, hs]
-  linear_combination (-1 : ℂ) * e2 + (a * E - E ^ 2) * Complex.I_sq
-
 /-- The per-factor identity of `Core/FiveTwoHornGeneric` for `w = e^{iπ/(2N)}` and
 `s j = 2 sin(jπ/N)`: `1 − (w⁴)^j = −i · 2 sin(jπ/N) · w^{2j}`. This is the module's one
 analytic input to the Ohtsuki phase algebra. -/
 theorem hornFactor (N j : ℕ) :
     1 - (hornUnit N ^ 4) ^ j
       = -Complex.I * ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ) * hornUnit N ^ (2 * j) := by
+  have one_sub_exp_two_mul_I : ∀ φ : ℝ, 1 - Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I)
+      = -Complex.I * ((2 * Real.sin φ : ℝ) : ℂ) * Complex.exp ((φ : ℂ) * Complex.I) := by
+    intro φ
+    set E := Complex.exp ((φ : ℂ) * Complex.I) with hE
+    set a := Complex.exp (-(φ : ℂ) * Complex.I) with ha
+    have e1 : Complex.exp (((2 * φ : ℝ) : ℂ) * Complex.I) = E ^ 2 := by
+      rw [hE, ← Complex.exp_nat_mul]; push_cast; ring_nf
+    have e2 : a * E = 1 := by
+      rw [ha, hE, ← Complex.exp_add]; ring_nf; exact Complex.exp_zero
+    have hs : ((2 * Real.sin φ : ℝ) : ℂ) = 2 * ((a - E) * Complex.I / 2) := by
+      push_cast; rw [Complex.sin]
+    rw [e1, hs]
+    linear_combination (-1 : ℂ) * e2 + (a * E - E ^ 2) * Complex.I_sq
   have hz : (hornUnit N ^ 4) ^ j
       = Complex.exp (((2 * ((j : ℝ) * π / N) : ℝ) : ℂ) * Complex.I) := by
     rw [← pow_mul, hornUnit_pow]; congr 1; push_cast; ring
@@ -166,23 +165,36 @@ theorem ohtsukiTerm_eq {N i j : ℕ} (hi : i < N) (hj : j < N) :
     ohtsukiTerm N i j = ohtsukiPhase N i j * (ohtsukiAmp N i j : ℂ) := by
   have hSi : (sinProd N i : ℂ) ≠ 0 := by exact_mod_cast (sinProd_pos hi).ne'
   have hSj : (sinProd N j : ℂ) ≠ 0 := by exact_mod_cast (sinProd_pos hj).ne'
+  have hS : (sinProd N i : ℂ) * (sinProd N j : ℂ) ^ 2 ≠ 0 := mul_ne_zero hSi (pow_ne_zero 2 hSj)
   have sp_eq : ∀ n, (sinProd N n : ℂ) = QOU.Core.FiveTwoHornGeneric.sp
       (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) n := fun n => by
     unfold sinProd QOU.Core.FiveTwoHornGeneric.sp; push_cast; rfl
-  have h := QOU.Core.FiveTwoHornGeneric.ohtsukiTermG_eq (N : ℂ) Complex.I (hornUnit N)
-    (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) Complex.I_mul_I
-    (hornUnit_ne_zero N) (hornFactor N) (i := i) (j := j)
-    (by rw [← sp_eq]; exact hSi) (by rw [← sp_eq]; exact hSj)
-  have e1 : ∀ n, qPochZ N n = QOU.Core.FiveTwoHornGeneric.qPochG (hornUnit N) n := fun n => by
+  have hq : ∀ n, qPochZ N n = QOU.Core.FiveTwoHornGeneric.qPochG (hornUnit N) n := fun n => by
     unfold qPochZ QOU.Core.FiveTwoHornGeneric.qPochG; rw [zetaN_eq]
-  have e3 : ohtsukiTerm N i j = QOU.Core.FiveTwoHornGeneric.ohtsukiTermG (N : ℂ) (hornUnit N) i j := by
-    unfold ohtsukiTerm QOU.Core.FiveTwoHornGeneric.ohtsukiTermG; rw [zetaN_eq, e1, e1]
-  rw [e3, h]
-  congr 1
-  unfold QOU.Core.FiveTwoHornGeneric.ohtsukiAmpG ohtsukiAmp
-  rw [← sp_eq i, ← sp_eq j]
+  let w : ℂˣ := Units.mk0 (hornUnit N) (hornUnit_ne_zero N)
+  have hw : (w : ℂ) = hornUnit N := rfl
+  have h := QOU.Core.FiveTwoHornGeneric.ohtsukiTermG_eq (N : ℂ) Complex.I w
+    (fun j => ((2 * Real.sin ((j : ℝ) * π / N) : ℝ) : ℂ)) Complex.I_mul_I
+    (by rw [hw]; exact hornFactor N) i j
+  have hQ : ∀ {n}, n < N → qPochZ N n ≠ 0 := fun {n} hn h0 => by
+    have := norm_qPochZ hn
+    rw [h0, norm_zero] at this
+    exact (sinProd_pos hn).ne' this.symm
+  have hq2 : qPochZ N i * qPochZ N j ^ 2 ≠ 0 := mul_ne_zero (hQ hi) (pow_ne_zero 2 (hQ hj))
+  rw [← sp_eq, ← sp_eq, hw, ← hq, ← hq] at h
+  have hnum : QOU.Core.FiveTwoHornGeneric.ohtsukiNumG (N : ℂ) w i j
+      = (N : ℂ) ^ 2 * zetaN N * (zetaN N)⁻¹ ^ (i * j) := by
+    unfold QOU.Core.FiveTwoHornGeneric.ohtsukiNumG
+    rw [zetaN_eq, hw, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val, hw]
+  have hph : QOU.Core.FiveTwoHornGeneric.ohtsukiPhaseG Complex.I w i j = ohtsukiPhase N i j := by
+    unfold QOU.Core.FiveTwoHornGeneric.ohtsukiPhaseG ohtsukiPhase ohtsukiExponent
+      QOU.Core.FiveTwoHornGeneric.ohtsukiExponentG
+    rw [Units.val_zpow_eq_zpow_val, hw]
+  rw [hnum, hph] at h
+  unfold ohtsukiTerm ohtsukiAmp
   push_cast
-  rfl
+  rw [← mul_div_assoc, div_eq_div_iff hq2 hS]
+  linear_combination h
 
 /-- The Ohtsuki sum of the 5₂ knot at `ζ = e^{2πi/N}`. -/
 noncomputable def ohtsukiSum (N : ℕ) : ℂ :=
