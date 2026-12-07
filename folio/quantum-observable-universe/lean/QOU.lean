@@ -293,6 +293,7 @@ import QOU.Core.ArgAtlas
 import QOU.Transcendental.Bridges.Periods.ComplexLog
 import QOU.Core.TowerProfile
 import QOU.Core.QExpAtlas
+import QOU.Core.QExpEulerStep
 import QOU.Core.CutAtlasCech
 import QOU.Core.LiouvilleStep
 import QOU.Transcendental.Bridges.Liouville.Liouville

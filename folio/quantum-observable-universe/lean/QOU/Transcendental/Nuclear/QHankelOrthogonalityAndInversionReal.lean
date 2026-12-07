@@ -428,7 +428,9 @@ theorem norm_qExpEuler_le_majorant {Q B w : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1)
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj
   exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum (norm_qExpEulerTerm_le hQ0 hQ1 hB hw) hmaj)
 
-/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.** -/
+/-- **Euler's first-order `q`-difference equation `qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w)`.**
+Its cut form, at rational `0 < Q < 1` with no real number, is
+`QOU.Core.QExpEulerStep.euler_fe_agree` (stage identity `euler_stage_fe`). -/
 theorem qExpEuler_qdiff {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) (w : ℝ) :
     qExpEuler Q w = (1 - w) * qExpEuler Q (Q * w) := by
   have hs1 := summable_qExpEulerTerm hQ0 hQ1 w
