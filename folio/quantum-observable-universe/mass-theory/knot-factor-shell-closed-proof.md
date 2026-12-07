@@ -10,9 +10,4 @@ the spectral form gives $a_\mathcal{K} = w_{(n)}\cdot 1 = w_{(n)}$.
 Since $\sum_\lambda w_\lambda = 1$ and the two-row weights are
 non-zero at the Markov parameter of the spectral form, $w_{(n)} < 1$
 in general, so the knot factor is the trivial-block weight and not
-unity.
-
-**Application.** ${}^4\mathrm{He}$, ${}^{12}\mathrm{C}$,
-${}^{16}\mathrm{O}$, ${}^{40}\mathrm{Ca}$, ${}^{56}\mathrm{Fe}$,
-${}^{208}\mathrm{Pb}$ all sit in this regime; each has
-$a_\mathcal{K} = w_{(n)}$ by Markov-chain equilibrium. $\square$
+unity. $\square$
