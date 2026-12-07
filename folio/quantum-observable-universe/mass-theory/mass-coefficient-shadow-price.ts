@@ -1,11 +1,13 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Each QOU mass-formula coefficient is a shadow price (LP dual
  * variable) of a Frobenius positivity constraint on a single
  * Wedderburn block, not a fitted parameter.
  *
- * This closes the derivation loop:
+ * Conjecture (reclassified 2026-12-07): the factorisation and the
+ * identification of coefficients with duals are not derived.
+ * Intended derivation loop:
  *   operator-selection-lp → shadow prices → mass coefficients
  *   (mass-categorical-descent is now a conjecture and is not a dependency)
  *   wedderburn-trace-identity → normalization → trace budget
@@ -20,7 +22,7 @@ import { proposition } from "../../schema/builders";
  * — no AME-style fitted parameters.
  *
  * History: the block was originally titled
- * `prop:mass-coefficient-shadow-price` framing the claim around
+ * `conj:mass-coefficient-shadow-price` framing the claim around
  * the empirical Bethe-Weizsäcker formula.  Renamed 2026-05-18
  * to align with the QOU six-term-mass-formula production
  * framework (the BW framing was superseded by the 2026-05-11
@@ -28,8 +30,9 @@ import { proposition } from "../../schema/builders";
  * scripts to `_deprecated/`).  The structural claim — shadow
  * price = mass coefficient — is unchanged.
  */
-export default proposition({
-  label: "prop:mass-coefficient-shadow-price",
+export default conjecture({
+  label: "conj:mass-coefficient-shadow-price",
+  renamedFrom: ["prop:mass-coefficient-shadow-price"],
   title:
     "Mass-formula coefficients as shadow prices of the Frobenius positivity constraints",
   lean: { ref: "qou:QOU.BraidKnot.MassCoefficientShadowPrice",
@@ -49,9 +52,10 @@ export default proposition({
     "derived-coefficient",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Reclassified from proposition to conjecture (owner card, group B statement fixes): the factorisation u*_lambda = C_lambda S_lambda, the independence of the scaling functions and the identification of each mass-formula coefficient with one dual are asserted, not derived. Label changed prop: -> conj: (the conjecture builder requires it); every in-paper reference was retargeted and the proofs that cite it now say they are conditional on it. The former proof block prf:mass-coefficient-shadow-price was retired to fsh-guts; its usable part (the partition-indexed program and its dual) is the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The lean.ref names the class MassCoefficientShadowPrice, which carries the coefficients $C_\\lambda$ as data; no declaration proves that each coefficient is the shadow price of the corresponding partition-indexed Frobenius positivity constraint." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([six-term mass formula](#conj:six-term-mass-formula-complete))" },
-    { kind: "caveat", date: "2026-10-11", body: "Two inconsistent definitions of $C_\\lambda$ (bean `qou-wg3c`). `prf:unified-iterative-correction` states $C_\\lambda = m_e\\,H_q(\\lambda)$ (the $q$-hook product), while `prop:mass-coefficient-shadow-price` carries $C_\\lambda = w_\\lambda\\,h/2$ as the class field `C_eq`. At $(2,2)$ these give $6.2893$ MeV and $m_e w h/2 = 0.00887$ MeV; no stated map relates them. Neither is derived: the hook value is asserted universal and fails for six of the seven mass-formula coefficients (`qou-orjl`), and the factorisation $u^*_\\lambda = C_\\lambda S_\\lambda(Z,N,A)$ is a class field the stated LP cannot produce, since its dual constraints carry no $(Z,N)$." },
+    { kind: "caveat", date: "2026-10-11", body: "Two inconsistent definitions of $C_\\lambda$ (bean `qou-wg3c`). `prf:unified-iterative-correction` states $C_\\lambda = m_e\\,H_q(\\lambda)$ (the $q$-hook product), while `conj:mass-coefficient-shadow-price` carries $C_\\lambda = w_\\lambda\\,h/2$ as the class field `C_eq`. At $(2,2)$ these give $6.2893$ MeV and $m_e w h/2 = 0.00887$ MeV; no stated map relates them. Neither is derived: the hook value is asserted universal and fails for six of the seven mass-formula coefficients (`qou-orjl`), and the factorisation $u^*_\\lambda = C_\\lambda S_\\lambda(Z,N,A)$ is a class field the stated LP cannot produce, since its dual constraints carry no $(Z,N)$." },
     {
       kind: "refined-framing",
       date: "2026-09-05",

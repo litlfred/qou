@@ -2,7 +2,7 @@ import { table } from "../../schema/builders";
 export default table({
   label: "tbl:unified-iterative-correction-table-data",
   title: "Archived comparison of dedicated knot-factor and iterative Wedderburn accumulator binding routes",
-  uses: ["prop:unified-iterative-correction"],
+  uses: ["rem:unified-iterative-correction"],
   tags: ["extracted-table"],
   authorNotes: [
     {

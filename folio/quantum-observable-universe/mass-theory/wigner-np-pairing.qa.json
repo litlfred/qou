@@ -1,7 +1,7 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:wigner-np-pairing",
-  "kind": "proposition",
+  "label": "rem:wigner-np-pairing",
+  "kind": "remark",
   "paths": {
     "ts": "folio/quantum-observable-universe/mass-theory/wigner-np-pairing.ts",
     "md": "folio/quantum-observable-universe/mass-theory/wigner-np-pairing.md",

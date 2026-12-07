@@ -15,7 +15,7 @@ export default remark({
   uses: [
     "conj:confinement-frobenius-reciprocity",
     "conj:knot-factor-frobenius-pairing",
-    "prop:mass-coefficient-shadow-price",
+    "conj:mass-coefficient-shadow-price",
     "rem:yekutieli-stokes",
     "prop:confinement-operator-selection",
   ],

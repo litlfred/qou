@@ -1,6 +1,6 @@
 **Proof sketch.** Under $Z = N$ even-even, every :refterm[neutron]{#categorical-neutron} crossing is matched
 by a :refterm[proton]{#categorical-proton} crossing of opposite sign, and the Wigner pairing
-([Wigner $np$ pairing](#prop:wigner-np-pairing)) annihilates all
+([Wigner $np$ pairing](#rem:wigner-np-pairing), an identification recorded as a remark and not proved, so this step is conditional on it) annihilates all
 non-trivial $\lambda$-block contributions.  The only surviving
 projection is onto the trivial irrep $e_{(n)}$, on which
 $\chi_{(n)}(\beta_\mathcal{K} \cdot \beta_\mathcal{K}^*) =

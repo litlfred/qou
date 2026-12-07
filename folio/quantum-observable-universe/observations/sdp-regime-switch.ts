@@ -8,7 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:unified-iterative-correction",
+    "rem:unified-iterative-correction",
     "prop:q-heat-kernel-peter-weyl",
     "prop:wigner-2-coefficient",
   ],

@@ -9,7 +9,7 @@ export default remark({
     "prop:hecke-convergence-bound",
     "conj:hoefsmit-scattering-pipeline",
     "prop:jet-tower-convergence",
-    "prop:unified-iterative-correction",
+    "rem:unified-iterative-correction",
     "conj:feynman-classical-limit",
     "prf:mobius-energy",
     "def:surreal-blowup-calculus",

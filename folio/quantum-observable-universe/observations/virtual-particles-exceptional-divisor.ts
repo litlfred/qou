@@ -13,7 +13,7 @@ export default remark({
   interprets: "def:recursive-brane-tower",
   uses: [
     "def:recursive-brane-tower",
-    "prop:vertex-is-exceptional-divisor",
+    "conj:vertex-is-exceptional-divisor",
     "rem:heisenberg-commutator",
   ],
   tags: [

@@ -62,7 +62,7 @@ This is independent of $g$ (since all generators are conjugate in
 $S_k$, and the trace is conjugation-invariant).
 
 **Corollary (BW coefficient).**
-By the [shadow price proposition](#prop:mass-coefficient-shadow-price),
+Conditionally on the [shadow-price conjecture](#conj:mass-coefficient-shadow-price),
 $C_\lambda = w_\lambda \cdot \mathrm{tr}(\sigma_g)/\dim$.
 Substituting $\mathrm{tr}/\dim = h/2$:
 

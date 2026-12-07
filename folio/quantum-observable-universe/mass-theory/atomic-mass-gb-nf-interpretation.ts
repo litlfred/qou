@@ -19,7 +19,7 @@ export default remark({
     "prop:alpha-em-shift-multiplicative-chain",
     "conj:binding-scale-catalan",
     "sec:atomic-braid-mass-foundations",
-    "prop:per-nucleon-shift-additive-linearity",
+    "conj:per-nucleon-shift-additive-linearity",
     "thm:wedderburn-mass-formula",
     "conj:knot-mass-formula-unified",
   ],

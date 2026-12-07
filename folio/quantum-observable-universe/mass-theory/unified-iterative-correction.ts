@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:unified-iterative-correction",
+export default remark({
+  label: "rem:unified-iterative-correction",
+  renamedFrom: ["prop:unified-iterative-correction"],
   title:
     "Unified iterative LP-dual correction: per-step Wedderburn " +
     "projection over all partitions $\\lambda \\vdash k$ for " +
@@ -10,8 +11,8 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:wigner-np-pairing",
-    "prop:mass-coefficient-shadow-price",
+    "rem:wigner-np-pairing",
+    "conj:mass-coefficient-shadow-price",
     "def:q-resolvent",
   ],
   cites: [
@@ -29,6 +30,7 @@ export default proposition({
     "restartable-witness",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Reclassified from proposition to remark (owner card, group B statement fixes): the block defines the unified correction and its support beyond the u_lambda >= 0 inequality is a comparison with AME2020. Label changed prop: -> rem: (the remark builder requires it); every in-paper reference was retargeted. The former proof block prf:unified-iterative-correction was retired to fsh-guts; its one proved part, the minimality of the subtrahend 1/[k]_q!, is now an argument inside this remark. The Lean unified_iterative_correction (telescoping for the single partition (2,2)) is unchanged and covers only that special case." },
     { kind: "note", date: "2026-11-30", body: "Removed `conj:mass-endomorphism-tower` (formerly prop:mass-endomorphism-tower) from `uses[]`: neither the statement nor the proof uses the tower formula, so the edge was a citation, not a premise. That block became a conjecture on 2026-11-30 (owner: \"be honest in paper. if needs to be a conj. make it so\"), and the propagation rule (qou-lean-rules §3b) applies only to premises. Front F9." },
     {
       kind: "caveat",
@@ -40,7 +42,7 @@ export default proposition({
       kind: "refined-framing",
       body: "Earlier formulations restricted the sum to blocks with tr ≤ 0. That restriction was asserted, not derived — it was what the accumulator computed — and was removed on that ground.",
     },
-    { kind: "caveat", date: "2026-10-11", body: "Two inconsistent definitions of $C_\\lambda$ (bean `qou-wg3c`). `prf:unified-iterative-correction` states $C_\\lambda = m_e\\,H_q(\\lambda)$ (the $q$-hook product), while `prop:mass-coefficient-shadow-price` carries $C_\\lambda = w_\\lambda\\,h/2$ as the class field `C_eq`. At $(2,2)$ these give $6.2893$ MeV and $m_e w h/2 = 0.00887$ MeV; no stated map relates them. Neither is derived: the hook value is asserted universal and fails for six of the seven mass-formula coefficients (`qou-orjl`), and the factorisation $u^*_\\lambda = C_\\lambda S_\\lambda(Z,N,A)$ is a class field the stated LP cannot produce, since its dual constraints carry no $(Z,N)$." },
+    { kind: "caveat", date: "2026-10-11", body: "Two inconsistent definitions of $C_\\lambda$ (bean `qou-wg3c`). `prf:unified-iterative-correction` states $C_\\lambda = m_e\\,H_q(\\lambda)$ (the $q$-hook product), while `conj:mass-coefficient-shadow-price` carries $C_\\lambda = w_\\lambda\\,h/2$ as the class field `C_eq`. At $(2,2)$ these give $6.2893$ MeV and $m_e w h/2 = 0.00887$ MeV; no stated map relates them. Neither is derived: the hook value is asserted universal and fails for six of the seven mass-formula coefficients (`qou-orjl`), and the factorisation $u^*_\\lambda = C_\\lambda S_\\lambda(Z,N,A)$ is a class field the stated LP cannot produce, since its dual constraints carry no $(Z,N)$." },
     {
       kind: "status",
       date: "2026-09-12",
@@ -54,7 +56,7 @@ export default proposition({
         "on a residual: (i) `u_λ` was called *\"its Frobenius positivity LP " +
         "shadow price\"* — refuted by `QOU.ParticleInteractions." +
         "y_0_eq_zero_of_radical` (sorry-free) and by " +
-        "`prop:mass-coefficient-shadow-price`, corrected 2026-08-25 / 2026-09-05; " +
+        "`conj:mass-coefficient-shadow-price`, corrected 2026-08-25 / 2026-09-05; " +
         "(ii) the q-Laplacian resolvent `ρ_λ(s_*)` the producer applies was " +
         "absent — deleting it moves the total by 4.12× at A=2 and 9.87× at A=4, " +
         "so it is not a rounding; (iii) *\"strictly over all λ\"* did not " +
