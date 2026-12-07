@@ -127,16 +127,11 @@ vanishing of the chirality contribution in the commutative limit
 ([commutative chirality](#cor:commutative-chirality-vanishes)):
 $h_{\mathrm{A}} \to 0$ as $q \to 1$, so $h_{\mathrm{A}}^2 \Phi_3 \to 0$ and the classical
 mass formula retains no chirality term. All three weights are
-functions of $q$ alone, evaluated at $q_0$, and the scale is fixed by
-$m_e$: no fitted parameter enters.
+functions of $q$ alone.
 
 Assembling: the binding functional
 $\alpha\,(\Phi_1 - 2[3]_q\,\Phi_2 + h_{\mathrm{A}}^2\,\Phi_3)$ is the weighted
 sum of the three extremal-block invariants of the :refterm[atomic braid]{#atomic-braid}
 established in Steps 1–3, with the weights of Step 4, added to the
 free constituent masses $Z \cdot m_{\mathfrak{p}} + N \cdot
-m_{\mathfrak{n}} + Z \cdot m_e$.
-
-The numerical agreement of this formula with measured atomic masses
-across the nuclide table is an empirical cross-check, not part of the
-proof. $\square$
+m_{\mathfrak{n}} + Z \cdot m_e$. $\square$

@@ -40,17 +40,17 @@ The parameter $q$ fixes every factor:
    - **When the correction vanishes.** If the three vertex strands carry one charge type, $Q$ is constant on each $W_m$, so $\kappa_\pm = 0$ and $\mathcal{W}_2 = \mathcal{W}$ for every $c_{\mathrm{em}}$. It also vanishes for every colouring under the colour-block projection, where only braids that keep quark strands with quark strands enter $E$.
    - **When it does not.** With mixed quark and lepton strands under the $H_3$ projection, $t_2 \neq 0$ and $t_2 \propto q^2 - 1$. It depends on which strand carries which charge. Write Q for a quark strand and L for a lepton strand. With quark charges $(u, d) = (\tfrac23, -\tfrac13)$ and lepton charges $(\nu, e^-) = (0, -1)$:
 
-     | strands $(0, 1, 2)$ | $t_2$ | $2t_2/t_1$ at $q_0$ |
-     |---|---|---|
-     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{Q})$ or $(\mathrm{L}, \mathrm{L}, \mathrm{L})$ | $0$ | $0$ |
-     | $(\mathrm{L}, \mathrm{Q}, \mathrm{Q})$ | $-2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ | $\approx -0.0643$ |
-     | $(\mathrm{Q}, \mathrm{L}, \mathrm{L})$ | $+2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ | $\approx +0.0643$ |
-     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\dfrac{q^2(q^2-1)(2q^{10}+1)(q^4+4q^2+1)}{9(q^2+1)^3(q^4+q^2+1)}$ | $\approx +0.0638$ |
-     | $(\mathrm{L}, \mathrm{L}, \mathrm{Q})$ | the negative of $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\approx -0.0638$ |
-     | $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\dfrac{q^2(q^2-1)^3(2q^{10}+1)}{9(q^2+1)^3(q^4+q^2+1)}$ | $\approx +0.0005$ |
-     | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\approx -0.0005$ |
+     | strands $(0, 1, 2)$ | $t_2$ |
+     |---|---|
+     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{Q})$ or $(\mathrm{L}, \mathrm{L}, \mathrm{L})$ | $0$ |
+     | $(\mathrm{L}, \mathrm{Q}, \mathrm{Q})$ | $-2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ |
+     | $(\mathrm{Q}, \mathrm{L}, \mathrm{L})$ | $+2q^2(q^2-1)(2q^{10}+1)/\bigl(9(q^2+1)^3\bigr)$ |
+     | $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ | $\dfrac{q^2(q^2-1)(2q^{10}+1)(q^4+4q^2+1)}{9(q^2+1)^3(q^4+q^2+1)}$ |
+     | $(\mathrm{L}, \mathrm{L}, \mathrm{Q})$ | the negative of $(\mathrm{Q}, \mathrm{Q}, \mathrm{L})$ |
+     | $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ | $\dfrac{q^2(q^2-1)^3(2q^{10}+1)}{9(q^2+1)^3(q^4+q^2+1)}$ |
+     | $(\mathrm{L}, \mathrm{Q}, \mathrm{L})$ | the negative of $(\mathrm{Q}, \mathrm{L}, \mathrm{Q})$ |
 
-     The last column is $\partial \ln |\mathcal{W}_2|^2/\partial c_{\mathrm{em}}$ at $c_{\mathrm{em}} = 0$, the change in $\ln \Gamma_\beta$ per unit $c_{\mathrm{em}}$.
+     Their numerical values are compared in the [half-life comparison](#rem:hadron-half-life-comparison).
 
    The rate therefore depends on three inputs that are not derived here: the coefficient $c_{\mathrm{em}}$, the charges on the three vertex strands, and the projection that defines $E$ once lepton strands are present. No value of any of them is chosen. This full $10$-crossing coupling replaces the single-crossing approximation $s^2 = (q^{1/2} - q^{-1/2})^2$.
 2. **$q$-integer modulation** $[2]_q = q + q^{-1}$. This is the categorical dimension of the $\mathrm{SU}_q(2)$ fundamental representation. It replaces the classical weak-interaction factor of $2$.
