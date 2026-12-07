@@ -29,7 +29,7 @@ All towers are real to the printed precision (imaginary parts are enclosed aroun
 ## Why it had to fail (exact, no data)
 
 Every rule fixed by `q` alone gives a depth of order `1/log q ≈ q/(q − 1)`, about 10 here: the
-mean renewal depth (`PressureDepth.mean_depth`), the Garoufalidis–Zagier scale of
+mean renewal depth (`PressureDepth.pressure_scale` with the limit step `Transcendental…PressureDepth.depth_mass`), the Garoufalidis–Zagier scale of
 `(x; q⁻¹)_∞`, and a Gibbs/KMS weight `e^{−j log q}`. All are the same scale. Only `k ≈ 1` keeps
 the tower O(1), so no q-only depth can (bean Finding 1).
 

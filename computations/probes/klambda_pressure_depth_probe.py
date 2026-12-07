@@ -57,7 +57,7 @@ def rho(sigmas, dim, word) -> acb_mat:
     return m
 
 
-def phi_trunc(mu: acb, qi: arb, k: int) -> acb:
+def phi_depth(mu: acb, qi: arb, k: int) -> acb:
     p = acb(1)
     t = acb(qi)
     for _ in range(k):
@@ -66,9 +66,12 @@ def phi_trunc(mu: acb, qi: arb, k: int) -> acb:
     return p
 
 
-def phi_inf(mu: acb, qi: arb) -> acb:
-    """Untruncated product, cut where |q^-j mu| < 2^-(PREC+20); the remainder factor is
-    then 1 + O(2^-PREC) (tail bound: PressureDepth.tail_mass)."""
+def phi_inf(mu: acb, qi: arb, q: arb) -> acb:
+    """Untruncated product as a certified ball. After the last factor j = J the remaining
+    factors R = prod_{j>J} (1 - q^-j mu)^-1 satisfy |log R| <= b with
+    b = s / (1 - |q^-J mu|), s = |q^-J mu| / (q - 1) (geometric tail, PressureDepth.tail_partial;
+    -log(1 - t) <= t/(1 - t)). R is enclosed as 1 + ball of radius e^b - 1: a closed-form
+    remainder, not a cut."""
     p = acb(1)
     t = acb(qi)
     eps = arb(2) ** (-(PREC + 20))
@@ -76,7 +79,10 @@ def phi_inf(mu: acb, qi: arb) -> acb:
         term = t * mu
         p = p / (1 - term)
         if abs(term) < eps:
-            return p
+            a = abs(term).upper()
+            b = (a / (q - 1)) / (1 - a)
+            rad = (b.exp() - 1).upper()
+            return p * acb(arb(1, rad), arb(0, rad))
         t = t * qi
 
 
@@ -109,12 +115,12 @@ def main() -> int:
             r = rho(sigmas, dim, word)
             evs = r.eig(multiple=True)
             for mu in evs:
-                f_inf = phi_inf(mu, qi)
-                tow["k=1"] += ya * phi_trunc(mu, qi, 1)
-                tow[f"P2 k={kfloor}"] += ya * phi_trunc(mu, qi, kfloor)
-                tow[f"P3 k={kceil}"] += ya * phi_trunc(mu, qi, kceil)
+                f_inf = phi_inf(mu, qi, qa)
+                tow["k=1"] += ya * phi_depth(mu, qi, 1)
+                tow[f"P2 k={kfloor}"] += ya * phi_depth(mu, qi, kfloor)
+                tow[f"P3 k={kceil}"] += ya * phi_depth(mu, qi, kceil)
                 shifted = mu * (qa ** (-kstar))
-                tow["P1 k*"] += ya * (f_inf / phi_inf(shifted, qi))
+                tow["P1 k*"] += ya * (f_inf / phi_inf(shifted, qi, qa))
                 tow["k=inf"] += ya * f_inf
         row = {k: {"re": v.real.str(20), "im": v.imag.str(20), "abs": abs(v).str(12)}
                for k, v in tow.items()}
