@@ -185,4 +185,27 @@ theorem markovTrace_centred_cube_ne_zero_of_pos {K : Type*} [Field K] [LinearOrd
         * (ofMarkovTrace hq.ne' T).centred) ≠ 0 :=
   centred_cube_conventionD_ne_zero _ hq rfl rfl
 
+/-- **Variance under convention D.** `tr(σ̃²) = (q⁴ + q² + 1)/(q² + 1)²`. -/
+theorem centred_sq_conventionD {K A : Type*} [Field K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q : K} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+    (hh : H.h = q - q⁻¹) (hz : H.z = q ^ 3 / (q ^ 2 + 1)) :
+    H.tr (H.centred * H.centred) = (q ^ 4 + q ^ 2 + 1) / (q ^ 2 + 1) ^ 2 := by
+  rw [H.centred_sq, hh, hz]
+  field_simp
+  ring
+
+open QOU.SchurWeyl in
+/-- **Condition 2(1) of Blitvić's Theorem 2 fails**: for every `q > 0` the
+Jones–Markov trace (convention D) gives the centred generator positive
+variance, `tr(σ̃ σ̃) > 0`, so `φ(b_i b_i) = 0` cannot hold. Together with
+`markovTrace_centred_cube_ne_zero_of_pos` this backs the proposition. -/
+theorem markovTrace_centred_sq_pos {K : Type*} [Field K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q : K} (hq : 0 < q)
+    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) :
+    0 < (ofMarkovTrace hq.ne' T).tr
+      ((ofMarkovTrace hq.ne' T).centred * (ofMarkovTrace hq.ne' T).centred) := by
+  have hq2 : (0 : K) < q ^ 2 + 1 := by positivity
+  rw [centred_sq_conventionD _ hq.ne' hq2.ne' rfl rfl]
+  positivity
+
 end QOU.Observations
