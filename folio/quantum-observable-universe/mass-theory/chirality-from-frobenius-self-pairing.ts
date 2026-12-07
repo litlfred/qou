@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:chirality-from-frobenius-self-pairing",
+export default remark({
+  label: "rem:chirality-from-frobenius-self-pairing",
   title:
     "Chirality factor from Frobenius self-pairing: $a_K = \\langle \\beta, \\beta^{\\ast} \\rangle_\\tau$",
   // The ref now names a DECLARATION, not the module. The bare

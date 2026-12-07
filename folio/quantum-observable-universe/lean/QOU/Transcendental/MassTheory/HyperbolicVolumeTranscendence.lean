@@ -297,7 +297,7 @@ that connects the cosimplicial tower to the volume. -/
     The hyperbolic volume of a knot K decomposes as a convergent sum
     of Chern–Simons period integrals, one per tower level.
 
-    LaTeX: `\label{prop:volume-tower-decomposition}` -/
+    LaTeX: `\label{rem:volume-tower-decomposition}` -/
 structure VolumeTowerDecomposition where
   /-- The brane tower providing the cosimplicial structure. -/
   tower : QOU.Torsion.RecursiveBraneTower

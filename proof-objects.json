@@ -1956,7 +1956,7 @@
       ]
     },
     {
-      "label": "prop:volume-tower-decomposition",
+      "label": "rem:volume-tower-decomposition",
       "object_type": "proposition",
       "latex": {
         "file": "chapters/descartes-universe.tex",
@@ -1994,7 +1994,7 @@
       },
       "formalization_status": "stated",
       "uses": [
-        "prop:volume-tower-decomposition",
+        "rem:volume-tower-decomposition",
         "def:quantum-characteristic-classes",
         "prop:yekutieli-lifting"
       ]
@@ -3335,23 +3335,23 @@
       "relation": "uses"
     },
     {
-      "from": "prop:volume-tower-decomposition",
+      "from": "rem:volume-tower-decomposition",
       "to": "prop:cosimplicial-crossed-groupoid",
       "relation": "uses"
     },
     {
-      "from": "prop:volume-tower-decomposition",
+      "from": "rem:volume-tower-decomposition",
       "to": "def:quantum-characteristic-classes",
       "relation": "uses"
     },
     {
-      "from": "prop:volume-tower-decomposition",
+      "from": "rem:volume-tower-decomposition",
       "to": "prop:topological-mass-formula",
       "relation": "uses"
     },
     {
       "from": "prop:cs-evaluation-faithfulness",
-      "to": "prop:volume-tower-decomposition",
+      "to": "rem:volume-tower-decomposition",
       "relation": "uses"
     },
     {

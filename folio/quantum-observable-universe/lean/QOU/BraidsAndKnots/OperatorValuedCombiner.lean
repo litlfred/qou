@@ -13,7 +13,7 @@ combiner identified as the canonical Subgoal-1 closure path in
 and the [`2026-05-31-binding-magic-A-wireup.md`](../../../../../docs/audits/2026-05-31-binding-magic-A-wireup.md)
 Lean-gaps section.
 
-## The conjecture (prop:operator-valued-combiner-convergence)
+## The conjecture (conj:operator-valued-combiner-convergence)
 
 For an A-nucleon atom with canonical braid β_atom at H_{3A}, the
 iterated application of `prop:crystal-r-matrix-sub-lemma` at each
@@ -53,7 +53,7 @@ universe u
     canonical A-nucleon atomic braid (at H_{3A}).  `lrWeight A` is the
     Littlewood–Richardson weight entering the peel from level A to
     level A+1.  The `branching_recursion` field is the convergence
-    content of `prop:operator-valued-combiner-convergence`: the
+    content of `conj:operator-valued-combiner-convergence`: the
     value at each level ≥ 2 is determined from the previous by the
     LR-weighted combiner.
 
@@ -80,7 +80,7 @@ class WenzlAOperator (R : Type u) [CommRing R] (q : R)
 
 namespace WenzlAOperator
 
-/-- **`prop:operator-valued-combiner-convergence` (conditional)** — the
+/-- **`conj:operator-valued-combiner-convergence` (conditional)** — the
     A=3 (tritium / ³He) combiner value is the LR-weighted A=2 value.
 
     Fully Lean-verified modulo the `[WenzlAOperator R q]` instance
@@ -110,7 +110,7 @@ def iteratedCombinerValue
 
 /-- **Convergence at every level ≥ 2 (conditional)** — the iterated application
     of the branching recursion assembles into a convergent representation.
-    This proves `prop:operator-valued-combiner-convergence` using `Nat.rec`,
+    This proves `conj:operator-valued-combiner-convergence` using `Nat.rec`,
     establishing that the `A`-nucleon value is exactly the unwound
     accumulation from the `A=2` base case. -/
 -- Ref: [leitner2026] docs/audits/2026-06-02-subgoal-1-sdp-multiterm-and-tritium.md
@@ -136,7 +136,7 @@ theorem operator_valued_combiner_convergence
     deuteron base case `combinerValue 2` multiplied by the running product of the
     Littlewood–Richardson weights `lrWeight (2 + j)`, `j = 0, …, m - 1`.  This is
     exactly the boxed product equation displayed in
-    `prop:operator-valued-combiner-convergence`
+    `conj:operator-valued-combiner-convergence`
     (`cv(2 + m) = (∏_{j=0}^{m-1} w(2 + j)) · cv(2)`); the companion theorem
     `operator_valued_combiner_convergence` states the same accumulation in the
     recursive `iteratedCombinerValue` form.  Fully Lean-verified modulo the

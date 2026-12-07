@@ -1,6 +1,6 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
+export default remark({
   authorNotes: [
     {
       kind: "note",
@@ -40,7 +40,7 @@ export default proposition({
       see: "folio/quantum-observable-universe/lean/QOU/Archimedean/HyperbolicVolumeTranscendence.lean",
     },
   ],
-  label: "prop:volume-tower-decomposition",
+  label: "rem:volume-tower-decomposition",
   title:
     "Tower-level decomposition of hyperbolic volume",
   tags: [

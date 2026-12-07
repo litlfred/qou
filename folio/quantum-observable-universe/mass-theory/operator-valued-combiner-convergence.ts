@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Operator-valued Wenzl branching combiner — convergence.
@@ -23,8 +23,8 @@ import { proposition } from "../../schema/builders";
  * `canonical_mass_table_extended.py`) realises the A=2 recursion end-
  * to-end; A≥3 delegates to the native Hoefsmit Σ_λ y_λ χ^λ kernel.
  */
-export default proposition({
-  label: "prop:operator-valued-combiner-convergence",
+export default conjecture({
+  label: "conj:operator-valued-combiner-convergence",
   title:
     "Operator-valued combiner convergence: " +
     "$\\chi^\\lambda(\\beta_{\\mathrm{atom}})$ assembles from the deuteron base case",

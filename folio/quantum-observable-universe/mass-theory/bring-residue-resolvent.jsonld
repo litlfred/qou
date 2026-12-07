@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent",
+  "@id": "papers/quantum-observable-universe/blocks/conj-bring-residue-resolvent",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:bring-residue-resolvent",
-  "kind": "proposition",
+  "label": "conj:bring-residue-resolvent",
+  "kind": "conjecture",
   "title": "Bring residue to canonical resolvent form $1/(1 - h_q \\cdot q^{\\alpha_{\\mathrm{shift}}})$",
   "cites": [
     "references/suslin1991",

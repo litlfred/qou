@@ -1,7 +1,7 @@
-import { theorem } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default theorem({
-  label: "thm:averaging-resonance-rule",
+export default remark({
+  label: "rem:averaging-resonance-rule",
   title:
     "Averaging-resonant rung selection: $k_{\\mathrm{res}}(n_{\\mathrm{total}}) = \\lfloor n_{\\mathrm{total}}/2 \\rfloor + \\mathbb{1}_{\\mathrm{wrap}}$",
   lean: {

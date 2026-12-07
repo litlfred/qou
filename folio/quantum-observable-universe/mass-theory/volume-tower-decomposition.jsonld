@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-volume-tower-decomposition",
+  "@id": "papers/quantum-observable-universe/blocks/rem-volume-tower-decomposition",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prop:volume-tower-decomposition",
-  "kind": "proposition",
+  "label": "rem:volume-tower-decomposition",
+  "kind": "remark",
   "title": "Tower-level decomposition of hyperbolic volume",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cosimplicial-crossed-groupoid"

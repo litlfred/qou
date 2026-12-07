@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Algebraic setting and downstream consequences of the Bring-residue resolvent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent"
+    "papers/quantum-observable-universe/blocks/conj-bring-residue-resolvent"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-bring-residue-resolvent",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-bring-residue-resolvent",
   "tags": [
     "bring-surface",
     "residue",
