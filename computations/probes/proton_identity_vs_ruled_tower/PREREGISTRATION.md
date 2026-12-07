@@ -27,3 +27,9 @@ The bound leaves room for a smaller reading: the tower as the **correction** `�
 ## Addendum T1c (written 2026-12-07, before the run)
 
 The bound holds for every word, so it also tests `conj:muon-lepton-relation` as a tower value. **T1c:** `R_μ(q0) = (Vol(4₁)/ħ_q² · f_U) / (f(1)([2]² − 1))`. Prediction: `R_μ > 1` (from 83 for the proton and m_μ/m_p ≈ 1/8.9, roughly 9). If `R_μ ≤ 1`, the muon relation is compatible with a tower value and that is reported.
+
+## Addendum T2 (owner card 2026-12-07 07:46Z, "Probe orientation f(R̂) (item 10)"; written before the run)
+
+**T2.** Same tower, words, charts, weights and K = 20 as T1b, with the orientation of item 10 reversed: `M_R(W) = Σ_{k=1}^{K} τ_k (f(R̂_k) − f(1))` (vacuum form S kept). Words: `β_Bor` (centre and herm) and the production proton piece `p` (centre). Report `M_R` in units of U, the partial sums at K = 5, 10, 15, 20 (to see whether the sum converges), and compare with the identity value `I = 2(Vol/ħ²)F_Bor − 12` in units of U (208.486 at q₀) and with `I + 12` (the identity without its constant).
+
+**Pass (derivation candidate):** `|U·M_R − m_p^{identity}| ≤ 10⁻⁶ m_p^{identity}` for `I`, or the same for `I + 12` (then the −12 is the open part). **Otherwise:** report the miss and whether the sum grows without bound in K. No other word, chart, unit or vacuum form is tried for the pass. Prediction: none; the scale of `f(R̂_k)` is unknown before the run.
