@@ -8,7 +8,7 @@ Bean `rtkb` (RT-3), parent `qou-o9ge`.
 The Reshetikhin–Turaev invariant of a closed 3-manifold `M = S³_L` is the Kirby-coloured
 evaluation of a surgery link `L`, normalised by the Gauss sums `p₊^{b₊(L)} p₋^{b₋(L)}`; it is an
 invariant of `M` because it does not change under the two Kirby moves (Kirby 1978), blow-up `K1`
-and handle slide `K2` (Reshetikhin–Turaev 1991, Thm 3.3.2; Turaev 1994, ch. II, §2–3).
+and handle slide `K2` (Reshetikhin–Turaev 1991; Turaev 1994, ch. II).
 
 The surgery links the corpus uses are **framed-unknot chains** and their disjoint unions: a linear
 chain of unknots with framings `a₁, …, aₙ`, each linked once with its neighbours, presents the lens
@@ -19,7 +19,7 @@ matrices: up to the vacuum normalisation it is the `(0,0)` entry of
 
   `S T^{a₁} S T^{a₂} S ⋯ S T^{aₙ} S`
 
-(Jeffrey 1992, eq. (2.6); Freed–Gompf 1991, §2; Bakalov–Kirillov 2001, §4.1).
+(Jeffrey 1992, §2; Freed–Gompf 1991; Bakalov–Kirillov 2001, ch. 4).
 
 ## What this file proves (no `sorry`, no axiom, over any commutative ring)
 
@@ -47,8 +47,8 @@ From these, for the chain evaluation `chainEval l = (S T^{a₁} S ⋯ T^{aₙ} S
   linking-matrix form `KirbyLinkingMatrix.slamDunk_congr`);
 * `killing_property`: `κ₀ • Σ_λ S_{vac,λ} S_{λ,μ} = c` if `μ = vac` and `0` otherwise — an
   `ω`-coloured 0-framed unknot encircling a strand kills every non-vacuum colour, the algebraic
-  heart of handle-slide invariance (Bakalov–Kirillov 2001, Lemma 3.1.4 and §4.1; Turaev 1994,
-  ch. II, Lemma 3.4.3 in its encircling form).
+  heart of handle-slide invariance (Bakalov–Kirillov 2001, ch. 3–4; Turaev 1994,
+  ch. II, in its encircling form).
 
 So the normalised chain evaluation `p₊^{-b₊} p₋^{-b₋}·(c/κ₀)^{…}·chainEval` is invariant under
 these moves wherever `p_±, c` are invertible; the statements here keep every factor explicit and
@@ -74,6 +74,7 @@ hypotheses is vacuous; `tlDatum_zmod17` is a concrete instance over `𝔽₁₇`
 -- Ref: [bakalovkirillov2001] B. Bakalov, A. Kirillov Jr., Lectures on tensor categories and modular functors, AMS 2001, ch. 3–4
 -- Ref: [lickorish1997] W. B. R. Lickorish, An introduction to knot theory, Springer GTM 175, 1997, ch. 12–13
 -- Ref: [jeffrey1992] L. Jeffrey, Comm. Math. Phys. 147 (1992) 563–604, https://doi.org/10.1007/BF02097243
+-- Ref: [freedgompf1991] D. Freed, R. Gompf, Comm. Math. Phys. 141 (1991) 79–117, https://doi.org/10.1007/BF02100006
 -/
 
 namespace QOU.BraidKnot.Kirby
@@ -458,7 +459,7 @@ Kirby-coloured RT evaluation, `bp`, `bm` are the numbers of positive and negativ
 linking matrix, and `pp`, `pm` are the Gauss-sum factors, taken invertible. The field `invariant`
 says the normalised sum `F(L)·p₊^{−b₊}·p₋^{−b₋}` does not change under one move.
 
-This is the theorem of Reshetikhin–Turaev 1991 (Thm 3.3.2; Turaev 1994, ch. II, Thm 2.3.2). For
+This is the theorem of Reshetikhin–Turaev 1991 (also Turaev 1994, ch. II). For
 framed-unknot chains (lens spaces) the corresponding statements are *proved* above
 (`chainWord_blowUp_interior`, `chainEval_blowUp_end`, `chainEval_blowUp_start`,
 `chainEval_blowUp_isolated`, `chainWord_slamDunk_interior`, `chainEval_slamDunk_end`); for general
