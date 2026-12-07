@@ -45,3 +45,14 @@ same 2 % rule. These terms are comparison-side only; none enters a shell rule.
 - R1: s*(KR(C)) stays in [1.1, 1.5] (I expect part, not all, of the excess to be absorbed).
 - R2: KR(C) still beats zero on M.
 - R3: KR(C/2) and KR(0) still do not.
+
+## Addendum D (2026-12-07, owner card "Scale of the shell term", then "Do all"; before this run): does deformation carry the scale?
+Exploratory split after addendum R: s*(KR(C)) is 0.17 on M and 2.03 on O, so one global scale is not the object. The
+derived candidate for the mid-shell difference is the quadrupole-deformed well of D18 (`deformed_well_probe.Well`, corpus C,
+range λ̄_π/2, γ = 1.2 ħω), selected at zero stiffness (`DeformedShellSelectionHypothesis`): dB_DEF = −min_β (dE_Z + dE_N)
+over the D18 β grid. No new constant. Scored exactly as the main run with the extended basis of addendum R.
+- D1: DEF beats KR(C) on O by more than 2 %.
+- D2: DEF is not worse than KR(C) on M by more than 2 % (closed shells stay spherical).
+- D3: |s*(DEF) − 1| < |s*(KR(C)) − 1| on all rows.
+If D1 and D3 fail, the scale has no derived source in the deformation either, and the shell term stays at KR(C) shape with
+its scale an open premise. A stiffness is not introduced (it would be a fit).
