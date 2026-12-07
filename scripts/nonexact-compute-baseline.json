@@ -7432,9 +7432,6 @@
     "qou-mass/src/qou_mass/_internal/active_set_pruning.py": {
       "precision": 1
     },
-    "qou-mass/src/qou_mass/_internal/canonical_tower.py": {
-      "literal": 2
-    },
     "qou-mass/src/qou_mass/_internal/canonical_trm_reference.py": {
       "precision": 2
     },
@@ -7454,11 +7451,8 @@
       "precision": 1
     },
     "qou-mass/src/qou_mass/_internal/mass_at_3A_proper.py": {
-      "literal": 7,
+      "literal": 1,
       "precision": 2
-    },
-    "qou-mass/src/qou_mass/_internal/mass_endomorphism.py": {
-      "literal": 6
     },
     "qou-mass/src/qou_mass/_internal/ocneanu_weights.py": {
       "precision": 1
