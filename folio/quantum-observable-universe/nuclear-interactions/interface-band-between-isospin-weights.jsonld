@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-isospin-singlet-binds-more"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-interface-band-between-isospin-weights"
+  ],
   "tags": [
     "isospin",
     "interface",

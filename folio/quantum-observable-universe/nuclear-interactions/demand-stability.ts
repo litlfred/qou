@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:demand-stability",
+  proofs: ["prf:demand-stability"],
   lean: { ref: "qou:QOU.Confinement.demand_stability", validation: "not_checked" },
   title: "Demand profile determines nuclear and atomic stability",
   tags: [
@@ -12,7 +13,7 @@ export default proposition({
     "shell-closure",
     "magic-numbers",
   ],
-  uses: ["def:derived-atom", "def:demand-profile"],
+  uses: ["def:derived-atom", "def:demand-profile", "prop:neutron-qvalue-symbolic"],
   computation: {
     engine: "python+mpmath",
     script: "computations/all_nuclides_sdp_admissibility_mp.py",

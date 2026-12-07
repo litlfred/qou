@@ -13,8 +13,8 @@ $$
 $$
 
 The integrand $\alpha = (\int_A \otimes \mathrm{id}) \circ \Delta \circ \varrho$ is an element of $\mathrm{End}_{\mathbf{C}}(A_{n+1})$.
-The :refterm[descent]{#descent} involution $\hat{\tau}_n$
-([:refterm[descent]{#descent} involution](#def:descent-involution)) decomposes this algebra
+The :refterm[descent projection]{#descent-involution} $\hat{\tau}_n$
+([descent projection](#def:descent-involution)) decomposes this algebra
 into the direct sum
 $\mathcal{A}_{n+1}^{\mathrm{desc}} \oplus \mathcal{A}_{n+1}^{\mathrm{trans}}$
 ([:refterm[descent]{#descent} eigenspaces](#prop:descent-eigenspaces)):

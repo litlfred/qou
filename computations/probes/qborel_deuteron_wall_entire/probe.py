@@ -13,6 +13,7 @@ Exact only: Python integers, Fraction, python-flint arb balls (q0 = qou_substrat
 Usage: python3 probe.py
 """
 import json
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import os
 import sys
 from collections import defaultdict
@@ -222,8 +223,8 @@ def main():
     witness = {"probe": "computations/probes/qborel_deuteron_wall_entire/probe.py",
                "preregistration": "PREREGISTRATION.md", "issue": 12704,
                "q0": q.str(30), "arb_prec_bits": PREC, "results": res, "checks": ok}
-    with open(os.path.join(HERE, "qborel-deuteron-wall-entire.witness.json"), "w") as fh:
-        json.dump(witness, fh, indent=1, sort_keys=True, default=str)
+    _awj(os.path.join(HERE, "qborel-deuteron-wall-entire.witness.json"),
+         dict(sorted(q0_stamped(witness, "proton").items())), indent=1, default=str)
     print("checks:", ok)
     return 0 if ok["P1"] and ok["P2"] else 1
 

@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-schur-weyl-mass-decomposition"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-trace-residue-split"
+  ],
   "tags": [
     "filtration",
     "graded-trace",
