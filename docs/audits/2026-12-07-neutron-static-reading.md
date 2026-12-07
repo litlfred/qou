@@ -339,3 +339,38 @@ any computation. Probe `probe.py`, result `result.json`. Lean
 - This does not conflict with pass 3, which ruled out framing placements on the cell's own unit
   forms. The antineutrino is a separate emitted component.
 - Classification: **conditional** on A1, A2 and the classical conjugate leg (pass 9A).
+- **Superseded in part by pass 11:** the sign argument "right-handed, f = +1" conflicts with the
+  corpus word ν̄ = σ₁⁻¹ and is withdrawn.
+
+## Pass 11: the antineutrino framing from the corpus words
+
+Preregistered in `computations/probes/neutron_framing_size/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFraming.lean`
+(`writhe_nubar`), sorry-free.
+
+**Corpus words.**
+- `ChiralFermionBraidWords.lean` gives ν_e = σ₁ and ν̄_e = σ₁⁻¹, both closing to the unknot, with
+  derived writhes +1 and −1. This agrees with the owner's 2026-12-03 ruling (positive crossings
+  are matter).
+- `TwistChargeAnomalyReduction.lean` reads `def:neutrino-knot` as the empty word (w = 0). The two
+  readings conflict; this is a corpus inconsistency for the owner.
+
+| Reading of the β⁻ factor | Factor | Residual |
+|---|---|---|
+| direct, a^{w(ν̄)} | q² | +51.8 % |
+| carried away, a^{−w(ν̄)} | q⁻² | +0.0056 % |
+| empty word, w = 0 | 1 | +23.2 % |
+
+**Status.**
+- **Size derived.** |w(ν̄)| = 1 under the braid-word reading.
+- **Pass 10's sign argument is withdrawn.** The corpus ν̄ has writhe −1. The hit needs the
+  carried-away reading: the vertex keeps the framing the antineutrino takes away. That is a
+  placement choice, replacing pass 10's R2 and A2 with one assumption. The β⁺ factor is then q²,
+  the bar image (H3).
+- **Stronger route from a sibling thread ("Map the open problems").** With K = diag(q, q⁻¹), as
+  convention D forces, the p → n transition operator satisfies K F K⁻¹ = q⁻² F. So the pivotal
+  trace of the transition carries q⁻², with its direction fixed by the owner's 2026-12-05 label
+  ruling and no framing placement needed. The Lean statement is owned by that thread and is cited
+  here when it lands.
+- Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
+  statement) and on the classical conjugate leg (pass 9A).
