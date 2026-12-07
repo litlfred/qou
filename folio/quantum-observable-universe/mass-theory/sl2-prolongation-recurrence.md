@@ -1,8 +1,12 @@
-The recurrence on the prolonged Seiberg--Witten periods has depth $2$
-([A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
-together with the $S_5$-Hodge count $H^1 = 2(W \otimes \mathrm{sgn})$, [sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)): the $2\times 2$ prolongation
-operator $B$ on the Hodge multiplicity plane carries the whole kernel,
-$R = x^2 - \mathrm{tr}(B)\,x + \det(B)$.
+Assume (P) that the prolonged Seiberg--Witten periods are the values
+$a_D^{(n)} = \varphi(B^n v_0)$ of a single $2\times 2$ prolongation operator $B$
+on the $W$-isotypic Hodge plane, for a fixed vector $v_0$ and period functional
+$\varphi$, over a range of $n$. (The $S_5$-Hodge count $H^1 = 2(W \otimes \mathrm{sgn})$,
+[sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading), makes this plane
+$2$-dimensional, and
+[A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
+supplies (P) for $n \le 4$ only.) Then the kernel of the recurrence is
+$R = x^2 - \mathrm{tr}(B)\,x + \det(B)$, and the following holds over that range.
 
 The Gauss--Manin monodromy **preserves the principal polarisation** of the
 curve — the cup-product symplectic form on $H^1$, which restricts
@@ -15,7 +19,7 @@ $$
 R = x^2 - \tau\,x + 1,\quad \tau := \mathrm{tr}\, B,
 $$
 
-consequently the prolonged periods satisfy the one-parameter "Lucas/Chebyshev" recurrence
+consequently, wherever (P) holds, the prolonged periods satisfy the one-parameter "Lucas/Chebyshev" recurrence
 
 $$
 a_D^{(n+2)} = \tau\,a_D^{(n+1)} - a_D^{(n)} .

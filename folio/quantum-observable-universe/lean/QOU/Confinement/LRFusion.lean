@@ -100,7 +100,7 @@ instance contentAdditive_fromUnion (ydZ ydN : YoungDiagram) :
     not in the definition.** The `.md`
     ([`conj:diagrammatic-double-magic-lr-fusion`](../../../observations/diagrammatic-double-magic-lr-fusion.md))
     opens *"Let `Z, N ∈ 𝔐`"* — both constituent levels are drawn from the magic
-    set — and only then invokes `prop:categorical-neutrality-saturated-shells`
+    set — and only then invokes `conj:categorical-neutrality-saturated-shells`
     for self-conjugacy. The definition here carried the self-conjugacy alone, so
     "double magic" meant "both constituents self-conjugate", with no magic
     number involved anywhere. Under that reading the **empty** composite

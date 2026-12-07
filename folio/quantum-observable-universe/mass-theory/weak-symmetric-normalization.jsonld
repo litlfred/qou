@@ -5,19 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-weak-symmetric-normalization",
+  "@id": "papers/quantum-observable-universe/blocks/def-weak-symmetric-normalization",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:weak-symmetric-normalization",
-  "kind": "conjecture",
-  "title": "Weak-sector symmetric-channel Plancherel normalization $\\mathcal{N}_{\\rm sym}(q)$",
-  "uses": [
-    "papers/quantum-observable-universe/blocks/conj-gram-determinant-plancherel-ratio",
-    "papers/quantum-observable-universe/blocks/prop-weak-spectral-completeness",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
-  ],
+  "label": "def:weak-symmetric-normalization",
+  "kind": "definition",
+  "title": "Symmetric-channel polynomial $\\mathcal{N}_{\\rm sym}(q)$",
   "tags": [
     "plancherel",
     "weak-coupling",
@@ -26,6 +21,9 @@
     "n-sym",
     "nv-1",
     "categorical-normalization"
+  ],
+  "defines": [
+    "weak-symmetric-normalization"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.weak_symmetric_normalization",
   "text": "weak-symmetric-normalization.md",

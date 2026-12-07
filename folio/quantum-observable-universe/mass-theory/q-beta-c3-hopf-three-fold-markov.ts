@@ -1,7 +1,7 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-beta-c3-hopf-three-fold-markov",
+export default remark({
+  label: "rem:q-beta-c3-hopf-three-fold-markov",
   lean: {
     ref: "qou:QOU.BraidKnot.q_beta_c3_hopf_three_fold_markov",
     validation: "not_checked",
@@ -33,6 +33,7 @@ export default proposition({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Reclassified from a proposition to a remark: its only support is a fit or a comparison with measured data, so it is not proved (owner card 2026-12-07, thread \"Write mass-theory narrative proofs\")." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     {
       kind: "status",

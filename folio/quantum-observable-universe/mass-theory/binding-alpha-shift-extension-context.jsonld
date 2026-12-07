@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Setting, candidate invariants, and open problems for the $A \\ge 3$ binding extension",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-binding-alpha-shift-extension"
+    "papers/quantum-observable-universe/blocks/rem-binding-alpha-shift-extension"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-binding-alpha-shift-extension",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-binding-alpha-shift-extension",
   "tags": [
     "binding",
     "alpha-shift",

@@ -1,5 +1,4 @@
-import QOU.MassTheory.tau_leptonic_universality
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import QOU.Transcendental.MassTheory.TauLeptonicUniversalityReal.PhaseSpaceRealAtOne
 
 /-!
 # Real-logarithm specialisation of tau leptonic universality
@@ -10,23 +9,15 @@ Specialises the algebraic `QOU.Archimedean.phaseSpace` and
 inside the `QOU/Transcendental/` analytic boundary (`qou-dk7p`).
 
 -- Ref: [leitner2026] predicted-spectra/tau-leptonic-universality.md; bean `qou-dk7p`.
--/
 
+The earlier steps of this file are a chain of modules under `TauLeptonicUniversalityReal/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 tau_leptonic_universality_real
+-/
 set_option autoImplicit false
 
 namespace QOU.Archimedean
-
-/-- Real-analytic leptonic phase-space factor `f(x) = phaseSpace Real.log x`. -/
-noncomputable abbrev phaseSpaceReal (x : ℝ) : ℝ :=
-  phaseSpace Real.log x
-
-/-- Real boundary value `phaseSpaceReal 0 = 1`. -/
-theorem phaseSpaceReal_at_zero : phaseSpaceReal 0 = 1 :=
-  phaseSpace_at_zero Real.log
-
-/-- Real boundary value `phaseSpaceReal 1 = 0`. -/
-theorem phaseSpaceReal_at_one : phaseSpaceReal 1 = 0 :=
-  phaseSpace_at_one Real.log Real.log_one
 
 /-- Real-analytic tau leptonic universality specialised to `Real.log`. -/
 theorem tau_leptonic_universality_real [ctx : TauLeptonicContext ℝ Real.log] :

@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:binding-functional-is-the-log",
+  proofs: ["prf:binding-functional-is-the-log"],
   title:
     "Only the logarithmic binding functional is extensive; the linear rival fails by $-\\alpha(1-x)(1-y)$ and carries a ceiling",
   lean: {

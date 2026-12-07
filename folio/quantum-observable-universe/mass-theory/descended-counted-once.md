@@ -1,4 +1,4 @@
-*Let $\alpha^{(n)} \in \mathrm{End}_{\mathbf{C}}(A_n)$ be the level-$n$ integrand of [the mass identity](#def:mass-identity) on the jet tower, with ascent $\ell_n$, [descent](#lem:descent) $\mathfrak{d}_{n+1}$, $\mathfrak{d}_{n+1}\circ\ell_n = \mathrm{id}$, and [descent involution](#def:descent-involution) $\hat\tau_n = \ell_n\circ\mathfrak{d}_{n+1}$. Suppose the integrand descends, $\mathfrak{d}_{n+1}(\alpha^{(n+1)}) = \alpha^{(n)}$. Then the descended component at level $n+1$ is the level-$n$ trace,*
+*Let $\alpha^{(n)} \in \mathrm{End}_{\mathbf{C}}(A_n)$ be the level-$n$ integrand of [the mass identity](#def:mass-identity) on the jet tower, with ascent $\ell_n$, [descent](#lem:descent) $\mathfrak{d}_{n+1}$, $\mathfrak{d}_{n+1}\circ\ell_n = \mathrm{id}$, and [descent projection](#def:descent-involution) $\hat\tau_n = \ell_n\circ\mathfrak{d}_{n+1}$. Suppose the integrand descends, $\mathfrak{d}_{n+1}(\alpha^{(n+1)}) = \alpha^{(n)}$. Then the descended component at level $n+1$ is the level-$n$ trace,*
 
 $$
   \mathrm{tr}\bigl(\hat\tau_n(\alpha^{(n+1)})\bigr) = \mathrm{tr}\,\alpha^{(n)},

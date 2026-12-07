@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "The $c_3$ mass gap and continuum hyperbolic geometry: the $\\pi/3$ Lobachevsky saddle as geometric envelope",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov"
+    "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-q-beta-c3-hopf-three-fold-markov",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-q-beta-c3-hopf-three-fold-markov",
   "tags": [
     "mass-theory",
     "q-beta",

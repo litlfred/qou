@@ -163,6 +163,23 @@
         "reviewed_at": "2026-11-21T08:18:25.213Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'our' reworded to 'the framework's'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: wenzl-bridge-applicability-qou-proof.md:11 'H_n(R, q) = End_H(V^{⊗n})' (false for n>2, cf. lean:38-41); proof.md:28-29 'z · dim_q V = 1, equivalent to z = 1/(√q + 1/√q)' — convention C; under D z·[2]=q²"
+      },
+      {
+        "field_hash": {
+          "md": "9cb1bcb63779",
+          "ts": "58292b27d24e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:22:03.000Z",
+        "reviewed_sha": "106dc55e0c0e11394c2d84c72366480476619891",
+        "evidence": "Both cited errors are fixed: Step 1 now states H_n(R,q) ↠ End_H(V^{⊗n}) (iso only for n ≤ 2; Temperley–Lieb quotient for rank-2 V, blocks with >2 rows killed), and Step 2 uses z = q²/[2]_q = q³/(q²+1) (convention D), consistent with z_GL = qz = Q²(1−Q)/(1−Q²). Step 2 now explains the Markov property via the partial trace over the last strand; Step 3 states uniqueness for fixed z and identifies the categorical trace with tr_M; Step 4 identifies Wenzl's trace by the same uniqueness. Rests on the cited Chlouveraki/Juyumaya uniqueness theorem, which the Lean takes as a hypothesis."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -340,6 +357,23 @@
         "severity": "major",
         "evidence": "The proof closes on an assert-by-denial: \"The trace is *forced*, not assumed: every step is dictated by the QOU substrate axioms plus the Chlouveraki HDR uniqueness theorem.\" Steps 1-4 have already established uniqueness; the sentence adds emphasis, not content, and italicises the denial.",
         "notes": "proposed: state the positive claim, e.g. \"Every step is dictated by the QOU substrate axioms together with the Chlouveraki HDR uniqueness theorem.\" (structural rather than mechanical because the sentence sits immediately before the QED box and the author may intend it as the scope line)."
+      },
+      {
+        "field_hash": {
+          "md": "9cb1bcb63779",
+          "ts": "58292b27d24e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:22:03.000Z",
+        "reviewed_sha": "106dc55e0c0e11394c2d84c72366480476619891",
+        "evidence": "The closing 'forced, not assumed' denial is replaced by a positive statement of the inputs and a consistency check (two-row vanishing)."
       }
     ],
     "trap-rhetorical-pivot": [

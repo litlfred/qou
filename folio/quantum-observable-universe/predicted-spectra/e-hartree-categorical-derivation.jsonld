@@ -16,14 +16,14 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
     "papers/quantum-observable-universe/blocks/prop-alpha-em-shift-multiplicative-chain",
-    "papers/quantum-observable-universe/blocks/prop-h2-lp-dual-binding",
-    "papers/quantum-observable-universe/blocks/prop-ilp-covalent-bond",
+    "papers/quantum-observable-universe/blocks/conj-h2-lp-dual-binding",
+    "papers/quantum-observable-universe/blocks/rem-ilp-covalent-bond",
     "papers/quantum-observable-universe/blocks/prop-lp-dual-stability",
     "papers/quantum-observable-universe/blocks/prop-spectral-sequence-collapse",
     "papers/quantum-observable-universe/blocks/cor-commutative-chirality-vanishes",
     "papers/quantum-observable-universe/blocks/conj-bohr-radius-categorical",
     "papers/quantum-observable-universe/blocks/prop-force-carrier-bring-uniqueness",
-    "papers/quantum-observable-universe/blocks/prop-phi-q-tower-algebraic-stratification"
+    "papers/quantum-observable-universe/blocks/rem-phi-q-tower-algebraic-stratification"
   ],
   "tags": [
     "tier:E",
