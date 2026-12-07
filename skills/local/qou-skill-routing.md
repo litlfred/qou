@@ -46,7 +46,7 @@ When a user request arrives, route to the right skill(s):
 | "audit lean / completeness / coverage" | `local/lean-completeness-audit` | collaborator |
 | "meat / typed sub-claims / holds:Prop placeholder / bulk-split / docstring enrichment" | `local/lean-substantive-pass` | collaborator |
 | "simplify / streamline proofs" | `local/proof-simplifier` | collaborator |
-| "validate LaTeX" | `local/latex-validation` | reader |
+| "validate LaTeX" | `local/latex-validation` (qou overlay of sci `latex-validation`) | reader |
 | "validate content objects" | `local/content-validation` | reader |
 | "build content → LaTeX" | `local/content-validation` | reader |
 | "add / edit content block" | `local/content-validation` + relevant skill | collaborator |
@@ -80,7 +80,7 @@ When a user request arrives, route to the right skill(s):
 | "egress / 403 / blocked host / firewalled / can't download / data server unreachable / clone mirror" | `local/sandbox-egress` (route table: github clone, wheel-bundled data, env overrides) | reader |
 | "generate docs / build docs / schema docs" | `local/docs-generation` | reader |
 | "build paper / compile PDF / render HTML" | `local/docs-generation` | reader |
-| "latex build cache / slow latex build / faster pdf / install tex / get a TeX engine / quick feature build / changed-chapter preview / why isn't the preamble or diagram cached" | `local/latex-build-cache` (findings: caches that failed + what works — install-tex, feature-build) | collaborator |
+| "latex build cache / slow latex build / faster pdf / install tex / get a TeX engine / quick feature build / changed-chapter preview / why isn't the preamble or diagram cached" | `local/latex-build-cache` (qou overlay of sci `latex-build-cache`: caches that failed + what works — install-tex, feature-build) | collaborator |
 | "TypeDoc / type docs / dependency graph" | `local/docs-generation` | reader |
 | "diff / changes / what changed / undo" | `local/diff` | reader |
 | "watch / watch main / watch upstream / watch this PR / watch branch X / what's landing" | `local/watch` | reader |
@@ -100,10 +100,10 @@ When a user request arrives, route to the right skill(s):
 | "publication readiness / final check" | All tiers: local + `peer-review` + `skill_fetch("academic-pipeline/integrity-verification")` | collaborator |
 | "check claim / evidence quality" | `local/scientific-accuracy` → `sci-critical-thinking` → `skill_fetch("deep-research")` | reader |
 | "fact-check / source verification" | `skill_fetch("deep-research")` (fact-check mode) | reader |
-| "audit rendering / check rendering / rendering issues" | `local/rendering-auditor` | reader |
+| "audit rendering / check rendering / rendering issues" | `local/rendering-auditor` (qou overlay of sci `rendering-auditor`) | reader |
 | "rendering QC / visual check / overfull hbox" | `local/rendering-auditor` | reader |
 | "notation check / symbol audit / register compliance" | `local/rendering-auditor` (pass 2) + `local/ontologist` | reader |
-| "fix rendering / rendering fix / quick fix" | `local/rendering-fixes` | reader |
+| "fix rendering / rendering fix / quick fix" | `local/rendering-fixes` (qou overlay of sci `rendering-fixes`) | reader |
 | "check markdown render / GitHub view / proof markdown" | `local/markdown-render-check` | reader |
 | "one voice / status leak / TODO in prose / strip emoji / scholarly voice" | `local/one-voice-audit` (sweep) + `local/one-voice-style-guide` (author voice profile) | collaborator |
 | "watch one-voice / voice + AI slop + fit + framework + wall / QA reports per block / staleness map" | `local/one-voice-integration-watcher` | collaborator |

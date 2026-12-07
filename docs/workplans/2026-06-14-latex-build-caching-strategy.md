@@ -353,7 +353,7 @@ memoize, when enabled, additionally needs `-shell-escape` on every
 Real-engine testing (texlive-full 2023, installed in-sandbox via
 `scripts/install-tex.sh`) refuted both layers. **The default build is
 plain inline-preamble + full latexmk; there is no preamble or diagram
-cache.** Authoritative findings: [`.claude/skills/local/latex-build-cache.md`](../../.claude/skills/local/latex-build-cache.md) §Negative results.
+cache.** Authoritative findings: the folio-assistant-sci skill [`latex-build-cache`](../../folio-assistant-sci/skills/content/folio-paper-adapter/latex-build-cache.md) §Negative results (qou's overlay, with qou's numbers: [`.claude/skills/local/latex-build-cache.md`](../../.claude/skills/local/latex-build-cache.md)).
 
 | Mechanism | Verdict | Root cause |
 |-----------|---------|-----------|
