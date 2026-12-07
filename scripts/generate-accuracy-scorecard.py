@@ -881,8 +881,10 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
         return _m(x["sigma_exp"]) / abs(_m(x["exp"]))
     f = (1 + o) ** -2
     q_v = q_sc * f
-    neutron_best = {"m_n_MeV": _m(obs["m_n_MeV"]["pred"]) - q_sc + q_v, "q_beta_base_MeV": q_v,
-                    "delta_m_np_MeV": _m(obs["delta_m_np_MeV"]["pred"]) - q_sc + q_v}
+    # Retired 2026-12-07 (owner card "Restate blocks and retire the rows"): under reading R2 a
+    # vertex factor acts on the rate, not on Q, so no "best" vertex cell is shown. Snapshot in
+    # fsh-guts retired-blocks/accuracy/2026-12-07 (vertex-on-q-accuracy-rows.md).
+    neutron_best: dict[str, mpf] = {}
     link = f"#table-34a-free-neutron-conditional-split-weak-couplings-g_a0-v_ud-kms-passivity-gamma_p-neutron-lifetime-tau_n--transfer-matrix-benchmarks"
     rows: list[str] = []
     for key, (src, tag) in _OBS_SOURCES.items():
@@ -944,16 +946,6 @@ def _observational_target_block(root: Path, obs: dict[str, Any], ame: list[dict[
 {chr(10).join(rows)}
 
 *Rows with no observational target error.* Rows whose comparison is an exact identity (the charge $Q$, $\Gamma_p = 0$), a sign, a count or a qualitative criterion (BBN gaps, fusion signs, scattering-length signs, ${{}}^1S_0$ flip, VSEPR bond-count criteria, rank and multiplet structure) have no experimental interval to set against: the target is `0` for the exact ones and undefined for the qualitative ones. Rows whose experimental value is itself a model output or carries no recorded uncertainty in the witness (Seifert and Chern–Simons $\alpha^{{-1}}$, $\tau_n$, $g_A^{{(0)}}$, $|V_{{ud}}|$, $|V_{{us}}|$, the $\mu_p/\mu_n$ moments, $\alpha$-decay half-lives, the WKB and fusion rows, $\Gamma({{}}^8\mathrm{{Be}})$) are not in the table: their $\sigma_{{\mathrm{{exp}}}}$ is not carried in the scorecard witnesses, and adding them needs those witnesses extended, not a number typed here.
-
-**What the Conditional neutron improvement does and does not move.** The one-sided weak-vertex factor $(1+o)^{{-2}}$, $o = \tanh\ln q_0 = {_fmt_fixed(o, 6)}$, multiplies the free-neutron $Q$ only. It is Conditional on `conj:one-sided-vertex-normalisation` (exponent 2 and the replace-the-average step are not derived; selected after a first null, so a selection flag), never Derived. Its effect on the consumers, from the committed comparison run (scored / Conditional, mean and median error):
-
-| Consumer | Scored (mean / median) | With the Conditional neutron (mean / median) |
-|---|---:|---:|
-{chr(10).join(mass_rows)}
-{chr(10).join(beta_rows)}
-| Binding energy $B_{{\mathrm{{pred}}}}$, 2542 nuclei | `6.107%` mean | `6.107%` mean (byte-identical: $B$ does not use $m_n$) |
-
-Reading: the factor repairs the neutron rest mass (`+177 ppm` to `-4.5 ppm`) and with it every absolute nuclear mass, about `0.010` points of mean error; it does **not** change the binding error at all. For the composite $\beta^-$ $Q$ of nuclei it shifts every transition by the same `0.170 MeV`, which is `1.1%`, `2.0%`, `3.3%` and `8.7%` of the median $Q$ in the four mass bands (from the $Q_n/Q$ ratios of Section 1b), against model errors of `71%` to `301%`; the median ruled-law error rises from `82.0%` to `84.6%` while the mean falls, because the composite error is a binding difference. Comparison run and consumers: [`computations/probes/shifted_nucleon_mass/`](computations/probes/shifted_nucleon_mass/), [audit](docs/audits/2026-12-06-shifted-nucleon-mass-consumers.md); the weak-vertex candidates and their backups are in Table 3.4a.
 
 """
 
@@ -2052,42 +2044,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _mn_sc_rel = (_m(_mn_o["pred"]) - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
     _vf = json.loads((REPO_ROOT / "computations/probes/neutron_vertex_factor/result.json").read_text())
     _o = _m(_vf["o"])
-    _vf_note = (
-        "exponent 2 (vertex count) and the replace-the-average step are underived; selected after a first null "
-        f"(`{_vf['hits_within_1pct']}` hits within 1 % vs null `{_fmt_fixed(_m(_vf['null_hits_expected']), 2)}`), so a selection flag, not a prediction"
-    )
-    for _vlabel, _vmult, _vrole in (
-        ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`); **handed, not reversal-consistent as a factor on $Q$** (reversal acts as $q\\mapsto q^{-1}$ and maps it to $(1-o)^{-2}$; static reading only through $q^{-2}$ in $E_0$, [audit](docs/audits/2026-12-07-neutron-static-reading.md))"),
-        ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
-        ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
-        ("1/(1+o\\oplus o)", 1 / (1 + 2 * _o / (1 + _o ** 2)), "backup: composed-rapidity reading, differs from the product reading by exactly $1+o^2$ (Lean `sq_one_add_eq_compose`, class `ComposedRapidityVertex`)"),
-        ("1/((1+qo)(1+o/q))", 1 / ((1 + ((1 + _o) / (1 - _o)) ** _m("0.5") * _o) * (1 + _o / ((1 + _o) / (1 - _o)) ** _m("0.5"))), "backup: quantum Hilbert-series reading $1/(1+[2]_q o+o^2)$ from the $U_q(\\mathfrak{su}_2)$ Hilbert series $\\sum[n+1]_q t^n$ at $t=-o$ (Lean `hilbert_factor`, class `QuantumHilbertVertex`); counted in the selection null set, F_req was seen before it was written"),
-    ):
-        _q_v = _q_sc * _vmult
-        _mn_v = _m(_mn_o["pred"]) - _q_sc + _q_v
-        _dnp_exp = _m(obs["delta_m_np_MeV"]["exp"])
-        _dnp_v = _m(obs["delta_m_np_MeV"]["pred"]) - _q_sc + _q_v
-        _dnp_rel = (_dnp_v - _dnp_exp) / _dnp_exp
-        _mn_v_rel = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["exp"])
-        _mn_v_pull = (_mn_v - _m(_mn_o["exp"])) / _m(_mn_o["sigma_exp"])
-        beta_bench_rows.append(
-            f"| Neutron $m_n$, labelled comparison with one-sided weak vertex ${_vlabel}$ | $m_p + m_e + Q\\cdot{_vlabel}$, $o = \\tanh\\ln q = {_fmt_fixed(_o, 6)}$ | "
-            f"`{_fmt_fixed(_mn_v, 6)} MeV` | `{_fmt_fixed(_m(_mn_o['exp']), 6)} MeV` | "
-            f"`{_fmt_rel_human(_mn_v_rel)}` | `{_fmt_ppq(_mn_v_rel)}` | `{_fmt_fixed(_mn_v_pull, 1, signed=True)}σ` | "
-            f"{_st('m_n_one_sided_vertex')}: {_vrole}; conditional on `C1–C3` and `{'ComposedRapidityVertex' if 'oplus' in _vlabel else ('QuantumHilbertVertex' if '(1+qo)' in _vlabel else 'TwoVertexOneSided')}` (`conj:one-sided-vertex-normalisation`); {_vf_note}; "
-            f"$Q$ moves `{_fmt_fixed(_q_sc, 6)}` to `{_fmt_fixed(_q_v, 6)} MeV`; downstream $\\Delta m_{{np}}$ becomes `{_fmt_fixed(_dnp_v, 6)} MeV` (`{_fmt_rel_human(_dnp_rel)}` against the scored `{_fmt_rel_human((_m(obs['delta_m_np_MeV']['pred']) - _dnp_exp) / _dnp_exp)}`); never Derived, the scored $m_n$ row is unchanged; "
-            f"[audit](docs/audits/2026-12-06-weak-vertex-factor-on-neutron-q.md); agreement [discrepant]({gl_rel}) |"
-        )
     obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
-    _qb = obs["q_beta_base_MeV"]
-    _qb_v = _m(_qb["pred"]) - _q_sc + _q_sc * (1 + _o) ** -2
-    _qb_rel = (_qb_v - _m(_qb["exp"])) / _m(_qb["exp"])
-    beta_bench_rows.append(
-        f"| Neutron $\\beta$-decay $Q$, labelled comparison with one-sided weak vertex $(1+o)^{{-2}}$ | $Q\\cdot(1+o)^{{-2}}$ | "
-        f"`{_fmt_fixed(_qb_v, 5)} MeV` | `{_fmt_fixed(_m(_qb['exp']), 5)} MeV` | `{_fmt_rel_human(_qb_rel)}` | `{_fmt_ppq(_qb_rel)}` | "
-        f"n/a | "
-        f"{_st('m_n_one_sided_vertex')}: conditional on `C1–C3` and `TwoVertexOneSided`; exponent 2 underived, selection flag as in the $m_n$ rows; scored $Q$ row unchanged; never Derived; agreement [discrepant]({gl_rel}) |"
-    )
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
         f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "
