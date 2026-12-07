@@ -26,3 +26,6 @@ Same FCC sites and radial order as production (`build_fcc_shell_ordering`), same
 
 ## Bar for a wiring card (per arm A or B)
 All four must hold: α median ≤ 90 %; α rough part median ≤ 2.5 MeV; binding mean ≤ 6.34 % (production + 0.5 points); β⁻ median ≤ 126.4 % (production + 5 points). An arm that passes goes to the owner as a card; nothing is wired by this probe.
+
+## Amendment 1 (2026-12-07, before any arm number; run time only)
+The folded-Yukawa shell term costs about 1–7 s per call, so evaluating it on each arm's own pre-shell binding would take hours. For every arm the shell term is taken from the production row (`B_shell_MeV`), so the arms differ only in their strong part. To bound what this changes, every 10th nuclide also records the shell term recomputed on the arm's own pre-shell binding, and the audit reports the median and largest difference. Bars and predictions are unchanged.

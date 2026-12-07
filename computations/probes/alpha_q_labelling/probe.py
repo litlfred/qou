@@ -98,57 +98,85 @@ def ff(n, r):
 
 
 def strong_shell_avg(A, comp, is_p_P):
-    """Exact expectation over uniform placements of arm P's per-shell proton counts inside each shell."""
+    """Exact expectation over uniform placements of arm P's per-shell proton counts inside each shell.
+
+    The probability of a cell's label pattern depends only on which shells its vertices lie in, so
+    each cell is reduced to a key of shell indices and the exact Fraction is memoised per key."""
     pts = pts_for(A)
     sk = [shell_key(p) for p in pts]
     m = collections.Counter(sk)
     k = collections.Counter(sk[i] for i in range(A) if is_p_P[i])
-    memo = {}
+    pat_memo = {}
 
-    def prob(verts, labels):
+    def prob(shells, labels):
         cnt = collections.defaultdict(lambda: [0, 0])
-        for v, lab in zip(verts, labels):
-            cnt[sk[v]][0 if lab else 1] += 1
-        key = tuple(sorted((s, a, b) for s, (a, b) in cnt.items()))
-        if key not in memo:
+        for s_, lab in zip(shells, labels):
+            cnt[s_][0 if lab else 1] += 1
+        key = tuple(sorted((s_, a, b) for s_, (a, b) in cnt.items()))
+        pr = pat_memo.get(key)
+        if pr is None:
             pr = Fraction(1)
-            for s, a, b in key:
-                ms, ks = m[s], k[s]
-                pr *= Fraction(ff(ks, a) * ff(ms - ks, b), ff(ms, a + b))
-            memo[key] = pr
-        return memo[key]
+            for s_, a, b in key:
+                pr *= Fraction(ff(k[s_], a) * ff(m[s_] - k[s_], b), ff(m[s_], a + b))
+            pat_memo[key] = pr
+        return pr
+
+    cell_memo = {}
 
     def p_count(verts, want):
-        tot = Fraction(0)
-        for labels in itertools.product((True, False), repeat=len(verts)):
-            if sum(labels) in want:
-                tot += prob(verts, labels)
-        return tot
+        shells = tuple(sorted(sk[v] for v in verts))
+        key = (shells, want)
+        r = cell_memo.get(key)
+        if r is None:
+            r = Fraction(0)
+            for labels in itertools.product((True, False), repeat=len(shells)):
+                if sum(labels) in want:
+                    r += prob(shells, labels)
+            cell_memo[key] = r
+        return r
 
-    e = mp.fsum((EV.b_pair_mev * mpf(p_count((u, v), (1,)).numerator) / p_count((u, v), (1,)).denominator)
-                + B_LIKE * (1 - mpf(p_count((u, v), (1,)).numerator) / p_count((u, v), (1,)).denominator)
-                for u, v, _c in comp["edge_caps"])
-    f = mp.fsum(c * mpf(fr.numerator) / fr.denominator for i, j, kk, c in comp["tri_caps"]
-                for fr in [p_count((i, j, kk), (1, 2))])
-    t = mp.fsum(c * mpf(fr.numerator) / fr.denominator for i, j, kk, mm, c in comp["tet_caps"]
-                for fr in [p_count((i, j, kk, mm), (2,))])
-    hs = Fraction(0)
-    hterms = []
-    for _u, _v, t1, t2, c in comp["hinge_caps"]:
-        verts = sorted(set(t1) | set(t2))
-        pos = {v: n for n, v in enumerate(verts)}
-        tot = Fraction(0)
-        for labels in itertools.product((True, False), repeat=len(verts)):
-            if sum(labels[pos[x]] for x in t1) == 2 and sum(labels[pos[x]] for x in t2) == 2:
-                tot += prob(verts, labels)
-        hterms.append(c * mpf(tot.numerator) / tot.denominator)
-    del hs
-    return e / 2 + W_FACE * f + W_TET * t + EV.w_hinge * mp.fsum(hterms)
+    def hinge_p(t1, t2):
+        shared = sorted(set(t1) & set(t2))
+        o1 = sorted(set(t1) - set(shared))
+        o2 = sorted(set(t2) - set(shared))
+        sh = tuple(sorted(sk[v] for v in shared))
+        a1 = tuple(sorted(sk[v] for v in o1))
+        a2 = tuple(sorted(sk[v] for v in o2))
+        key = ("h", sh, tuple(sorted((a1, a2))))
+        r = cell_memo.get(key)
+        if r is None:
+            shells = sh + a1 + a2
+            ns, n1 = len(sh), len(a1)
+            r = Fraction(0)
+            for labels in itertools.product((True, False), repeat=len(shells)):
+                c0 = sum(labels[:ns])
+                if c0 + sum(labels[ns:ns + n1]) == 2 and c0 + sum(labels[ns + n1:]) == 2:
+                    r += prob(shells, labels)
+            cell_memo[key] = r
+        return r
+
+    def mpq(fr):
+        return mpf(fr.numerator) / fr.denominator
+
+    e = mp.fsum(EV.b_pair_mev * mpq(pm) + B_LIKE * (1 - mpq(pm))
+                for u, v, _c in comp["edge_caps"] for pm in [p_count((u, v), (1,))])
+    f = mp.fsum(c * mpq(p_count((i, j, kk), (1, 2))) for i, j, kk, c in comp["tri_caps"])
+    t = mp.fsum(c * mpq(p_count((i, j, kk, mm), (2,))) for i, j, kk, mm, c in comp["tet_caps"])
+    h = mp.fsum(c * mpq(hinge_p(t1, t2)) for _u, _v, t1, t2, c in comp["hinge_caps"])
+    return e / 2 + W_FACE * f + W_TET * t + EV.w_hinge * h
 
 
-def binding(Z, N, strong):
-    B = strong - mpf(coulomb_energy_mev(Z, Z + N))
-    return B + SH.delta_b(Z, N, B)
+SHELL_ROW = {(r["Z"], r["N"]): (mpf(r["B_shell_MeV"]) if r.get("B_shell_MeV") else mpf(0))
+             for r in MT["data"]["rows"] if r.get("B_pred_MeV") is not None}
+EC_CACHE = {}
+
+
+def binding(Z, N, strong, own_shell=False):
+    """Amendment 1: production shell term from the row; own_shell=True recomputes it on this pre-shell B."""
+    if (Z, N) not in EC_CACHE:
+        EC_CACHE[(Z, N)] = mpf(coulomb_energy_mev(Z, Z + N))
+    B = strong - EC_CACHE[(Z, N)]
+    return B + (SH.delta_b(Z, N, B) if own_shell else SHELL_ROW[(Z, N)])
 
 
 def compute_chunk(i: int, n_chunks: int) -> None:
@@ -165,7 +193,11 @@ def compute_chunk(i: int, n_chunks: int) -> None:
                "B": binding(Z, N, strong_shell_avg(A, comp, isP))}
         s6 = [strong_of(comp, label_pair(A, z, pr)) for pr in itertools.combinations(CLASSES, 2)]
         row["B2"] = binding(Z, N, mp.fsum(s6) / 6)
-        out[f"{Z},{N}"] = {a: mp.nstr(v, 20) for a, v in row.items()}
+        rec = {a: mp.nstr(v, 20) for a, v in row.items()}
+        if n % 10 == 0:
+            strongs = {"A": strong_of(comp, label_A(A, z)), "B": strong_shell_avg(A, comp, isP), "B2": mp.fsum(s6) / 6}
+            rec["own_shell_minus_row"] = {a: mp.nstr(binding(Z, N, st, True) - row[a], 12) for a, st in strongs.items()}
+        out[f"{Z},{N}"] = rec
         if n % 100 == 0:
             print("chunk", i, "progress", n, len(keys), flush=True)
     (HERE / f"part-{i}-of-{n_chunks}.json").write_text(json.dumps(out) + "\n")
