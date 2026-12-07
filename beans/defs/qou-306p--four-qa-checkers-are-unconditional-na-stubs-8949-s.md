@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-27T10:33:43Z
-updated_at: 2026-12-07T16:10:00Z
+updated_at: 2026-12-07T19:10:00Z
 parent: qou-5vkl
 ---
 
@@ -326,3 +326,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 litlfred/cat-harness-tools#2648 replaces the stub with a real check (cross-chapter uses[] into a LATER chapter of the SAME paper; foreshadows[] exempt; unlisted → n/a). Measured on qou main 9c4af644b: 4491 pass / 287 fail / 70 n/a.
 detangler-archimedean-wall: still a stub, and its hard-coded chapter list (archimedean-universe/, quantum-universes/ ...) no longer matches qou's chapters. Implement (with folio-supplied wall data) or retire is put to the owner.
 STUB_CRITERIA (computations/ab_methodology_metrics.py): left as is. The two proof criteria are retired, but their historical n/a entries remain in the sidecars, so removing them would let M5 publish a diluted number again. Only the reason strings (old line numbers) are stale.
+
+## 2026-12-07 — detangler-archimedean-wall retired (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, owner card 2026-12-07 "Yes, all of them")
+Second commit on cat-harness-tools#2648 removes the checker, its dispatch entry and DETANGLER_ARCHIMEDEAN_WALL; tests pin it stays retired with the axis opened. Both 89wq stubs are resolved once #2648 merges and qou re-pins. Close then.
