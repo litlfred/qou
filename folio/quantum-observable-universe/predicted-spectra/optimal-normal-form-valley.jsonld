@@ -12,7 +12,7 @@
   ],
   "label": "thm:optimal-normal-form-valley",
   "kind": "theorem",
-  "title": "Optimal Gröbner–Shirshov normal form has exactly $A$ terms in the valley of stability",
+  "title": "A prefix-closed normal-form support collapses to exactly $A$ terms under $I_8 + I_9$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-gs-quotient-ideals-I8-I9",
     "papers/quantum-observable-universe/blocks/prop-shell-closure-normal-form"

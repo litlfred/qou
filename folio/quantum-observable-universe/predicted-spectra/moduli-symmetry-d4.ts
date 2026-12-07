@@ -22,6 +22,7 @@ export default proposition({
     "prop:bar-t-duality-aether",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Wording fixed (owner card 2026-12-07, 'Draft all fixes as PRs'): sigma: q -> iq has order 4, so 'the two natural involutions' is now 'a rotation of order 4 and an involution'." },
     {
       kind: "caveat",
       date: "2026-11-29",

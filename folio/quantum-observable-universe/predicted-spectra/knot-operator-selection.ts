@@ -6,6 +6,7 @@ export default proposition({
   title: "Knot operator selection via Frobenius dual",
   uses: ["prop:rj-canonical-inner-product", "def:breit-wheeler-pair-production"],
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Statement wording (owner card 2026-12-07, 'Draft all fixes as PRs'): the torus-knot labelling of irreps in (i) and the minimum-action selection in (iv) were unproved; both are now stated as modelling assumptions." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration knot_operator_selection is a proposition naming the conjunction of the four claims over free data and is not proved; none of the spectral decomposition, channel sum, Frobenius non-degeneracy or minimum-action selection is formalised for H_r(q)." },
     {
       kind: "caveat",
