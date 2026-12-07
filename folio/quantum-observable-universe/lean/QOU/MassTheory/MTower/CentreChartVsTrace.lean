@@ -8,7 +8,7 @@ import Mathlib.Data.Matrix.Basis
 /-!
 # The production chart `E_Z` against the Markov trace: the exact gap
 
-Pure algebra over a commutative ring (an ordered field only for the last statement); no measured
+Pure algebra over a commutative ring (an ordered ring for `chart_eq_one_iff`); no measured
 value. Owner, 2026-12-07: "derive, dont assume"; card "Yes, compare E_Z to the trace".
 
 **Setting.** A semisimple tower level is a sum of matrix blocks `J` of dimension `d_J`. A Markov
@@ -31,7 +31,7 @@ trace only through its quadratic denominator.
 
 * `chart_gap_lagrange`: `2 (tr 1 · tr((E_Z A)²) − tr(A)²) = Σ_{I,J} c_I c_J (u_I − u_J)²`.
   The chart's deficit from `1` is **exactly** the Plancherel variance of `E_Z(A)` over the blocks.
-* `chart_eq_one_iff`: with positive masses (ordered field), `x(A) = 1` iff `E_Z(A)` is a scalar
+* `chart_eq_one_iff`: with positive masses (ordered ring), `x(A) = 1` iff `E_Z(A)` is a scalar
   on the blocks in play.
 * `chart_minimal`: for a minimal idempotent `P` of block `λ` (`t_J = δ_{Jλ}`), `tr P = w_λ` and
   `tr(P)² = c_λ · tr((E_Z P)²)`, so `x(P) · tr 1 = c_λ = d_λ · tr P`. The chart reads the
@@ -60,7 +60,7 @@ theorem chart_gap_lagrange (s : Finset ι) (c u : ι → R) :
   ring
 
 /-- **The chart is `1` exactly when `E_Z(A)` is a scalar** (positive Plancherel masses). -/
-theorem chart_eq_one_iff {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+theorem chart_eq_one_iff {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
     (s : Finset ι) (c u : ι → F) (hc : ∀ i ∈ s, 0 < c i) :
     (∑ i ∈ s, c i * u i) ^ 2 = (∑ i ∈ s, c i) * (∑ i ∈ s, c i * u i ^ 2)
       ↔ ∀ i ∈ s, ∀ j ∈ s, u i = u j := by
@@ -114,9 +114,9 @@ minimal idempotent `P = E₁₁` does not satisfy `tr(a P b) tr(P) = tr(a P) tr(
 `a = E₂₁`, `b = E₁₂`. So the colour cut extends to a mixed shape only as a `d_λ × d_λ`
 transfer-matrix law, not as the scalar law of the one-row and one-column cables. -/
 theorem scalar_cut_fails_mixed :
-    let P : Matrix (Fin 2) (Fin 2) ℚ := Matrix.single 0 0 1
-    let a : Matrix (Fin 2) (Fin 2) ℚ := Matrix.single 1 0 1
-    let b : Matrix (Fin 2) (Fin 2) ℚ := Matrix.single 0 1 1
+    let P : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 0 0 1
+    let a : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 1 0 1
+    let b : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 0 1 1
     (a * P * b).trace * P.trace ≠ (a * P).trace * (P * b).trace := by
   intro P a b
   simp only [P, a, b, Matrix.single_mul_single_same, Matrix.trace_single_eq_same,
