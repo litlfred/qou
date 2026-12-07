@@ -3020,6 +3020,7 @@ import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import QOU.MassTheory.MTower.CentreChartVsTrace
+import QOU.MassTheory.MTower.CentreTraceChart
 import QOU.MassTheory.MTower.ColourWeightWenzl
 import QOU.MassTheory.MTower.CableTransferCut
 import QOU.MassTheory.MTower.SlotDividedPower
