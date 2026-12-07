@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "73dcb64a4ace",
+          "ts": "09d1257cfbe3",
+          "lean": "17329c6fc20a",
+          "lean_statement": "5e97b14771b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:40.076Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "ribbon_bond_colour_hecke: for Hecke generators with h=q-q^-1, Ocneanu-Markov tower with [2]z=q^2, one-row projector P, X ending on P and Y closing to mu P, tau(X(a R_sigma + b R_sigma^-1)Y) tau(P) [2]^(k+1) = (a q^((k+1)(k+2)) + b q^-((k+1)(k+2))) tau(X) tau(Y), every colour k+1>=1; with J^fr=[2]^(kn)tau and tau(P)[2]^k=[k+1] this is the statement. Verified by lean-direct (overlay), axioms standard."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:31:40.076Z"
+}

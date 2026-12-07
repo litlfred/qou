@@ -403,11 +403,56 @@ theorem kenPt_orthocentre (a b c : K × K) (hA : area2 a b c ≠ 0) :
   field_simp
   simp only [area2]; ring
 
+/-! ## The full statement, item by item
+
+`prop:facet-stellar-area-split` in the generality it asserts: items 1–3 over every commutative
+ring `R`, items 4–6 over every field `K` (the section variable) (item 5 with `2 ≠ 0`). -/
+
+/-- **`prop:facet-stellar-area-split`, all six items.** -/
+theorem facet_stellar_area_split_full (R : Type*) [CommRing R] :
+    -- Item 1: area additivity
+    (∀ p a b c : R × R, area2 a b c = area2 p a b + area2 p b c + area2 p c a) ∧
+    -- Item 2: energy is area² times |grad|², and each child's share
+    (∀ (g : R × R) (k : R) (p a b c : R × R),
+        cotEnergy2 g k a b c = area2 a b c ^ 2 * dot g g ∧
+        cotEnergy2 g k p a b * area2 a b c ^ 2 = area2 p a b ^ 2 * cotEnergy2 g k a b c) ∧
+    -- Item 3: linear precision at the centre
+    (∀ (g : R × R) (k : R) (p a b c : R × R),
+      (dot (sub p b) (sub a b) * area2 p c a + dot (sub p c) (sub a c) * area2 p a b) *
+          area2 p b c * (aff g k a - aff g k p) +
+        (dot (sub p a) (sub b a) * area2 p b c + dot (sub p c) (sub b c) * area2 p a b) *
+          area2 p c a * (aff g k b - aff g k p) +
+        (dot (sub p b) (sub c b) * area2 p c a + dot (sub p a) (sub c a) * area2 p b c) *
+          area2 p a b * (aff g k c - aff g k p) = 0) ∧
+    -- Item 4: one split and every finite tree of splits conserve the energy
+    (∀ E A a1 a2 a3 : K, A ≠ 0 → a1 + a2 + a3 = A → E * a1 / A + E * a2 / A + E * a3 / A = E) ∧
+    (∀ (t : Tri K), t.Additive → ∀ E : K, (t.leafEnergies E).sum = E) ∧
+    -- Item 5: the doubled Kennelly star with reversed sides is Kron-exact
+    (∀ x y z : K, (2 : K) ≠ 0 → x ≠ 0 → y ≠ 0 → z ≠ 0 → x * y + y * z + z * x ≠ 0 →
+        let s := x * y + y * z + z * x
+        let La := 2 * s / y
+        let Lb := 2 * s / z
+        let Lc := 2 * s / x
+        let W := La + Lb + Lc
+        W = 2 * s ^ 2 / (x * y * z) ∧ W ≠ 0 ∧
+          (-x + La * Lb / W = x ∧ -y + Lb * Lc / W = y ∧ -z + Lc * La / W = z)) ∧
+    -- Item 6: it is the cotangent refinement at the Kennelly q-barycentre
+    (∀ a b c : K × K,
+        dot (sub c b) (sub a b) * dot (sub a c) (sub b c) +
+          dot (sub a c) (sub b c) * dot (sub b a) (sub c a) +
+          dot (sub b a) (sub c a) * dot (sub c b) (sub a b) = area2 a b c ^ 2) ∧
+    (∀ a b c : K × K, area2 a b c ≠ 0 → dot (sub b a) (sub c a) ≠ 0 →
+        dot (sub c b) (sub a b) ≠ 0 → dot (sub a c) (sub b c) ≠ 0 →
+        let p := qBarycentre (cotW a b c (area2 a b c)) (cotW b c a (area2 a b c))
+          (cotW c a b (area2 a b c)) a b c
+        cotW a b p (area2 p a b) = - cotW a b c (area2 a b c) ∧
+          cotW p a b (area2 p a b) + cotW p a c (area2 p c a) =
+            2 * area2 a b c / dot (sub b a) (sub c a)) :=
+  ⟨area2_stellar_add, fun g k p a b c => ⟨cotEnergy2_eq g k a b c, child_share g k p a b c⟩,
+    linear_precision, split_sum, Tri.leafEnergies_sum,
+    fun x y z h2 hx hy hz hs => doubledKennelly_reversed_kronExact x y z h2 hx hy hz hs,
+    kenSigma_eq, fun a b c hA ha hb hc => qBarycentre_refinement_doubledKennelly a b c hA ha hb hc⟩
+
 end Field
-
-
-
-
-
 
 end MathlibExt.Electrical.FacetStellarCotan

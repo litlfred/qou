@@ -20,7 +20,7 @@
     "millennium-problem",
     "classical-limit"
   ],
-  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_squeeze",
+  "leanRef": "qou:QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean",
   "text": "surreal-squeeze.md",
   "leanSource": "surreal-squeeze.lean",
   "provenance": "authored"

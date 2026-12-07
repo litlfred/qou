@@ -1329,7 +1329,27 @@
         "reviewed_sha": "fbc2be0054ae0bbc25ef80999af93c64a9dfb13f",
         "notes": "criterion applies to dak; block kind \"lemma\" is paper"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "50c4777b3050",
+          "ts": "00e145885502",
+          "lean": "698e9ca0b6fe",
+          "lean_statement": "f0729ede663e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:13.695Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.BraidKnot.PieceA.pieceA proves sum_c hook(c)^2 = sum_c content(c)^2 + |mu|^2 for every Young diagram mu (hook = arm+leg+1, content = j-i, over Z) via the pair-count argument of the proof; sorry-free, standard axioms only."
+      }
     ]
   },
-  "updated_at": "2026-08-29T19:39:40.851Z"
+  "updated_at": "2026-12-07T19:39:13.695Z"
 }

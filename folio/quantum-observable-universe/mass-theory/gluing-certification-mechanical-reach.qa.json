@@ -337,7 +337,27 @@
         "reviewed_sha": "e6d36f212c78a12543a1351d1db4ce025309166b",
         "evidence": "\"cost tracks the number of ring-normalisation calls far more than the size of any one of them\" is dense but speakable."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5a528b697b65",
+          "ts": "9c498c823f67",
+          "lean": "a5803bd48c75",
+          "lean_statement": "26dd64bf173b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:02:00.519Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New Backing theorem bundles all 27 listed triangulations: for each, at any complex root t of its minimal polynomial, the shapes Q_j(t) form a ShapedTriangulation (z_j != 0,1 proved by Bezout certificates) satisfying every edge equation of its integer gluing matrix. Old ref covered only 10_100."
+      }
     ]
   },
-  "updated_at": "2026-08-22T05:01:27.988Z"
+  "updated_at": "2026-12-07T19:02:00.519Z"
 }

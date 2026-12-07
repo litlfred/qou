@@ -6,7 +6,7 @@ export default theorem({
     "The Murphy–Lagrange elements $e_\\lambda$ are the central primitive idempotents of $H_n(q)$: sum to one, orthogonality, bar-invariance, conjugate pairing",
   proofs: ["prf:explicit-central-idempotent-cross-checks"],
   lean: {
-    ref: "qou:QOU.BraidKnot.ExplicitCentralIdempotentGeneral.explicit_central_idempotent_cross_checks",
+    ref: "qou:QOU.BraidKnot.ExplicitCentralIdempotentCentreBasis.explicit_central_idempotent_cross_checks_all",
     validation: "not_checked",
   },
   uses: [
@@ -23,6 +23,11 @@ export default theorem({
     "sign-twist",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "lean.ref repointed to explicit_central_idempotent_cross_checks_all (BraidKnotOctonion/ExplicitCentralIdempotentCentreBasis.lean): all four cross-checks, centrality, e_λ ≠ 0, primitivity in the centre, and # fixes e_λ exactly when λ = λ'. Bar-invariance is proved for every map with the bar properties (IsBar); no bar map on H_n(q) is constructed. Sorry-free; axioms propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-07",

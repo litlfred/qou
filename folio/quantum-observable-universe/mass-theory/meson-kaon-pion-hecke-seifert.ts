@@ -17,7 +17,7 @@ export default proposition({
     "kassel1995",
   ],
   lean: {
-    ref: "qou:QOU.Mass.seifert_ratio_T25_T23",
+    ref: "qou:QOU.MassTheory.Backing.MesonKaonPionHeckeSeifert.meson_kaon_pion_hecke_seifert",
   },
   tags: [
     "meson",

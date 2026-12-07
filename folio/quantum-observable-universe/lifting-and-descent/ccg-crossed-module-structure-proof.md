@@ -14,4 +14,4 @@ for all $g \in G$ and $a, b \in H$. Axiom (i) says the boundary is equivariant; 
 
 *The axioms.* For (i), the left side is $\partial(g \cdot a) = \partial(a)$ because the action is trivial, and the right side is $\partial(a)$ because $\partial(a)$ is central. For (ii), the left side is $b$ because the action is trivial, and the right side is $a b a^{-1} = b$ because $\mathcal{O}_M$ is commutative, so $H$ is abelian. Both axioms hold, and $(G, H, \partial, \cdot)$ is a crossed module. $\square$
 
-The Lean declaration `QOU.LiftingDescent.ccg_crossed_module_structure` extracts a crossed module at each level from the `crossedMod` field of the structure `CosimplicialCrossedGroupoid`, whose equivariance and Peiffer identity are themselves fields; it does not formalise the computation above for $(\mathrm{SU}_{q_n}(2), \mathcal{O}_M^{\times})$.
+The Lean declaration `QOU.LiftingDescent.scalar_crossed_module` formalises this computation for the units of any algebra $A$ over a commutative ring $S$, with $\partial(a) = a \cdot \mathbf{1}$: the image of $\partial$ is central, and axioms (i) and (ii) hold for the trivial action.

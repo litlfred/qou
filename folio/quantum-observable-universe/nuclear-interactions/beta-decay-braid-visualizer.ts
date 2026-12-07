@@ -21,8 +21,10 @@ export default simulator({
     name: "default",
     title: "Neutron $\\beta^-$ decay braid insertion",
     params: {
-      nucleus: "neutron",
-      mode: "braid",
+      q: 1.11,
+      view: "full",
+      decay: "-",
+      labels: true,
     },
   },
 });
