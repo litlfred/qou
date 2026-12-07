@@ -13,7 +13,7 @@ Markov trace, normalised by ℏ_q²:
 where Φ_q(N(Z, N)) = Σ log|z · aᵢ + bᵢ| = log Π|V̂ᵢ|
 is the natural q-deformation of the hyperbolic volume.
 
-LaTeX label: `prop:quantum-dilogarithm-volume`
+LaTeX labels: `def:quantum-dilogarithm-volume`, `conj:quantum-dilogarithm-binding-energy`
 
 ## References
 

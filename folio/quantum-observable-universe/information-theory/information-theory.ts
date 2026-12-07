@@ -188,6 +188,7 @@ section({
         "q-gaussian-solves-q-heat-interpretation",
         "q-heat-kernel-peter-weyl",
         "q-heat-kernel-peter-weyl-proof",
+        "q-heat-kernel-spectral-decomposition",
         "q-heat-kernel-peter-weyl-comparison",
         "q-heat-kernel-peter-weyl-table-data",
         "q-heat-kernel-peter-weyl-interpretation",

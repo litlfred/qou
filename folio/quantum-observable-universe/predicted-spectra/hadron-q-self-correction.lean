@@ -18,7 +18,7 @@ For beta decay, the differential shift Δq_eff = (A-1)/A² · ℏ_q²
 is always positive (daughter has more proton crossings), increasing
 the effective Q-value and shortening the half-life.
 
-LaTeX label: `prop:hadron-q-self-correction`
+LaTeX labels: `def:hadron-q-self-correction`, `prop:hadron-q-self-correction-sign` (`qEff_sign`)
 
 ## References
 - [leitner2026] §6/hadron-q-self-correction

@@ -1,6 +1,6 @@
 The amplitudes are read off the traced volumes of the two generators. Every crossing coefficient has $c = 1$, and the strand types enter only through $d \in \{0, -\hbar_\times/2, -\hbar_\times\}$, with $\hbar_\times = q - q^{-1}$. A target flip changes the type of each crossing that involves the target strand, and each such change moves $d$ by $\pm\hbar_\times/2$. Every difference in the $1$-jet formula is therefore a multiple of $\hbar_\times$, which gives the factor $(q-1)$ and the classical limit. The traced volumes that multiply these differences still depend on the control types, which is why the three control pairs give three different amplitudes.
 
-**Traced volumes (item 1).** On $3$ strands the chain reduction ([transfer matrix product](#prop:skein-polynomial-transfer-matrix)) produces two generators. Generator $\sigma_1$ carries the single crossing of strands $2$ and $3$, with [crossing coefficients](#def:chebyshev-torus-coefficients) $(c, d)$, so $\hat V_1 = zc + d$, and $c = 1$ with $d$ as in the table of item 1. Generator $\sigma_0$ carries the crossings of strand $1$ with strands $2$ and $3$. Its chain element is $(\sigma_0 + d_{12})(\sigma_0 + d_{13})$, and the quadratic relation $\sigma_0^2 = \hbar_\times\sigma_0 + 1$ reduces it to $a_0\sigma_0 + b_0$ with
+**Traced volumes (item 1).** On $3$ strands the chain reduction ([transfer matrix product](#prop:skein-polynomial-transfer-matrix)) produces two generators. Generator $\sigma_1$ carries the single crossing of strands $2$ and $3$, with [crossing coefficients](#def:chebyshev-torus-coefficients) $(c_{23}, d_{23})$, so $\hat V_1 = zc_{23} + d_{23}$, and $c_{23} = 1$ with $d_{23}$ given by the crossing type of strands $2$ and $3$ as in the table of item 1. Generator $\sigma_0$ carries the crossings of strand $1$ with strands $2$ and $3$. Its chain element is $(\sigma_0 + d_{12})(\sigma_0 + d_{13})$, and the quadratic relation $\sigma_0^2 = \hbar_\times\sigma_0 + 1$ reduces it to $a_0\sigma_0 + b_0$ with
 
 $$
   a_0 = \hbar_\times + d_{12} + d_{13}, \qquad b_0 = 1 + d_{12}\,d_{13},
@@ -57,7 +57,7 @@ $$
   -\tfrac{1}{8}\hbar_\times^2(5\hbar_\times - 6z).
 $$
 
-At $z = q^3/(q^2+1)$, $\hbar_\times - \gamma z = \bigl((1-\gamma)q^4 - 1\bigr)/\bigl(q(q^2+1)\bigr)$, which is negative for every $\gamma \geq 1$ and $q > 0$. With $\gamma = 2, \tfrac{3}{2}, \tfrac{6}{5}$, each difference is non-zero for $q > 0$, $q \neq 1$, so the three amplitudes are distinct. Since $c_{k_1k_2} = 1$ for every pair, a factorisation $P_{\mathrm{flip}} = c_{k_1k_2}\,\Phi$ would make them equal, so there is none.
+At $z = q^3/(q^2+1)$, $\hbar_\times - \gamma z = \bigl((1-\gamma)q^4 - 1\bigr)/\bigl(q(q^2+1)\bigr)$, which is negative for every $\gamma \geq 1$ and $q > 0$. With $\gamma = 2, \tfrac{3}{2}, \tfrac{6}{5}$, each difference is non-zero for $q > 0$, $q \neq 1$, so the three amplitudes are distinct. Since $c = 1$ for every crossing type, a factorisation $P_{\mathrm{flip}} = c\,\Phi$ would make them equal, so there is none.
 
 **Classical limit (item 5).** Every $\Delta_i$ is a multiple of $\hbar_\times = (q-1)(q+1)/q$, so every target-flip amplitude carries the factor $(q-1)$ and vanishes as $q \to 1$, where all crossing types coincide.
 

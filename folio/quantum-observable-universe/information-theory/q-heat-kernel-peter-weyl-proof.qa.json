@@ -1215,7 +1215,7 @@
           "in_degree": 0,
           "cone_size": 72,
           "depth": 22,
-          "pagerank": 7.4e-05,
+          "pagerank": 0.000074,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1779,9 +1779,24 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems.",
         "notes": "Part 2 (eigenvalue on a JM weight vector) is backed: library QOU.BraidKnot.Hecke.reebLaplacianB_smul_of_weight gives the summand (a-b)(qa - q^-1 b) for L_k acting by a^2, and the new QOU.reeb_weight_summand_eq_symInt in information-theory/q-heat-kernel-peter-weyl.lean (verified exit 0, sorry-free) identifies it with (q-q^-1)^2[c][c+1]. Not equivalent overall: lean.ref names the def qHeatKernelPeterWeyl : Prop (the heat-series summability, unproved), and statement part 1 is proved by neither the narrative (which says so) nor Lean. Needs the owner to move part 1 out of the proposition and repoint lean.ref to the part-2 theorems."
+      },
+      {
+        "field_hash": {
+          "md": "d472f09611b9",
+          "ts": "3a089bf98725"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:13.031Z",
+        "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
+        "notes": "Statement fix 14: the unproved heat-kernel decomposition (old part 1) moved to conj:q-heat-kernel-spectral-decomposition; the proposition is now the content-Casimir eigenvalue formula only, and lean.ref is QOU.reeb_weight_summand_eq_symInt. The narrative's eigenvalue computation on a Jucys-Murphy weight vector matches reeb_weight_summand_eq_symInt together with the library reebLaplacianB_smul_of_weight (summand (a-b)(qa - q^-1 b)) and contentCasimir_comm_σ (centrality). The Reeb-holonomy identification of the full twists is an assumption the proof states, and the weight-1 argument is a short derivation in the narrative, not in Lean."
       }
     ]
   },
-  "updated_at": "2026-12-07T18:30:34Z",
+  "updated_at": "2026-12-07T19:04:13.031Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
