@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/prop-beta-decay-transfer-matrix"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-ground-state-ordering"
+  ],
   "tags": [
     "ground-state",
     "refuted",

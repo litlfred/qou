@@ -169,6 +169,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Proof states that the bare modulus is only conjugation-invariant and changes by |z_±| under stabilisation; only the framing-corrected value is claimed as a knot invariant."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-hidden-dof": [
@@ -257,6 +291,40 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean declaration names in the step list replaced by prose; the steps and their order are the same. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: (S↔P column of prop:categorical-mass-markov row) Ref `qou:QOU.CategoricalMassMarkov` resolves to the library structure in lean/QOU/CategoricalMassMarkov.lean, which belongs to a different block (`…-trace-endomorphism-intro`). It is an additive map plus a sequence and asserts nothing about mass = | ∫_A ρ(β) | . The sibling's `term_one` is a `def`. The real formalisation the proof cites does exist (`frobeniusForm_massIntegrand_of_frobeniusForm_eq_counit`, `braidTrace_wordBraid`, `massClass_wordBraid` in lean/QOU/Torsion/MassTrace*.lean, all present), and those three library files are under open PR #7990, but the ref does not point there. Proof: the algebra checks. Jimbo Ř with K = diag(1,q²) gives tr σ = z, tr σ₁σ₂ = z², tr σ₁σ₂σ₁ = hz²+z, 4₁ = (q⁸−q⁶+q⁴−q²+1)/(q²(q²+1)²), negative Markov scalar q⁻¹/(q²+1). The n = 2 check q³+q⁵ and the regular-trace values h/2, h²/6 also hold (all sympy, exact). The statement claims more than is proved. Step 1 needs ∫_A = ε, which is not in the statement, and the proof admits it is unverified. The proof's own point 1 shows (H_n, ∫_A) is not Frobenius for n ≥ 3, against the statement's premise. | · | on a generic commutative R is undefined. The block asserts \"Im 𝔙 equals the β-decay Q-value\", which the proof never touches. The proof's Explicit-values section calibrates E₀ \"by anchoring to one experimental value\""
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Proof rewritten against the current statement, which defines the mass and excludes int_A = counit. Each claim now has its own step: rad is a two-sided ideal by cyclicity; non-degeneracy on A by construction; rad = three-row part via the block decomposition and the Jimbo realisation on V^{⊗n} (three-row shapes absent from V^{⊗n}, two-row weights [n-2k+1]_q/[2]_q^n nonzero); non-multiplicativity from the central idempotent on blocks (n) and (n-1,1); framing-corrected Markov invariance by explicit cancellation of z_± = q^3/(q^2+1), q^-1/(q^2+1) against the prefactor. The former Step 1 (needing int_A = epsilon) is gone. Matches Lean MarkovQuotientCounit (sorry-free)."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -622,6 +690,40 @@
         "severity": "major",
         "evidence": "A dated maintenance banner sits in the scholarly prose: '> **Convention change, 2026-08-09 (owner ruling; bean qou-wgta item 19).** This table published convention C ..., which has been excised ...', including a bean id, a reproducer invocation, a gate-tolerance changelog ('now gates at 10^-40 rather than 10^-9'), and an HTML provenance comment. This is document history narrated in the block.",
         "notes": "STRUCTURAL, and the C-vs-D comparison table inside it may be worth keeping. AGENTS.md 4d: move the narrative banner to .ts authorNotes (kind 'refined-framing', date '2026-08-09', see: the trace-convention registry); keep in the .md only what a reader of the mathematics needs -- that the table is convention D, with the registry link that is already in the caption line."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "0c998ae7457b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:44.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "Dated convention-change banner, bean id and reproducer text are in .ts authorNotes; the rewritten body is mathematics only."
+      },
+      {
+        "field_hash": {
+          "md": "1166c1b14535",
+          "ts": "340991bc0ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:49:16.000Z",
+        "reviewed_sha": "9bf0cb0102535ed5c1cbe608ed3d14089ccdc135",
+        "evidence": "re-stamped after removing construction-history notes"
       }
     ],
     "trap-thesis-restatement": [

@@ -1,16 +1,17 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Threading link T(2,6) emerges from LP dual as optimal π configuration.
  */
-export default proposition({
-  label: "prop:benzene-threading-emergence",
+export default conjecture({
+  label: "conj:benzene-threading-emergence",
+  renamedFrom: ["prop:benzene-threading-emergence"],
   lean: { ref: "qou:QOU.Observations.benzene_threading_emergence", validation: "not_checked" },
   title: "Threading link $T(2,6)$ emerges as the LP-optimal $\\pi$ configuration",
   uses: [
     "conj:q-integer-mass-formula",
     "def:benzene-molecular-braid",
-    "prop:co2-lp-dual-binding",
+    "conj:co2-lp-dual-binding",
   ],
   tags: [
     "benzene",

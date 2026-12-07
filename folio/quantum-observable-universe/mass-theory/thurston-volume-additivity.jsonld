@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-thurston-volume-additivity"
+  ],
   "cites": [
     "references/francaviglia2003",
     "references/thurston1978"

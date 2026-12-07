@@ -9,6 +9,7 @@ export default proposition({
     "prop:three-strand-color-winding-rigidity",
     "prop:hoefsmit-toroidal-ladder-locus",
   ],
+  proofs: ["prf:deuteron-fusion-frame"],
   cites: ["jones1987", "wenzl1988c"],
   computation: {
     engine: "python",

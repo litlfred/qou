@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-casimir-classical-limit",
+  proofs: ["prf:q-casimir-classical-limit"],
   title:
     "Classical limit $q \\to 1$ of the $q$-Casimir eigenvalue",
   tags: [

@@ -31,6 +31,7 @@ export default theorem({
     "thm:state-integral-residue-holomorphic-blocks",
     "thm:huygens-abel-catalan-period-bridge",
   ],
+  proofs: ["prf:categorical-polyjets-and-q-perturbations"],
   cites: [
     "kontsevich-zagier2001",
     "zagier-dilogarithm",

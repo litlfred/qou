@@ -2,7 +2,7 @@
 # The knot-convoluted tensor product `A ⊗_K B`
 
 Owner, 2026-10-13 (bean `qou-a1hh`): the bond is "a knot-convoluted tensor product that acts on braids,
-part of dual space". The corpus carrier is `prop:ilp-covalent-bond`: the bond is a knot operator `K` acting
+part of dual space". The corpus carrier is `rem:ilp-covalent-bond`: the bond is a knot operator `K` acting
 by right multiplication, `x ↦ NF(x · K)`, selected in the LP's dual space (knot operators).
 
 Here the product is stated over any monoid `M` (the Hecke algebra's multiplicative monoid in use), with three
@@ -26,7 +26,7 @@ the site is the corpus LP, run in `computations/probes/knot_convoluted_tensor_h2
 
 §7c: generic monoid; no archimedean content.
 
--- Ref: [manuscript] prop:ilp-covalent-bond; def:molecular-braid; def:embeddable-knot-operator; bean qou-a1hh
+-- Ref: [manuscript] rem:ilp-covalent-bond; def:molecular-braid; def:embeddable-knot-operator; bean qou-a1hh
 -/
 import Mathlib.Algebra.Group.Hom.Defs
 import Mathlib.Algebra.Group.Basic

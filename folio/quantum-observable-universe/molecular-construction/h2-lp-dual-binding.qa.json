@@ -1,6 +1,6 @@
 {
   "$schema": "block-qa/v1",
-  "label": "prop:h2-lp-dual-binding",
+  "label": "conj:h2-lp-dual-binding",
   "kind": "proposition",
   "paths": {
     "ts": "folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts",

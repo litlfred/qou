@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cyclotomic-strand-doubling"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-a8-partition-function-identity"
+  ],
   "cites": [
     "references/habiro2000"
   ],

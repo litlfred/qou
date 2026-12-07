@@ -77,13 +77,13 @@ theorem qInt_small_closed (q : ℝ) (hq : 1 < q) :
      rw [div_eq_iff hd]; field_simp; try ring)
 
 /-- The critical condition: [A-1]_q! > [2]_q^{A-1}.
-    At A = 5: [4]_q! > [2]_q⁴.  Proved for every `q > 1`
-    (the hypothesis `q < 2` is not used): with `b = q⁻¹`,
+    At A = 5: [4]_q! > [2]_q⁴.  Proved for every `q > 1` (the former
+    unused hypothesis `q < 2` was dropped 2026-12-07): with `b = q⁻¹`,
     `[3]_q[4]_q − [2]_q³ = [6]_q − [2]_q = q⁵ + q³ + b³ + b⁵ > 0`.
     (Was an `axiom` citing a numerical evaluation until 2026-12-05,
     bean `qou-i6cn`; owner card, option 2.) -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
+theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) :
     qFactorial q 4 > (qInt q 2) ^ 4 := by
   obtain ⟨h1, h2, h3, h4⟩ := qInt_small_closed q hq
   have hq0 : q ≠ 0 := by positivity
@@ -100,10 +100,11 @@ theorem q_factorial_exceeds_at_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
   simpa [mul_assoc] using this
 
 /-- Below A = 5: [A-1]_q! < [2]_q^{A-1}, i.e. `[3]_q < [2]_q² = [3]_q + 1`.
-    Proved for every `q > 1` (`q < 2` unused). (Was an `axiom` until
+    Proved for every `q > 1` (the unused hypothesis `q < 2` was dropped
+    2026-12-07). (Was an `axiom` until
     2026-12-05, bean `qou-i6cn`.) -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) (_hq2 : q < 2) :
+theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) :
     qFactorial q 3 < (qInt q 2) ^ 3 := by
   obtain ⟨h1, h2, h3, _⟩ := qInt_small_closed q hq
   have hq0 : q ≠ 0 := by positivity

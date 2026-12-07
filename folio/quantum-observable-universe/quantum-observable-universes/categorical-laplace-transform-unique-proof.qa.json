@@ -947,6 +947,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a0e411eb8c5b",
+          "ts": "7c4ac3a0156f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:09:38.000Z",
+        "reviewed_sha": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+        "notes": "The intertwining property is now attributed to conj:categorical-laplace-monoidal and the argument is labelled conditional on it."
       }
     ],
     "da-hidden-dof": [
@@ -1036,6 +1051,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "minor",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice changes ('we' to impersonal) and label references replaced by descriptive pointers. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: The Lean is extensionality on `transform`; the \"mate of Δ_q\" characterisation is not encoded. The proof assumes exp_q(−s·) generates H_q."
+      },
+      {
+        "field_hash": {
+          "md": "a0e411eb8c5b",
+          "ts": "7c4ac3a0156f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:09:38.000Z",
+        "reviewed_sha": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+        "notes": "The proof says that the existence half of the characterisation (L is the Frobenius-pairing mate of Delta_q) is the monoidality conjecture conj:categorical-laplace-monoidal, and proves only that two monoidal functors with the same intertwining property agree; the Lean is extensionality on the transform field."
       }
     ],
     "da-lean-narrative-divergence": [

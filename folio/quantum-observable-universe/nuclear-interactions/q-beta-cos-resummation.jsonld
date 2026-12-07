@@ -13,6 +13,9 @@
   "label": "prop:q-beta-cos-resummation",
   "kind": "proposition",
   "title": "$\\mathfrak{Q}_\\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\\mathfrak{Q}_\\beta^{\\cos} = \\mathfrak{Q}_\\beta^{\\mathrm{base}} \\cdot \\cos((z-1)h/2)$ (conditional on the transfer-matrix eigenphase identification)",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-beta-cos-resummation"
+  ],
   "cites": [
     "references/jones1985",
     "references/wenzl1988",
