@@ -21,10 +21,13 @@ of a unit of `F_σ` and `δ^{-1/2}`, and every normalised coefficient `Aₙ` lie
 
 ## What this file proves (sorry-free)
 
-`vol_algebraic_of_match`: in any `ℚ`-algebra `A`, if an algebraic number `r`
-equals `V / c` for a nonzero natural number `c`, then `V` is algebraic. Applied to
-`r = A₁`, any normalised GZ coefficient, with `V = Vol(4₁)` and `c = 12`: a match
-`A₁ = Vol(4₁)/12` forces `Vol(4₁)` to be algebraic.
+`vol_algebraic_of_match`: in any commutative `ℚ`-algebra `A`, if an algebraic
+number `r` satisfies `c · r = V` for a natural number `c`, then `V` is algebraic.
+Applied to `r = A₁`, any normalised GZ coefficient, with `V = Vol(4₁)` and
+`c = 12`: a match `12 · A₁ = Vol(4₁)` (that is, `A₁ = Vol(4₁)/12`) forces
+`Vol(4₁)` to be algebraic. The match is stated cleared of its denominator, in
+whole-number units, so no field and no fraction is used (owner ruling
+2026-12-07: no fractions).
 
 ## Scope
 
@@ -42,24 +45,21 @@ import Mathlib.RingTheory.Algebraic.Integral
 
 namespace QOU.Transcendental.BraidKnot.MuPGZDescendantConditional
 
-variable {A : Type*} [Field A] [Algebra ℚ A]
+variable {A : Type*} [CommRing A] [Algebra ℚ A]
 
-/-- If an algebraic `r` equals `V / c` with `c ≠ 0` a natural number, then `V`
-is algebraic over `ℚ`. -/
+/-- If an algebraic `r` satisfies `c · r = V` (the match `r = V / c` cleared of
+its denominator), then `V` is algebraic over `ℚ`. -/
 theorem vol_algebraic_of_match {r V : A} (hr : IsAlgebraic ℚ r) {c : ℕ}
-    (hc : (c : A) ≠ 0) (hmatch : r = V / c) : IsAlgebraic ℚ V := by
-  have hV : V = c • r := by
-    rw [hmatch, nsmul_eq_mul]
-    field_simp
-  rw [hV]
+    (hmatch : (c : A) * r = V) : IsAlgebraic ℚ V := by
+  rw [← hmatch, ← nsmul_eq_mul]
   exact hr.nsmul c
 
 /-- The Route-2 test with `c = 12`: contrapositive form. If `Vol` is not
-algebraic, then no algebraic normalised coefficient equals `Vol / 12`. -/
+algebraic, then no algebraic normalised coefficient `r` has `12 · r = Vol`. -/
 theorem no_algebraic_match_of_transcendental {V : A}
-    (hV : ¬ IsAlgebraic ℚ V) (h12 : (12 : A) ≠ 0) {r : A}
-    (hr : IsAlgebraic ℚ r) : r ≠ V / 12 := by
+    (hV : ¬ IsAlgebraic ℚ V) {r : A}
+    (hr : IsAlgebraic ℚ r) : (12 : A) * r ≠ V := by
   intro h
-  exact hV (vol_algebraic_of_match hr (c := 12) (by exact_mod_cast h12) (by exact_mod_cast h))
+  exact hV (vol_algebraic_of_match hr (c := 12) (by exact_mod_cast h))
 
 end QOU.Transcendental.BraidKnot.MuPGZDescendantConditional

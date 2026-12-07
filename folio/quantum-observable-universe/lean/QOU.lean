@@ -101,6 +101,7 @@ import QOU.Core.BarWeightAlgebra
 import QOU.Core.MobiusMutualChannelAlgebra
 import QOU.Core.ZagierCaseCCertificate
 import QOU.Core.KashaevLevelProduct
+import QOU.Core.KZLocalMonodromyAlgebra
 import QOU.Core.Cech.CoefficientChange
 import QOU.Core.Cech.DominantCover
 import QOU.Core.Cech.CofinalCover
@@ -2971,6 +2972,7 @@ import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.CableSymmetriser
 import QOU.MassTheory.MTower.CableSymmetriserTrace
+import QOU.MassTheory.MTower.CableSymmetriserEq
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
