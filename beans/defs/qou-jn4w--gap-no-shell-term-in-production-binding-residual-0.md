@@ -53,3 +53,6 @@ D20: halving C kills the N=50/82 S2n gaps (3.02/4.83 → 1.31/2.46 vs AME 4.49/4
 
 ## 2026-12-07 — staffing census (thread "Staff every remaining open gap")
 Owner thread 'Close the pairing, shell and spin-orbit gaps' is resolved; PR #12646 found no universal spin-orbit half (N43 stays a premise class). The shell closures and spin-orbit gap (ACCURACY frontier #3) has no live owner; a dedicated thread is requested.
+
+## 2026-12-07 — sign test (issue #12947, PR #12953): the shell term beats zero; scale is the open item
+Preregistered (`computations/probes/shell_sign_test/PREREGISTRATION.md`, a844b8821). Detrended on the D1 smooth basis, A >= 16: RMS on magic +-2 (916 nuclides) zero 12.93, production 12.17 (-5.9 %), Kruppa C = -(q0-1) 12.10 (-6.4 %), C/2 13.56 (+4.9 %), C = 0 15.83 (+22 %); off-magic improves too (11.87 -> 10.86). So do NOT demote the shell term to a free datum (gap-status §6.5 decision rule, second branch). Diagnostic s* = 1.40 (term wants to be larger, as D16). Open: scale, N = 126 overshoot; re-run on the site-sum Coulomb baseline after PR #12890. Audit docs/audits/2026-12-07-shell-sign-test.md. Nothing wired.
