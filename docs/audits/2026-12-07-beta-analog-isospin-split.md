@@ -40,3 +40,18 @@ Lifts with exact classical diagonals: edge 1 − P, face (3/2)(1 − Π_sym), te
 - **Q1 fail:** β⁻ step median 75.0 % (ground state 63.3 %, S_A 24.5 %); with pairing 78.1 %. Mean step 16.76 MeV against a need of 13.79.
 
 **Reading.** Projection adds a small, smooth isospin-dependent gain (about 1 % of the strong part) that improves absolute binding and makes the per-conversion step slightly larger. It does not remove the ground state's overshoot of the step (about 2.4 MeV). The β⁻ slope is set by the placement, not by isospin restoration. So size and slope still come from different states: the correlated placement fits the size; only the uncorrelated (S_A) average fits the step. The open question is why the step sees an uncorrelated isospin arrangement. Candidates: the decaying nucleon is the least-bound one, at the Fermi surface, where the local proton/neutron arrangement is less correlated than in the core. This is a probe question for a later preregistration, not a result.
+
+## Part 4: is the converting nucleon at the surface? (preregistered, `computations/probes/beta_surface_conversion/`)
+
+Single-site flips on PR #12901's ground-state parent placement, no re-optimisation, + Pauli ladder; 1,009 transitions. Mean step (need 13.79 MeV) and median |ΔQ|/Q:
+
+| Arm | step | rms(need − step) | median |
+|---|---:|---:|---:|
+| K1 surface (lowest coordination) | 9.93 | 4.71 | 80.0 % |
+| K2 interior (highest coordination) | −3.25 | 17.38 | 416.6 % |
+| K3 all neutron sites | 5.00 | 8.99 | 211.6 % |
+| K4 best single flip | 16.39 | 3.37 | 67.5 % |
+
+H1 passes (surface beats interior and the all-site average); H2 fails (80 % > 30 %). The surface flip undershoots the need by 3.9 MeV, the best flip overshoots by 2.6; the need sits between them. A single classical flip on the correlated state does not give the step either. The surface hypothesis is a scope-limited negative; the S_A average (24.5 %, 19.8 % with pairing, PR #12867) remains the only arm near the need. Flip energies are float64 (comparison only).
+
+Note from PR #12901 (not yet used here): with site-sum Coulomb on the actual proton sites, the strong-only ground state clusters protons too much (²⁰⁸Pb E_C 825.3 vs 780.0 MeV for the uniform average); a Coulomb-aware placement is being run there. It may move both the size and the step, and will be scored here when it lands.
