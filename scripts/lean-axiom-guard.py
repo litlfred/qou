@@ -744,6 +744,55 @@ QOU.Transcendental.MassTheory.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuo
 QOU.Transcendental.MassTheory.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.isAddFundamentalDomain_slab | clean
 QOU.Transcendental.MassTheory.HyperbolicQuotient | QOU.Archimedean.HyperbolicQuotient.hypVolume_eq_slab_of_isAddFundamentalDomain | clean
 #
+# The volume of H^3/Gamma (issue #13008, beans qou-b84o / qou-8mtd / qou-5gai). SL(2,C) acts
+# by the Poincare extension (quaternion formula, composition law ring-first in Core) and
+# preserves hypVolume; quotientVolume is Mathlib's covolume, well defined by
+# IsFundamentalDomain.measure_eq. The knot statements are conditional on NAMED classes
+# (FigureEightFundamentalDomain, FiveTwoFundamentalDomain) with no instance.
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.mob_mul | clean
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.eq_translation_matS_diagonal_translation | clean
+QOU.Core.MobiusDivisionRing | QOU.Core.MobiusDivisionRing.eq_diagonal_translation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.figureEight_relation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.fiveTwo_relation | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_X | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XYinv | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XinvY | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.facePairing_XYinvX | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.edgeCycle₁ | clean
+QOU.Core.RileyParabolicRepresentation | QOU.Core.RileyParabolicRepresentation.edgeCycle₂ | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.HorizontalEmbedding.den_ne_zero | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.det_one_induction | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.HorizontalEmbedding.preservesSlice | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.HorizontalEmbedding.poincareExt_mul | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.poincareExt_mul | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.poincareExt_one | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.poincareExt_mapsTo | clean
+QOU.Core.QuaternionPoincareExtension | QOU.Core.QuaternionPoincare.smul_set_inter | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction.LinearImageScale | QOU.Archimedean.HyperbolicMobius.hypVolume_linear_image_scale | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction.PoincareExt | QOU.Archimedean.HyperbolicMobius.isVolumeIsometry_poincareExt | clean
+QOU.Transcendental.MassTheory.HyperbolicMobiusAction | QOU.Archimedean.HyperbolicMobius.hypVolume_poincareExt_image | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.PreimageSmul | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_preimage_smul | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.FundamentalDomainVolume | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_eq_of_isFundamentalDomain | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeEq | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeEqSum | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.HypVolumePlacedIdealTet | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_placedIdealTet | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.HypVolumePlacedShapeTet | QOU.Archimedean.HyperbolicManifoldVolume.hypVolume_placedShapeTet | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeEqSumLob | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum_lob | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.QuotientVolumeEqSumD | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_eq_sum_D | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume.IsFundamentalDomainSlab | QOU.Archimedean.HyperbolicManifoldVolume.isFundamentalDomain_slab | clean
+QOU.Transcendental.MassTheory.HyperbolicManifoldVolume | QOU.Archimedean.HyperbolicManifoldVolume.quotientVolume_parabolicGroup | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.OmegaSqAdd | QOU.Archimedean.KnotComplementVolume.omega_sq_add | clean
+QOU.Core.RileyKnotGroups | QOU.Core.RileyKnotGroups.figureEight_relation_SL | clean
+QOU.Core.RileyKnotGroups | QOU.Core.RileyKnotGroups.fiveTwo_relation_SL | clean
+QOU.Core.RileyKnotGroups | QOU.Core.RileyKnotGroups.rileyHolonomy₄₁Of | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.FigureEightT₁DisjointT₂ | QOU.Archimedean.KnotComplementVolume.figureEightT₁_disjoint_T₂ | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.PlaceAtApplyOne | QOU.Archimedean.KnotComplementVolume.rileyHolonomy₄₁ | clean
+QOU.Core.RileyKnotGroups | QOU.Core.RileyKnotGroups.rileyHolonomy₅₂ | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.QuotientVolumeFigureEight | QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.FiveTwoShapeAcute | QOU.Archimedean.KnotComplementVolume.fiveTwoShape_acute | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume.QuotientVolumeFiveTwo | QOU.Archimedean.KnotComplementVolume.quotientVolume_fiveTwo | clean
+QOU.Transcendental.MassTheory.KnotComplementVolume | QOU.Archimedean.KnotComplementVolume.fiveTwoTriangulation_quotientVolume | clean
+#
 # FigureEightVolumeBridge keys the 4_1 statement on the EXACT VOL_4_1 = 2*Cl_2(pi/3),
 # not on MostowRigidity.figureEight's 15-digit truncated literal -- the sibling
 # MostowTriangulationBridge theorem keyed on that literal is sound but has jointly

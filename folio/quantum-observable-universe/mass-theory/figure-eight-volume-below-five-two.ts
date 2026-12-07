@@ -14,5 +14,13 @@ export default proposition({
     "lem:five-two-angles-exceed-two-ninths-pi",
     "prop:figure-eight-ideal-triangulation",
   ],
-  cites: ["rivin1994", "thurston1978"],
+  cites: ["rivin1994", "thurston1978", "riley1972"],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-07",
+      body:
+        "Narrative updated on the owner's card choice 'Both remarks (recommended)' (2026-12-07T17:57:49Z, milestone qou-rtxm, PR #13013). Lean: `QOU.Archimedean.KnotComplementVolume.quotientVolume_figureEight` and `quotientVolume_fiveTwo`, conditional on `FigureEightFundamentalDomain` and `FiveTwoFundamentalDomain hu` respectively.",
+    },
+  ],
 });
