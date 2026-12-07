@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:colour-singlet-flavour-generator",
   lean: {
     ref: "qou:QOU.Braiding.HopfColourTensorBraid.singlet_rescale",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "On colour singlets the rescaled strand braid is the flavour Hecke generator",
   tags: ["braid-group", "colour", "hecke-algebra", "quantum-group", "markov-trace"],

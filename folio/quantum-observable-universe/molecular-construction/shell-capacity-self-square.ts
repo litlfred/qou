@@ -10,7 +10,7 @@ export default proposition({
   title: "Shell capacity $2n^2$ as the self-square of the angular $q$-dimension",
   lean: {
     ref: "qou:QOU.Molecular.shell_capacity_self_square",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:electron-shell-braid-capacity"],
   tags: [

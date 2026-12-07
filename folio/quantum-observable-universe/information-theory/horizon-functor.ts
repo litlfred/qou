@@ -9,7 +9,7 @@ export default definition({
     "boundary", "connected-components",
   ],
   lean: { ref: "qou:QOU.InformationTheory.HorizonFunctor",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:observable-subcategory",

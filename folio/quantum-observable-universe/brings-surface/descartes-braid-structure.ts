@@ -7,7 +7,7 @@ export default corollary({
   ],
   label: "cor:descartes-braid-structure",
   lean: { ref: "qou:QOU.Archimedean.descartes_braid_structure",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Braid-group structure of a Descartes universe",
   tags: ["archimedean-universe", "braid-group", "dic3"],

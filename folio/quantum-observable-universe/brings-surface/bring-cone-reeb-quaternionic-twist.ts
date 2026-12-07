@@ -29,7 +29,7 @@ export default lemma({
   lean: {
     ref: "qou:QOU.Tetraplectic.reeb_twist_ij",
     sorryFree: true,
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:bring-cone-tetraplectic-structure"],
   cites: ["fothleitner2003"],

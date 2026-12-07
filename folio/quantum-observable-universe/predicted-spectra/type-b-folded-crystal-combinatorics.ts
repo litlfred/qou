@@ -18,7 +18,7 @@ export default proposition({
   ],
   lean: {
     ref: "qou:QOU.Archimedean.TypeBCrystal.PartitionWithCells.content_sum_plus_transpose_content_sum_eq_zero",
-    validation: "not_checked",
+    validation: "leanok",
   },
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:crystal-basis-resolves-mass-tower-open-problems` from uses: the content cancellation is integer arithmetic on partitions, sorry-free in Lean; the crystal-basis reduction is the context it serves (transitive step of the 2026-12-01 propagation pass)." },

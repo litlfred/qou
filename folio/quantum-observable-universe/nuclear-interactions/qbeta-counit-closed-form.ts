@@ -5,7 +5,7 @@ export default proposition({
   proofs: ["prf:qbeta-counit-closed-form"],
   lean: {
     ref: "qou:QOU.Interactions.QBetaEnergyScale.Qbeta_closed",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "Closed form of the counit $Q$-value $\\varepsilon(\\Delta)\\cdot\\mathfrak{E}_0$",

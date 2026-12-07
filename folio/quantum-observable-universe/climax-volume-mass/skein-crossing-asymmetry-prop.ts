@@ -5,7 +5,7 @@ export default proposition({
   title: "Crossing asymmetry and per-crossing Coulomb correction",
   tags: ["skein", "crossing", "coulomb", "asymmetry", "r-matrix"],
   lean: { ref: "qou:QOU.Braiding.skein_crossing_asymmetry",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:coulomb-charge"],
   proofs: ["prf:skein-crossing-asymmetry"],

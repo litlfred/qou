@@ -13,7 +13,7 @@ export default proposition({
   // `galois_group_order : Fintype.card S₃ = 6` alongside them.
   lean: {
     ref: "qou:QOU.BraidsKnots.resolvent_agreement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Ramified-disc fusion at the foundry boundary",
   tags: [

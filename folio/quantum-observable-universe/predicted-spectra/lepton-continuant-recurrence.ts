@@ -16,7 +16,7 @@ export default proposition({
     "tau",
   ],
   lean: { ref: "qou:QOU.Archimedean.lepton_continuant_recurrence",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:beta-decay-skein",

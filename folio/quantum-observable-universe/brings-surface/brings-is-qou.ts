@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:brings-is-qou",
   lean: { ref: "qou:QOU.Brings.brings_is_qou",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Bring's surface is a quantum observable universe",
   uses: [

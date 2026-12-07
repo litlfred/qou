@@ -6,7 +6,7 @@ export default proposition({
   proofs: ["prf:dilog-pentagon-is-associator"],
   lean: {
     ref: "qou:QOU.QuantumObservableUniverses.DilogPentagonAssociator.pentagon_iff_isDilog",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:q-dilogarithm", "prop:q-dilogarithm-exists"],
   cites: ["faddeev_kashaev1994", "mcphail-snyder-reshetikhin2025"],

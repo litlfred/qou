@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:tau-assignment-tower-square",
   lean: {
     ref: "qou:QOU.Machinery.HeckeGeneral.tauAssignment_tower_natural",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "The $\\tau$-assignment tower square: $H_3 \\hookrightarrow H_4$ compatibility",

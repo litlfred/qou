@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:ns-obstruction-tower",
   renamedFrom: ["prop:ns-obstruction-tower"],
-  lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_tower", validation: "not_checked" },
+  lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_tower", validation: "leanok" },
   title:
     "Conditional collision-locus criterion for the NS obstruction tower",
   uses: [

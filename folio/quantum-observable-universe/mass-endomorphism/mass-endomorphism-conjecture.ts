@@ -5,7 +5,7 @@ export default conjecture({
   title: "Mass endomorphism conjecture",
   lean: {
     ref: "qou:QOU.MassEndomorphism.MassEndomorphism",
-    validation: "not_checked",
+    validation: "leanok",
   },
   // conj:hecke-mass-trace and conj:brane-tower-z-habiro removed from
   // uses[] (2026-06-01 detangler Bucket-A): the conjecture only

@@ -5,7 +5,7 @@ export default proposition({
   title: "Markov locality of single Hecke crossings",
   lean: {
     ref: "qou:QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "thm:jones-markov-trace",

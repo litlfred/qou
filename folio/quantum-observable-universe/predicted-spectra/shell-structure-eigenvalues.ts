@@ -26,7 +26,7 @@ export default proposition({
     "recurrence",
   ],
   lean: { ref: "qou:QOU.Archimedean.shell_structure_eigenvalues",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     // Declared by the .md banner and bound in the Lean (shell_eigenvalues_conditional at :174 binds [inst : BorromeanQuark]),

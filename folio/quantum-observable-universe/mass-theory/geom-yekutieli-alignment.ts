@@ -8,7 +8,7 @@ export default conjecture({
   title:
     "Geometric invariant $\\mathrm{Geom}(K)$ as rigid dualizing evaluation",
   lean: { ref: "qou:QOU.BraidsAndKnots.geom_yekutieli_alignment",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:topological-mass-formula",

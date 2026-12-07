@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Confined knot binding mechanism: character ratio decomposition per jet level",
   lean: { ref: "qou:QOU.BraidKnot.confined_knot_weighted_cancellation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   // conj:nuclear-knot-classification dropped from uses[] 2026-11-20 (bean
   // qou-tm3c, owner rule "cut edges the text does not use"). Neither the

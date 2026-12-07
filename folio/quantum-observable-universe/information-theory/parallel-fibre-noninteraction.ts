@@ -5,7 +5,7 @@ export default proposition({
   title: "Parallel placement of one-dimensional channels forms a commutative monoid",
   lean: {
     ref: "qou:QOU.Information.OneDimChannel.parallel_noninteraction",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:one-dim-qou-channel"],
   tags: [

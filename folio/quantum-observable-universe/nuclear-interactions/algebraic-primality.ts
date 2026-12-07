@@ -6,7 +6,7 @@ export default definition({
   title: "Algebraic primality of a strand count",
   lean: {
     ref: "qou:QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   tags: [

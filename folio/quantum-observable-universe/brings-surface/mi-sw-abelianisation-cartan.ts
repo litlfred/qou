@@ -13,7 +13,7 @@ export default lemma({
   title: "Cartan reduction recovers the SW differential",
   lean: {
     ref: "qou:QOU.ArchimedeanUniverse.mi_sw_cartan_reduction",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "rem:brings-smoothness",

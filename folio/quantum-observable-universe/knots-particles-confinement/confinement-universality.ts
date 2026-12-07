@@ -12,7 +12,7 @@ export default proposition({
     "strong-force",
   ],
   lean: { ref: "qou:QOU.Interactions.confinementUniversality",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:quark-antiquark-production", "def:photon"],
   authorNotes: [

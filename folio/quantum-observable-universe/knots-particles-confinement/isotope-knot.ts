@@ -5,7 +5,7 @@ export default definition({
   defines: ["isotope-knot"],
   title: "Isotope as a knot variant of fixed proton block",
   lean: { ref: "qou:QOU.BraidsAndKnots.IsotopeKnot",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:atom-knot",

@@ -13,7 +13,7 @@ export default proposition({
     "beta-decay",
   ],
   lean: { ref: "qou:QOU.Confinement.tritium_qvalue_symbolic",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:branching-qvalue-factorization",

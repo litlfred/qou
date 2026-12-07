@@ -5,7 +5,7 @@ export default proposition({
   title: "Channel algebra of the two-vortex interaction",
   tags: ["vortex", "channel", "hecke", "spectral", "hopf"],
   lean: { ref: "qou:QOU.FluidDynamics.TwoVortexChannelAlgebra.channel_algebra",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:r-matrix-braiding-structure",

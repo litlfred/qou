@@ -5,7 +5,7 @@ export default proposition({
   title: "Spectrahedral collapse and conformal rigidity",
   lean: {
     ref: "qou:QOU.Archimedean.spectrahedral_phase_collapse",
-    validation: "not_checked",
+    validation: "leanok",
   },
   computation: {
     engine: "sympy",

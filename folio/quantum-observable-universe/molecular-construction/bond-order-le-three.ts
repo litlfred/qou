@@ -51,7 +51,7 @@ export default proposition({
   title: "Bond order bounded by spatial dimension",
   lean: {
     ref: "qou:QOU.Molecular.orthogonal_channels_le_dim",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:embeddable-knot-operator"],
   tags: [

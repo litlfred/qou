@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Compound β-decay calibration across magic shells",
   lean: { ref: "qou:QOU.BraidsAndKnots.CompoundBetaShellCalibration",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:unstable-atom",

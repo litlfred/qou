@@ -18,7 +18,7 @@ export default definition({
     "exceptional-divisor",
   ],
   lean: { ref: "qou:QOU.LiftingDescent.KnotParticleGeneration",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "prop:skein-generation",

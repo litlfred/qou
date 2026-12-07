@@ -9,7 +9,7 @@ export default proposition({
     "penrose", "jet-horizon", "conformal-invariance",
   ],
   lean: { ref: "qou:QOU.qou_is_ccc",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:horizon-conformal-invariance"],
   cites: ["penrose2010"],

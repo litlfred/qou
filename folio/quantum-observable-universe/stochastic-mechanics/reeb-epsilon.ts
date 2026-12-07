@@ -6,7 +6,7 @@ export default definition({
   title: "The Reeb infinitesimal $\\varepsilon$",
   lean: {
     ref: "qou:QOU.BringsSurface.ReebEpsilon",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:categorical-reeb-derivation",

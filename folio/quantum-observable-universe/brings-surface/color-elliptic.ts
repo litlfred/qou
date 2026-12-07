@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:color-elliptic",
   lean: { ref: "qou:QOU.Brings.color_elliptic_of_powerSum",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Color cubic and its elliptic curves",
   uses: ["rem:braid-group-action", "rem:holonomy-trefoil"],

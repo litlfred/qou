@@ -6,7 +6,7 @@ export default conjecture({
     "Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition",
   lean: {
     ref: "qou:BraidKnotOctonion.PachnerPentagonBorromean",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "conj:pentagon-uv-commutation",

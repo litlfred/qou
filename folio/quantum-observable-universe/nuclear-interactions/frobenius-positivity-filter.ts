@@ -13,7 +13,7 @@ export default proposition({
     "config-exclusion",
   ],
   lean: { ref: "qou:TwistedFrobeniusHopf.frobenius_positivity_filter",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["thm:parity-regime-selection"],
 });

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:six-canonical-knot-operators",
   lean: {
     ref: "qou:QOU.CategoricalReeb.boundary_perm_realises_S3",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title:
     "Six canonical knot operators as Reeb-flow trajectories ($S_3$ realisation)",

@@ -27,7 +27,7 @@ export default definition({
   lean: {
     ref: "qou:QOU.Tetraplectic.BringCone",
     sorryFree: true,
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["def:brings-surface"],
   cites: ["foth2002"],

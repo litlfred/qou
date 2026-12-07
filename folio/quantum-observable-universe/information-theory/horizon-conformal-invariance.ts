@@ -11,7 +11,7 @@ export default proposition({
     "observability", "degree-zero",
   ],
   lean: { ref: "qou:QOU.horizon_conformal_invariance",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:aeon",

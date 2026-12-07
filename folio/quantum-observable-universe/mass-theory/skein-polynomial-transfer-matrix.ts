@@ -18,7 +18,7 @@ export default proposition({
     "factored-form",
   ],
   lean: { ref: "qou:QOU.MassTheory.skein_polynomial_transfer_matrix",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["thm:markov-trace-factorization"],
 });

@@ -17,7 +17,7 @@ export default proposition({
     "nuclear-chart",
   ],
   lean: { ref: "qou:QOU.Archimedean.skein_finiteness_bound",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:shell-closure-normal-form"],
 });
