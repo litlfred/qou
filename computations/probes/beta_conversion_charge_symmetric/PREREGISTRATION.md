@@ -42,3 +42,7 @@ Source: `computations/probes/strong_ground_state_placement/strong-by-placement.j
 ## Addendum 3 (written before the run): Coulomb-aware placement, same protocol as addendum 2
 
 Arm **G4**: PR #12901's Coulomb-aware placement (commit 10a696b06, `strong_ground_state_coulomb/binding-by-arm.json`). Its strong part is recovered as strong_C = strong_GS + (B_C − B_U) + (EC_C − EC_U), as the owning thread states. Step + ladder, same need, Coulomb and Q_n. **T6:** G4's median below G2's 63.3 %. The owning thread expects little change (the local search barely moves the protons).
+
+## Addendum 4 (written before the run): outward placements, same protocol
+
+Arms from PR #12901 `strong_outward_placement/strong-by-arm.json`: **G5** IN-own, **G6** OUT-own (spread-out end), **G7** OUT+C, each step + ladder. **T7:** G6's median below G2's 63.3 %. Comparison only.
