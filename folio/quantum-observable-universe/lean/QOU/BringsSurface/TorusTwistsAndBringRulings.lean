@@ -636,7 +636,7 @@ end Clifford
 /-! ## SM: Bring's curve `{p₁ = p₂ = p₃ = 0} ⊂ ℙ⁴` is smooth (Jacobian criterion)
 
 The Jacobian rows of `(p₁, p₂, p₃)` at `x` are `(1)ᵢ, (2xᵢ)ᵢ, (3xᵢ²)ᵢ`. Its `3 × 3` minor on columns
-`i, j, k` is `6(xⱼ − xᵢ)(xₖ − xᵢ)(xₖ − xⱼ)` (`jacobian_minor`). Over a field of characteristic `0`,
+`i, j, k` is `6(xⱼ − xᵢ)(xₖ − xᵢ)(xₖ − xⱼ)` (`jacobian_minor`). Over a domain of characteristic `0` (ring-first: no field),
 if all these minors vanish at a point with `p₁ = p₂ = 0`, the point is `0`
 (`bring_jacobian_full_rank`): no point of `ℙ⁴` on the curve has Jacobian rank below 3, so the curve
 is a smooth complete intersection (the Jacobian criterion itself is cited: Hartshorne I.5). Only
@@ -649,7 +649,7 @@ theorem jacobian_minor {R : Type*} [CommRing R] (xi xj xk : R) :
       = 6 * ((xj - xi) * (xk - xi) * (xk - xj)) := by
   simp [Matrix.det_fin_three]; ring
 
-variable {K : Type*} [Field K] [CharZero K]
+variable {K : Type*} [CommRing K] [IsDomain K] [CharZero K]
 
 private theorem two_valued_zero (x : Fin 5 → K) (b : K)
     (h1 : x 0 + x 1 + x 2 + x 3 + x 4 = 0)

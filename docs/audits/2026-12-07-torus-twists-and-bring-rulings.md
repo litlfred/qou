@@ -185,7 +185,7 @@ pilot-wave equation; no velocity field or guidance law is derived.
 
 * **Smoothness of Bring's curve (Derived, Lean).** `jacobian_minor`: the `3 × 3` minors of the
   Jacobian of `(p₁, p₂, p₃)` are `6(xⱼ − xᵢ)(xₖ − xᵢ)(xₖ − xⱼ)`. `bring_jacobian_full_rank`: over a
-  field of characteristic `0`, if all of them vanish at a point with `p₁ = p₂ = 0`, the point is
+  domain of characteristic `0`, if all of them vanish at a point with `p₁ = p₂ = 0`, the point is
   `0`. So the Jacobian has rank 3 at every point of `ℙ⁴` on the curve. That rank 3 everywhere means
   smooth complete intersection is the Jacobian criterion (cited, Hartshorne I.5).
 * **`z` is central in the even part (Derived, Lean).** `anticomm_z`, `z_comm_pair`: `z = u₁u₂u₃u₄`
