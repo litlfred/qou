@@ -14,7 +14,7 @@ D on `V^⊗n` (exact probe, T1). What it lacks is a Hecke braiding from the aeth
 module states the extra datum as a Conditional class and proves the two algebraic facts behind
 the reading.
 
-## Results (over any field `k`, sorry-free)
+## Results (over a commutative domain `k`, `q` a unit; sorry-free)
 
 * `jimbo n q` — the Jimbo `gl_n` braiding on `kⁿ ⊗ kⁿ` (eigenvalues `q`, `−q⁻¹`).
 * `jimbo_restrict` — the `gl_{n+1}` braiding restricted to the first `n` basis vectors is the
@@ -33,40 +33,46 @@ the reading.
 
 namespace QOU.StandardModel.ColourLeviA2
 
-variable {k : Type*} [Field k]
+variable {k : Type*} [CommRing k]
 
 /-- The Jimbo `gl_n` braiding on `kⁿ ⊗ kⁿ`, as a matrix indexed by basis pairs `(i, j)`;
 column `c` is the image of `e_{c.1} ⊗ e_{c.2}`:
 `e_i e_i ↦ q e_i e_i`, `e_i e_j ↦ e_j e_i` (`i < j`),
 `e_i e_j ↦ e_j e_i + (q − q⁻¹) e_i e_j` (`i > j`). -/
-def jimbo (n : ℕ) (q : k) : Matrix (Fin n × Fin n) (Fin n × Fin n) k :=
+def jimbo (n : ℕ) (q : kˣ) : Matrix (Fin n × Fin n) (Fin n × Fin n) k :=
   fun r c =>
-    if c.1 = c.2 then (if r = c then q else 0)
+    if c.1 = c.2 then (if r = c then (q : k) else 0)
     else if c.1 < c.2 then (if r = (c.2, c.1) then 1 else 0)
-    else (if r = (c.2, c.1) then 1 else if r = c then q - q⁻¹ else 0)
+    else (if r = (c.2, c.1) then 1 else if r = c then (q : k) - ((q⁻¹ : kˣ) : k) else 0)
 
 /-- Restricting the `gl_{n+1}` braiding to the first `n` basis vectors gives the `gl_n`
 braiding (the Levi block). -/
-theorem jimbo_restrict (n : ℕ) (q : k) (i j a b : Fin n) :
+theorem jimbo_restrict (n : ℕ) (q : kˣ) (i j a b : Fin n) :
     jimbo (n + 1) q (i.castSucc, j.castSucc) (a.castSucc, b.castSucc) = jimbo n q (i, j) (a, b) := by
   simp only [jimbo, Prod.mk.injEq, Fin.castSucc_inj, Fin.castSucc_lt_castSucc_iff]
 
 /-- The aether's braiding cannot make `W = V ⊕ det⁻¹` a Hecke strand at `q² ≠ 1`:
-the two `V ⊗ V` eigenvalues `x s`, `−x / s³` (with `q = s²`) can both lie among the
+the two `V ⊗ V` eigenvalues `x s`, `−x s⁻³` (with `q = s²`, `s` a unit) can both lie among the
 scaled-flip eigenvalues `±y` only if `s⁴ = 1`. -/
-theorem scaled_flip_not_hecke (s x y : k) (hs : s ≠ 0) (hx : x ≠ 0)
-    (h : (x * s = y ∧ -(x / s ^ 3) = -y) ∨ (x * s = -y ∧ -(x / s ^ 3) = y)) :
-    s ^ 4 = 1 := by
-  have key : x / s ^ 3 = x * s := by
+theorem scaled_flip_not_hecke [IsDomain k] (s : kˣ) (x y : k) (hx : x ≠ 0)
+    (h : (x * s = y ∧ -(x * ((s⁻¹ : kˣ) : k) ^ 3) = -y) ∨
+         (x * s = -y ∧ -(x * ((s⁻¹ : kˣ) : k) ^ 3) = y)) :
+    (s : k) ^ 4 = 1 := by
+  have key : x * ((s⁻¹ : kˣ) : k) ^ 3 = x * s := by
     rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · rw [h1]; linear_combination -h2
-    · rw [← neg_neg (x * s), h1]; linear_combination -h2
-  have hs3 : s ^ 3 ≠ 0 := pow_ne_zero 3 hs
-  have key2 : x * (s ^ 4 - 1) = 0 := by
-    have e : x / s ^ 3 * s ^ 3 = x * s * s ^ 3 := by rw [key]
-    rw [div_mul_cancel₀ x hs3] at e
-    linear_combination -e
-  rcases mul_eq_zero.mp key2 with h0 | h0
+    · linear_combination -h2 - h1
+  have hinv : ((s⁻¹ : kˣ) : k) * (s : k) = 1 := by simp
+  have e : x * (s : k) ^ 4 - x = 0 := by
+    have := congrArg (· * (s : k) ^ 3) key
+    simp only at this
+    have h3 : x * ((s⁻¹ : kˣ) : k) ^ 3 * (s : k) ^ 3 = x := by
+      calc x * ((s⁻¹ : kˣ) : k) ^ 3 * (s : k) ^ 3
+          = x * (((s⁻¹ : kˣ) : k) * (s : k)) ^ 3 := by ring
+        _ = x := by rw [hinv]; ring
+    linear_combination h3 - this
+  have : x * ((s : k) ^ 4 - 1) = 0 := by linear_combination e
+  rcases mul_eq_zero.mp this with h0 | h0
   · exact absurd h0 hx
   · linear_combination h0
 
@@ -74,12 +80,12 @@ theorem scaled_flip_not_hecke (s x y : k) (hs : s ≠ 0) (hx : x ≠ 0)
 (N34) on `W ⊗ W`, read as the Levi object `V ⊕ det⁻¹`, is the gl₃ Jimbo braiding. This is the
 datum the Levi construction adds; by `scaled_flip_not_hecke` it is not the aether's own
 braiding when `q² ≠ 1`. -/
-class LeviColourGl3Braiding (q : k) (R : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) k) : Prop where
+class LeviColourGl3Braiding (q : kˣ) (R : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) k) : Prop where
   eq_jimbo : R = jimbo 3 q
 
 /-- Under the hypothesis, the colour braiding agrees with the aether's gl₂ braiding on the
 `V ⊗ V` block. -/
-theorem LeviColourGl3Braiding.restrict_V (q : k) (R : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) k)
+theorem LeviColourGl3Braiding.restrict_V (q : kˣ) (R : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) k)
     [h : LeviColourGl3Braiding q R] (i j a b : Fin 2) :
     R (i.castSucc, j.castSucc) (a.castSucc, b.castSucc) = jimbo 2 q (i, j) (a, b) := by
   rw [h.eq_jimbo]
