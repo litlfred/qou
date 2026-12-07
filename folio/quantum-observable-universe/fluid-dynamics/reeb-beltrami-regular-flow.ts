@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:reeb-beltrami-regular-flow",
   lean: {
-    ref: "qou:QOU.FluidDynamics.BeltramiSteadyEuler.L3.reeb_beltrami_regular_flow",
+    ref: "qou:QOU.FluidDynamics.ReebBeltramiRegularFlow.reeb_beltrami_regular_flow",
     validation: "not_checked",
   },
   title: "The fibre-rotation field of $\\mathrm{UT}(\\Sigma_4)$ is a regular Navier--Stokes flow",
@@ -16,7 +16,7 @@ export default proposition({
     {
       kind: "caveat",
       date: "2026-11-29",
-      body: "The Lean declaration reeb_beltrami_regular_flow proves items 1 and 2 (V_killing, div_V, nab_VV, curl_V, curl_e3, curl_curl_V, ric_V, rough_V) and item 3 (ns_V: the three flows annihilate the Navier--Stokes residual with constant pressure) on the left-invariant Lie algebra. The descent of left-invariant data to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the identification of the manifold operators with the Lie-algebra formulas are standard and not formalised.",
+      body: "The Lean declaration reeb_beltrami_regular_flow (module QOU/Transcendental/FluidDynamics/ReebBeltramiRegularFlow.lean) proves items 1 and 2 (with V_killing, nab_VV, curl_V, curl_curl_V, ric_V, rough_V of BeltramiSteadyEuler.L3, plus div V = 0 and curl(V/s) = -s V/s) and item 3 (the three flows annihilate the Navier--Stokes residual with constant pressure) on the left-invariant Lie algebra. The descent of left-invariant data to $M = \\Gamma\\backslash\\mathrm{PSL}_2(\\mathbb{R})$ and the identification of the manifold operators with the Lie-algebra formulas are standard and not formalised.",
     },
     {
       kind: "note",

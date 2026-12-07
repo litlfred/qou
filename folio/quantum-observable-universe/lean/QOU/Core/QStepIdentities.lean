@@ -293,20 +293,6 @@ theorem p_down_ge {q : K} (hq : 1 < q) (n : ℕ) :
   rw [div_le_div_iff₀ (by positivity) (by positivity), hrec]
   nlinarith [mul_nonneg hT0.le hb0]
 
-end WalkOrder
-
-/-! ## TL₃ has no spin-2 block (G1) -/
-
-/-- The two-row shapes of size `3`, `[3]` and `[2,1]`, have dimensions `1` and `2`;
-`1² + 2² = 5 = C₃ = dim TL₃`. -/
-theorem tl3_dim : 1 ^ 2 + 2 ^ 2 = catalan 3 := by rw [catalan_three]; norm_num
-
-/-! ## The proposition, bundled -/
-
-section WalkBundle
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-
 /-- **The Temperley–Lieb Bratteli walk (`prop:tl-bratteli-walk`), items 1–5 as formalised.**
 (1) `B(n+2) + B(n) = [2] B(n+1)`; (2) `B 2 = [2]`, `B 3 = [2]² − 1`; closed form
 `(q − q⁻¹) B(n) = qⁿ − q⁻ⁿ`; (3) for `q > 1`, `n ≥ 1`, `0 ≤ 1/(1+q²) − p_down(n) ≤ q^{−2n}`;
@@ -326,8 +312,14 @@ theorem tl_bratteli_walk {q : K} (hq : 1 < q) :
   have hqv : q * q⁻¹ = 1 := mul_inv_cancel₀ (by positivity : (0 : K) < q).ne'
   obtain ⟨h2, h3, -⟩ := walk_one (q + q⁻¹)
   exact ⟨walk_sum _, ⟨h2, h3⟩, bal_closed hqv, fun n hn => p_down_rate hq n hn,
-    p_down_ge hq, tl3_dim⟩
+    p_down_ge hq, by rw [catalan_three]; norm_num⟩
 
-end WalkBundle
+end WalkOrder
+
+/-! ## TL₃ has no spin-2 block (G1) -/
+
+/-- The two-row shapes of size `3`, `[3]` and `[2,1]`, have dimensions `1` and `2`;
+`1² + 2² = 5 = C₃ = dim TL₃`. -/
+theorem tl3_dim : 1 ^ 2 + 2 ^ 2 = catalan 3 := by rw [catalan_three]; norm_num
 
 end QOU.Core.QStepIdentities

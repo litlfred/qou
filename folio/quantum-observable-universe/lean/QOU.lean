@@ -1421,6 +1421,7 @@ import QOU.FluidDynamics.q_bkm_criterion
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.LambCalculus
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
+import QOU.Transcendental.FluidDynamics.ReebBeltramiRegularFlow
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
