@@ -126,6 +126,49 @@ three are `D` (remark: classical recovery). No lift makes the corpus operator a 
 `q ≠ 1`: the Kosmann lift keeps the Podleś axioms but still breaks the right symmetry on `SU_q(2)`,
 and the other two break the grading.
 
+## §8 Deriving the lift from a `q`-Levi-Civita connection (owner card, 18:24Z)
+
+Owner ruling (card): *"Derive it from a q-Levi-Civita"*. Lean:
+[`QOU/QuantumGroup/PodlesSpinorQReeb.lean`](../../folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorQReeb.lean)
+(lean-direct, exit 0, no `sorry`, standard axioms).
+
+**Literature.**
+* Majid, [math/0307351](https://arxiv.org/abs/math/0307351) (read 2026-12-07, §§3–5): on the Podleś
+  sphere the spinor bundle is the sum of the charge `±1` line bundles, and the spin connection is the
+  `q`-monopole `ω(tⁿ) = [n; q²] e⁰` (eq. 13), the same connection that induces his Levi-Civita-type
+  connection on the charge `±2` cotangent bundle (Thm 5.1). Its curvature is
+  `F(tⁿ) = q³[n; q²] e⁺ ∧ e⁻` (eq. 14). He proposes Lichnerowicz-type formulae for `D²` (Prop. 5.5)
+  and finds lowest eigenspinors of mass `±q^{1/2}` (eq. 31).
+* [arXiv 2003.14196](https://arxiv.org/abs/2003.14196): on `SU_q(2)` the 4D± bicovariant calculi have
+  a unique bicovariant Levi-Civita connection for every bi-invariant metric. Located; not read in
+  full.
+
+| # | Statement | Lean | Label |
+|---|---|---|---|
+| Q1 | The `q`-Reeb field (Woronowicz's Cartan field, step `R` = torus at `u = q⁻²`) acts on `F n` by the `q`-integer: `x − Rx = (1 − q^{−2n})x`. On Podleś spinors it is `Γ_q = diag(1, −q²)`, the `q`-integers `[±1]`. This is also the vertical part of Majid's monopole spin connection, `ω(t^{±1}) = [±1; q²]e⁰` (his `q ↔ q⁻¹`). | `qreeb_F`, `qreeb_plus`, `qreeb_minus` | **Derived** (the match with Majid's eq. 13 is a convention check, cited) |
+| Q2 | `Γ_q` is not an involution: `Γ_q² = diag(1, q⁴)`, and for odd `D`, `Γ_q D + D Γ_q = (1 − q²) D`. | `qChirality_sq`, `qChirality_anticomm` | **Derived** |
+| Q3 | The corpus operator with this lift: `(q⁻¹D + bΓ_q)² = q⁻²D² + q⁻¹b(1 − q²)D + b²·diag(1, q⁴)`, `b = ℏ_q m`. The cross term no longer cancels. | `corpus_q_sq`, `podles_corpus_q_sq` | **Derived** |
+| Q4 | On the lowest spinors `(α, 0)`, `(0, β)`: `𝒟² = b(1 − q²)𝒟 + (q⁻² + q²b²)`. The discriminant is `b²(1 + q²)² + 4q⁻²`. So the two lowest eigenvalues are `½[b(1 − q²) ± √(b²(1 + q²)² + 4q⁻²)]`, not `±` one value. | `lowest_charpoly_alpha`, `lowest_charpoly_beta` | **Derived** (the square root is the archimedean step) |
+
+**What the `q`-Levi-Civita connection settles, and what it does not.**
+
+1. *Principal-bundle reading* (spinors of the Podleś sphere as charge `±1` bundles, `ξ` the fibre
+   generator). Every principal connection, Majid's included, takes the value `[n]` on the fibre
+   generator in charge `n`. So in this reading the lift is forced. It is the `q`-orbital lift `Γ_q`
+   with `m = 1`, and Q1–Q4 are its consequences. The choice of connection does not enter. **Derived.**
+2. *Riemannian reading on `SU_q(2)`* (the corpus `∇` acts on `A = O_q(SU(2))`, so its spinors are
+   those of `SU_q(2)`). Here the Levi-Civita lift differs from the orbital one by Clifford
+   multiplication by the fibration's curvature (at `q = 1` that halves it, `m = ½`, §7). The
+   `q`-version needs a `q`-Levi-Civita **spin** connection on `SU_q(2)` and its Clifford action. Majid
+   works on `S²_q` only. 2003.14196 gives the Levi-Civita connection on 1-forms for the 4D±
+   calculi, not on spinors. **Open.** The data it would use: Majid's curvature `q³[n; q²]e⁺∧e⁻`
+   and his Clifford relation `γ∘γ(g) = diag(q², 1)`. Expected, not computed: `m` becomes a `q`-number with
+   `m → ½` at `q = 1`.
+
+So the ruling yields a definite answer in reading 1 (`m = 1`, `q`-integer chirality). In reading 2 it
+reduces the question to one construction: the spin lift of the `q`-Levi-Civita connection of
+`SU_q(2)`.
+
 ## Not done, and next steps
 
 1. Done in §5–§6: the twisted derivations exist and give `D`. Left: match it with
