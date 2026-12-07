@@ -30,7 +30,7 @@
     "sdp",
     "calibration"
   ],
-  "leanRef": "qou:QOU.ParticleInteractions.meson_scale_independence",
+  "leanRef": "qou:QOU.ParticleInteractions.ratios_do_not_fix_scale",
   "text": "meson-scale-independence.md",
   "leanSource": "meson-scale-independence.lean",
   "provenance": "authored"

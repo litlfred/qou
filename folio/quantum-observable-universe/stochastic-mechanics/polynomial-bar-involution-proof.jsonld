@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-polynomial-bar-involution"
   ],
+  "leanRef": "qou:QOU.BraidKnot.PolynomialBarInvolution.barPoly_fixed_iff",
   "text": "polynomial-bar-involution-proof.md",
   "provenance": "authored"
 }

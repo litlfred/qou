@@ -12,10 +12,13 @@
   ],
   "label": "prf:hadron-exists",
   "kind": "proof",
-  "title": "Proof of existence of hadrons",
+  "title": "Proof of the existence of hadrons",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-exists"
+    "papers/quantum-observable-universe/blocks/prop-hadron-exists",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-hadron"
   ],
+  "leanRef": "qou:QOU.HadronStability.hopf_witness",
   "text": "hadron-exists-proof.md",
   "provenance": "authored"
 }

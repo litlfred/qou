@@ -24,7 +24,7 @@
     "existence",
     "hadron"
   ],
-  "leanRef": "qou:QOU.Hadron.exists",
+  "leanRef": "qou:QOU.HadronStability.hopf_witness",
   "text": "hadron-exists.md",
   "leanSource": "hadron-exists.lean",
   "provenance": "authored"

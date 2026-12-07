@@ -18,11 +18,20 @@ export default proposition({
         "`docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md`.",
       see: "docs/audits/2026-08-08-narrative-lean-equivalence-nonempty-kernels.md",
     },
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body:
+        "Lean now states the stability condition: `QOU.HadronStability.hopf_witness` " +
+        "computes E_cross(σ₁⁻²) = −2q⁻¹ < 0 over any ordered field with q > 0, and " +
+        "`crossingEnergy_neg_of_all_negative` gives E_cross < 0 for every nonempty word " +
+        "with only negative crossings. `QOU.Hadron.exists` (the degenerate Nonempty witness) is kept.",
+    },
   ],
   label: "prop:hadron-exists",
   uses: ["def:hadron", "def:crossing-energy"],
   title: "Existence of hadrons",
-  lean: { ref: "qou:QOU.Hadron.exists",
+  lean: { ref: "qou:QOU.HadronStability.hopf_witness",
     validation: "not_checked",
   },
   proofs: ["prf:hadron-exists"],

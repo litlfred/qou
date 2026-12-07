@@ -1,19 +1,15 @@
-The lepton assignment follows from the torus-knot mass tower \cite{jones1987}. In the backup reading used here, the :refterm[electron]{#electron-knot} is the trefoil $T(2,3)$ (3 crossings), the muon is the cinquefoil $T(2,5)$ (5 crossings), and the tau is the septafoil $T(2,7)$ (7 crossings), each a braid $\sigma_1^n$ in $H_2(q)$. In the canonical Hopf-link model the electron is instead the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link; its crossing count is still $3$, so the first-generation label is unchanged, while the muon and tau entries are read in the two-strand tower.
+The idea is that every entry of the table is either read off a braid word or added up from entries already read off. A lepton's label is the number of crossings in its word. A quark carries its lepton partner's label by definition. A meson's entry is the sum of its two quarks' labels. So the proof is a count of letters, a check of what each word closes to, and three additions.
 
-The :refterm[meson]{#categorical-meson} assignment uses the quark flavour–lepton partner relation. Each quark is an unknot strand carrying one crossing letter, whose orientation ($\sigma$ or $\sigma^{-1}$) is the quark's own. Its index is the crossing count of its lepton partner: $3$ for the $u$- and $d$-quarks (partner $T(2,3)$) and $5$ for the $s$-quark (partner $T(2,5)$). These indices are generation labels, not crossings carried by the quark strands. A meson $q_1\bar{q}_2$ at $H_3$ is assigned the label sum $n_1 + n_2$:
+**Step 1. The lepton labels.** The electron word $\sigma_0\sigma_1\sigma_0 \in B_3$ has $3$ letters, so $n = 3$. Its permutation is the product of the transpositions $(0\,1)(1\,2)(0\,1) = (0\,2)$, which fixes strand $1$; the closure has one component per cycle, so it has two components, and it is the Hopf link. In the two-strand tower the lepton at generation $k$ is $\sigma_1^{2k+1}$, with $2k + 1$ letters; its permutation is the transposition of the two strands raised to an odd power, a single cycle, so its closure is a knot, the torus knot $T(2, 2k+1)$. For $k = 2, 3$ this gives the muon and tau labels $5$ and $7$.
 
-- $\pi$: $\bar{u}d = 3 + 3 = 6$
-- $K$: $\bar{u}s = 3 + 5 = 8$
-- $\phi$: $s\bar{s} = 5 + 5 = 10$; $\eta$ sits at the same rung but is an $\mathrm{SU}(3)_{\mathrm{f}}$-octet mixture of $u\bar{u}$, $d\bar{d}$ and $s\bar{s}$ rather than pure $s\bar{s}$
+**Step 2. The quark labels.** A quark is an unknot strand carrying one crossing letter; its index is, by definition, the label of its lepton partner. So $u$ and $d$ carry $3$, $\mathfrak{c}$ and $s$ carry $5$, and $\mathfrak{t}$ and $\mathfrak{b}$ carry $7$. These are generation labels, not crossings on the quark strand.
 
-The meson's braid word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), with normal forms $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1+h^2)\mathbf{1} - h\sigma_0$ in $H_2(q)$. The label sums above index the meson rows; they are not crossing counts of the word.
+**Step 3. The meson entries.** A :refterm[meson]{#categorical-meson} $q_1\bar q_2$ is entered under the sum of its constituents' labels:
+$$
+  \pi = \bar u d:\ 3 + 3 = 6, \qquad K = \bar u s:\ 3 + 5 = 8, \qquad \phi = s \bar s:\ 5 + 5 = 10 .
+$$
+The $\eta$ sits on the same row as the $\phi$, as an $\mathrm{SU}(3)_{\mathrm{f}}$-octet mixture of $u\bar u$, $d\bar d$ and $s\bar s$ rather than pure $s\bar s$. Each row's meson entry is the row's lepton label plus $3$, the first-generation label. $\square$
 
-## Lepton and meson words
+The label sums index the rows; they are not crossing counts of the meson's own braid word, which is the Hopf class $\sigma_0^{\pm 2} \in B_2$ with normal forms $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1 + h^2)\mathbf{1} - h\sigma_0$ in $H_2(q)$.
 
-| Feature | Lepton ($H_2$) | Meson ($H_2$) |
-|---|---|---|
-| Braid type | $\sigma^n$ (all positive) | $\sigma^{\pm 2}$ (Hopf link; $\pi^\pm$) |
-| Hecke eigenvalue | $q$ only (highest weight) | $q^{\pm 2}$ on $(2)$, $q^{\mp 2}$ on $(1,1)$ |
-| Mass formula input | $\mathrm{Vol}(4_1)/\hbar_q^2$ (hyperbolic volume) | none from volume: the Hopf link has volume $0$, so $m_\pi$ is a calibration |
-
-Both words lie in the two-strand torus family. The lepton mass ratio is read from a hyperbolic volume, and the meson, whose closure is the Hopf link, has no volume-derived mass. An earlier form of the meson word, $(\sigma_0\sigma_1)^2\sigma_1\sigma_0 \in B_3$ with six crossings, gave a different comparison, with a symmetric-channel share of the Markov trace; that word closes to a knot and is no longer the meson. $\square$
+In Lean, Step 1 is `electron_label`, `torus_label` and `muon_tau_labels` in `QOU.ParticleInteractions`, computed from the words and their permutations; Step 3 is `meson_crossing_is_sum` and the row offset is `lepton_meson_crossing_match`.

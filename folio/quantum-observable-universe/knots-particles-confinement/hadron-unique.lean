@@ -1,5 +1,6 @@
 import QOU.Core.Basic
 import QOU.Confinement.HadronDisplay
+import HeckeTemperleyLieb.MarkovTraceSymmetries
 
 
 /-!
@@ -69,5 +70,55 @@ theorem Hadron.unique_up_to_isotopy (h₁ h₂ : Hadron)
   subst hp
   subst hc
   rfl
+
+
+/-! ## The Hecke class of a hadron (`prop:hadron-unique` as stated)
+
+The statement is about the image `T_β ∈ H_n(R, q)` of a hadron's braid word. A normal
+form is a section `nf : A → W` of the evaluation map: `ev (nf x) = x`. Equal normal forms
+then force equal Hecke classes, and every invariant that factors through the algebra takes
+equal values (`heckeClass_eq_of_nf_eq`). Conversely the class is an isotopy invariant:
+cancelling `σᵢ σᵢ⁻¹` and the braid move `σᵢσᵢ₊₁σᵢ = σᵢ₊₁σᵢσᵢ₊₁` do not change it
+(`evalWord_cancel`, `evalWord_braid`). Existence and uniqueness of the normal form itself
+is the Gröbner–Shirshov / Jones normal-form theorem [jones1987], cited, not reproved here. -/
+
+namespace HadronHeckeClass
+
+open QOU.IwahoriHecke.JonesNormalForm QOU.IwahoriHecke.MarkovTraceSymmetries
+
+/-- **Equal normal forms give the same Hecke class, hence equal invariants.** -/
+theorem heckeClass_eq_of_nf_eq {A W : Type*} (ev : W → A) (nf : A → W) (hnf : ∀ x, ev (nf x) = x)
+    {x y : A} (h : nf x = nf y) : x = y ∧ ∀ {M : Type*} (f : A → M), f x = f y := by
+  have hxy : x = y := by rw [← hnf x, ← hnf y, h]
+  exact ⟨hxy, fun f => by rw [hxy]⟩
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {N : ℕ} {a : R} {s : ℕ → A}
+
+/-- **Isotopy invariance, cancellation.** Inserting `σᵢ σᵢ⁻¹` does not change the class. -/
+theorem evalWord_cancel (hs : HeckeFamily N a 1 s) (i : Fin N) (u v : List (Fin N × Bool)) :
+    evalWord (stdα a) stdβ s (u ++ (i, true) :: (i, false) :: v)
+      = evalWord (stdα a) stdβ s (u ++ v) := by
+  rw [evalWord_append, evalWord_append, evalWord_cons, evalWord_cons, ← mul_assoc
+    (letter _ _ _ _)]
+  have h : letter (stdα a) stdβ s (i, true) * letter (stdα a) stdβ s (i, false) = 1 := by
+    have := mul_inv_gen hs i.isLt
+    simp only [invFamily] at this
+    simpa [letter, stdα, stdβ, sub_eq_add_neg, add_comm, neg_smul] using this
+  rw [h, one_mul]
+
+/-- **Isotopy invariance, braid move.** -/
+theorem evalWord_braid (hs : HeckeFamily N a 1 s) (i j : Fin N) (hij : (j : ℕ) = i + 1)
+    (u v : List (Fin N × Bool)) :
+    evalWord (stdα a) stdβ s (u ++ (i, true) :: (j, true) :: (i, true) :: v)
+      = evalWord (stdα a) stdβ s (u ++ (j, true) :: (i, true) :: (j, true) :: v) := by
+  rw [evalWord_append, evalWord_append]
+  congr 1
+  have hb := hs.braid i (by omega)
+  rw [← hij] at hb
+  simp only [evalWord_cons, letter, stdα, stdβ, if_true, zero_smul, zero_add, one_smul]
+  simp only [← mul_assoc]
+  rw [hb]
+
+end HadronHeckeClass
 
 end QOU

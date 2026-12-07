@@ -48,4 +48,37 @@ theorem meson_scale_independence :
   intro m_e ℏq_inv2
   simp [hopfComplementVolume]
 
+/-! ## Ratios do not fix a scale
+
+The Hecke character ratios give `m_K = r · m_π` for an explicit `r` built from `q`. Any such
+family of ratio constraints is invariant under rescaling every mass by the same factor, so it
+cannot single out `m_π`: `ratios_do_not_fix_scale` exhibits, for every nonzero solution, a
+second solution with a different `m_π`. This holds over any field. -/
+
+/-- Rescaling preserves every ratio constraint `m j = r j * m 0`. -/
+theorem ratio_constraint_smul {K ι : Type*} [Field K] (r : ι → K) (m : Option ι → K)
+    (hm : ∀ j, m (some j) = r j * m none) (c : K) :
+    ∀ j, (c * m (some j)) = r j * (c * m none) := by
+  intro j; rw [hm j]; ring
+
+/-- **Ratios do not fix the scale.** If `m` solves the ratio constraints with `m_π ≠ 0`, then
+for every `c ≠ 1` the rescaled masses `c · m` solve them too and have a different `m_π`. -/
+theorem ratios_do_not_fix_scale {K ι : Type*} [Field K] (r : ι → K) (m : Option ι → K)
+    (hm : ∀ j, m (some j) = r j * m none) (hπ : m none ≠ 0) (c : K) (hc : c ≠ 1) :
+    (∀ j, (c * m (some j)) = r j * (c * m none)) ∧ c * m none ≠ m none := by
+  refine ⟨ratio_constraint_smul r m hm c, ?_⟩
+  intro h
+  apply hc
+  have : (c - 1) * m none = 0 := by rw [sub_mul, one_mul, h, sub_self]
+  rcases mul_eq_zero.mp this with h1 | h1
+  · exact sub_eq_zero.mp h1
+  · exact absurd h1 hπ
+
+/-- **The volume normalisation vanishes on a volume-zero topology.** Whatever the prefactor,
+a mass scale of the form `prefactor · Vol` is `0` when `Vol = 0`; for the Hopf link the
+vanishing of the volume is the cited fact that its complement is Seifert-fibred. -/
+theorem volume_normalisation_zero {K : Type*} [CommRing K] (vol prefactor : K) (hvol : vol = 0) :
+    prefactor * vol = 0 := by
+  rw [hvol, mul_zero]
+
 end QOU.ParticleInteractions

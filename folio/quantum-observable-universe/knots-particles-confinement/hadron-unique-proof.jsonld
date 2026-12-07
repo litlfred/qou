@@ -14,8 +14,13 @@
   "kind": "proof",
   "title": "Proof of uniqueness of hadrons up to Hecke class",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-hadron-unique"
+    "papers/quantum-observable-universe/blocks/prop-hadron-unique",
+    "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "leanRef": "qou:QOU.HadronHeckeClass.heckeClass_eq_of_nf_eq",
   "text": "hadron-unique-proof.md",
   "provenance": "authored"
 }

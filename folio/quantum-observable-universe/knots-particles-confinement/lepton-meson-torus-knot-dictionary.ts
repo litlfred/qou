@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:lepton-meson-torus-knot-dictionary",
-  lean: { ref: "qou:QOU.ParticleInteractions.lepton_meson_crossing_match" },
+  lean: { ref: "qou:QOU.ParticleInteractions.electron_label" },
   title:
     "Generation dictionary: leptons vs mesons at $H_3$",
   uses: ["def:categorical-meson"],
