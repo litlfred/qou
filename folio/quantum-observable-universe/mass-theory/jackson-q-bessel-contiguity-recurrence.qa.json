@@ -2099,7 +2099,7 @@
         "metrics": {
           "formal_only_count": 2,
           "editorial_only_count": 1,
-          "formal_only_sample": "prf:q-bessel-c-k-recurrence-cfinite, prf:q-bessel-second-order-qdifference"
+          "formal_only_sample": "rem:q-bessel-c-k-recurrence-cfinite, prf:q-bessel-second-order-qdifference"
         }
       }
     ],

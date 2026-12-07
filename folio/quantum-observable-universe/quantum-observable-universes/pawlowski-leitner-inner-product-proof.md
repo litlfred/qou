@@ -18,4 +18,4 @@ which adds one strand at a time along the path. This is the classical Gelfand--T
 
 *Basis.* Non-zero pairwise orthogonal vectors are linearly independent, and by the [PawLei basis](#prop:pawlowski-leitner-basis) the number of tableaux equals $\dim \mathrm{Hom}_{\mathrm{SU}(2)}(V_j, V_{1/2}^{\otimes n})$. The $T_{\lambda}$ are therefore a basis, orthogonal with all squared norms equal to $2j+1$.
 
-The Lean records `QOU.PawLeiInnerProduct` and `QOU.PawLeiOrthogonalIP` take the positivity of the squared norms and the vanishing of the off-diagonal entries as fields of the structure, so in Lean both facts are hypotheses; the argument above is what discharges them for the Gelfand--Tsetlin basis. $\square$
+The Lean theorem `pawLei_pos_def` proves, over any commutative star-ordered ring without zero divisors, that $\mathrm{tr}(\phi^{\dagger}\psi)$ is conjugate-symmetric and positive definite on all matrices, hence on intertwiners, and that a family of isometries with orthogonal images has Gram matrix $\delta_{\lambda\mu}(2j+1)$. That the Gelfand--Tsetlin maps are such a family is the Schur argument above. $\square$

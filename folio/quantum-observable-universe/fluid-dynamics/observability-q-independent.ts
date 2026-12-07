@@ -6,6 +6,7 @@ export default theorem({
   title:
     "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
   uses: ["def:aether-line-bundle"],
+  cites: ["lusztig1989", "rosso1988", "andersen1992"],
   tags: [
     "observability",
     "q-independent",

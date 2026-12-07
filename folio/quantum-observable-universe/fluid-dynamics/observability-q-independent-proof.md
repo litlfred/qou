@@ -29,5 +29,6 @@ volume constraint) are properties of the
 [aether line bundle](#def:aether-line-bundle) base
 $(\mathbf{C}, A, \tau)$, not of any particular fibre
 $q \in \mathbb{G}_m$.  They hold uniformly over
-$\mathbb{G}_m$, including at the torsion point $q = 1$ and
-at all roots of unity.
+$\mathbb{G}_m$, including at the torsion point $q = 1$, for the fixed
+base category. When the category itself varies with $q$, as the root-of-unity
+truncation does, this argument does not apply.

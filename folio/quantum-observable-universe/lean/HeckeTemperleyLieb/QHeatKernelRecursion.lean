@@ -6,7 +6,7 @@ import Mathlib.RingTheory.Polynomial.Vieta
 
 Bean `qou-8vt2` (define `ϑ_K`), fibre route, the step after `QHeatKernelModeSet`.
 
-`prop:q-beta-c-k-recursion-from-habiro-q-difference` writes the recursion coefficients as
+`conj:q-beta-c-k-recursion-from-habiro-q-difference` writes the recursion coefficients as
 elementary symmetric polynomials of the per-mode rates,
 
     a_j = e_j({ r_λ }),        r_λ = (q − 1)·μ_λ,
