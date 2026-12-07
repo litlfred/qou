@@ -200,5 +200,21 @@ export default definition({
         "(`FrobeniusHopfData`, `FrobeniusHopfAether`) never had this field, " +
         "so no proof changes.",
     },
+    {
+      kind: "status",
+      date: "2026-12-05",
+      body:
+        "**Axiom $S \\circ S = \\mathrm{id}_A$ dropped** (owner, 2026-12-05: " +
+        "*\"What about dropping that axiom (after you do a full analysis of the " +
+        "downstream impact)\"*). It fails on the Taft algebra $H_4$ ($S^2 = \\mathrm{Ad}(G)$, " +
+        "`QOU.LiftingDescent.Sweedler.antipode_sq_eq_conj`) and on $\\mathcal{O}_q(\\mathrm{SU}(2))$ " +
+        "at $q \\neq \\pm 1$. Impact, from a full search of the Lean tree: no theorem used it " +
+        "beyond two embeddings. `FrobeniusHopfData.toTwistedPivotal` (and the aether's twin) now " +
+        "takes $S^2$ invertible and uses $S^2$ as the pivotal automorphism; " +
+        "`fiber_adjoint_involution_exists` takes $S \\circ S = \\mathrm{id}$ as a hypothesis " +
+        "(`FrobeniusHopfData.AntipodeInvolutive`). All five Lean models keep it as a theorem. " +
+        "The axiom $\\lambda \\circ S = \\lambda$ is kept. The two-coproduct (Hopf vs " +
+        "Frobenius) split of Collins--Duncan is recorded as a remark, not adopted.",
+    },
   ],
 });

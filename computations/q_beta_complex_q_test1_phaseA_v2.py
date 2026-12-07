@@ -13,7 +13,7 @@ in the complex plane with:
 
 Parametrize q(θ) = center + radius · e^(iθ); CAL-2 holds for all θ.
 Then CAL-3 becomes a 1D problem in θ:
-  g(θ) := |Q_β(q(θ))| - 0.78233341 MeV
+  g(θ) := |Q_β(q(θ))| - 0.78233356 MeV
   Q_β(q) = m_e · |(q² − 2q − 1)(q+1) / (2q³)|   (ansatz, full modulus)
 
 Scan θ ∈ [0, 2π], locate zeros of g(θ). The real solution is at θ ≈ 0
@@ -48,7 +48,7 @@ def main() -> int:
     # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 53 digits, correct to 19 (qou-ckbv)
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
-    cal3_target = mp.mpf("0.78233341")
+    cal3_target = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
     m_e = M_E_MEV
 
     # Apollonius circle from CAL-2

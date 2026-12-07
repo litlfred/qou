@@ -60,7 +60,7 @@ INPUT_SIG_DIGITS = 12
 #     c_3 = (Q_codata / Q_N2 - 1) / u^3 ,   u = b*hbar_q^2 ~ 8.5e-3
 #
 # The division by u^3 ~ 6.2e-7 amplifies the input uncertainty by ~1.6e6.
-# Q_beta_n = 0.78233341(61) MeV carries 6 significant digits (PDG 2024 /
+# Q_beta_n = 0.78233356(38) MeV carries 6 significant digits (PDG 2024 /
 # AME 2020), and 6 digits in gives c_3 = -2.020 +- 1.26 out. So the 12-digit
 # strings upstream are ARITHMETIC precision, not knowledge, and reporting S
 # to 9 digits on the strength of them overstates it by ~11 orders of
@@ -192,7 +192,7 @@ def main() -> None:
     wb.add_data("cal3_uncertainty_propagation", {
         "Q_beta_n_MeV": mp.nstr(Qc, 12),
         "Q_beta_n_MeV_err": mp.nstr(dQc, 4),
-        "source": "CAL-3, 0.78233341(61) MeV, PDG 2024 / AME 2020",
+        "source": "CAL-3, 0.78233356(38) MeV, CODATA 2022 derived",
         "amplification": ("c_3 = (Q_codata/Q_N2 - 1)/u^3 with u ~ 8.5e-3, so "
                           "1/u^3 ~ 1.6e6 multiplies the input error"),
         "S_uncertainty": {a: mp.nstr(dS[a], 4) for a in dS},

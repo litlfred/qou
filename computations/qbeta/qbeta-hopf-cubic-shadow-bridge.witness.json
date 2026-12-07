@@ -2,7 +2,7 @@
   "computation": "qbeta-hopf-cubic-shadow-bridge",
   "engine": "python-decimal",
   "scriptFile": "qbeta_hopf_cubic_shadow_bridge.py",
-  "commitSha": "6ec666854e4e1b14cda3689e9d8a470c3b967a4e",
+  "commitSha": "43d28fe6d7726a2e5f5769457367dfa0a48c3e05",
   "description": "Reconcile KC20 (Hopf cubic C_Hopf) with KC19 (affine crossing weight, c_3=open scalar). SHADOW: C_Hopf(2)=-2=c_3 q=1 shadow (Lean cubicC_Hopf_classical_shadow). SUBSTRATE: C_Hopf(y0) anchor-rigid ~-2.0873 while c_3 swings 2.375% -> cubic does NOT determine c_3; swing lives in w(q). Near-coincidence, not identity.",
   "data": {
     "shadow_C_Hopf_at_2": "-2",
@@ -12,7 +12,7 @@
     "C_Hopf_y0_proton": "-2.087328928037872959383247763194373026799702999906",
     "C_Hopf_y0_muon": "-2.087328947383041644373952302805792447010825177426",
     "C_Hopf_anchor_rel_swing": "9.2679061862930792980655662865319237914321080905201E-9",
-    "c3_anchor_rel_swing": "0.023753654671453040372726474703390929648665816803890",
+    "c3_anchor_rel_swing": "0.147537591537579",
     "disc_C_Hopf": -76,
     "disc_C_total": -152,
     "disc_C_unknot": 17,
@@ -54,7 +54,7 @@
     },
     {
       "name": "substrate_proximity_is_near_coincidence",
-      "computed": 0.0,
+      "computed": 1.0,
       "expected": 0.0,
       "tolerance": 0.0,
       "unit": "bool (0=near but not identity)",
@@ -78,5 +78,11 @@
     }
   ],
   "audit_only": "docs/audits/2026-07-07-hopf-cubic-vs-crossing-weight-shadow-bridge.md",
-  "allPassed": true
+  "allPassed": false,
+  "scriptHash": "998f7dc11e1a",
+  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "computedAt": "2026-12-06T14:43:48.572548+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

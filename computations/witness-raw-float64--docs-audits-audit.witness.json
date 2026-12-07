@@ -41,10 +41,10 @@
   },
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "eac6299ee91d",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
-  "commitSha": "9b22d2a1a77b502c32fe7eab5f904669f6c0d7f2",
+  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
+  "commitSha": "3b833a1e972e30cf4604503f603b3d07b6bac39c",
   "engine": "python",
-  "computedAt": "2026-12-04T09:34:58.232266+00:00",
+  "computedAt": "2026-12-06T20:17:22.043866+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

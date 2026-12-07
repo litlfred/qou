@@ -21,12 +21,17 @@ table is at the bottom.)
    build, merges, caches and validation are non-standard. Find the skill with
    `skill_list` / `skill_fetch`, or `ls skills/local/`, and follow it.
    Routing table: [`qou-skill-routing`](skills/local/qou-skill-routing.md).
-3. **Read the owner rulings:**
+3. **No project memory — read [`MEMORY.md`](MEMORY.md) first.** Durable
+   project knowledge goes to the KG, beans and the repo, never to chat-app /
+   project memory, which hides it from sibling agents (owner, 2026-12-06,
+   re-affirming 2026-11-21 and 2026-11-27). Coordinators and swarm managers
+   included.
+4. **Read the owner rulings:**
    [`docs/coordination/owner-rulings.md`](docs/coordination/owner-rulings.md).
    No project memory: when the owner rules, add a dated row there (verbatim
    words) in the same session and pass it to every running subagent
    (owner, 2026-11-21).
-4. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
+5. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
    statements are cat-harness
    [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json):
    questions on a card, never close with an open question, never self-merge,

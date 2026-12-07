@@ -129,6 +129,7 @@ import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.BlochWignerArgumentAlgebra
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
@@ -240,6 +241,7 @@ import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
+import QOU.Core.C1ConnectionAlgebraicIdentities
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
@@ -810,6 +812,7 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevAsymptotic
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingHornPrune
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingVolume
 import QOU.Core.TwistFillingNZAlgebra
+import QOU.Core.FillingContraction
 import QOU.Transcendental.BraidKnotOctonion.TwistFillingNZ
 import QOU.Transcendental.BraidKnotOctonion.KashaevArgmax
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
@@ -839,6 +842,7 @@ import QOU.MassTheory.LinkingWeightWedderburn
 -- imported it, so it was invisible to blueprint/doc-gen import walks.
 import QOU.MassTheory.BondFactorClassicalFloor
 import QOU.MassTheory.TwoRowTwoColumnCollision
+import QOU.MassTheory.TwoTermTowerCounts
 import QOU.MassTheory.TraceConventionGate
 import QOU.MassTheory.NeutronProtonEMSign
 import QOU.MassTheory.PhotonClaspChargeForm
@@ -1439,6 +1443,7 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
 import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
 import QOU.Nuclear.FiveTwoUnitCubic
+import QOU.Nuclear.FiveTwoRealRoot
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
@@ -2479,6 +2484,8 @@ import QOU.StandardModel.BringConjugationOnGm
 import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.OrderTwentyFourSubgroupsArePointStabilisers
 import QOU.StandardModel.ComplexVolumeSignPlacement
+import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.Confinement.HopfElectronTwoTermMass
 import QOU.Nuclear.LeptonTwoTermStokesCovariance
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
@@ -2925,6 +2932,9 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.MassTheory.MTower.ColourFidelity
+import QOU.MassTheory.MTower.ChainChartRecursion
+import QOU.MassTheory.MTower.ChainChartFactorisation
+import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3137,6 +3147,15 @@ import QOU.Transcendental.MathlibExt.Polylog.Clausen
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
+import QOU.Transcendental.Core.HasseControl
+import QOU.Transcendental.Core.EulerTransform
+import QOU.Transcendental.Zeta.SondowBound
+import QOU.Transcendental.Core.HasseControlTsum
+import QOU.Transcendental.Core.HasseControlSummable
+import QOU.Transcendental.Core.HasseControlMajorant
+import QOU.Transcendental.Core.HasseControlShift
+import QOU.Transcendental.Core.HasseControlDef
+import QOU.Core.NewtonDifference
 import QOU.Core.PadicNatDensity
 import QOU.Transcendental.Core.GammaLocatedCut
 import QOU.Transcendental.Core.BlochDefectJetTaylor
@@ -3156,6 +3175,7 @@ import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Core.QWalkDoobTransform
+import QOU.Core.QWalkKernelFactor
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute

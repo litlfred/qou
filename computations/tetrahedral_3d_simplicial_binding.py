@@ -484,6 +484,19 @@ def build_fcc_shell_ordering(max_a: int = 430, layers: bool = False) -> list[tup
     return ordered
 
 
+def build_fcc_shell_layers(max_a: int = 430) -> list[tuple[tuple[int, int, int], int]]:
+    """Layer-tracking companion of `build_fcc_shell_ordering(layers=True)` (bean qou-8d6i).
+
+    Returns `[(site, layer_index)]` in the same order as `build_fcc_shell_ordering(max_a, layers=True)`,
+    where the layer index n >= 1 is the tetrahedral layer, taxicab key |2x-1| + |2y-1| + |2z-1| = 2n + 1.
+    Cumulative layer sizes are 4, 16, 40, 80, 140 (QOU.Nuclear.FoldLevelLadder.three_mul_foldClosure).
+    Production placement is unchanged: this only reports the layer that `layers=True` discards. The
+    continuous index L(A) for the spacing families is `fold_level_spacing.fold_L`.
+    """
+    sites = build_fcc_shell_ordering(max_a, layers=True)
+    return [(pt, (abs(2 * pt[0] - 1) + abs(2 * pt[1] - 1) + abs(2 * pt[2] - 1) - 1) // 2) for pt in sites]
+
+
 def precompute_complex_for_a(
     a_val: int,
     fcc_pts: list[tuple[int, int, int]],
