@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
@@ -25,7 +25,7 @@ functional as bar, `q ↦ qi = q⁻¹`; the flavour split is bar-odd (`fV3_bar_o
 namespace QOU.Nuclear.NeutronStaticReading
 
 /-- A static factor on a bar-odd functional keeps it bar-odd only if it is bar-invariant. -/
-theorem static_factor_bar_invariant {K : Type*} [Field K] (e eb G Gb : K)
+theorem static_factor_bar_invariant {K : Type*} [CommRing K] [NoZeroDivisors K] (e eb G Gb : K)
     (he : e ≠ 0) (hodd : eb = -e) (hprod : Gb * eb = -(G * e)) : Gb = G := by
   have h : (Gb - G) * e = 0 := by
     have := hprod; rw [hodd] at this; linear_combination -this
@@ -57,7 +57,7 @@ theorem factor_bar (q qi o : R) (ho : o * (q + qi) = q - qi) :
     _ = 4 * qi ^ 2 := by ring
 
 /-- The bar-invariant piece is at least one: `(q+qi)² ≥ 4` when `q·qi = 1`. -/
-theorem inv_part_ge_one {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] (q qi : F) (hqi : q * qi = 1) :
+theorem inv_part_ge_one {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F] (q qi : F) (hqi : q * qi = 1) :
     4 ≤ (q + qi) ^ 2 := by
   have h : (q + qi) ^ 2 - 4 = (q - qi) ^ 2 := by linear_combination 4 * hqi
   nlinarith [sq_nonneg (q - qi)]
