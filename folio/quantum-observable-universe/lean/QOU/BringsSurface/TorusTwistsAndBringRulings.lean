@@ -1,0 +1,378 @@
+/-
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under CC BY 4.0 as described in the repository LICENSE.
+-/
+import Mathlib.Tactic
+import QOU.BraidsAndKnots.HeckeQuantumInvolution
+
+/-!
+# The ± twists of the one-dimensional torus, and which one is Bring's
+
+Owner, 2026-12-07 (08:37–08:47Z, thread "Find Bring's surface as a categorical deformation"):
+*"is may more than one ± deformation in QOU categorically? one of which is brings?"*,
+*"its some how wrapped up in U1, G_m, hat(G_m)"*, *"and probably the 1 dim formal group laws"*,
+*"see if we can lean prove at categorical level"*. Audit:
+`docs/audits/2026-12-07-torus-twists-and-bring-rulings.md`.
+
+Everything is over a commutative ring `R`, or in an arbitrary `R`-algebra `A` (the endomorphism
+algebra of an object in an `R`-linear category). No field, no ordering, no division, no measured
+value. The chart algebra `R[x]/(x² − ε)` is written on pairs `(a, b) = b + a·x`, exactly as in
+`ChartAlgebraCommRing` and `TanhChartGroupLaw`.
+
+## Results
+
+* **S1, the twist class.** `scale_mul`, `nrm_scale`: rescaling the `x`-coordinate by `u` is a ring
+  map from the `ε·u²` chart to the `ε` chart, and an isomorphism when `u` is a unit
+  (`scale_scale_inv`). So the chart depends on `ε` only modulo squares of units: the ± is a
+  quadratic twist. `split_mul`, `split_unsplit`, `unsplit_split`: when `ε = s²` with `2` and `s`
+  units, the pair of characters `b ± s·a` is an isomorphism onto `R × R` with componentwise
+  product (the split torus `G_m`); `ε = 1` is the tanh chart, `ε = −1` over `R[i]` the arctan
+  chart (`U(1)` becomes `G_m` after adjoining `i`). `mul_zero_eps`: at `ε = 0` the law on
+  `(a, 1)` is addition (`Ĝ_a`).
+* **S2, Bring's rulings.** With `ζ` a root of `Φ₅` and `e j = (ζ^{jk})ₖ`, every `e j` lies in
+  `Σx = 0` (`e_mem_W_1` … `e_mem_W_4`), and the quadratic form `Σ xₖ yₖ` vanishes on `e j, e j'` for the
+  pairs `{1,1},{1,2},{1,3},{2,2},{2,4},{3,3},{3,4},{4,4}` (`B_e_*`). So `span(e₁,e₂)`,
+  `span(e₁,e₃)`, `span(e₂,e₄)`, `span(e₃,e₄)` are lines on Bring's quadric
+  `{Σx = Σx² = 0} ≅ ℙ¹ × ℙ¹`. `e_perm`: the coordinate permutation `k ↦ m·k` sends `e j` to
+  `e (j·m)`. `ruling_*` (by `decide` on `ZMod 5`): multiplying the indices by `m` keeps the two
+  ruling classes `{{1,2},{3,4}}`, `{{1,3},{2,4}}` when `m ∈ {1,4}` (the squares) and swaps them
+  when `m ∈ {2,3}`; `perm_two_odd`: `k ↦ 2k` (`timesTwo`) is an odd permutation of five points.
+* **S3, the √5 chart inside `ℤ[q]/Φ₁₀`.** With `Φ₁₀(q) = 0` and `r = q + q⁹ − q³ − q⁷`
+  (`= [2]_q − [2]_{q³}`, written with `q⁻¹ = q⁹`): `r_sq`: `r² = 5`; `chart5_hom`: `(a, b) ↦ b + a·r`
+  is multiplicative from the `ε = 5` chart; `r_galois`: `r(q³) = −r(q)`, so `q ↦ q³` acts as the
+  chart conjugation; `zeta_of_q`: `q²` is a root of `Φ₅`, so the S2 vectors exist with `ζ = q²`,
+  and `q ↦ q³` is `ζ ↦ ζ³`, a ruling swap by S2.
+* **S4, genus by counting.** `hilb_bidegree`: `(n+1)² − (n+1−d)² = 2d·n + 1 − (d−1)²` (a curve of
+  bidegree `(d,d)` on `ℙ¹ × ℙ¹`: degree `2d`, arithmetic genus `(d−1)²`); `hilb_ci23`: the Hilbert
+  function of a `(2,3)` complete intersection in `ℙ³` is `6n − 3` for `n ≥ 2`, the same as
+  bidegree `(3,3)`; arithmetic genus `4`. These are the counting identities only; that they
+  compute the Hilbert function needs the Koszul resolution (cited: Hartshorne III Ex. 5.5).
+* **S5, categorical `q` against categorical `i`.** In any `R`-algebra, for a Hecke pair `s₀, s₁`
+  and `J` with `J sᵢ = −sᵢ⁻¹ J` and `J² = ε·1`: `K_sq_eps`: `K² = −ε·1` for `K = s₀J`. So
+  `ε = −1` gives the dihedral `ℤ₃ ⋊ ℤ₂ = S₃` (corpus `dihedral_relations`), and `ε = 1`
+  (`dicyclic_relations`) gives `K⁴ = 1`, `K²` central, `K c = c² K`: the dicyclic
+  `ℤ₃ ⋊ ℤ₄`. The sign of `ε` is the same twist as in S1.
+* **S6, the two tori of the arctan tower.** `param_*`: for a unit `q`, the pair
+  `(h, [2]) = (q − q⁻¹, q + q⁻¹)` lies on the `ε = 1` norm-4 hyperbola, its characters are
+  `2q, 2q⁻¹`, and `q ↦ (h, [2])` is multiplicative up to the factor `2`. So the deformation
+  parameter is a point of the split torus `G_m`, while the coordinates `X = α + δ`,
+  `Y = α − δ` it deforms (`FormalProjectiveCayley.circle_relation`, `cayley_commutator`) are the
+  compact `U(1)` chart. Read together (no new theorem), those two corpus lemmas give the stage-2
+  corrections as `2βγ · ([2], −h)`: the parameter point, conjugated.
+
+## Not shown here
+
+Linear independence of `e₁,…,e₄` (Vandermonde), so that the incidence pattern is the geometric
+one; that the ruling families are defined over `ℚ(√5)` because the `A₄` discriminant is `5`
+(cited: the centre of the even Clifford algebra is `R[x]/(x² − disc)`); smoothness of the
+`(3,3)` curve; any derivation of `ε = 5` from the real `q₀ > 1` (open).
+-/
+
+set_option autoImplicit false
+
+namespace QOU.BringsSurface.TorusTwists
+
+/-! ## S1: the chart algebra, its twist class, and the split case -/
+
+section Chart
+
+variable {R : Type*} [CommRing R]
+
+/-- The chart law on pairs `(a, b) = b + a x` in `R[x]/(x² − ε)`. -/
+def mul (e : R) (p q : R × R) : R × R := (p.1 * q.2 + q.1 * p.2, p.2 * q.2 + e * (p.1 * q.1))
+
+/-- The norm `b² − ε a²`. -/
+def nrm (e : R) (p : R × R) : R := p.2 * p.2 - e * (p.1 * p.1)
+
+/-- Rescale the `x`-coordinate. -/
+def scale (u : R) (p : R × R) : R × R := (u * p.1, p.2)
+
+theorem scale_mul (e u : R) (p q : R × R) :
+    scale u (mul (e * u * u) p q) = mul e (scale u p) (scale u q) := by
+  simp only [scale, mul, Prod.mk.injEq]; constructor <;> ring
+
+theorem nrm_scale (e u : R) (p : R × R) : nrm e (scale u p) = nrm (e * u * u) p := by
+  simp only [nrm, scale]; ring
+
+theorem scale_scale_inv (u w : R) (h : u * w = 1) (p : R × R) :
+    scale u (scale w p) = p ∧ scale w (scale u p) = p := by
+  obtain ⟨a, b⟩ := p
+  simp only [scale, Prod.mk.injEq, and_true]
+  constructor
+  · rw [← mul_assoc, h, one_mul]
+  · rw [← mul_assoc, mul_comm w u, h, one_mul]
+
+/-- The two characters `b ± s a` (boundary points of the split chart). -/
+def split (s : R) (p : R × R) : R × R := (p.2 + s * p.1, p.2 - s * p.1)
+
+theorem split_mul (s : R) (p q : R × R) :
+    split s (mul (s * s) p q) = ((split s p).1 * (split s q).1, (split s p).2 * (split s q).2) := by
+  simp only [split, mul, Prod.mk.injEq]; constructor <;> ring
+
+/-- The inverse of `split`, when `2 t = 1` and `s w = 1`. -/
+def unsplit (t w : R) (x : R × R) : R × R := (t * w * (x.1 - x.2), t * (x.1 + x.2))
+
+theorem split_unsplit (s t w : R) (ht : 2 * t = 1) (hw : s * w = 1) (x : R × R) :
+    split s (unsplit t w x) = x := by
+  obtain ⟨x, y⟩ := x
+  simp only [split, unsplit, Prod.mk.injEq]
+  constructor
+  · linear_combination (x - y) * t * hw + (x + 0) * ht - (0 : R) * ht
+  · linear_combination -(x - y) * t * hw + y * ht
+
+theorem unsplit_split (s t w : R) (ht : 2 * t = 1) (hw : s * w = 1) (p : R × R) :
+    unsplit t w (split s p) = p := by
+  obtain ⟨a, b⟩ := p
+  simp only [split, unsplit, Prod.mk.injEq]
+  constructor
+  · linear_combination 2 * t * a * hw + a * ht
+  · linear_combination b * ht
+
+/-- The norm is the product of the two characters. -/
+theorem split_nrm (s : R) (p : R × R) : (split s p).1 * (split s p).2 = nrm (s * s) p := by
+  simp only [split, nrm]; ring
+
+/-- At `ε = 0` the law on `(a, 1)` is addition: the additive group `Ĝ_a`. -/
+theorem mul_zero_eps (a a' : R) : mul 0 (a, 1) (a', 1) = (a + a', 1) := by
+  simp only [mul, Prod.mk.injEq]; constructor <;> ring
+
+end Chart
+
+/-! ## S2: lines on Bring's quadric over `Φ₅` -/
+
+section Rulings
+
+variable {R : Type*} [CommRing R]
+
+/-- `e j = (ζ^{j k})ₖ`. -/
+def e (ζ : R) (j : ℕ) : Fin 5 → R := fun k => ζ ^ (j * (k : ℕ))
+
+/-- The bilinear form `Σ xₖ yₖ`. -/
+def B (x y : Fin 5 → R) : R := ∑ k, x k * y k
+
+variable {ζ : R} (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0)
+include hζ
+
+theorem zeta_pow_five : ζ ^ 5 = 1 := by linear_combination (ζ - 1) * hζ
+
+theorem e_mem_W_1 : ∑ k, e ζ 1 k = 0 := by
+  simp only [e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0) * hζ
+
+theorem e_mem_W_2 : ∑ k, e ζ 2 k = 0 := by
+  simp only [e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^2 + (-1) * ζ^3 + (1) * ζ^4) * hζ
+
+theorem e_mem_W_3 : ∑ k, e ζ 3 k = 0 := by
+  simp only [e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^3 + (-1) * ζ^4 + (1) * ζ^5 + (-1) * ζ^7 + (1) * ζ^8) * hζ
+
+theorem e_mem_W_4 : ∑ k, e ζ 4 k = 0 := by
+  simp only [e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^4 + (-1) * ζ^6 + (1) * ζ^8 + (-1) * ζ^11 + (1) * ζ^12) * hζ
+
+theorem B_e_1_1 : B (e ζ 1) (e ζ 1) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^2 + (-1) * ζ^3 + (1) * ζ^4) * hζ
+
+theorem B_e_1_2 : B (e ζ 1) (e ζ 2) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^3 + (-1) * ζ^4 + (1) * ζ^5 + (-1) * ζ^7 + (1) * ζ^8) * hζ
+
+theorem B_e_1_3 : B (e ζ 1) (e ζ 3) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^4 + (-1) * ζ^6 + (1) * ζ^8 + (-1) * ζ^11 + (1) * ζ^12) * hζ
+
+theorem B_e_2_2 : B (e ζ 2) (e ζ 2) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^4 + (-1) * ζ^6 + (1) * ζ^8 + (-1) * ζ^11 + (1) * ζ^12) * hζ
+
+theorem B_e_2_4 : B (e ζ 2) (e ζ 4) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^5 + (-1) * ζ^7 + (1) * ζ^10 + (-1) * ζ^13 + (1) * ζ^15 + (-1) * ζ^19 + (1) * ζ^20) * hζ
+
+theorem B_e_3_3 : B (e ζ 3) (e ζ 3) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^5 + (-1) * ζ^7 + (1) * ζ^10 + (-1) * ζ^13 + (1) * ζ^15 + (-1) * ζ^19 + (1) * ζ^20) * hζ
+
+theorem B_e_3_4 : B (e ζ 3) (e ζ 4) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^5 + (-1) * ζ^6 + (1) * ζ^7 + (-1) * ζ^8 + (1) * ζ^10 + (-1) * ζ^11 + (1) * ζ^12 + (-1) * ζ^13 + (1) * ζ^14 + (-1) * ζ^16 + (1) * ζ^17 + (-1) * ζ^18 + (1) * ζ^19 + (-1) * ζ^23 + (1) * ζ^24) * hζ
+
+theorem B_e_4_4 : B (e ζ 4) (e ζ 4) = 0 := by
+  simp only [B, e, Fin.sum_univ_five, Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue]
+  norm_num
+  linear_combination ((1) * ζ^0 + (-1) * ζ^1 + (1) * ζ^5 + (-1) * ζ^6 + (1) * ζ^8 + (-1) * ζ^9 + (1) * ζ^10 + (-1) * ζ^11 + (1) * ζ^13 + (-1) * ζ^14 + (1) * ζ^15 + (-1) * ζ^17 + (1) * ζ^18 + (-1) * ζ^19 + (1) * ζ^20 + (-1) * ζ^22 + (1) * ζ^23 + (-1) * ζ^27 + (1) * ζ^28) * hζ
+
+/-- The coordinate permutation `k ↦ m k` sends `e j` to `e (j m)`. -/
+theorem e_perm (j m : ℕ) (k : Fin 5) :
+    e ζ j ⟨(m * k) % 5, Nat.mod_lt _ (by norm_num)⟩ = e ζ (j * m) k := by
+  have h5 := zeta_pow_five hζ
+  simp only [e]
+  have key : ∀ n : ℕ, ζ ^ n = ζ ^ (n % 5) := fun n => by
+    conv_lhs => rw [← Nat.div_add_mod n 5, pow_add, pow_mul, h5, one_pow, one_mul]
+  rw [key (j * ((m * k) % 5)), key (j * m * k)]
+  congr 1
+  rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, mul_assoc]
+
+omit hζ in
+/-- The four lines, as index pairs in `ZMod 5`. -/
+def lines : List (ZMod 5 × ZMod 5) := [(1, 2), (3, 4), (1, 3), (2, 4)]
+
+omit hζ in
+/-- Ruling class of a line: `true` for `{1,2},{3,4}`, `false` for `{1,3},{2,4}`. -/
+def ruling (l : ZMod 5 × ZMod 5) : Bool := decide (l.1 + l.2 = 3 ∨ l.1 + l.2 = 2)
+
+omit hζ in
+/-- Lines in the same ruling are disjoint, lines in different rulings share one index. -/
+theorem ruling_incidence : ∀ l ∈ lines, ∀ l' ∈ lines, l ≠ l' →
+    (ruling l = ruling l' ↔
+      (l.1 ≠ l'.1 ∧ l.1 ≠ l'.2 ∧ l.2 ≠ l'.1 ∧ l.2 ≠ l'.2)) := by decide
+
+omit hζ in
+/-- Multiplying indices by a square `m ∈ {1, 4}` keeps each ruling; by `m ∈ {2, 3}` swaps them. -/
+theorem ruling_mul : ∀ l ∈ lines, ∀ m : ZMod 5, m ≠ 0 →
+    (ruling (m * l.1, m * l.2) = ruling l ↔ (m = 1 ∨ m = 4)) := by decide
+
+omit hζ in
+/-- `k ↦ 2k` on five points, as a permutation of `Fin 5` (inverse `k ↦ 3k`). -/
+def timesTwo : Equiv.Perm (Fin 5) where
+  toFun k := ⟨(2 * k) % 5, Nat.mod_lt _ (by norm_num)⟩
+  invFun k := ⟨(3 * k) % 5, Nat.mod_lt _ (by norm_num)⟩
+  left_inv := by decide
+  right_inv := by decide
+
+omit hζ in
+/-- `k ↦ 2k` is the 4-cycle `(1 2 4 3)`, an odd permutation. -/
+theorem perm_two_odd : Equiv.Perm.sign timesTwo = -1 := by decide
+
+end Rulings
+
+/-! ## S3: the `√5` chart inside `ℤ[q]/Φ₁₀` -/
+
+section Golden
+
+variable {R : Type*} [CommRing R] {q : R} (hq : q ^ 4 - q ^ 3 + q ^ 2 - q + 1 = 0)
+include hq
+
+/-- `r = [2]_q − [2]_{q³}` with `q⁻¹ = q⁹`. -/
+def r (q : R) : R := q + q ^ 9 - q ^ 3 - q ^ 7
+
+theorem r_sq : r q * r q = 5 := by
+  simp only [r]
+  linear_combination ((-5) * q^0 + (-5) * q^1 + (1) * q^2 + (1) * q^3 + (-2) * q^4 + (3) * q^5 + (6) * q^6 + (-3) * q^8 + (1) * q^10 + (-2) * q^11 + (-2) * q^12 + (1) * q^13 + (1) * q^14) * hq
+
+theorem chart5_hom (p p' : R × R) :
+    (mul 5 p p').2 + (mul 5 p p').1 * r q = (p.2 + p.1 * r q) * (p'.2 + p'.1 * r q) := by
+  have h := r_sq hq
+  simp only [mul]
+  linear_combination (-(p.1 * p'.1)) * h
+
+theorem r_galois : r (q ^ 3) = - r q := by
+  simp only [r]
+  linear_combination ((1) * q^1 + (1) * q^2 + (-1) * q^6 + (-2) * q^7 + (-1) * q^8 + (1) * q^11 + (2) * q^12 + (1) * q^13 + (-1) * q^16 + (-2) * q^17 + (-1) * q^18 + (1) * q^22 + (1) * q^23) * hq
+
+theorem zeta_of_q : 1 + q ^ 2 + (q ^ 2) ^ 2 + (q ^ 2) ^ 3 + (q ^ 2) ^ 4 = 0 := by
+  linear_combination (1 + q + q ^ 2 + q ^ 3 + q ^ 4) * hq
+
+end Golden
+
+/-! ## S4: genus by counting -/
+
+theorem hilb_bidegree (n d : ℤ) :
+    (n + 1) ^ 2 - (n + 1 - d) ^ 2 = 2 * d * n + 1 - (d - 1) ^ 2 := by ring
+
+theorem genus_three_three : ((3 : ℤ) - 1) ^ 2 = 4 := by norm_num
+
+theorem hilb_ci23 (n : ℕ) :
+    ((n + 5).choose 3 : ℤ) - (n + 3).choose 3 - (n + 2).choose 3 + n.choose 3 = 6 * (n + 2) - 3 := by
+  have c : ∀ m : ℕ, (6 : ℤ) * (m.choose 3) = m * (m - 1) * (m - 2) := by
+    intro m
+    have := Nat.descFactorial_eq_factorial_mul_choose m 3
+    rw [show Nat.factorial 3 = 6 by rfl] at this
+    have hd : ((m.descFactorial 3 : ℕ) : ℤ) = m * (m - 1) * (m - 2) := by
+      rcases m with _ | _ | _ | m
+      · simp
+      · simp [Nat.descFactorial]
+      · simp [Nat.descFactorial]
+      · simp [Nat.descFactorial_succ]; ring
+    rw [← hd, this]; push_cast; ring
+  have h6 : (6 : ℤ) * (((n + 5).choose 3 : ℤ) - (n + 3).choose 3 - (n + 2).choose 3 + n.choose 3)
+      = 6 * (6 * (n + 2) - 3) := by
+    rw [mul_add, mul_sub, mul_sub, c, c, c, c]; push_cast; ring
+  linarith
+
+/-! ## S5: categorical `q` against categorical `i`, with `J² = ε` -/
+
+section Semidirect
+
+open QOU.BraidsAndKnots.HeckeQuantumInvolution
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+theorem K_sq_eps {h ε : R} {s₀ J : A} (hs : s₀ * s₀ = h • s₀ + 1)
+    (hJ₀ : J * s₀ = theta h s₀ * J) (hJJ : J * J = ε • 1) :
+    (s₀ * J) * (s₀ * J) = (-ε) • 1 := by
+  rw [K_sq hs hJ₀, hJJ, neg_smul]
+
+/-- `ε = 1`: the dicyclic relations `K⁴ = 1`, `K² = −1` central, `K c = c² K`. -/
+theorem dicyclic_relations {h : R} {s₀ s₁ J : A} (p : HeckePair h s₀ s₁)
+    (hJ₀ : J * s₀ = theta h s₀ * J) (hJ₁ : J * s₁ = theta h s₁ * J)
+    (hJJ : J * J = 1) (hc : (s₀ * s₁) * (s₀ * s₁) * (s₀ * s₁) = 1) :
+    (s₀ * J) * (s₀ * J) = -1 ∧
+    ((s₀ * J) * (s₀ * J)) * ((s₀ * J) * (s₀ * J)) = 1 ∧
+    (s₀ * J) * (s₀ * s₁) = ((s₀ * s₁) * (s₀ * s₁)) * (s₀ * J) := by
+  have hK : (s₀ * J) * (s₀ * J) = -1 := by rw [K_sq p.quad₀ hJ₀, hJJ]
+  refine ⟨hK, by rw [hK]; simp, ?_⟩
+  have hinv : (s₁ - h • 1) * (s₀ - h • 1) = (s₀ * s₁) * (s₀ * s₁) := by
+    have h1 : ((s₁ - h • 1) * (s₀ - h • 1)) * (s₀ * s₁) = 1 := by
+      calc ((s₁ - h • 1) * (s₀ - h • 1)) * (s₀ * s₁)
+          = (s₁ - h • 1) * (((s₀ - h • 1) * s₀) * s₁) := by simp only [mul_assoc]
+        _ = 1 := by rw [sub_mul_self p.quad₀, one_mul, sub_mul_self p.quad₁]
+    calc (s₁ - h • 1) * (s₀ - h • 1)
+        = ((s₁ - h • 1) * (s₀ - h • 1)) * ((s₀ * s₁) * (s₀ * s₁) * (s₀ * s₁)) := by
+          rw [hc, mul_one]
+      _ = (((s₁ - h • 1) * (s₀ - h • 1)) * (s₀ * s₁)) * ((s₀ * s₁) * (s₀ * s₁)) := by
+          simp only [mul_assoc]
+      _ = (s₀ * s₁) * (s₀ * s₁) := by rw [h1, one_mul]
+  rw [swap_conj p hJ₀ hJ₁, hinv]
+
+end Semidirect
+
+/-! ## S6: the two tori of the arctan tower -/
+
+section Param
+
+variable {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1)
+include hq
+
+/-- The parameter point `(h, [2]) = (q − q⁻¹, q + q⁻¹)`. -/
+def par (q qi : R) : R × R := (q - qi, q + qi)
+
+theorem param_norm : nrm 1 (par q qi) = 4 := by
+  simp only [nrm, par]; linear_combination 4 * hq
+
+omit hq in
+theorem param_split : split 1 (par q qi) = (2 * q, 2 * qi) := by
+  simp only [split, par, Prod.mk.injEq]; constructor <;> ring
+
+omit hq in
+theorem param_mul {q' qi' : R} :
+    mul 1 (par q qi) (par q' qi') = (2 * (q * q' - qi * qi'), 2 * (q * q' + qi * qi')) := by
+  simp only [mul, par, Prod.mk.injEq]; constructor <;> ring
+
+end Param
+
+end QOU.BringsSurface.TorusTwists
+
