@@ -1,0 +1,43 @@
+# Charge-symmetric per-conversion strong step for composite β⁻ Q (route C)
+
+Issue #12862; refs #11775, #12526, #11265. Owner card 2026-12-07 13:29Z ("Do all of these, C first"). Scope (a), comparison only: nothing is wired and nothing is fitted. Preregistration: `computations/probes/beta_conversion_charge_symmetric/PREREGISTRATION.md`, committed (d20751a58) before any number.
+
+## Why not "compute Q directly" by rearranging the subtraction
+
+Q_β⁻ = Q_n + B(Z+1, N−1) − B(Z, N). In the production model the local site-flip difference equals the difference of absolute bindings exactly (cell identity E1, #12526), so a local rearrangement changes no number. A direct route has to change what the conversion step **is**. Route C asks whether the step the production model assigns to one n → p conversion is the right object.
+
+## The defect
+
+The production strong part counts mixed simplices with protons placed first on the `p_pref` sublattice. Near N = Z this goes as |N − Z| (PR #11776). The Pauli ladder already carries the isospin dependence, so on today's main (e38f29984) production step + ladder step overshoots the need by 3.16 MeV per conversion (mean over 1,009 transitions).
+
+## The charge-symmetric step
+
+Average the mixed-simplex count over all placements of Z protons on the A sites of the same complex (the S_A-invariant state, as in premise P3 of the port-cap class). A labelling with j protons on k given sites has probability Z^(j) N^(k−j) / A^(k), an exact rational. Hinges are two tetrahedra sharing an edge (6 sites), handled the same way. The result is a polynomial in Z, N, symmetric under Z ↔ N (E1 checked exactly for A ≤ 40), with no cusp at N = Z. No parameter is introduced.
+
+## Result (measured Q_n, corpus Coulomb, Pauli ladder as on main)
+
+| Band | N | need (MeV) | P0 production + ladder: step / rms / median | **P2 symmetric + ladder: step / rms / median** |
+|---|---:|---:|---|---|
+| 2–16 | 27 | 15.58 | 16.13 / 4.84 / 24.5 % | **15.25 / 4.82 / 20.5 %** |
+| 17–56 | 175 | 13.16 | 15.16 / 4.18 / 25.3 % | **12.00 / 2.13 / 20.1 %** |
+| 57–150 | 514 | 13.45 | 16.51 / 3.88 / 61.4 % | **12.50 / 1.79 / 25.0 %** |
+| 151–300 | 293 | 14.62 | 18.89 / 5.60 / 208.9 % | **14.12 / 1.05 / 32.8 %** |
+| all | 1009 | 13.79 | 16.96 / 4.52 / 68.0 % | **12.96 / 1.83 / 26.5 %** |
+
+rms is of (need − step) in MeV; median is |ΔQ|/Q. Ladder alone (P1) gives 93.9 %, the symmetric step alone (P3) 217.6 %: both pieces are needed.
+
+Preregistered checks: E1 pass, T1 pass (median 68.0 → 26.5 %, rms 4.52 → 1.83 MeV), T2 pass (mean step 12.96 vs need 13.79 MeV).
+
+## Status and limits
+
+- The S_A average is a **Reading**, not derived: it is the permutation-invariant state, but nothing yet forces the strong part to see the averaged rather than the ground-state placement. Not blind: the overshoot was known before the arm was written.
+- No pairing term here; adding the T = 1 pair bonus is a follow-up.
+- Only the per-conversion step is scored. The effect on absolute binding B (the binding rows of ACCURACY) is not computed here and is the next test before any wiring.
+- Nothing in a Lean proof uses these numbers.
+
+## Next
+
+1. Score absolute binding with the S_A-averaged strong part (all 2,542 nuclei), preregistered.
+2. Add the T = 1 pairing arm.
+3. Look for a derivation: the averaged placement as the isospin-projected (T, T_z) state of the cluster.
+4. Route B: the 15-strand decay word inside a nucleus.
