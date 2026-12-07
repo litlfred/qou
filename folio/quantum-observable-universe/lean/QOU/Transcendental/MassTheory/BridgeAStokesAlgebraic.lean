@@ -77,7 +77,7 @@ set_option linter.unusedSectionVars false
 
 namespace QOU.Mass.BridgeAStokesAlgebraic
 
-open QOU.Mass.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeADeligneGauge
+open _root_.KZHolonomy QOU.Mass.KohnoAssembly QOU.Mass.BridgeADeligneGauge
 open QOU.Mass.BridgeADeligneKZ QOU.Mass.BridgeAStokes
 open QOU.IwahoriHecke.TensorEmbed QOU.MathlibExt.Braid QOU.SchurWeyl
 open Complex

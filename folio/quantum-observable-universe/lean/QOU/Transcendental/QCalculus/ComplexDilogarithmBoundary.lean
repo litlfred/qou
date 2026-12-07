@@ -40,6 +40,8 @@ sharper obstacle, and it stays open.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T2 `cLiTwoExt_eq_cLiTwo_of_norm_le_one` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace QOU.MathlibExt

@@ -23,14 +23,16 @@ import json
 import math
 import sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "qou-mass/src/qou_mass/_internal"), str(ROOT / "computations"),
                 str(ROOT / "qou-mass/src")]
 
 import mpmath as mm  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mm.mp.dps = 40
+set_compute_dps(40)
 from q_parameter import Q_MP  # noqa: E402
 from qou_mass._internal.canonical_braid_crossings import (  # noqa: E402
     atom_canonical_crossings as acc, d_for_ctype)
@@ -184,7 +186,7 @@ def main() -> int:
                "markov_interface_ratio": s(ta / tf), "phi_interface_ratio": s(Pa / Pf),
                "phi_connected_cumulant": s(Pa - Pp ** Z_ * Pn ** N_)}
         out["per_isotope"][name] = row
-        print(name, json.dumps(row, indent=1))
+        print(name, json.dumps(row, indent=1, default=_mpf_json_default))
     out["z_D_plus_d_pn"] = s(z + d_for_ctype("averaged_weighted", h))
     witness = {"schema": "witness/v1",
                "producer": "computations/probes/deuteron_descent_split/deuteron_descent_split_probe.py",
@@ -192,8 +194,8 @@ def main() -> int:
                "reads_measured_values": False, "q0Anchor": "proton", "convention": "D",
                "result": out}
     Path(__file__).with_name("deuteron_descent_split_probe.witness.json").write_text(
-        json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
-    print(json.dumps(out["identity"], indent=1))
+        json.dumps(witness, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
+    print(json.dumps(out["identity"], indent=1, default=_mpf_json_default))
     return 0
 
 

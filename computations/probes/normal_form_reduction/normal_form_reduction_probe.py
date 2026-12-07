@@ -20,11 +20,14 @@ and the A = 3 word V2V3V4V2. Proton pin q0, mpmath 40 dps. Nothing fitted; AME n
 from __future__ import annotations
 import collections, functools, json, os, re, sys
 from pathlib import Path
+from qou_substrate.witness import _mpf_strict_json_default as _mpf_json_default
 
 HERE = Path(__file__).resolve().parent
 PROBES = HERE.parent
 sys.path.insert(0, str(PROBES / "binding_ceiling_q0"))
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps(40)  # raise precision before any mpf is built
 
 
 def load(A):
@@ -143,7 +146,7 @@ def run(A, words, out):
             "minus_ln_r_over_ln2": mp.nstr(-mp.log(r) / mp.log(2), 12),
             "share_by_merge_shift": {str(d): mp.nstr(parts[d] / r, 6) for d in sorted(parts)},
             "rho_range_by_merges": {str(m): [mp.nstr(min(v), 5), mp.nstr(max(v), 5)] for m, v in sorted(by_m.items())}})
-        print(json.dumps(out["words"][-1]), flush=True)
+        print(json.dumps(out["words"][-1], default=_mpf_json_default), flush=True)
 
 
 def main():
@@ -160,7 +163,7 @@ def main():
     _WB.stamp_staleness_metadata(w, script_path=__file__, q0_anchor="proton",
                                  q0_anchor_reason="q0 enters through the corpus helpers (proton pin)")
     atomic_write_json(str(HERE / "normal-form-reduction.witness.json"), w)
-    print(json.dumps({k: v for k, v in out.items() if k != "words"}))
+    print(json.dumps({k: v for k, v in out.items() if k != "words"}, default=_mpf_json_default))
 
 
 if __name__ == "__main__":

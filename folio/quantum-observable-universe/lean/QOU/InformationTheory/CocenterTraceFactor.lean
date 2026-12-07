@@ -73,7 +73,7 @@ theorem commutatorSubmodule_le_ker_of_trace (τ : A →ₗ[R] R)
 /-- **A trace factors through the cocenter (sorry-free).**  A cyclic `τ` descends
     to a linear functional on `HH₀(A) = A/[A,A]`: the magnitude functional is a
     function of the cocenter class alone. -/
-noncomputable def traceCocenter (τ : A →ₗ[R] R)
+def traceCocenter (τ : A →ₗ[R] R)
     (hτ : IsCyclic (⇑τ)) :
     cocenter R A →ₗ[R] R :=
   (commutatorSubmodule R A).liftQ τ (commutatorSubmodule_le_ker_of_trace τ hτ)

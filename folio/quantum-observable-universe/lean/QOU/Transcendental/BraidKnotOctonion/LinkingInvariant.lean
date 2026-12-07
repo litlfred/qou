@@ -30,10 +30,10 @@ open Finset Polygon Metric Set Filter Topology
 
 local notation "E3" => Fin 3 → ℝ
 
-lemma Polygon.isClosed_carrier (P : Polygon E3) : IsClosed P.carrier :=
+lemma Polygon.isClosed_carrier (P : Polygon ℝ E3) : IsClosed P.carrier :=
   isClosed_iUnion_of_finite fun _ => (isCompact_segment' _ _).isClosed
 
-variable (P Q : Polygon E3)
+variable (P Q : Polygon ℝ E3)
 
 /-- The configuration of `(P, Q)` itself, with cone point `o`. -/
 def baseConf (o : E3) : Idx P.n Q.n → E3
@@ -235,7 +235,7 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
   have e : ((P.subdivideLast z).withV fun i => c' (some (.inl i))) =
       (P.withV fun i => c' (some (.inl i.castSucc))).subdivideLast
         (c' (some (.inl (Fin.last _)))) := by
-    show (⟨P.n + 1, _, _⟩ : Polygon E3) = ⟨P.n + 1, _, _⟩
+    show (⟨P.n + 1, _, _⟩ : Polygon ℝ E3) = ⟨P.n + 1, _, _⟩
     congr 1
     exact (Fin.snoc_init_self (α := fun _ => E3) (fun i => c' (some (.inl i)))).symm
   have hl0 : (Fin.last P.n : Fin (P.n + 1)) ≠ 0 := by
@@ -281,10 +281,10 @@ theorem lk_subdivideLast (z : E3) (h : Disjoint P.carrier Q.carrier)
 /-! ## Two-component links -/
 
 /-- **The linking number of a two-component link** (`0` for other links). -/
-noncomputable def lkL (L : PolygonalLink E3) : ℤ :=
+noncomputable def lkL (L : PolygonalLink ℝ E3) : ℤ :=
   if h : L.k = 2 then lk (L.comp ⟨0, by omega⟩) (L.comp ⟨1, by omega⟩) else 0
 
-lemma lkL_eq (L : PolygonalLink E3) (h : L.k = 2) (i j : Fin L.k) (hij : i ≠ j) :
+lemma lkL_eq (L : PolygonalLink ℝ E3) (h : L.k = 2) (i j : Fin L.k) (hij : i ≠ j) :
     lkL L = lk (L.comp i) (L.comp j) := by
   rw [lkL, dif_pos h]
   have hi := i.2
@@ -299,7 +299,7 @@ lemma lkL_eq (L : PolygonalLink E3) (h : L.k = 2) (i j : Fin L.k) (hij : i ≠ j
     rw [ei, ej]
     exact lk_symm _ _
 
-lemma exists_other {L : PolygonalLink E3} (h : L.k = 2) (m : Fin L.k) : ∃ m' : Fin L.k, m' ≠ m :=
+lemma exists_other {L : PolygonalLink ℝ E3} (h : L.k = 2) (m : Fin L.k) : ∃ m' : Fin L.k, m' ≠ m :=
   ⟨⟨1 - m.val, by omega⟩, fun e => by
     have := congrArg Fin.val e
     simp only at this
@@ -307,7 +307,7 @@ lemma exists_other {L : PolygonalLink E3} (h : L.k = 2) (m : Fin L.k) : ∃ m' :
     omega⟩
 
 /-- **`lkL` is invariant under one move.** -/
-theorem lkL_move {L L' : PolygonalLink E3} (hm : Move L L') : lkL L = lkL L' := by
+theorem lkL_move {L L' : PolygonalLink ℝ E3} (hm : Move L L') : lkL L = lkL L' := by
   cases hm with
   | relabel e r h =>
     have hk : L.k = L'.k := by simpa using Fintype.card_congr e
@@ -332,7 +332,7 @@ theorem lkL_move {L L' : PolygonalLink E3} (hm : Move L L') : lkL L = lkL L' := 
     exact (lk_subdivideLast _ _ c hd hd' (deltaTriangle_disjoint_comp L m c htri m' hm')).symm
 
 /-- **The linking number is an invariant of Δ-equivalence.** -/
-theorem lkL_deltaEquiv {L L' : PolygonalLink E3} (h : DeltaEquiv L L') : lkL L = lkL L' := by
+theorem lkL_deltaEquiv {L L' : PolygonalLink ℝ E3} (h : DeltaEquiv L L') : lkL L = lkL L' := by
   induction h with
   | rel _ _ h => exact lkL_move h
   | refl => rfl

@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-mass-identity",
     "papers/quantum-observable-universe/blocks/def-labelled-mass-trace",
-    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein"
   ],
   "tags": [
     "mass",

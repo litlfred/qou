@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kobayashi-maskawa1973",
+  "type": "article-journal",
+  "title": "CP-violation in the renormalizable theory of weak interaction",
+  "author": [
+    {
+      "family": "Kobayashi",
+      "given": "M."
+    },
+    {
+      "family": "Maskawa",
+      "given": "T."
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "volume": "49",
+  "page": "652",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "note": "UNVERIFIED: all bibliographic fields recalled from memory, not resolved online (arXiv and Crossref blocked in this container); Optional beta-decay background. ACCESS (checked 2026-12-05, issue qou#12166): not opened; publisher/library copy, licence not checked, presumed paywalled or in copyright. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
+}

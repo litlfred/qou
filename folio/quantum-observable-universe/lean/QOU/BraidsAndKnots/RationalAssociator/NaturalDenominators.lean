@@ -146,7 +146,7 @@ theorem NaturalDeg.mul {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) {x y : F2}
 /-! ### Words and integer polynomials -/
 
 /-- The monomial of a word in `X = 0`, `Y = 1`. -/
-noncomputable def word (l : List (Fin 2)) : F2 := (l.map (FreeAlgebra.ι ℚ)).prod
+def word (l : List (Fin 2)) : F2 := (l.map (FreeAlgebra.ι ℚ)).prod
 
 theorem word_mem_ZForm (l : List (Fin 2)) : word l ∈ ZForm := by
   unfold word
@@ -157,10 +157,10 @@ theorem word_mem_ZForm (l : List (Fin 2)) : word l ∈ ZForm := by
     exact Subalgebra.mul_mem _ (ι_mem_ZForm i) ih
 
 /-- The monomial of a string in the letters `X`, `Y` (any other letter is read as `Y`). -/
-noncomputable def wordS (s : String) : F2 := word (s.toList.map fun c => if c = 'X' then 0 else 1)
+def wordS (s : String) : F2 := word (s.toList.map fun c => if c = 'X' then 0 else 1)
 
 /-- The polynomial `Σ k · w` of a list of (integer, word) pairs. -/
-noncomputable def ofInt (L : List (ℤ × String)) : F2 :=
+def ofInt (L : List (ℤ × String)) : F2 :=
   (L.map fun kw => (kw.1 : ℤ) • wordS kw.2).sum
 
 theorem ofInt_mem_ZForm (L : List (ℤ × String)) : ofInt L ∈ ZForm := by
@@ -197,7 +197,7 @@ def numDeg2 : List (ℤ × String) :=
     (-1, "YX")]
 
 /-- The degree-`2` part `Φ_2` of the even rational associator. -/
-noncomputable def phiDeg2 : F2 := ((24 : ℕ) : ℚ)⁻¹ • ofInt numDeg2
+def phiDeg2 : F2 := ((24 : ℕ) : ℚ)⁻¹ • ofInt numDeg2
 
 /-- Integer numerators of `Φ_4` over the common denominator `5760`. -/
 def numDeg4 : List (ℤ × String) :=
@@ -217,7 +217,7 @@ def numDeg4 : List (ℤ × String) :=
     (4, "YYYX")]
 
 /-- The degree-`4` part `Φ_4` of the even rational associator. -/
-noncomputable def phiDeg4 : F2 := ((5760 : ℕ) : ℚ)⁻¹ • ofInt numDeg4
+def phiDeg4 : F2 := ((5760 : ℕ) : ℚ)⁻¹ • ofInt numDeg4
 
 /-- Integer numerators of `Φ_6` over the common denominator `2903040`. -/
 def numDeg6 : List (ℤ × String) :=
@@ -283,7 +283,7 @@ def numDeg6 : List (ℤ × String) :=
     (-48, "YYYYYX")]
 
 /-- The degree-`6` part `Φ_6` of the even rational associator. -/
-noncomputable def phiDeg6 : F2 := ((2903040 : ℕ) : ℚ)⁻¹ • ofInt numDeg6
+def phiDeg6 : F2 := ((2903040 : ℕ) : ℚ)⁻¹ • ofInt numDeg6
 
 /-- Integer numerators of `Φ_8` over the common denominator `1393459200`. -/
 def numDeg8 : List (ℤ × String) :=
@@ -543,7 +543,7 @@ def numDeg8 : List (ℤ × String) :=
     (576, "YYYYYYYX")]
 
 /-- The degree-`8` part `Φ_8` of the even rational associator. -/
-noncomputable def phiDeg8 : F2 := ((1393459200 : ℕ) : ℚ)⁻¹ • ofInt numDeg8
+def phiDeg8 : F2 := ((1393459200 : ℕ) : ℚ)⁻¹ • ofInt numDeg8
 
 /-- **`Φ_2` has denominators dividing `D(2)`.** -/
 theorem natural_phiDeg2 : NaturalDeg 2 phiDeg2 :=

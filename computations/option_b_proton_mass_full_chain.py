@@ -121,7 +121,8 @@ def hecke_power_recurrence(k_max: int) -> list[tuple[sp.Expr, sp.Expr]]:
 #   proton   = atomic braid σ_1^7 σ_2^4 in H_3  (per markov-trace-axiomatic-closed-form.md)
 #   γγ token = σ_i^2  (any i)  →  h·σ_i + 𝟏  by Hecke quadratic
 ELECTRON_WORD = [(1, 3)]                     # [(generator, exponent), …]
-PROTON_WORD   = [(1, 7), (2, 4)]
+import named_braid_words as NBW  # noqa: E402
+PROTON_WORD = NBW.legacy_proton_word("gen_exp")  # legacy; canonical is canonical_word_for(1,0)
 GAMMA_GAMMA   = [(None, 2)]                  # σ_i^2 — generator filled in at insertion site
 
 

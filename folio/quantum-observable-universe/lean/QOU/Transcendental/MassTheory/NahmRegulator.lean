@@ -1,6 +1,7 @@
 import QOU.MassTheory.TwistKnotNahm
 import QOU.Transcendental.MassTheory.BlochGroupComplex
 import QOU.Transcendental.MassTheory.Cl2PentagonFromBlochWigner
+import QOU.Core.BlochGroupComplexPentagon
 
 /-!
 # The regulator of the 4₁ and 5₂ Nahm classes
@@ -28,22 +29,23 @@ cut of `Cl₂(π/3)` and is not stated in this file. No empirical value appears.
 -/
 
 namespace QOU.Archimedean.NahmRegulator
+open _root_.DilogReflection _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller
 
 open Complex QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TwistKnotNahm
 open QOU.Archimedean.FiveTermProof QOU.MathlibExt
 
 noncomputable section
 
-/-- The generic pre-Bloch group at `ℂ` is the one the regulator is defined on. -/
-theorem pentagonSubgroup_complex_eq :
-    PreArchimedeanBloch.pentagonSubgroup ℂ = BlochGroupComplex.pentagonSubgroup := rfl
-
 /-- **The Bloch–Wigner regulator** on the generic `P(ℂ)`. -/
-def regulator : PreBloch ℂ →+ ℝ := BlochGroupComplex.blochWignerRegulator
+def regulator : PreBloch ℂ →+ ℝ :=
+  BlochGroupComplex.blochWignerRegulator.comp
+    (QuotientAddGroup.quotientAddEquivOfEq pentagonSubgroup_complex_eq).toAddMonoidHom
 
 theorem regulator_mk_gen {z : ℂ} (h0 : z ≠ 0) (h1 : z ≠ 1) :
-    regulator (QuotientAddGroup.mk (PreArchimedeanBloch.gen z)) = blochD z :=
-  BlochGroupComplex.blochWignerRegulator_mk_gen h0 h1
+    regulator (QuotientAddGroup.mk (PreArchimedeanBloch.gen z)) = blochD z := by
+  rw [regulator, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
+    QuotientAddGroup.quotientAddEquivOfEq_mk, gen_complex_eq]
+  exact BlochGroupComplex.blochWignerRegulator_mk_gen h0 h1
 
 /-- `e^{iπ/3}` is a root of `ζ² − ζ + 1`, the 4₁ Nahm equation. -/
 theorem zeta6_phi6 : exp ((Real.pi / 3 : ℝ) * I) ^ 2 - exp ((Real.pi / 3 : ℝ) * I) + 1 = 0 := by

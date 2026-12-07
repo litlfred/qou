@@ -36,7 +36,7 @@ namespace QOU.QBeta.QuantumTwoIdentity
 variable {F : Type*} [Field F]
 
 /-- Symmetric quantum integer [2]_q = q + q⁻¹. -/
-noncomputable def quantumTwo (q : F) : F := q + q⁻¹
+def quantumTwo (q : F) : F := q + q⁻¹
 
 /-- `q · ℏ_q² = (q - 1)² / q`, the combination appearing in the `[2]_q`
 identity below.
@@ -50,7 +50,7 @@ documented as such** (bean `qou-6bla`). `ℏ_q = 1 - q⁻¹`, so
 
 at `q₀ = 1.1099785827513808`. The theorem below is correct as stated and is
 unchanged; only the name and the docstring's identification were wrong. -/
-noncomputable def qHbarSq (q : F) : F := (q - 1) ^ 2 / q
+def qHbarSq (q : F) : F := (q - 1) ^ 2 / q
 
 /-- **KEY IDENTITY.** -(q + q⁻¹) = -2 - (q-1)²/q for any nonzero q.
     Equivalently: -[2]_q = -2 - q·ℏ_q², NOT -2 - ℏ_q² (see the module

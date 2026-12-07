@@ -6,7 +6,7 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Convolution
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import QOU.MassTheory.BlochRigidity.Algebra
-
+import QOU.Core.RegularityAlgebra
 
 /-!
 # Bloch–Suslin rigidity: analytic proposition R (regularity)
@@ -25,19 +25,18 @@ open MeasureTheory Complex
 
 namespace QOU.Archimedean.BlochRigidity
 
-/-- The real determinant of multiplication by `c` on `ℂ` is `‖c‖²`. -/
-theorem det_mul_eq_normSq (c : ℂ) :
-    LinearMap.det (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) c).restrictScalars ℝ :
-      ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = Complex.normSq c := by
-  rw [← Algebra.norm_complex_apply, Algebra.norm_apply]
-  congr 1
-  ext v
-  simp [mul_comm]
-
 /-- Change of variables along a holomorphic map, injective on `S`. -/
 theorem integral_image_holo {g g' : ℂ → ℂ} {S : Set ℂ} (hS : MeasurableSet S)
     (hd : ∀ y ∈ S, HasDerivAt g (g' y) y) (hinj : Set.InjOn g S) (F : ℂ → ℝ) :
     ∫ t in g '' S, F t = ∫ y in S, Complex.normSq (g' y) * F (g y) := by
+  /- The real determinant of multiplication by `c` on `ℂ` is `‖c‖²`. -/
+  have det_mul_eq_normSq (c : ℂ) :
+      LinearMap.det (((ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) c).restrictScalars ℝ :
+        ℂ →L[ℝ] ℂ) : ℂ →ₗ[ℝ] ℂ) = Complex.normSq c := by
+    rw [← Algebra.norm_complex_apply, Algebra.norm_apply]
+    congr 1
+    ext v
+    simp [mul_comm]
   have := integral_image_eq_integral_abs_det_fderiv_smul (μ := volume) hS
     (f' := fun y => (ContinuousLinearMap.smulRight (1 : ℂ →L[ℂ] ℂ) (g' y)).restrictScalars ℝ)
     (fun y hy => ((hd y hy).hasFDerivAt.restrictScalars ℝ).hasFDerivWithinAt) hinj F
@@ -46,11 +45,6 @@ theorem integral_image_holo {g g' : ℂ → ℂ} {S : Set ℂ} (hS : MeasurableS
   ext y
   rw [ContinuousLinearMap.det, det_mul_eq_normSq, abs_of_nonneg (Complex.normSq_nonneg _),
     smul_eq_mul]
-
-theorem integral_eq_compl_singleton (a : ℂ) (F : ℂ → ℝ) :
-    ∫ y in ({a}ᶜ : Set ℂ), F y = ∫ y, F y := by
-  rw [Measure.restrict_eq_self_of_ae_mem]
-  rw [ae_iff]; simp
 
 /-- `∫ F(y) dy = ‖x‖² ∫ F(x t) dt`. -/
 theorem integral_comp_mul {x : ℂ} (hx : x ≠ 0) (F : ℂ → ℝ) :
@@ -77,6 +71,10 @@ theorem integral_comp_one_sub_mul {c : ℂ} (hc : c ≠ 0) (F : ℂ → ℝ) :
 /-- `∫ F(y) dy = ∫ ‖c/(1−ct)²‖² F((1 − c t)⁻¹) dt`. -/
 theorem integral_comp_inv_one_sub_mul {c : ℂ} (hc : c ≠ 0) (F : ℂ → ℝ) :
     ∫ y, F y = ∫ t, Complex.normSq (c / (1 - c * t) ^ 2) * F ((1 - c * t)⁻¹) := by
+  have integral_eq_compl_singleton (a : ℂ) (F : ℂ → ℝ) :
+      ∫ y in ({a}ᶜ : Set ℂ), F y = ∫ y, F y := by
+    rw [Measure.restrict_eq_self_of_ae_mem]
+    rw [ae_iff]; simp
   set S : Set ℂ := {c⁻¹}ᶜ
   have hS1 : ∀ t ∈ S, 1 - c * t ≠ 0 := by
     intro t ht h
@@ -143,11 +141,6 @@ theorem contDiffOn_integral_kernel {φ : ℂ → ℝ} {U k s : Set ℂ} (hk : Is
   · simp [Set.indicator_of_mem ht, mul_comm]
   · simp [Set.indicator_of_notMem ht, hKs p hp t ht]
 
-theorem contDiff_normSq {n : ℕ∞} : ContDiff ℝ n (fun z : ℂ => Complex.normSq z) := by
-  have hr : ContDiff ℝ n (fun z : ℂ => z.re) := Complex.reCLM.contDiff
-  have hi : ContDiff ℝ n (fun z : ℂ => z.im) := Complex.imCLM.contDiff
-  simpa [Complex.normSq_apply] using (hr.mul hr).add (hi.mul hi)
-
 /-- A continuous-on-`Y` integrand that vanishes off a compact `Y` is integrable. -/
 theorem integrable_of_vanish {F : ℂ → ℝ} {Y : Set ℂ} (hY : IsCompact Y)
     (hF : ContinuousOn F Y) (h0 : ∀ y ∉ Y, F y = 0) : Integrable F := by
@@ -179,10 +172,6 @@ theorem contDiff_invKernel {ψ : ℂ → ℝ} {M : ℝ} (hM : 0 < M) (hψ : Cont
       simp [hψ0 _ this]
   · have hi : ContDiffAt ℝ (⊤ : ℕ∞) (fun w : ℂ => w⁻¹) w := contDiffAt_inv ℝ hw
     exact ((contDiff_normSq.contDiffAt.comp w hi).pow 2).mul (hψ.contDiffAt.comp w hi)
-
-/-- Membership in `{0,1}ᶜ`. -/
-theorem mem_U {z : ℂ} : z ∈ ({0, 1}ᶜ : Set ℂ) ↔ z ≠ 0 ∧ z ≠ 1 := by
-  simp [Set.mem_compl_iff, Set.mem_insert_iff, not_or]
 
 /-- **Regularity core.** Let `φ` be continuous on `{0,1}ᶜ`, inversion-odd and satisfying
 the five-term relation.  Let `X, Y` be compact, with `X, Y ⊆ {0,1}ᶜ` and `X ∩ Y = ∅`, let

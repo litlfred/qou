@@ -21,6 +21,14 @@
 
 import BraidKnotOctonion.SeminormalBaseExists
 
+/- Prefer the instances that do not use Zorn's lemma (bean `qou-wb99`): `K` is free and finite
+over itself by `Module.Free.self` / `Module.Finite.self`, and a module over a division ring has
+no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instance search can
+reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
+which choose a basis by Zorn's lemma. -/
+attribute [local instance high] Module.Free.self Module.Finite.self
+  GroupWithZero.toNoZeroSMulDivisors
+
 open scoped BigOperators
 open MonoidAlgebra
 
@@ -370,15 +378,15 @@ theorem syt_all_connect_to_some (μ : YoungDiagram) :
         Relation.ReflTransGen (AdjacentSwapStep μ) T T₀ := by
   refine ⟨baseTableau μ, ?_⟩
   suffices H : ∀ m : ℕ, ∀ T : QOU.BraidKnot.StandardYoungTableau μ,
-      QOU.Mathlib.invCount (permOf μ T) = m →
+      PermInversion.invCount (permOf μ T) = m →
       Relation.ReflTransGen (AdjacentSwapStep μ) T (baseTableau μ) by
     exact fun T => H _ T rfl
   intro m
   induction m using Nat.strong_induction_on with
   | _ m IH =>
     intro T hm
-    by_cases h0 : QOU.Mathlib.invCount (permOf μ T) = 0
-    · have hp1 : permOf μ T = 1 := QOU.Mathlib.eq_one_of_invCount_eq_zero h0
+    by_cases h0 : PermInversion.invCount (permOf μ T) = 0
+    · have hp1 : permOf μ T = 1 := PermInversion.eq_one_of_invCount_eq_zero h0
       have hTeq : T = baseTableau μ := by
         apply eq_of_tableauCellEquiv_eq
         intro s
@@ -391,22 +399,22 @@ theorem syt_all_connect_to_some (μ : YoungDiagram) :
     · have hne : permOf μ T ≠ 1 := by
         intro h
         apply h0
-        rw [h, QOU.Mathlib.invCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+        rw [h, PermInversion.invCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
         rintro p -
         rintro ⟨h1, h2⟩
         exact absurd (h1.trans h2) (lt_irrefl _)
-      obtain ⟨a, b, hba, hdesc⟩ := QOU.Mathlib.exists_adjacent_descent_of_ne_one hne
+      obtain ⟨a, b, hba, hdesc⟩ := PermInversion.exists_adjacent_descent_of_ne_one hne
       have hab : (a : ℕ) + 1 = (b : ℕ) := hba.symm
       have hrow := descent_ne_row μ T a b hab hdesc
       have hcol := descent_ne_col μ T a b hab hdesc
       have hstep := adjacentSwapStep_swapCells T a b hab hrow hcol
-      have hmeasure : QOU.Mathlib.invCount (permOf μ
+      have hmeasure : PermInversion.invCount (permOf μ
           (QOU.BraidKnot.swapCellsSYT T (tableauCellEquiv μ T a) (tableauCellEquiv μ T b)
             (tableauCellEquiv_mem T a) (tableauCellEquiv_mem T b)
             (by rw [entry_tableauCellEquiv, entry_tableauCellEquiv]; omega) hrow hcol))
-          < QOU.Mathlib.invCount (permOf μ T) := by
+          < PermInversion.invCount (permOf μ T) := by
         rw [permOf_swapCells μ T a b hab hrow hcol]
-        exact QOU.Mathlib.invCount_mul_swap_lt (permOf μ T) hba hdesc
+        exact PermInversion.invCount_mul_swap_lt (permOf μ T) hba hdesc
       exact Relation.ReflTransGen.head hstep
         (IH _ (by rw [← hm]; exact hmeasure) _ rfl)
 

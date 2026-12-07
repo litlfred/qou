@@ -1,0 +1,28 @@
+PART B: Yang-Baxter B1 B2 B1 = B2 B1 B2, B1=diag(1,x), B2=F B1 F, F^2=1
+  Fibonacci: cubic factors [(x - 1, 1), (x**2 + x*(-1/2 + sqrt(5)/2) + 1, 1)]
+   roots x = R_tau/R_1: [1, -sqrt(5)/4 + 1/4 - I*sqrt(sqrt(5)/8 + 5/8), -sqrt(5)/4 + 1/4 + I*sqrt(sqrt(5)/8 + 5/8)]
+   min poly x - 1 cyclotomic index [1]
+   min poly x**4 - x**3 + x**2 - x + 1 cyclotomic index [10]
+   min poly x**4 - x**3 + x**2 - x + 1 cyclotomic index [10]
+  Yang-Lee (Galois conj): cubic factors [(x - 1, 1), (x**2 + x*(-sqrt(5)/2 - 1/2) + 1, 1)]
+   roots x = R_tau/R_1: [1, 1/4 + sqrt(5)/4 - I*sqrt(5/8 - sqrt(5)/8), 1/4 + sqrt(5)/4 + I*sqrt(5/8 - sqrt(5)/8)]
+   min poly x - 1 cyclotomic index [1]
+   min poly x**4 - x**3 + x**2 - x + 1 cyclotomic index [10]
+   min poly x**4 - x**3 + x**2 - x + 1 cyclotomic index [10]
+
+  (Z/10)^*:  [(1, 1), (3, 9), (7, 9), (9, 1)] -> g=3 has order 4, 3^2=9=-1 (mirror, x -> 1/x)
+  sqrt5 under zeta->zeta^g (zeta=exp(2 pi i/5)): sign = Legendre(g,5) = {1: 1, 2: 4, 3: 4, 4: 1}  (g=2,3 swap sqrt5; g=1,4 fix)
+
+PART C: associahedra
+  K4 pentagon: 5 vertices, 5 edges, dihedral D5 order 10 acts faithfully: True, preserves flip graph: True
+  K5 hexagon: 14 vertices, 21 edges, dihedral D6 order 12 acts faithfully: True, preserves flip graph: True
+  pentagon rotation sign 1 reflection sign 1 (both even: D5 in A5)
+  i->2i sign -1 (odd, order 4)
+  i->2i sends pentagon sides to diagonals: True (pentagon <-> pentagram; diag/side = phi, swapped by sqrt5 -> -sqrt5)
+  S4 -> binary search tree shapes: 14 (= K5 vertices 14)
+
+PART D: permutohedron f-vector (faces of dim d = (n-d)! * S(n,n-d) ... via ordered set partitions)
+  permutohedron S4 (dim 3) f-vector by face dim 0..3: [24, 36, 14, 1]  Euler char 1
+  permutohedron S5 (dim 4) f-vector by face dim 0..4: [120, 240, 150, 30, 1]  Euler char 1
+
+ALL ASSERTIONS PASSED

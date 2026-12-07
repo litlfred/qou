@@ -37,6 +37,6 @@ for nm,(L,st) in els.items():
     W=word(L,4); tp=E(W,4,st,2); tn=E(W,4,st,1); eps=sp.factor(sp.simplify(tp-tn)); res[nm]=eps
     print('==',nm); print('   E_p =',tp); print('   E_n =',tn)
     print('   t_n/t_p =',sp.factor(sp.simplify(tn/tp)))
-    print('   eps =',eps,'  at q0',mp.nstr(ev(eps),12),'  E0full*|eps| =',mp.nstr(E0f*abs(ev(eps)),10),'MeV  (CODATA Q_beta 0.78233341, comparison only)')
+    print('   eps =',eps,'  at q0',mp.nstr(ev(eps),12),'  E0full*|eps| =',mp.nstr(E0f*abs(ev(eps)),10),'MeV  (CODATA Q_beta 0.78233356, comparison only)')
     print('   eps - eps3(V3) =',sp.factor(sp.simplify(eps-e3)),'  at q0',mp.nstr(ev(eps-e3),12))
 print('H1 W0 == 3-strand:',sp.simplify(res['W0 (V3, no capture)']-e3)==0)

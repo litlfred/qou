@@ -10,7 +10,7 @@ main). Integrating over the unit circle turns residues into periods:
 
 * `gm_period`: `∮_{|q|=1} dq/q = 2πi`.
 * `gm_period_pullback_zpow`: `∮_{|q|=1} (qᵏ)′/qᵏ dq = 2πi · k` for every `k ∈ ℤ`. With
-  `Aut(G_m) = {±1}` (`QOU.FormalGroups.GmAut`, on main) this says the **sign of the period is
+  `Aut(G_m) = {±1}` (`FormalGroups.GmAut`, on main) this says the **sign of the period is
   the orientation of `G_m`**: the inversion `q ↦ q⁻¹` sends `2πi` to `−2πi`.
 * `inv_eight_pi_eq`: `1/(8π) = (1/4) · |2πi|⁻¹`. This is only arithmetic. It records the proposed
   split of `μ₁ = 1/(8π)` into a rational part (`1/4`) and the `G_m` period. Deriving the `1/4`

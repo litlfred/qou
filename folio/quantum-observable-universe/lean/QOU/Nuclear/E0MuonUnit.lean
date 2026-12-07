@@ -26,7 +26,7 @@ namespace QOU.QBeta.E0MuonUnit
 variable {R : Type*} [Field R]
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-def hbarQ (q : R) : R := QOU.Core.QStep.stepBwd q⁻¹
+def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
 
 /-- `c_q = 1/(q - 1)`. -/
 def cq (q : R) : R := 1 / (q - 1)

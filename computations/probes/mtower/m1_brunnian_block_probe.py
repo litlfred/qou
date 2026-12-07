@@ -18,7 +18,8 @@ sys.argv = sys.argv[:1]
 import f9c_brunnian_probe as B9  # noqa: E402
 import mtower_colour_fidelity as MC  # noqa: E402
 mp, E, arb, X = MC.mp, MC.E, MC.arb, MC.X
-mp.mp.dps = MC.WORK_DPS
+from qou_substrate.precision import set_compute_dps
+set_compute_dps(MC.WORK_DPS)
 q = MC.load_q_50dps()[0]; E.set_q(mp.nstr(q, MC.WORK_DPS)); H = E.Q() - 1 / E.Q()
 qi = 1 / q; h = q - qi
 br = lambda m: (q ** m - q ** -m) / h

@@ -32,8 +32,10 @@ stays open.
 -/
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
+open _root_.DilogPartAConvergence
 
-open QOU.QPochhammer
+open _root_.QPochhammer
 
 /-! ## The product side -/
 
@@ -62,20 +64,6 @@ theorem denomPolyLocal_pos {q y : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hy : |y|
         _ < 1 := by simpa using hy
     linarith [le_abs_self (y * q ^ n)]
 
-theorem log_partialProduct_neg {q x : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hx : |x| < 1)
-    (n : ℕ) :
-    Real.log (partialProductLocal q (-x) n) =
-      Real.log (partialProductLocal (q ^ 2) (x ^ 2) n) - Real.log (partialProductLocal q x n) := by
-  have hx' : |-x| < 1 := by rwa [abs_neg]
-  have hx2 : |x ^ 2| < 1 := by
-    rw [abs_pow]; exact pow_lt_one₀ (abs_nonneg x) hx (by norm_num)
-  have h1 := denomPolyLocal_pos hq0 hq1 hx n
-  have h2 := denomPolyLocal_pos hq0 hq1 hx' n
-  unfold partialProductLocal
-  rw [Real.log_inv, Real.log_inv, Real.log_inv, ← denomPolyLocal_mul_neg,
-    Real.log_mul h1.ne' h2.ne']
-  ring
-
 /-! ## The series side -/
 
 theorem summable_LiTwo_terms {x : ℝ} (hx : |x| ≤ 1) :
@@ -90,50 +78,62 @@ theorem summable_LiTwo_terms {x : ℝ} (hx : |x| ≤ 1) :
   have : |x| ^ (k + 1) ≤ 1 := pow_le_one₀ (abs_nonneg x) hx
   exact div_le_div_of_nonneg_right this (by positivity)
 
-/-- **Duplication** `Li₂(x) + Li₂(-x) = ½ Li₂(x²)` for `|x| ≤ 1`. -/
-theorem LiTwo_add_LiTwo_neg {x : ℝ} (hx : |x| ≤ 1) :
-    LiTwo x + LiTwo (-x) = LiTwo (x ^ 2) / 2 := by
-  have hxn : |-x| ≤ 1 := by rwa [abs_neg]
-  have hx2 : |x ^ 2| ≤ 1 := by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg x) hx
-  have hs1 := (summable_LiTwo_terms hx).hasSum
-  have hs2 := (summable_LiTwo_terms hxn).hasSum
-  have hs3 := ((summable_LiTwo_terms hx2).hasSum).mul_left (1 / 2 : ℝ)
-  have hsum := hs1.add hs2
-  -- the combined summand vanishes on even `n` and reindexes on odd `n = 2k+1`
-  have hinj : Function.Injective (fun k : ℕ => 2 * k + 1) := by
-    intro a b hab; dsimp only at hab; omega
-  have hg : HasSum (fun n : ℕ => x ^ (n + 1) / ((n : ℝ) + 1) ^ 2 +
-      (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ 2) (1 / 2 * LiTwo (x ^ 2)) := by
-    rw [← hinj.hasSum_iff]
-    · have hfun : (fun n : ℕ => x ^ (n + 1) / ((n : ℝ) + 1) ^ 2 +
-          (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ 2) ∘ (fun k : ℕ => 2 * k + 1)
-          = fun k : ℕ => 1 / 2 * ((x ^ 2) ^ (k + 1) / ((k : ℝ) + 1) ^ 2) := by
-        funext k
-        simp only [Function.comp]
-        have he : (-x) ^ (2 * k + 1 + 1) = x ^ (2 * k + 1 + 1) :=
-          Even.neg_pow ⟨k + 1, by ring⟩ x
-        have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
-        rw [he, ← pow_mul]
-        push_cast
-        field_simp
-        ring_nf
-      rw [hfun]; unfold LiTwo; exact hs3
-    · intro m hm
-      have hmeven : Even m := by
-        rcases Nat.even_or_odd m with he | ho
-        · exact he
-        · obtain ⟨k, rfl⟩ := ho; exact absurd ⟨k, by ring⟩ hm
-      have hodd : Odd (m + 1) := hmeven.add_one
-      rw [hodd.neg_pow]; ring
-  have := hsum.unique hg
-  unfold LiTwo at this ⊢
-  linarith
-
 /-! ## The limit on `(-1, 0)` -/
 
 /-- **`ArchimedeanLimit y` holds for every `-1 < y < 0`.** -/
 theorem archimedeanLimit_neg_Ioo {y : ℝ} (hy0 : y < 0) (hy1 : -1 < y) :
     ArchimedeanLimit y := by
+  /- **Duplication** `Li₂(x) + Li₂(-x) = ½ Li₂(x²)` for `|x| ≤ 1`. -/
+  have LiTwo_add_LiTwo_neg {x : ℝ} (hx : |x| ≤ 1) :
+      LiTwo x + LiTwo (-x) = LiTwo (x ^ 2) / 2 := by
+    have hxn : |-x| ≤ 1 := by rwa [abs_neg]
+    have hx2 : |x ^ 2| ≤ 1 := by rw [abs_pow]; exact pow_le_one₀ (abs_nonneg x) hx
+    have hs1 := (summable_LiTwo_terms hx).hasSum
+    have hs2 := (summable_LiTwo_terms hxn).hasSum
+    have hs3 := ((summable_LiTwo_terms hx2).hasSum).mul_left (1 / 2 : ℝ)
+    have hsum := hs1.add hs2
+    -- the combined summand vanishes on even `n` and reindexes on odd `n = 2k+1`
+    have hinj : Function.Injective (fun k : ℕ => 2 * k + 1) := by
+      intro a b hab; dsimp only at hab; omega
+    have hg : HasSum (fun n : ℕ => x ^ (n + 1) / ((n : ℝ) + 1) ^ 2 +
+        (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ 2) (1 / 2 * LiTwo (x ^ 2)) := by
+      rw [← hinj.hasSum_iff]
+      · have hfun : (fun n : ℕ => x ^ (n + 1) / ((n : ℝ) + 1) ^ 2 +
+            (-x) ^ (n + 1) / ((n : ℝ) + 1) ^ 2) ∘ (fun k : ℕ => 2 * k + 1)
+            = fun k : ℕ => 1 / 2 * ((x ^ 2) ^ (k + 1) / ((k : ℝ) + 1) ^ 2) := by
+          funext k
+          simp only [Function.comp]
+          have he : (-x) ^ (2 * k + 1 + 1) = x ^ (2 * k + 1 + 1) :=
+            Even.neg_pow ⟨k + 1, by ring⟩ x
+          have hk : ((k : ℝ) + 1) ≠ 0 := by positivity
+          rw [he, ← pow_mul]
+          push_cast
+          field_simp
+          ring_nf
+        rw [hfun]; unfold LiTwo; exact hs3
+      · intro m hm
+        have hmeven : Even m := by
+          rcases Nat.even_or_odd m with he | ho
+          · exact he
+          · obtain ⟨k, rfl⟩ := ho; exact absurd ⟨k, by ring⟩ hm
+        have hodd : Odd (m + 1) := hmeven.add_one
+        rw [hodd.neg_pow]; ring
+    have := hsum.unique hg
+    unfold LiTwo at this ⊢
+    linarith
+  have log_partialProduct_neg {q x : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hx : |x| < 1)
+      (n : ℕ) :
+      Real.log (partialProductLocal q (-x) n) =
+        Real.log (partialProductLocal (q ^ 2) (x ^ 2) n) - Real.log (partialProductLocal q x n) := by
+    have hx' : |-x| < 1 := by rwa [abs_neg]
+    have hx2 : |x ^ 2| < 1 := by
+      rw [abs_pow]; exact pow_lt_one₀ (abs_nonneg x) hx (by norm_num)
+    have h1 := denomPolyLocal_pos hq0 hq1 hx n
+    have h2 := denomPolyLocal_pos hq0 hq1 hx' n
+    unfold partialProductLocal
+    rw [Real.log_inv, Real.log_inv, Real.log_inv, ← denomPolyLocal_mul_neg,
+      Real.log_mul h1.ne' h2.ne']
+    ring
   set x := -y with hxdef
   have hx0 : 0 < x := by linarith
   have hx1 : x < 1 := by linarith

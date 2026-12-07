@@ -1,0 +1,105 @@
+8 {'n_tets': 2, 'max_disjoint': 1, 'perfect': False, 'n_max_packings': 2} {'S0': '4.3866', 'H_min': '-3.1255', 'H_max': '-3.1255', 'GH_min': '-3.6736', 'GH_max': '-3.6736', 'AME': '-0.09184'}
+12 {'n_tets': 4, 'max_disjoint': 1, 'perfect': False, 'n_max_packings': 4} {'S0': '12.882', 'H_min': '-2.358', 'H_max': '3.33', 'GH_min': '-3.4699', 'GH_max': '1.3601', 'AME': '7.2747'}
+16 {'n_tets': 7, 'max_disjoint': 2, 'perfect': False, 'n_max_packings': 3} {'S0': '37.03', 'H_min': '15.953', 'H_max': '16.434', 'GH_min': '8.5841', 'GH_max': '8.7391', 'AME': '14.437'}
+20 {'n_tets': 12, 'max_disjoint': 3, 'perfect': False, 'n_max_packings': 3} {'S0': '40.72', 'H_min': '10.771', 'H_max': '12.902', 'GH_min': '4.1877', 'GH_max': '5.7276', 'AME': '19.167'}
+300
+600
+900
+1200
+1500
+1800
+2100
+2400
+{
+ "AME": {
+  "8": "-0.09184",
+  "12": "7.2747",
+  "16": "14.437",
+  "20": "19.167"
+ },
+ "primary": {
+  "8": {
+   "S0": "4.3866",
+   "H_min": "-3.1255",
+   "H_max": "-3.1255",
+   "GH_min": "-3.6736",
+   "GH_max": "-3.6736",
+   "AME": "-0.09184"
+  },
+  "12": {
+   "S0": "12.882",
+   "H_min": "-2.358",
+   "H_max": "3.33",
+   "GH_min": "-3.4699",
+   "GH_max": "1.3601",
+   "AME": "7.2747"
+  },
+  "16": {
+   "S0": "37.03",
+   "H_min": "15.953",
+   "H_max": "16.434",
+   "GH_min": "8.5841",
+   "GH_max": "8.7391",
+   "AME": "14.437"
+  },
+  "20": {
+   "S0": "40.72",
+   "H_min": "10.771",
+   "H_max": "12.902",
+   "GH_min": "4.1877",
+   "GH_max": "5.7276",
+   "AME": "19.167"
+  }
+ },
+ "secondary": {
+  "S0": {
+   "N": 2548,
+   "mean_pct": "6.41175",
+   "median_pct": "5.44432",
+   "weighted_pct": "4.55602",
+   "4He_err_pct": "-28.727"
+  },
+  "H": {
+   "N": 2548,
+   "mean_pct": "28.413",
+   "median_pct": "28.4131",
+   "weighted_pct": "28.1995",
+   "4He_err_pct": "-28.727"
+  },
+  "GH": {
+   "N": 2548,
+   "mean_pct": "36.9609",
+   "median_pct": "37.6044",
+   "weighted_pct": "37.6178",
+   "4He_err_pct": "-28.727"
+  }
+ },
+ "packing": {
+  "8": {
+   "n_tets": 2,
+   "max_disjoint": 1,
+   "perfect": false,
+   "n_max_packings": 2
+  },
+  "12": {
+   "n_tets": 4,
+   "max_disjoint": 1,
+   "perfect": false,
+   "n_max_packings": 4
+  },
+  "16": {
+   "n_tets": 7,
+   "max_disjoint": 2,
+   "perfect": false,
+   "n_max_packings": 3
+  },
+  "20": {
+   "n_tets": 12,
+   "max_disjoint": 3,
+   "perfect": false,
+   "n_max_packings": 3
+  }
+ }
+}
+✓ Witness: bridge-hecke-collapse.witness.json  (1 assertions, all passed)
+/home/user/qou/computations/probes/bridge_singlet_reduction/bridge-hecke-collapse.witness.json

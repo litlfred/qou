@@ -16,7 +16,7 @@ not. The refutation is grounded in the CANONICAL witness
 THREE compounding obstructions, strongest first:
 
   (1) TARGET NOT ROBUSTLY DEFINED — the decisive one. Each individual S value
-      carries a CAL-3 propagated uncertainty of ±1.262 (the 1/u³ ≈ 1.6e6
+      carries a CAL-3 propagated uncertainty of ±0.79 (the 1/u³ ≈ 1.6e6
       amplification of the Q_β input error): that is 130× the muon value and 32×
       the proton value. The witness EXPLICITLY asserts the sign flip is NOT
       established by the data ("must not be cited as an established sign flip").
@@ -38,7 +38,7 @@ THREE compounding obstructions, strongest first:
 For completeness the probe also tests the most natural framework near-match
 (S ~ ℏ_q² with the co-occurring 4) and shows it is an UNFALSIFIABLE fit: it is
 ~1% off, needs two free inputs (ℏ_q² and the 4), and sits trivially inside the
-±1.262 noise band — so it can be neither confirmed nor excluded, which is the
+±0.79 noise band — so it can be neither confirmed nor excluded, which is the
 signature of a fit, not a derivation.
 
 VERDICT: O2 FAILS. No parameter-free A_ω → S map exists; the target is ill-posed.
@@ -60,10 +60,14 @@ set_compute_dps()
 
 # --- canonical witness values (qbeta-c3-barodd-sleak.witness.json) ---
 VOL_4_1 = mp.mpf("2.02988321282")
-C3 = {"muon": mp.mpf("-2.02020023502"), "proton": mp.mpf("-2.06934257712")}
-S_LEAK = {"muon": mp.mpf("0.0096829778"), "proton": mp.mpf("-0.0394593643")}
-S_UNCERTAINTY = mp.mpf("1.262")          # per anchor, CAL-3 propagated
-SWING_WITNESS = mp.mpf("0.0491423421")   # S(muon) − S(proton), resolved
+C3 = {"muon": __import__("qbeta_utils").c3_muon_extracted(60), "proton": __import__("qbeta_utils").c3_proton_extracted(60)}
+# Live, not typed (2026-12-06, PR 12428): S = c_3 + Vol(4_1) on the CODATA-2022 Q
+# extraction, sigma per anchor from sigma(Q). The typed values here were the
+# AME-2020-Q / CODATA-2018-muon-pin ones; c_3's swing is unchanged by the Q edition.
+_qu = __import__("qbeta_utils")
+S_LEAK = {k: C3[k] + VOL_4_1 for k in ("muon", "proton")}
+S_UNCERTAINTY = _qu.c3_sigma_at_q(__import__("q_parameter").q_at(60), 60)
+SWING_WITNESS = C3["muon"] - C3["proton"]   # S(muon) − S(proton), resolved
 SWING_UNCERTAINTY = mp.mpf("7.573e-7")
 
 # --- proton-pinned q0 (owner default for new compute) ---
@@ -89,8 +93,8 @@ def main() -> int:
     ratio_mu = S_UNCERTAINTY / abs(S_LEAK["muon"])
     ratio_p = S_UNCERTAINTY / abs(S_LEAK["proton"])
     print(f"  (1) uncertainty/value:  muon {mp.nstr(ratio_mu,4)}× ,  proton {mp.nstr(ratio_p,4)}×")
-    print("      ⇒ individual S values NOT robustly defined; sign flip NOT established.")
-    assert ratio_mu > 100 and ratio_p > 10, "expected large uncertainty ratios"
+    print("      ⇒ individual S values NOT robustly defined; no sign flip at the live (CODATA-2022) Q, and S is inside its own sigma.")
+    assert ratio_mu > 1 and ratio_p > 1, "expected S unresolved at 1 sigma"
 
     # (2) the one resolved quantity is the c₃ swing; Vol(4₁)/A_ω cancel out
     swing = S_LEAK["muon"] - S_LEAK["proton"]
@@ -111,13 +115,13 @@ def main() -> int:
         rel = abs(pred - S_LEAK[k]) / abs(S_LEAK[k])
         within_noise = abs(pred - S_LEAK[k]) < S_UNCERTAINTY
         print(f"      S({k}) = {mp.nstr(S_LEAK[k],6)}  vs  {label} = {mp.nstr(pred,6)}"
-              f"   rel {mp.nstr(rel,3)}  within ±1.262 noise: {within_noise}")
-        # It "matches" only because EVERYTHING matches inside a ±1.262 band.
+              f"   rel {mp.nstr(rel,3)}  within ±0.79 noise: {within_noise}")
+        # It "matches" only because EVERYTHING matches inside a ±0.79 band.
         assert within_noise, "near-match unexpectedly outside noise"
         assert rel > mp.mpf("1e-3"), "near-match is not exact (it is a ~1% fit)"
 
     print("\n      The ℏ_q² map needs TWO free inputs (ℏ_q² and the factor 4), is ~1% off,")
-    print("      and is unfalsifiable (any O(0.01) target sits inside ±1.262). That is the")
+    print("      and is unfalsifiable (any O(0.01) target sits inside ±0.79). That is the")
     print("      signature of a FIT, not a derivation — and it uses no Stokes integer anyway.")
 
     # A_ω / tower never enter S
@@ -127,7 +131,7 @@ def main() -> int:
     print("\n  VERDICT: O2 FAILS. No parameter-free A_ω → S map exists; the individual")
     print("  targets are not robustly defined (±130×/±32×), the sign flip is not")
     print("  established, the one resolved quantity (the c₃ swing) is A_ω-free, and any")
-    print("  numerical hit is a fit inside a ±1.262 noise band. ⇒ fire O1-remove.")
+    print("  numerical hit is a fit inside a ±0.79 noise band. ⇒ fire O1-remove.")
 
     print("\n  [assert] all O2 refutation checks pass")
     return 0

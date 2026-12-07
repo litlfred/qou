@@ -233,7 +233,7 @@ def main() -> int:
     a_hc = ce.alpha_em_hbar_c_mev_fm()
     sqrt_3_5 = mp.sqrt(mp.mpf(3) / mp.mpf(5))
     for A in distinct_a:
-        r_rms_a = sqrt_3_5 * ce.nuclear_radius_fm(A)
+        r_rms_a = sqrt_3_5 * ce.nuclear_radius_fm(A, cell="one")
         f_der = ce.shape_factor(A, "derived")
         ea = mp.mpf(2) * f_der * a_hc / r_rms_a
         eps_arm_a[A] = ea
@@ -288,12 +288,14 @@ def main() -> int:
         # which is what the Lean isobaric-step identity assumes; keep that arm on the
         # constant-f shape. Since 2026-12-03 "derived" carries the p-shell f(Z) for
         # 5 <= A <= 16, whose step is f(Z+1)(Z+1)Z - f(Z)Z(Z-1), not Z*eps.
-        step_direct = ce.coulomb_energy_mev(z + 1, A, "s_shell_then_ball") - ce.coulomb_energy_mev(
+        step_direct = ce.coulomb_energy_mev(z + 1, A, "s_shell_then_ball", cell="one") - ce.coulomb_energy_mev(
             z, A, "s_shell_then_ball"
-        )
+        , cell="one")
+        # Production m_ruled_em (mass_table_comprehensive.em_energy_mev) uses the corpus default
+        # cell c = q0^2 (since 2026-12-04); cell="one" is the pre-2026-12-04 value and made this
+        # cross-check fail by exactly the factor 1/q0^2 on every row. Arms A/B stay on cell="one".
         step_derived = ce.coulomb_energy_mev(z + 1, A, "derived") - ce.coulomb_energy_mev(
-            z, A, "derived"
-        )
+            z, A, "derived")
         step_pair = mp.mpf(z) * eps_arm_a[A]
         max_coulomb_step_diff = max(max_coulomb_step_diff, abs(step_direct - step_pair))
 
@@ -531,8 +533,8 @@ def main() -> int:
             "ruled_baseline_reproduces_scorecard_table_3_4b",
             baseline_cell["composite_1009"]["exothermic_count"] == 1009
             and max_witness_ruled_diff < mp.mpf("2e-6")
-            and abs(baseline_med_all - mp.mpf("92.685")) < mp.mpf("0.05"),
-            f"Reproduces mass-table-comprehensive m_ruled_MeV to {mp.nstr(max_witness_ruled_diff, 4)} MeV (< 2e-6 6-dp rounding) and Table 3.4b 92.7% median.",
+            and abs(baseline_med_all - mp.mpf("81.985")) < mp.mpf("0.05"),
+            f"Reproduces mass-table-comprehensive m_ruled_MeV to {mp.nstr(max_witness_ruled_diff, 4)} MeV (< 2e-6 6-dp rounding) and Table 3.4b 82.0% median (ACCURACY.md; 92.7% before the scored neutron Q moved 0.3254 -> 0.9483 MeV).",
         ),
         (
             "derived_c1_reproduces_mass_table_m_ruled_em_to_6dp",

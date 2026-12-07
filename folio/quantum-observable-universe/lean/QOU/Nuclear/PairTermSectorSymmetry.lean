@@ -347,12 +347,12 @@ theorem readout_partialTrace (trA : A →ₗ[K] K) (trB : B →ₗ[K] K) (j : B 
   rw [hC, ← map_mul, hE]
 
 /-- The pair shifts `ΔE_X(s) = T_X(s) / T_1(s)` on `N` strands. -/
-noncomputable def shiftA (trA : A →ₗ[K] K) (P : ι → B) (j : B →ₐ[K] A) (C₀ : B) (X : A)
+def shiftA (trA : A →ₗ[K] K) (P : ι → B) (j : B →ₐ[K] A) (C₀ : B) (X : A)
     (s : ι) : K :=
   readout trA (fun s => j (P s)) (j C₀) X s / readout trA (fun s => j (P s)) (j C₀) 1 s
 
 /-- The pair shifts on the six block strands. -/
-noncomputable def shiftB (trB : B →ₗ[K] K) (P : ι → B) (C₀ : B) (Y : B) (s : ι) : K :=
+def shiftB (trB : B →ₗ[K] K) (P : ι → B) (C₀ : B) (Y : B) (s : ι) : K :=
   readout trB P C₀ Y s / readout trB P C₀ 1 s
 
 /-- **The reachable pair shifts are the same with or without outside spectators.** If the

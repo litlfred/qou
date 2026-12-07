@@ -1,0 +1,49 @@
+prereg sha256 c2c4825d0bc95ca6
+A1 S_3: subgroups of order 12: {}
+A1 S_4: subgroups of order 12: {'A4': 1}
+A1 S_5: subgroups of order 12: {'D6': 10, 'A4': 5}
+PASS A1_S3_none 
+PASS A1_S4_only_A4_once 
+PASS A1_S5_A4x5_D6x10 
+A2/A3 A4: |Hom(B3,G)|=36, surjective pairs=24; (ord s0, ord V, ord V^3, ord Delta^2)->count {(3, 2, 2, 1): 24}
+A2/A3 D6: |Hom(B3,G)|=24, surjective pairs=0; (ord s0, ord V, ord V^3, ord Delta^2)->count {}
+A2/A3 Z12: |Hom(B3,G)|=12, surjective pairs=4; (ord s0, ord V, ord V^3, ord Delta^2)->count {(12, 1, 1, 2): 4}
+A2/A3 Z2xZ6: |Hom(B3,G)|=12, surjective pairs=0; (ord s0, ord V, ord V^3, ord Delta^2)->count {}
+A2/A3 Dic3: |Hom(B3,G)|=24, surjective pairs=12; (ord s0, ord V, ord V^3, ord Delta^2)->count {(4, 3, 1, 2): 12}
+A2/A3 A5: |Hom(B3,G)|=360, surjective pairs=120; (ord s0, ord V, ord V^3, ord Delta^2)->count {(5, 5, 5, 1): 120}
+A2/A3 SL(2,3): |Hom(B3,G)|=72, surjective pairs=48; (ord s0, ord V, ord V^3, ord Delta^2)->count {(6, 4, 4, 2): 24, (3, 4, 4, 2): 24}
+PASS A2_Z12_yes 
+PASS A2_Z2xZ6_no 
+PASS A2_A4_yes 
+FAIL A2_D6_yes 
+PASS A2_Dic3_yes 
+PASS A2_A5_yes_SL23_yes 
+PASS A3_Z12_V_V3_trivial 
+FAIL A3_D6_ordV3_V3trivial ordV [] ordV3 []
+PASS A3_A4_ordV2_V3_ne1 ordV [2] ord V^3 [2]
+A3 Dic3 (no prediction): ord V [3] ord V^3 [1]  A5: ord V [5] ord V^3 [5]  SL(2,3): ord V [4] ord V^3 [4]
+A4 sympy |B3/<<V^n>>| (oo = enumeration did not terminate; undecided, not a proof of infinite): {2: 'oo', 3: 'oo', 4: 'oo', 5: 'oo', 6: 'oo'}
+A4 n=3: undecided; prediction conditional on finiteness is vacuous. Rigorous fact: Z12 is a quotient (V^3 -> 1), so IF finite, 12 | order.
+A5 order-12 subgroups of O_h: (all proper rotations?, orbit size of (-1,-1,0)-type vector, stabiliser order) counts: {(False, 6, 2): 4, (True, 12, 1): 1}
+PASS A5_exactly_T_regular regular ones: Counter({(True, 12, 1): 1})
+PASS A5_nonregular_exist_D3d 
+A5 A4 on ordered pairs of 4 points: regular = True
+B braid relation solved for x: [{x: 1}]
+PASS B_braid_and_hecke x=1
+PASS B2_eigenvalue_ratio_minus_q2 
+B1 projective image order of H_3 2-dim irrep, q of order N in F_p (two primes): {2: (6, 6), 3: (None, None), 4: (None, None), 5: (None, None), 6: (None, None), 7: (None, None), 8: (24, 24), 9: (None, None), 10: (None, None), 11: (None, None), 12: (12, 12), 13: (None, None), 14: (None, None), 15: (None, None), 16: (None, None), 17: (None, None), 18: (None, None), 19: (None, None), 20: (60, 60), 21: (None, None), 22: (None, None), 23: (None, None), 24: (None, None), 25: (None, None), 26: (None, None), 27: (None, None), 28: (None, None), 29: (None, None), 30: (None, None)}
+PASS B1_primes_agree 
+PASS B1_finite_exactly_N_2_8_12_20 PREREG ERROR: B1 predicted finite for every N; actual finite only where -q^2 has order 2,3,4,5 (S3,A4,S4,A5); None = group mod p > 5000, i.e. infinite complex image for N<=30
+B1 N giving order 12: [12]  order 24: [8]  order 60: [20]
+PASS B1_A4_occurs 
+D2 elements of S3 x {inversion} with O(gx)=O(x): [((0, 1, 2), False), ((1, 2, 0), False), ((2, 0, 1), False)]
+D2 full table: {((0, 1, 2), False): ['+O'], ((0, 1, 2), True): ['-swap'], ((0, 2, 1), False): ['-O'], ((0, 2, 1), True): ['swap'], ((1, 0, 2), False): ['-O'], ((1, 0, 2), True): ['swap'], ((1, 2, 0), False): ['+O'], ((1, 2, 0), True): ['-swap'], ((2, 0, 1), False): ['+O'], ((2, 0, 1), True): ['-swap'], ((2, 1, 0), False): ['-O'], ((2, 1, 0), True): ['swap']}
+PASS D2_stabiliser_is_Z3_cyclic 
+D1 Newton polygons: [(0, 1), (1, 0), (3, 1), (4, 3), (3, 4), (1, 3)] [(0, 1), (1, 0), (3, 1), (4, 3), (3, 4), (1, 3)]  mixed volume (BKK bound) = 18.0
+D1 quotient dimension at (2, 3) = 12
+D1 quotient dimension at (3/2, 5/7) = 12
+D1 quotient dimension at (5, 1/3) = 12
+D1 quotient dimension at (7, 11) = 12
+FAIL D1_MV_12 
+PASS D1_dims_all_12 
+SUMMARY {'A1_S3_none': True, 'A1_S4_only_A4_once': True, 'A1_S5_A4x5_D6x10': True, 'A2_Z12_yes': True, 'A2_Z2xZ6_no': True, 'A2_A4_yes': True, 'A2_D6_yes': False, 'A2_Dic3_yes': True, 'A2_A5_yes_SL23_yes': True, 'A3_Z12_V_V3_trivial': True, 'A3_D6_ordV3_V3trivial': False, 'A3_A4_ordV2_V3_ne1': True, 'A5_exactly_T_regular': True, 'A5_nonregular_exist_D3d': True, 'B_braid_and_hecke': True, 'B2_eigenvalue_ratio_minus_q2': True, 'B1_primes_agree': True, 'B1_finite_exactly_N_2_8_12_20': True, 'B1_A4_occurs': True, 'D2_stabiliser_is_Z3_cyclic': True, 'D1_MV_12': False, 'D1_dims_all_12': True}

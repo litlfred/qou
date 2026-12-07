@@ -25,13 +25,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace PolygonalLink
 
 /-- **Replacing every component in turn is a Δ-equivalence.** -/
-theorem deltaEquiv_of_reaches_all (L : PolygonalLink E) (P : Fin L.k → Polygon E)
-    (hP : ∀ (L' : PolygonalLink E) (m : Fin L'.k) (i : Fin L.k), L'.comp m = L.comp i →
+theorem deltaEquiv_of_reaches_all (L : PolygonalLink ℝ E) (P : Fin L.k → Polygon ℝ E)
+    (hP : ∀ (L' : PolygonalLink ℝ E) (m : Fin L'.k) (i : Fin L.k), L'.comp m = L.comp i →
       L'.Reaches m (P i))
-    (L'' : PolygonalLink E) (hk : L.k = L''.k) (hc : ∀ i, L''.comp (Fin.cast hk i) = P i) :
+    (L'' : PolygonalLink ℝ E) (hk : L.k = L''.k) (hc : ∀ i, L''.comp (Fin.cast hk i) = P i) :
     DeltaEquiv L L'' := by
   classical
-  have key : ∀ j, j ≤ L.k → ∃ Lj : PolygonalLink E, DeltaEquiv L Lj ∧ ∃ hj : L.k = Lj.k,
+  have key : ∀ j, j ≤ L.k → ∃ Lj : PolygonalLink ℝ E, DeltaEquiv L Lj ∧ ∃ hj : L.k = Lj.k,
       ∀ i, Lj.comp (Fin.cast hj i) = if (i : ℕ) < j then P i else L.comp i := by
     intro j
     induction j with

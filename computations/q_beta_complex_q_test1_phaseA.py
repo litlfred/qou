@@ -5,7 +5,7 @@ Phase A of Test 1 from PR #1127 / Path D Hermiticity audit.
 Solve simultaneously for complex `q = u + iv ∈ ℂ`:
 
   CAL-2: |m_μ/m_e (q)|   =  Vol(4_1) · |q|² / |q − 1|²   =  206.7682830  # noqa: P31 — docstring; CAL-2/CAL-3 target statement
-  CAL-3: |Q_β(q)|        =  m_e · |(q² − 2q − 1)(q+1) / (2q³)|  =  0.78233341 MeV
+  CAL-3: |Q_β(q)|        =  m_e · |(q² − 2q − 1)(q+1) / (2q³)|  =  0.78233356 MeV
 
 The Q_β closed form is the ANSATZ extension of
 `prop:neutron-qvalue-symbolic` to complex q (with the sign-fixing |·|
@@ -50,7 +50,7 @@ def main() -> int:
     # The literal here printed 53 digits and was correct to 20; dps is
     # raised above, so the closed form is exact (bean qou-ckbv).
     cal2_target = M_MU_OVER_M_E           # m_μ / m_e
-    cal3_target = mp.mpf("0.78233341")            # Q_β(n) MeV
+    cal3_target = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))            # Q_β(n) MeV
     m_e = M_E_MEV                 # m_e MeV
 
     def cal2_observable(q):

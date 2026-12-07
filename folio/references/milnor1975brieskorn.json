@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "milnor1975brieskorn",
+  "type": "chapter",
+  "title": "On the 3-dimensional Brieskorn manifolds M(p,q,r)",
+  "author": [
+    {
+      "family": "Milnor",
+      "given": "John"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "container-title": "Knots, Groups, and 3-Manifolds (Ann. of Math. Studies 84), 175-225",
+  "note": "Seifert invariants of the link of x^p+y^q+z^r; used for the Seifert data of the W12 link. Container/pages/year UNVERIFIED (from memory); PDF in staging only. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+}

@@ -18,6 +18,8 @@ substantive series-identification deferred to the `TheoremA` /
 References:
 - [zagier1986] Zagier, polylogarithms and L-values.
 - Lewin (1991), *Polylogarithms and Associated Functions*, Ch. 4.
+
+Archimedean step: T2 `clNAtZetaPredicted` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
 namespace Clausen

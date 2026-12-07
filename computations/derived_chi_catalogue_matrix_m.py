@@ -723,7 +723,8 @@ def main() -> int:
     # Test 2: All partitions of n = 3 on Hopf-link braid (σ_1 σ_2 σ_1).
     print("\n  Test 2 — n=3, β = σ_1 σ_2 σ_1 (Hopf-like)")
     print("  ─────────────────────────────────────────")
-    hopf_word = [(1, 1), (1, 2), (1, 1)]
+    import named_braid_words as NBW  # noqa: E402
+    hopf_word = NBW.hopf_word()
     for shape in [(3,), (2, 1), (1, 1, 1)]:
         result = cross_validate(shape, hopf_word)
         status = "✓" if result["all_match"] else "✗"
@@ -733,7 +734,8 @@ def main() -> int:
     # Test 3: All partitions of n = 4 on a 4-letter mixed-sign braid.
     print("\n  Test 3 — n=4, β = σ_1 σ_2 σ_3 σ_2⁻¹ (mixed signs)")
     print("  ──────────────────────────────────────────────────")
-    mixed_word = [(1, 1), (1, 2), (1, 3), (-1, 2)]
+    import named_braid_words as NBW  # noqa: E402
+    mixed_word = NBW.mixed_sign_word()
     for shape in _shape_partitions_of(4):
         result = cross_validate(shape, mixed_word)
         status = "✓" if result["all_match"] else "✗"

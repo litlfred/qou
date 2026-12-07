@@ -1,0 +1,5 @@
+V,E,F = 30 60 24 chi = -6
+dim Z1,B1 = 31 23 -> H1 dim 8
+dim Hom_G(D,M) = 2
+|A4 candidate| 12
+dim M^{A4} = 2

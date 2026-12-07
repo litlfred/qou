@@ -1,5 +1,6 @@
 import QOU.Core.Basic
 import Mathlib.CategoryTheory.Monoidal.Category
+import QOU.BraidsAndKnots.WeakDoubletRankNaturality
 
 /-!
 # QOU.volume_from_rigidity — Volume form factorisation and `rank(V) = 2` from symplectic self-duality
@@ -134,5 +135,27 @@ def canonicalSymplecticSelfDualContext : SymplecticSelfDualContext where
     ext <;> simp
   rank _ := 2
   exterior_rank_eq_one := rfl
+
+/-- **Conditional on rank-naturality** ([`conj:fibre-rank-naturality`]): if the channel ranks of
+the fibre braiding agree with those of a symmetry (`RankNaturality n s r`) and the antisymmetric
+channel has rank `1` (`Λ²V ≅ 𝟙`), then `rank(V) = n = 2`. The class carries the conjecture; it is
+not asserted for the framework. -/
+-- Ref: [leitner2026] §1
+theorem volume_from_rigidity_of_rankNaturality {n s : ℕ}
+    [h : QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s 1] : n = 2 :=
+  h.dim_eq_two
+
+/-- Under rank-naturality the classical count `C(n,2)` of `exteriorSquareDim` is the antisymmetric
+channel rank, so the field `exterior_rank_eq_one` of `SymplecticSelfDualContext` is the case `r = 1`. -/
+-- Ref: [leitner2026] §1
+theorem exteriorSquareDim_eq_rank_of_rankNaturality {n s r : ℕ}
+    [h : QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s r] :
+    2 * r = n * (n - 1) := by
+  have := h.antisym_rank
+  have hn : n ≥ 1 ∨ n = 0 := by omega
+  rcases hn with hn | rfl
+  · zify [hn]; exact this
+  · have := h.span
+    simp at this; omega
 
 end QOU

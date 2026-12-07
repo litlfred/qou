@@ -27,7 +27,7 @@ jobs:
     #
     # When Actions is not enabled, an agent runs the same steps after a merge
     # to main: scripts/publish-main-local.sh (skill post-merge-rebuild).
-    uses: litlfred/folio-assistant/.github/workflows/folio-staging.yml@42bd8d605d8c4416656611be69def69e6e855367
+    uses: litlfred/folio-assistant/.github/workflows/folio-staging.yml@3c4d9a7ccd3c1c2cc86076ba063d4e360c100978
     permissions:
       contents: write
       pull-requests: write
@@ -37,4 +37,4 @@ jobs:
       site_dir: _site
       folio_dir: folio
       platform_dir: folio-assistant
-      platform_ref: 42bd8d605d8c4416656611be69def69e6e855367
+      platform_ref: 3c4d9a7ccd3c1c2cc86076ba063d4e360c100978

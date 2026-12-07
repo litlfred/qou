@@ -22,7 +22,7 @@ Route: `L m := λ^m + λ^{-m}` satisfies `L 0 = 2`, `L 1 = 5`,
 `L (m+2) = 5 L (m+1) − L m` and `L (−m) = L m`, so the claim is the integer
 inequality `2 + 2 m² ≤ L m` for `m : ℕ` (`two_add_two_sq_le_lucas5`), and the
 negative-`m` case follows from symmetry of the bridge
-(`lucas5_bridge_zpow`). The bridge is stated over a generic `[Field R]` (§7c).
+(`lucas5_bridge_zpow`). The bridge is stated over a generic `[CommRing R]` with `λ : Rˣ` (§7c).
 -/
 
 namespace QOU.BraidsAndKnots
@@ -67,11 +67,11 @@ theorem two_add_two_sq_lt_lucas5 {m : ℕ} (hm : 1 ≤ m) :
   have hn : (0 : ℤ) ≤ n := Int.natCast_nonneg n
   push_cast; nlinarith
 
-/-- **Bridge** over a generic field: if `λ ≠ 0` and `λ + λ⁻¹ = 5` then
-`λ^n + λ⁻¹^n = L n`. -/
-theorem lucas5_bridge {R : Type*} [Field R] {l : R} (hl : l ≠ 0)
-    (h5 : l + l⁻¹ = 5) (n : ℕ) :
-    l ^ n + l⁻¹ ^ n = (lucas5 n : R) := by
+/-- **Bridge** over a generic commutative ring: if `λ` is a unit with `λ + λ⁻¹ = 5` then
+`λ^n + λ⁻¹^n = L n`. (Over a field, `λ` a unit is `λ ≠ 0`.) -/
+theorem lucas5_bridge {R : Type*} [CommRing R] {l : Rˣ}
+    (h5 : (l : R) + ↑l⁻¹ = 5) (n : ℕ) :
+    (l : R) ^ n + (↑l⁻¹ : R) ^ n = (lucas5 n : R) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     match n, ih with
@@ -82,20 +82,21 @@ theorem lucas5_bridge {R : Type*} [Field R] {l : R} (hl : l ≠ 0)
       have e0 := ih k (by omega)
       rw [lucas5_succ_succ]; push_cast
       rw [← e1, ← e0, ← h5]
-      have h1 : l * l⁻¹ = 1 := mul_inv_cancel₀ hl
-      linear_combination (-(l ^ k + l⁻¹ ^ k)) * h1
+      have h1 : (l : R) * ↑l⁻¹ = 1 := Units.mul_inv l
+      linear_combination (-((l : R) ^ k + (↑l⁻¹ : R) ^ k)) * h1
 
 /-- Integer-exponent form of the bridge: for every `m : ℤ`,
 `λ^m + λ^{-m} = L |m|`, so the positivity holds for all integers `m`. -/
-theorem lucas5_bridge_zpow {R : Type*} [Field R] {l : R} (hl : l ≠ 0)
-    (h5 : l + l⁻¹ = 5) (m : ℤ) :
-    l ^ m + l ^ (-m) = (lucas5 m.natAbs : R) := by
+theorem lucas5_bridge_zpow {R : Type*} [CommRing R] {l : Rˣ}
+    (h5 : (l : R) + ↑l⁻¹ = 5) (m : ℤ) :
+    ((l ^ m : Rˣ) : R) + ((l ^ (-m) : Rˣ) : R) = (lucas5 m.natAbs : R) := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg m
-  · rw [Int.natAbs_natCast, zpow_neg, zpow_natCast, ← inv_pow]
-    exact lucas5_bridge hl h5 n
+  · rw [Int.natAbs_natCast, zpow_neg, zpow_natCast, Units.val_pow_eq_pow_val, ← inv_pow,
+      Units.val_pow_eq_pow_val]
+    exact lucas5_bridge h5 n
   · rw [Int.natAbs_neg, Int.natAbs_natCast, neg_neg, zpow_neg, zpow_natCast,
-      ← inv_pow, add_comm]
-    exact lucas5_bridge hl h5 n
+      Units.val_pow_eq_pow_val, ← inv_pow, Units.val_pow_eq_pow_val, add_comm]
+    exact lucas5_bridge h5 n
 
 /-- Positivity for every integer `m`, stated with integer exponent. -/
 theorem two_add_two_sq_le_lucas5_int (m : ℤ) :

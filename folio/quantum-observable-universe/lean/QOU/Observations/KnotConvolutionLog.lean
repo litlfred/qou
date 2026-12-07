@@ -27,7 +27,7 @@ correction appears. Pure algebra over a field of characteristic `0`. No measured
 
 namespace QOU.Observations.KnotConvolutionOperator
 
-open PowerSeries QOU.FormalGroups.GmLog
+open PowerSeries FormalGroups.GmLog
 
 noncomputable section
 
@@ -48,11 +48,9 @@ def expOp (a : ConvOp K⟦X⟧) : ConvOp K⟦X⟧ := ⟨fun N => gmExp (a.c N)�
 /-- Pointwise sum of tangent families. -/
 def add (a b : ConvOp K⟦X⟧) : ConvOp K⟦X⟧ := ⟨fun N => a.c N + b.c N⟩
 
-omit [CharZero K] in
 theorem isTangent_logOp (z : ConvOp K⟦X⟧) : IsTangent (logOp z) :=
   fun _ => constantCoeff_formalLog _
 
-omit [CharZero K] in
 theorem isUnipotent_expOp (a : ConvOp K⟦X⟧) : IsUnipotent (expOp a) :=
   fun _ => constantCoeff_gmExp _
 
@@ -66,7 +64,7 @@ theorem logOp_comp {z w : ConvOp K⟦X⟧} (hz : IsUnipotent z) (hw : IsUnipoten
     logOp (ConvOp.comp z w) = add (logOp z) (logOp w) := by
   simp only [logOp, add, ConvOp.comp, ConvOp.mk.injEq]
   funext N
-  exact formalLog_mul (by rw [hz N]; exact one_ne_zero) (by rw [hw N]; exact one_ne_zero)
+  exact formalLog_mul (by rw [hz N]; exact isUnit_one) (by rw [hw N]; exact isUnit_one)
 
 /-- **Connected sum is addition of logs.** -/
 theorem logOp_connSum (J J' Jsum : ℕ → K⟦X⟧) (h : ∀ N, Jsum N = J N * J' N)

@@ -27,7 +27,7 @@ This is the $c = 0, d = 1$ case.
 These three matrices govern all nuclear interactions.
 
 **2a. Proton--proton ($\mathfrak{p}$-$\mathfrak{p}$)**
-Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with positive crossing orientation (lepton partner $T_{2,3}$).
+Strands: two up quarks, each an unknot strand of $\mathcal{B}_3$ with weight $T_3 = +\tfrac12$ (lepton partner $T_{2,3}$).
 Crossing coefficients: $c = 1$, $d = 0$.
 
 $$

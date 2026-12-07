@@ -1,4 +1,4 @@
-import QOU.BringsSurface.WeilZeta
+import QOU.Transcendental.BringsSurface.WeilZeta
 import QOU.BringsSurface.BringFrobeniusTraces
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

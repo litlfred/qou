@@ -62,14 +62,14 @@ namespace QOU.MassTheory
 variable {K : Type*} [Field K] [CharZero K]
 
 /-- `h = q − q⁻¹`, the Hecke deformation parameter. -/
-noncomputable def heckeH (q : K) : K := QOU.Core.QStep.stepTwo q q⁻¹
+def heckeH (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `[2]_q = q + q⁻¹`. -/
-noncomputable def qTwo (q : K) : K := q + q⁻¹
+def qTwo (q : K) : K := q + q⁻¹
 
 /-- The averaged letter `(σ + σ⁻¹)/2 = σ − h/2`, evaluated on an eigenvalue of
 `σ`.  `CharZero` is genuinely needed: the halving is not available in
 characteristic two. -/
-noncomputable def averagedOn (q lam : K) : K := lam - heckeH q / 2
+def averagedOn (q lam : K) : K := lam - heckeH q / 2
 
 /-- On the `+q` eigenvalue the averaged letter takes the value `[2]_q/2`. -/
 theorem averagedOn_pos (q : K) (hq : q ≠ 0) :
