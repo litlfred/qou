@@ -726,5 +726,216 @@ theorem z_comm_pair {z x y : A} (hx : z * x = -(x * z)) (hy : z * y = -(y * z)) 
 
 end Centre
 
+/-! ## C3: the two rulings are the `±24√5` eigenspaces of `z`
+
+Abstractly (`Anti4`): four pairwise anticommuting elements with scalar squares. `star`: `z = abcd`
+sends each `xy` to `± (squares) · (complement)`. `mul_vec`: the product of two vectors is its scalar
+part plus its bivector (Plücker coordinates). Concretely, for `ζ` a root of `Φ₅` and `Vⱼ` the
+Clifford image of `240 eⱼ` (`vec4_cv_eq`), `z(V₁V₂) = −24√5·V₁V₂` and `z(V₁V₃) = +24√5·V₁V₃`
+(`ruling_eigen_12`, `ruling_eigen_13`), with `√5 = 1 + 2(ζ + ζ⁴)`. So `z` separates the two ruling
+classes of S2 by the sign of `√5`: the Galois swap `√5 ↦ −√5` is the ruling swap, with no cited
+input. -/
+
+section Ruling
+
+variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
+
+/-- Four pairwise anticommuting elements with scalar squares. -/
+structure Anti4 (a b c d : A) (α β γ δ : R) : Prop where
+  ha : a * a = α • (1 : A)
+  hb : b * b = β • (1 : A)
+  hc : c * c = γ • (1 : A)
+  hd : d * d = δ • (1 : A)
+  hab : b * a = -(a * b)
+  hac : c * a = -(a * c)
+  had : d * a = -(a * d)
+  hbc : c * b = -(b * c)
+  hbd : d * b = -(b * d)
+  hcd : d * c = -(c * d)
+
+variable {a b c d : A} {α β γ δ : R}
+
+private theorem sq' {x : A} {ξ : R} (hx : x * x = ξ • (1 : A)) (X : A) : x * (x * X) = ξ • X := by
+  rw [← mul_assoc, hx, smul_mul_assoc, one_mul]
+
+theorem Anti4.star (h : Anti4 a b c d α β γ δ) :
+    (a * b * c * d) * (a * b) = (-(α * β)) • (c * d) ∧
+    (a * b * c * d) * (a * c) = (α * γ) • (b * d) ∧
+    (a * b * c * d) * (a * d) = (-(α * δ)) • (b * c) ∧
+    (a * b * c * d) * (b * c) = (-(β * γ)) • (a * d) ∧
+    (a * b * c * d) * (b * d) = (β * δ) • (a * c) ∧
+    (a * b * c * d) * (c * d) = (-(γ * δ)) • (a * b) := by
+  obtain ⟨ha, hb, hc, hd, hab, hac, had, hbc, hbd, hcd⟩ := h
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [mul_assoc, sw hab, sw hac, sw had, sw hbc, sw hbd, sw hcd, hab, hac, had, hbc, hbd,
+      hcd, sq' ha, sq' hb, sq' hc, sq' hd, ha, hb, hc, hd, mul_neg, neg_mul, neg_neg,
+      mul_smul_comm, smul_mul_assoc, one_mul, mul_one, smul_neg] <;>
+    module
+
+/-- A vector `v₀a + v₁b + v₂c + v₃d`. -/
+def vec4 (v : Fin 4 → R) (a b c d : A) : A := v 0 • a + v 1 • b + v 2 • c + v 3 • d
+
+theorem Anti4.mul_vec (h : Anti4 a b c d α β γ δ) (v w : Fin 4 → R) :
+    vec4 v a b c d * vec4 w a b c d =
+      (v 0 * w 0 * α + v 1 * w 1 * β + v 2 * w 2 * γ + v 3 * w 3 * δ) • (1 : A) +
+      ((v 0 * w 1 - v 1 * w 0) • (a * b) + (v 0 * w 2 - v 2 * w 0) • (a * c)
+        + (v 0 * w 3 - v 3 * w 0) • (a * d) + (v 1 * w 2 - v 2 * w 1) • (b * c)
+        + (v 1 * w 3 - v 3 * w 1) • (b * d) + (v 2 * w 3 - v 3 * w 2) • (c * d)) := by
+  obtain ⟨ha, hb, hc, hd, hab, hac, had, hbc, hbd, hcd⟩ := h
+  simp only [vec4, add_mul, mul_add, smul_mul_smul_comm, ha, hb, hc, hd, hab, hac, had, hbc, hbd,
+    hcd, smul_neg]
+  module
+
+end Ruling
+
+section RulingConcrete
+
+variable {R : Type*} [CommRing R]
+
+open CliffordAlgebra
+
+theorem cliff_anti4 :
+    Anti4 (ι (Q5 (R := R)) (u1 (R := R))) (ι (Q5 (R := R)) (u2 (R := R)))
+      (ι (Q5 (R := R)) (u3 (R := R))) (ι (Q5 (R := R)) (u4 (R := R))) (2 : R) 6 12 20 := by
+  obtain ⟨s1, s2, s3, s4⟩ := u_sq (R := R)
+  obtain ⟨o12, o13, o14, o23, o24, o34⟩ := u_ortho (R := R)
+  refine ⟨?_, ?_, ?_, ?_, ι_mul_ι_comm_of_isOrtho o12.symm, ι_mul_ι_comm_of_isOrtho o13.symm,
+    ι_mul_ι_comm_of_isOrtho o14.symm, ι_mul_ι_comm_of_isOrtho o23.symm,
+    ι_mul_ι_comm_of_isOrtho o24.symm, ι_mul_ι_comm_of_isOrtho o34.symm⟩ <;>
+    rw [ι_sq_scalar, Algebra.algebraMap_eq_smul_one] <;> simp [s1, s2, s3, s4]
+
+/-- Clifford coordinates of `240 eⱼ` in the basis `u₁, …, u₄`: `(120, 40, 20, 12)·⟨eⱼ, uᵢ⟩`. -/
+def cv1 (ζ : R) : Fin 4 → R := ![((120) * ζ^0 + (-120) * ζ^1), ((40) * ζ^0 + (40) * ζ^1 + (-80) * ζ^2), ((20) * ζ^0 + (20) * ζ^1 + (20) * ζ^2 + (-60) * ζ^3), ((12) * ζ^0 + (12) * ζ^1 + (12) * ζ^2 + (12) * ζ^3 + (-48) * ζ^4)]
+def cv2 (ζ : R) : Fin 4 → R := ![((120) * ζ^0 + (-120) * ζ^2), ((40) * ζ^0 + (40) * ζ^2 + (-80) * ζ^4), ((20) * ζ^0 + (20) * ζ^2 + (20) * ζ^4 + (-60) * ζ^6), ((12) * ζ^0 + (12) * ζ^2 + (12) * ζ^4 + (12) * ζ^6 + (-48) * ζ^8)]
+def cv3 (ζ : R) : Fin 4 → R := ![((120) * ζ^0 + (-120) * ζ^3), ((40) * ζ^0 + (40) * ζ^3 + (-80) * ζ^6), ((20) * ζ^0 + (20) * ζ^3 + (20) * ζ^6 + (-60) * ζ^9), ((12) * ζ^0 + (12) * ζ^3 + (12) * ζ^6 + (12) * ζ^9 + (-48) * ζ^12)]
+
+variable {ζ : R} (hζ : 1 + ζ + ζ ^ 2 + ζ ^ 3 + ζ ^ 4 = 0)
+include hζ
+
+local notation "a" => ι (Q5 (R := R)) (u1 (R := R))
+local notation "b" => ι (Q5 (R := R)) (u2 (R := R))
+local notation "c" => ι (Q5 (R := R)) (u3 (R := R))
+local notation "d" => ι (Q5 (R := R)) (u4 (R := R))
+
+omit hζ in
+theorem zC_eq : zC R = a * b * c * d := rfl
+
+
+/-- **The line `span(e1, e2)` lies in the ruling where `z` acts by `−24√5`**
+(`√5 = 1 + 2(ζ + ζ⁴)`): `z · (V1 V2) = −24√5 · (V1 V2)`, `Vⱼ` the Clifford image of `240 eⱼ`. -/
+theorem ruling_eigen_12 :
+    zC R * (vec4 (cv1 ζ) a b c d * vec4 (cv2 ζ) a b c d)
+      = (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) • (vec4 (cv1 ζ) a b c d * vec4 (cv2 ζ) a b c d) := by
+  have hsc : cv1 ζ 0 * cv2 ζ 0 * 2 + cv1 ζ 1 * cv2 ζ 1 * 6 + cv1 ζ 2 * cv2 ζ 2 * 12
+      + cv1 ζ 3 * cv2 ζ 3 * 20 = 0 := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((46080) * ζ^0 + (-57600) * ζ^1 + (-11520) * ζ^2 + (57600) * ζ^3 + (-69120) * ζ^4 + (57600) * ζ^5 + (-11520) * ζ^6 + (-57600) * ζ^7 + (46080) * ζ^8) * hζ
+  have r0 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 2 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 2) = -(2 * 6) * (cv1 ζ 0 * cv2 ζ 1 - cv1 ζ 1 * cv2 ζ 0) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-115200) * ζ^1 + (345600) * ζ^2 + (-207360) * ζ^3 + (-230400) * ζ^4 + (299520) * ζ^5 + (-207360) * ζ^6 + (299520) * ζ^7 + (-230400) * ζ^8 + (-138240) * ζ^9 + (322560) * ζ^10 + (-138240) * ζ^11) * hζ
+  have r1 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 1 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 1) = (2 * 12) * (cv1 ζ 0 * cv2 ζ 2 - cv1 ζ 2 * cv2 ζ 0) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((115200) * ζ^1 + (-138240) * ζ^2 + (-69120) * ζ^3 + (-46080) * ζ^4 + (253440) * ζ^5 + (138240) * ζ^6 + (-576000) * ζ^7 + (230400) * ζ^8 + (276480) * ζ^9 + (-184320) * ζ^10) * hζ
+  have r2 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 1 * cv2 ζ 2 - cv1 ζ 2 * cv2 ζ 1) = -(2 * 20) * (cv1 ζ 0 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 0) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-115200) * ζ^1 + (230400) * ζ^2 + (-115200) * ζ^3 + (230400) * ζ^4 + (-345600) * ζ^5 + (-230400) * ζ^6 + (576000) * ζ^7 + (-230400) * ζ^8) * hζ
+  have r3 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 0) = -(6 * 12) * (cv1 ζ 1 * cv2 ζ 2 - cv1 ζ 2 * cv2 ζ 1) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((69120) * ζ^1 + (-138240) * ζ^2 + (207360) * ζ^3 + (-276480) * ζ^4 + (207360) * ζ^5 + (-138240) * ζ^6 + (-207360) * ζ^7 + (552960) * ζ^8 + (-276480) * ζ^9) * hζ
+  have r4 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv2 ζ 2 - cv1 ζ 2 * cv2 ζ 0) = (6 * 20) * (cv1 ζ 1 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 1) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((115200) * ζ^1 + (230400) * ζ^2 + (-576000) * ζ^3 + (-460800) * ζ^4 + (806400) * ζ^5 + (230400) * ζ^6 + (-345600) * ζ^7) * hζ
+  have r5 : (-24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv2 ζ 1 - cv1 ζ 1 * cv2 ζ 0) = -(12 * 20) * (cv1 ζ 2 * cv2 ζ 3 - cv1 ζ 3 * cv2 ζ 2) := by
+    simp only [cv1, cv2, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((230400) * ζ^1 + (-230400) * ζ^2 + (-1152000) * ζ^3 + (1843200) * ζ^4 + (230400) * ζ^5 + (-1612800) * ζ^6 + (691200) * ζ^7) * hζ
+  obtain ⟨s1, s2, s3, s4, s5, s6⟩ := (cliff_anti4 (R := R)).star
+  rw [zC_eq, (cliff_anti4 (R := R)).mul_vec, hsc, zero_smul, zero_add]
+  simp only [mul_add, mul_smul_comm, s1, s2, s3, s4, s5, s6]
+  linear_combination (norm := module) -(r0 • (c * d)) - r1 • (b * d) - r2 • (b * c) - r3 • (a * d) - r4 • (a * c) - r5 • (a * b)
+
+/-- **The line `span(e1, e3)` lies in the ruling where `z` acts by `+24√5`**
+(`√5 = 1 + 2(ζ + ζ⁴)`): `z · (V1 V3) = 24√5 · (V1 V3)`, `Vⱼ` the Clifford image of `240 eⱼ`. -/
+theorem ruling_eigen_13 :
+    zC R * (vec4 (cv1 ζ) a b c d * vec4 (cv3 ζ) a b c d)
+      = (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) • (vec4 (cv1 ζ) a b c d * vec4 (cv3 ζ) a b c d) := by
+  have hsc : cv1 ζ 0 * cv3 ζ 0 * 2 + cv1 ζ 1 * cv3 ζ 1 * 6 + cv1 ζ 2 * cv3 ζ 2 * 12
+      + cv1 ζ 3 * cv3 ζ 3 * 20 = 0 := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((46080) * ζ^0 + (-57600) * ζ^1 + (-11520) * ζ^3 + (57600) * ζ^4 + (-69120) * ζ^6 + (57600) * ζ^8 + (-11520) * ζ^9 + (-57600) * ζ^11 + (46080) * ζ^12) * hζ
+  have r0 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 2 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 2) = -(2 * 6) * (cv1 ζ 0 * cv3 ζ 1 - cv1 ζ 1 * cv3 ζ 0) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-115200) * ζ^1 + (230400) * ζ^2 + (-23040) * ζ^3 + (-115200) * ζ^4 + (-46080) * ζ^5 + (-184320) * ζ^6 + (414720) * ζ^7 + (23040) * ζ^8 + (-207360) * ζ^9 + (-46080) * ζ^10 + (-23040) * ζ^11 + (276480) * ζ^12 + (-138240) * ζ^13 + (-184320) * ζ^14 + (138240) * ζ^15) * hζ
+  have r1 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 1 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 1) = (2 * 12) * (cv1 ζ 0 * cv3 ζ 2 - cv1 ζ 2 * cv3 ζ 0) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((115200) * ζ^1 + (-92160) * ζ^2 + (-391680) * ζ^3 + (391680) * ζ^4 + (-23040) * ζ^5 + (115200) * ζ^6 + (69120) * ζ^7 + (-299520) * ζ^8 + (276480) * ζ^9 + (-299520) * ζ^10 + (230400) * ζ^11 + (-276480) * ζ^13 + (184320) * ζ^14) * hζ
+  have r2 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 1 * cv3 ζ 2 - cv1 ζ 2 * cv3 ζ 1) = -(2 * 20) * (cv1 ζ 0 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 0) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-115200) * ζ^1 + (115200) * ζ^3 + (345600) * ζ^4 + (-345600) * ζ^5 + (-115200) * ζ^6 + (115200) * ζ^7 + (115200) * ζ^8 + (-345600) * ζ^10 + (230400) * ζ^11) * hζ
+  have r3 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 0) = -(6 * 12) * (cv1 ζ 1 * cv3 ζ 2 - cv1 ζ 2 * cv3 ζ 1) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-69120) * ζ^1 + (-276480) * ζ^2 + (483840) * ζ^3 + (69120) * ζ^4 + (-207360) * ζ^5 + (345600) * ζ^6 + (-483840) * ζ^7 + (207360) * ζ^8 + (-276480) * ζ^9 + (207360) * ζ^10 + (276480) * ζ^11 + (-552960) * ζ^12 + (276480) * ζ^13) * hζ
+  have r4 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv3 ζ 2 - cv1 ζ 2 * cv3 ζ 0) = (6 * 20) * (cv1 ζ 1 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 1) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-115200) * ζ^1 + (345600) * ζ^3 + (115200) * ζ^4 + (-345600) * ζ^5 + (-345600) * ζ^6 + (115200) * ζ^7 + (345600) * ζ^8 + (-115200) * ζ^10) * hζ
+  have r5 : (24 * (1 + 2 * ζ + 2 * ζ ^ 4)) * (cv1 ζ 0 * cv3 ζ 1 - cv1 ζ 1 * cv3 ζ 0) = -(12 * 20) * (cv1 ζ 2 * cv3 ζ 3 - cv1 ζ 3 * cv3 ζ 2) := by
+    simp only [cv1, cv3, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
+    linear_combination ((-230400) * ζ^1 + (691200) * ζ^3 + (230400) * ζ^4 + (-1382400) * ζ^5 + (921600) * ζ^7 + (691200) * ζ^8 + (-691200) * ζ^9 + (-921600) * ζ^10 + (691200) * ζ^11) * hζ
+  obtain ⟨s1, s2, s3, s4, s5, s6⟩ := (cliff_anti4 (R := R)).star
+  rw [zC_eq, (cliff_anti4 (R := R)).mul_vec, hsc, zero_smul, zero_add]
+  simp only [mul_add, mul_smul_comm, s1, s2, s3, s4, s5, s6]
+  linear_combination (norm := module) -(r0 • (c * d)) - r1 • (b * d) - r2 • (b * c) - r3 • (a * d) - r4 • (a * c) - r5 • (a * b)
+
+/-- `V1` is the Clifford image of `240 e1`. -/
+theorem vec4_cv1_eq : ι (Q5 (R := R)) ((240 : R) • e ζ 1) = vec4 (cv1 ζ) a b c d := by
+  simp only [vec4, ← map_smul, ← map_add]
+  congr 1
+  funext k
+  fin_cases k <;> simp [e, u1, u2, u3, u4, cv1] <;> ring_nf
+  · linear_combination ((48) * ζ^0) * hζ
+  · linear_combination ((48) * ζ^0) * hζ
+  · linear_combination ((48) * ζ^0) * hζ
+  · linear_combination ((48) * ζ^0) * hζ
+  · linear_combination ((48) * ζ^0) * hζ
+
+/-- `V2` is the Clifford image of `240 e2`. -/
+theorem vec4_cv2_eq : ι (Q5 (R := R)) ((240 : R) • e ζ 2) = vec4 (cv2 ζ) a b c d := by
+  simp only [vec4, ← map_smul, ← map_add]
+  congr 1
+  funext k
+  fin_cases k <;> simp [e, u1, u2, u3, u4, cv2] <;> ring_nf
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^2 + (-48) * ζ^3 + (48) * ζ^4) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^2 + (-48) * ζ^3 + (48) * ζ^4) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^2 + (-48) * ζ^3 + (48) * ζ^4) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^2 + (-48) * ζ^3 + (48) * ζ^4) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^2 + (-48) * ζ^3 + (48) * ζ^4) * hζ
+
+/-- `V3` is the Clifford image of `240 e3`. -/
+theorem vec4_cv3_eq : ι (Q5 (R := R)) ((240 : R) • e ζ 3) = vec4 (cv3 ζ) a b c d := by
+  simp only [vec4, ← map_smul, ← map_add]
+  congr 1
+  funext k
+  fin_cases k <;> simp [e, u1, u2, u3, u4, cv3] <;> ring_nf
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^3 + (-48) * ζ^4 + (48) * ζ^5 + (-48) * ζ^7 + (48) * ζ^8) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^3 + (-48) * ζ^4 + (48) * ζ^5 + (-48) * ζ^7 + (48) * ζ^8) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^3 + (-48) * ζ^4 + (48) * ζ^5 + (-48) * ζ^7 + (48) * ζ^8) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^3 + (-48) * ζ^4 + (48) * ζ^5 + (-48) * ζ^7 + (48) * ζ^8) * hζ
+  · linear_combination ((48) * ζ^0 + (-48) * ζ^1 + (48) * ζ^3 + (-48) * ζ^4 + (48) * ζ^5 + (-48) * ζ^7 + (48) * ζ^8) * hζ
+
+end RulingConcrete
+
 end QOU.BringsSurface.TorusTwists
 

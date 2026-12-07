@@ -194,3 +194,13 @@ pilot-wave equation; no velocity field or guidance law is derived.
 * **Still cited:** that this centre is the field of definition of the two rulings (Knus IV); the
   Koszul resolution computing the Hilbert function; the Hecke basis `T_w`. Each is a substantial
   formalisation, not attempted in this PR.
+* **The rulings are the `±√5` eigenspaces of `z` (Derived, Lean; replaces the Knus citation for
+  Bring's quadric).** `Anti4.star`, `Anti4.mul_vec` (abstract, any `R`-algebra); `cliff_anti4`;
+  `vec4_cv1_eq` … `vec4_cv3_eq` (`Vⱼ` is the Clifford image of `240 eⱼ`); `ruling_eigen_12`:
+  `z(V₁V₂) = −24√5·V₁V₂`, `ruling_eigen_13`: `z(V₁V₃) = +24√5·V₁V₃`, with `√5 = 1 + 2(ζ + ζ⁴)` and
+  `ζ` a root of `Φ₅` over any commutative ring. The two ruling classes of S2 are separated by the
+  sign of `√5`, so the Galois swap `√5 ↦ −√5` is the ruling swap. (Lines in one ruling share the
+  eigenvalue by `ruling_incidence`; only one representative per class is computed.)
+* **Cross-check (thread "spinor module", PR #12905):** on Podleś spinors `F(1) ⊕ F(−1)` the Reeb
+  torus acts as `diag(u, u⁻¹)`, so `∂` is the chirality and the corpus operator is massive,
+  `𝒟² = q⁻²D² + (ℏm)²`; it breaks the right `U_q` to its torus, which is B3's Zeeman splitting.
