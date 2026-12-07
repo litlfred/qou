@@ -30,3 +30,13 @@ The production edge term counts unlike pairs with a diagonal indicator, which do
 - The analog split is proved, conditional on `StrongIsospinInvariant` (no instance).
 - Route C gains a structural reading (trace average of the lift); the ground-state reading is not better on A ≤ 12, a scope-(a) negative.
 - Next: lift the face/tetra/hinge terms; test on A up to 16 where sectors stay small enough.
+
+## Part 3: isospin projection of the strong ground-state placement (preregistered, `computations/probes/isospin_projected_strong/`)
+
+Lifts with exact classical diagonals: edge 1 − P, face (3/2)(1 − Π_sym), tetra 3Π₀; hinge 9·½{Π₀(t₁), Π₀(t₂)} is a Reading (diagonal deviates by up to 1/4). State: PR #12901's ground-state placement projected onto T = |T_z| (Peierls–Yoccoz projection after variation); every kernel integral is an exact rational. Runs on PR #12901's base (its probe module is imported; this probe depends on that PR).
+
+- **E1 pass:** formula = explicit ⟨φ|H P_T|φ⟩/⟨φ|P_T|φ⟩ exactly (difference 0) for every A ≤ 8, every Z.
+- **B1 pass:** absolute binding, 2,542 nuclides, mean 4.20 % (ground state 4.48 %, S_A 25.45 %), median 2.26 %. Signed by band: +40.6 % (A ≤ 16), +9.9 %, −0.6 %, −1.6 %. The light over-binding is the base's (PR #12901 is working on it).
+- **Q1 fail:** β⁻ step median 75.0 % (ground state 63.3 %, S_A 24.5 %); with pairing 78.1 %. Mean step 16.76 MeV against a need of 13.79.
+
+**Reading.** Projection adds a small, smooth isospin-dependent gain (about 1 % of the strong part) that improves absolute binding and makes the per-conversion step slightly larger. It does not remove the ground state's overshoot of the step (about 2.4 MeV). The β⁻ slope is set by the placement, not by isospin restoration. So size and slope still come from different states: the correlated placement fits the size; only the uncorrelated (S_A) average fits the step. The open question is why the step sees an uncorrelated isospin arrangement. Candidates: the decaying nucleon is the least-bound one, at the Fermi surface, where the local proton/neutron arrangement is less correlated than in the core. This is a probe question for a later preregistration, not a result.
