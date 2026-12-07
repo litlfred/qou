@@ -331,7 +331,7 @@ theorem euler_fe_agree_all (h0 : 0 < q) (h1 : q < 1) (w : ℚ) :
     _ ≤ (|w| + 1) * eAbs q w m := by nlinarith
     _ ≤ (|w| + 1) * (ε / (|w| + 1)) := by
         apply mul_le_mul_of_nonneg_left _ (by positivity); linarith
-    _ = ε := by field_simp
+    _ = ε := by rw [mul_comm]; exact div_mul_cancel₀ ε (by positivity)
 
 /-- Scaling both sides of an `Agree` by a constant. -/
 theorem agree_const_mul (c : ℚ) {s t : ℕ → ℚ} (h : Agree s t) :
@@ -344,7 +344,7 @@ theorem agree_const_mul (c : ℚ) {s t : ℕ → ℚ} (h : Agree s t) :
   have hc := abs_nonneg c
   calc |c| * |s n - t n| ≤ (|c| + 1) * (ε / (|c| + 1)) := by
         apply mul_le_mul (by linarith) this (abs_nonneg _) (by linarith)
-    _ = ε := by field_simp
+    _ = ε := by rw [mul_comm]; exact div_mul_cancel₀ ε (by positivity)
 
 /-- The finite q-Pochhammer `(w; q)_r = ∏_{j<r} (1 − w qʲ)`. -/
 def wPoch (q w : ℚ) (r : ℕ) : ℚ := ∏ j ∈ range r, (1 - w * q ^ j)
