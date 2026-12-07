@@ -14,4 +14,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: ["def:quantum-dilogarithm-volume", "conj:topological-mass-formula", "conj:quantum-dilogarithm"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Tracked by bean `qou-mfv6`." },
+  ],
 });
