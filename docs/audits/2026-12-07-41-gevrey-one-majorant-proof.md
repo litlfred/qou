@@ -45,7 +45,7 @@ coefficients.
 
 So every product contributes at most `k! · 2^{k+s} · Π_i w_i`, where `w_i` is the vertex
 coefficient bound with its geometric factors (`3^j`, `2^{j/2}`, `2^{2r}`, `(2√3)^{−j/2}`)
-absorbed. Each `w_i` is at most `M · τ^{o_i}` for explicit rationals `M`, `τ` (§3).
+absorbed. The explicit weights are pinned in §4.
 
 ## 3. Counting
 
@@ -60,17 +60,47 @@ absorbed. Each `w_i` is at most `M · τ^{o_i}` for explicit rationals `M`, `τ`
 **The Gevrey-1 statement.** `ν(D_k) ≤ C · k! · r₀^{−k}`, with `r₀ = 2/(√3·R)`, bounded below
 by an explicit rational.
 
-## 4. What is left before Lean
+## 4. The constants, pinned
 
-1. Pin `M`, `τ` and `R` as explicit rationals. This is bookkeeping in §2–3. I expect a crude
-   `r₀` of order 10⁻³, against the true radius `2.344`. Any explicit `r₀` is a Gevrey-1
-   bound.
-2. Lean the V1–V3 bounds. They are direct from `gPrime_bound` and `sinv_bound`, plus a lemma
-   for the derivative factorials.
-3. Lean the exponential recursion bound. The cleanest route is the majorant series: compare
-   `e_n` with the coefficients of `exp(Σ_m M τ^m 2^m y-weight)` by induction on
-   `e_n = (1/n)Σ m p_m e_{n−m}`.
-4. Lean the Gaussian sum, and the factorial inequalities `(a)!(b)! ≤ (a+b)!` and
-   `(k+s)!/s! ≤ 2^{k+s}k!`, both in Mathlib.
+**Vertex weights per ε-order `m`.** These are the coefficient bounds with the V3 factorial
+`(2r−2)!` removed, and the `2^{j+2r−2}` from §1 included.
+
+- **V1** (`j = m + 2`): `|G_{m+1}|/(m+2) ≤ 5·3^m/((m+1)(m+2)) ≤ 3^{m+1}`.
+- **V2** (`j = m`): `½|G_m| ≤ (5/2)·3^{m−1}/m ≤ 3^m`.
+- **V3** (`j = m − 4r + 2`): `5·9^r·3^{j+2r−2}·2^{j+2r−2} = 5·6^m·4^{−r}`. Summed over
+  `r ≥ 1`, this is at most `(5/3)·6^m`.
+
+So `w_m ≤ 3^{m+1} + 3^m + (5/3)6^m ≤ 4·6^m`, and `W(ε) ≤ 24ε/(1 − 6ε)`.
+
+**Assembly.** For an ordered `s`-tuple of vertices with `Σ m_i = 2k`:
+
+- **Degree.** The `y`-degree `d` satisfies `d/2 = k + s₁ − Σ_{V3}(2r_i − 1)`. So
+  `d/2 + Σ_{V3}(2r_i − 2) ≤ k + s`, and `2^{d/2} ≤ 2^{k+s}`.
+- **Gaussian moment.** `ν(⟨y^d⟩) = ν((d−1)!!/(2√3)^{d/2}) ≤ (d−1)!! ≤ 2^{d/2}(d/2)!`.
+- **Factorials.** `(d/2)!·Π(2r_i − 2)! ≤ (k+s)! ≤ k!·s!·2^{k+s}`.
+
+The `s!` cancels the `1/s!` of `exp`. So
+
+    ν(Z_k) ≤ k!·4^k·[ε^{2k}] 1/(1 − 4W(ε)) ≤ k!·4^k·[ε^{2k}] (1 − 6ε)/(1 − 102ε) ≤ k!·(4·102²)^k.
+
+**Theorem (Gevrey-1, explicit).** For every `k ≥ 1`, `|D_k| ≤ k!·41616^k`, that is
+`r₀ = 1/41616` in `x = 2π/(√3N)`. Here `√3/2 < 1` absorbs the change from `Z_k` to `D_k`.
+The true radius is `2Vol/√3 ≈ 2.344`. This bound is crude, and any explicit `r₀` is a
+Gevrey-1 bound.
+
+**Exact sanity check** (`computations/probes/formal_41_series/check_majorants.py`, exact
+fractions). On the computed range, `ν(G′_k) ≤ 5·3^k`, `|b_n| ≤ 3^n`, `w_m ≤ 4·6^m` and
+`|D_k| ≤ k!·41616^k` (`k ≤ 24`) all hold.
+
+## 5. Lean status
+
+| Step | Lean |
+|---|---|
+| `|T_n| ≤ 1` | `FigureEightFormalSaddleChecks.tan_bound` |
+| inverse series `ν ≤ 3^k` | `FigureEightGevreyMajorants.sinv_bound` |
+| `ν(G′_k) ≤ 5·3^k` | `FigureEightGevreyMajorants.gPrime_bound` |
+| Todd `|b_n| ≤ 3^n`, `ν(G_n) ≤ 5·3^{n−1}/n` | `todd_bound`, `g_bound` |
+| vertex weights `w_m ≤ 4·6^m` | to do |
+| exponential majorant, Gaussian, factorial assembly | to do |
 
 No measured value enters.

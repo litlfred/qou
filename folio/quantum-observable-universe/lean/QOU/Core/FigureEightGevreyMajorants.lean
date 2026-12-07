@@ -21,6 +21,7 @@ because `√3 < 2`. That last fact is not used here; `ν` is a rational majorant
   `ν(g_k) ≤ 3^k` for every `k`. This is the majorant `(1 − x)/(1 − 3x)`.
 
 * `gPrime_bound`: `ν(G′_k) ≤ 5·3^k` for every `k`.
+* `todd_bound`: `|B_k/k!| ≤ 3^k`; `g_bound`: `ν(G_j) ≤ 5·3^{j−1}/j`.
 
 Next steps, not done here: the exponential recursion, then the
 Gaussian sum, which brings the `k!`. The radius `1/3` is explicit and smaller than the true
@@ -242,5 +243,80 @@ theorem gPrime_bound {n k : ℕ} (hk : k < n) : nu (at' (gPrime n) k) ≤ 5 * 3 
     sum_range_reflect (fun i => (2 : ℚ) * 3 ^ i) k
   rw [hrefl, geom_two_three] at hs
   linarith
+
+/-! ## Todd coefficients and `G` -/
+
+theorem nu_smul (r : ℚ) (x : Q3) : nu (smul r x) = |r| * nu x := by
+  simp only [nu, smul, abs_mul]; ring
+
+theorem expShift_length (n : ℕ) : (expShiftCoeffs n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [expShiftCoeffs, ih]
+
+theorem expShift_succ (n : ℕ) : expShiftCoeffs (n + 1) = expShiftCoeffs n ++
+    [if n = 0 then one else smul (1 / ((n + 1 : ℕ) : ℚ)) (at' (expShiftCoeffs n) (n - 1))] := rfl
+
+theorem expShift_stable {i m : ℕ} (hi : i < m) :
+    at' (expShiftCoeffs m) i = at' (expShiftCoeffs (i + 1)) i := by
+  induction m with
+  | zero => omega
+  | succ m ih =>
+    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | h
+    · rw [expShift_succ m, at'_append_of_lt (by rw [expShift_length]; exact h), ih h]
+    · subst h; rfl
+
+/-- `c_i = 1/(i+1)!` is rational with `0 ≤ c_i ≤ 1`. -/
+theorem expShift_small : ∀ i, (at' (expShiftCoeffs (i + 1)) i).b = 0 ∧
+    0 ≤ (at' (expShiftCoeffs (i + 1)) i).a ∧ (at' (expShiftCoeffs (i + 1)) i).a ≤ 1 := by
+  intro i
+  induction i with
+  | zero => decide +kernel
+  | succ i ih =>
+    have e : at' (expShiftCoeffs (i + 1 + 1)) (i + 1) =
+        smul (1 / ((i + 1 + 1 : ℕ) : ℚ)) (at' (expShiftCoeffs (i + 1)) i) := by
+      rw [expShift_succ (i + 1), at'_append_eq (by rw [expShift_length]), if_neg (by omega),
+        Nat.add_sub_cancel]
+    rw [e]
+    obtain ⟨hb, ha0, ha1⟩ := ih
+    refine ⟨by simp [smul, hb], ?_, ?_⟩
+    · simp only [smul]; positivity
+    · simp only [smul]
+      have hpos : (0 : ℚ) < ((i + 1 + 1 : ℕ) : ℚ) := by positivity
+      have h1 : 1 / ((i + 1 + 1 : ℕ) : ℚ) ≤ 1 := by
+        rw [div_le_one hpos]; exact_mod_cast (by omega : 1 ≤ i + 1 + 1)
+      calc 1 / ((i + 1 + 1 : ℕ) : ℚ) * (at' (expShiftCoeffs (i + 1)) i).a ≤ 1 * 1 :=
+            mul_le_mul h1 ha1 ha0 (by norm_num)
+        _ = 1 := by norm_num
+
+/-- **Todd majorant.** `|B_k/k!| ≤ 3^k` (crude; the truth is `≈ 2/(2π)^k`). -/
+theorem todd_bound {n k : ℕ} (hk : k < n) : nu (at' (toddCoeffs n) k) ≤ 3 ^ k := by
+  unfold toddCoeffs
+  rw [sinv_stable hk]
+  have hf0 : at' (expShiftCoeffs n) 0 = one := by
+    rw [expShift_stable (by omega)]; decide +kernel
+  have hf : ∀ i, 1 ≤ i → nu (at' (expShiftCoeffs n) i) ≤ 2 := by
+    intro i _
+    rcases lt_or_ge i n with h | h
+    · rw [expShift_stable h]
+      obtain ⟨hb, ha0, ha1⟩ := expShift_small i
+      unfold nu; rw [hb, abs_of_nonneg ha0]; simp only [abs_zero, mul_zero, add_zero]; linarith
+    · have h' : (expShiftCoeffs n)[i]? = none :=
+        List.getElem?_eq_none (by rw [expShift_length]; exact h)
+      have : at' (expShiftCoeffs n) i = zero := by
+        simp [at', List.getD_eq_getElem?_getD, h']
+      rw [this, nu_zero]; norm_num
+  exact sinv_bound hf0 hf k
+
+/-- **`G` majorant.** `ν(G_j) ≤ 5·3^{j−1}/j` for `1 ≤ j < n`. -/
+theorem g_bound {n j : ℕ} (hj1 : 1 ≤ j) (hjn : j < n) :
+    nu (at' (gCoeffs n) j) ≤ 5 * 3 ^ (j - 1) / j := by
+  unfold gCoeffs
+  rw [at'_map_range hjn, if_neg (by omega), nu_smul]
+  have hpos : (0 : ℚ) < j := by exact_mod_cast hj1
+  rw [abs_of_pos (by positivity : (0 : ℚ) < 1 / (j : ℚ))]
+  have := gPrime_bound (n := n) (k := j - 1) (by omega)
+  calc 1 / (j : ℚ) * nu (at' (gPrime n) (j - 1)) ≤ 1 / j * (5 * 3 ^ (j - 1)) := by gcongr
+    _ = 5 * 3 ^ (j - 1) / j := by ring
 
 end QOU.Core.FigureEightGevreyMajorants
