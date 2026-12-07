@@ -110,4 +110,20 @@ theorem step_of_rec {c a b P D D' R' : ℂ} {κ e : ℝ}
       _ = _ := by ring
   exact le_of_mul_le_mul_left h hcpos
 
+/-- **The mirror quotient recurrence** (the `Useq` step of `FiveTwoInnerMirror`), over a
+commutative ring without zero divisors. Write `a = s^{m+1}`, `b = s^{m+2}`. If
+`a² = ζ^{m+1}`, `G` obeys the cyclic recurrence
+`(1 − ζ^{m+1}) G_{m+1} − 2 G_{m+2} + G_{m+3} = −c`, `P_{m+2} = P_{m+1}(1 + a)`, and `U` is the
+quotient `P_{k+1} U_k = G_{k+1}` (`k = m, m+1`), `P_{m+2}(1 + b) U_{m+2} = G_{m+3}`, with
+`P_{m+2} d = c` and `P_{m+2} ≠ 0`, then
+`(1 + b)(U_{m+2} − U_{m+1}) = (1 − a)(U_{m+1} − U_m) + (a − b)U_{m+1} − d`. -/
+theorem mirror_quot_rec {R : Type*} [CommRing R] [IsDomain R] {a b ζ c d G1 G2 G3 P1 P2 U0 U1 U2 : R}
+    (ha : a ^ 2 = ζ) (hrec : (1 - ζ) * G1 - 2 * G2 + G3 = -c)
+    (e2 : P2 = P1 * (1 + a)) (hU0 : P1 * U0 = G1) (hU1 : P2 * U1 = G2)
+    (hU2 : P2 * (1 + b) * U2 = G3) (hd : P2 * d = c) (hP2 : P2 ≠ 0) :
+    (1 + b) * (U2 - U1) = (1 - a) * (U1 - U0) + (a - b) * U1 - d := by
+  apply mul_left_cancel₀ hP2
+  subst e2
+  linear_combination hU2 - 2 * hU1 + (1 - a) * (1 + a) * hU0 + hd - G1 * ha + hrec
+
 end QOU.Knot.FiveTwoHorn
