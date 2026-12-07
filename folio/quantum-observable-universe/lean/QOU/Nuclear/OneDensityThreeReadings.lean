@@ -20,6 +20,8 @@ the power `−1` and the two kinetic terms (shell depth, ladder spacing) to the 
   then read three functionals of that one density (self-energy, well profile, local Fermi energy), not
   three radii.
 * `OneDensity.shared_core` (proved under the class): the three terms read the same core radius.
+* `sq_of_fcc_cube_and_eleven_sixteenths` (proved, integral domain of characteristic 0): the algebraic
+  half of `c_fcc² ≠ 11/16`; the archimedean half (`3.14 < π`) is in `QOU/Transcendental/`.
 
 No measured number appears. The core coefficient (the FCC packing `c_fcc`) is the open part.
 -/
@@ -39,6 +41,19 @@ the term is divided by `t²` (division-free form). -/
 theorem kinetic_scale (κ R t E E' : K) (h : E * R ^ 2 = κ) (h' : E' * (t * R) ^ 2 = κ) :
     (E' * t ^ 2) * R ^ 2 = E * R ^ 2 := by
   rw [h, ← h']; ring
+
+/-- Algebraic core of `c_fcc² ≠ 11/16` (the transcendental step is in
+`QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths`). If `32·x·s·c³ = 81` with `s² = 2`
+(the FCC coefficient, `x = π`, `s = √2`) and `16·c² = 11`, then `1331·x² = 13122`. -/
+theorem sq_of_fcc_cube_and_eleven_sixteenths {D : Type*} [CommRing D] [IsDomain D] [CharZero D]
+    (c x s : D) (hs : s ^ 2 = 2) (hc : 32 * x * s * c ^ 3 = 81) (h : 16 * c ^ 2 = 11) :
+    1331 * x ^ 2 = 13122 := by
+  have key : (2048 : D) * (1331 * x ^ 2 - 13122) = 0 := by
+    linear_combination (-2048 * x ^ 2 * (256 * c ^ 4 + 176 * c ^ 2 + 121)) * h
+      + (-4096 * 1024 * x ^ 2 * c ^ 6) * hs + (4096 * (32 * x * s * c ^ 3 + 81)) * hc
+  have h2048 : (2048 : D) ≠ 0 := by exact_mod_cast (by norm_num : (2048 : ℕ) ≠ 0)
+  have := (mul_eq_zero.mp key).resolve_left h2048
+  linear_combination this
 
 /-- **Conjecture (no instance).** One density per nucleus: a uniform core of radius `core A`, folded
 with the unit Yukawa kernel of range `a`, `2a = λ̄_π`. The Coulomb self-energy, the shell well and
