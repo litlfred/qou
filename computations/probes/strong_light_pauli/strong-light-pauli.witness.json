@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-07T14:20:40.272380+00:00",
-  "commitSha": "8670adc152c955cd51b90e909b6178e8e21f3832",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-07T15:45:01.565442+00:00",
+  "commitSha": "561293aeffb8470d000db2b0aed2276cb34bb9fa",
   "assertions": [
     {
       "name": "base_ground_state_mean",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "strong-light-pauli",
   "scriptFile": "probe.py",
-  "scriptHash": "5c56742c736c",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9887932c1ad1",
+  "scriptCommitSha": "216ceb936de09674b7edaa2097473c0fdb3dae4c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,8 +27,9 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -48,6 +49,7 @@
   "variants": {
     "G": {
       "mean_abs_pct": "4.4772",
+      "median_abs_pct": "3.34665",
       "weighted_abs_pct": "3.25463",
       "signed_mean_pct_by_band": {
         "A_2_to_16": "26.362",
@@ -66,6 +68,7 @@
     },
     "G+L": {
       "mean_abs_pct": "6.53725",
+      "median_abs_pct": "6.29277",
       "weighted_abs_pct": "6.45153",
       "signed_mean_pct_by_band": {
         "A_2_to_16": "3.6576",
@@ -84,6 +87,7 @@
     },
     "P+L": {
       "mean_abs_pct": "7.21041",
+      "median_abs_pct": "7.30591",
       "weighted_abs_pct": "7.47373",
       "signed_mean_pct_by_band": {
         "A_2_to_16": "-7.8689",
@@ -102,6 +106,7 @@
     },
     "P": {
       "mean_abs_pct": "4.67805",
+      "median_abs_pct": "4.13942",
       "weighted_abs_pct": "4.03482",
       "signed_mean_pct_by_band": {
         "A_2_to_16": "14.836",

@@ -59,6 +59,7 @@ def main():
                  [ame[k] - tab[k] for k in keys])
         out["variants"][name] = {
             "mean_abs_pct": mp.nstr(100 * mean(abs(e) for e in err.values()), 6),
+            "median_abs_pct": mp.nstr(100 * (lambda v: (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2)(sorted(abs(e) for e in err.values())), 6),
             "weighted_abs_pct": mp.nstr(100 * mp.fsum(abs(tab[k] - ame[k]) for k in keys) / mp.fsum(ame.values()), 6),
             "signed_mean_pct_by_band": {n: mp.nstr(100 * mean(err[k] for k in keys if lo <= k[0] <= hi), 5) for n, lo, hi in OD.BANDS},
             "far_light_mean_abs_pct": mp.nstr(100 * mean(abs(err[k]) for k in far), 5),

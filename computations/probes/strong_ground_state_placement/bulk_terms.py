@@ -15,7 +15,15 @@ for a in As:
     t2 = s[d["T"]].sum(1) == 2; T["tets"].append(d["wt"] * np.dot(d["tc"], t2) / a)
     T["hinges"].append(d["wh"] * np.dot(d["hc"], t2[d["H"][:, 0]] & t2[d["H"][:, 1]]) / a)
     T["octahedra"].append(float(m.O.oct_term(z, a - z, "OV-any")) / a)
-x = np.array(As) ** (-1 / 3); tot = 0.0
+mp = m.mp
+def _line(xs, ys):
+    """intercept and slope of the least-squares line, in mpmath (exact closed form)."""
+    n = len(xs); mx = mp.fsum(xs) / n; my = mp.fsum(ys) / n
+    b = mp.fsum((x - mx) * (y - my) for x, y in zip(xs, ys)) / mp.fsum((x - mx) ** 2 for x in xs)
+    return my - b * mx, b
+
+x = [1 / mp.cbrt(a) for a in As]; tot = mp.mpf(0)
 for k, v in T.items():
-    c = np.polyfit(x, v, 1); tot += c[1]; print(f"{k:11s} bulk {c[1]:.3f}  surface {-c[0]:.3f} MeV")
-print(f"total bulk {tot:.3f} MeV per nucleon")
+    c0, c1 = _line(x, [mp.mpf(repr(float(t))) for t in v]); tot += c0
+    print(f"{k:11s} bulk {mp.nstr(c0, 4)}  surface {mp.nstr(-c1, 4)} MeV")
+print(f"total bulk {mp.nstr(tot, 5)} MeV per nucleon")

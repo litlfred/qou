@@ -92,6 +92,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/contact_dependent_budget/contact-dependent-budget.witness.json", "§3.2c (contact-budget row, conditional)"),
     ("computations/probes/one_density_three_radii/one-density-three-radii.witness.json", "§3.2c (one-density row, conditional)"),
     ("computations/probes/octahedral_cells/one-density-octahedral-row.witness.json", "§3.2c (one-density + octahedral row, conditional)"),
+    ("computations/probes/strong_light_pauli/strong-light-pauli.witness.json", "§3.2c (one-density + octahedral + TF + Pauli-ladder row, conditional)"),
     ("computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json", "§3.2c (ladder plus edge share row, conditional)"),
     ("computations/probes/ladder_plus_one_cell_edge_share/ladder-plus-one-cell-edge-share.witness.json", "§3.2c (one-cell edge share row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
@@ -1388,6 +1389,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(ot['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(ot['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(ot['weighted_abs_pct']), 2)}%` weighted; "
         f"signed `{_fmt_fixed(_m(ot_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(ot_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(ot['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf')} |"
+    )
+    sl_w = loaded["computations/probes/strong_light_pauli/strong-light-pauli.witness.json"]
+    sl = sl_w["variants"]["P+L"]
+    sl_b = sl["signed_mean_pct_by_band"]
+    binding_3d_band_rows.append(
+        f"| One density plus octahedral cells, TF edges, plus the Pauli ladder: the row above (scored on today's mass table, `{_fmt_fixed(_m(sl_w['variants']['P']['mean_abs_pct']), 2)}%`) minus the derived Pauli-ladder occupation energy at the FCC core density folded with the Yukawa range (no parameter; owner card 2026-12-07 \"Do all of these, row first\"; removes the light over-binding, and the heavy shortfall it uncovers is the open bulk strong term) | `{int(sl_w['n'])}` | — | — | "
+        f"`{_fmt_fixed(_m(sl['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(sl['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(sl['weighted_abs_pct']), 2)}%` weighted; "
+        f"signed `{_fmt_fixed(_m(sl_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(sl_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
+        f"`{_fmt_ppq(_m(sl['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf_ladder')} |"
     )
 
     le_w = loaded["computations/probes/ladder_plus_edge_share/ladder-plus-edge-share.witness.json"]
