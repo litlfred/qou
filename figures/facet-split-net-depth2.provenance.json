@@ -32,7 +32,7 @@
     "files": {
       "simulators/facet_split_net.html": "a14f619d8b5c60fcbc0ec65becf07c471c15d4c1c2afc414996460464269d28d",
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
-      "simulators/lib/qou-sim.js": "b1df4204016da967fca4079c76e0c11d78b1b70687a0cfe9a09affeff14b7de0"
+      "simulators/lib/qou-sim.js": "a2f4da286832fd356b65a1d160f5d182da4d50ba2591bc1dc99931600d1b0410"
     },
     "engine": null
   },
@@ -63,7 +63,7 @@
     "sha256": "dd3b3195c07e9a2f06db25080303cf01f1252a3662f1047377e0be1e62d9eef6"
   },
   "sceneUrl": "simulators/facet_split_net.html?centre=qbary&depth=2&q=1.1&view=net",
-  "generatedAt": "2026-12-07T19:02:42Z",
+  "generatedAt": "2026-12-07T19:07:29Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
   "generatedWith": "Generated with: Facet split net (sim:facet-split-net), view net-depth-2, centre = qbary, depth = 2, q = 1.1, view = net; simulators/facet_split_net.html at 8e777ce; no random seed; output sha256 dd3b3195c07e; 2026-12-07."
 }
