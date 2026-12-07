@@ -13,6 +13,9 @@
   "label": "prop:explicit-alpha-k-h4",
   "kind": "proposition",
   "title": "Explicit $\\alpha_3$ at $H_4(R, q)$ via Wedderburn-orthogonal class-function $r_3$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-explicit-alpha-k-h4"
+  ],
   "tags": [
     "alpha-k",
     "h4",

@@ -8,6 +8,7 @@ export default proposition({
     ref: "qou:QOU.Variational.coevaluation_contractionAction_massless",
     validation: "not_checked",
   },
+  proofs: ["prf:pairing-gauge-fluctuation-massless"],
   uses: [
     "def:frobenius-pairing",
     "def:rigid-monoidal-category",

@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-knot-eigenbasis-complete",
     "papers/quantum-observable-universe/blocks/rem-hecke-algebra-from-braiding"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-content-scaling-correspondence"
+  ],
   "cites": [
     "references/jimbo1986",
     "references/ram1997"

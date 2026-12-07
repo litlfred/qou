@@ -15,7 +15,7 @@
   "title": "Legendre origin, boost-inertia hypothesis, and regime behaviour",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-mass-energy",
-    "papers/quantum-observable-universe/blocks/cor-mass-identity-C",
+    "papers/quantum-observable-universe/blocks/def-mass-identity-C",
     "papers/quantum-observable-universe/blocks/rem-mass-energy-electron-check",
     "papers/quantum-observable-universe/blocks/rem-mass-energy-pair-creation"
   ],

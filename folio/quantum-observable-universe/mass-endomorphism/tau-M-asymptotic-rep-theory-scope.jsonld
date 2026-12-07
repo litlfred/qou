@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-beta-c-k-recursion-from-habiro-q-difference"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-tau-M-asymptotic-rep-theory",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-tau-M-asymptotic-rep-theory",
   "tags": [
     "epistemic-status",
     "q-beta",
