@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 7.1,
+  "output_sha256": "9256884bdec6cd5fb0da3868f4e8c3e222dbf559f4f77c15b24ccbeccfda5eb8",
+  "output_head": "NEW  QOU/Nuclear/SecondOrderGPMTCabledAlphaAndCarbon12.lean  field-tactic: 0 -> 13\nNEW  QOU/Nuclear/SpinOrbitPremiseTanh.lean  field-class: 0 -> 1\nNEW  QOU/Nuclear/SpinOrbitPremiseTanh.lean  field-tactic: 0 -> 5\nNEW  QOU/Nuclear/SpinOrbitReadingsReduction.lean  field-class: 0 -> 3\nNEW  QOU/Nuclear/SpinOrbitReadingsReduction.lean  field-tactic: 0 -> 5\nNEW  QOU/Nuclear/UqSU4CasimirContentIdentity.lean  field-class: 0 -> 2\nNEW  QOU/Observations/QCltMarkovJonesRootPath.lean  field-tactic: 0 -> 7\nGREW QOU/StandardModel/ElectroweakSweedlerScaleAndRGThresholds.lean  field-class: 15 -> 16\nGREW QOU/StandardModel/ElectroweakVevGaps.lean  field-class: 3 -> 4\nNEW  QOU/StandardModel/NeutronInnerCharges.lean  field-class: 0 -> 1\nNEW  QOU/StandardModel/NeutronInnerCharges.lean  field-tactic: 0 -> 7\nSTALE BraidKnotOctonion/QuantumGLIsotypic.lean  field-tactic: 2 -> 1  (run --shrink)\nSTALE QOU/Nuclear/ProductionBindingHypotheses.lean  field-class: 2 -> 0  (run --shrink)\nalgebraic side: 1616 files (baseline 1264, field-bound exceptions 294); totals {'field-class': 3490, 'field-tactic': 3748}; grew 98, stale 2",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "overclaim",
+  "title": "Declarations that claim more, or less, than they can",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-overclaim-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 20.2,
+  "output_sha256": "8597d8d2f8d8538dd83787994eb2fac53e0405101fba309e9663c7d8fbb9533f",
+  "output_head": "scanned under folio/  --  10 candidates\n     9  empty-carrier\n     1  contentless-carrier\nCandidates, not verdicts. For the overclaim families the deciding\ncheck is semantic: build the smallest inhabitant of the quantified\ndomain and evaluate the claim on it.",
+  "counts": {
+    "warn": 1
+  }
+}

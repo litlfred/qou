@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "decoy-hypothesis",
+  "title": "Decoy hypotheses in carriers",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-decoy-hypothesis-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 9.8,
+  "output_sha256": "01f7bdc58a9674054d4e4cdbcc10ae47584dc827ca8a4f3ade2c9973a2c3c523",
+  "output_head": "DECOY-HYPOTHESIS candidates: 10  across 10 files\n  DecoyContext.premise  (1 impl field(s))   SelfAssumingContexts.lean:181\n      proof=premise_holds  impls=impl\n  QOUFluidUniverse.observability  (1 impl field(s))   qou_ns_in_qou.lean:88\n      proof=observability_holds  impls=observability_forces_chi\n  QuantumPeterWeylContext.peter_weyl_holds  (1 impl field(s))   quantum_peter_weyl.lean:17\n      proof=peter_weyl_active  impls=impl_quantum_peter_weyl\n  VorticityLowerBoundContext.vorticity_bounded_below  (1 impl field(s))   vorticity_lower_bound.lean:22\n      proof=bound_active  impls=impl_lower_bound\n  KnotParticleGenerationContext.particle_spectrum_generated  (1 impl field(s))   KnotParticleGeneration.lean:17\n      proof=generation_active  impls=impl_knot_particle_generation\n  AntiparticleCrossingReversalContext.crossing_reversal_holds  (2 impl field(s))   antiparticle_crossing_reversal.lean:17\n      proof=reversal_active  impls=impl_crossing_reversal_defines, impl_topological_mass_invariance\n  BraneBoundaryContext.brane_boundary_regular  (1 impl field(s))   brane_boundary_structure.lean:33",
+  "counts": {
+    "warn": 1
+  }
+}

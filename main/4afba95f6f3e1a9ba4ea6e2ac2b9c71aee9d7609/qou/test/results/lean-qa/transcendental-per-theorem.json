@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 74.2,
+  "output_sha256": "d6ab13369172c191cdd7b2fc404b531561cdeef3ddcfc4a71469899b94f6f54f",
+  "output_head": "DRAINED QOU/Transcendental/BraidKnotOctonion/CechSplit.lean  3 -> 1  (lower the baseline)\nDRAINED QOU/Transcendental/MassTheory/NahmRegulator.lean  5 -> 4  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechChernClassH2.lean  15 -> 13  (lower the baseline)\nDRAINED QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean  29 -> 11  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoEnvelopeInstance.lean  71 -> 61  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoPairSaddle.lean  23 -> 12  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoRootLabelling.lean  56 -> 37  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/FiveTwoTransport.lean  23 -> 10  (lower the baseline)\nDRAINED QOU/Transcendental/Nuclear/SingleCrossingAlwaysBinds.lean  6 -> 0  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/ComplexDilogarithmDeriv.lean  7 -> 6  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/ComplexRogersDilog.lean  30 -> 23  (lower the baseline)\nDRAINED QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean  106 -> 63  (lower the baseline)\nDRAINED QOU/Transcendental/StandardModel/AlphaEmFormBFormCExclusive.lean  3 -> 0  (lower the baseline)\nper-theorem debt: 7596 (baseline 6960), grew 110, drained 13, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}
