@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-qbeta-per-block-chi-closed-forms"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-qbeta-delta-tau-surrogate-taylor-coefficients"
+  ],
   "cites": [
     "references/hoefsmit1974"
   ],

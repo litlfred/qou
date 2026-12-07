@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-markov-trace-axiomatic-closed-form"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-trace-recursive-reducer"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",
