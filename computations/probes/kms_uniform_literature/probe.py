@@ -12,7 +12,8 @@ from mpmath import mp, mpf, tanh, log, atanh, sqrt as msqrt
 from qou_substrate.precision import COMPUTE_DPS, set_compute_dps
 
 set_compute_dps(max(80, COMPUTE_DPS + 10))  # swarm rule: >= 80 dps, 10 above the repo default
-Q0 = mpf("1.10997858275138080759166909561")  # convention-D q0 as used in the 2026-12-06 audits
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+Q0 = Q_MP  # proton pin q0 (the convention-D audits of 2026-12-06 used its 30-digit prefix)
 F_REQ = mpf("0.824946708")  # needed multiplier on the scored Q (comparison target only)
 
 q = sp.symbols("q", positive=True)

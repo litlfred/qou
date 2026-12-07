@@ -19,6 +19,7 @@ Run:  QOU_H3A_MPF=1 python3 computations/probes/klambda_pressure_depth_probe.py
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import os
 import sys
 import time
@@ -129,7 +130,7 @@ def main() -> int:
         for k, v in tow.items():
             print(f"  {k:>10}: {v.real.str(12):>40}  |.| = {abs(v).str(8)}")
     dst = HERE / "klambda-pressure-depth.witness.json"
-    dst.write_text(json.dumps(out, indent=1) + "\n")
+    _awj(dst, q0_stamped(out, "proton"), indent=1)
     print(f"\nwrote {dst}")
     return 0
 
