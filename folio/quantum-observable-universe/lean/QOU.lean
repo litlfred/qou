@@ -2496,6 +2496,8 @@ import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.Transcendental.QuantumGroup.ArgLikeArg
+import QOU.QuantumGroup.QuantumPlaneFrobenius
+import QOU.QuantumGroup.GreitherPareigisDegreeThree
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.CharacterCompletenessTable
 import QOU.StandardModel.Sl5BrokenRoots

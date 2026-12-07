@@ -179,3 +179,55 @@ Targets and what would count:
 
 Would refute the owner's "should be equivalent" at generic `q`: P1 holding (no linear `A₅` on the
 quantum plane for `q² ≠ 1`).
+
+## 8. Round 2 results
+
+All Lean, `lean`-direct, no `sorry`, standard axioms.
+
+* **P1 (holds, so the owner's equivalence fails at generic `q` for a reason visible on the quantum
+  plane).** `QuantumPlaneFrobenius.subst_defect`: for `U = au + bv`, `V = cu + dv`,
+  `UV − qVU = (1 − q)ac·u² + (1 − q²)bc·vu + (1 − q)bd·v²`. With `u², vu, v²` independent (PBW,
+  cited), `subst_forces`: `ac ≠ 0` or `bd ≠ 0` forces `q = 1`, and `bc ≠ 0` forces `q² = 1`.
+  `half_turn_inverts`: `(u, v) ↦ (−v, u)` maps `O_q` to `O_{q⁻¹}`. So every icosahedral rotation
+  that is not monomial in `(u, v)` (all of order 3, and those of order 5 or 2 off the pole axis)
+  acts on the quantum plane only at `q = 1`. **Correction to the preregistration:** at `q = −1`
+  only monomial maps act linearly, so Podleś's icosahedral subgroups of `SU_{−1}(2)` are not
+  linear symmetries of the quantum plane. Derived.
+* **P2 (holds).** `pow_comm`: `uⁿvᵐ = q^{nm}vᵐuⁿ`; in the quantum plane `QPlane R q`, `q^N = 1`
+  makes `u^N, v^N` central (`uN_central`, `vN_central`), and `frobenius` maps `R[s, t]` into the
+  centre. At `q = e^{iπ/5}`, `N = 10`. This gives a definite candidate for the quantum function
+  ring on Bring: base-change Bring's coordinate ring along `frobenius`. On it the classical `A₅`
+  acts on the central (Frobenius-twisted) coordinates and not on the noncommutative part (P1).
+  That is the module-category picture of Kirillov–Ostrik made concrete. The base change itself is
+  a **Reading**; no theorem about it is claimed.
+* **P3 (holds).** `GreitherPareigis.regular_iff_even`: the only regular subgroup of
+  `Perm (Fin 3)` is `A₃`; `alternating_regular`, `alternating_normal`. With Greither–Pareigis
+  (cited), the function-field extension of Bring's degree-3 map has **exactly one** Hopf–Galois
+  structure, for the Hopf algebra `(E[A₃])^{S₃}`, a twisted form of `K[ℤ/3]`, non-classical. So
+  the degree-3 map is not Galois but is Hopf–Galois, and that is the "Galois action" it carries.
+* **P4 (holds).** `sqrt_five_strongly_graded`: `R·1 ⊕ R·s` with `s² = 5`, `5` a unit, is strongly
+  `ℤ/2`-graded (translation element `1 = (5⁻¹s)s`). The `√5 ↦ −√5` swap and the Podleś `U(1)` are
+  both instances of `strongly_graded_of_one_le`, hence both Hopf–Galois by Ulbrich.
+* **P5 (partly).** `CayleyArgWrap.wrap_upper`, `wrap_lower`, `wrap_mixed`: each wrap is an explicit
+  sign decision on `Im` of the product, the first coordinate of the arctan law.
+  `abs_lt_iff_eq_zero`: `|2P k| < 2P ↔ k = 0`. So `FiveTwoPairSaddle.dVdy_eq_zero_of_argSum_bound`
+  is fed by `argSum_eq_wraps arg_argLike … ▸ (abs_lt_iff_eq_zero arg_argLike _).2 hW`, where
+  `hW` says the three wraps cancel. Not done: replacing the four analytic regime bounds of
+  `FiveTwoPairSaddle` by wrap computations. Each new statement there mentions `arg`, so the
+  per-theorem ratchet would count it; the trade only pays if the old regime lemmas are retired,
+  and that needs the owner's consent.
+
+**Answer to "should be equivalent".** Three Galois-type structures, one theorem:
+
+| Structure | Hopf algebra | Holds at |
+|---|---|---|
+| `O_q(SU(2))` over the Podleś sphere | `O(U(1)) = k[ℤ]` | every `q` (strong grading, Lean) |
+| `√5 ↦ −√5` | `k[ℤ/2]` | everywhere `5` is a unit (Lean) |
+| Bring's degree-3 map | `(E[A₃])^{S₃}`, non-classical | function field (Lean group theory + Greither–Pareigis) |
+| icosahedral `A₅` on `ℙ¹` | `O(A₅)` | `q = 1` only as a linear action (P1, Lean) |
+
+The first three need no icosahedral symmetry (the first holds at every `q`; the second and third are statements over a commutative base). The fourth, which would link `SU_q(2)` to Bring through
+the 12 branch points, is a linear symmetry only at `q = 1`. At roots of unity it survives on the
+Frobenius centre (P2). So the equivalence the owner expects holds at `q = 1`, holds on the centre at
+`q = e^{iπ/5}`, and fails on the full noncommutative ring at every `q ≠ 1`. That last statement is
+Derived (P1).
