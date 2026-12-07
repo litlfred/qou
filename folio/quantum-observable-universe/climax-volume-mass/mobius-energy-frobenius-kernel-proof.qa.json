@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 7,
           "depth": 3,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -932,6 +932,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] The proof restates the displayed limit; nothing computes tr(Δ(γ(s)) ⊗ Δ(γ(t))) or shows a Killing-form pairing produces an inverse distance squared. Circular."
+      },
+      {
+        "field_hash": {
+          "md": "eb7320f41ac2",
+          "ts": "50fbd5420a7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:14:09.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "evidence": "The lemma was restated so both reductions are hypotheses. The proof now composes them explicitly: hypothesis 1 gives the epsilon-delta convergence of K_FH to K_Kill at a fixed off-diagonal pair, K_Kill is q-independent so hypothesis 2 can be substituted into the limit, giving 1/|gamma(s)-gamma(t)|^2. No step claims to compute the trace; matches Lean mobius_frobenius_kernel (rw then exact), sorry-free."
       }
     ],
     "da-lean-narrative-divergence": [

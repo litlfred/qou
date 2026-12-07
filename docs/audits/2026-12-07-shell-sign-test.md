@@ -52,6 +52,27 @@ driven by mid-shell nuclei, where the spherical term misses deformation (D18). S
 fix the term, and chasing one is not recommended; the next lever is the shape away from closures (the deformed well of D18,
 which needs a derived stiffness). Exploratory, so it decides nothing by itself.
 
+## Addendum T (preregistered): the Dirac tensor mapping of C (owner "Do all")
+Lean `QOU/Nuclear/ReebTensorSpinOrbitReading.lean` (sorry-free, `scripts/lean-verify.sh`): if the spatial–Reeb cross
+term of weight q − 1 is a Moshinsky tensor coupling at the well's own frequency (class `ReebTensorCouplingReading`,
+f = (q − 1) ω) and the tensor reduces as the Thomas-half audit found (class `TensorSpinOrbitReduction`, c = −f σ·L), then
+`lsCoefficient_eq`: C = −2 (q − 1); `not_radialSpinOrbit`: that is never the corpus −(q − 1) for q ≠ 1;
+`corpus_C_iff_half_frequency`: the corpus value holds exactly when the tensor runs at half the well frequency. So the natural
+mapping does not derive C; it doubles it.
+
+Scored (witness `shell-sign-test-tensor.witness.json`, extended basis): RMS on M zero 12.61, KR(C) 11.91, **KR(2C) 12.83**.
+T1 held (2C is worse than C); T2 failed (2C is also worse than no shell term). Together with the half (13.27), the sign
+test brackets the coefficient: both C/2 and 2C lose to zero and only C = −(q0 − 1) wins. That is a selection by the data,
+not a derivation; it says the missing factor 1/2 in the tensor frequency is real if the tensor reading is right.
+
+## Addendum D (preregistered, not run to completion)
+The zero-stiffness deformed-well arm (`deformation_arm.py`) needs about 7 hours on this machine (one well per A over 13
+β values; the first heavy A took 25 minutes), so I stopped it. The D18 witness
+(`shell_coulomb_attribution/shell-coulomb-attribution-deformed-well.witness.json`, M3, F1 baseline) already scores the same
+arm: heavy RMS 9.73 → 10.08 and joint s* 0.99 → 1.57, i.e. deformation at zero stiffness moves the scale away from 1. So
+D1 and D3 would most likely fail; that is a reading of an existing witness, not this preregistered run. The derived
+object still missing is the deformation stiffness, not a scale factor.
+
 ## Caveats
 - Baseline is the 2026-12-05 table (`binding_error_budget/rows_cache.json`, corpus Coulomb). PR #12890 (site-sum Coulomb)
   changes the Coulomb column; the detrend absorbs a smooth change, but an orbit-filling Coulomb shape near Z magic is not

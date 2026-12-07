@@ -2,7 +2,8 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:neutron-qvalue-symbolic",
-  lean: { ref: "qou:QOU.Confinement.neutron_qvalue_symbolic", validation: "not_checked" },
+  proofs: ["prf:neutron-qvalue-symbolic"],
+  lean: { ref: "qou:QOU.ParticleInteractions.neutron_qvalue_symbolic", validation: "not_checked" },
   title: "Symbolic $Q$-value of free neutron decay",
   uses: [
     "def:sector-labelled-mass",

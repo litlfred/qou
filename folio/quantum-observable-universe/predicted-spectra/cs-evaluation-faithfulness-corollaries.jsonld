@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Corollaries of Chern--Simons faithfulness and relation to Mostow rigidity",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-cs-evaluation-faithfulness",
+    "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness",
     "papers/quantum-observable-universe/blocks/prop-yekutieli-lifting"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-cs-evaluation-faithfulness",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-cs-evaluation-faithfulness",
   "tags": [
     "chern-simons",
     "faithfulness",
