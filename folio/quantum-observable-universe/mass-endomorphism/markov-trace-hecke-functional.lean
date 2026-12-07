@@ -2242,3 +2242,79 @@ theorem towerTr_reflect (n : ℕ) (l : List ℕ) (hl : ∀ a ∈ l, a < n) :
 end StrandReflection
 
 end QOU.BraidKnot.HeckeFunctional
+
+/-! ## The proposition as one statement
+
+`prop:markov-trace-hecke-functional` lists five rules for the tower trace and one
+statement about `H_n(q)`.  `markov_trace_hecke_functional` collects the five rules,
+together with the agreement with the word trace `trWord` of
+`prop:markov-trace-recursive-reducer` on every positive word;
+`markov_trace_hecke_functional_finite` collects the statement about `H_n(q)`. -/
+
+namespace QOU.BraidKnot.HeckeFunctional
+
+open QOU.BraidKnot QOU.MathlibExt.HeckeTowerWitness
+
+section Bundle
+
+/-- **`prop:markov-trace-hecke-functional`, rules (1)–(5).** Over any commutative ring `R`
+with `z h : R`, the `R`-linear map `towerTr z h` on the presented Hecke tower agrees with the
+word trace `trWord` on every positive word, and satisfies
+
+1. `tr 1 = 1`, `tr (x y) = tr (y x)`;
+2. `tr (x σ_m) = z tr x` for `x ∈ H_m`;
+3. `tr (x y↑ᵐ) = tr x tr y` for `x ∈ H_m`; `tr (y↑ᵐ) = tr y`; `tr (x y↑ᵐ⁺¹) = tr x tr y`;
+4. `tr (x σ_m y↑ᵐ⁺¹) = z tr x tr y` for `x ∈ H_m` (connected sum);
+5. `tr (x (a + b σ_m) y↑ᵐ⁺¹) = (a + b z) tr x tr y` for `x ∈ H_m`. -/
+theorem markov_trace_hecke_functional {R : Type*} [CommRing R] (z h : R) :
+    (∀ l : List ℕ, towerTr z h (twWord h l) = trWord z h (l.sum + 1) (zw l)) ∧
+    towerTr z h (1 : HeckeTower R h) = 1 ∧
+    (∀ X Y : HeckeTower R h, towerTr z h (X * Y) = towerTr z h (Y * X)) ∧
+    (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m →
+      towerTr z h (X * twGen h m) = z * towerTr z h X) ∧
+    (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+      towerTr z h (X * shift h m Y) = towerTr z h X * towerTr z h Y) ∧
+    (∀ (m : ℕ) (Y : HeckeTower R h), towerTr z h (shift h m Y) = towerTr z h Y) ∧
+    (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+      towerTr z h (X * shift h (m + 1) Y) = towerTr z h X * towerTr z h Y) ∧
+    (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ Y : HeckeTower R h,
+      towerTr z h (X * twGen h m * shift h (m + 1) Y) = z * towerTr z h X * towerTr z h Y) ∧
+    (∀ (m : ℕ) (X : HeckeTower R h), X ∈ twH h m → ∀ (Y : HeckeTower R h) (a b : R),
+      towerTr z h (X * (a • 1 + b • twGen h m) * shift h (m + 1) Y)
+        = (a + b * z) * towerTr z h X * towerTr z h Y) :=
+  ⟨fun l => towerTr_twWord z h l, towerTr_one z h, towerTr_mul_comm z h,
+    fun m _ hX => towerTr_markov z h m hX,
+    fun m _ hX Y => towerTr_disjoint z h m hX Y,
+    fun m Y => towerTr_shift z h m Y,
+    fun m _ hX Y => towerTr_split z h m hX Y,
+    fun m _ hX Y => towerTr_connectedSum z h m hX Y,
+    fun m _ hX Y a b => towerTr_interface z h m hX Y a b⟩
+
+/-- **`prop:markov-trace-hecke-functional`, the statement on `H_n(q)`.** Let `q, s, h, z` lie
+in a field `K` with `s² = q`, `s h = q - 1` and `q ≠ 0`.  The rescaling `σ_i ↦ s σ_i` is an
+algebra map `H_n(q) → H_∞` (`toTower`), and the composite trace `heckeMarkovTrace` is linear,
+normalised, cyclic, takes the value `s z` on every generator, and, for every splitting `E` of
+`H_n(q)` into matrix blocks, equals `x ↦ τ(x κ)` for an element `κ` that commutes with
+everything, `τ` the canonical symmetrizing trace. -/
+theorem markov_trace_hecke_functional_finite {K : Type*} [Field K] {q : K} {n : ℕ}
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {J : ι → Type*} [∀ i, Fintype (J i)] [∀ i, DecidableEq (J i)]
+    (hq : q ≠ 0) (E : QOU.Hecke.IwahoriHecke K q n ≃ₐ[K] ∀ i, Matrix (J i) (J i) K)
+    (a : ∀ i, J i) (s h z : K) (hs : s * s = q) (hh : s * h = q - 1) :
+    (∀ i : Fin n, toTower s h hs hh (QOU.Hecke.IwahoriHecke.σ K q n i) = s • twGen h (i : ℕ)) ∧
+    heckeMarkovTrace s h z hs hh (1 : QOU.Hecke.IwahoriHecke K q n) = 1 ∧
+    (∀ x y : QOU.Hecke.IwahoriHecke K q n,
+      heckeMarkovTrace s h z hs hh (x * y) = heckeMarkovTrace s h z hs hh (y * x)) ∧
+    (∀ i : Fin n, heckeMarkovTrace s h z hs hh (QOU.Hecke.IwahoriHecke.σ K q n i) = s * z) ∧
+    ∃ κ : QOU.Hecke.IwahoriHecke K q n, (∀ y, κ * y = y * κ) ∧
+      ∀ x, heckeMarkovTrace s h z hs hh x = QOU.Hecke.TwBasis.tau K q n (x * κ) :=
+  ⟨toTower_σ s h hs hh, heckeMarkovTrace_one s h z hs hh, heckeMarkovTrace_mul_comm s h z hs hh,
+    heckeMarkovTrace_σ s h z hs hh,
+    ⟨QOU.Hecke.KnotFactor.knotFactor E (heckeMarkovTrace s h z hs hh)
+        (QOU.Hecke.TwBasis.tau K q n) a,
+      fun y => QOU.Hecke.KnotFactor.knotFactor_comm E _ _ a y,
+      fun x => markov_trace_eq_tau_mul_knotFactor hq E a s h z hs hh x⟩⟩
+
+end Bundle
+
+end QOU.BraidKnot.HeckeFunctional
