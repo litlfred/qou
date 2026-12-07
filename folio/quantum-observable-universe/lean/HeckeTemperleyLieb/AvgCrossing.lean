@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.Quotient
+import HeckeTemperleyLieb.IwahoriHeckeAlgebra
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 
@@ -122,5 +123,38 @@ theorem T_avg_centered_squared_eq_zero (s : S) :
     (2 * Quotient.T R q S s -
       (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2 = 0 := by
   rw [T_avg_squares_to_scalar R q S s, sub_self]
+
+/-! ## The same identity in the braid-complete Iwahori–Hecke algebra
+
+`IwahoriHeckeQuot` imposes only the quadratic relation. The identity uses nothing else, so it
+holds verbatim in `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M`, the presentation with the
+braid relations of an arbitrary Coxeter matrix `M` (and the `T_w` basis,
+`QOU.IwahoriHecke.TwRegular.basisTw`). These are the forms to cite. -/
+
+section BraidComplete
+
+open QOU.MathlibExt.IwahoriHecke
+
+variable {B : Type u} (M : B → B → ℕ)
+
+/-- `(2 · T_i − (q − 1))² = (q + 1)²` in `HeckeAlgebra R q M`. -/
+theorem T_avg_squares_to_scalar' (i : B) :
+    (2 * T R q M i - (algebraMap R _ q - 1))^2 = (algebraMap R _ q + 1)^2 := by
+  have h := T_quadratic (R := R) (q := q) (M := M) i
+  have hc : T R q M i * algebraMap R (HeckeAlgebra R q M) q
+      = algebraMap R (HeckeAlgebra R q M) q * T R q M i :=
+    (Algebra.commute_algebraMap_left q (T R q M i)).symm.eq
+  have key : (2 * T R q M i - (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2
+      = 4 * ((T R q M i - algebraMap R _ q) * (T R q M i + 1)) := by
+    simp only [pow_two, sub_mul, mul_sub, add_mul, mul_add, mul_one, one_mul, mul_assoc, hc]
+    noncomm_ring
+  rw [← sub_eq_zero, key, h, mul_zero]
+
+/-- `(2 · T_i − (q − 1))² − (q + 1)² = 0` in `HeckeAlgebra R q M`. -/
+theorem T_avg_centered_squared_eq_zero' (i : B) :
+    (2 * T R q M i - (algebraMap R _ q - 1))^2 - (algebraMap R _ q + 1)^2 = 0 := by
+  rw [T_avg_squares_to_scalar' R q M i, sub_self]
+
+end BraidComplete
 
 end QOU.IwahoriHecke.AvgCrossing
