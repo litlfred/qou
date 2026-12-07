@@ -253,6 +253,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "S↔L: the .ts ref `beta2_approx` (lean:38-42) is only the numeric bound |β₂(1.10998) + 6.087| < 0.01. β₂ is *defined* as −2·[3]_q (lean:35 `noncomputable def beta2 (q : ℝ) : ℝ := -2 * qInt q 3`), so the claimed value is taken as a definition. Nothing ties it to the Φ₂ coefficient of the Wedderburn mass formula (md:1). The ℝ is gratuitous for the algebraic identity. (The number checks: [3]_{q₀} = 3.0437.) S↔P: the \"proof sketch\" is a heuristic. \"C(3,2) = 3 pairs … q-deforms to [3]_q\" (prf:5-6) is not a derivation, and the −2 comes from a \"doubling convention\" (prf:15-18). Step 1 is self-defeating: \"the determinant of the crossing matrix is −1 for all crossing types, making Φ₂ accumulate sign information\" (prf:11-13), but Φ₂ = Σ ln|det M_i|, and |−1| = 1 gives ln 1 = 0, so the absolute value destroys any sign. prf:21-23 has an empirical comparison (\"≈ 22.8 MeV, consistent with the strong-force binding energy scale\").",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "83c56e2deba9",
+          "ts": "e3283a7d9265"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:18:19.000Z",
+        "reviewed_sha": "c7f1fec7cd1c3850bb55c11d47af68671a787f5c",
+        "evidence": "Rewritten as an explicit motivation: says up front it does not derive the Φ2 coefficient from thm:wedderburn-mass-formula, isolates the unjustified step (3 pairs → [3]_q), and drops the self-defeating sign argument (|det M_i| = 1 makes ln|det M_i| = 0, so it could not carry sign information). The gap stands: no computation of the Φ2 coefficient exists, and Lean beta2_approx defines β2 := −2[3]_q and only checks a numeric bound at q = 1.10998. Needs new mathematics (compute the coefficient) or a statement change (conjecture / named choice)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1156,7 +1173,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

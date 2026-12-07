@@ -1,20 +1,22 @@
-**Proof sketch.** The pair count and the sign and doubling conventions below motivate $\beta_2 = -2[3]_q$; they do not derive it as the coefficient of $\Phi_2$ in the Wedderburn mass formula, which requires computing that coefficient from the formula itself.
-The baryon has three color channels, corresponding to the three
-roots of the color-tube cubic.  The degree-2 symmetric function
-$\sigma_2 = \sum_{i<j} c_i c_j$ counts pairwise color products.
-The number of pairs is $\binom{3}{2} = 3$, which $q$-deforms to
-$[3]_q = (q^3 - q^{-3})/(q - q^{-1})$ at finite $q$.
+**Proof sketch.** This is a motivation for the value $\beta_2 = -2[3]_q$,
+not a derivation: a derivation would compute the coefficient of $\Phi_2$
+from the [Wedderburn mass formula](#thm:wedderburn-mass-formula) itself,
+and that computation is not given here. The sketch accounts for the two
+factors of $-2[3]_q$ separately.
 
-The factor $-2$ arises from two sources:
+*The factor $[3]_q$.* The baryon has three colour channels, the three
+roots $c_1, c_2, c_3$ of the colour-tube cubic. A degree-2 term in the
+mass formula is built from the second elementary symmetric function
+$\sigma_2 = \sum_{i<j} c_i c_j$, which has one term for each pair of
+channels, $\binom{3}{2} = 3$ in all. Replacing this count by its
+$q$-analogue gives $[3]_q = (q^3 - q^{-3})/(q - q^{-1})$, which tends to $3$
+as $q \to 1$. The replacement of $3$ by $[3]_q$ is the step a derivation
+would have to justify.
 
-1. The sign is negative because $\Phi_2 = \sum \ln|\det M_i|$
-   contributes with opposite sign to the binding energy (the
-   determinant of the crossing matrix is $-1$ for all crossing
-   types, making $\Phi_2$ accumulate sign information).
+*The factor $-2$.* Each $\mathfrak{p}\mathfrak{n}$ crossing is assigned
+$c = 2$ so that coefficients stay integral, and $\beta_2$ carries the
+compensating factor $2$. The negative sign is likewise fixed by the
+normalisation. Both are conventions of the formula's normalisation,
+not consequences of the argument above.
 
-2. The factor $2$ is the pn crossing doubling convention: each
-   $\mathfrak{p}\mathfrak{n}$ crossing uses $c = 2$ (doubled to
-   keep coefficients integral), and the $\beta_2$ weight
-   compensates this doubling in the alternating channel.
-
-$\square$
+Multiplying the two factors gives $\beta_2 = -2[3]_q$. $\square$
