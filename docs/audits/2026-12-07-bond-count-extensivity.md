@@ -69,7 +69,10 @@ all-pairs control has `A·α = A`, which grows, as the no-go says.
 - **Open: which word (gap G5).** That the nucleus energy is a bond sum, and how many bonds it has, is a reading.
   Filtered locality gives a finite radius, which supplies `boundedCoordination_of_range`, but the radius is set
   by colour truncation. The mass-tower thread notes it is slow at large `q`, ratio `1/(1+q⁻²)` per colour. The
-  cut law for colour `k ≥ 2` (through `P_k`) is preregistered, not proved (PR #12643).
+  cut law for colour `k` through a cable idempotent `P` is proved in PR #12649 (`CableCut.lean`: `cable_cut`,
+  `cable_chain`; head 8909c068, not yet merged). It is unconditional for colour 2. For `k ≥ 3` the only
+  remaining input is that the q-symmetriser absorbs each cable generator. `LocalityRenewal` there makes the
+  tail past radius `N` exactly `ρᴺ` times the same law.
 - **Open: which functional.** `bond_average` is the per-state average over the multiplet, which is the canonical
   trace onto the centre. `IsospinTwistWrithe` uses the block log-determinant. Both give the same `|E|/binom(A,2)`
   count. Neither is shown to be the functional of the binding pipeline.
