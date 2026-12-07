@@ -38,6 +38,10 @@ left-invariant metric. Then:
 * `Ric V = (s²/2) V` and `∇*∇ V = (s²/2) V`;
 * Weitzenböck holds on `V`: `∇*∇ V + Ric V = curl² V`;
 * the deformation viscous operator `Δ_H − 2 Ric` annihilates `V`.
+* `div V = 0`, and on `u(t) = a(t) V` with constant pressure the three viscous
+  operators give the flows `a₀ V`, `a₀ e^{−νs²t} V`, `a₀ e^{−νs²t/2} V`, which
+  annihilate the Navier–Stokes residual (`ns_V`); bundled as
+  `reeb_beltrami_regular_flow`.
 
 **Scope of Part C.** Part C is the computation on the Lie algebra, i.e. on
 left-invariant fields. It does *not* formalize that left-invariant
@@ -507,6 +511,91 @@ Ebin–Marsden / Taylor convention `ν·2 div Def u`, the viscous term on `V`
 vanishes. -/
 theorem deformation_V (hs : s ≠ 0) : sub (curl s (curl s eV)) (smul 2 (ric s eV)) = ⟨0, 0, 0⟩ := by
   rw [curl_curl_V hs, ric_V hs]; ext <;> simp only [sub, smul, eV] <;> ring
+
+variable (s) in
+/-- Divergence of a left-invariant field, `div z = Σᵢ g(∇_{eᵢ} z, eᵢ)` in the orthonormal
+frame `(X, Y, V/s)`. -/
+noncomputable def divL (z : L3) : ℝ :=
+  g s (nab s eX z) eX + g s (nab s eY z) eY + g s (nab s (e3 s) z) (e3 s)
+
+/-- `div V = 0`. -/
+theorem div_V (hs : s ≠ 0) : divL s eV = 0 := by
+  simp only [divL, nab_eq hs, g, eX, eY, eV, e3]; field_simp; ring
+
+/-- The unit field `V/s` satisfies the same Beltrami equation: `curl (V/s) = −s (V/s)`. -/
+theorem curl_e3 (hs : s ≠ 0) : curl s (e3 s) = smul (-s) (e3 s) := by
+  ext <;> simp only [curl, g, br, eX, eY, e3, smul] <;> field_simp <;> ring
+
+variable (s) in
+/-- The three viscous operators on left-invariant fields: deformation
+`L_Def = −(Δ_H − 2 Ric)`, Hodge `L_H = −Δ_H`, Bochner `L_B = −∇*∇`, with
+`Δ_H = curl curl` on divergence-free fields. -/
+noncomputable def LDef (z : L3) : L3 := smul (-1) (sub (curl s (curl s z)) (smul 2 (ric s z)))
+variable (s) in
+noncomputable def LH (z : L3) : L3 := smul (-1) (curl s (curl s z))
+variable (s) in
+noncomputable def LB (z : L3) : L3 := smul (-1) (rough s z)
+
+/-- The viscous operators on multiples of `V`: `L_Def (cV) = 0`, `L_H (cV) = −s² cV`,
+`L_B (cV) = −(s²/2) cV`. -/
+theorem viscous_V (hs : s ≠ 0) (c : ℝ) :
+    LDef s (smul c eV) = ⟨0, 0, 0⟩ ∧ LH s (smul c eV) = smul (-(s ^ 2) * c) eV ∧
+      LB s (smul c eV) = smul (-(s ^ 2 / 2) * c) eV := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    ext <;> simp only [LDef, LH, LB, ric, curv, rough, curl, add, sub, smul, nab_eq hs, g, br,
+      eX, eY, eV, e3] <;> field_simp <;> ring
+
+variable (s) in
+/-- Navier–Stokes residual of `u(t) = a(t) V` with constant pressure, on left-invariant fields:
+`∂ₜu + ∇ᵤu − ν L u`, given `a = a(t)` and `a' = a'(t)`. (`grad p = 0` and `div u = a div V`.) -/
+noncomputable def nsResV (ν : ℝ) (L : L3 → L3) (a a' : ℝ) : L3 :=
+  sub (add (smul a' eV) (nab s (smul a eV) (smul a eV))) (smul ν (L (smul a eV)))
+
+/-- **Item 3 on left-invariant fields.** For every amplitude `a₀` and viscosity `ν`, with
+constant pressure: `u = a₀ V` solves the equation with `L_Def` (steady); `u(t) = a₀ e^{−νs²t} V`
+with `L_H`; `u(t) = a₀ e^{−νs²t/2} V` with `L_B`. Each is divergence-free and the
+advection `∇ᵤu` vanishes. -/
+theorem ns_V (hs : s ≠ 0) (a₀ ν t : ℝ) :
+    nsResV s ν (LDef s) a₀ 0 = ⟨0, 0, 0⟩ ∧
+    nsResV s ν (LH s) (a₀ * exp (-(ν * s ^ 2) * t))
+        (deriv (fun τ => a₀ * exp (-(ν * s ^ 2) * τ)) t) = ⟨0, 0, 0⟩ ∧
+    nsResV s ν (LB s) (a₀ * exp (-(ν * s ^ 2 / 2) * t))
+        (deriv (fun τ => a₀ * exp (-(ν * s ^ 2 / 2) * τ)) t) = ⟨0, 0, 0⟩ := by
+  have hd : ∀ k : ℝ, deriv (fun τ => a₀ * exp (k * τ)) t = k * (a₀ * exp (k * t)) := by
+    intro k
+    have h := ((hasDerivAt_id t).const_mul k).exp.const_mul a₀
+    simp only [id, mul_one] at h
+    rw [h.deriv]; ring
+  obtain ⟨h1, -, -⟩ := viscous_V hs a₀
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [nsResV, h1]
+    ext <;> simp only [sub, add, smul, nab_eq hs, eV] <;> ring
+  · rw [hd]; obtain ⟨-, h2, -⟩ := viscous_V hs (a₀ * exp (-(ν * s ^ 2) * t))
+    simp only [nsResV, h2]
+    ext <;> simp only [sub, add, smul, nab_eq hs, eV] <;> ring
+  · rw [hd]; obtain ⟨-, -, h3⟩ := viscous_V hs (a₀ * exp (-(ν * s ^ 2 / 2) * t))
+    simp only [nsResV, h3]
+    ext <;> simp only [sub, add, smul, nab_eq hs, eV] <;> ring
+
+/-- **`prop:reeb-beltrami-regular-flow` on the Lie algebra.** Items 1–2: `V` is Killing,
+`div V = 0`, `∇_V V = 0`, `curl V = −sV`, `curl (V/s) = −s (V/s)`, `curl curl V = s²V`,
+`Ric V = (s²/2)V`, `∇*∇V = (s²/2)V`. Item 3: the three fibre-rotation flows solve the
+Navier–Stokes equation with constant pressure (`ns_V`). The descent of left-invariant data
+to `Γ\PSL₂(ℝ)` and the identification of the manifold operators with these formulas are
+standard and not formalised here. -/
+theorem reeb_beltrami_regular_flow (hs : s ≠ 0) :
+    (∀ u v, g s (br eV u) v + g s u (br eV v) = 0) ∧ divL s eV = 0 ∧
+    nab s eV eV = ⟨0, 0, 0⟩ ∧ curl s eV = smul (-s) eV ∧
+    curl s (e3 s) = smul (-s) (e3 s) ∧ curl s (curl s eV) = smul (s ^ 2) eV ∧
+    ric s eV = smul (s ^ 2 / 2) eV ∧ rough s eV = smul (s ^ 2 / 2) eV ∧
+    (∀ a₀ ν t : ℝ,
+      nsResV s ν (LDef s) a₀ 0 = ⟨0, 0, 0⟩ ∧
+      nsResV s ν (LH s) (a₀ * exp (-(ν * s ^ 2) * t))
+          (deriv (fun τ => a₀ * exp (-(ν * s ^ 2) * τ)) t) = ⟨0, 0, 0⟩ ∧
+      nsResV s ν (LB s) (a₀ * exp (-(ν * s ^ 2 / 2) * t))
+          (deriv (fun τ => a₀ * exp (-(ν * s ^ 2 / 2) * τ)) t) = ⟨0, 0, 0⟩) :=
+  ⟨V_killing, div_V hs, nab_VV hs, curl_V hs, curl_e3 hs, curl_curl_V hs, ric_V hs, rough_V hs,
+    fun a₀ ν t => ns_V hs a₀ ν t⟩
 
 end L3
 
