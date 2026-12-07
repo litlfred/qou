@@ -1067,6 +1067,7 @@ import BraidKnotOctonion.QSchurMoves
 import BraidKnotOctonion.QSchurUpperBound
 import BraidKnotOctonion.QSchurDividedPower
 import BraidKnotOctonion.QSchurWeightIdempotent
+import BraidKnotOctonion.QSchurFreeBasis
 import HeckeTemperleyLieb.AxialDistanceBound
 import HeckeTemperleyLieb.MatRepEquiv
 import HeckeTemperleyLieb.SeminormalInequivalence
