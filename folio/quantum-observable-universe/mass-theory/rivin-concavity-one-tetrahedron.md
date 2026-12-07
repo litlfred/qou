@@ -8,9 +8,9 @@ $$
   t \;\longmapsto\; \Lambda(\alpha + tu) + \Lambda(\beta + tv) + \Lambda(\gamma + tw)
 $$
 
-*is strictly concave.*
+*is strictly concave on the open interval of $t$ on which all three angles $\alpha + tu$, $\beta + tv$, $\gamma + tw$ are positive, that is, on the part of the line that lies in the open angle simplex.*
 
-Strict concavity on a convex set is exactly strict concavity along every segment, so this is Rivin's theorem for a single tetrahedron.
+The restriction to positive angles is needed: $\Lambda$ has period $\pi$ and is not constant, so no sum of its values is concave on the whole line. Strict concavity on a convex set is exactly strict concavity along every segment, so this is Rivin's theorem for a single tetrahedron on the open angle simplex.
 
 ## The Hessian is computed, not assumed
 

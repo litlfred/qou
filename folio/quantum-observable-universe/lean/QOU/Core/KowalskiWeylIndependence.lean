@@ -146,9 +146,8 @@ theorem reflect_comp_pairPoly (a b q : R) (hab : a * b = q) :
     C_pow, C_neg, C_mul, C_add, show 2 - 1 = 1 from rfl, pow_one]
   ring
 
-theorem natDegree_prod_comp_le {ι : Type*} (s : Finset ι) (a b : ι → R) (q : R) :
+theorem natDegree_prod_comp_le {ι : Type*} [DecidableEq ι] (s : Finset ι) (a b : ι → R) (q : R) :
     ((∏ i ∈ s, pairPoly (a i) (b i)).comp (C q * X)).natDegree ≤ 2 * s.card := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hj ih =>
@@ -158,11 +157,10 @@ theorem natDegree_prod_comp_le {ι : Type*} (s : Finset ι) (a b : ι → R) (q 
       _ ≤ 2 + 2 * s.card := add_le_add (natDegree_pairPoly_comp_le _ _ _) ih
       _ = 2 * (s.card + 1) := by ring
 
-theorem reflect_comp_prod {ι : Type*} (s : Finset ι) (a b : ι → R) (q : R)
+theorem reflect_comp_prod {ι : Type*} [DecidableEq ι] (s : Finset ι) (a b : ι → R) (q : R)
     (h : ∀ i ∈ s, a i * b i = q) :
     reflect (2 * s.card) ((∏ i ∈ s, pairPoly (a i) (b i)).comp (C q * X))
       = C (q ^ s.card) * ∏ i ∈ s, pairPoly (a i) (b i) := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hj ih =>
@@ -318,15 +316,13 @@ theorem relation_of_isOfFinOrder_beta (q : Rˣ) (α : ι → Rˣ) (i : ι) :
   simp [zpow_neg, zpow_one]
   rfl
 
-omit [Fintype ι] [DecidableEq ι] in
+omit [Fintype ι] in
 theorem zpow_finset_sum {G : Type*} [CommGroup G] (a : G) (s : Finset ι) (f : ι → ℤ) :
     a ^ (∑ i ∈ s, f i) = ∏ i ∈ s, a ^ f i := by
-  classical
   induction s using Finset.induction_on with
   | empty => simp
   | insert j s hj ih => rw [Finset.sum_insert hj, Finset.prod_insert hj, zpow_add, ih]
 
-omit [DecidableEq ι] in
 /-- `∏ βⱼ^{nⱼ}` is the relation monomial with exponents `2n` on the roots and `-Σ nⱼ` on `q`. -/
 theorem prod_beta_zpow (q : Rˣ) (α : ι → Rˣ) (n : ι → ℤ) :
     ∏ j, beta q α j ^ n j = relMonomial q α (fun j => 2 * n j) (-∑ j, n j) := by

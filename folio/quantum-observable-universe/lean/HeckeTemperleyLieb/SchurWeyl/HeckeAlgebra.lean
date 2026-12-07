@@ -82,18 +82,18 @@ namespace Hecke
 
 variable (K : Type*) [CommRing K] (q qi : K) (n : ℕ)
 
-noncomputable instance : Ring (Hecke K q qi n) :=
+instance : Ring (Hecke K q qi n) :=
   inferInstanceAs (Ring (RingQuot (HeckeRel K q qi n)))
 
-noncomputable instance : Algebra K (Hecke K q qi n) :=
+instance : Algebra K (Hecke K q qi n) :=
   inferInstanceAs (Algebra K (RingQuot (HeckeRel K q qi n)))
 
 /-- The canonical algebra map from the free algebra onto `H_n(q)`. -/
-noncomputable def mk : FreeAlgebra K (Fin n) →ₐ[K] Hecke K q qi n :=
+def mk : FreeAlgebra K (Fin n) →ₐ[K] Hecke K q qi n :=
   RingQuot.mkAlgHom K (HeckeRel K q qi n)
 
 /-- The generator `σ_i ∈ H_n(q)`. -/
-noncomputable def σ (i : Fin n) : Hecke K q qi n := mk K q qi n (ι K i)
+def σ (i : Fin n) : Hecke K q qi n := mk K q qi n (ι K i)
 
 /-- **The quadratic relation holds in `H` (sorry-free):**
     `σ_i² = (q - qi)·σ_i + (q·qi)·1`. -/
@@ -170,7 +170,7 @@ theorem lift_respects (g : Fin n → A)
 /-- **Universal property (existence).**  Given a family `g : Fin n → A`
     of images satisfying the three Hecke relations, there is an algebra
     map `H_n(q) →ₐ[K] A` sending each generator `σ_i` to `g i`. -/
-noncomputable def lift (g : Fin n → A)
+def lift (g : Fin n → A)
     (hquad : ∀ i, g i * g i = (q - qi) • g i + (q * qi) • 1)
     (hbraid : ∀ (i : Fin n) (hi : (i : ℕ) + 1 < n),
       g i * g ⟨(i : ℕ) + 1, hi⟩ * g i
@@ -232,7 +232,7 @@ theorem σ_quadratic_qou (hqi : q * qi = 1) (i : Fin n) :
 
 /-- The explicit inverse of a generator: `σ_i⁻¹ = σ_i - (q - qi)·1`, read
     off `σ_i(σ_i - (q - qi)) = q·qi = 1`. -/
-noncomputable def σInv (i : Fin n) : Hecke K q qi n :=
+def σInv (i : Fin n) : Hecke K q qi n :=
   σ K q qi n i - (q - qi) • 1
 
 /-- `σ_i · σ_i⁻¹ = 1` when `q * qi = 1` (sorry-free). -/
@@ -254,7 +254,7 @@ theorem σInv_mul_σ (hqi : q * qi = 1) (i : Fin n) :
 /-- **The generators are units (sorry-free).**  When `q * qi = 1` each
     `σ_i` is a unit of `H_n(q)`, so the braid group maps into `H_n(q)ˣ`
     (the Hecke representation of braids). -/
-noncomputable def σUnit (hqi : q * qi = 1) (i : Fin n) : (Hecke K q qi n)ˣ where
+def σUnit (hqi : q * qi = 1) (i : Fin n) : (Hecke K q qi n)ˣ where
   val := σ K q qi n i
   inv := σInv K q qi n i
   val_inv := σ_mul_σInv K q qi n hqi i

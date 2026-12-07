@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-confinement-frobenius-reciprocity",
     "papers/quantum-observable-universe/blocks/conj-knot-factor-frobenius-pairing",
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
     "papers/quantum-observable-universe/blocks/rem-yekutieli-stokes",
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],

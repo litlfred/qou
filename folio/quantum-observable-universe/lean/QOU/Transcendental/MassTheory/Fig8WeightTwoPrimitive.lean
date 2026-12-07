@@ -1,7 +1,4 @@
-import QOU.Core.Fig8WeightTwoPrimitive
-import QOU.Transcendental.MassTheory.NahmRegulator
-import QOU.Transcendental.BraidKnotOctonion.Clausen
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
+import QOU.Transcendental.MassTheory.Fig8WeightTwoPrimitive.Fig8ClassNotIsOfFinAddOrder
 
 /-!
 # The 4₁ class is a weight-two primitive: requirement (R1) for Vol(4₁) transcendence
@@ -47,29 +44,16 @@ Nothing here proves Vol(4₁) transcendental or irrational.
 
 -- Ref: [brown2012] F. Brown, Mixed Tate motives over ℤ, Ann. of Math. 175 (2012).
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group.
+
+The earlier steps of this file are a chain of modules under `Fig8WeightTwoPrimitive/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 vol41_transcendental_of_R2
 -/
 
 namespace QOU.Archimedean.Fig8WeightTwoPrimitive
 
 open Complex QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.NahmRegulator
-
-/-- `ζ₆ = e^{iπ/3}`. -/
-noncomputable def zeta6 : ℂ := exp ((Real.pi / 3 : ℝ) * I)
-
-/-- **(R1), order half.** No positive multiple of the 4₁ class `2[ζ₆]` vanishes in `P(ℂ)`. -/
-theorem fig8Class_nsmul_ne_zero {n : ℕ} (hn : n ≠ 0) : n • fig8Class zeta6 ≠ 0 := by
-  intro h
-  have h1 := congrArg regulator h
-  rw [map_nsmul, zeta6, regulator_fig8Class, map_zero] at h1
-  have hpos : 0 < ClausenFunctionMathlibFiller.Cl_2 (Real.pi / 3) := QOU.Knot.Cl_2_pi_div_three_pos
-  have hn' : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
-  rw [nsmul_eq_mul] at h1
-  nlinarith
-
-/-- **(R1), order half, as a torsion statement.** `2[ζ₆]` has infinite order. -/
-theorem fig8Class_not_isOfFinAddOrder : ¬ IsOfFinAddOrder (fig8Class zeta6) := by
-  intro h
-  exact fig8Class_nsmul_ne_zero (IsOfFinAddOrder.addOrderOf_pos h).ne' (addOrderOf_nsmul_eq_zero _)
 
 /-- **The target, named.** `Vol(4₁) = 2·Cl₂(π/3)` is transcendental over `ℚ`. Open. -/
 def FigureEightVolumeTranscendental : Prop :=

@@ -129,6 +129,7 @@ export default chapter({
         "pauli-ladder-fermi-spacing",
         "layer-spacing-law",
         "fold-level-ladder-scaling",
+        "fold-level-ladder-scaling-proof",
         "fold-level-ladder-how-it-fits",
         "edge-share-markov-power-uncapped",
         "one-cell-edge-share-rule",
@@ -364,8 +365,10 @@ export default chapter({
 
         // — Why strange matter binds harder (and why it's not the ground state)
         "crossing-energy-decomposition",
+        "crossing-energy-decomposition-proof",
         "strangelet-crossing-energy",
         "strangelet-crossing-energy-proof",
+        "strangelet-quark-charges",
         "strangelet-witten-stability",
 
         // — Phase diagram: deconfinement, CFL, equation of state
@@ -375,7 +378,6 @@ export default chapter({
         "hopf-diquark-physical",
         "hopf-diquark-crossing-energy",
         "borromean-hopf-energy-crossover",
-        "borromean-hopf-energy-crossover-proof",
         "borromean-hopf-energy-crossover-factor-250",
         "color-superconductivity-borromean",
         "eos-borromean-cfl",
@@ -449,6 +451,7 @@ export default chapter({
         "substrate-telescope",
         "lattice-layout",
         "crystal-photon-collision-invariant",
+        "crystal-photon-collision-invariant-proof",
         "magnetic-friction",
         "crystal-resonance-data",
         "crystal-resonance-planned",

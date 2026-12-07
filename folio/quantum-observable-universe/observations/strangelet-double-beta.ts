@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
+export default remark({
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
-  label: "prop:strangelet-double-beta",
+  label: "rem:strangelet-double-beta",
+  renamedFrom: ["prop:strangelet-double-beta"],
   title:
     "Strangelet interactions descend from the degree-2 fiber via double beta decay",
   tags: [

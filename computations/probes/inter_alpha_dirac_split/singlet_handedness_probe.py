@@ -10,7 +10,7 @@ from qou_substrate.exact import ball_to_mpf
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import _mpf_strict_json_default as _j, q0_stamped
 E = TS.E; SGN = TS.SGN
-MAXM = int(sys.argv[1]) if len(sys.argv) > 1 else 8   # M up to chain MAXM ; J(m,m) needs M(2m)
+MAXM = int(sys.argv[1]) if len(sys.argv) > 1 else 12  # M up to chain MAXM ; J(m,m) needs M(2m)
 VAR = {"MIXED": (1, -1), "PRES": (1, 1), "REV": (-1, -1), "MIXED2": (-1, 1)}
 Q = os.path.join(HERE, "..", "quartet_junction_weight")
 b = mp.mpf(json.load(open(os.path.join(Q, "junction-singlet.witness.json")))["result"]["b_pair_scale"])
