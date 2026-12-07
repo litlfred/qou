@@ -24,7 +24,7 @@
     "proton",
     "baryon"
   ],
-  "leanRef": "qou:QOU.CategoricalProton.exists",
+  "leanRef": "qou:QOU.CategoricalProton.exists_in_hecke",
   "text": "categorical-proton-exists.md",
   "leanSource": "categorical-proton-exists.lean",
   "provenance": "authored"
