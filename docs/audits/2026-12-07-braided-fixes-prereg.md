@@ -37,4 +37,15 @@ F1: PASS, with one optional part not done. `CompactQuantumMetrics/OqSU2RForm.lea
 - Not proved: convolution invertibility of r (needs the antipode's convolution identities on
   `OqSU2`, which the corpus does not have yet). Recorded as open, not claimed.
 
-F3: pending.
+F3: pending. Precise statement, registered before any F3 Lean:
+
+- F3a (Cartier–Foata connectivity). For a finite poset P, any two linear extensions of P
+  (lists that enumerate P once each and respect the order) are joined by a finite chain of
+  adjacent transpositions, each swapping two incomparable (spacelike) elements.
+- F3b (braided joining). In a braided monoidal category C with objects A : P → C, put
+  T(L) = A(l₁) ⊗ … ⊗ A(lₙ). Each adjacent swap of incomparable elements gives an isomorphism
+  built from the braiding (whiskered β), so T(L) ≅ T(L') for any two linear extensions.
+- F3c (what the isomorphism depends on). For three mutually incomparable adjacent pieces, the
+  two ways of reversing them give the same isomorphism (Yang–Baxter, whiskered). The swap can be
+  taken over (β_{A,B}) or under (β_{B,A}⁻¹); these agree when C is symmetric. No claim is made
+  that the identification is canonical in the braided case: it is fixed only up to the braid.
