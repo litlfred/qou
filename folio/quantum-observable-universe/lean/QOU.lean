@@ -2979,6 +2979,8 @@ import QOU.MassTheory.MTower.PressureDepth
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
+import QOU.MassTheory.MTower.ColourWeightFromTrace
+import QOU.MassTheory.MTower.CentreChartVsTrace
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
