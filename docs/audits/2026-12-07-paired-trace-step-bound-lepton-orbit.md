@@ -12,17 +12,19 @@ with mass the paired Markov norm m_k = tr_M(x_k x_k*).
 
 ## Theorem (no measured value enters)
 
-Let τ be a tracial linear functional on a star algebra over an ordered field with τ(x x*) ≥ 0, and s a
+Let τ be a tracial linear functional on a star algebra over an ordered commutative ring with τ(x x*) ≥ 0, and s a
 self-adjoint element with s² = 1 + (p − p⁻¹)s, p > 0. Then
 
-  τ((sx)(sx)*) = p⁻² τ(xx*) + (p² − p⁻²) b, with 0 ≤ b ≤ τ(xx*)   (`paired_mul_eq`).
+  τ((sx)(sx)*) = p⁻² τ(xx*) + (p − p⁻¹) r, with 0 ≤ r ≤ (p + p⁻¹) τ(xx*)   (`paired_mul_eq`).
 
 So for q ≥ 1 and a word w of ℓ letters, each σᵢ (p = q) or σᵢ⁻¹ (p = q⁻¹, `heckeLetter_inv`):
 
-  q^{−2ℓ} τ(xx*) ≤ τ((wx)(wx)*) ≤ q^{2ℓ} τ(xx*)   (`le_pairedTrace_list_prod`, `pairedTrace_list_prod_le`).
+  q^{−2ℓ} τ(xx*) ≤ τ((wx)(wx)*) ≤ q^{2ℓ} τ(xx*)   (`le_paired_list_prod`, `paired_list_prod_le`).
 
-Proof idea: P = (p + p⁻¹)⁻¹(s + p⁻¹) is a self-adjoint idempotent and s² = p⁻² + (p² − p⁻²)P; then
-b = τ(xx*P) = τ((Px)(Px)*) and τ(xx*) − b = τ(((1 − P)x)((1 − P)x)*), and positivity gives both bounds.
+The Lean is stated over an ordered commutative ring, with a partner q' satisfying q·q' = 1 in place of q⁻¹, so no division is used.
+
+Proof idea: R = s + p⁻¹ and S = p − s are self-adjoint with R² = (p + p⁻¹)R, S² = (p + p⁻¹)S, R + S = p + p⁻¹ and
+s² = p⁻² + (p − p⁻¹)R; then (p + p⁻¹)τ(xx*R) = τ((Rx)(Rx)*) ≥ 0, likewise for S, and positivity gives both bounds.
 For the H₃(q) Markov trace the hypotheses are the trace property and
 [`prop:markov-gram-star-positive`](../../folio/quantum-observable-universe/mass-theory/markov-gram-star-positive.md);
 the instance is not yet stated in Lean.
