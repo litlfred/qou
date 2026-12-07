@@ -10,6 +10,7 @@ export default lemma({
   uses: ["def:hadron"],
   proofs: ["prf:skein-mass-from-linking"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner-approved) to name its hypotheses (T) termination in Hopf pairs and constituents, (L) linearity of $\\mathfrak{m}$ along the terminal resolution, (V) $\\mathfrak{m}(K_i) = \\mathrm{Vol}(K_i)/\\hbar_q^2$. The Lean skein_mass_from_linking packages the decomposition as a Prop and does not name (T), (L), (V) separately." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration skein_mass_from_linking is a definition of the decomposition as a proposition, from which only the torus-knot specialisation is derived; the evaluation of $\\mathfrak{m}$ on the terminal skein resolution is not formalised." },
     {
       kind: "note",
