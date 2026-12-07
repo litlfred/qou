@@ -1,9 +1,9 @@
-The braid word $w = \sigma_0\sigma_1^{-1}\sigma_0^{-1}\sigma_1$ uses only
-the first two generators, so it lies in the subalgebra $H_3(R, q)$ of
-$H_k(R, q)$. Its trace in any representation of $H_k$ therefore sees only
-how that representation restricts to $H_3$. The proof has two parts:
-the branching rule says how $\rho_\lambda$ restricts, and three small
-character values finish the computation.
+The braid word $w = (\sigma_0\sigma_1^{-1})^2$ uses only the first two
+generators, so it lies in the subalgebra $H_3(R, q)$ of $H_k(R, q)$. Its
+trace in any representation of $H_k$ therefore sees only how that
+representation restricts to $H_3$. The proof has two parts: the branching
+rule says how $\rho_\lambda$ restricts, and three small character values
+finish the computation.
 
 **Restriction.** In the [seminormal form](#prop:hoefsmit-seminormal-form),
 $\rho_\lambda$ has a basis indexed by standard Young tableaux $T$ of shape
@@ -26,31 +26,35 @@ by $q$ on $[3]$ and by $-q^{-1}$ on $[1^3]$. In both cases the two
 positive and two negative letters of $w$ cancel, so
 $\chi(w, [3]) = \chi(w, [1^3]) = 1$.
 
-On the two-dimensional representation $[2,1]$, first simplify $w$. The braid
-relation gives $\sigma_1\sigma_0\sigma_1^{-1} = \sigma_0^{-1}\sigma_1\sigma_0$,
-so conjugating $w$ by $\sigma_1$ yields $\sigma_0^{-1}\sigma_1$, which has the
-same trace. The Hecke relation $\sigma_0^2 = h\sigma_0 + 1$ gives
-$\sigma_0^{-1} = \sigma_0 - h$, hence
-$\chi(w, [2,1]) = \chi(\sigma_0\sigma_1, [2,1]) - h\,\chi(\sigma_1, [2,1])$.
-Here $\sigma_1$ has eigenvalues $q$ and $-q^{-1}$, so its trace is $h$. In the
-seminormal basis $\sigma_0 = \mathrm{diag}(q, -q^{-1})$ and the diagonal of
-$\sigma_1$ is $\bigl(-\tfrac{1}{q(q^2+1)}, \tfrac{q^3}{q^2+1}\bigr)$, so
-$\chi(\sigma_0\sigma_1, [2,1]) = -\tfrac{1}{q^2+1} - \tfrac{q^2}{q^2+1} = -1$.
-Together, $\chi(w, [2,1]) = -1 - h^2$.
+On the two-dimensional representation $[2,1]$, write $x = \sigma_0\sigma_1^{-1}$,
+so that $w = x^2$. For a $2 \times 2$ matrix the Cayley–Hamilton theorem gives
+$\operatorname{tr}(x^2) = (\operatorname{tr} x)^2 - 2\det x$, so it suffices
+to find the trace and determinant of $x$. Each $\sigma_i$ has eigenvalues
+$q$ and $-q^{-1}$ on $[2,1]$, hence determinant $-1$ and trace $h$; so
+$\det x = (-1)(-1)^{-1} = 1$. For the trace, the Hecke relation
+$\sigma_1^2 = h\sigma_1 + 1$ gives $\sigma_1^{-1} = \sigma_1 - h$, and therefore
+$\operatorname{tr} x = \operatorname{tr}(\sigma_0\sigma_1) - h\operatorname{tr}\sigma_0$.
+In the seminormal basis $\sigma_0 = \mathrm{diag}(q, -q^{-1})$ and the diagonal
+of $\sigma_1$ is $\bigl(-\tfrac{1}{q(q^2+1)}, \tfrac{q^3}{q^2+1}\bigr)$, so
+$\operatorname{tr}(\sigma_0\sigma_1) = -\tfrac{1}{q^2+1} - \tfrac{q^2}{q^2+1} = -1$
+and $\operatorname{tr} x = -1 - h^2$. Together,
+$$
+  \chi(w, [2,1]) = (1 + h^2)^2 - 2 = h^4 + 2h^2 - 1 .
+$$
 
 **Assembly.** Substituting the three values into the branching sum,
 $$
   \chi(w, \lambda)
-  = f^{\lambda/[3]} + f^{\lambda/[1^3]} - f^{\lambda/[2,1]}
-  \;-\; f^{\lambda/[2,1]}\, h^2 ,
+  = f^{\lambda/[3]} + f^{\lambda/[1^3]} + f^{\lambda/[2,1]}\,(h^4 + 2h^2 - 1)
+  = a_\lambda + f^{\lambda/[2,1]}\,(2h^2 + h^4),
 $$
-which is the stated formula with $a_\lambda$ the constant term and
-$b_\lambda$ the coefficient of $h^2$. At $q = 1$ the term $h^2$ vanishes and
-$w$ becomes a 3-cycle in $S_3 \subset S_k$, which is why $a_\lambda$ is the
-classical character of $(123)$.
+which is the stated formula. At $q = 1$ the correction vanishes with $h$,
+and $w$ becomes the square of the 3-cycle $s_0 s_1$, again a 3-cycle in
+$S_3 \subset S_k$; this is why $a_\lambda$ is the classical character of a
+3-cycle.
 
-**Sign of $b_\lambda$.** Since $b_\lambda = -f^{\lambda/[2,1]}$ is minus a
-count, it is $\le 0$. It vanishes exactly when no standard filling of
+**Sign of $b_\lambda$.** Since $b_\lambda = f^{\lambda/[2,1]}$ is a count,
+it is $\ge 0$. It vanishes exactly when no standard filling of
 $\lambda/[2,1]$ exists, that is, when $\lambda$ does not contain the
 diagram $[2,1]$; for $k \ge 3$ this means $\lambda = [k]$ or
 $\lambda = [1^k]$. So the $q$-correction is absent precisely in the
