@@ -1441,6 +1441,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wf_3he_cont_pull = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_pull_sigma"])
     wf_3he_wat = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_MeV"])
     wf_3he_wat_rel = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_rel_err"])
+    # PR #10883 reworked as Conditional (owner card 2026-12-07): FCC discrete Poisson Coulomb at grid step
+    # lambda_bar_pi, read from the nine-strand witness (value s (G(0) - 1), Watson origin constant).
+    _tri_k = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
+    _tri_k = _tri_k.get("data", _tri_k)["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
+    fp_3he = _m(_tri_k["Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV"])
+    fp_3he_rel = fp_3he / wf_3he_ame - mpf(1)
+    fp_3he_pull = (fp_3he - wf_3he_ame) / _m(wf_3b["coulomb_3He_3H_AME2020_unc_MeV"])
     wf_dd_ame = _m(wf_3b["dd_mirror_split_AME2020_MeV"])
     wf_dd_unc = _m(wf_3b["dd_mirror_split_AME2020_unc_MeV"])
     wf_dd_cont_rel = _m(wf_3b["dd_mirror_split_thomson_continuum_blob_rel_err"])
@@ -1504,6 +1511,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Watson–FCC Thomson–blob ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb | `{_fmt_fixed(wf_3he_cont, 4)} MeV` (`{_fmt_fixed(wf_3he_wat, 4)} MeV` discrete) | "
             f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | **`{_fmt_fixed(wf_3he_cont_rel * HUNDRED, 2, signed=True)}%`** (`{_fmt_fixed(wf_3he_wat_rel * HUNDRED, 2, signed=True)}%` discrete) | "
             f"`{_fmt_ppq(wf_3he_cont_rel)}` | `{_fmt_fixed(wf_3he_cont_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_watson_fcc')}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p = {_fmt_fixed(wf_dbor, 4)}\\;\\mathrm{{fm}}$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
+        ),
+        (
+            f"| FCC discrete-Poisson ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb (grid step $\\bar\\lambda_\\pi$) | `{_fmt_fixed(fp_3he, 4)} MeV` | "
+            f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | `{_fmt_fixed(fp_3he_rel * HUNDRED, 2, signed=True)}%` | "
+            f"`{_fmt_ppq(fp_3he_rel)}` | `{_fmt_fixed(fp_3he_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_fcc_poisson')}: zero-fit, no blob; one nearest-neighbour pair, $s\\,(G(0)-1)$ with Watson's $G(0)$ and $s = \\alpha m_\\pi \\cdot 2\\pi/3$; same lattice fact as the Watson–FCC row, different length (`FccDiscretePoissonCoulombClass`) |"
         ),
         (
             f"| Mirror-nuclei Coulomb systematics ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
