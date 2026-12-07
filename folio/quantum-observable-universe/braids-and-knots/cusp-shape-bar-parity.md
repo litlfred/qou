@@ -8,7 +8,7 @@ $$
 $$
 The bar-even part is the rational Volume normalization $2\cos(\pi/3) = 1$; the bar-odd part is the $\sqrt{-3}$ Chern–Simons modulus $(2i\sin(\pi/3))^2 = -3$.
 
-*Proof.* The identity holds over any field carrying a root of $\Phi_6$. From $\omega^2 - \omega + 1 = 0$ one gets $\omega^{-1} = 1 - \omega$ (since $\omega(1-\omega) = 1$), whence
+*Proof.* Everything comes from one consequence of $\Phi_6(\omega) = 0$: the root and its inverse add up to $1$. That is literally $\mathrm{barEven}(\omega) = 1$. The odd part is then forced, because for any unit $x$ the even and odd parts satisfy $\mathrm{barEven}(x)^2 - \mathrm{barOdd}(x)^2 = 4$, so $\mathrm{barOdd}(\omega)^2 = 1 - 4 = -3$. The direct computation below confirms both. The identity holds over any field carrying a root of $\Phi_6$. From $\omega^2 - \omega + 1 = 0$ one gets $\omega^{-1} = 1 - \omega$ (since $\omega(1-\omega) = 1$), whence
 $$
   \mathrm{barEven}(\omega) = \omega + (1 - \omega) = 1,
   \qquad
