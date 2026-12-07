@@ -1,7 +1,7 @@
 ---
 # qou-fmoi
 title: Exact chi_lambda at A=4 needs a sparse-mpf character product (dense mpmath is ~571 h)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -491,3 +491,5 @@ All three preregistered checks pass (`computations/probes/chi_a4_certified/RESUL
   no growth with dim from 132 to 4158; worst on the small characters (8,3,1), (6,4,2).
 
 Close this bean when PR #12708 merges.
+
+## 2026-12-07 — closed: PR #12708 merged (04:04Z).
