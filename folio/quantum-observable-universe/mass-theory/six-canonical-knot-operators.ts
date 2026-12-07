@@ -21,6 +21,7 @@ export default proposition({
     "rem:rho-s3-holonomy-exposition",
     "conj:vertex-is-exceptional-divisor",
   ],
+  proofs: ["prf:six-canonical-knot-operators"],
   computation: {
     engine: "python",
     script: "computations/reeb_flow_garside_closed_form_verification.py",

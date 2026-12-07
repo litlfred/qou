@@ -5,6 +5,7 @@ export default proposition({
   lean: { ref: "qou:HeckeTemperleyLieb.three_parameters_wedderburn", validation: "not_checked" },
   title: "Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$",
   uses: ["rem:calibration-inputs"],
+  proofs: ["prf:three-parameters-wedderburn"],
   tags: [
     "wedderburn",
     "calibration",

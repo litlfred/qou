@@ -19,7 +19,8 @@ free−bound Markov-trace difference.  This file shows the dressing factor
 `(1 − h/2)` is **not a new object**: it is exactly `net(p) = 1 − h/2`, the
 proton `[u,u,d]` single-wrap NF net coefficient carried by
 `conj:borromean-quark` (the same conjecture the neutron `Q`-value already
-assumes — see `QOU.ParticleInteractions.neutron_qvalue_symbolic`).
+assumes in its retired Form A — see
+`QOU.ParticleInteractions.neutron_qvalue_formA`).
 
 The load-bearing algebra (all exact in a field, derived from the same class
 inputs — no new hypothesis, no fit):

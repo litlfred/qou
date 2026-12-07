@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-content-keyed-interface-refuted"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-markov-stabilisation-needs-a-fresh-generator"
+  ],
   "tags": [
     "interface-scalar",
     "markov-trace",

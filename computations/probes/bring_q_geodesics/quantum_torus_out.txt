@@ -1,0 +1,3 @@
+T_ab T_bc = (sqrt(q))[-1,-2,-1] + (sqrt(q))[-1,-2,1] + (1/sqrt(q))[-1,0,-1] + ((q**2 + 1)/sqrt(q))[-1,0,1] + (sqrt(q))[-1,2,1] + (1/sqrt(q))[1,0,-1] + (1/sqrt(q))[1,0,1] + (sqrt(q))[1,2,1]
+s = -1/2: T_rest = (1)[-1,-2,-1] + (1)[-1,-2,1] + ((q**2 + 1)/q)[-1,0,1] + (1)[-1,2,1] + (1)[1,2,1]
+q = 1 check: classical x*y - z with T_rest(q=1) is verified by fock_classical.py relation tr(AB^-1) = trA trB - trAB
