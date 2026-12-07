@@ -46,7 +46,7 @@ exponent `s` lives in any ordered commutative ring `K` with a floor (`FloorSemir
 `ℝ` is one instance; nothing here needs it. No `ℝ`.
 
 ## References
-- [leitner2026] lifting-and-descent/p3-blowup-yekutieli (`prop:blowup-yekutieli`)
+- [leitner2026] lifting-and-descent/p3-blowup-yekutieli (`def:blowup-yekutieli`)
 - [leitner2026] fluid-dynamics/ns-obstruction-tower, regularity-breakdown
 - Yekutieli, *Nonabelian multiplicative integration on surfaces* / the lifting
   framework (DOI 10.1007/s00029-010-0029-8, `yekutieli2010`)

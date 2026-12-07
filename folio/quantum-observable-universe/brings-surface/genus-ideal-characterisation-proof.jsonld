@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of the genus-filtration ideal characterisation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/lem-genus-ideal-characterisation"
+    "papers/quantum-observable-universe/blocks/lem-genus-ideal-characterisation",
+    "papers/quantum-observable-universe/blocks/lem-chebyshev-degree-genus"
   ],
   "text": "genus-ideal-characterisation-proof.md",
   "provenance": "authored"

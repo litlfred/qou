@@ -257,6 +257,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: voice, and Lean declaration names removed from the prose; the false item 4 (Riemann-Hurwitz when chi > 0) is unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] library ref `qu_to_qou` (`Torsion/YekutieliTriple.lean:149`) proves only χ_n = 2−2g from the `EulerCharStability.stable` field; it encodes none of items 1–6 (the `.ts` authorNote already says so). The hashed sibling packages all five properties as structure fields (`trace_map`, `kummer_persistence`, `riemann_hurwitz`, `terminates`) and projects them. Item 6 is genuinely proved elsewhere (`PresheafCentralExtension.exists_lift_iff`, per the authorNote; not re-checked here). S↔P: items 2 and 3 are correct (I checked the exponential-sequence and Kummer-sequence arguments; n∈{1,2,3,6} for χ = −6 is right). Item 4 is **false as stated** when χ > 0: Riemann–Hurwitz gives R_tot = 2d − χ(S), which equals 2d + | χ | only for χ(S) ≤ 0; counterexample: the identity ℙ¹ → ℙ¹ (d = 1, R_tot = 0, but 2d+ | χ"
+      },
+      {
+        "field_hash": {
+          "md": "a16a9eb0f563",
+          "ts": "2bdf35146601"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:18:05.000Z",
+        "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
+        "notes": "Item 4 objection resolved: proof and statement give R_tot = 2d - chi(S), with 2d + |chi| only for genus >= 1. Items 2, 3, 6 carry valid inferences (exponential and Kummer sequences, Lean exists_lift_iff). Item 1 remains conditional: strict drop of Krull dimension per descent step and finiteness of d_0 are not derived from observability; the proof now says so and that Lean DescentTower takes them as fields. Item 5 identification of branch points with terminal descent is stated as part of the construction."
       }
     ],
     "da-lean-narrative-divergence": [

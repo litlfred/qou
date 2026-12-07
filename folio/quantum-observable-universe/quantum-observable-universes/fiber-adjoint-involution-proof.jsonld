@@ -15,7 +15,9 @@
   "title": "Proof of Fiber--adjoint-fiber involution",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
-    "papers/quantum-observable-universe/blocks/lem-fai-projector-coadjoint-orbit"
+    "papers/quantum-observable-universe/blocks/lem-fai-projector-coadjoint-orbit",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing"
   ],
   "text": "fiber-adjoint-involution-proof.md",
   "provenance": "authored"

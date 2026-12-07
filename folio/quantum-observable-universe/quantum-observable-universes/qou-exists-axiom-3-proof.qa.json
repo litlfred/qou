@@ -951,6 +951,21 @@
         "severity": "major",
         "evidence": "Lean projects `Q.adjoint_vanishing`, which is self-assuming, and `Subsingleton (𝟙 ⟶ Ad)` is not a Chern-class statement. The proof restates its hypothesis. \"k = 0 ⇒ generic q suffices\" contradicts the proof's own q = e^{πi/(k+h^∨)}, which at k = 0 is a root of unity.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "1e972ba4f83d",
+          "ts": "1ccaad9101fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:01.000Z",
+        "reviewed_sha": "e8e54294d6df607c60b373d3fc42cf8f57c5ea81",
+        "notes": "The statement is now the transport c_i(Ad(A)) = c_i(Ad(P)) under the hypothesis tau(Ad(A)) = Ad(P), and the proof derives it from the definition c_i(X) := c_i(tau(X)) and isomorphism invariance of Chern classes. The contradictory 'k = 0 so generic q suffices' sentence is replaced by the correct remark that no quotient is taken when the classes vanish and that e^{pi i/h} is a root of unity. The proof states that Lean only names the vanishing proposition."
       }
     ],
     "da-lean-narrative-divergence": [
