@@ -1759,6 +1759,23 @@
         "reviewed_at": "2026-11-24T09:06:11.012Z",
         "reviewed_tree": "2299eed37df0972d06d2ff53978dc353a1ad1a08",
         "notes": "block has no .lean sibling"
+      },
+      {
+        "field_hash": {
+          "md": "343e9ed2e2bd",
+          "ts": "603cebd75051"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:48:34.000Z",
+        "reviewed_sha": "d65d4e86c19bce479d5a39ac17fa9aafd644a992",
+        "evidence": "The weights mu_a are declared as free parameters of the lemma and the nucleon sum as a definition; no undeclared input remains."
       }
     ],
     "da-non-sequitur": [

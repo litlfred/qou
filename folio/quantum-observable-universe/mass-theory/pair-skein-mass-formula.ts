@@ -10,6 +10,7 @@ export default lemma({
   uses: ["lem:nucleon-borromean-topology", "prop:trm-hopf-sigma1-sq-closed-form"],
   proofs: ["prf:pair-skein-mass-formula"],
   authorNotes: [
+    { kind: "note", date: "2026-12-07", body: "Statement restated (owner card, group B statement fixes): the strand weights mu_a are now introduced as free parameters of the lemma (the former 'dressed quark Skein mass' gloss was not a definition), and m_N = S_12 + S_13 + S_23 is stated as a definition, not a consequence. The proved content is the closed form of the pair trace and its q = 1 and exchange corollaries." },
     {
       kind: "status",
       date: "2026-11-28",
