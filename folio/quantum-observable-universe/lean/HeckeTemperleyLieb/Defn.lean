@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Algebra.Defs
 import Mathlib.Algebra.Algebra.Basic
-import HeckeTemperleyLieb.Quotient
 import HeckeTemperleyLieb.IwahoriHeckeAlgebra
 import Mathlib.GroupTheory.OrderOfElement
 
@@ -43,7 +42,7 @@ match the Coxeter presentation).
 Sprint 1 established the foundation; the Sprint 2 bridge (added
 2026-05-31) replaces the original `opaque IwahoriHecke` stub +
 its 4 sorry-bearing instance proofs with a `def` aliasing
-[`QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot`](Quotient.lean)
+`QOU.IwahoriHecke.Quotient.IwahoriHeckeQuot` (retired to fsh-guts 2026-12-07)
 over `Set.univ : Set W`. The algebra structure inherits via
 `inferInstanceAs` — no instance proof remains as `sorry`.
 

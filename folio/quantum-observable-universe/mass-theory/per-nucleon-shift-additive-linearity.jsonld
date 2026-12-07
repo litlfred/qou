@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity",
+  "@id": "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:per-nucleon-shift-additive-linearity",
-  "kind": "proposition",
+  "label": "conj:per-nucleon-shift-additive-linearity",
+  "kind": "conjecture",
   "title": "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot"

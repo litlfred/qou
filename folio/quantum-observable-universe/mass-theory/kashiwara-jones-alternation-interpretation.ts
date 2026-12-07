@@ -4,9 +4,9 @@ export default remark({
   label: "rem:kashiwara-jones-alternation-interpretation",
   title:
     "Alternation of $\\mathfrak{Q}_\\beta$ precision-ladder coefficients $c_k$ between Kashiwara matrix elements (intra-block) and Jones invariants (inter-block): interpretation via two moduli spaces meeting at Markov closure, twisted by GB jet order",
-  interprets: "prop:q-beta-categorical-precision-ladder",
+  interprets: "rem:q-beta-categorical-precision-ladder",
   uses: [
-    "prop:q-beta-categorical-precision-ladder",
+    "rem:q-beta-categorical-precision-ladder",
     "prop:markov-trace-frobenius-selection",
   ],
   cites: [
@@ -26,7 +26,7 @@ export default remark({
   authorNotes: [
     {
       kind: "status",
-      body: "This is a **structural interpretation remark**, not a new theorem. It\ncaptures the rep-theoretic picture motivating the empirical alternation\nobserved in [`prop:q-beta-categorical-precision-ladder`](#prop:q-beta-categorical-precision-ladder).\nThe remark interprets but does not introduce new logical content.",
+      body: "This is a **structural interpretation remark**, not a new theorem. It\ncaptures the rep-theoretic picture motivating the empirical alternation\nobserved in [`rem:q-beta-categorical-precision-ladder`](#rem:q-beta-categorical-precision-ladder).\nThe remark interprets but does not introduce new logical content.",
     },
   ],
 });

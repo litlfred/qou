@@ -268,6 +268,40 @@
         "reviewed_at": "2026-11-21T08:15:56.577Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'We establish' reworded to 'The proof establishes'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: proof:30-34 'The canonical N = 3 correction is anchored, per the registry anchoring … at the value level for q ≠ 1 the coefficient remains a near-match' — c_3 → −2 is assumed, not derived; proof:15-24 c_2 = −1 restates the assumed N=2 factor"
+      },
+      {
+        "field_hash": {
+          "md": "2ca6368455e8",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:57.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "The two assumed inputs the old verdict flagged (N=2 factor 1-b²ħ⁴; N=3 classical limit = J_Hopf(1)) are now named up front as hypotheses H2, H3 and the proof says it is conditional on them, matching the Lean class QOneShadowGateClass whose fields are exactly these anchors. Given H2/H3 each step follows: u² = b²ħ⁴ gives c2 ≡ -1; Jones skein at q=1 gives J_L(1) = (-2)^{n-1}; differing limits imply differing c_k, hence a different F. Statement still reads unconditionally: reported as statement change needed."
+      },
+      {
+        "field_hash": {
+          "md": "d211afcd604d",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:54:06.000Z",
+        "reviewed_sha": "cc75c6d587e451498ced5bf1b026909abf123dd6",
+        "evidence": "(H2) and (H3) are now hypotheses of the proposition itself (owner-approved), and the proof cites them: Step 1 reads c_2 = -1 off (H2) via u = bħ²; Step 2 reduces c_3 to J_Hopf(1) by (H3) and computes it from the skein relation at q=1 as (-2)^{n-1}; Step 3 refutes a candidate whose c_2 or c_3 limit differs since the c_k are determined by F."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -659,6 +693,40 @@
         "reviewed_sha": "e3605ed003e4660b3399abec6abca08fe9f2bb5c",
         "severity": "minor",
         "evidence": "folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate-proof.md:27: $\\lim_{q \\to 1} c_2(q) = -1$ holds trivially, as the limit of a"
+      },
+      {
+        "field_hash": {
+          "md": "2ca6368455e8",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:57.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "Removed 'admits no experimental tolerance, agreement is exact or it is not' and the 'Taylor-exact ... independent of all experimental input' asides; the closing sentence states only what the test uses."
+      },
+      {
+        "field_hash": {
+          "md": "d211afcd604d",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:54:06.000Z",
+        "reviewed_sha": "cc75c6d587e451498ced5bf1b026909abf123dd6",
+        "evidence": "Re-read after the opening paragraph was rewritten: no evaluative asides; the closing sentence states only that the test uses no q_0 value or measured input."
       }
     ],
     "voice-scholarly-default": [
@@ -1174,7 +1242,7 @@
           "in_degree": 0,
           "cone_size": 134,
           "depth": 48,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
