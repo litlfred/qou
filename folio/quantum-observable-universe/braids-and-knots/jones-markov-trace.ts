@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:jones-markov-trace",
+  proofs: ["prf:jones-markov-trace"],
   lean: { ref: "qou:QOU.Braiding.jonesMarkov_H3_conventionD",
     validation: "external",
   },

@@ -18,10 +18,11 @@ noncomputable def eigenvalue_minus (q : ℝ) : ℝ :=
   (hecke q - Real.sqrt (hecke q ^ 2 + 4)) / 2
 
 /--
-Gauge conformal invariance of the eigenspace ratios.
-Proves that the relative mathematical distance between any two emission
-poles is preserved under continuous deformations of the substrate q → q', 
-up to a global conformal scaling factor α.
+Cancellation of a global scale factor in an eigenvalue-power ratio:
+`(α λⁿ) / (α λᵐ) = λⁿ / λᵐ` for `α > 0`, with `λ = λ₊(q_local)`. This is
+`mul_div_mul_left`. It does **not** compare two values of `q`: `q_baseline`
+is unused and no deformation `q → q'` appears, so the invariance of pole ratios
+under a change of substrate parameter is not proved here.
 -/
 theorem gauge_conformal_invariance (q_local : ℝ) (q_baseline : ℝ) (n m : ℕ) (α : ℝ) (hα : α > 0) :
     let lam_loc := eigenvalue_plus q_local

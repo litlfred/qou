@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-brunnian-binding-channel",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:brunnian-binding-channel",
+  "kind": "proof",
+  "title": "Proof that the Brunnian binding multiplier is the unsigned coordination count",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-brunnian-binding-channel",
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "text": "brunnian-binding-channel-proof.md",
+  "provenance": "authored"
+}

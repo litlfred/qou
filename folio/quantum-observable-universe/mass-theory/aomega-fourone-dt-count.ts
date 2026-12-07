@@ -15,6 +15,7 @@ export default theorem({
     status: "verified",
   },
   uses: ["conj:stokes-dt-bps-bridge"],
+  proofs: ["prf:aomega-fourone-dt-count"],
   cites: [
     "garoufalidis-gu-marino2023peacock",
     "gukov-pei-putrov-vafa2017",
