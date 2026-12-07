@@ -671,6 +671,7 @@ import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
 import QOU.Transcendental.BraidsAndKnots.MobiusEnergyClassicalLimit
 import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
@@ -1528,6 +1529,7 @@ import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
 import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaPreformationBound
 import QOU.Nuclear.AlphaSeniorityPreformation
+import QOU.Nuclear.AlphaStepLabelling
 import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Transcendental.Nuclear.ChannelMeridianIdentificationReal
 import QOU.Nuclear.CompleteStructureExclusion

@@ -32,7 +32,7 @@
     "self-duality",
     "hilbert-space-completeness"
   ],
-  "leanRef": "qou:QOU.Archimedean.spectral_decomposition_qvalue",
+  "leanRef": "qou:QOU.Archimedean.spectral_decomposition_qvalue_genus_four",
   "text": "spectral-decomposition-qvalue.md",
   "leanSource": "spectral-decomposition-qvalue.lean",
   "provenance": "authored"

@@ -11,10 +11,16 @@ export default proposition({
   uses: [
     "def:quantum-observable-universe",
     "lem:su2-emergence-dagger-unitarity",
+    "conj:fibre-polynomial-growth",
   ],
   cites: ["bichon2003"],
   tags: ["fibre-functor", "unitarity", "volume-constraint"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-07",
+      body: "Item 1 is Conditional: the axioms do not force the rank (Bichon fibre functors of every rank n ≥ 2 satisfy them). Item 3 derives rank two from named choice N46 (conj:fibre-polynomial-growth), owner card 2026-12-07 \"A: Growth (G) named choice, PR\"; Lean QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two and eq_succ_of_two, sorry-free. The 2026-12-01 note below over-states item 1 as proved outright.",
+    },
     {
       kind: "status",
       date: "2026-12-01",

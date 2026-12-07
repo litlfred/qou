@@ -25,7 +25,8 @@
     "hecke-inclusion",
     "computational-minimality"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.LevelSufficiency",
+  "leanRef": "qou:QOU.BraidsAndKnots.LevelSufficiencyTrace.markovTrace_unfold_eq_of_unique",
   "text": "level-sufficiency.md",
+  "leanSource": "level-sufficiency.lean",
   "provenance": "authored"
 }
