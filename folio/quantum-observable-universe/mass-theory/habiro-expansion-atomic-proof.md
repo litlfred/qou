@@ -1,3 +1,5 @@
+**Proof sketch.** What the argument below proves is a statement about polynomials: after the Markov trace of an atomic braid is cleared of its cyclotomic denominator $D(u)$ and of negative powers, the resulting integer polynomial $p(u)$ has a unique finite expansion $\sum_m a_m(u)\,(u;u)_m$ with $\deg a_m \le m$. The mechanism is that $(u;u)_{m+1} = (u;u)_m(1 - u^{m+1})$, so dividing successively by $1 - u, 1 - u^2, \ldots$ peels off one Pochhammer factor at a time, and each division lowers the degree. Two steps from this to the statement are missing: the expansion is of $u^e D(u)\,\mathrm{tr}_M$, not of $\mathrm{Vol}_{\mathrm{alg}}(\mathfrak{H})$, and dividing back by $D(u)$ need not keep the sum finite; and no argument relates the depth $m_{\max}$ to the number of valence nucleons.
+
 The proof is the constructive sequential cyclotomic-division
 algorithm. The general existence/uniqueness of the cyclotomic
 expansion (with $a_m \in \mathbb{Z}[q^{\pm 1}]$, no termination)
