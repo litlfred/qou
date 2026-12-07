@@ -1,3 +1,5 @@
+The four parts are read off three explicit objects: the four amplitudes of the [Toffoli transfer matrix](#prop:toffoli-transfer-matrix) at $z = q^3/(q^2+1)$, the Gram matrix $G(q)$, and the coordinate vector $\vec t$ of $T_q$. Signs and zeros of the amplitudes come from factoring them, the radical and condition number from the spectrum of $G(q)$, and the cone condition from the one row of $G\vec t$ that is not visibly positive.
+
 **Part 1 (Amplitudes and antisymmetry defect).** Evaluating the [Toffoli transfer matrix](#prop:toffoli-transfer-matrix) formulas at $z = q^3/(q^2+1)$ gives $P_{7,7}(q) = q^3(q^4+1)/(q^2+1)^2$ and $P_{6,6}(q) = (q^4+1)(q^4+q^2+2)/(4q(q^2+1)^2)$. Every term in both numerators and denominators is strictly positive for $q > 0$, so neither diagonal amplitude has a positive root. For the off-diagonal channels,
 
 $$

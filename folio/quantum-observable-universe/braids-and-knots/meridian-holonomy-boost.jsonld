@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-cusp-shape-bar-parity"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-meridian-holonomy-boost"
+  ],
   "tags": [
     "meridian",
     "holonomy",

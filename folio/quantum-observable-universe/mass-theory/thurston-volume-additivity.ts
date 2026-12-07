@@ -22,5 +22,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["thm:wedderburn-mass-formula"],
+  proofs: ["prf:thurston-volume-additivity"],
   cites: ["francaviglia2003", "thurston1978"],
 });
