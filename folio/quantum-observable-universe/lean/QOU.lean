@@ -550,6 +550,7 @@ import QOU.Core.OctonionComplexStructure
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.HeckeGoldmanIwahori
 import QOU.Core.HeckeGoldmanIwahoriEquiv
+import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction

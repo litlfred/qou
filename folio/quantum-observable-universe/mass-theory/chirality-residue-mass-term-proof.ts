@@ -7,6 +7,6 @@ export default remark({
   title: "Argument sketch for Chirality / non-chirality split",
   uses: ["conj:chirality-residue-mass-term"],
   authorNotes: [
-    { kind: "status", date: "2026-12-01", body: "Was a proof block; the block it argued for is now `conj:chirality-residue-mass-term` (owner: propagation runs both ways), so the argument is recorded as an interpretive sketch, not a proof." },
+    { kind: "status", date: "2026-12-01", body: "The block this argues for is `conj:chirality-residue-mass-term`, so the argument is an interpretive sketch, not a proof." },
   ],
 });

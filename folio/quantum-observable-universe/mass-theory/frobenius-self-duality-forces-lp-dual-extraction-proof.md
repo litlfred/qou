@@ -92,7 +92,7 @@ shadow price $u_\lambda^*$ of the corresponding constraint,
 since by Step 5 such an observable is an element of the dual space.
 
 **Corollary (mass-formula coefficients are LP-dual variables).**
-By [mass-coefficient-shadow-price](#prop:mass-coefficient-shadow-price),
+Conditionally on the [mass-coefficient shadow-price conjecture](#conj:mass-coefficient-shadow-price),
 every QOU mass-formula coefficient $C_\lambda$ at every
 Hecke level $k$ is the τ-extraction of a shadow price; by Step 5,
 every τ-extracted observable is a dual-space element. The
