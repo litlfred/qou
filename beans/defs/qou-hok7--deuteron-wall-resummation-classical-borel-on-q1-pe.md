@@ -1,14 +1,14 @@
 ---
 # qou-hok7
 title: 'Deuteron-wall resummation: classical Borel on q=1 period is the WRONG transform (substrate object is q-Gevrey) -> reopen; needs q-Borel of Z_n(q0)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T15:02:55Z
-updated_at: 2026-11-29T10:25:59Z
+updated_at: 2026-12-07T02:45:00Z
 parent: qou-3e6w
 ---
 
@@ -2197,3 +2197,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Thread "Scan beans for newly tractable compute wins", 2026-12-07. A match, not a result: nothing below was run.
 
 The q-Borel kernel for divisor q0^{n^2} is a theta / Euler q-exponential object. PR #12683 puts the Euler q-exponential and its q-difference equation on located cuts over Q, so the q-Borel-Laplace step can be built as a certified cut rather than a float sum. Research, not mechanical; check overlap with the strong-volume binding thread first.
+
+
+## 2026-12-07 — claimed (thread "Research q-Borel–Laplace on located cuts")
+Status todo → in-progress. Owner tapped "Do all of these" on the bean-scan card. Work: q-Borel–Laplace resummation with divisor q0^{n^2}, built on the Euler q-exponential on located cuts (PR #12683); literature first (Ramis, Zhang, Sauloy, Di Vizio); preregister before computing; exact arithmetic only. Joint with qou-hok7 / qou-ix0x.
