@@ -3,10 +3,10 @@ Witten \cite{witten1984} conjectured that strange quark matter (SQM)—bulk matt
 The [strangelet crossing energy](#prop:strangelet-crossing-energy) provides a translation of Witten's hypothesis.
 
 **Crossing-energy argument.**
-The strangelet proposition yields three facts.
-1. SQM is electromagnetically neutral ($Q = 0$).
-2. Its :refterm[crossing energy]{#crossing-energy} is purely strong.
-3. Its strong binding per baryon exceeds :refterm[neutron]{#categorical-neutron} matter by a factor of $4/3$.
+The strangelet proposition and [its model reading](#rem:strangelet-quark-charges) yield three facts.
+1. Each baryon-number unit has writhe $0$, so its Coulomb charge vanishes ($Q = 0$).
+2. Its :refterm[crossing energy]{#crossing-energy} is purely antisymmetric.
+3. In the model reading, its strong binding per baryon exceeds :refterm[neutron]{#categorical-neutron} matter by a factor of $4/3$.
 
 Replacing down quarks (lepton partner $T_{2,3}^{\sigma}$, $3$ negative crossings) with strange quarks (lepton partner $T_{2,5}^{\sigma}$, $5$ negative crossings) grants each baryon $2q^{-1}$ additional strong binding. At $q = q_0$, this gives $1.802$ Skein units per baryon.
 

@@ -1,4 +1,6 @@
 {
+ "producer": "fsh-guts/retired-probes/pairing_strand_scale/bcs_probe.py",
+ "producer_status": "retired to fsh-guts after owner card 2026-12-07 01:30Z (no numeric root solver; exact route = tower_probe.py). This witness is the record of Addendum 8 of docs/audits/2026-12-05-pairing-scale-from-strand-network.md and is not regenerated on main. Reproduce at commit 3338d184b6 (computations/probes/pairing_strand_scale/bcs_probe.py).",
  "q": "1.10997858275138",
  "dimq27": "29.42974218",
  "G_times_A_MeV": "13.213954",

@@ -612,7 +612,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -938,6 +938,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "evidence": "proof:2-12 'Evaluating the mass functional m on the Skein resolution of H gives: [the statement's formula]' — the formula is asserted, not derived (circular)",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "2b3455161acb",
+          "ts": "df34fc65d84e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:37.000Z",
+        "reviewed_sha": "4e5cb19ce75d727e5a0fd468626f2f76fd5317b8",
+        "evidence": "No longer circular: the proof now names its three unestablished inputs (T) termination in Hopf pairs and constituents, (L) linearity of m along the resolution, (V) m(K_i) = Vol(K_i)/ħ_q², and derives the formula from them (Q(q) ∈ Z[q^±1] from skein coefficients, evaluation piece by piece, torus-knot volume 0). Gap stands: the lemma is stated unconditionally, (T),(L),(V) are not proved anywhere, and rem:skein-mass-relation shows m obeys no global skein relation, so (L) needs a precise formulation. Needs a statement change (make the lemma conditional on T, L, V) or new mathematics. Lean skein_mass_from_linking is a Prop definition with only the torus specialisation derived."
+      },
+      {
+        "field_hash": {
+          "md": "6925b8dc05f5",
+          "ts": "df34fc65d84e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:53:36.000Z",
+        "reviewed_sha": "64b473c1d5b766a63e1a15138a44837f6d8cba41",
+        "evidence": "Lemma now states (T), (L), (V) as hypotheses (owner-approved). Proof derives Q(q) in Z[q^±1] from skein coefficients and (T), evaluates by (L) and (V), specialises to torus knots by volume 0, and explains why (L) is the terminal-resolution form (rem:skein-mass-relation). Every step follows from the stated hypotheses."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1439,6 +1473,40 @@
         "severity": "major",
         "evidence": "The block is a restatement of the lemma it claims to prove. lem:skein-mass-from-linking says 'Evaluating the mass functional m on the terminal Skein resolution of a hadron H gives [formula]'; this proof opens 'Evaluating the mass functional m on the Skein resolution of H gives: [the same formula, with underbraces added]' and re-glosses the same two symbol definitions verbatim.",
         "notes": "PROPOSED (structural): supply the actual derivation — how the mass functional distributes over a terminal Skein resolution, and why the linking factor enters as the Skein polynomial Q(q) — or demote the block, since as written nothing is derived. The only content beyond the restatement is the Vol(K_i) = 0 specialisation, and THAT is itself duplicated verbatim in skein-generation-proof.md, so the same three lines appear in three of the five skein blocks in this batch. The QED box sits on an assertion."
+      },
+      {
+        "field_hash": {
+          "md": "2b3455161acb",
+          "ts": "df34fc65d84e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:37.000Z",
+        "reviewed_sha": "4e5cb19ce75d727e5a0fd468626f2f76fd5317b8",
+        "evidence": "The proof no longer repeats the lemma's sentence and formula; it opens with the conditional structure and then derives the coefficient and the evaluation."
+      },
+      {
+        "field_hash": {
+          "md": "6925b8dc05f5",
+          "ts": "df34fc65d84e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:53:36.000Z",
+        "reviewed_sha": "64b473c1d5b766a63e1a15138a44837f6d8cba41",
+        "evidence": "The proof no longer restates the lemma: it opens with the idea (three hypotheses make the formula bookkeeping) and then derives the coefficient ring of Q(q) and the evaluation step by step."
       }
     ],
     "trap-performed-warmth": [

@@ -3,6 +3,7 @@ import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Algebra.Order.Field.Basic
+import QOU.Core.BraidingQuadraticOfFinrankTwo
 
 
 /-!
@@ -100,19 +101,25 @@ Kassel (1995) §VIII.3 proves this for Rep(U_q(sl_2)):
 the braiding on V_1 ⊗ V_1 has eigenvalues q (on V_2 ≅ S²V_1)
 and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
 
+/-- **The spectral step, with the braiding in it.** Let `A = End(V ⊗ V)` be
+    2-dimensional over a field `R` (a semisimple category in which `V ⊗ V` has two
+    non-isomorphic simple summands, `S²V ⊕ Λ²V`; Kassel 1995 Ch. VIII), and let the
+    braiding `β = c_{V,V} ∈ A` be non-symmetric, i.e. not a scalar. Then `β` satisfies
+    a monic quadratic `β² = a·β + b`, so it acts on each summand by a root of
+    `X² − aX − b`; two distinct eigenvalues have product `−b`
+    (`QOU.Core.BraidingQuadratic.prod_eigen_eq_neg_one_iff`), and the Hecke value
+    `λ₊·λ₋ = −1` used below is the normalisation `b = 1`.
+
+    Until 2026-12-07 this was an `axiom` with three unused `Prop` hypotheses, whose
+    conclusion `∃ λ₊ λ₋ : R_q, λ₊ ≠ 0 ∧ λ₋ ≠ 0 ∧ λ₊·λ₋ = −1` never mentioned the
+    braiding (owner card 2026-12-07, "Restate on real definitions"; bean qou-zfhp).
+    Semisimplicity and `finrank = 2` are hypotheses here, not consequences. -/
 -- Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2  §VIII.3
-axiom spectral_decomposition_of_braiding
-    (C : Type*) [Category C] [MonoidalCategory C]
-    [BraidedCategory C] [RigidCategory C]
-    (V : C)
-    -- V is "rank 2": the fundamental object of a QOU
-    (h_rank2 : Prop)
-    -- Λ²V ≅ 𝟙 (volume constraint)
-    (h_volume : Prop)
-    -- The category is semisimple
-    (h_semisimple : Prop)
-    : ∃ (lamSym lamAnti : R_q),
-        lamSym ≠ 0 ∧ lamAnti ≠ 0 ∧ lamSym * lamAnti = -1
+theorem spectral_decomposition_of_braiding
+    {R A : Type*} [Field R] [Ring A] [Algebra R A] [FiniteDimensional R A]
+    (h2 : Module.finrank R A = 2) (β : A) (hβ : β ∉ Set.range (algebraMap R A)) :
+    ∃ a b : R, β ^ 2 = a • β + algebraMap R A b :=
+  QOU.Core.BraidingQuadratic.exists_quadratic_of_finrank_eq_two h2 β hβ
 
 /-! ## Part 3: Pure algebra (no sorry, no axiom)
 

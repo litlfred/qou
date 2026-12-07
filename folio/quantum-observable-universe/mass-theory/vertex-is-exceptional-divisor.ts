@@ -1,10 +1,12 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
+export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-07", body: "Conjecture: 'supported on S_p' and 'interaction that changes quantum numbers' are not defined, and the identification of O(G_q) with the structure sheaf of S_p is assumed. The supporting argument is the Evidence paragraph." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration vertex_is_exceptional_divisor is a definition of the localisation property as a proposition and proves nothing; localisation, confinement and completeness are not formalised." },
   ],
-  label: "prop:vertex-is-exceptional-divisor",
+  label: "conj:vertex-is-exceptional-divisor",
+  renamedFrom: ["prop:vertex-is-exceptional-divisor"],
   lean: { ref: "qou:QOU.vertex_is_exceptional_divisor",
     validation: "not_checked",
   },
@@ -17,5 +19,4 @@ export default proposition({
     "def:reeb-bundle",
     "prop:braid-action-tensor",
   ],
-  proofs: ["prf:vertex-is-exceptional-divisor"],
 });

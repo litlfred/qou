@@ -35,7 +35,7 @@ theorem b_at_one_cubed : b_at_one^3 = 3 * Real.sqrt 3 / 8 := by
 
 /-- **The exact symbolic-match lemma.**
     `-2 · b(1)³ = -2 · (3·√3 / 8) = -(3·√3) / 4`. -/
--- Ref: [leitner2026] prop:q-beta-categorical-precision-ladder §"Story B c_3"
+-- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder §"Story B c_3"
 -- Ref: [leitner2026] probe_q_beta_cat_per_factor_decomposition.py (sympy symbolic match)
 theorem F3_eps6_leading_eq_neg_2b_cubed :
     -2 * b_at_one^3 = -(3 * Real.sqrt 3) / 4 := by
@@ -61,6 +61,6 @@ sympy in `probe_q_beta_cat_per_factor_decomposition.py`:
 
 This DISCHARGES the leading-order content of the
 `ThreeFoldMarkovHopfExtraction` class for the c_3 = -2 identification
-in `prop:q-beta-c3-hopf-three-fold-markov`. -/
+in `rem:q-beta-c3-hopf-three-fold-markov`. -/
 
 end QOU.BraidKnot

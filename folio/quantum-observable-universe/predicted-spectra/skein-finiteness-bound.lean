@@ -1,5 +1,7 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.Linarith
 import HeckeTemperleyLieb.QIntegerCanonical
 
@@ -73,7 +75,7 @@ theorem qInt_small_closed (q : ℝ) (hq : 1 < q) :
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
     linarith
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    (show (q ^ _ - q⁻¹ ^ _) / (q - q⁻¹) = _
+    (simp only [qInt, QOU.QInteger.qIntBal_def]
      rw [div_eq_iff hd]; field_simp; try ring)
 
 /-- The critical condition: [A-1]_q! > [2]_q^{A-1}.
@@ -116,33 +118,57 @@ theorem q_factorial_bounded_below_5 (q : ℝ) (hq : 1 < q) :
   have : (q + q⁻¹) * (q ^ 2 + 1 + q⁻¹ ^ 2) < (q + q⁻¹) ^ 3 := by nlinarith [hb2, e]
   simpa [mul_assoc] using this
 
-/-- The closed-form bound A_max(q) ~ π / √(4 ln q) — axiomatized as an
-    opaque approximation function (its asymptotics are the content of the
-    divergence/vanishing axioms below). -/
--- Ref: [leitner2026] §6/skein-finiteness-bound
-opaque A_max_approx (q : ℝ) : ℝ := 0
+/-- The closed-form bound `A_max(q) = π / √(4 ln q)`.
 
-/-- **External axiom (manuscript §6/skein-finiteness-bound):
-    A_max diverges as q → 1⁺.** -/
+    Until 2026-12-07 this was `opaque A_max_approx (q : ℝ) : ℝ := 0`, with its two
+    limits declared as axioms (`A_max_diverges_classical_axiom`,
+    `A_max_vanishes_strong_deformation_axiom`). Those axioms spoke about a hidden
+    symbol, so they said nothing about the closed form. The closed form is now the
+    definition, and both limits are theorems (owner card 2026-12-07, "Restate on real
+    definitions"; bean qou-zfhp). For `q ≤ 1` the logarithm is `≤ 0`, `Real.sqrt`
+    returns `0` and the quotient is `0` by Lean's convention; neither theorem uses
+    that range. -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-axiom A_max_diverges_classical_axiom :
-    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M
+noncomputable def A_max_approx (q : ℝ) : ℝ := Real.pi / Real.sqrt (4 * Real.log q)
 
+/-- **A_max diverges as q → 1⁺.** Witness `q = exp t` with `t = (π / (2(|M|+1)))²`. -/
+-- Ref: [leitner2026] §6/skein-finiteness-bound
 theorem A_max_diverges_classical :
-    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M :=
-  A_max_diverges_classical_axiom
+    ∀ M : ℝ, ∃ q : ℝ, 1 < q ∧ A_max_approx q > M := by
+  intro M
+  set c : ℝ := |M| + 1 with hc
+  have hc0 : 0 < c := by positivity
+  set t : ℝ := (Real.pi / (2 * c)) ^ 2 with ht
+  have ht0 : 0 < t := by positivity
+  refine ⟨Real.exp t, by simpa using Real.one_lt_exp_iff.mpr ht0 |>.trans_eq' rfl, ?_⟩
+  have hsq : Real.sqrt (4 * t) = Real.pi / c := by
+    rw [show 4 * t = (Real.pi / c) ^ 2 by rw [ht]; field_simp; ring]
+    exact Real.sqrt_sq (by positivity)
+  simp only [A_max_approx, Real.log_exp, hsq]
+  rw [div_div_eq_mul_div, mul_div_assoc, mul_div_cancel₀ c Real.pi_ne_zero]
+  have := le_abs_self M; linarith
 
-/-- **External axiom (manuscript §6/skein-finiteness-bound):
-    A_max vanishes as q → ∞.** -/
+/-- **A_max vanishes as q → ∞.** Threshold `Q = exp((π/ε)²/4)`. -/
 -- Ref: [leitner2026] §6/skein-finiteness-bound
-axiom A_max_vanishes_strong_deformation_axiom :
-    ∀ ε : ℝ, 0 < ε →
-    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε
-
 theorem A_max_vanishes_strong_deformation :
     ∀ ε : ℝ, 0 < ε →
-    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε :=
-  A_max_vanishes_strong_deformation_axiom
+    ∃ Q : ℝ, ∀ q : ℝ, q > Q → A_max_approx q < ε := by
+  intro ε hε
+  refine ⟨Real.exp ((Real.pi / ε) ^ 2 / 4), fun q hq => ?_⟩
+  have hQ0 : 0 < Real.exp ((Real.pi / ε) ^ 2 / 4) := Real.exp_pos _
+  have hq0 : 0 < q := hQ0.trans hq
+  have hlog : (Real.pi / ε) ^ 2 / 4 < Real.log q := by
+    rw [Real.lt_log_iff_exp_lt hq0]; exact hq
+  have h4 : (Real.pi / ε) ^ 2 < 4 * Real.log q := by linarith
+  have hs : Real.pi / ε < Real.sqrt (4 * Real.log q) := by
+    rw [show Real.pi / ε = Real.sqrt ((Real.pi / ε) ^ 2) from
+      (Real.sqrt_sq (by positivity)).symm]
+    exact Real.sqrt_lt_sqrt (by positivity) h4
+  have hpe : 0 < Real.pi / ε := by positivity
+  unfold A_max_approx
+  rw [div_lt_iff₀ (hpe.trans hs)]
+  calc Real.pi = ε * (Real.pi / ε) := by field_simp
+    _ < ε * Real.sqrt (4 * Real.log q) := by gcongr
 
 -- ═══════════════════════════════════════════════════════════════════
 -- Transfer matrix eigenvalue ratio = q²

@@ -1156,7 +1156,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1697,6 +1697,23 @@
         "severity": "minor",
         "evidence": "'(the canonical formalism)' appears twice as a parenthetical provenance and is meaningless read aloud: 'closes the cot theta_W gap from 2.19 pct to 0.13 pct (the canonical formalism); for k = 4 it predicts the q^{1/7} residual scale empirically verified at relative error 0.14 pct in the dim-768 spectrum (the canonical formalism).'",
         "notes": "NOT FIXED - sweep token-substitution over a script name; the original is unrecoverable from the block. Proposed: restore the producer name and its witness path. NOTE this leaves both quoted percentages without provenance, and the k=3 pair does not reconcile - see the report."
+      },
+      {
+        "field_hash": {
+          "md": "ffa80db25fd6",
+          "ts": "8d3f5a4dbf7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:30:24.000Z",
+        "reviewed_sha": "0d5d72b4b35eec4625b9296c1fd4d2f9ea230149",
+        "evidence": "The '(the canonical formalism)' parentheticals and the empirical residual remarks are gone; the proof is the arm/leg count for the corner cell and reads aloud."
       }
     ],
     "wall-base-ring-minimal": [
