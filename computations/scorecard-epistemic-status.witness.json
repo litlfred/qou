@@ -1,10 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T15:45:02.071167+00:00",
-  "commitSha": "561293aeffb8470d000db2b0aed2276cb34bb9fa",
-  "computedAt": "2026-12-07T13:22:02.232621+00:00",
-  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
+  "computedAt": "2026-12-07T16:52:09.234533+00:00",
+  "commitSha": "beea6df89de4f81e65fc6a95184fc96b3e4b1677",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -20,9 +18,7 @@
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "4044e1e5c950",
-  "scriptCommitSha": "b940df7461a1986987dfe939f4ed0f5b27d1a879",
-  "scriptHash": "bd8871f51b9f",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {

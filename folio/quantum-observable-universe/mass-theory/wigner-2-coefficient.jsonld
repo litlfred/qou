@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Wigner-2 coefficient $C_{[3,2,1]} = w_{[3,2,1]} \\cdot h/2$ from self-conjugate trace pairing",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
   "tags": [

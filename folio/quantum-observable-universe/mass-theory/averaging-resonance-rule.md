@@ -3,9 +3,9 @@ $$
   k_{\mathrm{res}}
   \;=\;
   \left\lfloor \frac{n_{\mathrm{total}}}{2} \right\rfloor
-  \;+\; \mathbb{1}_{\mathrm{wrap}}(n_{\mathrm{total}}).
+  \;+\; \mathbb{1}_{\mathrm{wrap}}(\beta).
 $$
-*The wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ adds one when the half-fill cycle closes through the :refterm[proton]{#categorical-proton} recipe's inter-nucleon interface. It is zero otherwise.*
+*The wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ adds one when the half-fill cycle closes through the :refterm[proton]{#categorical-proton} recipe's inter-nucleon interface. It is zero otherwise. It depends on the braid $\beta$, not on $n_{\mathrm{total}}$ alone: the proton and tritium braids both have $n_{\mathrm{total}} = 9$, with wrap $1$ and $0$ respectively.*
 
 ## Structural content
 

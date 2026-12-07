@@ -32,6 +32,7 @@ export default proposition({
     "def:lp-duality-hypothesis-class",
     "prop:alpha-shift-torus-knot",
   ],
+  proofs: ["prf:confinement-nf-partial-proof"],
   cites: ["schrijver1986theory", "macdonald1995"],
   lean: { ref: "qou:QOU.BraidKnot.ConfinementNFPartial.theorem_3_strong_duality" },
   tags: [

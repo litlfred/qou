@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Independent observable determinations of the aether parameter $q_0$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-aether-consistency-window"
+    "papers/quantum-observable-universe/blocks/rem-aether-consistency-window"
   ],
   "tags": [
     "extracted-table"

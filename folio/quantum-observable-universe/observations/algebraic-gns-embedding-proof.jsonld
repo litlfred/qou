@@ -16,6 +16,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-algebraic-gns-embedding"
   ],
+  "cites": [
+    "references/jones1985",
+    "references/jones1987",
+    "references/wenzl1988"
+  ],
   "text": "algebraic-gns-embedding-proof.md",
   "provenance": "authored"
 }

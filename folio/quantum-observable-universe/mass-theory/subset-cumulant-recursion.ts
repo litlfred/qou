@@ -24,6 +24,7 @@ export default proposition({
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
   ],
+  proofs: ["prf:subset-cumulant-recursion"],
   cites: [],
   tags: [
     "mass-theory",

@@ -11,10 +11,12 @@ residue $\bar\mu$ is a well-defined invariant only in $\mathbb{Z}/\Delta\mathbb{
 2. *(**Brunnian gate open**) the residue space is the full $\mathbb{Z}$ (the gate
    is open, $\Delta = 0$) **iff** all pairwise linkings vanish,
    $\ell_{12}=\ell_{13}=\ell_{23}=0$ — the Brunnian/Borromean pattern;*
-3. *(**sign-representation obstruction**) any $\Sigma_3$-equivariant linear map
-   from the pair-vector module to the sign representation is identically zero
-   over any commutative ring; the inter-cluster coupling therefore factors
-   through $|\bar\mu|$ only (no chirality-odd channel);*
+3. *(**sign-representation obstruction**) over any commutative ring $R$ in
+   which $2x = 0$ forces $x = 0$, any $\Sigma_3$-equivariant $R$-linear map
+   from the sign representation (the line spanned by $\bar\mu$) into the
+   pair-vector module $R^3$, and any such map from $R^3$ to the sign
+   representation, is identically zero; the inter-cluster coupling therefore
+   factors through $|\bar\mu|$ only (no chirality-odd channel);*
 4. *(**$\mathrm{Vol}=0$ annihilation**) the W-plane binding term
    $\mathfrak{m}_e\,\mathrm{Vol}\,q$ on a bond channel of hyperbolic volume
    $\mathrm{Vol}=0$ is identically zero.*
@@ -28,7 +30,8 @@ pattern: two $\alpha$-clusters share a Hopf-type spectator link (gate closed),
 whereas a Borromean triple of $\alpha$-clusters opens the gate.
 
 All four parts are proved, over a generic commutative ring where the
-statement permits. The companion CAL-3 class-selection statement for part (4)
+statement permits; part (3) fails in characteristic $2$, where the sign
+representation is trivial. The companion CAL-3 class-selection statement for part (4)
 is a *conditional* result: it depends on a binding-volume ledger that is an
 open input, not part of this proposition's proved content.
 

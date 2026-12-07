@@ -3,9 +3,11 @@ Band: FCC six pair-directions psi in {phi_i +- phi_j}; eps = sum sin^2 psi + (r 
 import mpmath as mp, json, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 48
-q0 = mp.mpf("1.1099785827513808")  # proton pin (committed constants value; display of the anchor only)
+q0 = Q_MP  # proton pin (display of the anchor only)
 h = q0 - 1 / q0
 half = mp.mpf(1) / 2
 ph = [(i + half) * mp.pi / M for i in range(M)]
@@ -49,4 +51,4 @@ for kind, r in cases:
     row = {"r": mp.nstr(r, 8), "mu_quarter": mp.nstr(mu(F, f), 8), "rho_g2": mp.nstr(rho(F, f, 2, d), 6), "rho_gtrue": mp.nstr(rho(F, f, g_true, d), 6), "g_true": g_true,
            "rho_f0p05": mp.nstr(rho(F, mp.mpf("0.05"), g_true, mp.mpf("0.0125")), 6)}
     out["rows"][kind + "_r=" + row["r"]] = row; print(kind, row, flush=True)
-json.dump(out, open("mixed-degree-lattice.witness.json", "w"), indent=1)
+_awj("mixed-degree-lattice.witness.json", q0_stamped(out, "proton"), indent=1)

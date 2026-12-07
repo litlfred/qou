@@ -1,13 +1,5 @@
-*Let $D \subset \mathcal{S}_p$ be a small open disc around a foundry boundary, and let*
+*Let $D \subset \mathcal{S}_p$ be a small open disc around a foundry boundary, carrying the three colour sectors $r, g, b$, indexed by $j = 0, 1, 2 \in \mathbb{Z}/3$, with colour amplitudes $c_0, c_1, c_2$. Let $\zeta = e^{2\pi i/3}$ and let $w_k = \tfrac{1}{\sqrt 3}\sum_{j} \zeta^{kj} c_j$, $k \in \mathbb{Z}/3$, be the Lagrange resolvents. Then the permutation action of $S_3$ on the three sectors agrees with its action on the Lagrange resolvents. The cyclic generator $(rgb)$ acts by $w_k \mapsto \zeta^{-k} w_k$. The transpositions act by parity reflections: each fixes $w_0$ and exchanges $w_1$ and $w_2$ up to a phase.*
 
-$$
-  \widetilde{D} = \pi_H^{-1}(D) \subset \mathcal{R}_p
-$$
-
-*denote the preimage together with the three colour-tube sections. Then:*
-
-1. **Fusion.** *$\widetilde{D}$ is a single connected topological disc with degree-$3$ ramification at the centre. The three sectors coalesce at the centre.*
-2. **Monodromy.** *The monodromy around $\partial D$ is the cyclic group $C_3 = \langle (rgb) \rangle$. The full Galois group of the regular closure is the symmetric group $S_3$.*
-3. **Comparison with Lagrange resolvents.** *The $S_3$ monodromy agrees with the $S_3$ action on the Lagrange resolvents. The cyclic generator $(rgb)$ corresponds to the cyclic permutation $w_k \mapsto \zeta w_k$. The transpositions correspond to parity reflections.*
+*Geometric reading.* The disc $D$ is pictured as follows; these two statements are a reading of the boundary geometry, not part of the proposition. (1) **Fusion.** Over the centre of $D$ the three colour-tube sections coalesce, so that the three sectors, glued along their meridian seams, form a single disc with a degree-$3$ ramification point at the centre. (2) **Monodromy.** A loop around $\partial D$ carries each sector to its cyclic successor, so the monodromy of this three-sheeted picture is the cyclic group $C_3 = \langle (rgb) \rangle$. A cover of a disc branched at one point has cyclic monodromy, so $S_3$ is not the monodromy group of this cover; it is the group obtained by adjoining the sector reflections to $C_3$.
 
 At the foundry boundary $\phi \to 0$ or $\pi$, the latitude factor $\sin\phi \to 0$ collapses the three sectors onto their common axis, fusing the meridian seams into a triple point. The resulting quotient topology is a ramified disc. A loop around $\partial D$ lifts to paths connecting each sector to its cyclic successor. The monodromy is $(rgb)$. Adjoining orientation reversals yields $S_3$. The resolvents $w_k$ derive from the color coordinates via a cube-root DFT. The permutation $(c_r, c_g, c_b) \mapsto (c_g, c_b, c_r)$ sends $w_k \mapsto \zeta^{-k} w_k$. This aligns the geometric monodromy with the algebraic $S_3$ action.

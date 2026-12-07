@@ -268,6 +268,40 @@
         "reviewed_at": "2026-11-21T08:16:53.523Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a link label renamed (rem:archimedean-image-table to its title). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: S↔L: ref resolves only to the sibling (no library decl). `tr_M₁ tr_M₂ : ℝ` are arbitrary reals and `J₁ := C * tr_M₁` (lean:53) defines the Jones value as C·tr. The theorem is then the tautology C·a/(C·b) = a/b over hypothesised values; no braid, trace or Jones polynomial appears. Several further problems. (i) The writhe factor that the docstring says belongs to C (lean:35, \"(-q^{-3/2})^{-w(β)}\") is dropped from `jonesNormFactor` (lean:40). (ii) The Gram/LP/shadow-price claim (md:11) has no Lean content; `gram_entry_proportional` is `C * x = C * x := rfl` (lean:76-77). (iii) Real-only q > 0 is gratuitous for an algebraic cancellation. S↔P: the statement asserts J_{K1}/J_{K2} = tr_M(β1)/tr_M(β2) for all β1, β2 ∈ B_n with a writhe-free C (md:1). The prf itself says C carries (-q^{-3/2})^{-w(β)} and \"cancels in ratios of braids with the same writhe\" (prf:5-6); for different writhes it is \"applied post-hoc\" (prf:7-8). The statement therefore claims more than is proved: an equal-writhe hypothesis is missing. The \"global scalar\" claim for G_ij = tr_M(b_i b_j) (md:11) fails for the same reason, since the correction depends on w(b_i)+w(b_j) and is not global. The loop prefactor q^{1/2}+q^{-1/2} is also the one retracted under convention D in markov-pair-z2.ts:34."
+      },
+      {
+        "field_hash": {
+          "md": "0c8f72776028",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:07.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Statement now carries the writhe factor and gives the equal-writhe case as a special case, so the missing-hypothesis objection is resolved. Proof: C(n,q) != 0 for q>0 and tr_M(beta_2) != 0 make the ratio defined; C cancels; framing powers combine to (-q^{-3/2})^{w2-w1}; equal writhes give 1. Gram/LP claim: G, t defined from tr_M alone (no writhe or C enters), and a positive rescaling of tr_M leaves ratios, the LP optimum and optimality conditions invariant while scaling y*. Lean divergence noted: markov_trace_ratio_exact drops the writhe factor and proves only the C-cancellation (equal-writhe case) over abstract reals; gram_entry_proportional is rfl."
+      },
+      {
+        "field_hash": {
+          "md": "2e9d02de52af",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:18.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Re-stamp after final wording of the LP sentence. Statement carries the writhe factor; proof: C != 0 for q>0, C cancels, framing powers combine to (-q^{-3/2})^{w2-w1}, equal writhes give 1; G and t are built from tr_M alone, and a positive rescaling of tr_M preserves ratios, the LP optimum and optimality while scaling y*. Lean divergence: markov_trace_ratio_exact proves only the C-cancellation (equal-writhe case) over abstract reals."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -1171,7 +1205,7 @@
           "in_degree": 0,
           "cone_size": 169,
           "depth": 34,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1508,6 +1542,40 @@
         "severity": "minor",
         "evidence": "'For all optimisation consumers — the canonical formalism, the canonical formalism, the canonical formalism — the ratios are exact' is a three-item list whose items are IDENTICAL. It is a degenerate triple produced by sweep damage: three distinct script names were each overwritten with the placeholder 'the canonical formalism'.",
         "notes": "Proposed: restore the three real consumer script names from git history (git log -p on this file), or collapse to 'For every optimisation consumer'. Also repair the preceding 'The\\nthe canonical formalism\\nreturns ...' (duplicated article + fourth placeholder). Structural: needs the original script names, not a prose edit."
+      },
+      {
+        "field_hash": {
+          "md": "0c8f72776028",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:07.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "The degenerate triple ('the canonical formalism' x3) is gone; the proof has no lists of three."
+      },
+      {
+        "field_hash": {
+          "md": "2e9d02de52af",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:18.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Degenerate triple gone; no lists of three."
       }
     ],
     "trap-closing-aphorism": [
@@ -1714,6 +1782,40 @@
         "severity": "minor",
         "evidence": "The Consequence paragraph does not parse aloud at all: 'The / the canonical formalism / returns Markov-trace-normalised values at SU(2)' has a duplicated article and no subject noun, and the consumer list repeats one phrase three times. This is sweep damage, not authored syntax.",
         "notes": "Same fix as trap-triples: four occurrences of 'the canonical formalism' in this block stand in for script names. Recover from history."
+      },
+      {
+        "field_hash": {
+          "md": "0c8f72776028",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:07.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "The unparseable Consequence paragraph is gone; every sentence of the rewritten proof reads aloud."
+      },
+      {
+        "field_hash": {
+          "md": "2e9d02de52af",
+          "ts": "c8dda3075516"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:18.000Z",
+        "reviewed_sha": "b7fded9060d3f8694236b900b244d9d0a4a39e53",
+        "evidence": "Unparseable Consequence paragraph gone; all sentences read aloud."
       }
     ],
     "wall-base-ring-minimal": [

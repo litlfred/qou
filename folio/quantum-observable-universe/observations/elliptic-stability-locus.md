@@ -78,7 +78,7 @@ Identifying $X = t$, the coefficients compare as follows:
 | $X^1$ | $c^2p^2 + cp + 1$ | $0$ | never for real $cp$ (discriminant $-3$) |
 | $X^0$ | $-cp(c^2p^2 + 2cp + 2)$ | $-2p$ | only on $c^3p^2 + 2c^2p + 2c = 2$ |
 
-The constant-term condition $c^3p^2 + 2c^2p + 2c = 2$ has, at $c = \lambda_C/(2a_{\mathrm{asym}}) \approx 0.0145158337$ (the asymmetry constant of [neutron prediction comparison](#prop:neutron-prediction-comparison)), the positive root $p \approx 736.8$, far beyond the heaviest known element ($Z = 118$). The linear coefficient never agrees. So under $X = t$ the two cubics share only their quadratic coefficient.
+The constant-term condition $c^3p^2 + 2c^2p + 2c = 2$ has, at $c = \lambda_C/(2a_{\mathrm{asym}}) \approx 0.0145158337$ (the asymmetry constant of [neutron prediction comparison](#rem:neutron-prediction-comparison)), the positive root $p \approx 736.8$, far beyond the heaviest known element ($Z = 118$). The linear coefficient never agrees. So under $X = t$ the two cubics share only their quadratic coefficient.
 
 **Affine obstruction.** No other identification does better. Removing the quadratic term writes a monic cubic as $Y^3 + PY + Q$, and a change of variable $X \mapsto \alpha X + \beta$ with $\alpha, \beta \in \mathbb{C}$, $\alpha \neq 0$, sends $(P, Q) \mapsto (\alpha^2 P, \alpha^3 Q)$. Hence
 
