@@ -40,3 +40,19 @@ No edge-class rule closes the extensive deficit: under every rule the residual k
 ## Next
 
 TF needs a compiled Lean class (edge share as a function of link-closure fraction, no instance) before it could be a Conditional row, and an owner go. The open item is a derivation of the endpoint values per closure class, for example from a Turaev–Viro state sum on the tet-oct honeycomb with octahedral 6j-type cell weights.
+
+## Follow-up 1: six-port cell budget (W6) for the extensive term, negative (scope a)
+
+Preregistration `computations/probes/edge_link_closure_w6/PREREGISTRATION.md` (committed before the run). Under the contact budget (PR 12115) the edges are already uncapped, so W6 (`BondUsesOneFundamentalPort`, a port budget of 6) acts only on the face, tetrahedron and hinge cells. Recomputing every cell cap with 6 ports:
+
+| rule | mean % | weighted % | mean signed MeV | residual volume coeff. MeV |
+|---|---:|---:|---:|---:|
+| TF (cells on 3 ports) | 3.60 | 2.12 | −9.9 | +1.71 |
+| TF6 (cells on 6 ports) | 62.6 | 66.5 | +708.7 | −5.99 |
+| S06 (edges 1/2, cells on 6 ports) | 58.8 | 63.0 | +671.0 | −5.76 |
+
+The bulk cell caps double (degree 12: min(1, 6/12) vs min(1, 3/12)), and the cells then over-bind by about 2.7 MeV per nucleon beyond the missing extensive part. W6 on the cells fails both bars; the extensive term is not a port-count change on the cells. ⁴He is unchanged (degree 3), as predicted.
+
+## Follow-up 2: N = Z odd-odd staggering, negative (scope a)
+
+Lead from the light-nuclei thread (PR 12670). Preregistration `PREREGISTRATION-oddodd.md`. On the 13 odd-odd N = Z nuclides ¹⁰B … ⁵⁸Cu with four even-even diagonal neighbours, Δ = B(Z,N) − ¼ΣB(Z±1,N±1), mean: S0 +3.88, L1 +3.86, TB +3.82, TF +3.83 MeV; AME −1.85 MeV. No edge rule flips the sign; they move Δ by under 0.06 MeV, as predicted. The wrong-sign N = Z cusp comes from proton/neutron placement and the like/unlike pair weights, which every edge-share rule shares. Output `computations/probes/edge_link_closure/oddodd.out.txt`.
