@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-crossing-energy-decomposition",
     "papers/quantum-observable-universe/blocks/def-crossing-energy"
   ],
+  "leanRef": "qou:QOU.Braiding.crossing_energy_decomposition",
   "text": "crossing-energy-decomposition-proof.md",
   "provenance": "authored"
 }

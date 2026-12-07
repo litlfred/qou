@@ -996,7 +996,7 @@
           "in_degree": 0,
           "cone_size": 16,
           "depth": 7,
-          "pagerank": 7.4e-05,
+          "pagerank": 0.000074,
           "edge_span_max": 15,
           "edge_span_mean": 9,
           "worst_target": ""
@@ -1330,7 +1330,7 @@
         },
         "reviewed_at": "2026-08-15T21:02:24.194Z",
         "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
-        "evidence": "'not a single pair-independent map \u2014 that is refuted \u2014 but a coherently indexed one' states the proved refutation vs the proved coherence \u2014 substantive mathematical contrast."
+        "evidence": "'not a single pair-independent map — that is refuted — but a coherently indexed one' states the proved refutation vs the proved coherence — substantive mathematical contrast."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -1384,7 +1384,7 @@
         "reviewed_at": "2026-08-15T10:30:58.538Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "8 stylistic spaced dashes in 512 words (1.56/100w) \u2014 restructure into sentences"
+        "evidence": "8 stylistic spaced dashes in 512 words (1.56/100w) — restructure into sentences"
       },
       {
         "field_hash": {
@@ -1623,7 +1623,7 @@
         "reviewed_at": "2026-08-15T10:30:58.538Z",
         "reviewed_sha": "d9f7c56205748eec9bda9f65ab3c4a21fac3e27d",
         "severity": "minor",
-        "evidence": "2 sentence(s) over 60 words \u2014 written for the eye, not the ear; split"
+        "evidence": "2 sentence(s) over 60 words — written for the eye, not the ear; split"
       },
       {
         "field_hash": {
@@ -1639,7 +1639,7 @@
         "reviewed_at": "2026-08-15T21:02:24.573Z",
         "reviewed_sha": "edd7ff1e13299fd2295da5346560d43ca7b9b636",
         "severity": "minor",
-        "evidence": "Lines 21-56 are a single ~450-word paragraph of chained absolute constructions, e.g. 'the indicator state of the longest cell element of one pair being read into the isotypic slot by that pair's assignment and annihilated by the other's' \u2014 parses on the page, stalls aloud.",
+        "evidence": "Lines 21-56 are a single ~450-word paragraph of chained absolute constructions, e.g. 'the indicator state of the longest cell element of one pair being read into the isotypic slot by that pair's assignment and annihilated by the other's' — parses on the page, stalls aloud.",
         "notes": "proposed: split into 4-5 paragraphs (generalisation beyond the two rungs; kernel exactness + pair-independence failure; the two coherence edge classes + the pair-swap exception; groupoid assembly), converting the two longest absolute constructions into finite clauses; no math change."
       }
     ],
@@ -1662,8 +1662,42 @@
         "reviewed_at": "2026-08-15T21:15:41.696Z",
         "reviewed_sha": "0dd491577c9b9461f7ef4574271d009a5b5126e5"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5754689c2844",
+          "ts": "44911e7598c5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:34:21.871Z",
+        "reviewed_sha": "0bd3b64384376369011b23d191b7260ff96d4f9b",
+        "severity": "minor",
+        "evidence": "lean.ref tauAssignment_tower_natural proves item 4 exactly (with _bar and tauAssignmentH4_surjective for item 5); not vacuous: TauAssignmentData carries discharged kills_nilpotent and rho_compat. Items 1-3 and the Moreover paragraph are proved in other declarations (iota34_mulσ₀/σ₁, iota34_monodromyN, trM4_iota34_stabilizes, iotaPar_monodromyN, tauAssignment_pair_dependent, tauAssignment_diagram_coherent, tauAssignment_swap_no_target_transition, tauAssignmentGroupoidNat, tauAssignment_paste) that the single ref does not name; no declaration proves the H4 non-injectivity on the 12-dimensional cokernel.",
+        "notes": "Fix: add a bundling theorem tauAssignment_tower_square conjoining the item 1-5 declarations and point statement and proof at it; prove the H4 non-injectivity or soften that sentence; drop the stale 'NO instance is declared' docstring line."
+      },
+      {
+        "field_hash": {
+          "md": "5754689c2844",
+          "ts": "e8e58fba031a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:56:34.781Z",
+        "reviewed_sha": "8e6d914c30c5d398cdb4e1bb2118123f2b11652e",
+        "notes": "Independent re-review at 8e6d914c30. tauAssignment_tower_square conjoins iota34_mulσ₀/σ₁, iota34_monodromyN, trM4_iota34_stabilizes, tauAssignment_tower_natural(_bar), tauAssignmentH4_surjective and tauAssignmentH4_not_injective_on_coker: items 1-5 exactly. Non-injectivity checked by hand: (Nw)(6) + i(Nw)(8) = 0 rules out Nw = e_6, and tau_4(e_6) = 0. The general-Coxeter paragraph is formalised in the declarations the proof's closing paragraph now names (pair_dependent, diagram/conj_coherent, swap_no_target_transition, groupoid naturality, paste, cellMarkovTrace_pairCoherent). Compiles; standard axioms only."
+      }
     ]
   },
-  "updated_at": "2026-08-15T21:15:41.696Z",
+  "updated_at": "2026-12-07T20:56:34.781Z",
   "$expired": "Entries whose notes begin with [EXPIRED-NO-FIELD-HASH] carry no field_hash, so they record no block version and adjudicate nothing. They are retained as a historical record, not as live verdicts. The drain queue already treats them as not-fresh and has re-queued the block. See bean qou-pwut."
 }
