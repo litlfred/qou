@@ -2,7 +2,7 @@
 
 The idea is that the edge equations use only the multiplicative structure of the shape parameters. A real shape $z \notin \{0,1\}$ has well-defined edge parameters
 $$
-z' = \frac{1}{1-z}, \qquad z'' = 1 - \frac1z,
+z' = \frac{1}{1-z}, \qquad z'' = 1 - \frac{1}{z},
 $$
 so nothing prevents the equations from being satisfied by real numbers. Volume, on the other hand, is a sum of Lobachevsky functions of the arguments of these parameters, and real numbers have argument $0$ or $\pi$. So a real solution is a genuine solution of the equations and has volume zero at the same time.
 
