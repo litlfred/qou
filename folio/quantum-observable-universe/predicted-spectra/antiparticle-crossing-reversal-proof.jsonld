@@ -12,7 +12,7 @@
   ],
   "label": "prf:antiparticle-crossing-reversal",
   "kind": "proof",
-  "title": "Proof of crossing reversal, time reversal and the antiparticle",
+  "title": "Proof of crossing reversal, braid inversion and the antiparticle",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal",
     "papers/quantum-observable-universe/blocks/def-crossing-energy",
