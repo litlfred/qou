@@ -36,3 +36,73 @@ advection), `D := ℏ/(2m)` (Nelson's diffusion constant).
 
 Out of scope, stated before the run: no claim that `m` (or the fluid chart) cannot be fixed by
 some construction not in the corpus (scope (a)).
+
+## 2. Results (probe run after the commit above; 18/18 checks as registered)
+
+Output: `computations/probes/nu_q_which_half/probe.out`. One implementation fix before the
+recorded run, not a change of any check: sympy's `re`/`im` do not resolve on undefined functions,
+so P1 now splits the residual by the coefficient of `J` (first run: P1 reported FAIL for that
+reason; the printed residual shows the split holds).
+
+| # | result |
+|---|---|
+| P1 | holds: real part is the Hamilton–Jacobi equation `∂_tS + (κ/ℏ²)S'² + V − κa''/a = 0`, imaginary part is continuity for `u = S'/m` |
+| P2 | holds: `c_v = κ/m = 2D²` for every `κ, ℏ`. `nelson_consistency` is this identity at `c_v = ℏ_q²/2`, so it constrains nothing by itself |
+| P3 | holds: `D = κ/ℏ`, `D·m/ℏ = ½` for every `κ, ℏ` |
+| P4 | (i) `½`; (ii) `ℏ_q/2`; (iii) `ℏ_q/2`, as registered |
+| P5 | holds: `t ↦ λt` sends `D ↦ D/λ`, keeps `D·m/ℏ = ½` |
+| P6 | holds: `m₊ = 1/(1+q²)` solves the #13051 §9 quadratic on `q⁴g₀₀ = q²g₊₊ + g₋₋` |
+| P7 | holds: `m₊ = q⁻¹/[2]_q = p₋ = r/(p+r)` and `m₋ = q²/(1+q²) = p/(p+r)` |
+| P8 | as expected, not equal: `ℏ_q m₊ − ℏ_q/2 = −(q−1)²(q+1)/(2q(q²+1)) = −ε²/2 + O(ε³)`, `ε = q − 1` |
+| P9 | holds: one walker's master equation is `s·Δ + a·drift` with `s = (p+r)/2` |
+
+## 3. What is derived and what is a choice
+
+Write `c` for the fluid time that one unit of the Reeb parameter `s` of
+`rem:schrodinger-jet-coaction` lasts (`t = c·s`). Then `Jℏ_q∂_s = J(cℏ_q)∂_t`, and by P3 with
+`κ = ℏ_q/2`:
+
+**`ν_q = D = κ/(cℏ_q) = 1/(2c)`.**
+
+1. **Derived (given ν = D): the ½.** `D·m/ℏ = ½` holds for every normalisation (P3, P5). It is
+   Nelson's ½, the same as the ½ of `Ĥ_q = −½ℏ_qΔ_q` and, on a lattice, the ½ of the symmetric
+   part `s = (p+r)/2` of a walk (P9, route B*). It does not depend on `q`.
+2. **Derived (given ν = D and the chart): the ℏ_q.** `ν_q = ℏ_q/2` exactly when `c = 1/ℏ_q = t_P`,
+   i.e. when `s` counts Planck steps and each step lasts the Planck time `t_P` of
+   `information-theory/discrete-planck-step.md` (P4 (iii)). With `ℓ_P = ℏ_q t_P = 1` this reads
+   `ν_q = ℓ_P²/(2t_P)`: one Planck length per Planck time, Einstein–Smoluchowski in one direction.
+3. **The choice is the chart `c`.** The corpus gives no single reading of `s`: taking `t = s`
+   gives `ν_q = ½` (P4 (i), the value route B* found), and other readings of "one Reeb circuit is one
+   unit of time" give other values. ν has units of length²/time, so no pure number for it is
+   chart-free (P5). That is the precise sense in which `ν_q = ℏ_q/2` is a choice: one named
+   reading, `t = t_P·s`, not an extra constant.
+4. **No m = 1 is needed** (owner's rule *"it m=1 is result---- warn me"*). The m = 1 form of
+   `rem:madelung-fluid` (`ψ = √ρ e^{JS/ℏ_q}`, `½|∇S|²`) and the chart reading (iii)
+   (`ℏ = 1`, `m = 1/ℏ_q`) differ only by rescaling the phase `S`. They give the same velocity
+   equation (`c_v = 2D² = ℏ_q²/2`, P2) and the same circulation quantum `2πℏ/m = 2πℏ_q`. The
+   option-M conflict of 2026-11-30 is therefore a chart mismatch, not two masses.
+5. **The identification ν = D stays a modelling step.** It is exact in the Euclidean reading
+   (route C, `EuclideanColeHopf.lean`) or with the forward stochastic derivative (route D); in real
+   time the Bohm term is conservative and ν is independent of it (options memo §3, route C).
+
+## 4. Is the spinor q-half the same ½?
+
+No. The lift factor of #13051 §9, `m₊ = q⁻¹/[2]_q`, is the q-dimension share of one weight of
+the 2-dimensional representation. It equals the corpus Hecke coin `p₋` and the left-hop share of
+the forced ASEP rates, and `m₋` the right-hop share (P7): the spin lift's chirality split and the
+crossing's hop split are one split, `1 = q⁻¹/[2]_q + q/[2]_q`. The ½ of ν is the symmetric
+average `(p+r)/2` (P9), which stays exactly ½ for every `p/r`. Using the q-half instead would give
+`ν = ℏ_q/(1+q²)`, which differs from `ℏ_q/2` at order `(q−1)²` (P8); nothing in the corpus selects it.
+
+The ½ of #13054 part (e) is a third object: with each edge counted once the identity reads
+`Σ K_s²Q_s = Σ_edges κ(dK)²`, coefficient 1. The ½ appears only after the bulk Madelung
+normalisation `κ = ℏ²/2m`, which is item 1 above.
+
+## 5. Owner-gated follow-ups (no content edited)
+
+- `def:q-navier-stokes` says ν_q "stems exclusively from the aether parameter; it is an induced
+  parameter". On this memo, it would read: `ν_q = 1/(2c)`, equal to `ℏ_q/2` under the reading
+  `t = t_P·s`, given ν = D.
+- `rem:madelung-fluid` / `rem:hamilton-jacobi-phase` could state the chart in which
+  `Q_q = −(ℏ_q²/2)Δ_q√ρ/√ρ` follows from `rem:schrodinger-jet-coaction`.
+- `def:q-heat-equation` (`t` in Planck steps) should be checked against the same chart.
