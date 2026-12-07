@@ -62,3 +62,20 @@ Preregistration [`PREREGISTRATION.md`](../../computations/probes/nuclear_length_
 - **T3 (scored rows, analytic).** The reading lengthens every nuclear length by 0.087 %, so it moves a 1/R term by −0.087 % and a 1/R² term by −0.17 %, below 0.1 point on every headline. The scored rows cannot test it.
 
 **Verdict.** The Planck-step reading has no corpus derivation, is not exact, and is not distinguished from look-alikes on a modest grid. It stays a conjecture with no instance (`PlanckStepNuclearLength`) and a recorded selection hazard. What is proved stands: one nuclear length (§1) and no tower nuclear length (§2). The nuclear length is recorded on the N-table as **N47** (N46 is taken by the polynomial-growth row of PR #13006).
+
+## 8. Which network the aether is, and its shunt (owner "Go" 17:43:34Z)
+
+Preregistration [`PREREGISTRATION_AETHER_SHUNT.md`](../../computations/probes/nuclear_length_from_q0/PREREGISTRATION_AETHER_SHUNT.md), committed alone first (`3ffb1e3e8`). Code `aether_shunt.py`, output `aether_shunt.out.txt`.
+
+**Corpus first.** The corpus defines the aether as a categorical object A with parameter q (`def:aether-parameter`). No block identifies it with a graph. The two networks the corpus does carry are the colour ladder (the A_∞ fusion graph of U_q(sl₂): sites are colour levels; `colour-ladder-massive-kenyon-chain`, Lean `MassiveKenyonChain`) and the nucleon FCC lattice of the binding pipeline.
+
+**Lean (proved, ring-first):** `shunt_iff_decay`: on a chain with unit hops, the geometric profile tⁿ solves the source-free equation iff m² = t + t⁻¹ − 2. So a shunt and a decay per hop fix each other. `sl3_shunt`: [3]_q − 3 = (q − q⁻¹)².
+
+| reading | result | prediction |
+|---|---|---|
+| R1 colour ladder, hop = colour level, t = q | m² = [2] − 2 = (q−1)²/q = 0.01090, derived | held: consistent, carries no length |
+| R2 nucleon lattice with t = q per spacing | range 1/ln q₀ = 9.58 spacings, against the ruled 1/3 (×28.75) | held: fails |
+| R3 nucleon spacing = n colour levels | n = 3/ln q₀ = 28.752, 0.248 from an integer | held: not an integer |
+| R4 sl₃ fusion graph | m² = (q − q⁻¹)² = 0.0437, an identity | held: no length |
+
+**Verdict.** The corpus answer to "which network" is the colour ladder, and its shunt is derived: m² = [2]_q − 2. That network's hop is a colour level, not a distance, so it carries no length, as the quantum-pressure thread said. Reading the aether as the nucleon lattice does not work with the ruled bond range: one nucleon spacing would have to be 28.75 colour levels, which is not a whole number. A nucleon-lattice shunt would be 2cosh 3 − 2 = 18.1, where e³ comes from the ruled range and not from q. So the aether network does not supply the nuclear length either, and gap 3 stays the one datum of §1 (N47).

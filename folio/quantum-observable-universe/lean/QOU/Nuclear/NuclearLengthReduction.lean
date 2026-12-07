@@ -86,4 +86,32 @@ theorem PlanckStepNuclearLength.pion_mass {K : Type*} [CommRing K] [IsDomain K]
 
 end PlanckStep
 
+section AetherShunt
+
+variable {K : Type*} [CommRing K]
+
+/-- On a chain with unit hop weight and shunt `m²`, the source-free equation
+`(2 + m²)·g(n+1) = g(n) + g(n+2)` read on a geometric profile `g(n) = tⁿ` factors through
+`t² − (2 + m²)t + 1`. -/
+theorem chain_geometric (m2 t : K) (n : ℕ) :
+    t ^ n + t ^ (n + 2) - (2 + m2) * t ^ (n + 1) = t ^ n * (t ^ 2 - (2 + m2) * t + 1) := by
+  ring
+
+/-- **Shunt and decay per hop determine each other.** For a unit `t` with inverse `u`, the geometric
+profile solves the chain equation iff `m² = t + t⁻¹ − 2`. With `t = q` this is the colour-ladder shunt
+`[2]_q − 2` (`MassiveKenyonChain.mass_sq`). -/
+theorem shunt_iff_decay (m2 t u : K) (htu : t * u = 1) :
+    t ^ 2 - (2 + m2) * t + 1 = 0 ↔ m2 = t + u - 2 := by
+  constructor
+  · intro h
+    linear_combination (-u) * h + (t - 2 - m2) * htu
+  · intro h
+    linear_combination (-t) * h - htu
+
+/-- The same Perron-value rule on the `sl₃` fusion graph gives the shunt `[3]_q − 3 = (q − q⁻¹)²`. -/
+theorem sl3_shunt (q u : K) (hqu : q * u = 1) : (q ^ 2 + 1 + u ^ 2) - 3 = (q - u) ^ 2 := by
+  linear_combination 2 * hqu
+
+end AetherShunt
+
 end QOU.Nuclear.NuclearLengthReduction
