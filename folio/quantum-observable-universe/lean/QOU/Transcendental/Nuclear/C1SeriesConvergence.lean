@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecificLimits.Normed
+import QOU.Core.C1SeriesCoeffs
 
 /-!
 # Where the C1 series solutions converge
@@ -60,7 +61,7 @@ from zero.
   is pinned by the `θ_p` zeros, not by this radius.
 * ~~**That these series solve the q-difference equation.**~~ **Partly closed
   2026-08-08**: both recursions are now *derived* from the operator — see the
-  section at the bottom of this file (`zeroCoeffAt_eq_zero_iff`,
+  section of `QOU.Core.C1SeriesCoeffs` (`zeroCoeffAt_eq_zero_iff`,
   `infCoeffAt_eq_zero_iff`), with the coefficient collections machine-checked
   symbolically. What is still open is that these series, times their theta
   prefactors, are the *canonical* solutions at `0` and `∞` — the normalisation
@@ -152,19 +153,9 @@ theorem summable_of_norm_coeff_le {a : ℕ → ℂ} {M : ℝ} (hM : ∀ k, ‖a 
 
 /-! ### The C1 `0`-side series -/
 
-/-- The `0`-side recursion's ratio, `t²p^{2k} / (t²p^{2k} + (q−1)tp^k + (q−1))`. -/
-noncomputable def zeroSideRatio (p q t : ℂ) (k : ℕ) : ℂ :=
-  t ^ 2 * p ^ (2 * k) / (t ^ 2 * p ^ (2 * k) + (q - 1) * t * p ^ k + (q - 1))
-
 /-- The relative size of the subleading part of the denominator. -/
 noncomputable def zeroSideTail (p q t : ℂ) (k : ℕ) : ℂ :=
   ((q - 1) * t * p ^ k + (q - 1)) / (t ^ 2 * p ^ (2 * k))
-
-/-- `0`-side coefficients: `g₀ = 1`, `g₁ = 0`, `g_{k+2} = ratio(k+2)·g_k`. -/
-noncomputable def zeroSideCoeff (p q t : ℂ) : ℕ → ℂ
-  | 0 => 1
-  | 1 => 0
-  | (k + 2) => zeroSideRatio p q t (k + 2) * zeroSideCoeff p q t k
 
 lemma zeroSideRatio_eq (p q t : ℂ) (ht : t ≠ 0) (hp : p ≠ 0) (k : ℕ) :
     zeroSideRatio p q t k = (1 + zeroSideTail p q t k)⁻¹ := by
@@ -172,7 +163,7 @@ lemma zeroSideRatio_eq (p q t : ℂ) (ht : t ≠ 0) (hp : p ≠ 0) (k : ℕ) :
   have hsplit : (1 : ℂ) + zeroSideTail p q t k
       = (t ^ 2 * p ^ (2 * k) + ((q - 1) * t * p ^ k + (q - 1))) / (t ^ 2 * p ^ (2 * k)) := by
     rw [zeroSideTail]; field_simp
-  rw [hsplit, inv_div, zeroSideRatio]
+  rw [hsplit, inv_div, zeroSideRatio, Ring.inverse_eq_inv', div_eq_mul_inv]
   congr 1
   ring
 
@@ -386,18 +377,6 @@ theorem summable_of_two_step_geometric {a : ℕ → ℂ} {D ρ : ℝ} {K : ℕ}
 
 /-! ### The C1 `∞`-side series -/
 
-/-- Denominator of the `∞`-side recursion, `T²p³(1/p)^{2k} + (1−p²)`. -/
-noncomputable def infSideDen (p T : ℂ) (k : ℕ) : ℂ :=
-  T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * k) + (1 - p ^ 2)
-
-/-- `∞`-side coefficients: `h₀ = 1` and the two-term recursion of
-`computations/qbeta/c3_w2_c1_pole_divisor.py`. -/
-noncomputable def infSideCoeff (p T : ℂ) : ℕ → ℂ
-  | 0 => 1
-  | 1 => (-T * (1 - p ^ 2)) / infSideDen p T 1
-  | (k + 2) => (-T * (1 - p ^ 2) * (p⁻¹) ^ (k + 1) * infSideCoeff p T (k + 1)
-                + T ^ 2 / p * (p⁻¹) ^ (2 * k) * infSideCoeff p T k) / infSideDen p T (k + 2)
-
 private lemma norm_inv_pow (p : ℂ) (m : ℕ) : ‖(p⁻¹) ^ m‖ = (‖p‖⁻¹) ^ m := by
   rw [norm_pow, norm_inv]
 
@@ -442,7 +421,7 @@ theorem summable_infSideCoeff (p T : ℂ) (hp : 1 < ‖p‖) (hp2 : p ^ 2 ≠ 1)
       rw [norm_mul, norm_mul, norm_pow, norm_pow, norm_inv_pow]
     have hge := norm_sub_norm_le (1 - p ^ 2) (-(T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2))))
     rw [norm_neg, sub_neg_eq_add, hx] at hge
-    rw [infSideDen]
+    rw [infSideDen, Ring.inverse_eq_inv']
     calc E / 2 ≤ E - ‖T‖ ^ 2 * ‖p‖ ^ 3 * ρ ^ (2 * (k + 2)) := by linarith
       _ ≤ ‖1 - p ^ 2 + T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2))‖ := hge
       _ = ‖T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2)) + (1 - p ^ 2)‖ := by rw [add_comm]
@@ -491,7 +470,8 @@ theorem summable_infSideCoeff (p T : ℂ) (hp : 1 < ‖p‖) (hp2 : p ^ 2 ≠ 1)
     nlinarith [b1, b2]
   have heq : infSideCoeff p T (k + 2)
       = (-T * (1 - p ^ 2) * (p⁻¹) ^ (k + 1) * infSideCoeff p T (k + 1)
-         + T ^ 2 / p * (p⁻¹) ^ (2 * k) * infSideCoeff p T k) / infSideDen p T (k + 2) := rfl
+         + T ^ 2 / p * (p⁻¹) ^ (2 * k) * infSideCoeff p T k) / infSideDen p T (k + 2) := by
+    rw [infSideCoeff, Ring.inverse_eq_inv', div_eq_mul_inv, div_eq_mul_inv]
   rw [heq, norm_div, div_le_iff₀ hdpos]
   calc ‖-T * (1 - p ^ 2) * (p⁻¹) ^ (k + 1) * infSideCoeff p T (k + 1)
         + T ^ 2 / p * (p⁻¹) ^ (2 * k) * infSideCoeff p T k‖
@@ -528,44 +508,11 @@ brackets polynomial — via the functional equation `θ_p(pw) = w·θ_p(w)`:
 That these collections really *are* those coefficients, and that solving them
 returns `gc()` and `hc()` verbatim, is machine-checked symbolically in
 `computations/qbeta/c3_w2_c1_side_recursions_derived.py` (4/4). The two theorems
-below prove, in general, that each collection vanishes iff its recursion holds.
+`QOU.Core.C1SeriesCoeffs` proves, over a commutative ring, that each collection vanishes iff
+its recursion holds.
 
 **Still not established**: that these series, times their theta prefactors, are
 the *canonical* solutions at `0` and `∞` — that is `qou-c1ln` row 4. What is
 established is that the recursions are forced by the operator. -/
-
-section Derived
-
-variable {K : Type*} [Field K]
-
-noncomputable def infCoeffAt (p T : K) (h : ℕ → K) (k : ℕ) : K :=
-  T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2)) * h (k + 2)
-    - T ^ 2 / p * (p⁻¹) ^ (2 * k) * h k
-    - (p ^ 2 - 1) * T * (p⁻¹) ^ (k + 1) * h (k + 1)
-    - (p ^ 2 - 1) * h (k + 2)
-
-theorem infCoeffAt_eq_zero_iff (p T : K) (h : ℕ → K) (k : ℕ) :
-    infCoeffAt p T h k = 0
-      ↔ (T ^ 2 * p ^ 3 * (p⁻¹) ^ (2 * (k + 2)) - (p ^ 2 - 1)) * h (k + 2)
-          = (p ^ 2 - 1) * T * (p⁻¹) ^ (k + 1) * h (k + 1)
-            + T ^ 2 / p * (p⁻¹) ^ (2 * k) * h k := by
-  rw [infCoeffAt, ← sub_eq_zero]
-  constructor <;> intro h1 <;> linear_combination h1
-
-noncomputable def zeroCoeffAt (p t : K) (g : ℕ → K) (k : ℕ) : K :=
-  t ^ 2 * p ^ (2 * (k + 2)) * g k
-    - t ^ 2 * p ^ (2 * (k + 2)) * g (k + 2)
-    - (p ^ 2 - 1) * t * p ^ (k + 2) * g (k + 2)
-    - (p ^ 2 - 1) * g (k + 2)
-
-theorem zeroCoeffAt_eq_zero_iff (p t : K) (g : ℕ → K) (k : ℕ) :
-    zeroCoeffAt p t g k = 0
-      ↔ (t ^ 2 * p ^ (2 * (k + 2)) + (p ^ 2 - 1) * t * p ^ (k + 2) + (p ^ 2 - 1))
-            * g (k + 2)
-          = t ^ 2 * p ^ (2 * (k + 2)) * g k := by
-  rw [zeroCoeffAt, ← sub_eq_zero]
-  constructor <;> intro h1 <;> linear_combination -h1
-
-end Derived
 
 end QOU.QBeta.C1Series

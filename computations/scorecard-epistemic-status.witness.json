@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T00:32:38.031914+00:00",
-  "commitSha": "123f81e5e2bda11a784cf2b347541a2b393b816c",
+  "computedAt": "2026-12-07T01:46:00.514596+00:00",
+  "commitSha": "6a1aaa4964fe0d0f39656b16e855bc7f4bde3d1a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4d4d92780dd5",
-  "scriptCommitSha": "d4b2d747a1bfcb204924d6c55547187b2a29e5e1",
+  "scriptHash": "421cd3a8ce68",
+  "scriptCommitSha": "cb9ffcec124aa0de702ba81254d495b5c1c4faba",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,7 +28,6 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
-    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -350,7 +349,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/EdgeShareIsMarkovPowerOfCellsUncapped.lean",
         "basis_excerpt": "class EdgeShareIsMarkovPowerOfCellsUncapped",
-        "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; REGRESSION: light nuclei A<=20 worsen from 14.3 to 27.3 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
+        "gloss": "conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
