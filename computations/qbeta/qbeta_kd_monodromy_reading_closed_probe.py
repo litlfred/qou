@@ -83,7 +83,6 @@ SCOPE. Scope-(a). Nothing derived, proposed, wired or readmitted; no convention
 adjudicated. Anchor: none required (exact symbolic identities in q).
 """
 
-import json
 import os
 import subprocess
 import sys
@@ -288,22 +287,26 @@ def main() -> int:
         "durationMs": int((time.monotonic() - t_start) * 1000),
     }
     out_p = HERE / "qbeta-kd-monodromy-reading-closed.witness.json"
-    with open(out_p, "w") as f:
-        from qou_substrate.witness import WitnessBuilder as _WB
-        witness.setdefault("scriptFile", os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine="sympy",
-            q0_anchor="independent",
-            q0_anchor_reason=(
-                "exact symbolic identities in q: every quantity here is a "
-                "Laurent polynomial in the sympy symbol q, and no pin is "
-                "read anywhere in the file or its import cone (stdlib + "
-                "sympy only). No q0Value is recorded because a single "
-                "value would assert the one pin this label denies."))
-        # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
-        # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
-        json.dump(witness, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="sympy",
+        q0_anchor="independent",
+        q0_anchor_reason=(
+            "exact symbolic identities in q: every quantity here is a "
+            "Laurent polynomial in the sympy symbol q, and no pin is "
+            "read anywhere in the file or its import cone (stdlib + "
+            "sympy only). No q0Value is recorded because a single "
+            "value would assert the one pin this label denies."))
+    # ensure_ascii=False: the corpus convention is UTF-8 witnesses, and
+    # `witness_shape_guard` flags a witness that gains \uXXXX escapes.
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out_p,
+        witness,
+        indent=2,
+        ensure_ascii=False,
+    )
     print(f"\n  witness -> {out_p.relative_to(ROOT)}")
     return 0 if ok else 1
 

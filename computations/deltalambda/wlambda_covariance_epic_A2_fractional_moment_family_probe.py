@@ -35,7 +35,6 @@ Vanilla python (no mpmath — sandbox constraint); exact Fractions + math.log.
 Expected runtime ~1-2 min to n=30 (progress lines per n, tee-friendly).
 """
 
-import json
 import math
 import sys
 import time
@@ -187,17 +186,23 @@ def main():
         "runtime_s": f"{time.time() - t0:.3f}",
     }
     path = (_HERE_W / "wlambda-covariance-epic-A2-fractional-moment-family.witness.json")
-    with open(path, "w") as fh:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-        import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=False)
-        json.dump(out, fh, indent=1, default=str)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    import os as _os  # noqa: E402 -- provenance stamp
+    from qou_substrate.witness import WitnessBuilder as _WB
+    out.setdefault("scriptFile", _os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=False)
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        path,
+        out,
+        indent=1,
+        ensure_ascii=True,
+        default=str,
+    )
     print(f"\nverdict: FMP {'HOLDS' if fmp_holds else 'FAILS'} on window; "
           f"worst margin {worst[0]:+.4f} at n={worst[1]}, alpha={worst[2]:.2f}")
     print(f"witness -> {path}  ({time.time()-t0:.1f}s)")

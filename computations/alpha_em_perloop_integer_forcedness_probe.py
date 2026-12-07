@@ -29,7 +29,6 @@ physics, never reverse-engineered from CODATA). No c_k wired; no tier change.
 """
 import datetime
 import hashlib
-import json
 import os
 import subprocess
 
@@ -179,22 +178,27 @@ def main():
     }
     out = os.path.join(os.path.dirname(__file__),
                        "alpha-em-perloop-integer-forcedness.witness.json")
-    with open(out, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. This producer reads BOTH pins on purpose
-        # (it was wrongly declared q0-independent until 2026-09-03, bean qou-4bef).
-        from qou_substrate.witness import WitnessBuilder as _WB, apply_q0_comparison
-        import os as _os  # noqa: E402 -- provenance stamp
-        witness.setdefault("scriptFile", _os.path.basename(__file__))
-        apply_q0_comparison(witness,
-            muon=ANCHORS["muon"], proton=ANCHORS["proton"],
-            reason="per-loop-measure integer forcedness measured at both pins on purpose; "
-                   "the proton (default) leg carries the verdict")
-        _WB.stamp_staleness_metadata(
-            witness, script_path=__file__, engine=None, q0_anchor="comparison")
-        json.dump(witness, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. This producer reads BOTH pins on purpose
+    # (it was wrongly declared q0-independent until 2026-09-03, bean qou-4bef).
+    from qou_substrate.witness import WitnessBuilder as _WB, apply_q0_comparison
+    import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("scriptFile", _os.path.basename(__file__))
+    apply_q0_comparison(witness,
+        muon=ANCHORS["muon"], proton=ANCHORS["proton"],
+        reason="per-loop-measure integer forcedness measured at both pins on purpose; "
+               "the proton (default) leg carries the verdict")
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine=None, q0_anchor="comparison")
+    from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    _atomic_write_json(
+        out,
+        witness,
+        indent=2,
+        ensure_ascii=True,
+    )
     print("witness ->", out)
     return 0
 
