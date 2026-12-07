@@ -2959,6 +2959,7 @@ import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
 import QOU.MassTheory.MTower.CableCut
 import QOU.MassTheory.MTower.LocalityRenewal
+import QOU.MassTheory.MTower.PressureDepth
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
