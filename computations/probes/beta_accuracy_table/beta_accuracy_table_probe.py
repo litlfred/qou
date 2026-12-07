@@ -1,22 +1,67 @@
 """Beta-minus composite Q accuracy table: OLD / CAP / NEW binding, split by driver.
 
-Diagnostic only; preregistration beside this file. mpmath throughout.
+Diagnostic only; preregistration beside this file.
+Exact: every input is a Fraction of its recorded decimal string and every statistic is rational. Square roots (rms)
+and the shape regression (whose pairing and Coulomb shapes carry sqrt(A) and A^(1/3)) run in certified arb balls at
+python-flint's default context; each printed digit is checked to lie inside its ball. No working precision is set.
 Usage: beta_accuracy_table_probe.py OLD_WITNESS.json
+  OLD_WITNESS = computations/mass-table-comprehensive.witness.json at main 673c10b8470 (compact fill F1, before 12115):
+  git show 673c10b8470:computations/mass-table-comprehensive.witness.json > /tmp/old.json
 """
 import json, os, sys
-from mpmath import mp, mpf, sqrt, cbrt, matrix, lu_solve, nstr
+from fractions import Fraction
+from flint import arb, arb_mat
 from qou_substrate.witness import atomic_write_json
 
-mp.dps = 50
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, HERE)
+from _exact_display import show
+
+mpf = lambda x: Fraction(str(x))          # exact: a recorded decimal string as a rational
 QN_EXP = mpf("0.78233")
 
 
+def nstr(x, sig):
+    """Display: rationals exactly, arb balls only when the ball certifies every printed digit."""
+    if isinstance(x, arb):
+        to_q = lambda b: Fraction(int(b.man_exp()[0])) * Fraction(2) ** int(b.man_exp()[1])
+        lo, hi = show(to_q(x.lower()), sig), show(to_q(x.upper()), sig)
+        assert lo == hi, f"ball too wide for {sig} digits: {x}"
+        return lo
+    return show(x, sig)
+
+
+def _arb(x):
+    if isinstance(x, arb):
+        return x
+    x = Fraction(x)
+    return arb(x.numerator) / arb(x.denominator)
+
+
+def sqrt(x):
+    return _arb(x).sqrt()
+
+
+def cbrt(x):
+    return _arb(x).root(3)
+
+
 def rows_of(path):
-    w = json.load(open(path))
+    w = json.load(open(path), parse_float=str)
     return {(r["A"], r["Z"]): r for r in w["data"]["rows"]
             if r.get("B_pred_MeV") is not None and r.get("B_AME_MeV") is not None}
+
+
+def median_arb(xs):
+    """Median of certified balls: the order must be certified (adjacent balls disjoint around the middle)."""
+    s = sorted(xs, key=lambda b: b.mid()); n = len(s)
+    mid = [n // 2] if n % 2 else [n // 2 - 1, n // 2]
+    for i in mid:
+        for j in (i - 1, i):
+            if 0 <= j and j + 1 < n:
+                assert s[j] < s[j + 1] or s[j].mid() == s[j + 1].mid(), "median order not certified"
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 
 
 def median(xs):
@@ -42,29 +87,31 @@ def measured():
 def shapes(A, Z):
     N = A - Z
     pair = mpf(1) if (Z % 2 == 0 and N % 2 == 0) else (mpf(-1) if (Z % 2 and N % 2) else mpf(0))
-    return [mpf((N - Z) ** 2) / A, pair / sqrt(A), mpf(Z * (Z - 1)) / cbrt(A), mpf(1)]
+    return [_arb(Fraction((N - Z) ** 2, A)), _arb(pair) / sqrt(A), arb(Z * (Z - 1)) / cbrt(A), arb(1)]
 
 
 def ols(X, y):
-    k = len(X[0]); XtX = matrix(k, k); Xty = matrix(k, 1)
+    k = len(X[0]); XtX = arb_mat(k, k); Xty = arb_mat(k, 1)
     for row, yy in zip(X, y):
+        yy = _arb(yy)
         for i in range(k):
-            Xty[i] += row[i] * yy
+            Xty[i, 0] += row[i] * yy
             for j in range(k):
                 XtX[i, j] += row[i] * row[j]
-    c = lu_solve(XtX, Xty)
-    return c, [yy - sum(c[i] * row[i] for i in range(k)) for row, yy in zip(X, y)]
+    sol = XtX.solve(Xty)
+    c = [sol[i, 0] for i in range(k)]
+    return c, [_arb(yy) - sum((c[i] * row[i] for i in range(k)), arb(0)) for row, yy in zip(X, y)]
 
 
 def rms(v):
-    return sqrt(sum(x * x for x in v) / len(v))
+    return sqrt(sum((x * x for x in v), arb(0) if v and isinstance(v[0], arb) else Fraction(0)) / len(v))
 
 
 def analyse(name, rows, col, qn, meas, bame, keyset):
     T = []
     for (A, Z) in keyset:
         r, s = rows[(A, Z)], rows[(A, Z + 1)]
-        g = lambda x, k: mpf(x[k]) if x.get(k) is not None else mpf(0)
+        g = lambda x, k: mpf(x[k]) if x.get(k) is not None else Fraction(0)
         dz = mpf(r[col]) - bame[(A, Z)]
         dz1 = mpf(s[col]) - bame[(A, Z + 1)]
         # model pieces: B_pred = strong - E_C + shell (NEW/CAP); piece differences between Z+1 and Z
@@ -119,7 +166,7 @@ def analyse(name, rows, col, qn, meas, bame, keyset):
             n=len(S), mean_dDB_MeV=nstr(sum(t["ddb"] for t in S) / len(S), 5), rms_dDB=nstr(rms([t["ddb"] for t in S]), 5),
             median_abs_rel=nstr(median([abs(dqn + t["ddb"]) / t["q"] for t in S]), 5))
     # diagnostic shape regression: rms removed by each shape alone, then cumulatively (asym, pairing, Coulomb, const)
-    X = [[b - a for a, b in zip(shapes(t["A"], t["Z"])[:3], shapes(t["A"], t["Z"] + 1)[:3])] + [mpf(1)] for t in T]
+    X = [[b - a for a, b in zip(shapes(t["A"], t["Z"])[:3], shapes(t["A"], t["Z"] + 1)[:3])] + [arb(1)] for t in T]
     y = [t["ddb"] for t in T]
     names = ["asym", "pairing", "coulomb", "const"]
     base = rms(y)
@@ -131,7 +178,7 @@ def analyse(name, rows, col, qn, meas, bame, keyset):
     for k in range(1, 5):
         c, res = ols([x[:k] for x in X], y)
         cum["+".join(names[:k])] = dict(rms=nstr(rms(res), 6), coefs=[nstr(c[i], 6) for i in range(k)],
-                                       median_rel=nstr(median([abs(r) / t["q"] for r, t in zip(res, T)]), 5))
+                                       median_rel=nstr(median_arb([abs(r) / _arb(t["q"]) for r, t in zip(res, T)]), 5))
     out["shape_regression_diagnostic"] = dict(rms_before=nstr(base, 6), each_alone=alone, cumulative=cum)
     # sensitivity of the headline to the free-neutron Q used (the same dDB, only dQn changes)
     sens = {}
