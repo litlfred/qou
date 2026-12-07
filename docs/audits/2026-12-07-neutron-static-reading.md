@@ -219,3 +219,28 @@ Lean: `QOU/Nuclear/NeutronReleaseClassical.lean` (sorry-free).
   not new evidence.
 - Classification: **conditional**, on L3 (pass 6) and on the owner's reading of the two
   ratios.
+
+## Pass 8: one cause for ([2]/2)⁶
+
+Preregistered in `computations/probes/neutron_one_cause/PREREGISTRATION.md` before any
+computation. Probe: `computations/probes/neutron_one_cause/probe.py`, result `result.json`.
+Lean: `QOU/Nuclear/NeutronDoubledPerState.lean` (sorry-free).
+
+| Test | Outcome |
+|---|---|
+| T1: S2, the per-state rule applied once on W ⊗ (V^{⊗3})* | exactly ε_share·[2]⁶/24 (`doubled_eq_share`); residual +0.0056 % |
+| T2: S1, the squared-dimension (Plancherel) weight [4]² + 2[2]² over 24 | not [2]⁶; residual +2.39 %. The data separate S1 from S2 |
+| T3: classical value of S2 | 8/3 at q = 1, so the cell's classical value stays 2 (`doubled_classical`) |
+| T4: corpus | No β or mass trace over a doubled space. The only Hilbert–Schmidt uses (`hecke-branching-trace-decomposition`, `operator-valued-magnitude-budget`) are classical operator norms. S2 is a new step, not a reuse |
+
+**Verdict.**
+
+- **One cause exists.** The ruled per-state rule (quantum trace ÷ classical dimension), applied
+  once on the sector together with the conjugate of the three returned strands, gives the
+  whole ([2]/2)⁶. The two ([2]/2)³ of pass 7 are then one step, not two.
+- The doubled space is the virtual pair of pass 4: three strands raised, three conjugate
+  strands returned. Its size 3 is fixed by the braid word, not by the data.
+- The squared-dimension (Plancherel) reading is ruled out (+2.39 %).
+- **Still a modelling step.** Taking the per-state expectation on W ⊗ (V^{⊗3})* rather than on
+  W is new to the corpus. The near hit is +0.0056 %, about 50 times the experimental error.
+  Classification: **conditional**, on the owner accepting the doubled space.
