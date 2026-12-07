@@ -1,7 +1,7 @@
 """PREREGISTRATION_SHAPE.md. Diagnostic only."""
 import sys, os, json, math
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
-sys.path.insert(0, COMPD)
+sys.path[:0] = [COMPD, os.path.join(COMPD, "substrate")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
@@ -22,8 +22,8 @@ for (Z, N), b in Bm.items():
             for bb in bins:
                 if bb[0] <= Z+N <= bb[1]: pa[bb].append(Z+N)
 res = {"rows": []}
-cN = [S1[f"{lo}-{hi}"]["N"][0] for lo, hi in bins]
-bulk = 29.42974217593107
+cN = [float(S1[f"{lo}-{hi}"]["N"][0]) for lo, hi in bins]
+qb = q_at(85); bulk = float((qb**2 + 1 + qb**-2) ** 2 * (qb**4 + 1 + qb**-4))  # dim_q(27) = [3]^2[6]/[2] closed form (PairClosure27.dimq27_eq) at the pinned q
 for (lo, hi), c in zip(bins, cN):
     v = sorted(pa[(lo, hi)]); A = v[len(v)//2]
     cx = ev.complex_for_a(A)

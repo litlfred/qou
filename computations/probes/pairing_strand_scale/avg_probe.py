@@ -1,7 +1,9 @@
 """Probe 6 (PREREGISTRATION_AVG.md): averages of the q-dimension over 8x8 outputs. Exact arithmetic on stored values."""
-import json
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
-mp.dps = 40
+from qou_substrate.precision import set_compute_dps
+set_compute_dps()
 d = json.load(open('rep.witness.json'))['q']
 v = {k: mpf(str(x)) for k, x in d.items()}
 def avg(outs, w=None):
