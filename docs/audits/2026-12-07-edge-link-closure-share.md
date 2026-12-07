@@ -60,3 +60,32 @@ Lead from the light-nuclei thread (PR 12670). Preregistration `PREREGISTRATION-o
 ## Lean class for TF (owner card 2026-12-07 02:05Z, "Do all three")
 
 `QOU/Nuclear/EdgeLinkClosureShare.lean`: `EdgeShareLogAffineInClosure L a b` (log share affine in the closed fraction φ, from `a` open to `b` closed), **no instance**. Proved under the class, over an ordered commutative ring with abstract logarithms: `open_link`, `closed_link`, `convex_form`, `strictAnti_of_lt` (share falls as the link closes when `b < a`), `between_endpoints`, `agrees_with_step_on_endpoints` (TB and TF agree at φ = 0, 1). lean-direct exit 0; axioms propext, Classical.choice, Quot.sound; no `sorryAx`. No measured value appears. This is the class a Conditional row would need; nothing is wired, and wiring waits on an owner go.
+
+## Follow-up 3: the closed-link endpoint from mirror symmetry (owner card 02:05Z, "derive the endpoint values")
+
+Preregistration `computations/probes/edge_link_closure/PREREGISTRATION-mirror.md` (committed before the run). A bulk edge's site symmetry has mirror planes through the edge; a mirror is the bar involution q ↦ q⁻¹, so a closed-link share should be bar-invariant and built from the open value z_D = q²/[2]_q and its mirror z̄_D = q⁻²/[2]_q. Two combinations were fixed in advance: **G** = √(z_D z̄_D) = 1/[2]_q = 0.49729 (framing cancels, quantum dimension stays) and **M** = (z_D + z̄_D)/2 = 0.50816. With G, TF reads s_e = q^(2(1−φ_e))/[2]_q: every edge carries 1/[2]_q, and the framing q² in proportion to the open part of its link.
+
+| rule | mean % | weighted % | mean signed MeV | A ≤ 20 | 21–59 | A ≥ 60 | ⁴He % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TF (closed 1/2) | 3.60 | 2.12 | −9.9 | 21.78 | 7.71 | 2.11 | −24.74 |
+| **TF-G** (closed 1/[2]_q) | 3.69 | 2.18 | −12.5 | 21.79 | 7.83 | 2.20 | −24.77 |
+| **TF-M** (closed bar average) | 3.44 | **2.11** | −2.3 | 21.77 | 7.35 | 1.98 | −24.66 |
+| TB-G | 3.64 | 3.00 | +26.0 | 22.05 | 5.33 | 2.50 | −23.67 |
+| TB-M | 4.01 | 3.52 | +32.4 | 22.06 | 5.17 | 2.97 | −23.67 |
+
+**Verdict.** TF-G and TF-M both pass the bar; the step forms fail (as TB did). So in the TF form the closed endpoint can be taken from the open one by mirror symmetry, with no loss on the table: both endpoints then come from z_D alone. The table does not choose between G, M and 1/2 (2.18, 2.11, 2.12 % weighted); it weakly prefers M. Two predictions failed: both passed (I predicted at most one), and M scored better than G (I predicted G closer). This is a **Reading**: the step "a closed link forces a bar-invariant share" is a symmetry argument, not proved, and the choice of mean (G or M) is open. If the step were proved for G, the edge rule would be s_e = q^(2(1−φ_e))/[2]_q, with the framing living only on the open part of the link; the Lean class `EdgeShareLogAffineInClosure` already covers it with a = log z_D, b = −log [2]_q.
+
+## Follow-up 4: edge rules on the one-density Coulomb base (diagnostic)
+
+Lead from the three-radii thread (PR 12687): with Coulomb read from the one nuclear density (site sum, E_C(²⁰⁸Pb) 556 → 781 MeV), production binding goes 6.1 → 16.2 % and the change is all Coulomb. Preregistration `PREREGISTRATION-one-density.md` (committed before the run). Coulomb replaced by `coulomb_site_sum`, production shell kept.
+
+| rule | mean % | weighted % | mean signed MeV | A ≥ 60 | residual vol / surf / Coulomb coeff. MeV |
+|---|---:|---:|---:|---:|---|
+| S0 | 16.52 | 16.66 | −177.1 | 16.40 | +1.80 / −1.69 / +0.03 |
+| L1 | 11.58 | 11.66 | −123.4 | 11.39 | +1.53 / −2.64 / +0.03 |
+| TB | 9.69 | 9.63 | −101.7 | 9.27 | +1.22 / −2.36 / +0.05 |
+| TF | 13.01 | 13.13 | −139.3 | 12.82 | +1.59 / −2.36 / +0.04 |
+| TF-M | 12.37 | 12.42 | −131.7 | 12.12 | +1.50 / −2.19 / +0.03 |
+| TB-M | 9.32 | 9.19 | −96.9 | 8.84 | +1.16 / −2.19 / +0.05 |
+
+All three predictions held: S0 reproduces the audit's V5 Coulomb-only number; the ranking reverses (the step rules that over-bind on the production base are best here); no rule gets below 9 % weighted. Two things this adds: (1) on the one-density base the Coulomb coefficient of the residual is about zero for every rule, so that Coulomb has the right shape and the whole shortfall is strong; (2) the strong shortfall is then 97 to 177 MeV mean, with a positive volume coefficient (+1.2 to +1.8 MeV per nucleon) and a negative surface one under every edge rule. If the one-density Coulomb is adopted, the strong-volume gap is about three times larger than on the production base, and it is extensive; no edge-class rule closes it.
