@@ -298,4 +298,43 @@ theorem gaussian_even (L u : K) :
 
 end Ring
 
+/-! ## F10c: bar selection and framing through an injective exponential
+
+The F10c selections (`bar_selects_rho`, `stabilisation_forces_framing`) use one fact about the
+real power `x ↦ q ^ x` at `q > 1`: it is injective. Here they are stated for any injective map
+`E` out of a characteristic-zero domain of exponents, so they are algebraic; the real power is
+one instance, supplied by `rpow_inj_of_one_lt` in
+`QOU.Transcendental.MassTheory.MTower.SuqHaarReal` (owner ruling 2026-12-07, abstract interface;
+issue #12834). -/
+
+section InjectiveExponential
+
+variable {G : Type*} [CommRing G] [IsDomain G] [CharZero G] {M : Type*}
+
+private theorem eq_neg_one_of_two_mul {x : G} (h : 2 * (x + 1) = 0) : x = -1 := by
+  rcases mul_eq_zero.mp h with h2 | h1
+  · exact absurd h2 two_ne_zero
+  · linear_combination h1
+
+/-- **Bar invariance selects `λ = −1`.** For an injective exponential `E`,
+`E(−(λ+1)) = E(λ+1)` iff `λ = −1`. With `E x = q ^ x`, `q > 1`, this is the real-power form. -/
+theorem bar_selects_rho {E : G → M} (hE : Function.Injective E) {l : G} :
+    E (-(l + 1)) = E (l + 1) ↔ l = -1 := by
+  constructor
+  · intro h
+    exact eq_neg_one_of_two_mul (by linear_combination -(hE h))
+  · rintro rfl
+    simp
+
+/-- **Markov stabilisation forces the framing `a = −1`, `b = −2`.** For an injective exponential
+`E`, `E(a+b) = E(−3)` and `E(a−b) = E(1)` give `a = −1` and `b = −2`. -/
+theorem stabilisation_forces_framing {E : G → M} (hE : Function.Injective E) {a b : G}
+    (hpos : E (a + b) = E (-3)) (hneg : E (a - b) = E 1) : a = -1 ∧ b = -2 := by
+  have h1 := hE hpos
+  have h2 := hE hneg
+  have ha : a = -1 := eq_neg_one_of_two_mul (by linear_combination h1 + h2)
+  exact ⟨ha, by linear_combination h1 - ha⟩
+
+end InjectiveExponential
+
 end QOU.MTowerF10
