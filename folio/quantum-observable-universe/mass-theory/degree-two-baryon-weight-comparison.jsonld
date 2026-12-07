@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the degree-2 baryon weight with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-degree-two-baryon-weight"
+    "papers/quantum-observable-universe/blocks/def-degree-two-baryon-weight"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-degree-two-baryon-weight",
+  "interprets": "papers/quantum-observable-universe/blocks/def-degree-two-baryon-weight",
   "text": "degree-two-baryon-weight-comparison.md",
   "provenance": "authored"
 }

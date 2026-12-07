@@ -6,10 +6,10 @@ export default remark({
     "Catalog: body-paper analytic bounds in surreal $\\ordw$-form",
   interprets: "rem:conway-normal-form",
   uses: [
-    "prop:hecke-convergence-bound",
+    "rem:hecke-convergence-bound",
     "conj:hoefsmit-scattering-pipeline",
     "prop:jet-tower-convergence",
-    "prop:unified-iterative-correction",
+    "rem:unified-iterative-correction",
     "conj:feynman-classical-limit",
     "prf:mobius-energy",
     "def:surreal-blowup-calculus",
