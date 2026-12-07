@@ -34,8 +34,16 @@ bound), the full sum over any system size `M` is within `C ρᴺ` of the radius-
 (`tail_bound`), and for every `ε > 0` there is a radius `N`, independent of `M`, that achieves
 `< ε` (`local_computability`). The radius is `N_ε = ⌈log_q (C/ε)⌉`.
 
-Status. Algebra of the operator and of geometric weights only. Identifying the summands of the
-mass tower with these word weights is not done here.
+**Tie to the production tower.** Two indices carry the tower `M = Σ_k τ_k (f(x_k) − f(1))`.
+The slot depth `m` in `f(x) = h Σ_m ln(1 + x q^{−(2m+1)})` has weights
+`h q^{−(2m+1)} = (1 − q⁻²)(q⁻²)ᵐ`: the observation law above at `ρ = q⁻²`, the squared Dirac
+raising weight (`QOU.Core.DiracHorizontalVerticalWeights.squared_weights`). So
+`slot_depth_tail` gives the precision radius in depth. The colour index `k` has weights
+`τ_k = Π_{j<k} p_up(j)` (`SymmetricRunTail.run_law`), the survival law of the Bratteli walk, also
+exactly stochastic (`p_up + p_down = 1`, `run_exit`) but with asymptotic ratio
+`q/[2] = 1/(1 + q⁻²)`, not `q⁻¹`; its uniform truncation bound is
+`ColourTailBound.truncation_bound`. Both indices are locally computable to any precision; they
+decay at different rates.
 -/
 
 set_option autoImplicit false
@@ -160,6 +168,40 @@ theorem local_computability (ρ : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ < 1) (c : ℕ �
     · obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε hCpos) h1
       exact ⟨N, by rwa [lt_div_iff₀' hCpos] at hN⟩
   exact ⟨N, fun M hM => (tail_bound ρ h0 h1.le c C hc N M hM).trans_lt hN⟩
+
+/-- **The slot depth sum is the observation law at `ρ = q⁻²`.** The slot
+`f(x) = h Σ_m F(x q^{−(2m+1)})` (with `F = ln(1 + ·)` in the corpus, which satisfies
+`0 ≤ F y ≤ y` for `y ≥ 0`) has depth weights `h q^{−(2m+1)} = (1 − q⁻²)(q⁻²)ᵐ` when
+`h q⁻¹ = 1 − q⁻²`: the squared Dirac raising weight. So the depth-`N` truncation is within
+`x q^{−2N}` of the depth-`M` sum, for every `M ≥ N`. -/
+theorem slot_depth_tail (qi h x : ℝ) (hqi : 0 ≤ qi) (hh0 : 0 ≤ h)
+    (hh : h * qi = 1 - qi ^ 2) (hx : 0 ≤ x) (F : ℝ → ℝ)
+    (hF : ∀ y, 0 ≤ y → 0 ≤ F y ∧ F y ≤ y) (N M : ℕ) (hNM : N ≤ M) :
+    |h * ∑ m ∈ range M, F (x * qi ^ (2 * m + 1)) - h * ∑ m ∈ range N, F (x * qi ^ (2 * m + 1))|
+      ≤ x * (qi ^ 2) ^ N := by
+  have hy : ∀ m, 0 ≤ x * qi ^ (2 * m + 1) := fun m => mul_nonneg hx (pow_nonneg hqi _)
+  rw [← mul_sub, ← sum_Ico_eq_sub _ hNM]
+  have hlo : 0 ≤ h * ∑ m ∈ Ico N M, F (x * qi ^ (2 * m + 1)) :=
+    mul_nonneg hh0 (sum_nonneg fun m _ => (hF _ (hy m)).1)
+  have hw : h * ∑ m ∈ Ico N M, x * qi ^ (2 * m + 1)
+      = x * ∑ m ∈ Ico N M, (1 - qi ^ 2) * (qi ^ 2) ^ m := by
+    rw [mul_sum, mul_sum]
+    refine sum_congr rfl fun m _ => ?_
+    rw [← hh, pow_succ, ← pow_mul]
+    ring
+  have hmass : ∑ m ∈ Ico N M, (1 - qi ^ 2) * (qi ^ 2) ^ m = (qi ^ 2) ^ N - (qi ^ 2) ^ M := by
+    rw [sum_Ico_eq_sub _ hNM, observation_mass, observation_mass]
+    ring
+  have hup : h * ∑ m ∈ Ico N M, F (x * qi ^ (2 * m + 1)) ≤ x * (qi ^ 2) ^ N := by
+    calc h * ∑ m ∈ Ico N M, F (x * qi ^ (2 * m + 1))
+        ≤ h * ∑ m ∈ Ico N M, x * qi ^ (2 * m + 1) :=
+          mul_le_mul_of_nonneg_left (sum_le_sum fun m _ => (hF _ (hy m)).2) hh0
+      _ = x * ((qi ^ 2) ^ N - (qi ^ 2) ^ M) := by rw [hw, hmass]
+      _ ≤ x * (qi ^ 2) ^ N := by
+          have := pow_nonneg (sq_nonneg qi) M
+          nlinarith
+  rw [abs_of_nonneg hlo]
+  exact hup
 
 end FixedQ
 
