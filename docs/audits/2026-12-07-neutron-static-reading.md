@@ -424,3 +424,31 @@ That thread's audit (`docs/audits/2026-12-07-weak-vertex-pivot-audit.md`) flags 
    (q⁴+1)/(q²(q²−1)) = (q²+q⁻²)/(q²−1) carries no separate q⁻². **This stays open.** A test
    would need a reading of the class unit that separates a transition weight from a bar-even
    core. None is attempted here.
+
+## Pass 13: does E0 already count the transition q⁻²?
+
+Preregistered in `computations/probes/neutron_e0_double/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `QOU/Nuclear/NeutronE0Handedness.lean`
+(sorry-free).
+
+| Test | Outcome |
+|---|---|
+| D1: framing in the class unit | **holds.** In the framed lift f = hz/(hz + 1), and ∂f/∂a = 0: the framing cancels between rewrite and free parts (`rewrite_fraction_frame_free`) |
+| D2: tower factor T = q²/(2q−1) | **holds.** Its bar ratio q³(2−q)/(2q−1) is not a monomial, so no hidden q^{∓2} |
+| D3: bar ratio of the class unit m_e/f | **FAILED.** Predicted 1, found −q⁻². In fact 1/f = q⁻¹·(q² + q⁻²)/(q − q⁻¹), q⁻¹ times a bar-odd core (`class_unit_monomial`). `rewrite_fraction_even` means even under q ↦ −q, not bar-invariant; I misread it |
+| D4: counterfactual | if E0's q⁻¹ were half of the transition weight, the cell would need only one more q⁻¹: +11.0 %, a miss. The data need the full q⁻² on top of E0 |
+
+**Verdict.**
+- E0 carries no framing weight (D1) and no hidden q^{∓2} in its tower (D2). So the K–F q⁻²
+  is **not counted twice as such**.
+- E0's class unit does carry **one q⁻¹** of handedness (D3). It comes from h and z, the rewrite
+  and free parts of the electron's class mass, not from the framing.
+- Whether that q⁻¹ is one of the two one-sided vertex factors q⁻¹J of pass 9B is open. If it is,
+  the total vertex content of the cell would be q⁻³ rather than q⁻². The data accept the cell
+  only with q⁻² on top of this E0 (D4).
+- Classification unchanged: **conditional**, now with a named sub-question, the q⁻¹ in E0.
+
+**Detailed-balance reading (from the sibling thread's `lower_kms`, comparison only).**
+tr(K F X) = q⁻² tr(K X F) is the KMS condition for the state tr(K ·). With the static split
+Δ = 2E0 ln q (log chart), q⁻² = e^{−Δ/E0}, so the cell reads Q ≈ ([2]/2)³·Δ·e^{−Δ/E0}: the
+split reduced by its own Boltzmann factor at scale E0.
