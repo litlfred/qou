@@ -44631,8 +44631,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FiveTwoGronwallDiscrete.lean",
-          "bytes": 6134,
-          "size": "6.0 KB"
+          "bytes": 7182,
+          "size": "7.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FiveTwoHornAlgebra.lean",
@@ -59131,23 +59131,233 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit.lean",
-          "bytes": 20960,
-          "size": "20.5 KB"
+          "bytes": 4689,
+          "size": "4.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/HornFactor.lean",
+          "bytes": 2001,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/HornUnitNeZero.lean",
+          "bytes": 572,
+          "size": "572 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/HornUnitPow.lean",
+          "bytes": 1621,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/KashaevProdGeMin.lean",
+          "bytes": 1610,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/LobLeLobPiDivSix.lean",
+          "bytes": 1547,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormHornPhase.lean",
+          "bytes": 590,
+          "size": "590 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormHornUnit.lean",
+          "bytes": 580,
+          "size": "580 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormOhtsukiPhase.lean",
+          "bytes": 1092,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormOhtsukiSumLe.lean",
+          "bytes": 2048,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormOhtsukiSumLeExp.lean",
+          "bytes": 1697,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormOhtsukiSumLeRate.lean",
+          "bytes": 2431,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormOhtsukiTermLe.lean",
+          "bytes": 1738,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/NormQPochZ.lean",
+          "bytes": 691,
+          "size": "691 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/OhtsukiSumEq.lean",
+          "bytes": 1378,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/OhtsukiTermEq.lean",
+          "bytes": 2585,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/QPochZPolar.lean",
+          "bytes": 1109,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/SinProdPos.lean",
+          "bytes": 1062,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/SinProdSq.lean",
+          "bytes": 847,
+          "size": "847 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoHornSplit/ZetaNEq.lean",
+          "bytes": 591,
+          "size": "591 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall.lean",
-          "bytes": 18254,
-          "size": "17.8 KB"
+          "bytes": 4781,
+          "size": "4.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/HornLawFirstHalf.lean",
+          "bytes": 2521,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/NormOneAddPNPow.lean",
+          "bytes": 1533,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/NormOneSubPNPow.lean",
+          "bytes": 1149,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/NormPNPow.lean",
+          "bytes": 568,
+          "size": "568 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/NormPPoch.lean",
+          "bytes": 875,
+          "size": "875 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/PNPow.lean",
+          "bytes": 859,
+          "size": "859 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/PNSq.lean",
+          "bytes": 571,
+          "size": "571 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/RseqRec.lean",
+          "bytes": 1830,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/RseqStep.lean",
+          "bytes": 4312,
+          "size": "4.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerGronwall/RseqStepContract.lean",
+          "bytes": 4069,
+          "size": "4.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror.lean",
-          "bytes": 12860,
-          "size": "12.6 KB"
+          "bytes": 3639,
+          "size": "3.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/NormOneAddSNPow.lean",
+          "bytes": 735,
+          "size": "735 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/OneLeNormSProd.lean",
+          "bytes": 1609,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/SNEqConj.lean",
+          "bytes": 788,
+          "size": "788 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/SNSq.lean",
+          "bytes": 797,
+          "size": "797 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/SProdNeZero.lean",
+          "bytes": 639,
+          "size": "639 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/UseqOne.lean",
+          "bytes": 925,
+          "size": "925 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/UseqStepContract.lean",
+          "bytes": 5128,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerMirror/UseqZero.lean",
+          "bytes": 603,
+          "size": "603 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence.lean",
-          "bytes": 8049,
-          "size": "7.9 KB"
+          "bytes": 3373,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence/InnerFRec.lean",
+          "bytes": 3207,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence/OhtsukiSumEqInnerF.lean",
+          "bytes": 1995,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence/QPochZEndpoint.lean",
+          "bytes": 721,
+          "size": "721 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence/QPochZNeZero.lean",
+          "bytes": 654,
+          "size": "654 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoInnerRecurrence/ZetaNPowN.lean",
+          "bytes": 663,
+          "size": "663 B"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FiveTwoOffset/ESum.lean",
@@ -59176,8 +59386,73 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder.lean",
-          "bytes": 13671,
-          "size": "13.4 KB"
+          "bytes": 3854,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/BosePlaneLinearTerm.lean",
+          "bytes": 1363,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/BosePlaneQuadraticTerm.lean",
+          "bytes": 1414,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/DeltaB3EqPlaneLinear.lean",
+          "bytes": 1261,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/MellinMoment.lean",
+          "bytes": 1122,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/MellinOrderUnique.lean",
+          "bytes": 1069,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/MellinTerm.lean",
+          "bytes": 1518,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/OneLoopScaling.lean",
+          "bytes": 925,
+          "size": "925 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/PlaneLinear.lean",
+          "bytes": 887,
+          "size": "887 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/PlaneQuadratic.lean",
+          "bytes": 1388,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/PlaneRadial.lean",
+          "bytes": 2016,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/ThermalWinding.lean",
+          "bytes": 2483,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/ThermalWindingPower.lean",
+          "bytes": 1411,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCMellinOrder/TwoLoopScaling.lean",
+          "bytes": 1293,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCQWalkLocatedCuts.lean",
@@ -59196,8 +59471,63 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure.lean",
-          "bytes": 10569,
-          "size": "10.3 KB"
+          "bytes": 4098,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/DeltaB3EqProperTime.lean",
+          "bytes": 1213,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/ExpTwoLog.lean",
+          "bytes": 1124,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/FormCc2EqCarrier.lean",
+          "bytes": 1557,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/FormCc2EqHMul.lean",
+          "bytes": 985,
+          "size": "985 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/GaussianShift.lean",
+          "bytes": 952,
+          "size": "952 B"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/OneLoopPlaneFactor.lean",
+          "bytes": 1108,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/ProperTimeMoment.lean",
+          "bytes": 1387,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/ProperTimeTerm.lean",
+          "bytes": 1439,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/SlotIffFactorizes.lean",
+          "bytes": 1548,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/TwoLoopGaussian.lean",
+          "bytes": 1849,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FormCTwoLoopStructure/TwoLoopPlaneFactor.lean",
+          "bytes": 1241,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/FreeEnergyReadingIsSigned.lean",

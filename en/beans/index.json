@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1844,
+      "count": 1858,
       "unit": "open beans"
     }
   },
@@ -9835,6 +9835,21 @@
       "page": "qou-0pe3/"
     },
     {
+      "id": "qou-0pkv",
+      "title": "Define the Bring residue before bring-residue-resolvent can be proved",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:bring-residue-resolvent` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe statement says 'the residue / Schwarz integral o",
+      "file": "beans/defs/qou-0pkv--define-the-bring-residue-before-bring-residue-reso.md",
+      "page": "qou-0pkv/"
+    },
+    {
       "id": "qou-0pnj",
       "title": "GAP: prop:toffoli-lp-stability's t(q) does not exist — G is 6x6 Hecke-NF, P_77/P_76 are 8x8 strand-ordering entries",
       "status": "completed",
@@ -10180,6 +10195,21 @@
       "preview": "Standard-Model / eightfold-way derivation and physics-claim scope audits.\n\n2026-11-27 (thread 'Get QOU site running on harness'): owner asked that stability, eightfold+SM and accuracy show on the work-plan milestones dashboard (milestone-rollup.ts rolls up milestones only). Status todo -> in-progress: its child epics qou-8lxd and qou-sm8w are in progress.\n\n\n- **2026-12-01:** Added child Epic **`qo",
       "file": "beans/defs/qou-0uga--sm-eightfold-way-and-physics-scope.md",
       "page": "qou-0uga/"
+    },
+    {
+      "id": "qou-0uph",
+      "title": "Repair the inline proof of delta-max-uniform-bound",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:delta-max-uniform-bound` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe Lean returns a hypothesis field of OperatorNormB",
+      "file": "beans/defs/qou-0uph--repair-the-inline-proof-of-delta-max-uniform-bound.md",
+      "page": "qou-0uph/"
     },
     {
       "id": "qou-0v0e",
@@ -11821,6 +11851,21 @@
       "preview": "MEASURED, commit 933b895f17, computations/wedderburn_Mi_constructor_test.py.\n\nThe theorem states its own domain: the three invariants Phi_1/Phi_2/Phi_3\nare the three EXTREMAL Wedderburn blocks, so the formula is exact only\nwhere those exhaust the partitions of n. That is n=3 alone, i.e.\ndeuterium (Z=1, N=1, A=2, n=A+Z=3). D is therefore not one test among\nmany -- it is the single point the theorem",
       "file": "beans/defs/qou-1jw9--gap-thmwedderburn-mass-formula-is-not-exact-at-n3.md",
       "page": "qou-1jw9/"
+    },
+    {
+      "id": "qou-1kfi",
+      "title": "Make knot-indexed-convolution-grid well-posed: define the placement depth of an operation",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:knot-indexed-convolution-grid` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n'Operational non-tensor product linking two mo",
+      "file": "beans/defs/qou-1kfi--make-knot-indexed-convolution-grid-well-posed-defi.md",
+      "page": "qou-1kfi/"
     },
     {
       "id": "qou-1knw",
@@ -14415,6 +14460,21 @@
       "page": "qou-2uf0/"
     },
     {
+      "id": "qou-2uhe",
+      "title": "Restate chirality-from-frobenius-self-pairing to what is proved",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:chirality-from-frobenius-self-pairing` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nOnly the figure-eight identities 2 - [",
+      "file": "beans/defs/qou-2uhe--restate-chirality-from-frobenius-self-pairing-to-w.md",
+      "page": "qou-2uhe/"
+    },
+    {
       "id": "qou-2v4y",
       "title": "Cite 0306165v1.pdf at prop:phi-q-aj-machinery-identification",
       "status": "completed",
@@ -14835,6 +14895,21 @@
       "preview": "The narrative of prop:euler-char-stability part (1) now proves trace stability only when each complement C_n in A_{n+1} = A_n (+) C_n is dualisable with quantum dimension 0; in general the trace is additive. The Lean (lifting-and-descent/euler-char-stability.lean) still carries a bare trace_stable field. Replace it with complementDim : N -> R and trace_additive : trace (n+1) = trace n + complement",
       "file": "beans/defs/qou-30p2--lean-euler-char-stability-trace-additivity-with-di.md",
       "page": "qou-30p2/"
+    },
+    {
+      "id": "qou-30to",
+      "title": "Reclassify operator-valued-combiner-convergence as a conjecture with its telescoping corollary",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:operator-valued-combiner-convergence` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\ncv and w are not defined in the stateme",
+      "file": "beans/defs/qou-30to--reclassify-operator-valued-combiner-convergence-as.md",
+      "page": "qou-30to/"
     },
     {
       "id": "qou-30vo",
@@ -23916,6 +23991,21 @@
       "page": "qou-74ns/"
     },
     {
+      "id": "qou-7501",
+      "title": "Restate mass-element-nf to the transient part",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:mass-element-nf` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) a_0 = 0 is shown only for the transient part (it lies in",
+      "file": "beans/defs/qou-7501--restate-mass-element-nf-to-the-transient-part.md",
+      "page": "qou-7501/"
+    },
+    {
       "id": "qou-768r",
       "title": "Derived nucleus->link map: SLq(2) (N,w,r)->irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list",
       "status": "todo",
@@ -31641,7 +31731,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-15T18:12:20Z",
-      "updatedAt": "2026-12-07T14:55:00Z",
+      "updatedAt": "2026-12-07T15:10:00Z",
       "preview": "Issue #7942, PR #7946. ArchimedeanLimit is proved on (0,1) on main (DilogPartAConvergence.archimedeanLimit_Ioo). PR #7946 proves it FALSE for x < -1 (ArchimedeanLimitDomain.not_archimedeanLimit_of_lt_neg_one), because LiTwo is a tsum and is 0 when |x|>1 (not summable), while the q-product limit is not 0. Open: [-1,0) (the series converges; needs the alternating/Abel exchange), x=1 (zeta(2) boundar",
       "file": "beans/defs/qou-adgd--gap-archimedeanlimit-on-10-x1-and-x1-litwo-is-a-ts.md",
       "page": "qou-adgd/"
@@ -34982,6 +35072,21 @@
       "preview": "",
       "file": "beans/defs/qou-bc35--t5-assembly-f-into-archimedeantaurealization-disch.md",
       "page": "qou-bc35/"
+    },
+    {
+      "id": "qou-bceb",
+      "title": "Define 'resonant' for averaging-resonance-rule",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`thm:averaging-resonance-rule` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n'Resonant rung' / 'sigma_avg-resonant' is not define",
+      "file": "beans/defs/qou-bceb--define-resonant-for-averaging-resonance-rule.md",
+      "page": "qou-bceb/"
     },
     {
       "id": "qou-bcig",
@@ -49630,6 +49735,21 @@
       "page": "qou-hipg/"
     },
     {
+      "id": "qou-hj1p",
+      "title": "Define Phi_n(K) for volume-tower-decomposition",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:volume-tower-decomposition` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nPhi_n(K), the 'CS 3-form over the n-th twisted se",
+      "file": "beans/defs/qou-hj1p--define-phi-n-k-for-volume-tower-decomposition.md",
+      "page": "qou-hj1p/"
+    },
+    {
       "id": "qou-hj1v",
       "title": "Add reference for bn.pdf at conj:gauge-hecke-realization",
       "status": "completed",
@@ -52264,6 +52384,21 @@
       "preview": "",
       "file": "beans/defs/qou-ik9n--session-post-4007-backlog-carrier-sign-audit-wenzl.md",
       "page": "qou-ik9n/"
+    },
+    {
+      "id": "qou-ikc9",
+      "title": "B2: first-factor estimate for the off-resonance limit above x = 1",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-adgd",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:10:00Z",
+      "updatedAt": "2026-12-07T15:10:00Z",
+      "preview": "Prove `(1 − q)·|log(1 − q^θ)| → 0` as `q → 1⁻`, uniformly for `θ` bounded away from 0 (equivalently `|1 − x qᵏ| ≥ η(1 − q)` at the nearest resonance). This is where `η` of `OffResonanceArchimedeanLimit` enters.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.md` (proof route and progress table). Owner card 2026-12-07 14:16Z asked to stat",
+      "file": "beans/defs/qou-ikc9--b2-first-factor-off-resonance-above-one.md",
+      "page": "qou-ikc9/"
     },
     {
       "id": "qou-ikze",
@@ -59333,6 +59468,21 @@
       "preview": "Owner decision 2026-08-24: **no deliberate sweep — but beaned so it is not\nlost if it does not drain on its own.**\n\n## What this is\n\nNine witnesses carry one or more of the six LP-dual field names\n(`y0_star`, `y_star`, `active_set`, `primal_obj`, `dual_obj`,\n`duality_gap`) with the value empty — `None`, `[]`, `{}` or `\"\"`. The names\nare published; nothing is behind them. AGENTS.md makes the dual b",
       "file": "beans/defs/qou-lpio--null-dual-witnesses-9-carry-lp-dual-field-names-wi.md",
       "page": "qou-lpio/"
+    },
+    {
+      "id": "qou-lpl9",
+      "title": "B4: assemble an instance of OffResonanceArchimedeanLimit",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-adgd",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:10:00Z",
+      "updatedAt": "2026-12-07T15:10:00Z",
+      "preview": "Split `D_n(x; q)` at `s = log x / (−log q)`. Write `1 − x qᵏ = −x qᵏ (1 − x⁻¹ q⁻ᵏ)` for `k < s`, sum the linear terms (`→ log²x/2`), and combine B1 (`archimedeanLimit_band`), B2 and B3 into `instance : OffResonanceArchimedeanLimit x η` for `x > 1`, `η > 0`. Mind the strangler: keep one theorem per module, with helpers inline.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/20",
+      "file": "beans/defs/qou-lpl9--b4-assemble-off-resonance-instance-above-one.md",
+      "page": "qou-lpl9/"
     },
     {
       "id": "qou-lpsc",
@@ -73194,6 +73344,21 @@
       "page": "qou-qssg/"
     },
     {
+      "id": "qou-qsti",
+      "title": "Restate knot-operator-transition: title, table and text disagree",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:knot-operator-transition` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nTitle says 'Hopf link at A=3, trefoil at A=4'; the ",
+      "file": "beans/defs/qou-qsti--restate-knot-operator-transition-title-table-and-t.md",
+      "page": "qou-qsti/"
+    },
+    {
       "id": "qou-qstp",
       "title": "Step conventions Delta+/Delta-/Delta2/h: variance rule, categorical Legendre, ambient aether (U1-U3 thread)",
       "status": "todo",
@@ -74947,6 +75112,21 @@
       "preview": "Master epic for closing the remaining formalization gaps identified in the Eightfold Way & Standard Model audits: (1) Eightfold Way U-Spin Charge Invariance, Coleman-Glashow Microscopic Operator Realization, and Lambda-Sigma^0 e_{(2,1)} Sub-Projector Decomposition (QOU/Eightfold/USpinColemanGlashowLambdaSigma.lean); (2) H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimension",
       "file": "beans/defs/qou-rgj8--epic-close-eightfold-way-standard-model-formalizat.md",
       "page": "qou-rgj8/"
+    },
+    {
+      "id": "qou-rgmv",
+      "title": "B3: truncated offset product tends to π²/6 − Li₂(1/x)",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-adgd",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:10:00Z",
+      "updatedAt": "2026-12-07T15:10:00Z",
+      "preview": "Prove `(1 − q)·Σ_{j<J} −log(1 − q^(j+θ)) → π²/6 − Li₂(1/x)` when `q^J → 1/x` under the Faddeev scaling. This is the lower half of the product split at the resonance index. Follow `archimedeanLimit_band` (`ArchimedeanLimitBand.lean`), with the truncation handled like `archimedeanLimit_Ioo`.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.",
+      "file": "beans/defs/qou-rgmv--b3-truncated-offset-product-above-one.md",
+      "page": "qou-rgmv/"
     },
     {
       "id": "qou-rgxe",
@@ -76872,6 +77052,21 @@
       "preview": "## The reversal\n\n`computations/qbeta/qbeta_habiro_depth15_interpretation.py` is named for a\ndepth of **15**. Its committed witness (2026-06-02) recorded the first\ndiffering u-exponent as 15 and the verdict\n`FIRST-DIFFERING-EXPONENT (Test F)`.\n\nIts upstream `habiro/habiro-coefficients-atomic.witness.json` was regenerated\non 2026-08-26 by `126edfa8929` (\"fix(precision): a float64 q_0 in the Habiro\nw",
       "file": "beans/defs/qou-saop--qbeta-habiro-depth15-still-claims-u15-in-prose-but.md",
       "page": "qou-saop/"
+    },
+    {
+      "id": "qou-sbd4",
+      "title": "Restate confinement-nf-partial-proof over the actual operator-selection LP",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:confinement-nf-partial-proof` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\n(a) T1 needs 'tight constraint => positive dual",
+      "file": "beans/defs/qou-sbd4--restate-confinement-nf-partial-proof-over-the-actu.md",
+      "page": "qou-sbd4/"
     },
     {
       "id": "qou-sbfy",
@@ -86598,6 +86793,21 @@
       "preview": "",
       "file": "beans/defs/qou-vvm1--session-qou-3bp8-x-refined-stokes-continuation-e-r.md",
       "page": "qou-vvm1/"
+    },
+    {
+      "id": "qou-vvpi",
+      "title": "Restate gb-residue-spectral-sum: the decomposition is assumed, not derived",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-uisz",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-07T15:00:00Z",
+      "updatedAt": "2026-12-07T15:00:00Z",
+      "preview": "`prop:gb-residue-spectral-sum` (folio/quantum-observable-universe/mass-theory) has no narrative proof because its statement cannot be proved as written. Owner card 2026-12-07 (\"Reclassify 12, bean the other 11\", thread \"Write mass-theory narrative proofs\"): bean each of these; a statement change still needs the owner's OK on a card.\n\n## Problem\n\nThe decomposition m = |int_A T_w| + sum_l r_l is a c",
+      "file": "beans/defs/qou-vvpi--restate-gb-residue-spectral-sum-the-decomposition.md",
+      "page": "qou-vvpi/"
     },
     {
       "id": "qou-vvv4",
@@ -102045,14 +102255,14 @@
         "file": "beans/defs/qou-lpep--exposition-and-paper.md",
         "status": "todo",
         "epics": 10,
-        "total": 573,
+        "total": 584,
         "closed": 368,
-        "open": 205,
+        "open": 216,
         "inProgress": 4,
-        "todo": 201,
+        "todo": 212,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6422338568935427,
+        "share": 0.6301369863013698,
         "page": "qou-lpep/"
       },
       {
@@ -102141,14 +102351,14 @@
         "file": "beans/defs/b9cj--open-conjecture-class-lean-carriers-ledger-epic.md",
         "status": "in-progress",
         "epics": 28,
-        "total": 523,
+        "total": 526,
         "closed": 177,
-        "open": 338,
+        "open": 341,
         "inProgress": 8,
-        "todo": 329,
+        "todo": 332,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.34368932038834954,
+        "share": 0.3416988416988417,
         "page": "b9cj/"
       },
       {
@@ -102201,8 +102411,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1844,
-    "coveredOpen": 1775,
+    "openTotal": 1858,
+    "coveredOpen": 1789,
     "duplicateIds": 0
   }
 }
