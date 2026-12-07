@@ -22,7 +22,7 @@ $$
 
 *whenever $S$ has sublinear $W_0$ torus-knot height ($\forall M,\,\exists m_0,\,\forall m \ge m_0,\; M(H_m(S) + 1) \le m$) and $T$ has linear $W_2$ hyperbolic-knot height ($\exists c \ge 1, N_0,\;\forall N \ge N_0,\; N \le c(H_N(T) + 1)$).*
 
-3. ***Galois-conjugate positivity and exact integer norms of $J_N(4_1)$.*** *Over any strict ordered commutative ring, whenever the Dickson cosine traces $c_j \le 2$ represent $2\cos(2\pi r j / N)$ across $(r, N) = 1$, every Galois conjugate of the figure-eight Kashaev invariant satisfies $\sigma_r\bigl(J_N(4_1)\bigr) \ge 1$. Consequently, Mahler's $\max(1, \lvert\sigma_r\rvert)$ product \cite{mahler1932} equals the unweighted algebraic norm $\prod_{(r,N)=1}\sigma_r(J_N(4_1)) \in \mathbb{Z}_{>0}$, taking the exact values $13$, $27$, $2096$, and $1332731$ at $N = 3, 4, 5, 7$.*
+3. ***Galois-conjugate positivity and exact integer norms of $J_N(4_1)$.*** *Over any strict ordered commutative ring, whenever the Dickson cosine traces $c_j \le 2$ represent $2\cos(2\pi r j / N)$ across $(r, N) = 1$, every Galois conjugate of the figure-eight Kashaev invariant satisfies $\sigma_r\bigl(J_N(4_1)\bigr) \ge 1$. Consequently, Mahler's $\max(1, \lvert\sigma_r\rvert)$ product \cite{mahler1932} equals the unweighted algebraic norm $\prod_{r \in (\mathbb{Z}/N\mathbb{Z})^\times/\{\pm 1\}}\sigma_r(J_N(4_1)) \in \mathbb{Z}_{>0}$ from $\mathbb{Q}(\zeta_N)^+$, one factor for each $r$ up to sign, taking the exact values $13$, $27$, $2096$, and $1332731$ at $N = 3, 4, 5, 7$.*
 
 ## Constructive cross-stage soundness and exponential Catalan cuts
 

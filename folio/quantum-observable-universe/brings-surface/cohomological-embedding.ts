@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:cohomological-embedding",
   title:
-    "Cohomological embedding: torus knot representations exhaust $H^1(\\Sigma_g)$",
+    "Cohomological embedding: the Seifert-genus criterion forces genus $4$",
   tags: [
     "cohomological-embedding",
     "torus-knot",

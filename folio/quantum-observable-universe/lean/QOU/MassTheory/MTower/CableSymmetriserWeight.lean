@@ -57,7 +57,7 @@ theorem tr_symL_eq_rowWeight (q : K) (hq0 : q ≠ 0)
     have h := HeckeColimit.gLim_quadratic K q q⁻¹ m
     rw [mul_inv_cancel₀ hq0, one_smul] at h
     exact h
-  have hqh : q * (q - q⁻¹) + 1 = q * q := by field_simp; ring
+  have hqh : q * (q - q⁻¹) + 1 = q * q := by rw [mul_sub, mul_inv_cancel₀ hq0]; ring
   have hden : ∀ h < k + 1, (q ^ 2) ^ (h + 1) ≠ 1 := fun h _ => by
     have := hgen ((h + 1 : ℕ) : ℤ) (by omega)
     rwa [zpow_natCast] at this

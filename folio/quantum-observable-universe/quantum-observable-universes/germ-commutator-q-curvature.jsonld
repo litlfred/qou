@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-observation",
     "papers/quantum-observable-universe/blocks/rem-two-observer-parallelogram"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-germ-commutator-q-curvature"
+  ],
   "tags": [
     "observation",
     "q-connection",

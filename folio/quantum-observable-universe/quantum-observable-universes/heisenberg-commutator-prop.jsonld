@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-q-deformed-commutator",
     "papers/quantum-observable-universe/blocks/def-quantum-planck-constant"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-heisenberg-commutator"
+  ],
   "tags": [
     "heisenberg",
     "uncertainty",

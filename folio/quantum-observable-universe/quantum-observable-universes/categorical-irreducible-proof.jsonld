@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-categorical-irreducible"
   ],
+  "cites": [
+    "references/kassel1995"
+  ],
   "leanRef": "qou:QOU.categorical_irreducible",
   "text": "categorical-irreducible-proof.md",
   "leanSource": "categorical-irreducible-proof.lean",

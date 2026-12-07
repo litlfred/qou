@@ -265,6 +265,36 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "[sidecar review 2026-11-15, issue #8030] library ref returns the class field `claim_descartes_terminal` (self-assuming). The hashed sibling only proves genus = 4 from a `gauss_bonnet` field, and \"terminality\" is encoded as \"any two Descartes universes have the same genus\". S↔P: (a) uniqueness fails at X = Bring itself: Aut(Σ₄) ≅ S₅ has 120 elements, all χ-preserving, so Hom(Σ₄, Σ₄) is not a singleton unless the morphisms are defined to exclude automorphisms; (b) existence fails in the holomorphic setting: a non-constant map between genus-4 curves has degree 1 by Riemann–Hurwitz (6 = 6d + R ⇒ d = 1), so any genus-4 curve not isomorphic to Bring's admits no non-constant map to it. The proof's \"the descent data defines a map Σ → Σ₄\" and \"Tannaka–Krein rigidity gives uniqueness\" do not address either point. The cited fact that S₅ (order 120) is the largest automorphism group in genus 4 is right"
+      },
+      {
+        "field_hash": {
+          "md": "98446ce639f4",
+          "ts": "9154634da20f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:21:57.000Z",
+        "reviewed_sha": "ba2ae34a145f4bebb0659b88a64501c445e8b8c2",
+        "notes": "Both counterexamples are now handled by the restated category (S5-curves, S5-equivariant morphisms) and the proof argues them: Riemann-Hurwitz forces degree 1, and existence/uniqueness of the equivariant isomorphism follow from Out(S5)=1 and Z(S5)=1. The unsupported 'descent data defines a map' and Tannaka-Krein uniqueness steps are replaced by a plain statement that the lift to QOU maps is not established, so the theorem is proved only on base curves: warn."
+      },
+      {
+        "field_hash": {
+          "md": "d30146ccbc68",
+          "ts": "9154634da20f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:54:30.000Z",
+        "reviewed_sha": "0721922645420654ac2aaa4df21af3a5acccd205",
+        "notes": "The statement now separates item 1 (unique S5-equivariant isomorphism of base curves, proved by Riemann-Hurwitz, the S5-curve classification and the trivial centre / no outer automorphisms of S5) from item 2 (terminality under the lifting hypothesis); the proof now also rules out constant base maps (point stabilisers are cyclic)."
       }
     ],
     "da-lean-narrative-divergence": [
