@@ -60,6 +60,9 @@ function api(raw) {
      *        "complete" {n}
      *        "bring"    {}            (Bring's map graph, 30 vertices)
      *        "slit"     {cols, rows, wall_row, openings}
+     *        "aether"   {k, levels, tail}  (fusion graph of V_k on V_0..V_{levels-1},
+     *                   with the forced shunt [k+1] - (k+1); tail: the levels past
+     *                   the cut Kron-reduced to a shunt hbar_q, k = 1 only)
      * Every kind accepts {weight}. Throws if the modulus is not offered.
      */
     mesh({ modulus, kind, ...params }) {
@@ -100,7 +103,7 @@ export class Mesh {
   setQ(q) { return this.engine.set_q(BigInt(q)); }
   /** Multiplicative order of q, 0 if q is not a unit. */
   qOrder() { return this.engine.q_order(); }
-  /** "pressure" or "reemission". */
+  /** "pressure", "reemission" or "fieldsum" (relax to the field-sum pressure at nu_q = hbar_q/2). */
   setRule(rule) { this.engine.set_rule(rule); return this; }
   /** Set every amplitude (reduced mod N); resets the step counter. */
   setAmplitude(a) { this.engine.set_amplitude(BigInt64Array.from(a, BigInt)); return this; }
@@ -125,8 +128,29 @@ export class Mesh {
   resistance(x, y) { return JSON.parse(this.engine.resistance_json(x, y)); }
   /** Foster's theorem: {sum, expected} residues (expected = 2(|V|-1)); null if no Green function. */
   foster() { const f = nums(this.engine.foster()); return f.length ? { sum: f[0], expected: f[1] } : null; }
-  /** Kron-eliminate the last vertex (star-mesh); false if its degree is not a unit. */
+  /** Kron-eliminate the last vertex (with a shunt or sources: Schur complement and effective charges); false if the pivot is not a unit. */
   kronStep() { return this.engine.kron_step(); }
+
+  // The aether and the field-sum quantum pressure (crates/qou-mesh/src/aether.rs).
+  /** Shunt residues (forced aether shunt; plus hbar_q on the last level when the tail is kept). */
+  shunt() { return nums(this.engine.shunt()); }
+  /** Set the particle sources J of the configuration (reduced mod N). */
+  setSources(j) { this.engine.set_sources(BigInt64Array.from(j, BigInt)); return this; }
+  sources() { return nums(this.engine.sources()); }
+  /** (L + m^2) a for the current amplitude: the sources it would need. */
+  impliedSources() { return nums(this.engine.implied_sources()); }
+  /** Amplitude := quantum dimensions [n+1] (empty aether). False when q is not a unit. */
+  setEmptyAether() { return this.engine.set_empty_aether(); }
+  /** Field-sum pressure P = (L + m^2)^-1 J of the configuration; null when no unit-pivot inverse. */
+  fieldSum() { const p = nums(this.engine.field_sum()); return p.length ? p : null; }
+  /** Amplitude := field-sum pressure. False when it does not exist in this ring. */
+  setFieldSum() { return this.engine.set_field_sum(); }
+  /** The same configuration over the rationals at the integer q: {P: ["p/q"...], Q: ["p/q"|null...]} or {error}. */
+  fieldSumExact() { return JSON.parse(this.engine.field_sum_exact_json()); }
+  /** Kron-reduce onto the first `keep` levels with the sources: {reduced, full, agree, shunt, charges} or {error}. */
+  observer(keep) { return JSON.parse(this.engine.observer_json(keep)); }
+  /** {m2, hbar, nu, k, levels, tail} residues for the aether; {} for other meshes. */
+  aetherInfo() { return JSON.parse(this.engine.aether_info_json()); }
 
   free() { this.engine.free(); }
   [Symbol.dispose]() { this.free(); }

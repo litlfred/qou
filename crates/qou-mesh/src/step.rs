@@ -9,6 +9,7 @@
 use gs_basis::scalar::RingScalar;
 use serde::{Deserialize, Serialize};
 
+use crate::aether::{nu_q, ScreenedNetwork};
 use crate::mesh::Mesh;
 
 /// The q-Reeb weight `hbar_q = 1 - q^{-1}`, for `q` a unit. `None` when `q` is not a unit.
@@ -37,6 +38,15 @@ pub enum StepRule {
     /// (Huygens on a graph). Its stationary directions are the eigenvectors the tower
     /// pressure proposition uses (quantum dimensions, Markov weights).
     Reemission,
+    /// **Reading.** `a -> a + nu_q (J - (L + m^2) a)` with `nu_q = hbar_q / 2`, on a screened
+    /// network carrying the particle sources `J` (see [`step_screened`]). Its fixed point is the
+    /// field-sum pressure `P = G J` of the configuration, so the pressure is computed from the
+    /// configuration and the coefficient only sets how fast the state relaxes to it. At a unit
+    /// site the factor is `1 - nu_q (Q_A(a) - Q_A(P))`: the state moves by its pressure in
+    /// excess of the configuration's own. `nu_q = hbar_q / 2` is the chart with `c_q = 1`
+    /// (owner's card on PR #13091). Through [`step`] (no shunt, no sources) it is
+    /// `a + nu_q Delta a`. `None` when `q` or `2` is not a unit.
+    FieldSum,
 }
 
 /// One step of `rule` on amplitude `a`. `None` only when the rule needs `q` to be a unit and
@@ -44,6 +54,10 @@ pub enum StepRule {
 pub fn step<R: RingScalar>(mesh: &Mesh<R>, rule: StepRule, q: &R, a: &[R]) -> Option<Vec<R>> {
     match rule {
         StepRule::Pressure => q_reeb_dressing(q, a, &mesh.laplacian(a)),
+        StepRule::FieldSum => {
+            let nu = nu_q(q)?;
+            Some(a.iter().zip(mesh.laplacian(a)).map(|(x, l)| x.add_val(&nu.mul_val(&l))).collect())
+        }
         StepRule::Reemission => Some(
             (0..mesh.len())
                 .map(|i| {
@@ -52,6 +66,25 @@ pub fn step<R: RingScalar>(mesh: &Mesh<R>, rule: StepRule, q: &R, a: &[R]) -> Op
                 })
                 .collect(),
         ),
+    }
+}
+
+/// One step of `rule` on a screened network with particle sources `j`. [`StepRule::FieldSum`]
+/// uses the shunt and the sources; the other rules use the conductances only, as [`step`].
+pub fn step_screened<R: RingScalar>(
+    net: &ScreenedNetwork<R>,
+    j: &[R],
+    rule: StepRule,
+    q: &R,
+    a: &[R],
+) -> Option<Vec<R>> {
+    match rule {
+        StepRule::FieldSum => {
+            let nu = nu_q(q)?;
+            let la = net.apply(a);
+            Some(a.iter().zip(j).zip(la).map(|((x, s), l)| x.add_val(&nu.mul_val(&s.sub_val(&l)))).collect())
+        }
+        _ => step(&net.mesh, rule, q, a),
     }
 }
 
@@ -143,5 +176,18 @@ mod tests {
         let mut m: Mesh<R> = Mesh::empty(2);
         m.set_edge(0, 1, R::one());
         assert!(step(&m, StepRule::Pressure, &R::new(4), &[R::one(), R::zero()]).is_none());
+    }
+
+    #[test]
+    fn field_sum_step_fixes_the_configuration_pressure() {
+        let q = F::new(3);
+        let net = crate::aether::aether(&q, 1, 8, true).unwrap();
+        let mut j = vec![F::zero(); 8];
+        j[2] = F::one();
+        let p = net.field_sum(&j).unwrap();
+        assert_eq!(step_screened(&net, &j, StepRule::FieldSum, &q, &p).unwrap(), p);
+        // Any other state moves.
+        let a = vec![F::one(); 8];
+        assert_ne!(step_screened(&net, &j, StepRule::FieldSum, &q, &a).unwrap(), a);
     }
 }

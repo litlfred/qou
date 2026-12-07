@@ -6,6 +6,7 @@
 //! a unit) is returned as `-1`.
 
 use num_rational::BigRational;
+use qou_mesh::aether::{self, ScreenedNetwork};
 use qou_mesh::builders::{bring_graph, complete, grid, SlitLayout};
 use qou_mesh::network;
 use qou_mesh::ribbon::ribbon_mesh;
@@ -36,15 +37,46 @@ struct Inner<const N: u64> {
     /// The same network over the rationals, kept for small graphs so resistances can be shown
     /// exactly (for example 29/60 on Bring's graph) next to their residues.
     exact: Option<Mesh<BigRational>>,
+    /// The shunt to ground at each vertex (zero except on the aether) and the particle
+    /// sources `J` of the configuration.
+    shunt: Vec<ZMod<N>>,
+    j: Vec<ZMod<N>>,
+    /// `(k, levels, tail)` when the mesh is the aether of `V_k`; its shunt follows `q`.
+    aether: Option<(usize, usize, bool)>,
+    /// `q` as the integer the caller gave, for the exact rational view.
+    q_int: i64,
 }
 
 impl<const N: u64> Inner<N> {
     fn new(mesh: Mesh<ZMod<N>>, exact: Option<Mesh<BigRational>>) -> Self {
         let n = mesh.len();
-        Self { mesh, a: vec![ZMod::zero(); n], q: ZMod::new(2), rule: StepRule::Pressure, steps: 0, exact }
+        let mut s = Self {
+            mesh,
+            a: vec![ZMod::zero(); n],
+            q: ZMod::new(2),
+            rule: StepRule::Pressure,
+            steps: 0,
+            exact,
+            shunt: vec![ZMod::zero(); n],
+            j: vec![ZMod::zero(); n],
+            aether: None,
+            q_int: 2,
+        };
+        s.refresh_shunt();
+        s
+    }
+    fn net(&self) -> ScreenedNetwork<ZMod<N>> {
+        ScreenedNetwork { mesh: self.mesh.clone(), shunt: self.shunt.clone() }
+    }
+    /// Recompute the aether shunt for the current q (zero when q is not a unit).
+    fn refresh_shunt(&mut self) {
+        if let Some((k, levels, tail)) = self.aether {
+            self.shunt = aether::aether(&self.q, k, levels, tail)
+                .map_or(vec![ZMod::zero(); levels], |n| n.shunt);
+        }
     }
     fn step(&mut self) -> bool {
-        match step::step(&self.mesh, self.rule, &self.q, &self.a) {
+        match step::step_screened(&self.net(), &self.j, self.rule, &self.q, &self.a) {
             Some(next) => {
                 self.a = next;
                 self.steps += 1;
@@ -61,7 +93,17 @@ impl<const N: u64> Inner<N> {
             .collect()
     }
     fn cycle(&self, limit: usize) -> Option<(usize, usize)> {
-        step::find_cycle(&self.mesh, self.rule, &self.q, &self.a, limit)
+        let net = self.net();
+        let mut seen = std::collections::HashMap::new();
+        let mut cur = self.a.clone();
+        for t in 0..=limit {
+            if let Some(&s) = seen.get(&cur) {
+                return Some((s, t - s));
+            }
+            seen.insert(cur.clone(), t);
+            cur = step::step_screened(&net, &self.j, self.rule, &self.q, &cur)?;
+        }
+        None
     }
 }
 
@@ -90,6 +132,7 @@ fn build<R: RingScalar>(kind: &str, p: &serde_json::Value) -> Result<Mesh<R>, St
     let w = R::from_i64(p.get("weight").and_then(|v| v.as_i64()).unwrap_or(1));
     match kind {
         "complete" => Ok(complete(u("n", 4), &w)),
+        "aether" => Ok(aether::fusion_graph(u("k", 1), u("levels", 24))),
         "bring" => Ok(bring_graph(&w)),
         "grid" => Ok(grid(u("cols", 16), u("rows", 16), &w)),
         "ribbon" => Ok(ribbon_mesh(u("tetrahedra", 8), &w)),
@@ -126,7 +169,14 @@ impl MeshEngine {
             65537 => Any::M65537(Inner::new(build(kind, &p).map_err(e)?, exact)),
             m => return Err(JsValue::from_str(&format!("modulus {m} not offered"))),
         };
-        Ok(MeshEngine { inner })
+        let mut eng = MeshEngine { inner };
+        if kind == "aether" {
+            let u = |k: &str, d: u64| p.get(k).and_then(|v| v.as_u64()).unwrap_or(d) as usize;
+            let tail = p.get("tail").and_then(|v| v.as_bool()).unwrap_or(true);
+            let spec = (u("k", 1), u("levels", 24), tail);
+            each!(&mut eng.inner, s => { s.aether = Some(spec); s.refresh_shunt(); });
+        }
+        Ok(eng)
     }
 
     pub fn modulus(&self) -> u32 {
@@ -150,14 +200,21 @@ impl MeshEngine {
     /// Set q (reduced mod N). Returns `false` when q is not a unit (the pressure step is then
     /// undefined).
     pub fn set_q(&mut self, q: i64) -> bool {
-        each!(&mut self.inner, s => { s.q = ZMod::new(q); s.q.try_inv().is_some() })
+        each!(&mut self.inner, s => {
+            s.q = ZMod::new(q);
+            s.q_int = q;
+            s.refresh_shunt();
+            s.q.try_inv().is_some()
+        })
     }
 
-    /// `"pressure"` or `"reemission"`.
+    /// `"pressure"`, `"reemission"` or `"fieldsum"` (relax to the configuration's field-sum
+    /// pressure at rate `nu_q = hbar_q / 2`).
     pub fn set_rule(&mut self, rule: &str) -> Result<(), JsValue> {
         let r = match rule {
             "pressure" => StepRule::Pressure,
             "reemission" => StepRule::Reemission,
+            "fieldsum" => StepRule::FieldSum,
             o => return Err(JsValue::from_str(&format!("unknown rule {o}"))),
         };
         each!(&mut self.inner, s => s.rule = r);
@@ -273,12 +330,30 @@ impl MeshEngine {
         }))
     }
 
-    /// Kron-eliminate the last vertex (star-mesh). Returns `false` if its degree is not a unit.
+    /// Kron-eliminate the last vertex (star-mesh; with a shunt or sources, the Schur complement
+    /// of `L + m^2` and the effective charges). Returns `false` if the pivot is not a unit.
     /// The amplitude loses that vertex.
     pub fn kron_step(&mut self) -> bool {
         each!(&mut self.inner, s => {
             let v = s.mesh.len().saturating_sub(1);
             if s.mesh.len() < 3 { return false; }
+            if s.shunt.iter().any(|x| !x.is_zero()) || s.j.iter().any(|x| !x.is_zero()) {
+                // Screened network or sources: the Schur complement of L + m^2 with the
+                // effective charges. The result is no longer the bare ladder, so its shunt
+                // stops following q.
+                return match s.net().eliminate(v, &s.j) {
+                    Some((net, j)) => {
+                        s.mesh = net.mesh;
+                        s.shunt = net.shunt;
+                        s.j = j;
+                        s.a.truncate(v);
+                        s.exact = None;
+                        s.aether = None;
+                        true
+                    }
+                    None => false,
+                };
+            }
             match s.mesh.star_mesh(v) {
                 Some(m) => {
                     s.mesh = m;
@@ -288,6 +363,124 @@ impl MeshEngine {
                 }
                 None => false,
             }
+        })
+    }
+
+    /// Residues of the shunt to ground at each vertex (the forced aether shunt
+    /// `[k+1] - (k+1)`, plus `hbar_q` on the last vertex when the tail is kept).
+    pub fn shunt(&self) -> Vec<u32> {
+        each!(&self.inner, s => s.shunt.iter().map(|x| x.residue() as u32).collect())
+    }
+
+    /// Set the particle sources `J` (values reduced mod N).
+    pub fn set_sources(&mut self, j: Vec<i64>) -> Result<(), JsValue> {
+        each!(&mut self.inner, s => {
+            if j.len() != s.mesh.len() {
+                return Err(JsValue::from_str("source length differs from mesh size"));
+            }
+            s.j = j.iter().map(|&x| ZMod::new(x)).collect();
+        });
+        Ok(())
+    }
+
+    /// Residues of the particle sources `J`.
+    pub fn sources(&self) -> Vec<u32> {
+        each!(&self.inner, s => s.j.iter().map(|x| x.residue() as u32).collect())
+    }
+
+    /// Residues of `(L + m^2) a` for the current amplitude: the sources it would need. For
+    /// empty aether this is zero in the bulk and non-zero only on the walls.
+    pub fn implied_sources(&self) -> Vec<u32> {
+        each!(&self.inner, s => s.net().apply(&s.a).iter().map(|x| x.residue() as u32).collect())
+    }
+
+    /// Set the amplitude to the quantum dimensions `[n + 1]` (empty aether). `false` when q is
+    /// not a unit. Resets the step counter.
+    pub fn set_empty_aether(&mut self) -> bool {
+        each!(&mut self.inner, s => match aether::quantum_dims(&s.q, s.mesh.len()) {
+            Some(d) => { s.a = d; s.steps = 0; true }
+            None => false,
+        })
+    }
+
+    /// Residues of the field-sum pressure `P = (L + m^2)^{-1} J` of the configuration; empty
+    /// when `L + m^2` has no unit-pivot inverse in this ring.
+    pub fn field_sum(&self) -> Vec<u32> {
+        each!(&self.inner, s => s.net().field_sum(&s.j)
+            .map_or(vec![], |p| p.iter().map(|x| x.residue() as u32).collect()))
+    }
+
+    /// Set the amplitude to the field-sum pressure. `false` when it does not exist here.
+    pub fn set_field_sum(&mut self) -> bool {
+        each!(&mut self.inner, s => match s.net().field_sum(&s.j) {
+            Some(p) => { s.a = p; s.steps = 0; true }
+            None => false,
+        })
+    }
+
+    /// The same configuration over the rationals, with q the integer last given to `set_q`:
+    /// JSON `{"P": ["p/q", ...], "Q": ["p/q" | null, ...]}`, or `{"error": ...}`. Only for the
+    /// aether with at most 64 levels.
+    pub fn field_sum_exact_json(&self) -> String {
+        let md = self.modulus() as u64;
+        each!(&self.inner, s => {
+            let Some((k, levels, tail)) = s.aether else {
+                return serde_json::json!({"error": "not an aether mesh"}).to_string();
+            };
+            if levels > 64 {
+                return serde_json::json!({"error": "more than 64 levels"}).to_string();
+            }
+            let q = BigRational::from_integer(s.q_int.into());
+            let Some(net) = aether::aether(&q, k, levels, tail) else {
+                return serde_json::json!({"error": "q is not invertible"}).to_string();
+            };
+            let half = md / 2;
+            let j: Vec<BigRational> = s.j.iter().map(|x| {
+                let r = x.residue() as i64;
+                BigRational::from_integer((if r as u64 > half { r - md as i64 } else { r }).into())
+            }).collect();
+            match net.field_sum(&j) {
+                Some(p) => {
+                    let qp: Vec<Option<String>> = net.pressure(&p).into_iter().map(|x| x.map(|v| v.to_string())).collect();
+                    serde_json::json!({"P": p.iter().map(|v| v.to_string()).collect::<Vec<_>>(), "Q": qp}).to_string()
+                }
+                None => serde_json::json!({"error": "L + m^2 is singular"}).to_string(),
+            }
+        })
+    }
+
+    /// What an observer keeping only the first `keep` levels sees: Kron-reduce with the
+    /// sources and solve. JSON `{"reduced": [...], "full": [...], "agree": bool,
+    /// "shunt": [...], "charges": [...]}` (residues); `{"error": ...}` when a pivot is not a unit.
+    pub fn observer_json(&self, keep: usize) -> String {
+        each!(&self.inner, s => {
+            let net = s.net();
+            let r = |v: &[ZMod<_>]| v.iter().map(|x| x.residue()).collect::<Vec<u64>>();
+            let (Some(full), Some((red, jr))) = (net.field_sum(&s.j), net.kron_onto(keep, &s.j)) else {
+                return serde_json::json!({"error": "a pivot is not a unit in this ring"}).to_string();
+            };
+            let Some(pr) = red.field_sum(&jr) else {
+                return serde_json::json!({"error": "the reduced network is singular here"}).to_string();
+            };
+            let k = keep.min(full.len());
+            serde_json::json!({
+                "reduced": r(&pr), "full": r(&full[..k]), "agree": pr == full[..k],
+                "shunt": r(&red.shunt), "charges": r(&jr),
+            }).to_string()
+        })
+    }
+
+    /// JSON `{"m2": r, "hbar": r | null, "nu": r | null, "k": k, "levels": n, "tail": b}` for
+    /// the aether (`m2` is the forced shunt), or `{}` for any other mesh.
+    pub fn aether_info_json(&self) -> String {
+        each!(&self.inner, s => match s.aether {
+            Some((k, levels, tail)) => serde_json::json!({
+                "m2": aether::forced_shunt(&s.q, k).map(|x| x.residue()),
+                "hbar": step::q_reeb_weight(&s.q).map(|x| x.residue()),
+                "nu": aether::nu_q(&s.q).map(|x| x.residue()),
+                "k": k, "levels": levels, "tail": tail,
+            }).to_string(),
+            None => "{}".to_string(),
         })
     }
 
