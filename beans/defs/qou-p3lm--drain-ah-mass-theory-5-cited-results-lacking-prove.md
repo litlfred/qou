@@ -17,3 +17,10 @@ Blocks:
 - habiro-tail-cyclotomic-iff-n-le-5 (no-lean,cites-but-no-provedIn)
 
 Done when: each block above leaves the baseline (result-completeness-ratchet --update) or carries a recorded reason it cannot, and the PR is handed to the merge steward.
+
+## 2026-12-07 triage
+- coloured-jones-q-holonomic: provedIn { cite: garoufalidis-le-2005, locator: "Thm 1" } (Geom. Topol. 9 (2005), Thm 1 is exactly this). provedIn passes through the proposition builder (checked with bun).
+- habiro-tail-cyclotomic-iff-n-le-5: the statement is the finite range 2 ≤ n ≤ 9, and QOU.Mass.CyclotomicBoundaryCertified covers n ≤ 20; candidate lean.ref, check the certified theorem's exact form.
+- frakD-energy-decomposition: has Lean (FrakD.even_add_odd); needs only a narrative proof (even/odd split).
+- closed-braid-connected-sum (birman1974), connected-sum-multiplicativity (lickorish1997, jones1987): classical; need verified locators before provedIn, else Lean on braid-closure types (beans yhwl, 7vxl).
+- Waiting on the owner's card (thread 'Drain mass-theory proofs, blocks a–h') before any content PR. Restored Lean cache lacks the newer QOU/Transcendental modules; a cone build is needed for any Lean edit there.
