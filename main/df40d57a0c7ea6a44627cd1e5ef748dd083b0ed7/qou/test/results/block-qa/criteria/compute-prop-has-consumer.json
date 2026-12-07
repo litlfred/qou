@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "compute-prop-has-consumer",
+ "family": "other",
+ "commit": "df40d57a0c7ea6a44627cd1e5ef748dd083b0ed7",
+ "counts": {
+  "pass": 654,
+  "fail": 13
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 654,
+  "script:n/a": 76,
+  "script:fail": 13
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "nonexact-compute",
+  "title": "Compute in exact form (no new root finders, fits, quadrature, truncations, typed-in floats)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"strangle on non0exact is not just saddles, all comptue\"; milestone qou-sdx0",
+  "command": "python3 scripts/nonexact-compute-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 19.5,
+  "output_sha256": "72078a2b0b74ea5929af8ae1f75e2d36177e62fe587ca898b5b93a60fdd6b201",
+  "output_head": "[python] non-exact compute gate green: 2378 files in baseline, 0 new, 0 grown\n[rust] non-exact compute gate green: 85 files in baseline, 0 new, 0 grown\n[lean] non-exact compute gate green: 0 files in baseline, 0 new, 0 grown",
+  "counts": {
+    "pass": 1
+  }
+}

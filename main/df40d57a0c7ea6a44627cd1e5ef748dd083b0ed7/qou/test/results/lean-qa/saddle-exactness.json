@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness",
+  "title": "Saddle locations in exact form (closed form or Z-polynomial + root selector, no numeric location)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"anything new comes in gets a QA for non-exact forms\"; milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 1.7,
+  "output_sha256": "37c4f63f60bbd997e9132eeb77881ea221bac172892e1aa4d8e6f40a68e9b4f4",
+  "output_head": "[lean] drained: folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean  (6 -> 0); --rebaseline to lock in\n[lean] drained: folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoFlattenedPentagon.lean  (2 -> 0); --rebaseline to lock in\n[lean] saddle-exactness gate RED: a saddle location in a non-exact form.\n  Give the closed form (or the Z-polynomial and a root selector) and prove the\n  critical equation there, or exclude the marker WITH a reason in\n  scripts/saddle-exactness-exclusions.json. Milestone qou-sdx0.\n  NEW   folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoEnvelopeWiring.lean  | 150 doc:numeric: stronger hypothesis is false at that root, and Route 30 G2 measures it.\n  GREW  folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevTailBound.lean  (2 -> 3)",
+  "counts": {
+    "fail": 1
+  }
+}

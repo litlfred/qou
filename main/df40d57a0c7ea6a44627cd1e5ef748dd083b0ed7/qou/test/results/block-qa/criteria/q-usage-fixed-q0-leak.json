@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-fixed-q0-leak",
+ "family": "q-usage",
+ "commit": "df40d57a0c7ea6a44627cd1e5ef748dd083b0ed7",
+ "counts": {
+  "pass": 380,
+  "fail": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 3030,
+  "script:pass": 380,
+  "script:fail": 2
+ }
+}

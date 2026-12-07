@@ -1,0 +1,16 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "q-usage-modulus-vs-real-mismatch",
+ "family": "q-usage",
+ "commit": "df40d57a0c7ea6a44627cd1e5ef748dd083b0ed7",
+ "counts": {
+  "pass": 60,
+  "warn": 2
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:n/a": 3350,
+  "script:pass": 60,
+  "script:warn": 2
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger-freshness",
+  "title": "Ledger verdicts not older than the file they judge",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-vacuity-ledger-freshness-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 16.8,
+  "output_sha256": "c66d0f3793f8e596d3ac69c07935011d2937a2f061bcad388b782f5b8bbd70eb",
+  "output_head": "by verdict: {'needs-agent': 8, 'legit': 2, 'genuine': 2}\nworst 15 by lead time (verdict written N hours BEFORE the sha):\n    2684.6h  opening_eq_holonomy_of_conj              h2s-angle-s3-braid-holonomy.lean\n    2682.8h  rho_eq_qdim_via_canonical_knot           conj-rho-prefactor-structural.lean\n    2332.1h  strong_duality                           confinement-nf-partial-proof.lean\n    2196.6h  leptonNumber_not_markov_invariant        ChiralFermionBraidWords.lean\n    2196.6h  leptonNumber_collapses_at_minimal_level  WritheLevelParity.lean\n    2196.6h  cpt_boolean_eq_orbit_closure             cpt-orbit-closure-density.lean\n    1999.7h  he4_strong_duality_value                 he4-channel-active-set.lean\n    1844.2h  acoustic_horizon_regularity              acoustic-horizon-conditions.lean\n    1844.2h  discrete_vortex_spectrum                 discrete-vortex-spectrum.lean\n    1844.2h  vorticity_lower_bound_conditional        vorticity-lower-bound.lean\n    1844.2h  qbeta_c_k_closed_forms_derived           conj-qbeta-c-k-closed-forms.lean\n    1844.2h  crystal_basis_reduction                  crystal-basis-resolves-mass-tower-open-problems.lean",
+  "counts": {
+    "warn": 1
+  }
+}

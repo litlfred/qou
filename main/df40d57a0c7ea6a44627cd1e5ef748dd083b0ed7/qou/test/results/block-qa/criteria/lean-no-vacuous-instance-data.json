@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "lean-no-vacuous-instance-data",
+ "family": "proof-lean",
+ "commit": "df40d57a0c7ea6a44627cd1e5ef748dd083b0ed7",
+ "counts": {
+  "pass": 180
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 180,
+  "script:n/a": 75
+ }
+}

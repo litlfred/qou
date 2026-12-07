@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "cited-not-proved",
+  "title": "Cited results stated as hypotheses, not proved",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-cited-not-proved-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 58.1,
+  "output_sha256": "ea2633a26489d059b2474d7334d40e1457f50de339d1305a525a5570c5f7b388",
+  "output_head": "scanned 7331 .lean files at <working tree>\nREAL `sorry` TERMS: 9   (9 cited, 0 uncited)\n  (a raw grep also matches 4320 occurrences in comments/strings)\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Cited.lean:38  theorem bruhat_normal_form_exists\n          Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; se\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Cited.lean:50  theorem bruhat_normal_form_unique\n          Ref: [draxl1983] P. K. Draxl, Skew Fields, LMS Lecture Note Ser. 81 (1983), strict Bruhat normal form; se\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Cited.lean:59  theorem iwasawa_exists\n          Ref: [fothleitner2003] §7, stated without proof or citation (Gram–Schmidt over ℍ); flagged for adjudicati\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/HP1.lean:61  theorem g_as_printed\n          Ref: [fothleitner2003] §4, the sentence before Proposition 4.2\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/RankErratum.lean:187  theorem lemma_3_6_as_printed\n          Ref: [fothleitner2003] Lemma 3.6\n  cited   folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/Sp2Basis.lean:160  theorem comm_S_E_as_printed",
+  "counts": {
+    "warn": 1
+  }
+}
