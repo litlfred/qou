@@ -106,6 +106,12 @@
    "pr": "branch claude/schur-weyl-generic-q-2026-12-07 (owner card 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07: the statements are about dimensions of matrix algebras and commutants (finrank, the bicommutant of a semisimple module, an ordered field for the dot-product complement); they need a field. The operators themselves are stated over a commutative ring (gensR, strandBraid) and the proof specialises from Q[T, T^-1]."
   },
+  "BraidKnotOctonion/QuantumGLIsotypic.lean": {
+   "field-class": 5,
+   "field-tactic": 2,
+   "pr": "branch claude/schur-weyl-isotypic-2026-12-07 (owner 2026-12-07, bean qou-gl34)",
+   "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: this is only the field instantiation layer. The decomposition itself is stated over any CommRing in MathlibExt/SplitIsotypic.lean, with the Wedderburn split as a hypothesis. The split H_n(q) = prod End(S_lambda) fails over a ring: over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit, and at a root of unity H_n(q) is not semisimple. heckeWedderburnF is proved only over fields."
+  },
   "BraidKnotOctonion/QuantumSl2CGGeneral.lean": {
    "field-class": 1,
    "field-tactic": 10,
