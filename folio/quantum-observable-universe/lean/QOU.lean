@@ -129,6 +129,7 @@ import QOU.Core.PolylogArgumentAlgebra
 import QOU.Core.BlochWignerArgumentAlgebra
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.DilogArgumentMaps
+import QOU.Core.FiveTwoRootVieta
 import QOU.Core.FiveTwoSaddleCubic
 import QOU.Core.BlochRigidityAlgebra
 import QOU.Core.BindingLawClassInvariants
@@ -240,6 +241,7 @@ import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
+import QOU.Core.C1ConnectionAlgebraicIdentities
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
@@ -1441,6 +1443,8 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
 import QOU.Transcendental.Nuclear.FiveTwoBranchByArgument
 import QOU.Transcendental.Nuclear.FiveTwoArgSector
 import QOU.Nuclear.FiveTwoUnitCubic
+import QOU.Nuclear.FiveTwoRealRoot
+import QOU.Nuclear.FiveTwoEnvelopeAlgebra
 import QOU.Transcendental.Nuclear.FiveTwoRootStructure
 import QOU.Transcendental.Nuclear.FiveTwoRootLabelling
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinned
@@ -2930,6 +2934,9 @@ import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.MassTheory.MTower.ChebyshevStates
 import QOU.MassTheory.MTower.ColourFidelity
 import QOU.MassTheory.MTower.ChainChartRecursion
+import QOU.MassTheory.MTower.ChainChartFactorisation
+import QOU.MassTheory.MTower.FilteredLocality
+import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional
 import QOU.MassTheory.MTower.LogDetSubmodular
@@ -3143,6 +3150,8 @@ import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.ClausenHorn
 import QOU.Core.BlochDefectJet
 import QOU.Transcendental.Core.HasseControl
+import QOU.Transcendental.Core.EulerTransform
+import QOU.Transcendental.Zeta.SondowBound
 import QOU.Transcendental.Core.HasseControlTsum
 import QOU.Transcendental.Core.HasseControlSummable
 import QOU.Transcendental.Core.HasseControlMajorant

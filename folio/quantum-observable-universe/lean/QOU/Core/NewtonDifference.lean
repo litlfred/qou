@@ -55,6 +55,42 @@ theorem fwdDiff_shift_mul (m : ℕ) (f : ℕ → R) :
     push_cast [Nat.cast_sub hk'] at this; exact this
   linear_combination ((-1 : R) ^ k * f k) * hc
 
+/-- Scalars pull out of a forward difference. -/
+theorem fwdDiff_mul_left (n : ℕ) (c : R) (f : ℕ → R) :
+    fwdDiff n (fun k => c * f k) = c * fwdDiff n f := by
+  rw [fwdDiff, fwdDiff, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun k _ => by ring
+
+/-- **Pascal step.** `Δ_{n+1} f = Δ_n f − Δ_n (f ∘ succ)`, from
+`C(n+1, k+1) = C(n, k) + C(n, k+1)`. -/
+theorem fwdDiff_succ (n : ℕ) (f : ℕ → R) :
+    fwdDiff (n + 1) f = fwdDiff n f - fwdDiff n (fun i => f (i + 1)) := by
+  have h1 : fwdDiff n f = ∑ k ∈ range (n + 1 + 1), (-1 : R) ^ k * (n.choose k : R) * f k := by
+    rw [Finset.sum_range_succ _ (n + 1), Nat.choose_succ_self]; simp [fwdDiff]
+  have h2 : ∀ k : ℕ, (-1 : R) ^ (k + 1) * (((n + 1).choose (k + 1) : ℕ) : R) * f (k + 1)
+      = (-1 : R) ^ (k + 1) * (n.choose (k + 1) : R) * f (k + 1)
+        - (-1 : R) ^ k * (n.choose k : R) * f (k + 1) := fun k => by
+    rw [Nat.choose_succ_succ']; push_cast; ring
+  rw [h1, fwdDiff, fwdDiff, Finset.sum_range_succ', Finset.sum_range_succ' _ (n + 1)]
+  simp only [h2, Finset.sum_sub_distrib]
+  simp only [pow_zero, Nat.choose_zero_right, Nat.cast_one, one_mul]
+  ring
+
+/-- **Composition of differences.** `Δ_{j+k} f = Δ_j (i ↦ Δ_k (l ↦ f (i + l)))`: the operator
+`(1 − E)^{j+k}` is `(1 − E)^j (1 − E)^k`, `E` the shift. -/
+theorem fwdDiff_add (j k : ℕ) (f : ℕ → R) :
+    fwdDiff (j + k) f = fwdDiff j (fun i => fwdDiff k (fun l => f (i + l))) := by
+  induction j generalizing f with
+  | zero => simp only [zero_add, fwdDiff_zero]
+  | succ j ih =>
+    rw [show j + 1 + k = j + k + 1 by omega, fwdDiff_succ, ih, ih, fwdDiff_succ j]
+    congr 1
+    congr 1
+    funext i
+    congr 1
+    funext l
+    rw [add_right_comm]
+
 /-- The Newton kernel as a polynomial in `x`. -/
 def newtonKernel (n : ℕ) (x : R) : R := x * (1 - x) ^ n
 
