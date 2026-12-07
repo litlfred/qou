@@ -2991,6 +2991,7 @@ import QOU.MassTheory.MTower.CableSymmetriserWeight
 import QOU.MassTheory.MTower.ColourAntisymmetriser
 import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.PressureDepth
+import QOU.MassTheory.MTower.TwoRowDepth
 import QOU.MassTheory.MTower.RenewalTail
 import QOU.MassTheory.MTower.TruncationRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
@@ -3022,6 +3023,7 @@ import QOU.Transcendental.MassTheory.MTower.ColourTailBoundReal
 import QOU.Transcendental.MassTheory.MTower.ContactSpectralFunctionalReal
 import QOU.Transcendental.MassTheory.MTower.PressureDepth
 import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
+import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.LogDetSubmodularReal
 import QOU.Transcendental.MassTheory.MTower.FaceTermsReal
 import QOU.Transcendental.MassTheory.MTower.FramingLevelsReal
