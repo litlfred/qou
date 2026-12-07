@@ -1,7 +1,7 @@
 ---
 # qou-5p7n
 title: 'EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence'
-status: todo
+status: in-progress
 type: epic
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - vacuity
     - issue-2472
 created_at: 2026-08-10T01:47:52Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-07T13:55:00Z
 parent: b9cj
 ---
 
@@ -53,3 +53,7 @@ Now the epic for P2.HYG under UMBRELLA: open conjectures (formal mathematics onl
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
+
+## 2026-12-07 claim (thread "Close open formal conjectures", session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV)
+
+Claimed by the b9cj milestone sibling. Re-measured on main e38f29984 with `folio/pipeline/lean-vacuity-axiom-audit.ts`: 70 `proof-no-self-assuming-projection` hits (was 147); about 32 have no disclosure in the docstring. Adding the disclosure sentence (docstring only; no statement, kind or proof changes).
