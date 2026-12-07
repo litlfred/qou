@@ -59,15 +59,6 @@
         "rem:bond-order-eq-jet-degree-context"
       ]
     },
-    "conj:borromean-quark": {
-      "derived": [
-        "tbl:borromean-quark-table-data"
-      ],
-      "declared": [],
-      "effective": [
-        "tbl:borromean-quark-table-data"
-      ]
-    },
     "conj:braid-boost-inertial-equivalence": {
       "derived": [
         "prop:mass-energy"
@@ -295,6 +286,15 @@
       "declared": [],
       "effective": [
         "tbl:atomic-braid-table1-data"
+      ]
+    },
+    "def:borromean-quark": {
+      "derived": [
+        "tbl:borromean-quark-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:borromean-quark-table-data"
       ]
     },
     "def:canonical-braid-interface-composition": {
@@ -1114,11 +1114,11 @@
     },
     "prop:hoefsmit-V21-cos-symmetrization": {
       "derived": [
-        "conj:borromean-quark"
+        "def:borromean-quark"
       ],
       "declared": [],
       "effective": [
-        "conj:borromean-quark"
+        "def:borromean-quark"
       ]
     },
     "prop:hopf-link-symmetric-decomposition": {
