@@ -42,6 +42,123 @@ theorem pivEv_dinat {X Y : C} (f : X ⟶ Y) :
     ← rightAdjointMate_comp_evaluation (rightAdjointMate f), ← Category.assoc,
     ← comp_whiskerRight, ← pivotor_naturality, comp_whiskerRight, Category.assoc]
 
+/-- **Snake for a transported evaluation**: pairing `g ▷ A ≫ ε` against the coevaluation of
+`A ⊣ B` returns `g`. -/
+theorem snake_transport {X A B : C} [ExactPairing A B] (g : X ⟶ B) :
+    (X ◁ η_ A B) ≫ (α_ X A B).inv ≫ (((g ▷ A) ≫ ε_ A B) ▷ B) ≫ (λ_ B).hom
+      = (ρ_ X).hom ≫ g := by
+  calc _ = 𝟙 _ ⊗≫ (X ◁ η_ A B ≫ g ▷ (A ⊗ B)) ⊗≫ ε_ A B ▷ B ⊗≫ 𝟙 B := by monoidal
+    _ = 𝟙 _ ⊗≫ (g ▷ 𝟙_ C ≫ B ◁ η_ A B) ⊗≫ ε_ A B ▷ B ⊗≫ 𝟙 B := by rw [whisker_exchange]
+    _ = (ρ_ X).hom ≫ (g ⊗≫ (B ◁ η_ A B ⊗≫ ε_ A B ▷ B) ⊗≫ 𝟙 B) := by monoidal
+    _ = _ := by rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+/-- The snake identity for the transported evaluation: closing `pivEv X` against the coevaluation
+of `Xᘁ ⊣ Xᘁᘁ` returns the pivotor. -/
+theorem pivEv_snake (X : C) :
+    (X ◁ η_ ((X : C)ᘁ) (((X : C)ᘁ : C)ᘁ)) ≫ (α_ _ _ _).inv
+      ≫ (pivEv X ▷ (((X : C)ᘁ : C)ᘁ)) ≫ (λ_ _).hom
+      = (ρ_ X).hom ≫ (pivotorApp X).hom :=
+  snake_transport _
+
+/-- **The double-dual comparison against the evaluation.**  Under `tensorDoubleDualIso`, the
+canonical evaluation of `(X ⊗ Y)ᘁ ⊣ (X ⊗ Y)ᘁᘁ` is the nested evaluation of the tensor pairing of
+`Yᘁ ⊣ Yᘁᘁ` and `Xᘁ ⊣ Xᘁᘁ`, read through `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ`. -/
+theorem tensorDoubleDualIso_inv_evaluation (X Y : C) :
+    ((tensorDoubleDualIso X Y).inv ▷ ((X ⊗ Y : C)ᘁ))
+        ≫ ε_ ((X ⊗ Y : C)ᘁ) (((X ⊗ Y : C)ᘁ : C)ᘁ)
+      = (_ ◁ (tensorRightDualIso X Y).hom)
+        ≫ @ExactPairing.evaluation C _ _ ((Y : C)ᘁ ⊗ (X : C)ᘁ)
+            ((((X : C)ᘁ : C)ᘁ) ⊗ (((Y : C)ᘁ : C)ᘁ))
+            (tensorExactPairing ((Y : C)ᘁ) (((Y : C)ᘁ : C)ᘁ) ((X : C)ᘁ) (((X : C)ᘁ : C)ᘁ)) := by
+  simp only [tensorDoubleDualIso, Iso.trans_inv, rightDualMapIso_inv, comp_whiskerRight,
+    Category.assoc]
+  rw [rightAdjointMate_comp_evaluation, ← whisker_exchange_assoc]
+  congr 1
+  exact rightDualIso_hom_evaluation
+    (tensorExactPairing ((Y : C)ᘁ) (((Y : C)ᘁ : C)ᘁ) ((X : C)ᘁ) (((X : C)ᘁ : C)ᘁ))
+    (HasRightDual.exact (X := (Y : C)ᘁ ⊗ (X : C)ᘁ))
+
+/-- **The transported evaluation is monoidal**: on `X ⊗ Y` it is the nested evaluation, `Y`'s
+inside `X`'s, read through `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ`.  This is where `pivotor_tensor` is used. -/
+theorem pivEv_tensor (X Y : C) :
+    pivEv (X ⊗ Y) = ((X ⊗ Y) ◁ (tensorRightDualIso X Y).hom)
+      ≫ (𝟙 _ ⊗≫ X ◁ pivEv Y ▷ (X : C)ᘁ ⊗≫ pivEv X) := by
+  have h := pivotorApp_tensor X Y
+  rw [← Iso.eq_comp_inv] at h
+  have hev := tensorDoubleDualIso_inv_evaluation X Y
+  unfold pivEv
+  rw [h, comp_whiskerRight, Category.assoc, hev, ← whisker_exchange_assoc]
+  congr 1
+  show _ ≫ (𝟙 _ ⊗≫ (HasRightDual.rightDual (HasRightDual.rightDual X)) ◁ ε_ ((Y : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual Y)) ▷ (X : C)ᘁ
+      ⊗≫ ε_ ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X))) = _
+  calc _ = 𝟙 _ ⊗≫ X ◁ ((pivotorApp Y).hom ▷ (Y : C)ᘁ) ▷ (X : C)ᘁ
+          ⊗≫ ((pivotorApp X).hom ▷ (((HasRightDual.rightDual (HasRightDual.rightDual Y)) ⊗ (Y : C)ᘁ) ⊗ (X : C)ᘁ)
+            ≫ (HasRightDual.rightDual (HasRightDual.rightDual X)) ◁ (ε_ ((Y : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual Y)) ▷ (X : C)ᘁ))
+          ⊗≫ ε_ ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X)) := by
+        rw [tensorHom_def']; monoidal
+    _ = 𝟙 _ ⊗≫ X ◁ ((pivotorApp Y).hom ▷ (Y : C)ᘁ) ▷ (X : C)ᘁ
+          ⊗≫ (X ◁ (ε_ ((Y : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual Y)) ▷ (X : C)ᘁ)
+            ≫ (pivotorApp X).hom ▷ (𝟙_ C ⊗ (X : C)ᘁ))
+          ⊗≫ ε_ ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X)) := by
+        rw [whisker_exchange]
+    _ = _ := by monoidal
+
+/-- The rigid dual of the unit — named, because `(𝟙_ C)ᘁ` written directly elaborates through
+Mathlib's `hasRightDualUnit` (priority 1000) rather than `RightRigidCategory.rightDual` (priority
+100), and the two are not definitionally equal. -/
+abbrev unitDual (C : Type u) [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C] : C :=
+  @HasRightDual.rightDual C _ _ (𝟙_ C) (RightRigidCategory.rightDual (𝟙_ C))
+
+/-- The canonical map `𝟙 ⟶ 𝟙ᘁ` (rigid dual), the coevaluation of the unit followed by a unitor. -/
+noncomputable def unitCoev : 𝟙_ C ⟶ unitDual C :=
+  η_ (𝟙_ C) (unitDual C) ≫ (λ_ _).hom
+
+theorem unitCoev_evaluation :
+    (unitCoev (C := C) ▷ 𝟙_ C) ≫ ε_ (𝟙_ C) (unitDual C) = (λ_ (𝟙_ C)).hom := by
+  unfold unitCoev
+  calc _ = (η_ (𝟙_ C) (unitDual C) ▷ 𝟙_ C) ≫ (α_ _ _ _).hom
+          ≫ (𝟙_ C ◁ ε_ (𝟙_ C) (unitDual C)) ≫ (λ_ _).hom := by monoidal
+    _ = _ := by rw [ExactPairing.evaluation_coevaluation_assoc]; monoidal
+
+/-- **The mate of a left unitor**, read through `(𝟙 ⊗ Z)ᘁ ≅ Zᘁ ⊗ 𝟙ᘁ`. -/
+theorem rightAdjointMate_leftUnitor (Z : C) :
+    rightAdjointMate (λ_ Z).hom ≫ (tensorRightDualIso (𝟙_ C) Z).hom
+      = (ρ_ _).inv ≫ (_ ◁ unitCoev) := by
+  letI := tensorExactPairing (𝟙_ C) (unitDual C) Z (HasRightDual.rightDual Z)
+  apply whiskerRight_evaluation_injective (Y' := 𝟙_ C ⊗ Z)
+  simp only []
+  rw [comp_whiskerRight, Category.assoc]
+  erw [rightDualIso_hom_evaluation (HasRightDual.exact (X := 𝟙_ C ⊗ Z))
+    (tensorExactPairing (𝟙_ C) (unitDual C) Z (HasRightDual.rightDual Z))]
+  rw [rightAdjointMate_comp_evaluation]
+  show _ = _ ≫ (𝟙 _ ⊗≫ (HasRightDual.rightDual Z) ◁ ε_ (𝟙_ C) (unitDual C) ▷ Z ⊗≫ ε_ Z (HasRightDual.rightDual Z))
+  calc _ = 𝟙 _ ⊗≫ (HasRightDual.rightDual Z) ◁ (λ_ (𝟙_ C)).hom ▷ Z ⊗≫ ε_ Z (HasRightDual.rightDual Z) := by monoidal
+    _ = 𝟙 _ ⊗≫ (HasRightDual.rightDual Z) ◁ ((unitCoev ▷ 𝟙_ C) ≫ ε_ (𝟙_ C) (unitDual C)) ▷ Z
+          ⊗≫ ε_ Z (HasRightDual.rightDual Z) := by rw [unitCoev_evaluation]
+    _ = _ := by monoidal
+
+/-- **The mate of an evaluation is the coevaluation**, read through `(Xᘁ ⊗ X)ᘁ ≅ Xᘁ ⊗ Xᘁᘁ`. -/
+theorem rightAdjointMate_evaluation (X : C) :
+    unitCoev ≫ @rightAdjointMate C _ _ ((X : C)ᘁ ⊗ X) (𝟙_ C) _ (RightRigidCategory.rightDual _)
+        (ε_ X (X : C)ᘁ) ≫ (tensorRightDualIso ((X : C)ᘁ) X).hom
+      = η_ ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X)) := by
+  letI := tensorExactPairing ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X))
+    X (X : C)ᘁ
+  apply whiskerRight_evaluation_injective (Y' := (X : C)ᘁ ⊗ X)
+  simp only [comp_whiskerRight, Category.assoc]
+  erw [rightDualIso_hom_evaluation (HasRightDual.exact (X := (X : C)ᘁ ⊗ X))
+    (tensorExactPairing ((X : C)ᘁ) (HasRightDual.rightDual (HasRightDual.rightDual X))
+      X (X : C)ᘁ)]
+  rw [@rightAdjointMate_comp_evaluation C _ _ _ _ _ (RightRigidCategory.rightDual (𝟙_ C))
+    (ε_ X (X : C)ᘁ), ← whisker_exchange_assoc, unitCoev_evaluation, leftUnitor_naturality]
+  show _ = _ ≫ (𝟙 _ ⊗≫ (HasRightDual.rightDual X) ◁ ε_ ((HasRightDual.rightDual X)) (HasRightDual.rightDual (HasRightDual.rightDual X))
+    ▷ X ⊗≫ ε_ X (HasRightDual.rightDual X))
+  calc _ = 𝟙 _ ⊗≫ (η_ ((HasRightDual.rightDual X)) (HasRightDual.rightDual (HasRightDual.rightDual X)) ▷ (HasRightDual.rightDual X)
+          ⊗≫ (HasRightDual.rightDual X) ◁ ε_ ((HasRightDual.rightDual X)) (HasRightDual.rightDual (HasRightDual.rightDual X))) ▷ X
+          ⊗≫ ε_ X (HasRightDual.rightDual X) := by
+        rw [ExactPairing.evaluation_coevaluation'']; monoidal
+    _ = _ := by monoidal
+
 end Pivotal
 
 end MathlibExt
