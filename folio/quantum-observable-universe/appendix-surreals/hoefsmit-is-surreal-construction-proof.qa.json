@@ -1031,6 +1031,21 @@
         "reviewed_at": "2026-12-07T14:15:58.000Z",
         "reviewed_sha": "bfcf998ce4300033e02e6426ae684969bcf0d2f3",
         "notes": "Rewritten: Phi is now defined explicitly as the row-choice word s(t) evaluated by Gonshor's map; injectivity is argued in two stages (word records the tableau; Gonshor evaluation separates words at the first difference), item 3 via Gonshor's birthday = word length, and the false channel-as-eigenvalue reading and the undefined 'compatibility with sums' are removed, with the channel names explained as row choices. The Lean theorem is now a sorry-free proof of the combinatorial part; the proof says the surreal/birthday identification rests on Gonshor."
+      },
+      {
+        "field_hash": {
+          "md": "8b4613481685",
+          "ts": "208bf8549c73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:53:35.000Z",
+        "reviewed_sha": "4e35f7e9f9d34112c36a79318165236811706d58",
+        "notes": "The statement now names the channels by the row receiving the new box and has codomain No^dy of birthday at most max(n-1,0); the proof's ballot-word argument and Gonshor evaluation prove exactly that, with eigenvalues explicitly not used."
       }
     ],
     "da-lean-narrative-divergence": [
