@@ -297,6 +297,21 @@
         "reviewed_at": "2026-12-07T14:18:50.000Z",
         "reviewed_sha": "901652cd0fe2383cf8387134a93cbd99630b2184",
         "notes": "The invalid Step 4 (replacing q^-2 nabla^2 and -hbar^2 nabla_xi^2 by the rough Laplacian, and defining Sc_q to match) is removed. The proof now keeps only the algebraic expansion of D^2, explains via the classical Lichnerowicz argument why the Clifford relation is the missing ingredient (iota_xi squares to zero), and states the result is conditional on the Weitzenbock assembly and the cross-term identification, which are the fields of Lean's QDiracLichnerowiczData; Sc_q = 0 on Bring is likewise a hypothesis. Owner item: statement is unproved."
+      },
+      {
+        "field_hash": {
+          "md": "ede610224f5b",
+          "ts": "6cb6e1cfe17a"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T14:22:56.000Z",
+        "reviewed_sha": "6809966d8146f693f0ffc1e025b7abf39f32cbf9",
+        "notes": "The invalid Step 4 (replacing q^-2 nabla^2 and -hbar^2 nabla_xi^2 by the rough Laplacian, and defining Sc_q to match) is removed. The proof now keeps only the algebraic expansion of D^2, explains via the classical Lichnerowicz argument why the Clifford relation is the missing ingredient (iota_xi squares to zero), and states the result is conditional on the Weitzenbock assembly and the cross-term identification, which are the fields of Lean's QDiracLichnerowiczData; Sc_q = 0 on Bring is likewise a hypothesis. Owner item: statement is unproved."
       }
     ],
     "da-lean-narrative-divergence": [
