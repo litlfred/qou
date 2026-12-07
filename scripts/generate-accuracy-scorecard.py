@@ -1670,7 +1670,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(`{_vf['hits_within_1pct']}` hits within 1 % vs null `{_fmt_fixed(_m(_vf['null_hits_expected']), 2)}`), so a selection flag, not a prediction"
     )
     for _vlabel, _vmult, _vrole in (
-        ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`)"),
+        ("(1+o)^{-2}", (1 + _o) ** -2, "principal: right-handed one-sided weight at both weak vertices (`TwoVertexOneSided`); **handed, not reversal-consistent as a factor on $Q$** (reversal acts as $q\\mapsto q^{-1}$ and maps it to $(1-o)^{-2}$; static reading only through $q^{-2}$ in $E_0$, [audit](docs/audits/2026-12-07-neutron-static-reading.md))"),
         ("(1-o)^{2}", (1 - _o) ** 2, "backup: left-handed twin"),
         ("1/(1+2o)", 1 / (1 + 2 * _o), "backup: first-order form of (1+o)^{-2}, no framework of its own"),
         ("1/(1+o\\oplus o)", 1 / (1 + 2 * _o / (1 + _o ** 2)), "backup: composed-rapidity reading, differs from the product reading by exactly $1+o^2$ (Lean `sq_one_add_eq_compose`, class `ComposedRapidityVertex`)"),
