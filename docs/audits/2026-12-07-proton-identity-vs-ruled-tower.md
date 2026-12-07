@@ -25,7 +25,7 @@ Under the ruled tower (vacuum form S, orientation `x_k = 1/R̂_k ∈ (0, 1]`, ex
 | sharp tower bound `f(1)([2]² − 1)` | 2.5052 (= 11.27 MeV) |
 | ratio R | **83.2** (68.5 against `[2]² − 1`) |
 
-On a grid `q ∈ (1, 4]` the ratio exceeds 1 everywhere except two windows, `q ∈ [1.593, 1.642]` and `[1.676, 1.731]`, around the real zero of `tr_M(β_Bor)` at `q = 1.65875`, where the identity passes through `−12`. q₀ = 1.110 is far from them.
+On a grid `q ∈ (1, 4]` the ratio exceeds 1 everywhere except two windows, `q ∈ [1.593, 1.642]` and `[1.676, 1.731]`, around the sign change of `tr_M(β_Bor)` in `q ∈ [1.6587, 1.6588]`, where the identity passes through `−12`. q₀ = 1.110 is far from them.
 
 **Verdict.** The identity is not the tower's rest mass of one word. To make it one, a ruled principle has to change: the unit (item 6) by a factor ≥ 68 (that is a fit), or the orientation (item 10, `f(R̂_k)` is unbounded) or the vacuum form (item 9), under which the bound does not hold. Piece-locality would need ≥ 69 pieces of maximal mass.
 
@@ -73,9 +73,9 @@ Written out order by order as q → 1:
 
 `ħ²I → 12 Vol` while the tower itself → 0 in both orientations (between q = 1.05 and 1.02, `M_S` falls about 70-fold for a 2.4-fold drop in ħ, roughly `ħ^4.8`). So the two sides differ already at the leading order, by about seven powers of ħ: the identity is a classical-limit pole, the tower is a quantum correction that vanishes classically. No choice of unit, vacuum form or orientation changes an order in ħ. For the tower to produce `Vol/ħ²` its fugacities would have to grow like `exp(c/ħ)` (then `f(x) ≈ (ln x)²/2` gives an `ħ⁻²` term), the growth of a Kashaev-type invariant, which the colour-fidelity ratios on `β_Bor` do not have.
 
-**Proved (owner, 2026-12-07: "can you try and prove?").** [`QOU/Transcendental/MassTheory/MTower/ProtonTowerPoleOrder.lean`](../../folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MTower/ProtonTowerPoleOrder.lean), sorry-free, axioms `propext, Classical.choice, Quot.sound` only, `Vol(4₁)` a free parameter `v > 0`:
+**Proved (owner, 2026-12-07: "can you try and prove?").** [`QOU/MassTheory/MTower/ProtonTowerPoleOrder.lean`](../../folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/ProtonTowerPoleOrder.lean), sorry-free, axioms `propext, Classical.choice, Quot.sound` only, over any ordered commutative ring (`q⁻¹` and `tr_M(β_Bor)` carried as ring witnesses, no field operations, no limits), `Vol(4₁)` a free parameter `v > 0`. The explicit neighbourhood is `1 < q ≤ 21/20`, `20(q − 1) < v`:
 
-- `fBor_one`: `F_Bor(1) = 6`, so `ħ_q² I(q) → 12 v`, a double pole;
+- `fBor_at_one`: `F_Bor(1) = 6`, so `ħ_q² I(q) → 12 v`, a double pole;
 - `no_double_pole`: the tower bound `m q²(q² − 1) ≤ m_e B` and `m ħ_q² ≥ c m_e` (`c > 0`) force `c q⁴(q + 1) ≤ B(q − 1)`: the tower allows at most a simple pole;
 - `identity_exceeds_tower_bound`: for every `v > 0`, on a right neighbourhood of `q = 1`, `([2]² − 1)(q⁴ + 1) < I(q) q²(q² − 1)`;
 - `identity_ne_tower_mass`: on that neighbourhood, `m_e I(q)` is not `U·|M|` for any word, truncation and colour data of the ruled tower.

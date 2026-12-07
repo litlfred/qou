@@ -11,6 +11,6 @@ grid min of R (C<=1) on (1,4]: -1.59294763227 at q = 1.66
   q 2.0 R 10.037487
   q 3.0 R 43.532957
   q 4.0 R 82.50512
-zero of tr_M(beta_Bor): q = 1.65875397883689
+tr_M(beta_Bor) changes sign in q in [ 1.6587 , 1.6588 ]
 |R| <= 1 on q in [ 1.593 , 1.6422 ] (grid)
 |R| <= 1 on q in [ 1.676 , 1.7311 ] (grid)

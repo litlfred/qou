@@ -35,8 +35,11 @@ def f_unit(q):                                 # U = m_e / f_U
     return q**2 * (q**2 - 1) / (q**4 + 1)
 
 
-def f_one(q):                                  # f(1) = h Σ_m ln(1 + q^-(2m+1))
-    return (q - 1/q) * mp.nsum(lambda m: mp.log(1 + q**(-(2*m + 1))), [0, mp.inf])
+def f_one(q):
+    """f(1) = h Σ_m ln(1 + q^-(2m+1)), by the production Lean-backed slot evaluator
+    (one divided-power series, certified tail; `_divided_power_commring.slot_f_commring_mpf`)."""
+    from _divided_power_commring import slot_f_commring_mpf
+    return slot_f_commring_mpf(mp.mpf(1), q, 1 / q, eps=mp.mpf(10) ** -(mp.mp.dps + 5))
 
 
 def ratio(q, vol, sharp=True):
@@ -73,22 +76,25 @@ def main():
 
 
 def window():
-    """Where |R| <= 1 (C <= 1): a grid of step 1e-4 on [1.5, 1.9], around the real zero of
-    tr_M(beta_Bor) in (1, 2), where the identity is -12."""
+    """Where |R| <= 1 (C <= 1): a grid of step 1e-4 on [1.5, 1.9]. Also the grid cell where
+    tr_M(beta_Bor) changes sign (the identity is -12 there)."""
     with mp.workdps(30):
         vol = vol_4_1_at(30)
-        h2 = mp.findroot(lambda x: 4 + x - 3*x**2 - x**3, 1.5)        # tr numerator in h^2
-        qz = mp.findroot(lambda q: (q - 1/q)**2 - h2, 1.6)
-        print("zero of tr_M(beta_Bor): q =", mp.nstr(qz, 15))
-        inside, runs = False, []
+        inside, runs, prev, zero_cell = False, [], None, None
         for i in range(15000, 19001):
             q = mp.mpf(i) / 10000
+            h = q - 1/q
+            tr = (4 + h**2 - 3*h**4 - h**6) / (h**2 + 4)
+            if prev is not None and prev * tr <= 0:
+                zero_cell = (q - mp.mpf(1) / 10000, q)
+            prev = tr
             ok = abs(ratio(q, vol, False)) <= 1
             if ok and not inside:
                 runs.append([q, q])
             if ok:
                 runs[-1][1] = q
             inside = ok
+        print("tr_M(beta_Bor) changes sign in q in [", mp.nstr(zero_cell[0], 6), ",", mp.nstr(zero_cell[1], 6), "]")
         for a, b in runs:
             print("|R| <= 1 on q in [", mp.nstr(a, 6), ",", mp.nstr(b, 6), "] (grid)")
 

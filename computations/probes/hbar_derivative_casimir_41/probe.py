@@ -30,20 +30,20 @@ def Jk(q, k):
     return mp.fsum(channels(q, k).values())
 
 
-mp.mp.dps = 60
-rows = []
-for k in range(1, 6):
-    for qs in ("1.05", "1.11", "1.3"):
-        q = mp.mpf(qs)
-        w = channels(q, k)
-        J = mp.fsum(w.values())
-        C = mp.fsum(mp.mpf(Jj * (Jj + 2)) / 4 * v for Jj, v in w.items()) / J
-        # hbar = log q:   d/dhbar = q d/dq ;  hbar_q = 1 - 1/q:  d/dhbar_q = q^2 d/dq
-        dlog = mp.diff(lambda x: mp.log(abs(Jk(x, k))), q)
-        r1, r2 = -q * dlog / C, -q**2 * dlog / C
-        rows.append((k, qs, J, C, r1, r2, min(w.values())))
-        print(f"k={k} q={qs}  J_k={mp.nstr(J, 12):>16s}  <C>={mp.nstr(C, 10):>14s}  rho(log q)={mp.nstr(r1, 10):>14s}"
-              f"  rho(hbar_q)={mp.nstr(r2, 10):>14s}  min channel weight={mp.nstr(rows[-1][6], 5)}", flush=True)
-for idx, nm in ((4, "log q"), (5, "hbar_q")):
-    vals = [r[idx] for r in rows]
-    print(f"relative spread of rho ({nm}): {mp.nstr((max(vals) - min(vals)) / abs(mp.fsum(vals) / len(vals)), 6)}")
+with mp.workdps(60):
+    rows = []
+    for k in range(1, 6):
+        for qs in ("1.05", "1.11", "1.3"):
+            q = mp.mpf(qs)
+            w = channels(q, k)
+            J = mp.fsum(w.values())
+            C = mp.fsum(mp.mpf(Jj * (Jj + 2)) / 4 * v for Jj, v in w.items()) / J
+            # hbar = log q:   d/dhbar = q d/dq ;  hbar_q = 1 - 1/q:  d/dhbar_q = q^2 d/dq
+            dlog = mp.diff(lambda x: mp.log(abs(Jk(x, k))), q)
+            r1, r2 = -q * dlog / C, -q**2 * dlog / C
+            rows.append((k, qs, J, C, r1, r2, min(w.values())))
+            print(f"k={k} q={qs}  J_k={mp.nstr(J, 12):>16s}  <C>={mp.nstr(C, 10):>14s}  rho(log q)={mp.nstr(r1, 10):>14s}"
+                  f"  rho(hbar_q)={mp.nstr(r2, 10):>14s}  min channel weight={mp.nstr(rows[-1][6], 5)}", flush=True)
+    for idx, nm in ((4, "log q"), (5, "hbar_q")):
+        vals = [r[idx] for r in rows]
+        print(f"relative spread of rho ({nm}): {mp.nstr((max(vals) - min(vals)) / abs(mp.fsum(vals) / len(vals)), 6)}")
