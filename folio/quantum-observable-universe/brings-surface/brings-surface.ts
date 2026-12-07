@@ -281,6 +281,7 @@ export default chapter({
         "torus-embeddable-complete-proof",
         "torus-embeddable-completeness-remark",
         "bring-trefoil-cinquefoil-channel",
+        "bring-trefoil-cinquefoil-channel-proof",
         "generation-completeness",
         "generation-completeness-proof",
         "generation-completeness-interpretation",
