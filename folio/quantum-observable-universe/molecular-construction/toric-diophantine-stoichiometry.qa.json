@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8c9c21bba8b6",
+          "ts": "b1f368ff87d0",
+          "lean": "c63f16f44e3a",
+          "lean_statement": "1e3aeba3d439"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-endo-mol-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:51:19.277Z",
+        "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
+        "notes": "lean.ref now QOU.Molecular.ToricStoichiometry.toric_diophantine_stoichiometry (sibling .lean, sorry-free, axioms propext/Classical.choice/Quot.sound). One declaration conjoins all four parts for an arbitrary integer matrix A and commutative rings K, R: Part 1 conservation iff A(nu+ - nu-) = 0, Z-closure, Hess linearity and reduced-cost (reference-potential) invariance, inventory invariance along reaction sequences; Part 2 toric binomial vanishing on (R^x)^E; Part 3 kernels of the four networks = Z-multiples of the stated circuits, each primitive (vecGcd = 1) with k -> k.v injective (free rank 1); Part 4 span of the C-H-O kernel by the four reactions plus Z-linear independence (Z-basis). Previous ref ker_cho_iff_zspan covered Part 4 span only."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T18:51:19.277Z"
+}

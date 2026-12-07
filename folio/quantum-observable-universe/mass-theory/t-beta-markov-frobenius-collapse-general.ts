@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Minimum-Frobenius-norm scalar collapse $T_\\beta = S \\cdot 1_A$ over a general unital $R$-algebra",
   lean: {
-    ref: "qou:QOU.QBeta.MarkovFrobeniusCollapse.General.markov_frobenius_min_norm_twisted",
+    ref: "qou:QOU.QBeta.MarkovFrobeniusCollapse.General.t_beta_markov_frobenius_collapse_general",
     validation: "not_checked",
   },
   uses: [
