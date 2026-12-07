@@ -14,12 +14,15 @@ Human statement. For the two-row Young diagram with rows `a ≥ b`, put `n = a +
   with `u`, then `u⁻¹` satisfies it with `h ↦ −h`.  With `h = q − q⁻¹` this is the bar
   involution (the chiral step `σ ↦ σ⁻¹`, `q ↦ q⁻¹`): an automorphism, not a step of the grading.
 * `zD_framing`, `zD_ratio`, `trace_inv` : the convention-D edge share
-  `z_D = q³/(q²+1) = q^{1/2}·θ_{1/2}/[2]`, `z_D(q)/z_D(q⁻¹) = q⁴`, `tr(σ⁻¹) = z_D(q⁻¹)`.
-* `qint_bar` : the quantum integer `[n]` is bar-even.
-* `jackson_ratio` : the Jackson ball moment `(1−p³)/(1−p⁵)` at `p = q²` equals `q⁻²·[3]/[5]`.
+  `z_D = q³/(q²+1) = q^{1/2}·θ_{1/2}/[2]`, `z_D(q)/z_D(q⁻¹) = q⁴`, `tr(σ⁻¹) = z_D(q⁻¹)`, each
+  with the denominators `q²+1`, `q⁻²+1`, `[2]` cleared.
+* `qint_bar` : the quantum integer `[n]` (Laurent form `Σ_{i<n} qⁱq⁻⁽ⁿ⁻¹⁻ⁱ⁾`) is bar-even.
+* `jackson_ratio` : the Jackson ball moment `(1−p³)/(1−p⁵)` at `p = q²` equals `q⁻²·[3]/[5]`
+  (cleared: `(1−p³)·q²·[5] = (1−p⁵)·[3]`).
 
-No numerical value of `q` enters.  The base ring is a generic field (§7c): only division is
-used, no ordering.
+No numerical value of `q` enters.  The base ring is a generic commutative ring with `q` a unit
+(§7c); the rational identities are stated with their denominators cleared, so no division and no
+ordering is used.  The twist identity holds in any commutative group (the units of the ring).
 -/
 
 namespace QOU.Core.FramingGrading
@@ -50,12 +53,13 @@ theorem contentSum_four (a b : ℕ) :
   unfold contentSum
   nlinarith [h1, h2]
 
-/-- Full twist `s^{4C}` = `s^{n(n−1)} · s^{m(m+2)} / s^{3n}`: twist = framing up to a scalar in `n`. -/
-theorem twist_eq_framing {R : Type*} [Field R] (s : R) (hs : s ≠ 0) (a b : ℕ) :
+/-- Full twist `s^{4C}` = `s^{n(n−1)} · s^{m(m+2)} / s^{3n}`: twist = framing up to a scalar in `n`.
+Stated in any commutative group (for instance the units `Rˣ` of the ring, `s` invertible). -/
+theorem twist_eq_framing {G : Type*} [CommGroup G] (s : G) (a b : ℕ) :
     s ^ (4 * contentSum a b) =
       s ^ (((a : ℤ) + b) * (((a : ℤ) + b) - 1)) * s ^(((a : ℤ) - b) * (((a : ℤ) - b) + 2))
         / s ^ (3 * ((a : ℤ) + b)) := by
-  rw [contentSum_four, zpow_sub₀ hs, zpow_add₀ hs]
+  rw [contentSum_four, zpow_sub, zpow_add, div_eq_mul_inv]
 
 /-- The bar involution: `u⁻¹` satisfies the Hecke relation with `h ↦ −h`. -/
 theorem inv_hecke {A : Type*} [Ring A] (u : Aˣ) (h : A) (hc : Commute h (u : A))
@@ -79,74 +83,60 @@ theorem inv_hecke {A : Type*} [Ring A] (u : Aˣ) (h : A) (hc : Commute h (u : A)
     exact eq_sub_of_add_eq (by rw [add_comm]; exact this.symm)
   rw [pow_two, key]; noncomm_ring
 
-section Field
-variable {R : Type*} [Field R]
+section Ring
+variable {R : Type*} [CommRing R]
 
-/-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
-def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+local notation "ι" q => ((q⁻¹ : Rˣ) : R)
 
-/-- `z_D = q^{1/2} θ_{1/2} / [2]` with `q = s²`, `θ_{1/2} = s³`, `[2] = q + q⁻¹`. -/
-theorem zD_framing (s : R) (hs : s ≠ 0) (h4 : s ^ 4 + 1 ≠ 0) :
-    zD (s ^ 2) = s * s ^ 3 / (s ^ 2 + (s ^ 2)⁻¹) := by
-  have hne : s ^ 2 + (s ^ 2)⁻¹ ≠ 0 := by
-    have : s ^ 2 + (s ^ 2)⁻¹ = (s ^ 4 + 1) / s ^ 2 := by field_simp; try ring
-    rw [this]; exact div_ne_zero h4 (pow_ne_zero 2 hs)
-  have h2 : (s ^ 2) ^ 2 + 1 ≠ 0 := by
-    have : (s ^ 2) ^ 2 + 1 = s ^ 4 + 1 := by ring
-    rw [this]; exact h4
-  unfold zD
-  rw [div_eq_div_iff h2 hne]
-  field_simp
-  try ring
+/-- `z_D = q^{1/2} θ_{1/2} / [2]` with `q = s²`, `θ_{1/2} = s³`, `[2] = q + q⁻¹`, where
+`z_D(q) = q³/(q²+1)`; cleared: `q³·[2] = s·s³·(q²+1)`. -/
+theorem zD_framing (s : Rˣ) :
+    ((s : R) ^ 2) ^ 3 * ((s : R) ^ 2 + (ι s) ^ 2) = (s : R) * (s : R) ^ 3 * (((s : R) ^ 2) ^ 2 + 1) := by
+  have h : (s : R) * (ι s) = 1 := s.mul_inv
+  linear_combination ((s : R) ^ 5 * (ι s) + (s : R) ^ 4) * h
 
-theorem zD_ratio (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
-    zD q / zD q⁻¹ = q ^ 4 := by
-  have h' : (q ⁻¹) ^ 2 + 1 ≠ 0 := by
-    have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-    have : (q⁻¹) ^ 2 + 1 = (1 + q ^ 2) / q ^ 2 := by field_simp
-    rw [this]; exact div_ne_zero h1 (pow_ne_zero 2 hq)
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  unfold zD
-  field_simp
-  try ring
+/-- `z_D(q) = q⁴·z_D(q⁻¹)`, cleared: `q³(q⁻²+1) = q⁴·q⁻³·(q²+1)`. -/
+theorem zD_ratio (q : Rˣ) :
+    (q : R) ^ 3 * ((ι q) ^ 2 + 1) = (q : R) ^ 4 * ((ι q) ^ 3 * ((q : R) ^ 2 + 1)) := by
+  have h : (q : R) * (ι q) = 1 := q.mul_inv
+  linear_combination (-(q : R) ^ 5 * (ι q) ^ 2 - (q : R) ^ 4 * (ι q) - (q : R) ^ 3 * (ι q) ^ 2
+    - (q : R) ^ 3) * h
 
-/-- `tr(σ⁻¹) = tr(σ) − h = z_D(q⁻¹)` with `h = q − q⁻¹`. -/
-theorem trace_inv (q : R) (hq : q ≠ 0) (h : q ^ 2 + 1 ≠ 0) :
-    zD q - (q - q⁻¹) = zD q⁻¹ := by
-  have h' : (q ⁻¹) ^ 2 + 1 ≠ 0 := by
-    have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-    have : (q⁻¹) ^ 2 + 1 = (1 + q ^ 2) / q ^ 2 := by field_simp
-    rw [this]; exact div_ne_zero h1 (pow_ne_zero 2 hq)
-  have h1 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  unfold zD
-  field_simp
-  try ring
+/-- `tr(σ⁻¹) = tr(σ) − h = z_D(q⁻¹)` with `h = q − q⁻¹`, cleared by `(q²+1)(q⁻²+1)`. -/
+theorem trace_inv (q : Rˣ) :
+    (q : R) ^ 3 * ((ι q) ^ 2 + 1) - ((q : R) - ι q) * (((q : R) ^ 2 + 1) * ((ι q) ^ 2 + 1)) =
+      (ι q) ^ 3 * ((q : R) ^ 2 + 1) := by
+  have h : (q : R) * (ι q) = 1 := q.mul_inv
+  linear_combination ((q : R) - ι q) * h
 
-/-- Quantum integer `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
-def qint (q : R) (n : ℕ) : R := (q ^ n - (q⁻¹) ^ n) / (q - q⁻¹)
+/-- Quantum integer `[n] = Σ_{i<n} qⁱ (q⁻¹)^(n-1-i)`, the Laurent form of `(qⁿ − q⁻ⁿ)/(q − q⁻¹)`. -/
+def qint (q : Rˣ) (n : ℕ) : R := ∑ i ∈ Finset.range n, (q : R) ^ i * (ι q) ^ (n - 1 - i)
+
+/-- the cleared-denominator definition: `[n]·(q − q⁻¹) = qⁿ − q⁻ⁿ`. -/
+theorem qint_mul_sub (q : Rˣ) (n : ℕ) : qint q n * ((q : R) - ι q) = (q : R) ^ n - (ι q) ^ n := by
+  unfold qint; exact geom_sum₂_mul _ _ n
 
 /-- `[n]` is bar-even. -/
-theorem qint_bar (q : R) (n : ℕ) : qint q⁻¹ n = qint q n := by
+theorem qint_bar (q : Rˣ) (n : ℕ) : qint q⁻¹ n = qint q n := by
   unfold qint
-  rw [inv_inv, show q ^ n - (q⁻¹) ^ n = -((q⁻¹) ^ n - q ^ n) by ring,
-    show q - q⁻¹ = -(q⁻¹ - q) by ring, neg_div_neg_eq]
+  rw [inv_inv, ← Finset.sum_range_reflect]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi : i < n := Finset.mem_range.mp hi
+  rw [show n - 1 - (n - 1 - i) = i by omega, mul_comm]
 
-/-- Jackson ball moment at `p = q²`: `(1−p³)/(1−p⁵) = q⁻²·[3]/[5]`. -/
-theorem jackson_ratio (q : R) (hq : q ≠ 0) (h2 : q ^ 2 ≠ 1) (h10 : q ^ 10 ≠ 1) :
-    (1 - (q ^ 2) ^ 3) / (1 - (q ^ 2) ^ 5) = (q⁻¹) ^ 2 * (qint q 3 / qint q 5) := by
-  have a : q ^ 2 - 1 ≠ 0 := fun h => h2 (by linear_combination h)
-  have b : q ^ 10 - 1 ≠ 0 := fun h => h10 (by linear_combination h)
-  have c : 1 - (q ^ 2) ^ 5 ≠ 0 := by
-    intro h; apply b; linear_combination (-1 : R) * h
-  have e1 : q - q⁻¹ = (q ^ 2 - 1) / q := by field_simp
-  have e3 : q ^ 3 - (q⁻¹) ^ 3 = (q ^ 6 - 1) / q ^ 3 := by field_simp
-  have e5 : q ^ 5 - (q⁻¹) ^ 5 = (q ^ 10 - 1) / q ^ 5 := by field_simp
+/-- Jackson ball moment at `p = q²`: `(1−p³)/(1−p⁵) = q⁻²·[3]/[5]`, cleared:
+`(1−p³)·[5]·q² = (1−p⁵)·[3]`. -/
+theorem jackson_ratio (q : Rˣ) :
+    (1 - ((q : R) ^ 2) ^ 3) * qint q 5 * (q : R) ^ 2 = (1 - ((q : R) ^ 2) ^ 5) * qint q 3 := by
+  have h : (q : R) * (ι q) = 1 := q.mul_inv
   unfold qint
-  rw [e1, e3, e5]
-  have c' : 1 - q ^ 10 ≠ 0 := by intro h; apply b; linear_combination (-1 : R) * h
-  field_simp
-  ring
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num
+  linear_combination (-(q : R) ^ 8 * (ι q) ^ 2 - (q : R) ^ 7 * (ι q) ^ 3 - (q : R) ^ 7 * (ι q)
+    - (q : R) ^ 6 * (ι q) ^ 2 - (q : R) ^ 6 - (q : R) ^ 5 * (ι q) + (q : R) ^ 3 * (ι q)
+    + (q : R) ^ 2 * (ι q) ^ 2 + (q : R) ^ 2 + (q : R) * (ι q) ^ 3 + (q : R) * (ι q) + (ι q) ^ 2
+    + 1 - (q : R) ^ 10) * h
 
-end Field
+end Ring
 
 end QOU.Core.FramingGrading

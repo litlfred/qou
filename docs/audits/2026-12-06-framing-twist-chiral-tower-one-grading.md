@@ -3,7 +3,7 @@
 Requested by ofri. Scope (a): nothing is wired and no production weight is changed.
 Probe: `computations/probes/framing_weights_one_grading/framing_grading_probe.py` (sympy exact
 identities, mpf numerics at the proton pin q₀ = 1.1099785827513808 as a display value, witness
-`framing-grading.witness.json`). Lean (generic field, `lean`-direct exit 0, sorry-free, axioms
+`framing-grading.witness.json`). Lean (generic commutative ring with `q` a unit, rational identities stated with denominators cleared and quotients by `Ring.inverse`; restated off `[Field R]` on 2026-12-07 for the base-ring ratchet; `lean`-direct exit 0, sorry-free, axioms
 only propext/Classical.choice/Quot.sound; `inv_hecke` uses propext only):
 [`QOU/Core/FramingGrading.lean`](../../folio/quantum-observable-universe/lean/QOU/Core/FramingGrading.lean)
 (`contentSum_four` = P1, `twist_eq_framing`, `inv_hecke` = P2, `zD_framing`, `zD_ratio`, `trace_inv`,

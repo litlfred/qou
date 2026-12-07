@@ -1,7 +1,7 @@
 import QOU.Core.FramingGrading
 
 /-!
-# The Kauffman–Lins quantum 6j evaluation is bar-even (generic field)
+# The Kauffman–Lins quantum 6j evaluation is bar-even (generic commutative ring)
 
 Human statement. The Temperley–Lieb tetrahedron `Tet[A B E; C D F]` is evaluated by the
 Kauffman–Lins sum
@@ -13,6 +13,10 @@ framing**.  Any odd power `q^a` in a production tetrahedron weight (barycentric 
 conductances `1, q, q⁻¹`) is therefore not an output of the 6j evaluation; it is an added chiral
 dictionary entry.
 
+Base ring (§7c): a generic commutative ring with `q` a unit.  The quotients of the sum are
+written with `Ring.inverse` (the inverse of a unit, `0` otherwise), which is the field division
+wherever the denominators are units; no field structure is assumed.
+
 Admissibility is not assumed: the sum is a formal expression, and `tetEval_bar` holds for every
 colouring.  (The natural-number halves are exact on admissible colourings.)
 
@@ -23,26 +27,26 @@ namespace QOU.Core.QTetBarEven
 
 open QOU.Core.FramingGrading
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- Quantum factorial. -/
-def qfact (q : R) : ℕ → R
+def qfact (q : Rˣ) : ℕ → R
   | 0 => 1
   | n + 1 => qfact q n * qint q (n + 1)
 
-theorem qfact_bar (q : R) (n : ℕ) : qfact q⁻¹ n = qfact q n := by
+theorem qfact_bar (q : Rˣ) (n : ℕ) : qfact q⁻¹ n = qfact q n := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [qfact, ih, qint_bar]
 
 /-- One summand of the Kauffman–Lins sum. -/
-def tetTerm (q : R) (a1 a2 a3 a4 b1 b2 b3 s : ℕ) : R :=
-  (-1) ^ s * qfact q (s + 1) /
+noncomputable def tetTerm (q : Rˣ) (a1 a2 a3 a4 b1 b2 b3 s : ℕ) : R :=
+  (-1) ^ s * qfact q (s + 1) * Ring.inverse
     (qfact q (s - a1) * qfact q (s - a2) * qfact q (s - a3) * qfact q (s - a4) *
       qfact q (b1 - s) * qfact q (b2 - s) * qfact q (b3 - s))
 
 /-- The Kauffman–Lins tetrahedron evaluation `Tet[A B E; C D F]`. -/
-def tetEval (q : R) (A B C D E F : ℕ) : R :=
+noncomputable def tetEval (q : Rˣ) (A B C D E F : ℕ) : R :=
   let a1 := (A + D + E) / 2
   let a2 := (B + C + E) / 2
   let a3 := (A + B + F) / 2
@@ -53,15 +57,15 @@ def tetEval (q : R) (A B C D E F : ℕ) : R :=
   let m := max (max a1 a2) (max a3 a4)
   let M := min b1 (min b2 b3)
   let I := ∏ i ∈ [a1, a2, a3, a4].toFinset, ∏ j ∈ [b1, b2, b3].toFinset, qfact q (j - i)
-  (I / (qfact q A * qfact q B * qfact q C * qfact q D * qfact q E * qfact q F)) *
+  (I * Ring.inverse (qfact q A * qfact q B * qfact q C * qfact q D * qfact q E * qfact q F)) *
     ∑ s ∈ Finset.Icc m M, tetTerm q a1 a2 a3 a4 b1 b2 b3 s
 
-theorem tetTerm_bar (q : R) (a1 a2 a3 a4 b1 b2 b3 s : ℕ) :
+theorem tetTerm_bar (q : Rˣ) (a1 a2 a3 a4 b1 b2 b3 s : ℕ) :
     tetTerm q⁻¹ a1 a2 a3 a4 b1 b2 b3 s = tetTerm q a1 a2 a3 a4 b1 b2 b3 s := by
   simp only [tetTerm, qfact_bar]
 
 /-- The tetrahedral weight is bar-even: no framing enters the 6j evaluation. -/
-theorem tetEval_bar (q : R) (A B C D E F : ℕ) :
+theorem tetEval_bar (q : Rˣ) (A B C D E F : ℕ) :
     tetEval q⁻¹ A B C D E F = tetEval q A B C D E F := by
   simp only [tetEval, qfact_bar, tetTerm_bar]
 
