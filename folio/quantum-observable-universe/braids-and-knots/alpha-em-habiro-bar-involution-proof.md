@@ -1,11 +1,13 @@
-Write $h = q - q^{-1}$, so that $H(q) = [2]_q\,(1 - h^2 \alpha)$ with $[2]_q = q + q^{-1}$.
+The element $H$ is a product of two factors, and each factor is already symmetric under $q \mapsto q^{-1}$. That is the whole reason $H$ is. Write $h = q - q^{-1}$, so that $H(q) = [2]_q\,(1 - h^2\alpha)$ with $[2]_q = q + q^{-1}$.
 
-*Item 1.* The bar involution $q \mapsto q^{-1}$ fixes $[2]_q$ and sends $h$ to $-h$, so it fixes $h^2$. The coefficient $\alpha$ does not depend on $q$. Hence $H(q^{-1}) = H(q)$. Equivalently, expanding $[2]_q\, h^2 = q^3 + q^{-3} - q - q^{-1}$ gives
+*Item 1.* The bar involution exchanges $q$ and $q^{-1}$. It fixes their sum $[2]_q$ and negates their difference $h$. A sign change disappears on squaring, so $h^2$ is fixed too, and $\alpha$ does not involve $q$ at all. Both factors of $H$ are fixed, so $H(q^{-1}) = H(q)$.
+
+The same fact can be seen in the Laurent expansion. Since $[2]_q h^2 = q^3 + q^{-3} - q - q^{-1}$,
 
 $$
-H(q) = (1 + \alpha)(q + q^{-1}) - \alpha\,(q^3 + q^{-3}),
+H(q) = (1 + \alpha)(q + q^{-1}) - \alpha\,(q^3 + q^{-3}).
 $$
 
-a combination of the bar-even modes $q^k + q^{-k}$ only.
+Only the symmetric combinations $q^k + q^{-k}$ occur, which is what bar-invariance means term by term. The odd modes $q^k - q^{-k}$, where a bar-antisymmetric quantity such as the $\mathfrak{Q}_\beta$ residue lives, are absent.
 
-*Item 2.* At $q = 1$, $[2]_q = 2$ and $h = 0$, so $H(1) = 2$. At $q = -1$, $[2]_q = -2$ and $h = 0$, so $H(-1) = -2$. In the same way, at a primitive fourth root of unity $\zeta_4 = i$ we have $[2]_q = i + i^{-1} = 0$, so $H(\zeta_4) = 0$. $\square$
+*Item 2.* The special values come from the same two factors. At $q = \pm 1$ we have $q = q^{-1}$, so $h = 0$ and the correction factor $1 - h^2\alpha$ is $1$. Then $H(\pm 1) = [2]_{\pm 1} = \pm 2$. At $\zeta_4 = i$ it is the other factor that matters: $i^{-1} = -i$, so $[2]_{\zeta_4} = 0$ and $H(\zeta_4) = 0$, whatever $\alpha$ is. $\square$

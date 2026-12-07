@@ -1,3 +1,5 @@
+The difficulty is that a word can be far from reduced, so its letters say little directly about lengths. The proof replaces lengths by something a word does control: which reflections it "crosses", counted with parity. Each letter of a word crosses one reflection, its inversion entry, and deleting that letter is the same as multiplying by that reflection. So the claim becomes: if $t$ shortens $\pi(\omega)$, then $\omega$ crosses $t$ at least once. The plan is to show that the parity of the number of crossings depends only on the group element (Step 1), that this parity is $1$ exactly when $t$ shortens the element (Steps 2–3), and to conclude.
+
 Write $\omega = (s_1, \dots, s_k)$ with $s_j := s_{i_j}$, and let $T$ be the set of reflections, the conjugates of elements of $S$. For $1 \le j \le k$ put $v_j := s_{j+1} \cdots s_k$ and
 
 $$

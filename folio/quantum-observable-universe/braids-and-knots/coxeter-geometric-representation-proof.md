@@ -1,3 +1,5 @@
+The point of the geometric representation is to make the abstract Coxeter group act by honest reflections of a vector space, so that two generators which act differently cannot be equal. Two things must be checked. First, the proposed reflections satisfy the Coxeter relations, so the action exists. The relation for a pair $i, j$ only involves the plane spanned by $\alpha_i$ and $\alpha_j$, where the chosen form makes the two reflections meet at angle $\pi/m_{ij}$, and that angle is exactly what makes their product have order $m_{ij}$. Second, distinct generators act differently, which is visible on a single vector.
+
 Write $\langle \cdot, \cdot \rangle$ for the symmetric bilinear form on $E = \bigoplus_{i \in B} \mathbb{R}\,\alpha_i$. Every $f_i$ is an involution that preserves the form. Indeed, $\langle \alpha_i, f_i v \rangle = \langle \alpha_i, v \rangle - 2 \langle \alpha_i, v \rangle = -\langle \alpha_i, v \rangle$, so
 
 $$
