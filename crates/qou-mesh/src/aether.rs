@@ -19,9 +19,12 @@
 //!   who keeps fewer levels sees the same values on what they keep.
 //!
 //! What is NOT captured, and the page says so (commutativity audit, 2026-12-07): every
-//! conductance here is a commuting scalar, so this is the abelian shadow of the Kron limit;
-//! the braiding `R` is not used; and a single tower index orders events that may be
-//! spacelike. Particles enter only linearly, through their charges.
+//! conductance here is a commuting scalar, so this is the abelian shadow of the Kron limit,
+//! and the braiding `R` is not used. Pending PR #13145 has Lean for both in the theory
+//! (`MathlibExt/BlockSchurDirichlet.lean`: trace property for PSD block conductances;
+//! `CompactQuantumMetrics/OqSU2RForm.lean`: the R-form on O_q(SU(2))); this engine does not
+//! compute them. Still open: a single tower index orders events that may be spacelike.
+//! Particles enter only linearly, through their charges.
 //!
 //! defined-in: prop:aether-shunt-forced
 
