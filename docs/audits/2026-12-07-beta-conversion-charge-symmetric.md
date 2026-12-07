@@ -28,16 +28,28 @@ rms is of (need − step) in MeV; median is |ΔQ|/Q. Ladder alone (P1) gives 93.
 
 Preregistered checks: E1 pass, T1 pass (median 68.0 → 26.5 %, rms 4.52 → 1.83 MeV), T2 pass (mean step 12.96 vs need 13.79 MeV).
 
+## Addendum 1: T = 1 pairing arm (P5, preregistered before the run)
+
+P5 = P2 + the like-pair bonus of `conj:t1-interface-pairing` as on main (P ≈ 1.2785 MeV per completed like pair). T3 passes.
+
+| Band | P2 median / rms | **P5 median / rms** |
+|---|---|---|
+| 2–16 | 20.5 % / 4.82 | 22.7 % / 4.76 |
+| 17–56 | 20.1 % / 2.13 | **14.7 % / 1.66** |
+| 57–150 | 25.0 % / 1.79 | **19.8 % / 1.35** |
+| 151–300 | 32.8 % / 1.05 | **22.1 % / 0.73** |
+| all | 26.5 % / 1.83 | **19.8 % / 1.47** |
+
+The even-even vs odd-odd split of the mean residual falls from 2.77 to 0.21 MeV. Odd-A transitions are unchanged (19.6 %), as they must be. The light band (A ≤ 16) is not helped.
+
 ## Status and limits
 
 - The S_A average is a **Reading**, not derived: it is the permutation-invariant state, but nothing yet forces the strong part to see the averaged rather than the ground-state placement. Not blind: the overshoot was known before the arm was written.
-- No pairing term here; adding the T = 1 pair bonus is a follow-up.
 - Only the per-conversion step is scored. The effect on absolute binding B (the binding rows of ACCURACY) is not computed here and is the next test before any wiring.
 - Nothing in a Lean proof uses these numbers.
 
 ## Next
 
 1. Score absolute binding with the S_A-averaged strong part (all 2,542 nuclei), preregistered.
-2. Add the T = 1 pairing arm.
 3. Look for a derivation: the averaged placement as the isospin-projected (T, T_z) state of the cluster.
 4. Route B: the 15-strand decay word inside a nucleus.

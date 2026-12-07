@@ -17,7 +17,8 @@ set_compute_dps(30)
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
-from pauli_ladder_conditional import ladder_shift  # noqa: E402
+from pauli_ladder_conditional import ladder_shift, pair_count, t1_pair_bonus  # noqa: E402
+PAIR = float(t1_pair_bonus()["P_MeV"].mid())
 
 W = json.loads((ROOT / "computations/mass-table-comprehensive.witness.json").read_text())
 EPS_F = mp.mpf(json.loads((ROOT / "computations/pauli-ladder-conditional.witness.json").read_text())["data"]["inputs"]["eps_F_MeV"])
@@ -125,7 +126,8 @@ for (z, n), (bp, cp) in sorted(B.items()):
     lad = float(ladder_shift(n, z, EPS_F) - ladder_shift(n - 1, z + 1, EPS_F))
     prod = prod_strong(z + 1, n - 1) - prod_strong(z, n)
     sym = sym_strong(z + 1, n - 1) - sym_strong(z, n)
-    steps = {"P0": prod + lad, "P1": lad, "P2": sym + lad, "P3": sym}
+    pair = PAIR * (pair_count(n - 1, z + 1) - pair_count(n, z))
+    steps = {"P0": prod + lad, "P1": lad, "P2": sym + lad, "P3": sym, "P5": sym + lad + pair}
     rec = {"Z": z, "N": n, "A": z + n, "Q_AME": q_ame, "need": need, "dC": d[1] - cp, "prod": prod, "sym": sym, "ladder": lad}
     for k, s in steps.items():
         rec[k] = s
@@ -135,7 +137,7 @@ for (z, n), (bp, cp) in sorted(B.items()):
 
 def summary(rs):
     res = {"n": len(rs), "need_mean": round(st.mean(o["need"] for o in rs), 3)}
-    for k in ("P0", "P1", "P2", "P3"):
+    for k in ("P0", "P1", "P2", "P3", "P5"):
         res[k] = {"step_mean": round(st.mean(o[k] for o in rs), 3),
                   "rms_need_minus_step": round(st.mean((o["need"] - o[k]) ** 2 for o in rs) ** 0.5, 3),
                   "median_relerr_pct": round(100 * st.median(o[k + "_relerr"] for o in rs), 2)}
@@ -148,8 +150,14 @@ checks = {"E1_exact_ZN_symmetry_A_le_40": e1,
           "T1_P2_beats_P0": allb["P2"]["median_relerr_pct"] < allb["P0"]["median_relerr_pct"]
           and allb["P2"]["rms_need_minus_step"] < allb["P0"]["rms_need_minus_step"],
           "T2_P2_mean_within_1MeV": abs(allb["P2"]["step_mean"] - allb["need_mean"]) <= 1.0}
+par = {k: summary([o for o in out if f(o)]) for k, f in (
+    ("even_even", lambda o: o["Z"] % 2 == 0 and o["N"] % 2 == 0), ("odd_A", lambda o: o["A"] % 2 == 1),
+    ("odd_odd", lambda o: o["Z"] % 2 == 1 and o["N"] % 2 == 1))}
+split = lambda k: abs((par["even_even"]["need_mean"] - par["even_even"][k]["step_mean"]) - (par["odd_odd"]["need_mean"] - par["odd_odd"][k]["step_mean"]))  # noqa: E731
+checks["T3_P5_beats_P2_and_parity_split"] = allb["P5"]["median_relerr_pct"] < allb["P2"]["median_relerr_pct"] and split("P5") < split("P2")
+checks["parity_split_MeV"] = {"P2": round(split("P2"), 3), "P5": round(split("P5"), 3)}
 res = {"description": "Charge-symmetric (S_A-averaged) per-conversion strong step vs production, beta-minus Q, comparison only",
-       "preregistration": "PREREGISTRATION.md (d20751a58)", "checks": checks, "bands": bands}
+       "preregistration": "PREREGISTRATION.md (d20751a58)", "checks": checks, "bands": bands, "parent_parity": par}
 here = Path(__file__).parent
 here.joinpath("result.json").write_text(json.dumps(res, indent=1) + "\n")
 here.joinpath("per_transition.json").write_text(json.dumps(out) + "\n")
