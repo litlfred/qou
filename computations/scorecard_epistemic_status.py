@@ -565,7 +565,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "A16": ("`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 "
             "(A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
             "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
-            "Open: d not derived (bean qou-mbfv); owner card 2026-12-07, issue #12889."),
+            "Open: d not derived; owner card 2026-12-07, issue #12889."),
     "B1": ("Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
            "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
            "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
