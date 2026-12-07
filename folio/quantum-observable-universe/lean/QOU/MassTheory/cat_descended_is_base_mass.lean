@@ -36,7 +36,7 @@ carrier is removed.)
 
 ## Model / base ring (§7c)
 
-The operators of the claim — the integrand `α`, the descent involution
+The operators of the claim — the integrand `α`, the descent projection
 `τ̂ₙ`, the Frobenius trace `tr`, and the mass norm `‖·‖` — are carried
 as named `opaque` constants on `ℝ` (an `opaque` constant needs a
 concrete inhabited carrier; the mass norm is an archimedean real norm,
@@ -51,7 +51,7 @@ namespace CatDescended
     `n + 1` (modelled in the observation algebra, here `ℝ`). -/
 opaque alpha : ℝ
 
-/-- Descent involution `τ̂ₙ` on the level-`(n+1)` integrand. -/
+/-- Descent projection `τ̂ₙ` on the level-`(n+1)` integrand. -/
 opaque tauHat : ℝ → ℝ
 
 /-- Frobenius categorical trace `tr` at level `n + 1`. -/

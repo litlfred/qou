@@ -1,9 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-beta-bar-even-kernel-typeclass",
+export default definition({
+  label: "def:q-beta-bar-even-kernel-typeclass",
+  defines: ["q-beta-bar-even-kernel-typeclass"],
+  renamedFrom: ["prop:q-beta-bar-even-kernel-typeclass"],
   title:
-    "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling the four §4 invariants (bar-even, radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
+    "$\\mathfrak{Q}_\\beta$ formalize-first unified typeclass — bundling three §4 gates (radius-of-convergence, $q=1$ shadow, direction sanity) into one parametric Lean typeclass so any future kernel candidate $F(q)$ becomes a single class-instance attempt",
   lean: {
     ref: "qou:QOU.QBeta.BarEvenKernelTypeclass.BarEvenKernel",
     validation: "not_checked",
@@ -35,7 +37,7 @@ export default proposition({
     {
       kind: "status",
       body:
-        "**Theorem (this proposition).** Sorry-free Lean class definition " +
+        "**Definition (this block).** Sorry-free Lean class definition " +
         "(`q-beta-bar-even-kernel-typeclass.lean`) with three lifting lemmas " +
         "(`bar_even_kernel_implies_q_one_shadow`, " +
         "`bar_even_kernel_implies_direction_sanity`, " +

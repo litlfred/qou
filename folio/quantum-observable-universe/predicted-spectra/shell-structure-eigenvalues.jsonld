@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Orbital shells from eigenvalues of the photon-electron transfer matrix",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
   ],
   "tags": [

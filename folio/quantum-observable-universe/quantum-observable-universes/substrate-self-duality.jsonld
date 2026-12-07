@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-rigid-dualizing-complex"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aether-self-duality"
+  ],
   "cites": [
     "references/yekutieli2015",
     "references/kock2004",

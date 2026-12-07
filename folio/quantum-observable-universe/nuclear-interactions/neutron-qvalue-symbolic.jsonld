@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-neutron-qvalue-symbolic"
+  ],
   "tags": [
     "beta-decay",
     "q-value",
@@ -27,7 +30,7 @@
     "prediction",
     "ansatz-dependent"
   ],
-  "leanRef": "qou:QOU.Confinement.neutron_qvalue_symbolic",
+  "leanRef": "qou:QOU.ParticleInteractions.neutron_qvalue_symbolic",
   "text": "neutron-qvalue-symbolic.md",
   "provenance": "authored"
 }

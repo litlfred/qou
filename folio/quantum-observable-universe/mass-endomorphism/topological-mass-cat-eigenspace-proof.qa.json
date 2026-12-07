@@ -265,6 +265,40 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "The conclusion rests on \"the same *-compatibility carries the descended/transient orthogonality through the trace\". tr(τ̂α) and tr(α−τ̂α) are scalars in R, and no inner product on R is given under which they could be orthogonal. α = (∫_A⊗id)∘Δ∘ϱ is a morphism 1→A, not an element of End_C(A_{n+1}). The statement (Pythagorean) contradicts the additive form that thm:topological-mass and prf:topological-mass-categorical draw from it"
+      },
+      {
+        "field_hash": {
+          "md": "6b2b879c7a7f",
+          "ts": "db13a97d0f17"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:20:36.000Z",
+        "reviewed_sha": "0fcce86eb4d04df025e01c1fefc7ab8eda332804",
+        "evidence": "The trace-level part is now fixed (statement and proof add Re(tr τ̂α · conj tr(α−τ̂α)) = 0, and the proof uses it correctly). Remaining gap: τ̂_n = ℓ_n∘𝔡_{n+1} is an idempotent (def:descent-involution), so α = τ̂α + (α−τ̂α) is the image/kernel splitting, which is orthogonal for the Frobenius inner product exactly when τ̂_n is self-adjoint (equivalently 𝔡_{n+1} is the adjoint of ℓ_n). The stated hypothesis ⟨α*,β⟩ = conj⟨α,β⟩ does not give this, so the first Pythagorean identity does not follow. Also α is a morphism 1 → A, and the proof places it in End_C(A_{n+1}) without saying how. Statement change needed (owner card): replace the *-compatibility hypothesis by self-adjointness of τ̂_n, and say how α is read in End_C(A_{n+1})."
+      },
+      {
+        "field_hash": {
+          "md": "8c010c8d6c0d",
+          "ts": "db13a97d0f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:46:26.000Z",
+        "reviewed_sha": "dbb32b5ee86105680bddc16344700146a56f1233",
+        "evidence": "Statement now assumes (S) self-adjointness of the descent idempotent for the Frobenius inner product and reads alpha in End_C(A_{n+1}) by left multiplication. Proof derives <tau a, a - tau a> = <a, tau a - tau^2 a> = 0 from (S) and idempotence, then Pythagoras; the trace identity uses the stated Re(a conj b) = 0 condition. Every step justified."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -349,6 +383,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "352b8483c83d",
+          "ts": "db13a97d0f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:11:04.000Z",
+        "reviewed_sha": "c0fe20c5774bbae3c7a18feec1a1be8eccea7e8f",
+        "notes": "Terminology only: tau_n = l_n o d_{n+1} is called the descent projection, matching def:descent-involution (idempotent); the argument is unchanged."
       }
     ],
     "da-empirical-fragility": [
@@ -1173,7 +1222,7 @@
           "in_degree": 0,
           "cone_size": 39,
           "depth": 19,
-          "pagerank": 0.000076,
+          "pagerank": 7.6e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""

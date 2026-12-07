@@ -24,8 +24,8 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "prop:shell-structure-eigenvalues",
-    "prop:noble-gas-characterization",
+    "rem:noble-gas-characterization",
   ],
 });

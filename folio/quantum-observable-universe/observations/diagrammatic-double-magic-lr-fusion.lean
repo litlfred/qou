@@ -81,13 +81,21 @@ and `μ` are (first row `λ₁ + μ₁` against first column `max(λ₁, μ₁)`
 `LittlewoodRichardson.rowSum_transpose_ne`), contradicting `nu_selfConjugate`. Every
 magic number is positive, so this covers every double-magic pair.
 
-**What the refutation rests on.** `nu_selfConjugate` uses `lr_conj`, the
-conjugation symmetry `c^{ν'}_{λ'μ'} = c^ν_{λμ}`. It is a standard theorem of
-LR theory but is **not formalised** here; it stays a hypothesis field of
-`LRFusionData`. So in Lean the class is empty outright (any instance must
-supply `lr_conj`), and the *mathematical* refutation of the `.md` statement is
-conditional on that symmetry. A refutation free of it needs a second LR
-tableau (for `λ ∪ μ = (λ + μ)'`), which is not built here.
+**What the refutation rested on (until 2026-12-07).** `nu_selfConjugate` uses
+`lr_conj`, the conjugation symmetry `c^{ν'}_{λ'μ'} = c^ν_{λμ}`, which is not
+formalised; so the *mathematical* refutation of the `.md` statement was
+conditional on that symmetry.
+
+## 2026-12-07 — the refutation is unconditional
+
+The second LR tableau is built: `LittlewoodRichardson.lrCoeff_colSum_pos` gives
+`c^{λ∪μ}_{λμ} ≥ 1` for the column sum `λ ∪ μ = (λ' + μ')'`, and
+`LittlewoodRichardson.rowSum_ne_colSum` separates it from `λ + μ` for nonempty
+`λ`, `μ`. `not_lr_rigid` therefore refutes rigidity off `ν_{ZN}` directly, and
+`not_doubleMagicConjecture` no longer uses `lr_conj`, `nu_selfConjugate` or any
+self-conjugacy field. `lr_conj` stays a hypothesis field of `LRFusionData` (the
+symmetry itself is still not formalised for `lrCoeff`; bean `qou-k7ra`); only
+`nu_selfConjugate` uses it.
 
 -- Ref: [leitner2026] conj:diagrammatic-double-magic-lr-fusion
 -- Ref: [ariki1996] Ariki, "On the decomposition numbers of the Hecke algebra of G(m, 1, n)," J. Math. Kyoto Univ. 36 (1996)
@@ -298,35 +306,50 @@ theorem pos_of_mem_magicSet {n : ℕ} (h : n ∈ magicSet) : 0 < n := by
   have : ∀ m ∈ magicSet, 0 < m := by decide
   exact this n h
 
-/-- **The conjecture is false at every `(Z, N)`** (with `lr` the real
-    Littlewood–Richardson coefficient).
+/-- **LR rigidity fails for every pair of nonempty partitions** — with no
+    self-conjugacy hypothesis and without the conjugation symmetry `lr_conj`.
 
-    `λ + μ` (rows added) has `c^{λ+μ}_{λ μ} ≥ 1`
-    (`LittlewoodRichardson.lrCoeff_rowSum_pos`), so rigidity forces
-    `ν_{ZN} = λ + μ`; `nu_selfConjugate` then makes `λ + μ` self-conjugate,
-    which fails for nonempty self-conjugate `λ`, `μ`
-    (`LittlewoodRichardson.rowSum_transpose_ne`). Both are nonempty because magic
-    numbers are positive.
-
-    Scope: in Lean this is unconditional (the class supplies `lr_conj`); as a
-    statement about the `.md` conjecture it is conditional on the LR
-    conjugation symmetry, which is a known theorem not formalised here. -/
+    Two distinct `ν` always occur in `s_λ s_μ`: the row sum `λ + μ`
+    (`LittlewoodRichardson.lrCoeff_rowSum_pos`, the highest-weight tableau) and the
+    column sum `λ ∪ μ = (λ' + μ')'` (`LittlewoodRichardson.lrCoeff_colSum_pos`, the
+    column tableau filling the `k`-th skew cell of each column with `k`); they differ
+    because the first row of `λ + μ` has `λ₁ + μ₁` cells and that of `λ ∪ μ` only
+    `max(λ₁, μ₁)` (`LittlewoodRichardson.rowSum_ne_colSum`). -/
 -- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.9
-theorem not_doubleMagicConjecture (Z N : ℕ) (c : DoubleMagicConjecture Z N) : False := by
-  have hZ : 0 < Z := pos_of_mem_magicSet c.doubleMagic.1
-  have hN : 0 < N := pos_of_mem_magicSet c.doubleMagic.2
+-- Ref: Fulton, Young Tableaux, LMS Student Texts 35, CUP 1997, §5.2
+theorem not_lr_rigid {Z N : ℕ} (l : Partition Z) (m : Partition N) (hZ : 0 < Z) (hN : 0 < N)
+    (ν : Partition (Z + N)) (hoff : ∀ ν' : Partition (Z + N), ν' ≠ ν → lr l m ν' = 0) :
+    False := by
   let ν₁ : Partition (Z + N) :=
-    ⟨LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1, by
-      rw [LittlewoodRichardson.card_rowSum, c.lambdaZ.2, c.muN.2]⟩
-  have hne : lr c.lambdaZ c.muN ν₁ ≠ 0 :=
-    (LittlewoodRichardson.lrCoeff_rowSum_pos c.lambdaZ.1 c.muN.1).ne'
-  have hν : ν₁ = c.nuZN := nu_unique Z N ν₁ hne
-  have hsc : conj c.nuZN = c.nuZN := nu_selfConjugate Z N
-  rw [← hν] at hsc
-  have hT : (LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1).transpose =
-      LittlewoodRichardson.rowSum c.lambdaZ.1 c.muN.1 := congrArg Subtype.val hsc
-  exact LittlewoodRichardson.rowSum_transpose_ne
-    (congrArg Subtype.val c.lambdaZ_selfConj) (congrArg Subtype.val c.muN_selfConj)
-    (by rw [c.lambdaZ.2]; exact hZ) (by rw [c.muN.2]; exact hN) hT
+    ⟨LittlewoodRichardson.rowSum l.1 m.1, by
+      rw [LittlewoodRichardson.card_rowSum, l.2, m.2]⟩
+  let ν₂ : Partition (Z + N) :=
+    ⟨LittlewoodRichardson.colSum l.1 m.1, by
+      rw [LittlewoodRichardson.card_colSum, l.2, m.2]⟩
+  have h₁ : ν₁ = ν := by
+    by_contra h
+    exact (LittlewoodRichardson.lrCoeff_rowSum_pos l.1 m.1).ne' (hoff ν₁ h)
+  have h₂ : ν₂ = ν := by
+    by_contra h
+    exact (LittlewoodRichardson.lrCoeff_colSum_pos l.1 m.1).ne' (hoff ν₂ h)
+  exact LittlewoodRichardson.rowSum_ne_colSum (by rw [l.2]; exact hZ) (by rw [m.2]; exact hN)
+    (congrArg Subtype.val (h₁.trans h₂.symm))
+
+/-- **The conjecture is false at every `(Z, N)`** (with `lr` the real
+    Littlewood–Richardson coefficient), **unconditionally**.
+
+    Rigidity off `ν_{ZN}` is refuted by `not_lr_rigid`: `λ + μ` and `λ ∪ μ` are two
+    distinct constituents of `s_λ s_μ`. Both `λ`, `μ` are nonempty because magic
+    numbers are positive. The proof uses neither `lr_conj` nor `nu_selfConjugate`
+    nor the self-conjugacy fields (since 2026-12-07; until then it went through
+    `nu_selfConjugate` and so, read as a statement about the `.md` conjecture, was
+    conditional on the LR conjugation symmetry). For self-conjugate `λ`, `μ` the
+    second constituent is `(λ + μ)'`
+    (`LittlewoodRichardson.colSum_eq_transpose_rowSum`). -/
+-- Ref: [macdonald1995] Macdonald, Symmetric Functions and Hall Polynomials, 2nd ed., OUP 1995, I.9
+-- Ref: Fulton, Young Tableaux, LMS Student Texts 35, CUP 1997, §5.2
+theorem not_doubleMagicConjecture (Z N : ℕ) (c : DoubleMagicConjecture Z N) : False :=
+  not_lr_rigid c.lambdaZ c.muN (pos_of_mem_magicSet c.doubleMagic.1)
+    (pos_of_mem_magicSet c.doubleMagic.2) c.nuZN c.lr_vanishes_off
 
 end QOU.LRFusion

@@ -2,6 +2,6 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:knot-factor-shell-closed",
-  title: "Proof of Shell-closed $Z = N$ even-even nuclei give $a = 1$ exactly",
-  uses: ["cor:knot-factor-shell-closed"],
+  title: "Proof that the knot factor is the trivial-block weight under the shell-closure equilibrium hypothesis",
+  uses: ["cor:knot-factor-shell-closed", "prop:knot-factor-spectral-form"],
 });

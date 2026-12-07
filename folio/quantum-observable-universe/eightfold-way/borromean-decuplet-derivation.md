@@ -30,10 +30,11 @@ $\Sigma^{*0}\ (uds)$ at the centre:
 Each decuplet state is a Borromean baryon: three quark-unknots joined
 by the Borromean link $\mathcal{B}_3$.  The symmetric partition
 $\lambda = (3)$ corresponds to the Hecke symmetrizer
-$e_{(3)} = \sum_{\sigma \in S_3} T_\sigma$, which --- once normalized ---
+$e_{(3)} = \sum_{\sigma \in S_3} q^{\ell(\sigma)} T_\sigma$ (in the normalisation
+$(T_i - q)(T_i + q^{-1}) = 0$), which --- once normalized ---
 projects onto the subspace where all three strands are interchangeable.
 The normalization is not bookkeeping: $e_{(3)}$ satisfies
-$e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{\ell(\sigma)}$,
+$e_{(3)}^2 = c\, e_{(3)}$ with $c = \sum_{\sigma \in S_3} q^{2\ell(\sigma)} = (1 + q^2)(1 + q^2 + q^4)$,
 equal to $|S_3| = 6$ in the :refterm[classical limit]{#classical-limit-functor}, so $e_{(3)}$ is idempotent
 only after division by $c$ and the symmetric channel is identifiable with
 $\mathrm{Sym}^3$ only where $c$ is invertible.  In characteristic $2$ or

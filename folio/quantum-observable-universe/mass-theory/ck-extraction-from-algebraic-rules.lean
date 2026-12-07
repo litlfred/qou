@@ -9,7 +9,7 @@ import HeckeTemperleyLieb.HoefsmitV21CosSymmetrization
 typed-B_3 word.**
 
 The Q_β categorical precision ladder
-([`prop:q-beta-categorical-precision-ladder`](#prop:q-beta-categorical-precision-ladder))
+([`rem:q-beta-categorical-precision-ladder`](#rem:q-beta-categorical-precision-ladder))
 displays per-rung coefficients
 
   c_1 = b,    c_2 = b²,    c_3 = -2,    c_4 = b² + ½
@@ -157,7 +157,7 @@ noncomputable def ckFromReduction (q : ℝ) : ℕ → ℝ
 
 The extraction reproduces the per-rung coefficients used inside
 `N1_factor`, …, `N4_factor` of
-`prop:q-beta-categorical-precision-ladder`. -/
+`rem:q-beta-categorical-precision-ladder`. -/
 
 -- Ref: [leitner2026] rem:ck-extraction-from-algebraic-rules
 -- Ref: [kashiwara1990-duke] Duke Math. J. 71 (1993) 839–858 (DOI 10.1215/S0012-7094-93-07131-1 — distinct from kashiwara1990 = CMP BF02097367)

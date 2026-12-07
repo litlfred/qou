@@ -1156,7 +1156,7 @@
           "in_degree": 0,
           "cone_size": 2,
           "depth": 2,
-          "pagerank": 0.000074,
+          "pagerank": 7.4e-05,
           "edge_span_max": 1,
           "edge_span_mean": 1,
           "worst_target": ""
@@ -1595,6 +1595,23 @@
         "severity": "major",
         "evidence": "The block ends with a bolded summary sentence -- '**The depth-3 unproved surface ... shrinks from \"2 candidate generators, 4 unknowns\" to \"1 specific real number\" ($\\approx$ 0.955).**' -- which restates the table immediately above it and the sentence two paragraphs above ('The genuinely-new content ... is therefore **one specific real number**').",
         "notes": "proposed: delete the bolded closer; the table already carries it. Not applied: it is the third occurrence of the same claim in the section, so which one the author wants to keep is an editorial choice."
+      },
+      {
+        "field_hash": {
+          "md": "24690d22f157",
+          "ts": "5190f8f71ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:01.000Z",
+        "reviewed_sha": "522ddb9408ab4cae6972a6d6120c9da228d28acd",
+        "evidence": "The bolded closing summary and the 'Reduction of the depth-3 surface' paragraph that restated the table are removed; 'genuinely-new content ... one specific real number' rephrased without emphasis. Opening paragraph states the idea once."
       }
     ],
     "trap-performed-warmth": [
@@ -1699,6 +1716,23 @@
         "severity": "minor",
         "evidence": "The verification section opens 'the canonical formalism,\\n[witness](https://github.com/...):' -- a verb-less fragment where a producer name stood, under a heading that itself reads '### canonical structural verification at 50 dps' (lower-case 'c', the signature of a token substitution for 'Numerical').",
         "notes": "proposed: '### Numerical verification at 50 dps' + 'Computed by `computations/cl3_zeta5_orbit_sum.py` ([witness](...)):'."
+      },
+      {
+        "field_hash": {
+          "md": "24690d22f157",
+          "ts": "5190f8f71ead"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:29:02.000Z",
+        "reviewed_sha": "522ddb9408ab4cae6972a6d6120c9da228d28acd",
+        "evidence": "The verb-less 'the canonical formalism, [witness]' fragment and the 'canonical structural verification' heading are gone; all sentences read aloud."
       }
     ],
     "wall-base-ring-minimal": [

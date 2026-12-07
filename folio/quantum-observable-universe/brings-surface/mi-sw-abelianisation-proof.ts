@@ -6,5 +6,6 @@ export default proof({
   uses: [
     "prop:mi-sw-abelianisation",
     "lem:mi-sw-abelianisation-cartan",
+    "prop:jet-prolongation",
   ],
 });

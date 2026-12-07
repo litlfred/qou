@@ -1,3 +1,5 @@
+The idea is that a target flip changes only the crossings that involve the target strand. The control–control crossing is the same before and after the flip, so it drops out of the difference and survives only as a prefactor; that prefactor still depends on the control types, which is why the three control pairs give three different amplitudes. The values of the crossing coefficients $(c, d)$ for the mixed and all-neutron control pairs in item 1, the even-sector product behind $P_{6,6}$ in item 6, and the decimals of item 2 are taken from the crossing-coefficient assignment and are not recomputed here.
+
 On $3$ strands, the chain reduction ([transfer matrix product](#prop:skein-polynomial-transfer-matrix)) produces two generators $\sigma_0, \sigma_1$ with traced volumes $\hat{V}_0(q), \hat{V}_1(q)$.
 
 **Single-crossing type-blindness (key lemma).**
@@ -33,8 +35,8 @@ for every target-flip transition. This occurs because the control crossing is fi
 Since $\Delta_1 = 0$, the $1$-jet formula reduces to:
 
 $$
-  P_{\mathrm{flip}} = \hat{V}_1 \cdot \Delta_0
-  = z \cdot \bigl(\hat{V}_0^{(\mathrm{par})} -
+  P_{\mathrm{flip}} = \hat{V}_1^{(\mathrm{par})} \cdot \Delta_0
+  = \hat{V}_1^{(\mathrm{par})} \cdot \bigl(\hat{V}_0^{(\mathrm{par})} -
     \hat{V}_0^{(\mathrm{dau})}\bigr)
 $$
 

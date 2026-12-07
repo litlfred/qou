@@ -7,4 +7,4 @@ $$
     e^{-im\theta_q}\,(t_{\theta_q} \cdot f)\,d\theta_q.
 $$
 
-The horizontal projector is $\pi_H = e_0$, while the vertical projector is $\pi_V = \sum_{m \neq 0} e_m$. The decomposition extends to the differential forms $\Omega^k(A)$ via the Leibniz rule. Complementarity $\pi_H + \pi_V = \mathrm{id}$ follows from Fourier completeness, and idempotency from the orthogonality of characters.
+The weight-zero projector is $\mathrm{wt}_0 = e_0$, while the non-zero-weight projector is $\mathrm{wt}_{\neq 0} = \sum_{m \neq 0} e_m$. The decomposition extends to the differential forms $\Omega^k(A)$ via the Leibniz rule. Complementarity $\mathrm{wt}_0 + \mathrm{wt}_{\neq 0} = \mathrm{id}$ follows from Fourier completeness, and idempotency from the orthogonality of characters.

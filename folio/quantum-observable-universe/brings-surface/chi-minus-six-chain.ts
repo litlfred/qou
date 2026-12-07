@@ -9,7 +9,7 @@ export default example({
     "def:motivic-base-ring",
     "prop:euler-char-stability",
     "rem:kummer-tower",
-    "thm:motivic-perpetual-obstruction",
+    "conj:motivic-perpetual-obstruction-euler",
     "rem:three-euler-characteristics",
   ],
   tags: ["descartes", "chi", "derivation", "example", "motivic-galois"],

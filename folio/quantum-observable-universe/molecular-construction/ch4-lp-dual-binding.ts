@@ -1,13 +1,14 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:ch4-lp-dual-binding",
+export default conjecture({
+  label: "conj:ch4-lp-dual-binding",
+  renamedFrom: ["prop:ch4-lp-dual-binding"],
   lean: { ref: "qou:QOU.Observations.ch4_lp_dual_binding", validation: "not_checked" },
   title: "$S_4$-symmetric strand ordering minimises $\\Phi_1$ for $CH_4$",
   uses: [
     "conj:q-integer-mass-formula",
     "def:ch4-molecular-braid",
-    "prop:h2-lp-dual-binding",
+    "conj:h2-lp-dual-binding",
   ],
   tags: ["CH4", "LP-dual", "tetrahedral", "S4-symmetry"],
   authorNotes: [

@@ -8,6 +8,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:markov-gram-star-positive"],
+  proofs: ["prf:gram-degeneracy-blocks-connes"],
   cites: [
     "kantorovich1942",
     "rubinstein1957",

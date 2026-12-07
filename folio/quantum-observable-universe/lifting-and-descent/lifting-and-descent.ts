@@ -110,6 +110,8 @@ export default chapter({
         "motivic-galois-character",
         "motivic-galois-character-remark",
         "motivic-perpetual-obstruction",
+        "motivic-perpetual-obstruction-proof",
+        "motivic-perpetual-obstruction-euler",
         "kummer-tower-motivic-galois",
       ],
     }),
@@ -186,6 +188,8 @@ export default chapter({
         "brane-boundary-remark",
         "brane-boundary-su2",
         "brane-boundary-structure",
+        "brane-boundary-exceptional-object",
+        "brane-boundary-chirality-interface",
         "descent-reduction-zero",
         "descent-reduction",
         "descent-reduction-two",
@@ -216,6 +220,7 @@ export default chapter({
         "descent-condition-proof",
         "p3-blowup-yekutieli-intro",
         "p3-blowup-yekutieli",
+        "p3-blowup-yekutieli-sobolev",
         "blowup-cohomological-address",
         "weak-equiv-invariance",
         "weak-equiv-invariance-proof",
@@ -238,7 +243,7 @@ export default chapter({
     // Detangler P4 split (2026-05-23): 25-block sec:archimedean-lifting
     // split 3-way into foundations + topological-mass-formula +
     // topological-mass-variants.
-    // Reading-order drain L4 (2026-11-21): cor:quantum-dilogarithm and its
+    // Reading-order drain L4 (2026-11-21): conj:quantum-dilogarithm and its
     // proof moved to mass-endomorphism after prop:topological-mass-upper-bound;
     // the two topological-mass sections, left holding only their (stale)
     // intros, were removed and the outro now closes the foundations section.
