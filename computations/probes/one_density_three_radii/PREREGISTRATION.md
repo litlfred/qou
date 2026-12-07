@@ -61,3 +61,11 @@ transitions, production and ladder rows, median; (R4) Coulomb displacement on ev
 - P5: 0.6 < g_Y(A) < 1 on every row, increasing with A.
 - P6: the shell term changes by less than 5 MeV r.m.s. between c = 1 and c = c_fcc (it is a fluctuation term).
 Each failure is reported. Nothing is wired; the owner decides any move on a card.
+
+## Addendum (2026-12-07, committed alone before V5 is computed; V0–V4 were already running, none had finished)
+Added on the Coulomb thread's result (PR 12624: site sum at d = (3/2)λ̄_π, 1.8 % median on 35 mirror pairs).
+- V5 one density, site-sum reading: as V4, but Coulomb = Z(Z−1)·S(A)/(A(A−1)), S(A) the Yukawa-smeared
+  (a = λ̄_π/2) pair sum over the first A sites of the site-centred FCC ball at NN spacing (3/2)λ̄_π (the same core
+  density as c_fcc). Imported from `../coulomb_lattice_strand_sum/lattice_strand_sum_probe.py` (not copied).
+  Same core, same Yukawa; the only difference from V4 is that the charge sits on sites (no self-term).
+- P7: V5 mirror median is below V4's, and V5 binding R1 mean is within 3 points of V0.
