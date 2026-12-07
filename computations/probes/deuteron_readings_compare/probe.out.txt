@@ -1,0 +1,5 @@
+q0 1.109978582751380807591669
+counit skein E+ (1 + h^2) [C1]                    2.22376050330778 MeV   / C1 = 1.0
+production tetrahedral, A = 2 edge (A1, A2)       2.27828018651467 MeV   / C1 = 1.02451688621
+colour-fidelity tower, cell P, U-1                 2.3754234426837 MeV   / C1 = 1.0682011121
+production / C1 as a function: b1 needed for equality = 0.0020061828625248512296  actual b1 = 0.0020553682194719018283

@@ -79,7 +79,14 @@ def ladder_shift(n_n: int, z: int, eps_f):
     a = n_n + z
     d = Fraction(8, 3 * a)
     m_ref = Fraction(a, 4)
-    return eps_f * cc.ball(ladder(n_n, d) + ladder(z, d) - 2 * d * m_ref * (m_ref - 1))
+    c = ladder(n_n, d) + ladder(z, d) - 2 * d * m_ref * (m_ref - 1)
+    # SU(4) label (owner cards 2026-12-07 06:45Z and 08:34Z; docs/audits/2026-12-07-odd-odd-nz-sign.md,
+    # -odd-odd-nz-wire-score.md): the asymmetry argument is 2P, P the first Wigner label of the ground
+    # supermultiplet. P = |N - Z|/2 except odd-odd N = Z, where the ground state is in (1,0,0) and P = 1,
+    # so those rows pay d (2P)^2 / 8 = d/2. Applied for A >= 4, the ladder row's domain (PR 12678).
+    if a >= 4 and n_n == z and z % 2:
+        c += d / 2
+    return eps_f * cc.ball(c)
 
 
 def pair_count(n_n: int, z: int) -> int:

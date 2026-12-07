@@ -306,3 +306,71 @@ in this audit changes at the quoted precision.
   - the handedness of q⁻² (9B).
 - E0 remains the `DecayEnergyScale` conjecture. Its tower factor now reads exactly as a 𝒟²
   renewal sum.
+
+## Pass 10: q⁻² as the framing of the emitted antineutrino
+
+Preregistered in `computations/probes/neutron_antineutrino_framing/PREREGISTRATION.md` before
+any computation. Probe `probe.py`, result `result.json`. Lean
+`QOU/Nuclear/NeutronAntineutrinoFraming.lean` (sorry-free).
+
+**Reading.**
+- β⁻ emits the antineutrino K_{0_1}^σ (`def:beta-decay-skein`).
+- ν_L and ν_R^σ differ only by framing (`knot-notation-convention`).
+- The right-handed antineutrino carries one right-handed curl, f = +1. Its convention-D framing
+  factor is a = q⁻² (`def:mass-identity`).
+- β⁺ emits ν_L (f = −1, factor q²). The two factors are bar images and multiply to 1
+  (`mirror_product`, `bar_swaps`). This is the decay-reversal consistency of pass 1.
+
+| Check | Outcome |
+|---|---|
+| C1 mirror consistency | holds exactly |
+| C2 framing f = −3..3, × ([2]/2)³ | only f = +1 within 0.01 % (+0.0056 %); f = 0 is +23 %, f = 2 is −19 % (known from pass 2; completeness only) |
+| C3 other writhe counts in the skein (T_{3,5}: 10, e⁻: 3, residue: 7) | all miss by more than 34 % |
+
+**Status.**
+- The handedness bit is now read from corpus definitions: the β⁻ product is the right-handed
+  antineutrino. It is not chosen by the data, and it agrees with pass 9B's one-sided vertex
+  q⁻¹J and with the owner's 2026-12-05 positive-crossing ruling.
+- **Still assumed:**
+  - A1: |f| = 1. The corpus says framing distinguishes ν from ν^σ but gives no value; 1 is
+    the minimal choice.
+  - A2: the emitted antineutrino's framing factor multiplies the released energy
+    (placement).
+- This does not conflict with pass 3, which ruled out framing placements on the cell's own unit
+  forms. The antineutrino is a separate emitted component.
+- Classification: **conditional** on A1, A2 and the classical conjugate leg (pass 9A).
+- **Superseded in part by pass 11:** the sign argument "right-handed, f = +1" conflicts with the
+  corpus word ν̄ = σ₁⁻¹ and is withdrawn.
+
+## Pass 11: the antineutrino framing from the corpus words
+
+Preregistered in `computations/probes/neutron_framing_size/PREREGISTRATION.md` before any
+computation. Probe `probe.py`, result `result.json`. Lean `NeutronAntineutrinoFraming.lean`
+(`writhe_nubar`), sorry-free.
+
+**Corpus words.**
+- `ChiralFermionBraidWords.lean` gives ν_e = σ₁ and ν̄_e = σ₁⁻¹, both closing to the unknot, with
+  derived writhes +1 and −1. This agrees with the owner's 2026-12-03 ruling (positive crossings
+  are matter).
+- `TwistChargeAnomalyReduction.lean` reads `def:neutrino-knot` as the empty word (w = 0). The two
+  readings conflict; this is a corpus inconsistency for the owner.
+
+| Reading of the β⁻ factor | Factor | Residual |
+|---|---|---|
+| direct, a^{w(ν̄)} | q² | +51.8 % |
+| carried away, a^{−w(ν̄)} | q⁻² | +0.0056 % |
+| empty word, w = 0 | 1 | +23.2 % |
+
+**Status.**
+- **Size derived.** |w(ν̄)| = 1 under the braid-word reading.
+- **Pass 10's sign argument is withdrawn.** The corpus ν̄ has writhe −1. The hit needs the
+  carried-away reading: the vertex keeps the framing the antineutrino takes away. That is a
+  placement choice, replacing pass 10's R2 and A2 with one assumption. The β⁺ factor is then q²,
+  the bar image (H3).
+- **Stronger route from a sibling thread ("Map the open problems").** With K = diag(q, q⁻¹), as
+  convention D forces, the p → n transition operator satisfies K F K⁻¹ = q⁻² F. So the pivotal
+  trace of the transition carries q⁻², with its direction fixed by the owner's 2026-12-05 label
+  ruling and no framing placement needed. The Lean statement is owned by that thread and is cited
+  here when it lands.
+- Classification: **conditional**, on the placement (or on the K–F reading, pending its Lean
+  statement) and on the classical conjugate leg (pass 9A).
