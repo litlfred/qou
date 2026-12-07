@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-08-26T17:57:00Z
-updated_at: 2026-11-29T10:25:19Z
+updated_at: 2026-12-07T08:30:00Z
 parent: qou-59vq
 ---
 
@@ -669,3 +669,7 @@ removed the harm; and the earlier case for retiring rested on a misattribution o
 retracted.
 
 Owner decision, unchanged. Status left `todo`.
+
+## 2026-12-07 — Wenzl-weight audit (thread "Write the Markov trace as weighted characters", branch claude/project-thread-b83pp0)
+The Markov trace as a Wenzl-weighted character sum is proved on main at every z: `SeminormalRep.ocneanuMarkovTraceEveryZ` (tr = wtraceW (ocneanuWeight q z)), uniqueness `eq_ocneanuWtrace_of_markov`, Wenzl lattice `ocneanuWeight_wenzlZ`, gl_d case `JimboGL.jimboTrace_eq_wenzl`. New on the branch (sorry-free, standard axioms, preregistered in docs/audits/2026-12-07-markov-row-weight-prereg.md): `RowColumnWeight.ocneanuWeight_row` [k]!·w_(k) = Π_{j<k}(1+zq[j]_{q²}), `ocneanuWeight_col` (z ↦ h−z), `wenzlWeight_row` (level d), and `CableSymmetriser.tr_symL_eq_rowWeight` tr(SymL 0 k) = [k+1]!·w_(k+1) on H_∞ at every z.
+Unaffected: the weights are explicit at every z, but this bean's target is the `WenzlTowerStep` class over the TL quotient (braided presentation and tower inclusion descending to TL_n). Keep open.
