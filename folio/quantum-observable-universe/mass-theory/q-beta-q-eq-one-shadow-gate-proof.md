@@ -7,7 +7,7 @@ cannot be the one that generates the ladder.
 **Setting.** A candidate Habiro element $F(q)$ for the
 $\mathfrak{Q}_\beta$ precision ladder generates coefficient functions
 $c_k(q)$ through its $q$-difference kernel
-([$c_k$ recursion](#prop:q-beta-c-k-recursion-from-habiro-q-difference)),
+([$c_k$ recursion](#conj:q-beta-c-k-recursion-from-habiro-q-difference)),
 and the ladder correction is
 $\prod_{k \ge 2}\bigl(1 + c_k(q)\,u^k\bigr)$ in the ladder variable
 $u = b(q)\,\hbar_q^2$.

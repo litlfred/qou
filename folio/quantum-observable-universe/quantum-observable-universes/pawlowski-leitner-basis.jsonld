@@ -32,7 +32,7 @@
     "representation",
     "pawlei"
   ],
-  "leanRef": "qou:QOU.PawLeiBasis",
+  "leanRef": "qou:QOU.PawLeiBasis.pawLei_dim",
   "text": "pawlowski-leitner-basis.md",
   "leanSource": "pawlowski-leitner-basis.lean",
   "provenance": "authored"

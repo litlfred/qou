@@ -15,7 +15,7 @@ $$
   \left( |U| \cdot z_q \right)^N.
 $$
 
-The factor of $1/N!$ accounts for isotopy indistinguishability under the :refterm[braid group]{#braid-group} action on $\mathrm{Conf}(U)$. Substituting $V_q = |U| \cdot \pi^2 [2]_q$, the free energy $F_q = -T_q \ln Z_q = -T_q\bigl(N \ln V_q + N\ln z_q - N\ln(\pi^2[2]_q) - \ln N!\bigr)$ depends on $V_q$ only through $N \ln V_q$, since $z_q$ is independent of $V_q$. Hence
+The factor of $1/N!$ accounts for isotopy indistinguishability under the :refterm[braid group]{#braid-group} action on $\mathrm{Conf}(U)$. The volume is $V_q = |U| \cdot \pi^2 [2]_q$, the number of sites times the $q$-deformed volume $\pi^2[2]_q$ of one $S^3$ fibre (which is $2\pi^2$ at $q = 1$). Only the proportionality $V_q \propto |U|$ is used, so the result does not depend on that fibre volume. Substituting $|U| = V_q/(\pi^2[2]_q)$, the free energy $F_q = -T_q \ln Z_q = -T_q\bigl(N \ln V_q + N\ln z_q - N\ln(\pi^2[2]_q) - \ln N!\bigr)$ depends on $V_q$ only through $N \ln V_q$, since $z_q$ is independent of $V_q$. Hence
 
 $$
   P_q \, V_q

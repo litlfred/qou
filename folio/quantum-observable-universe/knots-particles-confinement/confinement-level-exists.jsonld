@@ -12,7 +12,7 @@
   ],
   "label": "prop:confinement-level-exists",
   "kind": "proposition",
-  "title": "Existence of the confinement level",
+  "title": "Existence of the confinement level, given that the filtration reaches $T_w$",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
