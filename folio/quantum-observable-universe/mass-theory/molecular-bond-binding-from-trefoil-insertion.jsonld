@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confined-knot-binding"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-molecular-bond-binding-from-trefoil-insertion"
+  ],
   "cites": [
     "references/adams1985hyperbolic"
   ],

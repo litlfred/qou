@@ -12,7 +12,7 @@ import Mathlib.Tactic.FinCases
 
 Source: Cook, *Properties of Eigenvalues on Riemann Surfaces with Large Symmetry Groups*
 (arXiv:2108.11825, `cook2021`), Appendix E, deep-ingested at
-`library/210811825v1/appendix-e-bring.json` (page snapshots `snapshots/page-144..150.png`).
+`library/210811825v1/ocr/appendix-e-bring.json` (page snapshots `ocr/page-144..150.png`).
 
 Cook gives the presentation
 `⟨r, s, t | r⁵ = s² = t² = (rt)² = (st)² = (rs)⁴ = (s r³ s r²)² = e⟩`

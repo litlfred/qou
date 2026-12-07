@@ -1,4 +1,4 @@
-After the $\sigma$-bond framework is assembled, there remain 6 unpaired electrons — one from each carbon's $2p_z$ orbital. The LP dual of [Threading link $T(2,6)$ emerges as the LP-optimal $\pi$ configuration](#prop:benzene-threading-emergence) optimises their placement.
+After the $\sigma$-bond framework is assembled, there remain 6 unpaired electrons — one from each carbon's $2p_z$ orbital. The LP dual of [Threading link $T(2,6)$ emerges as the LP-optimal $\pi$ configuration](#conj:benzene-threading-emergence) optimises their placement.
 
 **Candidate configurations:**
 
@@ -12,7 +12,7 @@ The threading link is selected because:
 
 1. **More shared crossings.** $T(2, 6)$ creates 12 attractive $\sigma^{-1}$ crossings (each of the 6 $\pi$ electrons has attractive crossings with 2 adjacent carbon protons), compared to only 6 for localised Kekulé double bonds.
 2. **$D_6$ symmetry.** The threading link has full hexagonal symmetry. It minimises inter-electron repulsion by distributing the 6 $\pi$ electrons uniformly around the ring.
-3. **Alexander polynomial weight.** The Alexander polynomial $\Delta_{T(2,6)}(q) = (q^3 - q^{-3})/(q - q^{-1}) = [3]_{q^2}$ gives the threading link half the Alexander weight of pairwise bonding, reducing $\Phi_1$ relative to localised bonds.
+3. **Alexander polynomial weight.** The Alexander polynomial $\Delta_{T(2,6)}(q) = (q^3 - q^{-3})/(q - q^{-1}) = [3]_q$ gives the threading link half the Alexander weight of pairwise bonding, reducing $\Phi_1$ relative to localised bonds.
 
 The $\Phi_1$ comparison:
 

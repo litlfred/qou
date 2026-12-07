@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:gram-matrix-h3-symbolic",
+  proofs: ["prf:gram-matrix-h3-symbolic"],
   lean: {
     ref: "qou:QOU.Interactions.GramMatrixH3Symbolic.gramMatrix",
     validation: "not_checked",

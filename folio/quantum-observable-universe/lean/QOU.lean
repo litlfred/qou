@@ -523,6 +523,8 @@ import BraidKnotOctonion.BraidedQuantumDimension
 import MathlibExt.PivotalCategory
 import BraidKnotOctonion.TwistedQuantumDimension
 import BraidKnotOctonion.SphericalCategory
+import MathlibExt.PivotalDuality
+import BraidKnotOctonion.SphericalDualDimension
 import MathlibExt.GramNondegenerate
 import MathlibExt.GroupAlgebraCenter
 import MathlibExt.RepresentationCharacter
@@ -547,6 +549,7 @@ import QOU.Core.OctonionColourActionBaseModule
 import QOU.Core.OctonionComplexStructure
 import QOU.Core.CalculusDimensionObstruction
 import QOU.Core.HeckeGoldmanIwahori
+import QOU.Core.HeckeGoldmanIwahoriEquiv
 import QOU.Core.IntentHolonomy
 import QOU.Core.SelfDualityDegree
 import QOU.StandardModel.ColourStabilizerAction
@@ -1709,6 +1712,8 @@ import QOU.Transcendental.MassTheory.BringZeroModeClausenWitness
 import QOU.Transcendental.MassTheory.ArchimedeanLimitDomain
 import QOU.Transcendental.MassTheory.ArchimedeanLimitNegative
 import QOU.Transcendental.MassTheory.ArchimedeanLimitEndpoints
+import QOU.Transcendental.MassTheory.ArchimedeanLimitAboveOne
+import QOU.Transcendental.MassTheory.ArchimedeanLimitBand
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
 import QOU.Transcendental.MassTheory.BlochWignerFiveTermInstance
 import QOU.MassTheory.BlochRigidity.Algebra
@@ -2511,6 +2516,8 @@ import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.PodlesStrongGrading
+import QOU.QuantumGroup.PodlesSpinorModule
+import QOU.QuantumGroup.PodlesSpinorDirac
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.Transcendental.QuantumGroup.ArgLikeArg
@@ -2693,6 +2700,15 @@ import QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks
 import QOU.Core.HuygensTautochroneAndAbelCatalanBridge
 import QOU.Nuclear.QBetaSixStrandHaarCatalanSynthesis
 import QOU.Core.GaroufalidisZagierTorsionDenominators
+import QOU.Core.FigureEightBorelDividedPower
+import QOU.Core.FigureEightFormalSaddleSeries
+import QOU.Core.FigureEightFormalSaddleChecks
+import QOU.Core.FigureEightCriticalPoints
+import QOU.Core.FigureEightGevreyMajorants
+import QOU.Core.FigureEightGevreyVertices
+import QOU.Core.FigureEightGevreyExponential
+import QOU.Core.FigureEightGevreyInduction
+import QOU.Core.FigureEightGevreyBound
 import BraidKnotOctonion.jet_convergence_classical_limit
 import QOU.BraidsAndKnots.FourOneAJSaddleParityAndConvDRung
 import QOU.Transcendental.BraidsAndKnots.ConfinementPhaseStratificationReal
@@ -3297,3 +3313,4 @@ import QOU.Transcendental.Zeta.KowalskiWeylAnglesOfWeyl
 import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
 import QOU.MassTheory.MayerPenroseFourSite
+import QOU.Nuclear.BetaAnalogIsospinSplit

@@ -15,7 +15,8 @@
   "title": "Categorical--geometric correspondence",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-spatial-realization-functor",
-    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv"
+    "papers/quantum-observable-universe/blocks/def-categorical-q-ext-deriv",
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-categorical-archimedean-bridge"

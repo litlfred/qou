@@ -16,7 +16,7 @@ export default remark({
     "magic-shell-correction",
   ],
   uses: [
-    "prop:categorical-neutrality-saturated-shells",
+    "conj:categorical-neutrality-saturated-shells",
   ],
   cites: ["bethe1936", "weizsacker1935", "geckpfeiffer2000", "ame2020"],
   authorNotes: [

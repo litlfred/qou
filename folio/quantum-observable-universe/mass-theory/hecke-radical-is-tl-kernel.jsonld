@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-hecke-radical-is-temperley-lieb"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hecke-radical-is-tl-kernel"
+  ],
   "cites": [
     "references/temperley-lieb1971",
     "references/jones1987",

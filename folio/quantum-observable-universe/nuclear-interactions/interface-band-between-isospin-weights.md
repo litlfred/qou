@@ -18,16 +18,16 @@ $$
 
 The upper separation says the triplet weight lies above the band's ceiling,
 $z < \mu_+$. Its reduced form $z(q+q^{-1}) < z+q^{-1}$ is, after substituting
-$z = q^{3}/(q^{2}+1)$, equivalent to $q^{5} < q^{2}+1$ and therefore holds for
-$q < 1.193859$.
+$z = q^{3}/(q^{2}+1)$, equivalent to $z < 1/(q^{2}-q+1)$, that is
+$q^{5} - q^{4} + q^{3} - q^{2} - 1 < 0$, and therefore holds for $q < 1.249852$.
 
 The lower separation says the singlet weight lies below the band's floor,
 $\mu_- < z-h$. Its reduced form is $q - z < (z-h)(q+q^{-1})$, which at $z = q^3/(q^2+1)$
 holds for $q < 1.465571$.
 
-The aether parameter clears both, with $7.56\,\%$ of margin on the tighter of the
+The aether parameter clears both, with $12.6\,\%$ of margin on the tighter of the
 two. Neither is a knife-edge, and neither can be repaired by a better choice of $q$:
-moving $q$ upward past $1.193859$ closes the upper separation only by moving $\mu_+$
+moving $q$ upward past $1.249852$ closes the upper separation only by moving $\mu_+$
 into the band, which is not the same as reaching it from inside.
 
 Both hypotheses are carried explicitly rather than folded into the statement, because

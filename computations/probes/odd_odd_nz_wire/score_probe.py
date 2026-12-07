@@ -9,6 +9,7 @@ sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(R, "tools", 
 import _path_bridge  # noqa: F401
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps(30)
 from flint import arb, ctx as flint_ctx
 from q_parameter import q_at
@@ -106,5 +107,5 @@ W4 = abs(dC - dA) < abs(dB - dA)
 W5 = fl(out["qbeta_cond_after"]["mean_abs_pct"]) - fl(out["qbeta_cond_before"]["mean_abs_pct"]) <= mp.mpf("0.5")
 out["predictions"] = {"W1": bool(W1), "W2": bool(W2), "W3": bool(W3), "W4": bool(W4), "W5": bool(W5)}
 out["wire"] = {"F1": bool(W1 and W2), "F2": bool(W3 and W4)}
-json.dump(out, open(os.path.join(H, "score.json"), "w"), indent=1)
+_awj(os.path.join(H, "score.json"), out, indent=1)
 for k, v in out.items(): print(k, v)

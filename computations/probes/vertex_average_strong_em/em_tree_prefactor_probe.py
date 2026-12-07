@@ -2,7 +2,8 @@
 from qou_substrate.precision import set_compute_dps
 import mpmath as mp
 set_compute_dps()
-q=mp.mpf('1.109978582751380808')
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
+q=Q_MP
 n=lambda k:(q**k-q**-k)/(q-1/q)
 T=q*n(9)*n(10)
 Tavg=(q+1/q)/2*n(9)*n(10)

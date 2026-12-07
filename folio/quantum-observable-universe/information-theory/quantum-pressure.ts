@@ -16,6 +16,7 @@ export default definition({
   },
   uses: ["def:quantum-temperature", "thm:jones-markov-trace", "def:categorical-action", "def:quantum-volume"],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-07", body: "Before the well-formed restatement (note below): no Lean declaration defined $P_q = -\\partial F_q/\\partial V_q$ in general. The Lean reference was the proposed boundary term of [the bulk/boundary remark](#rem:quantum-pressure-remark), an ansatz with a free parameter. The derivative form for the free knot gas is `QOU.Information.IdealGasSiteCounting.pV_eq_NT`." },
     {
       kind: "note",
       date: "2026-12-07",

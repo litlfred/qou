@@ -2,13 +2,21 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Positivity
+import QOU.Observations.CrossingEnergyBarSplit
 
 
 /-!
 # QOU.Archimedean.torus_hopf_stability
 
-Torus knot composites linked by Hopf links on Bring's surface
-have negative crossing energy, establishing hadron stability.
+Crossing-count criterion for stability of a torus-knot composite linked by
+a Hopf link: for `q > 0`, `E_cross = n₊ q − n₋ q⁻¹ < 0` iff `n₊ q² < n₋`
+(`torus_hopf_stability`). For `q > 1` a stable composite has `n₋ > n₊`, and an
+all-positive composite is never stable. The earlier binding-volume form
+(`-V q⁻² + S < 0`, "Borromean volume ≈ 7.33 dominates the crossing sum")
+described a claim the statement no longer makes; it is kept as
+`torus_hopf_stability_volume_form`.
 
 LaTeX label: `prop:torus-hopf-stability`
 
@@ -27,38 +35,78 @@ abbrev R_q := LaurentPolynomial ℤ
 def q_param : R_q := LaurentPolynomial.T 1
 def q_inv_param : R_q := LaurentPolynomial.T (-1)
 
-/-- Torus knot composites on Bring's surface (χ = -6) linked by
-    the Hopf link satisfy E_cross(𝔥) < 0 and are therefore
-    stable hadrons.
-
-    The proof uses: (1) the genus-4 bound restricts meridional
-    winding to m ∈ {2,3}; (2) the Hopf link contributes negative
-    baseline crossing energy; (3) the Coulomb correction is
-    bounded by the skein asymmetry.
-
-    The crossing energy of a hadron composite is:
-      E_cross = −Vol(L_H) · q⁻² + Σ_i E_i
-    where Vol(L_H) = Vol(Borromean) is the binding topology
-    and E_i are the positive crossing contributions.
-    For nucleons: the binding (Borromean volume ≈ 7.33) dominates
-    the quark crossing sum (3 trefoils ≈ 3 × 0.31), giving
-    E_cross < 0. -/
+/-- **Superseded** (formerly `torus_hopf_stability`): the binding-volume
+    form `-V q⁻² + S < 0` from the hypothesis `S < V q⁻²`. This is not the
+    statement of `prop:torus-hopf-stability`, which is the crossing-count
+    criterion `torus_hopf_stability` below. Kept so that no declaration
+    disappears; nothing uses it. -/
 -- Ref: [leitner2026] Ch. 5, §torus-hopf-stability
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
--- Note: the inequality `< 0`, the positivity hypotheses, and the inverse
--- `q⁻¹` are archimedean constructs with no meaning over `R_q` (Laurent
--- polynomials carry neither an order nor an `Inv`). The crossing-energy
--- stability claim is therefore stated over `ℝ`, the archimedean
--- realisation reached via `ι : R_q → ℝ, q ↦ q₀`.
-theorem torus_hopf_stability
+theorem torus_hopf_stability_volume_form
     (q vol_binding crossing_sum : ℝ)
     (h_bound : crossing_sum < vol_binding * q⁻¹ ^ 2) :
     -vol_binding * q⁻¹ ^ 2 + crossing_sum < 0 := by
   nlinarith [h_bound]
 
 end
+
+/-! ### The crossing-count criterion (`prop:torus-hopf-stability`)
+
+Stated over any linearly ordered commutative ring `R`, with `q` a unit
+(§7c ring first: no field, nothing archimedean). The crossing energy is
+`def:crossing-energy`'s `E = n₊ q − n₋ q⁻¹`, i.e.
+`QOU.Observations.CrossingEnergyBarSplit.crossingEnergyR`. -/
+
+section CrossingCount
+
+open QOU.Observations.CrossingEnergyBarSplit
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+/-- `q · E_cross = n₊ q² − n₋` for a unit `q`. -/
+theorem crossingEnergyR_mul_q (np nm : R) (q : Rˣ) :
+    (q : R) * crossingEnergyR np nm q = np * (q : R) ^ 2 - nm := by
+  unfold crossingEnergyR
+  have h : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := by simp
+  linear_combination (-nm) * h
+
+/-- **Proposition `prop:torus-hopf-stability`.** For `q > 0`, a composite whose
+    braid word has `n₊` positive and `n₋` negative crossings has negative
+    crossing energy `n₊ q − n₋ q⁻¹ < 0` if and only if `n₊ q² < n₋`. -/
+-- Ref: [leitner2026] Ch. 5, §torus-hopf-stability (def:crossing-energy)
+theorem torus_hopf_stability (np nm : ℕ) (q : Rˣ) (hq : 0 < (q : R)) :
+    crossingEnergyR (np : R) (nm : R) q < 0 ↔ (np : R) * (q : R) ^ 2 < nm := by
+  have key := crossingEnergyR_mul_q (np : R) (nm : R) q
+  constructor
+  · intro h
+    have : (q : R) * crossingEnergyR (np : R) (nm : R) q < 0 := mul_neg_of_pos_of_neg hq h
+    linarith
+  · intro h
+    by_contra hge
+    push_neg at hge
+    have : 0 ≤ (q : R) * crossingEnergyR (np : R) (nm : R) q := mul_nonneg hq.le hge
+    linarith
+
+/-- For `q > 1`, a stable composite has more negative than positive crossings. -/
+theorem torus_hopf_stable_more_negative (np nm : ℕ) (q : Rˣ) (hq : 1 < (q : R))
+    (hstab : crossingEnergyR (np : R) (nm : R) q < 0) : np < nm := by
+  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
+  have h := (torus_hopf_stability np nm q hq0).1 hstab
+  have hq2 : (1 : R) ≤ (q : R) ^ 2 := by nlinarith
+  have hnp : (0 : R) ≤ np := Nat.cast_nonneg np
+  have : (np : R) < nm := by nlinarith
+  exact_mod_cast this
+
+/-- A composite whose crossings are all positive (`n₋ = 0`) is never stable,
+    for any `q > 0`. -/
+theorem torus_hopf_all_positive_unstable (np : ℕ) (q : Rˣ) (hq : 0 < (q : R)) :
+    ¬ crossingEnergyR (np : R) ((0 : ℕ) : R) q < 0 := by
+  intro h
+  have h' := (torus_hopf_stability np 0 q hq).1 h
+  have : (0 : R) ≤ (np : R) * (q : R) ^ 2 := by positivity
+  simp at h'
+  linarith
+
+end CrossingCount
 
 end QOU.Archimedean

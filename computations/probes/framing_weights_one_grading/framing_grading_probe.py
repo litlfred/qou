@@ -7,7 +7,9 @@ H = os.path.dirname(os.path.abspath(__file__)); COMP = os.path.abspath(os.path.j
 sys.path[:0] = [COMP, os.path.join(COMP, "substrate")]
 sys.path.insert(0, os.path.join(COMP, "..", "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
+from qou_substrate.constants import Q_MP  # noqa: E402  (proton pin, full precision)
 out = {}
 
 # 1. content identity: 2 c(lambda) = n(n-1)/2 + t(m) - n t(1), t(m)=m(m+2)/2, m=n-2k  (two-row shapes)
@@ -58,7 +60,7 @@ assert sp.simplify(zD / zD.subs(q, 1 / q) - q**4) == 0
 out["zD_decomposition"] = "z_D = q^{1/2}*theta_{1/2}/[2], theta_{1/2}=q^{3/2}; tr(sigma^-1)=z_D(1/q); z_D(q)/z_D(1/q)=q^4"
 
 # 5. Jackson / symmetric / classical ball moments, spin-orbit and edge-share candidates at q0
-q0 = mp.mpf("1.1099785827513808")  # proton-pin q0, 17 digits, display only
+q0 = Q_MP  # proton-pin q0, display only
 lam = mp.log(q0)
 lam = mp.log(q0)
 br = lambda n: (q0**n - q0**-n) / (q0 - 1 / q0)
@@ -85,5 +87,5 @@ for l2 in range(0, 9):
             ls = Fraction(J2 * (J2 + 2) - l2 * (l2 + 2) - s2 * (s2 + 2), 8)  # l.s with spins = m/2
             ratio_ok &= (e(J2) - e(l2) - e(s2) == 4 * ls)
 out["twist_ratio_exponent_is_4_l_dot_s"] = ratio_ok; assert ratio_ok
-json.dump(out, open(os.path.join(H, "framing-grading.witness.json"), "w"), indent=1, default=str)
+_awj(os.path.join(H, "framing-grading.witness.json"), q0_stamped(out, "proton"), indent=1, default=str)
 print(json.dumps(out, indent=1, default=str))

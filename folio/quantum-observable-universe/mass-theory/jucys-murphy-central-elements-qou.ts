@@ -30,12 +30,12 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:jucys-murphy-central-elements-qou",
   authorNotes: [
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration jm_esymm_central takes the centrality of e_ℓ(J_1, …, J_n) from a field of HeckeJMSpectrum; the commutation of the J_k and the centrality of their symmetric polynomials are not derived from the Hecke relations of H_n(q)." },
+    { kind: "caveat", date: "2026-12-07", body: "Commutation of the Jucys–Murphy elements and centrality of their elementary symmetric polynomials are derived from the Hecke relations of H_{n+1}(q) over any commutative ring with q·q⁻¹ = 1 (jm_elements_commute_hecke, jm_esymm_central_hecke; multiplicative J_{k+1} = σ_k J_k σ_k). The spectrum on each Wedderburn block (Murphy 1992) is still a field of HeckeJMSpectrum, not derived." },
   ],
   title:
     "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   lean: {
-    ref: "qou:QOU.BraidKnot.jm_esymm_central",
+    ref: "qou:QOU.BraidKnot.jm_esymm_central_hecke",
     validation: "not_checked",
   },
   uses: ["prop:frobenius-self-duality-forces-lp-dual-extraction", "rem:hecke-algebra-from-braiding"],

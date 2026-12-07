@@ -26,7 +26,7 @@ particle through its brane tower weights.*
 
 ## Vanishing of $\gamma$ (photon masslessness)
 
-The :refterm[descent]{#descent} involution $\hat\tau_n$ at the first brane level
+The :refterm[descent projection]{#descent-involution} $\hat\tau_n$ at the first brane level
 projects onto the $H_1(q)$ content of $H_3(R, q)$.  Since
 $H_1(q) = \mathrm{span}\{\gamma\}$ (the identity is the
 only degree-0 element), the descended component at level
@@ -53,7 +53,7 @@ The NF basis has word lengths (degrees):
 |   $2$  |      $L_+, L_-$      | $n = 2, 5, 8, \ldots$ |
 |   $3$  |         $e^-$        | $n = 3, 6, 9, \ldots$ |
 
-The :refterm[descent]{#descent} involution at level $n$ kills elements of degree
+The :refterm[descent projection]{#descent-involution} at level $n$ kills elements of degree
 $\leq (n-1) \bmod 3$, so the transient contribution at level
 $n$ lives in degree $(n \bmod 3)$ elements.  The tower cycles
 through degrees $1 \to 2 \to 3 \to 1 \to 2 \to 3 \to \cdots$,

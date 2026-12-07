@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/rem-rho-s3-holonomy-exposition",
     "papers/quantum-observable-universe/blocks/prop-vertex-is-exceptional-divisor"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-six-canonical-knot-operators"
+  ],
   "tags": [
     "knot-operator",
     "reeb-flow",
