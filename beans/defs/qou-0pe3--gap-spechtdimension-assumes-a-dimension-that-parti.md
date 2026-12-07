@@ -91,3 +91,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-07 — triage (thread "Build the Lean and Mathlib foundations", milestone qou-rtxm)
 Claimed: pin `SpechtDimension` to the proved hook-length dimension (`blockDim`, = #SYT by `blockDim_eq_numSYT`) and give it an instance. Branch claude/project-thread-n7g1c5.
+- PR https://github.com/litlfred/qou/pull/12879 (issue #12878), head 429a98f379d4. Merge needs the owner. Status stays in-progress until it lands.
