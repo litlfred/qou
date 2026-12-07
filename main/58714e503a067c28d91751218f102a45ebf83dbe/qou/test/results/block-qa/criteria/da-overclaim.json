@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-overclaim",
+ "family": "other",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
+ "counts": {
+  "pass": 144,
+  "warn": 12,
+  "unknown": 2203
+ },
+ "stale": 2203,
+ "by_reviewer": {
+  "agent:unknown": 2203,
+  "script:n/a": 415,
+  "agent:pass": 144,
+  "agent:warn": 12,
+  "agent:n/a": 11
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger",
+  "title": "Vacuity candidates carry a fresh agent verdict (review ledger)",
+  "mode": "warn",
+  "because": "",
+  "command": "bun run folio/pipeline/lean-vacuity-axiom-audit.ts --check-ledger --quiet",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 16.6,
+  "output_sha256": "e2a45bb18f37fb1c3612cef0fd2c2522ae202ed987eb9e7e1ef99989bfa404be",
+  "output_head": "  folio/quantum-observable-universe/mass-theory/conj-rho-prefactor-structural.lean:275 [proof-no-self-assuming-projection/field-projection] rho_eq_qdim_via_canonical_knot\n  folio/quantum-observable-universe/mass-theory/crystal-basis-resolves-mass-tower-open-problems.lean:122 [proof-no-self-assuming-projection/applied-tuple-projection] crystal_basis_reduction\n  folio/quantum-observable-universe/mass-theory/he4-channel-active-set.lean:156 [proof-no-self-assuming-projection/field-projection] he4_strong_duality_value\n  folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:208 [proof-no-self-assuming-projection/applied-field-projection] figure_eight_volume_from_vc\n  folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:218 [proof-no-self-assuming-projection/applied-field-projection] borromean_volume_from_vc\n  folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.lean:87 [proof-no-self-assuming-projection/field-projection] qbeta_direction_sanity_magnitude_match\n  folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate.lean:86 [proof-no-self-assuming-projection/tuple-projection] qbeta_q_eq_one_shadow_anchors\n  folio/quantum-observable-universe/mass-theory/q-beta-radius-of-convergence-gate.lean:103 [proof-no-self-assuming-projection/field-projection] qbeta_g_simple_pole_at_u_substrate\n  folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.lean:39 [proof-no-self-assuming-projection/field-projection] opening_eq_holonomy_of_conj\n  folio/quantum-observable-universe/nuclear-interactions/q-beta-spectral-bridge.lean:329 [proof-no-self-assuming-projection/field-projection] q_beta_spectral_conditional\n  folio/quantum-observable-universe/mass-theory/feynman-classical-limit.lean:54 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.FeynmanClassicalLimit.ConditionalAudit.ClassicalLimitStpart\n  folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.lean:181 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.TransferMatrixLevel.ConditionalAudit.CrystalGraphRealization\n  folio/quantum-observable-universe/mass-theory/wigner-coefficient-derivation.lean:76 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.WignerCoefficient.ConditionalAudit.QIntegerMassFormula\n  folio/quantum-observable-universe/nuclear-interactions/geom-universality.lean:21 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.PLCorrectnessHypotheses",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-superlative",
+ "family": "one-voice",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
+ "counts": {
+  "pass": 3120,
+  "warn": 1,
+  "fail": 297
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 64,
+  "agent:pass": 2737,
+  "agent:fail": 297,
+  "script:pass": 383,
+  "agent:warn": 1
+ }
+}

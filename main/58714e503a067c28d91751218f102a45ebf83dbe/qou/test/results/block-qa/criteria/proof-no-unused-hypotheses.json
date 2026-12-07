@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-no-unused-hypotheses",
+ "family": "proof-integrity",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
+ "counts": {
+  "pass": 19,
+  "warn": 1,
+  "unknown": 1040
+ },
+ "stale": 1040,
+ "by_reviewer": {
+  "agent:unknown": 1040,
+  "script:n/a": 20,
+  "agent:pass": 19,
+  "agent:warn": 1
+ }
+}

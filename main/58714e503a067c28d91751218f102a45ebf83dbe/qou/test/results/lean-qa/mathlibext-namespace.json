@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "mathlibext-namespace",
+  "title": "MathlibExt files carry no QOU namespace",
+  "mode": "strict",
+  "because": "owner ruling 2026-11-29, issue #10383",
+  "command": "python3 scripts/mathlibext-namespace-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 1.1,
+  "output_sha256": "ab6a5b4e980e49a3a52e4eb3f9561712af5d2eb6e80549531f31f589c69837be",
+  "output_head": "MathlibExt files with a QOU namespace: 0 (baseline 0), new 0, gone 0",
+  "counts": {
+    "pass": 1
+  }
+}

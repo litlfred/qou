@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-emoji-content",
+ "family": "one-voice",
+ "commit": "58714e503a067c28d91751218f102a45ebf83dbe",
+ "counts": {
+  "pass": 3486,
+  "fail": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:pass": 3486,
+  "script:fail": 1
+ }
+}

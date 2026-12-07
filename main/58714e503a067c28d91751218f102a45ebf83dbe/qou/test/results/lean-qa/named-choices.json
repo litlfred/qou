@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "named-choices",
+  "title": "Named-choice register only shrinks (N-table to zero)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: \"make that a milestone-- Ntable to strangle\"; milestone qou-nt00",
+  "command": "python3 scripts/named-choices-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 0.0,
+  "output_sha256": "dce26941f2f7ee1449047d564ea63bb280d3e793cbec535ed5722e483885672e",
+  "output_head": "named choices: 19 counted, 24 active IDs (baseline 24): N1 N2 N5 N8 N9 N12 N13 N15 N18 N20 N24 N26 N28 N30 N32 N33 N34 N35 N36 N37 N42 N43 N44 N45; conventions ['N37', 'N45']",
+  "counts": {
+    "pass": 1
+  }
+}

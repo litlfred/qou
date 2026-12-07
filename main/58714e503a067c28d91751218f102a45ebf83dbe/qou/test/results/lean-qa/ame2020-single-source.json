@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "ame2020-single-source",
+  "title": "AME2020 is the one source for nuclear masses and bindings (computed, never typed)",
+  "mode": "warn",
+  "because": "owner 2026-12-04: \"use on ame2020 soruce for all infra\"; bean qou-sdx12",
+  "command": "python3 scripts/ame2020-single-source.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 11.0,
+  "output_sha256": "043131a2b946d2cb53d75135292ef3ba264d92d9e4280e8fc9d108187606fb73",
+  "output_head": "[ame2020-single-source] green: 218 AME2020 names computed from the AME2020 file; 0 typed AME values left in 0 files (baseline 0)",
+  "counts": {
+    "pass": 1
+  }
+}
