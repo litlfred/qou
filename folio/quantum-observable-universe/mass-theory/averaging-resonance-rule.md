@@ -3,7 +3,7 @@ $$
   k_{\mathrm{res}}
   \;=\;
   \left\lfloor \frac{n_{\mathrm{total}}}{2} \right\rfloor
-  \;+\; \mathbb{1}_{\mathrm{wrap}},
+  \;+\; \mathbb{1}_{\mathrm{wrap}}(\beta),
 $$
 where the wrap indicator $\mathbb{1}_{\mathrm{wrap}}$ is $1$ when the half-fill cycle of the braid closes through an inter-nucleon interface and $0$ otherwise. The indicator is a property of the braid, not of $n_{\mathrm{total}}$: the proton and tritium both have $n_{\mathrm{total}} = 9$, and only the proton recipe closes through an interface.
 

@@ -19,7 +19,7 @@ export default proposition({
   uses: [
     "def:q-reeb-flow-on-color-coords",
     "rem:rho-s3-holonomy-exposition",
-    "prop:vertex-is-exceptional-divisor",
+    "conj:vertex-is-exceptional-divisor",
   ],
   proofs: ["prf:six-canonical-knot-operators"],
   computation: {

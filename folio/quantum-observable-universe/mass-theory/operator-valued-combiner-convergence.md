@@ -1,4 +1,4 @@
-**Conjecture.** Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} in $\mathbf{H}_{3A}(q)$, with inter-nucleon interfaces at the peel levels $n_k = 3(A - k + 1)$, and write $\chi^\lambda_A := \chi^\lambda(\beta_{\mathrm{atom}})$ for the level-$A$ character. There are weights $w(A)$, depending only on the Littlewood–Richardson data of the peel at level $A$ and on the Wenzl $A$-operator, such that
+**Conjecture.** Let $\beta_{\mathrm{atom}}$ be the canonical $A$-nucleon :refterm[atomic braid]{#atomic-braid} in $\mathbf{H}_{3A}(q)$, with inter-nucleon interfaces at the peel levels $n_k = 3(A - k + 1)$, and write $\mathrm{cv}(A) := \chi^\lambda_A := \chi^\lambda(\beta_{\mathrm{atom}})$ for the level-$A$ character. There are weights $w(A)$, depending only on the Littlewood–Richardson data of the peel at level $A$ and on the Wenzl $A$-operator, such that
 $$
   \mathrm{cv}(A + 1) = w(A)\cdot\mathrm{cv}(A), \qquad A \ge 2.
 $$

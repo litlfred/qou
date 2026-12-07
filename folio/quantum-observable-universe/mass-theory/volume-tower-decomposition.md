@@ -1,4 +1,4 @@
-**Remark (a tower decomposition of the volume).** The hope recorded here is that the hyperbolic volume of a knot $K$ splits into tower-level Chern–Simons integrals,
+**Remark (a tower decomposition of the volume).** The hope recorded here is that the hyperbolic volume of a hyperbolic knot $K$ splits into tower-level Chern–Simons integrals,
 $$
   \mathrm{Vol}(K) = \sum_{n=0}^{\infty} \Phi_n(K),
 $$
