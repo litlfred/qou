@@ -69,6 +69,10 @@ lemma conj_mul (x y : A) : Pm ρ * (x * y) * Pm ρ = (Pm ρ * x * Pm ρ) * (Pm �
 
 variable (c : K)
 
+/-- `r₀₁ = P − c`, over any commutative coefficient ring (moved from
+`QOU.Transcendental.MassTheory.KZHolonomy.LocalMonodromy`, where `K = ℂ`). -/
+lemma resid01_eq : resid ρ c 0 1 = Pm ρ - algebraMap K A c := rfl
+
 lemma resid_comm (a b : Fin (m + 2)) : resid ρ c a b = resid ρ c b a := by
   unfold resid; rw [Equiv.swap_comm]
 

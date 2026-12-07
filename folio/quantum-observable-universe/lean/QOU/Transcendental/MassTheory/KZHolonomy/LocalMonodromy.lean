@@ -4,6 +4,7 @@ import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Analysis.Normed.Ring.Units
+import QOU.Core.KZLocalMonodromyAlgebra
 
 /-!
 # Local monodromy: the `n`-strand KZ holonomy satisfies the Hecke quadratic
@@ -332,9 +333,6 @@ noncomputable abbrev θk : ℂ := 2 * κ * (Real.pi * I)
 /-- The candidate transport `F(t) = H(e^{iπt}) · e^{iπ t M₀}` along `γ₀`. -/
 noncomputable def Fsol (hNR : NonResonant (Mc ρ κ c 0)) (t : ℝ) : A :=
   cseries (Hc ρ κ c hNR) (eArc t) * Usol (Pm ρ) (θk κ) c t
-
-omit [CompleteSpace A] in
-lemma resid01_eq : resid ρ c 0 1 = Pm ρ - algebraMap ℂ A c := rfl
 
 lemma hasDerivWithinAt_Fsol (hNR : NonResonant (Mc ρ κ c 0)) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     HasDerivWithinAt (Fsol ρ κ c hNR)
