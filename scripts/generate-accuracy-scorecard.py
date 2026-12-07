@@ -262,6 +262,22 @@ def _short_status(cell: str) -> tuple[str, str]:
     return short, rest
 
 
+_NUM_UNIT = re.compile(r"^`([+\-−]?\d+(?:\.\d+)?)(?:\s+([A-Za-z]+))?`$")
+
+
+def _with_sigma_pred(pred: str, sig: str) -> tuple[str, str]:
+    """('`938.27 MeV`', '`2.94e-7 MeV`') -> ('`938.27 ± 2.94e-7 MeV`', '`3.13 × 10⁻⁸ %`'): the input-propagated
+    uncertainty beside the value, and its scale sigma_pred/predicted in percent (owner, 2026-12-07)."""
+    mp_, ms = _NUM_UNIT.match(pred.strip()), re.match(r"^`(\d+(?:\.\d+)?(?:e[+\-]?\d+)?)(?:\s+([A-Za-z]+))?`$", sig.strip())
+    if not mp_ or not ms or (mp_.group(2) or "") != (ms.group(2) or "") or Decimal(mp_.group(1).replace("−", "-")) == 0:
+        return pred, "not computed"
+    unit = f" {mp_.group(2)}" if mp_.group(2) else ""
+    rel = Decimal(ms.group(1)) / abs(Decimal(mp_.group(1).replace("−", "-"))) * 100
+    mant, exp = format(rel, ".2e").split("e")
+    scale = f"{format(rel, '.3g')} %" if rel >= Decimal("0.1") else f"{mant} × 10{str(int(exp)).translate(_SUP)} %"
+    return f"`{mp_.group(1)} ± {ms.group(1)}{unit}`", f"`{scale}`"
+
+
 def _readable(text: str) -> str:
     lines = text.split("\n")
     out: list[str] = []
@@ -288,13 +304,18 @@ def _readable(text: str) -> str:
         pull = next((k for k, h in enumerate(hdr) if h.startswith("Pull")), None)
         tgt = next((k for k, h in enumerate(hdr) if h.startswith("Measurement uncertainty") or h.startswith("Target error")), None)
         st = next((k for k, h in enumerate(hdr) if h.startswith("Status")), None)
+        spc = next((k for k, h in enumerate(hdr) if "sigma_{\\mathrm{pred}}" in h), None)
+        prc = next((k for k, h in enumerate(hdr) if h.startswith("Predicted")), None)
         notes: list[str] = []
         esc = lambda c: c.replace("|", "\\|")
         for n, cells in enumerate(block):
             if n == 0:
                 cells = [c.replace("(`ppb`)", "(`%`)").replace("(`ppm`)", "(`%`)") for c in cells]
-                cells = ["Pull (σ_exp)" if k == pull else
-                         ("Measurement uncertainty σ_exp/measured" if k == tgt else c) for k, c in enumerate(cells)]
+                cells = ["Pull ($\\sigma_{\\mathrm{exp}}$)" if k == pull else
+                         ("Measurement uncertainty $\\sigma_{\\mathrm{exp}}$/measured" if k == tgt else
+                          ("Prediction uncertainty $\\sigma_{\\mathrm{pred}}$/predicted" if k == spc else
+                           ("Predicted $\\pm\\,\\sigma_{\\mathrm{pred}}$" + c[len("Predicted"):] if k == prc and spc is not None else c)))
+                         for k, c in enumerate(cells)]
             elif n >= 2:
                 extra = []
                 if pull is not None and pull < len(cells):
@@ -304,7 +325,9 @@ def _readable(text: str) -> str:
                         if pc not in ("—", "", "n/a"):
                             extra.append(f"Spread or comparison: {pc}.")
                         cells[pull] = "—"
-                cells = [_to_percent(c) if k != 0 else c for k, c in enumerate(cells)]
+                if spc is not None and prc is not None and max(spc, prc) < len(cells):
+                    cells[prc], cells[spc] = _with_sigma_pred(cells[prc], cells[spc])
+                cells = [_to_percent(c) if k not in (0, spc) else c for k, c in enumerate(cells)]
                 for k, u in unit_cols.items():
                     if k < len(cells):
                         cells[k] = re.sub(r"(?<![\w.])([+\-−]?)(\d+(?:\.\d+)?)(?![\w.%])",
@@ -380,7 +403,7 @@ _KEY_ROWS = [  # (table, first-cell prefix, label)
     ("Table 3.1a", "Charged kaon", "Charged kaon mass (hadrons)"),
     ("Table 3.1a", "Neutron $m_n$", "Neutron mass"),
     ("Table 3.1a", "Nucleon split", "Neutron − proton mass difference"),
-    ("Table 3.4a", "Free neutron $n \\to p", "Neutron β-decay energy Q_β"),
+    ("Table 3.4a", "Free neutron $n \\to p", "Neutron β-decay energy $Q_\\beta$"),
     ("Table 3.3a", "Electric charge", "Electric charge of p and n"),
     ("Table 3.3a", "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop", "Fine-structure constant 1/α (Form C)"),
     ("Table 3.3a", "Watson–FCC Thomson–blob ${}^3\\mathrm{He}", "³He − ³H Coulomb energy"),
@@ -394,12 +417,23 @@ _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fal
 _D2 = "[§2d](#2d-mass-and-binding-rows-every-conditional-under-them)"
 
 
+def _status_word(cell: str) -> str:
+    """The linked status word alone: the key table points to §3 for the theorems and conjectures."""
+    m = re.match(r"\s*(\*\*\[\w+\]\([^)]*\)\*\*)", cell)
+    return m.group(1) if m else re.sub(r"\s*\[\d+\]$", "", cell)
+
+
+def _scored(rel: str) -> str:
+    """'`+1.77 × 10⁻² %` (scored); best: …' -> the scored value only; the alternatives stay in §3."""
+    return rel.split(" (scored)")[0]
+
+
 def _key_table(text: str) -> str:
     """The key table up front (owner, 2026-12-07): one line per headline observable, read off the
     rendered §3 tables so it can never quote a number they do not."""
     t = _tables_by_heading(text)
-    rows = ["| Observable | Predicted | Measured | Measurement uncertainty σ_exp/measured | Our relative error | Within the measurement error? | Status |",
-            "|---|---:|---:|---:|---:|---|---|"]
+    rows = ["| Observable | Predicted $\\pm\\,\\sigma_{\\mathrm{pred}}$ | Prediction uncertainty $\\sigma_{\\mathrm{pred}}$/predicted | Measured $\\pm\\,\\sigma_{\\mathrm{exp}}$ | Measurement uncertainty $\\sigma_{\\mathrm{exp}}$/measured | Our relative error | Within the measurement error? | Status |",
+            "|---|---:|---:|---:|---:|---:|---|---|"]
     for tab, pre, lab in _KEY_ROWS:
         if tab not in t:
             continue
@@ -409,8 +443,10 @@ def _key_table(text: str) -> str:
             continue
         g = lambda *s: (r[k] if (k := _col(hdr, *s)) is not None and k < len(r) else "—")
         rel, pull = g("Relative error"), g("Pull")
-        st = re.sub(r"\s*\[\d+\]$", "", g("Status"))
-        cells = [lab, g('Predicted'), g('Experimental'), g('Measurement uncertainty'), rel, _within(pull, rel), st]
+        st = _status_word(g("Status"))
+        sp = g("Prediction uncertainty")
+        cells = [lab, g('Predicted'), "not computed" if sp in ("—", "") else sp, g('Experimental'),
+                 g('Measurement uncertainty'), _scored(rel), _within(pull, rel), st]
         rows.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     for tab, pre, lab, errc, fb in _KEY_AGG:
         if tab not in t:
@@ -424,8 +460,8 @@ def _key_table(text: str) -> str:
         w = _col(hdr, "Within")
         within = (f"no: {r[w].split('/')[0].strip(' `')} of {r[1].strip('`')} within 1σ" if w is not None else "no σ comparison (spread far above AME uncertainty)")
         last = r[-1]
-        st = re.sub(r"\s*\[\d+\]$", "", last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
-        rows.append(f"| {lab} | — | AME2020 | — | {err} | {within} | {st} |")
+        st = _status_word(last) if last.startswith("**[") else f"**Conditional**, see {_D2}"
+        rows.append(f"| {lab} | — | not computed | AME2020 | — | {err} | {within} | {st} |")
     return "\n".join(rows)
 
 
