@@ -5,16 +5,16 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prop-ns-obstruction-computation",
+  "@id": "papers/quantum-observable-universe/blocks/conj-ns-obstruction-computation",
   "@type": [
-    "folio-assistant-sci:Proposition",
+    "folio-assistant-sci:Conjecture",
     "doco:Section"
   ],
-  "label": "prop:ns-obstruction-computation",
-  "kind": "proposition",
+  "label": "conj:ns-obstruction-computation",
+  "kind": "conjecture",
   "title": "Conditional decomposition of local Euler-index and jet-divergence terms at a collision locus",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-ns-obstruction-tower"
+    "papers/quantum-observable-universe/blocks/conj-ns-obstruction-tower"
   ],
   "tags": [
     "computation",

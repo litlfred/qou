@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-turbulence-spectrum",
+export default conjecture({
+  label: "conj:q-turbulence-spectrum",
+  renamedFrom: ["prop:q-turbulence-spectrum"],
   lean: { ref: "qou:QOU.FluidDynamics.q_turbulence_spectrum", validation: "not_checked" },
   title: "$q$-deformed energy cascade and modified Kolmogorov spectrum",
   uses: [
