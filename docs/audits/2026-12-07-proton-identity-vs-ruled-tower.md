@@ -55,6 +55,24 @@ Preregistered as T2. Same engine, weights, vacuum form S and K = 20, with `x_k =
 
 Partial sums at K = 15 and 20 differ by under 0.4 %, so truncation does not explain the miss. Without the −12 the misses are the same to three digits. T2 fails: the reversed orientation does not give the identity, nor the identity without its constant.
 
+## 3c. Level by level in ħ (T3, owner 2026-12-07 07:57Z, preregistered)
+
+Written out order by order as q → 1:
+
+- **Identity.** `I = 2 Vol(4₁) F_Bor(q) ħ_q⁻² − 12`: a double pole, leading coefficient `2 Vol F_Bor(1) = 12 Vol = 24.359`.
+- **Tower.** Colour level k carries `τ_k (f(x_k) − f(1))`, `τ_k → (k+1)/2^k`; slot level m carries `h ln(1 + x q^{-(2m+1)}) = O(h)`, so `f(x) → −Li₂(−x)`, finite for finite `x`. On `β_Bor` the fidelities `R̂_k → 1` (the word becomes a permutation), so every colour level vanishes.
+
+`t3_hbar_order.py`, `t3.out.txt` (β_Bor, centre chart, K = 20):
+
+| q | ħ²·I | M_S | M_R (f(R̂)) | ħ²·M_S | ħ²·M_R |
+|---|---|---|---|---|---|
+| 1.2 | 14.435 | −1.0946 | 13.435 | −0.0304 | 0.373 |
+| 1.1 | 18.490 | −0.4210 | 5.839 | −0.00348 | 0.0483 |
+| 1.05 | 21.105 | −0.07443 | 0.7498 | −1.7e−4 | 1.7e−3 |
+| 1.02 | 22.966 | −0.001066 | 0.005060 | −4.1e−7 | 1.9e−6 |
+
+`ħ²I → 12 Vol` while the tower itself → 0 in both orientations (between q = 1.05 and 1.02, `M_S` falls about 70-fold for a 2.4-fold drop in ħ, roughly `ħ^4.8`). So the two sides differ already at the leading order, by about seven powers of ħ: the identity is a classical-limit pole, the tower is a quantum correction that vanishes classically. No choice of unit, vacuum form or orientation changes an order in ħ. For the tower to produce `Vol/ħ²` its fugacities would have to grow like `exp(c/ħ)` (then `f(x) ≈ (ln x)²/2` gives an `ħ⁻²` term), the growth of a Kashaev-type invariant, which the colour-fidelity ratios on `β_Bor` do not have.
+
 ## 4. What would have to be true
 
 For the identity to come from the tower, the tower must read the trace in the direction that grows (orientation `R̂_k`, not `1/R̂_k`), or carry an unbounded leading term that is not a slot value, and its constant `−12` must then be the tower's vacuum or framing term. Neither is in the ruled tower, and reversing item 10 alone (T2) falls short by 82 to 98 %. Changing the unit by the missing factor would be a fit.
