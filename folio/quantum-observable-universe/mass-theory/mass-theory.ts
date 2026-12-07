@@ -718,7 +718,6 @@ export default chapter({
         "categorical-polyjets-and-q-perturbations-proof",
         "birthday-axioms-underdetermine",
         "birthday-axioms-underdetermine-proof",
-        "mass-volume-factorization",
         "reeb-bundle-complement-equals-volume",
         "torus-knot-zero-volume-via-reeb",
         "hyperbolic-knot-positive-volume-via-reeb",
