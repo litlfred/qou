@@ -149,17 +149,19 @@
     "Uncertainty",
     "Unit"
   ],
-  "narrative": {
-    "text": "Particle Data Group 2024 summary-table masses, widths and lifetimes (936 rows) selected from the PDG's own sqlite database by the SQL statement in the access record. Fields: `quantity` (the PDG description), `pdgid`, `parent_pdgid`, `data_type` (mass, width or lifetime), `pdg_value_type` (the PDG's own code, documented in its pdgdoc table: AC = our average, from weighted average of selected data; E = our estimate, from estimate chosen by person rather than statistical procedure; FC = our fit, from constrained or overdetermined multi-parameter fit of selected data; L = best limit, best limit among available data; OL = our limit, for special cases where limit is evaluated from measured ratios or other data; V = our evaluation, not from direct measurement, but evaluated from measurements of related quantities), `display` (the published text, e.g. `3054+-11`), `unit`, and the parsed `kind` (measured, approximate, range, lower-limit, upper-limit, unparsed), `value`, `uncertainty`, `scale_factor` (the PDG's S, stored there as a REAL and quoted as the shortest decimal that round-trips, because the database holds no text for it; the only value not taken from display text). `+-` gives a symmetric error; asymmetric errors are kept as separate plus and minus entries in the parsed record. A pdgid can have several summary rows, so the slug is not an identifier: use `pdgid`. Other values are read from the published text, never from the database's REAL columns, so no value passes through a float.",
-    "lang": "en",
-    "state": "draft",
-    "drafted_by": {
-      "kind": "agent",
-      "id": "claude-code",
-      "model": "claude-sonnet-5-5",
-      "date": "2026-12-06",
-      "skill": "remote-data-access"
-    },
-    "drafted_at": "2026-12-06"
-  }
+  "narrative": [
+    {
+      "text": "Particle Data Group 2024 summary-table masses, widths and lifetimes (936 rows) selected from the PDG's own sqlite database by the SQL statement in the access record. Fields: `quantity` (the PDG description), `pdgid`, `parent_pdgid`, `data_type` (mass, width or lifetime), `pdg_value_type` (the PDG's own code, documented in its pdgdoc table: AC = our average, from weighted average of selected data; E = our estimate, from estimate chosen by person rather than statistical procedure; FC = our fit, from constrained or overdetermined multi-parameter fit of selected data; L = best limit, best limit among available data; OL = our limit, for special cases where limit is evaluated from measured ratios or other data; V = our evaluation, not from direct measurement, but evaluated from measurements of related quantities), `display` (the published text, e.g. `3054+-11`), `unit`, and the parsed `kind` (measured, approximate, range, lower-limit, upper-limit, unparsed), `value`, `uncertainty`, `scale_factor` (the PDG's S, stored there as a REAL and quoted as the shortest decimal that round-trips, because the database holds no text for it; the only value not taken from display text). `+-` gives a symmetric error; asymmetric errors are kept as separate plus and minus entries in the parsed record. A pdgid can have several summary rows, so the slug is not an identifier: use `pdgid`. Other values are read from the published text, never from the database's REAL columns, so no value passes through a float.",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "agent",
+        "id": "claude-code",
+        "model": "claude-sonnet-5-5",
+        "date": "2026-12-06",
+        "skill": "remote-data-access"
+      },
+      "drafted_at": "2026-12-06"
+    }
+  ]
 }
