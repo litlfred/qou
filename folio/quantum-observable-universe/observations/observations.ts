@@ -137,6 +137,7 @@ export default chapter({
         "t1-interface-pairing",
         "coulomb-cell-fibre-steps",
         "site-packed-charge",
+        "one-nuclear-density",
         "watson-fcc-thomson-blob-coulomb",
         "fcc-discrete-poisson-coulomb",
         "alpha-em-two-loop-bloch-schwinger",
