@@ -379,4 +379,87 @@ end NonAbelian
 
 end Response
 
+/-! ### Order: the hypotheses of `boundaryPressure`, discharged -/
+
+section Order
+
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {H : Type*} [AddCommGroup H] [Module R H]
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- With non-negative conductances and a positive semidefinite pairing, the
+    boundary pairing `∮⟨d_q K, d_q K⟩` is non-negative. This is the hypothesis
+    `0 ≤ bN` of `QOU.Information.boundaryPressure_nonneg`, now a theorem for
+    the constructed pairing. -/
+theorem boundaryPairing_nonneg (κ : V → V → R) (hκ : ∀ x y, 0 ≤ κ x y)
+    (β : H →ₗ[R] H →ₗ[R] R) (hβ : ∀ v, 0 ≤ β v v) (qinv : R)
+    (vert : V → V → Prop) [DecidableRel vert] (U : Finset V) (K : V → H) :
+    0 ≤ boundaryPairing κ β qinv vert U K K :=
+  sum_nonneg fun x _ => sum_nonneg fun y _ => mul_nonneg (hκ x y) (hβ _)
+
+/-- If `q⁻² ≤ 1`, the `d_q` boundary pairing is at most the classical one:
+    the deformation only lowers horizontal conductances. -/
+theorem boundaryPairing_le_classical (κ : V → V → R) (hκ : ∀ x y, 0 ≤ κ x y)
+    (β : H →ₗ[R] H →ₗ[R] R) (hβ : ∀ v, 0 ≤ β v v) (qinv : R) (hq : qinv ^ 2 ≤ 1)
+    (vert : V → V → Prop) [DecidableRel vert] (U : Finset V) (K : V → H) :
+    boundaryPairing κ β qinv vert U K K ≤ boundaryPairing κ β 1 vert U K K := by
+  rw [boundaryPairing_eq_reweighted, boundaryPairing_classical]
+  refine sum_le_sum fun x _ => sum_le_sum fun y _ => ?_
+  unfold κq wq
+  have hw : (if vert x y then (1 : R) else qinv) ^ 2 ≤ 1 := by
+    split_ifs <;> simp [hq]
+  have h0 : 0 ≤ κ x y * β (cobound K x y) (cobound K x y) := mul_nonneg (hκ x y) (hβ _)
+  calc κ x y * (if vert x y then (1 : R) else qinv) ^ 2 * β (cobound K x y) (cobound K x y)
+      = (if vert x y then (1 : R) else qinv) ^ 2 *
+          (κ x y * β (cobound K x y) (cobound K x y)) := by ring
+    _ ≤ 1 * (κ x y * β (cobound K x y) (cobound K x y)) :=
+        mul_le_mul_of_nonneg_right hw h0
+    _ = κ x y * β (cobound K x y) (cobound K x y) := one_mul _
+
+end Order
+
+/-! ### Completing the square: the boundary part of a quadratic action -/
+
+section Square
+
+open Matrix
+
+variable {R : Type*} [CommRing R] {S I : Type*} [Fintype S] [Fintype I]
+
+omit [Fintype S] in
+theorem dot_mulVec_symm (A : Matrix I I R) (hA : Aᵀ = A) (x y : I → R) :
+    x ⬝ᵥ (A *ᵥ y) = y ⬝ᵥ (A *ᵥ x) := by
+  rw [dotProduct_mulVec, ← hA, vecMul_transpose, dotProduct_comm, hA]
+
+theorem dot_mulVec_transpose (B : Matrix I S R) (f : S → R) (v : I → R) :
+    f ⬝ᵥ (Bᵀ *ᵥ v) = v ⬝ᵥ (B *ᵥ f) := by
+  rw [dotProduct_mulVec, vecMul_transpose, dotProduct_comm]
+
+/-- **Completing the square.** Let `L = [[L_SS, L_ISᵀ], [L_IS, L_II]]` with
+    `L_II` symmetric and `M` a right inverse of `L_II`. For boundary values
+    `f` and interior values `φ`, the quadratic action splits as the interior
+    action of `φ` minus the harmonic extension `h = −M L_IS f`, plus the
+    Dirichlet-to-Neumann form of `f`:
+    `Q(f, φ) = (φ − h)·L_II(φ − h) + f·Λ f`, with `Λ = L_SS − L_ISᵀ M L_IS`.
+    So the dependence of a Gaussian action on the boundary values, after the
+    interior is integrated out, is exactly the Kron-reduced form. -/
+theorem action_eq_interior_add_dtn [DecidableEq I] (L_SS : Matrix S S R) (L_IS : Matrix I S R)
+    (L_II M : Matrix I I R) (hII : L_IIᵀ = L_II) (hM : L_II * M = 1)
+    (f : S → R) (φ : I → R) :
+    f ⬝ᵥ (L_SS *ᵥ f) + 2 * (f ⬝ᵥ (L_ISᵀ *ᵥ φ)) + φ ⬝ᵥ (L_II *ᵥ φ) =
+      (φ + M *ᵥ (L_IS *ᵥ f)) ⬝ᵥ (L_II *ᵥ (φ + M *ᵥ (L_IS *ᵥ f))) +
+        f ⬝ᵥ ((L_SS - L_ISᵀ * M * L_IS) *ᵥ f) := by
+  set g := L_IS *ᵥ f
+  have hLM : L_II *ᵥ (M *ᵥ g) = g := by rw [mulVec_mulVec, hM, one_mulVec]
+  have h1 : (M *ᵥ g) ⬝ᵥ (L_II *ᵥ φ) = φ ⬝ᵥ g := by
+    rw [dot_mulVec_symm L_II hII, hLM]
+  have h2 : f ⬝ᵥ ((L_ISᵀ * M * L_IS) *ᵥ f) = (M *ᵥ g) ⬝ᵥ g := by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dot_mulVec_transpose]
+  have h3 : f ⬝ᵥ (L_ISᵀ *ᵥ φ) = φ ⬝ᵥ g := dot_mulVec_transpose L_IS f φ
+  rw [sub_mulVec, dotProduct_sub, h2, h3, mulVec_add, hLM, add_dotProduct, dotProduct_add,
+    dotProduct_add, h1]
+  ring
+
+end Square
+
 end QOU.Information.BoundaryPairing

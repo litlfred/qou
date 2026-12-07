@@ -28,7 +28,9 @@ export default proposition({
         "(b) `crossing_eq_flux_add_flux`; (c) `green_doubled`; " +
         "(d) `terminal_response`, `screened_terminal_response`, `terminal_pairing`, " +
         "`energy_eq_terminal_flux`; (e) `energy_eq_madelung`; (f) `covCobound_one`, " +
-        "`wilson_eq_curvature_product`, `trace_wilson`. Axioms: propext, Classical.choice, Quot.sound.",
+        "`wilson_eq_curvature_product`, `trace_wilson`; order: `boundaryPairing_nonneg`, `boundaryPairing_le_classical`; " +
+        "Gaussian boundary action: `action_eq_interior_add_dtn`. " +
+        "Axioms: propext, Classical.choice, Quot.sound.",
     },
   ],
 });

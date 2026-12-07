@@ -36,9 +36,17 @@ $$
 $$
 so for every additive $\tau \colon A \to R$, the class-function boundary term $\tau(2 - h - h^{-1})$ equals $\tau\bigl((h-1)(h^{-1}-1)\bigr)$, the pairing of the curvature $h - 1$ with the curvature of the reversed loop.
 
+*(g)* Let $R$ be any commutative ring, let $L = \begin{pmatrix} L_{SS} & L_{IS}^{\top} \\ L_{IS} & L_{II} \end{pmatrix}$ with $L_{II}$ symmetric and $L_{II} M = 1$, and let $h = -M L_{IS} f$ be the harmonic extension of boundary values $f$. For every interior $\varphi$,
+$$
+  f^{\top} L_{SS} f + 2 f^{\top} L_{IS}^{\top}\varphi + \varphi^{\top} L_{II}\varphi \;=\; (\varphi - h)^{\top} L_{II} (\varphi - h) + f^{\top}\Lambda f .
+$$
+So in a quadratic action, the whole dependence on the boundary values, after the interior is integrated out, is the Dirichlet-to-Neumann form of (d).
+
+*(h)* Over a linearly ordered ring, with $\kappa \geq 0$ and $\langle v, v\rangle_A \geq 0$, the boundary pairing $\oint_{\partial U}\langle d_qK, d_qK\rangle_A$ is $\geq 0$, and it is at most the classical one when $q^{-2} \leq 1$.
+
 All of (b)–(e) hold with $\kappa$ replaced by $\kappa^q$; by (a) that is the $d_q$ version.
 
-**Proof.** (a): on a vertical edge $q^{-1} + (1 - q^{-1}) = 1$; on a horizontal one $\pi_V$ kills the second term. (b): $\langle K_y - K_x, K_y - K_x\rangle_A = \langle K_x, K_x - K_y\rangle_A + \langle K_y, K_y - K_x\rangle_A$ by linearity in the first slot; exchange the sums and use $\kappa_{xy} = \kappa_{yx}$. (c): split $\sum_y$ into $y \in U$ and $y \notin U$; the second part is $\Phi_U$, and twice the first is $E_U$ by the identity in (b). (d): $M$ gives $K_I = M J_I - M L_{IS} K_S$; substitute in $(LK)_S = L_{SS}K_S + L_{SI}K_I$. For the energy, apply (c) to $U = V$, where $\Phi_V = 0$, and drop the interior vertices, where $LK = 0$. (e): put $m^2 = 0$ and $\langle a, b \rangle = ab$ in (d), and substitute $K_s (LK)_s = K_s^2 Q_s$. (f): expand $(h-1)(h^{-1}-1) = 1 - h - h^{-1} + 1$, then apply $\tau$. $\square$
+**Proof.** (a): on a vertical edge $q^{-1} + (1 - q^{-1}) = 1$; on a horizontal one $\pi_V$ kills the second term. (b): $\langle K_y - K_x, K_y - K_x\rangle_A = \langle K_x, K_x - K_y\rangle_A + \langle K_y, K_y - K_x\rangle_A$ by linearity in the first slot; exchange the sums and use $\kappa_{xy} = \kappa_{yx}$. (c): split $\sum_y$ into $y \in U$ and $y \notin U$; the second part is $\Phi_U$, and twice the first is $E_U$ by the identity in (b). (d): $M$ gives $K_I = M J_I - M L_{IS} K_S$; substitute in $(LK)_S = L_{SS}K_S + L_{SI}K_I$. For the energy, apply (c) to $U = V$, where $\Phi_V = 0$, and drop the interior vertices, where $LK = 0$. (e): put $m^2 = 0$ and $\langle a, b \rangle = ab$ in (d), and substitute $K_s (LK)_s = K_s^2 Q_s$. (f): expand $(h-1)(h^{-1}-1) = 1 - h - h^{-1} + 1$, then apply $\tau$. (g): with $g = L_{IS} f$, $L_{II} M g = g$; expand both sides and use the symmetry of $L_{II}$ and $f^{\top} L_{IS}^{\top} v = v^{\top} g$. (h): each term is $\kappa_{xy}\, w_q^2 \langle dK, dK\rangle_A$ by (a), and $w_q^2 \leq 1$. $\square$
 
 No division occurs: the factor $\tfrac12$ of a Dirichlet energy is never formed, which is why (c) and (d) are stated for the doubled energy, so they hold over $\mathbb{Z}[q, q^{-1}]$ and specialise along any ring map. The trace $\mathrm{tr}_M$ in the [boundary pressure](#def:quantum-pressure) is linear, so it passes through (d).
 
