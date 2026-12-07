@@ -26,6 +26,7 @@ export default proposition({
     },
   ],
   label: "prop:coxeter-geometric-representation",
+  proofs: ["prf:coxeter-geometric-representation"],
   lean: {
     ref: "qou:QOU.Machinery.CoxeterParabolic.simple_injective",
     validation: "not_checked",
