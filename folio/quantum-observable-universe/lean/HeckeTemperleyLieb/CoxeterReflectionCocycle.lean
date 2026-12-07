@@ -63,7 +63,7 @@ section ParityCount
 variable {α : Type*} [DecidableEq α]
 
 /-- The ℤ/2 parity of the number of occurrences of `t` in `l`. -/
-noncomputable def parityCount (l : List α) (t : α) : ZMod 2 :=
+def parityCount (l : List α) (t : α) : ZMod 2 :=
   (l.map (fun x => if x = t then (1 : ZMod 2) else 0)).sum
 
 @[simp] lemma parityCount_nil (t : α) : parityCount ([] : List α) t = 0 := rfl
