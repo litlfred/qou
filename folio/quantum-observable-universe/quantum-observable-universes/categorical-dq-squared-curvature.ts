@@ -6,7 +6,7 @@ export default conjecture({
   uses: [
     "prop:categorical-dq-squared",
     "def:categorical-q-ext-deriv",
-    "def:weight-decomposition",
+    "def:categorical-reeb",
   ],
   tags: ["exterior-derivative", "deformation", "curvature"],
 });
