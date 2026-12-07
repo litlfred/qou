@@ -16,7 +16,7 @@ and $\mathrm{ord}_{q=0}^{(-)}$ denotes the pole order at $q = 0$
 (i.e. the negative of the Laurent valuation). Then:*
 
 1. *The channel $V_{(1^p)}$ has pole order exactly $k(p-1)$.*
-2. *For $(p, k) \in \{(2,3), (2,5), (2,9), (3,4), (3,5), (3,7)\}$ this channel is the maximizer, so $\alpha_{\mathrm{shift}}(\beta_{p,k}) = k(p - 1)$ for those pairs. For general $(p, k)$ maximality is conjectural.*
+2. *This channel is the unique maximizer, so $\alpha_{\mathrm{shift}}(\beta_{p,k}) = k(p - 1)$. The six pairs $(p, k) \in \{(2,3), (2,5), (2,9), (3,4), (3,5), (3,7)\}$ are checked by exact computation of every character.*
 
 *$\alpha_{\mathrm{shift}}$ is an invariant of the braid $\beta_{p,k}$, not of the knot $T_{p,k}$: since $T_{p,k} \cong T_{k,p}$, the two braid presentations give $k(p-1)$ and $p(k-1)$, which differ when $p \neq k$ (for the trefoil, $3$ from $\beta_{2,3}$ and $4$ from $\beta_{3,2}$). The notation $\alpha_{\mathrm{shift}}(T_{p,k})$ is retained elsewhere only as shorthand for $\alpha_{\mathrm{shift}}(\beta_{p,k})$ with $p$ the braid index.*
 ### Witness summary

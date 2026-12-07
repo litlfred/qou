@@ -11,7 +11,7 @@ export default conjecture({
   uses: [
     "prop:hoefsmit-V21-cos-symmetrization",
     "prop:habiro-residue-sum-equivalence",
-    "prop:q-beta-categorical-precision-ladder",
+    "rem:q-beta-categorical-precision-ladder",
     "prop:q-beta-cos-resummation",
     "prop:q-beta-c-k-recursion-from-habiro-q-difference",
     "prop:hecke-1d-irrep-closed-form-character",

@@ -48,7 +48,7 @@
   `ℕ`-cast of the pole order).  The previous `[Field R]` was gratuitous, as
   was the `Mathlib.Data.Real.Basic` import.
 
-  Ref: [leitner2026] prop:binding-alpha-shift-extension
+  Ref: [leitner2026] rem:binding-alpha-shift-extension
        [leitner2026] prop:alpha-shift-torus-knot
        [audit] docs/audits/2026-05-28-binding-endomorphism-analogy.md
        [audit] docs/audits/2026-05-30-alpha-shift-universal-derivation-chain.md
