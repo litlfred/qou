@@ -17,7 +17,7 @@ producer defect (does not reproduce at its own commit) from an upstream change (
 | `probes/odd_odd_nz_wire/score` | byte-identical on the pre-wiring tree 2a7eb6415f | F1 / W2 flip | baseline is the mass table #12717 itself rewired, see §4 | guard added; `score.json` kept |
 | `deltalambda/carrier-saturation-mechanism` (`qou-37kk`) | — | reproduces; 10/10 assertions pass | settled by the 80-dps proton-pin upgrade 4d79fe902e, which re-anchored the probe and its assertions | bean completed |
 | `dilog-archimedean-partB` (named in `qou-37kk`) | — | reproduces; 7/7 pass | only the printed digit count differs with the mpmath version | nothing |
-| `probes/pairing_strand_scale/bcs` | — | no live producer | `bcs_probe.py` retired to fsh-guts (owner card 2026-12-07 01:30Z: no numeric root solver) | witness names `fsh-guts/retired-probes/pairing_strand_scale/bcs_probe.py` |
+| `probes/pairing_strand_scale/bcs` | — | no live producer | `bcs_probe.py` retired to fsh-guts (owner card 2026-12-07 01:30Z: no numeric root solver) | witness retired beside its producer to `fsh-guts/retired-probes/pairing_strand_scale/` with `scripts/retire-to-fsh-guts.sh` (the q0-anchor refill ratchet exempts only fsh-guts and `_deprecated` paths) |
 
 ## 1. capped-share: `strong_contact_budget_mev` and `evaluate()` now label proton-rich nuclei differently
 
