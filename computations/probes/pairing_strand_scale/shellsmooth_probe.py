@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(HERE, "..", 
 sys.path[:0] = [os.path.join(R, "tools", "qou-substrate", "python")]
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 set_compute_dps()
 ame = json.load(open(os.path.join(HERE, "..", "..", "data", "ame2020.json")), parse_float=str)["entries"]
 B = {(int(e["Z"]), int(e["N"])): Q(str(e["binding_energy_total_keV"])) / 1000 for e in ame
@@ -48,7 +49,11 @@ for (Z, N), b in B.items():
     if N % 2 and (Z, N - 1) in B and (Z, N + 1) in B: pts.append(("N", Z + N, (B[(Z, N - 1)] - 2 * b + B[(Z, N + 1)]) / 2))
     if Z % 2 and (Z - 1, N) in B and (Z + 1, N) in B: pts.append(("Z", Z + N, (B[(Z - 1, N)] - 2 * b + B[(Z + 1, N)]) / 2))
 bins = [(17, 30), (31, 56), (57, 100), (101, 150), (151, 220), (221, 400)]
-rnd = lambda x, k: float(round(mp.mpf(x.numerator) / x.denominator if isinstance(x, Q) else x, k))
+def _dec(x, k):  # exact k-decimal string for the witness (replaces float round; raw-float64 ratchet)
+    x = mp.mpf(x.numerator) / x.denominator if hasattr(x, "denominator") else mp.mpf(x)
+    n = int(mp.nint(x * 10**k)); s = "-" if n < 0 else ""; n = abs(n)
+    return f"{s}{n // 10**k}.{n % 10**k:0{k}d}" if k else f"{s}{n}"
+rnd = _dec
 out = {}
 for name, f in (("V0_step", omega_step), ("V1_real_k", omega_real), ("V2_piecewise", omega_pl)):
     r = {}; allc = []
@@ -63,4 +68,4 @@ for name, f in (("V0_step", omega_step), ("V1_real_k", omega_real), ("V2_piecewi
     allm = [mpv(x) for x in allc]; mean = mp.fsum(allm) / len(allm)
     out[name] = {"bins": r, "M1_spread_pct": rnd(100 * (max(allm) - min(allm)) / mean, 1),
                  "M2_mean_level": rnd(mean, 2), "M3_residual_slope_ln_c_vs_ln_A": rnd(slope, 3)}
-print(json.dumps(out, indent=1)); json.dump(out, open(os.path.join(HERE, "shellsmooth.witness.json"), "w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpfj)); _awj(os.path.join(HERE, "shellsmooth.witness.json"), q0_stamped(out, "independent", 'exact rational arithmetic on AME2020 binding energies; no q pin is read'), indent=1)

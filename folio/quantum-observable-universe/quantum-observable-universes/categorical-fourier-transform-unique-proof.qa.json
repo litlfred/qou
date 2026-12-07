@@ -949,6 +949,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "a79569d4b2ae",
+          "ts": "7bba0ce6d0fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:09:38.000Z",
+        "reviewed_sha": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+        "notes": "Uniqueness is transferred from L through F[f](xi) = L[f](-i xi); that F is monoidal is stated as conditional on conj:categorical-laplace-monoidal."
       }
     ],
     "da-hidden-dof": [
@@ -1022,6 +1037,21 @@
         "severity": "minor",
         "evidence": "The Lean is extensionality on `project`; the intertwining hypothesis is unused. The proof depends on Laplace-unique and asserts Peter–Weyl.",
         "notes": "Hand review 2026-11-15 (statement vs narrative proof); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "a79569d4b2ae",
+          "ts": "7bba0ce6d0fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-D-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T16:09:38.000Z",
+        "reviewed_sha": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+        "notes": "Each step is explicit: same L gives same F by Wick rotation, L is unique by prop:categorical-laplace-unique, monoidality of F is inherited from the conjecture for L."
       }
     ],
     "da-lean-narrative-divergence": [

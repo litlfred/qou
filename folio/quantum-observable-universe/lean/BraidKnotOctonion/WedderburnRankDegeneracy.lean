@@ -124,6 +124,8 @@ prescription has been tried. Two things would additionally have to hold:
    its docstring and encoded nowhere. Without it there is no dimension count to
    contradict, which is why the exclusion below has to be argued from
    `Module.finrank ℚ ℚ` rather than from anything the class says.
+   (Closed 2026-12-07, bean `qou-0pe3`: `SpechtDimension` now carries
+   `dim_eq : dim = blockDim lam` and has an instance.)
 
 Both are Mathas (1999) Theorem 3.43 — the seminormal form and its indexing by
 `Partition n` — and neither is in Mathlib.

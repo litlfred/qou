@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fivetwo-level-seven-ladder",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fivetwo-level-seven-ladder",
+  "kind": "proof",
+  "title": "Proof of the level-seven ladder",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder"
+  ],
+  "tags": [
+    "five-two",
+    "level-seven",
+    "five-term-relation",
+    "linear-algebra"
+  ],
+  "text": "fivetwo-level-seven-ladder-proof.md",
+  "provenance": "authored"
+}

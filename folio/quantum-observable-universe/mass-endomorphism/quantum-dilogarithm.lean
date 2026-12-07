@@ -16,7 +16,7 @@ dilogarithm Φ_q(z_i), where z_i is the spectral coordinate.
 
 where [n]_q = (qⁿ - 1)/(q - 1) is the q-integer.
 
-LaTeX label: `cor:quantum-dilogarithm`
+LaTeX label: `conj:quantum-dilogarithm`
 
 ## References
 

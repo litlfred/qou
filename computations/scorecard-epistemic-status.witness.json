@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T13:22:02.232621+00:00",
-  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
+  "computedAt": "2026-12-07T16:52:09.234533+00:00",
+  "commitSha": "beea6df89de4f81e65fc6a95184fc96b3e4b1677",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "bd8871f51b9f",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "4044e1e5c950",
+  "scriptCommitSha": "cc4a3050b9ec22ff9118b16a9b8f5d4d7d0e49aa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,7 +30,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -1112,6 +1112,45 @@
           "A5"
         ]
       },
+      "binding_one_density_octahedral_tf_ladder": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean",
+        "basis_excerpt": "class FermiSpacing",
+        "gloss": "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, spacing assumed",
+        "conjectures": [
+          {
+            "label": "conj:one-nuclear-density",
+            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
+            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
+          },
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          },
+          {
+            "label": "conj:pauli-ladder-fermi-spacing",
+            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
+            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
+          }
+        ],
+        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
+        "rests_on": [
+          "A1",
+          "A2",
+          "A4",
+          "A13",
+          "A6",
+          "A7",
+          "A5",
+          "A11"
+        ]
+      },
       "mirror_coulomb_watson_fcc": {
         "status": "Conditional",
         "derivation_status": "conditional",
@@ -1709,7 +1748,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 45,
+      "Conditional": 46,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": [],
@@ -1901,6 +1940,7 @@
         "binding_one_density",
         "binding_one_density_octahedral",
         "binding_one_density_octahedral_tf",
+        "binding_one_density_octahedral_tf_ladder",
         "coulomb_3h_3he_watson_fcc",
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",

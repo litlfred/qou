@@ -2,7 +2,7 @@ This remark records how the truncated [graded expansion](#rem:rho-k-graded-expan
 
 ### Significance
 
-The graded expansion replaces the empirical leading-order ansatz of [atomic mass via GB-NF](#prop:atomic-mass-gb-nf) with a categorical derivation:
+The graded expansion replaces the empirical leading-order ansatz of [atomic mass via GB-NF](#def:atomic-mass-gb-nf) with a categorical derivation:
 
 - The leading-order piece acts as a theorem derived from Markov multiplicativity and free-constituent additivity.
 - The single-generator piece is a binding correction whose form is chosen to match the data ($0.18\%$ mean error); it is not derived.

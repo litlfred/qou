@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Full D(n alpha) under capped edges (PREREGISTRATION-total-D.md). Scope (a); nothing wired. Reuses he4_probe.total."""
 import json, sys, importlib.util
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent; COMP = HERE.parents[1]
@@ -22,5 +23,5 @@ for name, kw in rules.items():
         Dm = B[a] - (a // 4) * B[4]; Da = ame_d[nuc[a]] - (a // 4) * ame_d[nuc[4]]
         row[a] = dict(B=mp.nstr(B[a], 7), errpct=mp.nstr(err[a] / ame_d[nuc[a]] * 100, 5), D_model=mp.nstr(Dm, 7), D_AME=mp.nstr(Da, 7), excess=mp.nstr(Dm - Da, 6))
     row[4] = dict(B=mp.nstr(B[4], 7), errpct=mp.nstr(err[4] / ame_d[nuc[4]] * 100, 5))
-    res[name] = row; print(name, json.dumps(row))
-(HERE / "total-D.witness.json").write_text(json.dumps(res, indent=1))
+    res[name] = row; print(name, json.dumps(row, default=_mpfj))
+_awj(HERE / "total-D.witness.json", q0_stamped(res, "proton"), indent=1)

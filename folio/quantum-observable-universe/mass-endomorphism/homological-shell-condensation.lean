@@ -36,7 +36,7 @@ abbrev Saturated (n : ℕ) : Prop := MagicNumbers.Saturated n
     Concretely the QOU substrate instantiates `EInfty p q` as
     `H^q(gr_F^p A_n)` where `A_n` is the descent-graded brane-tower
     algebra and `F` is the BB-filtration induced by the descent
-    involution `τ̂`. -/
+    projection `τ̂`. -/
 class BBSpectralSequence (n : ℕ) where
   /-- The `E_∞` page entries, abstracted as a function of the
       bigrading. -/

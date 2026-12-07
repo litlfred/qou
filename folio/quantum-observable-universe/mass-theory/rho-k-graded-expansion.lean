@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # Graded expansion of the categorical density ρ_K
 
-The categorical-mass identity from `prop:atomic-mass-gb-nf` reads
+The categorical-mass identity from `def:atomic-mass-gb-nf` reads
 
   M(K) = m_e · ρ_K · |tr_M(NF_GS(β_K))|.
 

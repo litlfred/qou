@@ -169,6 +169,12 @@ def m_e_cat_unit : ℝ := 1
     **Residual (GAP).**  `T` is not tied to the trefoil braid word: the
     abstract `HeckeElement 2` has no generators, so nothing forces `T` to be the
     image of `σ₀³`.  Closing that needs the braid → Hecke map on this carrier.
+    The braid side exists on a carrier with generators:
+    `QOU.Interactions.TrefoilWordMarkovTrace.tr_wordImage_trefoil` computes the
+    Markov trace of the corpus's trefoil word, `tr(σ₀³) = (h² + 1)·z + h` under
+    `g₀² = h·g₀ + 1`, over any commutative ring.  Moving `T` onto that carrier means
+    restating this class two-term (like `HopfElectronTwoTermMassConj`), which is the
+    author's call.
 
     **Residual (GAP), which trace (added 2026-11-21).**  `ρ · |tr_M T|` is a
     single trace of a Hecke element, through the opaque `markovTraceWeight`.

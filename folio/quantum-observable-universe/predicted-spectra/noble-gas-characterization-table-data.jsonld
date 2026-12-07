@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Closed-shell partitions $2n^2$ and atomic numbers of the noble gases",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-noble-gas-characterization"
+    "papers/quantum-observable-universe/blocks/rem-noble-gas-characterization"
   ],
   "tags": [
     "extracted-table"

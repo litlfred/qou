@@ -9,6 +9,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(here, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj  # noqa: E402,F401
 from qou_substrate.witness import _mpf_strict_json_default, q0_stamped  # noqa: E402
 set_compute_dps(80)
 from coulomb_energy import cell_coefficient  # noqa: E402  (c = q0^2, production)
@@ -42,7 +43,6 @@ held = {"Q1": order[0] != "K1_fcc",
         "Q3": not any(pcts[k] >= mp.mpf("0.99") and all(pcts[j] < mp.mpf("0.5") for j in cands if j != k) for k in cands),
         "Q4": res["odd_A"]["order"] == order}
 print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); print(held)
-json.dump(q0_stamped({"results": res, "predictions_held": held, "c_coulomb_cell": mp.nstr(c, 20),
+_awj(os.path.join(here, "ladder-scale-density.witness.json"), q0_stamped({"results": res, "predictions_held": held, "c_coulomb_cell": mp.nstr(c, 20),
                       "inputs_note": "per_row.json float64 comparison rows; candidate scales at 80 dps",
-                      "scope": "(a) diagnostic; nothing wired"}, "proton"),
-          open(os.path.join(here, "ladder-scale-density.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+                      "scope": "(a) diagnostic; nothing wired"}, "proton"), indent=1, default=_mpf_strict_json_default)

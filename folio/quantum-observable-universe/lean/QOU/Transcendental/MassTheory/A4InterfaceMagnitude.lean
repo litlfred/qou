@@ -1,3 +1,5 @@
+import QOU.Transcendental.MassTheory.A4InterfaceMagnitude.DocumentedTargetsAllReachable
+
 /-
 # The A=4 (⁴He) ≥4-body magnitude via the interface operator is a ONE-SCALAR gate:
 # the derived `−ln det(I + G)` form (exchange spectrum `{±√5, ±1}`, #3924) is
@@ -69,146 +71,16 @@ Base ring (§7c): `ℝ` throughout — the whole content is archimedean (orderin
 -- Ref: [leitner2026] computations/probes/b4-slater-antisymmetrizer-exchange-sign.witness.json
    (the derived spectrum `{±√5,±1}`, `det=(1−5m²)(1−m²)`, ceiling `1/√5`, `b₄` target; 0-fit).
 -- Ref: [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors", Invent. Math. 92 (1988) 349-383.
+
+The earlier steps of this file are a chain of modules under `A4InterfaceMagnitude/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T3 a4_magnitude_one_scalar_gate
 -/
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import QOU.Core.A4InterfaceMagnitudeAlgebra
 
 namespace QOU.MassTheory.A4InterfaceMagnitude
 
 open Real
-
-/-! ### The derived magnitude form `det(I + G) = (1 − 5m²)(1 − m²)` -/
-
-/-- `det(I + G)` is exactly the product over the four spectral eigenvalues `{±m√5, ±m}`.
-This is the derivation of `detG` from the exchange spectrum (not an assertion of a value):
-`∏ (1 + λᵢ)` with `λ ∈ {m√5, −m√5, m, −m}` telescopes to `(1 − 5m²)(1 − m²)`. -/
-theorem detG_eq_spectral_product (m : ℝ) :
-    detG m = (1 + m * Real.sqrt 5) * (1 - m * Real.sqrt 5) * ((1 + m) * (1 - m)) := by
-  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  unfold detG
-  linear_combination (m ^ 2 * (1 - m ^ 2)) * h5
-
-/-! ### Positivity region and the derived ceiling `m < 1/√5` -/
-
-/-! ### Convention-D naive magnitude is unphysical across the whole physical q-window -/
-
-/-! ### The magnitude functional `b₄(m) = −ln det(I + G)` -/
-
-/-- The connected 4-body cumulant magnitude in the derived form: `b₄(m) = −ln det(I + G)`,
-the attractive branch (positive on the physical region). -/
-noncomputable def b4 (m : ℝ) : ℝ := - Real.log (detG m)
-
-/-- **`b₄` is strictly positive on the physical region** `(0, 1/√5)`: `det ∈ (0,1)` there,
-so `log det < 0`, hence `b₄ = −log det > 0`. -/
-theorem b4_pos (m : ℝ) (hm : 0 < m) (hceil : 5 * m ^ 2 < 1) : 0 < b4 m := by
-  obtain ⟨hpos, hlt1⟩ := detG_mem_Ioo m hm hceil
-  have : Real.log (detG m) < 0 := Real.log_neg hpos hlt1
-  unfold b4; linarith
-
-/-- **`b₄` is strictly INCREASING on the physical region** (the gate is exactly one
-scalar; the required `m` is unique). -/
-theorem b4_strictMono_on (m₁ m₂ : ℝ) (h1 : 0 < m₁) (h12 : m₁ < m₂)
-    (hceil : 5 * m₂ ^ 2 < 1) : b4 m₁ < b4 m₂ := by
-  obtain ⟨hdec, hpos2⟩ := detG_strictAnti m₁ m₂ h1 h12 hceil
-  have hpos1 : 0 < detG m₁ := lt_trans hpos2 hdec
-  have hlog : Real.log (detG m₂) < Real.log (detG m₁) := Real.log_lt_log hpos2 hdec
-  unfold b4; linarith
-
-/-! ### Surjectivity: the derived form reaches EVERY positive magnitude (⇒ not scope-(b)) -/
-
-/-- The closed-form inverse `u*(D) = (6 − √(16 + 20D))/10` — the smaller root of the
-quadratic `5u² − 6u + (1 − D) = 0` in `u = m²`.  For `D ∈ (0,1)` it lies in `(0, 1/5)`. -/
-noncomputable def uStar (D : ℝ) : ℝ := (6 - Real.sqrt (16 + 20 * D)) / 10
-
-/-- `u*(D)` is a root: `5·u*² − 6·u* = D − 1`.  Algebraic, using `√(16+20D)² = 16+20D`. -/
-theorem uStar_root (D : ℝ) (hD : 0 ≤ D) : 5 * uStar D ^ 2 - 6 * uStar D = D - 1 := by
-  have h16 : (0:ℝ) ≤ 16 + 20 * D := by linarith
-  have hs2 : Real.sqrt (16 + 20 * D) ^ 2 = 16 + 20 * D := Real.sq_sqrt h16
-  unfold uStar
-  have hs := hs2
-  set s := Real.sqrt (16 + 20 * D) with hsdef
-  field_simp
-  nlinarith [hs]
-
-/-- For `D ∈ (0,1)`, the root `u*(D)` lies strictly in `(0, 1/5)`. -/
-theorem uStar_mem_Ioo (D : ℝ) (hD0 : 0 < D) (hD1 : D < 1) :
-    0 < uStar D ∧ uStar D < 1 / 5 := by
-  have h16 : (0:ℝ) ≤ 16 + 20 * D := by linarith
-  -- s := √(16+20D) ∈ (4, 6)
-  have hs_gt4 : (4:ℝ) < Real.sqrt (16 + 20 * D) := by
-    have : (4:ℝ) = Real.sqrt 16 := by
-      rw [show (16:ℝ) = 4 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [this]
-    apply Real.sqrt_lt_sqrt (by norm_num); linarith
-  have hs_lt6 : Real.sqrt (16 + 20 * D) < 6 := by
-    have h6 : (6:ℝ) = Real.sqrt 36 := by
-      rw [show (36:ℝ) = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    rw [h6]
-    apply Real.sqrt_lt_sqrt h16; linarith
-  unfold uStar
-  constructor
-  · linarith
-  · linarith
-
-/-- **`det(I + G)(√(u*(D))) = D`** for `D ∈ (0,1)`: the closed-form `m = √u*` hits any
-prescribed determinant value `D`.  Uses `(√u)² = u` and the root identity. -/
-theorem detG_mStar (D : ℝ) (hD0 : 0 < D) (hD1 : D < 1) :
-    detG (Real.sqrt (uStar D)) = D := by
-  have hu0 : 0 < uStar D := (uStar_mem_Ioo D hD0 hD1).1
-  have husq : Real.sqrt (uStar D) ^ 2 = uStar D := Real.sq_sqrt (le_of_lt hu0)
-  have hroot : 5 * uStar D ^ 2 - 6 * uStar D = D - 1 := uStar_root D (le_of_lt hD0)
-  rw [detG_expand]
-  -- 1 - 6 m² + 5 m⁴ with m² = u*: = 1 - 6u* + 5u*² = 1 + (D - 1) = D
-  have hm4 : Real.sqrt (uStar D) ^ 4 = uStar D ^ 2 := by
-    rw [show (4:ℕ) = 2 * 2 by rfl, pow_mul, husq]
-  rw [husq, hm4]
-  linarith [hroot]
-
-/-- **(MAIN) The derived magnitude form is SURJECTIVE onto `(0, ∞)` in its one free
-scalar.**  For every positive target `t`, there exists a per-pair bond magnitude
-`m ∈ (0, 1/√5)` (equivalently `5m² < 1`) with `b₄(m) = t`, given by the closed form
-`m = √((6 − √(16 + 20·e^{−t}))/10)`.
-
-Consequence for the A=4 program: because `b₄(m)` attains EVERY positive value, matching an
-AME target (`b₄ ≈ 9.243 MeV`, or `|μ₄| ≈ 4.591`, or `B(⁴He) ≈ 28.30`) does not constrain
-the framework at all UNLESS an independent categorical driver fixes `m`.  The witness `m`
-here is a function of the target `t` — an anchor-inversion = **FIT** — so this is a
-reachability (NOT scope-(b) excluded) statement, never a derivation and never wired. -/
-theorem magnitude_form_surjective (t : ℝ) (ht : 0 < t) :
-    ∃ m : ℝ, 0 < m ∧ 5 * m ^ 2 < 1 ∧ b4 m = t := by
-  set D : ℝ := Real.exp (-t) with hDdef
-  have hD0 : 0 < D := Real.exp_pos _
-  have hD1 : D < 1 := by rw [hDdef]; exact Real.exp_lt_one_iff.mpr (by linarith)
-  refine ⟨Real.sqrt (uStar D), ?_, ?_, ?_⟩
-  · -- 0 < √u* since 0 < u*
-    exact Real.sqrt_pos.mpr (uStar_mem_Ioo D hD0 hD1).1
-  · -- 5 m² < 1 since m² = u* < 1/5
-    have husq : Real.sqrt (uStar D) ^ 2 = uStar D := Real.sq_sqrt (le_of_lt (uStar_mem_Ioo D hD0 hD1).1)
-    have : uStar D < 1 / 5 := (uStar_mem_Ioo D hD0 hD1).2
-    rw [husq]; linarith
-  · -- b4 m = -log(detG m) = -log D = -(-t) = t
-    have hdet : detG (Real.sqrt (uStar D)) = D := detG_mStar D hD0 hD1
-    unfold b4
-    rw [hdet, hDdef, Real.log_exp]
-    ring
-
-/-! ### Documented AME targets are all positive ⇒ all reachable (each match is a fit) -/
-
-/-- Documented A=4 magnitude targets (probe constants; TARGETS, never inverted into
-production): the `[1⁴]` connected cumulant `b₄ ≈ 9.243 MeV`, the 4-body simplex residual
-`|μ₄| ≈ 4.591 MeV`, and the full binding `B(⁴He) ≈ 28.296 MeV`.  Each is positive, hence
-each is reachable by `magnitude_form_surjective` via a target-dependent `m` (a fit). -/
-theorem documented_targets_all_reachable :
-    (∃ m : ℝ, 0 < m ∧ 5 * m ^ 2 < 1 ∧ b4 m = 9.243) ∧
-    (∃ m : ℝ, 0 < m ∧ 5 * m ^ 2 < 1 ∧ b4 m = 4.591048) ∧
-    (∃ m : ℝ, 0 < m ∧ 5 * m ^ 2 < 1 ∧ b4 m = 28.29566) :=
-  ⟨magnitude_form_surjective _ (by norm_num),
-   magnitude_form_surjective _ (by norm_num),
-   magnitude_form_surjective _ (by norm_num)⟩
-
-/-! ### Capstone: WALL(scope-(a)) with the surviving mechanism pinned to one scalar -/
 
 /-- **(CAPSTONE) The A=4 ≥4-body magnitude is a ONE-SCALAR gate — WALL(scope-(a)) — and
 the naive uniform per-pair magnitude is scope-(b) EXCLUDED.**

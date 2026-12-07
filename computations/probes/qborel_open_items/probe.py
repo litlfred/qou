@@ -8,6 +8,7 @@ Exact only: integers, fmpz_poly, Arb balls (q0 = qou_substrate.exact.q0_ball).
 Usage: python3 probe.py
 """
 import importlib.util
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import json
 import os
 import sys
@@ -231,8 +232,8 @@ def main():
     w = {"probe": "computations/probes/qborel_open_items/probe.py",
          "preregistration": "PREREGISTRATION.md", "q0": q.str(30), "arb_prec_bits": PREC,
          "results": {**resA, **resB}, "checks": ok}
-    with open(os.path.join(HERE, "qborel-open-items.witness.json"), "w") as fh:
-        json.dump(w, fh, indent=1, sort_keys=True, default=str)
+    _awj(os.path.join(HERE, "qborel-open-items.witness.json"),
+         dict(sorted(q0_stamped(w, "proton").items())), indent=1, default=str)
     print("checks:", ok)
     return 0
 
