@@ -164,6 +164,8 @@ import QOU.Core.MobiusDivisionRing
 import QOU.Core.RileyParabolicRepresentation
 import QOU.Core.IdealGluingCombinatorics
 import QOU.Core.RileyIdealTriangulations
+import QOU.Core.IdealGluingCycles
+import QOU.Core.RileyPoincareWords
 import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.RileyKnotGroups
 import QOU.Core.StrongCPWritheCancellationAndStringTension
