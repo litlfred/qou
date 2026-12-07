@@ -3163,6 +3163,7 @@ import QOU.Core.QWalkHeatFactor
 import QOU.StandardModel.QWalkNeutrinoStabilisation
 import QOU.Transcendental.MassTheory.HeatKernelQDeformations
 import QOU.Core.QWalkDoobTransform
+import QOU.Core.QWalkKernelFactor
 import QOU.Transcendental.MassTheory.PerLoopPlaneReeb
 import QOU.Core.DiracHorizontalVerticalWeights
 import QOU.MassTheory.PerLoopMeasureBettiRoute
