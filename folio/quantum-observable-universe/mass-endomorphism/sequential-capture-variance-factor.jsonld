@@ -30,7 +30,7 @@
     "binding",
     "product-rule"
   ],
-  "leanRef": "qou:QOU.SequentialCapture.towerTr_mul_of_variance_zero",
+  "leanRef": "qou:QOU.SequentialCapture.sequential_capture_variance_factor",
   "text": "sequential-capture-variance-factor.md",
   "leanSource": "sequential-capture-variance-factor.lean",
   "provenance": "authored"

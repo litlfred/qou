@@ -10,6 +10,8 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Matrix.Hermitian
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 
 /-!
@@ -335,5 +337,181 @@ theorem not_hecke_baer_star_generic_sketch :
   letI : StarRing (ZMod 2) := starRingOfComm
   obtain ⟨hb⟩ := h (R := ZMod 2) 0 0 2
   exact not_baerStarRing_matrix_zmod_two hb
+
+/-! ## The proposition: a proper involution on a semisimple algebra is Baer-*
+
+`prop:hecke-baer-star-generic` assumes (P) the involution is proper and (S) the algebra is
+semisimple, and concludes Baer-*.  The proof uses nothing about `H_n(q)` beyond (P), (S) and
+finite dimension, so it is stated for every finite-dimensional algebra `A` over a field with a
+`*`-ring structure (`baerStar_of_proper_semisimple`).  For `H_n(q)` it applies as soon as the
+anti-involution `σ_i ↦ σ_i⁻¹` is put on it as a `StarRing` structure; that instance is **not**
+constructed here.
+
+The argument, following the narrative proof:
+1. (S) makes every left ideal `A e` for an idempotent `e` (`exists_idem_of_leftIdeal`);
+2. with `s = e* e`, (P) gives `A = A s ⊕ l(s)` by rank–nullity, and splitting `1 = p + (1 - p)`
+   gives a projection `p` with `A p = A s = A e` (`exists_projection_of_idem`);
+3. right annihilators follow by applying `*`. -/
+
+section ProperSemisimple
+
+variable {R A : Type*} [Field R] [Ring A] [Algebra R A] [StarRing A]
+
+/-- Left ideal: the left annihilator of a set. -/
+def leftAnn (S : Set A) : Submodule A A where
+  carrier := {x | ∀ s ∈ S, x * s = 0}
+  add_mem' := fun {x y} hx hy s hs => by rw [add_mul, hx s hs, hy s hs, add_zero]
+  zero_mem' := fun s _ => zero_mul s
+  smul_mem' := fun a x hx s hs => by rw [smul_eq_mul, mul_assoc, hx s hs, mul_zero]
+
+omit [Algebra R A] [StarRing A] in
+/-- **Step 1.** In a semisimple ring every left ideal `L` is `{x | x e = x}` for an idempotent
+`e ∈ L`. -/
+theorem exists_idem_of_leftIdeal [IsSemisimpleRing A] (L : Submodule A A) :
+    ∃ e : A, e * e = e ∧ ∀ x : A, x ∈ L ↔ x * e = x := by
+  obtain ⟨L', hc⟩ := exists_isCompl L
+  have h1 : (1 : A) ∈ L ⊔ L' := by rw [hc.sup_eq_top]; trivial
+  obtain ⟨e, he, e', he', hee⟩ := Submodule.mem_sup.mp h1
+  have key : ∀ x ∈ L, x * e = x := by
+    intro x hx
+    have hxe : x * e ∈ L := by simpa [smul_eq_mul] using L.smul_mem x he
+    have hxe' : x * e' ∈ L' := by simpa [smul_eq_mul] using L'.smul_mem x he'
+    have he'1 : e' = 1 - e := by rw [← hee]; abel
+    have hdiff : x * e' = x - x * e := by rw [he'1, mul_sub, mul_one]
+    have hmem : x * e' ∈ L ⊓ L' := ⟨by rw [hdiff]; exact L.sub_mem hx hxe, hxe'⟩
+    rw [hc.inf_eq_bot, Submodule.mem_bot] at hmem
+    rw [hmem] at hdiff
+    exact (sub_eq_zero.mp hdiff.symm).symm
+  refine ⟨e, key e he, fun x => ⟨key x, fun hx => ?_⟩⟩
+  rw [← hx]; simpa [smul_eq_mul] using L.smul_mem x he
+
+omit [Algebra R A] in
+theorem eq_zero_of_mul_star_self_eq_zero (hP : ∀ x : A, star x * x = 0 → x = 0) {x : A}
+    (hx : x * star x = 0) : x = 0 := by
+  have := hP (star x) (by rw [star_star]; exact hx)
+  rwa [star_eq_zero] at this
+
+/-- **Step 2.** With (P) and finite dimension, an idempotent `e` can be replaced by a
+projection `p` generating the same left ideal: `x e = x ↔ x p = x`. -/
+theorem exists_projection_of_idem [FiniteDimensional R A]
+    (hP : ∀ x : A, star x * x = 0 → x = 0) (e : A) (he : e * e = e) :
+    ∃ p : A, p * p = p ∧ star p = p ∧ ∀ x : A, x * e = x ↔ x * p = x := by
+  classical
+  set s := star e * e with hs_def
+  have hs : star s = s := by rw [hs_def, star_mul, star_star]
+  let ρ : A →ₗ[R] A := LinearMap.mulRight R s
+  have hρ : ∀ y, ρ y = y * s := fun y => rfl
+  -- range ∩ ker = 0
+  have hdisj : LinearMap.range ρ ⊓ LinearMap.ker ρ = ⊥ := by
+    rw [eq_bot_iff]
+    rintro _ ⟨⟨y, rfl⟩, hk⟩
+    rw [Submodule.mem_bot]
+    have hk' : y * s * s = 0 := hk
+    apply eq_zero_of_mul_star_self_eq_zero hP
+    show ρ y * star (ρ y) = 0
+    rw [hρ, star_mul, hs, ← mul_assoc, hk', zero_mul]
+  have hsup : LinearMap.range ρ ⊔ LinearMap.ker ρ = ⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    have h1 := Submodule.finrank_sup_add_finrank_inf_eq (LinearMap.range ρ) (LinearMap.ker ρ)
+    have h2 := LinearMap.finrank_range_add_finrank_ker ρ
+    rw [hdisj, finrank_bot, add_zero] at h1
+    omega
+  have h1 : (1 : A) ∈ LinearMap.range ρ ⊔ LinearMap.ker ρ := by rw [hsup]; trivial
+  obtain ⟨p, ⟨c, hc⟩, k, hk, hpk⟩ := Submodule.mem_sup.mp h1
+  rw [hρ] at hc
+  have hks : k * s = 0 := hk
+  have hk1 : k = 1 - p := by rw [← hpk]; abel
+  -- every element of `A s` is fixed by `p` on the right
+  have hfix : ∀ a : A, a * s * p = a * s := by
+    intro a
+    have hrange : a * s * k ∈ LinearMap.range ρ := by
+      refine ⟨a - a * s * c, ?_⟩
+      rw [hρ, sub_mul, mul_assoc (a * s) c s, hc, hk1, mul_sub, mul_one]
+    have hker : a * s * k ∈ LinearMap.ker ρ := by
+      show ρ (a * s * k) = 0
+      rw [hρ, mul_assoc, hks, mul_zero]
+    have hz : a * s * k ∈ LinearMap.range ρ ⊓ LinearMap.ker ρ := ⟨hrange, hker⟩
+    rw [hdisj, Submodule.mem_bot, hk1, mul_sub, mul_one, sub_eq_zero] at hz
+    exact hz.symm
+  have hp_eq : p = c * s := hc.symm
+  have hpp : p * p = p := by have := hfix c; rwa [hc] at this
+  -- `l(s) = l(e*)`
+  have hker_iff : ∀ y : A, y * s = 0 → y * star e = 0 := by
+    intro y hy
+    apply eq_zero_of_mul_star_self_eq_zero hP
+    rw [star_mul, star_star, ← mul_assoc, mul_assoc y, ← hs_def, hy, zero_mul]
+  -- `p` is self-adjoint
+  have hstar : star p = p := by
+    have h0 : k * star p = 0 := by
+      rw [hp_eq, star_mul, hs, ← mul_assoc, hks, zero_mul]
+    rw [hk1, sub_mul, one_mul, sub_eq_zero] at h0
+    have h3 : p = p * star p := by
+      have := congrArg star h0
+      rwa [star_mul, star_star] at this
+    rw [h0, ← h3]
+  refine ⟨p, hpp, hstar, fun x => ⟨fun hx => ?_, fun hx => ?_⟩⟩
+  · -- `x ∈ A e ⇒ x ∈ A p`
+    set y := x * k with hy_def
+    have hye : y * e = y := by
+      have hpe : p * e = p := by rw [hp_eq, hs_def, mul_assoc, mul_assoc, he]
+      rw [hy_def, hk1, mul_sub, mul_one, sub_mul, hx, mul_assoc, hpe]
+    have hys : y * s = 0 := by rw [hy_def, mul_assoc, hks, mul_zero]
+    have hy0 : y = 0 := by
+      apply eq_zero_of_mul_star_self_eq_zero hP
+      have h4 : y * star e = 0 := hker_iff y hys
+      calc y * star y = y * star (y * e) := by rw [hye]
+        _ = y * star e * star y := by rw [star_mul]; exact (mul_assoc _ _ _).symm
+        _ = 0 := by rw [h4, zero_mul]
+    rw [hy_def, hk1, mul_sub, mul_one, sub_eq_zero] at hy0
+    exact hy0.symm
+  · -- `x ∈ A p ⇒ x ∈ A e`
+    rw [← hx, hp_eq, hs_def, mul_assoc, mul_assoc, mul_assoc, he]
+
+/-- **`prop:hecke-baer-star-generic`.** Let `A` be a finite-dimensional algebra over a field,
+semisimple (S), with a `*`-ring structure whose involution is proper (P): `x* x = 0 ⇒ x = 0`.
+Then every left annihilator is `A p` and every right annihilator is `p' A` for projections
+`p, p'` (self-adjoint idempotents): `A` is a Baer-*-ring. -/
+theorem baerStar_of_proper_semisimple [FiniteDimensional R A] [IsSemisimpleRing A]
+    (hP : ∀ x : A, star x * x = 0 → x = 0) (S : Set A) :
+    (∃ p : A, IsIdempotentElem p ∧ star p = p ∧
+      ∀ x : A, (∀ s ∈ S, x * s = 0) ↔ ∃ y : A, x = y * p) ∧
+    (∃ p : A, IsIdempotentElem p ∧ star p = p ∧
+      ∀ x : A, (∀ s ∈ S, s * x = 0) ↔ ∃ y : A, x = p * y) := by
+  have left : ∀ T : Set A, ∃ p : A, IsIdempotentElem p ∧ star p = p ∧
+      ∀ x : A, (∀ s ∈ T, x * s = 0) ↔ x * p = x := by
+    intro T
+    obtain ⟨e, he, hL⟩ := exists_idem_of_leftIdeal (leftAnn T)
+    obtain ⟨p, hp, hps, hiff⟩ := exists_projection_of_idem (R := R) hP e he
+    exact ⟨p, hp, hps, fun x => (hL x).trans (hiff x)⟩
+  have fix_iff : ∀ p x : A, IsIdempotentElem p → (x * p = x ↔ ∃ y, x = y * p) :=
+    fun p x hp => ⟨fun h => ⟨x, h.symm⟩, fun ⟨y, hy⟩ => by rw [hy, mul_assoc, hp.eq]⟩
+  obtain ⟨p, hp, hps, hiff⟩ := left S
+  obtain ⟨p', hp', hps', hiff'⟩ := left (star '' S)
+  refine ⟨⟨p, hp, hps, fun x => (hiff x).trans (fix_iff p x hp)⟩, ⟨p', hp', hps', fun x => ?_⟩⟩
+  have e1 : (∀ s ∈ S, s * x = 0) ↔ ∀ t ∈ star '' S, star x * t = 0 := by
+    constructor
+    · rintro h _ ⟨s, hs, rfl⟩
+      rw [← star_mul, h s hs, star_zero]
+    · intro h s hs
+      have := h (star s) ⟨s, hs, rfl⟩
+      rwa [← star_mul, star_eq_zero] at this
+  rw [e1, hiff']
+  constructor
+  · intro h
+    refine ⟨x, ?_⟩
+    have := congrArg star h
+    rw [star_mul, star_star, hps'] at this
+    exact this.symm
+  · rintro ⟨y, rfl⟩
+    rw [star_mul, hps', mul_assoc, hp'.eq]
+
+/-- The class form: such an algebra is a `BaerStarRing`. -/
+theorem baerStarRing_of_proper_semisimple [FiniteDimensional R A] [IsSemisimpleRing A]
+    (hP : ∀ x : A, star x * x = 0 → x = 0) : BaerStarRing A :=
+  ⟨fun S => by
+    obtain ⟨p, hp, hps, h⟩ := (baerStar_of_proper_semisimple (R := R) hP S).1
+    exact ⟨p, hp, hps, h⟩⟩
+
+end ProperSemisimple
 
 end QOU.BraidKnot.HeckeBaerStarGeneric
