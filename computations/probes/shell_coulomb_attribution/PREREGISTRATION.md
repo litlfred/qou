@@ -545,3 +545,22 @@ Predictions (before any run):
 My expectation: P41 uncertain (the folded well is flat inside, so ρ < 1 for every orbit), P44 uncertain. If P41–P44 hold, the N43
 half would be an output of the Thomas form on the corpus well (Conditional on the well and on C), not a convention; that would be put to
 the owner before anything is written as Conditional.
+
+## Addendum 2026-12-07 02:10Z: D22, is the N = 126 overshoot in the baseline or in the shell term? (written before `gap_attribution_probe.py` exists)
+
+Owner card 2026-12-07 01:22Z ("Do all of these", item: chase the N = 126 overshoot). D19–D21: G(126) = 8.49 MeV against AME 3.63, but the
+F1 production baseline without any shell term already gives 4.26 there, while it gives −0.76 and −0.28 at N = 50 and 82. D13 and D15
+found that the layered F1 placement double counts shell structure. Literature: Strutinsky 1967 and Brack et al. 1972 (shell correction =
+total minus a smooth part; the smooth part must itself be shell-free); Myers–Swiatecki liquid drop for the smooth reference.
+
+Smooth reference (comparison side, diagnostic, as D15): the four-term smooth basis A, A^{2/3}, (N−Z)²/A, Z(Z−1)/A^{1/3}
+(`shell_coulomb_attribution_probe.smooth_basis`) projected out of a set of B values by least squares over all F1 rows; G_smooth(X) is
+G(N) of that projection. Shell part of an arm X: S_X(N) = G_X(N) − G_smooth(X)(N). Same nuclide chains as D19.
+
+Predictions (before any run):
+- P50: the baseline carries a spurious 126 gap: S_PROD(126) ≥ 2 MeV.
+- P51: the shell term's own contribution at 126, G_{PROD+dB}(126) − G_PROD(126), is within 50 % of S_AME(126).
+- P52: the same holds at N = 50 and N = 82.
+- P53 (control): |S_PROD(50)| and |S_PROD(82)| are each below 1.5 MeV (the baseline has no gap there).
+Reading: P50 and P51 hold → the 126 overshoot is the baseline's double count, not the shell term, and the fix belongs to the
+macroscopic part (bean qou-brng / the contact budget), not to C. P51 fails → the shell term itself overshoots at 126.
