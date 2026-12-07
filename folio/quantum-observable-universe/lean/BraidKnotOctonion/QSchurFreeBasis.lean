@@ -128,12 +128,12 @@ theorem detMap_injective : Function.Injective (detMap (d := d) (m := m) (q := q)
 /-- **`End_H` is free over `R`, with basis the triangular family.** -/
 noncomputable def qSchur_basis (hqi : q * qi = 1) (F : TriangularFamily d m q qi) :
     Module.Basis (Idx d m) R (qSchurAlg d m q qi) :=
-  QOU.MathlibExt.TriangularBasis.basisOfTriangular detMap detMap_injective (F.toS hqi) F.rk
+  Module.Basis.basisOfTriangular detMap detMap_injective (F.toS hqi) F.rk
     F.diag F.tri
 
 theorem qSchur_basis_apply (hqi : q * qi = 1) (F : TriangularFamily d m q qi) (A : Idx d m) :
     (qSchur_basis hqi F A : Matrix _ _ R) = F.Y A := by
-  unfold qSchur_basis QOU.MathlibExt.TriangularBasis.basisOfTriangular
+  unfold qSchur_basis Module.Basis.basisOfTriangular
   rw [Module.Basis.mk_apply]
   rfl
 
@@ -141,7 +141,7 @@ theorem qSchur_basis_apply (hqi : q * qi = 1) (F : TriangularFamily d m q qi) (A
 theorem qSchurAlg_eq_uImage (hqi : q * qi = 1) (F : TriangularFamily d m q qi) :
     qSchurAlg d m q qi = uImage d m q qi := by
   refine le_antisymm (fun X hX => ?_) (uImage_le_qSchurAlg d m q qi hqi)
-  have hspan := (QOU.MathlibExt.TriangularBasis.linearIndependent_and_span_of_triangular
+  have hspan := (Module.Basis.linearIndependent_and_span_of_triangular
     detMap detMap_injective (F.toS hqi) F.rk F.diag F.tri).2
   have hmem : (⟨X, hX⟩ : qSchurAlg d m q qi) ∈ Submodule.span R (Set.range (F.toS hqi)) :=
     hspan ▸ Submodule.mem_top
