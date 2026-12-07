@@ -12,7 +12,7 @@ Each base-level relation from vertex-algebra-relations is indexed by
 brane level n, with inter-level compatibility (J-3c, J-4a) connecting
 adjacent levels via the jet embedding ℓ_n and descent 𝔡_{n+1}.
 
-The descent involution τ̂_n = ℓ_n ∘ 𝔡_{n+1} decomposes level-(n+1)
+The descent projection τ̂_n = ℓ_n ∘ 𝔡_{n+1} decomposes level-(n+1)
 relations into descended (from level n) and transient (new at n+1).
 
 LaTeX label: `prop:vertex-algebra-jet-relations`
@@ -175,7 +175,7 @@ structure DescentOperator (n : ℕ) (hp : HeckeParams) where
   /-- The key identity: 𝔡 ∘ ℓ = id. -/
   descent_left_inv : ∀ w, descent (jet_embed w) = w
 
-/-- D-4: The descent involution τ̂_n = ℓ_n ∘ 𝔡_{n+1} is idempotent.
+/-- D-4: The descent projection τ̂_n = ℓ_n ∘ 𝔡_{n+1} is idempotent.
     This splits the algebra into descended (bosonic) and transient
     (fermionic) parts.
 
