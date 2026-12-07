@@ -33,3 +33,9 @@ The bound holds for every word, so it also tests `conj:muon-lepton-relation` as 
 **T2.** Same tower, words, charts, weights and K = 20 as T1b, with the orientation of item 10 reversed: `M_R(W) = Σ_{k=1}^{K} τ_k (f(R̂_k) − f(1))` (vacuum form S kept). Words: `β_Bor` (centre and herm) and the production proton piece `p` (centre). Report `M_R` in units of U, the partial sums at K = 5, 10, 15, 20 (to see whether the sum converges), and compare with the identity value `I = 2(Vol/ħ²)F_Bor − 12` in units of U (208.486 at q₀) and with `I + 12` (the identity without its constant).
 
 **Pass (derivation candidate):** `|U·M_R − m_p^{identity}| ≤ 10⁻⁶ m_p^{identity}` for `I`, or the same for `I + 12` (then the −12 is the open part). **Otherwise:** report the miss and whether the sum grows without bound in K. No other word, chart, unit or vacuum form is tried for the pass. Prediction: none; the scale of `f(R̂_k)` is unknown before the run.
+
+## Addendum T3 (owner 2026-12-07 07:57Z, "what happens if you formally write out each side, level by level?"; written before the run)
+
+**Expansion.** Identity: `I(q) = 2 Vol(4₁) F_Bor(q) ħ_q⁻² − 12`, a double pole at q = 1 with leading coefficient `2 Vol F_Bor(1) = 12 Vol`. Tower: colour level k carries `τ_k (f(x_k) − f(1))`, and slot level m of `f` carries `h ln(1 + x q^{-(2m+1)})`, each `O(h)`, about `1/h` effective levels, so `f(x) → −Li₂(−x)` as q → 1 for fixed x.
+
+**T3.** Evaluate `ħ_q²·M(β_Bor)` (centre chart, K = 20, both orientations) and `ħ_q²·I(q)` at q = 1.2, 1.1, 1.05, 1.02. Prediction: `ħ²M → 0` (the tower is `O(ħ⁰)` because its fugacities `R̂_k` stay finite as q → 1), while `ħ²I → 12 Vol = 24.36`. If `ħ²M` tends to a nonzero limit, the leading orders can match and that is reported.
