@@ -652,7 +652,7 @@
   "QOU/Transcendental/Nuclear/ChannelMeridianIdentificationReal.lean": 1,
   "QOU/Transcendental/Nuclear/CharacterDoubling.lean": 4,
   "QOU/Transcendental/Nuclear/CosineParametrisationUnfalsifiable.lean": 2,
-  "QOU/Transcendental/Nuclear/CrossNucleonPairWedderburnZRemoval.lean": 15,
+  "QOU/Transcendental/Nuclear/CrossNucleonPairWedderburnZRemoval.lean": 4,
   "QOU/Transcendental/Nuclear/DEigenphaseRealOrImaginary.lean": 11,
   "QOU/Transcendental/Nuclear/DLadderRadiusAlgebraicity.lean": 13,
   "QOU/Transcendental/Nuclear/DecayLadderConventionDPositivityReal.lean": 4,

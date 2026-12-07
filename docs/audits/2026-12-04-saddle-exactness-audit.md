@@ -35,15 +35,20 @@ now has a bean under qou-sdx0.
 
 ## Not exact (beans under qou-sdx0)
 
-1. **5₂ saddle-offset zero** (qou-sdx1) — **now a rational cut**. o(q) = c⁺ − c⁻ is an
-   integer q-series (computed exactly to order 55; no product or rational structure, so no
-   algebraic closed form is expected). Its zero lies in (893108/10⁷, 893109/10⁷): the
-   order-18 polynomial changes sign there by margins > 10⁻⁷, and `quadRoot_below_cut`
-   shows the old quadratic-truncation root (−9+√193)/56 is NOT the zero (it is ~2% low).
-   `QOU/MassTheory/SaddleOffsetZeroCut.lean` (polynomial, any CommRing) and
-   `QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean` (IVT, named hypothesis
-   `OffsetTailWithin`). Open: prove the coefficient growth |oₖ| ≤ 50·(3/2)ᵏ that
-   discharges the tail hypothesis.
+1. **5₂ saddle-offset zero** (qou-sdx1) — **now a rational cut, proved with no hypothesis**.
+   o(q) = c⁺ − c⁻ is an integer q-series (computed exactly to order 55; no product or
+   rational structure, so no algebraic closed form is expected). Its zero lies strictly in
+   (893108/10⁷, 893109/10⁷). `QOU/Transcendental/MassTheory/FiveTwoOffset/Zero.lean`
+   (`offset_zero_in_cut`) proves it for o built from the eighteen GGM towers themselves:
+   the towers and E-sums are routed as located cuts with explicit tails (`ESum.eSum_facts`,
+   `Tower.tower_facts`), and the signs o(cutLo) > 0, o(cutHi) < 0 are exact rational
+   certificates over any ordered field (`QOU/MassTheory/FiveTwoOffset/Signs.lean`, generated
+   by `computations/probes/saddle_offset_signs_gen.py`; margins 2.0·10⁻⁷ and 1.1·10⁻⁶ against
+   a perturbation bound below 6·10⁻¹⁰). Preregistration:
+   `docs/audits/2026-12-07-sdx1-offset-enclosure-prereg.md`. The earlier route
+   (`SaddleOffsetZeroCut`, order-18 polynomial plus the named hypothesis `OffsetTailWithin`)
+   stays; `quadRoot_below_cut` still shows the old quadratic-truncation root (−9+√193)/56 is
+   NOT the zero (it is ~2% low).
 2. **5₂ saddle-pair collision φ₀** (qou-sdx2) — **now exact**. The collision quartic
    E = t⁴ − 2t³ + 7t² − 6t + 1 is w² + 6w + 1 in w = t² − t, so t* = (1 + √(8√2 − 11))/2
    and cos φ₀ = (3 − (5 + 4√2)·√(8√2 − 11))/4, a root of 16c⁴ − 48c³ + 28c² + 12c − 31.

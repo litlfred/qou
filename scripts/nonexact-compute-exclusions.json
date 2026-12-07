@@ -153,6 +153,9 @@
   },
   "computations/probes/bring_su2_hopf_u1_probe.py": {
    "rootfind": "scope-(a) check only: polyroots numerically locates branch points / a cubic's roots to compare with closed-form icosahedron data (exact version in bring_rgb_twelve_probe.py and the Lean counts); no root value feeds a result"
+  },
+  "computations/probes/saddle_offset_enclosure_probe.py": {
+   "*": "preregistered numerical check (mpmath 100 dps) of the 5_2 offset signs at the cut ends; the signs and the zero are proved exactly in Lean (FiveTwoOffset.Signs offset_pos_lo/offset_neg_hi, Transcendental FiveTwoOffset.Zero offset_zero_in_cut) with the truncation tails bounded by eSum_facts and tower_facts"
   }
  },
  "rust": {

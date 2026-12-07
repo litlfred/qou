@@ -779,11 +779,208 @@ end WeightedTraceExtension
 
 section SplitBundleHyperchargeSlope
 
+/-! ### Split-bundle hypercharge in integer units (no fractions)
+
+Owner ruling 2026-12-07 (`docs/coordination/owner-rulings.md`): no fractions in a Core
+restatement. The generators are written in integer units: weak isospin in half-units
+`t = 2T₃ = diag(1, −1, 0, 0, 0)` and hypercharge in third-units `y = 3Y`, so the standard
+doublet unit `Y = −1, 2/3` is `y = (−3, −3, 2, 2, 2)`. The charge in sixth-units is
+`6Q = 3t + a·y` with `a = 2α_Y`, so the slope `α_Y = 1/2` is `a = 1`. The field statements
+`Tr_F(T₃²) = 1/2`, `Tr_F((Y/2)²) = 5/6` and `sin²θ_W⁰ = 3/8` read here as `Σ t² = 2`,
+`Σ y² = 30` and `8·(9 Σ t²) = 3·(9 Σ t² + Σ y²)`. -/
+
+variable {K : Type*} [CommRing K]
+
+/-- Weak isospin in half-units, `2T₃ = diag(1, −1, 0, 0, 0)` on the 5-dimensional split bundle
+`F = V₂ ⊕ W₃*`. -/
+def splitT3 : Fin 5 → K := ![1, -1, 0, 0, 0]
+
+/-- `SU(2) × SU(3)`-centralizer hypercharge generator `diag(y₂, y₂, y₃, y₃, y₃)` on
+`F = V₂ ⊕ W₃*`. -/
+def splitY (y2 y3 : K) : Fin 5 → K := ![y2, y2, y3, y3, y3]
+
+/-- Candidate electric charge in sixth-units, `6Q = 3·(2T₃) + a·(3Y)` with `a = 2α_Y`. -/
+def splitQ (a y2 y3 : K) (i : Fin 5) : K := 3 * splitT3 i + a * splitY y2 y3 i
+
+/-- **Weak-isospin traces on `F = V₂ ⊕ W₃*`:** `Tr_F(2T₃) = 0` and `Tr_F((2T₃)²) = 2`
+(that is, `Tr_F(T₃²) = 1/2`). -/
+theorem splitT3_traces :
+    (∑ i : Fin 5, splitT3 (K := K) i = 0) ∧ (∑ i : Fin 5, (splitT3 (K := K) i) ^ 2 = 2) := by
+  refine ⟨?_, ?_⟩ <;> (simp [Fin.sum_univ_five, splitT3]; try ring)
+
+/-- **Killing orthogonality `Tr_F(T₃ Y) = 0`.** -/
+theorem splitT3_orthogonal_splitY (y2 y3 : K) :
+    ∑ i : Fin 5, splitT3 i * splitY y2 y3 i = 0 := by
+  simp [Fin.sum_univ_five, splitT3, splitY]
+
+/-- **Traceless hypercharge:** `Tr_F(Y) = 0 ↔ 2y₂ + 3y₃ = 0`. -/
+theorem traceless_splitY_iff (y2 y3 : K) :
+    (∑ i : Fin 5, splitY y2 y3 i = 0) ↔ 2 * y2 + 3 * y3 = 0 := by
+  have hsum_eq : (∑ i : Fin 5, splitY y2 y3 i) = 2 * y2 + 3 * y3 := by
+    simp [Fin.sum_univ_five, splitY]
+    ring
+  rw [hsum_eq]
+
+/-- **Hypercharge Killing norm:** at the doublet unit `3Y = (−3, −3, 2, 2, 2)`,
+`Σ (3Y)² = 30` (that is, `Tr_F((Y/2)²) = 5/6` and `Tr_F(Y²) = 10/3`). -/
+theorem splitY_half_sq_trace : ∑ i : Fin 5, (splitY (-3 : K) 2 i) ^ 2 = 30 := by
+  simp [Fin.sum_univ_five, splitY]
+  ring
+
+/-- **One chiral generation (`5̄ ⊕ 10`, 15 Weyl states) and `sin²θ_W⁰ = 3/8` (`qou-fbrp`),
+without fractions.** In units of `36`: on `F`, `36 Tr(T₃²) = 9·Σ(2T₃)² = 18` and
+`36 Tr((Y/2)²) = Σ(3Y)² = 30`; on the generation `G` (`6 Q_L`, `3 u_R^c`, `3 d_R^c`, `2 L_L`,
+`1 e_R^c`, with `2T₃ = ±1` on the doublets and `3Y = 1, −4, 2, −3, 6`),
+`36 Tr_G(T₃²) = 72` and `36 Tr_G((Y/2)²) = 120 = 4·30`. The mixing ratio `3/8` is the
+cross-multiplied identity `8·T = 3·(T + H)` on both. -/
+theorem weinberg_trace_ratio_three_eighths :
+    let trF_T3Sq : K := 9 * ∑ i : Fin 5, (splitT3 (K := K) i) ^ 2
+    let trF_HalfYSq : K := ∑ i : Fin 5, (splitY (-3 : K) 2 i) ^ 2
+    let trG_T3Sq : K := 9 * (6 * 1 ^ 2 + 2 * 1 ^ 2)
+    let trG_HalfYSq : K :=
+      6 * (1 : K) ^ 2 + 3 * (-4 : K) ^ 2 + 3 * (2 : K) ^ 2 + 2 * (-3 : K) ^ 2 + 1 * (6 : K) ^ 2
+    trG_T3Sq = 72 ∧
+    trG_HalfYSq = 120 ∧
+    trG_HalfYSq = 4 * trF_HalfYSq ∧
+    8 * trF_T3Sq = 3 * (trF_T3Sq + trF_HalfYSq) ∧
+    8 * trG_T3Sq = 3 * (trG_T3Sq + trG_HalfYSq) := by
+  dsimp only
+  rw [splitT3_traces.2, splitY_half_sq_trace]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- **Chiral anomaly cancellation in third-units (`3Y`):** with `y₂ = −3`, `y₃ = 2`, the
+left-handed quark doublet has `3Y(Q_L) = −y₂ − y₃ = 1`; at slope `a = 2α_Y = 1` the offset is
+`6c = a·3Y(Q_L) = 1`, so the quark charges in sixth-units are `6q_u = 3 + 6c = 4` and
+`6q_d = −3 + 6c = −2` (`q_u = 2/3`, `q_d = −1/3`), the nucleon charges are
+`6Q_p = 2·6q_u + 6q_d = 6` and `6Q_n = 6q_u + 2·6q_d = 0`, and the gravitational, mixed
+`SU(2)² U(1)_Y` and cubic anomalies of one generation cancel. -/
+theorem chiral_generation_anomaly_cancellation :
+    let y2 : K := -3
+    let y3 : K := 2
+    let a : K := 1
+    let yQL : K := (-y2) + (-y3)
+    let c6 : K := a * yQL
+    yQL = 1 ∧
+    c6 = 1 ∧
+    3 + c6 = 4 ∧
+    -3 + c6 = -2 ∧
+    2 * (3 + c6) + (-3 + c6) = 6 ∧
+    (3 + c6) + 2 * (-3 + c6) = 0 ∧
+    (6 * yQL + 3 * (-2 * y3) + 3 * y3 + 2 * y2 + 1 * (-2 * y2) = 0) ∧
+    (3 * yQL + 1 * y2 = 0) ∧
+    (6 * yQL ^ 3 + 3 * (-2 * y3) ^ 3 + 3 * y3 ^ 3 + 2 * y2 ^ 3 + 1 * (-2 * y2) ^ 3 = 0) := by
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
+section Domain
+
+variable [IsDomain K] [CharZero K]
+
+/-- **GMN slope `α_Y = 1/2` from coideal highest-weight neutrality (`qou-20sx`):** with
+`3y₂ = −3`, tracelessness and neutrality of the upper weak-doublet ray
+`6Q(ν_L) = 3 − a·3 = 0` hold **iff** `a = 2α_Y = 1` and `3y₃ = 2`. -/
+theorem gmn_slope_half_iff (a y3 : K) :
+    (∑ i : Fin 5, splitY (-3 : K) y3 i = 0) ∧ splitQ a (-3) y3 0 = 0 ↔ a = 1 ∧ y3 = 2 := by
+  rw [traceless_splitY_iff (-3) y3]
+  unfold splitQ splitT3 splitY
+  simp only [Matrix.cons_val_zero]
+  have h3 : (3 : K) ≠ 0 := by exact_mod_cast (by norm_num : (3 : ℕ) ≠ 0)
+  constructor
+  · rintro ⟨hy3, hQ⟩
+    refine ⟨?_, ?_⟩
+    · have : (3 : K) * (a - 1) = 0 := by linear_combination -hQ
+      exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h3)
+    · have : (3 : K) * (y3 - 2) = 0 := by linear_combination hy3
+      exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h3)
+  · rintro ⟨rfl, rfl⟩
+    constructor <;> ring
+
+/-- **GMN slope `α_Y = ±1/2` from Killing-norm closure:** by Killing orthogonality,
+`Σ (6Q)² = 18 + 30a²`, so `Σ (6Q)² = 48` (that is, `Tr_F(Q²) = 4/3`) forces `a² = 1`
+(`α_Y = ±1/2`), and `Q(ν_L) = 0` selects `a = 1`. -/
+theorem gmn_slope_half_from_killing_norm (a : K) :
+    (∑ i : Fin 5, (splitQ a (-3 : K) 2 i) ^ 2 = 48 ↔ a = 1 ∨ a = -1) ∧
+    ((∑ i : Fin 5, (splitQ a (-3 : K) 2 i) ^ 2 = 48 ∧ splitQ a (-3) 2 0 = 0) ↔ a = 1) := by
+  have hquad : ∑ i : Fin 5, (splitQ a (-3 : K) 2 i) ^ 2 = 18 + 30 * a ^ 2 := by
+    simp [Fin.sum_univ_five, splitQ, splitT3, splitY]
+    ring
+  rw [hquad]
+  have h30 : (30 : K) ≠ 0 := by exact_mod_cast (by norm_num : (30 : ℕ) ≠ 0)
+  have h3 : (3 : K) ≠ 0 := by exact_mod_cast (by norm_num : (3 : ℕ) ≠ 0)
+  have hiff : (18 : K) + 30 * a ^ 2 = 48 ↔ a = 1 ∨ a = -1 := by
+    constructor
+    · intro h
+      have hfac : (30 : K) * ((a - 1) * (a + 1)) = 0 := by linear_combination h
+      rcases mul_eq_zero.mp ((mul_eq_zero.mp hfac).resolve_left h30) with hm | hp
+      · left; exact sub_eq_zero.mp hm
+      · right; linear_combination hp
+    · rintro (rfl | rfl) <;> ring
+  refine ⟨hiff, ?_⟩
+  rw [hiff]
+  unfold splitQ splitT3 splitY
+  simp only [Matrix.cons_val_zero]
+  constructor
+  · rintro ⟨_, h0⟩
+    have : (3 : K) * (a - 1) = 0 := by linear_combination -h0
+    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h3)
+  · rintro rfl
+    exact ⟨Or.inl rfl, by ring⟩
+
+end Domain
+
 end SplitBundleHyperchargeSlope
 
 /-! ## Section 4: Separated-Hadron `Z`-Channel Removal (`CoulombNeedsZRemoval` Bridge & `< 10⁻²⁸⁰` Yukawa Suppression) -/
 
 section ZChannelRemovalAlgebraic
+
+/-! ### `Z`-channel residuals without fractions
+
+Owner ruling 2026-12-07: no fractions. With `S = g² + g'²`, weak isospin in half-units
+`t = 2T = ±1` and charge `2q = t + 1`, the cleared exchange is `exchC = 4S·exch`
+(`CoulombNeedsZRemoval.exch`, `e² = g²g'²/S`, `s² = g'²/S`):
+`exchC g² g'² λ t t' = g²g'²(t + 1)(t' + 1) + λ(g²t − g'²)(g²t' − g'²)`,
+since `2S(T − s²q) = St − g'²(t + 1) = g²t − g'²`. No division is left. -/
+
+variable {K : Type*} [CommRing K]
+
+/-- The neutral exchange cleared of denominators: `4(g² + g'²)` times
+`CoulombNeedsZRemoval.exch`, in half-unit isospin `t = 2T`. -/
+def exchC (g2 gp2 lam t t' : K) : K :=
+  g2 * gp2 * (t + 1) * (t' + 1) + lam * (g2 * t - gp2) * (g2 * t' - gp2)
+
+/-- In the unbroken `λ = 1` limit, `exchC = S·(g² t t' + g'²)` (that is,
+`exch = g² T T' + g'²/4`), and `pp = nn = S²`: no Coulomb asymmetry between proton pairs and
+neutron pairs. -/
+theorem exch_at_one_pp_eq_nn (g2 gp2 t t' : K) :
+    exchC g2 gp2 1 t t' = (g2 + gp2) * (g2 * t * t' + gp2) ∧
+    exchC g2 gp2 1 1 1 = exchC g2 gp2 1 (-1) (-1) := by
+  unfold exchC
+  constructor <;> ring
+
+/-- **Exact `Z`-contamination residuals on `(pp, pn, np, nn)`, cleared:** for any surviving
+`Z`-fraction `λ`, the deviations of `exchC` from pure Coulomb `(4g²g'², 0, 0, 0)` are
+`λ(g² − g'²)²`, `−λS(g² − g'²)` twice, and `λS²` (that is, `exch` deviates by
+`λ(g² − g'²)²/(4S)`, `−λ(g² − g'²)/4` and `λS/4`). -/
+theorem exch_residuals_exact (g2 gp2 lam : K) :
+    exchC g2 gp2 lam (-1) (-1) = lam * (g2 + gp2) ^ 2 ∧
+    exchC g2 gp2 lam 1 (-1) = -(lam * (g2 + gp2) * (g2 - gp2)) ∧
+    exchC g2 gp2 lam (-1) 1 = -(lam * (g2 + gp2) * (g2 - gp2)) ∧
+    exchC g2 gp2 lam 1 1 - 4 * (g2 * gp2) = lam * (g2 - gp2) ^ 2 := by
+  unfold exchC
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- **Neutral exchange at unrenormalized `SU(5)` mixing (`sin²θ_W⁰ = 3/8`), cleared:**
+`5g'² = 3g²` is `g² = 5g`, `g'² = 3g` (`S = 8g`). Then `exchC(pp) = 4g²(15 + λ)`,
+`exchC(pn) = −16λg²`, `exchC(nn) = 64λg²`, and at `λ = 0` the exchange is pure Coulomb
+`15g²(t + 1)(t' + 1)` (that is, `e² = (3/8)g²` on the proton pair). -/
+theorem exch_at_weinberg_three_eighths (g lam t t' : K) :
+    exchC (5 * g) (3 * g) lam 1 1 = 4 * g ^ 2 * (15 + lam) ∧
+    exchC (5 * g) (3 * g) lam 1 (-1) = -(16 * lam * g ^ 2) ∧
+    exchC (5 * g) (3 * g) lam (-1) (-1) = 64 * lam * g ^ 2 ∧
+    exchC (5 * g) (3 * g) 0 t t' = 15 * g ^ 2 * (t + 1) * (t' + 1) := by
+  unfold exchC
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
 
 end ZChannelRemovalAlgebraic
 
