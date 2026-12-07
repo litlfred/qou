@@ -1,5 +1,4 @@
-import Mathlib.Tactic
-import QOU.MassTheory.UICFunctionalSelection
+import QOU.Transcendental.MassTheory.UICLogSummandEven.LogRatioEven
 
 /-!
 # The UIC block's displayed summand is even, so its total is sign-blind over `ℝ`
@@ -21,22 +20,16 @@ sign.  Composed with `gate_not_a_function_of_displayed_data` it says the
 producer's Pass-2 gate — which keeps exactly the blocks with `tr ≤ 0` — reads a
 datum this summand has destroyed.  Hence the block's formula cannot denote the
 producer's functional, independently of which one the physics should keep.
+
+The earlier steps of this file are a chain of modules under `UICLogSummandEven/`, one
+archimedean step each (issue #12834).
+
+Archimedean step: T1 uicAll_logRatio_sign_blind
 -/
 
 namespace QOU.MassTheory.UICLogSummandEven
 
 open QOU.MassTheory.UICFunctionalSelection
-
-/-- The summand displayed in `prop:unified-iterative-correction`:
-`ln|tr M_λ| − ln d_λ`, as a function of the **signed** trace. -/
-noncomputable def logRatio (d : ℝ) (τ : ℝ) : ℝ := Real.log |τ| - Real.log d
-
-/-- **The displayed summand is even in the trace.**  `|·|` discards the sign
-before `Real.log` ever sees it, so `f_d(−τ) = f_d(τ)` unconditionally — no
-positivity hypothesis on `τ`, and none on `d`. -/
-theorem logRatio_even (d τ : ℝ) : logRatio d (-τ) = logRatio d τ := by
-  unfold logRatio
-  rw [abs_neg]
 
 /-- **The block's total is blind to the sign of every block trace.**
 

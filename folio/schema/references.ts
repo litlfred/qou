@@ -2706,6 +2706,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "rossmann-invariant-eigendistributions-2" },
   { id: "ki6c" },
   { id: "kirby1978" },
+  { id: "fennrourke1979" },
   { id: "lee-vanderveen-colored-jones-polynomials-wit" },
 
   // ── Library intake batch 6 (2026-08-16) ─────────────────────────────
@@ -3982,6 +3983,10 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2026-12-07: Fefferman fibre obstruction to the gravitational-coupling conjecture (bean qou-5fdx).
   { id: "graham1987" },
   { id: "cap-gover2006" },
+  { id: "bonahon-wong2011" },
+  { id: "bullock-przytycki2000" },
+  { id: "koornwinder2007aw3" },
+  { id: "koornwinder1993" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
