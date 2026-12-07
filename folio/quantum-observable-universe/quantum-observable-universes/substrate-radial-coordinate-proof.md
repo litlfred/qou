@@ -1,32 +1,9 @@
-**Proof sketch.** The two limits are restated rather than derived: what is missing is a formula for the affine coordinate $Z$ of a state as a function of $q$, for instance through the horizontal and vertical components $\alpha_H$ and $\iota_\xi\alpha$, together with the limits of those components as $q \to \infty$ and $q \to 1$. The rotation law $\mathcal{L}_\xi Z = J\hbar_q Z$ is taken from the $q$-Reeb flow example rather than computed in the chart.
+**Proof sketch.** The proposition has a geometric part, which follows from the definition of the chart, and a dynamical part, which says how the states depend on $q$. Only the geometric part is proved here. This argument is conditional on the dynamical input described below, and the rotation rate $\hbar_q$ is taken as given rather than computed.
 
-Within the contact affine chart $U_\xi$
-([contact affine chart](#def:contact-affine-chart)), let $Z$ be the
-affine coordinate of a state.
+**The geometric part.** On the [contact affine chart](#def:contact-affine-chart) $U_\xi$ a state $[\alpha]$ has coordinate $Z = \alpha_H / \iota_\xi\alpha$, the ratio of its horizontal part to its Reeb component. Two facts follow directly from this ratio. First, $Z = 0$ exactly when $\alpha_H = 0$, so the origin of the chart is the purely vertical state, which is a fermion in the sense of the [fermion–boson decomposition](#def:fermion-boson-decomposition). Second, if the Reeb component $\iota_\xi\alpha$ tends to zero while $\alpha_H$ stays away from zero, then $|Z| \to \infty$, so the state leaves $U_\xi$ through the point at infinity of $\mathbb{P}(V)$, where the purely horizontal states, the bosons, lie. The modulus $|Z|$ therefore measures how far a state has moved from the fermionic origin towards the bosonic boundary.
 
-1. **Deep-quantum origin** ($Z \to 0$): as $q \to \infty$ (collapsing
-   :refterm[instanton]{#categorical-instanton}), the state becomes purely vertical
-   ($\alpha_H \to 0$). The affine coordinate vanishes, locating the
-   primordial fermion at the origin of the chart.
+**The dynamical input.** The proposition attaches these two ends of the chart to the two limits of $q$: in the deep-quantum limit $q \to \infty$ the horizontal part of the state tends to zero while its Reeb component does not, and at the classical boundary $q \to 1$ the Reeb component tends to zero while the horizontal part does not. Given this input, the two limits $Z \to 0$ and $Z \to \infty$ follow from the geometric part. The input itself would need a formula for $\alpha_H$ and $\iota_\xi\alpha$ as functions of $q$, and none is derived here.
 
-2. **Classical boundary** ($Z \to \infty$): as $q \to 1$ (classical
-   vacuum), the state becomes purely horizontal
-   ($\iota_\xi\alpha \to 0$, a boson). The affine coordinate
-   diverges, pushing the state to the point at infinity of the
-   $\mathbb{CP}^1$ fibre.
+**The rotation law.** The Reeb flow acts on the chart by phase rotations of $Z$: the [chart-swap and Reeb circle actions coincide](#prop:reeb-u1-chart-swap), and on $Z$ the undeformed flow is $Z \mapsto e^{-it}Z$. A phase rotation has infinitesimal generator $J$ times a real rate, so $\mathcal{L}_\xi Z$ is of the form $J \lambda Z$. The proposition identifies the rate of the [$q$-deformed Reeb flow](#ex:q-reeb-flow) as $\lambda = \hbar_q = 1 - q^{-1}$, the [quantum Planck constant](#def:quantum-planck-constant). That value is not derived here. It is consistent with the classical end of the chart, where $\hbar_q \to 0$ as $q \to 1$ and the rotation stops.
 
-Furthermore, the $q$-deformed Reeb flow
-([the $q$-Reeb flow example](#ex:q-reeb-flow)) rotates the phase of $Z$ at a rate
-proportional to the quantum Planck constant:
-
-$$
-  \mathcal{L}_\xi Z = J\hbar_q Z,
-$$
-
-where $\hbar_q = 1 - q^{-1}$
-([quantum Planck constant](#def:quantum-planck-constant)) and $J$ is
-the complex structure on $H$.
-
-Thus $q$ controls the
-radial position in $\mathbb{P}(V)$, with the bosonic sector at the
-boundary and the fermionic sector at the origin.
+The Lean declaration `aether_radial_coordinate` proves the rotation law by reading it off the field `claim_reeb_rotation` of the context class `SubstrateRadialContext`, so Lean assumes this identity rather than proving it, and the two limits are not formalised. $\square$
