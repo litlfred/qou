@@ -90,3 +90,9 @@ def test_k_is_zero_only_on_refuted_reading():
 def test_r2_label_is_calibration_swap():
     assert "calibration-swap" in RESULT["label"]
     assert "nothing wired" in RESULT["label"]
+
+
+def test_k_recorded_as_fitted():
+    """K is the second fitted parameter of R2 (owner card 2026-12-07, provenance fix)."""
+    assert RESULT["fitted"]["R2"] == ["g", "K"]
+    assert RESULT["fitted"]["R1"] == ["g"]

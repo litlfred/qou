@@ -26,5 +26,5 @@ Re-running `deuteron_backward_g_probe.py` reproduces `deuteron-backward-g.result
 ## The K-offset test
 `computations/probes/deuteron_backward_g/test_k_offset.py` (mpmath 60 dps, 5 tests, all pass): K matches the recorded values to 1e-50; with K both channels reproduce B_d and B_s exactly; K = (B_d w0 − B_s w1)/(w1 − w0) is positive, in 1.70 to 1.86 MeV and grows as the singlet is pushed further unbound; K = 0 exactly when B_s = B_d w0/w1, the bound singlet of the refuted reading R1. The test pins that K is a second fitted parameter, not a corpus object.
 
-## Provenance note (not changed here)
-`deuteron-backward-g.result.json` has `"fitted": {}`, while the audit lists fitted parameters R1: g; R2: g, K. Filling that field is a content change and is left for the owner.
+## Provenance fix (owner card 2026-12-07 01:36Z, "Do all of these")
+`deuteron-backward-g.result.json` had `"fitted": {}`, while the audit lists fitted parameters R1: g; R2: g, K. The producer now writes `{"R1": ["g"], "R2": ["g", "K"], "R3": ["g"]}` and the result was regenerated; no number moved. `test_k_recorded_as_fitted` pins it.
