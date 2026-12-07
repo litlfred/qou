@@ -249,6 +249,7 @@ import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
 import QOU.Core.QHankelPochhammer
 import QOU.Core.C1ConnectionAlgebraicIdentities
+import QOU.Core.C1SeriesCoeffs
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
 import QOU.Core.OpenProblemChecks
