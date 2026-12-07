@@ -396,7 +396,6 @@ projection `p` generating the same left ideal: `x e = x ↔ x p = x`. -/
 theorem exists_projection_of_idem [FiniteDimensional R A]
     (hP : ∀ x : A, star x * x = 0 → x = 0) (e : A) (he : e * e = e) :
     ∃ p : A, p * p = p ∧ star p = p ∧ ∀ x : A, x * e = x ↔ x * p = x := by
-  classical
   set s := star e * e with hs_def
   have hs : star s = s := by rw [hs_def, star_mul, star_star]
   let ρ : A →ₗ[R] A := LinearMap.mulRight R s

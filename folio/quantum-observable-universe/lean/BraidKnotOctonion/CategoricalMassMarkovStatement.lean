@@ -50,7 +50,6 @@ theorem wtrace_degenerate_of_three_strands {q : K} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (m : ℕ) :
     ∃ x : Hecke K q q⁻¹ (m + 2), x ≠ 0 ∧
       ∀ b : Hecke K q q⁻¹ (m + 2), wtrace q hq0 hq2 (m + 2) (x * b) = 0 := by
-  classical
   obtain ⟨lam₀, hlam₀⟩ := exists_partitionShape_eq (hookThree m) (hookThree_card m)
   set W := AnyChar.heckeWedderburnF q hq0 hq2 (m + 2)
   refine ⟨W.symm (Pi.single lam₀ 1), ?_, fun b => ?_⟩
