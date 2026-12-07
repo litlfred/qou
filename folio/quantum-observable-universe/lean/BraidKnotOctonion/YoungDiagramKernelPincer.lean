@@ -2,51 +2,22 @@ import HeckeTemperleyLieb.YoungDiagramKernel
 import HeckeTemperleyLieb.YoungDiagramTransposeBridge
 import BraidKnotOctonion.YoungDiagramKernelDimPos
 import BraidKnotOctonion.IdentityIContentDecomposition
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
 
 /-!
-# QOU.BraidsAndKnots.YoungDiagramKernelPincer — the two-leg pincer scaffold for the kernel sign
+# QOU.BraidsAndKnots.YoungDiagramKernelPincer — algebraic Plancherel-squared moment & hook-spectrum core
 
-The covariance kernel `covariance_kernel_conjecture` (`kernelValue k ≤ 0`, OPEN) has exactly one
-live full-proof route after the recorded eliminations (holonomic, FKG, peeling, transpose-parity,
-genus, complete monotonicity): the **tilt-interpolation pincer**. Tilt the Plancherel-squared
-weight `(f^λ)²` by `exp(θ·ln f^λ)` and set `g(θ) := E_{2+θ}[ω₃]`; then `g(0) = 0` exactly, the
-kernel sign is `g(1) ≤ 0`, and the pincer closes it from two legs:
+Algebraic and combinatorial foundation of the Young-diagram covariance-kernel pincer:
+* Plancherel-squared (`θ = 0`) moments `tiltZero`, `tiltNormZero`, `tiltOmegaZero`, `tiltedMeanZero`;
+* Pure-arithmetic pincer lemmas `pincer_arith`, `pincer_arith_forces_A2`;
+* Hook-square variance identity `covHookSq_eq_omegaVar` and `covHookSq_nonneg`;
+* Hook-spectrum signed measure `nuV`, zeroth-moment vanishing `sum_nuV_eq_zero`,
+  hook-shape carrier classification (`top_mixedMoment_eq_hookShapes_sum`), and
+  second-moment positivity (`sum_sq_nuV_nonneg`).
 
-* **[A2]** `g′(0) = Cov₂(ln f^λ, ω₃) ≤ 0` (the log-dimension/content-spread anti-correlation), and
-* **[A3]** the interpolation remainder is dominated: `|g(1) − Cov₂(ln f, ω₃)| ≤ −Cov₂(ln f, ω₃)`.
-
-This file **formalizes the scaffold** (formalize-first): the tilted objects as finite real sums
-over the `partsOf` enumeration, the explicit finite-sum covariance `covLnF`, the pure-arithmetic
-pincer lemma, and the conditional derivation
-
-    `KernelPincerLegs k`  (mean-zero + A2 + A3, a §3b-cond content-bearing class, NO instance)
-      ⟹  `tiltedMean k 1 ≤ 0`  ⟹  `kernelValue k ≤ 0`
-
-so the two legs become the pinned Lean targets. All theorems here are sorry-free; the open
-content is carried honestly by the *instance-less* class (§3b-tax: fields are the conjecture's
-**inputs**; the kernel bound is genuinely **derived** from them through the positivity/cast
-bridge — not a self-assuming projection).
-
-## What is and is not asserted
-
-* The identification `g′(0) = covLnF k` (real differentiation of the finite tilted sums) is the
-  next analytic tranche and is **not** asserted here; [A3] is therefore stated directly as the
-  remainder-vs-`covLnF` bound, which is the exact inequality the pincer consumes. Arithmetic
-  makes [A2] a consequence of [A3] (`pincer_arith_forces_A2`); both are kept as named fields
-  because the attack proves them separately (A2 via the hook/Frullani reduction, A3 via uniform
-  mixed-cumulant bounds).
-* `mean_zero` (`E₂[ω₃] = 0`) is an **exact identity** (regular-character orthogonality),
-  `decide`-verified `k ≤ 7` in ℤ-form (`secondMomentKernel_eq_zero_of_le_seven`); its general
-  real-form proof rides the same character bridge and is kept as a field until that lands.
-* The dimension-positivity hypothesis `∀ l ∈ partsOf k, 0 < sytDim l` is true (`f^λ = #SYT ≥ 1`)
-  but its list-level proof needs the HLF divisibility bridge (`hookProd ∣ (sum l)!`); it is taken
-  as an explicit hypothesis on the bridge theorems and discharged when that bridge lands.
-
-Base ring (§7c): genuinely archimedean (`Real.exp`, `Real.log`), so `ℝ`. Standalone library file
-(no `.ts`/`.md` sibling), verified per-file by `lean`-direct, like its parents.
+The `θ`-tilted `Real.exp` / `Real.log` / `HasDerivAt` / `FractionalMomentPositivity`
+interpolation lives in `QOU/Transcendental/BraidKnotOctonion/YoungDiagramKernelPincerReal.lean`.
 
 -- Ref: [leitner2026] docs/audits/2026-07-18-deltalambda-covariance-kernel-frontier.md
 -/
@@ -56,38 +27,27 @@ namespace QOU.BraidsAndKnots.YoungDiagramKernelPincer
 open QOU.BraidsAndKnots.YoungDiagramKernel
 open QOU.BraidsAndKnots.YoungDiagramTransposeBridge
 
-/-! ## The tilted objects -/
+/-! ## Plancherel-squared (`θ = 0`) moments -/
 
-/-- The tilted weight `f² · exp(θ·ln f)` — at `θ = 0` this is the Plancherel-squared weight `f²`;
-at `θ = 1` (for `f > 0`) it is `f³`, the kernel's weight. -/
-noncomputable def tilt (θ : ℝ) (f : ℕ) : ℝ := (f : ℝ) ^ 2 * Real.exp (θ * Real.log f)
+/-- Plancherel-squared weight `f²` (the `θ = 0` specialization of the tilted weight). -/
+def tiltZero (f : ℕ) : ℝ := (f : ℝ) ^ 2
 
-/-- Tilted partition function `Z(θ) = Σ_{λ⊢k} f^{2+θ}`. -/
-noncomputable def tiltNorm (k : ℕ) (θ : ℝ) : ℝ :=
-  ((partsOf k).map (fun l => tilt θ (sytDim l))).sum
+@[simp]
+theorem tiltZero_eq (f : ℕ) : tiltZero f = (f : ℝ) ^ 2 := rfl
 
-/-- Tilted `ω₃`-sum `W(θ) = Σ_{λ⊢k} f^{2+θ}·ω₃(λ)`. -/
-noncomputable def tiltOmega (k : ℕ) (θ : ℝ) : ℝ :=
-  ((partsOf k).map (fun l => tilt θ (sytDim l) * (omega3 k l : ℝ))).sum
+/-- Nonnegativity of the Plancherel-squared weight `f²`. -/
+theorem tiltZero_nonneg (f : ℕ) : 0 ≤ tiltZero f := sq_nonneg _
 
-/-- The tilted mean `g(θ) = E_{2+θ}[ω₃] = W(θ)/Z(θ)` — the pincer's interpolating function.
-`g(0) = 0` exactly; the kernel sign is `g(1) ≤ 0`. -/
-noncomputable def tiltedMean (k : ℕ) (θ : ℝ) : ℝ := tiltOmega k θ / tiltNorm k θ
+/-- Plancherel-squared partition function `Z(0) = Σ_{λ⊢k} f²`. -/
+noncomputable def tiltNormZero (k : ℕ) : ℝ :=
+  ((partsOf k).map (fun l => tiltZero (sytDim l))).sum
 
-/-- First mixed moment `E₂[ln f · ω₃]`. -/
-noncomputable def lnDimOmegaMoment (k : ℕ) : ℝ :=
-  ((partsOf k).map (fun l =>
-    tilt 0 (sytDim l) * Real.log (sytDim l) * (omega3 k l : ℝ))).sum / tiltNorm k 0
+/-- Plancherel-squared `ω₃`-sum `W(0) = Σ_{λ⊢k} f²·ω₃(λ)`. -/
+noncomputable def tiltOmegaZero (k : ℕ) : ℝ :=
+  ((partsOf k).map (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ))).sum
 
-/-- First log-dimension moment `E₂[ln f]`. -/
-noncomputable def lnDimMoment (k : ℕ) : ℝ :=
-  ((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (sytDim l))).sum / tiltNorm k 0
-
-/-- **The [A2] quantity**: the finite-sum covariance
-`Cov₂(ln f, ω₃) = E₂[ln f·ω₃] − E₂[ln f]·E₂[ω₃]` — the first-order response of the tilted mean,
-whose nonpositivity is the log-dimension/content-spread anti-correlation leg. -/
-noncomputable def covLnF (k : ℕ) : ℝ :=
-  lnDimOmegaMoment k - lnDimMoment k * tiltedMean k 0
+/-- Plancherel-squared mean `g(0) = E₂[ω₃] = W(0)/Z(0)`. -/
+noncomputable def tiltedMeanZero (k : ℕ) : ℝ := tiltOmegaZero k / tiltNormZero k
 
 /-! ## The pure-arithmetic pincer -/
 
@@ -104,28 +64,6 @@ theorem pincer_arith_forces_A2 {g1 d : ℝ} (hR : |g1 - d| ≤ -d) : d ≤ 0 := 
   have h := abs_nonneg (g1 - d)
   linarith
 
-/-! ## The conditional legs (§3b-cond, content-bearing, NO instance — the open targets) -/
-
-/-- **The two pincer legs + the exact tilt-mean-zero identity** for level `k`. Content-bearing
-`Prop` class with **no instance** — providing an instance for all `k` IS closing the covariance
-kernel. Fields:
-
-* `mean_zero` — `g(0) = E₂[ω₃] = 0`: exact (regular-character orthogonality); ℤ-form
-  `decide`-verified `k ≤ 7` in `YoungDiagramKernel.secondMomentKernel_eq_zero_of_le_seven`.
-* `leg_A2` — `Cov₂(ln f, ω₃) ≤ 0`: the anti-correlation leg (hook/Frullani route).
-* `leg_A3` — `|g(1) − Cov₂(ln f, ω₃)| ≤ −Cov₂(ln f, ω₃)`: the remainder-domination leg (uniform
-  mixed-cumulant route; its *interpretation* as a second-order Taylor bound rides the separate
-  `g′(0) = covLnF` identification, not asserted in this file). -/
-class KernelPincerLegs (k : ℕ) : Prop where
-  mean_zero : tiltedMean k 0 = 0
-  leg_A2 : covLnF k ≤ 0
-  leg_A3 : |tiltedMean k 1 - covLnF k| ≤ -(covLnF k)
-
-/-- **Conditional kernel sign at the tilted-mean level**: the legs force `g(1) ≤ 0`. -/
-theorem tiltedMean_one_nonpos (k : ℕ) [h : KernelPincerLegs k] : tiltedMean k 1 ≤ 0 :=
-  pincer_arith h.leg_A3
-
-/-! ## Bridging `g(1) ≤ 0` back to `kernelValue k ≤ 0` -/
 
 /-- The single-row partition `[k]` is enumerated: `partsOf k` is nonempty for `k ≥ 1`. -/
 theorem singleRow_mem_partsOf (k : ℕ) (hk : 1 ≤ k) : [k] ∈ partsOf k := by
@@ -140,71 +78,10 @@ theorem singleRow_mem_partsOf (k : ℕ) (hk : 1 ≤ k) : [k] ∈ partsOf k := by
   · exact List.sorted_singleton k
   · simpa using hk
 
-/-- The tilted weight is positive at positive dimension. -/
-theorem tilt_pos {f : ℕ} (θ : ℝ) (hf : 0 < f) : 0 < tilt θ f := by
-  unfold tilt
-  have hfR : (0 : ℝ) < (f : ℝ) := by exact_mod_cast hf
-  exact mul_pos (pow_pos hfR 2) (Real.exp_pos _)
 
-/-- The tilted partition function is positive (given the dimension positivity, which is true —
-`f^λ = #SYT ≥ 1` — and discharged list-level when the HLF divisibility bridge lands). -/
-theorem tiltNorm_pos (k : ℕ) (θ : ℝ) (hk : 1 ≤ k)
-    (hf : ∀ l ∈ partsOf k, 0 < sytDim l) : 0 < tiltNorm k θ := by
-  unfold tiltNorm
-  apply List.sum_pos
-  · intro x hx
-    obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hx
-    exact tilt_pos θ (hf l hl)
-  · simp only [ne_eq, List.map_eq_nil_iff]
-    exact List.ne_nil_of_mem (singleRow_mem_partsOf k hk)
-
-/-- **At `θ = 1` the tilted `ω₃`-sum IS the kernel**: `W(1) = kernelValue k` (cast to `ℝ`), since
-`f²·exp(ln f) = f³` at positive dimension. -/
-theorem tiltOmega_one_eq_kernelValue (k : ℕ)
-    (hf : ∀ l ∈ partsOf k, 0 < sytDim l) :
-    tiltOmega k 1 = (kernelValue k : ℝ) := by
-  have hcast : ((kernelValue k : ℤ) : ℝ)
-      = ((partsOf k).map (fun l => ((sytDim l : ℝ)) ^ 3 * (omega3 k l : ℝ))).sum := by
-    unfold kernelValue
-    rw [Int.cast_list_sum, List.map_map]
-    refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
-    simp only [Function.comp_apply, omega3]
-    push_cast
-    ring
-  rw [hcast]
-  unfold tiltOmega
-  refine congrArg List.sum (List.map_congr_left fun l hl => ?_)
-  have hfl : (0 : ℝ) < (sytDim l : ℝ) := by exact_mod_cast hf l hl
-  unfold tilt
-  rw [one_mul, Real.exp_log hfl]
-  ring
-
-/-! ### Discharging `mean_zero` on the certified range
-
-`mean_zero` is the one member of `KernelPincerLegs` that is **not** conjectural — it is the exact
-identity `k!·E_Planch[ω₃] = 0`. Its ℤ-form `secondMomentKernel k = 0` is `decide`-verified for
-`k ≤ 20` (`YoungDiagramKernel.secondMomentKernel_eq_zero_of_le_twenty`). The three lemmas below
-build the missing ℝ-side bridge, so that on the certified range the hypothesis is **discharged**
-rather than assumed: a `[KernelPincerLegs k]` instance for `3 ≤ k ≤ 20` needs only the two
-genuinely open legs `A2` and `A3`.
-
-The general-`k` statement remains open *as Lean* (not as mathematics): the character-orthogonality
-proof needs the Jucys–Murphy-eigenvalue ⇒ Plancherel-mean bridge — the identity coefficient of
-`Σ_i X_i²` is `#{(i,j) : j < i} = C(k,2)` — which is Sₙ representation-theory infrastructure the
-corpus does not yet carry. Recording it as a certified floor keeps a provable premise from sitting
-silently beside two open ones (the `conditional-proved ≠ premise-established` discipline). -/
-
-/-- At `θ = 0` the tilt is the plain squared dimension: `tilt 0 f = f²` (no positivity needed —
-the exponent `0 · log f` vanishes even at `f = 0`). -/
-theorem tilt_zero (f : ℕ) : tilt 0 f = (f : ℝ) ^ 2 := by
-  unfold tilt
-  rw [zero_mul, Real.exp_zero, mul_one]
-
-/-- **At `θ = 0` the tilted `ω₃`-sum IS the dim²-weighted content-spread total**:
-`W(0) = secondMomentKernel k` (cast to `ℝ`). The ℝ-side twin of
-`tiltOmega_one_eq_kernelValue`. -/
-theorem tiltOmega_zero_eq_secondMomentKernel (k : ℕ) :
-    tiltOmega k 0 = (secondMomentKernel k : ℝ) := by
+/-- At `θ = 0` the `ω₃`-sum equals `secondMomentKernel k` cast to `ℝ`. -/
+theorem tiltOmegaZero_eq_secondMomentKernel (k : ℕ) :
+    tiltOmegaZero k = (secondMomentKernel k : ℝ) := by
   have hcast : ((secondMomentKernel k : ℤ) : ℝ)
       = ((partsOf k).map (fun l => ((sytDim l : ℝ)) ^ 2 * (omega3 k l : ℝ))).sum := by
     unfold secondMomentKernel
@@ -214,138 +91,21 @@ theorem tiltOmega_zero_eq_secondMomentKernel (k : ℕ) :
     push_cast
     ring
   rw [hcast]
-  unfold tiltOmega
+  unfold tiltOmegaZero
   refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
-  rw [tilt_zero]
+  rw [tiltZero_eq]
 
-/-- **The mean-zero bridge**: the ℤ-form vanishing `Σ_λ (f^λ)²·ω₃(λ) = 0` gives the scaffold's
-`mean_zero` hypothesis `E₂[ω₃] = 0` outright (the quotient's numerator vanishes, so no
-non-degeneracy of the normalisation is needed). -/
-theorem tiltedMean_zero_of_secondMomentKernel_eq_zero (k : ℕ) (h : secondMomentKernel k = 0) :
-    tiltedMean k 0 = 0 := by
-  unfold tiltedMean
-  rw [tiltOmega_zero_eq_secondMomentKernel, h, Int.cast_zero, zero_div]
+/-- Vanishing of `secondMomentKernel k` implies `tiltedMeanZero k = 0`. -/
+theorem tiltedMeanZero_of_secondMomentKernel_eq_zero (k : ℕ) (h : secondMomentKernel k = 0) :
+    tiltedMeanZero k = 0 := by
+  unfold tiltedMeanZero
+  rw [tiltOmegaZero_eq_secondMomentKernel, h, Int.cast_zero, zero_div]
 
-/-- **`mean_zero` is discharged for `3 ≤ k ≤ 20`** — not assumed. On this range the pincer's
-premise set reduces to the two genuinely open legs. -/
-theorem tiltedMean_zero_of_le_twenty (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 20) :
-    tiltedMean k 0 = 0 :=
-  tiltedMean_zero_of_secondMomentKernel_eq_zero k
+/-- `tiltedMeanZero k = 0` on `3 ≤ k ≤ 20`. -/
+theorem tiltedMeanZero_of_le_twenty (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 20) :
+    tiltedMeanZero k = 0 :=
+  tiltedMeanZero_of_secondMomentKernel_eq_zero k
     (YoungDiagramKernel.secondMomentKernel_eq_zero_of_le_twenty k hk hk')
-
-/-- **The conditional kernel bound (capstone, hypothesis-free)**: the two pincer legs close the
-covariance-kernel conjecture at level `k` — `kernelValue k ≤ 0` is *derived* from
-`KernelPincerLegs k` through the positivity of the tilted partition function (dimension
-positivity now *proved*, `YoungDiagramKernelDimPos.sytDim_pos_of_mem_partsOf`) and the `θ = 1`
-bridge. Providing the (currently absent) instance for all `k` is exactly the open problem. -/
-theorem kernelValue_nonpos_of_legs (k : ℕ) [KernelPincerLegs k] (hk : 1 ≤ k) :
-    kernelValue k ≤ 0 := by
-  have hf := YoungDiagramKernelDimPos.sytDim_pos_of_mem_partsOf k
-  have hZ := tiltNorm_pos k 1 hk hf
-  have hg := tiltedMean_one_nonpos k
-  have hW : tiltOmega k 1 ≤ 0 := by
-    have h2 : tiltOmega k 1 = tiltedMean k 1 * tiltNorm k 1 := by
-      unfold tiltedMean
-      rw [div_mul_cancel₀ _ (ne_of_gt hZ)]
-    rw [h2]
-    have h3 := mul_le_mul_of_nonneg_right hg (le_of_lt hZ)
-    simpa using h3
-  rw [tiltOmega_one_eq_kernelValue k hf] at hW
-  exact_mod_cast hW
-
-/-! ## The derivative identification: `g′(0) = covLnF`
-
-The remaining analytic content of the scaffold: the [A2] quantity `covLnF` **is** the derivative
-of the tilted mean at `θ = 0`, so `leg_A2`/`leg_A3` genuinely are the first-order coefficient and
-Taylor remainder of the pincer interpolation — closing the gap flagged in this file's header
-("the identification `g′(0) = covLnF k` … is the next analytic tranche"). -/
-
-/-- Derivative of a finite list sum, term by term. -/
-theorem hasDerivAt_list_sum {ι : Type*} (L : List ι) (F : ι → ℝ → ℝ) (F' : ι → ℝ) (x : ℝ)
-    (h : ∀ i ∈ L, HasDerivAt (F i) (F' i) x) :
-    HasDerivAt (fun θ => (L.map (fun i => F i θ)).sum) ((L.map F').sum) x := by
-  induction L with
-  | nil => simpa using hasDerivAt_const x (0 : ℝ)
-  | cons a t ih =>
-      simp only [List.map_cons, List.sum_cons]
-      exact (h a List.mem_cons_self).add
-        (ih fun i hi => h i (List.mem_cons_of_mem a hi))
-
-/-- The tilted weight is differentiable in `θ` with logarithmic derivative `ln f`:
-`(d/dθ) f^{2+θ} = f^{2+θ}·ln f`. -/
-theorem hasDerivAt_tilt (f : ℕ) (θ₀ : ℝ) :
-    HasDerivAt (fun θ => tilt θ f) (tilt θ₀ f * Real.log f) θ₀ := by
-  unfold tilt
-  have h1 : HasDerivAt (fun θ : ℝ => θ * Real.log f) (Real.log f) θ₀ := by
-    simpa using (hasDerivAt_id θ₀).mul_const (Real.log f)
-  have h2 := h1.exp
-  have h3 := h2.const_mul ((f : ℝ) ^ 2)
-  convert h3 using 1
-  ring
-
-/-- The tilted partition function differentiates term by term:
-`Z′(0) = Σ f²·ln f` (the `lnDimMoment` numerator). -/
-theorem hasDerivAt_tiltNorm_zero (k : ℕ) :
-    HasDerivAt (fun θ => tiltNorm k θ)
-      (((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (sytDim l))).sum) 0 := by
-  unfold tiltNorm
-  exact hasDerivAt_list_sum (partsOf k) _ _ 0 fun l _ => hasDerivAt_tilt (sytDim l) 0
-
-/-- The tilted `ω₃`-sum differentiates term by term:
-`W′(0) = Σ f²·ln f·ω₃` (the `lnDimOmegaMoment` numerator). -/
-theorem hasDerivAt_tiltOmega_zero (k : ℕ) :
-    HasDerivAt (fun θ => tiltOmega k θ)
-      (((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * Real.log (sytDim l) * (omega3 k l : ℝ))).sum) 0 := by
-  unfold tiltOmega
-  exact hasDerivAt_list_sum (partsOf k) _ _ 0 fun l _ =>
-    (hasDerivAt_tilt (sytDim l) 0).mul_const ((omega3 k l : ℝ))
-
-/-- **The derivative identification (the analytic leg of the scaffold, now closed)**:
-`g′(0) = covLnF k` — the tilted mean has derivative exactly the finite-sum covariance
-`Cov₂(ln f, ω₃)` at `θ = 0`. Quotient rule on the term-by-term derivatives, with the tilted
-partition function nonvanishing by the (proved) dimension positivity. Hence `leg_A2` is
-literally the sign of `g′(0)`, and `leg_A3` is literally the first-order Taylor-remainder
-bound: the class fields are the pincer's genuine analytic legs. -/
-theorem hasDerivAt_tiltedMean_zero (k : ℕ) (hk : 1 ≤ k) :
-    HasDerivAt (tiltedMean k) (covLnF k) 0 := by
-  have hf := YoungDiagramKernelDimPos.sytDim_pos_of_mem_partsOf k
-  have hZ0 : tiltNorm k 0 ≠ 0 := (tiltNorm_pos k 0 hk hf).ne'
-  have hquot := (hasDerivAt_tiltOmega_zero k).div (hasDerivAt_tiltNorm_zero k) hZ0
-  have hEq : covLnF k
-      = ((((partsOf k).map (fun l =>
-            tilt 0 (sytDim l) * Real.log (sytDim l) * (omega3 k l : ℝ))).sum) * tiltNorm k 0
-          - tiltOmega k 0 *
-            (((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (sytDim l))).sum))
-        / tiltNorm k 0 ^ 2 := by
-    unfold covLnF lnDimOmegaMoment lnDimMoment tiltedMean
-    field_simp
-  rw [show tiltedMean k = fun θ => tiltOmega k θ / tiltNorm k θ from rfl, hEq]
-  exact hquot
-
-/-- The `deriv`-form restatement: `deriv (g k) 0 = Cov₂(ln f, ω₃)`. -/
-theorem deriv_tiltedMean_zero (k : ℕ) (hk : 1 ≤ k) :
-    deriv (tiltedMean k) 0 = covLnF k :=
-  (hasDerivAt_tiltedMean_zero k hk).deriv
-
-/-! ## The hook form of leg [A2]
-
-The FRT quotient turns the log-dimension into log-factorial-minus-log-hooks,
-`ln f = ln k! − ln ∏h`, and covariance kills the constant, so
-
-    `covLnF k = − Cov₂(ln ∏h, ω₃)`.
-
-Hence **[A2] ⇔ the hook–spread positive correlation** `Cov₂(ln ∏h, ω₃) ≥ 0` — two "spread"
-functionals of the diagram positively correlated under the Plancherel-squared weight. This is the
-first *exact* step of the A2 hook/Frullani reduction
-(`wlambda-covariance-epic-A2-hook-reduction.witness.json`). **Status of the further Frullani
-step (corrected 2026-07-25):** the integral representation
-`Cov₂(ln f, ω₃) = ∫₀^∞ (1/s)·Cov₂(Σ_□ e^{−s·h}, ω₃) ds` itself survives, but the once-conjectured
-*pointwise* sign of its integrand is **FALSE for `n ≥ 29`** (first failure `max_s ≈ +0.056` at
-`s ≈ 0.52`, growing with `n`) — A2 holds by cancellation in `s`, not pointwise; see
-`docs/audits/2026-07-25-covariance-kernel-A2-pointwise-reduction-falsified.md`. The live lead is
-the moment-skeleton / even-hook-power route (`a168710a0d`: even hook-power moment positivity
-PROVED). -/
 
 /-- Finite list sums subtract termwise. -/
 theorem list_sum_map_sub {ι : Type*} (L : List ι) (f g : ι → ℝ) :
@@ -365,92 +125,6 @@ theorem list_sum_map_mul_left {ι : Type*} (L : List ι) (c : ℝ) (f : ι → �
       simp only [List.map_cons, List.sum_cons, ih]
       ring
 
-/-- **The FRT log identity** on enumerated partitions: `ln f = ln k! − ln ∏h` — the real form of
-`numSYTenum · prodHooks = n!` through the (proved) hook-product bridge and dimension
-positivity. -/
-theorem log_sytDim_eq (l : List ℕ) (hs : l.Sorted (· ≥ ·)) (hpos : ∀ x ∈ l, 0 < x) :
-    Real.log (sytDim l) = Real.log (l.sum).factorial - Real.log (hookProd l) := by
-  have hph : 0 < hookProd l := by
-    rw [YoungDiagramKernelDimPos.hookProd_eq_prodHooks l hs]
-    exact QOU.Mathlib.SYTEnum.prodHooks_pos l hs hpos
-  have hmul : sytDim l * hookProd l = (l.sum).factorial := by
-    rw [YoungDiagramKernelDimPos.sytDim_eq_numSYTenum l hs hpos,
-      YoungDiagramKernelDimPos.hookProd_eq_prodHooks l hs]
-    exact QOU.Mathlib.SYTEnum.numSYTenum_mul_prodHooks l hs hpos
-  have hcast : (sytDim l : ℝ) = ((l.sum).factorial : ℝ) / (hookProd l : ℝ) := by
-    have hphR : (hookProd l : ℝ) ≠ 0 := by exact_mod_cast hph.ne'
-    field_simp
-    exact_mod_cast hmul
-  rw [hcast, Real.log_div (by
-      exact_mod_cast (Nat.factorial_pos (l.sum)).ne') (by exact_mod_cast hph.ne')]
-
-/-- First log-hook moment `E₂[ln ∏h]`. -/
-noncomputable def lnHookMoment (k : ℕ) : ℝ :=
-  ((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (hookProd l))).sum / tiltNorm k 0
-
-/-- First mixed log-hook moment `E₂[ln ∏h · ω₃]`. -/
-noncomputable def lnHookOmegaMoment (k : ℕ) : ℝ :=
-  ((partsOf k).map (fun l =>
-    tilt 0 (sytDim l) * Real.log (hookProd l) * (omega3 k l : ℝ))).sum / tiltNorm k 0
-
-/-- **The hook–spread covariance** `Cov₂(ln ∏h, ω₃)` — the [A2] quantity in hook form. -/
-noncomputable def covLnHooks (k : ℕ) : ℝ :=
-  lnHookOmegaMoment k - lnHookMoment k * tiltedMean k 0
-
-/-- **The exact hook reduction of leg [A2]**: `Cov₂(ln f, ω₃) = −Cov₂(ln ∏h, ω₃)`. The
-log-factorial is constant on `partsOf k` (every enumerated partition sums to `k`), and covariance
-kills constants. -/
-theorem covLnF_eq_neg_covLnHooks (k : ℕ) : covLnF k = -covLnHooks k := by
-  have hlog : ∀ l ∈ partsOf k,
-      tilt 0 (sytDim l) * Real.log (sytDim l)
-        = tilt 0 (sytDim l) * Real.log (k.factorial)
-          - tilt 0 (sytDim l) * Real.log (hookProd l) := by
-    intro l hl
-    obtain ⟨hsum, hpos, hsort⟩ := partsOf_facts k l hl
-    rw [log_sytDim_eq l hsort hpos, hsum]
-    ring
-  have hlogω : ∀ l ∈ partsOf k,
-      tilt 0 (sytDim l) * Real.log (sytDim l) * (omega3 k l : ℝ)
-        = Real.log (k.factorial) * (tilt 0 (sytDim l) * (omega3 k l : ℝ))
-          - tilt 0 (sytDim l) * Real.log (hookProd l) * (omega3 k l : ℝ) := by
-    intro l hl
-    obtain ⟨hsum, hpos, hsort⟩ := partsOf_facts k l hl
-    rw [log_sytDim_eq l hsort hpos, hsum]
-    ring
-  have hnum1 : ((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (sytDim l))).sum
-      = Real.log (k.factorial) * tiltNorm k 0
-        - ((partsOf k).map (fun l => tilt 0 (sytDim l) * Real.log (hookProd l))).sum := by
-    rw [List.map_congr_left hlog, list_sum_map_sub]
-    congr 1
-    unfold tiltNorm
-    rw [show (fun l => tilt 0 (sytDim l) * Real.log (k.factorial))
-          = (fun l => Real.log (k.factorial) * tilt 0 (sytDim l)) from
-        funext fun l => mul_comm _ _, list_sum_map_mul_left]
-  have hnum2 : ((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * Real.log (sytDim l) * (omega3 k l : ℝ))).sum
-      = Real.log (k.factorial) * tiltOmega k 0
-        - ((partsOf k).map (fun l =>
-            tilt 0 (sytDim l) * Real.log (hookProd l) * (omega3 k l : ℝ))).sum := by
-    rw [List.map_congr_left hlogω, list_sum_map_sub]
-    congr 1
-    unfold tiltOmega
-    rw [list_sum_map_mul_left]
-  unfold covLnF lnDimOmegaMoment lnDimMoment covLnHooks lnHookOmegaMoment lnHookMoment
-    tiltedMean
-  rw [hnum1, hnum2]
-  rcases eq_or_ne (tiltNorm k 0) 0 with hZ | hZ
-  · simp [hZ]
-  · field_simp
-    ring
-
-/-- **Leg [A2] in hook form**: `Cov₂(ln f, ω₃) ≤ 0 ↔ 0 ≤ Cov₂(ln ∏h, ω₃)` — the anti-correlation
-of dimension with spread is exactly the *positive* correlation of total log-hook with spread. The
-open [A2] target, restated on the hook statistic. (The pointwise-in-`s` Frullani attack on it is
-refuted for `n ≥ 29`; the surviving routes are integral-level cancellation and the
-moment-skeleton / even-hook-power lead.) -/
-theorem covLnF_nonpos_iff (k : ℕ) : covLnF k ≤ 0 ↔ 0 ≤ covLnHooks k := by
-  rw [covLnF_eq_neg_covLnHooks]
-  constructor <;> intro h <;> linarith
 
 /-! ## The second-moment anchor: `Cov₂(Σ_□h², ω₃) = Var₂(ω₃) ≥ 0`
 
@@ -494,25 +168,25 @@ theorem sumSqHooks_eq_omega3_add (k : ℕ) (l : List ℕ) (hl : l ∈ partsOf k)
 
 /-- Second moment `E₂[ω₃²]`. -/
 noncomputable def omegaSqMoment (k : ℕ) : ℝ :=
-  ((partsOf k).map (fun l => tilt 0 (sytDim l) * (omega3 k l : ℝ) ^ 2)).sum / tiltNorm k 0
+  ((partsOf k).map (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ) ^ 2)).sum / tiltNormZero k
 
 /-- **The variance `Var₂(ω₃)`** under the Plancherel-squared weight. -/
-noncomputable def omegaVar (k : ℕ) : ℝ := omegaSqMoment k - tiltedMean k 0 ^ 2
+noncomputable def omegaVar (k : ℕ) : ℝ := omegaSqMoment k - tiltedMeanZero k ^ 2
 
 /-- First hook-square moment `E₂[Σh²]`. -/
 noncomputable def hookSqMoment (k : ℕ) : ℝ :=
   ((partsOf k).map (fun l =>
-    tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ))).sum / tiltNorm k 0
+    tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ))).sum / tiltNormZero k
 
 /-- Mixed hook-square moment `E₂[Σh²·ω₃]`. -/
 noncomputable def hookSqOmegaMoment (k : ℕ) : ℝ :=
   ((partsOf k).map (fun l =>
-    tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
-      * (omega3 k l : ℝ))).sum / tiltNorm k 0
+    tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
+      * (omega3 k l : ℝ))).sum / tiltNormZero k
 
 /-- **The second moment of the ν-system**: `Cov₂(Σ_□h², ω₃)`. -/
 noncomputable def covHookSq (k : ℕ) : ℝ :=
-  hookSqOmegaMoment k - hookSqMoment k * tiltedMean k 0
+  hookSqOmegaMoment k - hookSqMoment k * tiltedMeanZero k
 
 /-- **`Cov₂(Σ_□h², ω₃) = Var₂(ω₃)`** — the constant shift drops from the covariance. -/
 theorem covHookSq_eq_omegaVar (k : ℕ) : covHookSq k = omegaVar k := by
@@ -526,55 +200,52 @@ theorem covHookSq_eq_omegaVar (k : ℕ) : covHookSq k = omegaVar k := by
         QOU.BraidKnot.IdentityI.sumSqHooks l
           = omega3 k l + (((k * (k - 1) / 2 : ℕ) : ℤ) + (k : ℤ) ^ 2))
   have hnum1 : ((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ))).sum
-      = tiltOmega k 0 + c * tiltNorm k 0 := by
+        tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ))).sum
+      = tiltOmegaZero k + c * tiltNormZero k := by
     rw [List.map_congr_left (fun l hl => by rw [hshift l hl]; ring :
-      ∀ l ∈ partsOf k, tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
-        = tilt 0 (sytDim l) * (omega3 k l : ℝ) + c * tilt 0 (sytDim l))]
+      ∀ l ∈ partsOf k, tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
+        = tiltZero (sytDim l) * (omega3 k l : ℝ) + c * tiltZero (sytDim l))]
     rw [list_sum_map_add, list_sum_map_mul_left]
     rfl
   have hnum2 : ((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
+        tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
           * (omega3 k l : ℝ))).sum
       = ((partsOf k).map (fun l =>
-          tilt 0 (sytDim l) * (omega3 k l : ℝ) ^ 2)).sum + c * tiltOmega k 0 := by
+          tiltZero (sytDim l) * (omega3 k l : ℝ) ^ 2)).sum + c * tiltOmegaZero k := by
     rw [List.map_congr_left (fun l hl => by rw [hshift l hl]; ring :
-      ∀ l ∈ partsOf k, tilt 0 (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
+      ∀ l ∈ partsOf k, tiltZero (sytDim l) * (QOU.BraidKnot.IdentityI.sumSqHooks l : ℝ)
           * (omega3 k l : ℝ)
-        = tilt 0 (sytDim l) * (omega3 k l : ℝ) ^ 2
-            + c * (tilt 0 (sytDim l) * (omega3 k l : ℝ)))]
+        = tiltZero (sytDim l) * (omega3 k l : ℝ) ^ 2
+            + c * (tiltZero (sytDim l) * (omega3 k l : ℝ)))]
     rw [list_sum_map_add, list_sum_map_mul_left]
     rfl
-  unfold covHookSq hookSqOmegaMoment hookSqMoment omegaVar omegaSqMoment tiltedMean
+  unfold covHookSq hookSqOmegaMoment hookSqMoment omegaVar omegaSqMoment tiltedMeanZero
   rw [hnum1, hnum2]
-  rcases eq_or_ne (tiltNorm k 0) 0 with hZ | hZ
+  rcases eq_or_ne (tiltNormZero k) 0 with hZ | hZ
   · simp [hZ]
   · field_simp
     ring
 
-/-- The tilted weight is nonnegative (with no positivity hypothesis). -/
-theorem tilt_nonneg (θ : ℝ) (f : ℕ) : 0 ≤ tilt θ f :=
-  mul_nonneg (sq_nonneg _) (Real.exp_pos _).le
 
 /-- The variance in centered form: `Var₂(ω₃) = E₂[(ω₃ − E₂[ω₃])²]`. -/
 theorem omegaVar_eq_centered (k : ℕ) :
     omegaVar k = ((partsOf k).map (fun l =>
-      tilt 0 (sytDim l) * ((omega3 k l : ℝ) - tiltedMean k 0) ^ 2)).sum / tiltNorm k 0 := by
+      tiltZero (sytDim l) * ((omega3 k l : ℝ) - tiltedMeanZero k) ^ 2)).sum / tiltNormZero k := by
   have hexp : ∀ l ∈ partsOf k,
-      tilt 0 (sytDim l) * ((omega3 k l : ℝ) - tiltedMean k 0) ^ 2
-        = tilt 0 (sytDim l) * (omega3 k l : ℝ) ^ 2
-            + ((-(2 * tiltedMean k 0)) * (tilt 0 (sytDim l) * (omega3 k l : ℝ))
-              + tiltedMean k 0 ^ 2 * tilt 0 (sytDim l)) := by
+      tiltZero (sytDim l) * ((omega3 k l : ℝ) - tiltedMeanZero k) ^ 2
+        = tiltZero (sytDim l) * (omega3 k l : ℝ) ^ 2
+            + ((-(2 * tiltedMeanZero k)) * (tiltZero (sytDim l) * (omega3 k l : ℝ))
+              + tiltedMeanZero k ^ 2 * tiltZero (sytDim l)) := by
     intro l _
     ring
   rw [List.map_congr_left hexp, list_sum_map_add, list_sum_map_add,
     list_sum_map_mul_left, list_sum_map_mul_left]
-  have hW : ((partsOf k).map (fun l => tilt 0 (sytDim l) * (omega3 k l : ℝ))).sum
-      = tiltOmega k 0 := rfl
-  have hZr : ((partsOf k).map (fun l => tilt 0 (sytDim l))).sum = tiltNorm k 0 := rfl
+  have hW : ((partsOf k).map (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ))).sum
+      = tiltOmegaZero k := rfl
+  have hZr : ((partsOf k).map (fun l => tiltZero (sytDim l))).sum = tiltNormZero k := rfl
   rw [hW, hZr]
-  unfold omegaVar omegaSqMoment tiltedMean
-  rcases eq_or_ne (tiltNorm k 0) 0 with hZ | hZ
+  unfold omegaVar omegaSqMoment tiltedMeanZero
+  rcases eq_or_ne (tiltNormZero k) 0 with hZ | hZ
   · simp [hZ]
   · field_simp
     ring
@@ -589,12 +260,12 @@ theorem covHookSq_nonneg (k : ℕ) : 0 ≤ covHookSq k := by
   · apply List.sum_nonneg
     intro x hx
     obtain ⟨l, _, rfl⟩ := List.mem_map.mp hx
-    exact mul_nonneg (tilt_nonneg 0 _) (sq_nonneg _)
-  · unfold tiltNorm
+    exact mul_nonneg (tiltZero_nonneg _) (sq_nonneg _)
+  · unfold tiltNormZero
     apply List.sum_nonneg
     intro x hx
     obtain ⟨l, _, rfl⟩ := List.mem_map.mp hx
-    exact tilt_nonneg 0 _
+    exact tiltZero_nonneg _
 
 /-! ## The hook spectrum and the ν-system
 
@@ -662,15 +333,15 @@ theorem hookSpectrum_sum (k : ℕ) (l : List ℕ) (hl : l ∈ partsOf k) (φ : �
 /-- Mixed spectrum moment `E₂[N_v·ω₃]`. -/
 noncomputable def nuMixedMoment (k v : ℕ) : ℝ :=
   ((partsOf k).map (fun l =>
-    tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum / tiltNorm k 0
+    tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum / tiltNormZero k
 
 /-- Spectrum mean `E₂[N_v]`. -/
 noncomputable def nuMean (k v : ℕ) : ℝ :=
-  ((partsOf k).map (fun l => tilt 0 (sytDim l) * (hookCount l v : ℝ))).sum / tiltNorm k 0
+  ((partsOf k).map (fun l => tiltZero (sytDim l) * (hookCount l v : ℝ))).sum / tiltNormZero k
 
 /-- **The ν-system**: `ν_v = Cov₂(N_v, ω₃)` — the hook-spectrum/content-spread covariances whose
 log-moment sign is leg [A2]. -/
-noncomputable def nuV (k v : ℕ) : ℝ := nuMixedMoment k v - nuMean k v * tiltedMean k 0
+noncomputable def nuV (k v : ℕ) : ℝ := nuMixedMoment k v - nuMean k v * tiltedMeanZero k
 
 /-- A `Finset`-indexed family of list sums swaps with the list sum. -/
 theorem finset_sum_list_map_sum {ι : Type*} (s : Finset ℕ) (L : List ι) (f : ℕ → ι → ℝ) :
@@ -701,34 +372,34 @@ theorem sum_nuV_eq_zero (k : ℕ) : ∑ v ∈ Finset.range (2 * k + 1), nuV k v 
   rw [← Finset.sum_div, ← Finset.sum_mul, ← Finset.sum_div]
   rw [finset_sum_list_map_sum, finset_sum_list_map_sum]
   have hω : ((partsOf k).map (fun l => ∑ v ∈ Finset.range (2 * k + 1),
-      tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum
-      = (k : ℝ) * tiltOmega k 0 := by
+      tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum
+      = (k : ℝ) * tiltOmegaZero k := by
     rw [List.map_congr_left (fun l hl => by
-      rw [show (fun v => tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))
-            = (fun v => (tilt 0 (sytDim l) * (omega3 k l : ℝ)) * (hookCount l v : ℝ)) from
+      rw [show (fun v => tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))
+            = (fun v => (tiltZero (sytDim l) * (omega3 k l : ℝ)) * (hookCount l v : ℝ)) from
           funext fun v => by ring, ← Finset.mul_sum, sum_hookCount k l hl] :
       ∀ l ∈ partsOf k, (∑ v ∈ Finset.range (2 * k + 1),
-          tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))
-        = tilt 0 (sytDim l) * (omega3 k l : ℝ) * (k : ℝ))]
-    rw [show (fun l => tilt 0 (sytDim l) * (omega3 k l : ℝ) * (k : ℝ))
-          = (fun l => (k : ℝ) * (tilt 0 (sytDim l) * (omega3 k l : ℝ))) from
+          tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))
+        = tiltZero (sytDim l) * (omega3 k l : ℝ) * (k : ℝ))]
+    rw [show (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ) * (k : ℝ))
+          = (fun l => (k : ℝ) * (tiltZero (sytDim l) * (omega3 k l : ℝ))) from
         funext fun l => by ring, list_sum_map_mul_left]
     rfl
   have hZ : ((partsOf k).map (fun l => ∑ v ∈ Finset.range (2 * k + 1),
-      tilt 0 (sytDim l) * (hookCount l v : ℝ))).sum
-      = (k : ℝ) * tiltNorm k 0 := by
+      tiltZero (sytDim l) * (hookCount l v : ℝ))).sum
+      = (k : ℝ) * tiltNormZero k := by
     rw [List.map_congr_left (fun l hl => by
       rw [← Finset.mul_sum, sum_hookCount k l hl] :
       ∀ l ∈ partsOf k, (∑ v ∈ Finset.range (2 * k + 1),
-          tilt 0 (sytDim l) * (hookCount l v : ℝ))
-        = tilt 0 (sytDim l) * (k : ℝ))]
-    rw [show (fun l => tilt 0 (sytDim l) * (k : ℝ))
-          = (fun l => (k : ℝ) * tilt 0 (sytDim l)) from funext fun l => by ring,
+          tiltZero (sytDim l) * (hookCount l v : ℝ))
+        = tiltZero (sytDim l) * (k : ℝ))]
+    rw [show (fun l => tiltZero (sytDim l) * (k : ℝ))
+          = (fun l => (k : ℝ) * tiltZero (sytDim l)) from funext fun l => by ring,
       list_sum_map_mul_left]
     rfl
   rw [hω, hZ]
-  unfold tiltedMean
-  rcases eq_or_ne (tiltNorm k 0) 0 with hZ0 | hZ0
+  unfold tiltedMeanZero
+  rcases eq_or_ne (tiltNormZero k) 0 with hZ0 | hZ0
   · simp [hZ0]
   · field_simp
     ring
@@ -1278,8 +949,8 @@ the ν-system is a sum over the `k` hook shapes alone. This is the wiring step t
 per-diagram carrier lemma into the classical single-index sum of the (TAIL) first instance. -/
 theorem top_mixedMoment_eq_hookShapes_sum (k : ℕ) (hk : 1 ≤ k) :
     ((partsOf k).map
-        (fun l => tilt 0 (sytDim l) * (hookCount l k : ℝ) * (omega3 k l : ℝ))).sum
-      = ((hookShapes k).map (fun l => tilt 0 (sytDim l) * (omega3 k l : ℝ))).sum := by
+        (fun l => tiltZero (sytDim l) * (hookCount l k : ℝ) * (omega3 k l : ℝ))).sum
+      = ((hookShapes k).map (fun l => tiltZero (sytDim l) * (omega3 k l : ℝ))).sum := by
   rw [sum_partsOf_eq_sum_hookShapes k _ (fun l hl hnm => by
     rw [hookCount_top_eq_zero_of_not_mem k hk l hl hnm]
     push_cast
@@ -1388,14 +1059,6 @@ theorem sumSqHooks_eq_sum_cells (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
     omega
   rw [hcell]
 
-/-- `ln ∏h` as a cell-set sum of hook logs (`hookProd_eq_prod_cells` + `Real.log_prod`). -/
-theorem log_hookProd_eq_sum_cells (l : List ℕ) (hs : l.Sorted (· ≥ ·)) :
-    Real.log (hookProd l) = ∑ p ∈ cells l, Real.log (hookLen l p) := by
-  rw [hookProd_eq_prod_cells l]
-  show Real.log ((∏ p ∈ cells l, hookLen l p : ℕ) : ℝ) = _
-  rw [Nat.cast_prod]
-  exact Real.log_prod _ _ fun p hp => by
-    exact_mod_cast (hookLen_pos l hs p hp).ne'
 
 /-- Spectral instance `φ = (·)²`: `Σ_v v²·N_v = Σ_□h²` per diagram. -/
 theorem spectral_sq (k : ℕ) (l : List ℕ) (hl : l ∈ partsOf k) :
@@ -1407,30 +1070,23 @@ theorem spectral_sq (k : ℕ) (l : List ℕ) (hl : l ∈ partsOf k) :
   push_cast
   rfl
 
-/-- Spectral instance `φ = ln`: `Σ_v ln(v)·N_v = ln ∏h` per diagram. -/
-theorem spectral_log (k : ℕ) (l : List ℕ) (hl : l ∈ partsOf k) :
-    ∑ v ∈ Finset.range (2 * k + 1), Real.log v * (hookCount l v : ℝ)
-      = Real.log (hookProd l) := by
-  have hsort := (partsOf_facts k l hl).2.2
-  rw [hookSpectrum_sum k l hl (fun v => Real.log v),
-    log_hookProd_eq_sum_cells l hsort]
 
 /-- Generic diagram-statistic covariance `Cov₂(S, ω₃)` (the shape shared by `covHookSq`,
 `covLnHooks`, and the ν-moment sums). -/
 noncomputable def covStat (k : ℕ) (S : List ℕ → ℝ) : ℝ :=
-  ((partsOf k).map (fun l => tilt 0 (sytDim l) * S l * (omega3 k l : ℝ))).sum / tiltNorm k 0
-    - ((partsOf k).map (fun l => tilt 0 (sytDim l) * S l)).sum / tiltNorm k 0
-      * tiltedMean k 0
+  ((partsOf k).map (fun l => tiltZero (sytDim l) * S l * (omega3 k l : ℝ))).sum / tiltNormZero k
+    - ((partsOf k).map (fun l => tiltZero (sytDim l) * S l)).sum / tiltNormZero k
+      * tiltedMeanZero k
 
 /-- `covStat` respects member-wise equality of statistics. -/
 theorem covStat_congr (k : ℕ) {S1 S2 : List ℕ → ℝ}
     (h : ∀ l ∈ partsOf k, S1 l = S2 l) : covStat k S1 = covStat k S2 := by
   unfold covStat
   rw [List.map_congr_left (fun l hl => by rw [h l hl] :
-        ∀ l ∈ partsOf k, tilt 0 (sytDim l) * S1 l * (omega3 k l : ℝ)
-          = tilt 0 (sytDim l) * S2 l * (omega3 k l : ℝ)),
+        ∀ l ∈ partsOf k, tiltZero (sytDim l) * S1 l * (omega3 k l : ℝ)
+          = tiltZero (sytDim l) * S2 l * (omega3 k l : ℝ)),
       List.map_congr_left (fun l hl => by rw [h l hl] :
-        ∀ l ∈ partsOf k, tilt 0 (sytDim l) * S1 l = tilt 0 (sytDim l) * S2 l)]
+        ∀ l ∈ partsOf k, tiltZero (sytDim l) * S1 l = tiltZero (sytDim l) * S2 l)]
 
 /-- **Weighted ν-sums are statistic covariances**: for every weight `φ`,
 `Σ_v φ(v)·ν_v = Cov₂(Σ_v φ(v)·N_v, ω₃)` — covariance is linear in the statistic, and the
@@ -1442,45 +1098,45 @@ theorem sum_weighted_nuV (k : ℕ) (φ : ℕ → ℝ) :
   rw [Finset.sum_congr rfl (fun v _ => by ring :
       ∀ v ∈ Finset.range (2 * k + 1),
         φ v * (((partsOf k).map (fun l =>
-            tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum / tiltNorm k 0
+            tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum / tiltNormZero k
           - ((partsOf k).map (fun l =>
-              tilt 0 (sytDim l) * (hookCount l v : ℝ))).sum / tiltNorm k 0
-            * tiltedMean k 0)
+              tiltZero (sytDim l) * (hookCount l v : ℝ))).sum / tiltNormZero k
+            * tiltedMeanZero k)
         = (φ v * ((partsOf k).map (fun l =>
-            tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum) / tiltNorm k 0
+            tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum) / tiltNormZero k
           - (φ v * ((partsOf k).map (fun l =>
-              tilt 0 (sytDim l) * (hookCount l v : ℝ))).sum) / tiltNorm k 0
-            * tiltedMean k 0),
+              tiltZero (sytDim l) * (hookCount l v : ℝ))).sum) / tiltNormZero k
+            * tiltedMeanZero k),
     Finset.sum_sub_distrib, ← Finset.sum_div, ← Finset.sum_mul, ← Finset.sum_div]
   rw [show (fun v => φ v * ((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum)
+        tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ))).sum)
       = (fun v => ((partsOf k).map (fun l =>
-          φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))).sum) from
+          φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))).sum) from
     funext fun v => (list_sum_map_mul_left _ _ _).symm]
   rw [show (fun v => φ v * ((partsOf k).map (fun l =>
-        tilt 0 (sytDim l) * (hookCount l v : ℝ))).sum)
+        tiltZero (sytDim l) * (hookCount l v : ℝ))).sum)
       = (fun v => ((partsOf k).map (fun l =>
-          φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ)))).sum) from
+          φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ)))).sum) from
     funext fun v => (list_sum_map_mul_left _ _ _).symm]
   rw [finset_sum_list_map_sum, finset_sum_list_map_sum]
   rw [List.map_congr_left (fun l _ => by
-      rw [show (fun v => φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))
-            = (fun v => (tilt 0 (sytDim l) * (omega3 k l : ℝ))
+      rw [show (fun v => φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))
+            = (fun v => (tiltZero (sytDim l) * (omega3 k l : ℝ))
                 * (φ v * (hookCount l v : ℝ))) from funext fun v => by ring,
         ← Finset.mul_sum]
       ring :
     ∀ l ∈ partsOf k, (∑ v ∈ Finset.range (2 * k + 1),
-        φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))
-      = tilt 0 (sytDim l) * (∑ v ∈ Finset.range (2 * k + 1),
+        φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ) * (omega3 k l : ℝ)))
+      = tiltZero (sytDim l) * (∑ v ∈ Finset.range (2 * k + 1),
           φ v * (hookCount l v : ℝ)) * (omega3 k l : ℝ))]
   rw [List.map_congr_left (fun l _ => by
-      rw [show (fun v => φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ)))
-            = (fun v => tilt 0 (sytDim l) * (φ v * (hookCount l v : ℝ))) from
+      rw [show (fun v => φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ)))
+            = (fun v => tiltZero (sytDim l) * (φ v * (hookCount l v : ℝ))) from
           funext fun v => by ring,
         ← Finset.mul_sum] :
     ∀ l ∈ partsOf k, (∑ v ∈ Finset.range (2 * k + 1),
-        φ v * (tilt 0 (sytDim l) * (hookCount l v : ℝ)))
-      = tilt 0 (sytDim l) * (∑ v ∈ Finset.range (2 * k + 1), φ v * (hookCount l v : ℝ)))]
+        φ v * (tiltZero (sytDim l) * (hookCount l v : ℝ)))
+      = tiltZero (sytDim l) * (∑ v ∈ Finset.range (2 * k + 1), φ v * (hookCount l v : ℝ)))]
 
 /-- **The ν-system's second moment is the proved variance**:
 `Σ_v v²·ν_v = Cov₂(Σh², ω₃) (= Var₂(ω₃))`. -/
@@ -1496,32 +1152,6 @@ theorem sum_sq_nuV_nonneg (k : ℕ) :
   rw [sum_sq_nuV]
   exact covHookSq_nonneg k
 
-/-- **The ν-system's log moment is the [A2] hook covariance**:
-`Σ_v ln(v)·ν_v = Cov₂(ln ∏h, ω₃)`. -/
-theorem sum_log_nuV (k : ℕ) :
-    ∑ v ∈ Finset.range (2 * k + 1), Real.log v * nuV k v = covLnHooks k := by
-  rw [sum_weighted_nuV k (fun v => Real.log v),
-    covStat_congr k (fun l hl => spectral_log k l hl)]
-  rfl
-
-/-- **Leg [A2] in pure ν-form (capstone)**: `Cov₂(ln f, ω₃) ≤ 0 ↔ Σ_v ln(v)·ν_v ≥ 0`. The open
-kernel leg is exactly: *the mean-zero (`sum_nuV_eq_zero`), positive-second-moment
-(`sum_sq_nuV_nonneg`) signed measure `ν` has nonnegative log moment.* -/
-theorem covLnF_nonpos_iff_nu_log (k : ℕ) :
-    covLnF k ≤ 0 ↔ 0 ≤ ∑ v ∈ Finset.range (2 * k + 1), Real.log v * nuV k v := by
-  rw [sum_log_nuV]
-  exact covLnF_nonpos_iff k
-
-/-! ## The fractional-moment family and the FMP ⇒ [A2] bridge
-
-The fractional-moment family `M_α = Σ_v v^α·ν_v` interpolates the proved even anchors
-(`α = 2, 4, 6`: even hook-power moment positivity) and has [A2] as its `α → 0⁺` boundary: since
-`M(0) = Σν_v = 0` (proved, `sum_nuV_eq_zero`) and `M′(0) = Σ ln(v)·ν_v` (proved below), positivity
-of `M` on any right neighborhood of `0` forces the log moment — i.e. leg [A2] — to be
-nonnegative. **FMP** (`M_α ≥ 0` for all `α > 0`) is the new instance-less target *above*
-`KernelPincerLegs.leg_A2`; exact-`Fraction` verified `n ≤ 30`, `α ∈ [0.02, 6]`, with the minimum
-always at the [A2] boundary
-(`wlambda-covariance-epic-A2-fractional-moment-family.witness.json`). -/
 
 /-- No hooks of length zero: the `v = 0` fiber of the spectrum is empty. -/
 theorem hookCount_zero (l : List ℕ) (hs : l.Sorted (· ≥ ·)) : hookCount l 0 = 0 := by
@@ -1536,79 +1166,13 @@ theorem nuV_zero (k : ℕ) : nuV k 0 = 0 := by
       rw [hookCount_zero l (partsOf_facts k l hl).2.2]
       push_cast
       ring :
-    ∀ l ∈ partsOf k, tilt 0 (sytDim l) * (hookCount l 0 : ℝ) * (omega3 k l : ℝ) = 0)]
+    ∀ l ∈ partsOf k, tiltZero (sytDim l) * (hookCount l 0 : ℝ) * (omega3 k l : ℝ) = 0)]
   rw [List.map_congr_left (fun l hl => by
       rw [hookCount_zero l (partsOf_facts k l hl).2.2]
       push_cast
       ring :
-    ∀ l ∈ partsOf k, tilt 0 (sytDim l) * (hookCount l 0 : ℝ) = 0)]
+    ∀ l ∈ partsOf k, tiltZero (sytDim l) * (hookCount l 0 : ℝ) = 0)]
   simp
 
-/-- **The fractional-moment family** `M_α = Σ_v v^α·ν_v`, in `exp(α·ln v)` form (the `v = 0` term
-is the constant `exp(α·ln 0) = exp(0) = 1` under Lean's `Real.log 0 = 0`, and is annihilated by
-`nuV_zero`, so the convention is harmless). -/
-noncomputable def fracMoment (k : ℕ) (α : ℝ) : ℝ :=
-  ∑ v ∈ Finset.range (2 * k + 1), Real.exp (α * Real.log v) * nuV k v
-
-/-- `M(0) = Σ_v ν_v = 0` — the zeroth-moment constraint. -/
-theorem fracMoment_zero (k : ℕ) : fracMoment k 0 = 0 := by
-  unfold fracMoment
-  simp only [zero_mul, Real.exp_zero, one_mul]
-  exact sum_nuV_eq_zero k
-
-/-- **`M′(0) = Σ ln(v)·ν_v`** — the fractional-moment family's derivative at the boundary is
-exactly the [A2] log moment (term-by-term `exp` differentiation). -/
-theorem hasDerivAt_fracMoment_zero (k : ℕ) :
-    HasDerivAt (fracMoment k)
-      (∑ v ∈ Finset.range (2 * k + 1), Real.log v * nuV k v) 0 := by
-  have h : ∀ v ∈ Finset.range (2 * k + 1),
-      HasDerivAt (fun α : ℝ => Real.exp (α * Real.log v) * nuV k v)
-        (Real.log v * nuV k v) 0 := by
-    intro v _
-    have h1 : HasDerivAt (fun α : ℝ => α * Real.log v) (Real.log v) 0 := by
-      simpa using (hasDerivAt_id (0 : ℝ)).mul_const (Real.log v)
-    have h2 := (h1.exp).mul_const (nuV k v)
-    convert h2 using 1
-    simp [Real.exp_zero]
-  have h2 := HasDerivAt.sum h
-  have hfun : (∑ i ∈ Finset.range (2 * k + 1), fun α : ℝ =>
-      Real.exp (α * Real.log i) * nuV k i) = fracMoment k := by
-    funext α
-    rw [Finset.sum_apply]
-    rfl
-  rwa [hfun] at h2
-
-/-- **The FMP ⇒ [A2] bridge**: if the fractional-moment family is nonnegative on any right
-neighborhood `(0, ε)` of the boundary, the log moment is nonnegative — `0 = M(0) ≤ M(α)` near `0`
-forces the one-sided derivative, which IS the [A2] quantity, to be `≥ 0`. -/
-theorem nu_log_nonneg_of_fracMoment_nonneg (k : ℕ) {ε : ℝ} (hε : 0 < ε)
-    (hFMP : ∀ α ∈ Set.Ioo (0 : ℝ) ε, 0 ≤ fracMoment k α) :
-    0 ≤ ∑ v ∈ Finset.range (2 * k + 1), Real.log v * nuV k v := by
-  have hD := (hasDerivAt_fracMoment_zero k).hasDerivWithinAt (s := Set.Ioi (0 : ℝ))
-  rw [hasDerivWithinAt_iff_tendsto_slope,
-    show Set.Ioi (0 : ℝ) \ {0} = Set.Ioi 0 from
-      Set.diff_singleton_eq_self (by simp)] at hD
-  refine ge_of_tendsto hD (Filter.eventually_of_mem (Ioo_mem_nhdsGT hε) ?_)
-  intro α hα
-  have hslope : slope (fracMoment k) 0 α = fracMoment k α / α := by
-    rw [slope_def_field, fracMoment_zero, sub_zero, sub_zero]
-  rw [hslope]
-  exact div_nonneg (hFMP α hα) (le_of_lt hα.1)
-
-/-- **Fractional-moment positivity (FMP)** — the new instance-less target *above* leg [A2]: the
-family `M_α` is nonnegative on some right neighborhood of the boundary. Exact-`Fraction` verified
-`n ≤ 30` on `α ∈ [0.02, 6]` (with the minimum always at the [A2] boundary `α → 0⁺` and survival
-past the `n ≥ 29` pointwise falsification — the failing bounded weights lie outside the power
-family). Providing this instance for all `k` closes leg [A2] via the bridge below. NO instance is
-provided — that is the open problem, one level sharper than [A2] itself. -/
-class FractionalMomentPositivity (k : ℕ) : Prop where
-  pos : ∃ ε > 0, ∀ α ∈ Set.Ioo (0 : ℝ) ε, 0 ≤ fracMoment k α
-
-/-- **FMP ⇒ leg [A2] (machine-checked)**: fractional-moment positivity near the boundary forces
-`Cov₂(ln f, ω₃) ≤ 0`. -/
-theorem covLnF_nonpos_of_FMP (k : ℕ) [h : FractionalMomentPositivity k] :
-    covLnF k ≤ 0 := by
-  obtain ⟨ε, hε, hpos⟩ := h.pos
-  exact (covLnF_nonpos_iff_nu_log k).mpr (nu_log_nonneg_of_fracMoment_nonneg k hε hpos)
 
 end QOU.BraidsAndKnots.YoungDiagramKernelPincer

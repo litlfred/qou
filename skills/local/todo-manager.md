@@ -6,6 +6,8 @@ description: >
   tool. Track implementation progress, open computations, missing Lean
   files, and blocked items across content blocks.
 allowed-tools: Read Grep Glob TodoWrite AskUserQuestion
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Session Task Manager (`beans`)

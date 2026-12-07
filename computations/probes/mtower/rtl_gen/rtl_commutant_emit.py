@@ -1,0 +1,156 @@
+import pickle, sympy as sp, re, sys
+S='./'
+q=sp.symbols('q')
+fac_names={}
+def lean(e):
+    s=sp.sstr(sp.expand(e)) if not isinstance(e,str) else e
+    s=s.replace('**','^')
+    s=re.sub(r'm(\d+)_(\d+)', r'(M \1 \2)', s)
+    return s
+def leanf(e):
+    s=sp.sstr(e).replace('**','^'); s=re.sub(r'm(\d+)_(\d+)', r'(M \1 \2)', s); return s
+def mat(Mx,N):
+    rows=[', '.join(lean(Mx[i,j]) for j in range(N)) for i in range(N)]
+    return '!![' + ';\n    '.join(rows) + ']'
+FACT={q:'hq', q-1:'hm', q+1:'hp', q**2+1:'h2', q**2+q+1:'h3a', q**2-q+1:'h3b'}
+def nonzero(D):
+    c,fl=sp.factor_list(D)
+    parts=[]
+    for f,e in fl:
+        f=sp.expand(f)
+        key=[k for k in FACT if sp.expand(k-f)==0]
+        if not key:
+            key=[k for k in FACT if sp.expand(k+f)==0]
+            assert key,f
+            h=f'(neg_ne_zero.2 {FACT[key[0]]})'
+        else: h=FACT[key[0]]
+        parts.append(f'(pow_ne_zero {e} {h})' if e>1 else h)
+    assert c!=0
+    fl2=[(sp.expand(f),e) for f,e in fl]
+    expr='*'.join(f'({leanf(f)})' + (f'^{e}' if e>1 else '') for f,e in fl2) if fl2 else '1'
+    if c!=1: expr=f'({c})*'+expr if fl2 else f'({c})'
+    pf=parts[0] if parts else 'one_ne_zero'
+    for p in parts[1:]: pf=f'(mul_ne_zero {pf} {p})'
+    return expr,pf,c
+SIMP='simp only [Matrix.mul_apply, FINSUM, NAMES, Matrix.of_apply, Matrix.cons_val, Matrix.cons_val\', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.empty_val\', Matrix.cons_val_fin_one, Matrix.tail_cons, Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Matrix.cons_val_succ, Fin.succ_zero_eq_one, Fin.succ_one_eq_two, mul_zero, zero_mul, mul_one, one_mul, add_zero, zero_add, Matrix.smul_apply, Matrix.add_apply, Matrix.zero_apply, smul_eq_mul]'
+out=[]
+for n in (2,3):
+    d=pickle.load(open(S+f'n{n}.pkl','rb')); N=d['N']
+    fs='Fin.sum_univ_four' if N==4 else 'Fin.sum_univ_eight'
+    P=f'C{n}'
+    out.append(f'/-! ## n = {n} -/\n')
+    for nm,G in (('GK',d['GK']),('GE',d['GE']),('GF',d['GF'])):
+        out.append(f'def {P}{nm} (q : 𝕜) : Matrix (Fin {N}) (Fin {N}) 𝕜 :=\n  {mat(G,N)}\n')
+    Tnames=[]
+    for k,(t,tn) in enumerate(zip(d['T'],d['Tn'])):
+        nm=f'{P}T{tn}'; Tnames.append(nm)
+        out.append(f'def {nm} (q : 𝕜) : Matrix (Fin {N}) (Fin {N}) 𝕜 :=\n  {mat(t,N)}\n')
+    names=', '.join([f'{P}{x}' for x in ('GK','GE','GF')]+Tnames)
+    simp=SIMP.replace('FINSUM',fs).replace('NAMES',names)
+    D0expr,_,_=nonzero(d['D0'])
+    rhs=' + '.join(f'({leanf(d["cp"][k])}) • {Tnames[k]} q' for k in range(len(Tnames)))
+    hyps='(hq : q ≠ 0) (hm : q - 1 ≠ 0) (hp : q + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)' + (' (h3a : q ^ 2 + q + 1 ≠ 0) (h3b : q ^ 2 - q + 1 ≠ 0)' if n==3 else '')
+    out.append(('set_option maxHeartbeats 0 in\n' if n==3 else '')+f'''/-- **Commutant at n = {n}**: every M commuting with the (scaled) U_q(sl₂) generators on
+V^{{⊗{n}}} is a combination of the TL words ({', '.join(d['Tn'])}). -/
+theorem commutant{n} (q : 𝕜) {hyps}
+    (M : Matrix (Fin {N}) (Fin {N}) 𝕜) (hK : M * {P}GK q = {P}GK q * M)
+    (hE : M * {P}GE q = {P}GE q * M) (hF : M * {P}GF q = {P}GF q * M) :
+    ({D0expr}) • M = {rhs} := by''')
+    # entry equations
+    used=set()
+    for (i,j),(D1,r,lam) in d['certs'].items(): used|=set(lam)
+    for nm in sorted(used):
+        g,i,j=nm.split('_'); g=g[1]
+        out.append(f'  have {nm} := congrFun (congrFun h{g} {i}) {j}')
+        out.append(f'  {simp} at {nm}')
+    out.append('  ext i j')
+    out.append('  fin_cases i <;> fin_cases j')
+    for i in range(N):
+        for j in range(N):
+            D1,r,lam=d['certs'][(i,j)]
+            D1e,D1pf,c=nonzero(D1)
+            comb=' + '.join(f'({leanf(v)}) * {k}' for k,v in lam.items()) or '0'
+            out.append(f'  · {simp.replace("simp only [","simp only [Fin.reduceFinMk, Fin.isValue, Fin.mk_one, Fin.zero_eta, ")}')
+            if D1==1:
+                out.append(f'    linear_combination {comb}')
+            else:
+                out.append(f'    refine mul_left_cancel₀ (show ({D1e} : 𝕜) ≠ 0 from by first | exact {D1pf} | (simp only [ne_eq, mul_eq_zero, pow_eq_zero_iff, not_or]; tauto)) ?_')
+                out.append(f'    linear_combination {comb}')
+    out.append('')
+hdr='''/-
+R-TL front, step (4) at small n: the commutant of U_q(sl₂) on V^{⊗n} is spanned by the
+Temperley–Lieb words, for n = 2, 3 (pre-registration: `rtl_front_preregistration.md`).
+
+Conventions: V = 𝕜², K = diag(q, q⁻¹), E = e₁₂, F = e₂₁, Δ(K) = K⊗K, Δ(E) = E⊗K + 1⊗E,
+Δ(F) = F⊗1 + K⁻¹⊗F, iterated as Δ^{(n)}. To keep entries polynomial the hypotheses use the
+nonzero scalar multiples q^n·Δ(K)^{(n)}·(…) — precisely `CnGK = (qK)^{⊗n}`,
+`CnGE = q^{n−1}·Δ^{(n)}(E)`, `CnGF = q^{n−1}·Δ^{(n)}(F)` — which have the same commutant. The TL
+generator is U' = cup·(q·cap) = q·U with cup = antidiag(−q, 1), cap = antidiag(1, −q⁻¹).
+
+Genericity: q ≠ 0, q² ≠ 1, [2] ≠ 0 (q²+1), [3] ≠ 0 (q²±q+1): exactly the factors the
+certificates divide by. Certificates were generated by exact linear algebra over ℚ(q)
+(`rtl_gen/rtl_commutant_certs.py` + `rtl_gen/rtl_commutant_emit.py`, run from rtl_gen/) and are checked here by `linear_combination`.
+
+Consequence (with `F12nTL.TL3_faithful`, #10708): TL₃ ≅ End_{U_q}(V^{⊗3}) as a theorem, with
+no Clebsch–Gordan citation.
+-/
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.FinCases
+
+namespace RTLCommutant
+
+variable {𝕜 : Type*} [Field 𝕜]
+
+'''
+open('../rtl_commutant.lean','w').write(hdr+'\n'.join(out)+'\nend RTLCommutant\n')
+
+# ---- extras: T commute with generators; independence (n = 3); packaged statements
+ext=[]
+for n in (2,3):
+    d=pickle.load(open(S+f'n{n}.pkl','rb')); N=d['N']; P=f'C{n}'
+    fs='Fin.sum_univ_four' if N==4 else 'Fin.sum_univ_eight'
+    Tnames=[f'{P}T{tn}' for tn in d['Tn']]
+    names=', '.join([f'{P}{x}' for x in ('GK','GE','GF')]+Tnames)
+    simp=SIMP.replace('FINSUM',fs).replace('NAMES',names).replace("simp only [","simp only [Fin.reduceFinMk, Fin.isValue, Fin.mk_one, Fin.zero_eta, ")
+    ext.append(('set_option maxHeartbeats 0 in\n' if n==3 else '')+f'''/-- The TL words commute with the generators (span ⊆ commutant), n = {n}. -/
+theorem T_commute{n} (q : 𝕜) :
+    ∀ T ∈ [{', '.join(t+' q' for t in Tnames)}],
+      T * {P}GK q = {P}GK q * T ∧ T * {P}GE q = {P}GE q * T ∧ T * {P}GF q = {P}GF q * T := by
+  intro T hT
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hT
+  rcases hT with {' | '.join(['rfl']*len(Tnames))} <;>
+    refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;> {simp} <;> ring
+''')
+    # independence
+    T=d['T']; k=len(T)
+    import itertools
+    pos=None
+    for rows in itertools.combinations(range(N*N),k):
+        A=sp.Matrix([[T[c][r//N,r%N] for c in range(k)] for r in rows])
+        dt=sp.factor(A.det())
+        if dt!=0: pos=rows; break
+    Ainv=sp.simplify(A.inv()); Dd=sp.factor(sp.lcm([sp.denom(sp.together(x)) for x in Ainv]))
+    De,Dpf,_=nonzero(Dd)
+    cs=' '.join(f'c{i}' for i in range(k))
+    lhs=' + '.join(f'c{i} • {Tnames[i]} q' for i in range(k))
+    body=[]
+    for idx,r in enumerate(pos):
+        body.append(f'  have p{idx} := congrFun (congrFun h {r//N}) {r%N}')
+        body.append(f'  {simp} at p{idx}')
+    concl=[]
+    for i in range(k):
+        comb=' + '.join(f'({leanf(sp.factor(sp.cancel(Ainv[i,j]*Dd)))}) * p{j}' for j in range(k) if Ainv[i,j]!=0)
+        concl.append(f'''  have z{i} : c{i} = 0 := by
+    refine mul_left_cancel₀ (show ({De} : 𝕜) ≠ 0 from by first | exact {Dpf} | (simp only [ne_eq, mul_eq_zero, pow_eq_zero_iff, not_or]; tauto)) ?_
+    linear_combination {comb}''')
+    hyps='(hq : q ≠ 0) (hm : q - 1 ≠ 0) (hp : q + 1 ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)' + (' (h3a : q ^ 2 + q + 1 ≠ 0) (h3b : q ^ 2 - q + 1 ≠ 0)' if n==3 else '')
+    ext.append(f'''/-- The TL words are linearly independent on V^{{⊗{n}}}, n = {n}. -/
+theorem T_indep{n} (q : 𝕜) {hyps} ({cs} : 𝕜)
+    (h : {lhs} = 0) : {' ∧ '.join(f'c{i} = 0' for i in range(k))} := by
+''' + '\n'.join(body) + '\n' + '\n'.join(concl) + f"\n  exact ⟨{', '.join(f'z{i}' for i in range(k))}⟩\n")
+txt=open('../rtl_commutant.lean').read()
+txt=txt.replace('\nend RTLCommutant\n','\n/-! ## Converse inclusion and independence -/\n\n'+'\n'.join(ext)+'\nend RTLCommutant\n')
+open('../rtl_commutant.lean','w').write(txt)

@@ -26,7 +26,7 @@ export default remark({
   tags: ["path-integral", "feynman", "dictionary", "categorical-trace"],
   uses: [
     "def:categorical-transfer-matrix",
-    "prop:feynman-classical-limit",
+    "conj:feynman-classical-limit",
     "prop:photon-threading-mass",
   ],
   cites: [

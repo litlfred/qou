@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Adjoint Hochschild cohomology dimensions with and without observability",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-qou-obstruction-reduction"
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
   ],
   "tags": [
     "extracted-table"

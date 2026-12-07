@@ -1,33 +1,19 @@
 /-
-# Step 2 over `𝓞 K`, assembled: the two embedding bounds meet the vanishing criterion
-
-`RothAlgebraicInteger` left step 2's `𝓞 K` entry point, `le_index_of_norm_lt`, taking its
-per-embedding smallness as a hypothesis, and supplied the two estimates that discharge it — the
-Taylor bound at `φ₀` and the plain height budget at the other `d−1` conjugates.  This file puts
-them together, so step 2 over `𝓞 K` runs from step 1's output to an index lower bound with only a
-numeric inequality left over.
-
-## The asymmetry is the content
-
-`eq_zero_of_norm_mul_pow_lt_one` needs `‖φ₀ x‖ · M^{d−1} < 1`, so the two estimates enter the
-final inequality *differently*: the `φ₀` bound linearly, the conjugate bound raised to the
-`d−1`.  That is why `conjBound` is worth naming — it is multiplied by itself `d−1` times, so a
-factor wasted there costs `d−1` times as much as one wasted at `φ₀`, and the two should not be
-tuned as if they were interchangeable.
-
-Over `ℤ` there is no such asymmetry, because `d = 1` and the whole `M^{d−1}` factor is `1`.  The
-`ℤ` statement is the degenerate case of this one, which is a fact about the shape and not a route
-to deriving one from the other — the vanishing criteria are genuinely different theorems.
-
-## What is still a hypothesis, and where it goes
-
-`hfinal`.  Exactly as in the `ℤ` chain, and for the same reason: it is a comparison of explicit
-constants, and discharging it belongs with the parameter record that `RothNormalisation` handles
-for the `ℤ` side.  Nothing else remains between step 1's auxiliary polynomial and a lower bound on
-the index at the rational point.
+Copyright (c) 2026 QOU Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import MathlibExt.RothAlgebraicInteger
-import MathlibExt.RothContradiction
+
+/-!
+# Step 2 Over `𝓞 K`, Assembled (`RothAssembly`)
+
+Combines the per-embedding Taylor bound at `φ₀` and the house budget at the remaining `d - 1`
+conjugate embeddings from `MathlibExt.RothAlgebraicInteger` with `le_index_of_norm_lt` to establish
+the lower bound `le_index_of_taylor_house` on the index at the rational point modulo the explicit
+numeric inequality `hfinal`.
+-/
+
+set_option autoImplicit false
 
 open NumberField Finset
 
@@ -36,19 +22,15 @@ namespace MvPolynomial
 variable {K : Type*} [Field K] [NumberField K] {m : ℕ}
 
 /-- **The bound each of the `d−1` other conjugates contributes**, already scaled by the
-denominator `∏ q_h^{r_h}`.  Named because `eq_zero_of_norm_mul_pow_lt_one` raises it to the
+denominator `∏ q_h^{r_h}`. Named because `eq_zero_of_norm_mul_pow_lt_one` raises it to the
 `d−1`, so slack here is `d−1` times as expensive as slack at `φ₀`. -/
 noncomputable def conjBound (r qd : Fin m → ℕ) (H B' : ℝ) : ℝ :=
   ((∏ h, (qd h) ^ (r h) : ℕ) : ℝ)
     * (((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B') ^ (∑ h, r h)))
 
-/-- **Step 2 over `𝓞 K`, assembled.**  Step 1's index at `α` (`hidx`) plus the approximation
+/-- **Step 2 over `𝓞 K`, assembled.** Step 1's index at `α` (`hidx`) plus the approximation
 quality (`hγ`, `hS`) give a lower bound on the index at the rational point, with only the numeric
-comparison `hfinal` left over.
-
-`hidx` is load-bearing: it is what restricts the sum in the `φ₀` estimate.  An earlier draft of
-this arc considered taking the smallness directly as a hypothesis, which would have made this
-argument independent of step 1 — true, and missing the auxiliary polynomial's entire purpose. -/
+comparison `hfinal` left over. -/
 theorem le_index_of_taylor_house (r : Fin m → ℕ)
     (pn : Fin m → ℤ) (qd : Fin m → ℕ) (hq : ∀ h, qd h ≠ 0)
     (P : MvPolynomial (Fin m) (𝓞 K)) (hdeg : ∀ h, degreeOf h P ≤ r h)

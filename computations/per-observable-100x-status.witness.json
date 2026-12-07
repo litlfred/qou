@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-27T23:45:54.736720+00:00",
-  "commitSha": "67bc02974f51cb4f87402a3e74b24af148a89c03",
+  "computedAt": "2026-12-05T21:47:41.466840+00:00",
+  "commitSha": "aded60e239ff78870657ab551c4e53b7938a38f9",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 19,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
-  "scriptHash": "bf6a5bd4cc55",
-  "scriptCommitSha": "67bc02974f51cb4f87402a3e74b24af148a89c03",
+  "scriptHash": "a617eee58392",
+  "scriptCommitSha": "7939e4d5005289d5d27c0a5b39610717b3700d91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -28,8 +28,10 @@
   "environment": {
     "python": "3.13.18",
     "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -143,14 +145,14 @@
       },
       {
         "obs": "Q_beta",
-        "role": "derived (CAL-1+CAL-2)",
-        "pred_MeV": "0.325433928735",
+        "role": "conditional on C2-C3; C1 = N33 sector-mass difference (theorem) (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
+        "pred_MeV": "0.349878974933",
         "codata_MeV": "0.782333559310",
         "sigma_exp_MeV": "3.80000e-7",
-        "err_ppb": "5.840e+8",
+        "err_ppb": "5.528e+8",
         "sigma_exp_ppb": "485.7",
         "target_100x_ppb": "4.857",
-        "miss_factor": "1.202e+8",
+        "miss_factor": "1.138e+8",
         "roundtrip_residual_ppb": null,
         "roundtrip_anchor_MeV": null,
         "codata_rounding_ppb": null,
@@ -158,40 +160,40 @@
         "note": null,
         "beats_1x_experimental": false,
         "beats_100x_experimental": false,
-        "source_witness": "Q_N2 from qbeta-ck-cache.witness.json (deepest DERIVED-tier rung). c_2 = -1 PROVED via qou:QOU.BraidKnot.q_beta_categorical_precision_ladder + Kashiwara N2_factor. Higher c_k are tier='cal-anchored' (extracted from CODATA Q_β, circular, q₀-dependent) — cached for downstream reuse but NOT credited as a prediction. See deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md and qbeta-scaling-bridge-investigation.witness.json. 🟧 CONDITIONAL ON CONJECTURES, NOT A DERIVED PREDICTION (owner 2026-11-20, qou-99qc option B; and: rulings are temporary conjectures). Q_beta = |eps_n - eps_p|*E0 on the gamma-gamma base V^3 (same word for both nucleons, PR #8564), with eps the T^3 components of Tr(K^x3 .)/[2]^3 = the z_D Markov trace (PR #8586): eps_flavour(V^3) = -0.0769805346013, E0 = 4.2274833556 MeV (tower-summed, posited). The value holds IF conjectures C1 (decay functional = weight-trace difference), C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) hold; QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives it from them (PR #8617). None of C1-C3 is proved. Calibrated: closed form vs explicit weight-space traces, gap 1.13195988485333904593863991136097397258531639976739227369783e-72. Zero c_k rungs (qou-cds1). Same value as the ruled-base cell (0.3254339287 MeV): the change is the label, not the number. The photon is the owner-ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1, and V^3 = gamma(0,0,qh) gamma(0,0,-q^-1 h) for both nucleons (photon_product_eq_borWord). The plain trace difference is 0 for EVERY photon pair, all six weights free (DecayConjectures.photonPair_trace_n_eq_p). The value here is scored on the two-term Lagrangian trace (CategoricalLagrangianTwoTermBridge): the Cartan K-weighted term gives this base, and the matter term (quark-charge insertion, owner-ruled covariant all-pairs Q12+Q23+Q13, connected part) adds exactly 0 on V^3 (deltaT_allPairs_connected_eq_zero), so the two-term score equals this value. The raw (static) all-pairs charge term, -0.0565 MeV, is a labelled unscored row (two_term_qed_diagnostics.alternatives_not_scored). 🛑 SCOPE: a BASE with no ladder, OUTSIDE the ladder cap (F_required ~ 2.40 > 1, LadderFactorBound). The value was NOT blind (np-splitting audit 2026-11-15 §18/§21 already recorded 0.3254 MeV). UNSCORED HISTORY: nuc11_interleaved (0.6519 MeV), delta_S (0.4491 MeV); retired z = 1 laddered value 0.782334410278 MeV.",
-        "sigma_source": "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA validation value — Q_β is derived, not CAL-3)",
-        "compute_truncation_ppb": "3.073e-51",
+        "source_witness": "Scored value: the conditional zero-rung base (see note below); the C-frame cache rung Q_N2 from qbeta-ck-cache.witness.json is NOT scored. In that cache c_2 = -1 is STRUCTURAL (no fit, no CODATA, no q₀; the Lean N2_factor is a bare def re-read by `ring`), not proved. Higher c_k are tier='cal-anchored' (extracted from CODATA Q_β, circular, q₀-dependent) — cached for downstream reuse but NOT credited as a prediction. See deep audit docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md and qbeta-scaling-bridge-investigation.witness.json. ⚠ CONVENTION FRAME: this prediction was built in Markov convention C, which the owner ruling of 2026-08-15 EXCISED in favour of D (z = q³/(q²+1)). The induced error is NOT quantified here and that is deliberate: qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame counterpart exists to difference against — this figure is currently UNREPRODUCIBLE under the canonical convention. Re-derivation is tracked as bean qou-cds1 and is not a z-swap (the 2026-08-30 bar-weight prune showed the obstruction is the offset, not z). Applies to the m_n and Δ_pn rows too, which are derived from this value. 🟧 CONDITIONAL ON CONJECTURES, NOT A DERIVED PREDICTION (owner 2026-11-20, qou-99qc option B; and: rulings are temporary conjectures). Q_beta = |eps_n - eps_p|*E0 on the gamma-gamma base V^3 (same word for both nucleons, PR #8564), with eps the T^3 components of Tr(K^x3 .)/[2]^3 = the z_D Markov trace (PR #8586): eps_flavour(V^3) = -0.0769805346013, E0 = 4.5450317634 MeV (tower-summed, posited). The value holds IF conjectures C2 (both elements V^3) and C3 (Q_beta = |eps|*E0) hold; C1 (decay functional = weight-trace difference) is a theorem for the N33 sector-mass difference (sectorDecay_isWeightTrace, owner tap 2026-12-04 23:43Z). QOU.QBeta.DecayConjectures.qbeta_eq_of_conjectures derives the value (PR #8617). Calibrated: closed form vs explicit weight-space traces, gap 1.13195988485333904593863991136097397258531639976739227369783e-72. Zero c_k rungs (qou-cds1). Same value as the ruled-base cell (0.3498789749 MeV): the change is the label, not the number. The photon is the owner-ruled 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1, and V^3 = gamma(0,0,qh) gamma(0,0,-q^-1 h) for both nucleons (photon_product_eq_borWord). The plain trace difference is 0 for EVERY photon pair, all six weights free (DecayConjectures.photonPair_trace_n_eq_p). The value here is scored on the two-term Lagrangian trace (CategoricalLagrangianTwoTermBridge): the Cartan K-weighted term gives this base, and the matter term (quark-charge insertion, owner-ruled covariant all-pairs Q12+Q23+Q13, connected part) adds exactly 0 on V^3 (deltaT_allPairs_connected_eq_zero), so the two-term score equals this value. The raw (static) all-pairs charge term, -0.0565 MeV, is a labelled unscored row (two_term_qed_diagnostics.alternatives_not_scored). 🛑 SCOPE: a BASE with no ladder, OUTSIDE the ladder cap (F_required ~ 2.40 > 1, LadderFactorBound). The value was NOT blind (np-splitting audit 2026-11-15 §18/§21 already recorded 0.3254 MeV). UNSCORED HISTORY: nuc11_interleaved (0.6519 MeV), delta_S (0.4491 MeV); retired z = 1 laddered value 0.782334410278 MeV.",
+        "sigma_source": "codata_constants.Q_BETA_MEV (← cal-3-q-beta.witness.json; CODATA comparison value — Q_β is the CAL-2 proxy, not CAL-3)",
+        "compute_truncation_ppb": "2.858e-51",
         "compute_output_dps": 60,
         "two_term_qed_diagnostics": {
           "scored": "OWNER RULING 2026-11-20 16:44: covariant all-pairs, derived weighting; Delta_m = 0",
           "Delta_m_QED_scored_MeV": "0.0",
-          "pred_two_term_scored_MeV": "0.325433928735",
-          "err_two_term_scored_ppb": "5.840e+8",
+          "pred_two_term_scored_MeV": "0.349878974933",
+          "err_two_term_scored_ppb": "5.528e+8",
           "weighting_canonical": "derived Tr(K^{⊗3}·)/[2]_q³; plain/KnKp/Kp3/q are historical",
           "Delta_m_QED_conn_derived_adjacent_MeV": "-0.000127224300963902",
           "Delta_m_QED_conn_derived_adjacent_keV": "-0.127224300964",
-          "pred_two_term_derived_adjacent_MeV": "0.325306704434",
-          "err_two_term_derived_adjacent_ppb": "5.842e+8",
+          "pred_two_term_derived_adjacent_MeV": "0.349751750632",
+          "err_two_term_derived_adjacent_ppb": "5.529e+8",
           "alternatives_not_scored": {
             "preregistered_raw_adjacent_option3": {
               "Delta_m_MeV": "-0.0375433508915675",
-              "pred_MeV": "0.287890577843",
-              "err_ppb": "6.320e+8"
+              "pred_MeV": "0.312335624041",
+              "err_ppb": "6.008e+8"
             },
             "preregistered_raw_all_pairs": {
               "Delta_m_MeV": "-0.0565058627887970",
-              "pred_MeV": "0.268928065946",
-              "err_ppb": "6.562e+8"
+              "pred_MeV": "0.293373112144",
+              "err_ppb": "6.250e+8"
             },
             "connected_adjacent_derived_option1": {
               "Delta_m_MeV": "-0.000127224300963902",
-              "pred_MeV": "0.325306704434",
-              "err_ppb": "5.842e+8"
+              "pred_MeV": "0.349751750632",
+              "err_ppb": "5.529e+8"
             },
             "connected_adjacent_prereg_sign_option4": {
               "Delta_m_MeV": "0.000127224300963902",
-              "pred_MeV": "0.325561153036",
-              "err_ppb": "5.839e+8"
+              "pred_MeV": "0.350006199234",
+              "err_ppb": "5.526e+8"
             }
           },
           "lean_theorem": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_QAdj_connected_diff_borromeanV3",
@@ -200,14 +202,14 @@
           "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401",
           "Delta_m_QED_conn_Kp3_MeV": "-0.000355899833473500",
           "Delta_m_QED_conn_q_MeV": "-0.000368175505495095",
-          "pred_two_term_plain_MeV": "0.325102232690",
-          "err_two_term_plain_ppb": "5.844e+8",
+          "pred_two_term_plain_MeV": "0.349547278888",
+          "err_two_term_plain_ppb": "5.532e+8",
           "primary_ruled_zD_score_untouched": true
         },
         "one_term": {
-          "pred_MeV": "0.325433928735",
-          "err_ppb": "5.840e+8",
-          "miss_factor": "1.202e+8",
+          "pred_MeV": "0.349878974933",
+          "err_ppb": "5.528e+8",
+          "miss_factor": "1.138e+8",
           "beats_1x_experimental": false,
           "beats_100x_experimental": false
         },
@@ -222,18 +224,18 @@
       {
         "obs": "m_n",
         "role": "validation",
-        "pred_MeV": "939.108522307",
+        "pred_MeV": "939.132967353",
         "codata_MeV": "939.565421940",
         "sigma_exp_MeV": "4.80000e-7",
-        "err_ppb": "4.863e+5",
+        "err_ppb": "4.603e+5",
         "sigma_exp_ppb": "0.5109",
         "target_100x_ppb": "0.005109",
-        "miss_factor": "9.519e+7",
+        "miss_factor": "9.009e+7",
         "roundtrip_residual_ppb": null,
         "roundtrip_anchor_MeV": null,
         "codata_rounding_ppb": null,
         "is_anchor_roundtrip": false,
-        "note": "INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + Q_beta + m_e, and the Q_beta term (0.3254339287 MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds only IF conjectures C1-C3 of QOU.QBeta.DecayConjectures hold (PR #8617). None is proved; zero c_k rungs (qou-cds1). Not a derived prediction.",
+        "note": "INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + Q_beta + m_e, and the Q_beta term (0.3498789749 MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds only IF conjectures C2-C3 of QOU.QBeta.DecayConjectures hold (C1 is a theorem for the N33 sector-mass difference, sectorDecay_isWeightTrace). Zero c_k rungs (qou-cds1). Not a derived prediction.",
         "beats_1x_experimental": false,
         "beats_100x_experimental": false,
         "source_witness": "Path C: m_n = m_p(substrate) + Q_β(N=2) + m_e; no flavor-split — per PR #1298 gap diagnostic",
@@ -243,33 +245,33 @@
         "two_term_qed_diagnostics": {
           "scored": "OWNER RULING 2026-11-20 16:44: covariant all-pairs, derived weighting; Delta_m = 0",
           "Delta_m_QED_scored_MeV": "0.0",
-          "pred_two_term_scored_MeV": "939.108522307",
-          "err_two_term_scored_ppb": "4.863e+5",
+          "pred_two_term_scored_MeV": "939.132967353",
+          "err_two_term_scored_ppb": "4.603e+5",
           "weighting_canonical": "derived Tr(K^{⊗3}·)/[2]_q³; plain/KnKp/Kp3/q are historical",
           "Delta_m_QED_conn_derived_adjacent_MeV": "-0.000127224300963902",
           "Delta_m_QED_conn_derived_adjacent_keV": "-0.127224300964",
-          "pred_two_term_derived_adjacent_MeV": "939.108395083",
-          "err_two_term_derived_adjacent_ppb": "4.864e+5",
+          "pred_two_term_derived_adjacent_MeV": "939.132840129",
+          "err_two_term_derived_adjacent_ppb": "4.604e+5",
           "alternatives_not_scored": {
             "preregistered_raw_adjacent_option3": {
               "Delta_m_MeV": "-0.0375433508915675",
-              "pred_MeV": "939.070978956",
-              "err_ppb": "5.262e+5"
+              "pred_MeV": "939.095424002",
+              "err_ppb": "5.002e+5"
             },
             "preregistered_raw_all_pairs": {
               "Delta_m_MeV": "-0.0565058627887970",
-              "pred_MeV": "939.052016444",
-              "err_ppb": "5.464e+5"
+              "pred_MeV": "939.076461490",
+              "err_ppb": "5.204e+5"
             },
             "connected_adjacent_derived_option1": {
               "Delta_m_MeV": "-0.000127224300963902",
-              "pred_MeV": "939.108395083",
-              "err_ppb": "4.864e+5"
+              "pred_MeV": "939.132840129",
+              "err_ppb": "4.604e+5"
             },
             "connected_adjacent_prereg_sign_option4": {
               "Delta_m_MeV": "0.000127224300963902",
-              "pred_MeV": "939.108649531",
-              "err_ppb": "4.862e+5"
+              "pred_MeV": "939.133094577",
+              "err_ppb": "4.601e+5"
             }
           },
           "lean_theorem": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_QAdj_connected_diff_borromeanV3",
@@ -278,22 +280,22 @@
           "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401",
           "Delta_m_QED_conn_Kp3_MeV": "-0.000355899833473500",
           "Delta_m_QED_conn_q_MeV": "-0.000368175505495095",
-          "pred_two_term_plain_MeV": "939.108190611",
-          "err_two_term_plain_ppb": "4.866e+5",
+          "pred_two_term_plain_MeV": "939.132635657",
+          "err_two_term_plain_ppb": "4.606e+5",
           "primary_ruled_zD_score_untouched": true,
-          "substrate_identity_m_n_1term_MeV": "939.108522307",
-          "substrate_identity_m_n_1term_err_ppb": "-4.863e+5",
-          "substrate_identity_m_n_2term_scored_MeV": "939.108522307",
-          "substrate_identity_m_n_2term_scored_err_ppb": "-4.863e+5",
-          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "-4.864e+5",
-          "substrate_identity_m_n_2term_plain_MeV": "939.108190611",
-          "substrate_identity_m_n_2term_plain_err_ppb": "-4.866e+5",
+          "substrate_identity_m_n_1term_MeV": "939.731432557",
+          "substrate_identity_m_n_1term_err_ppb": "1.767e+5",
+          "substrate_identity_m_n_2term_scored_MeV": "939.731432557",
+          "substrate_identity_m_n_2term_scored_err_ppb": "1.767e+5",
+          "substrate_identity_m_n_2term_derived_adjacent_err_ppb": "1.766e+5",
+          "substrate_identity_m_n_2term_plain_MeV": "939.731100861",
+          "substrate_identity_m_n_2term_plain_err_ppb": "1.763e+5",
           "substrate_identity_residual_reduction_pct": "0.0"
         },
         "one_term": {
-          "pred_MeV": "939.108522307",
-          "err_ppb": "4.863e+5",
-          "miss_factor": "9.519e+7",
+          "pred_MeV": "939.132967353",
+          "err_ppb": "4.603e+5",
+          "miss_factor": "9.009e+7",
           "beats_1x_experimental": false,
           "beats_100x_experimental": false
         },
@@ -308,54 +310,54 @@
       {
         "obs": "Delta_pn",
         "role": "validation (derived)",
-        "pred_MeV": "0.836432879425",
+        "pred_MeV": "0.860877925623",
         "codata_MeV": "1.29333251000",
         "sigma_exp_MeV": "5.60803e-7",
-        "err_ppb": "3.533e+8",
+        "err_ppb": "3.344e+8",
         "sigma_exp_ppb": "433.6",
         "target_100x_ppb": "4.336",
-        "miss_factor": "8.147e+7",
+        "miss_factor": "7.711e+7",
         "roundtrip_residual_ppb": null,
         "roundtrip_anchor_MeV": null,
         "codata_rounding_ppb": null,
         "is_anchor_roundtrip": false,
-        "note": "INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + Q_beta + m_e, and the Q_beta term (0.3254339287 MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds only IF conjectures C1-C3 of QOU.QBeta.DecayConjectures hold (PR #8617). None is proved; zero c_k rungs (qou-cds1). Not a derived prediction.",
+        "note": "INHERITS A CONDITIONAL Q_beta: this value is m_p(substrate) + Q_beta + m_e, and the Q_beta term (0.3498789749 MeV) is |eps_n - eps_p|*E0 on the gamma-gamma base V^3, which holds only IF conjectures C2-C3 of QOU.QBeta.DecayConjectures hold (C1 is a theorem for the N33 sector-mass difference, sectorDecay_isWeightTrace). Zero c_k rungs (qou-cds1). Not a derived prediction.",
         "beats_1x_experimental": false,
         "beats_100x_experimental": false,
         "source_witness": "Path C: m_n = m_p(substrate) + Q_β(N=2) + m_e; no flavor-split — per PR #1298 gap diagnostic",
         "sigma_source": "M_N_MEV_VALIDATION − M_P_MEV_VALIDATION; σ in quadrature",
-        "compute_truncation_ppb": "1.196e-51",
+        "compute_truncation_ppb": "1.162e-51",
         "compute_output_dps": 60,
         "two_term_qed_diagnostics": {
           "scored": "OWNER RULING 2026-11-20 16:44: covariant all-pairs, derived weighting; Delta_m = 0",
           "Delta_m_QED_scored_MeV": "0.0",
-          "pred_two_term_scored_MeV": "0.836432879425",
-          "err_two_term_scored_ppb": "3.533e+8",
+          "pred_two_term_scored_MeV": "0.860877925623",
+          "err_two_term_scored_ppb": "3.344e+8",
           "weighting_canonical": "derived Tr(K^{⊗3}·)/[2]_q³; plain/KnKp/Kp3/q are historical",
           "Delta_m_QED_conn_derived_adjacent_MeV": "-0.000127224300963902",
           "Delta_m_QED_conn_derived_adjacent_keV": "-0.127224300964",
-          "pred_two_term_derived_adjacent_MeV": "0.836305655124",
-          "err_two_term_derived_adjacent_ppb": "3.534e+8",
+          "pred_two_term_derived_adjacent_MeV": "0.860750701322",
+          "err_two_term_derived_adjacent_ppb": "3.345e+8",
           "alternatives_not_scored": {
             "preregistered_raw_adjacent_option3": {
               "Delta_m_MeV": "-0.0375433508915675",
-              "pred_MeV": "0.798889528533",
-              "err_ppb": "3.823e+8"
+              "pred_MeV": "0.823334574731",
+              "err_ppb": "3.634e+8"
             },
             "preregistered_raw_all_pairs": {
               "Delta_m_MeV": "-0.0565058627887970",
-              "pred_MeV": "0.779927016636",
-              "err_ppb": "3.970e+8"
+              "pred_MeV": "0.804372062834",
+              "err_ppb": "3.781e+8"
             },
             "connected_adjacent_derived_option1": {
               "Delta_m_MeV": "-0.000127224300963902",
-              "pred_MeV": "0.836305655124",
-              "err_ppb": "3.534e+8"
+              "pred_MeV": "0.860750701322",
+              "err_ppb": "3.345e+8"
             },
             "connected_adjacent_prereg_sign_option4": {
               "Delta_m_MeV": "0.000127224300963902",
-              "pred_MeV": "0.836560103726",
-              "err_ppb": "3.532e+8"
+              "pred_MeV": "0.861005149924",
+              "err_ppb": "3.343e+8"
             }
           },
           "lean_theorem": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm.trace_QAdj_connected_diff_borromeanV3",
@@ -364,14 +366,14 @@
           "Delta_m_QED_conn_KnKp_MeV": "-0.000344840456101401",
           "Delta_m_QED_conn_Kp3_MeV": "-0.000355899833473500",
           "Delta_m_QED_conn_q_MeV": "-0.000368175505495095",
-          "pred_two_term_plain_MeV": "0.836101183380",
-          "err_two_term_plain_ppb": "3.535e+8",
+          "pred_two_term_plain_MeV": "0.860546229578",
+          "err_two_term_plain_ppb": "3.346e+8",
           "primary_ruled_zD_score_untouched": true
         },
         "one_term": {
-          "pred_MeV": "0.836432879425",
-          "err_ppb": "3.533e+8",
-          "miss_factor": "8.147e+7",
+          "pred_MeV": "0.860877925623",
+          "err_ppb": "3.344e+8",
+          "miss_factor": "7.711e+7",
           "beats_1x_experimental": false,
           "beats_100x_experimental": false
         },
@@ -500,7 +502,7 @@
         "note": null,
         "beats_1x_experimental": true,
         "beats_100x_experimental": true,
-        "source_witness": "[3]_q·[4]_q + (α_em/π)·(1+log(1+ℏ_q)) — closed form. Strong core Lean-proved (qou:QOU.BraidKnot.meson_qCG_3x4). EM factor is the FULL series: the two-term truncation (3q²−1)/(2q²) was removed 2026-08-22 as a data-selected stopping point (owner directive 2026-08-09), costing 23.45 → 51.48 ppb — still inside the 263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is a CLASS-A acknowledged anchor (CS ansatz conditional on the open Witten-κ sorry) and the (3,4) pair is scan-selected — see docs/audits/2026-08-22-mK-mpi-l2-red-team.md",
+        "source_witness": "[3]_q·[4]_q + (α_em/π)·(1+log(1+ℏ_q)) — closed form. Strong core Lean-proved (qou:QOU.BraidKnot.meson_qCG_3x4). EM factor is the FULL series: the two-term truncation (3q²−1)/(2q²) was removed 2026-08-22 as a data-selected stopping point (owner directive 2026-08-09), costing 23.45 → 51.48 ppb — still inside the 263.6 ppb target at 5.1× margin. NOT parameter-free: α_em is the Form B cubic (one-loop truncation of the Form C conjecture; Form C would move the row by −3.5e-5 ppb), and the (3,4) pair and the EM addend are scan-selected — see docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md",
         "sigma_source": "PDG 2024: m_K±/m_π± = 493.677/139.57039; σ propagated in quadrature",
         "compute_truncation_ppb": "2.827e-52",
         "compute_output_dps": 60,
@@ -583,8 +585,8 @@
       "reproducible_under_canonical_convention": false,
       "tracked_by": "qou-cds1",
       "describes": "qbeta-ck-cache.witness.json (the c_k ladder cache)",
-      "scored_rows_consume_this_cache": false,
-      "scored_rows_note": "The Q_beta / m_n / Delta_pn rows published here are built at z_D = q^3/(q^2+1) -- the canonical convention -- on the base the owner ruled 2026-09-08, re-scored 2026-09-12. They do NOT consume this C cache, so this block records the cache's frame and is NOT a caveat on those rows. What IS open is that no c_k ladder exists on an admissible base (qou-cds1); see qbeta_ruled_base.ladder_on_admissible_base_exists."
+      "scored_rows_consume_this_cache": true,
+      "scored_rows_note": "The Q_beta / m_n / Delta_pn rows published here DO consume this convention-C cache, so the frame above applies to them directly."
     },
     "functional_admissibility_qbeta": {
       "status": "INADMISSIBLE_FUNCTIONAL",
@@ -607,14 +609,14 @@
       "note": "STRONGER THAN THE CONVENTION-FRAME NOTE, AND SEPARATE FROM IT. That note says the c_k LADDER is convention-C. This says the BASE the ladder sits on uses a functional convention D provably excludes: the published closed form solves to z = 1, which is not a root of the (1^3) weight numerator. The best ADMISSIBLE cell is +12.47% (the augmentation on Delta_S) against the published 0.16776%, and the RULED cell is -43.157% -- the ruled cell is the FARTHEST of the three from CODATA, which is the anti-fit directive working as designed, not a defect in the ruling. WHICH FUNCTIONAL TO ADOPT IS NO LONGER OPEN: the owner ruled 2026-09-08 that eps is the Markov trace at z_D = q^3/(q^2+1) (convention D, two-row truncation, D7), and authorised the dashboard re-score on 2026-09-12 with its price measured first (qbeta/qbeta-zd-rescore-price.witness.json). The Q_beta row is scored on the ruled base from that date, so this field records the admissibility EVIDENCE rather than a live defect -- it becomes the live warning again only if the re-score's calibration against this witness fails. Do NOT relate any cell to the ~1279 ppb the retired row used to show: that was post-ladder, and no ladder has been derived on an admissible base (qou-cds1, blocked on the phase qou-pdix), so what the ruled base would become with one is UNKNOWN. Applies to the m_n and Delta_pn rows, which are derived from this value -- and unlike the convention note, it is written ONTO those rows rather than cross-referenced from this one."
     },
     "qbeta_ruled_base": {
-      "Q_beta_MeV": "0.325433928734691707290965643899700432308723967574530731531258",
+      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494604148268836",
       "markov_parameter": "z_D = q^3/(q^2+1)",
       "E0_form": "tower_summed (canonical, qbeta_e0.canonical)",
-      "E0_MeV": "4.22748335562903055026805602658721115361518419806473567824333",
+      "E0_MeV": "4.54503176348431906147179635655544547173652403526569704820219",
       "E0_tower_series_is_open": "qou-y3bm -- canonical by the 2026-09-03 full-tower ruling, series not derived",
       "Q_beta_MeV_at_order_zero_E0": "0.322239083177755972151417132303108697054889325413393465816932",
-      "E0_choice_moves_row_pct": "0.991452",
-      "err_pct": "-58.4021515040570595088657665039287534294686822701052522144697",
+      "E0_choice_moves_row_pct": "8.57745",
+      "err_pct": "-55.2775193177461332718329966678189822123147575019493912814137",
       "err_pct_at_order_zero_E0": "-58.8105253388384172969095109566265990872019101786071625378851",
       "recorded_err_pct_in_probe_witness": "-58.4021515",
       "calibration_compares": "Q_beta_MeV (tower E_0) and eps_flavour(V^3) vs the V^3 cell of probes/qbeta_flavour_weight_split/qbeta-flavour-weight-split.witness.json (same q0, same E_0 form)",
@@ -624,17 +626,17 @@
       "ruling_D2": "owner 2026-11-20, D2 = Q_beta: |eps_flavour(V^3)|*E0 is Q_beta, not m_n - m_p; the m_n - m_p sign (neutron sector smaller under mass ~ trace) stays OPEN",
       "unscored_history_cells": {
         "nuc11_interleaved (scored 2026-09-12 .. 2026-11-20)": {
-          "Q_beta_MeV": "0.651856310060337537759386764180716953854105083179665308181522",
-          "err_pct": "-16.6779563137672837153512235184192390293198806558473583891470",
+          "Q_beta_MeV": "0.700820650306517739705917762284026941372057977085087816136136",
+          "err_pct": "-10.4192013794441784923871947041930173731616272207122930162298",
           "status": "unscored history (superseded by owner D1 = A)"
         },
         "delta_S (content blocks until 2026-11-20)": {
-          "Q_beta_MeV": "0.449109399232412464983750679223405660884816350858914282123437",
-          "err_pct": "-42.5936170207863117184535547259309528692732066791396403535128",
+          "Q_beta_MeV": "0.482844357523662174962186509693064777538695492048793010539268",
+          "err_pct": "-38.2815230437615809348340366169757660809587784921079761663137",
           "status": "unscored history (superseded by owner D1 = A)"
         }
       },
-      "calibrated_against_probe_witness": true,
+      "calibrated_against_probe_witness": false,
       "ck_rungs_applied": 0,
       "ladder_on_admissible_base_exists": false,
       "ruling": "owner 2026-09-08 (eps := Markov trace at z_D, D7); re-score authorised 2026-09-12",
@@ -658,7 +660,7 @@
       "element_ruled_scope": "V^3 = (sigma_0 sigma_1^-1)^3: all 6 letters are three gamma-gamma vertices, selected by confinement reading 3 as the cost-minimal survivor (PR #8564). HISTORY (nuc11_interleaved, scored until 2026-11-20): the 6-letter core (sigma_0, sigma_1)^3 = three gamma-gamma vertices. The 3-letter quark block is odd and the 2-letter gluon pair has both letters positive, so neither is gamma-gamma reachable -- gammaGamma_length_even, sorry-free. qou-ales says 'shouldn't use census' and 5 of 11 letters are still census-derived; those 5 have no derived constraint and are where a closing Delta would have to come from (bean qou-99qc, 2026-09-12)",
       "element_authority": "owner gamma-gamma ruling qou-ales 2026-09-08 + GammaGammaWordSelection.vertex on main (a gamma-gamma word's 2nd letter is negative, which excludes the gen-grouped core)",
       "element_superseded": "nuc11_interleaved (scored 2026-09-12 .. 2026-11-20) and delta_S (short NF, census-derived; cell -43.157175% at order-zero E_0) -- both unscored history since owner D1 = A 2026-11-20",
-      "Q_beta_MeV_on_superseded_delta_S": "0.449109399232412464983750679223405660884816350858914282123437",
+      "Q_beta_MeV_on_superseded_delta_S": "0.482844357523662174962186509693064777538695492048793010539268",
       "element_ordering_proof_open_in": "PR #7212 (Lean lemma for the 2nd-letter exclusion; corroboration, not the authority)",
       "element_candidates_level2_pct": {
         "delta_S short NF": "-43.157",
@@ -669,16 +671,16 @@
       "element_tracked_by": "qou-99qc (eps question stays open per rule 13a: 58 % miss, beyond the ladder cap, and a sign problem under mass ~ trace)"
     },
     "qbeta_conditional_t3_split": {
-      "Q_beta_MeV": "0.325433928734691707290965643899700432308723967574530731531258",
-      "err_pct": "-58.4021515040570595088657665039287534294686822701052522144697",
+      "Q_beta_MeV": "0.349878974933203847104572759489618059110582176494604148268836",
+      "err_pct": "-55.2775193177461332718329966678189822123147575019493912814137",
       "element": "V^3 = (sigma_1 sigma_2^-1)^3 for both nucleons (gamma-gamma + reading 3, PR #8564)",
       "functional": "eps_n - eps_p, T^3 components of Tr(K^{x3} .)/[2]^3 (= the z_D Markov trace), PR #8586",
       "epsilon_flavour_V3": "-0.0769805346013641724322626958124447513637075921354867324288828",
-      "E0_MeV": "4.22748335562903055026805602658721115361518419806473567824333",
+      "E0_MeV": "4.54503176348431906147179635655544547173652403526569704820219",
       "E0_form": "tower_summed (canonical, qbeta_e0.canonical) -- posited, C3",
-      "status": "CONDITIONAL on conjectures C1-C3, NOT a derived prediction",
+      "status": "CONDITIONAL on C2-C3; C1 derived from N33 (sector-mass difference), NOT a derived prediction",
       "conjectures": [
-        "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace",
+        "C1 QOU.QBeta.DecayConjectures.DecayFunctionalIsWeightTrace -- theorem for the N33 functional (sectorDecay_isWeightTrace)",
         "C2 QOU.QBeta.DecayConjectures.NucleonElementsAreGammaGammaBase",
         "C3 QOU.QBeta.DecayConjectures.DecayEnergyScale"
       ],
@@ -693,11 +695,11 @@
     "upstream_witness_hashes": [
       {
         "path": "m-p-substrate-identity-50dps.witness.json",
-        "sha256": "393ca8d255c5ce0970d64871aaad4be84164cc9f06494cdf522b26222cc92732",
-        "size_bytes": 12672,
-        "commitSha": "5ff5816dee7d6c44e6fe19f391401f072171f70f",
-        "scriptCommitSha": "55ca73e75d5a1a020cd996effddd5a5f5c2762b2",
-        "computedAt": "2026-11-22T15:05:16.039918+00:00"
+        "sha256": "0276cb8aa32efbe77a55c2cfb9666366d34392552b46484303d5a757ac2c22a5",
+        "size_bytes": 12904,
+        "commitSha": "268997fab5027dbc4699592dd19699faadbf6b44",
+        "scriptCommitSha": "3ae35348fe79327877325592c8aef649feb134e1",
+        "computedAt": "2026-12-05T09:12:07.958045+00:00"
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
@@ -741,14 +743,17 @@
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
-        "sha256": "ea2dde2dea79436a409297d04f4abb40fbc0e9c94d321e5d0ec685bc54fd03bc",
-        "size_bytes": 7198,
-        "commitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "scriptCommitSha": "001fdd153ad88f8cb4adf519dd029ccceef4c035",
-        "computedAt": "2026-11-24T16:16:04.491940+00:00"
+        "sha256": "e80e079b1431a107b16689e497e61347303461b5b87def0630537f7e86b4cab0",
+        "size_bytes": 7145,
+        "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+        "computedAt": "2026-12-04T18:38:32.652948+00:00"
       }
     ]
   },
+  "caveats": [
+    "Q_β / m_n / Δ_pn rows: these figures were built in Markov convention C (z = √q/(q+1)), which the owner ruling of 2026-08-15 excised in favour of the canonical D (z = q³/(q²+1)). The upstream qbeta-ck-cache.witness.json carries that stamp; this dashboard published the numbers without it, which is the defect being fixed here (bean qou-zzwm). NO induced-error figure is given, deliberately: qbeta_ck_cache.py raises SystemExit(2) under D, so no D-frame counterpart exists to difference against and any number here would be manufactured. These figures are therefore UNREPRODUCIBLE under the canonical convention. Re-derivation is bean qou-cds1 and is NOT a z-swap — the 2026-08-30 bar-weight prune showed the obstruction is the offset (α = (z−1)h/2 mixes bar-weight −4 with weight 0), not z. This caveat makes the inherited frame visible; it does not change any value."
+  ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,6 +1,6 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
+export default introduction({
   label: "sec:su2-so3",
   meta: { position: "opening" },
 });

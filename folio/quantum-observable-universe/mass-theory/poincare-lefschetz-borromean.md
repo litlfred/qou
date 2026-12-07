@@ -53,7 +53,7 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 
 - [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](borromean-bloch-group-element.md)
   — K-theoretic regulator route to the same $8G$
-- [Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume)](#prop:reeb-bundle-complement-equals-volume)
+- [Reeb-bundle complement is the JSJ-graded volume sum (Reeb-bundle face of mass-volume)](#conj:reeb-bundle-complement-equals-volume)
   — Reeb-pairing volume route (third route to $8G$)
 - [$\mathrm{Vol}(K)$ as a motivic period: the Bloch--Wigner regulator reading of $\tau_{\mathrm{arch}}$](#rem:vol-as-motivic-period)
   — motivic framing tying all three routes together

@@ -132,19 +132,30 @@ structure CutEvaluation (R : Type*) (K : Type*) [LE K] where
   cut : R → Cut K
 
 /-- **The one non-constructive axiom of QOU (Lawvere `coev = 0`).** Every
-observable's cut is located. Results that need it take `[Coev E]`. -/
+observable's cut is located.
+
+Owner ruling 2026-11-30 ("push coev"): no theorem takes `[Coev E]`. Locatedness of
+a particular observable is proved from an explicit modulus over an Archimedean `K`
+(`Cut.Located`, e.g. by bisection), and a comparison with experiment needs only a
+finite resolution (`Cut.WithinResolution.abs_sub_le`). `Coev` remains only as the
+hypothesis of named conjectures (exact identities between transcendental
+quantities, or rate-free limits such as the `N → ∞` volume conjecture). -/
 class Coev {R : Type*} (E : CutEvaluation R K) : Prop where
   located : ∀ r : R, (E.cut r).Located
 
-/-- Under `Coev`, each observable has at most one exact value in `K`. -/
-theorem Coev.unique_value {R : Type*} (E : CutEvaluation R K) [Coev E] (r : R)
-    {x y : K} (hx : (E.cut r).Contains x) (hy : (E.cut r).Contains y) : x = y :=
-  (Coev.located (E := E) r).eq_of_contains hx hy
+namespace Cut
 
-/-- Under `Coev`, every observable is known to every positive resolution. -/
-theorem Coev.withinResolution {R : Type*} (E : CutEvaluation R K) [Coev E] (r : R)
-    {ε : K} (hε : 0 < ε) : (E.cut r).WithinResolution ε :=
-  Coev.located (E := E) r ε hε
+/-- **Finite-resolution comparison, no axiom.** At resolution `ε`, any two values
+a cut contains differ by at most `ε`. This is all a comparison with experiment
+needs (`σ_pred ≤ σ_exp/100`). -/
+theorem WithinResolution.abs_sub_le {c : Cut K} {ε : K} (h : c.WithinResolution ε)
+    {x y : K} (hx : c.Contains x) (hy : c.Contains y) : |x - y| ≤ ε := by
+  obtain ⟨a, b, ha, hb, hab⟩ := h
+  have h1 := hx.1 a ha; have h2 := hx.2 b hb
+  have h3 := hy.1 a ha; have h4 := hy.2 b hb
+  rw [abs_le]; constructor <;> linarith
+
+end Cut
 
 /-! ### Adic cuts (max-quantale case) -/
 

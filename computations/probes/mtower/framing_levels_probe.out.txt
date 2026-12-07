@@ -1,0 +1,9 @@
+theta_+ = [2] z_D = q**2   theta_- = [2](z_D - h) = q**(-2)
+m=0: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q + 1/q = [2]*theta_+^m: True
+m=1: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q**3 + q = [2]*theta_+^m: True
+m=2: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q**5 + q**3 = [2]*theta_+^m: True
+m=3: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q**7 + q**5 = [2]*theta_+^m: True
+m=4: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q**9 + q**7 = [2]*theta_+^m: True
+m=5: normalised value = q + 1/q   per-strand-normalised raw [2]^n * tau = q**11 + q**9 = [2]*theta_+^m: True
+K_m = q^-1 * theta_+^-m: [True, True, True, True, True, True]
+negative framings m = -1..-4: K = [q, q**3, q**5, q**7] (>= q > 1: ln(1+xK) does not tend to 0)

@@ -27,9 +27,9 @@
   -- Ref: [leitner2026] bean el8w tranche 5 — Watson uniqueness brick 2
 -/
 
-import MathlibExt.StirlingUpperBound
+import QOU.Transcendental.MathlibExt.StirlingUpperBound
 
-namespace QOU.Mathlib.Borel
+namespace Borel
 
 open scoped Nat
 open Real
@@ -116,4 +116,4 @@ theorem gevrey1_remainder_expDecay {C x a : ℝ}
     _ = C * Real.exp 2 / Real.sqrt x * Real.exp (-1 / x) := by
         rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]; ring
 
-end QOU.Mathlib.Borel
+end Borel

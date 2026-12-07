@@ -24,7 +24,7 @@
   the `log N` and the `½` in the correction come from.
 
   WHAT THIS FILE CONTRIBUTES.  The exact value any such refinement must
-  reproduce at the far endpoint.  From `QOU.MathlibExt.prod_two_sin_pi_div`
+  reproduce at the far endpoint.  From `MathlibExt.prod_two_sin_pi_div`
   (`∏_{j=1}^{N-1} 2 sin(jπ/N) = N`),
 
       kashaevProd N (N-1) = N²,        equivalently   s_{N-1} = −log N.
@@ -39,9 +39,11 @@
   -- Ref: [leitner2026] QOU/MathlibExt/RootsOfUnityProduct.lean
   -- Ref: [leitner2026] QOU/Knot/Clausen.lean          (the O(log N) estimate)
   -- Ref: [leitner2026] computations/probes/one_loop_c_sigma_tetrahedral_probe.py
+
+Archimedean step: T2 kashaevProd_endpoint (∏ 2 sin(jπ/N) = N, the far endpoint).
 -/
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
-import MathlibExt.RootsOfUnityProduct
+import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
 
 namespace QOU.Knot.FigureEightVolume
 
@@ -74,7 +76,7 @@ theorem kashaevProd_endpoint {N : ℕ} (hN : N ≠ 0) :
     _ = (∏ j ∈ Finset.Ico 1 N, (2 * Real.sin ((j : ℝ) * π / N))) ^ 2 :=
         Finset.prod_pow _ _ _
     _ = (N : ℝ) ^ 2 := by
-        rw [QOU.MathlibExt.prod_two_sin_pi_div N hN]
+        rw [MathlibExt.prod_two_sin_pi_div N hN]
 
 /-- The same as a statement about `s_k`: `s_{N-1} = −log N`, where
 `s_k = −∑_{j=1}^k log(2 sin(jπ/N))`.  This is the value the refined
@@ -97,7 +99,7 @@ theorem sum_log_two_sin_endpoint {N : ℕ} (hN : N ≠ 0) :
     have := Real.sin_pos_of_pos_of_lt_pi hjpos hjlt
     linarith
   rw [← Real.log_prod _ _ (fun j hj => ne_of_gt (hpos j hj))]
-  rw [QOU.MathlibExt.prod_two_sin_pi_div N hN]
+  rw [MathlibExt.prod_two_sin_pi_div N hN]
 
 /-- The single-factor reflection `sin((N−i)π/N) = sin(iπ/N)`, from
 `sin(π − x) = sin x`. -/

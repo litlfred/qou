@@ -5,7 +5,7 @@
   "computation": "zhabiro-physical-z-pin",
   "scriptFile": "zhabiro_physical_z_pin.py",
   "scriptHash": "bf58f4acffb2",
-  "contentBlock": "prop:mass-endomorphism-tower",
+  "contentBlock": "conj:mass-endomorphism-tower",
   "description": "Pins the physical brane-tower variable z = |V\u0302_i^full| (additive Wedderburn traced volume per generator) from production witnesses and compares the SUPERSEDED compact q-dilog \u03a6_q (brane-legacy) against the PRODUCTION symmetric \u2212Li\u2082^q(\u2212z) (li2q) at each physical z_i. At every z_i (all < 1) \u03a6_q is convergent-but-enormous (10\u00b2\u201310\u2076) while \u2212Li\u2082^q(\u2212z) is O(1): wiring per-generator \u03a6_q regresses the mass table (the \u2212737 MeV isospin pathology); the production li2q form is bounded. The z-Habiro / \u03a6_q bridge has no non-regressing production continuation \u2014 the n\u22c6 level-selection rule is refuted across all six probed families.",
   "parameters": {
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",

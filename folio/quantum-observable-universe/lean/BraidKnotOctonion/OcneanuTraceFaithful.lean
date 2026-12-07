@@ -44,7 +44,7 @@ LaTeX label: `thm:ocneanu-trace-faithful`
 
 namespace QOU.SchurWeyl
 
-open YoungDiagram Finset QOU.Mathlib
+open YoungDiagram Finset QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion
 open Polynomial (C X eval)
 
 variable {K : Type*} [Field K]
@@ -173,7 +173,7 @@ theorem ocneanuNumPoly_ne_zero {q : K} (hq0 : q ≠ 0) (hq21 : q ^ 2 ≠ 1) (ν 
 theorem ocneanuWeight_ne_zero_iff {q : K} (hgen : ∀ k : ℤ, k ≠ 0 → ((q ^ 2 : K)) ^ k ≠ 1)
     (z : K) (ν : YoungDiagram) :
     ocneanuWeight q z ν ≠ 0 ↔ (ocneanuNumPoly q ν).eval z ≠ 0 := by
-  rw [ocneanuNumPoly_eval, ocneanuWeight, div_ne_zero_iff]
+  rw [ocneanuNumPoly_eval, ocneanuWeight_eq_div, div_ne_zero_iff]
   exact ⟨fun h => h.1, fun h => ⟨h, ocneanuDen_ne_zero hgen ν⟩⟩
 
 namespace SeminormalRep

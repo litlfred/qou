@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cohn1963",
+  "type": "article-journal",
+  "title": "A remark on the Birkhoff-Witt theorem",
+  "author": [
+    {
+      "family": "Cohn",
+      "given": "P. M."
+    }
+  ],
+  "container-title": "Journal of the London Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "volume": "s1-38",
+  "issue": "1",
+  "page": "197-203",
+  "DOI": "10.1112/jlms/s1-38.1.197"
+}

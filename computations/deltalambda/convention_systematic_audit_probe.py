@@ -103,10 +103,13 @@ EXPECT_C = {"T": mp.mpf("-1.769"), "3He": mp.mpf("-1.405")}   # #4404 baseline, 
 CANON = ("proton", "abs", "bring_color_weighted")
 
 
-def chis(word, qf):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, qf)}
+def chis(word, q_mp):
+    dps = mp.mp.dps
+    q_s = mp.nstr(q_mp, dps + 5)
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(9, f, q_s, dps)}
 
 
 def d2_for(Z, N, anchor, trace, pnconv, ycache):
@@ -117,7 +120,7 @@ def d2_for(Z, N, anchor, trace, pnconv, ycache):
     Y = ycache[anchor]
 
     def g_of(sub):
-        return chis([x for x in full if x[2] % 3 != 2 or x[2] in sub], float(q))
+        return chis([x for x in full if x[2] % 3 != 2 or x[2] in sub], q)
 
     ce, ca, cb, cab = g_of(set()), g_of({ga}), g_of({gb}), g_of({ga, gb})
     blocks = sorted(set(ce) & set(ca) & set(cb) & set(cab) & set(Y))
@@ -148,8 +151,8 @@ def main() -> int:
             cells[key] = {"d2": mp.nstr(d2, 20), "cl3_MeV": mp.nstr(cl3, 20),
                           "submodular": bool(d2 < 0)}
             mark = "   ← CANONICAL" if (anchor, trace, pnconv) == CANON else ""
-            print(f"   {anchor:<8}{trace:<8}{pnconv:<24}{float(d2):>+14.6f}"
-                  f"{float(cl3):>+13.4f}{mark}")
+            print(f"   {anchor:<8}{trace:<8}{pnconv:<24}{float(d2):>+14.6f}"  # float64-ok: display-only print
+                  f"{float(cl3):>+13.4f}{mark}")  # float64-ok: display-only print
             if (anchor, trace, pnconv) == CANON:
                 canon_vals[name] = cl3
 
@@ -164,12 +167,12 @@ def main() -> int:
         delta_C = canon_m - EXPECT_C[name]
         gates_ok = gates_ok and len(vals) == 8
 
-        print(f"   canonical cl₃ = {float(canon_m):+.4f}  (convention D)"
-              f"   vs #4404 convention-C {float(EXPECT_C[name]):+.3f}"
-              f"   Δ = {float(delta_C):+.4f}"
-              f" ({float(delta_C / EXPECT_C[name])*100:+.1f}%)")
-        print(f"   SPREAD across all 8 conventions: [{float(lo):+.4f}, {float(hi):+.4f}]"
-              f"  = {float(spread)*100:.2f}% of canonical")
+        print(f"   canonical cl₃ = {float(canon_m):+.4f}  (convention D)"  # float64-ok: display-only print
+              f"   vs #4404 convention-C {float(EXPECT_C[name]):+.3f}"  # float64-ok: display-only print
+              f"   Δ = {float(delta_C):+.4f}"  # float64-ok: display-only print
+              f" ({float(delta_C / EXPECT_C[name])*100:+.1f}%)")  # float64-ok: display-only print
+        print(f"   SPREAD across all 8 conventions: [{float(lo):+.4f}, {float(hi):+.4f}]"  # float64-ok: display-only print
+              f"  = {float(spread)*100:.2f}% of canonical")  # float64-ok: display-only print
         print(f"   sign (door verdict) constant across conventions: {len(signs) == 1}")
         # marginal effect of each factor, holding the other two at canonical
         def cell(a, t, pn):
@@ -182,7 +185,7 @@ def main() -> int:
         }
         print("   marginal effect of each choice (others held canonical):")
         for k, v in sorted(marg.items(), key=lambda kv: -kv[1]):
-            print(f"      {k:<14} {float(v)*100:>10.4f}%")
+            print(f"      {k:<14} {float(v)*100:>10.4f}%")  # float64-ok: display-only print
         spreads[name] = spread
         results[name] = {"cells": cells,
                          "marginal_effects": {k: mp.nstr(v, 20)
@@ -199,11 +202,11 @@ def main() -> int:
 
     print("\n" + "=" * 94)
     print(" RESULT")
-    print(f"  * Largest convention spread on cl₃: {float(worst)*100:.2f}% of the canonical value.")
+    print(f"  * Largest convention spread on cl₃: {float(worst)*100:.2f}% of the canonical value.")  # float64-ok: display-only print
     print(f"  * The SIGN (hence the μ₃ door verdict) is convention-invariant: {sign_ok}.")
     print("")
     print(f"  => Every MAGNITUDE claim in the A=3 arc carries an undeclared systematic floor")
-    print(f"     of ~{float(worst)*100:.4f}% from THESE THREE choices. Under the excised convention C")
+    print(f"     of ~{float(worst)*100:.4f}% from THESE THREE choices. Under the excised convention C")  # float64-ok: display-only print
     print(f"     the same probe measured 7.7% — that figure is a C artifact (see module docstring).")
     print(f"  => Every SIGN claim is safe: the exclusions, the sign rule, and the door verdict")
     print(f"     do not move.")

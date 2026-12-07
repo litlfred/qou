@@ -61,6 +61,8 @@ items under the `2026-11-20..22` owner rulings (`docs/coordination/owner-rulings
 -- Ref: [colemanglashow1961] Coleman & Glashow, Phys. Rev. Lett. 6 (1961) 423.
 -/
 
+noncomputable section
+
 namespace QOU.StandardModel.HopfFramingAndHirzebruchDefect
 
 open Matrix
@@ -329,8 +331,8 @@ theorem hypercharge_of_ribbon [CharZero K]
     QOU.StandardModel.AnomalyFreeHypercharge.IsChiralSolution h.ribbonCharges ∧
       (h.ribbonCharges.yQ = 1 / 6 ∨ h.ribbonCharges.yQ = -1 / 6) :=
   let r := QOU.StandardModel.AnomalyFreeHypercharge.anomalyFree_neutral_forces_hypercharge
-    h.ribbonCharges h.anomalyFree h.neutral
-  ⟨r.1, r.2.1⟩
+    (isUnit_iff_ne_zero.mpr (by norm_num)) h.ribbonCharges h.anomalyFree h.neutral
+  ⟨r.1, by simpa only [Ring.inverse_eq_inv, one_div, one_mul, neg_mul, neg_div] using r.2.1⟩
 
 /-! ## Section 4: Charge-Value-Free U-Spin Coleman–Glashow Theorem (`qou-pwz4`, `qou-krgl`) -/
 

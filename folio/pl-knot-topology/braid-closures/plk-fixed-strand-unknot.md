@@ -1,1 +1,0 @@
-If $r$ is a fixed point of the :refterm[strand permutation]{#strand-permutation} $\pi_w$, the component of the :refterm[geometric braid closure]{#geometric-braid-closure} through strand $r$ is :refterm[Δ-equivalent]{#delta-equivalence} to the :refterm[unknot]{#unknot}.

@@ -7,7 +7,6 @@ export default proposition({
     "Kummer specialisation: the NS obstruction survives $q = 1$ for $\\gcd(\\chi(A), n) \\neq n$",
   uses: [
     "thm:qu-to-qou",
-    "rem:three-euler-characteristics",
     "lem:bring-cone-reeb-quaternionic-twist",
     "def:reeb-bundle",
     "rem:aether-gm-torsion",
@@ -23,6 +22,7 @@ export default proposition({
     "euler-characteristic",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:three-euler-characteristics` from uses: the remark is cited to contrast the topological Euler characteristic with the categorical trace; it is not an input to the Kummer-tower argument, and it carries `conj:wigner-axiom` into the cone (owner: propagation runs both ways)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration ns_kummer_specialisation takes the criterion that $\\kappa_0 \\bmod n$ vanishes iff $n \\mid \\chi$ as a field of its context and derives that non-divisors give a non-vanishing class and that infinitely many such levels exist; the Kummer sequence, the identification of $\\chi$ with $\\chi_{\\mathrm{eu}}(\\mathcal{S})$ and the criterion itself are not formalised." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The parameter-genericity statement is [`ObstructionGenericity`](../lean/QOU/Information/ObstructionGenericity.lean). The claim that the shared class transfers nothing between the Millennium legs is ([`ObstructionVerdictCap`](../lean/QOU/Information/ObstructionVerdictCap.lean))." },
     {

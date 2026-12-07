@@ -1,0 +1,29 @@
+q0 = 1.1099785827513808   p = q^-2 = 0.81165375436575806923   (p;p)_inf = 0.0020882983733034942338
+
+== Q1 exact relations ==
+  PASS (i)  E(x) B(-x) = 1                       (S2 is x -> -x with f -> -f)
+  PASS (ii) Jacobi triple product E(x)E(1/x) = theta(x)/(p;p)  (O is f -> Theta - f)
+  PASS (iii) composite: B(-1/x) theta(x) = (p;p) E(x)  (exclusion at x = bosonic at -1/x, mod theta)
+  Mod theta, with F = ln E:  O: F(x) -> -F(x),  S2: F(x) -> -F(-x).
+  They generate {F(x), -F(x), -F(-x), F(-x)} = Z2 x Z2: two independent choices.
+  PASS S2 differs from O on x > 0: at x = 0.9, -ln E(-x) != -ln E(x)
+
+== Q2(a) positivity / analyticity on the fugacity half-line x > 0 ==
+  PASS E(x) > 0 at sampled x > 0 (entire, all zeros at x = -q^(2m+1) < 0)
+  B(x) has poles at x = q^(2m+1): 1.1099786, 1.3675518, 1.6848956, 2.0758798, ...
+  PASS B(x) < 0 just above the first pole (x = 1.2 > q): ln B is not real there
+  chart fugacities: 24 values r~ in [0.383621, 22.5582]
+  orientation r   : 21/24 at or above the first bosonic pole q
+  orientation 1/r : 2/24 at or above q
+  PASS bosonic slot product fails (crosses a pole) in BOTH orientations on the chart's own data
+  but on the p, n and bond.p/n pieces alone: orientation 1/r has 0/16 at or above q (only the G pieces cross);
+  so the chart data exclude bosonic+r, and exclude bosonic+1/r only through the G pieces.
+  PASS Q2(a) does NOT select the orientation: E(x) and E(1/x) are both positive for all sampled x
+
+== Q2(c,d) Stokes data of the q-difference equation ==
+  PASS E(q^2 x) = (1 + q x) E(x)  (first order, rank 1)
+  Rank 1 => one slope => Ramis-Sauloy-Zhang dim F = sum_{i<j} r_i r_j (mu_j - mu_i) = 0:
+  no analytic Stokes moduli. The solution at 0 (E) and at infinity (theta/((p;p) E(1/x))) are
+  both convergent (|q| > 1), so there is no divergent series for a q-Borel sum to resolve.
+
+  PASS 9  FAIL 0

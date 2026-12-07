@@ -6,7 +6,7 @@ export default remark({
     "Tier-A Mathlib4 upstreaming additions: Laurent units and piecewise-linear polygonal links",
   interprets: "prop:upstream-mathlib-additions",
   uses: ["prop:upstream-mathlib-additions"],
-  cites: ["lickorish1997", "rolfsen"],
+  cites: ["reidemeister1932", "alexander1923", "lickorish1997", "rolfsen"],
   tags: [
     "lean-infrastructure",
     "mathlib-upstreaming",

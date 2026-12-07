@@ -1,0 +1,76 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.6126880371464652515958299  dps = 70
+f(1) = -Li2q(-1) = 0.823051314580334298898792813195
+
+== ITEM 0: piece factorisation of the R-list vs direct H_6 (2H) ==
+  2H atom: max|R_direct - R_factored| = 2.17e-70
+     R = ['1.0', '1.07787659526538', '3.52130346875585', '3.91408959993093', '1.05249966547636', '5.13125034237233']
+  2H free: max|R_direct - R_factored| = 2.9e-70
+     R = ['1.0', '1.07787659526538', '3.52130346875585', '1.0', '1.05249966547636', '5.13125034237233']
+  p (x) 1 in H_4, direct: R = ['1.0', '1.07787659526538', '3.52130346875585', '1.0']  (R_4 = 1 exactly: True)
+  Gram tau(T_u^+ T_v) on H_3: min eig = -1.14611e-71, max eig = 4.23034, rank 5/6
+  Gram tau(T_u^+ T_v) on H_4: min eig = -1.08284e-70, max eig = 15.0188, rank 14/24
+
+== ITEM 1: candidate A = Sum_k f(R_k) per nucleon; C = Sum_i f(|V_i|) reference ==
+  nucleus |  A_atom/A               A_free/A              (A_free-A_atom)/A  |  C_atom/A      (C_free-C_atom)/A  | B/A ref  min R
+      p |    3.87333437741886958    3.87333437741886958              0.0 |  1.759786554            0.0 |      -  1.0
+      n |    4.48181291956242945    4.48181291956242945              0.0 |  1.646219535            0.0 |      -  1.0
+     2H |    4.93503599239954144    4.17757364849064951  -0.757462343909 |  1.930649074   0.1838796279 |  1.112  1.0
+     3H |    5.49906500151075363    4.27898673884790949   -1.22007826266 |  1.958848978   0.2739271061 |  2.827  1.0
+    3He |    4.95475500361805217    4.07616055813338953  -0.878594445485 |  2.053132016   0.2174997415 |  2.573  1.0
+    4He |    5.37284700764683362    4.17757364849064951   -1.19527335916 |  2.043661208   0.2766303218 |  7.074  1.0
+    6Li |    5.51878401272926435    4.17757364849064951   -1.34121036424 |   2.08133192   0.3075472197 |  5.332  1.0
+    7Li |     5.6771181565869663    4.22103640150090379   -1.45608175509 |  2.071891472   0.3284721973 |  5.606  1.0
+    8Be |    5.59175251527047971    4.17757364849064951   -1.41417886678 |  2.100167276   0.3230056687 |  7.062  1.0
+    9Be |    5.70679368243300174    4.21137801194306951   -1.49541567049 |  2.090731888   0.3375630458 |  6.463  1.0
+    10B |    5.63553361679520893    4.17757364849064951    -1.4579599683 |  2.111468489   0.3322807381 |  6.475  1.0
+    11B |    5.72567810797138794    4.20523176404262951   -1.52044634393 |  2.102721244   0.3433481312 |  6.928  1.0
+    12C |    5.66472101781169508    4.17757364849064951   -1.48714736932 |  2.119002632   0.3384641177 |   7.68  1.0
+  trivial strands (R = 1) per nucleus, atom/free: {'p': (1, 1), 'n': (1, 1), '2H': (1, 2), '3H': (1, 3), '3He': (1, 3), '4He': (1, 4), '6Li': (1, 6), '7Li': (1, 7), '8Be': (1, 8), '9Be': (1, 9), '10B': (1, 10), '11B': (1, 11), '12C': (1, 12)}
+  Spearman vs B/A (11 nuclei, diagnostic only): (A_free-A_atom)/A -0.573   (C_free-C_atom)/A +0.682   A_atom/A +0.500
+  identity slot: x -> x (x) 1 appends R = 1, so A shifts by f(1) = 0.8230513145803342989 (C shifts by the same f(1): an empty slot has V = 1). Both cancel in atom - free (same 3A).
+  2H: strands whose R differs atom vs free (strand, R_atom, R_free): [(3, '3.9140896', '1.0')]
+  4He: strands whose R differs atom vs free (strand, R_atom, R_free): [(3, '3.005138306', '1.0'), (6, '3.9140896', '1.0'), (9, '5.620203731', '1.0')]
+  A_atom - A_free = Sum_bonds [f(R_b) - f(1)] for all 11 nuclei: max dev 5.8e-70; distinct bond values R_b -> f(R_b) - f(1): 3.0051383064 -> 1.120858649, 3.91408959993 -> 1.514924688, 5.62020373073 -> 2.1453101
+
+== ITEM 2: the averaging already inside R_k ==
+  tau(P_-) = (q - z)/[2] = 0.2472978867480345984062  ;  1/[2]^2 = 0.2472978867480345984062  diff -2.26e-72
+  tau(P_+) = 1 - tau(P_-) = 0.7527021132519654015938 ;  [3]/[2]^2 = 0.7527021132519654015938
+  z = q tau(P_+) - q^-1 tau(P_-) = 0.6126880371464652515958  vs z 0.6126880371464652515958
+  E_{H_k}(x g(T_k)) = tau(g(T_k)) x  (x in H_k; g = s, s^2, s^-1, P_-; H_3, H_4): max dev 1.13e-72
+
+== ITEM 3(b): x <-> 1/x via the Jacobi triple product ==
+  identity: f(x) + f(1/x) = h ln theta(x) - h ln(q^-2;q^-2)_inf, theta(x) = Sum_n q^{-n^2} x^n
+  max|lhs - theta form| = 1.7e-65   max|lhs - modular form| = 1.7e-65   (x in 1, .3, 1.7, 5, 40)
+  dual nome qt = exp(-pi^2/ln q) = 8.31802e-42: f(x)+f(1/x) = (h/(4 ln q)) ln^2 x + C0 + O(qt),
+     h/(4 ln q) = 0.5009077428146943126164  C0 = 2 f(1) = 1.646102629160668597798 (check 2f(1): 1.646102629160668597798)
+  q -> 1 limit (u = ln 3): LHS(q) vs pi^2/6 + u^2/2 = 2.24840854725452
+     q = 1 + 1e-2 (product): 2.24842914779703
+     q = 1 + 1e-3 (product): 2.24840875511472
+     q = 1 + 1e-6 (modular): 2.24840854725473
+     q = 1 + 1e-12 (modular): 2.24840854725452
+  Sum over strands, R and 1/R (1/R in (0,1]: inside the series disc, pole-free):
+  nucleus  tag  |  Sum f(R)               Sum f(1/R)             sum (= Sum[(h/4lnq)ln^2R + C0])  odd: Sum f(R)-f(1/R)
+      p  atom  | 3.873334377418869577  1.8615570757294393894  5.7348914531483089665 (closed 4.68e-42)  2.01177730168943
+      n  atom  | 4.4818129195624294496  1.7974178291261309096  6.2792307486885603592 (closed 5.38e-42)  2.684395090436299
+     2H  atom  | 9.8700719847990828887  3.0767835679658009997  12.946855552764883888 (closed 3.21e-42)  6.793288416833282
+     2H  free  | 8.3551472969812990266  3.6589749048555702991  12.014122201836869326 (closed 1.01e-41)  4.696172392125729
+    4He  atom  | 21.491388030587334493  5.5689232186177375664  27.060311249205072059 (closed 5.32e-42)  15.9224648119696
+    4He  free  | 16.710294593962598053  7.3179498097111405981  24.028244403673738651 (closed 2.01e-41)  9.392344784251457
+
+== ITEM 3(a): Jones projection. Is e = q - sigma (e^2 = [2]e) the projection for E? ==
+  e^2 - [2]e on H_2: 0.0;  e = [2] P_-;  tau(e) = 0.4972905456049155559958 = [2]tau(P_-) = 1/[2] = 0.4972905456049155559958
+  k=2: D = P x P - E_{H_1}(x) P over x = T_w, w in S_2: max|coeff D| = 0.338193 (Hecke),  max|tau(D T_v)| = 2.26e-72 (TL quotient)
+  k=3: D = P x P - E_{H_2}(x) P over x = T_w, w in S_3: max|coeff D| = 0.338193 (Hecke),  max|tau(D T_v)| = 6.93e-72 (TL quotient)
+  consequence (exact for traces): R_k = tau(y^+ y) / tau(e y^+ e y), y = E_k(x), e = q - sigma_{k-1}
+  p: R_2, R_3 via e-gluing = ['1.07787659526538', '3.52130346875585']  max|dev| from R = 2.17e-70
+  n: R_2, R_3 via e-gluing = ['1.05249966547636', '5.13125034237233']  max|dev| from R = 1.45e-70
+
+== ITEM 3(c): Legendre dual of F(u) = f(e^u) ==
+  F'(u) = h Sum_m 1/(1 + e^-u q^{1+2m}) (a Fermi sum over shifted levels): no closed-form inverse at q != 1.
+  q = 1 only: F*(s) = s ln(e^s - 1) + Li2(1 - e^s); at s = 0.8: closed -0.811426321901133018 vs sup -0.811426321901133018
+
+== ITEM 3(d): q <-> 1/q ==
+  Li2^q series at x = -0.6: q -0.528384408654946639303  1/q -0.528384408654946639303  (identical: [n]_q is bar-symmetric; f is self-dual)
+  product form at q: -0.528384408654946639303; at 1/q the product prod(1 + x q^{1+2m}) diverges (one-sided).
+  but z(1/q) = 0.403627738350825936165 != z(q) = 0.6126880371464652515958: the R side is not bar-invariant; a bar dual of R_k needs a mirror convention for the averaged letters (sigma - h/2 -> ?), which the corpus leaves open.
+  modular shadow at real q (3b): eps = ln q <-> pi^2/eps, dual nome 8.318e-42; Faddeev b <-> 1/b needs |q| = 1.

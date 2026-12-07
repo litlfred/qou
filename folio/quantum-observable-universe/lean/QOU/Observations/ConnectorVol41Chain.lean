@@ -2,71 +2,34 @@ import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.LinearAlgebra.Matrix.Trace
 import QOU.Observations.ConnectingBraidCatMap
-import QOU.Transcendental.BraidKnotOctonion.RivinAffineSliceStrictConcavity
-import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume
 import QOU.MassTheory.FigureEightGluingFromMonodromy
 
 /-!
-# From the ruled lepton words to `Vol(4₁) = 2·Cl₂(π/3)`: what is proved, what is cited
+# From the ruled lepton words to the `m004` (`4₁`) monodromy & algebraic edge equations
 
 Ruled words in `B₃` (generators `σ₀ σ₁`):
 `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`, `V = σ₀σ₁⁻¹`
 (`V` is the fourth term of the photon `γ = 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`).
 The connecting braid is `g = μ e⁻¹`.
 
-## The chain
+## Algebraic core (`0` `ℝ` imports, `0` transcendental imports)
 
-1. **Proved.** `B₃` is defined here as the presented group `⟨σ₀, σ₁ | σ₀σ₁σ₀ = σ₁σ₀σ₁⟩`,
-   and `ρ : B₃ →* SL(2, ℤ)`, `σ₀ ↦ R = [[1,1],[0,1]]`, `σ₁ ↦ L⁻¹ = [[1,0],[-1,1]]`, is
-   constructed (the braid relation is checked in `SL(2, ℤ)`).
-2. **Proved.** `g = σ₀² V σ₀⁻²` in `B₃` (`g_conj_V`); `ρ g = [[4,-5],[1,-1]]`, trace 3, and
-   `ρ g = R² (RL) R⁻²` (`rho_g_conj_RL`), `RL = [[2,1],[1,1]]` the cat map.
-   The same for `g⁻¹ = e μ⁻¹` (trace 3, conjugate to `(RL)⁻¹` by `R²` and to `RL` because
-   `RL` and `(RL)⁻¹` are conjugate in `SL(2, ℤ)` by `ρ e`), and for `e⁻¹ μ = e⁻¹ g e`.
-3. **Proved.** On the `m004` gluing slice the regular angle structure (all angles `π/3`)
-   is the unique strict maximiser of the Casson–Rivin functional, with value
-   `6 Λ(π/3) = 2·Cl₂(π/3) = VOL_4_1` (`m004_max_value`; reuses
-   `m004_regular_strict_global_maximizer` and `three_Lob_pi_div_three`).
-   The regular shape also solves Thurston's edge equations of that gluing data
-   (`m004_edge_equations_regular`).
-4. **Cited** (named hypotheses of `PuncturedTorusBundleCitations`, never axioms):
-   (C1) mapping tori of conjugate monodromies are diffeomorphic;
-   (C2) the monodromy (Floyd–Hatcher) layered triangulation of the `RL` bundle is the
-   `m004` gluing `m004GluingData`;
-   (C3) Casson–Rivin: on an ideal triangulation of a cusped orientable 3-manifold, a
-   positive angle structure maximising the volume functional gives the complete
-   hyperbolic structure, so the hyperbolic volume equals that maximum.
-   Also cited, but **not used** by the volume theorem: (C0) the `RL` bundle is `S³ ∖ 4₁`.
-   **Status of (C2), checked 2026-11-29.** `QOU.Mass.FigureEightGluingFromMonodromy`
-   (bean `qou-n2cl`) proves the algebraic identities of the monodromy derivation: its
-   Stallings monodromy `R·L` is this file's `RL` (`RL_eq_stallings_monodromy`), and the edge
-   equation `z₀ z₁ (1 − z₀)(1 − z₁) = 1` it derives is, after the shape relabelling
-   `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, the inverse of edge 0 of `m004GluingData`
-   (`m004_edge0_eq_monodromy_edge_inv`). It does **not** prove the topological statement
-   (C2) asserts — that the layered ideal triangulation of the bundle *has* this gluing —
-   which that file itself leaves to the Python probe. So (C2) stays a cited field.
-5. **Conditional theorem** (`vol_bundle_g` and twins): under (C1)–(C3),
-   `vol (bundle (ρ g)) = 2·Cl₂(π/3)`; likewise for `g⁻¹` and `e⁻¹μ`.
+1. `B₃` is defined as the presented group `⟨σ₀, σ₁ | σ₀σ₁σ₀ = σ₁σ₀σ₁⟩`, and
+   `ρ : B₃ →* SL(2, ℤ)`, `σ₀ ↦ R = [[1,1],[0,1]]`, `σ₁ ↦ L⁻¹ = [[1,0],[-1,1]]`, is constructed.
+2. `g = σ₀² V σ₀⁻²` in `B₃` (`g_conj_V`); `ρ g = [[4,-5],[1,-1]]`, trace `3`, and
+   `ρ g = R² (RL) R⁻²` (`rho_g_conj_RL`), `RL = [[2,1],[1,1]]` the cat map; likewise for
+   `g⁻¹ = e μ⁻¹` and `e⁻¹ μ = e⁻¹ g e`, and non-Anosov trace values for `τ e⁻¹` and `τ μ⁻¹`.
+3. Over any commutative ring `K`, the regular shape `z` (`z² − z + 1 = 0`) solves Thurston's integer
+   `m004` edge equations (`m004_edge_equations_regular`), `RL` coincides with the Stallings
+   monodromy (`RL_eq_stallings_monodromy`), and edge 0 of `m004Exp` is the inverse of the
+   monodromy-derived edge equation (`m004_edge0_eq_monodromy_edge_inv`).
+4. Under Markov-move closure hypotheses (`ClosureCitations`), `closure(g⁻¹)` and `closure(g)`
+   equal the unknot (`closure_g_inv_unknot`, `closure_g_unknot`).
 
-The identification of `ρ` with the Birman–Hilden map `B₃ → MCG(T₁,₁) ≅ SL(2, ℤ)` is what
-makes "the bundle of `ρ g`" a statement about the braid; that identification is the
-reading under which `bundle` below is meaningful, and is cited, not proved.
+The Casson–Rivin volume maximisation (`2·Cl₂(π/3) = Vol(4₁)`) and `PuncturedTorusBundleCitations`
+live in `QOU.Transcendental.Observations.ConnectorVol41ChainReal`.
 
-`PuncturedTorusBundleCitations` is shown satisfiable (`citations_nonempty`), and jointly
-with (C4) (`citations_with_nonAnosov_nonempty`), so the conditional theorems are not vacuous.
-
-Side result (`τ`): `ρ(τ e⁻¹) = [[5,-8],[2,-3]]` (trace 2, parabolic) and
-`ρ(τ μ⁻¹) = [[3,-7],[1,-2]]` (trace 1, elliptic). Under the further cited
-hyperbolisation obstruction (C4, `NonAnosovCitation`), both bundles have volume 0.
-
-Closure of `g⁻¹` (and of `g`): proved conjugate in `B₃` to `V⁻¹ = σ₁σ₀⁻¹` resp. `V`;
-that the closure of `σ₁σ₀⁻¹` (resp. `σ₀σ₁⁻¹`) is the unknot is cited (C5, Markov
-destabilisation), as is conjugation invariance of closure.
-
-No measured value, no `q₀`.
-
--- Ref: [gueritaud2006] F. Guéritaud, On canonical triangulations of once-punctured torus bundles and two-bridge link complements, Geom. Topol. 10 (2006) 1239-1284 (arXiv math/0406242v4)
--- Ref: [futer-gueritaud-angled] D. Futer, F. Guéritaud, From angled triangulations to hyperbolic structures, Thm 1.2
+-- Ref: [gueritaud2006] F. Guéritaud, Geom. Topol. 10 (2006) 1239-1284
 -- Ref: [thurston1978] Ch. 4
 -- Ref: [birman1974] Thm 2.3 (Markov's theorem)
 -- Ref: [markov1936]
@@ -74,7 +37,7 @@ No measured value, no `q₀`.
 
 namespace QOU.Observations.ConnectorVol41Chain
 
-open Matrix QOU.Transcendental.BraidKnotOctonion.RivinAffineSlice QOU.MathlibExt
+open Matrix
 
 /-! ### `B₃` as a presented group -/
 
@@ -279,205 +242,6 @@ theorem coe_ρ_τ_muinv : (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = !![
 theorem trace_ρ_τ_muinv : trace (ρ (τ * μ⁻¹) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
   rw [coe_ρ_τ_muinv]; simp [trace_fin_two_of]
 
-/-! ### The `m004` volume maximum -/
-
-/-- `6 Λ(π/3) = 2·Cl₂(π/3)`. -/
-theorem six_Lob_pi_div_three :
-    6 * QOU.Archimedean.Lob (Real.pi / 3) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  have h := QOU.Archimedean.three_Lob_pi_div_three
-  unfold QOU.Archimedean.Lob
-  linarith
-
-/-- The regular structure maximises the Casson–Rivin functional on the `m004` slice
-(non-strict form, every feasible point). -/
-theorem m004_reg_is_max {θ : Fin 2 → Fin 3 → ℝ}
-    (hθ : θ ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ))) :
-    cassonRivinVolume θ ≤ cassonRivinVolume m004RegAngles := by
-  by_cases h : θ = m004RegAngles
-  · rw [h]
-  · exact (m004_regular_strict_global_maximizer hθ h).le
-
-/-- Every maximiser on the `m004` slice is the regular structure, and the maximum is
-`2·Cl₂(π/3) = VOL_4_1`. -/
-theorem m004_max_value {θ : Fin 2 → Fin 3 → ℝ}
-    (hθ : θ ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ)))
-    (hmax : ∀ θ' ∈ posTriangulationAngles 2 ∩
-      (gluingAngleAffineSlice m004GluingData : Set (Fin 2 → Fin 3 → ℝ)),
-        cassonRivinVolume θ' ≤ cassonRivinVolume θ) :
-    θ = m004RegAngles ∧ cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  have hreg : θ = m004RegAngles := by
-    by_contra hne
-    have hlt := m004_regular_strict_global_maximizer hθ hne
-    have hle := hmax _ m004RegAngles_mem
-    linarith
-  refine ⟨hreg, ?_⟩
-  rw [hreg, cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
-
-theorem m004_max_eq_VOL_4_1 :
-    cassonRivinVolume m004RegAngles = QOU.Knot.FigureEightVolume.VOL_4_1 := by
-  rw [cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]; rfl
-
-/-- The regular shape `z` (`z² − z + 1 = 0`, all three shape parameters equal to `z`)
-solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{exp k i j} = 1` of `m004GluingData`. -/
-theorem m004_edge_equations_regular {K : Type*} [Field K] (z : K) (hz : z ^ 2 - z + 1 = 0)
-    (k : Fin 2) :
-    ∏ i : Fin 2, ∏ j : Fin 3,
-      (![z, (1 - z)⁻¹, 1 - z⁻¹] j) ^ (m004GluingData.exp k i j) = 1 := by
-  obtain ⟨_, h3, h2, h1⟩ := QOU.Observations.ConnectingBraidCatMap.fig8_shape z hz
-  have h6 : z ^ 6 = 1 := by
-    have : z ^ 6 = (z ^ 3) ^ 2 := by ring
-    rw [this, h3]; norm_num
-  fin_cases k <;>
-    simp [Fin.prod_univ_two, Fin.prod_univ_three, m004GluingData, h1, h2] <;>
-    (rw [← h6]; ring)
-
-/-! ### Cross-check against the monodromy derivation (`qou-n2cl`) -/
-
-/-- The cat map here is the Stallings monodromy `R·L` of `FigureEightGluingFromMonodromy`. -/
-theorem RL_eq_stallings_monodromy :
-    (RL : Matrix (Fin 2) (Fin 2) ℤ) =
-      QOU.Mass.FigureEightGluingFromMonodromy.R * QOU.Mass.FigureEightGluingFromMonodromy.L := by
-  rw [coe_RL, QOU.Mass.FigureEightGluingFromMonodromy.stallings_monodromy_eq]
-
-/-- Rect form of edge 0 of `m004GluingData` at shapes `a`, `b`, with the shape-parameter
-convention `(z, 1/(1−z), 1 − 1/z)` of `m004_edge_equations_regular`. -/
-theorem m004_edge0_rect {K : Type*} [Field K] (a b : K) :
-    ∏ i : Fin 2, ∏ j : Fin 3,
-      (![![a, (1 - a)⁻¹, 1 - a⁻¹], ![b, (1 - b)⁻¹, 1 - b⁻¹]] i j) ^ (m004GluingData.exp 0 i j)
-      = a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2) := by
-  simp [Fin.prod_univ_two, Fin.prod_univ_three, m004GluingData]
-
-/-- **Edge 0 of `m004GluingData` is the inverse of the monodromy-derived edge equation**
-`z₀ z₁ (1 − z₀)(1 − z₁)` at `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, for all shapes
-`a ∉ {0, 1}`, `b ∉ {0, 1}`. So the two edge-0 equations have the same solution set. -/
-theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [Field K] {a b : K}
-    (ha0 : a ≠ 0) (ha1 : a ≠ 1) (hb0 : b ≠ 0) (hb1 : b ≠ 1) :
-    (a ^ 2 * (1 - a)⁻¹ * (b * (1 - b⁻¹) ^ 2)) *
-      ((1 - a⁻¹) * (1 - b)⁻¹ * (1 - (1 - a⁻¹)) * (1 - (1 - b)⁻¹)) = 1 := by
-  have h1a : (1 : K) - a ≠ 0 := sub_ne_zero.mpr (Ne.symm ha1)
-  have h1b : (1 : K) - b ≠ 0 := sub_ne_zero.mpr (Ne.symm hb1)
-  field_simp
-  ring
-
-/-! ### Cited topology, as named hypotheses -/
-
-/-- The topological inputs of the chain, each a named hypothesis citing its source.
-`M` is a type of (diffeomorphism classes of) cusped 3-manifolds; `bundle A` is the
-once-punctured-torus bundle with monodromy `A ∈ SL(2, ℤ) ≅ MCG(T₁,₁)`; `vol` is the
-hyperbolic volume; `Triangulates G m` says `G` is the edge-gluing data of an ideal
-triangulation of the orientable cusped manifold `m`. -/
-structure PuncturedTorusBundleCitations (M : Type*) where
-  bundle : SpecialLinearGroup (Fin 2) ℤ → M
-  fig8 : M
-  vol : M → ℝ
-  Triangulates : ∀ {n e : ℕ}, GluingData n e → M → Prop
-  /-- Cited result: mapping tori of conjugate monodromies are diffeomorphic, so the
-  once-punctured-torus bundle depends only on the `SL(2, ℤ)`-conjugacy class of the
-  monodromy. Locator: [gueritaud2006] §1, p. 1239-1240 ("well-defined up to
-  diffeomorphism") and §2, Prop. 2.1, p. 1241. -/
-  bundle_conj : ∀ A P : SpecialLinearGroup (Fin 2) ℤ, bundle (P * A * P⁻¹) = bundle A
-  /-- Cited result: the bundle with monodromy `RL` is the figure-eight knot complement
-  `S³ ∖ 4₁` (the `n = 1` case of "the `(RL)ⁿ` bundles are `n`-fold cyclic covers of the
-  figure-8 knot complement"). Locator: [gueritaud2006] App. B, proof of Thm B.1,
-  p. 1278 (preprint arXiv math/0406242v4 p. 41). Not used by `vol_bundle_g`. -/
-  bundle_RL_fig8 : bundle RL = fig8
-  /-- Cited result: the monodromy (Floyd–Hatcher) layered ideal triangulation of the
-  `RL` bundle has two tetrahedra with edge-gluing data `m004GluingData` (SnapPy census
-  `m004`). Locator: [gueritaud2006] §3 (layered triangulation, `(RL)` gives 2
-  tetrahedra), [thurston1978] Ch. 4 §4.3 (figure-eight gluing). -/
-  triangulates_RL : Triangulates m004GluingData (bundle RL)
-  /-- Cited result (Casson–Rivin): for an ideal triangulation of an orientable cusped
-  3-manifold, a positive angle structure that maximises the volume functional is the
-  complete hyperbolic structure, and the hyperbolic volume is that maximum.
-  Locator: [futer-gueritaud-angled] Thm 1.2 (and Thm 1.1), pp. 1-2;
-  [gueritaud2006] proof of Thm B.1, p. 1278 ("the volume of the complete hyperbolic
-  structure is the global maximum of V"); [rivin1994]. -/
-  casson_rivin : ∀ {n e : ℕ} (G : GluingData n e) (m : M) (θ : Fin n → Fin 3 → ℝ),
-    Triangulates G m →
-    θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-    (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-      cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-    vol m = cassonRivinVolume θ
-
-namespace PuncturedTorusBundleCitations
-
-variable {M : Type*} (C : PuncturedTorusBundleCitations M)
-
-/-- Bundles of conjugate monodromies coincide. -/
-theorem bundle_eq_of_isConj {A B : SpecialLinearGroup (Fin 2) ℤ} (h : IsConj A B) :
-    C.bundle B = C.bundle A := by
-  obtain ⟨P, hP⟩ := isConj_iff.mp h
-  rw [← hP, C.bundle_conj]
-
-/-- `vol (bundle RL) = 2·Cl₂(π/3)`, from (C2) + (C3) + the proved `m004` maximum. -/
-theorem vol_bundle_RL :
-    C.vol (C.bundle RL) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  rw [C.casson_rivin m004GluingData _ m004RegAngles C.triangulates_RL m004RegAngles_mem
-    (fun θ' h => m004_reg_is_max h), cassonRivinVolume_m004RegAngles, six_Lob_pi_div_three]
-
-/-- **The connecting braid `g = μ e⁻¹` has bundle volume `2·Cl₂(π/3) = Vol(4₁)`**,
-conditional on the cited (C1)-(C3). -/
-theorem vol_bundle_g :
-    C.vol (C.bundle (ρ g)) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  rw [C.bundle_eq_of_isConj rho_g_isConj_RL, C.vol_bundle_RL]
-
-theorem vol_bundle_g_eq_VOL_4_1 :
-    C.vol (C.bundle (ρ g)) = QOU.Knot.FigureEightVolume.VOL_4_1 := C.vol_bundle_g
-
-/-- The same for `g⁻¹ = e μ⁻¹`. -/
-theorem vol_bundle_g_inv :
-    C.vol (C.bundle (ρ g⁻¹)) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  rw [C.bundle_eq_of_isConj rho_g_inv_isConj_RL, C.vol_bundle_RL]
-
-/-- The same for `e⁻¹ μ`. -/
-theorem vol_bundle_einv_mu :
-    C.vol (C.bundle (ρ (e⁻¹ * μ))) = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) := by
-  rw [C.bundle_eq_of_isConj rho_einv_mu_isConj_RL, C.vol_bundle_RL]
-
-/-- The bundle of `g` is the figure-eight knot complement, under (C0)+(C1). -/
-theorem bundle_g_eq_fig8 : C.bundle (ρ g) = C.fig8 := by
-  rw [C.bundle_eq_of_isConj rho_g_isConj_RL, C.bundle_RL_fig8]
-
-end PuncturedTorusBundleCitations
-
-/-- **Non-vacuity**: the citation bundle is satisfiable, using only proved facts
-(`m004_max_value`) for the triangulation field. -/
-theorem citations_nonempty : Nonempty (PuncturedTorusBundleCitations Unit) :=
-  ⟨{ bundle := fun _ => ()
-     fig8 := ()
-     vol := fun _ => 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
-     Triangulates := fun {n _} G _ => ∀ θ : Fin n → Fin 3 → ℝ,
-        θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-        (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-          cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
-     bundle_conj := fun _ _ => rfl
-     bundle_RL_fig8 := rfl
-     triangulates_RL := fun _ hθ hmax => (m004_max_value hθ hmax).2
-     casson_rivin := fun _ _ θ hT hθ hmax => (hT θ hθ hmax).symm }⟩
-
-/-! ### `τ`: zero volume under the hyperbolisation obstruction -/
-
-/-- Cited result: a once-punctured-torus bundle whose monodromy has `|tr| ≤ 2` admits no
-complete hyperbolic metric (trace in `{-1,0,1}`: finite order, Seifert fibred; trace
-`±2`: an invariant curve gives an incompressible torus or Klein bottle), and `vol` is
-taken to be `0` on non-hyperbolic manifolds (equivalently `v₃ ·` Gromov norm).
-Locator: [gueritaud2006] §1, p. 1240 ("The converse of Theorem 1.1 is true"). The
-"volume 0" convention is a definitional choice, not part of the cited theorem. -/
-def NonAnosovCitation {M : Type*} (C : PuncturedTorusBundleCitations M) : Prop :=
-  ∀ A : SpecialLinearGroup (Fin 2) ℤ,
-    |trace (A : Matrix (Fin 2) (Fin 2) ℤ)| ≤ 2 → C.vol (C.bundle A) = 0
-
-theorem vol_bundle_τ_einv {M : Type*} (C : PuncturedTorusBundleCitations M)
-    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (τ * e⁻¹))) = 0 :=
-  h _ (by rw [trace_ρ_τ_einv]; norm_num)
-
-theorem vol_bundle_τ_muinv {M : Type*} (C : PuncturedTorusBundleCitations M)
-    (h : NonAnosovCitation C) : C.vol (C.bundle (ρ (τ * μ⁻¹))) = 0 :=
-  h _ (by rw [trace_ρ_τ_muinv]; norm_num)
-
 /-- Trace is a conjugacy invariant in `SL(2, ℤ)`. -/
 theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :
     trace ((P * A * P⁻¹ : SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ)
@@ -485,29 +249,66 @@ theorem trace_conj (A P : SpecialLinearGroup (Fin 2) ℤ) :
   rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, Matrix.trace_mul_cycle,
     ← SpecialLinearGroup.coe_mul, inv_mul_cancel, SpecialLinearGroup.coe_one, Matrix.one_mul]
 
-/-- **Joint non-vacuity**: the citation bundle together with the non-Anosov citation is
-satisfiable (model: `bundle A` records whether `|tr A| > 2`). -/
-theorem citations_with_nonAnosov_nonempty :
-    ∃ C : PuncturedTorusBundleCitations Bool, NonAnosovCitation C :=
-  ⟨{ bundle := fun A => decide (2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)|)
-     fig8 := true
-     vol := fun b => if b then 2 * QOU.Archimedean.Cl_2 (Real.pi / 3) else 0
-     Triangulates := fun {n _} G m => m = true ∧ ∀ θ : Fin n → Fin 3 → ℝ,
-        θ ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)) →
-        (∀ θ' ∈ posTriangulationAngles n ∩ (gluingAngleAffineSlice G : Set (Fin n → Fin 3 → ℝ)),
-          cassonRivinVolume θ' ≤ cassonRivinVolume θ) →
-        cassonRivinVolume θ = 2 * QOU.Archimedean.Cl_2 (Real.pi / 3)
-     bundle_conj := fun A P => by simp only [trace_conj]
-     bundle_RL_fig8 := decide_eq_true (by rw [trace_RL]; norm_num)
-     triangulates_RL := ⟨decide_eq_true (by rw [trace_RL]; norm_num),
-        fun _ hθ hmax => (m004_max_value hθ hmax).2⟩
-     casson_rivin := fun _ m θ hT hθ hmax => by
-        obtain ⟨rfl, h⟩ := hT
-        simp only [if_true]
-        exact (h θ hθ hmax).symm },
-   fun A hA => by
-     have : ¬ 2 < |trace (A : Matrix (Fin 2) (Fin 2) ℤ)| := not_lt.mpr hA
-     simp [this]⟩
+/-! ### Algebraic `m004` Thurston edge equations & monodromy cross-check (`[CommRing K]`)
+
+Over a commutative ring, `x⁻¹` is `Ring.inverse x` (the inverse over a field). -/
+
+/-- SnapPy `m004` (`4₁` figure-eight knot complement) 2-tetrahedron, 2-edge integer gluing
+multiplicities (`edge₀ : 2α₁ + β₁ + α₂ + 2γ₂`, `edge₁ : β₁ + 2γ₁ + α₂ + 2β₂`). -/
+def m004Exp : Fin 2 → Fin 2 → Fin 3 → ℕ :=
+  ![![![2, 1, 0], ![1, 0, 2]], ![![0, 1, 2], ![1, 2, 0]]]
+
+/-- The regular shape `z` (`z² − z + 1 = 0`, all three shape parameters equal to `z`)
+solves Thurston's edge equations `∏ᵢⱼ zᵢⱼ^{m004Exp k i j} = 1` over any commutative ring. -/
+theorem m004_edge_equations_regular {K : Type*} [CommRing K] (z : K) (hz : z ^ 2 - z + 1 = 0)
+    (k : Fin 2) :
+    ∏ i : Fin 2, ∏ j : Fin 3,
+      (![z, Ring.inverse (1 - z), 1 - Ring.inverse z] j) ^ (m004Exp k i j) = 1 := by
+  obtain ⟨_, h3, h2, h1⟩ := QOU.Observations.ConnectingBraidCatMap.fig8_shape z hz
+  have h6 : z ^ 6 = 1 := by
+    have : z ^ 6 = (z ^ 3) ^ 2 := by ring
+    rw [this, h3]; norm_num
+  fin_cases k <;>
+    simp [Fin.prod_univ_two, Fin.prod_univ_three, m004Exp, h1, h2] <;>
+    (rw [← h6]; ring)
+
+/-- The cat map here is the Stallings monodromy `R·L` of `FigureEightGluingFromMonodromy`. -/
+theorem RL_eq_stallings_monodromy :
+    (RL : Matrix (Fin 2) (Fin 2) ℤ) =
+      QOU.Mass.FigureEightGluingFromMonodromy.R * QOU.Mass.FigureEightGluingFromMonodromy.L := by
+  rw [coe_RL, QOU.Mass.FigureEightGluingFromMonodromy.stallings_monodromy_eq]
+
+/-- Rect form of edge 0 of `m004Exp` at shapes `a`, `b`, with the shape-parameter
+convention `(z, 1/(1−z), 1 − 1/z)` of `m004_edge_equations_regular`. -/
+theorem m004_edge0_rect {K : Type*} [CommRing K] (a b : K) :
+    ∏ i : Fin 2, ∏ j : Fin 3,
+      (![![a, Ring.inverse (1 - a), 1 - Ring.inverse a],
+        ![b, Ring.inverse (1 - b), 1 - Ring.inverse b]] i j) ^ (m004Exp 0 i j)
+      = a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2) := by
+  simp [Fin.prod_univ_two, Fin.prod_univ_three, m004Exp]
+
+/-- **Edge 0 of `m004` is the inverse of the monodromy-derived edge equation**
+`z₀ z₁ (1 − z₀)(1 − z₁)` at `z₀ = 1 − 1/a`, `z₁ = 1/(1 − b)`, for all shapes
+`a`, `b`, `1 − a`, `1 − b` units (over a field: `a ∉ {0, 1}`, `b ∉ {0, 1}`). So the two edge-0
+equations have the same solution set. -/
+theorem m004_edge0_eq_monodromy_edge_inv {K : Type*} [CommRing K] {a b : K}
+    (ha0 : IsUnit a) (ha1 : IsUnit (1 - a)) (hb0 : IsUnit b) (hb1 : IsUnit (1 - b)) :
+    (a ^ 2 * Ring.inverse (1 - a) * (b * (1 - Ring.inverse b) ^ 2)) *
+      ((1 - Ring.inverse a) * Ring.inverse (1 - b) * (1 - (1 - Ring.inverse a)) *
+        (1 - Ring.inverse (1 - b))) = 1 := by
+  have e1 : a * Ring.inverse a = 1 := Ring.mul_inverse_cancel _ ha0
+  have e2 : (1 - a) * Ring.inverse (1 - a) = 1 := Ring.mul_inverse_cancel _ ha1
+  have e3 : b * Ring.inverse b = 1 := Ring.mul_inverse_cancel _ hb0
+  have e4 : (1 - b) * Ring.inverse (1 - b) = 1 := Ring.mul_inverse_cancel _ hb1
+  set u := Ring.inverse a; set v := Ring.inverse (1 - a)
+  set w := Ring.inverse b; set x := Ring.inverse (1 - b)
+  have hu : 1 - u = -((1 - a) * u) := by linear_combination -e1
+  have hw : 1 - w = -((1 - b) * w) := by linear_combination -e3
+  have hx : 1 - x = -(b * x) := by linear_combination -e4
+  rw [show (1 : K) - (1 - u) = u by ring, hu, hw, hx]
+  linear_combination (a * u + 1) * ((1 - a) * v) * (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e1 +
+    (b * w) ^ 2 * ((1 - b) * x) ^ 2 * e2 + (b * w + 1) * ((1 - b) * x) ^ 2 * e3 +
+    ((1 - b) * x + 1) * e4
 
 /-! ### Closure of `g⁻¹` -/
 

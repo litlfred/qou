@@ -1,0 +1,29 @@
+import { remark } from "../../schema/builders";
+
+export default remark({
+  label: "rem:exclusion-forces-convention-d",
+  title:
+    "On the exclusion state space the Markov move forces the production trace",
+  interprets: "rem:tl-is-the-xxz-chain",
+  uses: ["rem:tl-is-the-xxz-chain"],
+  cites: ["bufetov2020", "jones1985", "jimbo1986"],
+  lean: {
+    ref: "qou:QOU.BraidsAndKnots.HeckeASEP.markovPartialTrace_scalar_iff",
+  },
+  computation: {
+    script: "computations/asep_hecke_probe.py",
+    engine: "sympy",
+    status: "verified",
+  },
+  tags: [
+    "exclusion-process",
+    "convention-d",
+    "markov-trace",
+    "spatially-one-dimensional",
+  ],
+  authorNotes: [
+    { kind: "note", date: "2026-11-30", body: "Added on the owner's card choice 'Add the remark (Recommended)' (bean qou-asp1, epic qou-asep, PR #10498). Audit: docs/audits/2026-11-30-asep-hecke-exploration.md. Sufficiency of the weight (1, q^2) at every level was already proved in BraidKnotOctonion/TensorMarkovModel.lean (trace_markov); this remark adds the converse and the stochastic reading." },
+    { kind: "note", date: "2026-11-30", body: "Built on later the same day. (1) The exact identity −Li₂^q(−x) = h·ln Ξ, Ξ the blocking-measure grand partition function of the half-line exclusion gas (audit R4; the physical reading is recorded as a conjecture). (2) The half-line gas identities in Lean, `QOU/MassTheory/MTower/SuqHaar.lean`: `gas_site_shift` (the q-difference of the product is the one-site shift, audit R3) and `gas_particle_hole` (particle–hole inversion of the product), used by M_tower front F10. (3) The Temperley–Lieb Bratteli walk, `prop:tl-bratteli-walk` (PR #10534, open at the time of writing), whose down-step probability tends to 1/(1 + q²), the hole weight of the exclusion site measure (1, q²); Lean `QOU.Core.QStepIdentities.p_down_rate`." },
+    { kind: "caveat", date: "2026-11-30", body: "Base ring: `HeckeASEP.lean` is stated over a field (`variable {K : Type*} [Field K]`; the statements use q⁻¹ and division by q² + 1). A restatement over a commutative ring with q and q² + 1 units is possible but not cheap, so the file is listed for the base-ring ratchet rather than changed here." },
+  ],
+});

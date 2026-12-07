@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.Algebra
 import Mathlib.RingTheory.AdjoinRoot
+import MathlibExt.QStep
 
 /-!
 # `QOU.Hecke.InstanceH2` — a genuine `HeckeAlgebra` instance at `n = 2`
@@ -51,7 +52,7 @@ universe u
 variable (R : Type u) [Field R] (q : R)
 
 /-- The Hecke parameter `h = q − q⁻¹` of the §7a convention. -/
-def heckeParam : R := q - q⁻¹
+def heckeParam : R := QStep.stepTwo q q⁻¹
 
 /-- The defining polynomial `X² − h·X − 1`. -/
 noncomputable def heckePoly : R[X] :=

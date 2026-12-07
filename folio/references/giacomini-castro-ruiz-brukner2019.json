@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "giacomini-castro-ruiz-brukner2019",
+  "type": "article-journal",
+  "title": "Quantum mechanics and the covariance of physical laws in quantum reference frames",
+  "author": [
+    {
+      "family": "Giacomini",
+      "given": "Flaminia"
+    },
+    {
+      "family": "Castro-Ruiz",
+      "given": "Esteban"
+    },
+    {
+      "family": "Brukner",
+      "given": "Časlav"
+    }
+  ],
+  "container-title": "Nature Communications",
+  "volume": "10",
+  "page": "494",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  },
+  "DOI": "10.1038/s41467-018-08155-0"
+}

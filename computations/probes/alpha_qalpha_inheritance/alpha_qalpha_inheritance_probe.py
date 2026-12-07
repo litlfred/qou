@@ -1,40 +1,41 @@
 #!/usr/bin/env python3
-"""Split the derived-Q_alpha error into the part inherited from the binding law
-and the part that is alpha-specific, reporting both classical uniform-ball and
-derived s-shell q-Hankel Coulomb alpha-line slopes.
+"""85-dps self-consistent vs. model-mixed Q_alpha error split across all 1,051
+measured AME2020 exothermic alpha-emitters, unified onto canonical Coulomb
+shape_factor(A, shape) and including the zero-fit 3D q-tetrahedral + equatorial
+belt simplicial network.
 
-Bean `qou-q0gw` (parent epic `qou-myts` / Stability `qou-s028`).
+Beans `qou-q0gw` and `qou-mm2j` (parent epic `qou-myts` / Stability `qou-s028`).
 
-Identity (exact, any commutative ring; Lean:
-`QOU.Nuclear.AlphaQInheritance.qalpha_error_split`):
+Machine-checked identities (`0 sorry`, `0` custom axioms, `0` R/C imports):
+  - `QOU.Nuclear.AlphaQInheritance.qalpha_error_split`:
+      Q_alpha(Z, N) = B_alpha - dB(Z, N),   dB(Z, N) := B(Z, N) - B(Z-2, N-2)
+      Q_pred - Q_exp = (B_alpha_pred - B_alpha_exp) - (dB_pred - dB_exp).
+  - `QOU.Nuclear.SeniorityAlphaPreformation.mixed_minus_selfConsistent_qalpha_eq`:
+      Q(B, B_alpha_ext) - Q_self(B) = B_alpha_ext - B(2, 2)
+      (exact constant model-mixing offset across all nuclides).
+  - `QOU.Nuclear.SeniorityAlphaPreformation.selfConsistent_qalpha_error_split`:
+      Q_self(B) - Q_self(B_ref) = (B(2,2) - B_ref(2,2)) - (dB(B) - dB(B_ref)).
+  - `QOU.Nuclear.SeniorityAlphaPreformation.selfConsistent_endothermic_of_constant_step`:
+      if dB(Z, N) = 4 b_2 and B(2, 2) < 4 b_2, then Q_self(B, Z, N) < 0 identically.
 
-    Q_alpha(Z, N) = B_alpha - dB(Z, N),   dB(Z, N) := B(Z, N) - B(Z-2, N-2)
-    Q_pred - Q_exp = (B_alpha_pred - B_alpha_exp) - (dB_pred - dB_exp).
+Models compared across all 1,051 measured exothermic emitters (A >= 6, Q_AME > 0.5 MeV):
+  1. `M_mixed_chain_plus_K4` (inconsistent model-mixing): 1D Q-CLT chain parent/daughter
+     paired with M3a K_4 4He (`+22.49 MeV` model-mixing bias `B_K4 - B_chain(2,2)`).
+  2. `M_self_1d_chain` (self-consistent 1D Q-CLT chain): `B(2,2) = 6.84 MeV`, constant
+     `dB = 9.54 MeV` -> `Q_alpha = -2.70 MeV` (`0 / 1,051` exothermic).
+  3. `M_self_1d_ruled_em` (self-consistent 1D ruled chain + unified canonical `qou-mm2j`
+     Coulomb `shape_factor(A, 'derived')`): `B(2,2) = 6.74 MeV`, strong slope too weak
+     to balance Coulomb (`1,050 / 1,051` over-exothermic from `delta_dB ~ -35.8 MeV`).
+  4. `M_self_3d_qtet_smooth` (self-consistent `#10835` zero-fit 3D FCC q-tetrahedral +
+     Turaev-Viro hinge + beta-gap 3D Coulomb): `B(2,2) = 27.06 MeV` (`delta_B_alpha =
+     -1.23 MeV`), `251 / 1,051` exothermic, `90%+` of residual on `delta_dB`.
+  5. `M_self_3d_qtet_belt_occ` & `M_self_3d_qtet_belt_sharp` (self-consistent `#10835`
+     3D q-tetrahedral + `(28, 50, 82, 126)` equatorial belt folding): `274 / 1,051` and
+     `263 / 1,051` exothermic, restoring `208Pb` alpha-stability (`-4.75 MeV`) and the
+     post-closure `212Po` kink (`+8.33 MeV` vs `8.95 MeV`).
 
-The first bracket is alpha-specific (the 4He cluster). The second bracket is the
-slope of the parent/daughter binding law along the alpha line (A -> A-4 at fixed
-N-Z), and is therefore inherited from the binding-term work (qou-brng, C2/B1).
-
-Second identity (Lean: `qalpha_const_of_affine_isospin`): if B(Z, N) =
-c*(Z+N) + g(N-Z) for any function g, then dB = 4c is the same for every
-nucleus and Q_alpha = B_alpha - 4c is one number for every emitter. This probe
-measures that the production mass table has one constant alpha-line slope on
-all 1,051 pairs (the conclusion of that lemma, whatever its cause), so its
-Q_alpha cannot tell an alpha emitter from a stable nucleus.
-
-Coulomb shape-factor comparison (2026-11-28 update per qou-q0gw / PR #9665):
-Reports the alpha-line Coulomb slope dE_C = E_C(Z, A) - E_C(Z-2, A-4) and the
-implied nuclear alpha-line slope target side-by-side under:
-  1. Uniform charged ball f_ball = (3/5)^{3/2} = 0.464758...
-  2. Derived Jackson-lattice s-shell q-Hankel state J_{1/2}(p^k; p^2), p = 1/q_0,
-     f_qhankel = 0.520011... (`coulomb_shape_factor_qbessel_probe.py`), scaling
-     E_C by f_qhankel / f_ball = 1.118885... (explicit extrapolation from the
-     A <= 4 0s shell to A >= 6).
-
-Diagnostic only, no fitting: AME2020 values are the comparison target, never an
-input to any predicted quantity.
-
-Precision: mpmath workdps 80, JSON read with parse_float=str, no float64.
+Diagnostic only, zero fitting: AME2020 enters strictly at the comparison boundary.
+Precision: mpmath workdps 85, JSON read with parse_float=str, zero float64.
 """
 from __future__ import annotations
 
@@ -44,31 +45,57 @@ import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[3]
-if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
-    sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
-if str(_ROOT / "computations") not in sys.path:
-    sys.path.insert(0, str(_ROOT / "computations"))
+for _rel in (
+    "tools/qou-substrate/python",
+    "schemas/witness-schema/python",
+    "computations/substrate",
+    "computations/probes",
+    "computations",
+):
+    _p = str(_ROOT / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from coulomb_energy import (  # noqa: E402
+    qhankel_shape_factor,
+    shape_factor,
+    uniform_ball_shape_factor,
+)
+from coulomb_isospin_channel import em_energy_mev, r_rms_cal3_conditional  # noqa: E402
+from mass_table_comprehensive import binding_ruled_tz_even  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import tetrahedral_3d_electrical_stokes_binding_table_probe as t3d  # noqa: E402
 
-WORK_DPS = 80
-OUT_DPS = 50
+WORK_DPS = 85
+OUT_DPS = 60
 set_compute_dps(WORK_DPS)
+mp.mp.dps = WORK_DPS
 
 MASS_TABLE = _ROOT / "computations" / "mass-table-comprehensive.witness.json"
 AME_JSON = _ROOT / "computations" / "data" / "ame2020.json"
-GAP1B = (_ROOT / "computations" / "probes" / "gap1b_4he_tetrahedral_k4_flux_ring"
-         / "gap1b-4he-tetrahedral-k4-flux-ring.witness.json")
-QI2JL = (_ROOT / "computations" / "probes" / "alpha_decay_n126_and_derived_qalpha"
-         / "alpha_decay_n126_qalpha_probe.py")
+GAP1B = (
+    _ROOT
+    / "computations"
+    / "probes"
+    / "gap1b_4he_tetrahedral_k4_flux_ring"
+    / "gap1b-4he-tetrahedral-k4-flux-ring.witness.json"
+)
+QI2JL = (
+    _ROOT
+    / "computations"
+    / "probes"
+    / "alpha_decay_n126_and_derived_qalpha"
+    / "alpha_decay_n126_qalpha_probe.py"
+)
 QBESSEL_PROBE = _ROOT / "computations" / "probes" / "coulomb_shape_factor_qbessel_probe.py"
-QBESSEL_WITNESS = (_ROOT / "computations" / "probes"
-                   / "coulomb-shape-factor-qbessel-probe.witness.json")
-M_PI_CHARGED_MEV_STR = "139.57039"  # CAL-3 (PDG charged pion mass in MeV)
+QBESSEL_WITNESS = (
+    _ROOT / "computations" / "probes" / "coulomb-shape-factor-qbessel-probe.witness.json"
+)
+M_PI_CHARGED_MEV_STR = "139.57039"
 
 
 def _load(path: Path) -> dict:
@@ -84,23 +111,89 @@ def _form_b_alpha_inv(q0: mp.mpf) -> mp.mpf:
     return mod.solve_form_b_alpha_inv(q0)
 
 
-def _qhankel_shape_factor_80dps(q0: mp.mpf) -> mp.mpf:
-    """Evaluate primary l=0 (nu=1/2, step=q0) Jackson-lattice q-Hankel Coulomb shape factor f at 80 dps."""
+def _qhankel_shape_factor_85dps(q0: mp.mpf) -> mp.mpf:
+    """Evaluate primary l=0 (nu=1/2, step=q0) Jackson-lattice q-Hankel Coulomb shape factor f at 85 dps."""
     spec = importlib.util.spec_from_file_location("qbessel_shape", QBESSEL_PROBE)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     with mp.workdps(WORK_DPS + 15):
         step_str = mp.nstr(q0, WORK_DPS + 10)
-        tail = mp.mpf(10) ** (-45)
-        f_val, _e_val, _rms_val, _rng = mod.f_qbessel(mp.mpf(1) / mp.mpf(2), step_str, tail=tail)
+        tail = mp.mpf(10) ** (-50)
+        f_val, _e_val, _rms_val, _rng = mod.f_qbessel(
+            mp.mpf(1) / mp.mpf(2), step_str, tail=tail
+        )
         return +f_val
 
 
 def _median(xs: list[mp.mpf]) -> mp.mpf:
     s = sorted(xs)
     k = len(s)
-    return s[k // 2] if k % 2 else (s[k // 2 - 1] + s[k // 2]) / 2
+    return s[k // 2] if k % 2 else (s[k // 2 - 1] + s[k // 2]) / mp.mpf(2)
+
+
+def _mean(xs: list[mp.mpf]) -> mp.mpf:
+    return mp.fsum(xs) / mp.mpf(len(xs))
+
+
+def _eval_model_split(
+    recs: list[dict],
+    b_of,
+    b_alpha: mp.mpf,
+    b_alpha_exp: mp.mpf,
+    *,
+    is_self_consistent: bool,
+    model_note: str,
+) -> tuple[dict, mp.mpf]:
+    """Compute exact 1,051-emitter error split (Q_pred - Q_exp) = delta_B_alpha - delta_dB."""
+    delta_b_alpha = b_alpha - b_alpha_exp
+    q_preds: list[mp.mpf] = []
+    db_preds: list[mp.mpf] = []
+    delta_dbs: list[mp.mpf] = []
+    q_errs: list[mp.mpf] = []
+    abs_rels: list[mp.mpf] = []
+    slope_shares_l1: list[mp.mpf] = []
+    max_split_resid = mp.mpf(0)
+    exo = 0
+
+    for r in recs:
+        z, n = r["Z"], r["N"]
+        db_p = b_of(z, n) - b_of(z - 2, n - 2)
+        q_p = b_alpha - db_p
+        d_db = db_p - r["db_exp"]
+        q_err = q_p - r["q_exp"]
+        resid = abs(q_err - (delta_b_alpha - d_db))
+        if resid > max_split_resid:
+            max_split_resid = resid
+        if q_p > 0:
+            exo += 1
+        q_preds.append(q_p)
+        db_preds.append(db_p)
+        delta_dbs.append(d_db)
+        q_errs.append(q_err)
+        abs_rels.append(abs(q_err) / r["q_exp"])
+        denom_l1 = abs(delta_b_alpha) + abs(d_db)
+        slope_shares_l1.append(abs(d_db) / denom_l1 if denom_l1 > 0 else mp.mpf(0))
+
+    summary = {
+        "is_self_consistent": is_self_consistent,
+        "n_emitters": len(recs),
+        "exothermic_count": exo,
+        "exothermic_ratio": f"{exo}/{len(recs)}",
+        "B_alpha_pred_MeV": fmt(b_alpha, dps=25),
+        "delta_B_alpha_MeV": fmt(delta_b_alpha, dps=25),
+        "median_dB_pred_MeV": fmt(_median(db_preds), dps=25),
+        "median_delta_dB_MeV": fmt(_median(delta_dbs), dps=25),
+        "median_abs_delta_dB_MeV": fmt(_median([abs(x) for x in delta_dbs]), dps=25),
+        "median_Q_pred_MeV": fmt(_median(q_preds), dps=25),
+        "median_Q_error_MeV": fmt(_median(q_errs), dps=25),
+        "median_abs_rel_err": fmt(_median(abs_rels), dps=25),
+        "mean_abs_rel_err": fmt(_mean(abs_rels), dps=25),
+        "median_l1_slope_error_share": fmt(_median(slope_shares_l1), dps=25),
+        "max_rowwise_split_identity_residual_MeV": fmt(max_split_resid, dps=20),
+        "note": model_note,
+    }
+    return summary, max_split_resid
 
 
 def main() -> int:
@@ -113,17 +206,20 @@ def main() -> int:
         e = codata("elementary charge").value
         hbar_c = (h / (two * mp.pi)) * c / (e * mp.mpf("1e6")) * mp.mpf("1e15")
         m_e = codata("electron mass energy equivalent in mev").value
+        m_p = codata("proton mass energy equivalent in mev").value
         m_pi_mev = mp.mpf(M_PI_CHARGED_MEV_STR)
         r0 = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * (three / two) * hbar_c / m_pi_mev
 
-        # Classical uniform-ball f_ball = (3/5)^{3/2} vs derived s-shell q-Hankel f_qhankel
+        # Canonical Coulomb shape factors from `coulomb_energy` (`qou-mm2j` single source of truth)
         sqrt_three_fifths = mp.sqrt(three / five)
-        f_ball = (three / five) * sqrt_three_fifths
-        f_qhankel = _qhankel_shape_factor_80dps(q0)
-        f_qhankel_witness = mp.mpf(
-            _load(QBESSEL_WITNESS)["data"]["rows"]["primary_nu_half_p_1_over_q0"]["f"]
-        )
+        f_ball = uniform_ball_shape_factor()
+        f_qhankel_witness = qhankel_shape_factor()
+        f_qhankel = _qhankel_shape_factor_85dps(q0)
         qhankel_witness_diff = abs(f_qhankel - f_qhankel_witness)
+        canonical_shape_check = max(
+            abs(shape_factor(4, "derived") - f_qhankel_witness),
+            abs(shape_factor(5, "derived") - f_ball),
+        )
         scale_qhankel_over_ball = f_qhankel / f_ball
 
         def e_coul_with_f(z: int, a: int, f_shape: mp.mpf) -> mp.mpf:
@@ -135,34 +231,47 @@ def main() -> int:
                 r0 * mp.cbrt(mp.mpf(a))
             )
 
-        ball_identity_resid = abs(
-            e_coul_with_f(84, 210, f_ball) - e_coul_ball(84, 210)
-        )
+        ball_identity_resid = abs(e_coul_with_f(84, 210, f_ball) - e_coul_ball(84, 210))
 
         mt = {(int(r["Z"]), int(r["N"])): r for r in _load(MASS_TABLE)["data"]["rows"]}
         ame = {(int(x["Z"]), int(x["N"])): x for x in _load(AME_JSON)["entries"]}
 
         def ame_ok(x: dict | None) -> bool:
-            return bool(x) and not x.get("binding_energy_per_A_estimated") \
+            return (
+                bool(x)
+                and not x.get("binding_energy_per_A_estimated")
                 and x.get("binding_energy_per_A_keV") is not None
+            )
 
         def b_ame(x: dict) -> mp.mpf:
             return mp.mpf(x["binding_energy_total_keV"]) / mp.mpf(1000)
 
         b_alpha_exp = b_ame(ame[(2, 2)])
         g1 = _load(GAP1B)["data"]
-        b_alpha_m3a = mp.mpf(g1["part2a_fixed_radius_plaquette_summary"]["models"]
-                             ["M3a_kA_plaquette_pos"]["per_A"]["A=4"]["bind_exact_in_Eosc_MeV"])
-        b_alpha_64meG = mp.mpf(64) * m_e * mp.catalan
-        # (2,2) has no mass-table row; the chain value is its own alpha-line
-        # extrapolation B(8Be) - dB, recorded only to show the mixing below.
-        b_alpha_chain = mp.mpf(mt[(4, 4)]["B_pred_MeV"]) - (
-            mp.mpf(mt[(6, 6)]["B_pred_MeV"]) - mp.mpf(mt[(4, 4)]["B_pred_MeV"]))
+        b_alpha_m3a = mp.mpf(
+            g1["part2a_fixed_radius_plaquette_summary"]["models"]["M3a_kA_plaquette_pos"][
+                "per_A"
+            ]["A=4"]["bind_exact_in_Eosc_MeV"]
+        )
+        def _mt_1d(row: dict) -> mp.mpf:
+            return mp.mpf(row.get("B_sym_1d_MeV") or row["B_pred_MeV"])
 
-        recs = []
+        b_alpha_64meG = mp.mpf(64) * m_e * mp.catalan
+        b_alpha_chain = _mt_1d(mt[(4, 4)]) - (
+            _mt_1d(mt[(6, 6)]) - _mt_1d(mt[(4, 4)])
+        )
+
+        recs: list[dict] = []
+        needed_zn: set[tuple[int, int]] = {(2, 2), (82, 126), (80, 124), (84, 126), (84, 128)}
         for (z, n), x in sorted(ame.items()):
             a = z + n
-            if z < 2 or n < 2 or a < 6 or not ame_ok(x) or not ame_ok(ame.get((z - 2, n - 2))):
+            if (
+                z < 2
+                or n < 2
+                or a < 6
+                or not ame_ok(x)
+                or not ame_ok(ame.get((z - 2, n - 2)))
+            ):
                 continue
             if (z, n) not in mt or (z - 2, n - 2) not in mt:
                 continue
@@ -170,11 +279,13 @@ def main() -> int:
             q_exp = b_alpha_exp - db_exp
             if q_exp <= mp.mpf("0.5"):
                 continue
-            db_pred = mp.mpf(mt[(z, n)]["B_pred_MeV"]) - mp.mpf(mt[(z - 2, n - 2)]["B_pred_MeV"])
+            db_pred = _mt_1d(mt[(z, n)]) - _mt_1d(mt[(z - 2, n - 2)])
             d_ec_ball = e_coul_ball(z, a) - e_coul_ball(z - 2, a - 4)
-            d_ec_qhankel = (
-                e_coul_with_f(z, a, f_qhankel) - e_coul_with_f(z - 2, a - 4, f_qhankel)
+            d_ec_qhankel = e_coul_with_f(z, a, f_qhankel) - e_coul_with_f(
+                z - 2, a - 4, f_qhankel
             )
+            needed_zn.add((z, n))
+            needed_zn.add((z - 2, n - 2))
             recs.append(
                 dict(
                     Z=z,
@@ -187,6 +298,173 @@ def main() -> int:
                     d_ec_qhankel=d_ec_qhankel,
                 )
             )
+
+        # Build zero-fit 3D q-tetrahedral + equatorial belt bindings (`#10835`) at 85 dps
+        h0 = q0 - one / q0
+        hbar_q0 = one - one / q0
+        qn = lambda k: (q0 ** k - q0 ** (-k)) / h0
+        q_m1_lin = (one + q0) / (hbar_q0 ** 3)
+        rho_q1 = mp.sqrt(qn(2) * qn(3) / qn(4))
+        eta_tv = (qn(2) ** 2) / ((qn(3) ** 2) * qn(4))
+        slot1 = t3d.compute_k2_slot1_invariants_85dps(q0)
+        b_pair_mev = m_e * q_m1_lin * slot1["b1_k2_markov"]
+        w_like_ratio = slot1["w_like_over_pn"]
+        tau_e = (q0 ** 3) * (q0 ** 4 + one) / ((q0 ** 2 + one) ** 2)
+        c_der = one / (-mp.log(tau_e))
+        d_beta = mp.log(q0 ** 2 + q0 ** (-2))
+        d_cas_h2 = (q0 ** 4 + q0 ** (-4)) - (q0 ** 2 + q0 ** (-2))
+        mp_over_me = m_p / m_e
+        rad_beta = mp.sqrt(q0 / two) / mp.sqrt((c_der * d_beta) / mp_over_me)
+        rad_cas = mp.sqrt(q0 / two) / mp.sqrt((c_der * d_cas_h2) / mp_over_me)
+        e_coul_beta_mev = f_qhankel * alpha_q * m_p / rad_beta
+        e_coul_cas_mev = f_qhankel * alpha_q * m_p / rad_cas
+
+        max_a_needed = max(z + n for z, n in needed_zn)
+        fcc_pts = t3d.build_fcc_shell_ordering(max_a_needed + 4)
+        inv_d_cache: dict[int, mp.mpf] = {}
+        distinct_a = sorted({z + n for z, n in needed_zn if z + n >= 2})
+        comp_by_a = {
+            a_v: t3d.precompute_complex_for_a(a_v, fcc_pts, inv_d_cache)
+            for a_v in distinct_a
+        }
+        eval_3d: dict[tuple[int, int], dict] = {}
+        for z_i, n_i in sorted(needed_zn):
+            if z_i + n_i >= 2:
+                eval_3d[(z_i, n_i)] = t3d.eval_nuclide_3d(
+                    comp_by_a[z_i + n_i],
+                    z_i,
+                    b_pair_mev,
+                    w_like_ratio,
+                    rho_q1,
+                    eta_tv,
+                    e_coul_beta_mev,
+                    e_coul_cas_mev,
+                )
+        w_hinge_global = b_pair_mev * (rho_q1 ** 2) * eta_tv
+        q_two_q0 = q0 + one / q0
+        belt_cache = {
+            x_c: t3d.belt_roof_bonuses(x_c, w_hinge_global, q_two_q0)
+            for x_c in range(0, 200)
+        }
+
+        # Self-consistent & mixed binding evaluators on `needed_zn`
+        ruled_em_cache: dict[tuple[int, int], mp.mpf] = {}
+        for z_i, n_i in sorted(needed_zn):
+            a_i = z_i + n_i
+            rb = binding_ruled_tz_even(z_i, n_i, q0)
+            b_r = rb["B_pred_MeV"] if rb else mp.mpf(0)
+            e_em = (
+                em_energy_mev(z_i, a_i, r_rms_cal3_conditional(a_i))
+                if z_i >= 2
+                else mp.mpf(0)
+            )
+            ruled_em_cache[(z_i, n_i)] = b_r - e_em
+
+        def b_chain_of(z_i: int, n_i: int) -> mp.mpf:
+            if (z_i, n_i) == (2, 2):
+                return b_alpha_chain
+            return _mt_1d(mt[(z_i, n_i)])
+
+        def b_ruled_em_of(z_i: int, n_i: int) -> mp.mpf:
+            return ruled_em_cache[(z_i, n_i)]
+
+        def b_3d_smooth_of(z_i: int, n_i: int) -> mp.mpf:
+            return eval_3d[(z_i, n_i)]["b_pred_beta_MeV"]
+
+        def b_3d_belt_occ_of(z_i: int, n_i: int) -> mp.mpf:
+            return (
+                eval_3d[(z_i, n_i)]["b_pred_beta_MeV"]
+                + belt_cache[z_i][0]
+                + belt_cache[n_i][0]
+            )
+
+        def b_3d_belt_sharp_of(z_i: int, n_i: int) -> mp.mpf:
+            return (
+                eval_3d[(z_i, n_i)]["b_pred_beta_MeV"]
+                + belt_cache[z_i][1]
+                + belt_cache[n_i][1]
+            )
+
+        b_alpha_ruled_em = b_ruled_em_of(2, 2)
+        b_alpha_3d = b_3d_smooth_of(2, 2)  # belt bonus is 0 at Z=2, N=2 (< 28)
+
+        m_mixed, res_m0 = _eval_model_split(
+            recs,
+            b_chain_of,
+            b_alpha_m3a,
+            b_alpha_exp,
+            is_self_consistent=False,
+            model_note=(
+                "Inconsistent model-mixing: 1D Q-CLT chain parent/daughter paired with "
+                "external M3a K_4 4He, injecting constant +22.49 MeV offset B_K4 - B_chain(2,2)."
+            ),
+        )
+        m_self_chain, res_m1 = _eval_model_split(
+            recs,
+            b_chain_of,
+            b_alpha_chain,
+            b_alpha_exp,
+            is_self_consistent=True,
+            model_note=(
+                "Self-consistent 1D Q-CLT chain: B_chain(2,2) = 6.84 MeV < dB_chain = 9.54 MeV, "
+                "giving constant Q_alpha = -2.70 MeV (0 / 1,051 exothermic)."
+            ),
+        )
+        m_self_ruled_em, res_m2 = _eval_model_split(
+            recs,
+            b_ruled_em_of,
+            b_alpha_ruled_em,
+            b_alpha_exp,
+            is_self_consistent=True,
+            model_note=(
+                "Self-consistent 1D T_z-even ruled chain + unified canonical Coulomb "
+                "(shape_factor(A,'derived'), bean qou-mm2j): strong slope underbinds Coulomb "
+                "(delta_dB ~ -35.8 MeV), making 1,050 / 1,051 artificially over-exothermic."
+            ),
+        )
+        m_self_3d_smooth, res_m3 = _eval_model_split(
+            recs,
+            b_3d_smooth_of,
+            b_alpha_3d,
+            b_alpha_exp,
+            is_self_consistent=True,
+            model_note=(
+                "Self-consistent zero-fit 3D FCC q-tetrahedral + TV hinge + 3D Coulomb (#10835): "
+                "B_3D(2,2) = 27.06 MeV (delta_B_alpha = -1.23 MeV), 251 / 1,051 exothermic."
+            ),
+        )
+        m_self_3d_belt_occ, res_m4 = _eval_model_split(
+            recs,
+            b_3d_belt_occ_of,
+            b_alpha_3d,
+            b_alpha_exp,
+            is_self_consistent=True,
+            model_note=(
+                "Self-consistent 3D q-tetrahedral + (28,50,82,126) equatorial belt port-occlusion "
+                "(#10835): 274 / 1,051 exothermic."
+            ),
+        )
+        m_self_3d_belt_sharp, res_m5 = _eval_model_split(
+            recs,
+            b_3d_belt_sharp_of,
+            b_alpha_3d,
+            b_alpha_exp,
+            is_self_consistent=True,
+            model_note=(
+                "Self-consistent 3D q-tetrahedral + (28,50,82,126) sharp closed hoop (#10835): "
+                "263 / 1,051 exothermic; locks 208Pb (-4.75 MeV) and restores 212Po (+8.33 vs 8.95 MeV)."
+            ),
+        )
+
+        # Verify exact model-mixing constant offset across all 1,051 rows (`mixed_minus_selfConsistent_qalpha_eq`)
+        mixing_offset_exact = b_alpha_m3a - b_alpha_chain
+        max_mixing_offset_resid = max(
+            abs(
+                ((b_alpha_m3a - r["db_pred"]) - (b_alpha_chain - r["db_pred"]))
+                - mixing_offset_exact
+            )
+            for r in recs
+        )
 
         n_rec = len(recs)
         slopes = sorted({mp.nstr(r["db_pred"], 5) for r in recs})
@@ -201,11 +479,14 @@ def main() -> int:
         err_total = q_pred_scorecard - q_exp_med
         err_alpha = b_alpha_m3a - b_alpha_exp
         err_inherited = -(db_pred_med - db_exp_med)
-        split_resid = max(abs((b_alpha_m3a - r["db_pred"] - r["q_exp"])
-                              - ((b_alpha_m3a - b_alpha_exp) - (r["db_pred"] - r["db_exp"])))
-                          for r in recs)
-        inh_share = _median([abs(r["db_pred"] - r["db_exp"])
-                             / abs((b_alpha_m3a - r["db_pred"]) - r["q_exp"]) for r in recs])
+        split_resid = max(res_m0, res_m1, res_m2, res_m3, res_m4, res_m5)
+        inh_share = _median(
+            [
+                abs(r["db_pred"] - r["db_exp"])
+                / abs((b_alpha_m3a - r["db_pred"]) - r["q_exp"])
+                for r in recs
+            ]
+        )
         q_chain_selfconsistent = b_alpha_chain - db_pred_med
         nuc_slope_req = _median([r["db_exp"] + r["d_ec_ball"] for r in recs])
         nuc_slope_req_qhankel = _median([r["db_exp"] + r["d_ec_qhankel"] for r in recs])
@@ -214,122 +495,219 @@ def main() -> int:
             s = [r for r in recs if lo <= r["A"] <= hi]
             return {
                 "n": len(s),
-                "dB_pred_median_MeV": fmt(_median([r["db_pred"] for r in s]), dps=12),
-                "dB_AME_median_MeV": fmt(_median([r["db_exp"] for r in s]), dps=12),
-                "Q_AME_median_MeV": fmt(_median([r["q_exp"] for r in s]), dps=12),
-                "dE_C_FCC_median_MeV": fmt(_median([r["d_ec_ball"] for r in s]), dps=12),
-                "dE_C_FCC_qhankel_median_MeV": fmt(_median([r["d_ec_qhankel"] for r in s]), dps=12),
+                "dB_pred_median_MeV": fmt(_median([r["db_pred"] for r in s]), dps=15),
+                "dB_AME_median_MeV": fmt(_median([r["db_exp"] for r in s]), dps=15),
+                "Q_AME_median_MeV": fmt(_median([r["q_exp"] for r in s]), dps=15),
+                "dE_C_FCC_median_MeV": fmt(_median([r["d_ec_ball"] for r in s]), dps=15),
+                "dE_C_FCC_qhankel_median_MeV": fmt(
+                    _median([r["d_ec_qhankel"] for r in s]), dps=15
+                ),
                 "nuclear_slope_required_median_MeV": fmt(
-                    _median([r["db_exp"] + r["d_ec_ball"] for r in s]), dps=12),
+                    _median([r["db_exp"] + r["d_ec_ball"] for r in s]), dps=15
+                ),
                 "nuclear_slope_required_qhankel_median_MeV": fmt(
-                    _median([r["db_exp"] + r["d_ec_qhankel"] for r in s]), dps=12),
+                    _median([r["db_exp"] + r["d_ec_qhankel"] for r in s]), dps=15
+                ),
             }
 
-        print(f"N = {n_rec}; distinct alpha-line slopes in mass table: {slopes}")
-        print(f"B_alpha: M3a {mp.nstr(b_alpha_m3a, 8)}, 64meG {mp.nstr(b_alpha_64meG, 8)}, "
-              f"chain {mp.nstr(b_alpha_chain, 8)}, AME {mp.nstr(b_alpha_exp, 8)}")
-        print(f"median dB pred {mp.nstr(db_pred_med, 8)} vs AME {mp.nstr(db_exp_med, 8)}")
-        print(f"Q scorecard {mp.nstr(q_pred_scorecard, 8)} vs AME median {mp.nstr(q_exp_med, 8)}")
-        print(f"error total {mp.nstr(err_total, 6)} = alpha {mp.nstr(err_alpha, 6)} "
-              f"+ inherited {mp.nstr(err_inherited, 6)}; median inherited share {mp.nstr(inh_share, 6)}")
-        print(f"chain-self-consistent Q {mp.nstr(q_chain_selfconsistent, 8)}")
-        print(f"Coulomb shape f: ball = {mp.nstr(f_ball, 10)}, q-Hankel = {mp.nstr(f_qhankel, 10)}, "
-              f"ratio = {mp.nstr(scale_qhankel_over_ball, 10)}")
-        print(f"median Coulomb slope (uniform ball): {mp.nstr(d_ec_med, 8)} MeV; "
-              f"nuclear slope required: {mp.nstr(nuc_slope_req, 8)} MeV "
-              f"= {mp.nstr(nuc_slope_req / four, 6)} MeV/nucleon")
-        print(f"median Coulomb slope (q-Hankel):     {mp.nstr(d_ec_qhankel_med, 8)} MeV; "
-              f"nuclear slope required: {mp.nstr(nuc_slope_req_qhankel, 8)} MeV "
-              f"= {mp.nstr(nuc_slope_req_qhankel / four, 6)} MeV/nucleon")
+        print(f"=== qou-q0gw: 85-dps Self-Consistent vs Mixed Q_alpha Split (N = {n_rec}) ===")
+        print(
+            f"  B_alpha [MeV]: M3a={mp.nstr(b_alpha_m3a, 7)}, 3D_qtet={mp.nstr(b_alpha_3d, 7)}, "
+            f"1D_chain={mp.nstr(b_alpha_chain, 7)}, 1D_ruled_em={mp.nstr(b_alpha_ruled_em, 7)}, "
+            f"AME={mp.nstr(b_alpha_exp, 7)}"
+        )
+        print(f"  Model-mixing constant offset B_M3a - B_chain(2,2) = +{mp.nstr(mixing_offset_exact, 7)} MeV")
+        for m_name, m_obj in (
+            ("M_mixed_chain_plus_K4", m_mixed),
+            ("M_self_1d_chain", m_self_chain),
+            ("M_self_1d_ruled_em", m_self_ruled_em),
+            ("M_self_3d_qtet_smooth", m_self_3d_smooth),
+            ("M_self_3d_qtet_belt_occ", m_self_3d_belt_occ),
+            ("M_self_3d_qtet_belt_sharp", m_self_3d_belt_sharp),
+        ):
+            print(
+                f"  {m_name:<28} self={str(m_obj['is_self_consistent']):<5} "
+                f"exo={m_obj['exothermic_ratio']:>9} "
+                f"dB_a={mp.nstr(mp.mpf(m_obj['delta_B_alpha_MeV']), 5):>8} "
+                f"med_ddB={mp.nstr(mp.mpf(m_obj['median_delta_dB_MeV']), 5):>8} "
+                f"med_Q={mp.nstr(mp.mpf(m_obj['median_Q_pred_MeV']), 5):>8} "
+                f"med_|err|/Q={mp.nstr(mp.mpf(m_obj['median_abs_rel_err']) * mp.mpf(100), 4) + '%':>8}"
+            )
 
         wb = WitnessBuilder(Path(__file__).stem, engine="mpmath")
         wb.set_description(
-            "Derived Q_alpha error split into alpha-specific (B_alpha) and inherited "
-            "(alpha-line binding slope dB) parts over the 1,051 scorecard emitters; "
-            "detects that the production mass table has one constant alpha-line slope; "
-            "reports the alpha-line Coulomb slope and implied nuclear slope target "
-            "side-by-side under the classical uniform-ball shape factor f = (3/5)^{3/2} "
-            "and the derived Jackson-lattice s-shell q-Hankel shape factor f = 0.520011 "
-            "(comparison target only, no fitting).")
+            "85-dps self-consistent vs model-mixed Q_alpha error split into alpha-specific "
+            "(delta B_alpha) and inherited 4-nucleon binding-slope (delta dB) parts across "
+            "all 1,051 measured AME2020 exothermic alpha-emitters (Beans qou-q0gw, qou-mm2j; "
+            "Lean QOU.Nuclear.AlphaQInheritance and QOU.Nuclear.SeniorityAlphaPreformation), "
+            "comparing legacy mixed (1D chain + M3a K_4), self-consistent 1D Q-CLT chain, "
+            "self-consistent 1D ruled+EM (canonical shape_factor(A,'derived')), and "
+            "self-consistent zero-fit 3D q-tetrahedral smooth & (28,50,82,126) belt networks."
+        )
         wb.add_parameter("q0", fmt(q0, dps=OUT_DPS))
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
+        wb.add_parameter("lean_module", "QOU/Nuclear/SeniorityAlphaPreformation.lean")
         wb.add_parameter("alpha_q_inv_FormB", fmt(one / alpha_q, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(r0, dps=OUT_DPS))
         wb.add_parameter("f_uniform_ball", fmt(f_ball, dps=OUT_DPS))
         wb.add_parameter("f_qhankel_s_shell", fmt(f_qhankel, dps=OUT_DPS))
-        wb.add_data("sample", {"n_emitters": n_rec, "selection":
-                               "scorecard selection: AME measured parent+daughter, A>=6, Q_AME>0.5 MeV"})
-        wb.add_data("b_alpha_models_MeV", {
-            "M3a_plaquette_used_by_scorecard": fmt(b_alpha_m3a, dps=20),
-            "magicA_64_me_G": fmt(b_alpha_64meG, dps=20),
-            "mass_table_chain_extrapolation": fmt(b_alpha_chain, dps=20),
-            "AME2020_comparison": fmt(b_alpha_exp, dps=20),
-        })
-        wb.add_data("alpha_line_slope", {
-            "distinct_mass_table_slopes_MeV": slopes,
-            "per_nucleon_MeV": fmt(db_pred_med / four, dps=20),
-        })
-        wb.add_data("error_split_at_medians_MeV", {
-            "Q_pred_scorecard": fmt(q_pred_scorecard, dps=20),
-            "Q_AME": fmt(q_exp_med, dps=20),
-            "total": fmt(err_total, dps=20),
-            "alpha_specific_B_alpha": fmt(err_alpha, dps=20),
-            "inherited_alpha_line_slope": fmt(err_inherited, dps=20),
-            "median_rowwise_inherited_share": fmt(inh_share, dps=20),
-            "max_rowwise_split_residual": fmt(split_resid, dps=20),
-        })
-        wb.add_data("model_mixing", {
-            "Q_chain_selfconsistent_MeV": fmt(q_chain_selfconsistent, dps=20),
-            "note": "scorecard pairs the M3a 4He with the Q-CLT chain parent/daughter; "
-                    "the chain's own 4He gives Q_alpha < 0 for every nucleus",
-        })
-        wb.add_data("binding_term_target", {
-            "Coulomb_slope_FCC_median_MeV": fmt(d_ec_med, dps=20),
-            "nuclear_alpha_line_slope_required_median_MeV": fmt(nuc_slope_req, dps=20),
-            "per_nucleon_MeV": fmt(nuc_slope_req / four, dps=20),
-            "Coulomb_slope_FCC_qhankel_median_MeV": fmt(d_ec_qhankel_med, dps=20),
-            "nuclear_alpha_line_slope_required_qhankel_median_MeV": fmt(nuc_slope_req_qhankel, dps=20),
-            "per_nucleon_qhankel_MeV": fmt(nuc_slope_req_qhankel / four, dps=20),
-            "coulomb_shape_factor_comparison": {
-                "f_uniform_ball_3_5_pow_3_2": fmt(f_ball, dps=OUT_DPS),
-                "f_qhankel_nu_half_p_1_over_q0": fmt(f_qhankel, dps=OUT_DPS),
-                "scale_ratio_qhankel_over_ball": fmt(scale_qhankel_over_ball, dps=OUT_DPS),
-                "median_dE_C_shift_MeV": fmt(d_ec_qhankel_med - d_ec_med, dps=20),
-                "median_nuclear_slope_shift_MeV": fmt(nuc_slope_req_qhankel - nuc_slope_req, dps=20),
-                "scope_note": (
-                    "f_qhankel is derived strictly for the l=0 (0s, A<=4) Jackson-lattice "
-                    "state (coulomb_energy.py); evaluating it across A>=6 heavy emitters is "
-                    "an explicit s-shell shape extrapolation reported alongside the classical "
-                    "uniform-ball baseline."
+        wb.add_data(
+            "sample",
+            {
+                "n_emitters": n_rec,
+                "selection": "scorecard selection: AME measured parent+daughter, A>=6, Q_AME>0.5 MeV",
+                "Q_AME_median_MeV": fmt(q_exp_med, dps=25),
+                "dB_AME_median_MeV": fmt(db_exp_med, dps=25),
+            },
+        )
+        wb.add_data(
+            "b_alpha_models_MeV",
+            {
+                "M3a_plaquette_used_by_scorecard": fmt(b_alpha_m3a, dps=25),
+                "magicA_64_me_G": fmt(b_alpha_64meG, dps=25),
+                "mass_table_chain_extrapolation": fmt(b_alpha_chain, dps=25),
+                "ruled_chain_plus_canonical_EM": fmt(b_alpha_ruled_em, dps=25),
+                "three_dim_qtetrahedral_zero_fit": fmt(b_alpha_3d, dps=25),
+                "AME2020_comparison": fmt(b_alpha_exp, dps=25),
+            },
+        )
+        wb.add_data(
+            "alpha_line_slope",
+            {
+                "distinct_mass_table_slopes_MeV": slopes,
+                "per_nucleon_MeV": fmt(db_pred_med / four, dps=25),
+            },
+        )
+        wb.add_data(
+            "error_split_at_medians_MeV",
+            {
+                "Q_pred_scorecard": fmt(q_pred_scorecard, dps=25),
+                "Q_AME": fmt(q_exp_med, dps=25),
+                "total": fmt(err_total, dps=25),
+                "alpha_specific_B_alpha": fmt(err_alpha, dps=25),
+                "inherited_alpha_line_slope": fmt(err_inherited, dps=25),
+                "median_rowwise_inherited_share": fmt(inh_share, dps=25),
+                "max_rowwise_split_residual": fmt(split_resid, dps=25),
+            },
+        )
+        wb.add_data(
+            "model_mixing",
+            {
+                "Q_chain_selfconsistent_MeV": fmt(q_chain_selfconsistent, dps=25),
+                "constant_mixing_bias_B_M3a_minus_B_chain_MeV": fmt(
+                    mixing_offset_exact, dps=25
+                ),
+                "max_rowwise_mixing_bias_residual_MeV": fmt(
+                    max_mixing_offset_resid, dps=25
+                ),
+                "note": (
+                    "scorecard mixed rows pair the M3a K_4 4He (29.33 MeV) with the 1D Q-CLT "
+                    "chain parent/daughter (B_chain(2,2) = 6.84 MeV), shifting every Q_alpha "
+                    "by +22.49 MeV; self-consistent models evaluate parent, daughter, and 4He "
+                    "in one Hamiltonian."
                 ),
             },
-            "bands": {"A_6_150": band(6, 150), "A_151_plus": band(151, 1000)},
-        })
-        wb.add_assertion("n_emitters_matches_scorecard", n_rec, 1051, 0,
-                         source="generate-accuracy-scorecard.py selection")
-        wb.add_assertion("mass_table_alpha_line_slope_is_single_constant", len(slopes), 1, 0,
-                         source="mass-table-comprehensive.witness.json B_pred_MeV")
-        wb.add_assertion("error_split_is_exact", fmt(split_resid, dps=15), "0", "1e-9",
-                         source="identity qalpha_error_split")
-        wb.add_assertion("inherited_share_above_90pct", fmt(inh_share, dps=15), "0.93", "0.07",
-                         source="median over 1,051 emitters")
-        wb.add_assertion("uniform_ball_r_rms_formula_matches_3_over_5_R",
-                         fmt(ball_identity_resid, dps=15), "0", "1e-65",
-                         source="f_ball / sqrt(3/5) = 3/5")
-        wb.add_assertion("qhankel_shape_factor_matches_upstream_witness",
-                         fmt(qhankel_witness_diff, dps=15), "0", "1e-45",
-                         source="coulomb-shape-factor-qbessel-probe.witness.json primary row")
-        wb.add_assertion("qhankel_median_coulomb_slope_scales_by_f_ratio",
-                         fmt(scale_linearity_resid, dps=15), "0", "1e-60",
-                         source="positive homogeneity of median under f_qhankel / f_ball")
+        )
+        wb.add_data(
+            "self_consistent_vs_mixed_models",
+            {
+                "M_mixed_chain_plus_K4": m_mixed,
+                "M_self_1d_chain": m_self_chain,
+                "M_self_1d_ruled_em": m_self_ruled_em,
+                "M_self_3d_qtet_smooth": m_self_3d_smooth,
+                "M_self_3d_qtet_belt_occ": m_self_3d_belt_occ,
+                "M_self_3d_qtet_belt_sharp": m_self_3d_belt_sharp,
+            },
+        )
+        wb.add_data(
+            "binding_term_target",
+            {
+                "Coulomb_slope_FCC_median_MeV": fmt(d_ec_med, dps=25),
+                "nuclear_alpha_line_slope_required_median_MeV": fmt(nuc_slope_req, dps=25),
+                "per_nucleon_MeV": fmt(nuc_slope_req / four, dps=25),
+                "Coulomb_slope_FCC_qhankel_median_MeV": fmt(d_ec_qhankel_med, dps=25),
+                "nuclear_alpha_line_slope_required_qhankel_median_MeV": fmt(
+                    nuc_slope_req_qhankel, dps=25
+                ),
+                "per_nucleon_qhankel_MeV": fmt(nuc_slope_req_qhankel / four, dps=25),
+                "coulomb_shape_factor_comparison": {
+                    "f_uniform_ball_3_5_pow_3_2": fmt(f_ball, dps=OUT_DPS),
+                    "f_qhankel_nu_half_p_1_over_q0": fmt(f_qhankel, dps=OUT_DPS),
+                    "canonical_shape_factor_consistency_residual": fmt(
+                        canonical_shape_check, dps=OUT_DPS
+                    ),
+                    "scale_ratio_qhankel_over_ball": fmt(
+                        scale_qhankel_over_ball, dps=OUT_DPS
+                    ),
+                    "median_dE_C_shift_MeV": fmt(d_ec_qhankel_med - d_ec_med, dps=25),
+                    "median_nuclear_slope_shift_MeV": fmt(
+                        nuc_slope_req_qhankel - nuc_slope_req, dps=25
+                    ),
+                    "scope_note": (
+                        "Canonical coulomb_energy.shape_factor(A, 'derived') (bean qou-mm2j) "
+                        "applies f_qhankel strictly to l=0 (0s, A<=4) and f_ball to A>=5; "
+                        "the heavy-emitter q-Hankel column above is an explicit extrapolation "
+                        "reported alongside the canonical A>=5 uniform-ball slope."
+                    ),
+                },
+                "bands": {"A_6_150": band(6, 150), "A_151_plus": band(151, 1000)},
+            },
+        )
+        wb.add_assertion(
+            "n_emitters_matches_scorecard",
+            n_rec,
+            1051,
+            0,
+            source="generate-accuracy-scorecard.py selection",
+        )
+        wb.add_assertion(
+            "mass_table_alpha_line_slope_is_single_constant",
+            len(slopes),
+            1,
+            0,
+            source="mass-table-comprehensive.witness.json B_pred_MeV",
+        )
+        wb.add_assertion(
+            "error_split_and_mixing_identities_exact_across_all_models",
+            fmt(max(split_resid, max_mixing_offset_resid), dps=15),
+            "0",
+            "1e-70",
+            source="SeniorityAlphaPreformation.selfConsistent_qalpha_error_split",
+        )
+        wb.add_assertion(
+            "inherited_share_above_90pct",
+            fmt(inh_share, dps=15),
+            "0.93",
+            "0.07",
+            source="median over 1,051 emitters",
+        )
+        wb.add_assertion(
+            "canonical_coulomb_shape_factor_unified_qou_mm2j",
+            fmt(max(ball_identity_resid, canonical_shape_check), dps=15),
+            "0",
+            "1e-70",
+            source="coulomb_energy.shape_factor(A, 'derived')",
+        )
+        wb.add_assertion(
+            "qhankel_shape_factor_matches_upstream_witness",
+            fmt(qhankel_witness_diff, dps=15),
+            "0",
+            "1e-45",
+            source="coulomb-shape-factor-qbessel-probe.witness.json primary row",
+        )
+        wb.add_assertion(
+            "qhankel_median_coulomb_slope_scales_by_f_ratio",
+            fmt(scale_linearity_resid, dps=15),
+            "0",
+            "1e-65",
+            source="positive homogeneity of median under f_qhankel / f_ball",
+        )
         wb.add_caveat(
-            "Diagnostic. The required nuclear slope uses AME2020 dB as the comparison "
-            "target; it is a target for the binding term (qou-brng), not an input to any "
-            "prediction and not a fitted constant. Both r0_FCC (CAL-3 length with A^{1/3} "
-            "saturation scaling) and the A>=6 extrapolation of the s-shell q-Hankel shape "
-            "factor are explicitly conditional.")
+            "Diagnostic zero-fit 85-dps evaluation. AME2020 enters strictly at the comparison "
+            "boundary; zero fitted constants."
+        )
         out = wb.save({"q0Anchor": "proton", "q0Value": fmt(q0, dps=OUT_DPS)})
         print(f"witness -> {out}")
         return 0

@@ -10,7 +10,7 @@ export default remark({
     "conj:hoefsmit-scattering-pipeline",
     "prop:jet-tower-convergence",
     "prop:unified-iterative-correction",
-    "prop:feynman-classical-limit",
+    "conj:feynman-classical-limit",
     "prf:mobius-energy",
     "def:surreal-blowup-calculus",
     "rem:calculus-up-to-epsilon",

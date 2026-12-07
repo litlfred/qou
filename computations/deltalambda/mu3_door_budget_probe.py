@@ -71,14 +71,16 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 set_compute_dps(40)
 q0 = Q0_MP
-q0f = float(q0)          # float64 only at the pyhecke_native FFI boundary
 _Y9 = y_lambda_at_q0_mpmath(9, q0)
 
 
 def chis(word):
-    f = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    return {tuple(s): mp.mpf(repr(c))
-            for s, c in pyhecke_native.chi_q_atomic_all_partitions(9, f, q0f)}
+    dps = mp.mp.dps
+    f = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
+         for (c, d, g) in word]
+    return {tuple(s): mp.mpf(c)
+            for s, c in pyhecke_native.chi_q_atomic_all_partitions_mpfr(
+                9, f, mp.nstr(q0, dps + 5), dps)}
 
 
 def main() -> int:
@@ -126,8 +128,8 @@ def main() -> int:
 
         print(f"── {name} ──")
         print(f"   blocks with y_λ > 0 / y_λ < 0    = {len(pos_blocks)} / {len(neg_blocks)}"
-              f"   (of {len(B)}; noise floor {float(NOISE):.2e})")
-        print(f"   P  (positive-weight blocks)      = {float(P):+.6f}")
+              f"   (of {len(B)}; noise floor {float(NOISE):.2e})")  # float64-ok: display-only print
+        print(f"   P  (positive-weight blocks)      = {float(P):+.6f}")  # float64-ok: display-only print
         if not neg_blocks:
             print("   N  (negative-weight blocks)      = 0 EXACTLY — there are none.")
             print("      Convention D caps the tower at two rows (Wenzl level r = 2), and every")
@@ -135,15 +137,15 @@ def main() -> int:
             print("      ℓ(λ) ≥ 3, hence y_λ = 0.  The residual ~1e-42 below the noise floor is")
             print("      arithmetic round-off and must NOT be reported as a supply.")
         else:
-            print(f"   N  (negative-weight blocks)      = {float(Nn):+.6f}")
-        print(f"   Δ²g = P + N                      = {float(tot):+.6f}   (door needs < 0)")
+            print(f"   N  (negative-weight blocks)      = {float(Nn):+.6f}")  # float64-ok: display-only print
+        print(f"   Δ²g = P + N                      = {float(tot):+.6f}   (door needs < 0)")  # float64-ok: display-only print
         if neg_blocks:
-            print(f"   → route is short by a factor of  : {float(shortfall):.1f}×")
-            print(f"   Σ|y_λ| over negative blocks      = {float(yneg):.4e}"
-                  f"   ({float(yneg/ypos)*100:.3f}% of the positive mass)")
-        print(f"   max|χ| over all four words       = {float(maxchi):.4f}")
-        print(f"   CEILING on |N| = Σ|y_neg|·4·max|χ| = {float(ceiling):.6f}")
-        print(f"   ceiling / P                      = {float(ceil_ratio):.4f}"
+            print(f"   → route is short by a factor of  : {float(shortfall):.1f}×")  # float64-ok: display-only print
+            print(f"   Σ|y_λ| over negative blocks      = {float(yneg):.4e}"  # float64-ok: display-only print
+                  f"   ({float(yneg/ypos)*100:.3f}% of the positive mass)")  # float64-ok: display-only print
+        print(f"   max|χ| over all four words       = {float(maxchi):.4f}")  # float64-ok: display-only print
+        print(f"   CEILING on |N| = Σ|y_neg|·4·max|χ| = {float(ceiling):.6f}")  # float64-ok: display-only print
+        print(f"   ceiling / P                      = {float(ceil_ratio):.4f}"  # float64-ok: display-only print
               f"   → even at the ceiling the route {'FALLS SHORT' if ceil_ratio < 1 else 'COULD reach'}")
         print(f"   (bound sane, ceiling ≥ |N|: {bound_sane})\n")
 
@@ -182,7 +184,7 @@ def main() -> int:
         print("    shortfall; under D the term is simply absent.")
     else:
         print("  * scope-(a): with the weights fixed, the negative-weight blocks currently supply")
-        print(f"    ~1/{float(max(mp.mpf(r['shortfall_factor']) for r in results.values())):.0f}"
+        print(f"    ~1/{float(max(mp.mpf(r['shortfall_factor']) for r in results.values())):.0f}"  # float64-ok: display-only print
               f" of what the door needs, and even at the crude ceiling they fall short"
               f" {'in both isotopes' if both_short else 'in neither'}.")
     print("  * The ceiling is measured at THIS operator's character scale and does NOT")

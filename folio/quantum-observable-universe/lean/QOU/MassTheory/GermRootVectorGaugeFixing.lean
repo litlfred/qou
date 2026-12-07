@@ -26,7 +26,7 @@ a point, and the point is `0`.
    nilpotent (`germCurvature_sq`).
 
 2. **Transport.** Yekutieli path-ordering
-   ([`QOU.MathlibExt.YekutieliIntegration`](../MathlibExt/YekutieliIntegration.lean))
+   ([`YekutieliIntegration`](../MathlibExt/YekutieliIntegration.lean))
    makes the transport to a band the *ordered partial product* along the word,
    and Seifert's algorithm on a braid closure puts bands ↔ letters (discs ↔
    strands; `seifertBettiOne = c - s + 1` in

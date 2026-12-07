@@ -51,7 +51,7 @@ then group by `φ`. Two facts finish it:
    with a permutation of `Fin r`, and that permutation's sign factors out.
 -/
 
-namespace QOU.MathlibExt.CauchyBinet
+namespace CauchyBinet
 
 open Matrix Equiv Finset
 
@@ -486,4 +486,4 @@ theorem det_gram_map_ne_zero {r n : ℕ} (M : Matrix (Fin r) (Fin n) ℤ)
 
 end CharZeroTransfer
 
-end QOU.MathlibExt.CauchyBinet
+end CauchyBinet

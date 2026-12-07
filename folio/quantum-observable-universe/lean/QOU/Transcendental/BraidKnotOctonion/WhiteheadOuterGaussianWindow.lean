@@ -1,5 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadLemma4Reduction
-import MathlibExt.GaussianThetaBound
+import QOU.Transcendental.MathlibExt.GaussianThetaBound
 
 /-!
 # Whitehead outer Gaussian model from the 2D (vdV Lemma 2a/2b) model (bean qou-kc8h)
@@ -22,6 +22,7 @@ The 2D carrier is NOT discharged: no instance is provided.  Numerically
 -/
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Real
 
@@ -115,6 +116,7 @@ theorem tsum_gaussian_sub_range_le {a : ℝ} (ha : 0 < a)
 end QOU.MathlibExt
 
 namespace QOU.MathlibExt
+open _root_.MathlibExt
 
 open Real
 
@@ -149,7 +151,7 @@ end QOU.MathlibExt
 
 namespace QOU.Knot.FigureEightVolume
 
-open Real QOU.MathlibExt
+open Real QOU.MathlibExt _root_.MathlibExt
 
 /-- The inner (`k`-direction) Gaussian factor, centred at the midpoint `(N−n)/2`
 of the `k`-range `[0, N−n)`. -/

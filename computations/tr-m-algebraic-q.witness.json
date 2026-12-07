@@ -1,40 +1,40 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-21T12:10:54.711284+00:00",
-  "commitSha": "2ae54ab401071cea1ddab17b6fc54465011fa29d",
+  "computedAt": "2026-12-02T20:30:10.054960+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "algebraic_q0_matches_transfer",
-      "computed": "1.131866508038923155121893893983437234712850339774115967249433461976485e-50",
+      "computed": "1.13186650803892315512189389398343723471285033977411596724943e-50",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.000000001",
+      "tolerance": "0.00000000100000000000000000000000000000000000000000000000000000000000",
       "source": "max |tr_M_algebraic(q₀) − tr_m_atom_zn| over D/T(/³He), atom & free words"
     },
     {
       "name": "symbolic_delta_matches_li2q",
-      "computed": "7.355051713735319701139799561265866776192772955813618086406093822876265e-52",
+      "computed": "7.35505171373531970113979956126586677619277295581361808640609e-52",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "0.000000000001",
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "source": "flavor_split_leading_sym(q₀) vs _li_2_q_util"
     },
     {
       "name": "grouped_ordering_is_falsified",
-      "computed": "1.0",
-      "expected": "1.0",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.0",
       "source": "|tr_M_algebraic(D, grouped) − transfer| = 0.4232039 must exceed 1e-3; the two intra-nucleon orderings are different elements of H_3(q) (bean qou-hu1f)"
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 42,
   "computation": "tr-m-algebraic-q",
   "scriptFile": "tr_m_algebraic_q.py",
-  "scriptHash": "b8ff5458159e",
-  "scriptCommitSha": "0d4e4a005e3e7a4d358ab3816a8825ea69dac169",
+  "scriptHash": "361d4f6e2bac",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [

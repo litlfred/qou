@@ -44,6 +44,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.BetaEntangledSectorTrace
 
@@ -52,8 +53,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
-
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The Jimbo crossing on `V ⊗ V`, basis `uu, ud, du, dd`; column `j` is the image of basis `j`. -/
 def Rc (q : K) : Matrix (Fin 4) (Fin 4) K :=
   !![q, 0, 0, 0;

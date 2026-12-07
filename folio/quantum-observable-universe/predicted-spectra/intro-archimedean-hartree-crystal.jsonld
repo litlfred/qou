@@ -13,5 +13,8 @@
   "label": "prose:intro-archimedean-hartree-crystal",
   "kind": "prose",
   "text": "intro-archimedean-hartree-crystal.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

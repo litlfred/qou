@@ -1,0 +1,49 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fock-goncharov2009",
+  "library": {
+    "docId": "arxiv-math-0311245v7",
+    "dir": "library/arxiv-math-0311245v7",
+    "pdf": "library/arxiv-math-0311245v7/arxiv-math-0311245v7.pdf",
+    "stage": "candidates",
+    "pages": 58,
+    "sections": 36,
+    "arxiv": "math/0311245v7"
+  },
+  "type": "article-journal",
+  "title": "Cluster ensembles, quantization and the dilogarithm",
+  "author": [
+    {
+      "family": "Fock",
+      "given": "Vladimir V."
+    },
+    {
+      "family": "Goncharov",
+      "given": "Alexander B."
+    }
+  ],
+  "container-title": "Annales scientifiques de l'École normale supérieure",
+  "volume": "42",
+  "issue": "6",
+  "page": "865-930",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0311245",
+  "note": "arXiv:math/0311245v7. Journal data from the M_tower bibliography (section E); pages not verified against the journal (Crossref blocked in this session). Uses: eq. (51) Ψ_q, Prop. 3.8 + Lemma 3.9 (quantum pentagon as the A_2 (h+2)-gon). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/0311245v7.pdf); PDF stays in qou-private. ERRATUM: p. 34 defines L2(x;q) = Σ xⁿ/(n(qⁿ−q⁻ⁿ)) without the factor (−1)^{n+1}; see errata[].",
+  "errata": [
+    {
+      "location": "arXiv:math/0311245v7, §3.2, p. 34, unnumbered display defining L2(x;q), and the identity log Ψ_q(x) = L2(x;q)",
+      "as_printed": "L2(x;q) := Σ_{n≥1} xⁿ/(n(qⁿ−q⁻ⁿ)); log Ψ_q(x) = L2(x;q)",
+      "nature": "sign: the definition lacks (−1)^{n+1}; as printed, log Ψ_q(x) = −L2(−x;q), and L2(x;q) ~ −L2(−x)/log q², contradicting (54)",
+      "qou_uses": "L2(x;q) := Σ_{n≥1} (−1)^{n+1} xⁿ/(n(qⁿ−q⁻ⁿ)); with it log Ψ_q(x) = L2(x;q) and (54) L2(x;q) ~ L2(x)/log q² both hold. Equivalently, keep the printed series and use log Ψ_q(x) = −L2(−x;q).",
+      "reason": "Expanding log Ψ_q(x) = −Σ_a log(1+q^{2a−1}x) gives Σ_n (−x)ⁿ/(n(q⁻ⁿ−qⁿ)) for |q|<1, which is the signed series, not the printed one.",
+      "evidence": "mpmath 40 dps at q = 0.7, x = 0.3 (F12, 2026-11-30): log Ψ − printed L2(x;q) = 0.0591; log Ψ + printed L2(−x;q) = −5.7e−42; log Ψ − signed L2(x;q) = −5.7e−42. Found independently by F10 (session_01EucfRqdHx8qPSVGBwEEdwG) at q0, 70 dps, branch claude/mtower-f10-suq2-haar @ 34bd4d3f.",
+      "where_used": "library/arxiv-math-0311245v7 claim equation:51; F10 q-difference code (claude/mtower-f10-suq2-haar), which uses f = −h·L2(−x;q)."
+    }
+  ]
+}

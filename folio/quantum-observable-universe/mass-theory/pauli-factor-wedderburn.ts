@@ -10,7 +10,6 @@ export default proposition({
   },
   uses: [
     "prop:confinement-categorical",
-    "rem:gram-matrix-spectral-connection",
   ],
   tags: [
     "pauli-factor",
@@ -27,6 +26,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:gram-matrix-spectral-connection` from uses: the trace-ratio identity is proved from nonvanishing of the symmetric-block trace (Lean `pauli_factor_wedderburn`); the Gram/E-infinity remark is context and carries `conj:e-infinity-page-identifications` into the cone (owner: propagation runs both ways)." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration pauli_factor_wedderburn proves only that the Pauli factor, defined as the quotient of two supplied traces, times the symmetric-block trace equals the alternating-block trace; the identification with the Wedderburn-block characters of $H_n(R,q)$ and the formula $(-1)^w q^{-2w}$ are not formalised." },
     {
       kind: "caveat",

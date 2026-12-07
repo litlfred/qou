@@ -17,10 +17,10 @@ export default remark({
   // `QOU/Archimedean.lean` exists but contains no Weierstrass declaration —
   // a silent mis-resolution rather than a visible break.
   //
-  // Target: `opaque weierstrassProjection : R_q → R_q → ℂ → ℂ`, the declaration
-  // that names ℘_q — this block's headline is a Definition, so the def is the
-  // right target. The block's differential equation is the separate
-  // `weierstrass_diff_eq` in the same module.
+  // Target: `noncomputable def weierstrassProjection : R_q → R_q → PowerSeries R_q_rat`,
+  // the formal cleared-pole Weierstrass series Z² ℘_q(Z) over ℚ[q, q⁻¹]⟦Z⟧.
+  // Its differential equation is proved unconditionally as `weierstrass_diff_eq`
+  // in the same module (via `MathlibExt.FormalWeierstrassLaurentODE`).
   lean: { ref: "qou:QOU.MassTheory.WeierstrassProjection.weierstrassProjection",
     validation: "not_checked",
   },

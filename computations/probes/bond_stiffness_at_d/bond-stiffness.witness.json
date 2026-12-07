@@ -1,0 +1,34 @@
+{
+ "id": "bond-stiffness-at-d",
+ "prereg": "PREREGISTRATION.md",
+ "rows": {
+  "d=3/2,eps=m_pi": {
+   "hbar_omega_MeV": "33.9609",
+   "over_41_A^-1/3_at_A3": "1.19464",
+   "sigma0_over_lam": "0.781609"
+  },
+  "d=3/2,eps=hbar_c/d": {
+   "hbar_omega_MeV": "27.729",
+   "over_41_A^-1/3_at_A3": "0.975416",
+   "sigma0_over_lam": "0.864993"
+  },
+  "d=d*,eps=m_pi": {
+   "hbar_omega_MeV": "34.8339",
+   "over_41_A^-1/3_at_A3": "1.22534",
+   "sigma0_over_lam": "0.771753"
+  },
+  "d=d*,eps=hbar_c/d": {
+   "hbar_omega_MeV": "28.6854",
+   "over_41_A^-1/3_at_A3": "1.00906",
+   "sigma0_over_lam": "0.850449"
+  }
+ },
+ "checks": {
+  "S1_monotone_antispring": true,
+  "S2_within_1p5_of_lit_A3": true,
+  "S3_unit_choice_changes_gt30pct": false,
+  "S4_sigma0_below_half_lam": false
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "constants (m_pi, m_N) and exp(-2d) only; never reads q0"
+}

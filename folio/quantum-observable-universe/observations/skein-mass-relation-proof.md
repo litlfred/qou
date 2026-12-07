@@ -1,4 +1,4 @@
-Take the volume form $\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$,
+Take any volume-proportional ansatz $\mathfrak{m}(K) = m_e\,\mathrm{Vol}(K)\,\rho(K)/\hbar_q^2$ (including $\rho \equiv 1$),
 with $m_e \neq 0$ and $\rho(4_1) \neq 0$, and suppose a relation
 
 $$
@@ -35,6 +35,6 @@ inequality $\bigl|\mathfrak{m}(L_+) - \mathfrak{m}(L_-)\bigr| \le |q - q^{-1}|\,
 not a linear relation among the masses.
 
 The second paragraph of the remark requires no proof: the relation
-$m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the CAL-2 calibration
+$m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$ is the second calibration
 ([three-calibration discipline](#def:three-calibration-discipline)), the
 equation that defines $q_0$, not a consequence of the formula. $\square$

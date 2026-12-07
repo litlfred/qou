@@ -1,0 +1,10 @@
+*Item 1.* For $v \in Q(A_3)$, $v_0 + v_1 + v_2 + v_3 = 0$ implies $(v_0 + v_1) + (v_0 + v_2) + (v_0 + v_3) = 2v_0$, so $\Phi(v) \in D_3$ with $s = v_0$ and $\Phi^{-1}(\Phi(v)) = (v_0, v_1, v_2, v_3)$. Conversely, for $(x, y, z) \in D_3$ with $x + y + z = 2s$, $s + (x - s) + (y - s) + (z - s) = 0$ and $\Phi(s, x - s, y - s, z - s) = (x, y, z)$. Substituting $u_3 = -(u_0 + u_1 + u_2)$ and $w_3 = -(w_0 + w_1 + w_2)$ expands
+$$
+  (u_0 + u_1)(w_0 + w_1) + (u_0 + u_2)(w_0 + w_2) + (u_0 + u_3)(w_0 + w_3)
+  = u_0 w_0 + u_1 w_1 + u_2 w_2 + u_3 w_3
+$$
+identically over $\mathbb{Z}$. Finite evaluation across the $12$ root pairs $i \neq j$ yields $\Phi(\{e_i - e_j\}) = \mathcal{N}_{12}$, while $(1, 1, 1)$ has coordinate sum $3 \not\equiv 0 \pmod 2$.
+
+*Item 2.* Exhaustive finite evaluation of Kashiwara's tensor-product operators on $\{0, 1, 2\}^{\times k}$ ($k = 1, 2, 3$) verifies reversibility $f_i x = y \leftrightarrow e_i y = x$, confirms that every vertex at $k = 1, 2$ admits at least one active arrow, and isolates $((0, 1), 2)$ as the unique vertex annihilated by $e_0, f_0, e_1, f_1$ at $k = 3$. On $\{0, 1, 2, 3\}^{\times A}$ restricted to strictly increasing indices, finite evaluation shows zero singlets for $A \in \{1, 2, 3\}$ and the unique singlet $(((0, 1), 2), 3)$ at $A = 4$; for $A \ge 5$, every subset $S \subseteq \{0, 1, 2, 3\}$ satisfies $\lvert S \rvert \le 4 < A$.
+
+*Item 3.* Because $\lvert \mathcal{N}_{12} \rvert = 12$ and $G_{\mathrm{comb}}(e) = G_{\mathrm{comb}}(1, 1, 0)$ for every $e \in \mathcal{N}_{12}$, the sum over $\mathcal{N}_{12}$ equals $12\,G_{\mathrm{comb}}(1, 1, 0)$, reducing the origin Poisson equation to $12\bigl(G_{\mathrm{comb}}(\mathbf{0}) - G_{\mathrm{comb}}(1, 1, 0)\bigr) = 1$. Reassociating $12 = 6 \cdot 2$ gives $6 \cdot 2\bigl(G_{\mathrm{comb}}(\mathbf{0}) - G_{\mathrm{comb}}(1, 1, 0)\bigr) = 1$, and substituting $I_{\mathrm{FCC}} = 4\,G_{\mathrm{comb}}$ gives $3\bigl(I_{\mathrm{FCC}}(\mathbf{0}) - I_{\mathrm{FCC}}(1, 1, 0)\bigr) = 12\bigl(G_{\mathrm{comb}}(\mathbf{0}) - G_{\mathrm{comb}}(1, 1, 0)\bigr) = 1$. $\square$

@@ -35,7 +35,7 @@ export default proposition({
         "`Real.multipliable_one_add_of_summable`); this block elevates it to a " +
         "first-class theorem. It is the convergence half of " +
         "`conj:brane-tower-z-habiro` that survives the n⋆ refutation. Does NOT " +
-        "wire to the production mass table (see prop:mass-endomorphism-tower, " +
+        "wire to the production mass table (see conj:mass-endomorphism-tower, " +
         "which uses the bounded −Li₂^q form at the physical z = |V̂_i| < 1).",
       see: "docs/audits/2026-06-18-zhabiro-physical-z-pin-and-wiring-verdict.md",
     },

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kolb2014",
+  "type": "article-journal",
+  "title": "Quantum symmetric Kac-Moody pairs",
+  "author": [
+    {
+      "family": "Kolb",
+      "given": "Stefan"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "volume": "267",
+  "URL": "https://arxiv.org/abs/1207.6036",
+  "note": "arXiv:1207.6036. General theory of coideal subalgebras (quantum symmetric pairs) of quantum Kac-Moody algebras. DOI not recorded here (unverified). HUMAN-REVIEW: unreviewed."
+}

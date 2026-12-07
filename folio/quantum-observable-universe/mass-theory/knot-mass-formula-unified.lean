@@ -14,7 +14,7 @@ The categorical mass of a vortex ρ with braid T_w ∈ H_n(q) is
          + m_e · tr_M(C_{dim_q}^{H_n(q)}),      tr_M(C_{dim_q}) = Σ_{λ⊢n} 1/dim_q(λ)
 
   1. Descended:  |tr_M(T_w)|                  — prop:categorical-mass-markov
-  2. Brane tower (subtracted): the two Li₂^q sums — prop:mass-endomorphism-tower
+  2. Brane tower (subtracted): the two Li₂^q sums — conj:mass-endomorphism-tower
   3. Frobenius co-Casimir: m_e · Σ_λ 1/dim_q(λ) — thm:frobenius-codim-universal
 
 ## What changed on 2026-09-03 (bean `qou-08zf`; audit
@@ -135,7 +135,7 @@ theorem partitionInverseDimSum_five (q : ℝ) :
     value.  Nothing here forces any term to `0`.
 
     Ref: [leitner2026] §Nuclear Binding and Beta Stability,
-    prop:mass-endomorphism-tower, thm:frobenius-codim-universal. -/
+    conj:mass-endomorphism-tower, thm:frobenius-codim-universal. -/
 structure UnifiedKnotMass where
   /-- Substrate parameter. -/
   q : ℝ

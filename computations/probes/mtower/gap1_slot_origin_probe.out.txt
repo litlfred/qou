@@ -1,0 +1,6 @@
+fermionic coefficients bar-invariant: True
+bosonic   coefficients bar-invariant: True
+fermionic h*sum ln(1+xK): coefficient n = h*(sign)*sum_m K_m^n / n for n <= 5: True
+bosonic -h*sum ln(1-xK): coefficient n = h*(sign)*sum_m K_m^n / n for n <= 5: True
+bosonic = -fermionic(-x): True
+3 levels: E3 == (1 + x q^-1)^3 ? False  (x^2 coefficients: (q**2 - q + 1)*(q**2 + q + 1)/q**8 vs 3/q**2 )

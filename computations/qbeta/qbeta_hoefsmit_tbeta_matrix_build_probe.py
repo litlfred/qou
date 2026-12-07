@@ -117,21 +117,24 @@ def main() -> int:
     # Intermediate Hopf word (0,1)
     hopf_word = [(1, 1), (1, 2)]
 
-    print(f"  Per-block Markov-trace components at q_0 = {Q0:.16f}:")
+    Q0_STR = mp.nstr(Q0, 65)
+    print(f"  Per-block Markov-trace components at q_0 = {mp.nstr(Q0, 17)}:")
     print(f"  {'λ':<10} {'dim_q':>10} {'χ(1)':>14} {'χ(σ₀σ₁)':>14} "
           f"{'χ(σ₀σ₁σ₀)':>14}")
     print(f"  {'-'*10} {'-'*10} {'-'*14} {'-'*14} {'-'*14}")
     per_block = []
     for p in parts:
-        # Keep mp.mpf precision through the witness (avoid float
-        # truncation 65→16 dps per Copilot review). Serialize as
-        # high-precision strings; print uses display-only floats.
-        dq_mp = mp.mpf(str(dim_q(p)))
-        chi_id_mp = mp.mpf(str(chi_lambda_braid(p, identity_word, q_value=Q0)))
-        chi_hopf_mp = mp.mpf(str(chi_lambda_braid(p, hopf_word, q_value=Q0)))
-        chi_e_mp = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=Q0)))
-        print(f"  {str(p):<10} {float(dq_mp):>10.6f} {float(chi_id_mp):>14.10f} "
-              f"{float(chi_hopf_mp):>14.10f} {float(chi_e_mp):>14.10f}")
+        # Keep mp.mpf precision through the witness (65-dps MPFR, no float64
+        # truncation). Serialize as high-precision strings; print uses display floats.
+        dq_mp = dim_q(p, Q0)
+        chi_id_mp = mp.mpf(chi_lambda_braid(
+            p, identity_word, q_value=Q0_STR, precision="mpfr_65dps"))
+        chi_hopf_mp = mp.mpf(chi_lambda_braid(
+            p, hopf_word, q_value=Q0_STR, precision="mpfr_65dps"))
+        chi_e_mp = mp.mpf(chi_lambda_braid(
+            p, electron_word, q_value=Q0_STR, precision="mpfr_65dps"))
+        print(f"  {str(p):<10} {float(dq_mp):>10.6f} {float(chi_id_mp):>14.10f} "  # float64-ok: display-only print
+              f"{float(chi_hopf_mp):>14.10f} {float(chi_e_mp):>14.10f}")  # float64-ok: display-only print
         per_block.append({
             "lambda": list(p),
             "dim_q": mp.nstr(dq_mp, 25),
@@ -213,7 +216,7 @@ def main() -> int:
 
     builder.add_data("partitions_n3", [list(p) for p in parts])
     builder.add_data("per_block_chi_at_q0", per_block)
-    builder.add_data("q_0_numeric", Q0)
+    builder.add_data("q_0_numeric", mp.nstr(Q0, 50))
     # Conditional status — accurately reflects what was actually done
     # (per Copilot review: don't overclaim "validated" when the canonical
     # values are null / no recombination check was performed).
@@ -235,7 +238,7 @@ def main() -> int:
     # Assertion: Hoefsmit infra produced finite per-block χ values
     # (the operational gate for Stage A).
     n_finite = sum(1 for r in per_block
-                   if all(mp.isfinite(r[k])
+                   if all(mp.isfinite(mp.mpf(r[k]))
                           for k in ["chi_identity", "chi_hopf",
                                     "chi_electron_trefoil"]))
     builder.add_assertion(

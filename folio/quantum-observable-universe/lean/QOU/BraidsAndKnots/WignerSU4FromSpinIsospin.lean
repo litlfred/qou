@@ -1,8 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 
 /-!
@@ -124,62 +124,50 @@ theorem alpha_cluster_quadruplet_decomposition (A : ℕ) :
 
 /-! ## §2 Conjectural Plancherel capacity and occupancy carrier -/
 
-/-- **CONJECTURE (Wigner SU(4) closure).** The SU(4) = SU(2)_S × SU(2)_I spin-isospin
-symmetry arises as the combined classical limit of the spin SO(3) fibre action (D10) and
-the canonical isospin ℤ/2 swap (D9).
+/-- **CONJECTURE (Wigner SU(4) closure, ring-valued form — `qou-dk7p`).**
+The SU(4) = SU(2)_S × SU(2)_I spin-isospin symmetry arises as the combined classical limit
+of the spin SO(3) fibre action (D10) and the canonical isospin ℤ/2 swap (D9).
 
-`E_0` is the gate scale; `W`, `E_gate`, `B_AME` and `c` are families indexed by mass
-number `A`, all supplied by the **caller** — so the class is false for data that does not
-satisfy the two laws (see `wignerSU4FromSpinIsospin_refutable`).
+Over any field `K`, `E_0 : K` is the gate scale and `logInvW`, `E_gate`, `B_AME`, `c : ℕ → K`
+are caller-supplied families indexed by mass number `A`, where `logInvW A` is the ring symbol
+for the logarithmic Plancherel entropy `ln(1 / W_λ)` (`QOU.Transcendental.BraidsAndKnots.WignerSU4FromSpinIsospinReal`
+supplies the `ℝ` `Real.log (1 / W A)` specialisation).
 
 **No instance is provided.** Downstream results consume this as
-`[WignerSU4FromSpinIsospin E_0 W E_gate B_AME c]` and are genuinely conditional on it.
+`[WignerSU4FromSpinIsospin E_0 logInvW E_gate B_AME c]` and are genuinely conditional on it.
 
 -- Ref: [leitner2026] conj:wigner-su4-from-spin-isospin -/
-class WignerSU4FromSpinIsospin
-    (E_0 : ℝ) (W E_gate B_AME c : ℕ → ℝ) : Prop where
-  /-- The dynamic cluster capacity is dictated by the Plancherel weight `W A` of the SU(4)
-  spin-flavour conjugate partition `λ ⊢ 3A`: `E_gate = E₀ · ln(1 / W_λ)`. -/
-  capacity_from_plancherel : ∀ A, E_gate A = E_0 * Real.log (1 / W A)
+class WignerSU4FromSpinIsospin {K : Type*} [Field K]
+    (E_0 : K) (logInvW E_gate B_AME c : ℕ → K) : Prop where
+  /-- The dynamic cluster capacity is dictated by the logarithmic Plancherel entropy
+  `logInvW A` (`ln(1 / W_λ)`) of the SU(4) spin-flavour conjugate partition `λ ⊢ 3A`:
+  `E_gate = E₀ · logInvW`. -/
+  capacity_from_plancherel : ∀ A, E_gate A = E_0 * logInvW A
   /-- The empirical magic `A·8G` baseline is superseded by the dynamic occupancy
   requirement `c_λ = B_AME / E_gate`, which captures ~94 % of the binding at the ⁴He
   magic shell. -/
   occupancy_from_binding : ∀ A, c A = B_AME A / E_gate A
-  -- Removed 2026-11-15: three `: True` marker fields (`su4_action`,
-  -- `a_four_yields_singlet`, `alpha_cluster_from_su4_quadruplets`). They
-  -- asserted nothing. The SU(4) action, Wigner's A = 4 singlet and the
-  -- α-cluster recursion are recorded as open in bean `qou-n2un`.
 
-/-- **The occupancy in terms of the Plancherel weight alone** — derived by composing the
-two laws, rather than stated as a third field. This is what the block's pair of equations
-amounts to, and it follows. -/
-theorem wignerSU4_occupancy_via_plancherel
-    (E_0 : ℝ) (W E_gate B_AME c : ℕ → ℝ)
-    [h : WignerSU4FromSpinIsospin E_0 W E_gate B_AME c] (A : ℕ) :
-    c A = B_AME A / (E_0 * Real.log (1 / W A)) := by
+/-- **The occupancy in terms of the Plancherel entropy alone** — derived by composing the
+two laws, rather than stated as a third field. -/
+theorem wignerSU4_occupancy_via_plancherel {K : Type*} [Field K]
+    (E_0 : K) (logInvW E_gate B_AME c : ℕ → K)
+    [h : WignerSU4FromSpinIsospin E_0 logInvW E_gate B_AME c] (A : ℕ) :
+    c A = B_AME A / (E_0 * logInvW A) := by
   rw [h.occupancy_from_binding A, h.capacity_from_plancherel A]
 
-/-- The class is **refutable**, which neither the vacuous stub nor the uninhabitable
-predecessor was: with `E₀ = 1` and `W ≡ 1` the capacity law forces `E_gate ≡ 0`, so the
-constant-one `E_gate` falsifies it.
-
-Stated as a theorem because "the carrier asserts something, and something that *can* be
-satisfied" is exactly the property both earlier versions lacked — in opposite directions. -/
+/-- The class is **refutable**: with `E₀ = 1` and `logInvW ≡ 0` (`W ≡ 1`) the capacity law
+forces `E_gate ≡ 0`, so the constant-one `E_gate` falsifies it over `ℚ`. -/
 theorem wignerSU4FromSpinIsospin_refutable :
-    ¬ WignerSU4FromSpinIsospin 1 (fun _ => 1) (fun _ => 1) (fun _ => 1) (fun _ => 1) := by
+    ¬ WignerSU4FromSpinIsospin (1 : ℚ) (fun _ => 0) (fun _ => 1) (fun _ => 1) (fun _ => 1) := by
   intro hc
   have h := hc.capacity_from_plancherel 0
   norm_num at h
 
-/-- **The class is inhabitable** — the complement of the theorem above, and the property
-the predecessor provably lacked. Taking `W ≡ 1` forces `E_gate ≡ 0` by the capacity law,
-and `c ≡ B_AME / 0 = 0` by `div_zero`, so this data satisfies both laws.
-
-Recorded because "no instance is provided" must mean *the conjecture is open*, not *no
-instance could exist*. Without this, the two statements are indistinguishable from
-outside. -/
+/-- **The class is inhabitable**: taking `logInvW ≡ 0` forces `E_gate ≡ 0` by the capacity law,
+and `c ≡ B_AME / 0 = 0` by `div_zero`, so this data satisfies both laws over `ℚ`. -/
 theorem wignerSU4FromSpinIsospin_satisfiable :
-    WignerSU4FromSpinIsospin 1 (fun _ => 1) (fun _ => 0) (fun _ => 1) (fun _ => 0) where
+    WignerSU4FromSpinIsospin (1 : ℚ) (fun _ => 0) (fun _ => 0) (fun _ => 1) (fun _ => 0) where
   capacity_from_plancherel := by intro A; norm_num
   occupancy_from_binding := by intro A; norm_num
 

@@ -1,0 +1,415 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0502018v2",
+ "source": {
+  "file": "0502018v2.pdf",
+  "sha256": "900aa4cd65121a23d6b81d5c6e25d93dc0e674a762721d75f608b3e252ae245c",
+  "bytes": 330614,
+  "pages": 22,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-12-01T14:29:58Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0502018",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "14 Mar 2005"
+  },
+  "doi": null,
+  "title": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups by Julien Bichon (a), An De Rijdt (b) and Stefaan V aes(b,c) (a) Laboratoire de Math\u00e9matiques Appliqu\u00e9es; Universit\u00e9 de Pau et des Pays de l\u2019Adour; IPRA",
+  "authors_raw": null,
+  "title_lines": [
+   "Ergodic coactions with large multiplicity",
+   "and monoidal equivalence of quantum groups",
+   "by Julien Bichon (a), An De Rijdt (b) and Stefaan V aes(b,c)",
+   "(a) Laboratoire de Math\u00e9matiques Appliqu\u00e9es; Universit\u00e9 de Pau et des Pays de l\u2019Adour; IPRA;"
+  ],
+  "abstract": "We construct new examples of ergodic coactions of compact qu antum groups, in which the multiplicity of an irreducible corepresentation can be strictly larger tha n the dimension of the latter. These examples are obtained using a bijective correspondence between certain ergodic coactions on C \u2217 -algebras and unitary \ufb01ber functors on the representation category of a compact qu antum group. We classify these unitary \ufb01ber functors on the universal orthogonal and unitary quant um groups. The associated C \u2217 -algebras and von Neumann algebras can be de\ufb01ned by generators and relatio ns, but are not yet well understood.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181031044432-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups by Julien Bichon (a), An De Rijdt (b) and Stefaan V aes(b,c) (a) Laboratoire de Math\u00e9matiques Appliqu\u00e9es; Universit\u00e9 de Pau et des Pays de l\u2019Adour; IPRA;",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Preliminaries",
+   "text": "Ergodic coactions with large multiplicity and monoidal equivalence of quantum groups by Julien Bichon (a), An De Rijdt (b) and Stefaan V aes(b,c) (a) Laboratoire de Math\u00e9matiques Appliqu\u00e9es; Universit\u00e9 de Pau et des Pays de l\u2019Adour; IPRA",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 3,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "Spectral subspaces and quantum multiplicity",
+   "page": 5,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 1,
+   "title": "Commuting coactions and monoidal equivalence of quantum groups",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Unitary fiber functors preserving the dimension",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 1,
+   "title": "Monoidal equivalence for Ao(F)",
+   "page": 15,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "Monoidal equivalence for Au(F)",
+   "page": 18,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 10397,
+   "n_words": 1688,
+   "label_start": "1",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-000-preliminaries",
+   "number": null,
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 5,
+   "n_chars": 4219,
+   "n_words": 852,
+   "label_start": "3",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-001-spectral-subspaces-and-quantum-multiplicity",
+   "number": null,
+   "title": "Spectral subspaces and quantum multiplicity",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 7,
+   "n_chars": 7408,
+   "n_words": 1596,
+   "label_start": "5",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-002-commuting-coactions-and-monoidal-equivalence-of",
+   "number": null,
+   "title": "Commuting coactions and monoidal equivalence of quantum groups",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 12,
+   "n_chars": 14309,
+   "n_words": 2876,
+   "label_start": "7",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-003-unitary-fiber-functors-preserving-the-dimension",
+   "number": null,
+   "title": "Unitary fiber functors preserving the dimension",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 15,
+   "n_chars": 7866,
+   "n_words": 1687,
+   "label_start": "12",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-004-monoidal-equivalence-for-aof",
+   "number": null,
+   "title": "Monoidal equivalence for Ao(F)",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 18,
+   "n_chars": 12664,
+   "n_words": 2605,
+   "label_start": "15",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-005-monoidal-equivalence-for-auf",
+   "number": null,
+   "title": "Monoidal equivalence for Au(F)",
+   "level": 1,
+   "page_start": 18,
+   "page_end": 22,
+   "n_chars": 10136,
+   "n_words": 1865,
+   "label_start": "18",
+   "label_end": "22"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 6,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 7,
+  "chars_total": 66999,
+  "furniture_lines_stripped": 0
+ }
+}

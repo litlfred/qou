@@ -1,0 +1,8 @@
+dps = 70; rep (2,1): |s1^2 - h s1 - 1| = 1.13e-71, |braid| = 2.26e-71
+weights: w(3,) = 0.505404226503931, w(2, 1) = 0.247297886748035, w(2,) = 0.752702113251965, w(1, 1) = 0.247297886748035, w(1,) = 1.0
+  w(3) + 2 w(2,1) = 1.0 (= tau(1)); w(2) = [3]/[2]^2: 0.0
+  p: max_k |N_k(algebra) - Sum_mu w_mu ||rho_mu(E_k x)||^2| = 5.43e-71;  |tau - Sum w chi| = 1.81e-71;  |Z_colour - prod 1/R| = 1.36e-71
+      colour characters chi_(3) = 1.38249446339259, chi_(2,1) = -0.280593350903472
+  n: max_k |N_k(algebra) - Sum_mu w_mu ||rho_mu(E_k x)||^2| = 1.81e-71;  |tau - Sum w chi| = 4.53e-72;  |Z_colour - prod 1/R| = 4.53e-72
+      colour characters chi_(3) = 1.12210682160247, chi_(2,1) = -0.371956324741342
+  bond slot: 1/R = (w+ l+ + w- l-)^2/(w+ l+^2 + w- l-^2) on sigma, sigma^-1, 0.3 - 1.2 sigma: max dev 9.06e-72

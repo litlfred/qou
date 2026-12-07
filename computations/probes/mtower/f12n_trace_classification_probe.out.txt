@@ -1,0 +1,17 @@
+H3 trace equations (nonzero): 8
+solution: {t_1: t_121 + t_21*(1 - q**2)/q, t_12: t_21, t_2: t_121 + t_21*(1 - q**2)/q}
+dim trace space H3 = 3 (p(3) = 3), free = [t_e, t_21, t_121]
+det[chi3,chi21,chi111] = -(q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1)/q**3
+W3 = (q*z + 1)*(q**3*z + q*z + 1)/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+W21 = -q*(-q + z)*(q*z + 1)/((q**2 - q + 1)*(q**2 + q + 1))
+W111 = q**2*(-q + z)*(-q**3 + q**2*z + z)/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))
+W111(z_D) = 0
+tau0 = Markov z=0 weights: [1/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1)), q**2/((q**2 - q + 1)*(q**2 + q + 1)), q**6/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))]
+z_D: z = 1367631/2232100 ; a^2 = 151807041/100000000; first negative weight (n<= 8): none
+z=0 (tau0): z = 0 ; a^2 = 0; first negative weight (n<= 8): none
+zbar_D = z_D - h: z = 1000000/2477631 ; a^2 = 100000000/48192959; first negative weight (n<= 8): ((1, 1, 1, 1, 1), -0.0000442710631336557680472983414395)
+z = h (tau0 o sigma): z = 2321/11100 ; a^2 = zoo; first negative weight (n<= 8): none
+h - z_D (sigma z_D): z = -1000000/2477631 ; a^2 = 100000000/151807041; first negative weight (n<= 8): none
+check (3,) True 1
+check (2, 1) True 1
+check (1, 1, 1) True 1

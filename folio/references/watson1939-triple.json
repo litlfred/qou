@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "watson1939-triple",
+  "type": "article-journal",
+  "title": "Three triple integrals",
+  "author": [
+    {
+      "family": "Watson",
+      "given": "George Neville"
+    }
+  ],
+  "container-title": "The Quarterly Journal of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  },
+  "volume": "os-10",
+  "issue": "1",
+  "page": "266-276",
+  "DOI": "10.1093/qmath/os-10.1.266",
+  "URL": "https://doi.org/10.1093/qmath/os-10.1.266"
+}

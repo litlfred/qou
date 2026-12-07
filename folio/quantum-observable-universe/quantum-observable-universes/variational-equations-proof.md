@@ -15,6 +15,7 @@ gauge and matter terms.  Taking the categorical trace of both sides,
 with $\mathrm{tr}(\mathrm{id}_A) = \dim A$, gives the trace condition
 $\mathrm{tr}(T_q) = \bigl(1 - \tfrac{1}{2}\dim A\bigr)\mathrm{tr}(R_{\int})$,
 which any admissible stress-energy endomorphism must satisfy.
+The coefficient $-\tfrac12$ is not obtained from this variation; it is derived from [the trace-reversal contraction](#prop:palatini-trace-reversal), given that the gravity term is the Palatini four-form.
 
 *Item (2): Vary $\nabla$.*
 The gauge term

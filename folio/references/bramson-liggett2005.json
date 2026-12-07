@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bramson-liggett2005",
+  "library": {
+    "docId": "bramson-liggett2005",
+    "dir": "library/bramson-liggett2005",
+    "pdf": "library/bramson-liggett2005/bramson-liggett2005.pdf",
+    "stage": "candidates",
+    "pages": 59
+  },
+  "type": "article-journal",
+  "title": "Exclusion processes in higher dimensions: stationary measures and convergence",
+  "author": [
+    {
+      "family": "Bramson",
+      "given": "Maury"
+    },
+    {
+      "family": "Liggett",
+      "given": "Thomas M."
+    }
+  ],
+  "container-title": "The Annals of Probability",
+  "volume": "33",
+  "issue": "6",
+  "page": "2255-2313",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1214/009117905000000341",
+  "note": "Metadata from page 1 of the PDF (DOI printed there). Bibliography section G. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/009117905000000341.pdf); PDF stays in qou-private. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

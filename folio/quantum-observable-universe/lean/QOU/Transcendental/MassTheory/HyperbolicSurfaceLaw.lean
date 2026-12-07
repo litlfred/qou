@@ -1,4 +1,4 @@
-import QOU.MassTheory.CoordinationBulkCriterion
+import QOU.Transcendental.MassTheory.CoordinationBulkCriterion
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic
@@ -225,8 +225,10 @@ theorem eucFraction_tendsto_zero : Tendsto (fun R : ℝ => 3 / R) atTop (nhds 0)
 theorem not_hasBulk_of_fraction_ge (Asurf : ℝ → ℝ) (c : ℝ) (hc : 0 < c)
     (h : ∀ᶠ A in atTop, c ≤ Asurf A / A) : ¬ HasBulk Asurf := by
   rintro ⟨-, h0⟩
-  have h1 : ∀ᶠ A in atTop, Asurf A / A < c := Filter.Tendsto.eventually_lt_const hc h0
-  obtain ⟨A, hA1, hA2⟩ := (h.and h1).exists
+  obtain ⟨A₀, _, hA₀⟩ := h0 c hc
+  obtain ⟨B, hB⟩ := Filter.eventually_atTop.mp h
+  have h1 := hB (max A₀ B) (le_max_right _ _)
+  have h2 := lt_of_le_of_lt (le_abs_self _) (hA₀ (max A₀ B) (le_max_left _ _))
   linarith
 
 /-- The surface count of a hyperbolic-ball cluster under a radius assignment `Rof`: nucleon count

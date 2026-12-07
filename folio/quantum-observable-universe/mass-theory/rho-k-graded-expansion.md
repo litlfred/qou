@@ -78,7 +78,7 @@ Both pair extensions degrade accuracy under the simple $\alpha z^2$ log-formula,
 
 ## Identification with the six-term theorem
 
-Each piece of the graded expansion corresponds to a term in the Kashaev limit of the [unified knot mass formula](#thm:knot-mass-formula-unified) (six-term theorem):
+Each piece of the graded expansion corresponds to a term in the Kashaev limit of the [unified knot mass formula](#conj:knot-mass-formula-unified) (six-term theorem):
 
 See [Table 2](#tbl:rho-k-graded-expansion-table2-data).
 

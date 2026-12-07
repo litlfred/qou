@@ -45,6 +45,9 @@ block; there is no anchor-specific component at the Wedderburn-block
 resolution. Stage C (N=k level extraction → c_4..c_8) is unblocked.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 import sys as _sys  # noqa: E402
@@ -69,11 +72,16 @@ set_compute_dps(65)
 import mpmath as mp  # noqa: E402
 mp.mp.dps = 65
 
+import hecke_characters as _hc  # noqa: E402
 from hecke_characters import (  # noqa: E402
     chi_lambda_braid, partitions_of
 )
+# Force the Python seminormal fallback that this probe explicitly regression-tests
+# (PR #1851/#1856 0-indexed fallback path; Rust `chi_lambda_braid` panics on gen=0).
+_hc._RUST_CHI_AVAILABLE = False
 
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import q0_comparison  # noqa: E402
 
 # The canonical anchor carriers. Both are STRINGS/derivations, not float
 # literals -- that is the point of importing them rather than typing them.
@@ -103,7 +111,7 @@ def main() -> int:
 
     # Reference values from PR #1851 (must reproduce exactly)
     PR1851_VALUES = {
-        (3,):       +1.10997858,
+        (3,):       +_NI.Q0_PROTON_PIN_8DP,
         (2, 1):     +0.20906030,
         (1, 1, 1):  -0.90091828,
     }
@@ -148,7 +156,7 @@ def main() -> int:
     print(f"  {'-'*10} {'-'*14} {'-'*16} {'-'*10}")
     regressions_ok = True
     for p in parts:
-        v_now = float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))
+        v_now = float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))  # float64-ok: PR #1856 regression test of Python f64 fallback
         v_pub = PR1851_VALUES[p]
         ok = abs(v_now - v_pub) < 1e-7
         regressions_ok = regressions_ok and ok
@@ -164,19 +172,18 @@ def main() -> int:
     per_block = []
     all_stable = True
     for p in parts:
-        chi_p = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON))))
-        chi_m = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_MUON))))
-        swing = float(mp.fabs(chi_m - chi_p) / mp.fabs(chi_p)) \
-                if chi_p != 0 else float("inf")
+        chi_p = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON))))  # float64-ok: Python f64 fallback; serialized at 16 dps
+        chi_m = mp.mpf(str(chi_lambda_braid(p, electron_word, q_value=float(Q_MUON))))  # float64-ok: Python f64 fallback; serialized at 16 dps
+        swing = float(mp.fabs(chi_m - chi_p) / mp.fabs(chi_p)) if chi_p != 0 else float("inf")  # float64-ok: f64-bounded chi swing ratio (< 1e-6 threshold)
         stable = swing < SWING_MAX
         all_stable = all_stable and stable
         marker = "✓" if stable else "✗"
-        print(f"  {str(p):<10} {float(chi_p):>+20.14f} {float(chi_m):>+20.14f} "
+        print(f"  {str(p):<10} {float(chi_p):>+20.14f} {float(chi_m):>+20.14f} "  # float64-ok: display-only print
               f"{swing:>12.3e} {marker:>8}")
         per_block.append({
             "lambda": list(p),
-            "chi_at_q_proton": mp.nstr(chi_p, 25),
-            "chi_at_q_muon": mp.nstr(chi_m, 25),
+            "chi_at_q_proton": mp.nstr(chi_p, 16),
+            "chi_at_q_muon": mp.nstr(chi_m, 16),
             "relative_swing": swing,
             "q_stable": stable,
         })
@@ -223,7 +230,7 @@ def main() -> int:
     builder.add_data("regression_at_q_proton", {
         "pr_1851_published": {str(p): v for p, v in PR1851_VALUES.items()},
         "now": {
-            str(p): float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))
+            str(p): float(chi_lambda_braid(p, electron_word, q_value=float(Q_PROTON)))  # float64-ok: PR #1856 regression test of Python f64 fallback
             for p in parts
         },
         "ok": regressions_ok,
@@ -259,7 +266,15 @@ def main() -> int:
                 "PR #1836's scalar q-stability)."),
     )
 
-    builder.save()
+    builder.save(q0_comparison(
+        muon=mp.nstr(Q_MUON, 50, strip_zeros=False),
+        proton=Q_50_DIGIT_STR,
+        reason=(
+            "Cross-anchor stability test: evaluates per-block Hoefsmit chi at "
+            "both the experimental proton pin (Q_MP) and the ideal CAL-2 muon "
+            "pin (q_muon_at) to verify operator-level q-stability."
+        ),
+    ))
     print(f"  Witness: qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe.witness.json")
     # Non-zero exit on gate failure so CI/automation can detect the
     # failure by exit code (per Copilot review on PR #1861). Witness

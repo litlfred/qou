@@ -27,7 +27,7 @@ A linearly ordered field, `q` not a root of unity.
 
 namespace QOU.SchurWeyl.QuantumGL
 
-open QOU.SchurWeyl.JimboGL QOU.SchurWeyl.HeckeInclusion QOU.Mathlib YoungDiagram
+open QOU.SchurWeyl.JimboGL QOU.SchurWeyl.HeckeInclusion QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion YoungDiagram
 open QOU.SchurWeyl.SeminormalRep
 
 section Test
@@ -756,7 +756,7 @@ end AbstractIso
 
 section ModuleIso
 
-open QOU.Mathlib QOU.SchurWeyl.SeminormalRep
+open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion QOU.SchurWeyl.SeminormalRep
 open scoped Matrix
 
 variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]

@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T00:49:57.391317+00:00",
-  "commitSha": "04b3cdf5493be75039e9d446758ea7c9f8951467",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:27:05.341175+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "all_8_cells_evaluate",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 16,
   "computation": "convention-systematic-audit",
   "scriptFile": "convention_systematic_audit_probe.py",
-  "scriptHash": "85ab49918466",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "b22d0e38053b",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -56,115 +57,115 @@
       "T": {
         "cells": {
           "proton|abs|bring_color_weighted": {
-            "d2": "0.32783983234711737691",
-            "cl3_MeV": "-1.3723314283506188152",
+            "d2": "0.073589402987155901854",
+            "cl3_MeV": "-0.30804386944020143899",
             "submodular": false
           },
           "proton|abs|strict_averaged": {
-            "d2": "0.32788776574607166378",
-            "cl3_MeV": "-1.372532076665320819",
+            "d2": "0.07359538264309806941",
+            "cl3_MeV": "-0.30806890016853426544",
             "submodular": false
           },
           "proton|signed|bring_color_weighted": {
-            "d2": "0.32783983234711737691",
-            "cl3_MeV": "-1.3723314283506188152",
+            "d2": "0.041666624687916328323",
+            "cl3_MeV": "-0.17441571441500325834",
             "submodular": false
           },
           "proton|signed|strict_averaged": {
-            "d2": "0.32788776574607166378",
-            "cl3_MeV": "-1.372532076665320819",
+            "d2": "0.041672716757113483606",
+            "cl3_MeV": "-0.1744412157031264507",
             "submodular": false
           },
           "muon|abs|bring_color_weighted": {
-            "d2": "0.32783993519226850379",
-            "cl3_MeV": "-1.3723316820595732905",
+            "d2": "0.073589426942809622488",
+            "cl3_MeV": "-0.30804393003249852955",
             "submodular": false
           },
           "muon|abs|strict_averaged": {
-            "d2": "0.32788786860757479875",
-            "cl3_MeV": "-1.3725323304168747568",
+            "d2": "0.073595406601811348831",
+            "cl3_MeV": "-0.30806896077041387582",
             "submodular": false
           },
           "muon|signed|bring_color_weighted": {
-            "d2": "0.32783993519226850379",
-            "cl3_MeV": "-1.3723316820595732905",
+            "d2": "0.041666641857083155127",
+            "cl3_MeV": "-0.17441576381464964267",
             "submodular": false
           },
           "muon|signed|strict_averaged": {
-            "d2": "0.32788786860757479875",
-            "cl3_MeV": "-1.3725323304168747568",
+            "d2": "0.041672733928957748121",
+            "cl3_MeV": "-0.17444126511069518064",
             "submodular": false
           }
         },
         "marginal_effects": {
-          "q0_anchor": "1.8487440368557933778e-7",
-          "trace_object": "0.0",
-          "pn_crossing": "0.00014620980803679436709"
+          "q0_anchor": "1.9670022065581925222e-7",
+          "trace_object": "0.43379585923276602914",
+          "pn_crossing": "0.00008125702478128850785"
         },
-        "canonical_cl3_MeV": "-1.3723314283506188152",
-        "spread_abs_MeV": "0.0002009020662559416",
-        "spread_rel_to_canonical": "0.00014639471348215225674",
+        "canonical_cl3_MeV": "-0.30804386944020143899",
+        "spread_abs_MeV": "0.13365324635541061748",
+        "spread_rel_to_canonical": "0.43387731298887562005",
         "sign_invariant": true,
         "convention_C_4404_baseline_MeV": "-1.769",
-        "delta_vs_convention_C_MeV": "0.39666857164938118479"
+        "delta_vs_convention_C_MeV": "1.460956130559798561"
       },
       "3He": {
         "cells": {
           "proton|abs|bring_color_weighted": {
-            "d2": "0.24697584011312590171",
-            "cl3_MeV": "-1.0338362638975412683",
+            "d2": "0.069581811491642747609",
+            "cl3_MeV": "-0.29126816612828593809",
             "submodular": false
           },
           "proton|abs|strict_averaged": {
-            "d2": "0.2470119504032985514",
-            "cl3_MeV": "-1.0339874208992271355",
+            "d2": "0.069589004102359138859",
+            "cl3_MeV": "-0.291298274262698184",
             "submodular": false
           },
           "proton|signed|bring_color_weighted": {
-            "d2": "0.24697584011312590171",
-            "cl3_MeV": "-1.0338362638975412683",
+            "d2": "0.035842101144852218884",
+            "cl3_MeV": "-0.15003436741366698652",
             "submodular": false
           },
           "proton|signed|strict_averaged": {
-            "d2": "0.2470119504032985514",
-            "cl3_MeV": "-1.0339874208992271355",
+            "d2": "0.03584734161158023783",
+            "cl3_MeV": "-0.15005630390972543861",
             "submodular": false
           },
           "muon|abs|bring_color_weighted": {
-            "d2": "0.24697591406138527586",
-            "cl3_MeV": "-1.0338364402533428065",
+            "d2": "0.069581829865670338669",
+            "cl3_MeV": "-0.29126820551723427596",
             "submodular": false
           },
           "muon|abs|strict_averaged": {
-            "d2": "0.2470120243633607907",
-            "cl3_MeV": "-1.0339875972849615282",
+            "d2": "0.069589022479931008149",
+            "cl3_MeV": "-0.2912983136626039405",
             "submodular": false
           },
           "muon|signed|bring_color_weighted": {
-            "d2": "0.24697591406138527586",
-            "cl3_MeV": "-1.0338364402533428065",
+            "d2": "0.035842115074072454386",
+            "cl3_MeV": "-0.15003440639203319698",
             "submodular": false
           },
           "muon|signed|strict_averaged": {
-            "d2": "0.2470120243633607907",
-            "cl3_MeV": "-1.0339875972849615282",
+            "d2": "0.035847355542980835187",
+            "cl3_MeV": "-0.15005634289439250053",
             "submodular": false
           }
         },
         "marginal_effects": {
-          "q0_anchor": "1.7058388034614135767e-7",
-          "trace_object": "0.0",
-          "pn_crossing": "0.00014620980803672763359"
+          "q0_anchor": "1.3523258947742871563e-7",
+          "trace_object": "0.48489266984437303919",
+          "pn_crossing": "0.00010336912135803095384"
         },
-        "canonical_cl3_MeV": "-1.0338362638975412683",
-        "spread_abs_MeV": "0.0001513333874202599",
-        "spread_rel_to_canonical": "0.0001463804208702606047",
+        "canonical_cl3_MeV": "-0.29126816612828593809",
+        "spread_abs_MeV": "0.14126394624893695398",
+        "spread_rel_to_canonical": "0.48499617423594023933",
         "sign_invariant": true,
         "convention_C_4404_baseline_MeV": "-1.405",
-        "delta_vs_convention_C_MeV": "0.37116373610245873173"
+        "delta_vs_convention_C_MeV": "1.1137318338717140619"
       }
     },
-    "worst_relative_spread": "0.00014639471348215225674"
+    "worst_relative_spread": "0.48499617423594023933"
   },
   "caveats": [
     "This measures only THREE of the live convention choices -- the ones exposed as parameters in the A=3 path. At least two more exist and are NOT varied here: the chi-encoding split of 2026-06-09 (matrix-M vs markov_trace_3A vs canonical tr_M_element, disagreeing by factors of ~7 in chi) and the signed-vs-double-modulus binding convention. The true systematic is therefore a LOWER BOUND on what is reported here."

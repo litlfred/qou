@@ -4,7 +4,7 @@ export default remark({
   label: "rem:archimedean-functor-uniqueness-context",
   title:
     "Pre-archimedean separation, corollaries, and open problems for the archimedean functor uniqueness",
-  interprets: "prop:archimedean-functor-uniqueness",
+  interprets: "conj:archimedean-functor-uniqueness",
   computation: {
     engine: "mpmath",
     script: "computations/q_pinning_50_digit.py",
@@ -19,7 +19,7 @@ export default remark({
     "pre-archimedean",
     "alpha-em",
   ],
-  uses: ["prop:archimedean-functor-uniqueness"],
+  uses: ["conj:archimedean-functor-uniqueness"],
   cites: ["suslin1991", "bloch2000"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): **(a) Resolves the pre-archimedean concern in\n[additive Bring zero-mode form of $1/\\alpha_{EM}$](#prop:em-coupling-bring-zero-mode).**\nThe $\\pi$ in the additive correction $2/(3\\pi) = 2g/(4\\pi(g-1))$\nat $g=4$ is the unique archimedean shadow of pentagon-coherent\nsubstrate data on Bring's surface. The substrate's pentagon\ncoherence forces the archimedean image to involve $D$ (and hence\n$\\pi$ via $D$'s functional equation); no other transcendental\nshape is admissible. The additive correction is therefore *not*\noutside $R$ — it is the canonical $\\tau_{\\text{arch}}$-image of\n$R$-internal pentagon data." },

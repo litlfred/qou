@@ -1,0 +1,25 @@
+import { proof } from "../../schema/builders";
+
+export default proof({
+  label: "prf:framing-spin-orbit-belt-scale",
+  of: "prop:framing-spin-orbit-belt-scale",
+  title: "Proof of the ribbon spin--orbit shape, equatorial belt unification, and coupling-window proposition",
+  uses: [
+    "prop:framing-spin-orbit-belt-scale",
+    "def:quantum-observable-universe",
+    "def:categorical-lagrangian",
+    "prop:shell-closure-stability",
+    "prop:light-nuclei-v3-bond-deficit",
+    "prop:demand-stability",
+  ],
+  lean: {
+    ref: "qou:QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package",
+  },
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-02",
+      body: "Proved item-by-item in QOU/Nuclear/FramingSpinOrbitBeltScaleBridge.lean (0 sorry, standard axioms [propext, Classical.choice, Quot.sound]): Item 1 via dressedRibbonTwist_spinOrbit_ratio_eq and ribbonTwist_spinOrbit_ratio_eq_q_pow; Item 2 via intruderSubshell_eq_equatorialBelt and mayerJensen_and_equatorialBelt_closures_agree; Item 3 via twiceNilssonCentroidEnergy_scale, spinOrbit_cones_scale_invariant, and inZeroFPSevenMagicGapChamber_projection_bounds; Item 4 via protonPin_spinOrbit_couplings_placement and framing_spinOrbit_belt_scale_package.",
+    },
+  ],
+});

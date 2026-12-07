@@ -1,0 +1,334 @@
+{
+  "route2": [
+    {
+      "n": 2,
+      "word": [],
+      "A_ev": "(q**4 + q**2 + 1)/(q**3 + q)",
+      "A_reg": "q + 1/q",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "0",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "1.51360632110220674375665274643"
+    },
+    {
+      "n": 2,
+      "word": [
+        1
+      ],
+      "A_ev": "(q**4 + q**2 + 1)/(q**3 + q)",
+      "A_reg": "q + 1/q",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "0",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "1.51360632110220674375665274643"
+    },
+    {
+      "n": 2,
+      "word": [
+        1,
+        1
+      ],
+      "A_ev": "(q**4 + q**2 + 1)/(q**3 + q)",
+      "A_reg": "q + 1/q",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "0",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "1.51360632110220674375665274643"
+    },
+    {
+      "n": 2,
+      "word": [
+        1,
+        -1
+      ],
+      "A_ev": "(q**4 + q**2 + 1)/(q**3 + q)",
+      "A_reg": "q + 1/q",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "0",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "1.51360632110220674375665274643"
+    },
+    {
+      "n": 3,
+      "word": [],
+      "A_ev": "(q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/(q**5 + q**3)",
+      "A_reg": "q**3 + 8*q + 8/q + q**(-3)",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "0",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "5.10426350241777227375224725243"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        2
+      ],
+      "A_ev": "(q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/(q**5 + q**3)",
+      "A_reg": "q**3 + 8*q + 8/q + q**(-3)",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "-6",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "5.10426350241777227375224725243"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        -2
+      ],
+      "A_ev": "(q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/(q**5 + q**3)",
+      "A_reg": "q**3 + 8*q + 8/q + q**(-3)",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "2*q**4 - 4*q**2 - 2 - 4/q**2 + 2/q**4",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "5.10426350241777227375224725243"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        2,
+        1
+      ],
+      "A_ev": "(q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/(q**5 + q**3)",
+      "A_reg": "q**3 + 8*q + 8/q + q**(-3)",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "8",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "5.10426350241777227375224725243"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        -2,
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "A_ev": "(q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/(q**5 + q**3)",
+      "A_reg": "q**3 + 8*q + 8/q + q**(-3)",
+      "B": "0",
+      "C_ev": "0",
+      "C_reg": "2*q**12 - 12*q**10 + 30*q**8 - 52*q**6 + 78*q**4 - 96*q**2 + 100 - 96/q**2 + 78/q**4 - 52/q**6 + 30/q**8 - 12/q**10 + 2/q**12",
+      "covariant_ev": false,
+      "covariant_reg": false,
+      "A_ev_at_q0": "5.10426350241777227375224725243"
+    }
+  ],
+  "route3": [
+    {
+      "n": 2,
+      "word": [],
+      "A_ev": "1",
+      "A_reg": "2",
+      "Creq_ev": "-(q - 1)**2",
+      "Creq_reg": "-2*(q - 1)**2",
+      "Cad_ev": "0",
+      "Cad_reg": "0",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.0120952886640023160864663223141",
+      "Cad_reg_at_q0": "0.0"
+    },
+    {
+      "n": 2,
+      "word": [
+        1
+      ],
+      "A_ev": "q**3/(q**2 + 1)",
+      "A_reg": "q - 1/q",
+      "Creq_ev": "-q**3*(q - 1)**2/(q**2 + 1)",
+      "Creq_reg": "(1 - q**2)*(q - 1)**2/q",
+      "Cad_ev": "0",
+      "Cad_reg": "0",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.00741063867026747110376786137448",
+      "Cad_reg_at_q0": "0.0"
+    },
+    {
+      "n": 2,
+      "word": [
+        1,
+        1
+      ],
+      "A_ev": "(q**4 + 1)/(q**2 + 1)",
+      "A_reg": "(q**4 + 1)/q**2",
+      "Creq_ev": "(q - 1)**2*(-q**4 - 1)/(q**2 + 1)",
+      "Creq_reg": "(q - 1)**2*(-q**4 - 1)/q**2",
+      "Cad_ev": "0",
+      "Cad_reg": "0",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.0136445589986749528136433875196",
+      "Cad_reg_at_q0": "0.0"
+    },
+    {
+      "n": 2,
+      "word": [
+        1,
+        -1
+      ],
+      "A_ev": "1",
+      "A_reg": "2",
+      "Creq_ev": "-(q - 1)**2",
+      "Creq_reg": "-2*(q - 1)**2",
+      "Cad_ev": "0",
+      "Cad_reg": "0",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.0120952886640023160864663223141",
+      "Cad_reg_at_q0": "0.0"
+    },
+    {
+      "n": 3,
+      "word": [],
+      "A_ev": "1",
+      "A_reg": "6",
+      "Creq_ev": "-(q - 1)**2",
+      "Creq_reg": "-6*(q - 1)**2",
+      "Cad_ev": "0",
+      "Cad_reg": "0",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.0120952886640023160864663223141",
+      "Cad_reg_at_q0": "0.0"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        2
+      ],
+      "A_ev": "q**6/(q**4 + 2*q**2 + 1)",
+      "A_reg": "q**2 - 2 + q**(-2)",
+      "Creq_ev": "-q**6*(q - 1)**2/(q**4 + 2*q**2 + 1)",
+      "Creq_reg": "(q - 1)**2*(q**2*(2 - q**2) - 1)/q**2",
+      "Cad_ev": "0",
+      "Cad_reg": "-6",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.00454040966088786819284826551222",
+      "Cad_reg_at_q0": "-6.0"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        -2
+      ],
+      "A_ev": "q**2/(q**4 + 2*q**2 + 1)",
+      "A_reg": "-2*q**2 + 4 - 2/q**2",
+      "Creq_ev": "-q**2*(q - 1)**2/(q**4 + 2*q**2 + 1)",
+      "Creq_reg": "2*(q - 1)**2*(q**2*(q**2 - 2) + 1)/q**2",
+      "Cad_ev": "0",
+      "Cad_reg": "2*q**4 - 4*q**2 - 2 - 4/q**2 + 2/q**4",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.00299113932621523146567120030671",
+      "Cad_reg_at_q0": "-5.82135470054133544649124950808"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        2,
+        1
+      ],
+      "A_ev": "(q**7 + q**3)/(q**4 + 2*q**2 + 1)",
+      "A_reg": "(q**6 - 1)/q**3",
+      "Creq_ev": "-q**3*(q - 1)**2*(q**4 + 1)/(q**4 + 2*q**2 + 1)",
+      "Creq_reg": "(1 - q**6)*(q - 1)**2/q**3",
+      "Cad_ev": "0",
+      "Cad_reg": "8",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.00835985807062729620711386528047",
+      "Cad_reg_at_q0": "8.0"
+    },
+    {
+      "n": 3,
+      "word": [
+        1,
+        -2,
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "A_ev": "(-q**12 + 3*q**10 - 2*q**8 + 4*q**6 - 2*q**4 + 3*q**2 - 1)/(q**8 + 2*q**6 + q**4)",
+      "A_reg": "-2*q**6 + 6*q**4 - 6*q**2 + 10 - 6/q**2 + 6/q**4 - 2/q**6",
+      "Creq_ev": "(q - 1)**2*(q**12 - 3*q**10 + 2*q**8 - 4*q**6 + 2*q**4 - 3*q**2 + 1)/(q**4*(q**4 + 2*q**2 + 1))",
+      "Creq_reg": "2*(q - 1)**2*(q**6*(q**6 - 3*q**4 + 3*q**2 - 5) + 3*q**4 - 3*q**2 + 1)/q**6",
+      "Cad_ev": "0",
+      "Cad_reg": "2*q**12 - 12*q**10 + 30*q**8 - 52*q**6 + 78*q**4 - 96*q**2 + 100 - 96/q**2 + 78/q**4 - 52/q**6 + 30/q**8 - 12/q**10 + 2/q**12",
+      "ad_matches_required_reg": false,
+      "ad_matches_required_ev": false,
+      "Creq_ev_at_q0": "-0.0120778976205567165203527053189",
+      "Cad_reg_at_q0": "-0.0464458866188793979876900574048"
+    }
+  ],
+  "description": "qou-2k68 step (1): boost covariance of braid-attached Hecke Dirac data, routes 1 (Bridge A KZ), 2 (JM Reeb Laplacian + ad_beta), 3 (Stokes)",
+  "workdps": "80",
+  "predictions": {
+    "R2a": true,
+    "R2b": true,
+    "R2c": true,
+    "R3a": false,
+    "R3b": true,
+    "R1a": true,
+    "R1b": true,
+    "R1c": true
+  },
+  "route1": {
+    "n2": {
+      "A": "b**2*(q**2*(c**2 + 2*c + 1) + (c**2 - 2*c + 1)*(q**4 + q**2 + 1))/(q**4 + 2*q**2 + 1)",
+      "B": "0",
+      "C": "0",
+      "horizontal_dim": "0"
+    },
+    "n3": {
+      "A": "9*b**2*(2*c**2*q**2 + (q**4 + 1)*(c**2 - 2*c + 1))/(q**4 + 2*q**2 + 1)",
+      "B": "6*b**2*(2*w - 1)*(c**2*q**4 + 2*c**2*q**2 + c**2 - 2*c*q**4 - 2*c + q**4 + 1)/(w*(q**2 + 1)**2*(w - 1))",
+      "C": "b**2*(4*c**2*q**4*w**2 - 4*c**2*q**4*w + c**2*q**4 + 8*c**2*q**2*w**2 - 8*c**2*q**2*w + 2*c**2*q**2 + 4*c**2*w**2 - 4*c**2*w + c**2 - 8*c*q**4*w**2 + 8*c*q**4*w - 2*c*q**4 - 8*c*w**2 + 8*c*w - 2*c + 4*q**4*w**2 - 4*q**4*w + q**4 + 2*q**2*w**2 - 2*q**2*w + 2*q**2 + 4*w**2 - 4*w + 1)/(w**2*(q**2 + 1)**2*(w - 1)**2)",
+      "horizontal_dim": "1"
+    },
+    "K": "3*(c**2*q**4 + 2*c**2*q**2 + c**2 - 2*c*q**4 - 2*c + q**4 + 1)/(q**2 + 1)**2",
+    "K_zero_at_c": [
+      "(q**4 - q*sqrt(-2*q**4 - 2) + 1)/(q**4 + 2*q**2 + 1)",
+      "(q**4 + q*sqrt(-2*q**4 - 2) + 1)/(q**4 + 2*q**2 + 1)"
+    ],
+    "A_half_over_b2": "9*(c**2*q**4 + 2*c**2*q**2 + c**2 - 2*c*q**4 - 2*c + q**4 + 1)/(q**2 + 1)**2",
+    "C_half_over_b2": "24*q**2/(q**2 + 1)**2",
+    "A_plus_cq2_C_half_over_b2": "3*(3*c**2*q**6 - 6*c**2*q**5 + 9*c**2*q**4 - 12*c**2*q**3 + 9*c**2*q**2 - 6*c**2*q + 3*c**2 - 6*c*q**6 + 12*c*q**5 - 6*c*q**4 - 6*c*q**2 + 12*c*q - 6*c + 3*q**6 - 6*q**5 + 3*q**4 + 11*q**2 - 6*q + 3)/((q - 1)**2*(q**2 + 1)**2)"
+  },
+  "scriptFile": "hecke_dirac_datum_probe.py",
+  "scriptHash": "0359dc859fc8",
+  "scriptCommitSha": "59ade69980856c900ec671af1acca5a23cd72976",
+  "commitSha": "62c0bd1a7eeef4a062839f881b9d66b7fba06817",
+  "engine": "sympy",
+  "computedAt": "2026-11-30T12:29:43.808732+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

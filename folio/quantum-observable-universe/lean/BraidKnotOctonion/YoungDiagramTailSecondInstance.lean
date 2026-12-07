@@ -554,13 +554,13 @@ theorem nuV_depthOne_closed_form (n : ℕ) (hn : 4 ≤ n) :
   rw [depthOne_mixedMoment_eq_depthOneShapes_sum (r + 3) (by omega),
     PlancherelNormalisation.tiltNorm_zero_eq_factorial (r + 3)]
   have hcast : 6 * (((depthOneShapes (r + 3)).map
-        (fun l => tilt 0 (sytDim l) * (omega3 (r + 3) l : ℝ))).sum)
+        (fun l => tiltZero (sytDim l) * (omega3 (r + 3) l : ℝ))).sum)
       = ((((depthOneShapes (r + 3)).map
           (fun l => (sytDim l : ℤ) ^ 2 * (6 * omega3 (r + 3) l))).sum : ℤ) : ℝ) := by
     rw [Int.cast_list_sum, List.map_map, ← list_sum_map_mul_left]
     refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
     simp only [Function.comp_apply]
-    rw [tilt_zero]
+    rw [tiltZero_eq]
     push_cast
     ring
   have hcol : ((((depthOneShapes (r + 3)).map

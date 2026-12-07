@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/def-quark-antiquark-production",
-    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
+    "papers/quantum-observable-universe/blocks/sec-knot-notation-convention",
+    "papers/quantum-observable-universe/blocks/sec-introduction-named-choices",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
     "meson",

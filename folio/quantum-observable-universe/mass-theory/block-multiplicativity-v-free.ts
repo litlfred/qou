@@ -32,6 +32,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-02",
+      body: "Added `[CommRing R]` proofs for the interleaved-versus-grouped scope laws in `QOU.BraidsAndKnots.BlockMultiplicativityVFree` (`block_multiplicativity_interleaved_pn`, `tr_interleaved_sigma01_sq_sub_grouped`, `markov_interleaved_defect_cleared`, and `tr_borromean_core_interleaved_sub_grouped`) and scoped `mass_at_3A_proper.py::per_generator_V_hat_3A` / `interleaved_block_V_hat_3A` under bean `qou-m45w`.",
+    },
+    {
+      kind: "status",
       date: "2026-11-27",
       body: "**Promoted to `proposition` (2026-11-27, PR #9670 and its follow-up).** Under convention D the producer's $\\hat V_g$ is the Markov trace of $\\alpha_g\\sigma_g + \\beta_g$. With that reading the block is proved over a generic ring: `vhat_eq`, `tr_block_word` and `block_multiplicativity_v_free`. The empirical 4-digit table and the Plancherel-weight formula are removed from the statement, because the Plancherel weights do not form a Markov trace. The producer re-buckets interleaved words by generator. That is the scope note in the statement, and it is tracked as bean `qou-m45w`.",
     },

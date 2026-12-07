@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 /-!
 # QOU.OneDim.TLIsXXZChain — the production trace's algebra is the 1D XXZ chain
@@ -69,8 +70,7 @@ def xxzAnisotropy (q : R) : R := tlLoop q / 2
 /-- The Hecke parameter `h = q - q⁻¹`, the right-hand side of the Hecke
 relation `σ² = h·σ + 1`. It is the coefficient of the boundary term that makes
 the chain `U_q(sl₂)`-symmetric rather than `SU(2)`-symmetric. -/
-def heckeH (q : R) : R := q - q⁻¹
-
+def heckeH (q : R) : R := QStep.stepTwo q q⁻¹
 /-- **Content of the `|↑↓⟩` diagonal entry.** The anisotropy and the Hecke
 parameter recombine to `2q`: this is why the TL generator's `(↑↓,↑↓)` entry is
 `q` and not something requiring a further constant. -/

@@ -79,11 +79,13 @@ structure Electron where
   /-- Orientation: +1 for particle (forward time). -/
   orientation : ℤ := 1
 
-/-- The positron: the conjugate word `σ₀⁻¹σ₁⁻¹σ₀⁻¹ ∈ B₃` with reversed crossings,
-whose closure is the negative Hopf link. Until 2026-11-21 this structure recorded the
-mirror trefoil. -/
+/-- The positron: the antiparticle of the electron, the same word `σ₀σ₁σ₀ ∈ B₃` with every strand
+weight dualised (owner card 2026-12-05, Route A: "weights flip"). Its closure is the electron's
+Hopf link. Until 2026-12-05 this structure recorded the time-reversed word
+`σ₀⁻¹σ₁⁻¹σ₀⁻¹` (crossing reversal, which is time reversal), and before 2026-11-21 the mirror
+trefoil. -/
 structure Positron where
-  /-- Letters of the braid word `σ₀⁻¹σ₁⁻¹σ₀⁻¹` (every letter inverted). -/
+  /-- Letters of the braid word `σ₀σ₁σ₀`, the electron's word. -/
   braidLetters : List (Fin 2) := [0, 1, 0]
   /-- Torus link parameter p (same as the electron's Hopf link). -/
   torusP : ℕ := 2
@@ -95,10 +97,11 @@ structure Positron where
   genus : ℕ := 0
   /-- Hyperbolic volume (torus link → non-hyperbolic). -/
   volume : R_q := 0
-  /-- Coulomb charge: +1 (reversed crossing chirality). -/
+  /-- Coulomb charge: +1 (the dual strand weights). -/
   charge : ℤ := 1
-  /-- Orientation: −1 for antiparticle (reversed time direction). -/
-  orientation : ℤ := -1
+  /-- Orientation: +1, forward time. The antiparticle keeps the crossings; reversing them is
+  time reversal. -/
+  orientation : ℤ := 1
 
 /-- The neutrino: unknot `K_{0₁}` with trivial knot invariants. -/
 structure Neutrino where
@@ -128,8 +131,11 @@ structure Antineutrino where
   /-- Orientation: −1 for antiparticle. -/
   orientation : ℤ := -1
 
-/-- The up quark: unknot `K_{0₁}` with positive crossing orientation,
-    threaded through a color tube in the Borromean link `B₃`. -/
+/-- The up quark: unknot `K_{0₁}` threaded through a color tube in the
+    Borromean link `B₃`, carrying the up weight `T₃ = +½` of the fibre.
+    Crossing orientation marks particle (`+1`, forward time) against
+    antiparticle (`−1`); flavour is the strand weight (owner ruling
+    2026-12-03, two markers). -/
 structure UpQuark where
   /-- Crossing number of the underlying unknot. -/
   crossing_number : ℕ := 0
@@ -137,8 +143,10 @@ structure UpQuark where
   genus : ℕ := 0
   /-- Hyperbolic volume (unknot is non-hyperbolic). -/
   volume : R_q := 0
-  /-- Crossing orientation: +1 for positive (contributes `+q` to Skein). -/
+  /-- Crossing orientation: +1, matter (forward time). -/
   crossing_orientation : ℤ := 1
+  /-- Strand weight `2·T₃`: +1 for up. -/
+  isospin_weight : ℤ := 1
   /-- Number of Borromean components this quark links with. -/
   borromean_links : ℕ := 2
   /-- Coulomb charge numerator (charge = numerator / 3). -/
@@ -148,7 +156,9 @@ structure UpQuark where
   /-- Color-confined: cannot be isolated from `B₃`. -/
   confined : Bool := true
 
-/-- The down quark: unknot `K_{0₁}` with negative crossing orientation. -/
+/-- The down quark: unknot `K_{0₁}` carrying the down weight `T₃ = −½`.
+    Its crossing orientation is `+1` like the up quark's (both are matter);
+    the two differ in `isospin_weight` (owner ruling 2026-12-03). -/
 structure DownQuark where
   /-- Crossing number of the underlying unknot. -/
   crossing_number : ℕ := 0
@@ -156,8 +166,10 @@ structure DownQuark where
   genus : ℕ := 0
   /-- Hyperbolic volume (unknot is non-hyperbolic). -/
   volume : R_q := 0
-  /-- Crossing orientation: −1 for negative (contributes `−q⁻¹` to Skein). -/
-  crossing_orientation : ℤ := -1
+  /-- Crossing orientation: +1, matter (forward time). -/
+  crossing_orientation : ℤ := 1
+  /-- Strand weight `2·T₃`: −1 for down. -/
+  isospin_weight : ℤ := -1
   /-- Number of Borromean components this quark links with. -/
   borromean_links : ℕ := 2
   /-- Coulomb charge numerator (charge = numerator / 3). -/

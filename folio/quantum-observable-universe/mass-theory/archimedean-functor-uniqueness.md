@@ -42,11 +42,10 @@ $$
   + D\!\left(\tfrac{1-y}{1-x}\right) \;=\; 0.
 $$
 
-> **Theorem (conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).**
+> **Conjecture (conditional on [$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$ under $\tau_{\mathrm{arch}}$](#conj:dilogarithm-archimedean-limit)).**
 > The upstream archimedean-limit conjecture is taken as a hypothesis, and
 > the Bloch-Suslin pentagon-uniqueness theorem [`suslin1991`,
 > `bloch2000`] is likewise taken as a hypothesis (cited, not re-proved).
-> The uniqueness statement is proved from these two hypotheses alone,
-> and therefore qualifies as a
-> *rigorous conditional result* rather than an unproved
-> conjecture.
+> The uniqueness statement is derived from these two hypotheses alone;
+> because the first is an open conjecture, the statement is recorded
+> as a conjecture.

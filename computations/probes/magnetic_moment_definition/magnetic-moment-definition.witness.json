@@ -1,0 +1,54 @@
+{
+  "engine": "mpmath 50 dps",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-04T19:13:31.935075+00:00",
+  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "magnetic-moment-definition",
+  "scriptFile": "magnetic_moment_definition_probe.py",
+  "scriptHash": "e9d8afd70c21",
+  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py"
+  },
+  "description": "Constituent magnetic-moment ratio mu_p/mu_n = (1+3G)/(1-3G) on the spin-up q-CG proton, G = 3 - 4/[3]_{q0}; the shared-G closure gap with g_A (both_close_iff). Pre-registered in PREREGISTRATION.md. Consumed by scripts/generate-accuracy-scorecard.py.",
+  "data": {
+    "mu_ratio": {
+      "G_qcg": "1.68581271451670726681134481295",
+      "G_classical": "1.66666666666666666666666666667",
+      "mu_ratio_pred": "-1.49292187070782237998320616929",
+      "mu_ratio_classical": "-1.5",
+      "mu_ratio_codata2022": "-1.45989802372739436310351996523",
+      "mu_ratio_codata2022_unc": "0.00000034340822702405864356244856227",
+      "mu_ratio_rel_err": "-0.0226206532536511841096321796488",
+      "mu_ratio_classical_rel_err": "-0.027469025658530412622196596524",
+      "mu_ratio_z_pull": "-96164.9849411278600026066799276",
+      "G_required_mu": "1.78293005319624560304976989839",
+      "G_required_gA": "1.69442861597634788797720270639",
+      "shared_G_gap_rel": "0.052230844300810064254141016714"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates [3]_q at the proton pin",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

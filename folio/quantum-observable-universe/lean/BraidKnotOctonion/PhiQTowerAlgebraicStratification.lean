@@ -34,7 +34,7 @@ sum over GS-filtration strata) rather than being vacuous.
 
 - [prop:phi-q-tower-algebraic-stratification]
 - [def:phi-q-piece]
-- [prop:mass-endomorphism-tower]
+- [conj:mass-endomorphism-tower]
 - [prop:graded-markov-trace-from-gs-filtration]
 - [prop:gb-spectral-sequence]
 -/
@@ -94,7 +94,7 @@ class PhiQTowerAlgebraicStratification (R : Type u) [CommRing R] where
       Pentagon ascension says this vanishes at fixed jet level `n`. -/
   level3plus : R
   /-- Pentagon ascension: the level-≥3 contribution vanishes.  This is
-      the categorical content of `prop:mass-endomorphism-tower`
+      the categorical content of `conj:mass-endomorphism-tower`
       §"Pentagon ascension".  Cf. gemini-code-assist review on
       PR #535. -/
   pentagon_ascension : level3plus = 0

@@ -2,7 +2,9 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
 import QOU.MassTheory.PoincareCenteringOfQ3
-import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Algebra.Polynomial.Derivative
+
+set_option autoImplicit false
 
 /-!
 # The proton's `/q³`: it is the Schur element of the sign character of `H₃`
@@ -18,94 +20,6 @@ writhe prefactor is `1` on `β_Bor`, and that `/q³` is the only bar-asymmetric 
 
 This file asks the coordinator's four questions in turn and answers them with
 theorems. No measured value enters any statement; `q` is a variable throughout.
-
-## 1. What `[3]_q!/q³` is: the Schur element of the sign character
-
-Take `H₃(q)` with `(T − q)(T + q⁻¹) = 0` (the corpus's relation) and its
-canonical symmetrising trace `τ(σ_w) = δ_{w,1}`, where `σ_w` is the positive
-braid lift of `w ∈ S₃` (§7a: the Hecke generator is written `σ`). It splits over the three
-irreducible characters, `τ = Σ_χ χ / c_χ`, and the `c_χ` are the **Schur
-elements**. With the character values on `1, σ₁, σ₁σ₂`
-
-| χ        | `1` | `σ₁`      | `σ₁σ₂` |
-|----------|-----|------------|------------|
-| trivial  | 1   | `q`        | `q²`       |
-| sign     | 1   | `−q⁻¹`     | `q⁻²`      |
-| reflection | 2 | `q − q⁻¹`  | `−1`       |
-
-the three conditions `τ(1) = 1, τ(σ₁) = 0, τ(σ₁σ₂) = 0` have exactly one
-solution (`schur_inverse_unique`, no hypothesis beyond `q ≠ 0`):
-
-    c_triv = P(q) = q³·[3]_q!,   c_sign = P(q⁻¹) = [3]_q!/q³,   c_refl = [3]_q.
-
-So **the factor in `F_Bor` is `c_sign`** (`fBor_normaliser_eq_schurSign`). It is
-also the constant in `x₋² = c_sign · x₋` for the unnormalised antisymmetriser
-`x₋ = Σ_w (−q)^{−ℓ(w)} σ_w`; the corpus's `H3.blockAlt3` is `x₋ / P(q⁻¹)`.
-
-## 2. Which normalisations are admissible
-
-Among the normalisers `q^k · [3]_q!` (every one equals `6 = |S₃|` at `q = 1`, so
-the classical limit does not fix `k`):
-
-* it is a Schur element of a linear character iff `k = 3` (trivial) or `k = −3`
-  (sign) — `qpow_fact_eq_schurTriv_iff`, `qpow_fact_eq_schurSign_iff`;
-* it is bar-symmetric iff `k = 0` — `qpow_fact_bar_symmetric_iff`.
-
-So there are three principled choices, `k ∈ {3, 0, −3}`, and the code uses
-`k = −3`. For `q > 1` they are strictly ordered,
-`c_sign < [3]_q! < c_triv` (`schurSign_lt_balanced`, `balanced_lt_schurTriv`).
-The reflection Schur element `[3]_q` is not of this form; it coincides with
-`c_sign` only at `q⁴ = q² + 1` (`schurSign_eq_schurRefl_iff`).
-
-The mirror ratio `F_Bor(q⁻¹) = q⁶·F_Bor(q)` of `qou-24w9` is
-`c_triv / c_sign = q⁶` (`schurTriv_div_schurSign`), the generic degree of the
-sign character.
-
-## 3. The routes that do not give `q⁻³`
-
-* **Convention-D Markov normalisation.** With `z_D = q³/(q²+1)`,
-  `tr(σ⁻¹) = w_D = 1/(q³ + q)` (`wD_eq`), so `z_D·w_D = [2]_q⁻²` and
-  `z_D/w_D = q⁴` (`zD_mul_wD`, `zD_div_wD`). The link normaliser of a 3-strand
-  closure of writhe `e` is `(z_D w_D)^{−1}·(w_D/z_D)^{e/2}`; at `e = 0` it is
-  `[2]_q²`, which is bar-symmetric and never equals `q⁻³` for `q > 1`
-  (`markov_normaliser_ne_inv_cube`). The `q³` inside `z_D` does not survive.
-* **Markov stabilisation.** `β_Bor` has 3 strands and braid index 3; there is no
-  stabilisation to undo, and each one would contribute `[2]_q`, not a power of `q`.
-* **Writhe and framing.** The ruled word `V³ = (σ₀σ₁⁻¹)³` has writhe 0
-  (`v3_writhe_zero`) and is a pure braid (`v3_pure`), so each of its three
-  closure components is one strand and has blackboard framing 0. The ribbon twist
-  of the convention-D fundamental satisfies `θ² = q³` (`twist_sq_eq_q_cube`), so
-  `q⁻³ = θ⁻²` would need total framing `−2`. Under the `ℤ/3` symmetry that
-  permutes the three components, equal integer framings give a total `3f`, and
-  `3f = ±2` has no solution (`no_symmetric_framing_total_two`).
-* **Word length.** `q^{−ℓ/2}` with `ℓ(V³) = 6` does give `q⁻³`, but word length
-  is not a braid invariant: `σ₀σ₀⁻¹ = 1` has length 2 (`length_not_invariant`).
-  This is the Hecke→Reshetikhin–Turaev rescaling `σ ↦ q^{−1/2}σ` applied as if
-  every crossing were positive; done correctly it gives `q^{−e/2} = 1`.
-* **Quantum dimension.** The relevant quantum dimensions are `[2]_q` (strand),
-  `[3]_q` (reflection Schur element), and the generic degrees
-  `1, q⁶, q³[2]_q`. None is `q⁻³·[3]_q!` except through `c_sign` itself.
-
-## The tension, and one candidate that resolves it (end of file)
-
-Convention D gives the sign block weight `y_{(1³)} = 0`, yet the normaliser is
-that block's Schur element. Frame-independently, the code's rule is "the Schur
-element of the linear block the trace kills" (`trXMinus_zD`,
-`trXPlus_zD_relabel`, `schurSign_relabel`). And `−∂_z tr_z(x₋)` at `z_D` is
-exactly `q⁻³` (`hasDerivAt_trXMinus_zD`), the derivative-type modified trace of
-the killed block. That is a candidate derivation of the `q⁻³` alone, conditional
-on `z` being the right coordinate.
-
-## Verdict
-
-`/q³` is **identified, not derived**. It has a canonical name, the Schur element
-of the sign character of `H₃`, and it is one of exactly three principled
-`S₃`-normalisers. Choosing the sign character over the trivial one (or the
-bar-symmetric middle) is a choice the axioms do not make. It sits in tension with
-convention D itself, which gives the sign block weight `y_{(1³)} = 0`.
-
-Scope (a): this does not refute `F_Bor`, and it does not touch the Lean-proved
-`|tr_M(β_Bor)|`.
 -/
 
 namespace QOU.MassTheory.ProtonQ3Schur
@@ -401,30 +315,7 @@ theorem length_not_invariant :
 
 end Word
 
-
-/-! ### The tension: convention D kills the block whose Schur element is used
-
-The Ocneanu trace `tr_z` on `H₃` is fixed by `tr(1) = 1`, `tr(σ₁) = z`,
-`tr(σ₁σ₂) = z²` and `tr(σ₁σ₂σ₁) = z·tr(σ₁²) = z(1 + h z)`, `h = q − q⁻¹`.
-On the unnormalised antisymmetriser `x₋ = Σ (−q)^{−ℓ(w)} σ_w` and symmetriser
-`x₊ = Σ q^{ℓ(w)} σ_w` it gives quadratics in `z`:
-
-    tr_z(x₋) = (z − q)(z(q² + 1) − q³) / q⁴,
-    tr_z(x₊) = (qz + 1)(q³z + qz + 1).
-
-* `trXMinus_zD`: `tr_{z_D}(x₋) = 0`, which is `y_{(1³)} = 0`.
-* `trXPlus_zD_relabel`: at the relabelled point `z_D(−q⁻¹) = −1/(q³ + q)` the
-  trivial block dies instead. Relabelling `q ↦ −q⁻¹` swaps `c_triv ↔ c_sign`
-  (`P(−q) = P(q)`). So the code's rule is frame-independent: **the normaliser is
-  the Schur element of the linear block the convention-D trace kills.**
-* `hasDerivAt_trXMinus_zD`: **`∂_z tr_z(x₋)` at `z_D` is exactly `−q⁻³`.** Only
-  the derivative is proved. When a family of traces vanishes on a block at one
-  parameter value, the derivative in the parameter is a standard *candidate* for
-  a modified trace on that block (Geer–Patureau-Mirand); that reading is not
-  proved here. Caveat, stated: this
-  uses `z` as the coordinate. `z` is the axioms' own Markov parameter and the
-  shift `w = z − h` leaves `∂_z` unchanged, but another coordinate (Wenzl's `r`,
-  or `a = q^{2r}`) multiplies the derivative by `dz/d(coord)`. -/
+/-! ### The tension: convention D kills the block whose Schur element is used -/
 
 section Tension
 
@@ -495,93 +386,119 @@ end TensionOrdered
 
 section Derivative
 
-/-! The derivative statements are stated over any nontrivially normed field `𝕜`
-(§7c: no archimedean structure is used; only the field operations and
-`HasDerivAt`). The convention-D point is written out as `q³/(q² + 1)`. -/
+/-! The formal polynomial derivative statements hold over **every** field `K` (`[Field K]`,
+`qou-dk7p`: zero normed-field or analytic calculus hypotheses; exact `Polynomial.derivative`
+evaluation in `K[X]`). The convention-D point is written out as `q³/(q² + 1)`. -/
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+variable {K : Type*} [Field K]
 
-/-- **`∂_z tr_z(x₋)` at `z_D` is `−q⁻³`.** Only the derivative is proved here.
-Reading `−∂_z tr_z(x₋)|_{z_D}` as a modified (Geer–Patureau-Mirand) dimension of
-the killed block is an interpretation, not a theorem, and the value depends on
-using `z` as the coordinate (`hasDerivAt_trXMinus_idempotent_coord`). -/
-theorem hasDerivAt_trXMinus_zD {q : 𝕜} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    HasDerivAt (fun z => (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4)
-      (-(q ^ 3)⁻¹) (q ^ 3 / (q ^ 2 + 1)) := by
-  have hd := (((hasDerivAt_id (q ^ 3 / (q ^ 2 + 1))).sub_const q).mul
-    (((hasDerivAt_id (q ^ 3 / (q ^ 2 + 1))).mul_const (q ^ 2 + 1)).sub_const (q ^ 3))).div_const
-      (q ^ 4)
-  convert hd using 1
-  simp only [id, one_mul]
+/-- Polynomial in `z` representing `tr_z(x₋) = (z - q)(z(q² + 1) - q³) / q⁴` over any field `K`. -/
+noncomputable def trXMinusPoly (q : K) : Polynomial K :=
+  Polynomial.C ((q ^ 4)⁻¹) *
+    ((Polynomial.X - Polynomial.C q) *
+      (Polynomial.X * Polynomial.C (q ^ 2 + 1) - Polynomial.C (q ^ 3)))
+
+/-- `trXMinusPoly q` evaluates identically to `trXMinus q z` for `q ≠ 0`. -/
+theorem trXMinusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
+    (trXMinusPoly q).eval z = trXMinus q z := by
+  rw [trXMinus_factor q z h0]
+  unfold trXMinusPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **`∂_z tr_z(x₋)` at `z_D` is `−q⁻³` (algebraic `Polynomial.derivative` over any `[Field K]`).**
+Only the formal polynomial derivative is proved here. Reading `−∂_z tr_z(x₋)|_{z_D}` as a
+modified (Geer–Patureau-Mirand) dimension of the killed block is an interpretation, not a theorem,
+and the value depends on using `z` as the coordinate (`trXMinus_idempotent_coord_slope`). -/
+theorem trXMinus_slope_zD {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    (Polynomial.derivative (trXMinusPoly q)).eval (q ^ 3 / (q ^ 2 + 1)) = -(q ^ 3)⁻¹ := by
+  unfold trXMinusPoly
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
+    zero_mul, mul_zero, zero_add, sub_zero, one_mul]
   field_simp
   ring
 
 /-- The same function as the named trace, via `trXMinus_factor`. -/
-theorem trXMinus_eq_fun {q : 𝕜} (h0 : q ≠ 0) :
+theorem trXMinus_eq_fun {q : K} (h0 : q ≠ 0) :
     (fun z => trXMinus q z) = (fun z => (z - q) * (z * (q ^ 2 + 1) - q ^ 3) / q ^ 4) := by
   funext z
   exact trXMinus_factor q z h0
 
-/-- **The coordinate is not forced.** In the idempotent coordinate
-`t = τ(P₋) = (q − z)/[2]_q`, so `z = q − [2]_q t`, the same trace has derivative
-`(q + q⁻¹)·q⁻³` at the convention-D point, so `−∂_t tr(x₋) = −[2]_q q⁻³`, not
-`q⁻³`. (Symbolically, Wenzl's `a = q^{2r}` gives
-`−1/(q⁴(q² − 1)(q² + 1)²)`, not a power of `q`; that case is a sympy
-computation in `computations/probes/proton_q3_normaliser/` and is not formalised
-here.) Only the standard-basis coordinates `z = tr(σ)` and `w = tr(σ⁻¹)` give
-exactly `q⁻³`. -/
-theorem hasDerivAt_trXMinus_idempotent_coord {q : 𝕜} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
-    HasDerivAt (fun t => (q - (q + q⁻¹) * t - q) *
-        ((q - (q + q⁻¹) * t) * (q ^ 2 + 1) - q ^ 3) / q ^ 4)
-      ((q + q⁻¹) * (q ^ 3)⁻¹) ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹)) := by
-  have hz : HasDerivAt (fun t : 𝕜 => q - (q + q⁻¹) * t) (-(q + q⁻¹))
-      ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹)) := by
-    simpa using
-      ((hasDerivAt_id ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹))).const_mul (q + q⁻¹)).const_sub q
-  have hd := ((hz.sub_const q).mul ((hz.mul_const (q ^ 2 + 1)).sub_const (q ^ 3))).div_const
-    (q ^ 4)
-  convert hd using 1
+/-- Polynomial in the idempotent coordinate `t = (q - z) / [2]_q` representing
+`tr_{q - (q + q⁻¹) t}(x₋)` over any field `K`. -/
+noncomputable def trXMinusIdempPoly (q : K) : Polynomial K :=
+  Polynomial.C ((q ^ 4)⁻¹) *
+    ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X - Polynomial.C q) *
+      ((Polynomial.C q - Polynomial.C (q + q⁻¹) * Polynomial.X) * Polynomial.C (q ^ 2 + 1) -
+        Polynomial.C (q ^ 3)))
+
+theorem trXMinusIdempPoly_eval {q : K} (h0 : q ≠ 0) (t : K) :
+    (trXMinusIdempPoly q).eval t = trXMinus q (q - (q + q⁻¹) * t) := by
+  rw [trXMinus_factor q _ h0]
+  unfold trXMinusIdempPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C]
+  ring
+
+/-- **The coordinate is not forced.** In the idempotent coordinate `t = τ(P₋) = (q − z)/[2]_q`,
+the formal polynomial derivative at the convention-D point is `(q + q⁻¹) · q⁻³` over any `[Field K]`,
+so `−∂_t tr(x₋) = −[2]_q q⁻³`, not `q⁻³`. -/
+theorem trXMinus_idempotent_coord_slope {q : K} (h0 : q ≠ 0) (h1 : q ^ 2 + 1 ≠ 0) :
+    (Polynomial.derivative (trXMinusIdempPoly q)).eval
+      ((q - q ^ 3 / (q ^ 2 + 1)) / (q + q⁻¹)) = (q + q⁻¹) * (q ^ 3)⁻¹ := by
+  have h2q : q + q⁻¹ ≠ 0 := by
+    intro h
+    apply h1
+    have hmul : q * (q + q⁻¹) = 0 := by rw [h, mul_zero]
+    have hexp : q * (q + q⁻¹) = q ^ 2 + 1 := by field_simp
+    rwa [← hexp]
+  unfold trXMinusIdempPoly
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_sub, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_sub,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_zero,
+    zero_mul, mul_zero, zero_add, sub_zero, mul_one]
   field_simp
   ring
 
-/-- **The trivial block, by the same rule.** `tr_z(x₊)` vanishes at
-`z₊ = −1/(q³ + q)` (`trXPlus_zD_relabel`), and its derivative there is exactly
-`q³`, the `q`-power of the trivial Schur element `c_triv = q³·[3]_q!`. So in the
-standard coordinate `z`, both linear blocks satisfy
-"derivative of the block's trace at its zero = ± (Schur element)/[3]_q!"
-(`linear_blocks_derivative_rule`). **This is not an independent check.** Both
-linear Ocneanu weights have slope `±1/[3]_q!` at their zeros, so the derivative
-of `tr_z(x)` is always (square constant of `x`)/`[3]_q!`, whatever scaling of `x`
-is chosen (`QOU.MassTheory.ProtonQ3Slopes`). -/
-theorem hasDerivAt_trXPlus_zero {q : 𝕜} (h0 : q ≠ 0) (h1 : q ^ 3 + q ≠ 0) :
-    HasDerivAt (fun z => (q * z + 1) * (q ^ 3 * z + q * z + 1))
-      (q ^ 3) (-1 / (q ^ 3 + q)) := by
-  have hd := (((hasDerivAt_id (-1 / (q ^ 3 + q))).const_mul q).add_const 1).mul
-    ((((hasDerivAt_id (-1 / (q ^ 3 + q))).const_mul (q ^ 3)).add
-      ((hasDerivAt_id (-1 / (q ^ 3 + q))).const_mul q)).add_const 1)
+/-- Polynomial in `z` representing `tr_z(x₊) = (q z + 1)(q³ z + q z + 1)` over any field `K`. -/
+noncomputable def trXPlusPoly (q : K) : Polynomial K :=
+  (Polynomial.C q * Polynomial.X + 1) *
+    (Polynomial.C (q ^ 3) * Polynomial.X + Polynomial.C q * Polynomial.X + 1)
+
+theorem trXPlusPoly_eval {q : K} (h0 : q ≠ 0) (z : K) :
+    (trXPlusPoly q).eval z = trXPlus q z := by
+  rw [trXPlus_factor q z h0]
+  unfold trXPlusPoly
+  simp only [Polynomial.eval_mul, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C,
+    Polynomial.eval_one]
+
+/-- **The trivial block, by the same rule.** `tr_z(x₊)` vanishes at `z₊ = −1/(q³ + q)`
+(`trXPlus_zD_relabel`), and its formal polynomial derivative there is `q³` over any `[Field K]`. -/
+theorem trXPlus_slope_zero {q : K} (h0 : q ≠ 0) (h1 : q ^ 3 + q ≠ 0) :
+    (Polynomial.derivative (trXPlusPoly q)).eval (-1 / (q ^ 3 + q)) = q ^ 3 := by
   have h2 : q ^ 2 + 1 ≠ 0 := by
     have e : q ^ 3 + q = q * (q ^ 2 + 1) := by ring
     rw [e] at h1
     exact right_ne_zero_of_mul h1
-  have h3 : 1 + q ^ 2 ≠ 0 := by rwa [add_comm]
-  convert hd using 1
-  simp only [id, mul_one, Pi.add_apply]
+  unfold trXPlusPoly
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_add, Polynomial.derivative_X,
+    Polynomial.derivative_C, Polynomial.derivative_one, Polynomial.eval_add, Polynomial.eval_mul,
+    Polynomial.eval_X, Polynomial.eval_C, Polynomial.eval_one,
+    zero_mul, zero_add, add_zero, mul_one]
   field_simp
   ring
 
 /-- The same function as the named trace, via `trXPlus_factor`. -/
-theorem trXPlus_eq_fun {q : 𝕜} (h0 : q ≠ 0) :
+theorem trXPlus_eq_fun {q : K} (h0 : q ≠ 0) :
     (fun z => trXPlus q z) = (fun z => (q * z + 1) * (q ^ 3 * z + q * z + 1)) := by
   funext z
   exact trXPlus_factor q z h0
 
-/-- **Both linear Schur elements from one rule.** With `d₊ = q³` the derivative
-of `tr_z(x₊)` at its zero and `d₋ = −q⁻³` that of `tr_z(x₋)` at `z_D`
-(`hasDerivAt_trXPlus_zero`, `hasDerivAt_trXMinus_zD`):
-`d₊·[3]_q! = c_triv` and `−d₋·[3]_q! = c_sign`. This restates
-`c = [3]_q!·(c/[3]_q!)`: it follows from the Ocneanu slope and does not select
-the power of `q` (see `QOU.MassTheory.ProtonQ3Slopes`). -/
-theorem linear_blocks_derivative_rule {q : 𝕜} (h0 : q ≠ 0) :
+/-- **Both linear Schur elements from one rule.** With `d₊ = q³` the slope of `tr_z(x₊)` at its
+zero and `d₋ = −q⁻³` that of `tr_z(x₋)` at `z_D` (`trXPlus_slope_zero`, `trXMinus_slope_zD`):
+`d₊·[3]_q! = c_triv` and `−d₋·[3]_q! = c_sign`. -/
+theorem linear_blocks_derivative_rule {q : K} (h0 : q ≠ 0) :
     q ^ 3 * qFactThreeBalanced q = schurTriv q ∧
       -(-(q ^ 3)⁻¹) * qFactThreeBalanced q = schurSign q := by
   refine ⟨(schurTriv_eq q h0).symm, ?_⟩
@@ -599,7 +516,7 @@ form `ℤ[q, q⁻¹]`.
 
 Ask that `b` generate `H₂` over `ℤ[q, q⁻¹]` together with `1` (so `u` is a unit,
 `u = ε q^m`, `ε = ±1`; proved, not assumed:
-`QOU.MathlibExt.LaurentUnits.int_isUnit_iff`, for any integral domain via
+`LaurentUnits.int_isUnit_iff`, for any integral domain via
 `isUnit_iff_eq_C_mul_T`, and the bar-invariant case at ring level is
 `int_bar_invariant_unit`) and that `b` be bar-invariant (the
 Kazhdan–Lusztig condition; `bar σ = σ⁻¹ = σ − (q − q⁻¹)`, `bar q = q⁻¹`). The

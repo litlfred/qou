@@ -1,16 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T11:27:12.554015+00:00",
-  "commitSha": "a50371905364b4a58cc34d36e6bc2c35fa82ca8d",
+  "computedAt": "2026-12-02T11:04:13.423737+00:00",
+  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
   "assertions": [
     {
-      "name": "fock_space_exact_match_to_racah_formula",
+      "name": "fock_space_and_mayer_jensen_2j_identities_exact",
       "computed": "0.0",
       "expected": "0",
       "passed": true,
-      "tolerance": "1e-70",
-      "source": "QOU.Nuclear.AlphaSeniorityPreformation.coherent_pair_overlap_sq_field"
+      "tolerance": "1e-75",
+      "source": "SeniorityAlphaPreformation.mayerJensenFourWeight_eq_four_racah"
+    },
+    {
+      "name": "mayer_jensen_deg_sq_recovers_exact_1_over_20_on_210Po",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "SeniorityAlphaPreformation.mayerJensenDegNorm_single_pair_eq_inv_deg"
     },
     {
       "name": "open_shell_214Po_over_212Po_racah_ratio_within_0p02_dex",
@@ -37,20 +45,20 @@
       "source": "S_M2(214Po) = 40/81 -> +0.1676 dex vs bare WKB -0.1388 dex"
     },
     {
-      "name": "barrier_blocked_actinides_worsen_under_admissible_seniority_S",
+      "name": "barrier_blocked_actinides_and_cohort_median_honestly_reported",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0,
-      "source": "QOU.Nuclear.AlphaPreformationBound.preformation_cannot_close_of_lt"
+      "source": "SeniorityAlphaPreformation.seniority_cannot_close_barrier_excess"
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 42,
   "computation": "alpha_seniority_preformation_probe",
   "scriptFile": "alpha_seniority_preformation_probe.py",
-  "scriptHash": "9385501e81f3",
-  "scriptCommitSha": "a50371905364b4a58cc34d36e6bc2c35fa82ca8d",
+  "scriptHash": "b9d169f55eac",
+  "scriptCommitSha": "51972554c367268046f19a1ef338ad0932569362",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,7 +74,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -74,123 +82,345 @@
     ],
     "reproduce": "python3 -u computations/probes/alpha_seniority_preformation/alpha_seniority_preformation_probe.py"
   },
-  "description": "80-dps zero-fit evaluation of Racah seniority-0 coherent-pair alpha-cluster preformation W(k, Omega) = k*(Omega - k + 1) (Lean QOU.Nuclear.AlphaSeniorityPreformation) contrasting literal uncorrelated single-pair counting with seniority-0 pair coherence across 210Po (N=126 closed), open-shell 212Po and 214Po, and barrier-blocked heavy emitters (222Rn, 226Ra, 238U) under five pre-registered normalizations (Bean qou-q0gw).",
+  "description": "85-dps zero-fit evaluation of Mayer-Jensen / Racah seniority-0 coherent-pair alpha-cluster preformation (Lean QOU.Nuclear.SeniorityAlphaPreformation and QOU.Nuclear.AlphaSeniorityPreformation) across 8Be, 210Po (N=126 closed), open-shell 212Po and 214Po (2g_9/2 and 1i_11/2 intruder orbitals), and barrier-blocked heavy emitters (222Rn, 226Ra, 238U), benchmarking against the 0.352 dex bare-WKB open-shell median (Bean qou-q0gw).",
   "parameters": {
-    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "q0_pin": "proton (qou_substrate.constants.q_at)",
-    "work_dps": 80,
-    "output_dps": 50,
+    "work_dps": 85,
+    "output_dps": 60,
     "preregistration_commit": "9a66767a695",
+    "lean_module": "QOU/Nuclear/SeniorityAlphaPreformation.lean",
     "source_witness": "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"
   },
   "data": {
     "fock_space_verification": {
       "max_residual_vs_closed_form": "0.0",
+      "max_mayer_jensen_2j_identity_residual": "0.0",
       "grid": [
         {
           "Omega": 1,
+          "two_j": 1,
           "k": 1,
-          "W_coherent_fock": "1.0000000000000000000",
-          "W_single_orbital_fock": "1.0000000000000000000",
-          "W_over_W_cap": "1.0000000000000000000"
+          "W_coherent_fock": "1.000000000000000000000000",
+          "MJ_four_weight": "4.000000000000000000000000",
+          "S_MJ_deg_sq": "0.5000000000000000000000000",
+          "W_single_orbital_fock": "1.000000000000000000000000",
+          "W_over_W_cap": "1.000000000000000000000000",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
         },
         {
-          "Omega": 5,
+          "Omega": 2,
+          "two_j": 3,
           "k": 1,
-          "W_coherent_fock": "5.0000000000000000000",
-          "W_single_orbital_fock": "0.20000000000000000000",
-          "W_over_W_cap": "0.55555555555555555556"
+          "W_coherent_fock": "2.000000000000000000000000",
+          "MJ_four_weight": "8.000000000000000000000000",
+          "S_MJ_deg_sq": "0.2500000000000000000000000",
+          "W_single_orbital_fock": "0.5000000000000000000000000",
+          "W_over_W_cap": "0.8888888888888888888888889",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
         },
         {
-          "Omega": 5,
+          "Omega": 2,
+          "two_j": 3,
           "k": 2,
-          "W_coherent_fock": "8.0000000000000000000",
-          "W_single_orbital_fock": "0.32000000000000000000",
-          "W_over_W_cap": "0.88888888888888888889"
+          "W_coherent_fock": "2.000000000000000000000000",
+          "MJ_four_weight": "8.000000000000000000000000",
+          "S_MJ_deg_sq": "0.2500000000000000000000000",
+          "W_single_orbital_fock": "0.5000000000000000000000000",
+          "W_over_W_cap": "0.8888888888888888888888889",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
         },
         {
           "Omega": 5,
-          "k": 3,
-          "W_coherent_fock": "9.0000000000000000000",
-          "W_single_orbital_fock": "0.36000000000000000000",
-          "W_over_W_cap": "1.0000000000000000000"
-        },
-        {
-          "Omega": 5,
-          "k": 4,
-          "W_coherent_fock": "8.0000000000000000000",
-          "W_single_orbital_fock": "0.32000000000000000000",
-          "W_over_W_cap": "0.88888888888888888889"
-        },
-        {
-          "Omega": 5,
-          "k": 5,
-          "W_coherent_fock": "5.0000000000000000000",
-          "W_single_orbital_fock": "0.20000000000000000000",
-          "W_over_W_cap": "0.55555555555555555556"
-        },
-        {
-          "Omega": 6,
+          "two_j": 9,
           "k": 1,
-          "W_coherent_fock": "6.0000000000000000000",
-          "W_single_orbital_fock": "0.16666666666666666667",
-          "W_over_W_cap": "0.48979591836734693878"
+          "W_coherent_fock": "5.000000000000000000000000",
+          "MJ_four_weight": "20.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1000000000000000000000000",
+          "W_single_orbital_fock": "0.2000000000000000000000000",
+          "W_over_W_cap": "0.5555555555555555555555556",
+          "W_over_W_midshell_max": "0.5555555555555555555555556"
         },
         {
-          "Omega": 6,
+          "Omega": 5,
+          "two_j": 9,
           "k": 2,
-          "W_coherent_fock": "10.000000000000000000",
-          "W_single_orbital_fock": "0.27777777777777777778",
-          "W_over_W_cap": "0.81632653061224489796"
+          "W_coherent_fock": "8.000000000000000000000000",
+          "MJ_four_weight": "32.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1600000000000000000000000",
+          "W_single_orbital_fock": "0.3200000000000000000000000",
+          "W_over_W_cap": "0.8888888888888888888888889",
+          "W_over_W_midshell_max": "0.8888888888888888888888889"
         },
         {
-          "Omega": 6,
+          "Omega": 5,
+          "two_j": 9,
           "k": 3,
-          "W_coherent_fock": "12.000000000000000000",
-          "W_single_orbital_fock": "0.33333333333333333333",
-          "W_over_W_cap": "0.97959183673469387755"
+          "W_coherent_fock": "9.000000000000000000000000",
+          "MJ_four_weight": "36.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1800000000000000000000000",
+          "W_single_orbital_fock": "0.3600000000000000000000000",
+          "W_over_W_cap": "1.000000000000000000000000",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
         },
         {
-          "Omega": 6,
+          "Omega": 5,
+          "two_j": 9,
           "k": 4,
-          "W_coherent_fock": "12.000000000000000000",
-          "W_single_orbital_fock": "0.33333333333333333333",
-          "W_over_W_cap": "0.97959183673469387755"
+          "W_coherent_fock": "8.000000000000000000000000",
+          "MJ_four_weight": "32.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1600000000000000000000000",
+          "W_single_orbital_fock": "0.3200000000000000000000000",
+          "W_over_W_cap": "0.8888888888888888888888889",
+          "W_over_W_midshell_max": "0.8888888888888888888888889"
         },
         {
-          "Omega": 6,
+          "Omega": 5,
+          "two_j": 9,
           "k": 5,
-          "W_coherent_fock": "10.000000000000000000",
-          "W_single_orbital_fock": "0.27777777777777777778",
-          "W_over_W_cap": "0.81632653061224489796"
+          "W_coherent_fock": "5.000000000000000000000000",
+          "MJ_four_weight": "20.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1000000000000000000000000",
+          "W_single_orbital_fock": "0.2000000000000000000000000",
+          "W_over_W_cap": "0.5555555555555555555555556",
+          "W_over_W_midshell_max": "0.5555555555555555555555556"
         },
         {
           "Omega": 6,
+          "two_j": 11,
+          "k": 1,
+          "W_coherent_fock": "6.000000000000000000000000",
+          "MJ_four_weight": "24.00000000000000000000000",
+          "S_MJ_deg_sq": "0.08333333333333333333333333",
+          "W_single_orbital_fock": "0.1666666666666666666666667",
+          "W_over_W_cap": "0.4897959183673469387755102",
+          "W_over_W_midshell_max": "0.5000000000000000000000000"
+        },
+        {
+          "Omega": 6,
+          "two_j": 11,
+          "k": 2,
+          "W_coherent_fock": "10.00000000000000000000000",
+          "MJ_four_weight": "40.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1388888888888888888888889",
+          "W_single_orbital_fock": "0.2777777777777777777777778",
+          "W_over_W_cap": "0.8163265306122448979591837",
+          "W_over_W_midshell_max": "0.8333333333333333333333333"
+        },
+        {
+          "Omega": 6,
+          "two_j": 11,
+          "k": 3,
+          "W_coherent_fock": "12.00000000000000000000000",
+          "MJ_four_weight": "48.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1666666666666666666666667",
+          "W_single_orbital_fock": "0.3333333333333333333333333",
+          "W_over_W_cap": "0.9795918367346938775510204",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
+        },
+        {
+          "Omega": 6,
+          "two_j": 11,
+          "k": 4,
+          "W_coherent_fock": "12.00000000000000000000000",
+          "MJ_four_weight": "48.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1666666666666666666666667",
+          "W_single_orbital_fock": "0.3333333333333333333333333",
+          "W_over_W_cap": "0.9795918367346938775510204",
+          "W_over_W_midshell_max": "1.000000000000000000000000"
+        },
+        {
+          "Omega": 6,
+          "two_j": 11,
+          "k": 5,
+          "W_coherent_fock": "10.00000000000000000000000",
+          "MJ_four_weight": "40.00000000000000000000000",
+          "S_MJ_deg_sq": "0.1388888888888888888888889",
+          "W_single_orbital_fock": "0.2777777777777777777777778",
+          "W_over_W_cap": "0.8163265306122448979591837",
+          "W_over_W_midshell_max": "0.8333333333333333333333333"
+        },
+        {
+          "Omega": 6,
+          "two_j": 11,
           "k": 6,
-          "W_coherent_fock": "6.0000000000000000000",
-          "W_single_orbital_fock": "0.16666666666666666667",
-          "W_over_W_cap": "0.48979591836734693878"
+          "W_coherent_fock": "6.000000000000000000000000",
+          "MJ_four_weight": "24.00000000000000000000000",
+          "S_MJ_deg_sq": "0.08333333333333333333333333",
+          "W_single_orbital_fock": "0.1666666666666666666666667",
+          "W_over_W_cap": "0.4897959183673469387755102",
+          "W_over_W_midshell_max": "0.5000000000000000000000000"
         }
       ]
     },
     "scale_free_polonium_ratios": {
       "open_shell_pair_addition_214Po_over_212Po": {
         "Racah_coherent_W_ratio": "1.6000000000000000000",
+        "Racah_1i11_2_W_ratio": "1.6666666666666666667",
         "literal_uncorrelated_ratio": "1.0000000000000000000",
         "WKB_empirical_S_ratio": "1.6245103872669755699",
         "dex_error_Racah_coherent": "-0.00660250995232042",
+        "dex_error_Racah_1i11_2": "0.0111262570081112",
         "dex_error_literal_uncorrelated": "-0.210722492608245"
       },
       "shell_closure_jump_212Po_over_210Po": {
         "Racah_coherent_W_ratio": "5.0000000000000000000",
         "literal_uncorrelated_ratio": "0.20000000000000000000",
-        "WKB_empirical_S_ratio": "8.0863391832626433030",
+        "WKB_empirical_S_ratio": "8.0863391832626433029",
         "dex_error_Racah_coherent": "-0.208781949620565",
         "dex_error_literal_uncorrelated": "-1.60672195829260",
         "note": "Pure angular/combinatorial Racah coherence gives 5x enhancement across N=126 vs 8.09x empirical (-0.209 dex remaining radial/shell-gap hindrance), whereas literal uncorrelated counting gives 0.20x (wrong direction by -1.607 dex)."
       }
     },
+    "open_shell_cohort_wkb_comparison": {
+      "bare_WKB_S_eq_1": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "0.26946289756961325558",
+        "mean_abs_dex_open6": "0.35200028388893988424",
+        "median_abs_dex_heavy5": "0.18937901943915687293",
+        "mean_abs_dex_heavy5": "0.24534601197784463605",
+        "improved_count_open6": 0,
+        "worsened_count_open6": 0
+      },
+      "M0_literal_uncorrelated_MJ": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "2.1166957841777945273",
+        "mean_abs_dex_open6": "2.0829570100835042637",
+        "median_abs_dex_heavy5": "2.1439999422552481486",
+        "mean_abs_dex_heavy5": "2.0816700868801369353",
+        "improved_count_open6": 0,
+        "worsened_count_open6": 6
+      },
+      "M1_single_orbital_seniority": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "1.3745238686634371088",
+        "mean_abs_dex_open6": "1.3333368154169565401",
+        "median_abs_dex_heavy5": "1.3378199682713609773",
+        "mean_abs_dex_heavy5": "1.3025378515458721450",
+        "improved_count_open6": 0,
+        "worsened_count_open6": 6
+      },
+      "M2_per_subshell_opnorm_coherent": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "0.47489441378100000939",
+        "mean_abs_dex_open6": "0.50239218801222759338",
+        "median_abs_dex_heavy5": "0.45042496980593550736",
+        "mean_abs_dex_heavy5": "0.40535528794683737144",
+        "improved_count_open6": 1,
+        "worsened_count_open6": 5
+      },
+      "M3_valence_shell_opnorm_coherent": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "0.40794762415038681118",
+        "mean_abs_dex_open6": "0.65844765870113959138",
+        "median_abs_dex_heavy5": "0.36547027849483811501",
+        "mean_abs_dex_heavy5": "0.35179785624234681288",
+        "improved_count_open6": 1,
+        "worsened_count_open6": 5
+      },
+      "M5_mayer_jensen_deg_sq": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "1.9765838599913994993",
+        "mean_abs_dex_open6": "1.9353968067449189305",
+        "median_abs_dex_heavy5": "1.9398799595993233678",
+        "mean_abs_dex_heavy5": "1.9045978428738345355",
+        "improved_count_open6": 0,
+        "worsened_count_open6": 6
+      },
+      "M6_discrete_midshell_racah": {
+        "n_open_emitters": 6,
+        "median_abs_dex_open6": "0.47041699245453678775",
+        "mean_abs_dex_open6": "0.48235639964545834931",
+        "median_abs_dex_heavy5": "0.45042496980593550736",
+        "mean_abs_dex_heavy5": "0.40177335088566679413",
+        "improved_count_open6": 1,
+        "worsened_count_open6": 4
+      }
+    },
     "nuclide_evaluations": {
+      "8Be": {
+        "Z": 4,
+        "N": 4,
+        "A": 8,
+        "proton_shell": "0p_3/2^2 (Z=4)",
+        "neutron_shell": "0p_3/2^2 (N=4)",
+        "Omega_p": 2,
+        "k_p": 1,
+        "Omega_n": 2,
+        "k_n": 1,
+        "W_p": "2.000000000",
+        "W_n": "2.000000000",
+        "W_joint": "4.000000000",
+        "T_half_WKB_s": "6.2886227892632100000e-16",
+        "T_half_exp_s": "8.1900000000000000000e-17",
+        "S_alpha_required_WKB": "7.678416104106483516483516",
+        "dex_bare_WKB": "0.88527164344441612517",
+        "models": {
+          "M0_literal_uncorrelated_MJ": {
+            "S_pred": "0.0625000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "1.0061796462821136000e-14",
+            "dex_half_life_residual": "2.0893916261003409060",
+            "dex_S_pred_over_S_emp": "-2.0893916261003409060",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M1_single_orbital_seniority": {
+            "S_pred": "0.250000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "2.5154491157052840000e-15",
+            "dex_half_life_residual": "1.4873316347723785156",
+            "dex_S_pred_over_S_emp": "-1.4873316347723785156",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M2_per_subshell_opnorm_coherent": {
+            "S_pred": "0.790123456790123456790123456790",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "7.9590382176612501562e-16",
+            "dex_half_life_residual": "0.98757668833917870307",
+            "dex_S_pred_over_S_emp": "-0.98757668833917870307",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M3_valence_shell_opnorm_coherent": {
+            "S_pred": "0.0493827160493827160493827160494",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "1.2734461148258000250e-14",
+            "dex_half_life_residual": "2.1916966709951034839",
+            "dex_S_pred_over_S_emp": "-2.1916966709951034839",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M4_single_state_times_racah": {
+            "S_pred": "0.250000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "2.5154491157052840000e-15",
+            "dex_half_life_residual": "1.4873316347723785156",
+            "dex_S_pred_over_S_emp": "-1.4873316347723785156",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0625000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "1.0061796462821136000e-14",
+            "dex_half_life_residual": "2.0893916261003409060",
+            "dex_S_pred_over_S_emp": "-2.0893916261003409060",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "1.00000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "6.2886227892632100000e-16",
+            "dex_half_life_residual": "0.88527164344441612517",
+            "dex_S_pred_over_S_emp": "-0.88527164344441612517",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": false
+          }
+        }
+      },
       "210Po": {
         "Z": 84,
         "N": 126,
@@ -204,53 +434,71 @@
         "W_p": "5.000000000",
         "W_n": "1.000000000",
         "W_joint": "5.000000000",
-        "T_half_WKB_s": "661114.567411730000",
-        "T_half_exp_s": "11955712.3200000000",
-        "S_alpha_required_WKB": "0.055296961796729648978",
-        "dex_bare_WKB": "-1.25729872965665",
+        "T_half_WKB_s": "661114.56741173000000",
+        "T_half_exp_s": "11955712.320000000000",
+        "S_alpha_required_WKB": "0.05529696179672964897837221",
+        "dex_bare_WKB": "-1.2572987296566538423",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.05000000000000000000000000",
+            "S_pred": "0.0500000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "13222291.3482346000",
-            "dex_half_life_residual": "0.0437312660073274",
-            "dex_S_pred_over_S_emp": "-0.0437312660073274",
+            "T_half_pred_s": "13222291.348234600000",
+            "dex_half_life_residual": "0.043731266007327352938",
+            "dex_S_pred_over_S_emp": "-0.043731266007327352938",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.2000000000000000000000000",
+            "S_pred": "0.200000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "3305572.83705865000",
-            "dex_half_life_residual": "-0.558328725320635",
-            "dex_S_pred_over_S_emp": "0.558328725320635",
+            "T_half_pred_s": "3305572.8370586500000",
+            "dex_half_life_residual": "-0.55832872532063503749",
+            "dex_S_pred_over_S_emp": "0.55832872532063503749",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.5555555555555555555555556",
+            "S_pred": "0.555555555555555555555555555556",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "1190006.22134111400",
-            "dex_half_life_residual": "-1.00202622455335",
-            "dex_S_pred_over_S_emp": "1.00202622455335",
+            "T_half_pred_s": "1190006.2213411140000",
+            "dex_half_life_residual": "-1.0020262245533477725",
+            "dex_S_pred_over_S_emp": "1.0020262245533477725",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.06172839506172839506172840",
+            "S_pred": "0.0617283950617283950617283950617",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "10710055.9920700260",
-            "dex_half_life_residual": "-0.0477837151140229",
-            "dex_S_pred_over_S_emp": "0.0477837151140229",
+            "T_half_pred_s": "10710055.992070026000",
+            "dex_half_life_residual": "-0.047783715114022897881",
+            "dex_S_pred_over_S_emp": "0.047783715114022897881",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.2500000000000000000000000",
+            "S_pred": "0.250000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "2644458.26964692000",
-            "dex_half_life_residual": "-0.655238738328691",
-            "dex_S_pred_over_S_emp": "0.655238738328691",
+            "T_half_pred_s": "2644458.2696469200000",
+            "dex_half_life_residual": "-0.65523873832869145185",
+            "dex_S_pred_over_S_emp": "0.65523873832869145185",
+            "abs_dex_improved_vs_bare_WKB": true,
+            "worse_than_bare_WKB": false
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0500000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "13222291.348234600000",
+            "dex_half_life_residual": "0.043731266007327352938",
+            "dex_S_pred_over_S_emp": "-0.043731266007327352938",
+            "abs_dex_improved_vs_bare_WKB": true,
+            "worse_than_bare_WKB": false
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.555555555555555555555555555556",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "1190006.2213411140000",
+            "dex_half_life_residual": "-1.0020262245533477725",
+            "dex_S_pred_over_S_emp": "1.0020262245533477725",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           }
@@ -261,7 +509,7 @@
         "N": 128,
         "A": 212,
         "proton_shell": "1h_9/2^2",
-        "neutron_shell": "2g_9/2^2 (open N=128)",
+        "neutron_shell": "2g_9/2^2 (open N=128; alt intruder 1i_11/2^2)",
         "Omega_p": 5,
         "k_p": 1,
         "Omega_n": 5,
@@ -269,53 +517,80 @@
         "W_p": "5.000000000",
         "W_n": "5.000000000",
         "W_joint": "25.00000000",
-        "T_half_WKB_s": "1.31640956729885000e-7",
-        "T_half_exp_s": "2.94400000000000000e-7",
-        "S_alpha_required_WKB": "0.44714998889227241848",
-        "dex_bare_WKB": "-0.349546775700070",
+        "T_half_WKB_s": "1.3164095672988500000e-7",
+        "T_half_exp_s": "2.9440000000000000000e-7",
+        "S_alpha_required_WKB": "0.4471499888922724184782609",
+        "dex_bare_WKB": "-0.34954677570006963823",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.01000000000000000000000000",
+            "S_pred": "0.0100000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.0000131640956729885000",
-            "dex_half_life_residual": "1.65045322429993",
-            "dex_S_pred_over_S_emp": "-1.65045322429993",
+            "T_half_pred_s": "0.000013164095672988500000",
+            "dex_half_life_residual": "1.6504532242999303618",
+            "dex_S_pred_over_S_emp": "-1.6504532242999303618",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.04000000000000000000000000",
+            "S_pred": "0.0400000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "3.29102391824712500e-6",
-            "dex_half_life_residual": "1.04839323297197",
-            "dex_S_pred_over_S_emp": "-1.04839323297197",
+            "T_half_pred_s": "3.2910239182471250000e-6",
+            "dex_half_life_residual": "1.0483932329719679713",
+            "dex_S_pred_over_S_emp": "-1.0483932329719679713",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.3086419753086419753086420",
+            "S_pred": "0.308641975308641975308641975309",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "4.26516699804827400e-7",
-            "dex_half_life_residual": "0.160998234506543",
-            "dex_S_pred_over_S_emp": "-0.160998234506543",
+            "T_half_pred_s": "4.2651669980482740000e-7",
+            "dex_half_life_residual": "0.16099823450654250138",
+            "dex_S_pred_over_S_emp": "-0.16099823450654250138",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.3086419753086419753086420",
+            "S_pred": "0.308641975308641975308641975309",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "4.26516699804827400e-7",
-            "dex_half_life_residual": "0.160998234506543",
-            "dex_S_pred_over_S_emp": "-0.160998234506543",
+            "T_half_pred_s": "4.2651669980482740000e-7",
+            "dex_half_life_residual": "0.16099823450654250138",
+            "dex_S_pred_over_S_emp": "-0.16099823450654250138",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.2500000000000000000000000",
+            "S_pred": "0.250000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "5.26563826919540000e-7",
-            "dex_half_life_residual": "0.252513215627893",
-            "dex_S_pred_over_S_emp": "-0.252513215627893",
+            "T_half_pred_s": "5.2656382691954000000e-7",
+            "dex_half_life_residual": "0.25251321562789275220",
+            "dex_S_pred_over_S_emp": "-0.25251321562789275220",
+            "abs_dex_improved_vs_bare_WKB": true,
+            "worse_than_bare_WKB": false
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0100000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "0.000013164095672988500000",
+            "dex_half_life_residual": "1.6504532242999303618",
+            "dex_S_pred_over_S_emp": "-1.6504532242999303618",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.308641975308641975308641975309",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "4.2651669980482740000e-7",
+            "dex_half_life_residual": "0.16099823450654250138",
+            "dex_S_pred_over_S_emp": "-0.16099823450654250138",
+            "abs_dex_improved_vs_bare_WKB": true,
+            "worse_than_bare_WKB": false
+          },
+          "M6_alt_intruder_1i11_2": {
+            "S_pred": "0.277777777777777777777777777778",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "4.7390744422758600000e-7",
+            "dex_half_life_residual": "0.20675572506721762679",
+            "dex_S_pred_over_S_emp": "-0.20675572506721762679",
             "abs_dex_improved_vs_bare_WKB": true,
             "worse_than_bare_WKB": false
           }
@@ -326,7 +601,7 @@
         "N": 130,
         "A": 214,
         "proton_shell": "1h_9/2^2",
-        "neutron_shell": "2g_9/2^4 (open N=130)",
+        "neutron_shell": "2g_9/2^4 (open N=130; alt intruder 1i_11/2^4)",
         "Omega_p": 5,
         "k_p": 1,
         "Omega_n": 5,
@@ -334,53 +609,80 @@
         "W_p": "5.000000000",
         "W_n": "8.000000000",
         "W_joint": "40.00000000",
-        "T_half_WKB_s": "0.000118839007545328000",
-        "T_half_exp_s": "0.000163600000000000000",
-        "S_alpha_required_WKB": "0.72639980162180929095",
-        "dex_bare_WKB": "-0.138824283091824",
+        "T_half_WKB_s": "0.00011883900754532800000",
+        "T_half_exp_s": "0.00016360000000000000000",
+        "S_alpha_required_WKB": "0.7263998016218092909535452",
+        "dex_bare_WKB": "-0.13882428309182444149",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.01000000000000000000000000",
+            "S_pred": "0.0100000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.0118839007545328000",
-            "dex_half_life_residual": "1.86117571690818",
-            "dex_S_pred_over_S_emp": "-1.86117571690818",
+            "T_half_pred_s": "0.011883900754532800000",
+            "dex_half_life_residual": "1.8611757169081755585",
+            "dex_S_pred_over_S_emp": "-1.8611757169081755585",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.06400000000000000000000000",
+            "S_pred": "0.0640000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.00185685949289575000",
-            "dex_half_life_residual": "1.05499574292429",
-            "dex_S_pred_over_S_emp": "-1.05499574292429",
+            "T_half_pred_s": "0.0018568594928957500000",
+            "dex_half_life_residual": "1.0549957429242883872",
+            "dex_S_pred_over_S_emp": "-1.0549957429242883872",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.4938271604938271604938272",
+            "S_pred": "0.493827160493827160493827160494",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.000240648990279289200",
-            "dex_half_life_residual": "0.167600744458863",
-            "dex_S_pred_over_S_emp": "-0.167600744458863",
+            "T_half_pred_s": "0.00024064899027928920000",
+            "dex_half_life_residual": "0.16760074445886291726",
+            "dex_S_pred_over_S_emp": "-0.16760074445886291726",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.4938271604938271604938272",
+            "S_pred": "0.493827160493827160493827160494",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.000240648990279289200",
-            "dex_half_life_residual": "0.167600744458863",
-            "dex_S_pred_over_S_emp": "-0.167600744458863",
+            "T_half_pred_s": "0.00024064899027928920000",
+            "dex_half_life_residual": "0.16760074445886291726",
+            "dex_S_pred_over_S_emp": "-0.16760074445886291726",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.4000000000000000000000000",
+            "S_pred": "0.400000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "0.000297097518863320000",
-            "dex_half_life_residual": "0.259115725580213",
-            "dex_S_pred_over_S_emp": "-0.259115725580213",
+            "T_half_pred_s": "0.00029709751886332000000",
+            "dex_half_life_residual": "0.25911572558021316808",
+            "dex_S_pred_over_S_emp": "-0.25911572558021316808",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0160000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "0.0074274379715830000000",
+            "dex_half_life_residual": "1.6570557342522507777",
+            "dex_S_pred_over_S_emp": "-1.6570557342522507777",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.493827160493827160493827160494",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "0.00024064899027928920000",
+            "dex_half_life_residual": "0.16760074445886291726",
+            "dex_S_pred_over_S_emp": "-0.16760074445886291726",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_alt_intruder_1i11_2": {
+            "S_pred": "0.462962962962962962962962962963",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "0.00025669225629790848000",
+            "dex_half_life_residual": "0.19562946805910645603",
+            "dex_S_pred_over_S_emp": "-0.19562946805910645603",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           }
@@ -399,53 +701,71 @@
         "W_p": "8.000000000",
         "W_n": "5.000000000",
         "W_joint": "40.00000000",
-        "T_half_WKB_s": "459989.108458983000",
-        "T_half_exp_s": "330177.600000000000",
-        "S_alpha_required_WKB": "1.3931566177081152689",
-        "dex_bare_WKB": "0.143999942255248",
+        "T_half_WKB_s": "459989.10845898300000",
+        "T_half_exp_s": "330177.60000000000000",
+        "S_alpha_required_WKB": "1.393156617708115268873479",
+        "dex_bare_WKB": "0.14399994225524814861",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.01000000000000000000000000",
+            "S_pred": "0.0100000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "45998910.8458983000",
-            "dex_half_life_residual": "2.14399994225525",
-            "dex_S_pred_over_S_emp": "-2.14399994225525",
+            "T_half_pred_s": "45998910.845898300000",
+            "dex_half_life_residual": "2.1439999422552481486",
+            "dex_S_pred_over_S_emp": "-2.1439999422552481486",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.06400000000000000000000000",
+            "S_pred": "0.0640000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "7187329.81967160937",
-            "dex_half_life_residual": "1.33781996827136",
-            "dex_S_pred_over_S_emp": "-1.33781996827136",
+            "T_half_pred_s": "7187329.8196716093750",
+            "dex_half_life_residual": "1.3378199682713609773",
+            "dex_S_pred_over_S_emp": "-1.3378199682713609773",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.4938271604938271604938272",
+            "S_pred": "0.493827160493827160493827160494",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "931477.944629440575",
-            "dex_half_life_residual": "0.450424969805936",
-            "dex_S_pred_over_S_emp": "-0.450424969805936",
+            "T_half_pred_s": "931477.94462944057500",
+            "dex_half_life_residual": "0.45042496980593550736",
+            "dex_S_pred_over_S_emp": "-0.45042496980593550736",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.4938271604938271604938272",
+            "S_pred": "0.493827160493827160493827160494",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "931477.944629440575",
-            "dex_half_life_residual": "0.450424969805936",
-            "dex_S_pred_over_S_emp": "-0.450424969805936",
+            "T_half_pred_s": "931477.94462944057500",
+            "dex_half_life_residual": "0.45042496980593550736",
+            "dex_S_pred_over_S_emp": "-0.45042496980593550736",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.4000000000000000000000000",
+            "S_pred": "0.400000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "1149972.77114745750",
-            "dex_half_life_residual": "0.541939950927286",
-            "dex_S_pred_over_S_emp": "-0.541939950927286",
+            "T_half_pred_s": "1149972.7711474575000",
+            "dex_half_life_residual": "0.54193995092728575818",
+            "dex_S_pred_over_S_emp": "-0.54193995092728575818",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0160000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "28749319.278686437500",
+            "dex_half_life_residual": "1.9398799595993233678",
+            "dex_S_pred_over_S_emp": "-1.9398799595993233678",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.493827160493827160493827160494",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "931477.94462944057500",
+            "dex_half_life_residual": "0.45042496980593550736",
+            "dex_S_pred_over_S_emp": "-0.45042496980593550736",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           }
@@ -464,53 +784,71 @@
         "W_p": "9.000000000",
         "W_n": "6.000000000",
         "W_joint": "54.00000000",
-        "T_half_WKB_s": "78091356912.7081000",
-        "T_half_exp_s": "50492160000.0000000",
-        "S_alpha_required_WKB": "1.5466036096041068554",
-        "dex_bare_WKB": "0.189379019439157",
+        "T_half_WKB_s": "78091356912.708100000",
+        "T_half_exp_s": "50492160000.000000000",
+        "S_alpha_required_WKB": "1.546603609604106855400918",
+        "dex_bare_WKB": "0.18937901943915687293",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.008333333333333333333333333",
+            "S_pred": "0.00833333333333333333333333333333",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "9370962829524.97200",
-            "dex_half_life_residual": "2.26856026548678",
-            "dex_S_pred_over_S_emp": "-2.26856026548678",
+            "T_half_pred_s": "9370962829524.9720000",
+            "dex_half_life_residual": "2.2685602654867817007",
+            "dex_S_pred_over_S_emp": "-2.2685602654867817007",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.06000000000000000000000000",
+            "S_pred": "0.0600000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "1301522615211.80167",
-            "dex_half_life_residual": "1.41122776905551",
-            "dex_S_pred_over_S_emp": "-1.41122776905551",
+            "T_half_pred_s": "1301522615211.8016667",
+            "dex_half_life_residual": "1.4112277690555132404",
+            "dex_S_pred_over_S_emp": "-1.4112277690555132404",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.4897959183673469387755102",
+            "S_pred": "0.489795918367346938775510204082",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "159436520363.445704",
-            "dex_half_life_residual": "0.499363857756065",
-            "dex_S_pred_over_S_emp": "-0.499363857756065",
+            "T_half_pred_s": "159436520363.44570417",
+            "dex_half_life_residual": "0.49936385775606451142",
+            "dex_S_pred_over_S_emp": "-0.49936385775606451142",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.6666666666666666666666667",
+            "S_pred": "0.666666666666666666666666666667",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "117137035369.062150",
-            "dex_half_life_residual": "0.365470278494838",
-            "dex_S_pred_over_S_emp": "-0.365470278494838",
+            "T_half_pred_s": "117137035369.06215000",
+            "dex_half_life_residual": "0.36547027849483811501",
+            "dex_S_pred_over_S_emp": "-0.36547027849483811501",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.4500000000000000000000000",
+            "S_pred": "0.450000000000000000000000000000",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "173536348694.906889",
-            "dex_half_life_residual": "0.536166505663813",
-            "dex_S_pred_over_S_emp": "-0.536166505663813",
+            "T_half_pred_s": "173536348694.90688889",
+            "dex_half_life_residual": "0.53616650566381319355",
+            "dex_S_pred_over_S_emp": "-0.53616650566381319355",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0150000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "5206090460847.2066667",
+            "dex_half_life_residual": "2.0132877603834756308",
+            "dex_S_pred_over_S_emp": "-2.0132877603834756308",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.500000000000000000000000000000",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "156182713825.41620000",
+            "dex_half_life_residual": "0.49040901510313806814",
+            "dex_S_pred_over_S_emp": "-0.49040901510313806814",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           }
@@ -529,53 +867,71 @@
         "W_p": "5.000000000",
         "W_n": "10.00000000",
         "W_joint": "50.00000000",
-        "T_half_WKB_s": "358259050815747000.",
-        "T_half_exp_s": "140999356800000000.",
-        "S_alpha_required_WKB": "2.5408559226544429173",
-        "dex_bare_WKB": "0.404980039402924",
+        "T_half_WKB_s": "358259050815747000.00",
+        "T_half_exp_s": "140999356800000000.00",
+        "S_alpha_required_WKB": "2.540855922654442917288542",
+        "dex_bare_WKB": "0.40498003940292407900",
         "models": {
           "M0_literal_uncorrelated_MJ": {
-            "S_pred": "0.008333333333333333333333333",
+            "S_pred": "0.00833333333333333333333333333333",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "4.29910860978896400e+19",
-            "dex_half_life_residual": "2.48416128545055",
-            "dex_S_pred_over_S_emp": "-2.48416128545055",
+            "T_half_pred_s": "42991086097889640000.",
+            "dex_half_life_residual": "2.4841612854505489067",
+            "dex_S_pred_over_S_emp": "-2.4841612854505489067",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M1_single_orbital_seniority": {
-            "S_pred": "0.05555555555555555555555556",
+            "S_pred": "0.0555555555555555555555555555556",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "6.44866291468344600e+18",
-            "dex_half_life_residual": "1.66025254450623",
-            "dex_S_pred_over_S_emp": "-1.66025254450623",
+            "T_half_pred_s": "6448662914683446000.0",
+            "dex_half_life_residual": "1.6602525445062301488",
+            "dex_S_pred_over_S_emp": "-1.6602525445062301488",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M2_per_subshell_opnorm_coherent": {
-            "S_pred": "0.4535147392290249433106576",
+            "S_pred": "0.453514739229024943310657596372",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "789961207048722135.",
-            "dex_half_life_residual": "0.748388633206781",
-            "dex_S_pred_over_S_emp": "-0.748388633206781",
+            "T_half_pred_s": "789961207048722135.00",
+            "dex_half_life_residual": "0.74838863320678141980",
+            "dex_S_pred_over_S_emp": "-0.74838863320678141980",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M3_valence_shell_opnorm_coherent": {
-            "S_pred": "0.6172839506172839506172840",
+            "S_pred": "0.617283950617283950617283950617",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "580379662321510140.",
-            "dex_half_life_residual": "0.614495053945555",
-            "dex_S_pred_over_S_emp": "-0.614495053945555",
+            "T_half_pred_s": "580379662321510140.00",
+            "dex_half_life_residual": "0.61449505394555502339",
+            "dex_S_pred_over_S_emp": "-0.61449505394555502339",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           },
           "M4_single_state_times_racah": {
-            "S_pred": "0.4166666666666666666666667",
+            "S_pred": "0.416666666666666666666666666667",
             "admissible_0_lt_S_le_1": true,
-            "T_half_pred_s": "859821721957792800.",
-            "dex_half_life_residual": "0.785191281114530",
-            "dex_S_pred_over_S_emp": "-0.785191281114530",
+            "T_half_pred_s": "859821721957792800.00",
+            "dex_half_life_residual": "0.78519128111453010194",
+            "dex_S_pred_over_S_emp": "-0.78519128111453010194",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M5_mayer_jensen_deg_sq": {
+            "S_pred": "0.0138888888888888888888888888889",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "25794651658733784000.",
+            "dex_half_life_residual": "2.2623125358341925392",
+            "dex_S_pred_over_S_emp": "-2.2623125358341925392",
+            "abs_dex_improved_vs_bare_WKB": false,
+            "worse_than_bare_WKB": true
+          },
+          "M6_discrete_midshell_racah": {
+            "S_pred": "0.462962962962962962962962962963",
+            "admissible_0_lt_S_le_1": true,
+            "T_half_pred_s": "773839549762013520.00",
+            "dex_half_life_residual": "0.73943379055385497653",
+            "dex_S_pred_over_S_emp": "-0.73943379055385497653",
             "abs_dex_improved_vs_bare_WKB": false,
             "worse_than_bare_WKB": true
           }
@@ -583,13 +939,13 @@
       }
     },
     "honest_summary": {
-      "what_racah_coherence_resolves": "Replaces the inverted 0.20x open-vs-closed ratio and flat 1.00x 214Po/212Po ratio of literal uncorrelated counting with W(214Po)/W(212Po) = 8/5 = 1.6000 (within -0.0066 dex of empirical 1.6245) and W(212Po)/W(210Po) = 5.0000 (77% of the log10 jump across N=126), reducing 212Po/214Po half-life errors from +1.65/+1.86 dex (M0) to +0.161/+0.168 dex (M2, S = 25/81 and 40/81).",
-      "what_still_misses": "1. Per-subshell normalization M2 fails on closed 210Po (S = 5/9, -1.002 dex) because a 2-state 3p_1/2 subshell has W_cap(1) = 1; normalizing against the Z>82, N>126 valence shell capacity W_cap(5)^2 = 81 (M3) gives S(210Po) = 5/81 = 0.0617 (-0.048 dex), leaving a -0.209 dex radial/shell-gap residual on the 212Po/210Po jump. 2. On 214Po, M2/M3 give +0.168 dex vs -0.139 dex bare WKB (slightly worse in |dex| by 0.029 dex because S = 40/81 = 0.494 < S_req = 0.726). 3. Deformed/heavy emitters 222Rn, 226Ra, 238U have S_req > 1 and worsen under every admissible 0 < S <= 1 preformation factor."
+      "what_racah_coherence_resolves": "Unifies 210Po's Mayer-Jensen 1/20 factor (S_MJ(9,1)*S_MJ(1,1) = (1/10)*(1/2) = 1/20, +0.044 dex) with Racah seniority-0 coherent pairing (2v)(2j+3-2v) = 4v(Omega+1-v): replaces the inverted 0.20x open-vs-closed ratio and flat 1.00x 214Po/212Po ratio of literal uncorrelated counting with W(214Po)/W(212Po) = 8/5 = 1.6000 (-0.0066 dex vs empirical 1.6245; 5/3 = 1.6667 or +0.0111 dex in 1i_11/2) and W(212Po)/W(210Po) = 5.0000, improving 212Po from -0.350 dex (bare WKB) / +1.650 dex (literal MJ) to +0.161 dex (S = 25/81 in 2g_9/2) or +0.206 dex (S = 5/18 in 1i_11/2).",
+      "what_still_misses": "Across the full 6-emitter open-shell Gamow cohort (bare WKB mean |dex| = 0.352 dex, median |dex| = 0.270 dex), derived seniority S_alpha improves 212Po (-0.350 -> +0.161 dex) and leaves 8Be tied (S_M6 = 1), but raises the 6-emitter open-shell mean |dex| to 0.482 dex and median |dex| to 0.470 dex (M6 discrete Racah; 1.977 dex median under M5 degeneracy-squared MJ): 214Po slightly overshoots bare WKB (+0.168 vs -0.139 dex), and deformed/heavy emitters 222Rn, 226Ra, 238U have T_WKB > T_exp (S_req > 1) so every admissible 0 < S_alpha <= 1 increases |dex| (SeniorityAlphaPreformation.seniority_cannot_close_barrier_excess)."
     }
   },
   "caveats": [
-    "Diagnostic zero-fit evaluation (pre-registered in PREREGISTRATION.md). T_exp is used solely at the comparison boundary; no normalization or shell occupancy was adjusted against half-life data."
+    "Diagnostic zero-fit 85-dps evaluation (pre-registered in PREREGISTRATION.md). T_exp enters strictly at the comparison boundary; no normalization or shell occupancy was adjusted against half-life data."
   ],
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
 }

@@ -17,5 +17,10 @@
       ]
     ]
   },
-  "note": "Cited from mass-theory/term6-binding-density.ts beside [bethe1936]; that block's authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. This is the liquid-drop mass-formula paper the framework's Term-6 binding density is compared against. Year 1935 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5."
+  "note": "Cited from mass-theory/term6-binding-density.ts beside [bethe1936]; that block's authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. This is the liquid-drop mass-formula paper the framework's Term-6 binding density is compared against. Year 1935 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed. Registered by the dangling-citation drain, bean qou-ghy5. VERIFIED 2026-12-04: Z. Phys. 96(7), 431-458, July 1935, DOI 10.1007/BF01337700 (Springer article page). ACCESS: Springer subscription; no open copy. Bean qou-zghj.",
+  "volume": "96",
+  "issue": "7",
+  "page": "431-458",
+  "DOI": "10.1007/BF01337700",
+  "URL": "https://doi.org/10.1007/BF01337700"
 }

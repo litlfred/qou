@@ -1,0 +1,491 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-solv-int-9801015v1",
+ "source": {
+  "file": "arxiv-solv-int-9801015v1.pdf",
+  "sha256": "ed1394c48ff1e0d01183087767a13b774feba6e732c5fb963059edbfae662e03",
+  "bytes": 154393,
+  "pages": 16,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "solv-int/9801015",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "13 Jan 1998"
+  },
+  "doi": null,
+  "title": "arXiv:solv-int/9801015v1 13 Jan 1998",
+  "authors_raw": "R.M. Kashaev",
+  "title_lines": [
+   "Functional Tetrahedron Equation"
+  ],
+  "abstract": "We describe a scheme of constructing classical integrable m odels in 2 + 1-dimen- sional discrete space-time, based on the functional tetrah edron equation\u2014equation that makes manifest the symmetries of a model in local form. W e construct a very general \u201cblock-matrix model\u201d together with its algebr o-geometric solutions, study its various particular cases, and also present a remar kably simple scheme of quantization for one of those cases.",
+  "docinfo": {
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181026171001-04'00'",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "Title": "arXiv:solv-int/9801015v1  13 Jan 1998"
+  },
+  "title_raw": "Functional Tetrahedron Equation",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:solv-int/9801015v1 13 Jan 1998",
+   "text": "Functional Tetrahedron Equation",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "1"
+  },
+  {
+   "level": 1,
+   "title": "Classical straight-string model and functional tetrahedron equation",
+   "page": 3,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "3"
+  },
+  {
+   "level": 1,
+   "title": "The block-matrix model and its algebro-geometric solutions",
+   "page": 6,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Formulation of the model",
+   "page": 6,
+   "source": "inferred",
+   "number": "2.1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Algebro-geometric solutions",
+   "page": 7,
+   "source": "inferred",
+   "number": "2.2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "One-parametric solutions to the FTE",
+   "page": 10,
+   "source": "inferred",
+   "number": "3",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "Electric network transformation and Miwa model",
+   "page": 13,
+   "source": "inferred",
+   "number": "4",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "Quantization of the (\u03b2) model",
+   "page": 14,
+   "source": "inferred",
+   "number": "5",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "14"
+  },
+  {
+   "level": 1,
+   "title": "Discussion",
+   "page": 15,
+   "source": "inferred",
+   "number": "6",
+   "confidence": 0.85,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "15"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 16,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.65,
+   "evidence": [
+    "style",
+    "numbered-style",
+    "stock-name"
+   ],
+   "page_label": "16"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 899,
+   "n_words": 123,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 3050,
+   "n_words": 577,
+   "label_start": "1",
+   "label_end": "3"
+  },
+  {
+   "id": "sec-001-1-classical-straight-string-model-and-functional",
+   "number": "1",
+   "title": "Classical straight-string model and functional tetrahedron equation",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 6,
+   "n_chars": 4655,
+   "n_words": 988,
+   "label_start": "3",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-2-the-block-matrix-model-and-its-algebro-geometr",
+   "number": "2",
+   "title": "The block-matrix model and its algebro-geometric solutions",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 9,
+   "n_words": 1,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-003-21-formulation-of-the-model",
+   "number": "2.1",
+   "title": "Formulation of the model",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 2462,
+   "n_words": 579,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-004-22-algebro-geometric-solutions",
+   "number": "2.2",
+   "title": "Algebro-geometric solutions",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 10,
+   "n_chars": 6312,
+   "n_words": 1195,
+   "label_start": "7",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-3-one-parametric-solutions-to-the-fte",
+   "number": "3",
+   "title": "One-parametric solutions to the FTE",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 13,
+   "n_chars": 3266,
+   "n_words": 779,
+   "label_start": "10",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-006-4-electric-network-transformation-and-miwa-model",
+   "number": "4",
+   "title": "Electric network transformation and Miwa model",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 14,
+   "n_chars": 2744,
+   "n_words": 530,
+   "label_start": "13",
+   "label_end": "14"
+  },
+  {
+   "id": "sec-007-5-quantization-of-the-\u03b2-model",
+   "number": "5",
+   "title": "Quantization of the (\u03b2) model",
+   "level": 1,
+   "page_start": 14,
+   "page_end": 15,
+   "n_chars": 2109,
+   "n_words": 471,
+   "label_start": "14",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-008-6-discussion",
+   "number": "6",
+   "title": "Discussion",
+   "level": 1,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 1452,
+   "n_words": 242,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-009-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 16,
+   "page_end": 16,
+   "n_chars": 1349,
+   "n_words": 186,
+   "label_start": "16",
+   "label_end": "16"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 10,
+  "toc_inferred_entries": 10,
+  "toc_inferred_mean_confidence": 0.74,
+  "toc_inferred_empty_share": 0.1,
+  "toc_inferred_method": "font",
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 11,
+  "chars_total": 28307,
+  "furniture_lines_stripped": 16
+ }
+}

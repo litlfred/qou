@@ -7,6 +7,8 @@ description: >
   tools are operational. Handles sandboxed/cloud environments where downloads
   may be restricted.
 allowed-tools: Read Edit Bash Grep Glob
+input: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
+output: https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json
 ---
 
 # Lean Environment Setup
@@ -305,8 +307,8 @@ elan / cache hosts are network-restricted.
 > does **not** carry `Mathlib.RepresentationTheory.*` or
 > `RingTheory.SimpleModule.{WedderburnArtin,Isotypic,IsAlgClosed}` (they are
 > outside the QOU dependency closure). The 11 oleans those modules need — for
-> [`QOU/BraidKnot/MaschkeSnSemisimple.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidKnot/MaschkeSnSemisimple.lean)
-> + [`WedderburnSn.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidKnot/WedderburnSn.lean)
+> [`QOU/BraidKnot/MaschkeSnSemisimple.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/MaschkeSnSemisimple.lean)
+> + [`WedderburnSn.lean`](../../folio/quantum-observable-universe/lean/HeckeTemperleyLieb/WedderburnSn.lean)
 > (and any rep-theory / OV-tower follow-up) — are preserved on the **addon**
 > orphan branch `lake-cache/qou-v4-24-0-repthy-wedderburn` (2.9 MB). Restore it
 > **after** the base restore above:

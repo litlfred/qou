@@ -104,7 +104,8 @@ from witness_base import WitnessBuilder                # noqa: E402
 DPS = 50
 mp.dps = DPS
 P3 = [(3,), (2, 1), (1, 1, 1)]
-WORD = [(1, 1)] * 7 + [(1, 2)] * 4          # sigma_1^7 sigma_2^4, the proton word
+import named_braid_words as NBW  # noqa: E402
+WORD = NBW.legacy_proton_word("sign_gen")          # legacy all-positive sigma_1^7 sigma_2^4, censused only; canonical is canonical_word_for(1,0)
 
 # witness-copy-intentional: a census of five recorded values, by design.
 CLAIMS = {

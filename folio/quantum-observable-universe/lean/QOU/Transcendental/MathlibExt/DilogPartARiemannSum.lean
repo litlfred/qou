@@ -23,9 +23,11 @@ genuine analytic core of Part A — scoped here, not yet discharged.  Part B
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [faddeev1994] https://doi.org/10.1142/S0217732394002793
+
+Archimedean step: T2 `riemann_sum_form` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-namespace QOU.QPochhammer
+namespace QPochhammer
 
 open scoped BigOperators
 open Filter Topology
@@ -115,4 +117,4 @@ theorem tendsto_pow_mul_nhds_zero {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (m : ℕ
   have h := tendsto_pow_atTop_nhds_zero_of_lt_one hbase0 hbase1
   simpa [pow_mul] using h
 
-end QOU.QPochhammer
+end QPochhammer

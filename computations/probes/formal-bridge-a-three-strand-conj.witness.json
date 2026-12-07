@@ -11,6 +11,8 @@
     "braid_relation_without_Phi_mod_c3": false,
     "conjugator_without_Phi_any_F": 0
   },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy algebra mod c^3; no q0 is read",
   "X1": [
     [
       "(0, 0, 1)",

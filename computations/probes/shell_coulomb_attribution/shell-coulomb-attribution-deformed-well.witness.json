@@ -1,0 +1,161 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T12:38:02.007069+00:00",
+  "commitSha": "a94bedbb9c39e21d741237c0081a685433e372dd",
+  "assertions": [
+    {
+      "name": "prediction_P29",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D18"
+    },
+    {
+      "name": "prediction_P30",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D18"
+    },
+    {
+      "name": "prediction_P31",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D18"
+    },
+    {
+      "name": "prediction_P32",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D18"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 21,
+  "computation": "shell-coulomb-attribution-deformed-well",
+  "scriptFile": "deformed_well_probe.py",
+  "scriptHash": "bbfce803334d",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/deformed_well_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/deformed_well_probe.py"
+  },
+  "description": "D18: Kruppa-Strutinsky shell energy of the quadrupole-deformed D12a folded-Yukawa well; beta* by shell energy alone (zero stiffness); half gap, magic and rare-earth beta*, and the D15a refit; nothing wired.",
+  "data": {
+    "betas": [
+      "-0.300000000000000000000000000000009860761315262647567646607066",
+      "-0.199999999999999999999999999999990139238684737352432353392934",
+      "-0.0999999999999999999999999999999950696193423686762161766964670",
+      "0.0",
+      "0.0499999999999999999999999999999975348096711843381080883482335",
+      "0.0999999999999999999999999999999950696193423686762161766964670",
+      "0.150000000000000000000000000000004930380657631323783823303533",
+      "0.199999999999999999999999999999990139238684737352432353392934",
+      "0.250000000000000000000000000000000000000000000000000000000000",
+      "0.300000000000000000000000000000009860761315262647567646607066",
+      "0.350000000000000000000000000000019721522630525295135293214132",
+      "0.399999999999999999999999999999980278477369474704864706785868",
+      "0.449999999999999999999999999999990139238684737352432353392934"
+    ],
+    "monopole_kernel_check_max_abs": "0.00000000000446950809696033960000000000000008330736042319568545087352678",
+    "selfcheck_beta0_vs_D12a_MeV": {
+      "Z8N8": "4.26325641456e-12",
+      "Z20N20": "3.41060513165e-12",
+      "Z82N126": "1.13686837722e-12"
+    },
+    "M1_half_gap": {
+      "A17-56": {
+        "model_half_gap_mean_MeV": "0.922589644536",
+        "model_n": 333,
+        "model_frac_zero_gap": "0.0",
+        "frac_beta_star_at_grid_edge": "0.516819571865"
+      },
+      "A57-150": {
+        "model_half_gap_mean_MeV": "0.423047854465",
+        "model_n": 1092,
+        "model_frac_zero_gap": "0.00274725274725",
+        "frac_beta_star_at_grid_edge": "0.29270544783"
+      },
+      "A151-300": {
+        "model_half_gap_mean_MeV": "0.244978522824",
+        "model_n": 1105,
+        "model_frac_zero_gap": "0.00633484162896",
+        "frac_beta_star_at_grid_edge": "0.158388003749"
+      }
+    },
+    "M1_D17_ame_diff_mean": {
+      "A17-56": "1.23672737472",
+      "A57-150": "0.541925397817",
+      "A151-300": "0.343193129329"
+    },
+    "M2_beta_star": {
+      "Z8N8": {
+        "beta_star": "0.0",
+        "gain_MeV": "0.0"
+      },
+      "Z20N20": {
+        "beta_star": "0.0",
+        "gain_MeV": "0.0"
+      },
+      "Z20N28": {
+        "beta_star": "0.0",
+        "gain_MeV": "0.0"
+      },
+      "Z50N82": {
+        "beta_star": "0.0",
+        "gain_MeV": "0.0"
+      },
+      "Z82N126": {
+        "beta_star": "0.0",
+        "gain_MeV": "0.0"
+      },
+      "rare_earth_even_even_n": 101,
+      "rare_earth_median_beta_star": "0.35"
+    },
+    "M3_D15a_refit": {
+      "spherical_beta0": {
+        "rms_heavy_D1": "10.308488765",
+        "rms_heavy_D15a": "9.73059156659",
+        "rms_light_D1": "9.57493288016",
+        "rms_light_D15a": "9.31264494354",
+        "Pb208_D1": "-20.6095660668",
+        "Pb208_D15a": "-6.57709690648",
+        "s_star_joint_DIAGNOSTIC": "0.987221502286"
+      },
+      "deformed_beta_star": {
+        "rms_heavy_D1": "10.308488765",
+        "rms_heavy_D15a": "10.0823739978",
+        "rms_light_D1": "9.57493288016",
+        "rms_light_D15a": "9.30092071939",
+        "Pb208_D1": "-20.6095660668",
+        "Pb208_D15a": "-11.6883488781",
+        "s_star_joint_DIAGNOSTIC": "1.57199098896"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

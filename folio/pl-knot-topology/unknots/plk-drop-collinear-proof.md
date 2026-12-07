@@ -1,1 +1,0 @@
-Since $c \in [a, b]$, the triangle $\operatorname{conv}\{a, b, c\}$ is the segment $[a, b] = [a, c] \cup [c, b]$. So it meets the carrier of $P'$ only in the two edges of $P'$ through $c$, and removing $c$ is the inverse of a :refterm[Δ-move]{#delta-move}. The same argument shows $P$ is simple.

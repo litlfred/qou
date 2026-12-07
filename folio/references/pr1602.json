@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "pr1602",
   "type": "webpage",
-  "title": "c_k precision-ladder recursion from the Habiro q-difference equation; proved seed c_2 = −1",
+  "title": "$c_k$ precision-ladder recursion from the Habiro $q$-difference equation; proved seed $c_2 = -1$",
   "author": [
     {
       "literal": "QOU project (litlfred/qou)"

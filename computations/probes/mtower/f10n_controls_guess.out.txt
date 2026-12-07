@@ -1,0 +1,3 @@
+hopf: order 2, z-degree 8, nullity 1, held-out rows 141; slopes at inf [('4', 1), ('0', 1)]; slopes at 0 [('0', 1), ('4', 1)]
+tref: order 2, z-degree 10, nullity 1, held-out rows 135; slopes at inf [('6', 1), ('0', 1)]; slopes at 0 [('0', 1), ('6', 1)]
+tt: order 3, z-degree 34, nullity 1, held-out rows 27; slopes at inf [('12', 1), ('6', 1), ('0', 1)]; slopes at 0 [('0', 1), ('6', 1), ('12', 1)]

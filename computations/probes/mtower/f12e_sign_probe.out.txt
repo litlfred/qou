@@ -1,0 +1,27 @@
+== orientation acts on the vacuum-subtracted g as  g(1/x) = -g(x) + [Theta(x) - Theta(1)] ==
+  PASS Theta(1) = 2 f(1)  (E(1)^2 = theta(1)/(p;p))
+  PASS g(1/x) + g(x) = Theta(x) - Theta(1) at x = 0.05, 0.3, 0.7, 0.99
+  PASS Theta(x) - Theta(1) >= 0 (theta symmetric, x^n + x^-n >= 2)
+  => S evaluated in the other orientation = D + DeltaTheta, DeltaTheta = Sum w_k [Theta(x_k) - Theta(1)] >= 0
+
+== S2 does not flip the sign: bosonic g_B(x) = -f(-x) + f(-1) on x in (0,1] ==
+  x =  0.05:  exclusion g =  -0.7736596069   bosonic g_B =   -1.525738843
+  x =   0.3:  exclusion g =  -0.5428877793   bosonic g_B =   -1.250429398
+  x =   0.7:  exclusion g =  -0.2175426595   bosonic g_B =  -0.6895309874
+  x =  0.99:  exclusion g = -0.006949183285   bosonic g_B = -0.03443827953
+  PASS exclusion and bosonic both <= 0 on (0,1]: S2 preserves the S sign
+
+== Illustration on the F11 link chart (x_k = 1/r~_k, w_k = tau(P_k)); not production ==
+       p:  S =  -0.4850759483  D =   0.4850759483  DeltaTheta =   0.3477043825   S_r = D + DeltaTheta = 0.8327803308
+       n:  S =  -0.9628948774  D =   0.9628948774  DeltaTheta =    1.729971146   S_r = D + DeltaTheta = 2.692866023
+  bond.p:  S =   -1.087521903  D =    1.087521903  DeltaTheta =    1.199513772   S_r = D + DeltaTheta = 2.287035675
+  bond.n:  S =   -1.404443738  D =    1.404443738  DeltaTheta =    3.029443036   S_r = D + DeltaTheta = 4.433886774
+  bond p: b_S = 0.6024459546   b_D = -0.6024459546   b_DeltaTheta = -0.8518093897   b(S_r) = b_D + b_DeltaTheta = -1.454255344
+  bond n: b_S = 0.4415488607   b_D = -0.4415488607   b_DeltaTheta = -1.29947189   b(S_r) = b_D + b_DeltaTheta = -1.741020751
+
+== R vs R^-1 is the sign of the Hecke parameter: Rhat^-1 satisfies X^2 = -h X + 1 ==
+  PASS Rhat^-1 ^2 = -h Rhat^-1 + 1
+  f = h ln E carries h as its prefactor, so h -> -h flips S <-> D AT THE PREFACTOR ONLY;
+  E and R^_k also depend on q, so the mirror (q -> 1/q) is not just this sign: OPEN-with-route.
+
+  PASS 5  FAIL 0

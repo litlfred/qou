@@ -1,0 +1,5 @@
+g_to = sqrt(6)*a/4 ; equals tet circumradius: True
+g_tt = sqrt(6)*a/6
+A/g_to = sqrt(2)*a/2   expected a/sqrt2: True
+A/g_tt = 3*sqrt(2)*a/4   expected 3a/(2 sqrt2): True
+ratio = 2/3

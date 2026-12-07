@@ -18,6 +18,7 @@ export default definition({
     "def:snake-identity",
     "unital-groebner-bases:def:admissible-system",
   ],
+  cites: ["reshetikhin-turaev1990"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-observable-universe-0.svg", blockIndex: 0, hash: "6d717475f32e" },

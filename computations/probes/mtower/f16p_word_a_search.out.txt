@@ -1,0 +1,3 @@
+S1-adequate diagram found: [(0, 1), (1, -1), (0, 1), (1, -1), (0, 1), (0, 1), (1, 1), (1, 1), (0, 1)] min = (-7, -11)
+searched 4 diagrams; best min-degree bound (k^2, k) = (-7, -11), adequate = True
+best word: [(0, 1), (1, -1), (0, 1), (1, -1), (0, 1), (0, 1), (1, 1), (1, 1), (0, 1)]

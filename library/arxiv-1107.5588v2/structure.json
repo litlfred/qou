@@ -1,0 +1,3232 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1107.5588v2",
+ "source": {
+  "file": "arxiv-1107.5588v2.pdf",
+  "sha256": "7117944a18d0e833e2f355d98696a129996aee301d21c0717bf6edae81227ef0",
+  "bytes": 791735,
+  "pages": 77,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1107.5588",
+   "version": "2",
+   "primary_class": "math.AG",
+   "stamp_date": "12 Nov 2012"
+  },
+  "doi": null,
+  "title": "Dimers and cluster integrable systems",
+  "authors_raw": "A.B. Goncharov, R. Kenyon",
+  "title_lines": [
+   "Dimers and cluster integrable systems"
+  ],
+  "abstract": "We show that the dimer model on a bipartite graph \u0393 on a torus gi ves rise to a quantum integrable system of special type, which we call a cluster integrable system. The phase space of the classical system contains, as an open dense subset, the moduli space L\u0393 of line bundles with connections on the graph \u0393. The sum of Hamiltonians is essentially the partition function of the d imer model. We say that two such graphs \u0393 1 and \u0393 2 are equivalent if the Newton polygons of the corresponding partition functions coincide up to tra nslation. We de\ufb01ne ele- mentary transformations of bipartite surface graphs, and s how that two equivalent minimal bipartite graphs are related by a sequence of elemen tary transformations. For each elementary transformation we de\ufb01ne a birational Po isson isomorphism L\u0393 1\u2192L \u0393 2 providing an equivalence of the integrable systems. We show that it is a cluster Poisson transformation, as de\ufb01ned in [FG03b]. We show that for any convex integral polygon N there is a non-empty \ufb01nite set of minimal graphs \u0393 for which N is the Newton polygon of the partition function related to \u0393. Gluing the varieties L\u0393 for graphs \u0393 related by elementary transfor- mations via the corresponding cluster Poisson transformat ions, we get a Poisson spaceXN . It is a natural phase space for the integrable system. The Ha miltonians are functions onXN , parametrized by the interior points of the Newton polygon N . We construct Casimir functions whose level sets are the symp lectic leaves of XN . The spaceXN has a structure of a cluster Poisson variety. Therefore the a lgebra of regular functions on XN has a non-commutative q-deformation to a \u2217-algebra Oq(XN ). We show that the Hamiltonians give rise to a commuting fami ly of quan- tum Hamiltonians. Together with the quantum Casimirs, they provide a quantum integrable system. Applying the general quantization sche me [FG07], we get a \u2217-representation of the \u2217-algebraOq(XN ) in a Hilbert space. The quantum Hamil- tonians act by co",
+  "docinfo": {
+   "Producer": "GPL Ghostscript 10.01.2",
+   "CreationDate": "D:20241126190952-05'00'",
+   "Title": "",
+   "Creator": "LaTeX with hyperref package",
+   "Author": ""
+  },
+  "title_raw": "Dimers and cluster integrable systems",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Dimers and cluster integrable systems",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 4,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Dimer models and Poisson geometry.",
+   "page": 5,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 3,
+   "title": "Conjugate surface graph and Poisson structure",
+   "page": 5,
+   "source": "outline",
+   "number": "1.1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 3,
+   "title": "Natural coordinates on L.",
+   "page": 6,
+   "source": "outline",
+   "number": "1.1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Zig-zag loops and the center of the Poisson algebra of functions on L.",
+   "page": 6,
+   "source": "outline",
+   "number": "1.1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 3,
+   "title": "Gluing the Poisson phase space",
+   "page": 7,
+   "source": "outline",
+   "number": "1.1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Cluster integrable systems for dimer models on a torus.",
+   "page": 7,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 3,
+   "title": "Classical integrable system",
+   "page": 7,
+   "source": "outline",
+   "number": "1.2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 3,
+   "title": "Quantum integrable system",
+   "page": 8,
+   "source": "outline",
+   "number": "1.2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 3,
+   "title": "Discrete cluster integrable systems.",
+   "page": 9,
+   "source": "outline",
+   "number": "1.2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 2,
+   "title": "Cluster nature of a resistor network model on a torus",
+   "page": 9,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 3,
+   "title": "Dimer model arising from a graph on a torus",
+   "page": 9,
+   "source": "outline",
+   "number": "1.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "9"
+  },
+  {
+   "level": 3,
+   "title": "Resistor network Lagrangian subvariety",
+   "page": 10,
+   "source": "outline",
+   "number": "1.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Toric surfaces, spectral data and the Beauville integrable system",
+   "page": 11,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 3,
+   "title": "The Kasteleyn operator",
+   "page": 11,
+   "source": "outline",
+   "number": "1.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 3,
+   "title": "The spectral data.",
+   "page": 11,
+   "source": "outline",
+   "number": "1.4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 3,
+   "title": "A cover of the Beauville integrable system.",
+   "page": 12,
+   "source": "outline",
+   "number": "1.4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 3,
+   "title": "Connection with the dimer integrable system.",
+   "page": 13,
+   "source": "outline",
+   "number": "1.4.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Analogies between dimers, Teichm\u00fcller theory and cluster varieties.",
+   "page": 13,
+   "source": "outline",
+   "number": "1.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 2,
+   "title": "Further perspectives.",
+   "page": 15,
+   "source": "outline",
+   "number": "1.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Historical remarks",
+   "page": 15,
+   "source": "outline",
+   "number": "1.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "The structure of the paper.",
+   "page": 16,
+   "source": "outline",
+   "number": "1.8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 1,
+   "title": "Newton polygons and minimal bipartite graphs on surfaces",
+   "page": 17,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "Zig-zag paths and minimal bipartite surface graphs.",
+   "page": 17,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 2,
+   "title": "From Newton polygons to collections of admissible graphs.",
+   "page": 18,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 3,
+   "title": "From admissible surface graphs to bipartite surface graphs.",
+   "page": 18,
+   "source": "outline",
+   "number": "2.2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 3,
+   "title": "Minimal triple point diagrams Thurston.",
+   "page": 19,
+   "source": "outline",
+   "number": "2.2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "19"
+  },
+  {
+   "level": 2,
+   "title": "From minimal triple point diagrams to minimal bipartite surface graphs.",
+   "page": 20,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "20"
+  },
+  {
+   "level": 2,
+   "title": "Boundary intervals of the Newton polygon and zig-zag paths.",
+   "page": 21,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Elementary transformations of bipartite surface graphs.",
+   "page": 21,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "From minimal bipartite surface graphs to minimal triple point diagrams.",
+   "page": 21,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Graphs from polygons",
+   "page": 22,
+   "source": "outline",
+   "number": "2.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 1,
+   "title": "Integrability of the dimer model",
+   "page": 25,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "Edge weights and line bundles with connections on a graph",
+   "page": 25,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "25"
+  },
+  {
+   "level": 2,
+   "title": "The partition function and the Hamiltonians",
+   "page": 26,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 3,
+   "title": "The weight of a dimer cover",
+   "page": 26,
+   "source": "outline",
+   "number": "3.2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 3,
+   "title": "The homology class of a dimer cover",
+   "page": 27,
+   "source": "outline",
+   "number": "3.2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 3,
+   "title": "The -deformed partition function",
+   "page": 27,
+   "source": "outline",
+   "number": "3.2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 3,
+   "title": "The Hamiltonians",
+   "page": 29,
+   "source": "outline",
+   "number": "3.2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "29"
+  },
+  {
+   "level": 3,
+   "title": "A coordinate expression.",
+   "page": 30,
+   "source": "outline",
+   "number": "3.2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "The classical Hamiltonians commute",
+   "page": 30,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "The matching polytope",
+   "page": 33,
+   "source": "outline",
+   "number": "3.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "33"
+  },
+  {
+   "level": 2,
+   "title": "The Newton polygon",
+   "page": 34,
+   "source": "outline",
+   "number": "3.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 2,
+   "title": "Counting triple crossings and faces",
+   "page": 34,
+   "source": "outline",
+   "number": "3.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 2,
+   "title": "The number of Hamiltonians",
+   "page": 36,
+   "source": "outline",
+   "number": "3.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 1,
+   "title": "Dimers, cluster Poisson transformations, and quantum integrability",
+   "page": 36,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "Dimer models on surfaces and cluster Poisson varieties.",
+   "page": 36,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 3,
+   "title": "Gluing the conjugated surfaces according to a spider move",
+   "page": 36,
+   "source": "outline",
+   "number": "4.1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 3,
+   "title": "Seeds, mutations, conjugated surfaces and spider moves",
+   "page": 38,
+   "source": "outline",
+   "number": "4.1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 3,
+   "title": "Quantum cluster transformations FG1",
+   "page": 39,
+   "source": "outline",
+   "number": "4.1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 3,
+   "title": "Cluster Poisson varieties FG1",
+   "page": 40,
+   "source": "outline",
+   "number": "4.1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 3,
+   "title": "Gluing the moduli spaces L according to a spider move",
+   "page": 41,
+   "source": "outline",
+   "number": "4.1.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 3,
+   "title": "Traditional cluster Poisson variety related to the dimer model",
+   "page": 41,
+   "source": "outline",
+   "number": "4.1.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "Spider moves and partition functions",
+   "page": 42,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "42"
+  },
+  {
+   "level": 2,
+   "title": "Quantum integrable system",
+   "page": 45,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "45"
+  },
+  {
+   "level": 1,
+   "title": "Resistor network model and its cluster nature",
+   "page": 47,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 2,
+   "title": "Resistor network model",
+   "page": 47,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 3,
+   "title": "Laplacians",
+   "page": 47,
+   "source": "outline",
+   "number": "5.1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "47"
+  },
+  {
+   "level": 3,
+   "title": "Dual graph",
+   "page": 48,
+   "source": "outline",
+   "number": "5.1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 3,
+   "title": "Zig-zag paths for a graph G on a torus.",
+   "page": 48,
+   "source": "outline",
+   "number": "5.1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 3,
+   "title": "Elementary transformations.",
+   "page": 48,
+   "source": "outline",
+   "number": "5.1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 2,
+   "title": "The associated dimer model on a torus",
+   "page": 50,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "The bipartite graph assigned to a graph on a torus.",
+   "page": 50,
+   "source": "outline",
+   "number": "5.2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "The resistor network subvariety.",
+   "page": 50,
+   "source": "outline",
+   "number": "5.2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "Determinant of the Laplacian and the dimer model partition function",
+   "page": 50,
+   "source": "outline",
+   "number": "5.2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "50"
+  },
+  {
+   "level": 3,
+   "title": "Zig-zag paths and the Newton polygon",
+   "page": 51,
+   "source": "outline",
+   "number": "5.2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "51"
+  },
+  {
+   "level": 3,
+   "title": "Equations defining the resistor network subvariety.",
+   "page": 52,
+   "source": "outline",
+   "number": "5.2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 3,
+   "title": "The resistor network subvariety is Lagrangian.",
+   "page": 53,
+   "source": "outline",
+   "number": "5.2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "53"
+  },
+  {
+   "level": 3,
+   "title": "Quantized cluster monomial Lagrangian subvarieties",
+   "page": 54,
+   "source": "outline",
+   "number": "5.2.7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "54"
+  },
+  {
+   "level": 2,
+   "title": "Cluster nature of the resistor network space",
+   "page": 55,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 3,
+   "title": "The basic commutative diagram for a graph G",
+   "page": 55,
+   "source": "outline",
+   "number": "5.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 3,
+   "title": "Action of the Y\u2013move on coordinates.",
+   "page": 58,
+   "source": "outline",
+   "number": "5.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "58"
+  },
+  {
+   "level": 1,
+   "title": "Discrete cluster integrable systems",
+   "page": 60,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "Discrete cluster integrable systems on a square grid on a torus",
+   "page": 60,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "60"
+  },
+  {
+   "level": 2,
+   "title": "Cluster automorphisms for resistor networks on a torus.",
+   "page": 62,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "62"
+  },
+  {
+   "level": 2,
+   "title": "The cube recurrence discrete cluster integrable system",
+   "page": 63,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 1,
+   "title": "Newton polygons, toric surfaces and integrable systems",
+   "page": 64,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "Newton polygons and toric surfaces",
+   "page": 64,
+   "source": "outline",
+   "number": "7.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "64"
+  },
+  {
+   "level": 2,
+   "title": "The spectral data KO",
+   "page": 65,
+   "source": "outline",
+   "number": "7.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 2,
+   "title": "The real positive points KO",
+   "page": 67,
+   "source": "outline",
+   "number": "7.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 2,
+   "title": "Independence of the Hamiltonians",
+   "page": 67,
+   "source": "outline",
+   "number": "7.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 1,
+   "title": "Appendix: Calculating the Poisson structure on L",
+   "page": 68,
+   "source": "outline",
+   "number": "8",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "68"
+  },
+  {
+   "level": 2,
+   "title": "The local pairing.",
+   "page": 68,
+   "source": "outline",
+   "number": "8.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "68"
+  },
+  {
+   "level": 2,
+   "title": "The global pairing",
+   "page": 69,
+   "source": "outline",
+   "number": "8.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "69"
+  },
+  {
+   "level": 2,
+   "title": "Amalgamation and the Poisson structure on L.",
+   "page": 71,
+   "source": "outline",
+   "number": "8.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "71"
+  },
+  {
+   "level": 3,
+   "title": "Bipartite ribbon graphs",
+   "page": 71,
+   "source": "outline",
+   "number": "8.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "71"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "A Zig-zag path on a ribbon graph",
+   "page": 6,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "6"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "The bipartite graph \u0393G (dashed and solid edges) assigned to a graph G (solid edges)",
+   "page": 10,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "10"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Zig-zag strands and surrounding 4-gon",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "17"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Minimal bipartite surface graphs have no self-intersections and parallel bigons (left); antiparallel bigons (right) are allowed",
+   "page": 18,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "18"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "The 2 - 2 move",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The bipartite graph obtained by counterclockwise resolution of a triple crossing diagram",
+   "page": 20,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "20"
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Zig-zag paths correspond to strands of the triple crossing diagram",
+   "page": 21,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "21"
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "A spider move \u03931 \u2192 \u03932 of bipartite graphs. The white vertices are attached to the rest of the graph; the black vertices are only attached to white vertices as shown",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Replacing a 4-valent black vertex by two 3-valent black vertices. A similar vertex splitting splits any k-valent black vertex into k \u2212 2 3-valent ones",
+   "page": 22,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "From bipartite graphs (solid) to triple point diagrams (dashed)",
+   "page": 22,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "22"
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Procedure for going from a convex integer polygon to a bipartite torus graph: 1. A convex integer polygon. 2. The corresponding geodesics on a torus. 3. Isotoping the geodesics to a triple-crossing diagram having speci\ufb01ed order of intersection with the boundary of the square. 4. The resulting bipart",
+   "page": 23,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "23"
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "Permuting the boundary intersections. The components of the intersection of a loop with the interior of R will be called strands. Thanks to the part 2) of Theorem 2.3, any two minimal triple point diagrams whose strands intersect \u2202R in the same order are related by 2 \u2194 2 moves. We claim that",
+   "page": 24,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "24"
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "This 2 \u2194 2 move amounts to a spider move of bipartite graphs",
+   "page": 25,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "25"
+  },
+  {
+   "kind": "figure",
+   "number": "14",
+   "title": "This 2 \u2194 2 move amounts to collapsing the edges incident to a white 2-valent vertex and expanding the other way",
+   "page": 25,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "25"
+  },
+  {
+   "kind": "figure",
+   "number": "15",
+   "title": "The weight is \u03d5(E) = \u03b1r \u2212 \u03b1l",
+   "page": 28,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "28"
+  },
+  {
+   "kind": "figure",
+   "number": "16",
+   "title": "",
+   "page": 29,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "29"
+  },
+  {
+   "kind": "figure",
+   "number": "17",
+   "title": "",
+   "page": 32,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "32"
+  },
+  {
+   "kind": "figure",
+   "number": "18",
+   "title": "A spider move and zig-zag paths. Let F be the rectangular face on \u0393 which determines a spider move s : \u0393 \u2212\u2192 \u0393\u2032",
+   "page": 37,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "37"
+  },
+  {
+   "kind": "figure",
+   "number": "19",
+   "title": "Identifying the conjugated surfaces according to a spider move. Recall our convention that a zig-zag path goes counterclockwise around black vertices and clockwise around the white ones. When we turn the surface over, the notion of counterclockwise",
+   "page": 38,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "38"
+  },
+  {
+   "kind": "figure",
+   "number": "20",
+   "title": "Identifying the conjugated surfaces according to a spider move, shown in the untwisted version",
+   "page": 39,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "39"
+  },
+  {
+   "kind": "figure",
+   "number": "21",
+   "title": "A spider move and a mutation of the face weights",
+   "page": 42,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "42"
+  },
+  {
+   "kind": "figure",
+   "number": "22",
+   "title": "A spider move and a mutation of the edge weights. Let us number the external vertices on the graphs shown on Figure 22 by 1, 2, 3, 4",
+   "page": 43,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "43"
+  },
+  {
+   "kind": "figure",
+   "number": "23",
+   "title": "Shrinking a 2-valent vertex",
+   "page": 45,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "45"
+  },
+  {
+   "kind": "figure",
+   "number": "24",
+   "title": "An example of a Y-\u2206-transformation",
+   "page": 49,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "49"
+  },
+  {
+   "kind": "figure",
+   "number": "25",
+   "title": "Parallel and series reductions. A last elementary transformation is removing a dead branch, which consist of contracting to a vertex any subgraph which is attached to the rest of the graph by a single vertex",
+   "page": 49,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "49"
+  },
+  {
+   "kind": "figure",
+   "number": "26",
+   "title": "The map s\u2217Xf . Then, we set s\u2217Xf :=",
+   "page": 56,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "56"
+  },
+  {
+   "kind": "figure",
+   "number": "27",
+   "title": "The map i\u2217Xf := Cw/Cw\u2032",
+   "page": 57,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "57"
+  },
+  {
+   "kind": "figure",
+   "number": "28",
+   "title": "The map q\u2217Cw. De\ufb01ne [FG03a] a 2-form on the space A\u2032",
+   "page": 57,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "57"
+  },
+  {
+   "kind": "figure",
+   "number": "29",
+   "title": "Transformation law for B\u2019s under a Y-\u2206-move",
+   "page": 58,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "58"
+  },
+  {
+   "kind": "figure",
+   "number": "30",
+   "title": "The Y \u2212 \u2206 move from spider moves",
+   "page": 59,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "59"
+  },
+  {
+   "kind": "figure",
+   "number": "31",
+   "title": "Inserting two white 2-valent vertices, and performing the spider move in the dotted region we get a version of the spider move on Figure 32",
+   "page": 61,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "61"
+  },
+  {
+   "kind": "figure",
+   "number": "32",
+   "title": "A version of the spider move",
+   "page": 61,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "61"
+  },
+  {
+   "kind": "figure",
+   "number": "33",
+   "title": "Discrete cluster integrable system on a square grid on a torus. The transformation A has appeared in various guises in the literature. A version of the transformation A \ufb01rst appeared in [Kor93]. It was called the octahedron recurrence in [Spey04]; the relation of the octaherdon reccurence with the H",
+   "page": 61,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "61"
+  },
+  {
+   "kind": "figure",
+   "number": "34",
+   "title": "Constructing an element A of the cluster modular group",
+   "page": 62,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "62"
+  },
+  {
+   "kind": "figure",
+   "number": "35",
+   "title": "Vertex and face labeling for the cube recurrence. Let G be the honeycomb graph, thought of as a resistor network. Vertices of G are the",
+   "page": 63,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "63"
+  },
+  {
+   "kind": "figure",
+   "number": "36",
+   "title": "Steps of the cube recurrence. The black dots are the vertices vx,y,z with x + y + z = 0",
+   "page": 64,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "64"
+  },
+  {
+   "kind": "figure",
+   "number": "37",
+   "title": "The star of a vertex on an oriented surface. The star of a vertex v gives rise to an abelian group Av, given by Z-linear combinations of the oriented edges Ei at v of total degree zero: Av = {",
+   "page": 68,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "68"
+  },
+  {
+   "kind": "figure",
+   "number": "38",
+   "title": "One has \u03b4v(\u03b3r, \u03b3l) = 1",
+   "page": 69,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "69"
+  },
+  {
+   "kind": "figure",
+   "number": "39",
+   "title": "One has \u03b5(\u03b31, \u03b32) = \u22121, \u03b5(\u03b33, \u03b34) = 0",
+   "page": 69,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "69"
+  },
+  {
+   "kind": "figure",
+   "number": "40",
+   "title": "One has \u03b5(\u03b31, \u03b32) = 1, \u03b5(\u03b33, \u03b34) = 0",
+   "page": 70,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "70"
+  },
+  {
+   "kind": "figure",
+   "number": "41",
+   "title": "Proving \u03b5(\u03b31, \u03b32) = 1. Example. The face orientation provides the counterclockwise orientation of the boundary of the face. Given two di\ufb00erent faces F1, F2, and an edge E, we calculate that",
+   "page": 70,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "70"
+  },
+  {
+   "kind": "figure",
+   "number": "42",
+   "title": "White and black hedgehogs with six external legs",
+   "page": 72,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "72"
+  },
+  {
+   "kind": "figure",
+   "number": "43",
+   "title": "Gluing bipartite ribbon graphs from hedgehogs. Thanks to identi\ufb01cation (70), the skew symmetric local pairing on the abelian group",
+   "page": 72,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": "72"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "25",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "26",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "27",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "28",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "29",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "30",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "31",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "32",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "33",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "34",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "35",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "36",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "37",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "38",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "39",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "40",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "41",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "42",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "43",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "44",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "45",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "46",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "47",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "48",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "49",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "50",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "51",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "52",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "53",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 54,
+   "label": "54",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": "55",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 56,
+   "label": "56",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 57,
+   "label": "57",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 58,
+   "label": "58",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": "59",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 60,
+   "label": "60",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 61,
+   "label": "61",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 62,
+   "label": "62",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": "63",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 64,
+   "label": "64",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 65,
+   "label": "65",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": "66",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 67,
+   "label": "67",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": "68",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 69,
+   "label": "69",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 70,
+   "label": "70",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 71,
+   "label": "71",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": "72",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 73,
+   "label": "73",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": "74",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 75,
+   "label": "75",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 77,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 10474,
+   "n_words": 2666,
+   "label_start": "1",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 1143,
+   "n_words": 206,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-001-11-dimer-models-and-poisson-geometry",
+   "number": "1.1",
+   "title": "Dimer models and Poisson geometry.",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 367,
+   "n_words": 68,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-002-111-conjugate-surface-graph-and-poisson-structur",
+   "number": "1.1.1",
+   "title": "Conjugate surface graph and Poisson structure",
+   "level": 3,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 2118,
+   "n_words": 386,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-003-112-natural-coordinates-on-l",
+   "number": "1.1.2",
+   "title": "Natural coordinates on L.",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 864,
+   "n_words": 159,
+   "label_start": "6",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-004-113-zig-zag-loops-and-the-center-of-the-poisson",
+   "number": "1.1.3",
+   "title": "Zig-zag loops and the center of the Poisson algebra of functions on L.",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1156,
+   "n_words": 214,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-114-gluing-the-poisson-phase-space",
+   "number": "1.1.4",
+   "title": "Gluing the Poisson phase space",
+   "level": 3,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 1090,
+   "n_words": 187,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-006-12-cluster-integrable-systems-for-dimer-models-o",
+   "number": "1.2",
+   "title": "Cluster integrable systems for dimer models on a torus.",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 7,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "7",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-007-121-classical-integrable-system",
+   "number": "1.2.1",
+   "title": "Classical integrable system",
+   "level": 3,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 1151,
+   "n_words": 200,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-008-122-quantum-integrable-system",
+   "number": "1.2.2",
+   "title": "Quantum integrable system",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 1879,
+   "n_words": 323,
+   "label_start": "8",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-009-123-discrete-cluster-integrable-systems",
+   "number": "1.2.3",
+   "title": "Discrete cluster integrable systems.",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 1356,
+   "n_words": 221,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-010-13-cluster-nature-of-a-resistor-network-model-on",
+   "number": "1.3",
+   "title": "Cluster nature of a resistor network model on a torus",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 9,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "9",
+   "label_end": "9"
+  },
+  {
+   "id": "sec-011-131-dimer-model-arising-from-a-graph-on-a-torus",
+   "number": "1.3.1",
+   "title": "Dimer model arising from a graph on a torus",
+   "level": 3,
+   "page_start": 9,
+   "page_end": 10,
+   "n_chars": 2157,
+   "n_words": 405,
+   "label_start": "9",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-012-132-resistor-network-lagrangian-subvariety",
+   "number": "1.3.2",
+   "title": "Resistor network Lagrangian subvariety",
+   "level": 3,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 1243,
+   "n_words": 215,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-013-14-toric-surfaces-spectral-data-and-the-beauvill",
+   "number": "1.4",
+   "title": "Toric surfaces, spectral data and the Beauville integrable system",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 508,
+   "n_words": 101,
+   "label_start": "11",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-014-141-the-kasteleyn-operator",
+   "number": "1.4.1",
+   "title": "The Kasteleyn operator",
+   "level": 3,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 851,
+   "n_words": 163,
+   "label_start": "11",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-015-142-the-spectral-data",
+   "number": "1.4.2",
+   "title": "The spectral data.",
+   "level": 3,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 1766,
+   "n_words": 345,
+   "label_start": "11",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-016-143-a-cover-of-the-beauville-integrable-system",
+   "number": "1.4.3",
+   "title": "A cover of the Beauville integrable system.",
+   "level": 3,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1501,
+   "n_words": 275,
+   "label_start": "12",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-017-144-connection-with-the-dimer-integrable-system",
+   "number": "1.4.4",
+   "title": "Connection with the dimer integrable system.",
+   "level": 3,
+   "page_start": 13,
+   "page_end": 13,
+   "n_chars": 683,
+   "n_words": 134,
+   "label_start": "13",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-018-15-analogies-between-dimers-teichm\u00fcller-theory-a",
+   "number": "1.5",
+   "title": "Analogies between dimers, Teichm\u00fcller theory and cluster varieties.",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 3124,
+   "n_words": 518,
+   "label_start": "13",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-019-16-further-perspectives",
+   "number": "1.6",
+   "title": "Further perspectives.",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 15,
+   "n_chars": 1403,
+   "n_words": 247,
+   "label_start": "15",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-020-17-historical-remarks",
+   "number": "1.7",
+   "title": "Historical remarks",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 16,
+   "n_chars": 3357,
+   "n_words": 535,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-021-18-the-structure-of-the-paper",
+   "number": "1.8",
+   "title": "The structure of the paper.",
+   "level": 2,
+   "page_start": 16,
+   "page_end": 17,
+   "n_chars": 1476,
+   "n_words": 246,
+   "label_start": "16",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-022-2-newton-polygons-and-minimal-bipartite-graphs-o",
+   "number": "2",
+   "title": "Newton polygons and minimal bipartite graphs on surfaces",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 17,
+   "n_chars": 8,
+   "n_words": 1,
+   "label_start": "17",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-023-21-zig-zag-paths-and-minimal-bipartite-surface-g",
+   "number": "2.1",
+   "title": "Zig-zag paths and minimal bipartite surface graphs.",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 1476,
+   "n_words": 274,
+   "label_start": "17",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-024-22-from-newton-polygons-to-collections-of-admiss",
+   "number": "2.2",
+   "title": "From Newton polygons to collections of admissible graphs.",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 1679,
+   "n_words": 300,
+   "label_start": "18",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-025-221-from-admissible-surface-graphs-to-bipartite",
+   "number": "2.2.1",
+   "title": "From admissible surface graphs to bipartite surface graphs.",
+   "level": 3,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 684,
+   "n_words": 120,
+   "label_start": "18",
+   "label_end": "19"
+  },
+  {
+   "id": "sec-026-222-minimal-triple-point-diagrams-thurston",
+   "number": "2.2.2",
+   "title": "Minimal triple point diagrams Thurston.",
+   "level": 3,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 1520,
+   "n_words": 272,
+   "label_start": "19",
+   "label_end": "20"
+  },
+  {
+   "id": "sec-027-23-from-minimal-triple-point-diagrams-to-minimal",
+   "number": "2.3",
+   "title": "From minimal triple point diagrams to minimal bipartite surface graphs.",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 21,
+   "n_chars": 2174,
+   "n_words": 357,
+   "label_start": "20",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-028-24-boundary-intervals-of-the-newton-polygon-and",
+   "number": "2.4",
+   "title": "Boundary intervals of the Newton polygon and zig-zag paths.",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 1182,
+   "n_words": 216,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-029-25-elementary-transformations-of-bipartite-surfa",
+   "number": "2.5",
+   "title": "Elementary transformations of bipartite surface graphs.",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 21,
+   "n_chars": 528,
+   "n_words": 93,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-030-26-from-minimal-bipartite-surface-graphs-to-mini",
+   "number": "2.6",
+   "title": "From minimal bipartite surface graphs to minimal triple point diagrams.",
+   "level": 2,
+   "page_start": 21,
+   "page_end": 22,
+   "n_chars": 1162,
+   "n_words": 216,
+   "label_start": "21",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-031-27-graphs-from-polygons",
+   "number": "2.7",
+   "title": "Graphs from polygons",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 5885,
+   "n_words": 1056,
+   "label_start": "22",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-032-3-integrability-of-the-dimer-model",
+   "number": "3",
+   "title": "Integrability of the dimer model",
+   "level": 1,
+   "page_start": 25,
+   "page_end": 25,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "25",
+   "label_end": "25"
+  },
+  {
+   "id": "sec-033-31-edge-weights-and-line-bundles-with-connection",
+   "number": "3.1",
+   "title": "Edge weights and line bundles with connections on a graph",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 26,
+   "n_chars": 1502,
+   "n_words": 287,
+   "label_start": "25",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-034-32-the-partition-function-and-the-hamiltonians",
+   "number": "3.2",
+   "title": "The partition function and the Hamiltonians",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 26,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "26",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-035-321-the-weight-of-a-dimer-cover",
+   "number": "3.2.1",
+   "title": "The weight of a dimer cover",
+   "level": 3,
+   "page_start": 26,
+   "page_end": 27,
+   "n_chars": 1171,
+   "n_words": 230,
+   "label_start": "26",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-036-322-the-homology-class-of-a-dimer-cover",
+   "number": "3.2.2",
+   "title": "The homology class of a dimer cover",
+   "level": 3,
+   "page_start": 27,
+   "page_end": 27,
+   "n_chars": 983,
+   "n_words": 206,
+   "label_start": "27",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-037-323-the--deformed-partition-function",
+   "number": "3.2.3",
+   "title": "The -deformed partition function",
+   "level": 3,
+   "page_start": 27,
+   "page_end": 29,
+   "n_chars": 3344,
+   "n_words": 613,
+   "label_start": "27",
+   "label_end": "29"
+  },
+  {
+   "id": "sec-038-324-the-hamiltonians",
+   "number": "3.2.4",
+   "title": "The Hamiltonians",
+   "level": 3,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 908,
+   "n_words": 167,
+   "label_start": "29",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-039-325-a-coordinate-expression",
+   "number": "3.2.5",
+   "title": "A coordinate expression.",
+   "level": 3,
+   "page_start": 30,
+   "page_end": 30,
+   "n_chars": 471,
+   "n_words": 105,
+   "label_start": "30",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-040-33-the-classical-hamiltonians-commute",
+   "number": "3.3",
+   "title": "The classical Hamiltonians commute",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 33,
+   "n_chars": 6328,
+   "n_words": 1181,
+   "label_start": "30",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-041-34-the-matching-polytope",
+   "number": "3.4",
+   "title": "The matching polytope",
+   "level": 2,
+   "page_start": 33,
+   "page_end": 34,
+   "n_chars": 2436,
+   "n_words": 512,
+   "label_start": "33",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-042-35-the-newton-polygon",
+   "number": "3.5",
+   "title": "The Newton polygon",
+   "level": 2,
+   "page_start": 34,
+   "page_end": 34,
+   "n_chars": 1935,
+   "n_words": 391,
+   "label_start": "34",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-043-36-counting-triple-crossings-and-faces",
+   "number": "3.6",
+   "title": "Counting triple crossings and faces",
+   "level": 2,
+   "page_start": 34,
+   "page_end": 36,
+   "n_chars": 3362,
+   "n_words": 638,
+   "label_start": "34",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-044-37-the-number-of-hamiltonians",
+   "number": "3.7",
+   "title": "The number of Hamiltonians",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 36,
+   "n_chars": 514,
+   "n_words": 105,
+   "label_start": "36",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-045-4-dimers-cluster-poisson-transformations-and-qua",
+   "number": "4",
+   "title": "Dimers, cluster Poisson transformations, and quantum integrability",
+   "level": 1,
+   "page_start": 36,
+   "page_end": 36,
+   "n_chars": 17,
+   "n_words": 2,
+   "label_start": "36",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-046-41-dimer-models-on-surfaces-and-cluster-poisson",
+   "number": "4.1",
+   "title": "Dimer models on surfaces and cluster Poisson varieties.",
+   "level": 2,
+   "page_start": 36,
+   "page_end": 36,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "36",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-047-411-gluing-the-conjugated-surfaces-according-to",
+   "number": "4.1.1",
+   "title": "Gluing the conjugated surfaces according to a spider move",
+   "level": 3,
+   "page_start": 36,
+   "page_end": 38,
+   "n_chars": 3291,
+   "n_words": 627,
+   "label_start": "36",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-048-412-seeds-mutations-conjugated-surfaces-and-spid",
+   "number": "4.1.2",
+   "title": "Seeds, mutations, conjugated surfaces and spider moves",
+   "level": 3,
+   "page_start": 38,
+   "page_end": 39,
+   "n_chars": 1651,
+   "n_words": 319,
+   "label_start": "38",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-049-413-quantum-cluster-transformations-fg1",
+   "number": "4.1.3",
+   "title": "Quantum cluster transformations FG1",
+   "level": 3,
+   "page_start": 39,
+   "page_end": 40,
+   "n_chars": 1009,
+   "n_words": 198,
+   "label_start": "39",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-050-414-cluster-poisson-varieties-fg1",
+   "number": "4.1.4",
+   "title": "Cluster Poisson varieties FG1",
+   "level": 3,
+   "page_start": 40,
+   "page_end": 41,
+   "n_chars": 2760,
+   "n_words": 471,
+   "label_start": "40",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-051-415-gluing-the-moduli-spaces-l-according-to-a-sp",
+   "number": "4.1.5",
+   "title": "Gluing the moduli spaces L according to a spider move",
+   "level": 3,
+   "page_start": 41,
+   "page_end": 41,
+   "n_chars": 396,
+   "n_words": 72,
+   "label_start": "41",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-052-416-traditional-cluster-poisson-variety-related",
+   "number": "4.1.6",
+   "title": "Traditional cluster Poisson variety related to the dimer model",
+   "level": 3,
+   "page_start": 41,
+   "page_end": 42,
+   "n_chars": 1341,
+   "n_words": 271,
+   "label_start": "41",
+   "label_end": "42"
+  },
+  {
+   "id": "sec-053-42-spider-moves-and-partition-functions",
+   "number": "4.2",
+   "title": "Spider moves and partition functions",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 45,
+   "n_chars": 4745,
+   "n_words": 1011,
+   "label_start": "42",
+   "label_end": "45"
+  },
+  {
+   "id": "sec-054-43-quantum-integrable-system",
+   "number": "4.3",
+   "title": "Quantum integrable system",
+   "level": 2,
+   "page_start": 45,
+   "page_end": 47,
+   "n_chars": 3737,
+   "n_words": 705,
+   "label_start": "45",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-055-5-resistor-network-model-and-its-cluster-nature",
+   "number": "5",
+   "title": "Resistor network model and its cluster nature",
+   "level": 1,
+   "page_start": 47,
+   "page_end": 47,
+   "n_chars": 321,
+   "n_words": 60,
+   "label_start": "47",
+   "label_end": "47"
+  },
+  {
+   "id": "sec-056-511-laplacians",
+   "number": "5.1.1",
+   "title": "Laplacians",
+   "level": 3,
+   "page_start": 47,
+   "page_end": 48,
+   "n_chars": 1822,
+   "n_words": 339,
+   "label_start": "47",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-057-512-dual-graph",
+   "number": "5.1.2",
+   "title": "Dual graph",
+   "level": 3,
+   "page_start": 48,
+   "page_end": 48,
+   "n_chars": 777,
+   "n_words": 162,
+   "label_start": "48",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-058-513-zig-zag-paths-for-a-graph-g-on-a-torus",
+   "number": "5.1.3",
+   "title": "Zig-zag paths for a graph G on a torus.",
+   "level": 3,
+   "page_start": 48,
+   "page_end": 48,
+   "n_chars": 1129,
+   "n_words": 211,
+   "label_start": "48",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-059-514-elementary-transformations",
+   "number": "5.1.4",
+   "title": "Elementary transformations.",
+   "level": 3,
+   "page_start": 48,
+   "page_end": 50,
+   "n_chars": 1985,
+   "n_words": 369,
+   "label_start": "48",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-060-52-the-associated-dimer-model-on-a-torus",
+   "number": "5.2",
+   "title": "The associated dimer model on a torus",
+   "level": 2,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-061-521-the-bipartite-graph-assigned-to-a-graph-on-a",
+   "number": "5.2.1",
+   "title": "The bipartite graph assigned to a graph on a torus.",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 564,
+   "n_words": 115,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-062-522-the-resistor-network-subvariety",
+   "number": "5.2.2",
+   "title": "The resistor network subvariety.",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 50,
+   "n_chars": 1146,
+   "n_words": 233,
+   "label_start": "50",
+   "label_end": "50"
+  },
+  {
+   "id": "sec-063-523-determinant-of-the-laplacian-and-the-dimer-m",
+   "number": "5.2.3",
+   "title": "Determinant of the Laplacian and the dimer model partition function",
+   "level": 3,
+   "page_start": 50,
+   "page_end": 51,
+   "n_chars": 2054,
+   "n_words": 406,
+   "label_start": "50",
+   "label_end": "51"
+  },
+  {
+   "id": "sec-064-524-zig-zag-paths-and-the-newton-polygon",
+   "number": "5.2.4",
+   "title": "Zig-zag paths and the Newton polygon",
+   "level": 3,
+   "page_start": 51,
+   "page_end": 52,
+   "n_chars": 2185,
+   "n_words": 393,
+   "label_start": "51",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-065-525-equations-defining-the-resistor-network-subv",
+   "number": "5.2.5",
+   "title": "Equations defining the resistor network subvariety.",
+   "level": 3,
+   "page_start": 52,
+   "page_end": 53,
+   "n_chars": 2724,
+   "n_words": 545,
+   "label_start": "52",
+   "label_end": "53"
+  },
+  {
+   "id": "sec-066-526-the-resistor-network-subvariety-is-lagrangia",
+   "number": "5.2.6",
+   "title": "The resistor network subvariety is Lagrangian.",
+   "level": 3,
+   "page_start": 53,
+   "page_end": 54,
+   "n_chars": 3092,
+   "n_words": 588,
+   "label_start": "53",
+   "label_end": "54"
+  },
+  {
+   "id": "sec-067-527-quantized-cluster-monomial-lagrangian-subvar",
+   "number": "5.2.7",
+   "title": "Quantized cluster monomial Lagrangian subvarieties",
+   "level": 3,
+   "page_start": 54,
+   "page_end": 55,
+   "n_chars": 2175,
+   "n_words": 402,
+   "label_start": "54",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-068-53-cluster-nature-of-the-resistor-network-space",
+   "number": "5.3",
+   "title": "Cluster nature of the resistor network space",
+   "level": 2,
+   "page_start": 55,
+   "page_end": 55,
+   "n_chars": 491,
+   "n_words": 90,
+   "label_start": "55",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-069-531-the-basic-commutative-diagram-for-a-graph-g",
+   "number": "5.3.1",
+   "title": "The basic commutative diagram for a graph G",
+   "level": 3,
+   "page_start": 55,
+   "page_end": 58,
+   "n_chars": 3307,
+   "n_words": 713,
+   "label_start": "55",
+   "label_end": "58"
+  },
+  {
+   "id": "sec-070-532-action-of-the-ymove-on-coordinates",
+   "number": "5.3.2",
+   "title": "Action of the Y\u2013move on coordinates.",
+   "level": 3,
+   "page_start": 58,
+   "page_end": 60,
+   "n_chars": 2266,
+   "n_words": 439,
+   "label_start": "58",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-071-6-discrete-cluster-integrable-systems",
+   "number": "6",
+   "title": "Discrete cluster integrable systems",
+   "level": 1,
+   "page_start": 60,
+   "page_end": 60,
+   "n_chars": 0,
+   "n_words": 0,
+   "label_start": "60",
+   "label_end": "60"
+  },
+  {
+   "id": "sec-072-61-discrete-cluster-integrable-systems-on-a-squa",
+   "number": "6.1",
+   "title": "Discrete cluster integrable systems on a square grid on a torus",
+   "level": 2,
+   "page_start": 60,
+   "page_end": 62,
+   "n_chars": 2639,
+   "n_words": 478,
+   "label_start": "60",
+   "label_end": "62"
+  },
+  {
+   "id": "sec-073-62-cluster-automorphisms-for-resistor-networks-o",
+   "number": "6.2",
+   "title": "Cluster automorphisms for resistor networks on a torus.",
+   "level": 2,
+   "page_start": 62,
+   "page_end": 63,
+   "n_chars": 1430,
+   "n_words": 253,
+   "label_start": "62",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-074-63-the-cube-recurrence-discrete-cluster-integrab",
+   "number": "6.3",
+   "title": "The cube recurrence discrete cluster integrable system",
+   "level": 2,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 3231,
+   "n_words": 504,
+   "label_start": "63",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-075-7-newton-polygons-toric-surfaces-and-integrable",
+   "number": "7",
+   "title": "Newton polygons, toric surfaces and integrable systems",
+   "level": 1,
+   "page_start": 64,
+   "page_end": 64,
+   "n_chars": 4,
+   "n_words": 1,
+   "label_start": "64",
+   "label_end": "64"
+  },
+  {
+   "id": "sec-076-71-newton-polygons-and-toric-surfaces",
+   "number": "7.1",
+   "title": "Newton polygons and toric surfaces",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 2555,
+   "n_words": 510,
+   "label_start": "64",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-077-72-the-spectral-data-ko",
+   "number": "7.2",
+   "title": "The spectral data KO",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 67,
+   "n_chars": 2749,
+   "n_words": 528,
+   "label_start": "65",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-078-73-the-real-positive-points-ko",
+   "number": "7.3",
+   "title": "The real positive points KO",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 67,
+   "n_chars": 1824,
+   "n_words": 313,
+   "label_start": "67",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-079-74-independence-of-the-hamiltonians",
+   "number": "7.4",
+   "title": "Independence of the Hamiltonians",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 68,
+   "n_chars": 1257,
+   "n_words": 240,
+   "label_start": "67",
+   "label_end": "68"
+  },
+  {
+   "id": "sec-080-8-appendix-calculating-the-poisson-structure-on",
+   "number": "8",
+   "title": "Appendix: Calculating the Poisson structure on L",
+   "level": 1,
+   "page_start": 68,
+   "page_end": 68,
+   "n_chars": 126,
+   "n_words": 23,
+   "label_start": "68",
+   "label_end": "68"
+  },
+  {
+   "id": "sec-081-81-the-local-pairing",
+   "number": "8.1",
+   "title": "The local pairing.",
+   "level": 2,
+   "page_start": 68,
+   "page_end": 69,
+   "n_chars": 1255,
+   "n_words": 276,
+   "label_start": "68",
+   "label_end": "69"
+  },
+  {
+   "id": "sec-082-82-the-global-pairing",
+   "number": "8.2",
+   "title": "The global pairing",
+   "level": 2,
+   "page_start": 69,
+   "page_end": 71,
+   "n_chars": 2431,
+   "n_words": 496,
+   "label_start": "69",
+   "label_end": "71"
+  },
+  {
+   "id": "sec-083-83-amalgamation-and-the-poisson-structure-on-l",
+   "number": "8.3",
+   "title": "Amalgamation and the Poisson structure on L.",
+   "level": 2,
+   "page_start": 71,
+   "page_end": 71,
+   "n_chars": 84,
+   "n_words": 18,
+   "label_start": "71",
+   "label_end": "71"
+  },
+  {
+   "id": "sec-084-831-bipartite-ribbon-graphs",
+   "number": "8.3.1",
+   "title": "Bipartite ribbon graphs",
+   "level": 3,
+   "page_start": 71,
+   "page_end": 77,
+   "n_chars": 8300,
+   "n_words": 1335,
+   "label_start": "71",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 2,
+  "likely_scanned": false,
+  "toc_entries": 86,
+  "toc_inferred_entries": 0,
+  "figure_entries": 43,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 1,
+    "items": [
+     "Introduction"
+    ]
+   },
+   "found_not_listed": {
+    "count": 4,
+    "items": [
+     "1 Going along any of the loops \u03b1i, the directions of the loops intersecting it alternate.",
+     "2 The total number of intersection points is minimal.",
+     "2.3 From minimal triple point diagrams to minimal bipartite surface graphs.",
+     "2.6 From minimal bipartite surface graphs to minimal triple point diagrams."
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 86,
+  "chars_total": 151789,
+  "furniture_lines_stripped": 0
+ }
+}

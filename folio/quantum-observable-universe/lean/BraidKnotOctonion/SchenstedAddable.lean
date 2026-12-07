@@ -47,7 +47,8 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 
 -/
 
-namespace QOU.Mathlib.Schensted
+namespace Schensted
+open _root_.QOU.Mathlib
 
 open QOU.Mathlib.SYTEnum (removeCorner)
 
@@ -411,4 +412,4 @@ theorem addableAlong_append_singleton : ∀ (is : List ℕ) (l : List ℕ) (j : 
         addableAlong_append_singleton rest (addCell l i) j]
       tauto
 
-end QOU.Mathlib.Schensted
+end Schensted

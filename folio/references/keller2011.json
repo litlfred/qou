@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "keller2011",
+  "library": {
+    "docId": "arxiv-1102.4148v4",
+    "dir": "library/arxiv-1102.4148v4",
+    "pdf": "library/arxiv-1102.4148v4/arxiv-1102.4148v4.pdf",
+    "stage": "candidates",
+    "pages": 32,
+    "sections": 6,
+    "arxiv": "1102.4148v4"
+  },
+  "type": "chapter",
+  "title": "On cluster theory and quantum dilogarithm identities",
+  "author": [
+    {
+      "family": "Keller",
+      "given": "Bernhard"
+    }
+  ],
+  "container-title": "Representations of Algebras and Related Topics",
+  "collection-title": "EMS Series of Congress Reports",
+  "publisher": "European Mathematical Society",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1102.4148",
+  "note": "arXiv:1102.4148v4 (ICRA XIV lecture notes). Book data from memory, not verified (Crossref blocked); arXiv gives no journal ref. Uses: Theorem 1.2, eq. (1.3) (quantum pentagon identity; proved in Faddeev–Kashaev [16]). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1102.4148v4.pdf); PDF stays in qou-private."
+}

@@ -2,7 +2,7 @@
 # Bridge: the complex dilogarithm agrees with QOU's real one
 
 `QOU.MathlibExt.cLiTwo` is deliberately Mathlib-only so it stays upstreamable,
-so it cannot mention `QOU.QPochhammer.LiTwo`. This file is the bridge, and it
+so it cannot mention `QPochhammer.LiTwo`. This file is the bridge, and it
 is where the leverage is: QOU already carries ~20 sorry-free files of *real*
 dilogarithm theory (`DilogReflection`, `DilogPartA*`, `DilogPartB*`), and a
 single cast lemma makes all of it available to the complex side.
@@ -28,7 +28,7 @@ sorry-free, on axioms `[propext, Classical.choice, Quot.sound]` only.
 **The identity at the 5₂ saddle root `y₁`.** `ball(½,½)` sits inside the unit
 disc, and `|y₁| = 1.52`; reaching it needs the *inversion* formula
 `Li₂ z + Li₂ (1/z) = −π²/6 − ½ log(−z)²` on top of this. So this file does not
-yet discharge `hrefl` in `QOU.QBeta.FiveTwo.sum_reflection_of_branch`, and the
+yet discharge `hrefl` in `FiveTwo.sum_reflection_of_branch`, and the
 5₂ saddle sum rule (`qou-0yqu`) remains unproved.
 
 `ball(½,½)` rather than the unit ball is forced, not a convenience: for `z` in
@@ -40,16 +40,19 @@ analyticity hypotheses live in `QOU.MathlibExt.ComplexDilogarithm` (the
 Nothing is stubbed: no `sorry`, no axiom. Tracked in `qou-gkco`.
 
 -- Ref: [leitner2026] beans qou-gkco, qou-ph1k
+
+Archimedean step: T1 `cLiTwo_reflection` (T1: analyticity in a continuous variable; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
 import QOU.Transcendental.MathlibExt.DilogReflection
 
 namespace QOU.Archimedean
+open _root_.DilogReflection
 
 -- `LiTwo` and its theory live in `QOU.QPochhammer` (in
 -- `QOU/Archimedean/DilogarithmArchimedeanLimit.lean` — the namespace does not
 -- follow the directory), so it must be opened explicitly.
-open Complex QOU.MathlibExt QOU.QPochhammer
+open Complex QOU.MathlibExt _root_.QPochhammer
 
 /-- **The bridge.** `cLiTwo` at a real argument is the real `LiTwo`.
 
@@ -64,7 +67,7 @@ theorem cLiTwo_ofReal (x : ℝ) : cLiTwo (x : ℂ) = ((LiTwo x : ℝ) : ℂ) := 
   ring
 
 -- NOTE (2026-08-06): a `cLiTwo_one : cLiTwo 1 = π²/6` corollary follows in one
--- line from `QOU.QPochhammer.LiTwo_one` + `cLiTwo_ofReal`, but is NOT included
+-- line from `QPochhammer.LiTwo_one` + `cLiTwo_ofReal`, but is NOT included
 -- here because it could not be VERIFIED in this environment: the restored
 -- `lake-cache/qou-v4-24-0` olean for `DilogarithmArchimedeanLimit` is stale —
 -- it exports `LiTwo` but not `LiTwo_one` (unknown identifier even fully

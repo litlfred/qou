@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "guillera-sondow2008-double-integrals-lerch",
+  "type": "article-journal",
+  "title": "Double integrals and infinite products for some classical constants via analytic continuations of Lerch's transcendent",
+  "author": [
+    {
+      "family": "Guillera",
+      "given": "Jesus"
+    },
+    {
+      "family": "Sondow",
+      "given": "Jonathan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "number": "arXiv:math/0506319",
+  "note": "ACCESS: arXiv open page (v3, 5 Aug 2006); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: recalled Ramanujan J. 16 (2008) 247-270. Uses the Hasse-Sondow series for Lerch's transcendent; keyword pass found 6 Hasse mentions. Relevance: zeta/Hasse thread."
+}

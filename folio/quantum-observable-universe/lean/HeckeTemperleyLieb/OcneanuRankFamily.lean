@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
+import MathlibExt.QStep
 
 /-!
 # QOU.Eightfold.OcneanuRankFamily — convention D is the rank-2 member of a
@@ -126,7 +127,7 @@ noncomputable def markovParam (N : ℕ) (q : ℝ) : ℝ :=
 
 /-- The Hecke coefficient `q − q⁻¹` — the `N → ∞` value of the family, and the
 coefficient in `σ² = (q − q⁻¹)σ + 1`. -/
-noncomputable def heckeCoeff (q : ℝ) : ℝ := q - q⁻¹
+noncomputable def heckeCoeff (q : ℝ) : ℝ := QStep.stepTwo q q⁻¹
 
 section Positivity
 

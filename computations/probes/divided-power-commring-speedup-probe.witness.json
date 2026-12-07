@@ -1,0 +1,533 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-03T14:08:15.641445+00:00",
+  "commitSha": "6a939ee0a09a000a1e2fcda073103fb9ef84a86c",
+  "assertions": [
+    {
+      "name": "K1_plethystic_slot_log_exact_N16_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=16) - mpmath80(N=16)| = 5.2711e-82 < 1.0e-76 (QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N16_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=44905 < mpmath80=15854754 (353.07324x)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N32_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=32) - mpmath80(N=32)| = 1.58133e-81 < 1.0e-76 (QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N32_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=136846 < mpmath80=30370403 (221.93124x)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N64_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=64) - mpmath80(N=64)| = 1.05422e-81 < 1.0e-76 (QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N64_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=1014199 < mpmath80=93286017 (91.979993x)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N128_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=128) - mpmath80(N=128)| = 1.58133e-81 < 1.0e-76 (QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum)"
+    },
+    {
+      "name": "K1_plethystic_slot_log_exact_N128_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=9522914 < mpmath80=168380162 (17.68158x)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N16_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=16) - mpmath80(N=16)| = 7.08436e-78 < 1.0e-73 (QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N16_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=6512432 < mpmath80=52237353 (8.0211744x)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N32_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=32) - mpmath80(N=32)| = 1.38988e-77 < 1.0e-73 (QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N32_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=20065891 < mpmath80=141943350 (7.0738623x)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N64_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=64) - mpmath80(N=64)| = 2.77977e-77 < 1.0e-73 (QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N64_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=33504107 < mpmath80=234514233 (6.9995667x)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N128_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=128) - mpmath80(N=128)| = 5.55953e-77 < 1.0e-73 (QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc)"
+    },
+    {
+      "name": "K2_phi_q_divided_power_batch_N128_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=53871455 < mpmath80=414687232 (7.6977173x)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N16_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=16) - mpmath80(N=16)| = 6.06176e-81 < 1.0e-76 (QCalculus.GGMFigureEight.coefAR_succ)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N16_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=22608 < mpmath80=1909421 (84.457758x)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N32_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=32) - mpmath80(N=32)| = 5.79821e-81 < 1.0e-76 (QCalculus.GGMFigureEight.coefAR_succ)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N32_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=72524 < mpmath80=7639362 (105.33564x)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N64_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=64) - mpmath80(N=64)| = 5.79821e-81 < 1.0e-76 (QCalculus.GGMFigureEight.coefAR_succ)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N64_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=384482 < mpmath80=30222637 (78.606117x)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N128_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=128) - mpmath80(N=128)| = 5.53465e-81 < 1.0e-76 (QCalculus.GGMFigureEight.coefAR_succ)"
+    },
+    {
+      "name": "K3_ggm_4_1_wronskian_G0_exact_N128_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=3682459 < mpmath80=112883196 (30.654298x)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N16_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=16) - mpmath80(N=16)| = 8.43376e-81 < 1.0e-76 (QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N16_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=11163 < mpmath80=256273 (22.957359x)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N32_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=32) - mpmath80(N=32)| = 2.53013e-80 < 1.0e-76 (QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N32_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=12993 < mpmath80=477890 (36.780574x)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N64_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=64) - mpmath80(N=64)| = 8.43376e-81 < 1.0e-76 (QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N64_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=16152 < mpmath80=960921 (59.492385x)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N128_agrees",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|CommRing(N=128) - mpmath80(N=128)| = 4.21688e-80 < 1.0e-76 (QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog)"
+    },
+    {
+      "name": "K4_chebyshev_colour_weight_homog_N128_commring_faster",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "median_ns CommRing=24478 < mpmath80=1949364 (79.637389x)"
+    },
+    {
+      "name": "downstream_q0_slot_f_parity_80dps",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "max|slot_f_commring_mpf - raw_log1p| at q_0 = 1.37049e-80 < 1e-76"
+    },
+    {
+      "name": "downstream_q0_tail_closed_vs_nsum_parity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "|colour_weight_tail_closed_mpf(q_0, 20) - mp.nsum| = 1.28689e-85 < 1e-75 (colour_weight_tail_hasSum)"
+    },
+    {
+      "name": "ggm_casoratian_D0_eq_two_mod_q32",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QCalculus.GGMFigureEight.DR_eq_two: exact Z[[q]] coefficients [q^0..q^31] equal [2, 0, ..., 0]"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 16786,
+  "computation": "divided-power-commring-speedup-probe",
+  "scriptFile": "divided_power_commring_speedup_probe.py",
+  "scriptHash": "9a123e2e7159",
+  "scriptCommitSha": "31f3c7f48f0751a9dd8b8ef4eefd8ae89404ec81",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "1c30e8866fefd67e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/divided_power_commring_speedup_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/divided_power_commring_speedup_probe.py"
+  },
+  "description": "Benchmarks exactness and unit-free wall-time speedup multiples of QOU Lean-proved `[CommRing R]` divided-power, formal-series, and homogeneous Chebyshev recurrences (`qou_substrate.divided_power`, wired downstream into `_phi_q_util.py` and `mtower_colour_fidelity.py`) against 80-dps `mpmath` transcendental series across orders N in {16, 32, 64, 128}.",
+  "contentBlock": "def:mass-tower-colour-fidelity",
+  "data": {
+    "benchmark_anchor_q": "7/5",
+    "repeats_median": 9,
+    "max_exact_residual_80dps": "4.2168792e-80",
+    "downstream_q0_wiring": {
+      "substrate_module": "tools/qou-substrate/python/qou_substrate/divided_power.py",
+      "downstream_consumers_updated": [
+        "computations/_phi_q_util.py",
+        "computations/mtower_colour_fidelity.py"
+      ],
+      "slot_f_q0_max_abs_dev": "1.3704857e-80",
+      "slot_f_q0_speedup_multiple": "4.1504906",
+      "colour_tail_q0_abs_dev": "1.2868894e-85",
+      "colour_tail_q0_speedup_multiple": "10.361333"
+    },
+    "casoratian_D0_coeffs_mod_q32": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "benchmarks": [
+      {
+        "kernel": "K1_plethystic_slot_log_exact",
+        "lean_theorem": "QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum",
+        "order_N": 16,
+        "commring_median_ns": 44905,
+        "mpmath80_median_ns": 15854754,
+        "speedup_multiple": "353.07324",
+        "abs_residual_80dps": "5.2711e-82",
+        "commring_value_25dps": "0.4522507101596429148880753"
+      },
+      {
+        "kernel": "K1_plethystic_slot_log_exact",
+        "lean_theorem": "QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum",
+        "order_N": 32,
+        "commring_median_ns": 136846,
+        "mpmath80_median_ns": 30370403,
+        "speedup_multiple": "221.93124",
+        "abs_residual_80dps": "1.58133e-81",
+        "commring_value_25dps": "0.4522507101608626772093683"
+      },
+      {
+        "kernel": "K1_plethystic_slot_log_exact",
+        "lean_theorem": "QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum",
+        "order_N": 64,
+        "commring_median_ns": 1014199,
+        "mpmath80_median_ns": 93286017,
+        "speedup_multiple": "91.979993",
+        "abs_residual_80dps": "1.05422e-81",
+        "commring_value_25dps": "0.452250710160862677209435"
+      },
+      {
+        "kernel": "K1_plethystic_slot_log_exact",
+        "lean_theorem": "QOU.MTower.ColourFidelity.one_sub_p_pow_mul_coeff_formalSlotLogSum",
+        "order_N": 128,
+        "commring_median_ns": 9522914,
+        "mpmath80_median_ns": 168380162,
+        "speedup_multiple": "17.68158",
+        "abs_residual_80dps": "1.58133e-81",
+        "commring_value_25dps": "0.452250710160862677209435"
+      },
+      {
+        "kernel": "K2_phi_q_divided_power_batch",
+        "lean_theorem": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc",
+        "order_N": 16,
+        "commring_median_ns": 6512432,
+        "mpmath80_median_ns": 52237353,
+        "speedup_multiple": "8.0211744",
+        "abs_residual_80dps": "7.08436e-78",
+        "commring_value_25dps": "33.7551593749066387130734"
+      },
+      {
+        "kernel": "K2_phi_q_divided_power_batch",
+        "lean_theorem": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc",
+        "order_N": 32,
+        "commring_median_ns": 20065891,
+        "mpmath80_median_ns": 141943350,
+        "speedup_multiple": "7.0738623",
+        "abs_residual_80dps": "1.38988e-77",
+        "commring_value_25dps": "67.88833215202999831079422"
+      },
+      {
+        "kernel": "K2_phi_q_divided_power_batch",
+        "lean_theorem": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc",
+        "order_N": 64,
+        "commring_median_ns": 33504107,
+        "mpmath80_median_ns": 234514233,
+        "speedup_multiple": "6.9995667",
+        "abs_residual_80dps": "2.77977e-77",
+        "commring_value_25dps": "136.1735331122426206348407"
+      },
+      {
+        "kernel": "K2_phi_q_divided_power_batch",
+        "lean_theorem": "QOU.QCalculus.GaroufalidisWheelerPochhammerModule.qExp_divided_power_qdiff_trunc",
+        "order_N": 128,
+        "commring_median_ns": 53871455,
+        "mpmath80_median_ns": 414687232,
+        "speedup_multiple": "7.6977173",
+        "abs_residual_80dps": "5.55953e-77",
+        "commring_value_25dps": "272.7538789751067687670541"
+      },
+      {
+        "kernel": "K3_ggm_4_1_wronskian_G0_exact",
+        "lean_theorem": "QCalculus.GGMFigureEight.coefAR_succ",
+        "order_N": 16,
+        "commring_median_ns": 22608,
+        "mpmath80_median_ns": 1909421,
+        "speedup_multiple": "84.457758",
+        "abs_residual_80dps": "6.06176e-81",
+        "commring_value_25dps": "0.1700304524999162994129682"
+      },
+      {
+        "kernel": "K3_ggm_4_1_wronskian_G0_exact",
+        "lean_theorem": "QCalculus.GGMFigureEight.coefAR_succ",
+        "order_N": 32,
+        "commring_median_ns": 72524,
+        "mpmath80_median_ns": 7639362,
+        "speedup_multiple": "105.33564",
+        "abs_residual_80dps": "5.79821e-81",
+        "commring_value_25dps": "0.1700304524999163113829908"
+      },
+      {
+        "kernel": "K3_ggm_4_1_wronskian_G0_exact",
+        "lean_theorem": "QCalculus.GGMFigureEight.coefAR_succ",
+        "order_N": 64,
+        "commring_median_ns": 384482,
+        "mpmath80_median_ns": 30222637,
+        "speedup_multiple": "78.606117",
+        "abs_residual_80dps": "5.79821e-81",
+        "commring_value_25dps": "0.1700304524999163113829908"
+      },
+      {
+        "kernel": "K3_ggm_4_1_wronskian_G0_exact",
+        "lean_theorem": "QCalculus.GGMFigureEight.coefAR_succ",
+        "order_N": 128,
+        "commring_median_ns": 3682459,
+        "mpmath80_median_ns": 112883196,
+        "speedup_multiple": "30.654298",
+        "abs_residual_80dps": "5.53465e-81",
+        "commring_value_25dps": "0.1700304524999163113829908"
+      },
+      {
+        "kernel": "K4_chebyshev_colour_weight_homog",
+        "lean_theorem": "QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog",
+        "order_N": 16,
+        "commring_median_ns": 11163,
+        "mpmath80_median_ns": 256273,
+        "speedup_multiple": "22.957359",
+        "abs_residual_80dps": "8.43376e-81",
+        "commring_value_25dps": "4.46194933152016543942303"
+      },
+      {
+        "kernel": "K4_chebyshev_colour_weight_homog",
+        "lean_theorem": "QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog",
+        "order_N": 32,
+        "commring_median_ns": 12993,
+        "mpmath80_median_ns": 477890,
+        "speedup_multiple": "36.780574",
+        "abs_residual_80dps": "2.53013e-80",
+        "commring_value_25dps": "4.4701928061256549159424"
+      },
+      {
+        "kernel": "K4_chebyshev_colour_weight_homog",
+        "lean_theorem": "QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog",
+        "order_N": 64,
+        "commring_median_ns": 16152,
+        "mpmath80_median_ns": 960921,
+        "speedup_multiple": "59.492385",
+        "abs_residual_80dps": "8.43376e-81",
+        "commring_value_25dps": "4.470204081611615489559629"
+      },
+      {
+        "kernel": "K4_chebyshev_colour_weight_homog",
+        "lean_theorem": "QOU.MTower.MassStatesDownstream.colour_weight_partial_sum_homog",
+        "order_N": 128,
+        "commring_median_ns": 24478,
+        "mpmath80_median_ns": 1949364,
+        "speedup_multiple": "79.637389",
+        "abs_residual_80dps": "4.21688e-80",
+        "commring_value_25dps": "4.470204081632653061224417"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

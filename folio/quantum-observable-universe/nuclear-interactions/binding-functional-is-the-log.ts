@@ -8,6 +8,6 @@ export default proposition({
     ref: "qou:QOU.QBeta.InterfaceScalar.linearForm_extensivity_defect",
     validation: "not_checked",
   },
-  uses: ["prop:markov-stabilisation-needs-a-fresh-generator", "def:mass-identity"],
+  uses: ["prop:markov-stabilisation-needs-a-fresh-generator", "def:mass-identity", "prop:cauchy-log-uniqueness"],
   tags: ["binding-functional", "extensivity", "markov-trace", "deuteron"],
 });

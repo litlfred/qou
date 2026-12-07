@@ -5,4 +5,5 @@ import { prose } from "../../schema/builders";
  */
 export default prose({
   label: "prose:intro-structure-to-numbers",
+  title: "From structure to numbers",
 });

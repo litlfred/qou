@@ -41,6 +41,9 @@ tetrahedral-hbond-directions; covalent-bond-shared-trefoil;
 docs/workplans/2026-06-10-boiling-freezing-q-ideal-gas-derivation.md.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from math import isclose
@@ -78,7 +81,7 @@ try:
 except Exception:
     from witness_base import WitnessBuilder  # shim fallback
 
-EV_PER_KJMOL = 1.0 / 96.485  # 1 kJ/mol = 1/96.485 eV
+EV_PER_KJMOL = 1.0 / _NI.FARADAY_KJ_PER_MOL_EV  # 1 kJ/mol = 1/96.485 eV
 
 # THE PERIOD-n SUPPRESSION = THE sp³↔pure-p FLIP (reused, not refitted).
 # hybridization_sp_gap_braid.py derives: the valence ns penetrates the (n−1)
@@ -166,7 +169,7 @@ def main() -> None:
 
     # Boiling-point sanity via Trouton (T_boil = L / ΔS_vap); ΔS_vap is the
     # next q-quantity (the ⟨S_q⟩ / ice-residual term). Report water only.
-    dS_water = 0.10902  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
+    dS_water = _NI.DS_VAP_H2O_KJ_PER_MOL_K  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
     t_boil_water = h2o[6] / dS_water
     print()
     print(f"  T_boil(H₂O) ≈ L_pred/ΔS_vap = {float(h2o[6]):.1f}/{float(dS_water):.4f} "

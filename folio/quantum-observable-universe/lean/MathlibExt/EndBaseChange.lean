@@ -56,7 +56,7 @@ an `R`-algebra equivalence, so no attempt is made to strengthen it here.
 
 open TensorProduct
 
-namespace QOU.MathlibExt
+namespace MathlibExt
 
 variable {R A M ι : Type} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M]
@@ -89,4 +89,4 @@ theorem nonempty_endBaseChangeEquiv [Module.Free R M] [Module.Finite R M] :
   classical
   exact ⟨endBaseChangeEquiv (Module.Free.chooseBasis R M)⟩
 
-end QOU.MathlibExt
+end MathlibExt

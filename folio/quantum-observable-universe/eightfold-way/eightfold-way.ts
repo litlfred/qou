@@ -48,6 +48,7 @@ export default chapter({
       title: "$q$-Deformation and the hyperbolic weight lattice",
       label: "sec:q-deformed-eightfold",
       blocks: [
+        "quantum-weight-multiplicities",
         "q-deformation-weight-lattice",
         // TODO: thurston-relaxation (from brings-surface)
       ],
@@ -94,6 +95,7 @@ export default chapter({
       blocks: [
         // Owner ruling 2026-11-27: the flavour fundamental W as an axiom datum.
         "flavoured-quantum-observable-universe",
+        "quantum-schur-weyl-duality",
         "schur-weyl-eightfold",
         "borromean-decuplet-derivation",
         // The N = 2 Delta quartet with its faithful 2I3 labelling (owner
@@ -116,6 +118,12 @@ export default chapter({
         // 77 MeV). Last, so all four uses[] edges run backward. 4 -> 5
         // blocks, inside the band. Closes qou-wd07.
         "baryon-octet-decomposition",
+        // Magnetic moments (issue #10950): definition, conjecture, criterion, comparison.
+        "constituent-magnetic-moment",
+        "shared-spin-isospin-element",
+        "shared-g-within-large-nc-band",
+        "magnetic-axial-joint-closure",
+        "magnetic-axial-g-tension",
       ],
     }),
 

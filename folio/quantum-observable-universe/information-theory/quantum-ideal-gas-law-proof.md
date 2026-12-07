@@ -25,4 +25,4 @@ $$
 
 $\square$
 
-A shift of $\ln z_q$ independent of $V_q$ at fixed $T_q$ leaves $\partial F_q/\partial V_q$ unchanged, so the anomaly-corrected form of the statement needs a $V_q$-dependent boundary term whose volume derivative is $NT_q\hbar_q^2\langle\mathfrak{S}_q\rangle/([2]_qV_q)$.
+A shift of $\ln z_q$ independent of $V_q$ at fixed $T_q$ leaves $\partial F_q/\partial V_q$ unchanged, so the anomaly-corrected form of the statement needs a $V_q$-dependent boundary term whose volume derivative is $NT_q\hbar_q^2\langle\mathfrak{S}^{\mathrm{ex}}_q\rangle/([2]_qV_q)$.

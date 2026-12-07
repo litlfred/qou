@@ -15,7 +15,7 @@
   "title": "Reverse limit $q \\to \\infty$ — symmetric counterpart of Kashiwara crystal $q \\to 0$ via bar involution (algebraic fragment)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",
-    "papers/quantum-observable-universe/blocks/prop-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
   ],
   "cites": [
     "references/kashiwara1991",

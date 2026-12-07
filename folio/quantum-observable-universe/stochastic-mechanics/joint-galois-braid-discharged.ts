@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BringsSurface.JointGaloisBraidDischarged.joint_action_discharged",
     validation: "not_checked",
   },
-  uses: ["conj:joint-galois-braid-figure-8-verified"],
+  uses: [],
   cites: [],
   tags: [
     "joint-action",
@@ -20,6 +20,7 @@ export default proposition({
     "theorem-level",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:joint-galois-braid-figure-8-verified` from uses: the commutation is proved from the stated central-factorisation and conjugation hypotheses; the figure-eight case is a special case, not an input." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration joint_action_discharged proves the commutation from an injective product decomposition on which the two actions move separate factors, carried as fields of JointGaloisBraidDecomposition; the existence of that decomposition for H_q^(n,K) is not formalised." },
     {
       kind: "note",

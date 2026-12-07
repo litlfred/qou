@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kenyon-wilson2011",
+  "type": "article-journal",
+  "title": "Boundary partitions in trees and dimers",
+  "author": [
+    {
+      "family": "Kenyon",
+      "given": "Richard W."
+    },
+    {
+      "family": "Wilson",
+      "given": "David B."
+    }
+  ],
+  "container-title": "Transactions of the American Mathematical Society",
+  "volume": "363",
+  "issue": "3",
+  "page": "1325-1364",
+  "issued": {
+    "date-parts": [
+      [
+        2011
+      ]
+    ]
+  },
+  "DOI": "10.1090/S0002-9947-2010-04964-5",
+  "URL": "https://arxiv.org/abs/math/0608422",
+  "note": "arXiv:math/0608422v4; full PDF + TeX source held in litlfred/qou-private@dc17d28b05a1:library/arxiv-math-0608422v4/. Connects circular-planar Dirichlet-to-Neumann response matrices (Schur complement Lambda = Delta/K), grove partition polynomials, and Temperley-Lieb meander matrices M_q (Jones 1983). Snapshot: folio/bib-qa-images/kenyon-wilson2011.png.",
+  "library": {
+    "docId": "kenyon-wilson2011",
+    "dir": "library/kenyon-wilson2011",
+    "stage": "candidates",
+    "pages": 46,
+    "arxiv": "math/0608422v4",
+    "pdf": "library/kenyon-wilson2011/kenyon-wilson2011.pdf"
+  }
+}

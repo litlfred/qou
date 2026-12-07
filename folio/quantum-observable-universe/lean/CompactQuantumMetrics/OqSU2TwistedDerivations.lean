@@ -1,4 +1,5 @@
 import CompactQuantumMetrics.OqSU2Characters
+import CompactQuantumMetrics.HaarMomentKernel
 
 /-!
 # Twisted derivations of `O_q(SU(2))` and the jump of `Aut⊗(τ)` at `q = 1`
@@ -131,8 +132,10 @@ theorem twistedDerivation_offDiag_forces (φ : OqSU2 K q →ₗ[K] K)
 /-- **Haar is fixed by its modular automorphism**, `h ∘ σ = h`, for `q² ≠ 1`. -/
 theorem haarState_modularAut (hq : (q : K) ^ 2 ≠ 1) (x : OqSU2 K q) :
     haarState q (modularAut q x) = haarState q x := by
-  rw [modularAut_eq_twoSided, AlgHom.comp_apply, haarState_leftTrans_char q hq,
-    haarState_rightTrans_char q hq]
+  have hu : IsUnit ((q : K) ^ 2 - 1) := (sub_ne_zero.mpr hq).isUnit
+  rw [modularAut_eq_twoSided, AlgHom.comp_apply]
+  exact (zeroWeightFunctional_leftTrans_char q _ hu _ _).trans
+    (zeroWeightFunctional_rightTrans_char q _ hu _ _)
 
 end field
 

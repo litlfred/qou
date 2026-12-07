@@ -102,7 +102,10 @@ be conflated:
 
 1. the sum rule above, which is proved;
 2. $\mathrm{Vol}(S^3 \setminus 5_2) = 3\,D(y_1)$, a statement about a
-   hyperbolic manifold, which is not proved here;
+   hyperbolic manifold. By
+   [Thurston's volume formula](#prop:thurston-volume-additivity) it reduces
+   to identifying the geometric solution of the gluing equations of the
+   complement, which is not proved here;
 3. $\lim_{N} \frac{2\pi}{N}\log\langle 5_2\rangle_N =
    \mathrm{Vol}(S^3 \setminus 5_2)$, the volume conjecture for $5_2$ —
    Ohtsuki's theorem \cite{ohtsuki2016}, untouched.

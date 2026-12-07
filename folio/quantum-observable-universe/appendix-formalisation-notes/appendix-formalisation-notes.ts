@@ -27,6 +27,9 @@ export default chapter({
       blocks: [
         "formalisation-coverage",
         "commring-constructivist-trust-boundary",
+        "q-step-identities",
+        "q-step-identities-proof",
+        "base-ring-normalisation-constraint",
         "q-beta-bar-even-kernel-typeclass",
         "mass-side-kernel-formalize-first-gates",
         "mass-tower-deeper-fillers",

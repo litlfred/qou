@@ -1,0 +1,251 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-0706.3077v2",
+ "source": {
+  "file": "arxiv-0706.3077v2.pdf",
+  "sha256": "9dbd98ab032303253d0cc71185b30a4d563d845ea33e043e9d101df0ac904817",
+  "bytes": 160839,
+  "pages": 5,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T18:38:09Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "0706.3077",
+   "version": "2",
+   "primary_class": "cond-mat.stat-mech",
+   "stamp_date": "10 Jul 2007"
+  },
+  "doi": null,
+  "title": "Exact solution of the Faddeev-Volkov model",
+  "authors_raw": "Vladimir V. Bazhanov, Vladimir V. Mangazeev, and Sergey M. Sergeev",
+  "title_lines": [
+   "Exact solution of the Faddeev-Volkov model"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181023130106-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Exact solution of the Faddeev-Volkov model",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "text": "Exact solution of the Faddeev-Volkov model",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "6 inferred entries, 83% of them starting on page(s) 2, 3 of 5 \u2014 a list found ON a page, not the document's structure",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (6 inferred entries, 83% of them starting on page(s) 2, 3 of 5 \u2014 a list found ON a page, not the document's structure): one section per page.",
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The square lattice (solid lines) and its medial \u201crapidity\u201d lattice (dashed lines)",
+   "page": 1,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "1"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Two types of Boltzmann weights",
+   "page": 1,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "1"
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Star-triangle relation",
+   "page": 2,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "2"
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "Arrangement of the \u03c1and \u03c8-variables around a four-edge star",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Types of faces containing white and black sites",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "The function W\u03c0/2(s) for \u03b7 = 0.30 and 0.06",
+   "page": 3,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "3"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 4431,
+   "n_words": 676,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 3523,
+   "n_words": 750,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 3671,
+   "n_words": 740,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 4281,
+   "n_words": 765,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 1411,
+   "n_words": 230,
+   "label_start": "5",
+   "label_end": "5"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 6,
+  "toc_inferred_mean_confidence": 0.0,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "regex",
+  "figure_entries": 6,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 5,
+  "chars_total": 17317,
+  "furniture_lines_stripped": 4
+ }
+}

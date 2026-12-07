@@ -134,7 +134,8 @@ def part2():
 def main():
     res = {"part1_jimbo_mass_traces": part1(), "part2_drinfeld_associator_independence": part2()}
     witness = {"computation": "hadic-lepton-trace-mzv", "engine": "sympy " + sp.__version__,
-               "exact": True, "measured_values_used": False, "results": res}
+               "exact": True, "measured_values_used": False, "results": res,
+               "q0Anchor": "independent", "q0AnchorReason": "exact symbolic h-adic series in sympy; no q0 is read"}
     path = Path(__file__).with_name("hadic-lepton-trace-mzv.witness.json")
     path.write_text(json.dumps(witness, indent=2) + "\n")
     print(json.dumps(res, indent=2))

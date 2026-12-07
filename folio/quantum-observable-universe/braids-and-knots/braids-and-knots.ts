@@ -35,6 +35,7 @@ export default chapter({
         "categorical-braiding-intro",
         "braid-action-tensor",
         "braid-action-tensor-proof",
+        "braid-relations-as-structure-laws",
         "why-b3",
         "categorical-boson-fermion",
         "symmetric-quotient-colour",
@@ -125,11 +126,15 @@ export default chapter({
             "markov-moves-brane-tower",
             "polygonal-link-type",
             "topological-vs-pl-link-type",
+            "alexander-theorem",
+            "markov-theorem",
             "markov-trace-ambient-s3",
             "closure-unseen-subword",
             "braid-closure-physical-reading",
             "substrate-massive-regime",
             "tl-is-the-xxz-chain",
+            "exclusion-forces-convention-d",
+            "stationary-measure-is-pivotal-trace",
             "chi-sym-alt-closed-form",
           ],
         }),
@@ -221,6 +226,26 @@ export default chapter({
     }),
 
     section({
+      title: "Quantum integers at a root of unity",
+      label: "sec:quantum-integers-root-of-unity",
+      blocks: [
+        "quantum-integer-steinberg-factorisation",
+        "uqsl2-roots-of-unity-sources",
+      ],
+    }),
+
+    // Closed braids in the solid torus (front F7, owner paste P14/P15, 2026-11-30).
+    section({
+      title: "Closed braids in the solid torus",
+      label: "sec:closed-braid-geometry",
+      blocks: [
+        "braid-closure-geometry",
+        "braid-closure-geometry-proof",
+        "braid-closure-sim",
+      ],
+    }),
+
+    section({
       title: "Universal enveloping algebras and quantum groups",
       label: "sec:enveloping-algebras",
       blocks: [
@@ -238,6 +263,15 @@ export default chapter({
         "r-matrix-braiding-structure",
         "r-matrix-braiding",
         "divided-power-and-q-exponential-tangent-dictionary",
+        "colour-tower-ladder",
+        "braid-operation-dispersion-table-data",
+        "pair-determines-dispersion-lit",
+        "colour-ladder-massive-kenyon-chain",
+        "colour-ladder-massive-kenyon-chain-proof",
+        "braid-stiffness-damping",
+        "braid-stiffness-damping-proof",
+        "braid-mechanics-reading",
+        "facet-capacitor-reading",
         "pontryagin-dual-coxeter-character",
         "pontryagin-dual-coxeter-character-proof",
       ],
@@ -351,5 +385,20 @@ export default chapter({
     //   crystal & isospin & chirality (~9) / beta-stability closure
     //   (~12). All within the 3-18 band.
 
+
+    // ── Arithmetic of the braid towers ───────────────────────────────
+    // Finite, kernel-checked arithmetic (owner, 2026-12-03, issue #11010).
+    // Moved here from the q-Langlands chapter, which moves to the
+    // speculative paper (owner decision 2026-12-03).
+    section({
+      title: "Arithmetic of the braid towers",
+      label: "sec:arithmetic-braid-towers",
+      blocks: [
+        "arithmetic-braid-towers-intro",
+        "bring-frobenius-traces",
+        "bring-frobenius-traces-proof",
+        "braid-prime-tests-are-frobenius-tests",
+      ],
+    }),
   ],
 });

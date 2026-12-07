@@ -1,0 +1,25 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "conway-sloane1991",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "5ab0558091db18080a84555ebe792a5bbca554f6cf7eb78986a943d175b3af12",
+  "file": "conway-sloane1991.pdf"
+ },
+ "provenance": {
+  "title": null,
+  "authors": null,
+  "arxiv": null,
+  "doi": null
+ },
+ "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
+ "summary": {
+  "candidates": 0,
+  "by_kind": {},
+  "formalization_candidates": 0
+ },
+ "candidates": [],
+ "sections_withheld": "Full-text sections/ kept out of public qou pending owner decision (non-arXiv, publisher copyright); regenerate from the PDF in litlfred/qou-private uploads/ with cat-harness-tools/scripts/pdf-structure.py."
+}

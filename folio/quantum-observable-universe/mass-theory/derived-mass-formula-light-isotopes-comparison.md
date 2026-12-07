@@ -1,5 +1,5 @@
 The constituent baseline $Z \mathfrak{m}_{\mathfrak{p}} + N \mathfrak{m}_{\mathfrak{n}} + Z m_e$
-uses CODATA values, and the formula is evaluated at
+uses CODATA \cite{codata2018} values, and the formula is evaluated at
 $q_0 = 1.1099785955541805\ldots$, the value of $q$ fixed by the CODATA-2018
 muon mass.
 

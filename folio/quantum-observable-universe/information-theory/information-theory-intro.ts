@@ -1,6 +1,6 @@
-import { prose } from "../../schema/builders";
+import { introduction } from "../../schema/builders";
 
-export default prose({
+export default introduction({
   label: "sec:info-theory-intro",
   meta: { position: "opening" },
   // Literary epigraph (Rucker) at the head of the opening. It sets the tone

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kennelly1899",
+  "type": "article-journal",
+  "title": "The equivalence of triangles and three-pointed stars in conducting networks",
+  "author": [
+    {
+      "family": "Kennelly",
+      "given": "A. E."
+    }
+  ],
+  "container-title": "Electrical World and Engineer",
+  "volume": "34",
+  "page": "413-414",
+  "issued": {
+    "date-parts": [
+      [
+        1899
+      ]
+    ]
+  },
+  "note": "Cited in the module docstrings of lean/MathlibExt/Electrical (front F7, 2026-11-30); metadata as given there."
+}

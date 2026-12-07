@@ -29,29 +29,49 @@ namespace QOU.Observations.ElectronWeightAdditivity
 
 open QOU.QBeta.WeightSpaceMarkov QOU.QBeta.E0WeightCandidates
 
-/-- The electron's convention-D trace, `τ_e = q³(q⁴+1)/(q²+1)²`. -/
-def tauE {R : Type*} [Field R] (q : R) : R := q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
+/-- The electron's convention-D trace, `τ_e = q³(q⁴+1)/(q²+1)²`, over any commutative ring
+(`/` read as `* Ring.inverse`, the quotient over a field). -/
+noncomputable def tauE {R : Type*} [CommRing R] (q : R) : R :=
+  q ^ 3 * (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
+
+/-- Over a field, `tauE` is the quotient `q³(q⁴+1)/(q²+1)²`. -/
+theorem tauE_eq_div {R : Type*} [Field R] (q : R) :
+    tauE q = q ^ 3 * (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 := by
+  rw [tauE, Ring.inverse_eq_inv, div_eq_mul_inv]
 
 /-- `tauE` is the convention-D trace of the ruled electron word `σ₀σ₁σ₀`. -/
 theorem tauE_eq_trace {R : Type*} [Field R] (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) = tauE q :=
-  tau_electron q hq hq2
+    tauD3 q (q ^ 3) (r21a q * r21b q * r21a q) = tauE q := by
+  rw [tauE_eq_div]; exact tau_electron q hq hq2
 
 /-- `tauE = q³·y₍₃₎`: framing (writhe 3) times the one-row Ocneanu weight. -/
 theorem tauE_eq_framing_mul_y3 {R : Type*} [Field R] (q : R) (hq : q ≠ 0)
     (hq2 : q ^ 2 + 1 ≠ 0) : tauE q = q ^ 3 * y3 q := by
   have hs : q + q⁻¹ ≠ 0 := by
     intro h; apply hq2; field_simp at h; linear_combination h
-  unfold tauE y3
+  rw [tauE_eq_div]
+  unfold y3
   field_simp
   ring
 
-/-- Classical value `τ_e(1) = 1/2` (`2^{c−n}`, `c = 2`, `n = 3`). -/
-theorem tauE_one {R : Type*} [Field R] [CharZero R] : tauE (1 : R) = 1 / 2 := by
-  unfold tauE; norm_num
+/-- Classical value `τ_e(1) = 1/2` (`2^{c−n}`, `c = 2`, `n = 3`), in any commutative ring
+where `2` is invertible. -/
+theorem tauE_one {R : Type*} [CommRing R] [Invertible (2 : R)] : tauE (1 : R) = ⅟2 := by
+  have h : (2 : R) * ⅟2 = 1 := mul_invOf_self _
+  have h4 : Ring.inverse ((1 + 1 : R) ^ 2) = ⅟2 * ⅟2 :=
+    Ring.inverse_unit (⟨(1 + 1 : R) ^ 2, ⅟2 * ⅟2, by linear_combination (2 * ⅟2 + 1 : R) * h,
+      by linear_combination (2 * ⅟2 + 1 : R) * h⟩ : Rˣ)
+  unfold tauE
+  norm_num at h4 ⊢
+  rw [h4]
+  linear_combination (⅟2 : R) * h
+
+/-- Over a field of characteristic zero, `τ_e(1) = 1/2`. -/
+theorem tauE_one_div {R : Type*} [Field R] [CharZero R] : tauE (1 : R) = 1 / 2 := by
+  rw [tauE_eq_div]; norm_num
 
 /-- **A linear chart is additive on a pair exactly when the weight is `2`.** -/
-theorem linear_chart_additive_iff {R : Type*} [Field R] (Λ t : R) (hΛ : Λ ≠ 0) (ht : t ≠ 0) :
+theorem linear_chart_additive_iff {R : Type*} [CommRing R] [IsDomain R] (Λ t : R) (hΛ : Λ ≠ 0) (ht : t ≠ 0) :
     Λ * (t * t) = Λ * t + Λ * t ↔ t = 2 := by
   constructor
   · intro h
@@ -64,15 +84,14 @@ theorem linear_chart_additive_iff {R : Type*} [Field R] (Λ t : R) (hΛ : Λ ≠
 variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 
 theorem tauE_pos (q : R) (hq : 0 < q) : 0 < tauE q := by
-  unfold tauE; positivity
+  rw [tauE_eq_div]; positivity
 
 /-- **`τ_e < 1` on `1 ≤ q ≤ 6/5`.** With `q = 1 + t`,
 `(q²+1)² − q³(q⁴+1) = 2 − 2t − 16t² − 32t³ − 34t⁴ − 21t⁵ − 7t⁶ − t⁷`. -/
 theorem tauE_lt_one (q : R) (h1 : 1 ≤ q) (h2 : q ≤ 6 / 5) : tauE q < 1 := by
   have hq : 0 < q := by linarith
   have hd : 0 < (q ^ 2 + 1) ^ 2 := by positivity
-  unfold tauE
-  rw [div_lt_one hd]
+  rw [tauE_eq_div, div_lt_one hd]
   obtain ⟨t, rfl⟩ : ∃ t, q = 1 + t := ⟨q - 1, by ring⟩
   have ht0 : 0 ≤ t := by linarith
   have ht5 : t ≤ 1 / 5 := by linarith

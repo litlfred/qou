@@ -1,0 +1,137 @@
+q0 = 1.109978582751380807591669  h = 0.2090602987956393154308  z = 0.6126880371464652515958  zbar = 0.403627738350825936165  dps = 70
+[2] = 2.010896866707122299752  [4] = 4.109682411207941161761
+
+== ITEM 1: the R-list under w -> w l_n, l = c sigma + d (exact in q) ==
+  zbar = tau(s^-1) = 1/(q*(q**2 + 1))
+  general letter: R_(n+1) = (c^2 + d^2 + (c^2 h + 2cd) z)/(cz + d)^2  (independent of x)
+  S+ (l = s):     R_+ = (q**2 + 1)*(q**4 + 1)/q**6   R_+/([4] q^-3) - 1 = 0
+  S- (l = s^-1):  R_- = (q**2 + 1)*(q**4 + 1)   R_-/([4] q^+3) - 1 = 0
+  R_+ R_- = [4]^2: True;  R_-/R_+ = q**6
+  numeric R_+ = 3.005138306398279069885  R_- = 5.620203730734217886816  (F5 MAP 7: 3.0051383064, 5.62020373073)
+  derivation: x'^+x' = l^+ y l with y = x^+x in H_n; tau(l^+ y l) = tau(y l l^+) = tau(y) tau(l l^+)
+  by cyclicity + Markov (l l^+ = l^2 for real letters: a CLASP sigma^2, not a stabilisation).
+           p S+ s                 max|R_k' - R_k|_(k<=3) =  3.62e-71   R_4 = 3.005138306398279  |R_4 - formula| = 3.62e-71
+           p S- s^-1              max|R_k' - R_k|_(k<=3) =  7.24e-71   R_4 = 5.620203730734218  |R_4 - formula| = 1.45e-70
+           p pn bond letter       max|R_k' - R_k|_(k<=3) =  3.62e-71   R_4 = 3.914089599930933  |R_4 - formula| = 7.24e-71
+           p l = 2s + 1/3         max|R_k' - R_k|_(k<=3) =  3.62e-71   R_4 = 2.239232553601838  |R_4 - formula| = 7.24e-71
+           n S+ s                 max|R_k' - R_k|_(k<=3) =  7.24e-71   R_4 = 3.005138306398279  |R_4 - formula| = 3.62e-71
+           n S- s^-1              max|R_k' - R_k|_(k<=3) =  8.15e-71   R_4 = 5.620203730734218  |R_4 - formula| = 1.45e-70
+           n pn bond letter       max|R_k' - R_k|_(k<=3) =  1.45e-70   R_4 = 3.914089599930933  |R_4 - formula| = 3.62e-71
+           n l = 2s + 1/3         max|R_k' - R_k|_(k<=3) =  7.24e-71   R_4 = 2.239232553601838  |R_4 - formula| = 1.09e-70
+  random H_3 S+ s                 max|R_k' - R_k|_(k<=3) =  3.62e-71   R_4 = 3.005138306398279  |R_4 - formula| = 3.62e-71
+  random H_3 S- s^-1              max|R_k' - R_k|_(k<=3) =  7.24e-71   R_4 = 5.620203730734218  |R_4 - formula| = 0.0
+  random H_3 pn bond letter       max|R_k' - R_k|_(k<=3) =  7.24e-71   R_4 = 3.914089599930933  |R_4 - formula| = 7.24e-71
+  random H_3 l = 2s + 1/3         max|R_k' - R_k|_(k<=3) =  1.81e-71   R_4 = 2.239232553601838  |R_4 - formula| = 3.62e-71
+  => earlier R_k are untouched EXACTLY; the move appends one universal R_(n+1).
+
+  diagnostic, conjugation x -> s_0 x s_0^-1 (Markov's other move; not in ruling (ii)):
+             p: R = ['1.0', '1.077876595', '3.521303469'] -> ['1.0', '1.077876595', '3.506713095']   tau equal: True
+      A0 Sum f(R_k)                    delta = -0.0062679870702304
+      (a) drop Markov strands          delta = -0.0062679870702304
+      (b) Sum f(R_k/[4])               delta = -0.0025684012447726
+      (c) Sum[D(R_k/[4]) - D(q^3)]     delta = 0.00065135476105324
+    random H_3: R = ['1.0', '1.546835831', '1.797644223'] -> ['1.0', '1.546835831', '1.810301768']   tau equal: True
+      A0 Sum f(R_k)                    delta = 0.0072444666877449
+      (a) drop Markov strands          delta = 0.0072444666877449
+      (b) Sum f(R_k/[4])               delta = 0.0025553583989377
+      (c) Sum[D(R_k/[4]) - D(q^3)]     delta = -0.0057876063977328
+
+== ITEM 2: invariance of the candidates (delta = F(x l_n, n+1) - F(x, n)) ==
+  (a): delta_S+ = f(R_+) - f(R_+) = 0 by construction; element-level only via the test R_k in {R_+, R_-}
+  (b): delta_S+ = f(q^-3) = 0.6290912101938154165932   delta_S- = f(q^3) = 1.066091798841592894638   (f > 0: never 0)
+  (c): delta_S+- = D(q^-+3) - D(q^3) = 0 since D(t) = D(1/t);  [4] is the UNIQUE c with R_+/c = (R_-/c)^-1 (c^2 = R_+ R_-)
+       D(q^3) = 1.695183009035408311231;  closed: 2f(1) + (9/4) h ln q = 1.695183009035408311231  (dual-nome error O(e^(-pi^2/ln q)))
+  (d) ring mass m = [2]^n q^(-2 wr) tau applied to the norm tau(x^+x) (a braid of writhe 2 wr(x)):
+      m(x'^+x')/m(x^+x): S+ (q**4 + 1)/q**5   S- q*(q**4 + 1)   (equal: False)
+      inside R_k the per-presentation factor [2]^n q^(-2wr) is common to every N_k and cancels;
+      the clasp sigma^2 in x'^+x' is a Hopf meridian, not a stabilisation, so the ring mass cannot absorb it.
+
+  exact move test on nucleus elements (F3b piece factorisation; S+/S- append the letter on generator n-1):
+  cand                             nucleus move  delta
+  A0 Sum f(R_k)                          p   S+       1.94391   (twice: 3.88782)
+  (a) drop Markov strands                p   S+           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                     p   S+      0.629091   (twice: 1.25818)
+  (c) Sum[D(R_k/[4]) - D(q^3)]           p   S+           0.0   (twice: 0.0)
+  A0 Sum f(R_k)                          p   S-       2.96836   (twice: 5.93672)
+  (a) drop Markov strands                p   S-           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                     p   S-       1.06609   (twice: 2.13218)
+  (c) Sum[D(R_k/[4]) - D(q^3)]           p   S-   1.81114e-71   (twice: 3.62227e-71)
+  S0 (x (x) 1) on (c)                    p   S0  0.951505987552  (= D(1/[4]) - D(q^3) = 0.951505987552; not a symmetry, ruling (ii))
+  A0 Sum f(R_k)                         2H   S+       1.94391   (twice: 3.88782)
+  (a) drop Markov strands               2H   S+           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                    2H   S+      0.629091   (twice: 1.25818)
+  (c) Sum[D(R_k/[4]) - D(q^3)]          2H   S+           0.0   (twice: 0.0)
+  A0 Sum f(R_k)                         2H   S-       2.96836   (twice: 5.93672)
+  (a) drop Markov strands               2H   S-           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                    2H   S-       1.06609   (twice: 2.13218)
+  (c) Sum[D(R_k/[4]) - D(q^3)]          2H   S-           0.0   (twice: 0.0)
+  S0 (x (x) 1) on (c)                   2H   S0  0.951505987552  (= D(1/[4]) - D(q^3) = 0.951505987552; not a symmetry, ruling (ii))
+  A0 Sum f(R_k)                        4He   S+       1.94391   (twice: 3.88782)
+  (a) drop Markov strands              4He   S+           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                   4He   S+      0.629091   (twice: 1.25818)
+  (c) Sum[D(R_k/[4]) - D(q^3)]         4He   S+           0.0   (twice: 0.0)
+  A0 Sum f(R_k)                        4He   S-       2.96836   (twice: 5.93672)
+  (a) drop Markov strands              4He   S-           0.0   (twice: 0.0)
+  (b) Sum f(R_k/[4])                   4He   S-       1.06609   (twice: 2.13218)
+  (c) Sum[D(R_k/[4]) - D(q^3)]         4He   S-           0.0   (twice: 7.24454e-71)
+  S0 (x (x) 1) on (c)                  4He   S0  0.951505987552  (= D(1/[4]) - D(q^3) = 0.951505987552; not a symmetry, ruling (ii))
+
+  (b') unitary dagger sigma^+ = sigma^-1 at real q:
+    sigma^2 = 1 + h sigma, applying + gives sigma^-2 = 1 + h sigma^-1, but sigma^-2 = 1 - h sigma^-1:
+    the map needs h -> -h (q -> 1/q, i.e. |q| = 1). At the real pin it is not an anti-automorphism,
+    so (b') is ill-posed, not merely non-invariant. Basis-level implementation T_w -> T_w^-1 on p:
+    S+: max|dR_k|(k<=3) = 7.24e-71  R_4 = 2.663920123374309  vs 1/tau(l)^2 = 2.663920123374309 (would hold for an anti-automorphism)
+    S-: max|dR_k|(k<=3) = 1.09e-70  R_4 = 5.102250480915872  vs 1/tau(l)^2 = 6.138156980552564 (would hold for an anti-automorphism)
+
+== ITEM 3: values per nucleon (atom / free), and the bond decomposition under (c) ==
+   nuc  tag |           A0/A          (a)/A          (b)/A            (c)/A       (c)Gauss/A
+     p atom |  3.87333437742  3.87333437742  1.19855142587  1.76252426698  1.76252426698
+     p free |  3.87333437742  3.87333437742  1.19855142587  1.76252426698  1.76252426698
+     n atom |  4.48181291956  4.48181291956   1.4613178145  1.80748126824  1.80748126824
+     n free |  4.48181291956  4.48181291956   1.4613178145  1.80748126824  1.80748126824
+    2H atom |   4.9350359924   4.9350359924  1.60983680405  1.28530512048  1.28530512048
+    2H free |  4.17757364849  4.17757364849  1.32993462019  1.78500276761  1.78500276761
+    2H free-atom per nucleon: A0 -0.7574623439  (a) -0.7574623439  (b) -0.2799021839  (c) 0.4996976471  (c) 0.4996976471
+   4He atom |  5.37284700765  4.14477916315  1.77868220455  1.05940095027  1.05940095027
+   4He free |  4.17757364849  4.17757364849  1.32993462019  1.78500276761  1.78500276761
+   4He free-atom per nucleon: A0 -1.195273359  (a) 0.03279448534  (b) -0.4487475844  (c) 0.7256018173  (c) 0.7256018173
+   12C atom |  5.66472101781  3.61794127699  1.89124580489 0.908798170129 0.908798170129
+   12C free |  4.17757364849  4.17757364849  1.32993462019  1.78500276761  1.78500276761
+   12C free-atom per nucleon: A0 -1.487147369  (a) 0.5596323715  (b) -0.5613111847  (c) 0.8762045975  (c) 0.8762045975
+  bond strands under (c): D(R_b/[4]) - D(q^3) per bond letter (free strand: D(1/[4]) - D(q^3)):
+    pn bond letter c s + d: c = 1.0, d = -0.104458247769726289  (d + h/2 = 7.19016e-5)
+    s (pp/nn)          R = 3.0051383063983  (c)-term = 0.0
+    s^-1               R = 5.6202037307342  (c)-term = 1.8111358157653e-71
+    pn letter          R = 3.9140895999309  (c)-term = -0.047889306701591
+    free (R = 1)       R = 1                 (c)-term = 0.95150598755218
+  so under (c): (free - atom) = Sum over bonds [D(1/[4]) - D(R_b/[4])]; a s^{+-1} bond is a Markov
+  stabilisation and contributes D(1/[4]) - D(q^3) exactly; only the pn letter carries structure.
+  R_+ - [4]/q^3 = -3.62e-71: R_+ is the electron ring mass m_e (Lean ElectronRingMassReading.massE_eq; F6 .lean ratio_pos_eq_massE)
+
+== ITEM 4: where the closure is cut open (cyclic rotations of the word = conjugations) ==
+  p: 11 cut points; max|tau - tau_0| = 2.72e-71 (link invariant)
+    cut  0: R = ['1.0', '1.077876595', '3.521303469']  Sum f(R) = 3.8733343774189  F_c = 1.7625242669779
+    cut  1: R = ['1.0', '1.077876595', '3.710350847']  Sum f(R) = 3.9534355044301  F_c = 1.7557991038849
+    cut  2: R = ['1.0', '4.012408661', '1.093406789']  Sum f(R) = 4.0878831253482  F_c = 1.7317748195048
+    cut  3: R = ['1.0', '4.012408661', '1.097200087']  Sum f(R) = 4.0904479576495  F_c = 1.7271870042886
+    cut  4: R = ['1.0', '1.106873806', '3.630650572']  Sum f(R) = 3.9395362634543  F_c = 1.7230186776716
+    cut  5: R = ['1.0', '1.106873806', '3.432623063']  Sum f(R) = 3.854663544443  F_c = 1.73155813502
+    cut  6: R = ['1.0', '1.023480583', '3.700312694']  Sum f(R) = 3.9120069598447  F_c = 1.8268542850924
+    cut  7: R = ['1.0', '1.023480583', '3.858735661']  Sum f(R) = 3.9776873235857  F_c = 1.8233277960539
+    cut  8: R = ['1.0', '1.023480583', '3.858735661']  Sum f(R) = 3.9776873235857  F_c = 1.8233277960539
+    cut  9: R = ['1.0', '1.077876595', '3.664001094']  Sum f(R) = 3.9339846758444  F_c = 1.7571655591251
+    cut 10: R = ['1.0', '1.077876595', '3.506713095']  Sum f(R) = 3.8670663903486  F_c = 1.7631756217389
+  p: spread over cut points  Sum f(R): 0.2357844132   F_c: 0.1038356074
+  n: 11 cut points; max|tau - tau_0| = 9.06e-72 (link invariant)
+    cut  0: R = ['1.0', '1.052499665', '5.131250342']  Sum f(R) = 4.4818129195624  F_c = 1.8074812682436
+    cut  1: R = ['1.0', '1.052499665', '5.650898185']  Sum f(R) = 4.6609582061912  F_c = 1.8335969664655
+    cut  2: R = ['1.0', '6.017343249', '1.137814282']  Sum f(R) = 4.8395859924536  F_c = 1.752301048225
+    cut  3: R = ['1.0', '6.017343249', '1.145034575']  Sum f(R) = 4.8444087032466  F_c = 1.7441826383484
+    cut  4: R = ['1.0', '1.098177485', '5.470870254']  Sum f(R) = 4.6310052777838  F_c = 1.766720579672
+    cut  5: R = ['1.0', '1.098177485', '4.933370593']  Sum f(R) = 4.4420763621139  F_c = 1.742437660208
+    cut  6: R = ['1.0', '1.003253352', '5.354263783']  Sum f(R) = 4.525939313386  F_c = 1.8843941058329
+    cut  7: R = ['1.0', '1.003253352', '5.354263783']  Sum f(R) = 4.525939313386  F_c = 1.8843941058329
+    cut  8: R = ['1.0', '1.003253352', '5.354263783']  Sum f(R) = 4.525939313386  F_c = 1.8843941058329
+    cut  9: R = ['1.0', '1.052499665', '5.077432349']  Sum f(R) = 4.4627075308789  F_c = 1.8051919712295
+    cut 10: R = ['1.0', '1.052499665', '4.950729832']  Sum f(R) = 4.4172949539907  F_c = 1.8001584158963
+  n: spread over cut points  Sum f(R): 0.4271137493   F_c: 0.1419564456

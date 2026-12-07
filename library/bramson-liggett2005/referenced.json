@@ -1,0 +1,115 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Exclusion processes in higher dimensions: stationary measures and convergence",
+    "version": "published version (page 1)",
+    "document_number": "The Annals of Probability 33(6), 2255–2313, DOI 10.1214/009117905000000341",
+    "date": "2005",
+    "publisher": "Institute of Mathematical Statistics"
+  },
+  "source": {
+    "file": "litlfred/qou-private@2ec34800a11a:uploads/009117905000000341.pdf",
+    "sha256": "1606b3fa7d950c2ffe8c685ca99b0235e441d20436c9a39bbb1f2f3f94a71bb4",
+    "bytes": 525479,
+    "mtime": "2026-11-30T22:52:59Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Introduction.",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "Product stationary measures: the general case.",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "Product stationary measures on S=Zd.",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "Product stationary measures on trees.",
+      "page": 12
+    },
+    {
+      "level": 1,
+      "title": "Stationary profile measures-necessary conditions for existence.",
+      "page": 15
+    },
+    {
+      "level": 1,
+      "title": "Properties of stationary profile measures.",
+      "page": 23
+    },
+    {
+      "level": 2,
+      "title": "Sketch of proof of (b).",
+      "page": 25
+    },
+    {
+      "level": 1,
+      "title": "Convergence to stationary profile measures.",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "Characterization of limits.",
+      "page": 38
+    },
+    {
+      "level": 2,
+      "title": "Uniqueness of sigma.",
+      "page": 41
+    },
+    {
+      "level": 1,
+      "title": "Hydrodynamics and local limits.",
+      "page": 43
+    },
+    {
+      "level": 1,
+      "title": "An example with local behavior depending on p(·).",
+      "page": 49
+    },
+    {
+      "level": 1,
+      "title": "Open problems.",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "APPENDIX",
+      "page": 56
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgment.",
+      "page": 58
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 58
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://doi.org/10.1214/009117905000000341"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner-rulings row 384 (2026-11-30): the copyright card on the six publisher-copyright uploads went unanswered, so its default stands and full text stays out of public qou; structure, claims and licence only. © Institute of Mathematical Statistics, 2005 (page 1)."
+  }
+}

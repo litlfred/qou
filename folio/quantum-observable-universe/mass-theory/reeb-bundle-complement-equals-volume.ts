@@ -1,7 +1,8 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:reeb-bundle-complement-equals-volume",
+export default conjecture({
+  label: "conj:reeb-bundle-complement-equals-volume",
+  renamedFrom: ["prop:reeb-bundle-complement-equals-volume"],
   lean: {
     ref: "qou:QOU.BraidsAndKnots.ReebBundleComplementEqualsVolume",
     validation: "not_checked",
@@ -22,6 +23,7 @@ export default proposition({
     "conj:mass-volume-factorization",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:mass-volume-factorization` (owner: propagation runs both ways). The statement is conditional on it and is not proved; the Lean `ReebBundleComplementEqualsVolume` is the identity as a predicate, not a theorem taking `MassVolumeFactorization` as a hypothesis. Flip back when `conj:mass-volume-factorization` is proved." },
     {
       kind: "note",
       date: "2026-08-07",

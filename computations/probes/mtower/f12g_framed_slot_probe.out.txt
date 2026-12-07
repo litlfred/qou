@@ -1,0 +1,19 @@
+== (ii) ribbon / twist ==
+  PASS K_m = q^-1 theta_(m-1)/theta_m, theta_m = q^(m(m+1)), m = 0..8
+  PASS prod_(m<j) K_m = q^(-j^2)  (cumulative twist = abelian Gaussian), j = 0..8
+
+== (i) cable / symmetriser normalisation ==
+  PASS (p;p)_j = q^(-j(j+1)/2) h^j [j]!, j = 0..7
+  PASS P_(S_j)(q^2) = q^(j(j-1)/2) [j]!  (Poincare polynomial of S_j)
+  PASS so x^j q^(-j^2)/(p;p)_j = (x/h)^j / P_(S_j)(q^2), j = 0..7
+  PASS j = 2: y = 1 + q sigma satisfies y^2 = P_(S_2)(q^2) y = (1 + q^2) y  (idempotent after dividing by P)
+
+== Euler's identity, numerically at proton q0 (60 dps) ==
+  PASS E(x) = Sum_j (x/h)^j / P_(S_j)(q^2) at x = 0.3, 1, 2.5
+
+== (iii) Doob walk weight tau(P_j) vs the cable weight 1/P_(S_j)(q^2) ==
+  tau(P_j) * P_(S_j)(q^2), j = 0..7: 1.0 1.0 1.6800706 4.2303392 15.018841 72.422882 462.72006 3849.7273
+  successive ratios (constant iff a fugacity rescaling maps one to the other): 1.0 1.6800706 2.5179532 3.5502686 4.8221353 6.3891418 8.319776
+  PASS NOT geometric: the walk's run weights are not E's cable weights for any fugacity
+
+  PASS 8  FAIL 0

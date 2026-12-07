@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-25T21:17:47.598693+00:00",
-  "commitSha": "00d0aa91d77bd9c21f2b1fcac9b98561543caf30",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-02T20:27:10.023621+00:00",
+  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "assertions": [
     {
       "name": "baseline_gate_vs_4404",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 8,
+  "durationMs": 10,
   "computation": "mu3-abs-choice-robustness",
   "scriptFile": "mu3_abs_choice_robustness_probe.py",
-  "scriptHash": "3f6ef7cddc33",
-  "scriptCommitSha": "fed69b1c4dc67a1d1651079a705c16bccad28084",
+  "scriptHash": "fe8226d3ca00",
+  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,14 +24,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
   },
   "invocation": {
     "argv": [
@@ -48,35 +49,35 @@
     "results": {
       "T": {
         "n_blocks": 30,
-        "n_negative_raw_chi": 8,
+        "n_negative_raw_chi": 16,
         "abs": {
-          "d2": "0.32783983234711737691",
-          "c3_MeV": "-1.3723314283506188152",
+          "d2": "0.073589402987155901854",
+          "c3_MeV": "-0.30804386944020143899",
           "submodular": false
         },
         "raw": {
-          "d2": "0.32783983234711737691",
-          "c3_MeV": "-1.3723314283506188152",
+          "d2": "0.041666624687916328323",
+          "c3_MeV": "-0.17441571441500325834",
           "submodular": false
         },
         "baseline_gate_ok": false,
-        "relative_shift": "0.0"
+        "relative_shift": "0.4337958592"
       },
       "3He": {
         "n_blocks": 30,
-        "n_negative_raw_chi": 8,
+        "n_negative_raw_chi": 15,
         "abs": {
-          "d2": "0.24697584011312590171",
-          "c3_MeV": "-1.0338362638975412683",
+          "d2": "0.069581811491642747609",
+          "c3_MeV": "-0.29126816612828593809",
           "submodular": false
         },
         "raw": {
-          "d2": "0.24697584011312590171",
-          "c3_MeV": "-1.0338362638975412683",
+          "d2": "0.035842101144852218884",
+          "c3_MeV": "-0.15003436741366698652",
           "submodular": false
         },
         "baseline_gate_ok": false,
-        "relative_shift": "0.0"
+        "relative_shift": "0.4848926698"
       }
     }
   },

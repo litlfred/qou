@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "beauduin2026-indicator-diagram-maximal-type",
+  "type": "article-journal",
+  "title": "The indicator diagram theory for maximal-type entire functions and the characterization of analytic continuability",
+  "author": [
+    {
+      "family": "Beauduin",
+      "given": "Kei"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2605.25400",
+  "note": "ACCESS: arXiv open page (v2, 3 Dec 2026 per its stamp); owner-supplied copy 2026-12-06, not placed in library/. UNVERIFIED: journal venue. Extends Polya indicator diagrams to maximal type; Section 7.1 extends the Carlson-Dufresnoy-Pisot theorem on analytic continuability of power series, 7.3 gives Ramanujan's master theorem. Cites Carlson's thesis. Relevance: Carlson analytic-continuation line, not the interpolation theorem."
+}

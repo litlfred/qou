@@ -25,6 +25,8 @@ export default proposition({
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
+    "prop:closed-braid-connected-sum",
+    "prop:milnor-total-curvature-bridge",
   ],
   cites: ["milnor1950", "birman1974"],
   tags: [

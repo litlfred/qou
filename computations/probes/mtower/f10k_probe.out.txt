@@ -1,0 +1,26 @@
+q0 = 1.109978582751380807591669
+
+== H2.1 tail-sum identity: Sum_k P(N>=k) g_k = E[Sum_(k<=N) g_k], exact (sympy, symbolic q, K = 6) ==
+  lhs - rhs = 0   (Lean tail_sum_finite)
+  Sum_k tau(P_k) = E[N+1] = [2]^2 (F12c); vacuum M_F(1) = [2]^2 f(1) = 3.32817771071
+
+== H2.2(i) per-level additivity A1 on a path of run length N: which readings add the slot costs? ==
+  tail-sum: a path with run N contributes Sum_(k<=N) g_k (one term per level traversed): additive (A1).
+  normalised w_k (T, F11c) reading E_T[g] = Sum_k P(N=k) g_k / ... : one term g_N per path: NOT additive.
+  top block only (g_K at the top level): one term per path: NOT additive.
+  check with g_k = 1: tail-sum = (7*q**12 + 27*q**10 + 55*q**8 + 69*q**6 + 55*q**4 + 27*q**2 + 7)/(q**12 + 6*q**10 + 15*q**8 + 20*q**6 + 15*q**4 + 6*q**2 + 1) (-> E[N+1] = [2]^2 as K -> oo); normalised measure = 1 per path.
+
+== H3.1 vacuum under piece-locality: M(A # U) = M(A) + M(U) and A # U = A force M(U) = 0 ==
+  M_F(U) = [2]^2 f(1) = 3.32817771071 != 0  -> F inconsistent with piece-locality (Lean vacuum_forced_zero)
+  M_S(U) = Sum w_k (f(1) - f(1)) = 0;  M_D(U) = 0: both consistent.
+
+== H3.2 sign: S = Sum w_k (f(x_k) - f(1)) <= 0 (x_k <= 1, f increasing); D = -S >= 0 ==
+  x = 0.1: f(x) - f(1) = -0.72543398
+  x = 0.5: f(x) - f(1) = -0.37442878
+  x = 0.99: f(x) - f(1) = -0.0069491833
+
+== H3.3 stabilisation: R^_1(W) vs R^_1(W s_n^(+-1)) (TL route, def unframing) ==
+  p: R^ = 4.03908097872   W s+ : 12.1379969718   W s- : 22.7004579853   ratios 3.0051383, 5.6202037
+  n: R^ = 5.44906329653   W s+ : 16.3751888464   W s- : 30.6248458682   ratios 3.0051383, 5.6202037
+  pn.R33^2: R^ = 16.4077361765   W s+ : 49.3075165052   W s- : 92.2148200719   ratios 3.0051383, 5.6202037
+  unknot as closure of s on 2 strands: R^_1 = 3.0051383064 (the 1-strand unknot has R^ = 1)

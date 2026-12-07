@@ -21,12 +21,17 @@ table is at the bottom.)
    build, merges, caches and validation are non-standard. Find the skill with
    `skill_list` / `skill_fetch`, or `ls skills/local/`, and follow it.
    Routing table: [`qou-skill-routing`](skills/local/qou-skill-routing.md).
-3. **Read the owner rulings:**
+3. **No project memory — read [`MEMORY.md`](MEMORY.md) first.** Durable
+   project knowledge goes to the KG, beans and the repo, never to chat-app /
+   project memory, which hides it from sibling agents (owner, 2026-12-06,
+   re-affirming 2026-11-21 and 2026-11-27). Coordinators and swarm managers
+   included.
+4. **Read the owner rulings:**
    [`docs/coordination/owner-rulings.md`](docs/coordination/owner-rulings.md).
    No project memory: when the owner rules, add a dated row there (verbatim
    words) in the same session and pass it to every running subagent
    (owner, 2026-11-21).
-4. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
+5. **Agent process rules live in the KG** (owner, 2026-11-27). The canonical
    statements are cat-harness
    [`req:agent-workflow`](https://github.com/litlfred/cat-harness/blob/main/skills/requirements/agent-workflow.json):
    questions on a card, never close with an open question, never self-merge,
@@ -41,12 +46,18 @@ table is at the bottom.)
 | **Precision:** ≤ 1 ppQ compute; σ_pred ≤ σ_exp/100 per observable; the muon pin is CODATA 2022. | [`precision-goals`](skills/local/precision-goals.md) |
 | **Ask the owner before changing content,** except precision increases and corpus-derived fixes. Overrides every older excise/sweep authorisation. | [`ask-owner-before-changing`](skills/local/ask-owner-before-changing.md) |
 | **Fast merges:** only `merge:guard` and the JSON-LD KG check block a merge; all other QA runs after, on main. The merging agent rebuilds the site. | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`post-merge-rebuild`](skills/local/post-merge-rebuild.md) |
+| **Every agent updates the KG on every PR** (2026-12-04): regenerate and commit the block `.jsonld` nodes, prove it with `scripts/kg-update-check.sh --check` (the KG JSON-LD check, the one red gate), and decide the `preview` label. | [`kg-update`](skills/local/kg-update.md) |
+| **Fast merges:** only `merge:guard`, the JSON-LD KG check and a NEW strangler crossing (`scripts/strangler-ratchet-diff.py`, owner card 2026-12-04) block a merge; all other QA runs after, on main. The merging agent rebuilds the site. | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`post-merge-rebuild`](skills/local/post-merge-rebuild.md) |
+| **fsh-guts is the Recycle Bin. Never delete; never delete anything from a KG without the owner's explicit consent** (2026-12-03). Retire with `scripts/retire-to-fsh-guts.sh`; `scripts/fsh-guts-deletion-guard.py` warns on any deletion with no bin copy or recorded consent (warn only, never a merge block; owner card 2026-12-03). "Excise", "drain", "remove" in older rules now mean move to the bin. | [`fsh-guts-recycle-bin`](skills/local/fsh-guts-recycle-bin.md) |
+| **Literature first, always,** before deriving or exploring a gap (2026-12-03). New audit docs carry a literature section. | [`corpus-grep-checklist`](skills/local/corpus-grep-checklist.md) §Literature first |
+| **Key results are highlighted in the chapter intro;** a classical-formula recovery gets a remark (2026-12-03). | [`qou-content-architecture`](skills/local/qou-content-architecture.md) §Highlighting key results |
 | **Contribution policy:** issues need evidence; a non-owner's merged PR earns authorship; agents are never authors; CC BY 4.0. | [`CONTRIBUTING.md`](CONTRIBUTING.md) §Contribution policy |
 
 ## 3. How to work here
 
 | Task | qou skill | General rule it instantiates |
 |---|---|---|
+| Retire, deprecate or get rid of content | [`fsh-guts-recycle-bin`](skills/local/fsh-guts-recycle-bin.md) | `req:agent-workflow` (no deletion without consent) |
 | Plan, claim and track work | [`qou-work-plan`](skills/local/qou-work-plan.md), [`bean-coordination`](skills/local/bean-coordination.md) | cat-harness `session-intent`, `req:agent-workflow#beans-primary-tracker` |
 | Branch, PR, merge | [`qou-merge-workflow`](skills/local/qou-merge-workflow.md), [`prepare-merge`](skills/local/prepare-merge.md) | cat-harness `continual-progress`, `coordinate` |
 | QA before commit | [`qou-qa-gates`](skills/local/qou-qa-gates.md) | `req:agent-workflow#qa-agent-owned`; sci `exact-arithmetic`, `lp-sdp-duals` |
@@ -62,7 +73,8 @@ table is at the bottom.)
 **Talking to the owner** (cards, short-but-complete reports, links to every
 changed file, commands from `~/space_cats`): cat-harness
 `memory/interaction.json` → `users.litlfred`, skills `interaction-modality`,
-`decision-comparison` and `report-substance`. The owner is a mathematician:
+`decision-comparison` and `report-substance`; every decision card follows
+[`author-decision-card`](skills/local/author-decision-card.md) (schema + checker). The owner is a mathematician:
 measured values never enter a formal proof
 (`req:content-lifecycle#no-measured-values-in-proofs`).
 

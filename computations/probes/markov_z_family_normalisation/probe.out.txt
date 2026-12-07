@@ -1,0 +1,13 @@
+normalisation check (Sum f s = 1 for any z): as printed n(lambda):  (2*q**8 + q**4 + 1)/(q**10 + 2*q**8 + q**6) | n(lambda'): 1
+P1 dictionary test
+M1 D symbolic match: False | C at q0: [0.022744943, 0.28092963, 0.41539580] match 7dp: False
+M2 D symbolic match: True | C at q0: [0.41539580, 0.28092963, 0.022744943] match 7dp: True
+P2 z_paper(D) = -1/(q**2 + 1) == -1/(1+Q): True
+ n=3 lambda with >=3 rows and s!=0: []
+ n=4 lambda with >=3 rows and s!=0: []
+ n=5 lambda with >=3 rows and s!=0: []
+ n=6 lambda with >=3 rows and s!=0: []
+P3 t(D) = q**4/(q**4 - 1) ; t-1 = 1/(q**4 - 1) > 0 at q0: 1.930676177
+ positivity of s_lambda, rows<=2, n<=8 at q0:
+  all positive: True
+P4 c=2 factor numerator zero: True

@@ -17,7 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-type-b-folded-crystal-combinatorics",
     "papers/quantum-observable-universe/blocks/rem-bloch-wigner-mathlib-filler"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-crystal-basis-resolves-mass-tower-open-problems",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-crystal-basis-resolves-mass-tower-open-problems",
   "cites": [
     "references/borel1974",
     "references/bloch2000",

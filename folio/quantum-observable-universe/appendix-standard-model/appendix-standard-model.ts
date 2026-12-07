@@ -34,6 +34,7 @@ export default chapter({
       title: "Archimedean truncation and colour--orbital gates",
       label: "sec:sm-truncation",
       blocks: [
+        "sm-truncation-intro",
         "strand-twist-datum",
         "strand-twist-datum-remark",
         "sm-colour-stabilizer-action",
@@ -49,6 +50,9 @@ export default chapter({
         "bring-twist-flips-hypercharge",
         "hypercharge-sign-is-bring-orientation",
         "braid-chirality-blind-to-hypercharge-sign",
+        "hypercharge-glue-witt-class",
+        "weyl-fermion-count-mod-sixteen",
+        "hypercharge-glue-aligns-orientations",
         "strands-are-bring-elliptic-quotients",
         "bring-conjugation-on-gm",
         "colour-strand-count",

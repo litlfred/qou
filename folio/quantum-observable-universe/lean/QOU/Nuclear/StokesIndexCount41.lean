@@ -59,7 +59,9 @@ No measured value enters. No fit.
 
 namespace QOU.QBeta.StokesIndexCount41
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "inv" => Ring.inverse
 
 /-- A `2×2` matrix as four entries (row-major). Hand-rolled to keep the
 import cone small. -/
@@ -84,36 +86,104 @@ end M2
 open M2
 
 /-- GGM eq (Sp-41), left factor `P(x) = [[0,-1],[x⁻¹,-1-x]]`. -/
-def Pm (x : K) : M2 K := ⟨0, -1, x⁻¹, -1 - x⟩
+noncomputable def Pm (x : K) : M2 K := ⟨0, -1, (inv x), -1 - x⟩
 
 /-- GGM eq (Sp-41), right factor `Q(x) = [[0,x],[-1,-1-x⁻¹]]`. -/
-def Qm (x : K) : M2 K := ⟨0, x, -1, -1 - x⁻¹⟩
+noncomputable def Qm (x : K) : M2 K := ⟨0, x, -1, -1 - (inv x)⟩
 
 /-- GGM eq (W41rec) at `m = -1`: `W₀ = K·W₋₁`, `K = [[0,1],[-x³, x²+x-x³]]`. -/
 def Km (x : K) : M2 K := ⟨0, 1, -x ^ 3, x ^ 2 + x - x ^ 3⟩
 
 /-- GGM eq (W41xm) at `m = 0`: `𝒲₀ = T₀·W₀`, `T₀ = [[1,0],[-x⁻¹, x⁻³(1-qx²)]]`. -/
-def T0m (x q : K) : M2 K := ⟨1, 0, -x⁻¹, x⁻¹ ^ 3 * (1 - q * x ^ 2)⟩
+noncomputable def T0m (x q : K) : M2 K := ⟨1, 0, -(inv x), (inv x) ^ 3 * (1 - q * x ^ 2)⟩
 
 /-- Closed form of `L = P·K(x⁻¹)⁻¹·T₀(x⁻¹;q⁻¹)⁻¹`. Its first row is `(-1, 0)`. -/
-def gaugeL (x q : K) : M2 K :=
-  ⟨-1, 0, -x⁻¹ * (1 - q * x ^ 2 - q * x ^ 3) / (1 - q * x ^ 2), q * x / (1 - q * x ^ 2)⟩
+noncomputable def gaugeL (x q : K) : M2 K :=
+  ⟨-1, 0, -(inv x) * (1 - q * x ^ 2 - q * x ^ 3) * inv (1 - q * x ^ 2), q * x * inv (1 - q * x ^ 2)⟩
 
 /-- Closed form of `R = T₀(x;q)⁻ᵀ·K(x)⁻ᵀ·Q`. Its first column is `(-1, 0)ᵀ`. -/
-def gaugeR (x q : K) : M2 K :=
-  ⟨-1, -(1 + x - q * x ^ 3) / (1 - q * x ^ 2), 0, -x / (1 - q * x ^ 2)⟩
+noncomputable def gaugeR (x q : K) : M2 K :=
+  ⟨-1, -(1 + x - q * x ^ 3) * inv (1 - q * x ^ 2), 0, -x * inv (1 - q * x ^ 2)⟩
 
 /-- `gaugeL` is the left gauge: `gaugeL · T₀(x⁻¹;q⁻¹) · K(x⁻¹) = P(x)`. -/
-theorem gaugeL_spec (x q : K) (hx : x ≠ 0) (hq : q ≠ 0) (hu : 1 - q * x ^ 2 ≠ 0) :
-    mul (mul (gaugeL x q) (T0m x⁻¹ q⁻¹)) (Km x⁻¹) = Pm x := by
-  have hu' : 1 - x ^ 2 * q ≠ 0 := by rwa [mul_comm]
-  ext <;> simp only [mul, gaugeL, T0m, Km, Pm] <;> field_simp <;> ring
+theorem gaugeL_spec (x q : K) (hx : IsUnit x) (hq : IsUnit q) (hu : IsUnit (1 - q * x ^ 2)) :
+    mul (mul (gaugeL x q) (T0m (inv x) (inv q))) (Km (inv x)) = Pm x := by
+  have hix : inv (inv x) = x := by
+    obtain ⟨v, rfl⟩ := hx; rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  have ex := Ring.mul_inverse_cancel _ hx
+  have eq := Ring.mul_inverse_cancel _ hq
+  have eu := Ring.mul_inverse_cancel _ hu
+  ext <;> simp only [mul, gaugeL, T0m, Km, Pm, hix]
+  · ring
+  · ring
+  · linear_combination (-Ring.inverse x*(x^8*q^2*Ring.inverse x^6*Ring.inverse q*Ring.inverse (1
+      - q * x ^ 2) - x^8*q*Ring.inverse x^6*Ring.inverse (1 - q * x ^ 2)
+      + x^7*q^2*Ring.inverse x^5*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      - x^7*q*Ring.inverse x^5*Ring.inverse (1 - q * x ^ 2)
+      - x^6*q*Ring.inverse x^4*Ring.inverse (1 - q * x ^ 2)
+      - x^5*q*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2)
+      + x^4*q*Ring.inverse x^4*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2) - x^4*Ring.inverse x^4
+      - x^3*Ring.inverse x^3 - x^2*Ring.inverse x^2 - x*Ring.inverse x - 1)) * ex
+      + (x^5*Ring.inverse x^6*(x^4*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2) + 1)) * eq
+      + (x^5*q*Ring.inverse x^6*Ring.inverse q) * eu
+  · linear_combination (-x^8*q^2*Ring.inverse x^7*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^8*q^2*Ring.inverse x^6*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^8*q^2*Ring.inverse x^5*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^8*q*Ring.inverse x^7*Ring.inverse (1 - q * x ^ 2)
+      - x^8*q*Ring.inverse x^6*Ring.inverse (1 - q * x ^ 2)
+      - x^8*q*Ring.inverse x^5*Ring.inverse (1 - q * x ^ 2)
+      - x^7*q^2*Ring.inverse x^6*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + 2*x^7*q^2*Ring.inverse x^5*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^7*q*Ring.inverse x^6*Ring.inverse (1 - q * x ^ 2)
+      - 2*x^7*q*Ring.inverse x^5*Ring.inverse (1 - q * x ^ 2)
+      - x^7*q*Ring.inverse x^4*Ring.inverse (1 - q * x ^ 2)
+      - x^6*q*Ring.inverse x^4*Ring.inverse (1 - q * x ^ 2)
+      - x^6*q*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2)
+      + x^5*q*Ring.inverse x^4*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      - x^5*q*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2)
+      - x^5*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2) - x^5*Ring.inverse x^4
+      - x^4*q*Ring.inverse x^5*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^4*q*Ring.inverse x^4*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      + x^4*q*Ring.inverse x^3*Ring.inverse q*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x*Ring.inverse (1 - q * x ^ 2)
+      + x^4*Ring.inverse x^5*Ring.inverse (1 - q * x ^ 2) - x^4*Ring.inverse x^4
+      - x^4*Ring.inverse x^3 - x^3*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2)
+      + x^3*Ring.inverse x^4*Ring.inverse (1 - q * x ^ 2) - x^3*Ring.inverse x^3
+      - x^3*Ring.inverse x^2 - x^2*q*Ring.inverse x*Ring.inverse (1 - q * x ^ 2)
+      + x^2*q*Ring.inverse (1 - q * x ^ 2)
+      + x^2*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2) - x^2*Ring.inverse x^2
+      - x^2*Ring.inverse x
+      + x*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2) - x*Ring.inverse x - x
+      + Ring.inverse x*Ring.inverse (1 - q * x ^ 2) - 1) * ex
+      + (x^5*Ring.inverse x^5*(x^4*q*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x*Ring.inverse (1 - q * x ^ 2) - x^3*q*Ring.inverse x*Ring.inverse (1
+      - q * x ^ 2) - x^2*q*Ring.inverse x*Ring.inverse (1 - q * x ^ 2)
+      + x^2*q*Ring.inverse (1 - q * x ^ 2) - x
+      + Ring.inverse x*Ring.inverse (1 - q * x ^ 2) - 1)) * eq
+      + (-x^5*q*Ring.inverse x^5*Ring.inverse q*(x + 1)) * eu
 
 /-- `gaugeR` is the right gauge: `K(x)ᵀ · T₀(x;q)ᵀ · gaugeR = Q(x)`. -/
-theorem gaugeR_spec (x q : K) (hx : x ≠ 0) (hu : 1 - q * x ^ 2 ≠ 0) :
+theorem gaugeR_spec (x q : K) (hx : IsUnit x) (hu : IsUnit (1 - q * x ^ 2)) :
     mul (mul (tr (Km x)) (tr (T0m x q))) (gaugeR x q) = Qm x := by
-  have hu' : 1 - x ^ 2 * q ≠ 0 := by rwa [mul_comm]
-  ext <;> simp only [mul, tr, gaugeR, T0m, Km, Qm] <;> field_simp <;> ring
+  have ex := Ring.mul_inverse_cancel _ hx
+  have eu := Ring.mul_inverse_cancel _ hu
+  ext <;> simp only [mul, tr, gaugeR, T0m, Km, Qm]
+  · ring
+  · linear_combination (x*(x^2*Ring.inverse x^2 + x*Ring.inverse x + 1)) * ex
+      + (x^4*Ring.inverse x^3) * eu
+  · ring
+  · linear_combination (-x^5*q*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2)
+      - x^4*q*Ring.inverse x*Ring.inverse (1 - q * x ^ 2) - x^3*q*Ring.inverse (1 - q * x ^ 2)
+      + x^3*Ring.inverse x^2*Ring.inverse (1 - q * x ^ 2)
+      + x^2*Ring.inverse x^3*Ring.inverse (1 - q * x ^ 2) - x^2*Ring.inverse x^3
+      - x^2*Ring.inverse x^2
+      + x^2*Ring.inverse x*Ring.inverse (1 - q * x ^ 2) - x*Ring.inverse x^2 - x*Ring.inverse x
+      + x*Ring.inverse (1 - q * x ^ 2) - Ring.inverse x + Ring.inverse (1 - q * x ^ 2) - 1) * ex
+      + (-x^3*Ring.inverse x^3*(Ring.inverse x + 1)) * eu
 
 /-- **GGM eq (S3Dx) from the gauge shape.** For every index matrix `N`, the
 `(1,1)` entry of `L·N·R` is `N₁₁ = Ind^rot(0,x;q)`. -/
@@ -125,14 +195,14 @@ theorem stokes11_eq_index (x q : K) (N : M2 K) :
 `S⁺₁₂ = ((1+x-qx³)·N₁₁ + x·N₁₂)/(1-qx²)`. -/
 theorem stokes12_eq (x q : K) (N : M2 K) :
     (mul (mul (gaugeL x q) N) (gaugeR x q)).b
-      = ((1 + x - q * x ^ 3) * N.a + x * N.b) / (1 - q * x ^ 2) := by
+      = ((1 + x - q * x ^ 3) * N.a + x * N.b) * inv (1 - q * x ^ 2) := by
   simp only [mul, gaugeL, gaugeR]; ring
 
 /-- At `q = 0` the prefactors of `stokes12_eq` are `1 + x` and `x`. -/
 theorem stokes12_prefactors_qzero (x : K) :
-    (1 + x - (0 : K) * x ^ 3) / (1 - 0 * x ^ 2) = 1 + x ∧
-      x / (1 - (0 : K) * x ^ 2) = x := by
-  constructor <;> simp
+    (1 + x - (0 : K) * x ^ 3) * inv (1 - 0 * x ^ 2) = 1 + x ∧
+      x * inv (1 - (0 : K) * x ^ 2) = x := by
+  constructor <;> simp [Ring.inverse_one]
 
 /-- `[I₄₁(0,0)]_{q⁰}`: the vacuum coefficient of the zero-flux index
 (DGG eq 4.18; computed exactly in the probe, input here). -/

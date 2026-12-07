@@ -1,0 +1,52 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "bovier-eckhoff-gayrard-klein2002",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "structure_sha256": "43b20161a2213a0e72eae21a5a3f701348acd46dd3a4d1922a34e6517eeeb042",
+  "file": "0007160v1.pdf"
+ },
+ "provenance": {
+  "title": "Metastability and low lying spectra in reversible Markov chains",
+  "authors": "Anton Bovier, Michael Eckhoff, V\u00e9ronique Gayrard, Markus Klein",
+  "arxiv": "math/0007160v1",
+  "doi": "10.1007/s002200200609"
+ },
+ "disposition": "fair-use directly cited results \u2014 full PDF stored in litlfred/qou-private",
+ "summary": {
+  "candidates": 1,
+  "by_kind": {
+   "theorem": 1
+  },
+  "formalization_candidates": 1
+ },
+ "candidates": [
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": "Sharp capacity and exit-time asymptotics on reversible Markov chains",
+   "statement": "For a reversible Markov chain on a state space with invariant measure Q_N(x) ~ q^{-n H(x)}, mean metastable transition times and spectral gaps are governed by Newtonian/electrical capacities cap(x, M_N(x)) = R_eff^{-1}, whose logarithmic rate equals the minimax saddle height min_gamma max_{e in gamma} H(e) - H(x).",
+   "section_file": null,
+   "section_title": "Sharp capacity and exit-time asymptotics on reversible Markov chains",
+   "pages": "5-7",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "proof_excerpt": "Upper bound by choosing test equilibrium potentials constant on sublevel basins of the minimax saddle (Dirichlet principle); lower bound by restricting to a minimal cut / optimal path channel (Thomson principle).",
+   "formalization_candidate": true,
+   "formalization_note": "Directly cited fair-use result; cropped PDF snapshot around this theorem is stored at folio/bib-qa-images/bovier-eckhoff-gayrard-klein2002.png.",
+   "route_to": "formalizer",
+   "claim_domain": "math",
+   "block_id": "thm-cited-01",
+   "block_iri": "library/bovier-eckhoff-gayrard-klein2002/blocks/thm-cited-01",
+   "claim_id": "bovier-eckhoff-gayrard-klein2002#theorem:1.2",
+   "lean_status": "formalized",
+   "lean_decls": [
+    "ToricConicOpt.BovierKramersResistanceAndCanonicalPenalty"
+   ],
+   "needs_lean_proof": false
+  }
+ ]
+}

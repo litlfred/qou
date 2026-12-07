@@ -65,7 +65,7 @@ lemma mem_pathCarrier {l : List E} {z : E} :
 namespace Polygon
 
 /-- **Extensionality** with a size equation. -/
-theorem ext' {P Q : Polygon E} (hn : P.n = Q.n)
+theorem ext' {P Q : Polygon ℝ E} (hn : P.n = Q.n)
     (hv : ∀ i : Fin (P.n + 1), P.v i = Q.v (Fin.cast (by rw [hn]) i)) : P = Q := by
   cases P with
   | mk n h v =>
@@ -78,7 +78,7 @@ theorem ext' {P Q : Polygon E} (hn : P.n = Q.n)
       exact hv i
 
 /-- The polygon with vertex list `l`. -/
-def ofList (l : List E) (h : 3 ≤ l.length) : Polygon E where
+def ofList (l : List E) (h : 3 ≤ l.length) : Polygon ℝ E where
   n := l.length - 1
   two_le := by omega
   v i := l[i.val]'(by have := i.isLt; omega)
@@ -92,7 +92,7 @@ lemma ofList_congr {l l' : List E} (h : 3 ≤ l.length) (e : l = l') :
     ofList l h = ofList l' (e ▸ h) := by subst e; rfl
 
 /-- **Every polygon is the polygon of its vertex list.** -/
-theorem ofList_ofFn (P : Polygon E) :
+theorem ofList_ofFn (P : Polygon ℝ E) :
     ofList (List.ofFn P.v) (by simp only [List.length_ofFn]; have := P.two_le; omega) = P := by
   refine ext' (by simp [ofList]) fun i => ?_
   simp only [ofList_v, List.getElem_ofFn]

@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Comparison of the Markov-trace mass with measurement",
   "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-knot-particle-dictionary-table1-data",
     "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",

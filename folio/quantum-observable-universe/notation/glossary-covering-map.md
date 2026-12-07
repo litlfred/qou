@@ -1,0 +1,1 @@
+**:defterm[Covering map]{#covering-map}.** A covering map $p \colon E \to X$ is a continuous map such that every point of $X$ has an open neighbourhood $U$ whose preimage is a disjoint union of open sets, each mapped homeomorphically onto $U$.

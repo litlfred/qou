@@ -1,0 +1,306 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-05T22:02:24.652838+00:00",
+  "commitSha": "2c7ac1626d7b21d90a3254db07b7a0e2427bd8cd",
+  "assertions": [
+    {
+      "name": "f1_closed_form_within_stated_remainder",
+      "computed": "1.739e-42",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "8.318e-42",
+      "source": "F18 N1 (PR #10607)"
+    },
+    {
+      "name": "gaussian_orientation_identity_within_stated_remainder",
+      "computed": "6.9415e-42",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "8.318e-42",
+      "source": "F18 N3 (PR #10607), 5 values of x"
+    },
+    {
+      "name": "production_row_is_markov_state_of_k0_mass",
+      "computed": "1.6998e-20",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-15",
+      "source": "computations/mtower-colour-fidelity.witness.json R^_k (20 digits)"
+    },
+    {
+      "name": "markov_state_total_is_bracket2_squared",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-60",
+      "source": "Sum_k>=0 [k+1]/[2]^k = [2]^2"
+    },
+    {
+      "name": "production_and_F10o_agree_neutron_heavier_at_K20",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "F10o f10o_highk_probe.out.txt K = 20 row (herm chart) vs production (centre chart)"
+    },
+    {
+      "name": "q_koide_split_exact",
+      "computed": "4.4648e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "KoideQVersion.koide_pivotal_split"
+    },
+    {
+      "name": "q_koide_closed_forms_agree",
+      "computed": "7.1437e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Q(q) = (1 + sech(2 ln q))/3 = d^2/(3(d^2-2)), d = [2]_q (KoideQVersion, KoideFibreDimension.koide_from_dimension)"
+    },
+    {
+      "name": "neutron_heavier_on_every_tested_k",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "F10o f10o_highk_probe.out.txt"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "mtower-diagnostics",
+  "scriptFile": "mtower_diagnostics.py",
+  "scriptHash": "e0db6f6bfc59",
+  "scriptCommitSha": "f753d98f879c5de4152ad0ff3f361c6999ad9f3c",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/mtower_diagnostics.py"
+    ],
+    "reproduce": "python3 -u computations/mtower_diagnostics.py"
+  },
+  "description": "M_tower wiring (F7b): the derived slot function, the scored production row as the Markov state of the K0-valued mass, and the DIAGNOSTIC (unscored) binding routes with verdicts and Lean citations. No fitting; no scored value is produced here.",
+  "auditOnly": "docs/audits/2026-12-01-mtower-wiring-diagnostics.md",
+  "parameters": {
+    "work_dps": 100,
+    "q0": "1.1099785827513808075916690956107688798744991218736"
+  },
+  "data": {
+    "slot_function": {
+      "f_of_1": "0.8230513145803342988987928131949641199745",
+      "f_of_1_closed_form": "0.8230513145803342988987928131949641199745",
+      "closed_form": "f(1) = h (pi^2/(24 ln q) - ln q/24) + O(e^(-pi^2/ln q))  [F18 N1: E(1) = p^(1/48) Weber(tau)]",
+      "closed_form_residual": "1.739e-42",
+      "remainder_scale_exp_minus_pi2_over_lnq": "8.318e-42",
+      "gaussian_identity": "f(x) + f(1/x) = 2 f(1) + h ln^2 x/(4 ln q) + O(e^(-pi^2/ln q))  [F18 N3]",
+      "gaussian_checks": [
+        {
+          "x": "0.2475",
+          "lhs": "2.622761782978734086463900671711656687485",
+          "rhs": "2.622761782978734086463900671711656687485",
+          "residual": "-4.7323e-42"
+        },
+        {
+          "x": "1.69",
+          "lhs": "1.784022581632797296421055479837671084648",
+          "rhs": "1.784022581632797296421055479837671084648",
+          "residual": "-6.9415e-42"
+        },
+        {
+          "x": "5.0",
+          "lhs": "2.943599143643893328817839499537707676211",
+          "rhs": "2.943599143643893328817839499537707676211",
+          "residual": "-4.2916e-42"
+        },
+        {
+          "x": "0.01",
+          "lhs": "12.26914988977357709350183297842330923341",
+          "rhs": "12.26914988977357709350183297842330923341",
+          "residual": "-3.1213e-43"
+        },
+        {
+          "x": "100.0",
+          "lhs": "12.26914988977357709350183297842330923341",
+          "rhs": "12.26914988977357709350183297842330923341",
+          "residual": "-3.1213e-43"
+        }
+      ],
+      "gaussian_max_residual": "6.9415e-42",
+      "source": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md (N1, N3), PR #10607"
+    },
+    "production_row_k0_state": {
+      "statement": "The scored row's mass is phi_Markov(M(W)), M(W) = Sum_k m_k [V_k] in K0(Rep U_q sl2) (F12k, PR #10616), with the Markov (closed-link trace) state phi([V_k]) = tau(P_k) = [k+1]/[2]^k and m_k = f(1/R^_k) - f(1) (form S): M_S = Sum_k tau(P_k)(f(1/R^_k) - f(1)).",
+      "recomputed_from_R_hat_max_dev": "1.6998e-20",
+      "markov_total_Sum_k_ge_0_tau": "4.04370620853252198940201933568",
+      "bracket_2_squared": "4.04370620853252198940201933568",
+      "note": "recomputed from the witness's 20-digit R^_k, so agreement is to ~1e-18, not 1e-40",
+      "lean": "computations/probes/mtower/f12k_k0_states.lean (F12k: multiplicative_state_forced, qdim_bridge)",
+      "cross_check_F10o_K20": {
+        "D_p_this": "1.5125404176695192043",
+        "D_p_F10o": "2.12482412143019",
+        "D_n_this": "1.6020902470114710305",
+        "D_n_F10o": "2.28652453844751",
+        "max_dev": "0.68443",
+        "source": "computations/probes/mtower/f10o_highk_probe.out.txt (sha dd112f01ce5f)",
+        "K": 20,
+        "Sum_k1_to_K_tau": "3.0436614806680389469",
+        "reading": "RECORD ONLY (the equality check production_D_masses_match_F10o_K20, tol 1e-13, is retired 2026-12-05): the F10o reference was computed on the former herm chart (fixed presentations, doubled word W^+ W, per-piece bond reference), where it agreed with production to 4.6e-15. Production has been the centre chart (E_Z conjugation average) with the common strand space bond reference since 2026-12-04 (owner cards), so max_dev is a chart difference, not an error. Backup reproduction: QOU_MTOWER_CHART=herm QOU_MTOWER_BOND_REF=per_piece.",
+        "same_sign_of_Delta_D": true
+      }
+    },
+    "diagnostic_routes": [
+      {
+        "route": "whole-word bound under cluster decomposition",
+        "pr": "#10573",
+        "verdict": "NEGATIVE",
+        "canonical": "docs/audits/2026-11-30-mtower-open-questions.md",
+        "numbers": {
+          "4He AME / upper bound (Q_beta, D)": "14.45"
+        },
+        "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/WholeWordRatioBound.lean (cluster_binding_le, cluster_binding_le_D, tail_le)",
+        "source": "computations/probes/mtower/f3d_cluster_upper_probe.out.txt (sha 686de218683a)"
+      },
+      {
+        "route": "ports per nucleon and per pair (stretch sign)",
+        "pr": "#10576 (F9c-F9e)",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/briefs/f9e_port_colours_register.md",
+        "numbers": {
+          "B(2H) per nucleon, per pair (T1, tower)": [
+            "-4.339056",
+            "-0.5854363"
+          ]
+        },
+        "lean": "computations/probes/mtower/f9d_port_cluster.lean (F9d.port_cluster, F9d.condExp_unique)",
+        "source": "computations/probes/mtower/f9e_port_colours_report.out.txt (sha 894ae5e3971d); computations/probes/mtower/f9e_pair_ports.out.txt (sha 9df426bf53d7)"
+      },
+      {
+        "route": "Nahm multi-slot sum (pentagon / quantum exponential)",
+        "pr": "#10607 (F18)",
+        "verdict": "NEGATIVE",
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+        "numbers": {
+          "4He/2H (lambda = 1/2)": "5.3267"
+        },
+        "lean": "computations/probes/mtower/f18_overunder_eps.lean (F18.eps3_borromean, F18.eps3_braid_rel)",
+        "source": "computations/probes/mtower/f18_dilog_routes_probe.out.txt (sha e1da2ab26fe9)"
+      },
+      {
+        "route": "glued modes (PSD glue between nucleon modes)",
+        "pr": "#10620 (F15c)",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/mx0b/logdet_submodular_result.md",
+        "numbers": {
+          "max 4He/2H over the grid": "5.99872232481"
+        },
+        "lean": "folio/quantum-observable-universe/lean/QOU/MassTheory/MTower/LogDetSubmodular.lean (sub_pairwise, group_diminishing)",
+        "source": "computations/probes/mtower/mx0b/f15c_glued_modes_probe.out.txt (sha 9a9b8b6d7478)"
+      },
+      {
+        "route": "cable full-twist couplers T1/T2 on the whole nucleus word",
+        "pr": "#10560 (F10j(c))",
+        "verdict": "NEGATIVE",
+        "canonical": "computations/probes/mtower/briefs/f10j_c_block_register.md",
+        "numbers": {
+          "4He/2H (T1, K = 30)": "3.17803"
+        },
+        "lean": "none in the library (probe-local f10j_cable.lean, f10j_fusion.lean)",
+        "source": "computations/probes/mtower/f10j_c_block_probe.out.txt (sha 98d61cb26ee7)"
+      }
+    ],
+    "side_rows": [
+      {
+        "route": "slot constant f(1) (Weber closed form)",
+        "pr": "#10607",
+        "verdict": "DERIVED",
+        "numbers": {
+          "f(1)": "0.823051314580334"
+        },
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+        "lean": "none (asserted numerically to e^(-pi^2/ln q))"
+      },
+      {
+        "route": "orientation identity f(x) + f(1/x) (Gaussian)",
+        "pr": "#10607",
+        "verdict": "DERIVED",
+        "numbers": {
+          "max residual": "6.94e-42"
+        },
+        "canonical": "docs/audits/2026-12-01-mtower-f18-dilog-routes.md",
+        "lean": "none (asserted numerically to e^(-pi^2/ln q))"
+      },
+      {
+        "route": "q-Koide value Q(q0) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)), d = [2]_q",
+        "pr": "#10623",
+        "verdict": "DIAGNOSTIC",
+        "numbers": {
+          "shift from 2/3": "-1.0693%"
+        },
+        "canonical": "docs/audits/2026-12-01-tau-open-strand-premise-memo.md",
+        "lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideQVersion.lean (koide_Q); folio/quantum-observable-universe/lean/QOU/StandardModel/KoideFibreDimension.lean (koide_from_dimension)"
+      },
+      {
+        "route": "neutron heavier than proton (tower)",
+        "pr": "#10610, #10619",
+        "verdict": "DIAGNOSTIC",
+        "numbers": {
+          "Delta D (K = 20, tower)": "0.161700417017326"
+        },
+        "canonical": "computations/probes/mtower/f10o_results.md",
+        "lean": "computations/probes/mtower/f10o_free_neutron.lean (termwise_sign) [#10610]; computations/probes/mtower/f10o2_first_order.lean (leading_gap_pos) [#10619]"
+      }
+    ],
+    "q_koide": {
+      "Q_of_q": "Q(q) = [2]_q^2/(3 [2]_{q^2}) = (q^2+1)^2/(3(q^4+1))",
+      "Q_q0": "0.6595380803186473133795616298346944521828",
+      "Q_minus_two_thirds": "-0.007128586348019353287105036831972214483837",
+      "closed_forms": "Q(q) = (1 + sech(2 ln q))/3 = d^2/(3(d^2 - 2)) at d = [2]_q (KoideFibreDimension)",
+      "closed_forms_max_dev": "7.1437e-102",
+      "split_formula_residual": "4.4648e-102",
+      "relative_shift_vs_two_thirds": "-0.010692879522",
+      "untwisted": "X = 1 gives Q = 2/3 exactly (koide_untwisted)",
+      "verdict": "DIAGNOSTIC: the twisted (Temperley-Lieb) weights shift Q(q0) below 2/3; the bridge to m_tau stays a premise",
+      "lean": "folio/quantum-observable-universe/lean/QOU/StandardModel/KoideQVersion.lean (koide_Q, koide_untwisted, koide_pivotal_split)",
+      "pr": "#10623"
+    },
+    "neutron_heavier": {
+      "statement": "R^_k(n) > R^_k(p) on every k tested, so D(n) > D(p): the tower makes the neutron heavier",
+      "k_tested": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "all_positive": true,
+      "Delta_D_K20_F10o": "0.161700417017326",
+      "Delta_D_K20_this_witness": "0.089549829341951826232",
+      "status": "sign derived on the k tested; all-k only at first order in hbar (premise P_first_order); the electron-unit ratio is refuted; nothing adopted",
+      "lean": "computations/probes/mtower/f10o_free_neutron.lean (termwise_sign, diff_tail_bound); f10o2_first_order.lean (leading_gap_pos)",
+      "pr": "#10610, #10619",
+      "source": "computations/probes/mtower/f10o_highk_probe.out.txt (sha dd112f01ce5f)"
+    },
+    "role": "DIAGNOSTIC: nothing here is scored"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

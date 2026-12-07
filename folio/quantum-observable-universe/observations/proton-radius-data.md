@@ -1,6 +1,6 @@
 **Existing data sets.**
 - Muonic hydrogen Lamb shift measurements (CREMA collaboration, PSI).
-- Electronic hydrogen spectroscopy (CODATA recommended value).
+- Electronic hydrogen spectroscopy (CODATA \cite{codata2022} recommended value).
 - Electron--proton scattering cross-section data (PRad at JLab).
 
 **Planned observations.**

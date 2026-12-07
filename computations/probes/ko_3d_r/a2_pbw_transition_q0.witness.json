@@ -1,0 +1,11 @@
+{
+ "NMAX": 6,
+ "n_entries": 532,
+ "n_nonzero": 532,
+ "T1_relations_and_serre_in_shuffle": true,
+ "T3_gamma_equals_KO_R": true,
+ "T4_q0_is_tropical_permutation": true,
+ "mismatches_first": [],
+ "q0Anchor": "independent",
+ "q0AnchorReason": "symbolic q and the q = 0 crystal limit only; never evaluates at the aether modulus q0"
+}

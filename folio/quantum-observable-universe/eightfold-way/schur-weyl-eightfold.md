@@ -3,20 +3,10 @@
 Schur--Weyl partners of the Hecke algebra $H_3(q)$ acting on
 $V^{\otimes 3}$.*
 
-Quantum Schur--Weyl duality (Jimbo \cite{jimbo1986}) states that
-$\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual centralizers
-on $V^{\otimes n}$:
-$$
-  V^{\otimes n}
-  \cong \bigoplus_{\substack{\lambda \vdash n \\ \ell(\lambda) \leq N}}
-    V_\lambda^{\mathfrak{gl}_N} \otimes S^\lambda_{H_n(q)},
-$$
-where $\lambda$ ranges over partitions of $n$ with at most $N$ rows,
-$V_\lambda^{\mathfrak{gl}_N}$ is the irreducible
-$\mathcal{U}_q(\mathfrak{gl}_N)$-module labelled by $\lambda$, and
-$S^\lambda_{H_n(q)}$ is the irreducible Hecke module (Specht module)
-labelled by the same partition.
-
+By [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality)
+\cite{jimbo1986}, $\mathcal{U}_q(\mathfrak{gl}_N)$ and $H_n(q)$ are mutual
+centralizers on $V^{\otimes n}$, which splits over the partitions of $n$
+with at most $N$ rows.
 At $n = 3$ (three-strand braiding) and $N = 3$ (three-dimensional
 fundamental representation), the decomposition reads:
 $$
@@ -91,10 +81,10 @@ dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
 an elementary binomial identity, a finite check, or linear integer
 arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$, and that the Schur--Weyl row
-cap is $\ell(\lambda) \leq N$, are standard and cited, not proved; in
-particular Worpitzky's identity is not proved
-here.  So the tier is *standard mathematics, with a
+formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited, not
+proved, and in particular Worpitzky's identity is not proved here; the
+Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
+[quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
 proved arithmetic instance* --- not *proved* in the sense the other
 proved rows of this chapter use.
 

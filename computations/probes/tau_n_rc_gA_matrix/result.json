@@ -1,0 +1,30 @@
+[
+ {
+  "g_A": "5/3",
+  "RC": "outer model",
+  "tau": 916.05,
+  "err_pct": 4.29,
+  "passes": false
+ },
+ {
+  "g_A": "5/3",
+  "RC": "Seng/CMS total",
+  "tau": 895.04,
+  "err_pct": 1.89,
+  "passes": false
+ },
+ {
+  "g_A": "shared-G",
+  "RC": "outer model",
+  "tau": 898.91,
+  "err_pct": 2.33,
+  "passes": false
+ },
+ {
+  "g_A": "shared-G",
+  "RC": "Seng/CMS total",
+  "tau": 878.29,
+  "err_pct": -0.01,
+  "passes": true
+ }
+]

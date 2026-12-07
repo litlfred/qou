@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vanrietvelde-hohn-giroud-castro-ruiz2020",
+  "type": "article-journal",
+  "title": "A change of perspective: switching quantum reference frames via a perspective-neutral framework",
+  "author": [
+    {
+      "family": "Vanrietvelde",
+      "given": "Augustin"
+    },
+    {
+      "family": "Höhn",
+      "given": "Philipp A."
+    },
+    {
+      "family": "Giacomini",
+      "given": "Flaminia"
+    },
+    {
+      "family": "Castro-Ruiz",
+      "given": "Esteban"
+    }
+  ],
+  "container-title": "Quantum",
+  "volume": "4",
+  "page": "225",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.22331/q-2020-01-27-225"
+}

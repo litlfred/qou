@@ -4,8 +4,8 @@ import QOU.Core.Basic
 /-!
 # QOU.Torsion.CategoricalMeson
 
-The meson as a valence-2 hadron: a quark–antiquark pair
-bound by the binding pair B = σ₀σ₁ (closure the unknot, not the Hopf link).
+The meson as a valence-2 hadron: a quark–antiquark pair. Its word is the Hopf class
+σ₀^{±2} ∈ B₂ (π⁺ = σ₀², π⁻ = σ₀⁻²); owner ruling 2026-12-01 ("Meson = Hopf").
 
 LaTeX label: `def:categorical-meson`
 
@@ -16,10 +16,10 @@ LaTeX label: `def:categorical-meson`
 
 namespace QOU.Torsion
 
-/-- **Meson (categorical)**: a hadron of valence 2, consisting of
-    a quark–antiquark pair bound by the binding pair B = σ₀σ₁.
-    The braid word is T₀₁ · B · T₁₀ = (σ₀σ₁)² · σ₁σ₀, whose closure is the
-    cinquefoil T(2,5). -/
+/-- **Meson (categorical)**: a hadron of valence 2, a quark–antiquark pair. The braid word is the
+    Hopf class σ₀^{±2} ∈ B₂ (two linked components, two crossings). The fields below record the
+    earlier construction T₀₁ · B · T₁₀ = (σ₀σ₁)² · σ₁σ₀ (closure the knot T(2,5), one component),
+    which the Hopf class replaces; they are kept so that no downstream statement changes silently. -/
 -- Ref: [jones1985] Jones, "A polynomial invariant for knots via von Neumann algebras," Bull. AMS 12 (1985)
 structure CategoricalMeson where
   /-- The underlying type of knot invariants. -/

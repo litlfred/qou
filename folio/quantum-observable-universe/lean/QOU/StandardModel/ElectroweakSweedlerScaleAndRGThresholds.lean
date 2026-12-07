@@ -289,16 +289,18 @@ theorem ewDressedTreeComplexity_lt_sweedlerFourHopInv_of_rational_bracket
     linarith
   exact ⟨htree_lt, h_gt300, by linarith⟩
 
-/-- Exact 1-loop Habiro shift when replacing a self-consistent root `α_v` (`IsElectroweakVevFixedPoint`)
-by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴` inside the `EwVevGaps` loop assembly. -/
-theorem ewVev_sweedler_loop_shift_eq (q α_v : ℝ) (hfp : IsElectroweakVevFixedPoint q α_v) :
-    (ewFixedPointConst q - (q ^ 2 - 1) ^ 4 * ewHabiroNorm q *
+/-- Exact 1-loop Habiro shift when replacing a symbolic self-consistent root `α_v`
+(`IsElectroweakVevFixedPointP p q α_v`) by the parameter-free Sweedler coupling `κ_S = (q² - 1)⁴`
+inside the `EwVevGaps` loop assembly (`[Field K] [CharZero K]`). -/
+theorem ewVev_sweedler_loop_shift_eq {K : Type*} [Field K] [CharZero K]
+    (p q α_v : K) (hfp : IsElectroweakVevFixedPointP p q α_v) :
+    (ewFixedPointConstP p q - (q ^ 2 - 1) ^ 4 * ewHabiroNormP p q *
         (1 - (hbarQ q) ^ 2 * (q ^ 2 - 1) ^ 4)) - (1 / α_v) =
-      -ewHabiroNorm q * ((q ^ 2 - 1) ^ 4 - α_v) *
+      -ewHabiroNormP p q * ((q ^ 2 - 1) ^ 4 - α_v) *
         (1 - (hbarQ q) ^ 2 * ((q ^ 2 - 1) ^ 4 + α_v)) := by
   rw [hfp]
   exact QOU.StandardModel.EwVevGaps.loopShift_identity
-    (ewFixedPointConst q) (ewHabiroNorm q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
+    (ewFixedPointConstP p q) (ewHabiroNormP p q) ((hbarQ q) ^ 2) ((q ^ 2 - 1) ^ 4) α_v
 
 end SweedlerBridge
 

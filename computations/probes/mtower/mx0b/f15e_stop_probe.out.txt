@@ -1,0 +1,11 @@
+q0 = 1.109978582751380807591669  m^2 = 0.010896866707122299752
+AME (comparison only): 3H/2H = 3.8127878  4He/2H = 12.719637
+A=2 L1 spectrum with faces ['2.0'], edges only ['2.0']
+A=3 L1 spectrum with faces ['3.0', '3.0', '3.0'], edges only ['2.6727647e-51', '3.0', '3.0']
+A=4 L1 spectrum with faces ['4.0', '4.0', '4.0', '4.0', '4.0', '4.0'], edges only ['-8.0182941e-51', '-5.3455294e-51', '4.0091471e-51', '4.0', '4.0', '4.0']
+== T normalisation (m^2, 1), faces: B3/B2 = 4.05167254553412   B4/B2 = 9.90596438999055
+== T normalisation (m^2, 1), edges only: B3/B2 = 2.70111503035608   B4/B2 = 4.95298219499527
+== Kenyon strip (2t, 1/t), faces: B3/B2 = 3.61836207791248   B4/B2 = 8.1989742034574
+== Kenyon strip (2t, 1/t), edges only: B3/B2 = 2.41224138527499   B4/B2 = 4.0994871017287
+== ungrounded (0, 1), faces: B3/B2 = 4.05008362307106   B4/B2 = 9.89938434869562
+== ungrounded (0, 1), edges only: B3/B2 = 2.70005574871404   B4/B2 = 4.94969217434781

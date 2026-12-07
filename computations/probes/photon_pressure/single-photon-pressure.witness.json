@@ -1,0 +1,41 @@
+{
+  "description": "single-photon quantum pressure from def:quantum-pressure + def:quantum-ideal-gas-law",
+  "workdps": "80",
+  "trM_photon_vertex": "q**2/(q**2 + 1)**2",
+  "S_ex_general_photon": "q**2*(phi0*q**3 + phi0*q + phi01 + phi1*q**3 + phi1*q)/(q**2 + 1)**2",
+  "PV_ideal_N1": "1 - 1/q",
+  "PV_ideal_N1_at_q0": "0.0990817160442585078391771175189",
+  "photons": {
+    "gamma_0_0_qh": {
+      "phi01": "q*(q - 1/q)",
+      "S_ex": "q**2*(q - 1)*(q + 1)/(q**2 + 1)**2",
+      "PV_over_T": "(q**6 + q**5 + q**4 + 5*q**2 - q + 1)/(q**2 + 1)**3",
+      "PV": "(q - 1)*(q**6 + q**5 + q**4 + 5*q**2 - q + 1)/(q*(q**2 + 1)**3)",
+      "S_ex_at_q0": "0.0573860815301358760258851325087",
+      "PV_over_T_at_q0": "1.00028015850618142471948863844",
+      "PV_at_q0": "0.0991094746298153594051509131946"
+    },
+    "gamma_0_0_minus_h_over_q": {
+      "phi01": "(-q + 1/q)/q",
+      "S_ex": "-(q - 1)*(q + 1)/(q**2 + 1)**2",
+      "PV_over_T": "(q**7 + 3*q**5 - q**4 + 5*q**3 - q + 1)/(q*(q**2 + 1)**3)",
+      "PV": "(q - 1)*(q**7 + 3*q**5 - q**4 + 5*q**3 - q + 1)/(q**2*(q**2 + 1)**3)",
+      "S_ex_at_q0": "-0.0465776285222742696507677260277",
+      "PV_over_T_at_q0": "0.999772608296640344190168509644",
+      "PV_at_q0": "0.0990591856840754061588839366192"
+    }
+  },
+  "S_ex_sum_two_borromean_photons": "(q - 1)**2*(q + 1)**2/(q**2 + 1)**2",
+  "S_ex_sum_at_q0": "0.0108084530078616063751174064809",
+  "status": "exploratory; correction factor conditional on the unproved boundary term",
+  "scriptFile": "single_photon_pressure_probe.py",
+  "scriptHash": "f7037cb262a9",
+  "scriptCommitSha": "unknown",
+  "commitSha": "0ab62845451638d9c63eb1fa7f5823c6e63c2a0b",
+  "engine": "sympy",
+  "computedAt": "2026-11-30T18:35:44.710551+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

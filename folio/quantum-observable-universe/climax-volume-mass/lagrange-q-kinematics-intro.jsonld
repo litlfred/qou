@@ -13,5 +13,8 @@
   "label": "sec:lagrange-q-kinematics-intro",
   "kind": "prose",
   "text": "lagrange-q-kinematics-intro.md",
+  "meta": {
+    "position": "opening"
+  },
   "provenance": "authored"
 }

@@ -1,16 +1,16 @@
 {
-  "engine": "mpmath+numpy",
-  "engineVersion": "mpmath50dps/f64-chi",
-  "computedAt": "2026-09-04T01:01:33.949038+00:00",
+  "engine": "mpmath+flint.arb_mat",
+  "engineVersion": "mpmath85dps/arb120dps-sparse-chi",
+  "computedAt": "2026-12-02T19:39:54.588888+00:00",
   "computation": "su4-1111-markov-trace",
   "scriptFile": "su4_1111_markov_trace_probe.py",
   "description": "PROBE 2b: GENUINE Schur-Weyl [1^4]-flavour-projected 3A-strand Markov trace. e_A[h_3] antisymmetric SU(4) plethysm (exact power-sum + Murnaghan-Nakayama) \u2192 Schur mult m_\u03bb, y_\u03bb-normalised (Wenzl bridge) sum of exact Hoefsmit characters \u03c7_\u03bb(\u03b2_atom), gated by C(4,A). Replaces the PROBE-2 Mayer-cluster stand-in. Audit-only, no fit, single canonical operator.",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "tier": "structural (exact plethysm + Wenzl y_\u03bb + Hoefsmit \u03c7_\u03bb, all exact)",
-  "precision": "chi=mpfr_exact (sparse trace-only, cross-checked vs dense at 7e-71); y_lambda=mpfr_50dps; plethysm=exact rational",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281",
+  "tier": "structural (exact plethysm + 85-dps Wenzl y_\u03bb + 85-dps sparse Hoefsmit \u03c7_\u03bb)",
+  "precision": "chi=exact_sparse_arb_mat (85 dps, certified ball radius < 1e-90, cross-checked vs pure-mpmath sparse and pyhecke_native MPFR to < 1e-80); y_lambda=mpmath_85dps; plethysm=exact rational",
   "data": {
-    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
     "plethysm_A4_partitions": {
       "(9, 1, 1, 1)": 1,
       "(8, 3, 1)": 1,
@@ -24,13 +24,16 @@
       "(3, 3, 3, 3)": 1
     },
     "he4": {
-      "full_trM": "0.16097414544240738182587344098071685392360735413342",
-      "proj_sum": "0.0046827209822980828440453399679791891226254515784154",
-      "T_1111": "0.0046827209822980828440453399679791891226254515784154",
+      "full_trM": "0.0112374176597674215641995493744106072696626960812597953965263",
+      "proj_sum": "0.000972245627841668534248399937355253401444981950457779132516285",
+      "T_1111": "0.000972245627841668534248399937355253401444981950457779132516285",
       "gate_C44": 1,
-      "T_over_full": "0.029089894960637924661254426792629638066572056432403",
-      "closed_form_trM": "0.16097414544240738182587344098071685392360735413341",
-      "closed_form_rel_err": "2.0754611732419831273669803495591650599663814621209e-50",
+      "T_over_full": "0.0865185986031768525171265959797869600117175456427321133479503",
+      "closed_form_trM": "0.0112374176597674215641995493744106072696626960812597953965263",
+      "closed_form_rel_err": "3.01952415220990924165584838041876195934030105852730213816350e-85",
+      "sparse_dim891_831_chi": "-0.0154462553013668659455427130362665810556454105323121770012212",
+      "sparse_dim891_vs_mpfr_rel_err": "1.79083729614061064656933760917899335455735861895979920135269e-85",
+      "sparse_dim132_66_vs_pure_mp_rel_err": "3.02752442080763511125073125078450922215469165032681105458126e-86",
       "per_partition": [
         {
           "lambda": [
@@ -42,7 +45,7 @@
           "m": 1,
           "f": 4158,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -54,7 +57,7 @@
           "m": 1,
           "f": 2673,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -67,7 +70,7 @@
           "m": 1,
           "f": 2376,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -79,7 +82,7 @@
           "m": 1,
           "f": 1650,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -92,7 +95,7 @@
           "m": 1,
           "f": 1485,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -104,7 +107,7 @@
           "m": 1,
           "f": 1408,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -116,7 +119,7 @@
           "m": 1,
           "f": 891,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -129,7 +132,7 @@
           "m": 1,
           "f": 462,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -142,7 +145,7 @@
           "m": 1,
           "f": 165,
           "y_lambda": "0.0",
-          "chi": "None",
+          "chi": null,
           "contrib": "0.0"
         },
         {
@@ -152,29 +155,29 @@
           ],
           "m": 1,
           "f": 132,
-          "y_lambda": "0.00022872963188107212306885239207553781822040549587563",
-          "chi": "20.47273430988102875317420224157012703335593442908",
-          "contrib": "0.0046827209822980828440453399679791891226254515784154"
+          "y_lambda": "0.000228729631881072123068852392075537818220405495875630157363376",
+          "chi": "4.25063259117728674495247453909204848378280917254295878614585",
+          "contrib": "0.000972245627841668534248399937355253401444981950457779132516285"
         }
       ]
     },
     "deuteron": {
-      "full_trM": "0.57517224391777187082653534398618088915249435289283",
-      "T_11": "1.909229589941907184269921454961212235590706555493",
+      "full_trM": "0.151968339204231607592665697751066141271240964655247384246698",
+      "T_11": "-0.258425112689280449751278725870954397406424483075470334027711",
       "gate_C42": 6,
-      "T_over_full": "0.55323415728398038007545714765322225995254694507445"
+      "T_over_full": "-0.283419904043280833200579740551228452209612169782674535702605"
     },
     "li6": {
       "gate_C46": 0,
       "T_1111111": "0 (exact via gate)"
     },
     "enhancement_metrics": {
-      "m1": "0.000195354494603263847996401206900560021933323852920577970531626",
-      "m2": "0.00117212696761958308797840724140336013159994311752346782318975",
-      "m3": "0.478287961080007005593244893214279017295957448183738024032119",
-      "m4": "0.0251285656936812545552219295379353275170680324395840194116082"
+      "m1": "0.000299657096703732737430362213242548246142929288694347478449999",
+      "m2": "0.00179794258022239642458217327945528947685757573216608487069999",
+      "m3": "0.478496566284207943372112815226962993744376659055285947047700",
+      "m4": "-0.145886015545651719940546354336098636910845880704421272198448"
     },
-    "needed_super_pairwise": "2.09250000000000000000000000000000000000000000000000085528471",
+    "needed_super_pairwise": "2.09250000000000000000000000000000000000000000000000000000000",
     "verdict": "DOES-NOT",
     "verdict_note": "PARTIAL / scope-(a): the genuine e_A[h_3]-plethysm [1^4]-projected trace is right-KIND (categorical antisymmetric supermultiplet, not the pairwise-derived Mayer cluster) and right-LOCALITY (A=6 \u2192 0 EXACTLY via the proved C(4,6)=0 gate; the internal plethysm e_6[h_3] is itself non-zero). It does NOT close the magnitude parameter-free: every enhancement metric vs 2.093 carries a denominator convention (pair count / pairwise-scale) \u2014 a Rule-14 hidden DOF \u2014 so a within-5% hit is a units-mismatched near-match and must NOT be wired. Constrains the magnitude and confirms the ingredient KIND; does NOT exclude it."
   },
@@ -192,9 +195,21 @@
       "passed": true
     },
     {
-      "name": "full_trace_multiplicativity_crosscheck",
-      "computed": "2.0754611732419831e-50",
-      "expected": "<1e-6",
+      "name": "full_trace_multiplicativity_crosscheck_85dps",
+      "computed": "3.01952415220990924165584838041876195934030105852730213816350e-85",
+      "expected": "<1e-75",
+      "passed": true
+    },
+    {
+      "name": "sparse_dim132_arb_vs_pure_mp_parity",
+      "computed": "3.02752442080763511125073125078450922215469165032681105458126e-86",
+      "expected": "<1e-80",
+      "passed": true
+    },
+    {
+      "name": "sparse_dim891_exact_sparse_matrix_vs_mpfr_parity",
+      "computed": "1.79083729614061064656933760917899335455735861895979920135269e-85",
+      "expected": "<1e-80",
       "passed": true
     }
   ],
@@ -206,8 +221,8 @@
     "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md \u00a73"
   },
   "allPassed": true,
-  "scriptHash": "c7de443af6e0",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
-  "commitSha": "bde2801645f7a43858185666b9a7e1d7a5d886eb",
+  "scriptHash": "6b54c5ba53df",
+  "scriptCommitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
+  "commitSha": "2716174440e8b4278398ccdd57723492c52e7cdc",
   "durationMs": 0
 }

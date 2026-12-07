@@ -72,10 +72,11 @@ theorem bwS0Concrete_selfConj_exact
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
     (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
-    (hP : P.Nonempty) (l : List ℕ) (hl : l ∈ P)
+    (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2)
+    (l : List ℕ) (hl : l ∈ P)
     (hself : Partition.conjugate l = l) (f : ℤ) :
-    bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP) (theta q) f l
-      = (heckeVerlindeData q hq P hsorted hconj hP).S0 l := by
+    bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq) (theta q) f l
+      = (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq).S0 l := by
   apply bwS0Concrete_of_twist_pow_one
   rw [theta_selfConj_eq_one q l (hsorted l hl) hself, one_zpow]
 
@@ -87,9 +88,10 @@ theorem bwS0Concrete_electron_block_exact
     (q : ℝ) (hq : 1 < q) (P : Finset (List ℕ))
     (hsorted : ∀ l ∈ P, l.Sorted (· ≥ ·))
     (hconj : ∀ l ∈ P, Partition.conjugate l ∈ P)
-    (hP : P.Nonempty) (hmem : [3, 1, 1] ∈ P) (f : ℤ) :
-    bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP) (theta q) f [3, 1, 1]
-      = (heckeVerlindeData q hq P hsorted hconj hP).S0 [3, 1, 1] :=
-  bwS0Concrete_selfConj_exact q hq P hsorted hconj hP [3, 1, 1] hmem (by decide) f
+    (hP : P.Nonempty) (D : ℝ) (hD : 0 < D) (hDsq : D ^ 2 = ∑ m ∈ P, qDim q m ^ 2)
+    (hmem : [3, 1, 1] ∈ P) (f : ℤ) :
+    bwS0Concrete (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq) (theta q) f [3, 1, 1]
+      = (heckeVerlindeData q hq P hsorted hconj hP D hD hDsq).S0 [3, 1, 1] :=
+  bwS0Concrete_selfConj_exact q hq P hsorted hconj hP D hD hDsq [3, 1, 1] hmem (by decide) f
 
 end QOU.BraidKnot.Keystone

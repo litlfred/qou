@@ -1,0 +1,622 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1004.1435v1",
+ "source": {
+  "file": "arxiv-1004.1435v1.pdf",
+  "sha256": "64563939c4b47f4ac638db5e6fa3ba16db03ae523b844c33c6ce6da987e5f0e6",
+  "bytes": 311469,
+  "pages": 30,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1004.1435",
+   "version": "1",
+   "primary_class": "math-ph",
+   "stamp_date": "8 Apr 2010"
+  },
+  "doi": null,
+  "title": "Lattice Green functions in all dimensions-version 9/4",
+  "authors_raw": "Anthony J Guttmann",
+  "title_lines": [
+   "Lattice Green functions in all dimensions-version 9/4"
+  ],
+  "abstract": "We give a systematic treatment of lattice Green functions (LGF) on the d-dimensional diamond, simple cubic, body-centred cubic and face-centred cubic lattices for arbi- trary dimensionality d \u2265 2 for the \ufb01rst three lattices, and for 2 \u2264 d \u2264 5 for the hyper-fcc lattice. We show that there is a close connection betwee n the LGF of the d-dimensional hypercubic lattice and that of the ( d \u2212 1)-dimensional diamond lattice. We give constant-term formulations of LGFs for all lattices and dime nsions. Through a still under-developed connection with Mahler measures, we point o ut an unexpected connection between the coe\ufb03cients of the s.c., b.c.c. and diamond LG Fs and some Ramanujan-type formulae for 1 /\u03c0.",
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "CreationDate": "D:20181022000820-04'00'",
+   "Creator": "LaTeX with hyperref package",
+   "Title": "",
+   "Author": ""
+  },
+  "title_raw": "Lattice Green functions in all dimensions-version 9/4",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "Lattice Green functions in all dimensions-version 9/4",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Watson integrals; z=1.",
+   "page": 4,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The general case for arbitrary z.",
+   "page": 5,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Properties of LGFs for d < 4.",
+   "page": 7,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Connections with number theory.",
+   "page": 8,
+   "source": "outline",
+   "number": "1.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Lattice Green Functions for d > 3 and Calabi-Yau differential equations",
+   "page": 10,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hyper body-centred cubic lattice",
+   "page": 12,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hyper cubic lattice",
+   "page": 13,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hyper diamond lattice",
+   "page": 15,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Connection between the hyper diamond and hyper cubic lattices",
+   "page": 17,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Hyper face-centred cubic lattice",
+   "page": 18,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Lattice Green function type integrals",
+   "page": 20,
+   "source": "outline",
+   "number": "2.6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Constant term (CT) identities",
+   "page": 20,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "CT formulations and Mahler measure",
+   "page": 22,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Conclusion",
+   "page": 23,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 846,
+   "n_words": 136,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 4867,
+   "n_words": 1023,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-11-watson-integrals-z1",
+   "number": "1.1",
+   "title": "Watson integrals; z=1.",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 1370,
+   "n_words": 300,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-12-the-general-case-for-arbitrary-z",
+   "number": "1.2",
+   "title": "The general case for arbitrary z.",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 7,
+   "n_chars": 3078,
+   "n_words": 715,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-13-properties-of-lgfs-for-d-4",
+   "number": "1.3",
+   "title": "Properties of LGFs for d < 4.",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 4460,
+   "n_words": 866,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-14-connections-with-number-theory",
+   "number": "1.4",
+   "title": "Connections with number theory.",
+   "level": 2,
+   "page_start": 8,
+   "page_end": 10,
+   "n_chars": 2759,
+   "n_words": 564,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-2-lattice-green-functions-for-d-3-and-calabi-yau",
+   "number": "2",
+   "title": "Lattice Green Functions for d > 3 and Calabi-Yau differential equations",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 12,
+   "n_chars": 4377,
+   "n_words": 894,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-21-hyper-body-centred-cubic-lattice",
+   "number": "2.1",
+   "title": "Hyper body-centred cubic lattice",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 13,
+   "n_chars": 1839,
+   "n_words": 411,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-22-hyper-cubic-lattice",
+   "number": "2.2",
+   "title": "Hyper cubic lattice",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 15,
+   "n_chars": 3691,
+   "n_words": 873,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-23-hyper-diamond-lattice",
+   "number": "2.3",
+   "title": "Hyper diamond lattice",
+   "level": 2,
+   "page_start": 15,
+   "page_end": 17,
+   "n_chars": 3018,
+   "n_words": 564,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-24-connection-between-the-hyper-diamond-and-hype",
+   "number": "2.4",
+   "title": "Connection between the hyper diamond and hyper cubic lattices",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 2110,
+   "n_words": 414,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-25-hyper-face-centred-cubic-lattice",
+   "number": "2.5",
+   "title": "Hyper face-centred cubic lattice",
+   "level": 2,
+   "page_start": 18,
+   "page_end": 20,
+   "n_chars": 3985,
+   "n_words": 852,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-26-lattice-green-function-type-integrals",
+   "number": "2.6",
+   "title": "Lattice Green function type integrals",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 20,
+   "n_chars": 1264,
+   "n_words": 261,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-3-constant-term-ct-identities",
+   "number": "3",
+   "title": "Constant term (CT) identities",
+   "level": 1,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 2391,
+   "n_words": 569,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-31-ct-formulations-and-mahler-measure",
+   "number": "3.1",
+   "title": "CT formulations and Mahler measure",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 23,
+   "n_chars": 3606,
+   "n_words": 729,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-4-conclusion",
+   "number": "4",
+   "title": "Conclusion",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 30,
+   "n_chars": 16900,
+   "n_words": 3024,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 15,
+  "toc_inferred_entries": 0,
+  "figure_entries": 0,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 16,
+  "chars_total": 60561,
+  "furniture_lines_stripped": 0
+ }
+}

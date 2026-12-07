@@ -1,0 +1,56 @@
+q0 = 1.109978582751380807591669
+  closed forms (k = 1): c(+) = (q**2 + 1)*(q**4 + 1)/q**6,  c(-) = (q**2 + 1)*(q**4 + 1)
+  at q0: c(+) = 3.0051383064  c(-) = 5.62020373073
+
+== dagger = herm (s^+ = s, the def) ==
+  k = 1:
+               p: R^ = 4.039080979  stab+ x3.005138306  stab- x5.620203731  conj(s0) x0.99050274  CS (R^ >= 1): True
+               n: R^ = 5.449063297  stab+ x3.005138306  stab- x5.620203731  conj(s0) x0.9514694272  CS (R^ >= 1): True
+               G: R^ = 1.003145119  stab+ x3.005138306  stab- x5.620203731  conj(s0) x1.000536283  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 5.606814048  stab+ x3.005138306  stab- x5.620203731  conj(s0) x1.028300987  CS (R^ >= 1): True
+         s0^2 s1: R^ = 3.082824564  stab+ x3.005138306  stab- x5.620203731  conj(s0) x1.070963189  CS (R^ >= 1): True
+  k = 2:
+               p: R^ = 8.593145628  stab+ x4.497699088  stab- x23.87943139  conj(s0) x0.8466210278  CS (R^ >= 1): True
+               n: R^ = 20.84215073  stab+ x4.497699088  stab- x23.87943139  conj(s0) x0.563853964  CS (R^ >= 1): True
+               G: R^ = 1.081859767  stab+ x4.497699088  stab- x23.87943139  conj(s0) x1.043360701  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 22.95544837  stab+ x4.497699088  stab- x23.87943139  conj(s0) x1.214754407  CS (R^ >= 1): True
+         s0^2 s1: R^ = 5.252193018  stab+ x4.497699088  stab- x23.87943139  conj(s0) x1.413217144  CS (R^ >= 1): True
+  k = 3:
+               p: R^ = 14.2162991  stab+ x5.121016058  stab- x117.1639783  conj(s0) x0.4162577983  CS (R^ >= 1): True
+               n: R^ = 109.6029389  stab+ x5.121016058  stab- x117.1639783  conj(s0) x0.1626457286  CS (R^ >= 1): True
+               G: R^ = 2.102869534  stab+ x5.121016058  stab- x117.1639783  conj(s0) x1.580350431  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 96.04614659  stab+ x5.121016058  stab- x117.1639783  conj(s0) x1.82066241  CS (R^ >= 1): True
+         s0^2 s1: R^ = 7.643132687  stab+ x5.121016058  stab- x117.1639783  conj(s0) x2.177106313  CS (R^ >= 1): True
+
+== dagger = unit (s^+ = s^-1, candidate (b)) ==
+  k = 1:
+               p: R^ = 100.6190096  stab+ x4.043706209  stab- x7.196701253  conj(s0) x1.867084177  CS (R^ >= 1): True
+               n: R^ = 140.7375549  stab+ x4.043706209  stab- x7.196701253  conj(s0) x1.816153276  CS (R^ >= 1): True
+               G: R^ = 5.562336274  stab+ x4.043706209  stab- x7.196701253  conj(s0) x1.925433858  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 13.03057966  stab+ x4.043706209  stab- x7.196701253  conj(s0) x1.779729011  CS (R^ >= 1): True
+         s0^2 s1: R^ = 7.321665026  stab+ x4.043706209  stab- x7.196701253  conj(s0) x1.779729011  CS (R^ >= 1): True
+  k = 2:
+               p: R^ = 20746.17283  stab+ x9.264147484  stab- x38.49471531  conj(s0) x4.353939528  CS (R^ >= 1): True
+               n: R^ = 40487.08011  stab+ x9.264147484  stab- x38.49471531  conj(s0) x3.876471481  CS (R^ >= 1): True
+               G: R^ = 64.95416224  stab+ x9.264147484  stab- x38.49471531  conj(s0) x5.481766134  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 163.3169423  stab+ x9.264147484  stab- x38.49471531  conj(s0) x4.155235587  CS (R^ >= 1): True
+         s0^2 s1: R^ = 39.30389479  stab+ x9.264147484  stab- x38.49471531  conj(s0) x4.155235587  CS (R^ >= 1): True
+  k = 3:
+               p: R^ = 6133855.088  stab+ x16.88948952  stab- x217.4384671  conj(s0) x10.59108098  CS (R^ >= 1): True
+               n: R^ = 9857450.57  stab+ x16.88948952  stab- x217.4384671  conj(s0) x8.890990072  CS (R^ >= 1): True
+               G: R^ = 1770.348896  stab+ x16.88948952  stab- x217.4384671  conj(s0) x23.76515295  CS (R^ >= 1): True
+     s0 s1^-1 s0: R^ = 2365.141613  stab+ x16.88948952  stab- x217.4384671  conj(s0) x12.87418823  CS (R^ >= 1): True
+         s0^2 s1: R^ = 183.7119025  stab+ x16.88948952  stab- x217.4384671  conj(s0) x12.87418823  CS (R^ >= 1): True
+  NOTE: this 'unit' map (linear, s -> s^-1) is NOT an involution: (s^-1)^+ = s^-1 - h != s unless
+  h = 0 (Lean unitary_dagger_obstruction). A consistent unitary dagger needs bar on scalars (q -> 1/q),
+  i.e. |q| = 1; it is not a *-structure at real q > 1. These rows are NOT a valid candidate (b).
+
+== verdicts ==
+  (a) stabilisation factor c_k(+-) is UNIVERSAL at k = 1, 2, 3 (identical on all five words); closed form at
+      k = 1: c(+) = (q^2+1)(q^4+1)/q^6, c(-) = (q^2+1)(q^4+1) (Lean). But R^ is NOT conjugation-invariant
+      (factor != 1 and word-dependent, growing with k), and n+- is undefined for mixed Hecke letters.
+      -> (a) fixes the stabilisation move only; NOT a braid-class function. REFUTED-(a) as a full fix.
+  (b) sigma^+ = sigma^-1 is not a real-q *-structure (needs q -> 1/q): REFUTED-(b) at real q > 1.
+  (c) minimal-strand presentation: braid index not computable in general; undefined for Hecke words: not usable.
+  Obstruction: conjugation invariance of omega(W^+W) needs y^+ y = 1 for the conjugator, i.e. a unitary dagger,
+  which real q > 1 does not provide. No candidate passes both Markov moves; no 2H/4He numbers are reported.

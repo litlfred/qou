@@ -29,6 +29,6 @@ correction of the atomic mass formula is scaled by
 $\mathrm{Vol}(\mathcal{B}_3)$ rather than by some other invariant of
 the Borromean closure. That identification is the conjectural step.
 
-**Comparison boundary.** Evaluated with the CODATA electron mass, the
+**Comparison boundary.** Evaluated with the CODATA \cite{codata2022} electron mass, the
 uncertainty of $\alpha$ is the measurement uncertainty of $m_e$
 ($\pm 3 \times 10^{-8}$ relative); the factor $8G$ carries none.

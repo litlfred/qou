@@ -13,7 +13,27 @@ export default definition({
   // former cross-chapter 3-cycle:
   //   def:snake-identity → def:frobenius-hopf-aether → def:quantum-universe → def:frobenius-pairing.
   uses: ["def:rigid-monoidal-category", "def:frobenius-hopf-aether"],
+  cites: [
+    "lawvere1963",
+    "toen-vaquie2009",
+    "vandaele1998",
+    "lyubashenko1995",
+    "bartlett-rudolph-spekkens2007",
+    "giacomini-castro-ruiz-brukner2019",
+    "vanrietvelde-hohn-giroud-castro-ruiz2020",
+    "pareigis1971",
+    "lack2004",
+    "cooper-long1997",
+    "bigelow1999",
+  ],
   examples: ["ex:quantum-universe-su2"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-01",
+      body: "Owner Rulings A–D (2026-12-01): separated the ring-free quantum universe `(C, A)` carrying pre-archimedean `HopfHaarData` (`haarIntegral` without global `coevaluation` or `Δ = Δ_Frob`, avoiding Pareigis finite-projectivity collapse `pareigis1971` on infinite coordinate Hopf algebras `vandaele1998`, with Frobenius coevaluation restricted to finite Peter–Weyl truncations `A_{≤ J}` `lyubashenko1995`) and natural frame coaction `δ_X : X → A ⊗ X` (`bartlett-rudolph-spekkens2007`, `giacomini-castro-ruiz-brukner2019`, `vanrietvelde-hohn-giroud-castro-ruiz2020`) from clean, light `R`-linear models `(C, A, τ)` (`QUModel R` in `QOU/Core/FunctorialQOUModelsAndNaturality.lean`, `lawvere1963`, `lack2004`, `toen-vaquie2009`) factoring through the faithful observable quotient `C_τ` (`cooper-long1997`, `bigelow1999`).",
+    },
+  ],
   rendered: [
     { mime: "image/svg+xml", url: "rendered/quantum-universe-0.svg", blockIndex: 0, hash: "7d5b5776ad75" },
   ],

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "tagami-shimizu2014-zr",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/1410.6540v1.pdf",
+  "sha256": "a9571293745ebf83a5f18a32e4a5b864a365d5db43d4907bae926473cc22e870"
+ },
+ "provenance": {
+  "title": "Tetrahedral symmetry in Zr nuclei: calculations of low-energy excitations with Gogny interaction",
+  "year": 2014
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

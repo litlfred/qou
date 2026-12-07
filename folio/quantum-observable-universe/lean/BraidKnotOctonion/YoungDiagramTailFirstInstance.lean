@@ -56,11 +56,11 @@ theorem list_sum_map_range_real (n : ℕ) (f : ℕ → ℝ) :
 
 /-- The Plancherel normalisation is **positive**: `Σ_λ (f^λ)² > 0` (every dimension is positive on
 the enumerator, and the enumerator is nonempty for `k ≥ 1`). -/
-theorem tiltNorm_zero_pos (k : ℕ) (hk : 1 ≤ k) : 0 < tiltNorm k 0 := by
-  unfold tiltNorm
+theorem tiltNorm_zero_pos (k : ℕ) (hk : 1 ≤ k) : 0 < tiltNormZero k := by
+  unfold tiltNormZero
   refine List.sum_pos _ (fun x hx => ?_) (fun hnil => ?_)
   · obtain ⟨l, hl, rfl⟩ := List.mem_map.mp hx
-    rw [tilt_zero]
+    rw [tiltZero_eq]
     have hpos : 0 < sytDim l := YoungDiagramKernelDimPos.sytDim_pos_of_mem_partsOf k l hl
     positivity
   · have hne : (partsOf k) ≠ [] := List.ne_nil_of_mem (singleRow_mem_partsOf k hk)
@@ -76,11 +76,11 @@ The hook shapes carry `f = C(r+1, i)` (`sytDim_hookShape`) and `6ω₃ = 2(r+2)�
 (`bracket_sum_collapse`). -/
 theorem six_mul_top_numerator (r : ℕ) :
     6 * ((hookShapes (r + 2)).map
-        (fun l => tilt 0 (sytDim l) * (omega3 (r + 2) l : ℝ))).sum
+        (fun l => tiltZero (sytDim l) * (omega3 (r + 2) l : ℝ))).sum
       = 2 * ((r : ℝ) + 2) * (r : ℝ) * ((r : ℝ) - 1) * (((2 * r).choose r : ℕ) : ℝ) := by
   -- Rewrite the list sum over the enumeration as a `Finset.range` sum of explicit terms.
   have hterms : ((hookShapes (r + 2)).map
-        (fun l => tilt 0 (sytDim l) * (omega3 (r + 2) l : ℝ))).sum
+        (fun l => tiltZero (sytDim l) * (omega3 (r + 2) l : ℝ))).sum
       = ∑ i ∈ Finset.range (r + 2),
           (((r + 1).choose i : ℕ) : ℝ) ^ 2 * (omega3 (r + 2)
             ((i + 1) :: List.replicate (r + 2 - 1 - i) 1) : ℝ) := by
@@ -88,7 +88,7 @@ theorem six_mul_top_numerator (r : ℕ) :
     rw [List.map_map, list_sum_map_range_real]
     refine Finset.sum_congr rfl fun i hi => ?_
     simp only [Function.comp_apply]
-    rw [tilt_zero]
+    rw [tiltZero_eq]
     have hdim : sytDim ((i + 1) :: List.replicate (r + 2 - 1 - i) 1) = (r + 1).choose i := by
       rw [sytDim_hookShape (i + 1) (r + 2 - 1 - i) (Nat.succ_le_succ (Nat.zero_le i))]
       have h1 : i + 1 + (r + 2 - 1 - i) - 1 = r + 1 := by
@@ -147,7 +147,7 @@ theorem nuV_top_nonneg (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 20) : 0 ≤ nuV k k
   obtain ⟨r, rfl⟩ : ∃ r, k = r + 2 := ⟨k - 2, by omega⟩
   have hr : 1 ≤ r := by omega
   -- mean-zero collapses `ν` to the mixed moment.
-  have hmean : tiltedMean (r + 2) 0 = 0 := tiltedMean_zero_of_le_twenty (r + 2) hk hk'
+  have hmean : tiltedMeanZero (r + 2) = 0 := tiltedMeanZero_of_le_twenty (r + 2) hk hk'
   unfold nuV
   rw [hmean, mul_zero, sub_zero]
   unfold nuMixedMoment
@@ -166,7 +166,7 @@ theorem nuV_top_nonneg (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 20) : 0 ≤ nuV k k
   linarith [h6, hpos]
 
 /-- **The exact closed form**, conditional on the Plancherel normalisation
-`hnorm : tiltNorm k 0 = k!` (the RSK/Burnside identity in this encoding — see the module docstring
+`hnorm : tiltNormZero k = k!` (the RSK/Burnside identity in this encoding — see the module docstring
 for the single missing brick):
 
 `ν_n = n(n−2)(n−3)·C(2n−4, n−2) / (3·n!)`,  `n = r + 2`.
@@ -177,12 +177,12 @@ Every other input is proved.
 restatement (which also discharges `hnorm`) is
 `SecondMomentKernelVanishes.nuV_top_closed_form`. -/
 theorem nuV_top_closed_form (r : ℕ) (hr : 1 ≤ r) (hk' : r + 2 ≤ 20)
-    (hnorm : tiltNorm (r + 2) 0 = (Nat.factorial (r + 2) : ℝ)) :
+    (hnorm : tiltNormZero (r + 2) = (Nat.factorial (r + 2) : ℝ)) :
     nuV (r + 2) (r + 2)
       = ((r : ℝ) + 2) * (r : ℝ) * ((r : ℝ) - 1) * (((2 * r).choose r : ℕ) : ℝ)
           / (3 * (Nat.factorial (r + 2) : ℝ)) := by
-  have hmean : tiltedMean (r + 2) 0 = 0 :=
-    tiltedMean_zero_of_le_twenty (r + 2) (by omega) hk'
+  have hmean : tiltedMeanZero (r + 2) = 0 :=
+    tiltedMeanZero_of_le_twenty (r + 2) (by omega) hk'
   unfold nuV
   rw [hmean, mul_zero, sub_zero]
   unfold nuMixedMoment

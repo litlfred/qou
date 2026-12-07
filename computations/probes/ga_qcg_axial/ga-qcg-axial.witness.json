@@ -1,0 +1,17 @@
+{
+  "schema": "qou-probe-witness/v1",
+  "description": "q-Clebsch-Gordan proton spin-flavour state for g_A (bean qou-jbnv); conditional on conjecture ProtonQCGSpinFlavourState (RESULT.md)",
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874",
+  "data": {
+    "G_closed_form": "3 - 4/[3]_q",
+    "g_A_closed_form": "(3[3]_q - 4)/[2]_q^2",
+    "G_q0": "1.685812714516707266811345",
+    "g_A_qcg_pred": "1.268914792763757811156455",
+    "g_A_pdg2024": "1.2754",
+    "g_A_pdg2024_unc": "0.0013",
+    "g_A_rel_err": "-0.005084841803545702402",
+    "g_A_z_pull": "-4.98862095096",
+    "disclosure": "first run used K^(1/2)=diag(q^(1/4),q^(-1/4)) (sqrt q) and gave 1.25814 (-1.35%); corrected to corpus [2]_q = q + 1/q, which moved the result toward PDG"
+  }
+}

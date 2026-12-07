@@ -1,0 +1,69 @@
+q0 = 1.109978582751380807591669  h = 0.20906029879563931543  dps = 70
+
+== (a) the fugacity x: defining series, its disc, and the spectrum ==
+  |a_n|^(-1/n) at n = 10: 1.61262652287774   (q = 1.10997858275138)
+  |a_n|^(-1/n) at n = 100: 1.18062475026662   (q = 1.10997858275138)
+  |a_n|^(-1/n) at n = 400: 1.13114705759624   (q = 1.10997858275138)
+  E(-q) first factor 1 + (-q) q^-1 = 0.0: f has its branch point at x = -q
+  x K on M(-rho): top eigenvalue x/q; inside the Jackson unit interval (0, 1] iff x <= q.
+  slot | r~_k | r~ in (0,q)? | 1/r~ in (0,q)?
+        p k=1:    1.343458505   False    True
+        p k=2:    1.030013222    True    True
+        p k=3:     1.39577322   False    True
+        p k=4:    3.716092888   False    True
+        n k=1:    1.590449584   False    True
+        n k=2:    1.490759274   False    True
+        n k=3:    3.159392654   False    True
+        n k=4:    15.95727702   False    True
+        G k=1:    4.037892022   False    True
+        G k=2:    2.228429843   False    True
+        G k=3:    1.506640449   False    True
+        G k=4:   0.5278072968    True   False
+   bond.p k=1:     2.70416942   False    True
+   bond.p k=2:    1.582208502   False    True
+   bond.p k=3:    2.022762044   False    True
+   bond.p k=4:    5.847871781   False    True
+   bond.n k=1:    3.199364717   False    True
+   bond.n k=2:    2.264772051   False    True
+   bond.n k=3:    4.349966899   False    True
+   bond.n k=4:    22.55824861   False    True
+   bond.G k=1:    8.107581682   False    True
+   bond.G k=2:    3.267810496   False    True
+   bond.G k=3:    1.571502768   False    True
+   bond.G k=4:   0.3836208377    True   False
+  inside the disc: r~ orientation 3/24;  1/r~ orientation 22/24
+  -> neither orientation keeps every slot inside the disc; the 1/r~ failures are the photon G
+     word (and its bond piece) at k = 4 only. The disc premise is not a derivation of a global
+     orientation; it selects 1/r~ for p, n and their bonds at K <= 4 (a scoped observation).
+
+== (b) bar covariance and particle-hole duality ==
+  inversion commutes with every field automorphism (bar(1/x) = 1/bar x): if f is bar-covariant,
+  so is x -> f(1/x). P cannot distinguish the orientations (Lean inversion_commutes_bar).
+  L = 12, x = 0.4: Xi_L(x; a) = 4.9304826833553366701   x^L (prod a) Xi_L(1/x; 1/a) = 4.9304826833553366701
+  L = 12, x = 3.0: Xi_L(x; a) = 3564.0716929152693767   x^L (prod a) Xi_L(1/x; 1/a) = 3564.0716929152693767
+  finite gas: inversion x -> 1/x is particle-hole duality WITH a -> 1/a (site energies q -> 1/q).
+  The half-line has infinitely many holes, so the duality leaves the anomaly
+    r = 1.5: g(r) + g(1/r) - (h/(4 ln q)) ln^2 r = -2.21e-43
+    r = 4.0: g(r) + g(1/r) - (h/(4 ln q)) ln^2 r = -5.64e-42
+  Orientation = particle vs hole description of the slot. The vacuum convention f(0) = 0 (empty
+  lattice) fixes the particle picture for the variable x, but says nothing about whether the
+  colour ratio r~ or 1/r~ is that x. Open.
+
+== (c) a per-factor bound (Cauchy-Schwarz analogue)? ==
+        p: min r~_k = 1.0300132  max r~_k = 3.7160929;  J~_K = prod r~ = 1.3434585 1.38378 1.9314431 7.177422
+        n: min r~_k = 1.4907593  max r~_k = 15.957277;  J~_K = prod r~ = 1.5904496 2.3709775 7.4908488 119.53355
+        G: min r~_k = 0.5278073  max r~_k = 4.037892;  J~_K = prod r~ = 4.037892 8.9981591 13.55699 7.1554785
+   bond.p: min r~_k = 1.5822085  max r~_k = 5.8478718;  J~_K = prod r~ = 2.7041694 4.2785598 8.6545085 50.610456
+   bond.n: min r~_k = 2.2647721  max r~_k = 22.558249;  J~_K = prod r~ = 3.1993647 7.2458318 31.519128 711.01634
+   bond.G: min r~_k = 0.38362084  max r~_k = 8.1075817;  J~_K = prod r~ = 8.1075817 26.494041 41.635458 15.972229
+  r~_k lies on both sides of 1 (G: r~_1 = 4.04, r~_4 = 0.528): no per-factor bound, so no
+  CS-type sign forcing as for 1/R_k = cos^2 theta in (0, 1]. J~_K >= 1 on all six pieces here,
+  but J~_K is the unknot-normalised coloured trace of an UNPAIRED word: no positivity forces it
+  (CS needs the paired word x^+ x).
+
+== verdicts ==
+  (a) exact: x = fugacity; series radius q; spectrum condition x <= q. As a selector: scoped
+      observation only (1/r~ inside the disc for p, n, bonds; G at k = 4 outside either way).
+  (b) refuted-(b): P fixes no orientation (inversion commutes with bar; Lean). Particle-hole duality
+      exact on finite L (Lean gas_particle_hole); the orientation is the particle/hole choice: open.
+  (c) refuted-(a): no per-factor bound for unpaired words (G counterexample).

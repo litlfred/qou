@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cserti2000",
+  "type": "article-journal",
+  "title": "Application of the lattice Green's function for calculating the resistance of an infinite network of resistors",
+  "author": [
+    {
+      "family": "Cserti",
+      "given": "József"
+    }
+  ],
+  "container-title": "American Journal of Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "volume": "68",
+  "issue": "10",
+  "page": "896-906",
+  "DOI": "10.1119/1.1285881",
+  "URL": "https://arxiv.org/abs/cond-mat/9909120"
+}

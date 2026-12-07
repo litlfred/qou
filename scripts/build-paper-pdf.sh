@@ -45,6 +45,10 @@ LAYOUT="$ROOT/folio/$PAPER/latex/layout.tex"
 command -v latexmk >/dev/null || { echo "latexmk not found — install TeX Live" >&2; exit 2; }
 
 mkdir -p "$OUT"
+# Clean any previous paper's generated chapters, .aux/.bbl/.fdb_latexmk, and
+# logs when a single $OUT (e.g. paper-pdf.yml's build/paper) is reused across
+# multiple papers; keep only lean-data/ (the conditional HTTP cache).
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name lean-data -exec rm -rf {} +
 PRE="$OUT/preamble.tex"
 # The layout must follow the template's own \geometry call, so it is inserted
 # just before the line that marks the end of the template's preamble body.
@@ -129,6 +133,12 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 }
 \makeatother
 \usepackage{multicol}
+\DeclareUnicodeCharacter{201C}{``}
+\DeclareUnicodeCharacter{201D}{''}
+\DeclareUnicodeCharacter{FB01}{fi}
+\DeclareUnicodeCharacter{FB02}{fl}
+\DeclareUnicodeCharacter{021A}{\unitextsafe{\c T}}
+\DeclareUnicodeCharacter{021B}{\unitextsafe{\c t}}
 \InputIfFileExists{lean-doc-links.tex}{}{}
 TEX
 } > "$PRE"

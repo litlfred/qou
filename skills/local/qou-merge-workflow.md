@@ -2,6 +2,8 @@
 name: qou-merge-workflow
 description: "How work moves to main in qou: fast merges with one pre-merge gate, rebuilding the site after every merge, sibling-intent coordination, branch naming, combining related work, and the branch + PR rules."
 roles: [collaborator]
+input: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json
+output: https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json
 ---
 
 # QOU branch, PR and merge workflow
@@ -16,10 +18,35 @@ github action w/ runner queue issues."* (and: *"current harness merge/CI
 workflow WAY TOO SLOW"*). Recorded in
 [`docs/coordination/owner-rulings.md`](../../docs/coordination/owner-rulings.md), 2026-11-27.
 
-- **Before a merge, only two things can block it:** the merge guard run by the
+- **Before a merge, only three things can block it:** the merge guard run by the
   merging agent, `bun run cat merge:guard <pr>` (never `--full-tier`; CI is
   advisory on a non-release merge), and the JSON-LD KG publication check
   (`gen-block-jsonld --check` on the PR head). Nothing else is a red gate.
+- **Every agent updates the KG; the check is a skill with a contract**
+  (owner, 2026-12-04): [`kg-update`](kg-update.md). Siblings regenerate and
+  commit their `.jsonld` nodes and paste the `KG-UPDATE: PASS` line from
+  `bash scripts/kg-update-check.sh --check` into the PR body; the merging
+  agent re-runs it on the merged tree (train head or rebased PR) and puts the
+  line in the merge report. The `preview` label (staging preview, owner card
+  2026-12-04) is review help, set by the author or reviewer per that skill,
+  and never a merge gate.
+  (`gen-block-jsonld --check` on the PR head), plus new strangler crossings
+  (next bullet but one; owner card 2026-12-04). Nothing else is a red gate.
+- **The merging agent also runs the Recycle Bin deletion guard, as a WARNING,
+  not a merge block** (owner card 2026-12-03, "Warn only").
+  `python3 scripts/fsh-guts-deletion-guard.py --base origin/main` on the PR
+  head takes seconds. A finding means the PR deletes content with no fsh-guts
+  copy and no recorded owner consent: name it in the merge report so the owner
+  sees it, and retire the files to the bin in a follow-up. See
+  [`fsh-guts-recycle-bin`](fsh-guts-recycle-bin.md).
+- **Third merge-queue block: NEW strangler crossings** (owner card 2026-12-04,
+  *"Block on merge queue only"*). The merging agent runs
+  `python3 scripts/strangler-ratchet-diff.py` on the PR head. Exit 1 (the PR
+  itself adds a transcendental-boundary / base-ring / MathlibExt-namespace /
+  divided-power / coev-routing crossing, or grows a baseline without a designed
+  `Strangler-admit:` line) means **do not merge**: send it back to the PR's
+  thread. Exit 3 is UNKNOWN, never a pass. The backlog never blocks; the commit
+  hook and PR checks stay warnings. See [`strangler-guard`](strangler-guard.md).
 - **Everything else runs after the merge, on `main`:** the Lean sweep,
   `scripts/precision-gates.sh`, `scripts/check-sidecars.sh`,
   `scripts/lint-gates.sh` (every language's linter, see below), producer re-runs,
@@ -41,7 +68,7 @@ enabled"*. Actions is dispatch-only here, so a merge does not rebuild the
 site. The agent that merges runs `bash scripts/publish-main-local.sh --deploy`
 on the merged `main` and reports in the merge report whether it pushed and
 whether the Lean render (`lean/`) was rebuilt or skipped. Skill:
-[`post-merge-rebuild`](../../.claude/skills/local/post-merge-rebuild.md). The
+[`post-merge-rebuild`](post-merge-rebuild.md). The
 dispatchable route is `build.yml`, which calls the platform's
 `folio-staging.yml` with `build_command: bash scripts/build-site.sh`.
 

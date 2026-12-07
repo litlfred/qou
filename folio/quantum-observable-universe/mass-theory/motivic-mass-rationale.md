@@ -1,5 +1,5 @@
 The mass endomorphism
-([proton--electron mass ratio](#prop:mass-endomorphism-tower))
+([proton--electron mass ratio](#conj:mass-endomorphism-tower))
 must assign a finite, $q$-discrete weight to a Gröbner--Shirshov
 reduction whose intermediate states are singular: there is no smooth
 volume form to integrate, no measure-theoretic Lebesgue construction

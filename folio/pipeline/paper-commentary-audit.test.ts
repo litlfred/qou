@@ -16,10 +16,17 @@ describe("positives (found in chapters 1-2)", () => {
     expect(crit("The implication above is established in narrative here and is not formalised.")).toContain("commentary-formal-status");
     expect(crit("pending shuffle-Hopf infrastructure absent from Mathlib")).toContain("commentary-formal-status");
   });
-  it("corpus history", () => {
+  it("corpus history and superseded internal prototypes", () => {
     expect(crit("This axiom is what earlier drafts asserted, less directly.")).toContain("commentary-corpus-history");
     expect(crit("an earlier formulation derived \"which subgroup\"")).toContain("commentary-corpus-history");
     expect(crit("Earlier statements of this definition wrote $\\epsilon$ as …")).toContain("commentary-corpus-history");
+    expect(
+      crit("improving on an earlier one-dimensional chain that under-predicted heavy binding by 69%"),
+    ).toContain("commentary-corpus-history");
+    expect(crit("The older muon relation is kept as an alternative.")).toContain("commentary-corpus-history");
+    expect(crit("replacing an earlier two-parameter ansatz with a single trace")).toContain(
+      "commentary-corpus-history",
+    );
   });
   it("repository furniture", () => {
     expect(crit("Both rows are proved in\n`lean/QOU/BraidsAndKnots/Foo.lean`")).toContain("commentary-repo-ref");
@@ -39,8 +46,12 @@ describe("negatives", () => {
   it("mathematics in math mode and fences is ignored", () => {
     expect(crit("$\\text{sorry-free}$\n```tex\nearlier version\n```")).toEqual([]);
   });
-  it("plain mathematics", () => {
+  it("plain mathematics and cited external literature failures", () => {
     expect(crit("The pair $(\\mathrm{ev}, \\mathrm{coev})$ exhibits $A$ as its own dual.")).toEqual([]);
+    expect(
+      crit("unlike Thomson's earlier vortex-atom model \\cite{thomson1867vortexatoms}, which was abandoned by 1900"),
+    ).toEqual([]);
+    expect(crit("in an earlier model of Faddeev and Niemi \\cite{faddeevniemi1997}")).toEqual([]);
   });
 });
 

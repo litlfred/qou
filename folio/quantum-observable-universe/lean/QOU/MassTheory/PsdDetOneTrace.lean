@@ -1,6 +1,13 @@
-/-
-# A PSD matrix of determinant one has trace at least two — and exactly two only
-# when it is the identity
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+
+/-!
+# A PSD matrix of determinant one has trace at least two — and exactly two only when it is the identity
 
 Bean `qou-99qc`. Companion to
 `computations/qbeta/qbeta_gamma_gamma_sdp_feasibility_probe.py`.
@@ -34,21 +41,15 @@ is SDP-feasible only in the classical limit.
 
 ## Scope
 
-This file proves the `2×2` obstruction and nothing else. It does **not** claim
-the γγ route is excluded — that would need the ellipticity and the eigenvalue
-argument formalised too, and the `q`-independence of the trace formula, none of
-which is here. What it removes is the possibility that the probe's exclusion
-rests on an arithmetic accident: the obstruction is a theorem.
-
-## Base ring (§7c)
-
-`ℝ` throughout, deliberately: `Matrix.PosSemidef` needs a `StarOrderedRing`
-and the trace bound needs an order. This is an archimedean statement and lives
-on the archimedean side of the wall.
+This file proves the `2×2` obstruction and the general `d×d` constructive
+ordered-field AM-GM bound (`sum_ge_card_of_prod_eq_one`, `card_le_trace_of_det_one`).
+It does **not** claim the γγ route is excluded — that would need the ellipticity
+and the eigenvalue argument formalised too, and the `q`-independence of the trace
+formula, none of which is here. What it removes is the possibility that the probe's
+exclusion rests on an arithmetic accident: the obstruction is a theorem.
 -/
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.Tactic
+
+set_option autoImplicit false
 
 namespace QOU.Mass.PsdDetOneTrace
 
@@ -127,12 +128,90 @@ generators `σᵢ` and `σᵢ₊₁` are conjugate, so their block images share 
 determinant and `det(σᵢσᵢ₊₁⁻¹) = 1` — hence so does every γγ word.
 -/
 
+/-- **Constructive ordered-field AM-GM at unit product (`sum_ge_card_of_prod_eq_one`):**
+Over every ordered field `K`, if `x : Fin n → K` has strictly positive entries with `∏ i, x i = 1`,
+then `(n : K) ≤ ∑ i, x i`. Proved by pure induction on `n` via `(1 - x_i)(x_j - 1) > 0`
+contraction without logarithms or analytic completeness (`qou-dk7p`). -/
+theorem sum_ge_card_of_prod_eq_one {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] :
+    ∀ {n : ℕ} (x : Fin n → K), (∀ i, 0 < x i) → ∏ i, x i = 1 → (n : K) ≤ ∑ i, x i
+  | 0, _, _, _ => by simp
+  | 1, x, _, hprod => by
+      rw [Fin.prod_univ_one] at hprod
+      simp [hprod]
+  | k + 2, x, hx, hprod => by
+      by_cases hall : ∀ i : Fin (k + 2), (1 : K) ≤ x i
+      · have hle : ∑ _i : Fin (k + 2), (1 : K) ≤ ∑ i : Fin (k + 2), x i :=
+          Finset.sum_le_sum (fun i _ => hall i)
+        simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin] using hle
+      · push_neg at hall
+        obtain ⟨i, hi_lt⟩ := hall
+        have hex_gt : ∃ j : Fin (k + 2), 1 < x j := by
+          by_contra hle_all
+          push_neg at hle_all
+          have herase := Finset.mul_prod_erase Finset.univ x (Finset.mem_univ i)
+          have hrest_le : ∏ j ∈ Finset.univ.erase i, x j ≤ 1 :=
+            Finset.prod_le_one (fun j _ => (hx j).le) (fun j _ => hle_all j)
+          have hrest_pos : 0 < ∏ j ∈ Finset.univ.erase i, x j :=
+            Finset.prod_pos (fun j _ => hx j)
+          have hprod_lt : ∏ j : Fin (k + 2), x j < 1 := by
+            rw [← herase]
+            calc x i * ∏ j ∈ Finset.univ.erase i, x j
+                < 1 * ∏ j ∈ Finset.univ.erase i, x j :=
+                  mul_lt_mul_of_pos_right hi_lt hrest_pos
+              _ = ∏ j ∈ Finset.univ.erase i, x j := one_mul _
+              _ ≤ 1 := hrest_le
+          linarith [hprod, hprod_lt]
+        obtain ⟨j, hj_gt⟩ := hex_gt
+        have hij : j ≠ i := fun h => by subst h; linarith
+        obtain ⟨j₀, hj₀⟩ := Fin.exists_succAbove_eq hij
+        let x' : Fin (k + 1) → K := fun r => x (i.succAbove r)
+        let y : Fin (k + 1) → K := Function.update x' j₀ (x i * x j)
+        have hy_pos : ∀ r : Fin (k + 1), 0 < y r := by
+          intro r
+          by_cases hr : r = j₀
+          · subst hr; simp only [y, Function.update_self]; exact mul_pos (hx i) (hx j)
+          · simp only [y, Function.update_of_ne hr, x']; exact hx _
+        have herase_prod : ∏ r ∈ Finset.univ.erase j₀, y r =
+            ∏ r ∈ Finset.univ.erase j₀, x' r := by
+          refine Finset.prod_congr rfl fun r hr => ?_
+          exact Function.update_of_ne (Finset.ne_of_mem_erase hr) _ _
+        have herase_sum : ∑ r ∈ Finset.univ.erase j₀, y r =
+            ∑ r ∈ Finset.univ.erase j₀, x' r := by
+          refine Finset.sum_congr rfl fun r hr => ?_
+          exact Function.update_of_ne (Finset.ne_of_mem_erase hr) _ _
+        have hy_j₀ : y j₀ = x i * x j := Function.update_self j₀ (x i * x j) x'
+        have hy_prod : ∏ r : Fin (k + 1), y r = 1 := by
+          rw [← Finset.mul_prod_erase Finset.univ y (Finset.mem_univ j₀),
+            hy_j₀, herase_prod]
+          have hx'_split := Finset.mul_prod_erase Finset.univ x' (Finset.mem_univ j₀)
+          have hx'j₀ : x' j₀ = x j := by dsimp only [x']; rw [hj₀]
+          rw [hx'j₀] at hx'_split
+          calc x i * x j * ∏ r ∈ Finset.univ.erase j₀, x' r
+              = x i * (x j * ∏ r ∈ Finset.univ.erase j₀, x' r) := by ring
+            _ = x i * ∏ r : Fin (k + 1), x' r := by rw [hx'_split]
+            _ = ∏ s : Fin (k + 2), x s := (Fin.prod_univ_succAbove x i).symm
+            _ = 1 := hprod
+        have ih_step := sum_ge_card_of_prod_eq_one y hy_pos hy_prod
+        have hy_sum : ∑ r : Fin (k + 1), y r =
+            x i * x j + ∑ r ∈ Finset.univ.erase j₀, x' r := by
+          rw [← Finset.add_sum_erase Finset.univ y (Finset.mem_univ j₀),
+            hy_j₀, herase_sum]
+        have hx_sum : ∑ s : Fin (k + 2), x s =
+            x i + x j + ∑ r ∈ Finset.univ.erase j₀, x' r := by
+          rw [Fin.sum_univ_succAbove x i,
+            ← Finset.add_sum_erase Finset.univ x' (Finset.mem_univ j₀)]
+          have hx'j₀ : x' j₀ = x j := by dsimp only [x']; rw [hj₀]
+          rw [hx'j₀]; ring
+        have hdiff : 0 < (1 - x i) * (x j - 1) :=
+          mul_pos (sub_pos.mpr hi_lt) (sub_pos.mpr hj_gt)
+        push_cast at ih_step ⊢
+        nlinarith [ih_step, hy_sum, hx_sum, hdiff]
+
 /-- **The bound in every dimension.** A real PSD matrix of determinant `1` has
 trace at least its dimension.
 
 The eigenvalues are non-negative with product `1`, so none is zero, and
-`log x ≤ x − 1` summed over them gives `0 = Σ log λᵢ ≤ Σ λᵢ − d`. That is
-AM-GM, taken in the form whose Mathlib lemma is `Real.log_le_sub_one_of_pos`.
+constructive ordered-field AM-GM (`sum_ge_card_of_prod_eq_one`) gives `d ≤ Σ λᵢ`.
 
 Equality holds exactly at the identity (each `λᵢ = 1`); the `d = 2` case of
 that is `eq_one_of_trace_eq_two` above. -/
@@ -153,16 +232,7 @@ theorem card_le_trace_of_det_one {d : ℕ} {A : Matrix (Fin d) (Fin d) ℝ}
   have hsum : A.trace = ∑ i, h1.eigenvalues i := by
     have ht := h1.trace_eq_sum_eigenvalues
     exact_mod_cast ht
-  have hlog : ∑ i, Real.log (h1.eigenvalues i) = 0 := by
-    rw [← Real.log_prod _ _ (fun i _ => (hpos i).ne'), hprod, Real.log_one]
-  have hstep : ∀ i ∈ Finset.univ,
-      Real.log (h1.eigenvalues i) ≤ h1.eigenvalues i - 1 :=
-    fun i _ => Real.log_le_sub_one_of_pos (hpos i)
-  have hle := Finset.sum_le_sum hstep
-  rw [hlog, Finset.sum_sub_distrib] at hle
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-    mul_one] at hle
   rw [hsum]
-  linarith
+  exact sum_ge_card_of_prod_eq_one h1.eigenvalues hpos hprod
 
 end QOU.Mass.PsdDetOneTrace

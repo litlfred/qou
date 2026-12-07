@@ -155,7 +155,7 @@ FORMS = {
 
 # ---------------------------------------------------------------- helpers
 def solve(f, target, q0):
-    return mp.findroot(lambda q: f(q) - target, q0)
+    return mp.findroot(lambda q: f(q) - target, q0)  # measured-inverse: target is the measured m_p/m_e or m_mu/m_e
 
 
 def dlog(f, q):

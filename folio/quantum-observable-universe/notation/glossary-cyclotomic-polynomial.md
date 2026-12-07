@@ -1,0 +1,1 @@
+**:defterm[Cyclotomic polynomial]{#cyclotomic-polynomial}.** The $n$-th cyclotomic polynomial $\Phi_n$ is the monic integer polynomial whose roots are the primitive $n$-th roots of unity, each with multiplicity one.

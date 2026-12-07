@@ -1,0 +1,261 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-02T01:40:03.766954+00:00",
+  "commitSha": "b592952fd42fb7beef15ee3a6f8338ed088acd8b",
+  "assertions": [
+    {
+      "name": "yekutieli_hinge_and_kite_identities_exact_80dps",
+      "computed": "8.82157378701890e-161",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "qTetrahedron_hinge_yekutieli_stokes & tetrahedron_yekutieli_kite_prod"
+    },
+    {
+      "name": "stokes_lower_bounds_and_positive_q0_folding_energy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "qTetrahedron_hinge_frob_stokes_bound & kron_apex_frob_stokes_bound"
+    },
+    {
+      "name": "rayleigh_pleating_strictly_stiffens_K3_K4_and_H6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "unitK4_hinge_anisotropy_tensor & chiral_qTetrahedron_stiffening_closed_forms"
+    },
+    {
+      "name": "sawtooth_restitution_staircase_monotone_and_drops",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "folding_restitution_sq_dichotomy & multifold_restitution_staircase"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "high-energy-folding-rebound",
+  "scriptFile": "high_energy_folding_rebound_probe.py",
+  "scriptHash": "c3c85d4a66bf",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/high_energy_folding_rebound_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/high_energy_folding_rebound_probe.py"
+  },
+  "description": "80-dps (60-dps serialized) witness for prop:high-energy-impact-folding-rebound: Non-Abelian Yekutieli Stokes q-tetrahedron hinge-fold (Delta_q^3 --e_12--> Delta_q^2) and Kron apex star-mesh folding costs at q_0, Rayleigh pleating conductance stiffening (4/3x on unit K_3 and unit K_4 -> (1,2,2), plus chiral q_0 K_4 and H_6 W(3,3;1)), two-stage fold-then-rebound hysteresis, sawtooth multi-fold restitution staircase, and pp -> pp pi^0 threshold comparison.",
+  "parameters": {
+    "work_dps": 80,
+    "output_dps": 60,
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "stepTwo_h_q0": "0.209060298795639315430846213129674943859757495263024555381696"
+  },
+  "data": {
+    "q_tetrahedron_yekutieli_stokes_folding": {
+      "q0_proton": "1.10997858275138080759166909561076887987449912187357873607281",
+      "stepTwo_h_q0": "0.209060298795639315430846213129674943859757495263024555381696",
+      "cayley_so2_hinge_fold": {
+        "delta_E_hinge_q1_flat": "0.0",
+        "delta_E_hinge_q0": "0.342132171246030520609142013161116656508398789647301736198601",
+        "closed_form_128_h2_over_two_q4": "0.342132171246030520609142013161116656508398789647301736198601",
+        "closed_form_residual": "1.05421979432305e-81",
+        "clamshell_defect_sq_q0": "1.31000147368336050575803654469874048512071203007299152992608",
+        "stokes_lower_bound_quarter_clamshell": "0.327500368420840126439509136174685121280178007518247882481519",
+        "bound_ratio_energy_over_floor": "1.04467721027534366418908180451566882192118159253365183170711",
+        "yekutieli_hinge_identity_residual": "1.11137937474254e-161",
+        "orthogonality_residual": "0.0",
+        "lean_theorems": [
+          "QOU.Core.ElectricalFoldingRebound.qTetrahedron_hinge_yekutieli_stokes",
+          "QOU.Core.ElectricalFoldingRebound.qTetrahedron_hinge_fold_cost",
+          "QOU.Core.ElectricalFoldingRebound.qTetrahedron_hinge_frob_stokes_bound",
+          "QOU.Core.ElectricalFoldingRebound.cayley_qTetrahedron_hinge_energy_closed_form"
+        ]
+      },
+      "kron_star_mesh_apex_fold": {
+        "unit_K4_tent_conductance": "1/3",
+        "unit_K4_merged_base_conductance": "4/3",
+        "unit_K4_harmonic_weight_per_edge": "1/4",
+        "unit_K4_harmonic_weight_sum_3edges": "3/4",
+        "delta_E_apex_q0": "0.0216169060157232127502348129618891026414047909992374506082253",
+        "stokes_lower_bound_twelfth_base": "0.00720563533857440425007827098729636754713493033307915020274175",
+        "kite_bianchi_residual": "2.36168117132789e-162",
+        "lean_theorems": [
+          "QOU.Core.ElectricalFoldingRebound.tetrahedron_yekutieli_kite_prod",
+          "QOU.Core.ElectricalFoldingRebound.kron_yekutieli_tetrahedron_fold_cost",
+          "QOU.Core.ElectricalFoldingRebound.kron_apex_frob_stokes_bound"
+        ]
+      },
+      "hoefsmit_H3_V21_braid_tetrahedron": {
+        "delta_E_hinge_hoefsmit_q0": "0.0893226497293322767543752459617365219278064200826323466853794",
+        "hecke_quadratic_residual": "1.94491390579944e-161",
+        "braid_relation_residual": "2.58395704627640e-161",
+        "hinge_identity_residual": "2.94515534306773e-161",
+        "nonabelian_commutator_norm_sq": "6.08741241706504397880403867135477661953642792142701221807190",
+        "defect_commutator_identity_residual": "0.0"
+      },
+      "ptolemy_ideal_tetrahedron_flattening": {
+        "bloch_wigner_regular_tet_D_z_reg": "1.01494160640965362502120255427452028594168930753029979201749",
+        "flattened_single_facet_D_real": "0"
+      }
+    },
+    "rayleigh_pleating_stiffening": {
+      "unit_K3_base_pleat": {
+        "C_eff_before": "3/2",
+        "C_eff_after": "2",
+        "stiffening_ratio": "4/3"
+      },
+      "unit_K4_hinge_pleat_single_facet": {
+        "merged_edge_conductances": [
+          "1",
+          "2",
+          "2"
+        ],
+        "C_eff_normal_before": "8/3",
+        "C_eff_normal_after": "4",
+        "normal_stiffening_S_perp_exact": "3/2",
+        "R_eff_wing_before": "1/2",
+        "R_eff_wing_after": "3/8",
+        "C_eff_wing_before": "2",
+        "C_eff_wing_after": "8/3",
+        "C_eff_hinge_preserved": "2",
+        "wing_stiffening_ratio_exact": "4/3",
+        "parallel_stiffening_S_par_exact": "1",
+        "snapback_duration_sq_ratio_headon": "2/3",
+        "snapback_duration_sq_ratio_wing": "3/4",
+        "peak_force_crossover_headon_E_over_DeltaE": "3",
+        "peak_force_crossover_wing_E_over_DeltaE": "4",
+        "turnaround_depth_sq_ratio_exact": "3/4",
+        "turnaround_force_sq_ratio_exact": "4/3",
+        "lean_theorems": [
+          "QOU.Core.ElectricalFoldingRebound.unitK4_hinge_pleat_conductance_jump",
+          "QOU.Core.ElectricalFoldingRebound.unitK4_hinge_anisotropy_tensor",
+          "MathlibExt.Electrical.peak_force_amplification_iff"
+        ]
+      },
+      "chiral_q0_K4_hinge_pleat": {
+        "folded_wing_conductance_two_q0": "2.01089686670712229975249197809186281588924074848413291676393",
+        "C_eff_wing_before": "2.05924657171156388185393810101958053117815217525069315004899",
+        "C_eff_wing_after": "2.67876991441677253601313788085194292389833520411369316109166",
+        "stiffening_ratio_wing_q0": "1.30084952002143457828725150772579883566291436776032829128147",
+        "C_eff_normal_before": "2.67876991441677253601313788085194292389833520411369316109166",
+        "C_eff_normal_after": "4.02179373341424459950498395618372563177848149696826583352786",
+        "stiffening_ratio_normal_q0": "1.50135840774136738660040347552059830592488453673677698243359",
+        "closed_form_formula_residual": "6.32531876593831e-81",
+        "lean_theorem": "QOU.Core.ElectricalFoldingRebound.chiral_qTetrahedron_stiffening_closed_forms"
+      },
+      "two_nucleon_H6_W331_contact_pleat": {
+        "R_eff_before": "1.11182230820467911756865136913801672739241451292886891345216",
+        "R_eff_after": "1.08505466684641234430603596502346523990400965797661169570516",
+        "C_eff_before": "0.899424298847497695820734687924832633028370288068437160130575",
+        "C_eff_after": "0.921612551472992568805632066260215842935241262292361730490951",
+        "stiffening_ratio_q0": "1.02466939424910624129201205484883876207567687886657545536347"
+      },
+      "huygens_bipyramid_pachner23_and_kite_tails": {
+        "C_bip_prebond_q0": "1.49187163681474666798751769499460889554457219098554192904558",
+        "C_p23_postbond_q0": "2.49187163681474666798751769499460889554457219098554192904558",
+        "stiffening_ratio_p23_q0": "1.67029895556904076658416399269728760529641358282804430558798",
+        "stiffening_ratio_p23_q1_flat": "5/3",
+        "bipyramid_closed_form_residual": "2.10843958864610e-81",
+        "kite_tail_unitary_invariance_residual": "0.0",
+        "vol_41_two_tet_sum": "2.02988321281930725004240510854904057188337861506059958403498",
+        "lean_theorems": [
+          "QOU.Core.ElectricalFoldingRebound.huygens_contact_origin_zero_and_amphichiral_offset_zero",
+          "QOU.Core.ElectricalFoldingRebound.bipyramid_yekutieli_holonomy_split",
+          "QOU.Core.ElectricalFoldingRebound.bipyramid_equatorial_kcl_equipotential_zero_abelian_current",
+          "QOU.Core.ElectricalFoldingRebound.bipyramid_conductance_and_pachner23_stiffening",
+          "QOU.Core.ElectricalFoldingRebound.huygens_equilateral_fig8_RL_bridge",
+          "QOU.Core.ElectricalFoldingRebound.huygens_tail_pure_rebound_holonomy_one",
+          "QOU.Core.ElectricalFoldingRebound.yekutieli_kite_folding_cost_tail_invariant",
+          "QOU.Core.ElectricalFoldingRebound.two_colliding_kites_relative_tail_alignment",
+          "QOU.Core.ElectricalFoldingRebound.kite_tail_series_resistance_cancels_in_stiffening_drop"
+        ]
+      }
+    },
+    "fold_then_rebound_staircase_and_nn_threshold": {
+      "dimensionless_sawtooth_staircase": [
+        {
+          "E_cm_over_DeltaE1": "0.5",
+          "active_folds_k": 0,
+          "E_rebound_over_DeltaE1": "0.500000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "1.00000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "E_cm_over_DeltaE1": "0.95",
+          "active_folds_k": 0,
+          "E_rebound_over_DeltaE1": "0.950000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "1.00000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "E_cm_over_DeltaE1": "1.25",
+          "active_folds_k": 1,
+          "E_rebound_over_DeltaE1": "0.250000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.200000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "E_cm_over_DeltaE1": "1.75",
+          "active_folds_k": 1,
+          "E_rebound_over_DeltaE1": "0.750000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.428571428571428571428571428571428571428571428571428571428571"
+        },
+        {
+          "E_cm_over_DeltaE1": "2.25",
+          "active_folds_k": 2,
+          "E_rebound_over_DeltaE1": "0.250000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "E_cm_over_DeltaE1": "2.75",
+          "active_folds_k": 2,
+          "E_rebound_over_DeltaE1": "0.750000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.272727272727272727272727272727272727272727272727272727272727"
+        },
+        {
+          "E_cm_over_DeltaE1": "3.5",
+          "active_folds_k": 3,
+          "E_rebound_over_DeltaE1": "0.500000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.142857142857142857142857142857142857142857142857142857142857"
+        },
+        {
+          "E_cm_over_DeltaE1": "5.0",
+          "active_folds_k": 3,
+          "E_rebound_over_DeltaE1": "2.00000000000000000000000000000000000000000000000000000000000",
+          "restitution_sq_e2": "0.400000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "pp_to_pp_pi0_threshold_comparison": {
+        "m_pi0_PDG2024_MeV": "134.9768",
+        "m_pi0_PDG2024_unc_MeV": "0.0005",
+        "T_lab_threshold_MeV": "279.662263799915372486409312587837189290227313374982276062313",
+        "subthreshold_elasticity_pred": "1 (eta = 1, e_fold^2 = 1 for T_lab < T_lab^th)",
+        "e_fold_sq_at_Tlab_400_MeV": "0.290887765970170229969057104678587155403643141613711199964815",
+        "e_fold_sq_at_Tlab_600_MeV": "0.516603553285563984533800473876314984840884033531505514035925",
+        "exp_source": "PDG 2024 & Nijmegen NN PWA (elastic eta = 1 below 279.66 MeV; sharp inelastic onset + repulsive core)"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281"
+}

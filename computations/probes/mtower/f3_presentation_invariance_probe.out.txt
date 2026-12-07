@@ -1,0 +1,69 @@
+q = 1.109978582751380807591669  h = 0.2090602987956393154308462  z = 0.6126880371464652515958299  dps = 70
+
+== ITEM 1: single-slot sum S = Sum_i -Li2q(-|V_i|), grouped vs borromean ==
+   p: S_grouped = 1.759786553606924996286467
+      S_borromean = 1.759786553606924996286467
+      S_g - S_b = 0.0   max|V_g - V_b| = 0.0   |prod V - code V| = 3.3e-16
+      tr_M(grouped) = 1.145759692457300869689082  tr_M(borromean) = 0.6293284022029219181653457  (different elements)
+   n: S_grouped = 1.64621953477084039761858
+      S_borromean = 1.64621953477084039761858
+      S_g - S_b = 0.0   max|V_g - V_b| = 0.0   |prod V - code V| = 3.06e-16
+      tr_M(grouped) = 0.9877436881158095716340202  tr_M(borromean) = 0.4751335171556822125060902  (different elements)
+  2H: S_grouped = 3.86129814714707285552934
+      S_borromean = 3.86129814714707285552934
+      S_g - S_b = 0.0   max|V_g - V_b| = 0.0   |prod V - code V| = 3.68e-16
+      tr_M(grouped) = 0.5751722439177718708265353  tr_M(borromean) = 0.1519683392042316075926657  (different elements)
+ 4He: S_grouped = 8.174644833364132195994699
+      S_borromean = 8.174644833364132195994699
+      S_g - S_b = 0.0   max|V_g - V_b| = 0.0   |prod V - code V| = nan
+      tr_M(grouped) = 0.1609741454424073818258734  tr_M(borromean) = 0.01123741765976742156419955  (different elements)
+
+== ITEM 1b: same slot rule on two words for ONE element ==
+  |x(bor) - x(bor2)| = 0.0  tau = 0.9985621638367872659512131
+                    (s0 s1^-1)^3: V = ['0.848526607059', '0.212208477657']  S = 0.9175882699295186192650394
+    s0^2 s1 s0^-1 s1^-2 s0 s1^-1: V = ['1.12808874411', '0.915617464418']  S = 1.674193651907793974461707
+  difference S(bor) - S(bor2) = -0.7566053819782753551966678
+  s0s1s0s0 vs s1s0s1s0: |dx| = 0.0  S = 1.253950625252823271478691 vs 1.820801780039582104563504
+
+== ITEM 2: telescoping R_k (dagger: T_w -> T_{w^-1}, real coeffs) ==
+                 p/grouped: R = ['1.0', '1.66175400837482', '1.09545211186547']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 0.0  [E,+] 0.0
+                            Sum ln R = 0.5990408416795777617169175  Sum f(R) = 2.95701131862637832532448  tau(x+x) = 2.389721063731015399670412  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+               p/borromean: R = ['1.0', '1.07787659526538', '3.52130346875585']
+                            |prodR - tau(x+x)/|tau x|^2| = 3.62e-71  E-bimodule 0.0  [E,+] 0.0
+                            Sum ln R = 1.333824214987250287529177  Sum f(R) = 3.873334377418869577037262  tau(x+x) = 1.503235976446728903260726  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+                 n/grouped: R = ['1.0', '1.76832405149121', '1.18101498472875']
+                            |prodR - tau(x+x)/|tau x|^2| = 7.24e-71  E-bimodule 1.81e-71  [E,+] 0.0
+                            Sum ln R = 0.7364064597676914207949822  Sum f(R) = 3.07636708166534287436254  tau(x+x) = 2.037538333651922610015987  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+               n/borromean: R = ['1.0', '1.05249966547636', '5.13125034237233']
+                            |prodR - tau(x+x)/|tau x|^2| = 7.24e-71  E-bimodule 0.0  [E,+] 0.0
+                            Sum ln R = 1.686517329678751134636057  Sum f(R) = 4.481812919562429449596152  tau(x+x) = 1.219204355398662930933228  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+                       bor: R = ['1.0', '1.00005283606416', '1.00309211926141']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 9.06e-72  [E,+] 0.0
+                            Sum ln R = 0.003140183161017164843824539  Sum f(R) = 2.471335465674845376862728  tau(x+x) = 1.000262475918701861948798  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+           bor2 (same elt): R = ['1.0', '1.00005283606416', '1.00309211926141']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 9.06e-72  [E,+] 0.0
+                            Sum ln R = 0.003140183161017164843824539  Sum f(R) = 2.471335465674845376862728  tau(x+x) = 1.000262475918701861948798  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+              s1 bor s1^-1: R = ['1.0', '1.00008020267529', '1.00360259666447']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 0.0  [E,+] 0.0
+                            Sum ln R = 0.003676322316025398132839996  Sum f(R) = 2.471708373156276260468883  tau(x+x) = 1.000798899583343134713114  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+                 flip(bor): R = ['1.0', '1.00008020267529', '1.00306467023093']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 9.06e-72  [E,+] 0.0
+                            Sum ln R = 0.003140183161017164843824539  Sum f(R) = 2.471335424422756267258266  tau(x+x) = 1.000262475918701861948798  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+                      H4 y: R = ['1.0', '2.13880335842419', '5.35221228166524', '2.94690525107895']
+                            |prodR - tau(x+x)/|tau x|^2| = 5.8e-70  E-bimodule 4.53e-72  [E,+] 0.0
+                            Sum ln R = 3.518512032620894770958541  Sum f(R) = 7.13026097262566758637251  tau(x+x) = 1.485395488418236711791681  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+          H4 y' (same elt): R = ['1.0', '2.13880335842419', '5.35221228166524', '2.94690525107895']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 0.0  [E,+] 0.0
+                            Sum ln R = 3.518512032620894770958541  Sum f(R) = 7.13026097262566758637251  tau(x+x) = 1.485395488418236711791681  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+    bor . s2 (Markov stab): R = ['1.0', '1.00005283606416', '1.00309211926141', '3.00513830639828']
+                            |prodR - tau(x+x)/|tau x|^2| = 0.0  E-bimodule 9.06e-72  [E,+] 0.0
+                            Sum ln R = 1.103463775512770906759366  Sum f(R) = 4.415245428891383716077169  tau(x+x) = 1.128384840243842430264364  [source slip: tau(x+x) alone != prod R unless |tau x| = 1]
+
+  pairwise checks:
+             bor vs bor2 (same elt)    max|dR_k| = 0.0  dSum f(R) = 0.0
+            H4 y vs H4 y' (same elt)   max|dR_k| = 3.62e-71  dSum f(R) = 0.0
+             bor vs s1 bor s1^-1       max|dR_k| = 0.00051  dSum f(R) = -0.00037291
+             bor vs flip(bor)          max|dR_k| = 2.74e-5  dSum f(R) = 4.1252e-8
+       p/grouped vs p/borromean        max|dR_k| = 2.43  dSum f(R) = -0.91632
+       n/grouped vs n/borromean        max|dR_k| = 3.95  dSum f(R) = -1.4054

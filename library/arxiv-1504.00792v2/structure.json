@@ -1,0 +1,1791 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1504.00792v2",
+ "source": {
+  "file": "arxiv-1504.00792v2.pdf",
+  "sha256": "349ccc47386dea8590725eb50bc6f9b2b942f35a154eb8661d93b3c5d76d8155",
+  "bytes": 1170684,
+  "pages": 71,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T18:41:41Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1504.00792",
+   "version": "2",
+   "primary_class": "math.PR",
+   "stamp_date": "16 Jan 2017"
+  },
+  "doi": null,
+  "title": "TheZ-invariant massive Laplacian on isoradial graphs",
+  "authors_raw": "C\u00e9dric Boutillier\u2217 B\u00e9atrice de Tili\u00e8re\u2020 Kilian Raschel\u2021",
+  "title_lines": [
+   "TheZ-invariant massive Laplacian on isoradial graphs"
+  ],
+  "abstract": "We introduce a one-parameter family of massive Laplacian operators (\u2206 m(k))k\u2208[0,1) de\ufb01ned on isoradial graphs, involving elliptic functions. We prove an explicit formula for the inverse of \u2206 m(k), the massive Green function, which has the remarkable property of only depending on the local geometry of the graph, and compute its asymptotics. We study the corresponding statistical mechanics model of random rooted spanning forests. We prove an explicit local formula for an in\ufb01nite volume Boltzmann measure, and for the free energy of the model. We show that the model undergoes a second order phase transition at k = 0, thus proving that spanning trees corresponding to the Laplacian introduced by Kenyon [Ken02] are critical. We prove that the massive Laplacian opera- tors (\u2206m(k))k\u2208(0,1) provide a one-parameter family of Z-invariant rooted spanning forest models. When the isoradial graph is moreover Z2-periodic, we consider the spectral curve of the characteristic polynomial of the massive Laplacian. We provide an explicit parametrization of the curve and prove that it is Harnack and has genus 1. We further show that every Harnack curve of genus 1 with (z,w )\u2194 (z\u22121,w\u22121) symmetry arises from such a massive Laplacian.",
+  "docinfo": {
+   "Author": "",
+   "CreationDate": "D:20170117022655Z",
+   "Creator": "LaTeX with hyperref package",
+   "Producer": "pdfTeX-1.40.12",
+   "Title": ""
+  },
+  "title_raw": "TheZ-invariant massive Laplacian on isoradial graphs",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "outline": "Introduction",
+   "text": "TheZ-invariant massive Laplacian on isoradial graphs",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 1,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Generalities",
+   "page": 6,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Isoradial graphs",
+   "page": 6,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Diamond graph, angles and train-tracks",
+   "page": 6,
+   "source": "outline",
+   "number": "2.1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Isoradial graphs as monotone surfaces of the hypercubic lattice",
+   "page": 8,
+   "source": "outline",
+   "number": "2.1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Natural operations on isoradial graphs",
+   "page": 8,
+   "source": "outline",
+   "number": "2.1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Elliptic functions",
+   "page": 9,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Massive Laplacian on isoradial graphs",
+   "page": 12,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Definitions",
+   "page": 12,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Massive harmonic functions and the star-triangle transformation",
+   "page": 14,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The discrete k-massive exponential function",
+   "page": 17,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Definition",
+   "page": 17,
+   "source": "outline",
+   "number": "3.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Restriction of the domain of definition",
+   "page": 18,
+   "source": "outline",
+   "number": "3.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Massive exponential functions are massive harmonic functions",
+   "page": 18,
+   "source": "outline",
+   "number": "3.3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Massive Green function on isoradial graphs",
+   "page": 19,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Definition",
+   "page": 19,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Local formula for the massive Green function",
+   "page": 20,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Asymptotics of the Green function",
+   "page": 24,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "The case of periodic isoradial graphs",
+   "page": 28,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Isoradial graphs on the torus and their train-tracks",
+   "page": 29,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Quasiperiodic functions, characteristic polynomial",
+   "page": 30,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "The spectral curve and the amoeba of the massive Laplacian",
+   "page": 33,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Explicit parametrization of the spectral curve",
+   "page": 34,
+   "source": "outline",
+   "number": "5.3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Spectral curve of the massive Laplacian and genus 1 Harnack curves",
+   "page": 37,
+   "source": "outline",
+   "number": "5.3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Consequence of the Harnack property on the amoeba",
+   "page": 38,
+   "source": "outline",
+   "number": "5.3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Further properties",
+   "page": 40,
+   "source": "outline",
+   "number": "5.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Green function on periodic isoradial graphs",
+   "page": 42,
+   "source": "outline",
+   "number": "5.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Recovering the local formula for the massive Green function",
+   "page": 43,
+   "source": "outline",
+   "number": "5.5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Recovering asymptotics of the massive Green function",
+   "page": 44,
+   "source": "outline",
+   "number": "5.5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Random rooted spanning forests on isoradial graphs",
+   "page": 45,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Rooted spanning forest model and related spanning trees",
+   "page": 45,
+   "source": "outline",
+   "number": "6.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Infinite volume measure",
+   "page": 47,
+   "source": "outline",
+   "number": "6.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Free energy of rooted spanning forests on periodic isoradial graphs",
+   "page": 48,
+   "source": "outline",
+   "number": "6.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "Z-invariance of the spanning forest model",
+   "page": 54,
+   "source": "outline",
+   "number": "6.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Definition",
+   "page": 54,
+   "source": "outline",
+   "number": "6.4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Yang-Baxter equations of rooted spanning forests",
+   "page": 55,
+   "source": "outline",
+   "number": "6.4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 3,
+   "title": "Z-invariance of the rooted spanning forests model",
+   "page": 58,
+   "source": "outline",
+   "number": "6.4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "A Useful identities involving elliptic functions",
+   "page": 59,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "A.1 Identities for Jacobi elliptic functions",
+   "page": 59,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "A.2 Identities for the functions A and H",
+   "page": 60,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "B Explicit computations of the Green function",
+   "page": 62,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "C Identities for weights of the star-triangle transformation",
+   "page": 63,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "D Random walks and rooted spanning forests",
+   "page": 64,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "D.1 Massive harmonicity on G and harmonicity on Gr",
+   "page": 64,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "D.2 Random walks",
+   "page": 65,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "D.3 Spanning forests on G and spanning trees on Gr",
+   "page": 66,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "D.4 Killed random walk on infinite graphs and convergence of the Green functions along exhaustions",
+   "page": 67,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 2,
+   "title": "D.5 Laplacian operators and continuous time random processes",
+   "page": 68,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Top left: piece of an in\ufb01nite isoradial graph G (in black) with the circumcircles of the faces. Top right: the same piece of in\ufb01nite graph G with its diamond graph G(cid:5). Bottom left: the isoradial graph superimposed with its dual graph, whose vertices are the centers of the circumcircles. Bottom",
+   "page": 7,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "An edge e of G is the diagonal of a rhombus of G(cid:5), de\ufb01ning the angle \u03b8e and the",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "3",
+   "title": "Star-triangle transformation in an isoradial graph G and underlying cubic-\ufb02ip in the diamond graph G(cid:5) The star-triangle transformation is locally transitive in the following sense: if B is a bounded, connected domain obtained as the union of faces of G(cid:5), then any other tiling of B with r",
+   "page": 9,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "4",
+   "title": "The rectangle [0, K] + [0, iK(cid:48)] and the four corners labeled s, c, d, n",
+   "page": 11,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "5",
+   "title": "Notation for edges and angles around a vertex x of G of degree n",
+   "page": 12,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "6",
+   "title": "Star-triangle transformation and notation. If an isoradial graph GY has a star (left), i.e., a vertex x0 of degree 3, it can be transformed into a new isoradial graph G\u2206 having a triangle (right) connecting the three neighbors x1, x2, x3 of x0, by performing a cubic-\ufb02ip on",
+   "page": 15,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "7",
+   "title": "Examples of paths of G(cid:5) from x to y used to compute the discrete massive exponential function e(x,y)(\u00b7|k). The path on the right is minimal, whereas the one on the left is not",
+   "page": 17,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "8",
+   "title": "The fundamental rectangle [\u22122K, 2K] + i[\u22122K(cid:48), 2K(cid:48)] with a representation of the integration contours Cx,y and \u03b3x,y of the Green function in (18) and (19), the poles of the exponential function e(x,y)(\u00b7|k) (white squares), the zeros of e(x,y)(\u00b7|k) (white bullets), the pole of the functi",
+   "page": 21,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "9",
+   "title": "Left: a set of non-trivial cycles on the torus with the minimum number of intersections. Middle: the diamond graph of an isoradial graph on the torus, whose train-tracks have the same combinatorics as cycles on the left. Right: cyclic ordering of the homology class of the train-tracks and of the cor",
+   "page": 31,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "10",
+   "title": "The paths (cid:101)\u03b3x and (cid:101)\u03b3y (in dashed lines) constructed from \u03b3x and \u03b3y (in plain lines)",
+   "page": 32,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "11",
+   "title": "Left: the Newton polygon of the massive Laplacian of the graph pictured in",
+   "page": 35,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "12",
+   "title": "Star-triangle transformation and notation. If an isoradial graph GY (left) has a star, i.e., a vertex x0 of degree 3, it can be transformed into a new isoradial graph G\u2206 (right) having a triangle connecting the three neighbors x1, x2, x3 of x0, by shifting around the three",
+   "page": 55,
+   "confidence": 0.6,
+   "evidence": [
+    "in-sequence"
+   ],
+   "page_label": null
+  },
+  {
+   "kind": "figure",
+   "number": "13",
+   "title": "Left (with the analog containing either \u03c1(\u03b81) or \u03c1(\u03b82)) and center: possible con-",
+   "page": 57,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 12,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 26,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 38,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 39,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 40,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 41,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 42,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 43,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 44,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 45,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 46,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 47,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 48,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 49,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 50,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 51,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 52,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 53,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 54,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 55,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 56,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 57,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 58,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 59,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 60,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 61,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 62,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 63,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 64,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 65,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 66,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 67,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 68,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 69,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 70,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 71,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 1368,
+   "n_words": 212,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 12723,
+   "n_words": 2106,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-001-21-isoradial-graphs",
+   "number": "2.1",
+   "title": "Isoradial graphs",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1316,
+   "n_words": 209,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-002-2-generalities",
+   "number": "2",
+   "title": "Generalities",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 841,
+   "n_words": 149,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-003-211-diamond-graph-angles-and-train-tracks",
+   "number": "2.1.1",
+   "title": "Diamond graph, angles and train-tracks",
+   "level": 3,
+   "page_start": 6,
+   "page_end": 8,
+   "n_chars": 2583,
+   "n_words": 482,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-004-212-isoradial-graphs-as-monotone-surfaces-of-the",
+   "number": "2.1.2",
+   "title": "Isoradial graphs as monotone surfaces of the hypercubic lattice",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 8,
+   "n_chars": 737,
+   "n_words": 144,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-005-213-natural-operations-on-isoradial-graphs",
+   "number": "2.1.3",
+   "title": "Natural operations on isoradial graphs",
+   "level": 3,
+   "page_start": 8,
+   "page_end": 9,
+   "n_chars": 2337,
+   "n_words": 386,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-006-22-elliptic-functions",
+   "number": "2.2",
+   "title": "Elliptic functions",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 12,
+   "n_chars": 4098,
+   "n_words": 786,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-007-3-massive-laplacian-on-isoradial-graphs",
+   "number": "3",
+   "title": "Massive Laplacian on isoradial graphs",
+   "level": 1,
+   "page_start": 12,
+   "page_end": 12,
+   "n_chars": 1066,
+   "n_words": 194,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-008-31-definitions",
+   "number": "3.1",
+   "title": "Definitions",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 14,
+   "n_chars": 3487,
+   "n_words": 688,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-009-32-massive-harmonic-functions-and-the-star-trian",
+   "number": "3.2",
+   "title": "Massive harmonic functions and the star-triangle transformation",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 17,
+   "n_chars": 4860,
+   "n_words": 835,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-010-33-the-discrete-k-massive-exponential-function",
+   "number": "3.3",
+   "title": "The discrete k-massive exponential function",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 17,
+   "n_chars": 266,
+   "n_words": 46,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-011-331-definition",
+   "number": "3.3.1",
+   "title": "Definition",
+   "level": 3,
+   "page_start": 17,
+   "page_end": 18,
+   "n_chars": 2385,
+   "n_words": 420,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-012-332-restriction-of-the-domain-of-definition",
+   "number": "3.3.2",
+   "title": "Restriction of the domain of definition",
+   "level": 3,
+   "page_start": 18,
+   "page_end": 18,
+   "n_chars": 718,
+   "n_words": 126,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-013-333-massive-exponential-functions-are-massive-ha",
+   "number": "3.3.3",
+   "title": "Massive exponential functions are massive harmonic functions",
+   "level": 3,
+   "page_start": 18,
+   "page_end": 19,
+   "n_chars": 951,
+   "n_words": 166,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-014-41-definition",
+   "number": "4.1",
+   "title": "Definition",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 19,
+   "n_chars": 567,
+   "n_words": 107,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-015-4-massive-green-function-on-isoradial-graphs",
+   "number": "4",
+   "title": "Massive Green function on isoradial graphs",
+   "level": 1,
+   "page_start": 19,
+   "page_end": 20,
+   "n_chars": 1929,
+   "n_words": 326,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-016-42-local-formula-for-the-massive-green-function",
+   "number": "4.2",
+   "title": "Local formula for the massive Green function",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 24,
+   "n_chars": 7262,
+   "n_words": 1351,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-017-43-asymptotics-of-the-green-function",
+   "number": "4.3",
+   "title": "Asymptotics of the Green function",
+   "level": 2,
+   "page_start": 24,
+   "page_end": 28,
+   "n_chars": 11480,
+   "n_words": 2057,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-018-5-the-case-of-periodic-isoradial-graphs",
+   "number": "5",
+   "title": "The case of periodic isoradial graphs",
+   "level": 1,
+   "page_start": 28,
+   "page_end": 29,
+   "n_chars": 1949,
+   "n_words": 321,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-019-51-isoradial-graphs-on-the-torus-and-their-train",
+   "number": "5.1",
+   "title": "Isoradial graphs on the torus and their train-tracks",
+   "level": 2,
+   "page_start": 29,
+   "page_end": 30,
+   "n_chars": 4009,
+   "n_words": 735,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-020-52-quasiperiodic-functions-characteristic-polyno",
+   "number": "5.2",
+   "title": "Quasiperiodic functions, characteristic polynomial",
+   "level": 2,
+   "page_start": 30,
+   "page_end": 33,
+   "n_chars": 6406,
+   "n_words": 1215,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-021-53-the-spectral-curve-and-the-amoeba-of-the-mass",
+   "number": "5.3",
+   "title": "The spectral curve and the amoeba of the massive Laplacian",
+   "level": 2,
+   "page_start": 33,
+   "page_end": 34,
+   "n_chars": 1980,
+   "n_words": 336,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-022-531-explicit-parametrization-of-the-spectral-cur",
+   "number": "5.3.1",
+   "title": "Explicit parametrization of the spectral curve",
+   "level": 3,
+   "page_start": 34,
+   "page_end": 37,
+   "n_chars": 5848,
+   "n_words": 1074,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-023-532-spectral-curve-of-the-massive-laplacian-and",
+   "number": "5.3.2",
+   "title": "Spectral curve of the massive Laplacian and genus 1 Harnack curves",
+   "level": 3,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 4246,
+   "n_words": 766,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-024-533-consequence-of-the-harnack-property-on-the-a",
+   "number": "5.3.3",
+   "title": "Consequence of the Harnack property on the amoeba",
+   "level": 3,
+   "page_start": 38,
+   "page_end": 40,
+   "n_chars": 3555,
+   "n_words": 722,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-025-54-further-properties",
+   "number": "5.4",
+   "title": "Further properties",
+   "level": 2,
+   "page_start": 40,
+   "page_end": 42,
+   "n_chars": 4963,
+   "n_words": 923,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-026-55-green-function-on-periodic-isoradial-graphs",
+   "number": "5.5",
+   "title": "Green function on periodic isoradial graphs",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 43,
+   "n_chars": 923,
+   "n_words": 166,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-027-551-recovering-the-local-formula-for-the-massive",
+   "number": "5.5.1",
+   "title": "Recovering the local formula for the massive Green function",
+   "level": 3,
+   "page_start": 43,
+   "page_end": 44,
+   "n_chars": 2981,
+   "n_words": 536,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-028-552-recovering-asymptotics-of-the-massive-green",
+   "number": "5.5.2",
+   "title": "Recovering asymptotics of the massive Green function",
+   "level": 3,
+   "page_start": 44,
+   "page_end": 45,
+   "n_chars": 1784,
+   "n_words": 316,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-029-6-random-rooted-spanning-forests-on-isoradial-gr",
+   "number": "6",
+   "title": "Random rooted spanning forests on isoradial graphs",
+   "level": 1,
+   "page_start": 45,
+   "page_end": 45,
+   "n_chars": 770,
+   "n_words": 128,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-030-61-rooted-spanning-forest-model-and-related-span",
+   "number": "6.1",
+   "title": "Rooted spanning forest model and related spanning trees",
+   "level": 2,
+   "page_start": 45,
+   "page_end": 47,
+   "n_chars": 3804,
+   "n_words": 676,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-031-62-infinite-volume-measure",
+   "number": "6.2",
+   "title": "Infinite volume measure",
+   "level": 2,
+   "page_start": 47,
+   "page_end": 48,
+   "n_chars": 5009,
+   "n_words": 892,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-032-63-free-energy-of-rooted-spanning-forests-on-per",
+   "number": "6.3",
+   "title": "Free energy of rooted spanning forests on periodic isoradial graphs",
+   "level": 2,
+   "page_start": 48,
+   "page_end": 54,
+   "n_chars": 11438,
+   "n_words": 2175,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-033-64-z-invariance-of-the-spanning-forest-model",
+   "number": "6.4",
+   "title": "Z-invariance of the spanning forest model",
+   "level": 2,
+   "page_start": 54,
+   "page_end": 54,
+   "n_chars": 898,
+   "n_words": 136,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-034-641-definition",
+   "number": "6.4.1",
+   "title": "Definition",
+   "level": 3,
+   "page_start": 54,
+   "page_end": 55,
+   "n_chars": 2385,
+   "n_words": 407,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-035-642-yang-baxter-equations-of-rooted-spanning-for",
+   "number": "6.4.2",
+   "title": "Yang-Baxter equations of rooted spanning forests",
+   "level": 3,
+   "page_start": 55,
+   "page_end": 58,
+   "n_chars": 4068,
+   "n_words": 711,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-036-643-z-invariance-of-the-rooted-spanning-forests",
+   "number": "6.4.3",
+   "title": "Z-invariance of the rooted spanning forests model",
+   "level": 3,
+   "page_start": 58,
+   "page_end": 59,
+   "n_chars": 2012,
+   "n_words": 338,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-037-a-useful-identities-involving-elliptic-functions",
+   "number": null,
+   "title": "A Useful identities involving elliptic functions",
+   "level": 1,
+   "page_start": 59,
+   "page_end": 59,
+   "n_chars": 175,
+   "n_words": 29,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-038-a1-identities-for-jacobi-elliptic-functions",
+   "number": null,
+   "title": "A.1 Identities for Jacobi elliptic functions",
+   "level": 2,
+   "page_start": 59,
+   "page_end": 60,
+   "n_chars": 1269,
+   "n_words": 207,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-039-a2-identities-for-the-functions-a-and-h",
+   "number": null,
+   "title": "A.2 Identities for the functions A and H",
+   "level": 2,
+   "page_start": 60,
+   "page_end": 62,
+   "n_chars": 2936,
+   "n_words": 555,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-040-b-explicit-computations-of-the-green-function",
+   "number": null,
+   "title": "B Explicit computations of the Green function",
+   "level": 1,
+   "page_start": 62,
+   "page_end": 63,
+   "n_chars": 2896,
+   "n_words": 609,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-041-c-identities-for-weights-of-the-star-triangle-tr",
+   "number": null,
+   "title": "C Identities for weights of the star-triangle transformation",
+   "level": 1,
+   "page_start": 63,
+   "page_end": 64,
+   "n_chars": 936,
+   "n_words": 148,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-042-d-random-walks-and-rooted-spanning-forests",
+   "number": null,
+   "title": "D Random walks and rooted spanning forests",
+   "level": 1,
+   "page_start": 64,
+   "page_end": 64,
+   "n_chars": 596,
+   "n_words": 104,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-043-d1-massive-harmonicity-on-g-and-harmonicity-on-g",
+   "number": null,
+   "title": "D.1 Massive harmonicity on G and harmonicity on Gr",
+   "level": 2,
+   "page_start": 64,
+   "page_end": 65,
+   "n_chars": 1031,
+   "n_words": 208,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-044-d2-random-walks",
+   "number": null,
+   "title": "D.2 Random walks",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 66,
+   "n_chars": 3048,
+   "n_words": 561,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-045-d3-spanning-forests-on-g-and-spanning-trees-on-g",
+   "number": null,
+   "title": "D.3 Spanning forests on G and spanning trees on Gr",
+   "level": 2,
+   "page_start": 66,
+   "page_end": 67,
+   "n_chars": 1516,
+   "n_words": 265,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-046-d4-killed-random-walk-on-infinite-graphs-and-con",
+   "number": null,
+   "title": "D.4 Killed random walk on infinite graphs and convergence of the Green functions along exhaustions",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 68,
+   "n_chars": 3488,
+   "n_words": 694,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-047-d5-laplacian-operators-and-continuous-time-rando",
+   "number": null,
+   "title": "D.5 Laplacian operators and continuous time random processes",
+   "level": 2,
+   "page_start": 68,
+   "page_end": 71,
+   "n_chars": 8109,
+   "n_words": 1166,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 48,
+  "toc_inferred_entries": 0,
+  "figure_entries": 13,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 49,
+  "chars_total": 156002,
+  "furniture_lines_stripped": 0
+ }
+}

@@ -162,7 +162,7 @@ from pyhecke.wedderburn import (  # noqa: E402
     partitions_of,
     q_dimension,
 )
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import Q_MP as Q0, Q_50_DIGIT_STR  # noqa: E402
 
 mp.mp.dps = 50
 
@@ -178,7 +178,8 @@ CHI_STD = [sp.Integer(2), H, H, sp.Integer(-1), sp.Integer(-1), sp.Integer(0)]
 CHI_ALT = [sp.Integer(1), -1 / Q, -1 / Q, Q ** -2, Q ** -2, -Q ** -3]
 
 # Illustration's hard-coded q_0 (PR #1999 era).
-Q0_STALE = 1.1099785955541805
+Q0_STALE_STR = "1.1099785955541805"
+Q0_STALE = mp.mpf(Q0_STALE_STR)
 
 
 def delta_n(n: int):
@@ -207,7 +208,7 @@ def main() -> int:
 
     # ── A1. the PR #1999 illustration fails three checks under D ──────
     print("\n  1. metallic_q_illustration.py (PR #1999) re-checked at D")
-    stale_gap = abs(float(Q0) - Q0_STALE)
+    stale_gap = abs(Q0 - Q0_STALE)
     bad_chi = []
     for qs in ("1.1099785827513808076", "1.4", "2.0",
                "2.41421356237309504880"):
@@ -216,24 +217,25 @@ def main() -> int:
         m = t1 * t2
         actual = m[0, 0] + m[1, 1]
         claimed = (q - 1 / q) ** 2 - 1
-        bad_chi.append((qs, float(actual), float(claimed)))
-    const_minus_one = all(abs(a + 1) < 1e-40 for _, a, _ in bad_chi)
-    formula_differs = all(abs(a - c) > 1e-3 for _, a, c in bad_chi)
+        bad_chi.append((qs, actual, claimed))
+    const_minus_one = all(abs(a + 1) < mp.mpf("1e-40") for _, a, _ in bad_chi)
+    formula_differs = all(abs(a - c) > mp.mpf("1e-3") for _, a, c in bad_chi)
     # its own curve h^2 - 1 flips sign exactly at the golden rung h = 1
     flips_at_golden = sp.simplify((sp.Symbol("h") ** 2 - 1).subs(
         sp.Symbol("h"), 1)) == 0
-    ok = (stale_gap > 1e-9 and const_minus_one and formula_differs
-          and bool(flips_at_golden))
-    print(f"     (a) stale q_0: |Delta| = {stale_gap:.3e}")
+    ok = bool(stale_gap > mp.mpf("1e-9") and const_minus_one and formula_differs
+              and bool(flips_at_golden))
+    stale_gap_str = mp.nstr(stale_gap, 4)
+    print(f"     (a) stale q_0: |Delta| = {stale_gap_str}")
     print(f"     (b) chi_std(sigma_1 sigma_2) = -1 exactly at all q: "
           f"{const_minus_one}; its h^2-1 differs: {formula_differs}")
     for qs, a, c in bad_chi:
-        print(f"         q = {qs[:12]:<12}  actual {a:+.6f}   "
-              f"claimed h^2-1 = {c:+.6f}")
+        print(f"         q = {qs[:12]:<12}  actual {mp.nstr(a, 7):>9}   "
+              f"claimed h^2-1 = {mp.nstr(c, 7):>9}")
     print(f"     (c) its own h^2-1 changes sign at h = 1 (golden): "
           f"{bool(flips_at_golden)} — contradicting its own docstring")
     assertions.append(("A1_illustration_stale_and_wrong", ok,
-                       f"q0 gap {stale_gap:.3e}; chi_std const -1 "
+                       f"q0 gap {stale_gap_str}; chi_std const -1 "
                        f"{const_minus_one}; formula differs {formula_differs}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -275,8 +277,8 @@ def main() -> int:
     for n in (2, 3, 4, 5):
         parts, dq = plancherel_weights(n)
         conj_ok[n] = all(
-            abs(complex(dq[p]) ** 2
-                - complex(dq[tuple(partition_conjugate(p))]) ** 2) < 1e-25
+            abs(abs(mp.mpmathify(str(dq[p]))) ** 2
+                - abs(mp.mpmathify(str(dq[tuple(partition_conjugate(p))]))) ** 2) < mp.mpf("1e-25")
             for p in parts)
     # input (ii): chi^lambda(sigma) + chi^lambda'(sigma) = dim(lambda) h, n = 3
     pair_sym_alt = sp.simplify(CHI_SYM[1] + CHI_ALT[1] - 1 * H)
@@ -299,8 +301,8 @@ def main() -> int:
     h_at_silver = sp.simplify(silver - 1 / silver)
     coin3 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma3 - t_sigma3))))
     coin2 = sp.factor(sp.numer(sp.cancel(sp.together(t_gamma2 - t_sigma2))))
-    root3 = sp.nsimplify(sp.nsolve(coin3, Q, 2.4), [sp.sqrt(2)])
-    root2 = sp.nsimplify(sp.nsolve(coin2, Q, 2.4), [sp.sqrt(2)])
+    root3 = sp.nsimplify(sp.nsolve(coin3, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
+    root2 = sp.nsimplify(sp.nsolve(coin2, Q, sp.Rational(12, 5)), [sp.sqrt(2)])
     hit3 = sp.simplify(root3 - silver) == 0
     hit2 = sp.simplify(root2 - silver) == 0
     # the Lean n=2 cost vector is 2[2]_q * (T(gamma), T(sigma))
@@ -337,7 +339,7 @@ def main() -> int:
                          mp.mpf("1.25"))
     h_second = second - 1 / second
     non_metallic = all(
-        min(abs(float(hv) - n) for n in (1, 2, 3, 4)) > 1e-9
+        min(abs(hv - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
         for hv in (h_psi, h_second))
     ok = bool(not_h_over_2 and non_metallic
               and sp.simplify(gm_num + (Q ** 3 - Q ** 2 - 1)) == 0)
@@ -360,11 +362,11 @@ def main() -> int:
     ge3 = sp.factor(sp.numer(sp.cancel(sp.together(
         t_gamma3 - sum(w * c for w, c in zip(
             w3, [CHI_SYM[5], CHI_STD[5], CHI_ALT[5]]))))))
-    extra = mp.findroot(
-        lambda x: float(sp.lambdify(Q, ge3, "math")(x)), mp.mpf("2.8"))
+    _ge3_mp = sp.lambdify(Q, ge3, "mpmath")
+    extra = mp.findroot(_ge3_mp, mp.mpf("2.8"))
     h_extra = extra - 1 / extra
-    off_ladder = min(abs(float(h_extra) - n) for n in (1, 2, 3, 4)) > 1e-9
-    between = 2.0 < float(h_extra) < 3.0
+    off_ladder = min(abs(h_extra - n) for n in (1, 2, 3, 4)) > mp.mpf("1e-9")
+    between = mp.mpf(2) < h_extra < mp.mpf(3)
     ok = bool(off_ladder and between)
     print(f"     Plancherel S(3) also contains  T(gamma) = T(e-):")
     print(f"       {ge3}  ->  q = {mp.nstr(extra, 17)}, "
@@ -422,8 +424,8 @@ def main() -> int:
             "weighting the ratio is z = q^2/[2]_q instead and the coincidence "
             "moves to the supergolden ratio q^3 = q^2+1. S(3) also contains a "
             "non-metallic locus, refuting S(n) subset {delta_1..delta_n}.")
-        wb.add_data("q0_current", str(Q0))
-        wb.add_data("q0_stale_in_illustration", f"{Q0_STALE:.16f}")
+        wb.add_data("q0_current", Q_50_DIGIT_STR)
+        wb.add_data("q0_stale_in_illustration", Q0_STALE_STR)
         wb.add_data("chi_std_on_3cycle_convention_D", "-1 (exact, all q)")
         wb.add_data("D_weights_in_h", {
             "y_sym": "(h^2+2)/(h^2+4)",

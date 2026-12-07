@@ -72,6 +72,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.Order.Field.Power
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.Fintype.Perm
+import QOU.Core.QStep
 
 namespace QOU.QuarkState.LeptonStrandPremise
 
@@ -153,8 +154,7 @@ theorem Rc_commute_Kt (q : K) : Rc q * Kt q = Kt q * Rc q := by
 /-! ## Part B: the left line on `V ⊗ V` -/
 
 /-- `h = q − q⁻¹`. -/
-def hh (q : K) : K := q - q⁻¹
-
+def hh (q : K) : K := QStep.stepTwo q q⁻¹
 /-- `Ř⁻¹ = Ř − h`. -/
 def Rinv (q : K) : Matrix (Fin 4) (Fin 4) K := Rc q - hh q • 1
 

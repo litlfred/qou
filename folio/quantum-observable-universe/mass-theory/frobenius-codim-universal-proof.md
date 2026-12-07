@@ -133,7 +133,7 @@ $\sigma_w$ representing $\varrho$.  This is both a **feature** and a
   — are separate structural terms beyond $\tau(C_{\dim_q})$.*
 
 *The unified mass formula
-([unified knot mass](#thm:knot-mass-formula-unified)) therefore has
+([unified knot mass](#conj:knot-mass-formula-unified)) therefore has
 three tiers:*
 
 1. *Vortex-specific: descended $|\mathrm{tr}_M(\sigma_w)|$ and :refterm[brane]{#brane}

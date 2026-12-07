@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Identification of Hochschild $E_\\infty^{p,*}$ spectral-sequence pages with the six mass-formula terms",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-e-infinity-page-identifications"
+    "papers/quantum-observable-universe/blocks/conj-e-infinity-page-identifications"
   ],
   "tags": [
     "extracted-table"

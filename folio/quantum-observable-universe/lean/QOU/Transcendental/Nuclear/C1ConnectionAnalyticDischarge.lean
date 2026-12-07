@@ -2,9 +2,9 @@
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Meromorphic.Basic
 import QOU.Transcendental.MathlibExt.MultiplicativeEllipticLiouville
-import QOU.Nuclear.C1ThetaZeroLocus
-import QOU.Nuclear.C1SeriesConvergence
-import QOU.Nuclear.C1ConnectionAlgebraicIdentities
+import QOU.Transcendental.Nuclear.C1ThetaZeroLocus
+import QOU.Transcendental.Nuclear.C1SeriesConvergence
+import QOU.Transcendental.Nuclear.C1ConnectionAlgebraicIdentities
 
 /-!
 # Analytic Discharge of the Ramified C1 Connection Matrix, Pole Divisor, and Cross-Ratio Closed Form
@@ -68,7 +68,7 @@ open scoped Matrix
 open QOU.QBeta.C1Poles
 open QOU.QBeta.C1Series
 open QOU.QBeta.C1ConnectionAlgebra
-open QOU.Mathlib.MultiplicativeEllipticLiouville
+open MultiplicativeEllipticLiouville
 
 namespace QOU.QBeta.C1Analytic
 

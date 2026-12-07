@@ -50,7 +50,8 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 /-- `(i + m) % (m + 1)` is `i - 1`, cyclically. -/
 private lemma add_mod_succ_self {m i : ℕ} (hi : i < m + 1) :
@@ -70,11 +71,11 @@ lemma sh_self_val {n : ℕ} (i : Fin (n + 1)) :
 
 namespace Polygon
 
-variable (P : Polygon E)
+variable (P : Polygon 𝕜 E)
 
 
 /-- Re-index to start at vertex `r`: `(P.rot r).v i = P.v (i + r)`. -/
-def rot (r : ℕ) : Polygon E where
+def rot (r : ℕ) : Polygon 𝕜 E where
   n := P.n
   two_le := P.two_le
   v i := P.v (sh P.n r i)
@@ -107,7 +108,7 @@ theorem rotateBy_eq_rot (r : ℕ) : P.rotateBy r = P.rot r := by
   | succ r ih => rw [rotateBy, ih, rotate_rot]
 
 /-- Replace the last vertex by `c`. -/
-def setLast (c : E) : Polygon E where
+def setLast (c : E) : Polygon 𝕜 E where
   n := P.n
   two_le := P.two_le
   v := Function.update P.v (Fin.last P.n) c
@@ -176,11 +177,11 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink E)
+variable (L : PolygonalLink 𝕜 E)
 
 /-- Replace component `m` by a simple polygon with the same point set. -/
-def replaceComp (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
-    (hc : P.carrier = (L.comp m).carrier) : PolygonalLink E where
+def replaceComp (m : Fin L.k) (P : Polygon 𝕜 E) (hs : P.IsSimple)
+    (hc : P.carrier = (L.comp m).carrier) : PolygonalLink 𝕜 E where
   k := L.k
   comp := Function.update L.comp m P
   simple i := by
@@ -197,7 +198,7 @@ def replaceComp (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
     rw [hcar, hcar]
     exact L.disjoint hij
 
-lemma replaceComp_carrier (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
+lemma replaceComp_carrier (m : Fin L.k) (P : Polygon 𝕜 E) (hs : P.IsSimple)
     (hc : P.carrier = (L.comp m).carrier) : (L.replaceComp m P hs hc).carrier = L.carrier := by
   simp only [carrier, replaceComp]
   congr 1
@@ -207,7 +208,7 @@ lemma replaceComp_carrier (m : Fin L.k) (P : Polygon E) (hs : P.IsSimple)
   · rw [Function.update_of_ne hl]
 
 /-- Re-index component `m` by `r`. -/
-def rotateComp (m : Fin L.k) (r : ℕ) : PolygonalLink E :=
+def rotateComp (m : Fin L.k) (r : ℕ) : PolygonalLink 𝕜 E :=
   L.replaceComp m ((L.comp m).rotateBy r) ((L.comp m).isSimple_rotateBy (L.simple m) r)
     ((L.comp m).carrier_rotateBy r)
 
@@ -231,15 +232,15 @@ penultimate vertex `a`, and let `L'` be `L` with `b` replaced by `c` (up to rela
 * the triangle `{a, c, b}` meets `L'` only in the edge `[a, c]`,
 
 then `L` and `L'` are Δ-equivalent. -/
-theorem deltaEquiv_setLast (L' : PolygonalLink E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
+theorem deltaEquiv_setLast (L' : PolygonalLink 𝕜 E) (e : Fin L.k ≃ Fin L'.k) (m : Fin L.k) (c : E)
     (hother : ∀ i, i ≠ m → L'.comp (e i) = L.comp i)
     (hm : L'.comp (e m) = (L.comp m).setLast c)
     (hca : c ≠ (L.comp m).v (Fin.last _)) (hcb : c ≠ (L.comp m).v 0)
-    (hseg : segment ℝ ((L.comp m).v (Fin.last _)) c ∩ segment ℝ c ((L.comp m).v 0) ⊆ {c})
-    (htri₁ : convexHull ℝ {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
-      segment ℝ ((L.comp m).v (Fin.last _)) ((L.comp m).v 0))
-    (htri₂ : convexHull ℝ {(L.comp m).v (L.comp m).penult, c, (L.comp m).v (Fin.last _)} ∩
-      L'.carrier = segment ℝ ((L.comp m).v (L.comp m).penult) c) :
+    (hseg : segment 𝕜 ((L.comp m).v (Fin.last _)) c ∩ segment 𝕜 c ((L.comp m).v 0) ⊆ {c})
+    (htri₁ : convexHull 𝕜 {(L.comp m).v (Fin.last _), (L.comp m).v 0, c} ∩ L.carrier =
+      segment 𝕜 ((L.comp m).v (Fin.last _)) ((L.comp m).v 0))
+    (htri₂ : convexHull 𝕜 {(L.comp m).v (L.comp m).penult, c, (L.comp m).v (Fin.last _)} ∩
+      L'.carrier = segment 𝕜 ((L.comp m).v (L.comp m).penult) c) :
     DeltaEquiv L L' := by
   set P := L.comp m with hP
   -- step 1: insert `c` on the closing edge

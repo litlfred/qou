@@ -13,7 +13,7 @@ export default proposition({
     "prop:q-beta-over-e0-classical-vanishing",
     "prop:t-beta-markov-frobenius-collapse",
   ],
-  cites: ["jones1987", "wenzl1988"],
+  cites: ["jones1987", "wenzl1988", "codata2022"],
   computation: {
     engine: "sympy",
     script:

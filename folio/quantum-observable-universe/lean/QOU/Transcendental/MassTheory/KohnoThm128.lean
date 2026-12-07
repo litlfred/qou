@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
-import HeckeTemperleyLieb.KZTwoStrandHecke
+import QOU.Transcendental.HeckeTemperleyLieb.KZTwoStrandHecke
 import Mathlib.Analysis.Analytic.Constructions
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Lie.Subalgebra
@@ -25,7 +25,7 @@ The representation commutes with the diagonal action of `U_q(𝔤)`. For `𝔤 =
 
 ## Type A, over the corpus definitions
 
-The KZ representation is `QOU.Mass.KZHolonomy.kzBraidRep (permRepN) κ c` on `(ℂ^d)^{⊗(N+1)}`
+The KZ representation is `KZHolonomy.kzBraidRep (permRepN) κ c` on `(ℂ^d)^{⊗(N+1)}`
 (`MatN d N`), with `kzForm = κ Σ_{a,b} (P_ab − c) dlog(z_a − z_b) = 2κ Σ_{a<b} …`. For
 `𝔤 = sl(d)` and the trace-form Casimir, `(ρ⊗ρ)(Ω) = P − 1/d`, so `c = 1/d` and `λ = 2κ`.
 
@@ -89,7 +89,7 @@ namespace QOU.Mass.KohnoThm128
 
 open Matrix Complex Set
 open QOU.IwahoriHecke.TensorEmbedGL
-open QOU.Mass.KZHolonomy QOU.Mass.KohnoAssemblyGL QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.Mass.KohnoAssemblyGL QOU.MathlibExt.Braid
 open QOU.Mass.KZTwoStrandHecke (eP eM)
 
 variable {d : ℕ}

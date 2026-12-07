@@ -10,4 +10,4 @@ $$
 
 *where $\hbar_q = (q - 1)/q$, $h_q = q - q^{-1}$, and $[2]_q = q + q^{-1}$.*
 
-The bound is on the difference rather than the individual masses, which isolates the aether-derivable quantity from the CODATA-anchored mean. 
+The bound is on the difference rather than the individual masses, which isolates the aether-derivable quantity from the CODATA-anchored \cite{codata2022} mean. 

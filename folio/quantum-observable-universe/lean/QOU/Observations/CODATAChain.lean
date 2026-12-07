@@ -134,17 +134,20 @@ theorem h_q_eq_quantum_planck {M : Type*}
 Restate the terminal resolution theorem, making explicit that it
 sits at the end of a chain starting from the `ArchimedeanMassFormula`. -/
 
-/-- **End-to-end theorem**: the substrate parameter `q ≈ 1.1097` is derived
-    from `Vol(4₁)` and the muon/electron ratio, with `|q − 1.1097| < 0.001`
-    proved by interval arithmetic.
+/-- **End-to-end theorem**: any substrate parameter `q > 1` satisfying the CAL-2
+    figure-eight mass ratio equation `m_μ / m_e = Vol(4₁) / ℏ_q²` satisfies
+    `|q − 1.1097| < 0.001`, proved by rational-square interval arithmetic with
+    zero `Real.sqrt` (`Calculations.full_derivation_chain_of_mass_eq`; the explicit
+    `Real.sqrt` witness lives in `QOU.Transcendental.Observations.CODATAChainReal`).
 
     This theorem used to also carry four CODATA nucleon rows. Those held by
     construction (the values were defined as the CODATA constants) and were
     removed (owner decision, PR #8897). See `QOU.MassTheory.PairSkeinNucleon`
     for what the pair Skein formula actually determines. -/
-theorem end_to_end :
-    |derived_q - substrate_q| < 0.001 :=
-  substrate_error_bound
+theorem end_to_end (q : ℝ) (hq : q > 1)
+    (heq : experimental_mu_e_ratio = figureEightEntry.volume.value / (quantum_planck q) ^ 2) :
+    |q - substrate_q| < 0.001 :=
+  full_derivation_chain_of_mass_eq q hq heq
 
 /-! ## §5 Dependency audit
 

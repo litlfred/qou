@@ -1,0 +1,16 @@
+N13 (A2 at n=1): A = [{a12: 0, a21: 0, a22: a11*q**2}]
+classical trace: (id(x)Tr)(e) = Matrix([[1/q, 0], [0, q]])  scalar iff q^2=1
+quantum Tr_q: z=q**3/(q**2 + 1)  M3(x=1) defect=0  M3(x=s1) defect=0
+classical Tr: z=(3*q**2 - 1)/(4*q)  M3(x=1) defect=0  M3(x=s1) defect=-(q - 1)**2*(q + 1)**2/(16*q**2)
+N15: [2]_q = 2.0108968667071222983   tree(register, 1/dim V1=1/2) = 262.1001638206669444
+     tree(scale 1/[2]_q)       = 260.67986693903442692  ratio = 0.99458109121  rel shift ppb = -5418908.8
+N12: k=2 T(2,4) genus 1  bar-odd fraction tanh(2k lambda) = 0.394706478500204
+N12: k=3 T(2,6) genus 2  bar-odd fraction tanh(2k lambda) = 0.555322412010851
+N12: k=4 T(2,8) genus 3  bar-odd fraction tanh(2k lambda) = 0.683005363028831
+transfer: dim V = 2: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 3: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 4: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 5: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 6: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 7: closure forces A propto q^(-2m) (quantum trace): True
+transfer: dim V = 8: closure forces A propto q^(-2m) (quantum trace): True

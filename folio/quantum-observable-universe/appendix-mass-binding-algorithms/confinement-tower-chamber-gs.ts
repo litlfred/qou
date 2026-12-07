@@ -7,6 +7,7 @@ export default algorithm({
     "Five-Layer Confinement-Tower Promotion and Physical Cluster-Chamber Reduction ($\\mathcal{L}_0\\to\\mathcal{L}_4$)",
   uses: [
     "prop:nuclear-chamber-groebner-basis",
+    "prop:tetrahedral-simplicial-network-saturation",
     "def:iterated-confinement-layer",
     "rem:confinement-layer-operator-selection",
   ],

@@ -457,12 +457,12 @@ theorem nuV_depthTwo_closed_form (n : ℕ) (hn : 6 ≤ n) :
   rw [depthTwo_mixedMoment_eq_shapes_sum (m + 6) (by omega),
     PlancherelNormalisation.tiltNorm_zero_eq_factorial (m + 6)]
   have hcast : 6 * (((depthTwoShapes (m + 6)).map
-        (fun l => tilt 0 (sytDim l) * (omega3 (m + 6) l : ℝ))).sum)
+        (fun l => tiltZero (sytDim l) * (omega3 (m + 6) l : ℝ))).sum)
       = ((((depthTwoShapes (m + 6)).map (shapeTerm (m + 6))).sum : ℤ) : ℝ) := by
     rw [Int.cast_list_sum, List.map_map, ← list_sum_map_mul_left]
     refine congrArg List.sum (List.map_congr_left fun l _ => ?_)
     simp only [Function.comp_apply, shapeTerm]
-    rw [tilt_zero]
+    rw [tiltZero_eq]
     push_cast
     ring
   have hS := congrArg (fun z : ℤ => (z : ℝ)) (shapes_sum_closed m)

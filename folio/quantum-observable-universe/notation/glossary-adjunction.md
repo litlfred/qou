@@ -1,0 +1,1 @@
+**:defterm[Adjunction]{#adjunction}.** An adjunction $F \dashv G$ between functors $F \colon \mathbf{C} \to \mathbf{D}$ and $G \colon \mathbf{D} \to \mathbf{C}$ consists of natural transformations $\eta \colon \mathrm{id} \Rightarrow GF$ (unit) and $\varepsilon \colon FG \Rightarrow \mathrm{id}$ (counit) satisfying the two triangle identities.

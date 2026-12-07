@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Comparison of the stratified mass coefficients with measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification"
+    "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-mass-tower-coefficient-stratification",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-tower-coefficient-stratification",
   "text": "mass-tower-coefficient-stratification-comparison.md",
   "provenance": "authored"
 }

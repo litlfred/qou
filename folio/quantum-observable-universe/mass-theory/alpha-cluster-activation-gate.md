@@ -37,5 +37,5 @@ channels are on or off, and the chirality-even coupling — is asserted here. Th
 binding **magnitudes** $B(\text{cluster})$, the light-spectator coefficient $b$,
 the gated pair coefficient $g$, and the resulting $\le 0.31\%$ multi-isotope
 closure ("Model G") are **not** part of this proposition. Those enter the
-cluster bindings at their *measured* AME values and calibrate $b$, $g$
+cluster bindings at their *measured* AME \cite{ame2020} values and calibrate $b$, $g$
 empirically.

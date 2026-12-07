@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
     validation: "not_checked",
   },
-  uses: ["prop:e-infinity-page-identifications"],
+  uses: [],
   computation: {
     engine: "mpmath",
     script: "computations/chirality_avg_content.py",
@@ -24,6 +24,7 @@ export default proposition({
     "term-5",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the first-order writhe expansion of the ribbon-twist factor does not use the E-infinity page identification (transitive step of the 2026-12-01 propagation pass)." },
     {
       kind: "note",
       date: "2026-08-08",

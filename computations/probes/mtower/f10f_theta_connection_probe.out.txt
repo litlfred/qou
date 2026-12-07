@@ -1,0 +1,33 @@
+q0 = 1.109978582751380807591669  ln q = 0.10434072031951951232  pi^2/ln q = 94.590150143356879032  dps = 70
+
+== T1: Jacobi triple product E(x) E(1/x) (p;p) = theta(x) ==
+  x = 0.3: diff 2.78e-68
+  x = 2.0: diff 2.32e-69
+  x = 7.0: diff 5.93e-66
+
+== T2: quasi-periodicity theta(q^2 x) = q x theta(x) ==
+  x = 0.3: diff 2.32e-69
+  x = 2.0: diff -1.16e-69
+
+== T3: the anomaly is the Gaussian factor exactly, plus the dual-nome theta ratio ==
+  x = 1.5: g(x)+g(1/x) = 0.08235021163895094142   Gaussian = 0.08235021163895094142   dual-nome term = -2.2078e-43   residual 5.74e-66
+  x = 4.0: g(x)+g(1/x) = 0.962650538921132745   Gaussian = 0.962650538921132745   dual-nome term = -5.642e-42   residual 9.72e-66
+  x = 70.0: g(x)+g(1/x) = 9.0412404070714864408   Gaussian = 9.0412404070714864408   dual-nome term = -5.6739e-42   residual 9.54e-66
+  G(u) = u^2/(4 ln q): G(u + 2 ln q) - G(u) = u + ln q (Lean gaussian_quasi_period).
+
+== T4: sectors and the vacuum ==
+  x -> 0 solution E(x) (series radius q); x -> infinity solution theta(x)/((p;p) E(1/x)).
+  orientation r vs 1/r  <=>  expanding the slot at 0 or at infinity (particle vs hole).
+  g's vacuum is x = 1 (u = 0): the fixed point of x -> 1/x, inside both discs (1 < q).
+  at the vacuum, the connection term h ln[theta(x)/theta(1)] and its first derivative vanish:
+    d/du at u = 0: 0.0   (theta(1/x) = theta(x): even in u)
+  -> the vacuum is self-dual and selects no sector; f(0) = 0 fixes the expansion point of the
+     fugacity, not which of r, 1/r is the fugacity.
+
+== verdicts ==
+  exact: the particle-hole anomaly is EXACTLY h times the log of the Jacobi theta quotient on the
+         Tate curve C*/q^(2Z); its u^2/(4 ln q) part is the quasi-periodicity (Gaussian) factor and
+         the rest is the dual-nome theta ratio, O(e^(-pi^2/ln q)) ~ 1e-41.
+  so: orientation = choice of expansion point / sector (0 vs infinity). Not selected by the vacuum
+      (self-dual point u = 0) or by f(0) = 0. Downward conditional expectations select it only where
+      a CS bound puts the variable in (0, 1] (1/R_k; F10e's 1/R^_k), not for r~_k.

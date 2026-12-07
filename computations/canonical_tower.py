@@ -17,7 +17,7 @@ Combines:
   • CANONICAL single-brane Markov trace (markov_trace_canonical.
     tr_M_element) — matches prop:categorical-mass-markov exactly.
   • PROPER Φ_q tower over exceptional divisors per
-    prop:mass-endomorphism-tower — NO H_3 per-generator shortcut.
+    conj:mass-endomorphism-tower — NO H_3 per-generator shortcut.
 
 Per the prop's formula at jet level n:
 
@@ -139,6 +139,9 @@ multi-level extension requires per-level V̂ propagation via the
 Kähler differential action on H_n(q) — still open.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
@@ -667,14 +670,14 @@ def binding_canonical_tower(Z: int, N: int, *, m_pp=1, m_pn=1, m_nn=1,
 
 if __name__ == "__main__":
     ATOMS = [
-        ("D",    1, 1,  2.22452),
-        ("T",    1, 2,  8.481821),
+        ("D",    1, 1,  _NI.AME2020_B_H2_MEV),
+        ("T",    1, 2,  _NI.AME2020_B_H3_MEV),
         ("3He",  2, 1,  AME_B_HE3_MEV_VALIDATION),
         ("4He",  2, 2, AME_B_HE4_MEV_VALIDATION),
     ]
     print("=" * 100)
     print("CANONICAL-WITH-PROPER-TOWER: JM-based V̂ + Φ_q tower "
-          "(prop:mass-endomorphism-tower)")
+          "(conj:mass-endomorphism-tower)")
     print(f"q₀ = {Q0}, E_0 calibrated via proton tower (MeV/cat unit)")
     print("V̂_i = Plancherel-averaged JM eigenvalue at position i+1, "
           "weighted by crossing factors")
@@ -711,7 +714,7 @@ if __name__ == "__main__":
             "Canonical-with-proper-tower binding: per-generator V̂_i "
             "computed via Jucys-Murphy eigenvalue Plancherel averages "
             "(no H_3 shortcut), fed into the Φ_q tower formula of "
-            "prop:mass-endomorphism-tower.  Single jet level; "
+            "conj:mass-endomorphism-tower.  Single jet level; "
             "multi-level extension requires Kähler-differential "
             "propagation (open).  pair_mode ∈ {adjacent, full} "
             "toggles the audit-flagged adjacent-only restriction."

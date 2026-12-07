@@ -40,14 +40,10 @@ q_0 gives the per-block operator-level N=k structure. The (2,1)
 block contributes 0 to every c_k from THIS word — a clean
 operational anchor.
 
-**Precision note** (per Copilot review on PR #1873): the symbolic
-derivation here uses exact sympy rationals end-to-end (no float64
-in the algebra). The validation step against `pyhecke` necessarily
-goes through `chi_lambda_braid(q_value=float(Q0))` — the existing
-Python fallback API takes Python floats — so the validation
-comparison itself is at ~16 dps (float64 ceiling on the pyhecke
-side). The closed-form (q³, 0, −q⁻³) themselves are EXACT
-q-monomials, anchored by the float64-level validation at q₀.
+**Precision note**: the symbolic derivation here uses exact sympy
+rationals end-to-end (no float64 in the algebra), and the validation
+step against `pyhecke` routes `Q0_STR` into `chi_lambda_braid(...,
+precision="mpfr_50dps")` so both sides are exact to 50 dps.
 """
 from __future__ import annotations
 
@@ -183,13 +179,14 @@ def main() -> int:
         ((1, 1, 1),  chi_111_sym),
     ]:
         v_sym_mp = mp.mpf(str(sp.N(chi_sym.subs(q, q0_sp), 50)))
-        v_pyh = mp.mpf(str(chi_lambda_braid(label, word_1indexed,
-                                            q_value=float(Q0))))
+        v_pyh = mp.mpf(chi_lambda_braid(label, word_1indexed,
+                                        q_value=Q0_STR,
+                                        precision="mpfr_50dps"))
         diff = mp.fabs(v_sym_mp - v_pyh)
         ok = diff < mp.mpf("1e-12")
         all_match = all_match and ok
-        print(f"  {str(label):<10} {float(v_sym_mp):>+18.12f} "
-              f"{float(v_pyh):>+18.12f} "
+        print(f"  {str(label):<10} {float(v_sym_mp):>+18.12f} "  # float64-ok: display-only print
+              f"{float(v_pyh):>+18.12f} "  # float64-ok: display-only print
               f"{'✓' if ok else '✗':>10}")
         per_block.append({
             "lambda": list(label),

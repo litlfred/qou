@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Gram matrix of Markov pairing $\\leftrightarrow$ Frobenius co-Casimir / $E_\\infty$ pairing",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-e-infinity-page-identifications",
+    "papers/quantum-observable-universe/blocks/conj-e-infinity-page-identifications",
     "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-e-infinity-page-identifications",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-e-infinity-page-identifications",
   "tags": [
     "gram-matrix",
     "frobenius",

@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-bar-involution-invariance",
+  "@id": "papers/quantum-observable-universe/blocks/rem-bar-involution-invariance-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:bar-involution-invariance",
-  "kind": "proof",
-  "title": "Proof of bar-involution invariance",
+  "label": "rem:bar-involution-invariance-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for bar-involution invariance",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-bar-involution-invariance"
+    "papers/quantum-observable-universe/blocks/conj-bar-involution-invariance"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-bar-involution-invariance",
   "text": "bar-involution-invariance-proof.md",
   "provenance": "authored"
 }

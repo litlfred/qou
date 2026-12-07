@@ -1,124 +1,91 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Field.Basic
 
 /-!
-# QOU.Archimedean.tau_leptonic_universality — tau leptonic universality
+# QOU.Archimedean.tau_leptonic_universality — algebraic tau leptonic universality
 
-**Proposition** ([`prop:tau-leptonic-universality`](../../../quantum-observable-universe/archimedean-universe/tau-leptonic-universality.md)).
+**Proposition** ([`prop:tau-leptonic-universality`](../../../quantum-observable-universe/predicted-spectra/tau-leptonic-universality.md)).
 
-*Let `T_{3,5} = (σ₀ σ₁)⁵` be the weak vertex in `H₃(q)`, and let
-`f(x) = 1 − 8x + 8x³ − x⁴ − 12 x² ln x` be the phase-space factor
-for `τ → ℓ ν̄_ℓ ν_τ` with `x = (m_ℓ / m_τ)²`.  In the factorised
-model, the Markov trace of the weak vertex is the universal matrix
-element*
+Algebraic formulation over any `[Field K]` / `[Field K] [LinearOrder K] [IsStrictOrderedRing K]`
+with an explicit logarithmic symbol `logSym : K → K`:
 
-```
-|M_e|² = |M_μ|² = |tr_Markov(T_{3,5})|²
-```
+* `phaseSpace logSym x = 1 − 8x + 8x³ − x⁴ − 12 x² · logSym x`
+* `phaseSpace_at_zero` — `phaseSpace logSym 0 = 1` unconditionally (`0² = 0`).
+* `phaseSpace_at_one` — `phaseSpace logSym 1 = 0` whenever `logSym 1 = 0`.
+* `tau_leptonic_universality` — cancellation of the shared universal weak-vertex
+  factor `weakVertexTraceSq ≠ 0` between `BR_e` and `BR_μ` yields the pure
+  phase-space quotient `f((m_e / m_τ)²) / f((m_μ / m_τ)²)`.
 
-*so the branching-ratio ratio reduces to the pure phase-space ratio:*
+The real-logarithm specialisation `logSym = Real.log` lives behind the analytic
+boundary in `QOU.Transcendental.MassTheory.TauLeptonicUniversalityReal`.
 
-```
-BR(τ → e) / BR(τ → μ) = f(m_e²/m_τ²) / f(m_μ²/m_τ²).
-```
-
-The Lean encoding defines the phase-space factor `phaseSpace` as an
-explicit real-valued function of `x ∈ (0, 1)` and records the
-universality claim as an equality of branching-ratio quotients.
-
--- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/tau-leptonic-universality.md
+-- Ref: [leitner2026] predicted-spectra/tau-leptonic-universality.md; bean `qou-dk7p`.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.Archimedean
 
-/-- The leptonic-decay phase-space factor `f(x) = 1 − 8x + 8x³ − x⁴
-    − 12 x² ln x`, defined for `x > 0` (the `ln x` is `Real.log`). -/
-noncomputable def phaseSpace (x : ℝ) : ℝ :=
-  1 - 8 * x + 8 * x ^ 3 - x ^ 4 - 12 * x ^ 2 * Real.log x
+/-- The leptonic-decay phase-space factor
+`f(x) = 1 − 8x + 8x³ − x⁴ − 12 x² · logSym x` over any field `K` equipped with
+a logarithmic symbol `logSym : K → K`. -/
+def phaseSpace {K : Type*} [Field K] (logSym : K → K) (x : K) : K :=
+  1 - 8 * x + 8 * x ^ 3 - x ^ 4 - 12 * x ^ 2 * logSym x
 
-/-- Boundary value: `f(0) = 1` (massless-daughter limit).
+/-- Massless-daughter boundary value: `f(0) = 1` over any field `K` (since
+`12 · 0² · logSym 0 = 0`). -/
+-- Ref: [leitner2026] predicted-spectra/tau-leptonic-universality.md
+theorem phaseSpace_at_zero {K : Type*} [Field K] (logSym : K → K) :
+    phaseSpace logSym 0 = 1 := by
+  simp [phaseSpace]
 
-    Strictly speaking `phaseSpace` evaluates to `1 - 0 - 0 - 0 - 12·0·log 0`
-    at `x = 0`; the `12 x² · log x` term has limit 0 as `x → 0⁺`, and
-    `Real.log 0 = 0` by Mathlib convention, so the formula evaluates
-    to `1` at `x = 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/tau-leptonic-universality.md
-theorem phaseSpace_at_zero : phaseSpace 0 = 1 := by
-  simp [phaseSpace, Real.log_zero]
+/-- Degenerate-daughter boundary value: `f(1) = 0` whenever `logSym 1 = 0`. -/
+-- Ref: [leitner2026] predicted-spectra/tau-leptonic-universality.md
+theorem phaseSpace_at_one {K : Type*} [Field K] (logSym : K → K)
+    (hlog1 : logSym 1 = 0) :
+    phaseSpace logSym 1 = 0 := by
+  simp [phaseSpace, hlog1]
 
-/-- Boundary value: `f(1) = 0` (degenerate daughter mass).
-
-    `f(1) = 1 − 8 + 8 − 1 − 12·1·log 1 = 0 − 12·0 = 0`. -/
--- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/tau-leptonic-universality.md
-theorem phaseSpace_at_one : phaseSpace 1 = 0 := by
-  simp [phaseSpace, Real.log_one]
-
-/-- Abstract context for the tau-leptonic-universality claim.
-
-    The **factorisation hypotheses** `BR_ℓ_factored` encode the physical
-    content of the manuscript: each leptonic branching fraction factors as a
-    *universal* squared matrix element times the daughter-dependent
-    phase-space factor,
-
-      `BR(τ → ℓ) = |𝓜|² · f((m_ℓ / m_τ)²)`,
-
-    with the **same** `weakVertexTraceSq = |tr_Markov(T_{3,5})|²` for both
-    channels — this shared value is exactly the universality
-    `|𝓜_e|² = |𝓜_μ|² = |tr_Markov((σ₀σ₁)⁵)|²`.  The Markov trace of the
-    weak vertex is a property of the vertex alone (a class function on
-    `H_3(q)`; cf. `QOU.MathlibExt.MarkovTrace.character_append_comm` — the
-    trace is invariant under the braid word's cyclic structure), so it does
-    not depend on the daughter lepton.  Its archimedean (real) evaluation at
-    the substrate `q₀` is the scalar `weakVertexTraceSq`. -/
-class TauLeptonicContext where
+/-- Abstract factorised context for tau-leptonic universality over an ordered
+field `K` with logarithmic symbol `logSym : K → K`. -/
+class TauLeptonicContext (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (logSym : K → K) where
   -- Witness: computations/none
-  /-- Electron rest mass (MeV). -/
-  m_e : ℝ
-  /-- Muon rest mass (MeV). -/
-  m_μ : ℝ
-  /-- Tau rest mass (MeV). -/
-  m_τ : ℝ
+  /-- Electron rest mass parameter. -/
+  m_e : K
+  /-- Muon rest mass parameter. -/
+  m_μ : K
+  /-- Tau rest mass parameter. -/
+  m_τ : K
   /-- Branching fraction `BR(τ → e ν̄_e ν_τ)`. -/
-  BR_e : ℝ
+  BR_e : K
   /-- Branching fraction `BR(τ → μ ν̄_μ ν_τ)`. -/
-  BR_μ : ℝ
-  /-- Positivity of masses. -/
+  BR_μ : K
+  /-- Positivity of electron mass. -/
   m_e_pos : 0 < m_e
+  /-- Positivity of muon mass. -/
   m_μ_pos : 0 < m_μ
+  /-- Positivity of tau mass. -/
   m_τ_pos : 0 < m_τ
-  /-- BR_μ ≠ 0 so the ratio is well-defined. -/
+  /-- Non-vanishing of `BR_μ` so the branching ratio quotient is well-defined. -/
   BR_μ_ne_zero : BR_μ ≠ 0
-  /-- The **universal** squared weak matrix element
-      `|𝓜|² = |tr_Markov(T_{3,5})|²` (real evaluation at `q₀`), shared by
-      both leptonic channels. -/
-  weakVertexTraceSq : ℝ
-  /-- The universal matrix element is non-zero (the weak vertex is a
-      non-trivial mediator), so it cancels in the branching ratio. -/
+  /-- Shared squared weak matrix element `|tr_Markov(T_{3,5})|²`. -/
+  weakVertexTraceSq : K
+  /-- Non-vanishing of `weakVertexTraceSq` so it cancels in the ratio. -/
   weakVertexTraceSq_ne_zero : weakVertexTraceSq ≠ 0
-  /-- Factorisation for `τ → e`: universal matrix element × phase space. -/
-  BR_e_factored : BR_e = weakVertexTraceSq * phaseSpace ((m_e / m_τ) ^ 2)
-  /-- Factorisation for `τ → μ` — **same** `weakVertexTraceSq` (universality). -/
-  BR_μ_factored : BR_μ = weakVertexTraceSq * phaseSpace ((m_μ / m_τ) ^ 2)
+  /-- Factorisation for `τ → e`. -/
+  BR_e_factored : BR_e = weakVertexTraceSq * phaseSpace logSym ((m_e / m_τ) ^ 2)
+  /-- Factorisation for `τ → μ` with the same `weakVertexTraceSq`. -/
+  BR_μ_factored : BR_μ = weakVertexTraceSq * phaseSpace logSym ((m_μ / m_τ) ^ 2)
 
-/-- **Tau leptonic universality** ([`prop:tau-leptonic-universality`]).
-
-    In the factorised model, the ratio of leptonic branching
-    fractions equals the pure phase-space ratio:
-
-      `BR(τ → e) / BR(τ → μ) = f(m_e²/m_τ²) / f(m_μ²/m_τ²)`.
-
-    Stated against an abstract `TauLeptonicContext`; the matrix
-    element universality
-    `|M_e|² = |M_μ|² = |tr_Markov(T_{3,5})|²` is recorded in the
-    `phaseSpace`-only RHS. -/
--- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/tau-leptonic-universality.md
-theorem tau_leptonic_universality [ctx : TauLeptonicContext] :
+/-- **Tau leptonic universality** ([`prop:tau-leptonic-universality`]): in the
+factorised model, the shared `weakVertexTraceSq` cancels and the ratio of
+leptonic branching fractions equals the pure phase-space quotient. -/
+-- Ref: [leitner2026] predicted-spectra/tau-leptonic-universality.md
+theorem tau_leptonic_universality {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {logSym : K → K} [ctx : TauLeptonicContext K logSym] :
     ctx.BR_e / ctx.BR_μ
-      = phaseSpace ((ctx.m_e / ctx.m_τ) ^ 2)
-        / phaseSpace ((ctx.m_μ / ctx.m_τ) ^ 2) := by
-  -- Substitute the two factorisations; the shared universal matrix element
-  -- `weakVertexTraceSq = |tr_Markov(T_{3,5})|²` cancels between numerator and
-  -- denominator (`mul_div_mul_left`, valid since it is non-zero), leaving the
-  -- pure phase-space quotient.
+      = phaseSpace logSym ((ctx.m_e / ctx.m_τ) ^ 2)
+        / phaseSpace logSym ((ctx.m_μ / ctx.m_τ) ^ 2) := by
   rw [ctx.BR_e_factored, ctx.BR_μ_factored,
       mul_div_mul_left _ _ ctx.weakVertexTraceSq_ne_zero]
 

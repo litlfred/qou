@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bogner2010",
+  "type": "article-journal",
+  "title": "Feynman graph polynomials",
+  "author": [
+    {
+      "family": "Bogner",
+      "given": "C."
+    },
+    {
+      "family": "Weinzierl",
+      "given": "S."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1002.3458",
+  "note": "arXiv:1002.3458. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Int. J. Mod. Phys. A (inferred from DOI 10.1142/S0217751X)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1142/S0217751X10049438"
+}

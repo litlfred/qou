@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Newton's $G$ as the macroscopic-stratum signature of the mass functional",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor"
+    "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-gravity-spectral-prefactor",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-gravity-spectral-prefactor",
   "tags": [
     "gravity",
     "newton-constant",

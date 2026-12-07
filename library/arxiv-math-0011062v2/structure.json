@@ -1,0 +1,368 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-math-0011062v2",
+ "source": {
+  "file": "math-0011062v2.pdf",
+  "sha256": "72707817a2c78a2d0233ecd1a8815f018ed5d0f26215d2baad0d12a5e3e4b334",
+  "bytes": 313047,
+  "pages": 23,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-01T00:04:06Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "math/0011062",
+   "version": "2",
+   "primary_class": null,
+   "stamp_date": "10 Nov 2000"
+  },
+  "doi": null,
+  "title": "arXiv:math/0011062v2 [math.DG] 10 Nov 2000",
+  "authors_raw": "P. P. BOALCH",
+  "title_lines": [
+   "STOKES MATRICES AND POISSON LIE GROUPS"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "arXiv:math/0011062v2  [math.DG]  10 Nov 2000",
+   "Producer": "GPL Ghostscript 10.01.2",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20241126160935-05'00'"
+  },
+  "title_raw": "STOKES MATRICES AND POISSON LIE GROUPS",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:math/0011062v2 [math.DG] 10 Nov 2000",
+   "heading": "STOKES MATRICES AND POISSON LIE GROUPS 1. Introduction The purpose of this paper is to point out and then draw some consequences of the fact that the Poisson Lie group G \u2217 dual to G = GL n ( C ) may be identi\ufb01ed with a certain moduli space of meromorphic connections over the unit disc having an irre",
+   "text": "STOKES MATRICES AND POISSON LIE GROUPS",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "The matrix of functions \u03a3i( bF) can be analytically continued to the ith \u2018supersector\u2019",
+   "page": 10,
+   "source": "inferred",
+   "number": "2",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "10"
+  },
+  {
+   "level": 1,
+   "title": "The monodromy (in the usual sense) of \u2207around a simple positive loop in the punctured disc, is conjugate to",
+   "page": 11,
+   "source": "inferred",
+   "number": "1",
+   "confidence": 0.75,
+   "evidence": [
+    "style",
+    "number",
+    "numbered-style"
+   ],
+   "page_label": "11"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Con\ufb01guration in P1 Proposition 23. The restricted monodromy map \u03bd : O \u2192L is a symplectic map",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "14"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 10,
+   "n_chars": 24113,
+   "n_words": 4359,
+   "label_start": "1",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-000-2-the-matrix-of-functions-\u03c3i-bf-can-be-analytica",
+   "number": "2",
+   "title": "The matrix of functions \u03a3i( bF) can be analytically continued to the ith \u2018supersector\u2019",
+   "level": 1,
+   "page_start": 10,
+   "page_end": 11,
+   "n_chars": 4869,
+   "n_words": 883,
+   "label_start": "10",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-001-1-the-monodromy-in-the-usual-sense-of-around-a-s",
+   "number": "1",
+   "title": "The monodromy (in the usual sense) of \u2207around a simple positive loop in the punctured disc, is conjugate to",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 23,
+   "n_chars": 31791,
+   "n_words": 5908,
+   "label_start": "11",
+   "label_end": "23"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 2,
+  "toc_inferred_entries": 3,
+  "toc_inferred_mean_confidence": 0.75,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 3,
+  "chars_total": 60773,
+  "furniture_lines_stripped": 1,
+  "headings_tidied": [
+   {
+    "title": "Any generic symplectic leaf of g\u2217maps to a symplectic leaf of G\u2217,",
+    "page": 12,
+    "action": "dropped",
+    "why": "ends with a comma"
+   }
+  ]
+ }
+}

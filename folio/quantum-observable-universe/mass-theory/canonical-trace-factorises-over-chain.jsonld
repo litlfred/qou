@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
-    "papers/quantum-observable-universe/blocks/rem-ks-multiplicativity-via-markov"
+    "papers/quantum-observable-universe/blocks/rem-ks-multiplicativity-via-markov",
+    "papers/quantum-observable-universe/blocks/prop-connected-sum-multiplicativity"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-canonical-closure-torus-chain",
   "cites": [

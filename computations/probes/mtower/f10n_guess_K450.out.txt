@@ -1,0 +1,9 @@
+p: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+n: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+a: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+b: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+c: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+d: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+f: no recursion with order in [1, 8] within K = 450 (lower bound: none with (r+1)(D+1) <= K - r - 10)
+
+[exited with code 0]

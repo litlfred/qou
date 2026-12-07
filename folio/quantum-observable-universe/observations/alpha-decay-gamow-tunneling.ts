@@ -14,7 +14,7 @@ export default proposition({
     "def:quantum-planck-constant",
     "def:borromean-baryon",
   ],
-  cites: ["gamow1928", "mayer1949"],
+  cites: ["gamow1928", "mayer1949", "ame2020"],
   computation: {
     engine: "mpmath",
     script:

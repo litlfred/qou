@@ -1,0 +1,21 @@
+q0 = 1.109978582751380807591669  [2]-2 = 0.0108968667071223  dps = 40
+== E1: fan embedding of the unknot ladder ==
+  K = 3: lam (from Sum b = pi) = 13.5107037;  max face residual = 1.57 rad
+  K = 5: lam (from Sum b = pi) = 7.767860877;  max face residual = 1.40054 rad
+  K = 10: lam (from Sum b = pi) = 4.732092679;  max face residual = 1.20798 rad
+  K = 20: lam (from Sum b = pi) = 3.126130649;  max face residual = 0.988783 rad
+  K = 42: lam (from Sum b = pi) = 2.057080494;  max face residual = 0.692482 rad
+  K = 43: lam (from Sum b = pi) = 2.030090011;  max face residual = 0.681794 rad
+  K = 60: lam (from Sum b = pi) = 1.682298382;  max face residual = 0.521254 rad
+  best over K = 2..60: residual 0.521254 rad at K = 60  -> no isoradial fan (needs 0)
+  infinite translation-invariant fan: Sum_k b_k = oo != pi (no embedding, exact)
+== E2: zero-mode slice of BdTR's massive Z^2 ==
+  k = 0.3: rho = 1.02385782056002 (1/sqrt k' = 1.02385782056002), m^2 = 0.00113839120374842
+  k = 0.6: rho = 1.11803398874989 (1/sqrt k' = 1.11803398874989), m^2 = 0.0278640450004206
+  matched m^2/rho = [2]-2: k = 0.50557655025513486709, k' = 0.862781752144
+  its nome q_ell = 0.018440825308396681453  vs  Q = 1/q0 = 0.90091828395574149216  -> equal: False
+== E3: Faddeev-Volkov weights at b^2 = i ln q0/pi ==
+  b = (0.12886559434 + 0.12886559434j), eta = (2.00443859375 - 1.87557299941j)
+  theta = 0.25 pi: s = 0.05: R = (0.9967492198 - 0.0001192553455j);  s = 0.2: R = (0.94923005 - 0.001698053262j)
+  theta = 0.5 pi: s = 0.05: R = (0.9921729335 - 0.000405521026j);  s = 0.2: R = (0.8817982061 - 0.005310858149j)
+  theta = 0.75 pi: s = 0.05: R = (0.9812914399 - 0.002057880894j);  s = 0.2: R = (0.7380626301 - 0.02166509142j)

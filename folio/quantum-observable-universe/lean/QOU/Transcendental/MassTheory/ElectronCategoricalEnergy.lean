@@ -1,4 +1,10 @@
-/-
+import QOU.Observations.ElectronWeightAdditivity
+import QOU.Transcendental.Nuclear.SpectatorEnergyMap
+import QOU.Transcendental.Core.QBetaEnergyDictionaryReal
+
+set_option autoImplicit false
+
+/-!
 # The electron's categorical energy is `−log_q τ_e`, and CAL-1 then fixes the unit
 
 Thread "Derive the electron's categorical weight" (2026-11-27). Algebraic half:
@@ -34,9 +40,6 @@ The corpus already uses this premise to derive spectator invariance (`spectator_
 No measured value enters. Numbers at `q₀` are in
 `computations/probes/electron_weight/electron_log_weight_probe.py`.
 -/
-import QOU.Observations.ElectronWeightAdditivity
-import QOU.Nuclear.SpectatorEnergyMap
-import QOU.Core.QBetaEnergyDictionary
 
 namespace QOU.Transcendental.MassTheory.ElectronCategoricalEnergy
 
@@ -170,10 +173,11 @@ theorem derived_unit_classical_limit :
     Tendsto (fun q : ℝ => 1 / (-Real.log (tauE q))) (𝓝 1) (𝓝 (1 / Real.log 2)) := by
   have hcont : ContinuousAt (fun q : ℝ => tauE q) 1 := by
     unfold tauE
+    simp only [Ring.inverse_eq_inv]
     refine ContinuousAt.div (by fun_prop) (by fun_prop) (by norm_num)
   have hτ : Tendsto (fun q : ℝ => tauE q) (𝓝 1) (𝓝 (1 / 2)) := by
     have := hcont.tendsto
-    rwa [tauE_one] at this
+    rwa [tauE_one_div] at this
   have hlog : Tendsto (fun q : ℝ => Real.log (tauE q)) (𝓝 1) (𝓝 (Real.log (1 / 2))) :=
     (Real.continuousAt_log (by norm_num)).tendsto.comp hτ
   have h2 : Real.log (1 / 2 : ℝ) = -Real.log 2 := by

@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ulbrich1990",
+  "type": "article-journal",
+  "title": "On Hopf algebras and rigid monoidal categories",
+  "author": [
+    {
+      "family": "Ulbrich",
+      "given": "Karl-Heinz"
+    }
+  ],
+  "container-title": "Israel Journal of Mathematics",
+  "volume": "72",
+  "page": "252-256",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02764622"
+}

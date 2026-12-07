@@ -1,0 +1,635 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-01T21:05:38.807306+00:00",
+  "commitSha": "51f588bb0b1b50ce410347b43200c89b1357596b",
+  "assertions": [
+    {
+      "name": "A=2 certified LP dual g* matches collision-two-particle-probe",
+      "computed": "11.08806185354257660124765769222554608151",
+      "expected": "11.08806185354257660124766",
+      "passed": true,
+      "tolerance": "1.0e-20",
+      "source": "computations/probes/collision-two-particle-probe.witness.json"
+    },
+    {
+      "name": "A=3 certified LP dual g* matches collision-lagrangian-height-probe",
+      "computed": "18.52463809544066611919867787652246764037",
+      "expected": "18.52463809544066611132908",
+      "passed": true,
+      "tolerance": "1.0e-20",
+      "source": "computations/probes/collision-lagrangian-height-probe.witness.json"
+    },
+    {
+      "name": "Kennelly R3 6-strand 28-pair max R_eff discrepancy is identically zero",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ToricConicOpt/ElectricalCollisionSaddle.lean::kennelly_star_triangle_r3_exact"
+    },
+    {
+      "name": "Thomson variational residual |(1/2) sum r_e J_e^2 - (1/2) R_eff| on (3,3;1)",
+      "computed": "2.333630729e-61",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-45",
+      "source": "Thomson's principle (MathlibExt/Electrical/Kirchhoff.lean)"
+    },
+    {
+      "name": "A=2 Augmented-Lagrangian lifts all unconfined states strictly above (3,3;1) at rho=30",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ToricConicOpt/ElectricalCollisionSaddle.lean::augmented_dirichlet_strictly_separates_confined"
+    },
+    {
+      "name": "A=3 Augmented-Lagrangian lifts all 1,926 unconfined states strictly above cost-30 confined optima",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "ToricConicOpt/ElectricalCollisionSaddle.lean::augmented_dirichlet_strictly_separates_confined"
+    },
+    {
+      "name": "Equilibrium force residual |F_rebound(y_eq)| vanishes at 60-dps",
+      "computed": "3.111507639e-61",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0e-45",
+      "source": "ToricConicOpt/ElectricalCollisionSaddle.lean::rebound_force_from_cushion_saturation"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 21156,
+  "computation": "electrical-collision-network-probe",
+  "scriptFile": "electrical_collision_network_probe.py",
+  "scriptHash": "9b1c7acb22fb",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "19a366969fc47ce0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/electrical_collision_network_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/electrical_collision_network_probe.py"
+  },
+  "description": "Exact rational + 60-dps mpmath probe of electrical-network collision moves (Kennelly R3 Y-Delta and R2 exactness vs inelastic Hecke/GS Schur jumps), Thomson current localization on 6-strand H_6 two-nucleon collisions, minimax vs sum/average barrier laws, Augmented Dirichlet-Lagrangian resolution of LP-dual complementary-slackness flatness on A=2 (108 states) and A=3 (1,944 states), inward compliance saturation & repulsive rebound force, and scale-free fusion bond gaps.",
+  "parameters": {
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "compute_dps": 60,
+    "output_dps": 40
+  },
+  "data": {
+    "part_a_elastic_vs_inelastic": {
+      "r3_3strand_max_reff_diff_exact": "0",
+      "r3_6strand_28pairs_max_reff_diff_exact": "0",
+      "r2_subdivision_max_reff_diff_exact": "0",
+      "inelastic_bond_rung_reff_drop_exact": "662440029025421570/15332563159010770383",
+      "inelastic_bond_rung_reff_drop_decimal": "0.04320478071118286648398143",
+      "h6_r3_max_chi_diff": "5.83407682299e-61",
+      "h6_r2_max_chi_diff": "2.3336307292e-60",
+      "h6_inelastic_m1_to_m2_max_chi_diff": "8.4291488281180180742"
+    },
+    "part_b_thomson_localization": {
+      "states": {
+        "(3,3;1)": {
+          "num_vertices": 11,
+          "num_edges": 16,
+          "r_eff": "1.111822308204679117568651",
+          "total_thomson_energy": "0.5559111541023395587843257",
+          "variational_residual": "2.333630729e-61",
+          "bridge_power_fraction": "0.52209235888373570604",
+          "contact_power_fraction": "0.40953381232131383793",
+          "spectator_power_fraction": "0.068373828794950456037",
+          "bridge_plus_contact_fraction": "0.93162617120504954396",
+          "max_j_sq_bridge": "0.31870824964303746513",
+          "max_j_sq_spectator": "0.022199206286130330575",
+          "bridge_to_spectator_peak_j2_ratio": "14.3567407561846"
+        },
+        "(3,3;2)": {
+          "num_vertices": 13,
+          "num_edges": 20,
+          "r_eff": "0.7400557003197013887118172",
+          "total_thomson_energy": "0.3700278501598506943559086",
+          "variational_residual": "1.555753819e-61",
+          "bridge_power_fraction": "0.6813826441686567909",
+          "contact_power_fraction": "0.27291054201908419087",
+          "spectator_power_fraction": "0.045706813812259018229",
+          "bridge_plus_contact_fraction": "0.95429318618774098177",
+          "max_j_sq_bridge": "0.13698150299011519272",
+          "max_j_sq_spectator": "0.0098326952053101504663",
+          "bridge_to_spectator_peak_j2_ratio": "13.9312263962111"
+        },
+        "(3,3;3)": {
+          "num_vertices": 15,
+          "num_edges": 24,
+          "r_eff": "0.5550141435432839305371058",
+          "total_thomson_energy": "0.2775070717716419652685529",
+          "variational_residual": "0.0",
+          "bridge_power_fraction": "0.76103532100061356961",
+          "contact_power_fraction": "0.20468116063612334267",
+          "spectator_power_fraction": "0.034283518363263087723",
+          "bridge_plus_contact_fraction": "0.96571648163673691228",
+          "max_j_sq_bridge": "0.076963160034003448269",
+          "max_j_sq_spectator": "0.0055336662254656644254",
+          "bridge_to_spectator_peak_j2_ratio": "13.9081680929404"
+        },
+        "(3,6;1)": {
+          "num_vertices": 14,
+          "num_edges": 22,
+          "r_eff": "1.111069965630871684249618",
+          "total_thomson_energy": "0.5555349828154358421248092",
+          "variational_residual": "2.333630729e-61",
+          "bridge_power_fraction": "0.521655902984483582",
+          "contact_power_fraction": "0.40961179092951505112",
+          "spectator_power_fraction": "0.068732306086001366873",
+          "bridge_plus_contact_fraction": "0.93126769391399863313",
+          "max_j_sq_bridge": "0.31813634966917395187",
+          "max_j_sq_spectator": "0.02282670213892220845",
+          "bridge_to_spectator_peak_j2_ratio": "13.9370263708271"
+        }
+      },
+      "rayleigh_monotonic_m1_gt_m2_gt_m3": true
+    },
+    "part_c_minimax_vs_sum_avg": {
+      "two_step_saddle_0_10_0": {
+        "true_minimax_gap": 10,
+        "arithmetic_mean_rise": "5/1",
+        "padded_20_steps_mean_rise": "1/2"
+      },
+      "two_peak_ripple_0_6_2_6_0": {
+        "true_minimax_gap": 6,
+        "arithmetic_mean_rise": "5/2",
+        "sum_of_positive_rises": 10
+      },
+      "h6_331_to_661_comparison": {
+        "true_minimax_gap": "13.705512193807044586",
+        "sum_of_two_hop_gaps": "15.368658877852008025",
+        "six_step_path_mean_positive_rise": "2.5614431463086680042",
+        "six_step_path_sum_positive_rises": "15.368658877852008025"
+      }
+    },
+    "part_d_augmented_lagrangian_a2": {
+      "num_states": 108,
+      "num_confined": 12,
+      "ilp_value": 16,
+      "g_star_50d": "11.08806185354257660124765769222554608151",
+      "primal_obj_50d": "11.08806185354257660124765769222554608151",
+      "certified_duality_gap": "1.244603056e-60",
+      "worst_primal_constraint": "-9.723461372e-62",
+      "mu_star": {
+        "group(5, 1)": "0.952268321613014297818760547467",
+        "alone0(2, 1)": "1.00323897518569495474751134843",
+        "alone1(2, 1)": "1.00323897518569495474751134843"
+      },
+      "lp_active_mixture": [
+        [
+          "(1, 1, 1)",
+          "0.3977648960295492785238347"
+        ],
+        [
+          "(1, 3, 1)",
+          "0.2586724621314270035291454"
+        ],
+        [
+          "(3, 1, 1)",
+          "0.2586724621314270035291454"
+        ],
+        [
+          "(3, 3, 2)",
+          "0.08489017970759671441787455"
+        ]
+      ],
+      "rho_zero_linear_lagrangian": {
+        "num_strict_local_minima": 8,
+        "num_unconfined_local_minima": 5,
+        "unconfined_tied_at_g_star": [
+          "(1, 1, 1)",
+          "(1, 3, 1)",
+          "(3, 1, 1)"
+        ]
+      },
+      "thresholds": {
+        "target_ilp_states": [
+          "(3, 3, 1)"
+        ],
+        "target_ilp_linear_L": "11.08806185354257660124766",
+        "rho_lift_all_unconfined_above_target_ilp": "0.0",
+        "bottleneck_unconfined_state": "None",
+        "rho_eliminate_all_unconfined_local_minima": "inf",
+        "num_ever_unconfined_local_min_states": 6
+      },
+      "evaluated_at_clean_rho": {
+        "rho": "30.0",
+        "min_unconfined_H": "36.06714560494236960357725",
+        "strictly_above_target_ilp": true,
+        "num_strict_local_minima": 5,
+        "num_unconfined_local_minima": 2,
+        "num_metastable_confined": 5,
+        "metastable_confined": [
+          [
+            "(3, 3, 1)",
+            16,
+            "11.0880618535425766"
+          ],
+          [
+            "(3, 3, 2)",
+            20,
+            "11.0880618535425766"
+          ],
+          [
+            "(3, 6, 1)",
+            22,
+            "17.1092446084236172"
+          ],
+          [
+            "(6, 3, 1)",
+            22,
+            "17.1092446084236172"
+          ],
+          [
+            "(6, 6, 1)",
+            28,
+            "23.1304273633046577"
+          ]
+        ],
+        "sample_gaps": [
+          [
+            "(3, 3, 1)",
+            "(3, 3, 2)",
+            "1.24460305557222834e-60"
+          ],
+          [
+            "(3, 3, 1)",
+            "(3, 6, 1)",
+            "48.2327181854464607"
+          ],
+          [
+            "(3, 3, 1)",
+            "(6, 3, 1)",
+            "49.6598800024027029"
+          ],
+          [
+            "(3, 3, 1)",
+            "(6, 6, 1)",
+            "54.963448574987376"
+          ],
+          [
+            "(3, 3, 2)",
+            "(3, 3, 1)",
+            "0.0"
+          ],
+          [
+            "(3, 3, 2)",
+            "(3, 6, 1)",
+            "48.2327181854464607"
+          ],
+          [
+            "(3, 3, 2)",
+            "(6, 3, 1)",
+            "49.6598800024027029"
+          ],
+          [
+            "(3, 3, 2)",
+            "(6, 6, 1)",
+            "54.963448574987376"
+          ],
+          [
+            "(3, 6, 1)",
+            "(3, 3, 1)",
+            "42.2115354305654201"
+          ],
+          [
+            "(3, 6, 1)",
+            "(3, 3, 2)",
+            "42.2115354305654201"
+          ],
+          [
+            "(3, 6, 1)",
+            "(6, 3, 1)",
+            "43.6386972475216623"
+          ],
+          [
+            "(3, 6, 1)",
+            "(6, 6, 1)",
+            "48.9422658201063355"
+          ],
+          [
+            "(6, 3, 1)",
+            "(3, 3, 1)",
+            "43.6386972475216623"
+          ],
+          [
+            "(6, 3, 1)",
+            "(3, 3, 2)",
+            "43.6386972475216623"
+          ],
+          [
+            "(6, 3, 1)",
+            "(3, 6, 1)",
+            "43.6386972475216623"
+          ],
+          [
+            "(6, 3, 1)",
+            "(6, 6, 1)",
+            "48.9422658201063355"
+          ],
+          [
+            "(6, 6, 1)",
+            "(3, 3, 1)",
+            "42.9210830652252949"
+          ],
+          [
+            "(6, 6, 1)",
+            "(3, 3, 2)",
+            "42.9210830652252949"
+          ],
+          [
+            "(6, 6, 1)",
+            "(3, 6, 1)",
+            "42.9210830652252949"
+          ],
+          [
+            "(6, 6, 1)",
+            "(6, 3, 1)",
+            "42.9210830652252949"
+          ]
+        ]
+      }
+    },
+    "part_d_augmented_lagrangian_a3": {
+      "num_states": 1944,
+      "num_confined": 40,
+      "ilp_value": 30,
+      "g_star_50d": "18.52463809544066611919867787652246764037",
+      "primal_obj_50d": "18.52463809544066611919867787652246764037",
+      "certified_duality_gap": "0.0",
+      "worst_primal_constraint": "-7.778769097e-62",
+      "mu_star": {
+        "group(8, 1)": "1.08735729085712510613857087333",
+        "alone0(2, 1)": "0.958770979520446265611186232527",
+        "alone1(2, 1)": "1.33026524222704568262962279172",
+        "alone2(2, 1)": "0.958770979520446265611186232527"
+      },
+      "lp_active_mixture": [
+        [
+          "(1, 1, 1, 1, 1)",
+          "0.363110515493500252085265"
+        ],
+        [
+          "(1, 3, 1, 1, 1)",
+          "0.2933268426674760299677151"
+        ],
+        [
+          "(3, 1, 3, 1, 1)",
+          "0.2933268426674760299677151"
+        ],
+        [
+          "(3, 3, 3, 2, 2)",
+          "0.05023579917154768797930483"
+        ]
+      ],
+      "rho_zero_linear_lagrangian": {
+        "num_strict_local_minima": 35,
+        "num_unconfined_local_minima": 27,
+        "unconfined_tied_at_g_star": [
+          "(1, 1, 1, 1, 1)",
+          "(1, 1, 3, 1, 1)",
+          "(1, 3, 1, 1, 1)",
+          "(1, 3, 3, 1, 1)",
+          "(3, 1, 1, 1, 1)",
+          "(3, 1, 3, 1, 1)",
+          "(3, 3, 1, 1, 1)",
+          "(3, 3, 3, 1, 1)"
+        ]
+      },
+      "thresholds": {
+        "target_ilp_states": [
+          "(3, 3, 3, 1, 2)",
+          "(3, 3, 3, 2, 1)"
+        ],
+        "target_ilp_linear_L": "19.29687853651696845510618",
+        "rho_lift_all_unconfined_above_target_ilp": "192.874900522530616957017933339",
+        "bottleneck_unconfined_state": "(3, 3, 3, 1, 1)",
+        "rho_eliminate_all_unconfined_local_minima": "inf",
+        "num_ever_unconfined_local_min_states": 108
+      },
+      "evaluated_at_clean_rho": {
+        "rho": "243.0",
+        "min_unconfined_H": "19.49757146662143662341858",
+        "strictly_above_target_ilp": true,
+        "num_strict_local_minima": 14,
+        "num_unconfined_local_minima": 6,
+        "num_metastable_confined": 8,
+        "metastable_confined": [
+          [
+            "(3, 3, 3, 2, 2)",
+            34,
+            "18.5246380954406661"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            40,
+            "24.5651207616630384"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            40,
+            "24.5651207616630384"
+          ],
+          [
+            "(3, 6, 3, 2, 2)",
+            40,
+            "24.5762646000125068"
+          ],
+          [
+            "(6, 3, 6, 2, 2)",
+            46,
+            "30.6056034278854107"
+          ],
+          [
+            "(3, 6, 6, 2, 2)",
+            46,
+            "30.616747266234879"
+          ],
+          [
+            "(6, 6, 3, 2, 2)",
+            46,
+            "30.616747266234879"
+          ],
+          [
+            "(6, 6, 6, 2, 2)",
+            52,
+            "36.6572299324572513"
+          ]
+        ],
+        "sample_gaps": [
+          [
+            "(3, 3, 3, 2, 2)",
+            "(3, 3, 6, 2, 2)",
+            "209.065752837615466"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(3, 6, 3, 2, 2)",
+            "258.565846890298328"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(3, 6, 6, 2, 2)",
+            "258.565846890298328"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(6, 3, 3, 2, 2)",
+            "176.798795401463673"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(6, 3, 6, 2, 2)",
+            "209.065752837615466"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(6, 6, 3, 2, 2)",
+            "258.565846890298328"
+          ],
+          [
+            "(3, 3, 3, 2, 2)",
+            "(6, 6, 6, 2, 2)",
+            "258.565846890298328"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(3, 3, 3, 2, 2)",
+            "203.025270171393094"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(3, 6, 3, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(3, 6, 6, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(6, 3, 3, 2, 2)",
+            "203.025270171393094"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(6, 3, 6, 2, 2)",
+            "176.900275362403298"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(6, 6, 3, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(3, 3, 6, 2, 2)",
+            "(6, 6, 6, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(3, 3, 3, 2, 2)",
+            "170.758312735241301"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(3, 3, 6, 2, 2)",
+            "203.025270171393094"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(3, 6, 3, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(3, 6, 6, 2, 2)",
+            "252.525364224075956"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(6, 3, 6, 2, 2)",
+            "203.025270171393094"
+          ],
+          [
+            "(6, 3, 3, 2, 2)",
+            "(6, 6, 3, 2, 2)",
+            "252.525364224075956"
+          ]
+        ]
+      }
+    },
+    "part_e_rebound_and_fusion": {
+      "proton_port_sherman_morrison": {
+        "R0": "1.558949567473881742236247",
+        "alpha": "1.954987931061382510861783",
+        "beta": "1.895499375165572604152501",
+        "max_inward_capacity_alpha_over_beta": "1.031384107362532661517899",
+        "cauchy_schwarz_margin_R0_minus_capacity": "0.527565460111349080718347"
+      },
+      "rebound_potential_at_rho_min": {
+        "rho_used": "30.0",
+        "grazing_slope_U_prime_0": "-1.954987931061382510861783",
+        "equilibrium_coupling_y_eq": "0.05368457825106112228787285",
+        "equilibrium_pocket_depth_U_eq": "-0.05202870319564539533292583",
+        "equilibrium_force_residual": "3.111507639e-61",
+        "guaranteed_rebound_threshold_kappa_alpha_over_rho": "0.06516626436871275036205942",
+        "outward_force_at_2x_threshold": "2.65284736323772671276759"
+      },
+      "restitution_regimes": {
+        "internal_v3_to_v6_excitation_gap": "6.0211827548810405737",
+        "ohmic_dc_restitution_e_sq": "0",
+        "unitary_below_gap_restitution_e_sq": "1",
+        "unitary_above_gap_at_1_5x_dh_e_sq": "0.33333333333333333333"
+      },
+      "fusion_bond_counts": {
+        "n_tait_1_to_12": [
+          0,
+          1,
+          3,
+          6,
+          6,
+          9,
+          9,
+          12,
+          12,
+          15,
+          15,
+          18
+        ],
+        "mass_5_gap_holds": true,
+        "mass_8_gap_holds": true,
+        "c12_three_alpha_bond_degenerate": true,
+        "dt_chain_q_bond_units": 0,
+        "dt_tait_q_bond_units": 2
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

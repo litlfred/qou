@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dupuis-girelli-livine2014",
+  "library": {
+    "docId": "arxiv-1403.7482v1",
+    "dir": "library/arxiv-1403.7482v1",
+    "stage": "candidates"
+  },
+  "type": "article",
+  "title": "Deformed spinor networks for loop gravity: towards hyperbolic twisted geometries",
+  "author": [
+    {
+      "family": "Dupuis",
+      "given": "Maïté"
+    },
+    {
+      "family": "Girelli",
+      "given": "Florian"
+    },
+    {
+      "family": "Livine",
+      "given": "Etera R."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1403.7482",
+  "note": "arXiv:1403.7482. Ingested at library/arxiv-1403.7482v1/ (PDF stays in litlfred/qou-private uploads/ commit d98adc5f6db9 (owner upload 2026-12-04)). Ingested copy is arXiv v1 (28 Mar 2014). Physics paper. Spinor parametrisation of the SL(2,C) (q real) deformed loop-gravity phase space, with braided SU(2) action at vertices. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
+}

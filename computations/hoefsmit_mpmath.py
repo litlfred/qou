@@ -134,104 +134,191 @@ def chi_lambda_of_word_mp(sigmas, dim, word, n_gens_required: int):
     return mp.fsum(product[i, i] for i in range(dim))
 
 
-def _sparse_rows(M, dim):
-    """``mpmath`` matrix -> list of ``[(col, value), ...]`` per row, zeros dropped.
+def _extract_coo_exact(M, dim: int) -> list[tuple[int, int, object]]:
+    """Extract nonzero ``(row, col, val)`` triples without converting to float64.
 
-    The seminormal ``sigma_i`` are block-diagonal with 1x1 and 2x2 blocks, so a
-    row holds at most 2 nonzeros regardless of ``dim``. That sparsity is the
-    whole basis of `chi_lambda_of_word_sparse_mp` below; it is a property of
-    Hoefsmit's construction, not an empirical observation about these words.
+    Accepts ``mp.matrix``, ``ExactSparseMatrix``, ``_ExactCOO``, ``scipy.sparse``
+    matrices, ``numpy.ndarray`` (including ``dtype=object``), or nested
+    ``tuple``/``list`` carriers.
     """
-    rows = [[] for _ in range(dim)]
-    # mpmath stores a matrix as a dict of its NONZERO entries, so reading that
-    # directly is O(nnz). The obvious `for j in range(dim): M[i, j]` scan is
-    # O(dim^2) -- at dim=4158 that is 17M lookups per generator, ~11x over the
-    # word's generators, which would cost more than the trace it feeds.
-    # The attribute is name-mangled rather than public, hence the fallback.
+    if hasattr(M, "row") and hasattr(M, "col") and hasattr(M, "data"):
+        return [(int(r), int(c), v)
+                for r, c, v in zip(M.row, M.col, M.data) if v != 0]
+    if hasattr(M, "tocoo"):
+        coo = M.tocoo()
+        return [(int(r), int(c), v)
+                for r, c, v in zip(coo.row, coo.col, coo.data) if v != 0]
     data = getattr(M, "_matrix__data", None)
     if isinstance(data, dict):
-        for (i, j), v in data.items():
-            if v != 0:
-                rows[i].append((j, v))
-        for row in rows:
-            row.sort()
-        return rows
+        return [(int(i), int(j), v) for (i, j), v in data.items() if v != 0]
+    if hasattr(M, "shape") and hasattr(M, "dtype") and hasattr(M, "nonzero"):
+        ii, jj = M.nonzero()
+        return [(int(i), int(j), M[int(i), int(j)]) for i, j in zip(ii, jj)]
+    entries = []
     for i in range(dim):
-        rows[i] = [(j, M[i, j]) for j in range(dim) if M[i, j] != 0]
+        row_i = M[i]
+        for j in range(dim):
+            v = row_i[j]
+            if v != 0:
+                entries.append((i, j, v))
+    return entries
+
+
+def _sparse_rows(M, dim):
+    """Exact carrier -> list of ``[(col, value), ...]`` per row, zeros dropped."""
+    rows = [[] for _ in range(dim)]
+    for i, j, v in _extract_coo_exact(M, dim):
+        rows[i].append((j, v))
+    for row in rows:
+        row.sort(key=lambda iv: iv[0])
     return rows
 
 
-def chi_lambda_of_word_sparse_mp(sigmas, dim, word, n_gens_required: int):
-    """Exact ``chi_lambda(W)``, same value as `chi_lambda_of_word_mp`, ~80x faster.
+def decompose_hoefsmit_generator_exact(M, dim: int):
+    """Decompose a Hoefsmit seminormal generator into 1x1 singletons and 2x2
+    swap pairs in ``O(nnz + dim)``, returning ``(singletons, pairs)`` or
+    ``None`` if ``M`` has more than one off-diagonal entry in any row/column.
 
-    WHY THIS EXISTS. The dense routine materialises the product, which is
-    ``O(dim^3 * len(word))`` in mpmath arithmetic. At the sizes the A=4 [1^4]
-    Schur-Weyl object needs that is not slow, it is unaffordable -- MEASURED at
-    the canonical dps=70, one irrep of the ten:
+    * ``singletons``: list of ``(i, a_i)`` for unmatched columns ``i``.
+    * ``pairs``: list of ``(i, j, a_i, a_j, b_ij, b_ji)`` with ``i < j``,
+      disjoint across ``0 .. dim-1``, where ``b_ij = M[i, j]`` and
+      ``b_ji = M[j, i]``.
 
-        dim = 132   (6,6), the smallest      ~80 s
-        dim = 4158  (5,3,3,1), the largest   ~705 h by cubic scaling
-        all ten irreps                       ~1135 h
+    Because every SYT swap ``(k, k+1)`` is an involution on standard tableaux,
+    every Young–Hoefsmit generator satisfies this disjoint-matching structure
+    identically.  Returning ``None`` on violation preserves exactness on
+    arbitrary non-Hoefsmit sparse inputs via the general column fallback.
+    """
+    zero = mp.mpf(0)
+    diag = [zero] * dim
+    off_map: dict[tuple[int, int], object] = {}
+    partner: list[int | None] = [None] * dim
+    for r, c, v in _extract_coo_exact(M, dim):
+        if r == c:
+            diag[r] = diag[r] + mp.mpf(v)
+        else:
+            key = (r, c)
+            off_map[key] = off_map.get(key, zero) + mp.mpf(v)
+    for (r, c), v in list(off_map.items()):
+        if v == 0:
+            del off_map[(r, c)]
+            continue
+        p_r = partner[r]
+        if p_r is not None and p_r != c:
+            return None
+        p_c = partner[c]
+        if p_c is not None and p_c != r:
+            return None
+        partner[r] = c
+        partner[c] = r
+    singletons = []
+    pairs = []
+    seen = [False] * dim
+    for i in range(dim):
+        if seen[i]:
+            continue
+        j = partner[i]
+        if j is None:
+            singletons.append((i, diag[i]))
+            seen[i] = True
+        else:
+            lo, hi = (i, j) if i < j else (j, i)
+            pairs.append((
+                lo, hi,
+                diag[lo], diag[hi],
+                off_map.get((lo, hi), zero),
+                off_map.get((hi, lo), zero),
+            ))
+            seen[lo] = True
+            seen[hi] = True
+    return singletons, pairs
 
-    THE METHOD. Only the trace is wanted, so the product need never exist:
 
-        tr(prod_k M_k) = sum_i e_i^T (prod_k M_k) e_i
+try:
+    import flint as _flint
+    _HAS_FLINT_ARB = hasattr(_flint, "arb_mat") and hasattr(_flint, "arb")
+except ImportError:  # pragma: no cover
+    _flint = None
+    _HAS_FLINT_ARB = False
 
-    Propagate ONE row vector through the factors as a dict of nonzeros --
-    ``v <- c * (v @ sigma_g) + d * v`` -- and read component ``i`` at the end.
-    Since ``sigma_g`` carries <= 2 nonzeros per row, each factor costs
-    ``O(nnz(v))``, so the whole trace is ``O(dim^2 * len(word) * nnz_per_row)``
-    rather than ``O(dim^3 * len(word))``.
 
-    MEASURED, at dps=70, against the dense routine on the A=4 word (47 factors):
+def _mpf_to_arb(x):
+    """Lossless dyadic conversion ``mpmath.mpf`` / ``int`` -> ``flint.arb`` at
+    the ambient ``flint.ctx.dps`` (zero float64 or decimal-string intermediate).
+    """
+    if isinstance(x, int):
+        return _flint.arb(x)
+    mx = x if hasattr(x, "_mpf_") else mp.mpf(x)
+    sign, man, exp, _bc = mx._mpf_
+    if man == 0:
+        return _flint.arb(0)
+    signed_man = -int(man) if sign else int(man)
+    return _flint.arb(signed_man) * (_flint.arb(2) ** int(exp))
 
-        dim=132   dense  20.472734309881028753   ~80 s
-                  sparse 20.472734309881028753    ~1 s     (80-85x, two runs)
-                  relative difference 7.077e-71
 
-    THE VALUE ABOVE IS AT THE CANONICAL 50-DIGIT q. An earlier version of this
-    note quoted 20.472734309881024467, which came from `mpf(str(q_parameter.Q))`
-    -- and `q_parameter.Q` is a Python FLOAT, so that pins the substrate to 16
-    digits. The dense-vs-sparse agreement was unaffected (same q on both sides),
-    but the character itself was a float64-q character, differing from the
-    probe's at ~1e-16 for a reason having nothing to do with either routine.
+def _arb_to_mpf_checked(val, dps: int, tol_arb) -> mp.mpf | None:
+    """Convert ``flint.arb`` ball to ``mp.mpf`` if its certified radius is
+    strictly below ``tol_arb``; return ``None`` if higher guard precision is
+    needed.
+    """
+    if not bool(val.rad() < tol_arb):
+        return None
+    with mp.workdps(dps + 15):
+        mid = mp.mpf(val.str(dps + 10, radius=False))
+    return +mid
 
-    7e-71 at a 70-digit working precision is agreement to the arithmetic, not a
-    float64 floor -- the distinction that makes the timing mean anything. Over
-    the ten irreps this is ~36 min (nnz/row = 1, as at dim=132) to ~73 min
-    (nnz/row = 2, which the larger irreps carry), against ~1135 h dense.
 
-    PRIOR ART, found AFTER writing this and credited here rather than quietly:
-    `computations/hoefsmit_sparse_prototype_probe.py` (bean `qou-bk0q`, landed
-    2026-08-23) established the same structural fact first -- "at most 2
-    nonzeros per row: a diagonal entry plus, where a swap partner exists, one
-    symmetric off-diagonal pair", with measured densities of 1.31 % at dim 120
-    and 0.34 % at dim 462. It also notes the pairs form a partial MATCHING, so
-    the column updates cannot alias.
+def _prepare_flint_generators(sigmas, dim: int):
+    """Pre-convert ``sigmas`` into ``flint.arb`` Hoefsmit decompositions (or
+    general sparse column lists if a matrix is not a partial matching).
+    """
+    prepped = []
+    for M in sigmas:
+        dec = decompose_hoefsmit_generator_exact(M, dim)
+        if dec is not None:
+            singletons, pairs = dec
+            s_arb = [(i, _mpf_to_arb(a_i)) for i, a_i in singletons]
+            p_arb = [
+                (i, j, _mpf_to_arb(a_i), _mpf_to_arb(a_j),
+                 _mpf_to_arb(b_ij), _mpf_to_arb(b_ji))
+                for (i, j, a_i, a_j, b_ij, b_ji) in pairs
+            ]
+            prepped.append(("hoefsmit", s_arb, p_arb))
+        else:
+            col_entries = [[] for _ in range(dim)]
+            for r, c, v in _extract_coo_exact(M, dim):
+                col_entries[c].append((r, _mpf_to_arb(v)))
+            prepped.append(("general", col_entries, None))
+    return prepped
 
-    The two are COMPLEMENTARY, not duplicates. That probe attacks MEMORY in
-    float64 -- eleven dense generators at dim 7700 occupy 5.22 GB, which is
-    what hangs the He-4 atom of `rho_k_co_casimir_extended` -- and vectorises
-    the step into three numpy expressions. This routine attacks PRECISION: it
-    keeps mpmath end to end, where no vectorisation is available and the win
-    has to come from not materialising the product at all. Anyone extending
-    either should read both.
 
-    I should have found it before building this; a corpus grep for "sparse" +
-    "hoefsmit" would have. Recording that rather than presenting the structural
-    observation as new.
+def _step_columns_flint(cols, prepped_g, c_arb, d_arb, dim: int):
+    """In-place right-multiplication ``M <- M @ (c * sigma_g + d * I)`` on a
+    list ``cols`` of ``dim`` column ``arb_mat(dim, 1)`` vectors.
+    """
+    kind, part1, part2 = prepped_g
+    if kind == "hoefsmit":
+        for i, a_i in part1:
+            cols[i] = cols[i] * (c_arb * a_i + d_arb)
+        for i, j, a_i, a_j, b_ij, b_ji in part2:
+            ci = cols[i]
+            cj = cols[j]
+            cols[i] = ci * (c_arb * a_i + d_arb) + cj * (c_arb * b_ji)
+            cols[j] = ci * (c_arb * b_ij) + cj * (c_arb * a_j + d_arb)
+    else:
+        new_cols = [c * d_arb for c in cols]
+        for j, entries_j in enumerate(part1):
+            acc = new_cols[j]
+            for r, v_rj in entries_j:
+                acc = acc + cols[r] * (c_arb * v_rj)
+            new_cols[j] = acc
+        cols[:] = new_cols
 
-    ACCUMULATION ORDER is left-to-right, matching `chi_lambda_of_word_mp` and
-    `mass_at_3A_proper.chi_lambda_of_word`. That is why the two agree exactly
-    rather than merely closely, and it is worth preserving: mpmath addition is
-    not associative, so a reordering would show up as a small disagreement and
-    be indistinguishable from a bug.
 
-    SET `mp.dps` FIRST. This module does not, and neither does `_precision` on
-    import -- its own docstring says so. At mpmath's default 15 both routines
-    silently compute at float64 grade and agree to ~1e-16 for that reason
-    alone, which is a measurement of the arithmetic rather than of the braid
-    (bean `qou-fmoi`).
+def chi_lambda_of_word_sparse_mp_pure(sigmas, dim, word, n_gens_required: int):
+    """Pure-``mpmath`` row-by-row sparse character ``chi_lambda(W)`` (zero
+    ``flint`` dependency; kept as reference cross-check and bare-container
+    fallback).
     """
     if dim == 0:
         return mp.mpf(0)
@@ -241,8 +328,6 @@ def chi_lambda_of_word_sparse_mp(sigmas, dim, word, n_gens_required: int):
                 f"word uses generator sigma_{g} but only {len(sigmas)} "
                 f"seminormal matrices were provided (partition too small)")
     sig_rows = [_sparse_rows(M, dim) for M in sigmas]
-    # Coerce the word's offsets once rather than per basis vector: `dim` is up
-    # to 4158, so this saves ~4158x the mpf construction cost.
     coerced = [(mp.mpf(c), mp.mpf(d), g) for (c, d, g) in word]
     zero = mp.mpf(0)
     diagonal = []
@@ -260,5 +345,208 @@ def chi_lambda_of_word_sparse_mp(sigmas, dim, word, n_gens_required: int):
                         nv[j] = nv.get(j, zero) + cvi * sv
             v = {k: val for k, val in nv.items() if val != 0}
         diagonal.append(v.get(start, zero))
-    # fsum, as the dense routine does -- exact summation over `dim` terms.
     return mp.fsum(diagonal)
+
+
+def chi_lambda_of_word_sparse_mp(
+    sigmas,
+    dim,
+    word,
+    n_gens_required: int,
+    *,
+    dps: int | None = None,
+    use_flint: bool = True,
+):
+    """Exact high-precision character ``chi_lambda(W) = tr prod_k (c_k sigma_{g_k} + d_k I)``
+    in ``O(|word| * dim^2)`` using column-wise ``flint.arb_mat(dim, 1)`` ball
+    arithmetic over Hoefsmit 1x1/2x2 blocks (bean ``qou-fmoi``).
+
+    Zero ``float64`` enters at any stage: inputs are converted directly from
+    ``mpf._mpf_`` dyadic rationals to ``flint.arb`` at ``dps + 35`` guard
+    digits (retrying with doubled guard digits if the certified ball radius
+    ever reaches ``10^{-(dps+5)}``), and falls back to
+    ``chi_lambda_of_word_sparse_mp_pure`` if ``python-flint`` is unavailable.
+
+    Accepts ``mp.matrix``, ``ExactSparseMatrix``, ``_ExactCOO``, or object
+    ``ndarray``/tuple ``sigmas``.
+    """
+    if dim == 0:
+        return mp.mpf(0)
+    for (_c, _d, g) in word:
+        if g >= len(sigmas):
+            raise IndexError(
+                f"word uses generator sigma_{g} but only {len(sigmas)} "
+                f"seminormal matrices were provided (partition too small)")
+    if not (use_flint and _HAS_FLINT_ARB):
+        return chi_lambda_of_word_sparse_mp_pure(
+            sigmas, dim, word, n_gens_required)
+
+    target_dps = int(dps) if dps is not None else max(int(mp.mp.dps), 15)
+    old_flint_dps = _flint.ctx.dps
+    guard = max(target_dps + 35, 100)
+    try:
+        for _attempt in range(3):
+            _flint.ctx.dps = guard
+            tol_arb = _flint.arb(10) ** (-(target_dps + 5))
+            prepped = _prepare_flint_generators(sigmas, dim)
+            word_arb = [(_mpf_to_arb(c), _mpf_to_arb(d), int(g))
+                        for (c, d, g) in word]
+            cols = []
+            for j in range(dim):
+                col = _flint.arb_mat(dim, 1)
+                col[j, 0] = 1
+                cols.append(col)
+            for c_arb, d_arb, g in word_arb:
+                _step_columns_flint(cols, prepped[g], c_arb, d_arb, dim)
+            tr_arb = _flint.arb(0)
+            for j in range(dim):
+                tr_arb = tr_arb + cols[j][j, 0]
+            res = _arb_to_mpf_checked(tr_arb, target_dps, tol_arb)
+            if res is not None:
+                return res
+            guard *= 2
+    finally:
+        _flint.ctx.dps = old_flint_dps
+    return chi_lambda_of_word_sparse_mp_pure(sigmas, dim, word, n_gens_required)
+
+
+def apply_hoefsmit_chain_steps_mp_pure(
+    sigmas,
+    dim: int,
+    chains,
+    *,
+    dps: int | None = None,
+) -> list[tuple[mp.mpf, mp.mpf]]:
+    """Pure-``mpmath`` 1x1/2x2 sparse column accumulator for multi-step
+    ``(trace, log_norm)`` trajectories (zero ``float64``, zero ``flint``).
+    """
+    target_dps = int(dps) if dps is not None else max(int(mp.mp.dps), 70)
+    with mp.workdps(target_dps + 10):
+        zero = mp.mpf(0)
+        one = mp.mpf(1)
+        rescale_lim = mp.mpf(10) ** 80
+        decs = [decompose_hoefsmit_generator_exact(S, dim) for S in sigmas]
+        col_fallbacks = [
+            None if dec is not None else _extract_coo_exact(S, dim)
+            for S, dec in zip(sigmas, decs)
+        ]
+        cols = [[one if r == j else zero for r in range(dim)] for j in range(dim)]
+        log_norm = zero
+        out = []
+        for chain in chains:
+            for c_raw, d_raw, g in chain:
+                c = mp.mpf(c_raw)
+                d = mp.mpf(d_raw)
+                dec = decs[g]
+                if dec is not None:
+                    singletons, pairs = dec
+                    for i, a_i in singletons:
+                        fac = c * a_i + d
+                        col_i = cols[i]
+                        cols[i] = [x * fac for x in col_i]
+                    for i, j, a_i, a_j, b_ij, b_ji in pairs:
+                        d_i = c * a_i + d
+                        d_j = c * a_j + d
+                        cb_ij = c * b_ij
+                        cb_ji = c * b_ji
+                        ci = cols[i]
+                        cj = cols[j]
+                        cols[i] = [ci[r] * d_i + cj[r] * cb_ji for r in range(dim)]
+                        cols[j] = [ci[r] * cb_ij + cj[r] * d_j for r in range(dim)]
+                else:
+                    new_cols = [[x * d for x in col] for col in cols]
+                    for r, col_idx, v in col_fallbacks[g]:
+                        cv = c * mp.mpf(v)
+                        src = cols[r]
+                        dst = new_cols[col_idx]
+                        for row_idx in range(dim):
+                            dst[row_idx] += src[row_idx] * cv
+                    cols = new_cols
+            m_max = zero
+            for col in cols:
+                for x in col:
+                    ax = abs(x)
+                    if ax > m_max:
+                        m_max = ax
+            if m_max > rescale_lim:
+                inv_m = one / m_max
+                cols = [[x * inv_m for x in col] for col in cols]
+                log_norm = log_norm + mp.log(m_max)
+            tr_val = mp.fsum(cols[j][j] for j in range(dim))
+            out.append((tr_val, log_norm))
+    return [(+t, +ln) for (t, ln) in out]
+
+
+def apply_hoefsmit_chain_steps_exact(
+    sigmas,
+    dim: int,
+    chains,
+    *,
+    dps: int | None = None,
+    use_flint: bool = True,
+) -> list[tuple[mp.mpf, mp.mpf]]:
+    """Exact high-precision sparse step-trace accumulator for ``hecke_core_legacy``
+    (bean ``qou-sv7h``).
+
+    Evaluates ``M <- M @ (c * sigma_gen + d * I)`` across each step's ``chain``
+    in ``O(dim * nnz) = O(dim^2)`` C-level ``flint.arb_mat(dim, 1)`` column
+    operations (with periodic ``max|M| > 10^80`` rescaling identical to the
+    legacy recurrence and ``lp_accumulator_core.rs``), returning
+    ``[(trace_step, log_norm_step), ...]`` as ``mpmath.mpf`` at ``dps``.
+    """
+    if dim == 0:
+        return [(mp.mpf(0), mp.mpf(0)) for _ in chains]
+    target_dps = int(dps) if dps is not None else max(int(mp.mp.dps), 70)
+    if not (use_flint and _HAS_FLINT_ARB):
+        return apply_hoefsmit_chain_steps_mp_pure(sigmas, dim, chains, dps=target_dps)
+
+    old_flint_dps = _flint.ctx.dps
+    guard = max(target_dps + 35, 105)
+    try:
+        for _attempt in range(3):
+            _flint.ctx.dps = guard
+            tol_arb = _flint.arb(10) ** (-(target_dps + 5))
+            rescale_arb = _flint.arb(10) ** 80
+            prepped = _prepare_flint_generators(sigmas, dim)
+            chains_arb = [
+                [(_mpf_to_arb(c), _mpf_to_arb(d), int(g)) for (c, d, g) in ch]
+                for ch in chains
+            ]
+            cols = []
+            for j in range(dim):
+                col = _flint.arb_mat(dim, 1)
+                col[j, 0] = 1
+                cols.append(col)
+            log_norm_arb = _flint.arb(0)
+            step_balls = []
+            ok = True
+            for ch_arb in chains_arb:
+                for c_arb, d_arb, g in ch_arb:
+                    _step_columns_flint(cols, prepped[g], c_arb, d_arb, dim)
+                # Check max|M[r, j]| for periodic 10^80 overflow rescale.
+                m_max = _flint.arb(0)
+                for j in range(dim):
+                    col_j = cols[j]
+                    for r in range(dim):
+                        v_abs = abs(col_j[r, 0])
+                        if bool(v_abs > m_max):
+                            m_max = v_abs
+                if bool(m_max > rescale_arb):
+                    inv_max = _flint.arb(1) / m_max
+                    cols = [col_j * inv_max for col_j in cols]
+                    log_norm_arb = log_norm_arb + m_max.log()
+                tr_arb = _flint.arb(0)
+                for j in range(dim):
+                    tr_arb = tr_arb + cols[j][j, 0]
+                t_mp = _arb_to_mpf_checked(tr_arb, target_dps, tol_arb)
+                ln_mp = _arb_to_mpf_checked(log_norm_arb, target_dps, tol_arb)
+                if t_mp is None or ln_mp is None:
+                    ok = False
+                    break
+                step_balls.append((t_mp, ln_mp))
+            if ok:
+                return step_balls
+            guard *= 2
+    finally:
+        _flint.ctx.dps = old_flint_dps
+    return apply_hoefsmit_chain_steps_mp_pure(sigmas, dim, chains, dps=target_dps)

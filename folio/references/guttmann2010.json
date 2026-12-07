@@ -1,0 +1,72 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "guttmann2010",
+  "library": {
+    "docId": "arxiv-1004.1435v1",
+    "dir": "library/arxiv-1004.1435v1",
+    "pdf": "library/arxiv-1004.1435v1/arxiv-1004.1435v1.pdf",
+    "stage": "candidates",
+    "pages": 30,
+    "sections": 16,
+    "arxiv": "1004.1435v1"
+  },
+  "type": "article-journal",
+  "title": "Lattice Green functions in all dimensions",
+  "author": [
+    {
+      "family": "Guttmann",
+      "given": "Anthony J."
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and Theoretical",
+  "volume": "43",
+  "page": "305205",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1088/1751-8113/43/30/305205",
+  "URL": "https://arxiv.org/abs/1004.1435",
+  "note": "arXiv:1004.1435v1; journal ref and DOI from arXiv. Uses: eq. (22) (f.c.c. LGF as a squared Heun function), Watson integrals §1.1. ERRATUM: four closed forms on p. 4 of v1 are misprinted; see errata[]. Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1004.1435v1.pdf); PDF stays in qou-private. ERRATA: on v1 p. 4 the bcc and fcc denominators are swapped, the diamond prefactor is wrong and the Glasser–Zucker sc form has the wrong denominator and a spurious square; the printed decimals and the Borwein–Zucker sc form are right. See errata[].",
+  "errata": [
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+      "as_printed": "P_bcc = [Γ(1/4)]⁴/(2^{14/3}π⁴) ≈ 1.3932039",
+      "nature": "the bcc and fcc denominators are swapped",
+      "qou_uses": "P_bcc = Γ(1/4)⁴/(4π³) = 1.393203929685676859…",
+      "reason": "As printed the bcc line evaluates to 0.0698422…, not the printed 1.3932039.",
+      "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+      "where_used": "claim arxiv-1004.1435v1#display:p4-watson; not used by any M_tower probe (F11 audit §I12)."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+      "as_printed": "P_fcc = (9/(4π³))[Γ(1/3)]⁶ ≈ 1.344661",
+      "nature": "the bcc and fcc denominators are swapped",
+      "qou_uses": "P_fcc = 9Γ(1/3)⁶/(2^{14/3}π⁴) = 1.344661183165144296…",
+      "reason": "As printed the fcc line evaluates to 26.823126…, not the printed 1.344661.",
+      "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+      "where_used": "claim arxiv-1004.1435v1#display:p4-watson; Lean MathlibExt/CitedLatticeCounts.lean:WatsonFCC (corrected form)."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals)",
+      "as_printed": "P_diamond = (3/π³)[Γ(1/3)]⁶ = (4/3)P_fcc ≈ 1.79288",
+      "nature": "wrong prefactor (the relation (4/3)P_fcc and the decimal are right)",
+      "qou_uses": "P_diamond = (4/3)P_fcc = 12Γ(1/3)⁶/(2^{14/3}π⁴) = 3Γ(1/3)⁶/(2^{8/3}π⁴) = 1.792881577553525…",
+      "reason": "As printed the diamond line evaluates to 35.764168…, not the printed 1.79288.",
+      "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1).",
+      "where_used": "claim arxiv-1004.1435v1#display:p4-watson."
+    },
+    {
+      "location": "arXiv:1004.1435v1, §1.1, p. 4, unnumbered display (Watson integrals); Glasser–Zucker form, after the text \"Glasser and Zucker [26] showed\"",
+      "as_printed": "P_sc = (√6/(96π³))[Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24)]²",
+      "nature": "wrong denominator (96 for 32) and a spurious square",
+      "qou_uses": "P_sc = √6/(32π³)·Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24) = 1.516386059151978…",
+      "reason": "As printed it evaluates to 310.47188…, not the printed 1.516386.",
+      "evidence": "Each corrected form reproduces the decimal Guttmann prints beside it (the paper's own cross-check); mpmath 30 digits (F12, 2026-11-30) and independently 20 digits (M_tower lead, after the owner re-uploaded v1). The Borwein–Zucker form printed on the same page, (√3−1)/(32π³)[Γ(1/24)Γ(11/24)]² ≈ 1.516386, is CORRECT.",
+      "where_used": "claim arxiv-1004.1435v1#display:p4-watson."
+    }
+  ]
+}

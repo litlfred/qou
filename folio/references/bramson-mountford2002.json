@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bramson-mountford2002",
+  "library": {
+    "docId": "bramson-mountford2002",
+    "dir": "library/bramson-mountford2002",
+    "pdf": "library/bramson-mountford2002/bramson-mountford2002.pdf",
+    "stage": "candidates",
+    "pages": 49
+  },
+  "type": "article-journal",
+  "title": "Stationary blocking measures for one-dimensional nonzero mean exclusion processes",
+  "author": [
+    {
+      "family": "Bramson",
+      "given": "Maury"
+    },
+    {
+      "family": "Mountford",
+      "given": "Thomas"
+    }
+  ],
+  "container-title": "The Annals of Probability",
+  "volume": "30",
+  "issue": "3",
+  "page": "1082-1130",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "note": "Metadata from page 1 of the PDF (no DOI printed). Not in the M_tower bibliography (new; section G). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/Download (1).pdf); PDF stays in qou-private."
+}

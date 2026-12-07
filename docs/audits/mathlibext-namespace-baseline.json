@@ -1,0 +1,9 @@
+{
+ "schema": "mathlibext-namespace/v1",
+ "trees": [
+  "MathlibExt/",
+  "QOU/MathlibExt/",
+  "QOU/Transcendental/MathlibExt/"
+ ],
+ "files": {}
+}

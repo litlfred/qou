@@ -25,7 +25,7 @@
     "q-difference",
     "fibre-level"
   ],
-  "leanRef": "qou:QOU.Nuclear.QBeta.qbessel_second_order_recurrence",
+  "leanRef": "qou:QBesselContiguityRecurrence.qbessel_second_order_recurrence",
   "text": "hahn-exton-second-order-qdifference.md",
   "provenance": "authored"
 }

@@ -10,6 +10,11 @@ export default conjecture({
     "Physical role of $\\mathrm{Im}(q)$: an aether moduli parameter not constrained by current QOU observables, with three candidate roles (chirality / phase coordinate / non-Hermitian deformation).",
   uses: ["rem:im-q-vs-p-skew"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. A catalogue of three candidate roles for Im q, not one claim; the Lean is a free-observable class, and the md still quotes the stale CAL-2 ratio 206.77.",
+    },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): to the precision documented in `per-observable-100x-status.witness.json`." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): - [`prop:rho-k-pair-gen-canonical-form`](../mass-endomorphism/conj-rho-k-pair-gen-canonical-form.md) —" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): reproduced by\n[`the_apollonius_circle_from_cal2_reproduces_exactly_probe.py`](../../../computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.py)\n(4/4), which also records that **no $q_0$ enters**:" },

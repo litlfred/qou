@@ -1,0 +1,22 @@
+q0 = 1.109978582751380807591669  dps = 70
+== (a) quantum Kenyon term K_q(c) = -(2/pi) Im f_q(c e^{-i pi/2}) ==
+  c = 0.5: Kenyon K(c) = 0.310175386829855;  K_q at q0 = 0.310275445628945;  q = 1+1e-2: 0.310176303059717;  q = 1+1e-3: 0.310175396075183
+  c = 1.0: Kenyon K(c) = 0.583121808061638;  K_q at q0 = 0.583601096996486;  q = 1+1e-2: 0.58312617775956;  q = 1+1e-3: 0.583121852152853
+  c = 1.7320508: Kenyon K(c) = 0.904647341588454;  K_q at q0 = 0.9057882974084;  q = 1+1e-2: 0.904657720731057;  q = 1+1e-3: 0.904647446314199
+  derivative at q0 (quantum P_UST): dK_q/dln c vs Kenyon 2 theta/pi, theta = atan c:
+    c = 0.5: dK_q/dln c = 0.295424362443029   2 atan(c)/pi = 0.295167235300867
+    c = 1.0: dK_q/dln c = 0.500907742814694   2 atan(c)/pi = 0.5
+    c = 2.0: dK_q/dln c = 0.70639112318636   2 atan(c)/pi = 0.704832764699133
+== (b) rotation by exact knot eigenphases (q0) ==
+  theta_V: phi/pi = 0.674759090836824
+  pi - theta_V: phi/pi = 0.325240909163176
+  psi (V^3): phi/pi = 0.0242772725104728
+  closest: rel 0.0186  phase pi - theta_V, c = 3.005138306: -(2/pi)Im f_q = 0.882640003707 vs Kenyon K(tan phi) = 0.866519479305
+  closest: rel 0.02252  phase psi (V^3), c = 0.6672366134: -(2/pi)Im f_q = 0.0248320374477 vs Kenyon K(tan phi/2) = 0.0242851213202
+  closest: rel 0.0231  phase pi - theta_V, c = 0.7547391294: -(2/pi)Im f_q = 0.337617112187 vs Kenyon K(tan phi/2) = 0.345602217698
+  equality (1e-30): False
+== (c) infinite Haar ladder Z(s) positive-real ==
+  s = (0.01 + 50.0j): Re Z = 0.0280408301398
+  s = (1.0 - 3.0j): Re Z = 0.3962486391
+  s = (1.0e-6 + 1.0e+6j): Re Z = 1.4177275206e-6
+  s = (5.0 + 0.0j): Re Z = 0.339218386851

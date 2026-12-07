@@ -48,12 +48,12 @@ open Polynomial
 section Leibniz
 
 /-- The algebra map `p ↦ [[p, D p], [0, p]]` with `D (ι i) = d i`. -/
-noncomputable def triHom (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) :
+def triHom (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) :
     FreeAlgebra ℚ (Fin 2) →ₐ[ℚ] Matrix (Fin 2) (Fin 2) (FreeAlgebra ℚ (Fin 2)) :=
   FreeAlgebra.lift ℚ (fun i => !![FreeAlgebra.ι ℚ i, d i; 0, FreeAlgebra.ι ℚ i])
 
 /-- The Leibniz map with `D (ι i) = d i`: the upper-right entry of `triHom d`. -/
-noncomputable def leibD (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p : FreeAlgebra ℚ (Fin 2)) :
+def leibD (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p : FreeAlgebra ℚ (Fin 2)) :
     FreeAlgebra ℚ (Fin 2) :=
   triHom d p 0 1
 
@@ -124,7 +124,7 @@ end Leibniz
 section Exp
 
 /-- The values of `D_y`: `D_y(A) = [y, A]`, `D_y(B) = 0`. -/
-noncomputable def dY (y : FreeAlgebra ℚ (Fin 2)) : Fin 2 → FreeAlgebra ℚ (Fin 2) :=
+def dY (y : FreeAlgebra ℚ (Fin 2)) : Fin 2 → FreeAlgebra ℚ (Fin 2) :=
   ![y * FreeAlgebra.ι ℚ 0 - FreeAlgebra.ι ℚ 0 * y, 0]
 
 theorem dY_smul (x : ℚ) (y : FreeAlgebra ℚ (Fin 2)) : dY (x • y) = x • dY y := by
@@ -136,7 +136,7 @@ theorem algebraMapInv_dY (y : FreeAlgebra ℚ (Fin 2)) (i : Fin 2) :
   fin_cases i <;> simp [dY, FreeAlgebra.algebraMapInv]
 
 /-- `L_y(z) = D_y(z) + z·y`: the generator of the (5.16)-flow in the direction `y`. -/
-noncomputable def Ly (y z : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
+def Ly (y z : FreeAlgebra ℚ (Fin 2)) : FreeAlgebra ℚ (Fin 2) :=
   leibD (dY y) z + z * y
 
 theorem Ly_smul_left (x : ℚ) (y z : FreeAlgebra ℚ (Fin 2)) : Ly (x • y) z = x • Ly y z := by
@@ -155,11 +155,11 @@ theorem iterate_Ly_smul (x : ℚ) (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) :
       Ly_smul_right, smul_smul, pow_succ, mul_comm x]
 
 /-- The `k`-th term `L_y^k(1)/k!` of the (5.16)-exponential. -/
-noncomputable def expTerm (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) : FreeAlgebra ℚ (Fin 2) :=
+def expTerm (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) : FreeAlgebra ℚ (Fin 2) :=
   ((k.factorial : ℚ)⁻¹) • (Ly y)^[k] 1
 
 /-- The truncated (5.16)-exponential `Σ_{k<K} L_y^k(1)/k!`. -/
-noncomputable def expPoly (y : FreeAlgebra ℚ (Fin 2)) (K : ℕ) : FreeAlgebra ℚ (Fin 2) :=
+def expPoly (y : FreeAlgebra ℚ (Fin 2)) (K : ℕ) : FreeAlgebra ℚ (Fin 2) :=
   ∑ k ∈ Finset.range K, expTerm y k
 
 /-- **Grading in `x`:** `Exp(xy) = Σ_k x^k e_k` with `e_k = expTerm y k`. -/
@@ -170,6 +170,14 @@ theorem expTerm_smul (x : ℚ) (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) :
 theorem expPoly_smul (x : ℚ) (y : FreeAlgebra ℚ (Fin 2)) (K : ℕ) :
     expPoly (x • y) K = ∑ k ∈ Finset.range K, x ^ k • expTerm y k := by
   simp only [expPoly, expTerm_smul]
+
+/-- Denominator-free form of the exponential term: `k! • e_k = L_y^k(1)`, so
+the (5.16)-exponential is the divided-power series `Σ_k L_y^k(1)^{[k]}` and no
+factorial is inverted inside the free algebra (bean qou-dk7p). -/
+theorem factorial_smul_expTerm (y : FreeAlgebra ℚ (Fin 2)) (k : ℕ) :
+    (k.factorial : ℚ) • expTerm y k = (Ly y)^[k] 1 := by
+  have hne : (k.factorial : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr k.factorial_ne_zero
+  rw [expTerm, smul_smul, mul_inv_cancel₀ hne, one_smul]
 
 theorem expTerm_zero (y : FreeAlgebra ℚ (Fin 2)) : expTerm y 0 = 1 := by
   simp [expTerm]
@@ -200,7 +208,7 @@ section Doubling
 variable {R : Type*} [Ring R] [Algebra ℚ R]
 
 /-- Evaluation of a polynomial over `R` at the central element `x ∈ ℚ`. -/
-noncomputable def evq (x : ℚ) : R[X] →+* R :=
+def evq (x : ℚ) : R[X] →+* R :=
   eval₂RingHom' (RingHom.id R) (algebraMap ℚ R x) (fun a => (Algebra.commutes x a).symm)
 
 theorem mul_algebraMap_eq_smul (r : ℚ) (a : R) : a * algebraMap ℚ R r = r • a := by

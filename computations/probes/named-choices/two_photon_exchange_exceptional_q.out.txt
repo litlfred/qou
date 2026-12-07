@@ -1,0 +1,5 @@
+1 [False, False, False, False] 16
+-1 [False, False, False, False] 16
+w6 [False, False, False, False] 5
+w3 [False, False, False, False] 5
+z8 [False, False, False, False] 12

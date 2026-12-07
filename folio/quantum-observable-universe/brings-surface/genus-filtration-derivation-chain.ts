@@ -11,8 +11,9 @@ export default remark({
     "genus",
     "hecke",
   ],
-  uses: ["prop:genus-filtration-ideal", "rem:torus-evaluation-block-rank"],
+  uses: ["conj:fibre-rank-naturality", "prop:genus-filtration-ideal", "rem:torus-evaluation-block-rank"],
   authorNotes: [
+    { kind: "status", date: "2026-12-06", body: "**Conditional on `conj:fibre-rank-naturality`.** Step 1 (`dim V = 2` from the volume axiom) uses the classical count of the antisymmetric channel, so it is conditional on rank-naturality. Nothing here is Derived; no instance of the rank-naturality class is asserted for the framework. See litlfred/qou#12554." },
     {
       kind: "refined-framing",
       date: "2026-09-15",

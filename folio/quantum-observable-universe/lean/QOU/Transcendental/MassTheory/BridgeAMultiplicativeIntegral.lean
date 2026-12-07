@@ -1,5 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoWeightedClass
-import QOU.LiftingDescent.ChenMultiplicativeIntegralBridge
+import QOU.Transcendental.LiftingDescent.AnalyticChenKZODE
 
 /-!
 # Bridge A: the weighted R-matrix trace is a limit of multiplicative integrals of KZ
@@ -8,11 +8,11 @@ Bridge A of the mass pipeline asks that the mass trace of a braid be the trace o
 **multiplicative (path-ordered, Chen) integral** of a flat connection along the braid. Two pieces
 were on `main` and had not been joined:
 
-* `QOU.Torsion.ChenMultiplicativeIntegralBridge.tendsto_eulerOrderedProd_isFundSol`: for a
+* `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE.tendsto_eulerOrderedProd_isFundSol`: for a
   continuous coefficient `X` on `[0,1]` in a complete normed algebra, the `N`-step time-ordered
   product `∏_{k=1}^{N} (1 + ∫_{(k-1)/N}^{k/N} X)` converges to the fundamental solution `U(1)` of
   `U' = X U`, `U(0) = 1` (Grönwall bound `O(1/N)`).
-* `QOU.Mass.KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
+* `KZHolonomy.kzBraidRep`: the KZ holonomy representation, whose generator `σ_j` is
   `ρ(s_j) · T_j` with `T_j` the fundamental solution of the KZ transport equation along the
   half-turn `γ_j`; and `QOU.Mass.KohnoWeighted.siteWeight_trace_kz_eq_jimbo`, the site-weighted
   trace of the Hecke-factored KZ holonomy equals that of Jimbo's R-matrix action
@@ -48,8 +48,10 @@ This file joins them.
 ## What this does not give
 
 * It is the analytic (transcendental) form of Bridge A, so it lives under `QOU/Transcendental/`.
-  The algebraic form (formal KZ over `ℚ⟨⟨t_ij⟩⟩`, a rational associator, `q = e^{h/2}` in
-  `ℚ[[h]]`) is bean `qou-5ufw`, option 1.2, which awaits the owner.
+  The purely algebraic `h`-adic form over `TruncQ N = ℚ[X]/(X^N)` (`0` `ℝ`/`ℂ`, `0` ODEs, all `N`
+  and all `m` strands, unconditionally instantiated at `N ≤ 5` via `ExplicitLevelFive`) is proved
+  in `QOU.BraidsAndKnots.HAdicDrinfeld.Sl2HeckeAndMassTrace` (`hadic_braidTrace_eq_kz_and_hol`,
+  `hadic_braidTrace_eq_kz_and_hol_level_le_five`; bean `qou-5ufw`).
 * It says nothing about the corpus's own (Lagrangian) connection: that it is KZ is Bridge A2
   (beans `qou-d0qq`; the `FundamentalSolution` packaging does not pin the monodromy,
   `BridgeADeligneTrivialCover`).
@@ -65,8 +67,9 @@ noncomputable section
 namespace QOU.Mass.BridgeAMultiplicativeIntegral
 
 open Filter Topology Set
-open QOU.Mass.KZHolonomy QOU.MathlibExt.Braid
+open _root_.KZHolonomy QOU.MathlibExt.Braid
 open QOU.Torsion.ChenMultiplicativeIntegralBridge
+open QOU.Transcendental.LiftingDescent.AnalyticChenKZODE
 
 /-! ## The KZ holonomy as a multiplicative integral, any complete normed algebra -/
 

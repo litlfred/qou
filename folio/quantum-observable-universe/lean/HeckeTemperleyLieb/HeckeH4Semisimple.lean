@@ -17,7 +17,7 @@ so nothing here touches it.
 * **(i) `isSemisimpleRing_H4A`** — transfer of `IsSemisimpleRing` along the
   explicit rank-4 Wedderburn isomorphism `wedderburn₄` of
   `HeckeH4Wedderburn`, with the matrix factors supplied by
-  `QOU.MathlibExt.MatrixSemisimple` — the rank-4 semisimplicity statement
+  `MatrixSemisimple` — the rank-4 semisimplicity statement
   the cited `WenzlCriterion` / `SchurElementCriterion` classes carry, now
   *proved* rather than cited at this rank (mirrors `HeckeH3Semisimple`).
 * **(ii) `exists_pairing_ne_zero₄`** — the trace-nondegeneracy half of the
@@ -55,7 +55,7 @@ variable {K : Type*} [Field K]
 /-- **H₄(q) is a semisimple ring at every Wenzl-generic parameter
     (sorry-free):** transfer along the explicit rank-4 Wedderburn
     isomorphism, with the matrix factors supplied by
-    `QOU.MathlibExt.MatrixSemisimple`. -/
+    `MatrixSemisimple`. -/
 theorem isSemisimpleRing_H4A (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
     (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) (h4 : q ^ 4 + 1 ≠ 0) :
     IsSemisimpleRing (H4A K (q - q⁻¹)) :=

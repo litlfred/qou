@@ -10,11 +10,16 @@ export default conjecture({
     "Canonical operator-level lepton-mass-tower formula: there exists a categorical formula $\\mathfrak{m}(K_\\ell) = m_e \\cdot \\mathcal{F}_\\ell(q)$ for each lepton $\\ell \\in \\{\\mathfrak{e}, \\mu, \\tau\\}$ expressed as a per-braid Markov-trace-weighted sum over $K_\\ell$'s braid representative, without invoking the superseded scalar aether density $\\rho_q = 1/\\hbar_q^2$ as a dimensional factor.",
   uses: [
     "prop:rho-k-graded-expansion",
-    "prop:per-braid-mass-tower",
+    "conj:per-braid-mass-tower",
     "prop:categorical-mass-markov",
     "def:typed-crossing-operator",
   ],
   authorNotes: [
+    {
+      kind: "deprecated",
+      date: "2026-11-28",
+      body: "Conjecture audit M2 (docs/audits/2026-11-28-conjecture-audit-M2.md): verdict NOT-A-CONJECTURE. An 'exists a formula' claim with a free class and a def ... : True; superseded by def:mass-identity and the lepton-word ruling. Kept for the record; not to be reworked on its old basis.",
+    },
     {
       kind: "status",
       date: "2026-06-30",
@@ -96,5 +101,6 @@ export default conjecture({
     "kashaev1995",
     "wenzl1988",
     "jones1987",
+    "codata2022",
   ],
 });

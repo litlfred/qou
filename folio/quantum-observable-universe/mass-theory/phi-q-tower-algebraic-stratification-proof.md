@@ -1,6 +1,6 @@
 Throughout, $\mathrm{Li}_2^q(x) = \sum_{m \geq 1} x^m/(m\,[m]_q)$ is the
 symmetric $q$-dilogarithm of the
-[mass endomorphism tower](#prop:mass-endomorphism-tower), read as a
+[mass endomorphism tower](#conj:mass-endomorphism-tower), read as a
 formal power series in $x$.
 
 1. **Algebraic stratification exists.** Fix a braid word for $\beta$
@@ -16,7 +16,7 @@ formal power series in $x$.
    $H_n(R, q)$.
 
 2. **The mass formula sums over levels.** Per the
-   [mass endomorphism tower](#prop:mass-endomorphism-tower)
+   [mass endomorphism tower](#conj:mass-endomorphism-tower)
    formula, the categorical mass equals
    $\bigl\lvert\prod_i \hat V_i\bigr\rvert - \sum_i \mathrm{Li}_2^q(-|\hat V_i|) - z^2 \sum_{(i,j)} \mathrm{Li}_2^q(-|\hat V_i \hat V_j|)$.
    The first term corresponds to $\beta_\emptyset$ (level 0); the

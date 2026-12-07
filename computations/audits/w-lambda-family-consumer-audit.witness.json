@@ -1,23 +1,24 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:04:02.222357+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-06T03:50:26.362616+00:00",
+  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
   "assertions": [
     {
       "name": "planchereL_subset_is_smaller_than_the_raw_grep",
-      "computed": "17",
-      "expected": "48",
-      "passed": false,
-      "source": "Files the qou-oots choice can move, vs the raw grep count that was quoted as the blast radius. These are EXPECTED TO DIFFER -- the assertion records both numbers side by side rather than testing equality; read the values, not the pass/fail."
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "The Plancherel-sensitive subset (16 files) is strictly smaller than the raw grep count quoted as the blast radius (54)."
     }
   ],
-  "allPassed": false,
-  "durationMs": 19476,
+  "allPassed": true,
+  "durationMs": 23500,
   "computation": "w-lambda-family-consumer-audit",
   "scriptFile": "w_lambda_family_consumer_audit.py",
-  "scriptHash": "cb0683d22b11",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "c7eb81180841",
+  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +26,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -43,7 +42,7 @@
   "description": "Bean qou-oots option C. Classifies every live (non-_deprecated) computations/ file that references a `w_lambda`-named weight by WHICH family it actually constructs: PLANCHEREL (the dim_q^2/[n]_q!, dim_q^2/D^2 or Molien families -- the ones the qou-oots canonical choice is between), MARKOV (y_lambda, NOT part of that choice), BOTH (a deliberate comparison or an undeclared straddle), or NAME-ONLY (the token appears with no construction -- the files a raw grep over-counts). Purpose is to replace the raw grep count of 43, which was quoted as a blast radius and is the wrong number for it because `w_lambda` names several different objects. LIMITS: classification is by source pattern, so a weight reached through an alias, a factory, or a witness read at runtime is invisible; every bucket is a LOWER BOUND on its own membership and NAME-ONLY is a lower bound on 'computes no weight'. Measured, not complete.",
   "data": {
     "name_gate_missed": {
-      "count": 27,
+      "count": 30,
       "note": "Files carrying a Plancherel-SHAPED d^2/[n]_q! construction that contain NO `w_lambda`-family token, so the name gate never examined them at all. The 13th blindness mode, and a SCOPE defect rather than a pattern one: the PR #6840 provenance repair could not have helped because these files never reached it. 🛑 A ROW HERE IS NOT AUTOMATICALLY IN THE MOLIEN BLAST RADIUS -- do not add this count to the 11 and quote a total. Two spot-checks show the range: q_pinning_50_digit.py:169 computes dim_q^2/[n]_q! correctly and is a real consumer (in the ANCHOR-DEFINING producer), while mass_endomorphism.py:93 divides by the sum of its own weights and is therefore already self-normalised dim_q^2/D^2, which the ruling does not move. Read the construction, and check `shape_only` first.",
       "files": {
         "audits/confinement_filtration_vs_gbdepth_probe.py": [
@@ -258,6 +257,38 @@
             ]
           }
         ],
+        "fr_pullback_k1_k2_test.py": [
+          {
+            "line": 196,
+            "family": "dimq2_over_qfact",
+            "shape_only": false,
+            "source": "dq * dq / qfact",
+            "matched_numerator": [
+              "dim_q",
+              "dq"
+            ],
+            "matched_denominator": [
+              "qfact"
+            ],
+            "numerator_provenance_sample": [
+              "Q0_PROTON",
+              "dim_q",
+              "dq",
+              "p",
+              "shape",
+              "tuple"
+            ],
+            "denominator_provenance_sample": [
+              "A",
+              "N",
+              "Q0_PROTON",
+              "Z",
+              "n_strands",
+              "qfac",
+              "qfact"
+            ]
+          }
+        ],
         "hh-trefoil-corrected.py": [
           {
             "line": 40,
@@ -387,7 +418,7 @@
         ],
         "mass_endomorphism.py": [
           {
-            "line": 136,
+            "line": 149,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim((3,), 3) ** 2 / nf3",
@@ -406,7 +437,7 @@
             ]
           },
           {
-            "line": 137,
+            "line": 150,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim((2, 1), 3) ** 2 / nf3",
@@ -425,7 +456,7 @@
             ]
           },
           {
-            "line": 138,
+            "line": 151,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim((1, 1, 1), 3) ** 2 / nf3",
@@ -444,7 +475,7 @@
             ]
           },
           {
-            "line": 271,
+            "line": 284,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim_mp((3,), 3) ** 2 / _nf3_mp",
@@ -463,7 +494,7 @@
             ]
           },
           {
-            "line": 272,
+            "line": 285,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim_mp((2, 1), 3) ** 2 / _nf3_mp",
@@ -482,7 +513,7 @@
             ]
           },
           {
-            "line": 273,
+            "line": 286,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "qdim_mp((1, 1, 1), 3) ** 2 / _nf3_mp",
@@ -735,6 +766,31 @@
             ]
           }
         ],
+        "probes/q_plancherel_branching_fraction_probe.py": [
+          {
+            "line": 98,
+            "family": "dimq2_over_qfact",
+            "shape_only": false,
+            "source": "dq(q, l) ** 2 / fact(lambda i: symint(q, i), sum(l))",
+            "matched_numerator": [
+              "dq"
+            ],
+            "matched_denominator": [
+              "fact"
+            ],
+            "numerator_provenance_sample": [
+              "Fraction",
+              "dq",
+              "l",
+              "q"
+            ],
+            "denominator_provenance_sample": [
+              "fact",
+              "l",
+              "sum"
+            ]
+          }
+        ],
         "probes/tower_z_convention_pole_sensitivity_probe.py": [
           {
             "line": 106,
@@ -823,6 +879,40 @@
               "n",
               "qi",
               "sum"
+            ]
+          }
+        ],
+        "probes/untapped_algebraic_invariants_proton_probe.py": [
+          {
+            "line": 440,
+            "family": "dimq2_over_qfact",
+            "shape_only": false,
+            "source": "dim_q ** 2 / (qfact_n * mp.mpf(row['dim']))",
+            "matched_numerator": [
+              "dim_q"
+            ],
+            "matched_denominator": [
+              "qfact_n"
+            ],
+            "numerator_provenance_sample": [
+              "WORK_DPS",
+              "d",
+              "dim_q",
+              "h_len",
+              "n_str",
+              "q0",
+              "q_at",
+              "q_fact"
+            ],
+            "denominator_provenance_sample": [
+              "WORK_DPS",
+              "d",
+              "mp",
+              "mpf",
+              "n_str",
+              "q0",
+              "q_at",
+              "q_fact"
             ]
           }
         ],
@@ -1074,7 +1164,7 @@
         ],
         "two_quark_hopf_vs_borromean_sdp.py": [
           {
-            "line": 155,
+            "line": 158,
             "family": "dimq2_over_qfact  [SHAPE-ONLY: numerator built from q-integers, NOT confirmed to be a dim_q]",
             "shape_only": true,
             "source": "d * d / q_factorial(3, q)",
@@ -1095,7 +1185,7 @@
             ]
           },
           {
-            "line": 160,
+            "line": 163,
             "family": "dimq2_over_qfact  [SHAPE-ONLY: numerator built from q-integers, NOT confirmed to be a dim_q]",
             "shape_only": true,
             "source": "d * d / q_factorial(3, q)",
@@ -1118,7 +1208,7 @@
         ],
         "two_quark_volume_weighted_clean.py": [
           {
-            "line": 53,
+            "line": 56,
             "family": "dimq2_over_qfact  [SHAPE-ONLY: numerator built from q-integers, NOT confirmed to be a dim_q]",
             "shape_only": true,
             "source": "d * d / q_factorial(3, q)",
@@ -1139,7 +1229,7 @@
             ]
           },
           {
-            "line": 58,
+            "line": 61,
             "family": "dimq2_over_qfact  [SHAPE-ONLY: numerator built from q-integers, NOT confirmed to be a dim_q]",
             "shape_only": true,
             "source": "d * d / q_factorial(3, q)",
@@ -1191,7 +1281,7 @@
       "files": {
         "alpha/alpha_5_jucys_murphy_central.py": [
           {
-            "line": 127,
+            "line": 128,
             "family": "dimq2_over_qfact",
             "shape_only": false,
             "source": "dim_q_num(shape, q_val) ** 2 / q_factorial_num(n, q_val)",
@@ -1453,19 +1543,18 @@
       }
     },
     "files_plancherel": {
-      "count": 7,
+      "count": 6,
       "files": [
         "alpha/alpha_5_jucys_murphy_central.py",
         "alpha_em_b2_scalar_c_probe.py",
         "audits/molien_name_gate_missed_triage.py",
-        "deltalambda/magnus_omega2_markov_window_scan_probe.py",
         "probes/molien_feray_meliot_bridge_probe.py",
         "term7_chi5_basis.py",
         "yekutieli_volume_join.py"
       ]
     },
     "files_markov": {
-      "count": 13,
+      "count": 14,
       "files": [
         "deltalambda/magnus_weight_family_note.py",
         "fusion_process_joint_h15_lp.py",
@@ -1479,6 +1568,7 @@
         "probes/q_plancherel_vs_y_lambda_probe.py",
         "probes/uic_functional_resolution_probe.py",
         "qbeta/qbessel_quadratic_binding_wiring_gate.py",
+        "qbeta/qbeta_d_eigenphase_real_or_imaginary_probe.py",
         "rho_w_crystal_vertex_trace.py"
       ]
     },
@@ -1498,18 +1588,24 @@
       ]
     },
     "files_name_only": {
-      "count": 18,
+      "count": 24,
       "files": [
         "_exact_trace_engine.py",
         "atom_level_wedderburn_tower.py",
         "b_over_a_evaluator.py",
         "chirality_braid_average.py",
         "delta_q_decoration.py",
+        "deltalambda/magnus_omega2_markov_window_scan_probe.py",
         "deltalambda/wlambda_covariance_epic_M1_kerov_clt_leading_kappa.py",
         "hecke/hecke_wedderburn.py",
         "hecke/murphy_lead_injectivity_probe.py",
         "markov_trace_weights_wenzl.py",
         "meson/zero_weight_sector_is_temperley_lieb_probe.py",
+        "probes/gap2_mtau_hyperbolic_census_torsion/gap2_mtau_hyperbolic_census_torsion_probe.py",
+        "probes/icosahedral_volume/gram_vs_block_cone.py",
+        "probes/mtower/f10j_fusion_probe.py",
+        "probes/mtower/f3c_colour_branching_probe.py",
+        "probes/mtower/f6b_spectral_slot_probe.py",
         "probes/probe_h3_central_idempotents_exact.py",
         "probes/qbeta_multiblock_ck_lambda_probe.py",
         "probes/the_binding_arc_was_measured_in_float64_probe.py",
@@ -1521,8 +1617,8 @@
       ]
     },
     "summary": {
-      "raw_grep_total": 48,
-      "planchereL_family_affected_by_the_qou_oots_choice": 17,
+      "raw_grep_total": 54,
+      "planchereL_family_affected_by_the_qou_oots_choice": 16,
       "note": "The second figure is what the qou-oots canonical choice can move. BOTH is included in it because a file carrying both families is affected whether it is a deliberate comparison or a straddle -- which of those it is has NOT been triaged here."
     },
     "molien_vs_dimq2_lambda_dependence": {
@@ -1544,6 +1640,11 @@
           "at_single_column": "13.7052914932924798851001791113447437162325914874873960660848"
         }
       }
+    },
+    "blast_radius_counts": {
+      "files_the_qou_oots_choice_can_move": 16,
+      "raw_grep_count_quoted_as_blast_radius": 54,
+      "note": "These are EXPECTED TO DIFFER; both numbers are recorded side by side. Previously recorded as an assertion with expected=total and no tolerance, which could only ever read as a failure."
     }
   }
 }

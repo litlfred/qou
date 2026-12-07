@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Mirror-pair cancellation of the bar-even binding baseline",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification",
-    "papers/quantum-observable-universe/blocks/prop-bar-involution-invariance"
+    "papers/quantum-observable-universe/blocks/prop-delta-lambda-dt-index-unification"
   ],
   "tags": [
     "delta-lambda",

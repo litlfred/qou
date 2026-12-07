@@ -14,7 +14,8 @@
   "kind": "definition",
   "title": "Proton (categorical)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-down-quark"
+    "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "cites": [
     "references/leitner2026"

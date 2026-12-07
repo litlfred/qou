@@ -1,0 +1,3 @@
+*Let $L \subset \mathbb{R}^3$ be a tame knot or link, with total curvature $\int \kappa\, ds$ summed over its components. The infimum of the total curvature over smooth representatives of the isotopy class of $L$ equals $2\pi\, b(L)$, where $b(L)$ is the bridge number.*
+
+**Proof.** This is Milnor's theorem \cite{milnor1950}. By the Crofton formula the total curvature is $\pi$ times the average, over directions, of the number of critical points of the height function, and each height function has at least $2\,b(L)$ of them; conversely a representative with $b(L)$ maxima can be flattened so that its total curvature approaches $2\pi\, b(L)$. $\square$

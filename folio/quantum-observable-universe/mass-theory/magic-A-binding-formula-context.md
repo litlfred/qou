@@ -41,9 +41,9 @@ $\rho_F = 2$, sourced from the canonical
 the canonical formalism
 entry `2·m_e·4·Vol(L6a4)`. The categorical derivation of the integer
 $2$ — vs. $[2]_q$, $2\cos(\pi/3)$, or another natural candidate — is
-not closed in this proposition; the value is consumed as an input
+not closed in this conjecture; the value is consumed as an input
 hypothesis of the
-[doubly-magic light-nucleus binding formula](#prop:magic-A-binding-formula).
+[doubly-magic light-nucleus binding formula](#conj:magic-A-binding-formula).
 ## canonical witness
 
 the canonical formalism

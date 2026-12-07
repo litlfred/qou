@@ -20,7 +20,7 @@ the weight restricted to each isotope is an *independent* degree of freedom, so
 **every** positive growth value is attainable (`growth_ratio_attains_any`), and
 a fortiori no finite collection of failed candidates can exclude the class.
 
-The contrast with `QOU.MathlibExt.GibbsRatioMonotonicity` is the point: there a
+The contrast with `GibbsRatioMonotonicity` is the point: there a
 *one-parameter family* (damping time `τ`) is genuinely constrained and can be
 excluded wholesale; here the *unrestricted class* is not. An exclusion in this
 programme therefore has to name a formula family — it cannot be inferred from a

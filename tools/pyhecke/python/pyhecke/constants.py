@@ -236,7 +236,7 @@ ALPHA = ALPHA_BORROMEAN                             # default (backward compat)
 # computations/mass_endomorphism.py still uses that mixture, so this V̂_e is
 # NO LONGER the V̂ behind m_p/m_e there (open: see PR #8590).
 # B(D) = α × V̂_e (deuteron binding = Borromean scale × electron action).
-# Reference: prop:mass-endomorphism-tower
+# Reference: conj:mass-endomorphism-tower
 _a_e, _b_e = 0.0, 1.0
 for _ in range(3):
     _a_e, _b_e = _a_e * h + _b_e, _a_e

@@ -1,0 +1,2901 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1703.10007v5",
+ "source": {
+  "file": "arxiv-1703.10007v5.pdf",
+  "sha256": "c2548d17b24c9c5fba6228d8c3c1a945153f3e1b3abc0c58e0f9bafe6d662595",
+  "bytes": 5993776,
+  "pages": 179,
+  "text_source": "embedded",
+  "extractor": "pypdf",
+  "mtime": "2026-11-30T17:44:26Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1703.10007",
+   "version": "5",
+   "primary_class": "math.PR",
+   "stamp_date": "7 Nov 2025"
+  },
+  "doi": null,
+  "title": "A Course in Interacting Particle Systems",
+  "authors_raw": "Jan M. Swart",
+  "title_lines": [
+   "A Course in Interacting Particle Systems"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Author": "Jan M. Swart",
+   "Creator": "arXiv GenPDF (tex2pdf:4177c2c)",
+   "Producer": "pikepdf 8.15.1",
+   "Title": "A Course in Interacting Particle Systems"
+  },
+  "title_raw": "A Course in Interacting Particle Systems",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "A Course in Interacting Particle Systems",
+   "outline": "List of contributors",
+   "text": "A Course in Interacting Particle Systems",
+   "corroborated_by": [
+    "text",
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "List of contributors",
+   "page": 6,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": null
+  },
+  {
+   "level": 1,
+   "title": "Preface",
+   "page": 7,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "vii"
+  },
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "General set-up",
+   "page": 11,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "1"
+  },
+  {
+   "level": 2,
+   "title": "The voter model",
+   "page": 12,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "The contact process",
+   "page": 14,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Ising and Potts models",
+   "page": 17,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 2,
+   "title": "Phase transitions",
+   "page": 20,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Variations on the voter model",
+   "page": 22,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "The exclusion process",
+   "page": 25,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "15"
+  },
+  {
+   "level": 2,
+   "title": "Branching and coalescing particles",
+   "page": 26,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Periodic behavior",
+   "page": 28,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Continuous-time Markov chains",
+   "page": 32,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "Finite state space",
+   "page": 32,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "22"
+  },
+  {
+   "level": 2,
+   "title": "The embedded Markov chain",
+   "page": 37,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "27"
+  },
+  {
+   "level": 2,
+   "title": "Generator construction",
+   "page": 38,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "28"
+  },
+  {
+   "level": 2,
+   "title": "Lyapunov functions",
+   "page": 41,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "31"
+  },
+  {
+   "level": 2,
+   "title": "Poisson point sets",
+   "page": 43,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "33"
+  },
+  {
+   "level": 2,
+   "title": "Poisson construction of Markov processes",
+   "page": 46,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "36"
+  },
+  {
+   "level": 2,
+   "title": "An example: ASEP",
+   "page": 51,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 2,
+   "title": "Local maps",
+   "page": 54,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "44"
+  },
+  {
+   "level": 2,
+   "title": "Systems of finitely many particles",
+   "page": 58,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  },
+  {
+   "level": 1,
+   "title": "The mean-field limit",
+   "page": 62,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "Processes on the complete graph",
+   "page": 62,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "The mean-field limit of the Ising model",
+   "page": 62,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "52"
+  },
+  {
+   "level": 2,
+   "title": "Analysis of the mean-field model",
+   "page": 65,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "55"
+  },
+  {
+   "level": 2,
+   "title": "Functions of Markov processes",
+   "page": 67,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "57"
+  },
+  {
+   "level": 2,
+   "title": "The mean-field contact process",
+   "page": 71,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "61"
+  },
+  {
+   "level": 2,
+   "title": "The mean-field voter model",
+   "page": 73,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "63"
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 75,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "65"
+  },
+  {
+   "level": 1,
+   "title": "Construction and ergodicity",
+   "page": 77,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 2,
+   "title": "Introduction",
+   "page": 77,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "67"
+  },
+  {
+   "level": 2,
+   "title": "Feller processes",
+   "page": 78,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "68"
+  },
+  {
+   "level": 2,
+   "title": "Poisson construction",
+   "page": 86,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "76"
+  },
+  {
+   "level": 2,
+   "title": "Finite approximation and perturbations",
+   "page": 93,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "83"
+  },
+  {
+   "level": 2,
+   "title": "Generator construction",
+   "page": 97,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "87"
+  },
+  {
+   "level": 2,
+   "title": "Ergodicity",
+   "page": 104,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "94"
+  },
+  {
+   "level": 2,
+   "title": "Application to the Ising model",
+   "page": 107,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "97"
+  },
+  {
+   "level": 2,
+   "title": "Further results",
+   "page": 110,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "100"
+  },
+  {
+   "level": 1,
+   "title": "Monotonicity",
+   "page": 114,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "104"
+  },
+  {
+   "level": 2,
+   "title": "The stochastic order",
+   "page": 114,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "104"
+  },
+  {
+   "level": 2,
+   "title": "Monotone interacting particle systems",
+   "page": 116,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "106"
+  },
+  {
+   "level": 2,
+   "title": "Positive correlations",
+   "page": 119,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "109"
+  },
+  {
+   "level": 2,
+   "title": "The upper and lower invariant laws",
+   "page": 120,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "110"
+  },
+  {
+   "level": 2,
+   "title": "The contact process",
+   "page": 123,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "113"
+  },
+  {
+   "level": 2,
+   "title": "Other examples",
+   "page": 125,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "115"
+  },
+  {
+   "level": 2,
+   "title": "Exercises",
+   "page": 126,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "116"
+  },
+  {
+   "level": 1,
+   "title": "Duality",
+   "page": 129,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "119"
+  },
+  {
+   "level": 2,
+   "title": "Basic definitions",
+   "page": 129,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "119"
+  },
+  {
+   "level": 2,
+   "title": "Additive systems",
+   "page": 131,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "121"
+  },
+  {
+   "level": 2,
+   "title": "Additive duality",
+   "page": 134,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "124"
+  },
+  {
+   "level": 2,
+   "title": "Cancellative systems and their duals",
+   "page": 140,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "130"
+  },
+  {
+   "level": 2,
+   "title": "Lloyd\u2013Sudbury duality",
+   "page": 146,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "136"
+  },
+  {
+   "level": 2,
+   "title": "The contact-voter model",
+   "page": 151,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "141"
+  },
+  {
+   "level": 2,
+   "title": "Invariant laws of the voter model",
+   "page": 153,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "143"
+  },
+  {
+   "level": 2,
+   "title": "Homogeneous invariant laws",
+   "page": 156,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "146"
+  },
+  {
+   "level": 2,
+   "title": "Equality of critical points",
+   "page": 161,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "151"
+  },
+  {
+   "level": 1,
+   "title": "Oriented percolation",
+   "page": 163,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "153"
+  },
+  {
+   "level": 2,
+   "title": "Introduction",
+   "page": 163,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "153"
+  },
+  {
+   "level": 2,
+   "title": "Oriented percolation",
+   "page": 164,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "154"
+  },
+  {
+   "level": 2,
+   "title": "Survival",
+   "page": 166,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "156"
+  },
+  {
+   "level": 2,
+   "title": "K-dependence",
+   "page": 168,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "158"
+  },
+  {
+   "level": 1,
+   "title": "Bibliography",
+   "page": 173,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "163"
+  },
+  {
+   "level": 1,
+   "title": "Index",
+   "page": 177,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "167"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1.10",
+   "title": "Likewise, replacing the coalescing random walk map by the annihilating random walk map defined as 0 \ud835\udc65 \ud835\udc65",
+   "page": 26,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": "16"
+  },
+  {
+   "kind": "figure",
+   "number": "3.4",
+   "title": "In fact, we can determine the time scale at which \ud835\udc4b \ud835\udc61 fluctuates quite precisely. Speeding up time by a factor",
+   "page": 74,
+   "confidence": 0.7,
+   "evidence": [
+    "referenced"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 7,
+   "label": "vii",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 9,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 10,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 11,
+   "label": "1",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "2",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 14,
+   "label": "4",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 16,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 17,
+   "label": "7",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 19,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 20,
+   "label": "10",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 22,
+   "label": "12",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 24,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 25,
+   "label": "15",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "16",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 28,
+   "label": "18",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 30,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 31,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 32,
+   "label": "22",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 34,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 35,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 36,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 37,
+   "label": "27",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "28",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 40,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 41,
+   "label": "31",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 43,
+   "label": "33",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 45,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 46,
+   "label": "36",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 48,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 49,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 50,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 51,
+   "label": "41",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 53,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 54,
+   "label": "44",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 55,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 56,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 57,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 58,
+   "label": "48",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 59,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 60,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 61,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 62,
+   "label": "52",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 63,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 64,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 65,
+   "label": "55",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 66,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 67,
+   "label": "57",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 68,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 69,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 70,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 71,
+   "label": "61",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 72,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 73,
+   "label": "63",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 74,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 75,
+   "label": "65",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 76,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 77,
+   "label": "67",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 78,
+   "label": "68",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 79,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 80,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 81,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 82,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 83,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 84,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 85,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 86,
+   "label": "76",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 87,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 88,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 89,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 90,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 91,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 92,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 93,
+   "label": "83",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 94,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 95,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 96,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 97,
+   "label": "87",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 98,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 99,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 100,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 101,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 102,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 103,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 104,
+   "label": "94",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 105,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 106,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 107,
+   "label": "97",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 108,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 109,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 110,
+   "label": "100",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 111,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 112,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 113,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 114,
+   "label": "104",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 115,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 116,
+   "label": "106",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 117,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 118,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 119,
+   "label": "109",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 120,
+   "label": "110",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 121,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 122,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 123,
+   "label": "113",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 124,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 125,
+   "label": "115",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 126,
+   "label": "116",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 127,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 128,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 129,
+   "label": "119",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 130,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 131,
+   "label": "121",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 132,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 133,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 134,
+   "label": "124",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 135,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 136,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 137,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 138,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 139,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 140,
+   "label": "130",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 141,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 142,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 143,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 144,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 145,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 146,
+   "label": "136",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 147,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 148,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 149,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 150,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 151,
+   "label": "141",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 152,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 153,
+   "label": "143",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 154,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 155,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 156,
+   "label": "146",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 157,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 158,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 159,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 160,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 161,
+   "label": "151",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 162,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 163,
+   "label": "153",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 164,
+   "label": "154",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 165,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 166,
+   "label": "156",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 167,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 168,
+   "label": "158",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 169,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 170,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 171,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 172,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 173,
+   "label": "163",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 174,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 175,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 176,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 177,
+   "label": "167",
+   "source": "contents",
+   "confidence": 0.6,
+   "evidence": [
+    "contents"
+   ]
+  },
+  {
+   "physical": 178,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 179,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 7,
+   "n_chars": 3184,
+   "n_words": 510,
+   "label_start": null,
+   "label_end": "vii"
+  },
+  {
+   "id": "sec-000-preface",
+   "number": null,
+   "title": "Preface",
+   "level": 1,
+   "page_start": 7,
+   "page_end": 11,
+   "n_chars": 9288,
+   "n_words": 1501,
+   "label_start": "vii",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-001-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 12,
+   "n_words": 1,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-002-general-set-up",
+   "number": null,
+   "title": "General set-up",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 12,
+   "n_chars": 3697,
+   "n_words": 580,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-003-the-voter-model",
+   "number": null,
+   "title": "The voter model",
+   "level": 2,
+   "page_start": 12,
+   "page_end": 14,
+   "n_chars": 2906,
+   "n_words": 483,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-004-the-contact-process",
+   "number": null,
+   "title": "The contact process",
+   "level": 2,
+   "page_start": 14,
+   "page_end": 17,
+   "n_chars": 4471,
+   "n_words": 725,
+   "label_start": "4",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-005-ising-and-potts-models",
+   "number": null,
+   "title": "Ising and Potts models",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 20,
+   "n_chars": 7994,
+   "n_words": 1325,
+   "label_start": "7",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-006-phase-transitions",
+   "number": null,
+   "title": "Phase transitions",
+   "level": 2,
+   "page_start": 20,
+   "page_end": 22,
+   "n_chars": 4953,
+   "n_words": 775,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-007-variations-on-the-voter-model",
+   "number": null,
+   "title": "Variations on the voter model",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 3583,
+   "n_words": 612,
+   "label_start": "12",
+   "label_end": "15"
+  },
+  {
+   "id": "sec-008-the-exclusion-process",
+   "number": null,
+   "title": "The exclusion process",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 26,
+   "n_chars": 3474,
+   "n_words": 531,
+   "label_start": "15",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-009-branching-and-coalescing-particles",
+   "number": null,
+   "title": "Branching and coalescing particles",
+   "level": 2,
+   "page_start": 26,
+   "page_end": 28,
+   "n_chars": 3310,
+   "n_words": 514,
+   "label_start": "16",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-010-periodic-behavior",
+   "number": null,
+   "title": "Periodic behavior",
+   "level": 2,
+   "page_start": 28,
+   "page_end": 32,
+   "n_chars": 5738,
+   "n_words": 956,
+   "label_start": "18",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-011-continuous-time-markov-chains",
+   "number": null,
+   "title": "Continuous-time Markov chains",
+   "level": 1,
+   "page_start": 32,
+   "page_end": 32,
+   "n_chars": 29,
+   "n_words": 3,
+   "label_start": "22",
+   "label_end": "22"
+  },
+  {
+   "id": "sec-012-finite-state-space",
+   "number": null,
+   "title": "Finite state space",
+   "level": 2,
+   "page_start": 32,
+   "page_end": 37,
+   "n_chars": 10710,
+   "n_words": 1671,
+   "label_start": "22",
+   "label_end": "27"
+  },
+  {
+   "id": "sec-013-the-embedded-markov-chain",
+   "number": null,
+   "title": "The embedded Markov chain",
+   "level": 2,
+   "page_start": 37,
+   "page_end": 38,
+   "n_chars": 4102,
+   "n_words": 645,
+   "label_start": "27",
+   "label_end": "28"
+  },
+  {
+   "id": "sec-014-generator-construction",
+   "number": null,
+   "title": "Generator construction",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 41,
+   "n_chars": 5244,
+   "n_words": 806,
+   "label_start": "28",
+   "label_end": "31"
+  },
+  {
+   "id": "sec-015-lyapunov-functions",
+   "number": null,
+   "title": "Lyapunov functions",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 43,
+   "n_chars": 4611,
+   "n_words": 701,
+   "label_start": "31",
+   "label_end": "33"
+  },
+  {
+   "id": "sec-016-poisson-point-sets",
+   "number": null,
+   "title": "Poisson point sets",
+   "level": 2,
+   "page_start": 43,
+   "page_end": 46,
+   "n_chars": 8418,
+   "n_words": 1296,
+   "label_start": "33",
+   "label_end": "36"
+  },
+  {
+   "id": "sec-017-poisson-construction-of-markov-processes",
+   "number": null,
+   "title": "Poisson construction of Markov processes",
+   "level": 2,
+   "page_start": 46,
+   "page_end": 51,
+   "n_chars": 10139,
+   "n_words": 1610,
+   "label_start": "36",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-018-an-example-asep",
+   "number": null,
+   "title": "An example: ASEP",
+   "level": 2,
+   "page_start": 51,
+   "page_end": 54,
+   "n_chars": 8361,
+   "n_words": 1327,
+   "label_start": "41",
+   "label_end": "44"
+  },
+  {
+   "id": "sec-019-local-maps",
+   "number": null,
+   "title": "Local maps",
+   "level": 2,
+   "page_start": 54,
+   "page_end": 58,
+   "n_chars": 7259,
+   "n_words": 1098,
+   "label_start": "44",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-020-systems-of-finitely-many-particles",
+   "number": null,
+   "title": "Systems of finitely many particles",
+   "level": 2,
+   "page_start": 58,
+   "page_end": 62,
+   "n_chars": 6867,
+   "n_words": 1092,
+   "label_start": "48",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-021-the-mean-field-limit",
+   "number": null,
+   "title": "The mean-field limit",
+   "level": 1,
+   "page_start": 62,
+   "page_end": 62,
+   "n_chars": 20,
+   "n_words": 3,
+   "label_start": "52",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-022-processes-on-the-complete-graph",
+   "number": null,
+   "title": "Processes on the complete graph",
+   "level": 2,
+   "page_start": 62,
+   "page_end": 62,
+   "n_chars": 2063,
+   "n_words": 332,
+   "label_start": "52",
+   "label_end": "52"
+  },
+  {
+   "id": "sec-023-the-mean-field-limit-of-the-ising-model",
+   "number": null,
+   "title": "The mean-field limit of the Ising model",
+   "level": 2,
+   "page_start": 62,
+   "page_end": 65,
+   "n_chars": 3850,
+   "n_words": 678,
+   "label_start": "52",
+   "label_end": "55"
+  },
+  {
+   "id": "sec-024-analysis-of-the-mean-field-model",
+   "number": null,
+   "title": "Analysis of the mean-field model",
+   "level": 2,
+   "page_start": 65,
+   "page_end": 67,
+   "n_chars": 3703,
+   "n_words": 643,
+   "label_start": "55",
+   "label_end": "57"
+  },
+  {
+   "id": "sec-025-functions-of-markov-processes",
+   "number": null,
+   "title": "Functions of Markov processes",
+   "level": 2,
+   "page_start": 67,
+   "page_end": 71,
+   "n_chars": 8642,
+   "n_words": 1441,
+   "label_start": "57",
+   "label_end": "61"
+  },
+  {
+   "id": "sec-026-the-mean-field-contact-process",
+   "number": null,
+   "title": "The mean-field contact process",
+   "level": 2,
+   "page_start": 71,
+   "page_end": 73,
+   "n_chars": 3862,
+   "n_words": 714,
+   "label_start": "61",
+   "label_end": "63"
+  },
+  {
+   "id": "sec-027-the-mean-field-voter-model",
+   "number": null,
+   "title": "The mean-field voter model",
+   "level": 2,
+   "page_start": 73,
+   "page_end": 75,
+   "n_chars": 2755,
+   "n_words": 484,
+   "label_start": "63",
+   "label_end": "65"
+  },
+  {
+   "id": "sec-028-exercises",
+   "number": null,
+   "title": "Exercises",
+   "level": 2,
+   "page_start": 75,
+   "page_end": 77,
+   "n_chars": 2732,
+   "n_words": 458,
+   "label_start": "65",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-029-construction-and-ergodicity",
+   "number": null,
+   "title": "Construction and ergodicity",
+   "level": 1,
+   "page_start": 77,
+   "page_end": 77,
+   "n_chars": 27,
+   "n_words": 3,
+   "label_start": "67",
+   "label_end": "67"
+  },
+  {
+   "id": "sec-030-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 2,
+   "page_start": 77,
+   "page_end": 78,
+   "n_chars": 2990,
+   "n_words": 488,
+   "label_start": "67",
+   "label_end": "68"
+  },
+  {
+   "id": "sec-031-feller-processes",
+   "number": null,
+   "title": "Feller processes",
+   "level": 2,
+   "page_start": 78,
+   "page_end": 86,
+   "n_chars": 23025,
+   "n_words": 3503,
+   "label_start": "68",
+   "label_end": "76"
+  },
+  {
+   "id": "sec-032-poisson-construction",
+   "number": null,
+   "title": "Poisson construction",
+   "level": 2,
+   "page_start": 86,
+   "page_end": 93,
+   "n_chars": 14105,
+   "n_words": 2202,
+   "label_start": "76",
+   "label_end": "83"
+  },
+  {
+   "id": "sec-033-finite-approximation-and-perturbations",
+   "number": null,
+   "title": "Finite approximation and perturbations",
+   "level": 2,
+   "page_start": 93,
+   "page_end": 97,
+   "n_chars": 8689,
+   "n_words": 1378,
+   "label_start": "83",
+   "label_end": "87"
+  },
+  {
+   "id": "sec-034-generator-construction",
+   "number": null,
+   "title": "Generator construction",
+   "level": 2,
+   "page_start": 97,
+   "page_end": 104,
+   "n_chars": 14632,
+   "n_words": 2362,
+   "label_start": "87",
+   "label_end": "94"
+  },
+  {
+   "id": "sec-035-ergodicity",
+   "number": null,
+   "title": "Ergodicity",
+   "level": 2,
+   "page_start": 104,
+   "page_end": 107,
+   "n_chars": 7518,
+   "n_words": 1228,
+   "label_start": "94",
+   "label_end": "97"
+  },
+  {
+   "id": "sec-036-application-to-the-ising-model",
+   "number": null,
+   "title": "Application to the Ising model",
+   "level": 2,
+   "page_start": 107,
+   "page_end": 110,
+   "n_chars": 6353,
+   "n_words": 1077,
+   "label_start": "97",
+   "label_end": "100"
+  },
+  {
+   "id": "sec-037-further-results",
+   "number": null,
+   "title": "Further results",
+   "level": 2,
+   "page_start": 110,
+   "page_end": 114,
+   "n_chars": 5717,
+   "n_words": 838,
+   "label_start": "100",
+   "label_end": "104"
+  },
+  {
+   "id": "sec-038-monotonicity",
+   "number": null,
+   "title": "Monotonicity",
+   "level": 1,
+   "page_start": 114,
+   "page_end": 114,
+   "n_chars": 12,
+   "n_words": 1,
+   "label_start": "104",
+   "label_end": "104"
+  },
+  {
+   "id": "sec-039-the-stochastic-order",
+   "number": null,
+   "title": "The stochastic order",
+   "level": 2,
+   "page_start": 114,
+   "page_end": 116,
+   "n_chars": 6758,
+   "n_words": 1006,
+   "label_start": "104",
+   "label_end": "106"
+  },
+  {
+   "id": "sec-040-monotone-interacting-particle-systems",
+   "number": null,
+   "title": "Monotone interacting particle systems",
+   "level": 2,
+   "page_start": 116,
+   "page_end": 119,
+   "n_chars": 6069,
+   "n_words": 899,
+   "label_start": "106",
+   "label_end": "109"
+  },
+  {
+   "id": "sec-041-positive-correlations",
+   "number": null,
+   "title": "Positive correlations",
+   "level": 2,
+   "page_start": 119,
+   "page_end": 120,
+   "n_chars": 4272,
+   "n_words": 624,
+   "label_start": "109",
+   "label_end": "110"
+  },
+  {
+   "id": "sec-042-the-upper-and-lower-invariant-laws",
+   "number": null,
+   "title": "The upper and lower invariant laws",
+   "level": 2,
+   "page_start": 120,
+   "page_end": 123,
+   "n_chars": 5045,
+   "n_words": 810,
+   "label_start": "110",
+   "label_end": "113"
+  },
+  {
+   "id": "sec-043-the-contact-process",
+   "number": null,
+   "title": "The contact process",
+   "level": 2,
+   "page_start": 123,
+   "page_end": 125,
+   "n_chars": 4718,
+   "n_words": 748,
+   "label_start": "113",
+   "label_end": "115"
+  },
+  {
+   "id": "sec-044-other-examples",
+   "number": null,
+   "title": "Other examples",
+   "level": 2,
+   "page_start": 125,
+   "page_end": 126,
+   "n_chars": 3989,
+   "n_words": 636,
+   "label_start": "115",
+   "label_end": "116"
+  },
+  {
+   "id": "sec-045-exercises",
+   "number": null,
+   "title": "Exercises",
+   "level": 2,
+   "page_start": 126,
+   "page_end": 129,
+   "n_chars": 2729,
+   "n_words": 431,
+   "label_start": "116",
+   "label_end": "119"
+  },
+  {
+   "id": "sec-046-duality",
+   "number": null,
+   "title": "Duality",
+   "level": 1,
+   "page_start": 129,
+   "page_end": 129,
+   "n_chars": 7,
+   "n_words": 1,
+   "label_start": "119",
+   "label_end": "119"
+  },
+  {
+   "id": "sec-047-basic-definitions",
+   "number": null,
+   "title": "Basic definitions",
+   "level": 2,
+   "page_start": 129,
+   "page_end": 131,
+   "n_chars": 4590,
+   "n_words": 748,
+   "label_start": "119",
+   "label_end": "121"
+  },
+  {
+   "id": "sec-048-additive-systems",
+   "number": null,
+   "title": "Additive systems",
+   "level": 2,
+   "page_start": 131,
+   "page_end": 134,
+   "n_chars": 5938,
+   "n_words": 943,
+   "label_start": "121",
+   "label_end": "124"
+  },
+  {
+   "id": "sec-049-additive-duality",
+   "number": null,
+   "title": "Additive duality",
+   "level": 2,
+   "page_start": 134,
+   "page_end": 140,
+   "n_chars": 12095,
+   "n_words": 1847,
+   "label_start": "124",
+   "label_end": "130"
+  },
+  {
+   "id": "sec-050-cancellative-systems-and-their-duals",
+   "number": null,
+   "title": "Cancellative systems and their duals",
+   "level": 2,
+   "page_start": 140,
+   "page_end": 146,
+   "n_chars": 11357,
+   "n_words": 1748,
+   "label_start": "130",
+   "label_end": "136"
+  },
+  {
+   "id": "sec-051-lloydsudbury-duality",
+   "number": null,
+   "title": "Lloyd\u2013Sudbury duality",
+   "level": 2,
+   "page_start": 146,
+   "page_end": 151,
+   "n_chars": 11011,
+   "n_words": 1794,
+   "label_start": "136",
+   "label_end": "141"
+  },
+  {
+   "id": "sec-052-the-contact-voter-model",
+   "number": null,
+   "title": "The contact-voter model",
+   "level": 2,
+   "page_start": 151,
+   "page_end": 153,
+   "n_chars": 5101,
+   "n_words": 818,
+   "label_start": "141",
+   "label_end": "143"
+  },
+  {
+   "id": "sec-053-invariant-laws-of-the-voter-model",
+   "number": null,
+   "title": "Invariant laws of the voter model",
+   "level": 2,
+   "page_start": 153,
+   "page_end": 156,
+   "n_chars": 7107,
+   "n_words": 1155,
+   "label_start": "143",
+   "label_end": "146"
+  },
+  {
+   "id": "sec-054-homogeneous-invariant-laws",
+   "number": null,
+   "title": "Homogeneous invariant laws",
+   "level": 2,
+   "page_start": 156,
+   "page_end": 161,
+   "n_chars": 11095,
+   "n_words": 1837,
+   "label_start": "146",
+   "label_end": "151"
+  },
+  {
+   "id": "sec-055-equality-of-critical-points",
+   "number": null,
+   "title": "Equality of critical points",
+   "level": 2,
+   "page_start": 161,
+   "page_end": 163,
+   "n_chars": 3507,
+   "n_words": 588,
+   "label_start": "151",
+   "label_end": "153"
+  },
+  {
+   "id": "sec-056-oriented-percolation",
+   "number": null,
+   "title": "Oriented percolation",
+   "level": 1,
+   "page_start": 163,
+   "page_end": 163,
+   "n_chars": 20,
+   "n_words": 2,
+   "label_start": "153",
+   "label_end": "153"
+  },
+  {
+   "id": "sec-057-introduction",
+   "number": null,
+   "title": "Introduction",
+   "level": 2,
+   "page_start": 163,
+   "page_end": 164,
+   "n_chars": 2168,
+   "n_words": 361,
+   "label_start": "153",
+   "label_end": "154"
+  },
+  {
+   "id": "sec-058-oriented-percolation",
+   "number": null,
+   "title": "Oriented percolation",
+   "level": 2,
+   "page_start": 164,
+   "page_end": 166,
+   "n_chars": 5281,
+   "n_words": 923,
+   "label_start": "154",
+   "label_end": "156"
+  },
+  {
+   "id": "sec-059-survival",
+   "number": null,
+   "title": "Survival",
+   "level": 2,
+   "page_start": 166,
+   "page_end": 168,
+   "n_chars": 3239,
+   "n_words": 524,
+   "label_start": "156",
+   "label_end": "158"
+  },
+  {
+   "id": "sec-060-k-dependence",
+   "number": null,
+   "title": "K-dependence",
+   "level": 2,
+   "page_start": 168,
+   "page_end": 173,
+   "n_chars": 6772,
+   "n_words": 1209,
+   "label_start": "158",
+   "label_end": "163"
+  },
+  {
+   "id": "sec-061-bibliography",
+   "number": null,
+   "title": "Bibliography",
+   "level": 1,
+   "page_start": 173,
+   "page_end": 177,
+   "n_chars": 11436,
+   "n_words": 1487,
+   "label_start": "163",
+   "label_end": "167"
+  },
+  {
+   "id": "sec-062-index",
+   "number": null,
+   "title": "Index",
+   "level": 1,
+   "page_start": 177,
+   "page_end": 179,
+   "n_chars": 5541,
+   "n_words": 908,
+   "label_start": "167",
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 3,
+  "likely_scanned": false,
+  "toc_entries": 64,
+  "toc_inferred_entries": 0,
+  "figure_entries": 2,
+  "figure_sequence_gaps": [
+   "figure 1.1",
+   "figure 1.2",
+   "figure 1.3",
+   "figure 1.4",
+   "figure 1.5",
+   "figure 1.6",
+   "figure 1.7",
+   "figure 1.8",
+   "figure 1.9",
+   "figure 3.1",
+   "figure 3.2",
+   "figure 3.3"
+  ],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 2,
+    "items": [
+     "List of contributors",
+     "Contents"
+    ]
+   },
+   "found_not_listed": {
+    "count": 3,
+    "items": [
+     "11 In the intermediate regime 9",
+     "1 Show that product measures on",
+     "2 Show that"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 64,
+  "chars_total": 368890,
+  "furniture_lines_stripped": 0
+ }
+}

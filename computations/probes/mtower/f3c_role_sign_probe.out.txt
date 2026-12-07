@@ -1,0 +1,39 @@
+q = 1.109978582751380807591669  dps = 70
+
+== ITEM S: the 2-strand slot ==
+  Var(sigma) = h z + 1 - z^2 = (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2  ;  [3]/[2]^2 = (q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2  equal: True
+  R(a + b s) = 1 + v (b/(a+bz))^2 on 3 test slots: max dev 1.81e-71
+  2H bond piece at gen 2: 1 letters, R_b = 3.91408959993093, t^2 = (R_b - 1)/v = 3.87150447517801
+  4He bond piece at gen 2: 1 letters, R_b = 3.00513830639828, t^2 = (R_b - 1)/v = 2.66392012337431
+  4He bond piece at gen 5: 1 letters, R_b = 3.91408959993093, t^2 = (R_b - 1)/v = 3.87150447517801
+  4He bond piece at gen 8: 1 letters, R_b = 5.62020373073422, t^2 = (R_b - 1)/v = 6.13815698055256
+
+== ITEM T2: are the R_k geometric in the tower level? ==
+  (i) q-symmetrizer P_n (Hecke image of the Jones-Wenzl projector)
+   n=2: |P^2-P| 0.0  tau(P) - [n+1]/[2]^n = -1.81e-71  R = ['1.0', '1.328546821']  |R - [2][k]/[k+1]| = 1.81e-71
+          c_k = (R_k-1) q^(2k+1), k>=2: ['0.55356709']
+   n=3: |P^2-P| 2.26e-72  tau(P) - [n+1]/[2]^n = 0.0  R = ['1.0', '1.328546821', '1.48930712']  |R - [2][k]/[k+1]| = 5.43e-71
+          c_k = (R_k-1) q^(2k+1), k>=2: ['0.55356709', '1.0157427']
+   n=4: |P^2-P| 5.66e-73  tau(P) - [n+1]/[2]^n = -4.53e-72  R = ['1.0', '1.328546821', '1.48930712', '1.583036193']  |R - [2][k]/[k+1]| = 5.43e-71
+          c_k = (R_k-1) q^(2k+1), k>=2: ['0.55356709', '1.0157427', '1.4911691']
+   n=5: |P^2-P| 3.54e-73  tau(P) - [n+1]/[2]^n = 2.26e-72  R = ['1.0', '1.328546821', '1.48930712', '1.583036193', '1.643335426']  |R - [2][k]/[k+1]| = 4.53e-71
+          c_k = (R_k-1) q^(2k+1), k>=2: ['0.55356709', '1.0157427', '1.4911691', '2.0272068']
+   R_k -> 1 + q^-2 = 1.81165375437 as k -> oo: NOT 1 + c q^-(2k+1) (that -> 1)
+  (ii) ordered slot product prod_j (1 + c sigma_j), c = 1/2
+   n=3: R = ['1.0', '1.11026762531', '1.11026762531']  predicted constant 1 + v c^2/(1+cz)^2 = 1.11026762531
+   n=4: R = ['1.0', '1.11026762531', '1.11026762531', '1.11026762531']  predicted constant 1 + v c^2/(1+cz)^2 = 1.11026762531
+   n=5: R = ['1.0', '1.11026762531', '1.11026762531', '1.11026762531', '1.11026762531']  predicted constant 1 + v c^2/(1+cz)^2 = 1.11026762531
+  geometric R_k = 1 + c q^-(2k+1) requires level-dependent slot coefficients c_k with
+  v (c_k/(1 + c_k z))^2 = c q^-(2k+1): a construction (a choice of element), not an output of
+  the tower. None of the pre-registered tower elements produces it.
+
+== ITEM L1: the f(1/R) chart on the low hadrons (diagnostic only) ==
+| nucleus | B_AME | B_code (S) | B with Sum f(R) | B with Sum f(1/R) | B_f(1/R)/B_AME |
+|---|---|---|---|---|---|
+| 2H | 2.224 | 1.1680333 | -0.30485328 | 1.3357906 | 0.60063 |
+| 3H | 8.481 | 2.9992102 | -0.50722079 | 3.32219 | 0.39172 |
+| 3He | 7.719 | 2.5610089 | -0.011524413 | 2.9084398 | 0.37679 |
+| 4He | 28.296 | 4.9333712 | 0.32729352 | 5.4360246 | 0.19211 |
+| 6Li | 31.992 | 10.950859 | 3.21159 | 11.788408 | 0.36848 |
+| 7Li | 39.242 | 15.23365 | 5.4608372 | 16.226422 | 0.4135 |
+  per bond: f(1/R_b) - f(1) = [f(1) - f(R_b)] + (h/4 ln q) ln^2 R_b + O(8e-42) <= 0 (f increasing, 1/R_b <= 1): every bond binds in this chart, with no sign chosen by hand.

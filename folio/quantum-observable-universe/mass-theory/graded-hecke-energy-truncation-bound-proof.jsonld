@@ -5,17 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-truncation-bound",
+  "@id": "papers/quantum-observable-universe/blocks/rem-graded-hecke-energy-truncation-bound-sketch",
   "@type": [
-    "folio-assistant-sci:Proof",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "prf:graded-hecke-energy-truncation-bound",
-  "kind": "proof",
-  "title": "Proof of Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
+  "label": "rem:graded-hecke-energy-truncation-bound-sketch",
+  "kind": "remark",
+  "title": "Argument sketch for Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-graded-hecke-energy-truncation-bound"
+    "papers/quantum-observable-universe/blocks/conj-graded-hecke-energy-truncation-bound"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-graded-hecke-energy-truncation-bound",
   "text": "graded-hecke-energy-truncation-bound-proof.md",
   "provenance": "authored"
 }

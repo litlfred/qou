@@ -2,6 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
+    { kind: "refined-framing", date: "2026-12-05", body: "Renamed from \"Time-reversal $T$\" to orientation reversal on the owner's card (2026-12-05, option A: \"T is braid inversion\"). Word reversal is one of two commuting factors of braid inversion, the other being crossing reversal; Lean `QOU.BraidsAndKnots.TwoTimeReversals`. The label is kept so links survive.", see: "docs/audits/2026-12-05-two-time-reversals.md" },
+    { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: PROVED (carrier still a class). The .md records the 2026-11-27 proof: reversal is the anti-involution fixing generators and every trace is ι-invariant. \"Reversed word gives the mirror-orientation link\" mislabels orientation reversal as mirror.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:cpt-d6-d7-d8-closure` and `conj:cpt-orbit-closure-density` from uses: word-reversal invariance is proved unconditionally from trace cyclicity (Lean `markovTrace_orientationReversal`); the CPT closure conjectures are downstream context (owner: propagation runs both ways)." },
     {
       kind: "status",
       date: "2026-11-29",
@@ -10,7 +13,7 @@ export default proposition({
         "Proved unconditionally (`0 sorry`) for every strand count $n$ and " +
         "representation dimension $d$ over any commutative ring in " +
         "`QOU/BraidsAndKnots/TFromTraceCyclicityAll.lean` " +
-        "(`markovTrace_timeReversal`) via " +
+        "(`markovTrace_orientationReversal`) via " +
         "`QOU.IwahoriHecke.HeckeTraceReversal.cyclic_reverse`: every cyclic " +
         "linear functional on an algebra carrying a type-$A$ Hecke family is " +
         "invariant under word reversal by induction on the double-coset " +
@@ -32,25 +35,24 @@ export default proposition({
   ],
   label: "prop:t-from-trace-cyclicity",
   title:
-    "Time-reversal $T$ as Markov-trace word reversal (trace cyclicity dual)",
+    "Orientation reversal as Markov-trace word reversal (trace cyclicity dual)",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_timeReversal",
+    ref: "qou:QOU.BraidsAndKnots.TFromTraceCyclicityAll.markovTrace_orientationReversal",
     validation: "leanok",
   },
   uses: [
-    "conj:cpt-d6-d7-d8-closure",
     "def:bar-involution",
-    "conj:cpt-orbit-closure-density",
     "thm:jones-markov-trace",
   ],
   cites: [
+    "jones1985",
     "jones1987",
     "kassel1995",
     "wenzl1988",
   ],
   tags: [
     "tier:S",
-    "time-reversal",
+    "orientation-reversal",
     "duality-d8",
     "markov-trace-cyclicity",
     "word-reversal",

@@ -2,7 +2,7 @@
  "computation": "he4-stage2-ranking-seminormal-xcheck",
  "description": "Fast seminormal-f64 dominant-channel ranking for the A=4 stage-2 binding operator K(\u2074He) = T\u00b7cp\u207b\u00b9 at H12(q0); companion cross-check to the full he4_binding_k_stage2_probe (both Wedderburn legs). Confirms whether the committed GP-legged \u03bb*(K)=(9,3) survives the seminormal engine (GP kernel bug: docs/audits/2026-07-14-gp-kernel-bug-and-he4-stage2.md).",
  "audit_only": true,
- "computedAt": "2026-11-28T02:21:03.349413+00:00",
+ "computedAt": "2026-12-04T14:39:44.724888+00:00",
  "engine": "pyhecke_native seminormal-f64 (chi_lambda_all_partitions_f64); GP path NOT used. tr_M(K) is f64-precision; 50-dps authoritative value from he4-binding-k-stage2.witness.json.",
  "q_pin": {
   "used": "canonical muon (QOU_Q0_ANCHOR=ideal)",
@@ -113,7 +113,7 @@
    "y_chi_abs": 0.0
   }
  ],
- "elapsed_sec": 27.4,
+ "elapsed_sec": 23.3,
  "scope": "(a) \u2014 ranking cross-check only; no PSD certificate (see the full probe); no AME input; no fit; nothing wired.",
  "assertions": [
   {
@@ -129,7 +129,7 @@
  "scriptFile": "he4_stage2_ranking_seminormal_xcheck.py",
  "scriptHash": "ace81f963f82",
  "scriptCommitSha": "c4888b0e524235b23cdb51520a0887669e8a7554",
- "commitSha": "1f0c01b3cefcaa3bb1e23201747048648c0da8dc",
+ "commitSha": "1c237ab87c7455c9b288f8475eea21b3d39aba7c",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -1,0 +1,20 @@
+{
+ "_schema": "ingest-candidates/v1",
+ "doc_id": "inoue-kuniba-terashima2023",
+ "document_class": "math",
+ "validated": true,
+ "aspects": [],
+ "source": {
+  "file": "litlfred/qou-private@80a37ade34bf:uploads/2310.14493v1.pdf",
+  "sha256": "9438ef17aea774c2d421cc147cf5aa5ccc656e3ebe7ccc948bd860cd26eafad8"
+ },
+ "provenance": {
+  "title": "Quantum cluster algebras and 3D integrability: tetrahedron and 3D reflection equations",
+  "year": 2023
+ },
+ "disposition": "result index only: no result formalised or cited yet",
+ "summary": {
+  "candidates": 0
+ },
+ "candidates": []
+}

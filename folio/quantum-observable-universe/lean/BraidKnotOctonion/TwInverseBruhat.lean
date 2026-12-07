@@ -39,7 +39,7 @@ open QOU.Hecke.TwBasis QOU.Hecke.IwahoriHecke QOU.Hecke.SymmetricCoxeter Equiv
 open QOU.BraidKnot.HeckeMurphy QOU.BraidKnot.TwInverseLength
 open QOU.Machinery.CoxeterBruhat
 
-variable (K : Type*) [Field K] (q : K) {n : ℕ}
+variable (K : Type*) [CommRing K] (q : K) {n : ℕ}
 
 /-- **`span {T_v : v ≤ w}`** — the Bruhat filtration. -/
 noncomputable def spanBruhatLe (w : Perm (Fin (n + 1))) :

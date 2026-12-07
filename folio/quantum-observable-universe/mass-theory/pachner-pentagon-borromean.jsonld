@@ -14,13 +14,13 @@
   "kind": "conjecture",
   "title": "Pachner $2$–$3$ move = Pentagon identity at Borromean ideal-tetrahedron decomposition",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-pentagon-uv-commutation",
+    "papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation",
     "papers/quantum-observable-universe/blocks/prop-q-rogers-pentagon-archimedean",
     "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm-stratified",
     "papers/quantum-observable-universe/blocks/def-quantum-dilogarithm-disambiguation",
     "papers/quantum-observable-universe/blocks/def-borromean-baryon",
     "papers/quantum-observable-universe/blocks/prop-atom-knot-exists",
-    "papers/quantum-observable-universe/blocks/prop-reeb-bundle-complement-equals-volume"
+    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume"
   ],
   "cites": [
     "references/pachner1991",

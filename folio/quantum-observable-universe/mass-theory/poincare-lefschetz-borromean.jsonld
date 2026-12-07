@@ -15,7 +15,7 @@
   "title": "Poincaré–Lefschetz duality on Borromean complement — cohomology ↔ homology of manifold-with-cusps",
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-borromean-bloch-group-element",
-    "papers/quantum-observable-universe/blocks/prop-reeb-bundle-complement-equals-volume"
+    "papers/quantum-observable-universe/blocks/conj-reeb-bundle-complement-equals-volume"
   ],
   "cites": [
     "references/lefschetz1926",

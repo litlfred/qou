@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kenyon2012",
+  "library": {
+    "docId": "arxiv-1203.1256v1",
+    "dir": "library/arxiv-1203.1256v1",
+    "pdf": "library/arxiv-1203.1256v1/arxiv-1203.1256v1.pdf",
+    "stage": "candidates",
+    "pages": 68,
+    "sections": 54,
+    "arxiv": "1203.1256v1"
+  },
+  "type": "article",
+  "title": "The Laplacian on planar graphs and graphs on surfaces",
+  "author": [
+    {
+      "family": "Kenyon",
+      "given": "Richard"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2012
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1203.1256",
+  "note": "arXiv:1203.1256v1 (survey; response matrix, Kron reduction, spanning trees). Published-version data not verified. Not in the M_tower bibliography (new; section E). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1203.1256v1.pdf); PDF stays in qou-private."
+}

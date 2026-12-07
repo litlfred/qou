@@ -36,6 +36,7 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
+import QOU.Core.QStep
 
 namespace QOU.QBeta.DeltaSTwoRow
 
@@ -44,8 +45,7 @@ open Matrix
 variable {K : Type*} [Field K]
 
 /-- `h = q − q⁻¹`. -/
-def h (q : K) : K := q - q⁻¹
-
+def h (q : K) : K := QStep.stepTwo q q⁻¹
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
 def zD (q : K) : K := q ^ 3 / (q ^ 2 + 1)
 

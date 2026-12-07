@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "cook-dallacasa1987",
+  "type": "article-journal",
+  "title": "Face-centered-cubic solid-phase theory of the nucleus",
+  "author": [
+    {
+      "family": "Cook",
+      "given": "Norman D."
+    },
+    {
+      "family": "Dallacasa",
+      "given": "Valerio"
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1987
+      ]
+    ]
+  },
+  "volume": "35",
+  "issue": "5",
+  "page": "1883-1890",
+  "DOI": "10.1103/PhysRevC.35.1883",
+  "URL": "https://doi.org/10.1103/PhysRevC.35.1883",
+  "note": "ACCESS (checked 2026-12-04, bean qou-zghj): publisher subscription (APS); no open-access copy found; light ingest, citation only."
+}

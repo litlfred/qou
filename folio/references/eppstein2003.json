@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eppstein2003",
+  "type": "paper-conference",
+  "title": "Dynamic generators of topologically embedded graphs",
+  "author": [
+    {
+      "family": "Eppstein",
+      "given": "David"
+    }
+  ],
+  "container-title": "Proceedings of the Fourteenth Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2003)",
+  "page": "599-608",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/cs/0207082"
+}

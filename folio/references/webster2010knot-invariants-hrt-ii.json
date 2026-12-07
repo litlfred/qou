@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "webster2010knot-invariants-hrt-ii",
+  "type": "article-journal",
+  "title": "Knot invariants and higher representation theory II: the categorification of quantum knot invariants",
+  "author": [
+    {
+      "family": "Webster",
+      "given": "Ben"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1005.4559",
+  "note": "ACCESS: arXiv open page; PDF read from an owner-supplied copy 2026-12-05, held in qou-private, not redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, publication year (arXiv year used). Section 2.2 repeats the ribbon-structure torsor remark; the explicit action on a highest weight was not found there (found in 1309.3796 section 7.2)."
+}

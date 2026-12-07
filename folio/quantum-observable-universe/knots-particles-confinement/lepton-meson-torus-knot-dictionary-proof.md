@@ -6,17 +6,14 @@ The :refterm[meson]{#categorical-meson} assignment uses the quark flavour–lept
 - $K$: $\bar{u}s = 3 + 5 = 8$
 - $\phi$: $s\bar{s} = 5 + 5 = 10$; $\eta$ sits at the same rung but is an $\mathrm{SU}(3)_{\mathrm{f}}$-octet mixture of $u\bar{u}$, $d\bar{d}$ and $s\bar{s}$ rather than pure $s\bar{s}$
 
-The normal form in $H_3(q)$ is determined by the Hecke reduction of the meson braid word $\mathfrak{M}_+$ ([Meson (categorical)](categorical-meson.md)).
+The meson's braid word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), with normal forms $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1+h^2)\mathbf{1} - h\sigma_0$ in $H_2(q)$. The label sums above index the meson rows; they are not crossing counts of the word.
 
-## The structural duality
+## Lepton and meson words
 
-The dictionary reveals a highest-weight / lowest-weight duality between the two sectors:
-
-| Feature | Lepton ($H_2$) | Meson ($H_3$) |
+| Feature | Lepton ($H_2$) | Meson ($H_2$) |
 |---|---|---|
-| Braid type | $\sigma^n$ (all positive) | $\mathfrak{M}_+ = (\sigma_0\sigma_1)^2\sigma_1\sigma_0$ (all positive) |
-| Hecke eigenvalue | $q$ only (highest weight) | $q$ dominates: symmetric partition $(3)$ carries $62\%$ of the Markov trace at $6$ crossings, rising to $100\%$ as crossing count $\to \infty$ |
-| SDP selection | trivial (1-dim $H_2$) | symmetric-channel-dominated (all-positive crossings force eigenvalue $q > \lvert{-q^{-1}}\rvert$ at every crossing) |
-| Mass formula input | $\mathrm{Vol}(4_1)/\hbar_q^2$ (hyperbolic volume) | $\mathrm{tr}_M(\mathfrak{M}, q_0)$ (Markov trace at aether) |
+| Braid type | $\sigma^n$ (all positive) | $\sigma^{\pm 2}$ (Hopf link; $\pi^\pm$) |
+| Hecke eigenvalue | $q$ only (highest weight) | $q^{\pm 2}$ on $(2)$, $q^{\mp 2}$ on $(1,1)$ |
+| Mass formula input | $\mathrm{Vol}(4_1)/\hbar_q^2$ (hyperbolic volume) | none from volume: the Hopf link has volume $0$, so $m_\pi$ is a calibration |
 
-The lepton sector evaluates in the Kashaev $N \to \infty$ limit (hyperbolic volume). The meson sector evaluates at finite $q_0$ (Markov trace). This is the highest-weight / lowest-weight exchange. The asymptotic invariant (volume) governs fundamental particles, while the finite-$q$ invariant (trace) governs composite bound states. $\square$
+Both words lie in the two-strand torus family. The lepton mass ratio is read from a hyperbolic volume, and the meson, whose closure is the Hopf link, has no volume-derived mass. An earlier form of the meson word, $(\sigma_0\sigma_1)^2\sigma_1\sigma_0 \in B_3$ with six crossings, gave a different comparison, with a symmetric-channel share of the Markov trace; that word closes to a knot and is no longer the meson. $\square$

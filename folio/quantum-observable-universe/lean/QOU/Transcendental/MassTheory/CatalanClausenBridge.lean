@@ -1,4 +1,4 @@
-import MathlibExt.ClausenFunctionMathlibFiller
+import QOU.Transcendental.MathlibExt.ClausenFunctionMathlibFiller
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
 
 /-!
@@ -9,7 +9,7 @@ other, and until now nothing connected them:
 
 * `QOU.Archimedean.HyperbolicVolumeTranscendence.catalan_G`
   `:= ∑' k, (-1)^k / (2k+1)^2` — the alternating series;
-* `QOU.Archimedean.ClausenFunctionMathlibFiller.Catalan_constant`
+* `ClausenFunctionMathlibFiller.Catalan_constant`
   `:= Cl_2 (π/2)`, where `Cl_2 θ := ∑' k, sin((k+1)θ) / (k+1)^2` — the Clausen value.
 
 The filler's `catalan_constant_eq_cl_2_pi_over_2` is `rfl`: it restates a *definition*
@@ -36,11 +36,16 @@ improper integrand, and still correctly classified External by
 `docs/audits/2026-06-03-lean-axiom-tractability-triage.md`. What this file does supply is
 the *other* half of that identity's bridge, so the residual gap is now exactly the
 integral representation and nothing else.
+
+Archimedean step: T2 `catalan_G_eq_Cl_2_pi_div_two` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
 -/
 
-open Real QOU.Archimedean
+open Real QOU.Archimedean _root_.ConstantOffOnePoint _root_.ClausenFunctionMathlibFiller _root_.DilogReflection _root_.BlochWignerLobachevsky
+open _root_.ClausenFunctionMathlibFiller
 
 namespace QOU.Archimedean
+open _root_.BlochWignerLobachevsky _root_.DilogReflection _root_.ConstantOffOnePoint
+open _root_.ClausenFunctionMathlibFiller
 
 
 theorem cos_nat_mul_pi' (k : Nat) : Real.cos ((k : Real) * Real.pi) = (-1)^k := by
