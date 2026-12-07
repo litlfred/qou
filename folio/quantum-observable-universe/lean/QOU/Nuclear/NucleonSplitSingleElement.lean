@@ -99,8 +99,8 @@ theorem intertwine_gen (q : R) (hq : q ≠ 0) (i : Fin 4) :
   fin_cases i
   · exact intertwine₁ q hq.isUnit
   · exact intertwine₂ q hq.isUnit
-  · exact intertwine₁Inv q hq
-  · exact intertwine₂Inv q hq
+  · exact intertwine₁Inv q hq.isUnit
+  · exact intertwine₂Inv q hq.isUnit
 
 /-- `P` intertwines the two representations on the whole free algebra. -/
 theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
@@ -143,7 +143,7 @@ theorem tauP_eq (q c : R) (x : FreeAlgebra R (Fin 4)) :
 
 theorem tauN_eq (q c : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
     tauN q c x = (q⁻¹ - c / 3) * trace (rhoA q x) := by
-  simp only [tauN, Kn, QPairN, smul_smul, ← add_smul, Matrix.smul_mul, Matrix.one_mul,
+  simp only [tauN, Kn, Ring.inverse_eq_inv', QPairN, smul_smul, ← add_smul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_smul, smul_eq_mul, trace_rhoB_eq_trace_rhoA q hq hq2 x]
   ring
 

@@ -63,7 +63,7 @@ theorem epsP_V3A_pos {q : ℝ} (hq1 : 1 < q) (hq2 : q ≤ 23 / 20) :
     0 < epsP q (borromeanV3A q) := by
   have hq : q ≠ 0 := by positivity
   simp only [epsP_eq]
-  rw [trace_borromeanV3A q hq]
+  rw [trace_borromeanV3A q hq.isUnit, Ring.inverse_eq_inv, inv_pow, ← div_eq_mul_inv]
   have hP := polyP_neg hq1 hq2
   unfold polyP at hP
   have hd : 0 < qd2 q := by rw [qd2_eq]; positivity
