@@ -1261,21 +1261,10 @@
    "pr": "#11587",
    "reason": "Young's seminormal (4,2) block for every q > 1 divides by its common denominator dY(q); the polynomial intertwiner identities above it are over a comm ring (Carl's go, card cmsg_01CLiYvjTLE97k3bqmy2GDQMBUdmS2oPrG8z1pZyuufvB4, 2026-12-04)"
   },
-  "QOU/Nuclear/BondFundamentalPortConjecture.lean": {
-   "field-class": 5,
-   "field-tactic": 1,
-   "pr": "#11896 (base-ring Nuclear batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize HDiv ℕ K K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (12 errors; first: failed to synthesize Inv K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
-   "field-class": 3,
-   "pr": "#11426",
-   "reason": "cap3Strand = min 1 (3/deg) divides by an arbitrary vertex degree deg, which need not be a unit of a general ordered ring"
   },
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "field-class": 1,
@@ -1346,8 +1335,7 @@
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (6 errors; first: failed to synthesize HDiv ℕ ℕ R). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/ProductionBindingHypotheses.lean": {
-   "field-class": 5,
-   "field-tactic": 1,
+   "field-class": 2,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (4 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
@@ -1356,11 +1344,6 @@
    "field-tactic": 4,
    "pr": "#11896 (base-ring Nuclear batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (82 errors; first: failed to synthesize Inv F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
-  },
-  "QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Nuclear batch)",
-   "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (25 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
   "QOU/Nuclear/TermCompleteness.lean": {
    "field-class": 4,

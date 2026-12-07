@@ -8,8 +8,8 @@ Audit `docs/audits/2026-12-04-nuclear-binding-conjecture-tests.md` (owner, 2026-
 siblings to work conjectures. they may be wrong/need restatment").
 
 Everything here is unconditional and generic over a commutative ring (ordered where an order is
-used); only the statements about the production share `cap3Strand d = min(1, 3/d)`, which is
-defined over an ordered field, keep a field. Fractions are cleared into whole-number units
+used); the production share `cap3Strand d = min(1, 3·d⁻¹)` uses `Ring.inverse`. Fractions are
+cleared into whole-number units
 (owner ruling 2026-12-07: no fractions). No measured value enters a proof.
 
 1. **Port cap budget** (`conj:three-strand-port-cap`). The conjecture gives each vertex the share
@@ -94,31 +94,42 @@ end PortCap
 
 section PortCapShare
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The `min` rule is the largest rule that keeps the budget.** Let `w` be a symmetric edge
-rule such that a nucleon of degree `d > 0` and share `3/d` never hands out more than `3`
-when all its neighbours have share `b` (`d · w(3/d, b) ≤ 3`). Then on two capped shares
-`w(3/d, 3/d') ≤ min(3/d, 3/d')`. -/
+rule such that a nucleon of unit degree `d > 0` and share `3·d⁻¹` never hands out more than `3`
+when all its neighbours have share `b` (`d · w(3·d⁻¹, b) ≤ 3`). Then on two capped shares
+`w(3·d⁻¹, 3·d'⁻¹) ≤ min(3·d⁻¹, 3·d'⁻¹)`. The inverse is `Ring.inverse` (owner ruling
+2026-12-07: no fractions). -/
 theorem min_rule_maximal (w : K → K → K) (hsymm : ∀ x y, w x y = w y x)
-    (hbud : ∀ d b : K, 0 < d → d * w (3 / d) b ≤ 3) {d d' : K} (hd : 0 < d) (hd' : 0 < d') :
-    w (3 / d) (3 / d') ≤ min (3 / d) (3 / d') := by
-  have key : ∀ e b : K, 0 < e → w (3 / e) b ≤ 3 / e := by
-    intro e b he
-    have := hbud e b he
-    rw [le_div_iff₀ he]
-    linarith [mul_comm e (w (3 / e) b)]
-  refine le_min (key d _ hd) ?_
+    (hbud : ∀ d b : K, 0 < d → IsUnit d → d * w (3 * Ring.inverse d) b ≤ 3) {d d' : K}
+    (hd : 0 < d) (hu : IsUnit d) (hd' : 0 < d') (hu' : IsUnit d') :
+    w (3 * Ring.inverse d) (3 * Ring.inverse d') ≤
+      min (3 * Ring.inverse d) (3 * Ring.inverse d') := by
+  have key : ∀ e b : K, 0 < e → IsUnit e → w (3 * Ring.inverse e) b ≤ 3 * Ring.inverse e := by
+    intro e b he hue
+    have hb := hbud e b he hue
+    have ei : e * Ring.inverse e = 1 := Ring.mul_inverse_cancel e hue
+    have hi := ring_inverse_pos hue he
+    have h2 := mul_le_mul_of_nonneg_left hb hi.le
+    have h3 : Ring.inverse e * (e * w (3 * Ring.inverse e) b) = w (3 * Ring.inverse e) b := by
+      rw [← mul_assoc, mul_comm (Ring.inverse e) e, ei, one_mul]
+    rw [h3] at h2
+    linarith [mul_comm (Ring.inverse e) 3]
+  refine le_min (key d _ hd hu) ?_
   rw [hsymm]
-  exact key d' _ hd'
+  exact key d' _ hd' hu'
 
-/-- The production vertex share at degree `d ≥ 3` is `3/d`, so the two lemmas above apply to
-it: `cap3Strand d = 3/d`. -/
-theorem cap3Strand_of_three_le {d : K} (hd : 3 ≤ d) : cap3Strand d = 3 / d := by
+/-- The production vertex share at a unit degree `d ≥ 3` is `3·d⁻¹`, so the two lemmas above
+apply to it: `cap3Strand d = 3·d⁻¹`. -/
+theorem cap3Strand_of_three_le {d : K} (hu : IsUnit d) (hd : 3 ≤ d) :
+    cap3Strand d = 3 * Ring.inverse d := by
   have hd0 : 0 < d := by linarith
   unfold cap3Strand
   rw [if_neg (not_le.mpr hd0)]
-  exact min_eq_right ((div_le_one hd0).mpr hd)
+  have ei : d * Ring.inverse d = 1 := Ring.mul_inverse_cancel d hu
+  have hi := ring_inverse_pos hu hd0
+  exact min_eq_right (by nlinarith)
 
 end PortCapShare
 
@@ -239,20 +250,18 @@ owner card 2026-12-04, "Add it as a Conditional row"). Each nucleon has three st
 so no nucleon hands out more than three bonds' worth, and a simplex carries the smallest of its
 vertices' shares: `simplexWeight s = min_{v ∈ s} cap3Strand(deg v)`. By `min_rule_maximal` this is
 the largest symmetric rule that keeps the per-nucleon budget. -/
-class PerNucleonPortBudget (K : Type*) [Field K] [LinearOrder K] (edgeWeight : K → K → K) : Prop where
+class PerNucleonPortBudget (K : Type*) [CommRing K] [LinearOrder K] (edgeWeight : K → K → K) :
+    Prop where
   edge_eq : ∀ d d' : K, edgeWeight d d' = min (cap3Strand d) (cap3Strand d')
 
-/-- Under the budget, a nucleon of degree `n ≥ 3` hands out at most `3` on its edges, whatever its
-neighbours' degrees. -/
-theorem PerNucleonPortBudget.budget {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {w : K → K → K} [h : PerNucleonPortBudget K w] {n : ℕ} (hn : (3 : K) ≤ n) (d' : Fin n → K) :
+/-- Under the budget, a nucleon of degree `n` hands out at most `3` on its edges, whatever its
+neighbours' degrees (`n · cap3Strand n ≤ 3` for every `n ≥ 0`). -/
+theorem PerNucleonPortBudget.budget {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {w : K → K → K} [h : PerNucleonPortBudget K w] {n : ℕ}
+    (d' : Fin n → K) :
     ∑ i, w n (d' i) ≤ 3 := by
   simp_rw [h.edge_eq]
-  apply min_rule_budget
-  rw [cap3Strand_of_three_le hn]
-  have : (0 : K) < n := by linarith
-  field_simp
-  exact le_refl _
+  exact min_rule_budget _ (mul_cap3Strand_le_three (Nat.cast_nonneg n))
 
 /-- **Conjecture (no instance): the ruled-trace deuteron bond** (`conj:ruled-trace-deuteron-bond`).
 The deuteron binding is `unit · L`, with `L` the log ratio of the free and bound canonical traces
