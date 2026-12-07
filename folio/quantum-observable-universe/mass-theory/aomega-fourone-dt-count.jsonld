@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-stokes-dt-bps-bridge"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-aomega-fourone-dt-count"
+  ],
   "cites": [
     "references/garoufalidis-gu-marino2023peacock",
     "references/gukov-pei-putrov-vafa2017"

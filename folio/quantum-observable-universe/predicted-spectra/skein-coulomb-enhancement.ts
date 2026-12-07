@@ -1,10 +1,11 @@
-import { proposition } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default proposition({
+export default remark({
   authorNotes: [
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
-  label: "prop:skein-coulomb-enhancement",
+  label: "rem:skein-coulomb-enhancement",
+  renamedFrom: ["prop:skein-coulomb-enhancement"],
   title:
     "Coulomb enhancement from electron-proton Skein crossings",
   tags: [

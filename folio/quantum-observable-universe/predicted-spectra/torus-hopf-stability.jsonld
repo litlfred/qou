@@ -12,8 +12,10 @@
   ],
   "label": "prop:torus-hopf-stability",
   "kind": "proposition",
-  "title": "Torus knot composites on Bring's surface are stable hadrons",
+  "title": "Crossing-count criterion for stability of torus-knot composites",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-crossing-energy",
+    "papers/quantum-observable-universe/blocks/def-hadron",
     "papers/quantum-observable-universe/blocks/rem-skein-crossing-asymmetry"
   ],
   "tags": [

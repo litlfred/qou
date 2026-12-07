@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/thm-markov-trace-product",
     "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-as-noncomm-fourier"
+  ],
   "cites": [
     "references/jones1987",
     "references/kassel1995",

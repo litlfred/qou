@@ -1,8 +1,8 @@
-Recast the confinement operator selection as a linear program over the NF basis of $H_3(q)$. This connects the categorical minimum-action principle to standard LP duality theory, providing a rigorous proof of uniqueness.
+Recast the confinement operator selection as a linear program over the NF basis of $H_3(q)$. This connects the categorical minimum-action principle to standard LP duality theory, and it shows what the program alone can and cannot select.
 
 ## Primal program (operator selection)
 
-*The confinement operator $\Phi = \sum_{i=1}^{6} x_i b_i \in H_3(q)$ for quark types $(f_1, f_2, f_3)$ is the solution of:*
+*Let $q > 1$, let $z > 0$ be the Markov parameter, and let $b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = L_+, b_5 = L_-, b_6 = e^-$ be the NF basis of $H_3(q)$. For quark types $(f_1, f_2, f_3)$ the confinement program for $\Phi = \sum_{i=1}^{6} x_i b_i$ is:*
 
 $$
   \min_x \quad \sum_{i=1}^{6} t_i \cdot x_i
@@ -27,16 +27,16 @@ $$
   \qquad (\text{boundedness})
 $$
 
-*where $t_i = \mathrm{tr}_M(b_i)$ are the Markov traces of the basis elements, $G_{ij}$ is the Frobenius Gram matrix, $n_{\mathrm{target}}$ is the invariant net demand of the state, and $M$ is a large constant.*
+*where $t_i = \mathrm{tr}_M(b_i)$ are the Markov traces of the basis elements, $G_{ij} = \mathrm{tr}_M(b_i b_j)$ is the Frobenius Gram matrix, $n_{\mathrm{target}} \ge 0$ is the invariant net demand of the state, and $M \ge 0$ is a constant.*
 
 The objective $\sum t_i x_i = \mathrm{tr}_M(\Phi)$ is the categorical action. The Frobenius positivity constraint $Gx \geq 0$ ensures that $\Phi$ pairs non-negatively with all basis elements.
 
 ## Dual program (deficit satisfaction)
 
-By LP duality, the dual of the primal is:
+The dual of the primal, with $y_0$ free for the net constraint and $y_i \ge 0$ for the positivity constraints, is:
 
 $$
-  \max_y \quad n_{\mathrm{target}} \cdot y_0
+  \max_y \quad n_{\mathrm{target}} \cdot y_0 \;-\; M \sum_{j=1}^{6} \Bigl(t_j - y_0 - \sum_{i=1}^{6} G_{ij} y_i\Bigr)
 $$
 
 *subject to:*
@@ -50,19 +50,17 @@ $$
   y_i \geq 0 \quad \forall\, i \geq 1
 $$
 
-The dual variable $y_0$ is the shadow price of the net constraint. The dual variables $y_i$ are the shadow prices of the Frobenius positivity constraints.
+The dual variable $y_0$ is the shadow price of the net constraint. The dual variables $y_i$ are the shadow prices of the Frobenius positivity constraints, and the slack $t_j - y_0 - \sum_i G_{ij} y_i$ is the shadow price of the bound $x_j \ge -M$.
 
-Strong duality holds because the feasible set is non-empty and bounded.
+## What the program decides
 
-## $\mathcal{B}_3$ as the LP solution
+*With the data above:*
 
-At specific topological evaluations, the LP has an optimal vertex at $x^* = \mathrm{NF}(\mathcal{B}_3)$.
+1. *The program is feasible: $x = n_{\mathrm{target}}\,e_1$, that is $\Phi = n_{\mathrm{target}}\cdot 1$, satisfies every constraint.*
+2. *The objective is bounded below by $0$ on the feasible set, since $\mathrm{tr}_M(\Phi) = (Gx)_1 \ge 0$. Hence the primal has an optimal solution, the dual has one too, and the two optimal values are equal.*
+3. *At $z = q^3/(q^2+1)$ the optimal value is $0$ as soon as $M \ge n_{\mathrm{target}}\,q^2/\bigl((q-1)(q^2-q+1)\bigr)$. It is attained at the normalised sign element $x^* = n_{\mathrm{target}}\,y/(\mathbf{1}^{\mathsf T} y)$ with $y_w = (-q)^{-\ell(w)}$, and a feasible point is optimal exactly when its Markov trace is $0$.*
 
-The Frobenius positivity constraints are tight at two indices ($\sigma_0$ and $L_-$), giving the two active deficit channels that correspond to the residual deficit.
-
-## Caveat: $\mathcal{B}_3$ is a local minimum
-
-With the corrected Markov trace $\mathrm{tr}_M(e^-) = z^3$, the Gram matrix acquires a negative eigenvalue. The LP has a global minimum at $\mathrm{tr}_M = 0$. The Borromean solution $\mathcal{B}_3$ is a local minimum.
+So the program alone does not select the Borromean braid $\mathcal{B}_3$: its normal form $\mathrm{NF}(\mathcal{B}_3)$ is optimal at $z = q^3/(q^2+1)$ only if $\mathrm{tr}_M(\mathcal{B}_3) = 0$. The topological constraint on the braid is a separate input. Because the program is linear and its feasible set is convex, every local minimum is a global one, so there is no separate local-minimum regime.
 
 ## Quadratic extension
 

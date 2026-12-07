@@ -38,8 +38,8 @@ export default conjecture({
   uses: [
     "prop:em-coupling-projection",
     "prop:alpha-em-shift-multiplicative-chain",
-    "prop:h2-lp-dual-binding",
-    "prop:ilp-covalent-bond",
+    "conj:h2-lp-dual-binding",
+    "rem:ilp-covalent-bond",
     "prop:lp-dual-stability",
     "prop:spectral-sequence-collapse",
     "cor:commutative-chirality-vanishes",
