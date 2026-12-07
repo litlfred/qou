@@ -1,5 +1,7 @@
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Int.Basic
+import QOU.Electromagnetism.DiscreteAmpere
+import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 
 /-!
@@ -115,3 +117,32 @@ structure UnifiedAction where
 end
 
 end QOU
+
+namespace QOU.VariationalEquations
+
+/-- **Item (3), the transport equation.** If the first variation
+`δ ↦ ⟨D_∇ψ, δ⟩` of the matter term vanishes in every direction and the
+pairing is non-degenerate, then `D_∇ψ = 0`. -/
+theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+    (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ : M)
+    (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
+  hB Dψ h
+
+/-- **The variational equations, items (2) and (3).** Item (2) in the abelian
+finite case: on a cochain complex with coboundary `d₁` the Stokes property is
+the adjointness of `d₁` and `d₁ᵀ`, and the first variation of the gauge action
+vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). Item (3): vanishing
+first variation of the matter term under a non-degenerate pairing gives
+`D_∇ψ = 0`. Item (1) is a hypothesis of the statement and is not derived. -/
+theorem variational_equations {K : Type*} [Field K] {E F : Type*} [Fintype E] [Fintype F]
+    [DecidableEq E] (d1 : Matrix F E K) (J A : E → K)
+    {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M)
+    (hB : B.Nondegenerate) (Dψ : M) :
+    ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
+        d1.transpose.mulVec (d1.mulVec A) = J) ∧
+      ((∀ δ : M, B Dψ δ = 0) → Dψ = 0) :=
+  ⟨QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
+    transport_of_variation B hB Dψ⟩
+
+-- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/variational-equations.ts
+end QOU.VariationalEquations

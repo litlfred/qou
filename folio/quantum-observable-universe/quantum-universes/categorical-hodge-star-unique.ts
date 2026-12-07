@@ -6,7 +6,7 @@ export default proposition({
   ],
   label: "prop:categorical-hodge-star-unique",
   title: "Uniqueness of the categorical Hodge star",
-  lean: { ref: "qou:QOU.CategoricalHodgeStar.unique",
+  lean: { ref: "qou:QOU.CategoricalHodgeStar.unique_of_nondegenerate",
     validation: "not_checked",
   },
   uses: ["prop:categorical-hodge-star-exists"],

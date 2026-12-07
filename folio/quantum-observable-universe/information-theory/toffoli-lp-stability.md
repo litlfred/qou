@@ -38,9 +38,9 @@ $$
   \qquad \vec{t}(q) = (0, 0, 1, \hbar_\times, 0, 0).
 $$
 
-At $q_0 \approx 1.1100$, all six components of $G\vec{t}(q_0)$ (and of the Hecke $*$-Gram vector $S\vec{t}(q_0)$) are strictly positive across **all eight** strand-type orderings $k \in \{0,\dots,7\}$, with $\min_i (G\vec{t}_{(1,1,1)}(q_0))_i \approx +0.519882$ and $\min_{k,i} (G\vec{t}_k(q_0))_i \approx +0.162915$ ([Table 2](#tbl:toffoli-lp-stability-table2-data)).
+For every $q > 1$, all six components of $G\vec{t}(q)$ are strictly positive across **all eight** strand-type orderings $k \in \{0,\dots,7\}$. At $q_0 \approx 1.1100$ this gives $\min_i (G\vec{t}_{(1,1,1)}(q_0))_i \approx +0.519882$ and $\min_{k,i} (G\vec{t}_k(q_0))_i \approx +0.162915$, with the Hecke $*$-Gram vector $S\vec{t}(q_0)$ likewise positive ([Table 2](#tbl:toffoli-lp-stability-table2-data)).
 
-On the all-proton ordering, five of the six components of $G\vec{t}(q)$ are strictly positive for all $q > 0$, and feasibility of $G\vec{t}(q) \geq 0$ reduces to the single longest-word channel $b_6 = \sigma_0\sigma_1\sigma_0$:
+On the all-proton ordering, rows $0$, $2$ and $3$ of $G\vec{t}(q)$ are strictly positive for all $q > 0$; rows $1$ and $4$ carry the factor $q^6 + q^2 - 1$ and are strictly positive for $q \geq 9/10$; and feasibility of $G\vec{t}(q) \geq 0$ holds exactly for $q \geq q_c$, set by row $5$, the longest-word channel $b_6 = \sigma_0\sigma_1\sigma_0$:
 
 $$
   (G\vec{t})_5(q) \;=\; \frac{q^{10}+q^{6}-q^{4}+q^{2}-1}{(q^2+1)^2}.

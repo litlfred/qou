@@ -26,7 +26,7 @@
     "pawlei-basis",
     "exact-identity"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.tmli_constituent_composite_agreement",
+  "leanRef": "qou:QOU.MassTheory.Backing.TmliConstituentCompositeAgreement.tmli_constituent_composite_agreement",
   "text": "tmli-constituent-composite-agreement.md",
   "provenance": "authored"
 }

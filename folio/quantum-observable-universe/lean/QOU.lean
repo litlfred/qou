@@ -1,5 +1,6 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Bounds
 import QOU.MassTheory.FiveTwoOffset.Perturb
@@ -669,6 +670,9 @@ import QOU.Core.Glossary
 import QOU.Transcendental.BraidsAndKnots.QSubstrateSqrt
 import QOU.Transcendental.BraidsAndKnots.AssociatorKZ
 import QOU.Transcendental.BraidsAndKnots.BlockResidues
+import QOU.Transcendental.BraidsAndKnots.MobiusEnergyClassicalLimit
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersectionDivergence
+import QOU.Transcendental.BraidsAndKnots.NonSelfIntersection
 import QOU.Transcendental.BraidsAndKnots.HiggsCategoricalMassFormulaReal
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Assoc
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Braiding
@@ -1098,6 +1102,7 @@ import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.YoungTableaux
 import QOU.Core.VirtualProjection
 import QOU.Core.QDifferentialGeometry
+import QOU.LiftingDescent.QuantumCharClassCocycle
 import QOU.LiftingDescent.QuantumCharacteristicClassDisplay
 import QOU.Confinement.HadronDisplay
 import QOU.Confinement.AtomKnot
@@ -1425,6 +1430,7 @@ import QOU.FluidDynamics.NuQWhichHalf
 import QOU.Transcendental.FluidDynamics.LambCalculusArchimedean
 import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.FluidDynamics.IntegerSpin
+import QOU.FluidDynamics.AetherNetworkShunt
 -- Anchor-followups cluster (beans qou-o3ta / qou-4g4a): the interface scalar,
 -- the Markov-Gram signature, and the Temperley-Lieb tower. Added to the root
 -- import list 2026-08-09 -- all three were ORPHANS, compiling only when named
@@ -1527,6 +1533,7 @@ import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
 import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaPreformationBound
 import QOU.Nuclear.AlphaSeniorityPreformation
+import QOU.Nuclear.AlphaStepLabelling
 import QOU.Nuclear.ChannelMeridianIdentification
 import QOU.Transcendental.Nuclear.ChannelMeridianIdentificationReal
 import QOU.Nuclear.CompleteStructureExclusion

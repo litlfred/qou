@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:topological-decomposition-mass",
   title: "Conjectural Topological Decomposition of Mass",
   lean: {
-    ref: "qou:QOU.TopologicalMass.TopologicalDecompositionMass",
+    ref: "qou:QOU.TopologicalMass.TopologicalDecompositionMassOf",
     validation: "not_checked",
   },
   uses: ["conj:quantum-dilogarithm"],

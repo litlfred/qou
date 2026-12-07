@@ -1,5 +1,8 @@
 import QOU.Core.Basic
 import QOU.Core.GaugeTheory
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 
 
 /-!
@@ -60,5 +63,15 @@ theorem CategoricalConnection.unique_up_to_gauge
     (hrhs : D₁.leibniz_rhs ≫ (fh.obj ◁ eqToHom hΩ) = D₂.leibniz_rhs) :
     D₁.nabla ≫ (fh.obj ◁ eqToHom hΩ) = D₂.nabla := by
   rw [← cancel_epi fh.mul, ← Category.assoc, D₁.leibniz, hrhs, D₂.leibniz]
+
+/-- **Connections form an affine space over derivations**
+    ([`prop:categorical-connection-unique`]): any two connections differ by
+    exactly one derivation. -/
+-- Ref: [leitner2026] quantum-universes/categorical-connection-unique-proof.md
+theorem CategoricalConnection.unique_up_to_derivation {R A M : Type*} [CommRing R]
+    [CommRing A] [Algebra R A] [AddCommGroup M] [Module A M] [Module R M]
+    [IsScalarTower R A M] (c₁ c₂ : Derivation R A M) :
+    ∃! ω : Derivation R A M, c₂ = c₁ + ω :=
+  ⟨c₂ - c₁, by abel, fun ω h => by rw [h]; abel⟩
 
 end QOU

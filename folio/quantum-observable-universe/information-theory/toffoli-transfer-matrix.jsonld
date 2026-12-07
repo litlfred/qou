@@ -28,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.InformationTheory.toffoli_transfer_matrix",
   "text": "toffoli-transfer-matrix.md",
+  "leanSource": "toffoli-transfer-matrix.lean",
   "provenance": "authored"
 }

@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Analogue-gravity horizons as exact $q$-deformed aether constraints",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions"
+    "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-acoustic-horizon-conditions",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-acoustic-horizon-conditions",
   "text": "acoustic-horizon-conditions-interpretation.md",
   "provenance": "authored"
 }

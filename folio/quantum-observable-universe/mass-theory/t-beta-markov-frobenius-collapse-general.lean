@@ -364,6 +364,22 @@ theorem markov_frobenius_min_norm_twisted_uniqueness
     ring
 
 
+/-- **`prop:t-beta-markov-frobenius-collapse-general`**, both parts: under `τ(X) = S` and positivity
+of the twisted form `τ(Y Y†)`, `S² ≤ τ(X X†)`; and if the twisted form is moreover
+non-degenerate, the bound is attained iff `X = S · 1`.
+
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse-general.md -/
+theorem t_beta_markov_frobenius_collapse_general
+    (R : Type u) [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    (A : Type v) [Ring A] [Algebra R A]
+    (τ : NormalizedTrace R A) (t : TraceTwist R A τ) [TwistedPSDTrace R A τ t]
+    (S : R) (X : A) (h_constraint : τ.tau X = S) :
+    S * S ≤ τ.tau (X * t.dag X) ∧
+      (TwistedNonDegTrace R A τ t → (τ.tau (X * t.dag X) = S * S ↔ X = S • 1)) :=
+  ⟨markov_frobenius_min_norm_twisted R A τ t S X h_constraint, fun _ =>
+    markov_frobenius_min_norm_twisted_uniqueness R A τ t S X h_constraint⟩
+
+
 /-! ## The instance at convention D (W8, bean `qou-baov`)
 
 The Markov trace `tr_M` at `z_D = q³/(q²+1)` is `QOU.SchurWeyl.SeminormalRep.wtrace` on the

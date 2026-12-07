@@ -591,6 +591,8 @@ The **Folio Assistant** (`folio-assistant/`) is the platform layer providing:
 
 On the published site, the pages under `simulators/` run at [litlfred.github.io/qou/simulators/](https://litlfred.github.io/qou/simulators/) (from the next site build).
 
+To build on the simulators (embed them, drive them from Node or a shell, read the computed values behind a figure, call the mesh engine directly), see [`simulators/README.md`](simulators/README.md); the machine-readable list is [`simulators/index.json`](simulators/index.json).
+
 <!-- folio:simulators:begin -->
 
 | Simulator | File |

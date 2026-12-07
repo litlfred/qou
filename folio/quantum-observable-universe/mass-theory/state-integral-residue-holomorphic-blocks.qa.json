@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a0bc9a453c3",
+          "ts": "6ae9d9bfa800",
+          "lean": "5c1e8bd87956",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:23.628Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks bundles: pole splitting of (X;q)_{M+1} and q^{m(m+1)/2} prod_{j!=m}(1-q^{j-m}) = (-1)^m (q;q)_m (q;q)_{M-m}; the squared residue pair and the GK framing twist; SL2(R[[q]]) invariance of the block pairing, composition across two walls and the 4_1 shear jump; over any CommRing with q a unit."
+      }
+    ]
+  },
+  "updated_at": "2026-12-07T19:39:23.628Z"
+}

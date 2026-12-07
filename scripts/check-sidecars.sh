@@ -125,7 +125,7 @@ for f in "${files[@]}"; do
         else
           echo "    ⚠ NO sidecar yet"; action=1
         fi
-        echo "    → refresh: bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base"
+        echo "    → refresh: bun run cat-harness-tools/pipeline/qa-sweep.ts $base"
       else
         # STANDALONE library Lean — covered by the per-block checker ONLY if some content
         # block's `lean.ref` resolves here (candidate-2); a library file referenced by NO
@@ -332,7 +332,7 @@ for f in "${files[@]}"; do
       else
         echo "    (no sidecar yet)"
       fi
-      echo "    → bun run folio-assistant/cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
+      echo "    → bun run cat-harness-tools/pipeline/qa-sweep.ts $base   (refresh stale criteria)"
       ;;
     computations/*.py)
       echo "▸ $f  [compute producer]"
@@ -425,7 +425,7 @@ if command -v bun >/dev/null 2>&1 && [ -e "$(dirname "$0")/../folio-assistant" ]
     echo "    → bun run scripts/refresh-authors-note.ts   (rewrites note + lean-coverage.json; commit both)"
   fi
 else
-  echo "  (authors-note drift check skipped: bun or folio-assistant/ missing — scripts/setup-folio-assistant.sh)"
+  echo "  (authors-note drift check skipped: bun or the root-mounted platform missing — scripts/mount-fsh-guts.sh)"
 fi
 
 echo
