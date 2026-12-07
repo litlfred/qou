@@ -82,7 +82,9 @@ def proton_neutron_mass_mev() -> tuple[float, float]:
     a convention-D phase, labelled 2026-11-16; its +501 ppb on m_n is not a
     convention-D result). Since 2026-11-21 (owner decision, issue #8769) the
     witness m_n uses the SCORED D1 = A Q_β ``q_beta_scored_mev`` =
-    |ε_flavour(V³)|·E₀ (m_n −486 ppm, conditional on conjectures C1–C3);
+    |ε̂|·Λ with the covariant n–p unit Λ = m_e·[2]²/m_rw·tower (owner
+    rulings 2026-12-07, premise H and "Wire K2, quantum [2]2"; Q_β −2.20 %,
+    m_n − m_p −1.33 %, conditional on conjectures C1–C3);
     the retired value survives only as a labelled witness diagnostic. A missing witness therefore raises with a
     regeneration instruction rather than silently substituting a
     non-canonical m_n. (Toroidal-tower over-claim audit:

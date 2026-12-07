@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-04T17:30:40.754148+00:00",
-  "commitSha": "05443146cfd862d58b91055f2c16ba94a47b8844",
+  "computedAt": "2026-12-07T21:37:48.364631+00:00",
+  "commitSha": "1dd44b8c47f980c6df04f51e3c06ad5053c60dd2",
   "assertions": [
     {
       "name": "qTwoUnit_sq_sub_one_eq_qThreeUnit",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1253,
+  "durationMs": 735,
   "computation": "weak-kms-passivity-couplings-and-tau-n-probe",
   "scriptFile": "weak_kms_passivity_couplings_and_tau_n_probe.py",
   "scriptHash": "c1f3a659b2c2",
-  "scriptCommitSha": "89cdbfdf4bc44015cacc2270b895a4d041c46843",
+  "scriptCommitSha": "23789e92db428dacf2968aed88e2dd190c3b919c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -106,7 +106,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "40f22203f532b1f1"
   },
   "invocation": {
     "argv": [
@@ -168,8 +168,8 @@
     },
     "kms_passivity_and_proton_stability": {
       "baryon_B1_ground_state_MeV": "938.27208942732424736394",
-      "baryon_B1_first_excited_MeV": "939.108522306748939071231",
-      "sample_doubly_stochastic_work_MeV": "0.00894387600795206268654455",
+      "baryon_B1_first_excited_MeV": "939.5481788631634971547335",
+      "sample_doubly_stochastic_work_MeV": "0.01364507059676309175965385",
       "Gamma_p_pred_MeV": "0",
       "Gamma_p_exp_upper_bound_MeV": "5.79374397002893624e-59",
       "tau_p_exp_lower_bound_yr": "3.6e29"
