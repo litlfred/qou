@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger-freshness",
+  "title": "Ledger verdicts not older than the file they judge",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-vacuity-ledger-freshness-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 1.1,
+  "output_sha256": "d092779d2ec0360d6447a430159be30053fa5d6c1384ae2f9cc8719d9d8734da",
+  "output_head": "  STALE (verdict predates the sha it cites): 9\n  file_sha matches no revision of the file : 125\n  no reviewed_at (freshness uncheckable)   : 179\nby verdict: {'needs-agent': 6, 'legit': 2, 'genuine': 1}\nworst 15 by lead time (verdict written N hours BEFORE the sha):\n    2873.7h  opening_eq_holonomy_of_conj              h2s-angle-s3-braid-holonomy.lean\n    2521.2h  strong_duality                           confinement-nf-partial-proof.lean\n    2385.8h  leptonNumber_not_markov_invariant        ChiralFermionBraidWords.lean\n    2385.8h  leptonNumber_collapses_at_minimal_level  WritheLevelParity.lean\n    2188.9h  he4_strong_duality_value                 he4-channel-active-set.lean\n    2033.4h  acoustic_horizon_regularity              acoustic-horizon-conditions.lean\n    2033.4h  discrete_vortex_spectrum                 discrete-vortex-spectrum.lean\n    2033.4h  qbeta_c_k_closed_forms_derived           conj-qbeta-c-k-closed-forms.lean\n    2033.4h  crystal_basis_reduction                  crystal-basis-resolves-mass-tower-open-problems.lean",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-em-dash",
+ "family": "one-voice",
+ "commit": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+ "counts": {
+  "pass": 3370,
+  "warn": 1,
+  "fail": 63
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 64,
+  "agent:pass": 3004,
+  "script:pass": 366,
+  "script:fail": 29,
+  "agent:fail": 34,
+  "agent:warn": 1
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "code_is_commented",
+ "family": "other",
+ "commit": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 4
+ }
+}

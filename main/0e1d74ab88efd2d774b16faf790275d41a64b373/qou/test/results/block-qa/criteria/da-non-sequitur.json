@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-non-sequitur",
+ "family": "other",
+ "commit": "0e1d74ab88efd2d774b16faf790275d41a64b373",
+ "counts": {
+  "pass": 225,
+  "warn": 100,
+  "fail": 131,
+  "unknown": 1965
+ },
+ "stale": 1965,
+ "by_reviewer": {
+  "agent:unknown": 1965,
+  "script:n/a": 403,
+  "agent:pass": 225,
+  "agent:warn": 100,
+  "agent:fail": 131
+ }
+}
