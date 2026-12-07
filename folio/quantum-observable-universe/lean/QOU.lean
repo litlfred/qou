@@ -2504,6 +2504,7 @@ import QOU.QuantumGroup.FormalProjectiveCayleyTower
 import QOU.QuantumGroup.CayleyBranchCuts
 import QOU.QuantumGroup.PodlesStrongGrading
 import QOU.QuantumGroup.PodlesSpinorModule
+import QOU.QuantumGroup.PodlesSpinorDirac
 import QOU.QuantumGroup.GaloisOuterSwap
 import QOU.QuantumGroup.CayleyArgWrap
 import QOU.Transcendental.QuantumGroup.ArgLikeArg

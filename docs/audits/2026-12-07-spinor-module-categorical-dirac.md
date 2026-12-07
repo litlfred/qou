@@ -78,12 +78,60 @@ operator is `D`; every axiom returns.
 
 B4 stands, with its premise now a theorem.
 
+## §5–§7 Follow-up (owner, 14:28Z: *"Try all with you what you can derive"*)
+
+Lean: [`QOU/QuantumGroup/PodlesSpinorDirac.lean`](../../folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorDirac.lean)
+(lean-direct, exit 0, no `sorry`, standard three axioms).
+
+### §5 The off-diagonal twisted derivations exist
+
+`OqSU2TwistedDerivations.lean` left open whether twisted derivations that are non-zero on `β` or `γ`
+exist. They do, over every commutative ring. A twisted derivation is the corner of an algebra map
+into upper-triangular `2 × 2` matrices, so it is enough to find four matrices satisfying the seven
+relations.
+
+| # | Statement | Lean | Label |
+|---|---|---|---|
+| T1 | `α ↦ [[1, a], [0, q⁻¹]]`, `β ↦ [[0, b], [0, 0]]`, `γ ↦ [[0, c], [0, 0]]`, `δ ↦ [[1, −qa], [0, q]]` satisfy all seven relations, for every `a, b, c`. | `twist_quad` | **Derived** |
+| T2 | The corner entry is an `(ε, χ_{q⁻¹})`-twisted derivation with values `(a, b, c, −qa)`. With `twistedDerivation_ext`, the twisted derivations at the pivotal twist form a free module of rank 3: the size of Woronowicz's 3D calculus. | `twistHom_lower`, `entry00_eq`, `entry11_eq`, `twistDer_leibniz` | **Derived** |
+
+### §6 A Dirac operator on the Podleś spinors
+
+| # | Statement | Lean | Label |
+|---|---|---|---|
+| T3 | The left-invariant fields `X = (id ⊗ φ)Δ` act by `α ↦ aα + cβ`, `β ↦ bα − qaβ`, `γ ↦ aγ + cδ`, `δ ↦ bγ − qaδ`. `X₊ = X_{(0,1,0)}` maps `F n → F (n + 2)` and `X₋ = X_{(0,0,1)}` maps `F n → F (n − 2)`. | `field_alpha` … `field_delta`, `field_shift`, `raise_shift`, `lower_shift` | **Derived** |
+| T4 | `D(x, y) = (X₊y, X₋x)` maps `F 1 ⊕ F (−1)` to itself and is odd for `Γ`. This is the shape of the Dąbrowski–Sitarz operator. | `dirac`, `dirac_podles`, `dirac_odd` | **Derived**; equality with Dąbrowski–Sitarz up to normalisation is not proved |
+| T5 | With this concrete `D`, the corpus operator satisfies `𝒟² = q⁻²D² + (ℏm)²`. | `podles_corpus_sq` | **Derived** |
+| T6 | `D² = 1` on the lowest spinors `α ∈ F 1` and `β ∈ F (−1)`, at every `q`. So on them `𝒟² = q⁻² + (ℏm)²`. | `dirac_sq_alpha`, `dirac_sq_beta` | **Derived** |
+
+### §7 The three lifts, side by side
+
+For left-invariant fields on a group with bi-invariant metric, the three Cartan–Schouten
+connections are `∇⁻_X Y = 0`, `∇⁰_X Y = ½[X, Y]` (Levi-Civita) and `∇⁺_X Y = [X, Y]`. Each lifts to
+spinors as `X + ρ(A_X)`, linear in `A`. So **twice the Levi-Civita lift is the sum of the orbital
+lift (`∇⁻`) and the Kosmann lift (`∇⁺`, the Lie derivative along the Killing field `ξ`)**. On the
+Podleś spinors the Kosmann lift is `0` (S3: they are its invariants) and the orbital lift is `Γ`
+(S2). So the Levi-Civita lift is `L` with `2L = Γ`. (Classical linear algebra; **Derived** at
+`q = 1`. Its `q`-version needs a `q`-Levi-Civita connection, which the corpus does not have:
+**Reading** for `q ≠ 1`.)
+
+| Lift | `m` on Podleś spinors | `𝒟` on `S²_q` | Even axiom | On `SU_q(2)` | Lean |
+|---|---|---|---|---|---|
+| Orbital `∂ ⊗ 1` | `1` | `q⁻¹D + ℏΓ`, `𝒟² = q⁻²D² + ℏ²` | fails by `2ℏ` | does not commute with `D` | `podles_corpus_sq`, `corpus_anticomm` |
+| Levi-Civita `∇^S_ξ` | `½` (`2L = Γ`) | `4𝒟² = 4q⁻²D² + ℏ²`, mass `ℏ/2` | fails by `ℏ` | does not commute with `D` | `corpus_sq_midpoint` |
+| Kosmann `L_ξ` | `0` | `q⁻¹D`: every algebraic axiom holds | holds | commutes with `D`; right `U_q` broken to its torus by `2ℏ` | `corpus_comm_right_raise` |
+
+On the lowest spinors (T6) the three give `𝒟² = q⁻² + ℏ²`, `q⁻² + ℏ²/4` and `q⁻²`. At `q = 1` all
+three are `D` (remark: classical recovery). No lift makes the corpus operator a DLSSV operator for
+`q ≠ 1`: the Kosmann lift keeps the Podleś axioms but still breaks the right symmetry on `SU_q(2)`,
+and the other two break the grading.
+
 ## Not done, and next steps
 
-1. Construct the Dąbrowski–Sitarz `D` on `F 1 ⊕ F (−1)` from the twisted derivations of
-   `OqSU2TwistedDerivations.lean`. The off-diagonal ones are not yet shown to exist there.
+1. Done in §5–§6: the twisted derivations exist and give `D`. Left: match it with
+   Dąbrowski–Sitarz's normalisation and compute its full spectrum (`D² = 1` is proved only on the
+   lowest spinors).
 2. Prove S3 as an equality (`F n` is exactly the `uⁿ`-eigenspace), using `OqSU2PBW`.
-3. Decide the lift `m` (orbital, Kosmann or spin connection). That choice decides whether the
-   corpus operator is massive on `S²_q`. It is the owner's call, because it changes what the
-   definition block means.
+3. All three lifts are now worked out (§7). Choosing one for the definition is still the owner's
+   call, because it changes what the definition block means.
 4. Do not change `def:categorical-dirac-operator` until (3) is decided.
