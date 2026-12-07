@@ -266,8 +266,13 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                    "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, "
                                    "lattice Green function s (G(0) - 1) with Watson's origin value; "
                                    "conditional on FccDiscretePoissonCoulombClass"),
-    "mirror_coulomb": ("Unclassified", MIRROR, "cell c = q₀²",
-                       "not yet classified"),
+    # 2026-12-07 owner card 13:37Z ("Coulomb only, show binding cost", issue #12889): production
+    # Coulomb is the FCC site sum for A >= 5 and the 0s q-Hankel ball at c = q0^2 for A <= 4.
+    "mirror_coulomb": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+                       "class SitePackedCharge",
+                       "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge "
+                       "(d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on "
+                       "CellFibreSteps (c = q0^2)"),
     # 2026-12-03 owner (thread: "wire up to accuracy.md"): c = q0^2, two meridian steps of the
     # unknot inside the exceptional divisor (holonomy q per step is the corpus fact; the step
     # count two is the conjecture). Non-blind: a comparison had pointed at c ~ q0^2.07. Issue #11005.
@@ -467,6 +472,7 @@ CONJECTURES: dict[str, list[str]] = {
     "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     "mirror_coulomb_cell_q0sq": ["conj:coulomb-cell-fibre-steps"],
+    "mirror_coulomb": ["conj:site-packed-charge", "conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "coulomb_3h_3he_fcc_poisson": ["conj:fcc-discrete-poisson-coulomb"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
@@ -556,6 +562,10 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
             "Open; settled together with A3 and A5."),
     "A15": ("Odd-odd N = Z sign (T → P label in the ladder)", "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
             "Open; derive the label from the isospin channel."),
+    "A16": ("`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 "
+            "(A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
+            "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
+            "Open: d not derived; owner card 2026-12-07, issue #12889."),
     "B1": ("Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
            "`QOU/MassTheory/MTower/ChainChartFactorisation.lean`, `ChainChartRecursion.lean`",
            "Open (`const_of_deficit_zero`, `exists_deficit_ne_zero`: it cannot be derived as is). Not on a scored row."),
@@ -595,9 +605,10 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
     "D8": ("`HbarDerivativeCarrier`: the ħ-derivative of the stripped log-mass is Vol/ħ²",
            "`QOU/Transcendental/MassTheory/HbarCarrier/Defs.lean`", "Open."),
 }
-# Production strong binding: every scored binding and rest-mass row passes through these. A10 (mirror
-# placement) is ruled to join them but is not wired on main, so it sits on no row here.
-_PROD = ["A1", "A2", "A3", "A4"]
+# Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
+# placement) is ruled to join them but is not wired on main, so it sits on no row here. A16 is the
+# production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).
+_PROD = ["A1", "A2", "A3", "A4", "A16"]
 # Mass and binding rows (calibration pins included, so their status shows), in scorecard order, with
 # the inventory items each rests on beyond the conjectures in CONJECTURES.
 RESTS_ON: dict[str, list[str]] = {
@@ -628,6 +639,7 @@ RESTS_ON: dict[str, list[str]] = {
     "coulomb_3h_3he_fcc_poisson": ["C3"],
     "mirror_coulomb_cell_q0sq": ["C3"],
     "mirror_coulomb_site_sum": ["C3", "A13"],
+    "mirror_coulomb": ["C3", "A16"],
     "mirror_coulomb_watson_fcc": ["C3"],
 }
 

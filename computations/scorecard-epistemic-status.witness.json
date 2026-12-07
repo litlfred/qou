@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-07T13:22:02.232621+00:00",
-  "commitSha": "69f31ae259fb7dbddf6b147714cbb17b34653b1e",
+  "computedAt": "2026-12-07T15:21:34.722021+00:00",
+  "commitSha": "cd55a1adeb85d8fd548825086aae444a2eeab509",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "bd8871f51b9f",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "59dd0e4371f4",
+  "scriptCommitSha": "cd55a1adeb85d8fd548825086aae444a2eeab509",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -371,6 +371,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A11"
         ],
         "name": "binding with Pauli ladder"
@@ -545,6 +546,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A11"
         ],
         "name": "beta-decay Q-values with Pauli ladder"
@@ -594,6 +596,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A11",
           "A12"
         ],
@@ -736,6 +739,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A8",
           "A9",
           "A15"
@@ -803,6 +807,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A8",
           "A9",
           "A15",
@@ -973,12 +978,30 @@
         "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
       },
       "mirror_coulomb": {
-        "status": "Unclassified",
-        "derivation_status": "unclassified",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/unclassified",
-        "basis": "computations/mirror-nuclei-coulomb-systematics.witness.json",
-        "basis_excerpt": "cell c = q₀²",
-        "gloss": "not yet classified"
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
+        "basis_excerpt": "class SitePackedCharge",
+        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "conjectures": [
+          {
+            "label": "conj:site-packed-charge",
+            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
+            "title": "Nuclear charge sits on packed sites one bond apart"
+          },
+          {
+            "label": "conj:coulomb-cell-fibre-steps",
+            "md": "folio/quantum-observable-universe/observations/coulomb-cell-fibre-steps.md",
+            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
+            "title": "The Coulomb cell is two meridian steps"
+          }
+        ],
+        "rests_on": [
+          "C3",
+          "A16"
+        ]
       },
       "mirror_coulomb_cell_q0sq": {
         "status": "Conditional",
@@ -1045,6 +1068,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A13"
         ]
       },
@@ -1075,6 +1099,7 @@
           "A2",
           "A3",
           "A4",
+          "A16",
           "A13",
           "A6",
           "A7"
@@ -1709,8 +1734,8 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 45,
-      "Unclassified": 9
+      "Conditional": 46,
+      "Unclassified": 8
     },
     "conditional_without_paper_conjecture": [],
     "mass_binding_inventory": {
@@ -1790,6 +1815,11 @@
           "item": "Odd-odd N = Z sign (T → P label in the ladder)",
           "where": "`docs/audits/2026-12-07-odd-odd-nz-sign.md`",
           "status": "Open; derive the label from the isospin channel."
+        },
+        "A16": {
+          "item": "`SitePackedCharge` in production: Coulomb for A ≥ 5 is the FCC site sum, spacing d = (3/2)λ̄_π, range λ̄_π/2 (A ≤ 4 keeps the 0s q-Hankel ball at c = q₀², `CellFibreSteps`)",
+          "where": "`QOU/Nuclear/CoulombSiteSum.lean`, `computations/coulomb_energy.py`",
+          "status": "Open: d not derived; owner card 2026-12-07, issue #12889."
         },
         "B1": {
           "item": "Mass tower chart R̂_k uses the centre average E_Z, which is not a trace; the per-bond sum is a definition",
@@ -1905,6 +1935,7 @@
         "coulomb_3h_3he_fcc_poisson",
         "mirror_coulomb_cell_q0sq",
         "mirror_coulomb_site_sum",
+        "mirror_coulomb",
         "mirror_coulomb_watson_fcc"
       ]
     }

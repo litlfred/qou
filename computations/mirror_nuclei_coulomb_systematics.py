@@ -14,6 +14,13 @@ above, bean qou-mm2j):
 
     ΔE_C = (f(A)/√(3/5))·(α ħc)·[Z_hi(Z_hi−1) − Z_lo(Z_lo−1)] / (λ̄_π·A^{1/3}).
 
+⚠ MODEL CHANGED 2026-12-07 (owner card 13:37Z, issue #12889). Production Coulomb is now the
+FCC site sum for A ≥ 5 (`coulomb_energy.site_sum_coulomb_energy_mev`: charges on the first A
+FCC sites at spacing (3/2)λ̄_π, Yukawa range λ̄_π/2, Conditional on `SitePackedCharge`); A = 3
+keeps the derived 0s q-Hankel ball at cell q₀². The formula above is the pre-2026-12-07 ball,
+still available as mirror_displacement_mev(..., shape="derived"). Under the ball the ratio rose
+with A (Pearson r = 0.924, 11 % spread); under the site sum it does not (see the witness).
+
 ⚠ LABEL CORRECTED 2026-11-27 (bean for the Coulomb/mirror scorecard rows). This
 docstring, the printed header, the witness description and the assertion source
 all said "r₀ = 1.2 fm — NO free parameter". Both halves were stale. Since
@@ -94,8 +101,8 @@ def split_ame(Z1, Z2, A):
 
 
 def main() -> int:
-    print("  Canonical Coulomb ΔE_C (Z(Z−1), shape_factor(A,'derived'): 0s q-Hankel at A≤4, "
-          "uniform ball at A≥5; R = q₀²·λ̄_π·A^{1/3} (cell c = q₀², owner 2026-12-04); computations/coulomb_energy.py).\n")
+    print("  Canonical Coulomb ΔE_C: 0s q-Hankel ball at cell q₀² for A≤4; FCC site sum (d = (3/2)λ̄_π, "
+          "Yukawa λ̄_π/2, SitePackedCharge) for A≥5 (owner card 2026-12-07); computations/coulomb_energy.py.\n")
     print(f"  {'pair':<11}{'A':>3}{'split_AME':>10}{'ΔE_C':>9}{'split/ΔE_C':>12}")
     ratios = []
     rows = []
@@ -137,7 +144,7 @@ def main() -> int:
     pct_better = mp.mpf(100) * (mp.mpf(1) - rms_about_line / rms_dev)
     pct_spread = mp.mpf(100) * rms_dev / mean_r
 
-    print("\n  TREND IN A (the ratio is NOT constant):")
+    print("\n  TREND IN A (significant under the old ball; tested again here):")
     print(f"    Pearson r = {mp.nstr(pearson_r, 4)}, t = {mp.nstr(t_stat, 4)} on {_n-2} dof "
           f"(crit 2.447 ⇒ p < 0.05)")
     print(f"    slope = {mp.nstr(_fr_mpf(_slope), 5)} per unit A; "
@@ -165,14 +172,15 @@ def main() -> int:
         wb = WitnessBuilder("mirror-nuclei-coulomb-systematics", engine="mpmath")
         wb.set_description(
             "The mirror binding split is Coulomb across the isobaric chain ³H/³He…³⁹K/³⁹Ca: "
-            "using the repo's canonical Coulomb displacement (Z(Z−1) self-energy, "
-            "coulomb_energy.shape_factor(A, 'derived') — derived 0s q-Hankel f = 0.520011 at "
-            "A <= 4, derived p-shell f(Z) for 5 <= A <= 16, classical uniform ball (3/5)^{3/2} above, bean qou-mm2j — with "
-            "R = q₀²·λ̄_π·A^{1/3}, λ̄_π = ℏc/m_π; cell c = q₀² (owner ruling 2026-12-04, Conditional on CellFibreSteps) and A^{1/3} "
-            "an ASSUMPTION), the ratio split_AME/ΔE_C has mean "
+            "using the repo's production Coulomb displacement (owner card 2026-12-07, issue #12889): "
+            "A = 3 the derived 0s q-Hankel ball f = 0.520011 at cell c = q₀² (Conditional on CellFibreSteps); "
+            "A >= 5 the FCC site sum, charges on the first A FCC sites at spacing (3/2)λ̄_π (NOT derived, "
+            "bean qou-mbfv), Yukawa range λ̄_π/2, isospin average Z(Z−1)S(A)/(A(A−1)) "
+            "(Conditional on SitePackedCharge), λ̄_π = ℏc/m_π; "
+            "the ratio split_AME/ΔE_C has mean "
             f"{mp.nstr(mean_r, 3)} ± {mp.nstr(rms_dev, 2)} across A=3–39. "
-            "THE RATIO IS NOT CONSTANT: it rises monotonically with A — "
-            f"Pearson r = {mp.nstr(pearson_r, 3)}, t = {mp.nstr(t_stat, 3)} on 6 dof (p < 0.05), "
+            "Trend in A (the old ball gave Pearson r = 0.924, t = 5.9): now "
+            f"Pearson r = {mp.nstr(pearson_r, 3)}, t = {mp.nstr(t_stat, 3)} on 6 dof (critical 2.447), "
             f"and a line beats the mean by {mp.nstr(pct_better, 2)}% in rms. "
             f"At A=3 (³H/³He, 0s q-Hankel shape) the ratio is {mp.nstr(ratio_at_A3, 3)}, "
             f"not the chain mean {mp.nstr(mean_r, 3)}. Scope-(a), no fitting."
@@ -193,23 +201,25 @@ def main() -> int:
             "rms_about_line": rms_about_line,
             "rms_about_mean": rms_dev,
             "ratio_at_A3": ratio_at_A3,
-            "note": ("The ratio is NOT constant in A; it rises monotonically. "
-                     "A=3 uses derived 0s q-Hankel f=0.520011; A=7..39 use uniform ball (3/5)^{3/2}. "
-                     "Quote the A you need, not ratio_mean."),
+            "note": ("A=3 uses the derived 0s q-Hankel ball at cell q₀²; A=7..39 use the FCC site sum "
+                     "(owner card 2026-12-07). Under the pre-2026-12-07 ball the ratio rose with A "
+                     "(r = 0.924); quote the A you need, not ratio_mean."),
         })
         wb.add_assertion(
             name="mirror_split_proportional_to_canonical_coulomb_all_A",
             computed=str(int(rms_dev / mean_r < mp.mpf("0.15"))), expected="1", tolerance=0,
-            source=(f"split_AME/ΔE_C(canonical shape_factor(A,'derived'), R=q₀²·λ̄_π·A^{{1/3}}) = "
+            source=(f"split_AME/ΔE_C(production Coulomb: A=3 q-Hankel ball at q₀², A>=5 FCC site sum) = "
                     f"{mp.nstr(mean_r, 4)} ± {mp.nstr(rms_dev, 3)} ({mp.nstr(pct_spread, 2)}% spread) "
                     "across 8 mirror pairs A=3–39 ⇒ the split is proportional to Coulomb ⇒ "
                     "the strong kernel must be charge-symmetric."))
         wb.add_assertion(
-            name="mirror_ratio_trends_monotonically_with_A",
-            computed=str(int(t_stat > mp.mpf("2.447"))), expected="1", tolerance=0,
+            name="mirror_ratio_no_significant_trend_in_A",
+            computed=str(int(abs(t_stat) < mp.mpf("2.447"))), expected="1", tolerance=0,
             source=(f"Pearson r = {mp.nstr(pearson_r, 4)} between split/ΔE_C and A over the 8 pairs; "
-                    f"t = {mp.nstr(t_stat, 4)} on 6 dof exceeds the 2.447 two-sided p=0.05 critical "
-                    f"value, and a straight line has rms {mp.nstr(rms_about_line, 4)} against the "
+                    f"|t| = {mp.nstr(abs(t_stat), 4)} on 6 dof against the 2.447 two-sided p=0.05 critical "
+                    "value (the pre-2026-12-07 ball gave t = 5.9, a significant rise; this assertion was "
+                    "mirror_ratio_trends_monotonically_with_A under that model). "
+                    f"A straight line has rms {mp.nstr(rms_about_line, 4)} against the "
                     f"mean's {mp.nstr(rms_dev, 4)}. At A=3 (0s q-Hankel) the ratio is {mp.nstr(ratio_at_A3, 4)}."))
         out = wb.save()
         print(f"\nWitness: {out}")
