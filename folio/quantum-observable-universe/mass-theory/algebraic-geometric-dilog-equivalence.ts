@@ -31,9 +31,9 @@ export default conjecture({
   ],
   authorNotes: [
     {
-      kind: "caveat",
+      kind: "status",
       date: "2026-12-07",
-      body: "**Superseded in part (bean `qou-z4ti`).** The equivalence is stated through the scalar density $\\rho_q = 1/\\hbar_q^2$, which the operator-valued mass endomorphism tower supersedes (see the banner in the prose). The statement is kept as written, pending a restatement decision by the owner.",
+      body: "Restated on the owner's card of 2026-12-07 15:51Z (\"Keep clauses 1-2, retire clause 3\"; bean `qou-z4ti`): clauses 1 (pole-to-tetrahedron bijection) and 2 (asymptotic Bloch–Wigner) stay; clause 3, the mass formula through the superseded scalar density $\\rho_q$, and the superseded banner were retired to fsh-guts (`retired-blocks/mass-theory/2026-12-07/algebraic-geometric-dilog-equivalence-clause3.md`). The Lean carrier never encoded clause 3.",
     },
     {
       kind: "note",
