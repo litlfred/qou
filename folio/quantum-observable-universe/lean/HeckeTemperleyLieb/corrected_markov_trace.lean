@@ -29,6 +29,7 @@ and `σ₁` is the maximal generator). Then `tr(σ₀σ₁σ₀) = h·z² + z`.
 Proof: cyclicity gives `tr(σ₀σ₁σ₀) = tr(σ₀²σ₁)`; Markov gives
 `z · tr(σ₀²)`; Hecke and linearity give `z · (h·z + 1)`. -/
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/corrected-markov-trace.md
 theorem corrected_markov_trace {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
     (tr : A →ₗ[R] R) (σ₀ σ₁ : A) (h z : R)
     (hecke : σ₀ * σ₀ = h • σ₀ + 1)

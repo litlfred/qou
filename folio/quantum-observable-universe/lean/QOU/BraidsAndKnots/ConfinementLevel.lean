@@ -73,8 +73,8 @@ theorem ConfinementLevel.unique {R : Type u} [CommRing R]
 
 /-- **Existence of the confinement level**, by well-ordering of `ℕ`.
 
-    The set `{ ℓ : T_w ∈ J^ℓ(q) }` is nonempty (it contains `m`, since
-    `J^m = H_n`), so it has a least element. -/
+    If the set `{ ℓ : T_w ∈ J^ℓ(q) }` is nonempty (hypothesis `h`), it has a least
+    element. Nonemptiness is not automatic: the filtration need not exhaust `H_n`. -/
 -- Ref: [leitner2026] braids-and-knots/confinement-level
 def ConfinementLevel.ofExists {R : Type u} [CommRing R]
     {valid : BraidDatum R → ℕ → Prop} {d : BraidDatum R}

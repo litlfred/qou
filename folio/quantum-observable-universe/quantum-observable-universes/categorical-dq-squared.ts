@@ -2,10 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
+    { kind: "note", body: "(Resolved 2026-12-07: QOU.CategoricalDqSquared.categorical_dq_squared now proves the expansion of d_q² over any commutative ring, and categorical_dq_squared_vanishes both vanishing cases.) Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:categorical-dq-squared",
-  lean: { ref: "qou:QOU.categorical_dq_squared",
+  lean: { ref: "qou:QOU.CategoricalDqSquared.categorical_dq_squared",
     validation: "not_checked",
   },
   title: "The square of $d_q$ and its vanishing cases",

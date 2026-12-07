@@ -1072,7 +1072,6 @@ export default chapter({
         "force-carrier-intertwining-correspondence",
         "alpha-shift-torus-knot",
         "alpha-shift-torus-knot-proof",
-        "alpha-shift-torus-knot-maximality",
         "alpha-shift-torus-knot-table-data",
         "binding-alpha-shift-extension",
         "binding-alpha-shift-extension-context",

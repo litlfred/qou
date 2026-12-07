@@ -18,8 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-rj-canonical-inner-product",
     "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
     "papers/quantum-observable-universe/blocks/def-frobenius-dual-h3",
-    "papers/quantum-observable-universe/blocks/def-demand-profile",
-    "papers/quantum-observable-universe/blocks/rem-knot-operator-selection-multichannel"
+    "papers/quantum-observable-universe/blocks/def-demand-profile"
   ],
   "text": "knot-operator-selection-proof.md",
   "provenance": "authored"
