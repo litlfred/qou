@@ -1,5 +1,6 @@
 -- Quantum Observable Universe — Lean 4 Formalization
 import QOU.MassTheory.LeptonBundleNahmTauR6L
+import QOU.MassTheory.LeptonBundleNahmTauSelector
 --
 import QOU.BringsSurface.QGenericBase
 import QOU.BringsSurface.QGenericBaseReal
@@ -241,6 +242,7 @@ import QOU.Core.WeightedBorelCoeff
 import QOU.Core.QPochhammerThetaTerm
 import QOU.Core.BalancedThetaRecentring
 import QOU.Core.CrossingDiscriminant
+import QOU.Core.QHankelPochhammer
 import QOU.Core.C1ConnectionAlgebraicIdentities
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Core.DigitTower
@@ -1467,6 +1469,7 @@ import QOU.Nuclear.ChiralityGradedCount
 import QOU.Nuclear.DTChiralityBarInvolutionLink
 import QOU.Nuclear.QuiverMirrorAutomorphismExcluded
 import QOU.Nuclear.FiveTwoSaddleCurve
+import QOU.Nuclear.FiveTwoSaddleRoots
 import QOU.Nuclear.FiveTwoStokesMatrixIdentities
 import QOU.Nuclear.FiveTwoSumRuleIntegrand
 import QOU.Transcendental.Nuclear.FiveTwoSumRuleIntegrandReal
@@ -2788,6 +2791,7 @@ import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MassVolDensity
 import QOU.Transcendental.MassTheory.SaddleOffsetZeroCut
+import QOU.Transcendental.MassTheory.LeptonBundleNahmTauSelector
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.TorusInflection
 import QOU.Transcendental.MassTheory.TorusInflectionReal
@@ -2937,6 +2941,8 @@ import QOU.MassTheory.MTower.ColourFidelity
 import QOU.MassTheory.MTower.ChainChartRecursion
 import QOU.MassTheory.MTower.ChainChartFactorisation
 import QOU.MassTheory.MTower.FilteredLocality
+import QOU.MassTheory.MTower.CableCut
+import QOU.MassTheory.MTower.LocalityRenewal
 import QOU.MassTheory.MTower.ColourWalkSortedWords
 import QOU.MassTheory.MTower.SlotDividedPower
 import QOU.MassTheory.MTower.ContactSpectralFunctional

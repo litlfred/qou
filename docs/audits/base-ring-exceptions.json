@@ -1158,6 +1158,11 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (101 errors; first: failed to synthesize HDiv ℕ ℕ F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "QOU/MassTheory/LeptonBundleNahmTauSelector.lean": {
+   "field-class": 1,
+   "pr": "qou-sdx4 (R6L complete-structure selector)",
+   "reason": "The one field section states facts about tauA, tauB, tauC, which LeptonBundleNahmTauR6L defines over a field (coefficients 3/2, 3/4, 9/4; that file is itself a field exception). The sign lemmas are already over an ordered commutative ring; restating the shapes needs the R6L datum restated first."
+  },
   "QOU/MassTheory/MTower/KenyonChainKron.lean": {
    "field-class": 3,
    "field-tactic": 6,
