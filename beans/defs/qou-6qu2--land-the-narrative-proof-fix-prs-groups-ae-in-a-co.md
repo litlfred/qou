@@ -32,3 +32,9 @@ All open ones are drafts.
 3. Mass cluster in order: #12920 → #12922 → #12923 → #12924 → #12913, regenerating definition-index.md at each step.
 4. #12933 last, rebased on the cluster, with its prop → rem renames re-applied to the uses[] lists the cluster rewrote.
 5. #12946 (group A, corrects 28 mass-theory statements) after #12933: it is stacked on #12903, #12913, #12918 and #12933, so retarget it to main once those merge, merge main in, and re-check its kind changes against #12920's prop → conj renames before the KG check.
+
+## 2026-12-07 16:05 update (stability thread)
+- Construction-history ruling applied: group B (#12920–#12924, main merged at 9c4af644b, KG pass), group E (no history text added), group D follow-up #12950 (24 pieces moved to fsh-guts) plus #12949 (π_V = contact projection card). Add #12949/#12950 to the independent tier.
+- Still carrying construction history, outside A–E scope: markov-trace-product-proof.ts, spectral-sequence-collapse-proof.ts, and some uses[] code comments (e.g. explicit-central-idempotent.ts).
+- ctype coverage guard PR #12955 (qou-odkf) ready for the merge queue; computations/*.py only, independent of the proof PRs.
+- Accuracy-scorecard pre-publish gate passes on clean main 9c4af644b (re-checked by this thread).
