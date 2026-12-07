@@ -48,9 +48,11 @@ this file says exactly by how much:
   `qDimObj` is **not** the pivotal unit row in a genuinely twisted ribbon category; it is the unit
   row divided by the twist eigenvalue.
 * `sMatrix_tensorUnit_right_eq_qDimObj_of_twist_id` — equality with `qDimObj X` **when `θ_X = 𝟙`**,
-  and `RibbonMTCInput.vacuumRow_S0_eq_sMatrix_of_twist_id`: under that hypothesis on the label's
-  simple object, `S_{0λ} = evalUnit(sMatrix 𝟙 (S λ)) / D`.  The hypothesis is in the statement
-  because it is needed: without it the RT vacuum row and the categorical S-matrix row differ by `θ_λ`.
+  so for a label whose twist is trivial the RT vacuum row `S_{0λ} = catQDim λ / D` of
+  `RibbonMTCInput` is `evalUnit(sMatrix 𝟙 (S λ)) / D`.  That one-line corollary is not stated here,
+  because `RibbonMTCInput` is over a `Field` and this file stays field-free (base-ring ratchet).
+  The hypothesis is needed: without it the RT vacuum row and the categorical S-matrix row differ by
+  `θ_λ`.
 
 ## Non-vacuity: symmetric categories
 
@@ -243,22 +245,3 @@ theorem sMatrix_eq_qDimObj_mul_of_symmetric (X Y : D) :
 end Symmetric
 
 end QOU.MathlibExt
-
-namespace QOU.BraidKnot.RibbonMTC.RibbonMTCInput
-
-open CategoryTheory MonoidalCategory
-open _root_.MathlibExt QOU.MathlibExt
-
-variable {ι C R : Type*} [Category C] [MonoidalCategory C] [BraidedCategory C]
-  [RightRigidCategory C] [BalancedCategory C] [Field R] (H : RibbonMTCInput ι C R)
-
-/-- **The RT vacuum row is the categorical S-matrix row, when the label's twist is trivial**:
-`S_{0λ} = evalUnit(S_{𝟙, S λ}) / D` for `θ_{S λ} = 𝟙`.  Without the hypothesis the two differ by
-the twist eigenvalue (`sMatrix_tensorUnit_right_eq_scalar_qDimObj`). -/
-theorem vacuumRow_S0_eq_sMatrix_of_twist_id (lam : ι)
-    (h : BalancedCategory.twist (H.S lam) = 𝟙 _) :
-    H.toVerlindeVacuumRow.S0 lam = H.evalUnit (sMatrix (𝟙_ C) (H.S lam)) / H.D := by
-  rw [vacuumRow_S0_eq_catQDim, sMatrix_tensorUnit_left_eq_qDimObj_of_twist_id _ h]
-  rfl
-
-end QOU.BraidKnot.RibbonMTC.RibbonMTCInput
