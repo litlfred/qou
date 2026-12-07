@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.GroupTheory.Perm.Basic
+import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Bridge A, `n`-body form: the ring-level part
@@ -14,6 +15,9 @@ its transport and monodromy.
   in `a, b`. Restated from a normed `ℂ`-algebra with `α β : ℂ`.
 * `quad_of_conj`: conjugation by a unit preserves a quadratic relation `Y² = a Y + b`, in any
   `R`-algebra (restated from a `ℂ`-algebra).
+* `FlavourHecke`, `flav`, `flavourHecke_of_matrix`: a three-strand matrix satisfying the Hecke
+  quadratic `G² = (q − q⁻¹) G + 1` acts on flavour vectors by a Hecke operator. Restated from a
+  field (`q⁻¹`) and `ℂ`-matrices to any commutative ring, with `q⁻¹` as `Ring.inverse q`.
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -48,5 +52,31 @@ theorem quad_of_conj (W : Bˣ) {X Y : B} (a b : R) (hW : (W : B) * X = Y * W)
     mul_one, Units.inv_mul, ← hX]
 
 end Quad
+
+/-! ## The flavour Hecke quadratic -/
+
+section Flavour
+
+/-- The flavour Hecke quadratic in Jimbo normalisation, over a commutative ring
+(`q⁻¹ = Ring.inverse q`). -/
+def FlavourHecke {K M : Type*} [CommRing K] [AddCommGroup M] [Module K M] (q : K)
+    (B : M →ₗ[K] M) : Prop :=
+  ∀ f, B (B f) = (q - Ring.inverse q) • B f + f
+
+/-- The flavour operator of a three-strand matrix, acting on `(R²)^{⊗3}` as vectors. -/
+noncomputable def flav {R : Type*} [CommRing R]
+    (G : Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) R) :
+    ((Fin 3 → Fin 2) → R) →ₗ[R] ((Fin 3 → Fin 2) → R) :=
+  Matrix.toLin' G
+
+theorem flavourHecke_of_matrix {R : Type*} [CommRing R] {q : R}
+    {G : Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) R}
+    (hG : G * G = (q - Ring.inverse q) • G + (1 : R) • (1 : Matrix (Fin 3 → Fin 2) (Fin 3 → Fin 2) R)) :
+    FlavourHecke q (flav G) := by
+  intro f
+  simp only [flav, Matrix.toLin'_apply, Matrix.mulVec_mulVec, hG, Matrix.add_mulVec,
+    Matrix.smul_mulVec, Matrix.one_mulVec, one_smul]
+
+end Flavour
 
 end QOU.Mass.BridgeAStokes
