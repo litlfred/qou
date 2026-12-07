@@ -84,7 +84,6 @@ therefore has valuation `≤ 1`. -/
 theorem valuation_trace_pow_le {K Γ₀ : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation K Γ₀) (B : Matrix n n K) (p : ℕ) (hp : 0 < p) (c : K) (hc : c ≠ 0)
     (hB : B ^ p = c • (1 : Matrix n n K)) : v B.trace ^ p ≤ v c := by
-  classical
   let L := AlgebraicClosure K
   let B' : Matrix n n L := B.map (algebraMap K L)
   have hB' : B' ^ p = (algebraMap K L c) • (1 : Matrix n n L) := by
@@ -419,7 +418,6 @@ theorem seminormalRep_gamma_pow (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootO
     seminormalRep q hq0 hq2 m hN (gamma q m) ^ (m + 1)
       = (q ^ (∑ c ∈ μ.cells, 2 * cellContent c)) •
           (1 : Matrix (QOU.Mathlib.StandardYoungTableau μ) (QOU.Mathlib.StandardYoungTableau μ) K) := by
-  classical
   have hprod : ∀ j, j ≤ m + 1 →
       seminormalRep q hq0 hq2 m hN (jmProd (heckeBraidFamily q m) j)
         = Matrix.diagonal (fun T : QOU.Mathlib.StandardYoungTableau μ =>
@@ -460,7 +458,6 @@ theorem valuation_character_torus_le (v : Valuation K Γ₀) (q : K) (hq0 : q �
     (hN : μ.cells.card = m + 1) :
     v (seminormalRep q hq0 hq2 m hN (gamma q m ^ k)).trace ^ (m + 1)
       ≤ v q ^ ((k : ℤ) * ∑ c ∈ μ.cells, 2 * cellContent c) := by
-  classical
   set N : ℤ := ∑ c ∈ μ.cells, 2 * cellContent c
   have hB : (seminormalRep q hq0 hq2 m hN (gamma q m ^ k)) ^ (m + 1)
       = (q ^ ((k : ℤ) * N)) •
@@ -530,7 +527,6 @@ theorem valuation_character_column (v : Valuation K Γ₀) (q : K) (hq0 : q ≠ 
     (hN : μ.cells.card = m + 1) (hcol : μ.rowLens = List.replicate (m + 1) 1) :
     v (seminormalRep q hq0 hq2 m hN (gamma q m ^ k)).trace ^ (m + 1)
       = v q ^ ((k : ℤ) * ∑ c ∈ μ.cells, 2 * cellContent c) := by
-  classical
   haveI := syt_column_subsingleton hcol
   obtain ⟨T⟩ := (inferInstance : Nonempty (QOU.Mathlib.StandardYoungTableau μ))
   set N : ℤ := ∑ c ∈ μ.cells, 2 * cellContent c
