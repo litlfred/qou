@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 <script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/pyhecke-native/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-17e0aaed.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="pyhecke_native" data-themes="" data-resource-suffix="" data-rustdoc-version="1.97.0 (2d8144b78 2026-07-07)" data-channel="1.97.0" data-search-js="search-fd9372ac.js" data-stringdex-js="stringdex-2da4960a.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-fcd733ba.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-f7c3ffd8.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/pyhecke_native/lib.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">pyhecke_native/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! PyO3 native acceleration layer for `pyhecke`.
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/pyhecke-native/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="pyhecke_native" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/pyhecke_native/lib.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">pyhecke_native/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! PyO3 native acceleration layer for `pyhecke`.
 <a href=#2 id=2 data-nosnippet>2</a>//!
 <a href=#3 id=3 data-nosnippet>3</a>//! Re-exposes the hottest hecke-engine kernels as a Python extension
 <a href=#4 id=4 data-nosnippet>4</a>//! module `pyhecke_native`. No NumPy dependency — returns nested
@@ -79,8 +79,8 @@
 <a href=#77 id=77 data-nosnippet>77</a>/// Takes the 6-element NF vector and optional `h` (defaults to
 <a href=#78 id=78 data-nosnippet>78</a>/// `hecke_h(q_0)` = q_0 - q_0^{-1}). Returns a new 6-element list.
 <a href=#79 id=79 data-nosnippet>79</a></span><span class="attr">#[pyfunction]
-<a href=#80 id=80 data-nosnippet>80</a>#[pyo3(signature = (nf, c, d, <span class="kw">gen</span>, h=<span class="prelude-val">None</span>))]
-<a href=#81 id=81 data-nosnippet>81</a></span><span class="kw">fn </span>hm(nf: Vec&lt;f64&gt;, c: f64, d: f64, <span class="kw">gen</span>: u8, h: <span class="prelude-ty">Option</span>&lt;f64&gt;) -&gt; PyResult&lt;Vec&lt;f64&gt;&gt; {
+<a href=#80 id=80 data-nosnippet>80</a>#[pyo3(signature = (nf, c, d, gen, h=<span class="prelude-val">None</span>))]
+<a href=#81 id=81 data-nosnippet>81</a></span><span class="kw">fn </span>hm(nf: Vec&lt;f64&gt;, c: f64, d: f64, gen: u8, h: <span class="prelude-ty">Option</span>&lt;f64&gt;) -&gt; PyResult&lt;Vec&lt;f64&gt;&gt; {
 <a href=#82 id=82 data-nosnippet>82</a>    <span class="kw">if </span>nf.len() != <span class="number">6 </span>{
 <a href=#83 id=83 data-nosnippet>83</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(pyo3::exceptions::PyValueError::new_err(
 <a href=#84 id=84 data-nosnippet>84</a>            <span class="macro">format!</span>(<span class="string">"nf must have exactly 6 elements, got {}"</span>, nf.len()),
@@ -88,7 +88,7 @@
 <a href=#86 id=86 data-nosnippet>86</a>    }
 <a href=#87 id=87 data-nosnippet>87</a>    <span class="kw">let </span>arr: [f64; <span class="number">6</span>] = [nf[<span class="number">0</span>], nf[<span class="number">1</span>], nf[<span class="number">2</span>], nf[<span class="number">3</span>], nf[<span class="number">4</span>], nf[<span class="number">5</span>]];
 <a href=#88 id=88 data-nosnippet>88</a>    <span class="kw">let </span>h_val = h.unwrap_or_else(|| gram::hecke_h(gram::Q_0));
-<a href=#89 id=89 data-nosnippet>89</a>    <span class="prelude-val">Ok</span>(gram::hm(<span class="kw-2">&amp;</span>arr, c, d, <span class="kw">gen</span>, h_val).to_vec())
+<a href=#89 id=89 data-nosnippet>89</a>    <span class="prelude-val">Ok</span>(gram::hm(<span class="kw-2">&amp;</span>arr, c, d, gen, h_val).to_vec())
 <a href=#90 id=90 data-nosnippet>90</a>}
 <a href=#91 id=91 data-nosnippet>91</a>
 <a href=#92 id=92 data-nosnippet>92</a><span class="doccomment">/// Markov trace of a 6-element NF vector at a given `q`.
@@ -766,8 +766,8 @@
 <a href=#764 id=764 data-nosnippet>764</a>    // of the braid (apply each generator on the right of the
 <a href=#765 id=765 data-nosnippet>765</a>    // identity) must have inversion-count equal to the word length.
 <a href=#766 id=766 data-nosnippet>766</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>perm: Vec&lt;usize&gt; = (<span class="number">0</span>..n_strands).collect();
-<a href=#767 id=767 data-nosnippet>767</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(<span class="kw">_</span>, <span class="kw">gen</span>) <span class="kw">in </span><span class="kw-2">&amp;</span>word {
-<a href=#768 id=768 data-nosnippet>768</a>        <span class="kw">let </span>i = (<span class="kw">gen as </span>usize).saturating_sub(<span class="number">1</span>);
+<a href=#767 id=767 data-nosnippet>767</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(<span class="kw">_</span>, gen) <span class="kw">in </span><span class="kw-2">&amp;</span>word {
+<a href=#768 id=768 data-nosnippet>768</a>        <span class="kw">let </span>i = (gen <span class="kw">as </span>usize).saturating_sub(<span class="number">1</span>);
 <a href=#769 id=769 data-nosnippet>769</a>        <span class="kw">if </span>i + <span class="number">1 </span>&lt; perm.len() {
 <a href=#770 id=770 data-nosnippet>770</a>            perm.swap(i, i + <span class="number">1</span>);
 <a href=#771 id=771 data-nosnippet>771</a>        }
@@ -955,14 +955,14 @@
 <a href=#953 id=953 data-nosnippet>953</a>    </span><span class="kw">let </span><span class="kw-2">mut </span>parsed: Vec&lt;Vec&lt;(Float, Float, usize)&gt;&gt; = Vec::with_capacity(steps.len());
 <a href=#954 id=954 data-nosnippet>954</a>    <span class="kw">for </span>chain <span class="kw">in </span><span class="kw-2">&amp;</span>steps {
 <a href=#955 id=955 data-nosnippet>955</a>        <span class="kw">let </span><span class="kw-2">mut </span>pc = Vec::with_capacity(chain.len());
-<a href=#956 id=956 data-nosnippet>956</a>        <span class="kw">for </span>(c_str, d_str, <span class="kw">gen</span>) <span class="kw">in </span>chain {
+<a href=#956 id=956 data-nosnippet>956</a>        <span class="kw">for </span>(c_str, d_str, gen) <span class="kw">in </span>chain {
 <a href=#957 id=957 data-nosnippet>957</a>            <span class="kw">let </span>c = Float::with_val(prec, Float::parse(c_str).map_err(|e| {
 <a href=#958 id=958 data-nosnippet>958</a>                pyo3::exceptions::PyValueError::new_err(<span class="macro">format!</span>(<span class="string">"bad c coefficient: {e}"</span>))
 <a href=#959 id=959 data-nosnippet>959</a>            })<span class="question-mark">?</span>);
 <a href=#960 id=960 data-nosnippet>960</a>            <span class="kw">let </span>d = Float::with_val(prec, Float::parse(d_str).map_err(|e| {
 <a href=#961 id=961 data-nosnippet>961</a>                pyo3::exceptions::PyValueError::new_err(<span class="macro">format!</span>(<span class="string">"bad d coefficient: {e}"</span>))
 <a href=#962 id=962 data-nosnippet>962</a>            })<span class="question-mark">?</span>);
-<a href=#963 id=963 data-nosnippet>963</a>            pc.push((c, d, <span class="kw-2">*</span><span class="kw">gen</span>));
+<a href=#963 id=963 data-nosnippet>963</a>            pc.push((c, d, <span class="kw-2">*</span>gen));
 <a href=#964 id=964 data-nosnippet>964</a>        }
 <a href=#965 id=965 data-nosnippet>965</a>        parsed.push(pc);
 <a href=#966 id=966 data-nosnippet>966</a>    }
@@ -1020,11 +1020,11 @@
 <a href=#1018 id=1018 data-nosnippet>1018</a>    <span class="kw">let </span>dim = sparse[<span class="number">0</span>].len();
 <a href=#1019 id=1019 data-nosnippet>1019</a>    <span class="kw">let </span>n_gens = sparse.len();
 <a href=#1020 id=1020 data-nosnippet>1020</a>    <span class="kw">for </span>chain <span class="kw">in </span>steps {
-<a href=#1021 id=1021 data-nosnippet>1021</a>        <span class="kw">for </span>(<span class="kw">_</span>, <span class="kw">_</span>, <span class="kw">gen</span>) <span class="kw">in </span>chain {
-<a href=#1022 id=1022 data-nosnippet>1022</a>            <span class="kw">if </span><span class="kw-2">*</span><span class="kw">gen </span>&gt;= n_gens {
+<a href=#1021 id=1021 data-nosnippet>1021</a>        <span class="kw">for </span>(<span class="kw">_</span>, <span class="kw">_</span>, gen) <span class="kw">in </span>chain {
+<a href=#1022 id=1022 data-nosnippet>1022</a>            <span class="kw">if </span><span class="kw-2">*</span>gen &gt;= n_gens {
 <a href=#1023 id=1023 data-nosnippet>1023</a>                <span class="kw">return </span><span class="prelude-val">Err</span>(<span class="macro">format!</span>(
 <a href=#1024 id=1024 data-nosnippet>1024</a>                    <span class="string">"generator index {} out of range (n_gens = {})"</span>,
-<a href=#1025 id=1025 data-nosnippet>1025</a>                    <span class="kw">gen</span>, n_gens
+<a href=#1025 id=1025 data-nosnippet>1025</a>                    gen, n_gens
 <a href=#1026 id=1026 data-nosnippet>1026</a>                ));
 <a href=#1027 id=1027 data-nosnippet>1027</a>            }
 <a href=#1028 id=1028 data-nosnippet>1028</a>        }
@@ -1059,8 +1059,8 @@
 <a href=#1057 id=1057 data-nosnippet>1057</a>            <span class="kw">let </span><span class="kw-2">mut </span>scratch: Vec&lt;Float&gt; = (<span class="number">0</span>..dim).map(|<span class="kw">_</span>| Float::new(prec)).collect();
 <a href=#1058 id=1058 data-nosnippet>1058</a>            <span class="kw">let </span><span class="kw-2">mut </span>tmp = Float::new(prec);
 <a href=#1059 id=1059 data-nosnippet>1059</a>            <span class="kw">let </span><span class="kw-2">mut </span>lhs = Float::new(prec);
-<a href=#1060 id=1060 data-nosnippet>1060</a>            <span class="kw">for </span>(c, d, <span class="kw">gen</span>) <span class="kw">in </span>chain {
-<a href=#1061 id=1061 data-nosnippet>1061</a>                <span class="kw">let </span>sigma = <span class="kw-2">&amp;</span>sparse[<span class="kw-2">*</span><span class="kw">gen</span>];
+<a href=#1060 id=1060 data-nosnippet>1060</a>            <span class="kw">for </span>(c, d, gen) <span class="kw">in </span>chain {
+<a href=#1061 id=1061 data-nosnippet>1061</a>                <span class="kw">let </span>sigma = <span class="kw-2">&amp;</span>sparse[<span class="kw-2">*</span>gen];
 <a href=#1062 id=1062 data-nosnippet>1062</a>                <span class="kw">for </span>row <span class="kw">in </span>m.iter_mut() {
 <a href=#1063 id=1063 data-nosnippet>1063</a>                    lp_row_update(row, <span class="kw-2">&amp;mut </span>scratch, <span class="kw-2">&amp;mut </span>tmp, <span class="kw-2">&amp;mut </span>lhs, sigma, c, d);
 <a href=#1064 id=1064 data-nosnippet>1064</a>                }
@@ -1077,8 +1077,8 @@
 <a href=#1075 id=1075 data-nosnippet>1075</a>                            (<span class="number">0</span>..dim).map(|<span class="kw">_</span>| Float::new(prec)).collect();
 <a href=#1076 id=1076 data-nosnippet>1076</a>                        <span class="kw">let </span><span class="kw-2">mut </span>tmp = Float::new(prec);
 <a href=#1077 id=1077 data-nosnippet>1077</a>                        <span class="kw">let </span><span class="kw-2">mut </span>lhs = Float::new(prec);
-<a href=#1078 id=1078 data-nosnippet>1078</a>                        <span class="kw">for </span>(c, d, <span class="kw">gen</span>) <span class="kw">in </span>chain {
-<a href=#1079 id=1079 data-nosnippet>1079</a>                            <span class="kw">let </span>sigma = <span class="kw-2">&amp;</span>sparse[<span class="kw-2">*</span><span class="kw">gen</span>];
+<a href=#1078 id=1078 data-nosnippet>1078</a>                        <span class="kw">for </span>(c, d, gen) <span class="kw">in </span>chain {
+<a href=#1079 id=1079 data-nosnippet>1079</a>                            <span class="kw">let </span>sigma = <span class="kw-2">&amp;</span>sparse[<span class="kw-2">*</span>gen];
 <a href=#1080 id=1080 data-nosnippet>1080</a>                            <span class="kw">for </span>row <span class="kw">in </span>block.iter_mut() {
 <a href=#1081 id=1081 data-nosnippet>1081</a>                                lp_row_update(
 <a href=#1082 id=1082 data-nosnippet>1082</a>                                    row, <span class="kw-2">&amp;mut </span>scratch, <span class="kw-2">&amp;mut </span>tmp, <span class="kw-2">&amp;mut </span>lhs, sigma, c, d,
@@ -2118,7 +2118,7 @@
 <a href=#2116 id=2116 data-nosnippet>2116</a>    // `Crossing::Sigma` / `SigmaInv` / `Averaged` for sign 1/-1/0.
 <a href=#2117 id=2117 data-nosnippet>2117</a>    </span><span class="kw">let </span>word_with_averaged: Vec&lt;wenzl_lr::CrossingPair&gt; = word
 <a href=#2118 id=2118 data-nosnippet>2118</a>        .iter()
-<a href=#2119 id=2119 data-nosnippet>2119</a>        .map(|<span class="kw-2">&amp;</span>(sign, <span class="kw">gen</span>)| {
+<a href=#2119 id=2119 data-nosnippet>2119</a>        .map(|<span class="kw-2">&amp;</span>(sign, gen)| {
 <a href=#2120 id=2120 data-nosnippet>2120</a>            <span class="kw">let </span>c = <span class="kw">match </span>sign {
 <a href=#2121 id=2121 data-nosnippet>2121</a>                <span class="number">1 </span>=&gt; wenzl_lr::Crossing::Sigma,
 <a href=#2122 id=2122 data-nosnippet>2122</a>                -<span class="number">1 </span>=&gt; wenzl_lr::Crossing::SigmaInv,
@@ -2129,7 +2129,7 @@
 <a href=#2127 id=2127 data-nosnippet>2127</a>                    sign
 <a href=#2128 id=2128 data-nosnippet>2128</a>                ),
 <a href=#2129 id=2129 data-nosnippet>2129</a>            };
-<a href=#2130 id=2130 data-nosnippet>2130</a>            (c, <span class="kw">gen</span>)
+<a href=#2130 id=2130 data-nosnippet>2130</a>            (c, gen)
 <a href=#2131 id=2131 data-nosnippet>2131</a>        })
 <a href=#2132 id=2132 data-nosnippet>2132</a>        .collect();
 <a href=#2133 id=2133 data-nosnippet>2133</a>    wenzl_lr::chi_lambda_canonical_all_partitions_f64(
@@ -2179,7 +2179,7 @@
 <a href=#2177 id=2177 data-nosnippet>2177</a>) -&gt; Vec&lt;(Vec&lt;usize&gt;, String)&gt; {
 <a href=#2178 id=2178 data-nosnippet>2178</a>    <span class="kw">let </span>word_with_averaged: Vec&lt;wenzl_lr::CrossingPair&gt; = word
 <a href=#2179 id=2179 data-nosnippet>2179</a>        .iter()
-<a href=#2180 id=2180 data-nosnippet>2180</a>        .map(|<span class="kw-2">&amp;</span>(sign, <span class="kw">gen</span>)| {
+<a href=#2180 id=2180 data-nosnippet>2180</a>        .map(|<span class="kw-2">&amp;</span>(sign, gen)| {
 <a href=#2181 id=2181 data-nosnippet>2181</a>            <span class="kw">let </span>c = <span class="kw">match </span>sign {
 <a href=#2182 id=2182 data-nosnippet>2182</a>                <span class="number">1 </span>=&gt; wenzl_lr::Crossing::Sigma,
 <a href=#2183 id=2183 data-nosnippet>2183</a>                -<span class="number">1 </span>=&gt; wenzl_lr::Crossing::SigmaInv,
@@ -2190,7 +2190,7 @@
 <a href=#2188 id=2188 data-nosnippet>2188</a>                    sign
 <a href=#2189 id=2189 data-nosnippet>2189</a>                ),
 <a href=#2190 id=2190 data-nosnippet>2190</a>            };
-<a href=#2191 id=2191 data-nosnippet>2191</a>            (c, <span class="kw">gen</span>)
+<a href=#2191 id=2191 data-nosnippet>2191</a>            (c, gen)
 <a href=#2192 id=2192 data-nosnippet>2192</a>        })
 <a href=#2193 id=2193 data-nosnippet>2193</a>        .collect();
 <a href=#2194 id=2194 data-nosnippet>2194</a>    <span class="comment">// `max_rows=Some(2)` skips shapes the convention-D Markov trace gives
@@ -2581,16 +2581,16 @@
 <a href=#2579 id=2579 data-nosnippet>2579</a>    legacy: bool,
 <a href=#2580 id=2580 data-nosnippet>2580</a>) -&gt; PyResult&lt;Vec&lt;(Vec&lt;usize&gt;, String)&gt;&gt; {
 <a href=#2581 id=2581 data-nosnippet>2581</a>    <span class="kw">let </span><span class="kw-2">mut </span>letters = Vec::with_capacity(word.len());
-<a href=#2582 id=2582 data-nosnippet>2582</a>    <span class="kw">for </span>(idx, <span class="kw-2">&amp;</span>(sign, <span class="kw">gen</span>)) <span class="kw">in </span>word.iter().enumerate() {
-<a href=#2583 id=2583 data-nosnippet>2583</a>        <span class="kw">if gen </span>== <span class="number">0 </span>|| <span class="kw">gen </span>&gt;= n_strands {
+<a href=#2582 id=2582 data-nosnippet>2582</a>    <span class="kw">for </span>(idx, <span class="kw-2">&amp;</span>(sign, gen)) <span class="kw">in </span>word.iter().enumerate() {
+<a href=#2583 id=2583 data-nosnippet>2583</a>        <span class="kw">if </span>gen == <span class="number">0 </span>|| gen &gt;= n_strands {
 <a href=#2584 id=2584 data-nosnippet>2584</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(pyo3::exceptions::PyValueError::new_err(<span class="macro">format!</span>(
 <a href=#2585 id=2585 data-nosnippet>2585</a>                <span class="string">"gb_nf_reduce_braid_letters_hybrid: generator {gen} out of range 1..{n_strands}"
 <a href=#2586 id=2586 data-nosnippet>2586</a>            </span>)));
 <a href=#2587 id=2587 data-nosnippet>2587</a>        }
 <a href=#2588 id=2588 data-nosnippet>2588</a>        <span class="kw">let </span>l = <span class="kw">match </span>sign {
-<a href=#2589 id=2589 data-nosnippet>2589</a>            <span class="number">1 </span>=&gt; gb_nf_reducer::BraidLetter::Pos(<span class="kw">gen</span>),
-<a href=#2590 id=2590 data-nosnippet>2590</a>            -<span class="number">1 </span>=&gt; gb_nf_reducer::BraidLetter::Inv(<span class="kw">gen</span>),
-<a href=#2591 id=2591 data-nosnippet>2591</a>            <span class="number">0 </span>=&gt; gb_nf_reducer::BraidLetter::Avg(<span class="kw">gen</span>),
+<a href=#2589 id=2589 data-nosnippet>2589</a>            <span class="number">1 </span>=&gt; gb_nf_reducer::BraidLetter::Pos(gen),
+<a href=#2590 id=2590 data-nosnippet>2590</a>            -<span class="number">1 </span>=&gt; gb_nf_reducer::BraidLetter::Inv(gen),
+<a href=#2591 id=2591 data-nosnippet>2591</a>            <span class="number">0 </span>=&gt; gb_nf_reducer::BraidLetter::Avg(gen),
 <a href=#2592 id=2592 data-nosnippet>2592</a>            <span class="kw">_ </span>=&gt; {
 <a href=#2593 id=2593 data-nosnippet>2593</a>                <span class="kw">return </span><span class="prelude-val">Err</span>(pyo3::exceptions::PyValueError::new_err(<span class="macro">format!</span>(
 <a href=#2594 id=2594 data-nosnippet>2594</a>                    <span class="string">"gb_nf_reduce_braid_letters_hybrid: invalid sign {sign} at index {idx}"

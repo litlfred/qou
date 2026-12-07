@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 1854,
+      "count": 1844,
       "unit": "open beans"
     }
   },
@@ -14265,14 +14265,14 @@
     {
       "id": "qou-2tcm",
       "title": "Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:51:31Z",
-      "updatedAt": "2026-12-04T18:45:00Z",
+      "updatedAt": "2026-12-07T13:47:20Z",
       "preview": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/9104 (no bean was named in it).\nMerged PRs that reference it: #9237, #9293, #9302.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n`scripts/precision-gates.sh` exits 1 on `main` at `1d70f8f89e",
       "file": "beans/defs/qou-2tcm--issue-9104-precision-gates-red-on-main-six-blocking-reds.md",
       "page": "qou-2tcm/"
@@ -20104,7 +20104,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T16:44:44Z",
-      "updatedAt": "2026-12-07T13:40:02Z",
+      "updatedAt": "2026-12-07T13:51:34Z",
       "preview": "Stated in #10363: a functional E[Θ] on contact CR 3-manifolds, natural in the categorical data, whose Euler–Lagrange equation with the q-action gives a field equation with coupling κ(q). Open: prove, refute, or narrow.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n## 2026-12-07 — claimed (thread \"De",
       "file": "beans/defs/qou-5fdx--gravity-b-prove-or-refute-conjgravitational-coupli.md",
       "page": "qou-5fdx/"
@@ -31634,14 +31634,14 @@
     {
       "id": "qou-adgd",
       "title": "GAP: ArchimedeanLimit on [-1,0), x=1 and x>1 (LiTwo is a tsum, so the class needs Re Li2 there)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-r9ih",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-15T18:12:20Z",
-      "updatedAt": "2026-11-29T10:26:49Z",
+      "updatedAt": "2026-12-07T14:55:00Z",
       "preview": "Issue #7942, PR #7946. ArchimedeanLimit is proved on (0,1) on main (DilogPartAConvergence.archimedeanLimit_Ioo). PR #7946 proves it FALSE for x < -1 (ArchimedeanLimitDomain.not_archimedeanLimit_of_lt_neg_one), because LiTwo is a tsum and is 0 when |x|>1 (not summable), while the q-product limit is not 0. Open: [-1,0) (the series converges; needs the alternating/Abel exchange), x=1 (zeta(2) boundar",
       "file": "beans/defs/qou-adgd--gap-archimedeanlimit-on-10-x1-and-x1-litwo-is-a-ts.md",
       "page": "qou-adgd/"
@@ -37951,14 +37951,14 @@
     {
       "id": "qou-cins",
       "title": "GAP S1: N-indexed Hecke tower as a MarkovTrace -- one R-algebra with g:N->A + growing H, from the IwahoriHecke type-A tower",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-12T11:54:27Z",
-      "updatedAt": "2026-12-04T18:33:43Z",
+      "updatedAt": "2026-12-07T13:41:55Z",
       "preview": "Parent: qou-0fmb (arc), under epic qou-08a2. Build a single R-algebra A with g:N->A + growing H:N->Subalgebra matching OcneanuTrace.MarkovTrace's tower shape, from IwahoriHecke (Defn.IwahoriHecke over type-A Coxeter S_infinity, or a DirectLimit of Hecke K q qi n via BraidTower.braidTower). Must carry h=q-q^-1 != 0 at every generator (so a finite model padded with g_n=1 FAILS: quad forces h=0). Thi",
       "file": "beans/defs/qou-cins--gap-s1-n-indexed-hecke-tower-as-a-markovtrace-one.md",
       "page": "qou-cins/"
@@ -40629,7 +40629,7 @@
     {
       "id": "qou-dke6",
       "title": "LP/SDP witnesses: 107 of 241 dual records are f64-era or unattributable; re-running moves residuals ~36 orders",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
@@ -40638,7 +40638,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-09-04T08:14:33Z",
-      "updatedAt": "2026-11-29T10:23:18Z",
+      "updatedAt": "2026-12-07T14:10:50Z",
       "preview": "Found while wiring `qou-fr4d` (certified LP duality residuals). NOT caused by\nthat change -- established by measurement, see the attribution test below.\n\n## The measurement\n\nScanning all 3488 tracked `computations/*.witness.json` for records carrying\nthe full LP/SDP dual field set (`y0_star`, `y_star`, `primal_obj`, `dual_obj`,\n`duality_gap`) -- 54 files, 241 records:\n\n    clarabel-mpfr        134",
       "file": "beans/defs/qou-dke6--lpsdp-witnesses-107-of-241-dual-records-are-f64-er.md",
       "page": "qou-dke6/"
@@ -47950,14 +47950,14 @@
     {
       "id": "qou-grph",
       "title": "qa-staleness never computes the `graph` hash, so all 9 graph-invalidated criteria are permanently stale by construction",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-29T16:10:00Z",
-      "updatedAt": "2026-11-29T10:23:20Z",
+      "updatedAt": "2026-12-07T14:02:06Z",
       "preview": "Found while draining `qou-g7z6`. Running `qa-sweep` over the\n`mass-endomorphism` chapter moved the detangler family the WRONG way —\n279 stale occurrences before, **1,134** after — while everything else\nimproved by 1,742. The regression is not a regression; it is a detector\nthat cannot report these criteria fresh under any circumstances.\n\n## The mechanism, confirmed end to end\n\n1. Nine criteria dec",
       "file": "beans/defs/qou-grph--qa-staleness-never-computes-the-graph-hash.md",
       "page": "qou-grph/"
@@ -48411,7 +48411,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-10T18:34:14Z",
-      "updatedAt": "2026-12-05T10:23:00Z",
+      "updatedAt": "2026-12-07T14:00:26Z",
       "preview": "sm-open-problems.md names this itself: hypercharge Y open, 'framework braid words\nper chiral fermion STILL MISSING'.\n\nThis is the real blocker, upstream of everything else on the T(t) front. Without a\nbraid word per chiral fermion there is nothing to read t off, so T(t) is a free\nlabel BY CONSTRUCTION -- which is exactly why the published battery returns a\ntautology (TwistBatteryVacuity.lean: the ",
       "file": "beans/defs/qou-h0zz--v6-braid-words-per-chiral-fermion-the-actual-block.md",
       "page": "qou-h0zz/"
@@ -52915,14 +52915,14 @@
     {
       "id": "qou-ix9e",
       "title": "De-axiomatise qSerreRewritingSystem far enough to prove its rules monic, discharging the hlc left hanging on ugb_pbw_corollary",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-1o8n",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T10:15:22Z",
-      "updatedAt": "2026-11-29T10:24:41Z",
+      "updatedAt": "2026-12-07T13:42:39Z",
       "preview": "---\n\n## 2026-08-10 — done, and it turned up a second false axiom\n\n`qSerreRewritingSystem` is a **definition**. The five q-Serre rules are built\nexplicitly (`qSerreRule1 … qSerreRule5`), each leading monomial is **proved**\n(`qSerre_lm_1 … qSerre_lm_5`), and `qSerre_rules_monic` discharges the `hlc`\nthat qou-lzoo deliberately left hanging on `ugb_pbw_corollary`. That was the\ntask; two defects fell o",
       "file": "beans/defs/qou-ix9e--de-axiomatise-qserrerewritingsystem-far-enough-to.md",
       "page": "qou-ix9e/"
@@ -57034,14 +57034,14 @@
     {
       "id": "qou-kl39",
       "title": "GAP: lepton number has no state->L map, so Y = B - L cannot be assembled",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-20sx",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T11:07:51Z",
-      "updatedAt": "2026-12-07T13:40:02Z",
+      "updatedAt": "2026-12-07T14:00:25Z",
       "preview": "Found 2026-08-09 while checking whether the corpus's existing lepton number closes\nthe L half of Y = B - L (proved requirement: HyperchargeBatteryReduction.lean).\n\nWHAT EXISTS (folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.*):\n  - .md: L := count of Skein smoothings on the nuclear normal form; prose table\n    assigning L to e-, e+, nu_e, nubar_e; 'hadrons carry L = ",
       "file": "beans/defs/qou-kl39--gap-lepton-number-has-no-state-l-map-so-y-b-l-cann.md",
       "page": "qou-kl39/"
@@ -64274,7 +64274,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-03T13:45:00Z",
-      "updatedAt": "2026-12-07T14:40:00Z",
+      "updatedAt": "2026-12-07T14:30:00Z",
       "preview": "Owner, 2026-12-01, verbatim: \"\\\"not proved here\\\" ---> we need to lean formalize all we rest upon, so its more that lean is pending/sorry\" and \"just say pending and link to rmk/section with explanation\". Source: docs/coordination/owner-rulings.md, row 2026-12-01 \"Site and paper presentation feedback (screenshots)\".\n\nQA class Q2 in folio/pipeline/qa-content-audit.ts: 42 hits (run 2026-12-03). Each ",
       "file": "beans/defs/qou-nnct--not-proved-here-say-pending-and-link-the-remark-qa.md",
       "page": "qou-nnct/"
@@ -73357,7 +73357,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-03T23:27:16Z",
-      "updatedAt": "2026-11-28T21:10:00Z",
+      "updatedAt": "2026-12-07T14:00:26Z",
       "preview": "Corpus #1 open item. The derivation chain:\n\nPROVED (Lean):\n1. Hecke category is ribbon → twist θ_λ = q^{c_λ} exists\n2. Per-strand twist datum t: {1,...,n} → Z is categorical\n3. T(t) and multiset {t₁,...,tₙ} are gauge-invariant\n4. Bar involution negates: T(t̄) = -T(t)\n5. Twist is INDEPENDENT of writhe (factorization criterion)\n\nBATTERY PASSED (T2b, witness):\n6. 10,000 candidate helon-style assignme",
       "file": "beans/defs/qou-qvpl--t2-second-crossing-invariant-hypercharge-via-ribbo.md",
       "page": "qou-qvpl/"
@@ -78506,14 +78506,14 @@
     {
       "id": "qou-ss88",
       "title": "S4: instantiate BraidedTower from IwahoriHecke + fire disjointBlock_of_braided (payoff; gated on S1-S3)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-59vq",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-12T11:54:27Z",
-      "updatedAt": "2026-12-04T18:26:48Z",
+      "updatedAt": "2026-12-07T13:42:39Z",
       "preview": "Parent: qou-0fmb, under qou-08a2. Gated on S1 (tower object), S2 (=qou-g8i1 Markov axioms), S3 (far). Instantiate QOU.MathlibExt.HeckeSandwichReduces.BraidedTower on the S1 MarkovTrace: quad from Defn.T_quadratic (h=q-q^-1), braid from Defn.T_braid, far from S3. Then disjointBlock_of_braided fires => qou-301d's disjoint-block/multiplicativity law holds UNCONDITIONALLY for the production Hecke trac",
       "file": "beans/defs/qou-ss88--s4-instantiate-braidedtower-from-iwahorihecke-fire.md",
       "page": "qou-ss88/"
@@ -79637,14 +79637,14 @@
     {
       "id": "qou-t7zg",
       "title": "GAP: Markov-trace axioms had forall-bound parameters that collapsed tr_M to zero",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-08T15:43:35Z",
-      "updatedAt": "2026-11-29T10:26:10Z",
+      "updatedAt": "2026-12-07T13:42:08Z",
       "preview": "## The defect\n\n`QOU/HeckeAlgebra/MarkovTrace.lean` carried\n\n```lean\naxiom MarkovTrace_markov_axiom :\n    ∀ {n : ℕ} (x : HeckeElement n) (z : ℝ),\n    markovTrace (n + 1) (heckeStab x) = z * markovTrace n x\n```\n\n`z` is `∀`-bound, so it can be instantiated twice:\n\n```\nz := 0  ⟹  markovTrace (n+1) (heckeStab x) = 0\nz := 1  ⟹  markovTrace (n+1) (heckeStab x) = markovTrace n x\n```\n\nhence **`markovTrace ",
       "file": "beans/defs/qou-t7zg--gap-markov-trace-axioms-had-forall-bound-parameter.md",
       "page": "qou-t7zg/"
@@ -82154,14 +82154,14 @@
     {
       "id": "qou-u2jg",
       "title": "KEYSTONE: convention D is the UNIQUE non-trivial Markov trace on H3 killing the antisymmetriser -- z is free at n=2, forced at n=3",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T16:17:25Z",
-      "updatedAt": "2026-11-29T10:26:09Z",
+      "updatedAt": "2026-12-07T13:41:55Z",
       "preview": "Branch: claude/anchor-followups-2026-08-08.\nLean: QOU/QBeta/TemperleyLiebTower.lean, section ConventionPinning. Sorry-free,\nlake build exit 0 no warnings, #print axioms clean on all six theorems\n(qint_three_term_pair needs only [propext, Quot.sound]).\n\n## THE RESULT\n\nImpose the three normalisations a Markov trace on H_3(q) must satisfy, in the\nWedderburn basis, with r a formal inverse for q:\n\n  tr",
       "file": "beans/defs/qou-u2jg--keystone-convention-d-is-the-unique-non-trivial-ma.md",
       "page": "qou-u2jg/"
@@ -87611,14 +87611,14 @@
     {
       "id": "qou-wapd",
       "title": "beta_ew_delta_I_321_and_wedderburn labels a Plancherel-weighted sum a 'Markov trace' — it sends the identity to 11.139, not 1",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-05T12:23:07Z",
-      "updatedAt": "2026-11-29T10:23:24Z",
+      "updatedAt": "2026-12-07T13:42:40Z",
       "preview": "## Finding, measured 2026-09-05 — `probes/beta_ew_weight_is_not_markov_probe.py` (4/4)\n\nFollow-on from `qou-oots`. That bean's consumer audit named\n`beta_ew_delta_I_321_and_wedderburn.py` as the ONE live non-harness file still\non the superseded `dim_q^2/[n]_q!` weight, and the obvious next step was to\nmigrate it to the now-canonical Molien. Reading it first turns up a PRIOR\nquestion that makes the",
       "file": "beans/defs/qou-wapd--beta-ew-delta-i-321-and-wedderburn-labels-a-planch.md",
       "page": "qou-wapd/"
@@ -88712,14 +88712,14 @@
     {
       "id": "qou-wqto",
       "title": "V9: chirality grading u_L vs u_R -- no braid word distinguishes them",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-10T18:57:48Z",
-      "updatedAt": "2026-12-07T13:40:03Z",
+      "updatedAt": "2026-12-07T14:00:26Z",
       "preview": "Y = B - L is a statement about the LEFT-HANDED sector\n(HyperchargeBatteryReduction.lean: LH is the only half with content; the RH half\nis entailed by Q). But the corpus has no braid word distinguishing u_L from u_R\n-- chirality is simply unrepresented. So 'the four LH rows come out right' is\ncurrently a statement about four fermions, not about their left-handed\nprojections. Without a chirality gra",
       "file": "beans/defs/qou-wqto--v9-chirality-grading-u-l-vs-u-r-no-braid-word-dist.md",
       "page": "qou-wqto/"
@@ -91672,14 +91672,14 @@
     {
       "id": "qou-xzd5",
       "title": "confinement_categorical: MarkovTraceContext has NO instance anywhere — may be vacuously true, not unclosable",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-rtxm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-09T11:07:51Z",
-      "updatedAt": "2026-11-29T10:25:09Z",
+      "updatedAt": "2026-12-07T13:42:08Z",
       "preview": "The last unresolved item from the qou-octr sweep (18 of 18 others refuted).\n`confinement_categorical` could **not** be attempted, and the reason turns out\nto be more interesting than the result would have been.\n\n## Why it is blocked\n\n`ConfinementCategoricalContext extends QOU.Shared.MarkovTraceContext`, whose\nfields are not data but *structure*:\n\n    R : Type u,  ringR : CommRing R,  invR : Inv R,",
       "file": "beans/defs/qou-xzd5--confinement-categorical-markovtracecontext-has-no.md",
       "page": "qou-xzd5/"
@@ -101867,6 +101867,12 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-dke6",
+      "blocks": "qou-s028",
+      "detail": "is completed but still blocks `qou-s028`, which is in-progress"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-eggf",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
@@ -102072,13 +102078,13 @@
         "status": "in-progress",
         "epics": 24,
         "total": 481,
-        "closed": 254,
-        "open": 218,
+        "closed": 261,
+        "open": 211,
         "inProgress": 6,
-        "todo": 212,
+        "todo": 205,
         "draft": 0,
         "unclassified": 9,
-        "share": 0.538135593220339,
+        "share": 0.5529661016949152,
         "page": "qou-rtxm/"
       },
       {
@@ -102138,8 +102144,8 @@
         "total": 523,
         "closed": 177,
         "open": 338,
-        "inProgress": 7,
-        "todo": 330,
+        "inProgress": 8,
+        "todo": 329,
         "draft": 1,
         "unclassified": 8,
         "share": 0.34368932038834954,
@@ -102152,13 +102158,13 @@
         "status": "in-progress",
         "epics": 11,
         "total": 287,
-        "closed": 120,
-        "open": 167,
-        "inProgress": 8,
+        "closed": 122,
+        "open": 165,
+        "inProgress": 6,
         "todo": 159,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4181184668989547,
+        "share": 0.4250871080139373,
         "page": "qou-0uga/"
       },
       {
@@ -102168,13 +102174,13 @@
         "status": "in-progress",
         "epics": 37,
         "total": 608,
-        "closed": 392,
-        "open": 216,
-        "inProgress": 29,
-        "todo": 185,
+        "closed": 393,
+        "open": 215,
+        "inProgress": 31,
+        "todo": 182,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6447368421052632,
+        "share": 0.6463815789473685,
         "page": "qou-5vkl/"
       },
       {
@@ -102195,8 +102201,8 @@
       }
     ],
     "orphanOpen": 58,
-    "openTotal": 1854,
-    "coveredOpen": 1785,
+    "openTotal": 1844,
+    "coveredOpen": 1775,
     "duplicateIds": 0
   }
 }

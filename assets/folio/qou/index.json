@@ -46934,8 +46934,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FieldWithOneElement/ProjectiveCount.lean",
-          "bytes": 3520,
-          "size": "3.4 KB"
+          "bytes": 3784,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean",
@@ -50049,8 +50049,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CableSymmetriserWeight.lean",
-          "bytes": 3110,
-          "size": "3.0 KB"
+          "bytes": 3135,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CableTransferCut.lean",
@@ -54224,8 +54224,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpinOrbitPremiseTanh.lean",
-          "bytes": 1362,
-          "size": "1.3 KB"
+          "bytes": 1734,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/SpinOrbitReadingsReduction.lean",
@@ -54594,7 +54594,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/UqSU4CasimirContentIdentity.lean",
-          "bytes": 7747,
+          "bytes": 7765,
           "size": "7.6 KB"
         },
         {
@@ -58674,13 +58674,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochDefectCalculus.lean",
-          "bytes": 11768,
-          "size": "11.5 KB"
+          "bytes": 2134,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochDefectCalculusInstance.lean",
-          "bytes": 1609,
-          "size": "1.6 KB"
+          "bytes": 3503,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochDefectExactJet.lean",
@@ -58689,8 +58689,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochDefectJetAssembly.lean",
-          "bytes": 18215,
-          "size": "17.8 KB"
+          "bytes": 1805,
+          "size": "1.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/BlochGroupComplex.lean",
@@ -60774,8 +60774,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Polylog/BernoulliJet.lean",
-          "bytes": 23824,
-          "size": "23.3 KB"
+          "bytes": 24145,
+          "size": "23.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/Polylog/Clausen.lean",

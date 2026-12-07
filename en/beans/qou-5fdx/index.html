@@ -21,7 +21,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:44:44Z",
-  "dcterms:modified": "2026-12-07T13:40:02Z",
+  "dcterms:modified": "2026-12-07T13:51:34Z",
   "dcterms:isPartOf": {
     "@id": "../qou-e5dy/",
     "dcterms:identifier": "qou-e5dy",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5fdx--gravity-b-prove-or-refute-conjgravitational-coupli.md"
   },
-  "dcterms:description": "Stated in #10363: a functional E[Θ] on contact CR 3-manifolds, natural in the categorical data, whose Euler–Lagrange equation with the q-action gives a field equation with coupling κ(q). Open: prove, refute, or narrow.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n## 2026-12-07 — claimed (thread \"Derive the Standard Model scope\", owner: \"Work all including the three generations\")"
+  "dcterms:description": "Stated in #10363: a functional E[Θ] on contact CR 3-manifolds, natural in the categorical data, whose Euler–Lagrange equation with the q-action gives a field equation with coupling κ(q). Open: prove, refute, or narrow.\n\nSource: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread \"File today's explorations under milestones\").\n\n## 2026-12-07 — claimed (thread \"Derive the Standard Model scope\", owner: \"Work all including the three generations\")\n\n## 2026-12-07 — refuted as stated (draft PR #12888)\n`QOU/Core/FeffermanFibreSourceObstruction.lean` (sorry-free, standard axioms): contracting G + Λg = κT with the null fibre generator K gives G(K,K) = κT(K,K); G(K,K) = Ric(K,K) = 1/2 on the Fefferman metric (Sparling–Graham Ric(K,K) > 0 in general), and every source pulled back from M has T(K,K) = 0. No κ, no Λ (`no_einstein_pulledBack`). The working source ½ξ⊗ξ is fibre-coupled (ξ(K) = 1). Narrowed route B (add a fibre-coupled term) is proposed in docs/audits/2026-12-07-gravity-route-b-fibre-obstruction.md; restating the conjecture block needs the owner."
 }
 </script>
 <style>
@@ -1191,7 +1191,7 @@ details.bb-more > .bb-log-list {
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-11-29T16:44:44Z">2026-11-29 16:44 UTC</time></span>
-      <span>Updated <time datetime="2026-12-07T13:40:02Z">2026-12-07 13:40 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T13:51:34Z">2026-12-07 13:51 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5fdx--gravity-b-prove-or-refute-conjgravitational-coupli.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-5fdx--gravity-b-prove-or-refute-conjgravitational-coupli.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1206,7 +1206,7 @@ details.bb-more > .bb-log-list {
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-e5dy/">EPIC: where Newton's constant enters QOU, and the gravitational-coupling routes A–E (2026-11-29)</a> <a href="../qou-e5dy/"><code>qou-e5dy</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-11-29T16:44:44Z">2026-11-29 16:44 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:40:02Z">2026-12-07 13:40 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:51:34Z">2026-12-07 13:51 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1223,6 +1223,8 @@ details.bb-more > .bb-log-list {
 <p>Stated in <a href="https://github.com/litlfred/qou/issues/10363">#10363</a>: a functional E[Θ] on contact CR 3-manifolds, natural in the categorical data, whose Euler–Lagrange equation with the q-action gives a field equation with coupling κ(q). Open: prove, refute, or narrow.</p>
 <p>Source: /mnt/project-files/gravity-newton-g-2026-11-29/report.md (filed 2026-11-29 by the thread "File today's explorations under milestones").</p>
 <h2>2026-12-07 — claimed (thread "Derive the Standard Model scope", owner: "Work all including the three generations")</h2>
+<h2>2026-12-07 — refuted as stated (draft <a href="https://github.com/litlfred/qou/pull/12888">PR #12888</a>)</h2>
+<p><code>QOU/Core/FeffermanFibreSourceObstruction.lean</code> (sorry-free, standard axioms): contracting G + Λg = κT with the null fibre generator K gives G(K,K) = κT(K,K); G(K,K) = Ric(K,K) = 1/2 on the Fefferman metric (Sparling–Graham Ric(K,K) > 0 in general), and every source pulled back from M has T(K,K) = 0. No κ, no Λ (<code>no_einstein_pulledBack</code>). The working source ½ξ⊗ξ is fibre-coupled (ξ(K) = 1). Narrowed route B (add a fibre-coupled term) is proposed in docs/audits/2026-12-07-gravity-route-b-fibre-obstruction.md; restating the conjecture block needs the owner.</p>
 
 
 </section>

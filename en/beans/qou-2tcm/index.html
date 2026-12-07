@@ -18,10 +18,10 @@
   "dcterms:identifier": "qou-2tcm",
   "dcterms:title": "Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T15:51:31Z",
-  "dcterms:modified": "2026-12-04T18:45:00Z",
+  "dcterms:modified": "2026-12-07T13:47:20Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",
@@ -30,7 +30,7 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2tcm--issue-9104-precision-gates-red-on-main-six-blocking-reds.md"
   },
-  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/9104 (no bean was named in it).\nMerged PRs that reference it: #9237, #9293, #9302.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n`scripts/precision-gates.sh` exits 1 on `main` at `1d70f8f89e` (2026-11-22). Reproduced locally; the same set was already red at the #8930 merge (`a28890cc0b`) and the q0 flip back to at least `f28b8067c4` (2026-11-20).\n\n| gate | what is new | root cause |\n|---|---|---|\n| q0-anchor flip | `hadron-knot-table.witness.json` anchor=muon, q0Value=1.10997859555733… (live muon 1.109978595642…) | witness computed at the retired pre-2026-08-22 muon pin; producer never re-run (repin sweep: TypeError; #8983: non-convergent, ne20/si28 fail Frobenius) |\n| q0-value drift | same witness, −0.0769 ppb | same |\n| q0-anchor refill | 56 newly unstamped witnesses (28 leray-dss probes, qbeta/probes cluster, others) | producers landed without a q0Anchor declaration |\n| never-raises-dps | `probes/he4_multi_gap_bond/he4_multi_gap_bond_probe.py` computes at dps 15 | no `set_compute_dps()` |\n| reference-literal | 7 typed q0 literals in `probes/mn_own_identity/*` and `probes/qbeta_energy_map/*` | typed copies of `Q_MP` / `q_muon_at()` |\n| witness-value copy | 8 typed witness values (qbeta_colour_gl6 / framed_gluon / gluon_strand_words, two others) | values typed instead of read from the witness |\n\nPlan: fix each at the producer (no baseline widening, no hand-edited JSON). The hadron-knot-table witness needs an owner decision because its producer cannot currently be re-run.\n\nWork: project thread \"Fix red precision gates on main\", session https://claude.ai/code/session_01Qmmkt7BsFU1kJyGSrrwHB7\n\n2026-12-04 triage (thread \"Fix repo hygiene beans from watch batch 1\"): kept open. scripts/precision-gates.sh on main 001b11413 (qou_substrate installed) exits 1 with 4 reds: q0-anchor refill ratchet, import-time dps ratchet, reference-literal ratchet, mpf json encoder ratchet. The gates that #9302 turned green have regressed, so this is not settled.\n\n2026-12-04 (thread \"Fix repo hygiene beans from watch batch 1\"): Same as qou-rlqb: PR #11439.\n2026-12-04 21:30Z: PR #11439 merged (all 4 reds fixed at the producer, plus q_ilp ehrhart 'seconds' -> durationSeconds for the raw-float64 ratchet). Still red on main: 'mixed mpf/f64 -> serializer', with 3 candidates in computations/probes/shell_coulomb_attribution/ (folded_yukawa, kruppa_radius, two_strand_range) from PR #11336. Routed to that thread for a verdict (carry mpmath through, or mark float64-intentional). Close once that lands and precision-gates.sh exits 0."
+  "dcterms:description": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/9104 (no bean was named in it).\nMerged PRs that reference it: #9237, #9293, #9302.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n`scripts/precision-gates.sh` exits 1 on `main` at `1d70f8f89e` (2026-11-22). Reproduced locally; the same set was already red at the #8930 merge (`a28890cc0b`) and the q0 flip back to at least `f28b8067c4` (2026-11-20).\n\n| gate | what is new | root cause |\n|---|---|---|\n| q0-anchor flip | `hadron-knot-table.witness.json` anchor=muon, q0Value=1.10997859555733… (live muon 1.109978595642…) | witness computed at the retired pre-2026-08-22 muon pin; producer never re-run (repin sweep: TypeError; #8983: non-convergent, ne20/si28 fail Frobenius) |\n| q0-value drift | same witness, −0.0769 ppb | same |\n| q0-anchor refill | 56 newly unstamped witnesses (28 leray-dss probes, qbeta/probes cluster, others) | producers landed without a q0Anchor declaration |\n| never-raises-dps | `probes/he4_multi_gap_bond/he4_multi_gap_bond_probe.py` computes at dps 15 | no `set_compute_dps()` |\n| reference-literal | 7 typed q0 literals in `probes/mn_own_identity/*` and `probes/qbeta_energy_map/*` | typed copies of `Q_MP` / `q_muon_at()` |\n| witness-value copy | 8 typed witness values (qbeta_colour_gl6 / framed_gluon / gluon_strand_words, two others) | values typed instead of read from the witness |\n\nPlan: fix each at the producer (no baseline widening, no hand-edited JSON). The hadron-knot-table witness needs an owner decision because its producer cannot currently be re-run.\n\nWork: project thread \"Fix red precision gates on main\", session https://claude.ai/code/session_01Qmmkt7BsFU1kJyGSrrwHB7\n\n2026-12-04 triage (thread \"Fix repo hygiene beans from watch batch 1\"): kept open. scripts/precision-gates.sh on main 001b11413 (qou_substrate installed) exits 1 with 4 reds: q0-anchor refill ratchet, import-time dps ratchet, reference-literal ratchet, mpf json encoder ratchet. The gates that #9302 turned green have regressed, so this is not settled.\n\n2026-12-04 (thread \"Fix repo hygiene beans from watch batch 1\"): Same as qou-rlqb: PR #11439.\n2026-12-04 21:30Z: PR #11439 merged (all 4 reds fixed at the producer, plus q_ilp ehrhart 'seconds' -> durationSeconds for the raw-float64 ratchet). Still red on main: 'mixed mpf/f64 -> serializer', with 3 candidates in computations/probes/shell_coulomb_attribution/ (folded_yukawa, kruppa_radius, two_strand_range) from PR #11336. Routed to that thread for a verdict (carry mpmath through, or mark float64-intentional). Close once that lands and precision-gates.sh exits 0.\n\n## 2026-12-07 13:55Z — claimed (thread \"Restore repository stability\", milestone sibling for qou-5vkl)\nscripts/precision-gates.sh on main e38f29984 exits 1 with 8 reds, all from probes landed since 12-04: q0-anchor refill (32 new), import-time dps (3), never-raises-dps (1), module-const precision (1 lossy), raw-float64 (8 witnesses), reference-literal (16), mpf json encoder (39 bare json.dump files), mixed mpf/f64 (2 candidates). Fixing at the producer on branch claude/precision-gates-drain-2026-12-07.\nSession: https://claude.ai/code/session_01Qmmkt4oEAWmqF4GsWrzvEe"
 }
 </script>
 <style>
@@ -1184,14 +1184,14 @@ details.bb-more > .bb-log-list {
   <div class="bb-badges">
     <span class="bb-pill is-id">qou-2tcm</span>
     <span class="bb-pill is-type is-task">story</span>
-    <span class="bb-pill is-status is-todo">todo</span>
+    <span class="bb-pill is-status is-in-progress">in progress</span>
     <span class="bb-pill is-priority is-prio-normal">priority: normal</span>
   </div>
   <h1>Issue #9104: Precision gates red on main: six blocking reds (q0 flip/drift, q0 refill, dps, reference-literal, value-copy)</h1>
   <div class="bb-toolbar">
     <div class="bb-stamps">
       <span>Created <time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></span>
-      <span>Updated <time datetime="2026-12-04T18:45:00Z">2026-12-04 18:45 UTC</time></span>
+      <span>Updated <time datetime="2026-12-07T13:47:20Z">2026-12-07 13:47 UTC</time></span>
     </div>
     <div class="bb-actions"><a class="fa-workplan-action" href="https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2tcm--issue-9104-precision-gates-red-on-main-six-blocking-reds.md">Source</a><a class="fa-workplan-action" href="https://github.com/litlfred/qou/edit/cat/cat-harness/beans/beans/defs/qou-2tcm--issue-9104-precision-gates-red-on-main-six-blocking-reds.md">Edit</a><a class="fa-workplan-action" href="index.jsonld">JSON-LD</a></div>
   </div>
@@ -1201,12 +1201,12 @@ details.bb-more > .bb-log-list {
     <h2 class="fa-workplan-panel-title">Details</h2>
     <table class="bb-meta"><tbody>
       <tr><th scope="row">Id</th><td><code>qou-2tcm</code></td></tr>
-      <tr><th scope="row">Status</th><td>todo</td></tr>
+      <tr><th scope="row">Status</th><td>in progress</td></tr>
       <tr><th scope="row">Type</th><td>story</td></tr>
       <tr><th scope="row">Priority</th><td>normal</td></tr>
       <tr><th scope="row">Part of</th><td><a href="../qou-5vkl/">Stability</a> <a href="../qou-5vkl/"><code>qou-5vkl</code></a></td></tr>
       <tr><th scope="row">Created</th><td><time datetime="2026-12-04T15:51:31Z">2026-12-04 15:51 UTC</time></td></tr>
-      <tr><th scope="row">Updated</th><td><time datetime="2026-12-04T18:45:00Z">2026-12-04 18:45 UTC</time></td></tr>
+      <tr><th scope="row">Updated</th><td><time datetime="2026-12-07T13:47:20Z">2026-12-07 13:47 UTC</time></td></tr>
     </tbody></table>
   </section>
   <section class="fa-workplan-panel" aria-label="Dependencies">
@@ -1272,6 +1272,9 @@ completed and close the issue. Otherwise record what is still open here.</p>
 <p>2026-12-04 triage (thread "Fix repo hygiene beans from watch batch 1"): kept open. scripts/precision-gates.sh on main 001b11413 (qou_substrate installed) exits 1 with 4 reds: q0-anchor refill ratchet, import-time dps ratchet, reference-literal ratchet, mpf json encoder ratchet. The gates that <a href="https://github.com/litlfred/qou/issues/9302">#9302</a> turned green have regressed, so this is not settled.</p>
 <p>2026-12-04 (thread "Fix repo hygiene beans from watch batch 1"): Same as <a href="../qou-rlqb/">qou-rlqb</a>: <a href="https://github.com/litlfred/qou/pull/11439">PR #11439</a>.
 2026-12-04 21:30Z: <a href="https://github.com/litlfred/qou/pull/11439">PR #11439</a> merged (all 4 reds fixed at the producer, plus q_ilp ehrhart 'seconds' -> durationSeconds for the raw-float64 ratchet). Still red on main: 'mixed mpf/f64 -> serializer', with 3 candidates in computations/probes/shell_coulomb_attribution/ (folded_yukawa, kruppa_radius, two_strand_range) from <a href="https://github.com/litlfred/qou/pull/11336">PR #11336</a>. Routed to that thread for a verdict (carry mpmath through, or mark float64-intentional). Close once that lands and precision-gates.sh exits 0.</p>
+<h2>2026-12-07 13:55Z — claimed (thread "Restore repository stability", milestone sibling for <a href="../qou-5vkl/">qou-5vkl</a>)</h2>
+<p>scripts/precision-gates.sh on main e38f29984 exits 1 with 8 reds, all from probes landed since 12-04: q0-anchor refill (32 new), import-time dps (3), never-raises-dps (1), module-const precision (1 lossy), raw-float64 (8 witnesses), reference-literal (16), mpf json encoder (39 bare json.dump files), mixed mpf/f64 (2 candidates). Fixing at the producer on branch claude/precision-gates-drain-2026-12-07.
+Session: <a href="https://claude.ai/code/session_01Qmmkt4oEAWmqF4GsWrzvEe">https://claude.ai/code/session_01Qmmkt4oEAWmqF4GsWrzvEe</a></p>
 
 
 </section>
