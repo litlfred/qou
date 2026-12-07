@@ -209,6 +209,23 @@
         "reviewed_at": "2026-12-07T14:52:11.000Z",
         "reviewed_sha": "ce43099caef9af90a2e8f35443170a8fd38dc6bd",
         "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument (smoothing deletes letters; terms indexed by 0, 1, 2 crossings) given inline."
+      },
+      {
+        "field_hash": {
+          "md": "7a9fd1cfe923",
+          "ts": "53ede04c05f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:01:15.000Z",
+        "reviewed_sha": "31ae151480c1d15b705c215b021b124aaa4c9576",
+        "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument given inline. Re-stamped after a link-only edit and adding interprets."
       }
     ],
     "proof-no-decide-masking": [
@@ -489,6 +506,23 @@
         "reviewed_at": "2026-12-07T14:52:10.000Z",
         "reviewed_sha": "ce43099caef9af90a2e8f35443170a8fd38dc6bd",
         "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument (smoothing deletes letters; terms indexed by 0, 1, 2 crossings) given inline."
+      },
+      {
+        "field_hash": {
+          "md": "7a9fd1cfe923",
+          "ts": "53ede04c05f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:01:15.000Z",
+        "reviewed_sha": "31ae151480c1d15b705c215b021b124aaa4c9576",
+        "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument given inline. Re-stamped after a link-only edit and adding interprets."
       }
     ],
     "da-vacuous": [
@@ -843,6 +877,23 @@
         "reviewed_at": "2026-12-07T14:52:11.000Z",
         "reviewed_sha": "ce43099caef9af90a2e8f35443170a8fd38dc6bd",
         "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument (smoothing deletes letters; terms indexed by 0, 1, 2 crossings) given inline."
+      },
+      {
+        "field_hash": {
+          "md": "7a9fd1cfe923",
+          "ts": "53ede04c05f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T15:01:15.000Z",
+        "reviewed_sha": "31ae151480c1d15b705c215b021b124aaa4c9576",
+        "evidence": "Reclassified to a conditional remark (owner-approved). The false ground-ring sentence is replaced by the correct statement that Li_2^q coefficients 1/(m[m]_q) and the square root of the Frobenius norm put the summands outside Z[q^{±1/2}]; the identity is stated only under pentagon ascension, named as an unproved hypothesis, with the grading argument given inline. Re-stamped after a link-only edit and adding interprets."
       }
     ],
     "expo-milnor-clarity": [

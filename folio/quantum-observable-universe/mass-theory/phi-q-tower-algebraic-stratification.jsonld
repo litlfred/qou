@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower",
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
   "cites": [
     "references/shirshov1962",
     "references/jones1987"
