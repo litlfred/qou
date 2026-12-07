@@ -1,7 +1,7 @@
 ---
 # qou-wqto
 title: 'V9: chirality grading u_L vs u_R -- no braid word distinguishes them'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -9,7 +9,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-08-10T18:57:48Z
-updated_at: 2026-12-04T06:54:26Z
+updated_at: 2026-12-07T13:40:03Z
 parent: qou-8lxd
 ---
 
@@ -505,3 +505,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed o
 2026-11-27 (PR #9674): StrandSlotSeparatesGen1.lean, sorry-free. The strand slot (colour strand in 5̄; colour∧3, colour∧4, colour∧colour pair in Λ²5) plus a dual flag separates the 8 gen-1 quark states and reproduces their charges at α=1/6; the dual flag is the helicity (chirality xor particle). This supplies V9's open label, conditional on the Georgi-Glashow slot assignment (a definition, not derived). Why the slot assignment holds stays open.
 
 2026-12-04 (PR 11197 audit Addendum 3): with Bring's S5 on the hyperplane S^3 and the photon's Hopf dictionary (ChiralityPolarizationHopf), the global L/R bit equals the choice of basepoint S5-orbit: 4-simplex vertices (1,1,1,1,-4) vs antivertices. Derived; does not fix the bit.
+
+## 2026-12-07 — claimed (thread "Derive the Standard Model scope", owner: "Work all including the three generations")
