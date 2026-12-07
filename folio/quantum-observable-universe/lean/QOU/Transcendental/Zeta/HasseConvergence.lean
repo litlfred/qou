@@ -143,6 +143,26 @@ theorem norm_tailTerm_le (k : ℕ) {s : ℂ} (hk : 0 ≤ s.re + k) (i : ℕ) :
     ‖tailTerm k s i‖ ≤ (∏ l ∈ range k, ‖s + l‖) * ((i : ℝ) + 1) ^ (-(s.re + k)) :=
   QOU.Transcendental.Zeta.SondowBound.norm_fwdDiff_cpow_le k (by positivity) hk
 
+/-- **The tail term bound, by the triangle inequality** (no analysis): if `‖b_i(w)‖ ≤ M_i`
+then `‖2^{−j−k−1} Δ_{j+k}(w)‖ ≤ 2^{−k} · 2^{−j−1} Σ_{i ≤ j} C(j,i) M_i`, since
+`Δ_{j+k}(w) = Δ_j b(w)`. -/
+theorem norm_term_le (k : ℕ) {w : ℂ} {M : ℕ → ℝ} (hb : ∀ i, ‖tailTerm k w i‖ ≤ M i) (j : ℕ) :
+    ‖(1 / 2 : ℂ) ^ (j + k + 1) * delta (j + k) w‖
+      ≤ (1 / 2 : ℝ) ^ k * ((1 / 2 : ℝ) ^ (j + 1) *
+        ∑ i ∈ Finset.range (j + 1), (j.choose i : ℝ) * M i) := by
+  have hd : delta (j + k) w = QOU.Core.NewtonDifference.fwdDiff j (tailTerm k w) := by
+    rw [delta, QOU.Core.NewtonDifference.fwdDiff_add]
+    refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) j) (funext fun i => ?_)
+    simp only [tailTerm]
+    refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) k) (funext fun l => ?_)
+    push_cast; ring_nf
+  rw [hd, show j + k + 1 = k + (j + 1) by omega, pow_add, mul_assoc, norm_mul, norm_mul,
+    norm_pow, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
+  refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) (by positivity)
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, Complex.norm_natCast]
+  exact mul_le_mul_of_nonneg_left (hb i) (by positivity)
+
 /-- **The tail of the Hasse series** (Sondow's continuation formula). For `Re s + k > 1`,
 `Σ_j 2^{−j−1} Δ_{j+k}(s) = Σ_i (−1)^i b_i(s)`, with `b_i(s)` absolutely summable. -/
 theorem hasSum_hasse_tail (k : ℕ) {s : ℂ} (hk : 1 < s.re + k) :

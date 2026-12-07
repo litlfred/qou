@@ -87,35 +87,10 @@ structure ContinuationInputs where
   /-- (H5) Mathlib's `ζ` is holomorphic off `1` (only for comparison with `riemannZeta`). -/
   zeta_holo : ∀ {s : ℂ}, s ≠ 1 → DifferentiableAt ℂ riemannZeta s
 
-/-- **The tail term bound, by the triangle inequality** (no analysis): if `‖b_i(w)‖ ≤ M_i`
-then `‖2^{−j−k−1} Δ_{j+k}(w)‖ ≤ 2^{−k} · 2^{−j−1} Σ_{i ≤ j} C(j,i) M_i`, since
-`Δ_{j+k}(w) = Δ_j b(w)`. -/
-theorem norm_term_le (k : ℕ) {w : ℂ} {M : ℕ → ℝ} (hb : ∀ i, ‖tailTerm k w i‖ ≤ M i) (j : ℕ) :
-    ‖(1 / 2 : ℂ) ^ (j + k + 1) * delta (j + k) w‖
-      ≤ (1 / 2 : ℝ) ^ k * ((1 / 2 : ℝ) ^ (j + 1) *
-        ∑ i ∈ Finset.range (j + 1), (j.choose i : ℝ) * M i) := by
-  have hd : delta (j + k) w = QOU.Core.NewtonDifference.fwdDiff j (tailTerm k w) := by
-    rw [delta, QOU.Core.NewtonDifference.fwdDiff_add]
-    refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) j) (funext fun i => ?_)
-    simp only [tailTerm]
-    refine congrArg (QOU.Core.NewtonDifference.fwdDiff (R := ℂ) k) (funext fun l => ?_)
-    push_cast; ring_nf
-  rw [hd, show j + k + 1 = k + (j + 1) by omega, pow_add, mul_assoc, norm_mul, norm_mul,
-    norm_pow, norm_pow, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]
-  refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ (by positivity)) (by positivity)
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
-  rw [norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul, Complex.norm_natCast]
-  exact mul_le_mul_of_nonneg_left (hb i) (by positivity)
-
 namespace ContinuationInputs
 
 variable (I : ContinuationInputs)
 include I
-
-/-- (H1) at the Hasse points `x = i + 1`. -/
-theorem norm_tailTerm_le (k : ℕ) {s : ℂ} (hk : 0 ≤ s.re + k) (i : ℕ) :
-    ‖tailTerm k s i‖ ≤ (∏ l ∈ Finset.range k, ‖s + l‖) * ((i : ℝ) + 1) ^ (-(s.re + k)) :=
-  I.sondow k (by positivity) hk
 
 /-- **The Euler majorant is summable** (uses (H1′)): for `M ≥ 0` summable,
 `j ↦ 2^{−j−1} Σ_{i ≤ j} C(j,i) M_i` is summable. -/
@@ -156,7 +131,7 @@ theorem summable (s : ℂ) :
     exact hp.mul_left _
   refine (summable_nat_add_iff k).1 ?_
   exact ((I.summable_eulerMajorant hM0 hMs).mul_left ((1 / 2 : ℝ) ^ k)).of_nonneg_of_le
-    (fun _ => norm_nonneg _) fun j => norm_term_le k (I.norm_tailTerm_le k (by linarith)) j
+    (fun _ => norm_nonneg _) fun j => norm_term_le k (fun i => I.sondow k (by positivity) (by linarith)) j
 
 /-- **The Hasse sum is entire**, from (H1), (H1′) and (H2). On the ball of radius `1/2` about
 `s₀`, Sondow's bound is uniform once `Re s₀ − 1/2 + k > 1`. -/
@@ -184,7 +159,7 @@ theorem differentiable : Differentiable ℂ hasse := by
         have := norm_le_norm_add_norm_sub' w s₀; linarith
       calc ‖w + l‖ ≤ ‖w‖ + ‖(l : ℂ)‖ := norm_add_le _ _
         _ ≤ ‖s₀‖ + 1 + l := by rw [Complex.norm_natCast]; linarith
-    refine (I.norm_tailTerm_le k (by linarith) i).trans ?_
+    refine (I.sondow k (x := (i : ℝ) + 1) (by positivity) (by linarith)).trans ?_
     refine mul_le_mul hP (Real.rpow_le_rpow_of_exponent_le (by
       have : (0 : ℝ) ≤ i := Nat.cast_nonneg i; linarith) (by rw [hc]; linarith))
       (by positivity) (Finset.prod_nonneg fun _ _ => by positivity)
