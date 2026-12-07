@@ -47,7 +47,14 @@ N_STRANDS = 12
 # The ten λ ⊢ 12 of e_4[h_3] (su4_1111_markov_trace_probe.schur_multiplicities(4)), all m_λ = 1.
 SHAPES = [(6, 6), (9, 1, 1, 1), (3, 3, 3, 3), (8, 3, 1), (7, 4, 1), (5, 5, 1, 1),
           (6, 3, 3), (7, 3, 1, 1), (6, 4, 2), (5, 3, 3, 1)]
-KINDS = ("sigma", "sigma_inv", "avg", "avg_delta")
+# This probe's short names for the canonical ctypes. KINDS is DERIVED from
+# CTYPES (bean qou-odkf), so a ctype added upstream raises a KeyError here
+# instead of being silently unrepresentable.
+from canonical_braid_crossings import CTYPES, d_for_ctype  # noqa: E402
+
+KIND_OF_CTYPE = {"sigma": "sigma", "sigma_inv": "sigma_inv",
+                 "averaged": "avg", "averaged_weighted": "avg_delta"}
+KINDS = tuple(KIND_OF_CTYPE[ct] for ct in CTYPES)
 
 
 # ── the word as templates ───────────────────────────────────────────────
@@ -59,8 +66,7 @@ def word_templates() -> list[tuple[str, int]]:
             q = q_at(85) if q_str is None else mp.mpf(q_str)
             h = q - 1 / q
             dl = flavor_split_leading(q)
-            ref = {"sigma": mp.mpf(0), "sigma_inv": -h, "avg": -h / 2,
-                   "avg_delta": -h * (mp.mpf(1) / 2 - dl / 4)}
+            ref = {KIND_OF_CTYPE[ct]: d_for_ctype(ct, h, delta=dl) for ct in CTYPES}
             word = m3.atom_braid_word_3A(2, 2, q=q)
             kinds = []
             for c, d, g in word:
@@ -143,7 +149,11 @@ def exact_route(tmpl, workers=4):
 def certified_route(lam, tmpl, q: arb):
     h = q - 1 / q
     delta = (q - 1) ** 2 * (1 - q ** -4) / 3
+    # Kept as Arb literals, not `d_for_ctype`: the certified route needs every
+    # template as a ball built in this order, so its radius is the one the
+    # witness records. Keyed by KINDS; the assert pins it to the canonical set.
     dval = {"sigma": arb(0), "sigma_inv": -h, "avg": -h / 2, "avg_delta": -h * (arb(1) / 2 - delta / 4)}
+    assert tuple(dval) == KINDS, (tuple(dval), KINDS)
     a_cache = {}
 
     def a(rho):

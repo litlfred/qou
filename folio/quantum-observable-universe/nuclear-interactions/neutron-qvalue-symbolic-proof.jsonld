@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-neutron-qvalue-symbolic",
     "papers/quantum-observable-universe/blocks/def-typed-crossing-operator",
-    "papers/quantum-observable-universe/blocks/conj-borromean-quark",
+    "papers/quantum-observable-universe/blocks/def-borromean-quark",
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
     "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
   ],

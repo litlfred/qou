@@ -6,7 +6,7 @@ export default introduction({
     "rem:golden-ratio-degeneration",
     "sec:confinement-selection-intro",
     "prop:nuclear-chamber-groebner-basis",
-    "conj:borromean-quark",
+    "def:borromean-quark",
     "def:crossing-energy",
   ],
   meta: { position: "opening" },
