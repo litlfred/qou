@@ -73,6 +73,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/mirror-nuclei-coulomb-systematics.witness.json", "§2, §3.3a"),
     ("computations/probes/coulomb_cell_radius_routes/coulomb-cell-radius-routes.witness.json", "§3.3a (mirror Coulomb at c = q0^2, conditional)"),
     ("computations/probes/coulomb_lattice_strand_sum/lattice-strand-sum.witness.json", "§3.3a (mirror Coulomb site-pair sum, conditional)"),
+    ("computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json", "§3.3a (mirror Coulomb site-pair sum, all measured pairs, conditional)"),
     ("computations/beta-decay-from-q.witness.json", "§2, §3.4a, §5.1"),
     ("computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json", "§3.4a (9-strand row beside the T^3 split, conditional)"),
     ("computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json", "§3.4a (9-strand Weyl-balanced G_q^sinh & 15-strand 3H mirror-doublet rows, conditional)"),
@@ -734,6 +735,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ss_med = _median([abs(e) for e in ss_err])
     ss_mean = _mean(ss_err)
     ss_heavy = [e for r, e in zip(ss_rows, ss_err) if int(r["A"]) >= 23]
+    # Owner card 2026-12-07 01:03Z ("Do both: column and trend probes"): the site sum on every measured
+    # T = 1/2 mirror pair (issue #12608, preregistered), Conditional comparison column; production unchanged.
+    _sa = loaded["computations/probes/coulomb_site_sum_all_mirror/site-sum-all-mirror.witness.json"]
+    _sa = _sa.get("data", _sa)
+    sa_rows = _sa["rows"]
+    sa_med = _m(_sa["median_abs_err_A7plus"]["S_half"])
+    sa_med_prod = _m(_sa["median_abs_err_A7plus"]["P"])
+    sa_med_sph = _m(_sa["median_abs_err_A7plus"]["S_half_sphere_density"])
+    sa_rho = _m(_sa["spearman_err_vs_A_A11plus"]["S_half"])
+    sa_19 = [_m(r["err"]["S_half"]) for r in sa_rows if int(r["A"]) >= 19]
+    sa_amax = max(int(r["A"]) for r in sa_rows)
     bd_top = loaded["computations/beta-decay-from-q.witness.json"]
     bd = bd_top.get("data", bd_top)
     ad = loaded["computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"]["data"]
@@ -1441,6 +1453,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     wf_3he_cont_pull = _m(wf_3b["coulomb_3He_3H_thomson_continuum_blob_pull_sigma"])
     wf_3he_wat = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_MeV"])
     wf_3he_wat_rel = _m(wf_3b["coulomb_3He_3H_thomson_watson_blob_rel_err"])
+    # PR #10883 reworked as Conditional (owner card 2026-12-07): FCC discrete Poisson Coulomb at grid step
+    # lambda_bar_pi, read from the nine-strand witness (value s (G(0) - 1), Watson origin constant).
+    _tri_k = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
+    _tri_k = _tri_k.get("data", _tri_k)["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
+    fp_3he = _m(_tri_k["Delta_E_Coul_FccDiscretePoisson_lambda_pi_MeV"])
+    fp_3he_rel = fp_3he / wf_3he_ame - mpf(1)
+    fp_3he_pull = (fp_3he - wf_3he_ame) / _m(wf_3b["coulomb_3He_3H_AME2020_unc_MeV"])
     wf_dd_ame = _m(wf_3b["dd_mirror_split_AME2020_MeV"])
     wf_dd_unc = _m(wf_3b["dd_mirror_split_AME2020_unc_MeV"])
     wf_dd_cont_rel = _m(wf_3b["dd_mirror_split_thomson_continuum_blob_rel_err"])
@@ -1506,6 +1525,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(wf_3he_cont_rel)}` | `{_fmt_fixed(wf_3he_cont_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_watson_fcc')}: zero-fit $d_{{\\mathrm{{Bor}}}} = 8 G_q \\hbar c / m_p = {_fmt_fixed(wf_dbor, 4)}\\;\\mathrm{{fm}}$ + $q_0^{{-2}}$ annular blob (`WatsonFccThomsonBlobCoulombClass`) |"
         ),
         (
+            f"| FCC discrete-Poisson ${{}}^3\\mathrm{{He}}\\text{{--}}{{}}^3\\mathrm{{H}}$ Coulomb (grid step $\\bar\\lambda_\\pi$) | `{_fmt_fixed(fp_3he, 4)} MeV` | "
+            f"`{_fmt_fixed(wf_3he_ame, 4)} MeV` | `{_fmt_fixed(fp_3he_rel * HUNDRED, 2, signed=True)}%` | "
+            f"`{_fmt_ppq(fp_3he_rel)}` | `{_fmt_fixed(fp_3he_pull, 1, signed=True)}σ` | {_st('coulomb_3h_3he_fcc_poisson')}: zero-fit, no blob; one nearest-neighbour pair, $s\\,(G(0)-1)$ with Watson's $G(0)$ and $s = \\alpha m_\\pi \\cdot 2\\pi/3$; same lattice fact as the Watson–FCC row, different length (`FccDiscretePoissonCoulombClass`) |"
+        ),
+        (
             f"| Mirror-nuclei Coulomb systematics ($N={len(mn['mirror_pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(mirror_mean, 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed(mirror_rel * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(mirror_rel)}` | "
@@ -1524,6 +1548,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(ss_med * HUNDRED, 2)}%` med** (`{_fmt_fixed(ss_mean * HUNDRED, 2, signed=True)}%` mean) | `{_fmt_ppq(ss_med)}` | "
             f"heavy $A\\ge 23$: `{_fmt_fixed(min(ss_heavy) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(ss_heavy) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: charge on the $A$ sites of the FCC ball, sum over distinct site pairs (no self-term, $Z(Z-1)$), spacing $d = \\tfrac32\\bar\\lambda_\\pi$ (the alpha touching radius) and range $\\bar\\lambda_\\pi/2$; spacing and placement are the hypothesis (`SitePackedCharge`); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed(ss_by['3H/3He'] * HUNDRED, 1, signed=True)}%` (outlier), ${{}}^{{11}}\\mathrm{{B}}$ `{_fmt_fixed(ss_by['11B/11C'] * HUNDRED, 1, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed(ss_by['39K/39Ca'] * HUNDRED, 1, signed=True)}%` on $\\Delta E_C$; preregistered, 3 of 5 predictions held |"
+        ),
+        (
+            f"| Mirror-nuclei Coulomb, site-pair sum, all measured pairs ($N={len(sa_rows)}$, $A=5\\text{{--}}{sa_amax}$) | "
+            f"`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med abs, $A\\ge 7$ | AME2020 splits | "
+            f"**`{_fmt_fixed(sa_med * HUNDRED, 2)}%` med** (production `{_fmt_fixed(sa_med_prod * HUNDRED, 1)}%`) | `{_fmt_ppq(sa_med)}` | "
+            f"$A\\ge 19$: `{_fmt_fixed(min(sa_19) * HUNDRED, 1, signed=True)}` to `{_fmt_fixed(max(sa_19) * HUNDRED, 1, signed=True)}%` | {_st('mirror_coulomb_site_sum')}: same arm as the row above ($d = \\tfrac32\\bar\\lambda_\\pi$, FCC Wigner–Seitz $r_0 = 0.829\\,\\bar\\lambda_\\pi$, range $\\bar\\lambda_\\pi/2$), every AME2020 $T=\\tfrac12$ pair with both masses measured; at the $\\bar\\lambda_\\pi$ sphere density the same sum gives `{_fmt_fixed(sa_med_sph * HUNDRED, 1)}%`; residual trend $\\rho = {_fmt_fixed(sa_rho, 2, signed=True)}$ (preregistered flatness gate failed); comparison column, production unchanged |"
         ),
         (
             f"| Watson–FCC Thomson–blob mirror-nuclei Coulomb ($N={int(wf_mir['n_pairs'])}$, $A=3\\text{{--}}39$) | "

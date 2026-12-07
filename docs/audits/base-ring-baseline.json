@@ -3978,10 +3978,6 @@
   "QOU/Nuclear/PairReadoutTensorReduction.lean": {
    "field-class": 3
   },
-  "QOU/Nuclear/PairTermSectorSymmetry.lean": {
-   "field-class": 3,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/ParityMapCandidates.lean": {
    "field-class": 4,
    "field-tactic": 2
@@ -4141,10 +4137,6 @@
   "QOU/Nuclear/WeightSpaceNucleon.lean": {
    "field-class": 1,
    "field-tactic": 2
-  },
-  "QOU/Nuclear/WeightedTraceSide.lean": {
-   "field-class": 1,
-   "field-tactic": 6
   },
   "QOU/Nuclear/WeylSymmetricPairNotCoulomb.lean": {
    "field-class": 1,

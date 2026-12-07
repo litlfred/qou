@@ -1,0 +1,121 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-07T01:31:56.754529+00:00",
+  "commitSha": "43ccfb6c1598d98d79c88e7763aa3d19ed55467c",
+  "assertions": [
+    {
+      "name": "prediction_P50",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D22"
+    },
+    {
+      "name": "prediction_P51",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D22"
+    },
+    {
+      "name": "prediction_P52",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D22"
+    },
+    {
+      "name": "prediction_P53",
+      "computed": 0,
+      "expected": 1,
+      "passed": false,
+      "tolerance": 0,
+      "source": "PREREGISTRATION.md addendum D22"
+    }
+  ],
+  "allPassed": false,
+  "durationMs": 4,
+  "computation": "shell-coulomb-attribution-gap-attribution",
+  "scriptFile": "gap_attribution_probe.py",
+  "scriptHash": "a73a062d5a56",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/shell_coulomb_attribution/gap_attribution_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/shell_coulomb_attribution/gap_attribution_probe.py"
+  },
+  "description": "D22: S2n drop G(N) split into smooth and shell parts for AME2020, the F1 baseline and baseline + D19 k = 2 shell term; comparison only; nothing wired.",
+  "data": {
+    "G": {
+      "AME": {
+        "20": "6.3768458",
+        "28": "5.1081094",
+        "50": "4.49240866667",
+        "82": "4.4744906",
+        "126": "3.62538943333"
+      },
+      "PROD": {
+        "20": "13.2139215",
+        "28": "9.909704",
+        "50": "-0.763360222222",
+        "82": "-0.275653",
+        "126": "4.2583685"
+      },
+      "PROD+dB": {
+        "20": "22.1131141851",
+        "28": "12.2171364893",
+        "50": "3.02354327525",
+        "82": "4.82500191179",
+        "126": "8.48829469884"
+      }
+    },
+    "S_shell_part": {
+      "AME": {
+        "20": "1.78548513841",
+        "28": "2.2815271433",
+        "50": "2.96917366606",
+        "82": "3.57800834427",
+        "126": "3.0512369545"
+      },
+      "PROD": {
+        "20": "11.0077293152",
+        "28": "8.5471488593",
+        "50": "-1.50334848436",
+        "82": "-0.715095668729",
+        "126": "3.9740528682"
+      },
+      "PROD+dB": {
+        "20": "19.8935766456",
+        "28": "10.8465498943",
+        "50": "2.27914734604",
+        "82": "4.38292594337",
+        "126": "8.20226572907"
+      }
+    },
+    "shell_term_contribution": {
+      "20": "8.89919268511",
+      "28": "2.30743248926",
+      "50": "3.78690349747",
+      "82": "5.10065491179",
+      "126": "4.22992619884"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mano1974",
+  "type": "article-journal",
+  "title": "A remark on the Green's function for the face-centered cubic lattices",
+  "author": [
+    {
+      "family": "Mano",
+      "given": "Koichi"
+    }
+  ],
+  "container-title": "Journal of Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "15",
+  "issue": "12",
+  "page": "2175-2176",
+  "DOI": "10.1063/1.1666598",
+  "URL": "https://doi.org/10.1063/1.1666598"
+}

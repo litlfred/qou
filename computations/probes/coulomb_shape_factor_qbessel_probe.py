@@ -85,7 +85,7 @@ def _classical_closed_forms():
 
 CLASSICAL = {
     **_classical_closed_forms(),
-    "box_s_wave_sin2": None,  # filled numerically in main(): ρ ∝ sin²(πr)/r² on r < 1
+    "box_s_wave_sin2": None,  # closed form filled in main(): ρ ∝ sin²(πr)/r² on r < 1
 }
 REQUIRED_3HE_STR = "0.5214134"
 
@@ -204,12 +204,14 @@ def f_quniform_ball(p, tail=mp.mpf(10) ** -30):
 def main() -> int:
     mp.mp.dps = 60
     CLASSICAL.update(_classical_closed_forms())
-    with mp.workdps(30):
-        P = lambda r: mp.sin(mp.pi * r) ** 2
-        C = lambda r: mp.quad(P, [0, r])
-        Qb = mp.quad(P, [0, 1])
-        Eb = mp.quad(lambda r: P(r) / r * C(r), [0, 1]) / Qb ** 2
-        CLASSICAL["box_s_wave_sin2"] = Eb * mp.sqrt(mp.quad(lambda r: P(r) * r * r, [0, 1]) / Qb)
+    # ρ ∝ sin²(πr)/r² on r < 1, in closed form (was: four mp.quad calls at 30 dps, whose
+    # value was then serialised at 60 dps; bean qou-sdx5). With P(r) = sin²(πr):
+    #   Q = ∫₀¹ P = 1/2,  C(r) = ∫₀ʳ P = r/2 − sin(2πr)/(4π),  ∫₀¹ P r² = 1/6 − 1/(4π²),
+    #   ∫₀¹ P(r) C(r)/r dr = (π/2 − Si(2π)/4 + Si(4π)/8)/(2π)   (sympy, Si = sine integral),
+    # so f = E·r_rms/Q² = (2/π)(π/2 − Si(2π)/4 + Si(4π)/8)·√(1/3 − 1/(2π²)).
+    pi = mp.pi
+    CLASSICAL["box_s_wave_sin2"] = ((2 / pi) * (pi / 2 - mp.si(2 * pi) / 4 + mp.si(4 * pi) / 8)
+                                    * mp.sqrt(mp.mpf(1) / 3 - 1 / (2 * pi ** 2)))
     if Q_50_DIGIT_STR is None:
         raise SystemExit("q_parameter unavailable")
     q0 = mp.mpf(Q_50_DIGIT_STR)

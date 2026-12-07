@@ -1,0 +1,42 @@
+# Edge share keyed to the closure of the edge link (2026-12-07)
+
+**Issue:** qou#12610 · **Probe:** `computations/probes/edge_link_closure/` (preregistration committed first, 47c2b9ce6) · **Scope (a).** Nothing wired, nothing Derived, no measured value enters any statement; AME2020 is the comparison boundary only.
+
+## Literature first
+
+Turaev–Viro (Topology 31, 1992) weight an interior edge by w_j² = dim_q(j) and a boundary edge by w_j, so that gluing restores the interior weight; Kirillov–Balsam (arXiv:1004.1533) state the same convention for polyhedral cells. In the FCC nearest-neighbour (tet-oct) honeycomb every bulk edge is surrounded by tetrahedron, octahedron, tetrahedron, octahedron (Coxeter, *Regular Polytopes* §4.7), with θ_tet + θ_oct = π. These sources give a **class** (is the edge's link closed?) and no share value. Corpus: L1 (PR 12412, edges in at most one tetrahedron get z_D, 2.14 % weighted, no source); z_D = q²/[2]_q (PR 12417).
+
+## What was tested
+
+Per edge: t_e tetrahedra, o_e complete octahedra (all six sites c ± e_i present), closed fraction φ_e = (t_e θ_tet + o_e θ_oct)/2π. Rules with no free parameter, endpoints 1/2 = z_D(q = 1) and z_D = 0.6127:
+- **TB**: open link (φ_e < 1) → z_D, closed → 1/2.
+- **TF**: s_e = z_D^(1−φ_e)·(1/2)^(φ_e), the geometric interpolation by closed fraction.
+
+Class counts (no AME input): A = 4 all t1o0; A = 16 and 40 have no t2o1 edges, so TB = L1 there; A = 56 has 30 t2o1 edges of 222; A = 208 has 151 t2o1 and 2 t2o0 of 961. No edge has t_e = 0 and o_e = 0.
+
+## Results (2548 nuclides, same filter and evaluator as PR 12412)
+
+| rule | mean % | weighted % | mean signed MeV | A ≤ 20 | 21–59 | A ≥ 60 | ⁴He % | D(⁸Be) MeV (AME −0.09) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S0 production 1/2 | 6.41 | 4.56 | −47.8 | 22.89 | 11.36 | 4.87 | −28.73 | +4.39 |
+| L1 (reference) | 3.25 | 2.14 | +5.9 | 21.91 | 6.13 | 1.92 | −23.67 | +5.56 |
+| **TB** | 3.72 | 3.13 | +27.6 | 22.05 | 5.29 | 2.61 | −23.67 | +5.82 |
+| **TF** | 3.60 | **2.12** | −9.9 | 21.78 | 7.71 | 2.11 | −24.74 | +4.91 |
+
+Light rows (MeV, S0 → L1 = TB = TF except ⁴He): ²H 1.139 → 1.396 (AME 2.225), ³H 5.956 → 6.672, ³He 5.187 → 5.903, ⁴He 20.167 → 21.599 (L1, TB) or 21.295 (TF). At A ≤ 3 every edge has t_e = o_e = 0, so all three rules give z_D.
+
+Residual projection of B_AME − B_pred on (A, A^(2/3), (N−Z)²/A, Z(Z−1)/A^(1/3)), MeV per unit shape, diagnostic only: volume +1.92 / +1.65 / +1.34 / +1.71, surface −1.31 / −2.25 / −1.97 / −1.97, asymmetry −10.3 / −9.96 / −9.13 / −9.80, Coulomb −0.20 / −0.19 / −0.18 / −0.19 (S0 / L1 / TB / TF).
+
+## Verdict against the bar
+
+- **TB: negative (scope a).** Weighted 3.13 % fails B1 (≤ 2.24 %). Marking every open-link edge z_D over-binds heavy nuclei (+27.6 MeV mean): the (100)-facet edges, which have both tetrahedra but an open octahedron, are not where the extra share belongs.
+- **TF: passes the preregistered bar** (B1 2.12 % ≤ 2.24 %; B2 light 21.78 % vs L1 21.91 %; B3 ⁴He −24.7 %). It is the first rule at L1's weighted level that comes from a sourced class (edge-link closure) with no count threshold. It is worse than L1 on the unweighted mean (3.60 vs 3.25 %) and in the 21–59 band (7.71 vs 6.13 %). It is a **Reading**: the endpoints 1/2 and z_D and the geometric interpolation are not derived, and Turaev–Viro supplies the class only.
+- Predictions (i)–(v) held as written: TB = L1 in the bulk and at A ≤ 40; TB over-binds heavy (3.13 % in the predicted 2.0–3.5 % window); TB = L1 at ⁴He; TF lies between S0 and TB in the signed mean; the volume coefficient of the residual stays positive (+1.3 to +1.9 MeV) for every rule.
+
+## What this says about the extensive term
+
+No edge-class rule closes the extensive deficit: under every rule the residual keeps a positive volume coefficient and a surface coefficient of the opposite sign, so the edge share trades surface against volume rather than adding an extensive term. The asymmetry coefficient (−9 to −10 MeV) is untouched by any edge rule; that is the qou-o16c gap, not this one. The mass-tower thread (PR 12607) checked whether its cut law separates closed from open interfaces: it does not (the one [k+1] per interface is the same for every interface); a closed loop under the Markov trace would contribute a quantum dimension [2], not z_D. So the value map stays open on both routes.
+
+## Next
+
+TF needs a compiled Lean class (edge share as a function of link-closure fraction, no instance) before it could be a Conditional row, and an owner go. The open item is a derivation of the endpoint values per closure class, for example from a Turaev–Viro state sum on the tet-oct honeycomb with octahedral 6j-type cell weights.
