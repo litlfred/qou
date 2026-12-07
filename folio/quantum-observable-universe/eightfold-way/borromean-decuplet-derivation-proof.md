@@ -23,24 +23,20 @@ formulas $I_3 = \tfrac12(a - b)$, $Y = \tfrac13(a + b - 2c)$ give the table.
 The ten weights are pairwise distinct, so each decuplet state is fixed by its
 weight.
 
-*Symmetriser.* The formulas $e_{(3)} = \sum_{\sigma \in S_3} T_\sigma$ and
-$c = \sum_\sigma q^{\ell(\sigma)}$ hold in the normalisation
-$(T_i - q)(T_i + 1) = 0$, that is $T_i^2 = (q-1)T_i + q$. There, for each $i$
-and each $\tau$ with $\ell(s_i\tau) > \ell(\tau)$,
-$T_i T_\tau = T_{s_i\tau}$ and $T_i T_{s_i\tau} = T_i^2 T_\tau = (q-1)T_{s_i\tau} + qT_\tau$,
-so $T_i(T_\tau + T_{s_i\tau}) = q(T_\tau + T_{s_i\tau})$. Summing over the
-three pairs $\{\tau, s_i\tau\}$ gives $T_i e_{(3)} = q\,e_{(3)}$, hence
-$T_\sigma e_{(3)} = q^{\ell(\sigma)} e_{(3)}$ and
-$e_{(3)}^2 = c\, e_{(3)}$ with $c = 1 + 2q + 2q^2 + q^3 = (1+q)(1+q+q^2)$,
-which is $6$ at $q = 1$. In the balanced normalisation
-$(T_i - q)(T_i + q^{-1}) = 0$ used elsewhere in the chapter, the same
-computation with $T_i(T_\tau + qT_{s_i\tau}) = q(T_\tau + qT_{s_i\tau})$ shows that
-the symmetriser is $\sum_\sigma q^{\ell(\sigma)} T_\sigma$, with constant
-$\sum_\sigma q^{2\ell(\sigma)} = (1+q^2)(1+q^2+q^4)$. In either normalisation
-$c^{-1}e_{(3)}$ is an idempotent wherever $c$ is invertible, and its image in
-$V^{\otimes 3}$ is the subspace on which each $T_i$ acts by $q$, the symmetric
-channel. At $q = 1$ both constants are $6$, which is not invertible in
-characteristic $2$ or $3$.
+*Symmetriser.* In the normalisation $(T_i - q)(T_i + q^{-1}) = 0$, that is
+$T_i^2 = (q - q^{-1})T_i + 1$, put $e_{(3)} = \sum_\sigma q^{\ell(\sigma)}T_\sigma$.
+For each $i$ and each $\tau$ with $\ell(s_i\tau) > \ell(\tau)$,
+$T_i T_\tau = T_{s_i\tau}$ and
+$T_i T_{s_i\tau} = T_i^2 T_\tau = (q - q^{-1})T_{s_i\tau} + T_\tau$, so
+$T_i(T_\tau + qT_{s_i\tau}) = qT_\tau + q^2 T_{s_i\tau} = q(T_\tau + qT_{s_i\tau})$.
+The sum defining $e_{(3)}$ splits into the three pairs $\{\tau, s_i\tau\}$, each
+with coefficients $q^{\ell(\tau)}(T_\tau + qT_{s_i\tau})$, so $T_i e_{(3)} = q\,e_{(3)}$.
+Hence $T_\sigma e_{(3)} = q^{\ell(\sigma)}e_{(3)}$ and
+$e_{(3)}^2 = c\,e_{(3)}$ with $c = \sum_\sigma q^{2\ell(\sigma)} = 1 + 2q^2 + 2q^4 + q^6
+= (1 + q^2)(1 + q^2 + q^4)$, which is $6$ at $q = 1$. So $c^{-1}e_{(3)}$ is an
+idempotent wherever $c$ is invertible, and its image in $V^{\otimes 3}$ is the
+subspace on which each $T_i$ acts by $q$, the symmetric channel. At $q = 1$ the
+constant is $6$, which is not invertible in characteristic $2$ or $3$.
 
 *Quantum dimensions.* For $U_q(\mathfrak{sl}_3)$,
 $\dim_q V_{(3)} = [3]_q[4]_q[5]_q/([1]_q[2]_q[3]_q) = (q^2 + q^{-2})[5]_q$,

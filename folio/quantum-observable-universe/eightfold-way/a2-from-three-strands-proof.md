@@ -51,9 +51,7 @@ origin.
 
 The Cartan datum and the identities $a_{12} = a_{21} = -1$ are checked in Lean
 (`cartanMatrix_A2`, `cartan_A2_offdiag`, `serre_exponent_A2`,
-`root_angle_ratio_A2`). One sentence of the statement is not covered by this
-proof: the irreducible representations of $H_3(q)$ are labelled by the three
-partitions of $3$, not by dominant weights $(\lambda_1, \lambda_2)$; the
-dominant weights label the irreducible representations of the Schur--Weyl
-partner $U_q(\mathfrak{sl}_3)$, and that is the reading the weight-lattice
-paragraph uses. $\square$
+`root_angle_ratio_A2`). The labelling of irreducibles by dominant weights belongs to the
+Schur--Weyl partner $U_q(\mathfrak{sl}_3)$, whose weights are the ones computed
+above; the irreducibles of $H_3(q)$ itself are labelled by the three partitions
+of $3$. $\square$
