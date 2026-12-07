@@ -161,4 +161,13 @@ theorem s5_has_order_two_mul_iff (s : ℕ) (hs : 3 ≤ s) (hodd : Odd s) :
     · norm_num at hd
     · rfl
 
+/-- **`prop:s5-equivariant-torus-knots`, both tests.** For odd `s ≥ 3`:
+the ℤ_s test (`S₅` has an element of order `s`) holds iff `s ∈ {3, 5}`, and the
+monodromy test (`S₅` has an element of order `2s`) holds iff `s = 3`. -/
+-- Ref: [leitner2026] observations, `prop:s5-equivariant-torus-knots`
+theorem s5_torus_knot_tests (s : ℕ) (hs : 3 ≤ s) (hodd : Odd s) :
+    ((∃ σ : Perm (Fin 5), orderOf σ = s) ↔ (s = 3 ∨ s = 5)) ∧
+    ((∃ σ : Perm (Fin 5), orderOf σ = 2 * s) ↔ s = 3) :=
+  ⟨s5_has_order_iff s hs hodd, s5_has_order_two_mul_iff s hs hodd⟩
+
 end QOU

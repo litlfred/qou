@@ -184,7 +184,6 @@ export default chapter({
         "feynman-qou-comparison-table2-data",
         "feynman-qou-comparison-table1-data",
         "neutron-proton-mass-splitting",
-        "neutron-proton-mass-splitting-proof",
         "neutron-proton-mass-splitting-comparison",
         "photon-channel-wedderburn-chain",
         "mass-formula-validation",

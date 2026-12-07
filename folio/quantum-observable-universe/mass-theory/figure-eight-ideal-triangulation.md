@@ -27,6 +27,13 @@ of this triangulation, and the limit in
 The shapes and edge equations are those of Thurston's triangulation of the figure-eight complement
 \cite{thurston1978}; the volume of the regular ideal tetrahedron is Milnor's \cite{milnor1982}.
 
-The proposition does not say that $T$ triangulates $S^3 \setminus 4_1$. That is Thurston's
-hyperbolisation together with Mostow rigidity, which need a theory of hyperbolic 3-manifolds
-not present in the formalisation; it is cited.
+The proposition does not say that $T$ triangulates $S^3 \setminus 4_1$. What is proved is that the
+volume of $\mathbb{H}^3/\Gamma$, for $\Gamma$ the image of Riley's parabolic representation of the
+figure-eight knot group \cite{riley1972}, equals $2\,\mathrm{Cl}_2(\pi/3)$, conditional on one named
+hypothesis: that the regular ideal tetrahedra $T_1 = (\infty, -\omega, 0, 1)$ and
+$T_2 = (\infty, -1, 0, \omega)$, given by their ideal vertices with $\omega = w^2 = e^{2\pi i/3}$, form a
+fundamental domain for $\Gamma$. That hypothesis is the
+conclusion of Poincaré's polyhedron theorem \cite{ratcliffe}, whose combinatorial inputs, the face
+pairings and the two edge cycles, are proved. That $\Gamma$ is the holonomy of the complete
+hyperbolic structure on $S^3 \setminus 4_1$, so that this is the volume of the complement, is
+Thurston's hyperbolisation together with Riley's theorem and Mostow rigidity; it is cited.

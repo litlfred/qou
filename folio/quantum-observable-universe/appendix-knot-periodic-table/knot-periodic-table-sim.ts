@@ -11,6 +11,7 @@ export default simulator({
     "prop:shell-structure-eigenvalues",
     "prop:knot-particle-correspondence",
     "prop:fermion-boson-knot-link",
+    "conj:fermion-boson-weight",
   ],
   tags: [
     "periodic-table",

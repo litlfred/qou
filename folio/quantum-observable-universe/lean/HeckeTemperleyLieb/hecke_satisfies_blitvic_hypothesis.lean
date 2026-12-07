@@ -185,4 +185,30 @@ theorem markovTrace_centred_cube_ne_zero_of_pos {K : Type*} [Field K] [LinearOrd
         * (ofMarkovTrace hq.ne' T).centred) ≠ 0 :=
   centred_cube_conventionD_ne_zero _ hq rfl rfl
 
+/-- **Variance under convention D, over any commutative ring.** With the Markov
+parameter given by `z·(q² + 1) = q³` and the inverse parameter `qi` by `q·qi = 1`,
+`(q² + 1)² · tr(σ̃²) = q⁴ + q² + 1`. No division is used. -/
+theorem centred_sq_conventionD {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    (q ^ 2 + 1) ^ 2 * H.tr (H.centred * H.centred) = q ^ 4 + q ^ 2 + 1 := by
+  rw [H.centred_sq, hh]
+  linear_combination
+    (-(H.z * (q ^ 2 + 1) + q ^ 3) + (q ^ 2 + 1) * (q - qi)) * hz - (q ^ 2 + 1) * q ^ 2 * hqi
+
+/-- **Condition 2(1) of Blitvić's Theorem 2 fails**: in any ordered commutative ring,
+a Hecke generator trace with the Jones–Markov parameter of convention D gives the
+centred generator positive variance, `tr(σ̃ σ̃) > 0`, so `φ(b_i b_i) = 0` cannot hold.
+This applies in particular to `ofMarkovTrace` of any Markov trace family. -/
+theorem centred_sq_pos_conventionD {K A : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] [Ring A] [Algebra K A]
+    (H : HeckeGenTrace K A) {q qi : K} (hqi : q * qi = 1)
+    (hh : H.h = q - qi) (hz : H.z * (q ^ 2 + 1) = q ^ 3) :
+    0 < H.tr (H.centred * H.centred) := by
+  have key := centred_sq_conventionD H hqi hh hz
+  have hrhs : (0 : K) < q ^ 4 + q ^ 2 + 1 := by positivity
+  have hd : (0 : K) < (q ^ 2 + 1) ^ 2 := by positivity
+  rw [← key] at hrhs
+  exact pos_of_mul_pos_right hrhs hd.le
+
 end QOU.Observations
