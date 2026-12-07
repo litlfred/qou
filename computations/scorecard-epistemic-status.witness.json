@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-06T17:22:14.371545+00:00",
-  "commitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
+  "computedAt": "2026-12-07T00:32:38.031914+00:00",
+  "commitSha": "123f81e5e2bda11a784cf2b347541a2b393b816c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "4ca6576bbb59",
-  "scriptCommitSha": "e256b1a8ae8f213eadabe3bc0cb9ac616b80032f",
+  "scriptHash": "4d4d92780dd5",
+  "scriptCommitSha": "d4b2d747a1bfcb204924d6c55547187b2a29e5e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -836,6 +836,23 @@
         ],
         "name": "helium-3 to tritium Coulomb split"
       },
+      "coulomb_3h_3he_fcc_poisson": {
+        "status": "Conditional",
+        "derivation_status": "conditional",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
+        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
+        "basis_excerpt": "class FccDiscretePoissonCoulombClass",
+        "gloss": "zero-fit, no blob: one nearest-neighbour pair on the FCC grid of step lambda_bar_pi, lattice Green function s (G(0) - 1) with Watson's origin value; conditional on FccDiscretePoissonCoulombClass",
+        "conjectures": [
+          {
+            "label": "conj:fcc-discrete-poisson-coulomb",
+            "md": "folio/quantum-observable-universe/observations/fcc-discrete-poisson-coulomb.md",
+            "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
+            "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
+          }
+        ],
+        "name": "helium-3 to tritium Coulomb split, FCC discrete Poisson"
+      },
       "mirror_coulomb": {
         "status": "Unclassified",
         "derivation_status": "unclassified",
@@ -1457,7 +1474,7 @@
       "Calibration": 3,
       "Derived": 13,
       "Selected": 5,
-      "Conditional": 41,
+      "Conditional": 42,
       "Unclassified": 9
     },
     "conditional_without_paper_conjecture": []

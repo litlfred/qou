@@ -833,3 +833,32 @@ proved in Lean. Probe: `computations/probes/mtower/m5_coupler_cs_share_probe.py`
 
 Nothing is wired and nothing is adopted. Whether u₃ should use s_k as its mixture weight is M1's
 call, and it needs Carl's tap if it changes a scored row. It must not be chosen by its miss.
+
+## N17 with tied fugacities: two slot levels suffice (2026-12-07)
+
+Thread "Strangle the mass-tower named choices N16 to N25" (epic qou-nt06). Builds on PR 11733
+(`SlotLogUniqueness.lean`, the logarithm is forced for independent sites).
+
+**Literature first.** Cauchy's logarithmic equation f(xy) = f(x) + f(y) has only the logarithm
+among measurable solutions (Aczél, *Lectures on Functional Equations*, 1966, §2.1). Over a
+ℚ-algebra a morphism of formal groups Ĝ_m → Ĝ_a is fixed by its linear term (Hazewinkel 1978
+§1.6, used by PR 11733). Neither treats the case where the two arguments are tied to one variable,
+which is the slot's case: every slot level m sees the same fugacity x, with weight a_m = q^{−(2m+1)}.
+
+**Result** (`QOU/MassTheory/SlotLogTiedFugacity.lean`, any commutative ring for the uniqueness,
+ℚ-algebra for the logarithm; sorry-free, axioms propext, Classical.choice, Quot.sound only).
+Let a functional F of the slot factor be additive over two levels at one fugacity:
+F(x(a + b + abx)) = F(ax) + F(bx) in R⟦x⟧ (`TiedAdditive`). If (a + b)ⁿ − aⁿ − bⁿ is a
+non-zero-divisor for n ≥ 2, F is fixed by its linear term and F(0) = 0 (`tied_unique`), so over a
+ℚ-algebra F = F₁·log(1 + t) (`tied_eq_smul_log`). On positive weights over an ordered ring the
+condition holds (`tied_reg_of_pos`); the levels m = 0, 1 give a = q⁻¹, b = q⁻³ > 0.
+
+**What changes for N17.** The hypothesis of PR 11733 (additivity for independent formal
+fugacities, a two-variable identity) is replaced by additivity for two actual slot levels of the
+same slot. N17 still chooses that the cost of a set of slot levels is one function of their joint
+factor, additive over disjoint sets of levels. That is extensivity over independent parts, the
+same kind of principle as N18 (mass additive over split components and prime pieces). The
+difference is the clause "one function of the joint factor", which N18 does not have: on links
+the mass is not a function of the multiplicative chart (`no_additive_slot_law`, 2026-12-05 attack
+doc). So N17 and N18 are one principle on two decompositions only if that clause is stated with it.
+Count unchanged; a merge of N17 into N18 needs the owner's tap.
