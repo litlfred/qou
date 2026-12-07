@@ -32,3 +32,8 @@ modules ("environment already contains ... from HeckeTemperleyLieb.IwahoriHeckeA
 - a full guard run against a warm lean-direct overlay exits 0, or every mismatch is
   reported in the PR (promotions recorded, regressions flagged, never silently
   rebaselined).
+
+## 2026-12-07 — PR #13085 (issue #13083), head 8d9bdcceaad9454e0119578b479ded34ee1d25e4
+- 300 rows repointed to current modules; 20 rows also renamed (namespace changes / decls moved to QOU.Core.HorizontalTranslationGroup and FigureEightVolumeBridgeReal). No rows retired.
+- check_freshness: missing source = failure; --can-run says BLIND (NOT READY). Cone walk covers all lakefile lean_lib roots. Selftest extended.
+- Full run vs lean-direct overlay /tmp/ovl-axguard: all 309 registry declarations match (rc 0). Awaiting review/merge; not completed until merged.
