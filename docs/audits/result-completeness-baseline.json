@@ -1,8 +1,8 @@
 {
  "$comment": "Drain-only baseline of scripts/result-completeness-ratchet.py (issue #13032). Keys are <tier>|<block .ts path>; values the reason when recorded. Shrink with --update; never hand-add an entry.",
  "counts": {
-  "structural": 168,
-  "agreement": 799
+  "structural": 164,
+  "agreement": 788
  },
  "baseline": {
   "agreement|folio/fothleitner2003-quaternionic-flags/quatrisson-structures/rank-divisible-by-four.ts": "unreviewed",
@@ -16,15 +16,7 @@
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/bloch-group-quotient-construction.ts": "stale",
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/q-step-identities.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-formalisation-notes/upstream-mathlib-additions.ts": "stale",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/figure-eight-stokes-leading.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-discriminant-vanishes.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-dt-spectrum-split.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-envelope-transport.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-level-seven-ladder.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-saddle-sum-rule.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-stokes-unimodular.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-trace-field.ts": "unreviewed",
-  "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/habiro-tail-star-identity.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-mass-binding-algorithms/tm-gs-normal-form.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-standard-model/braid-chirality-blind-to-hypercharge-sign.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/appendix-standard-model/bring-conjugation-on-gm.ts": "unreviewed",
@@ -566,10 +558,7 @@
   "agreement|folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse.ts": "stale",
   "agreement|folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/molecular-construction/assembly-projector-exists.ts": "stale",
-  "agreement|folio/quantum-observable-universe/molecular-construction/bond-order-le-three.ts": "stale",
   "agreement|folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts": "stale",
-  "agreement|folio/quantum-observable-universe/molecular-construction/h2o-bond-angle-shift.ts": "stale",
-  "agreement|folio/quantum-observable-universe/molecular-construction/ice-pauling-residual.ts": "stale",
   "agreement|folio/quantum-observable-universe/molecular-construction/shell-capacity-self-square.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/molecular-construction/shell-filling-rule.ts": "unreviewed",
   "agreement|folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts": "stale",
@@ -896,10 +885,6 @@
   "structural|folio/quantum-observable-universe/mass-theory/vertex-is-exceptional-divisor.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/mass-theory/volume-tower-decomposition.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/mass-theory/z-eq-n-rho-correction.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/molecular-construction/benzene-threading-emergence.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/molecular-construction/ch4-lp-dual-binding.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts": "conjecture-untracked",
-  "structural|folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/nuclear-interactions/branching-identity-isospin-weights.ts": "no-narrative-proof",
   "structural|folio/quantum-observable-universe/nuclear-interactions/confinement-phase-boundaries.ts": "conjecture-untracked",
   "structural|folio/quantum-observable-universe/nuclear-interactions/interface-never-realises-isospin-weight.ts": "no-narrative-proof",
